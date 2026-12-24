@@ -271,8 +271,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     }
     createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
     Buttons->DrawLayer = 2;
-    cFE3DWEntry* entry;
-    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
+    cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
     entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
     entry = static_cast<cFE3DWEntry*>(getButton(kCommand_PlayVideo));

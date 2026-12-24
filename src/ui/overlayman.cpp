@@ -336,10 +336,10 @@ void cOverlayMan::render()
     graphics->PushViewport();
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(1);
-    graphics->SetPixelTest(2, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
     for (int i = 0; i < 19; i++) {
         graphics->SetDrawLayer(4);
         Items[i]->renderBackForView();
@@ -349,7 +349,7 @@ void cOverlayMan::render()
         Items[i]->renderFrontForView();
     }
     graphics->PopViewport();
-    graphics->SetPixelTest(1, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetDrawLayer(layer);
 }
@@ -762,7 +762,7 @@ int cScreenOverlay::getPressedRepeat(int pad)
     cPadDevice* device = cAppMan::TheAppMan->Pads->GetPad(pad);
     buttons = device->Buttons;
     if (buttons != 0 && buttons == HeldButtons) {
-        HeldFrames = HeldFrames + 1;
+        HeldFrames += 1;
         if (HeldFrames > 60) {
             if (HeldFrames & 1) {
                 buttons = 0;
@@ -913,7 +913,7 @@ INCLUDE_ASM("ui/overlayman", updatePanelMove__16cBackdropOverlay);
 void cBackdropOverlay::updatePanelMove()
 {
     if (PanelFlags & MOVE_FADE) {
-        PanelAlpha = PanelAlpha + PanelAlphaStep;
+        PanelAlpha += PanelAlphaStep;
         if (PanelAlpha < 0.0f) {
             PanelAlpha = 0.0f;
             PanelAlphaStep = 0.0f;
@@ -923,8 +923,8 @@ void cBackdropOverlay::updatePanelMove()
             PanelAlphaStep = 0.0f;
         }
     }
-    PanelX = PanelX + PanelStepX;
-    PanelStepX = PanelStepX + PanelStepChangeX;
+    PanelX += PanelStepX;
+    PanelStepX += PanelStepChangeX;
     if (PanelFlags & MOVE_FROM_LEFT) {
         if (PanelX > 0.0f) {
             PanelX = 0.0f;
@@ -945,24 +945,24 @@ void cBackdropOverlay::updatePanelMove()
         }
     }
     if (PanelFlags & MOVE_FROM_TOP) {
-        PanelY = PanelY + PanelStepY;
+        PanelY += PanelStepY;
         if (PanelY > 0.0f) {
             PanelY = 0.0f;
             PanelStepY = 0.0f;
         }
     } else if (PanelFlags & MOVE_FROM_BOTTOM) {
-        PanelY = PanelY + PanelStepY;
+        PanelY += PanelStepY;
         if (PanelY < 0.0f) {
             PanelY = 0.0f;
             PanelStepY = 0.0f;
         }
     }
     if (PanelDelay > 0.0f) {
-        PanelDelay = PanelDelay - 1.0f;
+        PanelDelay -= 1.0f;
         return;
     }
     if (PanelFlags & MOVE_GROW) {
-        PanelHeight = PanelHeight + PanelHeightStep;
+        PanelHeight += PanelHeightStep;
         if (PanelHeight > PanelFullHeight) {
             PanelHeight = PanelFullHeight;
         }
@@ -976,11 +976,11 @@ void cBackdropOverlay::updateTextMove()
 {
     if (TextDelay > 0.0f) {
         TextAlpha = 0.0f;
-        TextDelay = TextDelay - 1.0f;
+        TextDelay -= 1.0f;
     } else {
         int flags = TextFlags;
         if (flags & MOVE_FADE) {
-            TextAlpha = TextAlpha + TextAlphaStep;
+            TextAlpha += TextAlphaStep;
             if (TextAlpha < 0.0f) {
                 TextAlpha = 0.0f;
                 TextAlphaStep = 0.0f;
@@ -990,8 +990,8 @@ void cBackdropOverlay::updateTextMove()
                 TextAlphaStep = 0.0f;
             }
         }
-        TextX = TextX + TextStepX;
-        TextStepX = TextStepX + TextStepChangeX;
+        TextX += TextStepX;
+        TextStepX += TextStepChangeX;
         if ((flags & MOVE_FROM_LEFT) && TextX > 0.0f) {
             TextX = 0.0f;
             TextStepX = 0.0f;
@@ -1013,14 +1013,14 @@ void cBackdropOverlay::updateTitleMove()
 {
     int flags = TitleFlags;
     if (flags & TITLE_MOVE_FROM_LEFT) {
-        TitleX = TitleX + TitleStepX;
+        TitleX += TitleStepX;
         if (TitleX > 0.0f) {
             TitleX = 0.0f;
             TitleStepX = 0.0f;
         }
     }
     if (flags & TITLE_MOVE_FROM_TOP) {
-        TitleY = TitleY + TitleStepY;
+        TitleY += TitleStepY;
         if (TitleY > 0.0f) {
             TitleY = 0.0f;
             TitleStepY = 0.0f;
@@ -1143,8 +1143,8 @@ void cBackdropOverlay::drawTitle(const unsigned short* text, int layer, float y)
     float scaleX = 0.9f;
     float scaleY = 0.87f;
     graphics->SetDepthMask(0);
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     graphics->SetDrawLayer(layer);
     float width = TitleFont->textExtent(text, 0, scale) + inset + 10.0f;
@@ -1170,9 +1170,9 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(1);
-    graphics->SetPixelTest(2, 2, 0.08f);
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     float width = getOverlayPicture(PICTURE_PANEL_CORNER)->Width;
     float corner = getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
     float scale = 340.0f / width;
@@ -1211,7 +1211,7 @@ INCLUDE_ASM("ui/overlayman", drawBox__16cBackdropOverlayiffff);
 void cBackdropOverlay::drawBox(int flags, float x, float y, float width, float height)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(PICTURE_BOX_FILLING));
     if (flags & BOX_FILLING) {
         float scaleY = (height - 0.5f) / picture->Height;
@@ -1263,18 +1263,15 @@ INCLUDE_ASM("ui/overlayman", drawPromptMessage__16cBackdropOverlay);
 void cBackdropOverlay::drawPromptMessage()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     int layer = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0x12);
     float left = 320.0f - MessageWidth * 0.5f;
     float top = 240.0f - MessageHeight * 0.5f;
     drawBackdrop(165.0f, 0x11);
     graphics->SetDrawLayer(0x13);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     float y = top + 20.0f;
     for (int i = 0; i < 2; i++) {
         if (!MessageLines[i]) {
@@ -1325,8 +1322,8 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
         gSelectedTextScale += gSelectedTextScaleStep;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     float lineHeight = MenuFont->MaxCharHeight * scale + 4.0f;
     if (align & 0xA) {
         float total = count * lineHeight;
@@ -1445,11 +1442,9 @@ void cResultsOverlay::setRowLayout(float y, float spacing)
     float height = MenuFont->MaxCharHeight * 0.85f;
     gResultsRowPositions[0] = y + height + 12.0f;
     float step = height + spacing;
-    int i = 1;
-    do {
+    for (int i = 1; i <= 16; i++) {
         gResultsRowPositions[i] = gResultsRowPositions[i - 1] + step;
-        i++;
-    } while (i <= 16);
+    }
 }
 #endif
 
@@ -1486,7 +1481,7 @@ void cResultsOverlay::drawColumnDivider()
     graphics->SetDrawLayer(5);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     if (gGameData.Roster.Mode == kGameModePracticeShowoff) {
         gShapeRenderer.drawRect(286.5f, 155.0f, 3.0f, 260.0f);
     } else {
@@ -1572,10 +1567,7 @@ void cResultsOverlay::renderFront()
                     gShapeRenderer.scaleAlpha(TextAlpha);
                     break;
                 case kResultsColourOrange:
-                    gShapeRenderer.Colour.A = 1.0f;
-                    gShapeRenderer.Colour.R = 1.0f;
-                    gShapeRenderer.Colour.G = 0.5f;
-                    gShapeRenderer.Colour.B = 0.0f;
+                    gShapeRenderer.setColour(1.0f, 1.0f, 0.5f, 0.0f);
                     gShapeRenderer.scaleAlpha(TextAlpha);
                     break;
                 case kResultsColourWhite:
@@ -2107,8 +2099,8 @@ void cPauseMenuOverlay::drawOptionsPage()
     float x = 305.0f;
     float inset = 3.0f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDrawLayer(0x10);
     drawTitle(page->Title, 0x10, (480.0f - PanelHeight) * 0.5f - 8.0f);
     float lineHeight = MenuFont->MaxCharHeight * 0.8f + 6.0f;
@@ -2401,18 +2393,12 @@ void cCountdownOverlay::renderBack()
         if (Progress > 0.5f) {
             alpha = 2.0f - (Progress + Progress);
         }
-        gShapeRenderer.Colour.A = alpha;
-        gShapeRenderer.Colour.R = 0.2f;
-        gShapeRenderer.Colour.G = 1.0f;
-        gShapeRenderer.Colour.B = 0.2f;
+        gShapeRenderer.setColour(alpha, 0.2f, 1.0f, 0.2f);
         float y = 215.0f - (Progress - 1.0f) * 13.0f;
         float scale = Progress * 3.5f;
         TitleFont->textCentred(scale, 320.0f, y, appText(kGO));
     } else {
-        gShapeRenderer.Colour.A = 1.0f;
-        gShapeRenderer.Colour.R = 0.2f;
-        gShapeRenderer.Colour.G = 1.0f;
-        gShapeRenderer.Colour.B = 0.2f;
+        gShapeRenderer.setColour(1.0f, 0.2f, 1.0f, 0.2f);
         drawNumber(this, Number, 0x60, 320.0f, 215.0f, Progress, 0.0f);
     }
 }
@@ -2435,17 +2421,11 @@ void cPopAsyncLoadOverlay::renderBack()
     float width = 600.0f -
         font->textExtent(LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVLoading), 0,
         1.0f);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     font->textShadowed(1.0f, width, 440.0f,
                        LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVLoading));
     fSin(Frames * (1.0f / 120.0f) * EA::Math::kPi);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
 }
 #endif
 
@@ -2592,8 +2572,8 @@ void cPopFinishOverlay::renderBack()
         Entries[view].Alpha = 1.0f;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetPixelTest(0, 2, 0.0f);
-    graphics->SetBlendMode(3);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.0f);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetDrawLayer(0xD);
     if (Entries[view].ShowsPlace) {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -2708,11 +2688,8 @@ void cBlackFadeOverlay::renderBack()
             cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
             graphics->SetDrawLayer(0xB);
             graphics->SetTexture(-1, 0);
-            graphics->SetBlendMode(3);
-            gShapeRenderer.Colour.A = rider->FadeAlpha;
-            gShapeRenderer.Colour.R = 1.0f;
-            gShapeRenderer.Colour.G = 1.0f;
-            gShapeRenderer.Colour.B = 1.0f;
+            graphics->SetBlendMode(GM_BLEND_ALPHA);
+            gShapeRenderer.setColour(rider->FadeAlpha, 1.0f, 1.0f, 1.0f);
             graphics->SetDepthMask(0);
             gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
             graphics->SetDepthMask(1);
@@ -4564,7 +4541,7 @@ void cHiScoreRecordOverlay::renderBack()
     } else {
         drawHeader(460.0f);
     }
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetDrawLayer(7);
     char text[2];
     text[0] = gNameEntryCharacters[CursorRow][CursorColumn];
@@ -4890,7 +4867,7 @@ INCLUDE_ASM("ui/overlayman", drawRect__12cSaveOverlayRC5tARGBffff);
 void cSaveOverlay::drawRect(const tARGB& colour, float x, float y, float width, float height)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(colour);
     gShapeRenderer.drawRect(x, y, width, height);
@@ -4902,20 +4879,14 @@ INCLUDE_ASM("ui/overlayman", drawSaving__12cSaveOverlay);
 void cSaveOverlay::drawSaving()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTexture(-1, 0);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawBackdrop(290.0f, 0xE);
     float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.8f;
     float top = 240.0f - height * 0.5f;
     graphics->SetDrawLayer(0xF);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     float bottom = top + height;
     float left = 104.0f;
     float step = 412.0f / 15.0f;
@@ -4934,10 +4905,7 @@ void cSaveOverlay::drawSaving()
         drawBox(BOX_FILLING, left - 1.0f, top, filled, height);
     }
     graphics->SetDrawLayer(0x12);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawBox(BOX_FRAME, 104.0f, top - 0.5f, 412.0f, height);
     cFont* font = cAppMan::TheAppMan->MenuFont;
     unsigned short message[0x100];
@@ -4953,10 +4921,7 @@ void cSaveOverlay::drawSaving()
             width = 320.0f;
         }
     }
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     float boxWidth = width + 10.0f;
     left = 320.0f - boxWidth * 0.5f;
     text.setFont(font);
@@ -5010,8 +4975,8 @@ void cSaveOverlay::drawSaveScreen()
     float y = 480.0f * 0.18f;
     float step = 36.0f; // from one line to the next
     graphics->SetDrawLayer(0xB);
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(0xD);
     gShapeRenderer.setColour(on);
@@ -5079,7 +5044,7 @@ void cSaveOverlay::drawSaveScreen()
     gShapeRenderer.setColour(cMCOverlayManager::mCanDelete ? on : off);
     drawPicture(PICTURE_CIRCLE, x, eraseY, 0, 1.0f, 1.0f);
     if (mState != kMCOverlay_Save) {
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(0.8f, 0.0f, 0.0f, 0.0f);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
@@ -5118,12 +5083,9 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
     }
     text.setAlign(1);
     text.getNumLines();
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     graphics->SetDrawLayer(0x13);
-    graphics->SetBlendMode(2);
+    graphics->SetBlendMode(GM_BLEND_SCALE);
     text.draw(-1, 0);
     int yesPicture;
     int noPicture;
@@ -5143,17 +5105,11 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
         float x = centre - (centre + right + 24.0f + noWidth - (centre - left)) * 0.5f - (centre - left) + centre;
         itemX = x - left;
         drawPicture(yesPicture, itemX, y, 0, 1.0f, 1.0f);
-        gShapeRenderer.Colour.A = 1.0f;
-        gShapeRenderer.Colour.R = 1.0f;
-        gShapeRenderer.Colour.G = 1.0f;
-        gShapeRenderer.Colour.B = 1.0f;
+        gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
         font->textShadowed(1.0f, itemX + 24.0f, 296.0f, yes);
         itemX = x + right;
         drawPicture(noPicture, itemX, y, 0, 1.0f, 1.0f);
-        gShapeRenderer.Colour.A = 1.0f;
-        gShapeRenderer.Colour.R = 1.0f;
-        gShapeRenderer.Colour.G = 1.0f;
-        gShapeRenderer.Colour.B = 1.0f;
+        gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
         font->textShadowed(1.0f, itemX + 24.0f, 296.0f, no);
     } else if (yes || no) {
         const unsigned short* prompt = no;
@@ -5162,10 +5118,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
         }
         itemX = centre - (font->textExtent(prompt, 0, 1.0f) + 24.0f) * 0.5f;
         drawPicture(yesPicture, itemX, y, 0, 1.0f, 1.0f);
-        gShapeRenderer.Colour.A = 1.0f;
-        gShapeRenderer.Colour.R = 1.0f;
-        gShapeRenderer.Colour.G = 1.0f;
-        gShapeRenderer.Colour.B = 1.0f;
+        gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
         font->textShadowed(1.0f, itemX + 24.0f, y + 1.0f, prompt);
     }
 }
@@ -5204,10 +5157,7 @@ void cSaveOverlay::drawMessage(const unsigned short* message)
         text.setLineHeight(text.LineHeight + 4.0f);
     }
     text.getNumLines();
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     text.draw(-1, 0);
 }
 #endif
@@ -5223,8 +5173,8 @@ void cSaveOverlay::drawDeviceSelect()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFont* font = cAppMan::TheAppMan->MenuFont;
     graphics->SetDrawLayer(0xB);
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(-1, 0);
     font->text(640.0f * 0.06f, 480.0f * 0.04f, appText(TitleText), 1.3f);
     for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {

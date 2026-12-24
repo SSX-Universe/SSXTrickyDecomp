@@ -130,8 +130,7 @@ void showCharactersAround(void* scene, int player, int current, int selected)
     module->Characters[(selected + 2) % RIDER_COUNT]->setVisible(true);
     module->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(true);
     module->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(true);
-    cFE3DThing* thing;
-    thing = static_cast<cFE3DThing*>(findByHashName(
+    cFE3DThing* thing = static_cast<cFE3DThing*>(findByHashName(
         &cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[module->PlayerChoices[index].getShown()])));
     if (thing) {

@@ -275,8 +275,7 @@ void cFE3DStateOptions::applyControllerOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
-    cFE3DMenu* menu;
-    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
     if (menu->Selected->ID == kControllerOption_VibrationOn) {
         options->Settings.Player1Vibration = 1;
     } else {
@@ -331,8 +330,7 @@ void cFE3DStateOptions::applyGameOptions()
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    cFE3DMenu* menu;
-    menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits));
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits));
     if (menu->Selected->ID == kGameOption_MilesPerHour) {
         options->Settings.UseMph = 1;
     } else {

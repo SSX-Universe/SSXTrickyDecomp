@@ -1014,7 +1014,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
                     CurrentCell = 0;
                 }
             } else if (CurrentCell == kNumNameEntryCharacters - 1) {
-                CurrentCell = CurrentCell - column;
+                CurrentCell -= column;
             } else {
                 CurrentCell++;
             }
@@ -1567,12 +1567,8 @@ INCLUDE_ASM("fe/fe3dwidgets", clearLines__18cFE3DScrollingText);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::clearLines()
 {
-    int i = 0;
-    if (NumLines > 0) {
-        do {
-            Lines[i] = -1;
-            i++;
-        } while (i < NumLines);
+    for (int i = 0; i < NumLines; i++) {
+        Lines[i] = -1;
     }
 }
 #endif
@@ -1679,9 +1675,9 @@ void cFE3DScrollingText::update()
 {
     if (Visible) {
         if (Direction == kScroll_Up) {
-            Offset = Offset + Speed;
+            Offset += Speed;
         } else {
-            Offset = Offset - Speed;
+            Offset -= Speed;
         }
         float step = Font->MaxCharHeight * TextScale + LineSpacing;
         if (step < EA::Math::fAbs(Offset)) {
@@ -1691,9 +1687,9 @@ void cFE3DScrollingText::update()
                 scrollDown();
             }
             if (Offset > 0.0f) {
-                Offset = Offset - step;
+                Offset -= step;
             } else {
-                Offset = Offset + step;
+                Offset += step;
             }
             addNextLine();
         }
