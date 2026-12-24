@@ -9,6 +9,8 @@
 #include "string.h"
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
+
+const char* D_003BB94C = "cd:"; // the disc prefix
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
@@ -927,3 +929,11 @@ void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int
 
 FILE_FILEDEVICE gFileDevice = { 0 };
 char currentdirectory[0x100] = { 0 };
+
+#ifdef SKIP_ASM
+#include "realmemlib.h"
+
+int opcount = 1; // the next operation's count, 1 to 0xFFFFF
+void* (*D_003BB958)(const char* name, int size, int flags) = REAL__MEM_alloc; // the file library's allocator
+int (*D_003BB95C)(void* block) = REAL__MEM_free;                              // and its free
+#endif
