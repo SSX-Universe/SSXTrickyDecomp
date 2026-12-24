@@ -94,8 +94,8 @@ public:
     /* 0x11C */ float TimeWarp;
     /* 0x120 */ float BoostWarp;
     /* 0x124 */ float SpeedBoostSec;
-    /* 0x128 */ float Unknown138;
-    /* 0x12C */ int Unknown13C;
+    /* 0x128 */ float TrickBoostSec; // the seconds left of faster spins (SSX 3 name)
+    /* 0x12C */ int HasTrickBoost; // descriptive name: until the rider lands; the hands glow
     // Descriptive name: The rider's position.
     /* 0x130 */ t4Vector Position; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
     /* 0x140 */ t4Vector Velocity;
@@ -356,7 +356,8 @@ public:
     int func_0011F468();
     // Descriptive name: shortens the rider's speed boost to a time, if it is longer.
     void limitSpeedBoost(float value);
-    void func_0011E930(float value);
+    // Descriptive name: gives the rider faster spins for a time, unless they last longer already.
+    void extendTrickBoost(float value);
     // Descriptive name: sets the event path and the AI path he follows and forgets the place on them.
     void setPaths(cEventPath* first, cAIPath* second);
     // Descriptive name: asks for the good reaction animation, or calls it off.

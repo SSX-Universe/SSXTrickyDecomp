@@ -105,7 +105,7 @@ INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControli);
 #ifdef SKIP_ASM
 void cSpinControl::gainFocus(int previous)
 {
-    if (Unknown138 > 0.0f) {
+    if (TrickBoostSec > 0.0f) {
         cSpinControlState::Unknown76C *= 1.6f;
         cSpinControlState::Unknown770 *= 1.6f;
     }

@@ -177,8 +177,8 @@ void cBoarder::initAlways()
     Unknown100 = -1;
     Unknown450 = t3Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z);
     SpeedBoostSec = 0.0f;
-    Unknown138 = 0.0f;
-    Unknown13C = 0;
+    TrickBoostSec = 0.0f;
+    HasTrickBoost = 0;
     Unknown308 = 0.0f;
     Unknown30C = 0.0f;
     Unknown164 = 0.0f;
@@ -317,9 +317,9 @@ void cBoarder::update()
         if (SpeedBoostSec <= 0.0f) {
             SpeedBoostSec = 0.0f;
         }
-        Unknown138 -= 1.0f / 60.0f;
-        if (Unknown138 <= 0.0f) {
-            Unknown138 = 0.0f;
+        TrickBoostSec -= 1.0f / 60.0f;
+        if (TrickBoostSec <= 0.0f) {
+            TrickBoostSec = 0.0f;
         }
         Unknown5AE0->resolveMotion();
 
@@ -1730,9 +1730,9 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     } else {
         flagEventBoostPowerUp(RiderMetrix.evReset());
     }
-    Unknown5AE0->cBoarderRender::Unknown020.clear();
+    Unknown5AE0->cBoarderRender::HandStreamer.clear();
     Unknown5AE0->cPrewindControl::setUnknown08(0);
-    Unknown5AE0->cBoarderRender::Unknown200.clear();
+    Unknown5AE0->cBoarderRender::BoardStreamer.clear();
     endHighlight();
     if (flag && Model.Loaded) {
         func_00129628();
@@ -2121,12 +2121,12 @@ void cBoarder::limitSpeedBoost(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011E930__8cBoarderf);
+INCLUDE_ASM("ai/boarder", extendTrickBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::func_0011E930(float value)
+void cBoarder::extendTrickBoost(float value)
 {
-    Unknown138 = value < Unknown138 ? Unknown138 : value;
-    Unknown13C = 1;
+    TrickBoostSec = value < TrickBoostSec ? TrickBoostSec : value;
+    HasTrickBoost = 1;
 }
 #endif
 

@@ -361,7 +361,7 @@ int cScriptNode::runCommand()
         PlaySpeedBoost(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case 18:
-        reinterpret_cast<cBoarder*>(Rider)->func_0011E930(command->Args[0].Real);
+        reinterpret_cast<cBoarder*>(Rider)->extendTrickBoost(command->Args[0].Real);
         func_00234308(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case kScript_RunScript:

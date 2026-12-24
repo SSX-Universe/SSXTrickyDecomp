@@ -39,7 +39,7 @@ void cBdrLoad::createTextures(cBoarder* rider, int arg)
 {
     rider->Unknown4838.createTextures();
     if (arg) {
-        rider->Unknown5AE0->Unknown008->LockShadowTexture();
+        rider->Unknown5AE0->Shadow->LockShadowTexture();
     }
 }
 #endif
@@ -145,7 +145,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
                 }
             }
             if (slot->Flags.Unknown0 & 8) {
-                rider->Unknown5AE0->Unknown008->LockShadowTexture();
+                rider->Unknown5AE0->Shadow->LockShadowTexture();
             }
         } else {
             for (int i = 0; i < 5; i++) {

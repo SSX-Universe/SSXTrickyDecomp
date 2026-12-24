@@ -42,7 +42,7 @@ struct tSurfData {
     /* 0x48 */ float SprayGrey; // how much of their colour is lost to grey
     /* 0x4C */ float SprayLighten;
     /* 0x50 */ float SprayOpacity;
-    /* 0x54 */ int SprayBlend; // tBoardSprayBlend
+    /* 0x54 */ int SprayBlend; // eGMBlendMode
     // The strips of snow that the board throws up.
     /* 0x58 */ float StripOpacity;
     /* 0x5C */ float StripTilt; // how far they lean up from the ground

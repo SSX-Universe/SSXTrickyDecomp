@@ -30,8 +30,8 @@ INCLUDE_ASM("ai/motion/airmotion", loseFocus__10cAirMotioni);
 void cAirMotion::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown13C = 0;
-    rider->Unknown138 = 0.0f;
+    rider->HasTrickBoost = 0;
+    rider->TrickBoostSec = 0.0f;
 }
 #endif
 
