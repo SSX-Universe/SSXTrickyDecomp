@@ -100,7 +100,7 @@ public:
     void SetSync(int value);
     // Descriptive name: -1 holds the samples until they are released.
     void SetHold(int value);
-    // Descriptive name. That SPEECH_SetRequest used such an inline is a guess, from its two stores of mPtr.
+    // Descriptive name. That the original had this function is a guess.
     void SetPosition(t4vect* position, void* ptr)
     {
         mPosition = position;

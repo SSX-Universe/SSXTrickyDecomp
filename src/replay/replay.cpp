@@ -217,7 +217,7 @@ cReplayFrame* cReplay::findFreeableFrame(cReplayFrame* frame)
     if (!frame) {
         frame = FirstFrame;
     }
-    // Both searches are written out: with plain conditions the function does not match.
+    // Both searches are written out: with plain conditions it doesn't match.
     frame = frame->Next;
     while (true) {
         if (!frame) {

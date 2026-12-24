@@ -72,8 +72,7 @@ public:
     // Descriptive name: Returns the model with the index, 0 if there is none.
     void* getModel(int index);
 
-    // The tables. Retail has the copies of these in the reverse order.
-    // Descriptive name: Returns the table of patch groups.
+    // Descriptive name: returns the table of patch groups.
     tPS2TGroupData* getTable() { return RefMan.Table; }
     // Descriptive name: Returns the course file's header.
     tResolveFile* getHeader() { return RefMan.Header; }

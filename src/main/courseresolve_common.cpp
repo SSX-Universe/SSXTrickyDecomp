@@ -1525,7 +1525,7 @@ int cCourseRefMan::findObjectByHash(unsigned int key, int* type)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveDebugPrint__FPCce);
 #ifdef SKIP_ASM
-// Prints nothing in the retail build.
+// Prints nothing in the finished game.
 void ResolveDebugPrint(const char*, ...)
 {
 }

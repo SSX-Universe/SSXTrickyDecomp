@@ -220,7 +220,7 @@ void cSnowFallMan::render()
     }
     cRenderView* eye = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView].View;
     t4Vector position = eye->Position - Offset;
-    // The cell the view is in, rounded to the nearest. Not fFloor: retail keeps one register for each of the two floats.
+    // The cell the view is in, rounded to the nearest. Doesn't match with fFloor.
     float cell = position.Vector.X / CellSize + 0.5f;
     float whole = EA::Math::fTrunc(cell);
     if (cell < whole) {

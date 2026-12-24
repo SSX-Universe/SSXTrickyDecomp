@@ -352,8 +352,7 @@ void cStartScreen::drawButtons(int buttons, int centred)
 
 INCLUDE_ASM("main/loadscreens", getText__12cStartScreeni);
 #ifdef SKIP_ASM
-// Descriptive name: a text without the quotation mark in front of it. A function of its own, because getText doesn't
-// match with the test written in place.
+// Descriptive name: a text without the quotation mark in front of it. Written in place, getText doesn't match.
 static inline unsigned short* skipQuote(unsigned short* text)
 {
     if (*text == '"') {
@@ -378,7 +377,7 @@ INCLUDE_ASM("main/loadscreens", createStartScreen__Fv);
 #ifdef SKIP_ASM
 cStartScreenSingle* createStartScreen()
 {
-    // Starts at 0, because retail keeps a second copy of the new screen, which needs it.
+    // Doesn't match without the 0.
     cStartScreenSingle* screen = 0;
     screen = new ("cStartScreenSingle", 0) cStartScreenSingle;
     screen->HasFocus = 0;

@@ -21,9 +21,7 @@ struct tFE3DOutfit {
 };
 // Descriptive name: The seven outfits of each character.
 extern tFE3DOutfit kCharacterOutfits[][7];
-// Descriptive name: one of a character's outfits. The same shape as riderBoard() in main/gamedata.h: retail adds both
-// offsets to each other after the table's address went to the second one, which our compiler only gives through an
-// inline.
+// Descriptive name: one of a character's outfits. An inline function as riderBoard() in main/gamedata.h, for the match.
 inline const tFE3DOutfit& characterOutfit(int character, int outfit)
 {
     return kCharacterOutfits[character][outfit];

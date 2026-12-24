@@ -93,8 +93,7 @@ extern const tCourseEntry kCourseFiles[13] = {
 
 INCLUDE_ASM("util/courseresolve", load__16cCourseResolversPCc);
 #ifdef SKIP_ASM
-// Descriptive name: resolves a loaded model file and gives it the textures of its shape file. Inlined in retail, which tests
-// the status again after the two calls.
+// Descriptive name: resolves a loaded model file and gives it the textures of its shape file.
 inline int resolveModel(cCourseResolvers* models, cCourseResolve* resolve, void* file, const char* shapes, int index)
 {
     int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));

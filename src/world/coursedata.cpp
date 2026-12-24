@@ -157,7 +157,7 @@ void loadCourse(cCourseData* obj, int course)
     char lightmapFile[0x80];
     char lightmapName[0x80];
 
-    // The names of the steps 8 and 13 aren't among retail's strings.
+    // The names of the steps 8 and 13 aren't in the game.
     markLoadStep("InitMap0");
     obj->clearGroups();
     obj->UnknownAC8 = 0;
@@ -367,9 +367,8 @@ void freeCourse(cCourseData* obj, int keepPaths)
 
 INCLUDE_ASM("world/coursedata", loadCourseScripts__FP11cCourseDataPCc);
 #ifdef SKIP_ASM
-// The packed sphere trees and collision meshes of one list of the course's script file.
-// Descriptive names: getSphereTreeList and getPolyModelList. Retail has them inlined: with the element indexed in place,
-// loadCourseScripts falls to 99.9% (the first counting loop adds the index first).
+// Descriptive names: the packed sphere trees and collision meshes of one list of the course's script file. Written in place,
+// loadCourseScripts doesn't match.
 inline tPackedModels* getSphereTreeList(const tCourseScripts* scripts, int index)
 {
     return &scripts->SphereTreeLists[index];
@@ -504,12 +503,12 @@ void loadCourseScripts(cCourseData* obj, const char* name)
                 tPackedMesh* head = reinterpret_cast<tPackedMesh*>(data);
                 int numFaces = head->NumFaces;
                 int numVertices = head->NumVertices;
-                int padding = head->Padding; // needed for the match, 98.6% when read below
+                int padding = head->Padding; // doesn't match when read below
                 data += sizeof(tPackedMesh);
                 mesh->NumFaces = numFaces;
                 mesh->NumVertices = numVertices;
                 mesh->Face = reinterpret_cast<int(*)[3]>(data);
-                // The cursor passes the faces and the padding separately: one step for both falls to 96.2%.
+                // Doesn't match as one step with the padding.
                 data += numFaces * sizeof(int[3]);
                 data += padding;
                 mesh->Vertex = reinterpret_cast<t4Vector*>(data);

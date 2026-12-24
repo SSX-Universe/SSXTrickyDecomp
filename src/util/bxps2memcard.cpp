@@ -37,7 +37,7 @@ extern float kMemCardIconLightDir[3][4];
 extern float kMemCardIconLightColour[3][4];
 extern float kMemCardIconAmbient[4];
 
-// Descriptive names. Static, as retail has both at the very end of the file's .rodata, where the compiler puts such constants.
+// Descriptive names. Static, for the match.
 #ifdef SKIP_ASM
 static const int kSaveFileSizes[4] = { 0x1F788, 0, 0, 0 }; // the icon files' sizes
 static const char kIconSysName[] = "icon.sys"; // the file with the save's title and icons

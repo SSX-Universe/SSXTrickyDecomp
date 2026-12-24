@@ -5,7 +5,7 @@
 #include "realmem.h"
 #include "sound/bankmonitor.h"
 
-// How an asynchronous load ended (the PSP build's DWARF names, via the SSX 3 decomp).
+// How an asynchronous load ended (names of the PSP version).
 enum eAsyncSysEndState {
     keAsyncSysEndState_Complete = 0,
     keAsyncSysEndState_Cancelled = 1,
@@ -15,8 +15,7 @@ enum eAsyncSysEndState {
 // A circular FIFO of ints (SSX 3's cCircBuffer). Size 0x10.
 class cCircBuffer {
 public:
-    // Retail has this string once for every file that includes the header. In the build made of retail's asm those
-    // copies are in the data already, so the body is left out there.
+    // Left out of the build from the original's asm, whose data already has the string's copies.
 #ifdef SKIP_ASM
     cCircBuffer(int Size)
     {

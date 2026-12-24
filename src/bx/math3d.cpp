@@ -10,14 +10,14 @@ const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);
 
-// The coefficients of the arc sine's polynomial, for fASin and fATan. In small data, as in retail. Descriptive name.
+// Descriptive name: the coefficients of the arc sine's polynomial, for fASin and fATan. In small data, for the match.
 float kASinCoeff[4] __attribute__((section(".sdata"))) =
     { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif
 
 INCLUDE_ASM("bx/math3d", toMatrix__C5tPose);
 #ifdef SKIP_ASM
-// The rotation as a matrix, moved to the position. `return m` is g++'s named return value: retail fills the matrix in place.
+// The rotation as a matrix, moved to the position. Doesn't match without the named return value.
 t4Matrix tPose::toMatrix() const return m
 {
     float x2 = Q.X + Q.X;
@@ -380,5 +380,5 @@ float EA::Math::fATan(float x)
 
 INCLUDE_ASM("bx/math3d", _GLOBAL_$I$_8t3Matrix$Identity);
 
-// Retail's copy of multiplyQuats (math/quat.h).
+// The copy of multiplyQuats (math/quat.h).
 INCLUDE_ASM("bx/math3d", func_002512C0__FRC5tquatT0);

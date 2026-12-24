@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// Retail's file has the menus' header: the one type name in its .rodata is cErrorMenu's.
+// Nothing here uses it, but the original has it, for the type name of cErrorMenu.
 #include "util/menu.h"
 #include "util/surfprop.h"
 #endif

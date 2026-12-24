@@ -1,7 +1,7 @@
 #ifndef UTIL_MENU_H
 #define UTIL_MENU_H
 
-// No #pragma interface here: in retail the units that include this header end with cErrorMenu's type name.
+// No #pragma interface here, for the match.
 
 #include "common.h"
 #include "render/graphicstypes.h"
@@ -47,7 +47,7 @@ enum tMIGainFocus {
     MIGF_FromOutside = 2,
 };
 
-// The classes are in retail's order: util/menu writes their inline members in the reverse of it.
+// The order of the classes matters for the match.
 
 // One line of a menu (SSX 3's names).
 class cMenuItem {
@@ -71,7 +71,7 @@ public:
     void activate(int active);
     int isLocked();
     void lock(int locked);
-    cFont* getFont(); // inline, behind cMenuSys
+    cFont* getFont(); // defined behind cMenuSys
     void setID(int id) { ID = id; }
     int getID() { return ID; }
     int getKey();
@@ -105,7 +105,7 @@ public:
     void checkFocus();
     int getFocus();
     cMenuItem* getFocusItem();
-    cFont* getFont(); // inline, behind cMenuSys
+    cFont* getFont(); // defined behind cMenuSys
     cMenuSys* getMenuSys() { return MenuSys; }
     void nextFocus();
     void prevFocus();

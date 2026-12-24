@@ -588,7 +588,7 @@ INCLUDE_ASM("bx/asyncbigfile", func_0023D0C8__FPv);
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D108__FPv);
 
-// The match needs these after the functions: the static initialiser is named after the first global that a file defines.
+// After the functions, for the match: the static initialiser is named after the first global of the file.
 int gBigFileMutex = 0;
 int gBigFileUsers = 0;
 tBigFileRequest gBigFileRequests[MAX_BIG_FILE_REQUESTS] = { { 0 } };

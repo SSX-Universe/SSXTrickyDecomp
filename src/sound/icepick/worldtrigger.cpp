@@ -188,7 +188,7 @@ void GetAudioVolumeTriggers(void* worldSound, int instance, int& trigger0, int& 
 
     for (int j = 0; j < numVolumes; j++) {
         int trigger;
-        // Retail tests the first volume's type here; every case reads the same word.
+        // The first volume's type, in the original too.
         switch (volumes[0]->m_eType) {
         case kAUDIO_VOLUME_SPHERE:
             trigger = volumes[j]->m_eTrigger;

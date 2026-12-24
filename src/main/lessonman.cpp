@@ -567,7 +567,7 @@ INCLUDE_ASM("main/lessonman", drawTrickMenu__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
-    cGameData& data = gGameData; // retail takes its address here, before the first call
+    cGameData& data = gGameData; // doesn't match without the reference
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(6);

@@ -117,7 +117,7 @@ class cCrowdSys : public cSpeechSys {
 public:
     cCrowdSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode);
     ~cCrowdSys();
-    tCrowdLevelData* CROWD_GetData(int intensity) { return &CrowdData[intensity]; } // SSX 3's name (inline there)
+    tCrowdLevelData* CROWD_GetData(int intensity) { return &CrowdData[intensity]; } // SSX 3's name
     // Overrides of slots 5 and 6 of cBankMonitor's vtable.
     virtual void BANKMONITOR_DestroyAll();
     virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback) { cBankMonitor::BANKMONITOR_DestroyAll(Callback); }

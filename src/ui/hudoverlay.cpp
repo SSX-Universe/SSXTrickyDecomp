@@ -545,7 +545,7 @@ cHUDOverlay::cHUDOverlay()
     case kGameModeCircuitShowoff:
         MediumParts |= HUD_SHOWOFF_PARTS;
         if (cAppMan::TheAppMan->getGame()->AI->NumberOfPlayersAllocated +
-                cAppMan::TheAppMan->Game->AI->Unknown84 == 2) {
+                cAppMan::TheAppMan->Game->AI->NumberOfExtraPlayers == 2) {
             HighParts |= HUD_SHOWOFF_PARTS;
         } else {
             HighParts |= HUD_SHOWOFF_PARTS | HUD_MEDAL;

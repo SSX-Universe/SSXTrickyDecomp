@@ -48,7 +48,7 @@ INCLUDE_ASM("animation/skelsequence", blendAngles__FRC8t3VectorT0R8t3Vectorf);
 #ifdef SKIP_ASM
 void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
 {
-    // The match needs the name.
+    // Doesn't match without the name.
     t3Vector turn = getShortestTurn(from, to);
     out = from + amount * turn;
 }
@@ -172,7 +172,7 @@ static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-// Descriptive names: the components, for writing and for reading. mixJoints needs them to match.
+// Descriptive names: the components, for writing and for reading. mixJoints doesn't match without them.
 static inline float& refX(t3Vector& v)
 {
     return v.Vector.X;

@@ -4,9 +4,8 @@
 #include "common.h"
 #include "sound/bankmanager.h"
 
-// Picks the sound bank and patch per play-options level. Tricky's chain has it between cBankManager and cMidiSys,
-// with the vtable pointer at 0x4 like every class of the chain. Only the members used by decompiled code are
-// declared.
+// Picks the sound bank and patch per play-options level. Tricky has it between cBankManager and cMidiSys. Only the members
+// used by decompiled code are declared.
 class cBankSys : public cBankManager {
 public:
     cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode);

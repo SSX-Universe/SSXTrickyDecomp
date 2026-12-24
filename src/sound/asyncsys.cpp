@@ -16,8 +16,7 @@ INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 // waiting requests are dropped too. Then the next load is started.
 void cAsyncSys::DoCancel(bool bAll)
 {
-    // The first pop is written out, with these names, in SSX 3's source (sound/asyncsys); retail does not lay it out
-    // like the inline Pop of the other three, which gives 95.7% here.
+    // Written out, as in SSX 3 (sound/asyncsys): with Pop, as the other three, it doesn't match.
     int userHandle = -1;
     {
         cCircBuffer* queue = &mUserHandle;
@@ -198,10 +197,11 @@ void cAsyncSys::ASYNCSYS_Cancel(int userHandle)
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Update__9cAsyncSys);
 #ifdef SKIP_ASM
-// Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the
-// user, the request leaves the queues and the next load starts. A failed status cancels the request.
-// ASYNCFILE_getstatus: 0 still loading, 1 done, anything else failed. Each memory type has its own status switch
-// and queue-pop tail (PSP); the compiler merges the two tails. The case -1 label is needed for retail's <= 0 test.
+// Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the user, the request
+// leaves the queues and the next load starts. A failed status cancels the request.
+// ASYNCFILE_getstatus: 0 still loading, 1 done, anything else failed. Each memory type has its own switch and pops (as on the
+// PSP).
+// Doesn't match without the case -1.
 void cAsyncSys::ASYNCSYS_Update()
 {
     if (!mBusy) {
@@ -306,8 +306,7 @@ INCLUDE_ASM("sound/asyncsys", func_00209B98);
 
 INCLUDE_ASM("sound/asyncsys", func_00209BD8);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// After the functions, for the match: the static initialiser is named after the first global of the file.
 class cAsyncSys;
 class cBankManager;
 cAsyncSys* gpAsyncSys = 0;

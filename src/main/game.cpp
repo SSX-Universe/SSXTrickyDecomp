@@ -426,7 +426,7 @@ void cGame::updateViews()
         setMatrix(translation, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
                   -position.Vector.X, -position.Vector.Y, -position.Vector.Z, 1.0f);
         t4Matrix view = basis * translation;
-        t4Matrix& matrix = view; // retail reads three of the rows back through this address, not from the stack
+        t4Matrix& matrix = view; // doesn't match without the reference
         matrix.transpose();
         Views[i].View.Matrix = matrix;
         Views[i].View.HalfFieldOfView = bracket(0.054831136f, shot->FieldOfView * 0.5f, 1.3962634f);
@@ -1030,8 +1030,7 @@ INCLUDE_ASM("main/game", gainFocus__11cGameModule);
 
 INCLUDE_ASM("main/game", func_00182070);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// After the functions, for the match: the static initialiser is named after the first global of the file.
 // The buckets of each pass, in tBucket's numbers (bx/bxobjnode.h): first the scenery, the effects and the scripted
 // objects, then the lesson, the riders' control and the riders. 4 and 10 stay empty in a race.
 int kUpdateBuckets[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };

@@ -208,7 +208,7 @@ void startReplayCamera(int on, int player)
     gReplayCameraRider = 0;
     if (on) {
         cAI* ai = cAppMan::TheAppMan->Game->AI;
-        if (player >= ai->NumberOfPlayersAllocated + ai->Unknown84) {
+        if (player >= ai->NumberOfPlayersAllocated + ai->NumberOfExtraPlayers) {
             player = 0;
         }
         setReplayCamera(0.0f, 0.0f, 10.0f, 1.0f, ai->Players[player]->AIIndex, 0);

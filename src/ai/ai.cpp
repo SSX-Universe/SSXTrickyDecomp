@@ -133,7 +133,7 @@ INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 // Creates the pads' inputs, a player or a computer rider for each entry of the roster, and starts the models' loading.
 void cAI::InitPlayers()
 {
-    NumberOfPlayersAllocated = NumberOfComputersAllocated = Unknown84 = NumberOfRidersAllocated = 0;
+    NumberOfPlayersAllocated = NumberOfComputersAllocated = NumberOfExtraPlayers = NumberOfRidersAllocated = 0;
     for (int i = 0; i < 4; i++) {
         Inputs[i] = new ("Controller", 0) cInput;
     }
@@ -1556,11 +1556,11 @@ INCLUDE_ASM("ai/ai", __6cPreAIi);
 
 INCLUDE_ASM("ai/ai", __tf6cPreAI);
 
-INCLUDE_ASM("ai/ai", func_00114BA8__3cAI);
+INCLUDE_ASM("ai/ai", getNumAllPlayers__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BB8__3cAI);
+INCLUDE_ASM("ai/ai", getNumRidersWithoutExtra__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BC8__3cAI);
+INCLUDE_ASM("ai/ai", getNumPadPlayers__3cAI);
 
 INCLUDE_ASM("ai/ai", getEventTimer__3cAI);
 

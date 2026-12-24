@@ -10,7 +10,7 @@
 
 class cController;
 class cBankMonitorInstance;
-// Called for each monitored sound bank instance (the SSX 3 decomp's type).
+// Called for each monitored sound bank instance (SSX 3's type).
 typedef void (cController::*tSndPlayCallback)(cBankMonitorInstance*, float);
 
 // The delay effect's settings, one per level (SSX 3's cDelayOpts). Size 0x10.
@@ -25,15 +25,13 @@ struct cDelayOpts {
 #define SNDOPTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define SNDOPTS_FMAX(a, b) ((a) < (b) ? (b) : (a))
 
-// A stack of play options. Tricky's sound classes derive from each other in a plain chain (cSoundSys, which
-// introduces the virtuals, sits at 0x0 and its vtable pointer at 0x4), so the members start at 0x8. The
-// members are those of SSX 3's cSndPlayOpts at 4 bytes further on, and end at 0x80: Tricky has no
-// mCloseOnEnd and no two-player members. Only the members used by decompiled code are named.
+// A stack of play options (SSX 3's cSndPlayOpts, without mCloseOnEnd and the two-player members). Tricky's sound classes derive
+// from each other in a plain chain. Only the members used by decompiled code are named.
 class cSndPlayOpts : public cSoundSys {
 public:
     cSndPlayOpts(eSOUNDDEF_MODE mode);
     ~cSndPlayOpts();
-    // The members from here to OPTS_CloseOnEnd are inline and work on the current level (SSX 3's names and order).
+    // The members from here to OPTS_CloseOnEnd work on the current level (SSX 3's names and order).
     int OPTS_Instance() { return mInst; }
     SNDPLAYOPTS* OPTS_Current() { return &mCurrent[mInst]; }
     const void* OPTS_GetPos() { return mPosition[mInst]; }

@@ -50,7 +50,7 @@ struct tAudioVolumeAmbient : public tAudioVolume {
     /* 0x14 */ float m_fRadius;
 };
 
-// What tInstanceAudio points to (SSX 3 has a word more in front; the name is the SSX 3 decomp's).
+// What tInstanceAudio points to (SSX 3 has a word more in front; the name is SSX 3's).
 struct tInstanceAudioData {
     /* 0x0 */ int CollisionTrigger; // descriptive name: the tAudioTrigger of a collision with the instance
     /* 0x4 */ int NumVolumes;
