@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "input/input.h"
+#include "input/padcache.h"
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
@@ -24,6 +25,57 @@
 #include "ui/overlaydefaults.h"
 
 // The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
+#endif
+
+INCLUDE_ASM("ai/player", __10cPadRumbleP10cPadDevice);
+#ifdef SKIP_ASM
+cPadRumble::cPadRumble(cPadDevice* pad)
+{
+    Pad = pad;
+    Unknown4 = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("ai/player", addHit__10cPadRumbleRC8t4VectorT1);
+#ifdef SKIP_ASM
+// A hit against a surface: the faster it is, the longer the small motor runs.
+void cPadRumble::addHit(const t4Vector& velocity, const t4Vector& normal)
+{
+    float level = bracket(0.0f, velocity * normal * -1.3888888f, 2.0f);
+    if (level > 0.3f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
+        Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, level * 1.6666666f, 0.1f) * 60.0f));
+    }
+    if (Unknown4 < level) {
+        Unknown4 = level;
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/player", addAmount__10cPadRumblef);
+#ifdef SKIP_ASM
+void cPadRumble::addAmount(float amount)
+{
+    if (amount > 0.5f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
+        Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
+    }
+    Unknown4 = bracket(Unknown4, amount + 0.8f, 2.0f);
+}
+#endif
+
+INCLUDE_ASM("ai/player", update__10cPadRumble);
+#ifdef SKIP_ASM
+void cPadRumble::update()
+{
+    if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
+        Pad->setLargeMotor(2, Unknown4 > 1.0f ? 1.0f : Unknown4);
+        Unknown4 = Unknown4 * 0.98333335f - 0.025f;
+        if (Unknown4 <= 0.0f) {
+            Pad->setLargeMotor(-1, 0.0f);
+        }
+    } else {
+        Pad->setLargeMotor(-1, 0.0f);
+    }
+}
 #endif
 
 INCLUDE_ASM("ai/player", __7cPlayerii);
@@ -619,7 +671,7 @@ void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("ai/player", _GLOBAL_$I$__7cPlayerii);
+INCLUDE_ASM("ai/player", _GLOBAL_$I$__10cPadRumbleP10cPadDevice);
 
 INCLUDE_ASM("ai/player", func_00153538__7cPlayeri);
 

@@ -573,3 +573,4 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
 | `tu_0014F608` | `src/intersect/overlapman` | descriptive | cOverlapMan and its pools; SSX 3 has intersect/overlaplist; joined |
 | `tu_0014FA00` | `src/intersect/overlapman` | descriptive | cOverlapMan and its pools; SSX 3 has intersect/overlaplist; joined |
+| `tu_00150670` | `src/object/broadphasebox` | descriptive | cBroadPhaseBox; the second half (cPadRumble) is in `src/ai/player` |

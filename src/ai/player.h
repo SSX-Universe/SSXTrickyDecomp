@@ -1,7 +1,7 @@
 #ifndef AI_PLAYER_H
 #define AI_PLAYER_H
 
-#include "_Unknown/tu_00150670.h"
+#include "math/vector.h"
 #include "ai/boarderhandler.h"
 #include "replay/frame.h"
 #include "replay/recordheader.h"
@@ -11,6 +11,22 @@ class cInput;
 class cPadDevice;
 class cReplayCache;
 union tComputerInput;
+
+// The pad rumble of a player (SSX 3 keeps its two levels in cPlayer itself).
+// Descriptive name: The pad rumble of a player.
+class cPadRumble {
+public:
+    cPadRumble(cPadDevice* pad);
+    // Descriptive name: adds a hit to the rumble, by the speed into the surface.
+    void addHit(const t4Vector& velocity, const t4Vector& normal); // a hit
+    // Descriptive name: adds an amount to the rumble, up to 2.
+    void addAmount(float amount);
+    // Descriptive name: passes the rumble's level to the pad and lets it fade.
+    void update(); // passes the level to the pad and lets it fade
+
+    /* 0x0 */ cPadDevice* Pad;
+    /* 0x4 */ float Unknown4; // the rumble's level
+};
 
 class cPlayerState : public cReplayRecordHeader {
 public:

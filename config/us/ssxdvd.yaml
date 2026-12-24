@@ -143,8 +143,8 @@ segments:
       - [0x3e6c0, cpp, object/railmannode]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
       - [0x50608, cpp, intersect/overlapman]  # descriptive
-      - [0x51670, cpp, _Unknown/tu_00150670]
-      - [0x51e38, cpp, ai/player]
+      - [0x51670, cpp, object/broadphasebox]  # descriptive
+      - [0x51a70, cpp, ai/player]
       - [0x547d0, cpp, object/rollermodifier]
       - [0x55578, cpp, ai/trickdefs]  # descriptive
       - [0x55688, cpp, ai/trickinfo]  # descriptive
