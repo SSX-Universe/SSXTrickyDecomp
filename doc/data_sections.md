@@ -129,8 +129,6 @@ Not moved yet, and why:
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
 - `libgcc/ctors`: the toolchain's table of the C++ runtime's 7 exception-frame tables (0x348678), which stays assembly.
-- `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
-  one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
 - The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
   a gap before them, so they could be `spchpick`'s, `spchdata`'s or another file's.
 - Bytes that nothing reads: 0x348904 (12), 0x34F038 (192) and 0x3505F8 (144, not all zero).

@@ -147,6 +147,6 @@ struct tCamModeName {
     int Mode;
     const char* Name;
 };
-extern tCamModeName D_00336608[8]; // in _Unknown/tu_001731F8
+extern tCamModeName D_00336608[8]; // in camera/bxcamera
 
 #endif /* CAMERA_BXCAMERA_H */

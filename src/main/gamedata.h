@@ -795,7 +795,7 @@ struct tHiScoreRecord {
     /* 0x8 */ tRecordTable* Part;
     /* 0xC */ tRecordEntry* Entry;
 };
-// Descriptive name: The records the riders of the race have beaten. In _Unknown/tu_00166840.
+// Descriptive name: The records the riders of the race have beaten. In main/gamedatarecords.
 extern tHiScoreRecord gBeatenRecords[5];
 
 // A record of the table at 0x332F28 (0x1C bytes).
