@@ -89,11 +89,6 @@ INCLUDE_ASM("_Unknown/tu_0026FE50", __tf23cListFE3DFindHashNameOp);
 INCLUDE_ASM("_Unknown/tu_0026FE50", _$_23cListFE3DFindHashNameOp);
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", _$_14cUnknown270218);
-#ifdef SKIP_ASM
-cUnknown270218::~cUnknown270218()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270238);
 

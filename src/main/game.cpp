@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "game.h"
 #include "gamedelete.h"
 #include "main/game.h" // first: retail's name strings have cGameState before the rider's classes
 #include "main/loadmodules.h"
@@ -983,22 +982,8 @@ INCLUDE_ASM("main/game", func_00181D28__5cGame);
 INCLUDE_ASM("main/game", func_00181D40__5cGamei);
 
 INCLUDE_ASM("main/game", restoreViews__5cGame);
-#ifdef SKIP_ASM
-void cGame::restoreViews()
-{
-    Unknown298 = Unknown294;
-    divideScreen(this);
-}
-#endif
 
 INCLUDE_ASM("main/game", useOneView__5cGame);
-#ifdef SKIP_ASM
-void cGame::useOneView()
-{
-    Unknown298 = 1;
-    divideScreen(this);
-}
-#endif
 
 INCLUDE_ASM("main/game", getUsualNumViews__5cGame);
 
