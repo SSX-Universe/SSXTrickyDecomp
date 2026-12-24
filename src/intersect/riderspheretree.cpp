@@ -119,7 +119,7 @@ void cBoarderSphereTree::Update()
     Spheres[15].Center = middle + -70.0f * direction;
     Spheres[16].Center = middle + 45.0f * direction;
     Spheres[17].Center = middle + -45.0f * direction;
-    for (int i = 0; i < Count; i++) { // empty in retail too
+    for (int i = 0; i < Count; i++) { // the game has this empty loop
     }
 }
 #endif
@@ -149,8 +149,7 @@ void cBoarderSphereTree::ApplyTransform(const t4Matrix& matrix)
 
 INCLUDE_ASM("intersect/riderspheretree", getMassProperties__FPC18cBoarderSphereTreeRfR8t4VectorPf);
 #ifdef SKIP_ASM
-// Adds up a boarder's collision spheres: their mass, its centre and the inertia matrix about it.
-// Descriptive name: adds up the mass, the centre and the inertia of a rider's spheres.
+// Descriptive name: adds up the mass of a rider's collision spheres, and works out its centre and the inertia about it.
 void getMassProperties(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia)
 {
     mass = 0.0f;
@@ -384,10 +383,9 @@ bool cBoarderSphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, co
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00237480__18cBoarderSphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
+INCLUDE_ASM("intersect/riderspheretree", IsTriFrontCollision__18cBoarderSphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
 #ifdef SKIP_ASM
-// IsTriCollision for a tree whose centre must be in front of the triangle.
-bool cBoarderSphereTree::func_00237480(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+bool cBoarderSphereTree::IsTriFrontCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
                                       t4Vector& overlap, t4Vector& ipos)
 {
     float dist = n * (boundCen - a);
@@ -475,8 +473,8 @@ bool cBoarderSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector&
 
 INCLUDE_ASM("intersect/riderspheretree", IsBoxCollision__18cBoarderSphereTreeRC8t3VectorT1R8t4VectorT3);
 #ifdef SKIP_ASM
-// Tests the box against the bounding sphere, then once more for each active sphere (retail passes the bounding
-// sphere again each time), keeping the deepest hit.
+// Tests the box against the bounding sphere, then once more for each active sphere, keeping the deepest hit. The
+// repeated test uses the bounding sphere as well, which looks like a mistake of the game's.
 bool cBoarderSphereTree::IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& ipos)
 {
     t4Vector position;
@@ -505,10 +503,10 @@ bool cBoarderSphereTree::IsBoxCollision(const t3Vector& bMin, const t3Vector& bM
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_002387D8__18cBoarderSphereTreeRC8t4VectorfR8t4VectorT3);
+INCLUDE_ASM("intersect/riderspheretree", IsSphereCollision__18cBoarderSphereTreeRC8t4VectorfR8t4VectorT3);
 #ifdef SKIP_ASM
-// The first active sphere the given sphere touches; overlap gets the push out of it and position the contact point.
-bool cBoarderSphereTree::func_002387D8(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& position)
+// overlap gets the push out of the sphere and position the contact point.
+bool cBoarderSphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& position)
 {
     t4Vector diff;
     float rad = radius + boundRad;

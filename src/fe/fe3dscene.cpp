@@ -738,9 +738,9 @@ cFE3D::cFE3D(int firstTime)
     IdleFrames = 0;
     cAppMan::TheAppMan->LoadStep = 0;
     Video = 0;
-    gGameData.Unknown3710 = 0;
+    gGameData.IsReplayLoaded = 0;
     if (firstTime) {
-        gGameData.Unknown3260 = tUnknown3260_1;
+        gGameData.NextScreen = NEXT_INTRO;
     }
     gAnimBankMan.init(0x7D3E8);
     Running = 0;
@@ -845,7 +845,7 @@ void cFE3D::gainFocus()
     for (int i = 0; i < 2; i++) {
         Inputs[i]->VibrationFrames = 10;
     }
-    if (gGameData.Unknown3260 == tUnknown3260_1) {
+    if (gGameData.NextScreen == NEXT_INTRO) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
         intro->setNextScreen(gpStartState);
@@ -856,7 +856,7 @@ void cFE3D::gainFocus()
         static_cast<cFE3DStateVideo*>(Video)->setNextScreen(intro);
         Video->onCreateScreen();
         StateStack.push(Video);
-        gGameData.Unknown3260 = tUnknown3260_2;
+        gGameData.NextScreen = NEXT_FRONT_END;
     } else {
         StateStack.push(gpStartState);
     }
@@ -885,7 +885,7 @@ void cFE3D::Init()
         setKeyRepeat(Inputs[i], 0);
     }
     markLoadStep("cFE3DInput[]");
-    gAnimBankMan.loadMode(0, 1, 0, 0);
+    gAnimBankMan.loadMode(kAnimBanks_FrontEnd, 1, 0, 0);
     markLoadStep("LoadAnimBankSet");
     cAppMan::TheAppMan->LoadStep = 3;
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
@@ -914,7 +914,7 @@ void cFE3D::Init()
     markLoadStep("FE World");
     cAppMan::TheAppMan->LoadStep = 5;
     new ("FogMan", 0) cFogObjMan(4);
-    cAppMan::TheAppMan->Pictures->func_001F1580();
+    cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     markLoadStep("Init FE Shapes");
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
     markLoadStep("Load FE ShapeFile");
@@ -1024,14 +1024,14 @@ void cFE3D::Init()
     }
     markLoadStep("FE Audio");
     cAppMan::TheAppMan->LoadStep = 9;
-    switch (gGameData.Unknown3260) {
-    case tUnknown3260_10:
+    switch (gGameData.NextScreen) {
+    case NEXT_RIDER_SETUP:
         startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
         // falls through
-    case tUnknown3260_1:
-    case tUnknown3260_2:
-    case tUnknown3260_4:
-    case tUnknown3260_8:
+    case NEXT_INTRO:
+    case NEXT_FRONT_END:
+    case NEXT_RACE:
+    case NEXT_UNKNOWN_8:
         gpStartState = new ("f3stttl", 0) cFE3DStateTitle;
         break;
     }
@@ -1109,7 +1109,7 @@ void cFE3D::unknownSlot5()
     VideoStreams->update();
     if (Leaving) {
         if (Leaving == 1) {
-            if (gGameData.Unknown3710 == 1) {
+            if (gGameData.IsReplayLoaded == 1) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
             } else if (gGameData.Roster.Mode == kGameModeLesson) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
@@ -1190,7 +1190,7 @@ void cFE3D::startRace()
         gGameData.Roster.Count = NumPlayers;
         break;
     default:
-        gGameData.Roster.Count = gGameData.Options.Settings.Unknown16B0;
+        gGameData.Roster.Count = gGameData.Options.Settings.MaxBoarders;
         break;
     }
     gGameData.setupRoster();
@@ -1263,7 +1263,7 @@ INCLUDE_ASM("fe/fe3dscene", isBackFromRace__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::isBackFromRace()
 {
-    return (gGameData.Unknown3260 & (tUnknown3260_1 | tUnknown3260_2)) == 0;
+    return (gGameData.NextScreen & (NEXT_INTRO | NEXT_FRONT_END)) == 0;
 }
 #endif
 

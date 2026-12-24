@@ -13,7 +13,7 @@
 
 // Descriptive name: The events getEventsInRange found.
 extern tPathEventNode* gEventsInRange[];
-extern int kEventTypeToUID[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
+extern int kEventTypeToUID[32]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
@@ -68,7 +68,7 @@ INCLUDE_ASM("path/basepath", populateNode__5cPathPcPQ25cPath9tPathNode);
 void cPath::populateNode(char* data, tPathNode* node)
 {
     pathREAD_t3Vector(&node->Dir, data);
-    pathREAD_float(&node->Len, data + 0xC);
+    pathREAD_float(&node->Len, data + sizeof(t3Vector));
 }
 #endif
 
@@ -81,7 +81,7 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
     pathREAD_tInt32(&uid, data);
     data += 4;
     node->Type = PE_Null;
-    for (int i = 0; i < 0x20; i++) {
+    for (int i = 0; i < 32; i++) {
         if (kEventTypeToUID[i] == uid) {
             node->Type = static_cast<tPathEventType>(i);
             break;
@@ -203,7 +203,6 @@ t4Vector cPath::getPathHeading(float distance)
 
 INCLUDE_ASM("path/basepath", findEvent__5cPathii);
 #ifdef SKIP_ASM
-// The first event of a type with an argument, or 0.
 tPathEventNode* cPath::findEvent(int type, int arg)
 {
     tPathEventNode* event = Events;
@@ -218,7 +217,6 @@ tPathEventNode* cPath::findEvent(int type, int arg)
 
 INCLUDE_ASM("path/basepath", findEvent__5cPathi);
 #ifdef SKIP_ASM
-// The first event of a type, or 0.
 tPathEventNode* cPath::findEvent(int type)
 {
     tPathEventNode* event = Events;
@@ -321,12 +319,8 @@ INCLUDE_ASM("path/basepath", getLength__C5cPath);
 float cPath::getLength() const
 {
     float len = 0.0f;
-    int i = 0;
-    if (NumNodes > 0) {
-        do {
-            len += Nodes[i].Len;
-            i++;
-        } while (i < NumNodes);
+    for (int i = 0; i < NumNodes; i++) {
+        len += Nodes[i].Len;
     }
     return len;
 }
@@ -371,13 +365,10 @@ bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 
 INCLUDE_ASM("path/basepath", _GLOBAL_$I$initPath__5cPathPc);
 #ifdef SKIP_ASM
-// Descriptive name: a colour the file makes, unused here.
+// Descriptive names: colours that the file makes and doesn't use.
 static const t3Vector BasePathMagenta = t3Vector(1.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector BasePathPurple = t3Vector(0.5f, 0.0f, 0.5f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector BasePathBlue = t3Vector(0.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector BasePathDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
@@ -400,7 +391,7 @@ INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The ID of each event type in the path data (SSX 3's kEventTypeToUID).
-int kEventTypeToUID[0x20] = {
+int kEventTypeToUID[32] = {
     -1, 0, 1, 2, 3, 4, 5, 6,
     7, 8, 9, 10, 11, 12, 13, 14,
     15, 16, 17, 18, 19, 20, 21, 22,

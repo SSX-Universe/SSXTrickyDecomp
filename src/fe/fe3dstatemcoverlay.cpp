@@ -368,7 +368,7 @@ void cFEStateMCOverlay::callbackReadStart()
         readFile(mFileCursor, reinterpret_cast<char*>(&Unknown4A4), sizeof(Unknown4A4));
         break;
     case kMCFileType_Replay: {
-        void* block = gGameData.Unknown36FC;
+        void* block = gGameData.ReplayFile;
         Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
         readFile(mFileCursor, static_cast<char*>(block), sizeof(tRaceRoster));
@@ -390,7 +390,7 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
         Unknown488 = false;
         int checksum = roster->Checksum;
         roster->Checksum = 0;
-        int sum = func_002CE04C(roster, sizeof(tRaceRoster));
+        int sum = MEM_checksum(roster, sizeof(tRaceRoster));
         Unknown4A0 += sizeof(tRaceRoster);
         if (sum != checksum) {
             return 0;
@@ -415,7 +415,7 @@ int cFEStateMCOverlay::callbackReadEnd()
     case kMCFileType_Settings: {
         int checksum = Unknown4A4.Checksum;
         Unknown4A4.Checksum = 0;
-        if (func_002CE04C(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
+        if (MEM_checksum(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
             return 0;
         }
         cGameData* table = &gGameData;
@@ -427,7 +427,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         break;
     }
     case kMCFileType_Replay: {
-        char* data = static_cast<char*>(gGameData.Unknown36FC);
+        char* data = static_cast<char*>(gGameData.ReplayFile);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
         int size = checkSum->Size;

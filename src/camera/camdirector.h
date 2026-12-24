@@ -13,13 +13,20 @@ enum tCamCueType {
     kCue_Path = 0x4,
     kCue_ChaseNear = 0x5,
     kCue_ChaseFar = 0x6,
+    kCue_Hold = 0x7,
     kCue_RandomScript = 0xA,
     kCue_CallScript = 0xB,
     kCue_Restart = 0xD,
     kCue_StartScene = 0xE,
     kCue_StopScene = 0xF,
+    kCue_EndPreraceAmbience = 0x11,
+    kCue_StartPreraceAmbience = 0x12,
     kCue_Fade = 0x17,
+    kCue_LeanFully = 0x18,
+    kCue_LeanNormally = 0x19,
     kCue_StopAfterFinish = 0x1B,
+    kCue_IgnoreRegions = 0x1E,
+    kCue_WaitForAnimation = 0x1F,
     kCue_Stop = 0x20,
     kCue_Narrate = 0x21,
     kCue_StopNarrator = 0x22,
@@ -66,7 +73,7 @@ struct tCamDirectorData {
     /* 0x370 */ int Count;
 };
 
-// The camera script of a name (RTTI name; vtable 0x380200).
+// The camera script of a name.
 class CamDirector : public cOfflineObject {
 public:
     CamDirector(const char* name);

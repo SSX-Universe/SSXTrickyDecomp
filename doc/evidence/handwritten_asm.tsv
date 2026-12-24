@@ -5,13 +5,13 @@ address	name	unit	hand-written part	signs	checked by
 001C0C70	vif1IntcHandler__Fi	render/bxps2intc	sync and ei at the end	ei, which the compiler doesn't generate; the rest is compiled code	w05
 002576A8	LoadBasis__17cPatchTessellatorPC8t4Matrix	render/vu0patch	the whole function but its return	lqc2 of $vf1 to $vf16 in order, straight from the argument; ctc2.ni, two vnop and vcallmsr, which the compiler doesn't generate; the assembler moves the vcallmsr into the delay slot of the compiled return	w06
 00257780	GetVi1__17cPatchTessellator	render/vu0patch	the cfc2.i	cfc2.i (reads $vi1, waiting for the microprogram), which the compiler doesn't generate; the return is compiled code	w06
-002C2660	func_002C2660	shape/cmn/shplongname	the whole function	still asm; nop in the delay slot of jr after a load the compiler would put there; the next function starts right after it, off the 8-byte boundary every compiled function has	w15
+002C2660	SHAPE_count	shape/cmn/shplongname	the whole function	still asm; nop in the delay slot of jr after a load the compiler would put there; the next function starts right after it, off the 8-byte boundary every compiled function has	w15
 002C266C	SHAPE_pointer__FPvi	shape/cmn/shpsubs	the whole function	still asm; starts off the 8-byte boundary; the assembler bgeu macro (sltu into $1); $9 and $11 used while $2, $3 and $6-$8 stay free	w15
 002C2694	SHAPE_name	shape/cmn/shpsubs	the whole function	still asm; the assembler bgeu macro (sltu into $1); the unaligned store swr before swl; $9 and $11 used while $2, $3, $7 and $8 stay free	w15
-002CE04C	func_002CE04C__FPCvi	mem/memvalid	the whole function	still asm; $9-$14 used while $6-$8 stay free in a leaf; loop unrolled four times with its state swapped between $2 and $3; a nop in the delay slot of the byte loop's entry branch and after a load	w15
+002CE04C	MEM_checksum__FPCvi	mem/memvalid	the whole function	still asm; $9-$14 used while $6-$8 stay free in a leaf; loop unrolled four times with its state swapped between $2 and $3; a nop in the delay slot of the byte loop's entry branch and after a load	w15
 002CE114	MEM_copy	realcore/system/cmn/memcopy	the whole function	still asm; loop copying four quadword registers (lq/sq); the same bgez test twice in a row, twice; a second entry point past the return, looped with j	w15
-002CF7E0	func_002CF7E0	realcore/system/ps2/inittmr	the whole function	still asm; saves all 32 FPU registers in order through $2 with sd; no compiler code around it	w15
-002CF8E8	func_002CF8E8	realcore/system/ps2/inittmr	the whole function	still asm; loads all 32 FPU registers in order through $2 with ld; no compiler code around it	w15
+002CF7E0	savefloatregs	realcore/system/ps2/inittmr	the whole function	still asm; saves all 32 FPU registers in order through $2 with sd; no compiler code around it	w15
+002CF8E8	loadfloatregs	realcore/system/ps2/inittmr	the whole function	still asm; loads all 32 FPU registers in order through $2 with ld; no compiler code around it	w15
 002D9510	DTSENC_copyblock	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
 002D9570	DTSENC_s16tofloat	snd/ps2/dtsencoder	the whole function	VU0 and MMI loop (pextlh, psraw, qmtc2, vitof0), its counter and pointer steps interleaved with the vector stores	w16
 002D95F0	DTSENC_window4	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16

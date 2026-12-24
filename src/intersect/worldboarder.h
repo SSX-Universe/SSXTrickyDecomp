@@ -34,12 +34,14 @@ public:
     // Tests against the active spheres; they fill in the overlap and the contact position (SSX 3 names).
     bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
                         t4Vector& ipos);
-    bool func_00237480(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
+    // Descriptive name: IsTriCollision, but only when the tree's centre is in front of the triangle.
+    bool IsTriFrontCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
                        t4Vector& ipos);
     bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
                               t4Vector& overlap, t4Vector& ipos);
     bool IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& ipos);
-    bool func_002387D8(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& position);
+    // Descriptive name: the first active sphere that the given sphere touches.
+    bool IsSphereCollision(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& position);
     void Draw() const;
 
     /* 0x00 */ const t4Matrix* Bones;
@@ -60,7 +62,7 @@ public:
     virtual void Transform(const t4Matrix& matrix);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
-    virtual bool func_0025D7A8(const t4Vector& normal, float t);
+    virtual bool IsIgnored(const t4Vector& normal, float t);
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                           t4Vector& point, t4Vector& hitNormal, float& param) const;
     virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
@@ -70,23 +72,23 @@ public:
                           float* param) const;
     // The last slot: cWorldIntersectType has no virtual destructor.
     virtual ~cWorldBoarder() {}
-    // Descriptive names. boardercollide's and wipeoutmotion's calls are expanded in line in retail; this class's file has
-    // the out-of-line copies (0x257C80, 0x257C88), which nothing calls.
-    void setUnknown2E0(const t4Vector& vector)
+    // Descriptive names, as the members they set.
+    void setIgnoredNormal(const t4Vector& vector)
     {
-        Unknown2D0 = 1;
-        Unknown2E0 = vector;
+        HasIgnoredNormal = true;
+        IgnoredNormal = vector;
     }
-    void setUnknown2F0(int value) { Unknown2F0 = value; }
+    void setFrontOnly(int value) { FrontOnly = value; }
 
     /* 0x50 */ cBoarderSphereTree* st;
     /* 0x54 */ cBoarderSphereTree* origSt;
     /* 0x58 */ char Unknown58[8];
     /* 0x60 */ cBoarderSphereTree localTree;
-    /* 0x2D0 */ int Unknown2D0;
+    // Descriptive names, from here on.
+    /* 0x2D0 */ int HasIgnoredNormal;
     /* 0x2D4 */ char Unknown2D4[0xC];
-    /* 0x2E0 */ t4Vector Unknown2E0;
-    /* 0x2F0 */ int Unknown2F0;
+    /* 0x2E0 */ t4Vector IgnoredNormal; // surfaces that face about this way don't count: the ground a rider stands on
+    /* 0x2F0 */ int FrontOnly;          // hit triangles only when the rider's middle is in front of them
 };
 
 #endif /* INTERSECT_WORLDBOARDER_H */

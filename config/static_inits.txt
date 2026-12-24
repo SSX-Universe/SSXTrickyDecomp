@@ -6,12 +6,12 @@
 # random suffix. A unit with a public global gets its name from that global: name the retail symbol to suit instead.
 # The rule renames nothing else, and the function must still match by its own code and bytes (tools/check_func.py).
 # configure.py reads this file: run it again after an edit. Game units only (the 991111b compile).
-path/pathempty1 func_00196B18
-path/pathempty2 func_00196BE8
-path/pathempty3 func_00196C50
-path/pathempty4 func_00196CB8
-path/pathempty5 func_00196D88
-path/pathempty6 func_00196E58
+path/patheditor1 func_00196B18
+path/patheditor2 func_00196BE8
+path/patheditor3 func_00196C50
+path/patheditor4 func_00196CB8
+path/patheditor5 func_00196D88
+path/patheditor6 func_00196E58
 camera/camempty1 func_001790B8
 camera/camempty2 func_00179138
 camera/camempty3 func_001791B8

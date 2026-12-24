@@ -145,7 +145,8 @@ struct tUnknown205080Unknown20 {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4; // an offset in the model's data
 };
-// The header of a model in its file (SSX 3's names; its layout is a little different): offsets in the data that follows, then counts.
+// The header of a model in its file (SSX 3's names; its layout is a little different): offsets in the data that follows, then
+// counts.
 struct tMdfModelHeader {
     /* 0x00 */ char Name[0x10];
     /* 0x10 */ int Unknown10; // where its data starts in the archive's

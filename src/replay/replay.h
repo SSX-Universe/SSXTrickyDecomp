@@ -6,7 +6,7 @@
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 
-class cAIUnknownRefItem;
+struct tInstanceRecord;
 
 class cBoarder;
 
@@ -423,7 +423,8 @@ public:
     /* 0x40F8 */ tReplayCacheSave* WriteCacheSave; // the cache header to save next (SSX 3 name)
 };
 
-// Reads a reference as the readReplayInstance without a node does, and when the saved reference was valid, points the entry at the node with its saved flags.
-cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
+// Reads a reference as the readReplayInstance without a node does, and when the saved reference was valid, points the entry at
+// the node with its saved flags.
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
 
 #endif /* REPLAY_REPLAY_H */

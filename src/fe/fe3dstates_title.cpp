@@ -1271,7 +1271,7 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (FocusedWidget == RiderExtras) {
         static_cast<cFE3DWSingleLineText*>(Credit->Entry)->setAsciiString(kDVDActorNames[next->ID]);
         // A sum rather than an index: retail's addition has the scaled number first and the table's address second.
-        static_cast<cFE3DWSingleLineText*>(Credit->Widget)->setAsciiString((gRiderRecords + next->ID)->Unknown04);
+        static_cast<cFE3DWSingleLineText*>(Credit->Widget)->setAsciiString((gRiderRecords + next->ID)->Name);
         Credit->format();
     }
     if (FocusedWidget == Menu) {
@@ -2092,7 +2092,7 @@ void cFE3DStateVenueSel::onCreateScreen()
     menu->Wrap = 1;
     for (int i = 0; i < 10; i++) {
         tVenueRecord* record = &gVenueRecords[kFrontEndVenueOrder[i]];
-        const char* name = record->Unknown04;
+        const char* name = record->Name;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         VenueEntries[i] = item;

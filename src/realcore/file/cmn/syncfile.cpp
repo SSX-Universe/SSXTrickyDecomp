@@ -2,6 +2,8 @@
 #include "filesys_internal.h"
 
 #ifdef SKIP_ASM
+#include "filesys_state.h"
+
 // A transfer syncblockio runs in blocks; the completion callback updates it. Size 0x24. The names and volatile are EA's
 // (PSP debug info).
 struct SYNC_TRANSFER_OP {
@@ -19,15 +21,14 @@ struct SYNC_TRANSFER_OP {
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 #ifdef SKIP_ASM
-// Partial (97.1%, SN compiler): the order the arguments of io->func are loaded.
 // Called when one block of a syncblockio finishes: advances past the bytes moved and queues the next block of at
-// most 0x8000 bytes, or ends the transfer (on a failure or a short block).
+// most FILEBLOCKSIZE bytes, or ends the transfer (on a failure or a short block).
 void synccallback(int op, int status, void* userdata)
 {
     SYNC_TRANSFER_OP* io = static_cast<SYNC_TRANSFER_OP*>(userdata);
     int size = FILESYS_completeop(op);
     io->fileop = 0;
-    if (status == 1) {
+    if (status == FOPSTATUS_DONE) {
         io->offset += size;
         io->buffer = static_cast<volatile char*>(io->buffer) + size;
         io->result += size;
@@ -39,8 +40,8 @@ void synccallback(int op, int status, void* userdata)
         if (io->amount <= 0) {
             return;
         }
-        if (io->amount > 0x8000) {
-            io->requested = 0x8000;
+        if (io->amount > FILEBLOCKSIZE) {
+            io->requested = FILEBLOCKSIZE;
         } else {
             io->requested = io->amount;
         }
@@ -56,8 +57,7 @@ void synccallback(int op, int status, void* userdata)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", syncblockio__FiiPviiPFiiPviiPv_i);
 #ifdef SKIP_ASM
-// Partial (73.3%, SN compiler): the order io's members are stored.
-// Reads or writes size bytes with op in blocks of at most 0x8000 bytes and waits for the whole transfer.
+// Reads or writes size bytes with op in blocks of at most FILEBLOCKSIZE bytes and waits for the whole transfer.
 // Returns the number of bytes moved.
 int syncblockio(int handle, int offset, void* data, int size, int priority,
                 int (*op)(int, int, void*, int, int, void*))
@@ -72,8 +72,8 @@ int syncblockio(int handle, int offset, void* data, int size, int priority,
     io.requested = size;
     io.buffer = data;
     io.opfunc = op;
-    if (io.requested > 0x8000) {
-        io.requested = 0x8000;
+    if (io.requested > FILEBLOCKSIZE) {
+        io.requested = FILEBLOCKSIZE;
     }
     result = op(handle, offset, const_cast<void*>(io.buffer), io.requested, priority, &io);
     io.fileop = result;
@@ -95,7 +95,7 @@ int FILESYS_opensync(const char* name, int mode, int priority, int* handle)
     int op = FILESYS_open(name, mode, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = FILESYS_opstatus(op) == 1;
+        result = FILESYS_opstatus(op) == FOPSTATUS_DONE;
         *handle = FILESYS_completeop(op);
     } else {
         *handle = 0;
@@ -165,13 +165,13 @@ int func_002C8EF8(int arg0, int arg1, int arg2)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_addbigsync);
 #ifdef SKIP_ASM
-int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle)
+int FILESYS_addbigsync(const char* name, int memFlags, int priority, int* handle)
 {
     int result = 0;
-    int op = FILESYS_addbig(name, arg1, arg2, 0);
+    int op = FILESYS_addbig(name, memFlags, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = FILESYS_opstatus(op) == 1;
+        result = FILESYS_opstatus(op) == FOPSTATUS_DONE;
         *handle = FILESYS_completeop(op);
     } else {
         *handle = 0;
@@ -182,10 +182,10 @@ int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_delbigsync);
 #ifdef SKIP_ASM
-int FILESYS_delbigsync(int handle, int arg)
+int FILESYS_delbigsync(int handle, int priority)
 {
     int result = 0;
-    int op = FILESYS_delbig(handle, arg, 0);
+    int op = FILESYS_delbig(handle, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
         result = FILESYS_completeop(op);
@@ -196,10 +196,10 @@ int FILESYS_delbigsync(int handle, int arg)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_existssync);
 #ifdef SKIP_ASM
-int FILESYS_existssync(const char* name, int arg)
+int FILESYS_existssync(const char* name, int priority)
 {
     int result = 0;
-    int op = FILESYS_exists(name, arg, 0);
+    int op = FILESYS_exists(name, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
         result = FILESYS_completeop(op);

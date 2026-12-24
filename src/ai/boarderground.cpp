@@ -115,7 +115,7 @@ bool cBoarder::updateGround()
         SlipDir = !(Forward - (Forward * GroundNormal) * GroundNormal);
         DigDir = GroundNormal % SlipDir;
         Unknown2B0 = Forward;
-        HitType = tUnknown2E0_3;
+        HitType = kHITTYPE_NONE;
         return false;
     }
     if (SurfaceType != info.Stype) {
@@ -323,7 +323,7 @@ void cBoarder::func_00129628()
     }
     t4Vector center(Model.getSkeleton(Model.PartSkeletons[0])->getMiddle(), 1.0f);
     func_0012AE18(Unknown30C);
-    if (Entry->Unknown78) {
+    if (Entry->WalksWithoutBoard) {
         t4Vector before = RiderMatrix * center;
         rotate(RiderMatrix, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -Unknown168);
         t4Vector after = RiderMatrix * center;
@@ -338,7 +338,7 @@ void cBoarder::func_00129628()
         }
         t4Vector first;
         t4Vector second;
-        if (Entry->Unknown78) {
+        if (Entry->WalksWithoutBoard) {
             if (MotionState == MS_Ground || MotionState == MS_Railslide) {
                 float sine;
                 float cosine;

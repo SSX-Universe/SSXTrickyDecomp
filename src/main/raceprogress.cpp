@@ -17,34 +17,35 @@ extern const int kNumRaceVenues = 8;
 extern const int kNumShowoffVenues = 8;
 extern const int kNumVenues = 10;
 
-// Both tables are the file's own: retail has them behind the type names, where GCC writes constants no other file sees.
-// Descriptive name: The venue of each index.
+// Descriptive name: the venue of each index. The file's own table, as kMedalPoints: retail has both behind the type
+// names, where GCC writes constants that no other file sees.
 const tVenue kVenues[10] = {
     kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
     kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
 };
 #endif
 
-// How the player's rivals are chosen between races: one per rider (descriptive name).
-enum tRivalState { RIVAL_NO, RIVAL_TAKEN, RIVAL_FREE }; // descriptive
+// Descriptive names: whether a rider can still be picked at random as a rival, for each of the three heats and for the
+// whole race.
+enum tRivalState { RIVAL_NO, RIVAL_TAKEN, RIVAL_FREE };
 struct tRivalChoice {
-    /* 0x0 */ tRivalState Unknown0[3]; // per race of the three
-    /* 0xC */ tRivalState UnknownC;
+    /* 0x0 */ tRivalState InHeats[3];
+    /* 0xC */ tRivalState InRace;
 };
 
 #ifdef SKIP_ASM
 // Descriptive name: Which riders can still be chosen as rivals.
-extern tRivalChoice gRivalChoices[12];
+extern tRivalChoice gRivalChoices[RIDER_COUNT];
 
-// Descriptive name: The points of each medal, and of none.
+// Descriptive name: the points of each tMedal.
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
 
-// Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments are
-// constants.
-#define ADD_PRIZE(slot, kind, index)                  \
-    gPrizes[gNumPrizes].Unknown00 = (slot);        \
-    gPrizes[gNumPrizes].Unknown04 = (kind);        \
-    gPrizes[gNumPrizes].Unknown08 = (index);       \
+// Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments
+// are constants.
+#define ADD_PRIZE(player, kind, index)     \
+    gPrizes[gNumPrizes].Player = (player); \
+    gPrizes[gNumPrizes].Kind = (kind);     \
+    gPrizes[gNumPrizes].Index = (index);   \
     gNumPrizes++
 #endif
 
@@ -126,7 +127,7 @@ int getShowoffMedal(int score, int course)
     int index;
     tCourseOrder* order = findShowoffOrder(course, &index);
     for (int i = 0; i < 3; i++) {
-        if (score >= order->Values[i]) {
+        if (score >= order->MedalLimits[i]) {
             return i;
         }
     }
@@ -136,47 +137,47 @@ int getShowoffMedal(int score, int course)
 
 INCLUDE_ASM("main/raceprogress", getRaceMedal__Fi);
 #ifdef SKIP_ASM
-int getRaceMedal(int value)
+int getRaceMedal(int place)
 {
     int medal = kMedalNone;
-    if (value <= kMedalBronze) {
-        medal = value;
+    if (place <= kMedalBronze) {
+        medal = place;
     }
     return medal;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", __14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", __13cWorldCircuit);
 #ifdef SKIP_ASM
-tAIUnknown320C::tAIUnknown320C()
+cWorldCircuit::cWorldCircuit()
 {
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", _$_14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", _$_13cWorldCircuit);
 #ifdef SKIP_ASM
-tAIUnknown320C::~tAIUnknown320C()
+cWorldCircuit::~cWorldCircuit()
 {
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", init__14tAIUnknown320CP11tPlayerSlot);
+INCLUDE_ASM("main/raceprogress", init__13cWorldCircuitP11tPlayerSlot);
 #ifdef SKIP_ASM
-void tAIUnknown320C::init(tPlayerSlot* slot)
+void cWorldCircuit::init(tPlayerSlot* slot)
 {
     Slot = slot;
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = RIVAL_RACE_FIRST;
     Options = gGameData.getOptions();
     Roster = &gGameData.Roster;
-    Results = &gGameData.Unknown3264;
-    Unknown18 = 0.0f;
+    Results = &gGameData.Results;
+    StartBoost = 0.0f;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", isLastCourse__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", isLastCourse__13cWorldCircuit);
 #ifdef SKIP_ASM
 // Whether the course is the last one of its kind of race.
-bool tAIUnknown320C::isLastCourse()
+bool cWorldCircuit::isLastCourse()
 {
     int index;
     if (Roster->Mode == kGameModeCircuitRace) {
@@ -191,30 +192,30 @@ bool tAIUnknown320C::isLastCourse()
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", func_0016BC30__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", hasOpenedUntracked__13cWorldCircuit);
 #ifdef SKIP_ASM
-bool tAIUnknown320C::func_0016BC30()
+bool cWorldCircuit::hasOpenedUntracked()
 {
-    return gPrize7Given;
+    return gUntrackedOpened;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", func_0016BC40__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", hasOpenedPipedream__13cWorldCircuit);
 #ifdef SKIP_ASM
-bool tAIUnknown320C::func_0016BC40()
+bool cWorldCircuit::hasOpenedPipedream()
 {
-    return gPrize6Given;
+    return gPipedreamOpened;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", setup__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", setup__13cWorldCircuit);
 #ifdef SKIP_ASM
-void tAIUnknown320C::setup()
+void cWorldCircuit::setup()
 {
-    for (int i = 0; i < 12; i++) {
-        Values[i] = -1;
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        RivalAnger[i] = -1;
     }
-    Unknown18 = 0.0f;
+    StartBoost = 0.0f;
     if (Roster->Mode == kGameModeCircuitRace) {
         setupRace();
     } else {
@@ -223,50 +224,50 @@ void tAIUnknown320C::setup()
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", resetRivalRace__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", resetRivalRace__13cWorldCircuit);
 #ifdef SKIP_ASM
-void tAIUnknown320C::resetRivalRace()
+void cWorldCircuit::resetRivalRace()
 {
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = RIVAL_RACE_FIRST;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", func_0016BCA8__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", restartHeats__13cWorldCircuit);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016BCA8()
+void cWorldCircuit::restartHeats()
 {
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = RIVAL_RACE_FIRST;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", func_0016BCB0__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", endRace__13cWorldCircuit);
 #ifdef SKIP_ASM
 // Descriptive name: gives the prizes and notes whether there were any. An inline: retail's two calls of addPrizes end
 // in one shared tail, which our compiler only makes if both have the test after them.
-inline void tAIUnknown320C::givePrizes(int before, int after, int medal)
+inline void cWorldCircuit::givePrizes(int oldPoints, int newPoints, int medal)
 {
-    addPrizes(before, after, medal);
+    addPrizes(oldPoints, newPoints, medal);
     if (gNumPrizes) {
         gGameData.HasUnsavedChanges = 1;
     }
 }
 
-void tAIUnknown320C::func_0016BCB0()
+void cWorldCircuit::endRace()
 {
-    gPrize7Given = false;
-    gPrize6Given = false;
+    gUntrackedOpened = false;
+    gPipedreamOpened = false;
     gNumPrizes = 0;
     if ((Roster->Mode != kGameModeCircuitRace && Roster->Mode != kGameModeCircuitShowoff) ||
-        (Roster->Mode == kGameModeCircuitRace && Unknown14 != RIVAL_RACE_LAST)) {
-        givePrizes(0, 0, 3);
+        (Roster->Mode == kGameModeCircuitRace && Heat != RIVAL_RACE_LAST)) {
+        givePrizes(0, 0, kMedalNone);
     } else {
-        int old;
-        int medal = 3;
+        int oldMedal;
+        int medal = kMedalNone;
         if (Roster->Mode == kGameModeCircuitShowoff) {
-            old = Slot->Progress->Unknown24[Roster->Course].A;
-            medal = getShowoffMedal(Results->Records[0].Unknown7C, Roster->Course);
+            oldMedal = Slot->Progress->Courses[Roster->Course].ShowoffMedal;
+            medal = getShowoffMedal(Results->Records[0].TotalPoints, Roster->Course);
         } else {
-            old = Slot->Progress->Unknown24[Roster->Course].B;
+            oldMedal = Slot->Progress->Courses[Roster->Course].RaceMedal;
             for (int i = 0; i < Roster->Count; i++) {
                 if (Roster->Entries[Results->Order[i]].SlotId >= 0) {
                     medal = getRaceMedal(i);
@@ -274,68 +275,68 @@ void tAIUnknown320C::func_0016BCB0()
                 }
             }
         }
-        int gain = kMedalPoints[medal] - kMedalPoints[old];
-        int before = Slot->Progress->Unknown04 + Slot->Progress->Unknown08;
-        if (medal < old) {
+        int gain = kMedalPoints[medal] - kMedalPoints[oldMedal];
+        int oldPoints = Slot->Progress->RacePoints + Slot->Progress->ShowoffPoints;
+        if (medal < oldMedal) {
             if (Roster->Mode == kGameModeCircuitShowoff) {
                 int course = Roster->Course;
-                Slot->Progress->Unknown08 += gain;
-                Slot->Progress->Unknown24[course].A = medal;
+                Slot->Progress->ShowoffPoints += gain;
+                Slot->Progress->Courses[course].ShowoffMedal = medal;
             } else {
                 int course = Roster->Course;
-                Slot->Progress->Unknown04 += gain;
-                Slot->Progress->Unknown24[course].B = medal;
+                Slot->Progress->RacePoints += gain;
+                Slot->Progress->Courses[course].RaceMedal = medal;
             }
             Slot->Progress->ScaledPoints += gain;
-            func_0016D1F8(gain);
-            int most = 0;
+            addRivalPoints(gain);
+            // Never more points than the stats can still take; just as many once every medal is gold.
+            int pointsToMax = 0;
             for (int i = 0; i < 4; i++) {
-                most += gRiderRecords[Slot->Info->Rider].StatScale[i] - Slot->Progress->ScaledStats[i];
+                pointsToMax += gRiderRecords[Slot->Info->Rider].StatScale[i] - Slot->Progress->ScaledStats[i];
             }
-            if (most < Slot->Progress->ScaledPoints) {
-                Slot->Progress->ScaledPoints = most;
+            if (pointsToMax < Slot->Progress->ScaledPoints) {
+                Slot->Progress->ScaledPoints = pointsToMax;
             } else {
-                bool all = true;
+                bool allGold = true;
                 for (int i = 0; i < 8; i++) {
-                    if (Slot->Progress->Unknown24[kCourseOrder[i].Course].B != 0) {
-                        all = false;
+                    if (Slot->Progress->Courses[kCourseOrder[i].Course].RaceMedal != kMedalGold) {
+                        allGold = false;
                         break;
                     }
                 }
-                if (all) {
+                if (allGold) {
                     for (int i = 0; i < 8; i++) {
-                        if (Slot->Progress->Unknown24[kShowoffCourseOrder[i].Course].A != 0) {
-                            all = false;
+                        if (Slot->Progress->Courses[kShowoffCourseOrder[i].Course].ShowoffMedal != kMedalGold) {
+                            allGold = false;
                             break;
                         }
                     }
-                    if (all) {
-                        Slot->Progress->ScaledPoints = most;
+                    if (allGold) {
+                        Slot->Progress->ScaledPoints = pointsToMax;
                     }
                 }
             }
         }
-        givePrizes(before, Slot->Progress->Unknown04 + Slot->Progress->Unknown08, medal);
+        givePrizes(oldPoints, Slot->Progress->RacePoints + Slot->Progress->ShowoffPoints, medal);
     }
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", setupRelations__14tAIUnknown320CiP12tRosterEntryP11tPlayerSlot);
+INCLUDE_ASM("main/raceprogress", setupRelations__13cWorldCircuitiP12tRosterEntryP11tPlayerSlot);
 #ifdef SKIP_ASM
-void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots)
+void cWorldCircuit::setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
             tRosterEntry* entry = &entries[i];
             int rider = entry->Rider;
             int other = entries[j].Rider;
-            int id = entries[j].SlotId;
-            if (id >= 0) {
-                if (Unknown14 != RIVAL_RACE_FIRST && Values[rider] >= 0) {
-                    entry->Opinions[j].Anger = Values[rider];
+            int otherSlotId = entries[j].SlotId;
+            if (otherSlotId >= 0) {
+                if (Heat != RIVAL_RACE_FIRST && RivalAnger[rider] >= 0) {
+                    entry->Opinions[j].Anger = RivalAnger[rider];
                 } else {
-                    entry->Opinions[j].Anger =
-                        slots[gGameData.findSlot(id)].Progress->Values[rider].Anger;
+                    entry->Opinions[j].Anger = slots[gGameData.findSlot(otherSlotId)].Progress->Rivals[rider].Anger;
                 }
             } else {
                 entry->Opinions[j].Anger = gpAggressionManager->getStartAnger(rider, other);
@@ -345,7 +346,7 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
             entries[i].Opinions[j].Relation = gpAggressionManager->getRelation(rider, other);
         }
     }
-    if (Unknown14 == RIVAL_RACE_FIRST) {
+    if (Heat == RIVAL_RACE_FIRST) {
         gpAggressionManager->coolRosterFirstRace(count, entries);
     } else {
         gpAggressionManager->coolRoster(count, entries);
@@ -353,159 +354,161 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", keepRelations__FP14tAIUnknown320CiP12tRosterEntry);
+INCLUDE_ASM("main/raceprogress", keepRelations__FP13cWorldCircuitiP12tRosterEntry);
 #ifdef SKIP_ASM
-void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries)
+void keepRelations(cWorldCircuit* circuit, int count, tRosterEntry* entries)
 {
-    int found = -1;
+    int player = -1;
     int i;
     for (i = 0; i < count; i++) {
         tRosterEntry* entry = &entries[i];
         if (entry->SlotId >= 0) {
-            found = i;
+            player = i;
         }
     }
-    gGameData.findSlot(entries[found].SlotId);
+    gGameData.findSlot(entries[player].SlotId);
     for (i = 0; i < count; i++) {
-        if (i != found) {
-            out->Values[entries[i].Rider] = cAppMan::TheAppMan->Game->AI->Boarders[i]->Slots[found].Unknown10;
+        if (i != player) {
+            circuit->RivalAnger[entries[i].Rider] = cAppMan::TheAppMan->Game->AI->Boarders[i]->Slots[player].Unknown10;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", saveRelations__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", saveRelations__13cWorldCircuit);
 #ifdef SKIP_ASM
-void tAIUnknown320C::saveRelations()
+void cWorldCircuit::saveRelations()
 {
-    int index = gGameData.findSlot(Slot->Id);
-    for (int i = 0; i < 12; i++) {
-        if (Values[i] >= 0) {
-            gGameData.Slots[index].Progress->Values[i].Anger = Values[i];
+    int slot = gGameData.findSlot(Slot->Id);
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        if (RivalAnger[i] >= 0) {
+            gGameData.Slots[slot].Progress->Rivals[i].Anger = RivalAnger[i];
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", nextRace__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", nextRace__13cWorldCircuit);
 #ifdef SKIP_ASM
-tUnknown3260 tAIUnknown320C::nextRace()
+tNextScreen cWorldCircuit::nextRace()
 {
     if (Roster->Mode == kGameModeCircuitRace) {
         if (checkQualified()) {
-            Unknown14 = static_cast<tRivalRace>(Unknown14 + 1);
+            Heat = static_cast<tRivalRace>(Heat + 1);
             setupRace();
-            return tUnknown3260_4;
+            return NEXT_RACE;
         }
     } else {
         func_0016D0A8();
     }
-    Unknown14 = RIVAL_RACE_FIRST;
-    return tUnknown3260_2;
+    Heat = RIVAL_RACE_FIRST;
+    return NEXT_FRONT_END;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", addPrizes__14tAIUnknown320Ciii);
+INCLUDE_ASM("main/raceprogress", addPrizes__13cWorldCircuitiii);
 #ifdef SKIP_ASM
-void tAIUnknown320C::addPrizes(int before, int after, int medal)
+void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
 {
     if (medal != kMedalNone) {
         ADD_PRIZE(Slot->Id, PRIZE_KIND_MEDAL, medal);
     }
+    // Each page of the trick book opens an outfit, and the whole book the last board. First the prizes are listed...
     for (int i = 0; i < 4; i++) {
         if (gGameData.isSlotUsed(i)) {
-            int complete = 0;
-            tRiderProgress* extra = gGameData.getProgress(gGameData.getSlotId(i));
-            tRiderSetup* progress = reinterpret_cast<tRiderSetup*>(&extra->Unknown14);
-            if (progress->isPageComplete(0)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x2)) {
+            int completePages = 0;
+            tRiderProgress* progress = gGameData.getProgress(gGameData.getSlotId(i));
+            tTrickBook* trickBook = &progress->TrickBook;
+            if (trickBook->isPageComplete(0)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 1))) {
                     ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 1);
                 }
             }
-            if (progress->isPageComplete(1)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x4)) {
+            if (trickBook->isPageComplete(1)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 2))) {
                     ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 2);
                 }
             }
-            if (progress->isPageComplete(2)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x8)) {
+            if (trickBook->isPageComplete(2)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 3))) {
                     ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 3);
                 }
             }
-            if (progress->isPageComplete(3)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x10)) {
+            if (trickBook->isPageComplete(3)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 4))) {
                     ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 4);
                 }
             }
-            if (progress->isPageComplete(4)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x20)) {
+            if (trickBook->isPageComplete(4)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 5))) {
                     ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 5);
                 }
             }
-            if (progress->isPageComplete(5)) {
-                complete++;
-                if (complete == 6 && !extra->Unknown20) {
+            if (trickBook->isPageComplete(5)) {
+                completePages++;
+                if (completePages == 6 && !progress->TrickBook.IsComplete) {
                     ADD_PRIZE(i, PRIZE_KIND_TRICK_BOOK_COMPLETED, gGameData.getRiderId(gGameData.getSlotId(i)));
                 }
             }
-            int count = gGameData.countNew(gGameData.getSlotId(i));
-            if (count > 0) {
-                ADD_PRIZE(i, PRIZE_KIND_TRICK_BOOK, count);
+            int newTricks = gGameData.countNew(gGameData.getSlotId(i));
+            if (newTricks > 0) {
+                ADD_PRIZE(i, PRIZE_KIND_TRICK_BOOK, newTricks);
             }
         }
     }
+    // ... then they are opened.
     for (int i = 0; i < 4; i++) {
         if (gGameData.isSlotUsed(i)) {
-            int complete = 0;
-            tRiderProgress* extra = gGameData.getProgress(gGameData.getSlotId(i));
-            tRiderSetup* progress = reinterpret_cast<tRiderSetup*>(&extra->Unknown14);
-            if (progress->isPageComplete(0)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x2)) {
-                    extra->Unknown5C |= 0x2;
+            int completePages = 0;
+            tRiderProgress* progress = gGameData.getProgress(gGameData.getSlotId(i));
+            tTrickBook* trickBook = &progress->TrickBook;
+            if (trickBook->isPageComplete(0)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 1))) {
+                    progress->OpenOutfits |= 1 << 1;
                 }
             }
-            if (progress->isPageComplete(1)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x4)) {
-                    extra->Unknown5C |= 0x4;
+            if (trickBook->isPageComplete(1)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 2))) {
+                    progress->OpenOutfits |= 1 << 2;
                 }
             }
-            if (progress->isPageComplete(2)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x8)) {
-                    extra->Unknown5C |= 0x8;
+            if (trickBook->isPageComplete(2)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 3))) {
+                    progress->OpenOutfits |= 1 << 3;
                 }
             }
-            if (progress->isPageComplete(3)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x10)) {
-                    extra->Unknown5C |= 0x10;
+            if (trickBook->isPageComplete(3)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 4))) {
+                    progress->OpenOutfits |= 1 << 4;
                 }
             }
-            if (progress->isPageComplete(4)) {
-                complete++;
-                if (!(extra->Unknown5C & 0x20)) {
-                    extra->Unknown5C |= 0x20;
+            if (trickBook->isPageComplete(4)) {
+                completePages++;
+                if (!(progress->OpenOutfits & (1 << 5))) {
+                    progress->OpenOutfits |= 1 << 5;
                 }
             }
-            if (progress->isPageComplete(5)) {
-                complete++;
-                if (complete == 6) {
-                    extra->Unknown20 = 1;
-                    if (!(Slot->Progress->Unknown58 & 0x800)) {
-                        Slot->Progress->Unknown58 |= 0x800;
+            if (trickBook->isPageComplete(5)) {
+                completePages++;
+                if (completePages == 6) {
+                    progress->TrickBook.IsComplete = 1;
+                    if (!(Slot->Progress->OpenBoards & (1 << 11))) {
+                        Slot->Progress->OpenBoards |= 1 << 11;
                     }
                 }
             }
         }
     }
-    if (before == after) {
+    if (oldPoints == newPoints) {
         return;
     }
     int rider = Slot->Info->Rider;
@@ -519,8 +522,8 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
                 Options->OpenCourses |= 1 << course;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, course);
             }
-            if (!Slot->Progress->Unknown24[course].C) {
-                Slot->Progress->Unknown24[course].C = 1;
+            if (!Slot->Progress->Courses[course].IsRaceOpen) {
+                Slot->Progress->Courses[course].IsRaceOpen = 1;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_SSX_COURSE, course);
             }
         }
@@ -533,192 +536,192 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
                 Options->OpenCourses |= 1 << course;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, course);
             }
-            if (!Slot->Progress->Unknown24[course].D) {
-                Slot->Progress->Unknown24[course].D = 1;
+            if (!Slot->Progress->Courses[course].IsShowoffOpen) {
+                Slot->Progress->Courses[course].IsShowoffOpen = 1;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_SHOWOFF_COURSE, course);
             }
         }
     }
     int last = kCourseOrder[7].Course;
-    if (Slot->Progress->Unknown24[last].B < 3) {
+    if (Slot->Progress->Courses[last].RaceMedal < kMedalNone) {
         int opened = kVenueUntracked;
         if (!((Options->OpenCourses >> opened) & 1)) {
             Options->OpenCourses |= 1 << opened;
             ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, opened);
-            gPrize7Given = true;
+            gUntrackedOpened = true;
         }
     }
-    if (Slot->Progress->Unknown24[last].A < 3) {
+    if (Slot->Progress->Courses[last].ShowoffMedal < kMedalNone) {
         int opened = kVenuePipedream;
         if (!((Options->OpenCourses >> opened) & 1)) {
             Options->OpenCourses |= 1 << opened;
             ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, opened);
-            gPrize6Given = true;
+            gPipedreamOpened = true;
         }
     }
     if (medal == kMedalGold) {
-        for (int i = 0; i < 12; i++) {
-            int index = kFrontEndRiderOrder[i];
-            if (!((Options->OpenRiders >> index) & 1)) {
-                Options->OpenRiders |= 1 << index;
-                ADD_PRIZE(Slot->Id, PRIZE_KIND_CHARACTER, index);
+        for (int i = 0; i < RIDER_COUNT; i++) {
+            int opened = kFrontEndRiderOrder[i];
+            if (!((Options->OpenRiders >> opened) & 1)) {
+                Options->OpenRiders |= 1 << opened;
+                ADD_PRIZE(Slot->Id, PRIZE_KIND_CHARACTER, opened);
                 break;
             }
         }
     }
-    for (int i = 0; i < 12; i++) {
-        if (after >= riderBoard(rider, i).Unknown0C) {
-            if (!((Slot->Progress->Unknown58 >> i) & 1)) {
-                Slot->Progress->Unknown58 |= 1 << i;
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        if (newPoints >= riderBoard(rider, i).PointsToOpen) {
+            if (!((Slot->Progress->OpenBoards >> i) & 1)) {
+                Slot->Progress->OpenBoards |= 1 << i;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_BOARD, i);
             }
         }
     }
-    int level = -1;
-    if (after >= 240 && before < 240) {
-        level = 0;
+    int rank = -1;
+    if (newPoints >= 240 && oldPoints < 240) {
+        rank = 0;
     }
-    if (after >= 200 && before < 200) {
-        level = 1;
+    if (newPoints >= 200 && oldPoints < 200) {
+        rank = 1;
     }
-    if (after >= 160 && before < 160) {
-        level = 2;
+    if (newPoints >= 160 && oldPoints < 160) {
+        rank = 2;
     }
-    if (after >= 120 && before < 120) {
-        level = 3;
+    if (newPoints >= 120 && oldPoints < 120) {
+        rank = 3;
     }
-    if (after >= 90 && before < 90) {
-        level = 4;
+    if (newPoints >= 90 && oldPoints < 90) {
+        rank = 4;
     }
-    if (after >= 60 && before < 60) {
-        level = 5;
+    if (newPoints >= 60 && oldPoints < 60) {
+        rank = 5;
     }
-    if (after >= 35 && before < 35) {
-        level = 6;
+    if (newPoints >= 35 && oldPoints < 35) {
+        rank = 6;
     }
-    if (after >= 20 && before < 20) {
-        level = 7;
+    if (newPoints >= 20 && oldPoints < 20) {
+        rank = 7;
     }
-    if (after >= 5 && before < 5) {
-        level = 8;
+    if (newPoints >= 5 && oldPoints < 5) {
+        rank = 8;
     }
-    if (after >= 0 && before < 0) {
-        level = 9;
+    if (newPoints >= 0 && oldPoints < 0) {
+        rank = 9;
     }
-    if (level >= 0) {
-        ADD_PRIZE(Slot->Id, PRIZE_KIND_STATUS_LEVEL, level);
-        gGameData.Unknown370C = true;
-        if (level == 0) {
-            Slot->Progress->Unknown5C |= 0x40;
+    if (rank >= 0) {
+        ADD_PRIZE(Slot->Id, PRIZE_KIND_STATUS_LEVEL, rank);
+        gGameData.HasNewRank = true;
+        if (rank == 0) {
+            Slot->Progress->OpenOutfits |= 1 << 6;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", setupEntry__14tAIUnknown320Cii);
+INCLUDE_ASM("main/raceprogress", setupEntry__13cWorldCircuitii);
 #ifdef SKIP_ASM
-void tAIUnknown320C::setupEntry(int index, int rider)
+void cWorldCircuit::setupEntry(int index, int rider)
 {
     if (Slot->Info->Rider != rider) {
-        setupComputer(&gRiderRecords[rider], &Slot->Progress->Values[rider], &Roster->Entries[index]);
+        setupComputer(&gRiderRecords[rider], &Slot->Progress->Rivals[rider], &Roster->Entries[index]);
     } else {
         Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
         setupPlayer(Slot, &Roster->Entries[index]);
-        Roster->Entries[index].StartBoost = Unknown18;
+        Roster->Entries[index].StartBoost = StartBoost;
     }
 }
 #endif
 
-void tAIUnknown320C::func_0016D0A8()
+void cWorldCircuit::func_0016D0A8()
 {
 }
 
-INCLUDE_ASM("main/raceprogress", checkQualified__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", checkQualified__13cWorldCircuit);
 #ifdef SKIP_ASM
-bool tAIUnknown320C::checkQualified()
+bool cWorldCircuit::checkQualified()
 {
-    bool result = Unknown14 != RIVAL_RACE_LAST;
+    bool result = Heat != RIVAL_RACE_LAST;
     for (int i = 0; i < Roster->Count; i++) {
         int rider = Roster->Entries[Results->Order[i]].Rider;
         if (rider == Slot->Info->Rider) {
             if (i == 0) {
-                Unknown18 = 0.83299613f;
+                StartBoost = 0.83299613f;
             } else if (i == 1) {
-                Unknown18 = 0.33362994f;
+                StartBoost = 0.33362994f;
             } else if (i == 2) {
-                Unknown18 = 0.16681497f;
+                StartBoost = 0.16681497f;
             } else {
                 result = false;
             }
         }
         if (i >= 3) {
-            gRivalChoices[rider].UnknownC = RIVAL_TAKEN;
+            gRivalChoices[rider].InRace = RIVAL_TAKEN;
         }
     }
-    if (Unknown14 == RIVAL_RACE_LAST && !gRivalChoices[Slot->Info->Rider].UnknownC) {
+    if (Heat == RIVAL_RACE_LAST && !gRivalChoices[Slot->Info->Rider].InRace) {
         saveRelations();
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", func_0016D1F8__14tAIUnknown320Ci);
+INCLUDE_ASM("main/raceprogress", addRivalPoints__13cWorldCircuiti);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016D1F8(int amount)
+void cWorldCircuit::addRivalPoints(int amount)
 {
     tRiderProgress* extra = Slot->Progress;
-    for (int i = 0; i < 12; i++) {
-        extra->Values[i].Unknown00 += amount;
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        extra->Rivals[i].PointsWon += amount;
     }
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", setupShowoff__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", setupShowoff__13cWorldCircuit);
 #ifdef SKIP_ASM
-void tAIUnknown320C::setupShowoff()
+void cWorldCircuit::setupShowoff()
 {
     Roster->Count = 1;
     Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
     setupPlayer(Slot, &Roster->Entries[0]);
-    Unknown14 = RIVAL_RACE_LAST;
+    Heat = RIVAL_RACE_LAST;
     int index;
     findShowoffOrder(Roster->Course, &index);
-    Roster->Unknown330 = Unknown14 + (index << 16);
+    Roster->HeatAndCourse = Heat + (index << 16);
     gRaceOpening.reset();
-    gRaceOpening.func_00168720(Slot->Info->Rider, Roster->Course, Roster->Mode, 3);
-    gRaceOpening.func_00168B88(Roster);
+    gRaceOpening.chooseForRace(Slot->Info->Rider, Roster->Course, Roster->Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRoster(Roster);
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", setupRace__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", setupRace__13cWorldCircuit);
 #ifdef SKIP_ASM
-void tAIUnknown320C::setupRace()
+void cWorldCircuit::setupRace()
 {
     int index;
     findRaceOrder(Roster->Course, &index);
     Roster->Count = 6;
-    Roster->Unknown330 = Unknown14 + (index << 16);
-    if (Unknown14 == RIVAL_RACE_FIRST) {
-        tRaceRivals others[3];
+    Roster->HeatAndCourse = Heat + (index << 16);
+    if (Heat == RIVAL_RACE_FIRST) {
+        tRaceRivals heatRivals[3];
         for (int i = 0; i < 3; i++) {
             gRaceOpening.reset();
-            gRaceOpening.func_00168720(Slot->Info->Rider, Roster->Course, Roster->Mode, i);
-            others[i] = *gRaceOpening.getRivals();
+            gRaceOpening.chooseForRace(Slot->Info->Rider, Roster->Course, Roster->Mode, i);
+            heatRivals[i] = *gRaceOpening.getRivals();
         }
-        for (int i = 0; i < 12; i++) {
-            gRivalChoices[i].UnknownC = RIVAL_NO;
+        for (int i = 0; i < RIDER_COUNT; i++) {
+            gRivalChoices[i].InRace = RIVAL_NO;
             for (int j = 0; j < 3; j++) {
-                gRivalChoices[i].Unknown0[j] = RIVAL_FREE;
+                gRivalChoices[i].InHeats[j] = RIVAL_FREE;
             }
             for (int j = 0; j < 3; j++) {
-                if (gRiderRecords[i].Unknown00 == Slot->Info->Rider) {
-                    gRivalChoices[i].Unknown0[j] = RIVAL_NO;
+                if (gRiderRecords[i].Rider == Slot->Info->Rider) {
+                    gRivalChoices[i].InHeats[j] = RIVAL_NO;
                 } else {
                     for (int k = 0; k < 5; k++) {
-                        if (gRiderRecords[i].Unknown00 == others[j].Riders[k]) {
-                            gRivalChoices[i].Unknown0[j] = RIVAL_NO;
+                        if (gRiderRecords[i].Rider == heatRivals[j].Riders[k]) {
+                            gRivalChoices[i].InHeats[j] = RIVAL_NO;
                             for (int l = 0; l < j; l++) {
-                                gRivalChoices[i].Unknown0[l] = RIVAL_TAKEN;
+                                gRivalChoices[i].InHeats[l] = RIVAL_TAKEN;
                             }
                             break;
                         }
@@ -728,7 +731,7 @@ void tAIUnknown320C::setupRace()
         }
     }
     gRaceOpening.reset();
-    gRaceOpening.func_00168720(Slot->Info->Rider, Roster->Course, Roster->Mode, Unknown14);
+    gRaceOpening.chooseForRace(Slot->Info->Rider, Roster->Course, Roster->Mode, Heat);
     tRaceRivals* rivals = gRaceOpening.getRivals();
     tRiderId riders[6];
     for (int i = 0; i < 6; i++) {
@@ -741,13 +744,13 @@ void tAIUnknown320C::setupRace()
     riders[place] = Slot->Info->Rider;
     if (rivals->Riders[0] != RIDER_COUNT) {
         riders[place - 1] = rivals->Riders[0];
-        gRivalChoices[rivals->Riders[0]].UnknownC = RIVAL_NO;
-        gRivalChoices[rivals->Riders[0]].Unknown0[Unknown14] = RIVAL_NO;
+        gRivalChoices[rivals->Riders[0]].InRace = RIVAL_NO;
+        gRivalChoices[rivals->Riders[0]].InHeats[Heat] = RIVAL_NO;
     }
     if (rivals->Riders[1] != RIDER_COUNT) {
         riders[place + 1] = rivals->Riders[1];
-        gRivalChoices[rivals->Riders[1]].UnknownC = RIVAL_NO;
-        gRivalChoices[rivals->Riders[1]].Unknown0[Unknown14] = RIVAL_NO;
+        gRivalChoices[rivals->Riders[1]].InRace = RIVAL_NO;
+        gRivalChoices[rivals->Riders[1]].InHeats[Heat] = RIVAL_NO;
     }
     for (int i = 0; i < 5; i++) {
         if (i != 0 && i != 1) {
@@ -756,17 +759,17 @@ void tAIUnknown320C::setupRace()
                 for (int j = 0; j < 6; j++) {
                     if (riders[j] == RIDER_COUNT) {
                         riders[j] = rival;
-                        gRivalChoices[rival].UnknownC = RIVAL_NO;
-                        gRivalChoices[rival].Unknown0[Unknown14] = RIVAL_NO;
+                        gRivalChoices[rival].InRace = RIVAL_NO;
+                        gRivalChoices[rival].InHeats[Heat] = RIVAL_NO;
                         break;
                     }
                 }
             }
         }
     }
-    int weights[12];
-    for (int i = 0; i < 12; i++) {
-        if (!gRivalChoices[i].UnknownC && gRivalChoices[i].Unknown0[Unknown14] == RIVAL_FREE) {
+    int weights[RIDER_COUNT];
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        if (!gRivalChoices[i].InRace && gRivalChoices[i].InHeats[Heat] == RIVAL_FREE) {
             weights[i] = BXrand() % 10000;
         } else {
             weights[i] = -1;
@@ -779,14 +782,14 @@ void tAIUnknown320C::setupRace()
         } else {
             int most = -1;
             tRiderId rider = RIDER_COUNT;
-            for (int j = 0; j < 12; j++) {
+            for (int j = 0; j < RIDER_COUNT; j++) {
                 if (weights[j] > most) {
                     most = weights[j];
                     rider = static_cast<tRiderId>(j);
                 }
             }
             if (rider == RIDER_COUNT) {
-                for (int j = 0; j < 12; j++) {
+                for (int j = 0; j < RIDER_COUNT; j++) {
                     if ((used >> j) & 1) {
                         continue;
                     }
@@ -803,42 +806,41 @@ void tAIUnknown320C::setupRace()
         setupEntry(i, riders[i]);
     }
     setupRelations(Roster->Count, Roster->Entries, Slot);
-    gRaceOpening.func_00168B88(Roster);
+    gRaceOpening.chooseForRoster(Roster);
 }
 #endif
 
 INCLUDE_ASM("main/raceprogress", _GLOBAL_$I$kNumRaceVenues);
 
-// The unit's .data, at the end of the file (doc/data_sections.md).
 #include "main/raceprogress.h"
 
-tRiderId kFrontEndRiderOrder[12] = {
-    (tRiderId)3, (tRiderId)4, (tRiderId)7, (tRiderId)0, (tRiderId)10, (tRiderId)5,
-    (tRiderId)6, (tRiderId)1, (tRiderId)11, (tRiderId)8, (tRiderId)9, (tRiderId)2,
+tRiderId kFrontEndRiderOrder[RIDER_COUNT] = {
+    RIDER_MAC, RIDER_MOBY, RIDER_ELISE, RIDER_EDDIE, RIDER_BRODI, RIDER_ZOE,
+    RIDER_JP, RIDER_KAORI, RIDER_MARISOL, RIDER_PSYMON, RIDER_SEEIAH, RIDER_LUTHER,
 };
 tCourseOrder kCourseOrder[8] = {
-    { (tVenue)0, { 1, 2, 3 } },
-    { (tVenue)1, { 1, 2, 3 } },
-    { (tVenue)2, { 1, 2, 3 } },
-    { (tVenue)3, { 1, 2, 3 } },
-    { (tVenue)4, { 1, 2, 3 } },
-    { (tVenue)8, { 1, 2, 3 } },
-    { (tVenue)5, { 1, 2, 3 } },
-    { (tVenue)11, { 1, 2, 3 } },
+    { kVenueGaribaldi, { 1, 2, 3 } },
+    { kVenueSnowdream, { 1, 2, 3 } },
+    { kVenueElysiumAlps, { 1, 2, 3 } },
+    { kVenueMesablanca, { 1, 2, 3 } },
+    { kVenueMerquryCity, { 1, 2, 3 } },
+    { kVenueTokyoMegaplex, { 1, 2, 3 } },
+    { kVenueAlohaIceJam, { 1, 2, 3 } },
+    { kVenueAlaska, { 1, 2, 3 } },
 };
 tCourseOrder kShowoffCourseOrder[8] = {
-    { (tVenue)0, { 55000, 40000, 25000 } },
-    { (tVenue)1, { 95000, 65000, 35000 } },
-    { (tVenue)2, { 225000, 150000, 75000 } },
-    { (tVenue)3, { 225000, 150000, 75000 } },
-    { (tVenue)4, { 275000, 175000, 125000 } },
-    { (tVenue)8, { 350000, 225000, 100000 } },
-    { (tVenue)5, { 175000, 115000, 75000 } },
-    { (tVenue)11, { 500000, 300000, 150000 } },
+    { kVenueGaribaldi, { 55000, 40000, 25000 } },
+    { kVenueSnowdream, { 95000, 65000, 35000 } },
+    { kVenueElysiumAlps, { 225000, 150000, 75000 } },
+    { kVenueMesablanca, { 225000, 150000, 75000 } },
+    { kVenueMerquryCity, { 275000, 175000, 125000 } },
+    { kVenueTokyoMegaplex, { 350000, 225000, 100000 } },
+    { kVenueAlohaIceJam, { 175000, 115000, 75000 } },
+    { kVenueAlaska, { 500000, 300000, 150000 } },
 };
 
-bool gPrize6Given = false;
-bool gPrize7Given = false;
+bool gPipedreamOpened = false;
+bool gUntrackedOpened = false;
 int gNumPrizes = 0;
 tPrize gPrizes[50] = { { 0 } };
-tRivalChoice gRivalChoices[12] = { { { RIVAL_NO } } };
+tRivalChoice gRivalChoices[RIDER_COUNT] = { { { RIVAL_NO } } };

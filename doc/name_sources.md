@@ -153,7 +153,7 @@ link-order position agree.
 | `tu_0018F020` | the replay (`cReplay` at game+0x40, SSX 3's class: strings "Frame Block", "ReplayCache", "WriteBlock"; same state enumeration; members State, ShowError, ReplayError, Loaded, EndReplay, AutoReplay and the functions isPlayback, startRace, endReplay, startAutoReplay, stopAutoReplay, addCache, removeCache, writeSetup, writeBuffered, clearFrame carry SSX 3's names after the same job and the same tests were found in the asm) | SSX 3 `replay/replay`, `frame`, `frameptr`, `replaycache` (older layout: no vtable on the frame block, cache inline) | `src/replay/` |
 | `tu_00116828` | the rider `cBoarder` (0x5B00 bytes; bases `cBoarderCache` at 0, `cBoarderState` at 0x10; type-info 0x122EB0 names "8cBoarder") | SSX 3 `ai/rider.cpp` (`cRider`); `cBoarderCache` is not SSX 3's `cBeing` | `src/ai/` |
 | `tu_0029F720` | `cFE3DStateOptions` (0x29E920-0x2AAB58; the part before 0x29F720 has no unit yet), then weak copies of `cFE3DWGroup`/`cFE3DWTextEntry` inline code | none (SSX 3's options screens are the 2D `cFEStateOptions*`) | `src/fe/fe3dstates_options.h` |
-| `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cAIUnknownRefMan`, the accessor class of `gCourseData` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
+| `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cCourseRefMan`, the accessor class of `gCourseData` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
 | `tu_001A6BA0` | the in-game overlays: `cOverlayMan` (game+0x38, was `cAIUnknown38`), `cScreenOverlay` base (was `cAIUnknown38Item`), countdown/pop-finish/black-fade/lesson/... overlays. The lesson overlays' base is `cBackdropOverlay` (string `16cBackdropOverlay` in its type-info function 0x1BFFC8, vtable 0x38FB78, ctor 0x1A8900; both lesson `__tf` call it), and the pause, point-distribution, select-next-event and replay overlays derive from `cSaveOverlay` (`12cSaveOverlay`, `__tf` 0x1BFF08, bases `cBackdropOverlay` and `cMCOverlayManager`), neither named by `rtti_extract.py`. `cSaveOverlay` has `cBackdropOverlay` as a virtual base (pointer at 0x42C, backdrop at 0x438 standalone, after the derived data otherwise: 0x820 in the pause overlay). Two more classes found from `__tf` strings: `cSelectNextVenueOverlay` (`23cSelectNextVenueOverlay`, `__tf` 0x1BE088, derives from `cSaveOverlay`) and `cResultsOverlay` (`15cResultsOverlay`, `__tf` 0x1BFD70, base `cBackdropOverlay`) | none (SSX 3 has no overlay classes) | `src/ui/overlayman.h`, `src/ui/backdropoverlay.h`, `src/ui/saveoverlay.h` |
 
 ## Units renamed in the split pass (2026-12-19)
@@ -196,7 +196,7 @@ Headers moved with them: `tu_001A6BA0.h` is `ui/overlayman.h`, `tu_001A6BA0_less
 `tu_001A6BA0_callees.h` is `ui/overlayman_callees.h`, `tu_0014AAA0.h` is `main/lessonman.h`.
 
 Boundary changes: `fe/fe3dstates_options` now starts at 0x29E920 (the RTTI marker's start; the 12 functions
-0x29E920-0x29F720 were an asm gap). `main/courseresolve_common` stays one file: the `cAIUnknownRefMan`
+0x29E920-0x29F720 were an asm gap). `main/courseresolve_common` stays one file: the `cCourseRefMan`
 functions at 0x254970-0x255560 use the layout of `cCourseResolve_Common`'s first four members, so they are
 probably its members, not a second class.
 
@@ -500,7 +500,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 - The `frand(lo, hi)` and `fCeil` helpers SSX 3 has (`bx/bxutil.h`, `eamath.h`) are missing in Tricky's `src/bx/bxutil.h`
   and `src/math`; `setTexIndex`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `setupFlag`
   and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
-- `writeReplayInstance` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
+- `writeReplayInstance` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, tInstanceRecord*, cBxReplayFrame*)`
   (what replay.cpp defines); `cScriptNode::Instance` has that type, and `scriptnode.h`/`railmannode.h` both include it.
 
 ### `object/railmannode` pass 3 (2026-12-19): shared blockers
@@ -722,12 +722,12 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00186BB0` | `src/util/debugmenu` | descriptive | cDebugMenu and the menus it opens |
 | `tu_00196128` | `src/ui/textblock` | descriptive | cTextBlock |
 | `tu_00196990` | `src/path/eventpath` | descriptive | cEventPath |
-| `tu_00196B18` | `src/path/pathempty1` | descriptive | a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left |
-| `tu_00196BE8` | `src/path/pathempty2` | descriptive | as path/pathempty1 |
-| `tu_00196C50` | `src/path/pathempty3` | descriptive | as path/pathempty1 |
-| `tu_00196CB8` | `src/path/pathempty4` | descriptive | as path/pathempty1 |
-| `tu_00196D88` | `src/path/pathempty5` | descriptive | as path/pathempty1 |
-| `tu_00196E58` | `src/path/pathempty6` | descriptive | as path/pathempty1 |
+| `tu_00196B18` | `src/path/patheditor1` | descriptive | probably the path editor, which the release leaves out; which of its files isn't known (fits and doubts: "The path editor's files" below); only the static initialiser of a header's colours is left |
+| `tu_00196BE8` | `src/path/patheditor2` | descriptive | as path/patheditor1 |
+| `tu_00196C50` | `src/path/patheditor3` | descriptive | as path/patheditor1 |
+| `tu_00196CB8` | `src/path/patheditor4` | descriptive | as path/patheditor1 |
+| `tu_00196D88` | `src/path/patheditor5` | descriptive | as path/patheditor1 |
+| `tu_00196E58` | `src/path/patheditor6` | descriptive | as path/patheditor1 |
 | `tu_00198810` | `src/object/animobject` | real | SSX 3 object/animobject; cAnimObjectNode |
 | `tu_0019B0D0` | `src/render/2drender` | real | SSX 3 render/2drender: c2DRender has the same drawing functions |
 | `tu_0019C788` | `src/render/fontload` | descriptive | constructs, loads and frees a cFont; perhaps part of render/font |
@@ -767,6 +767,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E870` | `src/camera/camempty4` | descriptive | as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own |
 | `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188 |
 | `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0 |
+| `tu_00196B18` | `src/path/patheditor1` | descriptive | probably the path editor, which the release leaves out; which of its files isn't known (fits and doubts: "The path editor's files" in doc/name_sources.md); only the static initialiser of a header's colours is left |
 
 ## How the riders get on: `cAggressionManager`, `tOpinion`, `tRiderId`, `tRelation` (2026-12-24)
 
@@ -798,3 +799,42 @@ The names are ours. What shows the meaning:
 - `PrewindSpin`, `PrewindFlip`, `AirAdjRotLR`, `AirAdjRotFB` of the rider (SSX 3's names): the animations they choose are `PWDLEFT` to
   `PWDRIGHT` and `AA_BS` to `AA_FS` for the first of each pair, `PWDBWD` to `PWDFWD` and `AA_BWD` to `AA_FWD` for the second.
 - The columns of the turn, prewind and rail tables are named after the animations in them.
+
+`cCourseConf` (intersect/worldconf.h): all member names are descriptive. The sun, ray and halo settings are the ones
+`cLensFXObjNode` draws with (object/lensfx.cpp), the two far clips are the far planes of one and of several views
+(`func_001C72E8` in object/objnodes.cpp), the mip settings are TEX1's K and L (`cPS2TexMan::UpdateLodSettings`) and the last
+three are used by `cBoarderRender::updateLights`. `Unknown58` and `Unknown7C` are set but never read.
+
+## The records of a loaded course
+
+- `tResolveFile` and `tPS2TGroupData` (`src/ai/airefman.h`) take their member names from the debug strings that
+  `cCourseResolve_Common` prints for each value ("TGroup Width", "TGroup Heigth", "INode Wide" and so on).
+- `tInstanceRecord`, `tParticleInstanceRecord`, `tLightRecord`, `tSplineRecord` and `cSplineSegment` are SSX 3's names;
+  the records hold the same members in the same order.
+- `cCourseRefMan`, `tPS2TGroupEntry`, `tCourseHashTable` and `tCourseObjectKind` are descriptive names.
+
+## The path editor's files: `path/patheditor1` to `path/patheditor6` (2026-12-24)
+
+Six files between `path/eventpath` and `path/basepath` have no code, only static initialisers and the type names of their headers. They
+are probably the path editor, which the release leaves out. The names and their numbers are ours (the link order).
+
+What speaks for it: the debug build of SSX On Tour (PSP, 2005, the same code base as SSX 3) has a path editor in seven files of its path
+folder, `path/patheditcursor`, `event`, `menu`, `node`, `record`, `shape` and `start`. Its line tables name the file of every function,
+so what each file needs is known.
+
+| File | Its headers here | Best fit | What the functions of 2005 use |
+|---|---|---|---|
+| 1 | the camera first, the rider | `patheditcursor` | reads and sets the camera's position |
+| 2 | only `bx/appman` (by its place) | `patheditevent` | little beyond the path and the input |
+| 3 | the AI's states, `camera/camanimation` | `patheditmenu` | weak: nothing in the menus explains camanimation |
+| 4 | the most: rider, AI, camera, sound | `patheditnode` | the riders, the AI and the camera |
+| 5 | the rider | `patheditrecord` | the scores of the rider that records |
+| 6 | the game, the course, `intersect/tree` | `patheditstart` | the only one that asks for the height of the ground |
+
+The doubts:
+
+- The fit supposes that the files were linked in alphabetical order. That holds for the sound folder, but not for ai/control.
+- Six files for seven names: here `patheditshape` is the one without a trace. If it is `patheditevent` instead, 2 to 5 are menu, node,
+  record and shape, which fits about as well. Only 1 and 6 are the same in both.
+- `path/pathbuffersys`, which the build of 2005 has too, belongs in the same place and could be one of the six.
+- The names are four years younger than the game, and Tricky has no text or symbol of a path editor.

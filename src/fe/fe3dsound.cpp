@@ -476,7 +476,7 @@ INCLUDE_ASM("fe/fe3dsound", startMenuMusic__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::startMenuMusic()
 {
-    if (gGameData.getOptions()->Settings.Unknown169C) {
+    if (gGameData.getOptions()->Settings.AutoLoad) {
         gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(gGameData.getOptions()->Settings.SoundMode));
         gpBXAudio->SetCurrVolume(keVolumeControl_Master, gGameData.getOptions()->Settings.MasterVolume);
         gpBXAudio->SetCurrVolume(keVolumeControl_Music, gGameData.getOptions()->Settings.MusicVolume);

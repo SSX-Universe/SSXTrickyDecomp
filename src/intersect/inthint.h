@@ -19,9 +19,9 @@ struct tIntHint {
         mPatch = 0;
         mU = 0;
         mV = 0;
-        Unknown10 = 0xFFFF;
-        Unknown12 = 0xFFFF;
-        Unknown14 = 0xFFFF;
+        GroupIndex = 0xFFFF;
+        INodeIndex = 0xFFFF;
+        PatchIndex = 0xFFFF;
         mFirstTri = false;
         mPrecision = kIntPrecision_Low;
     }
@@ -31,9 +31,10 @@ struct tIntHint {
     /* 0x06 */ unsigned short mV;
     /* 0x08 */ bool mFirstTri;
     /* 0x0C */ tIntPrecision mPrecision;
-    /* 0x10 */ unsigned short Unknown10;
-    /* 0x12 */ unsigned short Unknown12;
-    /* 0x14 */ unsigned short Unknown14;
+    // Descriptive names: where the patch is in the course, 0xFFFF for none.
+    /* 0x10 */ unsigned short GroupIndex;
+    /* 0x12 */ unsigned short INodeIndex;
+    /* 0x14 */ unsigned short PatchIndex; // in the inode's list
 };
 
 #endif /* INTERSECT_INTHINT_H */

@@ -1,0 +1,108 @@
+#ifndef OBJECT_INSTANCERECORD_H
+#define OBJECT_INSTANCERECORD_H
+
+// The records of the instances and models of a loaded course.
+
+#include "math/matrix.h"
+#include "math/vector.h"
+#include "object/animrecord.h"
+#include "object/materialrecord.h"
+#include "object/meshrecord.h"
+
+class cBxObjNode;
+class cControllerNode;
+
+// One mesh of a model, in up to three levels of detail (the resolver's "Mesh LOD HI", "MED" and "LO"). Size 0x18. The offsets are
+// from the record itself, and are resolved to pointers.
+struct tModelMesh {
+    /* 0x00 */ int Parent; // the parent mesh, -1 for none
+    union {
+        /* 0x04 */ int MeshLodHiOffset;
+        /* 0x04 */ tPS2Mesh* MeshLodHi; // 0 for none
+    };
+    union {
+        /* 0x08 */ int MeshLodMedOffset;
+        /* 0x08 */ tPS2Mesh* MeshLodMed;
+    };
+    union {
+        /* 0x0C */ int MeshLodLoOffset;
+        /* 0x0C */ tPS2Mesh* MeshLodLo;
+    };
+    union {
+        /* 0x10 */ int AnimationOffset;
+        /* 0x10 */ tAnimRecord* Animation; // 0 for none
+    };
+    union {
+        /* 0x14 */ unsigned int MatrixOffset; // -1 for the identity matrix
+        /* 0x14 */ const t4Matrix* Matrix; // its place when it has no animation
+    };
+};
+
+// A model (the SSX 3 decomp's tModelRecord has a resource ID, then the mesh count, then the mesh table). The models follow each
+// other, each starting with its length. The names without an m are the resolver's debug strings.
+struct tModelRecord {
+    /* 0x00 */ int Length;
+    /* 0x04 */ int m_iNumMeshes;
+    union {
+        /* 0x08 */ int m_iMeshes; // an offset from the model until the course is resolved
+        /* 0x08 */ tModelMesh* m_Meshes;
+    };
+    union { // the block that its instances are drawn with
+        /* 0x0C */ int m_iMaterialBlock; // the block's number until the course is resolved
+        /* 0x0C */ tMaterialBlockRecord* m_MaterialBlock;
+    };
+    /* 0x10 */ int Flags; // bit 0: a crowd
+    /* 0x14 */ float AnimTime; // the length of its animation in 30ths of a second
+    /* 0x18 */ t3Vector Scale; // of the packed vertices
+    /* 0x24 */ int NumContexts;
+    /* 0x28 */ char Unknown28[4];
+    /* 0x2C */ int NumStrips;
+    /* 0x30 */ int NumStripVerts;
+};
+
+// Descriptive names: bits of tInstanceRecord::m_iFlags. The low half is the state while the course is played.
+enum tInstanceFlags {
+    INST_CAN_BE_HIT = 0x20, // the intersection tests skip an instance without it
+    INST_SOLID = 0x80,      // it pushes back a rider who hits it
+};
+
+// A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
+// larger and laid out differently).
+struct tInstanceRecord {
+    /* 0x00 */ t4Matrix m_fmTransform;
+    /* 0x40 */ t4Matrix Unknown40; // passed to the graphics manager as the model's animation matrices
+    /* 0x80 */ char Unknown80[0x40];
+    // An ID or offset in the file, a pointer once the course is resolved (a union in SSX 3 too: m_ModelID, m_pModel).
+    union {
+        /* 0xC0 */ int m_iModel;
+        /* 0xC0 */ tModelRecord* m_Model;
+    };
+    // Descriptive names: the fences on either side, for a fence. Indices or -1 until the course is resolved, then 0 for none.
+    union {
+        /* 0xC4 */ int PrevInstanceIndex;
+        /* 0xC4 */ tInstanceRecord* PrevInstance;
+    };
+    union {
+        /* 0xC8 */ int NextInstanceIndex;
+        /* 0xC8 */ tInstanceRecord* NextInstance;
+    };
+    /* 0xCC */ t3Vector m_fvMin; // the bounding box
+    /* 0xD8 */ t3Vector m_fvMax;
+    /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
+    /* 0xE8 */ int m_iFlags;
+    /* 0xEC */ struct tInstanceScripts* UnknownEC;
+    union {
+        /* 0xF0 */ int m_iMaterialBlock; // the block's number until the course is resolved
+        /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
+    };
+    /* 0xF4 */ struct tInstanceAudio* Audio; // descriptive name: the sound code's record (sound/icepick/worldsound.h)
+
+    // Descriptive name: where the transform puts the origin.
+    t4Vector getPosition() const
+    {
+        t4Vector position = m_fmTransform.Rows[3];
+        return position;
+    }
+};
+
+#endif /* OBJECT_INSTANCERECORD_H */

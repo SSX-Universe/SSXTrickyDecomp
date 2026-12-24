@@ -239,7 +239,7 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     func_002E9E70();
     sceMpegCreate(&Unknown68, MpegBuffer, 0x168800);
     func_002EA370(&Unknown68, 1, supplyDataCallback, this);
-    while (STREAM_gettable(Stream) < 0x64000 && STREAM_state(Stream) == 1) {
+    while (STREAM_gettable(Stream) < 0x64000 && STREAM_state(Stream) == STREAM_READING) {
         SYNCTASK_run(0);
     }
     SNDplaysetdef(&Unknown40);

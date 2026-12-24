@@ -219,18 +219,18 @@ INCLUDE_ASM("bx/ps2main", bxInit__Fv);
 #ifdef SKIP_ASM
 void bxInit()
 {
-    func_00309088(0);
+    sceSifInitRpc(0);
     sceCdInit(0);
-    func_002E9660(2);
+    sceCdMmode(2);
     debug_printf("Rebooting IOP: IOPRP224.IMG\n");
     while (!ps2sdk__sceSifRebootIop("cdrom0:\\DATA\\MODULES\\IOPRP224.IMG;1")) {
     }
     while (!ps2sdk__sceSifSyncIop()) {
     }
     debug_printf("Done rebooting IOP.\n");
-    func_00309088(0);
+    sceSifInitRpc(0);
     sceCdInit(0);
-    func_002E9660(2);
+    sceCdMmode(2);
     sceFsReset();
     debug_printf("Loading SIO2MAN.IRX\n");
     while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\SIO2MAN.IRX;1", 0, 0) < 0) {

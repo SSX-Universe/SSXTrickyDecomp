@@ -639,8 +639,8 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
     if (numobj.Count > 0) {
         for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
             // Slot 10 gives the instance a controller node drives.
-            int id = reinterpret_cast<cAIUnknownRefItem*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
-                - gCourseData.Resolver.RefMan.Header->Items;
+            int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
+                - gCourseData.Resolver.getInstances();
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }
     }
@@ -1957,9 +1957,9 @@ bool cBxReplayFrame::loadBlock(char** d, tFramePtrSave* ptrsave)
 INCLUDE_ASM("replay/replay", readReplayInstance__FP14cBxReplayFrameT0);
 #ifdef SKIP_ASM
 // Reads a reference from the frame and gives the table entry it names, or 0. The first parameter is unused.
-cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data)
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
-    cAIUnknownRefItem* item = 0;
+    tInstanceRecord* item = 0;
     int id;
     data->read(reinterpret_cast<char*>(&id), 4);
     if (id >= 0) {
@@ -1972,16 +1972,16 @@ cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* da
 INCLUDE_ASM("replay/replay", readReplayInstance__FP14cBxReplayFrameP10cBxObjNodeT0);
 #ifdef SKIP_ASM
 // As readReplayInstance, and when the saved reference was valid, points the entry at the node with its saved flags.
-cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data)
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data)
 {
-    cAIUnknownRefItem* item = 0;
+    tInstanceRecord* item = 0;
     tReplayRefRecord record;
     data->read(reinterpret_cast<char*>(&record), 8);
     if (record.Id >= 0) {
         item = gCourseData.Resolver.RefMan.getInstance(record.Id);
         if (record.Valid) {
-            item->UnknownE4 = node;
-            item->UnknownE8 = (item->UnknownE8 & 0xFFFF0000) | record.Flags;
+            item->m_pActiveNode = static_cast<cControllerNode*>(node);
+            item->m_iFlags = (item->m_iFlags & 0xFFFF0000) | record.Flags;
         }
     }
     return item;
@@ -2008,27 +2008,27 @@ char* func_00192EF8(cBxReplayFrame* unused, cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", writeReplayInstance__FP14cBxReplayFrameP17cAIUnknownRefItemT0);
+INCLUDE_ASM("replay/replay", writeReplayInstance__FP14cBxReplayFrameP15tInstanceRecordT0);
 #ifdef SKIP_ASM
-void writeReplayInstance(cBxReplayFrame* unused, cAIUnknownRefItem* item, cBxReplayFrame* data)
+void writeReplayInstance(cBxReplayFrame* unused, tInstanceRecord* item, cBxReplayFrame* data)
 {
     int id = -1;
     if (item) {
-        id = item - gCourseData.Resolver.RefMan.Header->Items;
+        id = item - gCourseData.Resolver.getInstances();
     }
     data->write(reinterpret_cast<const char*>(&id), 4);
 }
 #endif
 
-INCLUDE_ASM("replay/replay", writeReplayInstance__FP14cBxReplayFrameP10cBxObjNodeP17cAIUnknownRefItemT0);
+INCLUDE_ASM("replay/replay", writeReplayInstance__FP14cBxReplayFrameP10cBxObjNodeP15tInstanceRecordT0);
 #ifdef SKIP_ASM
-void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cAIUnknownRefItem* item, cBxReplayFrame* data)
+void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, tInstanceRecord* item, cBxReplayFrame* data)
 {
     tReplayRefRecord record;
     if (item) {
-        record.Valid = item->UnknownE4 == node;
-        record.Flags = item->UnknownE8;
-        record.Id = item - gCourseData.Resolver.RefMan.Header->Items;
+        record.Id = item - gCourseData.Resolver.getInstances();
+        record.Valid = item->m_pActiveNode == node;
+        record.Flags = item->m_iFlags;
     } else {
         record.Valid = 0;
         record.Id = -1;
