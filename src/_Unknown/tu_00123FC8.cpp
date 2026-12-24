@@ -39,7 +39,7 @@ void cBoarder::checkOpponentCollisions()
     float impulse;
     cBroadPhasePair* pair = Unknown700.Pairs;
     while (pair) {
-        int index = !pair->isSecond(&Unknown700);
+        int index = pair->getOtherIndex(&Unknown700);
         cBxSortObjNode* node = pair->Boxes[index]->Owner;
         if (node->ObjNodeType == 0x3EF) {
             other = static_cast<cBoarderHandler*>(node);
@@ -96,7 +96,7 @@ void cBoarder::checkOpponentCollisions()
                 }
             }
         }
-        pair = pair->Next[pair->isSecond(&Unknown700)];
+        pair = pair->getNext(&Unknown700);
     }
 
     int count = cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders();
