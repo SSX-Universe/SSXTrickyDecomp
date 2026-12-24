@@ -14,6 +14,17 @@
 #include "string.h"
 #include "sound/controller.h"
 
+INCLUDE_ASM("sound/speechsys", findSpeechBank__Fi);
+#ifdef SKIP_ASM
+// The library's request is the address of the sample's record. Nothing plays while a channel is being played out.
+int findSpeechBank(int request)
+{
+    if (gPlayingOutSpeech) {
+        return -1;
+    }
+    return gpSpeechSys->SPEECH_FindBank(reinterpret_cast<tSpeechSample*>(request));
+}
+#endif
 
 INCLUDE_RODATA("sound/speechsys", D_003A0388);
 
@@ -564,7 +575,7 @@ int cSpeechSys::SPEECH_GetStreamHandle(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$LoadSpeechBank__FPCcPv);
+INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$findSpeechBank__Fi);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
