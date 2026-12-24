@@ -966,10 +966,8 @@ cBoarderRender::~cBoarderRender()
 
 INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 #ifdef SKIP_ASM
-t3Vector scaled(const t3Vector& v, float scale);
 
 // `scale * vector` in line over `vector * scale` (0x00102F80), as math/vector.h has it for t4Vector.
-static inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 
 // Updates the rider's lighting and effects, and runs the two particle systems at his feet.
 void cBoarderRender::update()
@@ -1079,7 +1077,7 @@ void cBoarderRender::updateLights()
     t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
     t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
     float amount = world->Unknown80;
-    t3Vector mixed = colour + scaled(target - colour, amount);
+    t3Vector mixed = colour + amount * (target - colour);
     float brightness = world->Unknown90;
     mixed.Vector.X *= brightness;
     mixed.Vector.Y *= brightness;

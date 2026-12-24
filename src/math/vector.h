@@ -289,6 +289,16 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
     return *this;
 }
 
+// Descriptive name: a vector times a number.
+inline t3Vector scaled(const t3Vector& v, float scale);
+// Defined before the function it uses, as the one for t4Vector below: retail has out-of-line copies of scaled in 13 units
+// (the first at 0x102F80), and every caller calls it.
+inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
+inline t3Vector scaled(const t3Vector& v, float scale)
+{
+    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
+}
+
 inline t4Vector operator*(const t4Vector& a, float scale);
 // Every component times scale. Defined before the operator it uses, so GCC keeps a real call to that one: retail has an
 // out-of-line copy of operator*(const t4Vector&, float) in 34 units (the first at 0x102F50), while `vector * float` itself
