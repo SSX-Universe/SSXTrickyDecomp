@@ -655,29 +655,29 @@ int cBXAudio::Surface(cBoarder* rider)
     }
     switch (surface) {
     case 0:
-    case 3:
-    case 4:
+    case eST_Snow_Powder:
+    case eST_Snow_DeepPowder:
         return SOUND_SURFACE_POWDER;
-    case -1:
-    case 1:
+    case eST_Undefined:
+    case eST_Snow_Packed:
     case 7:
     case 8:
     case 20:
         return SOUND_SURFACE_PACK;
-    case 2:
+    case eST_Snow_Loose:
         return SOUND_SURFACE_LOOSE;
-    case 5:
+    case eST_Ice_Surface:
     case 6:
         return SOUND_SURFACE_ICE;
     case 9:
     case 10:
     case 11:
         return SOUND_SURFACE_ROCK;
-    case 12:
+    case eST_Wood_Surface:
         return SOUND_SURFACE_WOOD;
-    case 13:
+    case eST_Metal_Surface:
         return SOUND_SURFACE_METAL;
-    case 14:
+    case eST_Glass_Surface:
         return SOUND_SURFACE_GLASS;
     case 18:
     case 19:

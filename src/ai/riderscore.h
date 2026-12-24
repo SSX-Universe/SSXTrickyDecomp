@@ -139,7 +139,7 @@ struct tRiderStats {
     /* 0x74 */ tTrickNameDef BestTrick; // the trick BestTrickPoints was scored by
     /* 0x7C */ int TotalPoints;
     /* 0x80 */ int Unknown80;
-    /* 0x84 */ int TricksAtLevel[6]; // tricks by the level of their points (func_0019E7A0)
+    /* 0x84 */ int TricksAtLevel[6]; // tricks by the level of their points (getScoreColour)
     /* 0x9C */ char Unknown9C[0x20];
 };
 
