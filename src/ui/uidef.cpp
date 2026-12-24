@@ -16,6 +16,8 @@
 #include "ui/overlaycolours.h"
 #endif
 
+INCLUDE_RODATA("ui/uidef", D_003B5890);
+
 INCLUDE_ASM("ui/uidef", copyMatrix__FP8t4MatrixPC8t4Matrix);
 #ifdef SKIP_ASM
 void copyMatrix(t4Matrix* out, const t4Matrix* in)
