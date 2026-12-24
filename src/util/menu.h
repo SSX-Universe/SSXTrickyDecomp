@@ -64,6 +64,7 @@ struct tRect {
     int W;
     int H;
 };
+// The classes are in retail's order: util/menu writes their inline members in the reverse of it.
 
 // One line of a menu. The vtable pointer sits after the members (GCC 2.x layout). Only what decompiled code
 // uses is declared; the virtual order follows the retail calls (canHaveFocus +0x18, gainFocus +0x30, loseFocus
@@ -91,9 +92,9 @@ public:
     int isLocked();
     void lock(int locked);
     // Names from the SSX 3 decomp's cMenuItem.
-    cFont* getFont(); // inline, at the end of this file
-    int getID() { return ID; }
+    cFont* getFont(); // inline, behind cMenuSys
     void setID(int id) { ID = id; }
+    int getID() { return ID; }
     int getKey();
     // Descriptive name: whether this is the present key of the pad the menu listens to.
     bool isKey(int key);
@@ -127,7 +128,7 @@ public:
     void checkFocus();
     int getFocus();
     cMenuItem* getFocusItem();
-    cFont* getFont(); // inline, at the end of this file
+    cFont* getFont(); // inline, behind cMenuSys
     cMenuSys* getMenuSys() { return MenuSys; }
     void nextFocus();
     void prevFocus();
@@ -146,30 +147,81 @@ public:
     /* 0x114 */ // vtable pointer
 };
 
-// A caption-only line.
-class cNullMenuItem : public cMenuItem {
+// The menu system: a stack of menus, the top one getting input and drawn.
+class cMenuSys {
 public:
-    cNullMenuItem(const char* cap);
-    int canHaveFocus();
-    tRect preRender();
-    void render(tRect rect);
+    cMenuSys();
+    ~cMenuSys();
 
-    void setCaption(const char* caption) { Caption = caption; }
-    void setStateText(const char* state) { State = state; }
+    void init();
+    bool isActive();
+    void activate(int active);
+    int getKey();
+    void setActivePad(int pad);
+    void render();
+    void input();
+    // Descriptive name: whether this is the present key of the pad the menus listen to.
+    bool isKey(int key);
+    // Descriptive name: which buttons of a mask are held on the pad the menus listen to.
+    int getButtons(int mask);
+    // Descriptive name: the pad the menus listen to.
+    int getActivePad();
+    void pushMenu(cMenu* menu);
+    void popMenu();
 
-    /* 0x10 */ const char* Caption;
-    /* 0x14 */ const char* State;
+    /* 0x00 */ int MenuDepth;
+    /* 0x04 */ cMenu* MenuStack[10];
+    /* 0x2C */ int ActivePad;
+    /* 0x30 */ tMenuKeys Key; // SSX 3's type
+    /* 0x34 */ int Active;
+    /* 0x38 */ cFont* Font; // descriptive name
 };
 
-// Empty vertical space between items.
-class cSpaceMenuItem : public cMenuItem {
+inline cFont* cMenu::getFont() { return MenuSys->Font; }
+inline cFont* cMenuItem::getFont() { return Menu->MenuSys->Font; }
+
+// An on/off item showing OnText or OffText.
+class cBoolMenuItem : public cMenuItem {
 public:
-    cSpaceMenuItem(int space);
-    int canHaveFocus();
+    cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off);
+    tMIR input();
     tRect preRender();
     void render(tRect rect);
+    // descriptive names
+    void setValue(bool* flag) { Flag = flag; }
+    void setCaption(const char* caption) { Caption = caption; }
 
-    /* 0x10 */ int Space;  // height in pixels
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ const char* OnText;
+    /* 0x18 */ const char* OffText;
+    /* 0x1C */ bool* Flag;
+    /* 0x20 */ char Unknown20[4]; // from the size; no method uses it
+};
+
+// One entry of a cEnumMenuItem's value list. Lists are terminated by a null Text.
+struct tCFMEnumTag {
+    /* 0x0 */ const char* Text;
+    /* 0x4 */ int Value;
+};
+
+// An item that cycles an int through a list of named values.
+class cEnumMenuItem : public cMenuItem {
+public:
+    cEnumMenuItem();
+    cEnumMenuItem(int id);
+    cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
+    void setEnumTags(int numTags, const tCFMEnumTag* tags) { NumTags = numTags; Tags = tags; }
+    void setEnumTagsNullTerm(const tCFMEnumTag* tags);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    void setEnum(int* value) { Enum = value; }
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ int NumTags;
+    /* 0x18 */ const tCFMEnumTag* Tags;
+    /* 0x1C */ int* Enum;
 };
 
 // Opens another menu when selected.
@@ -215,6 +267,32 @@ public:
     /* 0x14 */ const char* State;  // optional text shown on the right
     /* 0x18 */ int Arg;
     /* 0x1C */ void* Data;
+};
+
+// A caption-only line.
+class cNullMenuItem : public cMenuItem {
+public:
+    cNullMenuItem(const char* cap);
+    int canHaveFocus();
+    tRect preRender();
+    void render(tRect rect);
+
+    void setCaption(const char* caption) { Caption = caption; }
+    void setStateText(const char* state) { State = state; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ const char* State;
+};
+
+// Empty vertical space between items.
+class cSpaceMenuItem : public cMenuItem {
+public:
+    cSpaceMenuItem(int space);
+    int canHaveFocus();
+    tRect preRender();
+    void render(tRect rect);
+
+    /* 0x10 */ int Space;  // height in pixels
 };
 
 // Edits an int between Min and Max.
@@ -289,20 +367,6 @@ public:
     /* 0x30 */ float* Mirror;     // a second float that follows the value
 };
 
-// Edits one channel of a tRGB colour.
-class cColorMenuItem : public cMenuItem {
-public:
-    cColorMenuItem(tRGB* color, int adjust);
-    tMIR input();
-    tRect preRender();
-    void render(tRect rect);
-
-    /* 0x10 */ tRGB* Color;
-    /* 0x14 */ int Adjust;  // 0, 1 or 2: the channel
-    /* 0x18 */ int AccelCount;
-    /* 0x1C */ int AccelDir;
-};
-
 // A line that edits a text buffer. Only the constructors and init are decompiled; input, preRender and render are
 // still asm.
 class cStringMenuItem : public cMenuItem {
@@ -320,17 +384,18 @@ public:
     /* 0x1C */ int Unknown1C;
 };
 
-// A non-selectable line showing a colour swatch and caption.
-class cRGBTitleMenuItem : public cMenuItem {
+// Edits one channel of a tRGB colour.
+class cColorMenuItem : public cMenuItem {
 public:
-    cRGBTitleMenuItem(const char* cap, tRGB* c);
-    int canHaveFocus();
+    cColorMenuItem(tRGB* color, int adjust);
+    tMIR input();
     tRect preRender();
     void render(tRect rect);
-    void setCaption(const char* caption) { Caption = caption; }
 
     /* 0x10 */ tRGB* Color;
-    /* 0x14 */ const char* Caption;
+    /* 0x14 */ int Adjust;  // 0, 1 or 2: the channel
+    /* 0x18 */ int AccelCount;
+    /* 0x1C */ int AccelDir;
 };
 
 class cExpandMenuItem;
@@ -367,6 +432,19 @@ public:
     /* 0x130 */ tRect ItemRect[64];
 };
 
+// A non-selectable line showing a colour swatch and caption.
+class cRGBTitleMenuItem : public cMenuItem {
+public:
+    cRGBTitleMenuItem(const char* cap, tRGB* c);
+    int canHaveFocus();
+    tRect preRender();
+    void render(tRect rect);
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ tRGB* Color;
+    /* 0x14 */ const char* Caption;
+};
+
 // An expandable item editing a whole tRGB colour through three cColorMenuItems.
 class cRGBMenuItem : public cExpandMenuItem {
 public:
@@ -393,84 +471,8 @@ public:
     /* 0x144 */ cPopMenuItem Ok;
 };
 
-// An on/off item showing OnText or OffText.
-class cBoolMenuItem : public cMenuItem {
-public:
-    cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off);
-    tMIR input();
-    tRect preRender();
-    void render(tRect rect);
-    // descriptive names
-    void setValue(bool* flag) { Flag = flag; }
-    void setCaption(const char* caption) { Caption = caption; }
-
-    /* 0x10 */ const char* Caption;
-    /* 0x14 */ const char* OnText;
-    /* 0x18 */ const char* OffText;
-    /* 0x1C */ bool* Flag;
-    /* 0x20 */ char Unknown20[4]; // from the size; no method uses it
-};
-
-// One entry of a cEnumMenuItem's value list. Lists are terminated by a null Text.
-struct tCFMEnumTag {
-    /* 0x0 */ const char* Text;
-    /* 0x4 */ int Value;
-};
-
-// An item that cycles an int through a list of named values.
-class cEnumMenuItem : public cMenuItem {
-public:
-    cEnumMenuItem();
-    cEnumMenuItem(int id);
-    cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
-    void setEnumTags(int numTags, const tCFMEnumTag* tags) { NumTags = numTags; Tags = tags; }
-    void setEnumTagsNullTerm(const tCFMEnumTag* tags);
-    tMIR input();
-    tRect preRender();
-    void render(tRect rect);
-    void setEnum(int* value) { Enum = value; }
-    void setCaption(const char* caption) { Caption = caption; }
-
-    /* 0x10 */ const char* Caption;
-    /* 0x14 */ int NumTags;
-    /* 0x18 */ const tCFMEnumTag* Tags;
-    /* 0x1C */ int* Enum;
-};
-
-// The menu system: a stack of menus, the top one getting input and drawn.
-class cMenuSys {
-public:
-    cMenuSys();
-    ~cMenuSys();
-
-    void init();
-    bool isActive();
-    void activate(int active);
-    int getKey();
-    void setActivePad(int pad);
-    void render();
-    void input();
-    // Descriptive name: whether this is the present key of the pad the menus listen to.
-    bool isKey(int key);
-    // Descriptive name: which buttons of a mask are held on the pad the menus listen to.
-    int getButtons(int mask);
-    // Descriptive name: the pad the menus listen to.
-    int getActivePad();
-    void pushMenu(cMenu* menu);
-    void popMenu();
-
-    /* 0x00 */ int MenuDepth;
-    /* 0x04 */ cMenu* MenuStack[10];
-    /* 0x2C */ int ActivePad;
-    /* 0x30 */ tMenuKeys Key; // SSX 3's type
-    /* 0x34 */ int Active;
-    /* 0x38 */ cFont* Font; // descriptive name
-};
-
 // Descriptive name: The menu system that the debug menu runs in.
 extern cMenuSys gMenuSystem; // the menu system
 
-inline cFont* cMenuItem::getFont() { return Menu->MenuSys->Font; }
-inline cFont* cMenu::getFont() { return MenuSys->Font; }
 
 #endif /* UTIL_MENU_H */

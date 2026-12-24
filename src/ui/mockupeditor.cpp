@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "bx/appman.h"
 #include "_Unknown/tu_00196128.h"
 #include "input/padcache.h"
@@ -10,12 +13,11 @@
 #include "string.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
-#include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
+#include "render/unknown337fe8.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* narrowText(char* dest, const unsigned short* src); // narrows a string
 // Descriptive name: Counts the frames of the selected mock-up item's blinking, 0 to 40.
 extern int gMockupBlinkTimer; // counts the frames of the selected item's blinking, 0 to 40
@@ -647,51 +649,12 @@ void cUnknown1D42F0::func_001D4DE8(int page)
 INCLUDE_ASM("ui/mockupeditor", _GLOBAL_$I$__14cUnknown1D3BB0);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5028__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001D5028(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5040__FPvffiff);
-#ifdef SKIP_ASM
-// The same code as func_00155040.
-void func_001D5040(void* record, float a, float b, int arg, float c, float d)
-{
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
-}
-#endif
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_001D5058(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5098__14cUnknown337FE8ffff);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001D5098(float a, float r, float g, float b)
-{
-    Colour.A = a;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

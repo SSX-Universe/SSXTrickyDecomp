@@ -7,6 +7,7 @@
 #pragma implementation "fe3dstates_options.h"
 #endif
 #include "fe/fe3dstates_options.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dstatemcoverlay.h"
 #include "fe/fe3dtextentry.h"
 #include "realmem.h"

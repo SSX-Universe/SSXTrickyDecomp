@@ -8,7 +8,7 @@
 #include "ai/motionstates.h"
 #include "ai/boarder.h"
 #include "ai/boardercmd.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicstypes.h"
 #include "math/quat.h"
 #include "object/rigidbody.h"
 
@@ -26,8 +26,6 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
-tquat func_001230F0(const tquat& a, const tquat& b); // the product a * b, as multiplyQuats
-t3Vector func_00123208(const t3vect& v, float scale);
 
 struct tBoarderRenderVector {
     tBoarderRenderVector() {}

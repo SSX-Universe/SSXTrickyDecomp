@@ -926,38 +926,20 @@ INCLUDE_ASM("main/game", __tf16cVideoLoadModule);
 INCLUDE_ASM("main/game", setColour__14cUnknown337FE8RC4tRGB);
 
 INCLUDE_ASM("main/game", func_00181A58__Fv);
-#ifdef SKIP_ASM
-void func_00181A58()
-{
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181A60__Fv);
-#ifdef SKIP_ASM
-void func_00181A60()
-{
-}
-#endif
 
 INCLUDE_ASM("main/game", __tf21cReplayEndRaceHandler);
 
-void func_00181AB8()
-{
-}
+INCLUDE_ASM("main/game", func_00181AB8__Fv);
 
-void func_00181AC0()
-{
-}
+INCLUDE_ASM("main/game", func_00181AC0__Fv);
 
-void func_00181AC8()
-{
-}
+INCLUDE_ASM("main/game", func_00181AC8__Fv);
 
 INCLUDE_ASM("main/game", func_00181AD0);
 
-void func_00181B20()
-{
-}
+INCLUDE_ASM("main/game", func_00181B20__Fv);
 
 INCLUDE_ASM("main/game", func_00181B28);
 
@@ -1245,23 +1227,13 @@ INCLUDE_ASM("main/game", func_00181F80);
 
 INCLUDE_ASM("main/game", func_00181FB0);
 
-INCLUDE_RODATA("main/game", D_00386F40);
+INCLUDE_RODATA("main/game", _vt$11cLoadModule);
 
-INCLUDE_RODATA("main/game", D_00386F80);
+INCLUDE_RODATA("main/game", _vt$11cGameModule);
 
 INCLUDE_ASM("main/game", __tf10cGameState);
 
 INCLUDE_ASM("main/game", setColour__14cUnknown337FE8fff);
-#ifdef SKIP_ASM
-// Sets the colour, with an alpha of 1.
-void cUnknown337FE8::setColour(float r, float g, float b)
-{
-    Colour.A = 1.0f;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 INCLUDE_ASM("main/game", onShow__11cLoadModule);
 
