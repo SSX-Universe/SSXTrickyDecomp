@@ -4,140 +4,154 @@
 // The generated sentence functions: each fills in an event from its parameters, bit masks of the choices for a word,
 // and returns what the speech library makes of it.
 // Descriptive name: Sends the speech event 0.
-int AddSpeechEvent0(const int& a, const int& b, const int& c); // the same in sound/speechevents_fe, for event 0
+// The one in sound/speechevents_fe.
+int AddSpeechEvent0(const int& choice1, const int& choice2, const int& language);
 // Descriptive name: queues the name of a trick, by its parts.
-int addTrickNameEvent(const int& a, const int& b, const int& c, const int& d, const int& e, int f, int g, const int& h);
+int addTrickNameEvent(const int& choice1, const int& choice2, const int& choice3, const int& choice4,
+    const int& choice5, int choice6, int choice7, const int& choice8);
 // Descriptive name: queues the late grab of a trick.
-int addLateGrabEvent(int a);
-int func_0022E7C0(const int& a, const int& b, const int& c);
-int func_0022E838(const int& a, const int& b, const int& c, const int& d);
-int func_0022E8C0();
-int func_0022E8F8(const int& a, const int& b, const int& c, const int& d);
+int addLateGrabEvent(int line);
+int func_0022E7C0(const int& choice1, const int& choice2, const int& choice3);
+int func_0022E838(const int& choice1, const int& choice2, const int& choice3, const int& choice4);
+// Descriptive name: the line for a trick done before..
+int addRepeatedTrickEvent();
+// Descriptive name: the remark before a trick's name..
+int addTrickRemarkEvent(const int& choice1, const int& choice2, const int& choice3, const int& choice4);
 int func_0022E980();
 // Descriptive name: queues the round an event is in.
-int addRoundEvent(const int& a, const int& b, const int& c);
-int func_0022EA30(const int& a, const int& b, const int& c);
+int addRoundEvent(const int& eventKind, const int& kind, const int& round);
+// Descriptive name: introduces the first round of a circuit's event..
+int addFirstRoundEvent(const int& eventKind, const int& track, const int& kind);
 int func_0022EAA8();
-int func_0022EAE0(const int& a);
+int func_0022EAE0(const int& choice);
 // Descriptive name: queues the line for a rider who is hit by another.
 int addPunchEvent();
-int func_0022EB68(const int& a);
+int func_0022EB68(const int& choice);
 // Descriptive name: queues the line for a wipeout.
-int addWipeoutEvent(const int& a);
+int addWipeoutEvent(const int& rank);
 int func_0022EC08();
 // Descriptive name: queues the line for a big jump.
-int addBigJumpEvent(const int& a);
-int func_0022EC90(const int& a);
+int addBigJumpEvent(const int& choice);
+// Descriptive name: the line for a combo, by its size..
+int addComboEvent(const int& choice);
 // Descriptive name: queues the line for a boost that is refused.
-int addTurboDenyEvent(const int& a);
+int addTurboDenyEvent(const int& choice);
 // Descriptive name: queues the line for a checkpoint.
-int addCheckpointEvent(const int& a, const int& b);
+int addCheckpointEvent(const int& choice1, const int& choice2);
 int func_0022ED90();
 // Descriptive name: queues the line for the last ten seconds.
 int addTenSecondsLeftEvent();
 // Descriptive name: queues the line for the end of the time.
 int addTimeUpEvent();
 // Descriptive name: queues the line for a boost.
-int addTurboUseEvent(const int& a);
-int func_0022EE88(const int& a);
-int func_0022EED8(const int& a);
+int addTurboUseEvent(const int& choice);
+int func_0022EE88(const int& choice);
+int func_0022EED8(const int& choice);
 // Descriptive name: queues a change of the ranking.
-int addRankingEvent(const int& a, const int& b, const int& c);
+int addRankingEvent(const int& player, const int& ranking, const int& size);
 // Descriptive name: queues the introduction of an event.
-int addEventIntroEvent(const int& a, const int& b, const int& c);
-int func_0022F018(const int& a);
+int addEventIntroEvent(const int& eventKind, const int& track, const int& kind);
+int func_0022F018(const int& choice);
 // Descriptive name: queues the line for a full boost bar.
 int addUberStartEvent();
 // Descriptive name: queues the line for an uber trick that is landed.
 int addUberTrickEvent();
-int func_0022F0D8(const int& a);
+// Descriptive name: the line for a multiplier, a time or other points..
+int addScoreLineEvent(const int& choice);
 // Descriptive name: queues the line for a rider who gets angry.
 int addRiderAngryEvent();
 // Descriptive name: queues the line for riders who collide.
-int addRiderCollisionEvent(const int& a);
-int func_0022F1B0(const int& a);
+int addRiderCollisionEvent(const int& mood);
+int func_0022F1B0(const int& choice);
 // Descriptive name: queues the line for the finish line.
 int addFinishLineEvent();
 int func_0022F238();
-int func_0022F270(const int& a);
+// Descriptive name: a remark in a show-off, after a trick or a wipeout..
+int addShowoffRemarkEvent(const int& choice);
 int func_0022F2C0();
 int func_0022F2F8();
 // Descriptive name: queues what a rider says to another.
-int addRiderToRiderEvent(const int& a, const int& b);
+int addRiderToRiderEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who passes one he is angry at.
-int addAngryPassingEvent(const int& a, const int& b);
+int addAngryPassingEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who passes another.
-int addPassingEvent(const int& a, const int& b);
+int addPassingEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who is passed by one he is angry at.
-int addAngryPassedEvent(const int& a, const int& b);
+int addAngryPassedEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who is passed by another.
-int addPassedEvent(const int& a, const int& b);
-int func_0022F510(const int& a, const int& b);
-int func_0022F570(const int& a, const int& b);
-int func_0022F5D0(const int& a);
-int func_0022F620(const int& a, const int& b);
-int func_0022F680(const int& a, const int& b);
-int func_0022F6E0(const int& a);
-int func_0022F730(const int& a);
+int addPassedEvent(const int& speaker, const int& listener);
+int func_0022F510(const int& choice1, const int& choice2);
+int func_0022F570(const int& choice1, const int& choice2);
+// Descriptive name: a rider's words when bumped into a spin..
+int addBumpedEvent(const int& speaker);
+// Descriptive name: a rider's words when hurt..
+int addHurtEvent(const int& speaker, const int& line);
+// Descriptive name: the other words of a rider who is hurt..
+int addHurtEvent2(const int& speaker, const int& line);
+int func_0022F6E0(const int& speaker);
+int func_0022F730(const int& speaker);
 // Descriptive name: queues a rider's good reaction.
-int addGoodReactionEvent(const int& a);
+int addGoodReactionEvent(const int& speaker);
 // Descriptive name: queues a rider's good reaction, of 0.65 and more.
-int addGreatReactionEvent(const int& a);
+int addGreatReactionEvent(const int& speaker);
 // Descriptive name: queues a rider's bad reaction.
-int addBadReactionEvent(const int& a);
-int func_0022F870(const int& a, const int& b);
-int func_0022F8D0(const int& a, const int& b);
-int func_0022F930(const int& a, const int& b);
-int func_0022F990(const int& a);
-int func_0022F9E0(const int& a);
+int addBadReactionEvent(const int& speaker);
+int func_0022F870(const int& choice1, const int& choice2);
+int func_0022F8D0(const int& choice1, const int& choice2);
+int func_0022F930(const int& choice1, const int& choice2);
+int func_0022F990(const int& choice);
+int func_0022F9E0(const int& choice);
 // Descriptive name: queues what a rider says at a bump.
-int addBumpEvent(const int& a, const int& b);
-int func_0022FA90(const int& a);
-int func_0022FAE0(const int& a);
-int func_0022FB38(const int& a, const int& b);
-int func_0022FB90(const int& a, const int& b);
-int func_0022FBE8(const int& a, const int& b, const int& c);
-int func_0022FC50(const int& a);
-int func_0022FCA8(const int& a, const int& b);
+int addBumpEvent(const int& speaker, const int& line);
+int func_0022FA90(const int& choice);
+int func_0022FAE0(const int& choice);
+int func_0022FB38(const int& choice1, const int& choice2);
+int func_0022FB90(const int& choice1, const int& choice2);
+int func_0022FBE8(const int& choice1, const int& choice2, const int& choice3);
+int func_0022FC50(const int& choice);
+int func_0022FCA8(const int& choice1, const int& choice2);
 // Descriptive name: queues a line that a script asks for.
-int addScriptLineEvent(int a);
-int func_0022FD48(const int& a, const int& b);
+int addScriptLineEvent(int line);
+int func_0022FD48(const int& choice1, const int& choice2);
 // Descriptive name: queues a line of the narrator, of the numbers from 1000.
-int addNarratorLine1000Event(int line, const int& a);
+int addNarratorLine1000Event(int line, const int& language);
 // Descriptive name: queues a line of the narrator, of the numbers from 3000.
-int addNarratorLine3000Event(int line, const int& a);
+int addNarratorLine3000Event(int line, const int& language);
 // Descriptive name: queues a line of the narrator, of the numbers from 2000.
-int addNarratorLine2000Event(int line, const int& a);
+int addNarratorLine2000Event(int line, const int& language);
 // Descriptive name: queues a line of the narrator, of the numbers from 4000.
-int addNarratorLine4000Event(int line, const int& a);
+int addNarratorLine4000Event(int line, const int& language);
 // Descriptive name: queues whom a rider likes or dislikes.
-int addRelationsEvent(const int& a, const int& b, const int& c, const int& d);
+int addRelationsEvent(const int& track, const int& others, const int& speaker, const int& language);
 // Descriptive name: queues the place in a race.
-int addRaceResultEvent(const int& a, const int& b, const int& c, const int& d, const int& e);
-int func_00230050(const int& a, const int& b, const int& c);
+int addRaceResultEvent(const int& position, const int& choice2, const int& language, const int& record,
+    const int& choice5);
+int func_00230050(const int& choice1, const int& choice2, const int& choice3);
 // Descriptive name: queues the medal of a race.
-int addRaceMedalEvent(const int& a, const int& b, const int& c, const int& d, const int& e);
-int func_00230168(const int& a, const int& b);
+int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& record, const int& choice5);
+int func_00230168(const int& rider, const int& language);
 // Descriptive name: queues a new record.
-int addNewRecordEvent(const int& a, const int& b, const int& c);
-int func_00230240(const int& a, const int& b, const int& c, const int& d);
+int addNewRecordEvent(const int& eventKind, const int& list, const int& language);
+int func_00230240(const int& choice1, const int& choice2, const int& language, const int& choice4);
 // Descriptive name: queues a track that is now open.
-int addTrackUnlockedEvent(const int& a, const int& b);
-int func_00230328(const int& a, const int& b);
+int addTrackUnlockedEvent(const int& track, const int& language);
+int func_00230328(const int& choice1, const int& choice2);
 // Descriptive name: queues a line of a lesson.
-int addLessonLineEvent(const int& a, const int& b, const int& c);
+int addLessonLineEvent(const int& eventKind, const int& language, const int& choice3);
 // Descriptive name: queues a line on the points to give out.
-int addPointDistributionEvent(const int& a, const int& b);
-int func_00230460(const int& a);
-int func_002304B0(const int& a);
+int addPointDistributionEvent(const int& stat, const int& language);
+int func_00230460(const int& choice);
+int func_002304B0(const int& choice);
 // Descriptive name: queues the result of a showoff.
-int addShowoffResultEvent(const int& a, const int& b, const int& c, const int& d, const int& e, const int& f);
-int func_002305B0(const int& a, const int& b);
-int func_00230610(const int& a);
+int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& record,
+    const int& choice5, const int& choice6);
+int func_002305B0(const int& choice1, const int& choice2);
+// Descriptive name: a line of the narrator's fifth thousand..
+int addNarratorLine5000Event(const int& choice);
 // Descriptive name: queues a line of the narrator, of the numbers from 6000.
-int addNarratorLine6000Event(int line, const int& a);
+int addNarratorLine6000Event(int line, const int& language);
 // Descriptive name: queues how the opponents feel about the player.
-int addOpponentMoodEvent(const int& a, const int& b);
+int addOpponentMoodEvent(const int& mood, const int& language);
 
 // Turn a number into the bit mask that the events above take.
 int func_00230720(int value);

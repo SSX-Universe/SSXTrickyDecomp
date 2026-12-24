@@ -45,7 +45,7 @@ void unloadTrickDefs();
 void enterCharacterSelect(tFE3DUnknown70* manager);
 // Descriptive name: Writes a race time as text, or the text for no time.
 void formatRaceTime(int time, unsigned short* out); // writes a time as text
-void func_0019E840(int index, tVec4F* colour);
+void func_0019E840(int index, tARGB* colour);
 // Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
 void loadTrickDefs();
 

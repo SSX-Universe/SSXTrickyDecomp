@@ -115,9 +115,9 @@ int cGameData::takeSoundOptions()
             Options.Settings.PAVolume = volume;
             HasUnsavedChanges = 1;
         }
-        volume = gpBXAudio->Unknown383C;
-        if (volume != Options.Settings.Unknown165C) {
-            Options.Settings.Unknown165C = volume;
+        volume = gpBXAudio->SpeechAmount;
+        if (volume != Options.Settings.SpeechAmount) {
+            Options.Settings.SpeechAmount = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(3);
@@ -130,9 +130,9 @@ int cGameData::takeSoundOptions()
             Options.Settings.SFXVolume = volume;
             HasUnsavedChanges = 1;
         }
-        int mode = gpBXAudio->func_0021E690();
-        if (mode != Options.Settings.Unknown166C) {
-            Options.Settings.Unknown166C = mode;
+        int mode = gpBXAudio->GetArcadeSFX();
+        if (mode != Options.Settings.UseArcadeSFX) {
+            Options.Settings.UseArcadeSFX = mode;
             HasUnsavedChanges = 1;
         }
     }
@@ -152,8 +152,8 @@ void cGameData::applyOptions()
         gpBXAudio->SetCurrVolume(2, Options.Settings.PAVolume);
         gpBXAudio->SetCurrVolume(3, Options.Settings.CharVolume);
         gpBXAudio->SetCurrVolume(4, Options.Settings.SFXVolume);
-        gpBXAudio->SetSpeechAmount(Options.Settings.Unknown165C);
-        gpBXAudio->func_00212270(Options.Settings.Unknown166C);
+        gpBXAudio->SetSpeechAmount(Options.Settings.SpeechAmount);
+        gpBXAudio->SetArcadeSFX(Options.Settings.UseArcadeSFX);
         HasUnsavedChanges = 0;
     }
     setupStatPoints();

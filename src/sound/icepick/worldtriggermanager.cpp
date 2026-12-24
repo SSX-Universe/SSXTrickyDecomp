@@ -99,7 +99,7 @@ void cWorldTriggerInstance::Update()
             m_bCrowdTrigger = true;
             gpBXAudio->CROWD_Open();
             gpBXAudio->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
-            gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(4));
+            gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
             if (m_bPositional) {
                 gpBXAudio->OPTS_Position(&m_vPosition);
                 gpBXAudio->OPTS_ExternalVol(true);
@@ -120,7 +120,7 @@ void cWorldTriggerInstance::Update()
             }
             int status = -1;
             m_bCrowdTrigger = false;
-            if (bank == 6) {
+            if (bank == SOUND_BANK_SWAP) {
                 cBoarder* rider =
                     reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
                 if (rider != gpBXAudio->GetFocusRider(-1)) {
@@ -131,7 +131,7 @@ void cWorldTriggerInstance::Update()
                     Reset();
                     return;
                 }
-                if (m_iSwapBank == -1 && !func_0022C648(m_eAudioTrigger, m_iSwapBank)) {
+                if (m_iSwapBank == -1 && !FindSwapBank(m_eAudioTrigger, m_iSwapBank)) {
                     Reset();
                     return;
                 }
@@ -139,10 +139,10 @@ void cWorldTriggerInstance::Update()
             }
             if (!gWorldTriggerManager->AfterCollisionTrigger(m_eAudioTrigger) ||
                 gWorldTriggerManager->ObjectHit(m_iObjectRef)) {
-                if (bank != 6 || status == 1) {
+                if (bank != SOUND_BANK_SWAP || status == 1) {
                     gpBXAudio->SFX_Begin(bank, patch);
                     gpBXAudio->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
-                    gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(4));
+                    gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
                     if (m_bPositional) {
                         gpBXAudio->OPTS_Position(&m_vPosition);
                         gpBXAudio->OPTS_ExternalVol(true);
@@ -192,77 +192,77 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", CrowdTrigger__21cWorldTriggerIn
 #ifdef SKIP_ASM
 bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 {
-    return trigger >= 0x61 && trigger <= 0x63;
+    return trigger >= AUDIO_TRIGGER_CROWD_0 && trigger <= AUDIO_TRIGGER_CROWD_2;
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C648__21cWorldTriggerInstanceiRi);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", FindSwapBank__21cWorldTriggerInstanceiRi);
 #ifdef SKIP_ASM
-// Starts loading the bank a swap trigger plays and gives its handle. The general chant (0x66) picks a random chant
+// Starts loading the bank a swap trigger plays and gives its handle. AUDIO_TRIGGER_CHANT picks a random chant
 // bank: the first riders' character has its own, the rest share the general ones.
-bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
+bool cWorldTriggerInstance::FindSwapBank(int trigger, int& swapBank)
 {
     char path[0x40];
     switch (trigger) {
-    case 0x4F:
+    case AUDIO_TRIGGER_DYNKICKER1:
         __builtin_strcpy(path, "|data\\audio\\Dynkicker1.bnk");
         break;
-    case 0x50:
+    case AUDIO_TRIGGER_DYNKICKER2:
         __builtin_strcpy(path, "|data\\audio\\Dynkicker2.bnk");
         break;
-    case 0x51:
+    case AUDIO_TRIGGER_GO_GO1:
         __builtin_strcpy(path, "|data\\audio\\GoGo1.bnk");
         break;
-    case 0x52:
+    case AUDIO_TRIGGER_GO_GO2:
         __builtin_strcpy(path, "|data\\audio\\GoGo2.bnk");
         break;
-    case 0x53:
+    case AUDIO_TRIGGER_GRAVELPIT:
         __builtin_strcpy(path, "|data\\audio\\Gravelpit.bnk");
         break;
-    case 0x54:
+    case AUDIO_TRIGGER_HELICOPTER2:
         __builtin_strcpy(path, "|data\\audio\\Helicopter2.bnk");
         break;
-    case 0x55:
+    case AUDIO_TRIGGER_MEGAPLEXFAN:
         __builtin_strcpy(path, "|data\\audio\\Megaplexfan.bnk");
         break;
-    case 0x56:
+    case AUDIO_TRIGGER_MOVINGRAMP:
         __builtin_strcpy(path, "|data\\audio\\Movingramp.bnk");
         break;
-    case 0x57:
+    case AUDIO_TRIGGER_OCTOCAR1:
         __builtin_strcpy(path, "|data\\audio\\Octocar1.bnk");
         break;
-    case 0x58:
+    case AUDIO_TRIGGER_RIVER:
         __builtin_strcpy(path, "|data\\audio\\River.bnk");
         break;
-    case 0x59:
+    case AUDIO_TRIGGER_RIVER_SMALL:
         __builtin_strcpy(path, "|data\\audio\\RiverSmall.bnk");
         break;
-    case 0x5A:
+    case AUDIO_TRIGGER_SNOWMACHINE:
         __builtin_strcpy(path, "|data\\audio\\Snowmachine.bnk");
         break;
-    case 0x5B:
+    case AUDIO_TRIGGER_SNOWMACHINEMIST:
         __builtin_strcpy(path, "|data\\audio\\Snowmachinemist.bnk");
         break;
-    case 0x5C:
+    case AUDIO_TRIGGER_SNOWCAT:
         __builtin_strcpy(path, "|data\\audio\\Snowcat.bnk");
         break;
-    case 0x5D:
+    case AUDIO_TRIGGER_STEAM1:
         __builtin_strcpy(path, "|data\\audio\\Steam1.bnk");
         break;
-    case 0x5E:
+    case AUDIO_TRIGGER_STEAM2:
         __builtin_strcpy(path, "|data\\audio\\Steam2.bnk");
         break;
-    case 0x5F:
-        if (gWorldTriggerManager->Unknown4440) {
+    case AUDIO_TRIGGER_TRAFFIC_A:
+        if (gWorldTriggerManager->FirstTrafficLoopA) {
             __builtin_strcpy(path, "|data\\audio\\Trafficloop.bnk");
         } else {
             __builtin_strcpy(path, "|data\\audio\\Traffic_Loop2.bnk");
         }
         break;
-    case 0x60:
+    case AUDIO_TRIGGER_TRUCKIDLE:
         __builtin_strcpy(path, "|data\\audio\\Truckidle.bnk");
         break;
-    case 0x66: {
+    case AUDIO_TRIGGER_CHANT: {
         cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
         int index;
         if (rider == gpBXAudio->GetFocusRider(-1)) {
@@ -283,223 +283,223 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
                     }
                 } else {
                     index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
-                    libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
+                    libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[GENERAL_CHANTS][index]);
                 }
             } else {
                 index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
-                libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
+                libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[GENERAL_CHANTS][index]);
             }
         } else {
             return false;
         }
         break;
     }
-    case 0x67:
+    case AUDIO_TRIGGER_BIRDS1:
         __builtin_strcpy(path, "|data\\audio\\Birds1.bnk");
         break;
-    case 0x68:
+    case AUDIO_TRIGGER_COWBELL:
         __builtin_strcpy(path, "|data\\audio\\Cowbell.bnk");
         break;
-    case 0x69:
+    case AUDIO_TRIGGER_COWBELLS_WOO:
         __builtin_strcpy(path, "|data\\audio\\CowbellsWoo.bnk");
         break;
-    case 0x6A:
+    case AUDIO_TRIGGER_DOG1:
         __builtin_strcpy(path, "|data\\audio\\Dog1.bnk");
         break;
-    case 0x6B:
+    case AUDIO_TRIGGER_TUNNEL1:
         __builtin_strcpy(path, "|data\\audio\\Tunnel1.bnk");
         break;
-    case 0x6C:
+    case AUDIO_TRIGGER_WOO1:
         __builtin_strcpy(path, "|data\\audio\\Woo1.bnk");
         break;
-    case 0x6D:
+    case AUDIO_TRIGGER_WOO2:
         __builtin_strcpy(path, "|data\\audio\\Woo2.bnk");
         break;
-    case 0x6E:
+    case AUDIO_TRIGGER_BIRD_CROWS:
         __builtin_strcpy(path, "|data\\audio\\Bird_Crows.bnk");
         break;
-    case 0x6F:
+    case AUDIO_TRIGGER_BIRD_EAGLE:
         __builtin_strcpy(path, "|data\\audio\\Bird_Eagle.bnk");
         break;
-    case 0x70:
+    case AUDIO_TRIGGER_BIRD_FLAP:
         __builtin_strcpy(path, "|data\\audio\\Bird_Flap.bnk");
         break;
-    case 0x71:
+    case AUDIO_TRIGGER_BIRD_OWL:
         __builtin_strcpy(path, "|data\\audio\\Bird_Owl.bnk");
         break;
-    case 0x72:
+    case AUDIO_TRIGGER_BIRD_WOODPECKER:
         __builtin_strcpy(path, "|data\\audio\\Bird_Woodpecker.bnk");
         break;
-    case 0x73:
+    case AUDIO_TRIGGER_COYOTE:
         __builtin_strcpy(path, "|data\\audio\\Coyote.bnk");
         break;
-    case 0x74:
+    case AUDIO_TRIGGER_WIND1:
         __builtin_strcpy(path, "|data\\audio\\Wind1.bnk");
         break;
-    case 0x75:
+    case AUDIO_TRIGGER_WIND2:
         __builtin_strcpy(path, "|data\\audio\\Wind2.bnk");
         break;
-    case 0x76:
+    case AUDIO_TRIGGER_WOLF:
         __builtin_strcpy(path, "|data\\audio\\Wolf.bnk");
         break;
-    case 0x77:
+    case AUDIO_TRIGGER_PLANE_FAR:
         __builtin_strcpy(path, "|data\\audio\\Plane_Far.bnk");
         break;
-    case 0x78:
+    case AUDIO_TRIGGER_BIRDS_SUMMER:
         __builtin_strcpy(path, "|data\\audio\\Birds_Summer.bnk");
         break;
-    case 0x79:
+    case AUDIO_TRIGGER_BIRDS_VULTURE:
         __builtin_strcpy(path, "|data\\audio\\Birds_Vulture.bnk");
         break;
-    case 0x7A:
+    case AUDIO_TRIGGER_BIRDS_TROPICAL:
         __builtin_strcpy(path, "|data\\audio\\Birds_Tropical.bnk");
         break;
-    case 0x7B:
+    case AUDIO_TRIGGER_BOAT:
         __builtin_strcpy(path, "|data\\audio\\Boat.bnk");
         break;
-    case 0x7C:
+    case AUDIO_TRIGGER_TV1:
         __builtin_strcpy(path, "|data\\audio\\TV1.bnk");
         break;
-    case 0x7D:
+    case AUDIO_TRIGGER_TV2:
         __builtin_strcpy(path, "|data\\audio\\TV2.bnk");
         break;
-    case 0x7E:
+    case AUDIO_TRIGGER_TV3:
         __builtin_strcpy(path, "|data\\audio\\TV3.bnk");
         break;
-    case 0x7F:
+    case AUDIO_TRIGGER_TV4:
         __builtin_strcpy(path, "|data\\audio\\TV4.bnk");
         break;
-    case 0x80:
+    case AUDIO_TRIGGER_DOG2:
         __builtin_strcpy(path, "|data\\audio\\Dog2.bnk");
         break;
-    case 0x81:
+    case AUDIO_TRIGGER_PARKADE:
         __builtin_strcpy(path, "|data\\audio\\Parkade.bnk");
         break;
-    case 0x82:
+    case AUDIO_TRIGGER_MINE_SHAFT:
         __builtin_strcpy(path, "|data\\audio\\MineShaft.bnk");
         break;
-    case 0x83:
+    case AUDIO_TRIGGER_RATTLE_SNAKE:
         __builtin_strcpy(path, "|data\\audio\\RattleSnake.bnk");
         break;
-    case 0x84:
+    case AUDIO_TRIGGER_SEAGULLS1:
         __builtin_strcpy(path, "|data\\audio\\Seagulls1.bnk");
         break;
-    case 0x85:
+    case AUDIO_TRIGGER_SEAGULLS2:
         __builtin_strcpy(path, "|data\\audio\\Seagulls2.bnk");
         break;
-    case 0x86:
-        if (gWorldTriggerManager->Unknown4444) {
+    case AUDIO_TRIGGER_TRAFFIC_B:
+        if (gWorldTriggerManager->FirstTrafficLoopB) {
             __builtin_strcpy(path, "|data\\audio\\Trafficloop.bnk");
         } else {
             __builtin_strcpy(path, "|data\\audio\\Traffic_Loop2.bnk");
         }
         break;
-    case 0x87:
+    case AUDIO_TRIGGER_PENGUINS:
         __builtin_strcpy(path, "|data\\audio\\Penguins.bnk");
         break;
-    case 0x88:
+    case AUDIO_TRIGGER_BIRDS_NIGHTINGALE:
         __builtin_strcpy(path, "|data\\audio\\Birds_Nightingale.bnk");
         break;
-    case 0x89:
+    case AUDIO_TRIGGER_DOG3:
         __builtin_strcpy(path, "|data\\audio\\Dog3.bnk");
         break;
-    case 0x8A:
+    case AUDIO_TRIGGER_BIRDS_HAWK:
         __builtin_strcpy(path, "|data\\audio\\Birds_Hawk.bnk");
         break;
-    case 0x8B:
+    case AUDIO_TRIGGER_BIRDS_LARK:
         __builtin_strcpy(path, "|data\\audio\\Birds_Lark.bnk");
         break;
-    case 0x8C:
+    case AUDIO_TRIGGER_BIRDS_PIGEON:
         __builtin_strcpy(path, "|data\\audio\\Birds_Pigeon.bnk");
         break;
-    case 0x8D:
+    case AUDIO_TRIGGER_BIRDS_FALCON:
         __builtin_strcpy(path, "|data\\audio\\Birds_Falcon.bnk");
         break;
-    case 0x8E:
+    case AUDIO_TRIGGER_BIRDS_WOODPECKER2:
         __builtin_strcpy(path, "|data\\audio\\Birds_Woodpecker2.bnk");
         break;
-    case 0x8F:
+    case AUDIO_TRIGGER_BIRDS_SPARROW:
         __builtin_strcpy(path, "|data\\audio\\Birds_Sparrow.bnk");
         break;
-    case 0x90:
+    case AUDIO_TRIGGER_BIRD_CROWS2:
         __builtin_strcpy(path, "|data\\audio\\Bird_Crows2.bnk");
         break;
-    case 0x91:
+    case AUDIO_TRIGGER_BIRD_CROWS3:
         __builtin_strcpy(path, "|data\\audio\\Bird_Crows3.bnk");
         break;
-    case 0x92:
+    case AUDIO_TRIGGER_BIRD_EAGLE2:
         __builtin_strcpy(path, "|data\\audio\\Bird_Eagle2.bnk");
         break;
-    case 0x93:
+    case AUDIO_TRIGGER_BIRD_EAGLE3:
         __builtin_strcpy(path, "|data\\audio\\Bird_Eagle3.bnk");
         break;
-    case 0x9F:
+    case AUDIO_TRIGGER_SKY_TRAIN_OUTDOORS:
         __builtin_strcpy(path, "|data\\audio\\SkyTrain_Outdoors.bnk");
         break;
-    case 0xA0:
+    case AUDIO_TRIGGER_SKY_TRAIN_STATION:
         __builtin_strcpy(path, "|data\\audio\\SkyTrainStation.bnk");
         break;
-    case 0xA1:
+    case AUDIO_TRIGGER_MALL:
         __builtin_strcpy(path, "|data\\audio\\Mall.bnk");
         break;
-    case 0xA2:
+    case AUDIO_TRIGGER_SEWER:
         __builtin_strcpy(path, "|data\\audio\\Sewer.bnk");
         break;
-    case 0xA3:
+    case AUDIO_TRIGGER_OFFICE:
         __builtin_strcpy(path, "|data\\audio\\Office.bnk");
         break;
-    case 0xA4:
+    case AUDIO_TRIGGER_PORT:
         __builtin_strcpy(path, "|data\\audio\\Port.bnk");
         break;
-    case 0xA5:
+    case AUDIO_TRIGGER_ALLEYWAY_1:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_1.bnk");
         break;
-    case 0xA6:
+    case AUDIO_TRIGGER_ALLEYWAY_2:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_2.bnk");
         break;
-    case 0xA7:
+    case AUDIO_TRIGGER_ALLEYWAY_3:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_3.bnk");
         break;
-    case 0xA8:
+    case AUDIO_TRIGGER_ALLEYWAY_4:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_4.bnk");
         break;
-    case 0xA9:
+    case AUDIO_TRIGGER_ALLEYWAY_5:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_5.bnk");
         break;
-    case 0xAA:
+    case AUDIO_TRIGGER_ALLEYWAY_6:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_6.bnk");
         break;
-    case 0xAB:
+    case AUDIO_TRIGGER_ALLEYWAY_7:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_7.bnk");
         break;
-    case 0xAC:
+    case AUDIO_TRIGGER_ALLEYWAY_8:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_8.bnk");
         break;
-    case 0xAD:
+    case AUDIO_TRIGGER_ELECTRIC_ROOF:
         __builtin_strcpy(path, "|data\\audio\\ElectricRoof.bnk");
         break;
-    case 0xAE:
+    case AUDIO_TRIGGER_ELECTRIC_ROOF2:
         __builtin_strcpy(path, "|data\\audio\\ElectricRoof2.bnk");
         break;
-    case 0xAF:
+    case AUDIO_TRIGGER_MAGNETIC_TURBO_DONUT:
         __builtin_strcpy(path, "|data\\audio\\Magnetic_Turbo_Donut.bnk");
         break;
-    case 0xB0:
+    case AUDIO_TRIGGER_SUPER_CONDUCTING_COLLIDER:
         __builtin_strcpy(path, "|data\\audio\\Super_Conducting_Collider.bnk");
         break;
-    case 0xB1:
+    case AUDIO_TRIGGER_COP_CAR:
         __builtin_strcpy(path, "|data\\audio\\CopCar.bnk");
         break;
-    case 0xB2:
+    case AUDIO_TRIGGER_WATERFALL:
         __builtin_strcpy(path, "|data\\audio\\Waterfall.bnk");
         break;
-    case 0xB7:
+    case AUDIO_TRIGGER_CONSTRUCTION1:
         __builtin_strcpy(path, "|data\\audio\\Construction1.bnk");
         break;
-    case 0xB8:
+    case AUDIO_TRIGGER_CONSTRUCTION2:
         __builtin_strcpy(path, "|data\\audio\\Construction2.bnk");
         break;
-    case 0xB9:
+    case AUDIO_TRIGGER_UFO:
         __builtin_strcpy(path, "|data\\audio\\UFO.bnk");
         break;
     default:
@@ -681,9 +681,9 @@ cWorldTriggerManager::cWorldTriggerManager()
     mLastHitObjectChecked = -1;
     mLastHitObjectResult = false;
     mMonitorTriggers = true;
-    Unknown4440 = 1;
-    Unknown4444 = 1;
-    m_aWorldTriggerInstances = new ("m_aWorldTriggerInstances", 0) cWorldTriggerInstance[40];
+    FirstTrafficLoopA = 1;
+    FirstTrafficLoopB = 1;
+    m_aWorldTriggerInstances = new ("m_aWorldTriggerInstances", 0) cWorldTriggerInstance[NUM_WORLD_TRIGGERS];
 }
 #endif
 
@@ -698,7 +698,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", GetFreeInstance__20cWorldTrigge
 #ifdef SKIP_ASM
 cWorldTriggerInstance* cWorldTriggerManager::GetFreeInstance()
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (!m_aWorldTriggerInstances[i].m_bInUse) {
             return &m_aWorldTriggerInstances[i];
         }
@@ -711,7 +711,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", GetTriggerInstance__20cWorldTri
 #ifdef SKIP_ASM
 cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int ObjectRef, int VolNum, int ViewPort)
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (m_aWorldTriggerInstances[i].m_bInUse
             && m_aWorldTriggerInstances[i].SameTriggerInstance(ObjectRef, VolNum, ViewPort)) {
             return &m_aWorldTriggerInstances[i];
@@ -754,7 +754,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__20cWorldTriggerManager)
 // Updates the triggers touched this frame; the others are released.
 void cWorldTriggerManager::Update()
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (m_aWorldTriggerInstances[i].InUse() == true) {
             if (!m_aWorldTriggerInstances[i].Touched()) {
                 m_aWorldTriggerInstances[i].SetInUse(false);
@@ -772,7 +772,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", StopAllTriggers__20cWorldTrigge
 #ifdef SKIP_ASM
 void cWorldTriggerManager::StopAllTriggers()
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (m_aWorldTriggerInstances[i].InUse() == true) {
             m_aWorldTriggerInstances[i].SetInUse(false);
             m_aWorldTriggerInstances[i].Stop();
@@ -786,7 +786,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", StopTrigger__20cWorldTriggerMan
 // Stops every instance playing an audio trigger.
 void cWorldTriggerManager::StopTrigger(int audioTrigger)
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (m_aWorldTriggerInstances[i].m_bInUse == true
             && m_aWorldTriggerInstances[i].m_eAudioTrigger == audioTrigger) {
             m_aWorldTriggerInstances[i].m_bInUse = false;
@@ -813,7 +813,7 @@ int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoa
     if (TriggerToPatch(AudioTrigger, bank, patch, 1)) {
         gpBXAudio->SFX_Begin(bank, patch);
         gpBXAudio->OPTS_Vol(Vol);
-        gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(4));
+        gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         if (Rider) {
             gpBXAudio->OPTS_Position(&Rider->Position);
             gpBXAudio->OPTS_Viewport(gpBXAudio->GetClosestCamera(Rider));
@@ -833,11 +833,11 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTrigger
 bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, int viewport)
 {
     if (SwapTrigger(trigger)) {
-        bank = 6;
+        bank = SOUND_BANK_SWAP;
         patch = 0;
         return true;
     }
-    bank = 2;
+    bank = SOUND_BANK_TRACK;
     switch (trigger) {
     case 0x2:
         patch = 0x22;
@@ -1070,16 +1070,16 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, in
     case 0x4E:
         patch = 0x35;
         break;
-    case 0x61:
-        bank = 3;
+    case AUDIO_TRIGGER_CROWD_0:
+        bank = SOUND_BANK_CROWD;
         patch = 0;
         break;
-    case 0x62:
-        bank = 3;
+    case AUDIO_TRIGGER_CROWD_1:
+        bank = SOUND_BANK_CROWD;
         patch = 1;
         break;
-    case 0x63:
-        bank = 3;
+    case AUDIO_TRIGGER_CROWD_2:
+        bank = SOUND_BANK_CROWD;
         patch = 2;
         break;
     case 0x94:
@@ -1137,7 +1137,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerPlaying__20cWorldTri
 // Whether an instance that has loaded a swap bank plays another trigger than the given one.
 bool cWorldTriggerManager::SwapTriggerPlaying(int OtherThan)
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (m_aWorldTriggerInstances[i].InUse() == true && m_aWorldTriggerInstances[i].m_iSwapBank != -1
             && m_aWorldTriggerInstances[i].GetAudioTrigger() != OtherThan) {
             return true;
@@ -1152,7 +1152,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", PlayingTriggerInstance__20cWorl
 // Whether another instance than the skipped one is in use for the same object and volume.
 bool cWorldTriggerManager::PlayingTriggerInstance(int ObjectRef, int VolNum, cWorldTriggerInstance* Inst)
 {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < NUM_WORLD_TRIGGERS; i++) {
         if (m_aWorldTriggerInstances[i].m_bInUse == true && &m_aWorldTriggerInstances[i] != Inst
             && m_aWorldTriggerInstances[i].m_iObjectRef == ObjectRef
             && m_aWorldTriggerInstances[i].m_iVolNum == VolNum) {
@@ -1162,6 +1162,15 @@ bool cWorldTriggerManager::PlayingTriggerInstance(int ObjectRef, int VolNum, cWo
     return false;
 }
 #endif
+
+// Descriptive name: takes the file's line if its key is the given one with the number of bank i.
+#define READ_CHANT_BANK(keyFormat, singer) \
+    sprintf(key, keyFormat, i + 1); \
+    if (stricmp_(name, key) == 0) { \
+        parser.AssignString(name, value); \
+        sprintf(ChantBank[singer][i], value); \
+        break; \
+    }
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadChantBanks__20cWorldTriggerManagerPCc);
 #ifdef SKIP_ASM
@@ -1182,7 +1191,7 @@ void cWorldTriggerManager::LoadChantBanks(const char* path)
     if (parser.FindSection("GLOBAL")) {
         while (!parser.IsEOF()) {
             char* name = parser.GetName();
-            for (int i = 0; i < 20; i++) {
+            for (int i = 0; i < MAX_CHANT_BANKS; i++) {
                 char key[16];
                 char value[0x40];
                 sprintf(key, "MAC%d", i + 1);
@@ -1191,78 +1200,18 @@ void cWorldTriggerManager::LoadChantBanks(const char* path)
                     sprintf(ChantBank[3][i], "%s", value);
                     break;
                 }
-                sprintf(key, "MOBY%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[4][i], value);
-                    break;
-                }
-                sprintf(key, "ELISE%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[7][i], value);
-                    break;
-                }
-                sprintf(key, "KAORI%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[1][i], value);
-                    break;
-                }
-                sprintf(key, "JP%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[6][i], value);
-                    break;
-                }
-                sprintf(key, "ZOE%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[5][i], value);
-                    break;
-                }
-                sprintf(key, "LUTHER%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[2][i], value);
-                    break;
-                }
-                sprintf(key, "EDDIE%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[0][i], value);
-                    break;
-                }
-                sprintf(key, "BRODI%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[10][i], value);
-                    break;
-                }
-                sprintf(key, "PSYMON%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[8][i], value);
-                    break;
-                }
-                sprintf(key, "MARISOL%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[11][i], value);
-                    break;
-                }
-                sprintf(key, "SEEIAH%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[9][i], value);
-                    break;
-                }
-                sprintf(key, "GENERAL%d", i + 1);
-                if (stricmp_(name, key) == 0) {
-                    parser.AssignString(name, value);
-                    sprintf(ChantBank[12][i], value);
-                    break;
-                }
+                READ_CHANT_BANK("MOBY%d", 4);
+                READ_CHANT_BANK("ELISE%d", 7);
+                READ_CHANT_BANK("KAORI%d", 1);
+                READ_CHANT_BANK("JP%d", 6);
+                READ_CHANT_BANK("ZOE%d", 5);
+                READ_CHANT_BANK("LUTHER%d", 2);
+                READ_CHANT_BANK("EDDIE%d", 0);
+                READ_CHANT_BANK("BRODI%d", 10);
+                READ_CHANT_BANK("PSYMON%d", 8);
+                READ_CHANT_BANK("MARISOL%d", 11);
+                READ_CHANT_BANK("SEEIAH%d", 9);
+                READ_CHANT_BANK("GENERAL%d", GENERAL_CHANTS);
             }
         }
     }
@@ -1327,7 +1276,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", AddHitObject__20cWorldTriggerMa
 void cWorldTriggerManager::AddHitObject(int Inst)
 {
     if (!ObjectHit(Inst)) {
-        if (mNumHitObjects < 200) {
+        if (mNumHitObjects < MAX_HIT_OBJECTS) {
             mHitObjects[mNumHitObjects] = Inst;
             mNumHitObjects++;
         }
@@ -1353,8 +1302,8 @@ void cWorldTriggerManager::ResetStates()
     mLastHitObject = -1;
     mLastHitObjectChecked = -1;
     mLastHitObjectResult = false;
-    Unknown4440 = 1;
-    Unknown4444 = 1;
+    FirstTrafficLoopA = 1;
+    FirstTrafficLoopB = 1;
 }
 #endif
 
@@ -1363,19 +1312,21 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTrigger__20cWorldTriggerMan
 // Whether a trigger swaps a sound bank.
 bool cWorldTriggerManager::SwapTrigger(int trigger)
 {
-    if ((trigger >= 0x4F && trigger <= 0x60) || (trigger >= 0x67 && trigger <= 0x93) ||
-        (trigger >= 0x9F && trigger <= 0xB2) || (trigger >= 0xB7 && trigger <= 0xB9) || func_0022E3F0(trigger)) {
+    if ((trigger >= AUDIO_TRIGGER_DYNKICKER1 && trigger <= AUDIO_TRIGGER_TRUCKIDLE) ||
+        (trigger >= AUDIO_TRIGGER_BIRDS1 && trigger <= AUDIO_TRIGGER_BIRD_EAGLE3) ||
+        (trigger >= AUDIO_TRIGGER_SKY_TRAIN_OUTDOORS && trigger <= AUDIO_TRIGGER_WATERFALL) ||
+        (trigger >= AUDIO_TRIGGER_CONSTRUCTION1 && trigger <= AUDIO_TRIGGER_UFO) || ChantTrigger(trigger)) {
         return true;
     }
     return false;
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E3F0__20cWorldTriggerManageri);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", ChantTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
-bool cWorldTriggerManager::func_0022E3F0(int trigger)
+bool cWorldTriggerManager::ChantTrigger(int trigger)
 {
-    return trigger == 0x66;
+    return trigger == AUDIO_TRIGGER_CHANT;
 }
 #endif
 

@@ -263,7 +263,7 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
             RiderAnim.play(kAID_B_HS, 0, 5);
         }
     }
-    func_00235398(gpBXAudio, this, spun);
+    SayBumped(gpBXAudio, this, spun);
     setControlState(CS_Bump);
 }
 #endif
@@ -507,7 +507,7 @@ void cBoarder::checkRailBoardCollisions()
         } else {
             RailslideMode = tUnknown1DC_1;
         }
-        gpBXAudio->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
+        gpBXAudio->RailSurface = static_cast<tRailSurface>(info.Stype);
         SurfaceType = info.Stype;
         flagEventBoostPowerUp(RiderMetrix.evLand(RailslideMode, IsRidingFakie, 0));
         setMotionState(MS_Railslide);

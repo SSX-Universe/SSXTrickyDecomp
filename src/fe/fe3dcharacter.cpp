@@ -176,8 +176,8 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-// Draws the rider unless the box around him is out of view: first with ambient light only as far as its red goes, then
-// lit by the three lights, which are turned into view space.
+// Draws the rider unless the box around him is out of view: first with the ambient light's alpha at 0, then with its
+// own. The three lights are turned into view space.
 void cFE3DCharacter::render(int value)
 {
     if (Visible && func_002663E8()) {
@@ -231,8 +231,8 @@ void cFE3DCharacter::render(int value)
         for (int i = 0; i < 3; i++) {
             directions[i] = view * Lights.Directions[i];
         }
-        float red = Lights.Ambient.X;
-        Lights.Ambient.X = 0.0f;
+        float alpha = Lights.Ambient.A;
+        Lights.Ambient.A = 0.0f;
         setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
@@ -243,7 +243,7 @@ void cFE3DCharacter::render(int value)
         Boarder->Model.drawFullDetail(0);
         graphics->SetDepthMask(1);
         graphics->SetBlendMode(3);
-        Lights.Ambient.X = red;
+        Lights.Ambient.A = alpha;
         setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
@@ -404,14 +404,14 @@ INCLUDE_ASM("fe/fe3dcharacter", getPlainLights__14cFE3DCharacterP20tFE3DCharacte
 #ifdef SKIP_ASM
 void cFE3DCharacter::getPlainLights(tFE3DCharacterLights* lights)
 {
-    lights->Ambient = tVec4F(1.0f, 0.25f, 0.25f, 0.25f);
-    lights->Colors[0] = tVec4F(0.0f, 1.25f, 1.25f, 1.25f);
+    lights->Ambient = tARGB(1.0f, 0.25f, 0.25f, 0.25f);
+    lights->Colors[0] = tARGB(0.0f, 1.25f, 1.25f, 1.25f);
     lights->Pitch[0] = 60.0f;
     lights->Yaw[0] = 0.0f;
-    lights->Colors[1] = tVec4F(0.0f, 1.25f, 1.25f, 1.25f);
+    lights->Colors[1] = tARGB(0.0f, 1.25f, 1.25f, 1.25f);
     lights->Pitch[1] = 120.0f;
     lights->Yaw[1] = 0.0f;
-    lights->Colors[2] = tVec4F(0.0f, 0.0f, 0.0f, 0.0f);
+    lights->Colors[2] = tARGB(0.0f, 0.0f, 0.0f, 0.0f);
     lights->Pitch[2] = 0.0f;
     lights->Yaw[2] = 0.0f;
 }
@@ -421,14 +421,14 @@ INCLUDE_ASM("fe/fe3dcharacter", getBrightLights__14cFE3DCharacterP20tFE3DCharact
 #ifdef SKIP_ASM
 void cFE3DCharacter::getBrightLights(tFE3DCharacterLights* lights)
 {
-    lights->Ambient = tVec4F(1.0f, 0.1f, 0.1f, 0.1f);
-    lights->Colors[0] = tVec4F(0.0f, 10.0f, 10.0f, 10.0f);
+    lights->Ambient = tARGB(1.0f, 0.1f, 0.1f, 0.1f);
+    lights->Colors[0] = tARGB(0.0f, 10.0f, 10.0f, 10.0f);
     lights->Pitch[0] = 75.0f;
     lights->Yaw[0] = 58.0f;
-    lights->Colors[1] = tVec4F(0.0f, 2.1f, 1.9f, 1.7f);
+    lights->Colors[1] = tARGB(0.0f, 2.1f, 1.9f, 1.7f);
     lights->Pitch[1] = 345.0f;
     lights->Yaw[1] = 20.0f;
-    lights->Colors[2] = tVec4F(0.0f, 1.0f, 1.0f, 2.0f);
+    lights->Colors[2] = tARGB(0.0f, 1.0f, 1.0f, 2.0f);
     lights->Pitch[2] = 285.0f;
     lights->Yaw[2] = -20.0f;
 }
@@ -439,17 +439,17 @@ INCLUDE_ASM("fe/fe3dcharacter", blendLights__14cFE3DCharacterP20tFE3DCharacterLi
 // Blends two rigs: amount of a and the rest of b.
 void cFE3DCharacter::blendLights(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b, float amount)
 {
-    out->Ambient.X = a->Ambient.X * amount + b->Ambient.X * (1.0f - amount);
-    out->Ambient.Y = a->Ambient.Y * amount + b->Ambient.Y * (1.0f - amount);
-    out->Ambient.Z = a->Ambient.Z * amount + b->Ambient.Z * (1.0f - amount);
-    out->Ambient.W = a->Ambient.W * amount + b->Ambient.W * (1.0f - amount);
+    out->Ambient.A = a->Ambient.A * amount + b->Ambient.A * (1.0f - amount);
+    out->Ambient.R = a->Ambient.R * amount + b->Ambient.R * (1.0f - amount);
+    out->Ambient.G = a->Ambient.G * amount + b->Ambient.G * (1.0f - amount);
+    out->Ambient.B = a->Ambient.B * amount + b->Ambient.B * (1.0f - amount);
     for (int i = 0; i < 3; i++) {
         out->Pitch[i] = a->Pitch[i] * amount + b->Pitch[i] * (1.0f - amount);
         out->Yaw[i] = a->Yaw[i] * amount + b->Yaw[i] * (1.0f - amount);
-        out->Colors[i].X = a->Colors[i].X * amount + b->Colors[i].X * (1.0f - amount);
-        out->Colors[i].Y = a->Colors[i].Y * amount + b->Colors[i].Y * (1.0f - amount);
-        out->Colors[i].Z = a->Colors[i].Z * amount + b->Colors[i].Z * (1.0f - amount);
-        out->Colors[i].W = a->Colors[i].W * amount + b->Colors[i].W * (1.0f - amount);
+        out->Colors[i].A = a->Colors[i].A * amount + b->Colors[i].A * (1.0f - amount);
+        out->Colors[i].R = a->Colors[i].R * amount + b->Colors[i].R * (1.0f - amount);
+        out->Colors[i].G = a->Colors[i].G * amount + b->Colors[i].G * (1.0f - amount);
+        out->Colors[i].B = a->Colors[i].B * amount + b->Colors[i].B * (1.0f - amount);
     }
 }
 #endif

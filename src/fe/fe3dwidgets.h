@@ -56,10 +56,10 @@ public:
         }
         Unknown118 = value;
     }
-    virtual void unknownSlot9(const tVec4F& value)
+    virtual void unknownSlot9(const tARGB& value)
     {
         Colour = value;
-        TextLayout.TextColour = tVec4F(Colour);
+        TextLayout.TextColour = tARGB(Colour);
     }
     int func_002B4DE8() { return Unknown11C; }
     void func_002B4DE0(bool value) { Unknown11C = value; }
@@ -203,9 +203,9 @@ public:
     virtual ~cFE3DWColouredText();
     virtual void renderText();
     virtual void update();
-    tVec4F* func_002B48A8() { return &Unknown130; }
+    tARGB* func_002B48A8() { return &Unknown130; }
     virtual void unknownSlot37(t4Vector* out);
-    void func_002B4858(tVec4F value) { Unknown130 = value; }
+    void func_002B4858(tARGB value) { Unknown130 = value; }
 
     // Descriptive name: finds the first space in the text.
     void findFirstSpace();
@@ -217,7 +217,7 @@ public:
     // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.
     virtual int isColouredText() { return 1; }
 
-    /* 0x130 */ tVec4F Unknown130;
+    /* 0x130 */ tARGB Unknown130;
     /* 0x140 */ int Unknown140;
 };
 
@@ -380,11 +380,11 @@ public:
     // Descriptive name: Stores how much a key press changes the value.
     void setStep(float value) { Step = value; }
     // Descriptive name: Stores the colour that the bar has at its minimum.
-    void setStartColour(const tVec4F& value) { StartColour = value; }
+    void setStartColour(const tARGB& value) { StartColour = value; }
     // Descriptive name: Stores the colour that the bar has at its maximum.
-    void setEndColour(const tVec4F& value) { EndColour = value; }
-    void func_002B38D0(const tVec4F& value) { Unknown130 = value; }
-    void func_002B38A8(const tVec4F& value) { Unknown140 = value; }
+    void setEndColour(const tARGB& value) { EndColour = value; }
+    void func_002B38D0(const tARGB& value) { Unknown130 = value; }
+    void func_002B38A8(const tARGB& value) { Unknown140 = value; }
     // Descriptive name: Stores the direction the bar grows in: right, left, up or down.
     void setDirection(int value) { Direction = value; }
     // Descriptive name: Sets the bar's width.
@@ -409,11 +409,11 @@ public:
     virtual int isProgressBar() { return 1; }
 
     // Descriptive name: The colour of the bar's start.
-    /* 0x110 */ tVec4F StartColour;
+    /* 0x110 */ tARGB StartColour;
     // Descriptive name: The colour of the bar's end.
-    /* 0x120 */ tVec4F EndColour;
-    /* 0x130 */ tVec4F Unknown130;
-    /* 0x140 */ tVec4F Unknown140;
+    /* 0x120 */ tARGB EndColour;
+    /* 0x130 */ tARGB Unknown130;
+    /* 0x140 */ tARGB Unknown140;
     // Descriptive name: The largest value the bar shows.
     /* 0x150 */ float Maximum;
     // Descriptive name: The smallest value the bar shows.
@@ -464,7 +464,7 @@ public:
     virtual void setActive(int value);
     // Descriptive name: Stores the visible flag that isVisible returns.
     virtual void setVisible(bool value);
-    virtual void unknownSlot9(const tVec4F& value);
+    virtual void unknownSlot9(const tARGB& value);
     virtual void renderText();
     // Descriptive name: Returns the pair's first widget.
     cFE3DWidget* getEntry() { return Entry; }
@@ -483,13 +483,13 @@ public:
     // Descriptive name: Stores the enabled flag and updates the colour.
     virtual void setEnabled(int value);
     // Descriptive name: Sets the colour used while the widget is focused and enabled.
-    virtual void setFocusedColour(const tVec4F& value);
+    virtual void setFocusedColour(const tARGB& value);
     // Descriptive name: Sets the colour used while the widget is enabled without the focus.
-    virtual void setUnfocusedColour(const tVec4F& value);
+    virtual void setUnfocusedColour(const tARGB& value);
     // Descriptive name: Sets the colour used while the widget is disabled without the focus.
-    virtual void setDisabledColour(const tVec4F& value);
+    virtual void setDisabledColour(const tARGB& value);
     // Descriptive name: Sets the colour used while the widget is disabled and focused.
-    virtual void setDisabledFocusedColour(const tVec4F& value);
+    virtual void setDisabledFocusedColour(const tARGB& value);
     virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void format();

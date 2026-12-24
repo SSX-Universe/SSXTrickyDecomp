@@ -71,15 +71,15 @@ int func_0019E7A0(int points, tARGB* colour)
 }
 #endif
 
-INCLUDE_ASM("ui/hudoverlay", func_0019E840__FiP6tVec4F);
+INCLUDE_ASM("ui/hudoverlay", func_0019E840__FiP5tARGB);
 #ifdef SKIP_ASM
 // The colour at an index, its alpha first.
-void func_0019E840(int index, tVec4F* colour)
+void func_0019E840(int index, tARGB* colour)
 {
-    colour->X = kScoreColours[index].A;
-    colour->Y = kScoreColours[index].R;
-    colour->Z = kScoreColours[index].G;
-    colour->W = kScoreColours[index].B;
+    colour->A = kScoreColours[index].A;
+    colour->R = kScoreColours[index].R;
+    colour->G = kScoreColours[index].G;
+    colour->B = kScoreColours[index].B;
 }
 #endif
 

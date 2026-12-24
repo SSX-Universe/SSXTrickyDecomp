@@ -213,14 +213,16 @@ struct tGameSettings {
     /* 0x04 */ float MusicVolume;
     // Descriptive name: The volume of the announcer.
     /* 0x08 */ float PAVolume;
-    /* 0x0C */ float Unknown165C;
+    // Descriptive name: How much the announcer talks (the option "MC verbosity").
+    /* 0x0C */ float SpeechAmount;
     // SSX 3 name (iCharVolume): The volume of the characters' speech.
     /* 0x10 */ float CharVolume;
     // SSX 3 name (iSFXVolume): The volume of the sound effects.
     /* 0x14 */ float SFXVolume;
     // SSX 3 name (iSoundMode): The sound mode the audio is set to.
     /* 0x18 */ int SoundMode; // 0: sounds aren't placed around the listener
-    /* 0x1C */ int Unknown166C;
+    // SSX 3 name (iUseArcadeSFX): Whether the arcade sounds are on.
+    /* 0x1C */ int UseArcadeSFX;
     // Descriptive name: Whether the first player's pad vibrates.
     /* 0x20 */ int Player1Vibration;
     // Descriptive name: Whether the second player's pad vibrates.

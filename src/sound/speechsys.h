@@ -47,8 +47,10 @@ public:
     void SPEECH_LoadConfig(int index, const char* section); // loads another section into the channel's instance
     // Descriptive name: Finds a speech sample's bank in the channels and queues the sample.
     int SPEECH_FindBank(tSpeechSample* sample);
-    void func_00228B88(int index, int value); // calls func_002286D8 of the channel's instance
-    void func_00228BB0(int index, int value); // calls func_002286E0 of it
+    // Descriptive name: turns a channel's timing against the other stream on or off..
+    void SPEECH_SetSync(int index, int value);
+    // Descriptive name: -1 holds a channel's samples until they are released..
+    void SPEECH_SetHold(int index, int value);
     // Descriptive name: Sets the position, speaker and callback for a channel's speech request.
     void SPEECH_SetRequest(int index, t4vect* position, void (*callback)(int), int speaker, float radius);
     // Descriptive name: Clears the four requests of a speech channel.
@@ -64,7 +66,7 @@ public:
     // Descriptive name: Updates the two speech channels.
     void SPEECH_Update();
     // Descriptive name: Creates a speech channel.
-    void SPEECH_CreateChannel(int index, int stream, const char* section, float* volControl, int a5);
+    void SPEECH_CreateChannel(int index, int stream, const char* section, float* volControl, int syncStream);
 
     /* 0x3718 */ cSpeechInstance** mSpeechInstance; // a two-pointer new[] array
     /* 0x371C */ void* mBankMem; // "bank mem", set by the speech library start-up
@@ -86,7 +88,7 @@ extern int gPlayingOutSpeech;
 // decompiled code uses is declared.
 class cSpeechInstance {
 public:
-    cSpeechInstance(int index, int stream, const char* section, float* volControl, int a5);
+    cSpeechInstance(int index, int stream, const char* section, float* volControl, int syncStream);
     void LoadConfig(int index, const char* section); // reads the channel's section of the speech config
     ~cSpeechInstance();
     // Descriptive name: Tells whether the channel has room for the next speech sample.
@@ -98,8 +100,10 @@ public:
     void AddBank(const char* name, void* data);
     void Purge();
     int IsPlaying();
-    void func_002286D8(int value);
-    void func_002286E0(int value);
+    // Descriptive name: turns the timing against the other stream on or off..
+    void SetSync(int value);
+    // Descriptive name: -1 holds the samples until they are released..
+    void SetHold(int value);
     // Descriptive name. That SPEECH_SetRequest used such an inline is a guess, from its two stores of mPtr.
     void SetPosition(t4vect* position, void* ptr)
     {
@@ -108,7 +112,7 @@ public:
     }
 
     /* 0x000 */ int mStream;
-    /* 0x004 */ int Unknown004;
+    /* 0x004 */ int mSyncStream; // descriptive name: the stream this one's samples are timed against, or -1
     /* 0x008 */ char Unknown008[0x60];
     /* 0x068 */ char mBasePath[0x60]; // SSX 3's name
     /* 0x0C8 */ struct {
@@ -118,8 +122,8 @@ public:
     /* 0x0E8 */ int mNumSlots;
     /* 0x0EC */ int mNumBanks;
     /* 0x0F0 */ cSpeechBank* mBanks[150];
-    /* 0x348 */ int Unknown348;
-    /* 0x34C */ int Unknown34C;
+    /* 0x348 */ int mSync; // descriptive name: whether they are
+    /* 0x34C */ int mHold; // descriptive name: -1 holds the samples until they are released
     /* 0x350 */ t4vect* mPosition;
     /* 0x354 */ void* mPtr;
     /* 0x358 */ void* mSlotData[4]; // freed with REAL__MEM_free

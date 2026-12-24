@@ -28,15 +28,15 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
         EdgeRecords[i] = -1;
     }
     setSize(100.0f, 30.0f, 0.0f, 0.0f);
-    FocusedColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
-    UnfocusedColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
-    DisabledColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
-    DisabledFocusedColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    FocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
+    UnfocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
+    DisabledColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
+    DisabledFocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
     EdgeRecords[4] = 0x11;
     EdgeRecords[3] = 0x12;
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
-    EdgeColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    Colour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+    Colour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
 }
 #endif
 
@@ -47,7 +47,7 @@ void cFE3DDialog::drawBox()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
-    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(Colour);
     float half = EdgeHeight * 0.5f;
     float overlap = EdgeHeight * 0.16667f;
     float inset = Size.Vector.X * 0.5f * 0.35938f;
@@ -76,7 +76,7 @@ void cFE3DDialog::drawBox()
             drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
         }
         graphics->SetDrawLayer(saved + 1);
-        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(EdgeColour));
+        gShapeRenderer.setColour(EdgeColour);
         width = Size.Vector.X * 0.5f;
         height = EdgeHeight;
         if (func_00268DB0()) {
@@ -109,8 +109,8 @@ void cFE3DDialog::func_002686C0(float y)
     EdgeRecords[2] = 0x18;
     EdgeRecords[4] = 0x15;
     EdgeRecords[3] = 0x16;
-    unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
-    EdgeColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
     setPosition(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, EdgeRecords[4]))->ScaleY;
@@ -127,8 +127,8 @@ void cFE3DDialog::func_00268808(float y)
     EdgeRecords[4] = 0x11;
     EdgeRecords[3] = 0x12;
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
-    unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
-    EdgeColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
     setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
@@ -187,7 +187,7 @@ INCLUDE_ASM("fe/fe3ddialog", func_00268D00__11cFE3DDialogf);
 
 INCLUDE_ASM("fe/fe3ddialog", func_00268D08__11cFE3DDialog);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D10__11cFE3DDialogRC6tVec4F);
+INCLUDE_ASM("fe/fe3ddialog", func_00268D10__11cFE3DDialogRC5tARGB);
 
 INCLUDE_ASM("fe/fe3ddialog", func_00268D38__11cFE3DDialog);
 

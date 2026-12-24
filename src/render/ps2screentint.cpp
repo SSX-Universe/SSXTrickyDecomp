@@ -28,23 +28,23 @@ extern unsigned int kSwizzleBlockOrderB[32];
 // Descriptive name: SSX 3 (descriptive): kSwizzleColumnOrderB at 0x0044C160.
 extern unsigned int kSwizzleColumnOrderB[32];
 
-inline tVec4F operator*(const tVec4F& a, float scale)
+inline tARGB operator*(const tARGB& a, float scale)
 {
-    tVec4F result = a;
-    result.X *= scale;
-    result.Y *= scale;
-    result.Z *= scale;
-    result.W *= scale;
+    tARGB result = a;
+    result.A *= scale;
+    result.R *= scale;
+    result.G *= scale;
+    result.B *= scale;
     return result;
 }
 
-inline tVec4F operator+(const tVec4F& a, const tVec4F& b)
+inline tARGB operator+(const tARGB& a, const tARGB& b)
 {
-    tVec4F result = a;
-    result.X += b.X;
-    result.Y += b.Y;
-    result.Z += b.Z;
-    result.W += b.W;
+    tARGB result = a;
+    result.A += b.A;
+    result.R += b.R;
+    result.G += b.G;
+    result.B += b.B;
     return result;
 }
 #endif
@@ -419,12 +419,12 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
 }
 #endif
 
-INCLUDE_ASM("render/ps2screentint", drawPicture__FPvffiffRC6tVec4FT6T6T6);
+INCLUDE_ASM("render/ps2screentint", drawPicture__FPvffiffRC5tARGBT6T6T6);
 #ifdef SKIP_ASM
 // The same with a colour for each corner.
 // Descriptive name: Draws an overlay picture with a colour for each corner.
-void drawPicture(void* object, float x, float y, int flags, float width, float height, const tVec4F& colour0,
-                   const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
+void drawPicture(void* object, float x, float y, int flags, float width, float height, const tARGB& colour0,
+                   const tARGB& colour1, const tARGB& colour2, const tARGB& colour3)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -437,14 +437,14 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
     float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    tVec4F topLeft = colour0;
-    tVec4F topRight = colour1;
-    tVec4F bottomLeft = colour2;
-    tVec4F bottomRight = colour3;
+    tARGB topLeft = colour0;
+    tARGB topRight = colour1;
+    tARGB bottomLeft = colour2;
+    tARGB bottomRight = colour3;
     if (flags & 1) {
         left = right;
         right = oldLeft;
-        tVec4F colour = topLeft;
+        tARGB colour = topLeft;
         topLeft = topRight;
         topRight = colour;
         colour = bottomLeft;
@@ -454,7 +454,7 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
     if (flags & 2) {
         top = bottom;
         bottom = oldTop;
-        tVec4F colour = topLeft;
+        tARGB colour = topLeft;
         topLeft = bottomLeft;
         bottomLeft = colour;
         colour = topRight;
@@ -596,12 +596,12 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
 }
 #endif
 
-INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiRC6tVec4FT6T6T6ff);
+INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiRC5tARGBT6T6T6ff);
 #ifdef SKIP_ASM
 // The same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
 // Descriptive name: Draws an overlay picture as tiles with a colour for each corner.
-void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tVec4F& colour0,
-                   const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3, float tilesX, float tilesY)
+void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tARGB& colour0,
+                   const tARGB& colour1, const tARGB& colour2, const tARGB& colour3, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -614,10 +614,10 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    tVec4F topLeft = colour0;
-    tVec4F topRight = colour1;
-    tVec4F bottomLeft = colour2;
-    tVec4F bottomRight = colour3;
+    tARGB topLeft = colour0;
+    tARGB topRight = colour1;
+    tARGB bottomLeft = colour2;
+    tARGB bottomRight = colour3;
     if (tilesX <= 0.0f || tilesY <= 0.0f) {
         return;
     }
@@ -626,7 +626,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     if (flags & 1) {
         left = right;
         right = oldLeft;
-        tVec4F colour = topLeft;
+        tARGB colour = topLeft;
         topLeft = topRight;
         topRight = colour;
         colour = bottomLeft;
@@ -636,7 +636,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     if (flags & 2) {
         top = bottom;
         bottom = oldTop;
-        tVec4F colour = topLeft;
+        tARGB colour = topLeft;
         topLeft = bottomLeft;
         bottomLeft = colour;
         colour = topRight;
@@ -644,7 +644,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
         bottomRight = colour;
     }
     if (flags & 0x10) {
-        tVec4F colour = topLeft;
+        tARGB colour = topLeft;
         topLeft = topRight;
         topRight = bottomRight;
         bottomRight = bottomLeft;
@@ -667,10 +667,10 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     float tileX;
     float tileY = drawY;
     if (rows) {
-        tVec4F rowLeft = topLeft;
-        tVec4F rowRight = topRight;
-        tVec4F nextLeft;
-        tVec4F nextRight;
+        tARGB rowLeft = topLeft;
+        tARGB rowRight = topRight;
+        tARGB nextLeft;
+        tARGB nextRight;
         for (int i = 0; i < rows; i++) {
             if (i + 1 == rows) {
                 nextLeft = bottomLeft;
@@ -680,10 +680,10 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 nextLeft = bottomLeft * part + topLeft * (1.0f - part);
                 nextRight = bottomRight * part + topRight * (1.0f - part);
             }
-            tVec4F leftTop;
-            tVec4F leftBottom;
-            tVec4F rightTop;
-            tVec4F rightBottom;
+            tARGB leftTop;
+            tARGB leftBottom;
+            tARGB rightTop;
+            tARGB rightBottom;
             tileX = drawX;
             if (flags & 0x10) {
                 leftTop = rowLeft;
@@ -744,10 +744,10 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
         topRight = nextRight;
     }
     if (rows != tilesY) {
-        tVec4F leftTop = topLeft;
-        tVec4F rightTop = topRight;
-        tVec4F leftBottom = bottomLeft;
-        tVec4F rightBottom = bottomRight;
+        tARGB leftTop = topLeft;
+        tARGB rightTop = topRight;
+        tARGB leftBottom = bottomLeft;
+        tARGB rightBottom = bottomRight;
         tileX = drawX;
         if (flags & 0x10) {
             float lastLeft = left + (right - left) * (1.0f - (tilesY - rows));
