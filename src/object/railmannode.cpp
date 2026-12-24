@@ -1245,7 +1245,7 @@ INCLUDE_ASM("object/railmannode", __13cUVScrollNodeiP14cBxReplayFrame);
 cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cUVScrollNodeState*>(this)), sizeof(cUVScrollNodeState));
-    Unknown50 = reinterpret_cast<tMakeUVScrollData*>(func_00192EF8(data, data));
+    Unknown50 = reinterpret_cast<tMakeUVScrollData*>(readReplayNodeData(data, data));
     readScrollData();
     findModelSlot();
 }
@@ -1486,7 +1486,7 @@ void cUVScrollNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cUVScrollNodeState);
     state->StateMarker = 0xDEADBF22;
     data->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollNodeState));
-    func_00193020(data, reinterpret_cast<char*>(Unknown50), data);
+    writeReplayNodeData(data, reinterpret_cast<char*>(Unknown50), data);
 }
 #endif
 
@@ -1801,7 +1801,7 @@ INCLUDE_ASM("object/railmannode", __10cFenceNodeiP14cBxReplayFrame);
 cFenceNode::cFenceNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
     cFenceNodeState* state = this;
-    FenceData = reinterpret_cast<tMakeFenceData*>(func_00192EF8(data, data));
+    FenceData = reinterpret_cast<tMakeFenceData*>(readReplayNodeData(data, data));
     setupFence();
     data->read(reinterpret_cast<char*>(state), sizeof(cFenceNodeState));
 }
@@ -2037,7 +2037,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cFenceNodeP14cBxReplayFr
 void cFenceNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
-    func_00193020(data, reinterpret_cast<char*>(FenceData), data);
+    writeReplayNodeData(data, reinterpret_cast<char*>(FenceData), data);
     cFenceNodeState* state = this;
     state->StateSize = sizeof(cFenceNodeState);
     state->StateMarker = 0xDEADBF03;
@@ -2058,7 +2058,7 @@ INCLUDE_ASM("object/railmannode", __9cFlagNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cFlagNode::cFlagNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
-    FlagData = reinterpret_cast<tMakeFlagData*>(func_00192EF8(data, data));
+    FlagData = reinterpret_cast<tMakeFlagData*>(readReplayNodeData(data, data));
     setupFlag();
     data->read(reinterpret_cast<char*>(static_cast<cFlagNodeState*>(this)), sizeof(cFlagNodeState));
 }
@@ -2199,7 +2199,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__9cFlagNodeP14cBxReplayFram
 void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
-    func_00193020(data, reinterpret_cast<char*>(FlagData), data);
+    writeReplayNodeData(data, reinterpret_cast<char*>(FlagData), data);
     cFlagNodeState* state = this;
     state->StateSize = sizeof(cFlagNodeState);
     state->StateMarker = 0xDEADBF04;
@@ -2967,7 +2967,7 @@ INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP14cBxReplayFrame);
 cEmitterNode::cEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
 {
     Unknown18 = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
-    Unknown1C = reinterpret_cast<tMakeParticleData*>(func_00192EC0(data, data));
+    Unknown1C = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(data, data));
     Effect.readFromReplayFrame(data);
     Effect.init(Unknown18->m_fmTransform, Unknown1C);
 }
@@ -3012,7 +3012,7 @@ void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxTypeObjNode::writeToReplayFrame(data);
     writeReplayInstance(data, Unknown18, data);
-    func_00192FE8(data, reinterpret_cast<char*>(Unknown1C), data);
+    writeReplayEmitterData(data, reinterpret_cast<char*>(Unknown1C), data);
     Effect.writeToReplayFrame(data);
 }
 #endif
@@ -3034,7 +3034,7 @@ INCLUDE_ASM("object/railmannode", __13cParticleNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cParticleNode::cParticleNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
-    Unknown2C = reinterpret_cast<tMakeParticleData*>(func_00192EF8(data, data));
+    Unknown2C = reinterpret_cast<tMakeParticleData*>(readReplayNodeData(data, data));
     Effect.readFromReplayFrame(data);
     Effect.init(Instance->m_fmTransform, Unknown2C);
 }
@@ -3088,7 +3088,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cParticleNodeP14cBxRepla
 void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
-    func_00193020(data, reinterpret_cast<char*>(Unknown2C), data);
+    writeReplayNodeData(data, reinterpret_cast<char*>(Unknown2C), data);
     Effect.writeToReplayFrame(data);
 }
 #endif
@@ -3203,7 +3203,7 @@ cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(static_cast<cCollideEmitterNodeState*>(this)),
                sizeof(cCollideEmitterNodeState));
     Unknown60 = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
-    Unknown64 = reinterpret_cast<tMakeParticleData*>(func_00192EC0(data, data));
+    Unknown64 = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(data, data));
     Effect.readFromReplayFrame(data);
     setupEffect();
     gNumCollideEmitters[StateUnknown30]++;
@@ -3277,7 +3277,7 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateMarker = 0xDEADBF28;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
     writeReplayInstance(data, Unknown60, data);
-    func_00192FE8(data, reinterpret_cast<char*>(Unknown64), data);
+    writeReplayEmitterData(data, reinterpret_cast<char*>(Unknown64), data);
     Effect.writeToReplayFrame(data);
 }
 #endif

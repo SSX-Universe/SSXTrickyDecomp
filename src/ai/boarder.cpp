@@ -1264,7 +1264,7 @@ INCLUDE_ASM("ai/boarder", flagEventBoostPowerUp__8cBoarderf);
 void cBoarder::flagEventBoostPowerUp(float value)
 {
     float amount = value * (Entry->Stats[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
-    func_00122D88(amount);
+    setTrickScore(amount);
     if (BoostPowerBar < 0.85f && BoostPowerBar + amount >= 1.0f) {
         gpBXAudio->StartTurboUseCheck(this);
     }
@@ -1733,7 +1733,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Unknown5AE0->cBoarderRender::Unknown020.clear();
     Unknown5AE0->cPrewindControl::setUnknown08(0);
     Unknown5AE0->cBoarderRender::Unknown200.clear();
-    func_00122D70();
+    endHighlight();
     if (flag && Model.Loaded) {
         func_00129628();
     }
@@ -1927,8 +1927,8 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
     Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
-    func_00122D90(2);
-    func_00122D80(~wipeOut.Velocity);
+    beginHighlight(kHighlight_Wipeout);
+    setWipeoutScore(~wipeOut.Velocity);
     tricks->CurTrickAirTicks = -1;
 }
 #endif
@@ -2737,17 +2737,17 @@ INCLUDE_ASM("ai/boarder", func_00122D58__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D60__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D68__8cBoarder);
+INCLUDE_ASM("ai/boarder", clearHighlights__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D70__8cBoarder);
+INCLUDE_ASM("ai/boarder", endHighlight__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D78__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D80__8cBoarderf);
+INCLUDE_ASM("ai/boarder", setWipeoutScore__8cBoarderf);
 
-INCLUDE_ASM("ai/boarder", func_00122D88__8cBoarderf);
+INCLUDE_ASM("ai/boarder", setTrickScore__8cBoarderf);
 
-INCLUDE_ASM("ai/boarder", func_00122D90__8cBoarderi);
+INCLUDE_ASM("ai/boarder", beginHighlight__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", func_00122D98__8cBoarderRC8t4Vector);
 

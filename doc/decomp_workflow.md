@@ -204,7 +204,7 @@ More levers that matched partials here:
 - A `switch` whose jump table splat keeps whole needs every value listed as a case, even those that only
   `break` (replay `updateControlCmd`: cases 3 and 5-13).
 - Count-down loops that test after the decrement are `do { ...; n--; p++; } while (n >= 0)`.
-- Retail source has dead stores (`func_001932F8` matches only with its second `Unknown18 = 0`); keep them.
+- Retail source has dead stores (`cHighlightRecorder::dropCurrent` matches only with its second `HeldFrame = 0`); keep them.
 - `c.lt.s; bc1f; mov.s` with the `mov.s` in the delay slot is a max, not a min.
 - A guarded call with a `return 0` tail is `if (x != -1) return f(x); return 0;`, not a `result` local.
 - Type-info functions that `tools/rtti_extract.py` misses (never named) still name classes: follow a

@@ -164,7 +164,7 @@ void cAirMotion::resolve()
             flagEventBoostPowerUp(points);
             float levels[10] = { 0.75f, 0.68f, 0.6f, 0.55f, 0.5f, 0.45f, 0.4f, 0.35f, 0.3f, 0.25f };
             if (RiderMetrix.Totals.NumUberTricks > tricks) {
-                func_00122D88(2.0f);
+                setTrickScore(2.0f);
                 scheduleGoodReaction(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
                     SayUberTrick(gpBXAudio, this);
@@ -186,7 +186,7 @@ void cAirMotion::resolve()
             flagEventWipeout(wipeOut);
             flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
         }
-        func_00122D70();
+        endHighlight();
     }
 }
 #endif

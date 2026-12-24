@@ -83,10 +83,10 @@ INCLUDE_ASM("ai/player", __7cPlayerii);
 cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 {
     ReplayCache = 0;
-    Unknown87C = 0;
+    Recorder = 0;
     if (cAppMan::TheAppMan->Game->Replay) {
         ReplayCache = cAppMan::TheAppMan->Game->Replay->addCache();
-        Unknown87C =
+        Recorder =
             cAppMan::TheAppMan->Game->Replay->addSnapShot(cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated);
     }
     Unknown41C = tUnknown41C_1;
@@ -100,8 +100,8 @@ cPlayer::~cPlayer()
     if (ReplayCache) {
         cAppMan::TheAppMan->Game->Replay->removeCache(ReplayCache);
     }
-    if (Unknown87C) {
-        cAppMan::TheAppMan->Game->Replay->removeSnapShot(Unknown87C);
+    if (Recorder) {
+        cAppMan::TheAppMan->Game->Replay->removeSnapShot(Recorder);
     }
     delete Vibration;
 }
@@ -686,19 +686,19 @@ void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/player", _GLOBAL_$I$__10cPadRumbleP10cPadDevice);
 
-INCLUDE_ASM("ai/player", func_00153538__7cPlayeri);
+INCLUDE_ASM("ai/player", getHighlight__7cPlayeri);
 
-INCLUDE_ASM("ai/player", func_00153558__7cPlayeri);
+INCLUDE_ASM("ai/player", hasHighlight__7cPlayeri);
 
-INCLUDE_ASM("ai/player", func_00122D68__7cPlayer);
+INCLUDE_ASM("ai/player", clearHighlights__7cPlayer);
 
-INCLUDE_ASM("ai/player", func_00122D70__7cPlayer);
+INCLUDE_ASM("ai/player", endHighlight__7cPlayer);
 
-INCLUDE_ASM("ai/player", func_00122D80__7cPlayerf);
+INCLUDE_ASM("ai/player", setWipeoutScore__7cPlayerf);
 
-INCLUDE_ASM("ai/player", func_00122D88__7cPlayerf);
+INCLUDE_ASM("ai/player", setTrickScore__7cPlayerf);
 
-INCLUDE_ASM("ai/player", func_00122D90__7cPlayeri);
+INCLUDE_ASM("ai/player", beginHighlight__7cPlayeri);
 
 INCLUDE_ASM("ai/player", getInput__7cPlayer);
 
