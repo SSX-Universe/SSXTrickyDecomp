@@ -156,3 +156,14 @@ void func_00239188(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+unsigned char** D_003439A0 = 0;
+int* D_003439A4 = 0;
+int D_003439A8 = 0;
+int D_003439AC = 0;
+unsigned char** D_003439B0 = 0;
+int* D_003439B4 = 0;
+int D_003439B8 = 0;
+int D_003439BC = 0;
+int D_003439C0 = 0;
