@@ -1933,7 +1933,7 @@ void cBXAudio::UpdateCrowdAnticipation(int viewport)
 {
     CROWD_StopAnticipate(viewport);
     cBoarder* rider = GetFocusRider(viewport);
-    if (rider->MotionState == MS_Air && rider->AirPredictor.getUnknown44() > 2.0f) {
+    if (rider->MotionState == MS_Air && rider->AirPredictor.getTotalAirTime() > 2.0f) {
         CROWD_StartAnticipate(viewport);
     }
 }
@@ -2214,7 +2214,7 @@ INCLUDE_ASM("sound/bxaudio", Lift__8cBXAudioP8cBoarderi);
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
 void cBXAudio::Lift(cBoarder* rider, int a2)
 {
-    float airTime = rider->AirPredictor.getUnknown44();
+    float airTime = rider->AirPredictor.getTotalAirTime();
     if (airTime > 5.0f) {
         SayBigJump(rider, a2);
     }
@@ -3127,7 +3127,7 @@ extern int gWindFadedMusic; // gWindFadesMusic as it was in the last update
 void cBXAudio::UpdateJumpFade()
 {
     cBoarder* rider = GetFocusRider(-1);
-    float airTime = rider->MotionState == MS_Air ? rider->AirPredictor.getUnknown44() : 0.0f;
+    float airTime = rider->MotionState == MS_Air ? rider->AirPredictor.getTotalAirTime() : 0.0f;
     if (!BeatTracking) {
         BeatVolume = 0.0f;
     } else {

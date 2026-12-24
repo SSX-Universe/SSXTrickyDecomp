@@ -1321,7 +1321,7 @@ void cBoarderAnim::setupAnimation()
     }
     for (int i = 0; i < Rider->Model.getNumSkeletons(); i++) {
         cBoarderSkeleton* skeleton = Rider->Model.getSkeleton(i);
-        int id = skeleton->Unknown384;
+        int partId = skeleton->PartId;
         skeleton->reset();
         for (int j = 0; j < count; j++) {
             sequence = sequences[j];
@@ -1330,7 +1330,7 @@ void cBoarderAnim::setupAnimation()
                 if (sequence->Weights[k] != 0.0f) {
                     for (int m = 0; m < anim->Frames->ChildCount; m++) {
                         tSequenceAnim* child = anim->Children[m];
-                        if (child->Frames->Unknown08 == id) {
+                        if (child->Frames->PartId == partId) {
                             skeleton->addAnim(child, sequence->Frames[k], sequence->Weights[k] * sequence->Weight,
                                               sequence->HeadingOffset, sequence->IsFlipped, sequence->GraftingMask);
                         }
@@ -1356,38 +1356,37 @@ t4Vector cBoarderAnim::getCurrentAnimPosition(int layer)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderanim", getAnimMark__12cBoarderAnimi);
+INCLUDE_ASM("ai/boarderanim", getAnimSoundFrame__12cBoarderAnimi);
 #ifdef SKIP_ASM
-int cBoarderAnim::getAnimMark(int id)
+int cBoarderAnim::getAnimSoundFrame(int id)
 {
     int sequence = mapAIDToGAD(id, Rider);
     tAnimKey key = gAnimBankMan.getKey(sequence);
     for (int i = 0; i < 4; i++) {
-        int mark = gAnimBankMan.getMark(key, i);
-        if (mark >= 0) {
-            return mark;
+        int frame = gAnimBankMan.getSoundFrame(key, i);
+        if (frame >= 0) {
+            return frame;
         }
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("ai/boarderanim", setAnimMark__12cBoarderAnimii);
+INCLUDE_ASM("ai/boarderanim", setAnimSound__12cBoarderAnimii);
 #ifdef SKIP_ASM
-// Sets the first mark an animation has; -1 clears them all.
-void cBoarderAnim::setAnimMark(int id, int mark)
+void cBoarderAnim::setAnimSound(int id, int sound)
 {
     int sequence = mapAIDToGAD(id, Rider);
     tAnimKey key = gAnimBankMan.getKey(sequence);
     for (int i = 0; i < 4; i++) {
-        if (gAnimBankMan.getMark(key, i) >= 0) {
-            gAnimBankMan.setMark(key, i, mark);
+        if (gAnimBankMan.getSoundFrame(key, i) >= 0) {
+            gAnimBankMan.setSound(key, i, sound);
             break;
         }
     }
-    if (mark == -1) {
+    if (sound == -1) {
         for (int i = 0; i < 4; i++) {
-            gAnimBankMan.setMark(key, i, -1);
+            gAnimBankMan.setSound(key, i, -1);
         }
     }
 }

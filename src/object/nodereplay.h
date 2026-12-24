@@ -5,18 +5,16 @@
 #include "bx/bxobjnode.h"
 #include "ai/airefman.h"
 
-// The replay helpers the controller nodes share (unnamed, defined in replay/replay.cpp). Each takes the frame
-// twice. One declaration of each, here: scriptnode.h and railmannode.h both include this header.
+// How the object nodes save what they point to (replay/replay.cpp). The first parameter is not used.
 
-// Reads a pointer back from the replay (stored relative to the level's data).
-char* func_00192EC0(cBxReplayFrame* frame, cBxReplayFrame* frame2);
-tInstanceRecord* readReplayInstance(cBxReplayFrame* frame, cBxReplayFrame* frame2);
-char* func_00192EF8(cBxReplayFrame* frame, cBxReplayFrame* frame2);
-// Writes a pointed-to value of a node to the replay.
-void func_00192FE8(cBxReplayFrame* frame, char* data, cBxReplayFrame* frame2);
-void func_00193020(cBxReplayFrame* frame, char* data, cBxReplayFrame* frame2);
-// Saves what an entry of the game's reference table (the node at 0xE4 of a script node) holds.
-void writeReplayInstance(cBxReplayFrame* frame, cBxObjNode* node, tInstanceRecord* item, cBxReplayFrame* data);
-void writeReplayInstance(cBxReplayFrame* frame, tInstanceRecord* item, cBxReplayFrame* frame2);
+// Reads a reference to an instance, 0 for none.
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data);
+void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, tInstanceRecord* item, cBxReplayFrame* data);
+void writeReplayInstance(cBxReplayFrame* unused, tInstanceRecord* item, cBxReplayFrame* data);
+// Descriptive names: the pointer to the data a node was made from. It is saved as an offset from the course's scripts.
+char* readReplayEmitterData(cBxReplayFrame* unused, cBxReplayFrame* data);
+char* readReplayNodeData(cBxReplayFrame* unused, cBxReplayFrame* data);
+void writeReplayEmitterData(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data);
+void writeReplayNodeData(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data);
 
 #endif /* OBJECT_NODEREPLAY_H */

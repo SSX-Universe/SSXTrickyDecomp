@@ -1421,7 +1421,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     if (ShownParts & HUD_TRICK_POINTS_BOX) {
                         tARGB colour;
                         graphics->SetDrawLayer(layer);
-                        getScoreColour(event.Unknown10, &colour);
+                        getScoreColour(event.BasePoints, &colour);
                         gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth =
