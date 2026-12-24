@@ -7,7 +7,7 @@ struct tPadDeviceState;
 
 // A pad as the menu system reads it. The vtable pointer sits at 0x38 (GCC 2.x layout). Virtuals are in the order
 // of the retail vtable; slots 8-10 are pure here and filled in by cPS2Device (cPS2Device::GetInputBufferSize,
-// ::Read, ::ConvertToBxFormat in the upstream names). Only the members used by decompiled code are declared.
+// ::Read, ::ConvertToBxFormat in the early hand-given names). Only the members used by decompiled code are declared.
 class cPadDevice {
 public:
     cPadDevice();
