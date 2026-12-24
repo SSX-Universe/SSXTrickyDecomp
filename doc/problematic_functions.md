@@ -156,3 +156,7 @@ What the code of `src/math` has to keep, and where retail shows it.
   one, `vu0ProjectToClip` and the box clip don't reuse the register that the address came from, and `vu0CalcSortZ` swaps two
   registers in `cPS2FogVolume::unknownSlot3`. That these sequences were inline asm in the original is a guess from their fixed
   registers. The entry points differ from SSX 3's (its box clip is at 0x570, its triangle test at 0x6E0).
+- `asVector3` returns a reference from an inline function: retail reads the three floats through a kept address, which a cast in
+  place doesn't give.
+- `cAppMan::runOneModule` is an inline function in `RunModule`: written in place it drops to 26%, because retail leaves the inner
+  loop from its middle as a return does.

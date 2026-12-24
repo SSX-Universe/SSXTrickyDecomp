@@ -117,14 +117,14 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b);
 // Descriptive name: a += b. The match needs it here, before the operator and before scaled.
 inline void translate(t4Vector& a, const t4Vector& b) { a += b; }
 
-// Descriptive name: v times scale. Defined after the operator that uses it, so that GCC keeps real calls, as retail has.
+// Descriptive name: v times scale. The match needs it after the operator that uses it.
 inline t3Vector scaled(const t3Vector& v, float scale);
 inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 inline t3Vector scaled(const t3Vector& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
-// These two are defined after the operators that use them, so that GCC keeps real calls there, as retail has.
+// The match needs these two after the operators that use them.
 inline float t3vect::operator*(const t3vect& v) const
 {
     return Vector.X * v.Vector.X + Vector.Y * v.Vector.Y + Vector.Z * v.Vector.Z;
@@ -270,12 +270,12 @@ struct tPose {
     /* 0x10 */ tquat Q;
 };
 
-// The empty constructors come after tPose on purpose: tPose() has real calls to them in retail, while everything below
-// has them in line.
+// The empty constructors come after tPose on purpose: the match needs real calls to them in tPose(), and everything
+// below has them in line.
 inline t4Vector::t4Vector() {}
 
-// The x, y and z of a vector, in place (descriptive name). Retail reads them one by one through a kept address; our
-// compiler does that when an inline function returns the reference, but not with a cast in place.
+// The x, y and z of a vector, in place (descriptive name). The match needs an inline function here: a cast in place
+// doesn't keep the address.
 inline const t3Vector& asVector3(const t4Vector& v) { return reinterpret_cast<const t3Vector&>(v); }
 
 inline t3Vector& t3Vector::operator=(const t4Vector& v)
@@ -287,10 +287,10 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
 }
 
 inline t4Vector operator*(const t4Vector& a, float scale);
-// Every component times scale. Defined before the operator it uses, so that GCC keeps a real call to that one, as retail has.
+// Every component times scale. The match needs it before the operator it uses.
 inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
 
-// EA's VU0 vector operators (SSX 3's). They have no "memory" clobber: retail moves loads and stores across them.
+// EA's VU0 vector operators (SSX 3's). The match needs them without a "memory" clobber.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;

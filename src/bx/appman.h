@@ -107,7 +107,7 @@ enum tEffectTexture {
     FXTEX_ENVR, FXTEX_EXLM, FXTEX_COUNT,
 };
 
-// The textures of the particles and the other effects (retail allocates it as "EffectsLoader"). Size 0x98.
+// The textures of the particles and the other effects. Size 0x98.
 class cEffectsLoader {
 public:
     cEffectsLoader();
@@ -151,8 +151,6 @@ public:
     void setBrightness(float value);
     void InitLocale();
 
-    // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse
-    // order.
     // Descriptive name: the name of a model by its index.
     const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
     // Descriptive name: how many models the list has.

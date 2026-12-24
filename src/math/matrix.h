@@ -289,7 +289,7 @@ struct __attribute__((aligned(16))) t4Matrix {
 };
 
 inline t4Vector operator*(const t4Matrix& m, const t4Vector& v);
-// Defined before the operator it uses, so that GCC keeps a real call to that one, as retail has.
+// The match needs it before the operator it uses.
 inline void t4Matrix::transposeInverse()
 {
     float swap = Rows[0].Vector.Y;
@@ -390,7 +390,7 @@ inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
     *this *= old;
 }
 
-// Descriptive name: a transform's position, by value through a local: retail stores the copy twice.
+// Descriptive name: a transform's position, by value; the match needs the local.
 inline t4Vector getMatrixPosition(const t4Matrix& m)
 {
     t4Vector position = m.Rows[3];
