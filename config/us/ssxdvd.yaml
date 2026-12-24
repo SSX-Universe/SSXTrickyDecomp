@@ -460,6 +460,7 @@ segments:
       - [0x1e0f90, cpp, snd/cmn/srrange]
       - [0x1e0fe8, cpp, snd/cmn/sgettag]
       - [0x1e10e0, cpp, snd/mix/smixer]
+      - [0x1e1c10, cpp, snd/mix/smixfx]  # descriptive
       - [0x1e2030, cpp, snd/mix/smixfram]
       - [0x1e2078, cpp, snd/mix/smixptch]
       - [0x1e2138, cpp, snd/mix/smixclip]
@@ -660,7 +661,7 @@ segments:
       - [0x254180, .data, snd/ps2/snddrv]
       - [0x259c38, .data, snd/cmn/spktplay]
       - [0x259cb8, data]
-      - [0x259ec0, .data, snd/mix/smixer]
+      - [0x259ec0, .data, snd/mix/smixfx]
       - [0x25b700, .data, _Unknown/tu_002E1D80]
       - [0x25b710, .data, snd/extern/coda/cmn/mtdecf]
       - [0x25bb98, .data, snd/mix/sfxrevc]

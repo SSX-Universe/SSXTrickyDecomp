@@ -183,6 +183,7 @@ realcore/std/cmn/ustrspf
 _Unknown/tu_002E4510
 realcore/codec/cmn/huffdecode
 snd/mix/smixer
+snd/mix/smixfx
 snd/cmn/satospkr
 _Unknown/tu_001FF6F0
 sound/sndplayopts
