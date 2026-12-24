@@ -44,6 +44,10 @@ enum tFrontEndPicture {
     kFEPicture_TrickCursor = 0x2E,
     kFEPicture_DVDBackground = 0x2F,
     kFEPicture_DVDLogo = 0x30,
+    kFEPicture_DVDPulsing0 = 0x31, // the four pictures at the bottom that grow and shrink
+    kFEPicture_DVDPulsing1 = 0x32,
+    kFEPicture_DVDPulsing2 = 0x33,
+    kFEPicture_DVDPulsing3 = 0x34,
     kFEPicture_DVDArrow = 0x35,
     kFEPicture_DVDPlaying = 0x37,
     kFEPicture_MedalBronze = 0x38,

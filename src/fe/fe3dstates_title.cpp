@@ -264,12 +264,11 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateDVDContent);
     item->setEnabled(1);                                                                            \
     list->addEntry(item)
 
-// Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
-// two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
 // Does not match yet, see doc/problematic_functions.md
 void cFE3DStateDVDContent::onCreateScreen()
 {
     OptionsAllowed = 0;
+    // The background fades in.
     {
         cFE3DIcon* icon = new ("f3dDVDBkgrnd", 0) cFE3DIcon(this, 0);
         icon->setSize(640.0f, 480.0f, 0.0f, 0.0f);
@@ -282,6 +281,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         icon->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(colour), kFrontEndTweenFrames, kTweenRepeat_Loop);
         addWidgetToEnd(icon);
     }
+    // The buttons, in white and without shadows; the one for videos comes with the videos.
     createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
     Buttons->DrawLayer = 2;
     cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
@@ -299,6 +299,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         Buttons->setPosition(position);
     }
     addWidgetToEnd(Buttons);
+    // The logo.
     {
         cFE3DIcon* icon = new ("f3DVDssxlogo", 0) cFE3DIcon(this, 0);
         icon->DrawLayer = 3;
@@ -308,6 +309,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         icon->setPosition(15.0f, 10.0f, 0.0f, 1.0f);
         addWidgetToEnd(icon);
     }
+    // The title, with a faint copy of itself to its right. They come in from the right.
     Title = new ("f3DVDTitle", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->MenuFont);
     TitleShadow = new ("f3DVDTitleShadow", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->TitleFont);
     static_cast<cFE3DWSingleLineText*>(Title->Entry)->setUnicodeStringByID(kFEDVDJukebox);
@@ -332,8 +334,11 @@ void cFE3DStateDVDContent::onCreateScreen()
     }
     addWidgetToEnd(Title);
     addWidgetToEnd(TitleShadow);
+    // Four pictures that grow and shrink, the odd ones against the even ones.
     {
-        int pictures[] = { 0x31, 0x32, 0x33, 0x34 };
+        int pictures[] = {
+            kFEPicture_DVDPulsing0, kFEPicture_DVDPulsing1, kFEPicture_DVDPulsing2, kFEPicture_DVDPulsing3,
+        };
         for (int i = 0; i < 4; i++) {
             cFE3DIcon* icon = new ("f3DVDpulsICN", 0) cFE3DIcon(this, 0);
             icon->setTexture(pictures[i]);
@@ -358,10 +363,11 @@ void cFE3DStateDVDContent::onCreateScreen()
             addWidgetToEnd(icon);
         }
     }
-    tARGB colour0(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour1(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour2(1.0f, 0.5f, 0.5f, 0.5f);
-    tARGB colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    // The menu.
+    tARGB focused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
     createMenuList(0);
     float spacing = kFrontEndListSpacing;
     cFE3DWList* list = static_cast<cFE3DWList*>(Menu);
@@ -370,14 +376,14 @@ void cFE3DStateDVDContent::onCreateScreen()
             kFEDVDSSX, kFEDVDTricks, kFEDVDTracks, kFEDVDCharacters, kFEDVDVoices, kFEDVDMusic, kFEDVDAudio,
             kFEDVDJukebox, kFEDVDDemos,
         };
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i <= kDVDEntry_Demos; i++) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
                 cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->MenuFont);
             item->ID = i;
             item->setUnicodeStringByID(ids[i]);
             item->setTextScale(0.9f);
             item->setShadow(0);
-            ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 40);
+            ADD_SLIDING_LINE(list, item, focused, unfocused, disabledFocused, disabled, 40);
         }
         list->DrawLayer = 2;
         list->Style = kListStyle_Plain;
@@ -391,6 +397,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         list->format();
         addWidgetToEnd(list);
     }
+    // The picture beside the menu, and the one beside the riders. Both fade in.
     MenuPicture = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
     MenuPicture->setTexture(kFEPicture_DVDElise);
     MenuPicture->DrawLayer = 2;
@@ -419,6 +426,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     RiderPicture->setActive(0);
     RiderPicture->setVisible(false);
     addWidgetToEnd(RiderPicture);
+    // The mark beside the selected line: five arrows that go from red to white one after the other.
     Marker = new ("f3sldrGRPDVD", 0) cFE3DWGroup(this, 0);
     {
         float width = getOverlayPicture(kFEPicture_DVDArrow)->Width;
@@ -433,6 +441,7 @@ void cFE3DStateDVDContent::onCreateScreen()
             icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(from));
             icon->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(to), 60, kTweenRepeat_Loop);
             icon->resetActivity();
+            // Each a fifth of the way behind the one before.
             icon->TweenTime = 60 - static_cast<int>(i / 5.0f * 60.0f);
             icon->setActive(1);
             icon->setPictureFlags(PICTURE_CENTRED_Y);
@@ -447,6 +456,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         float height = getOverlayPicture(kFEPicture_DVDArrow)->Height;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
+        // The jukebox has one arrow of its own.
         JukeboxArrow = new ("f3JukearrwDVD", 0) cFE3DIcon(this, 0);
         JukeboxArrow->setTexture(kFEPicture_DVDArrow);
         JukeboxArrow->setSize(width, height, 0.0f, 0.0f);
@@ -461,6 +471,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     {
         float width = getOverlayPicture(kFEPicture_DVDPlaying)->Width;
         float height = getOverlayPicture(kFEPicture_DVDPlaying)->Height;
+        // The mark beside the song that plays.
         PlayingIcon = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
         PlayingIcon->setTexture(kFEPicture_DVDPlaying);
         PlayingIcon->setSize(width, height, 0.0f, 0.0f);
@@ -470,6 +481,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         PlayingIcon->DrawLayer = 3;
         addWidgetToEnd(PlayingIcon);
     }
+    // The line at the bottom: a label and a name, both filled in later.
     {
         cFE3DWTextEntry* voice = new ("f3DVDvoicesENTRY", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->MenuFont);
         cFE3DWSingleLineText* text = new ("f3DVDvoiceTXT", 0)
@@ -496,6 +508,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     createJukebox();
     createRiderList();
     createDemoList();
+    // The name of the rider's voice, above their videos.
     TalentName = new ("f3DVDTalentName", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
     TalentName->setPosition(90.0f, 94.0f, 0.0f, 1.0f);
     TalentName->setTextScale(0.9f);
@@ -503,6 +516,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     TalentName->setAsciiString("TEST");
     TalentName->setVisible(false);
     addWidgetToEnd(TalentName);
+    // The menu's lines come in one after the other (onUpdate).
     Step = kDVDStep_ShowMenu;
     MovingEntry = static_cast<cFE3DWidget*>(Menu->List.getByIndex(0));
     MovingEntry->setActive(1);
@@ -883,6 +897,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onUpdate__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::onUpdate()
 {
+    // A list is coming in or going out: when a line is half way the next one starts. After the last one comes the step's end.
     if (Step) {
         float progress = static_cast<float>(MovingEntry->TweenTime) / static_cast<float>(MovingEntry->TweenDuration);
         if (!MovingEntry->Active || progress >= 0.5f) {
@@ -1016,6 +1031,7 @@ void cFE3DStateDVDContent::onUpdate()
             }
         }
     } else if (FocusedWidget == Jukebox) {
+        // At the end of a song play the next one, which can be in either column.
         if (cAppMan::TheAppMan->FE3D->Sound->isJukeboxSongDone()) {
             int id = (PlayingSong + 1) % NUM_DVD_SONGS;
             cFE3DMenu* left = static_cast<cFE3DMenu*>(Jukebox->List.getByIndex(0));
@@ -1032,6 +1048,7 @@ void cFE3DStateDVDContent::onUpdate()
             playSong(entry);
         }
     } else if (FocusedWidget == RiderList) {
+        // The rider's picture: show it once it is loaded, and change it once the old one has faded out.
         if (!RiderPicture->Visible) {
             if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
                 RiderPicture->setVisible(true);
@@ -1047,6 +1064,7 @@ void cFE3DStateDVDContent::onUpdate()
             RiderPicture->resetActivity();
         }
     } else if (FocusedWidget == Menu) {
+        // The same for the menu's picture.
         if (!MenuPicture->Visible) {
             if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
                 MenuPicture->setVisible(true);
@@ -1062,6 +1080,7 @@ void cFE3DStateDVDContent::onUpdate()
             MenuPicture->resetActivity();
         }
     }
+    // Put the arrows beside the selected line, in the middle of its height.
     Marker->setVisible(false);
     JukeboxArrow->setVisible(false);
     PlayingIcon->setVisible(false);

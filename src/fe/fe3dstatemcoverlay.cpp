@@ -25,6 +25,9 @@
 #include "ui/overlaydefaults.h"
 #endif
 
+// Descriptive names: how many replays a card can hold, and the lengths of a file's title and of a message.
+enum { NUM_REPLAY_FILES = 4, MAX_FILE_TITLE = 0x30, MAX_CARD_MESSAGE = 0x200 };
+
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __17cFEStateMCOverlayii);
 #ifdef SKIP_ASM
 cFEStateMCOverlay::cFEStateMCOverlay(int fileType, int save)
@@ -85,6 +88,7 @@ void cFEStateMCOverlay::onCreateScreen()
     int i;
     cFE3DWidget* widget;
     createDialog(450.0f, kFrontEndTweenFrames);
+    // The frame, with every button there may be; they are switched on when needed.
     if (mSave == 1) {
         createFrame(kFESaveGameOptionsUC,
             kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
@@ -103,6 +107,7 @@ void cFEStateMCOverlay::onCreateScreen()
     }
     enableButtons(0);
 
+    // The cards.
     cFE3DMenu* devices = new ("cFE3DMenu", MEMF_FROMTOP) cFE3DMenu(this, 0, kMenu_Vertical, kAlignLeft, 0);
     devices->Wrap = mWrapItems;
     devices->ID = kMemCard_Devices;
@@ -125,11 +130,12 @@ void cFEStateMCOverlay::onCreateScreen()
     devices->DrawLayer = 1;
     devices->setVisible(true);
 
+    // The files on the chosen card, with their numbers: four replays or the one file of options.
     cFE3DMenu* files = new ("cFE3DMenu", MEMF_FROMTOP) cFE3DMenu(this, 0, kMenu_Vertical, mWrapItems, 0);
     files->Wrap = mWrapItems;
     files->ID = kMemCard_Files;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(files);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < NUM_REPLAY_FILES; i++) {
         cFE3DWEntry* entry = new ("cFE3DWEntry", MEMF_FROMTOP)
             cFE3DWEntry(this, 0, kAlignTop | kAlignLeft, kAlignTop | kAlignLeft);
         entry->EntryAlignment = kAlignTop;
@@ -160,6 +166,7 @@ void cFEStateMCOverlay::onCreateScreen()
     files->DrawLayer = 1;
     files->setVisible(false);
 
+    // The card's name and what is on it.
     widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
         cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
     strcpy(text, "  ");
@@ -173,6 +180,7 @@ void cFEStateMCOverlay::onCreateScreen()
     widget->ID = kMemCard_DeviceDetails;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(widget);
 
+    // The box for questions: a text and two buttons.
     cFE3DDialog* dialog = new ("cFE3DDialog", MEMF_FROMTOP) cFE3DDialog(this, 0);
     Dialog = dialog;
     addWidgetToEnd(Dialog);
@@ -204,6 +212,7 @@ void cFEStateMCOverlay::onCreateScreen()
     icon->setColour(COLOUR_WHITE);
     Dialog->addToEnd(icon);
 
+    // The message about what goes on, and the warning below it.
     Message = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     setText(Message, "Status message");
@@ -232,6 +241,7 @@ void cFEStateMCOverlay::onCreateScreen()
         update();
     }
     Unknown494 = 0;
+    // The panels stand still here.
     getMenuPanel()->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     getMenuPanel()->TweenKind = kTween_None;
     getTitlePanel()->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
@@ -573,15 +583,16 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", SetState__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::SetState(int state)
 {
-    unsigned short title[0x30];
-    unsigned short text[0x200];
+    unsigned short title[MAX_FILE_TITLE];
+    unsigned short text[MAX_CARD_MESSAGE];
     cFE3DWidget* widget;
+    // Only choosing a card: there are just messages.
     if (mAction == kMCOVAction_DeviceSelect) {
         cMCOverlayManager::SetState(state);
         switch (mState) {
         case kMCOverlay_CheckCardsWait:
         case kMCOverlay_CheckCards:
-            GetMessage(text, 0x200);
+            GetMessage(text, MAX_CARD_MESSAGE);
             showMessage(text);
             break;
         case kMCOverlay_Done:
@@ -591,6 +602,7 @@ void cFEStateMCOverlay::SetState(int state)
         }
         return;
     }
+    // What the new state shows: a message, a question or the files.
     hideDialog();
     hideMessage();
     hideWarning();
@@ -601,14 +613,14 @@ void cFEStateMCOverlay::SetState(int state)
         showDeviceInfo();
         widget = getWidget(this, kMemCard_DeviceDetails);
         widget->setVisible(false);
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showMessage(text);
         break;
     case kMCOverlay_ReadingCard:
         widget = getWidget(this, kMemCard_DeviceDetails);
         widget->setVisible(false);
         clearFileList();
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showMessage(text);
         break;
     case kMCOverlay_PreSaveFile:
@@ -621,7 +633,7 @@ void cFEStateMCOverlay::SetState(int state)
     case kMCOverlay_LoadProgress:
     case kMCOverlay_LoadClosing:
     case kMCOverlay_LoadDoneWait:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showMessage(text);
         showWarning();
         setFocusedWidget(0);
@@ -629,22 +641,22 @@ void cFEStateMCOverlay::SetState(int state)
     case kMCOverlay_FormatProgress:
     case kMCOverlay_DeleteProgress:
     case kMCOverlay_DeleteDoneWait:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showMessage(text);
         showWarning();
         break;
     case kMCOverlay_NoCardsError:
     case kMCOverlay_CardInvalid:
     case kMCOverlay_NoFreeBlocks:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showDialog(text, false, kDialogButton_Retry | kDialogButton_Cancel);
         break;
     case kMCOverlay_OverwriteConfirm:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showDialog(text, false, kDialogButton_Yes | kDialogButton_No);
         break;
     case kMCOverlay_SaveTooBig:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showDialog(text, false, kDialogButton_Continue);
         break;
     case kMCOverlay_SaveDone:
@@ -656,18 +668,18 @@ void cFEStateMCOverlay::SetState(int state)
         }
         break;
     case kMCOverlay_FormatConfirm:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showDialog(text, false, kDialogButton_Cancel | kDialogButton_Format);
         break;
     case kMCOverlay_DeleteConfirm:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showDialog(text, false, kDialogButton_Cancel | kDialogButton_Delete);
         break;
     case kMCOverlay_FormatFailed:
     case kMCOverlay_SaveFailed:
     case kMCOverlay_DeleteFailed:
     case kMCOverlay_LoadFailed:
-        GetMessage(text, 0x200);
+        GetMessage(text, MAX_CARD_MESSAGE);
         showDialog(text, false, kDialogButton_Acknowledge);
         break;
     case kMCOverlay_DeleteDone:
@@ -676,7 +688,7 @@ void cFEStateMCOverlay::SetState(int state)
     case kMCOverlay_Save:
     case kMCOverlay_Load: {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, kMemCard_Files));
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < NUM_REPLAY_FILES; i++) {
             cFE3DWidget* line = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i))->Widget;
             if (mState == kMCOverlay_Load) {
                 if (mpMemCard->IsFileSlotDisabled(i)) {
@@ -689,7 +701,7 @@ void cFEStateMCOverlay::SetState(int state)
                 mpMemCard->GetTitleString(i, title);
             }
             static_cast<cFE3DWSingleLineText*>(line)->setUnicodeString(title);
-            if (mFileType) {
+            if (mFileType) { // the options have one file
                 break;
             }
         }
@@ -709,6 +721,7 @@ void cFEStateMCOverlay::SetState(int state)
         } else if (OptionsLoaded) {
             cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
             tRGB scale = graphics->GetRGBScale();
+            // The loaded options take effect.
             float brightness = gGameData.Options.Settings.Brightness + 0.5f;
             // cPS2GraphicsMan::SetFilterBrightness, inlined in retail
             float low = 0.0f;

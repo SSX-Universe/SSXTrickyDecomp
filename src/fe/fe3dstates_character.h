@@ -64,6 +64,13 @@ inline void setTrickBookSounds(cFE3DMenu* menu)
 
 class cFE3DWTextEntry;
 
+// Descriptive names: how many stats a rider has, how many ranks there are and how many boards each rider has.
+enum {
+    kNumStats = 4,
+    kNumRanks = 10,
+    kNumBoards = 12
+};
+
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
     cFE3DStateCharacterSelect();
@@ -86,16 +93,16 @@ public:
     /* 0x54 */ char Unknown54[0x30]; // unknown
     // Descriptive name: The rider's record for each character.
     /* 0x84 */ const tRiderRecord* RiderRecords[12];
-    /* 0xB4 */ int StatNames[4]; // the texts of the stats
+    /* 0xB4 */ int StatNames[kNumStats]; // the texts of the stats
     // Descriptive name: Counts down the frames until the two sets of widgets swap.
     /* 0xC4 */ int SwapCountdown;
     // Descriptive name: One bar for each stat.
-    /* 0xC8 */ cFE3DProgressBar* StatBars[4];
+    /* 0xC8 */ cFE3DProgressBar* StatBars[kNumStats];
     // Descriptive name: The stats as text.
-    /* 0xD8 */ cFE3DWSingleLineText* StatTexts[4];
+    /* 0xD8 */ cFE3DWSingleLineText* StatTexts[kNumStats];
     /* 0xE8 */ cFE3DWTextEntry* RankLabel;
     /* 0xEC */ cFE3DWSingleLineText* RankName;
-    /* 0xF0 */ cFE3DIcon* RankIcons[10];
+    /* 0xF0 */ cFE3DIcon* RankIcons[kNumRanks];
     /* 0x118 */ cFE3DIcon* RankMarker; // the line at the rider's rank
     /* 0x11C */ cFE3DWSingleLineText* BoardType;
     /* 0x120 */ cFE3DWGroup* StatGroup;
@@ -279,9 +286,9 @@ public:
     void showBoard(cFE3DWidget* widget);
 
     /* 0x54 */ char PreviousBoard; // for the player who goes back
-    /* 0x58 */ int StatNames[4]; // the string id of each stat's name
-    /* 0x68 */ cFE3DProgressBar* StatBars[4]; // one bar for each stat
-    /* 0x78 */ cFE3DWSingleLineText* StatTexts[4]; // the stats as text
+    /* 0x58 */ int StatNames[kNumStats]; // the string id of each stat's name
+    /* 0x68 */ cFE3DProgressBar* StatBars[kNumStats]; // one bar for each stat
+    /* 0x78 */ cFE3DWSingleLineText* StatTexts[kNumStats]; // the stats as text
     /* 0x88 */ cFE3DWSingleLineText* BoardType;
     /* 0x8C */ cFE3DWGroup* StatGroup;
 };
