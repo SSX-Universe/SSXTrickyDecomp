@@ -192,8 +192,7 @@ segments:
       - [0x83170, cpp, bx/ps2main]
       - [0x83d08, cpp, main/loadscreens]
       - [0x855a0, cpp, _Unknown/tu_001845A0]
-      - [0x869c0, cpp, _Unknown/tu_001859C0]
-      - [0x86b18, cpp, util/courseresolve]  # descriptive
+      - [0x869c0, cpp, util/courseresolve]  # descriptive
       - [0x871f0, cpp, _Unknown/tu_00186268]
       - [0x874a0, cpp, _Unknown/tu_001864F8]
       - [0x87bb0, cpp, _Unknown/tu_00186BB0]
@@ -568,8 +567,7 @@ segments:
       - [0x238c58, .data, bx/appman]
       - [0x238c60, .data, bx/bxobjnode]
       - [0x238c70, .data, main/game]
-      - [0x238cb8, .data, _Unknown/tu_001859C0]
-      - [0x238ce8, .data, util/courseresolve]
+      - [0x238cb8, .data, util/courseresolve]
       - [0x238de8, .data, _Unknown/tu_00186BB0]
       - [0x238e08, .data, util/menu]
       - [0x238e48, .data, _Unknown/tu_00196128]
@@ -749,8 +747,7 @@ segments:
       - [0x2881f8, .rodata, bx/ps2main]
       - [0x288540, .rodata, main/loadscreens]
       - [0x2887c0, .rodata, _Unknown/tu_001845A0]
-      - [0x289000, .rodata, _Unknown/tu_001859C0]
-      - [0x2890c0, .rodata, util/courseresolve]
+      - [0x289000, .rodata, util/courseresolve]
       - [0x2894f0, .rodata, _Unknown/tu_00186268]
       - [0x289548, .rodata, _Unknown/tu_001864F8]
       - [0x289c20, rodata]  # 16 zero bytes, nothing reads them; a unit's literals begin behind them, their header isn't known
