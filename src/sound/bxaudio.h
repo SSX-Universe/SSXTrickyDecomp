@@ -65,7 +65,7 @@ enum tSpeechChannel {
     SPEECH_CHARACTER = 1
 };
 
-// Descriptive names: what SayRelations tells of a rider: that there is nobody, his rivals or his friends.
+// Descriptive names: what SayRelations tells of a rider: that there is nobody, their rivals or their friends.
 enum tSayRelations { kSayRelations_None = 0, kSayRelations_Rivals = 1, kSayRelations_Friends = 2 };
 
 // Descriptive name: the bits of cBXAudio::LinesSaid.
@@ -490,7 +490,7 @@ public:
     // them.
     void ReadVolumeScaling(FileParser* parser, const char* section, const char* name); // unnamed
     void Land(cBoarder* rider, float speed);
-    // Descriptive name: the rider cries out when he is hit.
+    // Descriptive name: the rider cries out when they are hit.
     void SayHurt(cBoarder* rider);
     void Tweak(cBoarder* rider);
     void ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to);
