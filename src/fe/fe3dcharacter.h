@@ -1,16 +1,13 @@
 #ifndef FE_FE3DCHARACTER_H
 #define FE_FE3DCHARACTER_H
 
-#pragma interface
-
 #include "ui/uidef.h"
 
 class cBoarder;
 class tAIUnknownEntry;
 
 // The front end's character thing (unit `fe/fe3dcharacter`): a rider shown in a menu. The class name, base and
-// 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders. Inline
-// functions have out-of-line copies in the unit (`#pragma implementation` in its .cpp).
+// 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
 
 // Which rider a character shows: an index into the rider table (0x331EA8, twelve entries). It has to be an enum:
 // func_00266208 keeps it in a register across stores to int members, which the compiler only does for a type of its own.
@@ -63,13 +60,13 @@ public:
     void setBoard(char value);
     // Descriptive name: Changes the character's body and asks for a reload.
     void setBody(char value);
-    // Descriptive name: Returns the character's body.
-    char getBody() { return Unknown159; }
-    // Descriptive name: Returns the character's board.
-    char getBoard() { return Unknown158; }
-    void func_00267E40(int value) { Unknown0B8 = value; }
     // Descriptive name: Returns which rider the character is.
     int getRider() { return Unknown0B0; }
+    void func_00267E40(int value) { Unknown0B8 = value; }
+    // Descriptive name: Returns the character's board.
+    char getBoard() { return Unknown158; }
+    // Descriptive name: Returns the character's body.
+    char getBody() { return Unknown159; }
 
     /* 0xA0 */ char Unknown0A0;
     /* 0xA1 */ char Unknown0A1;

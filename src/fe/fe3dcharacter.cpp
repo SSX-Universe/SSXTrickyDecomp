@@ -3,9 +3,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "fe3dcharacter.h"
-#endif
+#include "_Unknown/tu_00201B50.h"
 #include "fe/fe3dcharacter.h"
 #include "ai/ai.h"
 #include "realmem.h"
@@ -14,7 +12,6 @@
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
 #include "ui/overlayman_callees.h"
-#include "_Unknown/tu_00201B50.h"
 #include "render/lightman.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
