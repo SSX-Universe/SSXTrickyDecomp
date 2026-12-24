@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "main/textids.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -47,7 +48,7 @@ INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
 #ifdef SKIP_ASM
 cReplayControlOverlay::cReplayControlOverlay()
 {
-    copyText(Unknown3F0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEB8));
+    copyText(Unknown3F0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVReplayTitle));
     MessageFont = cAppMan::TheAppMan->MenuFont;
     Unknown34C = cAppMan::TheAppMan->TitleFont;
     tRect extent;
@@ -274,12 +275,12 @@ void cReplayControlOverlay::updateOverlay()
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (!cAppMan::TheAppMan->Game->Replay->PlaybackTick) {
                             playMoveSound();
-                            showMessage(0x15B);
+                            showMessage(kOVDeleteFirstCamera);
                         } else if (
                             cAppMan::TheAppMan->Game->Replay->removeCameraCut(
                             cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                             playMoveSound();
-                            showMessage(0x14F);
+                            showMessage(kOVCameraDeleted);
                         }
                     } else {
                         playMoveSound();
@@ -299,7 +300,7 @@ void cReplayControlOverlay::updateOverlay()
                                 MarkStartTick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
                             } else if (!cAppMan::TheAppMan->Game->Replay->canAddHighlight()) {
                                 playMoveSound();
-                                showMessage(0x16D);
+                                showMessage(kOVHighlightsFull);
                             }
                         }
                     } else {
@@ -313,7 +314,7 @@ void cReplayControlOverlay::updateOverlay()
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Game->Replay->removeHighlight()) {
                             playMoveSound();
-                            showMessage(0x16C);
+                            showMessage(kOVHighLightDeleted);
                         }
                     } else {
                         playMoveSound();
@@ -441,11 +442,11 @@ void cReplayControlOverlay::updateOverlay()
                             if (cAppMan::TheAppMan->Game->Replay->addCameraCut(
                                 cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
-                                showMessage(0x149);
+                                showMessage(kOVCameraAdded);
                             }
                         } else {
                             playMoveSound();
-                            showMessage(0x153);
+                            showMessage(kOVCamerasFull);
                         }
                     } else {
                         command = 7;
@@ -628,8 +629,8 @@ void cReplayControlOverlay::renderBack()
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
         }
         if (PanelMoving || Unknown488) {
-            float width = static_cast<tOverlayPicture*>(getOverlayPicture(0x37))->Unknown04;
-            float height = static_cast<tOverlayPicture*>(getOverlayPicture(0x37))->Unknown08;
+            float width = getOverlayPicture(0x37)->Width;
+            float height = getOverlayPicture(0x37)->Height;
             float scale = 340.0f / width;
             float top = PanelTop - 26.0f;
             float bottomEdge = height * 0.21f;
@@ -655,9 +656,9 @@ void cReplayControlOverlay::renderBack()
         if (!PanelMoving) {
             float width;
             if (Unknown488 == Unknown48C) {
-                width = MessageFont->textExtent(appText(0x16A), 0, 1.0f);
+                width = MessageFont->textExtent(appText(kOVHelpOff), 0, 1.0f);
             } else {
-                width = MessageFont->textExtent(appText(0x16B), 0, 1.0f);
+                width = MessageFont->textExtent(appText(kOVHelpOn), 0, 1.0f);
             }
             graphics->SetDrawLayer(0xE);
             gShapeRenderer.setColour(shadow);
@@ -704,7 +705,7 @@ void cReplayControlOverlay::drawStateText()
             red = tARGB(0.5f, 0.4f, 0.0f, 0.0f);
         }
         if (cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
-            drawTitle(appText(0xEBA), 6, 18.0f);
+            drawTitle(appText(kOVEOPTitle), 6, 18.0f);
         } else {
             drawTitle(Unknown3F0, 6, 18.0f);
         }
@@ -712,31 +713,31 @@ void cReplayControlOverlay::drawStateText()
             int text;
             switch (getReplayCameraMode()) {
             case 1:
-                text = 0x152;
+                text = kOVCameraReverse;
                 break;
             case 2:
-                text = 0x14A;
+                text = kOVCameraBoard;
                 break;
             case 8:
-                text = 0x151;
+                text = kOVCameraManual;
                 break;
             case 5:
-                text = 0x14C;
+                text = kOVCameraChaseFar;
                 break;
             case 6:
-                text = 0x14E;
+                text = kOVCameraChaseOverHead;
                 break;
             case 3:
-                text = 0x14B;
+                text = kOVCameraChaseEyes;
                 break;
             case 7:
-                text = 0x150;
+                text = kOVCameraDemo;
                 break;
             case 10:
                 text = -1;
                 break;
             default:
-                text = 0x14D;
+                text = kOVCameraChaseNear;
                 break;
             }
             gShapeRenderer.setColour(white);
@@ -764,7 +765,7 @@ void cReplayControlOverlay::drawStateText()
             float x = PanelLeft + Unknown364 - 71.0f;
             float y = PanelTop - 28.0f;
             cFont* font = cAppMan::TheAppMan->MenuFont;
-            font->textShadowed(0.9f, x, y, appText(0xDEC));
+            font->textShadowed(0.9f, x, y, appText(kReplayRecord));
         }
         if (MessageAlpha > 0.0f) {
             gShapeRenderer.setColour(MessageAlpha, 1.0f, 1.0f, 1.0f);
@@ -778,11 +779,11 @@ void cReplayControlOverlay::drawStateText()
             if (Unknown488 == Unknown48C) {
                 float x = Unknown360 - 20.0f;
                 float y = PanelTop - 49.0f;
-                MessageFont->textRight(1.0f, x, y, appText(0x16A));
+                MessageFont->textRight(1.0f, x, y, appText(kOVHelpOff));
             } else {
                 float x = Unknown360 - 20.0f;
                 float y = PanelTop - 49.0f;
-                MessageFont->textRight(1.0f, x, y, appText(0x16B));
+                MessageFont->textRight(1.0f, x, y, appText(kOVHelpOn));
             }
         }
     }
@@ -831,7 +832,7 @@ void cReplayControlOverlay::drawTimelineMarks()
         int first = ViewStart + Unknown474;
         int i;
         bool atSlot = false;
-        float height = static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown08 * 0.85f;
+        float height = getOverlayPicture(0x2A)->Height * 0.85f;
         float y = PanelTop * (448.0f / 480.0f) + 68.92308f;
         float half = height * 0.5f - 1.0f;
         float left = Unknown36C * 0.8f + 15.0f - 179.2f;
@@ -910,7 +911,7 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
             x -= 2.0f;
             y -= half + 2.0f;
-            float scale = 7.0f / static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown04;
+            float scale = 7.0f / getOverlayPicture(0x2A)->Width;
             drawPicture(0x2A, x - 1.0f, y - 4.0f, 0, scale, 1.2f);
         }
         endTimelineView();
@@ -997,7 +998,7 @@ void cReplayControlOverlay::drawTimeline()
             gShapeRenderer.setColour(red);
         }
         float offset = progress * 409.6f;
-        float scale = 5.0f / static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown04;
+        float scale = 5.0f / getOverlayPicture(0x2A)->Width;
         drawPicture(0x2A, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
         endTimelineView();
     }
@@ -1070,28 +1071,28 @@ void cReplayControlOverlay::drawShortHelp()
     y1 -= shift;
     graphics->SetDrawLayer(0xD);
     {
-        float x = textX0 - MessageFont->textExtent(appText(0x1A9), 0, 0.85f);
-        MessageFont->textShadowed(0.85f, x, y0, appText(0x1A9));
+        float x = textX0 - MessageFont->textExtent(appText(kOVReplayButton13), 0, 0.85f);
+        MessageFont->textShadowed(0.85f, x, y0, appText(kOVReplayButton13));
     }
     {
-        float x = textX0 - MessageFont->textExtent(appText(0x1B4), 0, 0.85f);
-        MessageFont->textShadowed(0.85f, x, y1, appText(0x1B4));
+        float x = textX0 - MessageFont->textExtent(appText(kOVReplayButton6), 0, 0.85f);
+        MessageFont->textShadowed(0.85f, x, y1, appText(kOVReplayButton6));
     }
     {
-        float x = textX1 - MessageFont->textExtent(appText(0x1B3), 0, 0.85f);
-        MessageFont->textShadowed(0.85f, x, y0, appText(0x1B3));
+        float x = textX1 - MessageFont->textExtent(appText(kOVReplayButton5), 0, 0.85f);
+        MessageFont->textShadowed(0.85f, x, y0, appText(kOVReplayButton5));
     }
     {
-        float x = textX1 - MessageFont->textExtent(appText(0x1B7), 0, 0.85f);
-        MessageFont->textShadowed(0.85f, x, y1, appText(0x1B7));
+        float x = textX1 - MessageFont->textExtent(appText(kOVReplayButton9), 0, 0.85f);
+        MessageFont->textShadowed(0.85f, x, y1, appText(kOVReplayButton9));
     }
     {
-        float x = textX2 - MessageFont->textExtent(appText(0x1B2), 0, 0.85f);
-        MessageFont->textShadowed(0.85f, x, y0, appText(0x1B2));
+        float x = textX2 - MessageFont->textExtent(appText(kOVReplayButton4), 0, 0.85f);
+        MessageFont->textShadowed(0.85f, x, y0, appText(kOVReplayButton4));
     }
     {
-        float x = textX2 - MessageFont->textExtent(appText(0x1B1), 0, 0.85f);
-        MessageFont->textShadowed(0.85f, x, y1, appText(0x1B1));
+        float x = textX2 - MessageFont->textExtent(appText(kOVReplayButton3), 0, 0.85f);
+        MessageFont->textShadowed(0.85f, x, y1, appText(kOVReplayButton3));
     }
     const char* start = "START";
     const char* select = "SELECT";
@@ -1176,7 +1177,7 @@ void cReplayControlOverlay::drawHelp()
                     } else {
                         pictureX = centre + kReplayHelpTexts[i].X + (width + 7.0f);
                         pictureY =
-                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
+                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Height * 0.5f;
                     }
                     drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
                         0.65f);
@@ -1193,12 +1194,12 @@ void cReplayControlOverlay::drawHelp()
                     float pictureX;
                     float pictureY;
                     if (kReplayHelpTexts[i].Unknown1C == 0) {
-                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Unknown04 * 0.4f + 10.0f);
+                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Width * 0.4f + 10.0f);
                         pictureY = top + kReplayHelpTexts[i].Y + 4.0f;
                     } else {
-                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Unknown08 * 0.4f + 10.0f);
+                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Height * 0.4f + 10.0f);
                         pictureY =
-                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
+                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Height * 0.5f;
                     }
                     drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
                         0.65f);
@@ -1376,10 +1377,10 @@ void cReplayOverlay::setState(int state)
             startFade();
             break;
         case 4: {
-            const unsigned short* line0 = appText(0x161);
-            const unsigned short* line1 = appText(0x146);
-            const unsigned short* prompt0 = appText(0x1D6);
-            setMessage(line0, line1, prompt0, 0, appText(0x188));
+            const unsigned short* line0 = appText(kOVExitReplay);
+            const unsigned short* line1 = appText(kOVAreYouSure);
+            const unsigned short* prompt0 = appText(kOVYes);
+            setMessage(line0, line1, prompt0, 0, appText(kOVNo));
             break;
         }
     }
@@ -1497,12 +1498,12 @@ void cReplayOverlay::drawReplayMenu()
 {
     const unsigned short* texts[3];
     bool flags[] = {true, true, true};
-    texts[0] = appText(0x187);
-    texts[1] = appText(0x161);
-    texts[2] = appText(0x1DB);
+    texts[0] = appText(kOVMenuSaveReplay);
+    texts[1] = appText(kOVExitReplay);
+    texts[2] = appText(kPauseMainContinue);
     drawBackdrop(165.0f, 0xF);
     drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, 0x74, 1, 1, flags);
-    drawTitle(appText(0xE53), 0x11, 155.0f);
+    drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
 }
 #endif
 
@@ -1629,24 +1630,24 @@ tButtonListPicture kReplayHelpPictures[13] = {
     { 75.0f, 72.0f, 112 },
 };
 tButtonListText kReplayHelpTexts[18] = {
-    { -108.0f, 64.0f, 421, 2, 20.0f, 0.0f, -1, 0 },
-    { 118.0f, 64.0f, 432, 1, 21.0f, 0.0f, -1, 0 },
-    { -108.0f, 36.0f, 433, 2, 20.0f, 0.0f, -1, 0 },
-    { 118.0f, 36.0f, 434, 1, 21.0f, 0.0f, -1, 0 },
-    { -108.0f, 92.0f, 435, 2, 85.0f, 48.0f, -1, 0 },
-    { 16.0f, 101.0f, 436, 0, 26.0f, 0.0f, -1, 0 },
-    { -108.0f, 120.0f, 437, 2, 35.0f, 7.0f, -1, 0 },
-    { -108.0f, 176.0f, 438, 2, 38.0f, -7.0f, -1, 0 },
-    { -108.0f, 148.0f, 439, 2, 13.0f, 0.0f, -1, 0 },
-    { -108.0f, 232.0f, 422, 2, 77.0f, -34.0f, 47, 16 },
-    { 118.0f, 187.0f, 423, 1, 62.0f, -29.0f, -1, 0 },
-    { 118.0f, 114.0f, 426, 1, 42.0f, 4.0f, -1, 0 },
-    { 118.0f, 139.0f, 424, 1, 11.0f, 0.0f, -1, 0 },
-    { 118.0f, 163.0f, 425, 1, 29.0f, 0.0f, -1, 0 },
-    { 55.0f, 211.0f, 427, 1, 28.0f, -16.0f, -1, 0 },
-    { -108.0f, 204.0f, 429, 2, 20.0f, 28.0f, 47, 0 },
-    { 55.0f, 235.0f, 430, 1, 28.0f, -22.0f, 47, 16 },
-    { 55.0f, 259.0f, 431, 1, 28.0f, -21.0f, 47, 0 },
+    { -108.0f, 64.0f, kOVReplayButton1, 2, 20.0f, 0.0f, -1, 0 },
+    { 118.0f, 64.0f, kOVReplayButton2, 1, 21.0f, 0.0f, -1, 0 },
+    { -108.0f, 36.0f, kOVReplayButton3, 2, 20.0f, 0.0f, -1, 0 },
+    { 118.0f, 36.0f, kOVReplayButton4, 1, 21.0f, 0.0f, -1, 0 },
+    { -108.0f, 92.0f, kOVReplayButton5, 2, 85.0f, 48.0f, -1, 0 },
+    { 16.0f, 101.0f, kOVReplayButton6, 0, 26.0f, 0.0f, -1, 0 },
+    { -108.0f, 120.0f, kOVReplayButton7, 2, 35.0f, 7.0f, -1, 0 },
+    { -108.0f, 176.0f, kOVReplayButton8, 2, 38.0f, -7.0f, -1, 0 },
+    { -108.0f, 148.0f, kOVReplayButton9, 2, 13.0f, 0.0f, -1, 0 },
+    { -108.0f, 232.0f, kOVReplayButton10, 2, 77.0f, -34.0f, 47, 16 },
+    { 118.0f, 187.0f, kOVReplayButton11, 1, 62.0f, -29.0f, -1, 0 },
+    { 118.0f, 114.0f, kOVReplayButton14, 1, 42.0f, 4.0f, -1, 0 },
+    { 118.0f, 139.0f, kOVReplayButton12, 1, 11.0f, 0.0f, -1, 0 },
+    { 118.0f, 163.0f, kOVReplayButton13, 1, 29.0f, 0.0f, -1, 0 },
+    { 55.0f, 211.0f, kOVReplayButton15, 1, 28.0f, -16.0f, -1, 0 },
+    { -108.0f, 204.0f, kOVReplayButton16, 2, 20.0f, 28.0f, 47, 0 },
+    { 55.0f, 235.0f, kOVReplayButton17, 1, 28.0f, -22.0f, 47, 16 },
+    { 55.0f, 259.0f, kOVReplayButton18, 1, 28.0f, -21.0f, 47, 0 },
 };
 // Nothing refers to these.
 int D_0033F390[2] = { 0 };

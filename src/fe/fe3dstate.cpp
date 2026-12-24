@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "main/textids.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -957,23 +958,23 @@ INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 
 // The unit's .data (doc/data_sections.md). It stands here because retail has the names' strings here.
 tMenuCommand kCommandIcons[17] = {
-    { 0, -1, 529 },
-    { 1, 81, 535 },
-    { 2, 81, 541 },
-    { 4, 81, 3326 },
-    { 8, 80, 538 },
-    { 16, 81, 543 },
-    { 32, 81, 536 },
-    { 64, 81, 531 },
-    { 128, 81, 539 },
-    { 256, 80, 530 },
-    { 512, 81, 540 },
-    { 1024, 81, 534 },
-    { 2048, 79, 532 },
-    { 4096, 80, 533 },
-    { 8192, 82, 537 },
-    { 16384, 81, 529 },
-    { 32768, 79, 542 },
+    { 0, -1, kSTRAccept },
+    { 1, 81, kSTRNext },
+    { 2, 81, kSTRSelect },
+    { 4, 81, kSTRPlayVideo },
+    { 8, 80, kSTRPrevious },
+    { 16, 81, kSTRYes },
+    { 32, 81, kSTRNo },
+    { 64, 81, kSTRContinue },
+    { 128, 81, kSTRRetry },
+    { 256, 80, kSTRCancel },
+    { 512, 81, kSTRSave },
+    { 1024, 81, kSTRLoad },
+    { 2048, 79, kSTRDelete },
+    { 4096, 80, kSTRFormat },
+    { 8192, 82, kSTROptions },
+    { 16384, 81, kSTRAccept },
+    { 32768, 79, kSTRTutorial },
 };
 
 // Nothing refers to these: a number after the table, then a table of names.
