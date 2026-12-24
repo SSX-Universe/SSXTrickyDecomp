@@ -40,7 +40,8 @@ void renderModels(cCourseData* obj)
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Unknown38INodes[j];
             int count;
-            if (gGameData.getRoster()->Mode == 3 || gGameData.getRoster()->Mode == 5) {
+            if (gGameData.getRoster()->Mode == kGameModePracticeShowoff ||
+                gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
                 count = inode->NumModelsAndGemsInside;
             } else {
                 count = inode->NumModelsInside;
@@ -173,8 +174,8 @@ void renderPatches(cCourseData* obj)
     camera.Vector.W = farLevel;
 
     graphics->clearPatches();
-    if (gGameData.Roster.Mode != 3) {
-        skip = gGameData.Roster.Mode != 5;
+    if (gGameData.Roster.Mode != kGameModePracticeShowoff) {
+        skip = gGameData.Roster.Mode != kGameModeCircuitShowoff;
     }
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {

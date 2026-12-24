@@ -90,8 +90,8 @@ char* cRiderMetrix::getShownTrickName(int* flag)
     tRiderScoreEvent* event = Events;
     for (int i = 0; i < 12; i++, event++) {
         int type = event->Type;
-        *flag = type == 8;
-        if (*flag || type == 7) {
+        *flag = type == kHFX_RepeatTrickName;
+        if (*flag || type == kHFX_TrickName) {
             return LastTrickName;
         }
     }
@@ -268,7 +268,7 @@ void cRiderMetrix::reset()
     Totals.BestTrickPoints = -1;
     tRiderScoreEvent* event = Events;
     for (int i = 0; i < 12; i++) {
-        event->Type = 0;
+        event->Type = kHFX_None;
         event++;
     }
     MEM_fill(RecentTricks, 0, sizeof(RecentTricks));
@@ -284,7 +284,7 @@ float cRiderMetrix::evReset()
 {
     int points = getCurTrickPointsWithMult();
     if (points > 0) {
-        addHUDfx(1, points, 0, 1.5f);
+        addHUDfx(kHFX_LosePoints, points, 0, 1.5f);
     }
     resetCurTrick();
     Totals.Unknown80 = 0;
@@ -298,7 +298,7 @@ INCLUDE_ASM("ai/ridermetrix", evAddPoints__12cRiderMetrixi);
 float cRiderMetrix::evAddPoints(int points)
 {
     Totals.AwardPoints += points;
-    addHUDfx(6, points, 0, 2.5f);
+    addHUDfx(kHFX_AwardPoints, points, 0, 2.5f);
     if (points == 500) {
         Totals.Awards500++;
     }
@@ -316,7 +316,7 @@ INCLUDE_ASM("ai/ridermetrix", addTimeBonus__12cRiderMetrixf);
 #ifdef SKIP_ASM
 void cRiderMetrix::addTimeBonus(float arg)
 {
-    addHUDfx(9, EA::Math::floatToInt(arg), 0, 2.5f);
+    addHUDfx(kHFX_TimeBonus, EA::Math::floatToInt(arg), 0, 2.5f);
     if (EA::Math::floatToInt(arg) == 1) {
         Totals.Unknown30++;
     }
@@ -334,9 +334,9 @@ INCLUDE_ASM("ai/ridermetrix", func_00155C60__12cRiderMetrixif);
 void cRiderMetrix::func_00155C60(int flag, float value)
 {
     if (flag) {
-        addHUDfx(11, EA::Math::floatToInt(value), 0, 2.5f);
+        addHUDfx(kHFX_CheckpointTime, EA::Math::floatToInt(value), 0, 2.5f);
     } else {
-        addHUDfx(10, EA::Math::floatToInt(-value), 0, 5.0f);
+        addHUDfx(kHFX_CheckpointLead, EA::Math::floatToInt(-value), 0, 5.0f);
     }
 }
 #endif
@@ -346,7 +346,7 @@ INCLUDE_ASM("ai/ridermetrix", showLapsLeft__12cRiderMetrixi);
 void cRiderMetrix::showLapsLeft(int value)
 {
     if (value >= 2) {
-        addHUDfx(13, value, 0, 2.5f);
+        addHUDfx(kHFX_LapsLeft, value, 0, 2.5f);
     }
 }
 #endif
@@ -372,7 +372,7 @@ void cRiderMetrix::evCollectMultiplier(float arg)
         Totals.Unknown44++;
     }
     if (arg > Multiplier) {
-        addHUDfx(12, EA::Math::floatToInt(arg), 0, -1.0f);
+        addHUDfx(kHFX_TrickMultiplier, EA::Math::floatToInt(arg), 0, -1.0f);
         Multiplier = arg;
     }
 }
@@ -383,7 +383,7 @@ INCLUDE_ASM("ai/ridermetrix", evFrag__12cRiderMetrix);
 void cRiderMetrix::evFrag()
 {
     Totals.NumFrags++;
-    addHUDfx(4, 0, 0, 2.1f);
+    addHUDfx(kHFX_Frag, 0, 0, 2.1f);
 }
 #endif
 
@@ -429,135 +429,135 @@ void cRiderMetrix::evGrabHold(int type)
 {
     int count;
     for (count = 0; count < 3; count++) {
-        if (CurTrickGrabList[count] == 0) {
+        if (CurTrickGrabList[count] == kGrab_None) {
             break;
         }
     }
     CurGrabHoldTicks = 0;
     Score += (count + 1) * 0.04249751f;
     switch (type) {
-    case 0x278:
-    case 0x279:
-    case 0x27A:
-    case 0x27D:
-    case 0x281:
-    case 0x287:
-    case 0x289:
-    case 0x28A:
-    case 0x28B:
-    case 0x28D:
-    case 0x28F:
-    case 0x298:
-    case 0x29C:
-    case 0x29D:
-    case 0x2A6:
+    case kAID_T_CANADIAN:
+    case kAID_T_CHICKENSALAD:
+    case kAID_T_CRAIL:
+    case kAID_T_IGUANA:
+    case kAID_T_MELANCHOLY:
+    case kAID_T_ROCKET:
+    case kAID_T_SKUNK:
+    case kAID_T_SLOBAIR:
+    case kAID_T_SPAGHETTI:
+    case kAID_T_STALEMASKY:
+    case kAID_T_SWISSCHEESE:
+    case kAID_TW_INDY:
+    case kAID_TW_METHOD:
+    case kAID_TW_MUTE:
+    case kAID_TW_STALEFISH:
         CurGrabPowerPerTick = 2.0f;
         break;
-    case 0x27B:
-    case 0x291:
-    case 0x296:
-    case 0x2A8:
+    case kAID_T_CROSS:
+    case kAID_T_EXPERIMENT:
+    case kAID_TW_FLYINGSQUIRREL:
+    case kAID_TW_STIFFY:
         CurGrabPowerPerTick = 2.5f;
         break;
-    case 0x27C:
-    case 0x28E:
+    case kAID_T_FLYINGSQUIRREL:
+    case kAID_T_STIFFY:
         CurGrabPowerPerTick = 1.25f;
         break;
-    case 0x27E:
-    case 0x282:
-    case 0x283:
-    case 0x28C:
+    case kAID_T_INDY:
+    case kAID_T_METHOD:
+    case kAID_T_MUTE:
+    case kAID_T_STALEFISH:
         CurGrabPowerPerTick = 1.0f;
         break;
-    case 0x27F:
-    case 0x280:
-    case 0x285:
-    case 0x286:
-    case 0x288:
+    case kAID_T_JAPAN:
+    case kAID_T_LEIN:
+    case kAID_T_NUCLEAR:
+    case kAID_T_ROASTBEEF:
+    case kAID_T_SEATBELTAIR:
         CurGrabPowerPerTick = 1.5f;
         break;
-    case 0x284:
-    case 0x290:
+    case kAID_T_NOSEGRAB:
+    case kAID_T_TAILGRAB:
         CurGrabPowerPerTick = 1.75f;
         break;
-    case 0x292:
-    case 0x293:
-    case 0x294:
-    case 0x297:
-    case 0x29B:
-    case 0x2A1:
-    case 0x2A3:
-    case 0x2A4:
-    case 0x2A5:
-    case 0x2A7:
-    case 0x2A9:
+    case kAID_TW_CANADIAN:
+    case kAID_TW_CHICKENSALAD:
+    case kAID_TW_CRAIL:
+    case kAID_TW_IGUANA:
+    case kAID_TW_MELANCHOLY:
+    case kAID_TW_ROCKET:
+    case kAID_TW_SKUNK:
+    case kAID_TW_SLOBAIR:
+    case kAID_TW_SPAGHETTI:
+    case kAID_TW_STALEMASKY:
+    case kAID_TW_SWISSCHEESE:
         CurGrabPowerPerTick = 4.0f;
         break;
-    case 0x295:
-    case 0x2AB:
+    case kAID_TW_CROSS:
+    case kAID_TW_EXPERIMENT:
         CurGrabPowerPerTick = 5.0f;
         break;
-    case 0x299:
-    case 0x29A:
-    case 0x29F:
-    case 0x2A0:
-    case 0x2A2:
+    case kAID_TW_JAPAN:
+    case kAID_TW_LEIN:
+    case kAID_TW_NUCLEAR:
+    case kAID_TW_ROASTBEEF:
+    case kAID_TW_SEATBELTAIR:
         CurGrabPowerPerTick = 3.0f;
         break;
-    case 0x29E:
-    case 0x2AA:
+    case kAID_TW_NOSEGRAB:
+    case kAID_TW_TAILGRAB:
         CurGrabPowerPerTick = 3.5f;
         break;
-    case 0x2AC:
-    case 0x2AD:
-    case 0x2AE:
-    case 0x2AF:
-    case 0x2B0:
-    case 0x2B1:
-    case 0x2B2:
-    case 0x2B3:
-    case 0x2B4:
-    case 0x2B5:
-    case 0x2B6:
-    case 0x2B7:
-    case 0x2B8:
-    case 0x2B9:
-    case 0x2BA:
-    case 0x2BB:
-    case 0x2BC:
-    case 0x2BD:
-    case 0x2BE:
-    case 0x2BF:
-    case 0x2C0:
-    case 0x2C1:
-    case 0x2C2:
-    case 0x2C3:
-    case 0x2C4:
-    case 0x2C5:
-    case 0x2C6:
-    case 0x2C7:
-    case 0x2C8:
-    case 0x2C9:
-    case 0x2CA:
-    case 0x2CB:
-    case 0x2CC:
-    case 0x2CD:
-    case 0x2CE:
-    case 0x2CF:
+    case kAID_frUT_MTINDY:
+    case kAID_frUT_MTMETHOD:
+    case kAID_frUT_MTMUTE:
+    case kAID_frUT_MTSTALEFISH:
+    case kAID_frUT_SKINDY:
+    case kAID_frUT_SKMETHOD:
+    case kAID_frUT_SKMUTE:
+    case kAID_frUT_SKSTALEFISH:
+    case kAID_frUT_OTINDY:
+    case kAID_frUT_OTMETHOD:
+    case kAID_frUT_OTMUTE:
+    case kAID_frUT_OTSTALEFISH:
+    case kAID_bxUT_MTINDY:
+    case kAID_bxUT_MTMETHOD:
+    case kAID_bxUT_MTMUTE:
+    case kAID_bxUT_MTSTALEFISH:
+    case kAID_bxUT_SKINDY:
+    case kAID_bxUT_SKMETHOD:
+    case kAID_bxUT_SKMUTE:
+    case kAID_bxUT_SKSTALEFISH:
+    case kAID_bxUT_OTINDY:
+    case kAID_bxUT_OTMETHOD:
+    case kAID_bxUT_OTMUTE:
+    case kAID_bxUT_OTSTALEFISH:
+    case kAID_exUT_MTINDY:
+    case kAID_exUT_MTMETHOD:
+    case kAID_exUT_MTMUTE:
+    case kAID_exUT_MTSTALEFISH:
+    case kAID_exUT_SKINDY:
+    case kAID_exUT_SKMETHOD:
+    case kAID_exUT_SKMUTE:
+    case kAID_exUT_SKSTALEFISH:
+    case kAID_exUT_OTINDY:
+    case kAID_exUT_OTMETHOD:
+    case kAID_exUT_OTMUTE:
+    case kAID_exUT_OTSTALEFISH:
         CurGrabPowerPerTick = 18.0f;
         break;
-    case 0x2D0:
-    case 0x2D1:
-    case 0x2D2:
-    case 0x2D3:
-    case 0x2D4:
-    case 0x2D5:
-    case 0x2D6:
-    case 0x2D7:
-    case 0x2D8:
-    case 0x2D9:
-    case 0x2DA:
-    case 0x2DB:
+    case kAID_frUT_SIGEDD:
+    case kAID_frUT_SIGKAO:
+    case kAID_bxUT_SIGLUT:
+    case kAID_frUT_SIGMAC:
+    case kAID_bxUT_SIGMOB:
+    case kAID_bxUT_SIGZOE:
+    case kAID_frUT_SIGJP:
+    case kAID_bxUT_SIGELI:
+    case kAID_bxUT_SIGPSY:
+    case kAID_frUT_SIGSEE:
+    case kAID_exUT_SIGBRO:
+    case kAID_exUT_SIGMAR:
         CurGrabPowerPerTick = 20.0f;
         break;
     }
@@ -569,128 +569,128 @@ INCLUDE_ASM("ai/ridermetrix", setGrabPower__12cRiderMetrixi);
 void cRiderMetrix::setGrabPower(int type)
 {
     switch (type) {
-    case 0x278:
-    case 0x279:
-    case 0x27A:
-    case 0x27D:
-    case 0x281:
-    case 0x287:
-    case 0x289:
-    case 0x28A:
-    case 0x28B:
-    case 0x28D:
-    case 0x28F:
-    case 0x298:
-    case 0x29C:
-    case 0x29D:
-    case 0x2A6:
+    case kAID_T_CANADIAN:
+    case kAID_T_CHICKENSALAD:
+    case kAID_T_CRAIL:
+    case kAID_T_IGUANA:
+    case kAID_T_MELANCHOLY:
+    case kAID_T_ROCKET:
+    case kAID_T_SKUNK:
+    case kAID_T_SLOBAIR:
+    case kAID_T_SPAGHETTI:
+    case kAID_T_STALEMASKY:
+    case kAID_T_SWISSCHEESE:
+    case kAID_TW_INDY:
+    case kAID_TW_METHOD:
+    case kAID_TW_MUTE:
+    case kAID_TW_STALEFISH:
         CurGrabPowerPerTick = 2.0f;
         break;
-    case 0x27B:
-    case 0x291:
-    case 0x296:
-    case 0x2A8:
+    case kAID_T_CROSS:
+    case kAID_T_EXPERIMENT:
+    case kAID_TW_FLYINGSQUIRREL:
+    case kAID_TW_STIFFY:
         CurGrabPowerPerTick = 2.5f;
         break;
-    case 0x27C:
-    case 0x28E:
+    case kAID_T_FLYINGSQUIRREL:
+    case kAID_T_STIFFY:
         CurGrabPowerPerTick = 1.25f;
         break;
-    case 0x27E:
-    case 0x282:
-    case 0x283:
-    case 0x28C:
+    case kAID_T_INDY:
+    case kAID_T_METHOD:
+    case kAID_T_MUTE:
+    case kAID_T_STALEFISH:
         CurGrabPowerPerTick = 1.0f;
         break;
-    case 0x27F:
-    case 0x280:
-    case 0x285:
-    case 0x286:
-    case 0x288:
+    case kAID_T_JAPAN:
+    case kAID_T_LEIN:
+    case kAID_T_NUCLEAR:
+    case kAID_T_ROASTBEEF:
+    case kAID_T_SEATBELTAIR:
         CurGrabPowerPerTick = 1.5f;
         break;
-    case 0x284:
-    case 0x290:
+    case kAID_T_NOSEGRAB:
+    case kAID_T_TAILGRAB:
         CurGrabPowerPerTick = 1.75f;
         break;
-    case 0x292:
-    case 0x293:
-    case 0x294:
-    case 0x297:
-    case 0x29B:
-    case 0x2A1:
-    case 0x2A3:
-    case 0x2A4:
-    case 0x2A5:
-    case 0x2A7:
-    case 0x2A9:
+    case kAID_TW_CANADIAN:
+    case kAID_TW_CHICKENSALAD:
+    case kAID_TW_CRAIL:
+    case kAID_TW_IGUANA:
+    case kAID_TW_MELANCHOLY:
+    case kAID_TW_ROCKET:
+    case kAID_TW_SKUNK:
+    case kAID_TW_SLOBAIR:
+    case kAID_TW_SPAGHETTI:
+    case kAID_TW_STALEMASKY:
+    case kAID_TW_SWISSCHEESE:
         CurGrabPowerPerTick = 4.0f;
         break;
-    case 0x295:
-    case 0x2AB:
+    case kAID_TW_CROSS:
+    case kAID_TW_EXPERIMENT:
         CurGrabPowerPerTick = 5.0f;
         break;
-    case 0x299:
-    case 0x29A:
-    case 0x29F:
-    case 0x2A0:
-    case 0x2A2:
+    case kAID_TW_JAPAN:
+    case kAID_TW_LEIN:
+    case kAID_TW_NUCLEAR:
+    case kAID_TW_ROASTBEEF:
+    case kAID_TW_SEATBELTAIR:
         CurGrabPowerPerTick = 3.0f;
         break;
-    case 0x29E:
-    case 0x2AA:
+    case kAID_TW_NOSEGRAB:
+    case kAID_TW_TAILGRAB:
         CurGrabPowerPerTick = 3.5f;
         break;
-    case 0x2AC:
-    case 0x2AD:
-    case 0x2AE:
-    case 0x2AF:
-    case 0x2B0:
-    case 0x2B1:
-    case 0x2B2:
-    case 0x2B3:
-    case 0x2B4:
-    case 0x2B5:
-    case 0x2B6:
-    case 0x2B7:
-    case 0x2B8:
-    case 0x2B9:
-    case 0x2BA:
-    case 0x2BB:
-    case 0x2BC:
-    case 0x2BD:
-    case 0x2BE:
-    case 0x2BF:
-    case 0x2C0:
-    case 0x2C1:
-    case 0x2C2:
-    case 0x2C3:
-    case 0x2C4:
-    case 0x2C5:
-    case 0x2C6:
-    case 0x2C7:
-    case 0x2C8:
-    case 0x2C9:
-    case 0x2CA:
-    case 0x2CB:
-    case 0x2CC:
-    case 0x2CD:
-    case 0x2CE:
-    case 0x2CF:
+    case kAID_frUT_MTINDY:
+    case kAID_frUT_MTMETHOD:
+    case kAID_frUT_MTMUTE:
+    case kAID_frUT_MTSTALEFISH:
+    case kAID_frUT_SKINDY:
+    case kAID_frUT_SKMETHOD:
+    case kAID_frUT_SKMUTE:
+    case kAID_frUT_SKSTALEFISH:
+    case kAID_frUT_OTINDY:
+    case kAID_frUT_OTMETHOD:
+    case kAID_frUT_OTMUTE:
+    case kAID_frUT_OTSTALEFISH:
+    case kAID_bxUT_MTINDY:
+    case kAID_bxUT_MTMETHOD:
+    case kAID_bxUT_MTMUTE:
+    case kAID_bxUT_MTSTALEFISH:
+    case kAID_bxUT_SKINDY:
+    case kAID_bxUT_SKMETHOD:
+    case kAID_bxUT_SKMUTE:
+    case kAID_bxUT_SKSTALEFISH:
+    case kAID_bxUT_OTINDY:
+    case kAID_bxUT_OTMETHOD:
+    case kAID_bxUT_OTMUTE:
+    case kAID_bxUT_OTSTALEFISH:
+    case kAID_exUT_MTINDY:
+    case kAID_exUT_MTMETHOD:
+    case kAID_exUT_MTMUTE:
+    case kAID_exUT_MTSTALEFISH:
+    case kAID_exUT_SKINDY:
+    case kAID_exUT_SKMETHOD:
+    case kAID_exUT_SKMUTE:
+    case kAID_exUT_SKSTALEFISH:
+    case kAID_exUT_OTINDY:
+    case kAID_exUT_OTMETHOD:
+    case kAID_exUT_OTMUTE:
+    case kAID_exUT_OTSTALEFISH:
         CurGrabPowerPerTick = 18.0f;
         break;
-    case 0x2D0:
-    case 0x2D1:
-    case 0x2D2:
-    case 0x2D3:
-    case 0x2D4:
-    case 0x2D5:
-    case 0x2D6:
-    case 0x2D7:
-    case 0x2D8:
-    case 0x2D9:
-    case 0x2DA:
-    case 0x2DB:
+    case kAID_frUT_SIGEDD:
+    case kAID_frUT_SIGKAO:
+    case kAID_bxUT_SIGLUT:
+    case kAID_frUT_SIGMAC:
+    case kAID_bxUT_SIGMOB:
+    case kAID_bxUT_SIGZOE:
+    case kAID_frUT_SIGJP:
+    case kAID_bxUT_SIGELI:
+    case kAID_bxUT_SIGPSY:
+    case kAID_frUT_SIGSEE:
+    case kAID_exUT_SIGBRO:
+    case kAID_exUT_SIGMAR:
         CurGrabPowerPerTick = 20.0f;
         break;
     }
@@ -702,360 +702,360 @@ INCLUDE_ASM("ai/ridermetrix", evReleaseGrab__12cRiderMetrixif);
 void cRiderMetrix::evReleaseGrab(int type, float value)
 {
     if (CurGrabHoldTicks >= 0) {
-        int special = 0;
-        int trick = 0;
+        bool isUber = false;
+        int trick = kGrab_None;
         switch (type) {
-        case 0x278:
-            trick = 1;
+        case kAID_T_CANADIAN:
+            trick = kGrab_CanadianBacon;
             break;
-        case 0x279:
-            trick = 2;
+        case kAID_T_CHICKENSALAD:
+            trick = kGrab_ChickenSalad;
             break;
-        case 0x27A:
-            trick = 3;
+        case kAID_T_CRAIL:
+            trick = kGrab_Crail;
             break;
-        case 0x27B:
-            trick = 4;
+        case kAID_T_CROSS:
+            trick = kGrab_Cross;
             break;
-        case 0x291:
-            trick = 5;
+        case kAID_T_EXPERIMENT:
+            trick = kGrab_Experimental;
             break;
-        case 0x27C:
-            trick = 6;
+        case kAID_T_FLYINGSQUIRREL:
+            trick = kGrab_FlyingSquirrel;
             break;
-        case 0x27D:
-            trick = 7;
+        case kAID_T_IGUANA:
+            trick = kGrab_Iguana;
             break;
-        case 0x27E:
-            trick = 8;
+        case kAID_T_INDY:
+            trick = kGrab_Indy;
             break;
-        case 0x27F:
-            trick = 9;
+        case kAID_T_JAPAN:
+            trick = kGrab_Japan;
             break;
-        case 0x280:
-            trick = 10;
+        case kAID_T_LEIN:
+            trick = kGrab_Lein;
             break;
-        case 0x281:
-            trick = 11;
+        case kAID_T_MELANCHOLY:
+            trick = kGrab_Melancholy;
             break;
-        case 0x282:
-            trick = 12;
+        case kAID_T_METHOD:
+            trick = kGrab_Method;
             break;
-        case 0x283:
-            trick = 13;
+        case kAID_T_MUTE:
+            trick = kGrab_Mute;
             break;
-        case 0x284:
-            trick = 14;
+        case kAID_T_NOSEGRAB:
+            trick = kGrab_Nosegrab;
             break;
-        case 0x285:
-            trick = 15;
+        case kAID_T_NUCLEAR:
+            trick = kGrab_Nuclear;
             break;
-        case 0x286:
-            trick = 16;
+        case kAID_T_ROASTBEEF:
+            trick = kGrab_RoastBeef;
             break;
-        case 0x287:
-            trick = 17;
+        case kAID_T_ROCKET:
+            trick = kGrab_Rocket;
             break;
-        case 0x288:
-            trick = 18;
+        case kAID_T_SEATBELTAIR:
+            trick = kGrab_Seatbelt;
             break;
-        case 0x289:
-            trick = 19;
+        case kAID_T_SKUNK:
+            trick = kGrab_Skunk;
             break;
-        case 0x28A:
-            trick = 20;
+        case kAID_T_SLOBAIR:
+            trick = kGrab_Slob;
             break;
-        case 0x28B:
-            trick = 21;
+        case kAID_T_SPAGHETTI:
+            trick = kGrab_Spaghetti;
             break;
-        case 0x28E:
-            trick = 22;
+        case kAID_T_STIFFY:
+            trick = kGrab_Stiffy;
             break;
-        case 0x28C:
-            trick = 23;
+        case kAID_T_STALEFISH:
+            trick = kGrab_Stalefish;
             break;
-        case 0x28D:
-            trick = 24;
+        case kAID_T_STALEMASKY:
+            trick = kGrab_Stalemaskey;
             break;
-        case 0x28F:
-            trick = 25;
+        case kAID_T_SWISSCHEESE:
+            trick = kGrab_SwissCheese;
             break;
-        case 0x290:
-            trick = 26;
+        case kAID_T_TAILGRAB:
+            trick = kGrab_Tailgrab;
             break;
-        case 0x292:
-            trick = 27;
+        case kAID_TW_CANADIAN:
+            trick = kGrab_CanadianBackBacon;
             break;
-        case 0x293:
-            trick = 28;
+        case kAID_TW_CHICKENSALAD:
+            trick = kGrab_RubberChickenSalad;
             break;
-        case 0x294:
-            trick = 29;
+        case kAID_TW_CRAIL:
+            trick = kGrab_HolyCrail;
             break;
-        case 0x295:
-            trick = 30;
+        case kAID_TW_CROSS:
+            trick = kGrab_CrossTheRoad;
             break;
-        case 0x2AB:
-            trick = 31;
+        case kAID_TW_EXPERIMENT:
+            trick = kGrab_UnethicalExperimental;
             break;
-        case 0x296:
-            trick = 32;
+        case kAID_TW_FLYINGSQUIRREL:
+            trick = kGrab_SkinnedFlyingSquirrel;
             break;
-        case 0x297:
-            trick = 33;
+        case kAID_TW_IGUANA:
+            trick = kGrab_IguanaKabob;
             break;
-        case 0x298:
-            trick = 34;
+        case kAID_TW_INDY:
+            trick = kGrab_SinfulIndy;
             break;
-        case 0x299:
-            trick = 35;
+        case kAID_TW_JAPAN:
+            trick = kGrab_MadeInJapan;
             break;
-        case 0x29A:
-            trick = 36;
+        case kAID_TW_LEIN:
+            trick = kGrab_MeanLein;
             break;
-        case 0x29B:
-            trick = 37;
+        case kAID_TW_MELANCHOLY:
+            trick = kGrab_GleefulMelancholy;
             break;
-        case 0x29C:
-            trick = 38;
+        case kAID_TW_METHOD:
+            trick = kGrab_MethodMadness;
             break;
-        case 0x29D:
-            trick = 39;
+        case kAID_TW_MUTE:
+            trick = kGrab_Mutation;
             break;
-        case 0x29E:
-            trick = 40;
+        case kAID_TW_NOSEGRAB:
+            trick = kGrab_Nosebleed;
             break;
-        case 0x29F:
-            trick = 41;
+        case kAID_TW_NUCLEAR:
+            trick = kGrab_NuclearReactor;
             break;
-        case 0x2A0:
-            trick = 42;
+        case kAID_TW_ROASTBEEF:
+            trick = kGrab_RoastBeefJerky;
             break;
-        case 0x2A1:
-            trick = 43;
+        case kAID_TW_ROCKET:
+            trick = kGrab_RocketBooster;
             break;
-        case 0x2A2:
-            trick = 44;
+        case kAID_TW_SEATBELTAIR:
+            trick = kGrab_BuckledSeatbelt;
             break;
-        case 0x2A3:
-            trick = 45;
+        case kAID_TW_SKUNK:
+            trick = kGrab_FunkySkunk;
             break;
-        case 0x2A4:
-            trick = 46;
+        case kAID_TW_SLOBAIR:
+            trick = kGrab_TotalSlob;
             break;
-        case 0x2A5:
-            trick = 47;
+        case kAID_TW_SPAGHETTI:
+            trick = kGrab_MeatballedSpaghetti;
             break;
-        case 0x2A8:
-            trick = 48;
+        case kAID_TW_STIFFY:
+            trick = kGrab_IffyStiffy;
             break;
-        case 0x2A6:
-            trick = 49;
+        case kAID_TW_STALEFISH:
+            trick = kGrab_FiletOStalefish;
             break;
-        case 0x2A7:
-            trick = 50;
+        case kAID_TW_STALEMASKY:
+            trick = kGrab_FreshStalemaskey;
             break;
-        case 0x2A9:
-            trick = 51;
+        case kAID_TW_SWISSCHEESE:
+            trick = kGrab_RipeSwissCheese;
             break;
-        case 0x2AA:
-            trick = 52;
+        case kAID_TW_TAILGRAB:
+            trick = kGrab_TailWag;
             break;
-        case 0x2AC:
-            trick = 53;
-            special = 1;
+        case kAID_frUT_MTINDY:
+            trick = kGrab_CanCan;
+            isUber = true;
             break;
-        case 0x2AD:
-            trick = 54;
-            special = 1;
+        case kAID_frUT_MTMETHOD:
+            trick = kGrab_HeelClicker;
+            isUber = true;
             break;
-        case 0x2AE:
-            trick = 55;
-            special = 1;
+        case kAID_frUT_MTMUTE:
+            trick = kGrab_CliffHanger;
+            isUber = true;
             break;
-        case 0x2AF:
-            trick = 56;
-            special = 1;
+        case kAID_frUT_MTSTALEFISH:
+            trick = kGrab_SuperMan;
+            isUber = true;
             break;
-        case 0x2B0:
-            trick = 57;
-            special = 1;
+        case kAID_frUT_SKINDY:
+            trick = kGrab_SadSack;
+            isUber = true;
             break;
-        case 0x2B1:
-            trick = 58;
-            special = 1;
+        case kAID_frUT_SKMETHOD:
+            trick = kGrab_HandInHand;
+            isUber = true;
             break;
-        case 0x2B2:
-            trick = 59;
-            special = 1;
+        case kAID_frUT_SKMUTE:
+            trick = kGrab_PaddleWheel;
+            isUber = true;
             break;
-        case 0x2B3:
-            trick = 60;
-            special = 1;
+        case kAID_frUT_SKSTALEFISH:
+            trick = kGrab_Scooter;
+            isUber = true;
             break;
-        case 0x2B4:
-            trick = 61;
-            special = 1;
+        case kAID_frUT_OTINDY:
+            trick = kGrab_GutBuster;
+            isUber = true;
             break;
-        case 0x2B5:
-            trick = 62;
-            special = 1;
+        case kAID_frUT_OTMETHOD:
+            trick = kGrab_Magician;
+            isUber = true;
             break;
-        case 0x2B6:
-            trick = 63;
-            special = 1;
+        case kAID_frUT_OTMUTE:
+            trick = kGrab_ProperPropeller;
+            isUber = true;
             break;
-        case 0x2B7:
-            trick = 64;
-            special = 1;
+        case kAID_frUT_OTSTALEFISH:
+            trick = kGrab_BodyBoard;
+            isUber = true;
             break;
-        case 0x2B8:
-            trick = 65;
-            special = 1;
+        case kAID_bxUT_MTINDY:
+            trick = kGrab_NacNac;
+            isUber = true;
             break;
-        case 0x2B9:
-            trick = 66;
-            special = 1;
+        case kAID_bxUT_MTMETHOD:
+            trick = kGrab_Indian;
+            isUber = true;
             break;
-        case 0x2BA:
-            trick = 67;
-            special = 1;
+        case kAID_bxUT_MTMUTE:
+            trick = kGrab_BarHop;
+            isUber = true;
             break;
-        case 0x2BB:
-            trick = 68;
-            special = 1;
+        case kAID_bxUT_MTSTALEFISH:
+            trick = kGrab_Nothing;
+            isUber = true;
             break;
-        case 0x2BC:
-            trick = 69;
-            special = 1;
+        case kAID_bxUT_SKINDY:
+            trick = kGrab_Blender;
+            isUber = true;
             break;
-        case 0x2BD:
-            trick = 70;
-            special = 1;
+        case kAID_bxUT_SKMETHOD:
+            trick = kGrab_Judo;
+            isUber = true;
             break;
-        case 0x2BE:
-            trick = 71;
-            special = 1;
+        case kAID_bxUT_SKMUTE:
+            trick = kGrab_Footloose;
+            isUber = true;
             break;
-        case 0x2BF:
-            trick = 72;
-            special = 1;
+        case kAID_bxUT_SKSTALEFISH:
+            trick = kGrab_Benihana;
+            isUber = true;
             break;
-        case 0x2C0:
-            trick = 73;
-            special = 1;
+        case kAID_bxUT_OTINDY:
+            trick = kGrab_TheRake;
+            isUber = true;
             break;
-        case 0x2C1:
-            trick = 74;
-            special = 1;
+        case kAID_bxUT_OTMETHOD:
+            trick = kGrab_FrogHop;
+            isUber = true;
             break;
-        case 0x2C2:
-            trick = 75;
-            special = 1;
+        case kAID_bxUT_OTMUTE:
+            trick = kGrab_Torpedo;
+            isUber = true;
             break;
-        case 0x2C3:
-            trick = 76;
-            special = 1;
+        case kAID_bxUT_OTSTALEFISH:
+            trick = kGrab_NearMiss;
+            isUber = true;
             break;
-        case 0x2C4:
-            trick = 77;
-            special = 1;
+        case kAID_exUT_MTINDY:
+            trick = kGrab_Cordova;
+            isUber = true;
             break;
-        case 0x2C5:
-            trick = 78;
-            special = 1;
+        case kAID_exUT_MTMETHOD:
+            trick = kGrab_HartAttack;
+            isUber = true;
             break;
-        case 0x2C6:
-            trick = 79;
-            special = 1;
+        case kAID_exUT_MTMUTE:
+            trick = kGrab_Mulisha;
+            isUber = true;
             break;
-        case 0x2C7:
-            trick = 80;
-            special = 1;
+        case kAID_exUT_MTSTALEFISH:
+            trick = kGrab_LazyBoy;
+            isUber = true;
             break;
-        case 0x2C8:
-            trick = 81;
-            special = 1;
+        case kAID_exUT_SKINDY:
+            trick = kGrab_Madonna;
+            isUber = true;
             break;
-        case 0x2C9:
-            trick = 82;
-            special = 1;
+        case kAID_exUT_SKMETHOD:
+            trick = kGrab_Airwalk;
+            isUber = true;
             break;
-        case 0x2CA:
-            trick = 83;
-            special = 1;
+        case kAID_exUT_SKMUTE:
+            trick = kGrab_IronCross;
+            isUber = true;
             break;
-        case 0x2CB:
-            trick = 84;
-            special = 1;
+        case kAID_exUT_SKSTALEFISH:
+            trick = kGrab_Dervish;
+            isUber = true;
             break;
-        case 0x2CC:
-            trick = 85;
-            special = 1;
+        case kAID_exUT_OTINDY:
+            trick = kGrab_TripleH;
+            isUber = true;
             break;
-        case 0x2CD:
-            trick = 86;
-            special = 1;
+        case kAID_exUT_OTMETHOD:
+            trick = kGrab_FloorBoard;
+            isUber = true;
             break;
-        case 0x2CE:
-            trick = 87;
-            special = 1;
+        case kAID_exUT_OTMUTE:
+            trick = kGrab_CoffinRoll;
+            isUber = true;
             break;
-        case 0x2CF:
-            trick = 88;
-            special = 1;
+        case kAID_exUT_OTSTALEFISH:
+            trick = kGrab_StuntMan;
+            isUber = true;
             break;
-        case 0x2D0:
-            trick = 89;
-            special = 1;
+        case kAID_frUT_SIGEDD:
+            trick = kGrab_Worm;
+            isUber = true;
             break;
-        case 0x2D1:
-            trick = 90;
-            special = 1;
+        case kAID_frUT_SIGKAO:
+            trick = kGrab_PirouetteGrind;
+            isUber = true;
             break;
-        case 0x2D2:
-            trick = 91;
-            special = 1;
+        case kAID_bxUT_SIGLUT:
+            trick = kGrab_BroncoBuster;
+            isUber = true;
             break;
-        case 0x2D3:
-            trick = 92;
-            special = 1;
+        case kAID_frUT_SIGMAC:
+            trick = kGrab_WalkingTheDog;
+            isUber = true;
             break;
-        case 0x2D4:
-            trick = 93;
-            special = 1;
+        case kAID_bxUT_SIGMOB:
+            trick = kGrab_SuperManBarspin;
+            isUber = true;
             break;
-        case 0x2D5:
-            trick = 94;
-            special = 1;
+        case kAID_bxUT_SIGZOE:
+            trick = kGrab_PommelMe;
+            isUber = true;
             break;
-        case 0x2D6:
-            trick = 95;
-            special = 1;
+        case kAID_frUT_SIGJP:
+            trick = kGrab_HeadSpin2Poseur;
+            isUber = true;
             break;
-        case 0x2D7:
-            trick = 96;
-            special = 1;
+        case kAID_bxUT_SIGELI:
+            trick = kGrab_LaLaLaLockStep;
+            isUber = true;
             break;
-        case 0x2D8:
-            trick = 97;
-            special = 1;
+        case kAID_bxUT_SIGPSY:
+            trick = kGrab_Guillotine;
+            isUber = true;
             break;
-        case 0x2D9:
-            trick = 98;
-            special = 1;
+        case kAID_frUT_SIGSEE:
+            trick = kGrab_SoulGrind;
+            isUber = true;
             break;
-        case 0x2DA:
-            trick = 99;
-            special = 1;
+        case kAID_exUT_SIGBRO:
+            trick = kGrab_Hang10Backflip;
+            isUber = true;
             break;
-        case 0x2DB:
-            trick = 100;
-            special = 1;
+        case kAID_exUT_SIGMAR:
+            trick = kGrab_AerialSpock540;
+            isUber = true;
             break;
         }
         addGrab(trick);
-        if (special) {
+        if (isUber) {
             CurTrickNumUbers++;
         } else {
             CurTrickNumGrabs++;
@@ -1123,7 +1123,7 @@ float cRiderMetrix::evTakeoff(int arg1, int rail, int arg3, int arg4)
         score = getCurTrickPower();
         int points = getCurTrickPointsWithMult();
         if (points > 0) {
-            addHUDfx(2, points, getCurTrickPoints(), 2.5f);
+            addHUDfx(kHFX_EarnPoints, points, getCurTrickPoints(), 2.5f);
             Totals.TotalPoints += points;
             if (points > Totals.BestTrickPoints) {
                 Totals.BestTrickPoints = points;
@@ -1232,7 +1232,8 @@ float cRiderMetrix::evLand(int rail, int arg2, int arg3)
         }
         addTrick(&trick, repeats > 0);
         checkTrickGoals(&trick);
-        if (trick.land == 3 || trick.takeoff == 2 || trick.takeoff == 3 || trick.toLate == 1 || Unknown1C) {
+        if (trick.land == kLand_ToRail || trick.takeoff == kTakeoff_RailTo ||
+            trick.takeoff == kTakeoff_RailToSwitch || trick.toLate == 1 || Unknown1C) {
             func_00155CC8();
         }
     } else {
@@ -1256,10 +1257,10 @@ float cRiderMetrix::evLand(int rail, int arg2, int arg3)
     Totals.BiggestGrabTime =
         CurTrickMaxGrabHoldSec < Totals.BiggestGrabTime ? Totals.BiggestGrabTime : CurTrickMaxGrabHoldSec;
     int points = getCurTrickPointsWithMult() / divisor;
-    if (trick.land != 3) {
+    if (trick.land != kLand_ToRail) {
         if (Totals.Unknown80 >= 2) {
             points += getComboPoints(Totals.Unknown80);
-            addHUDfx(15, getComboPoints(Totals.Unknown80), 0, 2.2f);
+            addHUDfx(kHFX_EarnComboPoints, getComboPoints(Totals.Unknown80), 0, 2.2f);
         }
         Totals.Unknown80 = 0;
     }
@@ -1271,15 +1272,15 @@ float cRiderMetrix::evLand(int rail, int arg2, int arg3)
         }
         int bonus = getAirTimeBonus(time);
         if (bonus > 0) {
-            addHUDfx(16, bonus, 0, 2.2f);
+            addHUDfx(kHFX_EarnAirTimePoints, bonus, 0, 2.2f);
             points += bonus;
         }
     }
     if (points > 0) {
         if (repeats > 0) {
-            addHUDfx(3, points, getCurTrickPoints(), 2.5f);
+            addHUDfx(kHFX_EarnRepeatPoints, points, getCurTrickPoints(), 2.5f);
         } else {
-            addHUDfx(2, points, getCurTrickPoints(), 2.5f);
+            addHUDfx(kHFX_EarnPoints, points, getCurTrickPoints(), 2.5f);
         }
         Totals.TotalPoints += points;
         int level = func_0019E7A0(points, 0);
@@ -1312,13 +1313,13 @@ float cRiderMetrix::evWipeout(int arg)
     Totals.Unknown80 = 0;
     if (arg) {
         Totals.NumDeaths++;
-        addHUDfx(5, 0, 0, 1.5f);
+        addHUDfx(kHFX_Death, 0, 0, 1.5f);
     } else {
         Totals.NumWipeouts++;
     }
     int points = getCurTrickPointsWithMult();
     if (points > 0) {
-        addHUDfx(1, points, 0, 1.5f);
+        addHUDfx(kHFX_LosePoints, points, 0, 1.5f);
     }
     resetCurTrick();
     return -0.09999456f;
@@ -1354,10 +1355,10 @@ void cRiderMetrix::update()
     }
     for (int i = 0; i < 12; i++) {
         tRiderScoreEvent* event = &Events[i];
-        if (event->Type && event->Duration > 0.0f) {
+        if (event->Type != kHFX_None && event->Duration > 0.0f) {
             event->Time += 1.0f / 60.0f;
             if (event->Time >= event->Duration) {
-                event->Type = 0;
+                event->Type = kHFX_None;
             }
         }
     }
@@ -1387,7 +1388,7 @@ void cRiderMetrix::resetCurTrick()
     CurTrickAirTicks = -1;
     Multiplier = 1.0f;
     MEM_fill(CurTrickGrabList, 0, sizeof(CurTrickGrabList));
-    removeHUDfx(12);
+    removeHUDfx(kHFX_TrickMultiplier);
 }
 #endif
 
@@ -1399,16 +1400,16 @@ void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
     LastTrick = *trick;
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
-        if (arg && gGameData.Roster.Mode != 6) {
+        if (arg && gGameData.Roster.Mode != kGameModeLesson) {
             func_002333E0(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());
         }
     }
     if (arg) {
-        addHUDfx(8, 0, 0, 3.0002961f);
+        addHUDfx(kHFX_RepeatTrickName, 0, 0, 3.0002961f);
     } else {
-        addHUDfx(7, 0, 0, 3.0002961f);
+        addHUDfx(kHFX_TrickName, 0, 0, 3.0002961f);
     }
 }
 #endif
@@ -1435,12 +1436,12 @@ INCLUDE_ASM("ai/ridermetrix", addGrab__12cRiderMetrixi);
 void cRiderMetrix::addGrab(int type)
 {
     for (int i = 0; i < 3; i++) {
-        if (CurTrickGrabList[i] == 0) {
+        if (CurTrickGrabList[i] == kGrab_None) {
             CurTrickGrabList[i] = type;
             break;
         }
         if (CurTrickGrabList[i] == type) {
-            if (i == 2 || CurTrickGrabList[i + 1] == 0) {
+            if (i == 2 || CurTrickGrabList[i + 1] == kGrab_None) {
                 CurTrickGrabList[i] = type;
                 break;
             }
@@ -1464,7 +1465,7 @@ int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
         const unsigned int* last = reinterpret_cast<const unsigned int*>(&RecentTricks[i]);
         unsigned int lastGrabs = last[0];
         unsigned int lastMoves = last[1];
-        if (lastGrabs == grabs && lastMoves == moves && trick->lateGrab != 0x65 && trick->special != 0x2C) {
+        if (lastGrabs == grabs && lastMoves == moves && trick->lateGrab != kGrab_Combo && trick->special != kSpecial_Unnamed) {
             count++;
         }
     }
@@ -1482,7 +1483,7 @@ void cRiderMetrix::removeHUDfx(int type)
     for (int i = 0; i < 12; i++) {
         tRiderScoreEvent* event = &Events[i];
         if (event->Type == type) {
-            event->Type = 0;
+            event->Type = kHFX_None;
         }
     }
 }
@@ -1495,17 +1496,17 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
 {
     int index = -1;
     float best = 1.0f;
-    if (type == 7 || type == 8) {
+    if (type == kHFX_TrickName || type == kHFX_RepeatTrickName) {
         for (int i = 0; i < 12; i++) {
-            if (Events[i].getType() == 7 || Events[i].getType() == 8) {
+            if (Events[i].getType() == kHFX_TrickName || Events[i].getType() == kHFX_RepeatTrickName) {
                 index = i;
                 break;
             }
         }
     }
-    if (type == 12) {
+    if (type == kHFX_TrickMultiplier) {
         for (int i = 0; i < 12; i++) {
-            if (Events[i].Type == 12) {
+            if (Events[i].Type == kHFX_TrickMultiplier) {
                 index = i;
                 break;
             }
@@ -1513,7 +1514,7 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
     }
     if (index < 0) {
         for (int i = 0; i < 12; i++) {
-            if (Events[i].Type == 0) {
+            if (Events[i].Type == kHFX_None) {
                 index = i;
                 break;
             }
@@ -1564,20 +1565,20 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int a
     }
     int grabs;
     for (grabs = 0; grabs < 3; grabs++) {
-        if (CurTrickGrabList[grabs] == 0) {
+        if (CurTrickGrabList[grabs] == kGrab_None) {
             break;
         }
     }
     if (InitTrickRailslideMode) {
         if (InitTrickIsFakie) {
-            trick->takeoff = 3;
+            trick->takeoff = kTakeoff_RailToSwitch;
         } else {
-            trick->takeoff = 2;
+            trick->takeoff = kTakeoff_RailTo;
         }
     } else if (Unknown18) {
-        trick->takeoff = 4;
+        trick->takeoff = kTakeoff_Late;
     } else if (InitTrickIsFakie) {
-        trick->takeoff = 1;
+        trick->takeoff = kTakeoff_Switch;
     }
     if (spinIndex < 21 && flipIndex < 7) {
         if (Unknown14 && arg4) {
@@ -1588,12 +1589,12 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int a
     } else {
         unnamed = 1;
     }
-    if (trick->special == 0) {
+    if (trick->special == kSpecial_None) {
         if (spins > 0) {
             if (Angle30 > 0) {
-                trick->orient = 2;
+                trick->orient = kOrient_BS;
             } else {
-                trick->orient = 1;
+                trick->orient = kOrient_FS;
             }
         }
         if (flips == 0) {
@@ -1603,15 +1604,15 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int a
         if (flips > 0) {
             if (reps > 0 && reps == flips) {
                 if (Angle34 > 0) {
-                    trick->flip = 4;
+                    trick->flip = kFlip_Misty;
                 } else {
-                    trick->flip = 3;
+                    trick->flip = kFlip_Rodeo;
                 }
             } else {
                 if (Angle34 > 0) {
-                    trick->flip = 1;
+                    trick->flip = kFlip_Front;
                 } else {
-                    trick->flip = 2;
+                    trick->flip = kFlip_Back;
                 }
             }
         }
@@ -1620,12 +1621,12 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int a
         trick->postSpin = spins;
     }
     if (arg2) {
-        trick->land = 3;
-    } else if (trick->special == 0 && (reps == 0 || trick->postSpin != 0)) {
+        trick->land = kLand_ToRail;
+    } else if (trick->special == kSpecial_None && (reps == 0 || trick->postSpin != 0)) {
         if (type && !InitTrickIsFakie) {
-            trick->land = 2;
+            trick->land = kLand_ToFakie;
         } else if (spins == 0 && flips == 0 && grabs > 0) {
-            trick->land = 1;
+            trick->land = kLand_Air;
         }
     }
     if (grabs > 0) {
@@ -1635,13 +1636,13 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int a
             if (grabs == 2) {
                 trick->lateGrab = CurTrickGrabList[1];
             } else {
-                trick->lateGrab = 0x65;
+                trick->lateGrab = kGrab_Combo;
             }
         }
     }
     if (unnamed) {
         MEM_fill(trick, 0, sizeof(*trick));
-        trick->special = 0x2C;
+        trick->special = kSpecial_Unnamed;
     }
     return flips > 0 || spins > 0 || grabs > 0;
 }
@@ -1709,7 +1710,7 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
         }
     }
     if (found) {
-        addHUDfx(17, 0, 0, 1.2f);
+        addHUDfx(kHFX_TrickGoal, 0, 0, 1.2f);
         gpBXAudio->PlayTrickGoalSound();
     }
 }

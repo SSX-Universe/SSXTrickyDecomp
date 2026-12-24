@@ -226,11 +226,11 @@ void cBxCamera::reset()
 
 INCLUDE_ASM("camera/bxcamera", getSharedShot__9cBxCamera);
 #ifdef SKIP_ASM
-// 71.7%, see doc/problematic_functions.md
 const tCamShot* cBxCamera::getSharedShot()
 {
-    if (gReplayCameraOn && this != &gReplayCamera) {
-        return gReplayCamera.getSharedShot();
+    cBxCamera* replay = &gReplayCamera;
+    if (gReplayCameraOn && this != replay) {
+        return replay->getSharedShot();
     }
     return &Shot;
 }

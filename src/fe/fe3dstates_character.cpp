@@ -1376,7 +1376,7 @@ void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
     } else {
         gGameData.clearSlot(1);
     }
-    gGameData.Roster.Mode = kGameMode6;
+    gGameData.Roster.Mode = kGameModeLesson;
     cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
     cAppMan::TheAppMan->FE3D->UnknownF0 = 3;
     startClosingBack();
@@ -1771,11 +1771,11 @@ void cFE3DStateRiderProfile::createRecordsPage()
         time->WidgetAlignment = 6;
         time->EntryBox = t4Vector(70.0f, 0.0f, 0.0f, 0.0f);
         static_cast<cFE3DWSingleLineText*>(time->Entry)->setShadow(0);
-        if (track == 6 || track == 7) {
-            if (track == 6) {
-                name->setEnabled(gGameData.isCourseOpen(3, track));
+        if (track == kVenuePipedream || track == kVenueUntracked) {
+            if (track == kVenuePipedream) {
+                name->setEnabled(gGameData.isCourseOpen(kGameModePracticeShowoff, track));
             } else {
-                name->setEnabled(gGameData.isCourseOpen(1, track));
+                name->setEnabled(gGameData.isCourseOpen(kGameModePracticeFreeride, track));
             }
             if (name->Enabled) {
                 static_cast<cFE3DWSingleLineText*>(time->Entry)->setUnicodeStringByID(0xDDD);
@@ -1785,7 +1785,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
             time->setIcon(0x38, 20.0f, 15.0f);
             time->Widget->setVisible(0);
         } else {
-            switch (gGameData.getMedal(4, track)) {
+            switch (gGameData.getMedal(kGameModeCircuitRace, track)) {
             case 0:
                 time->setIcon(0x3A, 20.0f, 15.0f);
                 break;
@@ -1810,10 +1810,10 @@ void cFE3DStateRiderProfile::createRecordsPage()
         }
         static_cast<cFE3DWSingleLineText*>(time->Entry)->setTextScale(0.8f);
         time->Entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
-        if (!(track == 6 || track == 7)) {
+        if (!(track == kVenuePipedream || track == kVenueUntracked)) {
             cFE3DTextIcon* score =
                 new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
-            switch (gGameData.getMedal(5, track)) {
+            switch (gGameData.getMedal(kGameModeCircuitShowoff, track)) {
             case 0:
                 score->setIcon(0x3A, 20.0f, 15.0f);
                 break;

@@ -46,7 +46,8 @@ public:
     void forceAIState(tAIState state);
     // Descriptive name: whether the mode starts with a countdown.
     int hasCountdown();
-    void func_00113A88();
+    // Descriptive name: goes to the view through the rider's eyes while its button is held.
+    void updateEyesView();
     // Descriptive name: has the handler for the end of the race go on to what comes next.
     void endRaceGoOn();
     void func_00113BC0();

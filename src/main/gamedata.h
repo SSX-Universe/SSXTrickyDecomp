@@ -375,19 +375,20 @@ enum tVenue {
     kVenueFe = 12
 };
 
-// Descriptive names: the game's modes (isCourseOpen has a mask of venues for each). An enum for the same reason; the
-// constants are only numbered, retail's names for the modes are in kGameModeNames (fe/fe3dstate.cpp).
+// The game's modes. The names are from the game's own table, kGameModeNames (fe/fe3dstate.cpp), only their spelling is
+// ours. Nothing in the game reads the table, but what the code does for each mode fits its name there, such as the
+// pictures of getModePictureName. An enum for the same reason as tVenue; the enum's own name is descriptive.
 enum tGameMode {
-    kGameMode0 = 0,
-    kGameMode1 = 1,
-    kGameMode2 = 2,
-    kGameMode3 = 3,
-    kGameMode4 = 4,
-    kGameMode5 = 5,
-    kGameMode6 = 6,
-    kGameMode7 = 7,
-    kGameMode8 = 8,
-    kGameMode9 = 9
+    kGameModePracticeKnockdown = 0,
+    kGameModePracticeFreeride = 1,
+    kGameModePracticeRace = 2,
+    kGameModePracticeShowoff = 3,
+    kGameModeCircuitRace = 4,
+    kGameModeCircuitShowoff = 5,
+    kGameModeLesson = 6,
+    kGameModePracticeTimedRace = 7,
+    kGameModeDemo = 8,
+    kGameModeTest = 9
 };
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
@@ -609,8 +610,8 @@ public:
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tRaceRoster* getRoster() { return &Roster; }
-    // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay:
-    // 96.9% when it is written in place).
+    // Descriptive name: the results. Retail forms this address first and indexes from it (setShowoffStats of
+    // cRaceResultsOverlay: 96.9% when it is written in place).
     tRaceResults* getResults() { return &Unknown3264; }
     // Descriptive name: names the four players by number, in the game's language.
     void resetPlayerNames();

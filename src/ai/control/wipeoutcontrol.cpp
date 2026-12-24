@@ -36,10 +36,10 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", update__22cWipeOutRecoverControlRC11tCo
 void cWipeOutRecoverControl::update(const tControlCmd& cmd)
 {
     int id = RiderAnim.getCurrentAnimID(0);
-    if (id == 0x1FF || id == 0x221) {
+    if (id == kAID_RL_BASECYCLEFAST || id == kAID_J_2GO) {
         setControlState(CS_Cruise);
         setMotionState(2);
-    } else if (id == 0x202) {
+    } else if (id == kAID_R_FAKIECRUISE) {
         setControlState(CS_FakieCruise);
         setMotionState(2);
     }

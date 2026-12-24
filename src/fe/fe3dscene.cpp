@@ -42,7 +42,7 @@
 #include "render/graphicsman.h"
 #include "sound/bxaudio.h"
 #include "video/videostreamman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "object/lensfx.h"
 
 
@@ -1065,7 +1065,7 @@ int cFE3D::unknownSlot6()
         graphics->IdentityView();
         graphics->SetBlendMode(3);
         graphics->SetPixelTest(2, 2, 0.08f);
-        gShapeRenderer.Unknown10 = 2.0f;
+        gShapeRenderer.Depth = 2.0f;
         graphics->SetAlphaSort(1, 0);
         Scene.renderText();
         graphics->SetAlphaSort(saved, 0);
@@ -1093,7 +1093,7 @@ void cFE3D::unknownSlot5()
         if (Unknown06 == 1) {
             if (gGameData.Unknown3710 == 1) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
-            } else if (gGameData.Roster.Mode == 6) {
+            } else if (gGameData.Roster.Mode == kGameModeLesson) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
             } else if (NumPlayers == 2) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
@@ -1158,14 +1158,14 @@ void cFE3D::startRace()
 {
     gGameData.Roster.TimeToBeat = 0;
     switch (gGameData.getRoster()->Mode) {
-    case 1:
+    case kGameModePracticeFreeride:
         gGameData.Roster.Count = NumPlayers;
         break;
-    case 6:
+    case kGameModeLesson:
         gGameData.Roster.Count = 1;
         gGameData.Roster.Course = kVenueTrickTutorial;
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.getRoster()->Course)->Entries[0].Value;
         gGameData.Roster.Count = NumPlayers;
         break;

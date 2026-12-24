@@ -6,7 +6,7 @@
 #include "ui/resultsoverlay.h"
 #endif
 #include "math/eamath.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "util/bxustr.h"
 #include "ui/textblock.h"
 #include "realmem.h"
@@ -406,11 +406,11 @@ void cTextBlock::scrollUp()
 
 INCLUDE_ASM("ui/textblock", _GLOBAL_$I$__10cTextBlock);
 
-INCLUDE_ASM("ui/textblock", func_00196690__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/textblock", func_00196690__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/textblock", func_001966A8__FPv);
 
-INCLUDE_ASM("ui/textblock", func_001966E8__14cUnknown337FE8ffff);
+INCLUDE_ASM("ui/textblock", func_001966E8__9c2DRenderffff);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

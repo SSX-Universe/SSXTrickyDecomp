@@ -16,7 +16,7 @@ void cSitAndWaitControl::update(const tControlCmd& cmd)
         if (ViewIndex >= 0) {
             (game->Views + ViewIndex)->Camera->startScript("RaceStarted2", 0);
         }
-        RiderAnim.play(0x1FE, 0, 5);
+        RiderAnim.play(kAID_SG_FREERIDEGU, 0, 5);
         setMotionState(6);
         setControlState(CS_GetupFromSit);
     }
@@ -28,9 +28,9 @@ INCLUDE_ASM("ai/control/gatecontrol", update__20cGetupFromSitControlRC11tControl
 void cGetupFromSitControl::update(const tControlCmd& cmd)
 {
     int id = RiderAnim.getCurrentAnimID(0);
-    if (id == 0x1FF || id == 0x221 || RiderAnim.isCurrentAnimEndFlag(0)) {
-        if (id != 0x221) {
-            RiderAnim.play(0x221, 0, 5);
+    if (id == kAID_RL_BASECYCLEFAST || id == kAID_J_2GO || RiderAnim.isCurrentAnimEndFlag(0)) {
+        if (id != kAID_J_2GO) {
+            RiderAnim.play(kAID_J_2GO, 0, 5);
         }
         setControlState(CS_Cruise);
         setMotionState(2);
@@ -65,7 +65,7 @@ void cGate2BaseControl::update(const tControlCmd& cmd)
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
-    } else if (RiderAnim.getCurrentAnimID(0) != 0x1FD) {
+    } else if (RiderAnim.getCurrentAnimID(0) != kAID_G_GATE2BASE) {
         setMotionState(2);
         setControlState(CS_Cruise);
     }
@@ -176,7 +176,7 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
         if (MotionState != 2) {
             setMotionState(2);
         }
-        RiderAnim.play(0x1FD, 0, 5);
+        RiderAnim.play(kAID_G_GATE2BASE, 0, 5);
         setControlState(CS_Gate2Base);
     }
     KneeOffset = getStartGateKneeOffset();
