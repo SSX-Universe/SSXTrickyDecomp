@@ -134,6 +134,8 @@ void tCrowdInstance::Update()
     }
     tCrowdSlot* slot;
     tCrowdEntry* entry;
+    // The place and the volume of the whole crowd, and of each ambience, start at the first object. Every other one
+    // pulls the place towards itself by its volume; the loudest counts in full and the others by a quarter.
     do {
         slot = &mCrowdObjectsInfo[next];
         entry = slot->pInfo;
@@ -179,6 +181,7 @@ void tCrowdInstance::Update()
         }
     }
     loudest += rest;
+    // The ambience sounds: started if they aren't playing, else only moved and set to the volume.
     if (mNumCrowdAmbience == 1) {
         if (entry->handle >= 0) {
             entry->mPosition = mean;
@@ -221,6 +224,7 @@ void tCrowdInstance::Update()
             }
         }
     }
+    // The cheer: starts when the rider is about to land a trick, and then gets the crowd's volume.
     int pitch = SOUND_PITCH_NORMAL;
     int volume = 0x1000; // 1.0
     if (mState != CROWD_ANTICIPATE_OFF) {

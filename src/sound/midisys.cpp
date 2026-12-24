@@ -81,8 +81,8 @@ int cMidiSys::MIDI_Play()
             delay->mCount--;
             delayTime += delay->mTime;
             vol = vol * delay->mFeedback / 100;
-            if (vol > 0x7F) {
-                vol = 0x7F;
+            if (vol > 127) {
+                vol = 127;
             }
             if (vol < 0) {
                 vol = 0;

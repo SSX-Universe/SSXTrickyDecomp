@@ -278,12 +278,12 @@ int addTrickBoostEvent(const int& choice)
 
 INCLUDE_ASM("sound/speechevents", addRankingEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int addRankingEvent(const int& player, const int& ranking, const int& size)
+int addRankingEvent(const int& player, const int& ranking, const int& rank)
 {
     BEGIN_SPEECH_EVENT(0x1002049);
     event[1] = player;
     event[2] = ranking;
-    event[3] = size;
+    event[3] = rank;
     return iSPCH_AddEvent(event);
 }
 #endif
