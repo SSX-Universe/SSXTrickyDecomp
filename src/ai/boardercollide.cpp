@@ -196,11 +196,11 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         limit = 530.50287f;
     }
     if (limit < hardness || MotionState == MS_Railslide) {
-        tAIUnknownWipeOut hit;
-        hit.Unknown00 = Position + direction * slot->XYDist;
-        hit.Unknown10 = !Velocity;
-        hit.Velocity = direction;
-        hit.Unknown30 = impulse;
+        tCollideInfo hit;
+        hit.Pos = Position + direction * slot->XYDist;
+        hit.Direct = !Velocity;
+        hit.Reflect = direction;
+        hit.Vel = impulse;
         flagEventWipeout(hit);
         flagEventKnockdown(other);
         PlayBumpSpeech(gpBXAudio, other, this, other->RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_Punch, 1);
@@ -285,13 +285,13 @@ void cBoarder::checkObjectCollisions()
             }
             float speed = -1.0f * info.Inorm * Velocity;
             tInstanceRecord* inst = info.Inst;
-            tAIUnknownWipeOut hit;
-            hit.Unknown00 = info.Ipos;
-            hit.Unknown10 = !Velocity;
-            hit.Velocity = info.Inorm;
-            hit.Unknown30 = speed;
-            onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this), reinterpret_cast<const tScriptPose*>(&hit),
-                          reinterpret_cast<const tScriptPose*>(&info));
+            tCollideInfo hit;
+            hit.Pos = info.Ipos;
+            hit.Direct = !Velocity;
+            hit.Reflect = info.Inorm;
+            hit.Vel = speed;
+            onInstanceCollide(inst, this, &hit,
+                          &info);
             if (inst->m_iFlags & INST_SOLID) {
                 doObjectCollision(inst, hit, info, depth);
             }
@@ -310,23 +310,23 @@ void cBoarder::checkObjectCollisions()
             t4Vector overlap;
             t4Vector position;
             if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, overlap, position)) {
-                tAIUnknownWipeOut hit;
-                hit.Unknown00 = position;
-                hit.Unknown10 = !Velocity;
-                hit.Velocity = !overlap;
-                hit.Unknown30 = hit.Velocity * (Velocity - roller->pointVelocity(position));
-                float speed = hit.Velocity * Velocity;
+                tCollideInfo hit;
+                hit.Pos = position;
+                hit.Direct = !Velocity;
+                hit.Reflect = !overlap;
+                hit.Vel = hit.Reflect * (Velocity - roller->pointVelocity(position));
+                float speed = hit.Reflect * Velocity;
                 if (speed > 0.0f) {
-                    func_00126540(hit, hit.Velocity, speed);
+                    func_00126540(hit, hit.Reflect, speed);
                 }
-                if (hit.Unknown30 < 0.0f) {
-                    float closing = hit.Unknown30 * 1.3f;
+                if (hit.Vel < 0.0f) {
+                    float closing = hit.Vel * 1.3f;
                     t4Vector r = position - roller->Pose.P;
                     float inverse = 1.0f;
                     float impulse = closing /
-                                    (hit.Velocity *
-                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Velocity)) % asVector3(r), 0.0f) + roller->getInvM() + inverse / getMass());
-                    t4Vector force = impulse * hit.Velocity;
+                                    (hit.Reflect *
+                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Reflect)) % asVector3(r), 0.0f) + roller->getInvM() + inverse / getMass());
+                    t4Vector force = impulse * hit.Reflect;
                     roller->applyImpulse(r, force);
                     roller->startRolling(this);
                 }
@@ -342,14 +342,14 @@ void cBoarder::checkObjectCollisions()
                 cWorldBoarder test(&Unknown470, true);
                 float depth = node->intersectInstance(&test, &info);
                 if (depth > 0.0f) {
-                    tAIUnknownWipeOut hit;
-                    hit.Unknown00 = info.Ipos;
-                    hit.Unknown10 = !Velocity;
-                    hit.Velocity = info.Inorm;
-                    hit.Unknown30 = hit.Velocity * Velocity;
-                    onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this),
-                                  reinterpret_cast<const tScriptPose*>(&hit),
-                                  reinterpret_cast<const tScriptPose*>(&info));
+                    tCollideInfo hit;
+                    hit.Pos = info.Ipos;
+                    hit.Direct = !Velocity;
+                    hit.Reflect = info.Inorm;
+                    hit.Vel = hit.Reflect * Velocity;
+                    onInstanceCollide(inst, this,
+                                  &hit,
+                                  &info);
                     if (inst->m_iFlags & INST_SOLID) {
                         doObjectCollision(inst, hit, info, depth);
                         gpBXAudio->CollisionSound(this, inst);
@@ -385,11 +385,11 @@ void cBoarder::turnFromCollision(const t4Vector& normal)
 }
 #endif
 
-INCLUDE_ASM("ai/boardercollide", doObjectCollision__8cBoarderP15tInstanceRecordRC17tAIUnknownWipeOutRC14tIntersectInfof);
+INCLUDE_ASM("ai/boardercollide", doObjectCollision__8cBoarderP15tInstanceRecordRC12tCollideInfoRC14tIntersectInfof);
 #ifdef SKIP_ASM
 // Reacts to hitting an instance: pushes the rider out and works out how much speed the hit gives back from the
 // instance's mass and elasticity (SSX 3's cRider::doObjectCollision).
-void cBoarder::doObjectCollision(tInstanceRecord* inst, const tAIUnknownWipeOut& hit, const tIntersectInfo& info,
+void cBoarder::doObjectCollision(tInstanceRecord* inst, const tCollideInfo& hit, const tIntersectInfo& info,
                              float depth)
 {
     if (ControlState == CS_ResetWait) {
@@ -547,11 +547,11 @@ bool cBoarder::checkTerrainCollision()
             if (MotionState == MS_Ground) {
                 turnFromCollision(info.Inorm);
             }
-            tAIUnknownWipeOut hit;
-            hit.Unknown00 = info.Ipos;
-            hit.Unknown10 = !Velocity;
-            hit.Velocity = info.Inorm;
-            hit.Unknown30 = speed;
+            tCollideInfo hit;
+            hit.Pos = info.Ipos;
+            hit.Direct = !Velocity;
+            hit.Reflect = info.Inorm;
+            hit.Vel = speed;
             func_00126540(hit, info.Inorm, bounce);
             if (info.Inst) {
                 gpBXAudio->CollisionSound(this, info.Inst);
@@ -564,10 +564,10 @@ bool cBoarder::checkTerrainCollision()
 }
 #endif
 
-INCLUDE_ASM("ai/boardercollide", func_00126540__8cBoarderRC17tAIUnknownWipeOutRC8t4Vectorf);
+INCLUDE_ASM("ai/boardercollide", func_00126540__8cBoarderRC12tCollideInfoRC8t4Vectorf);
 #ifdef SKIP_ASM
 // Decides what a hit does to the rider: a fall, a bump or nothing (compare SSX 3's cRider::reactToCollision).
-void cBoarder::func_00126540(const tAIUnknownWipeOut& hit, const t4Vector& normal, float speed)
+void cBoarder::func_00126540(const tCollideInfo& hit, const t4Vector& normal, float speed)
 {
     t4Vector up = getRow(RiderMatrix, 2);
     float facing = up * normal;

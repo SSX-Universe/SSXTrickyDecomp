@@ -37,20 +37,20 @@ extern int gNumCollideEmitters[];
 
 extern float bendtable[8]; // half a sine wave, the bend of a fence's grid
 
-INCLUDE_ASM("object/railmannode", __11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC11tScriptPoseP15tMakeRollerData);
+INCLUDE_ASM("object/railmannode", __11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC14tIntersectInfoP15tMakeRollerData);
 #ifdef SKIP_ASM
 // Turns an instance into a loose roller: takes a copy of its collision tree, sets up the rigid body about the tree's
 // centre of mass, and sends it off with the velocity asked for or, without one, with the rider's hit (SSX 3's
 // cRollerModifier constructor).
 cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
-                         const tScriptPose* end, tMakeRollerData* data)
+                         const tIntersectInfo* end, tMakeRollerData* data)
     : cControllerNode(bucket, ATYPE_ROLLER, inst)
 {
     int hasVelocity = 0;
     Life = 0.0f;
     StateUnknown80 = 0;
     if (data->VelocityX == 0.0f && data->VelocityY == 0.0f && data->VelocityZ == 0.0f) {
-        Unknown150 = *reinterpret_cast<const bxSphereTree*>(end->Unknown30);
+        Unknown150 = *end->SphTree;
     } else {
         hasVelocity = 1;
         Unknown150 = *gCourseData.getSphereTreeInfo(inst)->Trees;
@@ -104,11 +104,11 @@ void cRollerNode::launch(t4Vector& velocity)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", Collision__11cRollerNodePC12tCollideInfoPC11tScriptPose);
+INCLUDE_ASM("object/railmannode", Collision__11cRollerNodePC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
 // Knocks it away: half the hit's velocity and an upward kick that is larger for light rollers, spinning about the
 // reflected direction (SSX 3's).
-void cRollerNode::Collision(const tCollideInfo* info, const tScriptPose* intersect)
+void cRollerNode::Collision(const tCollideInfo* info, const tIntersectInfo* intersect)
 {
     HitFrequency = 0.0f;
     StateUnknown30 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
@@ -294,18 +294,18 @@ INCLUDE_ASM("object/railmannode", collideNode__11cRollerNodeP15cControllerNode);
 // Bounces off another instance, and tells its node about the hit if it can be set off.
 void cRollerNode::collideNode(cControllerNode* node)
 {
-    tCollideInfo hit;
+    tIntersectInfo hit;
     cWorldSphTree shape(&Unknown150, true);
     if (node->intersectInstance(&shape, &hit) > 0.0f) {
         if (node->func_0013B7D0()) {
             tCollideInfo collide;
-            collide.Pos = hit.Direct;
-            collide.Direct = hit.Reflect;
-            collide.Reflect = hit.Reflect;
+            collide.Pos = hit.Ipos;
+            collide.Direct = hit.Inorm;
+            collide.Reflect = hit.Inorm;
             collide.Vel = ~Vel;
             node->func_0013B770(&collide, &hit);
         }
-        rigidImpact(0.9f, 0.0f, hit.Direct, hit.Reflect);
+        rigidImpact(0.9f, 0.0f, hit.Ipos, hit.Inorm);
     }
 }
 #endif
@@ -737,9 +737,9 @@ void cBoostNode::update()
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
             if (owner->ObjNodeType == ATYPE_BOARDER) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
-                tCollideInfo collide;
+                tIntersectInfo hit;
                 cWorldBoarder shape(&rider->Unknown470, true);
-                if (intersectInstance(&shape, &collide) > 0.0f) {
+                if (intersectInstance(&shape, &hit) > 0.0f) {
                     alive = true;
                     applyBoost(rider);
                 }
@@ -1165,9 +1165,9 @@ void cZBoostNode::update()
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
         if (owner->ObjNodeType == ATYPE_BOARDER) {
             cBoarder* rider = static_cast<cBoarderHandler*>(owner);
-            tCollideInfo collide;
+            tIntersectInfo hit;
             cWorldBoarder shape(&rider->Unknown470, true);
-            if (intersectInstance(&shape, &collide) > 0.0f) {
+            if (intersectInstance(&shape, &hit) > 0.0f) {
                 StateUnknown34[rider->AIIndex] = 1;
             }
         }
@@ -1378,9 +1378,9 @@ void cUVScrollNode::update()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", onCollide__13cUVScrollNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/railmannode", onCollide__13cUVScrollNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-void cUVScrollNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cUVScrollNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     if (StateUnknown20 <= 0) {
         runCollideScript(rider, start, end);
@@ -1680,9 +1680,9 @@ void cTexFlipNode::update()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", onCollide__12cTexFlipNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/railmannode", onCollide__12cTexFlipNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-void cTexFlipNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cTexFlipNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     if (StateUnknown24 <= 0) {
         runCollideScript(rider, start, end);
@@ -1971,17 +1971,16 @@ void cFenceNode::setupFence()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", onCollide__10cFenceNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/railmannode", onCollide__10cFenceNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
 // Something hit the fence: it takes the force and passes it to both neighbours.
 // It gets a rider's hit in the place of the poses.
-void cFenceNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cFenceNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
-    const tCollideInfo* collide = reinterpret_cast<const tCollideInfo*>(start);
     if (ForceMax >= 1.0f) {
         return;
     }
-    setForce(collide->Reflect * collide->Direct * (collide->Vel * 0.001f));
+    setForce(start->Reflect * start->Direct * (start->Vel * 0.001f));
     if (NextPropTime == 0) {
         NextPropTime = 4;
     }
@@ -2305,13 +2304,13 @@ void cCrackedNode::signal(int signal, float arg)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", onCollide__12cCrackedNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/railmannode", onCollide__12cCrackedNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
 // It gets a rider's hit in the place of the poses.
-void cCrackedNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cCrackedNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     if (StateUnknown0C == 0) {
-        applyHit(reinterpret_cast<const tCollideInfo*>(start));
+        applyHit(start);
     }
 }
 #endif
@@ -3178,18 +3177,18 @@ void cCameraNode::updateFrame()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP15tInstanceRecordP8cBoarderPC11tScriptPoseP17tMakeParticleData);
+INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoP17tMakeParticleData);
 #ifdef SKIP_ASM
 cCollideEmitterNode::cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider,
-                                         const tScriptPose* pose, tMakeParticleData* data)
+                                         const tCollideInfo* collide, tMakeParticleData* data)
     : cBxTypeObjNode(bucket, ATYPE_COLLIDEEMITTER)
 {
     Unknown60 = inst;
     StateUnknown30 = rider->AIIndex;
-    StateUnknown10 = pose->Unknown00;
+    StateUnknown10 = collide->Pos;
     Unknown64 = data;
     float speed = ~t4Vector(data->VelX, data->VelY, data->VelZ, 0.0f);
-    t4Vector velocity = pose->Unknown20 * speed;
+    t4Vector velocity = collide->Reflect * speed;
     StateUnknown20 = velocity;
     setupEffect();
     gNumCollideEmitters[StateUnknown30]++;
@@ -3483,7 +3482,7 @@ void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", _GLOBAL_$I$__11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC11tScriptPoseP15tMakeRollerData);
+INCLUDE_ASM("object/railmannode", _GLOBAL_$I$__11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC14tIntersectInfoP15tMakeRollerData);
 
 INCLUDE_RODATA("object/railmannode", _vt$12cRailManNode);
 

@@ -74,10 +74,10 @@ void cWipeOutMotion::resolve()
         Velocity -= GroundNormal * (Velocity * GroundNormal);
         if (!findGround() || GroundNormal.Vector.Z < 0.3f || !isSafeSurface(SurfaceType)) {
             RiderAnim.play(kAID_F_FALLINGCYCLE, 0, PLAY_FROM_START);
-            WipeOut.Unknown00 = Position;
-            WipeOut.Unknown10 = GroundNormal;
-            WipeOut.Velocity = GroundNormal;
-            WipeOut.Unknown30 = ~Velocity;
+            WipeOut.Pos = Position;
+            WipeOut.Direct = GroundNormal;
+            WipeOut.Reflect = GroundNormal;
+            WipeOut.Vel = ~Velocity;
             setupBody();
         }
         t4Vector side = GroundNormal % Forward;
@@ -274,10 +274,10 @@ void cWipeOutMotion::setupBody()
     Body.Pose = pose;
     Body.setV(Velocity);
     Body.setW(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
-    WipeOut.Velocity *= -1.0f;
-    LastImpactNormal = WipeOut.Velocity;
-    if (Body.pointVelocity(WipeOut.Unknown00) * WipeOut.Velocity < 0.0f) {
-        Body.rigidImpact(0.15f, 0.0f, WipeOut.Unknown00, WipeOut.Velocity);
+    WipeOut.Reflect *= -1.0f;
+    LastImpactNormal = WipeOut.Reflect;
+    if (Body.pointVelocity(WipeOut.Pos) * WipeOut.Reflect < 0.0f) {
+        Body.rigidImpact(0.15f, 0.0f, WipeOut.Pos, WipeOut.Reflect);
     }
 }
 #endif
@@ -382,8 +382,8 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             collide.Direct = !Body.Vel;
             collide.Reflect = info.Inorm;
             collide.Vel = ~Body.Vel;
-            onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(static_cast<cBoarder*>(this)),
-                          reinterpret_cast<const tScriptPose*>(&collide), reinterpret_cast<const tScriptPose*>(&info));
+            onInstanceCollide(inst, this,
+                          &collide, &info);
             if (inst->m_iFlags & INST_SOLID) {
                 addNormalDivergence(info.Inorm);
                 Body.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
@@ -431,7 +431,7 @@ void cWipeOutMotion::hitNode(cControllerNode* node)
                 collide.Direct = info.Inorm;
                 collide.Reflect = info.Inorm;
                 collide.Vel = ~Body.Vel;
-                node->func_0013B770(&collide, reinterpret_cast<const tCollideInfo*>(&info));
+                node->func_0013B770(&collide, &info);
             }
         }
     }

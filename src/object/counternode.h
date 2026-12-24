@@ -13,23 +13,10 @@
 inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjNodeType == type; }
 
 class cControllerNode;
-struct tScriptRider;
+class cBoarder;
+class cWorldIntersectType;
 struct tCollideInfo;
-
-// A rider the script follows (unnamed; the game's rider list holds them).
-struct tScriptRider {
-    /* 0x000 */ char Unknown000[0x460];
-    /* 0x460 */ int Index; // written to the replay in place of the pointer
-};
-// The pose a script starts from or ends at (unnamed, 0x40 bytes); one pointer in it is made relative when saved.
-// It is SSX 3's tCollideInfo (position, direction, reflection and speed of a hit).
-struct tScriptPose {
-    /* 0x00 */ t4Vector Unknown00; // where a collide emitter starts
-    /* 0x10 */ t4Vector Unknown10;
-    /* 0x20 */ t4Vector Unknown20; // its direction
-    /* 0x30 */ void* Unknown30; // into gCourseData.SphereTrees
-    /* 0x34 */ char Unknown34[0xC];
-};
+struct tIntersectInfo;
 
 // What a script asks for to take an instance out of the world or put it back (SSX 3 name).
 struct tMakeDeadData {
@@ -53,9 +40,9 @@ public:
     // Slot 10, 0x0013B7A8. It returns the instance; the base declares an int. Declared here for its place in the unit.
     virtual int func_0017DD98() { return reinterpret_cast<int>(Instance); }
     virtual void func_0013B7A0() {}
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end) {}
+    virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end) {}
     // Something rolled into it.
-    virtual void func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit) { func_0013B7C0(); }
+    virtual void func_0013B770(const tCollideInfo* collide, const tIntersectInfo* hit) { func_0013B7C0(); }
     virtual void func_0013B768() {}
     virtual void func_0013B760() {}
     virtual void expire(const bool runscript);
@@ -67,13 +54,13 @@ public:
     virtual void func_0013B750() {}
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual struct tAnimObjectBounds* getBounds() { return 0; }
-    void runCollideScript(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    void runCollideScript(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     void makeThisDead();
     void setActiveNode(tInstanceRecord* inst);
     void clearActiveNode(tInstanceRecord* inst);
     bool runExpireScript();
     // Descriptive name: tests a shape against the node's instance.
-    float intersectInstance(void* input, void* output);
+    float intersectInstance(cWorldIntersectType* test, tIntersectInfo* info);
 
     /* 0x28 */ tInstanceRecord* Instance; // the world instance it drives
 };

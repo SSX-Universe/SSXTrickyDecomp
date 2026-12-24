@@ -69,7 +69,7 @@ public:
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void signal(int signal, float arg);
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     // Descriptive name: moves the bounds to where the object is.
     void updateBounds();
     void func_00199030();

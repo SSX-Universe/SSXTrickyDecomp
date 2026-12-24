@@ -2,6 +2,7 @@
 #define OBJECT_SCRIPTNODE_H
 
 #include "common.h"
+#include "intersect/intersectinfo.h"
 #include "object/counternode.h"
 #include "object/objunknown346488.h"
 #include "object/nodereplay.h"
@@ -167,7 +168,7 @@ int findNamedScript(cCourseData* table, const char* name);
 void stopScript(int script);
 
 // Descriptive name: starts an instance's collision script, or tells the node that drives it of the hit.
-void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+void onInstanceCollide(tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
 // Descriptive name: starts the script of this name, ending a node that plays it already.
 void restartScript(const char* name); // fires a script event by name
 // Descriptive name: ends the node that plays the script of this name.
@@ -183,8 +184,8 @@ public:
     /* 0x08 */ int Unknown38;
     /* 0x0C */ int Unknown3C;
     /* 0x10 */ float Unknown40;
-    /* 0x20 */ tScriptPose Start; // set if Flag0D0 is
-    /* 0x60 */ tScriptPose End;
+    /* 0x20 */ tCollideInfo Start; // set if Flag0D0 is
+    /* 0x60 */ tIntersectInfo End;
     /* 0xA0 */ int Flag0D0;
     /* 0xA4 */ int Flag0D4;
 };
@@ -193,17 +194,17 @@ public:
 // the state starts at 0x30 in retail, after the sort node's own members). Only what decompiled code uses is declared.
 class cScriptNode : public cBxSortObjNode, public cScriptNodeState {
 public:
-    cScriptNode(const int bucket, const char* name, tScriptRider* rider, const tScriptPose* start,
-                const tScriptPose* end);
-    cScriptNode(const int bucket, const int script, void* unknown, tScriptRider* rider, const tScriptPose* start,
-                const tScriptPose* end);
-    cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start,
-                const tScriptPose* end);
+    cScriptNode(const int bucket, const char* name, cBoarder* rider, const tCollideInfo* start,
+                const tIntersectInfo* end);
+    cScriptNode(const int bucket, const int script, void* unknown, cBoarder* rider, const tCollideInfo* start,
+                const tIntersectInfo* end);
+    cScriptNode(const int bucket, const int script, cBoarder* rider, const tCollideInfo* start,
+                const tIntersectInfo* end);
     cScriptNode(const int bucket, cBxReplayFrame* data);
     virtual ~cScriptNode();
     virtual void update();
     // Descriptive name: keeps the rider and copies of the two poses the script gets.
-    void setRider(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    void setRider(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     void writeToReplayFrame(cBxReplayFrame* data);
     // Descriptive name: counts the delay down, then runs commands until one has to wait or the script ends.
     void runCommands();
@@ -216,7 +217,7 @@ public:
     // Descriptive name: makes a camera node from a command.
     void makeCamera(struct tMakeCameraData* data);
     // Descriptive name: the rider the script follows.
-    tScriptRider* getRider() { return Rider; }
+    cBoarder* getRider() { return Rider; }
     // Descriptive name: starts a script, without a rider. Retail has one copy, behind object/scriptnode's static initialiser, and
     // the string at the start of the .rodata of every file that includes the header. In the build made of retail's asm those
     // strings are in the data already, so the body is left out there.
@@ -229,7 +230,7 @@ public:
     /* 0xE0 */ tScriptData* Script; // from the script table
     // Descriptive name: The instance the script runs on, 0 for none.
     /* 0xE4 */ tInstanceRecord* Instance; // the instance the script runs on, 0 for none
-    /* 0xE8 */ tScriptRider* Rider;
+    /* 0xE8 */ cBoarder* Rider;
     /* 0xEC */ int Unknown0EC;
 };
 

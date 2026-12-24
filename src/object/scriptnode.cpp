@@ -24,16 +24,17 @@
 // The STL's: throw() gives retail's null test.
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
-// A pose's pointer is saved relative to its table (descriptive names).
-inline void makeRelative(tScriptPose& pose)
+// Descriptive names, for the next two: the replay keeps the sphere tree as its place in the course's table.
+inline void makeRelative(tIntersectInfo& hit)
 {
-    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) -
-                                             reinterpret_cast<int>(gCourseData.SphereTrees));
+    hit.SphTree = reinterpret_cast<bxSphereTree*>(reinterpret_cast<int>(hit.SphTree) -
+                                                  reinterpret_cast<int>(gCourseData.SphereTrees));
 }
-inline void makeAbsolute(tScriptPose& pose)
+
+inline void makeAbsolute(tIntersectInfo& hit)
 {
-    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(gCourseData.SphereTrees) +
-                                             reinterpret_cast<int>(pose.Unknown30));
+    hit.SphTree = reinterpret_cast<bxSphereTree*>(reinterpret_cast<int>(gCourseData.SphereTrees) +
+                                                  reinterpret_cast<int>(hit.SphTree));
 }
 
 inline void cScriptNodeState::write(cBxReplayFrame* data)
@@ -51,10 +52,10 @@ inline void cScriptNodeState::read(cBxReplayFrame* data)
     makeAbsolute(End);
 }
 
-INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScriptRider* rider,
-                         const tScriptPose* start, const tScriptPose* end)
+cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, cBoarder* rider,
+                         const tCollideInfo* start, const tIntersectInfo* end)
     : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
@@ -67,10 +68,10 @@ cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScr
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", __11cScriptNodeiPCcP12tScriptRiderPC11tScriptPoseT4);
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiPCcP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-cScriptNode::cScriptNode(const int bucket, const char* name, tScriptRider* rider, const tScriptPose* start,
-                         const tScriptPose* end)
+cScriptNode::cScriptNode(const int bucket, const char* name, cBoarder* rider, const tCollideInfo* start,
+                         const tIntersectInfo* end)
     : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
@@ -82,10 +83,10 @@ cScriptNode::cScriptNode(const int bucket, const char* name, tScriptRider* rider
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", setRider__11cScriptNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/scriptnode", setRider__11cScriptNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
 // Keeps the rider and copies of the poses the script starts from and ends at; a missing pose is cleared.
-void cScriptNode::setRider(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cScriptNode::setRider(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     Rider = rider;
     Flag0D0 = 0;
@@ -151,10 +152,10 @@ void stopScript(int script)
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiP12tScriptRiderPC11tScriptPoseT4);
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start,
-                         const tScriptPose* end)
+cScriptNode::cScriptNode(const int bucket, const int script, cBoarder* rider, const tCollideInfo* start,
+                         const tIntersectInfo* end)
     : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
@@ -182,10 +183,10 @@ void cScriptNode::update()
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", onInstanceCollide__FP15tInstanceRecordP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/scriptnode", onInstanceCollide__FP15tInstanceRecordP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
 // Starts the collision script of an instance, or tells the node that drives it about the collision.
-void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void onInstanceCollide(tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->func_0013B7D0()) {
         int script = getWScriptHeaderId(&gCourseData, inst, 1);
@@ -291,7 +292,7 @@ int cScriptNode::runCommand()
     case kScript_Check:
         switch (command->Args[0].Integer) {
         case kScriptCheck_IsPlayer:
-            if (reinterpret_cast<cBoarder*>(Rider)->Driver == kDriver_Computer) {
+            if (Rider->Driver == kDriver_Computer) {
                 return -1;
             }
             break;
@@ -302,7 +303,7 @@ int cScriptNode::runCommand()
             break;
         case kScriptCheck_Speed:
             if (Rider) {
-                float speed = ~static_cast<t4Vector&>(reinterpret_cast<cBoarder*>(Rider)->Velocity);
+                float speed = ~static_cast<t4Vector&>(Rider->Velocity);
                 if (command->Args[1].Integer == 0) {
                     if (speed > command->Args[2].Real) {
                         return -1;
@@ -329,13 +330,13 @@ int cScriptNode::runCommand()
         }
         break;
     case kScript_AddPoints:
-        reinterpret_cast<cBoarder*>(Rider)->flagEventAddPoints(command->Args[0].Integer);
+        Rider->flagEventAddPoints(command->Args[0].Integer);
         break;
     case kScript_RunScriptOnOther: {
         tInstanceRecord* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
-            const tScriptPose* start = Flag0D0 ? &Start : 0;
-            const tScriptPose* end = Flag0D4 ? &End : 0;
+            const tCollideInfo* start = Flag0D0 ? &Start : 0;
+            const tIntersectInfo* end = Flag0D4 ? &End : 0;
             new ("Script", 0x40000000) cScriptNode(3, command->Args[1].Integer, other, Rider, start, end);
         }
         break;
@@ -344,43 +345,43 @@ int cScriptNode::runCommand()
         gpBXAudio->WorldSound(Instance, command->Args[0].Integer);
         break;
     case kScript_ResetRider:
-        reinterpret_cast<cBoarder*>(Rider)->Unknown304 = 1;
-        reinterpret_cast<cBoarder*>(Rider)->resetToPath(101.460693f);
+        Rider->Unknown304 = 1;
+        Rider->resetToPath(101.460693f);
         break;
     case kScript_TrickMultiplier:
-        reinterpret_cast<cBoarder*>(Rider)->flagEventTrickMultiplier(command->Args[0].Real);
+        Rider->flagEventTrickMultiplier(command->Args[0].Real);
         break;
     case kScript_BoostPowerUp:
-        reinterpret_cast<cBoarder*>(Rider)->func_0011E958(command->Args[0].Real);
+        Rider->func_0011E958(command->Args[0].Real);
         break;
     case kScript_TimeBonus:
-        reinterpret_cast<cBoarder*>(Rider)->flagEventTimeBonus(command->Args[0].Real);
+        Rider->flagEventTimeBonus(command->Args[0].Real);
         break;
     case kScript_SpeedBoost:
-        reinterpret_cast<cBoarder*>(Rider)->limitSpeedBoost(command->Args[0].Real);
-        PlaySpeedBoost(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
+        Rider->limitSpeedBoost(command->Args[0].Real);
+        PlaySpeedBoost(gpBXAudio, Rider);
         break;
     case 18:
-        reinterpret_cast<cBoarder*>(Rider)->func_0011E930(command->Args[0].Real);
-        func_00234308(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
+        Rider->func_0011E930(command->Args[0].Real);
+        func_00234308(gpBXAudio, Rider);
         break;
     case kScript_RunScript:
         if (command->Args[0].Integer >= 0) {
-            const tScriptPose* start = Flag0D0 ? &Start : 0;
-            const tScriptPose* end = Flag0D4 ? &End : 0;
+            const tCollideInfo* start = Flag0D0 ? &Start : 0;
+            const tIntersectInfo* end = Flag0D4 ? &End : 0;
             new ("Script", 0x40000000) cScriptNode(3, command->Args[0].Integer, Rider, start, end);
         }
         return 1;
     case kScript_ShakeCamera:
-        if (reinterpret_cast<cBoarder*>(Rider)->getViewCamera()) {
-            reinterpret_cast<cBoarder*>(Rider)->getViewCamera()->startShake(command->Args[1].Real,
+        if (Rider->getViewCamera()) {
+            Rider->getViewCamera()->startShake(command->Args[1].Real,
                                                                              command->Args[0].Real);
         }
         break;
     case kScript_MoveRider: {
         tInstanceRecord* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
-            reinterpret_cast<cBoarder*>(Rider)->putAtStart(other->m_fmTransform);
+            Rider->putAtStart(other->m_fmTransform);
         }
         break;
     }
@@ -403,8 +404,7 @@ INCLUDE_ASM("object/scriptnode", makeNode__11cScriptNodeP17tScriptArgCommand);
 void cScriptNode::makeNode(tScriptArgCommand* command)
 {
     cControllerNode* node = Instance->m_pActiveNode;
-    const tCollideInfo* collide = reinterpret_cast<const tCollideInfo*>(&Start);
-    const tCollideInfo* start = Flag0D0 ? collide : 0;
+    const tCollideInfo* start = Flag0D0 ? &Start : 0;
     if (node) {
         if (node->ObjNodeType == ATYPE_DEAD) {
             return;
@@ -428,7 +428,7 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     switch (command->Args[0].Integer) {
     case ATYPE_ROLLER:
         new ("Roller", 0x40000000)
-            cRollerNode(3, Instance, reinterpret_cast<cBoarder*>(Rider), collide, &End,
+            cRollerNode(3, Instance, Rider, &Start, &End,
                         reinterpret_cast<tMakeRollerData*>(command));
         break;
     case ATYPE_DEBOUNCE:
@@ -473,13 +473,13 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
             cUVScrollTexFlipNode(3, Instance, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
         break;
     case ATYPE_FENCE:
-        new ("Fence", 0x40000000) cFenceNode(3, Instance, reinterpret_cast<tMakeFenceData*>(command), collide);
+        new ("Fence", 0x40000000) cFenceNode(3, Instance, reinterpret_cast<tMakeFenceData*>(command), &Start);
         break;
     case ATYPE_FLAG:
         new ("Flag", 0x40000000) cFlagNode(3, Instance, reinterpret_cast<tMakeFlagData*>(command));
         break;
     case ATYPE_CRACKED:
-        new ("Cracked", 0x40000000) cCrackedNode(3, Instance, reinterpret_cast<tMakeCrackedData*>(command), collide);
+        new ("Cracked", 0x40000000) cCrackedNode(3, Instance, reinterpret_cast<tMakeCrackedData*>(command), &Start);
         break;
     case ATYPE_LAPBOOST:
         new ("LapBoost", 0x40000000) cLapBoostNode(3, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
@@ -503,10 +503,10 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
             cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
         break;
     case ATYPE_TRICKTRIGGER:
-        if (reinterpret_cast<cBoarder*>(Rider)) {
+        if (Rider) {
             new ("TrickTrigger", 0x40000000)
                 cTrickTriggerNode(3, Instance, reinterpret_cast<tMakeTrickTriggerData*>(command),
-                                  reinterpret_cast<cBoarder*>(Rider));
+                                  Rider);
         }
         break;
     case ATYPE_PARTICLE:
@@ -545,9 +545,9 @@ void cScriptNode::makeEffect(tScriptArgCommand* command)
             cEmitterNode(4, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case kScriptEffect_CollideEmitter:
-        if (canAddEmitter(reinterpret_cast<cBoarder*>(Rider))) {
+        if (canAddEmitter(Rider)) {
             new (new ("CollideEmitter", 0x60000000) char[sizeof(cCollideEmitterNode)]) cCollideEmitterNode(
-                4, Instance, reinterpret_cast<cBoarder*>(Rider), &Start,
+                4, Instance, Rider, &Start,
                 reinterpret_cast<tMakeParticleData*>(command));
         }
         break;
@@ -571,7 +571,7 @@ cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNod
     if (saved[0] == -1) {
         Rider = 0;
     } else {
-        Rider = reinterpret_cast<tScriptRider*>(cAppMan::TheAppMan->Game->AI->Boarders[saved[0]]);
+        Rider = cAppMan::TheAppMan->Game->AI->Boarders[saved[0]];
     }
     Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
 }
@@ -588,7 +588,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
     int saved[2];
     saved[1] = reinterpret_cast<int>(Script) - reinterpret_cast<int>(gCourseData.Scripts);
     if (Rider) {
-        saved[0] = Rider->Index;
+        saved[0] = Rider->AIIndex;
     } else {
         saved[0] = -1;
     }
@@ -597,7 +597,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", _GLOBAL_$I$__11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
+INCLUDE_ASM("object/scriptnode", _GLOBAL_$I$__11cScriptNodeiiPvP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 
 INCLUDE_ASM("object/scriptnode", startScript__11cScriptNodeiPv);
 

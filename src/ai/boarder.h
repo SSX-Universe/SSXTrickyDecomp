@@ -17,7 +17,7 @@
 class cBoarderHandler;
 class cBxCamera;
 union tComputerInput;
-struct tAIUnknownWipeOut;
+struct tCollideInfo;
 
 // A matrix of the rider at 0x5760, unnamed: his constructor runs one for each of its rows. Size 0x40.
 struct tAIUnknown5760 {
@@ -295,12 +295,12 @@ public:
     void doBump(const t4Vector& normal, int arg);
     void turnFromCollision(const t4Vector& normal);
     void checkObjectCollisions();
-    void doObjectCollision(struct tInstanceRecord* inst, const tAIUnknownWipeOut& hit, const struct tIntersectInfo& info,
+    void doObjectCollision(struct tInstanceRecord* inst, const tCollideInfo& hit, const struct tIntersectInfo& info,
                        float depth);
     void checkRailBoardCollisions();
     // Descriptive name: pushes the rider's spheres out of the terrain, and whether they hit it.
     bool checkTerrainCollision();
-    void func_00126540(const tAIUnknownWipeOut& hit, const t4Vector& normal, float speed);
+    void func_00126540(const tCollideInfo& hit, const t4Vector& normal, float speed);
     // Descriptive name: adds how far a hit's normal turned from the last one, and keeps it.
     void addNormalDivergence(const t4Vector& vector);
     // Descriptive name: flies a place and a velocity on for a time, as a rider in the air.
@@ -425,7 +425,7 @@ public:
     void updateRelation(cBoarder* other);
     // Descriptive name: picks now and then how the rider leans, from his speed and direction.
     void updateHairAnim();
-    void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);
+    void flagEventWipeout(const tCollideInfo& wipeOut);
     // Descriptive name: the rider's finish time, or before the finish an estimate from the distance he has done (near
     // estimateFinishTick of SSX 3).
     int estimateFinishTime();

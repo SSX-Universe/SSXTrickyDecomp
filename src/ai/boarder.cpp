@@ -1912,10 +1912,10 @@ float cBoarder::getMass()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC17tAIUnknownWipeOut);
+INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC12tCollideInfo);
 #ifdef SKIP_ASM
 // Starts a wipe-out: the unbanked trick points are lost.
-void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
+void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
 {
     cRiderMetrix* tricks = &RiderMetrix;
     float value = tricks->getCurTrickPower();
@@ -1928,7 +1928,7 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
     func_00122D90(2);
-    func_00122D80(~wipeOut.Velocity);
+    func_00122D80(~wipeOut.Reflect);
     tricks->CurTrickAirTicks = -1;
 }
 #endif

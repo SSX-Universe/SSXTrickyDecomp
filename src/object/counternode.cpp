@@ -116,18 +116,17 @@ void cControllerNode::clearActiveNode(tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", intersectInstance__15cControllerNodePvT1);
+INCLUDE_ASM("object/counternode", intersectInstance__15cControllerNodeP19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-float cControllerNode::intersectInstance(void* input, void* output)
+float cControllerNode::intersectInstance(cWorldIntersectType* test, tIntersectInfo* info)
 {
-    return instanceIntersect(&gCourseData, static_cast<cWorldIntersectType*>(input), static_cast<tIntersectInfo*>(output),
-                         Instance);
+    return instanceIntersect(&gCourseData, test, info, Instance);
 }
 #endif
 
-INCLUDE_ASM("object/counternode", runCollideScript__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/counternode", runCollideScript__15cControllerNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-void cControllerNode::runCollideScript(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cControllerNode::runCollideScript(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     int script = getWScriptHeaderId(&gCourseData, Instance, 1);
     if (script != -1) {
@@ -420,9 +419,9 @@ INCLUDE_ASM("object/counternode", func_0013B760__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", func_0013B768__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B770__15cControllerNodePC12tCollideInfoT1);
+INCLUDE_ASM("object/counternode", func_0013B770__15cControllerNodePC12tCollideInfoPC14tIntersectInfo);
 
-INCLUDE_ASM("object/counternode", onCollide__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/counternode", onCollide__15cControllerNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 
 INCLUDE_ASM("object/counternode", func_0013B7A0__15cControllerNode);
 

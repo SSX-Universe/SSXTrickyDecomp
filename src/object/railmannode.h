@@ -13,6 +13,7 @@
 #include "ai/airefman.h"
 #include "object/nodereplay.h"
 #include "object/broadphasebox.h"
+#include "intersect/intersectinfo.h"
 #include "intersect/tree.h"
 #include "math/vector2.h"
 #include "object/materialrecord.h"
@@ -62,14 +63,6 @@ extern int gCrowdTexturesLoaded;
 // Descriptive name: forgets the textures of the crowd's materials.
 void clearCrowdTextures();
 
-// What hits a node (SSX 3's, with the PSP names).
-struct tCollideInfo {
-    /* 0x00 */ t4Vector Pos;
-    /* 0x10 */ t4Vector Direct;
-    /* 0x20 */ t4Vector Reflect;
-    /* 0x30 */ float Vel;
-};
-
 inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; } // SSX 3's
 
 struct tMakeRollerData;
@@ -114,7 +107,7 @@ struct tMakeRollerData {
 class cRollerNode : public cControllerNode, public cRigidBody, private cRollerNodeState {
 public:
     cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
-                const tScriptPose* end, tMakeRollerData* data);
+                const tIntersectInfo* end, tMakeRollerData* data);
     cRollerNode(const int bucket, cBxReplayFrame* data);
     virtual ~cRollerNode();
     virtual void update();
@@ -133,7 +126,7 @@ public:
     // Descriptive name: sends the object off with a velocity, spinning.
     void launch(t4Vector& velocity);
     // SSX 3's name: the hit of a rider that sets it off.
-    void Collision(const tCollideInfo* info, const tScriptPose* intersect);
+    void Collision(const tCollideInfo* info, const tIntersectInfo* intersect);
     tPose getBodyPose();                      // where the instance is
     void updateMOI();                           // SSX 3's name: turns the inverse inertia with the body
     void translateMe(const t4Vector& offset); // moves the body, its spheres and its box
@@ -424,7 +417,7 @@ public:
     cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data);
     cUVScrollNode(const int bucket, cBxReplayFrame* data);
     virtual ~cUVScrollNode();
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     virtual void update();
     // Descriptive name: takes the scroll speeds and times from the script data and counts the model's strips.
     void readScrollData();
@@ -504,7 +497,7 @@ struct tMakeTexFlipData {
 class cTexFlipNode : public cControllerNode, private cTexFlipNodeState {
 public:
     virtual ~cTexFlipNode() {}
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
     cTexFlipNode(const int bucket, cBxReplayFrame* data);
     virtual void update();
@@ -580,7 +573,7 @@ public:
     void neighbourCollide(bool bNext, float force);
     void updateGrid();
     void render();
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -665,7 +658,7 @@ public:
     virtual ~cCrackedNode() {}
     virtual void update();
     virtual void render(); // SSX 3's render
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     // Descriptive name: wears the ice out by the force of a hit.
     void applyHit(const tCollideInfo* collide);
     void signal(int signal, float arg);
@@ -924,7 +917,7 @@ public:
 // RTTI but after the node in the layout).
 class cCollideEmitterNode : public cBxTypeObjNode, public cCollideEmitterNodeState {
 public:
-    cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tScriptPose* pose,
+    cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                         tMakeParticleData* data);
     cCollideEmitterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cCollideEmitterNode();

@@ -135,10 +135,10 @@ cAnimObjectNode::~cAnimObjectNode()
 }
 #endif
 
-INCLUDE_ASM("object/animobject", onCollide__15cAnimObjectNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/animobject", onCollide__15cAnimObjectNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
 // Runs the instance's script, unless it ran less than Unknown18 ticks ago.
-void cAnimObjectNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cAnimObjectNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     if (Unknown1C == 0) {
         int script = getWScriptHeaderId(&gCourseData, Instance, 1);
