@@ -466,7 +466,8 @@ segments:
       - [0x1e3b98, cpp, snd/extern/coda/cmn/mtdecf]
       - [0x1e4620, cpp, snd/extern/coda/ps2/lpcsynthesis]
       - [0x1e49d0, cpp, snd/mix/sfft16]
-      - [0x1e4a5c, cpp, snd/mix/sflpf]  # descriptive
+      - [0x1e4a5c, cpp, snd/mix/smixto16]  # descriptive
+      - [0x1e4bb0, cpp, snd/mix/sflpf]  # descriptive
       - [0x1e4e40, cpp, snd/cmn/SNDI_sin]
       - [0x1e4f10, cpp, snd/cmn/SNDI_cos]
       - [0x1e4fe0, cpp, snd/mix/sfhpffir8]

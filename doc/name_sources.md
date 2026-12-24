@@ -688,7 +688,8 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0026CF60` | `src/fe/fe3dinput` | descriptive | the front end's keys and pads; SSX 3 has fe/feinput; joined |
 | `tu_002E39D0` | `src/snd/mix/sfft16` | real | SSX 3 (SFILTER_ft16, SFILTER_ft16init) |
 | `tu_002E1D80` | `src/snd/mix/supxaf` | descriptive | SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders |
-| `tu_002E3A5C` | `src/snd/mix/sflpf` | descriptive | SSX 3's name for a part; holds two hand-written functions and what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders |
+| `sflpf` (0x2E3A5C part) | `src/snd/mix/smixto16` | descriptive | the two hand-written conversions to 16-bit samples, split off snd/mix/sflpf: packed at 4 bytes, called from sfft16 and smixer |
+| `tu_002E3A5C` | `src/snd/mix/sflpf` | descriptive | SSX 3's name for a part; holds what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders |
 | `tu_002E4510` | `src/snd/mix/sfrsf` | descriptive | SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show |
 | `tu_00161720` | `src/main/gamedatactor` | descriptive | the constructor and destructor of cGameData, and a comparison; not proven to be in main/gamedata |
 | `tu_00166840` | `src/main/gamedatarecords` | descriptive | cGameData: the record tables, the replay roster and gGameData itself; not proven to be in main/gamedata |

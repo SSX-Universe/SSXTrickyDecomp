@@ -128,7 +128,7 @@ _Unknown/tu_002F8D68	libgcc/tinfo	descriptive	type info of classes
 _Unknown/tu_002F9AF0	libgcc/tinfo2	descriptive	type info of the built-in and pointer types, from 0x2F9438
 _Unknown/tu_002E39D0	snd/mix/sfft16	real	SSX 3 (SFILTER_ft16, SFILTER_ft16init)
 _Unknown/tu_002E1D80	snd/mix/supxaf	descriptive	SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders
-_Unknown/tu_002E3A5C	snd/mix/sflpf	descriptive	SSX 3's name for a part; holds two hand-written functions and what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders
+_Unknown/tu_002E3A5C	snd/mix/sflpf	descriptive	SSX 3's name for a part; holds what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders
 _Unknown/tu_002E4510	snd/mix/sfrsf	descriptive	SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show
 # Joined units: several old units, one file.
 _Unknown/tu_0016B9A0	main/raceprogress	descriptive	the order of the courses, the medals and how far the player is in the race events; joined
