@@ -77,7 +77,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
         }
     }
     if (cmd.NaturalAirCmd.Reset) {
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -117,22 +117,22 @@ void cSpinControl::gainFocus(int previous)
     if (SpinSpeed > 0.0f) {
         MaxSpinSpeed = SpinSpeed;
         MinSpinSpeed = SpinSpeed * 0.3f;
-        LeastSpinSpeed = SpinSpeed < 1.3962634f ? SpinSpeed : 1.3962634f;
+        LeastSpinSpeed = SpinSpeed < deg2rad(80.0f) ? SpinSpeed : deg2rad(80.0f);
     } else if (SpinSpeed < 0.0f) {
         MinSpinSpeed = SpinSpeed;
         MaxSpinSpeed = SpinSpeed * 0.3f;
-        LeastSpinSpeed = -SpinSpeed < 1.3962634f ? -SpinSpeed : 1.3962634f;
+        LeastSpinSpeed = -SpinSpeed < deg2rad(80.0f) ? -SpinSpeed : deg2rad(80.0f);
     } else {
         MinSpinSpeed = MaxSpinSpeed = LeastSpinSpeed = 0.0f;
     }
     if (FlipSpeed > 0.0f) {
         MaxFlipSpeed = FlipSpeed;
         MinFlipSpeed = FlipSpeed * 0.3f;
-        LeastFlipSpeed = FlipSpeed < 1.3962634f ? FlipSpeed : 1.3962634f;
+        LeastFlipSpeed = FlipSpeed < deg2rad(80.0f) ? FlipSpeed : deg2rad(80.0f);
     } else if (FlipSpeed < 0.0f) {
         MinFlipSpeed = FlipSpeed;
         MaxFlipSpeed = FlipSpeed * 0.3f;
-        LeastFlipSpeed = -FlipSpeed < 1.3962634f ? -FlipSpeed : 1.3962634f;
+        LeastFlipSpeed = -FlipSpeed < deg2rad(80.0f) ? -FlipSpeed : deg2rad(80.0f);
     } else {
         MinFlipSpeed = MaxFlipSpeed = LeastFlipSpeed = 0.0f;
     }
@@ -153,8 +153,8 @@ void cSpinControl::gainFocus(int previous)
         t4Vector up =
             !(AirPredictor.GuessLandNormal + t4Vector(0.0f, 0.0f, AirPredictor.GuessLandNormal.Vector.Z * 0.5f, 0.0f));
         float angle = EA::Math::fAbs(LandTurnAngle);
-        float limit = up.Vector.Z * 2.0943952f;
-        if (angle > (limit < 1.3962634f ? 1.3962634f : limit)) {
+        float limit = up.Vector.Z * deg2rad(120.0f);
+        if (angle > (limit < deg2rad(80.0f) ? deg2rad(80.0f) : limit)) {
             LandTurnAngle = 0.0f;
         }
     }
@@ -193,7 +193,7 @@ void cSpinControl::update(const tControlCmd& cmd)
     float time = TimeWarp * (1.0f / 60.0f);
     float left = AirPredictor.AirTimeLeft;
     if (left > 0.0f && LandTurnAngle != 0.0f) {
-        float turn = bracket(left * -1.3962634f, LandTurnAngle, left * 1.3962634f);
+        float turn = bracket(left * deg2rad(-80.0f), LandTurnAngle, left * deg2rad(80.0f));
         float share = time / (left < time ? time : left);
         turn *= share;
         LandTurnAngle -= turn;
@@ -265,10 +265,11 @@ void cSpinControl::update(const tControlCmd& cmd)
         }
         float angle = SpinAngle + OutOfSpinAngle;
         float spinLeft = minradian(angle);
-        float off = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * 2.0943952f));
-        if (off < 0.6981317f) {
+        // The 120 degrees are written out: deg2rad doesn't match here.
+        float off = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * (120.0f * (EA::Math::kPi / 180.0f))));
+        if (off < deg2rad(40.0f)) {
             spinLeft = -spinLeft;
-        } else if (off > 2.443461f) {
+        } else if (off > deg2rad(140.0f)) {
             spinLeft = -minradian(spinLeft - EA::Math::kPi);
         } else if (MaxSpinSpeed > 0.0f) {
             if (spinLeft < 0.0f) {
@@ -278,7 +279,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             spinLeft -= EA::Math::kPi;
         }
         float flipLeft = minradian(FlipAngle);
-        if (EA::Math::fAbs(minradian(FlipAngle - AirAdjTargetFB * 2.0943952f)) < 0.6981317f) {
+        if (EA::Math::fAbs(minradian(FlipAngle - AirAdjTargetFB * (120.0f * (EA::Math::kPi / 180.0f)))) < deg2rad(40.0f)) {
             flipLeft = -flipLeft;
         } else if (MaxFlipSpeed > 0.0f) {
             if (flipLeft < 0.0f) {
@@ -349,7 +350,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                     t4Vector up = AirPredictor.GuessLandNormal;
                     t4Vector forward = RiderMatrix.getYAxis();
                     t4Vector flat = !(forward - forward * up * up);
-                    if (flat * ahead < 0.0f && forward * Velocity < 277.77777f) { // 10 km/h
+                    if (flat * ahead < 0.0f && forward * Velocity < kph2cps(10.0f)) {
                         float spinSine;
                         float spinCosine;
                         float flipSine;
@@ -402,7 +403,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 float previous = AirAdjTargetLR;
                 float value = rateslide(previous, adjustSpin, step);
                 AirAdjTargetLR = value;
-                SpinAngle += (value - previous) * 2.0943952f;
+                SpinAngle += (value - previous) * deg2rad(120.0f);
             }
             if (adjustFlip != 0.0f) {
                 if (IsAirAdjFlipped) {
@@ -411,7 +412,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 float previous = AirAdjTargetFB;
                 float value = rateslide(previous, -adjustFlip, step);
                 AirAdjTargetFB = value;
-                FlipAngle += (value - previous) * 2.0943952f;
+                FlipAngle += (value - previous) * deg2rad(120.0f);
             }
             playLandBobble();
         } else if (adjustSpin != 0.0f || adjustFlip != 0.0f) {
@@ -438,7 +439,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         break;
     }
     if (cmd.SpinCmd.Reset) {
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -483,21 +484,21 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
             angle = EA::Math::fATan2(flip, spin);
         }
         RiderAnim.blendOutAll();
-        if (angle > 2.3561945f || angle < -2.3561945f) {
+        if (angle > deg2rad(135.0f) || angle < deg2rad(-135.0f)) {
             RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
-        } else if (angle > EA::Math::kPi / 2.0f && angle < EA::Math::kPi) {
+        } else if (angle > deg2rad(90.0f) && angle < deg2rad(180.0f)) {
             RiderAnim.play(kAID_A_INTOMISTYFS, 0, PLAY_FROM_START);
-        } else if (angle > 0.7853982f && angle < 2.3561945f) {
+        } else if (angle > deg2rad(45.0f) && angle < deg2rad(135.0f)) {
             RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
-        } else if (angle > 0.0f && angle < EA::Math::kPi / 2.0f) {
+        } else if (angle > 0.0f && angle < deg2rad(90.0f)) {
             RiderAnim.play(kAID_A_INTOMISTYBS, 0, PLAY_FROM_START);
-        } else if (angle > -0.7853982f && angle < 0.7853982f) {
+        } else if (angle > deg2rad(-45.0f) && angle < deg2rad(45.0f)) {
             RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
-        } else if (angle > -EA::Math::kPi / 2.0f && angle < 0.0f) {
+        } else if (angle > deg2rad(-90.0f) && angle < 0.0f) {
             RiderAnim.play(kAID_A_INTORODEOBS, 0, PLAY_FROM_START);
-        } else if (angle > -2.3561945f && angle < -0.7853982f) {
+        } else if (angle > deg2rad(-135.0f) && angle < deg2rad(-45.0f)) {
             RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
-        } else if (angle > -EA::Math::kPi && angle < -EA::Math::kPi / 2.0f) {
+        } else if (angle > deg2rad(-180.0f) && angle < deg2rad(-90.0f)) {
             RiderAnim.play(kAID_A_INTORODEOFS, 0, PLAY_FROM_START);
         }
         flagEventBoostPowerUp(RiderMetrix.evLateSpin(IsRidingFakie));
@@ -516,72 +517,30 @@ void cSpinControl::playOutOfSpinAnim()
     cBoarderAnim* animation = &RiderAnim;
     animation->FrameRateFactor = Entry->Stats[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
     switch (animation->getCurrentAnimID(kSEQR_Body)) {
-    case kAID_A_INTOFLIPFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOFLIPBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOMISTYBS:
-        RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOMISTYFS:
-        RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTORODEOBS:
-        RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTORODEOFS:
-        RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOSPINFS:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_FS_INTOFSROT:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_FS_INTOFLIPFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_FS_INTOFLIPBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_BS_INTOFSROT:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_BS_INTOFLIPFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_BS_INTOFLIPBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_FLIPCYCLEFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_FLIPCYCLEBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_MISTYCYCLEBS:
-        RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_MISTYCYCLEFS:
-        RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_RODEOCYCLEBS:
-        RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_RODEOCYCLEFS:
-        RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, PLAY_FROM_START);
-        break;
+    case kAID_A_INTOFLIPFWD: RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START); break;
+    case kAID_A_INTOFLIPBWD: RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START); break;
+    case kAID_A_INTOMISTYBS: RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, PLAY_FROM_START); break;
+    case kAID_A_INTOMISTYFS: RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, PLAY_FROM_START); break;
+    case kAID_A_INTORODEOBS: RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, PLAY_FROM_START); break;
+    case kAID_A_INTORODEOFS: RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, PLAY_FROM_START); break;
+    case kAID_A_INTOSPINFS: RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START); break;
+    case kAID_RSA_FS_INTOFSROT: RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START); break;
+    case kAID_RSA_FS_INTOFLIPFWD: RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START); break;
+    case kAID_RSA_FS_INTOFLIPBWD: RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START); break;
+    case kAID_RSA_BS_INTOFSROT: RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START); break;
+    case kAID_RSA_BS_INTOFLIPFWD: RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START); break;
+    case kAID_RSA_BS_INTOFLIPBWD: RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START); break;
+    case kAID_A_FLIPCYCLEFWD: RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START); break;
+    case kAID_A_FLIPCYCLEBWD: RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START); break;
+    case kAID_A_MISTYCYCLEBS: RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, PLAY_FROM_START); break;
+    case kAID_A_MISTYCYCLEFS: RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, PLAY_FROM_START); break;
+    case kAID_A_RODEOCYCLEBS: RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, PLAY_FROM_START); break;
+    case kAID_A_RODEOCYCLEFS: RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, PLAY_FROM_START); break;
     case kAID_A_INTOSPINBS:
     case kAID_A_SPINCYCLEBS:
     case kAID_RSA_FS_INTOBSROT:
-    case kAID_RSA_BS_INTOBSROT:
-        RiderAnim.play(kAID_A_OUTOFSPINBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_SPINCYCLEFS:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
-        break;
+    case kAID_RSA_BS_INTOBSROT: RiderAnim.play(kAID_A_OUTOFSPINBS, 0, PLAY_FROM_START); break;
+    case kAID_A_SPINCYCLEFS: RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START); break;
     }
     RiderAnim.FrameRateFactor = 1.0f;
 }

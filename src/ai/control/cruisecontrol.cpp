@@ -66,7 +66,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
                 return;
             }
         } else if (Crouch.X > 0.0f && EA::Math::fAbs(Lean.X) < 0.2f && Brake.X == 0.0f &&
-                   ~Velocity < 833.3333f) { // 30 km/h
+                   ~Velocity < kph2cps(30.0f)) {
             RiderAnim.play(kAID_J_2GO, 0, PLAY_FROM_START);
         }
     }
@@ -78,7 +78,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
     playLeanAnim();
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -107,7 +107,7 @@ void cCruiseControl::lookBehind()
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
         if (i != AIIndex) {
             float angle = minradian(Slots[i].Theta - Heading);
-            if (Slots[i].XYDist < 1477.6294f && EA::Math::fAbs(angle) > 2.0943952f) {
+            if (Slots[i].XYDist < 1477.6294f && EA::Math::fAbs(angle) > deg2rad(120.0f)) {
                 RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(5));
                 if ((angle < 0.0f) == IsRidingFakie) {
                     RiderAnim.play(kAID_R_HEADCHECKHS, 0, PLAY_FROM_START);
@@ -143,12 +143,12 @@ void cCruiseControl::tauntRider()
             bool isRival = PissedOff && PissedAIIndex == i && PissedOffType < 3 && PissedOffType >= 0;
             if (isRival) {
                 float angle = minradian(Slots[i].Theta - Heading);
-                if (Slots[i].XYDist < 1000.13214f && EA::Math::fAbs(angle) > 1.0471976f) {
+                if (Slots[i].XYDist < 1000.13214f && EA::Math::fAbs(angle) > deg2rad(60.0f)) {
                     RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) |
                                               boneMask(12) | boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) |
                                               boneMask(1) | boneMask(2));
                     SayToRider(gpBXAudio, this, cAppMan::TheAppMan->Game->getRider(i));
-                    if (EA::Math::fAbs(angle) > 2.3561945f) {
+                    if (EA::Math::fAbs(angle) > deg2rad(135.0f)) {
                         RiderAnim.play(kAID_RT_AITAUNT, 0, PLAY_FROM_START);
                     } else if ((angle < 0.0f) == IsRidingFakie) {
                         RiderAnim.play(kAID_RT_TAUNTHS, 0, PLAY_FROM_START);
@@ -254,7 +254,7 @@ void cChangeFakieControl::update(const tControlCmd& cmd)
     moveCrouch(cmd.CruiseCmd.getCruiseCrouch());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -294,7 +294,7 @@ void cBumpControl::update(const tControlCmd& cmd)
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -364,7 +364,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -392,7 +392,7 @@ void cJumpControl::update(const tControlCmd& cmd)
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -445,7 +445,7 @@ void cLandHardControl::update(const tControlCmd& cmd)
     setupCrouchBrake(0.0f, cmd.CruiseCmd.getCruiseBrake());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -515,12 +515,11 @@ void cLandNormalControl::update(const tControlCmd& cmd)
     }
     if (Brake.X == 0.0f) {
         float crouch = cmd.CruiseCmd.getCruiseCrouch();
-        Crouch.RateSlide(crouch < LandCrouch ? LandCrouch : crouch,
-            8.333334f);
+        Crouch.RateSlide(crouch < LandCrouch ? LandCrouch : crouch, 8.333334f);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.CruiseCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -616,7 +615,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
     }
     if (cmd.PrewindCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.PrewindCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -656,19 +655,19 @@ void cPrewindControl::playPrewindAnim()
     }
     if (PrewindFlip.X == 0.0f && PrewindSpin.X == 0.0f) {
         RiderAnim.play(animations[0][RailslideMode], 0, PLAY_FROM_START);
-    } else if (EA::Math::fAbs(angle) > 2.7488935f) {
+    } else if (EA::Math::fAbs(angle) > deg2rad(157.5f)) {
         RiderAnim.play(animations[1][RailslideMode], 0, PLAY_FROM_START);
-    } else if (angle > 1.9634954f) {
+    } else if (angle > deg2rad(112.5f)) {
         RiderAnim.play(animations[2][RailslideMode], 0, PLAY_FROM_START);
-    } else if (angle > 1.1780972f) {
+    } else if (angle > deg2rad(67.5f)) {
         RiderAnim.play(animations[3][RailslideMode], 0, PLAY_FROM_START);
-    } else if (angle > 0.3926991f) {
+    } else if (angle > deg2rad(22.5f)) {
         RiderAnim.play(animations[4][RailslideMode], 0, PLAY_FROM_START);
-    } else if (angle < -1.9634954f) {
+    } else if (angle < deg2rad(-112.5f)) {
         RiderAnim.play(animations[5][RailslideMode], 0, PLAY_FROM_START);
-    } else if (angle < -1.1780972f) {
+    } else if (angle < deg2rad(-67.5f)) {
         RiderAnim.play(animations[6][RailslideMode], 0, PLAY_FROM_START);
-    } else if (angle < -0.3926991f) {
+    } else if (angle < deg2rad(-22.5f)) {
         RiderAnim.play(animations[7][RailslideMode], 0, PLAY_FROM_START);
     } else {
         RiderAnim.play(animations[8][RailslideMode], 0, PLAY_FROM_START);
