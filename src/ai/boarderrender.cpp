@@ -22,6 +22,7 @@
 #include "main/game.h"
 #include "object/objunknown346488.h"
 #include "render/bxshadow.h"
+#include "main/memcard.h"
 
 #endif
 

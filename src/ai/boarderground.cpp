@@ -329,9 +329,9 @@ void cBoarder::func_00129628()
         t4Vector after = RiderMatrix * center;
         RiderMatrix.setOffset(RiderMatrix.getOffset() + before - after);
     }
-    int sequence = RiderAnim.getCurrentAnimID(0);
+    int sequence = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if ((ControlState != CS_Void || sequence == kAID_G_GATESTART) && sequence != kAID_T_EXPERIMENT &&
-        sequence != kAID_TW_EXPERIMENT && RiderAnim.getCurrentAnimCategory(0) != 0x10) {
+        sequence != kAID_TW_EXPERIMENT && RiderAnim.getCurrentAnimCategory(kSEQR_Body) != kANCAT_Uber) {
         t4Vector place = center;
         if (MotionState == MS_Ground || MotionState == MS_Static) {
             place += DampGroundNormal * KneeOffset * Entry->Scale;
@@ -489,9 +489,11 @@ static inline bool isLandable(int surface)
 // Whether the rider lands on his feet; gives how far the board is off the snow's direction and off its way up.
 bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
 {
-    cAIUnknown46C0* sequences = &RiderAnim;
-    if (sequences->getCurrentAnimCategory(0) == 0xE || sequences->getCurrentAnimCategory(0) == 0xF || sequences->getCurrentAnimCategory(0) == 0x10) {
-        if (!sequences->isCurrentAnimEventSet(4, 0)) {
+    cBoarderAnim* sequences = &RiderAnim;
+    if (sequences->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
+        sequences->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak ||
+        sequences->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+        if (!sequences->isCurrentAnimEventSet(4, kSEQR_Body)) {
             return false;
         }
     }

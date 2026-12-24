@@ -395,7 +395,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
 {
     int replay = ReplayMode();
     if (replay || viewport == -1) {
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (replay) {
                 cGame* game = cAppMan::TheAppMan->Game;
                 if (game->Replay->isCameraTarget(game->getRider(i))) {
@@ -463,7 +463,7 @@ void cBXAudio::UpdateAudio(int inGame, float seconds)
     case PRECOUNT_UPDATE:
         break;
     case INGAME_UPDATE: {
-        int numRiders = cAppMan::TheAppMan->Game->AI->getNumRiders();
+        int numRiders = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
         if (numRiders >= 2) {
             int level = 99 - (GetFocusRider(-1)->RaceRanking - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
@@ -844,7 +844,7 @@ INCLUDE_ASM("sound/bxaudio", BeginAllRiderSound__8cBXAudio);
 void cBXAudio::BeginAllRiderSound()
 {
     StopAllRiderSounds();
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         BeginRiderSound(cAppMan::TheAppMan->Game->getRider(i));
     }
     mWindVolume = 0.0f;
@@ -1100,7 +1100,7 @@ void cBXAudio::InGameInit()
         SetAudioUpdateState(MUSIC_UPDATE);
     }
     SpeechAmountLimit = 10;
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         cBoarder* rider = cAppMan::TheAppMan->Game->getRider(i);
         if (rider->Unknown41C == 1) {
             int value = rider->Entry->Rank;

@@ -783,3 +783,18 @@ The names are ours. What shows the meaning:
   FRIEND, NEUTRAL, RIVAL and ENEMY; that this one is the rival and not the enemy is our choice of word.
 - Each of the twelve has exactly one of both.
 - `coolRoster` and `coolRosterFirstRace` have the same code. `setupRelations` calls the second before an event's first race.
+
+## The rider's animations: `cBoarderAnim`, `tGameAnimDataID`, `tAIAnimID`, `tAIAnimCategoryID` (2026-12-24)
+
+- `tGameAnimDataID`: a number is an index of `kAnimationNames`, retail's own table of 1,412 animation names. The type's name and the
+  prefix `kGAD_` are SSX 3's, and its function is `mapAIDToGAD` here too. 1412 is the count and 1413 no animation, which is SSX 3's
+  `kGAD_Num` and `kGAD_Invalid`; `kAID_Num` 767 and `kAID_Invalid` 768 the same way.
+- `tAIAnimID`: the names of the animations that `initAnimMap` gives each sequence, without the letters for the board or the rider. All
+  166 sequences with an animation for each board have them in the order bx, fr, ex, which are the board kinds 0, 1 and 2.
+- `tAIAnimCategoryID`: the first column of `gRiderSequenceInfo`. The groups are clear from the names of their animations: 14 holds the
+  26 `T_`, 15 the 26 `TW_` and 16 the 48 `UT_` animations. As in SSX 3 the names are in alphabetical order, then Num and All.
+- `kSEQR_Hair`: the third layer only plays animations of the riders' second skeleton (`ed2ED_CYCLE...`, `kr2KS_CYCLE...`), which five
+  riders do not have; `updateHairAnim` picks them by the rider's movement.
+- `PrewindSpin`, `PrewindFlip`, `AirAdjRotLR`, `AirAdjRotFB` of the rider (SSX 3's names): the animations they choose are `PWDLEFT` to
+  `PWDRIGHT` and `AA_BS` to `AA_FS` for the first of each pair, `PWDBWD` to `PWDFWD` and `AA_BWD` to `AA_FWD` for the second.
+- The columns of the turn, prewind and rail tables are named after the animations in them.

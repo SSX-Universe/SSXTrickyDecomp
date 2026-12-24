@@ -161,8 +161,8 @@ void cComputer::getGateCmd(tComputerInput* input)
         input->Rail.Unknown0 = -31;
         return;
     }
-    if (Unknown238.X == Unknown238.Z || mDesiredSpeed == 0.0f) {
-        if (Unknown238.X > 0.0f) {
+    if (GateRock.X == GateRock.Z || mDesiredSpeed == 0.0f) {
+        if (GateRock.X > 0.0f) {
             mDesiredSpeed = -1.0f;
         } else {
             mDesiredSpeed = 1.0f;
@@ -393,7 +393,7 @@ INCLUDE_ASM("ai/computer", checkForPunching__9cComputerPi);
 // Whether another rider is close enough beside this one, and on which side.
 bool cComputer::checkForPunching(int* value)
 {
-    if (RiderAnim.getCurrentAnimCategory(1) == 21) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return false;
     }
     cGame* game = cAppMan::TheAppMan->Game;

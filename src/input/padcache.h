@@ -62,7 +62,7 @@ enum ePadKey {
 class cPadDevice {
 public:
     cPadDevice();
-    virtual ~cPadDevice();
+    virtual ~cPadDevice() {}
     // Descriptive name: whether the pad says how hard a button is pressed. A button is the number of its bit here.
     virtual int hasPressure(int button);
     // Descriptive name: returns how hard a button is pressed, from 0 to 1.
@@ -101,7 +101,7 @@ public:
     // Descriptive name: returns the buttons that just went up.
     int getReleased();
     // Descriptive name: whether the pad was connected when it was last read.
-    int isConnected();
+    int isConnected() { return Connected; }
     // Descriptive names: return a direction, from -1 to 1. Left and up are negative; the d-pad gives -1, 0 or 1.
     float getLeftStickX();
     float getLeftStickY();
@@ -109,7 +109,7 @@ public:
     float getRightStickY();
     float getDirectionX();
     float getDirectionY();
-    int func_0017AB50();
+    int func_0017AB50() { return Unknown00; }
 
     // Descriptive names.
     /* 0x00 */ int Unknown00;

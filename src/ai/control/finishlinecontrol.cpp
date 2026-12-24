@@ -61,14 +61,14 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
-            RiderAnim.play(kAID_R_CRUISE2FINISH, 0, 5);
+            RiderAnim.play(kAID_R_CRUISE2FINISH, 0, PLAY_FROM_START);
             cFinishLineControlState::Unknown08 = 2;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
     case 2:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-        if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
+        if (isLate || RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
             cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
             if (roster.Mode == kGameModeCircuitShowoff || roster.Mode == kGameModePracticeShowoff) {
@@ -96,7 +96,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             }
-            RiderAnim.play(kAID_FL_FINISHCYCLE, 0, 5);
+            RiderAnim.play(kAID_FL_FINISHCYCLE, 0, PLAY_FROM_START);
             RiderAnim.FrameRateFactor = 0.5f;
             playGoodReaction();
             playBadReaction();
@@ -106,7 +106,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         }
         break;
     case 3:
-        if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+        if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             cFinishLineControlState::Unknown08 = 4;
         }
         break;

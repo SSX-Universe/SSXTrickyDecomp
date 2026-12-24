@@ -139,8 +139,8 @@ void cAirMotion::resolve()
         Unknown5AE0->cLandNormalControl::func_001049A0(closing);
         // The factor is 0xBA3CBE63, one step from -0.00072 (-1 over 50 km/h in cm/s), which gives 0xBA3CBE62.
         rumble(closing * -0.00072000007f);
-        if (RiderAnim.getCurrentAnimCategory(1) == 0x1A) {
-            RiderAnim.func_0015F050();
+        if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_LandBobble) {
+            RiderAnim.blendOutAll();
         }
         float first;
         float second;
@@ -205,58 +205,58 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
     bool leaning = lean < -0.7853982f;
     bool hard = fall < -2777.1052f;
     setMotionState(MS_Ground);
-    if (RiderAnim.getCurrentAnimCategory(0) == 0xE) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
         cBoarder* rider = this;
         rider->Crouch.set(1.0f);
         rider->Brake.clear();
         rider->Lean.clear();
         rider->AnimLean.clear();
-        rider->RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
+        rider->RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
         setControlState(CS_LandNormal);
     } else if (BoardKind == kBoard_Alpine) {
         if (backwards) {
             IsRidingFakie = !IsRidingFakie;
             float direction = IsRidingFakie ? 3.1415927f : 0.0f;
-            cAIUnknown46C0* animation = &RiderAnim;
+            cBoarderAnim* animation = &RiderAnim;
             animation->HeadingOffset = minradian(direction);
             rotateOrientation(Up, 3.1415927f);
             RiderAnim.changeHeadingOffset(-3.1415927f);
             SlipDir = -SlipDir;
             DigDir = -DigDir;
             if (IsRidingFakie != Entry->IsGoofy) {
-                RiderAnim.play(kAID_L_FAKIE, 0, 5);
+                RiderAnim.play(kAID_L_FAKIE, 0, PLAY_FROM_START);
             } else {
-                RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
+                RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
             }
             setControlState(CS_LandHard);
         } else if (IsRidingFakie != Entry->IsGoofy) {
-            RiderAnim.play(kAID_L_FAKIE, 0, 5);
+            RiderAnim.play(kAID_L_FAKIE, 0, PLAY_FROM_START);
             setControlState(CS_LandHard);
         } else if (hard) {
-            RiderAnim.play(kAID_L_ATOMIC, 0, 5);
+            RiderAnim.play(kAID_L_ATOMIC, 0, PLAY_FROM_START);
             setControlState(CS_LandHard);
         } else if (leaning) {
-            RiderAnim.play(kAID_L_TAIL, 0, 5);
+            RiderAnim.play(kAID_L_TAIL, 0, PLAY_FROM_START);
             setControlState(CS_LandHard);
         } else {
-            RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
+            RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
             setControlState(CS_LandNormal);
         }
     } else if (leaning || hard) {
         if (backwards) {
             if (leaning) {
-                RiderAnim.play(kAID_L_TAILBWD, 0, 5);
+                RiderAnim.play(kAID_L_TAILBWD, 0, PLAY_FROM_START);
             } else {
-                RiderAnim.play(kAID_L_ATOMICBWD, 0, 5);
+                RiderAnim.play(kAID_L_ATOMICBWD, 0, PLAY_FROM_START);
             }
         } else if (leaning) {
-            RiderAnim.play(kAID_L_TAIL, 0, 5);
+            RiderAnim.play(kAID_L_TAIL, 0, PLAY_FROM_START);
         } else {
-            RiderAnim.play(kAID_L_ATOMIC, 0, 5);
+            RiderAnim.play(kAID_L_ATOMIC, 0, PLAY_FROM_START);
         }
         setControlState(CS_LandHard);
     } else {
-        RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
+        RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
         setControlState(CS_LandNormal);
     }
 }

@@ -349,27 +349,10 @@ int cPadDevice::getHeld()
 #endif
 
 INCLUDE_ASM("input/padcache", isConnected__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::isConnected()
-{
-    return Connected;
-}
-#endif
 
 INCLUDE_ASM("input/padcache", func_0017AB50__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::func_0017AB50()
-{
-    return Unknown00;
-}
-#endif
 
 INCLUDE_ASM("input/padcache", _$_10cPadDevice);
-#ifdef SKIP_ASM
-cPadDevice::~cPadDevice()
-{
-}
-#endif
 
 extern const tPadKey kPadKeys[NUM_PAD_KEYS] = {
     { PAD_SELECT, KEY_ESCAPE, KEY_ESCAPE },
