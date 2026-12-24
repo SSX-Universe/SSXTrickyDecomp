@@ -126,7 +126,7 @@ int tAIUnknownTable::takeSoundOptions()
             Options.Unknown1664 = volume;
             Unknown3258 = 1;
         }
-        int mode = gpBXAudio->func_0021E688();
+        int mode = gpBXAudio->func_0021E690();
         if (mode != Options.Unknown166C) {
             Options.Unknown166C = mode;
             Unknown3258 = 1;

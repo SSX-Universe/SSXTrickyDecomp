@@ -39,6 +39,10 @@ public:
     // Descriptive name: the point a distance ahead of the rider, the way he moves. In line in functions 0x118610 and 0x118830:
     // written in place, they drop to 83.9% and 97.6%.
     t4Vector getAhead(float distance) const { return Position + distance * !Velocity; }
+    // Descriptive name. Inline in resetToPath: in place it falls from 100% to 46.9%.
+    int getPlace() const { return Unknown110; }
+    // SSX 3's name (cRider::getVelocity). Inline in resetToPath, with the same numbers.
+    const t4Vector& getVelocity() const { return Velocity; }
 
     cBoarder();
     virtual ~cBoarder();
@@ -128,7 +132,7 @@ public:
     void func_0012BEE0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
-    void setControlState(int arg);
+    void setControlState(eControlState state);
     // Descriptive name: gives the rider his number and his roster entry.
     void setEntry(int count, tAIUnknownEntry* entry);
     int func_00122D38();
@@ -138,7 +142,7 @@ public:
     int func_00122D58();
     int getViewIndex();
     void setViewIndex(int value);
-    int getControlState();
+    eControlState getControlState();
     int getMotionState();
     int func_00122E40();
     int func_00122E48();

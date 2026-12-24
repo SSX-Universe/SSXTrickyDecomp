@@ -20,14 +20,12 @@
 #include "ui/replayoverlay.h"
 #include "ui/resultsoverlay.h"
 #include "ui/saveoverlay.h"
+#include "render/unknown337fe8.h"
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.
 extern tHUDScale gHUDNumberScales[14];
-extern int D_003381E4;
 extern int D_0032DE98;
 extern int D_0032CA10;
-// Descriptive name: The places of the HUD's parts, one table for each layout.
-extern tHUDTable gHUDLayouts[];
 extern tHUDLetter D_00338198[6];
 
 void formatRaceTime(int time, unsigned short* out);
@@ -35,12 +33,8 @@ void func_001A6C90(int time, unsigned short* out);
 int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
 char* narrowText(char* dest, const unsigned short* src); // narrows a string
 
-inline tHUDEntry* cHUDOverlay::getEntry(int index)
-{
-    return &gHUDLayouts[D_003381E4].Entries[index];
-}
-
-inline cFont* cHUDOverlay::getFont()
+// Descriptive name: the title font.
+inline cFont* getFont()
 {
     return cAppMan::TheAppMan->Unknown5C;
 }
@@ -710,11 +704,11 @@ void cHUDOverlay::updateOverlay()
         cBoarder* boarder = (&cAppMan::TheAppMan->Unknown730->Views[i])->Unknown14;
         if (boarder) {
             tHUDRider* rider = &Riders[i];
-            int state = boarder->Unknown428;
+            eControlState state = boarder->Unknown428;
             rider->Unknown09C = (rider->Unknown09C + 1) % 54;
             rider->Unknown0A0 = 0;
             rider->Unknown0A4 = false;
-            if (state == 0x13 || boarder->SurfaceType == 0) {
+            if (state == CS_Wipeout || boarder->SurfaceType == 0) {
                 if (rider->Unknown09C >= 0x13) {
                     rider->Unknown0A0 = 1;
                 }
@@ -1885,35 +1879,12 @@ void cUnknown337FE8::func_001A6AB8(const tARGB& colour)
 #endif
 
 INCLUDE_ASM("ui/hudoverlay", setLayout__11cHUDOverlayi);
-#ifdef SKIP_ASM
-void cHUDOverlay::setLayout(int index)
-{
-    D_003381E4 = index;
-}
-#endif
 
 INCLUDE_ASM("ui/hudoverlay", getLayout__11cHUDOverlay);
-#ifdef SKIP_ASM
-int cHUDOverlay::getLayout()
-{
-    return D_003381E4;
-}
-#endif
 
-INCLUDE_ASM("ui/hudoverlay", func_001A6AF0__11cHUDOverlayi);
-#ifdef SKIP_ASM
-tHUDEntry* cHUDOverlay::func_001A6AF0(int index)
-{
-    return &gHUDLayouts[D_003381E4].Entries[index];
-}
-#endif
+INCLUDE_ASM("ui/hudoverlay", getEntry__11cHUDOverlayi);
 
 INCLUDE_ASM("ui/hudoverlay", _$_11cHUDOverlay);
-#ifdef SKIP_ASM
-cHUDOverlay::~cHUDOverlay()
-{
-}
-#endif
 
 #ifdef SKIP_ASM
 // Last, so that the static initialiser comes after the file's functions.

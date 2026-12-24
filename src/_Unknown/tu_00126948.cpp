@@ -71,7 +71,7 @@ INCLUDE_ASM("_Unknown/tu_00126948", moveBrake__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::moveBrake(float value)
 {
-    if (Unknown130 == 0.0f && Unknown428 != 6) {
+    if (Unknown130 == 0.0f && Unknown428 != CS_FinishLine) {
         value = bracket(-1.0f, value, 1.0f);
     }
     float target = value;
@@ -112,7 +112,7 @@ void cBoarder::leavePrewind()
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
-        setControlState(0x10);
+        setControlState(CS_Spin);
         break;
     }
     default: {
@@ -130,7 +130,7 @@ void cBoarder::leavePrewind()
         spin.Unknown770 = flip;
         spin.Unknown58 = 0;
         playPrewindAnim();
-        setControlState(0x10);
+        setControlState(CS_Spin);
         break;
     }
     }

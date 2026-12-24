@@ -6,18 +6,6 @@
 // The game's debug menu and the menus it opens. The class names are from RTTI, the member names are descriptive (from
 // the items' captions).
 
-// Picks the display mode.  Size 0x1144.
-class cResolutionMenu : public cMenu {
-public:
-    cResolutionMenu();
-    virtual tMIR onCommand(cMenuItem* item, int command);
-    virtual void onGainFocus(cMenuSys* menuSys);
-
-    /* 0x118 */ cNullMenuItem Title;
-    /* 0x130 */ cSpaceMenuItem Space;
-    /* 0x144 */ cCommandMenuItem Modes[128];
-};
-
 // The settings of the patch renderer.  Size 0x22C.
 class cBezierOptionsMenu : public cMenu {
 public:
@@ -36,6 +24,18 @@ public:
     /* 0x1A0 */ cBoolMenuItem ShadowsItem;
     /* 0x1C4 */ cFloatMenuItem NearLODItem;
     /* 0x1F8 */ cFloatMenuItem FarLODItem;
+};
+
+// Picks the display mode.  Size 0x1144.
+class cResolutionMenu : public cMenu {
+public:
+    cResolutionMenu();
+    virtual tMIR onCommand(cMenuItem* item, int command);
+    virtual void onGainFocus(cMenuSys* menuSys);
+
+    /* 0x118 */ cNullMenuItem Title;
+    /* 0x130 */ cSpaceMenuItem Space;
+    /* 0x144 */ cCommandMenuItem Modes[128];
 };
 
 // Size 0x1590.
@@ -119,7 +119,7 @@ public:
     virtual void onLoseFocus();
     void func_00187AD0(); // empty
     // Descriptive name: the menu of the sound volumes.
-    cSoundVolumeMenu* getSoundMenu();
+    cSoundVolumeMenu* getSoundMenu() { return &SoundMenu; }
 
     /* 0x118 */ cNullMenuItem Title;
     /* 0x130 */ cNullMenuItem NameItem;

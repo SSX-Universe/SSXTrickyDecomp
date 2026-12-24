@@ -458,12 +458,6 @@ void cSoundVolumeMenu::onChange(cMenuItem* item)
 INCLUDE_ASM("_Unknown/tu_00186BB0", _GLOBAL_$I$__15cResolutionMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", getSoundMenu__10cDebugMenu);
-#ifdef SKIP_ASM
-cSoundVolumeMenu* cDebugMenu::getSoundMenu()
-{
-    return &SoundMenu;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$10cDebugMenu);
 

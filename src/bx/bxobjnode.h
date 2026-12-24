@@ -1,9 +1,6 @@
 #ifndef BX_BXOBJNODE_H
 #define BX_BXOBJNODE_H
 
-// Inline functions have out-of-line copies in this unit (#pragma implementation in the .cpp).
-#pragma interface
-
 #include "replay/recordheader.h"
 #include "common.h"
 
@@ -83,52 +80,6 @@ public:
     /* 0x08 */ // vtable pointer
 };
 
-// A node with a type (cBxTypeObjNodeState). Size 0x18. Retail's vtable (0x003864C0) adds two slots to
-// cBxObjNode's.
-class cBxTypeObjNode : public cBxObjNode, public cBxTypeObjNodeState {
-public:
-    cBxTypeObjNode() {}
-    cBxTypeObjNode(const int bucket, const int type);
-    cBxTypeObjNode(const int bucket, cBxReplayFrame* data);
-    virtual ~cBxTypeObjNode();
-    virtual void update() {}
-    virtual void render() {}
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual int shouldRebound() { return ObjNodeType != 0; }
-    virtual int func_0017DD98() { return 0; }
-
-    bool func_0017DD78() { return (ObjNodeType >> 8) & 1; }
-    bool func_0017DD88(int type) { return ObjNodeType == type; }
-};
-
-// The base of the world's objects that update each frame (cBxSortObjNodeState). Size 0x28. Its retail vtable
-// (0x00386460) adds no slots.
-class cBxSortObjNode : public cBxTypeObjNode, public cBxSortObjNodeState {
-public:
-    cBxSortObjNode(const int bucket, const int type);
-    cBxSortObjNode(const int bucket, cBxReplayFrame* data);
-    virtual ~cBxSortObjNode();
-    virtual void update() {}
-    virtual void render() {}
-    virtual bool compare(cBxObjNode* node) const { return SortIndex <= node->getSortIndex(); }
-    virtual bool equal(cBxObjNode* node) const { return SortIndex == node->getSortIndex(); }
-    virtual unsigned int getSortIndex() const { return SortIndex; }
-    virtual unsigned int getSectionId() { return SectionId; }
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-
-    static void init()
-    {
-        ObjNodeSortIndex = 1;
-        ObjNodeNoSortIndex = 1;
-    }
-    static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
-    static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
-
-    // The next index of a node that is sorted, and of the dead nodes (type 5), which are numbered apart.
-    static unsigned int ObjNodeSortIndex;
-    static unsigned int ObjNodeNoSortIndex;
-};
-
 // Keeps the nodes in buckets (the SSX 3 decomp's cBucketMan). Each bucket has a main list (Head..Tail) and a
 // list of nodes waiting to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0x8.
 class cBucketMan {
@@ -172,5 +123,51 @@ public:
 
 // The one bucket manager.
 extern cBucketMan gBucketMan;
+
+// A node with a type (cBxTypeObjNodeState). Size 0x18. Retail's vtable (0x003864C0) adds two slots to
+// cBxObjNode's.
+class cBxTypeObjNode : public cBxObjNode, public cBxTypeObjNodeState {
+public:
+    cBxTypeObjNode() {}
+    cBxTypeObjNode(const int bucket, const int type);
+    cBxTypeObjNode(const int bucket, cBxReplayFrame* data);
+    virtual ~cBxTypeObjNode() {}
+    virtual void update() {}
+    virtual void render() {}
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual int shouldRebound() { return ObjNodeType != 0; }
+    virtual int func_0017DD98() { return 0; }
+
+    bool func_0017DD88(int type) { return ObjNodeType == type; }
+    bool func_0017DD78() { return (ObjNodeType >> 8) & 1; }
+};
+
+// The base of the world's objects that update each frame (cBxSortObjNodeState). Size 0x28. Its retail vtable
+// (0x00386460) adds no slots.
+class cBxSortObjNode : public cBxTypeObjNode, public cBxSortObjNodeState {
+public:
+    cBxSortObjNode(const int bucket, const int type);
+    cBxSortObjNode(const int bucket, cBxReplayFrame* data);
+    virtual ~cBxSortObjNode() {}
+    virtual void update() {}
+    virtual void render() {}
+    virtual bool compare(cBxObjNode* node) const { return SortIndex <= node->getSortIndex(); }
+    virtual bool equal(cBxObjNode* node) const { return SortIndex == node->getSortIndex(); }
+    virtual unsigned int getSortIndex() const { return SortIndex; }
+    virtual unsigned int getSectionId() { return SectionId; }
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+
+    static void init()
+    {
+        ObjNodeSortIndex = 1;
+        ObjNodeNoSortIndex = 1;
+    }
+    static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
+    static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
+
+    // The next index of a node that is sorted, and of the dead nodes (type 5), which are numbered apart.
+    static unsigned int ObjNodeSortIndex;
+    static unsigned int ObjNodeNoSortIndex;
+};
 
 #endif /* BX_BXOBJNODE_H */

@@ -9,6 +9,7 @@ struct tAIUnknown37CD70 {
 };
 
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "ai/ai.h"
 #include "math/eamath.h"
 #include "bx/bxutil.h"
@@ -516,21 +517,5 @@ INCLUDE_ASM("_Unknown/tu_00168720", _GLOBAL_$D$D_0032ECF0);
 INCLUDE_ASM("_Unknown/tu_00168720", _GLOBAL_$I$D_0032ECF0);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169DF8__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it came from there, otherwise to REAL.
-void func_00169DF8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 #include "_Unknown/tu_00168720_data.inc"

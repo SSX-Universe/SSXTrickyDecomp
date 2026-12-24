@@ -2,7 +2,7 @@
 #ifndef AI_BOARDERHANDLER_H
 #define AI_BOARDERHANDLER_H
 // No #pragma interface here: in retail the units that include this header keep the name strings of its classes (for
-// _Unknown/tu_00114C00 those before cAIState's at 0x365040). They give the order of the classes: the motions and
+// ai/aistate those before cAIState's at 0x365040). They give the order of the classes: the motions and
 // controls stand in the reverse of their declaration, their states in the order of theirs.
 
 #include "ai/ai.h"
@@ -25,10 +25,8 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
-// Descriptive name: the product of two rotations.
-tquat multiplyQuat(const tquat& a, const tquat& b); // the product a * b, as multiplyQuats
-// Descriptive name: a vector times a number.
-t3Vector scaled(const t3vect& v, float scale);
+tquat func_001230F0(const tquat& a, const tquat& b); // the product a * b, as multiplyQuats
+t3Vector func_00123208(const t3vect& v, float scale);
 
 // The saved states. Each derives from cReplayRecordHeader (their type info).
 class cAirMotionState : public cReplayRecordHeader {
@@ -620,11 +618,11 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void _setMotionState(int state);
-    void _setControlState(int state);
+    void _setControlState(eControlState state);
     void loseMotionState(int next);
     void gainMotionState(int previous);
-    void loseControlState(int next);
-    void gainControlState(int previous);
+    void loseControlState(eControlState next);
+    void gainControlState(eControlState previous);
     void resolveMotion();
     void updateControl(const tControlCmd& cmd);
     // Descriptive name: draws what goes with the rider: the trails, the displays above him and his shadow.

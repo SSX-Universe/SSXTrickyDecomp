@@ -7,9 +7,8 @@
 #include "math/vector.h"
 #include "object/counternode.h"
 #include "object/nodereplay.h"
+#include "render/graphicstypes.h"
 #include "replay/recordheader.h"
-
-struct tRGB;
 
 // Four floats a script gives (unnamed; nothing in this unit reads them).
 struct tUnknown1FA108 {
@@ -32,7 +31,7 @@ struct tAIUnknownRef80;
 class cUnknown2514C0 {
 public:
     cUnknown2514C0() { Segment = 0; }
-    ~cUnknown2514C0();
+    ~cUnknown2514C0() {}
     void init(int index);
     // Descriptive name: Goes forward to the segment that holds the distance.
     tAIUnknownRef80* findSegmentForward(float distance);
@@ -106,10 +105,10 @@ public:
     // Descriptive name: Updates the pose with this index.
     void updatePose(int index, t4Vector* direction, float distance);
     void func_001FAAD0(t4Vector* direction);
-    // Descriptive name: Sets the colour of the node.
-    void setColour(const tRGB& colour); // sets the colour the path is drawn in
     // Descriptive name: Sets the speed along the path.
-    void setSpeed(float speed); // in units a second
+    void setSpeed(float speed) { Speed = speed / 60.0f; } // in units a second
+    // Descriptive name: Sets the colour the path is drawn in.
+    void setColour(const tRGB& colour) { Unknown54 = tUnknown1FA108(1.0f, colour.R, colour.G, colour.B); }
 
     /* 0x64 */ cUnknown2514C0 Path;
     /* 0x78 */ tInstanceRecord* Instance;

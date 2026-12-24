@@ -15,9 +15,15 @@ The same measure as the SSX 3 decomp's progress graph (its scripts/matching_repo
 
     python3 tools/name_progress.py      prints the figures (needs MATCHING.md)
 tools/matching_report.py draws them on doc/progress.svg.
+Sony's SDK, the compiler's runtime and the C library aren't counted (tools/not_counted.py): neither their functions, nor their
+data, nor a variable that only their code refers to.
 """
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import not_counted
 
 ROOT = Path(__file__).resolve().parent.parent
 SYMBOL_FILES = [ROOT / "config" / "us" / f for f in
@@ -80,23 +86,27 @@ def variable_names():
     def in_data(a):
         return any(lo <= a < hi for lo, hi in DATA_SECTIONS)
 
-    refs = set()
+    refs, elsewhere = set(), set()                 # what counted code refers to, and what only the libraries do
+    libraries = set(not_counted.units())
     sym = re.compile(r"%(?:hi|lo|gp_rel)\(([^)+]+)")
     gp_off = re.compile(r"(-?0x[0-9A-Fa-f]+)\(\$gp\)|\$gp, (-?0x[0-9A-Fa-f]+)")
     for path in (ROOT / "asm").rglob("*.s"):
         if path.parent.name == "data":
             continue                               # the data files themselves: labels, not references
+        into = elsewhere if library_file(path, libraries) else refs
         text = path.read_text(errors="replace")
         for m in sym.finditer(text):
             n = m.group(1).strip()
             a = int(n[2:], 16) if re.match(r"D_[0-9A-Fa-f]{8}$", n) else by_name.get(n)
             if a is not None:
-                refs.add(a)
+                into.add(a)
         for m in gp_off.finditer(text):
-            refs.add((GP + int(m.group(1) or m.group(2), 16)) & 0xFFFFFFFF)
+            into.add((GP + int(m.group(1) or m.group(2), 16)) & 0xFFFFFFFF)
 
     objects = set()
-    for a in refs | set(names):
+    for a in refs | (set(names) - (elsewhere - refs)):
+        if not_counted.data(a):
+            continue
         if in_data(a):
             objects.add(next((lo for lo, hi in sized if lo <= a < hi), a))
         elif RODATA[0] <= a < RODATA[1] and a in names and not PLACEHOLDER_DATA.match(names[a]):
@@ -105,13 +115,22 @@ def variable_names():
     return len(named), sum(1 for n in named if created(n, descriptive)), len(objects)
 
 
+def library_file(path, libraries):
+    """Whether a file under asm/ holds code that isn't counted"""
+    parts = path.relative_to(ROOT / "asm").parts
+    if parts[0] in ("bx", "lib"):                  # the gaps with no source file, all of them such code
+        m = re.fullmatch(r"text_([0-9A-F]{8})\.s", parts[-1])
+        return not m or not_counted.owner(int(m.group(1), 16)) is not None
+    return "/".join(parts[1:-1]) in libraries
+
+
 def report_functions():
     """The mangled names of MATCHING.md's functions can't be read back from it (it shows demangled names), so
     this uses the report's own rows when called from matching_report.py; standalone, the symbol files' functions."""
     out = []
     for line in symbol_lines():
         m = ENTRY.match(line)
-        if m and "type:func" in m.group(3).replace(" ", ""):
+        if m and "type:func" in m.group(3).replace(" ", "") and not not_counted.owner(int(m.group(2), 16)):
             out.append(m.group(1))
     return out
 

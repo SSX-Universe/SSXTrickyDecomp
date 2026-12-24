@@ -1,7 +1,4 @@
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "railmannode.h"
-#endif
 #include "object/railmannode.h"
 #include "string.h"
 #include <stdio.h>
@@ -3440,74 +3437,30 @@ INCLUDE_RODATA("object/railmannode", D_0036DC38);
 INCLUDE_ASM("object/railmannode", __tf19cCollideEmitterNode);
 
 INCLUDE_ASM("object/railmannode", readFromReplayFrame__11cCameraNodeP14cBxReplayFrame);
-#ifdef SKIP_ASM
-void cCameraNode::readFromReplayFrame(cBxReplayFrame* data)
-{
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cCameraNodeP14cBxReplayFrame);
-#ifdef SKIP_ASM
-void cCameraNode::writeToReplayFrame(cBxReplayFrame* data)
-{
-}
-#endif
 
-INCLUDE_ASM("object/railmannode", getFocalLength__C16cCameraNodeStateRf);
-#ifdef SKIP_ASM
-void cCameraNodeState::getFocalLength(float& focalLength) const
-{
-    focalLength = Frame.Vals[11];
-}
-#endif
+INCLUDE_ASM("object/railmannode", getFocalLength__C11cCameraNodeRf);
 
-INCLUDE_ASM("object/railmannode", getAngles__C16cCameraNodeStateR8t3Vector);
-#ifdef SKIP_ASM
-void cCameraNodeState::getAngles(t3Vector& angles) const
-{
-    Frame.getAngles(angles);
-}
-#endif
+INCLUDE_ASM("object/railmannode", getAngles__C11cCameraNodeR8t3Vector);
 
-INCLUDE_ASM("object/railmannode", getPosition__C16cCameraNodeStateR8t4Vector);
-#ifdef SKIP_ASM
-void cCameraNodeState::getPosition(t4Vector& position) const
-{
-    Frame.getPosition(position);
-}
-#endif
+INCLUDE_ASM("object/railmannode", getPosition__C11cCameraNodeR8t4Vector);
 
 INCLUDE_ASM("object/railmannode", render__11cCameraNode);
-#ifdef SKIP_ASM
-void cCameraNode::render()
-{
-}
-#endif
 
-void func_001493C8()
-{
-}
+INCLUDE_ASM("object/railmannode", func_001493C8__11cCameraNode);
 
-void func_001493D0()
-{
-}
+INCLUDE_ASM("object/railmannode", func_001493D0__11cCameraNode);
 
-void func_001493D8()
-{
-}
+INCLUDE_ASM("object/railmannode", func_001493D8__11cCameraNode);
 
-void func_001493E0()
-{
-}
+INCLUDE_ASM("object/railmannode", func_001493E0__11cCameraNode);
 
 INCLUDE_RODATA("object/railmannode", D_0036DC58);
 
 INCLUDE_ASM("object/railmannode", __tf11cCameraNode);
 
 INCLUDE_ASM("object/railmannode", _$_16cCameraNodeState);
-#ifdef SKIP_ASM
-cCameraNodeState::~cCameraNodeState() {}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DC78);
 
@@ -3524,33 +3477,18 @@ INCLUDE_RODATA("object/railmannode", D_0036DCC8);
 INCLUDE_ASM("object/railmannode", __tf13cMeshAnimNode);
 
 INCLUDE_ASM("object/railmannode", _$_13cCrowdBoxNode);
-#ifdef SKIP_ASM
-cCrowdBoxNode::~cCrowdBoxNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DCE8);
 
 INCLUDE_ASM("object/railmannode", __tf13cCrowdBoxNode);
 
 INCLUDE_ASM("object/railmannode", _$_13cDebounceNode);
-#ifdef SKIP_ASM
-cDebounceNode::~cDebounceNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DD08);
 
 INCLUDE_ASM("object/railmannode", __tf13cDebounceNode);
 
 INCLUDE_ASM("object/railmannode", _$_12cCrackedNode);
-#ifdef SKIP_ASM
-cCrackedNode::~cCrackedNode()
-{
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", __tf12cCrackedNode);
 
@@ -3563,56 +3501,26 @@ INCLUDE_RODATA("object/railmannode", D_0036DD58);
 INCLUDE_ASM("object/railmannode", __tf10cFenceNode);
 
 INCLUDE_ASM("object/railmannode", _$_20cUVScrollTexFlipNode);
-#ifdef SKIP_ASM
-cUVScrollTexFlipNode::~cUVScrollTexFlipNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DD78);
 
 INCLUDE_ASM("object/railmannode", __tf20cUVScrollTexFlipNode);
 
 INCLUDE_ASM("object/railmannode", _$_12cTexFlipNode);
-#ifdef SKIP_ASM
-cTexFlipNode::~cTexFlipNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DDA0);
 
 INCLUDE_ASM("object/railmannode", __tf12cTexFlipNode);
 
 INCLUDE_ASM("object/railmannode", _$_8cTexFlip);
-#ifdef SKIP_ASM
-cTexFlip::~cTexFlip()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DDC0);
 
 INCLUDE_ASM("object/railmannode", __tf8cTexFlip);
 
-INCLUDE_ASM("object/railmannode", clearUVScrollDrawn__Fv);
-#ifdef SKIP_ASM
-// Descriptive name: marks every scrolled model as not yet drawn this frame.
-void clearUVScrollDrawn()
-{
-    for (int i = 0; i < 128; i++) {
-        gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
-    }
-}
-#endif
+INCLUDE_ASM("object/railmannode", clearUVScrollDrawn__13cUVScrollNode);
 
-INCLUDE_ASM("object/railmannode", clearUVScrollModels__Fv);
-#ifdef SKIP_ASM
-void clearUVScrollModels()
-{
-    MEM_fill(gUVScrollModelUses, 0, sizeof(gUVScrollModelUses));
-}
-#endif
+INCLUDE_ASM("object/railmannode", clearUVScrollModels__13cUVScrollNode);
 
 INCLUDE_ASM("object/railmannode", __tf13cUVScrollNode);
 
@@ -3624,39 +3532,24 @@ struct tObjectUnknown149EF8 {
     /* 0x4 */ int Unknown4;
 };
 
-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is func_001108D8
-t4Vector& func_001108D8(t4Vector& a, const t4Vector& b);
+t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is addTo
+// Descriptive name: adds a vector to another one.
+t4Vector& addTo(t4Vector& a, const t4Vector& b);
 #endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DDF0);
 
 INCLUDE_ASM("object/railmannode", __tf11cZBoostNode);
 
-INCLUDE_ASM("object/railmannode", func_00149B60__Fii);
-#ifdef SKIP_ASM
-void func_00149B60(int index, int value)
-{
-    D_0031D338[index] = value;
-}
-#endif
+INCLUDE_ASM("object/railmannode", func_00149B60__17cTubeEndBoostNodeii);
 
 INCLUDE_ASM("object/railmannode", _$_17cTubeEndBoostNode);
-#ifdef SKIP_ASM
-cTubeEndBoostNode::~cTubeEndBoostNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DE10);
 
 INCLUDE_ASM("object/railmannode", __tf17cTubeEndBoostNode);
 
 INCLUDE_ASM("object/railmannode", _$_16cRandomBoostNode);
-#ifdef SKIP_ASM
-cRandomBoostNode::~cRandomBoostNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DE38);
 
@@ -3667,18 +3560,8 @@ INCLUDE_RODATA("object/railmannode", D_0036DE60);
 INCLUDE_ASM("object/railmannode", __tf13cLapBoostNode);
 
 INCLUDE_ASM("object/railmannode", boostEnd__10cBoostNode);
-#ifdef SKIP_ASM
-void cBoostNode::boostEnd()
-{
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", boostStart__10cBoostNode);
-#ifdef SKIP_ASM
-void cBoostNode::boostStart()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DE80);
 
@@ -3689,71 +3572,24 @@ INCLUDE_RODATA("object/railmannode", D_0036DEA0);
 INCLUDE_ASM("object/railmannode", __tf9cRailNode);
 
 INCLUDE_ASM("object/railmannode", _$_10cTimerNode);
-#ifdef SKIP_ASM
-cTimerNode::~cTimerNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DEC0);
 
 INCLUDE_ASM("object/railmannode", __tf10cTimerNode);
 
 INCLUDE_ASM("object/railmannode", func_0013B7C0__11cRollerNode);
-#ifdef SKIP_ASM
-void cRollerNode::func_0013B7C0()
-{
-    StateUnknown80 = 0;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0013B7C8__11cRollerNode);
-#ifdef SKIP_ASM
-void cRollerNode::func_0013B7C8()
-{
-    StateUnknown80 = 1;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0013B7D0__11cRollerNode);
-#ifdef SKIP_ASM
-int cRollerNode::func_0013B7D0()
-{
-    return StateUnknown80;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149E30__11cRollerNode);
-#ifdef SKIP_ASM
-float cRollerNode::func_00149E30()
-{
-    return Elast;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149E38__11cRollerNode);
-#ifdef SKIP_ASM
-float cRollerNode::func_00149E38()
-{
-    return Mass;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149E40__11cRollerNode);
-#ifdef SKIP_ASM
-bxSphereTree* cRollerNode::func_00149E40()
-{
-    return &Unknown150;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", loseFocus__11cRollerNode);
-#ifdef SKIP_ASM
-void cRollerNode::loseFocus()
-{
-    delete this;
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DEE0);
 
@@ -3783,10 +3619,9 @@ bool func_00149EF8(const tObjectUnknown149EF8* object, int value)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", multiplied__FRC5tquatT0);
+INCLUDE_ASM("object/railmannode", func_00149F08__FRC5tquatT0);
 #ifdef SKIP_ASM
-// Descriptive name: the product of two rotations.
-tquat multiplied(const tquat& a, const tquat& b)
+tquat func_00149F08(const tquat& a, const tquat& b)
 {
     tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
             a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
@@ -3814,7 +3649,7 @@ INCLUDE_ASM("object/railmannode", func_0014A038__FR8t4VectorRC8t4Vector);
 #ifdef SKIP_ASM
 void func_0014A038(t4Vector& a, const t4Vector& b)
 {
-    func_001108D8(a, b);
+    addTo(a, b);
 }
 #endif
 
@@ -3899,11 +3734,10 @@ INCLUDE_ASM("object/railmannode", __tf16cCameraNodeState);
 
 INCLUDE_ASM("object/railmannode", __tf24cCollideEmitterNodeState);
 
-INCLUDE_ASM("object/railmannode", addTo__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("object/railmannode", func_0014A9F8__FR8t4VectorRC8t4Vector);
 #ifdef SKIP_ASM
 // vector.h's operator+= as a function of its own.
-// Descriptive name: adds a vector to another one.
-t4Vector& addTo(t4Vector& a, const t4Vector& b)
+t4Vector& func_0014A9F8(t4Vector& a, const t4Vector& b)
 {
     a += b;
     return a;

@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import matching_report as mr
+import not_counted
 
 
 def main():
@@ -18,7 +19,8 @@ def main():
     os.chdir(mr.ROOT)
     units = json.loads(mr.OBJDIFF_JSON.read_text())["units"]
     no_src = {u["name"] for u in units if "base_path" not in u}
-    rows = [r for r in mr.collect(units) if r[0] not in no_src]
+    left_out = no_src | set(not_counted.units())       # as MATCHING.md does
+    rows = [r for r in mr.collect(units) if r[0] not in left_out]
     total, tb = len(rows), sum(r[3] for r in rows)
     for status in ("Matching", "Partial", "Not started"):
         n = sum(1 for r in rows if r[4] == status)

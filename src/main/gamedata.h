@@ -327,6 +327,8 @@ public:
     // Descriptive names; inline in the HUD's constructor.
     int getCourse() const { return Unknown31C; }
     int getMode() const { return Unknown320; }
+    // Descriptive name. Inline in cBoarder::resetToPath: in place it falls from 100% to 46.9%.
+    int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
     /* 0x004 */ tAIUnknownEntry Entries[6];

@@ -38,6 +38,13 @@ inline void cAnimObjectNode::func_0019AAB0()
         }
     }
 }
+
+inline bool cAnimObjectNode::func_0019AA18()
+{
+    t4Vector min(Instance->m_fvMin, 1.0f);
+    t4Vector max(Instance->m_fvMax, 1.0f);
+    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
@@ -716,10 +723,6 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_0019AA18__15cAnimObjectNode);
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AAB0__15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_16cAnimTexFlipNode);
-#ifdef SKIP_ASM
-cAnimTexFlipNode::~cAnimTexFlipNode()
-{}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C358);
 
@@ -738,38 +741,16 @@ INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C780);
 INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimComboNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_14cAnimDeltaNode);
-#ifdef SKIP_ASM
-cAnimDeltaNode::~cAnimDeltaNode()
-{}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7A8);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimDeltaNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", getFrameCount__15cAnimObjectNode);
-#ifdef SKIP_ASM
-int cAnimObjectNode::getFrameCount()
-{
-    return FrameCount;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", setPosition__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
-#ifdef SKIP_ASM
-void cAnimObjectNode::setPosition(const t4Vector& center, const t3Vector& value)
-{
-    func_00199CC8(center, value);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0013B7B0__15cAnimObjectNode);
-#ifdef SKIP_ASM
-int cAnimObjectNode::func_0013B7B0()
-{
-    return Bounds != 0;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7D0);
 

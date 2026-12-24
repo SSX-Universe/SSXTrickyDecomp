@@ -16,7 +16,7 @@ void cSitAndWaitControl::update(const tControlCmd& cmd)
         }
         Unknown46C0.play(0x1FE, 0, 5);
         setMotionState(6);
-        setControlState(0x12);
+        setControlState(CS_GetupFromSit);
     }
 }
 #endif
@@ -30,7 +30,7 @@ void cGetupFromSitControl::update(const tControlCmd& cmd)
         if (id != 0x221) {
             Unknown46C0.play(0x221, 0, 5);
         }
-        setControlState(3);
+        setControlState(CS_Cruise);
         setMotionState(2);
         cBoarder* rider = this;
         rider->Velocity += rider->Unknown180 * 416.66666f;
