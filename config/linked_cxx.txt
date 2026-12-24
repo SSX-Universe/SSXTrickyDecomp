@@ -187,3 +187,4 @@ snd/mix/smixer
 _Unknown/tu_002D65F0
 _Unknown/tu_001FF6F0
 sound/sndplayopts
+sound/monitor
