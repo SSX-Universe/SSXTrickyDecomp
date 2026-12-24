@@ -138,6 +138,22 @@ enum tCharacterPlace {
     kCharacterPlace_JP,
     kCharacterPlace_Zoe,
     kCharacterPlace_Moby,
+    kNumCharacterPlaces,
+};
+
+// The places of the venue select screen, in the order of kFrontEndVenueOrder (fe/fe3dscene).
+enum tVenuePlace {
+    kVenuePlace_Garibaldi,
+    kVenuePlace_Snowdream,
+    kVenuePlace_ElysiumAlps,
+    kVenuePlace_Mesablanca,
+    kVenuePlace_MerquryCity,
+    kVenuePlace_TokyoMegaplex,
+    kVenuePlace_AlohaIceJam,
+    kVenuePlace_Alaska,
+    kVenuePlace_Untracked,
+    kVenuePlace_Pipedream,
+    kNumVenuePlaces,
 };
 
 // The numbers of kFrontEndCameraScripts, after the names of their shapes. A script for each character or venue has the number of
@@ -265,9 +281,9 @@ public:
     // Descriptive name: moves the camera to the rider for their menu.
     void showCharacterToModify(char index);
     // Descriptive name: moves the camera for the choice of a board, or back.
-    void moveForBoard(int flag);
+    void moveForBoard(int back);
     // Descriptive name: moves the camera for the choice of an outfit, or back.
-    void moveForBody(int flag);
+    void moveForBody(int back);
     // Descriptive name: moves the camera to one of the front end's places.
     int goToPlace(int value); // tFE3DCameraPlace
     // Descriptive name: moves the camera left to the venue.
@@ -289,7 +305,7 @@ public:
     /* 0xC0 */ cFE3DCameraScripted Scripted;
     /* 0x180 */ int Place; // a tFE3DCameraPlace
     /* 0x184 */ char CharacterPlace; // a tCharacterPlace
-    /* 0x185 */ char VenuePlace;
+    /* 0x185 */ char VenuePlace; // a tVenuePlace
 };
 
 #endif /* FE_FE3DANIM_H */

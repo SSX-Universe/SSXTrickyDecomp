@@ -1098,19 +1098,20 @@ cFE3DState* cFE3DStateOptions::createNextState()
     if (Page != kOptionsPage_MemoryCard) {
         return 0;
     }
-    int second = 0;
-    int first = 0;
+    int save = 0;
+    int fileType = 0;
     switch (Pages[kOptionsPage_MemoryCard].Menu->Selected->ID) {
     case kMemoryOption_SaveGameOptions:
-        second = 1; // and the first too
+        save = 1;
+        // falls through
     case kMemoryOption_LoadGameOptions:
-        first = 1;
+        fileType = 1;
         break;
     case kMemoryOption_LoadReplay:
-        first = 0;
+        fileType = 0;
         break;
     }
-    return new ("cFEStateMCOverlay", MEMF_FROMTOP) cFEStateMCOverlay(first, second);
+    return new ("cFEStateMCOverlay", MEMF_FROMTOP) cFEStateMCOverlay(fileType, save);
 }
 #endif
 

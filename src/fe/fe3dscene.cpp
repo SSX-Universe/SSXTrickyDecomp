@@ -33,6 +33,7 @@
 #include "render/fogman.h"
 #include "bx/asyncbigfile.h"
 #include "render/pictureman.h"
+#include "render/picturefiles.h"
 #include "bx/bxobjnode.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
@@ -926,7 +927,7 @@ void cFE3D::Init()
     new ("FogMan", 0) cFogObjMan(4);
     cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     markLoadStep("Init FE Shapes");
-    cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
+    cAppMan::TheAppMan->Pictures->loadFrontEndPictures(kPictureFile_FrontEnd, 0);
     markLoadStep("Load FE ShapeFile");
     cAppMan::TheAppMan->Pictures->createSpareTextures();
     markLoadStep("Trick Book");

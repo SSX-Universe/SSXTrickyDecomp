@@ -121,7 +121,7 @@ int isRightKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isLowerRKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 'r'.
+// Descriptive name.
 int isLowerRKey(const int* key)
 {
     return *key == 'r';
@@ -130,7 +130,7 @@ int isLowerRKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isUpperRKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 'R'.
+// Descriptive name.
 int isUpperRKey(const int* key)
 {
     return *key == 'R';
@@ -139,7 +139,7 @@ int isUpperRKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isLowerLKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 'l'.
+// Descriptive name.
 int isLowerLKey(const int* key)
 {
     return *key == 'l';
@@ -148,7 +148,7 @@ int isLowerLKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isUpperLKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 'L'.
+// Descriptive name.
 int isUpperLKey(const int* key)
 {
     return *key == 'L';
