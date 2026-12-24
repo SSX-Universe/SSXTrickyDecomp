@@ -2,8 +2,8 @@
 #define UTIL_SURFPROP_H
 
 // The kinds of surface a rider can be on, with SSX 3's names (its numbers differ). 1 to 5 have the values SSX 3 gives them in
-// initSurfaces; 12 to 14 are the ones with the board sounds WOOD, METAL and GLASS (data/config/snow.inf). The others aren't
-// known.
+// initSurfaces; 12 to 14 are inferred: the surfaces with the board sounds WOOD, METAL and GLASS (data/config/snow.inf).
+// The others aren't known.
 enum eSurfaceType {
     eST_Undefined = -1,
     eST_Snow_Packed = 1,
