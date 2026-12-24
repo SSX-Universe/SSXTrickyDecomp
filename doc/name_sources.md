@@ -748,4 +748,9 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00202520` | `src/animation/skelsequence` | descriptive | cSkelSequence and cBoarderSkeleton |
 | `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
 | `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
+| `tu_002008F8` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame |
+| `tu_00179238` | `src/input/inputmap` | descriptive | cInput's table of controls: setDefaults, the tests and the setters; perhaps part of input/input |
 | `tu_00105BC0` | `src/ai/control/gatecontrol` | real | joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol |
+| `tu_00200390` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, there a method of cGame; joined |
+| `tu_002086D8` | `src/sound/asyncsys` | real | SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined |
+| `tu_001C7290` | `src/object/objnodes` | descriptive | the draw function of the game, with the nodes for terrain, models and sky; joined |

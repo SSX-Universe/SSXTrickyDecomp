@@ -3,9 +3,9 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
-#include "object/railmannode.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
+#include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
 #include "render/particle.h"
 #include "realmem.h"
@@ -14,8 +14,15 @@
 #include "render/bxps2tex.h"
 
 // Descriptive name: The graphics blend mode of each blend mode of a particle effect.
-extern const int kParticleBlendModes[]; // blend modes
+// Static: retail's stands behind the type names, where GCC writes a file's static constants.
+static const int kParticleBlendModes[8] = {
+    5, 3, 2, 1, 4, 0, 6, 7,
+};
 #endif
+
+INCLUDE_RODATA("render/particle", D_00392CB8);
+
+INCLUDE_RODATA("render/particle", kParticleBlendModes);
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 #ifdef SKIP_ASM
@@ -460,8 +467,3 @@ void tNodeEffect::readFromReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("render/particle", func_001D8DC0);
 
 INCLUDE_ASM("render/particle", func_001D8DF0__FPv);
-
-// Blend modes.
-extern const int kParticleBlendModes[8] = {
-    5, 3, 2, 1, 4, 0, 6, 7,
-};
