@@ -2,6 +2,10 @@
 #include "_Unknown/tu_002307F0.h"
 #include "ai/boarderhandler.h"
 #include "bx/bxutil.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00102FB0", gainFocus__14cCruiseControli);
 #ifdef SKIP_ASM
@@ -629,4 +633,92 @@ void cPrewindControl::loseFocus(int next)
     cBoarder* rider = this;
     rider->Brake.clear();
 }
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00102FB0", playPrewindAnim__15cPrewindControl);
+#ifdef SKIP_ASM
+// Starts the animation for the direction of the prewind, one column for each value of Unknown1DC.
+void cPrewindControl::playPrewindAnim()
+{
+    int animations[9][5] = {
+        { 0x218, 0x218, 0x218, 0x261, 0x260 },
+        { 0x220, 0x262, 0x262, 0x268, 0x26C },
+        { 0x21C, 0x21C, 0x21C, 0x268, 0x26C },
+        { 0x21A, 0x264, 0x264, 0x266, 0x26B },
+        { 0x21B, 0x21B, 0x21B, 0x269, 0x26D },
+        { 0x21E, 0x21E, 0x21E, 0x268, 0x26C },
+        { 0x219, 0x265, 0x265, 0x267, 0x26A },
+        { 0x21D, 0x21D, 0x21D, 0x269, 0x26D },
+        { 0x21F, 0x263, 0x263, 0x269, 0x26D },
+    };
+    float angle;
+    if (Unknown1B4) {
+        angle = EA::Math::fATan2(-Unknown22C.X, -Unknown220.X);
+    } else {
+        angle = EA::Math::fATan2(Unknown22C.X, Unknown220.X);
+    }
+    if (Unknown22C.X == 0.0f && Unknown220.X == 0.0f) {
+        Unknown46C0.play(animations[0][Unknown1DC], 0, 5);
+    } else if (EA::Math::fAbs(angle) > 2.7488935f) {
+        Unknown46C0.play(animations[1][Unknown1DC], 0, 5);
+    } else if (angle > 1.9634954f) {
+        Unknown46C0.play(animations[2][Unknown1DC], 0, 5);
+    } else if (angle > 1.1780972f) {
+        Unknown46C0.play(animations[3][Unknown1DC], 0, 5);
+    } else if (angle > 0.3926991f) {
+        Unknown46C0.play(animations[4][Unknown1DC], 0, 5);
+    } else if (angle < -1.9634954f) {
+        Unknown46C0.play(animations[5][Unknown1DC], 0, 5);
+    } else if (angle < -1.1780972f) {
+        Unknown46C0.play(animations[6][Unknown1DC], 0, 5);
+    } else if (angle < -0.3926991f) {
+        Unknown46C0.play(animations[7][Unknown1DC], 0, 5);
+    } else {
+        Unknown46C0.play(animations[8][Unknown1DC], 0, 5);
+    }
+}
+#endif
+
+INCLUDE_RODATA("_Unknown/tu_00102FB0", D_0035FEC0);
+
+INCLUDE_RODATA("_Unknown/tu_00102FB0", D_0035FED0);
+
+INCLUDE_ASM("_Unknown/tu_00102FB0", slidePrewind__15cPrewindControlfiP13tBoarderValuef);
+#ifdef SKIP_ASM
+void cPrewindControl::slidePrewind(float target, int flip, tBoarderValue* value, float rate)
+{
+    if (flip) {
+        target = -target;
+    }
+    value->RateSlide(target, rate * EA::Math::fAbs(target - value->X) *
+                                 (Unknown464->Unknown0E[10] * 0.32901537f * (1.0f / 255.0f) + 0.8124317f));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00102FB0", writeToReplayFrame__15cPrewindControlP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cPrewindControl::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    cPrewindControlState& state = *this;
+    state.StateMarker = 0xDEADBF12;
+    state.StateSize = sizeof(cPrewindControlState);
+    frame->write(reinterpret_cast<const char*>(&state), sizeof(cPrewindControlState));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00102FB0", readFromReplayFrame__15cPrewindControlP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cPrewindControl::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    cPrewindControlState& state = *this;
+    frame->read(reinterpret_cast<char*>(&state), sizeof(cPrewindControlState));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00102FB0", _GLOBAL_$I$gainFocus__14cCruiseControli);
+
+INCLUDE_ASM("_Unknown/tu_00102FB0", func_00105B90__FfRC8t4Vector);
+#ifdef SKIP_ASM
+// A second copy of __ml__FfRC8t4Vector, probably of the same inline function.
+t4Vector func_00105B90(float scale, const t4Vector& a) { return a * scale; }
 #endif
