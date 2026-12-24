@@ -7,19 +7,15 @@
 
 // Descriptive name: fills a vertex with its place in the texture, its colour (0 to 1, in the vertex 0 to 128) and its place on
 // the screen.
-#define SET_VERTEX_RGBA(vertex, u, v, r, g, b, a, x, y) \
+#define SET_VERTEX(vertex, u, v, colour, x, y) \
     (vertex).U = (u); \
     (vertex).V = (v); \
     (vertex).Q = 1.0f; \
-    (vertex).R = static_cast<int>((r) * 128.0f); \
-    (vertex).G = static_cast<int>((g) * 128.0f); \
-    (vertex).B = static_cast<int>((b) * 128.0f); \
-    (vertex).A = static_cast<int>((a) * 128.0f); \
+    (vertex).R = static_cast<int>((colour).R * 128.0f); \
+    (vertex).G = static_cast<int>((colour).G * 128.0f); \
+    (vertex).B = static_cast<int>((colour).B * 128.0f); \
+    (vertex).A = static_cast<int>((colour).A * 128.0f); \
     (vertex).Position = t4Vector((x), (y), Depth, 1.0f)
-
-// Descriptive name: the same with a tARGB.
-#define SET_VERTEX(vertex, u, v, colour, x, y) \
-    SET_VERTEX_RGBA(vertex, u, v, (colour).R, (colour).G, (colour).B, (colour).A, x, y)
 
 INCLUDE_ASM("render/2drender", __9c2DRender);
 #ifdef SKIP_ASM
@@ -64,19 +60,19 @@ void c2DRender::drawRect(float x, float y, float w, float h, const tARGB& topLef
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawTexturedRect__9c2DRenderffffRC6tVec4FT5T5T5ffff);
+INCLUDE_ASM("render/2drender", drawTexturedRect__9c2DRenderffffRC5tARGBT5T5T5ffff);
 #ifdef SKIP_ASM
-void c2DRender::drawTexturedRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
-                                 const tVec4F& bottomLeft, const tVec4F& bottomRight,
+void c2DRender::drawTexturedRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
+                                 const tARGB& bottomLeft, const tARGB& bottomRight,
                                  float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
     tBxVertex verts[4];
-    SET_VERTEX_RGBA(verts[0], left, top, topLeft.Y, topLeft.Z, topLeft.W, topLeft.X, x, y);
-    SET_VERTEX_RGBA(verts[1], right, top, topRight.Y, topRight.Z, topRight.W, topRight.X, x2, y);
-    SET_VERTEX_RGBA(verts[2], left, bottom, bottomLeft.Y, bottomLeft.Z, bottomLeft.W, bottomLeft.X, x, y2);
-    SET_VERTEX_RGBA(verts[3], right, bottom, bottomRight.Y, bottomRight.Z, bottomRight.W, bottomRight.X, x2, y2);
+    SET_VERTEX(verts[0], left, top, topLeft, x, y);
+    SET_VERTEX(verts[1], right, top, topRight, x2, y);
+    SET_VERTEX(verts[2], left, bottom, bottomLeft, x, y2);
+    SET_VERTEX(verts[3], right, bottom, bottomRight, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
@@ -186,19 +182,19 @@ void c2DRender::drawRotRect(float x, float y, float w, float h, float top, float
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderffffRC6tVec4FT5T5T5ffff);
+INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderffffRC5tARGBT5T5T5ffff);
 #ifdef SKIP_ASM
-void c2DRender::drawRotRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
-                            const tVec4F& bottomLeft, const tVec4F& bottomRight,
+void c2DRender::drawRotRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
+                            const tARGB& bottomLeft, const tARGB& bottomRight,
                             float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
     tBxVertex verts[4];
-    SET_VERTEX_RGBA(verts[0], right, top, topRight.Y, topRight.Z, topRight.W, topRight.X, x, y);
-    SET_VERTEX_RGBA(verts[1], right, bottom, bottomRight.Y, bottomRight.Z, bottomRight.W, bottomRight.X, x2, y);
-    SET_VERTEX_RGBA(verts[2], left, top, topLeft.Y, topLeft.Z, topLeft.W, topLeft.X, x, y2);
-    SET_VERTEX_RGBA(verts[3], left, bottom, bottomLeft.Y, bottomLeft.Z, bottomLeft.W, bottomLeft.X, x2, y2);
+    SET_VERTEX(verts[0], right, top, topRight, x, y);
+    SET_VERTEX(verts[1], right, bottom, bottomRight, x2, y);
+    SET_VERTEX(verts[2], left, top, topLeft, x, y2);
+    SET_VERTEX(verts[3], left, bottom, bottomLeft, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif

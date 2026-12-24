@@ -72,12 +72,12 @@ INCLUDE_ASM("fe/fe3dwidget", updateActivity__11cFE3DWidget);
 // Descriptive names.
 static inline float clamp(float x, float low, float high) { return x < low ? low : high < x ? high : x; }
 
-static inline void clampColour(tVec4F& colour, float low, float high)
+static inline void clampColour(tARGB& colour, float low, float high)
 {
-    colour.Y = clamp(colour.Y, low, high);
-    colour.Z = clamp(colour.Z, low, high);
-    colour.W = clamp(colour.W, low, high);
-    colour.X = clamp(colour.X, low, high);
+    colour.R = clamp(colour.R, low, high);
+    colour.G = clamp(colour.G, low, high);
+    colour.B = clamp(colour.B, low, high);
+    colour.A = clamp(colour.A, low, high);
 }
 
 // Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
@@ -118,11 +118,11 @@ void cFE3DWidget::updateActivity()
         break;
     }
     case 5: {
-        tVec4F colour;
-        colour.X = from->Vector.X + (to->Vector.X - from->Vector.X) * t;
-        colour.Y = from->Vector.Y + (to->Vector.Y - from->Vector.Y) * t;
-        colour.Z = from->Vector.Z + (to->Vector.Z - from->Vector.Z) * t;
-        colour.W = from->Vector.W + (to->Vector.W - from->Vector.W) * t;
+        tARGB colour;
+        colour.A = from->Vector.X + (to->Vector.X - from->Vector.X) * t;
+        colour.R = from->Vector.Y + (to->Vector.Y - from->Vector.Y) * t;
+        colour.G = from->Vector.Z + (to->Vector.Z - from->Vector.Z) * t;
+        colour.B = from->Vector.W + (to->Vector.W - from->Vector.W) * t;
         clampColour(colour, 0.0f, 1.0f);
         unknownSlot9(colour);
         break;
@@ -158,13 +158,13 @@ INCLUDE_ASM("fe/fe3dwidget", unknownSlot37__11cFE3DWidgetP8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwidget", getExtent__11cFE3DWidgetP8t4VectorT1);
 
-INCLUDE_ASM("fe/fe3dwidget", setDisabledFocusedColour__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidget", setDisabledFocusedColour__11cFE3DWidgetRC5tARGB);
 
-INCLUDE_ASM("fe/fe3dwidget", setDisabledColour__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidget", setDisabledColour__11cFE3DWidgetRC5tARGB);
 
-INCLUDE_ASM("fe/fe3dwidget", setUnfocusedColour__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidget", setUnfocusedColour__11cFE3DWidgetRC5tARGB);
 
-INCLUDE_ASM("fe/fe3dwidget", setFocusedColour__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidget", setFocusedColour__11cFE3DWidgetRC5tARGB);
 
 INCLUDE_ASM("fe/fe3dwidget", updateColour__11cFE3DWidget);
 
