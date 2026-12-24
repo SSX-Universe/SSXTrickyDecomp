@@ -14,6 +14,7 @@
 #include "math/eamath.h"
 #include "object/scriptnode.h"
 #include "render/graphicsman.h"
+#include "util/surfprop.h"
 #endif
 
 #ifdef SKIP_ASM
