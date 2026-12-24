@@ -31,9 +31,9 @@ struct tSequenceFrames {
     /* 0x08 */ char Unknown08;
     /* 0x09 */ unsigned char ChildCount;
     /* 0x0A */ unsigned short Count;
-    /* 0x0C */ unsigned short Marks[4];
-    /* 0x14 */ unsigned short Unknown14[4];
-    /* 0x1C */ unsigned short Unknown1C[4];
+    /* 0x0C */ unsigned short Marks[4]; // frames where something happens in the animation, 0xFFFF for none
+    /* 0x14 */ unsigned short SoundFrames[4]; // the frames at which the sounds start, 0xFFFF for none
+    /* 0x1C */ unsigned short Sounds[4]; // the sounds the animation plays
 };
 
 // A joint of a skeleton (descriptive name). Size 0x54.

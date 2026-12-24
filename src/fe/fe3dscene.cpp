@@ -44,6 +44,7 @@
 #include "video/videostreamman.h"
 #include "render/2drender.h"
 #include "object/lensfx.h"
+#include "util/loadstep.h"
 
 
 void clearLightMats(tLightMats* mats);
@@ -51,8 +52,6 @@ void clearLightMats(tLightMats* mats);
 void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
 void loadCourse(cCourseData* object, int course);
-// Descriptive name: The pools of memory blocks the front end uses.
-extern const tBlockPoolDesc kFrontEndBlockPools[4];
 void freeCourse(cCourseData* object, int flag);
 #endif
 
@@ -74,7 +73,10 @@ const char* D_00347080[14] = {
 };
 
 // Descriptive name: the character at each place of the selection screen.
-char kCharacterOrder[12] = { 3, 1, 8, 10, 0, 7, 11, 9, 2, 6, 5, 4 };
+char kCharacterOrder[RIDER_COUNT] = {
+    RIDER_MAC, RIDER_KAORI, RIDER_PSYMON, RIDER_BRODI, RIDER_EDDIE, RIDER_ELISE,
+    RIDER_MARISOL, RIDER_SEEIAH, RIDER_LUTHER, RIDER_JP, RIDER_ZOE, RIDER_MOBY,
+};
 // Descriptive name: The instance of each character on the front end's stage.
 char* kCharacterModelNames[14] = {
     "mdl_csMac_0", "mdl_csKaori_0", "mdl_csPsymon_0", "mdl_csBrodi_0", "mdl_csEddie_0", "mdl_csElise_0",
@@ -98,7 +100,10 @@ char* kMedalModelNames[10] = {
     "mdl_medal_03", "mdl_medal_02", "mdl_medal_01",
 };
 // The order of the venues in the title screen's lists.
-extern const char kFrontEndVenueOrder[10] = { 0, 1, 2, 3, 4, 8, 5, 11, 7, 6 };
+extern const char kFrontEndVenueOrder[10] = {
+    kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
+    kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
+};
 tFE3DEventName kVenueScriptNames[10] = {
     { "FEGari1", "FEGari2" }, { "FESnow1", "FESnow2" }, { "FEElys1", "FEElys2" }, { "FEMesa1", "FEMesa2" },
     { "FEMerq1", "FEMerq2" }, { "FEMega1", "FEMega2" }, { "FEAloha1", "FEAloha2" }, { "FEAlas1", "FEAlas2" },
@@ -328,7 +333,7 @@ INCLUDE_ASM("fe/fe3dscene", enterModeSelect__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterModeSelect(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
 }
 #endif
 
@@ -345,7 +350,7 @@ INCLUDE_ASM("fe/fe3dscene", enterTitle__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterTitle(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(1);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_Title);
     manager->playTitleMusic();
 }
 #endif
@@ -535,7 +540,7 @@ INCLUDE_ASM("fe/fe3dscene", leaveTitle__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::leaveTitle()
 {
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     restartScript("onTitleOpen");
     cAppMan::TheAppMan->FE3D->Sound->playTitleTransition(1);
 }
@@ -548,8 +553,8 @@ void tFE3DUnknown70::openCharacterSelect()
     for (int i = 0; i < 2; i++) {
         cAppMan::TheAppMan->FE3D->Unknown7C[i].resetCharacter();
     }
-    showCharactersAround(cAppMan::TheAppMan->FE3D, 0, 1, 4);
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(6);
+    showCharactersAround(cAppMan::TheAppMan->FE3D, 0, 1, kCharacterPlace_Eddie);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_CharacterSelect);
     cAppMan::TheAppMan->FE3D->Sound->playCharacterTransition(1);
 }
 #endif
@@ -558,7 +563,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262B78__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262B78()
 {
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(0xB);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_VenueSelect);
     cAppMan::TheAppMan->FE3D->Sound->func_00271448(1);
 }
 #endif
@@ -622,7 +627,7 @@ void tFE3DUnknown70::showMedals(int flag)
         cFE3DThing* thing = static_cast<cFE3DThing*>(
             findByHashName(&cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kMedalModelNames[i])));
         if (thing) {
-            if (cAppMan::TheAppMan->FE3D->UnknownF0 == 2 && flag) {
+            if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit && flag) {
                 switch (gGameData.getMedal(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i])) {
                 case 0:
                     signalInstance(thing, 2, 2.0f);
@@ -738,7 +743,7 @@ cFE3D::cFE3D(int flag)
     : ActivePad(0), Unknown06(0), Unknown0C(0), Unknown10(0), Unknown14(0), Unknown18(0), Camera(0),
       Sound(0)
 {
-    UnknownF0 = 2;
+    UnknownF0 = kFEMode_WorldCircuit;
     UnknownF4 = 0;
     cAppMan::TheAppMan->LoadStep = 0;
     Video = 0;
@@ -827,6 +832,7 @@ INCLUDE_ASM("fe/fe3dscene", gainFocus__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::gainFocus()
 {
+    markLoadStep("gainFocus Marker"); // its place isn't shown, only that it comes before the names of the videos
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tGameOptions* options = gGameData.getOptions();
     if (options != 0) {
@@ -869,22 +875,32 @@ void cFE3D::gainFocus()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
+// Descriptive name: The pools of memory blocks the front end uses.
+extern const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200 }, { 200, 0x400 }, { 32, 0x800 } };
+
+// The names of the steps are in retail's strings, in this order and behind the strings of the step each one names. For a step
+// without strings of its own only the order of the names is known.
 void cFE3D::Init()
 {
     int flags = mb_default;
     mb_default = 0x10;
     cAppMan::TheAppMan->FE3D = this;
     static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
+    markLoadStep("gBlockMan");
     gBucketMan.init(14);
+    markLoadStep("gBucketMan");
     for (int i = 0; i < 2; i++) {
         Inputs[i] = new ("fe3dinput", 0) tFE3DUnknown74(i);
         func_0026CF28(Inputs[i], 0);
     }
+    markLoadStep("cFE3DInput[]");
     gAnimBankMan.loadMode(0, 1, 0, 0);
+    markLoadStep("LoadAnimBankSet");
     cAppMan::TheAppMan->LoadStep = 3;
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
     cAppMan::TheAppMan->loadEffects();
     createLensFX(1, 0);
+    markLoadStep("cLensFXObjNode");
     VideoStreams = new ("VideoStreamMan", 0) cVideoStreamMan(2);
     VideoStreams->CreateVideoStream(128, 128);
     VideoStreams->CreateVideoStream(128, 128);
@@ -894,6 +910,7 @@ void cFE3D::Init()
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->loadFont("data/fonts/menu.sfn", 0);
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleX = 1.8f;
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleY = 1.4f;
+    markLoadStep("FE Fonts");
     cAppMan::TheAppMan->LoadStep = 4;
     Unknown1C = new ("f3trkbig", 0x10) cUnknown23BB70;
     Unknown1C->open("data/models/ssxfe.big", 0x10);
@@ -901,12 +918,17 @@ void cFE3D::Init()
     Unknown1C->close();
     delete Unknown1C;
     Unknown1C = 0;
+    markLoadStep("InitMapExit");
     restartScript("FEStartScript");
+    markLoadStep("FE World");
     cAppMan::TheAppMan->LoadStep = 5;
     new ("FogMan", 0) cFogObjMan(4);
     cAppMan::TheAppMan->Pictures->func_001F1580();
+    markLoadStep("Init FE Shapes");
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
+    markLoadStep("Load FE ShapeFile");
     cAppMan::TheAppMan->Pictures->createSpareTextures();
+    markLoadStep("Trick Book");
     Unknown0C = new ("f3bigmod", 0x10) cMemoryBigFile;
     Unknown10 = new ("f3bigbrd", 0) cMemoryBigFile;
     Unknown14 = new ("f3bigtex", 0) cAsyncBigFile;
@@ -916,6 +938,7 @@ void cFE3D::Init()
     Unknown14->func_0023BE90("data/char/texps2.big", 0);
     Unknown10->func_0023BE90("data/char/brdps2.big", 0);
     Unknown0C->func_0023BE90("data/char/mdlps2.big", 0x10);
+    markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
     for (int i = 0; i < gGameData.countPlayers(); i++) {
         char* slot = gGameData.getSlotIdPointer(i);
@@ -925,16 +948,18 @@ void cFE3D::Init()
         }
     }
     if (gGameData.countPlayers() == 0) {
-        gGameData.setupSlot(0, 0, cAppMan::TheAppMan->getFE3D()->getCharacterAt(4));
+        gGameData.setupSlot(0, 0, cAppMan::TheAppMan->getFE3D()->getCharacterAt(kCharacterPlace_Eddie));
         setNumPlayers(1);
     }
     for (int i = 0; i < 12; i++) {
         Characters[i] = new ("f3char", 0) cFE3DCharacter(cAppMan::TheAppMan->getFE3D()->getCharacterAt(i));
         Characters[i]->takeLooks(0);
     }
+    markLoadStep("cFE3DCharacter");
     cAppMan::TheAppMan->LoadStep = 7;
     Camera = new ("f3caman", 0) cFE3DCameraCombined;
     Scene.addToEnd(Camera);
+    markLoadStep("FE Cameras");
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
     characters->Unknown74 = bxStringHash("char grp");
     characters->setActive(1);
@@ -963,6 +988,7 @@ void cFE3D::Init()
         Characters[i]->Unknown0B8 = i;
         group->addToEnd(Characters[i]);
     }
+    markLoadStep("FE Group");
     cAppMan::TheAppMan->LoadStep = 8;
     for (char i = 0; i < 12; i++) {
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
@@ -999,11 +1025,13 @@ void cFE3D::Init()
         signalInstance(geometry, 4, 0.0f);
         Scene.addToEnd(geometry);
     }
+    markLoadStep("FE FX/Geometry");
     if (Sound == 0) {
         gFrontEndSoundSet ^= 1;
         Sound = new ("fe3dsound", 0) cFE3DSound(static_cast<char>(gFrontEndSoundSet));
         Sound->startMenuMusic();
     }
+    markLoadStep("FE Audio");
     cAppMan::TheAppMan->LoadStep = 9;
     switch (gGameData.Unknown3260) {
     case tUnknown3260_10:
@@ -1017,11 +1045,10 @@ void cFE3D::Init()
         break;
     }
     gpStartState->onCreateScreen();
+    markLoadStep("FE Entry State");
     mb_default = flags;
     cAppMan::TheAppMan->LoadStep = 10;
 }
-
-const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200 }, { 200, 0x400 }, { 32, 0x800 } };
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
@@ -1166,7 +1193,8 @@ void cFE3D::startRace()
         gGameData.Roster.Course = kVenueTrickTutorial;
         break;
     case kGameModePracticeTimedRace:
-        gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.getRoster()->Course)->Entries[0].Value;
+        gGameData.Roster.TimeToBeat =
+            gGameData.getRecords(kRecordList_TimedRace, gGameData.getRoster()->Course)->Entries[0].Value;
         gGameData.Roster.Count = NumPlayers;
         break;
     default:

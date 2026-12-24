@@ -32,10 +32,10 @@ INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
 #ifdef SKIP_ASM
 cMCOverlayManager::cMCOverlayManager()
 {
-    mFileType = 1;
+    mFileType = kMCFileType_Settings;
     mSave = false;
-    SetAction(1);
-    mState = 0;
+    SetAction(kMCOVAction_DeviceSelect);
+    mState = kMCOverlay_Idle;
     mFileCursor = 0;
     mProgress = 0;
     mStackDepth = 0;
@@ -82,9 +82,9 @@ void cMCOverlayManager::readSetFileType(int filetype)
     char replayName[16];
     char settingsName[16];
     mFileType = filetype;
-    SetAction(1);
+    SetAction(kMCOVAction_DeviceSelect);
     mSave = false;
-    if (mFileType == 0) {
+    if (mFileType == kMCFileType_Replay) {
         mMaxFiles = 4;
         mpMemCard->SetDataSize(0x80000);
         getProductCode(prefix, 16);
@@ -134,9 +134,9 @@ void cMCOverlayManager::writeSetFileType(int filetype)
     char replayName[16];
     char settingsName[16];
     mFileType = filetype;
-    SetAction(1);
+    SetAction(kMCOVAction_DeviceSelect);
     mSave = true;
-    if (mFileType == 0) {
+    if (mFileType == kMCFileType_Replay) {
         mMaxFiles = 4;
         mpMemCard->SetDataSize(0x80000);
         getProductCode(prefix, 16);
@@ -176,7 +176,7 @@ void cMCOverlayManager::setTitleString(int file)
     unsigned short fullTitle[0x80];
     unsigned short title[0x80];
     char name[8];
-    if (mFileType == 0) {
+    if (mFileType == kMCFileType_Replay) {
         tVenueRecord* record = &gVenueRecords[gGameData.Roster.Course];
         strncpy(name, record->Unknown10, 4);
         name[4] = 0;
@@ -201,23 +201,23 @@ INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManageri);
 void cMCOverlayManager::SetState(int state)
 {
     switch (state) {
-    case 1:
+    case kMCOverlay_Done:
         mpMemCard->CleanUp();
         mSaveInProgress = false;
-        SetAction(1);
+        SetAction(kMCOVAction_DeviceSelect);
         break;
-    case 2:
+    case kMCOverlay_CheckCardsWait:
         mFileCursor = 0;
         mDisplayWaitTicks = 180;
         mFlash = 1.0f;
         mFlashStep = 0.01667f;
         break;
-    case 3:
+    case kMCOverlay_CheckCards:
         mFileCursor = 0;
         mpMemCard->CheckDevice(mSelectedDevice);
         mCheckCard = true;
         break;
-    case 6:
+    case kMCOverlay_ReadingCard:
         mFileCursor = 0;
         mDelete = false;
         mDisplayWaitTicks = 90;
@@ -225,25 +225,25 @@ void cMCOverlayManager::SetState(int state)
         mFlashStep = 0.01667f;
         mpMemCard->GetDir(mMatch);
         break;
-    case 11:
+    case kMCOverlay_FormatProgress:
         mSaveInProgress = true;
         mpMemCard->Format();
         mFlash = 1.0f;
         mFlashStep = 0.01667f;
         mDisplayWaitTicks = 120;
         break;
-    case 13:
+    case kMCOverlay_PreSaveFile:
         mSaveInProgress = true;
         setTitleString(mFileCursor);
         mProgress = 0.0f;
         mSavedSize = 0;
         break;
-    case 14:
+    case kMCOverlay_PreSaveFileDelete:
         mSaveInProgress = true;
         mpMemCard->DeleteFileSlot(mFileCursor);
         break;
-    case 15:
-        if (mFileType == 0) {
+    case kMCOverlay_CreateFile:
+        if (mFileType == kMCFileType_Replay) {
             char productCode[16];
             char fileType[8];
             getProductCode(productCode, 16);
@@ -261,15 +261,15 @@ void cMCOverlayManager::SetState(int state)
         mSaveInProgress = true;
         mpMemCard->CreateFileSlot(mFileName);
         break;
-    case 17:
-        if (mFileType == 1) {
+    case kMCOverlay_SaveProgress:
+        if (mFileType == kMCFileType_Settings) {
             mDisplayWaitTicks = 60;
         } else {
             mDisplayWaitTicks = 120;
         }
         callbackWriteStart();
         break;
-    case 29:
+    case kMCOverlay_LoadStart:
         mFlash = 1.0f;
         mFlashStep = 0.01667f;
         mDisplayWaitTicks = 120;
@@ -278,34 +278,34 @@ void cMCOverlayManager::SetState(int state)
         mProgress = 0.0f;
         callbackLoadStart();
         break;
-    case 30:
+    case kMCOverlay_LoadProgress:
         mDisplayWaitTicks = 120;
         callbackReadStart();
         break;
-    case 24:
+    case kMCOverlay_DeleteProgress:
         mDisplayWaitTicks = 120;
         mSaveInProgress = true;
         mpMemCard->DeleteFileSlot(mFileCursor);
         break;
-    case 19:
+    case kMCOverlay_SaveDone:
         mSaveInProgress = false;
         mSaved = true;
         break;
-    case 9:
-    case 10:
-    case 23:
+    case kMCOverlay_OverwriteConfirm:
+    case kMCOverlay_FormatConfirm:
+    case kMCOverlay_DeleteConfirm:
         mFlash = 1.0f;
         mFlashStep = 0.01667f;
         break;
-    case 12:
-    case 20:
+    case kMCOverlay_FormatFailed:
+    case kMCOverlay_SaveFailed:
         mSaveInProgress = false;
         break;
-    case 31:
+    case kMCOverlay_LoadClosing:
         mDisplayWaitTicks = 120;
         break;
-    case 33:
-    case 34:
+    case kMCOverlay_LoadDone:
+    case kMCOverlay_LoadFailed:
         mDisplayWaitTicks = 0;
         break;
     }
@@ -319,9 +319,9 @@ void cMCOverlayManager::SetAction(int action)
 {
     mAction = action;
     switch (action) {
-    case 0:
+    case kMCOVAction_LoadSave:
         break;
-    case 1:
+    case kMCOVAction_DeviceSelect:
         mFlash = 1.0f;
         mFlashStep = 0.01667f;
         mDisplayWaitTicks = 60;
@@ -365,10 +365,10 @@ void cMCOverlayManager::update()
         mFlashStep = -mFlashStep;
     }
     switch (mAction) {
-    case 0:
+    case kMCOVAction_LoadSave:
         ManagerLoadSaveUpdate();
         break;
-    case 1:
+    case kMCOVAction_DeviceSelect:
         managerDeviceSelectUpdate();
         break;
     }
@@ -388,8 +388,8 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
     }
     if (!mpMemCard->IsBusy()) {
         onDeviceSelected();
-        SetAction(0);
-        SetState(2);
+        SetAction(kMCOVAction_LoadSave);
+        SetState(kMCOverlay_CheckCardsWait);
     }
 }
 #endif
@@ -400,7 +400,7 @@ INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
 // the wait is over, then calls the state's update and draws it (func_001D3A80 and func_001D3A78 are the screen's own).
 void cMCOverlayManager::ManagerLoadSaveUpdate()
 {
-    if (mState == 1) {
+    if (mState == kMCOverlay_Done) {
         func_001D3A80();
         func_001D3A78();
         return;
@@ -409,16 +409,17 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
     Unknown14 = 0;
     Unknown18 = 0;
     Unknown1C = 0;
-    if (mpMemCard->IsBusy() || (mState != 0x14 && mState != 0x22 && mState != 0x1B && mState != 0xC)) {
+    if (mpMemCard->IsBusy() || (mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed &&
+                                 mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed)) {
         mpMemCard->Update();
-        if (mState == 7 || mState == 0x1C) {
+        if (mState == kMCOverlay_Save || mState == kMCOverlay_Load) {
             Unknown1C = 1;
             Unknown10 = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
                         !mpMemCard->IsFileSlotDisabled(mFileCursor);
             Unknown14 = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
                         mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
                         !mpMemCard->IsFileSlotDisabled(mFileCursor);
-            if (mState == 0x1C) {
+            if (mState == kMCOverlay_Load) {
                 Unknown18 = 0;
             } else {
                 Unknown18 = mpMemCard->HasFileName(mFileCursor);
@@ -433,8 +434,9 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
         mCheckCard = false;
         mCheckDeviceTicks = 5;
     }
-    if (mState == 7 || mState == 0x1C || mState == 4 || mState == 0x16 || mState == 0x17 || mState == 9 ||
-        mState == 0xA || mState == 0x1B) {
+    if (mState == kMCOverlay_Save || mState == kMCOverlay_Load || mState == kMCOverlay_NoCardsError ||
+        mState == kMCOverlay_NoFreeBlocks || mState == kMCOverlay_DeleteConfirm || mState == kMCOverlay_OverwriteConfirm ||
+        mState == kMCOverlay_FormatConfirm || mState == kMCOverlay_DeleteFailed) {
         mCheckDeviceTicks--;
         if (!mCheckCard && mCheckDeviceTicks <= 0) {
             mpMemCard->CheckDevice(mSelectedDevice);
@@ -442,141 +444,141 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
         }
     }
     switch (mState) {
-    case 2:
+    case kMCOverlay_CheckCardsWait:
         UpdateCheckCardsWait();
         break;
-    case 3:
+    case kMCOverlay_CheckCards:
         UpdateCheckCards();
         break;
-    case 4:
+    case kMCOverlay_NoCardsError:
         UpdateNoCardsError();
         break;
-    case 5:
+    case kMCOverlay_CardInvalid:
         UpdateCardInvalid();
         break;
-    case 6:
+    case kMCOverlay_ReadingCard:
         UpdateReadingCard();
         break;
-    case 0xA:
+    case kMCOverlay_FormatConfirm:
         UpdateFormatConfirm();
         break;
-    case 0xB:
+    case kMCOverlay_FormatProgress:
         UpdateFormatProgress();
         break;
-    case 0xC:
+    case kMCOverlay_FormatFailed:
         UpdateFormatFailed();
         break;
-    case 0x13:
+    case kMCOverlay_SaveDone:
         UpdateSaveDone();
         break;
-    case 0x14:
+    case kMCOverlay_SaveFailed:
         UpdateSaveFailed();
         break;
-    case 0x15:
+    case kMCOverlay_SaveTooBig:
         UpdateSaveTooBig();
         break;
-    case 0x16:
+    case kMCOverlay_NoFreeBlocks:
         UpdateNoFreeBlocks();
         break;
-    case 0xD:
+    case kMCOverlay_PreSaveFile:
         UpdatePreSaveFile();
         break;
-    case 0xE:
+    case kMCOverlay_PreSaveFileDelete:
         UpdatePreSaveFileDelete();
         break;
-    case 0xF:
+    case kMCOverlay_CreateFile:
         UpdateCreateFile();
         break;
-    case 0x10:
+    case kMCOverlay_SaveFile:
         UpdateSaveFile();
         break;
-    case 0x11:
+    case kMCOverlay_SaveProgress:
         UpdateSaveProgress();
         break;
-    case 7:
+    case kMCOverlay_Save:
         UpdateSave();
         break;
-    case 0x12:
+    case kMCOverlay_SaveClosing:
         UpdateSaveClosing();
         break;
-    case 0x20:
+    case kMCOverlay_LoadDoneWait:
         UpdateLoadDoneWait();
         break;
-    case 0x21:
+    case kMCOverlay_LoadDone:
         UpdateLoadDone();
         break;
-    case 0x22:
+    case kMCOverlay_LoadFailed:
         UpdateLoadFailed();
         break;
-    case 0x1D:
+    case kMCOverlay_LoadStart:
         UpdateLoadStart();
         break;
-    case 0x1E:
+    case kMCOverlay_LoadProgress:
         UpdateLoadProgress();
         break;
-    case 0x1C:
+    case kMCOverlay_Load:
         UpdateLoad();
         break;
-    case 0x1F:
+    case kMCOverlay_LoadClosing:
         UpdateLoadClosing();
         break;
-    case 0x17:
+    case kMCOverlay_DeleteConfirm:
         UpdateDeleteConfirm();
         break;
-    case 0x18:
+    case kMCOverlay_DeleteProgress:
         UpdateDeleteProgress();
         break;
-    case 0x19:
+    case kMCOverlay_DeleteDoneWait:
         UpdateDeleteDoneWait();
         break;
-    case 0x1A:
+    case kMCOverlay_DeleteDone:
         UpdateDeleteDone();
         break;
-    case 0x1B:
+    case kMCOverlay_DeleteFailed:
         UpdateDeleteFailed();
         break;
-    case 9:
+    case kMCOverlay_OverwriteConfirm:
         UpdateOverwriteConfirm();
         break;
     }
     switch (mState) {
-    case 0:
+    case kMCOverlay_Idle:
         break;
-    case 1:
-    case 7:
-    case 8:
-    case 0x12:
-    case 0x1C:
-    case 0x1F:
+    case kMCOverlay_Done:
+    case kMCOverlay_Save:
+    case kMCOverlay_Cancel:
+    case kMCOverlay_SaveClosing:
+    case kMCOverlay_Load:
+    case kMCOverlay_LoadClosing:
         func_001D3A80();
         func_001D3A78();
         break;
-    case 0xB:
-    case 0x11:
-    case 0x18:
-    case 0x1E:
+    case kMCOverlay_FormatProgress:
+    case kMCOverlay_SaveProgress:
+    case kMCOverlay_DeleteProgress:
+    case kMCOverlay_LoadProgress:
         func_001D3A78();
         break;
-    case 2:
-    case 3:
-    case 6:
+    case kMCOverlay_CheckCardsWait:
+    case kMCOverlay_CheckCards:
+    case kMCOverlay_ReadingCard:
         func_001D3A78();
         // fall through
-    case 4:
-    case 5:
-    case 9:
-    case 0xA:
-    case 0xC:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1A:
-    case 0x1B:
-    case 0x21:
-    case 0x22:
+    case kMCOverlay_NoCardsError:
+    case kMCOverlay_CardInvalid:
+    case kMCOverlay_OverwriteConfirm:
+    case kMCOverlay_FormatConfirm:
+    case kMCOverlay_FormatFailed:
+    case kMCOverlay_SaveDone:
+    case kMCOverlay_SaveFailed:
+    case kMCOverlay_SaveTooBig:
+    case kMCOverlay_NoFreeBlocks:
+    case kMCOverlay_DeleteConfirm:
+    case kMCOverlay_DeleteDoneWait:
+    case kMCOverlay_DeleteDone:
+    case kMCOverlay_DeleteFailed:
+    case kMCOverlay_LoadDone:
+    case kMCOverlay_LoadFailed:
         func_001D3A80();
         break;
     }
@@ -587,7 +589,7 @@ INCLUDE_ASM("main/memcard", drawManager__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawManager()
 {
-    if (mAction == 0) {
+    if (mAction == kMCOVAction_LoadSave) {
         drawManagerState();
     }
 }
@@ -622,86 +624,86 @@ INCLUDE_ASM("main/memcard", drawManagerState__17cMCOverlayManager);
 void cMCOverlayManager::drawManagerState()
 {
     switch (mState) {
-    case 0x2:
+    case kMCOverlay_CheckCardsWait:
         drawCheckCardsWait();
         break;
-    case 0x3:
+    case kMCOverlay_CheckCards:
         drawCheckCards();
         break;
-    case 0x7:
+    case kMCOverlay_Save:
         drawSaveScreen();
         break;
-    case 0x1C:
+    case kMCOverlay_Load:
         drawLoadScreen();
         break;
-    case 0x4:
+    case kMCOverlay_NoCardsError:
         drawNoCardsError();
         break;
-    case 0x5:
+    case kMCOverlay_CardInvalid:
         drawCardInvalid();
         break;
-    case 0xA:
+    case kMCOverlay_FormatConfirm:
         drawFormatConfirm();
         break;
-    case 0xB:
+    case kMCOverlay_FormatProgress:
         drawFormatProgress();
         break;
-    case 0xC:
+    case kMCOverlay_FormatFailed:
         drawFormatFailed();
         break;
-    case 0x14:
+    case kMCOverlay_SaveFailed:
         drawSaveFailed();
         break;
-    case 0x15:
+    case kMCOverlay_SaveTooBig:
         drawSaveTooBig();
         break;
-    case 0x16:
+    case kMCOverlay_NoFreeBlocks:
         drawNoFreeBlocks();
         break;
-    case 0xD:
-    case 0xE:
-    case 0xF:
-    case 0x10:
-    case 0x11:
-    case 0x12:
+    case kMCOverlay_PreSaveFile:
+    case kMCOverlay_PreSaveFileDelete:
+    case kMCOverlay_CreateFile:
+    case kMCOverlay_SaveFile:
+    case kMCOverlay_SaveProgress:
+    case kMCOverlay_SaveClosing:
         drawSaving();
         break;
-    case 0x13:
+    case kMCOverlay_SaveDone:
         drawSaveDone();
         break;
-    case 0x22:
+    case kMCOverlay_LoadFailed:
         drawLoadFailed();
         break;
-    case 0x1D:
-    case 0x1E:
-    case 0x1F:
+    case kMCOverlay_LoadStart:
+    case kMCOverlay_LoadProgress:
+    case kMCOverlay_LoadClosing:
         drawLoading();
         break;
-    case 0x20:
+    case kMCOverlay_LoadDoneWait:
         drawLoading();
         break;
-    case 0x21:
+    case kMCOverlay_LoadDone:
         drawLoadDone();
         break;
-    case 0x6:
+    case kMCOverlay_ReadingCard:
         drawReadingCard();
         break;
-    case 0x9:
+    case kMCOverlay_OverwriteConfirm:
         drawOverwriteConfirm();
         break;
-    case 0x17:
+    case kMCOverlay_DeleteConfirm:
         drawDeleteConfirm();
         break;
-    case 0x19:
+    case kMCOverlay_DeleteDoneWait:
         drawDeleteDoneWait();
         break;
-    case 0x18:
+    case kMCOverlay_DeleteProgress:
         drawDeleteProgress();
         break;
-    case 0x1A:
+    case kMCOverlay_DeleteDone:
         drawDeleteDone();
         break;
-    case 0x1B:
+    case kMCOverlay_DeleteFailed:
         drawDeleteFailed();
         break;
     }
@@ -713,7 +715,7 @@ INCLUDE_ASM("main/memcard", UpdateCheckCardsWait__17cMCOverlayManager);
 void cMCOverlayManager::UpdateCheckCardsWait()
 {
     if (mDisplayWaitTicks-- <= 0) {
-        SetState(3);
+        SetState(kMCOverlay_CheckCards);
     }
 }
 #endif
@@ -725,21 +727,21 @@ void cMCOverlayManager::UpdateCheckCards()
     if (!mpMemCard->IsBusy()) {
         if (!mpMemCard->IsAvailable()) {
             if (mpMemCard->IsInvalid()) {
-                SetState(5);
+                SetState(kMCOverlay_CardInvalid);
             } else {
-                SetState(4);
+                SetState(kMCOverlay_NoCardsError);
             }
         } else if (mSave) {
             if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged()) {
-                SetState(7);
+                SetState(kMCOverlay_Save);
             } else {
-                SetState(6);
+                SetState(kMCOverlay_ReadingCard);
             }
         } else {
             if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
-                SetState(6);
+                SetState(kMCOverlay_ReadingCard);
             } else {
-                SetState(0x1C);
+                SetState(kMCOverlay_Load);
             }
         }
     }
@@ -753,20 +755,20 @@ void cMCOverlayManager::UpdateNoCardsError()
     if (!mpMemCard->IsBusy()) {
         if (gNoCardsBackPressed) {
             gNoCardsBackPressed = 0;
-            SetState(1);
+            SetState(kMCOverlay_Done);
         } else if (gNoCardsRetryPressed) {
             gNoCardsRetryPressed = 0;
             mpMemCard->CleanUp();
-            SetState(2);
+            SetState(kMCOverlay_CheckCardsWait);
         } else {
             CheckForCard(true);
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         gNoCardsBackPressed = 1;
         onCancel();
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         gNoCardsRetryPressed = 1;
         onAccept();
     }
@@ -779,18 +781,18 @@ void cMCOverlayManager::CheckForCard(bool proceed)
 {
     if (!mpMemCard->IsAvailable()) {
         if (mpMemCard->IsInvalid()) {
-            SetState(5);
-        } else if (mState != 4) {
-            SetState(4);
+            SetState(kMCOverlay_CardInvalid);
+        } else if (mState != kMCOverlay_NoCardsError) {
+            SetState(kMCOverlay_NoCardsError);
         }
     } else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
         if (proceed) {
-            SetState(6);
+            SetState(kMCOverlay_ReadingCard);
         }
     } else if (mSave) {
-        SetState(7);
+        SetState(kMCOverlay_Save);
     } else {
-        SetState(0x1C);
+        SetState(kMCOverlay_Load);
     }
 }
 #endif
@@ -802,28 +804,28 @@ void cMCOverlayManager::UpdateCardInvalid()
     if (!mpMemCard->IsBusy()) {
         if (gCardInvalidBackPressed) {
             gCardInvalidBackPressed = 0;
-            SetState(1);
+            SetState(kMCOverlay_Done);
         } else if (gCardInvalidRetryPressed) {
             gCardInvalidRetryPressed = 0;
             mpMemCard->CleanUp();
-            SetState(2);
+            SetState(kMCOverlay_CheckCardsWait);
         } else if (!mpMemCard->IsAvailable()) {
             if (!mpMemCard->IsInvalid()) {
-                SetState(4);
+                SetState(kMCOverlay_NoCardsError);
             }
         } else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
-            SetState(6);
+            SetState(kMCOverlay_ReadingCard);
         } else if (mSave) {
-            SetState(7);
+            SetState(kMCOverlay_Save);
         } else {
-            SetState(0x1C);
+            SetState(kMCOverlay_Load);
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onCancel();
         gCardInvalidBackPressed = 1;
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         gCardInvalidRetryPressed = 1;
     }
@@ -837,23 +839,23 @@ void cMCOverlayManager::UpdateReadingCard()
     if (mDisplayWaitTicks-- <= 0) {
         if (!mpMemCard->IsBusy()) {
             if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
-                SetState(6);
+                SetState(kMCOverlay_ReadingCard);
             } else if (mSave) {
                 if (!mpMemCard->IsAvailable() || mpMemCard->IsInvalid()) {
-                    SetState(4);
+                    SetState(kMCOverlay_NoCardsError);
                 } else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
                            mpMemCard->GetNumFiles() == 0 && mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
-                    SetState(0x16);
+                    SetState(kMCOverlay_NoFreeBlocks);
                 } else {
                     GatherDeviceInfo();
-                    SetState(7);
+                    SetState(kMCOverlay_Save);
                 }
             } else {
                 if (!mpMemCard->IsAvailable() || mpMemCard->IsInvalid()) {
-                    SetState(4);
+                    SetState(kMCOverlay_NoCardsError);
                 } else {
                     GatherDeviceInfo();
-                    SetState(0x1C);
+                    SetState(kMCOverlay_Load);
                 }
             }
         }
@@ -867,20 +869,20 @@ void cMCOverlayManager::UpdateFormatConfirm()
 {
     if (!mCheckCard) {
         if (!mpMemCard->IsAvailable()) {
-            SetState(4);
+            SetState(kMCOverlay_NoCardsError);
             return;
         }
         if (gFormatConfirmed) {
             gFormatConfirmed = 0;
-            SetState(0xB);
+            SetState(kMCOverlay_FormatProgress);
             return;
         }
     }
     int keys = getInput();
-    if (keys & 0x800) {
+    if (keys & PAD_X) {
         onCancel();
-        SetState(7);
-    } else if (keys & 0x20) {
+        SetState(kMCOverlay_Save);
+    } else if (keys & PAD_TRIANGLE) {
         onAccept();
         gFormatConfirmed = 1;
     }
@@ -894,9 +896,9 @@ void cMCOverlayManager::UpdateFormatProgress()
     if (mDisplayWaitTicks-- <= 0) {
         if (!mpMemCard->IsBusy()) {
             if (mpMemCard->DidFormatFail()) {
-                SetState(0xC);
+                SetState(kMCOverlay_FormatFailed);
             } else {
-                SetState(0xD);
+                SetState(kMCOverlay_PreSaveFile);
             }
         }
     }
@@ -909,7 +911,7 @@ void cMCOverlayManager::UpdateFormatFailed()
 {
     if (getInput() & 0x880) {
         onAccept();
-        SetState(2);
+        SetState(kMCOverlay_CheckCardsWait);
     }
 }
 #endif
@@ -921,7 +923,7 @@ void cMCOverlayManager::UpdateSaveFailed()
     if (!mpMemCard->IsBusy() && gSaveFailedPressed) {
         gSaveFailedPressed = 0;
         mpMemCard->CleanUp();
-        SetState(6);
+        SetState(kMCOverlay_ReadingCard);
     } else if (getInput() & 0x880) {
         onAccept();
         gSaveFailedPressed = 1;
@@ -936,7 +938,7 @@ void cMCOverlayManager::UpdateSaveTooBig()
     if (!mpMemCard->IsBusy()) {
         gSaveTooBigPressed = 0;
         mpMemCard->CleanUp();
-        SetState(7);
+        SetState(kMCOverlay_Save);
     }
     if (getInput() & 0x880) {
         onAccept();
@@ -953,19 +955,19 @@ void cMCOverlayManager::UpdateNoFreeBlocks()
         if (gNoBlocksRetryPressed) {
             gNoBlocksRetryPressed = 0;
             mpMemCard->CleanUp();
-            SetState(2);
+            SetState(kMCOverlay_CheckCardsWait);
         } else if (gNoBlocksBackPressed) {
             gNoBlocksBackPressed = 0;
-            SetState(1);
+            SetState(kMCOverlay_Done);
         } else {
             CheckForCard(false);
         }
     }
     int keys = getInput();
-    if (keys & 0x800) {
+    if (keys & PAD_X) {
         onAccept();
         gNoBlocksRetryPressed = 1;
-    } else if (keys & 0x20) {
+    } else if (keys & PAD_TRIANGLE) {
         onCancel();
         gNoBlocksBackPressed = 1;
     }
@@ -977,12 +979,12 @@ INCLUDE_ASM("main/memcard", UpdateSaveDone__17cMCOverlayManager);
 void cMCOverlayManager::UpdateSaveDone()
 {
     int keys = getInput();
-    if (keys & 0x80) {
+    if (keys & PAD_START) {
         onAccept();
-        SetState(1);
-    } else if (keys & 0x800) {
+        SetState(kMCOverlay_Done);
+    } else if (keys & PAD_X) {
         onAccept();
-        SetState(1);
+        SetState(kMCOverlay_Done);
     }
 }
 #endif
@@ -992,9 +994,9 @@ INCLUDE_ASM("main/memcard", UpdatePreSaveFile__17cMCOverlayManager);
 void cMCOverlayManager::UpdatePreSaveFile()
 {
     if (mpMemCard->HasFileName(mFileCursor) || mpMemCard->IsFileSlotBroken(mFileCursor)) {
-        SetState(0xE);
+        SetState(kMCOverlay_PreSaveFileDelete);
     } else {
-        SetState(0xF);
+        SetState(kMCOverlay_CreateFile);
     }
 }
 #endif
@@ -1005,9 +1007,9 @@ void cMCOverlayManager::UpdatePreSaveFileDelete()
 {
     if (!mpMemCard->IsBusy()) {
         if (mpMemCard->DidErrorOccur()) {
-            SetState(0x14);
+            SetState(kMCOverlay_SaveFailed);
         } else {
-            SetState(0xF);
+            SetState(kMCOverlay_CreateFile);
         }
     }
 }
@@ -1019,9 +1021,9 @@ void cMCOverlayManager::UpdateCreateFile()
 {
     if (!mpMemCard->IsBusy()) {
         if (mpMemCard->DidErrorOccur()) {
-            SetState(0x14);
+            SetState(kMCOverlay_SaveFailed);
         } else {
-            SetState(0x10);
+            SetState(kMCOverlay_SaveFile);
         }
     }
 }
@@ -1032,7 +1034,7 @@ INCLUDE_ASM("main/memcard", UpdateSaveFile__17cMCOverlayManager);
 void cMCOverlayManager::UpdateSaveFile()
 {
     mProgress = (float)mSavedSize / (float)mSize;
-    SetState(0x11);
+    SetState(kMCOverlay_SaveProgress);
 }
 #endif
 
@@ -1043,7 +1045,7 @@ void cMCOverlayManager::UpdateSaveProgress()
     mProgress = (float)mSavedSize / (float)mSize;
     mDisplayWaitTicks--;
     if (mpMemCard->DidErrorOccur()) {
-        SetState(0x14);
+        SetState(kMCOverlay_SaveFailed);
         callbackWriteFailed();
     } else if (mpMemCard->IsWriteWaiting() == 1) {
         if (mSavedSize < mSize) {
@@ -1053,11 +1055,11 @@ void cMCOverlayManager::UpdateSaveProgress()
         } else {
             writeClose();
             callbackWriteEnd();
-            SetState(0x12);
+            SetState(kMCOverlay_SaveClosing);
         }
     } else if (mpMemCard->DidErrorOccur()) {
         callbackWriteFailed();
-        SetState(0x14);
+        SetState(kMCOverlay_SaveFailed);
     }
 }
 #endif
@@ -1070,20 +1072,20 @@ void cMCOverlayManager::UpdateSave()
 {
     if (!mCheckCard) {
         if (!mpMemCard->IsAvailable()) {
-            SetState(2);
+            SetState(kMCOverlay_CheckCardsWait);
             return;
         }
         if (mpMemCard->IsInvalid()) {
-            SetState(5);
+            SetState(kMCOverlay_CardInvalid);
             return;
         }
         if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
-            SetState(6);
+            SetState(kMCOverlay_ReadingCard);
             return;
         }
         if (mpMemCard->GetNumFiles() == 0 && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() &&
             !mpMemCard->IsDamaged() && mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
-            SetState(0x16);
+            SetState(kMCOverlay_NoFreeBlocks);
             return;
         }
         if (gSavePressed) {
@@ -1094,17 +1096,17 @@ void cMCOverlayManager::UpdateSave()
                 if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
                     if (!mpMemCard->HasFileName(mFileCursor) &&
                         mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
-                        SetState(0x15);
+                        SetState(kMCOverlay_SaveTooBig);
                         return;
                     }
                     if (mpMemCard->HasFileName(mFileCursor)) {
                         mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
-                        SetState(9);
+                        SetState(kMCOverlay_OverwriteConfirm);
                         return;
                     }
-                    SetState(0xD);
+                    SetState(kMCOverlay_PreSaveFile);
                 } else {
-                    SetState(0xA);
+                    SetState(kMCOverlay_FormatConfirm);
                     return;
                 }
             }
@@ -1112,28 +1114,28 @@ void cMCOverlayManager::UpdateSave()
             gSaveDeletePressed = 0;
             if (Unknown18) {
                 mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
-                SetState(0x17);
+                SetState(kMCOverlay_DeleteConfirm);
                 return;
             }
         } else if (gSaveBackPressed) {
             gSaveBackPressed = 0;
-            SetState(1);
+            SetState(kMCOverlay_Done);
             return;
         }
     }
     int buttons = getInput();
-    if (buttons & 0x20) {
+    if (buttons & PAD_TRIANGLE) {
         onCancel();
         gSaveBackPressed = 1;
-    } else if (buttons & 0x800) {
+    } else if (buttons & PAD_X) {
         onAccept();
         gSavePressed = 1;
-    } else if (buttons & 0x40) {
+    } else if (buttons & PAD_CIRCLE) {
         onAccept();
         gSaveDeletePressed = 1;
-    } else if (buttons & 0x20001) {
+    } else if (buttons & PAD_UP) {
         OnHighlightPrevFile();
-    } else if (buttons & 0x40002) {
+    } else if (buttons & PAD_DOWN) {
         OnHighlightNextFile();
     }
 }
@@ -1145,8 +1147,8 @@ void cMCOverlayManager::startDeviceSelect()
 {
     cleanUp();
     mCurrCheckDevice = 0;
-    SetState(0);
-    SetAction(1);
+    SetState(kMCOverlay_Idle);
+    SetAction(kMCOVAction_DeviceSelect);
 }
 #endif
 
@@ -1157,14 +1159,14 @@ void cMCOverlayManager::UpdateSaveClosing()
     if (!mpMemCard->IsBusy()) {
         if (mDisplayWaitTicks > 0) {
             if (!mpMemCard->IsAvailable()) {
-                SetState(4);
+                SetState(kMCOverlay_NoCardsError);
             } else {
                 mDisplayWaitTicks--;
             }
         } else if (mpMemCard->DidErrorOccur()) {
-            SetState(0x14);
+            SetState(kMCOverlay_SaveFailed);
         } else {
-            SetState(0x13);
+            SetState(kMCOverlay_SaveDone);
         }
     }
 }
@@ -1177,7 +1179,7 @@ void cMCOverlayManager::UpdateLoadFailed()
     if (!mpMemCard->IsBusy() && gLoadFailedPressed) {
         gLoadFailedPressed = 0;
         mpMemCard->CleanUp();
-        SetState(6);
+        SetState(kMCOverlay_ReadingCard);
     } else if (getInput() & 0x880) {
         onAccept();
         gLoadFailedPressed = 1;
@@ -1196,10 +1198,10 @@ void cMCOverlayManager::UpdateLoadDoneWait()
         mDisplayWaitTicks--;
     } else if (!mpMemCard->IsBusy()) {
         if (mpMemCard->DidErrorOccur()) {
-            SetState(0x22);
+            SetState(kMCOverlay_LoadFailed);
             callbackReadFailed();
         } else {
-            SetState(0x21);
+            SetState(kMCOverlay_LoadDone);
         }
     }
 }
@@ -1209,16 +1211,16 @@ INCLUDE_ASM("main/memcard", UpdateLoadDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateLoadDone()
 {
-    if (mFileType == 0) {
-        SetState(1);
+    if (mFileType == kMCFileType_Replay) {
+        SetState(kMCOverlay_Done);
     } else {
         int keys = getInput();
-        if (keys & 0x80) {
+        if (keys & PAD_START) {
             onAccept();
-            SetState(1);
-        } else if (keys & 0x800) {
+            SetState(kMCOverlay_Done);
+        } else if (keys & PAD_X) {
             onAccept();
-            SetState(1);
+            SetState(kMCOverlay_Done);
         }
     }
 }
@@ -1229,10 +1231,10 @@ INCLUDE_ASM("main/memcard", UpdateLoadStart__17cMCOverlayManager);
 void cMCOverlayManager::UpdateLoadStart()
 {
     if (mpMemCard->DidErrorOccur()) {
-        SetState(0x22);
+        SetState(kMCOverlay_LoadFailed);
         callbackReadFailed();
     } else {
-        SetState(0x1E);
+        SetState(kMCOverlay_LoadProgress);
     }
 }
 #endif
@@ -1243,7 +1245,7 @@ void cMCOverlayManager::UpdateLoadProgress()
 {
     mProgress = (float)mpMemCard->GetDataSize() / (float)mSize;
     if (mpMemCard->DidErrorOccur()) {
-        SetState(0x22);
+        SetState(kMCOverlay_LoadFailed);
         callbackReadFailed();
     } else if (mpMemCard->IsReadWaiting() == 1) {
         if (mLoadedSize < mSize) {
@@ -1254,11 +1256,11 @@ void cMCOverlayManager::UpdateLoadProgress()
             ReadFailed();
         } else {
             readClose();
-            SetState(0x1F);
+            SetState(kMCOverlay_LoadClosing);
         }
     } else if (mpMemCard->DidErrorOccur()) {
         callbackReadFailed();
-        SetState(0x22);
+        SetState(kMCOverlay_LoadFailed);
     }
 }
 #endif
@@ -1269,48 +1271,48 @@ void cMCOverlayManager::UpdateLoad()
 {
     if (!mCheckCard) {
         if (!mpMemCard->IsAvailable()) {
-            SetState(2);
+            SetState(kMCOverlay_CheckCardsWait);
             return;
         }
         if (mpMemCard->IsInvalid()) {
-            SetState(5);
+            SetState(kMCOverlay_CardInvalid);
             return;
         }
         if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
-            SetState(6);
+            SetState(kMCOverlay_ReadingCard);
             return;
         }
         if (gLoadPressed) {
             gLoadPressed = 0;
             if (Unknown14) {
-                SetState(0x1D);
+                SetState(kMCOverlay_LoadStart);
                 return;
             }
         } else if (gLoadDeletePressed) {
             gLoadDeletePressed = 0;
             if (Unknown18) {
                 mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
-                SetState(0x17);
+                SetState(kMCOverlay_DeleteConfirm);
                 return;
             }
         } else if (gLoadBackPressed) {
             gLoadBackPressed = 0;
-            SetState(1);
+            SetState(kMCOverlay_Done);
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onCancel();
         gLoadBackPressed = 1;
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         gLoadPressed = 1;
-    } else if (keys & 0x40) {
+    } else if (keys & PAD_CIRCLE) {
         onAccept();
         gLoadDeletePressed = 1;
-    } else if (keys & 0x20001) {
+    } else if (keys & PAD_UP) {
         OnHighlightPrevFile();
-    } else if (keys & 0x40002) {
+    } else if (keys & PAD_DOWN) {
         OnHighlightNextFile();
     }
 }
@@ -1322,10 +1324,10 @@ void cMCOverlayManager::UpdateLoadClosing()
 {
     if (!mpMemCard->IsBusy()) {
         if (mpMemCard->DidErrorOccur()) {
-            SetState(0x22);
+            SetState(kMCOverlay_LoadFailed);
             callbackReadFailed();
         } else {
-            SetState(0x20);
+            SetState(kMCOverlay_LoadDoneWait);
         }
     }
 }
@@ -1337,33 +1339,33 @@ void cMCOverlayManager::UpdateDeleteConfirm()
 {
     if (!mpMemCard->IsBusy()) {
         if (!mpMemCard->IsAvailable()) {
-            SetState(4);
+            SetState(kMCOverlay_NoCardsError);
             return;
         }
         if (mpMemCard->DidErrorOccur()) {
             getInput();
-            SetState(0x1B);
+            SetState(kMCOverlay_DeleteFailed);
             return;
         }
         if (gDeleteConfirmed) {
             gDeleteConfirmed = 0;
-            SetState(0x18);
+            SetState(kMCOverlay_DeleteProgress);
             return;
         }
         if (gDeleteCancelled) {
             gDeleteCancelled = 0;
             if (mSave) {
-                SetState(7);
+                SetState(kMCOverlay_Save);
             } else {
-                SetState(0x1C);
+                SetState(kMCOverlay_Load);
             }
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onCancel();
         gDeleteCancelled = 1;
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         gDeleteConfirmed = 1;
     }
@@ -1376,9 +1378,9 @@ void cMCOverlayManager::UpdateDeleteProgress()
 {
     if (!mpMemCard->IsBusy()) {
         if (mpMemCard->DidErrorOccur()) {
-            SetState(0x1B);
+            SetState(kMCOverlay_DeleteFailed);
         } else {
-            SetState(0x19);
+            SetState(kMCOverlay_DeleteDoneWait);
         }
     }
 }
@@ -1390,7 +1392,7 @@ void cMCOverlayManager::UpdateDeleteFailed()
 {
     if (!mpMemCard->IsBusy() && gDeleteFailedPressed) {
         gDeleteFailedPressed = 0;
-        SetState(6);
+        SetState(kMCOverlay_ReadingCard);
     } else if (getInput() & 0x880) {
         onAccept();
         gDeleteFailedPressed = 1;
@@ -1405,7 +1407,7 @@ void cMCOverlayManager::UpdateDeleteDoneWait()
     if (mDisplayWaitTicks > 0) {
         if (!mpMemCard->IsBusy()) {
             if (mpMemCard->DidErrorOccur()) {
-                SetState(0x1B);
+                SetState(kMCOverlay_DeleteFailed);
                 return;
             }
             mpMemCard->CheckDevice(mSelectedDevice);
@@ -1413,9 +1415,9 @@ void cMCOverlayManager::UpdateDeleteDoneWait()
         mDisplayWaitTicks--;
     } else if (!mpMemCard->IsBusy()) {
         if (mpMemCard->DidErrorOccur()) {
-            SetState(0x1B);
+            SetState(kMCOverlay_DeleteFailed);
         } else {
-            SetState(0x1A);
+            SetState(kMCOverlay_DeleteDone);
         }
     }
 }
@@ -1427,7 +1429,7 @@ void cMCOverlayManager::UpdateDeleteDone()
 {
     if (getInput() & 0x880) {
         onAccept();
-        SetState(6);
+        SetState(kMCOverlay_ReadingCard);
     }
 }
 #endif
@@ -1438,24 +1440,24 @@ void cMCOverlayManager::UpdateOverwriteConfirm()
 {
     if (!mCheckCard) {
         if (!mpMemCard->IsAvailable()) {
-            SetState(4);
+            SetState(kMCOverlay_NoCardsError);
             return;
         }
         if (mpMemCard->DidErrorOccur()) {
             getInput();
-            SetState(0x14);
+            SetState(kMCOverlay_SaveFailed);
             return;
         }
         if (gOverwriteConfirmed) {
             gOverwriteConfirmed = 0;
-            SetState(0xD);
+            SetState(kMCOverlay_PreSaveFile);
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onAccept();
-        SetState(7);
-    } else if (keys & 0x800) {
+        SetState(kMCOverlay_Save);
+    } else if (keys & PAD_X) {
         onCancel();
         gOverwriteConfirmed = 1;
     }
@@ -1524,7 +1526,7 @@ void cMCOverlayManager::WriteFailed()
 {
     mSaveInProgress = false;
     mpMemCard->SetWriteFailed();
-    SetState(0x14);
+    SetState(kMCOverlay_SaveFailed);
     callbackWriteFailed();
 }
 #endif
@@ -1543,7 +1545,7 @@ INCLUDE_ASM("main/memcard", ReadFailed__17cMCOverlayManager);
 void cMCOverlayManager::ReadFailed()
 {
     mpMemCard->SetReadFailed();
-    SetState(0x22);
+    SetState(kMCOverlay_LoadFailed);
     callbackReadFailed();
 }
 #endif
@@ -1576,7 +1578,7 @@ void cMCOverlayManager::ManagerStart()
     mSelectedDevice = 0;
     mpMemCard->CheckDevice(0);
     mCheckCard = true;
-    mState = 0;
+    mState = kMCOverlay_Idle;
 }
 #endif
 
@@ -1584,7 +1586,7 @@ INCLUDE_ASM("main/memcard", isManagerDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 bool cMCOverlayManager::isManagerDone()
 {
-    return mState == 1;
+    return mState == kMCOverlay_Done;
 }
 #endif
 
@@ -1592,7 +1594,7 @@ INCLUDE_ASM("main/memcard", isManagerLoaded__17cMCOverlayManager);
 #ifdef SKIP_ASM
 bool cMCOverlayManager::isManagerLoaded()
 {
-    return mState == 0x21;
+    return mState == kMCOverlay_LoadDone;
 }
 #endif
 
@@ -1947,24 +1949,24 @@ INCLUDE_ASM("main/memcard", GetMessage__17cMCOverlayManagerPUsi);
 void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
 {
     switch (mState) {
-    case 2:
-    case 3:
+    case kMCOverlay_CheckCardsWait:
+    case kMCOverlay_CheckCards:
         copyText(pString, getText(kFE_CheckingCard));
         break;
-    case 4:
+    case kMCOverlay_NoCardsError:
         formatText(pString, getText(kOVNoCardsError), 1);
         break;
-    case 5:
+    case kMCOverlay_CardInvalid:
         formatText(pString, getText(kOVNoCardsError), 1);
         break;
-    case 0xA:
+    case kMCOverlay_FormatConfirm:
         formatText(pString, getText(kOVFormatCard), mpMemCard->GetDevice() + 1);
         break;
-    case 0xB:
+    case kMCOverlay_FormatProgress:
         MEM_fill(pString, 0, iNumberOfChars * 2);
         formatText(pString, getText(kOVFormatting), mpMemCard->GetDevice() + 1);
         break;
-    case 0xC:
+    case kMCOverlay_FormatFailed:
         if (!mpMemCard->IsAvailable()) {
             if (mpMemCard->IsInvalid()) {
                 formatText(pString, getText(kOVFormatFailed), mpMemCard->GetDevice() + 1);
@@ -1977,58 +1979,58 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
             copyText(pString, getText(kOVFormatFailed));
         }
         break;
-    case 0x14:
+    case kMCOverlay_SaveFailed:
         if (!mpMemCard->IsAvailable() && !mpMemCard->IsInvalid()) {
             usprintf(pString, "%s\\%s", getText(kOVSaveFailed), getText(kOVPulledOut));
         } else {
             copyText(pString, getText(kOVSaveFailed));
         }
         break;
-    case 0x15:
-    case 0x16:
+    case kMCOverlay_SaveTooBig:
+    case kMCOverlay_NoFreeBlocks:
         formatText(pString, getText(kOVTooBig), mpMemCard->GetDevice() + 1, mpMemCard->SpaceRequired());
         break;
-    case 0xD:
-    case 0xE:
-    case 0xF:
-    case 0x10:
-    case 0x11:
-    case 0x12:
+    case kMCOverlay_PreSaveFile:
+    case kMCOverlay_PreSaveFileDelete:
+    case kMCOverlay_CreateFile:
+    case kMCOverlay_SaveFile:
+    case kMCOverlay_SaveProgress:
+    case kMCOverlay_SaveClosing:
         formatText(pString, getText(kOvSaveSaving), mActiveTitleString);
         break;
-    case 0x22:
+    case kMCOverlay_LoadFailed:
         if (!mpMemCard->IsAvailable()) {
             usprintf(pString, "%s\\%s", getText(kOVLoadFailed), getText(kOVPulledOut));
         } else {
             copyText(pString, getText(kOVLoadFailed));
         }
         break;
-    case 0x1D:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
+    case kMCOverlay_LoadStart:
+    case kMCOverlay_LoadProgress:
+    case kMCOverlay_LoadClosing:
+    case kMCOverlay_LoadDoneWait:
         MEM_fill(pString, 0, iNumberOfChars * 2);
         formatText(pString, getText(kOVMCLoading), mActiveTitleString);
         break;
-    case 6:
+    case kMCOverlay_ReadingCard:
         if (mpMemCard->IsRemovable()) {
             formatText(pString, getText(kOVReadingCard), mpMemCard->GetDevice() + 1);
         } else {
             copyText(pString, getText(kOVReadingHardDrive));
         }
         break;
-    case 9:
+    case kMCOverlay_OverwriteConfirm:
         formatText(pString, getText(kOVOverWriteFile), mActiveTitleString);
         break;
-    case 0x17:
+    case kMCOverlay_DeleteConfirm:
         formatText(pString, getText(kOVDeleteFile), mActiveTitleString);
         break;
-    case 0x18:
-    case 0x19:
+    case kMCOverlay_DeleteProgress:
+    case kMCOverlay_DeleteDoneWait:
         MEM_fill(pString, 0, iNumberOfChars * 2);
         formatText(pString, getText(kOVDeleting), mActiveTitleString);
         break;
-    case 0x1B:
+    case kMCOverlay_DeleteFailed:
         if (!mpMemCard->IsAvailable()) {
             usprintf(pString, "%s\\%s", getText(kOVDeleteFailed), getText(kOVPulledOut));
         } else {

@@ -22,21 +22,21 @@ public:
     cBoarderSequence* getSequence(int id);
     // Descriptive name: makes a sequence.
     cBoarderSequence* newSequence();
-    void func_0015A760();
+    void clearExpireRules();
     // Descriptive name: writes every sequence of the list to the replay.
     void writeToReplayFrame(cBxReplayFrame* data);
     // Descriptive name: reads the sequences of the list from the replay.
     void readFromReplayFrame(cBxReplayFrame* data);
     // Descriptive name: Adds the sequence at the front of the list.
     void addHead(cSkelSequence* node);
-    void func_00203B00(cSkelSequence* node);
+    void remove(cSkelSequence* node);
     // Descriptive name: Empties the list.
     void init();
     // Descriptive name: Returns the sequence with this index.
     cSkelSequence* get(int index);
     // Descriptive name: Returns the number of sequences in the list.
     int getCount();
-    void func_00203BD8(cSkelSequence* node);
+    void expire(cSkelSequence* node);
     // Descriptive name: Removes every sequence from the list.
     void clear();
 

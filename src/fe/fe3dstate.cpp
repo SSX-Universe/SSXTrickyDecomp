@@ -179,7 +179,7 @@ INCLUDE_ASM("fe/fe3dstate", createButtons__10cFE3DStateiP11cFE3DWidget);
 void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
 {
     if (commands) {
-        Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, 2, 0);
+        Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, kAlignLeft, 0);
         Buttons->setStatic(1);
         for (int i = 0; i < 17; i++) {
             if (kCommandIcons[i].ID && (kCommandIcons[i].ID & commands)) {
@@ -355,7 +355,7 @@ void cFE3DState::createMenuList(cFE3DWidget* parent)
     list->Wrap = 1;
     list->Spacing = 4.0f;
     list->FlipInput = 0;
-    list->Alignment = 0;
+    list->Alignment = kAlignCentre;
     list->setPosition(320.0f, 93.0f, 0.0f, 1.0f);
     Menu->DrawLayer = 1;
 }
@@ -959,22 +959,22 @@ INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 // The unit's .data (doc/data_sections.md). It stands here because retail has the names' strings here.
 tMenuCommand kCommandIcons[17] = {
     { 0, -1, kSTRAccept },
-    { 1, 81, kSTRNext },
-    { 2, 81, kSTRSelect },
-    { 4, 81, kSTRPlayVideo },
-    { 8, 80, kSTRPrevious },
-    { 16, 81, kSTRYes },
-    { 32, 81, kSTRNo },
-    { 64, 81, kSTRContinue },
-    { 128, 81, kSTRRetry },
-    { 256, 80, kSTRCancel },
-    { 512, 81, kSTRSave },
-    { 1024, 81, kSTRLoad },
-    { 2048, 79, kSTRDelete },
-    { 4096, 80, kSTRFormat },
-    { 8192, 82, kSTROptions },
-    { 16384, 81, kSTRAccept },
-    { 32768, 79, kSTRTutorial },
+    { kCommand_Next, 81, kSTRNext },
+    { kCommand_Select, 81, kSTRSelect },
+    { kCommand_PlayVideo, 81, kSTRPlayVideo },
+    { kCommand_Previous, 80, kSTRPrevious },
+    { kCommand_Yes, 81, kSTRYes },
+    { kCommand_No, 81, kSTRNo },
+    { kCommand_Continue, 81, kSTRContinue },
+    { kCommand_Retry, 81, kSTRRetry },
+    { kCommand_Cancel, 80, kSTRCancel },
+    { kCommand_Save, 81, kSTRSave },
+    { kCommand_Load, 81, kSTRLoad },
+    { kCommand_Delete, 79, kSTRDelete },
+    { kCommand_Format, 80, kSTRFormat },
+    { kCommand_Options, 82, kSTROptions },
+    { kCommand_Accept, 81, kSTRAccept },
+    { kCommand_Tutorial, 79, kSTRTutorial },
 };
 
 // Nothing refers to these: a number after the table, then a table of names.

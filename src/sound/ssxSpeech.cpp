@@ -2,10 +2,16 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #endif
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#include "ai/boardercache.h"
+#include "main/memcard.h"
+#include "animation/bdrload.h"
+#include "ai/aistatehandler.h"
 #include "sound/ssxSpeech.h"
 #include "main/raceprogress.h"
 #include "ai/ai.h"
-#include "bx/appman.h"
 #include "bx/bxutil.h"
 #include "main/gamedata.h"
 #include "memfill.h"
@@ -36,6 +42,50 @@ int GetRiderSubjectBit(cBoarder* rider);
 int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: the announcer's kinds of remarks, the rows of kLineChances. 19 to 22 are types of path events.
+enum tRemarkKind {
+    REMARK_TRICK_SMALL, REMARK_TRICK_GOOD, REMARK_TRICK_BIG, REMARK_SCORE_EVENT, REMARK_REPEATED_TRICK,
+    REMARK_EVENT_START, REMARK_RANKING_CHANGE, REMARK_PUNCH, REMARK_WIPEOUT, REMARK_TURBO_USE,
+    REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_PATH_EVENT_19,
+    REMARK_PATH_EVENT_21, REMARK_SHOWOFF_REMARK, REMARK_RIDER_ANGRY, REMARK_PATH_EVENT_22, REMARK_UBER_START,
+    REMARK_RIDER_COLLISION, REMARK_BIG_JUMP, REMARK_FINISH_LINE, REMARK_UBER_TRICK, NUM_REMARKS
+};
+
+// Descriptive name: The chance out of 1024 of each kind of line, for each of ten levels of talkativeness.
+static const int kLineChances[NUM_REMARKS][10] = {
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0, 0, 0, 0 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0, 0, 0xFF, 0xFF, 0xFF, 0x200, 0x200, 0x200, 0x400, 0x400 },
+    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
+    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0, 0, 0, 0xFF, 0xFF, 0x200, 0x200, 0x200, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+};
+
+// Descriptive name: The points a trick needs for each kind of remark.
+static const int kTrickRemarkPoints[3] = {
+    0, 0xFA0, 0x2710,
+};
+#endif
+
 INCLUDE_RODATA("sound/ssxSpeech", D_003A25C0);
 
 INCLUDE_RODATA("sound/ssxSpeech", D_003A25D0);
@@ -49,29 +99,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetSpeakerBit__Fi);
 int GetSpeakerBit(int value)
 {
     switch (value) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x10;
-    case 1:
+    case RIDER_KAORI:
         return 0x100;
-    case 2:
+    case RIDER_LUTHER:
         return 0x40;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 0x800;
-    case 5:
+    case RIDER_ZOE:
         return 4;
-    case 6:
+    case RIDER_JP:
         return 0x20;
-    case 7:
+    case RIDER_ELISE:
         return 2;
-    case 8:
+    case RIDER_PSYMON:
         return 0x400;
-    case 9:
+    case RIDER_SEEIAH:
         return 8;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0;
@@ -85,29 +135,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetRelationBit__Fi);
 int GetRelationBit(int value)
 {
     switch (value) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x10;
-    case 1:
+    case RIDER_KAORI:
         return 0x100;
-    case 2:
+    case RIDER_LUTHER:
         return 0x40;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 0x800;
-    case 5:
+    case RIDER_ZOE:
         return 4;
-    case 6:
+    case RIDER_JP:
         return 0x20;
-    case 7:
+    case RIDER_ELISE:
         return 2;
-    case 8:
+    case RIDER_PSYMON:
         return 0x400;
-    case 9:
+    case RIDER_SEEIAH:
         return 8;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0x2000;
@@ -932,7 +982,7 @@ void cBXAudio::SayUnlocked()
         if (entries[i].Unknown04 < 0) {
             continue;
         }
-        if (entries[i].Unknown04 < 3) {
+        if (entries[i].Unknown04 < PRIZE_KIND_CHARACTER) {
             int track = 0;
             switch (entries[i].Unknown08) {
             case kVenueGaribaldi:
@@ -972,15 +1022,6 @@ void cBXAudio::SayUnlocked()
     SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
 }
 #endif
-
-// Descriptive name: the announcer's kinds of remarks, the rows of kLineChances. 19 to 22 are types of path events.
-enum tRemarkKind {
-    REMARK_TRICK_SMALL, REMARK_TRICK_GOOD, REMARK_TRICK_BIG, REMARK_SCORE_EVENT, REMARK_REPEATED_TRICK,
-    REMARK_EVENT_START, REMARK_RANKING_CHANGE, REMARK_PUNCH, REMARK_WIPEOUT, REMARK_TURBO_USE,
-    REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_PATH_EVENT_19,
-    REMARK_PATH_EVENT_21, REMARK_SHOWOFF_REMARK, REMARK_RIDER_ANGRY, REMARK_PATH_EVENT_22, REMARK_UBER_START,
-    REMARK_RIDER_COLLISION, REMARK_BIG_JUMP, REMARK_FINISH_LINE, REMARK_UBER_TRICK, NUM_REMARKS
-};
 
 INCLUDE_ASM("sound/ssxSpeech", SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi);
 #ifdef SKIP_ASM
@@ -2062,7 +2103,7 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
 }
 #endif
 
-INCLUDE_RODATA("sound/ssxSpeech", D_003A2CB0);
+INCLUDE_RODATA("sound/ssxSpeech", jtbl_003A2CB0);
 
 INCLUDE_ASM("sound/ssxSpeech", SetRoundBits__FPiiii);
 #ifdef SKIP_ASM
@@ -2674,29 +2715,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetRiderSpeakerBit__FP8cBoarder);
 int GetRiderSpeakerBit(cBoarder* rider)
 {
     switch (rider->Entry->Speaker) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x40;
-    case 1:
+    case RIDER_KAORI:
         return 0x10;
-    case 2:
+    case RIDER_LUTHER:
         return 0x20;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 2;
-    case 5:
+    case RIDER_ZOE:
         return 8;
-    case 6:
+    case RIDER_JP:
         return 0x400;
-    case 7:
+    case RIDER_ELISE:
         return 4;
-    case 8:
+    case RIDER_PSYMON:
         return 0x100;
-    case 9:
+    case RIDER_SEEIAH:
         return 0x800;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0;
@@ -2710,29 +2751,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetRiderSubjectBit__FP8cBoarder);
 int GetRiderSubjectBit(cBoarder* rider)
 {
     switch (rider->Entry->Speaker) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x40;
-    case 1:
+    case RIDER_KAORI:
         return 0x10;
-    case 2:
+    case RIDER_LUTHER:
         return 0x20;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 2;
-    case 5:
+    case RIDER_ZOE:
         return 8;
-    case 6:
+    case RIDER_JP:
         return 0x400;
-    case 7:
+    case RIDER_ELISE:
         return 4;
-    case 8:
+    case RIDER_PSYMON:
         return 0x100;
-    case 9:
+    case RIDER_SEEIAH:
         return 0x800;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0;
@@ -3223,38 +3264,9 @@ INCLUDE_ASM("sound/ssxSpeech", func_00235EC8__FPv);
 
 INCLUDE_ASM("sound/ssxSpeech", func_00235F08__FPv);
 
-// The chance, out of 1024, of each kind at each level.
-extern const int kLineChances[NUM_REMARKS][10] = {
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0, 0, 0xFF, 0xFF, 0xFF, 0x200, 0x200, 0x200, 0x400, 0x400 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0, 0, 0, 0xFF, 0xFF, 0x200, 0x200, 0x200, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-};
+INCLUDE_RODATA("sound/ssxSpeech", kLineChances);
 
-// The points a trick needs for each kind of remark.
-extern const int kTrickRemarkPoints[3] = {
-    0, 0xFA0, 0x2710,
-};
+INCLUDE_RODATA("sound/ssxSpeech", kTrickRemarkPoints);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 

@@ -16,23 +16,23 @@ public:
     /* 0x44 */ int Count;
     /* 0x48 */ float Frames[3];
     /* 0x54 */ float Weights[3];
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ bool Unknown64;
-    /* 0x68 */ int Unknown68;
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ float Unknown70;
-    /* 0x74 */ unsigned char Flags74;
-    /* 0x75 */ unsigned char Flags75;
-    /* 0x76 */ unsigned char Flags76;
-    /* 0x77 */ unsigned char SoundFlags;
+    /* 0x60 */ int HoldFrame;
+    /* 0x64 */ bool IsFlipped;
+    /* 0x68 */ int HasExpireRule;
+    /* 0x6C */ int FadeOutFrame;
+    /* 0x70 */ float FadeOutSpeed;
+    /* 0x74 */ unsigned char MarksPassed;
+    /* 0x75 */ unsigned char MarksJustPassed;
+    /* 0x76 */ unsigned char SoundsPassed;
+    /* 0x77 */ unsigned char SoundsJustPassed;
 };
 
 class cBoarderSequence : public cSkelSequence, public cBoarderSequenceState {
 public:
     cBoarderSequence();
-    virtual void unknownSlot0();
-    virtual void unknownSlot1();
-    virtual void unknownSlot2();
+    virtual void destroy();
+    virtual void clear();
+    virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     // Descriptive name: forgets the sequence's animations.
@@ -65,19 +65,19 @@ public:
     int getId() const { return Id; }
     // Descriptive name: returns the frame of one of the first animation's marks.
     unsigned short getMark(int index) const { return Animations[0]->Frames->Marks[index]; }
-    int func_0015AB68(int index) const { return Animations[0]->Frames->Unknown1C[index]; }
+    int getSound(int index) const { return Animations[0]->Frames->Sounds[index]; }
     // Descriptive name: returns the number of frames of the first animation.
     int getNumFrames() const { return Animations[0]->Frames->Count; }
-    int func_0015AB50() const { return Unknown68; }
-    int func_0015AB48() const { return Unknown64; }
+    int getHasExpireRule() const { return HasExpireRule; }
+    int getIsFlipped() const { return IsFlipped; }
     // Descriptive name: inlined by updateFrames and in the rider's sequences (ai/boarderanim).
     bool hasEnded() const { return Frames[0] >= Animations[0]->Frames->Count - 1; }
     // Descriptive name: whether the sequence has passed a mark.
-    int isEventSet(int index) const { return (Flags74 >> index) & 1; }
+    int isEventSet(int index) const { return (MarksPassed >> index) & 1; }
     // Descriptive name: whether the sequence passed a mark in this frame.
-    int isEventJustSet(int index) const { return (Flags75 >> index) & 1; }
-    int func_0015AAD8(int index) const { return (Flags76 >> index) & 1; }
-    int func_0015AAC8(int index) const { return (SoundFlags >> index) & 1; }
+    int isEventJustSet(int index) const { return (MarksJustPassed >> index) & 1; }
+    int isSoundPassed(int index) const { return (SoundsPassed >> index) & 1; }
+    int isSoundJustPassed(int index) const { return (SoundsJustPassed >> index) & 1; }
     // Descriptive name: sets how many animations are mixed.
     void setCount(int count) { Count = count; }
     // Descriptive name: moves an animation to a frame, not before the first.
@@ -89,10 +89,10 @@ public:
     void setWeight(int index, float weight) { Weights[index] = weight; }
     // Descriptive name: sets the sequence's id.
     void setId(int id) { Id = id; }
-    void func_0015AA38(int value) { Unknown68 = value; }
-    void func_0015AA30(bool value) { Unknown64 = value; }
-    void func_0015AA28(int value) { Unknown60 = value; }
-    void func_0015AA18() { Unknown60 = -1; }
+    void setHasExpireRule(int value) { HasExpireRule = value; }
+    void setIsFlipped(bool value) { IsFlipped = value; }
+    void setHoldFrame(int value) { HoldFrame = value; }
+    void clearHoldFrame() { HoldFrame = -1; }
 
     /* 0x78 */ tSequenceAnim* Animations[3];
     /* 0x84 */ tAnimKey Keys[3];

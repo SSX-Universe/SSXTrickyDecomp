@@ -12,6 +12,87 @@
 // fe/fe3dstates_options. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
 // members are named by offset; every virtual the screen overrides takes the base slot's name (cFE3DState's).
 
+// Descriptive names, after the text of each page's title.
+enum tOptionsPage {
+    kOptionsPage_None = -1,
+    kOptionsPage_Sound = 0,
+    kOptionsPage_Controller = 1,
+    kOptionsPage_Game = 2,
+    kOptionsPage_MemoryCard = 3,
+    kOptionsPage_Credits = 4,
+};
+
+// Descriptive names, after the text of each entry: the entries of the sound page, then the choices in their lists.
+enum tSoundOption {
+    kSoundOption_Speaker = 0,
+    kSoundOption_Preset = 1,
+    kSoundOption_Master = 2,
+    kSoundOption_MCSpeech = 3,
+    kSoundOption_CharacterSpeech = 4,
+    kSoundOption_Music = 5,
+    kSoundOption_SFX = 6,
+    kSoundOption_ArcadeSFX = 7,
+    kSoundOption_Mono = 8,
+    kSoundOption_Stereo = 9,
+    kSoundOption_Surround = 10,
+    kSoundOption_DTS = 11,
+    kSoundOption_TastyMix = 12,
+    kSoundOption_NoSpeech = 13,
+    kSoundOption_NoMusic = 14,
+    kSoundOption_SfxOnly = 15,
+    kSoundOption_MusicOnly = 16,
+    kSoundOption_NoSound = 17,
+    kSoundOption_ArcadeSFXOn = 18,
+    kSoundOption_ArcadeSFXOff = 19,
+};
+
+// Descriptive names, likewise: the entries and choices of the controller page.
+enum tControllerOption {
+    kControllerOption_Vibration1P = 0,
+    kControllerOption_Vibration2P = 1,
+    kControllerOption_Controller1P = 2,
+    kControllerOption_Controller2P = 3,
+    kControllerOption_VibrationOff = 4,
+    kControllerOption_VibrationOn = 5,
+    kControllerOption_Default = 6,
+    kControllerOption_Pro = 7,
+};
+
+// Descriptive names, likewise: the entries and choices of the game page. 6 has the help text of a language entry, which
+// the page doesn't have.
+enum tGameOption {
+    kGameOption_SpeedUnits = 0,
+    kGameOption_WideScreen = 1,
+    kGameOption_AutoLoad = 2,
+    kGameOption_ReplayMode = 3,
+    kGameOption_MaxBoarders = 4,
+    kGameOption_Brightness = 5,
+    kGameOption_KmPerHour = 7,
+    kGameOption_MilesPerHour = 8,
+    kGameOption_WideScreenOff = 9,
+    kGameOption_WideScreen169 = 10,
+    kGameOption_WideScreenAnamorphic = 11,
+    kGameOption_AutoLoadOn = 12,
+    kGameOption_AutoLoadOff = 13,
+    kGameOption_ReplayNormal = 14,
+    kGameOption_ReplayAdvanced = 15,
+    kGameOption_Boarders2 = 16,
+    kGameOption_Boarders3 = 17,
+    kGameOption_Boarders4 = 18,
+    kGameOption_Boarders5 = 19,
+    kGameOption_Boarders6 = 20,
+};
+
+// Descriptive names, likewise: the entries of the memory card page.
+enum tMemoryOption {
+    kMemoryOption_SaveGameOptions = 0,
+    kMemoryOption_LoadGameOptions = 1,
+    kMemoryOption_LoadReplay = 2,
+};
+
+// Descriptive name: the ID of the entry that leaves a page.
+const unsigned int kOptionDone = 0xABCD1234;
+
 // A row of the tables that lay out the entries of the three groups (16 bytes): a position, a bit set of alignments
 // (8 and 0x20: shift left by the width or half of it; 4 and 0x40: shift up by the height or half of it).
 struct tFE3DStateOptionsLayout {
@@ -213,7 +294,7 @@ inline void setSideItemKeys(cFE3DWidget* item)
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
-        menu->Alignment = 2;
+        menu->Alignment = kAlignLeft;
         menu->setSound(4, -1);
         menu->setSound(5, -1);
         menu->setSound(2, -1);

@@ -61,14 +61,14 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
-            RiderAnim.play(kAID_R_CRUISE2FINISH, 0, 5);
+            RiderAnim.play(kAID_R_CRUISE2FINISH, 0, PLAY_FROM_START);
             cFinishLineControlState::Unknown08 = 2;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
     case 2:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-        if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
+        if (isLate || RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
             cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
             if (roster.Mode == kGameModeCircuitShowoff || roster.Mode == kGameModePracticeShowoff) {
@@ -96,17 +96,17 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             }
-            RiderAnim.play(kAID_FL_FINISHCYCLE, 0, 5);
+            RiderAnim.play(kAID_FL_FINISHCYCLE, 0, PLAY_FROM_START);
             RiderAnim.FrameRateFactor = 0.5f;
             playGoodReaction();
             playBadReaction();
             RiderAnim.FrameRateFactor = 1.0f;
-            setMotionState(4);
+            setMotionState(MS_Static);
             cFinishLineControlState::Unknown08 = 3;
         }
         break;
     case 3:
-        if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+        if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             cFinishLineControlState::Unknown08 = 4;
         }
         break;
@@ -156,7 +156,7 @@ void cResetWaitControl::loseFocus(int next)
     rider->Unknown448 = 1.0f;
     rider->FadeAlpha = 0.0f;
     if (rider->ViewIndex >= 0) {
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(0xC, rider->ViewIndex);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, rider->ViewIndex);
     }
 }
 #endif
@@ -179,7 +179,7 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     Unknown448 = bracket(0.0f, level, 1.0f);
     if (cResetWaitControlState::Unknown08 > 0.2f) {
         if (ViewIndex >= 0) {
-            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(0xC, ViewIndex);
+            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayBlackFade, ViewIndex);
         }
         float alpha = 1.0f - (0.5f - cResetWaitControlState::Unknown08) / 0.3f;
         FadeAlpha = bracket(0.0f, alpha, 1.0f);

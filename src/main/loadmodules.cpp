@@ -702,40 +702,40 @@ INCLUDE_ASM("main/loadmodules", getRiderPictureName__FiPc);
 void getRiderPictureName(int rider, char* file)
 {
     switch (rider) {
-    case 0:
+    case RIDER_EDDIE:
         sprintf(file, "ldridereddie%s", ".ssh");
         break;
-    case 1:
+    case RIDER_KAORI:
         sprintf(file, "ldriderkaori%s", ".ssh");
         break;
-    case 2:
+    case RIDER_LUTHER:
         sprintf(file, "ldriderluther%s", ".ssh");
         break;
-    case 3:
+    case RIDER_MAC:
         sprintf(file, "ldridermac%s", ".ssh");
         break;
-    case 4:
+    case RIDER_MOBY:
         sprintf(file, "ldridermoby%s", ".ssh");
         break;
-    case 5:
+    case RIDER_ZOE:
         sprintf(file, "ldriderzoe%s", ".ssh");
         break;
-    case 6:
+    case RIDER_JP:
         sprintf(file, "ldriderjp%s", ".ssh");
         break;
-    case 7:
+    case RIDER_ELISE:
         sprintf(file, "ldriderelise%s", ".ssh");
         break;
-    case 8:
+    case RIDER_PSYMON:
         sprintf(file, "ldriderpsymon%s", ".ssh");
         break;
-    case 9:
+    case RIDER_SEEIAH:
         sprintf(file, "ldriderseeiah%s", ".ssh");
         break;
-    case 10:
+    case RIDER_BRODI:
         sprintf(file, "ldriderbrodi%s", ".ssh");
         break;
-    case 11:
+    case RIDER_MARISOL:
         sprintf(file, "ldridermarisol%s", ".ssh");
         break;
     }
@@ -2399,11 +2399,11 @@ void cRiderRankingLoad::setupTexts()
     const tBoardInfo* info = &gBoardInfo[rider][board];
     widenText(Text5, info->Unknown00);
     copyText(Text6, LOCALE_getstr(getTexts(), kLoadBoard_titleboardtype));
-    if (info->Unknown08 == 0) {
+    if (info->Unknown08 == kBoard_BX) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEBX));
-    } else if (info->Unknown08 == 1) {
+    } else if (info->Unknown08 == kBoard_Freestyle) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEFreestyle));
-    } else if (info->Unknown08 == 2) {
+    } else if (info->Unknown08 == kBoard_Alpine) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEAlpine));
     }
     Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Text0));

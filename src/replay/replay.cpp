@@ -142,7 +142,7 @@ void cReplay::reset()
     WriteTmp = 0;
     WriteSrc = 0;
     WriteSrcSize = 0;
-    WriteState = 0;
+    WriteState = kWrite_HeaderStart;
     WriteSize = 0;
     WriteIndex = 0;
     WriteIndexMax = 0;
@@ -531,97 +531,97 @@ INCLUDE_ASM("replay/replay", restoreObject__7cReplayP14cBxReplayFramei);
 void cReplay::restoreObject(cBxReplayFrame* data, int bucket)
 {
     switch (peekObjNodeType(data)) {
-    case 0x2:
+    case ATYPE_DEBOUNCE:
         new ("Debounce", 0x40000000) cDebounceNode(bucket, data);
         break;
-    case 0x0:
+    case ATYPE_ROLLER:
         new ("Roller", 0x40000000) cRollerNode(bucket, data);
         break;
-    case 0x100:
+    case ATYPE_ANIMOBJECT:
         new ("AnimObject", 0x40000000) cAnimObjectNode(bucket, data);
         break;
-    case 0x101:
+    case ATYPE_ANIMDELTA:
         new ("AnimDelta", 0x40000000) cAnimDeltaNode(bucket, data);
         break;
-    case 0x102:
+    case ATYPE_ANIMCOMBO:
         new ("AnimCombo", 0x40000000) cAnimComboNode(bucket, data);
         break;
-    case 0x6:
+    case ATYPE_COUNTER:
         new ("Counter", 0x40000000) cCounterNode(bucket, data);
         break;
-    case 0x3E9:
+    case ATYPE_SCRIPT:
         new ("Script", 0x40000000) cScriptNode(bucket, data);
         break;
-    case 0x3EA:
+    case ATYPE_SPLINEPATH:
         new ("Splinepath", 0x40000000) cSplinePathNode(bucket, data);
         break;
-    case 0x7:
+    case ATYPE_BOOST:
         new ("Boost", 0x40000000) cBoostNode(bucket, data);
         break;
-    case 0x3EB:
+    case ATYPE_EMITTER:
         new ("Emitter", 0x40000000) cEmitterNode(bucket, data);
         break;
-    case 0x8:
+    case ATYPE_TIMER:
         new ("Timer", 0x40000000) cTimerNode(bucket, data);
         break;
-    case 0x9:
+    case ATYPE_RAIL:
         new ("Rail", 0x40000000) cRailNode(bucket, data);
         break;
-    case 0xA:
+    case ATYPE_UVSCROLL:
         new ("UVScroll", 0x40000000) cUVScrollNode(bucket, data);
         break;
-    case 0xB:
+    case ATYPE_TEXFLIP:
         new ("TexFlip", 0x40000000) cTexFlipNode(bucket, data);
         break;
-    case 0x13:
+    case ATYPE_UVSCROLLTEXFLIP:
         new ("UVScrollTexFlip", 0x40000000) cUVScrollTexFlipNode(bucket, data);
         break;
-    case 0xC:
+    case ATYPE_FENCE:
         new ("Fence", 0x40000000) cFenceNode(bucket, data);
         break;
-    case 0xD:
+    case ATYPE_FLAG:
         new ("Flag", 0x40000000) cFlagNode(bucket, data);
         break;
-    case 0xE:
+    case ATYPE_CRACKED:
         new ("Cracked", 0x40000000) cCrackedNode(bucket, data);
         break;
-    case 0xF:
+    case ATYPE_LAPBOOST:
         new ("LapBoost", 0x40000000) cLapBoostNode(bucket, data);
         break;
-    case 0x10:
+    case ATYPE_RANDOMBOOST:
         new ("RandomBoost", 0x40000000) cRandomBoostNode(bucket, data);
         break;
-    case 0x11:
+    case ATYPE_CROWDBOX:
         new ("CrowdBox", 0x40000000) cCrowdBoxNode(bucket, data);
         break;
-    case 0x12:
+    case ATYPE_ZBOOST:
         new ("ZBoost", 0x40000000) cZBoostNode(bucket, data);
         break;
-    case 0x103:
+    case ATYPE_ANIMTEXFLIP:
         new ("AnimTexFlip", 0x40000000) cAnimTexFlipNode(bucket, data);
         break;
-    case 0x14:
+    case ATYPE_MESHANIM:
         new ("MeshAnim", 0x40000000) cMeshAnimNode(bucket, data);
         break;
-    case 0x15:
+    case ATYPE_TRICKTRIGGER:
         new ("TrickTrigger", 0x40000000) cTrickTriggerNode(bucket, data);
         break;
-    case 0x16:
+    case ATYPE_PARTICLE:
         new ("Particle", 0x40000000) cParticleNode(bucket, data);
         break;
-    case 0x3EC:
+    case ATYPE_COLLIDEEMITTER:
         new ("CollideEmitter", 0x40000000) cCollideEmitterNode(bucket, data);
         break;
-    case 0x17:
+    case ATYPE_MOVIE:
         new ("Movie", 0x40000000) cMovieNode(bucket, data);
         break;
-    case 0x18:
+    case ATYPE_TUBEENDBOOST:
         new ("TubeEndBoost", 0x40000000) cTubeEndBoostNode(bucket, data);
         break;
-    case 0x3ED:
+    case ATYPE_RAILMAN:
         new ("RailMan", 0x40000000) cRailManNode(bucket, data);
         break;
-    case 0x3EE:
+    case ATYPE_RESTORE:
         new ("Restore", 0x40000000) cRestoreNode(bucket, data);
         break;
     }
@@ -684,8 +684,8 @@ void cReplay::stepFrame(int arg)
             }
         }
         restoreFrame(PlaybackFrame);
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(7, -1);
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(4, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPopFinish, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayCountdown, -1);
         cAppMan::TheAppMan->Game->AI->resetAllEffects();
         if (AutoReplay && Playlist) {
             int index = Unknown38EC.getCurrent()->Player;
@@ -694,7 +694,7 @@ void cReplay::stepFrame(int arg)
             int unused;
             getReplayCamera(&a, &b, &c, &d, &unused);
             setReplayCamera(a, b, c, d, rider->AIIndex, 0);
-            setReplayCameraMode(7);
+            setReplayCameraMode(kCameraMode_Demo);
         } else {
             CameraTracks[Player].seek(PlaybackTick);
             applyCamera();
@@ -2561,7 +2561,7 @@ void cReplay::initSave()
 {
     WriteBlock = static_cast<char*>(operator new(0x4000, "WriteBlock", 0x10));
     WriteTmp = new ("WriteTmp", 0x10) char[0xC800];
-    WriteState = 0;
+    WriteState = kWrite_HeaderStart;
     WriteSrc = 0;
     WriteSrcSize = 0;
     WriteSize = 0;
@@ -2616,7 +2616,7 @@ INCLUDE_ASM("replay/replay", getSaveData__7cReplayPPcRi);
 #ifdef SKIP_ASM
 bool cReplay::getSaveData(char** data, int& size)
 {
-    if (WriteState == 17) {
+    if (WriteState == kWrite_Done) {
         return false;
     }
     WriteSize = 0;
@@ -2625,65 +2625,65 @@ bool cReplay::getSaveData(char** data, int& size)
         writeBuffered();
         if (WriteSize < 0x4000) {
             switch (WriteState) {
-            case 0:
+            case kWrite_HeaderStart:
                 writeHeaderStart();
                 break;
-            case 1:
+            case kWrite_Header:
                 writeHeader();
                 break;
-            case 2:
+            case kWrite_CamerasStart:
                 writeCamerasStart();
                 break;
-            case 3:
+            case kWrite_Cameras:
                 writeCameras();
                 break;
-            case 4:
+            case kWrite_FramesStart:
                 writeFramesStart();
                 break;
-            case 5:
+            case kWrite_Frames:
                 writeFrames();
                 break;
-            case 6:
+            case kWrite_HighlightsStart:
                 func_00194400();
                 break;
-            case 7:
+            case kWrite_Highlights:
                 writeHighlights();
                 break;
-            case 8:
+            case kWrite_InputStart:
                 writeInputStart();
                 break;
-            case 9:
+            case kWrite_Input:
                 writeInput();
                 break;
-            case 10:
+            case kWrite_SnapShotsStart:
                 func_001946B8();
                 break;
-            case 11:
+            case kWrite_SnapShots:
                 writeSnapShots();
                 break;
-            case 12:
+            case kWrite_PadStart:
                 writePadStart();
                 break;
-            case 13:
+            case kWrite_Pad:
                 writePad();
                 break;
-            case 14:
+            case kWrite_CheckSumStart:
                 writeCheckSumStart();
                 break;
-            case 15:
+            case kWrite_CheckSum:
                 writeCheckSum();
                 break;
-            case 16:
+            case kWrite_End:
                 WriteState++;
                 break;
-            case 17:
+            case kWrite_Done:
                 break;
             }
         }
         if (WriteSize >= 0x4000) {
             break;
         }
-    } while (WriteState != 17);
+    } while (WriteState != kWrite_Done);
     size = WriteSize;
     *data = WriteBlock;
     return true;

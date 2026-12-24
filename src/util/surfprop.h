@@ -1,6 +1,22 @@
 #ifndef UTIL_SURFPROP_H
 #define UTIL_SURFPROP_H
 
+// The kinds of surface a rider can be on, with SSX 3's names (its numbers differ). 1 to 5 have the values SSX 3 gives them in
+// initSurfaces; 12 to 14 are inferred: the surfaces with the board sounds WOOD, METAL and GLASS (data/config/snow.inf).
+// The others aren't known.
+enum eSurfaceType {
+    eST_Undefined = -1,
+    eST_Snow_Packed = 1,
+    eST_Snow_Loose = 2,
+    eST_Snow_Powder = 3,
+    eST_Snow_DeepPowder = 4,
+    eST_Ice_Surface = 5,
+    eST_Wood_Surface = 12,
+    eST_Metal_Surface = 13,
+    eST_Glass_Surface = 14,
+    eST_Num = 20,
+};
+
 // The properties of the kinds of surface (SSX 3 has the file; its class there is cSurfPropCache).
 
 // One of the records of the object the game keeps at 0x24. Size 0x64.
@@ -43,7 +59,7 @@ public:
     void initSurfaces();
     void func_002575B0(); // empty
 
-    /* 0x000 */ tSurfData SurfData[20]; // one for each surface type (descriptive)
+    /* 0x000 */ tSurfData SurfData[eST_Num]; // one for each surface type (descriptive)
 };
 
 #endif /* UTIL_SURFPROP_H */

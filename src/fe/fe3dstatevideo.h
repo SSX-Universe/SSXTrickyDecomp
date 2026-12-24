@@ -1,7 +1,7 @@
 #ifndef FE_FE3DSTATEVIDEO_H
 #define FE_FE3DSTATEVIDEO_H
 
-#include "fe/fe3dstate.h"
+#include "fe/fe3dstatebase.h"
 #include "string.h"
 #include "video/videoplayer.h"
 

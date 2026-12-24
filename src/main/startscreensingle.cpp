@@ -23,7 +23,7 @@ INCLUDE_ASM("main/startscreensingle", gainFocus__18cStartScreenSingle);
 void cStartScreenSingle::gainFocus()
 {
     cStartScreen::gainFocus();
-    Unknown3CC4 = 0;
+    Unknown3CC4 = kStart_Begin;
     Unknown14C4 = 0;
     Unknown3CB4 = 0;
     Unknown3CB8 = 0;
@@ -65,65 +65,67 @@ void cStartScreenSingle::unknownSlot5()
     if (Unknown14C4 > 0) {
         Unknown14C4--;
     }
-    if (Unknown3CC4 == 6 && (!MemCard->IsBusy() || Unknown14C8)) {
+    if (Unknown3CC4 == kStart_LoadSettings && (!MemCard->IsBusy() || Unknown14C8)) {
         MemCard->SetReadFailed();
     }
     if (!MemCard->IsBusy()) {
         if (Unknown14C8) {
             Unknown14C8 = 0;
-            setState(1);
+            setState(kStart_CheckCard);
             return;
         }
-        if (Unknown3CC4 == 9 && Unknown14B8 > 0) {
+        if (Unknown3CC4 == kStart_FindReplays && Unknown14B8 > 0) {
             MemCard->CheckDevice(0);
             return;
         }
-        if (Unknown3CC4 != 1 && Unknown3CC4 != 0x13 && Unknown3CC4 != 0x15 && Unknown3CC4 != 0x12 && Unknown3CC4 != 0x16
-            && Unknown3CC4 != 0x14 && Unknown3CC4 != 0xE && Unknown3CC4 != 0xF && Unknown3CC4 != 0x10
-            && MemCard->DidErrorOccur()) {
+        if (Unknown3CC4 != kStart_CheckCard && Unknown3CC4 != kStart_NoSettingsSpace &&
+            Unknown3CC4 != kStart_NoReplaySpace && Unknown3CC4 != kStart_SettingsCorrupt &&
+            Unknown3CC4 != kStart_CheckFreeEntries && Unknown3CC4 != kStart_ReplayCorrupt &&
+            Unknown3CC4 != kStart_Formatting && Unknown3CC4 != kStart_FormatComplete &&
+            Unknown3CC4 != kStart_FormatFailed && MemCard->DidErrorOccur()) {
             if (!MemCard->IsAvailable()) {
                 if (MemCard->IsInvalid()) {
-                    if (Unknown3CC4 != 0x18) {
-                        setState(0x18);
+                    if (Unknown3CC4 != kStart_InvalidCard) {
+                        setState(kStart_InvalidCard);
                         return;
                     }
-                } else if (Unknown3CC4 != 0x17) {
-                    setState(0x17);
+                } else if (Unknown3CC4 != kStart_NoCard) {
+                    setState(kStart_NoCard);
                     return;
                 }
             } else if (MemCard->IsDamaged()) {
-                setState(0x19);
+                setState(kStart_DamagedCard);
             } else if (!MemCard->IsFormatted()) {
-                if (Unknown3CC4 != 0xD) {
-                    setState(0xD);
+                if (Unknown3CC4 != kStart_NotFormatted) {
+                    setState(kStart_NotFormatted);
                     return;
                 }
             } else if (!MemCard->IsEncodingCorrect()) {
-                if (Unknown3CC4 != 0x11) {
-                    setState(0x11);
+                if (Unknown3CC4 != kStart_WrongEncoding) {
+                    setState(kStart_WrongEncoding);
                     return;
                 }
-            } else if (Unknown3CC4 != 0x1A) {
-                setState(0x1A);
+            } else if (Unknown3CC4 != kStart_CardError) {
+                setState(kStart_CardError);
                 return;
             }
         }
     }
     switch (Unknown3CC4) {
-    case 0:
-        setState(1);
+    case kStart_Begin:
+        setState(kStart_CheckCard);
         break;
-    case 1:
+    case kStart_CheckCard:
         if (MemCard->IsBusy()) {
             break;
         }
         if (Unknown14B8 > 0) {
             MemCard->CheckDevice(0);
         } else {
-            setState(2);
+            setState(kStart_CardChecked);
         }
         break;
-    case 3:
+    case kStart_FindSettings:
         if (MemCard->IsBusy()) {
             break;
         }
@@ -133,31 +135,31 @@ void cStartScreenSingle::unknownSlot5()
             Unknown14CC = 0;
             if (MemCard->GetFreeSpace() < Unknown3CBC) {
                 Unknown14BC = Unknown3CBC;
-                setState(0x13);
+                setState(kStart_NoSettingsSpace);
             } else {
-                setState(9);
+                setState(kStart_FindReplays);
             }
         } else if (MemCard->IsFileSlotBroken(0)) {
             Unknown14CC = 0;
-            setState(0x12);
+            setState(kStart_SettingsCorrupt);
         } else {
             Unknown14CC = 1;
-            setState(5);
+            setState(kStart_OpenSettings);
         }
         break;
-    case 5:
+    case kStart_OpenSettings:
         if (MemCard->IsReadWaiting() == 1) {
-            setState(6);
+            setState(kStart_LoadSettings);
         }
         break;
-    case 6:
+    case kStart_LoadSettings:
         if (MemCard->IsReadWaiting() == 1) {
             MemCard->SetReadClose();
             if (Options.Settings.Unknown169C) {
                 int checksum = Options.Checksum;
                 Options.Checksum = 0;
                 if (func_002CE04C(&Options, sizeof(Options)) != checksum) {
-                    setState(0x12);
+                    setState(kStart_SettingsCorrupt);
                     break;
                 }
                 cGameData* table = &gGameData;
@@ -186,20 +188,20 @@ void cStartScreenSingle::unknownSlot5()
             } else {
                 gGameData.Options.Settings.Unknown169C = 0;
             }
-            setState(7);
+            setState(kStart_CloseSettings);
         }
         break;
-    case 7:
+    case kStart_CloseSettings:
         if (!MemCard->IsBusy()) {
-            setState(8);
+            setState(kStart_SettingsLoaded);
         }
         break;
-    case 8:
+    case kStart_SettingsLoaded:
         if (Unknown14C4 <= 0) {
-            setState(9);
+            setState(kStart_FindReplays);
         }
         break;
-    case 9: {
+    case kStart_FindReplays: {
         if (MemCard->IsBusy() || Unknown14B8 > 0) {
             break;
         }
@@ -213,43 +215,43 @@ void cStartScreenSingle::unknownSlot5()
         }
         if (broken) {
             Unknown14CC = 0;
-            setState(0x14);
+            setState(kStart_ReplayCorrupt);
         } else if (Unknown3CB8 < 4) {
             Unknown14C0 = MemCard->GetNumFiles();
             int required = Unknown3CC0;
             if (MemCard->GetFreeSpace() < required) {
                 Unknown14BC = required;
-                setState(0x15);
+                setState(kStart_NoReplaySpace);
             } else {
-                setState(0x16);
+                setState(kStart_CheckFreeEntries);
             }
         } else {
-            setState(0x16);
+            setState(kStart_CheckFreeEntries);
         }
         break;
     }
     case 11:
         if (!MemCard->IsBusy() && Unknown14B8 <= 0) {
-            setState(0xC);
+            setState(kStart_CardRechecked);
         }
         break;
     case 12:
-        setState(2);
+        setState(kStart_CardChecked);
         break;
     case 13:
-        if (buttons & 0x880) {
+        if (buttons & (PAD_START | PAD_X)) {
             Unknown14B8 = 0;
         }
         if (Unknown14B8 <= 0) {
-            setState(0x16);
+            setState(kStart_CheckFreeEntries);
         } else if (!MemCard->IsAvailable()) {
             if (MemCard->IsInvalid()) {
-                setState(0x18);
+                setState(kStart_InvalidCard);
             } else {
-                setState(0x17);
+                setState(kStart_NoCard);
             }
         } else if (MemCard->IsDamaged()) {
-            setState(0x19);
+            setState(kStart_DamagedCard);
         }
         break;
     case 14:
@@ -258,73 +260,73 @@ void cStartScreenSingle::unknownSlot5()
         }
         if (Unknown14B8 <= 0) {
             if (!MemCard->DidFormatFail()) {
-                setState(0xF);
+                setState(kStart_FormatComplete);
             } else {
-                setState(0x10);
+                setState(kStart_FormatFailed);
             }
         } else if (MemCard->DidFormatFail()) {
-            setState(0x10);
+            setState(kStart_FormatFailed);
         }
         break;
     case 16:
-        if (buttons & 0x880) {
-            setState(0x1B);
-        } else if (buttons & 0x40) {
-            setState(1);
+        if (buttons & (PAD_START | PAD_X)) {
+            setState(kStart_Done);
+        } else if (buttons & PAD_CIRCLE) {
+            setState(kStart_CheckCard);
         }
         break;
     case 15:
         if (Unknown14B8 <= 0) {
-            setState(0x1B);
+            setState(kStart_Done);
         }
         break;
     case 17:
-        if (buttons & 0x880) {
-            setState(0x1B);
-        } else if (buttons & 0x40) {
-            setState(1);
-        } else if (buttons & 0x10) {
-            setState(0xE);
+        if (buttons & (PAD_START | PAD_X)) {
+            setState(kStart_Done);
+        } else if (buttons & PAD_CIRCLE) {
+            setState(kStart_CheckCard);
+        } else if (buttons & PAD_SQUARE) {
+            setState(kStart_Formatting);
         }
         break;
     case 23:
     case 24:
     case 25:
-        if (buttons & 0x880) {
+        if (buttons & (PAD_START | PAD_X)) {
             Unknown14B8 = 0;
         }
         if (Unknown14B8 <= 0) {
-            setState(0x16);
+            setState(kStart_CheckFreeEntries);
         } else if (MemCard->IsAvailable()) {
-            setState(0xB);
+            setState(kStart_RecheckCard);
         }
         break;
     case 18:
     case 19:
-        if (buttons & 0x120) {
-            setState(0xB);
-        } else if (buttons & 0x880) {
-            setState(9);
+        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
+            setState(kStart_RecheckCard);
+        } else if (buttons & (PAD_START | PAD_X)) {
+            setState(kStart_FindReplays);
         }
         break;
     case 20:
     case 21:
-        if (buttons & 0x120) {
-            setState(0xB);
-        } else if (buttons & 0x880) {
-            setState(0x16);
+        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
+            setState(kStart_RecheckCard);
+        } else if (buttons & (PAD_START | PAD_X)) {
+            setState(kStart_CheckFreeEntries);
         }
         break;
     case 26:
-        if (buttons & 0x120) {
-            setState(0xB);
-        } else if (buttons & 0x880) {
-            setState(0x16);
+        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
+            setState(kStart_RecheckCard);
+        } else if (buttons & (PAD_START | PAD_X)) {
+            setState(kStart_CheckFreeEntries);
         }
         break;
     case 22:
         if (Unknown3CB4 || Unknown3CB8 || MemCard->GetFreeDirEntries() != 1) {
-            setState(0x1B);
+            setState(kStart_Done);
         }
         break;
     case 27:
@@ -344,41 +346,41 @@ void cStartScreenSingle::setState(int state)
 
     Unknown3CC4 = state;
     switch (state) {
-    case 0:
+    case kStart_Begin:
         Unknown14C4 = 0xF;
         break;
-    case 2:
+    case kStart_CardChecked:
         if (MemCard->IsAvailable()) {
             if (MemCard->IsDamaged()) {
-                setState(0x19);
+                setState(kStart_DamagedCard);
             } else if (MemCard->IsFormatted()) {
-                setState(3);
+                setState(kStart_FindSettings);
             } else if (!MemCard->IsEncodingCorrect()) {
-                setState(0x11);
+                setState(kStart_WrongEncoding);
             } else {
-                setState(0xD);
+                setState(kStart_NotFormatted);
             }
         } else if (MemCard->IsInvalid()) {
-            setState(0x18);
+            setState(kStart_InvalidCard);
         } else {
-            setState(0x17);
+            setState(kStart_NoCard);
         }
         break;
-    case 3:
+    case kStart_FindSettings:
         getProductCode(settingsProduct, 0x10);
         copySettingsFileName(type, 8);
         sprintf(dir, "%s-%s*", settingsProduct, type);
         MemCard->SetDataSize(0x27D4);
         MemCard->GetDir(dir);
         break;
-    case 5:
+    case kStart_OpenSettings:
         MEM_fill(&Options, 0, sizeof(Options));
         MemCard->StartFileSlotRead(0, reinterpret_cast<char*>(&Options), sizeof(Options));
         break;
-    case 8:
+    case kStart_SettingsLoaded:
         Unknown14C4 = 0x78;
         break;
-    case 9:
+    case kStart_FindReplays:
         getProductCode(replayProduct, 0x10);
         copyReplayFileName(type, 8);
         sprintf(dir, "%s-%s*", replayProduct, type);
@@ -386,28 +388,28 @@ void cStartScreenSingle::setState(int state)
         MemCard->GetDir(dir);
         Unknown14B8 = 0x4B;
         break;
-    case 1:
-    case 11:
+    case kStart_CheckCard:
+    case kStart_RecheckCard:
         Unknown14B8 = 0x4B;
         Unknown14CC = 0;
         MemCard->CheckDevice(0);
         break;
-    case 14:
+    case kStart_Formatting:
         Unknown14B8 = 0xB4;
         MemCard->Format();
         Unknown3CA8 = 1.0f;
         Unknown3CAC = 0.01667f;
         break;
-    case 15:
+    case kStart_FormatComplete:
         Unknown14B8 = 0x78;
         break;
-    case 13:
-    case 17:
-    case 23:
-    case 24:
+    case kStart_NotFormatted:
+    case kStart_WrongEncoding:
+    case kStart_NoCard:
+    case kStart_InvalidCard:
         Unknown14B8 = 0xB4;
         break;
-    case 27:
+    case kStart_Done:
         Unknown44 = 1;
         break;
     }
@@ -437,33 +439,33 @@ void cStartScreenSingle::unknownSlot7()
     box->HasShadow = 0;
     box->setScale(1.0f, 1.0f);
     switch (Unknown3CC4) {
-    case 1:
+    case kStart_CheckCard:
         if (Unknown14C4 > 0) {
             break;
         }
-    case 0:
-    case 3:
+    case kStart_Begin:
+    case kStart_FindSettings:
     case 4:
-    case 5:
-    case 9:
+    case kStart_OpenSettings:
+    case kStart_FindReplays:
     case 10:
-    case 11:
-    case 12:
+    case kStart_RecheckCard:
+    case kStart_CardRechecked:
         box->setCentred(true);
         formatText(text, getText(kOVMCCheckingCard), 1);
         drawText(text, 0, 1);
         break;
-    case 6:
-    case 7:
-    case 8:
+    case kStart_LoadSettings:
+    case kStart_CloseSettings:
+    case kStart_SettingsLoaded:
         box->setCentred(true);
         drawText(getText(kOVAutoLoading), 0, 1);
         break;
-    case 13:
+    case kStart_NotFormatted:
         box->setCentred(true);
         drawText(getText(kOVMCNotFormatted), 0, 1);
         break;
-    case 16:
+    case kStart_FormatFailed:
         if (MemCard->IsDamaged()) {
             usprintf(text, "%s\\%s", appText(kOVFormatFailed), appText(kOVDeviceDamaged));
         } else if (!MemCard->IsAvailable()) {
@@ -473,37 +475,37 @@ void cStartScreenSingle::unknownSlot7()
         }
         drawText(text, 0x22, 0);
         break;
-    case 15:
+    case kStart_FormatComplete:
         drawText(getText(kOVFormatComplete), 0, 1);
         break;
-    case 23:
-    case 24:
-    case 25:
+    case kStart_NoCard:
+    case kStart_InvalidCard:
+    case kStart_DamagedCard:
         box->setCentred(true);
         drawText(getText(kOVMCNotDetected), 0, 1);
         break;
-    case 26:
+    case kStart_CardError:
         box->setCentred(true);
         usprintf(text, "%s\\%s", getText(kOVMCError), getText(kOVMCWantToStart));
         drawText(text, 5, 1);
         break;
-    case 18:
+    case kStart_SettingsCorrupt:
         box->setCentred(true);
         usprintf(text, "%s\\%s", getText(kOVMCGameCorrupt), getText(kOVMCWantToStart));
         drawText(text, 5, 1);
         break;
-    case 19:
+    case kStart_NoSettingsSpace:
         box->setCentred(true);
         formatText(text, getText(kOVMCNoGameSpace), Unknown14BC);
         usprintf(message, "%s\\%s", text, getText(kOVMCWantToStart));
         drawText(message, 5, 1);
         break;
-    case 20:
+    case kStart_ReplayCorrupt:
         box->setCentred(true);
         usprintf(text, "%s\\%s", appText(kOVMCReplayCorrupt), getText(kOVMCWantToStart));
         drawText(text, 5, 1);
         break;
-    case 21:
+    case kStart_NoReplaySpace:
         box->setCentred(true);
         formatText(text, getText(kOVMCNoReplaySpace), Unknown14BC);
         if (Unknown14C0 == 1) {
@@ -514,12 +516,12 @@ void cStartScreenSingle::unknownSlot7()
         }
         drawText(message, 5, 1);
         break;
-    case 22:
+    case kStart_CheckFreeEntries:
         if (!Unknown3CB4 && !Unknown3CB8) {
             MemCard->GetFreeDirEntries();
         }
         break;
-    case 27:
+    case kStart_Done:
         break;
     }
 }

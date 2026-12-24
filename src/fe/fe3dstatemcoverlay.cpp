@@ -85,18 +85,24 @@ void cFEStateMCOverlay::onCreateScreen()
     cFE3DWidget* widget;
     createDialog(450.0f, kFrontEndTweenFrames);
     if (mSave == 1) {
-        createFrame(kFESaveGameOptionsUC, 0x1F40, kFrontEndTweenFrames);
+        createFrame(kFESaveGameOptionsUC,
+            kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
+            kFrontEndTweenFrames);
     } else {
-        if (mFileType == 0) {
-            createFrame(kFELoadReplayUC, 0x1F40, kFrontEndTweenFrames);
+        if (mFileType == kMCFileType_Replay) {
+            createFrame(kFELoadReplayUC,
+                kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
+                kFrontEndTweenFrames);
         } else {
-            createFrame(kFELoadGameOptionsUC, 0x1F40, kFrontEndTweenFrames);
+            createFrame(kFELoadGameOptionsUC,
+                kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
+                kFrontEndTweenFrames);
         }
-        static_cast<cFE3DWidget*>(getButton(0x800))->setVisible(0);
+        static_cast<cFE3DWidget*>(getButton(kCommand_Delete))->setVisible(0);
     }
     enableButtons(0);
 
-    cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, 2, 0);
+    cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, kAlignLeft, 0);
     devices->Wrap = mWrapItems;
     devices->ID = 0;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(devices);
@@ -113,7 +119,7 @@ void cFEStateMCOverlay::onCreateScreen()
     devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     devices->Unknown160 = 0;
     devices->setPosition(0.0f, 140.0f, 0.0f, 1.0f);
-    devices->Alignment = 4;
+    devices->Alignment = kAlignTop;
     devices->format();
     devices->DrawLayer = 1;
     devices->setVisible(1);
@@ -123,9 +129,9 @@ void cFEStateMCOverlay::onCreateScreen()
     files->ID = 11;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(files);
     for (i = 0; i < 4; i++) {
-        cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, 6, 6);
-        entry->EntryAlignment = 4;
-        entry->WidgetAlignment = 6;
+        cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, kAlignTop | kAlignLeft, kAlignTop | kAlignLeft);
+        entry->EntryAlignment = kAlignTop;
+        entry->WidgetAlignment = kAlignTop | kAlignLeft;
         entry->EntryBox = t4Vector(30.0f, 0.0f, 0.0f, 0.0f);
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
@@ -140,14 +146,14 @@ void cFEStateMCOverlay::onCreateScreen()
         widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setWidget(widget);
         files->addEntry(entry);
-        if (mFileType != 0) {
+        if (mFileType != kMCFileType_Replay) {
             break;
         }
     }
     files->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     files->Unknown160 = 0;
     files->setPosition(185.0f, 190.0f, 0.0f, 1.0f);
-    files->Alignment = 6;
+    files->Alignment = kAlignTop | kAlignLeft;
     files->format();
     files->DrawLayer = 1;
     files->setVisible(0);
@@ -220,7 +226,7 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C80);
     finishList();
-    if (mAction != 1) {
+    if (mAction != kMCOVAction_DeviceSelect) {
         update();
     }
     Unknown494 = 0;
@@ -249,21 +255,21 @@ int cFEStateMCOverlay::getInput()
 {
     tFE3DUnknown74* first = cAppMan::TheAppMan->FE3D->Inputs[0];
     tFE3DUnknown74* second = cAppMan::TheAppMan->FE3D->Inputs[1];
-    if (mAction == 0) {
+    if (mAction == kMCOVAction_LoadSave) {
         switch (mState) {
-        case 9:
+        case kMCOverlay_OverwriteConfirm:
             if (isEnterKey(&first->Unknown00) || isEnterKey(&second->Unknown00)) {
                 return 0;
             }
             break;
-        case 7:
-        case 23:
-        case 28:
+        case kMCOverlay_Save:
+        case kMCOverlay_DeleteConfirm:
+        case kMCOverlay_Load:
             if (isKeyC(&first->Unknown00) || isKeyC(&second->Unknown00)) {
                 return 0x40;
             }
             break;
-        case 10:
+        case kMCOverlay_FormatConfirm:
             if (isBackKey(first) || isBackKey(second)) {
                 if (isEscapeKey(&first->Unknown00) || isEscapeKey(&second->Unknown00)) {
                     return 0;
@@ -286,10 +292,10 @@ int cFEStateMCOverlay::getInput()
         return 0x20;
     }
     if (isUpKey(&first->Unknown00) || isUpKey(&second->Unknown00)) {
-        return 0x20001;
+        return PAD_UP;
     }
     if (isDownKey(&first->Unknown00) || isDownKey(&second->Unknown00)) {
-        return 0x40002;
+        return PAD_DOWN;
     }
     return 0;
 }
@@ -322,7 +328,7 @@ void cFEStateMCOverlay::onUpdate()
         colour.A = mFlash;
         Unknown2C80->unknownSlot9(colour);
     }
-    if (mAction == 0 && mState < 4 && mState >= 2) {
+    if (mAction == kMCOVAction_LoadSave && mState < kMCOverlay_NoCardsError && mState >= kMCOverlay_CheckCardsWait) {
         if (!isOpen()) {
             getWidget(this, 0xB)->setVisible(0);
             Unknown2C78->setVisible(0);
@@ -336,7 +342,7 @@ void cFEStateMCOverlay::onUpdate()
     }
     if (isManagerDone()) {
         Unknown480 = 1;
-    } else if (isManagerLoaded() && mFileType != 1) {
+    } else if (isManagerLoaded() && mFileType != kMCFileType_Settings) {
         Unknown484 = 1;
     }
 }
@@ -357,11 +363,11 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadStart__17cFEStateMCOverlay);
 void cFEStateMCOverlay::callbackReadStart()
 {
     switch (mFileType) {
-    case 1:
+    case kMCFileType_Settings:
         MEM_fill(&Unknown4A4, 0, sizeof(Unknown4A4));
         readFile(mFileCursor, reinterpret_cast<char*>(&Unknown4A4), sizeof(Unknown4A4));
         break;
-    case 0: {
+    case kMCFileType_Replay: {
         void* block = gGameData.Unknown36FC;
         Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
@@ -376,7 +382,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadUpdate__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
 int cFEStateMCOverlay::callbackReadUpdate(int remaining)
 {
-    if (mFileType != 0) {
+    if (mFileType != kMCFileType_Replay) {
         return 0;
     }
     if (Unknown488) {
@@ -406,7 +412,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadEnd__17cFEStateMCOverlay);
 int cFEStateMCOverlay::callbackReadEnd()
 {
     switch (mFileType) {
-    case 1: {
+    case kMCFileType_Settings: {
         int checksum = Unknown4A4.Checksum;
         Unknown4A4.Checksum = 0;
         if (func_002CE04C(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
@@ -460,9 +466,9 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackWriteStart__17cFEStateMCOverlay);
 void cFEStateMCOverlay::callbackWriteStart()
 {
     switch (mFileType) {
-    case 0:
+    case kMCFileType_Replay:
         break;
-    case 1:
+    case kMCFileType_Settings:
         SettingsWriteStart();
         break;
     }
@@ -489,9 +495,9 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackWriteEnd__17cFEStateMCOverlay);
 void cFEStateMCOverlay::callbackWriteEnd()
 {
     switch (mFileType) {
-    case 0:
+    case kMCFileType_Replay:
         break;
-    case 1:
+    case kMCFileType_Settings:
         gGameData.applyOptions();
         break;
     }
@@ -505,9 +511,9 @@ void cFEStateMCOverlay::updateDeviceDisplay(int device)
     unsigned short text[0x80];
     MEM_fill(text, 0, sizeof(text));
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, 0));
-    enableButtons(0x140);
+    enableButtons(kCommand_Continue | kCommand_Cancel);
     cFE3DWBufferedSingleLineText* entry = static_cast<cFE3DWBufferedSingleLineText*>(menu->List.getByIndex(device));
-    cFE3DWidget* button = static_cast<cFE3DWidget*>(getButton(0x40));
+    cFE3DWidget* button = static_cast<cFE3DWidget*>(getButton(kCommand_Continue));
     if (!mDevices[device].bPluggedIn || !mDevices[device].bValid) {
         entry->setEnabled(0);
         if (device == mSelectedDevice) {
@@ -554,9 +560,9 @@ void cFEStateMCOverlay::onDeviceSelected()
     widget->setEnabled(1);
     widget->setVisible(1);
     if (mSave) {
-        enableButtons(0xB00);
+        enableButtons(kCommand_Cancel | kCommand_Save | kCommand_Delete);
     } else {
-        enableButtons(0x500);
+        enableButtons(kCommand_Cancel | kCommand_Load);
     }
 }
 #endif
@@ -568,15 +574,15 @@ void cFEStateMCOverlay::SetState(int state)
     unsigned short title[0x30];
     unsigned short text[0x200];
     cFE3DWidget* widget;
-    if (mAction == 1) {
+    if (mAction == kMCOVAction_DeviceSelect) {
         cMCOverlayManager::SetState(state);
         switch (mState) {
-        case 2:
-        case 3:
+        case kMCOverlay_CheckCardsWait:
+        case kMCOverlay_CheckCards:
             GetMessage(text, 0x200);
             showMessage(text);
             break;
-        case 1:
+        case kMCOverlay_Done:
             startClosingBack();
             finishClosing();
             break;
@@ -588,89 +594,89 @@ void cFEStateMCOverlay::SetState(int state)
     hideWarning();
     cMCOverlayManager::SetState(state);
     switch (mState) {
-    case 2:
-    case 3:
+    case kMCOverlay_CheckCardsWait:
+    case kMCOverlay_CheckCards:
         showDeviceInfo();
         widget = getWidget(this, 0x16);
         widget->setVisible(0);
         GetMessage(text, 0x200);
         showMessage(text);
         break;
-    case 6:
+    case kMCOverlay_ReadingCard:
         widget = getWidget(this, 0x16);
         widget->setVisible(0);
         clearFileList();
         GetMessage(text, 0x200);
         showMessage(text);
         break;
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 29:
-    case 30:
-    case 31:
-    case 32:
+    case kMCOverlay_PreSaveFile:
+    case kMCOverlay_PreSaveFileDelete:
+    case kMCOverlay_CreateFile:
+    case kMCOverlay_SaveFile:
+    case kMCOverlay_SaveProgress:
+    case kMCOverlay_SaveClosing:
+    case kMCOverlay_LoadStart:
+    case kMCOverlay_LoadProgress:
+    case kMCOverlay_LoadClosing:
+    case kMCOverlay_LoadDoneWait:
         GetMessage(text, 0x200);
         showMessage(text);
         showWarning();
         setFocusedWidget(0);
         break;
-    case 11:
-    case 24:
-    case 25:
+    case kMCOverlay_FormatProgress:
+    case kMCOverlay_DeleteProgress:
+    case kMCOverlay_DeleteDoneWait:
         GetMessage(text, 0x200);
         showMessage(text);
         showWarning();
         break;
-    case 4:
-    case 5:
-    case 22:
+    case kMCOverlay_NoCardsError:
+    case kMCOverlay_CardInvalid:
+    case kMCOverlay_NoFreeBlocks:
         GetMessage(text, 0x200);
         showDialog(text, 0, 3);
         break;
-    case 9:
+    case kMCOverlay_OverwriteConfirm:
         GetMessage(text, 0x200);
         showDialog(text, 0, 0xC0);
         break;
-    case 21:
+    case kMCOverlay_SaveTooBig:
         GetMessage(text, 0x200);
         showDialog(text, 0, 4);
         break;
-    case 19:
+    case kMCOverlay_SaveDone:
         showDialog(kOVSaveDone, 0, 4);
         break;
-    case 33:
+    case kMCOverlay_LoadDone:
         if (mFileType) {
             showDialog(kOVLoadDone, 0, 0x10);
         }
         break;
-    case 10:
+    case kMCOverlay_FormatConfirm:
         GetMessage(text, 0x200);
         showDialog(text, 0, 0x22);
         break;
-    case 23:
+    case kMCOverlay_DeleteConfirm:
         GetMessage(text, 0x200);
         showDialog(text, 0, 0xA);
         break;
-    case 12:
-    case 20:
-    case 27:
-    case 34:
+    case kMCOverlay_FormatFailed:
+    case kMCOverlay_SaveFailed:
+    case kMCOverlay_DeleteFailed:
+    case kMCOverlay_LoadFailed:
         GetMessage(text, 0x200);
         showDialog(text, 0, 0x10);
         break;
-    case 26:
+    case kMCOverlay_DeleteDone:
         showDialog(kOVDeleteDone, 0, 0x10);
         break;
-    case 7:
-    case 28: {
+    case kMCOverlay_Save:
+    case kMCOverlay_Load: {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, 0xB));
         for (int i = 0; i < 4; i++) {
             cFE3DWidget* line = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i))->Widget;
-            if (mState == 28) {
+            if (mState == kMCOverlay_Load) {
                 if (mpMemCard->IsFileSlotDisabled(i)) {
                     copyText(title,
                         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
@@ -783,7 +789,7 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
             first->setLeftIcon(0x50, 0x154);
             first->setVisible(1);
         } else {
-            if (mState == 10) {
+            if (mState == kMCOverlay_FormatConfirm) {
                 second->setLeftIcon(0x51, 0x154);
             } else {
                 second->setLeftIcon(0x50, 0x154);
@@ -839,27 +845,27 @@ void cFEStateMCOverlay::enableFileButtons(int visible)
 {
     cFE3DWidget* widget;
     if (visible) {
-        widget = static_cast<cFE3DWidget*>(getButton(0x100));
+        widget = static_cast<cFE3DWidget*>(getButton(kCommand_Cancel));
         widget->setEnabled(1);
         if (mSave) {
-            widget = static_cast<cFE3DWidget*>(getButton(0x800));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
             widget->setEnabled(1);
-            widget = static_cast<cFE3DWidget*>(getButton(0x200));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
             widget->setEnabled(1);
         } else {
-            widget = static_cast<cFE3DWidget*>(getButton(0x400));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
             widget->setEnabled(1);
         }
     } else {
-        widget = static_cast<cFE3DWidget*>(getButton(0x100));
+        widget = static_cast<cFE3DWidget*>(getButton(kCommand_Cancel));
         widget->setEnabled(0);
         if (mSave) {
-            widget = static_cast<cFE3DWidget*>(getButton(0x800));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
             widget->setEnabled(0);
-            widget = static_cast<cFE3DWidget*>(getButton(0x200));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
             widget->setEnabled(0);
         } else {
-            widget = static_cast<cFE3DWidget*>(getButton(0x400));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
             widget->setEnabled(0);
         }
     }
@@ -919,7 +925,7 @@ void cFEStateMCOverlay::showMessage(const unsigned short* text)
     Unknown2C7C->format();
     Unknown2C7C->setVisible(1);
     Unknown2C7C->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
-    if (mAction == 0) {
+    if (mAction == kMCOVAction_LoadSave) {
         enableFileButtons(0);
     }
 }
@@ -930,7 +936,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", hideMessage__17cFEStateMCOverlay);
 void cFEStateMCOverlay::hideMessage()
 {
     Unknown2C7C->setVisible(0);
-    if (mAction == 0) {
+    if (mAction == kMCOVAction_LoadSave) {
         enableFileButtons(1);
     }
 }
@@ -963,8 +969,8 @@ void cFEStateMCOverlay::updateFileButtons()
     cFE3DWidget* first;
     mpMemCard->GetTitleString(mFileCursor, title);
     if (mSave) {
-        first = static_cast<cFE3DWidget*>(getButton(0x200));
-        second = static_cast<cFE3DWidget*>(getButton(0x800));
+        first = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
+        second = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
         if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged()) {
             first->setEnabled(1);
             second->setEnabled(0);
@@ -976,7 +982,7 @@ void cFEStateMCOverlay::updateFileButtons()
             return;
         }
     } else {
-        first = static_cast<cFE3DWidget*>(getButton(0x400));
+        first = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
         if (!mpMemCard->IsAvailable()) {
             first->setEnabled(0);
             return;
@@ -1029,7 +1035,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", onBack__17cFEStateMCOverlayP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::onBack(cFE3DWidget* widget)
 {
-    if (mState != 7 && mState != 0x1C) {
+    if (mState != kMCOverlay_Save && mState != kMCOverlay_Load) {
         cFE3DState::onBack(widget);
     }
 }
@@ -1056,7 +1062,7 @@ void cFEStateMCOverlay::clearFileList()
         cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i));
         static_cast<cFE3DWSingleLineText*>(entry->Widget)
             ->setUnicodeString(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
-        if (mFileType == 1) {
+        if (mFileType == kMCFileType_Settings) {
             break;
         }
         i++;

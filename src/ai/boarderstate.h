@@ -19,10 +19,8 @@ struct tPathIntersectInfo {
 
 // Who steers a rider: the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
 // inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
-// Which way a rider is on a rail: 1 to 4 by the angle to it (checkRailBoardCollisions), 0 when he isn't on one. An enum, as retail's
-// order of loads and stores in updateLean needs a type of its own; with an int it is 97.5%.
-// Descriptive name: Which way a rider is on a rail.
-enum tRailslideKind { tUnknown1DC_0, tUnknown1DC_1, tUnknown1DC_2, tUnknown1DC_3, tUnknown1DC_4 };
+// How the rider slides on a rail: straight on, straight on backwards, or across it on the front or back side (SSX 3's names).
+enum eRailslideMode { kRSM_None, kRSM_Riding, kRSM_Fakie, kRSM_FS, kRSM_BS };
 
 enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
 
