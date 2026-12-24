@@ -57,17 +57,17 @@ INCLUDE_ASM("render/bxps2tex", UpdateLodSettings__10cPS2TexMan);
 void cPS2TexMan::UpdateLodSettings()
 {
     cGame* game = cAppMan::TheAppMan->Game;
-    if (game && game->CourseConf && game->CourseConf->Unknown68) {
+    if (game && game->CourseConf && game->CourseConf->HasMipSettings) {
         float bias;
         if (game->NumViews == 1) {
             Unknown00 = 0;
-            Unknown04 = game->CourseConf->Unknown70;
-            bias = -(logf(game->CourseConf->Unknown6C) / 0.6931472f * (1 << Unknown04));
+            Unknown04 = game->CourseConf->MipShift;
+            bias = -(logf(game->CourseConf->MipDistance) / 0.6931472f * (1 << Unknown04));
             Unknown08 = EA::Math::floatToInt(bias * 16.0f);
         } else {
             Unknown00 = 0;
-            Unknown04 = game->CourseConf->Unknown78;
-            bias = -(logf(game->CourseConf->Unknown74) / 0.6931472f * (1 << Unknown04));
+            Unknown04 = game->CourseConf->SplitMipShift;
+            bias = -(logf(game->CourseConf->SplitMipDistance) / 0.6931472f * (1 << Unknown04));
             Unknown08 = EA::Math::floatToInt(bias * 16.0f);
         }
     } else {

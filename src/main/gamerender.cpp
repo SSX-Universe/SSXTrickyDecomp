@@ -88,7 +88,7 @@ INCLUDE_ASM("main/gamerender", addHalos__FP11cCourseDataP14cLensFXObjNode);
 void addHalos(cCourseData* obj, cLensFXObjNode* node)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
+    const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
     for (int i = 0; i < 0xA2; i++) {
         tPS2TGroup* group = obj->Unknown3C.getGroup(i);
         if (!group) {
@@ -107,7 +107,7 @@ void addHalos(cCourseData* obj, cLensFXObjNode* node)
                         t4Vector pos(light->m_fvWorldPos, 1.0f);
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
-                            if (viewPos.Vector.Z < settings->HaloDistance) {
+                            if (viewPos.Vector.Z < course->HaloDistance) {
                                 node->func_001CC088(light, viewPos.Vector.Z);
                             }
                         }

@@ -2368,12 +2368,12 @@ void cBoarderRender::updateLights()
         line[0] = line[1] = RiderMatrix.Rows[3];
         getLightsAt(&gCourseData, line, &Ambient, LightColours, LightDirections);
     }
-    cCourseConf* world = cAppMan::TheAppMan->Game->CourseConf;
+    cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
     t3Vector colour(Ambient.Values[1], Ambient.Values[2], Ambient.Values[3]);
-    t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
-    float amount = world->Unknown80;
+    t3Vector target(course->RiderTint.R, course->RiderTint.G, course->RiderTint.B);
+    float amount = course->RiderTintAmount;
     t3Vector mixed = colour + amount * (target - colour);
-    float brightness = world->Unknown90;
+    float brightness = course->RiderBrightness;
     mixed.Vector.X *= brightness;
     mixed.Vector.Y *= brightness;
     mixed.Vector.Z *= brightness;

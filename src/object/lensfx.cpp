@@ -77,12 +77,12 @@ void cLensFXObjNode::render()
     Views[Buffer][View].mViewMat = graphics->GetView();
     graphics->GetViewportPerspective(Views[Buffer][View].mFOV, Views[Buffer][View].mZNear, Views[Buffer][View].mZFar);
     NumHalos[Buffer][View] = 0;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
-    Unknown2FC4[0] = Intensity * settings->Unknown3C;
-    Unknown2FC4[1] = Intensity * settings->Unknown40;
-    Unknown2FC4[2] = Intensity * settings->Unknown44;
-    Unknown2FC4[3] = Intensity * settings->Unknown24;
-    Unknown2FC4[4] = Intensity * settings->Unknown10;
+    const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
+    Unknown2FC4[0] = Intensity * course->HaloAlphas[0];
+    Unknown2FC4[1] = Intensity * course->HaloAlphas[1];
+    Unknown2FC4[2] = Intensity * course->HaloAlphas[2];
+    Unknown2FC4[3] = Intensity * course->SunAlpha;
+    Unknown2FC4[4] = Intensity * course->RayAlpha;
     TextureWidth = graphics->GetTextureWidth(Texture);
     TextureHeight = graphics->GetTextureHeight(Texture);
     addHalos(&gCourseData, this);
@@ -129,7 +129,7 @@ INCLUDE_ASM("object/lensfx", placeHalos__14cLensFXObjNode);
 void cLensFXObjNode::placeHalos()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
+    const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
     int numHalos = NumHalos[Buffer][View]; // read once, before the calls in the loop
     for (int i = 0; i < numHalos; i++) {
         tLensHalo* halo = &Halos[Buffer][View][i];
@@ -194,7 +194,7 @@ void cLensFXObjNode::placeHalos()
         float nearness = (1.41422f - EA::Math::fSqrt(x * x + y * y)) * 0.70710355f;
         nearness *= nearness;
         nearness *= nearness;
-        float size = radius * (settings->Unknown34 + nearness * 1.0095813f);
+        float size = radius * (course->HaloSize + nearness * 1.0095813f);
         rightEdge = position + right * size;
         aboveEdge = position + above * size;
         rightEdge.w() = 1.0f;
@@ -215,7 +215,7 @@ void cLensFXObjNode::placeHalos()
         right = transformed(t4Vector(fCos(angle), fSin(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         angle += 3.1415927f / 2.0f;
         above = transformed(t4Vector(-fCos(angle), -fSin(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
-        float turnedSize = radius * (settings->Unknown38 + nearness * 1.2522545f);
+        float turnedSize = radius * (course->TurnedHaloSize + nearness * 1.2522545f);
         rightEdge = position + right * turnedSize;
         aboveEdge = position + above * turnedSize;
         rightEdge.w() = 1.0f;
@@ -236,7 +236,7 @@ void cLensFXObjNode::placeHalos()
         halo->Green = colour.Vector.Y;
         halo->Blue = colour.Vector.Z;
         halo->Unknown48 = 1.0f;
-        float half = settings->HaloDistance * 0.5f;
+        float half = course->HaloDistance * 0.5f;
         if (half < halo->Distance) {
             halo->Unknown48 = (half - (halo->Distance - half)) / half;
         } else {
@@ -273,8 +273,8 @@ INCLUDE_ASM("object/lensfx", placeSun__14cLensFXObjNode);
 void cLensFXObjNode::placeSun()
 {
     tLensSun* sun = &Suns[Buffer][View];
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
-    if (!settings->SunEnabled) {
+    const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
+    if (!course->SunEnabled) {
         sun->Active = 0;
         return;
     }
@@ -283,17 +283,17 @@ void cLensFXObjNode::placeSun()
     // A sun beyond the far plane is brought in front of it and made smaller.
     float distance;
     float size;
-    if (Views[Buffer][View].mZFar < settings->SunDistance) {
+    if (Views[Buffer][View].mZFar < course->SunDistance) {
         distance = Views[Buffer][View].mZFar - 1.0f;
-        size = settings->SunSize * (distance / settings->SunDistance);
+        size = course->SunSize * (distance / course->SunDistance);
     } else {
-        size = settings->SunSize;
-        distance = settings->SunDistance;
+        size = course->SunSize;
+        distance = course->SunDistance;
     }
 
     float sinHeading, cosHeading, sinPitch, cosPitch;
-    fSinCos(settings->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
-    fSinCos(settings->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);
+    fSinCos(course->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
+    fSinCos(course->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);
     t4Vector position;
     t4Vector sunPosition;
     position = -1.0f * Views[Buffer][View].mViewMat.getOffset();
@@ -339,13 +339,13 @@ void cLensFXObjNode::placeSun()
     sun->Quad.UW = static_cast<int>(TextureWidth * 0.5f);
     sun->Quad.VH = static_cast<int>(TextureHeight * 0.5f);
     sun->Unknown68 = 1.0f;
-    sun->Red = settings->SunRed / 255.0f;
-    sun->Green = settings->SunGreen / 255.0f;
-    sun->Blue = settings->SunBlue / 255.0f;
+    sun->Red = course->SunRed / 255.0f;
+    sun->Green = course->SunGreen / 255.0f;
+    sun->Blue = course->SunBlue / 255.0f;
     sun->Unknown78 = 1.0f;
-    sun->RayRed = settings->RayRed / 255.0f;
-    sun->RayGreen = settings->RayGreen / 255.0f;
-    sun->RayBlue = settings->RayBlue / 255.0f;
+    sun->RayRed = course->RayRed / 255.0f;
+    sun->RayGreen = course->RayGreen / 255.0f;
+    sun->RayBlue = course->RayBlue / 255.0f;
 
     // The rays are laid out in a square from -1 to 1 that covers the view. An extra ray goes to each of its corners.
     float x = Views[Buffer][View].mViewRect.X;

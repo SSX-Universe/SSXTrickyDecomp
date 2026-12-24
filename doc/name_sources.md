@@ -798,3 +798,8 @@ The names are ours. What shows the meaning:
 - `PrewindSpin`, `PrewindFlip`, `AirAdjRotLR`, `AirAdjRotFB` of the rider (SSX 3's names): the animations they choose are `PWDLEFT` to
   `PWDRIGHT` and `AA_BS` to `AA_FS` for the first of each pair, `PWDBWD` to `PWDFWD` and `AA_BWD` to `AA_FWD` for the second.
 - The columns of the turn, prewind and rail tables are named after the animations in them.
+
+`cCourseConf` (intersect/worldconf.h): all member names are descriptive. The sun, ray and halo settings are the ones
+`cLensFXObjNode` draws with (object/lensfx.cpp), the two far clips are the far planes of one and of several views
+(`func_001C72E8` in object/objnodes.cpp), the mip settings are TEX1's K and L (`cPS2TexMan::UpdateLodSettings`) and the last
+three are used by `cBoarderRender::updateLights`. `Unknown58` and `Unknown7C` are set but never read.
