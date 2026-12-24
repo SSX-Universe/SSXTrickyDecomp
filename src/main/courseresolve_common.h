@@ -23,7 +23,8 @@ struct tPS2ParticleMesh;
 struct tPS2Camera;
 struct tMaterialRecord;
 
-// Descriptive name: an offset from base as a pointer. The members of the course's file hold offsets until they are resolved.
+// Descriptive name: an offset from base as a pointer. The members of the course's file hold offsets until they are
+// resolved.
 template <class T>
 inline T* addOffset(T* offset, const void* base)
 {
@@ -107,7 +108,8 @@ public:
     int getNumParticleInstances() { return RefMan.Header->NumParticleInstances; }
     // Descriptive name: Returns the header's lights.
     tLightRecord* getLights() { return RefMan.Header->Lights; }
-    int func_00255458() { return RefMan.Header->NumLights; }
+    // Descriptive name: the same as getNumLights. No caller found.
+    int getLightCount() { return RefMan.Header->NumLights; }
     // Descriptive name: Returns the header's number of lights.
     int getNumLights() { return RefMan.Header->NumLights; }
     // Descriptive name: Returns the header's materials.

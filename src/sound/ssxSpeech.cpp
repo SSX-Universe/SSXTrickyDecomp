@@ -3158,9 +3158,9 @@ bool cBXAudio::IsScriptLineReady()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00235778__8cBXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", OnAnimStarted__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::func_00235778(int)
+void cBXAudio::OnAnimStarted(int)
 {
 }
 #endif

@@ -316,8 +316,10 @@ public:
     void PlayFrontEndBack();
     // Descriptive name: the sound of an entry that can't be chosen in the front end.
     void PlayFrontEndRefused();
-    void func_002123C8();
-    void func_002123F8();
+    // Descriptive name: the sound of moving over the letters when a name is entered.
+    void PlayLetterMove();
+    // Descriptive name: the sound of choosing a letter when a name is entered.
+    void PlayLetterChosen();
     // Descriptive name: the sound of moving in the character screens' menu.
     void PlayCharacterMove();
     // Descriptive name: plays a sound at the volume setting being changed.
@@ -328,7 +330,8 @@ public:
     void CountdownBeep();
     // Descriptive name: the tick of the points that count up.
     void PlayPointsCount();
-    void func_0021C930();
+    // Descriptive name: the sound played as the front end fades the song out.
+    void PlaySongFadeSound();
     // Descriptive name: the sound of moving to the character screens.
     void PlayCharacterTransition();
     // Descriptive name: the sound of moving to the venue screens.
@@ -414,7 +417,8 @@ public:
     void StopNarrator();
     // Descriptive name: Plays the narrator's line for a point in a lesson, some of them only once.
     void SayLessonLine(int value);
-    void func_00235778(int id);
+    // Descriptive name: does nothing. Called with the category of each animation that a rider starts.
+    void OnAnimStarted(int id);
     // Descriptive name: Plays the sound, music event or speech line of a character script event.
     void PlayScriptEvent(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).

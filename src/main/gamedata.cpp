@@ -484,9 +484,9 @@ void cGameData::setupRoster()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163AA8__9cGameData);
+INCLUDE_ASM("main/gamedata", setupRosterOnly__9cGameData);
 #ifdef SKIP_ASM
-void cGameData::func_00163AA8()
+void cGameData::setupRosterOnly()
 {
     setupRoster();
 }

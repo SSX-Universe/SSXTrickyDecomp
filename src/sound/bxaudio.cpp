@@ -33,6 +33,7 @@ enum tFrontEndBankSound {
     kFrontEndSound_VenueTransition = 2,
     kFrontEndSound_CharacterMove = 0x10,
     kFrontEndSound_Move = 0x11,
+    kFrontEndSound_LetterMove = 0x12,
     kFrontEndSound_PanelClose = 0x20,
     kFrontEndSound_PanelOpen = 0x21,
     kFrontEndSound_Back = 0x30,
@@ -1568,19 +1569,19 @@ void func_002123C0()
 {
 }
 
-INCLUDE_ASM("sound/bxaudio", func_002123C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayLetterMove__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_002123C8()
+void cBXAudio::PlayLetterMove()
 {
-    SFX_Play2D(SOUND_BANK_MAIN, 0x12);
+    SFX_Play2D(SOUND_BANK_MAIN, kFrontEndSound_LetterMove);
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002123F8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayLetterChosen__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_002123F8()
+void cBXAudio::PlayLetterChosen()
 {
-    SFX_Play2D(SOUND_BANK_MAIN, 0x32);
+    SFX_Play2D(SOUND_BANK_MAIN, kFrontEndSound_Select);
 }
 #endif
 
@@ -3673,11 +3674,11 @@ void cBXAudio::func_0021C928()
 {
 }
 
-INCLUDE_ASM("sound/bxaudio", func_0021C930__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlaySongFadeSound__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C930()
+void cBXAudio::PlaySongFadeSound()
 {
-    SFX_Play2D(SOUND_BANK_MAIN, 1);
+    SFX_Play2D(SOUND_BANK_MAIN, kFrontEndSound_CharacterTransition);
 }
 #endif
 
