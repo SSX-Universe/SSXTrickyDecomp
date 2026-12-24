@@ -642,9 +642,9 @@ INCLUDE_ASM("main/raceopening", playSequence__13tRaceLoadListP8cBoarderi);
 #ifdef SKIP_ASM
 // Descriptive name: puts the rider's sequences back to their starting values. Inlined in retail: written in place,
 // playSequence drops to 92.1%, because the constants and the sequences' address leave their registers.
-static inline void resetSequences(cAIUnknown46C0* sequences)
+static inline void resetSequences(cBoarderAnim* sequences)
 {
-    sequences->Unknown014 = 0;
+    sequences->IsFlipped = false;
     sequences->HeadingOffset = minradian(0.0f);
     sequences->FrameRateFactor = 1.0f;
 }
@@ -658,7 +658,7 @@ void tRaceLoadList::playSequence(cBoarder* rider, int animation)
                 rider->RiderAnim.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
             }
             resetSequences(&rider->RiderAnim);
-            rider->RiderAnim.play(Choices[Mode][i].Unknown4, 0, 5);
+            rider->RiderAnim.play(Choices[Mode][i].Unknown4, 0, PLAY_FROM_START);
             break;
         }
     }

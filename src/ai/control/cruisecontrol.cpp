@@ -17,7 +17,7 @@ void cCruiseControl::gainFocus(int previous)
 {
     cCruiseControlState::Unknown08 = 0.0f;
     Unknown0C = 0.0f;
-    RailslideMode = tUnknown1DC_0;
+    RailslideMode = kRSM_None;
     Unknown10 = 0;
 }
 #endif
@@ -26,14 +26,14 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__14cCruiseControlRC11tControlCmd)
 #ifdef SKIP_ASM
 void cCruiseControl::update(const tControlCmd& cmd)
 {
-    int id = RiderAnim.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if (FinishTime >= 0 && id != kAID_J_2GO) {
         setControlState(CS_FinishLine);
         return;
     }
     setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     float crouch = cmd.CruiseCmd.getUnknown11();
-    if (BoardKind == kBoard_Alpine && RiderAnim.getCurrentAnimCategory(1) != 8) {
+    if (BoardKind == kBoard_Alpine && RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
         crouch = crouch < 0.5f ? crouch : 0.5f;
     }
     setupLean(cmd.CruiseCmd.getUnknown5());
@@ -61,7 +61,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
             }
         } else if (Crouch.X > 0.0f && EA::Math::fAbs(Lean.X) < 0.2f && Brake.X == 0.0f &&
                    ~Velocity < 833.3333f) {
-            RiderAnim.play(kAID_J_2GO, 0, 5);
+            RiderAnim.play(kAID_J_2GO, 0, PLAY_FROM_START);
         }
     }
     func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
@@ -90,7 +90,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", lookBehind__14cCruiseControl);
 // Once a second, looks for a rider close behind to turn the head to.
 void cCruiseControl::lookBehind()
 {
-    if (RiderAnim.getCurrentAnimCategory(1) != 8) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
         cCruiseControlState::Unknown08 = 0.0f;
         return;
     }
@@ -106,9 +106,9 @@ void cCruiseControl::lookBehind()
                     Model.getMask(Model.PartSkeletons[0], 4) | Model.getMask(Model.PartSkeletons[0], 9) |
                     Model.getMask(Model.PartSkeletons[0], 5));
                 if ((angle < 0.0f) == IsRidingFakie) {
-                    RiderAnim.play(kAID_R_HEADCHECKHS, 0, 5);
+                    RiderAnim.play(kAID_R_HEADCHECKHS, 0, PLAY_FROM_START);
                 } else {
-                    RiderAnim.play(kAID_R_HEADCHECKTS, 0, 5);
+                    RiderAnim.play(kAID_R_HEADCHECKTS, 0, PLAY_FROM_START);
                 }
                 RiderAnim.clearGraftingMask();
                 return;
@@ -122,7 +122,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", func_00103660__14cCruiseControl);
 #ifdef SKIP_ASM
 void cCruiseControl::func_00103660()
 {
-    if (RiderAnim.getCurrentAnimCategory(1) != 8) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
         Unknown0C = 0.0f;
         return;
     }
@@ -150,11 +150,11 @@ void cCruiseControl::func_00103660()
                         Model.getMask(Model.PartSkeletons[0], 2));
                     SayToRider(gpBXAudio, this, cAppMan::TheAppMan->Game->getRider(i));
                     if (EA::Math::fAbs(angle) > 2.3561945f) {
-                        RiderAnim.play(kAID_RT_AITAUNT, 0, 5);
+                        RiderAnim.play(kAID_RT_AITAUNT, 0, PLAY_FROM_START);
                     } else if ((angle < 0.0f) == IsRidingFakie) {
-                        RiderAnim.play(kAID_RT_TAUNTHS, 0, 5);
+                        RiderAnim.play(kAID_RT_TAUNTHS, 0, PLAY_FROM_START);
                     } else {
-                        RiderAnim.play(kAID_RT_TAUNTTS, 0, 5);
+                        RiderAnim.play(kAID_RT_TAUNTTS, 0, PLAY_FROM_START);
                     }
                     RiderAnim.clearGraftingMask();
                     return;
@@ -169,7 +169,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", playLeanAnim__14cCruiseControl);
 #ifdef SKIP_ASM
 void cCruiseControl::playLeanAnim()
 {
-    if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
         float lean = EA::Math::fAbs(Lean.X);
         if (lean > 0.5502836f && Lean.X * Lean.Y > 0.0f && _AIrand() % 96 == 0) {
             RiderAnim.setGraftingMask(Model.getMask(Model.PartSkeletons[0], 9) |
@@ -179,12 +179,12 @@ void cCruiseControl::playLeanAnim()
                 Model.getMask(Model.PartSkeletons[0], 8));
             if (Crouch.X < 0.2f) {
                 if (lean > 0.8000276f) {
-                    RiderAnim.play(kAID_R_BOBBLEL, 0, 5);
+                    RiderAnim.play(kAID_R_BOBBLEL, 0, PLAY_FROM_START);
                 } else {
-                    RiderAnim.play(kAID_R_BOBBLEM, 0, 5);
+                    RiderAnim.play(kAID_R_BOBBLEM, 0, PLAY_FROM_START);
                 }
             } else if (Crouch.X > 0.9f) {
-                RiderAnim.play(kAID_R_BOBBLESM, 0, 5);
+                RiderAnim.play(kAID_R_BOBBLESM, 0, PLAY_FROM_START);
             }
             RiderAnim.clearGraftingMask();
         }
@@ -222,20 +222,20 @@ void cChangeFakieControl::gainFocus(int previous)
     cBoarder* rider = this;
     bool isFakie = rider->IsRidingFakie;
     float heading = isFakie ? 3.1415927f : 0.0f;
-    cAIUnknown46C0* animation = &rider->RiderAnim;
+    cBoarderAnim* animation = &rider->RiderAnim;
     animation->setHeadingOffset(heading);
     rider->Lean.X = -rider->Lean.X;
     rider->Unknown244.X = -rider->Unknown244.X;
     rider->AnimLean.RateSlide(0.0f, 2.0f);
     if (rider->BoardKind == kBoard_Alpine) {
         if (isFakie != rider->Entry->IsGoofy) {
-            animation->play(kAID_R_SWITCH, 0, 5);
+            animation->play(kAID_R_SWITCH, 0, PLAY_FROM_START);
         } else {
-            animation->play(kAID_RL_BASECYCLEFAST, 0, 5);
+            animation->play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
         }
     } else {
-        animation->Unknown014 = isFakie;
-        animation->play(kAID_R_SWITCH, 0, 5);
+        animation->IsFlipped = isFakie;
+        animation->play(kAID_R_SWITCH, 0, PLAY_FROM_START);
     }
 }
 #endif
@@ -244,7 +244,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__19cChangeFakieControlRC11tContro
 #ifdef SKIP_ASM
 void cChangeFakieControl::update(const tControlCmd& cmd)
 {
-    int id = RiderAnim.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if (id == kAID_R_FAKIECRUISE) {
         setControlState(CS_FakieCruise);
     } else if (id == kAID_RL_BASECYCLEFAST || id == kAID_J_2GO) {
@@ -287,8 +287,8 @@ void cBumpControl::update(const tControlCmd& cmd)
     setupLean(cmd.CruiseCmd.getUnknown5());
     setupCrouchBrake(0.0f, cmd.CruiseCmd.getUnknown17());
     func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
-    if (RiderAnim.getCurrentAnimCategory(0) == 1) {
-        float angle = cBumpControlState::Unknown08 * RiderAnim.getCurrentAnimFramePercent(0);
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Bump) {
+        float angle = cBumpControlState::Unknown08 * RiderAnim.getCurrentAnimFramePercent(kSEQR_Body);
         rotateOrientation(Up, Unknown0C - angle);
         Unknown0C = angle;
     } else if (cmd.CruiseCmd.Unknown2) {
@@ -339,7 +339,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__19cFakieCruiseControlRC11tContro
 #ifdef SKIP_ASM
 void cFakieCruiseControl::update(const tControlCmd& cmd)
 {
-    int id = RiderAnim.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if (id == kAID_R_SWITCH180HS || id == kAID_R_SWITCH180TS) {
         Velocity *= 0.99f;
     } else if (id == kAID_R_FAKIECRUISE) {
@@ -350,17 +350,17 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
         if (EA::Math::fAbs(turn) > 0.5f || Forward * Velocity < 0.0f) {
             IsRidingFakie = !IsRidingFakie;
             RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
-            RiderAnim.setUnknown014(IsRidingFakie);
+            RiderAnim.setIsFlipped(IsRidingFakie);
             if (Entry->IsGoofy) {
                 turn = -turn;
             }
             if (turn > 0.5f) {
-                RiderAnim.play(kAID_R_SWITCH180HS, 0, 5);
+                RiderAnim.play(kAID_R_SWITCH180HS, 0, PLAY_FROM_START);
             } else if (turn < -0.5f) {
-                RiderAnim.play(kAID_R_SWITCH180TS, 0, 5);
+                RiderAnim.play(kAID_R_SWITCH180TS, 0, PLAY_FROM_START);
             } else {
                 rotateOrientation(Up, 3.1415927f);
-                RiderAnim.play(kAID_R_UNSWITCH, 0, 5);
+                RiderAnim.play(kAID_R_UNSWITCH, 0, PLAY_FROM_START);
             }
         }
     } else if (id == kAID_RL_BASECYCLEFAST || id == kAID_J_2GO) {
@@ -431,7 +431,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__16cLandHardControlRC11tControlCm
 #ifdef SKIP_ASM
 void cLandHardControl::update(const tControlCmd& cmd)
 {
-    int id = RiderAnim.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if (id == kAID_RL_BASECYCLEFAST) {
         if (cmd.CruiseCmd.Unknown2) {
             setControlState(CS_Prewind);
@@ -479,16 +479,16 @@ void cLandNormalControl::gainFocus(int previous)
         t4Vector direction = !Velocity;
         direction = !(direction - direction * Up * Up);
         if (EA::Math::fAbs(Forward * direction) > 0.866f) {
-            RiderAnim.play(kAID_L_ARMS, 0, 5);
+            RiderAnim.play(kAID_L_ARMS, 0, PLAY_FROM_START);
         } else {
             float side = Side * direction;
             if (IsRidingFakie) {
                 side = -side;
             }
             if (side > 0.0f) {
-                RiderAnim.play(kAID_L_TS, 0, 5);
+                RiderAnim.play(kAID_L_TS, 0, PLAY_FROM_START);
             } else {
-                RiderAnim.play(kAID_L_HS, 0, 5);
+                RiderAnim.play(kAID_L_HS, 0, PLAY_FROM_START);
             }
         }
         RiderAnim.clearGraftingMask();
@@ -562,8 +562,8 @@ void cPrewindControl::gainFocus(int previous)
     rider->Lean.RateSlide(0.0f, 6.6666665f);
     rider->AnimLean.RateSlide(0.0f, 6.6666665f);
     rider->Brake.RateSlide(0.0f, 6.6666665f);
-    rider->RiderAnim.func_0015F050();
-    RiderAnim.play(kAID_J_PWDFWD, 0, 5);
+    rider->RiderAnim.blendOutAll();
+    RiderAnim.play(kAID_J_PWDFWD, 0, PLAY_FROM_START);
     cPrewindControlState::Unknown08 = 0;
 }
 #endif
@@ -573,33 +573,33 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__15cPrewindControlRC11tControlCmd
 void cPrewindControl::update(const tControlCmd& cmd)
 {
     if (RailslideMode == 0 && (cmd.CruiseCmd.Unknown2 || cPrewindControlState::Unknown08 || FinishTime >= 0)) {
-        Unknown220.RateSlide(0.0f, 2.000505f);
-        Unknown22C.RateSlide(0.0f, 2.000505f);
+        PrewindSpin.RateSlide(0.0f, 2.000505f);
+        PrewindFlip.RateSlide(0.0f, 2.000505f);
         cPrewindControlState::Unknown08 = 1;
-        if (Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
-            RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
+        if (PrewindSpin.X == 0.0f && PrewindFlip.X == 0.0f) {
+            RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
             setControlState(CS_Cruise);
             return;
         }
     } else if (!cmd.CruiseCmd.Unknown1) {
         Crouch.RateSlide(0.0f, 13.333333f);
         Unknown1C8 = Crouch.X;
-        float spin = EA::Math::fAbs(Unknown220.X);
-        float flip = EA::Math::fAbs(Unknown22C.X);
+        float spin = EA::Math::fAbs(PrewindSpin.X);
+        float flip = EA::Math::fAbs(PrewindFlip.X);
         if (spin < 0.2f) {
-            Unknown220.clear();
+            PrewindSpin.clear();
             spin = 0.0f;
         }
         if (flip < 0.2f) {
-            Unknown22C.clear();
+            PrewindFlip.clear();
             flip = 0.0f;
         }
         if (spin != 0.0f || flip != 0.0f) {
             float angle = EA::Math::fATan2(flip, spin);
             if (angle > 1.3962256f) {
-                Unknown220.clear();
+                PrewindSpin.clear();
             } else if (angle < 0.17457072f) {
-                Unknown22C.clear();
+                PrewindFlip.clear();
             }
         }
         playPrewindAnim();
@@ -613,8 +613,8 @@ void cPrewindControl::update(const tControlCmd& cmd)
             turn = -cmd.CruiseCmd.getUnknown5();
         } else {
             float rate = RailslideMode ? 4.00101f : 2.000505f;
-            slidePrewind(cmd.CruiseCmd.getUnknown5(), 0, &Unknown220, rate);
-            slidePrewind(cmd.CruiseCmd.getUnknown11(), !IsRidingFakie, &Unknown22C, rate);
+            slidePrewind(cmd.CruiseCmd.getUnknown5(), 0, &PrewindSpin, rate);
+            slidePrewind(cmd.CruiseCmd.getUnknown11(), !IsRidingFakie, &PrewindFlip, rate);
         }
         turn = bracket(-0.5f, turn, 0.5f);
         if (Velocity * Forward > 0.0f) {
@@ -658,28 +658,28 @@ void cPrewindControl::playPrewindAnim()
     };
     float angle;
     if (IsRidingFakie) {
-        angle = EA::Math::fATan2(-Unknown22C.X, -Unknown220.X);
+        angle = EA::Math::fATan2(-PrewindFlip.X, -PrewindSpin.X);
     } else {
-        angle = EA::Math::fATan2(Unknown22C.X, Unknown220.X);
+        angle = EA::Math::fATan2(PrewindFlip.X, PrewindSpin.X);
     }
-    if (Unknown22C.X == 0.0f && Unknown220.X == 0.0f) {
-        RiderAnim.play(animations[0][RailslideMode], 0, 5);
+    if (PrewindFlip.X == 0.0f && PrewindSpin.X == 0.0f) {
+        RiderAnim.play(animations[0][RailslideMode], 0, PLAY_FROM_START);
     } else if (EA::Math::fAbs(angle) > 2.7488935f) {
-        RiderAnim.play(animations[1][RailslideMode], 0, 5);
+        RiderAnim.play(animations[1][RailslideMode], 0, PLAY_FROM_START);
     } else if (angle > 1.9634954f) {
-        RiderAnim.play(animations[2][RailslideMode], 0, 5);
+        RiderAnim.play(animations[2][RailslideMode], 0, PLAY_FROM_START);
     } else if (angle > 1.1780972f) {
-        RiderAnim.play(animations[3][RailslideMode], 0, 5);
+        RiderAnim.play(animations[3][RailslideMode], 0, PLAY_FROM_START);
     } else if (angle > 0.3926991f) {
-        RiderAnim.play(animations[4][RailslideMode], 0, 5);
+        RiderAnim.play(animations[4][RailslideMode], 0, PLAY_FROM_START);
     } else if (angle < -1.9634954f) {
-        RiderAnim.play(animations[5][RailslideMode], 0, 5);
+        RiderAnim.play(animations[5][RailslideMode], 0, PLAY_FROM_START);
     } else if (angle < -1.1780972f) {
-        RiderAnim.play(animations[6][RailslideMode], 0, 5);
+        RiderAnim.play(animations[6][RailslideMode], 0, PLAY_FROM_START);
     } else if (angle < -0.3926991f) {
-        RiderAnim.play(animations[7][RailslideMode], 0, 5);
+        RiderAnim.play(animations[7][RailslideMode], 0, PLAY_FROM_START);
     } else {
-        RiderAnim.play(animations[8][RailslideMode], 0, 5);
+        RiderAnim.play(animations[8][RailslideMode], 0, PLAY_FROM_START);
     }
 }
 #endif

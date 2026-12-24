@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
-// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units that include this header have cBoarderCache's type name,
+// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units
+// that include this header have cBoarderCache's type name,
 // and those with a class derived from cBoarder have copies of its functions.
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
@@ -126,7 +127,7 @@ public:
     /* 0x1C4 */ float FlipAngle; // the flip's
     // Descriptive name: How far the rider leans, in radians.
     /* 0x1C8 */ float LeanAngle; // how far the rider leans, in radians
-    /* 0x1CC */ tRailslideKind RailslideMode;
+    /* 0x1CC */ eRailslideMode RailslideMode;
     /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
     /* 0x1D4 */ int Unknown1E4;
     /* 0x1D8 */ int Unknown1E8;
@@ -135,17 +136,17 @@ public:
     /* 0x1EC */ tBoarderValue Brake;
     /* 0x1F8 */ tBoarderValue Crouch;
     /* 0x204 */ tBoarderValue Lean; // X is scaled by 127 for audio (GetLeanAmount)
-    /* 0x210 */ tBoarderValue Unknown220;
-    /* 0x21C */ tBoarderValue Unknown22C;
-    /* 0x228 */ tBoarderValue Unknown238;
+    /* 0x210 */ tBoarderValue PrewindSpin;
+    /* 0x21C */ tBoarderValue PrewindFlip;
+    /* 0x228 */ tBoarderValue GateRock;
     /* 0x234 */ tBoarderValue Unknown244;
     /* 0x240 */ tBoarderValue Unknown250;
     /* 0x24C */ tBoarderValue Unknown25C;
     /* 0x258 */ tBoarderValue AnimLean;
-    /* 0x264 */ float Unknown274; // what Unknown27C goes to
-    /* 0x268 */ float Unknown278; // what Unknown280 goes to
-    /* 0x26C */ float Unknown27C;
-    /* 0x270 */ float Unknown280;
+    /* 0x264 */ float AirAdjTargetLR; // what AirAdjRotLR goes to
+    /* 0x268 */ float AirAdjTargetFB; // what AirAdjRotFB goes to
+    /* 0x26C */ float AirAdjRotLR;
+    /* 0x270 */ float AirAdjRotFB;
     /* 0x274 */ tBoarderValue Unknown284;
     /* 0x280 */ int SurfaceType; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ float PowderDepth1G;
@@ -193,8 +194,8 @@ public:
     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
     // Descriptive name: The kind of board he rides, taken from his roster entry.
     /* 0x410 */ tBoardKind BoardKind;
-    // Descriptive name. Retail has it in line in updateLean: with the member read in place that is 97.8%.
-    tBoardKind getUnknown420() const { return BoardKind; }
+    // Descriptive name. Needed for the match of cBoarderAnim::onUpdateASYNC_RAIL.
+    tBoardKind getBoardKind() const { return BoardKind; }
     /* 0x414 */ eMotionState MotionState; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
     /* 0x418 */ eControlState ControlState;
     // Descriptive name. An inline, as retail compares MotionState with two numbers one after the other
@@ -423,7 +424,7 @@ public:
     // Descriptive name: works out anew how the rider feels about another one from their contacts in the race.
     void updateRelation(cBoarder* other);
     // Descriptive name: picks now and then how the rider leans, from his speed and direction.
-    void updateLeanAnim();
+    void updateHairAnim();
     void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);
     // Descriptive name: the rider's finish time, or before the finish an estimate from the distance he has done (near
     // estimateFinishTick of SSX 3).
@@ -465,7 +466,7 @@ public:
     /* 0x798 */ float LastLandSpeed; // the landing and wipeout sounds take their volume from it
     // Descriptive name: The rider's model: its skeletons, its parts and their meshes.
     /* 0x79C */ cBoarderModel Model;
-    /* 0x46C0 */ cAIUnknown46C0 RiderAnim;
+    /* 0x46C0 */ cBoarderAnim RiderAnim;
     /* 0x4838 */ cBoarderTextures Unknown4838;
     // Descriptive name: The matrix that places the board in the world.
     /* 0x4A60 */ t4Matrix BoardMatrix;

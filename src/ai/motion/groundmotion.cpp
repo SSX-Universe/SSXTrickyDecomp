@@ -22,7 +22,7 @@ INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotioni);
 #ifdef SKIP_ASM
 void cGroundMotion::gainFocus(int previous)
 {
-    RailslideMode = tUnknown1DC_0;
+    RailslideMode = kRSM_None;
     Unknown08 = 0.0f;
     gpBXAudio->func_00218B68(this);
 }
@@ -97,7 +97,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
         if (pathFactor >= 0.0f) {
             along += pathFactor * attribute * accel;
         }
-        if (RiderAnim.getCurrentAnimID(0) == kAID_J_2GO) {
+        if (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_J_2GO) {
             start += attribute * 0.2f * accel;
         }
         force += start < along ? along : start;

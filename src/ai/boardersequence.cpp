@@ -333,7 +333,7 @@ INCLUDE_ASM("ai/boardersequence", getSoundMark__14tAnimBankEntryii);
 #ifdef SKIP_ASM
 int tAnimBankEntry::getSoundMark(int anim, int index)
 {
-    int value = Records[anim].Unknown14[index];
+    int value = Records[anim].SoundFrames[index];
     return value == 0xFFFF ? -1 : value;
 }
 #endif
@@ -343,9 +343,9 @@ INCLUDE_ASM("ai/boardersequence", setSoundMark__14tAnimBankEntryiii);
 void tAnimBankEntry::setSoundMark(int anim, int index, int value)
 {
     if (value == -1) {
-        Records[anim].Unknown14[index] = 0xFFFF;
+        Records[anim].SoundFrames[index] = 0xFFFF;
     } else {
-        Records[anim].Unknown1C[index] = value;
+        Records[anim].Sounds[index] = value;
     }
 }
 #endif
@@ -904,7 +904,7 @@ void cBoarderSequence::reset()
 {
     MEM_fill(Animations, 0, sizeof(Animations));
     MEM_fill(Keys, 0xFFFFFFFF, sizeof(Keys));
-    unknownSlot1();
+    clear();
 }
 #endif
 
@@ -937,7 +937,7 @@ void cBoarderSequence::setAnimID(int index, int animation)
         Animations[index]->destroy();
     }
     Animations[index] = gAnimBankMan.createAnim(key);
-    Unknown60 = -1;
+    HoldFrame = -1;
 }
 #endif
 
@@ -945,12 +945,12 @@ INCLUDE_ASM("ai/boardersequence", fadeOut__16cBoarderSequencei);
 #ifdef SKIP_ASM
 void cBoarderSequence::fadeOut(int frames)
 {
-    float speed = EA::Math::fAbs(Unknown10);
-    if (!Unknown20) {
-        if (Unknown10 < 0.0f) {
-            Unknown60 = 0;
+    float speed = EA::Math::fAbs(FrameRateFactor);
+    if (!IsLooping) {
+        if (FrameRateFactor < 0.0f) {
+            HoldFrame = 0;
         } else {
-            Unknown60 = Animations[0]->Frames->Count - 1;
+            HoldFrame = Animations[0]->Frames->Count - 1;
         }
     }
     if (frames < 0) {
@@ -959,7 +959,7 @@ void cBoarderSequence::fadeOut(int frames)
             frames = 1;
         }
     }
-    Unknown0C = speed * -30.0f / (frames * 60);
+    FadeSpeed = speed * -30.0f / (frames * 60);
 }
 #endif
 
@@ -967,7 +967,7 @@ INCLUDE_ASM("ai/boardersequence", fadeIn__16cBoarderSequencei);
 #ifdef SKIP_ASM
 void cBoarderSequence::fadeIn(int frames)
 {
-    Unknown0C = (1.0f - Unknown08) * (EA::Math::fAbs(Unknown10) * 30.0f / (frames * 60));
+    FadeSpeed = (1.0f - Weight) * (EA::Math::fAbs(FrameRateFactor) * 30.0f / (frames * 60));
 }
 #endif
 
@@ -980,43 +980,43 @@ float cBoarderSequence::getProgress()
     if (last == 0.0f) {
         last = 1.0f;
     }
-    if (Unknown10 < 0.0f) {
+    if (FrameRateFactor < 0.0f) {
         return (last - frame) / last;
     }
     return frame / last;
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", unknownSlot1__16cBoarderSequence);
+INCLUDE_ASM("ai/boardersequence", clear__16cBoarderSequence);
 #ifdef SKIP_ASM
-void cBoarderSequence::unknownSlot1()
+void cBoarderSequence::clear()
 {
-    Unknown18 = 0xFFFFFFFF;
-    Unknown60 = -1;
-    Id = 0x300;
-    Unknown20 = 0;
-    Unknown24 = 0;
+    GraftingMask = 0xFFFFFFFF;
+    HoldFrame = -1;
+    Id = kAID_Invalid;
+    IsLooping = 0;
+    HasExpired = 0;
     Unknown28 = 0;
-    Unknown0C = 0.0f;
-    Unknown14 = 0.0f;
+    FadeSpeed = 0.0f;
+    HeadingOffset = 0.0f;
     Unknown1C = 0;
-    Unknown08 = 1.0f;
-    Unknown10 = 1.0f;
+    Weight = 1.0f;
+    FrameRateFactor = 1.0f;
     Previous = 0;
     Next = 0;
     Count = 0;
-    Unknown6C = 0;
-    Unknown70 = 0.0f;
+    FadeOutFrame = 0;
+    FadeOutSpeed = 0.0f;
     for (int i = 0; i < 3; i++) {
         Frames[i] = 0.0f;
         Weights[i] = 1.0f;
     }
-    Unknown64 = 0;
-    Unknown68 = 0;
-    Flags74 = 0;
-    Flags75 = 0;
-    Flags76 = 0;
-    SoundFlags = 0;
+    IsFlipped = 0;
+    HasExpireRule = 0;
+    MarksPassed = 0;
+    MarksJustPassed = 0;
+    SoundsPassed = 0;
+    SoundsJustPassed = 0;
     for (int i = 0; i < 3; i++) {
         if (Animations[i]) {
             Animations[i]->destroy();
@@ -1027,11 +1027,11 @@ void cBoarderSequence::unknownSlot1()
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", unknownSlot0__16cBoarderSequence);
+INCLUDE_ASM("ai/boardersequence", destroy__16cBoarderSequence);
 #ifdef SKIP_ASM
-void cBoarderSequence::unknownSlot0()
+void cBoarderSequence::destroy()
 {
-    unknownSlot1();
+    clear();
     delete this;
 }
 #endif
@@ -1040,21 +1040,21 @@ INCLUDE_ASM("ai/boardersequence", updateFrames__16cBoarderSequencef);
 #ifdef SKIP_ASM
 void cBoarderSequence::updateFrames(float delta)
 {
-    if (Unknown20 && hasEnded()) {
+    if (IsLooping && hasEnded()) {
         for (int i = 0; i < Count; i++) {
             Frames[i] = 0.0f;
         }
         return;
     }
     int count = Count;
-    int loop = Unknown20;
-    Flags74 = 0;
-    Flags75 = 0;
-    Flags76 = 0;
-    SoundFlags = 0;
+    int loop = IsLooping;
+    MarksPassed = 0;
+    MarksJustPassed = 0;
+    SoundsPassed = 0;
+    SoundsJustPassed = 0;
     for (int i = 0; i < count; i++) {
         float before = Frames[i];
-        float step = delta * Unknown10 * 30.0f / 60.0f;
+        float step = delta * FrameRateFactor * 30.0f / 60.0f;
         float after = before + step;
         Frames[i] = after;
         float low = before < after ? before : after;
@@ -1064,44 +1064,44 @@ void cBoarderSequence::updateFrames(float delta)
             if (value != 0xFFFF) {
                 float mark = value;
                 if (mark < high) {
-                    Flags74 |= 1 << j;
+                    MarksPassed |= 1 << j;
                     if (mark >= low) {
-                        Flags75 |= 1 << j;
+                        MarksJustPassed |= 1 << j;
                     }
                 }
             }
         }
         for (int j = 0; j < 4; j++) {
-            int value = Animations[i]->Frames->Unknown14[j];
+            int value = Animations[i]->Frames->SoundFrames[j];
             if (value != 0xFFFF) {
                 float mark = value;
                 if (mark < high) {
-                    Flags76 |= 1 << j;
+                    SoundsPassed |= 1 << j;
                     if (mark >= low) {
-                        SoundFlags |= 1 << j;
+                        SoundsJustPassed |= 1 << j;
                     }
                 }
             }
         }
         if (step > 0.0f) {
-            if (Unknown60 != -1 && Frames[i] > Unknown60) {
-                Frames[i] = Unknown60;
+            if (HoldFrame != -1 && Frames[i] > HoldFrame) {
+                Frames[i] = HoldFrame;
             }
             float end = Animations[i]->Frames->Count - 1;
             if (Frames[i] > end) {
                 Frames[i] = end;
                 if (before >= end && !loop) {
-                    Unknown24 = 1;
+                    HasExpired = 1;
                 }
             }
         } else {
-            if (Unknown60 != -1 && Frames[i] < Unknown60) {
-                Frames[i] = Unknown60;
+            if (HoldFrame != -1 && Frames[i] < HoldFrame) {
+                Frames[i] = HoldFrame;
             }
             if (Frames[i] < 0.0f) {
                 Frames[i] = 0.0f;
                 if (before <= 0.0f && !loop) {
-                    Unknown24 = 1;
+                    HasExpired = 1;
                 }
             }
         }
@@ -1114,23 +1114,23 @@ INCLUDE_ASM("ai/boardersequence", setFadeOutFrame__16cBoarderSequencei);
 void cBoarderSequence::setFadeOutFrame(int frames)
 {
     if (!frames) {
-        Unknown6C = 0xFFFFFFF;
-        Unknown70 = -1.0f;
+        FadeOutFrame = 0xFFFFFFF;
+        FadeOutSpeed = -1.0f;
     } else {
-        Unknown6C = Animations[0]->Frames->Count - 1 - frames;
-        Unknown70 = EA::Math::fAbs(Unknown10) * -30.0f / (frames * 60.0f);
+        FadeOutFrame = Animations[0]->Frames->Count - 1 - frames;
+        FadeOutSpeed = EA::Math::fAbs(FrameRateFactor) * -30.0f / (frames * 60.0f);
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", unknownSlot2__16cBoarderSequence);
+INCLUDE_ASM("ai/boardersequence", update__16cBoarderSequence);
 #ifdef SKIP_ASM
-void cBoarderSequence::unknownSlot2()
+void cBoarderSequence::update()
 {
-    if (static_cast<int>(Frames[0]) >= Unknown6C) {
-        Unknown0C = Unknown70;
+    if (static_cast<int>(Frames[0]) >= FadeOutFrame) {
+        FadeSpeed = FadeOutSpeed;
     }
-    cSkelSequence::unknownSlot2();
+    cSkelSequence::update();
 }
 #endif
 
@@ -1192,7 +1192,7 @@ INCLUDE_ASM("ai/boardersequence", changeHeadingOffset__17tSkelSequenceListf);
 void tSkelSequenceList::changeHeadingOffset(float delta)
 {
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
-        node->Unknown14 += delta;
+        node->HeadingOffset += delta;
     }
 }
 #endif
@@ -1202,7 +1202,7 @@ INCLUDE_ASM("ai/boardersequence", setIsFlipped__17tSkelSequenceListb);
 void tSkelSequenceList::setIsFlipped(bool value)
 {
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
-        static_cast<cBoarderSequence*>(node)->Unknown64 = value;
+        static_cast<cBoarderSequence*>(node)->IsFlipped = value;
     }
 }
 #endif
@@ -1233,12 +1233,12 @@ cBoarderSequence* tSkelSequenceList::newSequence()
 
 INCLUDE_RODATA("ai/boardersequence", _vt$16cBoarderSequence);
 
-INCLUDE_ASM("ai/boardersequence", func_0015A760__17tSkelSequenceList);
+INCLUDE_ASM("ai/boardersequence", clearExpireRules__17tSkelSequenceList);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_0015A760()
+void tSkelSequenceList::clearExpireRules()
 {
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
-        static_cast<cBoarderSequence*>(node)->Unknown68 = 0;
+        static_cast<cBoarderSequence*>(node)->HasExpireRule = 0;
     }
 }
 #endif
@@ -1278,13 +1278,13 @@ INCLUDE_ASM("ai/boardersequence", _GLOBAL_$D$kAnimArchiveFilename);
 
 INCLUDE_ASM("ai/boardersequence", _GLOBAL_$I$kAnimArchiveFilename);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AA18__16cBoarderSequence);
+INCLUDE_ASM("ai/boardersequence", clearHoldFrame__16cBoarderSequence);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AA28__16cBoarderSequencei);
+INCLUDE_ASM("ai/boardersequence", setHoldFrame__16cBoarderSequencei);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AA30__16cBoarderSequenceb);
+INCLUDE_ASM("ai/boardersequence", setIsFlipped__16cBoarderSequenceb);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AA38__16cBoarderSequencei);
+INCLUDE_ASM("ai/boardersequence", setHasExpireRule__16cBoarderSequencei);
 
 INCLUDE_ASM("ai/boardersequence", setId__16cBoarderSequencei);
 
@@ -1296,9 +1296,9 @@ INCLUDE_ASM("ai/boardersequence", setFrame__16cBoarderSequenceif);
 
 INCLUDE_ASM("ai/boardersequence", setCount__16cBoarderSequencei);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AAC8__C16cBoarderSequencei);
+INCLUDE_ASM("ai/boardersequence", isSoundJustPassed__C16cBoarderSequencei);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AAD8__C16cBoarderSequencei);
+INCLUDE_ASM("ai/boardersequence", isSoundPassed__C16cBoarderSequencei);
 
 INCLUDE_ASM("ai/boardersequence", isEventJustSet__C16cBoarderSequencei);
 
@@ -1306,13 +1306,13 @@ INCLUDE_ASM("ai/boardersequence", isEventSet__C16cBoarderSequencei);
 
 INCLUDE_ASM("ai/boardersequence", hasEnded__C16cBoarderSequence);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AB48__C16cBoarderSequence);
+INCLUDE_ASM("ai/boardersequence", getIsFlipped__C16cBoarderSequence);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AB50__C16cBoarderSequence);
+INCLUDE_ASM("ai/boardersequence", getHasExpireRule__C16cBoarderSequence);
 
 INCLUDE_ASM("ai/boardersequence", getNumFrames__C16cBoarderSequence);
 
-INCLUDE_ASM("ai/boardersequence", func_0015AB68__C16cBoarderSequencei);
+INCLUDE_ASM("ai/boardersequence", getSound__C16cBoarderSequencei);
 
 INCLUDE_ASM("ai/boardersequence", getMark__C16cBoarderSequencei);
 
