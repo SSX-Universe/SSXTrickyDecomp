@@ -324,7 +324,7 @@ void moveReplayCamera(int command, float scale)
 {
     float turnStep = scale * deg2rad(2.0f);
     float distanceStep = scale * 5.0f;
-    float zoomStep = scale * 0.0055555557f;
+    float zoomStep = scale * (1.0f / 180.0f);
     float yaw;
     float pitch;
     float distance;

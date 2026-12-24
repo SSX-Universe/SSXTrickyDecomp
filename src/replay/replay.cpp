@@ -254,6 +254,7 @@ void cReplay::freeOneReplayFrame()
         frame = findFreeableFrame(FirstFrame->Next);
     }
     NextToFree = frame->Next;
+    // The original goes on over the held frames here, but uses nothing of it.
     cReplayFrame* next = frame->Next;
     while (next->HoldCount) {
         next = next->Next;
@@ -523,103 +524,47 @@ void cReplay::restoreBucket(cBxReplayFrame* data, int bucket)
 
 INCLUDE_ASM("replay/replay", restoreObject__7cReplayP14cBxReplayFramei);
 #ifdef SKIP_ASM
+// Descriptive name: one kind of node of restoreObject.
+#define RESTORE_NODE(type, name, node) \
+    case type: \
+        new (name, MEMF_POOL) node(bucket, data); \
+        break;
+
 // Makes the node the frame's next object record describes; the node's constructor reads the record.
 void cReplay::restoreObject(cBxReplayFrame* data, int bucket)
 {
     switch (peekObjNodeType(data)) {
-    case ATYPE_DEBOUNCE:
-        new ("Debounce", MEMF_POOL) cDebounceNode(bucket, data);
-        break;
-    case ATYPE_ROLLER:
-        new ("Roller", MEMF_POOL) cRollerNode(bucket, data);
-        break;
-    case ATYPE_ANIMOBJECT:
-        new ("AnimObject", MEMF_POOL) cAnimObjectNode(bucket, data);
-        break;
-    case ATYPE_ANIMDELTA:
-        new ("AnimDelta", MEMF_POOL) cAnimDeltaNode(bucket, data);
-        break;
-    case ATYPE_ANIMCOMBO:
-        new ("AnimCombo", MEMF_POOL) cAnimComboNode(bucket, data);
-        break;
-    case ATYPE_COUNTER:
-        new ("Counter", MEMF_POOL) cCounterNode(bucket, data);
-        break;
-    case ATYPE_SCRIPT:
-        new ("Script", MEMF_POOL) cScriptNode(bucket, data);
-        break;
-    case ATYPE_SPLINEPATH:
-        new ("Splinepath", MEMF_POOL) cSplinePathNode(bucket, data);
-        break;
-    case ATYPE_BOOST:
-        new ("Boost", MEMF_POOL) cBoostNode(bucket, data);
-        break;
-    case ATYPE_EMITTER:
-        new ("Emitter", MEMF_POOL) cEmitterNode(bucket, data);
-        break;
-    case ATYPE_TIMER:
-        new ("Timer", MEMF_POOL) cTimerNode(bucket, data);
-        break;
-    case ATYPE_RAIL:
-        new ("Rail", MEMF_POOL) cRailNode(bucket, data);
-        break;
-    case ATYPE_UVSCROLL:
-        new ("UVScroll", MEMF_POOL) cUVScrollNode(bucket, data);
-        break;
-    case ATYPE_TEXFLIP:
-        new ("TexFlip", MEMF_POOL) cTexFlipNode(bucket, data);
-        break;
-    case ATYPE_UVSCROLLTEXFLIP:
-        new ("UVScrollTexFlip", MEMF_POOL) cUVScrollTexFlipNode(bucket, data);
-        break;
-    case ATYPE_FENCE:
-        new ("Fence", MEMF_POOL) cFenceNode(bucket, data);
-        break;
-    case ATYPE_FLAG:
-        new ("Flag", MEMF_POOL) cFlagNode(bucket, data);
-        break;
-    case ATYPE_CRACKED:
-        new ("Cracked", MEMF_POOL) cCrackedNode(bucket, data);
-        break;
-    case ATYPE_LAPBOOST:
-        new ("LapBoost", MEMF_POOL) cLapBoostNode(bucket, data);
-        break;
-    case ATYPE_RANDOMBOOST:
-        new ("RandomBoost", MEMF_POOL) cRandomBoostNode(bucket, data);
-        break;
-    case ATYPE_CROWDBOX:
-        new ("CrowdBox", MEMF_POOL) cCrowdBoxNode(bucket, data);
-        break;
-    case ATYPE_ZBOOST:
-        new ("ZBoost", MEMF_POOL) cZBoostNode(bucket, data);
-        break;
-    case ATYPE_ANIMTEXFLIP:
-        new ("AnimTexFlip", MEMF_POOL) cAnimTexFlipNode(bucket, data);
-        break;
-    case ATYPE_MESHANIM:
-        new ("MeshAnim", MEMF_POOL) cMeshAnimNode(bucket, data);
-        break;
-    case ATYPE_TRICKTRIGGER:
-        new ("TrickTrigger", MEMF_POOL) cTrickTriggerNode(bucket, data);
-        break;
-    case ATYPE_PARTICLE:
-        new ("Particle", MEMF_POOL) cParticleNode(bucket, data);
-        break;
-    case ATYPE_COLLIDEEMITTER:
-        new ("CollideEmitter", MEMF_POOL) cCollideEmitterNode(bucket, data);
-        break;
-    case ATYPE_MOVIE:
-        new ("Movie", MEMF_POOL) cMovieNode(bucket, data);
-        break;
-    case ATYPE_TUBEENDBOOST:
-        new ("TubeEndBoost", MEMF_POOL) cTubeEndBoostNode(bucket, data);
-        break;
-    case ATYPE_RAILMAN:
-        new ("RailMan", MEMF_POOL) cRailManNode(bucket, data);
-        break;
-    case ATYPE_RESTORE:
-        new ("Restore", MEMF_POOL) cRestoreNode(bucket, data);
-        break;
+    RESTORE_NODE(ATYPE_DEBOUNCE, "Debounce", cDebounceNode)
+    RESTORE_NODE(ATYPE_ROLLER, "Roller", cRollerNode)
+    RESTORE_NODE(ATYPE_ANIMOBJECT, "AnimObject", cAnimObjectNode)
+    RESTORE_NODE(ATYPE_ANIMDELTA, "AnimDelta", cAnimDeltaNode)
+    RESTORE_NODE(ATYPE_ANIMCOMBO, "AnimCombo", cAnimComboNode)
+    RESTORE_NODE(ATYPE_COUNTER, "Counter", cCounterNode)
+    RESTORE_NODE(ATYPE_SCRIPT, "Script", cScriptNode)
+    RESTORE_NODE(ATYPE_SPLINEPATH, "Splinepath", cSplinePathNode)
+    RESTORE_NODE(ATYPE_BOOST, "Boost", cBoostNode)
+    RESTORE_NODE(ATYPE_EMITTER, "Emitter", cEmitterNode)
+    RESTORE_NODE(ATYPE_TIMER, "Timer", cTimerNode)
+    RESTORE_NODE(ATYPE_RAIL, "Rail", cRailNode)
+    RESTORE_NODE(ATYPE_UVSCROLL, "UVScroll", cUVScrollNode)
+    RESTORE_NODE(ATYPE_TEXFLIP, "TexFlip", cTexFlipNode)
+    RESTORE_NODE(ATYPE_UVSCROLLTEXFLIP, "UVScrollTexFlip", cUVScrollTexFlipNode)
+    RESTORE_NODE(ATYPE_FENCE, "Fence", cFenceNode)
+    RESTORE_NODE(ATYPE_FLAG, "Flag", cFlagNode)
+    RESTORE_NODE(ATYPE_CRACKED, "Cracked", cCrackedNode)
+    RESTORE_NODE(ATYPE_LAPBOOST, "LapBoost", cLapBoostNode)
+    RESTORE_NODE(ATYPE_RANDOMBOOST, "RandomBoost", cRandomBoostNode)
+    RESTORE_NODE(ATYPE_CROWDBOX, "CrowdBox", cCrowdBoxNode)
+    RESTORE_NODE(ATYPE_ZBOOST, "ZBoost", cZBoostNode)
+    RESTORE_NODE(ATYPE_ANIMTEXFLIP, "AnimTexFlip", cAnimTexFlipNode)
+    RESTORE_NODE(ATYPE_MESHANIM, "MeshAnim", cMeshAnimNode)
+    RESTORE_NODE(ATYPE_TRICKTRIGGER, "TrickTrigger", cTrickTriggerNode)
+    RESTORE_NODE(ATYPE_PARTICLE, "Particle", cParticleNode)
+    RESTORE_NODE(ATYPE_COLLIDEEMITTER, "CollideEmitter", cCollideEmitterNode)
+    RESTORE_NODE(ATYPE_MOVIE, "Movie", cMovieNode)
+    RESTORE_NODE(ATYPE_TUBEENDBOOST, "TubeEndBoost", cTubeEndBoostNode)
+    RESTORE_NODE(ATYPE_RAILMAN, "RailMan", cRailManNode)
+    RESTORE_NODE(ATYPE_RESTORE, "Restore", cRestoreNode)
     }
 }
 #endif
@@ -1035,6 +980,19 @@ void cReplay::startRace()
 
 INCLUDE_ASM("replay/replay", update__7cReplay);
 #ifdef SKIP_ASM
+// Descriptive name: puts a rider's highlights of some types into the automatic replay.
+#define ADD_HIGHLIGHTS(recorder, which, count) \
+    { \
+        if (recorder) { \
+            for (int i = 0; i < 4; i++) { \
+                if ((recorder)->Highlights[i] && (recorder)->Highlights[i]->Type which) { \
+                    AutoPlaylist.add((recorder)->Highlights[i]); \
+                    count++; \
+                } \
+            } \
+        } \
+    }
+
 // Steps the replay by a frame, by its state.
 void cReplay::update()
 {
@@ -1118,38 +1076,10 @@ void cReplay::update()
         }
         cHighlightRecorder** player = &HighlightRecorders[Player];
         int count = 0;
-        if (*player) {
-            for (int i = 0; i < 4; i++) {
-                if ((*player)->Highlights[i] && (*player)->Highlights[i]->Type == kHighlight_Trick) {
-                    AutoPlaylist.add((*player)->Highlights[i]);
-                    count++;
-                }
-            }
-        }
-        if (*other) {
-            for (int i = 0; i < 4; i++) {
-                if ((*other)->Highlights[i] && (*other)->Highlights[i]->Type == kHighlight_Trick) {
-                    AutoPlaylist.add((*other)->Highlights[i]);
-                    count++;
-                }
-            }
-        }
-        if (*player) {
-            for (int i = 0; i < 4; i++) {
-                if ((*player)->Highlights[i] && (*player)->Highlights[i]->Type != kHighlight_Trick) {
-                    AutoPlaylist.add((*player)->Highlights[i]);
-                    count++;
-                }
-            }
-        }
-        if (*other) {
-            for (int i = 0; i < 4; i++) {
-                if ((*other)->Highlights[i] && (*other)->Highlights[i]->Type != kHighlight_Trick) {
-                    AutoPlaylist.add((*other)->Highlights[i]);
-                    count++;
-                }
-            }
-        }
+        ADD_HIGHLIGHTS(*player, == kHighlight_Trick, count);
+        ADD_HIGHLIGHTS(*other, == kHighlight_Trick, count);
+        ADD_HIGHLIGHTS(*player, != kHighlight_Trick, count);
+        ADD_HIGHLIGHTS(*other, != kHighlight_Trick, count);
         initCameras();
         startReplayCamera(1, Player);
         if (count > 0) {
@@ -1217,6 +1147,18 @@ cReplayFrame* cReplay::getFrameBeforeLast()
 
 INCLUDE_ASM("replay/replay", processInput__7cReplay);
 #ifdef SKIP_ASM
+// Descriptive name: shows the frame that the replay was moved to.
+#define SHOW_FRAME() \
+    { \
+        stepFrame(1); \
+        if (PlaybackTick) { \
+            State = kPlaybackUpdate; \
+        } else { \
+            State = kPlaybackStepUpdate; \
+        } \
+        startFade(); \
+    }
+
 // Carries out the command given in Cmd, or plays the next tick.
 void cReplay::processInput()
 {
@@ -1230,24 +1172,12 @@ void cReplay::processInput()
     case kReplayCmd_FirstFrame:
         Playlist = 0;
         rewind();
-        stepFrame(1);
-        if (PlaybackTick) {
-            State = kPlaybackUpdate;
-        } else {
-            State = kPlaybackStepUpdate;
-        }
-        startFade();
+        SHOW_FRAME();
         break;
     case kReplayCmd_LastFrame:
         Playlist = 0;
         lastFrame();
-        stepFrame(1);
-        if (PlaybackTick) {
-            State = kPlaybackUpdate;
-        } else {
-            State = kPlaybackStepUpdate;
-        }
-        startFade();
+        SHOW_FRAME();
         break;
     case kReplayCmd_PrevFrame: {
         Playlist = 0;
@@ -1258,13 +1188,7 @@ void cReplay::processInput()
         } else if (frame->Next && frame->Next->FrameStartTick == PlaybackTick) {
             prevFrame();
         }
-        stepFrame(1);
-        if (PlaybackTick) {
-            State = kPlaybackUpdate;
-        } else {
-            State = kPlaybackStepUpdate;
-        }
-        startFade();
+        SHOW_FRAME();
         break;
     }
     case kReplayCmd_NextFrame:
@@ -1723,6 +1647,7 @@ bool cReplayCache::updateControlCmd(tControlCmd& cmd)
         }
         addControlCmd(cmd);
         ret = true;
+        break;
     case kPlaybackInput:
     case kPlaybackUpdate:
     case kPlaybackStepUpdate:

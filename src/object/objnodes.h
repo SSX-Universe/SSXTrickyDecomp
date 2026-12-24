@@ -22,7 +22,7 @@ class cModelNameList;
 
 struct tModelRecord;
 
-// The classes stand in the order that puts their destructors and type info in retail's order.
+// The match needs the classes in this order.
 
 // A world node for the terrain.
 class cTerrainObjNode : public cBxObjNode {

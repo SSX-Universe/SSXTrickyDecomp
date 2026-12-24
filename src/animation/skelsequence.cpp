@@ -172,16 +172,16 @@ static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-// Descriptive names: the components, for writing and for reading. mixJoints doesn't match without them.
-static inline float& refX(t3Vector& v)
+// Descriptive names: the components, for writing and for reading. The match needs them.
+static inline float& writeX(t3Vector& v)
 {
     return v.Vector.X;
 }
-static inline float& refY(t3Vector& v)
+static inline float& writeY(t3Vector& v)
 {
     return v.Vector.Y;
 }
-static inline float& refZ(t3Vector& v)
+static inline float& writeZ(t3Vector& v)
 {
     return v.Vector.Z;
 }
@@ -208,12 +208,12 @@ static inline t3Vector scale(const t3Vector& v, float factor)
 // ones for the whole skeleton, which show where the first ones' weight is less than 1.
 void cBoarderSkeleton::mixJoints()
 {
-    static float weights[kMaxJoints];
-    static t3Vector angles[kMaxJoints];
-    static t3Vector positions[kMaxJoints];
-    static float weights2[kMaxJoints];
-    static t3Vector angles2[kMaxJoints];
-    static t3Vector positions2[kMaxJoints];
+    static float partWeights[kMaxJoints];
+    static t3Vector partAngles[kMaxJoints];
+    static t3Vector partPositions[kMaxJoints];
+    static float wholeWeights[kMaxJoints];
+    static t3Vector wholeAngles[kMaxJoints];
+    static t3Vector wholePositions[kMaxJoints];
     static t3Vector position[kMaxJoints];
     static t3Vector angle[kMaxJoints];
     static t3Vector* targets[kMaxJoints];
@@ -222,12 +222,12 @@ void cBoarderSkeleton::mixJoints()
 
     int count;
     for (int i = 0; i < NumJoints; i++) {
-        weights[i] = 0.0f;
-        weights2[i] = 0.0f;
+        partWeights[i] = 0.0f;
+        wholeWeights[i] = 0.0f;
     }
-    float* sums = weights;
-    t3Vector* sumAngles = angles;
-    t3Vector* sumPositions = positions;
+    float* sums = partWeights;
+    t3Vector* sumAngles = partAngles;
+    t3Vector* sumPositions = partPositions;
     for (int pass = 0; pass < 2; pass++) {
         for (int i = 0; i < NumAnims; i++) {
             int mask = AnimMasks[i];
@@ -243,16 +243,16 @@ void cBoarderSkeleton::mixJoints()
                 if (!((mask >> (j + FirstMaskBit)) & 1)) {
                     continue;
                 }
-                if (weights[j] == 1.0f) {
+                if (partWeights[j] == 1.0f) {
                     continue;
                 }
                 int joint = AnimMirrored[i] ? Joints[j].MirrorJoint : j;
                 int track = Anims[i]->JointTracks[joint];
                 if (Joints[j].Flags & kJoint_Position) {
                     if (Joints[j].Flags & kJoint_PositionTracks) {
-                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
-                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
-                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
+                        writeX(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
+                        writeY(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
+                        writeZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
                         position[j] *= Scale;
                     } else {
                         position[j] = Joints[joint].StartPosition;
@@ -263,26 +263,29 @@ void cBoarderSkeleton::mixJoints()
                         position[j] = as3Matrix(matrix) * position[j];
                     }
                     if (AnimMirrored[i]) {
-                        refX(position[j]) = refX(position[j]) * getX(Joints[j].MirrorPositionFactors);
-                        refY(position[j]) = refY(position[j]) * getY(Joints[j].MirrorPositionFactors);
-                        refZ(position[j]) = refZ(position[j]) * getZ(Joints[j].MirrorPositionFactors);
+                        writeX(position[j]) = writeX(position[j]) * getX(Joints[j].MirrorPositionFactors);
+                        writeY(position[j]) = writeY(position[j]) * getY(Joints[j].MirrorPositionFactors);
+                        writeZ(position[j]) = writeZ(position[j]) * getZ(Joints[j].MirrorPositionFactors);
                     }
                 }
                 if (Joints[j].Flags & kJoint_Angles) {
                     if (Joints[j].Flags & kJoint_AngleTracks) {
-                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
-                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
-                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
+                        writeX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
+                        writeY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
+                        writeZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Tracks[track++])->getValue(AnimFrames[i]);
                     } else {
                         angle[j] = Joints[joint].StartAngles;
                     }
                     if (Joints[j].ParentPartId == -1) {
-                        refZ(angle[j]) += AnimHeadings[i];
+                        writeZ(angle[j]) += AnimHeadings[i];
                     }
                     if (AnimMirrored[i]) {
-                        refX(angle[j]) = getX(Joints[j].MirrorAngleOffsets) + refX(angle[j]) * getX(Joints[j].MirrorAngleFactors);
-                        refY(angle[j]) = getY(Joints[j].MirrorAngleOffsets) + refY(angle[j]) * getY(Joints[j].MirrorAngleFactors);
-                        refZ(angle[j]) = getZ(Joints[j].MirrorAngleOffsets) + refZ(angle[j]) * getZ(Joints[j].MirrorAngleFactors);
+                        writeX(angle[j]) =
+                            getX(Joints[j].MirrorAngleOffsets) + writeX(angle[j]) * getX(Joints[j].MirrorAngleFactors);
+                        writeY(angle[j]) =
+                            getY(Joints[j].MirrorAngleOffsets) + writeY(angle[j]) * getY(Joints[j].MirrorAngleFactors);
+                        writeZ(angle[j]) =
+                            getZ(Joints[j].MirrorAngleOffsets) + writeZ(angle[j]) * getZ(Joints[j].MirrorAngleFactors);
                     }
                 }
                 if (sums[j] == 0.0f) {
@@ -312,35 +315,35 @@ void cBoarderSkeleton::mixJoints()
             }
             blendArrays(results, targets, amounts, count);
         }
-        sums = weights2;
-        sumAngles = angles2;
-        sumPositions = positions2;
+        sums = wholeWeights;
+        sumAngles = wholeAngles;
+        sumPositions = wholePositions;
     }
     count = 0;
     for (int i = 0; i < NumJoints; i++) {
-        if (weights[i] == 1.0f) {
+        if (partWeights[i] == 1.0f) {
             if (Joints[i].Flags & kJoint_Position) {
-                JointPositions[i] = positions[i];
+                JointPositions[i] = partPositions[i];
             }
             if (Joints[i].Flags & kJoint_Angles) {
-                JointAngles[i] = angles[i];
+                JointAngles[i] = partAngles[i];
             }
-        } else if (weights[i] == 0.0f) {
+        } else if (partWeights[i] == 0.0f) {
             if (Joints[i].Flags & kJoint_Position) {
-                JointPositions[i] = positions2[i];
+                JointPositions[i] = wholePositions[i];
             }
             if (Joints[i].Flags & kJoint_Angles) {
-                JointAngles[i] = angles2[i];
+                JointAngles[i] = wholeAngles[i];
             }
         } else {
             if (Joints[i].Flags & kJoint_Position) {
-                JointPositions[i] = scale(positions[i], weights[i]) + scale(positions2[i], 1.0f - weights[i]);
+                JointPositions[i] = scale(partPositions[i], partWeights[i]) + scale(wholePositions[i], 1.0f - partWeights[i]);
             }
             if (Joints[i].Flags & kJoint_Angles) {
-                JointAngles[i] = angles2[i];
-                targets[count] = &angles[i];
+                JointAngles[i] = wholeAngles[i];
+                targets[count] = &partAngles[i];
                 results[count] = &JointAngles[i];
-                amounts[count] = weights[i];
+                amounts[count] = partWeights[i];
                 count++;
             }
         }

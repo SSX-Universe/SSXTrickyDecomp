@@ -169,6 +169,7 @@ int cParticleMan::updateSlot(int index, const t4Vector& position, const t4Vector
     slot->Settings.LastPosition = slot->Settings.Position;
     slot->Settings.Position = position;
     slot->Settings.Position.Vector.W = 1.0f;
+    // The given velocity, drawn a little towards how far the emitter has really moved.
     slot->Settings.Velocity = velocity + 0.14930607f * (position - slot->Settings.LastPosition - velocity);
     slot->Settings.Velocity.Vector.W = 1.0f;
     tDynamicParticle* particle = slot->Head;

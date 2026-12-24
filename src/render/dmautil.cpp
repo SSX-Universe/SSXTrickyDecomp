@@ -249,6 +249,17 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
 
 INCLUDE_ASM("render/dmautil", FlattenChain__Fiiii);
 #ifdef SKIP_ASM
+// Descriptive name: puts a quadword that starts a VU1 microprogram in the place of the tag at src.
+#define ADD_PROGRAM_CALL(dst, src, count, program) \
+    { \
+        *reinterpret_cast<unsigned long*>(dst) = 0; \
+        dst += 8; \
+        count++; \
+        src += 16; \
+        *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(program)); \
+        dst += 8; \
+    }
+
 // Flattens a DMA chain in place into one block: copies the cnt payloads after the first
 // quadword, turns the ref tags that point at addrA or addrB into calls of the two VU1 microprograms and the one at
 // addrC into a fixed quadword, copies the ret tag and its data last and writes the quadword count into the first tag.
@@ -288,19 +299,9 @@ void FlattenChain(int data, int addrA, int addrB, int addrC)
         }
         case DMA_ID_REF:
             if (addr == addrA) {
-                *reinterpret_cast<unsigned long*>(dst) = 0;
-                dst += 8;
-                count++;
-                src += 16;
-                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programA));
-                dst += 8;
+                ADD_PROGRAM_CALL(dst, src, count, programA);
             } else if (addr == addrB) {
-                *reinterpret_cast<unsigned long*>(dst) = 0;
-                dst += 8;
-                count++;
-                src += 16;
-                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programB));
-                dst += 8;
+                ADD_PROGRAM_CALL(dst, src, count, programB);
             } else if (addr == addrC) {
                 *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(VIF_STMOD(1), VIF_STROW);
                 count++;
@@ -369,19 +370,9 @@ void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
         }
         case DMA_ID_REF:
             if (addr == addrA) {
-                *reinterpret_cast<unsigned long*>(dst) = 0;
-                dst += 8;
-                count++;
-                src += 16;
-                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programA));
-                dst += 8;
+                ADD_PROGRAM_CALL(dst, src, count, programA);
             } else if (addr == addrB) {
-                *reinterpret_cast<unsigned long*>(dst) = 0;
-                dst += 8;
-                count++;
-                src += 16;
-                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programB));
-                dst += 8;
+                ADD_PROGRAM_CALL(dst, src, count, programB);
             } else if (addr == addrC) {
                 hdr[0] = DMA_CNT(count);
                 hdr[1] = 0;

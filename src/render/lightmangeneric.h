@@ -4,9 +4,7 @@
 
 #include "render/lightman.h"
 
-// A light manager that nothing uses (RTTI name). Retail has only its name: in render/lightman, in front of cLightMan's, and
-// in the units that include the PS2 one or this one alone (main/gamerender); units that use only cLightMan don't have it. So its
-// virtual functions are inline; which it has isn't known.
+// A light manager that nothing uses. Only its name is left in the game, so which functions it has isn't known.
 class cLightMan_Generic : public cLightMan {
 public:
     virtual ~cLightMan_Generic() {}

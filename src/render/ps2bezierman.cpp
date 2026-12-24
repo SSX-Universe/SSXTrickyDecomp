@@ -227,6 +227,19 @@ void cPS2BezierMan::QueueProjectiveTexture(const t4Vector* vector, const t4Matri
 
 INCLUDE_ASM("render/ps2bezierman", DrawPatches__13cPS2BezierManP15cPS2GraphicsMan);
 #ifdef SKIP_ASM
+// Descriptive name: sets a patch's texture and light map, unless the last patch had the same ones.
+#define USE_TEXTURES(gfxMan, entry, texture, lightMap) \
+    { \
+        if (entry->Texture != texture) { \
+            gfxMan->SetTexture(entry->Texture, 0); \
+            texture = entry->Texture; \
+        } \
+        if (entry->LightMap != lightMap) { \
+            gfxMan->SetTexture(entry->LightMap, 1); \
+            lightMap = entry->LightMap; \
+        } \
+    }
+
 // Draws the four lists, the mixed one with each patch's levels of detail.
 void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
 {
@@ -265,14 +278,7 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
             setShader(gfxMan, list->Shader);
             for (tPatchEntry* entry = list->Patches; entry; entry = entry->Next) {
                 program = entry->FirstProgram + 1;
-                if (entry->Texture != texture) {
-                    gfxMan->SetTexture(entry->Texture, 0);
-                    texture = entry->Texture;
-                }
-                if (entry->LightMap != lightMap) {
-                    gfxMan->SetTexture(entry->LightMap, 1);
-                    lightMap = entry->LightMap;
-                }
+                USE_TEXTURES(gfxMan, entry, texture, lightMap);
                 packet = vifPtr;
                 packet[0] = DMA_CNT(1);
                 packet[1] = 0;
@@ -289,14 +295,7 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
         setShader(gfxMan, list->Shader);
         for (tPatchEntry* entry = list->Patches; entry; entry = entry->Next) {
             program = entry->FirstProgram + 1;
-            if (entry->Texture != texture) {
-                gfxMan->SetTexture(entry->Texture, 0);
-                texture = entry->Texture;
-            }
-            if (entry->LightMap != lightMap) {
-                gfxMan->SetTexture(entry->LightMap, 1);
-                lightMap = entry->LightMap;
-            }
+            USE_TEXTURES(gfxMan, entry, texture, lightMap);
             packet = vifPtr;
             packet[0] = DMA_CNT(2);
             packet[1] = 0;
@@ -345,6 +344,8 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
     gfxMan->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     gfxMan->SetTextureClamp(GM_CLAMP_NONE, 1);
     gfxMan->ComputeNetMatrix();
+    // A patch that one of the projected textures falls on is drawn here, first without them, then once for each, and leaves its
+    // list. The mixed list needs other packets.
     for (i = 0; i < PATCHLIST_MIXED; i++) {
         tPatchList* list = &mLists[i];
         if (list->NumPatches) {
@@ -360,14 +361,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                 }
                 if (numHits > 0) {
                     program = entry->FirstProgram + 1;
-                    if (entry->Texture != texture) {
-                        gfxMan->SetTexture(entry->Texture, 0);
-                        texture = entry->Texture;
-                    }
-                    if (entry->LightMap != lightMap) {
-                        gfxMan->SetTexture(entry->LightMap, 1);
-                        lightMap = entry->LightMap;
-                    }
+                    USE_TEXTURES(gfxMan, entry, texture, lightMap);
                     packet = vifPtr;
                     packet[0] = DMA_CNT(1);
                     packet[1] = 0;
@@ -430,14 +424,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
             }
             if (numHits > 0) {
                 program = entry->FirstProgram + 1;
-                if (entry->Texture != texture) {
-                    gfxMan->SetTexture(entry->Texture, 0);
-                    texture = entry->Texture;
-                }
-                if (entry->LightMap != lightMap) {
-                    gfxMan->SetTexture(entry->LightMap, 1);
-                    lightMap = entry->LightMap;
-                }
+                USE_TEXTURES(gfxMan, entry, texture, lightMap);
                 packet = vifPtr;
                 packet[0] = DMA_CNT(2);
                 packet[1] = 0;
@@ -516,6 +503,22 @@ void cPS2BezierMan::PurgePatchPool()
 }
 #endif
 
+// Descriptive name: the light map coordinates of count x count points of a patch.
+#define FILL_LIGHT_MAP_POINTS(p, s, step, i, count, first) \
+    { \
+        for (i = 0; i < count; i++) { \
+            float t = first; \
+            for (int j = 0; j < count; j++) { \
+                *p++ = s; \
+                *p++ = t; \
+                *p++ = 1.0f; \
+                *p++ = 1.0f; \
+                t += step; \
+            } \
+            s += step; \
+        } \
+    }
+
 INCLUDE_ASM("render/ps2bezierman", InitTables__13cPS2BezierMan);
 #ifdef SKIP_ASM
 // Builds the constants of the patch programs, one block for each grid size (4, 6, 8 and the mixed one): the powers of
@@ -544,65 +547,25 @@ void cPS2BezierMan::InitTables()
     p = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 3.0f);
     s = 0.0f;
-    for (i = 0; i < 4; i++) {
-        float t = 0.0f;
-        for (int j = 0; j < 4; j++) {
-            *p++ = s;
-            *p++ = t;
-            *p++ = 1.0f;
-            *p++ = 1.0f;
-            t += step;
-        }
-        s += step;
-    }
+    FILL_LIGHT_MAP_POINTS(p, s, step, i, 4, 0.0f);
     table = reinterpret_cast<float*>(Tables[PATCHLIST_6X6]);
     FillBasisTable(table);
     p = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 5.0f);
     s = 0.0f;
-    for (i = 0; i < 6; i++) {
-        float t = 0.0f;
-        for (int j = 0; j < 6; j++) {
-            *p++ = s;
-            *p++ = t;
-            *p++ = 1.0f;
-            *p++ = 1.0f;
-            t += step;
-        }
-        s += step;
-    }
+    FILL_LIGHT_MAP_POINTS(p, s, step, i, 6, 0.0f);
     table = reinterpret_cast<float*>(Tables[PATCHLIST_8X8]);
     FillBasisTable(table);
     p = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = 0.0f;
-    for (i = 0; i < 8; i++) {
-        float t = 0.0f;
-        for (int j = 0; j < 8; j++) {
-            *p++ = s;
-            *p++ = t;
-            *p++ = 1.0f;
-            *p++ = 1.0f;
-            t += step;
-        }
-        s += step;
-    }
+    FILL_LIGHT_MAP_POINTS(p, s, step, i, 8, 0.0f);
     table = reinterpret_cast<float*>(Tables[PATCHLIST_MIXED]);
     FillBasisTable(table);
     p = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = step;
-    for (i = 0; i < 6; i++) {
-        float t = step;
-        for (int j = 0; j < 6; j++) {
-            *p++ = s;
-            *p++ = t;
-            *p++ = 1.0f;
-            *p++ = 1.0f;
-            t += step;
-        }
-        s += step;
-    }
+    FILL_LIGHT_MAP_POINTS(p, s, step, i, 6, step);
 }
 #endif
 

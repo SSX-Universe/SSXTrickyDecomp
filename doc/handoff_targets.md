@@ -884,7 +884,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `main/gamedata` | `cGameData::endRace` | 95.9% |
 | `_Unknown/tu_00170470` | `CamPath::update(tCamTarget *, int *)` | 95.9% |
 | `_Unknown/tu_002BECA0` | `PATH_addmapfile(char*)` | 95.7% |
-| `_Unknown/tu_00203E98` | `func_00204B80(tDmaTag*, float)` | 95.6% |
+| `_Unknown/tu_00203E98` | `scaleVerticesOfRuns(tDmaTag*, float)` | 95.6% |
 | `snd/ps2/dtsencoder` | `DTSENC_bandpeaks` | 95.6% |
 | `_Unknown/tu_001714C0` | `CamRegion::isInside(tCamTarget *)` | 95.5% |
 | `mem/memclass` | `MEM_totalunused` | 95.5% |

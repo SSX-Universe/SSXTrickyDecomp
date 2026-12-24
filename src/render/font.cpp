@@ -464,6 +464,34 @@ void cTextPrinter::drawTyped(int align, const char* text, float scale, float x, 
 }
 #endif
 
+// Descriptive name: draws a text to the right of x, around it or to its left.
+#define DRAW_ALIGNED(align, shadow, scale, x, y, string) \
+    { \
+        switch (align) { \
+        case TEXT_LEFT: \
+            if (shadow) { \
+                Font->textShadowed(scale, x, y, string); \
+            } else { \
+                Font->text(x, y, string, scale); \
+            } \
+            break; \
+        case TEXT_CENTRE: \
+            if (shadow) { \
+                Font->textCentred(scale, x, y, string); \
+            } else { \
+                Font->text(x, y, string, scale); \
+            } \
+            break; \
+        case TEXT_RIGHT: \
+            if (shadow) { \
+                Font->textRight(scale, x, y, string); \
+            } else { \
+                Font->righttext(x, y, string, scale); \
+            } \
+            break; \
+        } \
+    }
+
 INCLUDE_ASM("render/font", drawTyped__12cTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
 // Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
@@ -472,29 +500,7 @@ void cTextPrinter::drawTyped(int align, float scale, float x, float y, const uns
 {
     float alpha = gShapeRenderer.Colour.A;
     if (count == -1) {
-        switch (align) {
-        case TEXT_LEFT:
-            if (shadow) {
-                Font->textShadowed(scale, x, y, text);
-            } else {
-                Font->text(x, y, text, scale);
-            }
-            break;
-        case TEXT_CENTRE:
-            if (shadow) {
-                Font->textCentred(scale, x, y, text);
-            } else {
-                Font->text(x, y, text, scale);
-            }
-            break;
-        case TEXT_RIGHT:
-            if (shadow) {
-                Font->textRight(scale, x, y, text);
-            } else {
-                Font->righttext(x, y, text, scale);
-            }
-            break;
-        }
+        DRAW_ALIGNED(align, shadow, scale, x, y, text);
         return;
     }
     int length = textLength(text);
@@ -506,58 +512,14 @@ void cTextPrinter::drawTyped(int align, float scale, float x, float y, const uns
         next[1] = 0;
         next[0] = text[count];
     }
-    switch (align) {
-    case TEXT_LEFT:
-        if (shadow) {
-            Font->textShadowed(scale, x, y, typed);
-        } else {
-            Font->text(x, y, typed, scale);
-        }
-        break;
-    case TEXT_CENTRE:
-        if (shadow) {
-            Font->textCentred(scale, x, y, typed);
-        } else {
-            Font->text(x, y, typed, scale);
-        }
-        break;
-    case TEXT_RIGHT:
-        if (shadow) {
-            Font->textRight(scale, x, y, typed);
-        } else {
-            Font->righttext(x, y, typed, scale);
-        }
-        break;
-    }
+    DRAW_ALIGNED(align, shadow, scale, x, y, typed);
     float width = Font->textExtent(typed, 0, scale);
     if (count > 0 && typed[count - 1] == ' ') {
         width += scale * 6.0f;
     }
     gShapeRenderer.Colour.A *= 0.5f;
     text = next;
-    switch (align) {
-    case TEXT_LEFT:
-        if (shadow) {
-            Font->textShadowed(scale, x + width, y, text);
-        } else {
-            Font->text(x + width, y, text, scale);
-        }
-        break;
-    case TEXT_CENTRE:
-        if (shadow) {
-            Font->textCentred(scale, x + width, y, text);
-        } else {
-            Font->text(x + width, y, text, scale);
-        }
-        break;
-    case TEXT_RIGHT:
-        if (shadow) {
-            Font->textRight(scale, x + width, y, text);
-        } else {
-            Font->righttext(x + width, y, text, scale);
-        }
-        break;
-    }
+    DRAW_ALIGNED(align, shadow, scale, x + width, y, text);
     Font->textExtent(text, 0, scale);
     gShapeRenderer.Colour.A = alpha;
 }
