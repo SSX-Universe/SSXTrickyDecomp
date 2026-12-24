@@ -216,8 +216,7 @@ segments:
       - [0xc1340, cpp, render/bxps2ds]
       - [0xc18a8, cpp, render/bxps2intc]
       - [0xc1cd8, cpp, render/bxps2tex]
-      - [0xc8290, cpp, _Unknown/tu_001C7290]
-      - [0xc8810, cpp, object/objnodes]  # descriptive
+      - [0xc8290, cpp, object/objnodes]  # descriptive
       - [0xc8e90, cpp, render/bxshadow]
       - [0xc9db8, cpp, visualfx/snowfall]
       - [0xcab20, cpp, render/fogman]  # descriptive
@@ -574,7 +573,7 @@ segments:
       - [0x239230, .data, ui/overlayman]
       - [0x23e6c0, .data, render/bxps2ds]
       - [0x23e7b0, .data, render/bxps2intc]
-      - [0x23e7d8, .data, _Unknown/tu_001C7290]
+      - [0x23e7d8, .data, object/objnodes]
       - [0x23e810, .data, render/fogman]
       - [0x23fdf0, .data, visualfx/fxloader]
       - [0x23ffb8, .data, render/lightman]

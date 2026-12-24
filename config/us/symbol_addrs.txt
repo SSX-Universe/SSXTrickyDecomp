@@ -8708,7 +8708,7 @@ render__14cModelsObjNode = 0x001C78F0; //type:func
 __14cSkyBoxObjNodei = 0x001C7900; //type:func
 _$_14cSkyBoxObjNode = 0x001C79D0; //type:func
 render__14cSkyBoxObjNode = 0x001C79E8; //type:func
-_GLOBAL_$I$render__15cTerrainObjNode = 0x001C7C58; //type:func
+_GLOBAL_$I$renderBuckets__FP5cGame = 0x001C7C58; //type:func
 _vt$9type_info = 0x003BA2B8;
 // --- end RTTI ---
 SayBigJump__8cBXAudioP8cBoarderi = 0x00233950; //type:func descriptive
