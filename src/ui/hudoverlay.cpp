@@ -32,8 +32,6 @@
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.
 extern tHUDScale gHUDNumberScales[14];
-extern int D_0032DE98;
-extern int D_0032CA10;
 // Descriptive name: The HUD's six letters: their entry of the layout and their two pictures.
 extern tHUDLetter kHUDLetters[6];
 
@@ -680,7 +678,7 @@ void cHUDOverlay::updateOverlay()
         cScreenOverlay::updateOverlay();
         return;
     }
-    switch (D_0032DE8C) {
+    switch (gGameData.Roster.Mode) {
     case 1:
     case 2:
     case 4:
@@ -1506,7 +1504,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if (Unknown104 & 0x20000000) {
         const tHUDEntry& entry = *getEntry(51);
         if (entry.ScaleX > 0.0f && (layout == 0 || layout == 1)) {
-            int target = D_0032DE98;
+            int target = gGameData.Roster.TimeToBeat;
             cBoarder* first = cAppMan::TheAppMan->Game->Views[0].Boarder;
             cBoarder* second = cAppMan::TheAppMan->Game->Views[1].Boarder;
             bool finished = first->FinishTime >= 0;
@@ -1559,7 +1557,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         char speedText[16];
         char unit[16];
         float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
-        if (D_0032CA10) {
+        if (gGameData.Options.UseMph) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
             sprintf(unit, " mph");
         } else {
@@ -1653,7 +1651,8 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         const tHUDEntry& entry = *getEntry(32);
         tARGB colour(alpha, 1.0f, 221.0f / 255.0f, 0.0f);
         if (text) {
-            drawWrappedText(text, left + entry.X, top + height - entry.Y, width * 0.4f, entry.ScaleX, colour, entry.Flags);
+            drawWrappedText(text, left + entry.X, top + height - entry.Y, width * 0.4f, entry.ScaleX, colour,
+                entry.Flags);
         } else if (!cAppMan::TheAppMan->Game->LessonMan && boarder->UberStateSec > 0.0f &&
                    gGameData.getRank(boarder->Entry->SlotId) >= 8 && boarder->FinishTime < 0) {
             cPlayer* player = cAppMan::TheAppMan->Game->AI->getPlayerByPad(boarder->Entry->SlotId);

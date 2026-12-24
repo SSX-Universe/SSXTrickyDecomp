@@ -1,6 +1,7 @@
 #include "common.h"
 
 // A texture file and the flags it is loaded with.
+// Descriptive name: A texture file and the flags it is loaded with.
 struct tTextureFile {
     const char* Path;
     int Flags;
@@ -20,6 +21,7 @@ struct tTextureFile {
 #endif
 
 // A picture and the name of its shape.
+// Descriptive name: A picture and the name of its shape.
 struct tPictureShape {
     int Index;
     const char* Name;
@@ -30,7 +32,6 @@ struct tPictureShape {
 static tOverlayRecord gNoPicture; // the picture a negative index gives
 
 void loadDVDPictures(void* pictures, int file, int async);
-int finishPictureLoad(void* pictures);
 #endif
 
 #include "_Unknown/tu_001F8C98_data.inc"
@@ -392,7 +393,8 @@ void cPictureMan::setTrickPagePictures(void* shapes)
     for (int i = 0; i < 30; i++) {
         SHAPE* shape = SHAPE_locatez(shapes, kReloadedPictures[i].Name);
         if (shape) {
-            cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(Unknown1610[kReloadedPictures[i].Index].TextureId, shape);
+            cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(Unknown1610[kReloadedPictures[i].Index].TextureId,
+                shape);
         }
     }
 }

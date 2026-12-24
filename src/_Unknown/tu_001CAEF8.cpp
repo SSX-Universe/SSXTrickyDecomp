@@ -33,7 +33,9 @@ cEffectsLoader::cEffectsLoader()
         if (shape == 0) {
             Textures[i] = 0;
         } else {
-            Textures[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, kParticleTextures[i].Name, kParticleTextures[i].LockType);
+            Textures[i] =
+                cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, kParticleTextures[i].Name,
+                    kParticleTextures[i].LockType);
         }
     }
     REAL__MEM_free(file);

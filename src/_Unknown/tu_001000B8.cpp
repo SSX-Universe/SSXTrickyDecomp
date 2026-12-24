@@ -146,7 +146,8 @@ void cSpinControl::gainFocus(int previous)
     }
     getAirTurn(cSpinControlState::Unknown40, cSpinControlState::Unknown34);
     if (!RailslideMode || Up.Vector.Z > 0.0f) {
-        t4Vector up = !(AirPredictor.GuessLandNormal + t4Vector(0.0f, 0.0f, AirPredictor.GuessLandNormal.Vector.Z * 0.5f, 0.0f));
+        t4Vector up =
+            !(AirPredictor.GuessLandNormal + t4Vector(0.0f, 0.0f, AirPredictor.GuessLandNormal.Vector.Z * 0.5f, 0.0f));
         float angle = EA::Math::fAbs(cSpinControlState::Unknown34);
         float limit = up.Vector.Z * 2.0943952f;
         if (angle > (limit < 1.3962634f ? 1.3962634f : limit)) {
@@ -357,7 +358,8 @@ void cSpinControl::update(const tControlCmd& cmd)
                         rotation *= tquat(spinCosine, 0.0f, 0.0f, -spinSine);
                         Rotation *= rotation;
                         updateOrientationImplicit();
-                        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z, 0.0f);
+                        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z,
+                            0.0f);
                         Position -= Rotation.xform(pivot - rotation.xform(pivot));
                         IsRidingFakie = !IsRidingFakie;
                         RiderAnim.changeHeadingOffset(3.1415927f);

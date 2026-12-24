@@ -108,18 +108,22 @@ public:
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset);
-    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs); // slot 85: unpacks a mesh quad
+    // slot 85: unpacks a mesh quad
+    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
     virtual void SetShinyBoarder(bool shiny);                  // slot 86
     // Descriptive name: has the patch manager forget its patches.
     virtual void clearPatches(); // slot 87: clears the patch manager's patches
     // Descriptive name: has the patch manager draw its patches.
     virtual void drawPatches(); // slot 88: draws the patch manager's patches
     // Descriptive name: passes a patch on to the patch manager.
-    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
+    // slot 89: adds a patch to the patch manager
+    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
     virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
-    virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices); // slot 91: draws a rider's model (matrices isn't used)
+    // slot 91: draws a rider's model (matrices isn't used)
+    virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices);
     // slot 92 is the base class's
-    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
+        const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
     // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
     virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour);
@@ -130,9 +134,11 @@ public:
                                          int count, t4Matrix* out);
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data); // slot 98
     // Descriptive name: sends the light matrices and a block of matrices to VU1.
-    virtual void sendLightsAndMatrices(int numMatrices, const unsigned long* const* matrices); // slot 99: sends the light matrices and the matrices to VU1
+    // slot 99: sends the light matrices and the matrices to VU1
+    virtual void sendLightsAndMatrices(int numMatrices, const unsigned long* const* matrices);
     // Descriptive name: sends a block of matrices to VU1.
-    virtual void sendMatrices(int numMatrices, const unsigned long* const* matrices); // slot 100: sends the matrices alone
+    // slot 100: sends the matrices alone
+    virtual void sendMatrices(int numMatrices, const unsigned long* const* matrices);
     virtual void InitCharMatrices(float scale); // slot 101: divides LightMatrix0 by scale and sends the light matrices
     void ComputeNetMatrix(); // SSX 3's name
     // Descriptive name: Sets the VU1 program and its packet in the current draw state.

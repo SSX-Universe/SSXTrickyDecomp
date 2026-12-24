@@ -45,6 +45,7 @@ enum eMockupItemAlign {
 };
 
 // One item of the mockup editor: a string id's text, a text or a texture at a position. Size 0xD4.
+// Descriptive name: One item of the mockup editor: a text or a texture at a position.
 class cMockupItem {
 public:
     cMockupItem();
@@ -645,10 +646,12 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__13cMockupEditori);
 void cMockupEditor::func_001D4DE8(int page)
 {
     if (page == 0) {
-        addText("test text", "tuvwxyz", cAppMan::TheAppMan->MenuFont, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->MenuFont, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f),
+            0);
         addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->TitleFont, 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
-        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->MenuFont, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->MenuFont, 70.0f, 200.0f, 1.0f,
+            tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
         addTexture("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
 }

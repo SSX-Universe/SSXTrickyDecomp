@@ -270,7 +270,7 @@ cDebugMenu::cDebugMenu()
     addItem(&NameItem, -1);
     addItem(&Space, -1);
     addItem(&ReturnItem, -1);
-    if (cAppMan::TheAppMan->Game->Replay && D_0032DE8C != 6) {
+    if (cAppMan::TheAppMan->Game->Replay && gGameData.Roster.Mode != 6) {
         addItem(&ReplayItem, -1);
     }
     addItem(&RestartItem, -1);

@@ -8,6 +8,7 @@ class cMdfArchive;
 struct tCharModel;
 
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
+// Descriptive name: Which of a rider's files to load.
 struct tBoarderLoadFlags {
     void func_00201A38(); // the preset cFE3DCharacter::startLoad loads with
     void func_00201A58(); // this one and the next three are the same: everything but Unknown13
@@ -79,7 +80,8 @@ public:
     // Descriptive name: Tells whether the files of a slot are loaded.
     bool isLoaded(int index); // whether a slot's files are loaded
     // Descriptive name: Starts to load a boarder's files and returns the slot.
-    int startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags); // starts loading; returns the slot, or -1 when none is free
+    // starts loading; returns the slot, or -1 when none is free
+    int startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags);
     // Descriptive name: Builds the boarder from the loaded files of a slot.
     void finishLoad(int index); // uses what was loaded
 

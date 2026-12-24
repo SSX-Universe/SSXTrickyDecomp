@@ -27,6 +27,7 @@ class cFont;
 class cVideoStreamMan;
 
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
+// Descriptive name: The settings of one course.
 class cCourseConf {
 public:
     /* 0x00 */ int Unknown00;
@@ -67,6 +68,7 @@ public:
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
 // The terrain and camera routines take the view starting 0x20 bytes into that record.
+// Descriptive name: The camera's matrix, planes and brightness for one view.
 class cRenderView {
 public:
     /* 0x00 */ t4Vector Position;
@@ -115,7 +117,7 @@ struct tGameView {
 class cGameState : public cReplayRecordHeader {
 };
 
-// One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.
+// One of the records of the object the game keeps at 0x24. Size 0x64.
 struct tSurfData {
     /* 0x00 */ float Gravity; // the gravity (SSX 3's Gravity)
     /* 0x04 */ float Unknown04; // the three terms of the friction, by speed

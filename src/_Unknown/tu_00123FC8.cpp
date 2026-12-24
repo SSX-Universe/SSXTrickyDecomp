@@ -18,7 +18,6 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
-extern tRaceRoster D_0032DB6C;
 // Descriptive name: The spins of which a hard bump gives a rider one at random.
 extern const float kBumpSpins[5];
 
@@ -132,7 +131,8 @@ void cBoarder::checkOpponentCollisions()
         other = cAppMan::TheAppMan->Game->getRider(i);
         theirs = &other->Slots[AIIndex];
         if (theirs->PunchTick < getTick() - 3 && RiderAnim.getCurrentAnimCategory(1) == 0x15 &&
-            mine->PunchTick <= getTick() - 3 && RiderAnim.isCurrentAnimEventSet(1, 1) && !RiderAnim.isCurrentAnimEventSet(2, 1)) {
+            mine->PunchTick <= getTick() - 3 && RiderAnim.isCurrentAnimEventSet(1, 1) &&
+                !RiderAnim.isCurrentAnimEventSet(2, 1)) {
             t4Vector toOther = other->RiderMatrix.getOffset() - RiderMatrix.getOffset();
             float height = toOther * RiderMatrix.getZAxis();
             if (EA::Math::fAbs(height) > 150.0f) {
@@ -147,7 +147,7 @@ void cBoarder::checkOpponentCollisions()
                 mass = getMass();
                 otherMass = other->getMass();
                 normal = !(other->Position - Position);
-                if (!D_0032DB6C.Mode) {
+                if (!gGameData.Roster.getMode()) {
                     impulse = 250.59537f;
                 }
                 t4Vector push = 6.6016498f * normal;
@@ -206,7 +206,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         hardness = 0.0f;
     }
     float limit = 733.9661f;
-    if (!D_0032DE8C) {
+    if (!gGameData.Roster.Mode) {
         limit = 530.50287f;
     }
     if (limit < hardness || MotionState == 3) {

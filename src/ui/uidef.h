@@ -194,8 +194,9 @@ public:
     virtual int isText() { return 0; }
     // Descriptive name: Stores the value that a kind of tween starts from.
     void setTweenStart(int index, const t4Vector& value);
-    // Sets up a tween of the given kind to a target: Unknown20 = kind, Unknown28 = duration, Unknown2C = loop flag,
-    // and resets Unknown18/24/30 (the update slot counts Unknown24 up to Unknown28). Callers pass a 0 or 1 loop flag.
+    // Sets up a tween of the given kind to a target: TweenKind = kind, TweenDuration = duration, Unknown2C = loop flag,
+    // and resets Unknown18/24/30 (the update slot counts TweenTime up to TweenDuration). Callers pass a 0 or 1 loop
+    // flag.
     // Descriptive name: Sets up a tween: its kind, target, duration and repeat.
     void setTween(int kind, const t4Vector& target, int duration, int loop);
     // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.

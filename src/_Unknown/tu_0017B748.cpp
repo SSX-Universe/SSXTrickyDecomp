@@ -44,7 +44,8 @@ void clearAsyncBigFileRequests();
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
-cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), AnimBigFile(0), CharModelBigFile(0), BoardModelBigFile(0), CharTextureBigFile(0), mAudioBigFile(0), mMusicBigFile(0),
+cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), AnimBigFile(0), CharModelBigFile(0),
+    BoardModelBigFile(0), CharTextureBigFile(0), mAudioBigFile(0), mMusicBigFile(0),
       mSpeechBigFile(0)
 {
     TextTable = 0;
@@ -92,11 +93,10 @@ void cApplication::freeEffects()
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B970__12cApplication);
 #ifdef SKIP_ASM
-extern float D_0032CA44;
 
 float cApplication::func_0017B970()
 {
-    return D_0032CA44;
+    return gGameData.Options.Brightness;
 }
 #endif
 

@@ -100,14 +100,15 @@ public:
     /* 0x68 */ const char* AIStateName;
     // Descriptive name: The players' inputs, one for each player.
     /* 0x6C */ cInput* Inputs[4];
-    /* 0x7C */ int NumberOfPlayersAllocated; // a count (of Unknown8C)
+    /* 0x7C */ int NumberOfPlayersAllocated; // a count (of Players)
     /* 0x80 */ int NumberOfComputersAllocated; // the number of computer riders (func_00115100)
-    /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (startReplayCamera)
-    /* 0x88 */ int NumberOfRidersAllocated; // a count (the array at 0xC4 and the table gGameData have this many entries)
+    /* 0x84 */ int Unknown84; // a count too: Players holds NumberOfPlayersAllocated + Unknown84 (startReplayCamera)
+    // a count (the array at 0xC4 and the table gGameData have this many entries)
+    /* 0x88 */ int NumberOfRidersAllocated;
     /* 0x8C */ cPlayer* Players[4];
     /* 0x9C */ cComputer* Computers[6];
     /* 0xB4 */ void* UnknownB4[4]; // only cleared in what is decompiled
-    /* 0xC4 */ cBoarder* Boarders[6]; // the riders, Unknown88 of them
+    /* 0xC4 */ cBoarder* Boarders[6]; // the riders, NumberOfRidersAllocated of them
     /* 0xDC */ bool UnknownDC;
     /* 0xE0 */ bool UnknownE0;
     /* 0xE4 */ bool UnknownE4[6];

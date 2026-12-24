@@ -146,7 +146,8 @@ void cFont::downloadTexture(const SHAPE* shape)
         palette[i * 4 + 3] = (i << 7) / 15;
     }
 
-    TextureID = cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
+    TextureID =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
@@ -599,7 +600,8 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, const char* text, float 
 
 INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
-void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text, int count,
+void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text,
+    int count,
                                    int shadow, int cursor)
 {
     if (count == -1) {

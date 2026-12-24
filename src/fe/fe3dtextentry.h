@@ -66,8 +66,8 @@ inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, 
     setEntry(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
 }
 
-// Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::createRecordsPage: with the call written in
-// place, the sum for the text's address has its operands the other way round.
+// Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::createRecordsPage: with the
+// call written in place, the sum for the text's address has its operands the other way round.
 inline void cFE3DWTextEntry::setText(const unsigned short* text)
 {
     static_cast<cFE3DWSingleLineText*>(Entry)->setUnicodeString(text);

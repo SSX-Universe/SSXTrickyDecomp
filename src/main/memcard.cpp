@@ -175,7 +175,7 @@ void cMCOverlayManager::setTitleString(int file)
     unsigned short title[0x80];
     char name[8];
     if (mFileType == 0) {
-        tVenueRecord* record = &gVenueRecords[D_0032DE88];
+        tVenueRecord* record = &gVenueRecords[gGameData.Roster.Course];
         strncpy(name, record->Unknown10, 4);
         name[4] = 0;
         copyText(title, getText(0x1CC));

@@ -5,8 +5,9 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 
-// The object at gPatchTessellator that cAIFwdDiffCache runs the VU0 patch tesselation through (unnamed class; the SSX 3
+// The object at gPatchTessellator that cAIFwdDiffCache runs the VU0 patch tesselation through (the SSX 3
 // decomp's tVu0Patch). The last three methods are EA's hand-written VU0 code.
+// Descriptive name: What runs the patch tessellation on VU0.
 class cPatchTessellator {
 public:
     cPatchTessellator() : Channel(0) {}

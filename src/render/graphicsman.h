@@ -332,7 +332,8 @@ public:
                                int index) = 0;
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
     virtual void func_001EA2E8(cBoarderModelPart* part, float* weights) {}
-    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
+        const unsigned long* vector,
                                const unsigned long* vector2) = 0;
     virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour) = 0;
     virtual void func_001EA2E0() {}

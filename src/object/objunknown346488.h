@@ -40,7 +40,8 @@ struct tPolyModelMeshList {
     /* 0x4 */ int Count;
 };
 
-// A list of up to 0xA2 terrain groups (unnamed; the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
+// A list of up to 0xA2 terrain groups (the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
+// Descriptive name: A list of the terrain's patch groups.
 class cPatchGroupList {
 public:
     cPatchGroupList();
@@ -72,6 +73,7 @@ struct tSphereTreeList {
 
 class cWorldSound;
 
+// Descriptive name: The loaded course: its resolver, scripts, sphere trees and the patch groups to draw.
 class cCourseData {
 public:
     cCourseData();
@@ -110,8 +112,8 @@ public:
 // Descriptive name: The loaded course's shared data that the world nodes read.
 extern cCourseData gCourseData;
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestCellsAround and three functions of
-// _Unknown/tu_00257DC0 have them in line.
+// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestCellsAround and three
+// functions of _Unknown/tu_00257DC0 have them in line.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {
     minX = 0x7FFFFFFF;

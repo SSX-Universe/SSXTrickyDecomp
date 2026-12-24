@@ -71,8 +71,9 @@ struct tInputPair {
     int Second;
 };
 
-// Reads the pad config text: entries of button names turned into masks (unnamed). Only the members used by
+// Reads the pad config text: entries of button names turned into masks. Only the members used by
 // decompiled code are declared.
+// Descriptive name: Reads the text that sets up a pad's buttons.
 class cPadConfigParser {
 public:
     cPadConfigParser() : NumA(0), NumB(0), NumC(0) {}

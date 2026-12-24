@@ -265,7 +265,8 @@ public:
     /* 0x6E0 */ t4vect Unknown6E0[2]; // the corners the box at 0x700 is set to
     // Descriptive name: The rider's box in the broad phase of the collisions.
     /* 0x700 */ cBroadPhaseBox BroadPhaseBox; // its edges follow Unknown6E0
-    /* 0x788 */ int Unknown788; // the motion type the sound last started with (cBXAudio::BeginRiderSound, Unknown424's value)
+    // the motion type the sound last started with (cBXAudio::BeginRiderSound, MotionState's value)
+    /* 0x788 */ int Unknown788;
     /* 0x78C */ int Unknown78C; // the same
     /* 0x790 */ int Unknown790; // the surface type the sound last started with
     /* 0x794 */ int Unknown794; // the same

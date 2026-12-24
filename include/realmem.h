@@ -35,8 +35,8 @@ static inline int isInPool(const tMemPool* pool, const void* block)
 // Both forms allocate from the game's pool (bit 0x40000000 of flags) or from REAL (the low 26 bits are its flags), and fill
 // the block: with zeros if the sign bit of flags is set, otherwise with 0xDEADC0DE (new) or 0xDEADC0ED (new[]), so
 // uninitialised reads show up. Inline, as in retail. Each has the code itself, as the two forms of delete have
-// (gamedelete.h). Through a shared helper cFE3DState::createButtons falls from a match to 94.0%, the only function that tells the
-// two apart, and only for new: nothing shows it for new[], which follows delete[] here.
+// (gamedelete.h). Through a shared helper cFE3DState::createButtons falls from a match to 94.0%, the only function that
+// tells the two apart, and only for new: nothing shows it for new[], which follows delete[] here.
 inline void* operator new(unsigned int size, const char* name, int flags)
 {
     void* block;

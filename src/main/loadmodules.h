@@ -33,6 +33,7 @@ struct tFloat4 {
 // Embedded objects the loading screens construct with out-of-line constructors (no RTTI, no other evidence of
 // their names; named after the address of their constructor).
 // How a record of the object below turns its count into a value (descriptive names).
+// Descriptive name: How a value changes over time.
 enum eValueTimelineType {
     RECORDTYPE_UP = 0,
     RECORDTYPE_DOWN = 1,
@@ -41,6 +42,7 @@ enum eValueTimelineType {
 };
 
 // One value that changes over time (named after the address of its constructor). Size 0x20.
+// Descriptive name: One value that changes over time.
 class cValueTimeline {
 public:
     cValueTimeline();
@@ -109,8 +111,6 @@ struct tSpinnerSlot {
     }
 };
 
-int finishPictureLoad(void* application); // whether the textures are loaded
-
 // A picture a loading screen takes from the picture archive.
 struct tLoadPicture {
     /* 0x00 */ int Unknown00;
@@ -149,6 +149,7 @@ enum tPrizeKind {
 };
 
 // One of the prizes a race gave (0xC bytes); gNumPrizes is their number.
+// Descriptive name: One of the prizes a race gave.
 struct tPrize {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ tPrizeKind Unknown04;
@@ -171,7 +172,6 @@ inline int getPrizes(const tPrize*& prizes)
 }
 
 float fCos(float angle); // a sine or cosine, as fSin is
-extern int D_0032CA50;
 
 // The text ids of the two-player screen (0xE81 to 0xE84, set each time).
 // Descriptive name: The text ids of the two-player loading screen.

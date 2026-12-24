@@ -1254,7 +1254,8 @@ float cRiderMetrix::evLand(int rail, int arg2, int arg3)
     Totals.GrabTime += CurTrickTotalGrabHoldSec;
     Totals.NumGrabs += CurTrickNumGrabs;
     Totals.NumUberTricks += CurTrickNumUbers;
-    Totals.BiggestGrabTime = CurTrickMaxGrabHoldSec < Totals.BiggestGrabTime ? Totals.BiggestGrabTime : CurTrickMaxGrabHoldSec;
+    Totals.BiggestGrabTime =
+        CurTrickMaxGrabHoldSec < Totals.BiggestGrabTime ? Totals.BiggestGrabTime : CurTrickMaxGrabHoldSec;
     int points = getCurTrickPointsWithMult() / divisor;
     if (trick.land != 3) {
         if (Totals.Unknown80 >= 2) {
@@ -1399,7 +1400,7 @@ void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
     LastTrick = *trick;
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
-        if (arg && D_0032DE8C != 6) {
+        if (arg && gGameData.Roster.Mode != 6) {
             func_002333E0(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());

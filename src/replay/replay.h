@@ -29,7 +29,8 @@ enum tReplayState {
 
 class cCameraTrack;
 
-// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
+// What fillSaveInfo fills in about the replay. Size 0x78.
+// Descriptive name: What is known about a replay when it is saved.
 class cReplaySaveInfo {
 public:
     void func_001956B0() { MEM_fill(this, 0, sizeof(cReplaySaveInfo)); } // zeroes it
@@ -42,7 +43,8 @@ public:
     /* 0x74 */ cCameraTrack* Unknown74;
 };
 
-// The thing the replay follows through the frames, set with setPlaylist (unnamed; no name evidence).
+// The thing the replay follows through the frames, set with setPlaylist (no name evidence).
+// Descriptive name: The list of highlights the replay plays.
 class cHighlightPlaylist {
 public:
     cHighlightPlaylist() { clear(); }
@@ -78,7 +80,8 @@ public:
     /* 0x04 */ int Current;
     /* 0x08 */ cHighlight* Slots[10];
 };
-// The camera settings from a tick on, one entry of a cCameraTrack (unnamed; no name evidence).
+// The camera settings from a tick on, one entry of a cCameraTrack (no name evidence).
+// Descriptive name: The camera settings of the replay from a tick on.
 struct tCameraCut {
     // The values getReplayCamera gives and setReplayCamera takes.
     /* 0x00 */ float Unknown00;
@@ -89,8 +92,9 @@ struct tCameraCut {
     /* 0x14 */ int Mode; // the camera (getReplayCameraMode)
     /* 0x18 */ unsigned int Tick;
 };
-// One of the four camera records the replay keeps from 0x5C, one per player (unnamed): the camera settings chosen
+// One of the four camera records the replay keeps from 0x5C, one per player: the camera settings chosen
 // during the recording, in tick order. Size 0xE24.
+// Descriptive name: The camera cuts of one player in a replay, in the order of their ticks.
 class cCameraTrack {
 public:
     cCameraTrack() { clear(); }
@@ -124,7 +128,7 @@ public:
 
     /* 0x000 */ int Count;
     /* 0x004 */ int Current;
-    /* 0x008 */ tCameraCut Default; // used while D_0032CA4C is clear
+    /* 0x008 */ tCameraCut Default; // used while gGameData.Options.Unknown16B4 is clear
     /* 0x024 */ tCameraCut Entries[0x80];
 };
 // A running count and byte sum of the data written to a saved replay (SSX 3's tWriteCheckSum).

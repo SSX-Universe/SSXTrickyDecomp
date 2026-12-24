@@ -14,13 +14,15 @@ class cFont;
 class cPictureMan;
 
 // One model in the application's list. Size 0x84.
+// Descriptive name: An entry of the list of the courses' model names.
 struct tModelNameEntry {
     /* 0x00 */ char Path[0x40]; // "data/models/%s.big"
     /* 0x40 */ char Name[0x40];
     /* 0x80 */ int Unknown80;
 };
 
-// What the application keeps at 0x64 (unnamed): the list of the models' names. Size 0x634.
+// What the application keeps at 0x64: the list of the models' names. Size 0x634.
+// Descriptive name: The list of the courses' model names.
 class cModelNameList {
 public:
     cModelNameList();
@@ -125,7 +127,7 @@ public:
     // vtable pointer at 0x2C
 };
 
-// The particle textures (unnamed; the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
+// The particle textures (the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
 class cEffectsLoader {
 public:
     cEffectsLoader();

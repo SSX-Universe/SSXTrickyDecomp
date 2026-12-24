@@ -480,9 +480,11 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
         }
     }
     if (flags & 0x10) {
-        gShapeRenderer.func_0019BF90(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
+        gShapeRenderer.func_0019BF90(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left,
+            right, bottom);
     } else {
-        gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
+        gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top,
+            left, right, bottom);
     }
 }
 #endif
@@ -690,7 +692,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                         rightTop = rowRight * part + rowLeft * (1.0f - part);
                         rightBottom = nextRight * part + nextLeft * (1.0f - part);
                     }
-                    gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right, bottom);
+                    gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom,
+                        rightTop, top, left, right, bottom);
                     tileX += tileWidth;
                     leftTop = rightTop;
                     leftBottom = rightBottom;
@@ -698,7 +701,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 if (columns != tilesX) {
                     rightTop = rowRight;
                     rightBottom = nextRight;
-                    gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right,
+                    gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop,
+                        rightBottom, rightTop, top, left, right,
                                              top + (bottom - top) * (tilesX - columns));
                 }
             } else {
@@ -713,7 +717,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                         rightTop = rowRight * part + rowLeft * (1.0f - part);
                         rightBottom = nextRight * part + nextLeft * (1.0f - part);
                     }
-                    gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, bottom);
+                    gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom,
+                        rightBottom, top, left, right, bottom);
                     tileX += tileWidth;
                     leftTop = rightTop;
                     leftBottom = rightBottom;
@@ -721,7 +726,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 if (columns != tilesX) {
                     rightTop = rowRight;
                     rightBottom = nextRight;
-                    gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                    gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop,
+                        leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
                                              bottom);
                 }
             }
@@ -750,7 +756,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightTop = topRight * part + topLeft * (1.0f - part);
                     rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
                 }
-                gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right, bottom);
+                gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom,
+                    rightTop, top, lastLeft, right, bottom);
                 tileX += tileWidth;
                 leftTop = rightTop;
                 leftBottom = rightBottom;
@@ -758,7 +765,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             if (columns != tilesX) {
                 rightTop = topRight;
                 rightBottom = bottomRight;
-                gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right,
+                gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop,
+                    rightBottom, rightTop, top, lastLeft, right,
                                          top + (bottom - top) * (tilesX - columns));
             }
         } else {
@@ -773,7 +781,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightTop = topRight * part + topLeft * (1.0f - part);
                     rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
                 }
-                gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, lastBottom);
+                gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom,
+                    rightBottom, top, left, right, lastBottom);
                 tileX += tileWidth;
                 leftTop = rightTop;
                 leftBottom = rightBottom;
@@ -781,7 +790,8 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             if (columns != tilesX) {
                 rightTop = topRight;
                 rightBottom = bottomRight;
-                gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop,
+                    leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
                                          lastBottom);
             }
         }

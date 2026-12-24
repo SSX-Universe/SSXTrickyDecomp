@@ -22,9 +22,6 @@ extern tRivalChoice gRivalChoices[12];
 // Descriptive name: The points of each medal.
 extern const int kMedalPoints[4]; // the points for each medal, and none
 extern int kFrontEndRiderOrder[12];
-extern bool gPrize6Given; // whether the prize of number 6 was given
-extern bool gPrize7Given; // the same for 7
-extern int D_0032E5E8;
 
 int getRaceMedal(int place);
 
@@ -45,7 +42,7 @@ inline void tAIUnknown320C::givePrizes(int before, int after, int medal)
 {
     addPrizes(before, after, medal);
     if (gNumPrizes) {
-        D_0032E5E8 = 1;
+        gGameData.HasUnsavedChanges = 1;
     }
 }
 

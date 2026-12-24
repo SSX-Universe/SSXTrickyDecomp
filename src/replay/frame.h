@@ -40,14 +40,16 @@ struct tReplayFrameSave {
     /* 0x14 */ tFramePtrSave Data;
 };
 
-// What a player's record is saved as, before its slots (unnamed; 0x18 bytes).
+// What a player's record is saved as, before its slots (0x18 bytes).
+// Descriptive name: What a highlight recorder is saved as.
 struct tHighlightRecorderSave {
     /* 0x00 */ int Marker; // 0x11111114
     /* 0x04 */ int Count;
     /* 0x08 */ unsigned int Ticks[4]; // of each slot's frame
 };
 
-// A slot as the replay saves it (unnamed; 0x20 bytes).
+// A slot as the replay saves it (0x20 bytes).
+// Descriptive name: What a highlight is saved as.
 struct tHighlightSave {
     /* 0x00 */ int Marker; // 0x11111115
     /* 0x04 */ int Type;
@@ -59,8 +61,9 @@ struct tHighlightSave {
     /* 0x1C */ int Player;
 };
 
-// A slot of the replay's per-player tables at 0x3DC8 (unnamed): it keeps a frame, a position in a run of
+// A slot of the replay's per-player tables at 0x3DC8: it keeps a frame, a position in a run of
 // frames and two floats, and sits in a free list while unused (owner -1).
+// Descriptive name: A highlight of the replay: its first frame, its length and its scores.
 class cHighlight {
 public:
     cHighlight() {}
@@ -94,8 +97,9 @@ public:
     /* 0x18 */ int Player; // the owning player, -1 when free
 };
 
-// What the replay keeps for each of up to four players (unnamed; the replay holds them at 0x3920): the frame
+// What the replay keeps for each of up to four players (the replay holds them at 0x3920): the frame
 // being marked, four more frames, and a frame it holds a count on.
+// Descriptive name: Marks the highlights of one player and holds the best ones.
 class cHighlightRecorder {
 public:
     cHighlightRecorder(int player);

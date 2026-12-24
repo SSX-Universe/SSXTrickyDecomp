@@ -7,6 +7,7 @@
 
 // A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
 // its first function; no name for it is known. Its functions are out of line in the asm of bx/.
+// Descriptive name: A text broken into lines for its box.
 class cTextBlock {
 public:
     cTextBlock();
@@ -19,14 +20,14 @@ public:
     }
     ~cTextBlock() {}
     // Descriptive name: sets the two flags setAlign sets. Every caller passes true. Written in place, or through
-    // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores Unknown24 first.
+    // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores RightAligned first.
     void setCentred(bool centred)
     {
         RightAligned = !centred;
         Centred = centred;
     }
-    // Descriptive name. draw centres each line if Unknown20 is set and aligns it right if Unknown24 is.
-    // Retail stores 0 and then 1 to Unknown20 (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
+    // Descriptive name. draw centres each line if Centred is set and aligns it right if RightAligned is.
+    // Retail stores 0 and then 1 to Centred (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
     void setAlign(int align)
     {
         Centred = 0;

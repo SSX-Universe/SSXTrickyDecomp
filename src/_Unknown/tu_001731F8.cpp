@@ -426,7 +426,7 @@ float angleDifference(float angle, float centre) { return minradian(angle - cent
 
 INCLUDE_ASM("_Unknown/tu_001731F8", moveView__9cBxCamera);
 #ifdef SKIP_ASM
-// Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
+// Moves the view (Shot) towards where the camera wants it (WantedShot), or puts it there.
 void cBxCamera::moveView()
 {
     Unknown01C = 1;
@@ -1348,7 +1348,7 @@ void cBxCamera::updateScene()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", update__9cBxCamera);
 #ifdef SKIP_ASM
-// Descriptive name: whether the rider has finished (Unknown418 is -1 until then). Inlined in retail: with the test
+// Descriptive name: whether the rider has finished (FinishTime is -1 until then). Inlined in retail: with the test
 // written in place, update drops to 98%.
 static inline bool hasFinished(cBoarder* boarder)
 {

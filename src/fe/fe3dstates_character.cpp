@@ -848,11 +848,13 @@ INCLUDE_ASM("fe/fe3dstates_character", showPageTotal__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::showPageTotal(int count)
 {
-    tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(*gGameData.getSlotIdPointer(UserNum)));
+    tRiderSetup* slot =
+        reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(*gGameData.getSlotIdPointer(UserNum)));
     int total = slot->countDoneOnPage(count);
     t4Vector size;
     unsigned short text[56];
-    formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xE6B), total, Unknown58);
+    formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xE6B), total,
+        Unknown58);
     Unknown108->setUnicodeString(text);
     Unknown108->unknownSlot37(&size);
     Unknown108->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown108->Position.Vector.Y, 0.0f, 1.0f);
@@ -873,7 +875,8 @@ void cFE3DStateTrickBook::onCreateScreen()
     int character = *gGameData.getSlotIdPointer(UserNum); // the rider's character number
     cFE3DMenu* menu = Menu; // the state's menu
     for (int i = 0; i < 6; i++) {
-        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
+        cFE3DWSingleLineText* item =
+            new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(titles[i]);
         item->ID = i;
@@ -1304,7 +1307,8 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
         char path[0x100];
         sprintf(path, "data\\video\\tb\\%s_%03d.sss", riderRecord(rider).Prefix, trick);
         if (Unknown64 < 0) {
-            Unknown64 = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->OpenFile(path, 128, 128, 1, 15);
+            Unknown64 =
+                static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->OpenFile(path, 128, 128, 1, 15);
             tOverlayRecord picture = *getOverlay(0x7B);
             picture.TextureId =
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->GetGsMemoryHandle(Unknown64);
@@ -1472,7 +1476,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x24A);
         text->setUnicodeStringByID(first);
         entry->EntryAlignment = 5;
@@ -1488,7 +1493,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x24B);
         text->setUnicodeStringByID(first + 1);
         entry->EntryAlignment = 5;
@@ -1504,7 +1510,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x24C);
         text->setUnicodeStringByID(first + 2);
         entry->EntryAlignment = 5;
@@ -1520,7 +1527,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x24D);
         text->setUnicodeStringByID(first + 3);
         entry->EntryAlignment = 5;
@@ -1536,7 +1544,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x24E);
         text->setUnicodeStringByID(first + 4);
         entry->EntryAlignment = 5;
@@ -1552,7 +1561,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x24F);
         text->setUnicodeStringByID(first + 5);
         entry->EntryAlignment = 5;
@@ -1568,7 +1578,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x250);
         text->setUnicodeStringByID(first + 6);
         entry->EntryAlignment = 5;
@@ -1584,7 +1595,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x251);
         text->setUnicodeStringByID(first + 7);
         entry->EntryAlignment = 5;
@@ -1600,7 +1612,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x252);
         text->setUnicodeStringByID(first + 8);
         entry->EntryAlignment = 5;
@@ -1616,7 +1629,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x253);
         text->setUnicodeStringByID(first + 9);
         entry->EntryAlignment = 5;
@@ -1632,7 +1646,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x254);
         text->setUnicodeStringByID(first + 10);
         entry->EntryAlignment = 5;
@@ -1648,7 +1663,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x255);
         text->setUnicodeStringByID(first + 11);
         entry->EntryAlignment = 5;
@@ -1664,7 +1680,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x256);
         text->setUnicodeStringByID(first + 12);
         entry->EntryAlignment = 5;
@@ -1680,7 +1697,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x257);
         text->setUnicodeStringByID(first + 13);
         entry->EntryAlignment = 5;
@@ -1696,7 +1714,8 @@ void cFE3DStateRiderProfile::func_0027F600()
     }
     {
         cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* text =
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(0x258);
         text->setUnicodeStringByID(first + 14);
         entry->EntryAlignment = 5;
@@ -1736,7 +1755,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
         int track = tracks[i];
         cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, times, cAppMan::TheAppMan->MenuFont);
         cFE3DTextIcon* time = new ("f3drdrBstRCVal", 0) cFE3DTextIcon(this, times, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* name = new ("f3buftxt", 0) cFE3DWSingleLineText(this, times, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* name =
+            new ("f3buftxt", 0) cFE3DWSingleLineText(this, times, cAppMan::TheAppMan->MenuFont);
         name->setUnicodeStringByID(gGameData.getTrackNameId(track));
         name->setTextScale(0.8f);
         name->setShadow(0);
@@ -1790,7 +1810,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
         static_cast<cFE3DWSingleLineText*>(time->Entry)->setTextScale(0.8f);
         time->Entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
         if (!(track == 6 || track == 7)) {
-            cFE3DTextIcon* score = new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
+            cFE3DTextIcon* score =
+                new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
             switch (gGameData.getMedal(5, track)) {
             case 0:
                 score->setIcon(0x3A, 20.0f, 15.0f);
@@ -1832,7 +1853,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
     scores->setAlignment(2);
     scores->setSpacing(6.0f);
     group->addToEnd(scores);
-    cFE3DWSingleLineText* title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+    cFE3DWSingleLineText* title =
+        new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(0xC70);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
@@ -1885,7 +1907,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
     list->setStatic(1);
     tVec4F colour(1.0f, 0.5f, 0.5f, 0.5f);
     for (int i = 0; i < 10; i++) {
-        cFE3DWSingleLineText* item = new ("f3snglntxtRANK", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->TitleFont);
+        cFE3DWSingleLineText* item =
+            new ("f3snglntxtRANK", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->TitleFont);
         item->setFocusedColour(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
         item->setUnfocusedColour(colour);
         item->unknownSlot9(colour);
@@ -2098,9 +2121,12 @@ void cFE3DStateRiderProfile::createBestsPage()
         int line = 0;
         cFE3DMenu* menu = new ("f3rdrShortBioMnu", 0) cFE3DMenu(this, group, 1, 2, 0);
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2130,9 +2156,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2162,9 +2191,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2194,9 +2226,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2226,9 +2261,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2258,9 +2296,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2290,9 +2331,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2322,9 +2366,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2354,9 +2401,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2386,9 +2436,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2418,9 +2471,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2450,9 +2506,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2482,9 +2541,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         {
-            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* entry =
+                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
+            cFE3DWTextEntry* value =
+                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
+            cFE3DWSingleLineText* venue =
+                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
             entry->EntryAlignment = 5;
             entry->setWidget(value);
             entry->WidgetAlignment = 6;
@@ -2514,7 +2576,8 @@ void cFE3DStateRiderProfile::createBestsPage()
             menu->addEntry(entry);
         }
         cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* venue = new ("f3drdrBstfavvenue", 0) cFE3DWSingleLineText(this, entry, cAppMan::TheAppMan->MenuFont);
+        cFE3DWSingleLineText* venue =
+            new ("f3drdrBstfavvenue", 0) cFE3DWSingleLineText(this, entry, cAppMan::TheAppMan->MenuFont);
         entry->EntryAlignment = 5;
         entry->setWidget(venue);
         entry->Spacing = 15.0f;
@@ -2547,7 +2610,8 @@ void cFE3DStateRiderProfile::createBestsPage()
         menu->setSpacing(3.0f);
         group->addToEnd(menu);
     }
-    cFE3DWSingleLineText* title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
+    cFE3DWSingleLineText* title =
+        new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(0xC6D);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);

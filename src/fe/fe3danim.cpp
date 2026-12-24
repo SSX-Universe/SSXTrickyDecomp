@@ -121,7 +121,8 @@ void cFE3DMovieGeometry::render(int value)
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(previous + DrawLayer);
         if (Unknown0B0 >= 0) {
-            int material = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Unknown0B0);
+            int material =
+                static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Unknown0B0);
             graphics->SetBlendMode(3);
             tLightMats lights;
             t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);

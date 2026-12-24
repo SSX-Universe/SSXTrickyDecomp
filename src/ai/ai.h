@@ -77,7 +77,6 @@ void restartRace(cGame* game);
 void debug_printf(const char* format, ...); // the game's own printf
 // Descriptive name: What a race has to load: animations, sounds and views.
 extern tRaceLoadList gRaceLoadList;
-extern int D_0032E5EC;
 
 #include "ai/aimanager.h"
 

@@ -153,7 +153,7 @@ INCLUDE_ASM("ai/ai", isPadInUse__3cAIi);
 int cAI::isPadInUse(int arg)
 {
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
-        return arg == D_0032E5EC;
+        return arg == gGameData.ReplayPad;
     }
     cGameData* table = &gGameData;
     int i = 0;
@@ -595,10 +595,10 @@ void cAI::rankRiders(int place)
 
 INCLUDE_ASM("ai/ai", startModeScripts__3cAI);
 #ifdef SKIP_ASM
-// Passes the name of the game mode the current mode number (D_0032DE8C) belongs to.
+// Passes the name of the game mode the current mode number (gGameData.Roster.Mode) belongs to.
 void cAI::startModeScripts()
 {
-    switch (D_0032DE8C) {
+    switch (gGameData.Roster.Mode) {
     case 1:
     case 6:
     case 8:
@@ -1577,7 +1577,7 @@ INCLUDE_ASM("ai/ai", isLessonMode__3cAI);
 #ifdef SKIP_ASM
 bool cAI::isLessonMode()
 {
-    return D_0032DE8C == 6;
+    return gGameData.Roster.Mode == 6;
 }
 #endif
 

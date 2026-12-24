@@ -21,7 +21,6 @@
 #include "ui/overlaydefaults.h"
 #endif
 
-extern int D_0032DE88;
 
 #ifdef SKIP_ASM
 CamAnimation D_003366A0[8]; // of the riders a camera scene places
@@ -129,10 +128,10 @@ const char* getScriptsName()
 
 INCLUDE_ASM("camera/camcontrol", getTrackName__Fv);
 #ifdef SKIP_ASM
-// The name of the current track's data (the track number is D_0032DE88).
+// The name of the current track's data (the track number is gGameData.Roster.Course).
 const char* getTrackName()
 {
-    switch (D_0032DE88) {
+    switch (gGameData.Roster.Course) {
     case 11:
         return "alaska";
     case 1:

@@ -107,7 +107,8 @@ public:
     // Descriptive name: gives up all textures and the memory laid out for them.
     void freeTextures();
     // Descriptive name: divides the GS memory up among the textures and uploads the locked ones.
-    void layOutMemory(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
+    // sets the manager up (called with the four values at graphics manager 0x1714)
+    void layOutMemory(int a, int b, int c, int d);
     // Descriptive name: Returns a free texture block of this size, or frees the least used one.
     int EvictBlock(int size, int skip); // finds a block for a texture of this size, throwing out the least wanted one
     // Descriptive name: Returns a free palette slot, or frees the least used one.

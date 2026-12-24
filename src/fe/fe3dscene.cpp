@@ -32,7 +32,6 @@
 #include "video/videostreamman.h"
 #include "render/unknown337fe8.h"
 
-extern float D_00337FF8;
 
 void clearLightMats(tLightMats* mats);
 
@@ -45,7 +44,6 @@ extern const tBlockPoolDesc kFrontEndBlockPools[4];
 void freeCourse(cCourseData* object, int flag);
 #endif
 
-extern int D_0032E5F0;
 
 void func_00261B38(void* module, int a, int b, int c);
 void signalInstance(cFE3DThing* thing, int index, float value);
@@ -122,24 +120,28 @@ void func_00261B38(void* scene, int player, int current, int selected)
     module->Characters[(selected + 10) % 12]->setVisible(1);
     cFE3DThing* thing;
     thing = static_cast<cFE3DThing*>(findByHashName(
-        &cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kCharacterModelNames[module->Unknown7C[index].getUnknown1()])));
+        &cAppMan::TheAppMan->FE3D->Scene,
+        bxStringHash(kCharacterModelNames[module->Unknown7C[index].getUnknown1()])));
     if (thing) {
         signalInstance(thing, 2, 0.0f);
     }
-    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kCharacterModelNames[selected])));
+    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
+        bxStringHash(kCharacterModelNames[selected])));
     if (thing) {
         signalInstance(thing, 2, 1.0f);
     }
     for (int i = 0; i < 12; i++) {
         module->Characters[i]->setBright(0);
-        thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kPlatformModelNames[i])));
+        thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
+            bxStringHash(kPlatformModelNames[i])));
         if (thing) {
             signalInstance(thing, 2, 0.0f);
         }
     }
     module->Characters[selected]->setBright(1);
     module->Unknown7C[index].setUnknown1(selected);
-    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kPlatformModelNames[selected])));
+    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
+        bxStringHash(kPlatformModelNames[selected])));
     if (thing) {
         signalInstance(thing, 2, 1.0f);
     }
@@ -1225,7 +1227,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00265AF8__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::func_00265AF8()
 {
-    return (D_0032E5F0 & 3) == 0;
+    return (gGameData.Unknown3260 & 3) == 0;
 }
 #endif
 

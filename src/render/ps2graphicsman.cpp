@@ -1422,7 +1422,8 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
 
 INCLUDE_ASM("render/ps2graphicsman", SetShadowCharMatrices__15cPS2GraphicsManiiPCUlT3T3);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+void cPS2GraphicsMan::SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
+    const unsigned long* vector,
                                     const unsigned long* vector2)
 {
     unsigned long* start = VifPtr;

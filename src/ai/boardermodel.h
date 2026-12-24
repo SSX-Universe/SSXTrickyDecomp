@@ -14,7 +14,8 @@ class tSequenceAnim;
 struct tARGB;
 struct tCharModel;
 
-// One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
+// One of the skeletons the rider's sequences move: it takes up to ten animations at a time.
+// Descriptive name: One of the skeletons the rider's animations move.
 class cBoarderSkeleton {
 public:
     // Descriptive name. By value: cSpinControl::loseFocus makes a copy before it takes the height.
@@ -65,10 +66,11 @@ public:
     /* 0x388 */ tAnimJoint* Joints; // the joints; 0 for a skeleton with weights only
     // Descriptive name: The number of joints or weights.
     /* 0x38C */ int NumJoints;         // how many joints or weights there are
-    /* 0x390 */ int Unknown390; // the number of its first joint's bit in cAIUnknown46C0's Unknown01C
+    /* 0x390 */ int Unknown390; // the number of its first joint's bit in cAIUnknown46C0's GraftingMask
 };
 
 // What the rider keeps at 0x79C: a pair of timers first (0x3F24 bytes, up to the next member).
+// Descriptive name: The model of a rider: its skeletons, parts and meshes.
 class cBoarderModel {
 public:
     cBoarderModel();
@@ -96,7 +98,7 @@ public:
     int getNumSkeletons() const { return NumSkeletons; }
     cBoarderSkeleton* getSkeleton(int index) { return &Skeletons[index]; }
     // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
-    // of the skeleton's bones in cAIUnknown46C0's Unknown01C.
+    // of the skeleton's bones in cAIUnknown46C0's GraftingMask.
     int getMask(int index, int bit) const
     {
         if (index < 0) {
@@ -130,13 +132,13 @@ public:
     /* 0x00 */ cMdfMemBank First;
     /* 0x10 */ cMdfMemBank Second;
     // Descriptive name: The number of skeletons in use.
-    /* 0x0020 */ int NumSkeletons; // the count of Unknown24
+    /* 0x0020 */ int NumSkeletons; // the count of Skeletons
     // Descriptive name: The skeletons the parts are posed with.
     /* 0x0024 */ cBoarderSkeleton Skeletons[17];
     // Descriptive name: The parts of the model by their id, 0 for one he doesn't have.
     /* 0x3CF8 */ cBoarderModelPart* Parts[17]; // the parts by their ID, 0 for the ones he doesn't have
     // Descriptive name: The number of the skeleton each part is posed with, -1 for none.
-    /* 0x3D3C */ int PartSkeletons[17]; // which of Unknown24 each part is posed with, by its ID, -1 for none
+    /* 0x3D3C */ int PartSkeletons[17]; // which of Skeletons each part is posed with, by its ID, -1 for none
     // Descriptive name: The matrices of the bones.
     /* 0x3D80 */ t4Matrix* BoneMatrices; // the bones' matrices
     /* 0x3D84 */ char Unknown3D84[0x190];

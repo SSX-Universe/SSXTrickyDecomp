@@ -4,8 +4,9 @@
 #include "common.h"
 #include "ui/overlayrecord.h"
 
-// The pictures of the menus and the race display (unnamed; the application keeps it at 0x728, allocated as "shpMngr"). The
+// The pictures of the menus and the race display (the application keeps it at 0x728, allocated as "shpMngr"). The
 // texture files hold several shapes each, looked up by four-letter names. Only the members used are declared.
+// Descriptive name: The pictures of the menus and the race display.
 class cPictureMan {
 public:
     cPictureMan() : LoadHandle(0)
@@ -68,5 +69,9 @@ public:
     /* 0x15E8 */ int TextureIds[10]; // texture ids of the current file
     /* 0x1610 */ tOverlayRecord* Unknown1610;
 };
+
+// Finishes a load that was only started: 1 when nothing is left to load.
+// Descriptive name: finishes a load in the background.
+int finishPictureLoad(void* pictures);
 
 #endif /* UNKNOWN_TU_001F8C98_H */

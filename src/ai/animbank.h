@@ -151,6 +151,7 @@ public:
 };
 
 // The animation manager at gAnimBankMan. Each entry points back to the shared bank.
+// Descriptive name: The manager of the animation banks.
 class cAnimBankMan {
 public:
     cAnimBankMan();

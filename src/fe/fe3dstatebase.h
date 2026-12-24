@@ -171,7 +171,8 @@ public:
     void clearCtrlBits(char bit);
 
     // Descriptive name: What the screen is doing: opening, open, closing or done.
-    /* 0x10 */ int Phase; // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
+    // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
+    /* 0x10 */ int Phase;
     // Descriptive name: The screen that follows this one.
     /* 0x14 */ cFE3DState* NextState;
     // Descriptive name: Whether the options screen can be opened from here.

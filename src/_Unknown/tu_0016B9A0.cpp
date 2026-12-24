@@ -5,8 +5,6 @@
 
 // Descriptive name: The venue of each index.
 extern const tVenue kVenues[10];
-extern bool gPrize6Given; // whether the prize of number 6 was given
-extern bool gPrize7Given; // the same for 7
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016B9A0", getRaceVenue__Fi);

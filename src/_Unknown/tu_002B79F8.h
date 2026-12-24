@@ -19,6 +19,7 @@ extern char* gCommPacketBuffer; // the packet being sent or received
 
 // Sends and receives checked packets over the Deci2 link. Its name isn't known: it has the address of its constructor,
 // and nothing in retail makes one. Size 0x1F4.
+// Descriptive name: Sends and receives checked packets over the Deci2 link.
 class cDeci2PacketLink {
 public:
     cDeci2PacketLink(int size);

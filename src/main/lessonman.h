@@ -41,6 +41,7 @@ public:
 };
 
 // A picture of the pad drawing: where it goes and the buttons it stands for (table kPadPictures, 14 entries).
+// Descriptive name: A picture of the pad drawing and the buttons it stands for.
 struct tPadPicture {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;

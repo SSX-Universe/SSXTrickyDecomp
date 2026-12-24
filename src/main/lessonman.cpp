@@ -45,7 +45,7 @@ static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 extern char D_0031DF38[];
 extern char D_0031DF58[];
 extern char D_0031DF70[];
-// The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
+// The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
 // Descriptive name: The scale of the chosen text of the trick menu, which goes up and down.
 extern float gLessonTextScale;
 // Descriptive name: How much the scale of the chosen text changes each frame.
@@ -523,7 +523,8 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         gShapeRenderer.Colour.B = 0.1f;
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetDrawLayer(9);
-        static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->drawPromptMessage();
+        static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())
+            ->drawPromptMessage();
     }
 }
 #endif
@@ -705,7 +706,8 @@ void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
     char name[0x100];
     gGenTrickName(name, &getTrickDef(man->Unknown510, man->Unknown4E8)->Name);
     unsigned short title[0x10];
-    formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7), man->Unknown4E8 + 1);
+    formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7),
+        man->Unknown4E8 + 1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(1.0f, 320.0f, 155.0f, title);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -724,12 +726,14 @@ void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
     libc__strcpy_newlib_(name, score->getTrickName());
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(0.8f, 320.0f, 165.0f,
-                                      LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEBB));
+                                      LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                                      0xEBB));
     if (libc__strcmp(name, D_0036E3E0)) {
         drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        const unsigned short* text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), man->UnknownAC);
+        const unsigned short* text =
+            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), man->UnknownAC);
         overlay->Unknown04->textCentred(0.9f, 320.0f, 215.0f, text);
     }
     man->drawMenu(1);
@@ -759,7 +763,8 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
         text.addText(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x22E));
     }
     unsigned short title[0x10];
-    formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7), man->Unknown4E8 + 1);
+    formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7),
+        man->Unknown4E8 + 1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(1.0f, 320.0f, 135.0f, title);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -986,7 +991,8 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonWaitHandlerR10cLessonMan);
 void cLessonWaitHandler::OnUpdate(cLessonMan& man)
 {
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->MessageLines[0]) {
-        if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->getMessageAnswer(-1) == 1) {
+        if (static_cast<cBackdropOverlay*>(
+            cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->getMessageAnswer(-1) == 1) {
             cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateBase);
         }
         return;
@@ -1068,7 +1074,11 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                 man.setNextState(kLessonStatePractice);
             } else if (man.Selected == 3) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-                static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->setMessage(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x146), 0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1D6), 0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x188));
+                static_cast<cBackdropOverlay*>(
+                    cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->setMessage(
+                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x146), 0,
+                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1D6), 0,
+                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x188));
             }
             man.Unknown60 = man.Selected;
         }

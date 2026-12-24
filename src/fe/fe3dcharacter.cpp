@@ -22,7 +22,8 @@
 INCLUDE_ASM("fe/fe3dcharacter", __14cFE3DCharacteri);
 #ifdef SKIP_ASM
 cFE3DCharacter::cFE3DCharacter(int value)
-    : Unknown0A0(3), Unknown0A1(3), Unknown0A4(1), Rider(static_cast<tFE3DCharacterRider>(value)), Unknown0B4(-1), Unknown0B8(-1)
+    : Unknown0A0(3), Unknown0A1(3), Unknown0A4(1), Rider(static_cast<tFE3DCharacterRider>(value)), Unknown0B4(-1),
+        Unknown0B8(-1)
 {
     Unknown15C = 0;
     Unknown160 = 0;

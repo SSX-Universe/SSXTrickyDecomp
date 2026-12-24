@@ -81,7 +81,8 @@ void cResetWaitControl::update(const tControlCmd& cmd)
             if (D_003368B0.func_00175E50() || D_003368B0.Unknown03C) {
                 D_003368B0.stopScript(1);
             }
-            if (cAppMan::TheAppMan->Game->Views[0].Camera->func_00175E50() || cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
+            if (cAppMan::TheAppMan->Game->Views[0].Camera->func_00175E50() ||
+                cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }
