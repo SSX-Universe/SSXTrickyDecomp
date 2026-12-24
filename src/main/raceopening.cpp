@@ -630,8 +630,7 @@ const char* tRaceLoadList::getViewName()
 
 INCLUDE_ASM("main/raceopening", playSequence__13tRaceLoadListP8cBoarderi);
 #ifdef SKIP_ASM
-// Descriptive name: puts the rider's sequences back to their starting values. Inlined in retail: written in place,
-// playSequence drops to 92.1%, because the constants and the sequences' address leave their registers.
+// Descriptive name: puts the rider's sequences back to their starting values. Written in place, playSequence doesn't match.
 static inline void resetSequences(cBoarderAnim* sequences)
 {
     sequences->IsFlipped = false;

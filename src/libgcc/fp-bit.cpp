@@ -7,21 +7,21 @@ INCLUDE_ASM("libgcc/fp-bit", __unpack_f);
 
 INCLUDE_ASM("libgcc/fp-bit", func_002F70A8);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F72E0);
+INCLUDE_ASM("libgcc/fp-bit", fpadd);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F7338);
+INCLUDE_ASM("libgcc/fp-bit", fpsub);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F73A0);
+INCLUDE_ASM("libgcc/fp-bit", fpmul);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F7598);
+INCLUDE_ASM("libgcc/fp-bit", fpdiv);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F76F8);
+INCLUDE_ASM("libgcc/fp-bit", __fpcmp_parts_f);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F7810);
+INCLUDE_ASM("libgcc/fp-bit", fpcmp);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F7860);
+INCLUDE_ASM("libgcc/fp-bit", sitofp);
 
-INCLUDE_ASM("libgcc/fp-bit", func_002F7918);
+INCLUDE_ASM("libgcc/fp-bit", fptosi);
 
 INCLUDE_ASM("libgcc/fp-bit", fptoui);
 

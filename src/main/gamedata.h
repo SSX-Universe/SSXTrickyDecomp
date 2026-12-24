@@ -24,9 +24,9 @@ enum tBoardKind {
     kBoard_Alpine = 2,
 };
 
-// The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX 3's words
-// (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and 14.
-// kStatAttributes makes the four stats the player sees of them.
+// The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX
+// 3's words (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and
+// 14. kStatAttributes makes the four stats the player sees of them.
 enum tRiderAbility {
     kAbility_Acceleration = 0, // the pull to a surface's own speed, and less friction
     kAbility_AirAdjust = 2, // how fast the rider shifts in the air
@@ -49,9 +49,7 @@ enum tRiderAbility {
 // Descriptive name: One rider of the race as they were set up.
 class tRosterEntry {
 public:
-    // Descriptive name: the rider the entry is for. Weak evidence: only coolRoster and coolRosterFirstRace, the same
-    // loop twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with
-    // this.
+    // Descriptive name: the rider the entry is for. coolRoster and coolRosterFirstRace don't match with the member.
     tRiderId getRider() const { return Rider; }
 
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
@@ -118,8 +116,7 @@ public:
     /* 0x35 */ char Unknown35[3];
 };
 
-// Descriptive name: the rider, outfit and board that a player chose. Three members are no ints: resetRecord only
-// matches if its loads can pass the stores to them.
+// Descriptive name: the rider, outfit and board that a player chose. resetRecord doesn't match if all members are ints.
 class tRiderSetup {
 public:
     /* 0x00 */ tRiderId Rider;
@@ -161,7 +158,7 @@ public:
     /* 0xE0 */ tRecordTable TimedRace;
 };
 
-// A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: resetProgress only matches with them.
+// A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: resetProgress doesn't match without them.
 class tCourseProgress {
 public:
     /* 0x0 */ unsigned int ShowoffMedal : 8;
@@ -295,10 +292,8 @@ struct tGameSettings {
 // Descriptive name: the size of a replay's file.
 enum { kReplayFileSize = 0x80000 };
 
-// The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
-// roster); the offsets are those the retail code uses from the base gGameData + 8. The options screen
-// reads them through widgets.
-// Descriptive name: The options and the progress that are saved.
+// Descriptive name: the options and the progress that are saved (0x27D4 bytes, up to the roster). The options screen reads them
+// through widgets.
 class tGameOptions {
 public:
     // Descriptive name: The courses that are open, one bit each.
@@ -355,9 +350,7 @@ enum tHeat {
     kHeat_None = 3 // a single event
 };
 
-// Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at
-// 0x264EB0, ahead of the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a
-// store of another type.
+// Inferred: the bits of cGameData's member at 0x3260, named by value. An enum: cFE3D::Init doesn't match with an int.
 enum tNextScreen {
     NEXT_NONE,
     NEXT_INTRO = 0x1,
@@ -420,8 +413,8 @@ public:
     /* 0x1C */ int RivalAnger[12];
 };
 
-// Descriptive names: the venues, named after the records of gVenueRecords they index. An enum, as retail's stores of
-// one move past stores of ints (onShow__23cSelectNextVenueOverlayi).
+// Descriptive names: the venues, after the records of gVenueRecords they index. An enum: onShow of cSelectNextVenueOverlay
+// needs a type of its own for the match.
 enum tVenue {
     kVenueNone = -1,
     kVenueGaribaldi = 0,
@@ -462,15 +455,13 @@ enum tDifficulty {
     kDifficultyHard = 2,
 };
 
-// The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
-// values after them from one base.
-// Descriptive name: The race's riders, course and mode.
+// Descriptive name: the race's riders, course and mode.
 class tRaceRoster {
 public:
-    // Descriptive names; inline in the HUD's constructor.
+    // Descriptive names.
     int getCourse() const { return Course; }
     int getMode() const { return Mode; }
-    // Descriptive name. Inline in cBoarder::resetToPath: in place it falls from 100% to 46.9%.
+    // Descriptive name. With the member in its place, cBoarder::resetToPath doesn't match.
     int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
@@ -536,12 +527,8 @@ extern tRiderRecord gRiderRecords[];
 // Descriptive name: The board records, by rider and board ([][12]).
 extern tBoardInfo gBoardInfo[][12];
 
-// Two inline accessors for the tables above. That the original had them is an inference: retail adds the index before
-// the table's address at all 33 uses of gRiderRecords that a scan found, 27 of them for a field at a nonzero offset,
-// and at all 10 of gBoardInfo, 2 of them so. Our compiler puts the address first there when the element is indexed
-// directly, and the index first through a reference, a pointer or an inline. Use them where retail has the index first
-// at a nonzero offset, and plain indexing where it has the address first (StatScale) or where the offset is 0, which
-// says nothing.
+// Two accessors for the tables above; that the original had them is an inference. Some uses only match through them, others only
+// with plain indexing.
 // Descriptive name: a rider's record.
 inline const tRiderRecord& riderRecord(int rider)
 {
@@ -566,8 +553,8 @@ int getPage(int trick);
 // Descriptive name: the first trick of a page of the book.
 int getFirstOfPage(int page);
 
-// Descriptive names: what a rider is to one of the players, as a rider's result keeps it; 3 is the player's own record.
-// That it's an enum is inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
+// Descriptive names: what a rider is to one of the players, as a rider's result keeps it; 3 is the player's own record. An
+// enum: cAI::rankRiders doesn't match with an int.
 enum tResultRelation { RESULT_RELATION_NEUTRAL, RESULT_RELATION_FRIEND, RESULT_RELATION_RIVAL, RESULT_RELATION_SELF };
 
 // One of the six records in the table's results. Size 0xBC.
@@ -661,10 +648,9 @@ public:
     int isSlotUsed(int index);
     // Descriptive name: the heat of the race (a tHeat), the low half of the roster's member at 0x330.
     unsigned short getHeat();
-    // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
+    // Descriptive name: the roster. Some functions only match through this.
     tRaceRoster* getRoster() { return &Roster; }
-    // Descriptive name: the results. Retail forms this address first and indexes from it (setShowoffStats of
-    // cRaceResultsOverlay: 96.9% when it is written in place).
+    // Descriptive name: the results. Written in place, setShowoffStats of cRaceResultsOverlay doesn't match.
     tRaceResults* getResults() { return &Results; }
     // Descriptive name: names the four players by number, in the game's language.
     void resetPlayerNames();
@@ -674,7 +660,8 @@ public:
     void addRaceTime(int rider, int course, int time);
     // Descriptive name: keeps a score of a rider on a course if it is the best.
     void addShowoffScore(int rider, int course, int score);
-    void func_00163AA8();
+    // Descriptive name: only calls setupRoster. No caller found.
+    void setupRosterOnly();
     // Descriptive name: returns the address of a slot's id.
     char* getSlotIdPointer(int index);
     // Descriptive name: sets which player is in a slot.
@@ -842,8 +829,7 @@ public:
     // Used by other classes; cGameData's own methods read Options directly.
     tGameOptions* getOptions() { return &Options; } // descriptive name
     tGameSettings* getSettings() { return &Options.Settings; } // descriptive name
-    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage
-    // of cFE3DStateRiderProfile), as a method that returns them by value does.
+    // Descriptive name: a copy of a rider's bests. By value, or createBestsPage of cFE3DStateRiderProfile doesn't match.
     tRiderBests getRiderBests(int id) const { return Options.RiderProgress[id].Bests; }
 
     // Descriptive name: keeps how each rider feels about the player at the end of a race.
@@ -880,8 +866,7 @@ public:
 // Descriptive name: The game's data: options, roster, player slots and records.
 extern cGameData gGameData;
 
-// Descriptive names. The three record lists of a course (tCourseRecords). An enum: with an int here the stores into the
-// list below come in another order than retail's.
+// Descriptive names: the three record lists of a course (tCourseRecords). An enum: the list below doesn't match with an int.
 enum tRecordList {
     kRecordList_Race,
     kRecordList_Showoff,

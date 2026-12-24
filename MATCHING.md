@@ -483,14 +483,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAI::endWatchReplay` | Matching | 100.00% | 16 |
 | `cAI::finishRace(int)` | Matching | 100.00% | 184 |
 | `cAI::forceAIState(tAIState)` | Matching | 100.00% | 296 |
-| `cAI::func_00114BA8` | Matching | 100.00% | 16 |
-| `cAI::func_00114BB8` | Matching | 100.00% | 16 |
-| `cAI::func_00114BC8` | Matching | 100.00% | 24 |
 | `func_00115048` | Matching | 100.00% | 80 |
 | `cAI::getAIStateName` | Matching | 100.00% | 8 |
 | `cAI::getAIState` | Matching | 100.00% | 8 |
 | `cAI::getAITick` | Matching | 100.00% | 8 |
 | `cAI::getEventTimer` | Matching | 100.00% | 8 |
+| `cAI::getNumAllPlayers` | Matching | 100.00% | 16 |
+| `cAI::getNumPadPlayers` | Matching | 100.00% | 24 |
+| `cAI::getNumRidersWithoutExtra` | Matching | 100.00% | 16 |
 | `cAI::getPlayerByPad(int)` | Matching | 100.00% | 96 |
 | `cEndRaceHandler::goOn(cAI &)` | Matching | 100.00% | 184 |
 | `cAI::hasCountdown` | Matching | 100.00% | 112 |
@@ -1599,13 +1599,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tBoarderLoadFlags::func_00201A58` | Matching | 100.00% | 32 |
 | `tBoarderLoadFlags::func_00201A78` | Matching | 100.00% | 32 |
 | `tBoarderLoadFlags::func_00201AB8` | Matching | 100.00% | 32 |
-| `tBoarderLoadFlags::func_00201B10` | Matching | 100.00% | 64 |
 | `func_002024E0` | Matching (inline copy) | 100.00% | 64 |
 | `cAsyncBdrLoad::isLoaded(int)` | Matching | 100.00% | 312 |
 | `cBdrLoad::loadBoarder(cBoarder *, int, tBoarderLoadFlags)` | Matching | 100.00% | 680 |
 | `cAsyncBdrLoad::setArchives(cAsyncBigFile *, cAsyncBigFile *, cAsyncBigFile *)` | Matching | 100.00% | 16 |
 | `tBoarderLoadFlags::setForFrontEnd` | Matching | 100.00% | 32 |
 | `tBoarderLoadFlags::setForNewBoard` | Matching | 100.00% | 56 |
+| `tBoarderLoadFlags::setForNewSuit` | Matching | 100.00% | 64 |
 | `tBoarderLoadFlags::setForRace` | Matching | 100.00% | 32 |
 | `cBdrLoad::setWaitForDrawing(int)` | Matching | 100.00% | 8 |
 | `cAsyncBdrLoad::startLoad(cBoarder *, int, tBoarderLoadFlags)` | Matching | 100.00% | 912 |
@@ -1644,12 +1644,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_00204B80(tDmaTag*, float)` | Matching | 100.00% | 312 |
 | `func_00204CB8(tDmaTag*, float)` | Matching | 100.00% | 328 |
 | `func_00204E00(tDmaTag*, float)` | Matching | 100.00% | 296 |
-| `cBoarderModelPart::func_002054C8(int, int *)` | Matching | 100.00% | 40 |
-| `cBoarderModel::func_00207E50(int)` | Matching | 100.00% | 200 |
 | `func_002085E8` | Matching (inline copy) | 100.00% | 64 |
 | `func_00208628` | Matching (inline copy) | 100.00% | 48 |
 | `func_00208658` | Matching (inline copy) | 100.00% | 64 |
 | `func_00208698` | Matching (inline copy) | 100.00% | 64 |
+| `cBoarderModelPart::getDataBlock(int, int *)` | Matching | 100.00% | 40 |
 | `cBoarderTextures::getTextureId(int)` | Matching | 100.00% | 16 |
 | `isEqual(tMdfBlendedMatrix const *, tMdfBlendedMatrix const *)` | Matching | 100.00% | 136 |
 | `isEqual(tMdfBlendedMatrixComponent const *, tMdfBlendedMatrixComponent const *)` | Matching | 100.00% | 40 |
@@ -1680,6 +1679,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderModelPart::solveTwoBoneIK(int, int, int, t4Vector const *, t4Matrix *)` | Matching | 100.00% | 2432 |
 | `cBoarderModel::transformHotSpot(int, int, t4Matrix *)` | Matching | 100.00% | 64 |
 | `cBoarderModelPart::transformHotSpot(int, t4Matrix *)` | Matching | 100.00% | 128 |
+| `cBoarderModel::updateMorphWeights(int)` | Matching | 100.00% | 200 |
 | `cBoarderTextures::updateTextureFile(char const *)` | Matching | 100.00% | 72 |
 | `cBoarderTextures::updateTextures(void *)` | Matching | 100.00% | 200 |
 | `cBoarderTextures::loadTextures(void *)` | Partial | 97.60% | 200 |
@@ -1767,11 +1767,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `clearAsyncBigFileRequests()` | Matching | 100.00% | 24 |
 | `cAsyncBigFile::clearIsLoading` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::clearOneAtATime` | Matching | 100.00% | 8 |
+| `cAsyncBigFile::closeAsync` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::close` | Matching | 100.00% | 8 |
 | `cMemoryBigFile::close` | Matching | 100.00% | 56 |
 | `cBigFile::close` | Matching | 100.00% | 80 |
 | `finishBigFileRequest(int, void*, int)` | Matching | 100.00% | 248 |
-| `cAsyncBigFile::func_0023BEA8` | Matching | 100.00% | 8 |
 | `func_0023D0C8(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0023D108(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `cAsyncBigFile::getArchivePath(char *, char const *)` | Matching | 100.00% | 64 |
@@ -1852,11 +1852,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxObjNode::equal(cBxObjNode *) const` | Matching | 100.00% | 8 |
 | `cBxSortObjNode::equal(cBxObjNode *) const` | Matching | 100.00% | 64 |
 | `cBucketMan::first(int)` | Matching | 100.00% | 40 |
-| `func_0017D1C8(cControllerNode&)` | Matching | 100.00% | 8 |
 | `func_0017D1D0(void*)` | Matching | 100.00% | 8 |
 | `func_0017DF70(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0017DFB0(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0017E0B8` | Matching | 100.00% | 64 |
+| `getAnimObjectNode(cControllerNode&)` | Matching | 100.00% | 8 |
 | `cBxTypeObjNode::getInstance` | Matching | 100.00% | 8 |
 | `cBxObjNode::getSectionId` | Matching | 100.00% | 8 |
 | `cBxSortObjNode::getSectionId` | Matching | 100.00% | 8 |
@@ -2746,7 +2746,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknown270218::~cUnknown270218(void)` | Matching | 100.00% | 32 |
+| `cFE3DMatrix::~cFE3DMatrix(void)` | Matching | 100.00% | 32 |
 | `cListFE3DFindHashNameOp::~cListFE3DFindHashNameOp(void)` | Matching | 100.00% | 8 |
 | `global constructors keyed to findByHashName(cList *, unsigned int)` | Matching | 100.00% | 56 |
 | `cListFE3DFindHashNameOp type_info function` | Matching | 100.00% | 80 |
@@ -2787,15 +2787,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DSoundBase::endJukebox` | Matching | 100.00% | 8 |
 | `cFE3DSound::fadeOutMusic` | Matching | 100.00% | 16 |
 | `cFE3DSoundBase::fadeOutMusic` | Matching | 100.00% | 8 |
+| `cFE3DSound::fadeOutWithSound` | Matching | 100.00% | 72 |
+| `cFE3DSoundBase::fadeOutWithSound` | Matching | 100.00% | 8 |
 | `func_002712A0` | Matching (inline copy) | 100.00% | 64 |
-| `cFE3DSound::func_00271400` | Matching | 100.00% | 72 |
-| `cFE3DSoundBase::func_00271400` | Matching | 100.00% | 8 |
-| `cFE3DSound::func_00271460(int)` | Matching | 100.00% | 80 |
-| `cFE3DSoundBase::func_00271460(int)` | Matching | 100.00% | 8 |
 | `cFE3DSound::func_00271480` | Matching | 100.00% | 16 |
 | `cFE3DSoundBase::func_00271480` | Matching | 100.00% | 8 |
-| `cFE3DSound::func_002714A8(int)` | Matching | 100.00% | 40 |
-| `cFE3DSoundBase::func_002714A8(int)` | Matching | 100.00% | 8 |
 | `cFE3DSound::getAnnouncerVolume` | Matching | 100.00% | 40 |
 | `cFE3DSoundBase::getAnnouncerVolume` | Matching | 100.00% | 16 |
 | `cFE3DSound::getArcadeSFX` | Matching | 100.00% | 40 |
@@ -2842,12 +2838,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DSoundBase::playPanelCloseSound` | Matching | 100.00% | 8 |
 | `cFE3DSound::playPanelOpenSound` | Matching | 100.00% | 16 |
 | `cFE3DSoundBase::playPanelOpenSound` | Matching | 100.00% | 8 |
+| `cFE3DSound::playReturnToTitle(int)` | Matching | 100.00% | 80 |
+| `cFE3DSoundBase::playReturnToTitle(int)` | Matching | 100.00% | 8 |
 | `cFE3DSound::playSound(int)` | Matching | 100.00% | 352 |
 | `cFE3DSoundBase::playSound(int)` | Matching | 100.00% | 8 |
 | `cFE3DSound::playTitleMusic` | Matching | 100.00% | 48 |
 | `cFE3DSoundBase::playTitleMusic` | Matching | 100.00% | 8 |
 | `cFE3DSound::playTitleTransition(int)` | Matching | 100.00% | 128 |
 | `cFE3DSoundBase::playTitleTransition(int)` | Matching | 100.00% | 8 |
+| `cFE3DSound::playVenueChosen(int)` | Matching | 100.00% | 40 |
+| `cFE3DSoundBase::playVenueChosen(int)` | Matching | 100.00% | 8 |
 | `cFE3DSound::playVenueTransition(int)` | Matching | 100.00% | 128 |
 | `cFE3DSoundBase::playVenueTransition(int)` | Matching | 100.00% | 8 |
 | `cFE3DSound::prevSong` | Matching | 100.00% | 16 |
@@ -2985,7 +2985,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DState::getHelpText` | Matching | 100.00% | 8 |
 | `cFE3DState::getMenuPanel` | Matching | 100.00% | 8 |
 | `cFE3DState::getMenu` | Matching | 100.00% | 8 |
-| `cFE3DState::getOverlay(int)` | Matching | 100.00% | 40 |
+| `cFE3DState::getOverlayPicture(int)` | Matching | 100.00% | 40 |
 | `cFE3DState::getPhase` | Matching | 100.00% | 8 |
 | `cFE3DState::getRootGroup` | Matching | 100.00% | 8 |
 | `cFE3DState::getStateType` | Matching | 100.00% | 8 |
@@ -3647,14 +3647,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DScrollingText::format` | Matching | 100.00% | 64 |
 | `cFE3DWColouredText::format` | Matching | 100.00% | 40 |
 | `cFE3DWSingleLineText::format` | Matching | 100.00% | 72 |
-| `cFE3DIcon::func_002ADF48` | Matching | 100.00% | 64 |
-| `cFE3DIcon::func_002ADF88` | Matching | 100.00% | 64 |
 | `cFE3DWBufferedSingleLineText::func_002B4940` | Matching | 100.00% | 8 |
 | `cFE3DWSingleLineText::func_002B4A28` | Matching | 100.00% | 8 |
 | `cFE3DWSingleLineText::func_002B4A30` | Matching | 100.00% | 8 |
 | `cFE3DWSingleLineText::func_002B4A38` | Matching | 100.00% | 8 |
-| `cFE3DWText::func_002B4DE0(bool)` | Matching | 100.00% | 8 |
-| `cFE3DWText::func_002B4DE8` | Matching | 100.00% | 8 |
 | `func_002B5130` | Matching (inline copy) | 100.00% | 32 |
 | `func_002B5150` | Matching (inline copy) | 100.00% | 24 |
 | `func_002B5168` | Matching (inline copy) | 100.00% | 24 |
@@ -3683,6 +3679,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DScrollingText::getLineSpacing` | Matching | 100.00% | 8 |
 | `cFE3DScrollingText::getNextString` | Matching | 100.00% | 8 |
 | `cFE3DWNameEntry::getNumColumns` | Matching | 100.00% | 8 |
+| `cFE3DWText::getRemeasureWord` | Matching | 100.00% | 8 |
 | `cFE3DWNameEntry::getSelectedChar` | Matching | 100.00% | 24 |
 | `cFE3DWListBox::getSelectedIndex` | Matching | 100.00% | 48 |
 | `cFE3DWListBox::getSelected` | Matching | 100.00% | 8 |
@@ -3803,6 +3800,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DProgressBar::setMinimum(float)` | Matching | 100.00% | 8 |
 | `cFE3DWNameEntry::setNumColumns(int)` | Matching | 100.00% | 8 |
 | `cFE3DIcon::setPictureFlags(int)` | Matching | 100.00% | 8 |
+| `cFE3DWText::setRemeasureWord(bool)` | Matching | 100.00% | 8 |
 | `cFE3DWEntry::setRightIcon(int, int)` | Matching | 100.00% | 400 |
 | `cFE3DWText::setShadow(bool)` | Matching | 100.00% | 16 |
 | `cFE3DWSingleLineText::setShadow(bool)` | Matching | 100.00% | 8 |
@@ -3837,9 +3835,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWEntry::setWidgetBox(t4Vector const &)` | Matching | 100.00% | 16 |
 | `cFE3DWEntry::setWidget(cFE3DWidget *)` | Matching | 100.00% | 80 |
 | `cFE3DProgressBar::setWidth(float)` | Matching | 100.00% | 64 |
+| `cFE3DIcon::showDownArrow` | Matching | 100.00% | 64 |
 | `cFE3DIcon::showNextArrow` | Matching | 100.00% | 24 |
 | `cFE3DIcon::showPreviousArrow` | Matching | 100.00% | 24 |
 | `cFE3DIcon::showPulsing(int, int, float, float)` | Matching | 100.00% | 216 |
+| `cFE3DIcon::showUpArrow` | Matching | 100.00% | 64 |
 | `cFE3DWText::update` | Matching | 100.00% | 40 |
 | `cFE3DWEntry::update` | Matching | 100.00% | 128 |
 | `cFE3DWNameEntry::update` | Matching | 100.00% | 112 |
@@ -4213,8 +4213,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `bxSphereTree::~bxSphereTree(void)` | Matching | 100.00% | 24 |
 | `bxSphereTree::operator=(bxSphereTree const &)` | Matching | 100.00% | 344 |
 | `bxSphereTree type_info function` | Matching | 100.00% | 80 |
+| `assertTrue(bool)` | Matching | 100.00% | 8 |
 | `bxSphereTree::drawLeaves(int, t4Vector const &, int, int)` | Matching | 100.00% | 400 |
-| `func_002391C8(bool)` | Matching | 100.00% | 8 |
 | `func_00239930(const t4Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
 
 ### `intersect/intersect`
@@ -4315,7 +4315,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SphereTreeBufCache::AllocBuf(tSphTreeInfo *)` | Matching | 100.00% | 568 |
-| `func_00239188(void*)` | Matching | 100.00% | 64 |
+| `freeTreeBlock(void*)` | Matching | 100.00% | 64 |
 | `SphereTreeBufCache::initCache(int, int, int, int)` | Matching | 100.00% | 736 |
 | `SphereTreeBufCache::purgeCache` | Matching | 100.00% | 384 |
 
@@ -4362,9 +4362,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `global constructors keyed to func_0023B5F8(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 192 |
-| `func_0023B5F8(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 184 |
+| `global constructors keyed to gIsPointInsideTri(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 192 |
 | `gIsBoxSphereInt(t3Vector const &, t3Vector const &, t4Vector const &, float, t4Vector &, t4Vector &, float &)` | Matching | 100.00% | 968 |
+| `gIsPointInsideTri(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 184 |
 | `gIsPointInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 100.00% | 56 |
 
 ### `intersect/worldboarder` (descriptive)
@@ -4410,8 +4410,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cWorldIntersectType::IsInBox(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
 | `cWorldIntersectType::IsMeshInt(tPolyModelMesh const *, bool, t4Vector *, t4Vector *, float *)` | Matching | 100.00% | 480 |
 | `cWorldIntersectType type_info function` | Matching | 100.00% | 64 |
-| `cWorldIntersectType::func_0025D700(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
 | `cWorldIntersectType::getBoxCenter(void) const` | Matching | 100.00% | 8 |
+| `cWorldIntersectType::overlapsBox(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
 | `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, tIntHint *)` | Partial | 98.81% | 3088 |
 
 ### `intersect/worldline`
@@ -4707,7 +4707,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cApplication::freeEffects` | Matching | 100.00% | 56 |
 | `cApplication::freeTextTable` | Matching | 100.00% | 56 |
 | `cApplication::func_0017BDF0` | Matching | 100.00% | 8 |
-| `func_0017C1D0(void*)` | Matching | 100.00% | 8 |
 | `cApplication::func_0017C2A8` | Matching | 100.00% | 8 |
 | `cApplication::func_0017C2B0` | Matching | 100.00% | 16 |
 | `cApplication::func_0017C2C0` | Matching | 100.00% | 8 |
@@ -4731,6 +4730,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cApplication::hasFE3D` | Matching | 100.00% | 16 |
 | `cApplication::hasGame` | Matching | 100.00% | 16 |
 | `cApplication::loadEffects` | Matching | 100.00% | 144 |
+| `onTextLoaded(void*)` | Matching | 100.00% | 8 |
 | `cApplication::openCourseArchive(int)` | Matching | 100.00% | 96 |
 | `cApplication::setBrightness(float)` | Matching | 100.00% | 208 |
 | `cApplication::setFE3D(cFE3D *)` | Matching | 100.00% | 8 |
@@ -4788,7 +4788,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCourseRefMan::findObjectByHash(unsigned int, int *)` | Matching | 100.00% | 176 |
 | `cCourseRefMan::findPatchByHash(unsigned int)` | Matching | 100.00% | 136 |
 | `cCourseRefMan::findSplineByHash(unsigned int)` | Matching | 100.00% | 136 |
-| `cCourseResolve_Common::func_00255458` | Matching | 100.00% | 16 |
 | `cCourseResolve_Common::getCameraData` | Matching | 100.00% | 16 |
 | `cCourseRefMan::getCameraHashes` | Matching | 100.00% | 56 |
 | `cCourseRefMan::getCamera(int)` | Matching | 100.00% | 48 |
@@ -4802,6 +4801,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCourseRefMan::getInstanceHashes` | Matching | 100.00% | 56 |
 | `cCourseRefMan::getInstance(int)` | Matching | 100.00% | 40 |
 | `cCourseResolve_Common::getInstances` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getLightCount` | Matching | 100.00% | 16 |
 | `cCourseRefMan::getLightHashes` | Matching | 100.00% | 56 |
 | `cCourseRefMan::getLight(int)` | Matching | 100.00% | 48 |
 | `cCourseResolve_Common::getLights` | Matching | 100.00% | 16 |
@@ -4865,6 +4865,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `ResolveDataDMA(cCourseResolve_PS2*, const tResolveFile*)` | Matching | 100.00% | 88 |
 | `cCourseResolve_PS2::ResolveDataHeader(tResolveFile *)` | Matching | 100.00% | 1520 |
+| `ResolveDebugPrint2(const char*, ...)` | Matching | 100.00% | 40 |
 | `ResolveMeshContextDMA(cCourseResolve_PS2*, tPS2MeshContext*, int)` | Matching | 100.00% | 128 |
 | `cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext *)` | Matching | 100.00% | 160 |
 | `ResolveMeshDMA(cCourseResolve_PS2*, tPS2Mesh*, int)` | Matching | 100.00% | 144 |
@@ -4875,7 +4876,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCourseResolve_PS2::~cCourseResolve_PS2(void)` | Matching | 100.00% | 72 |
 | `cCourseResolve_PS2::cCourseResolve_PS2(void)` | Matching | 100.00% | 64 |
 | `cCourseResolve_PS2 type_info function` | Matching | 100.00% | 80 |
-| `func_00256100(const char*, ...)` | Matching | 100.00% | 40 |
 | `getVifData(cCourseResolve_PS2*)` | Matching | 100.00% | 16 |
 
 ### `main/game`
@@ -5004,7 +5004,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGameData::fillStats(tPlayerSlot *, tBoardInfo *, tRiderStat *)` | Matching | 100.00% | 240 |
 | `cGameData::findEntry(int)` | Matching | 100.00% | 104 |
 | `cGameData::findSlot(int)` | Matching | 100.00% | 48 |
-| `cGameData::func_00163AA8` | Matching | 100.00% | 8 |
 | `func_00164630()` | Matching | 100.00% | 8 |
 | `cGameData::func_00164EC0(int)` | Matching | 100.00% | 56 |
 | `cGameData::func_00164EF8(int, int)` | Matching | 100.00% | 72 |
@@ -5078,6 +5077,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGameData::setupPractice` | Matching | 100.00% | 712 |
 | `cGameData::setupRace` | Matching | 100.00% | 1888 |
 | `cGameData::setupRandomRoster` | Matching | 100.00% | 344 |
+| `cGameData::setupRosterOnly` | Matching | 100.00% | 8 |
 | `cGameData::setupRoster` | Matching | 100.00% | 296 |
 | `cGameData::setupSingle` | Matching | 100.00% | 240 |
 | `cGameData::setupSlot(int, int, int)` | Matching | 100.00% | 536 |
@@ -5093,7 +5093,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `cGameData::~cGameData(void)` | Matching | 100.00% | 64 |
 | `cGameData::cGameData(void)` | Matching | 100.00% | 48 |
-| `func_00161720(cUnknown161720 const *, cUnknown161720 const *)` | Matching | 100.00% | 16 |
+| `compareValues(cUnknown161720 const *, cUnknown161720 const *)` | Matching | 100.00% | 16 |
 
 ### `main/gamedatarecords` (descriptive)
 
@@ -6740,7 +6740,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `LOCALE_getstate` | Matching | 100.00% | 352 |
-| `LOCALE_getstr(cUnknownTextTable*, int)` | Matching | 100.00% | 408 |
+| `LOCALE_getstr` | Matching | 100.00% | 408 |
 | `LOCALE_setstate` | Matching | 100.00% | 56 |
 | `compare` | Matching | 100.00% | 64 |
 | `getstringidbyindex` | Matching | 100.00% | 176 |
@@ -6824,7 +6824,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `MUTEX_destroy` | Matching | 100.00% | 32 |
 | `MUTEX_lock` | Matching | 100.00% | 96 |
 | `MUTEX_unlock` | Matching | 100.00% | 80 |
-| `func_002CEBB0` | Matching | 100.00% | 8 |
+| `returnZero` | Matching | 100.00% | 8 |
 
 ### `realcore/system/cmn/printstr`
 
@@ -7268,7 +7268,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPictureMan::setFrontEndPictures(void *)` | Matching | 100.00% | 1000 |
 | `cPictureMan::setLoadingPictures(void *)` | Matching | 100.00% | 392 |
 | `cPictureMan::setOverlayPictures(void *)` | Matching | 100.00% | 840 |
-| `cPictureMan::setPicture(int, tOverlayRecord const &)` | Matching | 100.00% | 80 |
+| `cPictureMan::setPicture(int, tOverlayPicture const &)` | Matching | 100.00% | 80 |
 | `cPictureMan::setProfilePictures(void *)` | Matching | 100.00% | 312 |
 | `cPictureMan::setTrickBookPicture(void *)` | Matching | 100.00% | 88 |
 | `cPictureMan::setTrickPagePictures(void *)` | Matching | 100.00% | 184 |
@@ -7456,6 +7456,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 100.00% | 16 |
 | `cPS2GraphicsMan::SetLightMats(tLightMats const &)` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::SetMinFlipWait(int)` | Matching | 100.00% | 8 |
+| `cGraphicsMan::SetMorphWeights(cBoarderModelPart *, float *)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *)` | Matching | 100.00% | 392 |
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, char const *)` | Matching | 100.00% | 352 |
 | `cPS2GraphicsMan::SetPixelTest(int, int, float)` | Matching | 100.00% | 112 |
@@ -7509,7 +7510,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001EA138` | Matching (inline copy) | 100.00% | 96 |
 | `func_001EA198` | Matching | 100.00% | 64 |
 | `cGraphicsMan::func_001EA2E0` | Matching | 100.00% | 8 |
-| `cGraphicsMan::func_001EA2E8(cBoarderModelPart *, float *)` | Matching | 100.00% | 8 |
 | `cGraphicsMan::func_001EA2F8` | Matching | 100.00% | 8 |
 | `cGraphicsMan::func_001EA300` | Matching | 100.00% | 8 |
 | `func_001EA358` | Matching (inline copy) | 100.00% | 48 |
@@ -9145,6 +9145,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::MusicEventCallback(cMonitorInstance *)` | Matching | 100.00% | 352 |
 | `cBXAudio::MuteBoardSounds(cBoarder *)` | Matching | 100.00% | 16 |
 | `cBXAudio::NextPreset` | Matching | 100.00% | 32 |
+| `cBXAudio::OnGrabHeld(cBoarder *)` | Matching | 100.00% | 8 |
 | `cBXAudio::PauseAudio` | Matching | 100.00% | 96 |
 | `cBXAudio::PauseMusicAndSounds` | Matching | 100.00% | 48 |
 | `cBXAudio::PlayCharacterMove` | Matching | 100.00% | 600 |
@@ -9159,6 +9160,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::PlayHistoryTimeout(int)` | Matching | 100.00% | 752 |
 | `cBXAudio::PlayHistoryUpdate` | Matching | 100.00% | 832 |
 | `cBXAudio::PlayJukeboxSong(int)` | Matching | 100.00% | 128 |
+| `cBXAudio::PlayLetterChosen` | Matching | 100.00% | 48 |
+| `cBXAudio::PlayLetterMove` | Matching | 100.00% | 48 |
 | `cBXAudio::PlayLiftSound(cBoarder *)` | Matching | 100.00% | 1952 |
 | `cBXAudio::PlayMenuBack` | Matching | 100.00% | 584 |
 | `cBXAudio::PlayMenuMove` | Matching | 100.00% | 552 |
@@ -9176,6 +9179,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::PlayReplayMusic` | Matching | 100.00% | 104 |
 | `cBXAudio::PlayReplayPanelMove` | Matching | 100.00% | 552 |
 | `cBXAudio::PlayReset(cBoarder *)` | Matching | 100.00% | 576 |
+| `cBXAudio::PlaySongFadeSound` | Matching | 100.00% | 48 |
 | `cBXAudio::PlayTextTyping` | Matching | 100.00% | 48 |
 | `cBXAudio::PlayTimeBonusSound(float)` | Matching | 100.00% | 592 |
 | `cBXAudio::PlayTitleTransition` | Matching | 100.00% | 96 |
@@ -9258,13 +9262,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_00212378` | Matching | 100.00% | 16 |
 | `func_002123B8()` | Matching | 100.00% | 8 |
 | `func_002123C0()` | Matching | 100.00% | 8 |
-| `cBXAudio::func_002123C8` | Matching | 100.00% | 48 |
-| `cBXAudio::func_002123F8` | Matching | 100.00% | 48 |
 | `cBXAudio::func_002168F8(tInstanceRecord *)` | Matching | 100.00% | 56 |
-| `cBXAudio::func_00218E20(cBoarder *)` | Matching | 100.00% | 8 |
 | `cBXAudio::func_002191B8` | Matching | 100.00% | 8 |
 | `cBXAudio::func_0021C928` | Matching | 100.00% | 8 |
-| `cBXAudio::func_0021C930` | Matching | 100.00% | 48 |
 | `func_0021E788` | Matching (inline copy) | 100.00% | 88 |
 | `func_0021E820(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0021E860(void*)` | Matching (inline copy) | 100.00% | 64 |
@@ -9645,9 +9645,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2SoundManager::cPS2SoundManager(void)` | Matching | 100.00% | 48 |
 | `cSoundManager type_info function` | Matching | 100.00% | 64 |
 | `cPS2SoundManager type_info function` | Matching | 100.00% | 80 |
-| `func_00225FA0` | Matching | 100.00% | 8 |
 | `func_002267C8(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_00226808(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `nullSoundCallback()` | Matching | 100.00% | 8 |
 
 ### `sound/sndplayopts`
 
@@ -9888,6 +9888,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `IsNarratorPlaying(cBXAudio*)` | Matching | 100.00% | 104 |
 | `cBXAudio::IsScriptLineReady` | Matching | 100.00% | 104 |
 | `cBXAudio::LoadNarratorBreakpoints(char const *)` | Matching | 100.00% | 888 |
+| `cBXAudio::OnAnimStarted(int)` | Matching | 100.00% | 8 |
 | `PlayBumpSpeech(cBXAudio *, cBoarder *, cBoarder *, int, int)` | Matching | 100.00% | 616 |
 | `PlayNarratorLines(cBXAudio*, int)` | Matching | 100.00% | 280 |
 | `cBXAudio::PlayScriptEvent(cBoarder *, int)` | Matching | 100.00% | 1008 |
@@ -9942,7 +9943,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `StoreScriptHandle(int)` | Matching | 100.00% | 152 |
 | `global constructors keyed to gRiderHearingRadius` | Matching | 100.00% | 168 |
 | `func_00235528()` | Matching | 100.00% | 8 |
-| `cBXAudio::func_00235778(int)` | Matching | 100.00% | 8 |
 | `func_00235E70(cCircBuffer*, int)` | Matching (inline copy) | 100.00% | 88 |
 | `func_00235EC8(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_00235F08(void*)` | Matching (inline copy) | 100.00% | 64 |
@@ -10387,7 +10387,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cUnlockedOverlay::onShow(int)` | Partial | 99.40% | 1376 |
 | `cRaceResultsOverlay::renderFront` | Partial | 99.39% | 3736 |
 | `cSaveOverlay::drawQuestion(unsigned short const *, unsigned short const *, unsigned short const *, int)` | Partial | 98.89% | 1080 |
-| `cResultsOverlay::renderFront` | Partial | 97.22% | 2136 |
+| `cResultsOverlay::renderFront` | Partial | 97.23% | 2136 |
 | `cHiScoreRecordOverlay::showNextRecord` | Partial | 96.50% | 912 |
 | `cRaceResultsOverlay::setupShowoffResults` | Partial | 96.04% | 1728 |
 | `cRaceResultsOverlay::setupCircuitRaceResults` | Partial | 95.45% | 2104 |
@@ -10538,7 +10538,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DThing::getHashName` | Matching | 100.00% | 8 |
 | `cListNode::getID` | Matching | 100.00% | 8 |
 | `cListNode::getIndex` | Matching | 100.00% | 80 |
-| `getOverlay(void*, int)` | Matching | 100.00% | 40 |
+| `getOverlayPicture(void*, int)` | Matching | 100.00% | 40 |
 | `cFE3DThing::getPositionPtr` | Matching | 100.00% | 8 |
 | `cFE3DThing::getPosition(t4Vector *)` | Matching | 100.00% | 16 |
 | `cFE3DThing::getRotationPtr` | Matching | 100.00% | 8 |

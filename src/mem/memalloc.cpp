@@ -26,7 +26,7 @@ INCLUDE_ASM("mem/memalloc", _MEM_allocaligna);
 #ifdef SKIP_ASM
 // Finds a free block, places an aligned block in it and frees what is left over. offset is the place in the data that gets
 // the alignment. Returns 0 when there is no room.
-void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int arg6)
+void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int)
 {
     MEMCLASS* mem = memclass[flags & MEMF_CLASS];
     char* result = 0;
@@ -128,6 +128,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
             block = reinterpret_cast<FREEBLOCK*>(reinterpret_cast<MEMBLOCK*>(result) - 1);
             block->next = save.next;
             block->prev = save.prev;
+            // The smallest rest worth keeping as a free block: it has to hold a FREEBLOCK.
             if (blocksize - need > alignmask + 48) {
                 if (flags & MEMF_FROMTOP) {
                     rest->next->prev = reinterpret_cast<MEMBLOCK*>(block);

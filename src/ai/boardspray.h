@@ -46,11 +46,11 @@ class cSnowPuffs {
 public:
     cSnowPuffs();
     ~cSnowPuffs();
-    // Forgets all particles.
+    // Forgets all puffs.
     void reset();
-    // Ages the particles and adds one where the board has moved far enough.
+    // Ages the puffs and adds one where the board has moved far enough.
     void update(cBoarder* boarder);
-    // Draws the particles.
+    // Draws the puffs.
     void render();
 
     enum { kMaxPuffs = 64 };
@@ -78,13 +78,13 @@ public:
     cCarveSpray();
     // Forgets the trail.
     void reset();
-    // Moves the trail's particles and adds to it while the rider carves through the snow.
+    // Moves the trail's points and adds to it while the rider carves through the snow.
     void update(cBoarder* boarder);
     // Draws the trail.
     void render();
-    // Adds a particle of about this colour at the start of the trail, which breaks off there if isEnd is set.
+    // Adds a point of about this colour at the start of the trail, which breaks off there if isEnd is set.
     void addParticle(const tBoarderRenderVector& colour, bool isEnd);
-    // Sets the place, the speed and the opacity of the trail's newest particle.
+    // Sets the place, the speed and the opacity of the trail's newest point.
     void placeNewest(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
 
@@ -270,18 +270,18 @@ struct tSnowBurst {
 class cSnowBursts {
 public:
     cSnowBursts();
-    // Forgets all particles and strips.
+    // Forgets all bursts and strips.
     void reset();
-    // Adds a strip and a particle where the rider is.
+    // Adds a strip and a burst where the rider is.
     void addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& velocity,
                   const t4Vector& normal);
     // Throws up spray around the board, more of it the harder the landing.
     void addLanding(cBoarder* boarder, float speed);
-    // Throws up spray while the rider digs an edge in, and moves the old particles.
+    // Throws up spray while the rider digs an edge in, and moves the old bursts.
     void update(cBoarder* boarder);
-    // Draws the landing marks and the particles.
+    // Draws the landing marks and the bursts.
     void render();
-    // Adds one particle in the light's colour, moving over the surface.
+    // Adds one burst in the light's colour, moving over the surface.
     void addParticle(const tBoarderRenderVector& colour, const t4Vector& position, const t4Vector& normal,
                      const t4Vector& velocity, float amount);
 
@@ -323,11 +323,11 @@ class cPowderPuffs {
 public:
     cPowderPuffs();
     ~cPowderPuffs();
-    // Forgets all particles.
+    // Forgets all puffs.
     void reset();
-    // Ages the particles and adds some along the board on powder, more the faster the rider goes.
+    // Ages the puffs and adds some along the board on powder, more the faster the rider goes.
     void update(cBoarder* boarder);
-    // Draws the particles.
+    // Draws the puffs.
     void render();
 
     enum { kMaxPuffs = 64 };

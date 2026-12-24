@@ -12,13 +12,12 @@
 #include "render/graphicsman.h"
 #include "ui/overlaycolours.h"
 
-// How many venues the three tables have. Other files read them, so retail has them in front of the type names.
+// How many venues the three tables have. Extern, as other files read it.
 extern const int kNumRaceVenues = 8;
 extern const int kNumShowoffVenues = 8;
 extern const int kNumVenues = 10;
 
-// Descriptive name: the venue of each index. The file's own table, as kMedalPoints: retail has both behind the type
-// names, where GCC writes constants that no other file sees.
+// Descriptive name: the venue of each index. The file's own table, as kMedalPoints.
 const tVenue kVenues[10] = {
     kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
     kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
@@ -40,8 +39,7 @@ extern tRivalChoice gRivalChoices[RIDER_COUNT];
 // Descriptive name: the points of each tMedal.
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
 
-// Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments
-// are constants.
+// Descriptive name: adds a prize to the list. A macro, as an inline function doesn't match.
 #define ADD_PRIZE(player, kind, index)     \
     gPrizes[gNumPrizes].Player = (player); \
     gPrizes[gNumPrizes].Kind = (kind);     \
@@ -242,8 +240,7 @@ void cWorldCircuit::restartHeats()
 
 INCLUDE_ASM("main/raceprogress", endRace__13cWorldCircuit);
 #ifdef SKIP_ASM
-// Descriptive name: gives the prizes and notes whether there were any. An inline: retail's two calls of addPrizes end
-// in one shared tail, which our compiler only makes if both have the test after them.
+// Descriptive name: gives the prizes and notes whether there were any. Written in place it doesn't match.
 inline void cWorldCircuit::givePrizes(int oldPoints, int newPoints, int medal)
 {
     addPrizes(oldPoints, newPoints, medal);

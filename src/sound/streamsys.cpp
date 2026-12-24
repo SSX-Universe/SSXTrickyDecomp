@@ -156,7 +156,7 @@ float cStreamInstance::GetTime()
 {
     SNDREQUESTSTATUS request;
     GetRequestStatus(&request, 0);
-    if (request.state == 2) {
+    if (request.state == REQUESTSTATE_PLAYING) {
         return request.currenttime;
     }
     return 0.0f;
@@ -169,7 +169,7 @@ float cStreamInstance::GetTimeRemaining()
 {
     SNDREQUESTSTATUS request;
     GetRequestStatus(&request, 0);
-    if (request.state == 2) {
+    if (request.state == REQUESTSTATE_PLAYING) {
         return request.timetoend;
     }
     return 0.0f;
@@ -243,7 +243,7 @@ float cStreamInstance::GetRequestLength()
 {
     SNDREQUESTSTATUS request;
     GetRequestStatus(&request, 0);
-    if (request.state == 2) {
+    if (request.state == REQUESTSTATE_PLAYING) {
         return request.currenttime + request.timetoend;
     }
     return 0.0f;

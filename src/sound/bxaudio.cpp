@@ -33,6 +33,7 @@ enum tFrontEndBankSound {
     kFrontEndSound_VenueTransition = 2,
     kFrontEndSound_CharacterMove = 0x10,
     kFrontEndSound_Move = 0x11,
+    kFrontEndSound_LetterMove = 0x12,
     kFrontEndSound_PanelClose = 0x20,
     kFrontEndSound_PanelOpen = 0x21,
     kFrontEndSound_Back = 0x30,
@@ -93,7 +94,7 @@ enum tBoardSound {
 enum { kLoadingSound_TextTyping = 16 }; // descriptive name
 
 #ifdef SKIP_ASM
-// The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
+// The colours come first, for the match.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "sound/ssxSpeech.h"
@@ -143,8 +144,7 @@ int GetSlipSpeed(cBoarder* rider);
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
 void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch);
 
-// Two inline functions that are no members: the unit would have a copy of an inline member, and retail has none.
-// Descriptive name: frees the sound programs of the boards.
+// Descriptive name: frees the sound programs of the boards. This and the next are no members, for the match.
 static inline void freeBoardPrograms(cBXAudio* audio)
 {
     for (int i = 0; i < 10; i++) {
@@ -353,7 +353,7 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
         while (beat < 0) {
             beat += beats;
         }
-        float scale = 1.0f; // retail multiplies by it, and a literal 1.0f would be folded away
+        float scale = 1.0f; // doesn't match with 1.0f written in place
         SFX_Begin(bank, phraseStart + beat);
         if (BeatTracking) {
             OPTS_Vol(UberBeatVolume);
@@ -663,7 +663,6 @@ INCLUDE_ASM("sound/bxaudio", FrontEndPurge__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::FrontEndPurge()
 {
-    int bank = 0;
     SPEECH_Deinit();
     MUSIC_Stop();
     SetAudioUpdateState(DEFAULT_UPDATE);
@@ -671,12 +670,11 @@ void cBXAudio::FrontEndPurge()
     ASYNCSYS_DeInit();
     MONITOR_DestroyAll();
     BANKMONITOR_DestroyAll();
-    do {
-        if (bank != 13) {
+    for (int bank = 0; bank < 14; bank++) {
+        if (bank != SOUND_BANK_LOADING) {
             BANK_UnLoad(bank);
         }
-        bank++;
-    } while (bank < 14);
+    }
     if (ScriptSpeechReady) {
         PurgeScriptSpeech();
     }
@@ -1045,7 +1043,7 @@ void cBXAudio::InGameLoad()
     markLoadStep("InGameLoadStart");
     FileParser levels(kpAudioConfigFilename, MEMF_FROMTOP);
     ReadVolumeScaling(&levels, "IGLEVELSCALING", track);
-    i = 5; // retail sets it before these calls
+    i = 5; // set before these calls, as in the original
     MenuSoundHandle = -1;
     ClearBankUse();
     markLoadStep("InGameLoadA");
@@ -1220,19 +1218,16 @@ void cBXAudio::InGameDeInit()
             UpdateAudio(1, 1.0f / 60.0f);
         }
     }
-    int bank = 0;
-    do {
-        if (bank != 13) {
+    int bank;
+    for (bank = 0; bank < 14; bank++) {
+        if (bank != SOUND_BANK_LOADING) {
             BANK_UnLoad(bank);
         }
-        bank++;
-    } while (bank < 14);
+    }
     BANK_DeallocMem(SOUND_BANK_SWAP);
-    bank = 1;
-    do {
-        BANK_UnshareBank(bank + 8);
-        bank++;
-    } while (bank < 4);
+    for (bank = 1; bank < 4; bank++) {
+        BANK_UnshareBank(SOUND_BANK_MUSIC + bank);
+    }
     BANK_DeallocMem(SOUND_BANK_MUSIC);
     BANK_UnLoad(SOUND_BANK_MAIN);
     ASYNCSYS_DeInit();
@@ -1568,19 +1563,19 @@ void func_002123C0()
 {
 }
 
-INCLUDE_ASM("sound/bxaudio", func_002123C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayLetterMove__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_002123C8()
+void cBXAudio::PlayLetterMove()
 {
-    SFX_Play2D(SOUND_BANK_MAIN, 0x12);
+    SFX_Play2D(SOUND_BANK_MAIN, kFrontEndSound_LetterMove);
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002123F8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayLetterChosen__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_002123F8()
+void cBXAudio::PlayLetterChosen()
 {
-    SFX_Play2D(SOUND_BANK_MAIN, 0x32);
+    SFX_Play2D(SOUND_BANK_MAIN, kFrontEndSound_Select);
 }
 #endif
 
@@ -2114,7 +2109,7 @@ INCLUDE_ASM("sound/bxaudio", PlayHistoryTimeout__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::PlayHistoryTimeout(int instance)
 {
-    int count = mPlayHistory.Used(); // as retail: not divided by the 4 words of an entry
+    int count = mPlayHistory.Used(); // counts words, not entries of 4 words, as in the original
     for (int i = 0; i < count; i++) {
         int entryInstance = mPlayHistory.Pop();
         int handle = mPlayHistory.Pop();
@@ -2508,7 +2503,7 @@ void cBXAudio::Tweak(cBoarder* rider)
 }
 #endif
 
-void cBXAudio::func_00218E20(cBoarder* rider)
+void cBXAudio::OnGrabHeld(cBoarder* rider)
 {
 }
 
@@ -2771,13 +2766,11 @@ INCLUDE_ASM("sound/bxaudio", FindBank__8cBXAudioPc);
 #ifdef SKIP_ASM
 int cBXAudio::FindBank(char* name)
 {
-    int i = 0;
-    do {
+    for (int i = 0; i < 200; i++) {
         if (libc__strcmp(name, BankNames[i]) == 0) {
             return i;
         }
-        i++;
-    } while (i < 200);
+    }
     return -1;
 }
 #endif
@@ -3387,7 +3380,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                 if (MusicSection == 0) {
                     MusicSection = 1;
                     PhraseSection = 1;
-                    MUSIC_Event(1);
+                    MUSIC_Event(RACE_MUSIC_SECTION1_START);
                 }
                 break;
             case PE_MusicInnerSection1:
@@ -3401,7 +3394,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                 if (MusicSection == 0) {
                     MusicSection = 2;
                     PhraseSection = 2;
-                    MUSIC_Event(3);
+                    MUSIC_Event(RACE_MUSIC_SECTION2_START);
                 }
                 break;
             case PE_MusicInnerSection2:
@@ -3415,7 +3408,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                 if (MusicSection == 0) {
                     MusicSection = 3;
                     PhraseSection = 3;
-                    MUSIC_Event(5);
+                    MUSIC_Event(RACE_MUSIC_SECTION3_START);
                 }
                 break;
             case PE_MusicInnerSection3:
@@ -3488,7 +3481,7 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
         if (SectionEntered != 1 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
-            MUSIC_Event(2);
+            MUSIC_Event(RACE_MUSIC_SECTION1_END);
         }
         break;
     case PE_MusicInnerSection1:
@@ -3496,14 +3489,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MusicSection = 0;
             PhraseSection = 0;
             MusicInnerSection = 0;
-            MUSIC_Event(2);
+            MUSIC_Event(RACE_MUSIC_SECTION1_END);
         }
         break;
     case PE_MusicSection2:
         if (SectionEntered != 2 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
-            MUSIC_Event(4);
+            MUSIC_Event(RACE_MUSIC_SECTION2_END);
         }
         break;
     case PE_MusicInnerSection2:
@@ -3511,14 +3504,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MusicSection = 0;
             PhraseSection = 0;
             MusicInnerSection = 0;
-            MUSIC_Event(4);
+            MUSIC_Event(RACE_MUSIC_SECTION2_END);
         }
         break;
     case PE_MusicSection3:
         if (SectionEntered != 3 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
-            MUSIC_Event(6);
+            MUSIC_Event(RACE_MUSIC_SECTION3_END);
         }
         break;
     case PE_MusicInnerSection3:
@@ -3526,7 +3519,7 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MusicSection = 0;
             PhraseSection = 0;
             MusicInnerSection = 0;
-            MUSIC_Event(6);
+            MUSIC_Event(RACE_MUSIC_SECTION3_END);
         }
         break;
     }
@@ -3539,7 +3532,7 @@ INCLUDE_ASM("sound/bxaudio", EndMusicEvent__8cBXAudio);
 void cBXAudio::EndMusicEvent()
 {
     if (MusicSection > 0) {
-        MUSIC_Event(MusicSection * 2);
+        MUSIC_Event(MusicSection * 2); // RACE_MUSIC_SECTION1_END and the other two
         MusicSection = 0;
         PhraseSection = 0;
         MusicInnerSection = 0;
@@ -3675,11 +3668,11 @@ void cBXAudio::func_0021C928()
 {
 }
 
-INCLUDE_ASM("sound/bxaudio", func_0021C930__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlaySongFadeSound__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C930()
+void cBXAudio::PlaySongFadeSound()
 {
-    SFX_Play2D(SOUND_BANK_MAIN, 1);
+    SFX_Play2D(SOUND_BANK_MAIN, kFrontEndSound_CharacterTransition);
 }
 #endif
 

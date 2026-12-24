@@ -484,9 +484,9 @@ void cGameData::setupRoster()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163AA8__9cGameData);
+INCLUDE_ASM("main/gamedata", setupRosterOnly__9cGameData);
 #ifdef SKIP_ASM
-void cGameData::func_00163AA8()
+void cGameData::setupRosterOnly()
 {
     setupRoster();
 }
@@ -776,13 +776,11 @@ INCLUDE_ASM("main/gamedata", getFirstNotDone__10tTrickBook);
 #ifdef SKIP_ASM
 int tTrickBook::getFirstNotDone()
 {
-    int trick = 0;
-    do {
+    for (int trick = 0; trick < 30; trick++) {
         if (!isDone(trick)) {
             return trick;
         }
-        trick++;
-    } while (trick < 30);
+    }
     return -1;
 }
 #endif
@@ -849,7 +847,7 @@ int cGameData::raiseStat(int id, int stat)
         CurrentStats[index][stat]++;
         Slots[index].Progress->Stats[stat]++;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum; the match needs the name.
+        // The points left and then the stat, as parts of their maximum. Doesn't match without the name.
         float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
@@ -870,7 +868,7 @@ int cGameData::lowerStat(int id, int stat)
         CurrentStats[index][stat]--;
         Slots[index].Progress->Stats[stat]--;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum; the match needs the name.
+        // The points left and then the stat, as parts of their maximum. Doesn't match without the name.
         float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];

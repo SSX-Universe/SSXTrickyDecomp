@@ -48,7 +48,7 @@ INCLUDE_ASM("object/keyframeanim", writeToReplayFrame__14cMeshAnimFrameP14cBxRep
 // Saves the segments and which animation it is, as an offset from the animation data.
 void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
 {
-    StateMarker = 0xDEADBEF2;
+    StateMarker = kStateMarker_AnimFrame;
     StateSize = ANIM_FRAME_REPLAY_SIZE;
     data->write(reinterpret_cast<const char*>(this), ANIM_FRAME_REPLAY_SIZE);
     int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->ModelsOffset;

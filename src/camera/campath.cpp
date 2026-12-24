@@ -266,6 +266,7 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
 
 INCLUDE_ASM("camera/campath", func_00171300__Fv);
 #ifdef SKIP_ASM
+// Empty; no caller found.
 void func_00171300()
 {
 }

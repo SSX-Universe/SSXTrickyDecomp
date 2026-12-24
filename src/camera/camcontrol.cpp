@@ -208,7 +208,7 @@ void startReplayCamera(int on, int player)
     gReplayCameraRider = 0;
     if (on) {
         cAI* ai = cAppMan::TheAppMan->Game->AI;
-        if (player >= ai->NumberOfPlayersAllocated + ai->Unknown84) {
+        if (player >= ai->NumberOfPlayersAllocated + ai->NumberOfExtraPlayers) {
             player = 0;
         }
         setReplayCamera(0.0f, 0.0f, 10.0f, 1.0f, ai->Players[player]->AIIndex, 0);
@@ -322,7 +322,7 @@ INCLUDE_ASM("camera/camcontrol", moveReplayCamera__Fif);
 #ifdef SKIP_ASM
 void moveReplayCamera(int command, float scale)
 {
-    float turnStep = scale * 0.034906585f;
+    float turnStep = scale * deg2rad(2.0f);
     float distanceStep = scale * 5.0f;
     float zoomStep = scale * 0.0055555557f;
     float yaw;

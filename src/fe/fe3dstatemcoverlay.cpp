@@ -1058,7 +1058,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", clearFileList__17cFEStateMCOverlay);
 void cFEStateMCOverlay::clearFileList()
 {
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, kMemCard_Files));
-    int i = 0;
+    int i = 0; // a for loop here doesn't match
     do {
         cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i));
         static_cast<cFE3DWSingleLineText*>(entry->Widget)

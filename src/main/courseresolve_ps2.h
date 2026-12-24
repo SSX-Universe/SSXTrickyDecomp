@@ -5,10 +5,9 @@
 #include "ai/airefman.h"
 #include "math/matrix.h"
 
-// The course data resolver: it turns the offsets in a loaded course file into pointers. The hierarchy is the RTTI's
-// (cCourseResolve_Common <- cCourseResolve_PS2 <- cCourseResolve); the member names are early hand-given ones. Only
-// what decompiled code uses is declared; the virtuals are in the order of the retail vtable (the slot is in the
-// comment, the type-info entry not counted).
+// The course data resolver: it turns the offsets in a loaded course file into pointers. The classes are from the RTTI, the member
+// names are ours. Only what decompiled code uses is declared; the virtuals are in the vtable's order, with the slot in the
+// comment.
 
 struct tAnimRecord; // object/animrecord.h
 struct tInstanceRecord;
@@ -77,7 +76,7 @@ struct tPS2INode {
         tParticleInstanceRef* ParticleModels;
     };
 
-    // Descriptive name: inlined in retail's clipGroups; written in place, that function drops from a match to 91.0%.
+    // Descriptive name. Written in place, clipGroups doesn't match.
     bool isEmpty() const
     {
         return !NumPatchesInside && !NumModelsInside && !NumModelsAndGemsInside && !NumSplinesInside && !NumLightsInside &&
@@ -200,8 +199,8 @@ public:
 };
 
 class cCourseResolve_PS2;
-// Descriptive name: resolves the DMA data of all the models, after the file is resolved. Gives a status: 4 without a file, 6 for
-// more than 4000 models.
+// Descriptive name: resolves the DMA data of all the models, after the file is resolved. Gives a status: 4 without a
+// file, 6 for more than 4000 models.
 int ResolveDataDMA(cCourseResolve_PS2* resolve, const tResolveFile* file);
 // Descriptive name: the same for some models (prints "RESOLVING MODELS DMA").
 int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* models);
@@ -213,9 +212,10 @@ int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMes
 int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags);
 // Descriptive name: Resolves the DMA data of a mesh context (prints "RESOLVING PS2 MESH CONTEXT DMA").
 int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags);
-// The debug output of the resolver: compiled out in retail, the call keeps its arguments in the frame.
+// The debug output of the resolver: empty in the finished game.
 void ResolveDebugPrint(const char* format, ...);
-void func_00256100(const char* format, ...);
+// Descriptive name: does nothing, like ResolveDebugPrint. No caller found.
+void ResolveDebugPrint2(const char* format, ...);
 
 // Descriptive name: Returns the particle model with the index, 0 if there is none.
 tPS2ParticleModel* getParticleModel(cCourseRefMan* man, int index);

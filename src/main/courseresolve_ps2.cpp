@@ -127,7 +127,7 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
         ResolveSplines(file->NumSplines, file->Splines, file->SplineSegments);
         ResolveSplineSegments(file->NumSplineSegments, file->Splines, file->SplineSegments);
     }
-    // Retail adds the address a second time.
+    // The original adds the address a second time.
     if (file->TextureFlips != 0) {
         file->TextureFlips = addOffset(file->TextureFlips, file);
     }
@@ -270,12 +270,9 @@ INCLUDE_ASM("main/courseresolve_ps2", ResolveModelsDMA__FP18cCourseResolve_PS2iP
 int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* models)
 {
     ResolveDebugPrint("### RESOLVING MODELS DMA");
-    if (count > 0) {
-        do {
-            ResolveModelDMA(resolve, models);
-            count--;
-            models = reinterpret_cast<tModelRecord*>(reinterpret_cast<char*>(models) + models->Length);
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        ResolveModelDMA(resolve, models);
+        models = reinterpret_cast<tModelRecord*>(reinterpret_cast<char*>(models) + models->Length);
     }
     return 1;
 }
@@ -296,24 +293,19 @@ INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMAHierarchies__FP18cCourseRes
 int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHIES");
-    int i = 0;
     tModelMesh* hierarchy = hierarchies;
-    if (i < count) {
-        do {
-            ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
-            if (hierarchy->MeshLodHi != 0) {
-                ResolveMeshDMA(resolve, hierarchy->MeshLodHi, flags);
-            }
-            if (hierarchy->MeshLodMed != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodMed) {
-                ResolveMeshDMA(resolve, hierarchy->MeshLodMed, flags);
-            }
-            if (hierarchy->MeshLodLo != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodLo
-                && hierarchy->MeshLodMed != hierarchy->MeshLodLo) {
-                ResolveMeshDMA(resolve, hierarchy->MeshLodLo, flags);
-            }
-            i++;
-            hierarchy++;
-        } while (i < count);
+    for (int i = 0; i < count; i++, hierarchy++) {
+        ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
+        if (hierarchy->MeshLodHi != 0) {
+            ResolveMeshDMA(resolve, hierarchy->MeshLodHi, flags);
+        }
+        if (hierarchy->MeshLodMed != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodMed) {
+            ResolveMeshDMA(resolve, hierarchy->MeshLodMed, flags);
+        }
+        if (hierarchy->MeshLodLo != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodLo
+            && hierarchy->MeshLodMed != hierarchy->MeshLodLo) {
+            ResolveMeshDMA(resolve, hierarchy->MeshLodLo, flags);
+        }
     }
     return 1;
 }
@@ -348,9 +340,9 @@ int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context,
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00256100__FPCce);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveDebugPrint2__FPCce);
 #ifdef SKIP_ASM
-void func_00256100(const char* format, ...)
+void ResolveDebugPrint2(const char* format, ...)
 {
 }
 #endif

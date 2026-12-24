@@ -160,3 +160,33 @@ What the code of `src/math` has to keep, and where retail shows it.
   place doesn't give.
 - `cAppMan::runOneModule` is an inline function in `RunModule`: written in place it drops to 26%, because retail leaves the inner
   loop from its middle as a return does.
+
+## Forms that matching functions need
+
+These functions match. The code has one short line at such a place ("doesn't match without ..."); what was measured is here.
+
+- `cBoarderModelPart::solveTwoBoneIK`, animation/boardermodel: without one of the names `reach` and so on it is at 94 to 99%.
+- setupPlayer and setupComputer, main/gamedata: they load tRiderId and tEntryValue ahead of earlier stores to ints, so
+  the two are enums. The roster's ints stay in registers across the stores of tRaceRecord.
+- `cBoarderAnim` sequences, `playSequence`, main/raceopening: 92.1% with resetSequences written in place.
+- clipGroups, main/courseresolve_ps2.h: 91.0% with isEmpty written in place.
+- cBoarder::resetToPath: 46.9% with the member in place of tRaceRoster::getCount.
+- cAI::rankRiders: 99.7% with an int in place of tResultRelation.
+- cRaceResultsOverlay::setShowoffStats: 96.9% with getResults written in place.
+- riderRecord and riderBoard, main/gamedata.h: retail adds the index before the table's address at all 33 uses of gRiderRecords that
+  a scan found, 27 of them for a field at a nonzero offset, and at all 10 of gBoardInfo, 2 of them so. Our compiler puts the address
+  first there with plain indexing, and the index first through a reference, a pointer or an inline. At offset 0 it says nothing.
+- cFE3D::Init: retail reads the member at 0x264EB0, ahead of the store of LoadStep at 0x264EB8 (tNextScreen is an enum).
+- The 28 pictures of the loading screens, main/loadmodules: 96.8% with a function that takes the slots.
+- getPrizes, main/loadmodules.h: written in place, setupTexts is at 93.7% and cUnlockedOverlay::onShow at 98.4%, as both then end in a
+  tail call. updateOverlay in ui/overlayman and SayUnlocked in sound/ssxSpeech match either way.
+- The prizes loop, main/loadmodules: retail has a path of its own for no prizes at 0x24F62C.
+- FadeAlpha, main/loadmodules.h, is volatile: retail reads it again after each store (constructor 0x00243C78, slots 3, 5 and 6 at
+  0x00244490, 0x002444C0 and 0x00244B20, called by OnVBlankEnd at 0x0017C9D8).
+- cAsyncSys, sound/asyncsys: 95.7% with the first pop as Pop. The case -1 gives retail's test for 0 or below.
+- cBoarder::checkRailBoardCollisions: 99.9% with an int in place of tRailSurface.
+- sound/fespeech: 60.8% without sayLine, 93.0% with kFrontEndLines[line]. The type names of the headers are at 0x3A1FC8-0x3A25C0.
+- sound/ssxSpeech: written in place, sayUberStartEvent gives 82.5%, sayRankingEvent 96.3% and sayPunchEvent 80.1%; 98.3% with the call of
+  getShowoffMedal in the test. The second store of opponentTalks is at 0x234DD4 and 0x234DE8.
+- loadCourseScripts, world/coursedata: 99.9% without getSphereTreeList and getPolyModelList. The faces and the padding: 96.2% as one step,
+  98.6% with the padding read below.

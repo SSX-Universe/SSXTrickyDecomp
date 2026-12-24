@@ -99,7 +99,7 @@ struct tCamLook {
     void aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sinceLanding, int leansFully, int dipsOnLanding,
                  float yaw);
     void setAngles(float yaw, float pitch, float roll, float fieldOfView); // descriptive name
-    void func_001730D8();
+    void func_001730D8(); // empty; only CamCamera::func_0016DDD0 calls it
 
     /* 0x00 */ tCamLookValues OwnValues;
     /* 0x44 */ tCamLookValues* Values; // the values of the camera's aim in use
@@ -154,7 +154,7 @@ struct tCamData {
     void setShake(float time, float strength);
     // Descriptive name: sets where the camera stands.
     void setPosition(float x, float y, float z);
-    void func_001703B8();
+    void func_001703B8(); // empty; only CamCamera::func_0016DDD0 and CamRegion::func_00171ED8 call it
     // Descriptive name: places the shot's camera: behind the target it follows, or where the file says.
     int placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* angle);
 
@@ -176,7 +176,7 @@ public:
     tCamData* getPosition();
     // Descriptive name: the part of the camera that says what it looks at.
     tCamLook* getLook();
-    void func_0016DDD0();
+    void func_0016DDD0(); // calls two empty functions; no caller found
 
     /* 0x4 */ tCamDataPair* Data;
 };

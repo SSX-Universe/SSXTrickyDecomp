@@ -301,7 +301,7 @@ void cGroundMotion::resolve()
         leaveGround();
         return;
     }
-    bool safe = SurfaceType != 6 && SurfaceType != 10;
+    bool safe = SurfaceType != 6 && SurfaceType != eST_Rock_WipeOut;
     if (!safe) {
         tCollideInfo wipeOut;
         wipeOut.Pos = Position;
@@ -358,7 +358,7 @@ void cGroundMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cGroundMotionState* state = this;
     state->StateSize = sizeof(cGroundMotionState);
-    state->StateMarker = 0xDEADBF09;
+    state->StateMarker = kStateMarker_GroundMotion;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cGroundMotionState));
 }
 #endif

@@ -84,8 +84,7 @@ struct tSoundVolume {
     /* 0x8 */ float appliedVolume;
 };
 
-// Descriptive name: the option for arcade sounds. An enum, as retail's constructor reads mPlayHistory's size before it
-// stores this, which it wouldn't for an int.
+// Descriptive name: the option for arcade sounds. An enum: the constructor doesn't match with an int.
 enum tArcadeSFX {
     kArcadeSFXOff,
     kArcadeSFXOn
@@ -121,14 +120,12 @@ struct tBoardProg {
     /* 0x4C */ int Value;
 };
 
-// The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred
-// from cBoarder::checkRailBoardCollisions, which loads and stores ints around its store (99.9% with an int).
+// Descriptive name: the raw surface code of the rail a rider is on. An enum: checkRailBoardCollisions doesn't match with an int.
 enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
 
-// The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
-// ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp): both sit on cController and drive the sound system for the game. Tricky's
-// class is the earlier one and its layout differs from SSX 3's, so the members keep offset names until they are
-// settled. Only what decompiled code uses is declared. Size 0x7DE0 as far as known.
+// The game's audio front end (RTTI: cBXAudio : cController), the earlier form of SSX 3's cSSXAudio (src/sound/ssxAudio.cpp,
+// ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp) with another layout. Only what decompiled code uses is declared. Size 0x7DE0 as far as
+// known.
 class cBXAudio : public cController {
 public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
@@ -239,7 +236,8 @@ public:
     void LoadAmbienceNames(const char* path);
     // Descriptive name: Plays a song in the jukebox.
     void PlayJukeboxSong(int index);
-    void func_00218E20(cBoarder* rider);
+    // Descriptive name: called for every tick that a grab is held; empty in the finished game.
+    void OnGrabHeld(cBoarder* rider);
     // Descriptive name: fades out the sound kept for the rider.
     void FadeRiderSound(cBoarder* rider);
     // Descriptive name: Writes the names of the sound banks.
@@ -316,8 +314,10 @@ public:
     void PlayFrontEndBack();
     // Descriptive name: the sound of an entry that can't be chosen in the front end.
     void PlayFrontEndRefused();
-    void func_002123C8();
-    void func_002123F8();
+    // Descriptive name: the sound of moving over the letters when a name is entered.
+    void PlayLetterMove();
+    // Descriptive name: the sound of choosing a letter when a name is entered.
+    void PlayLetterChosen();
     // Descriptive name: the sound of moving in the character screens' menu.
     void PlayCharacterMove();
     // Descriptive name: plays a sound at the volume setting being changed.
@@ -328,7 +328,8 @@ public:
     void CountdownBeep();
     // Descriptive name: the tick of the points that count up.
     void PlayPointsCount();
-    void func_0021C930();
+    // Descriptive name: the sound played as the front end fades the song out.
+    void PlaySongFadeSound();
     // Descriptive name: the sound of moving to the character screens.
     void PlayCharacterTransition();
     // Descriptive name: the sound of moving to the venue screens.
@@ -414,7 +415,8 @@ public:
     void StopNarrator();
     // Descriptive name: Plays the narrator's line for a point in a lesson, some of them only once.
     void SayLessonLine(int value);
-    void func_00235778(int id);
+    // Descriptive name: does nothing. Called with the category of each animation that a rider starts.
+    void OnAnimStarted(int id);
     // Descriptive name: Plays the sound, music event or speech line of a character script event.
     void PlayScriptEvent(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).

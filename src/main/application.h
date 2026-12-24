@@ -3,6 +3,7 @@
 
 // What main/application gives other files.
 
-void func_0017C1D0(void* text);
+// Descriptive name: does nothing. Called with the text table after its file is loaded.
+void onTextLoaded(void* text);
 
 #endif /* MAIN_APPLICATION_H */

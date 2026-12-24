@@ -136,7 +136,7 @@ INCLUDE_ASM("ai/airpredictor", writeToReplayFrame__13cAirPredictorP14cBxReplayFr
 void cAirPredictor::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateSize = kStateSize;
-    StateMarker = 0xDEADBEF9;
+    StateMarker = kStateMarker_AirPredictor;
     frame->write(reinterpret_cast<const char*>(this), kStateSize);
 }
 #endif

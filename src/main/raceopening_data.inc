@@ -1,6 +1,5 @@
-// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
-// come before the functions' constants.
-// Descriptive name: The names of the race views.
+// The file's data. It stands above the functions, for the match.
+// Descriptive name: the names of the race views.
 static const char* kRaceViewNames[58] = {
     "RaceLoaded", "FreeLoaded", "ShowLoaded", "STG_VEN_1", "STG_VEN_2", "STG_VEN_3", "STG_VEN_4", "UNTR_VEN",
     "PIPE_VEN", "STG_COM_1", "STG_COM_2", "STG_COM_3", "STG_COM_4", "GAT_6COM_1", "GAT_6COM_2", "GAT_6COM_3",
@@ -317,7 +316,7 @@ static short kRaceVariantSequences[901][6] = {
     { 495, 507, 145, 146, 147, 148 },
 };
 
-// The race opening tables (0x37B390-0x37DD0F). Static, as in retail: GCC writes them after the type names.
+// The race opening tables. Static, for the match.
 
 // Descriptive name: The rules for slot 0 of a race's opening.
 static const tRaceOpeningRule kLoadedOpeningRules[9] = {

@@ -219,10 +219,10 @@ void cFE3DSound::playSound(int sound)
         gpBXAudio->PlayFrontEndRefused();
         break;
     case kFESound_LetterMove:
-        gpBXAudio->func_002123C8();
+        gpBXAudio->PlayLetterMove();
         break;
     case kFESound_LetterChosen:
-        gpBXAudio->func_002123F8();
+        gpBXAudio->PlayLetterChosen();
         break;
     case 15:
         gpBXAudio->PlayFrontEndSelect();
@@ -395,7 +395,7 @@ void cFE3DSound::fadeOutWithSound()
 {
     sayLine(kFELine_None);
     gpBXAudio->fadeOutSong();
-    gpBXAudio->func_0021C930();
+    gpBXAudio->PlaySongFadeSound();
 }
 #endif
 

@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order is retail's: its .rodata has the type names of these headers' classes, the last declared first.
+// The order of the headers matters for the match.
 #include "gamevecdelete.h"
 #include "bx/appman.h"
 #include "ai/boardercache.h"
@@ -275,7 +275,7 @@ tDmaTag* func_00204638(tDmaTag* packet, float scale)
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
         for (int i = 0; i < total; i++) {
-            // empty in retail too
+            // empty in the original too
         }
         data = skipPadded4(reinterpret_cast<char*>(tag), total);
         data = skipPadded6(data, total);
@@ -404,7 +404,7 @@ tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count)
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
         for (int j = 0; j < total; j++) {
-            // empty in retail too
+            // empty in the original too
         }
         tag += size;
     }
@@ -645,9 +645,9 @@ void cBoarderModelPart::load(const tMdfModelHeader* header, const void* data)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_002054C8__17cBoarderModelPartiPi);
+INCLUDE_ASM("animation/boardermodel", getDataBlock__17cBoarderModelPartiPi);
 #ifdef SKIP_ASM
-char* cBoarderModelPart::func_002054C8(int index, int* unknown0)
+char* cBoarderModelPart::getDataBlock(int index, int* unknown0)
 {
     *unknown0 = DataBlocks[index].Unknown0;
     return Data + DataBlocks[index].Offset;
@@ -722,7 +722,6 @@ INCLUDE_RODATA("animation/boardermodel", D_0039E530);
 
 #ifdef SKIP_ASM
 
-int func_002FD398(const char* a, const char* b, int length); // like strncmp
 inline void* operator new(unsigned int, void* where) { return where; }
 
 // The matrix of a position and three angles (radians).
@@ -884,7 +883,7 @@ static inline float getX(const t3Vector& v)
     return v.Vector.X;
 }
 
-// Descriptive name: the vector without its w. solveTwoBoneIK needs it as a function (retail keeps the address).
+// Descriptive name: the vector without its w. In place, solveTwoBoneIK doesn't match.
 static inline const t3Vector& asT3(const t4Vector& v)
 {
     return reinterpret_cast<const t3Vector&>(v);
@@ -907,8 +906,7 @@ void cBoarderModelPart::solveTwoBoneIK(int joint, int joint2, int joint3, const 
     float sine;
     float cosine;
     fSinCos(bend, &sine, &cosine);
-    // Where the end is with the second bone turned, first from this joint and then in the model. The match needs the names of
-    // these vectors and of the angle (94 to 99% without one of them).
+    // Where the end is with the second bone turned, first from this joint and then in the model. Doesn't match without the names.
     t4Vector reach(getX(Joints[joint2].StartPosition) + cosine * getX(Joints[joint3].StartPosition),
                    sine * getX(Joints[joint3].StartPosition), 0.0f, 1.0f);
     t4Vector end = matrices[joint] * reach;
@@ -1121,8 +1119,7 @@ void resetBoards(cBoarderModel* model)
 
 INCLUDE_ASM("animation/boardermodel", setupParts__13cBoarderModelP8t4Matrixf);
 #ifdef SKIP_ASM
-// Descriptive names: what setupParts sets in a skeleton and in a part. They take the array's elements by reference;
-// retail's order of the addresses shows it, and it differs from that of getSkeleton and &array[i].
+// Descriptive names: what setupParts sets in a skeleton and in a part. Doesn't match without the references.
 static inline void setPartId(cBoarderSkeleton& skeleton, int id)
 {
     skeleton.PartId = id;
@@ -1238,7 +1235,7 @@ void cBoarderModel::allocModels(int count)
 
 INCLUDE_ASM("animation/boardermodel", render__13cBoarderModeli);
 #ifdef SKIP_ASM
-// Descriptive name: a part by its number, by reference; retail keeps the pointer to its header twice in the callers.
+// Descriptive name: a part by its number. The callers don't match with a pointer.
 static inline cBoarderModelPart& getPartAt(tCharModel* model, int index)
 {
     return model->Parts[index];
@@ -1265,14 +1262,14 @@ void cBoarderModel::render(int index)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00207E50__13cBoarderModeli);
+INCLUDE_ASM("animation/boardermodel", updateMorphWeights__13cBoarderModeli);
 #ifdef SKIP_ASM
-void cBoarderModel::func_00207E50(int index)
+void cBoarderModel::updateMorphWeights(int index)
 {
     for (int i = 0; i < getModels()[index].NumParts; i++) {
         cBoarderModelPart* part = &getModels()[index].Parts[i];
         if (part->Header->mNumMorphTargs) {
-            cAppMan::TheAppMan->GraphicsMan->func_001EA2E8(part, part->Skeleton->MorphWeights);
+            cAppMan::TheAppMan->GraphicsMan->SetMorphWeights(part, part->Skeleton->MorphWeights);
         }
     }
 }
@@ -1421,7 +1418,7 @@ void cMdfArchive::addModelPart(const char* name, tCharModel* model)
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
         const tMdfModelHeader* header = &ModelHeaders[i];
-        if (func_002FD398(header->Name, name, 15) == 0) {
+        if (libc__strncasecmp(header->Name, name, 15) == 0) {
             model->addPart(header, Data + header->DataOffset);
             return;
         }

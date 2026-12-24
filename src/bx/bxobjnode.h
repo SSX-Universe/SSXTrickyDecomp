@@ -41,9 +41,8 @@ public:
     /* 0xC */ int Size; // bytes written
 };
 
-// The types of object node: what a script's command asks for and what a replay frame stores. The type's name and the
-// prefix are SSX 3's (its numbers differ); the names are the classes', which are also the names of retail's
-// allocations. The ones with 0x100 are the animated objects.
+// The types of object node: what a script's command asks for and what a replay frame stores. The type's name and the prefix are
+// SSX 3's (its numbers differ), the names are the classes'. The ones with 0x100 are the animated objects.
 enum tObjNodeType {
     ATYPE_ROLLER = 0,
     ATYPE_DEBOUNCE = 2,

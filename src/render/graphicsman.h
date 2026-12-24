@@ -70,22 +70,6 @@ enum eGMTexLockType {
     GM_TEXTYPE_VRAM = 4,
 };
 
-// How what is drawn is blended with the picture (our names; the values from cGSPacket::setAlpha). S is the new colour, A its
-// alpha, D the picture and F the value given to SetFixAlpha.
-enum eGMBlendMode {
-    GM_BLEND_OPAQUE = 0, // S
-    GM_BLEND_KEEP = 1, // D: only the depth and the alpha are drawn
-    GM_BLEND_SCALE = 2, // D * A
-    GM_BLEND_ALPHA = 3, // S * A + D * (1 - A)
-    GM_BLEND_DARKEN = 4, // D * (1 - A)
-    GM_BLEND_ADD = 5, // S * A + D
-    GM_BLEND_INVERT = 6, // (D - S) * A
-    GM_BLEND_SUBTRACT = 7, // D - S * A
-    GM_BLEND_BRIGHTEN = 8, // D * (1 + A)
-    GM_BLEND_ALPHA_FIXED = 9, // S * F + D * (1 - F)
-    GM_BLEND_ADD_FIXED = 10, // S * F + D
-};
-
 // How a second texture is put on what the first one drew (our names).
 enum eGMSecondTexture {
     GM_SECOND_ALPHA = 0, // blended by its alpha; the first one replaces the picture
@@ -397,7 +381,7 @@ public:
     virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
-    virtual void func_001EA2E8(cBoarderModelPart* part, float* weights) {}
+    virtual void SetMorphWeights(cBoarderModelPart* part, float* weights) {} // descriptive name
     virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
         const unsigned long* vector,
                                const unsigned long* vector2) = 0;

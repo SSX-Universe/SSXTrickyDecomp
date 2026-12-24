@@ -8,8 +8,7 @@ class cCourseResolve : public cCourseResolve_PS2 {
 public:
     cCourseResolve() {}
 
-    // Retail calls these two virtuals through the vtable on a resolver that is a member (cCourseData), where
-    // the compiler would call a member object's virtual directly: they go through inline functions (names unknown).
+    // Names unknown. Written in place, the calls on a member (cCourseData) don't match.
     void unknownInit() { InitCopy_(); }
     void unknownPurge() { InitCopy2_(); }
 };
@@ -27,6 +26,9 @@ extern const tCourseEntry kCourseFiles[];
 // Descriptive name: loads the models that a course has besides its own, such as the sky.
 class cCourseResolvers {
 public:
+    // Descriptive names: how many models can be loaded, and how many files there are to choose from.
+    enum { kMaxResolvers = 10, kNumFiles = 12 };
+
     // Constructs the ten resolvers, counts the courses and clears the slots.
     cCourseResolvers()
     {
@@ -34,7 +36,7 @@ public:
         for (const tCourseEntry* entry = kCourseFiles; entry->Count != -1; entry++) {
             NumCourses++;
         }
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < kNumFiles; i++) {
             Slots[i] = -1;
         }
     }
@@ -60,9 +62,9 @@ public:
     void setTextures(cCourseResolve* resolve, const char* path);
 
     /* 0x00 */ int NumCourses;
-    /* 0x04 */ cCourseResolve Resolvers[10];
+    /* 0x04 */ cCourseResolve Resolvers[kMaxResolvers];
     /* 0xCC */ int NumLoaded;
-    /* 0xD0 */ int Slots[12]; // which resolver holds a file, by file id; -1 for none
+    /* 0xD0 */ int Slots[kNumFiles]; // which resolver holds a file, by file id; -1 for none
 };
 extern cCourseResolvers gCourseResolver;
 // Descriptive name: the names of the sky models, by file id.

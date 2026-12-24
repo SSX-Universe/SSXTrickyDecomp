@@ -863,7 +863,7 @@ void cBXAudio::SayResultsScreen()
             }
         }
     } else if (roster->Mode == kGameModeCircuitShowoff) {
-        // The match needs the named result (98.3% with the call in the test).
+        // Doesn't match with the call in the test.
         bool medal = getShowoffMedal(results->Records[0].TotalPoints, roster->Course) != kMedalNone;
         if (medal) {
             addNextLevelEvent(0x11, 4, language, kind);
@@ -876,9 +876,8 @@ void cBXAudio::SayResultsScreen()
 
 INCLUDE_ASM("sound/ssxSpeech", SayNextRace__8cBXAudio);
 #ifdef SKIP_ASM
-// Tells the crowd's favour before the race: how many of the others are angry with the first player's rider, and how many
-// are not.
-// 97.3%, see doc/problematic_functions.md
+// Tells the crowd's favour before the race: how many of the others are angry with the first player's rider, and how
+// many are not. 97.3%, see doc/problematic_functions.md
 void cBXAudio::SayNextRace()
 {
     SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
@@ -1023,9 +1022,9 @@ void cBXAudio::SayUnlocked()
 
 INCLUDE_ASM("sound/ssxSpeech", SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi);
 #ifdef SKIP_ASM
-// Announces a trick, and describes it when NumTrickNamesSaid is still 0. The original assigns specialLine again at the end
-// without using it: the second name is never spoken, but its jump table is in the game.
-// 98.4%, see doc/problematic_functions.md
+// Has the announcer comment on a trick, and name it if NumTrickNamesSaid is still 0. A mistake of the original: the
+// last switch looks up a second grab as if it were a special trick, and the line it finds is never spoken.
+// A partial, see doc/problematic_functions.md.
 void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
 {
     if (!ReplayMode() && TrickSpeechAccepted && rider->FinishTime < 0) {
@@ -1046,16 +1045,16 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                 int specialLine = -1;
                 switch (trick->takeoff) {
                 case kTakeoff_None:
-                    railBit = 2;
+                    railBit = kSpeechRail_None;
                     break;
                 case kTakeoff_Switch:
-                    railBit = 2;
+                    railBit = kSpeechRail_None;
                     break;
                 case kTakeoff_RailTo:
-                    railBit = 1;
+                    railBit = kSpeechRail_Rail;
                     break;
                 case kTakeoff_RailToSwitch:
-                    railBit = 1;
+                    railBit = kSpeechRail_Rail;
                     break;
                 }
                 if (trick->railSpin || trick->rail || trick->spin || trick->flip ||
@@ -1064,534 +1063,534 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                     case kOrient_None:
                         break;
                     case kOrient_FS:
-                        sideBits = 1;
+                        sideBits = kSpeechSide_FS;
                         break;
                     case kOrient_BS:
-                        sideBits = 2;
+                        sideBits = kSpeechSide_BS;
                         break;
                     }
                     switch (trick->rail) {
                     case kRail_None:
-                        railBit = 2;
+                        railBit = kSpeechRail_None;
                         break;
                     case kRail_5050:
-                        railBit = 4;
-                        sideBits |= 4;
+                        railBit = kSpeechRail_5050;
+                        sideBits |= kSpeechSide_Rail;
                         break;
                     case kRail_Switch5050:
-                        railBit = 1;
-                        sideBits |= 4;
+                        railBit = kSpeechRail_Rail;
+                        sideBits |= kSpeechSide_Rail;
                         break;
                     case kRail_BS:
-                        railBit = 1;
-                        sideBits |= 4;
+                        railBit = kSpeechRail_Rail;
+                        sideBits |= kSpeechSide_Rail;
                         break;
                     case kRail_FS:
-                        railBit = 1;
-                        sideBits |= 4;
+                        railBit = kSpeechRail_Rail;
+                        sideBits |= kSpeechSide_Rail;
                         break;
                     }
                     switch (trick->spin) {
                     case 0:
-                        spinBit = 0x1;
+                        spinBit = kSpeechSpin_None;
                         break;
                     case 1:
-                        spinBit = 0x2;
+                        spinBit = kSpeechSpin_180;
                         break;
                     case 2:
-                        spinBit = 0x4;
+                        spinBit = kSpeechSpin_360;
                         break;
                     case 3:
-                        spinBit = 0x8;
+                        spinBit = kSpeechSpin_540;
                         break;
                     case 4:
-                        spinBit = 0x10;
+                        spinBit = kSpeechSpin_720;
                         break;
                     case 5:
-                        spinBit = 0x20;
+                        spinBit = kSpeechSpin_900;
                         break;
                     case 6:
-                        spinBit = 0x40;
+                        spinBit = kSpeechSpin_1080;
                         break;
                     case 7:
-                        spinBit = 0x80;
+                        spinBit = kSpeechSpin_1260;
                         break;
                     case 8:
-                        spinBit = 0x100;
+                        spinBit = kSpeechSpin_1440;
                         break;
                     case 9:
-                        spinBit = 0x200;
+                        spinBit = kSpeechSpin_1620;
                         break;
                     case 10:
-                        spinBit = 0x400;
+                        spinBit = kSpeechSpin_1800;
                         break;
                     }
                     switch (trick->reps) {
                     case 0:
-                        flipCountBit = 1;
+                        flipCountBit = kSpeechFlips_None;
                         break;
                     case 1:
-                        flipCountBit = 2;
+                        flipCountBit = kSpeechFlips_Single;
                         break;
                     case 2:
-                        flipCountBit = 4;
+                        flipCountBit = kSpeechFlips_Double;
                         break;
                     case 3:
-                        flipCountBit = 8;
+                        flipCountBit = kSpeechFlips_Triple;
                         break;
                     }
                     switch (trick->flip) {
                     case kFlip_None:
                         break;
                     case kFlip_Front:
-                        flipBit = 1;
+                        flipBit = kSpeechFlip_Front;
                         break;
                     case kFlip_Back:
-                        flipBit = 2;
+                        flipBit = kSpeechFlip_Back;
                         break;
                     case kFlip_Rodeo:
-                        offAxisFlipBit = 1;
+                        offAxisFlipBit = kSpeechFlip_Rodeo;
                         break;
                     case kFlip_Misty:
-                        offAxisFlipBit = 2;
+                        offAxisFlipBit = kSpeechFlip_Misty;
                         break;
                     }
                     switch (trick->grab) {
                     case kGrab_None:
                         break;
                     case kGrab_Combo:
-                        grabLine = 0x1E;
+                        grabLine = kSpeechGrab_Combo;
                         break;
                     case kGrab_CanadianBacon:
-                        grabLine = 0xF;
+                        grabLine = kSpeechGrab_CanadianBacon;
                         break;
                     case kGrab_ChickenSalad:
-                        grabLine = 0x15;
+                        grabLine = kSpeechGrab_ChickenSalad;
                         break;
                     case kGrab_Crail:
-                        grabLine = 0x10;
+                        grabLine = kSpeechGrab_Crail;
                         break;
                     case kGrab_Cross:
-                        grabLine = 0x2C;
+                        grabLine = kSpeechGrab_Cross;
                         break;
                     case kGrab_Experimental:
-                        grabLine = 0x19;
+                        grabLine = kSpeechGrab_Experimental;
                         break;
                     case kGrab_FlyingSquirrel:
-                        grabLine = 0x7;
+                        grabLine = kSpeechGrab_FlyingSquirrel;
                         break;
                     case kGrab_Iguana:
-                        grabLine = 0x11;
+                        grabLine = kSpeechGrab_Iguana;
                         break;
                     case kGrab_Indy:
-                        grabLine = 0x4;
+                        grabLine = kSpeechGrab_Indy;
                         break;
                     case kGrab_Japan:
-                        grabLine = 0xA;
+                        grabLine = kSpeechGrab_Japan;
                         break;
                     case kGrab_Lein:
-                        grabLine = 0x12;
+                        grabLine = kSpeechGrab_Lein;
                         break;
                     case kGrab_Melancholy:
-                        grabLine = 0x13;
+                        grabLine = kSpeechGrab_Melancholy;
                         break;
                     case kGrab_Method:
-                        grabLine = 0x5;
+                        grabLine = kSpeechGrab_Method;
                         break;
                     case kGrab_Mute:
-                        grabLine = 0x3;
+                        grabLine = kSpeechGrab_Mute;
                         break;
                     case kGrab_Nosegrab:
-                        grabLine = 0x1;
+                        grabLine = kSpeechGrab_Nosegrab;
                         break;
                     case kGrab_Nuclear:
-                        grabLine = 0x16;
+                        grabLine = kSpeechGrab_Nuclear;
                         break;
                     case kGrab_RoastBeef:
-                        grabLine = 0x17;
+                        grabLine = kSpeechGrab_RoastBeef;
                         break;
                     case kGrab_Rocket:
-                        grabLine = 0xB;
+                        grabLine = kSpeechGrab_Rocket;
                         break;
                     case kGrab_Seatbelt:
-                        grabLine = 0x9;
+                        grabLine = kSpeechGrab_Seatbelt;
                         break;
                     case kGrab_Skunk:
-                        grabLine = 0x68;
+                        grabLine = kSpeechGrab_Skunk;
                         break;
                     case kGrab_Slob:
-                        grabLine = 0xC;
+                        grabLine = kSpeechGrab_Slob;
                         break;
                     case kGrab_Spaghetti:
-                        grabLine = 0x18;
+                        grabLine = kSpeechGrab_Spaghetti;
                         break;
                     case kGrab_Stiffy:
-                        grabLine = 0x8;
+                        grabLine = kSpeechGrab_Stiffy;
                         break;
                     case kGrab_Stalefish:
-                        grabLine = 0x6;
+                        grabLine = kSpeechGrab_Stalefish;
                         break;
                     case kGrab_Stalemaskey:
-                        grabLine = 0x14;
+                        grabLine = kSpeechGrab_Stalemaskey;
                         break;
                     case kGrab_SwissCheese:
-                        grabLine = 0xE;
+                        grabLine = kSpeechGrab_SwissCheese;
                         break;
                     case kGrab_Tailgrab:
-                        grabLine = 0x2;
+                        grabLine = kSpeechGrab_Tailgrab;
                         break;
                     case kGrab_CanadianBackBacon:
-                        grabLine = 0x6F;
+                        grabLine = kSpeechGrab_CanadianBackBacon;
                         break;
                     case kGrab_RubberChickenSalad:
-                        grabLine = 0x70;
+                        grabLine = kSpeechGrab_RubberChickenSalad;
                         break;
                     case kGrab_HolyCrail:
-                        grabLine = 0x23;
+                        grabLine = kSpeechGrab_HolyCrail;
                         break;
                     case kGrab_CrossTheRoad:
-                        grabLine = 0x71;
+                        grabLine = kSpeechGrab_CrossTheRoad;
                         break;
                     case kGrab_UnethicalExperimental:
-                        grabLine = 0x72;
+                        grabLine = kSpeechGrab_UnethicalExperimental;
                         break;
                     case kGrab_SkinnedFlyingSquirrel:
-                        grabLine = 0x73;
+                        grabLine = kSpeechGrab_SkinnedFlyingSquirrel;
                         break;
                     case kGrab_IguanaKabob:
-                        grabLine = 0x74;
+                        grabLine = kSpeechGrab_IguanaKabob;
                         break;
                     case kGrab_SinfulIndy:
-                        grabLine = 0x75;
+                        grabLine = kSpeechGrab_SinfulIndy;
                         break;
                     case kGrab_MadeInJapan:
-                        grabLine = 0x76;
+                        grabLine = kSpeechGrab_MadeInJapan;
                         break;
                     case kGrab_MeanLein:
-                        grabLine = 0x77;
+                        grabLine = kSpeechGrab_MeanLein;
                         break;
                     case kGrab_GleefulMelancholy:
-                        grabLine = 0x78;
+                        grabLine = kSpeechGrab_GleefulMelancholy;
                         break;
                     case kGrab_MethodMadness:
-                        grabLine = 0x79;
+                        grabLine = kSpeechGrab_MethodMadness;
                         break;
                     case kGrab_Mutation:
-                        grabLine = 0x7A;
+                        grabLine = kSpeechGrab_Mutation;
                         break;
                     case kGrab_Nosebleed:
-                        grabLine = 0x7B;
+                        grabLine = kSpeechGrab_Nosebleed;
                         break;
                     case kGrab_NuclearReactor:
-                        grabLine = 0x7C;
+                        grabLine = kSpeechGrab_NuclearReactor;
                         break;
                     case kGrab_RoastBeefJerky:
-                        grabLine = 0x7D;
+                        grabLine = kSpeechGrab_RoastBeefJerky;
                         break;
                     case kGrab_RocketBooster:
-                        grabLine = 0x7E;
+                        grabLine = kSpeechGrab_RocketBooster;
                         break;
                     case kGrab_BuckledSeatbelt:
-                        grabLine = 0x7F;
+                        grabLine = kSpeechGrab_BuckledSeatbelt;
                         break;
                     case kGrab_FunkySkunk:
-                        grabLine = 0x80;
+                        grabLine = kSpeechGrab_FunkySkunk;
                         break;
                     case kGrab_TotalSlob:
-                        grabLine = 0x81;
+                        grabLine = kSpeechGrab_TotalSlob;
                         break;
                     case kGrab_MeatballedSpaghetti:
-                        grabLine = 0x82;
+                        grabLine = kSpeechGrab_MeatballedSpaghetti;
                         break;
                     case kGrab_IffyStiffy:
-                        grabLine = 0x83;
+                        grabLine = kSpeechGrab_IffyStiffy;
                         break;
                     case kGrab_FiletOStalefish:
-                        grabLine = 0x84;
+                        grabLine = kSpeechGrab_FiletOStalefish;
                         break;
                     case kGrab_FreshStalemaskey:
-                        grabLine = 0x85;
+                        grabLine = kSpeechGrab_FreshStalemaskey;
                         break;
                     case kGrab_RipeSwissCheese:
-                        grabLine = 0x86;
+                        grabLine = kSpeechGrab_RipeSwissCheese;
                         break;
                     case kGrab_TailWag:
-                        grabLine = 0x87;
+                        grabLine = kSpeechGrab_TailWag;
                         break;
                     case kGrab_CanCan:
-                        grabLine = 0x88;
+                        grabLine = kSpeechGrab_CanCan;
                         break;
                     case kGrab_HeelClicker:
-                        grabLine = 0x89;
+                        grabLine = kSpeechGrab_HeelClicker;
                         break;
                     case kGrab_CliffHanger:
-                        grabLine = 0x8A;
+                        grabLine = kSpeechGrab_CliffHanger;
                         break;
                     case kGrab_SuperMan:
-                        grabLine = 0x8B;
+                        grabLine = kSpeechGrab_SuperMan;
                         break;
                     case kGrab_SadSack:
-                        grabLine = 0x8C;
+                        grabLine = kSpeechGrab_SadSack;
                         break;
                     case kGrab_HandInHand:
-                        grabLine = 0x8D;
+                        grabLine = kSpeechGrab_HandInHand;
                         break;
                     case kGrab_PaddleWheel:
-                        grabLine = 0x8E;
+                        grabLine = kSpeechGrab_PaddleWheel;
                         break;
                     case kGrab_Scooter:
-                        grabLine = 0x8F;
+                        grabLine = kSpeechGrab_Scooter;
                         break;
                     case kGrab_GutBuster:
-                        grabLine = 0x90;
+                        grabLine = kSpeechGrab_GutBuster;
                         break;
                     case kGrab_Magician:
-                        grabLine = 0x91;
+                        grabLine = kSpeechGrab_Magician;
                         break;
                     case kGrab_ProperPropeller:
-                        grabLine = 0x92;
+                        grabLine = kSpeechGrab_ProperPropeller;
                         break;
                     case kGrab_BodyBoard:
-                        grabLine = 0x93;
+                        grabLine = kSpeechGrab_BodyBoard;
                         break;
                     case kGrab_NacNac:
-                        grabLine = 0x94;
+                        grabLine = kSpeechGrab_NacNac;
                         break;
                     case kGrab_Indian:
-                        grabLine = 0x95;
+                        grabLine = kSpeechGrab_Indian;
                         break;
                     case kGrab_BarHop:
-                        grabLine = 0x96;
+                        grabLine = kSpeechGrab_BarHop;
                         break;
                     case kGrab_Nothing:
-                        grabLine = 0x97;
+                        grabLine = kSpeechGrab_Nothing;
                         break;
                     case kGrab_Blender:
-                        grabLine = 0x98;
+                        grabLine = kSpeechGrab_Blender;
                         break;
                     case kGrab_Judo:
-                        grabLine = 0x99;
+                        grabLine = kSpeechGrab_Judo;
                         break;
                     case kGrab_Footloose:
-                        grabLine = 0x9A;
+                        grabLine = kSpeechGrab_Footloose;
                         break;
                     case kGrab_Benihana:
-                        grabLine = 0x9B;
+                        grabLine = kSpeechGrab_Benihana;
                         break;
                     case kGrab_TheRake:
-                        grabLine = 0x9C;
+                        grabLine = kSpeechGrab_TheRake;
                         break;
                     case kGrab_FrogHop:
-                        grabLine = 0x9D;
+                        grabLine = kSpeechGrab_FrogHop;
                         break;
                     case kGrab_Torpedo:
-                        grabLine = 0x9E;
+                        grabLine = kSpeechGrab_Torpedo;
                         break;
                     case kGrab_NearMiss:
-                        grabLine = 0x9F;
+                        grabLine = kSpeechGrab_NearMiss;
                         break;
                     case kGrab_Cordova:
-                        grabLine = 0xA0;
+                        grabLine = kSpeechGrab_Cordova;
                         break;
                     case kGrab_HartAttack:
-                        grabLine = 0xA1;
+                        grabLine = kSpeechGrab_HartAttack;
                         break;
                     case kGrab_Mulisha:
-                        grabLine = 0xA2;
+                        grabLine = kSpeechGrab_Mulisha;
                         break;
                     case kGrab_LazyBoy:
-                        grabLine = 0xA3;
+                        grabLine = kSpeechGrab_LazyBoy;
                         break;
                     case kGrab_Madonna:
-                        grabLine = 0xA4;
+                        grabLine = kSpeechGrab_Madonna;
                         break;
                     case kGrab_Airwalk:
-                        grabLine = 0xA5;
+                        grabLine = kSpeechGrab_Airwalk;
                         break;
                     case kGrab_IronCross:
-                        grabLine = 0xA6;
+                        grabLine = kSpeechGrab_IronCross;
                         break;
                     case kGrab_Dervish:
-                        grabLine = 0xA7;
+                        grabLine = kSpeechGrab_Dervish;
                         break;
                     case kGrab_TripleH:
-                        grabLine = 0xA8;
+                        grabLine = kSpeechGrab_TripleH;
                         break;
                     case kGrab_FloorBoard:
-                        grabLine = 0xA9;
+                        grabLine = kSpeechGrab_FloorBoard;
                         break;
                     case kGrab_CoffinRoll:
-                        grabLine = 0xAA;
+                        grabLine = kSpeechGrab_CoffinRoll;
                         break;
                     case kGrab_StuntMan:
-                        grabLine = 0xAB;
+                        grabLine = kSpeechGrab_StuntMan;
                         break;
                     case kGrab_Worm:
-                        grabLine = 0xAC;
+                        grabLine = kSpeechGrab_Worm;
                         break;
                     case kGrab_PirouetteGrind:
-                        grabLine = 0xAD;
+                        grabLine = kSpeechGrab_PirouetteGrind;
                         break;
                     case kGrab_BroncoBuster:
-                        grabLine = 0xAE;
+                        grabLine = kSpeechGrab_BroncoBuster;
                         break;
                     case kGrab_WalkingTheDog:
-                        grabLine = 0xAF;
+                        grabLine = kSpeechGrab_WalkingTheDog;
                         break;
                     case kGrab_SuperManBarspin:
-                        grabLine = 0xB0;
+                        grabLine = kSpeechGrab_SuperManBarspin;
                         break;
                     case kGrab_PommelMe:
-                        grabLine = 0xB1;
+                        grabLine = kSpeechGrab_PommelMe;
                         break;
                     case kGrab_HeadSpin2Poseur:
-                        grabLine = 0xB2;
+                        grabLine = kSpeechGrab_HeadSpin2Poseur;
                         break;
                     case kGrab_LaLaLaLockStep:
-                        grabLine = 0xB3;
+                        grabLine = kSpeechGrab_LaLaLaLockStep;
                         break;
                     case kGrab_Guillotine:
-                        grabLine = 0xB4;
+                        grabLine = kSpeechGrab_Guillotine;
                         break;
                     case kGrab_SoulGrind:
-                        grabLine = 0xB5;
+                        grabLine = kSpeechGrab_SoulGrind;
                         break;
                     case kGrab_Hang10Backflip:
-                        grabLine = 0xB6;
+                        grabLine = kSpeechGrab_Hang10Backflip;
                         break;
                     case kGrab_AerialSpock540:
-                        grabLine = 0xB7;
+                        grabLine = kSpeechGrab_AerialSpock540;
                         break;
                     }
                     switch (trick->special) {
                     case kSpecial_Crippler:
-                        specialLine = 0x67;
+                        specialLine = kSpeechSpecial_Crippler;
                         break;
                     case kSpecial_EggFlip:
-                        specialLine = 0x69;
+                        specialLine = kSpeechSpecial_EggFlip;
                         break;
                     case kSpecial_McTwist:
-                        specialLine = 0x6A;
+                        specialLine = kSpeechSpecial_McTwist;
                         break;
                     case kSpecial_HaakonFlip:
-                        specialLine = 0x6B;
+                        specialLine = kSpeechSpecial_HaakonFlip;
                         break;
                     case kSpecial_Wetcat:
-                        specialLine = 0x6C;
+                        specialLine = kSpeechSpecial_Wetcat;
                         break;
                     case kSpecial_FullOn:
-                        specialLine = 0x48;
+                        specialLine = kSpeechSpecial_FullOn;
                         break;
                     case kSpecial_Breakdancer:
-                        specialLine = 0x44;
+                        specialLine = kSpeechSpecial_Breakdancer;
                         break;
                     case kSpecial_ScratchArtist:
-                        specialLine = 0x45;
+                        specialLine = kSpeechSpecial_ScratchArtist;
                         break;
                     case kSpecial_Famous:
-                        specialLine = 0x3A;
+                        specialLine = kSpeechSpecial_Famous;
                         break;
                     case kSpecial_DJ:
-                        specialLine = 0x46;
+                        specialLine = kSpeechSpecial_DJ;
                         break;
                     case kSpecial_Mindless:
-                        specialLine = 0x49;
+                        specialLine = kSpeechSpecial_Mindless;
                         break;
                     case kSpecial_Banzai:
-                        specialLine = 0x24;
+                        specialLine = kSpeechSpecial_Banzai;
                         break;
                     case kSpecial_Shiny:
-                        specialLine = 0x3B;
+                        specialLine = kSpeechSpecial_Shiny;
                         break;
                     case kSpecial_Torpedo:
-                        specialLine = 0x25;
+                        specialLine = kSpeechSpecial_Torpedo;
                         break;
                     case kSpecial_Twister:
-                        specialLine = 0x34;
+                        specialLine = kSpeechSpecial_Twister;
                         break;
                     case kSpecial_NosePicker:
-                        specialLine = 0x26;
+                        specialLine = kSpeechSpecial_NosePicker;
                         break;
                     case kSpecial_Horrifying:
-                        specialLine = 0x28;
+                        specialLine = kSpeechSpecial_Horrifying;
                         break;
                     case kSpecial_Gross:
-                        specialLine = 0x3C;
+                        specialLine = kSpeechSpecial_Gross;
                         break;
                     case kSpecial_Backwash:
-                        specialLine = 0x2F;
+                        specialLine = kSpeechSpecial_Backwash;
                         break;
                     case kSpecial_AmbulanceTrip:
-                        specialLine = 0x41;
+                        specialLine = kSpeechSpecial_AmbulanceTrip;
                         break;
                     case kSpecial_Ligament:
-                        specialLine = 0x35;
+                        specialLine = kSpeechSpecial_Ligament;
                         break;
                     case kSpecial_Cartilage:
-                        specialLine = 0x36;
+                        specialLine = kSpeechSpecial_Cartilage;
                         break;
                     case kSpecial_Hospitalized:
-                        specialLine = 0x42;
+                        specialLine = kSpeechSpecial_Hospitalized;
                         break;
                     case kSpecial_LifeInsurance:
-                        specialLine = 0x40;
+                        specialLine = kSpeechSpecial_LifeInsurance;
                         break;
                     case kSpecial_TrippedOut:
-                        specialLine = 0x47;
+                        specialLine = kSpeechSpecial_TrippedOut;
                         break;
                     case kSpecial_PlainBrownWrapper:
-                        specialLine = 0x4E;
+                        specialLine = kSpeechSpecial_PlainBrownWrapper;
                         break;
                     case kSpecial_BrownBag:
-                        specialLine = 0x4D;
+                        specialLine = kSpeechSpecial_BrownBag;
                         break;
                     case kSpecial_LunchBox:
-                        specialLine = 0x4C;
+                        specialLine = kSpeechSpecial_LunchBox;
                         break;
                     case kSpecial_GrabBag:
-                        specialLine = 0x4B;
+                        specialLine = kSpeechSpecial_GrabBag;
                         break;
                     case kSpecial_CrippledSquirrel:
-                        specialLine = 0x2A;
+                        specialLine = kSpeechSpecial_CrippledSquirrel;
                         break;
                     case kSpecial_Montezuma:
-                        specialLine = 0x27;
+                        specialLine = kSpeechSpecial_Montezuma;
                         break;
                     case kSpecial_Homesick:
-                        specialLine = 0x4F;
+                        specialLine = kSpeechSpecial_Homesick;
                         break;
                     case kSpecial_DoubleJointed:
-                        specialLine = 0x37;
+                        specialLine = kSpeechSpecial_DoubleJointed;
                         break;
                     case kSpecial_Spider:
-                        specialLine = 0x38;
+                        specialLine = kSpeechSpecial_Spider;
                         break;
                     case kSpecial_Chunks:
-                        specialLine = 0x31;
+                        specialLine = kSpeechSpecial_Chunks;
                         break;
                     case kSpecial_Heimlich:
-                        specialLine = 0x2E;
+                        specialLine = kSpeechSpecial_Heimlich;
                         break;
                     case kSpecial_Gargle:
-                        specialLine = 0x30;
+                        specialLine = kSpeechSpecial_Gargle;
                         break;
                     case kSpecial_Sick:
-                        specialLine = 0x3D;
+                        specialLine = kSpeechSpecial_Sick;
                         break;
                     case kSpecial_ShellCracker:
-                        specialLine = 0x3F;
+                        specialLine = kSpeechSpecial_ShellCracker;
                         break;
                     case kSpecial_Deathwish:
-                        specialLine = 0x3E;
+                        specialLine = kSpeechSpecial_Deathwish;
                         break;
                     case kSpecial_IronLung:
-                        specialLine = 0x4A;
+                        specialLine = kSpeechSpecial_IronLung;
                         break;
                     case kSpecial_MultipleFracture:
-                        specialLine = 0x43;
+                        specialLine = kSpeechSpecial_MultipleFracture;
                         break;
                     case kSpecial_Roadkill:
-                        specialLine = 0x29;
+                        specialLine = kSpeechSpecial_Roadkill;
                         break;
                     case kSpecial_None:
                     case kSpecial_Unnamed:
@@ -1599,42 +1598,42 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                         break;
                     }
                     if (trick->special == kSpecial_Unnamed) {
-                        specialLine = 0x3D;
+                        specialLine = kSpeechSpecial_Sick;
                     }
                     if (trick->postSpin) {
                         switch (trick->postSpin) {
                         case 0:
-                            spinBit = 0x1;
+                            spinBit = kSpeechSpin_None;
                             break;
                         case 1:
-                            spinBit = 0x2;
+                            spinBit = kSpeechSpin_180;
                             break;
                         case 2:
-                            spinBit = 0x4;
+                            spinBit = kSpeechSpin_360;
                             break;
                         case 3:
-                            spinBit = 0x8;
+                            spinBit = kSpeechSpin_540;
                             break;
                         case 4:
-                            spinBit = 0x10;
+                            spinBit = kSpeechSpin_720;
                             break;
                         case 5:
-                            spinBit = 0x20;
+                            spinBit = kSpeechSpin_900;
                             break;
                         case 6:
-                            spinBit = 0x40;
+                            spinBit = kSpeechSpin_1080;
                             break;
                         case 7:
-                            spinBit = 0x80;
+                            spinBit = kSpeechSpin_1260;
                             break;
                         case 8:
-                            spinBit = 0x100;
+                            spinBit = kSpeechSpin_1440;
                             break;
                         case 9:
-                            spinBit = 0x200;
+                            spinBit = kSpeechSpin_1620;
                             break;
                         case 10:
-                            spinBit = 0x400;
+                            spinBit = kSpeechSpin_1800;
                             break;
                         }
                     }
@@ -1648,442 +1647,442 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                             case kGrab_None:
                                 break;
                             case kGrab_Combo:
-                                grabLine = 0x1E;
+                                grabLine = kSpeechGrab_Combo;
                                 break;
                             case kGrab_CanadianBacon:
-                                grabLine = 0xF;
+                                grabLine = kSpeechGrab_CanadianBacon;
                                 break;
                             case kGrab_ChickenSalad:
-                                grabLine = 0x15;
+                                grabLine = kSpeechGrab_ChickenSalad;
                                 break;
                             case kGrab_Crail:
-                                grabLine = 0x10;
+                                grabLine = kSpeechGrab_Crail;
                                 break;
                             case kGrab_Cross:
-                                grabLine = 0x2C;
+                                grabLine = kSpeechGrab_Cross;
                                 break;
                             case kGrab_Experimental:
-                                grabLine = 0x19;
+                                grabLine = kSpeechGrab_Experimental;
                                 break;
                             case kGrab_FlyingSquirrel:
-                                grabLine = 0x7;
+                                grabLine = kSpeechGrab_FlyingSquirrel;
                                 break;
                             case kGrab_Iguana:
-                                grabLine = 0x11;
+                                grabLine = kSpeechGrab_Iguana;
                                 break;
                             case kGrab_Indy:
-                                grabLine = 0x4;
+                                grabLine = kSpeechGrab_Indy;
                                 break;
                             case kGrab_Japan:
-                                grabLine = 0xA;
+                                grabLine = kSpeechGrab_Japan;
                                 break;
                             case kGrab_Lein:
-                                grabLine = 0x12;
+                                grabLine = kSpeechGrab_Lein;
                                 break;
                             case kGrab_Melancholy:
-                                grabLine = 0x13;
+                                grabLine = kSpeechGrab_Melancholy;
                                 break;
                             case kGrab_Method:
-                                grabLine = 0x5;
+                                grabLine = kSpeechGrab_Method;
                                 break;
                             case kGrab_Mute:
-                                grabLine = 0x3;
+                                grabLine = kSpeechGrab_Mute;
                                 break;
                             case kGrab_Nosegrab:
-                                grabLine = 0x1;
+                                grabLine = kSpeechGrab_Nosegrab;
                                 break;
                             case kGrab_Nuclear:
-                                grabLine = 0x16;
+                                grabLine = kSpeechGrab_Nuclear;
                                 break;
                             case kGrab_RoastBeef:
-                                grabLine = 0x17;
+                                grabLine = kSpeechGrab_RoastBeef;
                                 break;
                             case kGrab_Rocket:
-                                grabLine = 0xB;
+                                grabLine = kSpeechGrab_Rocket;
                                 break;
                             case kGrab_Seatbelt:
-                                grabLine = 0x9;
+                                grabLine = kSpeechGrab_Seatbelt;
                                 break;
                             case kGrab_Skunk:
-                                grabLine = 0x68;
+                                grabLine = kSpeechGrab_Skunk;
                                 break;
                             case kGrab_Slob:
-                                grabLine = 0xC;
+                                grabLine = kSpeechGrab_Slob;
                                 break;
                             case kGrab_Spaghetti:
-                                grabLine = 0x18;
+                                grabLine = kSpeechGrab_Spaghetti;
                                 break;
                             case kGrab_Stiffy:
-                                grabLine = 0x8;
+                                grabLine = kSpeechGrab_Stiffy;
                                 break;
                             case kGrab_Stalefish:
-                                grabLine = 0x6;
+                                grabLine = kSpeechGrab_Stalefish;
                                 break;
                             case kGrab_Stalemaskey:
-                                grabLine = 0x14;
+                                grabLine = kSpeechGrab_Stalemaskey;
                                 break;
                             case kGrab_SwissCheese:
-                                grabLine = 0xE;
+                                grabLine = kSpeechGrab_SwissCheese;
                                 break;
                             case kGrab_Tailgrab:
-                                grabLine = 0x2;
+                                grabLine = kSpeechGrab_Tailgrab;
                                 break;
                             case kGrab_CanadianBackBacon:
-                                grabLine = 0x6F;
+                                grabLine = kSpeechGrab_CanadianBackBacon;
                                 break;
                             case kGrab_RubberChickenSalad:
-                                grabLine = 0x70;
+                                grabLine = kSpeechGrab_RubberChickenSalad;
                                 break;
                             case kGrab_HolyCrail:
-                                grabLine = 0x23;
+                                grabLine = kSpeechGrab_HolyCrail;
                                 break;
                             case kGrab_CrossTheRoad:
-                                grabLine = 0x71;
+                                grabLine = kSpeechGrab_CrossTheRoad;
                                 break;
                             case kGrab_UnethicalExperimental:
-                                grabLine = 0x72;
+                                grabLine = kSpeechGrab_UnethicalExperimental;
                                 break;
                             case kGrab_SkinnedFlyingSquirrel:
-                                grabLine = 0x73;
+                                grabLine = kSpeechGrab_SkinnedFlyingSquirrel;
                                 break;
                             case kGrab_IguanaKabob:
-                                grabLine = 0x74;
+                                grabLine = kSpeechGrab_IguanaKabob;
                                 break;
                             case kGrab_SinfulIndy:
-                                grabLine = 0x75;
+                                grabLine = kSpeechGrab_SinfulIndy;
                                 break;
                             case kGrab_MadeInJapan:
-                                grabLine = 0x76;
+                                grabLine = kSpeechGrab_MadeInJapan;
                                 break;
                             case kGrab_MeanLein:
-                                grabLine = 0x77;
+                                grabLine = kSpeechGrab_MeanLein;
                                 break;
                             case kGrab_GleefulMelancholy:
-                                grabLine = 0x78;
+                                grabLine = kSpeechGrab_GleefulMelancholy;
                                 break;
                             case kGrab_MethodMadness:
-                                grabLine = 0x79;
+                                grabLine = kSpeechGrab_MethodMadness;
                                 break;
                             case kGrab_Mutation:
-                                grabLine = 0x7A;
+                                grabLine = kSpeechGrab_Mutation;
                                 break;
                             case kGrab_Nosebleed:
-                                grabLine = 0x7B;
+                                grabLine = kSpeechGrab_Nosebleed;
                                 break;
                             case kGrab_NuclearReactor:
-                                grabLine = 0x7C;
+                                grabLine = kSpeechGrab_NuclearReactor;
                                 break;
                             case kGrab_RoastBeefJerky:
-                                grabLine = 0x7D;
+                                grabLine = kSpeechGrab_RoastBeefJerky;
                                 break;
                             case kGrab_RocketBooster:
-                                grabLine = 0x7E;
+                                grabLine = kSpeechGrab_RocketBooster;
                                 break;
                             case kGrab_BuckledSeatbelt:
-                                grabLine = 0x7F;
+                                grabLine = kSpeechGrab_BuckledSeatbelt;
                                 break;
                             case kGrab_FunkySkunk:
-                                grabLine = 0x80;
+                                grabLine = kSpeechGrab_FunkySkunk;
                                 break;
                             case kGrab_TotalSlob:
-                                grabLine = 0x81;
+                                grabLine = kSpeechGrab_TotalSlob;
                                 break;
                             case kGrab_MeatballedSpaghetti:
-                                grabLine = 0x82;
+                                grabLine = kSpeechGrab_MeatballedSpaghetti;
                                 break;
                             case kGrab_IffyStiffy:
-                                grabLine = 0x83;
+                                grabLine = kSpeechGrab_IffyStiffy;
                                 break;
                             case kGrab_FiletOStalefish:
-                                grabLine = 0x84;
+                                grabLine = kSpeechGrab_FiletOStalefish;
                                 break;
                             case kGrab_FreshStalemaskey:
-                                grabLine = 0x85;
+                                grabLine = kSpeechGrab_FreshStalemaskey;
                                 break;
                             case kGrab_RipeSwissCheese:
-                                grabLine = 0x86;
+                                grabLine = kSpeechGrab_RipeSwissCheese;
                                 break;
                             case kGrab_TailWag:
-                                grabLine = 0x87;
+                                grabLine = kSpeechGrab_TailWag;
                                 break;
                             case kGrab_CanCan:
-                                grabLine = 0x88;
+                                grabLine = kSpeechGrab_CanCan;
                                 break;
                             case kGrab_HeelClicker:
-                                grabLine = 0x89;
+                                grabLine = kSpeechGrab_HeelClicker;
                                 break;
                             case kGrab_CliffHanger:
-                                grabLine = 0x8A;
+                                grabLine = kSpeechGrab_CliffHanger;
                                 break;
                             case kGrab_SuperMan:
-                                grabLine = 0x8B;
+                                grabLine = kSpeechGrab_SuperMan;
                                 break;
                             case kGrab_SadSack:
-                                grabLine = 0x8C;
+                                grabLine = kSpeechGrab_SadSack;
                                 break;
                             case kGrab_HandInHand:
-                                grabLine = 0x8D;
+                                grabLine = kSpeechGrab_HandInHand;
                                 break;
                             case kGrab_PaddleWheel:
-                                grabLine = 0x8E;
+                                grabLine = kSpeechGrab_PaddleWheel;
                                 break;
                             case kGrab_Scooter:
-                                grabLine = 0x8F;
+                                grabLine = kSpeechGrab_Scooter;
                                 break;
                             case kGrab_GutBuster:
-                                grabLine = 0x90;
+                                grabLine = kSpeechGrab_GutBuster;
                                 break;
                             case kGrab_Magician:
-                                grabLine = 0x91;
+                                grabLine = kSpeechGrab_Magician;
                                 break;
                             case kGrab_ProperPropeller:
-                                grabLine = 0x92;
+                                grabLine = kSpeechGrab_ProperPropeller;
                                 break;
                             case kGrab_BodyBoard:
-                                grabLine = 0x93;
+                                grabLine = kSpeechGrab_BodyBoard;
                                 break;
                             case kGrab_NacNac:
-                                grabLine = 0x94;
+                                grabLine = kSpeechGrab_NacNac;
                                 break;
                             case kGrab_Indian:
-                                grabLine = 0x95;
+                                grabLine = kSpeechGrab_Indian;
                                 break;
                             case kGrab_BarHop:
-                                grabLine = 0x96;
+                                grabLine = kSpeechGrab_BarHop;
                                 break;
                             case kGrab_Nothing:
-                                grabLine = 0x97;
+                                grabLine = kSpeechGrab_Nothing;
                                 break;
                             case kGrab_Blender:
-                                grabLine = 0x98;
+                                grabLine = kSpeechGrab_Blender;
                                 break;
                             case kGrab_Judo:
-                                grabLine = 0x99;
+                                grabLine = kSpeechGrab_Judo;
                                 break;
                             case kGrab_Footloose:
-                                grabLine = 0x9A;
+                                grabLine = kSpeechGrab_Footloose;
                                 break;
                             case kGrab_Benihana:
-                                grabLine = 0x9B;
+                                grabLine = kSpeechGrab_Benihana;
                                 break;
                             case kGrab_TheRake:
-                                grabLine = 0x9C;
+                                grabLine = kSpeechGrab_TheRake;
                                 break;
                             case kGrab_FrogHop:
-                                grabLine = 0x9D;
+                                grabLine = kSpeechGrab_FrogHop;
                                 break;
                             case kGrab_Torpedo:
-                                grabLine = 0x9E;
+                                grabLine = kSpeechGrab_Torpedo;
                                 break;
                             case kGrab_NearMiss:
-                                grabLine = 0x9F;
+                                grabLine = kSpeechGrab_NearMiss;
                                 break;
                             case kGrab_Cordova:
-                                grabLine = 0xA0;
+                                grabLine = kSpeechGrab_Cordova;
                                 break;
                             case kGrab_HartAttack:
-                                grabLine = 0xA1;
+                                grabLine = kSpeechGrab_HartAttack;
                                 break;
                             case kGrab_Mulisha:
-                                grabLine = 0xA2;
+                                grabLine = kSpeechGrab_Mulisha;
                                 break;
                             case kGrab_LazyBoy:
-                                grabLine = 0xA3;
+                                grabLine = kSpeechGrab_LazyBoy;
                                 break;
                             case kGrab_Madonna:
-                                grabLine = 0xA4;
+                                grabLine = kSpeechGrab_Madonna;
                                 break;
                             case kGrab_Airwalk:
-                                grabLine = 0xA5;
+                                grabLine = kSpeechGrab_Airwalk;
                                 break;
                             case kGrab_IronCross:
-                                grabLine = 0xA6;
+                                grabLine = kSpeechGrab_IronCross;
                                 break;
                             case kGrab_Dervish:
-                                grabLine = 0xA7;
+                                grabLine = kSpeechGrab_Dervish;
                                 break;
                             case kGrab_TripleH:
-                                grabLine = 0xA8;
+                                grabLine = kSpeechGrab_TripleH;
                                 break;
                             case kGrab_FloorBoard:
-                                grabLine = 0xA9;
+                                grabLine = kSpeechGrab_FloorBoard;
                                 break;
                             case kGrab_CoffinRoll:
-                                grabLine = 0xAA;
+                                grabLine = kSpeechGrab_CoffinRoll;
                                 break;
                             case kGrab_StuntMan:
-                                grabLine = 0xAB;
+                                grabLine = kSpeechGrab_StuntMan;
                                 break;
                             case kGrab_Worm:
-                                grabLine = 0xAC;
+                                grabLine = kSpeechGrab_Worm;
                                 break;
                             case kGrab_PirouetteGrind:
-                                grabLine = 0xAD;
+                                grabLine = kSpeechGrab_PirouetteGrind;
                                 break;
                             case kGrab_BroncoBuster:
-                                grabLine = 0xAE;
+                                grabLine = kSpeechGrab_BroncoBuster;
                                 break;
                             case kGrab_WalkingTheDog:
-                                grabLine = 0xAF;
+                                grabLine = kSpeechGrab_WalkingTheDog;
                                 break;
                             case kGrab_SuperManBarspin:
-                                grabLine = 0xB0;
+                                grabLine = kSpeechGrab_SuperManBarspin;
                                 break;
                             case kGrab_PommelMe:
-                                grabLine = 0xB1;
+                                grabLine = kSpeechGrab_PommelMe;
                                 break;
                             case kGrab_HeadSpin2Poseur:
-                                grabLine = 0xB2;
+                                grabLine = kSpeechGrab_HeadSpin2Poseur;
                                 break;
                             case kGrab_LaLaLaLockStep:
-                                grabLine = 0xB3;
+                                grabLine = kSpeechGrab_LaLaLaLockStep;
                                 break;
                             case kGrab_Guillotine:
-                                grabLine = 0xB4;
+                                grabLine = kSpeechGrab_Guillotine;
                                 break;
                             case kGrab_SoulGrind:
-                                grabLine = 0xB5;
+                                grabLine = kSpeechGrab_SoulGrind;
                                 break;
                             case kGrab_Hang10Backflip:
-                                grabLine = 0xB6;
+                                grabLine = kSpeechGrab_Hang10Backflip;
                                 break;
                             case kGrab_AerialSpock540:
-                                grabLine = 0xB7;
+                                grabLine = kSpeechGrab_AerialSpock540;
                                 break;
                             }
                             if (grabLine == -1) {
                                 switch (trick->lateGrab) {
-                                case kGrab_CanadianBacon:
-                                    specialLine = 0x67;
+                                case kSpecial_Crippler:
+                                    specialLine = kSpeechSpecial_Crippler;
                                     break;
-                                case kGrab_ChickenSalad:
-                                    specialLine = 0x69;
+                                case kSpecial_EggFlip:
+                                    specialLine = kSpeechSpecial_EggFlip;
                                     break;
-                                case kGrab_Crail:
-                                    specialLine = 0x6A;
+                                case kSpecial_McTwist:
+                                    specialLine = kSpeechSpecial_McTwist;
                                     break;
-                                case kGrab_Cross:
-                                    specialLine = 0x6B;
+                                case kSpecial_HaakonFlip:
+                                    specialLine = kSpeechSpecial_HaakonFlip;
                                     break;
-                                case kGrab_Experimental:
-                                    specialLine = 0x6C;
+                                case kSpecial_Wetcat:
+                                    specialLine = kSpeechSpecial_Wetcat;
                                     break;
-                                case kGrab_FlyingSquirrel:
-                                    specialLine = 0x48;
+                                case kSpecial_FullOn:
+                                    specialLine = kSpeechSpecial_FullOn;
                                     break;
-                                case kGrab_Iguana:
-                                    specialLine = 0x44;
+                                case kSpecial_Breakdancer:
+                                    specialLine = kSpeechSpecial_Breakdancer;
                                     break;
-                                case kGrab_Indy:
-                                    specialLine = 0x45;
+                                case kSpecial_ScratchArtist:
+                                    specialLine = kSpeechSpecial_ScratchArtist;
                                     break;
-                                case kGrab_Japan:
-                                    specialLine = 0x3A;
+                                case kSpecial_Famous:
+                                    specialLine = kSpeechSpecial_Famous;
                                     break;
-                                case kGrab_Lein:
-                                    specialLine = 0x46;
+                                case kSpecial_DJ:
+                                    specialLine = kSpeechSpecial_DJ;
                                     break;
-                                case kGrab_Melancholy:
-                                    specialLine = 0x49;
+                                case kSpecial_Mindless:
+                                    specialLine = kSpeechSpecial_Mindless;
                                     break;
-                                case kGrab_Method:
-                                    specialLine = 0x24;
+                                case kSpecial_Banzai:
+                                    specialLine = kSpeechSpecial_Banzai;
                                     break;
-                                case kGrab_Mute:
-                                    specialLine = 0x3B;
+                                case kSpecial_Shiny:
+                                    specialLine = kSpeechSpecial_Shiny;
                                     break;
-                                case kGrab_Nosegrab:
-                                    specialLine = 0x25;
+                                case kSpecial_Torpedo:
+                                    specialLine = kSpeechSpecial_Torpedo;
                                     break;
-                                case kGrab_Nuclear:
-                                    specialLine = 0x34;
+                                case kSpecial_Twister:
+                                    specialLine = kSpeechSpecial_Twister;
                                     break;
-                                case kGrab_RoastBeef:
-                                    specialLine = 0x26;
+                                case kSpecial_NosePicker:
+                                    specialLine = kSpeechSpecial_NosePicker;
                                     break;
-                                case kGrab_Rocket:
-                                    specialLine = 0x28;
+                                case kSpecial_Horrifying:
+                                    specialLine = kSpeechSpecial_Horrifying;
                                     break;
-                                case kGrab_Seatbelt:
-                                    specialLine = 0x3C;
+                                case kSpecial_Gross:
+                                    specialLine = kSpeechSpecial_Gross;
                                     break;
-                                case kGrab_Skunk:
-                                    specialLine = 0x2F;
+                                case kSpecial_Backwash:
+                                    specialLine = kSpeechSpecial_Backwash;
                                     break;
-                                case kGrab_Slob:
-                                    specialLine = 0x41;
+                                case kSpecial_AmbulanceTrip:
+                                    specialLine = kSpeechSpecial_AmbulanceTrip;
                                     break;
-                                case kGrab_Spaghetti:
-                                    specialLine = 0x35;
+                                case kSpecial_Ligament:
+                                    specialLine = kSpeechSpecial_Ligament;
                                     break;
-                                case kGrab_Stiffy:
-                                    specialLine = 0x36;
+                                case kSpecial_Cartilage:
+                                    specialLine = kSpeechSpecial_Cartilage;
                                     break;
-                                case kGrab_Stalefish:
-                                    specialLine = 0x42;
+                                case kSpecial_Hospitalized:
+                                    specialLine = kSpeechSpecial_Hospitalized;
                                     break;
-                                case kGrab_Stalemaskey:
-                                    specialLine = 0x40;
+                                case kSpecial_LifeInsurance:
+                                    specialLine = kSpeechSpecial_LifeInsurance;
                                     break;
-                                case kGrab_SwissCheese:
-                                    specialLine = 0x47;
+                                case kSpecial_TrippedOut:
+                                    specialLine = kSpeechSpecial_TrippedOut;
                                     break;
-                                case kGrab_Tailgrab:
-                                    specialLine = 0x4E;
+                                case kSpecial_PlainBrownWrapper:
+                                    specialLine = kSpeechSpecial_PlainBrownWrapper;
                                     break;
-                                case kGrab_CanadianBackBacon:
-                                    specialLine = 0x4D;
+                                case kSpecial_BrownBag:
+                                    specialLine = kSpeechSpecial_BrownBag;
                                     break;
-                                case kGrab_RubberChickenSalad:
-                                    specialLine = 0x4C;
+                                case kSpecial_LunchBox:
+                                    specialLine = kSpeechSpecial_LunchBox;
                                     break;
-                                case kGrab_HolyCrail:
-                                    specialLine = 0x4B;
+                                case kSpecial_GrabBag:
+                                    specialLine = kSpeechSpecial_GrabBag;
                                     break;
-                                case kGrab_CrossTheRoad:
-                                    specialLine = 0x2A;
+                                case kSpecial_CrippledSquirrel:
+                                    specialLine = kSpeechSpecial_CrippledSquirrel;
                                     break;
-                                case kGrab_UnethicalExperimental:
-                                    specialLine = 0x27;
+                                case kSpecial_Montezuma:
+                                    specialLine = kSpeechSpecial_Montezuma;
                                     break;
-                                case kGrab_SkinnedFlyingSquirrel:
-                                    specialLine = 0x4F;
+                                case kSpecial_Homesick:
+                                    specialLine = kSpeechSpecial_Homesick;
                                     break;
-                                case kGrab_IguanaKabob:
-                                    specialLine = 0x37;
+                                case kSpecial_DoubleJointed:
+                                    specialLine = kSpeechSpecial_DoubleJointed;
                                     break;
-                                case kGrab_SinfulIndy:
-                                    specialLine = 0x38;
+                                case kSpecial_Spider:
+                                    specialLine = kSpeechSpecial_Spider;
                                     break;
-                                case kGrab_MadeInJapan:
-                                    specialLine = 0x31;
+                                case kSpecial_Chunks:
+                                    specialLine = kSpeechSpecial_Chunks;
                                     break;
-                                case kGrab_MeanLein:
-                                    specialLine = 0x2E;
+                                case kSpecial_Heimlich:
+                                    specialLine = kSpeechSpecial_Heimlich;
                                     break;
-                                case kGrab_GleefulMelancholy:
-                                    specialLine = 0x30;
+                                case kSpecial_Gargle:
+                                    specialLine = kSpeechSpecial_Gargle;
                                     break;
-                                case kGrab_MethodMadness:
-                                    specialLine = 0x3D;
+                                case kSpecial_Sick:
+                                    specialLine = kSpeechSpecial_Sick;
                                     break;
-                                case kGrab_Mutation:
-                                    specialLine = 0x3F;
+                                case kSpecial_ShellCracker:
+                                    specialLine = kSpeechSpecial_ShellCracker;
                                     break;
-                                case kGrab_Nosebleed:
-                                    specialLine = 0x3E;
+                                case kSpecial_Deathwish:
+                                    specialLine = kSpeechSpecial_Deathwish;
                                     break;
-                                case kGrab_NuclearReactor:
-                                    specialLine = 0x4A;
+                                case kSpecial_IronLung:
+                                    specialLine = kSpeechSpecial_IronLung;
                                     break;
-                                case kGrab_RoastBeefJerky:
-                                    specialLine = 0x43;
+                                case kSpecial_MultipleFracture:
+                                    specialLine = kSpeechSpecial_MultipleFracture;
                                     break;
-                                case kGrab_RocketBooster:
-                                    specialLine = 0x29;
+                                case kSpecial_Roadkill:
+                                    specialLine = kSpeechSpecial_Roadkill;
                                     break;
-                                case kGrab_None:
-                                case kGrab_BuckledSeatbelt:
+                                case kSpecial_None:
+                                case kSpecial_Unnamed:
                                     specialLine = -1;
                                     break;
                                 }
@@ -2369,8 +2368,7 @@ void cBXAudio::SayPathBigJump(cBoarder* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", SayUberStart__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayUberStartEvent. The return value it passes on is why retail doesn't end with a tail call (82.5% with
-// the call in place).
+// Descriptive name. Written in place it doesn't match.
 static inline int sayUberStartEvent()
 {
     return addUberStartEvent();
@@ -2509,7 +2507,7 @@ int GetRankSpeechParm(cBoarder* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", SayRankingChange__8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
-// Descriptive name: sayRankingEvent, like sayUberStartEvent (96.3% with the call in place).
+// Descriptive name. Written in place it doesn't match.
 static inline int sayRankingEvent(const int& player, const int& ranking, const int& size)
 {
     return addRankingEvent(player, ranking, size);
@@ -2538,7 +2536,7 @@ void cBXAudio::SayRankingChange(cBoarder* rider, int previous, int current)
 
 INCLUDE_ASM("sound/ssxSpeech", SayPunch__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayPunchEvent, like sayUberStartEvent (80.1% with the call in place).
+// Descriptive name. Written in place it doesn't match.
 static inline int sayPunchEvent()
 {
     return addPunchEvent();
@@ -2921,7 +2919,7 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     if (opponentHeard && riderHeard) {
         opponentTalks = BXrand() & 1;
     } else if (riderHeard) {
-        opponentTalks = 0; // already 0; retail has the move too (0x234DD4 and 0x234DE8)
+        opponentTalks = 0; // already 0, set again in the original too
     }
     cBoarder* focus = audio->GetFocusRider(-1);
     if (rider->Driver != kDriver_Player && opponent->Driver != kDriver_Player && rider != focus && opponent != focus) {
@@ -3159,9 +3157,9 @@ bool cBXAudio::IsScriptLineReady()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00235778__8cBXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", OnAnimStarted__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::func_00235778(int)
+void cBXAudio::OnAnimStarted(int)
 {
 }
 #endif

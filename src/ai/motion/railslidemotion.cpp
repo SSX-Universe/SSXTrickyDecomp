@@ -197,7 +197,7 @@ void cRailSlideMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cRailSlideMotionState* state = this;
     state->StateSize = sizeof(cRailSlideMotionState);
-    state->StateMarker = 0xDEADBF15;
+    state->StateMarker = kStateMarker_RailSlideMotion;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cRailSlideMotionState));
 }
 #endif

@@ -83,14 +83,14 @@ void cPS2Device::PadReadImpl(void* buffer)
             if (id != 0) {
                 switch (scePadInfoMode(Port, Slot, 2, 0)) {
                 case 0:
-                    if (id == 4) {
+                    if (id == 4) { // a digital pad
                         State = kPadSetup_Ready;
                     }
                     break;
-                case 4:
+                case 4: // digital
                     State = kPadSetup_SetMode;
                     break;
-                case 7:
+                case 7: // analog
                     IsDualShock2 = true;
                     State = kPadSetup_SetMode;
                     break;
@@ -100,10 +100,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         break;
     case kPadSetup_SetMode:
         if (IsDualShock2 != WantAnalog && (LockMode || !Reconnecting)) {
-            int lock = 2;
-            if (LockMode) {
-                lock = 3;
-            }
+            int lock = LockMode ? 3 : 2;
             int mode = 0;
             if (WantAnalog) {
                 mode = 1;
@@ -197,18 +194,19 @@ void cPS2Device::PadReadImpl(void* buffer)
             input->LeftY = data[7];
             input->HasSticks = IsDualShock2;
             if (HasPressure) {
-                input->Pressures[0] = data[10];
-                input->Pressures[1] = data[11];
-                input->Pressures[2] = data[8];
-                input->Pressures[3] = data[9];
-                input->Pressures[4] = data[15];
-                input->Pressures[5] = data[12];
-                input->Pressures[6] = data[13];
-                input->Pressures[9] = data[16];
-                input->Pressures[10] = data[17];
-                input->Pressures[11] = data[14];
-                input->Pressures[12] = data[18];
-                input->Pressures[13] = data[19];
+                input->Pressures[0] = data[10]; // up
+                input->Pressures[1] = data[11]; // down
+                input->Pressures[2] = data[8]; // right
+                input->Pressures[3] = data[9]; // left
+                input->Pressures[4] = data[15]; // square
+                input->Pressures[5] = data[12]; // triangle
+                input->Pressures[6] = data[13]; // circle
+                input->Pressures[9] = data[16]; // L1
+                input->Pressures[10] = data[17]; // R1
+                input->Pressures[11] = data[14]; // X
+                input->Pressures[12] = data[18]; // L2
+                input->Pressures[13] = data[19]; // R2
+                // The others have none.
                 input->Pressures[7] = 0;
                 input->Pressures[8] = 0;
                 input->Pressures[14] = 0;
@@ -359,7 +357,7 @@ void cPS2Device::setMotorsOn(int on)
 
 INCLUDE_ASM("input/ps2pad", hasPressure__10cPS2Devicei);
 #ifdef SKIP_ASM
-// START, SELECT and the sticks' buttons have none. As one condition this doesn't match.
+// START, SELECT and the sticks' buttons have none. As one condition it doesn't match.
 int cPS2Device::hasPressure(int button)
 {
     int ok = 0;
@@ -413,8 +411,13 @@ INCLUDE_RODATA("input/ps2pad", _vt$10cPS2Device);
 INCLUDE_ASM("input/ps2pad", __tf10cPS2Device);
 
 int kPadButtonMasks[16] = {
-    0x1000, 0x4000, 0x2000, 0x8000, 0x80, 0x10, 0x20, 0x800,
-    0x100, 0x4, 0x8, 0x40, 0x1, 0x2, 0x200, 0x400
+    0x1000, 0x4000, 0x2000, 0x8000, // up, down, right, left
+    0x80, 0x10, 0x20,               // square, triangle, circle
+    0x800, 0x100,                   // start, select
+    0x4, 0x8,                       // L1, R1
+    0x40,                           // X
+    0x1, 0x2,                       // L2, R2
+    0x200, 0x400,                   // the left and the right stick's button
 };
 int D_00337C48[2] = { 0 }; // nothing uses these
 unsigned char kPadMotorOrder[6] = { 0x00, 0x01, 0xFF, 0xFF, 0xFF, 0xFF };

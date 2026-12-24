@@ -1,5 +1,4 @@
-// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
-// come before the functions' constants.
+// The file's data. It stands above the functions, for the match.
 #include "main/gamedata.h"
 #include "main/riderstats.h"
 

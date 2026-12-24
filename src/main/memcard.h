@@ -4,10 +4,9 @@
 #include "common.h"
 #include "util/bxustr.h"
 
-// The memory card device interface (RTTI name cMemCard). Its virtuals are declared in retail vtable order;
-// doc/evidence/vtables_ntsc.tsv numbers them from the destructor (slot 0). Names follow the SSX 3 decomp's
-// cMemCard where the Tricky function does the same job. Tricky's vtable has no GetFileDate, GetFileTime,
-// GetLastSavedFile, the IsDeviceChanged group, IsUsable, SetBrokenFile, IsWrongDevice or FileExistsError.
+// The memory card device interface (RTTI name cMemCard), its virtuals in the vtable's order. The names are those of SSX 3's
+// cMemCard where the function does the same job; Tricky has no GetFileDate, GetFileTime, GetLastSavedFile, IsDeviceChanged
+// group, IsUsable, SetBrokenFile, IsWrongDevice or FileExistsError.
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
 // Descriptive name: copies "REP", the replays' part of a file name.
@@ -83,11 +82,10 @@ public:
     virtual bool DidErrorOccur() = 0;
 };
 
-// The memory card overlay. The vtable pointer sits at the end (0x428). Only the members used by decompiled code
-// are declared. Tricky's callbacks are virtuals here (SSX 3 has function pointers): slots 2 to 53 are the default
-// callbacks and the screen's own events, in retail vtable order, named after their default implementation
-// (func_XXXXXXXX); slots 54 and 55 are SSX 3's SetState and SetAction. Member names are the SSX 3 decomp's where the
-// Tricky function does the same job; Tricky's layout is older and smaller (it has no device table).
+// The memory card overlay. Only the members used by decompiled code are declared. The callbacks are virtuals here, where SSX
+// 3 has function pointers: slots 2 to 53 are the default ones and the screen's own events, slots 54 and 55 are SSX 3's
+// SetState and SetAction. Member names are SSX 3's where the function does the same job; the layout is older and smaller (no
+// device table).
 
 // A memory card device's status (the SSX 3 decomp's sdevice, in Tricky's older layout). Size 0x58.
 struct sdevice {

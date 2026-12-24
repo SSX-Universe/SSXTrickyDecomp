@@ -252,7 +252,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
                 RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(kSEQR_Body));
             }
             GrabHoldTicks++;
-            gpBXAudio->func_00218E20(this);
+            gpBXAudio->OnGrabHeld(this);
         }
         if (TweakState == kTweak_Uber && RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber &&
             !RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body)) {

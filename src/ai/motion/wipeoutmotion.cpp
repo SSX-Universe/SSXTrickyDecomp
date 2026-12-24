@@ -32,7 +32,7 @@ void cWipeOutMotion::gainFocus(int previous)
     WipeoutSec = 0.0f;
     OnGroundSec = 0.0f;
     WipeoutSurfaceType = SurfaceType;
-    SurfaceType = 10;
+    SurfaceType = eST_Rock_WipeOut;
     RailslideMode = kRSM_None;
     playFallAnim();
     cBoarder* rider = this;
@@ -52,7 +52,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolve__14cWipeOutMotion);
 extern unsigned int kGetUpSphereMask;
 
 // Descriptive name: cBoarder::isLandableSurface in line.
-static inline bool isSafeSurface(int type) { return type != 6 && type != 10; }
+static inline bool isSafeSurface(int type) { return type != 6 && type != eST_Rock_WipeOut; }
 
 // Lets the rider fall, or slide on their back or belly, until they can get up.
 void cWipeOutMotion::resolve()
@@ -128,7 +128,7 @@ void cWipeOutMotion::resolve()
         if (info.HitType == kHITTYPE_TERRAIN || info.HitType == kHITTYPE_ANIMATED) {
             SurfaceType = info.Stype;
         } else {
-            SurfaceType = 10;
+            SurfaceType = eST_Rock_WipeOut;
         }
         if ((OnGroundSec == 0.0f && animation == kAID_CC_CRUNCHCYCLE) || animation == kAID_F_FALLINGCYCLE ||
             animation == kAID_CT_CRUNCH2STRETCH) {
@@ -182,7 +182,7 @@ void cWipeOutMotion::resolve()
     if (grounded && OnGroundSec > 0.25f && isSafeSurface(SurfaceType)) {
         float up = Forward * GroundNormal;
         gpBXAudio->WipeoutSlideStart(this);
-        if (GroundNormal.Vector.Z > 0.34906584f) {
+        if (GroundNormal.Vector.Z > 0.34906584f) { // the bits of deg2rad(20.0f), but compared with a normal's z
             if (up > 0.75f) {
                 RiderAnim.play(kAID_CC_BUTTSLIDE, 0, PLAY_FROM_START);
             } else if (up < -0.75f) {
@@ -664,7 +664,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", writeToReplayFrame__14cWipeOutMotionP14cB
 void cWipeOutMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cWipeoutMotionState& state = *this;
-    state.StateMarker = 0xDEADBF24;
+    state.StateMarker = kStateMarker_WipeOutMotion;
     state.StateSize = sizeof(cWipeoutMotionState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cWipeoutMotionState));
     Body.writeToReplayFrame(frame);
@@ -738,7 +738,7 @@ void cWipeOutRecoverMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cWipeOutRecoverMotionState* state = this;
     state->StateSize = sizeof(cWipeOutRecoverMotionState);
-    state->StateMarker = 0xDEADBF25;
+    state->StateMarker = kStateMarker_WipeOutRecoverMotion;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cWipeOutRecoverMotionState));
 }
 #endif

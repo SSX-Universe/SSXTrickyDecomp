@@ -53,11 +53,11 @@ inline bool isInside(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
 // Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
 inline bxSphereTree* getMeshTree(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
-    return &table->SphereTrees[inst->UnknownEC->ModelIndex].Trees[mesh];
+    return &table->SphereTrees[inst->Scripts->ModelIndex].Trees[mesh];
 }
 inline const tPolyModelMesh* getMeshPolyModel(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
-    return &table->PolyModelMeshes[inst->UnknownEC->ModelIndex].Meshes[mesh];
+    return &table->PolyModelMeshes[inst->Scripts->ModelIndex].Meshes[mesh];
 }
 
 #endif
@@ -93,7 +93,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
     tIntersectInfo info;
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
-    // How far along the line the nearest hit is, negative without one. The match needs it.
+    // How far along the line the nearest hit is, negative without one.
     float hitParam = terrainIntersect(table, &line, &info, 0);
     int found = 0;
     if (hitParam >= 0.0f) {
@@ -110,7 +110,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
 
 INCLUDE_ASM("intersect/intersect", splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo);
 #ifdef SKIP_ASM
-// Descriptive names (each is inlined several times below).
+// Descriptive names.
 inline bool isNear(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& position, float radius)
 {
     bool near = false;
@@ -291,7 +291,7 @@ void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector*
 INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2);
 #ifdef SKIP_ASM
 
-// Descriptive names (each is inlined twice or more below).
+// Descriptive names.
 // How much of a light is left at a distance: from 100 on it falls with the distance, its square or its cube.
 inline float lightFalloff(int decayRate, float distance)
 {
@@ -544,7 +544,7 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                         const tPatchRef* patches = node->Patches;
                         for (int j = 0; j < node->NumPatchesInside; j++, patches++) {
                             const tPatchRecord* patch = patches->Pointer;
-                            if ((patch->m_iFlags >= 0 || !noGems) && patch->m_eSurfaceType != 17 &&
+                            if ((patch->m_iFlags >= 0 || !noGems) && patch->m_eSurfaceType != eST_NoCollision &&
                                 test->IsInBox(patch->m_fvMin, patch->m_fvMax)) {
                                 gCourseData.getFwdDiff(patch, &diff);
                                 if (test->IsPatchInt(patch, diff, point, normal, t, hint)) {
@@ -572,7 +572,7 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                         tInstanceRecord** models = node->Models;
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = models[j];
-                            if (inst->UnknownEC->SurfaceType != eST_Undefined && (inst->m_iFlags & INST_CAN_BE_HIT) &&
+                            if (inst->Scripts->SurfaceType != eST_Undefined && (inst->m_iFlags & INST_CAN_BE_HIT) &&
                                 test->IsInBox(inst->m_fvMin, inst->m_fvMax)) {
                                 float t = instanceIntersect(table, test, &hit, inst);
                                 if (t >= 0.0f && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal) &&
@@ -619,7 +619,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                                             node->NumModelsInside;
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = node->Models[j];
-                            if ((inst->m_iFlags & INST_CAN_BE_HIT) && inst->UnknownEC->SurfaceType == eST_Undefined) {
+                            if ((inst->m_iFlags & INST_CAN_BE_HIT) && inst->Scripts->SurfaceType == eST_Undefined) {
                                 if (inst->m_pActiveNode && inst->m_pActiveNode->isAnimObject()) {
                                     t4Vector boxMin =
                                         t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
@@ -673,7 +673,7 @@ INCLUDE_ASM("intersect/intersect", instanceIntersect__FP11cCourseDataP19cWorldIn
 float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
 {
     float best = 1.0e20f;
-    int method = inst->UnknownEC->Method;
+    int method = inst->Scripts->Method;
     if (method != kIntersect_SphereTrees && method != kIntersect_Meshes && method != kIntersect_Boxes) {
         return -1.0f;
     }
@@ -731,13 +731,13 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
             if (hit && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal)) {
                 info->Ipos = world * point;
                 info->Inorm = world * normal;
-                if (inst->UnknownEC->SurfaceType != eST_Undefined) {
+                if (inst->Scripts->SurfaceType != eST_Undefined) {
                     if (mesh->Animation) {
                         info->HitType = kHITTYPE_ANIMATED;
                     } else {
                         info->HitType = kHITTYPE_TERRAIN;
                     }
-                    info->Stype = inst->UnknownEC->SurfaceType;
+                    info->Stype = inst->Scripts->SurfaceType;
                     info->Inst = inst;
                 } else {
                     info->HitType = kHITTYPE_MODEL;
@@ -766,7 +766,7 @@ bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* in
         return true;
     }
     if (staticObjectIntersect(&gCourseData, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & INST_SOLID) &&
-        info->Inst->UnknownEC->Mass != 0.0f) {
+        info->Inst->Scripts->Mass != 0.0f) {
         return true;
     }
     return false;

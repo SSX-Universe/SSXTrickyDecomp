@@ -8,10 +8,10 @@
 #include "sound/ps2soundman.h"
 #include "sound/sndplayopts.h"
 
-INCLUDE_ASM("sound/ps2soundman", func_00225FA0);
+INCLUDE_ASM("sound/ps2soundman", nullSoundCallback__Fv);
 #ifdef SKIP_ASM
-// A callback of the sound library that does nothing.
-int func_00225FA0()
+// Descriptive name: a callback of the sound library that does nothing.
+int nullSoundCallback()
 {
     return 0;
 }
@@ -71,7 +71,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
 {
     SNDSYSOPTS options;
     SNDSYS_getopts(&options);
-    options.vec.Unknown08 = func_00225FA0;
+    options.vec.Unknown08 = nullSoundCallback;
     options.set.outputrate = 36000;
     options.set.loadiopmodules = 0;
     options.set.resamplequality = 50;

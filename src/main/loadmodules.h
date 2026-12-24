@@ -16,7 +16,7 @@
 
 class cGraphicsMan;
 
-// Four floats stored as a plain struct (4-byte aligned: retail copies it with ldl/ldr, not lq/sq).
+// Four floats as a plain struct, aligned to 4 bytes, for the match.
 struct tFloat4 {
     float X;
     float Y;
@@ -37,20 +37,20 @@ struct tSpinnerSlot {
     /* 0x00 */ int Id; // the texture, or -1
     /* 0x04 */ float ScaleX; // the size in pixels
     /* 0x08 */ float ScaleY;
-    // The corners in the texture, from 0 to 1. W and H are the second corner's place across and down.
-    /* 0x0C */ float X;
-    /* 0x10 */ float Y;
-    /* 0x14 */ float W;
-    /* 0x18 */ float H;
+    // Descriptive names: the edges in the texture, from 0 to 1, as in tOverlayPicture.
+    /* 0x0C */ float TexTop;
+    /* 0x10 */ float TexLeft;
+    /* 0x14 */ float TexRight;
+    /* 0x18 */ float TexBottom;
     tSpinnerSlot()
     {
         Id = -1;
         ScaleX = 1.0f;
         ScaleY = 1.0f;
-        X = 0.0f;
-        Y = 0.0f;
-        W = 1.0f;
-        H = 1.0f;
+        TexTop = 0.0f;
+        TexLeft = 0.0f;
+        TexRight = 1.0f;
+        TexBottom = 1.0f;
     }
 };
 
@@ -104,10 +104,7 @@ extern int gNumPrizes;
 extern tPrize gPrizes[];
 
 // The prizes of the race: returns how many there are, and sets prizes to the first one.
-// Descriptive name: getPrizes. Two functions show it in retail: setupTexts (main/loadmodules) and onShow of
-// cUnlockedOverlay (ui/overlayman) both read the two symbols and end in a plain call, where the reads written in place
-// give a tail call (93.7% and 98.4%). There is no stack slot for the pointer. The other two functions with both reads
-// before a loop (updateOverlay in ui/overlayman, SayUnlocked in sound/ssxSpeech) match either way.
+// Descriptive name. Written in place, setupTexts (main/loadmodules) and onShow of cUnlockedOverlay don't match.
 inline int getPrizes(const tPrize*& prizes)
 {
     prizes = gPrizes;
@@ -177,9 +174,7 @@ public:
     /* 0x048 */ cFont Font1; // data/fonts/title.sfn
     /* 0x084 */ char Unknown84[0x4];
     /* 0x088 */ float Seconds; // how long the screen has been up
-    // Volatile: cAppMan::OnVBlankEnd (0x0017C9D8) steps and draws the screen (slots 3, 5 and 6: 0x00244490, 0x002444C0,
-    // 0x00244B20) while the game loads. Retail reads the alpha again after each store, and the constructor (0x00243C78)
-    // and slots 3, 5 and 6 match only with both.
+    // Volatile: cAppMan::OnVBlankEnd steps and draws the screen while the game loads.
     // Descriptive names: a quad over the whole screen fades out as the screen appears, and in again (FadingIn) to cover
     // the screen at its end.
     /* 0x08C */ volatile float FadeAlpha;

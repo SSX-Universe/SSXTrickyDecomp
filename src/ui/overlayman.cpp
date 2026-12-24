@@ -704,7 +704,7 @@ INCLUDE_ASM("ui/overlayman", getPressed__14cScreenOverlayi);
 int cScreenOverlay::getPressed(int pad)
 {
     if (pad < 0) {
-        int i = 0;
+        int i = 0; // a for loop here doesn't match
         if (cAppMan::TheAppMan->Pads->NumPads > 0) {
             do {
                 if (cAppMan::TheAppMan->Game->AI->isPadInUse(i) && cAppMan::TheAppMan->Pads->getKey(i)) {
@@ -738,7 +738,7 @@ int cScreenOverlay::getPressedRepeat(int pad)
 {
     int buttons;
     if (pad < 0) {
-        int i = 0;
+        int i = 0; // a for loop here doesn't match
         if (cAppMan::TheAppMan->Pads->NumPads > 0) {
             do {
                 if (cAppMan::TheAppMan->Game->AI->isPadInUse(i)) {

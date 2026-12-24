@@ -179,7 +179,7 @@ public:
     void clear();
     // Descriptive name: Loads the model part from its header and data.
     void load(const tMdfModelHeader* header, const void* data);
-    char* func_002054C8(int index, int* unknown0); // the address of a data block
+    char* getDataBlock(int index, int* unknown0); // descriptive name; the address of a data block
     // Descriptive name: Scales the model part.
     void setScale(float scale);
     // Descriptive name: Adds the names of the part's textures to the texture list.

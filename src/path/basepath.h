@@ -32,6 +32,7 @@ enum tPathEventType {
     PE_ShortcutComplete = 21,
     PE_BigJump = 22,
     PE_SmallRiver = 23,
+    PE_TrackAmbience = 24, // descriptive name: plays the ambience in the track's own sound bank
     PE_Jump = 25,
     PE_SpeedZone = 26,
     PE_Railslide = 27,
@@ -61,7 +62,7 @@ public:
         /* 0x0C */ float Len;
     };
 
-    // SSX 3 names. They stand here because the match needs the order.
+    // SSX 3 names. The order matters for the match.
     t4Vector getStart() const { return t4Vector(Start, 1.0f); }
     tPathEventNode* getAllEvents() { return Events; }
     int getNumEvents() const { return NumEvents; }

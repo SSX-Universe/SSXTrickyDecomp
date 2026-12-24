@@ -133,7 +133,7 @@ INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 // Creates the pads' inputs, a player or a computer rider for each entry of the roster, and starts the models' loading.
 void cAI::InitPlayers()
 {
-    NumberOfPlayersAllocated = NumberOfComputersAllocated = Unknown84 = NumberOfRidersAllocated = 0;
+    NumberOfPlayersAllocated = NumberOfComputersAllocated = NumberOfExtraPlayers = NumberOfRidersAllocated = 0;
     for (int i = 0; i < 4; i++) {
         Inputs[i] = new ("Controller", 0) cInput;
     }
@@ -358,6 +358,17 @@ void cAI::endLesson()
 
 INCLUDE_ASM("ai/ai", rankRiders__3cAIi);
 #ifdef SKIP_ASM
+// Descriptive name: gives points the first, second or third value by place, and 0 from the fourth place on.
+#define SET_POINTS_BY_PLACE(points, place, first, second, third) \
+    if ((place) == 0) {                                          \
+        (points) = (first);                                      \
+    } else if ((place) == 1) {                                   \
+        (points) = (second);                                     \
+    } else if ((place) == 2) {                                   \
+        (points) = (third);                                      \
+    } else {                                                     \
+        (points) = 0;                                            \
+    }
 // Ranks the riders at the end of a race: gives each a time or a score, keeps what each did for the results screen, sorts
 // them and records the places. place is the place the player took, or below zero to work the places out.
 void cAI::rankRiders(int place)
@@ -408,103 +419,31 @@ void cAI::rankRiders(int place)
                 // The points of the first, second and third place and of all others, by the course. The first three are its
                 // limits for the gold, silver and bronze medal.
                 if (roster->Mode == kGameModePracticeShowoff && roster->Course == kVenuePipedream) {
-                    if (place == 0) {
-                        stats.TotalPoints = 800000;
-                    } else if (place == 1) {
-                        stats.TotalPoints = 500000;
-                    } else if (place == 2) {
-                        stats.TotalPoints = 250000;
-                    } else {
-                        stats.TotalPoints = 0;
-                    }
+                    SET_POINTS_BY_PLACE(stats.TotalPoints, place, 800000, 500000, 250000);
                 } else {
                     if (gGameData.getRoster()->Course == kVenueGaribaldi) {
-                        if (place == 0) {
-                            stats.TotalPoints = 55000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 40000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 25000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 55000, 40000, 25000);
                     }
                     if (gGameData.getRoster()->Course == kVenueSnowdream) {
-                        if (place == 0) {
-                            stats.TotalPoints = 95000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 65000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 35000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 95000, 65000, 35000);
                     }
                     if (gGameData.getRoster()->Course == kVenueElysiumAlps) {
-                        if (place == 0) {
-                            stats.TotalPoints = 225000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 150000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 75000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 225000, 150000, 75000);
                     }
                     if (gGameData.getRoster()->Course == kVenueMesablanca) {
-                        if (place == 0) {
-                            stats.TotalPoints = 225000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 150000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 75000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 225000, 150000, 75000);
                     }
                     if (gGameData.getRoster()->Course == kVenueMerquryCity) {
-                        if (place == 0) {
-                            stats.TotalPoints = 275000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 175000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 125000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 275000, 175000, 125000);
                     }
                     if (gGameData.getRoster()->Course == kVenueTokyoMegaplex) {
-                        if (place == 0) {
-                            stats.TotalPoints = 350000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 225000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 100000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 350000, 225000, 100000);
                     }
                     if (gGameData.getRoster()->Course == kVenueAlohaIceJam) {
-                        if (place == 0) {
-                            stats.TotalPoints = 175000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 115000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 75000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 175000, 115000, 75000);
                     }
                     if (gGameData.getRoster()->Course == kVenueAlaska) {
-                        if (place == 0) {
-                            stats.TotalPoints = 500000;
-                        } else if (place == 1) {
-                            stats.TotalPoints = 300000;
-                        } else if (place == 2) {
-                            stats.TotalPoints = 150000;
-                        } else {
-                            stats.TotalPoints = 0;
-                        }
+                        SET_POINTS_BY_PLACE(stats.TotalPoints, place, 500000, 300000, 150000);
                     }
                 }
             } else if (rider->Entry->SlotId < 0) {
@@ -730,7 +669,7 @@ void cAI::writeToReplayFrame(cBxReplayFrame* data)
 {
     cAIState* state = this;
     state->StateSize = sizeof(cAIState);
-    state->StateMarker = 0xDEADBEF1;
+    state->StateMarker = kStateMarker_AI;
     data->write(reinterpret_cast<const char*>(state), sizeof(cAIState));
     data->writeSortIndices();
 }
@@ -1617,11 +1556,11 @@ INCLUDE_ASM("ai/ai", __6cPreAIi);
 
 INCLUDE_ASM("ai/ai", __tf6cPreAI);
 
-INCLUDE_ASM("ai/ai", func_00114BA8__3cAI);
+INCLUDE_ASM("ai/ai", getNumAllPlayers__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BB8__3cAI);
+INCLUDE_ASM("ai/ai", getNumRidersWithoutExtra__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BC8__3cAI);
+INCLUDE_ASM("ai/ai", getNumPadPlayers__3cAI);
 
 INCLUDE_ASM("ai/ai", getEventTimer__3cAI);
 

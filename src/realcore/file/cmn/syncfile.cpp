@@ -150,11 +150,11 @@ int FILESYS_sizesync(int handle, int priority)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8EF8);
 #ifdef SKIP_ASM
-// An operation this version leaves out: func_002CEBB0 always returns 0.
+// An operation this version leaves out: returnZero always returns 0.
 int func_002C8EF8(int arg0, int arg1, int arg2)
 {
     int result = 0;
-    int op = func_002CEBB0(arg0, arg1, arg2, 0);
+    int op = returnZero(arg0, arg1, arg2, 0);
     if (op != 0) {
         FILESYS_waitop(op);
         result = FILESYS_completeop(op);
@@ -214,7 +214,7 @@ INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C9070);
 int func_002C9070(int arg0, int arg1)
 {
     int result = 0;
-    int op = func_002CEBB0(arg0, arg1, 0);
+    int op = returnZero(arg0, arg1, 0);
     if (op != 0) {
         FILESYS_waitop(op);
         result = FILESYS_completeop(op);

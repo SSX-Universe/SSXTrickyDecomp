@@ -13,6 +13,7 @@
 #include "stdio.h"
 #include "realmem.h"
 #include "world/coursedata.h"
+#include "main/gamedata.h"
 
 
 const char* kCourseFileNames[12] = {
@@ -24,7 +25,7 @@ INCLUDE_ASM("util/courseresolve", init__16cCourseResolvers);
 #ifdef SKIP_ASM
 void cCourseResolvers::init()
 {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kMaxResolvers; i++) {
         getResolver(i)->InitCopy_();
     }
     setNumLoaded(0);
@@ -35,7 +36,7 @@ INCLUDE_ASM("util/courseresolve", freeAll__16cCourseResolvers);
 #ifdef SKIP_ASM
 void cCourseResolvers::freeAll()
 {
-    for (int i = 9; i >= 0; i--) {
+    for (int i = kMaxResolvers - 1; i >= 0; i--) {
         free(i);
     }
     setNumLoaded(0);
@@ -74,27 +75,26 @@ void cCourseResolvers::loadCourse(int id)
 }
 #endif
 
-// The id of a course and of its sky are the same.
+// The files are indices of kCourseFileNames: every course has only its sky.
 extern const tCourseEntry kCourseFiles[13] = {
-    { 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 1, 1, { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 2, 1, { 2, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 3, 1, { 3, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 4, 1, { 4, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 5, 1, { 5, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 6, 1, { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 7, 1, { 7, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 8, 1, { 8, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 9, 1, { 9, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 10, 1, { 10, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 11, 1, { 11, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { -1, -1, { -1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { kVenueGaribaldi, 1, { 0 } },
+    { kVenueSnowdream, 1, { 1 } },
+    { kVenueElysiumAlps, 1, { 2 } },
+    { kVenueMesablanca, 1, { 3 } },
+    { kVenueMerquryCity, 1, { 4 } },
+    { kVenueAlohaIceJam, 1, { 5 } },
+    { kVenuePipedream, 1, { 6 } },
+    { kVenueUntracked, 1, { 7 } },
+    { kVenueTokyoMegaplex, 1, { 8 } },
+    { kVenueBigAirDome, 1, { 9 } },
+    { kVenueTrickTutorial, 1, { 10 } },
+    { kVenueAlaska, 1, { 11 } },
+    { kVenueNone, -1, { -1 } },
 };
 
 INCLUDE_ASM("util/courseresolve", load__16cCourseResolversPCc);
 #ifdef SKIP_ASM
-// Descriptive name: resolves a loaded model file and gives it the textures of its shape file. Inlined in retail, which tests
-// the status again after the two calls.
+// Descriptive name: resolves a loaded model file and gives it the textures of its shape file.
 inline int resolveModel(cCourseResolvers* models, cCourseResolve* resolve, void* file, const char* shapes, int index)
 {
     int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));
@@ -113,7 +113,7 @@ int cCourseResolvers::load(const char* name)
     sprintf(path, "data/models/%s%s", name, kPolyModelExtension);
     sprintf(shapes, "data/models/%s%s", name, ".ssh");
     int index = getNumLoaded();
-    if (index >= 10) {
+    if (index >= kMaxResolvers) {
         return -1;
     }
     cCourseResolve* resolve = getResolver(index);

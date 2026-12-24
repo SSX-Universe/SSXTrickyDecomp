@@ -46,15 +46,15 @@ void THREAD_init(int)
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_create);
 #ifdef SKIP_ASM
-int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int arg4, THREAD* thread)
+int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int unused, THREAD* thread)
 {
-    return THREAD_createparam(entry, 0, stackSize, priority, arg4, thread);
+    return THREAD_createparam(entry, 0, stackSize, priority, unused, thread);
 }
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_createparam);
 #ifdef SKIP_ASM
-int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int arg5, THREAD* thread)
+int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int unused, THREAD* thread)
 {
     struct ThreadParam param;
     void* stack;
@@ -339,8 +339,7 @@ void takeThreadLock(int sema)
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
 tSleeper gSleepers[MAXSLEEPERS] = { { 0, 0 } };
 
 #include "realthread.h"

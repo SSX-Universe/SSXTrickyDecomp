@@ -45,7 +45,7 @@ int FILESYS_delbigsync(int handle, int priority);
 int FILESYS_existssync(const char* name, int priority);
 int func_002C9070(int arg0, int arg1);
 // Does nothing and returns 0; the two calls above pass it their arguments.
-int func_002CEBB0(...);
+int returnZero(...);
 
 int FILESYS_init(int handles, int names, int ops);
 // Finds a file without queueing an operation and stores its size in length. Returns 1 if it was found.

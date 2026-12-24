@@ -100,9 +100,18 @@ typedef struct ENVELOPE {
 #define FXFLAG_SPU 0x40
 #define FXFLAG_ALL 0xF8
 
-// SNDFXBUS::type; the higher ones are the SPU's reverbs (SNDDRV_reverbmode). Descriptive names.
+// SNDFXBUS::type. Descriptive names; the reverbs are the SPU's, which SNDDRV_reverbmode turns into Sony's mode numbers.
 #define FXTYPE_NONE 0
 #define FXTYPE_CUSTOM 1 // param1 points to the settings
+#define FXTYPE_ROOM 5
+#define FXTYPE_STUDIOA 10
+#define FXTYPE_STUDIOB 20
+#define FXTYPE_STUDIOC 30
+#define FXTYPE_HALL 40
+#define FXTYPE_SPACE 50
+#define FXTYPE_PIPE 100
+#define FXTYPE_DELAY 110
+#define FXTYPE_ECHO 120
 
 // One effect bus record. The members' names are descriptive.
 typedef struct SNDFXBUS {
@@ -276,6 +285,10 @@ typedef struct SNDGLOBALSTATE {
 #define SNDTAG_NEXTTIMBRE 0xFE
 #define SNDTAG_END 0xFF
 
+// How many tags SNDI_parsetimbre has room for: the common ones, and those from SNDTAG_PLATFORM on.
+#define NUMCOMMONTAGS 38
+#define NUMPLATFORMTAGS 40
+
 // SNDTAG_OLDRENDERMODES' bits
 #define OLDRENDERMODE_SPU 0x1
 #define OLDRENDERMODE_MAINCPU 0x2
@@ -429,9 +442,8 @@ typedef struct SNDFILTERDEF {
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
 // firstpacket, lastpacket, numchunks and totalchunks aren't in it and have descriptive names. Two threads are NOT shown for
 // them: all their direct uses are on the game's thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the
-// sound thread only moves them when SNDSTRMI_removerequest copies whole requests. All but numchunks are volatile for one
-// reason only, the match of SNDSTRMI_queue: with any of them plain, a store moves into the delay slot that retail leaves
-// empty (0x002D2858).
+// sound thread only moves them when SNDSTRMI_removerequest copies whole requests. All but numchunks are volatile for the
+// match of SNDSTRMI_queue only.
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
@@ -467,8 +479,8 @@ typedef struct SNDSTREAMREQUEST {
 #define STREAM_MAXTIMEDBYTES 4000000
 
 // A stream. Names from the PSP debug info where it has the member; those are volatile there where they are here.
-// It has no counterpart of prequests, maxrequests and numrequests (descriptive names); that these are volatile shows in
-// retail's code, where a signed char is loaded with lbu and a shift instead of lb.
+// It has no counterpart of prequests, maxrequests and numrequests (descriptive names); the match needs
+// them volatile.
 typedef struct SNDSTREAMCHANNEL {
     /* 0x000 */ SNDSTREAMREQUEST* prequests;       // the requests, in the order they play
     /* 0x004 */ int streamhandle;                  // the file stream, or its tap
@@ -571,8 +583,7 @@ extern SNDGLOBALSTATE sndgs;
 }
 #endif
 
-// Descriptive name: the library's globals. SNDSYS_setopts (87.7%) and SNDPLATFORM_outputset (96.8%) don't match without an
-// inline function like this one: retail works the address out again for each statement.
+// Descriptive name: the library's globals. SNDSYS_setopts and SNDPLATFORM_outputset need an inline function for the match.
 static inline SNDGLOBALSTATE* getSndGlobals()
 {
     return &sndgs;

@@ -37,7 +37,7 @@ extern float kMemCardIconLightDir[3][4];
 extern float kMemCardIconLightColour[3][4];
 extern float kMemCardIconAmbient[4];
 
-// Descriptive names. Static, as retail has both at the very end of the file's .rodata, where the compiler puts such constants.
+// Descriptive names. Static, for the match.
 #ifdef SKIP_ASM
 static const int kSaveFileSizes[4] = { 0x1F788, 0, 0, 0 }; // the icon files' sizes
 static const char kIconSysName[] = "icon.sys"; // the file with the save's title and icons
@@ -66,7 +66,7 @@ INCLUDE_ASM("util/bxps2memcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::Init()
 {
-    TitleLineFeed = 0x16;
+    TitleLineFeed = 22;
     Device = 0;
     gMcInfoType = 0;
     gMcInfoFree = 0;
@@ -1170,7 +1170,7 @@ void cPS2MemCard::Update()
     case kMC_LoadListIcon:
     case kMC_LoadCopyIcon:
     case kMC_LoadDeleteIcon:
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) {
+        if (ASYNCFILE_getstatus(LoadHandle) != 1) { // still loading
             return;
         }
         LoadBuffer = 0;

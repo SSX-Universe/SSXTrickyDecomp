@@ -1399,7 +1399,7 @@ int cBoarderAnim::play(int id, int offset, int start)
     int layer = gRiderSequenceInfo[id].SequencerID;
     tSkelSequenceList* list = &Layers[layer];
     CurrentAnimID[layer] = startSequence(list->newSequence(), list, id, offset, start);
-    gpBXAudio->func_00235778(getCurrentAnimCategory(layer));
+    gpBXAudio->OnAnimStarted(getCurrentAnimCategory(layer));
     return CurrentAnimID[layer];
 }
 #endif
@@ -1481,7 +1481,7 @@ INCLUDE_ASM("ai/boarderanim", writeToReplayFrame__12cBoarderAnimP14cBxReplayFram
 void cBoarderAnim::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateSize = kStateSize;
-    StateMarker = 0xDEADBEF6;
+    StateMarker = kStateMarker_BoarderAnim;
     frame->write(reinterpret_cast<const char*>(this), kStateSize);
     for (int i = 0; i < kSEQR_Num; i++) {
         Layers[i].writeToReplayFrame(frame);
@@ -1563,13 +1563,13 @@ INCLUDE_ASM("ai/boarderanim", updateSwitch__12cBoarderAnimP16cBoarderSequencef);
 void cBoarderAnim::updateSwitch(cBoarderSequence* sequence, float timeWarp)
 {
     int board = Rider->BoardKind;
-    float weight = Rider->Crouch.X;
+    float crouch = Rider->Crouch.X;
     sequence->setAnimID(0, kSwitchAnims[board][SWITCH_UPRIGHT]);
     sequence->setCount(1);
-    sequence->setWeight(0, 1.0f - weight);
+    sequence->setWeight(0, 1.0f - crouch);
     sequence->updateFrames(timeWarp);
     sequence->setAnimID(1, kSwitchAnims[board][SWITCH_CROUCHED]);
-    sequence->setWeight(1, weight);
+    sequence->setWeight(1, crouch);
     float progress = sequence->getProgress();
     sequence->setCount(2);
     sequence->setProgress(1, progress);
@@ -1580,54 +1580,57 @@ INCLUDE_ASM("ai/boarderanim", updateTurn__12cBoarderAnimP16cBoarderSequencef);
 #ifdef SKIP_ASM
 void cBoarderAnim::updateTurn(cBoarderSequence* sequence, float timeWarp)
 {
-    float x = Rider->AnimLean.X;
-    float lengthX = EA::Math::fAbs(x);
-    float y = Rider->Brake.X;
-    float lengthY = EA::Math::fAbs(y);
-    float blend = Rider->Crouch.X;
+    float lean = Rider->AnimLean.X;
+    float leanAmount = EA::Math::fAbs(lean);
+    float brake = Rider->Brake.X;
+    float brakeAmount = EA::Math::fAbs(brake);
+    float crouch = Rider->Crouch.X;
     int board = Rider->BoardKind;
     if (Rider->IsRidingFakie) {
-        y = -y;
-        x = -x;
+        brake = -brake;
+        lean = -lean;
     }
-    if (x == 0.0f && lengthY == 0.0f && (board != 2 || blend == 1.0f || blend == 0.0f)) {
+    // Straight on: a loop, upright and crouched mixed.
+    if (lean == 0.0f && brakeAmount == 0.0f && (board != kBoard_Alpine || crouch == 1.0f || crouch == 0.0f)) {
         sequence->setCount(2);
-        sequence->setWeight(0, 1.0f - blend);
-        sequence->setWeight(1, blend);
+        sequence->setWeight(0, 1.0f - crouch);
+        sequence->setWeight(1, crouch);
         sequence->setAnimID(0, kTurnAnims[board][TURN_NONE]);
         sequence->setAnimID(1, kTurnAnims[board][TURN_NONE_CROUCHED]);
         sequence->IsLooping = true;
         sequence->updateFrames(timeWarp);
         return;
     }
-    if (lengthY == 0.0f) {
-        if (board == 2) {
-            float twice = blend * 2.0f;
-            if (blend < 0.5f) {
+    // A turn: how far into the animation goes by how far the rider leans. The alpine boards have a third one between upright
+    // and crouched. While braking the turn is mixed with the slide instead.
+    if (brakeAmount == 0.0f) {
+        if (board == kBoard_Alpine) {
+            float twice = crouch * 2.0f;
+            if (crouch < 0.5f) {
                 sequence->setWeight(0, 1.0f - twice);
                 sequence->setWeight(1, twice);
-                if (x > 0.0f) {
-                    sequence->setAnimID(0, kTurnAnims[2][TURN_HS]);
-                    sequence->setAnimID(1, kTurnAnims[2][TURN_HALF_CROUCHED_HS]);
+                if (lean > 0.0f) {
+                    sequence->setAnimID(0, kTurnAnims[kBoard_Alpine][TURN_HS]);
+                    sequence->setAnimID(1, kTurnAnims[kBoard_Alpine][TURN_HALF_CROUCHED_HS]);
                 } else {
-                    sequence->setAnimID(0, kTurnAnims[2][TURN_TS]);
-                    sequence->setAnimID(1, kTurnAnims[2][TURN_HALF_CROUCHED_TS]);
+                    sequence->setAnimID(0, kTurnAnims[kBoard_Alpine][TURN_TS]);
+                    sequence->setAnimID(1, kTurnAnims[kBoard_Alpine][TURN_HALF_CROUCHED_TS]);
                 }
             } else {
                 sequence->setWeight(0, 2.0f - twice);
                 sequence->setWeight(1, twice - 1.0f);
-                if (x > 0.0f) {
-                    sequence->setAnimID(0, kTurnAnims[2][TURN_HALF_CROUCHED_HS]);
-                    sequence->setAnimID(1, kTurnAnims[2][TURN_CROUCHED_HS]);
+                if (lean > 0.0f) {
+                    sequence->setAnimID(0, kTurnAnims[kBoard_Alpine][TURN_HALF_CROUCHED_HS]);
+                    sequence->setAnimID(1, kTurnAnims[kBoard_Alpine][TURN_CROUCHED_HS]);
                 } else {
-                    sequence->setAnimID(0, kTurnAnims[2][TURN_HALF_CROUCHED_TS]);
-                    sequence->setAnimID(1, kTurnAnims[2][TURN_CROUCHED_TS]);
+                    sequence->setAnimID(0, kTurnAnims[kBoard_Alpine][TURN_HALF_CROUCHED_TS]);
+                    sequence->setAnimID(1, kTurnAnims[kBoard_Alpine][TURN_CROUCHED_TS]);
                 }
             }
         } else {
-            sequence->setWeight(0, 1.0f - blend);
-            sequence->setWeight(1, blend);
-            if (x > 0.0f) {
+            sequence->setWeight(0, 1.0f - crouch);
+            sequence->setWeight(1, crouch);
+            if (lean > 0.0f) {
                 sequence->setAnimID(0, kTurnAnims[board][TURN_HS]);
                 sequence->setAnimID(1, kTurnAnims[board][TURN_CROUCHED_HS]);
             } else {
@@ -1636,24 +1639,24 @@ void cBoarderAnim::updateTurn(cBoarderSequence* sequence, float timeWarp)
             }
         }
         sequence->setCount(2);
-        sequence->setProgress(0, lengthX);
-        sequence->setProgress(1, lengthX);
+        sequence->setProgress(0, leanAmount);
+        sequence->setProgress(1, leanAmount);
     } else {
         sequence->setCount(2);
-        sequence->setWeight(0, 1.0f - lengthY);
-        sequence->setWeight(1, lengthY);
-        if (x > 0.0f) {
+        sequence->setWeight(0, 1.0f - brakeAmount);
+        sequence->setWeight(1, brakeAmount);
+        if (lean > 0.0f) {
             sequence->setAnimID(0, kTurnAnims[board][TURN_HS]);
         } else {
             sequence->setAnimID(0, kTurnAnims[board][TURN_TS]);
         }
-        if (y > 0.0f) {
+        if (brake > 0.0f) {
             sequence->setAnimID(1, kTurnAnims[board][TURN_SLIDE_FS]);
         } else {
             sequence->setAnimID(1, kTurnAnims[board][TURN_SLIDE_BS]);
         }
-        sequence->setProgress(0, lengthX);
-        sequence->setProgress(1, lengthY);
+        sequence->setProgress(0, leanAmount);
+        sequence->setProgress(1, brakeAmount);
     }
 }
 #endif
@@ -1670,24 +1673,24 @@ INCLUDE_ASM("ai/boarderanim", onUpdateASYNC_PREWIND__12cBoarderAnimP16cBoarderSe
 #ifdef SKIP_ASM
 void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
 {
-    float x = Rider->PrewindSpin.X;
+    float spin = Rider->PrewindSpin.X;
     int mode = Rider->RailslideMode;
-    float blend = Rider->Crouch.X;
-    float y = Rider->PrewindFlip.X;
+    float crouch = Rider->Crouch.X;
+    float flip = Rider->PrewindFlip.X;
     int board = Rider->BoardKind;
-    if (x == 0.0f && y == 0.0f) {
+    if (spin == 0.0f && flip == 0.0f) {
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_NONE][mode]);
         sequence->setFrame(0, 0.0f);
-        sequence->setWeight(0, 1.0f - blend);
+        sequence->setWeight(0, 1.0f - crouch);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_CROUCHED][mode]);
         sequence->setCount(2);
-        sequence->setWeight(1, blend);
-        sequence->setProgress(1, blend);
+        sequence->setWeight(1, crouch);
+        sequence->setProgress(1, crouch);
         return;
     }
     // The two animations next to the direction are mixed; the eight directions are 45 degrees (0.7853982) apart. Upright,
     // the rider doesn't wind up, so the crouch weighs them too.
-    float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
+    float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-flip, -spin) : EA::Math::fATan2(flip, spin);
     float rest = 0.0f; // needed for the match
     if (angle >= deg2rad(135)) {
         rest = angle - deg2rad(135);
@@ -1722,17 +1725,17 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_RODEO_BS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_RIGHT][mode]);
     }
-    float length = EA::Math::fSqrt(y * y + x * x);
+    float length = EA::Math::fSqrt(flip * flip + spin * spin);
     length = clamp(length, 0.0f, 1.0f);
     float weight = EA::Math::fAbs(rest) * 1.2732395f; // 1 / 45 degrees
     sequence->setProgress(0, length);
-    sequence->setWeight(0, blend * weight);
+    sequence->setWeight(0, crouch * weight);
     sequence->setProgress(1, length);
-    sequence->setWeight(1, blend * (1.0f - weight));
+    sequence->setWeight(1, crouch * (1.0f - weight));
     sequence->setAnimID(2, kPrewindAnims[board][PREWIND_NONE][mode]);
     sequence->setCount(3);
     sequence->setFrame(2, 0.0f);
-    sequence->setWeight(2, 1.0f - blend);
+    sequence->setWeight(2, 1.0f - crouch);
 }
 #endif
 
@@ -1740,14 +1743,14 @@ INCLUDE_ASM("ai/boarderanim", onUpdateASYNC_RAIL__12cBoarderAnimP16cBoarderSeque
 #ifdef SKIP_ASM
 void cBoarderAnim::onUpdateASYNC_RAIL(cBoarderSequence* sequence, float timeWarp)
 {
-    float weight = Rider->Crouch.X;
-    float speed = Rider->Lean.X;
-    float amount = EA::Math::fAbs(speed);
+    float crouch = Rider->Crouch.X;
+    float lean = Rider->Lean.X;
+    float amount = EA::Math::fAbs(lean);
     int mode = Rider->RailslideMode;
     int board = Rider->getBoardKind();
     sequence->setCount(2);
-    sequence->setWeight(0, 1.0f - weight);
-    sequence->setWeight(1, weight);
+    sequence->setWeight(0, 1.0f - crouch);
+    sequence->setWeight(1, crouch);
     if (amount == 0.0f || mode == kRSM_Riding || mode == kRSM_Fakie) {
         sequence->setAnimID(0, kRailTurnAnims[board][RAIL_STRAIGHT][mode]);
         sequence->setAnimID(1, kRailTurnAnims[board][RAIL_CROUCHED_STRAIGHT][mode]);
@@ -1755,7 +1758,7 @@ void cBoarderAnim::onUpdateASYNC_RAIL(cBoarderSequence* sequence, float timeWarp
         sequence->updateFrames(timeWarp);
         return;
     }
-    if (speed > 0.0f) {
+    if (lean > 0.0f) {
         sequence->setAnimID(0, kRailTurnAnims[board][RAIL_RIGHT][mode]);
         sequence->setAnimID(1, kRailTurnAnims[board][RAIL_CROUCHED_RIGHT][mode]);
     } else {

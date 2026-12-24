@@ -54,7 +54,7 @@ void cBdrLoad::addPart(const char* name, tCharModel* model, cMdfArchive* file)
 
 INCLUDE_ASM("animation/bdrload", buildBoarder__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
-// Descriptive name: sets the model the shadow is drawn with. The match needs it.
+// Descriptive name: sets the model the shadow is drawn with. Written in place it doesn't match.
 static inline void setShadowModel(cBoarderModel& models, tCharModel* model)
 {
     models.ShadowModel = model;
@@ -310,9 +310,9 @@ void tBoarderLoadFlags::setForNewBoard()
 }
 #endif
 
-INCLUDE_ASM("animation/bdrload", func_00201B10__17tBoarderLoadFlags);
+INCLUDE_ASM("animation/bdrload", setForNewSuit__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tBoarderLoadFlags::func_00201B10()
+void tBoarderLoadFlags::setForNewSuit()
 {
     Lods = 1 << LOD_HIGH;
     RiderModels = 0;

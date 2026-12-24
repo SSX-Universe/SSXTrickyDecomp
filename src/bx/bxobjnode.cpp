@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The match needs this order: .rodata has the type names of these headers' classes, the last declared first.
+// The order of the headers matters for the match.
 #include "gamedelete.h"
 #include "gamevecdelete.h"
 #include "bx/bxobjnode.h"
@@ -109,7 +109,7 @@ void cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxTypeObjNodeState* state = this;
     state->StateSize = sizeof(cBxTypeObjNodeState);
-    state->StateMarker = 0xDEADBEFC;
+    state->StateMarker = kStateMarker_BxTypeObjNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBxTypeObjNodeState));
 }
 #endif
@@ -121,7 +121,7 @@ void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
     cBxTypeObjNode::writeToReplayFrame(data);
     cBxSortObjNodeState* state = this;
     state->StateSize = sizeof(cBxSortObjNodeState);
-    state->StateMarker = 0xDEADBEFB;
+    state->StateMarker = kStateMarker_BxSortObjNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBxSortObjNodeState));
 }
 #endif

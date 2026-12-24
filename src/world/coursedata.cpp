@@ -157,7 +157,7 @@ void loadCourse(cCourseData* obj, int course)
     char lightmapFile[0x80];
     char lightmapName[0x80];
 
-    // The names of the steps 8 and 13 aren't among retail's strings.
+    // The names of the steps 8 and 13 aren't in the game.
     markLoadStep("InitMap0");
     obj->clearGroups();
     obj->UnknownAC8 = 0;
@@ -165,7 +165,7 @@ void loadCourse(cCourseData* obj, int course)
         obj->Unknown2C8[i] = -1;
     }
 
-    int numSlots = 40;
+    int numSlots = 40; // patches in the forward difference cache
     if (course == -1) {
         numSlots = 1;
     } else {
@@ -368,8 +368,7 @@ void freeCourse(cCourseData* obj, int keepPaths)
 INCLUDE_ASM("world/coursedata", loadCourseScripts__FP11cCourseDataPCc);
 #ifdef SKIP_ASM
 // The packed sphere trees and collision meshes of one list of the course's script file.
-// Descriptive names: getSphereTreeList and getPolyModelList. Retail has them inlined: with the element indexed in place,
-// loadCourseScripts falls to 99.9% (the first counting loop adds the index first).
+// Descriptive names, both. loadCourseScripts doesn't match with the element indexed in place.
 inline tPackedModels* getSphereTreeList(const tCourseScripts* scripts, int index)
 {
     return &scripts->SphereTreeLists[index];
@@ -383,7 +382,7 @@ inline tPackedModels* getPolyModelList(const tCourseScripts* scripts, int index)
 // Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
 void loadCourseScripts(cCourseData* obj, const char* name)
 {
-    // Descriptive name: What an instance has when the course has no script file.
+    // Descriptive name: what an instance has when the course has no script file.
     static tInstanceScripts gDefaultInstanceScripts;
     MEM_fill(&gDefaultInstanceScripts, 0, sizeof(tInstanceScripts));
     gDefaultInstanceScripts.Mass = 1000.0f;
@@ -401,7 +400,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     int numInstances = obj->Resolver.RefMan.Header->NumInstances;
     for (i = 0; i < numInstances; i++) {
         inst = obj->Resolver.RefMan.getInstance(i);
-        inst->UnknownEC = &gDefaultInstanceScripts;
+        inst->Scripts = &gDefaultInstanceScripts;
         inst->m_iFlags = gDefaultInstanceScripts.Flags;
     }
     if (!FILE_exists(name)) {
@@ -437,7 +436,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     for (i = 0; i < numInstances; i++) {
         inst = obj->Resolver.RefMan.getInstance(i);
         tInstanceScripts* scripts = &obj->Scripts->InstanceScripts[*index++];
-        inst->UnknownEC = scripts;
+        inst->Scripts = scripts;
         inst->m_iFlags = scripts->Flags;
         if ((inst->m_iFlags >> 16) & 0x2000) {
             inst->m_Model->Flags |= 0x10;
@@ -504,12 +503,12 @@ void loadCourseScripts(cCourseData* obj, const char* name)
                 tPackedMesh* head = reinterpret_cast<tPackedMesh*>(data);
                 int numFaces = head->NumFaces;
                 int numVertices = head->NumVertices;
-                int padding = head->Padding; // needed for the match, 98.6% when read below
+                int padding = head->Padding; // the match needs it read here
                 data += sizeof(tPackedMesh);
                 mesh->NumFaces = numFaces;
                 mesh->NumVertices = numVertices;
                 mesh->Face = reinterpret_cast<int(*)[3]>(data);
-                // The cursor passes the faces and the padding separately: one step for both falls to 96.2%.
+                // One step for both doesn't match.
                 data += numFaces * sizeof(int[3]);
                 data += padding;
                 mesh->Vertex = reinterpret_cast<t4Vector*>(data);
@@ -556,11 +555,11 @@ INCLUDE_ASM("world/coursedata", getWScriptHeaderId__FP11cCourseDataP15tInstanceR
 #ifdef SKIP_ASM
 int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index)
 {
-    if (!inst->UnknownEC) {
+    if (!inst->Scripts) {
         return -1;
     }
     tCourseScripts* scripts = table->Scripts;
-    int row = inst->UnknownEC->Index;
+    int row = inst->Scripts->Index;
     if (!scripts || row < 0) {
         return -1;
     }
@@ -906,7 +905,7 @@ INCLUDE_ASM("world/coursedata", getSphereTreeInfo__11cCourseDataPC15tInstanceRec
 #ifdef SKIP_ASM
 tSphereTreeList* cCourseData::getSphereTreeInfo(const tInstanceRecord* inst)
 {
-    return &SphereTrees[inst->UnknownEC->ModelIndex];
+    return &SphereTrees[inst->Scripts->ModelIndex];
 }
 #endif
 

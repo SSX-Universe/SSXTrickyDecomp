@@ -4,10 +4,10 @@
 class cBoarder;
 class tRaceRoster;
 
-// Descriptive names, both: retail's code shows that these are enums, as setupPlayer and setupComputer load them ahead
-// of earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types
-// can't alias. The constants of tEntryValue aren't known; those here only give the range of the values that occur. A
-// rider's number, an index into gRiderRecords, which has the names. RIDER_COUNT also stands for none.
+// Descriptive names, both. A rider's number is an index into gRiderRecords, which has the names; RIDER_COUNT also stands for
+// none.
+// The constants of tEntryValue aren't known; those here only give the range of the values that occur. Enums: setupPlayer and
+// setupComputer don't match with ints.
 enum tRiderId {
     RIDER_NONE = -1,
     RIDER_EDDIE,
@@ -27,8 +27,7 @@ enum tRiderId {
 // Descriptive names: what a rider is to another one. Each has one friend and one rival.
 enum tRelation { RELATION_NEUTRAL, RELATION_FRIEND, RELATION_RIVAL };
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
-// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how the opening is shown.
-// Enums rather than ints: retail keeps the roster's ints in registers across the stores of these.
+// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how it is shown. Enums, for the match.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };
 // Descriptive names: who a part of an opening is played by, a key into kRaceSequenceAssets, and the bank of the
@@ -137,8 +136,7 @@ struct tRaceRecordVariants {
     /* 0x8 */ short Count;
 };
 
-// The other riders of a race's opening, RIDER_COUNT where there is none (descriptive name): retail copies the five as
-// one.
+// Descriptive name: the other riders of a race's opening, RIDER_COUNT where there is none. A struct, for the match.
 struct tRaceRivals {
     /* 0x00 */ tRiderId Riders[5];
 };

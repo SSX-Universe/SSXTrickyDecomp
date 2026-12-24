@@ -2,7 +2,7 @@
 #include "math/eamath.h"
 #ifdef SKIP_ASM
 #include "bx/core/logprint.h"
-// The order of the headers is the one that retail's .rodata shows.
+// The order of the headers matters for the match.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
