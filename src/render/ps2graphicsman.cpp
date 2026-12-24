@@ -2640,7 +2640,7 @@ INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbb);
 #ifdef SKIP_ASM
 // 90.0%, see doc/problematic_functions.md
 // Descriptive name: SSX 3 (descriptive): gFlipPacket at 0x004FFCC0.
-extern unsigned long gFlipPacket[]; // the flip's GS packet (gFlipPacket in SSX 3)
+static unsigned long gFlipPacket[500] __attribute__((aligned(16))); // the flip's GS packet (gFlipPacket in SSX 3)
 
 // Flips the display and frame buffers, waits for the DMA channels, VIF1 and the GS FIFO to drain (and for a vsync if
 // waitVsync), writes the display registers (PMODE with enable1, SMODE2, DISPFB1, DISPLAY1, BGCOLOR), then sends the GS

@@ -319,10 +319,5 @@ public:
 // first is the scene's object or the game data record).
 void func_002622C8(void* object);
 
-// The text of createBestsPage's lines, one row each.
-// Descriptive name: The numbers of the rider profile's lines as text.
-extern unsigned short gProfileLineTexts[20][20];
-// Descriptive name: The favourite venue of the rider profile as text.
-extern char gProfileVenueText[0x100];
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */

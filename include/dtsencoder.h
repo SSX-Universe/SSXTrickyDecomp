@@ -53,10 +53,6 @@ extern int (*snddtsinit)(int mode, int quality, char* state);
 // Descriptive name: SSX 3 (descriptive): snddtsencode at 0x0050C848.
 extern int (*snddtsencode)(int* data, int output, char* work);
 
-// Descriptive name: SSX 3 (descriptive): snddtsbitpos at 0x0050AC68.
-extern tDtsState* snddtsbitpos;
-// Descriptive name: SSX 3 (descriptive): snddtsstate at 0x0050AC6C.
-extern tDtsWork* snddtsstate;
 // Descriptive name: SSX 3 (descriptive): snddtsbandcos at 0x0044C700.
 extern float snddtsbandcos[24];       // a cosine per band
 // Descriptive name: SSX 3 (descriptive): snddtsscalefactors at 0x0044C760.

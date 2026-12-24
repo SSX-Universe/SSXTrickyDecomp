@@ -200,7 +200,6 @@ void cApplication::func_0017BDF0()
 
 INCLUDE_ASM("_Unknown/tu_0017B748", InitOnce__12cApplication);
 #ifdef SKIP_ASM
-extern int mb_default; // REAL's default memory class
 
 // Opens the big files that are on the disc and fills the list of models.
 void cApplication::InitOnce()

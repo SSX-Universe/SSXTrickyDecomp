@@ -2114,6 +2114,11 @@ INCLUDE_ASM("fe/fe3dstates_character", createBestsPage__22cFE3DStateRiderProfile
 // Fills the fourth page: the rider's bests with the track of each, and the favourite track.
 void cFE3DStateRiderProfile::createBestsPage()
 {
+    // The text of the lines, one row each.
+    // Descriptive name: The numbers of the rider profile's lines as text.
+    static unsigned short gProfileLineTexts[20][20];
+    // Descriptive name: The favourite venue of the rider profile as text.
+    static char gProfileVenueText[0x100];
     char character = *gGameData.getSlotIdPointer(UserNum);
     cFE3DWGroup* group = PageGroups[3];
     tRiderBests bests = gGameData.getRiderBests(gGameData.getRiderId(character));

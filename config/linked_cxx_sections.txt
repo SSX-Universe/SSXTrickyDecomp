@@ -239,7 +239,7 @@ _Unknown/tu_00235F48 =__ti23cLessonWaitControlState 0x0040AC28
 _Unknown/tu_00235F48 =__ti23cNaturalAirControlState 0x0040AC48
 _Unknown/tu_00235F48 =__ti26cWipeOutRecoverMotionState 0x0040AC08
 _Unknown/tu_00235F48 =__ti27cGateAnticipateControlState 0x0040AB68
-_Unknown/tu_0025EC60 .bss 0x003D2D88
+_Unknown/tu_0025EC60 .bss 0x003D2D70
 _Unknown/tu_0025EC60 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_0025EC60 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_0025EC60 =__ti14cCourseResolve 0x0040ADA8
@@ -298,6 +298,7 @@ _Unknown/tu_002B51D8 =__ti10cFE3DWList 0x0040C068
 _Unknown/tu_002B51D8 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_002B51D8 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_002B51D8 =__ti13cSoundManager 0x003BBB50
+_Unknown/tu_002C34D8 .sbss 0x003BBB00
 ai/aggressionmanager .bss 0x003CBFC8
 ai/boarderanim .bss 0x003BF150
 ai/boarderanim =__ti10cErrorMenu 0x0040AC88
@@ -406,6 +407,7 @@ bx/bxobjnode =__ti15cAIStateHandler 0x003BBB38
 bx/bxobjnode =__ti19cBxSortObjNodeState 0x0040B588
 bx/bxobjnode =__ti19cBxTypeObjNodeState 0x0040B598
 bx/bxobjnode =__ti19cReplayRecordHeader 0x003BBB78
+bx/ps2main .bss 0x003CDD14
 bx/ps2main =__ti11cGameModule 0x003BBB58
 bx/ps2main =__ti11cLoadModule 0x003BBB60
 bx/ps2main =__ti13cExecutionMan 0x003BBB88
@@ -591,6 +593,12 @@ path/basepath =__ti14cCourseResolve 0x0040ADA8
 path/basepath =__ti18SphereTreeBufCache 0x003BBB48
 path/basepath =__ti5cPath 0x003BBC08
 path/pathsys .bss 0x003CE238
+realcore/file/cmn/hlafile .bss 0x004039D8
+realcore/file/cmn/hlafile .sbss 0x003BBB18
+realcore/file/cmn/stream .sbss 0x003BBB2C
+realcore/file/ps2/filedev .bss 0x004039E8
+realcore/system/cmn/systask .bss 0x00403A00
+realcore/system/ps2/threads .sbss 0x003BBB30
 render/fogman =__ti10cFogObjMan 0x0040BA18
 render/fogman =__ti10cFogVolume 0x003BBC20
 render/fogman =__ti11cGameModule 0x003BBB58

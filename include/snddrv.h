@@ -181,16 +181,6 @@ extern int snddrvbound;               // set once the IOP driver is running
 extern char snddrvthreadstack[];            // the sound thread's stack
 // Descriptive name: The sound thread's id.
 extern int snddrvthreadid;               // the sound thread
-// Descriptive name: SSX 3 (descriptive): snddrvthreadparam at 0x0050AC80.
-extern struct ThreadParam snddrvthreadparam; // its parameters
-// Descriptive name: SSX 3 (descriptive): snddrvsemaparam at 0x0050ACB0.
-extern struct SemaParam snddrvsemaparam;  // its semaphore's parameters
-// Descriptive name: SSX 3 (descriptive): snddrvinitcmd at 0x0050ACC8.
-extern SNDDRVINITCMD snddrvinitcmd;
-// Descriptive name: The SIF command handler table.
-extern char snddrvsifhandlers[];            // the SIF command handler table
-// Descriptive name: The data given to the sound driver's SIF command handler.
-extern char snddrvsifdata[];            // the data passed to our handler
 extern char D_003B9138[];            // the IOP modules' names, for the module path and for the host
 extern char D_003B9148[];
 extern char D_003B9178[];
@@ -220,8 +210,6 @@ extern SNDDRVSOURCE sndspkrlayout5swapped[4];   // the same with render mode bit
 // Descriptive name: SSX 3 (descriptive): snddrvlastdma at 0x0044E178.
 extern int snddrvlastdma;               // the last SIF transfer
 extern char* sndlibauthor;             // the library's author string (SSX 3's sndlibauthor)
-// Descriptive name: SSX 3 (descriptive): snddrvmutexparam at 0x0050ACE0.
-extern struct SemaParam snddrvmutexparam;  // the mutex's parameters
 
 int SNDPLATFORM_init(void);
 int SNDPLATFORM_outputcaps(void);
