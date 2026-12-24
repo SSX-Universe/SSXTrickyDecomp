@@ -4,8 +4,7 @@
 #include "ui/uidef.h"
 #include "_Unknown/tu_0026D1C0.h"
 
-// cFE3DWidget. Descriptive file name. The files that use a widget outside the front end (ui/overlayman has a progress bar)
-// include it without the list operators of ui/uilistops.h and fe/fe3dwgroup.h: retail has no names of those in their .rodata.
+// cFE3DWidget. Descriptive file name.
 
 class cFE3DState;
 

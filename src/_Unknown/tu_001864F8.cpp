@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "video/videomodule.h"
 #include "main/gamedata.h"
