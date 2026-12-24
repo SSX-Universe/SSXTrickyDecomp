@@ -251,7 +251,7 @@ void cAI::func_00111108(int load, int restart)
     cEventPath* path = gPaths.getMainPath();
     int offset = (6 - NumberOfRidersAllocated) / 2;
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
-        Boarders[i]->func_00122D68();
+        Boarders[i]->clearHighlights();
         Boarders[i]->setPaths(path, gPaths.getStartPath(i + offset));
         Boarders[i]->initAlways();
         cBxCamera* camera = Boarders[i]->getViewCamera();
