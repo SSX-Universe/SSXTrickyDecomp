@@ -158,35 +158,35 @@ void cReplayControlOverlay::updateOverlay()
         }
     }
     if (held & PAD_RJOY_UP) {
-        if (getReplayCameraMode() == 8) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
             if (held & PAD_LSHIFT) {
-                moveReplayCamera(6, 1.0f);
+                moveReplayCamera(kReplayCamera_ZoomIn, 1.0f);
             } else {
-                moveReplayCamera(2, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnUp, 1.0f);
             }
         }
     } else if (held & PAD_RJOY_DOWN) {
-        if (getReplayCameraMode() == 8) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
             if (held & PAD_LSHIFT) {
-                moveReplayCamera(7, 1.0f);
+                moveReplayCamera(kReplayCamera_ZoomOut, 1.0f);
             } else {
-                moveReplayCamera(3, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnDown, 1.0f);
             }
         }
     } else if (held & PAD_RJOY_LEFT) {
-        if (getReplayCameraMode() == 8) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
             if (held & PAD_LSHIFT) {
-                moveReplayCamera(8, 1.0f);
+                moveReplayCamera(kReplayCamera_Closer, 1.0f);
             } else {
-                moveReplayCamera(0, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnLeft, 1.0f);
             }
         }
     } else if (held & PAD_RJOY_RIGHT) {
-        if (getReplayCameraMode() == 8) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
             if (held & PAD_LSHIFT) {
-                moveReplayCamera(9, 1.0f);
+                moveReplayCamera(kReplayCamera_Farther, 1.0f);
             } else {
-                moveReplayCamera(1, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnRight, 1.0f);
             }
         }
     } else {
@@ -345,7 +345,7 @@ void cReplayControlOverlay::updateOverlay()
                 playMoveSound();
                 gpBXAudio->PlayReplayCameraChange();
                 nextReplayCamera(1);
-                if (!FullControls && getReplayCameraMode() == 8) {
+                if (!FullControls && getReplayCameraMode() == kCameraMode_Manual) {
                     nextReplayCamera(1);
                 }
                 cAppMan::TheAppMan->Game->Replay->updateCameraCut(
@@ -355,9 +355,9 @@ void cReplayControlOverlay::updateOverlay()
                     playMoveSound();
                     cAppMan::TheAppMan->Game->Replay->applyCamera();
                     if (pressed & PAD_DPAD_RIGHT) {
-                        moveReplayCamera(4, 1.0f);
+                        moveReplayCamera(kReplayCamera_NextRider, 1.0f);
                     } else {
-                        moveReplayCamera(5, 1.0f);
+                        moveReplayCamera(kReplayCamera_PreviousRider, 1.0f);
                     }
                     gWorldTriggerManager->Update();
                     gpBXAudio->UpdateCrowdAnticipation(cAppMan::TheAppMan->Game->CurrentView);
@@ -461,7 +461,7 @@ void cReplayControlOverlay::updateOverlay()
             }
         }
     }
-    if ((held & REPLAY_CAMERA_STICK) && FullControls && getReplayCameraMode() == 8) {
+    if ((held & REPLAY_CAMERA_STICK) && FullControls && getReplayCameraMode() == kCameraMode_Manual) {
         cAppMan::TheAppMan->Game->Replay->updateCameraCut(
             cAppMan::TheAppMan->Game->Replay->PlaybackTick);
     }
@@ -718,28 +718,28 @@ void cReplayControlOverlay::drawStateText()
         if (PanelMoving || PanelSize) {
             int text;
             switch (getReplayCameraMode()) {
-            case 1:
+            case kCameraMode_Reverse:
                 text = kOVCameraReverse;
                 break;
-            case 2:
+            case kCameraMode_Board:
                 text = kOVCameraBoard;
                 break;
-            case 8:
+            case kCameraMode_Manual:
                 text = kOVCameraManual;
                 break;
-            case 5:
+            case kCameraMode_ChaseFar:
                 text = kOVCameraChaseFar;
                 break;
-            case 6:
+            case kCameraMode_ChaseOverHead:
                 text = kOVCameraChaseOverHead;
                 break;
-            case 3:
+            case kCameraMode_ChaseEyes:
                 text = kOVCameraChaseEyes;
                 break;
-            case 7:
+            case kCameraMode_Demo:
                 text = kOVCameraDemo;
                 break;
-            case 10:
+            case kCameraMode_ManualTarget:
                 text = -1;
                 break;
             default:
