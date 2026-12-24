@@ -1,17 +1,23 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#include "string.h"
-#include <stdio.h>
 #ifdef SKIP_ASM
 #include "ai/motionstates.h"
 #include "sound/bxaudio.h"
-#include "fe/fe3dstatemcoverlay.h"
-#include "fe/fe3dmenu.h"
-#include "fe/fe3dsound.h"
-#include "fe/fe3dscene.h"
-#include "render/ps2graphicsman.h"
-#include "main/gamedata.h"
 #include "bx/appman.h"
+#include "render/ps2graphicsman.h"
+#include "main/memcard.h"
+#include "ui/resultsoverlay.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dtextentry.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dstatemcoverlay.h"
+#endif
+#include "string.h"
+#include <stdio.h>
+#ifdef SKIP_ASM
+#include "fe/fe3dmenu.h"
+#include "main/gamedata.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"

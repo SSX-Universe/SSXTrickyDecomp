@@ -2,19 +2,27 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "sound/bxaudio.h"
+#include "video/videostreamman.h"
+#include "render/ps2graphicsman.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dtextentry.h"
+#include "fe/fe3dstates_options.h"
+#include "main/memcard.h"
 #endif
 #ifdef SKIP_ASM
 #pragma implementation "fe3dstates_options.h"
 #endif
 #include "fe/fe3dstates_options.h"
-#include "fe/fe3dsound.h"
 #include "fe/fe3dstatemcoverlay.h"
-#include "fe/fe3dtextentry.h"
 #include "realmem.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "_Unknown/tu_001F8C98.h"
-#include "render/ps2graphicsman.h"
 #include "main/gamedata.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"

@@ -17,7 +17,7 @@
 #include "render/lightman.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "render/ps2graphicsman.h"
 #include "ui/basiccolours.h"
 #include "ui/overlaycolours.h"

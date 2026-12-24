@@ -13,7 +13,7 @@
 #include "render/lightmangeneric.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "main/game.h"
 #include "_Unknown/tu_001FECC8.h"
 #endif

@@ -8,6 +8,7 @@
 #include "main/game.h"
 #endif
 #include "render/bxps2tex.h"
+#include "render/ps2drawstateman.h"
 #include "render/dmautil.h"
 #include "string.h"
 #include "sort.h"

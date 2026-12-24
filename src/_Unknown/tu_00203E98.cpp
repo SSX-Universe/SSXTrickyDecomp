@@ -6,7 +6,7 @@
 #include "ai/boardercache.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "ai/boardermodel.h"
 #include "math/eamath.h"
 #include "math/matrix.h"

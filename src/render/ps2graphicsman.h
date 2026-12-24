@@ -4,7 +4,7 @@
 #include "render/graphicsman.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 
 // The PS2 graphics manager (0x1DA0 bytes, tag "PS2GraphicsMan"). Only the members used by decompiled code are
 // declared. Names are SSX 3's (PSP names) for the members and methods that do the same job there; the virtuals are

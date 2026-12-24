@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "render/ps2graphicsman.h"
+#endif
 #include "render/dmautil.h"
 #include "string.h"
 #include "eeregs.h"

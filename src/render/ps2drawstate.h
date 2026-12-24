@@ -3,12 +3,12 @@
 
 // Descriptive file name.
 
-// The state of one GS draw call that the draw state manager (render/bxps2tex.h) compares and caches (0x1C bytes; the
+// The state of one GS draw call that the draw state manager (render/ps2drawstateman.h) compares and caches (0x1C bytes; the
 // vtable pointer is at 0x18, its one virtual resets the state). Only the offsets are known. Which members are
 // bit-fields shows in the order the compiler stores them against the bool flags (they do not alias, plain bytes do).
 class tPS2DrawState {
 public:
-    virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA (inline, render/ps2drawstate_inline.h)
+    virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA (inline: retail has it in render/bxps2tex and render/ps2graphicsman)
     /* 0x00 */ unsigned long* Unknown00; // the packet that sets the shader up, 0 for none
     /* 0x04 */ unsigned short Unknown04;
     /* 0x06 */ int Unknown06 : 16;
@@ -27,5 +27,26 @@ public:
     /* 0x16 */ unsigned int Unknown16 : 8;
     /* 0x17 */ unsigned int Unknown17 : 8;
 };
+
+inline void tPS2DrawState::func_001C71B0()
+{
+    Unknown0F = 3;
+    Unknown12 = 1;
+    Unknown13 = 2;
+    Unknown06 = 12;
+    Unknown0E = 0;
+    Unknown04 = 0;
+    Unknown10 = 0;
+    Unknown00 = 0;
+    Unknown11 = 0;
+    Unknown14 = 0;
+    Unknown15 = 0;
+    Unknown0C = 0;
+    Unknown16 = 0;
+    Unknown17 = 0;
+    Unknown0D = 0;
+    Unknown08 = -1;
+    Unknown0A = -1;
+}
 
 #endif /* RENDER_PS2DRAWSTATE_H */

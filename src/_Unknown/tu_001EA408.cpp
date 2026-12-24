@@ -1,10 +1,12 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "render/ps2graphicsman.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "tu_001EA408.h"
 #include "_Unknown/tu_001EA408.h"
-#include "bx/appman.h"
 #include "render/dmautil.h"
-#include "render/ps2graphicsman.h"
 #include "eekernel.h"
 #include "eeregs.h"
 #include "libgraph.h"

@@ -7,7 +7,7 @@
 #include "render/fogman.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "math/vu0micro.h"
