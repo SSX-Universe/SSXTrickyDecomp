@@ -751,12 +751,11 @@ void cAIUnknown3211A8::loadRaceBanks(int immediate)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", loadBank__16cAIUnknown3211A8ii);
 #ifdef SKIP_ASM
-// 88.8%, see doc/problematic_functions.md
 void cAIUnknown3211A8::loadBank(int index, int immediate)
 {
     if (immediate) {
         Entries[index].load(index);
-    } else if (!Pending[index] && !Entries[index].Header) {
+    } else if (!Pending[index] && !Entries[index].isLoaded()) {
         Entries[index].startLoad(&File, index);
         Pending[index] = 1;
     }
