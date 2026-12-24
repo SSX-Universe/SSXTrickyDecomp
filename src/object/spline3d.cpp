@@ -95,7 +95,7 @@ int cSplineCursor::isVisible()
     // Retail makes the smallest corner first, which needs the names (21.1% without).
     t4Vector min(spline->BoundMin, 1.0f);
     t4Vector max(spline->BoundMax, 1.0f);
-    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE;
 }
 #endif
 
@@ -183,7 +183,8 @@ INCLUDE_ASM("object/spline3d", isVisible__C15tAIUnknownRef80);
 // Is any of the segment's box in view? Retail passes the smallest corner twice.
 int tAIUnknownRef80::isVisible() const
 {
-    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(BoundMin, 1.0f), t4Vector(BoundMin, 1.0f)) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(BoundMin, 1.0f),
+            t4Vector(BoundMin, 1.0f)) != GM_CLIPCODE_OUTSIDE;
 }
 #endif
 

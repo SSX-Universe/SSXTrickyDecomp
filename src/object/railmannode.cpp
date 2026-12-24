@@ -365,7 +365,7 @@ INCLUDE_ASM("object/railmannode", render__11cRollerNode);
 void cRollerNode::render()
 {
     if (Instance->m_iFlags & 4) {
-        if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(Unknown2A0, Unknown2B0) == 1) {
+        if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(Unknown2A0, Unknown2B0) == GM_CLIPCODE_OUTSIDE) {
             return;
         }
         tLightMats lights;
@@ -1432,7 +1432,8 @@ void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int fl
             scroll = 0;
         }
     }
-    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+            t4Vector(Instance->m_fvMax, 1.0f)) != GM_CLIPCODE_OUTSIDE) {
         graphics->RenderModel(model,
                               reinterpret_cast<const tMaterialBlockRecord*>(materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, scroll);
@@ -1574,7 +1575,8 @@ INCLUDE_ASM("object/railmannode", render__8cTexFlip);
 void cTexFlip::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+            t4Vector(Instance->m_fvMax, 1.0f)) != GM_CLIPCODE_OUTSIDE) {
         setupMaterialRecords();
         graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock),
@@ -2018,7 +2020,7 @@ INCLUDE_ASM("object/railmannode", render__10cFenceNode);
 void cFenceNode::render()
 {
     if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
-        t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+        t4Vector(Instance->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
         return;
     }
     t4Matrix transform = Instance->m_fmTransform.scale(t4Vector(DrawScale, 1.0f));
@@ -2180,7 +2182,7 @@ INCLUDE_ASM("object/railmannode", render__9cFlagNode);
 void cFlagNode::render()
 {
     if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
-        t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+        t4Vector(Instance->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
         return;
     }
     t4Matrix transform = Instance->m_fmTransform.scale(t4Vector(DrawScale, 1.0f));
@@ -2490,7 +2492,8 @@ INCLUDE_ASM("object/railmannode", render__13cCrowdBoxNode);
 void cCrowdBoxNode::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+            t4Vector(Instance->m_fvMax, 1.0f)) != GM_CLIPCODE_OUTSIDE) {
         graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&Materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, 0);
@@ -2817,7 +2820,8 @@ void cMeshAnimNode::render()
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (!WasInView) {
-        if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+        if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+                t4Vector(Instance->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
             return;
         }
     }

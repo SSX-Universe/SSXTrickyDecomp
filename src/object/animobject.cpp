@@ -51,7 +51,7 @@ inline bool cAnimObjectNode::isInView()
 {
     t4Vector min(Instance->m_fvMin, 1.0f);
     t4Vector max(Instance->m_fvMax, 1.0f);
-    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE;
 }
 #endif
 

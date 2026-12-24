@@ -2030,9 +2030,9 @@ static inline int clipBox(const t4Vector& min, const t4Vector& max, const t4Matr
     int vi1;
     int vi2;
     vu0Micro320(min, max, matrix, vi1, vi2);
-    int result = 1;
+    int result = GM_CLIPCODE_OUTSIDE;
     if (vi2 == 0) {
-        result = vi1 != 0 ? 2 : 0;
+        result = vi1 != 0 ? GM_CLIPCODE_CROSSING : GM_CLIPCODE_INSIDE;
     }
     return result;
 }

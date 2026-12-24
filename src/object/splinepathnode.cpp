@@ -248,7 +248,7 @@ void cSplinePathNode::render()
     for (int i = 0; i < NumPoses; i++) {
         t4Vector min = Unknown80 + Poses[i].Position;
         t4Vector max = Unknown90 + Poses[i].Position;
-        if (graphics->ClipBoxToView(min, max) != 1) {
+        if (graphics->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE) {
             t4Matrix transform = t4Matrix::Identity;
             rotateMatrix(transform, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Poses[i].Rotation.Vector.Z);
             rotateMatrix(transform, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.Y);

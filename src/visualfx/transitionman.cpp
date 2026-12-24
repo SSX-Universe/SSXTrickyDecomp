@@ -12,8 +12,8 @@ cTransitionMan::cTransitionMan()
 {
     Active = 0;
     Squeezed = 0;
-    Phase = 3;
-    Type = 4;
+    Phase = kTransitionPhase_Done;
+    Type = kTransition_None;
 }
 #endif
 
@@ -26,15 +26,15 @@ void cTransitionMan::update()
     }
     Time += 1.0f / 60.0f;
     switch (Type) {
-    case 0:
+    case kTransition_Squeeze:
         Format = OldFormat;
         if (Time >= InTime) {
             Format.mfTVYOffset = YOffset.Target;
             Format.mfTVYScale = YScale.Target;
             Format.mfXAspectAdjust = XAspect.Target;
             Format.mfYAspectAdjust = YAspect.Target;
-            Phase = 3;
-            Type = 4;
+            Phase = kTransitionPhase_Done;
+            Type = kTransition_None;
             Active = 0;
         } else {
             float part = Time / InTime;
@@ -45,15 +45,15 @@ void cTransitionMan::update()
         }
         cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
         break;
-    case 1:
+    case kTransition_Restore:
         Format = OldFormat;
         if (Time >= OutTime) {
             Format.mfTVYOffset = YOffset.Target;
             Format.mfTVYScale = YScale.Target;
             Format.mfXAspectAdjust = XAspect.Target;
             Format.mfYAspectAdjust = YAspect.Target;
-            Phase = 3;
-            Type = 4;
+            Phase = kTransitionPhase_Done;
+            Type = kTransition_None;
             Active = 0;
             Squeezed = 0;
         } else {
@@ -65,28 +65,28 @@ void cTransitionMan::update()
         }
         cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
         break;
-    case 2:
+    case kTransition_Fade:
         switch (Phase) {
-        case 0:
+        case kTransitionPhase_In:
             if (Time >= InTime) {
-                Phase = 1;
+                Phase = kTransitionPhase_Hold;
                 Time -= InTime;
                 Alpha = 1.0f;
             } else {
                 Alpha = Time / InTime;
             }
             break;
-        case 1:
+        case kTransitionPhase_Hold:
             if (Time >= HoldTime) {
-                Phase = 2;
+                Phase = kTransitionPhase_Out;
                 Time -= HoldTime;
             }
             Alpha = 1.0f;
             break;
-        case 2:
+        case kTransitionPhase_Out:
             if (Time >= OutTime) {
-                Phase = 3;
-                Type = 4;
+                Phase = kTransitionPhase_Done;
+                Type = kTransition_None;
                 Time -= OutTime;
                 Active = 0;
                 Alpha = 0.0f;
@@ -104,7 +104,7 @@ INCLUDE_ASM("visualfx/transitionman", renderFade__14cTransitionMan);
 #ifdef SKIP_ASM
 void cTransitionMan::renderFade()
 {
-    if (Active && Type == 2) {
+    if (Active && Type == kTransition_Fade) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->PushView();
         graphics->PushDrawState();
@@ -114,7 +114,7 @@ void cTransitionMan::renderFade()
         graphics->SetDrawLayer(0x13);
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-        graphics->SetBlendMode(Unknown78);
+        graphics->SetBlendMode(BlendMode);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(Alpha, Colour);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
@@ -130,7 +130,7 @@ void startSqueeze(cTransitionMan* obj, float value)
 {
     int restoring = 0;
     if (obj->Squeezed) {
-        if (!obj->Active || obj->Type != 1) {
+        if (!obj->Active || obj->Type != kTransition_Restore) {
             return;
         }
         restoring = 1;
@@ -139,8 +139,8 @@ void startSqueeze(cTransitionMan* obj, float value)
         obj->stop();
     }
     obj->InTime = value;
-    obj->Phase = 0;
-    obj->Type = 0;
+    obj->Phase = kTransitionPhase_In;
+    obj->Type = kTransition_Squeeze;
     obj->Active = 1;
     obj->Squeezed = 1;
     obj->Time = 0.0f;
@@ -190,14 +190,14 @@ void cTransitionMan::startRestore(float value)
     if (!Squeezed) {
         return;
     }
-    if (Active && Type != 0) {
-        if (Type == 2) {
+    if (Active && Type != kTransition_Squeeze) {
+        if (Type == kTransition_Fade) {
             return;
         }
         stop();
     }
-    Type = 1;
-    Phase = 2;
+    Type = kTransition_Restore;
+    Phase = kTransitionPhase_Out;
     Active = 1;
     OutTime = value;
     Time = 0.0f;
@@ -243,15 +243,15 @@ INCLUDE_ASM("visualfx/transitionman", startFade__FP14cTransitionManRC4tRGBfffi);
 void startFade(cTransitionMan* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
 {
     if (!obj->Active) {
-        obj->Type = 2;
+        obj->Type = kTransition_Fade;
         obj->Active = 1;
         obj->InTime = inTime;
         obj->HoldTime = holdTime;
         obj->OutTime = outTime;
         obj->Time = 0.0f;
-        obj->Phase = 0;
+        obj->Phase = kTransitionPhase_In;
         obj->Colour = colour;
-        obj->Unknown78 = value;
+        obj->BlendMode = value;
     }
 }
 #endif
@@ -268,10 +268,10 @@ INCLUDE_ASM("visualfx/transitionman", stop__14cTransitionMan);
 void cTransitionMan::stop()
 {
     switch (Type) {
-    case 0:
-    case 1:
+    case kTransition_Squeeze:
+    case kTransition_Restore:
         break;
-    case 2:
+    case kTransition_Fade:
     case 3:
         Active = 0;
         break;
