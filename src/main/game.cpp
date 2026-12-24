@@ -926,38 +926,20 @@ INCLUDE_ASM("main/game", __tf16cVideoLoadModule);
 INCLUDE_ASM("main/game", setColour__14cUnknown337FE8RC4tRGB);
 
 INCLUDE_ASM("main/game", func_00181A58__Fv);
-#ifdef SKIP_ASM
-void func_00181A58()
-{
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181A60__Fv);
-#ifdef SKIP_ASM
-void func_00181A60()
-{
-}
-#endif
 
 INCLUDE_ASM("main/game", __tf21cReplayEndRaceHandler);
 
-void func_00181AB8()
-{
-}
+INCLUDE_ASM("main/game", func_00181AB8__Fv);
 
-void func_00181AC0()
-{
-}
+INCLUDE_ASM("main/game", func_00181AC0__Fv);
 
-void func_00181AC8()
-{
-}
+INCLUDE_ASM("main/game", func_00181AC8__Fv);
 
 INCLUDE_ASM("main/game", func_00181AD0);
 
-void func_00181B20()
-{
-}
+INCLUDE_ASM("main/game", func_00181B20__Fv);
 
 INCLUDE_ASM("main/game", func_00181B28);
 

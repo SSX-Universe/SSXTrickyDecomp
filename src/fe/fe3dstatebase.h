@@ -1,13 +1,25 @@
 #ifndef FE_FE3DSTATEBASE_H
 #define FE_FE3DSTATEBASE_H
 
+#include "ui/uilistops.h"
+#include "fe/fe3dwidget.h"
+
+// Descriptive file name (the real one isn't known). fe/fe3dscene.h includes this: every file with cFE3DScene's type name in
+// retail has those of the operators up to cListFE3DSetActiveDefaultStartDataOp in front of it.
+
+// Operators the front end runs over its widgets. Each calls one virtual slot of the widget on every node.
+class cListFE3DUpdateActivityOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode)
+    {
+        static_cast<cFE3DWidget*>(pNode)->updateActivity();
+        return 0;
+    }
+};
+
 #include "ui/fe3dgroup.h"
 
-// Descriptive file name (the real one isn't known). fe/fe3dwgroup.h includes this between its list
-// operators, where retail's order puts it: include fe/fe3dstate.h.
-
 class cFE3DWGroup;
-class cFE3DWidget;
 class cFE3DMenu;
 struct tOverlayRecord;
 
@@ -167,6 +179,16 @@ public:
     /* 0x48 */ cFE3DMenu* Unknown48;
     /* 0x4C */ cFE3DWidget* Unknown4C;
     /* 0x50 */ int Unknown50;
+};
+
+// An operator the menu runs over its entries (fe/fe3dmenu).
+class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode)
+    {
+        static_cast<cFE3DThing*>(pNode)->setActiveDefaultStartData();
+        return 0;
+    }
 };
 
 #endif /* FE_FE3DSTATEBASE_H */

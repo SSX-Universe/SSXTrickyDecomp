@@ -3,6 +3,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
+#include "ai/boardermodel.h"
 #include "_Unknown/tu_00201B50.h"
 #include "fe/fe3dcharacter.h"
 #include "ai/ai.h"

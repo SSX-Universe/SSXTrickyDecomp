@@ -128,6 +128,8 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
+extern int D_0032DE88; // the current track number
+
 // Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints around
 // them in another order than for ints.
 enum tCourseId { COURSE_NONE = 13 }; // one more than the last course

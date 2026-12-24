@@ -395,7 +395,7 @@ typedef struct SNDMIDISTATE {
     /* 0x7C0 */ int lasthandle;
 } SNDMIDISTATE;
 
-extern SNDSTREAMCHANNEL* sndss[]; // the streams
+extern SNDSTREAMCHANNEL* sndss[32]; // the streams; SNDSYS_setopts allows 32
 extern SNDMIDISTATE sndms;
 extern int lastpartial; // the last partial a note was given
 
@@ -418,7 +418,7 @@ static inline SNDGLOBALSTATE* getSndGlobals()
     return &sndgs;
 }
 
-extern SNDPACKETCHAN* sndpps[]; // the packet players' channels
+extern SNDPACKETCHAN* sndpps[32]; // the packet players' channels, one for each stream
 extern int lasthandle;              // the count in the high bytes of the last handle given out
 extern short sndvoicereserved[];          // the channels SNDVOICEI_alloc has picked so far
 extern unsigned char sndcents[];  // the fractional semitone steps iSNDdetunetolinear scales by

@@ -233,3 +233,9 @@ void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "sndmix.h"
+
+SNDFXDELAY sndfxdelaylines[11] = { { 0 } };
+int sndfxnumdelays[3] = { 0 };

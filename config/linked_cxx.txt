@@ -12,11 +12,11 @@ _Unknown/tu_001C08A8
 render/bxps2ds
 render/fogman
 util/courseresolve
+_Unknown/tu_0025EC60
 _Unknown/tu_002401A0
 _Unknown/tu_00250428
 _Unknown/tu_001F1520
 _Unknown/tu_00161720
-_Unknown/tu_0020D928
 _Unknown/unk_002FB528
 bx/core/hashname
 _Unknown/tu_00203E88
@@ -26,8 +26,6 @@ _Unknown/tu_0022E4E0
 _Unknown/tu_002714C0
 _Unknown/unk_00106DC0
 _Unknown/unk_001790B0
-_Unknown/unk_00186BA8
-_Unknown/unk_00265ED0
 bx/core/logprint
 sound/ps2soundman
 realcore/file/cmn/stream
@@ -183,9 +181,14 @@ _Unknown/tu_002E4510
 _Unknown/tu_002C3730
 snd/mix/smixer
 _Unknown/tu_002D65F0
+_Unknown/tu_001FF6F0
+sound/sndplayopts
+sound/monitor
+_Unknown/tu_0019C788
 _Unknown/tu_00203E98
 bx/blockman
 intersect/treedef
+_Unknown/tu_0022E550
 _Unknown/tu_00166840
 _Unknown/tu_00168360
 _Unknown/tu_00157DA0

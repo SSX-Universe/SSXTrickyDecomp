@@ -715,3 +715,7 @@ void func_002BC788(void)
     D_00348DC4 = 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+int D_003488FC = 0; // iSPCH_AddEvent is running
+int D_00348900 = 0; // SPCH_Play is running

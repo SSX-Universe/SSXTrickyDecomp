@@ -386,3 +386,9 @@ int SNDseqstop(int handle)
     return -1;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "snd_internal.h"
+
+int lastpartial = 0;
+SNDMIDISTATE sndms = { { { 0 } } };

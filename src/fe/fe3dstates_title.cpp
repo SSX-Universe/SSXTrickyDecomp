@@ -4,6 +4,7 @@
 #include "gamedelete.h"
 #endif
 #include "fe/fe3dstates_title.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
 #include "fe/fe3dtextentry.h"

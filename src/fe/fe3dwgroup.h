@@ -2,33 +2,13 @@
 #define FE_FE3DWGROUP_H
 
 #include "bx/appman.h"
+#include "fe/fe3dstatebase.h"
 #include "render/ps2graphicsman.h"
 
 // Descriptive file name. Included by fe/fe3dstate.h, after cFE3DWidget; don't include it directly. Like ui/uilistops.h it has
 // no #pragma interface, and its classes stand in the reverse of the copies' order.
 
-// Operators the front end runs over its widgets. Each calls one virtual slot of the widget on every node.
-class cListFE3DUpdateActivityOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode)
-    {
-        static_cast<cFE3DWidget*>(pNode)->updateActivity();
-        return 0;
-    }
-};
-
-#include "fe/fe3dstatebase.h"
-
-// An operator the menu runs over its entries (fe/fe3dmenu).
-class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode)
-    {
-        static_cast<cFE3DThing*>(pNode)->setActiveDefaultStartData();
-        return 0;
-    }
-};
-
+// More operators the front end runs over its widgets.
 class cListFE3DFormatOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)

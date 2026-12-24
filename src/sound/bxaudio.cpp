@@ -42,12 +42,10 @@ extern int D_0032DE88; // the current track number
 // Descriptive name: The application tick of the last punch sound.
 extern int gLastPunchSoundTick; // the app's tick (Unknown10) of the last punch sound
 extern float D_0034306C;
-int GetVolumeControl(int); // unnamed
 tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const char* surface, const char* sound); // unnamed
 int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
 int func_0021A6A8(cBoarder* rider); // unnamed: defined below
-int func_0020D928(int, int); // unnamed
 void SayEventStart(cBXAudio* audio); // unnamed
 void FreeNarratorBreakpoints(cBXAudio* audio); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
@@ -70,6 +68,13 @@ static inline void applyDuck(cBXAudio* audio, int control, float level)
     audio->mSoundVolume[control].appliedVolume = audio->mSoundVolume[control].curVolume * level;
 }
 
+// A curve of four points, in rising order of input.
+struct tSoundCurve {
+    /* 0x0 */ short In[4];
+    /* 0x8 */ short Out[4];
+};
+extern tSoundCurve D_00343098[];
+
 INCLUDE_RODATA("sound/bxaudio", D_0039E970);
 
 INCLUDE_RODATA("sound/bxaudio", D_0039E988);
@@ -85,6 +90,54 @@ INCLUDE_RODATA("sound/bxaudio", D_0039E9F0);
 INCLUDE_RODATA("sound/bxaudio", D_0039EA08);
 
 INCLUDE_RODATA("sound/bxaudio", D_0039EA20);
+
+INCLUDE_ASM("sound/bxaudio", func_0020D928__Fii);
+
+#ifdef SKIP_ASM
+// The curve's output for an input, interpolated between its points and held at the ends.
+int func_0020D928(int curve, int input)
+{
+    tSoundCurve* points = &D_00343098[curve];
+    for (int i = 1; i < 4; i++) {
+        if (input >= points->In[i - 1] && input < points->In[i]) {
+            int range = points->In[i] - points->In[i - 1];
+            int height = points->Out[i] - points->Out[i - 1];
+            return points->Out[i - 1] + (input - points->In[i - 1]) * height / range;
+        }
+    }
+    if (input < points->In[0]) {
+        return points->Out[0];
+    }
+    if (input > points->In[3]) {
+        return points->Out[3];
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("sound/bxaudio", GetVolumeControl__Fi);
+#ifdef SKIP_ASM
+// Descriptive name: Returns the volume control that a kind of stream uses.
+int GetVolumeControl(int value)
+{
+    int control = 5;
+    switch (value) {
+    case 0:
+        control = 3;
+        break;
+    case 1:
+        control = 3;
+        break;
+    case 2:
+        control = 1;
+        break;
+    case 3:
+        control = 4;
+        break;
+    }
+    return control;
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 #ifdef SKIP_ASM
@@ -3890,7 +3943,7 @@ void cBXAudio::func_0021E528(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$SSXAUDIO_Init__Fi);
+INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$func_0020D928__Fii);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E640__8cBXAudio);
 
@@ -3993,3 +4046,15 @@ const char* D_00343084 = D_0039EA08;
 const char* D_00343088 = D_0039EA20;
 int D_0034308C = 0;
 int D_00343090 = 0;
+// The curves of func_0020D928.
+tSoundCurve D_00343098[8] = {
+    { { 100, 300, 800, 1200 }, { 22, 60, 100, 127 } },
+    { { 100, 300, 800, 2000 }, { 11, 30, 60, 120 } },
+    { { 200, 400, 550, 800 }, { 33, 70, 100, 127 } },
+    { { 100, 1000, 2000, 4000 }, { 20, 70, 100, 127 } },
+    { { 500, 1000, 1500, 2000 }, { 0, 10, 20, 40 } },
+    { { 10, 60, 200, 300 }, { 0, 127, 100, 0 } },
+    { { 10, 30, 500, 900 }, { 0, 30, 80, 127 } },
+    { { 100, 800, 1200, 1600 }, { 80, 90, 105, 127 } }
+};
+int gLastPunchSoundTick = 0;
