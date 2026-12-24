@@ -61,6 +61,8 @@ void cVideoModule::gainFocus()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_001864F8", D_00388548);
+
 INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot5__12cVideoModule);
 #ifdef SKIP_ASM
 void cVideoModule::unknownSlot5()
