@@ -1,5 +1,4 @@
-// Descriptive file name. The rider's skeletons and models, apart from ai/ai.h: retail has files that use these but have no type
-// name of the rider's states or of the AI manager (animation/boardermodel).
+// Descriptive file name. The rider's skeletons and models, apart from ai/ai.h: animation/boardermodel needs only these.
 #ifndef AI_BOARDERMODEL_H
 #define AI_BOARDERMODEL_H
 
@@ -15,6 +14,20 @@ struct tARGB;
 struct tCharModel;
 
 // One of the skeletons the rider's animations move. All the names of this class and the next are descriptive.
+// The joints of a rider's skeleton that the code asks for by number. Descriptive names, from what is done with each; which
+// side of the body 0 and 1 are isn't known.
+enum tRiderJoint {
+    kRiderJoint_Head = 4,
+    kRiderJoint_Elbow0 = 6,
+    kRiderJoint_Wrist0 = 7,
+    kRiderJoint_Hand0 = 8,
+    kRiderJoint_Elbow1 = 10,
+    kRiderJoint_Wrist1 = 11,
+    kRiderJoint_Hand1 = 12,
+    kRiderJoint_Foot0 = 15,
+    kRiderJoint_Foot1 = 18
+};
+
 class cBoarderSkeleton {
 public:
     cBoarderSkeleton() : Scale(1.0f), PartId(-1), FirstMaskBit(0) {}
@@ -71,7 +84,7 @@ public:
     t4Vector transformHotSpot(int part, int index, t4Matrix* matrices);
     // Blends the bones' matrices of a model and draws it.
     void render(int index);
-    void func_00207E50(int index);
+    void func_00207E50(int index); // hands the morph weights to the graphics manager, which does nothing with them
     // Blends the bones' matrices and draws the most detailed model.
     void drawFullDetail(int index);
     // Gives the other parts the matrices of the bones they hang on.
@@ -108,7 +121,7 @@ public:
         Second.create(second);
     }
 
-    enum { kMaxParts = 17 };
+    enum { kMaxParts = NUM_MODEL_PARTS };
 
     /* 0x0000 */ cMdfMemBank First;
     /* 0x0010 */ cMdfMemBank Second;

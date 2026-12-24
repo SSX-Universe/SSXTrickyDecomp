@@ -388,8 +388,7 @@ INCLUDE_ASM("path/basepath", __tf5cPath);
 
 INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The data stands after the functions, so that the file's start function is named after a function.
 // The ID of each event type in the path data (SSX 3's kEventTypeToUID).
 int kEventTypeToUID[32] = {
     -1, 0, 1, 2, 3, 4, 5, 6,

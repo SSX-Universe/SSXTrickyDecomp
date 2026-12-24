@@ -1120,7 +1120,7 @@ tMIR cFloatMenuItem::input()
     float dir = getButtons(PAD_DPAD_LEFT) ? -1.0f : getButtons(PAD_DPAD_RIGHT) ? 1.0f : 0.0f;
 
     if (dir == AccelDir) {
-        AccelCount = AccelCount + 1.0f;
+        AccelCount += 1.0f;
     } else {
         AccelCount = 0.0f;
         AccelDir = dir;
@@ -1201,7 +1201,7 @@ tMIR cAngleMenuItem::input()
     float dir = getButtons(PAD_DPAD_LEFT) ? -1.0f : getButtons(PAD_DPAD_RIGHT) ? 1.0f : 0.0f;
 
     if (dir == AccelDir) {
-        AccelCount = AccelCount + 1.0f;
+        AccelCount += 1.0f;
     } else {
         AccelCount = 0.0f;
         AccelDir = dir;
@@ -1309,7 +1309,7 @@ tMIR cStringMenuItem::input()
         }
         break;
     case kMenuKeyRight: {
-        int length = func_002FD260(Text);
+        int length = libc__strlen(Text);
         if (Cursor < length - 1) {
             Cursor++;
         } else if (length < Size - 1) {
@@ -1329,7 +1329,7 @@ tMIR cStringMenuItem::input()
         Menu->onChange(this);
         break;
     case 'a': { // square
-        int length = func_002FD260(Text);
+        int length = libc__strlen(Text);
         if (length < Size - 1) {
             Text[length + 1] = 0;
             while (Cursor < length--) {
@@ -1697,7 +1697,7 @@ void cMenu::preRender()
 
     SavedDrawLayer = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0xC);
-    graphics->SetPixelTest(2, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
 }
 #endif
 
@@ -1708,7 +1708,7 @@ void cMenu::postRender()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
 
     graphics->SetDrawLayer(SavedDrawLayer);
-    graphics->SetPixelTest(1, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
 }
 #endif
 
@@ -1721,7 +1721,7 @@ void drawBox(tRect rect, tRGB colour, int)
 
     graphics->SetDrawLayer(0xB);
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(0.8f, colour);
     gShapeRenderer.drawRect(rect);
     tRGB light(bracket(0.0f, colour.R * 1.4f, 1.0f), bracket(0.0f, colour.G * 1.4f, 1.0f),
@@ -1755,7 +1755,7 @@ void cMenu::renderUpArrow(const tRect& rect)
     drawBox(rect, kFocusItemBoxColour, 1);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     gShapeRenderer.setColour(kItemTextColour);
     gShapeRenderer.drawLine(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
     gShapeRenderer.drawLine(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
@@ -1771,7 +1771,7 @@ void cMenu::renderDownArrow(const tRect& rect)
     drawBox(rect, kFocusItemBoxColour, 1);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     gShapeRenderer.setColour(kItemTextColour);
     gShapeRenderer.drawLine(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
     gShapeRenderer.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
@@ -1925,7 +1925,7 @@ void cColorMenuItem::render(tRect rect)
 
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     tRect bar(barX, rect.Y + rect.H - 13, 182, 11);
     tRGB from = *Color;
     tRGB to = *Color;
@@ -1961,7 +1961,7 @@ void cRGBTitleMenuItem::render(tRect rect)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     gShapeRenderer.setColour(*Color);
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     gShapeRenderer.drawRect(tRect(rect.X + rect.W - 33, rect.Y + 4, 23, 23));
 }
 #endif

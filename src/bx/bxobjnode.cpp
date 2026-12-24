@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The order is retail's: its .rodata has the type names of these headers' classes, the last declared first.
+// The match needs this order: .rodata has the type names of these headers' classes, the last declared first.
 #include "gamedelete.h"
 #include "gamevecdelete.h"
 #include "bx/bxobjnode.h"
@@ -16,7 +16,6 @@
 #include "realmem.h"
 #include "object/animobject.h"
 
-// Their definitions: the bucket manager and the sort index counters.
 cBucketMan gBucketMan;
 unsigned int cBxSortObjNode::ObjNodeSortIndex;
 unsigned int cBxSortObjNode::ObjNodeNoSortIndex;
@@ -64,10 +63,9 @@ cBxTypeObjNode::cBxTypeObjNode(const int bucket, cBxReplayFrame* data) : cBxObjN
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxSortObjNodeii);
 #ifdef SKIP_ASM
-// Dead nodes (type 5) are numbered separately from the others.
 cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNode(bucket, type)
 {
-    if (type == 5) {
+    if (type == ATYPE_DEAD) {
         SortIndex = nextNoSortIndex();
     } else {
         SortIndex = nextSortIndex();
@@ -88,10 +86,9 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* data) : cBxType
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D1C8__FR15cControllerNode);
+INCLUDE_ASM("bx/bxobjnode", getAnimObjectNode__FR15cControllerNode);
 #ifdef SKIP_ASM
-// The animated object a controller node is part of.
-cAnimObjectNode& func_0017D1C8(cControllerNode& node)
+cAnimObjectNode& getAnimObjectNode(cControllerNode& node)
 {
     return static_cast<cAnimObjectNode&>(node);
 }
@@ -99,7 +96,7 @@ cAnimObjectNode& func_0017D1C8(cControllerNode& node)
 
 INCLUDE_ASM("bx/bxobjnode", func_0017D1D0__FPv);
 #ifdef SKIP_ASM
-// Nothing calls it. Perhaps the same cast as func_0017D1C8, for a class that begins with its controller node.
+// Nothing calls it. Perhaps the same cast, for a class that begins with its controller node.
 void* func_0017D1D0(void* node)
 {
     return node;
@@ -133,8 +130,8 @@ INCLUDE_ASM("bx/bxobjnode", writeSortIndices__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::writeSortIndices()
 {
-    write(reinterpret_cast<const char*>(&cBxSortObjNode::ObjNodeSortIndex), 4);
-    write(reinterpret_cast<const char*>(&cBxSortObjNode::ObjNodeNoSortIndex), 4);
+    write(reinterpret_cast<const char*>(&cBxSortObjNode::ObjNodeSortIndex), sizeof(cBxSortObjNode::ObjNodeSortIndex));
+    write(reinterpret_cast<const char*>(&cBxSortObjNode::ObjNodeNoSortIndex), sizeof(cBxSortObjNode::ObjNodeNoSortIndex));
 }
 #endif
 
@@ -142,8 +139,8 @@ INCLUDE_ASM("bx/bxobjnode", readSortIndices__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::readSortIndices()
 {
-    read(reinterpret_cast<char*>(&cBxSortObjNode::ObjNodeSortIndex), 4);
-    read(reinterpret_cast<char*>(&cBxSortObjNode::ObjNodeNoSortIndex), 4);
+    read(reinterpret_cast<char*>(&cBxSortObjNode::ObjNodeSortIndex), sizeof(cBxSortObjNode::ObjNodeSortIndex));
+    read(reinterpret_cast<char*>(&cBxSortObjNode::ObjNodeNoSortIndex), sizeof(cBxSortObjNode::ObjNodeNoSortIndex));
 }
 #endif
 
@@ -194,10 +191,10 @@ void cBucketMan::purge()
 
 INCLUDE_ASM("bx/bxobjnode", add__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
-// Links a node in at the front of the main list of a bucket, or of its waiting list while flag 1 is set.
+// Links a node in at the front of the main list of a bucket, or of its waiting list if the bucket is sorted.
 void cBucketMan::add(cBxObjNode* node, const int bucket)
 {
-    if (Buckets[bucket].Flags & 1) {
+    if (Buckets[bucket].Flags & tBucketHeader::kSorted) {
         node->Next = Buckets[bucket].AddHead.Next;
         Buckets[bucket].AddHead.Next->Prev = node;
         node->Prev = &Buckets[bucket].AddHead;
@@ -285,7 +282,7 @@ void cBucketMan::moveToBucket(cBxObjNode* node, int bucket)
 
 INCLUDE_ASM("bx/bxobjnode", moveBucket__10cBucketManii);
 #ifdef SKIP_ASM
-// Moves every node of fromBucket to bucket, then merges the bucket if it is collecting new nodes.
+// Moves every node of fromBucket to bucket, and sorts them in if the bucket is sorted.
 void cBucketMan::moveBucket(int bucket, int fromBucket)
 {
     cBxObjNode* node = first(fromBucket);
@@ -295,7 +292,7 @@ void cBucketMan::moveBucket(int bucket, int fromBucket)
         add(node, bucket);
         node = nextNode;
     }
-    if (Buckets[bucket].Flags & 1) {
+    if (Buckets[bucket].Flags & tBucketHeader::kSorted) {
         mergeBucket(bucket);
     }
 }
@@ -303,7 +300,7 @@ void cBucketMan::moveBucket(int bucket, int fromBucket)
 
 INCLUDE_ASM("bx/bxobjnode", first__10cBucketMani);
 #ifdef SKIP_ASM
-// Returns the first node in a bucket's main list, or 0 when the list is empty.
+// The first node of a bucket, or 0 if it's empty.
 cBxObjNode* cBucketMan::first(int bucket)
 {
     cBxObjNode* n = Buckets[bucket].Head.Next;
@@ -365,7 +362,7 @@ cBxObjNode* cBucketMan::addnext(cBxObjNode* node, const int bucket)
 
 INCLUDE_ASM("bx/bxobjnode", updateBucket__10cBucketMani);
 #ifdef SKIP_ASM
-// Each node may remove itself while updating, so the next node is fetched first.
+// A node may delete itself in update, so the next one is taken first.
 void cBucketMan::updateBucket(int bucket)
 {
     cBxObjNode* node = first(bucket);
@@ -389,7 +386,6 @@ void cBucketMan::renderBucket(int bucket)
 
 INCLUDE_ASM("bx/bxobjnode", purgeBucket__10cBucketMani);
 #ifdef SKIP_ASM
-// Deletes every node in the bucket.
 void cBucketMan::purgeBucket(int bucket)
 {
     cBxObjNode* node = first(bucket);
@@ -405,13 +401,12 @@ INCLUDE_ASM("bx/bxobjnode", setsortflag__10cBucketMani);
 #ifdef SKIP_ASM
 void cBucketMan::setsortflag(int bucket)
 {
-    Buckets[bucket].Flags |= 1;
+    Buckets[bucket].Flags |= tBucketHeader::kSorted;
 }
 #endif
 
 INCLUDE_ASM("bx/bxobjnode", limitBucket__10cBucketManii);
 #ifdef SKIP_ASM
-// Deletes the nodes with the lowest section ids until fewer than count nodes are left in the bucket.
 void cBucketMan::limitBucket(int bucket, int count)
 {
     int numNodes;

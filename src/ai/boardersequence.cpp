@@ -385,7 +385,7 @@ INCLUDE_ASM("ai/boardersequence", createAnim__14tAnimBankEntryi);
 #ifdef SKIP_ASM
 tSequenceAnim* tAnimBankEntry::createAnim(int anim)
 {
-    tSequenceAnim* result = new ("SkelAnim", 0xC0000000) tSequenceAnim;
+    tSequenceAnim* result = new ("SkelAnim", MEMF_POOL | MEMF_ZERO) tSequenceAnim;
     result->setData(&Records[anim], TrackOffsets, TrackData);
     return result;
 }
@@ -398,7 +398,7 @@ void tAnimBankEntry::load(int index)
     if (!Header) {
         char path[128];
         sprintf(path, "|data/char/%s.afl", kAnimBankNames[index]);
-        void* packed = REAL__loadfileadr_(path, 0x10);
+        void* packed = REAL__loadfileadr_(path, MEMF_FROMTOP);
         char* data = Bank->allocate(REAL__unpacksize_wrapper_(packed));
         REAL__unpack_wrapper_(packed, data);
         setData(data);
@@ -421,7 +421,7 @@ void tAnimBankEntry::startLoad(cAsyncBigFile* file, int index)
 {
     char path[128];
     sprintf(path, "|data/char/%s.afl", kAnimBankNames[index]);
-    Request = file->requestFile(path, 0x10, 0, 0);
+    Request = file->requestFile(path, MEMF_FROMTOP, 0, 0);
 }
 #endif
 
@@ -560,7 +560,7 @@ void cAnimBankMan::loadMode(int mode, int immediate, int* list, int count)
     reset();
     Mode = mode;
     if (!immediate) {
-        File.cAsyncBigFile::openAsync(kAnimArchiveFilename, 0x10);
+        File.cAsyncBigFile::openAsync(kAnimArchiveFilename, MEMF_FROMTOP);
         IsLoading = 1;
     }
     switch (mode) {
@@ -953,7 +953,7 @@ INCLUDE_ASM("ai/boardersequence", clear__16cBoarderSequence);
 #ifdef SKIP_ASM
 void cBoarderSequence::clear()
 {
-    GraftingMask = 0xFFFFFFFF;
+    GraftingMask = ALL_JOINTS;
     HoldFrame = -1;
     Id = kAID_Invalid;
     IsLooping = 0;
@@ -1189,7 +1189,7 @@ INCLUDE_ASM("ai/boardersequence", newSequence__17tSkelSequenceList);
 #ifdef SKIP_ASM
 cBoarderSequence* tSkelSequenceList::newSequence()
 {
-    return new ("BdrSeq", 0xC0000000) cBoarderSequence;
+    return new ("BdrSeq", MEMF_POOL | MEMF_ZERO) cBoarderSequence;
 }
 #endif
 

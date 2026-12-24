@@ -34,7 +34,6 @@ extern cMusicSys* gMusicSys;
 
 INCLUDE_ASM("sound/musicsys", PathDebugPrint__FPce);
 #ifdef SKIP_ASM
-// A print that is compiled out.
 // Descriptive name: a debug print, switched off.
 void PathDebugPrint(char* format, ...)
 {
@@ -46,7 +45,7 @@ INCLUDE_ASM("sound/musicsys", FindFreePathSlot__Fv);
 int FindFreePathSlot()
 {
     unsigned int slot;
-    for (slot = 0; slot < 24; slot++) {
+    for (slot = 0; slot < NUM_PATH_SLOTS; slot++) {
         if (gPathSlots[slot].Handle < 0) {
             break;
         }
@@ -66,7 +65,7 @@ int loadSlotBank(int index, const char* file)
     void* buffer = LoadPathBank(file);
     gPathSlots[index].Buffer = buffer;
     if (!buffer) {
-        return -0x27;
+        return -39;
     }
     if (SNDbankadd(&handle, buffer) == 7) {
         int size = SNDbankheadersize(handle);
@@ -132,16 +131,16 @@ int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int pr
 {
     int index = FindFreePathSlot();
     if (index < 0) {
-        return -0xD;
+        return -13;
     }
     if (opts) {
         gPathSlots[index].Opts = *opts;
     } else {
         SNDplaysetdef(&gPathSlots[index].Opts);
     }
-    char path[0x100];
+    char path[256];
     libc__strcpy_newlib_(path, name);
-    char* base = path + func_002FD260(path);
+    char* base = path + libc__strlen(path);
     while (base > path && *base != '\\' && *base != '/' && *base != ':') {
         if (*base == '.') {
             *base = 0;
@@ -229,10 +228,10 @@ int pathxSND_canqueue(int index)
     SNDSYS_entercritical();
     result = SNDSTRM_requeststatus(status.currentrequest, &request);
     SNDSYS_leavecritical();
-    if (result < 0 || request.state == 3) {
+    if (result < 0 || request.state == REQUESTSTATE_FINISHED) {
         return 1;
     }
-    if (request.state == 2 && request.timebuffered >= request.timetoend) {
+    if (request.state == REQUESTSTATE_PLAYING && request.timebuffered >= request.timetoend) {
         return 1;
     }
     return 0;
@@ -271,7 +270,7 @@ extern tPathHook gpSndPrintHook;
 // Starts the PATH player: clears the 24 slots, installs the library's callbacks and hooks.
 void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown)())
 {
-    for (unsigned int i = 0; i < 24; i++) {
+    for (unsigned int i = 0; i < NUM_PATH_SLOTS; i++) {
         gPathSlots[i].Handle = -1;
         gPathSlots[i].Stream = -1;
         gPathSlots[i].Request = -1;
@@ -328,11 +327,11 @@ int pathxSND_getposition(int index, int* currentTime, int* timeToEnd)
     *currentTime = -1;
     *timeToEnd = -1;
     if (slot->Handle < 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     if (slot->IsBank) {
         if (gPathSlots[index].Patch < 0) {
-            return -8;
+            return SNDERR_BADPARAM;
         }
         unsigned short format[8]; // the sample rate first
         char info[0x70];
@@ -497,7 +496,7 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
       NumSectionPhrases(2), mBeatsPerPhrase(8), mPhraseAlign(16), mDelayCount(0), mDelayFeedback(90), mDelayTime(100),
       mDelayLevel(50), mPathLevel(100), mAsyncLevel(100)
 {
-    mpStreamBuffer = new ("PathfinderStream", 0) char[0x37000];
+    mpStreamBuffer = new ("PathfinderStream", 0) char[PATH_STREAM_BUFFER_SIZE];
     gMusicSys->mParser.rewind();
     if (gMusicSys->mParser.FindSection(name)) {
         while (!gMusicSys->mParser.IsEOF()) {
@@ -533,13 +532,13 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
             }
         }
     }
-    char file[0x100];
+    char file[256];
     sprintf(file, "%s%s", path, mPathData);
     FILE_loadat(file, mPathFile, sizeof(mPathFile));
     PATH_addmapfile(mPathFile);
     sprintf(file, "%s%s", path, mMusData);
     monitor->OPTS_ScaleVol(mPathLevel / 100.0f);
-    mHandle = PATH_createstream(0, 0, file, 500, monitor->OPTS_Current(), 2, 150, mpStreamBuffer, 0x37000);
+    mHandle = PATH_createstream(0, 0, file, 500, monitor->OPTS_Current(), 2, 150, mpStreamBuffer, PATH_STREAM_BUFFER_SIZE);
 }
 #endif
 
@@ -572,7 +571,7 @@ INCLUDE_ASM("sound/musicsys", Resume__12cMusicStream);
 void cMusicStream::Resume()
 {
     SNDSYS_entercritical();
-    SNDSTRM_pitchmult(GetHandle(), 0x1000);
+    SNDSTRM_pitchmult(GetHandle(), 0x1000); // 1.0
     SNDSYS_leavecritical();
 }
 #endif
@@ -707,7 +706,7 @@ float cMusicStream::GetCurrentTime()
 {
     SNDREQUESTSTATUS status;
     GetRequestStatus(&status);
-    if (status.state == 2) {
+    if (status.state == REQUESTSTATE_PLAYING) {
         return status.currenttime;
     }
     return 0.0f;
@@ -720,7 +719,7 @@ float cMusicStream::GetTimeToEnd()
 {
     SNDREQUESTSTATUS status;
     GetRequestStatus(&status);
-    if (status.state == 2) {
+    if (status.state == REQUESTSTATE_PLAYING) {
         return status.timetoend;
     }
     return GetBarLength();
@@ -841,7 +840,7 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
             if (stricmp_(mParser.GetName(), "LOOPDATA") == 0) {
                 libc__strcpy_newlib_(mLoopPaths[mNumSongs], mBasePath);
                 char* path = mLoopPaths[mNumSongs];
-                mParser.AssignString("LOOPDATA", path + func_002FD260(path));
+                mParser.AssignString("LOOPDATA", path + libc__strlen(path));
                 break;
             }
         }
@@ -863,22 +862,22 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", SetSectionSongs__9cMusicSysPCc);
 #ifdef SKIP_ASM
-// Descriptive name: the path of data/config/music.inf, which also maps the songs to the courses' sections.
+// Descriptive name: the path of data/config/musicmap.inf.
 extern const char* kpMusicMapFilename;
 
 void cMusicSys::SetSectionSongs(const char* section)
 {
-    FileParser file(kpMusicMapFilename, 0x10);
+    FileParser file(kpMusicMapFilename, MEMF_FROMTOP);
     ActiveSongMask = 0;
     NumActiveSongs = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
         while (!file.IsEOF() && getNumActiveSongs() < 4) {
             if (stricmp_("SONG", file.GetName()) == 0) {
-                char song[0x40];
+                char song[64];
                 file.AssignString("SONG", song);
                 for (int i = 0; i < mNumSongs; i++) {
-                    if (func_002FD7F0(SongNames[i], song)) {
+                    if (libc__strstr(SongNames[i], song)) {
                         ActiveSongMask |= 1 << i;
                         NumActiveSongs++;
                         break;
@@ -971,13 +970,13 @@ INCLUDE_ASM("sound/musicsys", MUSIC_Event__9cMusicSysi);
 #ifdef SKIP_ASM
 void cMusicSys::MUSIC_Event(int value)
 {
-    if (value == 10 && mSongPlaying == 0) {
+    if (value == RACE_MUSIC_FINISH && mSongPlaying == 0) {
         return;
     }
     if (mSongInstance) {
         mSongInstance->sendEvent(value);
     }
-    if (value == 10) {
+    if (value == RACE_MUSIC_FINISH) {
         mSongPlaying = 0;
     }
 }
@@ -987,13 +986,13 @@ INCLUDE_ASM("sound/musicsys", sendUrgentEvent__9cMusicSysi);
 #ifdef SKIP_ASM
 void cMusicSys::sendUrgentEvent(int value)
 {
-    if (value == 10 && mSongPlaying == 0) {
+    if (value == RACE_MUSIC_FINISH && mSongPlaying == 0) {
         return;
     }
     if (mSongInstance) {
         mSongInstance->sendUrgentEvent(value);
     }
-    if (value == 10) {
+    if (value == RACE_MUSIC_FINISH) {
         mSongPlaying = 0;
     }
 }
@@ -1153,9 +1152,9 @@ void cMusicSys::MUSIC_LoadLoopBank()
                 return;
             }
             int index = stream->GetRandomBank();
-            char path[0x100];
+            char path[256];
             sprintf(path, "%s%s", mBasePath, mSongInstance->mLoopData[index]);
-            BANK_AsyncLoad(bank, path, 0x10);
+            BANK_AsyncLoad(bank, path, MEMF_FROMTOP);
         }
     }
 }

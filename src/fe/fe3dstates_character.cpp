@@ -1239,7 +1239,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     }
     char path[0x100];
     sprintf(path, "data/video/tb/tb_%s.big", riderRecord(rider).Prefix);
-    Movies.open(path, 0x10);
+    Movies.open(path, MEMF_FROMTOP);
     int level = gGameData.getTrickBook(character)->countCompletePages();
     for (int i = 0; i < kNumTrickPages; i++) {
         if (i <= level) {

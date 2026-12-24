@@ -1,16 +1,15 @@
 #ifndef MATH_EAMATH_H
 #define MATH_EAMATH_H
 
-// EA's shared float math helpers, as in the SSX 3 decomp's eamath.h. They are inline: retail's callers contain
-// the truncation (cvt.w.s / cvt.s.w) in place.
+// EA's shared float math helpers (SSX 3's names).
 
 namespace EA {
 namespace Math {
 
 static const float kPi = 3.1415927f;
-float fASin(float x); // a real function (0x00250FD0)
-float fATan(float x); // a real function (0x002510F8)
-// The arc cosine, as pi/2 less the arc sine (SSX 3's inline).
+float fASin(float x); // these two are in bx/math3d
+float fATan(float x);
+// The arc cosine, as pi/2 less the arc sine.
 inline float fACos(float x) { return kPi / 2.0f - fASin(x); }
 
 inline float fAbs(float x)
@@ -20,7 +19,7 @@ inline float fAbs(float x)
     return r;
 }
 
-// The bare instruction: retail's callers have no test for a NaN and no call to sqrtf (SSX 3's name and body).
+// The bare instruction, without sqrtf's test for a NaN.
 inline float fSqrt(float x)
 {
     float r;
@@ -67,7 +66,7 @@ inline int floatToInt(float x)
     return r;
 }
 
-// The next random number of VU0's R register after seeding it with seed; the result is in [1, 2) (SSX 3's name and body).
+// The next random number of VU0's R register after seeding it with seed; the result is in [1, 2).
 inline float fVURandom(float seed)
 {
     float result;
@@ -80,7 +79,7 @@ inline float fVURandom(float seed)
     return result;
 }
 
-// The angle of (x, y) (SSX 3's inline).
+// The angle of (x, y).
 inline float fATan2(float y, float x)
 {
     if (x == 0.0f) {
@@ -107,21 +106,18 @@ inline float fATan2(float y, float x)
 } // namespace Math
 } // namespace EA
 
-// Wraps an angle in radians into [-pi, pi) (SSX 3's name and body).
+// Wraps an angle in radians into [-pi, pi).
 inline float minradian(float angle)
 {
     return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * (2.0f * EA::Math::kPi);
 }
 
-// Clamps x to [lo, hi] (a global helper in the PSP build). SSX 3's name; its body takes the upper clamp with the g++
-// minimum operator, while Tricky's callers compare and branch. A conditional expression, as in the int overload: with
-// two returns cHUDOverlay::updateOverlay doesn't match.
+// Clamps x to [lo, hi]. The match needs a conditional expression, as in the int overload.
 inline float bracket(float lo, float x, float hi) { return x < lo ? lo : hi < x ? hi : x; }
 
-// The int overload (SSX 3's name and body): a conditional expression with the g++ minimum.
 inline int bracket(int lo, int x, int hi) { return lo <= x ? (x <? hi) : lo; }
 
-// Moves cur towards target by at most rate (SSX 3's, from the PSP build, which has these two overloads).
+// Moves cur towards target by at most rate.
 inline float rateslide(float cur, float target, float rate)
 {
     if (cur > target + rate) {
@@ -143,5 +139,9 @@ inline int rateslide(int cur, int target, int rate)
     }
     return target;
 }
+
+// Degrees to radians (SSX 3's name, from its PSP build). SSX 3's factor is 3.141593 / 180, one bit more: the
+// constants for 80, 40 and 140 degrees only come out with this one, and not with degrees * kPi / 180 either.
+inline float deg2rad(float degrees) { return degrees * (EA::Math::kPi / 180.0f); }
 
 #endif /* MATH_EAMATH_H */

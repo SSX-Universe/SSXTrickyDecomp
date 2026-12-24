@@ -126,58 +126,58 @@ void cTransitionMan::renderFade()
 
 INCLUDE_ASM("visualfx/transitionman", startSqueeze__FP14cTransitionManf);
 #ifdef SKIP_ASM
-void startSqueeze(cTransitionMan* obj, float value)
+void startSqueeze(cTransitionMan* transitions, float time)
 {
     int restoring = 0;
-    if (obj->Squeezed) {
-        if (!obj->Active || obj->Type != kTransition_Restore) {
+    if (transitions->Squeezed) {
+        if (!transitions->Active || transitions->Type != kTransition_Restore) {
             return;
         }
         restoring = 1;
     }
-    if (obj->Active && !restoring) {
-        obj->stop();
+    if (transitions->Active && !restoring) {
+        transitions->stop();
     }
-    obj->InTime = value;
-    obj->Phase = kTransitionPhase_In;
-    obj->Type = kTransition_Squeeze;
-    obj->Active = 1;
-    obj->Squeezed = 1;
-    obj->Time = 0.0f;
+    transitions->InTime = time;
+    transitions->Phase = kTransitionPhase_In;
+    transitions->Type = kTransition_Squeeze;
+    transitions->Active = 1;
+    transitions->Squeezed = 1;
+    transitions->Time = 0.0f;
     if (!restoring) {
-        obj->OldFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat();
-        obj->Format = obj->OldFormat;
+        transitions->OldFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat();
+        transitions->Format = transitions->OldFormat;
     }
-    switch (obj->OldFormat.mDisplayFormat) {
+    switch (transitions->OldFormat.mDisplayFormat) {
     case GM_FULLSCREEN:
-        obj->YOffset.Target = 0.125f;
-        obj->YOffset.Delta = 0.125f - obj->OldFormat.mfTVYOffset;
-        obj->YScale.Target = 0.75f;
-        obj->YScale.Delta = 0.75f - obj->OldFormat.mfTVYScale;
-        obj->XAspect.Target = 0.75f;
-        obj->XAspect.Delta = 0.75f - obj->OldFormat.mfXAspectAdjust;
-        obj->YAspect.Target = 0.75f;
-        obj->YAspect.Delta = 0.75f - obj->OldFormat.mfYAspectAdjust;
+        transitions->YOffset.Target = 0.125f;
+        transitions->YOffset.Delta = 0.125f - transitions->OldFormat.mfTVYOffset;
+        transitions->YScale.Target = 0.75f;
+        transitions->YScale.Delta = 0.75f - transitions->OldFormat.mfTVYScale;
+        transitions->XAspect.Target = 0.75f;
+        transitions->XAspect.Delta = 0.75f - transitions->OldFormat.mfXAspectAdjust;
+        transitions->YAspect.Target = 0.75f;
+        transitions->YAspect.Delta = 0.75f - transitions->OldFormat.mfYAspectAdjust;
         break;
     case GM_WIDESCREEN:
-        obj->YOffset.Target = obj->OldFormat.mfTVYOffset;
-        obj->YOffset.Delta = 0.0f;
-        obj->YScale.Target = obj->OldFormat.mfTVYScale;
-        obj->YScale.Delta = 0.0f;
-        obj->XAspect.Target = obj->OldFormat.mfXAspectAdjust;
-        obj->XAspect.Delta = 0.0f;
-        obj->YAspect.Target = obj->OldFormat.mfYAspectAdjust;
-        obj->YAspect.Delta = 0.0f;
+        transitions->YOffset.Target = transitions->OldFormat.mfTVYOffset;
+        transitions->YOffset.Delta = 0.0f;
+        transitions->YScale.Target = transitions->OldFormat.mfTVYScale;
+        transitions->YScale.Delta = 0.0f;
+        transitions->XAspect.Target = transitions->OldFormat.mfXAspectAdjust;
+        transitions->XAspect.Delta = 0.0f;
+        transitions->YAspect.Target = transitions->OldFormat.mfYAspectAdjust;
+        transitions->YAspect.Delta = 0.0f;
         break;
     case GM_ANIMORPHIC:
-        obj->YOffset.Target = 0.125f;
-        obj->YOffset.Delta = 0.125f - obj->OldFormat.mfTVYOffset;
-        obj->YScale.Target = 0.75f;
-        obj->YScale.Delta = 0.75f - obj->OldFormat.mfTVYScale;
-        obj->XAspect.Target = obj->OldFormat.mfXAspectAdjust;
-        obj->XAspect.Delta = 0.0f;
-        obj->YAspect.Target = obj->OldFormat.mfYAspectAdjust;
-        obj->YAspect.Delta = 0.0f;
+        transitions->YOffset.Target = 0.125f;
+        transitions->YOffset.Delta = 0.125f - transitions->OldFormat.mfTVYOffset;
+        transitions->YScale.Target = 0.75f;
+        transitions->YScale.Delta = 0.75f - transitions->OldFormat.mfTVYScale;
+        transitions->XAspect.Target = transitions->OldFormat.mfXAspectAdjust;
+        transitions->XAspect.Delta = 0.0f;
+        transitions->YAspect.Target = transitions->OldFormat.mfYAspectAdjust;
+        transitions->YAspect.Delta = 0.0f;
         break;
     }
 }
@@ -185,7 +185,7 @@ void startSqueeze(cTransitionMan* obj, float value)
 
 INCLUDE_ASM("visualfx/transitionman", startRestore__14cTransitionManf);
 #ifdef SKIP_ASM
-void cTransitionMan::startRestore(float value)
+void cTransitionMan::startRestore(float time)
 {
     if (!Squeezed) {
         return;
@@ -199,7 +199,7 @@ void cTransitionMan::startRestore(float value)
     Type = kTransition_Restore;
     Phase = kTransitionPhase_Out;
     Active = 1;
-    OutTime = value;
+    OutTime = time;
     Time = 0.0f;
     YOffset.Target = OldFormat.mfTVYOffset;
     YOffset.Delta = OldFormat.mfTVYOffset - Format.mfTVYOffset;
@@ -214,7 +214,6 @@ void cTransitionMan::startRestore(float value)
 
 INCLUDE_ASM("visualfx/transitionman", setFullHeight__14cTransitionMan);
 #ifdef SKIP_ASM
-// Sets the player's picture at its full height, if it was squeezed.
 void cTransitionMan::setFullHeight()
 {
     if (Squeezed) {
@@ -228,7 +227,6 @@ void cTransitionMan::setFullHeight()
 
 INCLUDE_ASM("visualfx/transitionman", applyDisplayFormat__14cTransitionMan);
 #ifdef SKIP_ASM
-// Sets the squeezed picture again.
 void cTransitionMan::applyDisplayFormat()
 {
     if (Squeezed) {
@@ -239,25 +237,25 @@ void cTransitionMan::applyDisplayFormat()
 
 INCLUDE_ASM("visualfx/transitionman", startFade__FP14cTransitionManRC4tRGBfffi);
 #ifdef SKIP_ASM
-// Starts a fade to a colour, unless something runs.
-void startFade(cTransitionMan* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
+void startFade(cTransitionMan* transitions, const tRGB& colour, float inTime, float holdTime, float outTime, int blendMode)
 {
-    if (!obj->Active) {
-        obj->Type = kTransition_Fade;
-        obj->Active = 1;
-        obj->InTime = inTime;
-        obj->HoldTime = holdTime;
-        obj->OutTime = outTime;
-        obj->Time = 0.0f;
-        obj->Phase = kTransitionPhase_In;
-        obj->Colour = colour;
-        obj->BlendMode = value;
+    if (!transitions->Active) {
+        transitions->Type = kTransition_Fade;
+        transitions->Active = 1;
+        transitions->InTime = inTime;
+        transitions->HoldTime = holdTime;
+        transitions->OutTime = outTime;
+        transitions->Time = 0.0f;
+        transitions->Phase = kTransitionPhase_In;
+        transitions->Colour = colour;
+        transitions->BlendMode = blendMode;
     }
 }
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", func_001FF698__Fv);
 #ifdef SKIP_ASM
+// Nothing calls it.
 void func_001FF698()
 {
 }
@@ -272,7 +270,7 @@ void cTransitionMan::stop()
     case kTransition_Restore:
         break;
     case kTransition_Fade:
-    case 3:
+    case 3: // nothing sets it
         Active = 0;
         break;
     }

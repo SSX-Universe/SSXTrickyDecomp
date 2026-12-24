@@ -42,7 +42,7 @@ INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM
 cSpeechBank* LoadSpeechBank(const char* name, void* data)
 {
-    char path[0x100];
+    char path[256];
     int ownsData = data == 0;
     sprintf(path, "%s.hdr", name);
     if (data == 0) {
@@ -121,14 +121,14 @@ extern const char* kpSpeechConfigFilename;
 // Reads the section's file names, and loads its headers file and banks.
 void cSpeechInstance::LoadConfig(int index, const char* section)
 {
-    FileParser file(kpSpeechConfigFilename, 0x10);
+    FileParser file(kpSpeechConfigFilename, MEMF_FROMTOP);
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
-        char path[0x100];
-        char value[0x40];
-        char directory[0x40];
-        char bankName[0x20];
-        char bankPath[0x60];
+        char path[256];
+        char value[64];
+        char directory[64];
+        char bankName[32];
+        char bankPath[96];
         while (!file.IsEOF()) {
             char* key = file.GetName();
             if (stricmp_("BIGFILE", key) == 0) {
@@ -143,7 +143,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                     directory[0] = 0;
                     sprintf(path, "%seventdat\\events.evt", mBasePath);
                     char* entry = path;
-                    int length = func_002FD260(path);
+                    int length = libc__strlen(path);
                     for (int i = 0; i < length; i++) {
                         if (path[i] == '|') {
                             strncpy(directory, path, i + 1);
@@ -168,7 +168,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                         char* data = static_cast<char*>(mSlotData[mNumSlots]) + offset;
                         if (data != mSlots[mNumSlots].mData) {
                             sprintf(bankPath, "%s%s", directory, name);
-                            bankPath[func_002FD260(bankPath) - 4] = 0;
+                            bankPath[libc__strlen(bankPath) - 4] = 0;
                             AddBank(bankPath, data);
                         }
                     }
@@ -268,7 +268,7 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
 {
     for (int i = 0; i < mNumBanks; i++) {
         if (mBanks[i]->IsBank(sample->mBank)) {
-            char name[0x100];
+            char name[256];
             sprintf(name, "%s.dat", mBanks[i]->mName);
             int handle = -1;
             int length = static_cast<int>(gpSpeechSys->STREAM_RequestLength(mSyncStream));
@@ -506,7 +506,6 @@ void cSpeechSys::SPEECH_SetHold(int index, int value)
 INCLUDE_ASM("sound/speechsys", SPEECH_SetRequest__10cSpeechSysiP6t4vectPFi_vif);
 #ifdef SKIP_ASM
 // Plays what the speech library has chosen on a channel, at a position.
-// Retail stores mPtr before the radius test and again after it.
 void cSpeechSys::SPEECH_SetRequest(int index, t4vect* position, void (*callback)(int), int speaker, float radius)
 {
     if (mSpeechInstance[index]) {

@@ -136,7 +136,7 @@ int cPS2MemCard::GetNumFiles()
 {
     int count = 0;
     for (int i = 0; i < MaxFiles; i++) {
-        if (func_002FD260(Files[i].Name)) {
+        if (libc__strlen(Files[i].Name)) {
             count++;
         }
     }
@@ -434,7 +434,7 @@ void cPS2MemCard::SetState(int state)
         if (TitleLineFeed > 0) {
             gMemCardIconSys.LineFeed = TitleLineFeed;
         } else {
-            gMemCardIconSys.LineFeed = func_002FD260(title) * 2;
+            gMemCardIconSys.LineFeed = libc__strlen(title) * 2;
         }
         gMemCardIconSys.Transparency = 0x60;
         MEM_copy(gMemCardIconSys.Background, kMemCardIconBgColour, sizeof(kMemCardIconBgColour));
@@ -472,7 +472,7 @@ void cPS2MemCard::SetState(int state)
         }
         int icon = State == kMC_LoadCopyIcon ? 1 : (State == kMC_LoadDeleteIcon ? 2 : 0);
         sprintf(path, "%s/%s", mSourceIconPath, kMemCardIconFiles[icon]);
-        LoadHandle = ASYNCFILE_load(path, 0x10);
+        LoadHandle = ASYNCFILE_load(path, MEMF_FROMTOP);
         break;
     }
     case kMC_CreateListIcon:
@@ -925,7 +925,7 @@ INCLUDE_ASM("util/bxps2memcard", HasFileName__11cPS2MemCardi);
 #ifdef SKIP_ASM
 bool cPS2MemCard::HasFileName(int slot)
 {
-    return func_002FD260(Files[slot].Name) != 0;
+    return libc__strlen(Files[slot].Name) != 0;
 }
 #endif
 
@@ -1097,7 +1097,7 @@ void cPS2MemCard::Update()
         for (int i = 0; i < MaxFiles; i++) {
             unsigned char digit = i + '1';
             for (int j = 0; j < NumDirEntries; j++) {
-                int length = func_002FD260(DirEntries[j].Name);
+                int length = libc__strlen(DirEntries[j].Name);
                 if (length != 0 && static_cast<unsigned char>(DirEntries[j].Name[length - 1]) == digit) {
                     libc__strcpy_newlib_(Files[i].Name, DirEntries[j].Name);
                     break;

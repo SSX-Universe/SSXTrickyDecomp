@@ -715,7 +715,7 @@ void cFE3DState::onUpdate()
                 ForwardFade = kFade_None;
                 startClosingForward();
                 RootGroup->skipActivity();
-                cFE3DState* next = new ("f3stopt", 0x10) cFE3DStateOptions;
+                cFE3DState* next = new ("f3stopt", MEMF_FROMTOP) cFE3DStateOptions;
                 next->onCreateScreen();
                 scene->StateStack.push(next);
                 return;

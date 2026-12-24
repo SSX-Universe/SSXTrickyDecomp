@@ -66,7 +66,8 @@ void cBlockMan::purge()
 
 INCLUDE_ASM("bx/blockman", MemPool_Alloc);
 #ifdef SKIP_ASM
-// Takes a free block from the first group whose blocks are big enough and still has one; 0 when none does.
+// Takes a free block from the first group whose blocks are big enough and still has one. When none does it
+// returns 0, which operator new passes on to its caller.
 void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6)
 {
     cBlockMan* man = static_cast<cBlockMan*>(pool);
@@ -86,10 +87,10 @@ void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int a
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_0023D420);
+INCLUDE_ASM("bx/blockman", MemPool_Free);
 #ifdef SKIP_ASM
 // Puts a block back on the free list of its group.
-void func_0023D420(tMemPool* pool, void* data)
+void MemPool_Free(tMemPool* pool, void* data)
 {
     tMemBlock* block = static_cast<tMemBlock*>(data) - 1;
     tBlockGroup* group = &static_cast<cBlockMan*>(pool)->Groups[block->Group];

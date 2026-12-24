@@ -213,7 +213,7 @@ public:
     /* 0x010 */ int InitTrickIsFakie;
     /* 0x014 */ int InitTrickIsPipe;
     /* 0x018 */ int InitTrickIsLateSpin;
-    /* 0x01C */ int Unknown1C; // whether it is a late spin after a trick that had points
+    /* 0x01C */ int LateSpinHasPoints; // descriptive name: whether it is a late spin after a trick that had points
     /* 0x020 */ int InitTrickRailslideMode;
     /* 0x024 */ float CurTrickPower; // times 6786.545 it is the trick's points
     /* 0x028 */ float CurTrickPointMult;

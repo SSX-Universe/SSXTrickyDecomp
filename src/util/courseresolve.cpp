@@ -15,7 +15,6 @@
 #include "world/coursedata.h"
 
 
-// The sky models' file names, by file id.
 const char* kCourseFileNames[12] = {
     "gari_sky", "snow_sky", "elysium_sky", "mesa_sky", "merquer_sky", "aloha_sky",
     "pipe_sky", "untrack_sky", "megaple_sky", "bigair_sky", "trick_sky", "alaska_sky",
@@ -23,7 +22,6 @@ const char* kCourseFileNames[12] = {
 
 INCLUDE_ASM("util/courseresolve", init__16cCourseResolvers);
 #ifdef SKIP_ASM
-// Empties every resolver (slot 1) and forgets the loaded courses.
 void cCourseResolvers::init()
 {
     for (int i = 0; i < 10; i++) {
@@ -35,7 +33,6 @@ void cCourseResolvers::init()
 
 INCLUDE_ASM("util/courseresolve", freeAll__16cCourseResolvers);
 #ifdef SKIP_ASM
-// Frees every loaded course, the last one first.
 void cCourseResolvers::freeAll()
 {
     for (int i = 9; i >= 0; i--) {
@@ -47,7 +44,6 @@ void cCourseResolvers::freeAll()
 
 INCLUDE_ASM("util/courseresolve", free__16cCourseResolversi);
 #ifdef SKIP_ASM
-// Frees the data of one course.
 void cCourseResolvers::free(int index)
 {
     cCourseResolve* resolve = getResolver(index);
@@ -61,7 +57,6 @@ void cCourseResolvers::free(int index)
 
 INCLUDE_ASM("util/courseresolve", loadCourse__16cCourseResolversi);
 #ifdef SKIP_ASM
-// Loads the files of the course with this id into the slots.
 void cCourseResolvers::loadCourse(int id)
 {
     const tCourseEntry* course = 0;
@@ -79,7 +74,7 @@ void cCourseResolvers::loadCourse(int id)
 }
 #endif
 
-// The files of each course (see the header).
+// The id of a course and of its sky are the same.
 extern const tCourseEntry kCourseFiles[13] = {
     { 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 1, 1, { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -91,8 +86,8 @@ extern const tCourseEntry kCourseFiles[13] = {
     { 7, 1, { 7, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 8, 1, { 8, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 9, 1, { 9, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 10, 1, { 0xA, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 11, 1, { 0xB, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 10, 1, { 10, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 11, 1, { 11, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { -1, -1, { -1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
 };
 

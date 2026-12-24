@@ -4,12 +4,13 @@
 #endif
 #include "snd.h"
 #include "realmem.h"
+#include "snd_internal.h"
 #include "sound/ps2soundman.h"
 #include "sound/sndplayopts.h"
 
 INCLUDE_ASM("sound/ps2soundman", func_00225FA0);
 #ifdef SKIP_ASM
-// The sound library's message callback: does nothing.
+// A callback of the sound library that does nothing.
 int func_00225FA0()
 {
     return 0;
@@ -43,13 +44,13 @@ INCLUDE_ASM("sound/ps2soundman", Init__16cPS2SoundManager14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
 {
-    mSoundHeap = new ("mSoundHeap", 0) char[0x32000];
+    mSoundHeap = new ("mSoundHeap", 0) char[SOUND_HEAP_SIZE];
     SNDSYS_vectortoreal();
     SetMode(mode);
-    SNDSYSI_init(mSoundHeap, 0x32000, 0x21);
-    mUnusedHead = 31;
+    SNDSYSI_init(mSoundHeap, SOUND_HEAP_SIZE, 33);
+    mUnusedHead = NUM_SOUND_BLOCKS - 1;
     mFreedHead = -1;
-    for (int i = 31; i >= 0; i--) {
+    for (int i = NUM_SOUND_BLOCKS - 1; i >= 0; i--) {
         mBlocks[i].mId = i;
         mBlocks[i].lowAddr = -1;
         mBlocks[i].highAddr = -1;
@@ -85,30 +86,30 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.set.voicesiopcpu = 8;
         options.set.voicesspu = 24;
         options.set.outputchannels = 4;
-        options.set.numrendermodes = mode;
-        options.set.rendermode[0] = 0x28;
-        options.set.rendermode[1] = 0x120;
-        options.set.rendermode[2] = 0x24;
-        options.set.outputspdifmode = 2;
+        options.set.numrendermodes = 3;
+        options.set.rendermode[0] = RENDERMODE_SPU | RENDERMODE_PAN;
+        options.set.rendermode[1] = RENDERMODE_IOPCPU | RENDERMODE_PAN;
+        options.set.rendermode[2] = RENDERMODE_MAINCPU | RENDERMODE_PAN;
+        options.set.outputspdifmode = SPDIF_DTS;
         SNDSYS_linkdtsencoder();
         mMode = 2;
         break;
     case keSOUNDDEF_MODE_DOLBYSURROUND:
-        if (mMode == mode) {
+        if (mMode == 2) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
         options.set.voicesmaincpu = 16;
         options.set.voicesiopcpu = 8;
         options.set.voicesspu = 48;
-        options.set.outputspdifmode = 1;
-        options.set.outputchannels = mode;
+        options.set.outputspdifmode = SPDIF_PCM;
+        options.set.outputchannels = 2;
         options.set.numrendermodes = 6;
-        options.set.rendermode[0] = 0x48;
-        options.set.rendermode[1] = 0x140;
-        options.set.rendermode[2] = 0x44;
-        options.set.rendermode[3] = 0x28;
-        options.set.rendermode[4] = 0x120;
-        options.set.rendermode[5] = 0x24;
+        options.set.rendermode[0] = RENDERMODE_SPU | RENDERMODE_SURROUND;
+        options.set.rendermode[1] = RENDERMODE_IOPCPU | RENDERMODE_SURROUND;
+        options.set.rendermode[2] = RENDERMODE_MAINCPU | RENDERMODE_SURROUND;
+        options.set.rendermode[3] = RENDERMODE_SPU | RENDERMODE_PAN;
+        options.set.rendermode[4] = RENDERMODE_IOPCPU | RENDERMODE_PAN;
+        options.set.rendermode[5] = RENDERMODE_MAINCPU | RENDERMODE_PAN;
         mMode = 1;
         break;
     case keSOUNDDEF_MODE_MONO:
@@ -119,12 +120,12 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.set.voicesmaincpu = 16;
         options.set.voicesiopcpu = 8;
         options.set.voicesspu = 48;
-        options.set.outputspdifmode = 1;
+        options.set.outputspdifmode = SPDIF_PCM;
         options.set.outputchannels = 2;
         options.set.numrendermodes = 3;
-        options.set.rendermode[0] = 0x28;
-        options.set.rendermode[1] = 0x120;
-        options.set.rendermode[2] = 0x24;
+        options.set.rendermode[0] = RENDERMODE_SPU | RENDERMODE_PAN;
+        options.set.rendermode[1] = RENDERMODE_IOPCPU | RENDERMODE_PAN;
+        options.set.rendermode[2] = RENDERMODE_MAINCPU | RENDERMODE_PAN;
         mMode = 1;
         break;
     }

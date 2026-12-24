@@ -102,13 +102,13 @@ void cFEStateMCOverlay::onCreateScreen()
     }
     enableButtons(0);
 
-    cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, kMenu_Vertical, kAlignLeft, 0);
+    cFE3DMenu* devices = new ("cFE3DMenu", MEMF_FROMTOP) cFE3DMenu(this, 0, kMenu_Vertical, kAlignLeft, 0);
     devices->Wrap = mWrapItems;
     devices->ID = kMemCard_Devices;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(devices);
     int id = kMemCard_FirstDevice;
     for (i = 0; i < mpMemCard->GetMaxDevices(); i++) {
-        widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+        widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = id++;
@@ -124,22 +124,23 @@ void cFEStateMCOverlay::onCreateScreen()
     devices->DrawLayer = 1;
     devices->setVisible(true);
 
-    cFE3DMenu* files = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, kMenu_Vertical, mWrapItems, 0);
+    cFE3DMenu* files = new ("cFE3DMenu", MEMF_FROMTOP) cFE3DMenu(this, 0, kMenu_Vertical, mWrapItems, 0);
     files->Wrap = mWrapItems;
     files->ID = kMemCard_Files;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(files);
     for (i = 0; i < 4; i++) {
-        cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, kAlignTop | kAlignLeft, kAlignTop | kAlignLeft);
+        cFE3DWEntry* entry = new ("cFE3DWEntry", MEMF_FROMTOP)
+            cFE3DWEntry(this, 0, kAlignTop | kAlignLeft, kAlignTop | kAlignLeft);
         entry->EntryAlignment = kAlignTop;
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
         entry->EntryBox = t4Vector(30.0f, 0.0f, 0.0f, 0.0f);
-        widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+        widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         sprintf(text, "%d", i + 1);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
         widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setEntry(widget);
-        widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+        widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = i + kMemCard_FirstFile;
@@ -158,23 +159,23 @@ void cFEStateMCOverlay::onCreateScreen()
     files->DrawLayer = 1;
     files->setVisible(false);
 
-    widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+    widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
         cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
     strcpy(text, "  ");
     static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
     widget->ID = kMemCard_DeviceName;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(widget);
-    widget = new ("cFE3DWText", 0x10)
+    widget = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     strcpy(text, "  ");
     setText(widget, text);
     widget->ID = kMemCard_DeviceDetails;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(widget);
 
-    cFE3DDialog* dialog = new ("cFE3DDialog", 0x10) cFE3DDialog(this, 0);
+    cFE3DDialog* dialog = new ("cFE3DDialog", MEMF_FROMTOP) cFE3DDialog(this, 0);
     Dialog = dialog;
     addWidgetToEnd(Dialog);
-    widget = new ("cFE3DWText", 0x10)
+    widget = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, Dialog, cAppMan::TheAppMan->MenuFont);
     widget->ID = kMemCard_DialogText;
     widget->DrawLayer = 1;
@@ -187,14 +188,14 @@ void cFEStateMCOverlay::onCreateScreen()
     static_cast<cFE3DDialog*>(Dialog)->placeInMiddle(225.0f);
     position = Dialog->Position;
 
-    cFE3DIconText* icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Dialog, cAppMan::TheAppMan->MenuFont);
+    cFE3DIconText* icon = new ("cFE3DIconText", MEMF_FROMTOP) cFE3DIconText(this, Dialog, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(270.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic1");
     icon->ID = kMemCard_FirstButton;
     icon->DrawLayer = 1;
     icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Dialog->addToEnd(icon);
-    icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Dialog, cAppMan::TheAppMan->MenuFont);
+    icon = new ("cFE3DIconText", MEMF_FROMTOP) cFE3DIconText(this, Dialog, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(370.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic2");
     icon->ID = kMemCard_SecondButton;
@@ -202,7 +203,7 @@ void cFEStateMCOverlay::onCreateScreen()
     icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Dialog->addToEnd(icon);
 
-    Message = new ("cFE3DWText", 0x10)
+    Message = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     setText(Message, "Status message");
     Message->ID = kMemCard_Message;
@@ -216,7 +217,7 @@ void cFEStateMCOverlay::onCreateScreen()
     }
     Message->setSize(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Message);
-    Warning = new ("cFE3DWText", 0x10)
+    Warning = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     Warning->ID = kMemCard_Warning;
     Warning->setVisible(false);

@@ -1120,14 +1120,14 @@ INCLUDE_RODATA("render/ps2graphicsman", D_003931D8);
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
-// With flag 0x20000000 a mesh that didn't set itself up is deleted and none is returned.
+// With MEMF_MAYFAIL a mesh that didn't set itself up is deleted and none is returned.
 cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
 {
     if (ListCounts[GRAPHICSLIST_FREE] == 0) {
         return 0;
     }
     cPS2GridMesh* mesh = new ("cPS2GridMesh", flags) cPS2GridMesh(width, height, this, flags);
-    if (flags & 0x20000000) {
+    if (flags & MEMF_MAYFAIL) {
         if (!mesh) {
             return 0;
         }
@@ -1288,7 +1288,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                     SetTextureClamp(GM_CLAMP_EDGE, 1);
                 }
             } else {
-                texture = cAppMan::TheAppMan->EffectsLoader->Textures[36];
+                texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_ENVR];
                 SetTextureClamp(GM_CLAMP_REPEAT, 1);
                 SetSecondTextureMode(GM_SECOND_ALPHA_FIXED, 1);
                 tDrawState* state = mCurrentDrawState;
@@ -1450,7 +1450,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cBoarderM
         const cBoarderModelPart* part = &charModel->Parts[i];
         partOffsets[part->Header->mPartId] = numBones;
         for (int j = 0; j < part->Header->mNumBones; j++) {
-            gBoneMatrices[numBones + j] = part->Unknown08[j] * bones[numBones + j];
+            gBoneMatrices[numBones + j] = part->InverseStartMatrices[j] * bones[numBones + j];
         }
         numBones += part->Header->mNumBones;
     }
@@ -1863,7 +1863,7 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
             unpackedSize = (unpackedSize << 8) + *sizeBytes++;
         }
         int size = unpackedSize + sizeof(SHAPE);
-        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
+        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, MEMF_FROMTOP));
         if (buffer) {
             MEM_fill(buffer, 0, size);
         }
@@ -1894,7 +1894,7 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, const c
             unpackedSize = (unpackedSize << 8) + *sizeBytes++;
         }
         int size = unpackedSize + sizeof(SHAPE);
-        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
+        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, MEMF_FROMTOP));
         if (buffer) {
             MEM_fill(buffer, 0, size);
         }
@@ -2029,7 +2029,7 @@ static inline int clipBox(const t4Vector& min, const t4Vector& max, const t4Matr
 {
     int vi1;
     int vi2;
-    vu0Micro320(min, max, matrix, vi1, vi2);
+    vu0ClipBox(min, max, matrix, vi1, vi2);
     int result = GM_CLIPCODE_OUTSIDE;
     if (vi2 == 0) {
         result = vi1 != 0 ? GM_CLIPCODE_CROSSING : GM_CLIPCODE_INSIDE;

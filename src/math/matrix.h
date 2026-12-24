@@ -30,9 +30,7 @@ struct __attribute__((aligned(16))) t4Matrix {
         Rows[2].Vector.W = m23;
         Rows[3].Vector.W = m33;
     }
-    // Retail copies the four rows with lq/sq, in order, through one base register (PushView): copy a matrix with these
-    // two. Where retail loads the source pointer again for every row (getBoardPoints in ai/boarderrender), the original
-    // copied the rows one by one: write Rows[i] = m.Rows[i] in the caller there.
+    // These two copy the rows as quadwords. Some callers copy them one by one instead, with Rows[i] = m.Rows[i].
     t4Matrix(const t4Matrix& m)
     {
         Rows[0].Quad = m.Rows[0].Quad;
@@ -49,8 +47,7 @@ struct __attribute__((aligned(16))) t4Matrix {
         return *this;
     }
 
-    // The operators below run on VU0 with SSX 3's bodies; Tricky has the same instructions in line in dozens of
-    // functions.
+    // The operators below run on VU0 (SSX 3's).
 
     // The product: row i is other[0] * this[i].x + other[1] * this[i].y + other[2] * this[i].z + other[3] * this[i].w.
     // The noreorder keeps the last store out of a following branch's delay slot.
@@ -94,8 +91,7 @@ struct __attribute__((aligned(16))) t4Matrix {
         return result;
     }
 
-    // Puts other in front, in place: this matrix becomes other * this (not this * other). SSX 3's has no noreorder
-    // block, and Tricky gives no reason to add one: of its in-place products only one is followed by a jump.
+    // Puts other in front, in place: this matrix becomes other * this (not this * other).
     void operator*=(const t4Matrix& other)
     {
         asm volatile("lqc2 $vf4, 0x0(%0)\n"
@@ -154,12 +150,12 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
-    // SSX 3's rotations. In line in mixJoints (setRotation, rotate) and solveTwoBoneIK (setRotation, preRotate).
+    // Rotations by an angle about a unit axis (SSX 3's names).
     void setRotation(const t4Vector& axis, float angle);
     void rotate(const t4Vector& axis, float angle);
     void preRotate(const t4Vector& axis, float angle); // keeps the translation
 
-    // The translation, by value (SSX 3's; in line in cPS2GraphicsMan::RenderModel).
+    // The translation, by value (SSX 3's name).
     t4Vector getOffset() const
     {
         t4Vector offset;
@@ -167,10 +163,10 @@ struct __attribute__((aligned(16))) t4Matrix {
         return offset;
     }
 
-    // Replaces the translation (t4mat::setOffset in the PSP build). In line in cBoarder::func_00129628.
+    // Replaces the translation (PSP name).
     void setOffset(const t4Vector& offset) { Rows[3].Quad = offset.Quad; }
 
-    // The first row, by value (SSX 3's name and form).
+    // The rows by value (SSX 3's names).
     t4Vector getXAxis() const
     {
         t4Vector axis;
@@ -192,8 +188,7 @@ struct __attribute__((aligned(16))) t4Matrix {
         return axis;
     }
 
-    // The sum, element by element. The instructions are Tricky's own (GenerateBlendedMatrices, 0x1E7AC0, in
-    // render/ps2graphicsman).
+    // The sum, element by element.
     t4Matrix operator+(const t4Matrix& other) const
     {
         t4Matrix result;
@@ -261,8 +256,7 @@ struct __attribute__((aligned(16))) t4Matrix {
         return result;
     }
 
-    // Transposes the matrix in place with the EE's 128-bit MMI word interleaves (PSP name; the body
-    // is SSX 3's, from its include/vector.h).
+    // Transposes the matrix in place, with the EE's 128-bit instructions (PSP name).
     void transpose()
     {
         int row0, row1, row2, row3, lo01, hi01, lo23, hi23;
@@ -288,16 +282,14 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
-    // Inverts a matrix whose first three rows are a rotation: the rotation's transpose, and the offset through it (PSP name:
-    // `void t4mat::transposeInverse()`, in the debug build's type information).
+    // Inverts a matrix whose first three rows are a rotation: the rotation's transpose, and the offset through it (PSP name).
     inline void transposeInverse();
 
     static const t4Matrix Identity; // PSP name
 };
 
 inline t4Vector operator*(const t4Matrix& m, const t4Vector& v);
-// Defined before the operator it uses, so that GCC keeps a real call to that one, as retail has in all three units that use
-// this (the first copy of the operator is 0x178078).
+// The match needs it before the operator it uses.
 inline void t4Matrix::transposeInverse()
 {
     float swap = Rows[0].Vector.Y;
@@ -316,11 +308,9 @@ inline void t4Matrix::transposeInverse()
     setOffset(position);
 }
 
-// A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w. SSX 3's loads the vector before the
-// matrix; all of Tricky's load it after.
-// As in SSX 3, the compiler only gets the matrix's address, so it isn't told that the asm reads the matrix: check a
-// caller that fills a local matrix just before. An "m"(m) input would tell it, but costs cPS2GraphicsMan's
-// DrawString3D functions their match.
+// A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w.
+// The compiler only gets the matrix's address, so it isn't told that the asm reads the matrix (an "m" input would tell it,
+// but DrawString3D doesn't match with one): check a caller that fills a local matrix just before.
 inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
@@ -339,7 +329,7 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
     return result;
 }
 
-// SSX 3's (from its bxshadow.cpp): v times the matrix's columns.
+// v times the matrix's columns (SSX 3's name).
 inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
 {
     return t4Vector(v.Vector.X * m.Rows[0].Vector.X + v.Vector.Y * m.Rows[0].Vector.Y +
@@ -400,8 +390,7 @@ inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
     *this *= old;
 }
 
-// Descriptive name: a transform's position. An inline of the original, inferred: by value through a local, which is why
-// drawInstance and cBoarderSphereTree::Update store the copy twice (Update is at 91% with the row copied directly).
+// Descriptive name: a transform's position, by value; the match needs the local.
 inline t4Vector getMatrixPosition(const t4Matrix& m)
 {
     t4Vector position = m.Rows[3];

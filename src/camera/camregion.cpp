@@ -40,7 +40,7 @@ int CamRegion::isInState(tCamTarget* targets)
         }
     } else if (Data->IsForWipeout) {
         cBoarder* boarder = targets[Data->Target].Boarder;
-        if (boarder && (boarder->getUnknown424() == MS_Wipeout || boarder->getUnknown424() == MS_WipeoutRecover)) {
+        if (boarder && (boarder->getMotionState() == MS_Wipeout || boarder->getMotionState() == MS_WipeoutRecover)) {
             return 1;
         }
     } else {

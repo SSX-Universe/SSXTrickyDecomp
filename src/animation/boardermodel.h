@@ -11,8 +11,7 @@ class cBoarderModel;
 struct SHAPE;
 class cBoarderSkeleton;
 
-// A block of memory handed out from the front in 128-byte pieces ("MdfMemBank" is the name of its
-// allocation). The rider keeps a pair of them at 0x79C.
+// A block of memory handed out from the front in 128-byte pieces.
 class cMdfMemBank {
 public:
     cMdfMemBank();
@@ -30,9 +29,7 @@ public:
     /* 0x0C */ int Size;
 };
 
-// What a rider keeps at 0x4838 (0x228 bytes up to the matrix at 0x4A60): the four-letter names of its
-// textures and the ids the graphics manager gave them.
-// Descriptive name: The names and ids of a rider's textures.
+// Descriptive name: the four-letter names and the ids of a rider's textures.
 class cBoarderTextures {
 public:
     cBoarderTextures();
@@ -62,22 +59,18 @@ public:
     /* 0x220 */ char Unknown220[8];
 };
 
-// A DMA tag of a model's packet (its low 16 bits are the quadwords that follow, bits 28-30 the kind, 6 ending the
-// packet, and the high 32 an address) in the quadword it fills. Unnamed.
-// Descriptive name: A DMA tag of a model's packet.
+// Descriptive name: A DMA tag of a model's packet. It fills a quadword.
 struct tDmaTag {
-    /* 0x0 */ unsigned long Tag;
+    /* 0x0 */ unsigned long Tag; // from the low bit: 16 bits how many quadwords follow, at bit 28 the eDmaTagId, 32 the address
     /* 0x8 */ unsigned long Unknown8;
 };
-// A run of vertices of a packet.
 // Descriptive name: A run of vertices of a packet.
 struct tVertexRun {
     /* 0x0 */ int NumVertices;
-    /* 0x4 */ int Unknown4; // the vertices func_00204B80 and func_00204E00 scale
-    /* 0x8 */ int Unknown8; // the vertices func_00204B80 steps over
+    /* 0x4 */ int NumToScale; // descriptive name: how many of them are scaled in packets for one matrix each
+    /* 0x8 */ int NumToSkip; // descriptive name: how many are left as they are
     /* 0xC */ int UnknownC;
 };
-// The runs at the start of a packet's data.
 // Descriptive name: The runs of vertices at the start of a packet's data.
 struct tVertexRuns {
     /* 0x00 */ char Unknown00[0x20];
@@ -85,7 +78,7 @@ struct tVertexRuns {
     /* 0x24 */ char Unknown24[0xC];
     /* 0x30 */ tVertexRun Runs[1]; // NumRuns of them
 };
-// These walk a packet's tags, scale its vertices and return the tag after it (unnamed).
+// These scale the vertices of a packet, each for another kind, and return the tag behind it.
 tDmaTag* func_00204638(tDmaTag* packet, float scale);
 tDmaTag* func_00204810(tDmaTag* tag, float scale);
 // Descriptive name: scales the vertices of a track's packet.
@@ -130,51 +123,55 @@ struct tMpfMatrixBlock {
     /* 0x4 */ int* Ids;
 };
 
-// The texture names of a material.
+enum { NUM_MATERIAL_TEXTURES = 5 };
+
 // Descriptive name: The texture names of a material.
 struct tMaterialTextures {
-    /* 0x00 */ char Names[5][4];
-    /* 0x14 */ float Unknown14;
+    /* 0x00 */ char Names[NUM_MATERIAL_TEXTURES][4]; // the texture first; the last two are environment textures
+    /* 0x14 */ float EnvMapStrength; // descriptive name
     /* 0x18 */ char Unknown18[8];
 };
-struct tUnknown205080Unknown1C {
-    /* 0x0 */ t3Vector Unknown0;
-    /* 0xC */ int UnknownC;
+// Descriptive name: a point of the model that moves with a joint.
+struct tModelHotSpot {
+    /* 0x0 */ t3Vector Position;
+    /* 0xC */ int Joint;
 };
-struct tUnknown205080Unknown20 {
+// Descriptive name: a block of the model's data.
+struct tModelDataBlock {
     /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4; // an offset in the model's data
+    /* 0x4 */ int Offset;
 };
-// The header of a model in its file (SSX 3's names; its layout is a little different): offsets in the data that follows, then
-// counts.
+// The header of a model in its file. The offsets count from the start of its data.
 struct tMdfModelHeader {
     /* 0x00 */ char Name[0x10];
-    /* 0x10 */ int Unknown10; // where its data starts in the archive's
+    /* 0x10 */ int DataOffset; // in the archive's data
     /* 0x14 */ int DataSize;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
+    /* 0x18 */ int JointOffset;
+    /* 0x1C */ int HotSpotOffset;
     /* 0x20 */ int MaterialOffset;
     /* 0x24 */ int Unknown24;
-    /* 0x28 */ int Unknown28;
-    /* 0x2C */ int Unknown2C;
-    /* 0x30 */ int Unknown30;
+    /* 0x28 */ int DataBlockOffset;
+    /* 0x2C */ int MatrixBlockOffset;
+    /* 0x30 */ int BlendedMatrixOffset;
     /* 0x34 */ char Unknown34[8];
-    /* 0x3C */ short Unknown3C;
-    /* 0x3E */ short Unknown3E;
+    /* 0x3C */ short NumBlendedMatrices;
+    /* 0x3E */ short NumMatrixBlocks;
     /* 0x40 */ short mNumMaterialGroups;
     /* 0x42 */ short mNumBones;
     /* 0x44 */ short NumNames;
-    /* 0x46 */ short Unknown46;
+    /* 0x46 */ short NumHotSpots;
     /* 0x48 */ short mNumMorphTargs;
-    /* 0x4A */ signed char mPartId; // 1 when the model goes in the second memory block
+    /* 0x4A */ signed char mPartId; // a tModelPartId
     /* 0x4B */ char Unknown4B[5];
 };
-// A model of a rider.
+// Descriptive names: the parts of a rider's model. Those behind the board hang on the body.
+enum tModelPartId { kModelPart_Body = 0, kModelPart_Board = 1, NUM_MODEL_PARTS = 17 };
+
 // Descriptive name: One part of a rider's model.
 class cBoarderModelPart {
 public:
-    cBoarderModelPart(cMdfMemBank* first, cMdfMemBank* second)
-        : Skeleton(0), Matrices(0), Header(0), IsScaled(0), Unknown40(first), Unknown44(second)
+    cBoarderModelPart(cMdfMemBank* bank, cMdfMemBank* boardBank)
+        : Skeleton(0), Matrices(0), Header(0), IsScaled(0), Bank(bank), BoardBank(boardBank)
     {
     }
     ~cBoarderModelPart();
@@ -182,7 +179,7 @@ public:
     void clear();
     // Descriptive name: Loads the model part from its header and data.
     void load(const tMdfModelHeader* header, const void* data);
-    char* func_002054C8(int index, int* unknown0);
+    char* func_002054C8(int index, int* unknown0); // the address of a data block
     // Descriptive name: Scales the model part.
     void setScale(float scale);
     // Descriptive name: Adds the names of the part's textures to the texture list.
@@ -200,29 +197,25 @@ public:
     // Descriptive name: Takes the bone matrices of the parts that this part hangs on.
     void copyBones(cBoarderModelPart** parts);
 
-    // Descriptive name: The skeleton the part is posed with.
     /* 0x00 */ cBoarderSkeleton* Skeleton; // the skeleton it is posed with
-    // Descriptive name: The matrices of the part's joints.
     /* 0x04 */ t4Matrix* Matrices;      // the joints' matrices
-    /* 0x08 */ t4Matrix* Unknown08;
+    /* 0x08 */ t4Matrix* InverseStartMatrices; // take a vertex from the model's start pose to its joint
     /* 0x0C */ tMdfModelHeader* Header;
     /* 0x10 */ char* Data;
     /* 0x14 */ tMaterialTextures* Names; // at the start of Data
-    // Descriptive name: The part's joints.
     /* 0x18 */ tAnimJoint* Joints;
-    /* 0x1C */ tUnknown205080Unknown1C* Unknown1C;
-    /* 0x20 */ tUnknown205080Unknown20* Unknown20;
+    /* 0x1C */ tModelHotSpot* HotSpots;
+    /* 0x20 */ tModelDataBlock* DataBlocks;
     /* 0x24 */ char Unknown24[8];
     /* 0x2C */ tMdfBlendedMatrix* BlendedMatrices;
     /* 0x30 */ tMpfMatrixBlock* MatrixBlocks; // one for each track of each material
     /* 0x34 */ tMdfMaterial* Materials;
     /* 0x38 */ float Scale;
     /* 0x3C */ int IsScaled;
-    /* 0x40 */ cMdfMemBank* Unknown40;
-    /* 0x44 */ cMdfMemBank* Unknown44;
+    /* 0x40 */ cMdfMemBank* Bank;
+    /* 0x44 */ cMdfMemBank* BoardBank; // for the board, which can be changed alone
 };
 
-// Drops what the parts with ID 1 loaded, and all that is in the second block.
 // Descriptive name: Drops the board parts of every model and empties the second pool.
 void resetBoards(cBoarderModel* model);
 

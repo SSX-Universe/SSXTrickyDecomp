@@ -1,8 +1,7 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: ea9e3e12, 102 partials; the code of none of them has changed since 99fffdc9 but
-for the offsets of a few texts.
+all the same. The PC port runs these versions. State: c88c3ff7, 102 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
@@ -41,13 +40,13 @@ places and percentages over.
 | Unit | Function | Retail | Match | Result | Checked | Remark |
 |---|---|---|---|---|---|---|
 | ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
-| ai/boarderground | `func_0012AE18__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
-| ai/boarderrender | `shapeFan__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
-| ai/boarderrender | `addParticle__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
-| ai/boarderrender | `render__18cAIUnknown3E0Part0` | 0x0012F178 | 99.28% | same | script |  |
-| ai/boarderrender | `render__21cAIUnknown3E0PartB600` | 0x0012FB40 | 99.89% | same | script |  |
-| ai/boarderrender | `update__21cAIUnknown3E0Part4B60P8cBoarder` | 0x001311B0 | 99.97% | same | script |  |
-| ai/boarderrender | `render__21cAIUnknown3E0Part4B60` | 0x00132308 | 99.80% | same | script |  |
+| ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
+| ai/boarderrender | `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
+| ai/boarderrender | `addParticle__11cSnowBurstsRC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
+| ai/boarderrender | `render__10cSnowPuffs` | 0x0012F178 | 99.28% | same | script |  |
+| ai/boarderrender | `render__12cPowderPuffs` | 0x0012FB40 | 99.89% | same | script |  |
+| ai/boarderrender | `update__14cBoardEmittersP8cBoarder` | 0x001311B0 | 99.97% | same | script |  |
+| ai/boarderrender | `render__14cBoardEmitters` | 0x00132308 | 99.80% | same | script |  |
 | object/railmannode | `render__13cMeshAnimNode` | 0x00147518 | 99.74% | same | by hand | 0x001477D4 / +2BC: which of two frame addresses stays in a register and which goes to the stack is swapped, also where they are read again; left-over registers at a virtual call (0x00147738 / +220) |
 | main/lessonman | `drawTrickMenu__FP10cLessonManP14cScreenOverlay` | 0x0014C2D0 | 99.94% | same | script | locals at other places in the frame (0x284 in ours is 0x290, 0x28C in ours is 0x284 in retail) |
 | object/rollermodifier | `stepMotion__10cRigidBodyfRC8t4VectorT2` | 0x00153C50 | 99.34% | same | script |  |
@@ -84,7 +83,7 @@ places and percentages over.
 | sound/ssxSpeech | `SayNextRace__8cBXAudio` | 0x00231FF8 | 97.25% | same | by hand | 0x00232174 / +17C: the member's offset 0x24 is added to the pointer before the loop instead of at the load; same address |
 | sound/ssxSpeech | `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi` | 0x00232498 | 98.51% | same | by hand | 0x00232540 / +CC: 1 or 2 is chosen with movn instead of a branch, from the same test (points below 4000); two constants are kept in registers whose old values aren't used any more |
 | bx/asyncbigfile | `requestFile__13cAsyncBigFilePCciii` | 0x0023C210 | 99.86% | same | script |  |
-| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
+| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24, 0x0023D8A4 / +3C: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
 | util/huffread | `HUFF_decompress__FPUcT0` | 0x00240EF8 | 98.60% | same | script, by hand | the output and the tables on the stack are taken for different places; also read by hand; locals at other places in the frame (0x4CC in ours is 0x4D4, 0x4D0 in ours is 0x4CC in retail) |
 | main/loadmodules | `setupTexts__9c1PFELoad` | 0x0024A188 | 98.93% | same | script |  |
 | main/loadmodules | `setupTexts__9c2PFELoad` | 0x0024BBD0 | 99.59% | same | script |  |
@@ -141,7 +140,7 @@ places and percentages over.
 | snd/cmn/srender | `SNDI_validrendermode__FPiP15SNDIPATCHHEADER` | 0x002DEF00 | 97.16% | same | by hand | 0x002DEF90 / +90, 0x002DEFD8 / +D8: the branch at +54 is turned round, so that values meet in other registers; same tests and values on each path |
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
 | snd/mix/smixptch | `MIX_setpitch` | 0x002E1078 | 92.50% | same | script, by hand |  |
-| snd/mix/sfrsf | `func_002E45A0` | 0x002E45A0 | 99.73% | same | script |  |
+| snd/mix/sfrsf | `SFILTER_rsflinear` | 0x002E45A0 | 99.73% | same | script |  |
 
 ## Where the script stops
 
@@ -149,7 +148,7 @@ Retail's addresses, each with the kinds of difference reported there (`r8?` is a
 above say why they don't matter. The order here has no meaning: a function isn't changed because the script names another place first.
 
 <!-- written by tools/partials_check.py --list=write -->
-- `shapeFan__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff`: 0012C5A8 stores before this point differed already; 0012C754 argument f12; 0012C7D4 stores before this point differed already
+- `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff`: 0012C5A8 stores before this point differed already; 0012C754 argument f12; 0012C7D4 stores before this point differed already
 - `render__13cMeshAnimNode`: 00147738 f12?, f13?; 001477D4 stores differ; 001477FC stores differ; 00147820 argument r11, argument r8
 - `startScene__9cBxCameraP15tCamDirectorCue`: 00176978 condition; 00176A9C condition; 00176AF0 condition; 00176B20 condition
 - `drawPictures__11cHUDOverlayiffff`: 001A2E30 r5?, r8?; 001A2EC0 r8?, stores differ; 001A2F50 argument f12, argument f13, argument f14, argument r5, stores before this point differed already; 001A37B4 r5?, r8?; 001A3AF0 r8?; 001A3D84 f13?, r8?; 001A3EA0 f14?; 001A4444 r6?, r7?, r8?; 001A4534 r8?; 001A4890 argument r8
@@ -165,6 +164,7 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `SayLessonLine__8cBXAudioi`: 00231494 stores differ; 002314A8 stores differ
 - `SayNextRace__8cBXAudio`: 00232174 condition
 - `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi`: 00232540 retail has a branch on lt
+- `shiftJISToAscii__Fi`: 0023D88C r2 at the end; 0023D8A4 condition
 - `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition

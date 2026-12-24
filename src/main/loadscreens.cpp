@@ -52,7 +52,7 @@ void cStartScreen::gainFocus()
     SpaceNeeded = 0;
     NumReplays = 0;
     IsDone = 0;
-    cAppMan::getAppMan()->startLoadModule(new ("FirstLoad", 0x10) cFirstLoad);
+    cAppMan::getAppMan()->startLoadModule(new ("FirstLoad", MEMF_FROMTOP) cFirstLoad);
     HasFocus = 1;
 }
 #endif

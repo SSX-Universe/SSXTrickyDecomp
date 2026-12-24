@@ -32,6 +32,7 @@ enum tScriptCommandType {
     kScript_BoostPowerUp = 15,
     kScript_TimeBonus = 16,
     kScript_SpeedBoost = 17,
+    kScript_TrickBoost = 18,
     kScript_RunScript = 21,
     kScript_ShakeCamera = 23,
     kScript_MoveRider = 24,
@@ -52,6 +53,13 @@ enum tScriptEffect {
     kScriptEffect_Emitter = 0,
     kScriptEffect_SplinePath = 1,
     kScriptEffect_CollideEmitter = 2,
+};
+
+// Descriptive names: how an object of the course is tested for hits.
+enum tIntersectMethod {
+    kIntersect_Meshes = 1,
+    kIntersect_Boxes = 2, // the boxes around its meshes
+    kIntersect_SphereTrees = 3,
 };
 
 // Descriptive name: a command with numbers after its header. Which of them it reads, and as what, depends on its type.
@@ -81,7 +89,7 @@ struct tInstanceScripts {
     /* 0x04 */ float Elasticity; // how much of a hit's speed it gives back
     /* 0x08 */ int Flags; // the tInstanceFlags it starts with, in the high half
     /* 0x0C */ int SurfaceType; // -1 for none
-    /* 0x10 */ short Method; // how it is intersected: 1 meshes, 2 boxes, 3 sphere trees
+    /* 0x10 */ short Method; // a tIntersectMethod
     /* 0x12 */ short ModelIndex; // an index into cCourseData's SphereTrees or PolyModelMeshes
     /* 0x14 */ short Index;
 };
@@ -225,7 +233,8 @@ public:
     // Descriptive name: starts a script on an instance, without a rider. The build from retail's asm has the string already, so
     // the body is left out there.
 #ifdef SKIP_ASM
-    static void startScript(int script, void* instance) { new ("Script", 0x40000000) cScriptNode(3, script, instance, 0, 0, 0); }
+    static void startScript(int script, void* instance) { new ("Script", MEMF_POOL)
+        cScriptNode(3, script, instance, 0, 0, 0); }
 #else
     static void startScript(int script, void* instance);
 #endif

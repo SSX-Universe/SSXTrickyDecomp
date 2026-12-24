@@ -15,13 +15,13 @@
 
 INCLUDE_ASM("video/videomodule", __12cVideoModulePCci);
 #ifdef SKIP_ASM
-cVideoModule::cVideoModule(const char* name, int value)
+cVideoModule::cVideoModule(const char* path, int canSkip)
 {
     Player = 0;
-    libc__strcpy_newlib_(Unknown0C, name);
-    Unknown10C = value;
-    Unknown110 = 0;
-    Unknown04 = 0;
+    libc__strcpy_newlib_(Path, path);
+    CanSkip = canSkip;
+    LoadStarted = 0;
+    Running = 0;
 }
 #endif
 
@@ -45,10 +45,10 @@ INCLUDE_ASM("video/videomodule", loseFocus__12cVideoModule);
 #ifdef SKIP_ASM
 int cVideoModule::loseFocus()
 {
-    if (Player && !Player->unknownSlot4()) {
+    if (Player && !Player->isFinished()) {
         return 0;
     }
-    Unknown04 = 0;
+    Running = 0;
     return 1;
 }
 #endif
@@ -57,8 +57,8 @@ INCLUDE_ASM("video/videomodule", gainFocus__12cVideoModule);
 #ifdef SKIP_ASM
 void cVideoModule::gainFocus()
 {
-    Player->unknownSlot1(Unknown0C, Unknown10C);
-    Unknown04 = 1;
+    Player->play(Path, CanSkip);
+    Running = 1;
 }
 #endif
 
@@ -69,36 +69,36 @@ INCLUDE_ASM("video/videomodule", update__12cVideoModule);
 void cVideoModule::update()
 {
     gpBXAudio->UpdateAudio(0, 0.02f);
-    if (!Player->unknownSlot4()) {
-        Player->unknownSlot2();
+    if (!Player->isFinished()) {
+        Player->readInput();
         return;
     }
-    if (Unknown110 == 1) {
+    if (LoadStarted == 1) {
         return;
     }
-    if (gGameData.NextScreen & 0x3B) {
+    if (gGameData.NextScreen & 0x3B) { // all but NEXT_RACE
         if (gGameData.HasQuit == 1 || gGameData.Roster.Mode == kGameModeLesson ||
             gGameData.Roster.Mode == kGameModePracticeFreeride) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cFELoadFromQuit(0));
         } else if (gGameData.HasNewRank == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cRiderRankingLoad);
         } else if (gGameData.countPlayers() == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c1PFELoad);
         } else {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c2PFELoad);
         }
     } else if (gGameData.IsReplayLoaded == 1) {
-        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
+        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) cFELoadFromQuit(1));
     } else if (gGameData.countPlayers() == 1) {
         if (gGameData.Roster.Course == kVenueTrickTutorial) {
-            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) cTrickTutorialLoad);
         } else {
-            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) c1PTrackLoad);
         }
     } else {
-        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
+        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) c2PTrackLoad);
     }
-    Unknown110 = 1;
+    LoadStarted = 1;
 }
 #endif
 
@@ -109,7 +109,7 @@ int cVideoModule::render()
     if (!cAppMan::TheAppMan->GraphicsMan->IsRenderReady()) {
         return 0;
     }
-    Player->unknownSlot3(-1);
+    Player->showNextPicture(-1);
     cAppMan::TheAppMan->GraphicsMan->DrawFrame();
     return 1;
 }

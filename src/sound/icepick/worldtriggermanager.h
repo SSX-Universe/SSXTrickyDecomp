@@ -9,7 +9,7 @@ class cBoarder;
 // Descriptive names: the sounds a track's objects can trigger. Those with a sound bank of their own have its name;
 // the others play a patch of the track's bank and have no name.
 enum tAudioTrigger {
-    AUDIO_TRIGGER_DYNKICKER1 = 0x4F,
+    AUDIO_TRIGGER_DYNKICKER1 = 79,
     AUDIO_TRIGGER_DYNKICKER2,
     AUDIO_TRIGGER_GO_GO1,
     AUDIO_TRIGGER_GO_GO2,
@@ -30,7 +30,7 @@ enum tAudioTrigger {
     AUDIO_TRIGGER_CROWD_0,
     AUDIO_TRIGGER_CROWD_1,
     AUDIO_TRIGGER_CROWD_2,
-    AUDIO_TRIGGER_CHANT = 0x66,
+    AUDIO_TRIGGER_CHANT = 102,
     AUDIO_TRIGGER_BIRDS1,
     AUDIO_TRIGGER_COWBELL,
     AUDIO_TRIGGER_COWBELLS_WOO,
@@ -76,7 +76,7 @@ enum tAudioTrigger {
     AUDIO_TRIGGER_BIRD_CROWS3,
     AUDIO_TRIGGER_BIRD_EAGLE2,
     AUDIO_TRIGGER_BIRD_EAGLE3,
-    AUDIO_TRIGGER_SKY_TRAIN_OUTDOORS = 0x9F,
+    AUDIO_TRIGGER_SKY_TRAIN_OUTDOORS = 159,
     AUDIO_TRIGGER_SKY_TRAIN_STATION,
     AUDIO_TRIGGER_MALL,
     AUDIO_TRIGGER_SEWER,
@@ -96,7 +96,7 @@ enum tAudioTrigger {
     AUDIO_TRIGGER_SUPER_CONDUCTING_COLLIDER,
     AUDIO_TRIGGER_COP_CAR,
     AUDIO_TRIGGER_WATERFALL,
-    AUDIO_TRIGGER_CONSTRUCTION1 = 0xB7,
+    AUDIO_TRIGGER_CONSTRUCTION1 = 183,
     AUDIO_TRIGGER_CONSTRUCTION2,
     AUDIO_TRIGGER_UFO
 };
@@ -111,7 +111,7 @@ enum {
 
 // One world sound trigger: a sound a track object plays while the camera is near it. Size 0x50 (SSX 3's is 0x70:
 // Tricky's has no swap string, only the handle of the bank a swap trigger loads). SSX 3's cWorldTriggerInstance;
-// the names are its PSP names. Only the members used by decompiled code are named. Bools are 4 bytes here.
+// the names are its PSP names.
 class cWorldTriggerInstance {
 public:
     cWorldTriggerInstance();
@@ -147,8 +147,7 @@ public:
 };
 
 // Tracks which world sound triggers the camera is in. Size 0x4448 (SSX 3's is 0x344: Tricky's has a table of 0x4108
-// bytes of trigger data it reads in place, where SSX 3 loads a settings file). Only the members used by decompiled
-// code are named.
+// bytes of trigger data it reads in place, where SSX 3 loads a settings file).
 class cWorldTriggerManager {
 public:
     cWorldTriggerManager();
@@ -179,8 +178,7 @@ public:
     bool ChantTrigger(int trigger);
     // Turns trigger monitoring on or off; turning it on can be delayed (SSX 3's name).
     void MonitorTriggers(bool monitor, bool delayed);
-    // Reads the chant bank list file at path: how many chant banks there are and the names of each character's
-    // (descriptive name; not SSX 3's LoadTriggerInfo, which reads a binary trigger settings file).
+    // Descriptive name: reads the chant bank list file at path.
     void LoadChantBanks(const char* path);
 
     /* 0x0000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;

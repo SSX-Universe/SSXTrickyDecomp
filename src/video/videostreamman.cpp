@@ -5,10 +5,19 @@
 #ifdef SKIP_ASM
 #include "video/videostreamman.h"
 #include "bx/appman.h"
+#include "realfile.h"
 #include "realmem.h"
 #include "realstream.h"
 #include "render/graphicsman.h"
 #include "string.h"
+#endif
+
+#ifdef SKIP_ASM
+// Descriptive names.
+enum {
+    kStreamBufferSize = 0x19000,
+    kUpdatesPerSecond = 60,
+};
 #endif
 
 INCLUDE_ASM("video/videostreamman", __12cVideoStreamii);
@@ -25,21 +34,21 @@ cVideoStream::cVideoStream(int width, int height)
     FramesPerSecond = 10;
     Init();
 
-    UnknownA4.NumMaterials = 4;
+    Materials.NumMaterials = 4;
     for (int i = 0; i < 4; i++) {
-        UnknownA4.Materials[i] = &UnknownA4.Material;
+        Materials.Materials[i] = &Materials.Material;
     }
-    UnknownA4.Material.Texture = TextureID;
-    UnknownA4.Material.Unknown02 = -1;
-    UnknownA4.Material.Unknown04 = -1;
-    UnknownA4.Material.Unknown06 = -1;
-    UnknownA4.Material.Unknown40 = 1;
+    Materials.Material.Textures[0] = TextureID;
+    Materials.Material.Textures[1] = -1;
+    Materials.Material.Textures[2] = -1;
+    Materials.Material.Textures[3] = -1;
+    Materials.Material.Flags = 1;
 
     int size = STREAM_overhead(2, 1, 1) + 0x18000;
     size += width * height / 2;
-    size = size < 0x19000 ? 0x19000 : size;
+    size = size < kStreamBufferSize ? kStreamBufferSize : size;
     StreamBuffer = REAL__MEM_alloc("buffer", size, 0);
-    Stream = STREAM_create(2, 1, 1, StreamBuffer, 0x19000);
+    Stream = STREAM_create(2, 1, 1, StreamBuffer, kStreamBufferSize);
     StreamRequest = 0;
 }
 #endif
@@ -62,7 +71,7 @@ INCLUDE_ASM("video/videostreamman", Init__12cVideoStream);
 void cVideoStream::Init()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    FrameShape = AllocStreamShape(Width, Height, 1);
+    FrameShape = AllocStreamShape(Width, Height, STREAMSHAPE_16BIT);
     FrameSize = Width * Height * 2;
     MEM_fill(FrameShape + 1, 0, FrameSize);
     TextureID = graphics->AddTexture(FrameShape, "vbuf", GM_TEXTYPE_DYNAMIC);
@@ -73,7 +82,7 @@ INCLUDE_ASM("video/videostreamman", DecompressStreamChunk__12cVideoStreamPUc);
 #ifdef SKIP_ASM
 void cVideoStream::DecompressStreamChunk(unsigned char* data)
 {
-    data[0] = 0x60;
+    data[0] = SHAPETYPE_DXT1; // the shape's type
     SHAPE* shape = static_cast<SHAPE*>(UnpackStreamingShape(data));
     MEM_copy(FrameShape + 1, shape + 1, FrameSize);
     REAL__MEM_free(shape);
@@ -129,7 +138,7 @@ void cVideoStream::recreateStream()
 {
     Stop();
     STREAM_destroy(Stream);
-    Stream = STREAM_create(2, 1, 1, StreamBuffer, 0x19000);
+    Stream = STREAM_create(2, 1, 1, StreamBuffer, kStreamBufferSize);
 }
 #endif
 
@@ -141,16 +150,16 @@ void cVideoStream::Update()
         return;
     }
     UpdateTicks++;
-    if (UpdateTicks - LastFrameTick < 60 / FramesPerSecond) {
+    if (UpdateTicks - LastFrameTick < kUpdatesPerSecond / FramesPerSecond) {
         return;
     }
     unsigned char* chunk = STREAM_get(Stream);
     if (chunk) {
         LastFrameTick = UpdateTicks;
-        // Nothing reads it: retail copies the chunk's first word to the stack.
+        // Nothing reads this copy; the match needs it.
         int header[2];
         header[0] = *reinterpret_cast<int*>(chunk);
-        DecompressStreamChunk(chunk + 8);
+        DecompressStreamChunk(chunk + sizeof(STREAMCHUNKHDR));
         STREAM_release(Stream, chunk);
     }
     if (STREAM_isendofstream(Stream)) {
@@ -183,19 +192,19 @@ SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
     int pixelSize;
     int size;
     switch (format) {
-    case 0:
+    case STREAMSHAPE_4BIT:
         pixelSize = (width * height) >> 1;
         size = pixelSize + sizeof(SHAPE);
         break;
-    case 1:
+    case STREAMSHAPE_16BIT:
         pixelSize = width * height * 2;
         size = pixelSize + sizeof(SHAPE);
         type = SHAPE_type(16);
         break;
-    case 2:
+    case STREAMSHAPE_8BIT:
         pixelSize = width * height;
         size = pixelSize + sizeof(SHAPE);
-        size += sizeof(SHAPE) + 0x400;
+        size += sizeof(SHAPE) + 256 * 4; // the palette
         type = SHAPE_type(8);
         break;
     }
@@ -207,7 +216,7 @@ SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
     shape->type = type;
     shape->width = width;
     shape->height = height;
-    if (format == 2) {
+    if (format == STREAMSHAPE_8BIT) {
         int clutType = SHAPE_cluttype(32);
         shape->next = reinterpret_cast<char*>(clut) - data;
         MEM_fill(clut, 0, sizeof(SHAPE));
@@ -232,8 +241,8 @@ INCLUDE_ASM("video/videostreamman", __15cVideoStreamMani);
 cVideoStreamMan::cVideoStreamMan(int bucket) : cBxObjNode(bucket)
 {
     NumStreams = 0;
-    for (int i = 0; i < 3; i++) {
-        Unknown1C[i] = 0;
+    for (int i = 0; i < kMaxVideoStreams; i++) {
+        UseCounts[i] = 0;
     }
 }
 #endif
@@ -252,7 +261,7 @@ INCLUDE_ASM("video/videostreamman", CreateVideoStream__15cVideoStreamManii);
 #ifdef SKIP_ASM
 bool cVideoStreamMan::CreateVideoStream(int width, int height)
 {
-    if (NumStreams >= 3) {
+    if (NumStreams >= kMaxVideoStreams) {
         return false;
     }
     Streams[NumStreams] = new ("VideoStream", 0) cVideoStream(width, height);
@@ -268,14 +277,14 @@ int cVideoStreamMan::OpenFile(const char* path, int width, int height, int loop,
     for (int i = 0; i < NumStreams; i++) {
         if (Streams[i]->FileOpen && libc__strcmp(Streams[i]->Path, path) == 0 && Streams[i]->Loop == loop
             && Streams[i]->FramesPerSecond == framesPerSecond) {
-            Unknown1C[i]++;
+            UseCounts[i]++;
             return i;
         }
     }
     for (int i = 0; i < NumStreams; i++) {
         if (!Streams[i]->FileOpen && Streams[i]->Width == width && Streams[i]->Height == height) {
             Streams[i]->OpenFile(path, loop, framesPerSecond);
-            Unknown1C[i]++;
+            UseCounts[i]++;
             return i;
         }
     }
@@ -287,13 +296,13 @@ INCLUDE_ASM("video/videostreamman", releaseStream__15cVideoStreamMani);
 #ifdef SKIP_ASM
 int cVideoStreamMan::releaseStream(int slot)
 {
-    if (Unknown1C[slot] == 0) {
+    if (UseCounts[slot] == 0) {
         return 0;
     }
-    if (--Unknown1C[slot] == 0) {
+    if (--UseCounts[slot] == 0) {
         Streams[slot]->Stop();
     }
-    return Unknown1C[slot];
+    return UseCounts[slot];
 }
 #endif
 
@@ -301,13 +310,13 @@ INCLUDE_ASM("video/videostreamman", resetStream__15cVideoStreamMani);
 #ifdef SKIP_ASM
 int cVideoStreamMan::resetStream(int slot)
 {
-    if (Unknown1C[slot] > 0) {
-        Unknown1C[slot]--;
+    if (UseCounts[slot] > 0) {
+        UseCounts[slot]--;
     }
-    if (Unknown1C[slot] == 0) {
+    if (UseCounts[slot] == 0) {
         Streams[slot]->recreateStream();
     }
-    return Unknown1C[slot];
+    return UseCounts[slot];
 }
 #endif
 
@@ -325,7 +334,7 @@ INCLUDE_ASM("video/videostreamman", GetGsMemoryHandle__15cVideoStreamMani);
 #ifdef SKIP_ASM
 int cVideoStreamMan::GetGsMemoryHandle(int slot)
 {
-    if (Unknown1C[slot] <= 0) {
+    if (UseCounts[slot] <= 0) {
         return -1;
     }
     return Streams[slot]->TextureID;
@@ -336,10 +345,10 @@ INCLUDE_ASM("video/videostreamman", getMaterial__15cVideoStreamMani);
 #ifdef SKIP_ASM
 int cVideoStreamMan::getMaterial(int slot)
 {
-    if (Unknown1C[slot] <= 0) {
+    if (UseCounts[slot] <= 0) {
         return 0;
     }
-    return reinterpret_cast<int>(&Streams[slot]->UnknownA4);
+    return reinterpret_cast<int>(&Streams[slot]->Materials);
 }
 #endif
 
@@ -348,7 +357,7 @@ INCLUDE_ASM("video/videostreamman", update__15cVideoStreamMan);
 void cVideoStreamMan::update()
 {
     for (int i = 0; i < NumStreams; i++) {
-        if (Unknown1C[i] > 0) {
+        if (UseCounts[i] > 0) {
             Streams[i]->Update();
         }
     }
@@ -360,7 +369,7 @@ INCLUDE_ASM("video/videostreamman", render__15cVideoStreamMan);
 void cVideoStreamMan::render()
 {
     for (int i = 0; i < NumStreams; i++) {
-        if (Unknown1C[i] > 0) {
+        if (UseCounts[i] > 0) {
             Streams[i]->UploadShape();
         }
     }

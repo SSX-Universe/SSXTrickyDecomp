@@ -23,7 +23,7 @@ INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotioni);
 void cGroundMotion::gainFocus(int previous)
 {
     RailslideMode = kRSM_None;
-    Unknown08 = 0.0f;
+    ChatterTime = 0.0f;
     gpBXAudio->UnmuteBoardSounds(this);
 }
 #endif
@@ -53,8 +53,7 @@ float cGroundMotion::getSnowForce(const tSurfData* surface, float depth, float d
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the smaller of the two, taken to be a min helper of the original. With the comparison written in
-// getBoostForce it matches less (99.2% as an if, 96.5% as a conditional); by value, one load takes another register.
+// Descriptive name: the smaller of the two. Needed for the match of getBoostForce, by reference too.
 static inline float least(const float& a, const float& b)
 {
     return !(a < b) ? b : a;
@@ -71,7 +70,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
     }
     float force = 0.0f;
     float angle = EA::Math::fAbs(minradian(Heading - PathHeading));
-    float pathFactor = (1.0471976f - angle) / 0.5235988f;
+    float pathFactor = (deg2rad(60.0f) - angle) / deg2rad(30.0f);
     pathFactor = least(pathFactor, 1.0f);
     float boost = BoostWarp;
     if (SpeedBoostSec > 0.0f) {
@@ -87,11 +86,12 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
                      (SlipDir.Vector.Z < 0.0f ? 2350.3096f : SlipDir.Vector.Z * 1053.4484f + 2350.3096f);
         }
     }
-    float accel = surface->AutoBoostSpeed * 27.777777f - ~Velocity;
-    accel = least(accel, 1111.1111f);
+    float accel = kph2cps(surface->AutoBoostSpeed) - ~Velocity;
+    accel = least(accel, kph2cps(40.0f));
     if (accel > 0.0f) {
-        float attribute = BoardKind == kBoard_Alpine ? Entry->Stats[0] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
-                                          : Entry->Stats[0] * 0.27690744f * (1.0f / 255.0f) + 0.7380923f;
+        float attribute = BoardKind == kBoard_Alpine
+            ? Entry->Stats[kAbility_Acceleration] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
+            : Entry->Stats[kAbility_Acceleration] * 0.27690744f * (1.0f / 255.0f) + 0.7380923f;
         float along = 0.0f;
         float start = 0.0f;
         if (pathFactor >= 0.0f) {
@@ -113,10 +113,10 @@ float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, flo
 {
     grip = grip < 1.0f ? 1.0f : grip;
     float speed = EA::Math::fAbs(slipSpeed) * 0.001f;
-    float fast = Entry->Stats[11] * -0.29035342f * (1.0f / 255.0f) + 1.2848105f;
-    float brake = Entry->Stats[3] * 0.9181778f * (1.0f / 255.0f) + 0.6150995f;
-    float slow = BoardKind == kBoard_Alpine ? Entry->Stats[0] * -0.30197912f * (1.0f / 255.0f) + 0.70764244f
-                                 : Entry->Stats[0] * -0.30845523f * (1.0f / 255.0f) + 1.0649822f;
+    float fast = Entry->Stats[kAbility_Speed] * -0.29035342f * (1.0f / 255.0f) + 1.2848105f;
+    float brake = Entry->Stats[kAbility_Braking] * 0.9181778f * (1.0f / 255.0f) + 0.6150995f;
+    float slow = BoardKind == kBoard_Alpine ? Entry->Stats[kAbility_Acceleration] * -0.30197912f * (1.0f / 255.0f) + 0.70764244f
+                                 : Entry->Stats[kAbility_Acceleration] * -0.30845523f * (1.0f / 255.0f) + 1.0649822f;
     if (IsRidingFakie != Entry->IsGoofy && BoardKind != kBoard_Freestyle) {
         float scale = BoardKind == kBoard_BX ? 0.84998363f : 0.69987833f;
         fast *= scale;
@@ -142,16 +142,16 @@ INCLUDE_ASM("ai/motion/groundmotion", getDigForce__13cGroundMotionPC9tSurfDataff
 float cGroundMotion::getDigForce(const tSurfData* surface, float speed, float slipSpeed, float lean)
 {
     float size = EA::Math::fAbs(slipSpeed);
-    if (size < 555.55554f) {
+    if (size < kph2cps(20.0f)) {
         speed *= (size - 0.0f) * 0.0008899726f + 0.20103703f;
-    } else if (size < 1388.8888f) {
-        speed *= (size - 555.55554f) * 0.00036129795f + 0.6954663f;
+    } else if (size < kph2cps(50.0f)) {
+        speed *= (size - kph2cps(20.0f)) * 0.00036129795f + 0.6954663f;
     } else {
-        speed *= (size - 1388.8888f) * -0.00010441317f + 0.9965479f;
+        speed *= (size - kph2cps(50.0f)) * -0.00010441317f + 0.9965479f;
     }
     float edge = EA::Math::fAbs(lean) * 1.0001484f + 0.0f;
     speed *= edge < 1.0f ? 1.0f : edge;
-    float attribute = Entry->Stats[5] * 1.1412175f * (1.0f / 255.0f) + 0.001f;
+    float attribute = Entry->Stats[kAbility_Edging] * 1.1412175f * (1.0f / 255.0f) + 0.001f;
     speed *= -surface->Dig;
     if (IsRidingFakie != Entry->IsGoofy && BoardKind != kBoard_Freestyle) {
         attribute *= BoardKind == kBoard_BX ? 0.84998363f : 0.69987833f;
@@ -196,7 +196,7 @@ void cGroundMotion::resolve()
     }
     snowForce -= leanForce;
     t4Vector leanDirection = scaled(GroundNormal, cosine) + scaled(DigDir, sine);
-    if (Brake.X == 0.0f && slipSpeed < -111.11111f &&
+    if (Brake.X == 0.0f && slipSpeed < kph2cps(-4.0f) &&
         (ControlState == CS_Cruise || ControlState == CS_FakieCruise || ControlState == CS_LandNormal)) {
         setControlState(CS_ChangeFakie);
     }
@@ -263,8 +263,8 @@ void cGroundMotion::resolve()
         }
         float turn = speed * 2.0029847e-05f * speed * time;
         float rate = 1.0f < turn ? 1.0f : turn;
-        float across = EA::Math::fAbs(Velocity * Unknown2B0) / speed;
-        float headSpeed = speed / 555.55554f;
+        float across = EA::Math::fAbs(Velocity * DownHill) / speed;
+        float headSpeed = speed / kph2cps(20.0f);
         headSpeed = 1.0f < headSpeed ? 1.0f : headSpeed;
         float head = headSpeed * (0.5f - across) * 40.0f;
         head = head < 0.0f ? 0.0f : head;
@@ -279,12 +279,12 @@ void cGroundMotion::resolve()
         } else {
             rate *= head;
         }
-        rate = bracket(-0.10471976f, angle * rate, 0.10471976f);
+        rate = bracket(deg2rad(-6.0f), angle * rate, deg2rad(6.0f));
         rotateOrientation(GroundNormal, rate);
     }
-    Unknown470.sphMask = kGroundSphereMask;
+    SphereTree.sphMask = kGroundSphereMask;
     int hit = checkTerrainCollision();
-    Unknown470.sphMask = 0xFFFFFFFF;
+    SphereTree.sphMask = 0xFFFFFFFF;
     int onGround = updateGround();
 
     // Hard surfaces take some of the speed into the ground away, keeping the speed.
@@ -298,10 +298,10 @@ void cGroundMotion::resolve()
         }
     }
     if (!hit && (!onGround || surface->AirHeight < SnowOffset)) {
-        func_00128470();
+        leaveGround();
         return;
     }
-    bool safe = SurfaceType != 6 && SurfaceType != 0xA;
+    bool safe = SurfaceType != 6 && SurfaceType != 10;
     if (!safe) {
         tCollideInfo wipeOut;
         wipeOut.Pos = Position;
@@ -334,11 +334,11 @@ void cGroundMotion::resolve()
         chatter = 1.0f;
     }
     float amount = chatter * shake;
-    Unknown08 += amount * 2.65f;
-    if (Unknown08 >= 2.0f * EA::Math::kPi) {
-        Unknown08 -= 2.0f * EA::Math::kPi;
+    ChatterTime += amount * 2.65f;
+    if (ChatterTime >= 2.0f * EA::Math::kPi) {
+        ChatterTime -= 2.0f * EA::Math::kPi;
     }
-    ChatterMag = amount * 7.5f * fCos(Unknown08);
+    ChatterMag = amount * 7.5f * fCos(ChatterTime);
     checkRailBoardCollisions();
     checkObjectCollisions();
 }

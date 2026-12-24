@@ -257,11 +257,11 @@ INCLUDE_ASM("ui/textblock", addText__10cTextBlockPCc);
 // Sets the text from a string of bytes; the copy has no room for the terminator.
 int cTextBlock::addText(const char* text)
 {
-    int length = func_002FD260(text);
+    int length = libc__strlen(text);
     if (length <= 0) {
         return wrapText(0);
     }
-    unsigned short* wide = new ("temp", 0x10) unsigned short[length];
+    unsigned short* wide = new ("temp", MEMF_FROMTOP) unsigned short[length];
     widenText(wide, text);
     int result = addText(wide);
     delete[] wide;

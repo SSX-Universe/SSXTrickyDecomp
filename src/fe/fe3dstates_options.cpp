@@ -1064,7 +1064,7 @@ void cFE3DStateOptions::onCreateScreen()
         menu->addEntry(item);
 
         cFE3DWGroup* group = new ("f3stopwgrp", 0) cFE3DWGroup(this, 0);
-        cFE3DWSingleLineText* title = new ("controller options title", 0x10)
+        cFE3DWSingleLineText* title = new ("controller options title", MEMF_FROMTOP)
             cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->TitleFont);
         title->setUnicodeStringByID(Pages[i].TitleID);
         t4Vector size;
@@ -1400,7 +1400,7 @@ cFE3DState* cFE3DStateOptions::createNextState()
         first = 0;
         break;
     }
-    return new ("cFEStateMCOverlay", 0x10) cFEStateMCOverlay(first, second);
+    return new ("cFEStateMCOverlay", MEMF_FROMTOP) cFEStateMCOverlay(first, second);
 }
 #endif
 

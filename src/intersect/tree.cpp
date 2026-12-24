@@ -127,8 +127,8 @@ INCLUDE_ASM("intersect/tree", GetRadius__C10SphereTree);
 // The root sphere's radius.
 float SphereTree::GetRadius() const
 {
-    func_002391C8(treeInfo != 0);
-    func_002391C8(treeInfo->levels != 0);
+    assertTrue(treeInfo != 0);
+    assertTrue(treeInfo->levels != 0);
     return treeInfo->levels->radius;
 }
 #endif
@@ -138,7 +138,7 @@ INCLUDE_ASM("intersect/tree", AddOffset__10SphereTreeRC8t4Vector);
 // Puts the centre at the root centre plus the offset.
 void SphereTree::AddOffset(const t4Vector& offset)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     transCenter = t4Vector(treeInfo->rootCenter, 1.0f) + offset;
 }
 #endif
@@ -147,7 +147,7 @@ INCLUDE_ASM("intersect/tree", addOffset__10SphereTreeRC8t4Vector);
 #ifdef SKIP_ASM
 void SphereTree::addOffset(const t4Vector& offset)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     transCenter += offset;
 }
 #endif
@@ -157,15 +157,15 @@ INCLUDE_ASM("intersect/tree", TransformAbs__10SphereTreeRC8t4Matrix);
 // Like TransformRel, but from the starting axes and the root centre.
 void SphereTree::TransformAbs(const t4Matrix& matrix)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     for (int i = 0; i < 4; i++) {
         const t4Vector& a = axis[i] = matrix * gSphTreeAlignAxis[i];
         axis[7 - i] = -1.0f * a;
     }
     transCenter = matrix * t4Vector(treeInfo->rootCenter, 1.0f);
-    func_002391C8(transCenter.Vector.X > -1e30f && transCenter.Vector.X < 1e30f);
-    func_002391C8(transCenter.Vector.Y > -1e30f && transCenter.Vector.Y < 1e30f);
-    func_002391C8(transCenter.Vector.Z > -1e30f && transCenter.Vector.Z < 1e30f);
+    assertTrue(transCenter.Vector.X > -1e30f && transCenter.Vector.X < 1e30f);
+    assertTrue(transCenter.Vector.Y > -1e30f && transCenter.Vector.Y < 1e30f);
+    assertTrue(transCenter.Vector.Z > -1e30f && transCenter.Vector.Z < 1e30f);
 }
 #endif
 
@@ -174,15 +174,15 @@ INCLUDE_ASM("intersect/tree", TransformRel__10SphereTreeRC8t4Matrix);
 // Rotates the first four axes by the matrix, mirrors them into the other four, then moves the centre.
 void SphereTree::TransformRel(const t4Matrix& matrix)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     for (int i = 0; i < 4; i++) {
         const t4Vector& a = axis[i] = matrix * axis[i];
         axis[7 - i] = -1.0f * a;
     }
     transCenter = matrix * transCenter;
-    func_002391C8(transCenter.Vector.X > -1e30f && transCenter.Vector.X < 1e30f);
-    func_002391C8(transCenter.Vector.Y > -1e30f && transCenter.Vector.Y < 1e30f);
-    func_002391C8(transCenter.Vector.Z > -1e30f && transCenter.Vector.Z < 1e30f);
+    assertTrue(transCenter.Vector.X > -1e30f && transCenter.Vector.X < 1e30f);
+    assertTrue(transCenter.Vector.Y > -1e30f && transCenter.Vector.Y < 1e30f);
+    assertTrue(transCenter.Vector.Z > -1e30f && transCenter.Vector.Z < 1e30f);
 }
 #endif
 
@@ -190,11 +190,11 @@ INCLUDE_ASM("intersect/tree", IsSphereCollision__10SphereTreeRC8t4VectorfR8t4Vec
 #ifdef SKIP_ASM
 bool SphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
-    func_002391C8(treeInfo->bitTree != 0);
+    assertTrue(treeInfo->bitTree != 0);
     return isSphereCollision(center, radius, transCenter, 0, 0, hitPos, hitNorm);
 }
 #endif
@@ -203,11 +203,11 @@ INCLUDE_ASM("intersect/tree", IsBoxCollision__10SphereTreeRC8t3VectorT1R8t4Vecto
 #ifdef SKIP_ASM
 bool SphereTree::IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
-    func_002391C8(treeInfo->bitTree != 0);
+    assertTrue(treeInfo->bitTree != 0);
     return isBoxCollision(boxMin, boxMax, transCenter, 0, 0, hitPos, hitNorm);
 }
 #endif
@@ -216,11 +216,11 @@ INCLUDE_ASM("intersect/tree", IsPlaneCollision__10SphereTreeRC8t4VectorR8t4Vecto
 #ifdef SKIP_ASM
 bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
-    func_002391C8(treeInfo->bitTree != 0);
+    assertTrue(treeInfo->bitTree != 0);
     populateSortAxis(plane);
     worstCase = 0.0f;
     checkPlaneCollision(plane, transCenter, 0, 0, hitPos, hitNorm);
@@ -233,11 +233,11 @@ INCLUDE_ASM("intersect/tree", IsTriCollision__10SphereTreeRC8t4VectorT1T1T1R8t4V
 bool SphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
                                 t4Vector& hitPos, t4Vector& hitNorm)
 {
-    func_002391C8(treeInfo != 0);
+    assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
-    func_002391C8(treeInfo->bitTree != 0);
+    assertTrue(treeInfo->bitTree != 0);
     populateSortAxis(normal);
     worstCase = 0.0f;
     checkTriCollision(a, b, c, normal, transCenter, 0, 0, hitPos, hitNorm);
@@ -249,16 +249,16 @@ INCLUDE_ASM("intersect/tree", IsTreeCollision__10SphereTreeR10SphereTreeR8t4Vect
 #ifdef SKIP_ASM
 bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& hitNorm)
 {
-    func_002391C8(treeInfo != 0);
-    func_002391C8(other.treeInfo != 0);
+    assertTrue(treeInfo != 0);
+    assertTrue(other.treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
     if (other.treeInfo->isCompressed) {
         other.treeInfo->bitTree = AllocBuf(other.treeInfo);
     }
-    func_002391C8(treeInfo->bitTree != 0);
-    func_002391C8(other.treeInfo->bitTree != 0);
+    assertTrue(treeInfo->bitTree != 0);
+    assertTrue(other.treeInfo->bitTree != 0);
     return isTreeCollision(other, transCenter, 0, 0, hitPos, hitNorm);
 }
 #endif
@@ -442,7 +442,7 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
         float radiusSq = radius * radius;
         float distSqA = fromA * fromA;
         if (radiusSq < distSqA) {
-            // The match needs the names of the first two edges (99.8% without).
+            // The match needs the names of the first two edges.
             t4Vector edgeAB = b - a;
             bool miss = !tree_raySphereIntersect(fromA, distSqA, edgeAB, radiusSq);
             if (miss) {

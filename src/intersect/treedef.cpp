@@ -6,10 +6,10 @@
 #include "math/vu0micro.h"
 #endif
 
-INCLUDE_ASM("intersect/treedef", func_0023B5F8__FRC8t3VectorT0T0T0f);
+INCLUDE_ASM("intersect/treedef", gIsPointInsideTri__FRC8t3VectorT0T0T0f);
 #ifdef SKIP_ASM
-// gIsPointInsideTri for t3Vectors.
-bool func_0023B5F8(const t3Vector& a, const t3Vector& b, const t3Vector& c, const t3Vector& d, float epsilon)
+// Descriptive name: gIsPointInsideTri for t3Vectors.
+bool gIsPointInsideTri(const t3Vector& a, const t3Vector& b, const t3Vector& c, const t3Vector& d, float epsilon)
 {
     return gIsPointInsideTri(t4Vector(a.Vector.X, a.Vector.Y, a.Vector.Z, 1.0f),
                          t4Vector(b.Vector.X, b.Vector.Y, b.Vector.Z, 1.0f),
@@ -23,7 +23,7 @@ INCLUDE_ASM("intersect/treedef", gIsPointInsideTri__FRC8t4VectorT0T0T0f);
 // Whether point lies inside the triangle a, b, c. epsilon isn't passed on to the micro code.
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon)
 {
-    return vu0Micro570(a, b, c, point) != 0;
+    return vu0IsPointInTriangle(a, b, c, point) != 0;
 }
 #endif
 
@@ -100,7 +100,7 @@ bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector&
 }
 #endif
 
-INCLUDE_ASM("intersect/treedef", _GLOBAL_$I$func_0023B5F8__FRC8t3VectorT0T0T0f);
+INCLUDE_ASM("intersect/treedef", _GLOBAL_$I$gIsPointInsideTri__FRC8t3VectorT0T0T0f);
 #ifdef SKIP_ASM
 // The eight corners of a cube.
 const t4Vector gSphTreeAlignAxis[8] = {

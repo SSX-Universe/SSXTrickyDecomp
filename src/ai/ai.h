@@ -14,7 +14,7 @@ class cDebugMenu;
 class cPlayerShadow;
 struct tARGB;
 class cGraphicsMan;
-union tComputerInput;
+union tControlCmd;
 struct tCollideInfo;
 struct tCharModel;
 
@@ -46,7 +46,6 @@ class cAIWorld;
 class cComputer;
 class cPlayer;
 class cInput;
-union tComputerInput; // defined in ai/boarderstate.h or ai/computer.cpp
 class tSequenceAnim;
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
