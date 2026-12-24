@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "fe/fe3dscene.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dstates_character.h"
