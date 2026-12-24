@@ -244,3 +244,5 @@ _Unknown/tu_001EA408
 main/loadscreens
 _Unknown/tu_00270328
 object/broadphasebox
+_Unknown/tu_00268940
+_Unknown/tu_002B51D8
