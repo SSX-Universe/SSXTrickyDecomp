@@ -2,7 +2,7 @@
 #define AI_BOARDSPRAY_H
 
 // Descriptive file name: the rider's effects object, whose allocation is called "BoardSpray" (ai/boarderrender),
-// and its parts (_Unknown/tu_0012C0E8 and on).
+// and its parts (ai/boarderrender).
 
 #include "ai/boarderhandler.h"
 #include "math/vector.h"
