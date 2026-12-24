@@ -372,19 +372,19 @@ void cSkelSequence::update()
 
 INCLUDE_ASM("animation/skelsequence", writeToReplayFrame__13cSkelSequenceP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cSkelSequence::writeToReplayFrame(cBxReplayFrame* data)
+void cSkelSequence::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateSize = sizeof(cSkelSequenceState);
     StateMarker = kStateMarker_SkelSequence;
-    data->write(reinterpret_cast<const char*>(this), sizeof(cSkelSequenceState));
+    frame->write(reinterpret_cast<const char*>(this), sizeof(cSkelSequenceState));
 }
 #endif
 
 INCLUDE_ASM("animation/skelsequence", readFromReplayFrame__13cSkelSequenceP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cSkelSequence::readFromReplayFrame(cBxReplayFrame* data)
+void cSkelSequence::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    data->read(reinterpret_cast<char*>(this), sizeof(cSkelSequenceState));
+    frame->read(reinterpret_cast<char*>(this), sizeof(cSkelSequenceState));
 }
 #endif
 

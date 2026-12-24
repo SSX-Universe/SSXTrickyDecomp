@@ -46,23 +46,23 @@ void cAnimFrame::init()
 INCLUDE_ASM("object/keyframeanim", writeToReplayFrame__14cMeshAnimFrameP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Saves the segments and which animation it is, as an offset from the animation data.
-void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
+void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateMarker = kStateMarker_AnimFrame;
     StateSize = ANIM_FRAME_REPLAY_SIZE;
-    data->write(reinterpret_cast<const char*>(this), ANIM_FRAME_REPLAY_SIZE);
+    frame->write(reinterpret_cast<const char*>(this), ANIM_FRAME_REPLAY_SIZE);
     int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->ModelsOffset;
-    data->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
+    frame->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
 }
 #endif
 
 INCLUDE_ASM("object/keyframeanim", readFromReplayFrame__14cMeshAnimFrameP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
+void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    data->read(reinterpret_cast<char*>(this), ANIM_FRAME_REPLAY_SIZE);
+    frame->read(reinterpret_cast<char*>(this), ANIM_FRAME_REPLAY_SIZE);
     int offset;
-    data->read(reinterpret_cast<char*>(&offset), sizeof(offset));
+    frame->read(reinterpret_cast<char*>(&offset), sizeof(offset));
     AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->ModelsOffset + offset);
 }
 #endif

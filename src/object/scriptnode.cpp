@@ -37,18 +37,18 @@ inline void makeAbsolute(tIntersectInfo& hit)
                                                   reinterpret_cast<int>(hit.SphTree));
 }
 
-inline void cScriptNodeState::write(cBxReplayFrame* data)
+inline void cScriptNodeState::write(cBxReplayFrame* frame)
 {
     makeRelative(End);
     StateSize = sizeof(cScriptNodeState);
     StateMarker = kStateMarker_ScriptNode;
-    data->write(reinterpret_cast<const char*>(this), sizeof(cScriptNodeState));
+    frame->write(reinterpret_cast<const char*>(this), sizeof(cScriptNodeState));
     makeAbsolute(End);
 }
 
-inline void cScriptNodeState::read(cBxReplayFrame* data)
+inline void cScriptNodeState::read(cBxReplayFrame* frame)
 {
-    data->read(reinterpret_cast<char*>(this), sizeof(cScriptNodeState));
+    frame->read(reinterpret_cast<char*>(this), sizeof(cScriptNodeState));
     makeAbsolute(End);
 }
 
@@ -574,28 +574,28 @@ void cScriptNode::makeEffect(tScriptArgCommand* command)
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
+cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* frame) : cBxSortObjNode(bucket, frame)
 {
-    read(data);
+    read(frame);
     int saved[2];
-    data->read(reinterpret_cast<char*>(saved), sizeof(saved));
+    frame->read(reinterpret_cast<char*>(saved), sizeof(saved));
     Script = reinterpret_cast<tScriptData*>(reinterpret_cast<int>(gCourseData.Scripts) + saved[1]);
     if (saved[0] == -1) {
         Rider = 0;
     } else {
         Rider = cAppMan::TheAppMan->Game->AI->Boarders[saved[0]];
     }
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
 }
 #endif
 
 INCLUDE_ASM("object/scriptnode", writeToReplayFrame__11cScriptNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Writes the state block, then the rider's index, the script's place in the table and the instance.
-void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
+void cScriptNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxSortObjNode::writeToReplayFrame(data);
-    write(data);
+    cBxSortObjNode::writeToReplayFrame(frame);
+    write(frame);
     int saved[2];
     saved[1] = reinterpret_cast<int>(Script) - reinterpret_cast<int>(gCourseData.Scripts);
     if (Rider) {
@@ -603,8 +603,8 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
     } else {
         saved[0] = -1;
     }
-    data->write(reinterpret_cast<const char*>(saved), sizeof(saved));
-    writeReplayInstance(data, Instance, data);
+    frame->write(reinterpret_cast<const char*>(saved), sizeof(saved));
+    writeReplayInstance(frame, Instance, frame);
 }
 #endif
 

@@ -45,9 +45,9 @@ struct tMakeDeadData : tMakeNodeData {
 class cControllerNode : public cBxSortObjNode {
 public:
     cControllerNode(const int bucket, const int type, tInstanceRecord* inst);
-    cControllerNode(const int bucket, cBxReplayFrame* data);
+    cControllerNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cControllerNode();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
     // Descriptive names: whether the node rests until something wakes it up, as a roller that lies still.
     virtual int isIdle() { return 0; }
     virtual void goIdle() {}
@@ -99,11 +99,11 @@ public:
 class cRestoreNode : public cControllerNode {
 public:
     cRestoreNode(tInstanceRecord* inst);
-    cRestoreNode(int bucket, cBxReplayFrame* data);
+    cRestoreNode(int bucket, cBxReplayFrame* frame);
     virtual ~cRestoreNode();
     virtual void expire(const bool runscript) {}
     virtual void signal(int signal, float arg) {}
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 };
 
 void makeDead(tInstanceRecord* inst, const tMakeDeadData* data);
@@ -127,8 +127,8 @@ public:
     virtual ~cCounterNode() {}
     cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounterData* data);
     virtual void update();
-    cCounterNode(const int bucket, cBxReplayFrame* data);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    cCounterNode(const int bucket, cBxReplayFrame* frame);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     void signal(int signal, float arg);
     void expire(const bool runscript);
     void loseFocus();

@@ -99,19 +99,19 @@ void cRigidBody::applyImpulse(const t4Vector& pos, const t4Vector& impulse)
 
 INCLUDE_ASM("object/rollermodifier", writeToReplayFrame__10cRigidBodyP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRigidBody::writeToReplayFrame(cBxReplayFrame* data)
+void cRigidBody::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateSize = sizeof(cRigidBodyState);
     StateMarker = kStateMarker_RigidBody;
-    data->write(reinterpret_cast<char*>(static_cast<cRigidBodyState*>(this)), sizeof(cRigidBodyState));
+    frame->write(reinterpret_cast<char*>(static_cast<cRigidBodyState*>(this)), sizeof(cRigidBodyState));
 }
 #endif
 
 INCLUDE_ASM("object/rollermodifier", readFromReplayFrame__10cRigidBodyP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRigidBody::readFromReplayFrame(cBxReplayFrame* data)
+void cRigidBody::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cRigidBodyState*>(this)), sizeof(cRigidBodyState));
+    frame->read(reinterpret_cast<char*>(static_cast<cRigidBodyState*>(this)), sizeof(cRigidBodyState));
 }
 #endif
 
