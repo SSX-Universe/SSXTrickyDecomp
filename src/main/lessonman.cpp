@@ -100,7 +100,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     char path[0x100];
     for (int page = 0; page < kNumLessonPages; page++) {
         sprintf(path, kTrickBookTextureFormat, rider->Prefix, page, ".ssh");
-        void* file = REAL__loadfileadr_(path, 0x10);
+        void* file = REAL__loadfileadr_(path, MEMF_FROMTOP);
         for (int i = 0; i < kPicturesPerPage; i++) {
             char name[0x10];
             sprintf(name, "%02d", i + 1);

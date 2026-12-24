@@ -528,97 +528,97 @@ void cReplay::restoreObject(cBxReplayFrame* data, int bucket)
 {
     switch (peekObjNodeType(data)) {
     case ATYPE_DEBOUNCE:
-        new ("Debounce", 0x40000000) cDebounceNode(bucket, data);
+        new ("Debounce", MEMF_POOL) cDebounceNode(bucket, data);
         break;
     case ATYPE_ROLLER:
-        new ("Roller", 0x40000000) cRollerNode(bucket, data);
+        new ("Roller", MEMF_POOL) cRollerNode(bucket, data);
         break;
     case ATYPE_ANIMOBJECT:
-        new ("AnimObject", 0x40000000) cAnimObjectNode(bucket, data);
+        new ("AnimObject", MEMF_POOL) cAnimObjectNode(bucket, data);
         break;
     case ATYPE_ANIMDELTA:
-        new ("AnimDelta", 0x40000000) cAnimDeltaNode(bucket, data);
+        new ("AnimDelta", MEMF_POOL) cAnimDeltaNode(bucket, data);
         break;
     case ATYPE_ANIMCOMBO:
-        new ("AnimCombo", 0x40000000) cAnimComboNode(bucket, data);
+        new ("AnimCombo", MEMF_POOL) cAnimComboNode(bucket, data);
         break;
     case ATYPE_COUNTER:
-        new ("Counter", 0x40000000) cCounterNode(bucket, data);
+        new ("Counter", MEMF_POOL) cCounterNode(bucket, data);
         break;
     case ATYPE_SCRIPT:
-        new ("Script", 0x40000000) cScriptNode(bucket, data);
+        new ("Script", MEMF_POOL) cScriptNode(bucket, data);
         break;
     case ATYPE_SPLINEPATH:
-        new ("Splinepath", 0x40000000) cSplinePathNode(bucket, data);
+        new ("Splinepath", MEMF_POOL) cSplinePathNode(bucket, data);
         break;
     case ATYPE_BOOST:
-        new ("Boost", 0x40000000) cBoostNode(bucket, data);
+        new ("Boost", MEMF_POOL) cBoostNode(bucket, data);
         break;
     case ATYPE_EMITTER:
-        new ("Emitter", 0x40000000) cEmitterNode(bucket, data);
+        new ("Emitter", MEMF_POOL) cEmitterNode(bucket, data);
         break;
     case ATYPE_TIMER:
-        new ("Timer", 0x40000000) cTimerNode(bucket, data);
+        new ("Timer", MEMF_POOL) cTimerNode(bucket, data);
         break;
     case ATYPE_RAIL:
-        new ("Rail", 0x40000000) cRailNode(bucket, data);
+        new ("Rail", MEMF_POOL) cRailNode(bucket, data);
         break;
     case ATYPE_UVSCROLL:
-        new ("UVScroll", 0x40000000) cUVScrollNode(bucket, data);
+        new ("UVScroll", MEMF_POOL) cUVScrollNode(bucket, data);
         break;
     case ATYPE_TEXFLIP:
-        new ("TexFlip", 0x40000000) cTexFlipNode(bucket, data);
+        new ("TexFlip", MEMF_POOL) cTexFlipNode(bucket, data);
         break;
     case ATYPE_UVSCROLLTEXFLIP:
-        new ("UVScrollTexFlip", 0x40000000) cUVScrollTexFlipNode(bucket, data);
+        new ("UVScrollTexFlip", MEMF_POOL) cUVScrollTexFlipNode(bucket, data);
         break;
     case ATYPE_FENCE:
-        new ("Fence", 0x40000000) cFenceNode(bucket, data);
+        new ("Fence", MEMF_POOL) cFenceNode(bucket, data);
         break;
     case ATYPE_FLAG:
-        new ("Flag", 0x40000000) cFlagNode(bucket, data);
+        new ("Flag", MEMF_POOL) cFlagNode(bucket, data);
         break;
     case ATYPE_CRACKED:
-        new ("Cracked", 0x40000000) cCrackedNode(bucket, data);
+        new ("Cracked", MEMF_POOL) cCrackedNode(bucket, data);
         break;
     case ATYPE_LAPBOOST:
-        new ("LapBoost", 0x40000000) cLapBoostNode(bucket, data);
+        new ("LapBoost", MEMF_POOL) cLapBoostNode(bucket, data);
         break;
     case ATYPE_RANDOMBOOST:
-        new ("RandomBoost", 0x40000000) cRandomBoostNode(bucket, data);
+        new ("RandomBoost", MEMF_POOL) cRandomBoostNode(bucket, data);
         break;
     case ATYPE_CROWDBOX:
-        new ("CrowdBox", 0x40000000) cCrowdBoxNode(bucket, data);
+        new ("CrowdBox", MEMF_POOL) cCrowdBoxNode(bucket, data);
         break;
     case ATYPE_ZBOOST:
-        new ("ZBoost", 0x40000000) cZBoostNode(bucket, data);
+        new ("ZBoost", MEMF_POOL) cZBoostNode(bucket, data);
         break;
     case ATYPE_ANIMTEXFLIP:
-        new ("AnimTexFlip", 0x40000000) cAnimTexFlipNode(bucket, data);
+        new ("AnimTexFlip", MEMF_POOL) cAnimTexFlipNode(bucket, data);
         break;
     case ATYPE_MESHANIM:
-        new ("MeshAnim", 0x40000000) cMeshAnimNode(bucket, data);
+        new ("MeshAnim", MEMF_POOL) cMeshAnimNode(bucket, data);
         break;
     case ATYPE_TRICKTRIGGER:
-        new ("TrickTrigger", 0x40000000) cTrickTriggerNode(bucket, data);
+        new ("TrickTrigger", MEMF_POOL) cTrickTriggerNode(bucket, data);
         break;
     case ATYPE_PARTICLE:
-        new ("Particle", 0x40000000) cParticleNode(bucket, data);
+        new ("Particle", MEMF_POOL) cParticleNode(bucket, data);
         break;
     case ATYPE_COLLIDEEMITTER:
-        new ("CollideEmitter", 0x40000000) cCollideEmitterNode(bucket, data);
+        new ("CollideEmitter", MEMF_POOL) cCollideEmitterNode(bucket, data);
         break;
     case ATYPE_MOVIE:
-        new ("Movie", 0x40000000) cMovieNode(bucket, data);
+        new ("Movie", MEMF_POOL) cMovieNode(bucket, data);
         break;
     case ATYPE_TUBEENDBOOST:
-        new ("TubeEndBoost", 0x40000000) cTubeEndBoostNode(bucket, data);
+        new ("TubeEndBoost", MEMF_POOL) cTubeEndBoostNode(bucket, data);
         break;
     case ATYPE_RAILMAN:
-        new ("RailMan", 0x40000000) cRailManNode(bucket, data);
+        new ("RailMan", MEMF_POOL) cRailManNode(bucket, data);
         break;
     case ATYPE_RESTORE:
-        new ("Restore", 0x40000000) cRestoreNode(bucket, data);
+        new ("Restore", MEMF_POOL) cRestoreNode(bucket, data);
         break;
     }
 }
@@ -655,7 +655,7 @@ void cReplay::restoreDeadBucket(cBxReplayFrame* data)
     for (int i = 0; i < numobj.Count; i++) {
         int id;
         data->read(reinterpret_cast<char*>(&id), sizeof(id));
-        new ("Dead Object", 0x40000000)
+        new ("Dead Object", MEMF_POOL)
             cDeadNode(reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(id)), 0);
     }
 }
@@ -1312,7 +1312,7 @@ cHighlightRecorder* cReplay::addSnapShot(int player)
 {
     for (int i = 0; i < 4; i++) {
         if (HighlightRecorders[i] == 0) {
-            HighlightRecorders[i] = new ("PlayerSnapShot", 0x40000000) cHighlightRecorder(player);
+            HighlightRecorders[i] = new ("PlayerSnapShot", MEMF_POOL) cHighlightRecorder(player);
             return HighlightRecorders[i];
         }
     }
@@ -2524,8 +2524,8 @@ INCLUDE_ASM("replay/replay", initSave__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::initSave()
 {
-    WriteBlock = static_cast<char*>(operator new(kWriteBlockSize, "WriteBlock", 0x10));
-    WriteTmp = new ("WriteTmp", 0x10) char[kWriteTmpSize];
+    WriteBlock = static_cast<char*>(operator new(kWriteBlockSize, "WriteBlock", MEMF_FROMTOP));
+    WriteTmp = new ("WriteTmp", MEMF_FROMTOP) char[kWriteTmpSize];
     WriteState = kWrite_HeaderStart;
     WriteSrc = 0;
     WriteSrcSize = 0;

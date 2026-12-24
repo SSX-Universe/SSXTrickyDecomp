@@ -39,7 +39,7 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
     TurnMode = data->TurnMode;
     HeadingOffset = data->HeadingOffset;
     ShowsPath = data->ShowPath != 0;
-    Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
+    Poses = new ("SplinePathModelPoses", MEMF_POOL) tSplinePathPose[NumPoses];
     Path.init(data->Path);
     IsDone = 0;
     Speed = data->Speed * 100.0f / 60.0f;
@@ -88,7 +88,7 @@ cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* data)
     Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
     BoxMin = t4Vector(Instance->m_fvMin, 1.0f) - Instance->m_fmTransform.getOffset();
     BoxMax = t4Vector(Instance->m_fvMax, 1.0f) - Instance->m_fmTransform.getOffset();
-    Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
+    Poses = new ("SplinePathModelPoses", MEMF_POOL) tSplinePathPose[NumPoses];
     data->read(reinterpret_cast<char*>(Poses), NumPoses * sizeof(tSplinePathPose));
     Path.readFromReplayFrame(data);
 }

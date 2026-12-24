@@ -1,6 +1,7 @@
 #ifndef SOUND_FILEPARSER_H
 #define SOUND_FILEPARSER_H
 
+#include "realmemlib.h"
 #include "common.h"
 
 // A reader for the sound .INF files (SSX 3's PSP name; cMusicSys reads data/config/music.inf with it). Tricky's has a

@@ -1,6 +1,7 @@
 #ifndef BX_ASYNCBIGFILE_H
 #define BX_ASYNCBIGFILE_H
 
+#include "realmemlib.h"
 #include "common.h"
 #include "memvars.h"
 

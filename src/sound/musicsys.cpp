@@ -867,7 +867,7 @@ extern const char* kpMusicMapFilename;
 
 void cMusicSys::SetSectionSongs(const char* section)
 {
-    FileParser file(kpMusicMapFilename, 0x10);
+    FileParser file(kpMusicMapFilename, MEMF_FROMTOP);
     ActiveSongMask = 0;
     NumActiveSongs = 0;
     if (file.FindPartialSection(section)) {
@@ -1154,7 +1154,7 @@ void cMusicSys::MUSIC_LoadLoopBank()
             int index = stream->GetRandomBank();
             char path[256];
             sprintf(path, "%s%s", mBasePath, mSongInstance->mLoopData[index]);
-            BANK_AsyncLoad(bank, path, 0x10);
+            BANK_AsyncLoad(bank, path, MEMF_FROMTOP);
         }
     }
 }

@@ -10,7 +10,7 @@ INCLUDE_ASM("main/main", main);
 int main(int argc, char** argv)
 {
     cExecutionMan* execution = bxInitExecution();
-    cAppMan* app = new ("Application", 0x80000000) cApplication(execution);
+    cAppMan* app = new ("Application", MEMF_ZERO) cApplication(execution);
     int result = app->Run(argc, argv);
     delete app;
     return result;

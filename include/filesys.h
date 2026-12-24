@@ -1,6 +1,8 @@
 #ifndef FILESYS_H
 #define FILESYS_H
 
+#include "realmemlib.h"
+
 // The file library (plain C), under the executable's symbol names. Prototypes are added as decompiled code
 // needs them.
 #ifdef __cplusplus

@@ -1,6 +1,7 @@
 #ifndef SOUND_STREAMSYS_H
 #define SOUND_STREAMSYS_H
 
+#include "realmemlib.h"
 #include "common.h"
 #include "snd.h"
 #include "sound/midisys.h"

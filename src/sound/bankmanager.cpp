@@ -64,7 +64,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         }
         break;
     case keSoundMemLocation_Sound:
-        data = static_cast<char*>(FILE_loadz(pFilename, 0x10));
+        data = static_cast<char*>(FILE_loadz(pFilename, MEMF_FROMTOP));
         if (!data) {
             return;
         }
