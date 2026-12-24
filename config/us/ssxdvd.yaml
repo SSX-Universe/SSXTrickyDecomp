@@ -912,8 +912,9 @@ segments:
       - [0x2bca3c, sdata, realcore/system/cmn/systask]
       - [0x2bca48, sdata, realcore/system/ps2/threads]
       - [0x2bca50, sdata]
-      - [0x2bca90, sdata, realcore/system/ps2/inittmr]
-      - [0x2bcac0, sdata]
+      - [0x2bca90, sdata]
+      - [0x2bcab4, sdata, realcore/system/ps2/inittmr]
+      - [0x2bcabc, sdata]
 
 
       # -- SBSS (TODO!!! SPLIT!!!)
