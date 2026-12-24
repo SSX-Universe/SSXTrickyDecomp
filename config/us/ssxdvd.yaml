@@ -682,7 +682,6 @@ segments:
       - [0x2515f8, data]
       - [0x251688, .data, realcore/system/ps2/inittmr]
       - [0x2516c8, .data, realcore/system/cmn/ssort]
-      - [0x251700, data]
       - [0x251760, .data, snd/cmn/ssysinit]
       - [0x251768, data]
       - [0x252210, data, snd/cmn/smemman]
