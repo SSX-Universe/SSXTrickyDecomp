@@ -1383,135 +1383,36 @@ INCLUDE_ASM("sound/musicsys", _GLOBAL_$I$func_00222F88__FPce);
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E00__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E00()
-{
-    return Unknown3714;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E08__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E08()
-{
-    return Unknown3700;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E10__9cMusicSysi);
-#ifdef SKIP_ASM
-void cMusicSys::func_00225E10(int value)
-{
-    Unknown3704 = value;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E18__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E18()
-{
-    return Unknown3704;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E20__9cMusicSys);
-#ifdef SKIP_ASM
-void cMusicSys::func_00225E20()
-{
-    Unknown3710 = 0;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E28__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E28()
-{
-    return Unknown3710;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", getBeatRider__9cMusicSys);
-#ifdef SKIP_ASM
-cBoarder* cMusicSys::getBeatRider()
-{
-    return Unknown370C;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", isBeatTracking__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::isBeatTracking()
-{
-    return Unknown3708;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", applySongDelay__9cMusicSys);
-#ifdef SKIP_ASM
-void cMusicSys::applySongDelay()
-{
-    mSongInstance->ApplyDelay(this);
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetCurrentSongNum__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::MUSIC_GetCurrentSongNum()
-{
-    return CurrentSong;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", getCurrentLoopPath__9cMusicSys);
-#ifdef SKIP_ASM
-char* cMusicSys::getCurrentLoopPath()
-{
-    return mLoopPaths[CurrentSong];
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SongName__9cMusicSys);
-#ifdef SKIP_ASM
-char* cMusicSys::MUSIC_SongName()
-{
-    return SongNames[CurrentSong];
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E88__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E88()
-{
-    return Unknown36E4;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetNumSongs__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::MUSIC_GetNumSongs()
-{
-    return mNumSongs;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetStreamHandle__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::MUSIC_GetStreamHandle()
-{
-    if (mSongInstance) {
-        return mSongInstance->GetHandle();
-    }
-    return -1;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_Current__9cMusicSys);
-#ifdef SKIP_ASM
-cMusicStream* cMusicSys::MUSIC_Current()
-{
-    return mSongInstance;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", __tf9cMusicSys);
 

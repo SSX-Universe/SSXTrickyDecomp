@@ -1,9 +1,7 @@
 #ifndef SOUND_SNDPLAYOPTS_H
 #define SOUND_SNDPLAYOPTS_H
 
-// The inline functions have out-of-line copies in sound/sndplayopts (#pragma implementation in the .cpp), in the reverse
-// of the declaration order.
-#pragma interface
+// The members written in the class have out-of-line copies in sound/sndplayopts, in the reverse of the declaration order.
 
 #include "common.h"
 #include "snd.h"
@@ -21,6 +19,10 @@ struct cDelayOpts {
     /* 0x8 */ int mFeedback;
     /* 0xC */ int mLevel;
 };
+
+#define SNDOPTS_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define SNDOPTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
+#define SNDOPTS_FMAX(a, b) ((a) < (b) ? (b) : (a))
 
 // A stack of play options. Tricky's sound classes derive from each other in a plain chain (cSoundSys, which
 // introduces the virtuals, sits at 0x0 and its vtable pointer at 0x4), so the members start at 0x8. The
@@ -47,32 +49,65 @@ public:
     float OPTS_GetRadius() { return mRadius[mInst]; }
     bool OPTS_GetExternalVol() { return mExternalVol[mInst]; }
     bool OPTS_GetCloseOnEnd() { return mCloseOnEnd[mInst]; }
-    void OPTS_LibDefault(); // the sound library's defaults for the current level
-    void OPTS_SetDefault(); // makes the current level the defaults
-    void OPTS_Reset();      // gives the current level the defaults
-    void OPTS_Open();       // pushes a level with the defaults
-    void OPTS_Close();      // pops a level
-    void OPTS_Key(signed char key);
-    void OPTS_Velocity(signed char velocity);
-    void OPTS_Vol(int vol);
-    void OPTS_ScaleVol(float scale);
-    void OPTS_ScaleVol(int scale);
-    void OPTS_Bend(signed char bend);
-    void OPTS_DelayCount(int count);
-    void OPTS_DelayTime(int time);
-    void OPTS_DelayFeedback(int feedback);
-    void OPTS_DelayLevel(int level);
-    void OPTS_Azimuth(unsigned short azimuth);
-    void OPTS_Elevation(short elevation);
-    void OPTS_Position(const void* pos);
-    void OPTS_StaticPos();
-    void OPTS_Viewport(int viewport);
-    void OPTS_LowPassCutOffFrequency(int frequency); // retail has no copy of this one here
-    void OPTS_Ptr(void* ptr);
-    void OPTS_VolControl(float* control);
-    void OPTS_Callback(tSndPlayCallback callback);
-    void OPTS_ExternalVol(bool external);
-    void OPTS_CloseOnEnd(bool close);
+    void OPTS_LibDefault() { SNDplaysetdef(&mCurrent[mInst]); } // the sound library's defaults for the current level
+    void OPTS_SetDefault() { mDefault = mCurrent[mInst]; } // makes the current level the defaults
+    void OPTS_Reset() // gives the current level the defaults
+    {
+        mCurrent[mInst] = mDefault;
+        mPosition[mInst] = 0;
+        mPosStatic[mInst] = false;
+        mBaseVol[mInst] = mCurrent[mInst].vol;
+        mVolControl[mInst] = 0;
+        mCallback[mInst] = 0;
+        mPtr[mInst] = 0;
+        mViewport[mInst] = 0;
+        mVanish[mInst] = 0.0f;
+        mRadius[mInst] = 0.0f;
+        mDelay[mInst].mCount = 0;
+        mDelay[mInst].mTime = 100;
+        mDelay[mInst].mFeedback = 90;
+        mDelay[mInst].mLevel = 50;
+        mExternalVol[mInst] = false;
+        mCloseOnEnd[mInst] = true;
+    }
+    void OPTS_Open() // pushes a level with the defaults
+    {
+        mInst++;
+        OPTS_Reset();
+    }
+    void OPTS_Close() { mInst--; } // pops a level
+    void OPTS_Key(signed char key) { mCurrent[mInst].keynum = key; }
+    void OPTS_Velocity(signed char velocity) { mCurrent[mInst].velocity = velocity; }
+    void OPTS_Vol(int vol)
+    {
+        mBaseVol[mInst] = vol;
+        mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
+    }
+    void OPTS_ScaleVol(float scale)
+    {
+        mBaseVol[mInst] = static_cast<int>(SNDOPTS_FMAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f));
+        mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
+    }
+    void OPTS_ScaleVol(int scale)
+    {
+        mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale / 127, 127), 0);
+        mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
+    }
+    void OPTS_Bend(signed char bend) { mCurrent[mInst].bend = bend; }
+    void OPTS_DelayCount(int count) { mDelay[mInst].mCount = count; }
+    void OPTS_DelayTime(int time) { mDelay[mInst].mTime = time; }
+    void OPTS_DelayFeedback(int feedback) { mDelay[mInst].mFeedback = feedback; }
+    void OPTS_DelayLevel(int level) { mDelay[mInst].mLevel = level; }
+    void OPTS_Azimuth(unsigned short azimuth) { mCurrent[mInst].azimuth = azimuth; }
+    void OPTS_Elevation(short elevation) { mCurrent[mInst].elevation = elevation; }
+    void OPTS_Position(const void* pos) { mPosition[mInst] = pos; }
+    void OPTS_StaticPos() { mPosStatic[mInst] = true; }
+    void OPTS_Viewport(int viewport) { mViewport[mInst] = viewport; }
+    void OPTS_Ptr(void* ptr) { mPtr[mInst] = ptr; }
+    void OPTS_VolControl(float* control) { mVolControl[mInst] = control; }
+    void OPTS_Callback(tSndPlayCallback callback) { mCallback[mInst] = callback; }
+    void OPTS_ExternalVol(bool external) { mExternalVol[mInst] = external; }
+    void OPTS_CloseOnEnd(bool close) { mCloseOnEnd[mInst] = close; }
     // Sets mRadius, and mVanish to vanish or, when that is negative, to radius (descriptive name, from SSX 3).
     void OPTS_Radius(float radius, float vanish);
 
@@ -92,158 +127,5 @@ public:
     /* 0x78 */ bool* mExternalVol;
     /* 0x7C */ bool* mCloseOnEnd;
 };
-
-inline void cSndPlayOpts::OPTS_LibDefault()
-{
-    SNDplaysetdef(&mCurrent[mInst]);
-}
-
-inline void cSndPlayOpts::OPTS_SetDefault()
-{
-    mDefault = mCurrent[mInst];
-}
-
-inline void cSndPlayOpts::OPTS_Close()
-{
-    mInst--;
-}
-
-inline void cSndPlayOpts::OPTS_Reset()
-{
-    mCurrent[mInst] = mDefault;
-    mPosition[mInst] = 0;
-    mPosStatic[mInst] = false;
-    mBaseVol[mInst] = mCurrent[mInst].vol;
-    mVolControl[mInst] = 0;
-    mCallback[mInst] = 0;
-    mPtr[mInst] = 0;
-    mViewport[mInst] = 0;
-    mVanish[mInst] = 0.0f;
-    mRadius[mInst] = 0.0f;
-    mDelay[mInst].mCount = 0;
-    mDelay[mInst].mTime = 100;
-    mDelay[mInst].mFeedback = 90;
-    mDelay[mInst].mLevel = 50;
-    mExternalVol[mInst] = false;
-    mCloseOnEnd[mInst] = true;
-}
-
-#define SNDOPTS_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define SNDOPTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
-#define SNDOPTS_FMAX(a, b) ((a) < (b) ? (b) : (a))
-
-inline void cSndPlayOpts::OPTS_Position(const void* pos)
-{
-    mPosition[mInst] = pos;
-}
-
-inline void cSndPlayOpts::OPTS_Vol(int vol)
-{
-    mBaseVol[mInst] = vol;
-    mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
-}
-
-inline void cSndPlayOpts::OPTS_VolControl(float* control)
-{
-    mVolControl[mInst] = control;
-}
-
-inline void cSndPlayOpts::OPTS_ScaleVol(float scale)
-{
-    mBaseVol[mInst] = static_cast<int>(SNDOPTS_FMAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f));
-    mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
-}
-
-inline void cSndPlayOpts::OPTS_ScaleVol(int scale)
-{
-    mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale / 127, 127), 0);
-    mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
-}
-
-inline void cSndPlayOpts::OPTS_Bend(signed char bend)
-{
-    mCurrent[mInst].bend = bend;
-}
-
-inline void cSndPlayOpts::OPTS_Key(signed char key)
-{
-    mCurrent[mInst].keynum = key;
-}
-
-inline void cSndPlayOpts::OPTS_Velocity(signed char velocity)
-{
-    mCurrent[mInst].velocity = velocity;
-}
-
-inline void cSndPlayOpts::OPTS_DelayLevel(int level)
-{
-    mDelay[mInst].mLevel = level;
-}
-
-inline void cSndPlayOpts::OPTS_Azimuth(unsigned short azimuth)
-{
-    mCurrent[mInst].azimuth = azimuth;
-}
-
-inline void cSndPlayOpts::OPTS_Elevation(short elevation)
-{
-    mCurrent[mInst].elevation = elevation;
-}
-
-inline void cSndPlayOpts::OPTS_DelayCount(int count)
-{
-    mDelay[mInst].mCount = count;
-}
-
-inline void cSndPlayOpts::OPTS_DelayTime(int time)
-{
-    mDelay[mInst].mTime = time;
-}
-
-inline void cSndPlayOpts::OPTS_DelayFeedback(int feedback)
-{
-    mDelay[mInst].mFeedback = feedback;
-}
-
-inline void cSndPlayOpts::OPTS_StaticPos()
-{
-    mPosStatic[mInst] = true;
-}
-
-inline void cSndPlayOpts::OPTS_LowPassCutOffFrequency(int frequency)
-{
-    mCurrent[mInst].lowpasscutoff = SNDOPTS_MAX(SNDOPTS_MIN(frequency, 0xFFFF), 0);
-}
-
-inline void cSndPlayOpts::OPTS_Ptr(void* ptr)
-{
-    mPtr[mInst] = ptr;
-}
-
-inline void cSndPlayOpts::OPTS_Callback(tSndPlayCallback callback)
-{
-    mCallback[mInst] = callback;
-}
-
-inline void cSndPlayOpts::OPTS_ExternalVol(bool external)
-{
-    mExternalVol[mInst] = external;
-}
-
-inline void cSndPlayOpts::OPTS_CloseOnEnd(bool close)
-{
-    mCloseOnEnd[mInst] = close;
-}
-
-inline void cSndPlayOpts::OPTS_Viewport(int viewport)
-{
-    mViewport[mInst] = viewport;
-}
-
-inline void cSndPlayOpts::OPTS_Open()
-{
-    mInst++;
-    OPTS_Reset();
-}
 
 #endif /* SOUND_SNDPLAYOPTS_H */

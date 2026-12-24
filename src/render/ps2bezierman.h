@@ -25,7 +25,7 @@ struct tPatchRecord {
 // The patch manager's interface (SSX 3 name). Only a vtable pointer; every virtual is pure.
 class cBezierMan {
 public:
-    virtual ~cBezierMan();
+    virtual ~cBezierMan() {}
     virtual void Init() = 0;
     virtual void Purge() = 0;
     virtual void SetNearLOD(float lod) = 0;
@@ -91,21 +91,27 @@ struct tPatchList {
 // The PS2 patch renderer. Only the members used by decompiled code are declared.
 class cPS2BezierMan : public cBezierMan {
 public:
+    // The programs' constants for each kind of patch.
+    unsigned int func_001DB8B0() { return Unknown534[0]; }
+    unsigned int func_001DB8A8() { return Unknown534[1]; }
+    unsigned int func_001DB8A0() { return Unknown534[2]; }
+    unsigned int func_001DB898() { return Unknown534[3]; }
+
     cPS2BezierMan();
     virtual ~cPS2BezierMan();
     virtual void Init();
     virtual void Purge();
-    virtual void SetNearLOD(float lod);
-    virtual void SetFarLOD(float lod);
-    virtual float GetNearLOD();
-    virtual float GetFarLOD();
-    virtual void SetLmapStart(int start);
-    virtual void EnableWireMode(bool enable);
-    virtual void EnableLightMaps(bool enable);
-    virtual void EnableShadows(bool enable);
-    virtual bool IsWireModeEnabled();
-    virtual bool IsLightMapsEnabled();
-    virtual bool IsShadowsEnabled();
+    virtual void SetNearLOD(float lod) { mNearLODcm = lod; }
+    virtual void SetFarLOD(float lod) { mFarLODcm = lod; }
+    virtual float GetNearLOD() { return mNearLODcm; }
+    virtual float GetFarLOD() { return mFarLODcm; }
+    virtual void SetLmapStart(int start) { mLmapStart = start; }
+    virtual void EnableWireMode(bool enable) { mWireModeEnabled = enable; }
+    virtual void EnableLightMaps(bool enable) { mLightMapsEnabled = enable; }
+    virtual void EnableShadows(bool enable) { mShadowsEnabled = enable; }
+    virtual bool IsWireModeEnabled() { return mWireModeEnabled; }
+    virtual bool IsLightMapsEnabled() { return mLightMapsEnabled; }
+    virtual bool IsShadowsEnabled() { return mShadowsEnabled; }
     virtual void ClearPatches();
     virtual void DrawPatches(cPS2GraphicsMan* gfxMan);
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
@@ -122,11 +128,6 @@ public:
     void InitTables();
     // Descriptive name: Frees the bezier tables.
     void PurgeTables();
-    // The programs' constants for each kind of patch.
-    unsigned int func_001DB898();
-    unsigned int func_001DB8A0();
-    unsigned int func_001DB8A8();
-    unsigned int func_001DB8B0();
     // Descriptive name: Fills a table with t cubed, t squared, t and 1 for each step.
     void FillBasisTable(float*& table);
     void func_001DA5C8(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
