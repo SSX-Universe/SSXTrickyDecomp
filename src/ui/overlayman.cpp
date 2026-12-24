@@ -5693,7 +5693,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
         LineTexts[i] = texts[i];
     }
     for (int i = 0; i < NumVenues; i++) {
-        VenueEnabled[i] = gGameData.isCourseOpen(kind, Venues[i]);
+        VenueEnabled[i] = gGameData.isCourseOpen(mode, Venues[i]);
     }
     ListLeft = 640.0f;
     ListTop = (480.0f - NumLines * (MenuFont->MaxCharHeight * 0.73f)) * 0.5f;
