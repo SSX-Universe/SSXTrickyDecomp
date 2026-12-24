@@ -123,7 +123,7 @@ Not moved yet, and why:
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
-- `_Unknown/tu_002BAB58`: no decompiled code uses the piece, so its type isn't known.
+- `libgcc/ctors`: the toolchain's table of the C++ runtime's 7 exception-frame tables (0x348678), which stays assembly.
 - `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
   one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
 - The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
@@ -182,7 +182,7 @@ smaller, and listed here. With the list empty the build is the same as before.
   names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
 - `INPUT(...)` names the linked objects in the order of their code. Inline copies are weak symbols, and the linker keeps the first
   one it loads for every reference. Without the line a unit with a placed `.bss` loads first and its copies win: with
-  `_Unknown/tu_0025EC60` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
+  `world/coursedata` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
 - the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
   next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/padcache ends 8 bytes short
   of its entry without it).
@@ -211,7 +211,7 @@ library units can both use it.
 3. `python3 tools/unit_link_place.py --write <unit>`: learns from retail's code (through tools/check_bytes.py) the
    addresses of the object's COMMON symbols and `.bss`, and prints names for `config/linked_cxx_symbols.txt`.
    A type info object used only by the rows in the unit's `.rodata` is reported as "no reference from a compiled
-   function"; its address is in retail's `.rodata` at the same place (17 of them in `_Unknown/tu_0025EC60`).
+   function"; its address is in retail's `.rodata` at the same place (17 of them in `world/coursedata`).
    `python3 tools/unit_link_carve.py <unit>` finds where retail holds the compiled `.rodata`/`.data`; `--write` gives
    the unit its own entry when that place is an unnamed piece. Make the new entry dotted (`.rodata`): splat refuses
    an undotted entry named after a unit with a source file (rodata migration). After any yaml change delete `asm/`
@@ -228,7 +228,7 @@ library units can both use it.
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x33D810), `util/courseresolve` (0x337CE8),
-`_Unknown/tu_0025EC60` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
+`world/coursedata` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
 - The type names at the end of `.rodata` stand in the reverse order of the classes' declarations, and the inline copies at the end of
   `.text` in the reverse order of the functions' definitions. So both show the file's include order.
 - A small function behind the static initialiser that other files have in line is an inline member of the class whose vtable the unit has.
@@ -237,7 +237,7 @@ The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x
   They are plain `rodata` rows.
 - 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `camera/camdata` reads it, whose own `.data` is at
   0x335718, and five units can own it by its place (camera/camcontrol to `camera/camempty3`).
-Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8 (part of `fe/fe3dinput` since),
 tu_0019E7A0 (the start of ui/hudoverlay now). video/videostreamman is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It

@@ -4,7 +4,7 @@
 #include "object/railmannode.h"
 #include "object/splinepathnode.h"
 #include "object/animobject.h"
-#include "_Unknown/tu_002307F0.h"
+#include "sound/ssxSpeech.h"
 #include "bx/bxutil.h"
 #include "sound/bxaudio.h"
 #include "bx/appman.h"

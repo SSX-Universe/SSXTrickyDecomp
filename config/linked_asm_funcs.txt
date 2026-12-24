@@ -4,9 +4,9 @@
 # unit stops matching, add it here.
 ai/aggressionmanager func_00168028__18cAggressionManageriP12tRosterEntry
 ai/aggressionmanager func_00168180__18cAggressionManageriP12tRosterEntry
-_Unknown/tu_0025EC60 loadCourse__FP11cCourseDatai
-_Unknown/tu_0025EC60 markGroupActive__FP16cAIUnknownRefManPv
-_Unknown/tu_0025EC60 getGroupPatch__FP16cAIUnknownRefManiii
+world/coursedata loadCourse__FP11cCourseDatai
+world/coursedata markGroupActive__FP16cAIUnknownRefManPv
+world/coursedata getGroupPatch__FP16cAIUnknownRefManiii
 lib/spch/spchpick iSPCH_SentenceGetChoices
 lib/spch/spchpick iSPCH_SentenceMakeChoice
 lib/spch/spchpick iSPCH_ChooseSentence
@@ -29,15 +29,15 @@ snd/cmn/seffect SNDI_fxrestore
 snd/mix/smixptch MIX_setpitch
 snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
 realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
-_Unknown/tu_002E4510 func_002E45A0
-_Unknown/tu_002C3730 HUFF_decompress__FPCvPvi
+snd/mix/sfrsf func_002E45A0
+realcore/codec/cmn/huffdecode HUFF_decompress__FPCvPvi
 video/videostreamman Update__12cVideoStream
 animation/boardermodel loadTextures__16cBoarderTexturesPv
 animation/boardermodel func_00204638__FP7tDmaTagf
 ai/boardersequence getSegmentValue__10tAnimTrackPCUcf
 ai/boardersequence loadBank__12cAnimBankManii
 ai/boarderground func_0012AE18__8cBoarderf
-_Unknown/tu_002C2088 func_002C2088
+shape/cmn/unpackstream func_002C2088
 realcore/file/ps2/cdvd CDVD_readstep
 mem/memclass MEM_totalunused
 mem/memclass func_002CD620

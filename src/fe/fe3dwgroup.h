@@ -74,7 +74,7 @@ public:
 };
 
 // A widget that holds a list of widgets (the retail class has 40 slots; the overrides are the retail vtable's, at slots 0, 1,
-// 6-8, 10-13, 21, 28, 36 and 39). The first copies are in _Unknown/tu_00268940. Members end at 0x134, rounded to 0x140 for
+// 6-8, 10-13, 21, 28, 36 and 39). The first copies are in fe/fe3ddialog. Members end at 0x134, rounded to 0x140 for
 // alignment.
 class cFE3DWGroup : public cFE3DWidget {
 public:
