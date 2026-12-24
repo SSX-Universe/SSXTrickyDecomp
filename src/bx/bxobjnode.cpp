@@ -1,8 +1,5 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "bxobjnode.h"
-#endif
 #include "bx/bxobjnode.h"
 #include "realmem.h"
 #include "ai/ai.h"
@@ -449,11 +446,6 @@ INCLUDE_ASM("bx/bxobjnode", render__14cBxSortObjNode);
 INCLUDE_ASM("bx/bxobjnode", update__14cBxSortObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_14cBxSortObjNode);
-#ifdef SKIP_ASM
-cBxSortObjNode::~cBxSortObjNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("bx/bxobjnode", _vt$14cBxSortObjNode);
 
@@ -476,11 +468,6 @@ INCLUDE_ASM("bx/bxobjnode", render__14cBxTypeObjNode);
 INCLUDE_ASM("bx/bxobjnode", update__14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_14cBxTypeObjNode);
-#ifdef SKIP_ASM
-cBxTypeObjNode::~cBxTypeObjNode()
-{
-}
-#endif
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNode);
 
@@ -506,7 +493,7 @@ INCLUDE_ASM("bx/bxobjnode", render__10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", update__10cBxObjNode);
 
-// The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
+// The default constructor: defined inline in bxobjnode.h, written here because the class has its vtable here.
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);
 
 INCLUDE_RODATA("bx/bxobjnode", D_00386698);

@@ -1,9 +1,7 @@
 #ifndef OBJECT_RAILMANNODE_H
 #define OBJECT_RAILMANNODE_H
 
-// The classes stand in the order of retail's type-info functions (0x149218-0x14AA10, written last class first), and the type
-// info is written at the end of object/railmannode (#pragma implementation there).
-#pragma interface
+// The classes stand in the order of retail's type-info functions (0x149218-0x14AA10, written last class first).
 
 #include "replay/recordheader.h"
 #include "math/vector2.h"
@@ -19,6 +17,7 @@
 #include "math/vector2.h"
 #include "object/materialrecord.h"
 #include "object/rigidbody.h"
+#include "string.h"
 #include "video/videostreamman.h"
 
 class cBoarder;
@@ -202,11 +201,15 @@ public:
     virtual void update();
     virtual void render(); // SSX 3's render
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual int func_0013B7D0();
-    virtual void func_0013B7C8();
-    virtual void func_0013B7C0();
     void expire(const bool runscript);
-    virtual void loseFocus();
+    // These seven stand in the order that gives retail's order at the unit's end.
+    virtual void loseFocus() { delete this; }
+    bxSphereTree* func_00149E40() { return &Unknown150; }
+    float func_00149E38() { return Mass; }
+    float func_00149E30() { return Elast; }
+    virtual int func_0013B7D0() { return StateUnknown80; }
+    virtual void func_0013B7C8() { StateUnknown80 = 1; }
+    virtual void func_0013B7C0() { StateUnknown80 = 0; }
     // Sends it off with a velocity (nothing in SSX 3 is like it).
     void func_0013DBE8(t4Vector& velocity);
     // SSX 3's name: the hit of a rider that sets it off.
@@ -221,9 +224,6 @@ public:
     void startRolling(cBoarder* rider);        // set off by a rider, or by 0
     // Descriptive name: bounces off another roller node and sets that one off.
     void collideRoller(cRollerNode* other);     // the hit with another roller
-    float func_00149E30();
-    float func_00149E38();
-    bxSphereTree* func_00149E40();
 
     /* 0x150 */ bxSphereTree Unknown150;
     /* 0x2A0 */ t4Vector Unknown2A0;
@@ -247,7 +247,7 @@ struct tMakeTimerData : tMakeNodeData {
 // A node that runs two timers (RTTI: cTimerNodeState, cControllerNode).
 class cTimerNode : public cControllerNode, private cTimerNodeState {
 public:
-    virtual ~cTimerNode();
+    virtual ~cTimerNode() {}
     cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data);
     cTimerNode(const int bucket, cBxReplayFrame* data);
     void update();
@@ -325,8 +325,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     // The names of slots 27 to 29 are SSX 3's.
     virtual void applyBoost(cBoarder* rider);
-    virtual void boostStart();
-    virtual void boostEnd();
+    virtual void boostStart() {}
+    virtual void boostEnd() {}
     virtual void update();
 
     /* 0x70 */ cBroadPhaseBox Unknown70;
@@ -384,7 +384,7 @@ struct tMakeRandomBoostData : tMakeBoostData {
 
 class cRandomBoostNode : public cBoostNode, private cRandomBoostNodeState {
 public:
-    virtual ~cRandomBoostNode();
+    virtual ~cRandomBoostNode() {}
     cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data);
     cRandomBoostNode(const int bucket, cBxReplayFrame* data);
     virtual void boostStart();
@@ -414,7 +414,9 @@ struct tMakeTubeEndBoostData : tMakeBoostData {
 
 class cTubeEndBoostNode : public cBoostNode, private cTubeEndBoostNodeState {
 public:
-    virtual ~cTubeEndBoostNode();
+    virtual ~cTubeEndBoostNode() {}
+    // Its place in retail, before the destructor, makes it a member; no code calls it.
+    static void func_00149B60(int index, int value) { D_0031D338[index] = value; }
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
     virtual void boostStart();
@@ -513,6 +515,16 @@ public:
     void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
+    // The next two are static members by their place in retail, before this class's type info.
+    // Descriptive name: empties the table of the scrolled models.
+    static void clearUVScrollModels() { MEM_fill(gUVScrollModelUses, 0, sizeof(gUVScrollModelUses)); }
+    // Descriptive name: marks every scrolled model as not yet drawn this frame.
+    static void clearUVScrollDrawn()
+    {
+        for (int i = 0; i < 128; i++) {
+            gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
+        }
+    }
 
     /* 0x50 */ tMakeUVScrollData* Unknown50;
     /* 0x54 */ t2Vector UVScroll; // SSX 3's name; from the script data, then set by signals 1 and 2
@@ -528,7 +540,7 @@ public:
 class cTexFlip {
 public:
     cTexFlip();
-    virtual ~cTexFlip();
+    virtual ~cTexFlip() {}
     void func_00142AF0(tInstanceRecord* inst, int texIndex);
     void setupMaterialRecords();
     int getNumTextures() const { return NumTexFlipMaterials; } // SSX 3's name
@@ -569,7 +581,7 @@ struct tMakeTexFlipData {
 
 class cTexFlipNode : public cControllerNode, private cTexFlipNodeState {
 public:
-    virtual ~cTexFlipNode();
+    virtual ~cTexFlipNode() {}
     virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
     cTexFlipNode(const int bucket, cBxReplayFrame* data);
@@ -605,7 +617,7 @@ struct tMakeUVScrollTexFlipData : tMakeUVScrollData {
 
 class cUVScrollTexFlipNode : private cUVScrollTexFlipNodeState, public cUVScrollNode {
 public:
-    virtual ~cUVScrollTexFlipNode();
+    virtual ~cUVScrollTexFlipNode() {}
     virtual void update();
     void render();
     void signal(int signal, float arg);
@@ -728,7 +740,7 @@ class cCrackedNode : public cControllerNode, private cCrackedNodeState {
 public:
     cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tCollideInfo* collide);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
-    virtual ~cCrackedNode();
+    virtual ~cCrackedNode() {}
     virtual void update();
     virtual void render(); // SSX 3's render
     virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
@@ -752,7 +764,7 @@ struct tMakeDebounceData {
 // RTTI lists no state class.
 class cDebounceNode : public cControllerNode {
 public:
-    virtual ~cDebounceNode();
+    virtual ~cDebounceNode() {}
     cDebounceNode(const int bucket, tInstanceRecord* inst, const tMakeDebounceData* data);
     cDebounceNode(const int bucket, cBxReplayFrame* data);
     void update();
@@ -793,7 +805,7 @@ struct tMakeCrowdBoxData {
 
 class cCrowdBoxNode : public cControllerNode, private cCrowdBoxNodeState {
 public:
-    virtual ~cCrowdBoxNode();
+    virtual ~cCrowdBoxNode() {}
     virtual void update();
     cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data);
     cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
@@ -944,13 +956,7 @@ struct tCameraAnimation {
 // A camera node's state (RTTI name). Size 0xAC.
 class cCameraNodeState : public cReplayRecordHeader {
 public:
-    ~cCameraNodeState();
-    // Descriptive name: the camera's focal length in this frame.
-    void getFocalLength(float& focalLength) const;
-    // Descriptive name: the camera's angles in this frame.
-    void getAngles(t3Vector& angles) const;
-    // Descriptive name: the camera's position in this frame.
-    void getPosition(t4Vector& position) const;
+    ~cCameraNodeState() {}
 
     /* 0x08 */ float Start; // seconds
     /* 0x0C */ float End;
@@ -967,9 +973,20 @@ public:
     cCameraNode(const int bucket, const tCameraNodeData* params);
     virtual ~cCameraNode();
     virtual void update();
-    virtual void render();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    // Four empty functions that nothing calls.
+    void func_001493E0() {}
+    void func_001493D8() {}
+    void func_001493D0() {}
+    void func_001493C8() {}
+    virtual void render() {}
+    // Descriptive name: the camera's position in this frame.
+    void getPosition(t4Vector& position) const { Frame.getPosition(position); }
+    // Descriptive name: the camera's angles in this frame.
+    void getAngles(t3Vector& angles) const { Frame.getAngles(angles); }
+    // Descriptive name: the camera's focal length in this frame.
+    void getFocalLength(float& focalLength) const { focalLength = Frame.Vals[11]; }
+    virtual void writeToReplayFrame(cBxReplayFrame* data) {}
+    virtual void readFromReplayFrame(cBxReplayFrame* data) {}
     // Descriptive name: works out the camera's frame at the present time.
     virtual void updateFrame(); // updates the frame to Time
     void func_00148350(const tCameraNodeData* params); // starts the animation

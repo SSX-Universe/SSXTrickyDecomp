@@ -1,8 +1,5 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "objnodes.h"
-#endif
 #include "object/objnodes.h"
 #include <stdio.h>
 #include "stricmp.h"
@@ -119,22 +116,12 @@ INCLUDE_RODATA("object/objnodes", _vt$15cTerrainObjNode);
 INCLUDE_ASM("object/objnodes", __tf14cSkyBoxObjNode);
 
 INCLUDE_ASM("object/objnodes", _$_14cModelsObjNode);
-#ifdef SKIP_ASM
-cModelsObjNode::~cModelsObjNode()
-{
-}
-#endif
 
 INCLUDE_ASM("object/objnodes", __14cModelsObjNodei);
 
 INCLUDE_ASM("object/objnodes", __tf14cModelsObjNode);
 
 INCLUDE_ASM("object/objnodes", _$_15cTerrainObjNode);
-#ifdef SKIP_ASM
-cTerrainObjNode::~cTerrainObjNode()
-{
-}
-#endif
 
 INCLUDE_ASM("object/objnodes", __15cTerrainObjNodei);
 

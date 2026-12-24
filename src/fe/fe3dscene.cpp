@@ -27,6 +27,7 @@
 #include "render/ps2graphicsman.h"
 #include "sound/bxaudio.h"
 #include "video/videostreamman.h"
+#include "render/unknown337fe8.h"
 
 extern float D_00337FF8;
 

@@ -2,9 +2,6 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "monitor.h"
-#endif
 #include "realmem.h"
 #include "snd.h"
 #include "snd2.h"

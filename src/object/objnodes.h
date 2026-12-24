@@ -1,8 +1,6 @@
 #ifndef OBJECT_OBJNODES_H
 #define OBJECT_OBJNODES_H
 
-#pragma interface
-
 #include "common.h"
 #include "ai/ai.h"
 #include "object/objunknown346488.h"
@@ -23,6 +21,24 @@ struct tModelRecord;
 
 // The names of the sky boxes the course data can ask for.
 
+// The classes stand in the order that puts their destructors and type info in retail's order.
+
+// A world node for the terrain (RTTI name).
+class cTerrainObjNode : public cBxObjNode {
+public:
+    cTerrainObjNode(int bucket) : cBxObjNode(bucket) {}
+    virtual ~cTerrainObjNode() {}
+    virtual void render();
+};
+
+// A world node for the course's models (RTTI name).
+class cModelsObjNode : public cBxObjNode {
+public:
+    cModelsObjNode(int bucket) : cBxObjNode(bucket) {}
+    virtual ~cModelsObjNode() {}
+    virtual void render();
+};
+
 // A world node that draws the sky box. The node header of cBxObjNode is 0xC bytes (vtable pointer at 8). Only what
 // decompiled code uses is declared.
 class cSkyBoxObjNode : public cBxObjNode {
@@ -32,22 +48,6 @@ public:
     virtual void render();
 
     /* 0x0C */ tModelRecord* Data;
-};
-
-// A world node for the course's models (RTTI name).
-class cModelsObjNode : public cBxObjNode {
-public:
-    cModelsObjNode(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cModelsObjNode();
-    virtual void render();
-};
-
-// A world node for the terrain (RTTI name).
-class cTerrainObjNode : public cBxObjNode {
-public:
-    cTerrainObjNode(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cTerrainObjNode();
-    virtual void render();
 };
 
 #endif /* OBJECT_OBJNODES_H */
