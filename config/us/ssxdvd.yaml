@@ -896,6 +896,7 @@ segments:
       - [0x2bc910, sdata]
       - [0x2bc918, sdata, _Unknown/tu_002C2088]
       - [0x2bc928, sdata, realcore/codec/cmn/unpack]
+      - [0x2bc92c, sdata, realcore/file/cmn/hlafile]
       - [0x2bc930, sdata, realcore/file/cmn/hlsfile]
       - [0x2bc938, sdata]
       - [0x2bc940, sdata, realcore/file/ps2/cdvd]
