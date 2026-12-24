@@ -1337,23 +1337,23 @@ INCLUDE_ASM("ai/boarder", loseMotionState__15cBoarderHandleri);
 void cBoarderHandler::loseMotionState(int next)
 {
     switch (MotionState) {
-    case 0:
+    case MS_None:
         break;
-    case 1:
+    case MS_Air:
         cAirMotion::loseFocus(next);
         break;
-    case 2:
+    case MS_Ground:
         cGroundMotion::loseFocus(next);
         break;
-    case 3:
+    case MS_Railslide:
         cRailSlideMotion::loseFocus(next);
         break;
-    case 4:
+    case MS_Static:
         break;
-    case 5:
+    case MS_Wipeout:
         cWipeOutMotion::loseFocus(next);
         break;
-    case 6:
+    case MS_WipeoutRecover:
         cWipeOutRecoverMotion::loseFocus(next);
         break;
     }
@@ -1365,23 +1365,23 @@ INCLUDE_ASM("ai/boarder", gainMotionState__15cBoarderHandleri);
 void cBoarderHandler::gainMotionState(int previous)
 {
     switch (MotionState) {
-    case 0:
+    case MS_None:
         break;
-    case 1:
+    case MS_Air:
         cAirMotion::gainFocus(previous);
         break;
-    case 2:
+    case MS_Ground:
         cGroundMotion::gainFocus(previous);
         break;
-    case 3:
+    case MS_Railslide:
         cRailSlideMotion::gainFocus(previous);
         break;
-    case 4:
+    case MS_Static:
         break;
-    case 5:
+    case MS_Wipeout:
         cWipeOutMotion::gainFocus(previous);
         break;
-    case 6:
+    case MS_WipeoutRecover:
         cWipeOutRecoverMotion::gainFocus(previous);
         break;
     }
@@ -1393,24 +1393,24 @@ INCLUDE_ASM("ai/boarder", resolveMotion__15cBoarderHandler);
 void cBoarderHandler::resolveMotion()
 {
     switch (MotionState) {
-    case 0:
+    case MS_None:
         break;
-    case 1:
+    case MS_Air:
         cAirMotion::resolve();
         break;
-    case 2:
+    case MS_Ground:
         cGroundMotion::resolve();
         break;
-    case 3:
+    case MS_Railslide:
         cRailSlideMotion::resolve();
         break;
-    case 4:
+    case MS_Static:
         cStaticMotion::resolve();
         break;
-    case 5:
+    case MS_Wipeout:
         cWipeOutMotion::resolve();
         break;
-    case 6:
+    case MS_WipeoutRecover:
         cWipeOutRecoverMotion::resolve();
         break;
     }
