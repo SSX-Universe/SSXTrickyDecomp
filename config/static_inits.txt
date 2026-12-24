@@ -12,11 +12,11 @@ path/pathempty3 func_00196C50
 path/pathempty4 func_00196CB8
 path/pathempty5 func_00196D88
 path/pathempty6 func_00196E58
-_Unknown/tu_0016E870 func_0016E870
+camera/camempty4 func_0016E870
 camera/camempty1 func_001790B8
 camera/camempty2 func_00179138
 camera/camempty3 func_001791B8
 _Unknown/tu_00235F48 func_00235F48
-_Unknown/tu_0010AFE8 func_0010AFE8
+ai/motion/motionempty func_0010AFE8
 _Unknown/tu_0022A3C8 func_0022A3C8__Fv
 render/recordempty _GLOBAL_$I$D_003D0EF0

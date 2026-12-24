@@ -2,8 +2,8 @@
 # `<unit> <input section> <address>`: an INFO output section at the address (.bss/.sbss, data in another unit's range).
 # `<unit> =<symbol> <address>`: the symbol is assigned outright (COMMON symbols such as the type info objects).
 # tools/unit_link_place.py --write <unit> finds them; only lines of linked units take effect.
-_Unknown/tu_0010AFE8 .bss 0x003BBED0
-_Unknown/tu_0016E870 .bss 0x003CD950
+ai/motion/motionempty .bss 0x003BBED0
+camera/camempty4 .bss 0x003CD950
 _Unknown/tu_0022A3C8 .bss 0x003D2AF8
 _Unknown/tu_0022E550 .bss 0x003D2BD8
 _Unknown/tu_0022E550 =__ti11cGameModule 0x003BBB58
@@ -102,26 +102,26 @@ _Unknown/tu_002B51D8 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_002B51D8 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_002B51D8 =__ti13cSoundManager 0x003BBB50
 _Unknown/tu_002C34D8 .sbss 0x003BBB00
-_Unknown/unk_0010AFE0 =__ti10cErrorMenu 0x0040AC88
-_Unknown/unk_0010AFE0 =__ti14cCourseResolve 0x0040ADA8
-_Unknown/unk_0010AFE0 =__ti15cAirMotionState 0x0040AC58
-_Unknown/unk_0010AFE0 =__ti17cBumpControlState 0x0040AD38
-_Unknown/unk_0010AFE0 =__ti17cSpinControlState 0x0040AC68
-_Unknown/unk_0010AFE0 =__ti18SphereTreeBufCache 0x003BBB48
-_Unknown/unk_0010AFE0 =__ti18cGroundMotionState 0x0040ACC8
-_Unknown/unk_0010AFE0 =__ti19cCruiseControlState 0x0040ACB8
-_Unknown/unk_0010AFE0 =__ti19cReplayRecordHeader 0x003BBB78
-_Unknown/unk_0010AFE0 =__ti19cWipeoutMotionState 0x0040AD28
-_Unknown/unk_0010AFE0 =__ti20cPrewindControlState 0x0040ABD8
-_Unknown/unk_0010AFE0 =__ti21cRailSlideMotionState 0x0040AE58
-_Unknown/unk_0010AFE0 =__ti22cRailSlideControlState 0x0040ACF8
-_Unknown/unk_0010AFE0 =__ti22cResetWaitControlState 0x0040ADB8
-_Unknown/unk_0010AFE0 =__ti23cFinishLineControlState 0x0040ADF8
-_Unknown/unk_0010AFE0 =__ti23cLandNormalControlState 0x0040AB78
-_Unknown/unk_0010AFE0 =__ti23cLessonWaitControlState 0x0040AC28
-_Unknown/unk_0010AFE0 =__ti23cNaturalAirControlState 0x0040AC48
-_Unknown/unk_0010AFE0 =__ti26cWipeOutRecoverMotionState 0x0040AC08
-_Unknown/unk_0010AFE0 =__ti27cGateAnticipateControlState 0x0040AB68
+ai/motion/staticmotion =__ti10cErrorMenu 0x0040AC88
+ai/motion/staticmotion =__ti14cCourseResolve 0x0040ADA8
+ai/motion/staticmotion =__ti15cAirMotionState 0x0040AC58
+ai/motion/staticmotion =__ti17cBumpControlState 0x0040AD38
+ai/motion/staticmotion =__ti17cSpinControlState 0x0040AC68
+ai/motion/staticmotion =__ti18SphereTreeBufCache 0x003BBB48
+ai/motion/staticmotion =__ti18cGroundMotionState 0x0040ACC8
+ai/motion/staticmotion =__ti19cCruiseControlState 0x0040ACB8
+ai/motion/staticmotion =__ti19cReplayRecordHeader 0x003BBB78
+ai/motion/staticmotion =__ti19cWipeoutMotionState 0x0040AD28
+ai/motion/staticmotion =__ti20cPrewindControlState 0x0040ABD8
+ai/motion/staticmotion =__ti21cRailSlideMotionState 0x0040AE58
+ai/motion/staticmotion =__ti22cRailSlideControlState 0x0040ACF8
+ai/motion/staticmotion =__ti22cResetWaitControlState 0x0040ADB8
+ai/motion/staticmotion =__ti23cFinishLineControlState 0x0040ADF8
+ai/motion/staticmotion =__ti23cLandNormalControlState 0x0040AB78
+ai/motion/staticmotion =__ti23cLessonWaitControlState 0x0040AC28
+ai/motion/staticmotion =__ti23cNaturalAirControlState 0x0040AC48
+ai/motion/staticmotion =__ti26cWipeOutRecoverMotionState 0x0040AC08
+ai/motion/staticmotion =__ti27cGateAnticipateControlState 0x0040AB68
 ai/aggressionmanager .bss 0x003CBFC8
 ai/aistate .bss 0x003BC000
 ai/aistate =D_00365060 0x00365060

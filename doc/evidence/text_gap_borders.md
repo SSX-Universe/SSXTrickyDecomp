@@ -31,7 +31,7 @@ from splat's empty functions and are no evidence of a file.
 | 108110-108310 | `ai/control/wipeoutcontrol` | static initialiser 0x108090 ends the file before it | - |
 | 108310-108378 | `ai/motion/airmotion` | static initialiser 0x108290 ends the file before it | `ai/motion/airmotion` |
 | 109858-10AFE0 | `ai/motion/groundmotion` | static initialiser 0x1096A8; per-file inline copy 0x109828 end the file before it | - |
-| 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
+| 10AFE0-10B068 | `ai/motion/motionempty` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
 | 10B068-10C198 | `ai/motion/railslidemotion` | static initialiser 0x10AFE8 ends the file before it | - |
 | 10C198-1108F0 | `ai/motion/wipeoutmotion` | static initialiser 0x10C0A0; per-file inline copy 0x10C168 end the file before it | - |
 | 115A30-115DB8 | `ai/aistate` | none: it starts where the unit before ends | `ai/aistate` |
@@ -57,7 +57,7 @@ from splat's empty functions and are no evidence of a file.
 | 16DF80-16E4C0 | `camera/camfile` | static initialiser 0x16DE00; type info 0x16DF00 (2); per-file copy of __builtin_delete 0x16DF40 end the file before it | `camera/offlineobject` |
 | 16E518-16E6B0 | `camera/offlineobject` | none: it starts where the unit before ends | `camera/offlineobject` |
 | 16E6B0-16E870 | `camera/camdirector` | static initialiser 0x16E630 ends the file before it | - |
-| 16E870-16E8F0 | `_Unknown/tu_0016E870` | static initialiser 0x16E6F0; type info 0x16E7F0 (2); per-file copy of __builtin_delete 0x16E830 end the file before it | - |
+| 16E870-16E8F0 | `camera/camempty4` | static initialiser 0x16E6F0; type info 0x16E7F0 (2); per-file copy of __builtin_delete 0x16E830 end the file before it | - |
 | 16E8F0-170470 | `camera/camdata` | static initialiser 0x16E870 ends the file before it | - |
 | 170470-1714C0 | `camera/campath` | static initialiser 0x1703C0; per-file inline copy 0x170440 end the file before it | - |
 | 1714C0-1720C0 | `camera/camregion` | static initialiser 0x171308; type info 0x171410 (2); per-file copy of __builtin_delete 0x171480 end the file before it | - |
@@ -422,5 +422,5 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | Unit | Address | Why it stays |
 |---|---|---|
 | `ai/control/railslidecontrol` | 106DC0 | a border sign at its start |
-| `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
+| `ai/motion/staticmotion` | 10AFE0 | a border sign at its start |
 | `camera/camstub` | 1790B0 | a border sign at its start |

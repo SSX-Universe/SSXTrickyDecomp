@@ -143,8 +143,8 @@ intersect/riderspheretree
 sound/fileparser
 sound/soundsys
 _Unknown/tu_00238AF0
-_Unknown/tu_0010AFE8
-_Unknown/tu_0016E870
+ai/motion/motionempty
+camera/camempty4
 _Unknown/tu_0022A3C8
 _Unknown/tu_00235F48
 ai/aggressionmanager
@@ -220,7 +220,7 @@ main/gamedata
 ai/control/wipeoutcontrol
 ai/control/finishlinecontrol
 ai/motion/airmotion
-_Unknown/unk_0010AFE0
+ai/motion/staticmotion
 ai/motion/wipeoutmotion
 ai/motion/groundmotion
 ai/motion/railslidemotion

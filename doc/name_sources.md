@@ -644,3 +644,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
 | `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
 | `tu_0016E4C0` | `src/camera/offlineobject` | descriptive | reads a camera file and finds cOfflineObject's records in it; joined |
+| `unk_0010AFE0` | `src/ai/motion/staticmotion` | real | SSX 3 ai/motion/staticmotion, between groundmotion and railslidemotion as here; cStaticMotion |
+| `tu_0010AFE8` | `src/ai/motion/motionempty` | descriptive | a file behind ai/motion/staticmotion without code: only the static initialiser of a header's colours is left; perhaps part of ai/motion/staticmotion |
+| `tu_0016E870` | `src/camera/camempty4` | descriptive | as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own |
