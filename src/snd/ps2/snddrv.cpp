@@ -1569,7 +1569,7 @@ int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
 
     if (size & 63) {
         size += 64;
-        size &= ~63;
+        size &= 0xFFFFFFC0; // the match needs it unsigned
     }
     do {
         EE_DI();
