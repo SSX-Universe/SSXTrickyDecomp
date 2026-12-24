@@ -88,7 +88,7 @@ public:
     virtual int isNameEntry() { return 1; }
     // Descriptive names: the sounds of moving, choosing and going back.
     char getSound(int index) { return Sounds[index]; }
-    void setSound(int index, char value) { Sounds[index] = value; }
+    void setSound(int action, char sound) { Sounds[action] = sound; }
 
     // Descriptive name: The cell of the letter table that is chosen.
     /* 0x110 */ int CurrentCell;
