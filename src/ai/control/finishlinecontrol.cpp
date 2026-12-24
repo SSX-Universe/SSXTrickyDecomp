@@ -72,7 +72,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
             cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
             if (roster.Mode == kGameModeCircuitShowoff || roster.Mode == kGameModePracticeShowoff) {
-                if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == 3) {
+                if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == kMedalNone) {
                     scheduleBadReaction(1);
                 } else {
                     scheduleGoodReaction(1, 0.0f);

@@ -874,13 +874,13 @@ INCLUDE_ASM("main/gamedata", getMedal__9cGameDataii);
 int cGameData::getMedal(int mode, int index)
 {
     if (Slots[0].Id < 0) {
-        return 3;
+        return kMedalNone;
     }
     if (mode == kGameModeCircuitRace) {
         return Slots[0].Progress->Unknown24[index].B;
     }
     if (mode != kGameModeCircuitShowoff) {
-        return 3;
+        return kMedalNone;
     }
     return Slots[0].Progress->Unknown24[index].A;
 }

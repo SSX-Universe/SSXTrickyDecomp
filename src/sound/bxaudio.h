@@ -54,6 +54,9 @@ enum tSpeechChannel {
     SPEECH_CHARACTER = 1
 };
 
+// Descriptive names: what SayRelations tells of a rider: that there is nobody, his rivals or his friends.
+enum tSayRelations { kSayRelations_None = 0, kSayRelations_Rivals = 1, kSayRelations_Friends = 2 };
+
 // Descriptive name: the bits of cBXAudio::LinesSaid.
 enum tLineSaid {
     LINE_SAID_RESULT = 0x1,

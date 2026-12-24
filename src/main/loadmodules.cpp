@@ -336,7 +336,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = gGameData.Options.Settings.Language == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
             gShapeRenderer.Colour.A = 0.38f;
@@ -1063,13 +1063,13 @@ void c1PTrackLoad::setupTexts()
         usprintf(Texts[17], "%d", level + 1);
     }
     switch (gGameData.getMedal(mode, getLoadTrack())) {
-    case 0:
+    case kMedalGold:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_gold_camelcaps));
         break;
-    case 1:
+    case kMedalSilver:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_silver_camelcaps));
         break;
-    case 2:
+    case kMedalBronze:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_bronze_camelcaps));
         break;
     default:

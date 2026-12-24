@@ -597,7 +597,7 @@ void cHUDOverlay::findTrackMarkers()
         tPathEventNode* event = path->Events;
         for (int j = 0; j < path->NumEvents; j++, event++) {
             switch (event->Type) {
-            case 12:
+            case PE_Checkpoint:
                 if (gGameData.Roster.Course == kVenueTokyoMegaplex) {
                     float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 0; lap < 3; lap++) {
@@ -617,7 +617,7 @@ void cHUDOverlay::findTrackMarkers()
                     }
                 }
                 break;
-            case 13:
+            case PE_Lap:
                 if (gGameData.Roster.Course == kVenueTokyoMegaplex) {
                     float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 1; lap < 3; lap++) {
@@ -1529,7 +1529,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         font->textShadowed(suffix.ScaleX, x, y, appText(suffixes[place - 1]));
     }
     if (ShownParts & HUD_RACE_TIME) {
-        if (cAppMan::TheAppMan->Game->AI->CurrentAIState != 3) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState != AIS_Countdown) {
             const tHUDEntry& entry = *getEntry(HUD_AT_RACE_TIME);
             if (entry.ScaleX > 0.0f) {
                 float fade = alpha;

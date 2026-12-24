@@ -621,15 +621,15 @@ void tFE3DUnknown70::showMedals(int flag)
         if (thing) {
             if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit && flag) {
                 switch (gGameData.getMedal(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i])) {
-                case 0:
+                case kMedalGold:
                     signalInstance(thing, 2, 2.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
-                case 1:
+                case kMedalSilver:
                     signalInstance(thing, 2, 1.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
-                case 2:
+                case kMedalBronze:
                     signalInstance(thing, 2, 0.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
