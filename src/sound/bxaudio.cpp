@@ -175,7 +175,7 @@ INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 #ifdef SKIP_ASM
 void SSXAUDIO_Init(int mode)
 {
-    if (gpBXAudio == 0) {
+    if (!gpBXAudio) {
         gpBXAudio = new ("BXAudioSystem", 0x80000040) cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
     }
 }
@@ -271,7 +271,7 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
     int bank = song->mBank;
     int level = song->mAsyncLevel;
     if (*beatIndex >= beats) {
-        if (BeatTracking == 0) {
+        if (!BeatTracking) {
             *beatIndex = 0;
         } else if (BeatRestart || gWindFadesMusic) {
             *beatIndex = 0;
@@ -423,7 +423,7 @@ void cBXAudio::UpdateAudio(int inGame, float seconds)
     }
     if (mDuckStream != SOUND_STREAM_NONE) {
         if (STREAM_Playing(mDuckStream)) {
-            if (mStreamIsDucked == 0) {
+            if (!mStreamIsDucked) {
                 DuckVolume(GetVolumeControl(mDuckStream), mDuckScale, 1.0f);
                 mStreamIsDucked = 1;
             }
@@ -609,7 +609,7 @@ void cBXAudio::FrontEndPurge()
         }
         bank++;
     } while (bank < 14);
-    if (ScriptSpeechReady != 0) {
+    if (ScriptSpeechReady) {
         PurgeScriptSpeech();
     }
     ResumeAudio();
@@ -1131,7 +1131,7 @@ void cBXAudio::InGameDeInit()
     BANKMONITOR_DestroyAll();
     STREAM_Destroy(SOUND_STREAM_AMBIENCE);
     ASYNCSYS_CancelAll();
-    if (mBusy != 0) {
+    if (mBusy) {
         TIMER_waitticks(2);
         ASYNCSYS_CancelAll();
     }
@@ -1935,7 +1935,7 @@ INCLUDE_ASM("sound/bxaudio", PauseAudio__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PauseAudio()
 {
-    if (mAudioPaused == 0) {
+    if (!mAudioPaused) {
         mAudioPaused = 1;
         MenuSoundHandle = -1;
         cMonitor::mPaused = 1;
@@ -2170,7 +2170,7 @@ void cBXAudio::CollisionSound(cBoarder* rider, tInstanceRecord* inst)
         int vol = interpolateSoundCurve(2, static_cast<int>(~static_cast<t4Vector&>(rider->Velocity)));
         vol = SNDOPTS_MAX(SNDOPTS_MIN(vol, 127), 0);
         int handle = gWorldTriggerManager->HandleCollision(
-            reinterpret_cast<int>(inst), inst->Audio->Data->Unknown00, rider, vol);
+            reinterpret_cast<int>(inst), inst->Audio->Data->CollisionTrigger, rider, vol);
         if (handle >= 0) {
             PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
         }
@@ -2483,7 +2483,7 @@ INCLUDE_ASM("sound/bxaudio", StartTurboUseCheck__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::StartTurboUseCheck(cBoarder* rider)
 {
-    if (ReplayMode() != 0) {
+    if (ReplayMode()) {
         return;
     }
     if (rider->Unknown41C == 1) {
@@ -2663,7 +2663,7 @@ INCLUDE_ASM("sound/bxaudio", LoadAmbienceBank__8cBXAudioi);
 int cBXAudio::LoadAmbienceBank(int index)
 {
     int bank = SOUND_BANK_SWAP;
-    if (BankLoaded[index] == 0) {
+    if (!BankLoaded[index]) {
         switch (BANK_Status(bank)) {
         case EMPTY:
         case USED:
@@ -3120,7 +3120,7 @@ void cBXAudio::UpdateJumpFade()
 {
     cBoarder* rider = GetFocusRider(-1);
     float airTime = rider->MotionState == 1 ? rider->AirPredictor.getUnknown44() : 0.0f;
-    if (BeatTracking == 0) {
+    if (!BeatTracking) {
         BeatVolume = 0.0f;
     } else {
         BeatVolume = *GetCurrAppliedVolumePtr(keVolumeControl_Uber);
@@ -3143,7 +3143,7 @@ void cBXAudio::UpdateJumpFade()
             float part = time / fadeEnd;
             float fade = 127.0f - (127 - lowest) * part;
             signed char vol = static_cast<signed char>(BXAUDIO_CLAMP(fade, lowest, 127.0f));
-            if (BeatTracking == 0) {
+            if (!BeatTracking) {
                 BeatVolume = (127 - (vol - lowest)) / 127.0f * *GetCurrAppliedVolumePtr(keVolumeControl_Music);
             }
             fade = 127.0f - (127.0f - level) * part;
@@ -3153,12 +3153,12 @@ void cBXAudio::UpdateJumpFade()
         } else {
             mWindVolume = (127.0f - level) / 127.0f;
             MUSIC_SetVolume(static_cast<signed char>(level));
-            if (BeatTracking == 0) {
+            if (!BeatTracking) {
                 BeatVolume = *GetCurrAppliedVolumePtr(keVolumeControl_Music);
             }
         }
         mWindVolume *= *GetCurrAppliedVolumePtr(keVolumeControl_SFX);
-        if (gWindFadedMusic == 0) {
+        if (!gWindFadedMusic) {
             BeginWind();
         }
     } else {
@@ -3527,16 +3527,16 @@ INCLUDE_ASM("sound/bxaudio", UpdateUberBeat__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::UpdateUberBeat()
 {
-    if (BeatTracking != 0) {
+    if (BeatTracking) {
         int done = UberBeatRider->UberStateSec <= 0.0f;
-        if (done != 0) {
+        if (done) {
             StopUberBeat();
         }
     }
-    if (MaxPowerRider == 0) {
+    if (!MaxPowerRider) {
         return;
     }
-    if (UberLandedPending != 0 && NumUberTricks < MaxPowerRider->RiderMetrix.Totals.NumUberTricks) {
+    if (UberLandedPending && NumUberTricks < MaxPowerRider->RiderMetrix.Totals.NumUberTricks) {
         StopUberBeat();
         PlayUberLanded();
         NumUberTricks = MaxPowerRider->RiderMetrix.Totals.NumUberTricks;
@@ -3545,13 +3545,13 @@ void cBXAudio::UpdateUberBeat()
         UberEndingPending = 0;
         MaxPowerRider = 0;
     }
-    if (UberExpirePending != 0 && MaxPowerRider->UberStateSec <= 0.0f) {
+    if (UberExpirePending && MaxPowerRider->UberStateSec <= 0.0f) {
         PlayUberExpired();
         UberEndingPending = 0;
         UberExpirePending = 0;
         MaxPowerRider = 0;
     }
-    if (UberEndingPending != 0 && MaxPowerRider->UberStateSec < 2.7f) {
+    if (UberEndingPending && MaxPowerRider->UberStateSec < 2.7f) {
         StopUberBeat();
         PlayUberEnding();
         UberEndingPending = 0;
@@ -3788,7 +3788,7 @@ INCLUDE_ASM("sound/bxaudio", StartTunnelAmbience__8cBXAudio);
 // Starts the tunnel or river sound that was asked for, once its bank is there.
 void cBXAudio::StartTunnelAmbience()
 {
-    if (TunnelSoundRequested == 0) {
+    if (!TunnelSoundRequested) {
         return;
     }
     int bank;
@@ -3831,7 +3831,7 @@ INCLUDE_ASM("sound/bxaudio", DuckToStream__8cBXAudioif);
 void cBXAudio::DuckToStream(int mode, float value)
 {
     if (mode == 4) {
-        if (mStreamIsDucked != 0) {
+        if (mStreamIsDucked) {
             DuckVolume(GetVolumeControl(mDuckStream), 1.0f, 1.0f);
             mStreamIsDucked = 0;
         }
@@ -3876,7 +3876,7 @@ INCLUDE_ASM("sound/bxaudio", MaxPowerEvent__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::MaxPowerEvent(cBoarder* rider)
 {
-    if (ReplayMode() == 0) {
+    if (!ReplayMode()) {
         if (rider->FinishTime < 0) {
             cBoarder* focus = GetFocusRider(-1);
             if (focus == rider) {
@@ -3885,7 +3885,7 @@ void cBXAudio::MaxPowerEvent(cBoarder* rider)
                 NumUberTricks = focus->RiderMetrix.Totals.NumUberTricks;
                 MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
                                GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x6B, 0x7F, 0);
-                if (mArcadeSFX != 0) {
+                if (mArcadeSFX) {
                     if (NumUberTricks < 6) {
                         UberExpirePending = 1;
                         UberEndingPending = 1;
