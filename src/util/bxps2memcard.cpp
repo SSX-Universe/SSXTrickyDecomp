@@ -472,7 +472,7 @@ void cPS2MemCard::SetState(int state)
         }
         int icon = State == kMC_LoadCopyIcon ? 1 : (State == kMC_LoadDeleteIcon ? 2 : 0);
         sprintf(path, "%s/%s", mSourceIconPath, kMemCardIconFiles[icon]);
-        LoadHandle = ASYNCFILE_load(path, 0x10);
+        LoadHandle = ASYNCFILE_load(path, MEMF_FROMTOP);
         break;
     }
     case kMC_CreateListIcon:

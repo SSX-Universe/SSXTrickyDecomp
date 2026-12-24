@@ -487,7 +487,7 @@ void cPS2TexMan::layOutMemory(int start, int size, int high8Start, int high8Size
     }
     int available;
     int slotAddress;
-    tPS2TexBucket* buckets = new ("Buckets", 0x10) tPS2TexBucket[NumTextures];
+    tPS2TexBucket* buckets = new ("Buckets", MEMF_FROMTOP) tPS2TexBucket[NumTextures];
     int numBuckets = 0;
     int used = 0;
     int slotSize = NumPalettes * 4;
@@ -917,7 +917,7 @@ void cPS2TexMan::layOutMemory(int start, int size, int high8Start, int high8Size
         }
     }
     if (largest) {
-        char* buffer = static_cast<char*>(REAL__MEM_alloc("swizzle buffer", largest, 0x10));
+        char* buffer = static_cast<char*>(REAL__MEM_alloc("swizzle buffer", largest, MEMF_FROMTOP));
         for (int i = 0; i < NumTextures; i++) {
             tPS2TexEntry* texture = &Textures[i];
             if (texture->TexelFormat == SCE_GS_PSMT8) {
@@ -978,7 +978,7 @@ void cPS2TexMan::beginLoad(int flags)
     NumLoadTextures = 0;
     NumLoadPalettes = 0;
     NumLockedTextures = 0;
-    LoadTextures = new ("mLoadTexNodes", flags ^ 0x10) tPS2TexEntry[0x200];
+    LoadTextures = new ("mLoadTexNodes", flags ^ MEMF_FROMTOP) tPS2TexEntry[0x200];
     LoadMemFlags = flags;
 }
 #endif

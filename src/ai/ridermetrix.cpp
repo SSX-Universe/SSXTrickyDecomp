@@ -680,7 +680,7 @@ float cRiderMetrix::evTakeoff(int isFakie, int railslideMode, int isPipe, int is
     InitTrickIsPipe = isPipe;
     InitTrickRailslideMode = railslideMode;
     InitTrickIsLateSpin = isLateSpin;
-    Unknown1C = isLateSpin && getCurTrickPointsWithMult() > 0;
+    LateSpinHasPoints = isLateSpin && getCurTrickPointsWithMult() > 0;
     return score;
 }
 #endif
@@ -768,12 +768,12 @@ float cRiderMetrix::evLand(int railslideMode, int isFakie, int isPipe)
         addTrick(&trick, repeats > 0);
         checkTrickGoals(&trick);
         if (trick.land == kLand_ToRail || trick.takeoff == kTakeoff_RailTo ||
-            trick.takeoff == kTakeoff_RailToSwitch || trick.toLate == 1 || Unknown1C) {
+            trick.takeoff == kTakeoff_RailToSwitch || trick.toLate == 1 || LateSpinHasPoints) {
             func_00155CC8();
         }
     } else {
         repeats = 0;
-        if (Unknown1C) {
+        if (LateSpinHasPoints) {
             func_00155CC8();
         }
     }

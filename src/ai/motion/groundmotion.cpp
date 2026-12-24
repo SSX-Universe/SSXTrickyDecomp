@@ -70,7 +70,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
     }
     float force = 0.0f;
     float angle = EA::Math::fAbs(minradian(Heading - PathHeading));
-    float pathFactor = (1.0471976f - angle) / 0.5235988f;
+    float pathFactor = (deg2rad(60.0f) - angle) / deg2rad(30.0f);
     pathFactor = least(pathFactor, 1.0f);
     float boost = BoostWarp;
     if (SpeedBoostSec > 0.0f) {
@@ -86,8 +86,8 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
                      (SlipDir.Vector.Z < 0.0f ? 2350.3096f : SlipDir.Vector.Z * 1053.4484f + 2350.3096f);
         }
     }
-    float accel = surface->AutoBoostSpeed * 27.777777f - ~Velocity;
-    accel = least(accel, 1111.1111f);
+    float accel = kph2cps(surface->AutoBoostSpeed) - ~Velocity;
+    accel = least(accel, kph2cps(40.0f));
     if (accel > 0.0f) {
         float attribute = BoardKind == kBoard_Alpine
             ? Entry->Stats[kAbility_Acceleration] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
@@ -142,12 +142,12 @@ INCLUDE_ASM("ai/motion/groundmotion", getDigForce__13cGroundMotionPC9tSurfDataff
 float cGroundMotion::getDigForce(const tSurfData* surface, float speed, float slipSpeed, float lean)
 {
     float size = EA::Math::fAbs(slipSpeed);
-    if (size < 555.55554f) {
+    if (size < kph2cps(20.0f)) {
         speed *= (size - 0.0f) * 0.0008899726f + 0.20103703f;
-    } else if (size < 1388.8888f) {
-        speed *= (size - 555.55554f) * 0.00036129795f + 0.6954663f;
+    } else if (size < kph2cps(50.0f)) {
+        speed *= (size - kph2cps(20.0f)) * 0.00036129795f + 0.6954663f;
     } else {
-        speed *= (size - 1388.8888f) * -0.00010441317f + 0.9965479f;
+        speed *= (size - kph2cps(50.0f)) * -0.00010441317f + 0.9965479f;
     }
     float edge = EA::Math::fAbs(lean) * 1.0001484f + 0.0f;
     speed *= edge < 1.0f ? 1.0f : edge;
@@ -196,7 +196,7 @@ void cGroundMotion::resolve()
     }
     snowForce -= leanForce;
     t4Vector leanDirection = scaled(GroundNormal, cosine) + scaled(DigDir, sine);
-    if (Brake.X == 0.0f && slipSpeed < -111.11111f &&
+    if (Brake.X == 0.0f && slipSpeed < kph2cps(-4.0f) &&
         (ControlState == CS_Cruise || ControlState == CS_FakieCruise || ControlState == CS_LandNormal)) {
         setControlState(CS_ChangeFakie);
     }
@@ -264,7 +264,7 @@ void cGroundMotion::resolve()
         float turn = speed * 2.0029847e-05f * speed * time;
         float rate = 1.0f < turn ? 1.0f : turn;
         float across = EA::Math::fAbs(Velocity * DownHill) / speed;
-        float headSpeed = speed / 555.55554f;
+        float headSpeed = speed / kph2cps(20.0f);
         headSpeed = 1.0f < headSpeed ? 1.0f : headSpeed;
         float head = headSpeed * (0.5f - across) * 40.0f;
         head = head < 0.0f ? 0.0f : head;
@@ -279,7 +279,7 @@ void cGroundMotion::resolve()
         } else {
             rate *= head;
         }
-        rate = bracket(-0.10471976f, angle * rate, 0.10471976f);
+        rate = bracket(deg2rad(-6.0f), angle * rate, deg2rad(6.0f));
         rotateOrientation(GroundNormal, rate);
     }
     SphereTree.sphMask = kGroundSphereMask;
@@ -301,7 +301,7 @@ void cGroundMotion::resolve()
         leaveGround();
         return;
     }
-    bool safe = SurfaceType != 6 && SurfaceType != 0xA;
+    bool safe = SurfaceType != 6 && SurfaceType != 10;
     if (!safe) {
         tCollideInfo wipeOut;
         wipeOut.Pos = Position;

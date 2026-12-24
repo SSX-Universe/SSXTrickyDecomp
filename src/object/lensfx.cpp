@@ -48,7 +48,7 @@ cLensFXObjNode::cLensFXObjNode(const int bucket) : cBxObjNode(bucket)
     }
     cAppMan::TheAppMan->GraphicsMan->SetLensFXCallBack(_drawFrameCallBack, this);
     Intensity = 1.0f;
-    Texture = cAppMan::TheAppMan->EffectsLoader->Textures[28];
+    Texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_LENS];
 }
 #endif
 

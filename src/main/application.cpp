@@ -66,7 +66,7 @@ void cApplication::openCourseArchive(int index)
 {
     char* path = ModelNames.getPath(index);
     if (libc__strlen(path)) {
-        CourseArchive.open(path, 0x10);
+        CourseArchive.open(path, MEMF_FROMTOP);
     }
 }
 #endif
@@ -165,15 +165,15 @@ cGameModule* cApplication::CreateModule()
     case kModule_FrontEnd:
         NextModule = kModule_Game;
         InitOnce();
-        return new ("FrontEnd", 0x80000000) cFE3D(1);
+        return new ("FrontEnd", MEMF_ZERO) cFE3D(1);
     case kModule_AfterGame:
         if (gGameData.NextScreen & NEXT_VIDEO) {
             gGameData.NextScreen = static_cast<tNextScreen>(gGameData.NextScreen & ~NEXT_VIDEO);
-            return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.VideoPath, 1);
+            return new ("VideoPlayer Module", MEMF_ZERO) cVideoModule(gGameData.VideoPath, 1);
         }
         if (gGameData.NextScreen & 0x3B) {
             NextModule = kModule_Game;
-            return new ("FrontEnd", 0x80000000) cFE3D(0);
+            return new ("FrontEnd", MEMF_ZERO) cFE3D(0);
         }
         gGameData.Roster.Course = gGameData.NextCourse;
         gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.NextMode);
@@ -185,10 +185,10 @@ cGameModule* cApplication::CreateModule()
             gGameData.Roster.TimeToBeat = 0;
         }
         gGameData.setupRoster();
-        return new ("Game", 0x80000000) cGame;
+        return new ("Game", MEMF_ZERO) cGame;
     case kModule_Game:
         NextModule = kModule_AfterGame;
-        return new ("Game", 0x80000000) cGame;
+        return new ("Game", MEMF_ZERO) cGame;
     }
     return 0;
 }

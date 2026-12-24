@@ -3,6 +3,7 @@
 
 // Descriptive file name. The graphics manager's base class and what goes with it, apart from the PS2's own classes.
 
+#include "realmemlib.h"
 #include "common.h"
 #include "object/materialrecord.h"
 #include "math/vector.h"

@@ -39,7 +39,7 @@ void cAirMotion::loseFocus(int next)
 
 INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);
 #ifdef SKIP_ASM
-// Moves the rider one frame through the air, and lets him land, knock against something or fall.
+// Moves the rider one frame through the air, and lets them land, knock against something or fall.
 void cAirMotion::resolve()
 {
     predictFlight(TimeWarp * (1.0f / 60.0f), Position, Velocity, 0);
@@ -104,7 +104,7 @@ void cAirMotion::resolve()
             Position += push;
             closing = info.Inorm * Velocity;
             if (closing < 0.0f) {
-                float limit = closing * (-1.0f / (80.0f * (100000.0f / 3600.0f)));
+                float limit = closing * (-1.0f / kph2cps(80.0f));
                 limit = (limit > 1.0f ? 1.0f : limit) * 0.3f + 0.6f;
                 if (info.Inorm * up > limit) {
                     t4Vector cross = up % info.Inorm;
@@ -112,8 +112,8 @@ void cAirMotion::resolve()
                     if (EA::Math::fAbs(length) > 0.00001f) {
                         cross /= length;
                         float angle = EA::Math::fASin(length);
-                        if (angle > 0.104719758f) {
-                            angle = 0.104719758f;
+                        if (angle > deg2rad(6.0f)) {
+                            angle = deg2rad(6.0f);
                         }
                         float sine;
                         float cosine;
@@ -148,16 +148,17 @@ void cAirMotion::resolve()
         if (checkLanding(GroundNormal, turn, lean)) {
             LastLandSpeed = -closing;
             bool fakie = IsRidingFakie != Entry->IsGoofy;
-            if (EA::Math::fAbs(turn) > 1.57079637f) {
+            if (EA::Math::fAbs(turn) > deg2rad(90.0f)) {
                 fakie = !fakie;
             }
             playLandAnim(turn, lean, closing);
-            lean = bracket(0.261799395f, EA::Math::fAbs(lean), 0.87266463f);
-            if (lean > 0.261799395f) {
+            lean = bracket(deg2rad(15.0f), EA::Math::fAbs(lean), deg2rad(50.0f));
+            if (lean > deg2rad(15.0f)) {
                 Velocity *= lean * -0.245418459f + 1.06425035f;
             }
-            turn = bracket(0.436332315f, EA::Math::fAbs(turn), 1.39626336f);
-            if (turn > 0.436332315f) {
+            // deg2rad(25.0f) here doesn't match.
+            turn = bracket(25.0f * (EA::Math::kPi / 180.0f), EA::Math::fAbs(turn), deg2rad(80.0f));
+            if (turn > deg2rad(25.0f)) {
                 Velocity *= turn * -0.260324538f + 1.11358798f;
             }
             int tricks = RiderMetrix.Totals.NumUberTricks;
@@ -199,11 +200,11 @@ static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 
 INCLUDE_ASM("ai/motion/airmotion", playLandAnim__10cAirMotionfff);
 #ifdef SKIP_ASM
-// Starts the landing: picks the animation by how far the rider is turned and leans, and how fast he falls.
+// Starts the landing: picks the animation by how far the rider is turned and leans, and how fast they fall.
 void cAirMotion::playLandAnim(float turn, float lean, float fall)
 {
     bool backwards = EA::Math::kPi / 2.0f < EA::Math::fAbs(turn);
-    bool leaning = lean < -0.7853982f;
+    bool leaning = lean < deg2rad(-45.0f);
     bool hard = fall < -2777.1052f; // 100 km/h
     setMotionState(MS_Ground);
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {

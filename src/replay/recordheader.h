@@ -59,7 +59,7 @@ enum tStateMarker {
     kStateMarker_TubeEndBoostNode = 0xDEADBF29,
 };
 
-// What every state that a replay frame saves starts with: the base of the *State classes.
+// What every state that a replay frame saves starts with: the base of the *State classes. Size 0x8.
 class cReplayRecordHeader {
 public:
     /* 0x0 */ int StateSize;   // the size of the whole state when written

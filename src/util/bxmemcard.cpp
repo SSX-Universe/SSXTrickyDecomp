@@ -51,7 +51,7 @@ INCLUDE_ASM("util/bxmemcard", CreateInstance__8cMemCard);
 #ifdef SKIP_ASM
 cMemCard* cMemCard::CreateInstance()
 {
-    return new ("cPS2MemCard", 0x10) cPS2MemCard;
+    return new ("cPS2MemCard", MEMF_FROMTOP) cPS2MemCard;
 }
 #endif
 

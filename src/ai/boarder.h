@@ -18,6 +18,9 @@ class cBxCamera;
 union tControlCmd;
 struct tCollideInfo;
 
+// Descriptive name: how far above the path a rider is put back, in centimetres.
+static const float kResetHeight = 101.46069f;
+
 // Descriptive name: the corners of the board in the world: two at the tip, two at the tail.
 struct tBoardCorners {
     /* 0x00 */ t4Vector Rows[4];

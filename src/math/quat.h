@@ -96,14 +96,14 @@ inline void tquat::matrix(t4Matrix& m) const
 // Descriptive name: the product a * b of two rotations.
 tquat multiplyQuats(const tquat& a, const tquat& b);
 
-// Descriptive name: makes it no rotation. An inline function, as retail makes the zeros and the address again after it.
+// Descriptive name: makes it no rotation.
 inline tquat& identity(tquat& q)
 {
     q.set(1.0f, 0.0f, 0.0f, 0.0f);
     return q;
 }
 
-// Defined after the function that uses it, so that GCC keeps a real call there, as retail has.
+// The match needs it after the function that uses it.
 inline tquat& tquat::set(float w, float x, float y, float z)
 {
     W = w;
@@ -200,7 +200,7 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
     }
 }
 
-// Defined after the members that use it, so that GCC keeps real calls there, as retail has.
+// The match needs it after the members that use it.
 inline tquat multiplyQuats(const tquat& a, const tquat& b)
 {
     tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,

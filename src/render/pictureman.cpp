@@ -458,7 +458,7 @@ void cPictureMan::loadFrontEndPictures(int file, int async)
 {
     const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
-        void* shapes = FILE_loadpack(entry->Path, 0x10);
+        void* shapes = FILE_loadpack(entry->Path, MEMF_FROMTOP);
         setFrontEndPictures(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -679,7 +679,7 @@ INCLUDE_ASM("render/pictureman", createSpareTextures__11cPictureMan);
 #ifdef SKIP_ASM
 void cPictureMan::createSpareTextures()
 {
-    char* data = new ("dummy", 0x10) char[128 * 128];
+    char* data = new ("dummy", MEMF_FROMTOP) char[128 * 128];
     for (int i = 0; i < 10; i++) {
         SparePictures[i].TextureId =
             cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, GM_TEXEL_INDEX8,

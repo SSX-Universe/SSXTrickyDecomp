@@ -261,7 +261,7 @@ int cTextBlock::addText(const char* text)
     if (length <= 0) {
         return wrapText(0);
     }
-    unsigned short* wide = new ("temp", 0x10) unsigned short[length];
+    unsigned short* wide = new ("temp", MEMF_FROMTOP) unsigned short[length];
     widenText(wide, text);
     int result = addText(wide);
     delete[] wide;

@@ -114,7 +114,7 @@ void restartScript(const char* name)
     int script = findNamedScript(&gCourseData, name);
     if (script >= 0) {
         stopScript(script);
-        new ("Script", 0x40000000) cScriptNode(kBucket_Objects, name, 0, 0, 0);
+        new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, name, 0, 0, 0);
     }
 }
 #endif
@@ -191,7 +191,7 @@ void onInstanceCollide(tInstanceRecord* inst, cBoarder* rider, const tCollideInf
     if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->isIdle()) {
         int script = getWScriptHeaderId(&gCourseData, inst, kInstanceScript_OnCollide);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, inst, rider, start, end);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, inst, rider, start, end);
         }
     } else {
         inst->m_pActiveNode->onCollide(rider, start, end);
@@ -337,7 +337,7 @@ int cScriptNode::runCommand()
         if (other) {
             const tCollideInfo* start = HasStart ? &Start : 0;
             const tIntersectInfo* end = HasEnd ? &End : 0;
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, command->Args[1].Integer, other, Rider, start, end);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, command->Args[1].Integer, other, Rider, start, end);
         }
         break;
     }
@@ -369,7 +369,7 @@ int cScriptNode::runCommand()
         if (command->Args[0].Integer >= 0) {
             const tCollideInfo* start = HasStart ? &Start : 0;
             const tIntersectInfo* end = HasEnd ? &End : 0;
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, command->Args[0].Integer, Rider, start, end);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, command->Args[0].Integer, Rider, start, end);
         }
         return 1;
     case kScript_ShakeCamera:
@@ -390,7 +390,7 @@ int cScriptNode::runCommand()
         break;
     case kScript_RunScriptAlone:
         if (command->Args[0].Integer >= 0) {
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, command->Args[0].Integer, 0, 0, 0);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, command->Args[0].Integer, 0, 0, 0);
         }
         break;
     }
@@ -418,7 +418,7 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
             return;
         }
         if (command->Args[0].Integer == ATYPE_MESHANIM) {
-            new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
+            new (new ("cMeshAnim", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cMeshAnimNode)])
                 cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, node);
             delete node;
             return;
@@ -427,100 +427,107 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     }
     switch (command->Args[0].Integer) {
     case ATYPE_ROLLER:
-        new ("Roller", 0x40000000)
+        new ("Roller", MEMF_POOL)
             cRollerNode(kBucket_Objects, Instance, Rider, &Start, &End,
                         reinterpret_cast<tMakeRollerData*>(command));
         break;
     case ATYPE_DEBOUNCE:
-        new ("Debounce", 0x40000000) cDebounceNode(kBucket_Objects, Instance, reinterpret_cast<tMakeDebounceData*>(command));
+        new ("Debounce", MEMF_POOL)
+            cDebounceNode(kBucket_Objects, Instance, reinterpret_cast<tMakeDebounceData*>(command));
         break;
     case ATYPE_ANIMOBJECT:
-        new ("AnimObject", 0x40000000)
+        new ("AnimObject", MEMF_POOL)
             cAnimObjectNode(kBucket_Objects, ATYPE_ANIMOBJECT, Instance, reinterpret_cast<tAnimObjectData*>(command),
                             reinterpret_cast<int>(start), 1);
         break;
     case ATYPE_ANIMDELTA:
-        new ("AnimDelta", 0x40000000)
+        new ("AnimDelta", MEMF_POOL)
             cAnimDeltaNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case ATYPE_ANIMCOMBO:
-        new ("AnimCombo", 0x40000000)
+        new ("AnimCombo", MEMF_POOL)
             cAnimComboNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case ATYPE_DEAD:
         makeDead(Instance, reinterpret_cast<tMakeDeadData*>(command));
         break;
     case ATYPE_COUNTER:
-        new ("Counter", 0x40000000) cCounterNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCounterData*>(command));
+        new ("Counter", MEMF_POOL)
+            cCounterNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCounterData*>(command));
         break;
     case ATYPE_BOOST:
-        new ("Boost", 0x40000000)
+        new ("Boost", MEMF_POOL)
             cBoostNode(kBucket_Objects, ATYPE_BOOST, Instance, reinterpret_cast<tMakeBoostData*>(command));
         break;
     case ATYPE_TIMER:
-        new ("Timer", 0x40000000) cTimerNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTimerData*>(command));
+        new ("Timer", MEMF_POOL) cTimerNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTimerData*>(command));
         break;
     case ATYPE_RAIL:
-        new ("Rail", 0x40000000) cRailNode(kBucket_Objects, Instance, reinterpret_cast<tMakeRailData*>(command));
+        new ("Rail", MEMF_POOL) cRailNode(kBucket_Objects, Instance, reinterpret_cast<tMakeRailData*>(command));
         break;
     case ATYPE_UVSCROLL:
-        new ("UVScroll", 0x40000000)
+        new ("UVScroll", MEMF_POOL)
             cUVScrollNode(kBucket_Objects, ATYPE_UVSCROLL, Instance, reinterpret_cast<tMakeUVScrollData*>(command));
         break;
     case ATYPE_TEXFLIP:
-        new ("TexFlip", 0x40000000) cTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTexFlipData*>(command));
+        new ("TexFlip", MEMF_POOL)
+            cTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTexFlipData*>(command));
         break;
     case ATYPE_UVSCROLLTEXFLIP:
-        new ("UVScrollTexFlip", 0x40000000)
+        new ("UVScrollTexFlip", MEMF_POOL)
             cUVScrollTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
         break;
     case ATYPE_FENCE:
-        new ("Fence", 0x40000000) cFenceNode(kBucket_Objects, Instance, reinterpret_cast<tMakeFenceData*>(command), &Start);
+        new ("Fence", MEMF_POOL)
+            cFenceNode(kBucket_Objects, Instance, reinterpret_cast<tMakeFenceData*>(command), &Start);
         break;
     case ATYPE_FLAG:
-        new ("Flag", 0x40000000) cFlagNode(kBucket_Objects, Instance, reinterpret_cast<tMakeFlagData*>(command));
+        new ("Flag", MEMF_POOL) cFlagNode(kBucket_Objects, Instance, reinterpret_cast<tMakeFlagData*>(command));
         break;
     case ATYPE_CRACKED:
-        new ("Cracked", 0x40000000)
+        new ("Cracked", MEMF_POOL)
             cCrackedNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCrackedData*>(command), &Start);
         break;
     case ATYPE_LAPBOOST:
-        new ("LapBoost", 0x40000000) cLapBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
+        new ("LapBoost", MEMF_POOL)
+            cLapBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
         break;
     case ATYPE_RANDOMBOOST:
-        new ("RandomBoost", 0x40000000)
+        new ("RandomBoost", MEMF_POOL)
             cRandomBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeRandomBoostData*>(command));
         break;
     case ATYPE_CROWDBOX:
-        new ("CrowdBox", 0x40000000) cCrowdBoxNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCrowdBoxData*>(command));
+        new ("CrowdBox", MEMF_POOL)
+            cCrowdBoxNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCrowdBoxData*>(command));
         break;
     case ATYPE_ZBOOST:
-        new ("ZBoost", 0x40000000) cZBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeZBoostData*>(command));
+        new ("ZBoost", MEMF_POOL) cZBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeZBoostData*>(command));
         break;
     case ATYPE_ANIMTEXFLIP:
-        new ("AnimTexFlip", 0x40000000)
+        new ("AnimTexFlip", MEMF_POOL)
             cAnimTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command),
                 reinterpret_cast<int>(start));
         break;
     case ATYPE_MESHANIM:
-        new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
+        new (new ("cMeshAnim", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cMeshAnimNode)])
             cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
         break;
     case ATYPE_TRICKTRIGGER:
         if (Rider) {
-            new ("TrickTrigger", 0x40000000)
+            new ("TrickTrigger", MEMF_POOL)
                 cTrickTriggerNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTrickTriggerData*>(command),
                                   Rider);
         }
         break;
     case ATYPE_PARTICLE:
-        new ("Particle", 0x40000000) cParticleNode(kBucket_Objects, Instance, reinterpret_cast<tMakeParticleData*>(command));
+        new ("Particle", MEMF_POOL)
+            cParticleNode(kBucket_Objects, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case ATYPE_MOVIE:
-        new ("Movie", 0x40000000) cMovieNode(kBucket_Objects, Instance, reinterpret_cast<tMakeNodeData*>(command));
+        new ("Movie", MEMF_POOL) cMovieNode(kBucket_Objects, Instance, reinterpret_cast<tMakeNodeData*>(command));
         break;
     case ATYPE_TUBEENDBOOST:
-        new ("TubeEndBoost", 0x40000000)
+        new ("TubeEndBoost", MEMF_POOL)
             cTubeEndBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTubeEndBoostData*>(command));
         break;
     }
@@ -531,7 +538,7 @@ INCLUDE_ASM("object/scriptnode", makeCamera__11cScriptNodeP15tMakeCameraData);
 #ifdef SKIP_ASM
 void cScriptNode::makeCamera(tMakeCameraData* data)
 {
-    new ("Camera", 0x40000000) cCameraNode(kBucket_Objects, data);
+    new ("Camera", MEMF_POOL) cCameraNode(kBucket_Objects, data);
 }
 #endif
 
@@ -545,19 +552,20 @@ void cScriptNode::makeEffect(tScriptArgCommand* command)
     }
     switch (command->Args[0].Integer) {
     case kScriptEffect_Emitter:
-        new (new ("Emitter", 0x60000000) char[sizeof(cEmitterNode)])
+        new (new ("Emitter", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cEmitterNode)])
             cEmitterNode(4, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case kScriptEffect_CollideEmitter:
         if (canAddEmitter(Rider)) {
-            new (new ("CollideEmitter", 0x60000000) char[sizeof(cCollideEmitterNode)]) cCollideEmitterNode(
+            new (new ("CollideEmitter", MEMF_POOL | MEMF_MAYFAIL)
+                char[sizeof(cCollideEmitterNode)]) cCollideEmitterNode(
                 4, Instance, Rider, &Start,
                 reinterpret_cast<tMakeParticleData*>(command));
         }
         break;
     case kScriptEffect_SplinePath:
         if (command->Args[1].Integer != -1) {
-            new ("SplinePath", 0x40000000)
+            new ("SplinePath", MEMF_POOL)
                 cSplinePathNode(kBucket_Objects, Instance, reinterpret_cast<tSplinePathData*>(command));
         }
         break;

@@ -846,11 +846,11 @@ void cFE3D::gainFocus()
         Inputs[i]->VibrationFrames = 10;
     }
     if (gGameData.NextScreen == NEXT_INTRO) {
-        cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
+        cFE3DStateVideo* intro = new ("f3dstvid", MEMF_FROMTOP) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
         intro->setNextScreen(gpStartState);
         intro->onCreateScreen();
-        Video = new ("f3dstvid", 0x10) cFE3DStateVideo;
+        Video = new ("f3dstvid", MEMF_FROMTOP) cFE3DStateVideo;
         static_cast<cFE3DStateVideo*>(Video)->setFileName("data/video/eabig.mpc");
         static_cast<cFE3DStateVideo*>(Video)->setCanSkip(0);
         static_cast<cFE3DStateVideo*>(Video)->setNextScreen(intro);
@@ -874,7 +874,7 @@ extern const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200
 void cFE3D::Init()
 {
     int flags = mb_default;
-    mb_default = 0x10;
+    mb_default = MEMF_FROMTOP;
     cAppMan::TheAppMan->FE3D = this;
     static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
     markLoadStep("gBlockMan");
@@ -903,8 +903,8 @@ void cFE3D::Init()
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleY = 1.4f;
     markLoadStep("FE Fonts");
     cAppMan::TheAppMan->LoadStep = 4;
-    WorldFile = new ("f3trkbig", 0x10) cBigFile;
-    WorldFile->open("data/models/ssxfe.big", 0x10);
+    WorldFile = new ("f3trkbig", MEMF_FROMTOP) cBigFile;
+    WorldFile->open("data/models/ssxfe.big", MEMF_FROMTOP);
     loadCourse(&gCourseData, -1);
     WorldFile->close();
     delete WorldFile;
@@ -920,7 +920,7 @@ void cFE3D::Init()
     markLoadStep("Load FE ShapeFile");
     cAppMan::TheAppMan->Pictures->createSpareTextures();
     markLoadStep("Trick Book");
-    ModelFiles = new ("f3bigmod", 0x10) cMemoryBigFile;
+    ModelFiles = new ("f3bigmod", MEMF_FROMTOP) cMemoryBigFile;
     BoardFiles = new ("f3bigbrd", 0) cMemoryBigFile;
     TextureFiles = new ("f3bigtex", 0) cAsyncBigFile;
     BoarderLoader = new ("f3biglod", 0) cAsyncBdrLoad;
@@ -928,7 +928,7 @@ void cFE3D::Init()
     BoarderLoader->setArchives(ModelFiles, BoardFiles, TextureFiles);
     TextureFiles->open("data/char/texps2.big", 0);
     BoardFiles->open("data/char/brdps2.big", 0);
-    ModelFiles->open("data/char/mdlps2.big", 0x10);
+    ModelFiles->open("data/char/mdlps2.big", MEMF_FROMTOP);
     markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
     for (int i = 0; i < gGameData.countPlayers(); i++) {
@@ -1110,13 +1110,13 @@ void cFE3D::update()
     if (Leaving) {
         if (Leaving == 1) {
             if (gGameData.IsReplayLoaded == 1) {
-                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) cFELoadFromQuit(1));
             } else if (gGameData.Roster.Mode == kGameModeLesson) {
-                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) cTrickTutorialLoad);
             } else if (NumPlayers == 2) {
-                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) c2PTrackLoad);
             } else {
-                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) c1PTrackLoad);
             }
             Leaving = 2;
         }
@@ -1142,7 +1142,7 @@ void cFE3D::update()
         } else if (static_cast<cFE3DState*>(StateStack.OpenStates.last())->getStateType() == kScreen_Title
                    && ++IdleFrames > 3600) {
             // Nobody has played for a minute: show the introduction.
-            Video = new ("f3dstvid", 0x10) cFE3DStateVideo;
+            Video = new ("f3dstvid", MEMF_FROMTOP) cFE3DStateVideo;
             static_cast<cFE3DStateVideo*>(Video)->setFileName("data/video/ssxintro.mpc");
             Video->onCreateScreen();
             StateStack.push(Video);

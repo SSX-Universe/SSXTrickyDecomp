@@ -79,24 +79,24 @@ void cVideoModule::update()
     if (gGameData.NextScreen & 0x3B) { // all but NEXT_RACE
         if (gGameData.HasQuit == 1 || gGameData.Roster.Mode == kGameModeLesson ||
             gGameData.Roster.Mode == kGameModePracticeFreeride) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cFELoadFromQuit(0));
         } else if (gGameData.HasNewRank == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cRiderRankingLoad);
         } else if (gGameData.countPlayers() == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c1PFELoad);
         } else {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c2PFELoad);
         }
     } else if (gGameData.IsReplayLoaded == 1) {
-        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
+        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) cFELoadFromQuit(1));
     } else if (gGameData.countPlayers() == 1) {
         if (gGameData.Roster.Course == kVenueTrickTutorial) {
-            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) cTrickTutorialLoad);
         } else {
-            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) c1PTrackLoad);
         }
     } else {
-        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
+        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", MEMF_FROMTOP) c2PTrackLoad);
     }
     LoadStarted = 1;
 }

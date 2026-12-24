@@ -1,6 +1,7 @@
 #ifndef FILESYS_INTERNAL_H
 #define FILESYS_INTERNAL_H
 
+#include "realmemlib.h"
 #include "synctask.h"
 
 // The file library's own view of its calls (plain C). filesys.h has the few the game uses. Names from SSX 3.

@@ -53,7 +53,7 @@ public:
 enum tTweakState {
     kTweak_None = 0,
     kTweak_Held = 1,
-    kTweak_Dropped = 3, // put in the air by a reset: no grabs until the rider falls
+    kTweak_Dropped = 3, // put in the air by a reset: no grabs until the rider goes up again
     kTweak_Uber = 4
 };
 

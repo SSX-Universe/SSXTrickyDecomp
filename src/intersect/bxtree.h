@@ -2,7 +2,7 @@
 #define INTERSECT_BXTREE_H
 
 // A header of its own so that intersect/tree's #pragma implementation doesn't write bxSphereTree's vtable and type
-// info: retail has them in intersect/bxtree.
+// info, which belong to intersect/bxtree.
 
 #include "intersect/tree.h"
 
@@ -23,7 +23,7 @@ public:
     /* 0xD0 */ tSphTreeInfo staticInfo;
 };
 
-// An assertion's function in a release build: callers pass the condition.
-void func_002391C8(bool condition);
+// Descriptive name: an assertion, empty in the finished game.
+void assertTrue(bool condition);
 
 #endif /* INTERSECT_BXTREE_H */

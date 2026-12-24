@@ -124,7 +124,7 @@ int cWorldSound::CreateAudioGrid()
     }
     if (NumInstances) {
         MaxNodes = NumInstances * 4;
-        tAudioGridNode* temp = new ("TEMP GRID NODES", 0x10) tAudioGridNode[MaxNodes];
+        tAudioGridNode* temp = new ("TEMP GRID NODES", MEMF_FROMTOP) tAudioGridNode[MaxNodes];
         Nodes = temp;
         NumNodes = 0;
         for (i = 0; i < NumInstances; i++) {

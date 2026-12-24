@@ -137,7 +137,7 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 void cFogObjMan::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    int texture = cAppMan::TheAppMan->EffectsLoader->Textures[34];
+    int texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_FOG0];
     graphics->PushDrawState();
     graphics->SetDrawLayer(4);
     graphics->SetTexture(texture, 0);

@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The file has no code of its own, only what its headers bring. Their order is retail's: the type names (0x3A3908-0x3A3F68)
-// come in the reverse order of the declarations.
+// The file has no code of its own, only what its headers bring. The order of the headers
+// sets the order of their type names in .rodata.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boardercache.h"

@@ -22,7 +22,7 @@ INCLUDE_ASM("visualfx/fxloader", __14cEffectsLoader);
 #ifdef SKIP_ASM
 cEffectsLoader::cEffectsLoader()
 {
-    void* file = REAL__loadfileadr_("data/textures/particle.ssh", 0x10);
+    void* file = REAL__loadfileadr_("data/textures/particle.ssh", MEMF_FROMTOP);
     for (int i = 0; i < FXTEX_COUNT; i++) {
         const SHAPE* shape = SHAPE_locatez(file, kParticleTextures[i].Name);
         if (shape == 0) {
@@ -39,8 +39,7 @@ cEffectsLoader::cEffectsLoader()
 
 INCLUDE_ASM("visualfx/fxloader", _GLOBAL_$I$__14cEffectsLoader);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
 tParticleTexture kParticleTextures[FXTEX_COUNT] = {
     { "part", GM_TEXTYPE_DYNAMIC },
     { "snfl", GM_TEXTYPE_DYNAMIC },

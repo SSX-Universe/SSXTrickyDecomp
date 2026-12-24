@@ -186,26 +186,27 @@ void cBdrLoad::loadBoarder(cBoarder* rider, int replacesTextures, tBoarderLoadFl
         slot->TextureData[i] = 0;
     }
     if (flags.hasRiderModels()) {
-        slot->ModelData[0] = static_cast<char*>(FILE_loadpack(kBodyModelFilenames[entry->BodyModel], 0x10));
-        slot->ModelData[1] = static_cast<char*>(FILE_loadpack(kHeadModelFilenames[entry->HeadModel], 0x10));
+        slot->ModelData[0] = static_cast<char*>(FILE_loadpack(kBodyModelFilenames[entry->BodyModel], MEMF_FROMTOP));
+        slot->ModelData[1] = static_cast<char*>(FILE_loadpack(kHeadModelFilenames[entry->HeadModel], MEMF_FROMTOP));
     }
     if (flags.hasBoardModel()) {
-        slot->ModelData[2] = static_cast<char*>(FILE_loadpack(kpBoardModelFilename, 0x10));
+        slot->ModelData[2] = static_cast<char*>(FILE_loadpack(kpBoardModelFilename, MEMF_FROMTOP));
     }
     if (flags.hasHeadTextures()) {
         slot->TextureData[0] =
-            static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].First, 0x10));
+            static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].First, MEMF_FROMTOP));
         slot->TextureData[1] =
-            static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Second, 0x10));
+            static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Second, MEMF_FROMTOP));
     }
     if (flags.hasSuitTextures()) {
         slot->TextureData[2] =
-            static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].First, 0x10));
+            static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].First, MEMF_FROMTOP));
         slot->TextureData[3] =
-            static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Second, 0x10));
+            static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Second, MEMF_FROMTOP));
     }
     if (flags.hasBoardTexture()) {
-        slot->TextureData[4] = static_cast<char*>(FILE_loadpack(kBoardTextureFilenames[entry->BoardTexture], 0x10));
+        slot->TextureData[4] =
+            static_cast<char*>(FILE_loadpack(kBoardTextureFilenames[entry->BoardTexture], MEMF_FROMTOP));
     }
     slot->State = kBdrLoad_Loaded;
     slot->Boarder = rider;
@@ -437,32 +438,32 @@ int cAsyncBdrLoad::startLoad(cBoarder* rider, int replacesTextures, tBoarderLoad
             }
             if (flags.hasRiderModels()) {
                 slot->ModelFiles[0] =
-                    ModelArchive->requestFile(kBodyModelFilenames[entry->BodyModel], 0x10, 0, 0);
+                    ModelArchive->requestFile(kBodyModelFilenames[entry->BodyModel], MEMF_FROMTOP, 0, 0);
                 slot->ModelFiles[1] =
-                    ModelArchive->requestFile(kHeadModelFilenames[entry->HeadModel], 0x10, 0, 0);
+                    ModelArchive->requestFile(kHeadModelFilenames[entry->HeadModel], MEMF_FROMTOP, 0, 0);
             }
             if (flags.hasBoardModel()) {
                 if (BoardModelArchive) {
-                    slot->ModelFiles[2] = BoardModelArchive->requestFile(kpBoardModelFilename, 0x10, 0, 0);
+                    slot->ModelFiles[2] = BoardModelArchive->requestFile(kpBoardModelFilename, MEMF_FROMTOP, 0, 0);
                 } else {
-                    slot->ModelFiles[2] = ModelArchive->requestFile(kpBoardModelFilename, 0x10, 0, 0);
+                    slot->ModelFiles[2] = ModelArchive->requestFile(kpBoardModelFilename, MEMF_FROMTOP, 0, 0);
                 }
             }
             if (flags.hasHeadTextures()) {
                 slot->TextureFiles[0] =
-                    TextureArchive->requestFile(kHeadTextureFilenames[entry->HeadTexture].First, 0x10, 0, 0);
+                    TextureArchive->requestFile(kHeadTextureFilenames[entry->HeadTexture].First, MEMF_FROMTOP, 0, 0);
                 slot->TextureFiles[1] =
-                    TextureArchive->requestFile(kHeadTextureFilenames[entry->HeadTexture].Second, 0x10, 0, 0);
+                    TextureArchive->requestFile(kHeadTextureFilenames[entry->HeadTexture].Second, MEMF_FROMTOP, 0, 0);
             }
             if (flags.hasSuitTextures()) {
                 slot->TextureFiles[2] =
-                    TextureArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].First, 0x10, 0, 0);
+                    TextureArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].First, MEMF_FROMTOP, 0, 0);
                 slot->TextureFiles[3] =
-                    TextureArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].Second, 0x10, 0, 0);
+                    TextureArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].Second, MEMF_FROMTOP, 0, 0);
             }
             if (flags.hasBoardTexture()) {
                 slot->TextureFiles[4] =
-                    TextureArchive->requestFile(kBoardTextureFilenames[entry->BoardTexture], 0x10, 0, 0);
+                    TextureArchive->requestFile(kBoardTextureFilenames[entry->BoardTexture], MEMF_FROMTOP, 0, 0);
             }
             return i;
         }
@@ -480,9 +481,9 @@ void cAsyncBdrLoad::finishLoad(int index)
     for (int i = 0; i < 3; i++) {
         if (slot->ModelFiles[i] >= 0) {
             if (BoardModelArchive && i == 2) {
-                slot->ModelData[2] = BoardModelArchive->getFile(slot->ModelFiles[2], 0x10);
+                slot->ModelData[2] = BoardModelArchive->getFile(slot->ModelFiles[2], MEMF_FROMTOP);
             } else {
-                slot->ModelData[i] = ModelArchive->getFile(slot->ModelFiles[i], 0x10);
+                slot->ModelData[i] = ModelArchive->getFile(slot->ModelFiles[i], MEMF_FROMTOP);
             }
         } else {
             slot->ModelData[i] = 0;
@@ -490,7 +491,7 @@ void cAsyncBdrLoad::finishLoad(int index)
     }
     for (int i = 0; i < 5; i++) {
         if (slot->TextureFiles[i] >= 0) {
-            slot->TextureData[i] = TextureArchive->getFile(slot->TextureFiles[i], 0x10);
+            slot->TextureData[i] = TextureArchive->getFile(slot->TextureFiles[i], MEMF_FROMTOP);
         } else {
             slot->TextureData[i] = 0;
         }

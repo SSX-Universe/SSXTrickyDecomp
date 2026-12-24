@@ -75,7 +75,7 @@ void restoreAIRandom(cBxReplayFrame* data)
 
 INCLUDE_ASM("bx/bxutil", debug_printf__FPCce);
 #ifdef SKIP_ASM
-// The game's own printf; empty in retail.
+// The game's own printf; it does nothing.
 void debug_printf(const char* format, ...)
 {
 }

@@ -109,7 +109,7 @@ void cBoarderTextures::createTextures()
     addName("suit");
     addName("bord");
 
-    char* data = new ("dummy", 0x10) char[0x10000];
+    char* data = new ("dummy", MEMF_FROMTOP) char[0x10000];
     TextureIds[0] =
         cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, GM_TEXEL_INDEX8,
             GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
@@ -133,7 +133,7 @@ INCLUDE_ASM("animation/boardermodel", loadTextureFile__16cBoarderTexturesPCc);
 #ifdef SKIP_ASM
 void cBoarderTextures::loadTextureFile(const char* path)
 {
-    void* shapes = FILE_loadpack(path, 0x10);
+    void* shapes = FILE_loadpack(path, MEMF_FROMTOP);
     loadTextures(shapes);
     REAL__MEM_free(shapes);
 }
@@ -157,7 +157,7 @@ INCLUDE_ASM("animation/boardermodel", updateTextureFile__16cBoarderTexturesPCc);
 #ifdef SKIP_ASM
 void cBoarderTextures::updateTextureFile(const char* path)
 {
-    void* shapes = FILE_loadpack(path, 0x10);
+    void* shapes = FILE_loadpack(path, MEMF_FROMTOP);
     updateTextures(shapes);
     REAL__MEM_free(shapes);
 }
