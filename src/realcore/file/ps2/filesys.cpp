@@ -277,7 +277,7 @@ int FILESYS_exists(const char* name, int priority, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_open);
 #ifdef SKIP_ASM
-// Queues an open of name. mode goes in the operation's value (bit 0: also look in the added big files).
+// Queues an open of name. mode goes in the operation's value (FILEMODE_READ: also look in the added big files).
 int FILESYS_open(const char* name, int mode, int priority, void* userdata)
 {
     FILEOPERATION_def* fop = reserveop();
@@ -669,7 +669,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
             libc__strcpy_newlib_(memberName, libc__strchr(command->handle->name, '|') + 1);
         } else {
             type = LOOKIN_DEVICE;
-            if (command->value & 1) {
+            if (command->value & FILEMODE_READ) {
                 type |= LOOKIN_ALLBIGS;
                 libc__strcpy_newlib_(memberName, command->handle->name);
             }

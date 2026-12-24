@@ -130,6 +130,12 @@ inline RuleEntry* eventRules(VoxEvent* event)
     return reinterpret_cast<RuleEntry*>(reinterpret_cast<char*>(event) + (((event->numsentences * 2 + 3) & 0x3FC) + 0xC));
 }
 
+// Descriptive name: a sentence of an event.
+inline VoxSentence* sentenceAt(VoxEvent* event, int index)
+{
+    return reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(event) + event->index[index] * 4);
+}
+
 // The size and parameters of one sample in a bank.
 struct SampleRequest {
     /* 0x00 */ int length;

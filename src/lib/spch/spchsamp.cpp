@@ -41,6 +41,7 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
         for (int i = 0; i < numparms; i++) {
             out->ids[i] = rec[i + 2];
         }
+        // Shares the data of another sample.
         if (rec[0] & 0x80) {
             index = rec[1];
             rec = bank->rows;

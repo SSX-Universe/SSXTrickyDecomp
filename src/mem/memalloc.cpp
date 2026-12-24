@@ -152,6 +152,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
                 block->next->prev = reinterpret_cast<MEMBLOCK*>(block);
                 block->prev->next = reinterpret_cast<MEMBLOCK*>(block);
             }
+            // Nothing shows what 0x400 is.
             flags |= mem->flags & (0x400 | MEMF_ENDMARK | MEMF_NAME);
             if (!name) {
                 flags &= ~MEMF_NAME;

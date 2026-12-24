@@ -219,6 +219,7 @@ int PATHI_routenode(int index, int node)
         return node;
     }
     project = pfstate;
+    // getNode written out: with the function the code differs.
     list = ((PATHFINDNODE*)((int*)project->Map + project->NodeOffsets[index]))->Route;
     if (!list) {
         return node;
@@ -864,7 +865,7 @@ int PATH_addmapfile(char* pmap)
 INCLUDE_ASM("lib/path/pathfinder", PATH_createstream);
 #ifdef SKIP_ASM
 // Makes a track of a project that streams the file at path; the track goes at the start of mem. Returns the track's
-// handle, -13 when the track is taken, -18 when the library isn't ready, or the player's error.
+// handle, PATHERR_TRACKEXISTS, PATHERR_NOTREADY, or the player's error.
 int PATH_createstream(int project, int track, char* path, int latency, void* opts, int requests, int maxchunks,
                       char* mem, int size)
 {
@@ -1010,7 +1011,7 @@ int PATH_getplayer(int trackhandle)
 
 INCLUDE_ASM("lib/path/pathfinder", PATH_status);
 #ifdef SKIP_ASM
-// Fills in what a track is playing. Returns its current request, -8 without a track, or the player's error.
+// Fills in what a track is playing. Returns its current request, PATHERR_NOTRACK, or the player's error.
 int PATH_status(int trackhandle, PATHSTATUS* psps)
 {
     int result = PATHERR_NOTRACK;

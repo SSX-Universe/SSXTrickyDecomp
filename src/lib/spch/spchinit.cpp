@@ -32,7 +32,7 @@ int SPCH_GetSampleDataRate(int sampleRate, int sampleBits, unsigned int mode)
         size = size / 10;
         break;
     case 2:
-        size = size * 2 / 7;
+        size = size * 2 / 7; // 28 samples of 16 bits in 16 bytes
         break;
     }
     return size;

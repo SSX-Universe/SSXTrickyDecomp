@@ -657,6 +657,7 @@ int DTSENC_getbuffersize(int mode, int quality, int* statesize, int* worksize)
     }
     // Each block may need up to 16 bytes more to be aligned.
     *statesize = (history * 4 + sizeof(tChannel) + 32) * numchan + sizeof(tDtsState) + 16;
+    // Floats for a channel's history and for its 512 samples behind theirs, then 0xC00 bytes for tDtsWork and the tables.
     *worksize = (history + (history + 512)) * 4 + 0xC00;
     return 0;
 }
@@ -1671,7 +1672,7 @@ void DTSENC_transform6(char* src, void* table)
     vu0ButterflyHead();
     vu0ScaleY2Z1();
     vu0StoreHeadInPlace(src);
-    i = 3;
+    i = 3; // set and counted down between the vector steps, as in the original
     vu0StoreV2At10(src);
     src += 0x80;
     do {
