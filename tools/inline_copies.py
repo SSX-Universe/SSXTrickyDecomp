@@ -345,7 +345,30 @@ def selftest(retail):
                         d += change["name"].encode() + b"\0"
         if "word" in change:
             d[obj.sh[copy_.sec][4] + copy_.value + change["word"]] ^= 4
+        if "jump" in change:                                         # (offset in the copy, place in the section)
+            at, to = change["jump"]
+            struct.pack_into("<I", d, obj.sh[copy_.sec][4] + copy_.value + at, 0x08000000 | to >> 2)
         new.data = bytes(d)
+        return new
+
+    def our_globals(obj, sec, kind):
+        """The variables (kind 1) or functions (2) that the object defines for everyone in one of its sections."""
+        out = []
+        for s in obj.sh:
+            if s[1] == 2:
+                for off in range(s[4], s[4] + s[5], 16):
+                    n, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj.data, off)
+                    if shndx == sec and info == 0x10 | kind and size:
+                        out.append(Copy(obj._str(obj.sh[s[6]], n), value, size, off, False))
+        return out
+
+    def renamed(obj, symbol, name):
+        """obj with another name for one of its globals (symbol.sec is the place of its entry)."""
+        new = copy.copy(obj)
+        d = bytearray(obj.data)
+        table = next(s for s in obj.sh if s[1] == 2)
+        struct.pack_into("<I", d, symbol.sec, len(d) - obj.sh[table[6]][4])
+        new.data = bytes(d + name.encode() + b"\0")
         return new
 
     all_units = list(units())
@@ -380,6 +403,24 @@ def selftest(retail):
                                     c.value <= k[1] < c.value + c.size else v for k, v in obj.relocs.items()}
                     expect("another operand", unit, [name], left, other, alone=True)
                     break
+            # References to what the copy's own file defines: section plus offset, without a name.
+            for (sec, at), (kind, target) in obj.relocs.items():
+                if sec != c.sec or not c.value <= at < c.value + c.size or target[3] != 3:
+                    continue
+                place = obj.word(sec, at)
+                if kind == R_MIPS_LO16 and own_symbol(retail, obj, target[4], target[1] + s16(place & 0xFFFF), 1) is not None:
+                    expect("another place in our own data", unit, [name], left, altered(obj, c, word=at - c.value), alone=True)
+                    for variable in our_globals(obj, target[4], 1):
+                        there = variable.value <= target[1] + s16(place & 0xFFFF) < variable.value + variable.size
+                        if there:
+                            stranger = next(n for n, a in sorted(retail.syms.items()) if n.startswith("g") and
+                                            a > 0x330000 and a != symbol_address(retail, variable.name))
+                            expect("another variable of our own", unit, [name], left, renamed(obj, variable, stranger), alone=True)
+                elif kind == R_MIPS_26 and own_symbol(retail, obj, target[4], target[1] + ((place & 0x3FFFFFF) << 2), 2) is not None:
+                    for function in our_globals(obj, target[4], 2):
+                        if function.value != target[1] + ((place & 0x3FFFFFF) << 2):
+                            expect("a jump to another function of our own", unit, [name], left,
+                                   altered(obj, c, jump=(at - c.value, function.value - target[1])), alone=True)
             if c.size <= 4 * TINY:
                 expect("a tiny body alone", unit, [name], {name: left[name]}, obj, alone=True)
                 i = order.index(name)
