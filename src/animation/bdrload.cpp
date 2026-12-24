@@ -309,9 +309,9 @@ void tBoarderLoadFlags::setForNewBoard()
 }
 #endif
 
-INCLUDE_ASM("animation/bdrload", func_00201B10__17tBoarderLoadFlags);
+INCLUDE_ASM("animation/bdrload", setForNewSuit__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tBoarderLoadFlags::func_00201B10()
+void tBoarderLoadFlags::setForNewSuit()
 {
     Lods = 1 << LOD_HIGH;
     RiderModels = 0;

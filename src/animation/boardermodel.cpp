@@ -645,9 +645,9 @@ void cBoarderModelPart::load(const tMdfModelHeader* header, const void* data)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_002054C8__17cBoarderModelPartiPi);
+INCLUDE_ASM("animation/boardermodel", getDataBlock__17cBoarderModelPartiPi);
 #ifdef SKIP_ASM
-char* cBoarderModelPart::func_002054C8(int index, int* unknown0)
+char* cBoarderModelPart::getDataBlock(int index, int* unknown0)
 {
     *unknown0 = DataBlocks[index].Unknown0;
     return Data + DataBlocks[index].Offset;
@@ -722,7 +722,6 @@ INCLUDE_RODATA("animation/boardermodel", D_0039E530);
 
 #ifdef SKIP_ASM
 
-int func_002FD398(const char* a, const char* b, int length); // like strncmp
 inline void* operator new(unsigned int, void* where) { return where; }
 
 // The matrix of a position and three angles (radians).
@@ -1265,14 +1264,14 @@ void cBoarderModel::render(int index)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00207E50__13cBoarderModeli);
+INCLUDE_ASM("animation/boardermodel", updateMorphWeights__13cBoarderModeli);
 #ifdef SKIP_ASM
-void cBoarderModel::func_00207E50(int index)
+void cBoarderModel::updateMorphWeights(int index)
 {
     for (int i = 0; i < getModels()[index].NumParts; i++) {
         cBoarderModelPart* part = &getModels()[index].Parts[i];
         if (part->Header->mNumMorphTargs) {
-            cAppMan::TheAppMan->GraphicsMan->func_001EA2E8(part, part->Skeleton->MorphWeights);
+            cAppMan::TheAppMan->GraphicsMan->SetMorphWeights(part, part->Skeleton->MorphWeights);
         }
     }
 }
@@ -1421,7 +1420,7 @@ void cMdfArchive::addModelPart(const char* name, tCharModel* model)
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
         const tMdfModelHeader* header = &ModelHeaders[i];
-        if (func_002FD398(header->Name, name, 15) == 0) {
+        if (libc__strncasecmp(header->Name, name, 15) == 0) {
             model->addPart(header, Data + header->DataOffset);
             return;
         }

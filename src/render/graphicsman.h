@@ -396,7 +396,7 @@ public:
     virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
-    virtual void func_001EA2E8(cBoarderModelPart* part, float* weights) {}
+    virtual void SetMorphWeights(cBoarderModelPart* part, float* weights) {} // descriptive name
     virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
         const unsigned long* vector,
                                const unsigned long* vector2) = 0;

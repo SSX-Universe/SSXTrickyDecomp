@@ -23,7 +23,7 @@ struct tBoarderLoadFlags {
     void func_00201AB8(); // the same again
     // Descriptive name: another board.
     void setForNewBoard();
-    void func_00201B10(); // only another suit
+    void setForNewSuit(); // descriptive name; only another suit
 
     // Descriptive names. The match needs them.
     unsigned int hasRiderModels() const { return RiderModels; }

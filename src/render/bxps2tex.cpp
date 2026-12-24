@@ -2033,35 +2033,35 @@ static inline void addVectors(unsigned long*& packet, const void* vectors, int c
     }
 }
 
-// Descriptive name: the view's WorldView matrix, GuardScale and GuardOffset, from p[first] on.
-#define SET_VIEW_CONSTANTS(p, first) \
-    (p)[(first) + 0] = constants[16]; \
-    (p)[(first) + 1] = constants[17]; \
-    (p)[(first) + 2] = constants[18]; \
-    (p)[(first) + 3] = constants[19]; \
-    (p)[(first) + 4] = constants[20]; \
-    (p)[(first) + 5] = constants[21]; \
-    (p)[(first) + 6] = constants[22]; \
-    (p)[(first) + 7] = constants[23]; \
-    (p)[(first) + 8] = constants[24]; \
-    (p)[(first) + 9] = constants[25]; \
-    (p)[(first) + 10] = constants[26]; \
-    (p)[(first) + 11] = constants[27]
+// Descriptive name: the view's WorldView matrix, GuardScale and GuardOffset (constants starts with the view).
+#define SET_VIEW_CONSTANTS(p, first, constants) \
+    (p)[(first) + 0] = (constants)[16]; \
+    (p)[(first) + 1] = (constants)[17]; \
+    (p)[(first) + 2] = (constants)[18]; \
+    (p)[(first) + 3] = (constants)[19]; \
+    (p)[(first) + 4] = (constants)[20]; \
+    (p)[(first) + 5] = (constants)[21]; \
+    (p)[(first) + 6] = (constants)[22]; \
+    (p)[(first) + 7] = (constants)[23]; \
+    (p)[(first) + 8] = (constants)[24]; \
+    (p)[(first) + 9] = (constants)[25]; \
+    (p)[(first) + 10] = (constants)[26]; \
+    (p)[(first) + 11] = (constants)[27]
 
-// Descriptive name. The view's matrix and guard band for a program that is there already.
-#define ADD_VIEW_CONSTANTS(packet) \
+// Descriptive name: the view's matrix and guard band, for a program that is there already.
+#define ADD_VIEW_CONSTANTS(packet, constants) \
     { \
         unsigned long* p = packet; \
         *p++ = DMA_CNT(7); \
         p[0] = 0; \
         p[1] = 0; \
         p[2] = VIF_CODES(0, VIF_UNPACK(6, 0)); \
-        SET_VIEW_CONSTANTS(p, 3); \
+        SET_VIEW_CONSTANTS(p, 3, constants); \
         packet = p + 15; \
     }
 
 // Descriptive name: a patch shader's program, its constants, and its table of that many quadwords.
-#define ADD_PATCH_PROGRAM(packet, program, quadwords, table) \
+#define ADD_PATCH_PROGRAM(packet, constants, program, quadwords, table) \
     { \
         unsigned long* p = packet; \
         *p++ = DMA_TAG(DMA_CALL(0), program); \
@@ -2070,7 +2070,7 @@ static inline void addVectors(unsigned long*& packet, const void* vectors, int c
         p[2] = 0; \
         p[3] = 0; \
         p[4] = VIF_CODES(0, VIF_UNPACK(11 + (quadwords), 0)); \
-        SET_VIEW_CONSTANTS(p, 5); \
+        SET_VIEW_CONSTANTS(p, 5, constants); \
         int* scale = reinterpret_cast<int*>(&p[17]); \
         scale[0] = 128; \
         scale[1] = 128; \
@@ -2090,32 +2090,17 @@ static inline void addVectors(unsigned long*& packet, const void* vectors, int c
     }
 
 // Descriptive name: the clip matrix, the screen's scale and offset, and the size of a particle at distance 1.
-#define ADD_PARTICLE_CONSTANTS(packet) \
+#define ADD_PARTICLE_CONSTANTS(packet, view) \
     { \
-        addVectors(packet, &view.WorldClip, 4); \
-        t4Vector scale = view.ScreenScale; \
+        addVectors(packet, &(view).WorldClip, 4); \
+        t4Vector scale = (view).ScreenScale; \
         scale.z() *= 0.0625f; \
         addVectors(packet, &scale, 1); \
-        t4Vector offset = view.ScreenOffset; \
+        t4Vector offset = (view).ScreenOffset; \
         offset.z() *= 0.0625f; \
         addVectors(packet, &offset, 1); \
-        t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f); \
+        t4Vector projection((view).ViewProj.Rows[0].x(), (view).ViewProj.Rows[1].y(), 0.0f, 0.0f); \
         addVectors(packet, &projection, 1); \
-    }
-
-// Descriptive name. Turns the view's world matrix over and adds its first three rows.
-#define ADD_WORLD_ROTATION(packet) \
-    { \
-        view.World.transpose(); \
-        t4Matrix world = view.World; \
-        unsigned long* q = packet; \
-        *q++ = reinterpret_cast<const unsigned long*>(&world)[0]; \
-        q[0] = reinterpret_cast<const unsigned long*>(&world)[1]; \
-        q[1] = reinterpret_cast<const unsigned long*>(&world)[2]; \
-        q[2] = reinterpret_cast<const unsigned long*>(&world)[3]; \
-        q[3] = reinterpret_cast<const unsigned long*>(&world)[4]; \
-        q[4] = reinterpret_cast<const unsigned long*>(&world)[5]; \
-        packet = q + 5; \
     }
 
 // Does not match yet, see doc/problematic_functions.md.
@@ -2130,10 +2115,10 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
     case SHADER_PATCH_4X4:
         switch (stage) {
         case kVu1Setup_Program:
-            ADD_PATCH_PROGRAM(packet, gVu1Shader3Program, 34, PATCHLIST_4X4);
+            ADD_PATCH_PROGRAM(packet, constants, gVu1Shader3Program, 34, PATCHLIST_4X4);
             break;
         case kVu1Setup_View:
-            ADD_VIEW_CONSTANTS(packet);
+            ADD_VIEW_CONSTANTS(packet, constants);
             break;
         case kVu1Setup_Microprogram:
             break;
@@ -2142,10 +2127,10 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
     case SHADER_PATCH_6X6:
         switch (stage) {
         case kVu1Setup_Program:
-            ADD_PATCH_PROGRAM(packet, gVu1Shader2Program, 54, PATCHLIST_6X6);
+            ADD_PATCH_PROGRAM(packet, constants, gVu1Shader2Program, 54, PATCHLIST_6X6);
             break;
         case kVu1Setup_View:
-            ADD_VIEW_CONSTANTS(packet);
+            ADD_VIEW_CONSTANTS(packet, constants);
             break;
         case kVu1Setup_Microprogram:
             break;
@@ -2154,10 +2139,10 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
     case SHADER_PATCH_8X8:
         switch (stage) {
         case kVu1Setup_Program:
-            ADD_PATCH_PROGRAM(packet, gVu1Shader1Program, 82, PATCHLIST_8X8);
+            ADD_PATCH_PROGRAM(packet, constants, gVu1Shader1Program, 82, PATCHLIST_8X8);
             break;
         case kVu1Setup_View:
-            ADD_VIEW_CONSTANTS(packet);
+            ADD_VIEW_CONSTANTS(packet, constants);
             break;
         case kVu1Setup_Microprogram:
             break;
@@ -2166,10 +2151,10 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
     case SHADER_PATCH_MIXED:
         switch (stage) {
         case kVu1Setup_Program:
-            ADD_PATCH_PROGRAM(packet, gVu1Shader4Program, 54, PATCHLIST_MIXED);
+            ADD_PATCH_PROGRAM(packet, constants, gVu1Shader4Program, 54, PATCHLIST_MIXED);
             break;
         case kVu1Setup_View:
-            ADD_VIEW_CONSTANTS(packet);
+            ADD_VIEW_CONSTANTS(packet, constants);
             break;
         case kVu1Setup_Microprogram:
             break;
@@ -2185,7 +2170,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[2] = 0;
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 5);
+            SET_VIEW_CONSTANTS(p, 5, constants);
             p[17] = DMA_CNT(4);
             p[18] = 0;
             p[19] = 0;
@@ -2200,7 +2185,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             break;
         }
         case kVu1Setup_View:
-            ADD_VIEW_CONSTANTS(packet);
+            ADD_VIEW_CONSTANTS(packet, constants);
             break;
         case kVu1Setup_Microprogram:
             break;
@@ -2217,7 +2202,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 5;
-            ADD_PARTICLE_CONSTANTS(packet);
+            ADD_PARTICLE_CONSTANTS(packet, view);
             break;
         }
         case kVu1Setup_View: {
@@ -2227,7 +2212,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[1] = 0;
             p[2] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 3;
-            ADD_PARTICLE_CONSTANTS(packet);
+            ADD_PARTICLE_CONSTANTS(packet, view);
             break;
         }
         case kVu1Setup_Microprogram:
@@ -2245,7 +2230,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 5;
-            ADD_PARTICLE_CONSTANTS(packet);
+            ADD_PARTICLE_CONSTANTS(packet, view);
             break;
         }
         case kVu1Setup_View: {
@@ -2255,7 +2240,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[1] = 0;
             p[2] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 3;
-            ADD_PARTICLE_CONSTANTS(packet);
+            ADD_PARTICLE_CONSTANTS(packet, view);
             break;
         }
         case kVu1Setup_Microprogram:
@@ -2272,7 +2257,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[2] = 0;
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 5);
+            SET_VIEW_CONSTANTS(p, 5, constants);
             p[17] = DMA_CNT(4);
             p[18] = 0;
             p[19] = 0;
@@ -2290,7 +2275,16 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[31] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
             p[32] = GIF_ST_RGBAQ_XYZF;
             packet = p + 33;
-            ADD_WORLD_ROTATION(packet);
+            view.World.transpose();
+            t4Matrix world = view.World;
+            unsigned long* q = packet;
+            *q++ = reinterpret_cast<const unsigned long*>(&world)[0];
+            q[0] = reinterpret_cast<const unsigned long*>(&world)[1];
+            q[1] = reinterpret_cast<const unsigned long*>(&world)[2];
+            q[2] = reinterpret_cast<const unsigned long*>(&world)[3];
+            q[3] = reinterpret_cast<const unsigned long*>(&world)[4];
+            q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
+            packet = q + 5;
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
@@ -2302,7 +2296,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[0] = 0;
             p[1] = 0;
             p[2] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 3);
+            SET_VIEW_CONSTANTS(p, 3, constants);
             p[15] = DMA_CNT(5);
             p[16] = 0;
             p[17] = 0;
@@ -2310,7 +2304,16 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
             p[20] = GIF_ST_RGBAQ_XYZF;
             packet = p + 21;
-            ADD_WORLD_ROTATION(packet);
+            view.World.transpose();
+            t4Matrix world = view.World;
+            unsigned long* q = packet;
+            *q++ = reinterpret_cast<const unsigned long*>(&world)[0];
+            q[0] = reinterpret_cast<const unsigned long*>(&world)[1];
+            q[1] = reinterpret_cast<const unsigned long*>(&world)[2];
+            q[2] = reinterpret_cast<const unsigned long*>(&world)[3];
+            q[3] = reinterpret_cast<const unsigned long*>(&world)[4];
+            q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
+            packet = q + 5;
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }

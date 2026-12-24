@@ -85,7 +85,7 @@ public:
     t4Vector transformHotSpot(int part, int index, t4Matrix* matrices);
     // Blends the bones' matrices of a model and draws it.
     void render(int index);
-    void func_00207E50(int index); // hands the morph weights to the graphics manager, which does nothing with them
+    void updateMorphWeights(int index); // descriptive name; the graphics manager does nothing with them
     // Blends the bones' matrices and draws the most detailed model.
     void drawFullDetail(int index);
     // Gives the other parts the matrices of the bones they hang on.

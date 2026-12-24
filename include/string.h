@@ -12,6 +12,7 @@ char* libc__strstr(const char* haystack, const char* needle);
 int libc__strlen(const char* text);
 int libc__strcmp(const char* a, const char* b);
 int libc__strncmp(const char* a, const char* b, int length);
+int libc__strncasecmp(const char* a, const char* b, int length); // like strncmp, but A is the same as a
 char* libc__strchr(const char* text, int ch);
 char* libc__strcat(char* dest, const char* src);
 char* libc__strcpy_newlib_(char* dest, const char* src);
