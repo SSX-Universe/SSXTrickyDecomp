@@ -535,3 +535,39 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 - Still open: the lap boost and trick trigger data constructors read `cBoarder` members (0x114 as an `lhu`, 0x460,
   0x5910) that `ai/` doesn't declare; `runCollideScript` is called without its arguments; the particle and emitter nodes'
   0x10-byte sub-object (`func_001D8488`/`001D8490`/`001D8B00`/`001D8D80`) is another unnamed class.
+
+## Units with a file name since 2026-12-24
+
+Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file
+with the same class and functions), "descriptive" is ours.
+
+| Placeholder | File | Name | Source |
+|---|---|---|---|
+| `tu_001000B8` | `src/ai/control/spincontrol` | real | SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl |
+| `tu_00102FB0` | `src/ai/control/cruisecontrol` | real | SSX 3 ai/control/cruisecontrol, after the first of its eight control classes |
+| `tu_00105BC0` | `src/ai/control/sitcontrol` | descriptive | cSitAndWaitControl and cGetupFromSitControl; SSX 3 has both in its gatecontrol |
+| `tu_00105DC0` | `src/ai/control/gatecontrol` | real | SSX 3 ai/control/gatecontrol, whose one class rocks and launches at the gate; cGate2BaseControl, cGateAnticipateControl, cGateLaunchControl |
+| `tu_00106500` | `src/ai/control/lessonwaitcontrol` | descriptive | cLessonWaitControl |
+| `tu_00108110` | `src/ai/control/wipeoutcontrol` | real | SSX 3 ai/control/wipeoutcontrol; cWipeOutControl and cWipeOutRecoverControl |
+| `tu_00109858` | `src/ai/motion/groundmotion` | real | SSX 3 ai/motion/groundmotion; cGroundMotion |
+| `tu_0010B068` | `src/ai/motion/railslidemotion` | real | SSX 3 ai/motion/railslidemotion; cRailSlideMotion |
+| `tu_0010C198` | `src/ai/motion/wipeoutmotion` | real | SSX 3 ai/motion/wipeoutmotion; cWipeOutMotion and cWipeOutRecoverMotion |
+| `tu_001166F0` | `src/ai/boardersound` | descriptive | cBoarder::updateWorldSounds |
+| `tu_00123A88` | `src/ai/airpredictor` | real | SSX 3 ai/airpredictor, the same class |
+| `tu_00123FC8` | `src/ai/boardercollide` | descriptive | cBoarder; SSX 3 has these functions in ai/ridercollide, for its cRider |
+| `tu_00128470` | `src/ai/boarderground` | descriptive | cBoarder: updateGround, checkLanding, predictFlight |
+| `tu_001537D0` | `src/object/rollermodifier` | real | SSX 3 object/rollermodifier: its first eight functions, cRigidBody's, are these, in the same order |
+| `tu_00154578` | `src/ai/trickdefs` | descriptive | loads and changes the trick definitions, data/tutorial/trickdef.dat |
+| `tu_00154688` | `src/ai/trickinfo` | descriptive | cTrickInfo and cGameTrickInfo |
+| `tu_001551C0` | `src/ai/ridermetrix` | real | SSX 3 ai/ridermetrix; cRiderMetrix |
+| `tu_00157DA0` | `src/ai/boardersequence` | descriptive | cBoarderSequence, cAnimBankMan |
+| `tu_00167208` | `src/ai/aggressionmanager` | descriptive | cAggressionManager |
+| `tu_00168360` | `src/main/raceopening` | descriptive | cRaceOpening, tRaceLoadList |
+| `tu_00169E38` | `src/main/riderstats` | descriptive | sets up the riders and their stats |
+| `tu_0016D990` | `src/camera/camanimation` | descriptive | CamAnimation |
+| `tu_0016DD68` | `src/camera/camcamera` | descriptive | CamCamera |
+| `tu_0016DF80` | `src/camera/camfile` | descriptive | finds the records of the camera files |
+| `tu_0016E4C0` | `src/camera/camfileload` | descriptive | the one function that loads a camera file |
+| `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
+| `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
+| `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |

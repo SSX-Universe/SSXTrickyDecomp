@@ -5,7 +5,7 @@
 // library. The class's header declares only some of these as methods, so the rest take the audio object as an argument.
 
 #include "common.h"
-#include "_Unknown/tu_00167208.h"
+#include "ai/aggressionmanager.h"
 #include "_Unknown/tu_0022E6A8.h"
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"

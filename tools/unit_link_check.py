@@ -14,7 +14,7 @@ in its .data or .rodata, and type info objects are COMMON. A size difference, a 
 extra section (.sbss, .bss, .lit4, ...) is reported; COMMON symbols are listed (they need a retail address, see
 configure.py). OK means only that the sizes agree: the link's SHA-1 is the real test.
 
-    tools/unit_link_check.py _Unknown/tu_001000B8 ui/uivector    # these units
+    tools/unit_link_check.py ai/control/spincontrol ui/uivector    # these units
     tools/unit_link_check.py --all                               # every unit with a source file
     tools/unit_link_check.py --matching                          # every unit whose functions all match (MATCHING.md)
 Run after `./configure.py -c --objects && ninja`.

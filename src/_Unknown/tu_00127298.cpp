@@ -2,7 +2,7 @@
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
-#include "_Unknown/tu_00169E38.h"
+#include "main/riderstats.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif

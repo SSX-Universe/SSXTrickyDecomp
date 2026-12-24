@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#include "_Unknown/tu_0016DF80.h"
+#include "camera/camfile.h"
 #include "camera/camera.h"
 #include "util/courseresolve.h"
 #include "util/menu.h"

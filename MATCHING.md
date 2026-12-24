@@ -28,7 +28,7 @@ Code matched: 1,823,172 of 1,987,832 bytes (91.72%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 287 functions (61,200 bytes) of Sony's SDK and 138 functions (16,768 bytes) of the compiler's runtime and the C library, in 35 files (listed at the end), and 485 more functions (94,496 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out. The data figure also leaves out 612 bytes that the linker writes: its lists of the functions that run at startup and at exit.
 
-**File names:** 200 of 390 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 155 are placeholders under `src/_Unknown/` (2,071 of the 8,281 functions, awaiting proper splits).
+**File names:** 210 of 390 source files have a real name, 53 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 127 are placeholders under `src/_Unknown/` (1,617 of the 8,281 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -58,7 +58,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `main/game` |  | 96 | 3 | 0 | 99 |
 | `main/gamedata` | descriptive | 94 | 0 | 0 | 94 |
 | `_Unknown/tu_0022E6A8` | placeholder | 93 | 0 | 0 | 93 |
-| `_Unknown/tu_00157DA0` | placeholder | 90 | 2 | 2 | 94 |
+| `ai/boardersequence` | descriptive | 90 | 2 | 2 | 94 |
 | `fe/fe3dstates_options` | descriptive | 88 | 3 | 0 | 91 |
 | `fe/fe3dmenu` | descriptive | 88 | 1 | 0 | 89 |
 | `ai/ai` |  | 87 | 0 | 0 | 87 |
@@ -81,14 +81,14 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ui/replayoverlay` | descriptive | 47 | 1 | 0 | 48 |
 | `_Unknown/tu_0017B748` | placeholder | 47 | 0 | 0 | 47 |
 | `sound/bankmonitor` |  | 47 | 0 | 0 | 47 |
-| `_Unknown/tu_001551C0` | placeholder | 45 | 1 | 0 | 46 |
+| `ai/ridermetrix` |  | 45 | 1 | 0 | 46 |
 | `sound/sndplayopts` |  | 46 | 0 | 0 | 46 |
 | `sound/crowdsys` |  | 45 | 0 | 0 | 45 |
 | `_Unknown/tu_0025EC60` | placeholder | 40 | 3 | 0 | 43 |
 | `ai/computer` |  | 42 | 0 | 0 | 42 |
 | `_Unknown/tu_0015F060` | placeholder | 39 | 2 | 0 | 41 |
 | `_Unknown/tu_002BECA0` | placeholder | 37 | 2 | 0 | 39 |
-| `_Unknown/tu_00102FB0` | placeholder | 38 | 0 | 0 | 38 |
+| `ai/control/cruisecontrol` |  | 38 | 0 | 0 | 38 |
 | `input/ps2pad` |  | 38 | 0 | 0 | 38 |
 | `realcore/file/ps2/filesys` |  | 37 | 0 | 0 | 37 |
 | `realcore/file/cmn/stream` |  | 36 | 0 | 0 | 36 |
@@ -103,8 +103,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/bankmanager` |  | 33 | 0 | 0 | 33 |
 | `lib/spch/spchpick` |  | 29 | 3 | 0 | 32 |
 | `ui/mockupeditor` | descriptive | 31 | 1 | 0 | 32 |
-| `_Unknown/tu_0010C198` | placeholder | 31 | 0 | 0 | 31 |
 | `_Unknown/tu_00202520` | placeholder | 31 | 0 | 0 | 31 |
+| `ai/motion/wipeoutmotion` |  | 31 | 0 | 0 | 31 |
 | `lib/spch/spchevnt` |  | 28 | 3 | 0 | 31 |
 | `camera/camcontrol` | descriptive | 29 | 1 | 0 | 30 |
 | `input/input` |  | 30 | 0 | 0 | 30 |
@@ -113,9 +113,9 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002AD250` | placeholder | 29 | 0 | 0 | 29 |
 | `_Unknown/tu_001D50B0` | placeholder | 28 | 0 | 0 | 28 |
 | `ai/player` |  | 28 | 0 | 2 | 30 |
-| `_Unknown/tu_00168360` | placeholder | 25 | 0 | 0 | 25 |
 | `_Unknown/tu_001FF6F0` | placeholder | 24 | 1 | 0 | 25 |
 | `main/loadscreens` |  | 23 | 2 | 0 | 25 |
+| `main/raceopening` | descriptive | 25 | 0 | 0 | 25 |
 | `_Unknown/tu_002010C8` | placeholder | 24 | 0 | 0 | 24 |
 | `render/fogman` | descriptive | 24 | 0 | 0 | 24 |
 | `sound/monitor` |  | 24 | 0 | 0 | 24 |
@@ -126,19 +126,19 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0026FE50` | placeholder | 22 | 0 | 0 | 22 |
 | `path/basepath` |  | 22 | 0 | 0 | 22 |
 | `realcore/system/ps2/threads` |  | 22 | 0 | 0 | 22 |
-| `_Unknown/tu_00169E38` | placeholder | 21 | 0 | 0 | 21 |
 | `intersect/riderspheretree` |  | 21 | 0 | 0 | 21 |
+| `main/riderstats` | descriptive | 21 | 0 | 0 | 21 |
 | `snd/cmn/sst` |  | 17 | 4 | 0 | 21 |
 | `ui/hudoverlay` | descriptive | 19 | 2 | 0 | 21 |
-| `_Unknown/tu_00154688` | placeholder | 20 | 0 | 0 | 20 |
+| `ai/trickinfo` | descriptive | 20 | 0 | 0 | 20 |
 | `intersect/aifwddiff` |  | 20 | 0 | 0 | 20 |
 | `realcore/file/cmn/hlafile` |  | 20 | 0 | 0 | 20 |
 | `sound/fileparser` |  | 20 | 0 | 0 | 20 |
 | `_Unknown/tu_002B6AE0` | placeholder | 18 | 0 | 0 | 18 |
 | `ai/aiworld` | descriptive | 18 | 0 | 0 | 18 |
-| `_Unknown/tu_00128470` | placeholder | 16 | 1 | 0 | 17 |
 | `_Unknown/tu_0026CDC8` | placeholder | 17 | 0 | 0 | 17 |
 | `_Unknown/tu_002B79F8` | placeholder | 15 | 2 | 1 | 18 |
+| `ai/boarderground` | descriptive | 16 | 1 | 0 | 17 |
 | `object/splinepathnode` | descriptive | 17 | 0 | 0 | 17 |
 | `path/pathsys` |  | 17 | 0 | 0 | 17 |
 | `realcore/file/ps2/cdvd` |  | 16 | 1 | 0 | 17 |
@@ -148,11 +148,11 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002B71D0` | placeholder | 14 | 2 | 1 | 17 |
 | `bx/ps2main` |  | 16 | 0 | 0 | 16 |
 | `visualfx/snowfall` |  | 16 | 0 | 0 | 16 |
-| `_Unknown/tu_001000B8` | placeholder | 15 | 0 | 0 | 15 |
-| `_Unknown/tu_00123FC8` | placeholder | 15 | 0 | 0 | 15 |
 | `_Unknown/tu_0014FA00` | placeholder | 15 | 0 | 0 | 15 |
 | `_Unknown/tu_00166840` | placeholder | 15 | 0 | 0 | 15 |
 | `_Unknown/tu_00170470` | placeholder | 15 | 0 | 0 | 15 |
+| `ai/boardercollide` | descriptive | 15 | 0 | 0 | 15 |
+| `ai/control/spincontrol` |  | 15 | 0 | 0 | 15 |
 | `intersect/worldboarder` | descriptive | 15 | 0 | 0 | 15 |
 | `render/particleman` | descriptive | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` |  | 14 | 1 | 0 | 15 |
@@ -170,75 +170,75 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `object/lensfx` | descriptive | 12 | 2 | 0 | 14 |
 | `sound/asyncsys` |  | 14 | 0 | 2 | 16 |
 | `sound/banksys` |  | 14 | 0 | 0 | 14 |
-| `_Unknown/tu_00167208` | placeholder | 13 | 0 | 0 | 13 |
 | `_Unknown/tu_0016BCB0` | placeholder | 13 | 0 | 0 | 13 |
 | `_Unknown/tu_001714C0` | placeholder | 13 | 0 | 0 | 13 |
+| `ai/aggressionmanager` | descriptive | 13 | 0 | 0 | 13 |
 | `object/objnodes` | descriptive | 13 | 0 | 0 | 13 |
 | `snd/cmn/smidi` |  | 13 | 0 | 0 | 13 |
 | `sound/icepick/worldsound` |  | 13 | 0 | 0 | 13 |
 | `util/huffwrite` |  | 13 | 0 | 0 | 13 |
-| `_Unknown/tu_0016D990` | placeholder | 12 | 0 | 0 | 12 |
 | `_Unknown/tu_001FB4E0` | placeholder | 12 | 0 | 0 | 12 |
 | `_Unknown/tu_001FECC8` | placeholder | 12 | 0 | 0 | 12 |
 | `_Unknown/tu_00250428` | placeholder | 12 | 0 | 0 | 12 |
 | `_Unknown/tu_00251390` | placeholder | 12 | 0 | 0 | 12 |
+| `camera/camanimation` | descriptive | 12 | 0 | 0 | 12 |
 | `realcore/file/cmn/syncfile` |  | 12 | 0 | 0 | 12 |
 | `realcore/system/cmn/printstr` |  | 12 | 0 | 0 | 12 |
 | `render/dmautil` |  | 12 | 0 | 0 | 12 |
 | `render/lightman` |  | 12 | 0 | 0 | 12 |
-| `_Unknown/tu_00109858` | placeholder | 11 | 0 | 0 | 11 |
 | `_Unknown/tu_0017CC48` | placeholder | 11 | 0 | 0 | 11 |
 | `_Unknown/tu_001EA408` | placeholder | 9 | 2 | 0 | 11 |
 | `_Unknown/tu_00256188` | placeholder | 11 | 0 | 0 | 11 |
 | `_Unknown/tu_002E1D80` | placeholder | 11 | 0 | 0 | 11 |
+| `ai/motion/groundmotion` |  | 11 | 0 | 0 | 11 |
 | `bx/appman` |  | 11 | 0 | 0 | 11 |
 | `intersect/worldsphtree` |  | 11 | 0 | 0 | 11 |
 | `realcore/file/cmn/locatbig` |  | 11 | 0 | 0 | 11 |
 | `_Unknown/tu_00150670` | placeholder | 10 | 0 | 1 | 11 |
 | `_Unknown/tu_0015ADA8` | placeholder | 10 | 0 | 0 | 10 |
-| `_Unknown/tu_0016DD68` | placeholder | 10 | 0 | 0 | 10 |
-| `_Unknown/tu_0016DF80` | placeholder | 10 | 0 | 0 | 10 |
 | `_Unknown/tu_00186268` | placeholder | 10 | 0 | 0 | 10 |
 | `bx/bxutil` |  | 10 | 0 | 0 | 10 |
+| `camera/camcamera` | descriptive | 10 | 0 | 0 | 10 |
+| `camera/camfile` | descriptive | 10 | 0 | 0 | 10 |
 | `intersect/bxtree` |  | 10 | 0 | 0 | 10 |
 | `intersect/worldline` |  | 10 | 0 | 0 | 10 |
 | `realcore/file/ps2/filedev` |  | 10 | 0 | 0 | 10 |
 | `realcore/std/cmn/ustrcore` |  | 10 | 0 | 0 | 10 |
-| `_Unknown/tu_00105DC0` | placeholder | 9 | 0 | 0 | 9 |
 | `_Unknown/tu_00106A00` | placeholder | 9 | 0 | 0 | 9 |
-| `_Unknown/tu_0010B068` | placeholder | 9 | 0 | 0 | 9 |
-| `_Unknown/tu_001537D0` | placeholder | 8 | 1 | 2 | 11 |
 | `_Unknown/tu_00179238` | placeholder | 9 | 0 | 0 | 9 |
 | `_Unknown/tu_001C08A8` | placeholder | 9 | 0 | 0 | 9 |
+| `ai/control/gatecontrol` |  | 9 | 0 | 0 | 9 |
+| `ai/motion/railslidemotion` |  | 9 | 0 | 0 | 9 |
 | `intersect/worldinttypes` |  | 8 | 1 | 0 | 9 |
 | `intersect/worldsphere` |  | 9 | 0 | 0 | 9 |
 | `lib/spch/spchinit` |  | 9 | 0 | 0 | 9 |
 | `mem/memclass` |  | 6 | 3 | 0 | 9 |
+| `object/rollermodifier` |  | 8 | 1 | 2 | 11 |
 | `sound/controller` |  | 9 | 0 | 0 | 9 |
 | `_Unknown/tu_00108378` | placeholder | 8 | 0 | 0 | 8 |
-| `_Unknown/tu_00123A88` | placeholder | 8 | 0 | 0 | 8 |
-| `_Unknown/tu_0016E8F0` | placeholder | 8 | 0 | 0 | 8 |
 | `_Unknown/tu_001720C0` | placeholder | 8 | 0 | 0 | 8 |
 | `_Unknown/tu_001845A0` | placeholder | 8 | 0 | 0 | 8 |
 | `_Unknown/tu_0026CF60` | placeholder | 8 | 0 | 0 | 8 |
 | `_Unknown/tu_002E3A5C` | placeholder | 8 | 0 | 0 | 8 |
+| `ai/airpredictor` |  | 8 | 0 | 0 | 8 |
 | `ai/cmpturn` |  | 8 | 0 | 0 | 8 |
+| `camera/camdata` | descriptive | 8 | 0 | 0 | 8 |
 | `path/aipath` |  | 8 | 0 | 0 | 8 |
 | `realcore/system/ps2/inittmr` |  | 8 | 0 | 0 | 8 |
 | `snd/extern/coda/cmn/mtdecf` |  | 8 | 0 | 0 | 8 |
 | `sound/midisys` |  | 8 | 0 | 0 | 8 |
 | `_Unknown/tu_00127298` | placeholder | 7 | 0 | 0 | 7 |
-| `_Unknown/tu_0016E6B0` | placeholder | 7 | 0 | 0 | 7 |
 | `_Unknown/tu_001722E8` | placeholder | 7 | 0 | 0 | 7 |
 | `_Unknown/tu_00196990` | placeholder | 7 | 0 | 0 | 7 |
 | `_Unknown/tu_001C7E90` | placeholder | 7 | 0 | 0 | 7 |
+| `camera/camdirector` | descriptive | 7 | 0 | 0 | 7 |
 | `mem/memvalid` |  | 7 | 0 | 0 | 7 |
 | `realcore/system/cmn/timer` |  | 7 | 0 | 0 | 7 |
 | `render/bxps2ds` |  | 7 | 0 | 0 | 7 |
-| `_Unknown/tu_00108110` | placeholder | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_00126948` | placeholder | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_002401A0` | placeholder | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_002E4510` | placeholder | 5 | 1 | 0 | 6 |
+| `ai/control/wipeoutcontrol` |  | 6 | 0 | 0 | 6 |
 | `bx/blockman` |  | 6 | 0 | 1 | 7 |
 | `lib/spch/spchrand` |  | 6 | 0 | 0 | 6 |
 | `realcore/std/cmn/ustrspf` |  | 5 | 1 | 0 | 6 |
@@ -247,8 +247,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `util/bxmemcard` |  | 5 | 1 | 0 | 6 |
 | `util/huffread` |  | 5 | 1 | 0 | 6 |
 | `_Unknown/tu_00107730` | placeholder | 5 | 0 | 0 | 5 |
-| `_Unknown/tu_00154578` | placeholder | 5 | 0 | 1 | 6 |
 | `_Unknown/tu_0019C788` | placeholder | 5 | 0 | 0 | 5 |
+| `ai/trickdefs` | descriptive | 5 | 0 | 1 | 6 |
 | `lib/spch/spchrule` |  | 5 | 0 | 0 | 5 |
 | `mem/memalloc` |  | 5 | 0 | 0 | 5 |
 | `mem/resize` |  | 5 | 0 | 0 | 5 |
@@ -273,13 +273,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/cmn/sserver` |  | 3 | 1 | 0 | 4 |
 | `snd/cmn/ssysinit` |  | 4 | 0 | 0 | 4 |
 | `snd/cmn/ssysreal` |  | 4 | 0 | 0 | 4 |
-| `_Unknown/tu_00105BC0` | placeholder | 3 | 0 | 0 | 3 |
-| `_Unknown/tu_00106500` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_001065C8` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00106DC8` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00115A30` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00161720` | placeholder | 3 | 0 | 0 | 3 |
-| `_Unknown/tu_0016E518` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_001859C0` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00200390` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_002008F8` | placeholder | 3 | 0 | 0 | 3 |
@@ -287,6 +284,9 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002BAB58` | placeholder | 3 | 0 | 2 | 5 |
 | `_Unknown/tu_002D65F0` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_002E13F8` | placeholder | 3 | 0 | 0 | 3 |
+| `ai/control/lessonwaitcontrol` | descriptive | 3 | 0 | 0 | 3 |
+| `ai/control/sitcontrol` | descriptive | 3 | 0 | 0 | 3 |
+| `camera/offlineobject` | descriptive | 3 | 0 | 0 | 3 |
 | `lib/path/pathdebug` |  | 3 | 0 | 0 | 3 |
 | `lib/spch/spchrslv` |  | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` |  | 3 | 0 | 0 | 3 |
@@ -299,7 +299,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/mix/supf` |  | 3 | 0 | 0 | 3 |
 | `snd/mix/supmutlf` |  | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00108310` | placeholder | 2 | 0 | 0 | 2 |
-| `_Unknown/tu_001166F0` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_0019E7A0` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_001C7290` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_001CAEF8` | placeholder | 2 | 0 | 0 | 2 |
@@ -308,6 +307,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002D0A80` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_002D2DB0` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_002E39D0` | placeholder | 2 | 0 | 0 | 2 |
+| `ai/boardersound` | descriptive | 2 | 0 | 0 | 2 |
 | `bx/core/hashname` |  | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` |  | 2 | 0 | 0 | 2 |
 | `shape/cmn/shplongname` |  | 2 | 0 | 0 | 2 |
@@ -333,7 +333,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0010AFE8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00115100` | placeholder | 0 | 1 | 0 | 1 |
 | `_Unknown/tu_00126FC0` | placeholder | 1 | 0 | 0 | 1 |
-| `_Unknown/tu_0016E4C0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0016E870` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_001790B8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00179138` | placeholder | 1 | 0 | 0 | 1 |
@@ -364,6 +363,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_0010AFE0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/unk_001790B0` | placeholder | 1 | 0 | 0 | 1 |
 | `bx/core/logprint` |  | 1 | 0 | 0 | 1 |
+| `camera/camfileload` | descriptive | 1 | 0 | 0 | 1 |
 | `mem/memblock` |  | 1 | 0 | 0 | 1 |
 | `mem/memfree` |  | 1 | 0 | 0 | 1 |
 | `realcore/codec/cmn/refdecode` |  | 1 | 0 | 0 | 1 |
@@ -431,109 +431,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 
 Every file. Matching and Partial functions are listed individually with their match percentage; Not started functions are only counted.
 
-### `_Unknown/tu_001000B8` (placeholder)
-
-15 matching, 0 partial, 0 not started (15 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cNaturalAirControl::gainFocus(int)` | Matching | 100.00% | 128 |
-| `operator*(const t4Vector&, float)` | Matching | 100.00% | 48 |
-| `cSpinControl::func_00102800` | Matching | 100.00% | 464 |
-| `cSpinControl::gainFocus(int)` | Matching | 100.00% | 880 |
-| `cNaturalAirControl::gainFocus(int)` | Matching | 100.00% | 40 |
-| `cSpinControl::loseFocus(int)` | Matching | 100.00% | 1008 |
-| `multiplyQuats(tquat const &, tquat const &)` | Matching | 100.00% | 208 |
-| `cSpinControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cNaturalAirControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `scaled(const t3Vector&, float)` | Matching | 100.00% | 48 |
-| `cSpinControl::startGrabSpin(tControlCmd const &)` | Matching | 100.00% | 1704 |
-| `cSpinControl::update(tControlCmd const &)` | Matching | 100.00% | 6224 |
-| `cNaturalAirControl::update(tControlCmd const &)` | Matching | 100.00% | 1144 |
-| `cSpinControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-| `cNaturalAirControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-
-### `_Unknown/tu_00102FB0` (placeholder)
-
-38 matching, 0 partial, 0 not started (38 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cCruiseControl::gainFocus(int)` | Matching | 100.00% | 128 |
-| `cCruiseControl::func_00103660` | Matching | 100.00% | 1320 |
-| `cLandNormalControl::func_001049A0(float)` | Matching | 100.00% | 88 |
-| `func_00105B90(float, const t4Vector&)` | Matching | 100.00% | 48 |
-| `cBumpControl::gainFocus(int)` | Matching | 100.00% | 32 |
-| `cCruiseControl::gainFocus(int)` | Matching | 100.00% | 24 |
-| `cPrewindControl::gainFocus(int)` | Matching | 100.00% | 120 |
-| `cLandHardControl::gainFocus(int)` | Matching | 100.00% | 8 |
-| `cLandNormalControl::gainFocus(int)` | Matching | 100.00% | 1088 |
-| `cChangeFakieControl::gainFocus(int)` | Matching | 100.00% | 376 |
-| `cCruiseControl::lookBehind` | Matching | 100.00% | 656 |
-| `cBumpControl::loseFocus(int)` | Matching | 100.00% | 48 |
-| `cJumpControl::loseFocus(int)` | Matching | 100.00% | 8 |
-| `cCruiseControl::loseFocus(int)` | Matching | 100.00% | 16 |
-| `cPrewindControl::loseFocus(int)` | Matching | 100.00% | 72 |
-| `cLandHardControl::loseFocus(int)` | Matching | 100.00% | 112 |
-| `cLandNormalControl::loseFocus(int)` | Matching | 100.00% | 48 |
-| `cChangeFakieControl::loseFocus(int)` | Matching | 100.00% | 24 |
-| `cFakieCruiseControl::loseFocus(int)` | Matching | 100.00% | 40 |
-| `cCruiseControl::playLeanAnim` | Matching | 100.00% | 752 |
-| `cPrewindControl::playPrewindAnim` | Matching | 100.00% | 1136 |
-| `cBumpControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cCruiseControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cPrewindControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cLandNormalControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cPrewindControl::slidePrewind(float, int, tBoarderValue *, float)` | Matching | 100.00% | 112 |
-| `cBumpControl::update(tControlCmd const &)` | Matching | 100.00% | 472 |
-| `cJumpControl::update(tControlCmd const &)` | Matching | 100.00% | 208 |
-| `cCruiseControl::update(tControlCmd const &)` | Matching | 100.00% | 1016 |
-| `cPrewindControl::update(tControlCmd const &)` | Matching | 100.00% | 1216 |
-| `cLandHardControl::update(tControlCmd const &)` | Matching | 100.00% | 416 |
-| `cLandNormalControl::update(tControlCmd const &)` | Matching | 100.00% | 456 |
-| `cChangeFakieControl::update(tControlCmd const &)` | Matching | 100.00% | 328 |
-| `cFakieCruiseControl::update(tControlCmd const &)` | Matching | 100.00% | 656 |
-| `cBumpControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-| `cCruiseControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-| `cPrewindControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-| `cLandNormalControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-
-### `_Unknown/tu_00105BC0` (placeholder)
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGate2BaseControl::gainFocus(int)` | Matching | 100.00% | 64 |
-| `cSitAndWaitControl::update(tControlCmd const &)` | Matching | 100.00% | 160 |
-| `cGetupFromSitControl::update(tControlCmd const &)` | Matching | 100.00% | 288 |
-
-### `_Unknown/tu_00105DC0` (placeholder)
-
-9 matching, 0 partial, 0 not started (9 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cGate2BaseControl::update(tControlCmd const &)` | Matching | 100.00% | 128 |
-| `cGateLaunchControl::gainFocus(int)` | Matching | 100.00% | 136 |
-| `cGateAnticipateControl::gainFocus(int)` | Matching | 100.00% | 16 |
-| `cGateAnticipateControl::loseFocus(int)` | Matching | 100.00% | 168 |
-| `cGateAnticipateControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cGate2BaseControl::update(tControlCmd const &)` | Matching | 100.00% | 392 |
-| `cGateLaunchControl::update(tControlCmd const &)` | Matching | 100.00% | 464 |
-| `cGateAnticipateControl::update(tControlCmd const &)` | Matching | 100.00% | 488 |
-| `cGateAnticipateControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-
-### `_Unknown/tu_00106500` (placeholder)
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cLessonWaitControl::gainFocus(int)` | Matching | 100.00% | 128 |
-| `cLessonWaitControl::gainFocus(int)` | Matching | 100.00% | 64 |
-| `cLessonWaitControl::update(tControlCmd const &)` | Matching | 100.00% | 8 |
-
 ### `_Unknown/tu_001065C8` (placeholder)
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -598,19 +495,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cRailSlideControl::turnOnRail(int)` | Matching | 100.00% | 2200 |
 | `cRailSlideControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
 
-### `_Unknown/tu_00108110` (placeholder)
-
-6 matching, 0 partial, 0 not started (6 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cWipeOutControl::gainFocus(int)` | Matching | 100.00% | 128 |
-| `cWipeOutControl::gainFocus(int)` | Matching | 100.00% | 48 |
-| `cWipeOutControl::loseFocus(int)` | Matching | 100.00% | 8 |
-| `cWipeOutRecoverControl::loseFocus(int)` | Matching | 100.00% | 16 |
-| `cWipeOutControl::update(tControlCmd const &)` | Matching | 100.00% | 80 |
-| `cWipeOutRecoverControl::update(tControlCmd const &)` | Matching | 100.00% | 232 |
-
 ### `_Unknown/tu_00108310` (placeholder)
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -635,24 +519,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAirMotion::resolve` | Matching | 100.00% | 3984 |
 | `cAirMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
 
-### `_Unknown/tu_00109858` (placeholder)
-
-11 matching, 0 partial, 0 not started (11 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to kSlipSnowFactor` | Matching | 100.00% | 152 |
-| `func_0010AFB0` | Matching (inline copy) | 100.00% | 48 |
-| `cGroundMotion::gainFocus(int)` | Matching | 100.00% | 32 |
-| `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 100.00% | 872 |
-| `cGroundMotion::getDigForce(tSurfData const *, float, float, float)` | Matching | 100.00% | 480 |
-| `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 100.00% | 576 |
-| `cGroundMotion::getSnowForce(tSurfData const *, float, float, float)` | Matching | 100.00% | 216 |
-| `cGroundMotion::loseFocus(int)` | Matching | 100.00% | 16 |
-| `cGroundMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cGroundMotion::resolve` | Matching | 100.00% | 3568 |
-| `cGroundMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-
 ### `_Unknown/tu_0010AFE8` (placeholder)
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -660,60 +526,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0010AFE8` | Matching | 100.00% | 128 |
-
-### `_Unknown/tu_0010B068` (placeholder)
-
-9 matching, 0 partial, 0 not started (9 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cRailSlideMotion::gainFocus(int)` | Matching | 100.00% | 128 |
-| `func_0010C138` | Matching (inline copy) | 100.00% | 48 |
-| `func_0010C168` | Matching (inline copy) | 100.00% | 48 |
-| `cRailSlideMotion::gainFocus(int)` | Matching | 100.00% | 40 |
-| `cRailSlideMotion::loseFocus(int)` | Matching | 100.00% | 64 |
-| `cRailSlideMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cRailSlideMotion::resolve` | Matching | 100.00% | 3984 |
-| `tquat::set(float, float, float, float)` | Matching | 100.00% | 24 |
-| `cRailSlideMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-
-### `_Unknown/tu_0010C198` (placeholder)
-
-31 matching, 0 partial, 0 not started (31 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cWipeOutMotion::gainFocus(int)` | Matching | 100.00% | 128 |
-| `tquat::tquat(void)` | Matching | 100.00% | 8 |
-| `t4Vector::t4Vector(void)` | Matching | 100.00% | 8 |
-| `operator+=(t4Vector&, const t4Vector&)` | Matching | 100.00% | 24 |
-| `cWipeOutMotion::findGround` | Matching | 100.00% | 1128 |
-| `cWipeOutMotion::func_0010EBC8(cBoarder *)` | Matching | 100.00% | 8 |
-| `cRigidBody::func_00110830(t4Vector const &)` | Matching | 100.00% | 8 |
-| `func_00110848` | Matching (inline copy) | 100.00% | 24 |
-| `func_00110868` | Matching (inline copy) | 100.00% | 48 |
-| `func_001108A0` | Matching (inline copy) | 100.00% | 48 |
-| `func_001108D0(t4Vector&, const t4Vector&)` | Matching | 100.00% | 8 |
-| `cWipeOutMotion::gainFocus(int)` | Matching | 100.00% | 344 |
-| `cWipeOutRecoverMotion::gainFocus(int)` | Matching | 100.00% | 48 |
-| `cWipeOutMotion::getSnowForce(tSurfData const *, float, float)` | Matching | 100.00% | 208 |
-| `cWipeOutMotion::hitNode(cControllerNode *)` | Matching | 100.00% | 408 |
-| `cWipeOutMotion::hitRoller(cRollerNode *)` | Matching | 100.00% | 1040 |
-| `cBroadPhasePair::isSecond(cBroadPhaseBox *)` | Matching | 100.00% | 16 |
-| `cWipeOutMotion::loseFocus(int)` | Matching | 100.00% | 120 |
-| `cWipeOutRecoverMotion::loseFocus(int)` | Matching | 100.00% | 56 |
-| `cWipeOutMotion::playFallAnim` | Matching | 100.00% | 744 |
-| `cWipeOutMotion::playGetUpAnim` | Matching | 100.00% | 2088 |
-| `cWipeOutMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 72 |
-| `cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cWipeOutMotion::resolveBody(float, tIntersectInfo *)` | Matching | 100.00% | 2616 |
-| `cWipeOutMotion::resolve` | Matching | 100.00% | 5008 |
-| `cWipeOutRecoverMotion::resolve` | Matching | 100.00% | 1192 |
-| `cWipeOutMotion::setupBody` | Matching | 100.00% | 464 |
-| `cWipeOutMotion::setupMass` | Matching | 100.00% | 992 |
-| `cWipeOutMotion::stepBody(float, tIntersectInfo *)` | Matching | 100.00% | 1256 |
-| `cWipeOutMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
-| `cWipeOutRecoverMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/tu_00115100` (placeholder)
 
@@ -732,52 +544,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `global constructors keyed to cEndRaceHandler::clearTargets(cAI &)` | Matching | 100.00% | 208 |
 | `cEndRaceHandler::clearTargets(cAI &)` | Matching | 100.00% | 80 |
 | `cRaceHandler::func_00115A80(cAI &)` | Matching | 100.00% | 616 |
-
-### `_Unknown/tu_001166F0` (placeholder)
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cBoarder::updateWorldSounds(void)` | Matching | 100.00% | 128 |
-| `cBoarder::updateWorldSounds` | Matching | 100.00% | 184 |
-
-### `_Unknown/tu_00123A88` (placeholder)
-
-8 matching, 0 partial, 0 not started (8 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cAirPredictor::cAirPredictor(void)` | Matching | 100.00% | 128 |
-| `cAirPredictor::cAirPredictor(void)` | Matching | 100.00% | 48 |
-| `cAirPredictor::func_00123B10` | Matching | 100.00% | 952 |
-| `cAirPredictor::land` | Matching | 100.00% | 8 |
-| `cAirPredictor::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cAirPredictor::reset` | Matching | 100.00% | 88 |
-| `cAirPredictor::updateTimes` | Matching | 100.00% | 56 |
-| `cAirPredictor::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-
-### `_Unknown/tu_00123FC8` (placeholder)
-
-15 matching, 0 partial, 0 not started (15 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cBoarder::checkOpponentCollisions(void)` | Matching | 100.00% | 128 |
-| `cBoarder::addNormalDivergence(t4Vector const &)` | Matching | 100.00% | 112 |
-| `cBoarder::checkObjectCollisions` | Matching | 100.00% | 1816 |
-| `cBoarder::checkOpponentCollisions` | Matching | 100.00% | 2392 |
-| `cBoarder::checkRailBoardCollisions` | Matching | 100.00% | 1432 |
-| `cBoarder::checkTerrainCollision` | Matching | 100.00% | 752 |
-| `cBoarder::doBump(t4Vector const &, int)` | Matching | 100.00% | 696 |
-| `cBoarder::doObjectCollision(tInstanceRecord *, tAIUnknownWipeOut const &, tIntersectInfo const &, float)` | Matching | 100.00% | 584 |
-| `cBoarder::doOpponentCollision(cBoarder *, tOpponentInfo *, t4Vector const &, float)` | Matching | 100.00% | 1200 |
-| `cBoarder::func_00126540(tAIUnknownWipeOut const &, t4Vector const &, float)` | Matching | 100.00% | 520 |
-| `func_00126908` | Matching (inline copy) | 100.00% | 16 |
-| `func_00126918` | Matching (inline copy) | 100.00% | 48 |
-| `cBoarder::moveFromCollision(t4Vector const &)` | Matching | 100.00% | 232 |
-| `cBoarder::turnFromCollision(t4Vector const &)` | Matching | 100.00% | 608 |
-| `cBoarder::updateCollideInfo` | Matching | 100.00% | 88 |
 
 ### `_Unknown/tu_00126948` (placeholder)
 
@@ -813,30 +579,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::playGoodReaction` | Matching | 100.00% | 672 |
 | `cBoarder::playJumpAnim` | Matching | 100.00% | 80 |
 | `cBoarder::updateTweak(bool, int)` | Matching | 100.00% | 1584 |
-
-### `_Unknown/tu_00128470` (placeholder)
-
-16 matching, 1 partial, 0 not started (17 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cBoarder::func_00128470(void)` | Matching | 100.00% | 128 |
-| `cBoarder::applyJumpPop(float)` | Matching | 100.00% | 1336 |
-| `cBoarder::checkLanding(t4Vector const &, float &, float &)` | Matching | 100.00% | 1128 |
-| `cBoarder::func_00128470` | Matching | 100.00% | 112 |
-| `func_00128A18(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 208 |
-| `cBoarder::func_00129500` | Matching | 100.00% | 296 |
-| `cBoarder::func_00129628` | Matching | 100.00% | 6128 |
-| `cBoarder::func_0012BEE0` | Matching | 100.00% | 272 |
-| `func_0012C070(t4Vector*, float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
-| `func_0012C088(const t4Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
-| `func_0012C0B8(const t3Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
-| `cBoarder::predictFlight(float, t4Vector &, t4Vector &, int)` | Matching | 100.00% | 1848 |
-| `cBoarder::resetOrientation` | Matching | 100.00% | 112 |
-| `cBoarder::rotateOrientation(t4Vector const &, float)` | Matching | 100.00% | 376 |
-| `cBoarder::updateGround` | Matching | 100.00% | 824 |
-| `cBoarder::updateOrientationImplicit` | Matching | 100.00% | 1272 |
-| `cBoarder::func_0012AE18(float)` | Partial | 97.20% | 1320 |
 
 ### `_Unknown/tu_0014F608` (placeholder)
 
@@ -897,213 +639,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBroadPhaseBox::setBounds(t4vect const *, t4vect const *)` | Matching | 100.00% | 48 |
 | `cBroadPhaseBox::sortPairs` | Matching | 100.00% | 536 |
 | `cPadRumble::update` | Matching | 100.00% | 288 |
-
-### `_Unknown/tu_001537D0` (placeholder)
-
-8 matching, 1 partial, 2 not started (11 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cRigidBody::cRigidBody(void)` | Matching | 100.00% | 128 |
-| `cRigidBody::cRigidBody(void)` | Matching | 100.00% | 56 |
-| `cRigidBody::applyImpulse(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 328 |
-| `cRigidBody::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cRigidBody::rigidImpact(float, float, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 1104 |
-| `cRigidBody::setW(t4Vector const &)` | Matching | 100.00% | 720 |
-| `cRigidBody::updateImplicit` | Matching | 100.00% | 376 |
-| `cRigidBody::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-| `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | Partial | 99.34% | 664 |
-
-### `_Unknown/tu_00154578` (placeholder)
-
-5 matching, 0 partial, 1 not started (6 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `getTrickDefToEdit(int, int)` | Matching | 100.00% | 40 |
-| `getTrickDef(int, int)` | Matching | 100.00% | 40 |
-| `loadTrickDefs()` | Matching | 100.00% | 56 |
-| `setTrickDef(int, int, const tTrickKey&)` | Matching | 100.00% | 112 |
-| `unloadTrickDefs()` | Matching | 100.00% | 16 |
-
-### `_Unknown/tu_00154688` (placeholder)
-
-20 matching, 0 partial, 0 not started (20 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cTrickInfo::~cTrickInfo(void)` | Matching | 100.00% | 40 |
-| `cGameTrickInfo::~cGameTrickInfo(void)` | Matching | 100.00% | 24 |
-| `global constructors keyed to cTrickInfo::setTrick(cInput *, int, int)` | Matching | 100.00% | 168 |
-| `cTrickInfo::cTrickInfo(void)` | Matching | 100.00% | 32 |
-| `cGameTrickInfo::cGameTrickInfo(void)` | Matching | 100.00% | 64 |
-| `cTrickInfo type_info function` | Matching | 100.00% | 64 |
-| `cGameTrickInfo type_info function` | Matching | 100.00% | 80 |
-| `cTrickInfo::drawIcon(float *, int, float)` | Matching | 100.00% | 8 |
-| `cGameTrickInfo::drawIcon(float *, int, float)` | Matching | 100.00% | 192 |
-| `cTrickInfo::draw(cInput *, float, float)` | Matching | 100.00% | 8 |
-| `cGameTrickInfo::draw(cInput *, float, float)` | Matching | 100.00% | 520 |
-| `func_00155040(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
-| `cTrickInfo::func_001550C0(int)` | Matching | 100.00% | 8 |
-| `cTrickInfo::func_001550E8` | Matching | 100.00% | 8 |
-| `func_00155180` | Matching (inline copy) | 100.00% | 64 |
-| `getTrickKeysText(cInput*, char*, const tTrickKeys*)` | Matching | 100.00% | 1104 |
-| `cTrickInfo::getWidth(cInput *)` | Matching | 100.00% | 16 |
-| `cGameTrickInfo::getWidth(cInput *)` | Matching | 100.00% | 376 |
-| `cTrickInfo::setFont(cFont *)` | Matching | 100.00% | 8 |
-| `cTrickInfo::setTrick(cInput *, int, int)` | Matching | 100.00% | 64 |
-
-### `_Unknown/tu_001551C0` (placeholder)
-
-45 matching, 1 partial, 0 not started (46 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to gGenTrickName(char *, tTrickNameDef const *)` | Matching | 100.00% | 168 |
-| `cRiderMetrix::cRiderMetrix(void)` | Matching | 100.00% | 104 |
-| `cRiderMetrix::addGrab(int)` | Matching | 100.00% | 136 |
-| `cRiderMetrix::addHUDfx(int, int, int, float)` | Matching | 100.00% | 352 |
-| `cRiderMetrix::addSpeed(float)` | Matching | 100.00% | 56 |
-| `cRiderMetrix::addTimeBonus(float)` | Matching | 100.00% | 168 |
-| `cRiderMetrix::addTrick(tTrickNameDef const *, int)` | Matching | 100.00% | 272 |
-| `cRiderMetrix::buildTrickName(tTrickNameDef *, int, int, int)` | Matching | 100.00% | 1256 |
-| `cRiderMetrix::checkTrickGoals(tTrickNameDef const *)` | Matching | 100.00% | 568 |
-| `cRiderMetrix::evAddPoints(int)` | Matching | 100.00% | 168 |
-| `cRiderMetrix::evCollectMultiplier(float)` | Matching | 100.00% | 200 |
-| `cRiderMetrix::evFlip(int)` | Matching | 100.00% | 128 |
-| `cRiderMetrix::evFrag` | Matching | 100.00% | 48 |
-| `cRiderMetrix::evGrabHold(int)` | Matching | 100.00% | 360 |
-| `cRiderMetrix::evLand(int, int, int)` | Matching | 100.00% | 1072 |
-| `cRiderMetrix::evLateSpin(int)` | Matching | 100.00% | 176 |
-| `cRiderMetrix::evReleaseGrab(int, float)` | Matching | 100.00% | 1056 |
-| `cRiderMetrix::evReset` | Matching | 100.00% | 104 |
-| `cRiderMetrix::evSpin(int)` | Matching | 100.00% | 104 |
-| `cRiderMetrix::evTakeoff(int, int, int, int)` | Matching | 100.00% | 640 |
-| `cRiderMetrix::evWipeout(int)` | Matching | 100.00% | 160 |
-| `cRiderMetrix::func_00155C60(int, float)` | Matching | 100.00% | 64 |
-| `cRiderMetrix::func_00155CC8` | Matching | 100.00% | 8 |
-| `cRiderMetrix::func_00156898` | Matching | 100.00% | 24 |
-| `cRiderMetrix::func_00157C50` | Matching | 100.00% | 96 |
-| `gGenTrickName(char*, const tTrickNameDef*)` | Matching | 100.00% | 488 |
-| `cRiderMetrix::getAirTimeBonus(float)` | Matching | 100.00% | 72 |
-| `cRiderMetrix::getComboCount(int)` | Matching | 100.00% | 104 |
-| `cRiderMetrix::getComboPoints(int)` | Matching | 100.00% | 80 |
-| `cRiderMetrix::getCurTrickPointsWithMult` | Matching | 100.00% | 128 |
-| `cRiderMetrix::getCurTrickPoints` | Matching | 100.00% | 120 |
-| `cRiderMetrix::getCurTrickPower` | Matching | 100.00% | 48 |
-| `cRiderMetrix::getShownTrickName(int *)` | Matching | 100.00% | 80 |
-| `cRiderMetrix::getTrickGrade` | Matching | 100.00% | 1176 |
-| `cRiderMetrix::getTrickName` | Matching | 100.00% | 8 |
-| `cRiderMetrix::isSameTrick(tTrickNameDef const *, tTrickNameDef const *)` | Matching | 100.00% | 56 |
-| `cRiderMetrix::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
-| `cRiderMetrix::removeHUDfx(int)` | Matching | 100.00% | 40 |
-| `cRiderMetrix::resetCurTrick` | Matching | 100.00% | 128 |
-| `cRiderMetrix::reset` | Matching | 100.00% | 136 |
-| `cRiderMetrix::roundToHalfTurn(int)` | Matching | 100.00% | 72 |
-| `cRiderMetrix::setGrabPower(int)` | Matching | 100.00% | 248 |
-| `cRiderMetrix::showLapsLeft(int)` | Matching | 100.00% | 40 |
-| `cRiderMetrix::update` | Matching | 100.00% | 392 |
-| `cRiderMetrix::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
-| `cRiderMetrix::addToHistory(tTrickNameDef const *)` | Partial | 82.75% | 160 |
-
-### `_Unknown/tu_00157DA0` (placeholder)
-
-90 matching, 2 partial, 2 not started (94 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cAnimBankMan::InitAnimationNameHash` | Matching | 100.00% | 96 |
-| `cAnimBankMan::~cAnimBankMan(void)` | Matching | 100.00% | 192 |
-| `tAnimMemBank::~tAnimMemBank(void)` | Matching | 100.00% | 88 |
-| `tAnimBankEntry::~tAnimBankEntry(void)` | Matching | 100.00% | 80 |
-| `global destructors keyed to kAnimArchiveFilename` | Matching | 100.00% | 16 |
-| `global constructors keyed to kAnimArchiveFilename` | Matching | 100.00% | 136 |
-| `cAnimBankMan::cAnimBankMan(void)` | Matching | 100.00% | 144 |
-| `tAnimMemBank::tAnimMemBank(void)` | Matching | 100.00% | 16 |
-| `tSequenceAnim::tSequenceAnim(void)` | Matching | 100.00% | 104 |
-| `cBoarderSequence::cBoarderSequence(void)` | Matching | 100.00% | 72 |
-| `cBoarderSequence type_info function` | Matching | 100.00% | 96 |
-| `cBoarderSequenceState type_info function` | Matching | 100.00% | 80 |
-| `tAnimMemBank::allocate(int)` | Matching | 100.00% | 64 |
-| `tSkelSequenceList::changeHeadingOffset(float)` | Matching | 100.00% | 56 |
-| `cAnimBankMan::createAnim(tAnimKey)` | Matching | 100.00% | 224 |
-| `tAnimBankEntry::createAnim(int)` | Matching | 100.00% | 160 |
-| `tSequenceAnim::destroy` | Matching | 100.00% | 136 |
-| `cBoarderSequence::fadeIn(int)` | Matching | 100.00% | 72 |
-| `tSkelSequenceList::fadeOutAll(int)` | Matching | 100.00% | 88 |
-| `cBoarderSequence::fadeOut(int)` | Matching | 100.00% | 176 |
-| `tAnimBankEntry::func_001589B0` | Matching | 100.00% | 8 |
-| `cAnimBankMan::func_00159140(int)` | Matching | 100.00% | 16 |
-| `tSkelSequenceList::func_0015A760` | Matching | 100.00% | 56 |
-| `cBoarderSequence::func_0015AA18` | Matching | 100.00% | 16 |
-| `cBoarderSequence::func_0015AA28(int)` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AA30(bool)` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AA38(int)` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AAC8(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::func_0015AAD8(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::func_0015AB48(void) const` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AB50(void) const` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AB68(int) const` | Matching | 100.00% | 24 |
-| `func_0015AD68` | Matching | 100.00% | 64 |
-| `cBoarderSequence::getAnim(int)` | Matching | 100.00% | 16 |
-| `cBoarderSequence::getAnim(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::getCount(void) const` | Matching | 100.00% | 8 |
-| `cBoarderSequence::getFrame(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::getId(void) const` | Matching | 100.00% | 8 |
-| `cAnimBankMan::getKey(int)` | Matching | 100.00% | 88 |
-| `tAnimBankEntry::getMarkTime(int, int)` | Matching | 100.00% | 80 |
-| `cBoarderSequence::getMark(int) const` | Matching | 100.00% | 24 |
-| `cBoarderSequence::getNumFrames(void) const` | Matching | 100.00% | 16 |
-| `tAnimBankEntry::getPosition(int, t4Vector &)` | Matching | 100.00% | 216 |
-| `cBoarderSequence::getProgress` | Matching | 100.00% | 104 |
-| `tSkelSequenceList::getSequence(int)` | Matching | 100.00% | 56 |
-| `tAnimBankEntry::getSoundMark(int, int)` | Matching | 100.00% | 48 |
-| `tAnimTrack::getValue(float)` | Matching | 100.00% | 344 |
-| `cBoarderSequence::getWeight(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::hasEnded(void) const` | Matching | 100.00% | 64 |
-| `cAnimBankMan::init(int)` | Matching | 100.00% | 80 |
-| `tAnimMemBank::init(int)` | Matching | 100.00% | 112 |
-| `cBoarderSequence::isEventJustSet(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::isEventSet(int) const` | Matching | 100.00% | 16 |
-| `cAnimBankMan::isLoaded` | Matching | 100.00% | 176 |
-| `cAnimBankMan::loadMode(int, int, int *, int)` | Matching | 100.00% | 288 |
-| `cAnimBankMan::loadRaceBanks(int)` | Matching | 100.00% | 8 |
-| `cAnimBankMan::loadRace(int)` | Matching | 100.00% | 1504 |
-| `tAnimBankEntry::load(int)` | Matching | 100.00% | 168 |
-| `cAnimBankMan::mapNames` | Matching | 100.00% | 80 |
-| `tAnimBankEntry::mapNames(tAnimKey *)` | Matching | 100.00% | 256 |
-| `tSkelSequenceList::newSequence` | Matching | 100.00% | 96 |
-| `cAnimBankMan::purge` | Matching | 100.00% | 80 |
-| `tAnimMemBank::purge` | Matching | 100.00% | 56 |
-| `cBoarderSequence::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 336 |
-| `tSkelSequenceList::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 168 |
-| `cAnimBankMan::reset` | Matching | 100.00% | 208 |
-| `tAnimMemBank::reset` | Matching | 100.00% | 48 |
-| `tAnimBankEntry::reset` | Matching | 100.00% | 32 |
-| `cBoarderSequence::reset` | Matching | 100.00% | 88 |
-| `cBoarderSequence::setAnimID(int, int)` | Matching | 100.00% | 464 |
-| `cBoarderSequence::setAnim(int, tSequenceAnim *)` | Matching | 100.00% | 16 |
-| `cBoarderSequence::setCount(int)` | Matching | 100.00% | 8 |
-| `tSequenceAnim::setData(tSequenceFrames *, char *, char *)` | Matching | 100.00% | 40 |
-| `tAnimBankEntry::setData(char *)` | Matching | 100.00% | 40 |
-| `cBoarderSequence::setFadeOutFrame(int)` | Matching | 100.00% | 120 |
-| `cBoarderSequence::setFrame(int, float)` | Matching | 100.00% | 48 |
-| `cBoarderSequence::setId(int)` | Matching | 100.00% | 8 |
-| `tSkelSequenceList::setIsFlipped(bool)` | Matching | 100.00% | 56 |
-| `cBoarderSequence::setProgress(int, float)` | Matching | 100.00% | 56 |
-| `tAnimBankEntry::setSoundMark(int, int, int)` | Matching | 100.00% | 80 |
-| `cBoarderSequence::setWeight(int, float)` | Matching | 100.00% | 16 |
-| `tSequenceAnim::setupTracks(tAnimJoint const *, int)` | Matching | 100.00% | 368 |
-| `tAnimBankEntry::startLoad(cAsyncBigFile *, int)` | Matching | 100.00% | 120 |
-| `cBoarderSequence::unknownSlot0` | Matching | 100.00% | 56 |
-| `cBoarderSequence::unknownSlot1` | Matching | 100.00% | 272 |
-| `cBoarderSequence::unknownSlot2` | Matching | 100.00% | 48 |
-| `cBoarderSequence::updateFrames(float)` | Matching | 100.00% | 768 |
-| `tAnimBankEntry::updateLoad(cAsyncBigFile *)` | Matching | 100.00% | 192 |
-| `cBoarderSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 216 |
-| `tSkelSequenceList::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 128 |
-| `tAnimTrack::getSegmentValue(unsigned char const *, float)` | Partial | 99.10% | 1680 |
-| `cAnimBankMan::loadBank(int, int)` | Partial | 88.76% | 152 |
 
 ### `_Unknown/tu_0015ADA8` (placeholder)
 
@@ -1202,86 +737,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGameData::updateRiderRecords(int, tRiderResult, int)` | Matching | 100.00% | 752 |
 | `cGameData::useReplayRoster` | Matching | 100.00% | 48 |
 
-### `_Unknown/tu_00167208` (placeholder)
-
-13 matching, 0 partial, 0 not started (13 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cAggressionManager::initRelations(void)` | Matching | 100.00% | 128 |
-| `func_00167D98()` | Matching | 100.00% | 8 |
-| `cAggressionManager::func_00167DA0(int, int)` | Matching | 100.00% | 32 |
-| `cAggressionManager::func_00167DC0(int, int)` | Matching | 100.00% | 32 |
-| `cAggressionManager::func_00167DE0(int, int)` | Matching | 100.00% | 32 |
-| `cAggressionManager::func_00167E20(int)` | Matching | 100.00% | 64 |
-| `cAggressionManager::func_00167E60(int)` | Matching | 100.00% | 64 |
-| `cAggressionManager::func_00168028(int, tRosterEntry *)` | Matching | 100.00% | 344 |
-| `cAggressionManager::func_00168180(int, tRosterEntry *)` | Matching | 100.00% | 344 |
-| `func_001682D8()` | Matching | 100.00% | 8 |
-| `cAggressionManager::getRelation(int, int)` | Matching | 100.00% | 32 |
-| `cAggressionManager::initRelations` | Matching | 100.00% | 2960 |
-| `cAggressionManager::setupRoster(int, tRosterEntry *, tPlayerSlot *)` | Matching | 100.00% | 392 |
-
-### `_Unknown/tu_00168360` (placeholder)
-
-25 matching, 0 partial, 0 not started (25 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRaceOpening::~cRaceOpening(void)` | Matching | 100.00% | 32 |
-| `tRaceLoadList::~tRaceLoadList(void)` | Matching | 100.00% | 32 |
-| `global destructors keyed to gRaceOpening` | Matching | 100.00% | 48 |
-| `global constructors keyed to gRaceOpening` | Matching | 100.00% | 160 |
-| `cRaceOpening::cRaceOpening(void)` | Matching | 100.00% | 808 |
-| `tRaceLoadList::tRaceLoadList(void)` | Matching | 100.00% | 40 |
-| `cRaceOpening::chooseRecordWithRivals(int, int, tRaceOpeningRule const *, int, int, int, int, int const *, int)` | Matching | 100.00% | 392 |
-| `cRaceOpening::chooseRecord(int, int, tRaceOpeningRule const *, int, int, int, int)` | Matching | 100.00% | 360 |
-| `cRaceOpening::func_00168720(int, int, int, int)` | Matching | 100.00% | 208 |
-| `cRaceOpening::func_00168B88(tRaceRoster *)` | Matching | 100.00% | 1640 |
-| `func_00169638()` | Matching | 100.00% | 8 |
-| `func_00169DF8(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `tRaceLoadList::getAnimations(int *)` | Matching | 100.00% | 88 |
-| `cRaceOpening::getRivals` | Matching | 100.00% | 8 |
-| `cRaceOpening::getScoreWithRivals(int, int, int, int, int const *, int, tRaceOpeningRule const *)` | Matching | 100.00% | 240 |
-| `cRaceOpening::getScore(int, int, int, int, tRaceOpeningRule const *)` | Matching | 100.00% | 256 |
-| `tRaceLoadList::getSounds(int *)` | Matching | 100.00% | 88 |
-| `tRaceLoadList::getViewName` | Matching | 100.00% | 48 |
-| `tRaceLoadList::playSequence(cBoarder *, int)` | Matching | 100.00% | 320 |
-| `cRaceOpening::reset` | Matching | 100.00% | 120 |
-| `tRaceLoadList::reset` | Matching | 100.00% | 16 |
-| `tRaceLoadList::setMode(int)` | Matching | 100.00% | 448 |
-| `cRaceOpening::setupRoster(tRaceRoster *, int)` | Matching | 100.00% | 704 |
-| `tRaceLoadList::setup(tRaceRoster *)` | Matching | 100.00% | 688 |
-| `cRaceOpening::takeRivals(tRaceOpeningRule const *)` | Matching | 100.00% | 56 |
-
-### `_Unknown/tu_00169E38` (placeholder)
-
-21 matching, 0 partial, 0 not started (21 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUnknown169E38::~cUnknown169E38(void)` | Matching | 100.00% | 32 |
-| `cUnknown169E38::cUnknown169E38(void)` | Matching | 100.00% | 2880 |
-| `cUnknown169E38::averageStats(unsigned char *, unsigned char const *)` | Matching | 100.00% | 152 |
-| `cUnknown169E38::func_0016B1D0(int, int)` | Matching | 100.00% | 40 |
-| `cUnknown169E38::func_0016B1F8(int, int)` | Matching | 100.00% | 40 |
-| `cUnknown169E38::func_0016B220(int, int)` | Matching | 100.00% | 40 |
-| `cUnknown169E38::func_0016B248(int, int)` | Matching | 100.00% | 40 |
-| `cUnknown169E38::func_0016B270(int, int)` | Matching | 100.00% | 40 |
-| `cGameData::func_0016B330(int)` | Matching | 100.00% | 200 |
-| `cGameData::func_0016B3F8(int)` | Matching | 100.00% | 200 |
-| `cGameData::func_0016B4C0(int)` | Matching | 100.00% | 200 |
-| `cGameData::func_0016B588(int)` | Matching | 100.00% | 200 |
-| `cGameData::func_0016B6D8(int)` | Matching | 100.00% | 216 |
-| `cGameData::func_0016B7B0(int)` | Matching | 100.00% | 176 |
-| `cGameData::func_0016B860(int)` | Matching | 100.00% | 128 |
-| `cGameData::func_0016B8E0(int)` | Matching | 100.00% | 128 |
-| `func_0016B960(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `cGameData::getTrackNameId(int)` | Matching | 100.00% | 136 |
-| `cUnknown169E38::setupComputer(tRiderRecord *, tSlotValue *, tRosterEntry *)` | Matching | 100.00% | 872 |
-| `cUnknown169E38::setupPlayer(tPlayerSlot *, tRosterEntry *)` | Matching | 100.00% | 1168 |
-| `cGameData::toggleCharacterCheat(int)` | Matching | 100.00% | 64 |
-
 ### `_Unknown/tu_0016B9A0` (placeholder)
 
 16 matching, 0 partial, 0 not started (16 total)
@@ -1325,91 +780,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAIUnknown320C::setupRelations(int, tRosterEntry *, tPlayerSlot *)` | Matching | 100.00% | 544 |
 | `tAIUnknown320C::setupShowoff` | Matching | 100.00% | 208 |
 
-### `_Unknown/tu_0016D990` (placeholder)
-
-12 matching, 0 partial, 0 not started (12 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CamAnimation::~CamAnimation(void)` | Matching | 100.00% | 8 |
-| `cOfflineObject::~cOfflineObject(void)` | Matching | 100.00% | 40 |
-| `global constructors keyed to CamAnimation::CamAnimation(char const *)` | Matching | 100.00% | 128 |
-| `CamAnimation::CamAnimation(char const *)` | Matching | 100.00% | 64 |
-| `CamAnimation::CamAnimation(char const *, char const *)` | Matching | 100.00% | 64 |
-| `CamAnimation type_info function` | Matching | 100.00% | 80 |
-| `cOfflineObject type_info function` | Matching | 100.00% | 64 |
-| `func_0016DBE0()` | Matching | 100.00% | 8 |
-| `func_0016DD28(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `CamAnimation::isDone` | Matching | 100.00% | 88 |
-| `CamAnimation::start(int, bool, t4Vector const &, float)` | Matching | 100.00% | 152 |
-| `CamAnimation::update` | Matching | 100.00% | 224 |
-
-### `_Unknown/tu_0016DD68` (placeholder)
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CamCamera::~CamCamera(void)` | Matching | 100.00% | 8 |
-| `global constructors keyed to CamCamera::CamCamera(char const *)` | Matching | 100.00% | 128 |
-| `CamCamera::CamCamera(char const *)` | Matching | 100.00% | 64 |
-| `CamCamera type_info function` | Matching | 100.00% | 80 |
-| `CamCamera::func_0016DDD0` | Matching | 100.00% | 48 |
-| `func_0016DED8` | Matching (inline copy) | 100.00% | 40 |
-| `func_0016DF00` | Matching | 100.00% | 64 |
-| `func_0016DF40(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `CamCamera::getLook` | Matching | 100.00% | 24 |
-| `CamCamera::getPosition` | Matching | 100.00% | 16 |
-
-### `_Unknown/tu_0016DF80` (placeholder)
-
-10 matching, 0 partial, 0 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `findByName(void**, const char*)` | Matching | 100.00% | 112 |
-| `findByOtherHash(void**, const char*)` | Matching | 100.00% | 112 |
-| `findNodeByOtherHash(void**, int, const char*, int)` | Matching | 100.00% | 184 |
-| `findNode(void**, int, const char*, int)` | Matching | 100.00% | 208 |
-| `findRecordOfNode(void **, char const *, char const *, int)` | Matching | 100.00% | 240 |
-| `findRecord(void**, const char*, int)` | Matching | 100.00% | 208 |
-| `getAddress(void**, int)` | Matching | 100.00% | 16 |
-| `getFirstRecord(void**, int)` | Matching | 100.00% | 96 |
-| `getHash(const char*, int)` | Matching | 100.00% | 80 |
-| `getNextRecord(void**, void*, int)` | Matching | 100.00% | 88 |
-
-### `_Unknown/tu_0016E4C0` (placeholder)
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `loadCameraFile(void**, const char*)` | Matching | 100.00% | 88 |
-
-### `_Unknown/tu_0016E518` (placeholder)
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to cOfflineObject::find(char const *, int)` | Matching | 100.00% | 128 |
-| `cOfflineObject::findOfNode(char const *, char const *, int)` | Matching | 100.00% | 168 |
-| `cOfflineObject::find(char const *, int)` | Matching | 100.00% | 112 |
-
-### `_Unknown/tu_0016E6B0` (placeholder)
-
-7 matching, 0 partial, 0 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `CamDirector::~CamDirector(void)` | Matching | 100.00% | 8 |
-| `global constructors keyed to CamDirector::CamDirector(char const *)` | Matching | 100.00% | 128 |
-| `CamDirector::CamDirector(char const *)` | Matching | 100.00% | 64 |
-| `CamDirector type_info function` | Matching | 100.00% | 80 |
-| `func_0016E7C8` | Matching (inline copy) | 100.00% | 40 |
-| `func_0016E7F0` | Matching | 100.00% | 64 |
-| `func_0016E830(void*)` | Matching (inline copy) | 100.00% | 64 |
-
 ### `_Unknown/tu_0016E870` (placeholder)
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -1417,21 +787,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0016E870` | Matching | 100.00% | 128 |
-
-### `_Unknown/tu_0016E8F0` (placeholder)
-
-8 matching, 0 partial, 0 not started (8 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `global constructors keyed to tCamData::func_0016E8F0(float, float)` | Matching | 100.00% | 128 |
-| `tCamData::func_0016E8F0(float, float)` | Matching | 100.00% | 16 |
-| `tCamData::func_001703B8` | Matching | 100.00% | 8 |
-| `func_00170440` | Matching (inline copy) | 100.00% | 48 |
-| `keepInView(t3Vector*, const t3Vector*, float)` | Matching | 100.00% | 1344 |
-| `tCamData::placeShot(tCamShot *, tCamTarget *, int, float *)` | Matching | 100.00% | 4616 |
-| `pushOffGround(t3Vector*, const t3Vector*, float)` | Matching | 100.00% | 856 |
-| `tCamData::setPosition(float, float, float)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/tu_00170470` (placeholder)
 
@@ -3572,6 +2927,26 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `func_001790B0()` | Matching | 100.00% | 8 |
 
+### `ai/aggressionmanager` (descriptive)
+
+13 matching, 0 partial, 0 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cAggressionManager::initRelations(void)` | Matching | 100.00% | 128 |
+| `func_00167D98()` | Matching | 100.00% | 8 |
+| `cAggressionManager::func_00167DA0(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::func_00167DC0(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::func_00167DE0(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::func_00167E20(int)` | Matching | 100.00% | 64 |
+| `cAggressionManager::func_00167E60(int)` | Matching | 100.00% | 64 |
+| `cAggressionManager::func_00168028(int, tRosterEntry *)` | Matching | 100.00% | 344 |
+| `cAggressionManager::func_00168180(int, tRosterEntry *)` | Matching | 100.00% | 344 |
+| `func_001682D8()` | Matching | 100.00% | 8 |
+| `cAggressionManager::getRelation(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::initRelations` | Matching | 100.00% | 2960 |
+| `cAggressionManager::setupRoster(int, tRosterEntry *, tPlayerSlot *)` | Matching | 100.00% | 392 |
+
 ### `ai/ai`
 
 87 matching, 0 partial, 0 not started (87 total)
@@ -3665,6 +3040,21 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPreAI::update` | Matching | 100.00% | 128 |
 | `cPostAI::update` | Matching | 100.00% | 200 |
 | `cAI::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
+
+### `ai/airpredictor`
+
+8 matching, 0 partial, 0 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cAirPredictor::cAirPredictor(void)` | Matching | 100.00% | 128 |
+| `cAirPredictor::cAirPredictor(void)` | Matching | 100.00% | 48 |
+| `cAirPredictor::func_00123B10` | Matching | 100.00% | 952 |
+| `cAirPredictor::land` | Matching | 100.00% | 8 |
+| `cAirPredictor::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cAirPredictor::reset` | Matching | 100.00% | 88 |
+| `cAirPredictor::updateTimes` | Matching | 100.00% | 56 |
+| `cAirPredictor::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
 
 ### `ai/aiworld` (descriptive)
 
@@ -3920,6 +3310,52 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderHandler::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 416 |
 | `cBoarder::putAtPath(float, int)` | Partial | 98.40% | 2496 |
 
+### `ai/boardercollide` (descriptive)
+
+15 matching, 0 partial, 0 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cBoarder::checkOpponentCollisions(void)` | Matching | 100.00% | 128 |
+| `cBoarder::addNormalDivergence(t4Vector const &)` | Matching | 100.00% | 112 |
+| `cBoarder::checkObjectCollisions` | Matching | 100.00% | 1816 |
+| `cBoarder::checkOpponentCollisions` | Matching | 100.00% | 2392 |
+| `cBoarder::checkRailBoardCollisions` | Matching | 100.00% | 1432 |
+| `cBoarder::checkTerrainCollision` | Matching | 100.00% | 752 |
+| `cBoarder::doBump(t4Vector const &, int)` | Matching | 100.00% | 696 |
+| `cBoarder::doObjectCollision(tInstanceRecord *, tAIUnknownWipeOut const &, tIntersectInfo const &, float)` | Matching | 100.00% | 584 |
+| `cBoarder::doOpponentCollision(cBoarder *, tOpponentInfo *, t4Vector const &, float)` | Matching | 100.00% | 1200 |
+| `cBoarder::func_00126540(tAIUnknownWipeOut const &, t4Vector const &, float)` | Matching | 100.00% | 520 |
+| `func_00126908` | Matching (inline copy) | 100.00% | 16 |
+| `func_00126918` | Matching (inline copy) | 100.00% | 48 |
+| `cBoarder::moveFromCollision(t4Vector const &)` | Matching | 100.00% | 232 |
+| `cBoarder::turnFromCollision(t4Vector const &)` | Matching | 100.00% | 608 |
+| `cBoarder::updateCollideInfo` | Matching | 100.00% | 88 |
+
+### `ai/boarderground` (descriptive)
+
+16 matching, 1 partial, 0 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cBoarder::func_00128470(void)` | Matching | 100.00% | 128 |
+| `cBoarder::applyJumpPop(float)` | Matching | 100.00% | 1336 |
+| `cBoarder::checkLanding(t4Vector const &, float &, float &)` | Matching | 100.00% | 1128 |
+| `cBoarder::func_00128470` | Matching | 100.00% | 112 |
+| `func_00128A18(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 208 |
+| `cBoarder::func_00129500` | Matching | 100.00% | 296 |
+| `cBoarder::func_00129628` | Matching | 100.00% | 6128 |
+| `cBoarder::func_0012BEE0` | Matching | 100.00% | 272 |
+| `func_0012C070(t4Vector*, float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `func_0012C088(const t4Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
+| `func_0012C0B8(const t3Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
+| `cBoarder::predictFlight(float, t4Vector &, t4Vector &, int)` | Matching | 100.00% | 1848 |
+| `cBoarder::resetOrientation` | Matching | 100.00% | 112 |
+| `cBoarder::rotateOrientation(t4Vector const &, float)` | Matching | 100.00% | 376 |
+| `cBoarder::updateGround` | Matching | 100.00% | 824 |
+| `cBoarder::updateOrientationImplicit` | Matching | 100.00% | 1272 |
+| `cBoarder::func_0012AE18(float)` | Partial | 97.20% | 1320 |
+
 ### `ai/boarderrender` (descriptive)
 
 80 matching, 6 partial, 0 not started (86 total)
@@ -4013,6 +3449,114 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIUnknown3E0PartA320::shapeFan(tBoardSprayStrip &, float, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float, float, float)` | Partial | 97.86% | 784 |
 | `cAIUnknown3E0Part99B0::addParticle(tBoarderRenderVector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Partial | 97.72% | 952 |
 
+### `ai/boardersequence` (descriptive)
+
+90 matching, 2 partial, 2 not started (94 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimBankMan::InitAnimationNameHash` | Matching | 100.00% | 96 |
+| `cAnimBankMan::~cAnimBankMan(void)` | Matching | 100.00% | 192 |
+| `tAnimMemBank::~tAnimMemBank(void)` | Matching | 100.00% | 88 |
+| `tAnimBankEntry::~tAnimBankEntry(void)` | Matching | 100.00% | 80 |
+| `global destructors keyed to kAnimArchiveFilename` | Matching | 100.00% | 16 |
+| `global constructors keyed to kAnimArchiveFilename` | Matching | 100.00% | 136 |
+| `cAnimBankMan::cAnimBankMan(void)` | Matching | 100.00% | 144 |
+| `tAnimMemBank::tAnimMemBank(void)` | Matching | 100.00% | 16 |
+| `tSequenceAnim::tSequenceAnim(void)` | Matching | 100.00% | 104 |
+| `cBoarderSequence::cBoarderSequence(void)` | Matching | 100.00% | 72 |
+| `cBoarderSequence type_info function` | Matching | 100.00% | 96 |
+| `cBoarderSequenceState type_info function` | Matching | 100.00% | 80 |
+| `tAnimMemBank::allocate(int)` | Matching | 100.00% | 64 |
+| `tSkelSequenceList::changeHeadingOffset(float)` | Matching | 100.00% | 56 |
+| `cAnimBankMan::createAnim(tAnimKey)` | Matching | 100.00% | 224 |
+| `tAnimBankEntry::createAnim(int)` | Matching | 100.00% | 160 |
+| `tSequenceAnim::destroy` | Matching | 100.00% | 136 |
+| `cBoarderSequence::fadeIn(int)` | Matching | 100.00% | 72 |
+| `tSkelSequenceList::fadeOutAll(int)` | Matching | 100.00% | 88 |
+| `cBoarderSequence::fadeOut(int)` | Matching | 100.00% | 176 |
+| `tAnimBankEntry::func_001589B0` | Matching | 100.00% | 8 |
+| `cAnimBankMan::func_00159140(int)` | Matching | 100.00% | 16 |
+| `tSkelSequenceList::func_0015A760` | Matching | 100.00% | 56 |
+| `cBoarderSequence::func_0015AA18` | Matching | 100.00% | 16 |
+| `cBoarderSequence::func_0015AA28(int)` | Matching | 100.00% | 8 |
+| `cBoarderSequence::func_0015AA30(bool)` | Matching | 100.00% | 8 |
+| `cBoarderSequence::func_0015AA38(int)` | Matching | 100.00% | 8 |
+| `cBoarderSequence::func_0015AAC8(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::func_0015AAD8(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::func_0015AB48(void) const` | Matching | 100.00% | 8 |
+| `cBoarderSequence::func_0015AB50(void) const` | Matching | 100.00% | 8 |
+| `cBoarderSequence::func_0015AB68(int) const` | Matching | 100.00% | 24 |
+| `func_0015AD68` | Matching | 100.00% | 64 |
+| `cBoarderSequence::getAnim(int)` | Matching | 100.00% | 16 |
+| `cBoarderSequence::getAnim(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::getCount(void) const` | Matching | 100.00% | 8 |
+| `cBoarderSequence::getFrame(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::getId(void) const` | Matching | 100.00% | 8 |
+| `cAnimBankMan::getKey(int)` | Matching | 100.00% | 88 |
+| `tAnimBankEntry::getMarkTime(int, int)` | Matching | 100.00% | 80 |
+| `cBoarderSequence::getMark(int) const` | Matching | 100.00% | 24 |
+| `cBoarderSequence::getNumFrames(void) const` | Matching | 100.00% | 16 |
+| `tAnimBankEntry::getPosition(int, t4Vector &)` | Matching | 100.00% | 216 |
+| `cBoarderSequence::getProgress` | Matching | 100.00% | 104 |
+| `tSkelSequenceList::getSequence(int)` | Matching | 100.00% | 56 |
+| `tAnimBankEntry::getSoundMark(int, int)` | Matching | 100.00% | 48 |
+| `tAnimTrack::getValue(float)` | Matching | 100.00% | 344 |
+| `cBoarderSequence::getWeight(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::hasEnded(void) const` | Matching | 100.00% | 64 |
+| `cAnimBankMan::init(int)` | Matching | 100.00% | 80 |
+| `tAnimMemBank::init(int)` | Matching | 100.00% | 112 |
+| `cBoarderSequence::isEventJustSet(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::isEventSet(int) const` | Matching | 100.00% | 16 |
+| `cAnimBankMan::isLoaded` | Matching | 100.00% | 176 |
+| `cAnimBankMan::loadMode(int, int, int *, int)` | Matching | 100.00% | 288 |
+| `cAnimBankMan::loadRaceBanks(int)` | Matching | 100.00% | 8 |
+| `cAnimBankMan::loadRace(int)` | Matching | 100.00% | 1504 |
+| `tAnimBankEntry::load(int)` | Matching | 100.00% | 168 |
+| `cAnimBankMan::mapNames` | Matching | 100.00% | 80 |
+| `tAnimBankEntry::mapNames(tAnimKey *)` | Matching | 100.00% | 256 |
+| `tSkelSequenceList::newSequence` | Matching | 100.00% | 96 |
+| `cAnimBankMan::purge` | Matching | 100.00% | 80 |
+| `tAnimMemBank::purge` | Matching | 100.00% | 56 |
+| `cBoarderSequence::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 336 |
+| `tSkelSequenceList::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 168 |
+| `cAnimBankMan::reset` | Matching | 100.00% | 208 |
+| `tAnimMemBank::reset` | Matching | 100.00% | 48 |
+| `tAnimBankEntry::reset` | Matching | 100.00% | 32 |
+| `cBoarderSequence::reset` | Matching | 100.00% | 88 |
+| `cBoarderSequence::setAnimID(int, int)` | Matching | 100.00% | 464 |
+| `cBoarderSequence::setAnim(int, tSequenceAnim *)` | Matching | 100.00% | 16 |
+| `cBoarderSequence::setCount(int)` | Matching | 100.00% | 8 |
+| `tSequenceAnim::setData(tSequenceFrames *, char *, char *)` | Matching | 100.00% | 40 |
+| `tAnimBankEntry::setData(char *)` | Matching | 100.00% | 40 |
+| `cBoarderSequence::setFadeOutFrame(int)` | Matching | 100.00% | 120 |
+| `cBoarderSequence::setFrame(int, float)` | Matching | 100.00% | 48 |
+| `cBoarderSequence::setId(int)` | Matching | 100.00% | 8 |
+| `tSkelSequenceList::setIsFlipped(bool)` | Matching | 100.00% | 56 |
+| `cBoarderSequence::setProgress(int, float)` | Matching | 100.00% | 56 |
+| `tAnimBankEntry::setSoundMark(int, int, int)` | Matching | 100.00% | 80 |
+| `cBoarderSequence::setWeight(int, float)` | Matching | 100.00% | 16 |
+| `tSequenceAnim::setupTracks(tAnimJoint const *, int)` | Matching | 100.00% | 368 |
+| `tAnimBankEntry::startLoad(cAsyncBigFile *, int)` | Matching | 100.00% | 120 |
+| `cBoarderSequence::unknownSlot0` | Matching | 100.00% | 56 |
+| `cBoarderSequence::unknownSlot1` | Matching | 100.00% | 272 |
+| `cBoarderSequence::unknownSlot2` | Matching | 100.00% | 48 |
+| `cBoarderSequence::updateFrames(float)` | Matching | 100.00% | 768 |
+| `tAnimBankEntry::updateLoad(cAsyncBigFile *)` | Matching | 100.00% | 192 |
+| `cBoarderSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 216 |
+| `tSkelSequenceList::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 128 |
+| `tAnimTrack::getSegmentValue(unsigned char const *, float)` | Partial | 99.10% | 1680 |
+| `cAnimBankMan::loadBank(int, int)` | Partial | 88.76% | 152 |
+
+### `ai/boardersound` (descriptive)
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cBoarder::updateWorldSounds(void)` | Matching | 100.00% | 128 |
+| `cBoarder::updateWorldSounds` | Matching | 100.00% | 184 |
+
 ### `ai/cmpturn`
 
 8 matching, 0 partial, 0 not started (8 total)
@@ -4077,6 +3621,194 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cComputer::updateSkill` | Matching | 100.00% | 144 |
 | `cComputer::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 
+### `ai/control/cruisecontrol`
+
+38 matching, 0 partial, 0 not started (38 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cCruiseControl::gainFocus(int)` | Matching | 100.00% | 128 |
+| `cCruiseControl::func_00103660` | Matching | 100.00% | 1320 |
+| `cLandNormalControl::func_001049A0(float)` | Matching | 100.00% | 88 |
+| `func_00105B90(float, const t4Vector&)` | Matching | 100.00% | 48 |
+| `cBumpControl::gainFocus(int)` | Matching | 100.00% | 32 |
+| `cCruiseControl::gainFocus(int)` | Matching | 100.00% | 24 |
+| `cPrewindControl::gainFocus(int)` | Matching | 100.00% | 120 |
+| `cLandHardControl::gainFocus(int)` | Matching | 100.00% | 8 |
+| `cLandNormalControl::gainFocus(int)` | Matching | 100.00% | 1088 |
+| `cChangeFakieControl::gainFocus(int)` | Matching | 100.00% | 376 |
+| `cCruiseControl::lookBehind` | Matching | 100.00% | 656 |
+| `cBumpControl::loseFocus(int)` | Matching | 100.00% | 48 |
+| `cJumpControl::loseFocus(int)` | Matching | 100.00% | 8 |
+| `cCruiseControl::loseFocus(int)` | Matching | 100.00% | 16 |
+| `cPrewindControl::loseFocus(int)` | Matching | 100.00% | 72 |
+| `cLandHardControl::loseFocus(int)` | Matching | 100.00% | 112 |
+| `cLandNormalControl::loseFocus(int)` | Matching | 100.00% | 48 |
+| `cChangeFakieControl::loseFocus(int)` | Matching | 100.00% | 24 |
+| `cFakieCruiseControl::loseFocus(int)` | Matching | 100.00% | 40 |
+| `cCruiseControl::playLeanAnim` | Matching | 100.00% | 752 |
+| `cPrewindControl::playPrewindAnim` | Matching | 100.00% | 1136 |
+| `cBumpControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cCruiseControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cPrewindControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cLandNormalControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cPrewindControl::slidePrewind(float, int, tBoarderValue *, float)` | Matching | 100.00% | 112 |
+| `cBumpControl::update(tControlCmd const &)` | Matching | 100.00% | 472 |
+| `cJumpControl::update(tControlCmd const &)` | Matching | 100.00% | 208 |
+| `cCruiseControl::update(tControlCmd const &)` | Matching | 100.00% | 1016 |
+| `cPrewindControl::update(tControlCmd const &)` | Matching | 100.00% | 1216 |
+| `cLandHardControl::update(tControlCmd const &)` | Matching | 100.00% | 416 |
+| `cLandNormalControl::update(tControlCmd const &)` | Matching | 100.00% | 456 |
+| `cChangeFakieControl::update(tControlCmd const &)` | Matching | 100.00% | 328 |
+| `cFakieCruiseControl::update(tControlCmd const &)` | Matching | 100.00% | 656 |
+| `cBumpControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+| `cCruiseControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+| `cPrewindControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+| `cLandNormalControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+
+### `ai/control/gatecontrol`
+
+9 matching, 0 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cGate2BaseControl::update(tControlCmd const &)` | Matching | 100.00% | 128 |
+| `cGateLaunchControl::gainFocus(int)` | Matching | 100.00% | 136 |
+| `cGateAnticipateControl::gainFocus(int)` | Matching | 100.00% | 16 |
+| `cGateAnticipateControl::loseFocus(int)` | Matching | 100.00% | 168 |
+| `cGateAnticipateControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cGate2BaseControl::update(tControlCmd const &)` | Matching | 100.00% | 392 |
+| `cGateLaunchControl::update(tControlCmd const &)` | Matching | 100.00% | 464 |
+| `cGateAnticipateControl::update(tControlCmd const &)` | Matching | 100.00% | 488 |
+| `cGateAnticipateControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+
+### `ai/control/lessonwaitcontrol` (descriptive)
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cLessonWaitControl::gainFocus(int)` | Matching | 100.00% | 128 |
+| `cLessonWaitControl::gainFocus(int)` | Matching | 100.00% | 64 |
+| `cLessonWaitControl::update(tControlCmd const &)` | Matching | 100.00% | 8 |
+
+### `ai/control/sitcontrol` (descriptive)
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGate2BaseControl::gainFocus(int)` | Matching | 100.00% | 64 |
+| `cSitAndWaitControl::update(tControlCmd const &)` | Matching | 100.00% | 160 |
+| `cGetupFromSitControl::update(tControlCmd const &)` | Matching | 100.00% | 288 |
+
+### `ai/control/spincontrol`
+
+15 matching, 0 partial, 0 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cNaturalAirControl::gainFocus(int)` | Matching | 100.00% | 128 |
+| `operator*(const t4Vector&, float)` | Matching | 100.00% | 48 |
+| `cSpinControl::func_00102800` | Matching | 100.00% | 464 |
+| `cSpinControl::gainFocus(int)` | Matching | 100.00% | 880 |
+| `cNaturalAirControl::gainFocus(int)` | Matching | 100.00% | 40 |
+| `cSpinControl::loseFocus(int)` | Matching | 100.00% | 1008 |
+| `multiplyQuats(tquat const &, tquat const &)` | Matching | 100.00% | 208 |
+| `cSpinControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cNaturalAirControl::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `scaled(const t3Vector&, float)` | Matching | 100.00% | 48 |
+| `cSpinControl::startGrabSpin(tControlCmd const &)` | Matching | 100.00% | 1704 |
+| `cSpinControl::update(tControlCmd const &)` | Matching | 100.00% | 6224 |
+| `cNaturalAirControl::update(tControlCmd const &)` | Matching | 100.00% | 1144 |
+| `cSpinControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+| `cNaturalAirControl::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+
+### `ai/control/wipeoutcontrol`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cWipeOutControl::gainFocus(int)` | Matching | 100.00% | 128 |
+| `cWipeOutControl::gainFocus(int)` | Matching | 100.00% | 48 |
+| `cWipeOutControl::loseFocus(int)` | Matching | 100.00% | 8 |
+| `cWipeOutRecoverControl::loseFocus(int)` | Matching | 100.00% | 16 |
+| `cWipeOutControl::update(tControlCmd const &)` | Matching | 100.00% | 80 |
+| `cWipeOutRecoverControl::update(tControlCmd const &)` | Matching | 100.00% | 232 |
+
+### `ai/motion/groundmotion`
+
+11 matching, 0 partial, 0 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to kSlipSnowFactor` | Matching | 100.00% | 152 |
+| `func_0010AFB0` | Matching (inline copy) | 100.00% | 48 |
+| `cGroundMotion::gainFocus(int)` | Matching | 100.00% | 32 |
+| `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 100.00% | 872 |
+| `cGroundMotion::getDigForce(tSurfData const *, float, float, float)` | Matching | 100.00% | 480 |
+| `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 100.00% | 576 |
+| `cGroundMotion::getSnowForce(tSurfData const *, float, float, float)` | Matching | 100.00% | 216 |
+| `cGroundMotion::loseFocus(int)` | Matching | 100.00% | 16 |
+| `cGroundMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cGroundMotion::resolve` | Matching | 100.00% | 3568 |
+| `cGroundMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+
+### `ai/motion/railslidemotion`
+
+9 matching, 0 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cRailSlideMotion::gainFocus(int)` | Matching | 100.00% | 128 |
+| `func_0010C138` | Matching (inline copy) | 100.00% | 48 |
+| `func_0010C168` | Matching (inline copy) | 100.00% | 48 |
+| `cRailSlideMotion::gainFocus(int)` | Matching | 100.00% | 40 |
+| `cRailSlideMotion::loseFocus(int)` | Matching | 100.00% | 64 |
+| `cRailSlideMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cRailSlideMotion::resolve` | Matching | 100.00% | 3984 |
+| `tquat::set(float, float, float, float)` | Matching | 100.00% | 24 |
+| `cRailSlideMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+
+### `ai/motion/wipeoutmotion`
+
+31 matching, 0 partial, 0 not started (31 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cWipeOutMotion::gainFocus(int)` | Matching | 100.00% | 128 |
+| `tquat::tquat(void)` | Matching | 100.00% | 8 |
+| `t4Vector::t4Vector(void)` | Matching | 100.00% | 8 |
+| `operator+=(t4Vector&, const t4Vector&)` | Matching | 100.00% | 24 |
+| `cWipeOutMotion::findGround` | Matching | 100.00% | 1128 |
+| `cWipeOutMotion::func_0010EBC8(cBoarder *)` | Matching | 100.00% | 8 |
+| `cRigidBody::func_00110830(t4Vector const &)` | Matching | 100.00% | 8 |
+| `func_00110848` | Matching (inline copy) | 100.00% | 24 |
+| `func_00110868` | Matching (inline copy) | 100.00% | 48 |
+| `func_001108A0` | Matching (inline copy) | 100.00% | 48 |
+| `func_001108D0(t4Vector&, const t4Vector&)` | Matching | 100.00% | 8 |
+| `cWipeOutMotion::gainFocus(int)` | Matching | 100.00% | 344 |
+| `cWipeOutRecoverMotion::gainFocus(int)` | Matching | 100.00% | 48 |
+| `cWipeOutMotion::getSnowForce(tSurfData const *, float, float)` | Matching | 100.00% | 208 |
+| `cWipeOutMotion::hitNode(cControllerNode *)` | Matching | 100.00% | 408 |
+| `cWipeOutMotion::hitRoller(cRollerNode *)` | Matching | 100.00% | 1040 |
+| `cBroadPhasePair::isSecond(cBroadPhaseBox *)` | Matching | 100.00% | 16 |
+| `cWipeOutMotion::loseFocus(int)` | Matching | 100.00% | 120 |
+| `cWipeOutRecoverMotion::loseFocus(int)` | Matching | 100.00% | 56 |
+| `cWipeOutMotion::playFallAnim` | Matching | 100.00% | 744 |
+| `cWipeOutMotion::playGetUpAnim` | Matching | 100.00% | 2088 |
+| `cWipeOutMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 72 |
+| `cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cWipeOutMotion::resolveBody(float, tIntersectInfo *)` | Matching | 100.00% | 2616 |
+| `cWipeOutMotion::resolve` | Matching | 100.00% | 5008 |
+| `cWipeOutRecoverMotion::resolve` | Matching | 100.00% | 1192 |
+| `cWipeOutMotion::setupBody` | Matching | 100.00% | 464 |
+| `cWipeOutMotion::setupMass` | Matching | 100.00% | 992 |
+| `cWipeOutMotion::stepBody(float, tIntersectInfo *)` | Matching | 100.00% | 1256 |
+| `cWipeOutMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cWipeOutRecoverMotion::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+
 ### `ai/player`
 
 28 matching, 0 partial, 2 not started (30 total)
@@ -4111,6 +3843,98 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPlayer::updateSpeedScale` | Matching | 100.00% | 240 |
 | `cPlayer::update` | Matching | 100.00% | 104 |
 | `cPlayer::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+
+### `ai/ridermetrix`
+
+45 matching, 1 partial, 0 not started (46 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to gGenTrickName(char *, tTrickNameDef const *)` | Matching | 100.00% | 168 |
+| `cRiderMetrix::cRiderMetrix(void)` | Matching | 100.00% | 104 |
+| `cRiderMetrix::addGrab(int)` | Matching | 100.00% | 136 |
+| `cRiderMetrix::addHUDfx(int, int, int, float)` | Matching | 100.00% | 352 |
+| `cRiderMetrix::addSpeed(float)` | Matching | 100.00% | 56 |
+| `cRiderMetrix::addTimeBonus(float)` | Matching | 100.00% | 168 |
+| `cRiderMetrix::addTrick(tTrickNameDef const *, int)` | Matching | 100.00% | 272 |
+| `cRiderMetrix::buildTrickName(tTrickNameDef *, int, int, int)` | Matching | 100.00% | 1256 |
+| `cRiderMetrix::checkTrickGoals(tTrickNameDef const *)` | Matching | 100.00% | 568 |
+| `cRiderMetrix::evAddPoints(int)` | Matching | 100.00% | 168 |
+| `cRiderMetrix::evCollectMultiplier(float)` | Matching | 100.00% | 200 |
+| `cRiderMetrix::evFlip(int)` | Matching | 100.00% | 128 |
+| `cRiderMetrix::evFrag` | Matching | 100.00% | 48 |
+| `cRiderMetrix::evGrabHold(int)` | Matching | 100.00% | 360 |
+| `cRiderMetrix::evLand(int, int, int)` | Matching | 100.00% | 1072 |
+| `cRiderMetrix::evLateSpin(int)` | Matching | 100.00% | 176 |
+| `cRiderMetrix::evReleaseGrab(int, float)` | Matching | 100.00% | 1056 |
+| `cRiderMetrix::evReset` | Matching | 100.00% | 104 |
+| `cRiderMetrix::evSpin(int)` | Matching | 100.00% | 104 |
+| `cRiderMetrix::evTakeoff(int, int, int, int)` | Matching | 100.00% | 640 |
+| `cRiderMetrix::evWipeout(int)` | Matching | 100.00% | 160 |
+| `cRiderMetrix::func_00155C60(int, float)` | Matching | 100.00% | 64 |
+| `cRiderMetrix::func_00155CC8` | Matching | 100.00% | 8 |
+| `cRiderMetrix::func_00156898` | Matching | 100.00% | 24 |
+| `cRiderMetrix::func_00157C50` | Matching | 100.00% | 96 |
+| `gGenTrickName(char*, const tTrickNameDef*)` | Matching | 100.00% | 488 |
+| `cRiderMetrix::getAirTimeBonus(float)` | Matching | 100.00% | 72 |
+| `cRiderMetrix::getComboCount(int)` | Matching | 100.00% | 104 |
+| `cRiderMetrix::getComboPoints(int)` | Matching | 100.00% | 80 |
+| `cRiderMetrix::getCurTrickPointsWithMult` | Matching | 100.00% | 128 |
+| `cRiderMetrix::getCurTrickPoints` | Matching | 100.00% | 120 |
+| `cRiderMetrix::getCurTrickPower` | Matching | 100.00% | 48 |
+| `cRiderMetrix::getShownTrickName(int *)` | Matching | 100.00% | 80 |
+| `cRiderMetrix::getTrickGrade` | Matching | 100.00% | 1176 |
+| `cRiderMetrix::getTrickName` | Matching | 100.00% | 8 |
+| `cRiderMetrix::isSameTrick(tTrickNameDef const *, tTrickNameDef const *)` | Matching | 100.00% | 56 |
+| `cRiderMetrix::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
+| `cRiderMetrix::removeHUDfx(int)` | Matching | 100.00% | 40 |
+| `cRiderMetrix::resetCurTrick` | Matching | 100.00% | 128 |
+| `cRiderMetrix::reset` | Matching | 100.00% | 136 |
+| `cRiderMetrix::roundToHalfTurn(int)` | Matching | 100.00% | 72 |
+| `cRiderMetrix::setGrabPower(int)` | Matching | 100.00% | 248 |
+| `cRiderMetrix::showLapsLeft(int)` | Matching | 100.00% | 40 |
+| `cRiderMetrix::update` | Matching | 100.00% | 392 |
+| `cRiderMetrix::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+| `cRiderMetrix::addToHistory(tTrickNameDef const *)` | Partial | 82.75% | 160 |
+
+### `ai/trickdefs` (descriptive)
+
+5 matching, 0 partial, 1 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `getTrickDefToEdit(int, int)` | Matching | 100.00% | 40 |
+| `getTrickDef(int, int)` | Matching | 100.00% | 40 |
+| `loadTrickDefs()` | Matching | 100.00% | 56 |
+| `setTrickDef(int, int, const tTrickKey&)` | Matching | 100.00% | 112 |
+| `unloadTrickDefs()` | Matching | 100.00% | 16 |
+
+### `ai/trickinfo` (descriptive)
+
+20 matching, 0 partial, 0 not started (20 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTrickInfo::~cTrickInfo(void)` | Matching | 100.00% | 40 |
+| `cGameTrickInfo::~cGameTrickInfo(void)` | Matching | 100.00% | 24 |
+| `global constructors keyed to cTrickInfo::setTrick(cInput *, int, int)` | Matching | 100.00% | 168 |
+| `cTrickInfo::cTrickInfo(void)` | Matching | 100.00% | 32 |
+| `cGameTrickInfo::cGameTrickInfo(void)` | Matching | 100.00% | 64 |
+| `cTrickInfo type_info function` | Matching | 100.00% | 64 |
+| `cGameTrickInfo type_info function` | Matching | 100.00% | 80 |
+| `cTrickInfo::drawIcon(float *, int, float)` | Matching | 100.00% | 8 |
+| `cGameTrickInfo::drawIcon(float *, int, float)` | Matching | 100.00% | 192 |
+| `cTrickInfo::draw(cInput *, float, float)` | Matching | 100.00% | 8 |
+| `cGameTrickInfo::draw(cInput *, float, float)` | Matching | 100.00% | 520 |
+| `func_00155040(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `cTrickInfo::func_001550C0(int)` | Matching | 100.00% | 8 |
+| `cTrickInfo::func_001550E8` | Matching | 100.00% | 8 |
+| `func_00155180` | Matching (inline copy) | 100.00% | 64 |
+| `getTrickKeysText(cInput*, char*, const tTrickKeys*)` | Matching | 100.00% | 1104 |
+| `cTrickInfo::getWidth(cInput *)` | Matching | 100.00% | 16 |
+| `cGameTrickInfo::getWidth(cInput *)` | Matching | 100.00% | 376 |
+| `cTrickInfo::setFont(cFont *)` | Matching | 100.00% | 8 |
+| `cTrickInfo::setTrick(cInput *, int, int)` | Matching | 100.00% | 64 |
 
 ### `bx/appman`
 
@@ -4333,6 +4157,42 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2ExecutionMan::wait` | Matching | 100.00% | 72 |
 | `cPS2ExecutionMan::wakeup` | Matching | 100.00% | 32 |
 
+### `camera/camanimation` (descriptive)
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `CamAnimation::~CamAnimation(void)` | Matching | 100.00% | 8 |
+| `cOfflineObject::~cOfflineObject(void)` | Matching | 100.00% | 40 |
+| `global constructors keyed to CamAnimation::CamAnimation(char const *)` | Matching | 100.00% | 128 |
+| `CamAnimation::CamAnimation(char const *)` | Matching | 100.00% | 64 |
+| `CamAnimation::CamAnimation(char const *, char const *)` | Matching | 100.00% | 64 |
+| `CamAnimation type_info function` | Matching | 100.00% | 80 |
+| `cOfflineObject type_info function` | Matching | 100.00% | 64 |
+| `func_0016DBE0()` | Matching | 100.00% | 8 |
+| `func_0016DD28(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `CamAnimation::isDone` | Matching | 100.00% | 88 |
+| `CamAnimation::start(int, bool, t4Vector const &, float)` | Matching | 100.00% | 152 |
+| `CamAnimation::update` | Matching | 100.00% | 224 |
+
+### `camera/camcamera` (descriptive)
+
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `CamCamera::~CamCamera(void)` | Matching | 100.00% | 8 |
+| `global constructors keyed to CamCamera::CamCamera(char const *)` | Matching | 100.00% | 128 |
+| `CamCamera::CamCamera(char const *)` | Matching | 100.00% | 64 |
+| `CamCamera type_info function` | Matching | 100.00% | 80 |
+| `CamCamera::func_0016DDD0` | Matching | 100.00% | 48 |
+| `func_0016DED8` | Matching (inline copy) | 100.00% | 40 |
+| `func_0016DF00` | Matching | 100.00% | 64 |
+| `func_0016DF40(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `CamCamera::getLook` | Matching | 100.00% | 24 |
+| `CamCamera::getPosition` | Matching | 100.00% | 16 |
+
 ### `camera/camcontrol` (descriptive)
 
 29 matching, 1 partial, 0 not started (30 total)
@@ -4369,6 +4229,70 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `startReplayCamera(int, int)` | Matching | 100.00% | 192 |
 | `cCamControl::update` | Matching | 100.00% | 240 |
 | `loadCameraFiles()` | Partial | 92.33% | 232 |
+
+### `camera/camdata` (descriptive)
+
+8 matching, 0 partial, 0 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to tCamData::func_0016E8F0(float, float)` | Matching | 100.00% | 128 |
+| `tCamData::func_0016E8F0(float, float)` | Matching | 100.00% | 16 |
+| `tCamData::func_001703B8` | Matching | 100.00% | 8 |
+| `func_00170440` | Matching (inline copy) | 100.00% | 48 |
+| `keepInView(t3Vector*, const t3Vector*, float)` | Matching | 100.00% | 1344 |
+| `tCamData::placeShot(tCamShot *, tCamTarget *, int, float *)` | Matching | 100.00% | 4616 |
+| `pushOffGround(t3Vector*, const t3Vector*, float)` | Matching | 100.00% | 856 |
+| `tCamData::setPosition(float, float, float)` | Matching | 100.00% | 24 |
+
+### `camera/camdirector` (descriptive)
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `CamDirector::~CamDirector(void)` | Matching | 100.00% | 8 |
+| `global constructors keyed to CamDirector::CamDirector(char const *)` | Matching | 100.00% | 128 |
+| `CamDirector::CamDirector(char const *)` | Matching | 100.00% | 64 |
+| `CamDirector type_info function` | Matching | 100.00% | 80 |
+| `func_0016E7C8` | Matching (inline copy) | 100.00% | 40 |
+| `func_0016E7F0` | Matching | 100.00% | 64 |
+| `func_0016E830(void*)` | Matching (inline copy) | 100.00% | 64 |
+
+### `camera/camfile` (descriptive)
+
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `findByName(void**, const char*)` | Matching | 100.00% | 112 |
+| `findByOtherHash(void**, const char*)` | Matching | 100.00% | 112 |
+| `findNodeByOtherHash(void**, int, const char*, int)` | Matching | 100.00% | 184 |
+| `findNode(void**, int, const char*, int)` | Matching | 100.00% | 208 |
+| `findRecordOfNode(void **, char const *, char const *, int)` | Matching | 100.00% | 240 |
+| `findRecord(void**, const char*, int)` | Matching | 100.00% | 208 |
+| `getAddress(void**, int)` | Matching | 100.00% | 16 |
+| `getFirstRecord(void**, int)` | Matching | 100.00% | 96 |
+| `getHash(const char*, int)` | Matching | 100.00% | 80 |
+| `getNextRecord(void**, void*, int)` | Matching | 100.00% | 88 |
+
+### `camera/camfileload` (descriptive)
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `loadCameraFile(void**, const char*)` | Matching | 100.00% | 88 |
+
+### `camera/offlineobject` (descriptive)
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cOfflineObject::find(char const *, int)` | Matching | 100.00% | 128 |
+| `cOfflineObject::findOfNode(char const *, char const *, int)` | Matching | 100.00% | 168 |
+| `cOfflineObject::find(char const *, int)` | Matching | 100.00% | 112 |
 
 ### `fe/fe3danim` (descriptive)
 
@@ -6887,6 +6811,66 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMCOverlayManager::writeSetFileType(int)` | Matching | 100.00% | 264 |
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 100.00% | 72 |
 
+### `main/raceopening` (descriptive)
+
+25 matching, 0 partial, 0 not started (25 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRaceOpening::~cRaceOpening(void)` | Matching | 100.00% | 32 |
+| `tRaceLoadList::~tRaceLoadList(void)` | Matching | 100.00% | 32 |
+| `global destructors keyed to gRaceOpening` | Matching | 100.00% | 48 |
+| `global constructors keyed to gRaceOpening` | Matching | 100.00% | 160 |
+| `cRaceOpening::cRaceOpening(void)` | Matching | 100.00% | 808 |
+| `tRaceLoadList::tRaceLoadList(void)` | Matching | 100.00% | 40 |
+| `cRaceOpening::chooseRecordWithRivals(int, int, tRaceOpeningRule const *, int, int, int, int, int const *, int)` | Matching | 100.00% | 392 |
+| `cRaceOpening::chooseRecord(int, int, tRaceOpeningRule const *, int, int, int, int)` | Matching | 100.00% | 360 |
+| `cRaceOpening::func_00168720(int, int, int, int)` | Matching | 100.00% | 208 |
+| `cRaceOpening::func_00168B88(tRaceRoster *)` | Matching | 100.00% | 1640 |
+| `func_00169638()` | Matching | 100.00% | 8 |
+| `func_00169DF8(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `tRaceLoadList::getAnimations(int *)` | Matching | 100.00% | 88 |
+| `cRaceOpening::getRivals` | Matching | 100.00% | 8 |
+| `cRaceOpening::getScoreWithRivals(int, int, int, int, int const *, int, tRaceOpeningRule const *)` | Matching | 100.00% | 240 |
+| `cRaceOpening::getScore(int, int, int, int, tRaceOpeningRule const *)` | Matching | 100.00% | 256 |
+| `tRaceLoadList::getSounds(int *)` | Matching | 100.00% | 88 |
+| `tRaceLoadList::getViewName` | Matching | 100.00% | 48 |
+| `tRaceLoadList::playSequence(cBoarder *, int)` | Matching | 100.00% | 320 |
+| `cRaceOpening::reset` | Matching | 100.00% | 120 |
+| `tRaceLoadList::reset` | Matching | 100.00% | 16 |
+| `tRaceLoadList::setMode(int)` | Matching | 100.00% | 448 |
+| `cRaceOpening::setupRoster(tRaceRoster *, int)` | Matching | 100.00% | 704 |
+| `tRaceLoadList::setup(tRaceRoster *)` | Matching | 100.00% | 688 |
+| `cRaceOpening::takeRivals(tRaceOpeningRule const *)` | Matching | 100.00% | 56 |
+
+### `main/riderstats` (descriptive)
+
+21 matching, 0 partial, 0 not started (21 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknown169E38::~cUnknown169E38(void)` | Matching | 100.00% | 32 |
+| `cUnknown169E38::cUnknown169E38(void)` | Matching | 100.00% | 2880 |
+| `cUnknown169E38::averageStats(unsigned char *, unsigned char const *)` | Matching | 100.00% | 152 |
+| `cUnknown169E38::func_0016B1D0(int, int)` | Matching | 100.00% | 40 |
+| `cUnknown169E38::func_0016B1F8(int, int)` | Matching | 100.00% | 40 |
+| `cUnknown169E38::func_0016B220(int, int)` | Matching | 100.00% | 40 |
+| `cUnknown169E38::func_0016B248(int, int)` | Matching | 100.00% | 40 |
+| `cUnknown169E38::func_0016B270(int, int)` | Matching | 100.00% | 40 |
+| `cGameData::func_0016B330(int)` | Matching | 100.00% | 200 |
+| `cGameData::func_0016B3F8(int)` | Matching | 100.00% | 200 |
+| `cGameData::func_0016B4C0(int)` | Matching | 100.00% | 200 |
+| `cGameData::func_0016B588(int)` | Matching | 100.00% | 200 |
+| `cGameData::func_0016B6D8(int)` | Matching | 100.00% | 216 |
+| `cGameData::func_0016B7B0(int)` | Matching | 100.00% | 176 |
+| `cGameData::func_0016B860(int)` | Matching | 100.00% | 128 |
+| `cGameData::func_0016B8E0(int)` | Matching | 100.00% | 128 |
+| `func_0016B960(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `cGameData::getTrackNameId(int)` | Matching | 100.00% | 136 |
+| `cUnknown169E38::setupComputer(tRiderRecord *, tSlotValue *, tRosterEntry *)` | Matching | 100.00% | 872 |
+| `cUnknown169E38::setupPlayer(tPlayerSlot *, tRosterEntry *)` | Matching | 100.00% | 1168 |
+| `cGameData::toggleCharacterCheat(int)` | Matching | 100.00% | 64 |
+
 ### `mem/memalloc`
 
 5 matching, 0 partial, 0 not started (5 total)
@@ -7385,6 +7369,22 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cTexFlip::init(tInstanceRecord *, int)` | Partial | 99.77% | 392 |
 | `cMeshAnimNode::render` | Partial | 99.74% | 896 |
+
+### `object/rollermodifier`
+
+8 matching, 1 partial, 2 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `global constructors keyed to cRigidBody::cRigidBody(void)` | Matching | 100.00% | 128 |
+| `cRigidBody::cRigidBody(void)` | Matching | 100.00% | 56 |
+| `cRigidBody::applyImpulse(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 328 |
+| `cRigidBody::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `cRigidBody::rigidImpact(float, float, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 1104 |
+| `cRigidBody::setW(t4Vector const &)` | Matching | 100.00% | 720 |
+| `cRigidBody::updateImplicit` | Matching | 100.00% | 376 |
+| `cRigidBody::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
+| `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | Partial | 99.34% | 664 |
 
 ### `object/scriptnode` (descriptive)
 
