@@ -12,7 +12,13 @@ enum ePS2SoundMemAllocState {
     kePS2SoundMemAllocState_Used
 };
 
-// One block of the sound heap (no source name). Size 0x18. Layout and field names from SSX 3's decomp.
+// Descriptive names.
+enum {
+    NUM_SOUND_BLOCKS = 32,
+    SOUND_HEAP_SIZE = 0x32000
+};
+
+// One block of the sound heap (descriptive name; the members have SSX 3's). Size 0x18.
 struct tSoundBlock {
     /* 0x00 */ int mId; // its index in mBlocks
     /* 0x04 */ int lowAddr; // the block's lowest address
@@ -40,8 +46,8 @@ public:
     void FreeBlock(tSoundBlock* block); // gives back the lowest block
 
     /* 0x004 */ char* mSoundHeap;
-    /* 0x008 */ int mMode; // 1 stereo or mono, 2 surround
-    /* 0x00C */ tSoundBlock mBlocks[32];
+    /* 0x008 */ int mMode; // 1 for two channels, 2 for DTS, 0 before the first SetMode; only a restart changes it
+    /* 0x00C */ tSoundBlock mBlocks[NUM_SOUND_BLOCKS];
     /* 0x30C */ int mMainMemHighAddr; // the lowest address handed out
     /* 0x310 */ int mUnusedHead; // unused blocks, or -1
     /* 0x314 */ char Unknown314[0x4];
