@@ -6,7 +6,7 @@
 #include "gamevecdelete.h"
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 #include "object/objunknown346488.h"
 #include "object/scriptnode.h"
@@ -14,7 +14,7 @@
 #include "main/game.h"
 #include "ai/aimanager.h"
 #include "realmem.h"
-#include "_Unknown/tu_00198810.h"
+#include "object/animobject.h"
 
 // Their definitions: the bucket manager and the sort index counters.
 cBucketMan gBucketMan;

@@ -22,7 +22,7 @@
 #include "realmem.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "render/pictureman.h"
 #include "main/gamedata.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"

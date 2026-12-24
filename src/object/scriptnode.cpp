@@ -3,7 +3,7 @@
 #include "object/scriptnode.h"
 #include "object/railmannode.h"
 #include "object/splinepathnode.h"
-#include "_Unknown/tu_00198810.h"
+#include "object/animobject.h"
 #include "_Unknown/tu_002307F0.h"
 #include "bx/bxutil.h"
 #include "sound/bxaudio.h"

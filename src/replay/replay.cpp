@@ -11,7 +11,7 @@
 #include "camera/bxcamera.h"
 #include "replay/frame.h"
 #include "replay/replaycache.h"
-#include "_Unknown/tu_00198810.h"
+#include "object/animobject.h"
 #include "object/splinepathnode.h"
 #include "object/scriptnode.h"
 #include "object/railmannode.h"

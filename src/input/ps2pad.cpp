@@ -1,403 +1,422 @@
 #include "common.h"
-#ifdef SKIP_ASM
-#include "gamevecdelete.h"
-#endif
 #include "input/padcache.h"
-#include "realmem.h"
+#include "libpad.h"
+#include "string.h"
+// Descriptive name: The pad's bit for each of cPadDevice's button bits, -1 for none.
+extern int kPadButtonMasks[16];          // the pad's bit for each of cPadDevice's button bits, -1 for none
+// Descriptive name: The order of the motor bytes handed to the pad library.
+extern unsigned char kPadMotorOrder[6]; // the order of the motor bytes
 
-// Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
-struct tPadKey {
-    int Mask;
-    int Key;
-    int ShiftKey;
-};
-
-// Descriptive name: The key each pad button types, alone and with a shoulder button.
-extern const tPadKey kPadKeys[14];
-
-// Frees a block from the memory pool (unnamed).
-
-INCLUDE_ASM("input/ps2pad", init__9cPadCache);
+INCLUDE_ASM("input/ps2pad", __10cPS2Deviceiiii);
 #ifdef SKIP_ASM
-void cPadCache::init()
+cPS2Device::cPS2Device(int port, int slot, int a, int b)
 {
-    NumPads = 0;
-    Pads[NumPads] = new ("PS2joypad0", 0x40) cPS2Device(0, 0, 1, 1);
-    NumPads++;
-    Pads[NumPads] = new ("PS2joypad1", 0x40) cPS2Device(1, 0, 1, 1);
-    NumPads++;
-    NumFrames = 8;
-    InputSize = 0;
-    for (int i = 0; i < NumPads; i++) {
-        InputSize += Pads[i]->GetInputBufferSize();
-    }
-    Buffer = new ("InputCache", 0) char[InputSize * NumFrames];
-    CacheReadPos = 0;
-    CacheWritePos = 0;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", purge__9cPadCache);
-#ifdef SKIP_ASM
-void cPadCache::purge()
-{
-    for (int i = 0; i < NumPads; i++) {
-        delete Pads[i];
-    }
-    NumPads = 0;
-    if (Buffer) {
-        delete[] Buffer;
-    }
-    Buffer = 0;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", flush__9cPadCache);
-#ifdef SKIP_ASM
-void cPadCache::flush()
-{
-    CacheReadPos = CacheWritePos;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", ReadPads__9cPadCache);
-#ifdef SKIP_ASM
-void cPadCache::ReadPads()
-{
-    int i = 0;
-    char* buffer = Buffer + CacheWritePos * InputSize;
-    for (; i < NumPads; i++) {
-        Pads[i]->Read(buffer);
-        buffer += Pads[i]->GetInputBufferSize();
-    }
-    CacheWritePos = (CacheWritePos + 1) % NumFrames;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", GetInputs__9cPadCache);
-#ifdef SKIP_ASM
-int cPadCache::GetInputs()
-{
-    if (CacheReadPos == CacheWritePos) {
-        return 0;
-    }
-    int i = 0;
-    char* buffer = Buffer + CacheReadPos * InputSize;
-    for (; i < NumPads; i++) {
-        Pads[i]->ConvertToBxFormat(buffer);
-        buffer += Pads[i]->GetInputBufferSize();
-    }
-    CacheReadPos = (CacheReadPos + 1) % NumFrames;
-    return 1;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", GetPad__9cPadCachei);
-#ifdef SKIP_ASM
-cPadDevice* cPadCache::GetPad(int pad)
-{
-    return Pads[pad];
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", findKey__9cPadCachePi);
-#ifdef SKIP_ASM
-int cPadCache::findKey(int* pad)
-{
-    int numPads = NumPads;
-    for (int i = 0; i < numPads; i++) {
-        int key = Pads[i]->Unknown2C;
-        if (key) {
-            if (pad) {
-                *pad = i;
-            }
-            return key;
-        }
-    }
-    return 0;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getKey__9cPadCachei);
-#ifdef SKIP_ASM
-int cPadCache::getKey(int pad)
-{
-    return Pads[pad]->Unknown2C;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", clearAllVibrations__9cPadCache);
-#ifdef SKIP_ASM
-void cPadCache::clearAllVibrations()
-{
-    for (int i = 0; i < NumPads; i++) {
-        Pads[i]->setSmallMotor(0, -1);
-        Pads[i]->setLargeMotor(-1, 0.0f);
-    }
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", updateKey__10cPadDevice);
-#ifdef SKIP_ASM
-// Turns the pressed buttons into a key, with auto-repeat while it is held.
-void cPadDevice::updateKey()
-{
-    int buttons = Unknown10;
-    int key = 0;
-
-    int i = 0;
-    do {
-        if (buttons & kPadKeys[i].Mask) {
-            key = (buttons & 0x3600) ? kPadKeys[i].ShiftKey : kPadKeys[i].Key;
-            break;
-        }
-        i++;
-    } while (i < 14);
-
-    Unknown2C = 0;
-    if (key && Unknown30 == key) {
-        Unknown34++;
-        if (Unknown34 >= 8 && Unknown08) {
-            Unknown2C = key;
-            Unknown34 = 0;
-        }
-        return;
-    }
-    Unknown30 = key;
-    Unknown34 = -7;
-    Unknown2C = key;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", __10cPadDevice);
-#ifdef SKIP_ASM
-cPadDevice::cPadDevice()
-{
-    Unknown30 = -1;
-    Unknown08 = 1;
+    Port = port;
+    Slot = slot;
+    Unknown58 = a;
+    Unknown5C = b;
+    Unknown04 = 0;
+    Unknown44 = 0;
+    Unknown48 = 1;
+    HasPressure = false;
+    IsDualShock2 = false;
+    MotorsReady = 0;
+    State = 0;
+    ReadsSinceRequest = 0;
+    SmallMotorFrames = -1;
+    LargeMotorFrames = -1;
+    MotorsChanged = 1;
     Unknown10 = 0;
     Unknown0C = 0;
-    Unknown14 = 0.0f;
-    Unknown18 = 0.0f;
+    Unknown14 = 32768.0f;
+    Unknown18 = 32768.0f;
+    Unknown30 = -1;
     Unknown2C = 0;
     Unknown34 = 0;
-    LeftStickX = 0.0f;
-    LeftStickY = 0.0f;
-    RightStickX = 0.0f;
-    RightStickY = 0.0f;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setSmallMotor__10cPadDeviceii);
+INCLUDE_ASM("input/ps2pad", _$_10cPS2Device);
 #ifdef SKIP_ASM
-void cPadDevice::setSmallMotor(int on, int frames)
+cPS2Device::~cPS2Device()
 {
+    scePadPortClose(Port, Slot);
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setLargeMotor__10cPadDeviceif);
+INCLUDE_ASM("input/ps2pad", GetInputBufferSize__10cPS2Device);
 #ifdef SKIP_ASM
-void cPadDevice::setLargeMotor(int frames, float strength)
+int cPS2Device::GetInputBufferSize()
 {
+    return 0x2C;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", hasPressure__10cPadDevicei);
+INCLUDE_ASM("input/ps2pad", PadReadImpl__10cPS2DevicePv);
 #ifdef SKIP_ASM
-int cPadDevice::hasPressure(int button)
+// Steps the pad's set-up once and, when it is ready, reads the pad (if a buffer is given) and runs the motors.
+void cPS2Device::PadReadImpl(void* buffer)
 {
-    return 0;
+    tPS2PadInput* input = static_cast<tPS2PadInput*>(buffer);
+    unsigned char data[32];
+    int read = 0;
+    if (State == 0) {
+        int result = scePadPortOpen(Port, Slot, PadDMABuf);
+        if (result == 1) {
+            State = result;
+            Unknown44 = 0;
+        }
+    }
+    int state = func_002E76A8(Port, Slot);
+    if (state == 0) {
+        Unknown44 = 0;
+        State = 1;
+    }
+    switch (State) {
+    case 1:
+        if (state == 6) {
+            HasPressure = false;
+            IsDualShock2 = false;
+            MotorsReady = 0;
+            int id = func_002E7A88(Port, Slot, 1, 0);
+            if (id != 0) {
+                switch (func_002E7A88(Port, Slot, 2, 0)) {
+                case 0:
+                    if (id == 4) {
+                        State = 10;
+                    }
+                    break;
+                case 4:
+                    State = 2;
+                    break;
+                case 7:
+                    IsDualShock2 = true;
+                    State = 2;
+                    break;
+                }
+            }
+        }
+        break;
+    case 2:
+        if (IsDualShock2 != Unknown58 && (Unknown5C || !Unknown44)) {
+            int lock = 2;
+            if (Unknown5C) {
+                lock = 3;
+            }
+            int mode = 0;
+            if (Unknown58) {
+                mode = 1;
+            }
+            if (func_002E7BC0(Port, Slot, mode, lock) == 1) {
+                State = 3;
+            }
+        } else if (IsDualShock2) {
+            State = 4;
+        } else {
+            State = 7;
+        }
+        break;
+    case 3:
+        if (func_002E76A8(Port, Slot) != 5) {
+            State = 1;
+        }
+        break;
+    case 4:
+        if (func_002E7F70(Port, Slot) == 1) {
+            State = 5;
+        } else {
+            State = 7;
+        }
+        break;
+    case 5:
+        if (func_002E7FD0(Port, Slot) == 1) {
+            ReadsSinceRequest = 0;
+            State = 6;
+        }
+        break;
+    case 6: {
+        int result = func_002E77C0(Port, Slot);
+        if (result == 1) {
+            State = 5;
+        } else if (result == 0) {
+            if (++ReadsSinceRequest >= 5) {
+                HasPressure = false;
+                State = 7;
+            }
+        } else {
+            ReadsSinceRequest = 0;
+        }
+        break;
+    }
+    case 7:
+        if (func_002E7848(Port, Slot, -1, 0) != 0) {
+            State = 8;
+        } else {
+            State = 10;
+        }
+        break;
+    case 8:
+        if (func_002E7D30(Port, Slot, kPadMotorOrder) == 1) {
+            ReadsSinceRequest = 0;
+            State = 9;
+        }
+        break;
+    case 9: {
+        int result = func_002E77C0(Port, Slot);
+        if (result == 1) {
+            State = 8;
+        } else if (result == 0) {
+            if (++ReadsSinceRequest >= 5) {
+                MotorsReady = 1;
+                State = 10;
+            }
+        } else {
+            ReadsSinceRequest = 0;
+        }
+        break;
+    }
+    case 10:
+        if (ps2sdk__scePadRead(Port, Slot, data) == 0 || data[0] != 0) {
+            State = 1;
+            Unknown44 = 1;
+        } else {
+            Unknown44 = 0;
+            read = 1;
+        }
+        break;
+    }
+
+    if (input) {
+        if (read) {
+            input->Connected = true;
+            input->Buttons = ~((data[2] << 8) | data[3]);
+            input->RightX = data[4];
+            input->RightY = data[5];
+            input->LeftX = data[6];
+            input->LeftY = data[7];
+            input->HasSticks = IsDualShock2;
+            if (HasPressure) {
+                input->Pressures[0] = data[10];
+                input->Pressures[1] = data[11];
+                input->Pressures[2] = data[8];
+                input->Pressures[3] = data[9];
+                input->Pressures[4] = data[15];
+                input->Pressures[5] = data[12];
+                input->Pressures[6] = data[13];
+                input->Pressures[9] = data[16];
+                input->Pressures[10] = data[17];
+                input->Pressures[11] = data[14];
+                input->Pressures[12] = data[18];
+                input->Pressures[13] = data[19];
+                input->Pressures[7] = 0;
+                input->Pressures[8] = 0;
+                input->Pressures[14] = 0;
+                input->Pressures[15] = 0;
+            } else {
+                MEM_fill(input->Pressures, 0, sizeof(input->Pressures));
+            }
+        } else {
+            MEM_fill(input, 0, sizeof(tPS2PadInput));
+            if (Unknown44) {
+                input->Connected = true;
+            }
+        }
+    }
+
+    if (State == 10) {
+        if (SmallMotorFrames > 0) {
+            SmallMotorFrames--;
+        } else if (SmallMotorFrames == 0) {
+            SmallMotorFrames = -1;
+            MotorsChanged = 1;
+            SmallMotor = 0;
+        }
+        if (LargeMotorFrames > 0) {
+            LargeMotorFrames--;
+        } else if (LargeMotorFrames == 0) {
+            LargeMotorFrames = -1;
+            MotorsChanged = 1;
+            LargeMotor = 0;
+        }
+    } else {
+        LargeMotor = 0;
+        SmallMotor = 0;
+        LargeMotorFrames = -1;
+        SmallMotorFrames = -1;
+    }
+    if (MotorsChanged) {
+        ps2sdk__sceDoSomething(Port, Slot, &SmallMotor);
+        MotorsChanged = 0;
+    }
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getPressure__10cPadDevicei);
+INCLUDE_ASM("input/ps2pad", Read__10cPS2DevicePv);
 #ifdef SKIP_ASM
-float cPadDevice::getPressure(int button)
+void cPS2Device::Read(void* buffer)
 {
-    return 0.0f;
+    PadReadImpl(buffer);
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setState__10cPadDeviceP15tPadDeviceState);
+INCLUDE_ASM("input/ps2pad", ConvertToBxFormat__10cPS2DevicePv);
 #ifdef SKIP_ASM
-void cPadDevice::setState(tPadDeviceState* in)
+// Turns a frame of input into cPadDevice's button bits and stick positions.
+void cPS2Device::ConvertToBxFormat(void* buffer)
 {
+    tPS2PadInput* input = static_cast<tPS2PadInput*>(buffer);
+    Unknown04 = input->Connected;
+    if (Unknown04) {
+        Unknown0C = Unknown10;
+        Unknown10 = 0;
+        for (int i = 0; i < 16; i++) {
+            if (kPadButtonMasks[i] >= 0 && (input->Buttons & kPadButtonMasks[i])) {
+                Unknown10 |= 1 << i;
+            }
+        }
+        MEM_copy(Buttons, input->Pressures, sizeof(Buttons));
+        if (input->HasSticks) {
+            LeftStickX = (input->LeftX - 127.5f) / 127.5f;
+            LeftStickY = (input->LeftY - 127.5f) / 127.5f;
+            RightStickX = (input->RightX - 127.5f) / 127.5f;
+            RightStickY = (input->RightY - 127.5f) / 127.5f;
+            Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
+            Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
+            if (LeftStickX < -0.5f) {
+                Unknown10 |= 0x100000;
+            }
+            if (LeftStickX > 0.5f) {
+                Unknown10 |= 0x80000;
+            }
+            if (LeftStickY < -0.5f) {
+                Unknown10 |= 0x20000;
+            }
+            if (LeftStickY > 0.5f) {
+                Unknown10 |= 0x40000;
+            }
+            if (RightStickX < -0.5f) {
+                Unknown10 |= 0x1000000;
+            }
+            if (RightStickX > 0.5f) {
+                Unknown10 |= 0x800000;
+            }
+            if (RightStickY < -0.5f) {
+                Unknown10 |= 0x200000;
+            }
+            if (RightStickY > 0.5f) {
+                Unknown10 |= 0x400000;
+            }
+        } else {
+            LeftStickX = 0.0f;
+            LeftStickY = 0.0f;
+            RightStickX = 0.0f;
+            RightStickY = 0.0f;
+            Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
+            Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
+        }
+        updateKey();
+    }
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getState__10cPadDeviceP15tPadDeviceState);
+INCLUDE_ASM("input/ps2pad", setSmallMotor__10cPS2Deviceii);
 #ifdef SKIP_ASM
-void cPadDevice::getState(tPadDeviceState* out)
+void cPS2Device::setSmallMotor(int on, int frames)
 {
+    if (Unknown48) {
+        MotorsChanged = 1;
+        SmallMotorFrames = frames;
+        SmallMotor = on;
+    }
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setMotorsOn__10cPadDevicei);
+INCLUDE_ASM("input/ps2pad", setLargeMotor__10cPS2Deviceif);
 #ifdef SKIP_ASM
-void cPadDevice::setMotorsOn(int on)
+void cPS2Device::setLargeMotor(int frames, float strength)
 {
+    if (Unknown48) {
+        MotorsChanged = 1;
+        LargeMotorFrames = frames;
+        LargeMotor = (int)(strength * 255.0f);
+    }
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setKeyRepeat__10cPadDevicei);
+INCLUDE_ASM("input/ps2pad", setMotorsOn__10cPS2Devicei);
 #ifdef SKIP_ASM
-void cPadDevice::setKeyRepeat(int value)
+void cPS2Device::setMotorsOn(int on)
 {
-    Unknown08 = value;
+    if (Unknown48 != on) {
+        Unknown48 = on;
+        MotorsChanged = 1;
+        LargeMotor = 0;
+        SmallMotor = 0;
+    }
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearPressed__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", hasPressure__10cPS2Devicei);
 #ifdef SKIP_ASM
-void cPadDevice::clearPressed()
+int cPS2Device::hasPressure(int button)
 {
-    Unknown2C = 0;
-    Unknown0C |= Unknown10;
+    int ok = 0;
+    if (HasPressure && (unsigned int)button < 14 && button != 7) {
+        ok = button != 8;
+    }
+    return ok;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearPressedButtons__10cPadDevicei);
+INCLUDE_ASM("input/ps2pad", getPressure__10cPS2Devicei);
 #ifdef SKIP_ASM
-void cPadDevice::clearPressedButtons(int mask)
+float cPS2Device::getPressure(int button)
 {
-    Unknown0C |= Unknown10 & mask;
+    return Buttons[button] / 255.0f;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearKey__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getState__10cPS2DeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPadDevice::clearKey()
+void cPS2Device::getState(tPadDeviceState* out)
 {
-    Unknown2C = 0;
+    out->Unknown00 = Unknown0C;
+    out->Unknown04 = Unknown10;
+    out->Unknown08 = Unknown14;
+    out->Unknown0C = Unknown18;
+    out->Unknown10 = LeftStickX;
+    out->Unknown14 = LeftStickY;
+    out->Unknown18 = RightStickX;
+    out->Unknown1C = RightStickY;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getKey__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", setState__10cPS2DeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-int cPadDevice::getKey()
+void cPS2Device::setState(tPadDeviceState* in)
 {
-    return Unknown2C;
+    Unknown0C = in->Unknown00;
+    Unknown10 = in->Unknown04;
+    Unknown14 = in->Unknown08;
+    Unknown18 = in->Unknown0C;
+    LeftStickX = in->Unknown10;
+    LeftStickY = in->Unknown14;
+    RightStickX = in->Unknown18;
+    RightStickY = in->Unknown1C;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getRightStickY__10cPadDevice);
-#ifdef SKIP_ASM
-float cPadDevice::getRightStickY()
-{
-    return RightStickY;
-}
-#endif
+INCLUDE_RODATA("input/ps2pad", _vt$10cPS2Device);
 
-INCLUDE_ASM("input/ps2pad", getRightStickX__10cPadDevice);
-#ifdef SKIP_ASM
-float cPadDevice::getRightStickX()
-{
-    return RightStickX;
-}
-#endif
+INCLUDE_ASM("input/ps2pad", __tf10cPS2Device);
 
-INCLUDE_ASM("input/ps2pad", getLeftStickY__10cPadDevice);
-#ifdef SKIP_ASM
-float cPadDevice::getLeftStickY()
-{
-    return LeftStickY;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getLeftStickX__10cPadDevice);
-#ifdef SKIP_ASM
-float cPadDevice::getLeftStickX()
-{
-    return LeftStickX;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getDirectionY__10cPadDevice);
-#ifdef SKIP_ASM
-float cPadDevice::getDirectionY()
-{
-    return Unknown18;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getDirectionX__10cPadDevice);
-#ifdef SKIP_ASM
-float cPadDevice::getDirectionX()
-{
-    return Unknown14;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getReleased__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::getReleased()
-{
-    return ~Unknown10 & Unknown0C;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getPressed__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::getPressed()
-{
-    return Unknown10 & ~Unknown0C;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", getHeld__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::getHeld()
-{
-    return Unknown10;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", isConnected__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::isConnected()
-{
-    return Unknown04;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", func_0017AB50__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::func_0017AB50()
-{
-    return Unknown00;
-}
-#endif
-
-INCLUDE_ASM("input/ps2pad", _$_10cPadDevice);
-#ifdef SKIP_ASM
-cPadDevice::~cPadDevice()
-{
-}
-#endif
-
-
-// Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
-extern const tPadKey kPadKeys[14] = {
-    { 0x100, 0x1B, 0x1B },
-    { 0x80, 0x0D, 0x0D },
-    { 0x10, 0x61, 0x41 },
-    { 0x20, 0x62, 0x42 },
-    { 0x40, 0x63, 0x43 },
-    { 0x800, 0x64, 0x44 },
-    { 0x100008, 0x4B00, 0x4700 },
-    { 0x80004, 0x4D00, 0x4F00 },
-    { 0x40002, 0x5000, 0x5100 },
-    { 0x20001, 0x4800, 0x4900 },
-    { 0x400, 0x72, 0x72 },
-    { 0x2000, 0x52, 0x52 },
-    { 0x200, 0x6C, 0x6C },
-    { 0x1000, 0x4C, 0x4C },
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The pad's bit for each of cPadDevice's button bits.
+int kPadButtonMasks[16] = {
+    0x1000, 0x4000, 0x2000, 0x8000, 0x80, 0x10, 0x20, 0x800,
+    0x100, 0x4, 0x8, 0x40, 0x1, 0x2, 0x200, 0x400
 };
-
-INCLUDE_RODATA("input/ps2pad", _vt$10cPadDevice);
-
-INCLUDE_ASM("input/ps2pad", __tf10cPadDevice);
-
-INCLUDE_ASM("input/ps2pad", func_0017ABC0);
-
-INCLUDE_ASM("input/ps2pad", func_0017AC00);
+int D_00337C48[2] = { 0 }; // nothing refers to these
+// The order of the motor bytes.
+unsigned char kPadMotorOrder[6] = { 0x00, 0x01, 0xFF, 0xFF, 0xFF, 0xFF };

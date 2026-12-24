@@ -30,7 +30,7 @@
 #include "ai/player.h"
 #include "camera/bxcamera.h"
 #include "replay/replay.h"
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "render/font.h"
 #include "render/unknown337fe8.h"
 // The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.

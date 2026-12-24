@@ -1,0 +1,284 @@
+#include "common.h"
+#ifdef SKIP_ASM
+#include "visualfx/transitionman.h"
+#include "bx/appman.h"
+#include "render/graphicsman.h"
+#include "render/unknown337fe8.h"
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", __14cTransitionMan);
+#ifdef SKIP_ASM
+cTransitionMan::cTransitionMan()
+{
+    Active = 0;
+    Squeezed = 0;
+    Phase = 3;
+    Type = 4;
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", update__14cTransitionMan);
+#ifdef SKIP_ASM
+void cTransitionMan::update()
+{
+    if (!Active) {
+        return;
+    }
+    Time += 1.0f / 60.0f;
+    switch (Type) {
+    case 0:
+        Format = OldFormat;
+        if (Time >= InTime) {
+            Format.mfTVYOffset = YOffset.Target;
+            Format.mfTVYScale = YScale.Target;
+            Format.mfXAspectAdjust = XAspect.Target;
+            Format.mfYAspectAdjust = YAspect.Target;
+            Phase = 3;
+            Type = 4;
+            Active = 0;
+        } else {
+            float part = Time / InTime;
+            Format.mfTVYOffset += part * YOffset.Delta;
+            Format.mfTVYScale += part * YScale.Delta;
+            Format.mfXAspectAdjust += part * XAspect.Delta;
+            Format.mfYAspectAdjust += part * YAspect.Delta;
+        }
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
+        break;
+    case 1:
+        Format = OldFormat;
+        if (Time >= OutTime) {
+            Format.mfTVYOffset = YOffset.Target;
+            Format.mfTVYScale = YScale.Target;
+            Format.mfXAspectAdjust = XAspect.Target;
+            Format.mfYAspectAdjust = YAspect.Target;
+            Phase = 3;
+            Type = 4;
+            Active = 0;
+            Squeezed = 0;
+        } else {
+            float part = 1.0f - Time / OutTime;
+            Format.mfTVYOffset -= part * YOffset.Delta;
+            Format.mfTVYScale -= part * YScale.Delta;
+            Format.mfXAspectAdjust -= part * XAspect.Delta;
+            Format.mfYAspectAdjust -= part * YAspect.Delta;
+        }
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
+        break;
+    case 2:
+        switch (Phase) {
+        case 0:
+            if (Time >= InTime) {
+                Phase = 1;
+                Time -= InTime;
+                Alpha = 1.0f;
+            } else {
+                Alpha = Time / InTime;
+            }
+            break;
+        case 1:
+            if (Time >= HoldTime) {
+                Phase = 2;
+                Time -= HoldTime;
+            }
+            Alpha = 1.0f;
+            break;
+        case 2:
+            if (Time >= OutTime) {
+                Phase = 3;
+                Type = 4;
+                Time -= OutTime;
+                Active = 0;
+                Alpha = 0.0f;
+            } else {
+                Alpha = 1.0f - Time / OutTime;
+            }
+            break;
+        }
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", renderFade__14cTransitionMan);
+#ifdef SKIP_ASM
+void cTransitionMan::renderFade()
+{
+    if (Active && Type == 2) {
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        graphics->PushView();
+        graphics->PushDrawState();
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
+        graphics->IdentityView();
+        graphics->SetDrawLayer(0x13);
+        graphics->SetDepthMask(1);
+        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetBlendMode(Unknown78);
+        graphics->SetTexture(-1, 0);
+        gShapeRenderer.func_0018DF60(Alpha, Colour);
+        gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+        graphics->PopDrawState();
+        graphics->PopView();
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", startSqueeze__FP14cTransitionManf);
+#ifdef SKIP_ASM
+void startSqueeze(cTransitionMan* obj, float value)
+{
+    int restoring = 0;
+    if (obj->Squeezed) {
+        if (!obj->Active || obj->Type != 1) {
+            return;
+        }
+        restoring = 1;
+    }
+    if (obj->Active && !restoring) {
+        obj->stop();
+    }
+    obj->InTime = value;
+    obj->Phase = 0;
+    obj->Type = 0;
+    obj->Active = 1;
+    obj->Squeezed = 1;
+    obj->Time = 0.0f;
+    if (!restoring) {
+        obj->OldFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat();
+        obj->Format = obj->OldFormat;
+    }
+    switch (obj->OldFormat.mDisplayFormat) {
+    case GM_FULLSCREEN:
+        obj->YOffset.Target = 0.125f;
+        obj->YOffset.Delta = 0.125f - obj->OldFormat.mfTVYOffset;
+        obj->YScale.Target = 0.75f;
+        obj->YScale.Delta = 0.75f - obj->OldFormat.mfTVYScale;
+        obj->XAspect.Target = 0.75f;
+        obj->XAspect.Delta = 0.75f - obj->OldFormat.mfXAspectAdjust;
+        obj->YAspect.Target = 0.75f;
+        obj->YAspect.Delta = 0.75f - obj->OldFormat.mfYAspectAdjust;
+        break;
+    case GM_WIDESCREEN:
+        obj->YOffset.Target = obj->OldFormat.mfTVYOffset;
+        obj->YOffset.Delta = 0.0f;
+        obj->YScale.Target = obj->OldFormat.mfTVYScale;
+        obj->YScale.Delta = 0.0f;
+        obj->XAspect.Target = obj->OldFormat.mfXAspectAdjust;
+        obj->XAspect.Delta = 0.0f;
+        obj->YAspect.Target = obj->OldFormat.mfYAspectAdjust;
+        obj->YAspect.Delta = 0.0f;
+        break;
+    case GM_ANIMORPHIC:
+        obj->YOffset.Target = 0.125f;
+        obj->YOffset.Delta = 0.125f - obj->OldFormat.mfTVYOffset;
+        obj->YScale.Target = 0.75f;
+        obj->YScale.Delta = 0.75f - obj->OldFormat.mfTVYScale;
+        obj->XAspect.Target = obj->OldFormat.mfXAspectAdjust;
+        obj->XAspect.Delta = 0.0f;
+        obj->YAspect.Target = obj->OldFormat.mfYAspectAdjust;
+        obj->YAspect.Delta = 0.0f;
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", startRestore__14cTransitionManf);
+#ifdef SKIP_ASM
+void cTransitionMan::startRestore(float value)
+{
+    if (!Squeezed) {
+        return;
+    }
+    if (Active && Type != 0) {
+        if (Type == 2) {
+            return;
+        }
+        stop();
+    }
+    Type = 1;
+    Phase = 2;
+    Active = 1;
+    OutTime = value;
+    Time = 0.0f;
+    YOffset.Target = OldFormat.mfTVYOffset;
+    YOffset.Delta = OldFormat.mfTVYOffset - Format.mfTVYOffset;
+    YScale.Target = OldFormat.mfTVYScale;
+    YScale.Delta = OldFormat.mfTVYScale - Format.mfTVYScale;
+    XAspect.Target = OldFormat.mfXAspectAdjust;
+    XAspect.Delta = OldFormat.mfXAspectAdjust - Format.mfXAspectAdjust;
+    YAspect.Target = OldFormat.mfYAspectAdjust;
+    YAspect.Delta = OldFormat.mfYAspectAdjust - Format.mfYAspectAdjust;
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", setFullHeight__14cTransitionMan);
+#ifdef SKIP_ASM
+// Sets the player's picture at its full height, if it was squeezed.
+void cTransitionMan::setFullHeight()
+{
+    if (Squeezed) {
+        tTVDisplayFormat format = OldFormat;
+        format.mfTVYOffset = 0.0f;
+        format.mfTVYScale = 1.0f;
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(format);
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", applyDisplayFormat__14cTransitionMan);
+#ifdef SKIP_ASM
+// Sets the squeezed picture again.
+void cTransitionMan::applyDisplayFormat()
+{
+    if (Squeezed) {
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", startFade__FP14cTransitionManRC4tRGBfffi);
+#ifdef SKIP_ASM
+// Starts a fade to a colour, unless something runs.
+void startFade(cTransitionMan* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
+{
+    if (!obj->Active) {
+        obj->Type = 2;
+        obj->Active = 1;
+        obj->InTime = inTime;
+        obj->HoldTime = holdTime;
+        obj->OutTime = outTime;
+        obj->Time = 0.0f;
+        obj->Phase = 0;
+        obj->Colour = colour;
+        obj->Unknown78 = value;
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", func_001FF698__Fv);
+#ifdef SKIP_ASM
+void func_001FF698()
+{
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", stop__14cTransitionMan);
+#ifdef SKIP_ASM
+void cTransitionMan::stop()
+{
+    switch (Type) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+    case 3:
+        Active = 0;
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/transitionman", func_001FF6C8__14cUnknown337FE8G4tRGBf);
+
+INCLUDE_ASM("visualfx/transitionman", func_001FF6D8__14cUnknown337FE8ffff);

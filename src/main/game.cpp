@@ -13,7 +13,7 @@
 #include "sound/bankmanager.h"
 #include "main/lessonman.h"
 #include "render/ps2graphicsman.h"
-#include "_Unknown/tu_001FECC8.h"
+#include "visualfx/transitionman.h"
 #include "main/loadmodules.h"
 #include "ai/player.h"
 #include "camera/bxcamera.h"

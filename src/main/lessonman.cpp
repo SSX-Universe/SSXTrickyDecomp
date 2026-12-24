@@ -7,7 +7,7 @@
 #include "input/input.h"
 #include "ai/aistatehandler.h"
 #include "main/riderstats.h"
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "main/lessonman.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
