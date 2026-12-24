@@ -3213,9 +3213,7 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
     int group = rider->Unknown04;
     int first = line;
     int entry = gGameData.findEntry(rider->Unknown00);
-    int index = gGameData.Roster.Entries[entry].Index;
-    tRaceResults* results = &gGameData.Unknown3264;
-    tRiderResult* stats = &results->Records[index];
+    tRiderResult* stats = gGameData.Unknown3264.getRecord(gGameData.Roster.Entries[entry].Index);
     setColumnText(group, line++, appText(0xDE6));
     setColumnText(group, line++, appText(0x1F8));
     setColumnText(group, line++, appText(0x202));
@@ -3252,12 +3250,12 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
 
 INCLUDE_ASM("ui/overlayman", setupFreerideResults__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 96.7%, see doc/problematic_functions.md
 void cRaceResultsOverlay::setupFreerideResults()
 {
     cResultsOverlay::Unknown44 = 0;
     setRowLayout(static_cast<tOverlayPicture*>(cBackdropOverlay::getOverlayPicture(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
     int i;
+    tRaceRoster* roster = gGameData.getRoster();
     int rows = cResultsOverlay::Unknown04;
     for (i = 0; i < rows; i++) {
         gResultsRowColours[i] = kResultsColourNone;
@@ -3274,7 +3272,7 @@ void cRaceResultsOverlay::setupFreerideResults()
     cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
     cResultsOverlay::Unknown34++;
     setTitle(appText(0xE46));
-    if (gGameData.Roster.Count == 1) {
+    if (roster->Count == 1) {
         setColumnX(0, 192.0f);
         cResultsOverlay::Unknown08 = 2;
     } else {
@@ -3283,7 +3281,7 @@ void cRaceResultsOverlay::setupFreerideResults()
     }
     gResultsRiders[0].Unknown04 = 0;
     gResultsRiders[1].Unknown04 = 3;
-    if (gGameData.Roster.Count == 1) {
+    if (roster->Count == 1) {
         cResultsOverlay::Unknown04 = setFreerideStats(&gResultsRiders[0], 1);
         setColumnWidth(0, 160.0f);
         setColumnWidth(1, 90.0f);

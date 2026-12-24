@@ -330,8 +330,8 @@ void cBoarder::func_00129628()
         RiderMatrix.setOffset(RiderMatrix.getOffset() + before - after);
     }
     int sequence = RiderAnim.getCurrentAnimID(0);
-    if ((ControlState != CS_Void || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB &&
-        RiderAnim.getCurrentAnimCategory(0) != 0x10) {
+    if ((ControlState != CS_Void || sequence == kAID_G_GATESTART) && sequence != kAID_T_EXPERIMENT &&
+        sequence != kAID_TW_EXPERIMENT && RiderAnim.getCurrentAnimCategory(0) != 0x10) {
         t4Vector place = center;
         if (MotionState == 2 || MotionState == 4) {
             place += DampGroundNormal * KneeOffset * Entry->Scale;

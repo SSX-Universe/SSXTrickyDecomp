@@ -90,7 +90,7 @@ void cVideoModule::unknownSlot5()
     } else if (gGameData.Unknown3710 == 1) {
         cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
     } else if (gGameData.countPlayers() == 1) {
-        if (gGameData.Roster.Course == 10) {
+        if (gGameData.Roster.Course == kVenueTrickTutorial) {
             cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
         } else {
             cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);

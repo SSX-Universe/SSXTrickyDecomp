@@ -11,8 +11,8 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,175 | 98.74% |
-| Partial | 104 | 1.26% |
+| Matching | 8,177 | 98.77% |
+| Partial | 102 | 1.23% |
 | Not started | 0 | 0.00% |
 | **Total** | **8,279** | |
 
@@ -22,9 +22,9 @@ Of the matching functions, 485 are type info: the compiler writes them from the 
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,172 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,174 matching functions written as C++ by hand.
 
-Code matched: 1,852,684 of 1,987,712 bytes (93.21%).
+Code matched: 1,853,684 of 1,987,712 bytes (93.26%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 285 functions (60,936 bytes) of Sony's SDK and 179 functions (24,200 bytes) of the compiler's runtime and the C library, in 41 files (listed at the end), and 448 more functions (87,536 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out. The data figure also leaves out 644 bytes that the linker writes: its lists of the functions that run at startup and at exit, and the table of exception-frame tables in front of them.
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
-| `ui/overlayman` | descriptive | 295 | 10 | 0 | 305 |
+| `ui/overlayman` | descriptive | 296 | 9 | 0 | 305 |
 | `object/railmannode` |  | 282 | 1 | 0 | 283 |
 | `fe/fe3dwidgets` | descriptive | 261 | 0 | 0 | 261 |
 | `ai/boarder` | descriptive | 222 | 0 | 0 | 222 |
@@ -66,7 +66,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ai/boarderrender` | descriptive | 80 | 6 | 0 | 86 |
 | `fe/fe3danim` | descriptive | 77 | 0 | 0 | 77 |
 | `sound/ssxSpeech` |  | 73 | 3 | 0 | 76 |
-| `camera/bxcamera` | descriptive | 71 | 2 | 0 | 73 |
+| `camera/bxcamera` | descriptive | 72 | 1 | 0 | 73 |
 | `bx/bxobjnode` | descriptive | 70 | 0 | 0 | 70 |
 | `fe/fe3ddialog` | descriptive | 70 | 0 | 0 | 70 |
 | `animation/boardermodel` | descriptive | 66 | 2 | 0 | 68 |
@@ -222,7 +222,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `path/aipath` |  | 8 | 0 | 0 | 8 |
 | `realcore/system/ps2/inittmr` |  | 8 | 0 | 0 | 8 |
 | `snd/extern/coda/cmn/mtdecf` |  | 8 | 0 | 0 | 8 |
-| `snd/mix/sflpf` | descriptive | 8 | 0 | 0 | 8 |
 | `sound/midisys` |  | 8 | 0 | 0 | 8 |
 | `bx/blockman` |  | 7 | 0 | 0 | 7 |
 | `camera/camdirector` | descriptive | 7 | 0 | 0 | 7 |
@@ -238,6 +237,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `lib/spch/spchrand` |  | 6 | 0 | 0 | 6 |
 | `main/gamerender` |  | 6 | 0 | 0 | 6 |
 | `realcore/std/cmn/ustrspf` |  | 5 | 1 | 0 | 6 |
+| `snd/mix/sflpf` | descriptive | 6 | 0 | 0 | 6 |
 | `snd/mix/sfrsf` | descriptive | 5 | 1 | 0 | 6 |
 | `snd/ps2/snddrv_tail` |  | 6 | 0 | 0 | 6 |
 | `sound/soundsys` |  | 6 | 0 | 0 | 6 |
@@ -269,6 +269,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/cmn/sserver` |  | 3 | 1 | 0 | 4 |
 | `snd/cmn/ssysinit` |  | 4 | 0 | 0 | 4 |
 | `snd/cmn/ssysreal` |  | 4 | 0 | 0 | 4 |
+| `snd/mix/sfft16` |  | 4 | 0 | 0 | 4 |
 | `snd/mix/sfhpffir8` |  | 4 | 0 | 0 | 4 |
 | `snd/mix/sfxrevc` |  | 4 | 0 | 0 | 4 |
 | `ai/control/lessonwaitcontrol` | descriptive | 3 | 0 | 0 | 3 |
@@ -305,7 +306,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/cmn/sgettag` |  | 2 | 0 | 0 | 2 |
 | `snd/cmn/smath64` |  | 2 | 0 | 0 | 2 |
 | `snd/cmn/sstovrhd` |  | 2 | 0 | 0 | 2 |
-| `snd/mix/sfft16` |  | 2 | 0 | 0 | 2 |
 | `snd/mix/sfilter` |  | 2 | 0 | 0 | 2 |
 | `snd/mix/sinitut` |  | 2 | 0 | 0 | 2 |
 | `snd/mix/smixfilt` |  | 2 | 0 | 0 | 2 |
@@ -1979,7 +1979,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `camera/bxcamera` (descriptive)
 
-71 matching, 2 partial, 0 not started (73 total)
+72 matching, 1 partial, 0 not started (73 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2018,6 +2018,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_00178180` | Matching (inline copy) | 100.00% | 64 |
 | `cBxCamera::getMode` | Matching | 100.00% | 8 |
 | `cBxCamera::getRider` | Matching | 100.00% | 8 |
+| `cBxCamera::getSharedShot` | Matching | 100.00% | 48 |
 | `cBxCamera::getShot` | Matching | 100.00% | 8 |
 | `cBxCamera::getTargetRider(int)` | Matching | 100.00% | 168 |
 | `cBxCamera::getViewNumber` | Matching | 100.00% | 104 |
@@ -2055,7 +2056,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxCamera::useCamera(char const *)` | Matching | 100.00% | 144 |
 | `worldToStageArea(int, t4Vector*, float*)` | Matching | 100.00% | 664 |
 | `cBxCamera::startScene(tCamDirectorCue *)` | Partial | 79.68% | 1768 |
-| `cBxCamera::getSharedShot` | Partial | 71.67% | 48 |
 
 ### `camera/camanimation` (descriptive)
 
@@ -2463,7 +2463,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWGroup::format` | Matching | 100.00% | 56 |
 | `cFE3DDialog::func_002686C0(float)` | Matching | 100.00% | 328 |
 | `cFE3DDialog::func_00268808(float)` | Matching | 100.00% | 312 |
-| `cUnknown337FE8::func_00268CE0(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_00268CE0(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `cFE3DDialog::func_00268D00(float)` | Matching | 100.00% | 8 |
 | `cFE3DDialog::func_00268D08` | Matching | 100.00% | 8 |
 | `cFE3DDialog::func_00268D10(tVec4F const &)` | Matching | 100.00% | 40 |
@@ -4962,8 +4962,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGame::restartCameras` | Matching | 100.00% | 104 |
 | `cGame::restart` | Matching | 100.00% | 328 |
 | `cGame::restoreViews` | Matching | 100.00% | 16 |
-| `cUnknown337FE8::setColour(tRGB const &)` | Matching | 100.00% | 16 |
-| `cUnknown337FE8::setColour(float, float, float)` | Matching | 100.00% | 32 |
+| `c2DRender::setColour(tRGB const &)` | Matching | 100.00% | 16 |
+| `c2DRender::setColour(float, float, float)` | Matching | 100.00% | 32 |
 | `cGame::setPaused(bool)` | Matching | 100.00% | 8 |
 | `cGame::setSplitMode(bool)` | Matching | 100.00% | 80 |
 | `cGame::showLeaderFirst` | Matching | 100.00% | 456 |
@@ -5229,8 +5229,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cLessonMan::reset` | Matching | 100.00% | 144 |
 | `cLessonMan::restart` | Matching | 100.00% | 304 |
 | `cLessonMan::restorePad` | Matching | 100.00% | 96 |
-| `cUnknown337FE8::setColour(tARGB const &)` | Matching | 100.00% | 24 |
-| `cUnknown337FE8::setColour(float, float, float, float)` | Matching | 100.00% | 24 |
+| `c2DRender::setColour(tARGB const &)` | Matching | 100.00% | 24 |
+| `c2DRender::setColour(float, float, float, float)` | Matching | 100.00% | 24 |
 | `cLessonMan::setNextState(int)` | Matching | 100.00% | 96 |
 | `cLessonMan::setupLessonEndMenu` | Matching | 100.00% | 112 |
 | `cLessonMan::setupPracticeEndMenu` | Matching | 100.00% | 112 |
@@ -5284,7 +5284,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFlakeSpinnerLoad::drawPanel(tSpinnerSlot *, int, float, float, unsigned short const *, float, float, int)` | Matching | 100.00% | 592 |
 | `cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot *, int)` | Matching | 100.00% | 616 |
 | `formatLoadTime(int, unsigned short*)` | Matching | 100.00% | 240 |
-| `cUnknown337FE8::func_00250000(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_00250000(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `func_002502E8(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `func_00250300` | Matching (inline copy) | 100.00% | 40 |
 | `func_00250328` | Matching | 100.00% | 64 |
@@ -5380,7 +5380,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001844A0` | Matching (inline copy) | 100.00% | 40 |
 | `func_001844C8` | Matching | 100.00% | 64 |
 | `func_00184508(void*, int)` | Matching (inline copy) | 100.00% | 32 |
-| `cUnknown337FE8::func_00184528(tRGB const &)` | Matching (inline copy) | 100.00% | 16 |
+| `c2DRender::func_00184528(tRGB const &)` | Matching (inline copy) | 100.00% | 16 |
 | `func_00184538(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_00184578()` | Matching (inline copy) | 100.00% | 8 |
 | `func_00184580(tARGB*, float, float, float)` | Matching (inline copy) | 100.00% | 32 |
@@ -6942,20 +6942,20 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `global constructors keyed to cUnknown337FE8::cUnknown337FE8(void)` | Matching | 100.00% | 16 |
-| `cUnknown337FE8::cUnknown337FE8(void)` | Matching | 100.00% | 56 |
-| `cUnknown337FE8::drawLine(float, float, float, float)` | Matching | 100.00% | 296 |
-| `cUnknown337FE8::drawLine(float, float, float, float, tARGB const &, tARGB const &)` | Matching | 100.00% | 328 |
-| `cUnknown337FE8::drawRectOutline(float, float, float, float)` | Matching | 100.00% | 456 |
-| `cUnknown337FE8::drawRect(float, float, float, float)` | Matching | 100.00% | 408 |
-| `cUnknown337FE8::drawRect(float, float, float, float, tARGB const &, tARGB const &, tARGB const &, tARGB const &)` | Matching | 100.00% | 568 |
-| `cUnknown337FE8::drawRotatedRect(float, float, float, float, float)` | Matching | 100.00% | 640 |
-| `cUnknown337FE8::drawRotatedTexturedRect(float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 688 |
-| `cUnknown337FE8::drawTexturedRect(float, float, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &, float, float, float, float)` | Matching | 100.00% | 600 |
-| `cUnknown337FE8::drawTexturedRect(float, float, float, float, float, float, float, float)` | Matching | 100.00% | 408 |
-| `cUnknown337FE8::drawTriangle(float, float, float, float, float, float)` | Matching | 100.00% | 344 |
-| `cUnknown337FE8::func_0019BDF8(float, float, float, float, float, float, float, float)` | Matching | 100.00% | 408 |
-| `cUnknown337FE8::func_0019BF90(float, float, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &, float, float, float, float)` | Matching | 100.00% | 600 |
+| `global constructors keyed to c2DRender::c2DRender(void)` | Matching | 100.00% | 16 |
+| `c2DRender::c2DRender(void)` | Matching | 100.00% | 56 |
+| `c2DRender::drawLine(float, float, float, float)` | Matching | 100.00% | 296 |
+| `c2DRender::drawLine(float, float, float, float, tARGB const &, tARGB const &)` | Matching | 100.00% | 328 |
+| `c2DRender::drawRectOutline(float, float, float, float)` | Matching | 100.00% | 456 |
+| `c2DRender::drawRect(float, float, float, float)` | Matching | 100.00% | 408 |
+| `c2DRender::drawRect(float, float, float, float, tARGB const &, tARGB const &, tARGB const &, tARGB const &)` | Matching | 100.00% | 568 |
+| `c2DRender::drawRotRect(float, float, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &, float, float, float, float)` | Matching | 100.00% | 600 |
+| `c2DRender::drawRotRect(float, float, float, float, float, float, float, float)` | Matching | 100.00% | 408 |
+| `c2DRender::drawRotatedRect(float, float, float, float, float)` | Matching | 100.00% | 640 |
+| `c2DRender::drawRotatedTexturedRect(float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 688 |
+| `c2DRender::drawTexturedRect(float, float, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &, float, float, float, float)` | Matching | 100.00% | 600 |
+| `c2DRender::drawTexturedRect(float, float, float, float, float, float, float, float)` | Matching | 100.00% | 408 |
+| `c2DRender::drawTriangle(float, float, float, float, float, float)` | Matching | 100.00% | 344 |
 
 ### `render/bxps2ds`
 
@@ -8554,12 +8554,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/mix/sfft16`
 
-2 matching, 0 partial, 0 not started (2 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SFILTER_ft16` | Matching | 100.00% | 120 |
 | `SFILTER_ft16init(FT16STATE*)` | Matching | 100.00% | 20 |
+| `func_002E3A5C` | Matching (hand-written asm) | 100.00% | 208 |
+| `func_002E3B2C` | Matching (hand-written asm) | 100.00% | 132 |
 
 ### `snd/mix/sfhpffir8`
 
@@ -8583,7 +8585,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/mix/sflpf` (descriptive)
 
-8 matching, 0 partial, 0 not started (8 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8592,8 +8594,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `SFILTER_lpfRC` | Matching | 100.00% | 144 |
 | `SFILTER_modifyLPFRC` | Matching | 100.00% | 48 |
 | `SNDI_fir8` | Matching | 100.00% | 288 |
-| `func_002E3A5C` | Matching (hand-written asm) | 100.00% | 208 |
-| `func_002E3B2C` | Matching (hand-written asm) | 100.00% | 132 |
 | `func_002E3BB0` | Matching | 100.00% | 80 |
 
 ### `snd/mix/sfrsf` (descriptive)
@@ -10028,7 +10028,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0019E7A0(int, tARGB*)` | Matching | 100.00% | 160 |
 | `func_0019E840(int, tVec4F*)` | Matching | 100.00% | 72 |
 | `cHUDOverlay::func_001A1EB0` | Matching | 100.00% | 104 |
-| `cUnknown337FE8::func_001A6AB8(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001A6AB8(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001A6B88` | Matching (inline copy) | 100.00% | 24 |
 | `cHUDOverlay::getBounceOffset(float, float)` | Matching | 100.00% | 160 |
 | `cHUDOverlay::getEntry(int)` | Matching | 100.00% | 48 |
@@ -10065,10 +10065,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMockupEditor::func_001D4D08` | Matching | 100.00% | 112 |
 | `cMockupEditor::func_001D4D78` | Matching | 100.00% | 112 |
 | `cMockupEditor::func_001D4DE8(int)` | Matching | 100.00% | 408 |
-| `cUnknown337FE8::func_001D5028(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001D5028(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001D5040(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001D5058(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `cUnknown337FE8::func_001D5098(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001D5098(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `cMockupEditor::hide` | Matching | 100.00% | 8 |
 | `cMockupItem::increaseField` | Matching | 100.00% | 240 |
 | `cMockupItem::nextField` | Matching | 100.00% | 208 |
@@ -10084,7 +10084,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ui/overlayman` (descriptive)
 
-295 matching, 10 partial, 0 not started (305 total)
+296 matching, 9 partial, 0 not started (305 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10196,7 +10196,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001A9920()` | Matching | 100.00% | 8 |
 | `cRaceResultsOverlay::func_001B2158(tResultsRider *, float, float, float, float, int)` | Matching | 100.00% | 720 |
 | `cPointDistributionOverlay::func_001BA300` | Matching | 100.00% | 48 |
-| `cUnknown337FE8::func_001BDA18(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001BDA18(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `cSelectNextEventOverlay::func_001BDA30(bool)` | Matching | 100.00% | 8 |
 | `cSelectNextVenueOverlay::func_001BDD88(bool)` | Matching | 100.00% | 8 |
 | `cScreenOverlay::func_001C0018(void) const` | Matching | 100.00% | 8 |
@@ -10205,7 +10205,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001C02B0(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001C02C8(void*, int)` | Matching (inline copy) | 100.00% | 32 |
 | `func_001C02E8(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `cUnknown337FE8::func_001C0328(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001C0328(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `cResultsOverlay::getColumnAlign(int) const` | Matching | 100.00% | 24 |
 | `cResultsOverlay::getColumnHeader(int)` | Matching | 100.00% | 24 |
 | `cResultsOverlay::getColumnHeader(int) const` | Matching | 100.00% | 24 |
@@ -10349,6 +10349,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cResultsOverlay::setTitle(char const *)` | Matching | 100.00% | 16 |
 | `cPauseMenuOverlay::setUpMainPage` | Matching | 100.00% | 360 |
 | `cPauseMenuOverlay::setUpOptionsPage` | Matching | 100.00% | 1168 |
+| `cRaceResultsOverlay::setupFreerideResults` | Matching | 100.00% | 952 |
 | `cRaceResultsOverlay::setupLessonResults` | Matching | 100.00% | 256 |
 | `cNextRaceOverlay::setupNextRace` | Matching | 100.00% | 624 |
 | `cNextRaceOverlay::setupNextShowoff` | Matching | 100.00% | 976 |
@@ -10387,7 +10388,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cRaceResultsOverlay::renderFront` | Partial | 99.39% | 3736 |
 | `cSaveOverlay::drawQuestion(unsigned short const *, unsigned short const *, unsigned short const *, int)` | Partial | 98.89% | 1080 |
 | `cResultsOverlay::renderFront` | Partial | 97.22% | 2136 |
-| `cRaceResultsOverlay::setupFreerideResults` | Partial | 96.71% | 952 |
 | `cHiScoreRecordOverlay::showNextRecord` | Partial | 96.50% | 912 |
 | `cRaceResultsOverlay::setupShowoffResults` | Partial | 96.04% | 1728 |
 | `cRaceResultsOverlay::setupCircuitRaceResults` | Partial | 95.45% | 2104 |
@@ -10421,7 +10421,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplayControlOverlay::drawTimeline` | Matching | 100.00% | 1904 |
 | `cReplayControlOverlay::endTimelineView` | Matching | 100.00% | 56 |
 | `cReplayOverlay::func_001EFDB0(int)` | Matching | 100.00% | 136 |
-| `cUnknown337FE8::func_001F0560(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001F0560(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `cReplayOverlay::func_001F0578` | Matching | 100.00% | 8 |
 | `cReplayOverlay::func_001F0580` | Matching | 100.00% | 8 |
 | `cReplayOverlay::func_001F0588` | Matching | 100.00% | 8 |
@@ -10464,9 +10464,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cTextBlock::drawVCentred(int, int)` | Matching | 100.00% | 264 |
 | `cTextBlock::draw` | Matching | 100.00% | 576 |
 | `cTextBlock::draw(int, int)` | Matching | 100.00% | 624 |
-| `cUnknown337FE8::func_00196690(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_00196690(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001966A8(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `cUnknown337FE8::func_001966E8(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001966E8(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `cTextBlock::getHeight` | Matching | 100.00% | 136 |
 | `cTextBlock::getNumLines` | Matching | 100.00% | 56 |
 | `cTextBlock::getWidth` | Matching | 100.00% | 88 |
@@ -10914,11 +10914,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMenuItem::canHaveFocus` | Matching | 100.00% | 72 |
 | `cMenu::checkFocus` | Matching | 100.00% | 88 |
 | `drawBox(tRect, tRGB, int)` | Matching | 100.00% | 936 |
-| `cUnknown337FE8::func_0018DF38(tRect const &)` | Matching | 100.00% | 40 |
+| `c2DRender::drawRect(tRect const &)` | Matching | 100.00% | 40 |
 | `func_0018DF70` | Matching (inline copy) | 100.00% | 16 |
 | `func_0018E7D8(void*)` | Matching (inline copy) | 100.00% | 64 |
-| `cUnknown337FE8::func_0018E818(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
-| `cUnknown337FE8::func_0018E830(float, float, float)` | Matching (inline copy) | 100.00% | 32 |
+| `c2DRender::func_0018E818(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_0018E830(float, float, float)` | Matching (inline copy) | 100.00% | 32 |
 | `cExpandMenuItem::gainFocus(tMIGainFocus)` | Matching | 100.00% | 120 |
 | `cMenuItem::gainFocus(tMIGainFocus)` | Matching | 100.00% | 8 |
 | `cMenuSys::getActivePad` | Matching | 100.00% | 8 |
@@ -11019,7 +11019,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFloatMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
 | `cCommandMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
 | `cRGBTitleMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
-| `cUnknown337FE8::setColour(float, tRGB)` | Matching | 100.00% | 16 |
+| `c2DRender::setColour(float, tRGB)` | Matching | 100.00% | 16 |
 | `cEnumMenuItem::setEnumTagsNullTerm(tCFMEnumTag const *)` | Matching | 100.00% | 64 |
 | `cEnumMenuItem::setEnumTags(int, tCFMEnumTag const *)` | Matching | 100.00% | 16 |
 | `cEnumMenuItem::setEnum(int *)` | Matching | 100.00% | 8 |
@@ -11204,8 +11204,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cTransitionMan::cTransitionMan(void)` | Matching | 100.00% | 32 |
 | `cTransitionMan::applyDisplayFormat` | Matching | 100.00% | 64 |
 | `func_001FF698()` | Matching | 100.00% | 8 |
-| `cUnknown337FE8::func_001FF6C8(tRGB, float)` | Matching (inline copy) | 100.00% | 16 |
-| `cUnknown337FE8::func_001FF6D8(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
+| `c2DRender::func_001FF6C8(tRGB, float)` | Matching (inline copy) | 100.00% | 16 |
+| `c2DRender::func_001FF6D8(float, float, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `cTransitionMan::renderFade` | Matching | 100.00% | 688 |
 | `cTransitionMan::setFullHeight` | Matching | 100.00% | 120 |
 | `startFade(cTransitionMan*, const tRGB&, float, float, float, int)` | Matching | 100.00% | 80 |
