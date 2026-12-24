@@ -1320,7 +1320,7 @@ tMIR cStringMenuItem::input()
         }
         break;
     }
-    case 0x63:
+    case 'c':
         Text[Unknown1C] = stepChar(Text[Unknown1C], 1);
         Menu->onChange(this);
         break;
@@ -1328,7 +1328,7 @@ tMIR cStringMenuItem::input()
         Text[Unknown1C] = stepChar(Text[Unknown1C], -1);
         Menu->onChange(this);
         break;
-    case 0x61: {
+    case 'a': {
         int length = func_002FD260(Text);
         if (length < Size - 1) {
             Text[length + 1] = 0;
@@ -1340,7 +1340,7 @@ tMIR cStringMenuItem::input()
         }
         break;
     }
-    case 0x41: {
+    case 'A': {
         int i = Unknown1C;
         while ((Text[i] = Text[i + 1]) != 0) {
             i++;
