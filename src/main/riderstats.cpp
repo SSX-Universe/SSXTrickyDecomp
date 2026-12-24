@@ -57,18 +57,18 @@ INCLUDE_ASM("main/riderstats", __13cRosterFiller);
     gRiderOutfits[rider][outfit].HeadModel = (headModel)
 
 // Descriptive name: the files of a rider's seven outfits. Each has a suit of its own, but the last one has the sixth's.
-#define SET_RIDER_FILES(rider)                                        \
-    SET_OUTFIT_FILES(rider, 0, (rider) * 7 + 0, rider, rider, rider); \
-    SET_OUTFIT_FILES(rider, 1, (rider) * 7 + 1, rider, rider, rider); \
-    SET_OUTFIT_FILES(rider, 2, (rider) * 7 + 2, rider, rider, rider); \
-    SET_OUTFIT_FILES(rider, 3, (rider) * 7 + 3, rider, rider, rider); \
-    SET_OUTFIT_FILES(rider, 4, (rider) * 7 + 4, rider, rider, rider); \
-    SET_OUTFIT_FILES(rider, 5, (rider) * 7 + 5, rider, rider, rider); \
-    SET_OUTFIT_FILES(rider, 6, (rider) * 7 + 5, rider, rider, rider)
+#define SET_RIDER_FILES(rider)                                                  \
+    SET_OUTFIT_FILES(rider, 0, (rider) * kNumOutfits + 0, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 1, (rider) * kNumOutfits + 1, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 2, (rider) * kNumOutfits + 2, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 3, (rider) * kNumOutfits + 3, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 4, (rider) * kNumOutfits + 4, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 5, (rider) * kNumOutfits + 5, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 6, (rider) * kNumOutfits + 5, rider, rider, rider)
 
 // Descriptive names: the numbers of a rider's twelve boards, which follow those of the rider before.
 #define SET_BOARD_NUMBER(rider, board) \
-    gRiderBoardNumbers[rider][board] = static_cast<tBoardNumber>((rider) * 12 + (board))
+    gRiderBoardNumbers[rider][board] = static_cast<tBoardNumber>((rider) * kNumBoards + (board))
 #define SET_BOARD_NUMBERS(rider) \
     SET_BOARD_NUMBER(rider, 0); \
     SET_BOARD_NUMBER(rider, 1); \
@@ -236,7 +236,7 @@ INCLUDE_ASM("main/riderstats", setupComputer__13cRosterFillerP12tRiderRecordP14t
 void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, tRosterEntry* entry)
 {
     libc__strcpy_newlib_(entry->Name, record->Name);
-    int outfit = BXrand() % 5;
+    int outfit = BXrand() % 5; // never one of the last two
     int board = BXrand() % kNumBoards;
     entry->Rider = record->Rider;
     entry->AnimRider = record->Rider;

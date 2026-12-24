@@ -136,9 +136,15 @@ enum tSpinnerSlotId {
     kSlot_Border = 3,        // the strip along the top and the bottom
     kSlot_ProgressIcons = 6, // ten, one for each step of the load
     kSlot_FrontEnd = 16,     // the picture on the way to the front end
+    kSlot_BarFilled = 17,    // the bars of the riders' stats
+    kSlot_BarEmpty = 18,
+    kSlot_BarEnd = 19,
     kSlot_Tutorial = 20,     // the pad of the trick tutorial
     kSlot_BackdropLast = 23, // the piece that ends the backdrop on the right
     kSlot_BackdropStep = 24, // the piece at each of its two steps
+    kSlot_MirroredBarFilled = 25, // the same for a bar that grows to the left
+    kSlot_MirroredBarEmpty = 26,
+    kSlot_MirroredBarEnd = 27,
     kNumSpinnerSlots = 28
 };
 
@@ -408,6 +414,11 @@ public:
 // The loading screen of the rider ranking (RTTI cRiderRankingLoad, vtable 0x3A5038).
 class cRiderRankingLoad : public cFlakeSpinnerLoad {
 public:
+    // Descriptive names: the records of Timeline, one for each text that is written.
+    enum tTiming {
+        kTiming_Heading = 1, kTiming_Message = 2, kTiming_RankName = 3, kTiming_BoardName = 4, kTiming_BoardKindName = 5
+    };
+
     cRiderRankingLoad();
     virtual ~cRiderRankingLoad();
     virtual void onShow();

@@ -31,6 +31,8 @@ bool cMCOverlayManager::mSaveInProgress = false;
 #ifdef SKIP_ASM
 // Descriptive name: what an update adds to mFlash, about 1/60.
 static const float kFlashStep = 0.01667f;
+// Descriptive name: the length of the texts that GetMessage writes.
+enum { kMaxMessageLength = 256 };
 
 // Descriptive name: whether the card's files can be read.
 #define IS_READABLE(card) ((card)->IsFormatted() && (card)->IsEncodingCorrect() && !(card)->IsDamaged())
@@ -65,7 +67,7 @@ cMCOverlayManager::cMCOverlayManager()
     MEM_fill(mDevices, 0, sizeof(mDevices));
     mSelectedDevice = 0;
     mCurrCheckDevice = 0;
-    MEM_fill(mActiveTitleString, 0, 0x42);
+    MEM_fill(mActiveTitleString, 0, 33 * sizeof(mActiveTitleString[0])); // only the first 33 of its 64 characters
     mCheckAllowed = false;
     mCheckDeviceTicks = 5;
     mCheckCard = false;
@@ -1568,7 +1570,7 @@ void cMCOverlayManager::SettingsWriteStart()
     mSaveInProgress = true;
     gGameData.takeSoundOptions();
     gGameData.getOptions()->Checksum = 0;
-    gGameData.getOptions()->Unknown27D0 = 0x12300003;
+    gGameData.getOptions()->SaveVersion = kOptionsSaveVersion;
     gGameData.getOptions()->Checksum = MEM_checksum(gGameData.getOptions(), sizeof(tGameOptions));
     copySettingsFileName(settingsName, 0x41);
     getProductCode(prefix, 16);
@@ -1666,8 +1668,8 @@ INCLUDE_ASM("main/memcard", drawSaving__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawSaving()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
     drawCardWarning();
 }
@@ -1685,8 +1687,8 @@ INCLUDE_ASM("main/memcard", drawSaveFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawSaveFailed()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
@@ -1695,8 +1697,8 @@ INCLUDE_ASM("main/memcard", drawSaveTooBig__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawSaveTooBig()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
@@ -1705,8 +1707,8 @@ INCLUDE_ASM("main/memcard", drawLoading__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawLoading()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
     drawCardWarning();
 }
@@ -1724,8 +1726,8 @@ INCLUDE_ASM("main/memcard", drawLoadFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawLoadFailed()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
@@ -1734,8 +1736,8 @@ INCLUDE_ASM("main/memcard", drawCheckCards__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawCheckCards()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
 }
 #endif
@@ -1744,8 +1746,8 @@ INCLUDE_ASM("main/memcard", drawCheckCardsWait__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawCheckCardsWait()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
 }
 #endif
@@ -1754,8 +1756,8 @@ INCLUDE_ASM("main/memcard", drawReadingCard__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawReadingCard()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
 }
 #endif
@@ -1764,8 +1766,8 @@ INCLUDE_ASM("main/memcard", drawOverwriteConfirm__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawOverwriteConfirm()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVYes), getText(kOVNo), 1);
 }
 #endif
@@ -1774,8 +1776,8 @@ INCLUDE_ASM("main/memcard", drawNoCardsError__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawNoCardsError()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVRetry), getText(kOVCancel), 1);
 }
 #endif
@@ -1784,8 +1786,8 @@ INCLUDE_ASM("main/memcard", drawCardInvalid__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawCardInvalid()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVRetry), getText(kOVCancel), 1);
 }
 #endif
@@ -1794,8 +1796,8 @@ INCLUDE_ASM("main/memcard", drawNoFreeBlocks__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawNoFreeBlocks()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVRetry), getText(kOVCancel), 1);
 }
 #endif
@@ -1804,8 +1806,8 @@ INCLUDE_ASM("main/memcard", drawFormatConfirm__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawFormatConfirm()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVFormat), getText(kOVCancel), 0);
 }
 #endif
@@ -1814,8 +1816,8 @@ INCLUDE_ASM("main/memcard", drawFormatProgress__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawFormatProgress()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
     drawCardWarning();
 }
@@ -1825,8 +1827,8 @@ INCLUDE_ASM("main/memcard", drawFormatFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawFormatFailed()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
@@ -1835,8 +1837,8 @@ INCLUDE_ASM("main/memcard", drawDeleteConfirm__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawDeleteConfirm()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVYes), getText(kOVNo), 1);
 }
 #endif
@@ -1845,8 +1847,8 @@ INCLUDE_ASM("main/memcard", drawDeleteDoneWait__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawDeleteDoneWait()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
     drawCardWarning();
 }
@@ -1856,8 +1858,8 @@ INCLUDE_ASM("main/memcard", drawDeleteProgress__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawDeleteProgress()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawMessage(message);
     drawCardWarning();
 }
@@ -1875,8 +1877,8 @@ INCLUDE_ASM("main/memcard", drawDeleteFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawDeleteFailed()
 {
-    unsigned short message[256];
-    GetMessage(message, 256);
+    unsigned short message[kMaxMessageLength];
+    GetMessage(message, kMaxMessageLength);
     drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif

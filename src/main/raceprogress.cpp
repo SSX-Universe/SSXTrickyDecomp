@@ -37,6 +37,9 @@ struct tRivalChoice {
 extern tRivalChoice gRivalChoices[RIDER_COUNT];
 
 // Descriptive name: the points of each tMedal.
+// Descriptive name: how many courses the circuit has, for the races and for the showoffs alike.
+enum { kNumCircuitCourses = 8 };
+
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
 
 // Descriptive name: adds a prize to the list. A macro, as an inline function doesn't match.
@@ -84,12 +87,12 @@ INCLUDE_ASM("main/raceprogress", findRaceOrder__FiPi);
 #ifdef SKIP_ASM
 tCourseOrder* findRaceOrder(int course, int* index)
 {
-    for (*index = 0; *index < 8; (*index)++) {
+    for (*index = 0; *index < kNumCircuitCourses; (*index)++) {
         if (kCourseOrder[*index].Course == course) {
             return &kCourseOrder[*index];
         }
     }
-    return &kCourseOrder[7];
+    return &kCourseOrder[kNumCircuitCourses - 1];
 }
 #endif
 
@@ -97,12 +100,12 @@ INCLUDE_ASM("main/raceprogress", findShowoffOrder__FiPi);
 #ifdef SKIP_ASM
 tCourseOrder* findShowoffOrder(int course, int* index)
 {
-    for (*index = 0; *index < 8; (*index)++) {
+    for (*index = 0; *index < kNumCircuitCourses; (*index)++) {
         if (kShowoffCourseOrder[*index].Course == course) {
             return &kShowoffCourseOrder[*index];
         }
     }
-    return &kShowoffCourseOrder[7];
+    return &kShowoffCourseOrder[kNumCircuitCourses - 1];
 }
 #endif
 
@@ -180,11 +183,11 @@ bool cWorldCircuit::isLastCourse()
     int index;
     if (Roster->Mode == kGameModeCircuitRace) {
         findRaceOrder(Roster->Course, &index);
-        return index == 7;
+        return index == kNumCircuitCourses - 1;
     }
     if (Roster->Mode == kGameModeCircuitShowoff) {
         findShowoffOrder(Roster->Course, &index);
-        return index == 7;
+        return index == kNumCircuitCourses - 1;
     }
     return false;
 }
@@ -240,7 +243,7 @@ void cWorldCircuit::restartHeats()
 
 INCLUDE_ASM("main/raceprogress", endRace__13cWorldCircuit);
 #ifdef SKIP_ASM
-// Descriptive name: gives the prizes and notes whether there were any. Written in place it doesn't match.
+// Descriptive name: gives the prizes and notes whether there were any.
 inline void cWorldCircuit::givePrizes(int oldPoints, int newPoints, int medal)
 {
     addPrizes(oldPoints, newPoints, medal);
@@ -295,14 +298,14 @@ void cWorldCircuit::endRace()
                 Slot->Progress->ScaledPoints = pointsToMax;
             } else {
                 bool allGold = true;
-                for (int i = 0; i < 8; i++) {
+                for (int i = 0; i < kNumCircuitCourses; i++) {
                     if (Slot->Progress->Courses[kCourseOrder[i].Course].RaceMedal != kMedalGold) {
                         allGold = false;
                         break;
                     }
                 }
                 if (allGold) {
-                    for (int i = 0; i < 8; i++) {
+                    for (int i = 0; i < kNumCircuitCourses; i++) {
                         if (Slot->Progress->Courses[kShowoffCourseOrder[i].Course].ShowoffMedal != kMedalGold) {
                             allGold = false;
                             break;

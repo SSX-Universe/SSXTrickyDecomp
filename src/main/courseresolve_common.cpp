@@ -236,6 +236,7 @@ int cCourseResolve_Common::ResolveTGroups(tPS2TGroupData* data)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveTGroup__21cCourseResolve_CommonP10tPS2TGroup);
 #ifdef SKIP_ASM
+// Turns the offsets of the group's lists into pointers, and the indices in the lists into pointers to the records.
 int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
 {
     ResolveDebugPrint("RESOLVING TGROUP");
@@ -250,7 +251,8 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
     ResolveDebugPrint("%-24s  %-6d", "Num Particle Instance", group->NumParticleInstances);
     ResolveDebugPrint("%-24s  %-6d", "Num Splines", group->NumSplines);
     ResolveDebugPrint("%-24s  %-6d", "Num Lights Inside", group->NumLightsInside);
-    ResolveDebugPrint("%-24s  %-6d", "Num Lights Crossing", group->NumLightsInside);
+    ResolveDebugPrint("%-24s  %-6d", "Num Lights Crossing",
+                      group->NumLightsInside); // the original prints this one again, not NumLightsCrossing
     ResolveDebugPrint("%-24s  %-6d", "Num Elements", group->NumElements);
     group->NodesOffset += reinterpret_cast<int>(group);
     if (group->PatchesOffset != 0) {
@@ -273,7 +275,7 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
     }
     int i;
     tPS2INode* inode = group->INodes;
-    for (i = 0; i < 16; i++, inode++) {
+    for (i = 0; i < kNumINodes; i++, inode++) {
         ResolveINode(reinterpret_cast<int>(group), inode);
     }
     tPatchRef* patch = group->Patches;

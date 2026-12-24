@@ -293,15 +293,18 @@ int cFlakeSpinnerLoad::continueLoad()
 
 INCLUDE_ASM("main/loadmodules", openPictures__17cFlakeSpinnerLoadP12tLoadPicturei);
 #ifdef SKIP_ASM
+// Descriptive name: the size of the buffer that the pictures of the archive are loaded into.
+enum { kPictureBufferSize = 0x11800 };
+
 void cFlakeSpinnerLoad::openPictures(tLoadPicture* pictures, int count)
 {
     PictureArchive.open(kLoadScreenArchive, MEMF_FROMTOP);
     PictureList = pictures;
     NumPictures = count;
     if (count) {
-        char* buffer = static_cast<char*>(REAL__MEM_alloc("LoadPicDataBuffer", 0x11800, 0));
+        char* buffer = static_cast<char*>(REAL__MEM_alloc("LoadPicDataBuffer", kPictureBufferSize, 0));
         if (buffer) {
-            MEM_fill(buffer, 0xDEADC0ED, 0x11800);
+            MEM_fill(buffer, 0xDEADC0ED, kPictureBufferSize);
         }
         PictureBuffer = buffer;
         ArePicturesLoaded = 0;
@@ -942,7 +945,7 @@ void c1PTrackLoad::setupTexts()
     }
     Timeline.addRecord(kTiming_Title, 1, 2, TIMELINE_UP, 0, textLength(Texts[kText_Title]));
     Timeline.addRecord(kTiming_CircuitPicture, 1, 70, TIMELINE_LINE, 0, 1000);
-    Timeline.addRecord(19, 1, 1, TIMELINE_UP, 0, 130);
+    Timeline.addRecord(19, 1, 1, TIMELINE_UP, 0, 130); // nothing reads it
     Timeline.addRecord(kTiming_ModePanel, 1, 70, TIMELINE_LINE, 0, 1000);
     Timeline.addRecord(kTiming_Medal, 1, 2, TIMELINE_UP, 0, textLength(Texts[kText_Medal]) + 60);
     Timeline.addRecord(kTiming_Track, 2, 2, TIMELINE_UP, 0, textLength(Texts[kText_Track]));
@@ -1110,6 +1113,16 @@ void c1PTrackLoad::renderTexts()
 
 INCLUDE_ASM("main/loadmodules", __12c2PTrackLoad);
 #ifdef SKIP_ASM
+// Descriptive names: where finishLoad copies the pictures of the stat bars to, for cFE3DProgressBar.
+enum {
+    kPicture_MirroredBarEnd = 0xC2, // for the first player's bars, which grow to the left
+    kPicture_MirroredBarEmpty = 0xC3,
+    kPicture_MirroredBarFilled = 0xC4,
+    kPicture_BarEnd = 0xC5, // for the second player's
+    kPicture_BarEmpty = 0xC6,
+    kPicture_BarFilled = 0xC7
+};
+
 c2PTrackLoad::c2PTrackLoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
@@ -1162,12 +1175,12 @@ int c2PTrackLoad::finishLoad()
     if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(PictureMan)) {
         HasTextures = true;
         setSpinnerSlots(this, PictureMan);
-        PictureMan->copyPicture(0xC7, 0x11);
-        PictureMan->copyPicture(0xC6, 0x12);
-        PictureMan->copyPicture(0xC5, 0x13);
-        PictureMan->copyPicture(0xC4, 0x19);
-        PictureMan->copyPicture(0xC3, 0x1A);
-        PictureMan->copyPicture(0xC2, 0x1B);
+        PictureMan->copyPicture(kPicture_BarFilled, kSlot_BarFilled);
+        PictureMan->copyPicture(kPicture_BarEmpty, kSlot_BarEmpty);
+        PictureMan->copyPicture(kPicture_BarEnd, kSlot_BarEnd);
+        PictureMan->copyPicture(kPicture_MirroredBarFilled, kSlot_MirroredBarFilled);
+        PictureMan->copyPicture(kPicture_MirroredBarEmpty, kSlot_MirroredBarEmpty);
+        PictureMan->copyPicture(kPicture_MirroredBarEnd, kSlot_MirroredBarEnd);
         return 1;
     }
     return 0;
@@ -1284,9 +1297,9 @@ void c2PTrackLoad::renderPictures()
         bar.setHeight(10.0f);
         float y = 237.0f;
         for (int i = 0; i < 4; i++) {
-            bar.setEmptyPicture(0xC3);
-            bar.setFilledPicture(0xC4);
-            bar.setEndPicture(0xC2);
+            bar.setEmptyPicture(kPicture_MirroredBarEmpty);
+            bar.setFilledPicture(kPicture_MirroredBarFilled);
+            bar.setEndPicture(kPicture_MirroredBarEnd);
             bar.setDirection(1);
             float width = stats[0][i].Total * 3.75f;
             bar.setWidth(width);
@@ -1297,9 +1310,9 @@ void c2PTrackLoad::renderPictures()
             bar.setPosition(215.0f - width, y, 0.0f, 1.0f);
             bar.renderText();
 
-            bar.setEmptyPicture(0xC6);
-            bar.setFilledPicture(0xC7);
-            bar.setEndPicture(0xC5);
+            bar.setEmptyPicture(kPicture_BarEmpty);
+            bar.setFilledPicture(kPicture_BarFilled);
+            bar.setEndPicture(kPicture_BarEnd);
             bar.setDirection(0);
             bar.setWidth(stats[1][i].Total * 3.75f);
             bar.Maximum = stats[1][i].Total;
@@ -1470,7 +1483,7 @@ void c1PFELoad::setupTexts()
     Timeline.addRecord(kTiming_Title, 1, 1, TIMELINE_UP, 0, textLength(Texts[kText_Title]));
     Timeline.addRecord(kTiming_Mode, 2, 1, TIMELINE_UP, 0, textLength(Texts[kText_Mode]));
     Timeline.addRecord(kTiming_Track, 3, 1, TIMELINE_UP, 0, textLength(Texts[kText_Track]));
-    Timeline.addRecord(4, 4, 70, TIMELINE_LINE, 0, 1000);
+    Timeline.addRecord(4, 4, 70, TIMELINE_LINE, 0, 1000); // nothing reads it
     Timeline.addRecord(kTiming_Rider, 4, 1, TIMELINE_UP, 0, textLength(Texts[kText_Rider]) + 8);
     Timeline.addRecord(kTiming_Chapter, 5, 1, TIMELINE_UP, 0, textLength(Texts[kText_Chapter]) + 8);
     Timeline.addRecord(kTiming_Rank, 6, 1, TIMELINE_UP, 0, textLength(Texts[kText_Rank]) + 8);
@@ -1856,25 +1869,38 @@ void cFELoadFromQuit::onShow()
 
 INCLUDE_ASM("main/loadmodules", setupTexts__15cFELoadFromQuit);
 #ifdef SKIP_ASM
+// Descriptive names, after the hints' titles on the disc: each has a title and a text, from kHint00_title on.
+enum {
+    kHint_RiderRanking = 3,
+    kHint_TrickBook = 4,
+    kHint_Knockdowns = 6,
+    kHint_KnockdownsToo = 15, // the same hint again
+    kHint_TimeChallengeReward = 17, // never shown
+    kNumHints = 19
+};
+
+// Picks a hint at random. The riders of the two lowest ranks only get one of four, unless any hint is asked for.
 void cFELoadFromQuit::setupTexts()
 {
     copyText(Texts[0], appText(kLOAD_hints));
     if (AnyHint) {
         do {
-            Hint = BXrand() % 19;
-        } while (Hint == 17);
+            Hint = BXrand() % kNumHints;
+        } while (Hint == kHint_TimeChallengeReward);
     } else {
         int rankText = gGameData.getRankTextId(gGameData.getSlotId(0));
         if (rankText == kCharStatus8 || rankText == kCharStatus9) {
             do {
-                Hint = BXrand() % 19;
-            } while (Hint != 3 && Hint != 4 && Hint != 6 && Hint != 15);
+                Hint = BXrand() % kNumHints;
+            } while (Hint != kHint_RiderRanking && Hint != kHint_TrickBook && Hint != kHint_Knockdowns &&
+                     Hint != kHint_KnockdownsToo);
         } else {
             do {
-                Hint = BXrand() % 19;
-            } while (Hint == 17);
+                Hint = BXrand() % kNumHints;
+            } while (Hint == kHint_TimeChallengeReward);
         }
     }
+    // Heading, title and text of the hint: they appear one after the other.
     Timeline.addRecord(1, 1, 2, TIMELINE_UP, 0, textLength(Texts[0]));
     Timeline.addRecord(2, 2, 1, TIMELINE_UP, 0, textLength(LOCALE_getstr(getTexts(), Hint * 2 + kHint00_title)));
     Timeline.addRecord(3, 3, 1, TIMELINE_UP, 0, textLength(LOCALE_getstr(getTexts(), Hint * 2 + kHint00_text)));
@@ -2193,11 +2219,11 @@ void cRiderRankingLoad::setupTexts()
     } else if (info->Kind == kBoard_Alpine) {
         copyText(BoardKindName, appText(kFEAlpine));
     }
-    Timeline.addRecord(1, 1, 2, TIMELINE_UP, 0, textLength(Heading));
-    Timeline.addRecord(2, 2, 1, TIMELINE_UP, 0, textLength(Message));
-    Timeline.addRecord(3, 3, 2, TIMELINE_UP, 0, textLength(RankName) + 4);
-    Timeline.addRecord(4, 4, 2, TIMELINE_UP, 0, textLength(BoardName) + 4);
-    Timeline.addRecord(5, 5, 2, TIMELINE_UP, 0, textLength(BoardKindName) + 4);
+    Timeline.addRecord(kTiming_Heading, 1, 2, TIMELINE_UP, 0, textLength(Heading));
+    Timeline.addRecord(kTiming_Message, 2, 1, TIMELINE_UP, 0, textLength(Message));
+    Timeline.addRecord(kTiming_RankName, 3, 2, TIMELINE_UP, 0, textLength(RankName) + 4);
+    Timeline.addRecord(kTiming_BoardName, 4, 2, TIMELINE_UP, 0, textLength(BoardName) + 4);
+    Timeline.addRecord(kTiming_BoardKindName, 5, 2, TIMELINE_UP, 0, textLength(BoardKindName) + 4);
 }
 #endif
 
@@ -2255,7 +2281,7 @@ void cRiderRankingLoad::renderTexts()
         TitleFont.textShadowed(1.1f, 15.0f, 25.0f, appText(kLOAD_world));
         TitleFont.textShadowed(1.1f, 46.0f, 54.0f, appText(kLOAD_circuit));
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        title.drawTyped(TEXT_LEFT, 1.2f, 320.0f, 110.0f, Heading, Timeline.getCount(1), 0, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 320.0f, 110.0f, Heading, Timeline.getCount(kTiming_Heading), 0, 1);
         cTextBlock message;
         message.setFont(&MenuFont);
         message.init();
@@ -2268,19 +2294,20 @@ void cRiderRankingLoad::renderTexts()
         message.addText(Message);
         message.wrapText(0);
         message.HasShadow = 0;
-        message.draw(Timeline.getCount(2), 0);
+        message.draw(Timeline.getCount(kTiming_Message), 0);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         MenuFont.righttext(380.0f, 290.0f, RankLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 290.0f, RankName, Timeline.getCount(3), 1, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 290.0f, RankName, Timeline.getCount(kTiming_RankName), 1, 1);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         MenuFont.righttext(380.0f, 323.0f, BoardLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 323.0f, BoardName, Timeline.getCount(4), 1, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 323.0f, BoardName, Timeline.getCount(kTiming_BoardName), 1, 1);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         MenuFont.righttext(380.0f, 356.0f, BoardKindLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 356.0f, BoardKindName, Timeline.getCount(5), 1, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 356.0f, BoardKindName, Timeline.getCount(kTiming_BoardKindName),
+                         1, 1);
     }
 }
 #endif

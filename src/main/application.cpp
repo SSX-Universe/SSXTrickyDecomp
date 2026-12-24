@@ -171,7 +171,8 @@ cGameModule* cApplication::CreateModule()
             gGameData.NextScreen = static_cast<tNextScreen>(gGameData.NextScreen & ~NEXT_VIDEO);
             return new ("VideoPlayer Module", MEMF_ZERO) cVideoModule(gGameData.VideoPath, 1);
         }
-        if (gGameData.NextScreen & 0x3B) {
+        if (gGameData.NextScreen &
+            (NEXT_INTRO | NEXT_FRONT_END | NEXT_UNKNOWN_8 | NEXT_RIDER_SETUP | NEXT_VIDEO)) {
             NextModule = kModule_Game;
             return new ("FrontEnd", MEMF_ZERO) cFE3D(0);
         }
