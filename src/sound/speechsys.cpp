@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "bxlogprint.h"
+#include "bx/core/logprint.h"
 #include "gamevecdelete.h"
 #include "sound/bankmanager.h"
 #include "ai/boarder.h"
