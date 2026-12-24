@@ -11,20 +11,20 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,173 | 98.72% |
-| Partial | 106 | 1.28% |
+| Matching | 8,175 | 98.74% |
+| Partial | 104 | 1.26% |
 | Not started | 0 | 0.00% |
 | **Total** | **8,279** | |
 
 Of the matching functions, 485 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 106 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 487 of the matching functions (23,832 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 488 of the matching functions (23,880 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,171 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,172 matching functions written as C++ by hand.
 
-Code matched: 1,849,004 of 1,987,712 bytes (93.02%).
+Code matched: 1,852,684 of 1,987,712 bytes (93.21%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 285 functions (60,936 bytes) of Sony's SDK and 179 functions (24,200 bytes) of the compiler's runtime and the C library, in 41 files (listed at the end), and 448 more functions (87,536 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out. The data figure also leaves out 644 bytes that the linker writes: its lists of the functions that run at startup and at exit, and the table of exception-frame tables in front of them.
 
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `object/railmannode` |  | 282 | 1 | 0 | 283 |
 | `fe/fe3dwidgets` | descriptive | 261 | 0 | 0 | 261 |
 | `ai/boarder` | descriptive | 222 | 0 | 0 | 222 |
-| `sound/bxaudio` | descriptive | 208 | 2 | 0 | 210 |
+| `sound/bxaudio` | descriptive | 209 | 1 | 0 | 210 |
 | `render/ps2graphicsman` |  | 203 | 2 | 0 | 205 |
 | `util/menu` |  | 205 | 0 | 0 | 205 |
 | `replay/replay` |  | 176 | 1 | 0 | 177 |
@@ -124,7 +124,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/monitor` |  | 24 | 0 | 0 | 24 |
 | `object/scriptnode` | descriptive | 23 | 0 | 0 | 23 |
 | `realcore/file/cmn/hlsfile` |  | 23 | 0 | 0 | 23 |
-| `ui/hudoverlay` | descriptive | 21 | 2 | 0 | 23 |
+| `ui/hudoverlay` | descriptive | 22 | 1 | 0 | 23 |
 | `fe/fe3dscenelist` | descriptive | 22 | 0 | 0 | 22 |
 | `path/basepath` |  | 22 | 0 | 0 | 22 |
 | `realcore/system/ps2/threads` |  | 22 | 0 | 0 | 22 |
@@ -867,7 +867,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `global constructors keyed to cBoarder::checkOpponentCollisions(void)` | Matching | 100.00% | 128 |
+| `global constructors keyed to kBumpSpins` | Matching | 100.00% | 128 |
 | `cBoarder::addNormalDivergence(t4Vector const &)` | Matching | 100.00% | 112 |
 | `cBoarder::checkObjectCollisions` | Matching | 100.00% | 1816 |
 | `cBoarder::checkOpponentCollisions` | Matching | 100.00% | 2392 |
@@ -1204,7 +1204,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `global constructors keyed to cCruiseControl::gainFocus(int)` | Matching | 100.00% | 128 |
 | `cCruiseControl::func_00103660` | Matching | 100.00% | 1320 |
 | `cLandNormalControl::func_001049A0(float)` | Matching | 100.00% | 88 |
-| `func_00105B90(float, const t4Vector&)` | Matching | 100.00% | 48 |
+| `func_00105B90(float, const t4Vector&)` | Matching (inline copy) | 100.00% | 48 |
 | `cBumpControl::gainFocus(int)` | Matching | 100.00% | 32 |
 | `cCruiseControl::gainFocus(int)` | Matching | 100.00% | 24 |
 | `cPrewindControl::gainFocus(int)` | Matching | 100.00% | 120 |
@@ -9062,7 +9062,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/bxaudio` (descriptive)
 
-208 matching, 2 partial, 0 not started (210 total)
+209 matching, 1 partial, 0 not started (210 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9167,6 +9167,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::ResumeMusicAndSounds` | Matching | 100.00% | 8 |
 | `cBXAudio::RiderCollision(cBoarder *, cBoarder *)` | Matching | 100.00% | 984 |
 | `cBXAudio::RiderMusicEvent(cBoarder *, int *, int)` | Matching | 100.00% | 680 |
+| `RunBoardProgram(tBoardProg *, cBoarder *, int *, int *)` | Matching | 100.00% | 1448 |
 | `cBXAudio::SFX_Play2D(int, int)` | Matching | 100.00% | 560 |
 | `SSXAUDIO_DeInit()` | Matching | 100.00% | 72 |
 | `SSXAUDIO_Init(int)` | Matching | 100.00% | 128 |
@@ -9274,7 +9275,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0021E860(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `interpolateSoundCurve(int, int)` | Matching | 100.00% | 200 |
 | `cBXAudio::isMusicDone` | Matching | 100.00% | 32 |
-| `RunBoardProgram(tBoardProg *, cBoarder *, int *, int *)` | Partial | 99.32% | 1448 |
 | `cBXAudio::InGameLoad` | Partial | 98.70% | 1600 |
 
 ### `sound/controller`
@@ -10015,7 +10015,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ui/hudoverlay` (descriptive)
 
-21 matching, 2 partial, 0 not started (23 total)
+22 matching, 1 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10040,7 +10040,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cHUDOverlay::renderFront` | Matching | 100.00% | 576 |
 | `cHUDOverlay::selectLayout(int)` | Matching | 100.00% | 152 |
 | `cHUDOverlay::setLayout(int)` | Matching | 100.00% | 16 |
-| `cHUDOverlay::updateOverlay` | Partial | 99.53% | 2232 |
+| `cHUDOverlay::updateOverlay` | Matching | 100.00% | 2232 |
 | `cHUDOverlay::drawPictures(int, float, float, float, float)` | Partial | 99.45% | 9008 |
 
 ### `ui/mockupeditor` (descriptive)
