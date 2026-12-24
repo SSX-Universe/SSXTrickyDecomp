@@ -617,7 +617,7 @@ void tAIUnknown320C::setupEntry(int index, int rider)
     if (Slot->Info->Rider != rider) {
         setupComputer(&gRiderRecords[rider], &Slot->Progress->Values[rider], &Roster->Entries[index]);
     } else {
-        Slot->PadConfig = Options->PadConfigs[Slot->Id];
+        Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
         setupPlayer(Slot, &Roster->Entries[index]);
         Roster->Entries[index].StartBoost = Unknown18;
     }
@@ -673,7 +673,7 @@ INCLUDE_ASM("main/raceprogress", setupShowoff__14tAIUnknown320C);
 void tAIUnknown320C::setupShowoff()
 {
     Roster->Count = 1;
-    Slot->PadConfig = Options->PadConfigs[Slot->Id];
+    Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
     setupPlayer(Slot, &Roster->Entries[0]);
     Unknown14 = RIVAL_RACE_LAST;
     int index;

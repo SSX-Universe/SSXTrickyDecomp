@@ -111,7 +111,6 @@ static inline char upperCase(char c)
     return c;
 }
 
-// 99.6%, see doc/problematic_functions.md
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
 void cGame::Init()
 {
@@ -122,8 +121,8 @@ void cGame::Init()
     gPatchTessellator.UploadProgramChainB();
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
     cAppMan::TheAppMan->LoadStep = 1;
-    cAppMan::TheAppMan->Pads->GetPad(0)->setMotorsOn(table->getOptions()->Player1Vibration != 0);
-    cAppMan::TheAppMan->Pads->GetPad(1)->setMotorsOn(table->getOptions()->Player2Vibration != 0);
+    cAppMan::TheAppMan->Pads->GetPad(0)->setMotorsOn(table->getSettings()->Player1Vibration != 0);
+    cAppMan::TheAppMan->Pads->GetPad(1)->setMotorsOn(table->getSettings()->Player2Vibration != 0);
     LeaderView = 0;
     Unknown48 = false;
     FrameRate = -1.0f;
@@ -310,7 +309,7 @@ INCLUDE_ASM("main/game", func_0017F158__FP5cGame);
 #ifdef SKIP_ASM
 int func_0017F158(cGame* game)
 {
-    return gGameData.getOptions()->Unknown16A8;
+    return gGameData.getOptions()->Settings.Unknown16A8;
 }
 #endif
 
@@ -318,8 +317,8 @@ INCLUDE_ASM("main/game", func_0017F168__5cGamei);
 #ifdef SKIP_ASM
 void cGame::func_0017F168(int value)
 {
-    if (value != gGameData.getOptions()->Unknown16A8) {
-        gGameData.getOptions()->Unknown16A8 = value;
+    if (value != gGameData.getOptions()->Settings.Unknown16A8) {
+        gGameData.getOptions()->Settings.Unknown16A8 = value;
         gGameData.HasUnsavedChanges = 1;
     }
 }
@@ -329,7 +328,7 @@ INCLUDE_ASM("main/game", getSplitMode__5cGame);
 #ifdef SKIP_ASM
 bool cGame::getSplitMode()
 {
-    return gGameData.getOptions()->Unknown1680 != 0;
+    return gGameData.getOptions()->Settings.Unknown1680 != 0;
 }
 #endif
 
@@ -339,8 +338,8 @@ void cGame::setSplitMode(bool value)
 {
     Unknown29C = !value;
     divideScreen(this);
-    if (value != gGameData.getOptions()->Unknown1680) {
-        gGameData.getOptions()->Unknown1680 = value;
+    if (value != gGameData.getOptions()->Settings.Unknown1680) {
+        gGameData.getOptions()->Settings.Unknown1680 = value;
         gGameData.HasUnsavedChanges = 1;
     }
 }
@@ -473,9 +472,9 @@ void cGame::createViews()
     for (int i = 0; i < NumViews; i++) {
         Views[i].Camera = new ("Camera", 0x80000000) cBxCamera;
         if (i == 0) {
-            Views[0].Camera->setView(gGameData.Options.Cameras[0]);
+            Views[0].Camera->setView(gGameData.Options.Settings.Cameras[0]);
         } else if (i == 1) {
-            Views[1].Camera->setView(gGameData.Options.Cameras[1]);
+            Views[1].Camera->setView(gGameData.Options.Settings.Cameras[1]);
         }
         func_001782A8(CamControl, Views[i].Camera);
         if (i < AI->getNumPlayers()) {
