@@ -2111,3 +2111,5 @@ extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F88);
 
+float D_00348468 = 25.0f; // the height of a row of the name entry
+float kNameEntryLastCellScale = 0.8f;
