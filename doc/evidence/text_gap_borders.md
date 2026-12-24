@@ -165,8 +165,8 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cAIUnknown5820`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
 | 157D58-157DA0 | `_Unknown/tu_00157DA0` (start) | class or vtable | `tAnimMemBank`'s functions (0x157D58 here) lie on both sides and nowhere else | the initialiser at 0x157CB0 ends the file before it |
 | 161528-161720 | `_Unknown/tu_0015F060` (end) | class or vtable | `cAIUnknown46C0`'s functions (0x161640 here) lie on both sides and nowhere else | - |
-| 168688-168720 | `_Unknown/tu_00168360` (end) | class or vtable | `cAIUnknown32ECF0`'s functions (0x1686A8 here) lie on both sides and nowhere else | - |
-| 16B960-16B9A0 | `_Unknown/tu_00168720` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 168688-169E38 | `_Unknown/tu_00168360` (end) | one file, joined 2026-12-24 | `cAIUnknown32ECF0`'s functions lie on both sides of 0x168720; the type names that code after it needs (cBoarderCache, cAppMan) stand once, at 0x37B300, before that code's const tables; its objects (0x32ECF0) come before the first part's tables (0x32F380) in .data; compiled as one file, .text, .data and .rodata have retail's bytes and sizes | - |
+| 16B960-16B9A0 | `_Unknown/tu_00168360` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 16DCC0-16DD68 | `_Unknown/tu_0016D990` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 177EC0-177F00 | `_Unknown/tu_00175450` (end) | class or vtable | `cBxCamera`'s functions (0x177EC0 here) lie on both sides and nowhere else | - |
 | 178078-1781C0 | `_Unknown/tu_00175450` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |

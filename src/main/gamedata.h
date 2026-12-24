@@ -1,7 +1,7 @@
 #ifndef MAIN_GAMEDATA_H
 #define MAIN_GAMEDATA_H
 
-#include "_Unknown/tu_00168720.h"
+#include "_Unknown/tu_00168360.h"
 #include "ai/trickname.h"
 
 // The game-data table at D_0032B390 (unnamed; the code that works on it is `main/gamedata`): the riders

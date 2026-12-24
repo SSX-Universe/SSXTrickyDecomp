@@ -1,5 +1,5 @@
-#ifndef TU_00168720_H
-#define TU_00168720_H
+#ifndef TU_00168360_H
+#define TU_00168360_H
 
 class cBoarder;
 class tAIUnknownRoster;
@@ -127,4 +127,4 @@ public:
 };
 extern cAIUnknown32ECF0 D_0032ECF0;
 
-#endif /* TU_00168720_H */
+#endif /* TU_00168360_H */

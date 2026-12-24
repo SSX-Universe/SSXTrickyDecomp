@@ -139,12 +139,12 @@ functions that read it where possible so that GCC doesn't fold its values into t
 - **The symbol often holds more than the table**: strings nothing labels follow it. Add a label at the table's end
   (rounded to 8) in `config/us/rodata_labels.txt` and `INCLUDE_RODATA` the rest.
 - **A table used by one function** is moved by splat into that function's asm file. To define it in C++, give it
-  `force_not_migration:True` in `symbol_addrs.txt` (tu_00168720's eight tables).
+  `force_not_migration:True` in `symbol_addrs.txt` (tu_00168360's eight tables).
 - `INCLUDE_ASM` and `INCLUDE_RODATA` now use `.pushsection`/`.popsection`. GCC writes no section directive between
   two variables, so a definition after an asm block that left `.text` current landed in `.text`.
 
-`_Unknown/tu_00168720` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
-`tu_00168720_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
+`_Unknown/tu_00168360` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
+`tu_00168360_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
 
 ## Stage B: units linked from their compiled C++ (2026-12-24)
 

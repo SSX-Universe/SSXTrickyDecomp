@@ -7,6 +7,9 @@ _Unknown/tu_00166840 .bss 0x003CBF98
 _Unknown/tu_00166840 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_00166840 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_00167208 .bss 0x003CBFC8
+_Unknown/tu_00168360 .bss 0x003CBFF8
+_Unknown/tu_00168360 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00168360 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_0016E870 .bss 0x003CD950
 _Unknown/tu_001790B8 .bss 0x003CDBE8
 _Unknown/tu_00179138 .bss 0x003CDC18
