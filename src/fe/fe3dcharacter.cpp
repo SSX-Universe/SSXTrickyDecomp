@@ -464,7 +464,8 @@ INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 int cFE3DCharacter::isBodyBlocked(char slot, char otherSlot, char body)
 {
     int result = 0;
-    if ((body == gGameData.getOutfit(otherSlot) && Rider == gGameData.getRiderId(otherSlot)) || !gGameData.hasOutfit(slot, body)) {
+    if ((body == gGameData.getOutfit(otherSlot) && Rider == gGameData.getRiderId(otherSlot))
+        || !gGameData.hasOutfit(slot, body)) {
         result = 1;
     }
     return result;
