@@ -1,12 +1,15 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "main/memcard.h"
+#include "sound/bxaudio.h"
+#include "render/ps2graphicsman.h"
+#include "main/startscreensingle.h"
+#endif
 
 #ifdef SKIP_ASM
-#include "main/memcard.h"
-#include "main/startscreensingle.h"
-#include "bx/appman.h"
 #include "main/gamedata.h"
-#include "render/ps2graphicsman.h"
-#include "sound/bxaudio.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"

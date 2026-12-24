@@ -3,7 +3,10 @@
 #include "gamedelete.h"
 #include "main/memcard.h"
 #include "render/unknown337fe8.h"
+#include "_Unknown/tu_00196128.h"
+#include "bx/appman.h"
 #include "main/loadscreens.h"
+#include "render/ps2graphicsman.h"
 #include "main/startscreensingle.h"
 #include "main/loadmodules.h"
 #include "ui/overlaydefaults.h"
@@ -13,7 +16,6 @@
 #include "realmem.h"
 #include "render/bxps2tex.h"
 #include "render/font.h"
-#include "render/ps2graphicsman.h"
 #include "input/padcache.h"
 #endif
 

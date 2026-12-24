@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "render/graphicstypes.h"
+#include "render/rect.h"
 
 class cMenu;
 class cMenuItem;
@@ -41,29 +42,6 @@ enum tMIGainFocus {
     MIGF_FromOutside = 2,
 };
 
-// In pixels. SSX 3 made these floats; Tricky's code compares and copies them as ints.
-struct tRect {
-    tRect() {}
-    tRect(int x, int y, int w, int h)
-    {
-        X = x;
-        Y = y;
-        W = w;
-        H = h;
-    }
-    tRect(const tRect& r)
-    {
-        X = r.X;
-        Y = r.Y;
-        W = r.W;
-        H = r.H;
-    }
-
-    int X;
-    int Y;
-    int W;
-    int H;
-};
 // The classes are in retail's order: util/menu writes their inline members in the reverse of it.
 
 // One line of a menu. The vtable pointer sits after the members (GCC 2.x layout). Only what decompiled code

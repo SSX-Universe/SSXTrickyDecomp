@@ -2,9 +2,16 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
+#include "ai/motionstates.h"
 #include "bx/appman.h"
+#include "ai/boarder.h"
+#include "main/memcard.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
+#include "ai/boarderhandler.h"
+#include "camera/camera.h"
+#include "sound/soundsys.h"
+#include "main/lessonman.h"
 #include "_Unknown/tu_00196128.h"
 #include "input/padcache.h"
 #include "render/bxps2tex.h"
