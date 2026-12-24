@@ -16,30 +16,30 @@
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · without Sony's SDK and the compiler's libraries · updated 2026-12-24</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">89.45%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">89.46%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="86" width="529.6" height="18" rx="4" class="done"/>
   <rect x="553.6" y="86" width="60.2" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">1,778,212 of 1,987,832 bytes of code matched (functions in split source files)</text>
+  <text x="24" y="118" class="detail">1,778,228 of 1,987,832 bytes of code matched (functions in split source files)</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">96.27%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">96.28%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="569.9" height="18" rx="4" class="done"/>
-  <rect x="593.9" y="146" width="10.4" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">7,972 of 8,281 functions matched · 146 partial</text>
+  <rect x="24" y="146" width="570.0" height="18" rx="4" class="done"/>
+  <rect x="594.0" y="146" width="10.4" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">7,973 of 8,281 functions matched · 146 partial</text>
   <text x="24" y="196" class="label">Data</text>
-  <text x="616" y="196" class="pct" text-anchor="end">86.57%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">86.60%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="512.5" height="18" rx="4" class="done"/>
-  <rect x="536.5" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">536,992 of 620,273 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
+  <rect x="24" y="206" width="512.7" height="18" rx="4" class="done"/>
+  <rect x="536.7" y="206" width="0.0" height="18" class="partial"/>
+  <text x="24" y="238" class="detail">537,176 of 620,273 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
   <text x="24" y="270" class="section">Names</text>
   <text x="24" y="292" class="label">Function names</text>
-  <text x="616" y="292" class="pct" text-anchor="end">73.60%</text>
+  <text x="616" y="292" class="pct" text-anchor="end">73.61%</text>
   <rect x="24" y="302" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="302" width="272.0" height="18" rx="4" class="done"/>
-  <rect x="296.0" y="302" width="163.7" height="18" class="created"/>
-  <text x="24" y="334" class="detail">6,095 of 8,281 functions named · 3,805 original (green) · 2,290 created (blue)</text>
+  <rect x="296.0" y="302" width="163.8" height="18" class="created"/>
+  <text x="24" y="334" class="detail">6,096 of 8,281 functions named · 3,805 original (green) · 2,291 created (blue)</text>
   <text x="24" y="352" class="label">Variable names</text>
   <text x="616" y="352" class="pct" text-anchor="end">33.20%</text>
   <rect x="24" y="362" width="592" height="18" rx="4" class="track"/>
