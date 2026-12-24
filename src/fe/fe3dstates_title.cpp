@@ -379,9 +379,9 @@ void cFE3DStateDVDContent::onCreateScreen()
         list->FlipInput = 0;
         list->Alignment = kAlignLeft;
         list->setPosition(-640.0f, 132.0f, 0.0f, 1.0f);
-        list->setSound(kMenuSound_Select, -1);
-        list->setSound(kMenuSound_Circle, -1);
-        list->setSound(kMenuSound_Square, -1);
+        list->setSound(kMenuSound_Select, kFESound_None);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
         list->Spacing = spacing;
         list->format();
         addWidgetToEnd(list);
@@ -545,15 +545,15 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
         RiderExtras->DrawLayer = 2;
     }
     cFE3DWList* list = RiderExtras;
-    list->setSound(kMenuSound_Move, -1);
-    RiderExtras->setSound(kMenuSound_Refused, -1);
-    RiderExtras->setSound(kMenuSound_CircleRefused, -1);
-    RiderExtras->setSound(kMenuSound_Select, -1);
-    RiderExtras->setSound(kMenuSound_Circle, -1);
-    RiderExtras->setSound(kMenuSound_Square, -1);
+    list->setSound(kMenuSound_Move, kFESound_None);
+    RiderExtras->setSound(kMenuSound_Refused, kFESound_None);
+    RiderExtras->setSound(kMenuSound_CircleRefused, kFESound_None);
+    RiderExtras->setSound(kMenuSound_Select, kFESound_None);
+    RiderExtras->setSound(kMenuSound_Circle, kFESound_None);
+    RiderExtras->setSound(kMenuSound_Square, kFESound_None);
     list->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-    list->setSound(kMenuSound_Circle, -1);
-    list->setSound(kMenuSound_Square, -1);
+    list->setSound(kMenuSound_Circle, kFESound_None);
+    list->setSound(kMenuSound_Square, kFESound_None);
     TalentName->setAsciiString(kDVDActorCreditNames[id]);
     int first = 0;
     int last = 0;
@@ -755,12 +755,12 @@ void cFE3DStateDVDContent::createJukebox()
     columns->DrawLayer = 2;
     columns->setPosition(0.0f, 160.0f, 0.0f, 1.0f);
     columns->ManualLayout = 1;
-    left->setSound(kMenuSound_Circle, -1);
-    left->setSound(kMenuSound_Square, -1);
-    right->setSound(kMenuSound_Circle, -1);
-    right->setSound(kMenuSound_Square, -1);
-    columns->setSound(kMenuSound_Circle, -1);
-    columns->setSound(kMenuSound_Square, -1);
+    left->setSound(kMenuSound_Circle, kFESound_None);
+    left->setSound(kMenuSound_Square, kFESound_None);
+    right->setSound(kMenuSound_Circle, kFESound_None);
+    right->setSound(kMenuSound_Square, kFESound_None);
+    columns->setSound(kMenuSound_Circle, kFESound_None);
+    columns->setSound(kMenuSound_Square, kFESound_None);
     columns->format();
     Jukebox = columns;
     addWidgetToEnd(columns);
@@ -848,8 +848,8 @@ void cFE3DStateDVDContent::createRiderList()
     list->Alignment = kAlignLeft;
     list->FlipInput = 0;
     list->setPosition(-640.0f, 132.0f, 0.0f, 1.0f);
-    list->setSound(kMenuSound_Circle, -1);
-    list->setSound(kMenuSound_Square, -1);
+    list->setSound(kMenuSound_Circle, kFESound_None);
+    list->setSound(kMenuSound_Square, kFESound_None);
     list->format();
     RiderList = list;
     addWidgetToEnd(list);
@@ -900,8 +900,8 @@ void cFE3DStateDVDContent::createDemoList()
     list->Alignment = kAlignLeft;
     list->FlipInput = 0;
     list->setPosition(-640.0f, 200.0f, 0.0f, 1.0f);
-    list->setSound(kMenuSound_Circle, -1);
-    list->setSound(kMenuSound_Square, -1);
+    list->setSound(kMenuSound_Circle, kFESound_None);
+    list->setSound(kMenuSound_Square, kFESound_None);
     list->format();
     DemoList = list;
     addWidgetToEnd(list);
@@ -1353,7 +1353,7 @@ void cFE3DStateDVDContent::onSelect(cFE3DWidget* widget)
             hideTitle();
             MenuPicture->TweenReversed = 1;
             MenuPicture->setActive(1);
-            cAppMan::TheAppMan->FE3D->Sound->playSound(1);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(kFESound_StageSelect);
             break;
         case kDVDEntry_SSX:
         case kDVDEntry_Tricks:
@@ -1465,13 +1465,13 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateModeSelect);
 void cFE3DStateModeSelect::onCreateScreen()
 {
     createScreen(105.0f, kFETitleSelectMode, kCommand_Select | kCommand_Previous | kCommand_Options);
-    Menu->setSound(kMenuSound_Move, 0);
-    Menu->setSound(kMenuSound_Refused, 3);
-    Menu->setSound(kMenuSound_CircleRefused, 3);
-    Menu->setSound(kMenuSound_Select, 1);
-    Menu->setSound(kMenuSound_Back, 2);
-    Menu->setSound(kMenuSound_Circle, 1);
-    Menu->setSound(kMenuSound_Square, 1);
+    Menu->setSound(kMenuSound_Move, kFESound_StageMove);
+    Menu->setSound(kMenuSound_Refused, kFESound_StageRefused);
+    Menu->setSound(kMenuSound_CircleRefused, kFESound_StageRefused);
+    Menu->setSound(kMenuSound_Select, kFESound_StageSelect);
+    Menu->setSound(kMenuSound_Back, kFESound_StageBack);
+    Menu->setSound(kMenuSound_Circle, kFESound_StageSelect);
+    Menu->setSound(kMenuSound_Square, kFESound_StageSelect);
     cFE3DMenu* menu = Menu;
     int ids[] = { kFEModePractice, kFEModeSingleEvent, kFEModeWorldCircuit };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
@@ -2077,13 +2077,13 @@ void cFE3DStateVenueSel::onCreateScreen()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     createScreen(105.0f, kFETitleSelectVenue, kCommand_Select | kCommand_Previous | kCommand_Options);
-    Menu->setSound(kMenuSound_Move, 0);
-    Menu->setSound(kMenuSound_Refused, 3);
-    Menu->setSound(kMenuSound_CircleRefused, 3);
-    Menu->setSound(kMenuSound_Select, 1);
-    Menu->setSound(kMenuSound_Back, 2);
-    Menu->setSound(kMenuSound_Circle, 1);
-    Menu->setSound(kMenuSound_Square, 1);
+    Menu->setSound(kMenuSound_Move, kFESound_StageMove);
+    Menu->setSound(kMenuSound_Refused, kFESound_StageRefused);
+    Menu->setSound(kMenuSound_CircleRefused, kFESound_StageRefused);
+    Menu->setSound(kMenuSound_Select, kFESound_StageSelect);
+    Menu->setSound(kMenuSound_Back, kFESound_StageBack);
+    Menu->setSound(kMenuSound_Circle, kFESound_StageSelect);
+    Menu->setSound(kMenuSound_Square, kFESound_StageSelect);
     cFE3DMenu* menu = Menu;
     menu->Wrap = 1;
     for (int i = 0; i < 10; i++) {
@@ -2279,9 +2279,9 @@ void cFE3DStateUserName::onCreateScreen()
         Letters->setPosition((640.0f - size.Vector.X) * 0.5f, 300.0f - size.Vector.Y - 73.0f, 0.0f, 1.0f);
     }
     Letters->DrawLayer = 2;
-    Letters->setSound(0, 12);
-    Letters->setSound(1, 13);
-    Letters->setSound(2, 13);
+    Letters->setSound(0, kFESound_LetterMove);
+    Letters->setSound(1, kFESound_LetterChosen);
+    Letters->setSound(2, kFESound_LetterChosen);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Letters);
         icon->setSize(getOverlay(kFEPicture_LetterCursor)->ScaleX * 1.1f,

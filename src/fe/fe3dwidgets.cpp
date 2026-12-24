@@ -881,7 +881,7 @@ INCLUDE_ASM("fe/fe3dwidgets", __15cFE3DWNameEntry);
 cFE3DWNameEntry::cFE3DWNameEntry()
 {
     for (int i = 0; i < 3; i++) {
-        Sounds[i] = -1;
+        Sounds[i] = kFESound_None;
     }
 }
 #endif

@@ -180,30 +180,30 @@ INCLUDE_ASM("fe/fe3dsound", playSound__10cFE3DSoundi);
 void cFE3DSound::playSound(int sound)
 {
     switch (sound) {
-    case -1:
+    case kFESound_None:
         break;
-    case 0:
+    case kFESound_StageMove:
         gpBXAudio->func_00212428();
         break;
-    case 1:
+    case kFESound_StageSelect:
         gpBXAudio->func_00212300();
         break;
-    case 2:
+    case kFESound_StageBack:
         gpBXAudio->func_00212348();
         break;
-    case 3:
+    case kFESound_StageRefused:
         gpBXAudio->func_00212388();
         break;
-    case 4:
+    case kFESound_Move:
         gpBXAudio->func_00212680();
         break;
-    case 5:
+    case kFESound_Select:
         gpBXAudio->func_00212300();
         break;
-    case 6:
+    case kFESound_Back:
         gpBXAudio->func_00212348();
         break;
-    case 7:
+    case kFESound_Refused:
         gpBXAudio->func_00212388();
         break;
     case 8:
@@ -218,10 +218,10 @@ void cFE3DSound::playSound(int sound)
     case 11:
         gpBXAudio->func_00212388();
         break;
-    case 12:
+    case kFESound_LetterMove:
         gpBXAudio->func_002123C8();
         break;
-    case 13:
+    case kFESound_LetterChosen:
         gpBXAudio->func_002123F8();
         break;
     case 15:
@@ -248,7 +248,7 @@ void cFE3DSound::playSound(int sound)
     case kFESound_ArcadeSFX:
         gpBXAudio->func_00212680();
         break;
-    case 24:
+    case kFESound_MusicVolume:
         gpBXAudio->PlayVolumeSample(keVolumeControl_Music);
         break;
     }

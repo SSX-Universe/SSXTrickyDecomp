@@ -57,9 +57,9 @@ extern float kBoardPanelBottom;
 // of the calls gives retail's order of the stores (2, 6, 4).
 inline void setTrickBookSounds(cFE3DMenu* menu)
 {
-    menu->setSound(kMenuSound_CircleRefused, 4);
-    menu->setSound(kMenuSound_Circle, 4);
-    menu->setSound(kMenuSound_Select, 4);
+    menu->setSound(kMenuSound_CircleRefused, kFESound_Move);
+    menu->setSound(kMenuSound_Circle, kFESound_Move);
+    menu->setSound(kMenuSound_Select, kFESound_Move);
 }
 
 class cFE3DWTextEntry;

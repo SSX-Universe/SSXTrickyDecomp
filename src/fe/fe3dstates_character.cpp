@@ -81,13 +81,13 @@ void cFE3DStateCharacterSelect::onCreateScreen()
 {
     createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2,
         kCommand_Select | kCommand_Previous | kCommand_Options);
-    Menu->setSound(kMenuSound_Move, 0);
-    Menu->setSound(kMenuSound_Refused, 3);
-    Menu->setSound(kMenuSound_CircleRefused, 3);
-    Menu->setSound(kMenuSound_Select, 1);
-    Menu->setSound(kMenuSound_Back, 2);
-    Menu->setSound(kMenuSound_Circle, 1);
-    Menu->setSound(kMenuSound_Square, 1);
+    Menu->setSound(kMenuSound_Move, kFESound_StageMove);
+    Menu->setSound(kMenuSound_Refused, kFESound_StageRefused);
+    Menu->setSound(kMenuSound_CircleRefused, kFESound_StageRefused);
+    Menu->setSound(kMenuSound_Select, kFESound_StageSelect);
+    Menu->setSound(kMenuSound_Back, kFESound_StageBack);
+    Menu->setSound(kMenuSound_Circle, kFESound_StageSelect);
+    Menu->setSound(kMenuSound_Square, kFESound_StageSelect);
     cFE3DMenu* menu = Menu;
     menu->setWrap(1);
     for (int i = 0; i < RIDER_COUNT; i++) {

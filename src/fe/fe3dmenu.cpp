@@ -90,15 +90,15 @@ cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int orientation, in
       ManualLayout(0)
 {
     for (int i = 0; i < 7; i++) {
-        Sounds[i] = -1;
+        Sounds[i] = kFESound_None;
     }
-    Sounds[kMenuSound_Refused] = 7;
-    Sounds[kMenuSound_Move] = 4;
-    Sounds[kMenuSound_Select] = 5;
-    Sounds[kMenuSound_Back] = 6;
-    Sounds[kMenuSound_Circle] = 5;
-    Sounds[kMenuSound_Square] = 5;
-    Sounds[kMenuSound_CircleRefused] = 7;
+    Sounds[kMenuSound_Refused] = kFESound_Refused;
+    Sounds[kMenuSound_Move] = kFESound_Move;
+    Sounds[kMenuSound_Select] = kFESound_Select;
+    Sounds[kMenuSound_Back] = kFESound_Back;
+    Sounds[kMenuSound_Circle] = kFESound_Select;
+    Sounds[kMenuSound_Square] = kFESound_Select;
+    Sounds[kMenuSound_CircleRefused] = kFESound_Refused;
 }
 #endif
 

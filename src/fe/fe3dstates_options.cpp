@@ -686,9 +686,9 @@ void cFE3DStateOptions::createControllerPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        list->setSound(kMenuSound_Circle, -1);
-        list->setSound(kMenuSound_Square, -1);
-        list->setSound(kMenuSound_Select, -1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -703,9 +703,9 @@ void cFE3DStateOptions::createControllerPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        list->setSound(kMenuSound_Circle, -1);
-        list->setSound(kMenuSound_Square, -1);
-        list->setSound(kMenuSound_Select, -1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -720,9 +720,9 @@ void cFE3DStateOptions::createControllerPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        list->setSound(kMenuSound_Circle, -1);
-        list->setSound(kMenuSound_Square, -1);
-        list->setSound(kMenuSound_Select, -1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -737,9 +737,9 @@ void cFE3DStateOptions::createControllerPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        list->setSound(kMenuSound_Circle, -1);
-        list->setSound(kMenuSound_Square, -1);
-        list->setSound(kMenuSound_Select, -1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1012,7 +1012,7 @@ void cFE3DStateOptions::createCreditsPage()
     text->setSize(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
     menu->addEntry(text);
     menu->format();
-    menu->Sounds[kMenuSound_Select] = -1;
+    menu->Sounds[kMenuSound_Select] = kFESound_None;
     Pages[kOptionsPage_Credits].Group->setActive(0);
 }
 #endif
@@ -1051,8 +1051,8 @@ void cFE3DStateOptions::onCreateScreen()
     Pages[kOptionsPage_Game].TitleID = kFEGameOptions;
     Pages[kOptionsPage_MemoryCard].TitleID = kFEMemoryCard;
     Pages[kOptionsPage_Credits].TitleID = kFECredits;
-    menu->Sounds[kMenuSound_Circle] = -1;
-    menu->Sounds[kMenuSound_Square] = -1;
+    menu->Sounds[kMenuSound_Circle] = kFESound_None;
+    menu->Sounds[kMenuSound_Square] = kFESound_None;
     for (int i = 0; i < kNumOptionsPages; i++) {
         cFE3DWSingleLineText* item = new ("f3stopname", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
@@ -1077,8 +1077,8 @@ void cFE3DStateOptions::onCreateScreen()
         Pages[i].Group = group;
         group->setVisible(false);
         Pages[i].Menu = new ("f3stopmnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
-        Pages[i].Menu->Sounds[kMenuSound_Circle] = -1;
-        Pages[i].Menu->Sounds[kMenuSound_Square] = -1;
+        Pages[i].Menu->Sounds[kMenuSound_Circle] = kFESound_None;
+        Pages[i].Menu->Sounds[kMenuSound_Square] = kFESound_None;
         if (i == kOptionsPage_MemoryCard) {
             Pages[kOptionsPage_MemoryCard].Menu->Alignment = kAlignCentre;
         }

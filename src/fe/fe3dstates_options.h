@@ -297,9 +297,9 @@ inline void setItemLook(cFE3DWidget* item)
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
-        menu->setSound(kMenuSound_Circle, -1);
-        menu->setSound(kMenuSound_Square, -1);
-        menu->setSound(kMenuSound_Select, -1);
+        menu->setSound(kMenuSound_Circle, kFESound_None);
+        menu->setSound(kMenuSound_Square, kFESound_None);
+        menu->setSound(kMenuSound_Select, kFESound_None);
     }
 }
 // Descriptive name: the same, and lets a list move sideways only (the sound page).
@@ -315,9 +315,9 @@ inline void setSideItemLook(cFE3DWidget* item)
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->Alignment = kAlignLeft;
-        menu->setSound(kMenuSound_Circle, -1);
-        menu->setSound(kMenuSound_Square, -1);
-        menu->setSound(kMenuSound_Select, -1);
+        menu->setSound(kMenuSound_Circle, kFESound_None);
+        menu->setSound(kMenuSound_Square, kFESound_None);
+        menu->setSound(kMenuSound_Select, kFESound_None);
     }
 }
 // Descriptive name: the widget of the entry with this id.

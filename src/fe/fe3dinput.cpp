@@ -227,7 +227,7 @@ void readPad(cFE3DInput* record)
             }
         }
         if (found) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(3);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(kFESound_StageRefused);
         }
     }
     record->NumCheatButtons = 0;
