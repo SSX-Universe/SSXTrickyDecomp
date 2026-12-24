@@ -69,8 +69,8 @@ void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 
 // Descriptive name: How near a camera must be for a rider's speech to be heard.
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
-// Descriptive name: The bit that says each point distribution line.
-extern const int kPointDistributionBits[10];
+// Descriptive name: The bit of the narrator's line for each rank.
+extern const int kPlayerRankBits[10];
 // Descriptive name: The path of the narrator's script file.
 extern const char* kpNarratorScriptFilename; // the narrator's script file
 
@@ -82,7 +82,8 @@ int ShouldSay(cBXAudio* audio, int kind);
 // Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
 // Descriptive name: the sound and the line for a speed boost.
 void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider);
-void func_00234308(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: the sound and the line for a trick boost.
+void PlayTrickBoost(cBXAudio* audio, cBoarder* rider);
 // Descriptive name: Adds the sample handle of a character script's speech to its queue.
 void StoreScriptHandle(int handle); // called when a line ends
 // Descriptive name: Requests a character script's speech line, at the rider if there is one.
@@ -110,8 +111,8 @@ void FreeNarratorBreakpoints(cBXAudio* audio);
 // Descriptive name: Sends the announcer's speech events for the start of an event, by its type, track and round.
 void SayEventStart(cBXAudio* audio);
 
-// Descriptive name: has the announcer comment that the focused rider ran into another, by how the two get on.
-void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
+// Descriptive name: has the announcer comment that the focused rider was knocked down, by how the two get on.
+void SayKnockdown(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 
 // Descriptive name: says the line for a rider who is hit by another.
 void SayPunch(cBXAudio* audio, cBoarder* rider);

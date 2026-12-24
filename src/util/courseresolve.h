@@ -24,8 +24,7 @@ struct tCourseEntry {
 // Descriptive name: The ids of the files each course loads.
 extern const tCourseEntry kCourseFiles[];
 
-// The global at gCourseResolver: ten resolvers and the slots of the files loaded into them.
-// Descriptive name: The course's ten resolvers and the slots of the files loaded into them.
+// Descriptive name: loads the models that a course has besides its own, such as the sky.
 class cCourseResolvers {
 public:
     // Constructs the ten resolvers, counts the courses and clears the slots.
@@ -46,7 +45,7 @@ public:
     void freeAll();
     // Descriptive name: frees one loaded model.
     void free(int index);
-    // Descriptive name: the resolver of a course by its index.
+    // Descriptive name: the resolver of a loaded model.
     cCourseResolve* getResolver(int index);
     void* getLoadedModel(int slot);
     // Descriptive name: how many resolvers are loaded.
@@ -63,11 +62,10 @@ public:
     /* 0x00 */ int NumCourses;
     /* 0x04 */ cCourseResolve Resolvers[10];
     /* 0xCC */ int NumLoaded;
-    /* 0xD0 */ int Slots[12];
+    /* 0xD0 */ int Slots[12]; // which resolver holds a file, by file id; -1 for none
 };
-// Descriptive name: Loads the files of a course and resolves them.
 extern cCourseResolvers gCourseResolver;
-// Descriptive name: The course file names, by file id.
-extern const char* kCourseFileNames[]; // the file names, by file id
+// Descriptive name: the names of the sky models, by file id.
+extern const char* kCourseFileNames[];
 
 #endif /* UTIL_COURSERESOLVE_H */

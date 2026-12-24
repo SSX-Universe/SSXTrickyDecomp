@@ -10,27 +10,26 @@ class cBxReplayFrame;
 class cInput;
 class cPadDevice;
 class cReplayCache;
-union tComputerInput;
+union tControlCmd;
 
-// The pad rumble of a player (SSX 3 keeps its two levels in cPlayer itself).
-// Descriptive name: The pad rumble of a player.
+// Descriptive name: the pad rumble of a player (SSX 3 keeps its two levels in cPlayer itself).
 class cPadRumble {
 public:
     cPadRumble(cPadDevice* pad);
     // Descriptive name: adds a hit to the rumble, by the speed into the surface.
-    void addHit(const t4Vector& velocity, const t4Vector& normal); // a hit
+    void addHit(const t4Vector& velocity, const t4Vector& normal);
     // Descriptive name: adds an amount to the rumble, up to 2.
     void addAmount(float amount);
     // Descriptive name: passes the rumble's level to the pad and lets it fade.
-    void update(); // passes the level to the pad and lets it fade
+    void update();
 
     /* 0x0 */ cPadDevice* Pad;
-    /* 0x4 */ float Unknown4; // the rumble's level
+    /* 0x4 */ float Level; // descriptive name: 0 for none up to 2
 };
 
 class cPlayerState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int RandomGrab; // descriptive name: the grab picked for the button of a random grab, kIS_NoGrab when it isn't held
 };
 
 class cPlayer : public cBoarderHandler, public cPlayerState {
@@ -39,9 +38,9 @@ public:
     virtual ~cPlayer();
     // These override the rider's virtuals of the same address (cPlayer's vtable of the rider is at 0x36F168).
     virtual void update();
-    virtual void getControlCmd(tComputerInput* input);
-    // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
-    virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    virtual void getControlCmd(tControlCmd* cmd);
+    // Descriptive name: shakes the player's pad when the rider hits a surface, by the speed into it.
+    virtual void rumbleOnHit(const t4Vector& position, const t4Vector& velocity, const t4Vector& normal);
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float amount);
     cInput* getInput() { return Input; }
@@ -101,11 +100,10 @@ public:
     }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
-    // Whether an event of the type lies on the AI path up to this far ahead of the rider.
-    // Descriptive name: whether the path has an event of a type within a distance ahead.
+    // Descriptive name: whether the AI path has an event of a type within a distance ahead of the rider.
     bool isEventAhead(int type, float distance);
     void setInput(cInput* input);
-    // Descriptive name: speeds the player up a little by how far behind the rider he is tied to he is.
+    // Descriptive name: speeds the player up a little by how far behind the rider in CheckID they are.
     void updateSpeedScale();
 
     /* 0x870 */ cInput* Input;

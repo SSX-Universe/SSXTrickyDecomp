@@ -11,7 +11,7 @@ class cBankMonitorInstance;
 class cBankMonitor;
 class cStreamInstance;
 
-// What a monitored instance plays (the SSX 3 decomp's names).
+// What a monitored instance plays (SSX 3's names).
 enum eMonitorType {
     MONITOR_NONE = 0,
     MONITOR_BANK = 1,
@@ -43,20 +43,19 @@ public:
     void PitchUpdate(int Pitch);
     void Fade(float Duration, int Level, bool ResetMonitor);
     // Descriptive name: Sets the pitch bend of the sound.
-    void SetPitchBend(int bend) // pitch-bends the sound in mHandle inside a critical section (unnamed)
+    void SetPitchBend(int bend) 
     {
         SNDSYS_entercritical();
         SNDpitchbend(mHandle, bend);
         SNDSYS_leavecritical();
     }
-    // Whether callback is the one this instance calls.
     // Runs the instance's callback, then repositions the sound (the controller is the bank monitor).
     void Update(cController* Monitor, float Time);
     void Update3D(cBankMonitor* Monitor, float Time);
     void UpdateVol(int Vol) { mBaseVol = Vol; }
+    // Whether the callback is the one this instance calls.
     int Calls(tSndPlayCallback Callback) { return Callback == mCallback; }
 
-    // The setters are inline in SSX 3's PSP build, and retail has no copy of them.
     void SetType(eMonitorType type) { mMonitorType = type; }
     void SetHandle(int handle) { mHandle = handle; }
     void SetVolControl(float* control) { mVolControl = control; }
@@ -120,7 +119,10 @@ public:
     /* 0xAC */ int mLastAzimuth;
 };
 
-// Monitors the sounds played from banks. Only the members used by decompiled code are declared.
+// Descriptive name: how many sounds can be followed at a time.
+enum { NUM_BANK_MONITORS = 64 };
+
+// Monitors the sounds played from banks.
 class cBankMonitor : public cMonitor {
 public:
     cBankMonitor(eSOUNDDEF_MODE audioMode);
@@ -146,7 +148,6 @@ public:
     int BANKMONITOR_Active(); // how many instances are sounding
     int BANKMONITOR_Used();   // how many instances are not free
     void BANKMONITOR_CameraChange(); // clears the instances' last distances
-    // Inline in SSX 3's header; retail has these copies in the reverse of its order.
     bool BANKMONITOR_PositionalEnabled();
     bool BANKMONITOR_DopplerEnabled();
     void BANKMONITOR_SetPositional(bool Enable);

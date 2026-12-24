@@ -67,7 +67,7 @@ enum tRaceBankSound {
     kRaceSound_TurboHigh = 0x78, // by how full the boost bar is
     kRaceSound_TurboMiddle = 0x79,
     kRaceSound_TurboLow = 0x7A,
-    kRaceSound_FinishLine = 0x7B,
+    kRaceSound_Reset = 0x7B,
     kRaceSound_PointMove = 0x7C,
     kRaceSound_ReplayPanelMove = 0x7D,
     kRaceSound_Pause = 0x7E,
@@ -417,10 +417,10 @@ float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opt
         opts->azimuth = 0;
         opts->elevation = 0;
     } else {
-        opts->azimuth = EA::Math::floatToInt(EA::Math::fATan2(pos.Vector.X, pos.Vector.Z) * (32768.0f / 3.1415927f));
+        opts->azimuth = EA::Math::floatToInt(EA::Math::fATan2(pos.Vector.X, pos.Vector.Z) * (32768.0f / EA::Math::kPi));
         opts->elevation = static_cast<int>(
             EA::Math::fATan2(pos.Vector.Y, EA::Math::fSqrt(pos.Vector.X * pos.Vector.X + pos.Vector.Z * pos.Vector.Z)) *
-            (32768.0f / 3.1415927f));
+            (32768.0f / EA::Math::kPi));
     }
     return pos.Vector.X * pos.Vector.X + pos.Vector.Y * pos.Vector.Y + pos.Vector.Z * pos.Vector.Z;
 }
@@ -1036,7 +1036,7 @@ void cBXAudio::InGameLoad()
     }
     char track[0x40];
     libc__strcpy_newlib_(track,
-        getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
+        getModelEntryName(&cAppMan::TheAppMan->ModelNames, cAppMan::TheAppMan->Game->CourseIndex));
     int i;
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
@@ -1903,7 +1903,7 @@ void cBXAudio::StartAmbience(int flag)
     int i;
     char trackName[0x40];
     libc__strcpy_newlib_(trackName,
-        getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
+        getModelEntryName(&cAppMan::TheAppMan->ModelNames, cAppMan::TheAppMan->Game->CourseIndex));
     for (i = 0; trackName[i]; i++) {
         trackName[i] = toLower(trackName[i]);
     }
@@ -2256,7 +2256,7 @@ void cBXAudio::CollisionSound(cBoarder* rider, tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", PlayLandingSurface__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", PlayLiftSound__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 #define BXAUDIO_CLAMP(value, low, high) SNDOPTS_FMAX(SNDOPTS_MIN(value, high), low)
 // Descriptive name: value of range, on a volume's scale of 0 to 127.
@@ -2264,7 +2264,7 @@ INCLUDE_ASM("sound/bxaudio", PlayLandingSurface__8cBXAudioP8cBoarder);
     BXAUDIO_CLAMP(EA::Math::floatToInt(static_cast<float>((value) * 127 / (range))), 0, 127)
 
 // Louder the harder the board digs in.
-void cBXAudio::PlayLandingSurface(cBoarder* rider)
+void cBXAudio::PlayLiftSound(cBoarder* rider)
 {
     if (rider->Driver != kDriver_Player) {
         return;
@@ -2282,13 +2282,13 @@ void cBXAudio::PlayLandingSurface(cBoarder* rider)
 INCLUDE_ASM("sound/bxaudio", Lift__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
-void cBXAudio::Lift(cBoarder* rider, int a2)
+void cBXAudio::Lift(cBoarder* rider, int isNaturalAir)
 {
     float airTime = rider->AirPredictor.getTotalAirTime();
     if (airTime > 5.0f) {
-        SayBigJump(rider, a2);
+        SayBigJump(rider, isNaturalAir);
     }
-    SayJumpRemark(rider, a2);
+    SayJumpRemark(rider, isNaturalAir);
     int view = -1;
     if (ReplayMode()) {
         view = 0;
@@ -2413,7 +2413,7 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
         vol = 0;
     }
     int patch;
-    if (rider->Unknown310 == 3 || rider->Unknown310 == 4) {
+    if (rider->WipeoutSurfaceType == 3 || rider->WipeoutSurfaceType == 4) {
         patch = 0x40;
     } else {
         patch = (SndRand() & 0x7FFF) * 3 / 0x7FFF + kRaceSound_Hit;
@@ -2466,7 +2466,7 @@ void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
     cWipeOutMotion* wipeout = static_cast<cWipeOutMotion*>(Inst->mPtr);
     if (wipeout->mWipeoutSlideHandle < 0) {
         Inst->Reset();
-    } else if (wipeout->Unknown08 > 0.1f) {
+    } else if (wipeout->InAirSec > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
         Inst->mBaseVol = wipeout->WipeoutSlideVol;
@@ -2526,12 +2526,12 @@ void cBXAudio::FadeRiderSound(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", PlayFinishLine__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", PlayReset__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::PlayFinishLine(cBoarder* rider)
+void cBXAudio::PlayReset(cBoarder* rider)
 {
-    SayFinishLine(rider);
-    SFX_Begin(SOUND_BANK_MAIN, kRaceSound_FinishLine);
+    SayReset(rider);
+    SFX_Begin(SOUND_BANK_MAIN, kRaceSound_Reset);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     SFX_End();
     STREAM_Purge(SOUND_STREAM_CHARACTER);

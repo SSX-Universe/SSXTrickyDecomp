@@ -68,7 +68,7 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
     ContactElastic = 0.0f;
     ViscousDrag = 0.0f;
     ContactFriction = 0.5f;
-    StopContactSpeed = 277.77777f;
+    StopContactSpeed = kph2cps(10.0f);
     BoxMin = SphTree.transCenter
                  - t4Vector(SphTree.GetRadius(), SphTree.GetRadius(), SphTree.GetRadius(), 0.0f);
     BoxMax = SphTree.transCenter
@@ -735,7 +735,7 @@ void cBoostNode::update()
             if (owner->ObjNodeType == ATYPE_BOARDER) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
                 tIntersectInfo hit;
-                cWorldBoarder shape(&rider->Unknown470, true);
+                cWorldBoarder shape(&rider->SphereTree, true);
                 if (intersectInstance(&shape, &hit) > 0.0f) {
                     alive = true;
                     applyBoost(rider);
@@ -875,7 +875,7 @@ void cLapBoostNode::update()
             rider->Velocity.Vector.X *= 0.95f;
             rider->Velocity.Vector.Y *= 0.95f;
             // The rider's body while he wipes out.
-            rider->Unknown5AE0->cWipeOutMotion::Body.setV(static_cast<t4Vector&>(rider->Velocity));
+            rider->Handler->cWipeOutMotion::Body.setV(static_cast<t4Vector&>(rider->Velocity));
         }
         t4Vector offset((Instance->m_fvMax + Instance->m_fvMin) * 0.5f, 1.0f);
         offset -= static_cast<t4Vector&>(rider->Position);
@@ -1165,7 +1165,7 @@ void cZBoostNode::update()
         if (owner->ObjNodeType == ATYPE_BOARDER) {
             cBoarder* rider = static_cast<cBoarderHandler*>(owner);
             tIntersectInfo hit;
-            cWorldBoarder shape(&rider->Unknown470, true);
+            cWorldBoarder shape(&rider->SphereTree, true);
             if (intersectInstance(&shape, &hit) > 0.0f) {
                 IsLifted[rider->AIIndex] = 1;
             }
@@ -2142,14 +2142,14 @@ INCLUDE_ASM("object/railmannode", updateGrid__9cFlagNode);
 void cFlagNode::updateGrid()
 {
     if (GridMesh) {
-        float phase = Phase * -6.2831855f;
+        float phase = Phase * (-2.0f * EA::Math::kPi);
         t3Vector offsets[8];
         if (Type == 0) {
             offsets[0] = t3Vector(0.0f, 0.0f, 0.0f);
             t3Vector* offset = &offsets[1];
             for (float i = 1.0f; i < 8.0f; i += 1.0f) {
                 float along = i * (1.0f / 8.0f);
-                float x = WaveHeight * along * fSin(phase + along * 6.2831855f);
+                float x = WaveHeight * along * fSin(phase + along * (2.0f * EA::Math::kPi));
                 *offset++ = t3Vector(x, 0.0f, 0.0f);
             }
         } else {
@@ -2157,7 +2157,7 @@ void cFlagNode::updateGrid()
             t3Vector* offset = &offsets[6];
             for (float i = 1.0f; i < 8.0f; i += 1.0f) {
                 float along = i * (1.0f / 8.0f);
-                float x = WaveHeight * along * fSin(phase + along * 6.2831855f);
+                float x = WaveHeight * along * fSin(phase + along * (2.0f * EA::Math::kPi));
                 *offset-- = t3Vector(x, 0.0f, 0.0f);
             }
         }

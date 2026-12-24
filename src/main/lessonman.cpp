@@ -136,9 +136,9 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     };
     cPadConfigParser parser;
     if (parser.loadFile(0)) {
-        int (*row)[4] = kTrickInputs[player->Entry->TrickSet][player->Entry->BoardKind];
+        int (*row)[kNumTrickCols] = kTrickInputs[player->Entry->TrickSet][player->Entry->BoardKind];
         for (int i = 0; buttons[i] != 0; i++) {
-            input->setButtons(row[i][0], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
+            input->setButtons(row[i][kTrickCol_Input], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
         }
         setMappedButtons(input, parser, kIS_Antic);
         setMappedButtons(input, parser, kIS_AnticAbort);
@@ -279,9 +279,9 @@ void cLessonMan::showPose()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP14tComputerInput);
+INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP11tControlCmd);
 #ifdef SKIP_ASM
-void cLessonMan::stepTrickInput(tComputerInput* input)
+void cLessonMan::stepTrickInput(tControlCmd* cmd)
 {
     if (isPreviewing()) {
         if (Recording->Current < Recording->Total) {
@@ -838,7 +838,7 @@ void cLessonMan::clearWorld()
     gBucketMan.purgeBucket(4);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, 0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->reset();
-    resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Unknown5AE0);
+    resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Handler);
     resetWorld(cAppMan::TheAppMan->Game->AIWorld);
     cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
     cAppMan::TheAppMan->Game->getView(0)->Camera->restartView();
@@ -1380,7 +1380,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__18cLoadLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cLoadLessonHandler::OnGainState(cAI& ai)
 {
-    ai.Unknown4F8 = 1;
+    ai.IsLoading = 1;
 }
 #endif
 
@@ -1389,7 +1389,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLoadLessonHandlerR3cAI);
 void cLoadLessonHandler::OnUpdate(cAI& ai)
 {
     ai.updateModelLoad();
-    if (!ai.Unknown4F8) {
+    if (!ai.IsLoading) {
         cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
         cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateIntro);
         ai.forceAIState(AIS_PreLesson);
@@ -1423,7 +1423,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndLessonHandler::OnUpdate(cAI& ai)
 {
-    ai.Unknown08 += 1.0f / 60.0f;
+    ai.EventTimer += 1.0f / 60.0f;
 }
 #endif
 

@@ -14,8 +14,7 @@ class cMusicSys;
 class cBankManager;
 
 // One song as the music system plays it (SSX 3's cMusicStream, which holds a separate cSongConfiguration; here the
-// song's settings are part of the object). Size 0x7134; the allocation tag is "SongInstance". Only the members used
-// by decompiled code are declared.
+// song's settings are part of the object). Size 0x7134; the allocation tag is "SongInstance".
 class cMusicStream {
 public:
     cMusicStream(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
@@ -34,7 +33,6 @@ public:
     int GetCurrentBeat(); // the current beat number
     void FadeOut(float seconds);
     void SetVolume(signed char value) { mVolume = value; }
-    // Unnamed members, each a call into the PATH library on the stream's handle.
     // Descriptive name: Pauses the song.
     void Pause();
     // Descriptive name: Resumes the song.
@@ -82,6 +80,19 @@ public:
     /* 0x134 */ char mPathFile[0x7000]; // the path file mPathData names
 };
 
+// The events of the course music's path files. A course has up to three sections with music of their own.
+// Descriptive names.
+enum tRaceMusicEvent {
+    RACE_MUSIC_START,
+    RACE_MUSIC_SECTION1_START,
+    RACE_MUSIC_SECTION1_END,
+    RACE_MUSIC_SECTION2_START,
+    RACE_MUSIC_SECTION2_END,
+    RACE_MUSIC_SECTION3_START,
+    RACE_MUSIC_SECTION3_END,
+    RACE_MUSIC_FINISH = 10
+};
+
 // Descriptive name: the parts of the front end's song. The numbers are the song's events.
 enum eFrontEndMusic {
     MUSIC_TITLE,
@@ -92,12 +103,11 @@ enum eFrontEndMusic {
     MUSIC_OPTIONS
 };
 
-// The music system. Only the members used by decompiled code are declared.
+// The music system.
 class cMusicSys : public cStreamSys {
 public:
-    cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
+    cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode);
     ~cMusicSys();
-    // Unnamed members that forward to the current song.
     // Descriptive name: Pauses the song that is playing.
     void MUSIC_Pause();
     // Descriptive name: goes to the title screen's part of the music.
@@ -186,7 +196,7 @@ public:
     int getPhraseSection() { return PhraseSection; }
     // Descriptive name: sets the course's section the beats are picked for.
     void setPhraseSection(int value) { PhraseSection = value; }
-    // Descriptive name: whether a song is playing (SSX 3's name).
+    // Whether a song is playing (SSX 3's name).
     int IsSongPlaying() { return mSongPlaying; }
     // Descriptive name: the part of the front end's song that plays.
     int getFrontEndPart() { return FrontEndPart; }
@@ -217,7 +227,13 @@ public:
     /* 0x3714 */ int FrontEndPart; // an eFrontEndMusic
 };
 
-// The PATH player table (unnamed): one slot per player, 24 in all. Size 0x3C.
+// Descriptive names.
+enum {
+    NUM_PATH_SLOTS = 24,
+    PATH_STREAM_BUFFER_SIZE = 0x37000
+};
+
+// The PATH player table (descriptive name): one slot per player, 24 in all. Size 0x3C.
 struct tPathSlot {
     /* 0x00 */ int Handle;          // the SND stream, or -1
     /* 0x04 */ int Stream;          // the bank player's stream
@@ -231,7 +247,7 @@ struct tPathSlot {
     /* 0x24 */ SNDPLAYOPTS Opts;
 };
 // Descriptive name: The music system's 24 PATH slots.
-extern tPathSlot gPathSlots[24];
+extern tPathSlot gPathSlots[NUM_PATH_SLOTS];
 // Descriptive name: the first of the 24 PATH sound slots with no handle, or 24.
 int FindFreePathSlot();
 

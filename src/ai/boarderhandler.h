@@ -46,11 +46,11 @@ public:
     // Descriptive name: clears both streamers.
     void clearStreamers()
     {
-        Unknown020.clear();
-        Unknown200.clear();
+        HandStreamer.clear();
+        BoardStreamer.clear();
     }
     // Descriptive name: the sum of the lights at the rider.
-    tBoarderRenderVector* getTotalLight() { return &Unknown470; }
+    tBoarderRenderVector* getTotalLight() { return &TotalLight; }
     // Descriptive name: the ambient colour at the rider.
     tBoarderRenderVector* getAmbient() { return &Ambient; }
     // Descriptive name: the colour of one of the rider's lights.
@@ -59,36 +59,35 @@ public:
     tBoarderRenderVector* getLightDirection(int index) { return &LightDirections[index]; }
 
     /* 0x000 */ // cBoarder virtual base pointer
-    /* 0x004 */ int Unknown004;
-    /* 0x008 */ cPlayerShadow* Unknown008; // the shadow (0x180 bytes)
-    /* 0x00C */ tBoarderValue Unknown00C;
-    /* 0x020 */ tBoarderRenderRecord Unknown020;
-    /* 0x200 */ tBoarderRenderRecord Unknown200;
-    /* 0x3E0 */ cBoardSpray* Unknown3E0; // the rider's effects (0xC360 bytes)
-    /* 0x3E4 */ cPlayerIndicator* Unknown3E4; // the player's indicator (0x260 bytes)
-    /* 0x3E8 */ cVisualAnger* Unknown3E8; // 0x150 bytes
-    /* 0x3EC */ int Unknown3EC; // set while the two particle systems below run
-    /* 0x3F0 */ int Unknown3F0[2]; // the ids of the two particle systems, by side
-    /* 0x3F8 */ int Unknown3F8;
-    /* 0x3FC */ int Unknown3FC;
+    /* 0x004 */ int HasShadow; // whether this frame has drawn the shadow already
+    /* 0x008 */ cPlayerShadow* Shadow;
+    /* 0x00C */ tBoarderValue HandGlow; // how brightly the hands glow while HasTrickBoost is set
+    /* 0x020 */ tBoarderRenderRecord HandStreamer; // from the hands, with the boost
+    /* 0x200 */ tBoarderRenderRecord BoardStreamer; // from the board, while it spins
+    /* 0x3E0 */ cBoardSpray* Spray;
+    /* 0x3E4 */ cPlayerIndicator* Indicator; // over a player, for the other one
+    /* 0x3E8 */ cVisualAnger* VisualAnger; // over a computer rider
+    /* 0x3EC */ int HasHandParticles;
+    /* 0x3F0 */ int HandParticles[2]; // their numbers in the particle manager
+    /* 0x3F8 */ int ModelLOD; // 0 is the finest
+    /* 0x3FC */ int Unknown3FC; // also a level of detail; nothing uses it
     // Descriptive name: The ambient light on the rider.
     /* 0x400 */ tBoarderRenderVector Ambient;
     // Descriptive name: The colours of the three lights on the rider.
     /* 0x410 */ tBoarderRenderVector LightColours[3];
     // Descriptive name: The directions of the three lights on the rider.
     /* 0x440 */ tBoarderRenderVector LightDirections[3];
-    /* 0x470 */ tBoarderRenderVector Unknown470;
+    /* 0x470 */ tBoarderRenderVector TotalLight; // their sum
 };
 
-// Descriptive name: a vector times scale. With the product written in place, cGroundMotion::resolve (94.7%) and
-// cRailSlideMotion::resolve keep the addresses of its temporaries in saved registers.
+// Descriptive name: a vector times scale. Needed for the match of cGroundMotion::resolve and cRailSlideMotion::resolve.
 inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
 
 // Handler offset 0x480 (motion state 1). Size 0x30.
 class cAirMotion : virtual public cBoarder, private cAirMotionState {
 public:
-    // Descriptive name: starts the landing: the animation goes by how far the rider is turned and leans, and by how
-    // fast he falls.
+    // Descriptive name: starts the landing: the animation goes by how far the rider is turned and leans, and by
+    // how fast they fall.
     void playLandAnim(float turn, float lean, float fall);
     void gainFocus(int previous);
     void loseFocus(int next);
@@ -141,30 +140,31 @@ public:
     void resolve();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    // Descriptive name: gives the body the rider's mass and inertia, and returns the centre of it.
-    t4Vector setupMass(); // gives the body the rider's mass, and returns the centre of it
+    // Descriptive name: gives the body the rider's mass and inertia, and returns its centre.
+    t4Vector setupMass();
     // Descriptive name: gives the body the rider's place and motion.
-    void setupBody(); // gives the body the rider's place and motion
-    void func_0010EBC8(cBoarder* rider); // does nothing
+    void setupBody();
+    // Descriptive name. It does nothing.
+    void hitRider(cBoarder* rider);
     // Descriptive name: bounces the body off an object that a controller node drives, and lets the node react.
     void hitNode(cControllerNode* node);
     // Descriptive name: bounces the body and a roller off each other, and sets the roller off.
     void hitRoller(cRollerNode* roller);
-    // Descriptive name: starts the animation for getting up, by how the rider lies to the point he is to face.
+    // Descriptive name: starts the animation for getting up, by how the rider lies to the point they are to face.
     void playGetUpAnim();
     // Descriptive name: starts the animation for the way the rider falls.
-    void playFallAnim(); // starts the animation for the way he falls
+    void playFallAnim();
     // Descriptive name: moves the body, and the rider with it.
-    void stepBody(float time, tIntersectInfo* info); // moves the body, and the rider with it
+    void stepBody(float time, tIntersectInfo* info);
     // Descriptive name: moves the body out of the ground and off the objects it hits.
-    void resolveBody(float time, tIntersectInfo* result); // moves the body out of what it hits
+    void resolveBody(float time, tIntersectInfo* result);
     // Descriptive name: the snow's push on the body at a depth.
     float getSnowForce(const tSurfData* surface, float depth, float depthSpeed);
     // Descriptive name: looks for the ground under the body and keeps its surface, normal and height.
-    bool findGround(); // looks for the ground under the body
+    bool findGround();
     /* 0x64 */ char Unknown64[0xC];
     // Descriptive name: The rigid body that tumbles in the rider's place.
-    /* 0x70 */ cRigidBody Body; // the body that tumbles
+    /* 0x70 */ cRigidBody Body;
 };
 
 // 0x5F0 (motion state 6). Size 0x10.
@@ -187,10 +187,10 @@ public:
 class cBumpControl : virtual public cBoarder, private cBumpControlState {
 public:
     // Descriptive name.
-    void setSpin(float first, float second)
+    void setSpin(float angle, float done)
     {
-        Unknown08 = first;
-        Unknown0C = second;
+        BumpAngle = angle;
+        BumpAngleDone = done;
     }
 
     void gainFocus(int previous);
@@ -210,7 +210,8 @@ public:
     void readFromReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: once a second, turns the head to a rider close behind.
     void lookBehind();
-    void func_00103660();
+    // Descriptive name: now and then, taunts the rider they are angry at when that one is close behind or beside them.
+    void tauntRider();
     // Descriptive name: now and then, moves the arms while the rider leans far into a turn.
     void playLeanAnim();
 };
@@ -307,7 +308,8 @@ public:
     void update(const tControlCmd& cmd);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    void func_001049A0(float speed);
+    // Descriptive name: how deep to go down for a landing, by the speed into the ground.
+    void setLandCrouch(float speed);
 };
 
 // 0x700 (control state 13). Size 0x10.
@@ -322,9 +324,9 @@ public:
 // 0x710 (control state 14). Size 0x10.
 class cPrewindControl : virtual public cBoarder, private cPrewindControlState {
 public:
-    // Descriptive names, after the member: the state is a private base in retail, and the riders' code reads it.
-    int getUnknown08() const { return Unknown08; }
-    void setUnknown08(int value) { Unknown08 = value; }
+    // Descriptive names: the state is a private base in retail, and the riders' code reads it.
+    int isAborted() const { return IsAborted; }
+    void setAborted(int value) { IsAborted = value; }
 
     void gainFocus(int previous);
     void loseFocus(int next);
@@ -348,8 +350,8 @@ public:
     // Descriptive name: starts the animation for the way the rider now stands on the rail, when a turn is done.
     void updateTurn();
     // Descriptive name: turns the rider a quarter on the rail to one side, with its animation.
-    void turnOnRail(int arg);
-    // Descriptive name: turns the rider's front to his back: flips him, his heading and his stick values.
+    void turnOnRail(int side);
+    // Descriptive name: turns the rider's front to the back: flips the rider, the heading and the stick values.
     void changeFakie();
 };
 
@@ -361,7 +363,8 @@ public:
     void update(const tControlCmd& cmd);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    void func_00102800();
+    // Descriptive name: starts the animation that ends the present one of a spin or flip.
+    void playOutOfSpinAnim();
     // Descriptive name: starts a spin during a grab in the direction of the stick, if there is one.
     int startGrabSpin(const tControlCmd& cmd);
 };
@@ -446,7 +449,7 @@ public:
     void gainControlState(eControlState previous);
     void resolveMotion();
     void updateControl(const tControlCmd& cmd);
-    // Descriptive name: draws what goes with the rider: the trails, the displays above him and his shadow.
+    // Descriptive name: draws what goes with the rider: the trails, the displays above the rider and the shadow.
     void renderEffects();
     // Descriptive name: hands a trail to the rider's sprays.
     void addTrail(const t4Vector& position, const t4Vector& a, const t4Vector& b);
@@ -457,12 +460,12 @@ public:
 // The rider's members that need the whole of cBoarderHandler: retail has their copies in front of its own.
 inline void cBoarder::setMotionState(int arg)
 {
-    Unknown5AE0->_setMotionState(arg);
+    Handler->_setMotionState(arg);
 }
 
 inline void cBoarder::setControlState(eControlState state)
 {
-    Unknown5AE0->_setControlState(state);
+    Handler->_setControlState(state);
 }
 
 // Descriptive name: What a surface's gravity is divided by for the force of the snow.

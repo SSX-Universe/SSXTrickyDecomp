@@ -2353,7 +2353,7 @@ INCLUDE_ASM("ui/overlayman", onShow__17cCountdownOverlayi);
 void cCountdownOverlay::onShow(int arg)
 {
     GoFrames = 90;
-    float time = cAppMan::TheAppMan->Game->AI->Unknown08 * (1.0f / 60.0f);
+    float time = cAppMan::TheAppMan->Game->AI->EventTimer * (1.0f / 60.0f);
     int count = -static_cast<int>(time);
     Number = count + 1;
     Progress = 1.0f - time - count;
@@ -2369,7 +2369,7 @@ void cCountdownOverlay::updateOverlay()
     }
     cAI* ai = cAppMan::TheAppMan->Game->AI;
     if (ai->CurrentAIState == AIS_Countdown) {
-        float time = ai->Unknown08 * (1.0f / 60.0f);
+        float time = ai->EventTimer * (1.0f / 60.0f);
         int count = -static_cast<int>(time);
         Number = count + 1;
         Progress = 1.0f - time - count;
@@ -3573,7 +3573,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__19cRaceResultsOverlay);
 void cRaceResultsOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading) {
         NumEntries = 0;
     } else {
         NumEntries = NumUsableEntries;
@@ -3662,10 +3662,10 @@ void cRaceResultsOverlay::updateOverlay()
                 }
                 break;
             case RESULTS_REPLAY:
-                cAppMan::TheAppMan->Game->AI->func_00113BE0();
+                cAppMan::TheAppMan->Game->AI->endWatchReplay();
                 break;
             case RESULTS_RESTART:
-                cAppMan::TheAppMan->Game->AI->func_00113BC0();
+                cAppMan::TheAppMan->Game->AI->endRestartSameRace();
                 break;
             case RESULTS_RESTART_NOW:
                 cAppMan::TheAppMan->Game->AI->endRestart();
@@ -4170,7 +4170,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cNextRaceOverlay);
 void cNextRaceOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         NumEntries = 1;
     }
 }
@@ -4459,7 +4459,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cUnlockedOverlay);
 void cUnlockedOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         NumEntries = 1;
     }
     int buttons = getPressed(-1);
@@ -4681,7 +4681,7 @@ void cHiScoreRecordOverlay::renderFront()
         gShapeRenderer.scaleAlpha(TextAlpha);
         MenuFont->textShadowed(0.85f, gResultsColumnPositions[1], NameY, Name);
     }
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         gShapeRenderer.scaleAlpha(TextAlpha);
         const unsigned short* prompt = appText(kHSButtonSelect);
@@ -5363,7 +5363,7 @@ void cPointDistributionOverlay::onShow(int arg)
     gGameData.setVideoPath("");
     gGameData.HasVideo = 0;
     if (gGameData.HasNewRank == 1) {
-        gpBXAudio->SayPointDistribution(gGameData.getRank(gGameData.getSlotId(0)));
+        gpBXAudio->SayPlayerRank(gGameData.getRank(gGameData.getSlotId(0)));
     }
 }
 #endif
@@ -6148,7 +6148,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cHelpRaceOverlay);
 void cHelpRaceOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         NumEntries = 1;
     }
 }

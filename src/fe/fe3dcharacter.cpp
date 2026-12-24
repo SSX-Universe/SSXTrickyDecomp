@@ -32,7 +32,7 @@ cFE3DCharacter::cFE3DCharacter(int rider)
     BoardChanged = 0;
     BodyChanged = 0;
     Boarder = new ("cBoarder", 0) cBoarder;
-    Boarder->func_00116A88(1);
+    Boarder->createModelBanks(1);
     Entry = new ("gamechar", 0) tRosterEntry;
     cBdrLoad loader;
     loader.createTextures(Boarder, 0);
@@ -122,7 +122,7 @@ INCLUDE_ASM("fe/fe3dcharacter", cancelLoad__14cFE3DCharacter);
 #ifdef SKIP_ASM
 void cFE3DCharacter::cancelLoad()
 {
-    Boarder->func_00116A18(1);
+    Boarder->dropModel(1);
     if (LoadHandle >= 0) {
         cAppMan::TheAppMan->FE3D->BoarderLoader->cancel(LoadHandle);
         LoadHandle = -1;
