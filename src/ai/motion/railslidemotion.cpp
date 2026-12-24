@@ -125,7 +125,7 @@ void cRailSlideMotion::resolve()
 
             // Lean with the distance from the rail.
             float lean;
-            if (RailslideMode == 3 || RailslideMode == 4) {
+            if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
                 lean = sideOffset * 0.6981317f * 0.0125f;
             } else {
                 lean = sideOffset * 0.34906584f * (1.0f / 30.0f);

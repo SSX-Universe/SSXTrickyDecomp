@@ -12,16 +12,10 @@
 #include "render/pictureman.h"
 #include "string.h"
 
-// The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a
-// screen overrides takes the base slot's name (cFE3DState's), since none of the screens' own functions is named.
-// The Unknown members are laid out from the constructors and the code in tu_002933D0.
+// The front end's first screens (RTTI names). fe/fe3dstatebase.h says what their virtual functions do.
 
-inline cFE3DMenu* getUnknown3C(cFE3DState* state)
-{
-    return state->Menu;
-}
-
-// Functions of other units that the screens call.
+// Functions of other units that the screens call. The first word of a stage function's name says whether it moves the camera
+// and starts music too (enter), opens a mode's scene (show), or only says a line (say).
 // Descriptive name: Sends a signal to the instance's node, if there is one.
 void signalInstance(cFE3DThing* thing, int index, float value);
 // Descriptive name: says the line of two players.
@@ -60,26 +54,21 @@ void showSingleEventMode(tFE3DStage* stage);
 // Descriptive name: says the line of the world circuit and opens its scene.
 void showWorldCircuitMode(tFE3DStage* stage);
 // Descriptive name: loads the file for setDVDPictures, at once or in the background.
-void loadDVDPictures(void* application, int a, int b);
+void loadDVDPictures(void* pictures, int file, int async);
 // Descriptive name: says the line of the difficulty and starts the event music.
 void enterDifficultySelect(tFE3DStage* stage);
 // Descriptive name: the venue at each place of the front end's lists.
 extern const char kFrontEndVenueOrder[10];
 class cGameData;
-// Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;
 class cFE3DWList;
+// Descriptive name: the game's texts.
 inline cUnknownTextTable* getTextTable()
 {
     return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
 }
-// Descriptive name: sets one entry of a menu's key table.
-inline void setMenuKey(cFE3DMenu* menu, int index, char value)
-{
-    menu->Sounds[index] = value;
-}
-// Descriptive name: moves a thing's running tween to its last frame.
-inline void skipTween(cFE3DThing* thing)
+// Descriptive name: turns the tween of a visible thing round, so that it goes away.
+inline void reverseTween(cFE3DThing* thing)
 {
     if (thing->Visible) {
         thing->TweenReversed = 1;
@@ -89,7 +78,7 @@ inline void skipTween(cFE3DThing* thing)
     }
 }
 
-// The texts of the DVD content screen's entries (12 bytes each).
+// Descriptive name: a song of the DVD content screen's jukebox.
 struct tFE3DStateDVDText {
     // Descriptive name: The title of the song.
     /* 0x0 */ const char* Title;
@@ -101,11 +90,11 @@ struct tFE3DStateDVDText {
 // Descriptive name: The title, artist and length of each song on the DVD content screen.
 extern tFE3DStateDVDText kDVDSongs[];
 // Descriptive name: The full name of each rider on the DVD content screen.
-extern const char* kDVDRiderNames[]; // the texts of the riders' entries, or 0
+extern const char* kDVDRiderNames[];
 // Descriptive name: The line spacing of the front end's lists.
-extern float kFrontEndListSpacing; // the line spacing of the lists
+extern float kFrontEndListSpacing;
 // Descriptive name: The scale of a screen title's text.
-extern const float kTitleTextScale; // the scale of the title
+extern const float kTitleTextScale;
 // Descriptive name: The scale of the songs' text on the DVD content screen.
 extern float kDVDSongTextScale;
 // Descriptive name: The scale of the riders' text on the DVD content screen.
@@ -113,116 +102,98 @@ extern float kDVDRiderTextScale;
 // Descriptive name: The scale of the demos' text on the DVD content screen.
 extern float kDVDDemoTextScale;
 // Descriptive name: The actor of each rider, as the headings of the DVD content show it.
-extern const char* kDVDActorCreditNames[]; // their real names, or 0
+extern const char* kDVDActorCreditNames[];
 // Descriptive name: The character that starts a heading in the scrolling text.
-extern unsigned short kHeadingMark[]; // a tilde: what a question starts with
+extern unsigned short kHeadingMark[]; // a tilde
 // Descriptive name: The actor of each rider on the DVD content screen.
-extern const char* kDVDActorNames[]; // the riders' names on the DVD content screen
+extern const char* kDVDActorNames[];
 
-// The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
+// The title screen: starts the game, or shows the DVD content.
 class cFE3DStateTitle : public cFE3DState {
 public:
     cFE3DStateTitle();
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 0; }
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    int getStateType() { return kScreen_Title; }
     cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the other state when this one stops being the top of the stack.
     void onLoseFocus(cFE3DState* other);
-    // Descriptive name: Lays out all of the screen's widgets.
     void formatWidgets();
-    // Descriptive name: Called when the opening has ended.
     void onOpened();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
     void onClosedForward();
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
     ~cFE3DStateTitle() {}
 
-    /* 0x54 */ cFE3DWSingleLineText* Unknown54;
-    /* 0x58 */ cFE3DWSingleLineText* Unknown58;
+    /* 0x54 */ cFE3DWSingleLineText* HelpLine;
+    /* 0x58 */ cFE3DWSingleLineText* Copyright;
 };
 
 class cFE3DStateDVDContent : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 0xB; }
+    int getStateType() { return kScreen_DVDContent; }
     cFE3DStateDVDContent()
     {
-        Unknown54 = 0;
-        Unknown58 = 0;
-        Unknown60 = 0;
-        Unknown64 = 0;
-        Unknown68 = 0;
-        Unknown6C = 0;
-        Unknown70 = 0;
-        Unknown74 = 0;
-        Unknown78 = 0;
+        Marker = 0;
+        Title = 0;
+        Credit = 0;
+        TalentName = 0;
+        RiderList = 0;
+        RiderExtras = 0;
+        Jukebox = 0;
+        DemoList = 0;
+        RiderPicture = 0;
         Unknown90 = 0;
-        Unknown94 = 0;
-        Unknown98 = 0;
-        Unknown9C = 0;
+        MovingEntry = 0;
+        JukeboxArrow = 0;
+        PlayingIcon = 0;
     }
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
-    // Descriptive name: Called when the player goes back from a widget.
     void onBack(cFE3DWidget* widget);
-    // Descriptive name: Called every frame on the top state by the stack's update.
     void onUpdate();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the other state when this one stops being the top of the stack.
     void onLoseFocus(cFE3DState* other);
     ~cFE3DStateDVDContent() {}
-    // Descriptive name: Called when the player presses key 0x63 on a menu entry.
-    void onKeyC(cFE3DWidget* widget);
-    // Descriptive name: Called when the player presses key 0x61 on a menu entry.
-    void onKeyA(cFE3DWidget* widget);
+    void onCircle(cFE3DWidget* widget);
+    void onSquare(cFE3DWidget* widget);
     // Descriptive name: fills the list with what the DVD tells about one rider.
     void createRiderExtras(int id);
     // Descriptive name: makes the jukebox: two columns of tracks, and the title and artist of the one that plays.
     void createJukebox();
     // Descriptive name: makes the list of the riders that the DVD tells about.
     void createRiderList();
-    void func_00298368();
+    // Descriptive name: makes the list of the demos of other games.
+    void createDemoList();
     // Descriptive name: plays the jukebox song of an entry, and shows its title and artist.
     void playSong(cFE3DWidget* widget);
-    void func_002994C8(int id);
-    void func_002995A8(const char* text);
-    void func_00299688();
+    // Descriptive names: moves the title in or out.
+    void showTitle(int id);
+    void showTitle(const char* text);
+    void hideTitle();
 
-    /* 0x54 */ cFE3DWGroup* Unknown54;
-    /* 0x58 */ cFE3DWEntry* Unknown58;
-    /* 0x5C */ cFE3DWEntry* Unknown5C;
-    /* 0x60 */ cFE3DWEntry* Unknown60;
-    /* 0x64 */ cFE3DWSingleLineText* Unknown64;
-    /* 0x68 */ cFE3DMenu* Unknown68;
-    /* 0x6C */ cFE3DWList* Unknown6C;
-    /* 0x70 */ cFE3DMenu* Unknown70;
-    /* 0x74 */ cFE3DMenu* Unknown74;
-    /* 0x78 */ cFE3DIcon* Unknown78;
-    /* 0x7C */ cFE3DIcon* Unknown7C;
-    /* 0x80 */ cFE3DWidget* Unknown80[4]; // the pulsing pictures
+    /* 0x54 */ cFE3DWGroup* Marker; // the arrows in front of the chosen entry
+    /* 0x58 */ cFE3DWEntry* Title;
+    /* 0x5C */ cFE3DWEntry* TitleShadow;
+    /* 0x60 */ cFE3DWEntry* Credit; // whose voice or music it is
+    /* 0x64 */ cFE3DWSingleLineText* TalentName; // the actor whose extras are shown
+    /* 0x68 */ cFE3DMenu* RiderList;
+    /* 0x6C */ cFE3DWList* RiderExtras; // what the DVD tells about one rider
+    /* 0x70 */ cFE3DMenu* Jukebox; // two lists of songs
+    /* 0x74 */ cFE3DMenu* DemoList;
+    /* 0x78 */ cFE3DIcon* RiderPicture;
+    /* 0x7C */ cFE3DIcon* MenuPicture;
+    /* 0x80 */ cFE3DWidget* PulsingPictures[4];
     /* 0x90 */ int Unknown90;
-    /* 0x94 */ cFE3DWidget* Unknown94;
-    /* 0x98 */ cFE3DIcon* Unknown98;
-    /* 0x9C */ cFE3DIcon* Unknown9C;
-    /* 0xA0 */ cFE3DWEntry* UnknownA0;
-    /* 0xA4 */ cFE3DWEntry* UnknownA4;
-    /* 0xA8 */ int UnknownA8; // a tDVDMenuStep
-    /* 0xAC */ int UnknownAC;
-    /* 0xB0 */ int UnknownB0;
-    /* 0xB4 */ int UnknownB4;
+    /* 0x94 */ cFE3DWidget* MovingEntry; // a step's entries start to move one after the other: the last one that did
+    /* 0x98 */ cFE3DIcon* JukeboxArrow; // in front of the chosen song
+    /* 0x9C */ cFE3DIcon* PlayingIcon; // in front of the song that plays
+    /* 0xA0 */ cFE3DWEntry* SongTitle;
+    /* 0xA4 */ cFE3DWEntry* SongArtist;
+    /* 0xA8 */ int Step; // a tDVDMenuStep
+    /* 0xAC */ int NextRiderPicture; // shown when the last one has faded out
+    /* 0xB0 */ int NextMenuPicture;
+    /* 0xB4 */ int PlayingSong;
 };
 
 // Descriptive names, after EA's texts for them (kFEDVDSSX and on): the entries of the DVD menu.
@@ -271,48 +242,31 @@ enum tFEEvent {
 
 class cFE3DStateModeSelect : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 1; }
+    int getStateType() { return kScreen_ModeSelect; }
     cFE3DStateModeSelect() {}
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
     // Descriptive name: Shows the help text of the entry.
     void showHelpText(cListNode* widget);
-    // Descriptive name: Called when the screen starts to close on the way back.
     void onStartClosingBack();
-    // Descriptive name: Called when the opening has ended.
     void onOpened();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
     void onClosedForward();
     ~cFE3DStateModeSelect() {}
 };
 
 class cFE3DStateNumPlayers : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 3; }
+    int getStateType() { return kScreen_NumPlayers; }
     cFE3DStateNumPlayers() {}
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Called when the opening has ended.
     void onOpened();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
     void onClosedForward();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
     // Descriptive name: Shows the help text of the entry.
     void showHelpText(cListNode* widget);
@@ -321,40 +275,27 @@ public:
 
 class cFE3DStateEventSel : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 2; }
+    int getStateType() { return kScreen_EventSelect; }
     cFE3DStateEventSel() {}
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
     // Descriptive name: Shows the help text of the entry.
     void showHelpText(cListNode* widget);
-    // Descriptive name: Called when the screen starts to close on the way back.
     void onStartClosingBack();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
     void onClosedForward();
     ~cFE3DStateEventSel() {}
 };
 
 class cFE3DStateDifficultSel : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 9; }
+    int getStateType() { return kScreen_DifficultySelect; }
     cFE3DStateDifficultSel() {}
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
     // Descriptive name: Shows the help text of the entry.
     void showHelpText(cListNode* widget);
@@ -363,61 +304,48 @@ public:
 
 class cFE3DStateVenueSel : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 8; }
+    int getStateType() { return kScreen_VenueSelect; }
     cFE3DStateVenueSel() {}
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the other state when this one stops being the top of the stack.
     void onLoseFocus(cFE3DState* other);
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Lays out all of the screen's widgets.
     void formatWidgets();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the screen starts to close on the way back.
     void onStartClosingBack();
     // Descriptive name: Enables the venues that are unlocked in the game mode.
     void enableUnlockedVenues();
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
-    void func_0029C010(cFE3DWidget* widget);
+    // Descriptive name: Shows the help text of the venue, or what is needed to open it.
+    void showHelpText(cFE3DWidget* widget);
     ~cFE3DStateVenueSel() {}
 
-    /* 0x54 */ cFE3DWidget* Unknown54[10]; // the menu's entries, one per track
+    /* 0x54 */ cFE3DWidget* VenueEntries[10]; // the menu's entries
 };
 
 class cFE3DStateUserName : public cFE3DState {
 public:
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 0xA; }
+    int getStateType() { return kScreen_UserName; }
     cFE3DStateUserName()
     {
-        Unknown68 = 1;
-        Unknown6C = 0;
-        Unknown70 = 0;
+        ReplaceName = 1;
+        AcceptFollows = 0;
+        Letters = 0;
     }
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called when the player goes back from a widget.
     void onBack(cFE3DWidget* widget);
-    // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
     ~cFE3DStateUserName() {}
-    void func_0029D7A8(int value) { Unknown6C = value; }
+    // Descriptive name: stores whether the accept screen follows; otherwise the player goes back.
+    void setAcceptFollows(int value) { AcceptFollows = value; }
 
-    /* 0x54 */ char Unknown54[0x14]; // the name being typed
-    /* 0x68 */ int Unknown68; // the next key replaces the name
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ cFE3DWNameEntry* Unknown70;
-    /* 0x74 */ cFE3DWSingleLineText* Unknown74; // shows the name
+    /* 0x54 */ char Name[20]; // the name being typed
+    /* 0x68 */ int ReplaceName; // whether the next letter replaces the name
+    /* 0x6C */ int AcceptFollows;
+    /* 0x70 */ cFE3DWNameEntry* Letters;
+    /* 0x74 */ cFE3DWSingleLineText* NameText;
 };
 
 #endif /* FE_FE3DSTATES_TITLE_H */

@@ -11,7 +11,7 @@ static const float kPi = 3.1415927f;
 float fASin(float x); // a real function (0x00250FD0)
 float fATan(float x); // a real function (0x002510F8)
 // The arc cosine, as pi/2 less the arc sine (SSX 3's inline).
-inline float fACos(float x) { return 3.1415927f / 2.0f - fASin(x); }
+inline float fACos(float x) { return kPi / 2.0f - fASin(x); }
 
 inline float fAbs(float x)
 {
@@ -88,17 +88,17 @@ inline float fATan2(float y, float x)
             return y;
         }
         if (y >= 0.0f) {
-            return 3.1415927f / 2.0f;
+            return kPi / 2.0f;
         }
-        return -(3.1415927f / 2.0f);
+        return -(kPi / 2.0f);
     }
 
     float angle = fATan(y / x);
     if (x < 0.0f) {
         if (y > 0.0f) {
-            angle += 3.1415927f;
+            angle += kPi;
         } else {
-            angle -= 3.1415927f;
+            angle -= kPi;
         }
     }
     return angle;
@@ -110,7 +110,7 @@ inline float fATan2(float y, float x)
 // Wraps an angle in radians into [-pi, pi) (SSX 3's name and body).
 inline float minradian(float angle)
 {
-    return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
+    return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * (2.0f * EA::Math::kPi);
 }
 
 // Clamps x to [lo, hi] (a global helper in the PSP build). SSX 3's name; its body takes the upper clamp with the g++

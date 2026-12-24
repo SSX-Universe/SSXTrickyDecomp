@@ -47,7 +47,7 @@ void cFE3DStateVideo::onDestroyScreen()
     delete Player;
     Player = 0;
     if (skipped) {
-        fe->Sound->playSound(6);
+        fe->Sound->playSound(kFESound_Back);
     }
     fe->StateStack.removeTop();
     if (NextScreen) {

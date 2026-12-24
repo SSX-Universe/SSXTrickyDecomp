@@ -833,8 +833,8 @@ INCLUDE_ASM("main/lessonman", clearWorld__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::clearWorld()
 {
-    gBucketMan.purgeBucket(3);
-    gBucketMan.purgeBucket(13);
+    gBucketMan.purgeBucket(kBucket_Objects);
+    gBucketMan.purgeBucket(kBucket_Dead);
     gBucketMan.purgeBucket(4);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, 0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->reset();

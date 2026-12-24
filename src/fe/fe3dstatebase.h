@@ -11,19 +11,53 @@ class cFE3DWGroup;
 class cFE3DMenu;
 struct tOverlayRecord;
 
-// Base of the menu screens (27 slots; cListNode's two are 1 and 2). Size 0x54. Allocated children are
-// cFE3DWidget-derived and the group at 0x34 holds the 3D things the screen shows.
-// Its inline functions stand in the reverse of retail's order (0x002763A0 on), which is how GCC writes them.
+// Descriptive names, after the classes: the kinds of screen (cFE3DState::getStateType).
+enum tScreenType {
+    kScreen_Title = 0,
+    kScreen_ModeSelect = 1,
+    kScreen_EventSelect = 2,
+    kScreen_NumPlayers = 3,
+    kScreen_CharacterSelect = 4,
+    kScreen_CharacterAccept = 5,
+    kScreen_CharacterModify = 6,
+    kScreen_TrickBook = 7,
+    kScreen_VenueSelect = 8,
+    kScreen_DifficultySelect = 9,
+    kScreen_UserName = 10,
+    kScreen_DVDContent = 11,
+    kScreen_Video = 12,
+    kScreen_MemoryCard = 13,
+    kScreen_Other = 15,
+};
+
+// Descriptive names: what a screen is doing (cFE3DState::Phase).
+enum tScreenPhase {
+    kPhase_Opening = 0,
+    kPhase_ClosingBack = 1,
+    kPhase_Open = 2,
+    kPhase_ClosingForward = 3,
+    kPhase_WaitingForCamera = 4, // closed, but the camera is still on its way to the next screen
+    kPhase_Done = 5
+};
+
+// Descriptive names: how the picture fades between two screens.
+enum tScreenFade {
+    kFade_None = 0,
+    kFade_InAndOut = 1, // the colour comes and goes, half a second each
+    kFade_Out = 2 // the colour is there at once, and goes in one and a half seconds
+};
+
+// Base of the front end's screens (RTTI name): a title at the top, a menu on a panel, and help and buttons at the bottom.
 class cFE3DState : public cListNode {
 public:
     cFE3DState();
     virtual ~cFE3DState();
     // Descriptive name: Returns what the screen is doing: opening, open, closing or done.
     int getPhase() { return Phase; }
-    // Descriptive name: Whether the screen is open (phase 2).
-    int isOpen() { return Phase == 2; }
-    // Descriptive name: Whether the screen has done its closing (phase 5).
-    int isDone() { return Phase == 5; }
+    // Descriptive name: Whether the screen is open.
+    int isOpen() { return Phase == kPhase_Open; }
+    // Descriptive name: Whether the screen has done its closing.
+    int isDone() { return Phase == kPhase_Done; }
     // Descriptive name: Starts moving the panels in.
     virtual void startOpening();
     // Descriptive name: Starts the way back: fades if asked to and moves the panels out.
@@ -31,7 +65,7 @@ public:
     // Descriptive name: Starts the way to the next screen: fades if asked to and moves the panels out.
     virtual void startClosingForward();
     // Descriptive name: Marks the screen as open.
-    virtual void markOpen() { Phase = 2; }
+    virtual void markOpen() { Phase = kPhase_Open; }
     // Descriptive name: Ends the closing: goes back to the screen before, or creates the next one.
     virtual void finishClosing();
     // Descriptive name: Ends the opening or closing at once.
@@ -40,7 +74,7 @@ public:
     virtual void updateTransition();
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState() { return 0; }
-    // Descriptive name: Stores whether key 0x61 opens the options.
+    // Descriptive name: Stores whether square opens the options.
     void setOptionsAllowed(int value) { OptionsAllowed = value; }
     // Descriptive name: Stores whether the player can go back from the screen.
     void setBackAllowed(int value) { BackAllowed = value; }
@@ -69,7 +103,7 @@ public:
     // Descriptive name: Called when the state is popped; deletes the widgets.
     virtual void onDestroyScreen();
     // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType() { return 0xF; }
+    virtual int getStateType() { return kScreen_Other; }
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
     // Descriptive name: Called with the other state when this one stops being the top of the stack.
@@ -108,28 +142,27 @@ public:
     cFE3DWidget* getHelpText() { return HelpText; }
     void func_002763B8(int value) { Unknown50 = value; }
     // Descriptive name: Called when the player goes back from a widget.
-    virtual void onBack(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
+    virtual void onBack(cFE3DWidget* widget);
     // Descriptive name: Called with the old and the new entry when the selection changes.
     virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called with the progress bar whose value the player changed.
-    virtual void onValueChange(const int* message) {}
-    // Descriptive name: Called when the player presses key 0x63 on a menu entry.
-    virtual void onKeyC(cFE3DWidget* widget) {}
-    // Descriptive name: Called when the player presses key 0x61 on a menu entry.
-    virtual void onKeyA(cFE3DWidget* widget) {}
+    // Descriptive name: Called with the progress bar whose value the player changed. It is a cFE3DProgressBar, read as ints.
+    virtual void onValueChange(const int* bar) {}
+    // Descriptive name: Called when the player presses circle on a menu entry.
+    virtual void onCircle(cFE3DWidget* widget) {}
+    // Descriptive name: Called when the player presses square on a menu entry.
+    virtual void onSquare(cFE3DWidget* widget) {}
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    // Build the screen's title and menu; the mask picks the menu entries that are enabled.
-    // Descriptive name: makes the screen's frame, dialog and list.
+    // Descriptive name: makes the screen's frame, dialog and list. The mask says which buttons it has, by tMenuCommandId.
     void createScreen(float y, int titleId, int mask);
     // Descriptive name: makes the screen's frame, dialog and menu list.
     void createMenuScreen(float y, int titleId, int mask);
     // Descriptive name: formats the list and puts it in its place, when the entries are in.
     void finishList();
     // Descriptive name: Enables the command buttons whose bits are in the mask.
-    void enableButtons(int mask); // enables the menu entries whose ID bits are in the mask
-    // Descriptive name: makes the row of buttons at the bottom of the screen.
+    void enableButtons(int mask);
+    // Descriptive name: makes the column of buttons at the bottom of the screen.
     void createButtons(int mask, cFE3DWidget* parent);
     // Descriptive name: makes the screen's frame with its title and buttons.
     void createFrame(int titleId, int mask, int duration);
@@ -148,18 +181,17 @@ public:
     // Descriptive name: Sets the text of the title panel and fits the panel to it.
     void setTitle(int id);
     // Descriptive name: Returns the overlay picture with the index.
-    tOverlayRecord* getOverlay(int index); // a picture
+    tOverlayRecord* getOverlay(int index);
     // Descriptive name: Returns the command button with the ID.
     cListNode* getButton(int id);
     // Descriptive name: Whether the state listens to a pad.
     int isCtrlBitSet(char bit);
-    // Descriptive name: SSX 3 (descriptive), ui/uistate.h: adds one pad to the mask, or all pads for a negative number.
+    // Descriptive name, as in SSX 3: adds one pad to the mask, or all pads for a negative number.
     void setCtrlBitsByCtrlIndex(char bit);
-    // Descriptive name: SSX 3 (descriptive), ui/uistate.h: takes one pad out of the mask.
+    // Descriptive name, as in SSX 3: takes one pad out of the mask.
     void clearCtrlBits(char bit);
 
-    // Descriptive name: What the screen is doing: opening, open, closing or done.
-    // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
+    // Descriptive name: What the screen is doing, a tScreenPhase.
     /* 0x10 */ int Phase;
     // Descriptive name: The screen that follows this one.
     /* 0x14 */ cFE3DState* NextState;
@@ -167,9 +199,9 @@ public:
     /* 0x18 */ int OptionsAllowed;
     // Descriptive name: Whether the player can go back from here.
     /* 0x1C */ int BackAllowed;
-    // Descriptive name: How the screen fades when the player goes back.
+    // Descriptive name: How the screen fades when the player goes back, a tScreenFade.
     /* 0x20 */ int BackFade;
-    // Descriptive name: How the screen fades when the player goes on.
+    // Descriptive name: How the screen fades when the player goes on, a tScreenFade.
     /* 0x24 */ int ForwardFade;
     // Descriptive name: Whether a button skips the camera's move.
     /* 0x28 */ int CameraSkippable;

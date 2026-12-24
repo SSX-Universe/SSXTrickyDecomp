@@ -111,7 +111,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF48__9cFE3DIcon);
 void cFE3DIcon::func_002ADF48()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
-    PictureFlags = 0x11;
+    PictureFlags = PICTURE_MIRRORED | PICTURE_ON_SIDE;
 }
 #endif
 
@@ -120,7 +120,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF88__9cFE3DIcon);
 void cFE3DIcon::func_002ADF88()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
-    PictureFlags = 0x10;
+    PictureFlags = PICTURE_ON_SIDE;
 }
 #endif
 
@@ -222,9 +222,9 @@ void cFE3DProgressBar::placeArrows()
     float y = Position.Vector.Y + Size.Vector.Y * 0.5f;
     if (DecreaseArrow) {
         if (Value <= Minimum) {
-            DecreaseArrow->setVisible(0);
+            DecreaseArrow->setVisible(false);
         } else {
-            DecreaseArrow->setVisible(1);
+            DecreaseArrow->setVisible(true);
             t4Vector size;
             DecreaseArrow->getSize(&size);
             t4Vector place = Position;
@@ -246,9 +246,9 @@ void cFE3DProgressBar::placeArrows()
     }
     if (IncreaseArrow) {
         if (Value >= Maximum) {
-            IncreaseArrow->setVisible(0);
+            IncreaseArrow->setVisible(false);
         } else {
-            IncreaseArrow->setVisible(1);
+            IncreaseArrow->setVisible(true);
             t4Vector size;
             IncreaseArrow->getSize(&size);
             t4Vector place = Position;
@@ -881,7 +881,7 @@ INCLUDE_ASM("fe/fe3dwidgets", __15cFE3DWNameEntry);
 cFE3DWNameEntry::cFE3DWNameEntry()
 {
     for (int i = 0; i < 3; i++) {
-        Sounds[i] = -1;
+        Sounds[i] = kFESound_None;
     }
 }
 #endif

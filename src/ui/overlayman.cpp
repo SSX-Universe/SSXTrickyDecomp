@@ -64,8 +64,8 @@ float kNameEntryCellWidth = 23.0f;
 float kNameEntryCellHeight = 22.0f;
 float D_00338220 = 35.0f;
 float kNameEntryTop = 316.0f;
-// Descriptive name: The x of the name entry's first column.
-static float gNameEntryLeft = D_00338220 + 131.0f; // the x of the first column
+// Descriptive name: the x of the name entry's first column.
+static float gNameEntryLeft = D_00338220 + 131.0f;
 #endif
 
 INCLUDE_ASM("ui/overlayman", formatRaceTime__FiPUs);
@@ -483,7 +483,7 @@ cScreenOverlay::cScreenOverlay()
     Pictures = cAppMan::TheAppMan->Pictures;
     TitleFont = cAppMan::TheAppMan->TitleFont;
     Flags = 0;
-    Unknown18 = 0;
+    WasShown = 0;
 }
 #endif
 
@@ -501,7 +501,7 @@ void cScreenOverlay::show(int arg)
         onShow(arg);
     }
     Flags |= bit;
-    Unknown18 = 1;
+    WasShown = 1;
 }
 #endif
 
@@ -522,7 +522,7 @@ void cScreenOverlay::hide(int arg)
             onHide(arg);
         }
     }
-    Unknown18 = 0;
+    WasShown = 0;
 }
 #endif
 
@@ -1198,10 +1198,10 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
     gShapeRenderer.drawRect(innerX, PanelY + bottom + edgeY, innerWidth, innerHeight);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     graphics->SetDrawLayer(layer + 1);
-    drawPicture(PICTURE_PANEL_CORNER, left, PanelY + top, 2, scale, 1.0f);
-    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + top, 3, scale, 1.0f);
+    drawPicture(PICTURE_PANEL_CORNER, left, PanelY + top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
+    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
     drawPicture(PICTURE_PANEL_CORNER, left, PanelY + bottom, 0, scale, 1.0f);
-    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + bottom, 1, scale, 1.0f);
+    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + bottom, PICTURE_MIRRORED, scale, 1.0f);
 }
 #endif
 
@@ -1370,7 +1370,7 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
         } else {
             pictureY = top + MenuFont->MaxCharHeight * scale * 0.5f;
         }
-        drawPictureScaled(getOverlayPicture(picture), left + -16.0f, pictureY, 0x60, 0.9f, 0.9f);
+        drawPictureScaled(getOverlayPicture(picture), left + -16.0f, pictureY, PICTURE_CENTRED, 0.9f, 0.9f);
     }
     for (int i = 0; i < count; i++) {
         if (i == selected) {
@@ -2440,7 +2440,7 @@ void cPopAsyncLoadOverlay::renderBack()
     gShapeRenderer.Colour.G = 1.0f;
     gShapeRenderer.Colour.B = 1.0f;
     font->textShadowed(1.0f, width, 440.0f,
-                        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading));
+                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading));
     fSin(Frames * (1.0f / 120.0f) * EA::Math::kPi);
     gShapeRenderer.Colour.A = 1.0f;
     gShapeRenderer.Colour.R = 1.0f;
@@ -2537,7 +2537,7 @@ void cPopFinishOverlay::updateOverlay()
                 case kGameModePracticeRace:
                 case kGameModeCircuitRace: {
                     if (gGameData.Roster.Mode == kGameModePracticeRace ||
-                        (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 2)) {
+                        (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final)) {
                         Entries[i].ShowsPlace = true;
                     }
                     cBoarder* boarder =
@@ -2725,9 +2725,9 @@ INCLUDE_ASM("ui/overlayman", __19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
 cRaceResultsOverlay::cRaceResultsOverlay()
 {
-    gRaceResultsTitles[0] = appText(kOvQuarterFinalResults);
-    gRaceResultsTitles[1] = appText(kOvSemiFinalResults);
-    gRaceResultsTitles[2] = appText(kOvFinalResults);
+    gRaceResultsTitles[kHeat_QuarterFinal] = appText(kOvQuarterFinalResults);
+    gRaceResultsTitles[kHeat_SemiFinal] = appText(kOvSemiFinalResults);
+    gRaceResultsTitles[kHeat_Final] = appText(kOvFinalResults);
     for (int i = 0; i < 4; i++) {
         MEM_fill(gResultsRiders[i].TrickName, 0, sizeof gResultsRiders[i].TrickName);
         gResultsRiders[i].Slot = i;
@@ -2832,9 +2832,9 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
     tRaceRoster* roster = gGameData.getRoster();
     tRaceResults* results = gGameData.getResults();
     int i;
-    int type = gGameData.getHeat();
-    setTitle(gRaceResultsTitles[type]);
-    if (type == 2) {
+    int heat = gGameData.getHeat();
+    setTitle(gRaceResultsTitles[heat]);
+    if (heat == kHeat_Final) {
         ADD_MENU_LINE(RESULTS_CONTINUE, kOvOptionContinue);
         if (!gGameData.getPoints(gGameData.getSlotId(0))) {
             ADD_MENU_LINE(RESULTS_RESTART, kOvOptionRestart);
@@ -2860,7 +2860,7 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
             }
         }
         const unsigned short* message;
-        if (type == 0) {
+        if (heat == kHeat_QuarterFinal) {
             message = appText(kOvRaceQualifiedSemi);
         } else {
             message = appText(kOvRaceQualifiedFinal);
@@ -2868,7 +2868,7 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
         if (lost) {
             copyText(Message, appText(kOvRaceEliminated));
         } else {
-            if (gGameData.getHeat() == 2) {
+            if (gGameData.getHeat() == kHeat_Final) {
                 if (gGameData.getPoints(gGameData.getSlotId(0)) > 0) {
                     ADD_MENU_LINE(RESULTS_CONTINUE, kOvOptionContinue);
                 } else {
@@ -3376,7 +3376,8 @@ void cRaceResultsOverlay::renderBack()
                 if (BlinkOn) {
                     gShapeRenderer.scaleAlpha(0.7f);
                 }
-                cSaveOverlay::drawPicture(kMedalPictures[i], gResultsColumnPositions[0] - 5.0f, y, 8, 0.55f, 0.55f);
+                cSaveOverlay::drawPicture(kMedalPictures[i], gResultsColumnPositions[0] - 5.0f, y, PICTURE_FROM_RIGHT,
+                                          0.55f, 0.55f);
             }
             y += 37.0f;
         }
@@ -3641,7 +3642,7 @@ void cRaceResultsOverlay::updateOverlay()
                         cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlaySelectNextEvent, -1);
                     }
                 } else if (gGameData.Roster.Mode == kGameModeCircuitRace) {
-                    if (gGameData.getHeat() == 2) {
+                    if (gGameData.getHeat() == kHeat_Final) {
                         if (gGameData.getPoints(gGameData.getSlotId(0)) > 0) {
                             cAppMan::TheAppMan->Game->OverlayMan->getSelectNextVenueOverlay()->setBackToResults(false);
                             cAppMan::TheAppMan->Game->OverlayMan->getSelectNextEventOverlay()->setBackToResults(false);
@@ -3806,9 +3807,9 @@ INCLUDE_ASM("ui/overlayman", __16cNextRaceOverlayi);
 #ifdef SKIP_ASM
 cNextRaceOverlay::cNextRaceOverlay()
 {
-    gNextRaceTitles[0] = appText(kOvNextRaceQuarterFinal);
-    gNextRaceTitles[1] = appText(kOvNextRaceSemiFinal);
-    gNextRaceTitles[2] = appText(kOvNextRaceFinal);
+    gNextRaceTitles[kHeat_QuarterFinal] = appText(kOvNextRaceQuarterFinal);
+    gNextRaceTitles[kHeat_SemiFinal] = appText(kOvNextRaceSemiFinal);
+    gNextRaceTitles[kHeat_Final] = appText(kOvNextRaceFinal);
     ShowsMedals = 0;
     for (int i = 0; i < 3; i++) {
         widenText(MedalPoints[i], "No points");
@@ -3887,9 +3888,9 @@ void cNextRaceOverlay::setupNextRace()
         setTitle(appText(kSingleEventRaceTitle));
         Goal = appText(kOVSERaceDesc);
     } else {
-        int index = gGameData.getHeat();
-        setTitle(gNextRaceTitles[index]);
-        Goal = appText(kNextRaceTexts[index]);
+        int heat = gGameData.getHeat();
+        setTitle(gNextRaceTitles[heat]);
+        Goal = appText(kNextRaceTexts[heat]);
     }
     int line = 0;
     NumRows = roster->Count - gGameData.countPlayers();
@@ -4422,8 +4423,8 @@ void cUnlockedOverlay::renderFront()
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     for (int row = 0; row < NumRows; row++) {
         if (gResultsText[0][row]) {
-            typed.drawTyped(0, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row], gResultsText[0][row],
-                Timeline.getCount(row + 1), 1, 1);
+            typed.drawTyped(TEXT_LEFT, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row],
+                            gResultsText[0][row], Timeline.getCount(row + 1), 1, 1);
         }
     }
     if (CircuitRacesDone || CircuitShowoffsDone) {
@@ -4576,7 +4577,7 @@ void cHiScoreRecordOverlay::renderBack()
         gShapeRenderer.scaleAlpha(TextAlpha * 0.2f);
     }
     drawPicture(PICTURE_LETTER_CURSOR, gNameEntryLeft + 1.0f + CursorColumn * kNameEntryCellWidth,
-                kNameEntryTop + CursorRow * kNameEntryCellHeight - 1.0f, 0x20, 1.12f, 1.1f);
+                kNameEntryTop + CursorRow * kNameEntryCellHeight - 1.0f, PICTURE_CENTRED_X, 1.12f, 1.1f);
     if (mode == kGameModePracticeTimedRace) {
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -4622,7 +4623,7 @@ void cHiScoreRecordOverlay::renderFront()
                 width = MenuFont->textExtent(appText(kHSButtonEnd), 0, 0.55f);
                 MenuFont->text(x - width * 0.5f, y + 4.0f, appText(kHSButtonEnd), 0.55f);
             } else if (text[0] == 'd') {
-                drawPicture(PICTURE_NAME_CURSOR, x - 5.0f, y + 3.0f, 1, 1.23f, 1.23f);
+                drawPicture(PICTURE_NAME_CURSOR, x - 5.0f, y + 3.0f, PICTURE_MIRRORED, 1.23f, 1.23f);
             } else {
                 width = MenuFont->textExtent(text, 0, 1.0f);
                 MenuFont->text(x - width * 0.5f, y, text, 1.0f);
@@ -4769,7 +4770,7 @@ void cHiScoreRecordOverlay::updateOverlay()
                 int count = gNumPrizes;
                 const tPrize* prizes = gPrizes;
                 for (int i = 0; i < count; i++) {
-                    if (prizes[i].Kind != 7) {
+                    if (prizes[i].Kind != PRIZE_KIND_MEDAL) {
                         unlocked++;
                     }
                 }
@@ -5064,7 +5065,7 @@ void cSaveOverlay::drawSaveScreen()
     gShapeRenderer.setColour(cMCOverlayManager::mCanSaveTo ? on : off);
     font->textShadowed(1.0f, x, chooseY, choose);
     chooseY += step;
-    gShapeRenderer.setColour(cMCOverlayManager::Unknown1C ? on : off);
+    gShapeRenderer.setColour(cMCOverlayManager::mCanCancel ? on : off);
     font->textShadowed(1.0f, x, backY, back);
     backY += step;
     gShapeRenderer.setColour(cMCOverlayManager::mCanDelete ? on : off);
@@ -6467,7 +6468,7 @@ INCLUDE_RODATA("ui/overlayman", D_00390548);
 
 INCLUDE_ASM("ui/overlayman", __tf16cBackdropOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0018__C14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", wasShown__C14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", getOverlayPicture__14cScreenOverlayi);
 

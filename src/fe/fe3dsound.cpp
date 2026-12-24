@@ -45,7 +45,7 @@ INCLUDE_ASM("fe/fe3dsound", sayLine__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::sayLine(int line)
 {
-    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         gpBXAudio->SayFrontEndLine(line);
     }
 }
@@ -180,52 +180,52 @@ INCLUDE_ASM("fe/fe3dsound", playSound__10cFE3DSoundi);
 void cFE3DSound::playSound(int sound)
 {
     switch (sound) {
-    case -1:
+    case kFESound_None:
         break;
-    case 0:
-        gpBXAudio->func_00212428();
+    case kFESound_StageMove:
+        gpBXAudio->PlayCharacterMove();
         break;
-    case 1:
-        gpBXAudio->func_00212300();
+    case kFESound_StageSelect:
+        gpBXAudio->PlayFrontEndSelect();
         break;
-    case 2:
-        gpBXAudio->func_00212348();
+    case kFESound_StageBack:
+        gpBXAudio->PlayFrontEndBack();
         break;
-    case 3:
-        gpBXAudio->func_00212388();
+    case kFESound_StageRefused:
+        gpBXAudio->PlayFrontEndRefused();
         break;
-    case 4:
-        gpBXAudio->func_00212680();
+    case kFESound_Move:
+        gpBXAudio->PlayFrontEndMove();
         break;
-    case 5:
-        gpBXAudio->func_00212300();
+    case kFESound_Select:
+        gpBXAudio->PlayFrontEndSelect();
         break;
-    case 6:
-        gpBXAudio->func_00212348();
+    case kFESound_Back:
+        gpBXAudio->PlayFrontEndBack();
         break;
-    case 7:
-        gpBXAudio->func_00212388();
+    case kFESound_Refused:
+        gpBXAudio->PlayFrontEndRefused();
         break;
     case 8:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
     case 9:
-        gpBXAudio->func_00212300();
+        gpBXAudio->PlayFrontEndSelect();
         break;
     case 10:
-        gpBXAudio->func_00212348();
+        gpBXAudio->PlayFrontEndBack();
         break;
     case 11:
-        gpBXAudio->func_00212388();
+        gpBXAudio->PlayFrontEndRefused();
         break;
-    case 12:
+    case kFESound_LetterMove:
         gpBXAudio->func_002123C8();
         break;
-    case 13:
+    case kFESound_LetterChosen:
         gpBXAudio->func_002123F8();
         break;
     case 15:
-        gpBXAudio->func_00212300();
+        gpBXAudio->PlayFrontEndSelect();
         break;
     case kFESound_SoundPreset:
         gpBXAudio->PlayVolumeSample(-1);
@@ -237,7 +237,7 @@ void cFE3DSound::playSound(int sound)
         gpBXAudio->PlayVolumeSample(keVolumeControl_PA);
         break;
     case 20:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
     case kFESound_CharacterSpeechVolume:
         gpBXAudio->PlayVolumeSample(keVolumeControl_Character);
@@ -246,9 +246,9 @@ void cFE3DSound::playSound(int sound)
         gpBXAudio->PlayVolumeSample(keVolumeControl_SFX);
         break;
     case kFESound_ArcadeSFX:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
-    case 24:
+    case kFESound_MusicVolume:
         gpBXAudio->PlayVolumeSample(keVolumeControl_Music);
         break;
     }
@@ -315,7 +315,7 @@ void cFE3DSound::playVenueTransition(int on)
 {
     sayLine(kFELine_None);
     if (on) {
-        gpBXAudio->func_0021C8A8();
+        gpBXAudio->PlayVenueTransition();
         stopSpeech();
     } else {
         gpBXAudio->func_0021C928();

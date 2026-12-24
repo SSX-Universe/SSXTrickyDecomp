@@ -29,8 +29,8 @@ extern bool gRidersWalk;
 extern bool D_003352A8;
 extern int gCheatMallora;
 extern int gCheatCharacters[1];
-// Descriptive name: Set until the tables of the riders and their files are filled in..
-extern bool gRiderFilesPending; // set until the tables above are filled
+// Descriptive name: set until the tables of the riders and their files are filled in.
+extern bool gRiderFilesPending;
 
 #endif
 
@@ -651,7 +651,7 @@ int cGameData::getLockedVenueTextId(int course)
     case kVenueMerquryCity:
         return kMerqueryCity_howtounlock;
     case kVenueAlohaIceJam:
-        return 0xE;
+        return kAlohaIcejam_howtounlock;
     case kVenuePipedream:
     case kVenueBigAirDome:
         return kPipedream_howtounlock;

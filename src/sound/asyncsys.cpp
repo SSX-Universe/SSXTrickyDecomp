@@ -8,6 +8,7 @@
 #include "snd2.h"
 #include "string.h"
 #include "sound/asyncsys.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 #ifdef SKIP_ASM
@@ -15,8 +16,8 @@ INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 // waiting requests are dropped too. Then the next load is started.
 void cAsyncSys::DoCancel(bool bAll)
 {
-    // The first pop is written out, with these names, in SSX 3's source (sound/asyncsys); retail does not lay it out like the
-    // inline Pop of the other three, which gives 95.7% here.
+    // The first pop is written out, with these names, in SSX 3's source (sound/asyncsys); retail does not lay it out
+    // like the inline Pop of the other three, which gives 95.7% here.
     int userHandle = -1;
     {
         cCircBuffer* queue = &mUserHandle;
@@ -33,8 +34,8 @@ void cAsyncSys::DoCancel(bool bAll)
     mMainMemFlags.Pop();
     if (mBusy) {
         switch (memType) {
-        case 0:
-        case 2: {
+        case keSoundMemLocation_Dynamic:
+        case keSoundMemLocation_Sound: {
             int result = ASYNCFILE_cancel(mHandle);
             ASYNCFILE_release(mHandle, 0, 0);
             ASYNCSYS_OnEndAsyncLoad(userHandle, -1,
@@ -127,11 +128,11 @@ void cAsyncSys::ASYNCSYS_StartLoad()
     mBusy = 1;
     ASYNCSYS_OnBeginAsyncLoad(mUserHandle.Peek());
     switch (mMemType.Peek()) {
-    case 0:
-    case 2:
+    case keSoundMemLocation_Dynamic:
+    case keSoundMemLocation_Sound:
         mHandle = ASYNCFILE_loadat(mFilename[mFilenameIndex.Peek()], mpBuffer, 0);
         break;
-    case 1: {
+    case keSoundMemLocation_Main: {
         char* pFilename = mFilename[mFilenameIndex.Peek()];
         void* pBuffer = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), -1, mMainMemFlags.Peek());
         if (pBuffer) {
@@ -164,8 +165,8 @@ void cAsyncSys::ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLoc
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
 #ifdef SKIP_ASM
-// Cancels every request of userHandle: the running one through ASYNCSYS_CancelCurrent, the waiting ones by cycling the queues
-// once and dropping their entries.
+// Cancels every request of userHandle: the running one through ASYNCSYS_CancelCurrent, the waiting ones by cycling the
+// queues once and dropping their entries.
 void cAsyncSys::ASYNCSYS_Cancel(int userHandle)
 {
     if (mBusy && mUserHandle.Peek() == userHandle) {
@@ -207,8 +208,8 @@ void cAsyncSys::ASYNCSYS_Update()
         return;
     }
     switch (mMemType.Peek()) {
-    case 0:
-    case 2:
+    case keSoundMemLocation_Dynamic:
+    case keSoundMemLocation_Sound:
         switch (ASYNCFILE_getstatus(mHandle)) {
         case 0:
             break;
@@ -252,7 +253,7 @@ void cAsyncSys::ASYNCSYS_Update()
             break;
         }
         break;
-    case 1:
+    case keSoundMemLocation_Main:
         switch (ASYNCFILE_getstatus(mHandle)) {
         case 0:
             break;

@@ -27,10 +27,10 @@ void renderModels(cCourseData* courseData)
     graphics->SetPixelTest(0, 2, 0.01f);
     graphics->SetBlendMode(3);
     for (int i = 0; i < 128; i++) {
-        gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
+        gUVScrollModelUses[i].Drawn = kUVScrollNotDrawn;
     }
-    for (int i = 0; i < kMaxTerrainGroups; i++) {
-        tPS2TGroup* group = courseData->Unknown3C.getGroup(i);
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW; i++) {
+        tPS2TGroup* group = courseData->GroupsInView.getGroup(i);
         if (!group) {
             break;
         }
@@ -53,10 +53,12 @@ void renderModels(cCourseData* courseData)
                     tInstanceRecord* inst = instances[k];
                     tModelRecord* model = inst->m_Model;
                     if ((inst->m_iFlags & 3) == 3) {
-                        if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
+                        if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f),
+                                                            t4Vector(inst->m_fvMax, 1.0f)) == 1) {
                             continue;
                         }
-                        graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform, &inst->Unknown40, 0, 0);
+                        graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform,
+                                              &inst->Unknown40, 0, 0);
                     }
                 }
             }
@@ -88,8 +90,8 @@ void addHalos(cCourseData* courseData, cLensFXObjNode* node)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     const cCourseConf* conf = cAppMan::TheAppMan->Game->CourseConf;
-    for (int i = 0; i < kMaxTerrainGroups; i++) {
-        tPS2TGroup* group = courseData->Unknown3C.getGroup(i);
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW; i++) {
+        tPS2TGroup* group = courseData->GroupsInView.getGroup(i);
         if (!group) {
             break;
         }
@@ -107,7 +109,7 @@ void addHalos(cCourseData* courseData, cLensFXObjNode* node)
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
                             if (viewPos.Vector.Z < conf->HaloDistance) {
-                                node->func_001CC088(light, viewPos.Vector.Z);
+                                node->addHalo(light, viewPos.Vector.Z);
                             }
                         }
                     }
@@ -177,7 +179,7 @@ void renderPatches(cCourseData* courseData)
         skipShowoffOnly = gGameData.Roster.Mode != kGameModeCircuitShowoff;
     }
     tPS2TGroup* group;
-    for (int i = 0; i < kMaxTerrainGroups && (group = courseData->Unknown3C.getGroup(i)) != 0; i++) {
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW && (group = courseData->GroupsInView.getGroup(i)) != 0; i++) {
         if (group->NodesInView == 0) {
             continue;
         }
@@ -204,7 +206,8 @@ void renderPatches(cCourseData* courseData)
                         continue;
                     }
                     if (clip == 2) {
-                        clip = graphics->ClipBoxToGuardBand(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
+                        clip = graphics->ClipBoxToGuardBand(t4Vector(patch->m_fvMin, 1.0f),
+                                                            t4Vector(patch->m_fvMax, 1.0f));
                     }
                     clipped = clip != 0;
                 } else {

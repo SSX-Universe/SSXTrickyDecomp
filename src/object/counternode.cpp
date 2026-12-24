@@ -43,28 +43,27 @@ cControllerNode::~cControllerNode()
 
 INCLUDE_ASM("object/counternode", loseFocus__15cControllerNode);
 #ifdef SKIP_ASM
-// Clears the low half of the instance flags, ORs the high half into it, sets bit 1 and deletes this node.
+// Gives the instance the flags back that it started with, and deletes the node.
 void cControllerNode::loseFocus()
 {
-    Instance->m_iFlags &= 0xFFFF0000;
+    Instance->m_iFlags &= INST_START_FLAGS;
     Instance->m_iFlags |= Instance->m_iFlags >> 16;
-    Instance->m_iFlags |= 2;
+    Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
 
 INCLUDE_ASM("object/counternode", expire__15cControllerNodeb);
 #ifdef SKIP_ASM
-// Unless the expire script takes over, restores the instance flags from their upper half, marks the instance
-// expired and deletes the node.
+// The same, unless the instance has a script for it. It stays active with its group.
 void cControllerNode::expire(const bool runscript)
 {
     if (runscript && runExpireScript()) {
         return;
     }
-    Instance->m_iFlags &= 0xFFFF0100;
+    Instance->m_iFlags &= INST_START_FLAGS | INST_GROUP_ACTIVE;
     Instance->m_iFlags |= Instance->m_iFlags >> 16;
-    Instance->m_iFlags |= 2;
+    Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
@@ -73,7 +72,7 @@ INCLUDE_ASM("object/counternode", runExpireScript__15cControllerNode);
 #ifdef SKIP_ASM
 bool cControllerNode::runExpireScript()
 {
-    int script = getWScriptHeaderId(&gCourseData, Instance, 3);
+    int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnExpire);
     if (script >= 0) {
         cScriptNode::startScript(script, Instance);
         return true;
@@ -86,10 +85,10 @@ INCLUDE_ASM("object/counternode", signal__15cControllerNodeif);
 #ifdef SKIP_ASM
 void cControllerNode::signal(int signal, float arg)
 {
-    if (signal == 7) {
-        Instance->m_iFlags &= ~0x800u;
-    } else if (signal == 8) {
-        Instance->m_iFlags |= 0x800;
+    if (signal == kNodeSignal_Start) {
+        Instance->m_iFlags &= ~INST_STOPPED;
+    } else if (signal == kNodeSignal_Stop) {
+        Instance->m_iFlags |= INST_STOPPED;
     }
 }
 #endif
@@ -116,22 +115,21 @@ void cControllerNode::clearActiveNode(tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", intersectInstance__15cControllerNodePvT1);
+INCLUDE_ASM("object/counternode", intersectInstance__15cControllerNodeP19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-float cControllerNode::intersectInstance(void* input, void* output)
+float cControllerNode::intersectInstance(cWorldIntersectType* test, tIntersectInfo* info)
 {
-    return instanceIntersect(&gCourseData, static_cast<cWorldIntersectType*>(input), static_cast<tIntersectInfo*>(output),
-                         Instance);
+    return instanceIntersect(&gCourseData, test, info, Instance);
 }
 #endif
 
-INCLUDE_ASM("object/counternode", runCollideScript__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/counternode", runCollideScript__15cControllerNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-void cControllerNode::runCollideScript(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cControllerNode::runCollideScript(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
-    int script = getWScriptHeaderId(&gCourseData, Instance, 1);
+    int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
     if (script != -1) {
-        new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
+        new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
     }
 }
 #endif
@@ -151,22 +149,22 @@ INCLUDE_ASM("object/counternode", makeDead__FP15tInstanceRecordPC13tMakeDeadData
 void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
 {
     switch (data->Type) {
-    case 0:
+    case kMakeDead_Remove:
         if (inst->m_pActiveNode != 0) {
             if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 break;
             }
             delete inst->m_pActiveNode;
         }
-        inst->m_iFlags &= 0xFFFF0100;
-        inst->m_iFlags = inst->m_iFlags | (inst->m_iFlags >> 16) | 2;
+        inst->m_iFlags &= INST_START_FLAGS | INST_GROUP_ACTIVE;
+        inst->m_iFlags = inst->m_iFlags | (inst->m_iFlags >> 16) | INST_DRAWN_BY_COURSE;
         break;
-    case 1:
+    case kMakeDead_Expire:
         if (inst->m_pActiveNode != 0) {
             inst->m_pActiveNode->expire(true);
         }
         break;
-    case 2:
+    case kMakeDead_Dead:
         if (inst->m_pActiveNode != 0) {
             if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 break;
@@ -175,7 +173,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
         }
         new ("DeadNode", 0x40000000) cDeadNode(inst, 0);
         break;
-    case 3:
+    case kMakeDead_DeadAndStopped:
         if (inst->m_pActiveNode != 0) {
             if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 break;
@@ -184,7 +182,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
         }
         new ("DeadNode", 0x40000000) cDeadNode(inst, 1);
         break;
-    case 4:
+    case kMakeDead_Restore:
         if (inst->m_pActiveNode != 0) {
             if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD || inst->m_pActiveNode->ObjNodeType == ATYPE_RESTORE) {
                 break;
@@ -208,13 +206,13 @@ void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/counternode", __9cDeadNodeP15tInstanceRecordi);
 #ifdef SKIP_ASM
-cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(13, ATYPE_DEAD, inst)
+cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(kBucket_Dead, ATYPE_DEAD, inst)
 {
-    Instance->m_iFlags &= ~0xF0u;
-    Instance->m_iFlags &= ~2u;
-    Instance->m_iFlags |= 4;
+    Instance->m_iFlags &= ~INST_COLLISION;
+    Instance->m_iFlags &= ~INST_DRAWN_BY_COURSE;
+    Instance->m_iFlags |= INST_DRAWN_BY_NODE;
     if (flag) {
-        Instance->m_iFlags |= 0x800;
+        Instance->m_iFlags |= INST_STOPPED;
     }
 }
 #endif
@@ -223,19 +221,19 @@ INCLUDE_ASM("object/counternode", _$_9cDeadNode);
 #ifdef SKIP_ASM
 cDeadNode::~cDeadNode()
 {
-    Instance->m_iFlags &= ~0xF0u;
-    Instance->m_iFlags &= ~2u;
-    Instance->m_iFlags |= 4;
+    Instance->m_iFlags &= ~INST_COLLISION;
+    Instance->m_iFlags &= ~INST_DRAWN_BY_COURSE;
+    Instance->m_iFlags |= INST_DRAWN_BY_NODE;
 }
 #endif
 
 INCLUDE_ASM("object/counternode", __12cRestoreNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(3, ATYPE_RESTORE, inst)
+cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(kBucket_Objects, ATYPE_RESTORE, inst)
 {
-    Instance->m_iFlags &= ~0xF0u;
-    Instance->m_iFlags &= ~2u;
-    Instance->m_iFlags |= 4;
+    Instance->m_iFlags &= ~INST_COLLISION;
+    Instance->m_iFlags &= ~INST_DRAWN_BY_COURSE;
+    Instance->m_iFlags |= INST_DRAWN_BY_NODE;
 }
 #endif
 
@@ -268,7 +266,7 @@ cCounterNode::cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounter
 {
     Count = static_cast<short>(data->StartCount);
     Counted = 0;
-    StateUnknown0C = static_cast<int>(data->Timeout * 60.0f);
+    Timeout = static_cast<int>(data->Timeout * 60.0f);
 }
 #endif
 
@@ -285,12 +283,12 @@ INCLUDE_ASM("object/counternode", update__12cCounterNode);
 void cCounterNode::update()
 {
     if (Count <= 0) {
-        int script = getWScriptHeaderId(&gCourseData, Instance, 4);
+        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
         if (script >= 0) {
             cScriptNode::startScript(script, Instance);
         }
         expire(false);
-    } else if (StateUnknown0C > 0 && --StateUnknown0C == 0) {
+    } else if (Timeout > 0 && --Timeout == 0) {
         expire(true);
     }
 }
@@ -300,10 +298,10 @@ INCLUDE_ASM("object/counternode", loseFocus__12cCounterNode);
 #ifdef SKIP_ASM
 void cCounterNode::loseFocus()
 {
-    if (StateUnknown0C >= 0) {
-        Instance->m_iFlags &= 0xFFFF0000;
+    if (Timeout >= 0) {
+        Instance->m_iFlags &= INST_START_FLAGS;
         Instance->m_iFlags |= Instance->m_iFlags >> 16;
-        Instance->m_iFlags |= 2;
+        Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
         delete this;
     }
 }
@@ -316,17 +314,17 @@ void cCounterNode::expire(const bool runscript)
     if (runscript && runExpireScript()) {
         return;
     }
-    Instance->m_iFlags &= 0xFFFF0100;
+    Instance->m_iFlags &= INST_START_FLAGS | INST_GROUP_ACTIVE;
     Instance->m_iFlags |= Instance->m_iFlags >> 16;
-    Instance->m_iFlags |= 2;
+    Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
 
 INCLUDE_ASM("object/counternode", signal__12cCounterNodeif);
 #ifdef SKIP_ASM
-// Signals 1 and 2 count the node down once per argument 1-10 (a bit each); 2 also needs the bit before it
-// (except for argument 1), and 3 always counts. Any other signal goes to the controller node.
+// Counts the node down. Two of the signals count each argument from 1 to 10 once only, one of those only after the argument
+// before it.
 void cCounterNode::signal(int signal, float arg)
 {
     int bit = 0;
@@ -352,12 +350,12 @@ void cCounterNode::signal(int signal, float arg)
     } else if (arg == 10.0f) {
         bit = 0x200;
     }
-    if (signal == 1) {
+    if (signal == kCounterSignal_CountOnce) {
         if (!(Counted & bit)) {
             Counted |= bit;
             decrement = true;
         }
-    } else if (signal == 2) {
+    } else if (signal == kCounterSignal_CountInOrder) {
         if (!(Counted & bit)) {
             if (arg == 1.0f) {
                 Counted |= 1;
@@ -367,7 +365,7 @@ void cCounterNode::signal(int signal, float arg)
                 decrement = true;
             }
         }
-    } else if (signal == 3) {
+    } else if (signal == kCounterSignal_Count) {
         decrement = true;
     } else {
         cControllerNode::signal(signal, arg);
@@ -384,7 +382,7 @@ void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
     cCounterNodeState* state = this;
-    state->StateSize = 0x10;
+    state->StateSize = sizeof(cCounterNodeState);
     state->StateMarker = 0xDEADBEFE;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCounterNodeState));
 }
@@ -416,27 +414,27 @@ INCLUDE_ASM("object/counternode", func_0013B750__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", setPosition__15cControllerNodeRC8t4VectorRC8t3Vector);
 
-INCLUDE_ASM("object/counternode", func_0013B760__15cControllerNode);
+INCLUDE_ASM("object/counternode", makeBounds__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", func_0013B768__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B770__15cControllerNodePC12tCollideInfoT1);
+INCLUDE_ASM("object/counternode", bump__15cControllerNodePC12tCollideInfoPC14tIntersectInfo);
 
-INCLUDE_ASM("object/counternode", onCollide__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/counternode", onCollide__15cControllerNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 
 INCLUDE_ASM("object/counternode", func_0013B7A0__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0017DD98__15cControllerNode);
+INCLUDE_ASM("object/counternode", getInstance__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B7B0__15cControllerNode);
+INCLUDE_ASM("object/counternode", hasBounds__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B7B8__15cControllerNode);
+INCLUDE_ASM("object/counternode", canWakeUp__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B7C0__15cControllerNode);
+INCLUDE_ASM("object/counternode", wakeUp__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B7C8__15cControllerNode);
+INCLUDE_ASM("object/counternode", goIdle__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B7D0__15cControllerNode);
+INCLUDE_ASM("object/counternode", isIdle__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", __tf15cControllerNode);
 

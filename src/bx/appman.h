@@ -56,6 +56,14 @@ enum tNextModule { kModule_StartScreen = 0, kModule_FrontEnd = 1, kModule_AfterG
 // Runs the game's modules (SSX 3 name).
 class cAppMan {
 public:
+    // How the loading screen is run (SSX 3's names).
+    enum eLoadState {
+        kLoadIdle = 0,
+        kLoadActive = 1,
+        kLoadFinished = 2,
+        kLoadEnd = 3
+    };
+
     cAppMan(cExecutionMan* executionMan);
     void OnVBlankEnd();
     virtual ~cAppMan() {}
@@ -79,8 +87,8 @@ public:
 
     /* 0x00 */ cGameModule* ActiveModule; // SSX 3 name: the module that is running
     /* 0x04 */ cLoadModule* Module; // the loading screen
-    /* 0x08 */ int LoadStep; // how far the loading has got, from 0 to 10, for the loading screen (descriptive name)
-    /* 0x0C */ volatile int LoadState; // SSX 3 name: set by the load thread (kLoadFinished = 2, kLoadEnd = 3)
+    /* 0x08 */ int LoadStep; // descriptive name: how far the loading has got, from 0 to 10, for the loading screen
+    /* 0x0C */ volatile int LoadState; // SSX 3 name: an eLoadState, also set by the load thread
     /* 0x10 */ int TimerTick;
     /* 0x14 */ int MaxUpdateSteps;
     /* 0x18 */ float GameRate;

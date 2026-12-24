@@ -29,7 +29,8 @@ class cReplay;
 class cFont;
 class cVideoStreamMan;
 
-// Descriptive name: what a view draws with: where its camera is, how it is turned, what it sees and how much of the last picture stays.
+// Descriptive name: what a view draws with: where its camera is, how it is turned, what it sees and how much of the
+// last picture stays.
 class cRenderView {
 public:
     /* 0x00 */ t4Vector Position;

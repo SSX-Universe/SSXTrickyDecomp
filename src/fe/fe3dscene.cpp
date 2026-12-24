@@ -123,13 +123,13 @@ void showCharactersAround(void* scene, int player, int current, int selected)
     cFE3D* module = static_cast<cFE3D*>(scene);
     char index = player;
     for (int i = 0; i < RIDER_COUNT; i++) {
-        module->Characters[i]->setVisible(0);
+        module->Characters[i]->setVisible(false);
     }
-    module->Characters[selected]->setVisible(1);
-    module->Characters[(selected + 1) % RIDER_COUNT]->setVisible(1);
-    module->Characters[(selected + 2) % RIDER_COUNT]->setVisible(1);
-    module->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(1);
-    module->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(1);
+    module->Characters[selected]->setVisible(true);
+    module->Characters[(selected + 1) % RIDER_COUNT]->setVisible(true);
+    module->Characters[(selected + 2) % RIDER_COUNT]->setVisible(true);
+    module->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(true);
+    module->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(true);
     cFE3DThing* thing;
     thing = static_cast<cFE3DThing*>(findByHashName(
         &cAppMan::TheAppMan->FE3D->Scene,
@@ -674,12 +674,12 @@ void tFE3DStage::showVenueMovie(char venue, int play)
 {
     for (int i = 0; i < 10; i++) {
         cAppMan::TheAppMan->FE3D->VenueMovies[i]->closeMovie();
-        cAppMan::TheAppMan->FE3D->VenueMovies[i]->setVisible(0);
+        cAppMan::TheAppMan->FE3D->VenueMovies[i]->setVisible(false);
     }
     if (static_cast<unsigned char>(venue) < 10) {
         if (play) {
             cAppMan::TheAppMan->FE3D->VenueMovies[venue]->openMovie(kVenueMovieFilenames[venue]);
-            cAppMan::TheAppMan->FE3D->VenueMovies[venue]->setVisible(1);
+            cAppMan::TheAppMan->FE3D->VenueMovies[venue]->setVisible(true);
         }
         cAppMan::TheAppMan->FE3D->Sound->sayVenueName(kFrontEndVenueOrder[venue]);
     }
@@ -985,7 +985,7 @@ void cFE3D::Init()
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
         geometry->HashName = bxStringHash(kCharacterModelNames[i]);
         geometry->setInstanceByName(kCharacterModelNames[i]);
-        geometry->setVisible(0);
+        geometry->setVisible(false);
         signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
@@ -999,7 +999,7 @@ void cFE3D::Init()
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
         geometry->HashName = bxStringHash(kPlatformModelNames[i]);
         geometry->setInstanceByName(kPlatformModelNames[i]);
-        geometry->setVisible(0);
+        geometry->setVisible(false);
         signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
@@ -1012,7 +1012,7 @@ void cFE3D::Init()
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
         geometry->HashName = bxStringHash(kMedalModelNames[i]);
         geometry->setInstanceByName(kMedalModelNames[i]);
-        geometry->setVisible(0);
+        geometry->setVisible(false);
         signalInstance(geometry, 4, 0.0f);
         Scene.addToEnd(geometry);
     }
@@ -1054,7 +1054,7 @@ int cFE3D::render()
         VideoStreams->render();
     }
     if (Video == 0 && StateStack.OpenStates.last() != 0
-        && static_cast<cFE3DState*>(StateStack.OpenStates.last())->getStateType() != 0xC) {
+        && static_cast<cFE3DState*>(StateStack.OpenStates.last())->getStateType() != kScreen_Video) {
         cAppMan::TheAppMan->TransitionMan->renderFade();
         if (Leaving) {
             return 1;
@@ -1139,7 +1139,8 @@ void cFE3D::update()
         }
         if (pressed) {
             IdleFrames = 0;
-        } else if (!static_cast<cFE3DState*>(StateStack.OpenStates.last())->getStateType() && ++IdleFrames > 3600) {
+        } else if (static_cast<cFE3DState*>(StateStack.OpenStates.last())->getStateType() == kScreen_Title
+                   && ++IdleFrames > 3600) {
             // Nobody has played for a minute: show the introduction.
             Video = new ("f3dstvid", 0x10) cFE3DStateVideo;
             static_cast<cFE3DStateVideo*>(Video)->setFileName("data/video/ssxintro.mpc");
@@ -1229,7 +1230,7 @@ INCLUDE_ASM("fe/fe3dscene", createCharacterSelect__5cFE3DP10cFE3DState);
 cFE3DState* cFE3D::createCharacterSelect(cFE3DState* caller)
 {
     cFE3DStateCharacterSelect* state = new ("f3stcharsel", 0) cFE3DStateCharacterSelect;
-    if (isBackFromRace()) {
+    if (goesToRiderSetup()) {
         state->CtrlBits = 0;
         for (int i = 0; i < 2; i++) {
             if (Inputs[i]->Player == 0) {
@@ -1258,9 +1259,9 @@ cFE3DState* cFE3D::createNumPlayers(cFE3DState* caller)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", isBackFromRace__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", goesToRiderSetup__5cFE3D);
 #ifdef SKIP_ASM
-int cFE3D::isBackFromRace()
+int cFE3D::goesToRiderSetup()
 {
     return (gGameData.NextScreen & (NEXT_INTRO | NEXT_FRONT_END)) == 0;
 }

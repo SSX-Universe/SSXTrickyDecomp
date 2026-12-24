@@ -43,9 +43,11 @@
 #define SCE_GS_TRXPOS 0x51
 #define SCE_GS_TRXREG 0x52
 #define SCE_GS_TRXDIR 0x53
+#define SCE_GS_FINISH 0x61
 
 // What is drawn.
 #define SCE_GS_PRIM_LINESTRIP 2
+#define SCE_GS_PRIM_TRIANGLE 3
 #define SCE_GS_PRIM_TRISTRIP 4
 #define SCE_GS_PRIM_TRIFAN 5
 #define SCE_GS_PRIM_SPRITE 6
