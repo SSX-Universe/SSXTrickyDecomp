@@ -6,7 +6,7 @@
 #include "string.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxaf);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxaf);
 #ifdef SKIP_ASM
 // Decodes framestoup frames of an EA-XA sample, clearing what lies past its end; -1 once it has ended. Blocks are 28
 // frames in 15 bytes; what a block gives beyond the frames asked for is kept for the next call.
@@ -70,7 +70,7 @@ int SFILTER_unpackxaf(void* pstate, int framestoup, short* psrc, short* pdst, in
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackgetframexaf);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackgetframexaf);
 #ifdef SKIP_ASM
 int SFILTER_unpackgetframexaf(void* pstate)
 {
@@ -78,7 +78,7 @@ int SFILTER_unpackgetframexaf(void* pstate)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxafinit);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxafinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
@@ -96,7 +96,7 @@ void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E1FF0);
+INCLUDE_ASM("snd/mix/supxaf", func_002E1FF0);
 #ifdef SKIP_ASM
 // SFILTER_unpackxalf once the sustain loop has been reached: goes back to the block with the sustain start at the end
 // of the loop, restoring the history saved there.
@@ -163,7 +163,7 @@ int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int re
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxalf);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxalf);
 #ifdef SKIP_ASM
 // Decodes a looped EA-XA sample up to the block with the sustain start, whose history it saves; func_002E1FF0 then
 // takes over.
@@ -228,7 +228,7 @@ int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, i
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackgetframexalf);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackgetframexalf);
 #ifdef SKIP_ASM
 int SFILTER_unpackgetframexalf(void* pstate)
 {
@@ -236,7 +236,7 @@ int SFILTER_unpackgetframexalf(void* pstate)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxalfinit);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxalfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
@@ -256,7 +256,7 @@ void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxapf);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxapf);
 #ifdef SKIP_ASM
 // Decodes EA-XA from the packet player, fetching the next packet when the current one runs out; each packet starts with
 // the decoder history. Without a packet the rest is cleared once anything played. Returns the frames produced since the
@@ -328,7 +328,7 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxapfinit);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxapfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
@@ -348,7 +348,7 @@ void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E2848);
+INCLUDE_ASM("snd/mix/supxaf", func_002E2848);
 #ifdef SKIP_ASM
 // Moves up to want frames from the start of a buffer to *ppdst, advancing it, and the rest of the buffer down to its
 // start. Returns the number moved out.
@@ -375,7 +375,7 @@ int func_002E2848(int have, short* pbuf, int want, short** ppdst)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E28C8);
+INCLUDE_ASM("snd/mix/supxaf", func_002E28C8);
 #ifdef SKIP_ASM
 // Descriptive name: The predictors of the ADPCM decoder, two coefficients for each type.
 extern int kXaPredictors[]; // the predictors: two 16-bit coefficients for each of the types

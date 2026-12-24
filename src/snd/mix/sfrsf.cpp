@@ -5,7 +5,7 @@
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("_Unknown/tu_002E4510", func_002E4510);
+INCLUDE_ASM("snd/mix/sfrsf", func_002E4510);
 #ifdef SKIP_ASM
 // Resamples by taking the nearest earlier sample, four frames a pass.
 void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst)
@@ -54,7 +54,7 @@ void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E4510", func_002E45A0);
+INCLUDE_ASM("snd/mix/sfrsf", func_002E45A0);
 #ifdef SKIP_ASM
 // 99.7%, see doc/problematic_functions.md
 // Resamples with linear interpolation, four frames a pass.
@@ -101,7 +101,7 @@ void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E4510", SFILTER_rsfsetpitch);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfsetpitch);
 #ifdef SKIP_ASM
 void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor)
 {
@@ -112,7 +112,7 @@ void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E4510", SFILTER_rsf);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsf);
 #ifdef SKIP_ASM
 // Produces frames samples into pdst, resampling the source when the step is not 1.0; psrc is scratch for the input.
 // Returns frames, or what the source returned when it had nothing.
@@ -193,7 +193,7 @@ int SFILTER_rsf(void* pstate, int frames, short* psrc, short* pdst, int requeste
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E4510", SFILTER_rsfinit);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfinit);
 #ifdef SKIP_ASM
 // Sets up a resampler: method 1 interpolates, any other takes the nearest sample. cpu is unused.
 void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
@@ -220,7 +220,7 @@ void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("_Unknown/tu_002E4510", MIXI_mixscaled);
+INCLUDE_ASM("snd/mix/sfrsf", MIXI_mixscaled);
 #ifdef SKIP_ASM
 // Adds a voice's samples, times the gain, to a mix buffer: one at a time until both sides are aligned, then 16 a pass.
 void MIXI_mixscaled(int frames, int gain, short* psrc, int* pdst)

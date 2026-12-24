@@ -6,7 +6,7 @@
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3A5C);
+INCLUDE_ASM("snd/mix/sflpf", func_002E3A5C);
 #ifdef SKIP_ASM
 // Clamps floats to 16 bits and converts them: one at a time for a count that isn't a multiple of 4, then four a pass.
 void func_002E3A5C(int frames, float* psrc, short* pdst)
@@ -73,7 +73,7 @@ void func_002E3A5C(int frames, float* psrc, short* pdst)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3B2C);
+INCLUDE_ASM("snd/mix/sflpf", func_002E3B2C);
 #ifdef SKIP_ASM
 // Turns the mix buffer into 16-bit samples: shifts out the 7 fraction bits and clamps, 16 frames a pass.
 void func_002E3B2C(int frames, int* psrc, short* pdst)
@@ -119,7 +119,7 @@ void func_002E3B2C(int frames, int* psrc, short* pdst)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3BB0);
+INCLUDE_ASM("snd/mix/sflpf", func_002E3BB0);
 #ifdef SKIP_ASM
 // Runs a one-pole low-pass filter over a buffer.
 void func_002E3BB0(LPFRC* plpf, int frames, short* pdata)
@@ -133,7 +133,7 @@ void func_002E3BB0(LPFRC* plpf, int frames, short* pdata)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_lpfRC);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_lpfRC);
 #ifdef SKIP_ASM
 // The low-pass filter's process function.
 int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int requester)
@@ -153,7 +153,7 @@ int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int reques
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_modifyLPFRC);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_modifyLPFRC);
 #ifdef SKIP_ASM
 // Sets the low-pass filter's ratio.
 void SFILTER_modifyLPFRC(LPFRCSTATE* plps, float ratio)
@@ -166,7 +166,7 @@ void SFILTER_modifyLPFRC(LPFRCSTATE* plps, float ratio)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_createLPFRC);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_createLPFRC);
 #ifdef SKIP_ASM
 // Sets up a low-pass filter.
 void SFILTER_createLPFRC(LPFRCSTATE* plps)
@@ -178,7 +178,7 @@ void SFILTER_createLPFRC(LPFRCSTATE* plps)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", SNDI_fir8);
+INCLUDE_ASM("snd/mix/sflpf", SNDI_fir8);
 #ifdef SKIP_ASM
 // Runs a symmetric 9-tap FIR filter over 16-bit samples, clamping the result.
 void SNDI_fir8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
@@ -211,7 +211,7 @@ void SNDI_fir8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_createHPFFIR8);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_createHPFFIR8);
 #ifdef SKIP_ASM
 // Sets up a high-pass filter.
 void SFILTER_createHPFFIR8(HPFSTATE* phps)

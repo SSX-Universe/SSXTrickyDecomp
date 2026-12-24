@@ -43,10 +43,6 @@ COMMON_CFLAGS = "-O2 -G0 -fomit-frame-pointer"
 LIBRARY_CFLAGS = "-fno-edge-lcm"
 LIBRARY_PREFIXES = ("lib/", "realcore/", "mem/", "shape/", "snd/", "sce/", "libgcc/")
 LIBRARY_UNKNOWN_UNITS = {
-    "_Unknown/tu_002E1D80",
-    "_Unknown/tu_002E39D0",
-    "_Unknown/tu_002E3A5C",
-    "_Unknown/tu_002E4510",
     "libc/mlock",
 }
 COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
@@ -91,8 +87,7 @@ LIBRARY_GROUPS = [
         "compiler": "sn", "cflags": "-G8 -fno-strength-reduce -funsigned-char", "asflags": "-G8", "loop_padding": True,
     },
     {   # sound
-        "units": ("snd/", "lib/path/", "_Unknown/tu_002D", "_Unknown/tu_002E0",
-                  "_Unknown/tu_002E1", "_Unknown/tu_002E3", "_Unknown/tu_002E4"),
+        "units": ("snd/", "lib/path/"),
         "compiler": "sn", "cflags": "", "loop_padding": False,
     },
 ]

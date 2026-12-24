@@ -4,7 +4,7 @@
 #include "sndmix.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E39D0", SFILTER_ft16);
+INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16);
 #ifdef SKIP_ASM
 // Converts floats to 16-bit samples; pulls the frames from the input node first, passing on a result of 0 or less.
 int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int requester)
@@ -23,7 +23,7 @@ int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int request
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E39D0", SFILTER_ft16init__FP9FT16STATE);
+INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16init__FP9FT16STATE);
 #ifdef SKIP_ASM
 void SFILTER_ft16init(FT16STATE* ps)
 {

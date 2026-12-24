@@ -29,7 +29,7 @@ snd/cmn/seffect SNDI_fxrestore
 snd/mix/smixptch MIX_setpitch
 snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
 realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
-_Unknown/tu_002E4510 func_002E45A0
+snd/mix/sfrsf func_002E45A0
 realcore/codec/cmn/huffdecode HUFF_decompress__FPCvPvi
 _Unknown/tu_001FF6F0 Update__12cVideoStream
 _Unknown/tu_00203E98 loadTextures__16cBoarderTexturesPv
