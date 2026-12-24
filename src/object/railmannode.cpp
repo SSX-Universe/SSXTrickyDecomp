@@ -1279,8 +1279,8 @@ void cUVScrollNode::readScrollData()
     tModelMesh* mesh = model->m_Meshes;
     Unknown64 = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Data) {
-            Unknown64 += mesh->Data->NumContexts;
+        if (mesh->MeshLodHi) {
+            Unknown64 += mesh->MeshLodHi->NumContexts;
         }
     }
 }
@@ -1940,10 +1940,10 @@ void cFenceNode::setupFence()
     ForceStep = 0.0f;
     PrevInstance = 0;
     if (!(Instance->m_iFlags & 0x400)) {
-        NextInstance = Instance->UnknownC8;
+        NextInstance = Instance->NextInstance;
     }
     if (!(Instance->m_iFlags & 0x200)) {
-        PrevInstance = Instance->UnknownC4;
+        PrevInstance = Instance->PrevInstance;
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     GridMesh = cAppMan::TheAppMan->GraphicsMan->CreateGridMesh(8, 2, 0x60000000);
@@ -1952,7 +1952,7 @@ void cFenceNode::setupFence()
     t3Vector pos[4];
     t3Vector normals[4];
     t2Vector quv[4];
-    cAppMan::TheAppMan->GraphicsMan->GetMeshQuad(mesh->Data, pos, normals, quv);
+    cAppMan::TheAppMan->GraphicsMan->GetMeshQuad(mesh->MeshLodHi, pos, normals, quv);
     DrawScale = model->Scale;
     if (DrawScale.Vector.X < 1.0f) {
         DrawScale.Vector.X = 1.0f;
@@ -2099,7 +2099,7 @@ void cFlagNode::setupFlag()
     t3Vector pos[4];
     t3Vector normals[4];
     t2Vector quv[4];
-    cAppMan::TheAppMan->GraphicsMan->GetMeshQuad(mesh->Data, pos, normals, quv);
+    cAppMan::TheAppMan->GraphicsMan->GetMeshQuad(mesh->MeshLodHi, pos, normals, quv);
     DrawScale = model->Scale;
     if (DrawScale.Vector.X < 1.0f) {
         DrawScale.Vector.X = 1.0f;
@@ -2367,7 +2367,7 @@ void loadCrowdTextures()
     }
     for (int i = 0; i < gCourseData.Resolver.getNumInstances(); i++) {
         tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(i));
-        if (inst->m_Model->Unknown10 & 1) {
+        if (inst->m_Model->Flags & 1) {
             tMaterialID* materials = inst->m_MaterialBlock->Materials;
             for (int j = 0; j < inst->m_MaterialBlock->NumMaterials; j++) {
                 const tMaterialRecord* picture = &gCrowdMaterials[BXrand() & 15];
@@ -2476,7 +2476,8 @@ void cCrowdBoxNode::updateMaterials()
     for (i = 0; i < StateUnknown08; i++) {
         for (int column = 0; column < StateUnknown0C; column++) {
             if (Unknown84[block] >= 0) {
-                Materials.setMaterial(block, &gCrowdMaterials[kCrowdAnimMaterials[UnknownC4[block]][(Unknown84[block] + block) & 0xF]]);
+                Materials.setMaterial(block,
+                                      &gCrowdMaterials[kCrowdAnimMaterials[UnknownC4[block]][(Unknown84[block] + block) & 0xF]]);
             } else {
                 Materials.setMaterial(block, &gCrowdMaterials[kCrowdAnimMaterials[UnknownC4[block]][0]]);
             }
@@ -2831,7 +2832,7 @@ void cMeshAnimNode::render()
     for (int i = 0; i < model->m_iNumMeshes; i++) {
         Qrot[i].matrix(matrices[i], Pos[i]);
     }
-    if (model->Unknown10 & 2) {
+    if (model->Flags & 2) {
         graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, &Instance->Unknown40, matrices, 0);
     } else {
         tLightMats lights;
@@ -3014,7 +3015,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cEmitterNodeP14cBxReplay
 void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxTypeObjNode::writeToReplayFrame(data);
-    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown18), data);
+    writeReplayInstance(data, Unknown18, data);
     func_00192FE8(data, reinterpret_cast<char*>(Unknown1C), data);
     Effect.writeToReplayFrame(data);
 }
@@ -3100,14 +3101,14 @@ INCLUDE_ASM("object/railmannode", __11cCameraNodeiP15tMakeCameraData);
 #ifdef SKIP_ASM
 // Descriptive name: inlined in retail; written in place, the constructor is 75.8%. The index comes as a reference: with a
 // value our compiler loads it later than retail does.
-static inline tCameraAnimation* findCameraAnimation(const int& index)
+static inline tPS2Camera* findCamera(const int& index)
 {
-    return static_cast<tCameraAnimation*>(gCourseData.Resolver.RefMan.getCamera(index));
+    return static_cast<tPS2Camera*>(gCourseData.Resolver.RefMan.getCamera(index));
 }
 
 cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, ATYPE_CAMERA)
 {
-    Animation = findCameraAnimation(data->Animation);
+    Camera = findCamera(data->Animation);
     startAnimation(data);
 }
 #endif
@@ -3125,10 +3126,10 @@ INCLUDE_ASM("object/railmannode", startAnimation__11cCameraNodePC15tCameraNodeDa
 void cCameraNode::startAnimation(const tCameraNodeData* params)
 {
     int hash = bxStringHash(params->Name);
-    Animation = reinterpret_cast<tCameraAnimation*>(gCourseData.Resolver.RefMan.findCameraByHash(hash));
-    if (Animation) {
-        Start = (params->Start < 0.0f ? Animation->Length : params->Start) / 30.0f;
-        End = params->End < 0.0f ? Animation->Length / 30.0f : params->End / 30.0f;
+    Camera = reinterpret_cast<tPS2Camera*>(gCourseData.Resolver.RefMan.findCameraByHash(hash));
+    if (Camera) {
+        Start = (params->Start < 0.0f ? Camera->AnimLength : params->Start) / 30.0f;
+        End = params->End < 0.0f ? Camera->AnimLength / 30.0f : params->End / 30.0f;
         Speed = params->Speed / 30.0f * (1.0f / 60.0f);
         if (params->Reverse == 1) {
             Speed = -Speed;
@@ -3137,7 +3138,7 @@ void cCameraNode::startAnimation(const tCameraNodeData* params)
             Time = Start;
         }
         Finished = 0;
-        Frame.AnimRecord = Animation->Record;
+        Frame.AnimRecord = Camera->Animation;
         updateFrame();
     }
 }
@@ -3279,7 +3280,7 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cCollideEmitterNodeState);
     state->StateMarker = 0xDEADBF28;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
-    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown60), data);
+    writeReplayInstance(data, Unknown60, data);
     func_00192FE8(data, reinterpret_cast<char*>(Unknown64), data);
     Effect.writeToReplayFrame(data);
 }

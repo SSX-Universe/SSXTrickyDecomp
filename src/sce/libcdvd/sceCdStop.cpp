@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("sce/libcdvd/sceCdStop", func_002E9B98);
+INCLUDE_ASM("sce/libcdvd/sceCdStop", sceCdStop);

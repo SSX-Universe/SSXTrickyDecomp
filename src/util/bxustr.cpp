@@ -49,7 +49,6 @@ unsigned short* widenText(unsigned short* dest, const char* src)
 
 INCLUDE_ASM("util/bxustr", narrowText__FPcPCUs);
 #ifdef SKIP_ASM
-// Descriptive name: copies a 16-bit text into 8-bit characters.
 char* narrowText(char* dest, const unsigned short* src)
 {
     char* start = dest;
@@ -63,8 +62,6 @@ char* narrowText(char* dest, const unsigned short* src)
 
 INCLUDE_ASM("util/bxustr", copyTextPart__FPUsPCUsi);
 #ifdef SKIP_ASM
-// Copies at most size characters of a 16-bit string and terminates it.
-// Descriptive name: copies at most so many characters of a 16-bit text.
 unsigned short* copyTextPart(unsigned short* dest, const unsigned short* src, int size)
 {
     unsigned short* start = dest;
@@ -79,7 +76,6 @@ unsigned short* copyTextPart(unsigned short* dest, const unsigned short* src, in
 
 INCLUDE_ASM("util/bxustr", widenTextPart__FPUsPCci);
 #ifdef SKIP_ASM
-// Widens at most size characters of a string into 16-bit units.
 // Descriptive name: copies at most so many characters of an 8-bit text into 16-bit ones.
 unsigned short* widenTextPart(unsigned short* dest, const char* src, int size)
 {
@@ -95,8 +91,6 @@ unsigned short* widenTextPart(unsigned short* dest, const char* src, int size)
 
 INCLUDE_ASM("util/bxustr", narrowTextPart__FPcPCUsi);
 #ifdef SKIP_ASM
-// Narrows at most size 16-bit units into a string.
-// Descriptive name: copies at most so many characters of a 16-bit text into 8-bit ones.
 char* narrowTextPart(char* dest, const unsigned short* src, int size)
 {
     char* result = dest;
@@ -111,8 +105,6 @@ char* narrowTextPart(char* dest, const unsigned short* src, int size)
 
 INCLUDE_ASM("util/bxustr", appendText__FPUsPCUs);
 #ifdef SKIP_ASM
-// Appends a 16-bit string. void: our compiler makes the last call a jump only if there is no result.
-// Descriptive name: adds a 16-bit text to the end of another.
 void appendText(unsigned short* dest, const unsigned short* src)
 {
     while (*dest) {
@@ -135,7 +127,7 @@ void formatText(unsigned short* dest, const unsigned short* format, ...)
 
 INCLUDE_ASM("util/bxustr", usprintf__FPUsPCce);
 #ifdef SKIP_ASM
-// sprintf into a UTF-16 string, with an ASCII format.
+// Like formatText, with an 8-bit format.
 void usprintf(unsigned short* dest, const char* format, ...)
 {
     unsigned short wideFormat[1024];
@@ -155,7 +147,7 @@ void usprintf(unsigned short* dest, const char* format, ...)
 
 INCLUDE_ASM("util/bxustr", strtolower__FPc);
 #ifdef SKIP_ASM
-// Makes the string's ASCII letters lower case (PSP name: the PSP DWARF declares strtolower(char*) in bxustr).
+// The name is the PSP version's.
 void strtolower(char* string)
 {
     while (*string) {

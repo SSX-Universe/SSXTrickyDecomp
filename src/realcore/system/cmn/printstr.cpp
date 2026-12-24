@@ -12,16 +12,16 @@ void PRINT_movedevice(PRINTDEVICE device, int state)
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movechannel__F12PRINTCHANNELi);
 #ifdef SKIP_ASM
-// Switches a channel on or off. Channel 0 means every channel; channel 1 means every channel with real set.
+// Switches a channel on or off, or with PRINT_ALL and PRINT_REAL many of them.
 void PRINT_movechannel(PRINTCHANNEL channel, int state)
 {
     int i;
-    if (channel == 0) {
-        for (i = 0; i < 64; i++) {
+    if (channel == PRINT_ALL) {
+        for (i = 0; i < NUMPRINTCHANNELS; i++) {
             PRINTchannellist[i].enabled = state != 0;
         }
-    } else if (channel == 1) {
-        for (i = 0; i < 64; i++) {
+    } else if (channel == PRINT_REAL) {
+        for (i = 0; i < NUMPRINTCHANNELS; i++) {
             if (PRINTchannellist[i].real) {
                 PRINTchannellist[i].enabled = state != 0;
             }
@@ -34,28 +34,28 @@ void PRINT_movechannel(PRINTCHANNEL channel, int state)
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_init);
 #ifdef SKIP_ASM
-// Sets up the tables once: every channel and device off, devices 4-7 and channels 16-63 cleared, then channel 2 and
-// device 2 on.
+// Sets up the tables once: every channel and device off, the user's devices and channels cleared, then the alert
+// channel and the debugger on.
 void PRINT_init()
 {
     int i;
     if (PRINTinitialized == 0) {
         PRINTinitialized = 1;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < NUMPRINTDEVICES; i++) {
             PRINTdevicelist[i].enabled = 0;
         }
-        for (i = 0; i < 64; i++) {
+        for (i = 0; i < NUMPRINTCHANNELS; i++) {
             PRINTchannellist[i].enabled = 0;
         }
-        for (i = 4; i < 8; i++) {
+        for (i = PRINT_USER_DEVICE; i < NUMPRINTDEVICES; i++) {
             PRINTdevicelist[i].name = 0;
             PRINTdevicelist[i].func = 0;
         }
-        for (i = 16; i < 64; i++) {
+        for (i = PRINT_USER_CHANNEL; i < NUMPRINTCHANNELS; i++) {
             PRINTchannellist[i].name = 0;
             PRINTchannellist[i].real = 0;
         }
-        PRINT_setchannelstate(static_cast<PRINTCHANNEL>(2), 1);
+        PRINT_setchannelstate(PRINT_ALERT, 1);
         PRINT_setdevicestate(PRINT_DEBUGGER, 1);
     }
 }
@@ -77,7 +77,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_string);
 // Formats the text and hands it to every enabled device, if the channel is on.
 void PRINT_string(int channel, const char* format, ...)
 {
-    char text[0x800];
+    char text[2048];
     va_list args;
     int i;
     if (PRINTinitialized == 0) {
@@ -86,7 +86,7 @@ void PRINT_string(int channel, const char* format, ...)
     if (PRINTchannellist[channel].enabled) {
         va_start(args, format);
         vsprintf(text, format, args);
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < NUMPRINTDEVICES; i++) {
             if (PRINTdevicelist[i].enabled) {
                 PRINTFUNCTION func = PRINTdevicelist[i].func;
                 if (func != 0) {
@@ -187,8 +187,8 @@ void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// The channels (SSX 3's PRINTchannellist), 16 of them named.
-PRINTCHANNELINFO PRINTchannellist[64] = {
+// The channels, 16 of them named.
+PRINTCHANNELINFO PRINTchannellist[NUMPRINTCHANNELS] = {
     { "all", 1, 1 },
     { "real", 0, 1 },
     { "alert", 1, 1 },

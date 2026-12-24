@@ -691,8 +691,8 @@ void cComputer::initSkill()
 {
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModeCircuitRace) {
-        int heat = roster->Unknown330 & 0xFFFF;
-        unsigned int event = static_cast<unsigned int>(roster->Unknown330) >> 16;
+        int heat = roster->HeatAndCourse & 0xFFFF;
+        unsigned int event = static_cast<unsigned int>(roster->HeatAndCourse) >> 16;
         if (heat == kHeat_QuarterFinal) {
             Unknown874 = 0.40481392f;
             BaseAccuracy = 0.75485283f;

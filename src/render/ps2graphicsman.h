@@ -128,7 +128,7 @@ public:
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset);
 
-    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
+    virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
     virtual void SetShinyBoarder(bool shiny);
     // Descriptive name: has the patch manager forget its patches.
     virtual void clearPatches();
@@ -163,7 +163,8 @@ public:
     void SetVu1Program(int value, int value2);
     // Descriptive name: Passes the current draw state and textures to the draw state manager if they have changed.
     void ApplyDrawState(); // sends the draw state manager what changed in the current draw state
-    void SetScreenBrightness(float brightness);
+    // Descriptive names: how much of the last picture stays on the screen, 0 for none and 1 for a still picture.
+    void SetLastPictureWeight(float weight);
     void SetDitherMatrix(const long* fields); // the 16 entries, row by row
     bool UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // to the frame buffer
     void UploadImageRows(int src, int dbp, int w, int height, int dbw, int psm, int dsax, int dsay);
@@ -218,7 +219,7 @@ public:
     cPS2TexMan* GetTextureMan();
     bool IsFrameReady();
     bool isRenderThreadIdle(); // IsRenderIdle's work
-    float GetScreenBrightness();
+    float GetLastPictureWeight();
 
     /* 0x14 */ tViewportEntry ViewportStack[4];
     /* 0xE4 */ int mViewportStackIdx;
@@ -261,7 +262,7 @@ public:
     /* 0x660 */ tGS_DIMX DitherMatrix;
     /* 0x668 */ bool FilterEnabled;
     /* 0x66C */ unsigned int RGBScale[3]; // 128 is 1.0
-    /* 0x678 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
+    /* 0x678 */ unsigned int ScreenFade; // the weight of the new picture over the last one, 128 shows only the new one
     /* 0x67C */ float FilterBrightness;  // clamped to 0..2
     /* 0x680 */ unsigned long* VifPtr; // where the next packet goes
     /* 0x684 */ unsigned long* VifBuff; // the start of the current packet buffer

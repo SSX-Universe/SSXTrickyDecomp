@@ -35,11 +35,11 @@
 #include <string.h>
 
 // Descriptive name: makes a texture of every image in a shape file.
-int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
+int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures);
 // Descriptive name: loads the course's textures and puts them into the materials and patches.
-void loadCourseTextures(cAIUnknownRefMan* man, const char* name);
+void loadCourseTextures(cCourseRefMan* man, const char* name);
 // Descriptive name: loads the course's lightmaps and puts them into the patches.
-void loadLightmaps(cAIUnknownRefMan* man, const char* name);
+void loadLightmaps(cCourseRefMan* man, const char* name);
 int func_002609A8();
 // Descriptive name: Loads a course's script file.
 void loadCourseScripts(cCourseData* obj, const char* name);
@@ -288,7 +288,7 @@ void loadCourse(cCourseData* obj, int course)
     markLoadStep("InitMap7");
     loadCourseScripts(obj, scriptFile);
     if (!error) {
-        func_00255DF0(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tPS2CourseData*>(file));
+        ResolveDataDMA(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tResolveFile*>(file));
     }
     markLoadStep("InitMap9");
     loadCourseTextures(&obj->Resolver.RefMan, textureFile);
@@ -301,7 +301,7 @@ void loadCourse(cCourseData* obj, int course)
     }
     markLoadStep("InitMap12");
     cLightMan::TheLightMan->Init(file->NumLights);
-    cLightMan::TheLightMan->CreateLights(reinterpret_cast<tLightRecord*>(file->LightsOffset), file->NumLights, 0);
+    cLightMan::TheLightMan->CreateLights(file->Lights, file->NumLights, 0);
 
     if (course != -1) {
         gPaths.loadPaths(pathFile);
@@ -309,15 +309,15 @@ void loadCourse(cCourseData* obj, int course)
         obj->WorldSound->InitWorldAudioFile(audioFile);
     } else {
         // Every instance of the front end's scene starts with the flags 0x102.
-        for (int i = 0; i < gCourseData.Resolver.RefMan.Table->Count; i++) {
+        for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumTGroups; i++) {
             tPS2TGroup* group;
             if (i == 0xFFFF) {
                 group = 0;
             } else {
-                group = static_cast<tPS2TGroup*>(gCourseData.Resolver.RefMan.Table->Objects[i]);
+                group = gCourseData.Resolver.RefMan.Table->TGroups[i].Group;
             }
             if (group) {
-                tPS2INode* inodes = group->Unknown38INodes;
+                tPS2INode* inodes = group->Nodes;
                 for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
                     tPS2INode* inode = &inodes[j];
                     if (inode) {
@@ -402,9 +402,9 @@ void loadCourseScripts(cCourseData* obj, const char* name)
 
     int i;
     tInstanceRecord* inst;
-    int numInstances = obj->Resolver.RefMan.Header->Count;
+    int numInstances = obj->Resolver.RefMan.Header->NumInstances;
     for (i = 0; i < numInstances; i++) {
-        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.getInstance(i));
+        inst = obj->Resolver.RefMan.getInstance(i);
         inst->UnknownEC = &gDefaultInstanceScripts;
         inst->m_iFlags = gDefaultInstanceScripts.Flags;
     }
@@ -412,7 +412,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         return;
     }
     obj->Scripts = static_cast<tCourseScripts*>(FILE_loadpack(name, 0));
-    if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.RefMan.Header->Count) {
+    if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.RefMan.Header->NumInstances) {
         delete[] reinterpret_cast<char*>(obj->Scripts);
         obj->Scripts = 0;
         return;
@@ -439,15 +439,15 @@ void loadCourseScripts(cCourseData* obj, const char* name)
 
     int* index = obj->Scripts->InstanceIndices;
     for (i = 0; i < numInstances; i++) {
-        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.getInstance(i));
+        inst = obj->Resolver.RefMan.getInstance(i);
         tInstanceScripts* scripts = &obj->Scripts->InstanceScripts[*index++];
         inst->UnknownEC = scripts;
         inst->m_iFlags = scripts->Flags;
         if ((inst->m_iFlags >> 16) & 0x2000) {
-            inst->m_Model->Unknown10 |= 0x10;
+            inst->m_Model->Flags |= 0x10;
         }
         if ((inst->m_iFlags >> 16) & 0x2000) {
-            inst->m_Model->Unknown10 |= 0x10;
+            inst->m_Model->Flags |= 0x10;
         }
     }
 
@@ -581,13 +581,15 @@ tScriptData* getWScriptScript(cCourseData* table, int script)
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", activateGroup__FP16cAIUnknownRefManPv);
+INCLUDE_ASM("world/coursedata", activateGroup__FP13cCourseRefManPv);
 #ifdef SKIP_ASM
-void activateGroup(cAIUnknownRefMan* man, void* object)
+// man is the first member of the course data (cCourseData::Resolver, cCourseResolve_Common::RefMan), so its address is the
+// course data's too: the casts to cCourseData below rely on that.
+void activateGroup(cCourseRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
     for (int i = 0; i < man->Table->NumINodes; i++) {
-        tPS2INode* inode = &group->Unknown38INodes[i];
+        tPS2INode* inode = &group->Nodes[i];
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
@@ -613,14 +615,14 @@ void activateGroup(cAIUnknownRefMan* man, void* object)
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", markGroupActive__FP16cAIUnknownRefManPv);
+INCLUDE_ASM("world/coursedata", markGroupActive__FP13cCourseRefManPv);
 #ifdef SKIP_ASM
 // 56.3%, see doc/problematic_functions.md
-void markGroupActive(cAIUnknownRefMan* man, void* object)
+void markGroupActive(cCourseRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
-    cPatchGroupTable* table = man->Table;
-    tPS2INode* inodes = group->Unknown38INodes;
+    tPS2TGroupData* table = man->Table;
+    tPS2INode* inodes = group->Nodes;
     for (int i = 0; i < table->NumINodes; i++) {
         tPS2INode* inode = &inodes[i];
         if (inode->NumModelsAndGemsInside) {
@@ -638,13 +640,13 @@ void markGroupActive(cAIUnknownRefMan* man, void* object)
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", deactivateGroup__FP16cAIUnknownRefManPv);
+INCLUDE_ASM("world/coursedata", deactivateGroup__FP13cCourseRefManPv);
 #ifdef SKIP_ASM
-void deactivateGroup(cAIUnknownRefMan* man, void* object)
+void deactivateGroup(cCourseRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
     for (int i = 0; i < man->Table->NumINodes; i++) {
-        tPS2INode* inode = &group->Unknown38INodes[i];
+        tPS2INode* inode = &group->Nodes[i];
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
@@ -684,11 +686,11 @@ void listGroupsNear(cCourseData* obj, const cRenderView* view, int count)
     int maxX = 0;
     int maxY = 0;
     obj->clearGroups();
-    cPatchGroupTable* table = gCourseData.Resolver.RefMan.Table;
+    tPS2TGroupData* table = gCourseData.Resolver.RefMan.Table;
     float viewX = view->Position.Vector.X;
     float viewY = view->Position.Vector.Y;
-    int x = EA::Math::floatToInt((viewX - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
-    int y = EA::Math::floatToInt((viewY - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
+    int x = EA::Math::floatToInt((viewX - table->BBoxMin[0] + table->TGroupSize) / table->TGroupSize) - 1;
+    int y = EA::Math::floatToInt((viewY - table->BBoxMin[1] + table->TGroupSize) / table->TGroupSize) - 1;
     int lowX = x - count;
     if (lowX >= minX) {
         lowX = minX;
@@ -698,13 +700,16 @@ void listGroupsNear(cCourseData* obj, const cRenderView* view, int count)
     maxY = maxY >? y + count;
     minX = lowX >? 0;
     minY = minY >? 0;
-    maxX = maxX <? table->Unknown2C - 1;
-    maxY = maxY <? table->Unknown30 - 1;
+    maxX = maxX <? table->TGroupWidth - 1;
+    maxY = maxY <? table->TGroupHeigth - 1;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            tPS2TGroup* group = static_cast<tPS2TGroup*>(
-                obj->Resolver.RefMan.Table->Objects[clampCell(i, 0, obj->Resolver.RefMan.Table->Unknown2C - 1)
-                                             + clampCell(j, 0, obj->Resolver.RefMan.Table->Unknown30 - 1) * obj->Resolver.RefMan.Table->Unknown2C]);
+            tPS2TGroup* group =
+                obj->Resolver.RefMan.Table
+                    ->TGroups[clampCell(i, 0, obj->Resolver.RefMan.Table->TGroupWidth - 1) +
+                              clampCell(j, 0, obj->Resolver.RefMan.Table->TGroupHeigth - 1) *
+                                  obj->Resolver.RefMan.Table->TGroupWidth]
+                    .Group;
             if (group) {
                 obj->addGroup(group);
             }
@@ -736,7 +741,7 @@ void clipGroups(cCourseData* obj, const cRenderView* view, float value)
             break;
         case 2:
             for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
-                tPS2INode* inode = &group->Unknown38INodes[j];
+                tPS2INode* inode = &group->Nodes[j];
                 if (!inode->isEmpty()) {
                     t4Vector nodeMin(*reinterpret_cast<const t3Vector*>(inode->BBoxMin), 1.0f);
                     t4Vector nodeMax(*reinterpret_cast<const t3Vector*>(inode->BBoxMax), 1.0f);
@@ -759,36 +764,36 @@ void clipGroups(cCourseData* obj, const cRenderView* view, float value)
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", loadCourseTextures__FP16cAIUnknownRefManPCc);
+INCLUDE_ASM("world/coursedata", loadCourseTextures__FP13cCourseRefManPCc);
 #ifdef SKIP_ASM
-void loadCourseTextures(cAIUnknownRefMan* man, const char* name)
+void loadCourseTextures(cCourseRefMan* man, const char* name)
 {
     int* textures;
     loadShapeTextures(man, name, &textures);
-    int count = man->Header->Unknown14;
+    int count = man->Header->NumMaterials;
     for (int i = 0; i < count; i++) {
-        tAIUnknownRef48* material = man->getMaterial(i);
+        tMaterialRecord* material = man->getMaterial(i);
         for (int j = 0; j < 4; j++) {
-            if (material->Unknown00[j] >= 0) {
-                material->Unknown00[j] = textures[material->Unknown00[j]];
+            if (material->Textures[j] >= 0) {
+                material->Textures[j] = textures[material->Textures[j]];
             }
         }
-        tTextureList* flip = material->Unknown44Textures;
+        tTextureList* flip = material->TextureFlipList;
         if (flip) {
             int* texture = flip->Textures;
             for (int k = 0; k < flip->Count; k++) {
                 *texture = textures[*texture];
                 texture++;
             }
-            material->Unknown00[0] = flip->Textures[0];
+            material->Textures[0] = flip->Textures[0];
         }
     }
-    int patches = man->Header->Unknown08;
+    int patches = man->Header->NumPatches;
     for (int n = 0; n < patches; n++) {
-        tAIUnknownRef1C0* patch = man->getPatch(n);
+        tPatchRecord* patch = man->getPatch(n);
         for (int m = 0; m < 4; m++) {
-            if (patch->Unknown1B0[m] >= 0 && ((patch->Unknown1AC >> (m * 3)) & 7) == 1) {
-                patch->Unknown1B0[m] = textures[patch->Unknown1B0[m]];
+            if (patch->m_sTextures[m] >= 0 && ((patch->m_iFlags >> (m * 3)) & 7) == PATCH_TEXTURE_BASE) {
+                patch->m_sTextures[m] = textures[patch->m_sTextures[m]];
             }
         }
     }
@@ -796,21 +801,21 @@ void loadCourseTextures(cAIUnknownRefMan* man, const char* name)
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", loadLightmaps__FP16cAIUnknownRefManPCc);
+INCLUDE_ASM("world/coursedata", loadLightmaps__FP13cCourseRefManPCc);
 #ifdef SKIP_ASM
-void loadLightmaps(cAIUnknownRefMan* man, const char* name)
+void loadLightmaps(cCourseRefMan* man, const char* name)
 {
     int* textures;
     bool loaded = loadShapeTextures(man, name, &textures) != 0;
-    int count = man->Header->Unknown08;
+    int count = man->Header->NumPatches;
     for (int i = 0; i < count; i++) {
-        tAIUnknownRef1C0* patch = man->getPatch(i);
+        tPatchRecord* patch = man->getPatch(i);
         for (int j = 0; j < 4; j++) {
-            if (patch->Unknown1B0[j] >= 0 && ((patch->Unknown1AC >> (j * 3)) & 7) == 5) {
+            if (patch->m_sTextures[j] >= 0 && ((patch->m_iFlags >> (j * 3)) & 7) == PATCH_TEXTURE_LIGHTMAP) {
                 if (loaded) {
-                    patch->Unknown1B0[j] = textures[patch->Unknown1B0[j]];
+                    patch->m_sTextures[j] = textures[patch->m_sTextures[j]];
                 } else {
-                    patch->Unknown1B0[j] = -1;
+                    patch->m_sTextures[j] = -1;
                 }
             }
         }
@@ -833,18 +838,18 @@ int func_002609A8()
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", getRail__FP16cAIUnknownRefMani);
+INCLUDE_ASM("world/coursedata", getRail__FP13cCourseRefMani);
 #ifdef SKIP_ASM
-tRailResource* getRail(cAIUnknownRefMan* man, int id)
+tRailResource* getRail(cCourseRefMan* man, int id)
 {
     return reinterpret_cast<tRailResource*>(man->getSpline(id));
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", loadShapeTextures__FP16cAIUnknownRefManPCcPPi);
+INCLUDE_ASM("world/coursedata", loadShapeTextures__FP13cCourseRefManPCcPPi);
 #ifdef SKIP_ASM
 // Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
-int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures)
+int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures)
 {
     if (!FILE_exists(name)) {
         return 0;
@@ -870,13 +875,13 @@ INCLUDE_ASM("world/coursedata", getINodeAt__11cCourseDataRC8t4VectorPiT2);
 #ifdef SKIP_ASM
 tPS2INode* cCourseData::getINodeAt(const t4Vector& position, int* x, int* y)
 {
-    cPatchGroupTable* table = Resolver.RefMan.Table;
+    tPS2TGroupData* table = Resolver.RefMan.Table;
     if (!table) {
         return 0;
     }
-    int nodeSize = static_cast<int>(table->Unknown28 / table->INodeWide);
-    *x = static_cast<int>((position.Vector.X - table->Unknown04) / nodeSize);
-    *y = static_cast<int>((position.Vector.Y - table->Unknown08) / nodeSize);
+    int nodeSize = static_cast<int>(table->TGroupSize / table->INodeWide);
+    *x = static_cast<int>((position.Vector.X - table->BBoxMin[0]) / nodeSize);
+    *y = static_cast<int>((position.Vector.Y - table->BBoxMin[1]) / nodeSize);
     return getINode(*x, *y);
 }
 #endif
@@ -885,19 +890,19 @@ INCLUDE_ASM("world/coursedata", getINode__11cCourseDataii);
 #ifdef SKIP_ASM
 tPS2INode* cCourseData::getINode(int x, int y)
 {
-    if (x < 0 || x >= Resolver.RefMan.Table->Unknown2C * Resolver.RefMan.Table->INodeWide || !Resolver.RefMan.Table || y < 0 ||
-        y >= Resolver.RefMan.Table->Unknown30 * Resolver.RefMan.Table->INodeWide) {
+    if (x < 0 || x >= Resolver.RefMan.Table->TGroupWidth * Resolver.RefMan.Table->INodeWide || !Resolver.RefMan.Table || y < 0 ||
+        y >= Resolver.RefMan.Table->TGroupHeigth * Resolver.RefMan.Table->INodeWide) {
         return 0;
     }
     int groupX = x / Resolver.RefMan.Table->INodeWide;
     int groupY = y / Resolver.RefMan.Table->INodeWide;
-    int index = clampCell(groupX, 0, Resolver.RefMan.Table->Unknown2C - 1) +
-                clampCell(groupY, 0, Resolver.RefMan.Table->Unknown30 - 1) * Resolver.RefMan.Table->Unknown2C;
-    tPS2TGroup* group = static_cast<tPS2TGroup*>(Resolver.RefMan.Table->Objects[index]);
+    int index = clampCell(groupX, 0, Resolver.RefMan.Table->TGroupWidth - 1) +
+                clampCell(groupY, 0, Resolver.RefMan.Table->TGroupHeigth - 1) * Resolver.RefMan.Table->TGroupWidth;
+    tPS2TGroup* group = Resolver.RefMan.Table->TGroups[index].Group;
     if (!group) {
         return 0;
     }
-    return &group->Unknown38INodes[(y - groupY * Resolver.RefMan.Table->INodeWide) * Resolver.RefMan.Table->INodeWide +
+    return &group->Nodes[(y - groupY * Resolver.RefMan.Table->INodeWide) * Resolver.RefMan.Table->INodeWide +
                                    (x - groupX * Resolver.RefMan.Table->INodeWide)];
 }
 #endif
@@ -910,16 +915,16 @@ tSphereTreeList* cCourseData::getSphereTreeInfo(const tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("world/coursedata", getGroupPatch__FP16cAIUnknownRefManiii);
+INCLUDE_ASM("world/coursedata", getGroupPatch__FP13cCourseRefManiii);
 #ifdef SKIP_ASM
 // 83.1%, see doc/problematic_functions.md
 // Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
-void* getGroupPatch(cAIUnknownRefMan* man, int group, int node, int patch)
+void* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
 {
     if (group == 0xFFFF) {
         return 0;
     }
-    tPS2TGroup* entry = static_cast<tPS2TGroup*>(man->Table->Objects[group]);
+    tPS2TGroup* entry = man->Table->TGroups[group].Group;
     tPS2INode* inode = &entry->INodes[node];
     return inode->Patches[patch].Pointer;
 }
@@ -937,13 +942,13 @@ INCLUDE_ASM("world/coursedata", getINodeInGroup__11cCourseDataPC10tPS2TGroupff);
 #ifdef SKIP_ASM
 tPS2INode* cCourseData::getINodeInGroup(const tPS2TGroup* group, float x, float y)
 {
-    int column = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (x + Resolver.RefMan.Table->Unknown28 * 0.5f) /
-                                            Resolver.RefMan.Table->Unknown28),
+    int column = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (x + Resolver.RefMan.Table->TGroupSize * 0.5f) /
+                                            Resolver.RefMan.Table->TGroupSize),
                            0, Resolver.RefMan.Table->INodeWide - 1);
-    int row = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (y + Resolver.RefMan.Table->Unknown28 * 0.5f) /
-                                         Resolver.RefMan.Table->Unknown28),
+    int row = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (y + Resolver.RefMan.Table->TGroupSize * 0.5f) /
+                                         Resolver.RefMan.Table->TGroupSize),
                         0, Resolver.RefMan.Table->INodeWide - 1);
-    return &group->Unknown38INodes[row * Resolver.RefMan.Table->INodeWide + column];
+    return &group->Nodes[row * Resolver.RefMan.Table->INodeWide + column];
 }
 #endif
 

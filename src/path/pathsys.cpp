@@ -11,10 +11,18 @@
 #include "realmem.h"
 #endif
 
+// Descriptive name: the distance of a path that can't be chosen any more.
+static const float kTaken = 1e37f;
+
+// Descriptive names: the blocks of a path file.
+enum tPathFileBlock {
+    kPathFileBlock_AIPaths = 0,
+    kPathFileBlock_TrackPaths = 1,
+};
+
 INCLUDE_ASM("path/pathsys", loadPaths__8cPathSysPCc);
 #ifdef SKIP_ASM
-// Loads the path file: a version, then blocks of a type (0 the riders' paths, 1 the event paths), a size and the
-// contents.
+// Loads the path file: a version, then blocks of a type, a size and the contents.
 void cPathSys::loadPaths(const char* fileName)
 {
     NumAIPaths = 0;
@@ -34,10 +42,10 @@ void cPathSys::loadPaths(const char* fileName)
         pathREAD_tInt32(&value, data);
         data += 4;
         int size = value;
-        if (type == 0) {
+        if (type == kPathFileBlock_AIPaths) {
             loadAIPaths(data);
         }
-        if (type == 1) {
+        if (type == kPathFileBlock_TrackPaths) {
             loadTrackPaths(data);
         }
         data += size;
@@ -62,7 +70,7 @@ INCLUDE_ASM("path/pathsys", getMainPath__8cPathSys);
 #ifdef SKIP_ASM
 cEventPath* cPathSys::getMainPath()
 {
-    return Unknown10;
+    return MainPath;
 }
 #endif
 
@@ -76,10 +84,9 @@ cAIPath* cPathSys::getStartPath(int index)
 
 INCLUDE_ASM("path/pathsys", getNearResetPaths__8cPathSysRC6t4vectPP7cAIPathi);
 #ifdef SKIP_ASM
-// SSX 3's getNearResetPaths.
 int cPathSys::getNearResetPaths(const t4vect& position, cAIPath** paths, int count)
 {
-    return getNearAIPaths(position, paths, count, 1);
+    return getNearAIPaths(position, paths, count, true);
 }
 #endif
 
@@ -99,10 +106,10 @@ int cPathSys::getNearAIPaths(const t4vect& position, cAIPath** paths, int maxPat
     for (i = 0; i < NumAIPaths; i++) {
         distances[i] = AIPaths[i].getProximity(position);
         if (resetOnly && !AIPaths[i].IsResetPath) {
-            distances[i] = 1e37f; // taken
+            distances[i] = kTaken;
         }
         if (distances[i] == 0.0f) {
-            distances[i] = 1e37f;
+            distances[i] = kTaken;
             paths[count] = &AIPaths[i];
             count++;
             if (count == maxPaths) {
@@ -119,7 +126,7 @@ int cPathSys::getNearAIPaths(const t4vect& position, cAIPath** paths, int maxPat
                 nearest = i;
             }
         }
-        distances[nearest] = 1e37f;
+        distances[nearest] = kTaken;
         paths[count] = &AIPaths[nearest];
     }
     return count;
@@ -141,7 +148,7 @@ int cPathSys::getNearTrackPaths(const t4vect& position, cEventPath** paths, int 
     for (i = 0; i < NumTrackPaths; i++) {
         distances[i] = TrackPaths[i].getProximity(position);
         if (distances[i] == 0.0f) {
-            distances[i] = 1e37f; // taken
+            distances[i] = kTaken;
             paths[count] = &TrackPaths[i];
             count++;
             if (count == wanted) {
@@ -158,7 +165,7 @@ int cPathSys::getNearTrackPaths(const t4vect& position, cEventPath** paths, int 
                 nearest = i;
             }
         }
-        distances[nearest] = 1e37f;
+        distances[nearest] = kTaken;
         paths[count] = &TrackPaths[nearest];
     }
     return count;
@@ -170,7 +177,7 @@ INCLUDE_ASM("path/pathsys", findTrackPathAt__8cPathSysP6t4vectf);
 // The first event path that reaches a distance from the end of the course, with its position there, or 0.
 cEventPath* cPathSys::findTrackPathAt(t4vect* position, float distance)
 {
-    float left = Unknown10->BaseDistanceLeft;
+    float left = MainPath->BaseDistanceLeft;
     if (distance > left) {
         distance = left;
     }
@@ -199,7 +206,7 @@ int cPathSys::loadTrackPaths(char* data)
     TrackPaths = new ("EventPaths", 0) cEventPath[count];
     pathREAD_tInt32(&count, data);
     data += 4;
-    Unknown10 = &TrackPaths[count];
+    MainPath = &TrackPaths[count];
     for (int i = 0; i < NumTrackPaths; i++) {
         data += TrackPaths[i].initPath(data);
     }
@@ -235,7 +242,6 @@ int cPathSys::loadAIPaths(char* data)
 
 INCLUDE_ASM("path/pathsys", getTrackPathIndex__8cPathSysP10cEventPath);
 #ifdef SKIP_ASM
-// The index of an event path, or -1 (SSX 3's getTrackPathIndex).
 int cPathSys::getTrackPathIndex(cEventPath* path)
 {
     if (path) {
@@ -251,7 +257,6 @@ int cPathSys::getTrackPathIndex(cEventPath* path)
 
 INCLUDE_ASM("path/pathsys", getAIPathIndex__8cPathSysP7cAIPath);
 #ifdef SKIP_ASM
-// The index of an AI path, or -1 (SSX 3's getAIPathIndex).
 int cPathSys::getAIPathIndex(cAIPath* path)
 {
     if (path) {
@@ -297,13 +302,10 @@ void pathREAD_float(float* dest, const char* src)
 
 INCLUDE_ASM("path/pathsys", _GLOBAL_$I$loadPaths__8cPathSysPCc);
 #ifdef SKIP_ASM
-// Descriptive name: a colour the file makes, unused here.
+// Descriptive names: colours that the file makes and doesn't use.
 static const t3Vector PathSysMagenta = t3Vector(1.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector PathSysPurple = t3Vector(0.5f, 0.0f, 0.5f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector PathSysBlue = t3Vector(0.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector PathSysDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 

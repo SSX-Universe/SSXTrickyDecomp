@@ -3,37 +3,35 @@
 
 // Descriptive file name.
 
-// One model in the application's list. Size 0x84.
-// Descriptive name: An entry of the list of the courses' model names.
+// Descriptive name: a course in the list.
 struct tModelNameEntry {
-    /* 0x00 */ char Path[0x40]; // "data/models/%s.big"
-    /* 0x40 */ char Name[0x40];
-    /* 0x80 */ int Unknown80;
+    /* 0x00 */ char Path[0x40]; // "data/models/<name>.big"
+    /* 0x40 */ char Name[0x40]; // the name its files begin with
+    /* 0x80 */ int Venue; // tVenue
 };
 
-// What the application keeps at 0x64: the list of the models' names. Size 0x634.
-// Descriptive name: The list of the courses' model names.
+// Descriptive name: the list of the courses and the files with their models.
 class cModelNameList {
 public:
     cModelNameList();
     ~cModelNameList();
     // Descriptive name: empties the list.
     void clear();
-    // Descriptive name: the number of the entry with this name, or how many entries there are.
+    // Descriptive name: returns the number of the entry with this name, or how many entries there are.
     int findName(const char* name);
-    // Descriptive name: fills the list with the models of the character table.
+    // Descriptive name: fills the list with the courses of gVenueRecords.
     int fill();
-    // Descriptive name: the file of an entry.
+    // Descriptive name: returns an entry's file.
     char* getPath(int index);
-    // Descriptive name: the number of the entry with this id, or -1.
-    int findId(int value);
-    // Descriptive name: the id of an entry, at most 13.
+    // Descriptive name: returns the number of a venue's entry, or -1.
+    int findId(int venue);
+    // Descriptive name: returns an entry's venue, at most COURSE_NONE.
     int getId(int index);
 
-    /* 0x000 */ int Unknown000; // how many entries are filled in
-    /* 0x004 */ tModelNameEntry Unknown004[12];
+    /* 0x000 */ int NumEntries;
+    /* 0x004 */ tModelNameEntry Entries[12];
 };
-// Descriptive name: the name of a model in the list.
+// Descriptive name: returns the name that a course's files begin with.
 const char* getModelEntryName(cModelNameList* list, int index);
 
 #endif /* UTIL_MODELNAMELIST_H */

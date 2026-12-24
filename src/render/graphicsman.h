@@ -32,7 +32,7 @@ struct tMdfBlendedMatrix;
 class cBoarderModelPart;
 struct tInstanceRecord;
 struct tModelRecord;
-struct tMeshQuadRecord;
+struct tPS2Mesh;
 
 // How cPS2GraphicsMan::RenderModel sorts models with alpha (our names): by their distance only when there is one view.
 enum eModelSort {
@@ -140,24 +140,6 @@ enum eVu1Shader {
     SHADER_SNOW = 7,
     SHADER_CHARACTER = 8,
     SHADER_CHARACTER_SHADOW = 9,
-};
-
-// What GetMeshQuad reads a quad's packed corners through.
-struct tMeshQuadContext {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Material; // its index in the model's material block
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ char* Data; // its DMA packet: UVs at 0x90, normals at 0xD0, vertices at 0x100
-    /* 0x10 */ unsigned long* UVOffsetPacket; // descriptive name: RenderModel writes the UV offset here
-};
-struct tMeshQuadRecord {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ t3Vector BBoxMin; // this name and the next two are the course resolver's (tPS2Mesh)
-    /* 0x10 */ t3Vector BBoxMax;
-    /* 0x1C */ int Flags; // bit 0: its triangles have two sides
-    /* 0x20 */ int NumContexts;
-    /* 0x24 */ char Unknown24[4];
-    /* 0x28 */ tMeshQuadContext** Contexts;
 };
 
 // One display mode.
@@ -405,7 +387,7 @@ public:
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset) = 0;
-    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
+    virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
     virtual void SetShinyBoarder(bool) {}
     virtual void clearPatches() = 0;
     virtual void drawPatches() = 0;

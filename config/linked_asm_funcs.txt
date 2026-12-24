@@ -38,8 +38,8 @@ main/loadmodules setupTexts__9c1PFELoad
 main/loadmodules setupTexts__9c2PFELoad
 ai/aistate func_00115100__12cRaceHandlerR3cAI
 world/coursedata loadCourse__FP11cCourseDatai
-world/coursedata markGroupActive__FP16cAIUnknownRefManPv
-world/coursedata getGroupPatch__FP16cAIUnknownRefManiii
+world/coursedata markGroupActive__FP13cCourseRefManPv
+world/coursedata getGroupPatch__FP13cCourseRefManiii
 snd/mix/sfrsf SFILTER_rsflinear
 realcore/codec/cmn/huffdecode HUFF_decompress__FPCvPvi
 shape/cmn/unpackstream unpackMipmaps

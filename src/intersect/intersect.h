@@ -6,12 +6,11 @@
 
 // Tricky's versions of SSX 3's intersect/intersect.cpp: intersection tests against the whole course.
 
-class cAIUnknownRefItem;
+struct tInstanceRecord;
 class cCourseData;
 class cWorldIntersectType;
 class bxSphereTree;
 struct tBoarderRenderVector;
-struct tInstanceRecord;
 struct tIntHint;
 
 // What a line hit. The names are SSX 3's, but for ANIMATED, which is descriptive (SSX 3 has no such value).
@@ -44,19 +43,16 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
 float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info);
 // The nearest hit on one instance, or -1.
 float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst);
-// Whether anything solid is hit.
 // Descriptive name: whether a test hits the terrain or a solid object.
 bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info);
-// Keeps the three brightest lights: values, colours and directions are in rising order of brightness.
-// Descriptive name: puts a light among the three brightest if it is brighter than one of them.
+// Descriptive name: puts a light among the three brightest if it is brighter than one of them. values, colours and
+// directions are in rising order of brightness.
 void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
                    const tBoarderRenderVector* colour);
-// Puts a light's brightness in place of the lowest of four if it is higher: the index of it, or -1.
-// Descriptive name: puts a light's brightness in place of the lowest of four if it is higher.
+// Descriptive name: puts a light's brightness in place of the lowest of four if it is higher. Returns its index, or -1.
 int replaceDimmestLight(float* values, const tBoarderRenderVector* colour);
 
-// The course's light at a point: the ambient colour, and the colours and directions of the three brightest lights.
-// Descriptive name: works out the ambient light and the three brightest lights at a point.
+// Descriptive name: works out the ambient colour at a point, and the colours and directions of the three brightest lights.
 void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient, tBoarderRenderVector* colours,
                  tBoarderRenderVector* directions);
 

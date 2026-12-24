@@ -19,7 +19,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 #define LN_2 0.6931472f
 
@@ -89,17 +89,17 @@ INCLUDE_ASM("render/bxps2tex", UpdateLodSettings__10cPS2TexMan);
 void cPS2TexMan::UpdateLodSettings()
 {
     cGame* game = cAppMan::TheAppMan->Game;
-    if (game && game->CourseConf && game->CourseConf->Unknown68) {
+    if (game && game->CourseConf && game->CourseConf->HasMipSettings) {
         float bias;
         if (game->NumViews == 1) {
             LodLCM = 0;
-            LodL = game->CourseConf->Unknown70;
-            bias = -(logf(game->CourseConf->Unknown6C) / LN_2 * (1 << LodL));
+            LodL = game->CourseConf->MipShift;
+            bias = -(logf(game->CourseConf->MipDistance) / LN_2 * (1 << LodL));
             LodK = EA::Math::floatToInt(bias * 16.0f);
         } else {
             LodLCM = 0;
-            LodL = game->CourseConf->Unknown78;
-            bias = -(logf(game->CourseConf->Unknown74) / LN_2 * (1 << LodL));
+            LodL = game->CourseConf->SplitMipShift;
+            bias = -(logf(game->CourseConf->SplitMipDistance) / LN_2 * (1 << LodL));
             LodK = EA::Math::floatToInt(bias * 16.0f);
         }
     } else {
@@ -157,12 +157,12 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
     int l = 0;
     eGMTexLockType kind = GM_TEXTYPE_LOCKED8H;
     int k = 0;
-    if (func_002FD478(name, "wrld", 4) == 0) {
+    if (libc__strncmp(name, "wrld", 4) == 0) {
         kind = GM_TEXTYPE_DYNAMIC;
         lcm = LodLCM;
         l = LodL;
         k = LodK;
-    } else if (func_002FD478(name, "plr", 3) == 0) {
+    } else if (libc__strncmp(name, "plr", 3) == 0) {
         kind = GM_TEXTYPE_LOCKED;
         lcm = LodLCM;
         l = LodL;

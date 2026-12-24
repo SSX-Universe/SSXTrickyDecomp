@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "camera/camfile.h"
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
@@ -13,7 +14,7 @@ INCLUDE_ASM("camera/camdirector", __11CamDirectorPCc);
 #ifdef SKIP_ASM
 CamDirector::CamDirector(const char* name)
 {
-    Data = static_cast<tCamDirectorData*>(find(name, 2));
+    Data = static_cast<tCamDirectorData*>(find(name, kCamFile_DirectorScript));
 }
 #endif
 

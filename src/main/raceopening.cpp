@@ -1,11 +1,11 @@
 #include "common.h"
 #include "main/raceopening.h"
 
-// The animations of a part (unnamed). Size 0x8.
-struct tAIUnknown37CD70 {
+// Descriptive name: the animation bank and the sounds of a sequence. Size 0x8.
+struct tSequenceAssets {
     /* 0x0 */ unsigned short Id;
-    /* 0x2 */ unsigned short Animation;
-    /* 0x4 */ int Others[1];
+    /* 0x2 */ unsigned short AnimBank;
+    /* 0x4 */ int Sounds[1];
 };
 
 #ifdef SKIP_ASM
@@ -21,7 +21,7 @@ struct tAIUnknown37CD70 {
 cRaceOpening gRaceOpening;
 tRaceLoadList gRaceLoadList;
 // Descriptive name: Where the variants of each race opening record start, how many there are, and their riders.
-static tAIUnknown3CC028 gRaceRecordVariants[428];
+static tRaceRecordVariants gRaceRecordVariants[428];
 #endif
 
 #include "main/raceopening_data.inc"
@@ -176,49 +176,49 @@ INCLUDE_RODATA("main/raceopening", D_0037B260);
 
 INCLUDE_RODATA("main/raceopening", D_0037B2D8);
 
-INCLUDE_ASM("main/raceopening", func_00168720__12cRaceOpeningiiii);
+INCLUDE_ASM("main/raceopening", chooseForRace__12cRaceOpeningiiii);
 #ifdef SKIP_ASM
-void cRaceOpening::func_00168720(int rider, int course, int mode, int arg)
+void cRaceOpening::chooseForRace(int rider, int course, int mode, int heat)
 {
     reset();
     Rider = rider;
-    chooseRecord(0, 9, kOpeningRules0, rider, course, mode, arg);
-    chooseRecord(1, 133, kOpeningRules1, rider, course, mode, arg);
-    chooseRecord(2, 159, kOpeningRules2, rider, course, mode, arg);
+    chooseRecord(0, 9, kOpeningRules0, rider, course, mode, heat);
+    chooseRecord(1, 133, kOpeningRules1, rider, course, mode, heat);
+    chooseRecord(2, 159, kOpeningRules2, rider, course, mode, heat);
 }
 #endif
 
 INCLUDE_ASM("main/raceopening", getScore__12cRaceOpeningiiiiPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
-int cRaceOpening::getScore(int rider, int course, int mode, int arg, const tRaceOpeningRule* rule)
+int cRaceOpening::getScore(int rider, int course, int mode, int heat, const tRaceOpeningRule* rule)
 {
     int score = 0;
-    if (rule->Rider != RIDER_COUNT && rule->Rider == rider) {
+    if (rule->Rider != RULE_RIDER_OPEN && rule->Rider == rider) {
         score++;
-    } else if (rule->Rider == 13) {
+    } else if (rule->Rider == RULE_RIDER_ANY) {
         score++;
-    } else if (rule->Rider != RIDER_COUNT) {
+    } else if (rule->Rider != RULE_RIDER_OPEN) {
         return -1;
     }
-    if (rule->Unknown1 != 13 && rule->Unknown1 == course) {
+    if (rule->Course != RULE_COURSE_OPEN && rule->Course == course) {
         score++;
-    } else if (rule->Unknown1 == 14) {
+    } else if (rule->Course == RULE_COURSE_ANY) {
         score++;
-    } else if (rule->Unknown1 != 13) {
+    } else if (rule->Course != RULE_COURSE_OPEN) {
         return -1;
     }
-    if (rule->Unknown2 != 10 && rule->Unknown2 == mode) {
+    if (rule->Mode != RULE_MODE_OPEN && rule->Mode == mode) {
         score++;
-    } else if (rule->Unknown2 == 11) {
+    } else if (rule->Mode == RULE_MODE_ANY) {
         score++;
-    } else if (rule->Unknown2 != 10) {
+    } else if (rule->Mode != RULE_MODE_OPEN) {
         return -1;
     }
-    if (rule->Unknown3 != 3 && rule->Unknown3 == arg) {
+    if (rule->Heat != RULE_HEAT_OPEN && rule->Heat == heat) {
         score++;
-    } else if (rule->Unknown3 == 4) {
+    } else if (rule->Heat == RULE_HEAT_ANY) {
         score++;
-    } else if (rule->Unknown3 != 3) {
+    } else if (rule->Heat != RULE_HEAT_OPEN) {
         return -1;
     }
     return score;
@@ -227,23 +227,23 @@ int cRaceOpening::getScore(int rider, int course, int mode, int arg, const tRace
 
 INCLUDE_ASM("main/raceopening", getScoreWithRivals__12cRaceOpeningiiiiPCiiPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
-int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int arg, const int* others, int count,
+int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int heat, const int* others, int count,
                                     const tRaceOpeningRule* rule)
 {
-    int score = getScore(rider, course, mode, arg, rule);
+    int score = getScore(rider, course, mode, heat, rule);
     if (score < 0) {
         return score;
     }
     if (count == 0) {
         for (int i = 0; i < 5; i++) {
-            if (rule->Others[i] != 12) {
+            if (rule->Others[i] != RIDER_COUNT) {
                 return -1;
             }
         }
         return score;
     }
     for (int i = 0; i < 5; i++) {
-        if (rule->Others[i] != 12) {
+        if (rule->Others[i] != RIDER_COUNT) {
             int j = 0;
             while (others[j] != rule->Others[i]) {
                 j++;
@@ -263,7 +263,7 @@ INCLUDE_ASM("main/raceopening", takeRivals__12cRaceOpeningPC16tRaceOpeningRule);
 void cRaceOpening::takeRivals(const tRaceOpeningRule* rule)
 {
     for (int i = 0; i < 5; i++) {
-        if (rule->Others[i] != 12) {
+        if (rule->Others[i] != RIDER_COUNT) {
             Others.Riders[i] = static_cast<tRiderId>(rule->Others[i]);
         }
     }
@@ -274,13 +274,13 @@ INCLUDE_ASM("main/raceopening", chooseRecord__12cRaceOpeningiiPC16tRaceOpeningRu
 #ifdef SKIP_ASM
 // Picks one of the entries that fit the race best for the slot, and takes its other riders.
 void cRaceOpening::chooseRecord(int slot, int count, const tRaceOpeningRule* rules, int rider, int course,
-                                     int mode, int arg)
+                                int mode, int heat)
 {
     int found[20];
     int best = 0;
     int foundCount = 0;
     for (int i = 0; i < count; i++) {
-        int score = getScore(rider, course, mode, arg, &rules[i]);
+        int score = getScore(rider, course, mode, heat, &rules[i]);
         if (score >= 0 && score >= best) {
             if (score > best) {
                 best = score;
@@ -306,30 +306,30 @@ tRaceRivals* cRaceOpening::getRivals()
 }
 #endif
 
-INCLUDE_ASM("main/raceopening", func_00168B88__12cRaceOpeningP11tRaceRoster);
+INCLUDE_ASM("main/raceopening", chooseForRoster__12cRaceOpeningP11tRaceRoster);
 #ifdef SKIP_ASM
-void cRaceOpening::func_00168B88(tRaceRoster* roster)
+void cRaceOpening::chooseForRoster(tRaceRoster* roster)
 {
-    bool present = true;
-    for (int i = 0; i < 5 && present; i++) {
-        if (Others.Riders[i] != 12) {
-            present = false;
-            for (int j = 0; j < roster->Count && !present; j++) {
-                present = roster->Entries[j].Rider == Others.Riders[i];
+    bool allPresent = true;
+    for (int i = 0; i < 5 && allPresent; i++) {
+        if (Others.Riders[i] != RIDER_COUNT) {
+            allPresent = false;
+            for (int j = 0; j < roster->Count && !allPresent; j++) {
+                allPresent = roster->Entries[j].Rider == Others.Riders[i];
             }
         }
     }
     int others[5];
     for (int i = 0; i < 5; i++) {
-        others[i] = 12;
+        others[i] = RIDER_COUNT;
     }
     int entry = -1;
-    int special = -1;
-    int same = 0;
+    int cheatEntry = -1;
+    int sameRiders = 0;
     int players = 0;
     for (int i = 0, otherCount = 0; i < roster->Count; i++) {
-        if (roster->Entries[i].Unknown80 != 2 && special < 0) {
-            special = i;
+        if (roster->Entries[i].CheatCharacter != 2 && cheatEntry < 0) {
+            cheatEntry = i;
         }
         if (roster->Entries[i].Rider == Rider && entry < 0) {
             entry = i;
@@ -340,81 +340,66 @@ void cRaceOpening::func_00168B88(tRaceRoster* roster)
             players++;
         }
         if (roster->Entries[i].Rider == Rider) {
-            same++;
+            sameRiders++;
         }
     }
-    if (special >= 0) {
-        entry = special;
+    if (cheatEntry >= 0) {
+        entry = cheatEntry;
     }
-    int arg = roster->Unknown330 & 0xFFFF;
-    if (special < 0 && same < 2) {
-        if (!present) {
-            chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Course, roster->Mode, arg, others,
-                          roster->Count - 1);
-            chooseRecordWithRivals(1, 133, kOpeningRules1, Rider, roster->Course, roster->Mode, arg, others,
-                          roster->Count - 1);
-            chooseRecordWithRivals(2, 159, kOpeningRules2, Rider, roster->Course, roster->Mode, arg, others,
-                          roster->Count - 1);
+    int heat = roster->HeatAndCourse & 0xFFFF;
+    if (cheatEntry < 0 && sameRiders < 2) {
+        if (!allPresent) {
+            chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Course, roster->Mode, heat,
+                                   others, roster->Count - 1);
+            chooseRecordWithRivals(1, 133, kOpeningRules1, Rider, roster->Course, roster->Mode, heat,
+                                   others, roster->Count - 1);
+            chooseRecordWithRivals(2, 159, kOpeningRules2, Rider, roster->Course, roster->Mode, heat,
+                                   others, roster->Count - 1);
         }
         if (players < 2) {
-            chooseRecordWithRivals(3, 63, kOpeningRules3, Rider, roster->Course, roster->Mode, arg, others,
-                          roster->Count - 1);
-            chooseRecordWithRivals(4, 52, kOpeningRules4, Rider, roster->Course, roster->Mode, arg, others,
-                          roster->Count - 1);
+            chooseRecordWithRivals(3, 63, kOpeningRules3, Rider, roster->Course, roster->Mode, heat,
+                                   others, roster->Count - 1);
+            chooseRecordWithRivals(4, 52, kOpeningRules4, Rider, roster->Course, roster->Mode, heat,
+                                   others, roster->Count - 1);
         }
         if (roster->Count >= 6) {
-            chooseRecordWithRivals(9, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
-                &others[4],
-                          1);
-            chooseRecordWithRivals(14, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
-                &others[4],
-                          1);
+            chooseRecordWithRivals(9, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[4], 1);
+            chooseRecordWithRivals(14, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
+                                   &others[4], 1);
         }
         if (roster->Count >= 5) {
-            chooseRecordWithRivals(8, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
-                &others[3],
-                          1);
-            chooseRecordWithRivals(13, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
-                &others[3],
-                          1);
+            chooseRecordWithRivals(8, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[3], 1);
+            chooseRecordWithRivals(13, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
+                                   &others[3], 1);
         }
         if (roster->Count >= 4) {
-            chooseRecordWithRivals(7, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
-                &others[2],
-                          1);
-            chooseRecordWithRivals(12, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
-                &others[2],
-                          1);
+            chooseRecordWithRivals(7, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[2], 1);
+            chooseRecordWithRivals(12, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
+                                   &others[2], 1);
         }
         if (roster->Count >= 3) {
-            chooseRecordWithRivals(6, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
-                &others[1],
-                          1);
-            chooseRecordWithRivals(11, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
-                &others[1],
-                          1);
+            chooseRecordWithRivals(6, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[1], 1);
+            chooseRecordWithRivals(11, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
+                                   &others[1], 1);
         }
         if (roster->Count >= 2) {
-            chooseRecordWithRivals(5, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
-                &others[0],
-                          1);
-            chooseRecordWithRivals(10, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
-                &others[0],
-                          1);
+            chooseRecordWithRivals(5, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[0], 1);
+            chooseRecordWithRivals(10, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
+                                   &others[0], 1);
         }
     } else {
         for (int i = 0; i < 15; i++) {
             Records[i] = RACERECORD_NONE;
             Views[i] = RACEVIEW_NONE;
         }
-        chooseRecordWithRivals(0, 9, kOpeningRules0, 12, roster->Course, roster->Mode, arg, others,
-                      roster->Count - 1);
-        chooseRecordWithRivals(1, 133, kOpeningRules1, 12, roster->Course, roster->Mode, arg, others,
-                      roster->Count - 1);
-        chooseRecordWithRivals(2, 159, kOpeningRules2, 12, roster->Course, roster->Mode, arg, others,
-                      roster->Count - 1);
+        chooseRecordWithRivals(0, 9, kOpeningRules0, RIDER_COUNT, roster->Course, roster->Mode, heat,
+                               others, roster->Count - 1);
+        chooseRecordWithRivals(1, 133, kOpeningRules1, RIDER_COUNT, roster->Course, roster->Mode, heat,
+                               others, roster->Count - 1);
+        chooseRecordWithRivals(2, 159, kOpeningRules2, RIDER_COUNT, roster->Course, roster->Mode, heat,
+                               others, roster->Count - 1);
     }
-    roster->Unknown918 = entry;
+    roster->OpeningEntry = entry;
     roster->Unknown91C = 0;
     setupRoster(roster, -1);
 }
@@ -424,7 +409,7 @@ INCLUDE_ASM("main/raceopening", chooseRecordWithRivals__12cRaceOpeningiiPC16tRac
 #ifdef SKIP_ASM
 // As chooseRecord, with the other riders of the race among the conditions.
 void cRaceOpening::chooseRecordWithRivals(int slot, int count, const tRaceOpeningRule* rules, int rider, int course,
-                                     int mode, int arg, const int* others, int otherCount)
+                                          int mode, int heat, const int* others, int otherCount)
 {
     int found[20];
     int best = 0;
@@ -432,7 +417,7 @@ void cRaceOpening::chooseRecordWithRivals(int slot, int count, const tRaceOpenin
     Records[slot] = RACERECORD_NONE;
     Views[slot] = RACEVIEW_NONE;
     for (int i = 0; i < count; i++) {
-        int score = getScoreWithRivals(rider, course, mode, arg, others, otherCount, &rules[i]);
+        int score = getScoreWithRivals(rider, course, mode, heat, others, otherCount, &rules[i]);
         if (score >= 0 && score >= best) {
             if (score > best) {
                 best = score;
@@ -457,15 +442,15 @@ void cRaceOpening::setupRoster(tRaceRoster* roster, int variant)
         roster->Modes[i].View = Views[i];
         if (Records[i] == RACERECORD_NONE) {
             for (int j = 0; j < 6; j++) {
-                roster->Modes[i].Parts[j].Unknown0 = RACEPERFORMER_NONE;
-                roster->Modes[i].Parts[j].Unknown4 = RACESEQUENCE_NONE;
-                roster->Modes[i].Parts[j].Unknown8 = RACEANIMATION_NONE;
+                roster->Modes[i].Parts[j].Performer = RACEPERFORMER_NONE;
+                roster->Modes[i].Parts[j].Sequence = RACESEQUENCE_NONE;
+                roster->Modes[i].Parts[j].AnimBank = RACEANIMBANK_NONE;
                 for (int k = 0; k < 1; k++) {
-                    roster->Modes[i].Parts[j].UnknownC[k] = -1;
+                    roster->Modes[i].Parts[j].Sounds[k] = -1;
                 }
             }
         } else {
-            tAIUnknown3CC028* record = &gRaceRecordVariants[Records[i]];
+            tRaceRecordVariants* record = &gRaceRecordVariants[Records[i]];
             int choice = BXrand() % record->Count;
             int index = record->First + choice;
             if (variant >= 0) {
@@ -474,15 +459,15 @@ void cRaceOpening::setupRoster(tRaceRoster* roster, int variant)
             }
             Variants[i] = choice;
             for (int j = 0; j < 6; j++) {
-                roster->Modes[i].Parts[j].Unknown0 = static_cast<tRacePerformer>(record->Riders[j]);
+                roster->Modes[i].Parts[j].Performer = static_cast<tRacePerformer>(record->Riders[j]);
                 tRaceSequence sequence = static_cast<tRaceSequence>(kRaceVariantSequences[index][j]);
-                roster->Modes[i].Parts[j].Unknown4 = sequence;
+                roster->Modes[i].Parts[j].Sequence = sequence;
                 for (int k = 0; k < 500; k++) {
-                    if (kRaceSequenceAnims[k].Id == sequence) {
-                        roster->Modes[i].Parts[j].Unknown8 =
-                            static_cast<tRaceAnimation>(kRaceSequenceAnims[k].Animation);
+                    if (kRaceSequenceAssets[k].Id == sequence) {
+                        roster->Modes[i].Parts[j].AnimBank =
+                            static_cast<tRaceAnimBank>(kRaceSequenceAssets[k].AnimBank);
                         for (int n = 0; n < 1; n++) {
-                            roster->Modes[i].Parts[j].UnknownC[n] = kRaceSequenceAnims[k].Others[n];
+                            roster->Modes[i].Parts[j].Sounds[n] = kRaceSequenceAssets[k].Sounds[n];
                         }
                         break;
                     }
@@ -528,88 +513,88 @@ void tRaceLoadList::setup(tRaceRoster* roster)
 {
     for (int i = 0; i < 15; i++) {
         for (int j = 0; j < 6; j++) {
-            Choices[i][j].Unknown0 = roster->Modes[i].Parts[j].Unknown0;
-            Choices[i][j].Unknown4 = roster->Modes[i].Parts[j].Unknown4;
+            Choices[i][j].Performer = roster->Modes[i].Parts[j].Performer;
+            Choices[i][j].Sequence = roster->Modes[i].Parts[j].Sequence;
             int count = 0;
             for (; count < 1; count++) {
-                if (roster->Modes[i].Parts[j].UnknownC[count] < 0) {
+                if (roster->Modes[i].Parts[j].Sounds[count] < 0) {
                     break;
                 }
             }
             if (count == 0) {
-                Choices[i][j].Unknown8 = -1;
+                Choices[i][j].Sound = -1;
             } else {
-                Choices[i][j].Unknown8 = roster->Modes[i].Parts[j].UnknownC[BXrand() % count];
+                Choices[i][j].Sound = roster->Modes[i].Parts[j].Sounds[BXrand() % count];
             }
         }
     }
     int count = 0;
     for (int i = 0; i < 15; i++) {
         for (int j = 0; j < 6; j++) {
-            tRaceAnimation animation = roster->Modes[i].Parts[j].Unknown8;
-            if (animation != RACEANIMATION_NONE) {
+            tRaceAnimBank animBank = roster->Modes[i].Parts[j].AnimBank;
+            if (animBank != RACEANIMBANK_NONE) {
                 bool isNew = true;
                 for (int k = 0; k < count && isNew; k++) {
-                    isNew = Animations[k] != animation;
+                    isNew = AnimBanks[k] != animBank;
                 }
                 if (isNew) {
-                    Animations[count++] = animation;
+                    AnimBanks[count++] = animBank;
                 }
             }
         }
     }
     if (count < 90) {
-        Animations[count] = RACEANIMATION_NONE;
+        AnimBanks[count] = RACEANIMBANK_NONE;
     }
     Modes = roster->Modes;
 }
 #endif
 
-INCLUDE_ASM("main/raceopening", getAnimations__13tRaceLoadListPi);
+INCLUDE_ASM("main/raceopening", getAnimBanks__13tRaceLoadListPi);
 #ifdef SKIP_ASM
-int* tRaceLoadList::getAnimations(int* count)
+int* tRaceLoadList::getAnimBanks(int* count)
 {
     for (*count = 0; *count < 90; (*count)++) {
-        if (Animations[*count] == RACEANIMATION_NONE) {
+        if (AnimBanks[*count] == RACEANIMBANK_NONE) {
             break;
         }
     }
-    return reinterpret_cast<int*>(Animations);
+    return reinterpret_cast<int*>(AnimBanks);
 }
 #endif
 
 INCLUDE_ASM("main/raceopening", setMode__13tRaceLoadListi);
 #ifdef SKIP_ASM
-// Lists the animations the mode's parts play, the shortest first.
+// Lists the sounds of the mode's parts, the earliest first.
 void tRaceLoadList::setMode(int mode)
 {
-    int animations[6];
-    int lengths[6];
+    int sounds[6];
+    int frames[6];
     int count = 0;
     Mode = static_cast<tRaceModeId>(mode);
     for (int i = 0; i < 6; i++) {
-        if (Choices[mode][i].Unknown8 >= 0) {
+        if (Choices[mode][i].Sound >= 0) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);
-            animations[count] = Choices[mode][i].Unknown8;
-            lengths[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Unknown4);
-            if (lengths[count] >= 0) {
+            sounds[count] = Choices[mode][i].Sound;
+            frames[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Sequence);
+            if (frames[count] >= 0) {
                 count++;
             }
         }
     }
-    int shortest;
+    int earliest;
     for (int i = 0; i < count; i++) {
         int best = -1;
         for (int j = 0; j < count; j++) {
-            if (animations[j] != -1) {
-                if (best == -1 || lengths[j] < shortest) {
+            if (sounds[j] != -1) {
+                if (best == -1 || frames[j] < earliest) {
                     best = j;
-                    shortest = lengths[j];
+                    earliest = frames[j];
                 }
             }
         }
-        Sounds[i] = animations[best];
-        animations[best] = -1;
+        Sounds[i] = sounds[best];
+        sounds[best] = -1;
     }
     if (count < 6) {
         Sounds[count] = -1;
@@ -649,16 +634,16 @@ static inline void resetSequences(cBoarderAnim* sequences)
     sequences->FrameRateFactor = 1.0f;
 }
 
-// Starts the sequence of the mode's part with this animation on the rider.
-void tRaceLoadList::playSequence(cBoarder* rider, int animation)
+// Starts the sequence of the mode's part that this performer plays, on the rider.
+void tRaceLoadList::playSequence(cBoarder* rider, int performer)
 {
     for (int i = 0; i < 6; i++) {
-        if (Choices[Mode][i].Unknown0 == animation) {
-            if (Choices[Mode][i].Unknown8 >= 0) {
-                rider->RiderAnim.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
+        if (Choices[Mode][i].Performer == performer) {
+            if (Choices[Mode][i].Sound >= 0) {
+                rider->RiderAnim.setAnimMark(Choices[Mode][i].Sequence, Choices[Mode][i].Sound);
             }
             resetSequences(&rider->RiderAnim);
-            rider->RiderAnim.play(Choices[Mode][i].Unknown4, 0, PLAY_FROM_START);
+            rider->RiderAnim.play(Choices[Mode][i].Sequence, 0, PLAY_FROM_START);
             break;
         }
     }

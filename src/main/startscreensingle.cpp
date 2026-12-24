@@ -155,7 +155,7 @@ void cStartScreenSingle::unknownSlot5()
     case kStart_LoadSettings:
         if (MemCard->IsReadWaiting() == 1) {
             MemCard->SetReadClose();
-            if (Options.Settings.Unknown169C) {
+            if (Options.Settings.AutoLoad) {
                 int checksum = Options.Checksum;
                 Options.Checksum = 0;
                 if (MEM_checksum(&Options, sizeof(Options)) != checksum) {
@@ -186,7 +186,7 @@ void cStartScreenSingle::unknownSlot5()
                 cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
                     static_cast<GMDisplayFormat>(Options.Settings.DisplayFormat));
             } else {
-                gGameData.Options.Settings.Unknown169C = 0;
+                gGameData.Options.Settings.AutoLoad = 0;
             }
             setState(kStart_CloseSettings);
         }

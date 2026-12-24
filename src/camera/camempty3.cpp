@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers is the one that retail's .rodata shows.
+// The order of the headers matters, see doc/data_sections.md.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "camera/camera.h"

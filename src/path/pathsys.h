@@ -16,21 +16,21 @@ public:
     int getNearTrackPaths(const t4vect& position, cEventPath** paths, int maxPaths);
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);
-    // Replay frames identify the rider's event and AI paths by index.
-    // Descriptive name: Returns the main event path.
+    // Descriptive name
     cEventPath* getMainPath();
-    // Descriptive name: Returns the start path with this index.
+    // Descriptive name: the path of a starting place, whose index the data gives.
     cAIPath* getStartPath(int index);
-    int getTrackPathIndex(cEventPath* record);
-    int getAIPathIndex(cAIPath* record);
-    // Descriptive name; the HUD's loop over the paths only compiles to the retail code through an inline accessor.
+    // A path's index, or -1 (SSX 3 names): replay frames store the riders' paths by index.
+    int getTrackPathIndex(cEventPath* path);
+    int getAIPathIndex(cAIPath* path);
+    // Descriptive name
     int getNumTrackPaths() const { return NumTrackPaths; }
 
     /* 0x00 */ int NumAIPaths;
     /* 0x04 */ cAIPath* AIPaths;
     /* 0x08 */ int NumTrackPaths;
     /* 0x0C */ cEventPath* TrackPaths;
-    /* 0x10 */ cEventPath* Unknown10; // one of the event paths, by an index in the data
+    /* 0x10 */ cEventPath* MainPath; // descriptive name: the event path whose index the data gives
     /* 0x14 */ cAIPath* StartPaths[6]; // by an index in the data
     /* 0x2C */ char* Data;
 };

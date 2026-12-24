@@ -21,8 +21,8 @@ public:
     /* 0x3C */ int IsResetPath;
 };
 
-// False when an event of type 0x1D covers the distance, so a rider can't be reset there (SSX 3's
+// Whether a rider can be reset at the distance: not where an event of the path forbids it (SSX 3's
 // cAIPath::isResetPermitted).
-bool isResetPermitted(cAIPath* arg, float value);
+bool isResetPermitted(cAIPath* path, float dist);
 
 #endif /* PATH_AIPATH_H */

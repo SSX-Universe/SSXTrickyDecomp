@@ -5,14 +5,35 @@
 
 #include "stdarg.h"
 
-// A print channel (0 all of them, 1 the ones with real set).
-enum PRINTCHANNEL {};
+// A print channel. The names are descriptive, after PRINTchannellist's.
+enum PRINTCHANNEL {
+    PRINT_ALL = 0,  // switches every channel
+    PRINT_REAL = 1, // switches the channels with real set
+    PRINT_ALERT = 2,
+    PRINT_GENERAL = 3,
+    PRINT_MEMORY = 4,
+    PRINT_CONNECTION = 5,
+    PRINT_GRAPHICS = 6,
+    PRINT_FILE = 7,
+    PRINT_INPUT = 8,
+    PRINT_SYSTEM = 9,
+    PRINT_3D = 10,
+    PRINT_FONT = 11,
+    PRINT_CODEC = 12,
+    PRINT_MATH = 13,
+    PRINT_EAGL = 14,
+    PRINT_CAPTURE = 15,
+    PRINT_USER_CHANNEL = 16 // the first without a name
+};
+
+#define NUMPRINTCHANNELS 64
+#define NUMPRINTDEVICES 8
 
 // One print channel. Size 0x8.
 struct PRINTCHANNELINFO {
     /* 0x0 */ const char* name;
     /* 0x4 */ unsigned int enabled : 1;
-    /* 0x4 */ unsigned int real : 1; // PRINT_movechannel(1, ...) switches only the channels with this set
+    /* 0x4 */ unsigned int real : 1; // PRINT_movechannel(PRINT_REAL, ...) switches it
 };
 
 enum PRINTDEVICE {
@@ -33,9 +54,9 @@ struct PRINTDEVICEINFO {
     /* 0x8 */ unsigned int enabled : 1;
 };
 
-extern PRINTDEVICEINFO PRINTdevicelist[8];   // the devices (SSX 3's PRINTdevicelist)
-extern PRINTCHANNELINFO PRINTchannellist[64]; // the channels (PRINTchannellist)
-extern int PRINTinitialized;                  // nonzero once PRINT_init has run (PRINTinitialized)
+extern PRINTDEVICEINFO PRINTdevicelist[NUMPRINTDEVICES];
+extern PRINTCHANNELINFO PRINTchannellist[NUMPRINTCHANNELS];
+extern int PRINTinitialized; // nonzero once PRINT_init has run
 
 void PRINT_movedevice(PRINTDEVICE device, int state);
 void PRINT_movechannel(PRINTCHANNEL channel, int state);

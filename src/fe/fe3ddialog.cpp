@@ -108,9 +108,9 @@ void cFE3DDialog::placeInMiddle(float height)
     Pictures[kDialogPicture_TopRight] = 0x18;
     Pictures[kDialogPicture_BottomLeft] = 0x15;
     Pictures[kDialogPicture_BottomRight] = 0x16;
-    unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    unknownSlot38(t4Vector(640.0f, height, 0.0f, 0.0f));
+    setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, (480.0f - height) * 0.5f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, Pictures[kDialogPicture_BottomLeft]))->ScaleY;
 }
@@ -125,9 +125,9 @@ void cFE3DDialog::placeAtTop(float height)
     Pictures[kDialogPicture_BottomLeft] = 0x11;
     Pictures[kDialogPicture_BottomRight] = 0x12;
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
-    unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    unknownSlot38(t4Vector(640.0f, height, 0.0f, 0.0f));
+    setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
 }
@@ -223,7 +223,7 @@ INCLUDE_ASM("fe/fe3ddialog", resetActivity__11cFE3DWGroup);
 
 INCLUDE_ASM("fe/fe3ddialog", skipActivity__11cFE3DWGroup);
 
-INCLUDE_ASM("fe/fe3ddialog", onInput__11cFE3DWGroupPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3ddialog", onInput__11cFE3DWGroupPC10cFE3DInput);
 
 INCLUDE_ASM("fe/fe3ddialog", update__11cFE3DWGroup);
 
@@ -237,7 +237,7 @@ INCLUDE_ASM("fe/fe3ddialog", destroyListNode__11cFE3DWGroup);
 
 INCLUDE_ASM("fe/fe3ddialog", getExtent__11cFE3DWGroupP8t4VectorT1);
 
-INCLUDE_ASM("fe/fe3ddialog", unknownSlot13__11cFE3DWGroupRC8t4Vector);
+INCLUDE_ASM("fe/fe3ddialog", moveBy__11cFE3DWGroupRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3ddialog", _$_11cFE3DWGroup);
 

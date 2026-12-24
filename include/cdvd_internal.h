@@ -7,6 +7,13 @@
 // behind the disc file device. Names from SSX 3's realcore/file/ps2/cdvd.c; the layouts are Tricky's,
 // and the tCd* type names are descriptive.
 
+#define CDSECTORSIZE 0x800 // descriptive name
+
+// tCdState::Flags. Descriptive names.
+#define CDREAD_BUFFERED 1 // this step goes through the sector buffer
+#define CDREAD_BUSY 2
+#define CDREAD_FAILED 4   // for CDVD_checkread to do again
+
 // An ISO 9660 directory record.
 struct tCdRecord {
     /* 0x00 */ unsigned char Length;
@@ -61,7 +68,7 @@ struct tCdRead {
 typedef int (*tCdCompare)(const void* a, const void* b);
 
 struct tCdState {
-    /* 0x00 */ int Flags; // 1: through the sector buffer; 2: reading; 4: failed
+    /* 0x00 */ int Flags; // CDREAD_...
     /* 0x04 */ int Count; // the number of files in the table
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Sema;
@@ -75,27 +82,23 @@ struct tCdState {
     /* 0x40 */ char* Buffer; // the sector buffer
 };
 
-// Descriptive name: SSX 3 (descriptive): cdoptions at 0x00450C58.
+// Descriptive names.
 extern tCdOptions cdoptions;
-// Descriptive name: SSX 3 (descriptive): gDiscState at 0x00519C40.
 extern tCdState gDiscState;
-// Descriptive name: SSX 3 (descriptive): cdsectorbuffer at 0x00519C80.
-extern char cdsectorbuffer[0x800];  // the sector buffer
-// Descriptive name: The disc callback thread's stack.
-extern char cdcallbackstack[0x800];  // the callback thread's stack
-// Descriptive name: The disc reader thread's stack.
-extern char cdreaderstack[0x4000]; // the reader thread's stack
-// Descriptive name: SSX 3 (descriptive): cdcurrentpath at 0x0051EC80.
-extern char cdcurrentpath[];       // the path the directory walk is at
+extern char cdsectorbuffer[CDSECTORSIZE];
+extern char cdcallbackstack[0x800]; // the callback thread's stack
+extern char cdreaderstack[0x4000];  // the reader thread's stack
+extern char cdcurrentpath[];        // the path the directory walk is at
 
 extern "C" {
 char* CDVD_readsector(void);
-unsigned int func_002C9190(const char* name);
+unsigned int CDVD_hashname(const char* name);
 void CDVD_scandir(int sector, int sectors);
-int func_002C9420(const void* a, const void* b);
-int func_002C9440(const void* name, const void* entry);
-int func_002C9460(const void* a, const void* b);
-int func_002C9488(const void* a, const void* b);
+// Only fi_cmp is SSX 3's name; the other three are descriptive.
+int fi_cmpnames(const void* a, const void* b);
+int fi_cmpname(const void* name, const void* entry);
+int fi_cmp(const void* a, const void* b);
+int fi_cmphash(const void* a, const void* b);
 void CDVD_readcallback(int reason);
 void CDVD_issueread(void);
 void CDVD_readerthread(void* arg);
@@ -107,7 +110,6 @@ int CDVD_readstep(int file, void* data, int offset, int size);
 int CDVD_getentry(int index, char* name, int* size);
 char* CDVD_findentry(const char* name);
 
-
 // The disc library calls used here.
 int sceCdInit(int mode);
 int sceCdDiskReady_old(int mode);
@@ -115,16 +117,16 @@ int sceCdRead(unsigned int sector, unsigned int sectors, void* buffer, tCdReadMo
 int sceCdSync(int mode);
 int sceCdGetError(void);
 int sceCdGetToc(unsigned char* toc);
-int func_002E9660(int media);                              // sets the media mode
-int func_002E9C48(void);                                   // the disc's type
-int func_002E9B98(void);
-int func_002E8538(int priority, void* stack, int size);    // starts the callback thread
-void (*func_002E8380(void (*callback)(int reason)))(int);  // sets the callback; returns the old one
+int sceCdMmode(int media);
+int sceCdGetDiskType(void);
+int sceCdStop(void);
+int sceCdInitEeCB(int priority, void* stack, int size);
+void (*sceCdCallback(void (*callback)(int reason)))(int);
 
 void* memcpy(void* dest, const void* src, unsigned int size);
-void func_002FB5C8(void* base, unsigned int count, unsigned int size, tCdCompare compare); // qsort
-void* func_002FA258(const void* key, const void* base, unsigned int count, unsigned int size,
-                    tCdCompare compare); // bsearch
+void libc__qsort(void* base, unsigned int count, unsigned int size, tCdCompare compare);
+void* libc__bsearch(const void* key, const void* base, unsigned int count, unsigned int size,
+                    tCdCompare compare);
 }
 
 #endif /* CDVD_INTERNAL_H */

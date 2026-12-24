@@ -39,7 +39,7 @@ void cGameData::init()
     resetOptions();
     setupStatPoints();
     ReplayPad = 0;
-    Unknown3260 = tUnknown3260_1;
+    NextScreen = NEXT_INTRO;
 }
 #endif
 
@@ -47,7 +47,7 @@ INCLUDE_ASM("main/gamedata", resetRivalRace__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::resetRivalRace()
 {
-    Unknown320C.resetRivalRace();
+    Circuit.resetRivalRace();
 }
 #endif
 
@@ -55,7 +55,7 @@ INCLUDE_ASM("main/gamedata", clearAllNew__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::clearAllNew()
 {
-    Unknown320C.func_0016BCA8();
+    Circuit.restartHeats();
     for (int i = 0; i < 4; i++) {
         clearNew(getSlotId(i));
     }
@@ -66,23 +66,23 @@ INCLUDE_ASM("main/gamedata", isLastCourse__9cGameData);
 #ifdef SKIP_ASM
 int cGameData::isLastCourse()
 {
-    return Unknown320C.isLastCourse();
+    return Circuit.isLastCourse();
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_001618C0__9cGameData);
+INCLUDE_ASM("main/gamedata", hasOpenedUntracked__9cGameData);
 #ifdef SKIP_ASM
-int cGameData::func_001618C0()
+int cGameData::hasOpenedUntracked()
 {
-    return Unknown320C.func_0016BC30();
+    return Circuit.hasOpenedUntracked();
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_001618E0__9cGameData);
+INCLUDE_ASM("main/gamedata", hasOpenedPipedream__9cGameData);
 #ifdef SKIP_ASM
-int cGameData::func_001618E0()
+int cGameData::hasOpenedPipedream()
 {
-    return Unknown320C.func_0016BC40();
+    return Circuit.hasOpenedPipedream();
 }
 #endif
 
@@ -103,37 +103,37 @@ int cGameData::takeSoundOptions()
         float volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Master);
         if (volume != Options.Settings.MasterVolume) {
             Options.Settings.MasterVolume = volume;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Music);
         if (volume != Options.Settings.MusicVolume) {
             Options.Settings.MusicVolume = volume;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_PA);
         if (volume != Options.Settings.PAVolume) {
             Options.Settings.PAVolume = volume;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         volume = gpBXAudio->SpeechAmount;
         if (volume != Options.Settings.SpeechAmount) {
             Options.Settings.SpeechAmount = volume;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Character);
         if (volume != Options.Settings.CharVolume) {
             Options.Settings.CharVolume = volume;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX);
         if (volume != Options.Settings.SFXVolume) {
             Options.Settings.SFXVolume = volume;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         int mode = gpBXAudio->GetArcadeSFX();
         if (mode != Options.Settings.UseArcadeSFX) {
             Options.Settings.UseArcadeSFX = mode;
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
     }
     return HasUnsavedChanges;
@@ -144,8 +144,8 @@ INCLUDE_ASM("main/gamedata", applyOptions__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::applyOptions()
 {
-    if (gpBXAudio == 0) {
-        HasUnsavedChanges = 0;
+    if (!gpBXAudio) {
+        HasUnsavedChanges = false;
     } else {
         gpBXAudio->SetCurrVolume(keVolumeControl_Master, Options.Settings.MasterVolume);
         gpBXAudio->SetCurrVolume(keVolumeControl_Music, Options.Settings.MusicVolume);
@@ -154,7 +154,7 @@ void cGameData::applyOptions()
         gpBXAudio->SetCurrVolume(keVolumeControl_SFX, Options.Settings.SFXVolume);
         gpBXAudio->SetSpeechAmount(Options.Settings.SpeechAmount);
         gpBXAudio->SetArcadeSFX(Options.Settings.UseArcadeSFX);
-        HasUnsavedChanges = 0;
+        HasUnsavedChanges = false;
     }
     setupStatPoints();
 }
@@ -162,6 +162,16 @@ void cGameData::applyOptions()
 
 INCLUDE_ASM("main/gamedata", resetOptions__9cGameData);
 #ifdef SKIP_ASM
+// Descriptive name: the race time, showoff score and timed race time at a place of a course's records, all by one
+// rider.
+#define SET_COURSE_RECORDS(course, place, raceTime, score, timedRaceTime, name)      \
+    Options.CourseRecords[course].Race.Entries[place].Value = (raceTime);            \
+    Options.CourseRecords[course].Showoff.Entries[place].Value = (score);            \
+    Options.CourseRecords[course].TimedRace.Entries[place].Value = (timedRaceTime);  \
+    strcpy(Options.CourseRecords[course].Race.Entries[place].Name, name);            \
+    strcpy(Options.CourseRecords[course].Showoff.Entries[place].Name, name);         \
+    strcpy(Options.CourseRecords[course].TimedRace.Entries[place].Name, name)
+
 // Gives everything that is saved its starting values.
 void cGameData::resetOptions()
 {
@@ -171,400 +181,125 @@ void cGameData::resetOptions()
     Options.Settings.Player2Vibration = 1;
     Options.Settings.UseMph = 1;
     Options.Settings.FullReplayControls = 1;
-    Options.Settings.Unknown169C = 1;
+    Options.Settings.AutoLoad = 1;
     Options.Settings.Cameras[0] = 1;
     Options.Settings.Cameras[1] = 1;
     Options.Settings.Brightness = 0.5f;
-    Options.Settings.Unknown16B0 = 6;
+    Options.Settings.MaxBoarders = 6;
     Options.Settings.Language = 5;
     Options.Settings.DisplayFormat = 0;
-    Options.Settings.Unknown1680 = 0;
+    Options.Settings.SplitMode = 0;
     Options.Settings.Unknown1694 = 0;
     Options.Settings.Unknown1698 = 0;
-    Options.Settings.Unknown16A8 = 0;
+    Options.Settings.HUDDetail = 0;
     for (int i = 0; i < 4; i++) {
         Options.Settings.PadConfigs[i] = 0;
     }
     resetPlayerNames();
     for (int i = 0; i < 4; i++) {
         Slots[i].Id = -1;
-        Slots[i].Unknown08 = -1;
+        Slots[i].LastId = -1;
         Slots[i].Info = 0;
         Slots[i].Progress = 0;
         Slots[i].PadConfig = 0;
         Slots[i].Name = 0;
     }
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < RIDER_COUNT; i++) {
         resetProgress(i);
     }
     for (int i = 0; i < 13; i++) {
-        Options.CourseRecords[i].A.init(0, 1, 5);
-        Options.CourseRecords[i].B.init(1, 0, 5);
-        Options.CourseRecords[i].C.init(0, 1, 1);
+        Options.CourseRecords[i].Race.init(false, true, 5);
+        Options.CourseRecords[i].Showoff.init(true, false, 5);
+        Options.CourseRecords[i].TimedRace.init(false, true, 1);
     }
-    Options.CourseRecords[0].A.Entries[0].Value = 22500;
-    Options.CourseRecords[0].B.Entries[0].Value = 150000;
-    Options.CourseRecords[0].C.Entries[0].Value = 24000;
-    strcpy(Options.CourseRecords[0].A.Entries[0].Name, "SOZ");
-    strcpy(Options.CourseRecords[0].B.Entries[0].Name, "SOZ");
-    strcpy(Options.CourseRecords[0].C.Entries[0].Name, "SOZ");
-    Options.CourseRecords[0].A.Entries[1].Value = 24000;
-    Options.CourseRecords[0].B.Entries[1].Value = 125000;
-    Options.CourseRecords[0].C.Entries[1].Value = 24000;
-    strcpy(Options.CourseRecords[0].A.Entries[1].Name, "PONCH");
-    strcpy(Options.CourseRecords[0].B.Entries[1].Name, "PONCH");
-    strcpy(Options.CourseRecords[0].C.Entries[1].Name, "PONCH");
-    Options.CourseRecords[0].A.Entries[2].Value = 25500;
-    Options.CourseRecords[0].B.Entries[2].Value = 100000;
-    Options.CourseRecords[0].C.Entries[2].Value = 24000;
-    strcpy(Options.CourseRecords[0].A.Entries[2].Name, "CALEB");
-    strcpy(Options.CourseRecords[0].B.Entries[2].Name, "CALEB");
-    strcpy(Options.CourseRecords[0].C.Entries[2].Name, "CALEB");
-    Options.CourseRecords[0].A.Entries[3].Value = 27000;
-    Options.CourseRecords[0].B.Entries[3].Value = 75000;
-    Options.CourseRecords[0].C.Entries[3].Value = 24000;
-    strcpy(Options.CourseRecords[0].A.Entries[3].Name, "ALEC");
-    strcpy(Options.CourseRecords[0].B.Entries[3].Name, "ALEC");
-    strcpy(Options.CourseRecords[0].C.Entries[3].Name, "ALEC");
-    Options.CourseRecords[0].A.Entries[4].Value = 30000;
-    Options.CourseRecords[0].B.Entries[4].Value = 50000;
-    Options.CourseRecords[0].C.Entries[4].Value = 24000;
-    strcpy(Options.CourseRecords[0].A.Entries[4].Name, "JASHA");
-    strcpy(Options.CourseRecords[0].B.Entries[4].Name, "JASHA");
-    strcpy(Options.CourseRecords[0].C.Entries[4].Name, "JASHA");
-    Options.CourseRecords[1].A.Entries[0].Value = 17500;
-    Options.CourseRecords[1].B.Entries[0].Value = 200000;
-    Options.CourseRecords[1].C.Entries[0].Value = 17500;
-    strcpy(Options.CourseRecords[1].A.Entries[0].Name, "VIKI");
-    strcpy(Options.CourseRecords[1].B.Entries[0].Name, "VIKI");
-    strcpy(Options.CourseRecords[1].C.Entries[0].Name, "VIKI");
-    Options.CourseRecords[1].A.Entries[1].Value = 19000;
-    Options.CourseRecords[1].B.Entries[1].Value = 125000;
-    Options.CourseRecords[1].C.Entries[1].Value = 17500;
-    strcpy(Options.CourseRecords[1].A.Entries[1].Name, "CAT");
-    strcpy(Options.CourseRecords[1].B.Entries[1].Name, "CAT");
-    strcpy(Options.CourseRecords[1].C.Entries[1].Name, "CAT");
-    Options.CourseRecords[1].A.Entries[2].Value = 21000;
-    Options.CourseRecords[1].B.Entries[2].Value = 100000;
-    Options.CourseRecords[1].C.Entries[2].Value = 17500;
-    strcpy(Options.CourseRecords[1].A.Entries[2].Name, "NAOMI");
-    strcpy(Options.CourseRecords[1].B.Entries[2].Name, "NAOMI");
-    strcpy(Options.CourseRecords[1].C.Entries[2].Name, "NAOMI");
-    Options.CourseRecords[1].A.Entries[3].Value = 23000;
-    Options.CourseRecords[1].B.Entries[3].Value = 75000;
-    Options.CourseRecords[1].C.Entries[3].Value = 17500;
-    strcpy(Options.CourseRecords[1].A.Entries[3].Name, "AKIRA K");
-    strcpy(Options.CourseRecords[1].B.Entries[3].Name, "AKIRA K");
-    strcpy(Options.CourseRecords[1].C.Entries[3].Name, "AKIRA K");
-    Options.CourseRecords[1].A.Entries[4].Value = 25000;
-    Options.CourseRecords[1].B.Entries[4].Value = 60000;
-    Options.CourseRecords[1].C.Entries[4].Value = 17500;
-    strcpy(Options.CourseRecords[1].A.Entries[4].Name, "KAHN");
-    strcpy(Options.CourseRecords[1].B.Entries[4].Name, "KAHN");
-    strcpy(Options.CourseRecords[1].C.Entries[4].Name, "KAHN");
-    Options.CourseRecords[3].A.Entries[0].Value = 20000;
-    Options.CourseRecords[3].B.Entries[0].Value = 250000;
-    Options.CourseRecords[3].C.Entries[0].Value = 22500;
-    strcpy(Options.CourseRecords[3].A.Entries[0].Name, "EASE3");
-    strcpy(Options.CourseRecords[3].B.Entries[0].Name, "EASE3");
-    strcpy(Options.CourseRecords[3].C.Entries[0].Name, "EASE3");
-    Options.CourseRecords[3].A.Entries[1].Value = 21000;
-    Options.CourseRecords[3].B.Entries[1].Value = 225000;
-    Options.CourseRecords[3].C.Entries[1].Value = 22500;
-    strcpy(Options.CourseRecords[3].A.Entries[1].Name, "FRESHG");
-    strcpy(Options.CourseRecords[3].B.Entries[1].Name, "FRESHG");
-    strcpy(Options.CourseRecords[3].C.Entries[1].Name, "FRESHG");
-    Options.CourseRecords[3].A.Entries[2].Value = 23500;
-    Options.CourseRecords[3].B.Entries[2].Value = 165000;
-    Options.CourseRecords[3].C.Entries[2].Value = 22500;
-    strcpy(Options.CourseRecords[3].A.Entries[2].Name, "EVB");
-    strcpy(Options.CourseRecords[3].B.Entries[2].Name, "EVB");
-    strcpy(Options.CourseRecords[3].C.Entries[2].Name, "EVB");
-    Options.CourseRecords[3].A.Entries[3].Value = 25000;
-    Options.CourseRecords[3].B.Entries[3].Value = 155000;
-    Options.CourseRecords[3].C.Entries[3].Value = 22500;
-    strcpy(Options.CourseRecords[3].A.Entries[3].Name, "MAKAYLA");
-    strcpy(Options.CourseRecords[3].B.Entries[3].Name, "MAKAYLA");
-    strcpy(Options.CourseRecords[3].C.Entries[3].Name, "MAKAYLA");
-    Options.CourseRecords[3].A.Entries[4].Value = 27000;
-    Options.CourseRecords[3].B.Entries[4].Value = 125000;
-    Options.CourseRecords[3].C.Entries[4].Value = 22500;
-    strcpy(Options.CourseRecords[3].A.Entries[4].Name, "TRACY");
-    strcpy(Options.CourseRecords[3].B.Entries[4].Name, "TRACY");
-    strcpy(Options.CourseRecords[3].C.Entries[4].Name, "TRACY");
-    Options.CourseRecords[11].A.Entries[0].Value = 29500;
-    Options.CourseRecords[11].B.Entries[0].Value = 300000;
-    Options.CourseRecords[11].C.Entries[0].Value = 29500;
-    strcpy(Options.CourseRecords[11].A.Entries[0].Name, "BORANATOR");
-    strcpy(Options.CourseRecords[11].B.Entries[0].Name, "BORANATOR");
-    strcpy(Options.CourseRecords[11].C.Entries[0].Name, "BORANATOR");
-    Options.CourseRecords[11].A.Entries[1].Value = 30500;
-    Options.CourseRecords[11].B.Entries[1].Value = 285000;
-    Options.CourseRecords[11].C.Entries[1].Value = 29500;
-    strcpy(Options.CourseRecords[11].A.Entries[1].Name, "SITO");
-    strcpy(Options.CourseRecords[11].B.Entries[1].Name, "SITO");
-    strcpy(Options.CourseRecords[11].C.Entries[1].Name, "SITO");
-    Options.CourseRecords[11].A.Entries[2].Value = 31500;
-    Options.CourseRecords[11].B.Entries[2].Value = 225000;
-    Options.CourseRecords[11].C.Entries[2].Value = 29500;
-    strcpy(Options.CourseRecords[11].A.Entries[2].Name, "LVT SWEET");
-    strcpy(Options.CourseRecords[11].B.Entries[2].Name, "LVT SWEET");
-    strcpy(Options.CourseRecords[11].C.Entries[2].Name, "LVT SWEET");
-    Options.CourseRecords[11].A.Entries[3].Value = 33000;
-    Options.CourseRecords[11].B.Entries[3].Value = 175000;
-    Options.CourseRecords[11].C.Entries[3].Value = 29500;
-    strcpy(Options.CourseRecords[11].A.Entries[3].Name, "BUCKNER");
-    strcpy(Options.CourseRecords[11].B.Entries[3].Name, "BUCKNER");
-    strcpy(Options.CourseRecords[11].C.Entries[3].Name, "BUCKNER");
-    Options.CourseRecords[11].A.Entries[4].Value = 34500;
-    Options.CourseRecords[11].B.Entries[4].Value = 150000;
-    Options.CourseRecords[11].C.Entries[4].Value = 29500;
-    strcpy(Options.CourseRecords[11].A.Entries[4].Name, "CHAISE");
-    strcpy(Options.CourseRecords[11].B.Entries[4].Name, "CHAISE");
-    strcpy(Options.CourseRecords[11].C.Entries[4].Name, "CHAISE");
-    Options.CourseRecords[6].A.Entries[0].Value = 7711;
-    Options.CourseRecords[6].B.Entries[0].Value = 400000;
-    Options.CourseRecords[6].C.Entries[0].Value = 7711;
-    strcpy(Options.CourseRecords[6].A.Entries[0].Name, "ANNIE");
-    strcpy(Options.CourseRecords[6].B.Entries[0].Name, "ANNIE");
-    strcpy(Options.CourseRecords[6].C.Entries[0].Name, "ANNIE");
-    Options.CourseRecords[6].A.Entries[1].Value = 7712;
-    Options.CourseRecords[6].B.Entries[1].Value = 350000;
-    Options.CourseRecords[6].C.Entries[1].Value = 7711;
-    strcpy(Options.CourseRecords[6].A.Entries[1].Name, "THE PLUM");
-    strcpy(Options.CourseRecords[6].B.Entries[1].Name, "THE PLUM");
-    strcpy(Options.CourseRecords[6].C.Entries[1].Name, "THE PLUM");
-    Options.CourseRecords[6].A.Entries[2].Value = 7713;
-    Options.CourseRecords[6].B.Entries[2].Value = 275000;
-    Options.CourseRecords[6].C.Entries[2].Value = 7711;
-    strcpy(Options.CourseRecords[6].A.Entries[2].Name, "TAZ");
-    strcpy(Options.CourseRecords[6].B.Entries[2].Name, "TAZ");
-    strcpy(Options.CourseRecords[6].C.Entries[2].Name, "TAZ");
-    Options.CourseRecords[6].A.Entries[3].Value = 7714;
-    Options.CourseRecords[6].B.Entries[3].Value = 240000;
-    Options.CourseRecords[6].C.Entries[3].Value = 7711;
-    strcpy(Options.CourseRecords[6].A.Entries[3].Name, "TBJ");
-    strcpy(Options.CourseRecords[6].B.Entries[3].Name, "TBJ");
-    strcpy(Options.CourseRecords[6].C.Entries[3].Name, "TBJ");
-    Options.CourseRecords[6].A.Entries[4].Value = 7715;
-    Options.CourseRecords[6].B.Entries[4].Value = 225000;
-    Options.CourseRecords[6].C.Entries[4].Value = 7711;
-    strcpy(Options.CourseRecords[6].A.Entries[4].Name, "SPINTACK");
-    strcpy(Options.CourseRecords[6].B.Entries[4].Name, "SPINTACK");
-    strcpy(Options.CourseRecords[6].C.Entries[4].Name, "SPINTACK");
-    Options.CourseRecords[8].A.Entries[0].Value = 25000;
-    Options.CourseRecords[8].B.Entries[0].Value = 150000;
-    Options.CourseRecords[8].C.Entries[0].Value = 27000;
-    strcpy(Options.CourseRecords[8].A.Entries[0].Name, "LIL LAR");
-    strcpy(Options.CourseRecords[8].B.Entries[0].Name, "LIL LAR");
-    strcpy(Options.CourseRecords[8].C.Entries[0].Name, "LIL LAR");
-    Options.CourseRecords[8].A.Entries[1].Value = 26500;
-    Options.CourseRecords[8].B.Entries[1].Value = 100000;
-    Options.CourseRecords[8].C.Entries[1].Value = 27000;
-    strcpy(Options.CourseRecords[8].A.Entries[1].Name, "SPB");
-    strcpy(Options.CourseRecords[8].B.Entries[1].Name, "SPB");
-    strcpy(Options.CourseRecords[8].C.Entries[1].Name, "SPB");
-    Options.CourseRecords[8].A.Entries[2].Value = 28000;
-    Options.CourseRecords[8].B.Entries[2].Value = 80000;
-    Options.CourseRecords[8].C.Entries[2].Value = 27000;
-    strcpy(Options.CourseRecords[8].A.Entries[2].Name, "JD");
-    strcpy(Options.CourseRecords[8].B.Entries[2].Name, "JD");
-    strcpy(Options.CourseRecords[8].C.Entries[2].Name, "JD");
-    Options.CourseRecords[8].A.Entries[3].Value = 30000;
-    Options.CourseRecords[8].B.Entries[3].Value = 65000;
-    Options.CourseRecords[8].C.Entries[3].Value = 27000;
-    strcpy(Options.CourseRecords[8].A.Entries[3].Name, "LB");
-    strcpy(Options.CourseRecords[8].B.Entries[3].Name, "LB");
-    strcpy(Options.CourseRecords[8].C.Entries[3].Name, "LB");
-    Options.CourseRecords[8].A.Entries[4].Value = 32000;
-    Options.CourseRecords[8].B.Entries[4].Value = 50000;
-    Options.CourseRecords[8].C.Entries[4].Value = 27000;
-    strcpy(Options.CourseRecords[8].A.Entries[4].Name, "TBBJ");
-    strcpy(Options.CourseRecords[8].B.Entries[4].Name, "TBBJ");
-    strcpy(Options.CourseRecords[8].C.Entries[4].Name, "TBBJ");
-    Options.CourseRecords[2].A.Entries[0].Value = 32500;
-    Options.CourseRecords[2].B.Entries[0].Value = 250000;
-    Options.CourseRecords[2].C.Entries[0].Value = 34500;
-    strcpy(Options.CourseRecords[2].A.Entries[0].Name, "HYCO");
-    strcpy(Options.CourseRecords[2].B.Entries[0].Name, "HYCO");
-    strcpy(Options.CourseRecords[2].C.Entries[0].Name, "HYCO");
-    Options.CourseRecords[2].A.Entries[1].Value = 34000;
-    Options.CourseRecords[2].B.Entries[1].Value = 215000;
-    Options.CourseRecords[2].C.Entries[1].Value = 34500;
-    strcpy(Options.CourseRecords[2].A.Entries[1].Name, "CONOR");
-    strcpy(Options.CourseRecords[2].B.Entries[1].Name, "CONOR");
-    strcpy(Options.CourseRecords[2].C.Entries[1].Name, "CONOR");
-    Options.CourseRecords[2].A.Entries[2].Value = 35500;
-    Options.CourseRecords[2].B.Entries[2].Value = 185000;
-    Options.CourseRecords[2].C.Entries[2].Value = 34500;
-    strcpy(Options.CourseRecords[2].A.Entries[2].Name, "CHUCKY");
-    strcpy(Options.CourseRecords[2].B.Entries[2].Name, "CHUCKY");
-    strcpy(Options.CourseRecords[2].C.Entries[2].Name, "CHUCKY");
-    Options.CourseRecords[2].A.Entries[3].Value = 37000;
-    Options.CourseRecords[2].B.Entries[3].Value = 100000;
-    Options.CourseRecords[2].C.Entries[3].Value = 34500;
-    strcpy(Options.CourseRecords[2].A.Entries[3].Name, "NATZ");
-    strcpy(Options.CourseRecords[2].B.Entries[3].Name, "NATZ");
-    strcpy(Options.CourseRecords[2].C.Entries[3].Name, "NATZ");
-    Options.CourseRecords[2].A.Entries[4].Value = 38500;
-    Options.CourseRecords[2].B.Entries[4].Value = 65000;
-    Options.CourseRecords[2].C.Entries[4].Value = 34500;
-    strcpy(Options.CourseRecords[2].A.Entries[4].Name, "LUCAS");
-    strcpy(Options.CourseRecords[2].B.Entries[4].Name, "LUCAS");
-    strcpy(Options.CourseRecords[2].C.Entries[4].Name, "LUCAS");
-    Options.CourseRecords[5].A.Entries[0].Value = 15500;
-    Options.CourseRecords[5].B.Entries[0].Value = 175000;
-    Options.CourseRecords[5].C.Entries[0].Value = 16500;
-    strcpy(Options.CourseRecords[5].A.Entries[0].Name, "YOURPAL");
-    strcpy(Options.CourseRecords[5].B.Entries[0].Name, "YOURPAL");
-    strcpy(Options.CourseRecords[5].C.Entries[0].Name, "YOURPAL");
-    Options.CourseRecords[5].A.Entries[1].Value = 17000;
-    Options.CourseRecords[5].B.Entries[1].Value = 160000;
-    Options.CourseRecords[5].C.Entries[1].Value = 16500;
-    strcpy(Options.CourseRecords[5].A.Entries[1].Name, "JJ");
-    strcpy(Options.CourseRecords[5].B.Entries[1].Name, "JJ");
-    strcpy(Options.CourseRecords[5].C.Entries[1].Name, "JJ");
-    Options.CourseRecords[5].A.Entries[2].Value = 18000;
-    Options.CourseRecords[5].B.Entries[2].Value = 100000;
-    Options.CourseRecords[5].C.Entries[2].Value = 16500;
-    strcpy(Options.CourseRecords[5].A.Entries[2].Name, "SMURRAY");
-    strcpy(Options.CourseRecords[5].B.Entries[2].Name, "SMURRAY");
-    strcpy(Options.CourseRecords[5].C.Entries[2].Name, "SMURRAY");
-    Options.CourseRecords[5].A.Entries[3].Value = 19500;
-    Options.CourseRecords[5].B.Entries[3].Value = 80000;
-    Options.CourseRecords[5].C.Entries[3].Value = 16500;
-    strcpy(Options.CourseRecords[5].A.Entries[3].Name, "ABBEY");
-    strcpy(Options.CourseRecords[5].B.Entries[3].Name, "ABBEY");
-    strcpy(Options.CourseRecords[5].C.Entries[3].Name, "ABBEY");
-    Options.CourseRecords[5].A.Entries[4].Value = 21000;
-    Options.CourseRecords[5].B.Entries[4].Value = 75000;
-    Options.CourseRecords[5].C.Entries[4].Value = 16500;
-    strcpy(Options.CourseRecords[5].A.Entries[4].Name, "TOAD");
-    strcpy(Options.CourseRecords[5].B.Entries[4].Name, "TOAD");
-    strcpy(Options.CourseRecords[5].C.Entries[4].Name, "TOAD");
-    Options.CourseRecords[9].A.Entries[0].Value = 7711;
-    Options.CourseRecords[9].B.Entries[0].Value = 200000;
-    Options.CourseRecords[9].C.Entries[0].Value = 7711;
-    strcpy(Options.CourseRecords[9].A.Entries[0].Name, "PRETTYBOY");
-    strcpy(Options.CourseRecords[9].B.Entries[0].Name, "PRETTYBOY");
-    strcpy(Options.CourseRecords[9].C.Entries[0].Name, "PRETTYBOY");
-    Options.CourseRecords[9].A.Entries[1].Value = 7712;
-    Options.CourseRecords[9].B.Entries[1].Value = 190000;
-    Options.CourseRecords[9].C.Entries[1].Value = 7711;
-    strcpy(Options.CourseRecords[9].A.Entries[1].Name, "JESTER");
-    strcpy(Options.CourseRecords[9].B.Entries[1].Name, "JESTER");
-    strcpy(Options.CourseRecords[9].C.Entries[1].Name, "JESTER");
-    Options.CourseRecords[9].A.Entries[2].Value = 7713;
-    Options.CourseRecords[9].B.Entries[2].Value = 180000;
-    Options.CourseRecords[9].C.Entries[2].Value = 7711;
-    strcpy(Options.CourseRecords[9].A.Entries[2].Name, "SILVERSRF");
-    strcpy(Options.CourseRecords[9].B.Entries[2].Name, "SILVERSRF");
-    strcpy(Options.CourseRecords[9].C.Entries[2].Name, "SILVERSRF");
-    Options.CourseRecords[9].A.Entries[3].Value = 7714;
-    Options.CourseRecords[9].B.Entries[3].Value = 170000;
-    Options.CourseRecords[9].C.Entries[3].Value = 7711;
-    strcpy(Options.CourseRecords[9].A.Entries[3].Name, "SICKBOY");
-    strcpy(Options.CourseRecords[9].B.Entries[3].Name, "SICKBOY");
-    strcpy(Options.CourseRecords[9].C.Entries[3].Name, "SICKBOY");
-    Options.CourseRecords[9].A.Entries[4].Value = 7715;
-    Options.CourseRecords[9].B.Entries[4].Value = 160000;
-    Options.CourseRecords[9].C.Entries[4].Value = 7711;
-    strcpy(Options.CourseRecords[9].A.Entries[4].Name, "NEOPOLITN");
-    strcpy(Options.CourseRecords[9].B.Entries[4].Name, "NEOPOLITN");
-    strcpy(Options.CourseRecords[9].C.Entries[4].Name, "NEOPOLITN");
-    Options.CourseRecords[4].A.Entries[0].Value = 27000;
-    Options.CourseRecords[4].B.Entries[0].Value = 200000;
-    Options.CourseRecords[4].C.Entries[0].Value = 27500;
-    strcpy(Options.CourseRecords[4].A.Entries[0].Name, "QUANTUM");
-    strcpy(Options.CourseRecords[4].B.Entries[0].Name, "QUANTUM");
-    strcpy(Options.CourseRecords[4].C.Entries[0].Name, "QUANTUM");
-    Options.CourseRecords[4].A.Entries[1].Value = 28000;
-    Options.CourseRecords[4].B.Entries[1].Value = 150000;
-    Options.CourseRecords[4].C.Entries[1].Value = 27500;
-    strcpy(Options.CourseRecords[4].A.Entries[1].Name, "WHARGOUL");
-    strcpy(Options.CourseRecords[4].B.Entries[1].Name, "WHARGOUL");
-    strcpy(Options.CourseRecords[4].C.Entries[1].Name, "WHARGOUL");
-    Options.CourseRecords[4].A.Entries[2].Value = 29500;
-    Options.CourseRecords[4].B.Entries[2].Value = 120000;
-    Options.CourseRecords[4].C.Entries[2].Value = 27500;
-    strcpy(Options.CourseRecords[4].A.Entries[2].Name, "JOSH");
-    strcpy(Options.CourseRecords[4].B.Entries[2].Name, "JOSH");
-    strcpy(Options.CourseRecords[4].C.Entries[2].Name, "JOSH");
-    Options.CourseRecords[4].A.Entries[3].Value = 30500;
-    Options.CourseRecords[4].B.Entries[3].Value = 75000;
-    Options.CourseRecords[4].C.Entries[3].Value = 27500;
-    strcpy(Options.CourseRecords[4].A.Entries[3].Name, "PJ");
-    strcpy(Options.CourseRecords[4].B.Entries[3].Name, "PJ");
-    strcpy(Options.CourseRecords[4].C.Entries[3].Name, "PJ");
-    Options.CourseRecords[4].A.Entries[4].Value = 32000;
-    Options.CourseRecords[4].B.Entries[4].Value = 50000;
-    Options.CourseRecords[4].C.Entries[4].Value = 27500;
-    strcpy(Options.CourseRecords[4].A.Entries[4].Name, "MADELEINE");
-    strcpy(Options.CourseRecords[4].B.Entries[4].Name, "MADELEINE");
-    strcpy(Options.CourseRecords[4].C.Entries[4].Name, "MADELEINE");
-    Options.CourseRecords[7].A.Entries[0].Value = 7711;
-    Options.CourseRecords[7].B.Entries[0].Value = 200000;
-    Options.CourseRecords[7].C.Entries[0].Value = 7711;
-    strcpy(Options.CourseRecords[7].A.Entries[0].Name, "BOB");
-    strcpy(Options.CourseRecords[7].B.Entries[0].Name, "BOB");
-    strcpy(Options.CourseRecords[7].C.Entries[0].Name, "BOB");
-    Options.CourseRecords[7].A.Entries[1].Value = 7712;
-    Options.CourseRecords[7].B.Entries[1].Value = 160000;
-    Options.CourseRecords[7].C.Entries[1].Value = 7711;
-    strcpy(Options.CourseRecords[7].A.Entries[1].Name, "AIR JER");
-    strcpy(Options.CourseRecords[7].B.Entries[1].Name, "AIR JER");
-    strcpy(Options.CourseRecords[7].C.Entries[1].Name, "AIR JER");
-    Options.CourseRecords[7].A.Entries[2].Value = 7713;
-    Options.CourseRecords[7].B.Entries[2].Value = 140000;
-    Options.CourseRecords[7].C.Entries[2].Value = 7711;
-    strcpy(Options.CourseRecords[7].A.Entries[2].Name, "RIPPER");
-    strcpy(Options.CourseRecords[7].B.Entries[2].Name, "RIPPER");
-    strcpy(Options.CourseRecords[7].C.Entries[2].Name, "RIPPER");
-    Options.CourseRecords[7].A.Entries[3].Value = 7714;
-    Options.CourseRecords[7].B.Entries[3].Value = 120000;
-    Options.CourseRecords[7].C.Entries[3].Value = 7711;
-    strcpy(Options.CourseRecords[7].A.Entries[3].Name, "RIDESGOOD");
-    strcpy(Options.CourseRecords[7].B.Entries[3].Name, "RIDESGOOD");
-    strcpy(Options.CourseRecords[7].C.Entries[3].Name, "RIDESGOOD");
-    Options.CourseRecords[7].A.Entries[4].Value = 7715;
-    Options.CourseRecords[7].B.Entries[4].Value = 100000;
-    Options.CourseRecords[7].C.Entries[4].Value = 7711;
-    strcpy(Options.CourseRecords[7].A.Entries[4].Name, "YAKBAR");
-    strcpy(Options.CourseRecords[7].B.Entries[4].Name, "YAKBAR");
-    strcpy(Options.CourseRecords[7].C.Entries[4].Name, "YAKBAR");
-    Options.OpenCourses = 0x407;
-    Options.OpenRiders =
-        (1 << kFrontEndRiderOrder[0]) | (1 << kFrontEndRiderOrder[1]) | (1 << kFrontEndRiderOrder[2]) | (
-            1 << kFrontEndRiderOrder[3]);
-    Unknown3260 = tUnknown3260_2;
-    Unknown36FC = 0;
-    for (int i = 0; i < 12; i++) {
+    SET_COURSE_RECORDS(kVenueGaribaldi, 0, 22500, 150000, 24000, "SOZ");
+    SET_COURSE_RECORDS(kVenueGaribaldi, 1, 24000, 125000, 24000, "PONCH");
+    SET_COURSE_RECORDS(kVenueGaribaldi, 2, 25500, 100000, 24000, "CALEB");
+    SET_COURSE_RECORDS(kVenueGaribaldi, 3, 27000, 75000, 24000, "ALEC");
+    SET_COURSE_RECORDS(kVenueGaribaldi, 4, 30000, 50000, 24000, "JASHA");
+    SET_COURSE_RECORDS(kVenueSnowdream, 0, 17500, 200000, 17500, "VIKI");
+    SET_COURSE_RECORDS(kVenueSnowdream, 1, 19000, 125000, 17500, "CAT");
+    SET_COURSE_RECORDS(kVenueSnowdream, 2, 21000, 100000, 17500, "NAOMI");
+    SET_COURSE_RECORDS(kVenueSnowdream, 3, 23000, 75000, 17500, "AKIRA K");
+    SET_COURSE_RECORDS(kVenueSnowdream, 4, 25000, 60000, 17500, "KAHN");
+    SET_COURSE_RECORDS(kVenueMesablanca, 0, 20000, 250000, 22500, "EASE3");
+    SET_COURSE_RECORDS(kVenueMesablanca, 1, 21000, 225000, 22500, "FRESHG");
+    SET_COURSE_RECORDS(kVenueMesablanca, 2, 23500, 165000, 22500, "EVB");
+    SET_COURSE_RECORDS(kVenueMesablanca, 3, 25000, 155000, 22500, "MAKAYLA");
+    SET_COURSE_RECORDS(kVenueMesablanca, 4, 27000, 125000, 22500, "TRACY");
+    SET_COURSE_RECORDS(kVenueAlaska, 0, 29500, 300000, 29500, "BORANATOR");
+    SET_COURSE_RECORDS(kVenueAlaska, 1, 30500, 285000, 29500, "SITO");
+    SET_COURSE_RECORDS(kVenueAlaska, 2, 31500, 225000, 29500, "LVT SWEET");
+    SET_COURSE_RECORDS(kVenueAlaska, 3, 33000, 175000, 29500, "BUCKNER");
+    SET_COURSE_RECORDS(kVenueAlaska, 4, 34500, 150000, 29500, "CHAISE");
+    SET_COURSE_RECORDS(kVenuePipedream, 0, 7711, 400000, 7711, "ANNIE");
+    SET_COURSE_RECORDS(kVenuePipedream, 1, 7712, 350000, 7711, "THE PLUM");
+    SET_COURSE_RECORDS(kVenuePipedream, 2, 7713, 275000, 7711, "TAZ");
+    SET_COURSE_RECORDS(kVenuePipedream, 3, 7714, 240000, 7711, "TBJ");
+    SET_COURSE_RECORDS(kVenuePipedream, 4, 7715, 225000, 7711, "SPINTACK");
+    SET_COURSE_RECORDS(kVenueTokyoMegaplex, 0, 25000, 150000, 27000, "LIL LAR");
+    SET_COURSE_RECORDS(kVenueTokyoMegaplex, 1, 26500, 100000, 27000, "SPB");
+    SET_COURSE_RECORDS(kVenueTokyoMegaplex, 2, 28000, 80000, 27000, "JD");
+    SET_COURSE_RECORDS(kVenueTokyoMegaplex, 3, 30000, 65000, 27000, "LB");
+    SET_COURSE_RECORDS(kVenueTokyoMegaplex, 4, 32000, 50000, 27000, "TBBJ");
+    SET_COURSE_RECORDS(kVenueElysiumAlps, 0, 32500, 250000, 34500, "HYCO");
+    SET_COURSE_RECORDS(kVenueElysiumAlps, 1, 34000, 215000, 34500, "CONOR");
+    SET_COURSE_RECORDS(kVenueElysiumAlps, 2, 35500, 185000, 34500, "CHUCKY");
+    SET_COURSE_RECORDS(kVenueElysiumAlps, 3, 37000, 100000, 34500, "NATZ");
+    SET_COURSE_RECORDS(kVenueElysiumAlps, 4, 38500, 65000, 34500, "LUCAS");
+    SET_COURSE_RECORDS(kVenueAlohaIceJam, 0, 15500, 175000, 16500, "YOURPAL");
+    SET_COURSE_RECORDS(kVenueAlohaIceJam, 1, 17000, 160000, 16500, "JJ");
+    SET_COURSE_RECORDS(kVenueAlohaIceJam, 2, 18000, 100000, 16500, "SMURRAY");
+    SET_COURSE_RECORDS(kVenueAlohaIceJam, 3, 19500, 80000, 16500, "ABBEY");
+    SET_COURSE_RECORDS(kVenueAlohaIceJam, 4, 21000, 75000, 16500, "TOAD");
+    SET_COURSE_RECORDS(kVenueBigAirDome, 0, 7711, 200000, 7711, "PRETTYBOY");
+    SET_COURSE_RECORDS(kVenueBigAirDome, 1, 7712, 190000, 7711, "JESTER");
+    SET_COURSE_RECORDS(kVenueBigAirDome, 2, 7713, 180000, 7711, "SILVERSRF");
+    SET_COURSE_RECORDS(kVenueBigAirDome, 3, 7714, 170000, 7711, "SICKBOY");
+    SET_COURSE_RECORDS(kVenueBigAirDome, 4, 7715, 160000, 7711, "NEOPOLITN");
+    SET_COURSE_RECORDS(kVenueMerquryCity, 0, 27000, 200000, 27500, "QUANTUM");
+    SET_COURSE_RECORDS(kVenueMerquryCity, 1, 28000, 150000, 27500, "WHARGOUL");
+    SET_COURSE_RECORDS(kVenueMerquryCity, 2, 29500, 120000, 27500, "JOSH");
+    SET_COURSE_RECORDS(kVenueMerquryCity, 3, 30500, 75000, 27500, "PJ");
+    SET_COURSE_RECORDS(kVenueMerquryCity, 4, 32000, 50000, 27500, "MADELEINE");
+    SET_COURSE_RECORDS(kVenueUntracked, 0, 7711, 200000, 7711, "BOB");
+    SET_COURSE_RECORDS(kVenueUntracked, 1, 7712, 160000, 7711, "AIR JER");
+    SET_COURSE_RECORDS(kVenueUntracked, 2, 7713, 140000, 7711, "RIPPER");
+    SET_COURSE_RECORDS(kVenueUntracked, 3, 7714, 120000, 7711, "RIDESGOOD");
+    SET_COURSE_RECORDS(kVenueUntracked, 4, 7715, 100000, 7711, "YAKBAR");
+    Options.OpenCourses =
+        (1 << kVenueGaribaldi) | (1 << kVenueSnowdream) | (1 << kVenueElysiumAlps) | (1 << kVenueTrickTutorial);
+    Options.OpenRiders = (1 << kFrontEndRiderOrder[0]) | (1 << kFrontEndRiderOrder[1]) |
+                         (1 << kFrontEndRiderOrder[2]) | (1 << kFrontEndRiderOrder[3]);
+    NextScreen = NEXT_FRONT_END;
+    ReplayFile = 0;
+    for (int i = 0; i < RIDER_COUNT; i++) {
         for (int j = 0; j < 13; j++) {
-            Options.RiderProgress[i].Bests.Unknown38[j] = 0;
-            Options.RiderProgress[i].UnknownFC[j] = -1;
-            Options.RiderProgress[i].Unknown130[j] = -1;
+            Options.RiderProgress[i].Bests.TimesRidden[j] = 0;
+            Options.RiderProgress[i].BestRaceTimes[j] = -1;
+            Options.RiderProgress[i].BestShowoffScores[j] = -1;
         }
-        Options.RiderProgress[i].Bests.Unknown00[0].Value = 0;
-        Options.RiderProgress[i].Bests.Unknown00[0].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.Unknown00[1].Value = 0;
-        Options.RiderProgress[i].Bests.Unknown00[1].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.Unknown00[2].Value = 0;
-        Options.RiderProgress[i].Bests.Unknown00[2].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.Unknown00[3].Value = 0;
-        Options.RiderProgress[i].Bests.Unknown00[3].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.Unknown20[0].Value = 0.0f;
-        Options.RiderProgress[i].Bests.Unknown20[0].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.Unknown20[1].Value = 0.0f;
-        Options.RiderProgress[i].Bests.Unknown20[1].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.Unknown20[2].Value = 0.0f;
-        Options.RiderProgress[i].Bests.Unknown20[2].Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.MostFrags.Value = 0;
+        Options.RiderProgress[i].Bests.MostFrags.Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.MostWipeouts.Value = 0;
+        Options.RiderProgress[i].Bests.MostWipeouts.Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.MostTricks.Value = 0;
+        Options.RiderProgress[i].Bests.MostTricks.Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.MostUberTricks.Value = 0;
+        Options.RiderProgress[i].Bests.MostUberTricks.Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.LongestTimes[0].Value = 0.0f;
+        Options.RiderProgress[i].Bests.LongestTimes[0].Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.LongestTimes[1].Value = 0.0f;
+        Options.RiderProgress[i].Bests.LongestTimes[1].Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.LongestTimes[2].Value = 0.0f;
+        Options.RiderProgress[i].Bests.LongestTimes[2].Track = COURSE_NONE;
     }
     takeSoundOptions();
     applyOptions();
     Roster.Difficulty = kDifficultyEasy;
-    Unknown3714[0] = 0;
-    Unknown0004 = 0;
-    func_00166C70();
+    VideoPath[0] = 0;
+    HasVideo = 0;
+    resetTrickBooks();
 }
 #endif
 
@@ -595,13 +330,13 @@ INCLUDE_ASM("main/gamedata", getRecords__9cGameDataii);
 tRecordTable* cGameData::getRecords(int which, int index)
 {
     if (which == kRecordList_Race) {
-        return &Options.CourseRecords[index].A;
+        return &Options.CourseRecords[index].Race;
     }
     if (which == kRecordList_Showoff) {
-        return &Options.CourseRecords[index].B;
+        return &Options.CourseRecords[index].Showoff;
     }
     if (which == kRecordList_TimedRace) {
-        return &Options.CourseRecords[index].C;
+        return &Options.CourseRecords[index].TimedRace;
     }
     return 0;
 }
@@ -609,36 +344,36 @@ tRecordTable* cGameData::getRecords(int which, int index)
 
 INCLUDE_ASM("main/gamedata", getRankName__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::getRankName(int n)
+const unsigned short* cGameData::getRankName(int rank)
 {
-    if (n == 0) {
+    if (rank == 0) {
         return getText(kCharStatus0);
     }
-    if (n == 1) {
+    if (rank == 1) {
         return getText(kCharStatus1);
     }
-    if (n == 2) {
+    if (rank == 2) {
         return getText(kCharStatus2);
     }
-    if (n == 3) {
+    if (rank == 3) {
         return getText(kCharStatus3);
     }
-    if (n == 4) {
+    if (rank == 4) {
         return getText(kCharStatus4);
     }
-    if (n == 5) {
+    if (rank == 5) {
         return getText(kCharStatus5);
     }
-    if (n == 6) {
+    if (rank == 6) {
         return getText(kCharStatus6);
     }
-    if (n == 7) {
+    if (rank == 7) {
         return getText(kCharStatus7);
     }
-    if (n == 8) {
+    if (rank == 8) {
         return getText(kCharStatus8);
     }
-    if (n == 9) {
+    if (rank == 9) {
         return getText(kCharStatus9);
     }
     return 0;
@@ -649,7 +384,7 @@ INCLUDE_ASM("main/gamedata", getHeat__9cGameData);
 #ifdef SKIP_ASM
 unsigned short cGameData::getHeat()
 {
-    return static_cast<unsigned short>(Roster.Unknown330);
+    return static_cast<unsigned short>(Roster.HeatAndCourse);
 }
 #endif
 
@@ -664,19 +399,19 @@ void cGameData::setupSlot(int slot, int id, int rider)
         }
     }
     if (getLastRider(id) != rider) {
-        Slots[slot].Unknown1C = Options.Records[rider];
+        Slots[slot].Setup = Options.Records[rider];
     } else {
-        Slots[slot].Unknown1C = Slots[slot].Unknown30;
+        Slots[slot].Setup = Slots[slot].LastSetup;
     }
     if (id >= 0) {
         Slots[slot].Id = id;
     }
-    Slots[slot].Info = reinterpret_cast<tRiderSetup*>(&Slots[slot].Unknown1C);
+    Slots[slot].Info = &Slots[slot].Setup;
     Slots[slot].Progress = &Options.RiderProgress[rider];
     Slots[slot].PadConfig = Options.Settings.PadConfigs[id];
     Slots[slot].Name = Options.PlayerNames[slot];
-    Slots[slot].Unknown10 = 0;
-    Unknown320C.init(&Slots[slot]);
+    Slots[slot].NewTricks = 0;
+    Circuit.init(&Slots[slot]);
     setupStatPoints();
 }
 #endif
@@ -696,10 +431,10 @@ INCLUDE_ASM("main/gamedata", saveRecords__9cGameData);
 // Copies each rider's record from the slot of the first player using it back into the saved records.
 void cGameData::saveRecords()
 {
-    int players[12];
-    tAIUnknownRecord14* records[12];
+    int players[RIDER_COUNT];
+    tRiderSetup* records[RIDER_COUNT];
     int i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < RIDER_COUNT; i++) {
         players[i] = 4;
         records[i] = 0;
     }
@@ -708,16 +443,16 @@ void cGameData::saveRecords()
             int rider = Slots[i].Info->Rider;
             if (Slots[i].Id < players[rider]) {
                 players[rider] = Slots[i].Id;
-                records[rider] = &Slots[i].Unknown1C;
+                records[rider] = &Slots[i].Setup;
             }
         }
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < RIDER_COUNT; i++) {
         if (players[i] != 4) {
-            if (MEM_checksum(&Options.Records[i], sizeof(tAIUnknownRecord14))
-                != MEM_checksum(records[i], sizeof(tAIUnknownRecord14))) {
+            if (MEM_checksum(&Options.Records[i], sizeof(tRiderSetup))
+                != MEM_checksum(records[i], sizeof(tRiderSetup))) {
                 Options.Records[i] = *records[i];
-                HasUnsavedChanges = 1;
+                HasUnsavedChanges = true;
             }
         }
     }
@@ -741,10 +476,10 @@ void cGameData::setupRoster()
     }
     saveRecords();
     for (i = 0; i < 4; i++) {
-        Slots[i].Unknown08 = Slots[i].Id;
-        Slots[i].Unknown30 = Slots[i].Unknown1C;
+        Slots[i].LastId = Slots[i].Id;
+        Slots[i].LastSetup = Slots[i].Setup;
     }
-    Roster.Unknown328 = BXrand();
+    Roster.AIRandomSeed = BXrand();
     Roster.RandomSeed = BXrand();
 }
 #endif
@@ -757,82 +492,82 @@ void cGameData::func_00163AA8()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163AB0__9cGameData);
+INCLUDE_ASM("main/gamedata", chooseNextScreen__9cGameData);
 #ifdef SKIP_ASM
-void cGameData::func_00163AB0()
+void cGameData::chooseNextScreen()
 {
     if (Roster.Mode == kGameModeCircuitRace || Roster.Mode == kGameModeCircuitShowoff) {
-        Unknown3260 = Unknown320C.nextRace();
+        NextScreen = Circuit.nextRace();
     } else {
         if (Roster.Mode == kGameModeLesson) {
             Roster.Mode = kGameModeCircuitRace;
         }
-        Unknown3260 = tUnknown3260_2;
+        NextScreen = NEXT_FRONT_END;
     }
     setupStatPoints();
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163B10__11tRiderSetupi);
+INCLUDE_ASM("main/gamedata", isRiderOpen__9cGameDatai);
 #ifdef SKIP_ASM
-int tRiderSetup::func_00163B10(int bit)
+int cGameData::isRiderOpen(int rider)
 {
     if (gCheatUnlockAll) {
         return 1;
     }
-    return (Outfit >> bit) & 1;
+    return (Options.OpenRiders >> rider) & 1;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163B38__9cGameDatai);
+INCLUDE_ASM("main/gamedata", isCourseExcluded__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00163B38(int bit)
+int cGameData::isCourseExcluded(int course)
 {
     int masks[10] = {0x400, 0x400, 0x4C0, 0x480, 0x4C0, 0x4C0, 0x1FF, 0x4C0, 0x400, 0};
-    return (masks[Roster.Mode] >> bit) & 1;
+    return (masks[Roster.Mode] >> course) & 1;
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", isCourseOpen__9cGameDataii);
 #ifdef SKIP_ASM
-bool cGameData::isCourseOpen(int mode, int index)
+bool cGameData::isCourseOpen(int mode, int course)
 {
     int masks[10] = {0xFFFFFBFF, 0xFFFFFBFF, 0xFFFFFB3F, 0xFFFFFB7F, 0xFFFFFB3F,
                      0xFFFFFB3F, 0xFFFFFE00, 0xFFFFFB3F, 0xFFFFFBFF, 0xFFFFFFFF};
     if (gCheatUnlockAll) {
-        return (masks[mode] >> index) & 1;
+        return (masks[mode] >> course) & 1;
     }
-    if (mode - 4 < 3U) {
-        if (index == 10) {
+    if (mode >= kGameModeCircuitRace && mode <= kGameModeLesson) {
+        if (course == kVenueTrickTutorial) {
             return 1;
         }
         if (Slots[0].Id < 0) {
             return 0;
         }
         if (mode == kGameModeCircuitRace) {
-            return Slots[0].Progress->Unknown24[index].C;
+            return Slots[0].Progress->Courses[course].IsRaceOpen;
         }
-        return Slots[0].Progress->Unknown24[index].D;
+        return Slots[0].Progress->Courses[course].IsShowoffOpen;
     }
-    return (Options.OpenCourses & (1 << index) & masks[mode]) != 0;
+    return (Options.OpenCourses & (1 << course) & masks[mode]) != 0;
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", isThisCourseOpen__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::isThisCourseOpen(int which)
+int cGameData::isThisCourseOpen(int mode)
 {
     if (gCheatUnlockAll) {
         return 1;
     }
-    if (which - 4 < 2U) {
+    if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         if (Slots[0].Id < 0) {
             return 0;
         }
-        if (which == 4) {
-            return Slots[0].Progress->Unknown24[Roster.Course].C;
+        if (mode == kGameModeCircuitRace) {
+            return Slots[0].Progress->Courses[Roster.Course].IsRaceOpen;
         }
-        return Slots[0].Progress->Unknown24[Roster.Course].D;
+        return Slots[0].Progress->Courses[Roster.Course].IsShowoffOpen;
     }
     return 1;
 }
@@ -840,23 +575,23 @@ int cGameData::isThisCourseOpen(int which)
 
 INCLUDE_ASM("main/gamedata", hasBoard__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::hasBoard(int id, int bit)
+int cGameData::hasBoard(int id, int board)
 {
     if (gCheatUnlockAll) {
         return 1;
     }
-    return (Slots[findSlot(id)].Progress->Unknown58 >> bit) & 1;
+    return (Slots[findSlot(id)].Progress->OpenBoards >> board) & 1;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", hasBody__9cGameDataii);
+INCLUDE_ASM("main/gamedata", hasOutfit__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::hasBody(int id, int bit)
+int cGameData::hasOutfit(int id, int outfit)
 {
     if (gCheatUnlockAll) {
         return 1;
     }
-    return (Slots[findSlot(id)].Progress->Unknown5C >> bit) & 1;
+    return (Slots[findSlot(id)].Progress->OpenOutfits >> outfit) & 1;
 }
 #endif
 
@@ -871,18 +606,18 @@ int cGameData::isSingleEvent()
 
 INCLUDE_ASM("main/gamedata", getMedal__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::getMedal(int mode, int index)
+int cGameData::getMedal(int mode, int course)
 {
     if (Slots[0].Id < 0) {
         return kMedalNone;
     }
     if (mode == kGameModeCircuitRace) {
-        return Slots[0].Progress->Unknown24[index].B;
+        return Slots[0].Progress->Courses[course].RaceMedal;
     }
     if (mode != kGameModeCircuitShowoff) {
         return kMedalNone;
     }
-    return Slots[0].Progress->Unknown24[index].A;
+    return Slots[0].Progress->Courses[course].ShowoffMedal;
 }
 #endif
 
@@ -892,40 +627,40 @@ void cGameData::resetRider(int id)
 {
     int index = findSlot(id);
     resetProgress(Slots[index].Info->Rider);
-    Slots[index].Unknown1C = Options.Records[Slots[index].Info->Rider];
+    Slots[index].Setup = Options.Records[Slots[index].Info->Rider];
     setupStatPoints();
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163F08__11tRiderSetup);
+INCLUDE_ASM("main/gamedata", hasVideo__9cGameData);
 #ifdef SKIP_ASM
-int tRiderSetup::func_00163F08()
+int cGameData::hasVideo()
 {
-    return Unknown04;
+    return HasVideo;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163F10__9cGameDataPCc);
+INCLUDE_ASM("main/gamedata", setVideoPath__9cGameDataPCc);
 #ifdef SKIP_ASM
-void cGameData::func_00163F10(const char* name)
+void cGameData::setVideoPath(const char* name)
 {
-    libc__strcpy_newlib_(Unknown3714, name);
+    libc__strcpy_newlib_(VideoPath, name);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163F18__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getTrickBook__9cGameDatai);
 #ifdef SKIP_ASM
-int* cGameData::func_00163F18(int id)
+tTrickBook* cGameData::getTrickBook(int id)
 {
-    return &Slots[findSlot(id)].Progress->Unknown14;
+    return &Slots[findSlot(id)].Progress->TrickBook;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163F50__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getNewTricks__9cGameDatai);
 #ifdef SKIP_ASM
-int* cGameData::func_00163F50(int id)
+int* cGameData::getNewTricks(int id)
 {
-    return &Slots[findSlot(id)].Unknown10;
+    return &Slots[findSlot(id)].NewTricks;
 }
 #endif
 
@@ -933,7 +668,7 @@ INCLUDE_ASM("main/gamedata", countNew__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::countNew(int id)
 {
-    unsigned int bits = Slots[findSlot(id)].Unknown10;
+    unsigned int bits = Slots[findSlot(id)].NewTricks;
     int count = 0;
     while (bits) {
         count += bits & 1;
@@ -951,39 +686,39 @@ tRiderProgress* cGameData::getProgress(int id)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", isPageComplete__11tRiderSetupi);
+INCLUDE_ASM("main/gamedata", isPageComplete__10tTrickBooki);
 #ifdef SKIP_ASM
-int tRiderSetup::isPageComplete(int count)
+int tTrickBook::isPageComplete(int page)
 {
-    return countDoneOnPage(count) == getPageSize(count);
+    return countDoneOnPage(page) == getPageSize(page);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", countCompletePages__11tRiderSetup);
+INCLUDE_ASM("main/gamedata", countCompletePages__10tTrickBook);
 #ifdef SKIP_ASM
-int tRiderSetup::countCompletePages()
+int tTrickBook::countCompletePages()
 {
-    int i = 0;
-    while (isPageComplete(i)) {
-        i++;
+    int page = 0;
+    while (isPageComplete(page)) {
+        page++;
     }
-    return i;
+    return page;
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", getPage__Fi);
 #ifdef SKIP_ASM
-int getPage(int count)
+int getPage(int trick)
 {
-    if (count < 5) {
+    if (trick < 5) {
         return 0;
-    } else if (count < 10) {
+    } else if (trick < 10) {
         return 1;
-    } else if (count < 15) {
+    } else if (trick < 15) {
         return 2;
-    } else if (count < 20) {
+    } else if (trick < 20) {
         return 3;
-    } else if (count <= 24) {
+    } else if (trick <= 24) {
         return 4;
     }
     return 5;
@@ -992,7 +727,7 @@ int getPage(int count)
 
 INCLUDE_ASM("main/gamedata", getPageSize__Fi);
 #ifdef SKIP_ASM
-int getPageSize(int count)
+int getPageSize(int page)
 {
     return 5;
 }
@@ -1000,9 +735,9 @@ int getPageSize(int count)
 
 INCLUDE_ASM("main/gamedata", getFirstOfPage__Fi);
 #ifdef SKIP_ASM
-int getFirstOfPage(int count)
+int getFirstOfPage(int page)
 {
-    switch (count) {
+    switch (page) {
     case 0:
         return 0;
     case 1:
@@ -1023,40 +758,40 @@ int getFirstOfPage(int count)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", countDoneOnPage__11tRiderSetupi);
+INCLUDE_ASM("main/gamedata", countDoneOnPage__10tTrickBooki);
 #ifdef SKIP_ASM
-int tRiderSetup::countDoneOnPage(int count)
+int tTrickBook::countDoneOnPage(int page)
 {
-    int n = 0;
-    for (int i = 0; i < getPageSize(count); i++) {
-        if (isDone(i + getFirstOfPage(count))) {
-            n++;
+    int done = 0;
+    for (int i = 0; i < getPageSize(page); i++) {
+        if (isDone(i + getFirstOfPage(page))) {
+            done++;
         }
     }
-    return n;
+    return done;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", getFirstNotDone__11tRiderSetup);
+INCLUDE_ASM("main/gamedata", getFirstNotDone__10tTrickBook);
 #ifdef SKIP_ASM
-int tRiderSetup::getFirstNotDone()
+int tTrickBook::getFirstNotDone()
 {
-    int i = 0;
+    int trick = 0;
     do {
-        if (!isDone(i)) {
-            return i;
+        if (!isDone(trick)) {
+            return trick;
         }
-        i++;
-    } while (i < 30);
+        trick++;
+    } while (trick < 30);
     return -1;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", isDone__11tRiderSetupi);
+INCLUDE_ASM("main/gamedata", isDone__10tTrickBooki);
 #ifdef SKIP_ASM
-int tRiderSetup::isDone(int bit)
+int tTrickBook::isDone(int trick)
 {
-    if (!((Unknown08 >> bit) & 1) && !((Unknown04 >> bit) & 1)) {
+    if (!((Done >> trick) & 1) && !((Unknown04 >> trick) & 1)) {
         return 0;
     }
     return 1;
@@ -1067,16 +802,16 @@ INCLUDE_ASM("main/gamedata", countPlayers__9cGameData);
 #ifdef SKIP_ASM
 int cGameData::countPlayers()
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 4; i++) {
         int slot = findSlot(i);
         if (slot >= 0) {
             if (Slots[slot].Info) {
-                n++;
+                count++;
             }
         }
     }
-    return n;
+    return count;
 }
 #endif
 
@@ -1114,8 +849,8 @@ int cGameData::raiseStat(int id, int stat)
         CurrentStats[index][stat]++;
         Slots[index].Progress->Stats[stat]++;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum; the match needs the name (97.1% without).
-        float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
+        // The points left and then the stat, as parts of their maximum; the match needs the name.
+        float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
         Slots[index].Progress->ScaledStats[stat] = static_cast<int>(ratio * gRiderRecords[rider].StatScale[stat]);
@@ -1135,8 +870,8 @@ int cGameData::lowerStat(int id, int stat)
         CurrentStats[index][stat]--;
         Slots[index].Progress->Stats[stat]--;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum; the match needs the name (98.3% without).
-        float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
+        // The points left and then the stat, as parts of their maximum; the match needs the name.
+        float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
         Slots[index].Progress->ScaledStats[stat] = static_cast<int>(ratio * gRiderRecords[rider].StatScale[stat]);
@@ -1155,8 +890,8 @@ INCLUDE_ASM("main/gamedata", getStats__9cGameDataiP10tRiderStat);
 void cGameData::getStats(int id, tRiderStat* stats)
 {
     int index = findSlot(id);
-    tRiderSetup* info = Slots[index].Info;
-    fillStats(&Slots[index], &gBoardInfo[info->Rider][info->Board], stats);
+    tRiderSetup* setup = Slots[index].Info;
+    fillStats(&Slots[index], &gBoardInfo[setup->Rider][setup->Board], stats);
 }
 #endif
 
@@ -1173,8 +908,8 @@ INCLUDE_ASM("main/gamedata", getRankTextId__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getRankTextId(int id)
 {
-    tRiderProgress* extra = Slots[findSlot(id)].Progress;
-    int total = extra->Unknown04 + extra->Unknown08;
+    tRiderProgress* progress = Slots[findSlot(id)].Progress;
+    int total = progress->RacePoints + progress->ShowoffPoints;
     if (total >= 240) {
         return kCharStatus0;
     }
@@ -1222,8 +957,8 @@ INCLUDE_ASM("main/gamedata", getRank__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getRank(int id)
 {
-    tRiderProgress* extra = Slots[findSlot(id)].Progress;
-    int total = extra->Unknown04 + extra->Unknown08;
+    tRiderProgress* progress = Slots[findSlot(id)].Progress;
+    int total = progress->RacePoints + progress->ShowoffPoints;
     if (total >= 240) {
         return 0;
     }
@@ -1295,7 +1030,7 @@ char* cGameData::setPlayerName(int id, const char* name)
     }
     while (*name) {
         if (*dest != *name) {
-            HasUnsavedChanges = 1;
+            HasUnsavedChanges = true;
         }
         *dest = *name;
         name++;
@@ -1316,16 +1051,16 @@ INCLUDE_ASM("main/gamedata", getSlotBoardTextureId__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getSlotBoardTextureId(int id)
 {
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return getBoardTextureId(info->Rider, info->Board);
+    tRiderSetup* setup = Slots[findSlot(id)].Info;
+    return getBoardTextureId(setup->Rider, setup->Board);
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", getSlotBoardTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::getSlotBoardTextureId(int id, int value)
+int cGameData::getSlotBoardTextureId(int id, int board)
 {
-    return getBoardTextureId(Slots[findSlot(id)].Info->Rider, value);
+    return getBoardTextureId(Slots[findSlot(id)].Info->Rider, board);
 }
 #endif
 
@@ -1333,16 +1068,16 @@ INCLUDE_ASM("main/gamedata", getSlotSuitTextureId__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getSlotSuitTextureId(int id)
 {
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return getSuitTextureId(info->Rider, info->Outfit);
+    tRiderSetup* setup = Slots[findSlot(id)].Info;
+    return getSuitTextureId(setup->Rider, setup->Outfit);
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", getSlotSuitTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::getSlotSuitTextureId(int id, int value)
+int cGameData::getSlotSuitTextureId(int id, int outfit)
 {
-    return getSuitTextureId(Slots[findSlot(id)].Info->Rider, value);
+    return getSuitTextureId(Slots[findSlot(id)].Info->Rider, outfit);
 }
 #endif
 
@@ -1350,16 +1085,16 @@ INCLUDE_ASM("main/gamedata", getSlotBodyModelId__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getSlotBodyModelId(int id)
 {
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return getBodyModelId(info->Rider, info->Outfit);
+    tRiderSetup* setup = Slots[findSlot(id)].Info;
+    return getBodyModelId(setup->Rider, setup->Outfit);
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", getSlotBodyModelId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::getSlotBodyModelId(int id, int value)
+int cGameData::getSlotBodyModelId(int id, int outfit)
 {
-    return getBodyModelId(Slots[findSlot(id)].Info->Rider, value);
+    return getBodyModelId(Slots[findSlot(id)].Info->Rider, outfit);
 }
 #endif
 
@@ -1367,16 +1102,16 @@ INCLUDE_ASM("main/gamedata", getSlotHeadTextureId__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getSlotHeadTextureId(int id)
 {
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return getHeadTextureId(info->Rider, info->Outfit);
+    tRiderSetup* setup = Slots[findSlot(id)].Info;
+    return getHeadTextureId(setup->Rider, setup->Outfit);
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", getSlotHeadTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::getSlotHeadTextureId(int id, int value)
+int cGameData::getSlotHeadTextureId(int id, int outfit)
 {
-    return getHeadTextureId(Slots[findSlot(id)].Info->Rider, value);
+    return getHeadTextureId(Slots[findSlot(id)].Info->Rider, outfit);
 }
 #endif
 
@@ -1384,32 +1119,32 @@ INCLUDE_ASM("main/gamedata", getSlotHeadModelId__9cGameDatai);
 #ifdef SKIP_ASM
 int cGameData::getSlotHeadModelId(int id)
 {
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return getHeadModelId(info->Rider, info->Outfit);
+    tRiderSetup* setup = Slots[findSlot(id)].Info;
+    return getHeadModelId(setup->Rider, setup->Outfit);
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", getSlotHeadModelId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::getSlotHeadModelId(int id, int value)
+int cGameData::getSlotHeadModelId(int id, int outfit)
 {
-    return getHeadModelId(Slots[findSlot(id)].Info->Rider, value);
+    return getHeadModelId(Slots[findSlot(id)].Info->Rider, outfit);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", getBody__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getOutfit__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::getBody(int id)
+int cGameData::getOutfit(int id)
 {
     return Slots[findSlot(id)].Info->Outfit;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", setBody__9cGameDataii);
+INCLUDE_ASM("main/gamedata", setOutfit__9cGameDataii);
 #ifdef SKIP_ASM
-void cGameData::setBody(int id, int value)
+void cGameData::setOutfit(int id, int outfit)
 {
-    Slots[findSlot(id)].Info->Outfit = value;
+    Slots[findSlot(id)].Info->Outfit = outfit;
 }
 #endif
 
@@ -1423,9 +1158,9 @@ int cGameData::getBoard(int id)
 
 INCLUDE_ASM("main/gamedata", setBoard__9cGameDataii);
 #ifdef SKIP_ASM
-void cGameData::setBoard(int id, int value)
+void cGameData::setBoard(int id, int board)
 {
-    Slots[findSlot(id)].Info->Board = value;
+    Slots[findSlot(id)].Info->Board = board;
 }
 #endif
 
@@ -1441,23 +1176,23 @@ INCLUDE_ASM("main/gamedata", func_00164EF8__9cGameDataii);
 #ifdef SKIP_ASM
 void cGameData::func_00164EF8(int id, int value)
 {
-    Slots[findSlot(id)].Info->Unknown08 = value;
+    Slots[findSlot(id)].Info->Unknown08 = static_cast<tEntryValue>(value);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164F40__9cGameDatai);
+INCLUDE_ASM("main/gamedata", isGoofy__9cGameDatai);
 #ifdef SKIP_ASM
-bool cGameData::func_00164F40(int id)
+bool cGameData::isGoofy(int id)
 {
-    return Slots[findSlot(id)].Info->Unknown04;
+    return Slots[findSlot(id)].Info->IsGoofy;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164F78__9cGameDataib);
+INCLUDE_ASM("main/gamedata", setGoofy__9cGameDataib);
 #ifdef SKIP_ASM
-void cGameData::func_00164F78(int id, bool value)
+void cGameData::setGoofy(int id, bool value)
 {
-    Slots[findSlot(id)].Info->Unknown04 = value;
+    Slots[findSlot(id)].Info->IsGoofy = value;
 }
 #endif
 
@@ -1475,13 +1210,13 @@ void cGameData::endRace()
             }
         }
     }
-    Unknown320C.func_0016BCB0();
+    Circuit.endRace();
     setupStatPoints();
     for (i = 0; i < 4; i++) {
-        if (Slots[i].Unknown10) {
-            HasUnsavedChanges = 1;
+        if (Slots[i].NewTricks) {
+            HasUnsavedChanges = true;
         }
-        Slots[i].Unknown10 = 0;
+        Slots[i].NewTricks = 0;
     }
     for (i = 0; i < 5; i++) {
         gBeatenRecords[i].Rider = -1;
@@ -1493,18 +1228,18 @@ void cGameData::endRace()
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
         for (i = 0; i < Roster.Count; i++) {
-            int index = Unknown3264.Order[i];
+            int index = Results.Order[i];
             tRosterEntry* rider = &Roster.Entries[index];
             if (rider->SlotId >= 0) {
                 int slot = findSlot(rider->SlotId);
                 libc__strcpy_newlib_(entry.Name, getPlayerName(rider->SlotId));
                 entry.Rider = Slots[slot].Info->Rider;
                 tRecordEntry* added =
-                    insertRecord(&record->B, Unknown3264.Records[index].Unknown7C, &entry);
+                    insertRecord(&record->Showoff, Results.Records[index].TotalPoints, &entry);
                 if (added) {
                     gBeatenRecords[count].Rider = rider->SlotId;
                     gBeatenRecords[count].Kind = kRecordList_Showoff;
-                    gBeatenRecords[count].Part = &record->B;
+                    gBeatenRecords[count].Part = &record->Showoff;
                     gBeatenRecords[count].Entry = added;
                     count++;
                 }
@@ -1514,17 +1249,17 @@ void cGameData::endRace()
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
         for (i = 0; i < Roster.Count; i++) {
-            int index = Unknown3264.Order[i];
+            int index = Results.Order[i];
             tRosterEntry* rider = &Roster.Entries[index];
             if (rider->SlotId >= 0) {
                 int slot = findSlot(rider->SlotId);
                 libc__strcpy_newlib_(entry.Name, getPlayerName(rider->SlotId));
                 entry.Rider = Slots[slot].Info->Rider;
-                tRecordEntry* added = insertRecord(&record->A, Unknown3264.Unknown18[index], &entry);
+                tRecordEntry* added = insertRecord(&record->Race, Results.FinishTimes[index], &entry);
                 if (added) {
                     gBeatenRecords[count].Rider = rider->SlotId;
                     gBeatenRecords[count].Kind = kRecordList_Race;
-                    gBeatenRecords[count].Part = &record->A;
+                    gBeatenRecords[count].Part = &record->Race;
                     gBeatenRecords[count].Entry = added;
                     count++;
                 }
@@ -1532,16 +1267,16 @@ void cGameData::endRace()
         }
         break;
     case kGameModePracticeTimedRace: {
-        int index = Unknown3264.Order[0];
+        int index = Results.Order[0];
         tRosterEntry* rider = &Roster.Entries[index];
         int slot = findSlot(rider->SlotId);
         libc__strcpy_newlib_(entry.Name, getPlayerName(rider->SlotId));
         entry.Rider = Slots[slot].Info->Rider;
-        tRecordEntry* added = insertRecord(&record->C, Unknown3264.Unknown18[index], &entry);
+        tRecordEntry* added = insertRecord(&record->TimedRace, Results.FinishTimes[index], &entry);
         if (added) {
             gBeatenRecords[count].Rider = rider->SlotId;
             gBeatenRecords[count].Kind = kRecordList_TimedRace;
-            gBeatenRecords[count].Part = &record->C;
+            gBeatenRecords[count].Part = &record->TimedRace;
             gBeatenRecords[count].Entry = added;
             count++;
         }
@@ -1549,7 +1284,7 @@ void cGameData::endRace()
     }
     }
     if (count > 0) {
-        HasUnsavedChanges = 1;
+        HasUnsavedChanges = true;
     }
 }
 #endif
@@ -1565,8 +1300,8 @@ void cGameData::clearNew(int id)
     if (Slots[i].Id < 0) {
         return;
     }
-    Slots[i].Progress->Unknown1C &= ~Slots[i].Unknown10;
-    Slots[i].Unknown10 = 0;
+    Slots[i].Progress->TrickBook.Done &= ~Slots[i].NewTricks;
+    Slots[i].NewTricks = 0;
 }
 #endif
 
@@ -1575,15 +1310,15 @@ INCLUDE_ASM("main/gamedata", fillStats__9cGameDataP11tPlayerSlotP10tBoardInfoP10
 void cGameData::fillStats(tPlayerSlot* slot, tBoardInfo* board, tRiderStat* stats)
 {
     int index = findSlot(slot->Id);
-    tRiderProgress* extra = slot->Progress;
+    tRiderProgress* progress = slot->Progress;
     for (int i = 0; i < 4; i++) {
         int bonus = static_cast<int>(board->Bonuses[i] * 0.1f);
-        stats[i].Unknown00 = MinStats[index][i];
-        stats[i].Unknown04 = extra->Stats[i];
+        stats[i].Min = MinStats[index][i];
+        stats[i].Current = progress->Stats[i];
         stats[i].BoardBonus = bonus;
         stats[i].Total = MaxStats[index][i] + stats[i].BoardBonus;
         if (gCheatMaxAttrib) {
-            stats[i].Unknown04 = MaxStats[index][i];
+            stats[i].Current = MaxStats[index][i];
         }
     }
 }
@@ -1593,17 +1328,17 @@ INCLUDE_ASM("main/gamedata", setupEvent__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupEvent()
 {
-    MEM_fill(&Unknown3264, 0, sizeof(Unknown3264));
+    MEM_fill(&Results, 0, sizeof(Results));
     switch (Roster.Mode) {
     case kGameModeCircuitRace:
     case kGameModeCircuitShowoff:
-        Unknown320C.setup();
+        Circuit.setup();
         break;
     case kGameModePracticeRace:
         setupRace();
         break;
     case kGameModePracticeTimedRace:
-        func_00166450();
+        setupTimedRace();
         break;
     case kGameModeLesson:
         setupPractice();
@@ -1628,15 +1363,15 @@ void cGameData::setupEvent()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", resetRecord__9cGameDataP12tRiderRecordP18tAIUnknownRecord14);
+INCLUDE_ASM("main/gamedata", resetRecord__9cGameDataP12tRiderRecordP11tRiderSetup);
 #ifdef SKIP_ASM
-void cGameData::resetRecord(tRiderRecord* src, tAIUnknownRecord14* out)
+void cGameData::resetRecord(tRiderRecord* src, tRiderSetup* out)
 {
-    out->Unknown00 = src->Unknown00;
-    out->Unknown04 = src->Unknown28;
+    out->Rider = src->Rider;
+    out->IsGoofy = src->IsGoofy;
     out->Unknown08 = src->Unknown30;
-    out->Unknown10 = static_cast<tEntryValue>(0);
-    out->Unknown0C = static_cast<tEntryValue>(0);
+    out->Board = 0;
+    out->Outfit = 0;
 }
 #endif
 
@@ -1644,7 +1379,7 @@ INCLUDE_ASM("main/gamedata", setupSingle__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupSingle()
 {
-    Roster.Unknown330 = kHeat_None;
+    Roster.HeatAndCourse = kHeat_None;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
             Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
@@ -1654,37 +1389,37 @@ void cGameData::setupSingle()
         }
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.func_00168720(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, 3);
-    gRaceOpening.func_00168B88(&Roster);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
+    gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", setupPractice__9cGameData);
 #ifdef SKIP_ASM
-// As setupSingle, but the rider starts with middling stats and none of his unlocked record.
+// As setupSingle, but the rider starts with middling stats and the first board.
 void cGameData::setupPractice()
 {
-    Roster.Unknown330 = kHeat_None;
+    Roster.HeatAndCourse = kHeat_None;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
             Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
-            int saved = Slots[i].Info->Board;
+            int savedBoard = Slots[i].Info->Board;
             Slots[i].Info->Board = 0;
-            tRiderProgress extra = *Slots[i].Progress;
+            tRiderProgress savedProgress = *Slots[i].Progress;
             Slots[i].Progress->ScaledStats[0] = 45;
             Slots[i].Progress->ScaledStats[1] = 45;
             Slots[i].Progress->ScaledStats[2] = 45;
             Slots[i].Progress->ScaledStats[3] = 45;
             setupPlayer(&Slots[i], &Roster.Entries[0]);
-            Slots[i].Info->Board = saved;
-            *Slots[i].Progress = extra;
+            Slots[i].Info->Board = savedBoard;
+            *Slots[i].Progress = savedProgress;
             break;
         }
     }
     Roster.Count = 1;
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.func_00168720(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, 3);
-    gRaceOpening.func_00168B88(&Roster);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
+    gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
 
@@ -1693,22 +1428,22 @@ INCLUDE_ASM("main/gamedata", setupRandomRoster__9cGameData);
 // Fills the roster with six riders in random order.
 void cGameData::setupRandomRoster()
 {
-    int riders[12];
-    int keys[12];
+    int riders[RIDER_COUNT];
+    int keys[RIDER_COUNT];
     int i;
-    Roster.Unknown330 = kHeat_None;
+    Roster.HeatAndCourse = kHeat_None;
     Roster.Count = 6;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < RIDER_COUNT; i++) {
         riders[i] = i;
         keys[i] = BXrand();
     }
-    SORT_shell(12, keys, riders);
+    SORT_shell(RIDER_COUNT, keys, riders);
     for (i = 0; i < Roster.Count; i++) {
         setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.func_00168720(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, 3);
-    gRaceOpening.func_00168B88(&Roster);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
+    gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
 
@@ -1717,22 +1452,22 @@ INCLUDE_ASM("main/gamedata", setupComputers__9cGameData);
 // The same with as many riders as the options ask for.
 void cGameData::setupComputers()
 {
-    int riders[12];
-    int keys[12];
+    int riders[RIDER_COUNT];
+    int keys[RIDER_COUNT];
     int i;
-    Roster.Unknown330 = kHeat_None;
-    Roster.Count = Options.Settings.Unknown16B0;
-    for (i = 0; i < 12; i++) {
+    Roster.HeatAndCourse = kHeat_None;
+    Roster.Count = Options.Settings.MaxBoarders;
+    for (i = 0; i < RIDER_COUNT; i++) {
         riders[i] = i;
         keys[i] = BXrand();
     }
-    SORT_shell(12, keys, riders);
+    SORT_shell(RIDER_COUNT, keys, riders);
     for (i = 0; i < Roster.Count; i++) {
         setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.func_00168720(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, 3);
-    gRaceOpening.func_00168B88(&Roster);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
+    gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
 
@@ -1743,10 +1478,10 @@ void cGameData::setupRace()
 {
     tRiderId riders[6];
     int slots[6];
-    tRiderProgress* extra = 0;
+    tRiderProgress* progress = 0;
     int used = 0;
     int count = 0;
-    Roster.Unknown330 = kHeat_None;
+    Roster.HeatAndCourse = kHeat_None;
     for (int i = 0; i < 6; i++) {
         riders[i] = RIDER_COUNT;
         slots[i] = -1;
@@ -1756,27 +1491,27 @@ void cGameData::setupRace()
             riders[count] = Slots[i].Info->Rider;
             slots[count] = i;
             used |= 1 << riders[count];
-            extra = Slots[i].Progress;
+            progress = Slots[i].Progress;
             count++;
         }
     }
-    if (riders[0] == 12) {
-        riders[0] = static_cast<tRiderId>(BXrand() % 12);
+    if (riders[0] == RIDER_COUNT) {
+        riders[0] = static_cast<tRiderId>(BXrand() % RIDER_COUNT);
         used |= 1 << riders[0];
         count++;
     }
-    gRaceOpening.func_00168720(riders[0], Roster.Course, Roster.Mode, 3);
+    gRaceOpening.chooseForRace(riders[0], Roster.Course, Roster.Mode, kHeat_None);
     tRaceRivals* rivals = gRaceOpening.getRivals();
     for (int i = 0; i < 5 && count != Roster.Count; i++) {
-        if (rivals->Riders[i] != 12 && !((used >> rivals->Riders[i]) & 1)) {
+        if (rivals->Riders[i] != RIDER_COUNT && !((used >> rivals->Riders[i]) & 1)) {
             riders[count] = rivals->Riders[i];
             used |= 1 << riders[count];
             count++;
         }
     }
     if (count < Roster.Count) {
-        int weights[12];
-        for (int i = 0; i < 12; i++) {
+        int weights[RIDER_COUNT];
+        for (int i = 0; i < RIDER_COUNT; i++) {
             if ((used >> i) & 1) {
                 weights[i] = -1;
             } else {
@@ -1786,7 +1521,7 @@ void cGameData::setupRace()
         while (count < Roster.Count) {
             int most = -1;
             tRiderId rider = RIDER_COUNT;
-            for (int i = 0; i < 12; i++) {
+            for (int i = 0; i < RIDER_COUNT; i++) {
                 if (weights[i] > most) {
                     most = weights[i];
                     rider = static_cast<tRiderId>(i);
@@ -1803,35 +1538,33 @@ void cGameData::setupRace()
         int slot;
         for (int i = 0; i < Roster.Count; i++) {
             int j = BXrand() % Roster.Count;
-            {
-                slot = slots[j];
-                rider = riders[j];
-                int otherSlot = slots[i];
-                tRiderId otherRider = riders[i];
-                slots[j] = otherSlot;
-                riders[j] = otherRider;
-                slots[i] = slot;
-                riders[i] = rider;
-            }
+            // Swaps this place with one at random.
+            slot = slots[j];
+            rider = riders[j];
+            int otherSlot = slots[i];
+            tRiderId otherRider = riders[i];
+            slots[j] = otherSlot;
+            riders[j] = otherRider;
+            slots[i] = slot;
+            riders[i] = rider;
         }
         int place = 0;
         while (place < Roster.Count && riders[place] != first) {
             place++;
         }
         if (Roster.Course == kVenueAlaska && (place == 2 || place == 3)) {
-            {
-                slot = slots[1];
-                rider = riders[1];
-                int otherSlot = slots[place];
-                tRiderId otherRider = riders[place];
-                slots[1] = otherSlot;
-                riders[1] = otherRider;
-                slots[place] = slot;
-                riders[place] = rider;
-            }
+            // On Alaska the first player starts second instead of third or fourth.
+            slot = slots[1];
+            rider = riders[1];
+            int otherSlot = slots[place];
+            tRiderId otherRider = riders[place];
+            slots[1] = otherSlot;
+            riders[1] = otherRider;
+            slots[place] = slot;
+            riders[place] = rider;
             place = 1;
         }
-        if (rivals->Riders[0] != 12) {
+        if (rivals->Riders[0] != RIDER_COUNT) {
             int other = -1;
             for (int i = 0; i < Roster.Count && other == -1; i++) {
                 if (riders[i] == rivals->Riders[0]) {
@@ -1843,31 +1576,29 @@ void cGameData::setupRace()
                     if (other == 1) {
                         other = 0;
                     }
-                    {
-                        slot = slots[0];
-                        rider = riders[0];
-                        int otherSlot = slots[1];
-                        tRiderId otherRider = riders[1];
-                        slots[0] = otherSlot;
-                        riders[0] = otherRider;
-                        slots[1] = slot;
-                        riders[1] = rider;
-                    }
+                    // Swaps the first two places, so that the rival fits in front of the player.
+                    slot = slots[0];
+                    rider = riders[0];
+                    int otherSlot = slots[1];
+                    tRiderId otherRider = riders[1];
+                    slots[0] = otherSlot;
+                    riders[0] = otherRider;
+                    slots[1] = slot;
+                    riders[1] = rider;
                     place = 1;
                 }
-                {
-                    slot = slots[place - 1];
-                    rider = riders[place - 1];
-                    int otherSlot = slots[other];
-                    tRiderId otherRider = riders[other];
-                    slots[place - 1] = otherSlot;
-                    riders[place - 1] = otherRider;
-                    slots[other] = slot;
-                    riders[other] = rider;
-                }
+                // Puts the first rival right in front of the player.
+                slot = slots[place - 1];
+                rider = riders[place - 1];
+                int otherSlot = slots[other];
+                tRiderId otherRider = riders[other];
+                slots[place - 1] = otherSlot;
+                riders[place - 1] = otherRider;
+                slots[other] = slot;
+                riders[other] = rider;
             }
         }
-        if (rivals->Riders[1] != 12) {
+        if (rivals->Riders[1] != RIDER_COUNT) {
             int other = -1;
             for (int i = 0; i < Roster.Count && other == -1; i++) {
                 if (riders[i] == rivals->Riders[1]) {
@@ -1879,28 +1610,26 @@ void cGameData::setupRace()
                     if (other == Roster.Count - 2) {
                         other = place;
                     }
-                    {
-                        slot = slots[place];
-                        rider = riders[place];
-                        int otherSlot = slots[Roster.Count - 2];
-                        tRiderId otherRider = riders[Roster.Count - 2];
-                        slots[place] = otherSlot;
-                        riders[place] = otherRider;
-                        slots[Roster.Count - 2] = slot;
-                        riders[Roster.Count - 2] = rider;
-                    }
+                    // Swaps the last two places, so that the rival fits behind the player.
+                    slot = slots[place];
+                    rider = riders[place];
+                    int otherSlot = slots[Roster.Count - 2];
+                    tRiderId otherRider = riders[Roster.Count - 2];
+                    slots[place] = otherSlot;
+                    riders[place] = otherRider;
+                    slots[Roster.Count - 2] = slot;
+                    riders[Roster.Count - 2] = rider;
                     place = Roster.Count - 2;
                 }
-                {
-                    slot = slots[place + 1];
-                    rider = riders[place + 1];
-                    int otherSlot = slots[other];
-                    tRiderId otherRider = riders[other];
-                    slots[place + 1] = otherSlot;
-                    riders[place + 1] = otherRider;
-                    slots[other] = slot;
-                    riders[other] = rider;
-                }
+                // Puts the second rival right behind the player.
+                slot = slots[place + 1];
+                rider = riders[place + 1];
+                int otherSlot = slots[other];
+                tRiderId otherRider = riders[other];
+                slots[place + 1] = otherSlot;
+                riders[place + 1] = otherRider;
+                slots[other] = slot;
+                riders[other] = rider;
             }
         }
     }
@@ -1908,8 +1637,8 @@ void cGameData::setupRace()
         int slot = slots[i];
         tRiderId rider = riders[i];
         if (slot < 0) {
-            if (extra) {
-                setupComputer(&gRiderRecords[rider], &extra->Values[rider], &Roster.Entries[i]);
+            if (progress) {
+                setupComputer(&gRiderRecords[rider], &progress->Rivals[rider], &Roster.Entries[i]);
             } else {
                 setupComputer(&gRiderRecords[rider], 0, &Roster.Entries[i]);
             }
@@ -1930,23 +1659,18 @@ void cGameData::setupRace()
             Slots[slot].Info->Outfit = outfit;
         }
     }
-    gRaceOpening.func_00168B88(&Roster);
+    gRaceOpening.chooseForRoster(&Roster);
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00166450__9cGameData);
+INCLUDE_ASM("main/gamedata", setupTimedRace__9cGameData);
 #ifdef SKIP_ASM
-void cGameData::func_00166450()
+void cGameData::setupTimedRace()
 {
     setupVersus();
-    int count = Roster.Count;
-    int i = 0;
-    if (count > 0) {
-        do {
-            Roster.Entries[i].StartBoost = 1.0f;
-            i++;
-        } while (i < count);
+    for (int i = 0; i < Roster.Count; i++) {
+        Roster.Entries[i].StartBoost = 1.0f;
     }
 }
 #endif
@@ -1970,13 +1694,13 @@ INCLUDE_ASM("main/gamedata", getLastRider__9cGameDatai);
 int cGameData::getLastRider(int id)
 {
     if (id < 0) {
-        return 12;
+        return RIDER_COUNT;
     }
     int i = findSlot(id);
-    if (Slots[i].Unknown08 != id) {
+    if (Slots[i].LastId != id) {
         return -1;
     }
-    return Slots[i].Unknown30.Unknown00;
+    return Slots[i].LastSetup.Rider;
 }
 #endif
 
@@ -2018,38 +1742,38 @@ int cGameData::findEntry(int index)
 INCLUDE_ASM("main/gamedata", resetProgress__9cGameDatai);
 #ifdef SKIP_ASM
 // Gives a rider's saved record its starting values.
-void cGameData::resetProgress(int index)
+void cGameData::resetProgress(int rider)
 {
-    resetRecord(&gRiderRecords[index], &Options.Records[index]);
-    tRiderProgress* extra = &Options.RiderProgress[index];
+    resetRecord(&gRiderRecords[rider], &Options.Records[rider]);
+    tRiderProgress* progress = &Options.RiderProgress[rider];
     for (int i = 0; i < 13; i++) {
-        extra->Unknown24[i].C = 0;
-        extra->Unknown24[i].D = 0;
-        extra->Unknown24[i].B = 3;
-        extra->Unknown24[i].A = 3;
+        progress->Courses[i].IsRaceOpen = false;
+        progress->Courses[i].IsShowoffOpen = false;
+        progress->Courses[i].RaceMedal = kMedalNone;
+        progress->Courses[i].ShowoffMedal = kMedalNone;
     }
-    extra->Unknown24[0].C = 1;
-    extra->Unknown24[0].D = 1;
-    extra->Unknown04 = 0;
-    extra->Unknown08 = 0;
-    extra->ScaledPoints = 0;
-    extra->Unknown58 = 0;
-    extra->Unknown5C = 0;
-    for (int i = 0; i < 12; i++) {
-        if (riderBoard(index, i).Unknown0C == 0) {
-            extra->Unknown58 |= 1 << i;
+    progress->Courses[kVenueGaribaldi].IsRaceOpen = true;
+    progress->Courses[kVenueGaribaldi].IsShowoffOpen = true;
+    progress->RacePoints = 0;
+    progress->ShowoffPoints = 0;
+    progress->ScaledPoints = 0;
+    progress->OpenBoards = 0;
+    progress->OpenOutfits = 0;
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        if (riderBoard(rider, i).PointsToOpen == 0) {
+            progress->OpenBoards |= 1 << i;
         }
     }
-    extra->Unknown5C = 1;
-    averageStats(extra->ScaledStats, gRiderRecords[index].Unknown0C);
+    progress->OpenOutfits = 1;
+    averageStats(progress->ScaledStats, gRiderRecords[rider].Stats);
     for (int i = 0; i < 4; i++) {
-        extra->Stats[i] = static_cast<int>(extra->ScaledStats[i] * 0.4f + 0.5f);
+        progress->Stats[i] = static_cast<int>(progress->ScaledStats[i] * 0.4f + 0.5f);
     }
-    for (int i = 0; i < 12; i++) {
-        extra->Values[i].Unknown00 = 0;
-        extra->Values[i].Anger = gpAggressionManager->getStartAnger(i, index);
+    for (int i = 0; i < RIDER_COUNT; i++) {
+        progress->Rivals[i].PointsWon = 0;
+        progress->Rivals[i].Anger = gpAggressionManager->getStartAnger(i, rider);
     }
-    HasUnsavedChanges = 1;
+    HasUnsavedChanges = true;
 }
 #endif
 
@@ -2057,7 +1781,7 @@ INCLUDE_ASM("main/gamedata", allocReplayFile__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::allocReplayFile()
 {
-    Unknown3700 = 0x80000;
-    Unknown36FC = REAL__MEM_alloc("Replay load", 0x80000, 0x10);
+    ReplayFileSize = 0x80000;
+    ReplayFile = REAL__MEM_alloc("Replay load", 0x80000, 0x10);
 }
 #endif

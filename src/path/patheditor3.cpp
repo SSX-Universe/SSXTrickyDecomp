@@ -8,6 +8,6 @@
 #include "ui/basiccolours.h"
 #endif
 
-INCLUDE_ASM("path/pathempty3", func_00196C50);
+INCLUDE_ASM("path/patheditor3", func_00196C50);
 
-INCLUDE_RODATA("path/pathempty3", D_0038B308);
+INCLUDE_RODATA("path/patheditor3", D_0038B308);

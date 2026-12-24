@@ -76,18 +76,18 @@ void cVideoModule::unknownSlot5()
     if (Unknown110 == 1) {
         return;
     }
-    if (gGameData.Unknown3260 & 0x3B) {
-        if (gGameData.Unknown3704 == 1 || gGameData.Roster.Mode == kGameModeLesson ||
+    if (gGameData.NextScreen & 0x3B) {
+        if (gGameData.HasQuit == 1 || gGameData.Roster.Mode == kGameModeLesson ||
             gGameData.Roster.Mode == kGameModePracticeFreeride) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
-        } else if (gGameData.Unknown370C == 1) {
+        } else if (gGameData.HasNewRank == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
         } else if (gGameData.countPlayers() == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
         } else {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PFELoad);
         }
-    } else if (gGameData.Unknown3710 == 1) {
+    } else if (gGameData.IsReplayLoaded == 1) {
         cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
     } else if (gGameData.countPlayers() == 1) {
         if (gGameData.Roster.Course == kVenueTrickTutorial) {
