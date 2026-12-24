@@ -244,7 +244,7 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
       mWindPlaying(0),
       mDucking(0),
       mDuckCurValue(1.0f),
-      Unknown38D8(0),
+      AmbienceMem(0),
       mPlayHistory(80),
       mAudioUpdateState(0),
       mTurboRef(0),
@@ -490,15 +490,15 @@ void cBXAudio::UpdateAudio(int inGame, float seconds)
     case PREGAME_UPDATE:
     case PRERACE_UPDATE:
         if (STREAM_Requests(SOUND_STREAM_AMBIENCE) < 2) {
-            int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
+            int piece = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
             if (gGameData.Roster.Course == kVenueUntracked || gGameData.Roster.Course == kVenueMesablanca ||
                 gGameData.Roster.Course == kVenueTokyoMegaplex || gGameData.Roster.Course == kVenueAlaska) {
-                track = NextAmbiencePiece++;
+                piece = NextAmbiencePiece++;
                 if (NextAmbiencePiece >= 16) {
                     NextAmbiencePiece = 8;
                 }
             }
-            STREAM_Queue(SOUND_STREAM_AMBIENCE, 0, track, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 0, piece, 0);
         }
         break;
     case PRECOUNT_UPDATE:
@@ -510,8 +510,8 @@ void cBXAudio::UpdateAudio(int inGame, float seconds)
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
             SetControl(level);
         } else if (gGameData.Roster.Course != kVenueTrickTutorial) {
-            float speed = GetFocusRider(-1)->BoostPowerBar * 1.5f;
-            float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
+            float boost = GetFocusRider(-1)->BoostPowerBar * 1.5f;
+            float level = SNDOPTS_FMAX(SNDOPTS_MIN(boost, 1.0f), 0.0f);
             SetControl(EA::Math::floatToInt(level * 99.0f));
         }
         PlayHistoryUpdate();
@@ -1907,10 +1907,10 @@ void cBXAudio::StopAmbience()
 {
     STREAM_Destroy(SOUND_STREAM_AMBIENCE);
     SPEECH_SetSync(SPEECH_NARRATOR, 0);
-    if (Unknown38D8) {
-        REAL__MEM_free(Unknown38D8);
+    if (AmbienceMem) {
+        REAL__MEM_free(AmbienceMem);
     }
-    Unknown38D8 = 0;
+    AmbienceMem = 0;
     AmbiencePlaying = 0;
 }
 #endif

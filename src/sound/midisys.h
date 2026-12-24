@@ -17,7 +17,7 @@ class cMidiSys : public cBankSys {
 public:
     cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode);
     ~cMidiSys();
-    void MIDI_Open(int bank, char* data); // sets up a MIDI file to play on the bank (SSX 3's name)
+    void MIDI_Open(int bank, char* midiData); // sets up a MIDI file to play on the bank (SSX 3's name)
     // A monitor callback: plays the sequence in the instance (bank in mData1, data in mData2) again at the volume in
     // mData3, SSX 3's cMidiSys::EchoCallback.
     // Descriptive name: Plays the delayed echo of a MIDI sound.

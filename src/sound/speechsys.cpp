@@ -40,21 +40,21 @@ INCLUDE_RODATA("sound/speechsys", D_003A0398);
 
 INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM
-cSpeechBank* LoadSpeechBank(const char* name, void* data)
+cSpeechBank* LoadSpeechBank(const char* name, void* header)
 {
     char path[256];
-    int ownsData = data == 0;
+    int ownsData = header == 0;
     sprintf(path, "%s.hdr", name);
-    if (data == 0) {
+    if (header == 0) {
         if (!FILE_exists(path)) {
             return 0;
         }
-        data = REAL__loadfileadr_(path, 0);
+        header = REAL__loadfileadr_(path, 0);
     }
     cSpeechBank* bank = new ("SpeechBank", 0) cSpeechBank;
     bank->mOwnsData = ownsData;
-    bank->mData = data;
-    bank->mBank = SPCH_AddBank(data);
+    bank->mData = header;
+    bank->mBank = SPCH_AddBank(header);
     libc__strcpy_newlib_(bank->mName, name);
     return bank;
 }
@@ -165,11 +165,11 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                     for (int entryIndex = 0; entryIndex < count; entryIndex++) {
                         int offset;
                         char* name = BIG_locateentryz(mSlotData[mNumSlots], 0, entryIndex, &offset, 0);
-                        char* data = static_cast<char*>(mSlotData[mNumSlots]) + offset;
-                        if (data != mSlots[mNumSlots].mData) {
+                        char* header = static_cast<char*>(mSlotData[mNumSlots]) + offset;
+                        if (header != mSlots[mNumSlots].mData) {
                             sprintf(bankPath, "%s%s", directory, name);
                             bankPath[libc__strlen(bankPath) - 4] = 0;
-                            AddBank(bankPath, data);
+                            AddBank(bankPath, header);
                         }
                     }
                     mNumSlots++;
@@ -253,9 +253,9 @@ void cSpeechInstance::Update(int channel)
 
 INCLUDE_ASM("sound/speechsys", AddBank__15cSpeechInstancePCcPv);
 #ifdef SKIP_ASM
-void cSpeechInstance::AddBank(const char* name, void* data)
+void cSpeechInstance::AddBank(const char* name, void* header)
 {
-    mBanks[mNumBanks] = LoadSpeechBank(name, data);
+    mBanks[mNumBanks] = LoadSpeechBank(name, header);
     if (mBanks[mNumBanks]) {
         mNumBanks++;
         gNumSpeechBanksLoaded++;

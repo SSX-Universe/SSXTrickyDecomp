@@ -68,7 +68,7 @@ INCLUDE_ASM("bx/blockman", MemPool_Alloc);
 #ifdef SKIP_ASM
 // Takes a free block from the first group whose blocks are big enough and still has one. When none does it
 // returns 0, and so does operator new. Of all callers only the grid mesh tests for that.
-void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6)
+void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, const char* file, int line)
 {
     cBlockMan* man = static_cast<cBlockMan*>(pool);
     int numGroups = man->NumGroups;
@@ -78,8 +78,8 @@ void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int a
             block->Group = i;
             man->Groups[i].FreeBlocks = block->Next;
             block->Name = name;
-            block->Unknown08 = arg5;
-            block->Unknown0C = arg6;
+            block->File = file;
+            block->Line = line;
             return block + 1;
         }
     }
@@ -90,9 +90,9 @@ void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int a
 INCLUDE_ASM("bx/blockman", MemPool_Free);
 #ifdef SKIP_ASM
 // Puts a block back on the free list of its group.
-void MemPool_Free(tMemPool* pool, void* data)
+void MemPool_Free(tMemPool* pool, void* memory)
 {
-    tMemBlock* block = static_cast<tMemBlock*>(data) - 1;
+    tMemBlock* block = static_cast<tMemBlock*>(memory) - 1;
     tBlockGroup* group = &static_cast<cBlockMan*>(pool)->Groups[block->Group];
     block->Next = group->FreeBlocks;
     group->FreeBlocks = block;

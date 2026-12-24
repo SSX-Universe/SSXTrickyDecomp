@@ -566,7 +566,7 @@ int GetResultBits(cBXAudio* audio, int id)
     tRaceResults* results = &gGameData.Results;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].SlotId == id) {
-            tRiderResult* rider = &results->Records[i];
+            tRiderResult* record = &results->Records[i];
             int quick = 0;
             int slow = 0;
             int resets = 0;
@@ -582,22 +582,22 @@ int GetResultBits(cBXAudio* audio, int id)
             COURSE_LIMITS(roster, kVenueBigAirDome, quick, 7715, slow, 23145, resets, 1, wipeouts, 2)
             COURSE_LIMITS(roster, kVenueMerquryCity, quick, 32000, slow, 96000, resets, 5, wipeouts, 10)
             COURSE_LIMITS(roster, kVenueUntracked, quick, 7715, slow, 23145, resets, 1, wipeouts, 2)
-            if (rider->SumTick <= quick) {
+            if (record->SumTick <= quick) {
                 result |= kSpeechResult_Quick;
             }
-            if (rider->SumTick >= slow) {
+            if (record->SumTick >= slow) {
                 result |= kSpeechResult_Slow;
             }
-            if (rider->NumResets >= resets) {
+            if (record->NumResets >= resets) {
                 result |= kSpeechResult_ManyResets;
             }
-            if (rider->NumWipeouts >= wipeouts) {
+            if (record->NumWipeouts >= wipeouts) {
                 result |= kSpeechResult_ManyWipeouts;
             }
-            if (rider->NumFrags == 0) {
+            if (record->NumFrags == 0) {
                 result |= kSpeechResult_NoKnockdowns;
             }
-            if (rider->NumFrags >= 2) {
+            if (record->NumFrags >= 2) {
                 result |= kSpeechResult_Knockdowns;
             }
             if (result == 0) {
@@ -664,8 +664,8 @@ int SayRaceResult(cBXAudio* audio)
     }
     beatenRecord |= 4;
     const int language = GetSpeechLanguageMask(audio);
-    const int record = GetResultBits(audio, id);
-    addRaceResultEvent(position, beatenRecord, language, record, 1);
+    const int resultBits = GetResultBits(audio, id);
+    addRaceResultEvent(position, beatenRecord, language, resultBits, 1);
     if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final) {
         int medal = 0;
         switch (place) {
@@ -682,7 +682,7 @@ int SayRaceResult(cBXAudio* audio)
             medal = kSpeechMedal_None;
             break;
         }
-        addRaceMedalEvent(medal, 2, language, record, 1);
+        addRaceMedalEvent(medal, 2, language, resultBits, 1);
     }
     audio->SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     audio->LinesSaid |= LINE_SAID_RESULT;
@@ -723,9 +723,9 @@ int SayShowoffResult(cBXAudio* audio)
         break;
     }
     const int language = GetSpeechLanguageMask(audio);
-    int record = GetResultBits(audio, id) & kSpeechResult_Showoff;
+    int resultBits = GetResultBits(audio, id) & kSpeechResult_Showoff;
     audio->ClearAndPurge(SPEECH_NARRATOR);
-    addShowoffResultEvent(medal, 3, language, record, 0x11, 1);
+    addShowoffResultEvent(medal, 3, language, resultBits, 0x11, 1);
     audio->SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     audio->LinesSaid |= LINE_SAID_RESULT;
     return 1;
@@ -745,11 +745,11 @@ void cBXAudio::SayResultsScreen()
         addSilenceEvent(2);
         SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     }
-    cGameData* table = &gGameData;
+    cGameData* gameData = &gGameData;
     const int language = GetSpeechLanguageMask(this);
     int kind = 2;
-    tRaceRoster* roster = table->getRoster();
-    tRaceResults* results = &table->Results;
+    tRaceRoster* roster = gameData->getRoster();
+    tRaceResults* results = &gameData->Results;
     if (roster->Mode == kGameModeCircuitRace) {
         int id = -1;
         int qualified = 0;
@@ -793,12 +793,12 @@ void cBXAudio::SayResultsScreen()
             if (heat == kHeat_Final) {
                 count = gGameData.Roster.Count;
             }
-            int most = 2;
+            int mostPoints = 2;
             for (int i = 0; i < count; i++) {
                 int entry = results->Order[i];
-                int value = results->Records[entry].AttackPoints[player];
-                if (value >= most) {
-                    most = value;
+                int points = results->Records[entry].AttackPoints[player];
+                if (points >= mostPoints) {
+                    mostPoints = points;
                     best = GetSpeakerBit(gGameData.Roster.Entries[entry].Rider);
                 }
             }
@@ -2770,8 +2770,8 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                 float cosine;
                 fSinCos(opponent->PathHeading, &sine, &cosine);
                 t3Vector direction(cosine, sine, 0.0f);
-                float speed = Dot(direction, rider->Velocity) - Dot(direction, opponent->Velocity);
-                if (speed > 15.0f * 44.704f && speed < 40.0f * 44.704f) {
+                float closingSpeed = Dot(direction, rider->Velocity) - Dot(direction, opponent->Velocity);
+                if (closingSpeed > 15.0f * 44.704f && closingSpeed < 40.0f * 44.704f) {
                     if (riderFirst) {
                         int angry = IsAngryAt(this, rider, opponent);
                         int speaker = GetRiderSpeakerBit(rider);
