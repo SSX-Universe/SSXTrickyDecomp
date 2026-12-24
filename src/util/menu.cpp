@@ -1708,7 +1708,6 @@ void cMenu::postRender()
 
 INCLUDE_ASM("util/menu", drawBox__FG5tRectG4tRGBi);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
 // Fills the box and draws its edges, lighter at the top and left and darker at the bottom and right.
 void drawBox(tRect rect, tRGB colour, int)
 {
@@ -1717,15 +1716,15 @@ void drawBox(tRect rect, tRGB colour, int)
     graphics->SetDrawLayer(0xB);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(3);
-    D_00337FE8.func_0018DF60(colour, 0.8f);
+    D_00337FE8.func_0018DF60(0.8f, colour);
     D_00337FE8.func_0018DF38(rect);
     tRGB light(bracket(0.0f, colour.R * 1.4f, 1.0f), bracket(0.0f, colour.G * 1.4f, 1.0f),
                bracket(0.0f, colour.B * 1.4f, 1.0f));
-    D_00337FE8.func_0018DF60(light, 0.8f);
+    D_00337FE8.func_0018DF60(0.8f, light);
     D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
     D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
     tRGB dark(colour.R * 0.7f, colour.G * 0.7f, colour.B * 0.7f);
-    D_00337FE8.func_0018DF60(dark, 0.8f);
+    D_00337FE8.func_0018DF60(0.8f, dark);
     D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + rect.H - 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
     D_00337FE8.drawLine(rect.X + rect.W - 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
     graphics->SetDrawLayer(0xC);
@@ -1973,7 +1972,7 @@ INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
 
 INCLUDE_ASM("util/menu", func_0018DF38__14cUnknown337FE8RC5tRect);
 
-INCLUDE_ASM("util/menu", func_0018DF60__14cUnknown337FE8G4tRGBf);
+INCLUDE_ASM("util/menu", func_0018DF60__14cUnknown337FE8fG4tRGB);
 
 INCLUDE_ASM("util/menu", func_0018DF70);
 
