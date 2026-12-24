@@ -22,6 +22,10 @@ enum {
     kMaxMacroblocks = 1280, // of 16 by 16 pixels, in the largest picture
     kMpegBufferSize = 0x168800,
     kStreamBufferSize = 0x100000,
+    kChunkBufferSize = 200 * 1024,
+    kPreloadSize = 400 * 1024, // what is read before the film starts
+    kSoundRequests = 1,
+    kSoundPackets = 30, // how much sound its stream holds
     kMaxInputs = 10, // that are read at a time
 };
 
@@ -219,10 +223,12 @@ void cPS2VideoPlayer::play(const char* name, int canSkip)
         name = fallback;
     }
     MpegBuffer = REAL__MEM_alloc("mpegbuff", kMpegBufferSize, 0);
-    PictureBuffer = static_cast<unsigned char*>(REAL__MEM_alloc("rgbbuff", kMaxMacroblocks * 16 * 16 * 4, MEMF_CLASSALIGN));
+    PictureBuffer = static_cast<unsigned char*>(REAL__MEM_alloc("rgbbuff", kMaxMacroblocks * 16 * 16 * 4,
+                                                                MEMF_CLASSALIGN));
     StreamBuffer = REAL__MEM_alloc("streambuff", kStreamBufferSize, 0);
-    ChunkBuffer = REAL__MEM_alloc("chunkbuff", 0x32000, MEMF_CLASSALIGN);
-    ChunkBufferUncached = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(ChunkBuffer) & 0x0FFFFFFF) | 0x30000000);
+    ChunkBuffer = REAL__MEM_alloc("chunkbuff", kChunkBufferSize, MEMF_CLASSALIGN);
+    ChunkBufferUncached =
+        reinterpret_cast<char*>((reinterpret_cast<unsigned int>(ChunkBuffer) & 0x0FFFFFFF) | 0x30000000);
     Stream = STREAM_create(2, 2, 2, StreamBuffer, kStreamBufferSize);
     AudioTap = STREAM_taphandle(Stream, 2);
     STREAM_setfilter(Stream, 1, 0xFFFF, 0x4353, 2); // the chunks of the sound: their ids start with "SC"
@@ -230,13 +236,13 @@ void cPS2VideoPlayer::play(const char* name, int canSkip)
     sceMpegInit();
     sceMpegCreate(&Mpeg, MpegBuffer, kMpegBufferSize);
     sceMpegAddCallback(&Mpeg, MPEG_CB_NODATA, supplyDataCallback, this);
-    while (STREAM_gettable(Stream) < 0x64000 && STREAM_state(Stream) == STREAM_READING) {
+    while (STREAM_gettable(Stream) < kPreloadSize && STREAM_state(Stream) == STREAM_READING) {
         SYNCTASK_run(0);
     }
     SNDplaysetdef(&PlayOptions);
-    int size = SNDSTRM_overheadtap(1, 30);
+    int size = SNDSTRM_overheadtap(kSoundRequests, kSoundPackets);
     AudioBuffer = REAL__MEM_alloc("audiobuff", size, mb_default);
-    AudioStream = SNDSTRM_createtap(AudioTap, &PlayOptions, 1, 30, AudioBuffer, size);
+    AudioStream = SNDSTRM_createtap(AudioTap, &PlayOptions, kSoundRequests, kSoundPackets, AudioBuffer, size);
     if (!STREAM_gettable(AudioTap)) {
         AudioRequest = -1;
     } else {

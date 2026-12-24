@@ -192,6 +192,7 @@ void cSpinControl::update(const tControlCmd& cmd)
 {
     float time = TimeWarp * (1.0f / 60.0f);
     float left = AirPredictor.AirTimeLeft;
+    // Turns the rider towards the slope they will land on, over the time left in the air.
     if (left > 0.0f && LandTurnAngle != 0.0f) {
         float turn = bracket(left * deg2rad(-80.0f), LandTurnAngle, left * deg2rad(80.0f));
         float share = time / (left < time ? time : left);
@@ -200,7 +201,8 @@ void cSpinControl::update(const tControlCmd& cmd)
         float sine;
         float cosine;
         fSinCos(turn * 0.5f, &sine, &cosine);
-        Rotation *= tquat(cosine, sine * LandTurnAxis.Vector.X, sine * LandTurnAxis.Vector.Y, sine * LandTurnAxis.Vector.Z);
+        Rotation *= tquat(cosine, sine * LandTurnAxis.Vector.X, sine * LandTurnAxis.Vector.Y,
+                          sine * LandTurnAxis.Vector.Z);
         updateOrientationImplicit();
     }
     SpinAngle += SpinSpeed * time;
@@ -209,6 +211,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                                                  : SpinAngle * (180.0f / EA::Math::kPi)));
     RiderMetrix.evFlip(static_cast<int>(FlipAngle * (180.0f / EA::Math::kPi)));
 
+    // Goes on spinning while the stick asks for it. Without it the spin runs out to the nearest upright angle.
     float spin = cmd.SpinCmd.getSpin();
     float flip = cmd.SpinCmd.getFlip();
     if (IsLateSpin && !cmd.SpinCmd.LateSpinMode) {
@@ -263,6 +266,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 OutOfSpinAngle -= turn;
             }
         }
+        // What is left to turn until the rider points forwards or backwards, or where the air adjustment points them.
         float angle = SpinAngle + OutOfSpinAngle;
         float spinLeft = minradian(angle);
         // The 120 degrees are written out: deg2rad doesn't match here.
@@ -278,8 +282,10 @@ void cSpinControl::update(const tControlCmd& cmd)
         } else if (spinLeft > 0.0f) {
             spinLeft -= EA::Math::kPi;
         }
+        // The same for the flip, but only the right way up will do.
         float flipLeft = minradian(FlipAngle);
-        if (EA::Math::fAbs(minradian(FlipAngle - AirAdjTargetFB * (120.0f * (EA::Math::kPi / 180.0f)))) < deg2rad(40.0f)) {
+        if (EA::Math::fAbs(minradian(FlipAngle - AirAdjTargetFB * (120.0f * (EA::Math::kPi / 180.0f)))) <
+            deg2rad(40.0f)) {
             flipLeft = -flipLeft;
         } else if (MaxFlipSpeed > 0.0f) {
             if (flipLeft < 0.0f) {
@@ -306,6 +312,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         FlipSpeed = rateslide(FlipSpeed, flip, time * 75.0f);
     }
 
+    // The speeds that the spin can have shrink with time; the ability makes them shrink less.
     float damping = Entry->Stats[kAbility_Spin] * 0.002014339f * (1.0f / 255.0f) + 0.9930117f;
     MinSpinSpeed *= damping;
     MaxSpinSpeed *= damping;
@@ -316,6 +323,7 @@ void cSpinControl::update(const tControlCmd& cmd)
     SpinSpeed = bracket(MinSpinSpeed, SpinSpeed, MaxSpinSpeed);
     FlipSpeed = bracket(MinFlipSpeed, FlipSpeed, MaxFlipSpeed);
 
+    // The animation, and what else the rider can do in the air.
     switch (SpinState) {
     case kSS_Into:
         if (updateTweak(cmd.SpinCmd.Tweak, cmd.SpinCmd.GrabID) ||
@@ -346,6 +354,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             }
             if (!IsAirAdjusting) {
                 if (AirCycle.X == 0.0f && BoardKind != kBoard_Alpine) {
+                    // Going backwards at the landing: turns the rider round, so that they land fakie or stop doing so.
                     t4Vector ahead = AirPredictor.GuessLandVelocity;
                     t4Vector up = AirPredictor.GuessLandNormal;
                     t4Vector forward = RiderMatrix.getYAxis();
@@ -395,10 +404,12 @@ void cSpinControl::update(const tControlCmd& cmd)
                 }
             }
         }
+        // The air adjustment: the stick leans the rider while they don't spin.
         float adjustSpin = cmd.SpinCmd.getAirTurn();
         float adjustFlip = cmd.SpinCmd.getAirTilt();
         if (IsAirAdjusting) {
-            float step = (Entry->Stats[kAbility_AirAdjust] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) * 1.3750083f * time;
+            float step = (Entry->Stats[kAbility_AirAdjust] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) *
+                         1.3750083f * time;
             if (adjustSpin != 0.0f) {
                 float previous = AirAdjTargetLR;
                 float value = rateslide(previous, adjustSpin, step);
@@ -460,6 +471,7 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
     }
     if (spin != 0.0f || flip != 0.0f) {
         float slope = EA::Math::fATan2(EA::Math::fAbs(flip), EA::Math::fAbs(spin));
+        // Within about ten degrees of one of the axes only that one counts.
         if (slope > 1.3962256f) {
             spin = 0.0f;
         } else if (slope < 0.17457072f) {

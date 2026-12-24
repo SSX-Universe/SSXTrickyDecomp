@@ -80,6 +80,7 @@ enum tOverlayPictureId {
     PICTURE_STATUS_LEVEL = 0x5D,
     PICTURE_TRICK_BOOK = 0x5E,
     PICTURE_TRICK_BOOK_COMPLETED = 0x5F,
+    PICTURE_CONTROLLER = 0x60, // the whole controller, in a lesson
     PICTURE_DPAD = 0x61,
     PICTURE_DPAD_LEFT = 0x62,
     PICTURE_DPAD_RIGHT = 0x63,
