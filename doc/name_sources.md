@@ -9,7 +9,7 @@ function or class with no evidence keeps its placeholder.
 | 1 | **Tricky's own RTTI** (all PS2 builds) | 343 class names, 337 type-info functions, 350 vtables, the base class of 213 classes, 1,744 virtual functions tied to a class, and about 140 translation-unit markers in `.rodata` | Exact. These are the original identifiers. |
 | 2 | **SSX 3 decomp** ([GlitcherOG/SSX3Decomp](https://github.com/GlitcherOG/SSX3Decomp)) | Method, member and source-file names for code Tricky and SSX 3 share. SSX 3 was built on Tricky's codebase without throwing it out. | A candidate, never proof. See the rules below. |
 | 3 | **Other Tricky builds** (PAL, Korea, Jampack demo, GameCube, Xbox) | Cross-checks: which code is platform-specific, a few EA library file and function names | Supporting evidence only. None has symbols either. |
-| 4 | **Upstream names** ([ssxdecomp/ssxtricky](https://github.com/ssxdecomp/ssxtricky)) | The names already in `config/us/symbol_addrs.txt` | Hand-assigned; replace when sources 1 or 2 disagree. |
+| 4 | **Early names** | The first 300 names in `config/us/symbol_addrs.txt` | Hand-assigned; replace when sources 1 or 2 disagree. |
 
 ## 1. RTTI in the PS2 executable
 
