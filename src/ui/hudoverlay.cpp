@@ -1724,7 +1724,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             if (part > 1.0f) {
                 part = 1.0f;
             }
-            if (boarder->func_0011F430()) {
+            if (boarder->hasAllUberTricks()) {
                 part = 1.0f;
             }
             float fade = part * alpha;
@@ -1735,7 +1735,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 titleY = height - height * 0.2f;
                 trickY = height - height * 0.14f;
             }
-            int trick = boarder->Unknown28 + 0x19;
+            int trick = boarder->NextUberTrick + 0x19;
             if (cAppMan::TheAppMan->Game->AI->Tick & 0x20) {
                 gShapeRenderer.setColour(titleColour);
                 cFont* titleFont = reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont);

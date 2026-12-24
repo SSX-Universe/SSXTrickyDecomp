@@ -29,52 +29,33 @@ enum tRiderDriver { kDriver_Computer, kDriver_Player };
 class tOpponentInfo {
 public:
     /* 0x00 */ float XYDist; // the distance to the other rider in the ground plane (function 0x115A80)
-    /* 0x04 */ float Theta; // the direction to him
+    /* 0x04 */ float Theta; // the direction to that rider
     /* 0x08 */ int CollideTick;
     /* 0x0C */ int PunchTick;
-    /* 0x10 */ signed char Unknown10;
-    /* 0x11 */ signed char Unknown11;
+    /* 0x10 */ signed char Anger; // descriptive names: how angry the rider is at the other one
+    /* 0x11 */ signed char MaxAnger;
     // Descriptive name: How much annoyance at the other rider starts the anger.
     /* 0x12 */ signed char AngerLimit;
-    // Descriptive name: How much the other rider has annoyed him since the last anger, raised by each bump.
+    // Descriptive name: How much the other rider has annoyed this one since the last anger, raised by each bump.
     /* 0x13 */ signed char Annoyance;
-    /* 0x14 */ signed char Unknown14;
-    // Descriptive name: The kind of relation he has with the other rider, as getRelation gives it.
+    /* 0x14 */ signed char StartAnger; // the anger at the start of the race
+    // Descriptive name: The relation to the other rider, as getRelation gives it.
     /* 0x15 */ unsigned char Relation;
-    // Descriptive name: How often the other rider has bumped him.
+    // Descriptive name: How often the other rider has bumped this one.
     /* 0x16 */ unsigned short NumBumps;
-    // Descriptive name: How often the other rider has bumped him hard.
+    // Descriptive name: How often the other rider has bumped this one hard.
     /* 0x18 */ unsigned short NumHardBumps;
-    // Descriptive name: How often the other rider has knocked him down.
+    // Descriptive name: How often the other rider has knocked this one down.
     /* 0x1A */ unsigned short NumKnockdowns;
-    /* 0x1C */ int Unknown1C;
+    /* 0x1C */ int AttackPoints; // how much the rider has gone after the other one
 };
 
-// What the rider keeps at 0x430 (0x18 bytes): three halfwords and the object the game finds from them
-// (getGroupPatch, in the table gCourseData), which the replay reader looks up again when it restores the rider.
-// Descriptive name: The cell of the course's grid a rider is in.
-class tGridCell {
-public:
-    // Descriptive name. In line in function 0x116AB8, which stores through a pointer to this object.
-    void clear()
-    {
-        Unknown00 = 0;
-        Unknown04 = 0;
-        Unknown06 = 0;
-        Unknown08 = 0;
-        Unknown14 = Unknown12 = Unknown10 = 0xFFFF;
-        Unknown0C = 0;
-    }
-
-    /* 0x00 */ void* Unknown00;
-    /* 0x04 */ short Unknown04;
-    /* 0x06 */ short Unknown06;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ unsigned short Unknown10;
-    /* 0x12 */ unsigned short Unknown12;
-    /* 0x14 */ unsigned short Unknown14;
-    /* 0x16 */ char Unknown16[2];
+// Descriptive names: what has become of the grab in the air.
+enum tTweakState {
+    kTweak_None = 0,
+    kTweak_Held = 1,
+    kTweak_Dropped = 3, // put in the air by a reset: no grabs until the rider falls
+    kTweak_Uber = 4
 };
 
 // Each of these rider values starts with equal X and Z and a zero Y.

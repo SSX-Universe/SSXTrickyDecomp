@@ -857,10 +857,10 @@ void cBXAudio::BeginRiderSound(cBoarder* rider)
 {
     int state = rider->MotionState;
     int surface = Surface(rider);
-    rider->Unknown788 = state;
+    rider->SoundMotionState = state;
     rider->Unknown78C = state;
-    rider->Unknown790 = surface;
-    rider->Unknown794 = surface;
+    rider->GlideSurface = surface;
+    rider->CarveSurface = surface;
     BeginChatter(rider);
     BeginGlide(rider, surface);
     BeginCarve(rider, surface);
@@ -2323,7 +2323,7 @@ INCLUDE_ASM("sound/bxaudio", func_00218318__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::func_00218318(cBoarder* rider)
 {
-    rider->func_0011F440(1);
+    rider->setBoardSoundsMuted(1);
 }
 #endif
 
@@ -2343,7 +2343,7 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
         vol = 0;
     }
     int patch;
-    if (rider->Unknown310 == 3 || rider->Unknown310 == 4) {
+    if (rider->WipeoutSurfaceType == 3 || rider->WipeoutSurfaceType == 4) {
         patch = 0x40;
     } else {
         patch = (SndRand() & 0x7FFF) * 3 / 0x7FFF + 0x30;
@@ -2375,7 +2375,7 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
     if (vol < 0) {
         vol = 0;
     }
-    wipeout->Unknown5AEC = vol;
+    wipeout->WipeoutSlideVol = vol;
     SFX_Begin(SOUND_BANK_MAIN, 0x33);
     OPTS_Vol(vol);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -2399,7 +2399,7 @@ void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
     } else if (wipeout->Unknown08 > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
-        Inst->mBaseVol = wipeout->Unknown5AEC;
+        Inst->mBaseVol = wipeout->WipeoutSlideVol;
     }
 }
 #endif
@@ -2419,7 +2419,7 @@ INCLUDE_ASM("sound/bxaudio", func_00218B68__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::func_00218B68(cBoarder* rider)
 {
-    rider->func_0011F440(0);
+    rider->setBoardSoundsMuted(0);
 }
 #endif
 
@@ -3011,11 +3011,11 @@ void cBXAudio::HandleChatter(cBankMonitorInstance* Inst, float Time)
         vol = interpolateSoundCurve(5, speed);
         pitch = interpolateSoundCurve(6, speed);
     }
-    if (rider->Unknown5AE4 != 0) {
+    if (rider->BoardSoundsMuted != 0) {
         vol = 0;
         pitch = 0;
     }
-    int count = rider->func_0011F468();
+    int count = rider->takeBoardSoundStep();
     if (count > 0) {
         vol /= count;
     }
@@ -3030,8 +3030,8 @@ void cBXAudio::HandleGlide(cBankMonitorInstance* Inst, float Time)
 {
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int state = rider->MotionState;
-    if (state != rider->Unknown788) {
-        rider->Unknown788 = state;
+    if (state != rider->SoundMotionState) {
+        rider->SoundMotionState = state;
         if (state != 1) {
             MUSIC_StopBeatMonitor(0);
         }
@@ -3040,19 +3040,19 @@ void cBXAudio::HandleGlide(cBankMonitorInstance* Inst, float Time)
     int pitch = 0x40;
     if (state != 1) {
         int surface = Surface(rider);
-        if (surface != rider->Unknown790) {
-            rider->Unknown790 = surface;
+        if (surface != rider->GlideSurface) {
+            rider->GlideSurface = surface;
             Inst->Reset();
             BeginGlide(rider, surface);
         } else {
             RunBoardProgram(&GlidePrograms[surface], rider, &vol, &pitch);
         }
     }
-    if (rider->Unknown5AE4 != 0) {
+    if (rider->BoardSoundsMuted != 0) {
         vol = 0;
         pitch = 0;
     }
-    int count = rider->func_0011F468();
+    int count = rider->takeBoardSoundStep();
     if (count > 0) {
         vol /= count;
     }
@@ -3067,16 +3067,16 @@ void cBXAudio::HandleAIGlide(cBankMonitorInstance* Inst, float Time)
 {
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int state = rider->MotionState;
-    if (state != rider->Unknown788) {
-        rider->Unknown788 = state;
+    if (state != rider->SoundMotionState) {
+        rider->SoundMotionState = state;
     }
     int vol = 0;
     int pitch = 0x40;
     if (state < 4) {
         if (state >= 2) {
             int surface = Surface(rider);
-            if (surface != rider->Unknown790) {
-                rider->Unknown790 = surface;
+            if (surface != rider->GlideSurface) {
+                rider->GlideSurface = surface;
                 Inst->Reset();
                 BeginGlide(rider, Surface(rider));
             }
@@ -3097,19 +3097,19 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
     int pitch = 0x40;
     if (rider->MotionState != MS_Air) {
         int surface = Surface(rider);
-        if (surface != rider->Unknown794) {
-            rider->Unknown794 = surface;
+        if (surface != rider->CarveSurface) {
+            rider->CarveSurface = surface;
             Inst->Reset();
             BeginCarve(rider, Surface(rider));
         } else {
             RunBoardProgram(&CarvePrograms[Surface(rider)], rider, &vol, &pitch);
         }
     }
-    if (rider->Unknown5AE4 != 0) {
+    if (rider->BoardSoundsMuted != 0) {
         vol = 0;
         pitch = 0;
     }
-    int count = rider->func_0011F468();
+    int count = rider->takeBoardSoundStep();
     if (count > 0) {
         vol /= count;
     }

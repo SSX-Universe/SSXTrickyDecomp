@@ -17,7 +17,7 @@ void cRailSlideMotion::gainFocus(int previous)
 {
     Unknown08 = 0.0f;
     Unknown0C = 0.0f;
-    Unknown284.RateSlide(0.0f, 1.6666666f);
+    RailBoardTolScale.RateSlide(0.0f, 1.6666666f);
 }
 #endif
 
@@ -26,8 +26,8 @@ INCLUDE_ASM("ai/motion/railslidemotion", loseFocus__16cRailSlideMotioni);
 void cRailSlideMotion::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown284.set(-0.25f);
-    rider->Unknown284.RateSlide(1.0f, 1.6666666f);
+    rider->RailBoardTolScale.set(-0.25f);
+    rider->RailBoardTolScale.RateSlide(1.0f, 1.6666666f);
 }
 #endif
 
@@ -64,9 +64,9 @@ void cRailSlideMotion::resolve()
         float sideDistance = side * foot;
         float frontDistance = front * foot;
         float upDistance = up * foot;
-        float scale = Unknown284.X;
+        float scale = RailBoardTolScale.X;
         if (Unknown0C < 0.6f) {
-            Unknown284.X = 1.0f;
+            RailBoardTolScale.X = 1.0f;
             scale = 1.0f;
         }
         float maxSide = scale * 150.0f + (1.0f - scale) * 80.0f;
@@ -174,19 +174,19 @@ void cRailSlideMotion::resolve()
     if (!onRail) {
         Lean.clear();
         flagEventBoostPowerUp(RiderMetrix.evTakeoff(IsRidingFakie != Entry->IsGoofy, RailslideMode, 0, 0));
-        func_0012BEE0();
+        endRailslide();
         playJumpAnim();
         setMotionState(MS_Air);
-        cSpinControlState& spin = *Unknown5AE0;
+        cSpinControlState& spin = *Handler;
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
         setControlState(CS_Spin);
     } else {
-        Unknown470.sphMask = 3;
+        SphereTree.sphMask = 3;
         checkObjectCollisions();
         checkTerrainCollision();
-        Unknown470.sphMask = 0xFFFFFFFF;
+        SphereTree.sphMask = 0xFFFFFFFF;
     }
 }
 #endif

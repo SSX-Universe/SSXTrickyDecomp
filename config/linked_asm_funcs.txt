@@ -26,7 +26,7 @@ snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
 realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
 ai/boardersequence getSegmentValue__10tAnimTrackPCUcf
 ai/boardersequence loadBank__12cAnimBankManii
-ai/boarderground func_0012AE18__8cBoarderf
+ai/boarderground poseBoard__8cBoarderf
 realcore/file/ps2/cdvd CDVD_readstep
 main/loadscreens drawButtons__12cStartScreenii
 animation/boardermodel loadTextures__16cBoarderTexturesPv

@@ -369,7 +369,7 @@ void keepRelations(cWorldCircuit* circuit, int count, tRosterEntry* entries)
     gGameData.findSlot(entries[player].SlotId);
     for (i = 0; i < count; i++) {
         if (i != player) {
-            circuit->RivalAnger[entries[i].Rider] = cAppMan::TheAppMan->Game->AI->Boarders[i]->Slots[player].Unknown10;
+            circuit->RivalAnger[entries[i].Rider] = cAppMan::TheAppMan->Game->AI->Boarders[i]->Slots[player].Anger;
         }
     }
 }

@@ -838,7 +838,7 @@ void cLessonMan::clearWorld()
     gBucketMan.purgeBucket(4);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, 0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->reset();
-    resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Unknown5AE0);
+    resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Handler);
     resetWorld(cAppMan::TheAppMan->Game->AIWorld);
     cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
     cAppMan::TheAppMan->Game->getView(0)->Camera->restartView();

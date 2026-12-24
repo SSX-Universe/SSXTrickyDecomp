@@ -21,7 +21,7 @@ void cRailSlideControl::gainFocus(int previous)
     RiderMetrix.evSpin(0);
     moveBrake(0.0f);
     Unknown10 = 0;
-    Unknown1F0.RateSlide(0.0f, 3.3333333f);
+    AirCycle.RateSlide(0.0f, 3.3333333f);
     RiderAnim.blendOutAll();
     if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
         if (RailslideMode == 2) {
@@ -314,7 +314,7 @@ void cRailSlideControl::changeFakie()
     cBoarder* rider = this;
     rider->Lean.X = -rider->Lean.X;
     rider->RiderAnim.IsFlipped = rider->IsRidingFakie;
-    rider->Unknown244.X = -rider->Unknown244.X;
+    rider->LeanOffset.X = -rider->LeanOffset.X;
     rider->AirAdjRotFB = -rider->AirAdjRotFB;
     rider->AirAdjRotLR = -rider->AirAdjRotLR;
 }

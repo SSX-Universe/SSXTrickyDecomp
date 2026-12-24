@@ -259,7 +259,7 @@ INCLUDE_ASM("ai/cmpturn", func_001381E0);
 #include "ai/computer.h"
 
 // The handlers a computer rider switches between.
-cComputer::Handler cComputer::mCruiseLogic[4] = {
+cComputer::CruiseLogic cComputer::mCruiseLogic[4] = {
     &cComputer::jumpSetupCruise,
     &cComputer::followPathCruise,
     &cComputer::avoidTargetCruise,

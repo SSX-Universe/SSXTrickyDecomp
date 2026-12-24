@@ -492,7 +492,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
     if (ControlState == CS_Spin) {
         if (input->Spin.Unknown11) {
             if (cPlayerState::Unknown08 == 0x1A) {
-                cPlayerState::Unknown08 = func_0011D3D8();
+                cPlayerState::Unknown08 = chooseBasicGrab();
             }
             input->Spin.Unknown0 = cPlayerState::Unknown08;
         } else {
@@ -599,8 +599,8 @@ static inline float clamp(float value, float low, float high)
 void cPlayer::updateSpeedScale()
 {
     float scale = 1.0f;
-    if (Unknown100 >= 0) {
-        tOpponentInfo& slot = Slots[Unknown100];
+    if (CheckID >= 0) {
+        tOpponentInfo& slot = Slots[CheckID];
         float amount = slot.XYDist * fCos(slot.Theta - PathHeading + 3.1415927f);
         if (amount < LoCheckOffset) {
             scale += (amount - LoCheckOffset) / LoCheckOffset;

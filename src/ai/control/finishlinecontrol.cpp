@@ -153,7 +153,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", loseFocus__17cResetWaitControli);
 void cResetWaitControl::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown448 = 1.0f;
+    rider->Opacity = 1.0f;
     rider->FadeAlpha = 0.0f;
     if (rider->ViewIndex >= 0) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, rider->ViewIndex);
@@ -176,7 +176,7 @@ void cResetWaitControl::update(const tControlCmd& cmd)
 {
     cResetWaitControlState::Unknown08 += 1.0f / 60.0f;
     float level = (0.5f - cResetWaitControlState::Unknown08) * 2.0f;
-    Unknown448 = bracket(0.0f, level, 1.0f);
+    Opacity = bracket(0.0f, level, 1.0f);
     if (cResetWaitControlState::Unknown08 > 0.2f) {
         if (ViewIndex >= 0) {
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayBlackFade, ViewIndex);
@@ -195,7 +195,7 @@ void cResetWaitControl::update(const tControlCmd& cmd)
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }
-        func_00118C08(Unknown10);
+        chooseResetPath(Unknown10);
         putAtPath(Unknown0C, 0);
     }
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->AutoReplay) {

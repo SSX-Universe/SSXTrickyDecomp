@@ -92,14 +92,14 @@ void tCamTarget::update(int restart)
         if ((Direction.x() == 0.0f && Direction.y() == 0.0f) || ~Direction < 0.5f) {
             restart = 1;
         }
-        if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == MS_Wipeout) {
+        if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getMotionState() == MS_Wipeout) {
             if (!restart) {
                 Direction = (0.99f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
                             asVector3(0.01f * Boarder->Velocity);
             } else {
                 Direction = Boarder->Velocity;
             }
-        } else if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == MS_WipeoutRecover) {
+        } else if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getMotionState() == MS_WipeoutRecover) {
             if (!restart) {
                 Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
                             asVector3(0.05f * Boarder->Velocity);
@@ -1369,7 +1369,7 @@ void cBxCamera::update()
                         if (region.Data->NeedsLapsLeft && !boarder->LapsLeft) {
                             skip = 1;
                         }
-                        if (region.Data->Unknown172 && !boarder->func_0011F488()) {
+                        if (region.Data->Unknown172 && !boarder->isHoldingTrick()) {
                             skip = 1;
                         }
                     }
@@ -1414,8 +1414,8 @@ void cBxCamera::update()
     int mode = Mode;
     if (mode != kCameraMode_Reverse && !gReplayCameraOn && Targets[0].Boarder &&
         Targets[0].Boarder->ControlState != CS_GetupFromSit) {
-        if (!IsBlocked && (Targets[0].Boarder->getUnknown424() == MS_Wipeout ||
-                            Targets[0].Boarder->getUnknown424() == MS_WipeoutRecover)) {
+        if (!IsBlocked && (Targets[0].Boarder->getMotionState() == MS_Wipeout ||
+                            Targets[0].Boarder->getMotionState() == MS_WipeoutRecover)) {
             WipeoutAmount += 0.029166667f;
             if (WipeoutAmount > 0.98f) {
                 WipeoutAmount = 0.98f;
@@ -1427,7 +1427,7 @@ void cBxCamera::update()
             }
         }
     }
-    if (Targets[0].Boarder->getUnknown424() != MS_Wipeout && Targets[0].Boarder->getUnknown424() != MS_WipeoutRecover) {
+    if (Targets[0].Boarder->getMotionState() != MS_Wipeout && Targets[0].Boarder->getMotionState() != MS_WipeoutRecover) {
         IsBlocked = 0;
     }
 

@@ -919,7 +919,7 @@ INCLUDE_ASM("world/coursedata", getGroupPatch__FP13cCourseRefManiii);
 #ifdef SKIP_ASM
 // 83.1%, see doc/problematic_functions.md
 // Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
-void* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
+tPatchRecord* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
 {
     if (group == 0xFFFF) {
         return 0;

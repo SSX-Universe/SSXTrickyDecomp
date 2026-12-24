@@ -174,7 +174,7 @@ void cSnowStrips::addTrail(cBoarder* boarder, const t4Vector& position, const t4
     strip.Life = kStripLife;
     strip.NumPoints = tSnowStrip::kMaxPoints;
     strip.Age = 0.0f;
-    strip.Colour = boarder->Unknown5AE0->TotalLight;
+    strip.Colour = boarder->Handler->TotalLight;
     strip.Position = position + 5.0f * normal;
     strip.Velocity = throwVelocity(boarder->Velocity - normal * (boarder->Velocity * normal), normal);
     float size = frand(250.0f, 400.0f);
@@ -209,7 +209,7 @@ void cSnowStrips::addLanding(cBoarder* boarder, float amount)
     strip.Life = (speed * (0.8f / 490.53189f) + 0.2f) * kStripLife;
     strip.NumPoints = tSnowStrip::kMaxPoints;
     strip.Age = 0.0f;
-    strip.Colour = boarder->Unknown5AE0->TotalLight;
+    strip.Colour = boarder->Handler->TotalLight;
     strip.Position = boarder->SurfacePos + 3.0f * boarder->GroundNormal;
     strip.Velocity = throwVelocity(flat, boarder->GroundNormal);
     shapeArch(strip, speed, boarder->GroundNormal, forward, side, bracket(0.2f, ~flat / ~boarder->Velocity, 0.8f),
@@ -249,7 +249,7 @@ void cSnowStrips::update(cBoarder* boarder)
                 strip.Age = 0.0f;
                 strip.NumPoints = 12;
                 strip.Life = (speed * (0.8f / kStripMaxSpeed) + 0.2f) * kStripLife;
-                strip.Colour = boarder->Unknown5AE0->TotalLight;
+                strip.Colour = boarder->Handler->TotalLight;
                 strip.Position = boarder->SurfacePos;
                 strip.Velocity = flat;
                 shapeFan(strip, speed, normal, forward, side, across, 80.0f, surface->StripOpacity * 0.4f, 0.4f);
@@ -407,7 +407,7 @@ void cSnowBursts::addTrail(cBoarder* boarder, const t4Vector& position, const t4
     Strips.addTrail(boarder, position, velocity, normal);
     if (boarder->HitType != kHITTYPE_ANIMATED) {
         if (RecentBursts < 0.7f) {
-            addParticle(boarder->Unknown5AE0->TotalLight, position, normal, velocity, 0.1f);
+            addParticle(boarder->Handler->TotalLight, position, normal, velocity, 0.1f);
         }
         Strength = minFloat(Strength + 0.5f, 2.0f);
     }
@@ -429,7 +429,7 @@ void cSnowBursts::addLanding(cBoarder* boarder, float speed)
     if (boarder->HitType == kHITTYPE_ANIMATED) {
         return;
     }
-    const tBoarderRenderVector& light = boarder->Unknown5AE0->TotalLight;
+    const tBoarderRenderVector& light = boarder->Handler->TotalLight;
     int count = static_cast<int>(speed * -0.00090000004f);
     count = clampInt(count, 2, 8);
     float spread = (0.2f - speed * 0.00051428576f) * 1.5f;
@@ -487,7 +487,7 @@ void cSnowBursts::update(cBoarder* boarder)
     if (Strength > 0.0f) {
         float amount = Strength * 0.1f; // how much is thrown up
         if (RecentBursts < amount + 0.5f) {
-            addParticle(boarder->Unknown5AE0->TotalLight, boarder->SurfacePos, boarder->GroundNormal,
+            addParticle(boarder->Handler->TotalLight, boarder->SurfacePos, boarder->GroundNormal,
                           boarder->Velocity, amount * 0.5f);
         }
         Strength -= 1.0f / 60.0f;
@@ -608,7 +608,7 @@ void cSnowPuffs::update(cBoarder* boarder)
         particle.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
         particle.Texture = BXrand() & 3;
         particle.MaxAlpha = amount * 0.2f;
-        particle.Colour = boarder->Unknown5AE0->TotalLight;
+        particle.Colour = boarder->Handler->TotalLight;
         greyOut(particle.Colour, 0.5f);
         particle.Colour.Values[0] = 0.0f;
         clampColour(particle.Colour, 0.0f, 1.0f);
@@ -694,7 +694,7 @@ void cPowderPuffs::update(cBoarder* boarder)
             break;
         }
     }
-    Colour = boarder->Unknown5AE0->TotalLight;
+    Colour = boarder->Handler->TotalLight;
     greyOut(Colour, 0.5f);
     Colour.Values[0] = 0.0f;
     clampColour(Colour, 0.0f, 0.7f);
@@ -849,7 +849,7 @@ void cCarveSpray::update(cBoarder* boarder)
             Alpha = amount * (1.0f / 3.0f) + Alpha * 0.6666666f;
             if (Alpha > 0.02f) {
                 if (~(position - LastPosition) > 25.0f) {
-                    addParticle(boarder->Unknown5AE0->TotalLight, false);
+                    addParticle(boarder->Handler->TotalLight, false);
                     LastPosition = position;
                 }
                 placeNewest(position, flipped(axis, boarder->IsRidingFakie), Direction, boarder->Velocity,
@@ -865,10 +865,10 @@ void cCarveSpray::update(cBoarder* boarder)
         Width = 0.0f;
         Alpha = amount;
         NumAdded = 0;
-        addParticle(boarder->Unknown5AE0->TotalLight, true);
+        addParticle(boarder->Handler->TotalLight, true);
         placeNewest(position, flipped(axis, boarder->IsRidingFakie), Direction, boarder->Velocity, Width, 0.0f);
         LastPosition = position;
-        addParticle(boarder->Unknown5AE0->TotalLight, false);
+        addParticle(boarder->Handler->TotalLight, false);
         placeNewest(position, flipped(axis, boarder->IsRidingFakie), Direction, boarder->Velocity, Width,
             Alpha);
         IsActive = true;
@@ -1144,7 +1144,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         } else {
             position = boarder->SurfacePos;
         }
-        tBoarderRenderVector colour = boarder->Unknown5AE0->TotalLight;
+        tBoarderRenderVector colour = boarder->Handler->TotalLight;
         greyOut(colour, grey);
         colour.Values[1] += lighten;
         colour.Values[2] += lighten;
@@ -1171,16 +1171,16 @@ void cBoardEmitters::update(cBoarder* boarder)
     }
 
     if (boarder->HasTrickBoost) {
-        if (boarder->Unknown5AE0->HandGlow.X <= 0.0f) {
-            boarder->Unknown5AE0->HandGlow.RateSlide(1.0f, 0.0f);
-        } else if (boarder->Unknown5AE0->HandGlow.X >= 1.0f) {
-            boarder->Unknown5AE0->HandGlow.RateSlide(0.0f, 0.0f);
+        if (boarder->Handler->HandGlow.X <= 0.0f) {
+            boarder->Handler->HandGlow.RateSlide(1.0f, 0.0f);
+        } else if (boarder->Handler->HandGlow.X >= 1.0f) {
+            boarder->Handler->HandGlow.RateSlide(0.0f, 0.0f);
         }
-        boarder->Unknown5AE0->HandGlow.update();
-        float glow = boarder->Unknown5AE0->HandGlow.X; // how brightly the sparks glow
+        boarder->Handler->HandGlow.update();
+        float glow = boarder->Handler->HandGlow.X; // how brightly the sparks glow
         GlowLight = tBoarderRenderVector(0.0f, glow, glow, glow);
     } else {
-        boarder->Unknown5AE0->HandGlow.clear();
+        boarder->Handler->HandGlow.clear();
     }
 
     int onRail = boarder->MotionState == MS_Railslide; // whether the sparks come off a rail
@@ -1349,9 +1349,6 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
     axis.Quad = matrix.Rows[2].Quad;
     return axis;
 }
-
-// Descriptive name: func_00122E48 in line.
-static inline int getDriver(const cBoarder* boarder) { return boarder->Driver; }
 
 // The object at 0x3E4 of cBoarderRender (its allocation is called "PlayerIndicator").
 class cPlayerIndicator {
@@ -1551,16 +1548,16 @@ void cBoardTrailRing::update(cBoarder* boarder)
     t4Vector leftBack;
     t4Vector rightBack;
     if (boarder->MotionState == MS_Ground) {
-        rightFront = boarder->Unknown5760.Rows[0];
-        leftFront = boarder->Unknown5760.Rows[1];
-        leftBack = boarder->Unknown5760.Rows[2];
-        rightBack = boarder->Unknown5760.Rows[3];
+        rightFront = boarder->BoardCorners.Rows[0];
+        leftFront = boarder->BoardCorners.Rows[1];
+        leftBack = boarder->BoardCorners.Rows[2];
+        rightBack = boarder->BoardCorners.Rows[3];
     } else {
         const t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
         rightFront = bones[kRiderJoint_Hand1].getOffset();
         leftFront = bones[kRiderJoint_Hand0].getOffset();
-        leftBack = boarder->Unknown5760.Rows[0];
-        rightBack = boarder->Unknown5760.Rows[3];
+        leftBack = boarder->BoardCorners.Rows[0];
+        rightBack = boarder->BoardCorners.Rows[3];
     }
 
     t4Vector side = !(boarder->Velocity % boarder->GroundNormal);
@@ -1568,7 +1565,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
     t4Vector other = leftFront - leftBack;
     float acrossWidth = across * side;
     float otherWidth = other * side;
-    bool isRight = getLight(boarder->Unknown5AE0, side) < getLight(boarder->Unknown5AE0, -side);
+    bool isRight = getLight(boarder->Handler, side) < getLight(boarder->Handler, -side);
     float ramp = TrailFade;
     if (ramp == 0.0f) {
         LightSide = isRight ? 1.0f : -1.0f;
@@ -2014,7 +2011,7 @@ void cVisualAnger::update(cBoarder* boarder)
     }
     for (int i = 0; i < NumPlayers; i++) {
         Entries[i].IsShown = 1;
-        float amount = boarder->Slots[players[i]].Unknown10;
+        float amount = boarder->Slots[players[i]].Anger;
         Entries[i].AngerLevel = amount < 60.0f ? amount / 60.0f
             : amount < 80.98926f                 ? (amount - 60.0f) / 20.989258f + 1.0f
                                                  : (amount - 80.98926f) / 40.0f + 2.0f;
@@ -2355,10 +2352,10 @@ void cBoarderRender::update()
                 HandParticles[1], front1 + 3.0679526f * heading1, Velocity * (1.0f / 60.0f));
         }
     }
-    if (getDriver(this) == kDriver_Player) {
+    if (getDriver() == kDriver_Player) {
         Indicator->update(this);
     }
-    if (getDriver(this) != kDriver_Player) {
+    if (getDriver() != kDriver_Player) {
         VisualAnger->update(this);
     }
 }
@@ -2468,7 +2465,7 @@ INCLUDE_ASM("ai/boarderrender", renderEffects__15cBoarderHandler);
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::renderEffects()
 {
-    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_LoadLesson || Unknown448 == 0.0f) {
+    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_LoadLesson || Opacity == 0.0f) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -2484,13 +2481,13 @@ void cBoarderHandler::renderEffects()
     }
     Spray->render();
     if (cAppMan::TheAppMan->Game->NumViews >= 2 && cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated >= 2 &&
-        getDriver(this) == kDriver_Player) {
+        getDriver() == kDriver_Player) {
         tGameView* view = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
         if (view->Camera->getRider() != static_cast<cBoarder*>(this)) {
             Indicator->render();
         }
     }
-    if (getDriver(this) != kDriver_Player) {
+    if (getDriver() != kDriver_Player) {
         VisualAnger->render();
     }
 
@@ -2526,7 +2523,7 @@ void cBoarderHandler::renderEffects()
         reinterpret_cast<const t4Vector*>(&LightDirections[1]), reinterpret_cast<const t4Vector*>(&LightColours[1]),
         reinterpret_cast<const t4Vector*>(&LightDirections[2]), reinterpret_cast<const t4Vector*>(&LightColours[2]));
     graphics->SetViewportZBias(-35.02286f, Position);
-    if (Unknown448 < 0.95f) {
+    if (Opacity < 0.95f) {
         graphics->SetLightMats(lights);
         graphics->SetBlendMode(GM_BLEND_KEEP);
         graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
@@ -2560,7 +2557,7 @@ void cBoarderHandler::renderEffects()
             light.Vector.Y = 0.0f;
             light.Vector.Z = -1.0f;
             Shadow->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Up), light,
-                                                  DefaultBones, Unknown5760.Rows);
+                                                  DefaultBones, BoardCorners.Rows);
             int previous = graphics->GetDrawLayer();
             graphics->SetDrawLayer(1);
             graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
@@ -2614,10 +2611,10 @@ INCLUDE_ASM("ai/boarderrender", getBoardPoints__14cBoarderRenderP20tBoarderRende
 #ifdef SKIP_ASM
 void cBoarderRender::getBoardPoints(tBoarderRenderMatrix* out)
 {
-    out->Row0.t4vect::operator=(Unknown5760.Rows[0]);
-    out->Row1.t4vect::operator=(Unknown5760.Rows[1]);
-    out->Row2.t4vect::operator=(Unknown5760.Rows[2]);
-    out->Row3.t4vect::operator=(Unknown5760.Rows[3]);
+    out->Row0.t4vect::operator=(BoardCorners.Rows[0]);
+    out->Row1.t4vect::operator=(BoardCorners.Rows[1]);
+    out->Row2.t4vect::operator=(BoardCorners.Rows[2]);
+    out->Row3.t4vect::operator=(BoardCorners.Rows[3]);
 }
 #endif
 

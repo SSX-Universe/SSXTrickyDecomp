@@ -21,6 +21,6 @@ void freeCourse(cCourseData* obj, int arg);
 int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures);
 
 // Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
-void* getGroupPatch(cCourseRefMan* man, int group, int node, int patch);
+tPatchRecord* getGroupPatch(cCourseRefMan* man, int group, int node, int patch);
 
 #endif /* WORLD_COURSEDATA_H */

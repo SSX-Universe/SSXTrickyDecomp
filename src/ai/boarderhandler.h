@@ -457,12 +457,12 @@ public:
 // The rider's members that need the whole of cBoarderHandler: retail has their copies in front of its own.
 inline void cBoarder::setMotionState(int arg)
 {
-    Unknown5AE0->_setMotionState(arg);
+    Handler->_setMotionState(arg);
 }
 
 inline void cBoarder::setControlState(eControlState state)
 {
-    Unknown5AE0->_setControlState(state);
+    Handler->_setControlState(state);
 }
 
 // Descriptive name: What a surface's gravity is divided by for the force of the snow.

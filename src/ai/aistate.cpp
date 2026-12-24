@@ -82,9 +82,9 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
             ai.Boarders[i]->LoCheckOffset = -517.34393f;
             ai.Boarders[i]->HiCheckOffset = 517.34393f;
         }
-        ai.Boarders[order[0]]->Unknown100 = order[1];
+        ai.Boarders[order[0]]->CheckID = order[1];
         for (i = 1; i < ai.NumberOfRidersAllocated; i++) {
-            ai.Boarders[order[i]]->Unknown100 = order[i - 1];
+            ai.Boarders[order[i]]->CheckID = order[i - 1];
         }
         break;
     case kGameModePracticeRace:
@@ -153,7 +153,7 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
             cBoarder* rider = ai.Boarders[computers[i]];
             cBoarder* target = ai.Boarders[players[player]];
             float slack = 0.0f;
-            rider->Unknown100 = players[player];
+            rider->CheckID = players[player];
             float done = (length - rider->MinDistanceLeft) / length;
             rider->HiCheckOffset = length;
             rider->LoCheckOffset = -length;
@@ -217,7 +217,7 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
     }
     default:
         for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
-            ai.Boarders[i]->Unknown100 = -1;
+            ai.Boarders[i]->CheckID = -1;
         }
         break;
     }
@@ -237,7 +237,7 @@ INCLUDE_ASM("ai/aistate", clearTargets__15cEndRaceHandlerR3cAI);
 void cEndRaceHandler::clearTargets(cAI& ai)
 {
     for (int i = 0; i < ai.NumberOfComputersAllocated; i++) {
-        ai.Computers[i]->Unknown100 = -1;
+        ai.Computers[i]->CheckID = -1;
     }
 }
 #endif
@@ -249,10 +249,10 @@ void cRaceHandler::UpdateGroupAI(cAI& ai)
 {
     for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
         cBoarder* rider = ai.Boarders[i];
-        t4Vector position = rider->Unknown470.boundCen;
+        t4Vector position = rider->SphereTree.boundCen;
         for (int j = i + 1; j < ai.NumberOfRidersAllocated; j++) {
             cBoarder* other = ai.Boarders[j];
-            t4Vector otherPosition = other->Unknown470.boundCen;
+            t4Vector otherPosition = other->SphereTree.boundCen;
             t4Vector between;
             between = position - otherPosition;
             float distance = EA::Math::fSqrt(between.Vector.X * between.Vector.X + between.Vector.Y * between.Vector.Y);
