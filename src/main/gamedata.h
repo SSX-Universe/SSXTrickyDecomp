@@ -312,6 +312,9 @@ struct tGameSettings {
 // Descriptive name: the size of a replay's file.
 enum { kReplayFileSize = 0x80000 };
 
+// Descriptive name: the same number as the version in a replay's header (kReplaySaveVersion).
+enum { kOptionsSaveVersion = 0x12300003 };
+
 // Descriptive name: the options and the progress that are saved (0x27D4 bytes, up to the roster). The options screen reads them
 // through widgets.
 class tGameOptions {
@@ -330,7 +333,7 @@ public:
     /* 0x16BC */ tCourseRecords CourseRecords[kNumCourses];
     // Descriptive name: the checksum of the saved options, taken with this word zero.
     /* 0x27CC */ int Checksum;
-    /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
+    /* 0x27D0 */ int SaveVersion; // descriptive name: kOptionsSaveVersion once saved; nothing reads it
 };
 
 // The array at 0x320C of the table: the rest of the table is unknown.

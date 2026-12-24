@@ -345,6 +345,7 @@ tRecordTable* cGameData::getRecords(int which, int index)
 
 INCLUDE_ASM("main/gamedata", getRankName__9cGameDatai);
 #ifdef SKIP_ASM
+// Rank 0 is the highest.
 const unsigned short* cGameData::getRankName(int rank)
 {
     if (rank == 0) {
@@ -522,9 +523,29 @@ int cGameData::isRiderOpen(int rider)
 
 INCLUDE_ASM("main/gamedata", isCourseExcluded__9cGameDatai);
 #ifdef SKIP_ASM
+// Descriptive names: the courses that a mode doesn't offer, a bit for each.
+enum tCourseMask {
+    kCourses_None = 0,
+    kCourses_Tutorial = 1 << kVenueTrickTutorial,
+    kCourses_TutorialUntracked = kCourses_Tutorial | 1 << kVenueUntracked,
+    kCourses_TutorialUntrackedPipedream = kCourses_TutorialUntracked | 1 << kVenuePipedream,
+    kCourses_ToTokyoMegaplex = (1 << (kVenueTokyoMegaplex + 1)) - 1 // the first nine
+};
+
 int cGameData::isCourseExcluded(int course)
 {
-    int masks[10] = {0x400, 0x400, 0x4C0, 0x480, 0x4C0, 0x4C0, 0x1FF, 0x4C0, 0x400, 0};
+    int masks[10] = {
+        kCourses_Tutorial,                   // kGameModePracticeKnockdown
+        kCourses_Tutorial,                   // kGameModePracticeFreeride
+        kCourses_TutorialUntrackedPipedream, // kGameModePracticeRace
+        kCourses_TutorialUntracked,          // kGameModePracticeShowoff
+        kCourses_TutorialUntrackedPipedream, // kGameModeCircuitRace
+        kCourses_TutorialUntrackedPipedream, // kGameModeCircuitShowoff
+        kCourses_ToTokyoMegaplex,            // kGameModeLesson
+        kCourses_TutorialUntrackedPipedream, // kGameModePracticeTimedRace
+        kCourses_Tutorial,                   // kGameModeDemo
+        kCourses_None                        // kGameModeTest
+    };
     return (masks[Roster.Mode] >> course) & 1;
 }
 #endif
@@ -533,8 +554,19 @@ INCLUDE_ASM("main/gamedata", isCourseOpen__9cGameDataii);
 #ifdef SKIP_ASM
 bool cGameData::isCourseOpen(int mode, int course)
 {
-    int masks[10] = {0xFFFFFBFF, 0xFFFFFBFF, 0xFFFFFB3F, 0xFFFFFB7F, 0xFFFFFB3F,
-                     0xFFFFFB3F, 0xFFFFFE00, 0xFFFFFB3F, 0xFFFFFBFF, 0xFFFFFFFF};
+    // The courses that each mode offers: all but those of isCourseExcluded.
+    int masks[10] = {
+        ~kCourses_Tutorial,                   // kGameModePracticeKnockdown
+        ~kCourses_Tutorial,                   // kGameModePracticeFreeride
+        ~kCourses_TutorialUntrackedPipedream, // kGameModePracticeRace
+        ~kCourses_TutorialUntracked,          // kGameModePracticeShowoff
+        ~kCourses_TutorialUntrackedPipedream, // kGameModeCircuitRace
+        ~kCourses_TutorialUntrackedPipedream, // kGameModeCircuitShowoff
+        ~kCourses_ToTokyoMegaplex,            // kGameModeLesson
+        ~kCourses_TutorialUntrackedPipedream, // kGameModePracticeTimedRace
+        ~kCourses_Tutorial,                   // kGameModeDemo
+        ~kCourses_None                        // kGameModeTest
+    };
     if (gCheatUnlockAll) {
         return (masks[mode] >> course) & 1;
     }
@@ -728,6 +760,7 @@ int getPage(int trick)
 
 INCLUDE_ASM("main/gamedata", getPageSize__Fi);
 #ifdef SKIP_ASM
+// Every page of a trick book has five tricks.
 int getPageSize(int page)
 {
     return 5;

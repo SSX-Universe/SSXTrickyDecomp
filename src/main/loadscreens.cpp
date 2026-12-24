@@ -21,9 +21,15 @@
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive names: the buttons among the pictures of the start screen, after the pad button each one stands for in
-// cStartScreenSingle::update.
-enum { PICTURE_START_CIRCLE = 0x4F, PICTURE_START_TRIANGLE = 0x50, PICTURE_START_X = 0x51, PICTURE_START_SQUARE = 0x52 };
+// Descriptive names: the front end's pictures that the start screen draws, with the numbers of tFrontEndPicture
+// (fe/fe3dwidgets.h; including it here changes the object file).
+enum {
+    kStartPicture_Black = 0x28, // kFEPicture_ProfileEdge there
+    kStartPicture_Circle = 0x4F,
+    kStartPicture_Triangle = 0x50,
+    kStartPicture_Cross = 0x51,
+    kStartPicture_Square = 0x52
+};
 
 // Descriptive names: a button's name begins so far to the right of its picture, and the next button so far after the name.
 static const float kButtonTextOffset = 35.0f;
@@ -127,7 +133,7 @@ int cStartScreen::render()
     gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
     gShapeRenderer.drawTexturedRect(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
-    drawPictureSized(getPicture(cAppMan::TheAppMan->Pictures, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
+    drawPictureSized(getPicture(cAppMan::TheAppMan->Pictures, kStartPicture_Black), 0.0f, 0.0f, 1.0f, 1.0f, 0);
     if (!IsDone) {
         renderMessage();
     }
@@ -186,52 +192,55 @@ void cStartScreen::drawCardWarning()
 
 INCLUDE_ASM("main/loadscreens", getButtonsWidth__12cStartScreenii);
 #ifdef SKIP_ASM
+// Descriptive name: how wide a button's text is.
+#define TEXT_WIDTH(id) Font.textExtent(appText(id), 0, 1.0f)
+
 float cStartScreen::getButtonsWidth(int count, int buttons)
 {
     float width = 0.0f;
 
     if (count == 3) {
         if (buttons & kStartButton_Continue) {
-            width = Font.textExtent(appText(kOVContinue), 0, 1.0f);
+            width = TEXT_WIDTH(kOVContinue);
         } else {
-            width = Font.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
+            width = TEXT_WIDTH(kOVContinueNoSave);
         }
-        width += Font.textExtent(appText(kOVRetry), 0, 1.0f);
+        width += TEXT_WIDTH(kOVRetry);
         if (buttons & kStartButton_Cancel) {
-            width += Font.textExtent(appText(kOVCancel), 0, 1.0f);
+            width += TEXT_WIDTH(kOVCancel);
         } else if (buttons & kStartButton_CancelManage) {
-            width += Font.textExtent(appText(kOVCancelManage), 0, 1.0f);
+            width += TEXT_WIDTH(kOVCancelManage);
         } else {
-            width += Font.textExtent(appText(kOVFormat), 0, 1.0f);
+            width += TEXT_WIDTH(kOVFormat);
         }
     } else if (count == 2) {
         if (buttons & kStartButton_Continue) {
-            width = Font.textExtent(appText(kOVContinue), 0, 1.0f);
+            width = TEXT_WIDTH(kOVContinue);
         } else {
-            width = Font.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
+            width = TEXT_WIDTH(kOVContinueNoSave);
         }
         if (buttons & kStartButton_Retry) {
-            width += Font.textExtent(appText(kOVRetry), 0, 1.0f);
+            width += TEXT_WIDTH(kOVRetry);
         } else if (buttons & kStartButton_Cancel) {
-            width += Font.textExtent(appText(kOVCancel), 0, 1.0f);
+            width += TEXT_WIDTH(kOVCancel);
         } else if (buttons & kStartButton_CancelManage) {
-            width += Font.textExtent(appText(kOVCancelManage), 0, 1.0f);
+            width += TEXT_WIDTH(kOVCancelManage);
         } else {
-            width += Font.textExtent(appText(kOVFormat), 0, 1.0f);
+            width += TEXT_WIDTH(kOVFormat);
         }
     } else if (count == 1) {
         if (buttons & kStartButton_ContinueNoSave) {
-            width = Font.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
+            width = TEXT_WIDTH(kOVContinueNoSave);
         } else if (buttons & kStartButton_Continue) {
-            width = Font.textExtent(appText(kOVContinue), 0, 1.0f);
+            width = TEXT_WIDTH(kOVContinue);
         } else if (buttons & kStartButton_CancelManage) {
-            width = Font.textExtent(appText(kOVCancelManage), 0, 1.0f);
+            width = TEXT_WIDTH(kOVCancelManage);
         } else if (buttons & kStartButton_Cancel) {
-            width = Font.textExtent(appText(kOVCancel), 0, 1.0f);
+            width = TEXT_WIDTH(kOVCancel);
         } else if (buttons & kStartButton_Retry) {
-            width = Font.textExtent(appText(kOVRetry), 0, 1.0f);
+            width = TEXT_WIDTH(kOVRetry);
         } else {
-            width += Font.textExtent(appText(kOVFormat), 0, 1.0f);
+            width += TEXT_WIDTH(kOVFormat);
         }
     }
     width += count * kButtonTextOffset;
@@ -248,18 +257,18 @@ float cStartScreen::drawButton(float x, float y, int button, const unsigned shor
     switch (button) {
     case kStartButton_Continue:
     case kStartButton_ContinueNoSave:
-        icon = PICTURE_START_X;
+        icon = kStartPicture_Cross;
         break;
     case kStartButton_RetryCircle:
-        icon = PICTURE_START_CIRCLE;
+        icon = kStartPicture_Circle;
         break;
     case kStartButton_Retry:
     case kStartButton_CancelManage:
     case kStartButton_Cancel:
-        icon = PICTURE_START_TRIANGLE;
+        icon = kStartPicture_Triangle;
         break;
     case kStartButton_Format:
-        icon = PICTURE_START_SQUARE;
+        icon = kStartPicture_Square;
         break;
     }
     drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, icon), x, y, 0, 1.0f, 1.0f);
