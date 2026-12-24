@@ -4,7 +4,7 @@
 #include "main/gamedata.h"
 #include "ai/aggressionmanager.h"
 
-// Descriptive name: how one rider gets on with another: the annoyance that makes him angry, his anger at the start and
+// Descriptive name: how one rider gets on with another: the annoyance that leads to anger, the anger at the start and
 // the most it can get to (0 to 100), and the relation. A macro, because the code doesn't match with an inline function.
 #define SET_RELATION(rider, other, angerLimit, startAnger, maxAnger, relation) \
     Relations[rider][other].AngerLimit = angerLimit;                           \
@@ -269,7 +269,7 @@ void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSl
             int rider = entries[i].Rider;
             int other = entries[j].Rider;
             if (entries[j].SlotId >= 0) {
-                // The other one is a player: his progress keeps how angry the rider is at him.
+                // The other one is a player, whose saved progress has the rider's anger.
                 tPlayerSlot* slot = &slots[gGameData.findSlot(entries[j].SlotId)];
                 entries[i].Opinions[j].Anger = slot->Progress->Values[rider].Anger;
             } else {

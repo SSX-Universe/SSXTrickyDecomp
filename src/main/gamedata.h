@@ -10,7 +10,7 @@
 
 // Descriptive names: how a rider gets on with another one of the race (cAggressionManager's tAggressionRelation).
 struct tOpinion {
-    /* 0x0 */ signed char Anger; // how angry he is, 0 to 100
+    /* 0x0 */ signed char Anger; // 0 to 100
     /* 0x1 */ unsigned char MaxAnger;
     /* 0x2 */ unsigned int AngerLimit : 8;
     /* 0x3 */ unsigned char Relation; // a tRelation

@@ -9,9 +9,9 @@ class tPlayerSlot;
 
 // Descriptive names: how one rider gets on with another. Size 0x10.
 struct tAggressionRelation {
-    /* 0x0 */ int AngerLimit; // how much annoyance he takes before he gets angry
-    /* 0x4 */ int StartAnger; // how angry he is before the first race, 0 to 100
-    /* 0x8 */ int MaxAnger;   // the most he can get to
+    /* 0x0 */ int AngerLimit; // how much annoyance it takes to make the rider angry
+    /* 0x4 */ int StartAnger; // the anger before the first race, 0 to 100
+    /* 0x8 */ int MaxAnger;   // the most it can get to
     /* 0xC */ tRelation Relation;
 };
 

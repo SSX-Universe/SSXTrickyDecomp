@@ -774,8 +774,8 @@ The names are ours. What shows the meaning:
 
 - Riders: `gRiderRecords` has the names Eddie to Marisol with the numbers 0 to 11.
 - AngerLimit: `cBoarder::flagEventBump`, `flagEventHardBump` and `flagEventKnockdown` add 9, 15 and 30 to a rider's annoyance at the
-  other one and start his anger when it reaches this value.
-- Anger, MaxAnger: `cBoarder::startAnger` chooses how hard he hits back by Anger (from 60, from 81) and then adds 15, at most to
+  other one and start the anger when it reaches this value.
+- Anger, MaxAnger: `cBoarder::startAnger` chooses how hard the rider hits back by Anger (from 60, from 81) and then adds 15, at most to
   MaxAnger. The next-race screen draws it in green up to 20 and in red above 80.
 - StartAnger: the first Anger of a computer rider, and the least that `coolRoster` leaves.
 - Friend (1): AngerLimit 66 to 100, StartAnger 10 to 19, and `startAnger` never gets past the lightest kind of contact.
