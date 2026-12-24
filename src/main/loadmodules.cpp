@@ -65,6 +65,8 @@ inline int getMode(const tRaceRoster* roster)
 }
 #endif
 
+INCLUDE_RODATA("main/loadmodules", D_003A4B20);
+
 INCLUDE_RODATA("main/loadmodules", D_003A4B30);
 
 INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
