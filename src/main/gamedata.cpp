@@ -1764,7 +1764,7 @@ void cGameData::resetProgress(int rider)
     progress->OpenOutfits = 1;
     averageStats(progress->ScaledStats, gRiderRecords[rider].Stats);
     for (int i = 0; i < 4; i++) {
-        progress->Stats[i] = SHOWN_POINTS(progress->ScaledStats[i]);
+        progress->Stats[i] = static_cast<int>(progress->ScaledStats[i] * kShownShare + 0.5f);
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
         progress->Rivals[i].PointsWon = 0;
