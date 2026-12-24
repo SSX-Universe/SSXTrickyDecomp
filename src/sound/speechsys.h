@@ -26,6 +26,9 @@ cSpeechBank* LoadSpeechBank(const char* name, void* data);
 
 class cSpeechInstance;
 
+// Descriptive names: the channels, and how many banks the speech library has room for.
+enum { NUM_SPEECH_CHANNELS = 2, MAX_SPEECH_BANKS = 300 };
+
 // A sample request for a channel: the bank and the offset in its data file (descriptive).
 struct tSpeechSample {
     /* 0x0 */ int mBank;
@@ -48,9 +51,9 @@ public:
     // Descriptive name: Finds a speech sample's bank in the channels and queues the sample.
     int SPEECH_FindBank(tSpeechSample* sample);
     // Descriptive name: turns a channel's timing against the other stream on or off.
-    void SPEECH_SetSync(int index, int value);
+    void SPEECH_SetSync(int index, int sync);
     // Descriptive name: -1 holds a channel's samples until they are released.
-    void SPEECH_SetHold(int index, int value);
+    void SPEECH_SetHold(int index, int hold);
     // Descriptive name: Sets the position, speaker and callback for a channel's speech request.
     void SPEECH_SetRequest(int index, t4vect* position, void (*callback)(int), int speaker, float radius);
     // Descriptive name: Clears the four requests of a speech channel.
@@ -92,14 +95,14 @@ public:
     // Descriptive name: finds the bank of a speech sample and queues the sample, or times it against the other stream.
     int FindBank(tSpeechSample* sample);
     // Descriptive name: Plays the channel's next speech when it is ready.
-    void Update(int value);
+    void Update(int channel);
     void AddBank(const char* name, void* data);
     void Purge();
     int IsPlaying();
     // Descriptive name: turns the timing against the other stream on or off.
-    void SetSync(int value);
+    void SetSync(int sync);
     // Descriptive name: -1 holds the samples until they are released.
-    void SetHold(int value);
+    void SetHold(int hold);
     // Descriptive name. That the original had this function is a guess.
     void SetPosition(t4vect* position, void* ptr)
     {

@@ -198,10 +198,10 @@ void GetAudioVolumeTriggers(void* worldSound, int instance, int& trigger0, int& 
 INCLUDE_ASM("sound/icepick/worldtrigger", CalculateVolume__11cWorldSoundff);
 #ifdef SKIP_ASM
 // The volume at a distance (0 at the centre to 1 at the edge) for a falloff curve.
-float cWorldSound::CalculateVolume(float type, float distance)
+float cWorldSound::CalculateVolume(float curve, float distance)
 {
     float volume;
-    switch (static_cast<int>(type)) {
+    switch (static_cast<int>(curve)) {
     case 0:
         volume = distance * distance;
         volume = 1.0f - volume;

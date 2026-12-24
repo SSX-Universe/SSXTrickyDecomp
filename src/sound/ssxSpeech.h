@@ -122,6 +122,6 @@ void SayPunch(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 
 // Descriptive name: a rider's words when bumped.
-void SayBumped(cBXAudio* audio, cBoarder* rider, int which);
+void SayBumped(cBXAudio* audio, cBoarder* rider, int isSpun);
 
 #endif /* SOUND_SSXSPEECH_H */

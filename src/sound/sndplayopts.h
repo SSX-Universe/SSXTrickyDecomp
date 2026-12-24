@@ -25,8 +25,11 @@ struct cDelayOpts {
 #define SNDOPTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define SNDOPTS_FMAX(a, b) ((a) < (b) ? (b) : (a))
 
-// A stack of play options (SSX 3's cSndPlayOpts, without mCloseOnEnd and the two-player members). Tricky's sound classes derive
-// from each other in a plain chain. Only the members used by decompiled code are named.
+// Descriptive name: how many times OPTS_Open can be called before an OPTS_Close.
+enum { MAX_OPTS_LEVELS = 4 };
+
+// A stack of play options (SSX 3's cSndPlayOpts, without mCloseOnEnd and the two-player members). Tricky's sound
+// classes derive from each other in a plain chain.
 class cSndPlayOpts : public cSoundSys {
 public:
     cSndPlayOpts(eSOUNDDEF_MODE mode);
@@ -113,11 +116,11 @@ public:
     /* 0x08 */ SNDPLAYOPTS mDefault;
     /* 0x20 */ volatile int mInst; // the current level
     /* 0x24 */ SNDPLAYOPTS* mCurrent;
-    /* 0x28 */ const void* mPosition[4];
+    /* 0x28 */ const void* mPosition[MAX_OPTS_LEVELS];
     /* 0x38 */ bool* mPosStatic;
     /* 0x3C */ int* mBaseVol;
     /* 0x40 */ float** mVolControl;
-    /* 0x44 */ tSndPlayCallback mCallback[4];
+    /* 0x44 */ tSndPlayCallback mCallback[MAX_OPTS_LEVELS];
     /* 0x64 */ void** mPtr;
     /* 0x68 */ int* mViewport;
     /* 0x6C */ float* mVanish;

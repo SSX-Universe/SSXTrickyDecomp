@@ -46,7 +46,7 @@ void cController::BANKMONITOR_Update(float Time)
     if (mPaused) {
         Time = 0.0f;
     }
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < NUM_BANK_MONITORS; i++) {
         mBankMonitorInstance[i].Update(this, Time);
     }
 }
@@ -59,7 +59,7 @@ void cMonitorInstance::Update(cController* ControlPtr)
     if (mEnabled == 0) {
         return;
     }
-    mCountdown -= 10;
+    mCountdown -= 10; // ms
     if (mCountdown < 5) {
         if ((ControlPtr->*mCallback)(this) != 0) {
             Reset();
@@ -77,7 +77,7 @@ void cController::MONITOR_Update()
 {
     if (!cMonitor::mPaused) {
         cMonitor::MONITOR_Update();
-        for (int i = 0; i < 48; i++) {
+        for (int i = 0; i < NUM_MONITORS; i++) {
             mMonitorInstance[i].Update(this);
         }
     }

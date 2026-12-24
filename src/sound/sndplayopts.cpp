@@ -11,17 +11,17 @@ cSndPlayOpts::cSndPlayOpts(eSOUNDDEF_MODE mode)
     : cSoundSys(mode)
 {
     mInst = -1;
-    mCurrent = new ("mCurrent", 0) SNDPLAYOPTS[4];
-    mPosStatic = new ("mPosStatic", 0) bool[4];
-    mBaseVol = new ("mBaseVol", 0) int[4];
-    mVolControl = new ("mVolControl", 0) float*[4];
-    mPtr = new ("mPtr", 0) void*[4];
-    mViewport = new ("mViewport", 0) int[4];
-    mVanish = new ("mVanish", 0) float[4];
-    mRadius = new ("mRadius", 0) float[4];
-    mDelay = new ("mDelay", 0) cDelayOpts[4];
-    mExternalVol = new ("mExternalVol", 0) bool[4];
-    mCloseOnEnd = new ("mCloseOnEnd", 0) bool[4];
+    mCurrent = new ("mCurrent", 0) SNDPLAYOPTS[MAX_OPTS_LEVELS];
+    mPosStatic = new ("mPosStatic", 0) bool[MAX_OPTS_LEVELS];
+    mBaseVol = new ("mBaseVol", 0) int[MAX_OPTS_LEVELS];
+    mVolControl = new ("mVolControl", 0) float*[MAX_OPTS_LEVELS];
+    mPtr = new ("mPtr", 0) void*[MAX_OPTS_LEVELS];
+    mViewport = new ("mViewport", 0) int[MAX_OPTS_LEVELS];
+    mVanish = new ("mVanish", 0) float[MAX_OPTS_LEVELS];
+    mRadius = new ("mRadius", 0) float[MAX_OPTS_LEVELS];
+    mDelay = new ("mDelay", 0) cDelayOpts[MAX_OPTS_LEVELS];
+    mExternalVol = new ("mExternalVol", 0) bool[MAX_OPTS_LEVELS];
+    mCloseOnEnd = new ("mCloseOnEnd", 0) bool[MAX_OPTS_LEVELS];
     OPTS_Open();
     OPTS_LibDefault();
     OPTS_SetDefault();

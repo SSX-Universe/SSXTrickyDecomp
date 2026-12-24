@@ -116,7 +116,7 @@ public:
     void CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max);
     void AddInstanceToGrid(tInstanceAudio* audio);
     void TriggerWorldAudio(const t4Vector& position, int view);
-    float CalculateVolume(float type, float distance);
+    float CalculateVolume(float curve, float distance);
 
     /* 0x00 */ char* File;
     /* 0x04 */ int FileSize; // descriptive name

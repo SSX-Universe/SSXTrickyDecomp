@@ -221,11 +221,11 @@ void tCrowdInstance::Update()
             }
         }
     }
-    int pitch = 0x1000; // 1.0, as the volume
-    int volume = 0x1000;
+    int pitch = SOUND_PITCH_NORMAL;
+    int volume = 0x1000; // 1.0
     if (mState != CROWD_ANTICIPATE_OFF) {
         int level = gpCrowdSys->GetCrowdTrickLevel(mViewPort, &pitch, &volume);
-        if (level == 1 || level == 2) {
+        if (level == keCrowdIntensity_Medium || level == keCrowdIntensity_High) {
             mLevel = level;
         }
         if (mState == CROWD_ANTICIPATE_WAITING && level != keCrowdIntensity_Num) {
@@ -266,10 +266,10 @@ void tCrowdInstance::Update()
 
 INCLUDE_ASM("sound/crowdsys", SetSlotVolume__14tCrowdInstanceii);
 #ifdef SKIP_ASM
-void tCrowdInstance::SetSlotVolume(int slot, int value)
+void tCrowdInstance::SetSlotVolume(int slot, int volume)
 {
     if (slot >= 0 && mCrowdObjectsInfo[slot].pCrowdObjectPos) {
-        mCrowdObjectsInfo[slot].mVolume = value;
+        mCrowdObjectsInfo[slot].mVolume = volume;
     }
 }
 #endif
@@ -307,7 +307,7 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
         mPosition = *slot->pCrowdObjectPos;
     }
     if (!slot->pInfo) {
-        i = 0; // a for loop here doesn't match
+        i = 0;
         do {
             if (mCrowdAmbientInfo[i].numObjects == 0) {
                 mCrowdAmbientInfo[i].sampleID = sound;
@@ -427,7 +427,7 @@ void tCrowdInstance::PlayFall(int intensity)
             gpCrowdSys->OPTS_ExternalVol(true);
             gpCrowdSys->OPTS_Viewport(mViewPort);
             mHandle = gpCrowdSys->MIDI_Play();
-            mLevel = ~intensity;
+            mLevel = ~intensity; // -1 to -3
         }
     }
 }
@@ -482,11 +482,12 @@ void tCrowdInstance::UpdateSwell(cBankMonitorInstance* monitor, float delta)
     }
     mSwellTime -= delta;
     tCrowdLevelData* data = &gpCrowdSys->CrowdData[mAmbientCheerIntensity];
-    int bend = 64;
+    int bend = SOUND_BEND_NONE;
     if (mSwellTime > data->mDecay) {
-        bend = static_cast<int>(data->mMaxBend * (data->mAttack - (mSwellTime - data->mDecay)) / data->mAttack) + 64;
+        bend = static_cast<int>(data->mMaxBend * (data->mAttack - (mSwellTime - data->mDecay)) / data->mAttack) +
+               SOUND_BEND_NONE;
     } else if (mSwellTime > 0.0f) {
-        bend = static_cast<int>(data->mMaxBend * mSwellTime / data->mDecay) + 64;
+        bend = static_cast<int>(data->mMaxBend * mSwellTime / data->mDecay) + SOUND_BEND_NONE;
     }
     monitor->SetPitchBend(bend);
 }
@@ -647,13 +648,13 @@ void cCrowdSys::CROWD_Stop(int handle, float fadeTime)
 
 INCLUDE_ASM("sound/crowdsys", CROWD_SetVolume__9cCrowdSysii);
 #ifdef SKIP_ASM
-void cCrowdSys::CROWD_SetVolume(int handle, int value)
+void cCrowdSys::CROWD_SetVolume(int handle, int volume)
 {
     if (handle >= 0 && mpCrowdInstances) {
         int instance;
         int slot;
         CROWD_SplitHandle(handle, &instance, &slot);
-        mpCrowdInstances[instance].SetSlotVolume(slot, value);
+        mpCrowdInstances[instance].SetSlotVolume(slot, volume);
     }
 }
 #endif
@@ -782,7 +783,7 @@ INCLUDE_ASM("sound/crowdsys", func_002215E8__FPv);
 
 INCLUDE_ASM("sound/crowdsys", func_00221628__FPv);
 
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// These stay after the functions: the static initialiser is named after the first global of the file.
 class cCrowdSys;
 class cMidiSys;
 cCrowdSys* gpCrowdSys = 0;

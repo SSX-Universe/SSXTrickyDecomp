@@ -38,10 +38,10 @@ public:
     // Descriptive name: Resumes the song.
     void Resume();
     // Descriptive name: sends an event to the music path of the stream.
-    void sendEvent(int value);
+    void sendEvent(int event);
     // Descriptive name: sends an event with priority 1 to the stream's tracks.
-    void sendUrgentEvent(int value);
-    void SetControl(int arg);
+    void sendUrgentEvent(int event);
+    void SetControl(int level);
     void SetLatency(int latency);
     // Descriptive name: Works out the song's volume from its own, path and control levels and sets it on the stream
     // unless it's fading out.
@@ -103,6 +103,9 @@ enum eFrontEndMusic {
     MUSIC_OPTIONS
 };
 
+// Descriptive names: how many songs music.inf can have, and how many of them can be heard in one event.
+enum { MAX_SONGS = 32, MAX_ACTIVE_SONGS = 4 };
+
 // The music system.
 class cMusicSys : public cStreamSys {
 public:
@@ -134,17 +137,17 @@ public:
     void stopBeatTracking();
     // Descriptive name: Resumes the song that is playing.
     void MUSIC_Resume();
-    // Descriptive name: Sets the PATH control value of the song that is playing.
-    void SetControl(int arg);
+    // Descriptive name: sets the level, 0 to 99, by which the path file of the song that is playing chooses its parts.
+    void SetControl(int level);
     void SetLatency(int latency);
     // Descriptive name: Sets the volume of the song that is playing.
     void MUSIC_SetVolume(signed char volume);
     // Descriptive name: Fades the playing song out over the given seconds.
     void MUSIC_FadeOut(float seconds);
     // Descriptive name: Sends an event to the song that is playing.
-    void MUSIC_Event(int value);
+    void MUSIC_Event(int event);
     // Descriptive name: sends an event with priority 1 to the song.
-    void sendUrgentEvent(int value);
+    void sendUrgentEvent(int event);
     // Descriptive name: Counts the songs set in ActiveSongMask.
     int getNumActiveSongs();
     // Descriptive name: Goes back to the active song before this one.
@@ -157,10 +160,10 @@ public:
     // Monitor callback: goes on to the pure virtual slot 13, which the audio layer above fills.
     int MUSIC_BeatCallback(cMonitorInstance* instance);
     int MUSIC_FadeVolumeCallback(cMonitorInstance* instance); // the fade's monitor callback
-    void MUSIC_FadeVolume(signed char value, float seconds); // fades the song's volume to value over the given time
+    void MUSIC_FadeVolume(signed char volume, float seconds); // fades the song to a volume over the given time
     virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
     // Descriptive name: Selects the nth active song.
-    void MUSIC_SelectSong(int count);
+    void MUSIC_SelectSong(int index);
     int MUSIC_BeatMonitorCallback(cMonitorInstance* instance);
     int MUSIC_LoopBankFreeCallback(cMonitorInstance* instance);
     void MUSIC_StartBeatMonitor(int force);
@@ -209,8 +212,8 @@ public:
 
     /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
     /* 0x1260 */ char mBasePath[0x80]; // the music directory (SSX 3's name)
-    /* 0x12E0 */ char SongNames[32][0x20];
-    /* 0x16E0 */ char mLoopPaths[32][0x100]; // each song's loop bank file
+    /* 0x12E0 */ char SongNames[MAX_SONGS][0x20];
+    /* 0x16E0 */ char mLoopPaths[MAX_SONGS][0x100]; // each song's loop bank file
     /* 0x36E0 */ int mNumSongs;
     /* 0x36E4 */ int NumActiveSongs;
     /* 0x36E8 */ int CurrentSong;

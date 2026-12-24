@@ -174,8 +174,8 @@ public:
     void moveToBucket(cBxObjNode* node, int bucket);
     // Descriptive name: moves every node of one bucket to another.
     void moveBucket(int bucket, int fromBucket);
-    // Descriptive name: deletes the nodes with the lowest section ids until fewer than a count are left.
-    void limitBucket(int bucket, int count);
+    // Descriptive name: deletes the nodes with the lowest section ids until fewer than the limit are left.
+    void limitBucket(int bucket, int limit);
     void purge();
 
     /* 0x0 */ int NumBuckets;
