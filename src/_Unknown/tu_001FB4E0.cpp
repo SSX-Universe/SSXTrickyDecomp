@@ -841,7 +841,11 @@ void drawPictureRotated(void* object, float angle, float x, float y, int flags, 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FEC90);
+#ifdef SKIP_ASM
+static tOverlayRecord D_003D20F0; // nothing refers to it
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001FB4E0", _GLOBAL_$I$Swizzle4Block__10cPS2TexManPUcT1);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
