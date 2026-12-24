@@ -11,20 +11,20 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,127 | 98.14% |
+| Matching | 8,130 | 98.18% |
 | Partial | 128 | 1.55% |
-| Not started | 26 | 0.31% |
+| Not started | 23 | 0.28% |
 | **Total** | **8,281** | |
 
 Of the matching functions, 485 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 106 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 443 of the matching functions (21,728 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 446 of the matching functions (21,848 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
 **Decompiled:** that leaves 7,169 matching functions written as C++ by hand.
 
-Code matched: 1,823,052 of 1,987,832 bytes (91.71%).
+Code matched: 1,823,172 of 1,987,832 bytes (91.72%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 287 functions (61,200 bytes) of Sony's SDK and 138 functions (16,768 bytes) of the compiler's runtime and the C library, in 35 files (listed at the end), and 485 more functions (94,496 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out. The data figure also leaves out 612 bytes that the linker writes: its lists of the functions that run at startup and at exit.
 
@@ -103,6 +103,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/bankmanager` |  | 33 | 0 | 0 | 33 |
 | `lib/spch/spchpick` |  | 29 | 3 | 0 | 32 |
 | `ui/mockupeditor` | descriptive | 31 | 1 | 0 | 32 |
+| `_Unknown/tu_0010C198` | placeholder | 31 | 0 | 0 | 31 |
 | `_Unknown/tu_00202520` | placeholder | 31 | 0 | 0 | 31 |
 | `lib/spch/spchevnt` |  | 28 | 3 | 0 | 31 |
 | `camera/camcontrol` | descriptive | 29 | 1 | 0 | 30 |
@@ -110,7 +111,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `intersect/tree` |  | 30 | 0 | 0 | 30 |
 | `object/keyframeanim` |  | 30 | 0 | 0 | 30 |
 | `_Unknown/tu_002AD250` | placeholder | 29 | 0 | 0 | 29 |
-| `_Unknown/tu_0010C198` | placeholder | 28 | 0 | 3 | 31 |
 | `_Unknown/tu_001D50B0` | placeholder | 28 | 0 | 0 | 28 |
 | `ai/player` |  | 28 | 0 | 2 | 30 |
 | `_Unknown/tu_00168360` | placeholder | 25 | 0 | 0 | 25 |
@@ -679,7 +679,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0010C198` (placeholder)
 
-28 matching, 0 partial, 3 not started (31 total)
+31 matching, 0 partial, 0 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -690,6 +690,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cWipeOutMotion::findGround` | Matching | 100.00% | 1128 |
 | `cWipeOutMotion::func_0010EBC8(cBoarder *)` | Matching | 100.00% | 8 |
 | `cRigidBody::func_00110830(t4Vector const &)` | Matching | 100.00% | 8 |
+| `func_00110848` | Matching (inline copy) | 100.00% | 24 |
+| `func_00110868` | Matching (inline copy) | 100.00% | 48 |
+| `func_001108A0` | Matching (inline copy) | 100.00% | 48 |
 | `func_001108D0(t4Vector&, const t4Vector&)` | Matching | 100.00% | 8 |
 | `cWipeOutMotion::gainFocus(int)` | Matching | 100.00% | 344 |
 | `cWipeOutRecoverMotion::gainFocus(int)` | Matching | 100.00% | 48 |
