@@ -107,8 +107,13 @@ Things the second round (2026-12-24) added to the steps:
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
   piece is whole. `gTextCursorVisible` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
   can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
-- **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
-  `gExtVecs`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
+- **A label inside an object** must not be a variable in another unit's C++ (`tools/check_callees.py` finds it): name the element.
+  `lib/spch/spchsamp` calls `gExtVecs[2]`, which was `D_00348E00`. When the link reports such a label as undefined, the object
+  needs its `size:` in `symbol_addrs.txt`.
+- **Files that hold only data** (`lib/spch/spchdata`, `snd/cmn/sdata`) have a code row of size 0; their evidence is in
+  `doc/evidence/data_only_units.md`.
+- **A gap can show a border.** This compiler aligns a structure's variable to 4, so an unexplained step to 8 or more between two
+  variables is the start of another object.
 
 Not moved yet, and why:
 
@@ -118,8 +123,12 @@ Not moved yet, and why:
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
-- `snd/cmn/smemman`: its piece is the middle of `sndgs`, the sound library's state.
-- `_Unknown/tu_002BAB58`, `_Unknown/tu_002E4CA0`: no decompiled code uses the piece, so its type isn't known.
+- `_Unknown/tu_002BAB58`: no decompiled code uses the piece, so its type isn't known.
+- `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
+  one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
+- The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
+  a gap before them, so they could be `spchpick`'s, `spchdata`'s or another file's.
+- Bytes that nothing reads: 0x348904 (12), 0x34F038 (192) and 0x3505F8 (144, not all zero).
 - The Sony SDK's and the C++ runtime's units, whose code stays asm.
 - The unnamed pieces that more than one unit could own.
 
@@ -171,6 +180,9 @@ smaller, and listed here. With the list empty the build is the same as before.
   whose `__tf` is still asm), and the labels of the unit's asm files and the `D_`/`jtbl_` names in its source.
   Compiled code keeps literals, jump tables and static functions local, while asm still linked elsewhere uses those
   names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
+- `INPUT(...)` names the linked objects in the order of their code. Inline copies are weak symbols, and the linker keeps the first
+  one it loads for every reference. Without the line a unit with a placed `.bss` loads first and its copies win: with
+  `_Unknown/tu_0025EC60` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
 - the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
   next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/ps2pad ends 8 bytes short
   of its entry without it).
@@ -178,7 +190,7 @@ smaller, and listed here. With the list empty the build is the same as before.
 **What Tricky doesn't need of SSX 3's.** This compiler writes no `.gnu.linkonce` sections: inline copies (the
 operator delete copies of include/gamedelete.h, `__tf` type-info functions, header inlines) are weak symbols in the
 unit's own `.text`, at the place retail has them, vtables are in its `.data`/`.rodata`, and type info objects are
-COMMON. So there is no linkonce placement, load order or `fix_linkonce_rel.py` (the assembler bug it corrects is in
+COMMON. So there is no linkonce placement or `fix_linkonce_rel.py` (the assembler bug it corrects is in
 linkonce sections only). There is no `.lit4` (the game is `-G0`) and no unity file. `_gp` was already set.
 abs_align.py and split_sdata.py aren't ported: no linked unit needed them.
 
@@ -198,6 +210,8 @@ library units can both use it.
    fully matching unit): it compares the compiled sections with the unit's yaml ranges.
 3. `python3 tools/unit_link_place.py --write <unit>`: learns from retail's code (through tools/check_bytes.py) the
    addresses of the object's COMMON symbols and `.bss`, and prints names for `config/linked_cxx_symbols.txt`.
+   A type info object used only by the rows in the unit's `.rodata` is reported as "no reference from a compiled
+   function"; its address is in retail's `.rodata` at the same place (17 of them in `_Unknown/tu_0025EC60`).
    `python3 tools/unit_link_carve.py <unit>` finds where retail holds the compiled `.rodata`/`.data`; `--write` gives
    the unit its own entry when that place is an unnamed piece. Make the new entry dotted (`.rodata`): splat refuses
    an undotted entry named after a unit with a source file (rodata migration). After any yaml change delete `asm/`
@@ -207,13 +221,13 @@ library units can both use it.
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
 **Linked: 182 units**, every one verified by the link:
-- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
-  (0x80), `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
+- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C),
+  `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
 - one of them keeps functions as asm: `_Unknown/tu_00167208` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
-Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0022E550 (the pilot), tu_0026CDC8,
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
 tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
@@ -232,6 +246,12 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   0x18 bytes too late, so the literal looked like the end of the unit before. Moved on 2026-12-24. The compiled
   `.rodata` of sound/bankmanager, bankmonitor, streamsys and asyncsys, and of intersect/worldboarder and
   worldinttypes, is in retail as a whole at the new addresses.
+- **16 zero bytes before "CircFIFOBuff".** 34 of retail's 84 copies of that string have them in front (0x38E220 in
+  ui/overlayman, for one). All 34 are in files with the type names of the camera classes (CamScene, CamPath, CamCamera),
+  against 3 of the other 50, so they come with the camera headers (camera/camera.h, or one included with it). They are
+  probably two constants of 8 bytes: ui/overlayman, main/lessonman and sound/bxaudio use the first as their `""`,
+  ui/mockupeditor the second. The function they belong to isn't known. These files keep that part of `.rodata` in asm
+  until it is found: no inline is made up for it.
 - **Function order.** In about 75 units retail has functions after the static initialiser that our compile writes before it, in
   source order. GCC writes the inline functions of a header there, when it has to write them at all, so they were inline in
   retail: intersect/aifwddiff's two 8-byte cBxCache members, most small members

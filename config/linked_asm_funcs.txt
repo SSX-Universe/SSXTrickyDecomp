@@ -4,6 +4,9 @@
 # unit stops matching, add it here.
 _Unknown/tu_00167208 func_00168028__18cAggressionManageriP15tAIUnknownEntry
 _Unknown/tu_00167208 func_00168180__18cAggressionManageriP15tAIUnknownEntry
+_Unknown/tu_0025EC60 loadCourse__FP17cObjUnknown346488i
+_Unknown/tu_0025EC60 func_00260060__FP16cAIUnknownRefManPv
+_Unknown/tu_0025EC60 getGroupPatch__FP16cAIUnknownRefManiii
 lib/spch/spchpick iSPCH_SentenceGetChoices
 lib/spch/spchpick iSPCH_SentenceMakeChoice
 lib/spch/spchpick iSPCH_ChooseSentence
@@ -33,3 +36,4 @@ _Unknown/tu_00203E98 loadTextures__14cAIUnknown4838Pv
 _Unknown/tu_00203E98 func_00204638__FP14tUnknown204638f
 _Unknown/tu_00157DA0 getSegmentValue__10tAnimTrackPCUcf
 _Unknown/tu_00157DA0 loadBank__16cAIUnknown3211A8ii
+_Unknown/tu_00128470 func_0012AE18__8cBoarderf

@@ -1533,12 +1533,6 @@ int cReplayOverlay::getInput()
 INCLUDE_ASM("ui/replayoverlay", _GLOBAL_$I$__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F0560__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001F0560(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("ui/replayoverlay", func_001F0578__14cReplayOverlay);
 

@@ -93,3 +93,16 @@ int inctable[14] = {
     0x1, 0x4, 0xD, 0x28, 0x79, 0x16C, 0x445,
     0xCD0, 0x2671, 0x7354, 0x159FD, 0x40DF8, 0xC29E9, 0x7FFFFFFF
 };
+
+#include "print.h"
+
+// The device names, in pieces of .sdata and .rodata that no file has yet.
+extern const char D_003BBAC8[];
+extern const char D_003B9120[];
+
+// The print devices: two without an output function, and the debugger with the one above.
+PRINTDEVICEINFO PRINTdevicelist[8] = {
+    { D_003BBAC8, 0, 0 },
+    { D_003BBAC8, 0, 0 },
+    { D_003B9120, PRINT_debuggerfunc, 0 },
+};

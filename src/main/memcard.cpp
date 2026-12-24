@@ -10,7 +10,6 @@
 #include "ui/overlayman_callees.h"
 #include "main/gamedata.h"
 #include "ai/ai.h"
-#include "fe/fe3dstates_title.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"

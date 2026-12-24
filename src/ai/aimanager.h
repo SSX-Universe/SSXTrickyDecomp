@@ -2,8 +2,18 @@
 #ifndef AI_AIMANAGER_H
 #define AI_AIMANAGER_H
 
-// The AI manager and the two nodes that run before and after the game's update. Only ai/ai.h includes this, at its
+// The AI manager and the two nodes that run before and after the game's update. ai/ai.h includes this at its
 // end. The inline members have out-of-line copies in ai/ai, which defines each class's first virtual function that is not inline.
+
+#include "ai/aistate.h"
+#include "bx/bxobjnode.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
+
+class cBoarder;
+class cComputer;
+class cInput;
+class cPlayer;
 
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
 class cAI : public cBxObjNode, public cAIState {

@@ -1,17 +1,29 @@
 #include "common.h"
-#include "main/loadmodules.h"
+#ifdef SKIP_ASM
+// The order is retail's: its .rodata has the type names of these headers' classes, the last declared first.
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "util/menu.h"
+#include "ai/boardercache.h"
+#include "main/lessonman.h"
+#include "ai/boarderhandler.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
 #include "ai/ai.h"
+#include "main/loadmodules.h"
 #include "math/quat.h"
 #include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldline.h"
-#include "object/objunknown346488.h"
 #include "math/matrix3.h"
-#ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
-#endif
+#include "object/railmannode.h"
+#include "object/scriptnode.h"
+#include "sound/soundsys.h"
+#include "sound/asyncsys.h"
 
 void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00128470__8cBoarder);
 #ifdef SKIP_ASM
@@ -553,30 +565,9 @@ void cBoarder::func_0012BEE0()
 
 INCLUDE_ASM("_Unknown/tu_00128470", _GLOBAL_$I$func_00128470__8cBoarder);
 
+// The compiler writes the last three: t4Vector's constructor, its scaling and t3Vector's.
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012C070__FP8t4Vectorffff);
-#ifdef SKIP_ASM
-t4Vector* func_0012C070(t4Vector* vector, float x, float y, float z, float w)
-{
-    vector->Vector.X = x;
-    vector->Vector.Y = y;
-    vector->Vector.Z = z;
-    vector->Vector.W = w;
-    return vector;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012C088__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-t4Vector func_0012C088(const t4Vector& vector, float scale)
-{
-    return vector * scale;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012C0B8__FRC8t3Vectorf);
-#ifdef SKIP_ASM
-t3Vector func_0012C0B8(const t3Vector& vector, float scale)
-{
-    return vector * scale;
-}
-#endif

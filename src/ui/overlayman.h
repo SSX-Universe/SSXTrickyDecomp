@@ -11,6 +11,7 @@
 
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
+#include "ui/overlayrecord.h"
 #include "fe3d_callees.h"
 
 class cPadDevice;
@@ -26,7 +27,6 @@ class cNextRaceOverlay;
 class cHelpRaceOverlay;
 // Descriptive name: The pad of the overlay that read the input last.
 extern cPadDevice* gOverlayInputPad; // the pad of the overlay that read the input last
-void func_0014EED0(void* record, float a, float b, int arg, float c, float d);
 
 // Descriptive name: what getOverlayPicture returns, a picture of the application's 0x728 member.
 struct tOverlayPicture {

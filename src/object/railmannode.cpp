@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "object/railmannode.h"
 #include "string.h"
 #include <stdio.h>
@@ -11,6 +14,8 @@
 #include "math/eamath.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "ai/airefman.h"
+#include "object/objunknown346488.h"
 #include "math/matrix.h"
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
@@ -38,6 +43,109 @@ void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the 
 #endif
 
 extern float bendtable[8]; // half a sine wave, the bend of a fence's grid
+
+INCLUDE_ASM("object/railmannode", __11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC11tScriptPoseP15tMakeRollerData);
+#ifdef SKIP_ASM
+// Turns an instance into a loose roller: takes a copy of its collision tree, sets up the rigid body about the tree's
+// centre of mass, and sends it off with the velocity asked for or, without one, with the rider's hit (SSX 3's
+// cRollerModifier constructor).
+cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
+                         const tScriptPose* end, tMakeRollerData* data)
+    : cControllerNode(bucket, 0, inst)
+{
+    int hasVelocity = 0;
+    Life = 0.0f;
+    StateUnknown80 = 0;
+    if (data->VelocityX == 0.0f && data->VelocityY == 0.0f && data->VelocityZ == 0.0f) {
+        Unknown150 = *reinterpret_cast<const bxSphereTree*>(end->Unknown30);
+    } else {
+        hasVelocity = 1;
+        Unknown150 = *gCourseData.getSphereTreeInfo(inst)->Trees;
+    }
+    Mass = data->Mass;
+    Elast = data->Elast;
+    setM(Mass);
+    StateUnknown70 = t4Vector(Unknown150.GetCenterOfMass(), 0.0f);
+    InvBodyMOI = Unknown150.GetInvMomentOfInertia();
+    InvBodyMOI *= 0.075f;
+    tPose pose(Instance->m_fmTransform);
+    func_001108D0(pose.P, pose.Q.xform(StateUnknown70));
+    setPose(pose);
+    updateMOI();
+    updateImplicit();
+    ContactElastic = 0.0f;
+    ViscousDrag = 0.0f;
+    ContactFriction = 0.5f;
+    StopContactSpeed = 277.77777f;
+    Unknown2A0 = Unknown150.transCenter
+                 - t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
+    Unknown2B0 = Unknown150.transCenter
+                 + t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
+    Instance->m_iFlags = (Instance->m_iFlags & 0xFFFFFFDF) | 0x40;
+    Instance->m_iFlags = (Instance->m_iFlags & 0xFFFFFFFD) | 0x4;
+    Instance->m_iFlags |= 0x1;
+    if (hasVelocity) {
+        t4Vector velocity(data->VelocityX, data->VelocityY, data->VelocityZ, 0.0f);
+        func_0013DBE8(velocity);
+    } else {
+        Collision(collide, end);
+    }
+    Unknown2C0.setOwner(this);
+    Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
+    cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Unknown2C0);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0013DBE8__11cRollerNodeR8t4Vector);
+#ifdef SKIP_ASM
+// Sends it off with a velocity, spinning against it.
+void cRollerNode::func_0013DBE8(t4Vector& velocity)
+{
+    HitFrequency = 0.0f;
+    StateUnknown30 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    setV(velocity);
+    velocity = velocity * -1.0f;
+    velocity = !velocity;
+    setW(velocity * 10.0f);
+    StateUnknown08 = getKineticEnergy();
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", Collision__11cRollerNodePC12tCollideInfoPC11tScriptPose);
+#ifdef SKIP_ASM
+// Knocks it away: half the hit's velocity and an upward kick that is larger for light rollers, spinning about the
+// reflected direction (SSX 3's).
+void cRollerNode::Collision(const tCollideInfo* info, const tScriptPose* intersect)
+{
+    HitFrequency = 0.0f;
+    StateUnknown30 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    float addZ = 5000.0f / Mass + 100.0f;
+    if (addZ > 600.0f) {
+        addZ = 600.0f;
+    }
+    setV(info->Vel * info->Direct / 2.0f + t4Vector(0.0f, 0.0f, addZ, 0.0f));
+    setW(info->Reflect * 10.0f);
+    StateUnknown08 = getKineticEnergy();
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __11cRollerNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cRollerNode::cRollerNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cRollerNodeState*>(this)), sizeof(cRollerNodeState));
+    cRigidBody::readFromReplayFrame(data);
+    Unknown150 = *gCourseData.getSphereTreeInfo(Instance)->Trees;
+    Unknown150.func_00239D60(getBodyPose().func_00250428());
+    Unknown2A0 = Unknown150.transCenter
+                 - t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
+    Unknown2B0 = Unknown150.transCenter
+                 + t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
+    Unknown2C0.setOwner(this);
+    Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
+    cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Unknown2C0);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
 #ifdef SKIP_ASM
@@ -632,7 +740,7 @@ void cBoostNode::update()
     if (Type == 1 || Time <= 0) {
         cBroadPhasePair* pair = Unknown70.Pairs;
         while (pair) {
-            int other = !pair->isSecond(&Unknown70);
+            int other = pair->getOtherIndex(&Unknown70);
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
             if (owner->ObjNodeType == 0x3EF) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -643,7 +751,7 @@ void cBoostNode::update()
                     applyBoost(rider);
                 }
             }
-            pair = pair->Next[pair->isSecond(&Unknown70)];
+            pair = pair->getNext(&Unknown70);
         }
     }
     boostEnd();
@@ -739,8 +847,8 @@ void cLapBoostNode::update()
     for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
         touched[i] = 0;
     }
-    for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->Next[pair->isSecond(&Unknown70)]) {
-        int other = !pair->isSecond(&Unknown70);
+    for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->getNext(&Unknown70)) {
+        int other = pair->getOtherIndex(&Unknown70);
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
         if (owner->ObjNodeType != 0x3EF) {
             continue;
@@ -1059,7 +1167,7 @@ void cZBoostNode::update()
     bool alive = false;
     cBroadPhasePair* pair = Unknown70.Pairs;
     while (pair) {
-        int other = !pair->isSecond(&Unknown70);
+        int other = pair->getOtherIndex(&Unknown70);
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
         if (owner->ObjNodeType == 0x3EF) {
             cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -1069,7 +1177,7 @@ void cZBoostNode::update()
                 StateUnknown34[rider->Unknown460] = 1;
             }
         }
-        pair = pair->Next[pair->isSecond(&Unknown70)];
+        pair = pair->getNext(&Unknown70);
     }
     for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
         if (StateUnknown34[i]) {
@@ -2800,7 +2908,7 @@ void cTrickTriggerNode::update()
     if (Unknown4C) {
         cBroadPhasePair* pair = Unknown50.Pairs;
         while (pair) {
-            int other = !pair->isSecond(&Unknown50);
+            int other = pair->getOtherIndex(&Unknown50);
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
             if (owner->ObjNodeType == 0x3EF) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -2818,7 +2926,7 @@ void cTrickTriggerNode::update()
                     }
                 }
             }
-            pair = pair->Next[pair->isSecond(&Unknown50)];
+            pair = pair->getNext(&Unknown50);
         }
         expire(true);
     } else if (StateUnknown1C > 0) {
@@ -3373,7 +3481,7 @@ void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", _GLOBAL_$I$_$_11cRollerNode);
+INCLUDE_ASM("object/railmannode", _GLOBAL_$I$__11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC11tScriptPoseP15tMakeRollerData);
 
 INCLUDE_RODATA("object/railmannode", _vt$12cRailManNode);
 
@@ -3523,19 +3631,6 @@ INCLUDE_ASM("object/railmannode", clearUVScrollModels__13cUVScrollNode);
 
 INCLUDE_ASM("object/railmannode", __tf13cUVScrollNode);
 
-#ifdef SKIP_ASM
-
-// The object func_00149EF8 reads; its class is unknown.
-struct tObjectUnknown149EF8 {
-    /* 0x0 */ char Unknown0[4];
-    /* 0x4 */ int Unknown4;
-};
-
-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is addTo
-// Descriptive name: adds a vector to another one.
-t4Vector& addTo(t4Vector& a, const t4Vector& b);
-#endif
-
 INCLUDE_RODATA("object/railmannode", D_0036DDF0);
 
 INCLUDE_ASM("object/railmannode", __tf11cZBoostNode);
@@ -3595,97 +3690,22 @@ INCLUDE_RODATA("object/railmannode", D_0036DEE0);
 INCLUDE_ASM("object/railmannode", __tf11cRollerNode);
 
 INCLUDE_ASM("object/railmannode", func_00149EE8__FPvP6t4vect);
-#ifdef SKIP_ASM
-void func_00149EE8(void* box, t4vect* bounds)
-{
-    static_cast<cBroadPhaseBox*>(box)->setBounds(bounds, bounds + 1);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149EF0__FR8t4MatrixRC8t4Vector);
-#ifdef SKIP_ASM
-void func_00149EF0(t4Matrix& matrix, const t4Vector& offset)
-{
-    func_001108D0(static_cast<t4Vector&>(matrix.Rows[3]), offset);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149EF8__FPC20tObjectUnknown149EF8i);
-#ifdef SKIP_ASM
-bool func_00149EF8(const tObjectUnknown149EF8* object, int value)
-{
-    return object->Unknown4 == value;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149F08__FRC5tquatT0);
-#ifdef SKIP_ASM
-tquat func_00149F08(const tquat& a, const tquat& b)
-{
-    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
-            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
-    return q;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149FD8__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-t4Vector func_00149FD8(const t4Vector& a, float scale)
-{
-    return a * scale;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0014A008__FRC8t3Vectorf);
-#ifdef SKIP_ASM
-t3Vector func_0014A008(const t3Vector& a, float scale)
-{
-    return t3Vector(a.Vector.X * scale, a.Vector.Y * scale, a.Vector.Z * scale);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0014A038__FR8t4VectorRC8t4Vector);
-#ifdef SKIP_ASM
-void func_0014A038(t4Vector& a, const t4Vector& b)
-{
-    addTo(a, b);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", __builtin_vec_delete);
-#ifdef SKIP_ASM
-void operator delete[](void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0014A080__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete[] again.
-void func_0014A080(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DF00);
 
@@ -3734,14 +3754,6 @@ INCLUDE_ASM("object/railmannode", __tf16cCameraNodeState);
 INCLUDE_ASM("object/railmannode", __tf24cCollideEmitterNodeState);
 
 INCLUDE_ASM("object/railmannode", func_0014A9F8__FR8t4VectorRC8t4Vector);
-#ifdef SKIP_ASM
-// vector.h's operator+= as a function of its own.
-t4Vector& func_0014A9F8(t4Vector& a, const t4Vector& b)
-{
-    a += b;
-    return a;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", __tf15cRigidBodyState);
 

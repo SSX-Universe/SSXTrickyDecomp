@@ -7,6 +7,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
+#include "_Unknown/tu_00169E38.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "bx/asyncbigfile.h"
 #include "main/gamedata.h"
@@ -38,18 +39,6 @@ void func_0019E840(int index, tVec4F* colour);
 // Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
 void loadTrickDefs();
 
-// An outfit as the custom body screen lists it, seven for each character.
-struct tFE3DOutfit {
-    /* 0x0 */ const char* Name;
-    /* 0x4 */ int Unknown4;
-};
-extern tFE3DOutfit D_00332C88[][7];
-// Descriptive name: one of a character's outfits. The same shape as riderBoard() in main/gamedata.h: retail adds both
-// offsets to each other after the table's address went to the second one, which our compiler only gives through an inline.
-inline const tFE3DOutfit& characterOutfit(int character, int outfit)
-{
-    return D_00332C88[character][outfit];
-}
 extern const float D_003AE520; // the scale of a menu entry's text
 extern const float D_003AE538;
 extern const float D_003AE540;

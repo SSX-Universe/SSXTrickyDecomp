@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "math/eamath.h"
 #include "render/unknown337fe8.h"
 #include "_Unknown/tu_0017CC48.h"
@@ -402,49 +405,17 @@ void cUnknown195FF0::scrollUp()
 INCLUDE_ASM("_Unknown/tu_00196128", _GLOBAL_$I$__14cUnknown195FF0);
 
 INCLUDE_ASM("_Unknown/tu_00196128", func_00196690__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-// The same code as setColour.
-void cUnknown337FE8::func_00196690(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00196128", func_001966A8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_001966A8(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00196128", func_001966E8__14cUnknown337FE8ffff);
-#ifdef SKIP_ASM
-// The same code as func_0014F5F0.
-void cUnknown337FE8::func_001966E8(float a, float r, float g, float b)
-{
-    Colour.A = a;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// A space.
 
-// Three wide strings. Nothing refers to the last two.
+// Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
+unsigned short D_00337E48[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
+unsigned short D_00337E50[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
 unsigned short D_00337E58[] = { ' ', 0 };
 unsigned short D_00337E60[] = { '\\', 0 };
 unsigned short D_00337E68[] = { 0 };

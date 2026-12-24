@@ -279,15 +279,6 @@ float cGameTrickInfo::getWidth(cInput* input)
 INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$setTrick__10cTrickInfoP6cInputii);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155040__FPvffiff);
-#ifdef SKIP_ASM
-#include "ui/overlayrecord.h"
-
-void func_00155040(void* record, float a, float b, int arg, float c, float d)
-{
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", _$_14cGameTrickInfo);
 

@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #endif
 #include "fe/fe3dmenu.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dstates_character.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.

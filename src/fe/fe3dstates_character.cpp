@@ -5,6 +5,7 @@
 #endif
 #include "ai/ai.h"
 #include "fe/fe3dstates_character.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dtextentry.h"
 #include "_Unknown/tu_002AB860.h"

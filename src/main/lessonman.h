@@ -4,7 +4,6 @@
 // The trick lesson system (RTTI names): cLessonMan, which runs a state machine, and its state handlers. This
 // is the header of the unit `main/lessonman` (the file's real name is unknown; SSX 3 has no lessons).
 // Inline functions have out-of-line copies in that unit (#pragma implementation in the .cpp).
-#include "ai/aiworld.h"
 #include "ai/trickname.h"
 #include "bx/bxobjnode.h"
 #include "input/input.h"
