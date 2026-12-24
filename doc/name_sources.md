@@ -551,6 +551,24 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | 0x2B79F8-0x2B7A08 of `_Unknown/tu_002B79F8` | `gamesock/deci2copydatacommdriver` (its end) | its copy of `pop`, behind its type info 0x2B7950 and its copy of `resize` 0x2B79A0 |
 | 0x2B7180-0x2B71D0 of `_Unknown/tu_002B7118` | `gamesock/checksum` | ordinary code directly behind commdriver's last copy, so a file starts here; only it reads its table 0x348470. Its end is the older border: it may be the start of `deci2copydatacommdriver` |
 
+Each joined part was also compiled alone, with its file's headers in the same order, and retail was searched for the .rodata it
+writes (a list found at the part's own place would make it a file of its own):
+
+- `findSpeechBank` with `sound/speechsys.h` alone writes one type name, `13cSoundManager`; with all of speechsys's headers, five.
+  Retail has no list at that place: `sound/soundsys`'s object fills its .rodata to the end (0x48 bytes, 0x3A0340-0x3A0388), and
+  speechsys's first string follows at 0x3A0388.
+- `cWorldLine`'s constructor writes nothing with `worldline.h` alone, and with worldline's headers a list of three names. The
+  equal list at 0x3A7A68 is `intersect/worldinttypes`'s own (its object writes 0xAD bytes from 0x3A79F8, which ends at 0x3A7AA5);
+  the next one, 0x3A7B10, follows `10cWorldLine` in worldline's list.
+- `cWorldSphere`'s constructor writes the same three names. `_Unknown/tu_0025EC60`'s object fills its .rodata to the end (0x9FD bytes,
+  up to 0x3A854D), so nothing of the kind stands before the vtable 0x3A8550.
+- `cVideoPlayer`'s name and vtable stand last in retail (0x3B8DD8, 0x3B8DE0), behind the video player's list, as a file of
+  their own would have them. But the class has no function of its own that would make the compiler write the vtable there, and
+  nothing at 0x2BAB58-0x2BAC00 makes or destroys an object. The destructor 0x2BAB58 is called only from 0x2BA21C and the type info
+  0x2BAB80 only from 0x2BAB24, both in the video player. With `video/videoplayer.h` as its first header, the joined object writes
+  retail's whole .rodata (0x3B8C80-0x3B8E20) in retail's order.
+- The copies at the ends of `sound/speechsys` and the gamesock files write no .rodata.
+
 ## Units with a file name since 2026-12-24
 
 Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file

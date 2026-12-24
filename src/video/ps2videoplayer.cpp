@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "video/videoplayer.h"
 #include "bx/appman.h"
 #include "filesys.h"
 #include "filesys_state.h"
@@ -9,7 +10,6 @@
 #include "realthread.h"
 #include "render/ps2graphicsman.h"
 #include "snd.h"
-#include "video/videoplayer.h"
 #include "synctask.h"
 #include "videoplayer_callees.h"
 
