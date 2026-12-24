@@ -12,17 +12,17 @@ INCLUDE_ASM("sce/libcdvd/cdvd001", _Cdvd_cbLoop);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdInitEeCB);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8610);
+INCLUDE_ASM("sce/libcdvd/cdvd001", _sceCd_cd_read_intr);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E86B0);
+INCLUDE_ASM("sce/libcdvd/cdvd001", cmd_sem_init);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", cdvd_exit);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E87C8);
+INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdPOffCallback);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8838);
+INCLUDE_ASM("sce/libcdvd/cdvd001", _sceCd_Poff_Intr);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8878);
+INCLUDE_ASM("sce/libcdvd/cdvd001", PowerOffCB);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdLayerSearchFile);
 

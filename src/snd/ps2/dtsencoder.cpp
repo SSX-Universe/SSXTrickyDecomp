@@ -2507,6 +2507,5 @@ void DTSENC_decimatelfe(short* in, float* out, float* state, const float* coef)
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
 #include "snd/ps2/dtsencoder_data.inc"

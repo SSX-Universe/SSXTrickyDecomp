@@ -10,27 +10,27 @@ INCLUDE_ASM("sce/libdma/libdma", func_002E5940);
 
 INCLUDE_ASM("sce/libdma/libdma", sceDmaPutEnv);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5B28);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaGetEnv);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5B60);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaPutStallAddr);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5B88);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaSend);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5C60);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaSendN);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5D48);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaSendI);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5E30);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaRecv);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5EF8);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaRecvN);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5FE8);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaRecvI);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E60D8);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaSync);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E61A0);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaWatch);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E6270);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaPause);
 
 INCLUDE_ASM("sce/libdma/libdma", func_002E6290);
 

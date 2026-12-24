@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("sce/libdev/devvu", func_002E62B0);
 
-INCLUDE_ASM("sce/libdev/devvu", func_002E62C8);
+INCLUDE_ASM("sce/libdev/devvu", sceDevVu0Reset);
 
 INCLUDE_ASM("sce/libdev/devvu", func_002E62E0);
 
@@ -32,7 +32,7 @@ INCLUDE_ASM("sce/libdev/devvu", func_002E66F0);
 
 INCLUDE_ASM("sce/libdev/devvu", func_002E6730);
 
-INCLUDE_ASM("sce/libdev/devvu", func_002E6778);
+INCLUDE_ASM("sce/libdev/devvu", sceDevVu1Reset);
 
 INCLUDE_ASM("sce/libdev/devvu", func_002E6790);
 

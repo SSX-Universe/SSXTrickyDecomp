@@ -453,8 +453,8 @@ void iFILE_addbigopencallback(int op, int result, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_addbig);
 #ifdef SKIP_ASM
-// Queues adding a big file. A name already added reuses its handle. Returns the operation (for a name already
-// added, retail returns the operation's address instead).
+// Queues adding a big file. A name already added reuses its handle. Returns the operation, but for a name already
+// added the operation's address.
 int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
 {
     FILEBIG_def* big = gFileDevice.bigfilelist;

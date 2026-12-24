@@ -34,6 +34,14 @@ void MIXI_fxsend(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 
 INCLUDE_ASM("snd/mix/smixfx", MIXI_fxadd);
 #ifdef SKIP_ASM
+// Descriptive name: adds the effect to an output, or copies it there when no voice is mixed into it.
+#define ADD_EFFECT(frames, effect, output)                   \
+    if (sndmix.mc.numvoices != 0) {                          \
+        MIXI_addbuffer(frames, effect, output);              \
+    } else {                                                 \
+        SNDI_memcpy(output, effect, (frames) * sizeof(int)); \
+    }
+
 // Runs the effect send through the delay lines and adds the result to the outputs, until no voice has sent anything for
 // FX_IDLESLICES slices. The delay lines of stage 0 work on the send in place, one after the other. Those of stage 1 turn
 // it into the effect of the even outputs, those of stage 2 into that of the odd ones.
@@ -104,23 +112,11 @@ void MIXI_fxadd(int frames)
             continue;
         }
         if ((i & 1) && sndfxnumdelays[1] != 0) {
-            if (sndmix.mc.numvoices != 0) {
-                MIXI_addbuffer(frames, sndfx.bus[2], sndmix.pmixbuf[i]);
-            } else {
-                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[2], frames * sizeof(int));
-            }
+            ADD_EFFECT(frames, sndfx.bus[2], sndmix.pmixbuf[i]);
         } else if (sndfxnumdelays[2] != 0) {
-            if (sndmix.mc.numvoices != 0) {
-                MIXI_addbuffer(frames, sndfx.bus[1], sndmix.pmixbuf[i]);
-            } else {
-                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[1], frames * sizeof(int));
-            }
+            ADD_EFFECT(frames, sndfx.bus[1], sndmix.pmixbuf[i]);
         } else {
-            if (sndmix.mc.numvoices != 0) {
-                MIXI_addbuffer(frames, sndfx.bus[0], sndmix.pmixbuf[i]);
-            } else {
-                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[0], frames * sizeof(int));
-            }
+            ADD_EFFECT(frames, sndfx.bus[0], sndmix.pmixbuf[i]);
         }
     }
     memset(sndfx.bus[0], 0, frames * sizeof(int));

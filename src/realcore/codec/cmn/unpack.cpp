@@ -5,48 +5,48 @@
 #include "filesys_internal.h"
 #include "refpack.h"
 
-// Descriptive name: an optional decoder for the packed types 0x1E and 0x9E.
+// Descriptive name: an optional decoder for PACKTYPE_CUSTOM.
 int (*gCustomDecoder)(const void* data, void* dest) = 0;
 #endif
 
 INCLUDE_ASM("realcore/codec/cmn/unpack", REAL__unpack);
 #ifdef SKIP_ASM
-// Unpacks packed data into dest and returns the unpacked size, or 0 for a type it doesn't know. The first byte picks the
-// decoder; its bit 0x80 means a size of 4 bytes, not 3.
+// Unpacks packed data into dest and returns the unpacked size, or 0 for a type it doesn't know. The first byte picks
+// the decoder.
 int REAL__unpack(const void* data, void* dest)
 {
     const unsigned char* header = static_cast<const unsigned char*>(data);
     int size = 0;
-    if (header[1] == 0xFB) {
+    if (header[1] == PACK_SECONDBYTE) {
         switch (header[0] & 0xFE) {
-        case 0x10:
-        case 0x90:
+        case PACKTYPE_REF:
+        case PACKTYPE_REF | PACKTYPE_SIZE4:
             size = REF_decode(data, dest, 1);
             break;
-        case 0x18:
-        case 0x1A:
-        case 0x1C:
-        case 0x98:
-        case 0x9A:
-        case 0x9C:
+        case PACKTYPE_S3_18:
+        case PACKTYPE_S3:
+        case PACKTYPE_S3_1C:
+        case PACKTYPE_S3_18 | PACKTYPE_SIZE4:
+        case PACKTYPE_S3 | PACKTYPE_SIZE4:
+        case PACKTYPE_S3_1C | PACKTYPE_SIZE4:
             size = S3_decompress(data, dest, 1);
             break;
-        case 0x1E:
-        case 0x9E:
+        case PACKTYPE_CUSTOM:
+        case PACKTYPE_CUSTOM | PACKTYPE_SIZE4:
             if (gCustomDecoder != 0) {
                 size = gCustomDecoder(data, dest);
             }
             break;
-        case 0x30:
-        case 0x32:
-        case 0x34:
-        case 0xB0:
-        case 0xB2:
-        case 0xB4:
+        case PACKTYPE_HUFF:
+        case PACKTYPE_HUFFDELTA:
+        case PACKTYPE_HUFFDELTA2:
+        case PACKTYPE_HUFF | PACKTYPE_SIZE4:
+        case PACKTYPE_HUFFDELTA | PACKTYPE_SIZE4:
+        case PACKTYPE_HUFFDELTA2 | PACKTYPE_SIZE4:
             size = HUFF_decompress(data, dest, 1);
             break;
-        case 0x46:
-        case 0xC6:
+        case PACKTYPE_BTREE:
+        case PACKTYPE_BTREE | PACKTYPE_SIZE4:
             size = BTREE_decompress(data, dest, 1);
             break;
         }
@@ -65,40 +65,40 @@ int REAL__unpack_wrapper_(const void* data, void* dest)
 
 INCLUDE_ASM("realcore/codec/cmn/unpack", REAL__unpacksize);
 #ifdef SKIP_ASM
-// The unpacked size of packed data, from its header: a big-endian number of 3 bytes, or of 4 for the types with bit
-// 0x80. Returns 0 for a type it doesn't know.
+// The unpacked size of packed data, from its header: a big-endian number of 3 bytes, or of 4 with
+// PACKTYPE_SIZE4. Returns 0 for a type it doesn't know.
 int REAL__unpacksize(const void* data)
 {
     const unsigned char* header = static_cast<const unsigned char*>(data);
     int size = 0;
-    if (header[1] == 0xFB) {
+    if (header[1] == PACK_SECONDBYTE) {
         switch (header[0] & 0xFE) {
-        case 0x1E:
+        case PACKTYPE_CUSTOM:
             if (gCustomDecoder == 0) {
                 break;
             }
-            // Falls through: the size is stored as for 0x10.
-        case 0x10:
-        case 0x18:
-        case 0x1A:
-        case 0x30:
-        case 0x32:
-        case 0x34:
-        case 0x46:
+            // Falls through
+        case PACKTYPE_REF:
+        case PACKTYPE_S3_18:
+        case PACKTYPE_S3:
+        case PACKTYPE_HUFF:
+        case PACKTYPE_HUFFDELTA:
+        case PACKTYPE_HUFFDELTA2:
+        case PACKTYPE_BTREE:
             size = getm(header + 2, 3);
             break;
-        case 0x9E:
+        case PACKTYPE_CUSTOM | PACKTYPE_SIZE4:
             if (gCustomDecoder == 0) {
                 break;
             }
-            // Falls through: the size is stored as for 0x90.
-        case 0x90:
-        case 0x98:
-        case 0x9A:
-        case 0xB0:
-        case 0xB2:
-        case 0xB4:
-        case 0xC6:
+            // Falls through
+        case PACKTYPE_REF | PACKTYPE_SIZE4:
+        case PACKTYPE_S3_18 | PACKTYPE_SIZE4:
+        case PACKTYPE_S3 | PACKTYPE_SIZE4:
+        case PACKTYPE_HUFF | PACKTYPE_SIZE4:
+        case PACKTYPE_HUFFDELTA | PACKTYPE_SIZE4:
+        case PACKTYPE_HUFFDELTA2 | PACKTYPE_SIZE4:
+        case PACKTYPE_BTREE | PACKTYPE_SIZE4:
             size = getm(header + 2, 4);
             break;
         case 0xC0:
