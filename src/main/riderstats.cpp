@@ -33,7 +33,6 @@ extern bool gRiderFilesPending;
 
 #endif
 
-// Which of a rider's sixteen values a stat averages. Size 0x10.
 // Descriptive name: Which of a rider's sixteen abilities a stat averages.
 struct tStatSources {
     /* 0x0 */ int Count;

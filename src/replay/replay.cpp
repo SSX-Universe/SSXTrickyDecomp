@@ -615,6 +615,7 @@ INCLUDE_ASM("replay/replay", stepFrame__7cReplayi);
 #ifdef SKIP_ASM
 void cReplay::stepFrame(int restore)
 {
+    // The state of the race is set to that of a frame, with its camera.
     if (restore) {
         if (Playlist) {
             PlaybackFrame = Playlist->getCurrentFrame();
@@ -645,6 +646,7 @@ void cReplay::stepFrame(int restore)
         cAppMan::TheAppMan->Game->PostAI->poseRiders();
         return;
     }
+    // The end of the recording: starts again, or stops.
     if (PlaybackTick >= EndRecordTick) {
         if (AutoReplay) {
             Playlist = 0;
@@ -657,6 +659,7 @@ void cReplay::stepFrame(int restore)
         }
         return;
     }
+    // The end of a highlight: goes on to the next one. After the last, shows the whole race or stops.
     if (Playlist && PlaybackTick >= Playlist->getEndTick()) {
         if (!Playlist->next()) {
             if (AutoReplay) {
@@ -681,6 +684,7 @@ void cReplay::stepFrame(int restore)
         rewind();
         stepFrame(1);
     }
+    // An ordinary tick.
     if (CameraTracks[Player].advance(PlaybackTick)) {
         applyCamera();
     }
@@ -988,7 +992,7 @@ INCLUDE_ASM("replay/replay", update__7cReplay);
         } \
     }
 
-// Steps the replay by a frame, by its state.
+// Records or plays a tick, by the state.
 void cReplay::update()
 {
     if (cAppMan::TheAppMan->Game->isPausedOrInMenu()) {
@@ -1017,6 +1021,7 @@ void cReplay::update()
         SaveFrame = 0;
         if (EndReplay) {
             if (!Loaded) {
+                // The race is over: one last frame, which is kept.
                 purgeIdleFrames(1);
                 cReplayFrame* frame = saveReplayFrame(RecordTick, 0);
                 if (frame) {
@@ -1025,6 +1030,7 @@ void cReplay::update()
                 State = kReplayEnd;
             }
         } else {
+            // A frame is saved every second, and one of them is kept every SaveFrameTicks.
             if (!ReplayError && RecordTick % kReplayTicksPerSecond == 0) {
                 purgeIdleFrames(0);
                 cReplayFrame* frame = saveReplayFrame(RecordTick, 0);
@@ -1058,6 +1064,7 @@ void cReplay::update()
         processInput();
         break;
     case kStartAutoReplay: {
+        // Lists the highlights, first the tricks and then the others, each time those of the leading player first.
         cAppMan::TheAppMan->Game->getView(0)->Camera->stopScript(1);
         AutoPlaylist.clear();
         Player = cAppMan::TheAppMan->Game->LeaderView;
@@ -1087,7 +1094,7 @@ void cReplay::update()
         break;
     }
     case kPlaybackLoad:
-        processInput();
+        processInput(); // and then as the states below
     case kPlaybackStep:
     case kPlaybackUpdate:
     case kPlaybackStepUpdate:

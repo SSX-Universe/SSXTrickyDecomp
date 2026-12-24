@@ -90,27 +90,29 @@ INCLUDE_ASM("main/gamedatarecords", setupStatPoints__9cGameData);
 // The points of the pads' riders, their stats and what these can be raised to.
 void cGameData::setupStatPoints()
 {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumPlayerSlots; i++) {
         if (Slots[i].Id >= 0) {
             tRiderProgress* progress = Slots[i].Progress;
             PointScale[i] = progress->ScaledPoints;
-            AvailablePoints[i] = static_cast<int>(PointScale[i] * 0.4f + 0.5f);
+            AvailablePoints[i] = SHOWN_POINTS(PointScale[i]);
             MaxPoints[i] = AvailablePoints[i];
             if (gCheatMaxAttrib) {
                 AvailablePoints[i] = 0;
                 MaxPoints[i] = 0;
             }
+            // The stats start from what the rider has. The most is given by the rider's record.
             int total = 0;
             for (int j = 0; j < 4; j++) {
                 MinStats[i][j] = progress->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
-                MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Info->Rider].StatScale[j] * 0.4f + 0.5f);
+                MaxStats[i][j] = SHOWN_POINTS(gRiderRecords[Slots[i].Info->Rider].StatScale[j]);
                 if (gCheatMaxAttrib) {
                     CurrentStats[i][j] = MaxStats[i][j];
                     MinStats[i][j] = MaxStats[i][j];
                 }
                 total += MaxStats[i][j] - CurrentStats[i][j];
             }
+            // Never more points than the stats can still take.
             if (total < MaxPoints[i]) {
                 MaxPoints[i] = total;
                 AvailablePoints[i] = total;
@@ -217,10 +219,11 @@ INCLUDE_ASM("main/gamedatarecords", setSinglePad__9cGameDatai);
 void cGameData::setSinglePad(int pad)
 {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < kNumPlayerSlots; i++) {
         gGameData.clearSlot(i);
     }
     gGameData.setupSlot(0, pad, 0);
+    // Unless the pad has a rider in the race already, the players' riders are given to it and to a second pad.
     for (i = 0; i < gGameData.getRoster()->Count; i++) {
         if (gGameData.getRoster()->Entries[i].SlotId == pad) {
             break;

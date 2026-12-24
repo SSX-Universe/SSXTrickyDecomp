@@ -102,11 +102,11 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     }
     *GS_CSR = GS_CSR_FINISH;
     sceGsSyncPath(0, 0);
-    sendGifDma(FinishPacket, 2, 6);
+    sendGifDma(FinishPacket, 2, DMA_WAIT_END | DMA_WAIT_IDLE);
     while (!(*GS_CSR & GS_CSR_FINISH)) {
     }
     *GS_CSR = GS_CSR_FINISH;
-    sendGifDma(ReadPacket, 5, 6);
+    sendGifDma(ReadPacket, 5, DMA_WAIT_END | DMA_WAIT_IDLE);
     *VIF1_STAT = VIF1_FROM_GS;
     *GS_BUSDIR = 1;
     *D1_MADR = reinterpret_cast<unsigned int>(ZSamples);

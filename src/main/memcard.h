@@ -4,9 +4,6 @@
 #include "common.h"
 #include "util/bxustr.h"
 
-// The memory card device interface (RTTI name cMemCard), its virtuals in the vtable's order. The names are those of SSX 3's
-// cMemCard where the function does the same job; Tricky has no GetFileDate, GetFileTime, GetLastSavedFile, IsDeviceChanged
-// group, IsUsable, SetBrokenFile, IsWrongDevice or FileExistsError.
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
 // Descriptive name: copies "REP", the replays' part of a file name.
@@ -14,6 +11,9 @@ void copyReplayFileName(char* dest, int size);
 // Descriptive name: copies "SET", the settings' part of a file name.
 void copySettingsFileName(char* dest, int size);
 
+// The memory card device interface (RTTI name cMemCard), its virtuals in the vtable's order. The names are those of SSX 3's
+// cMemCard where the function does the same job; Tricky has no GetFileDate, GetFileTime, GetLastSavedFile, IsDeviceChanged
+// group, IsUsable, SetBrokenFile, IsWrongDevice or FileExistsError.
 class cMemCard {
 public:
     static cMemCard* CreateInstance();
@@ -82,10 +82,7 @@ public:
     virtual bool DidErrorOccur() = 0;
 };
 
-// The memory card overlay. Only the members used by decompiled code are declared. The callbacks are virtuals here, where SSX
-// 3 has function pointers: slots 2 to 53 are the default ones and the screen's own events, slots 54 and 55 are SSX 3's
-// SetState and SetAction. Member names are SSX 3's where the function does the same job; the layout is older and smaller (no
-// device table).
+enum { kDeviceNameSize = 33 }; // descriptive name
 
 // A memory card device's status (the SSX 3 decomp's sdevice, in Tricky's older layout). Size 0x58.
 struct sdevice {
@@ -94,7 +91,7 @@ struct sdevice {
     /* 0x08 */ bool bCorrectEncoding;
     /* 0x0C */ bool bPluggedIn;
     /* 0x10 */ int iFreeSpace;
-    /* 0x14 */ unsigned short szName[33];
+    /* 0x14 */ unsigned short szName[kDeviceNameSize];
 };
 // Descriptive name: Set when the message that deleting failed was left.
 extern int gDeleteFailedPressed;
@@ -189,6 +186,9 @@ enum tMCOverlayManagerState {
     kMCOverlay_LoadFailed = 34,
 };
 
+// The memory card overlay. Only the members used by decompiled code are declared. The callbacks are virtuals here, where SSX
+// 3 has function pointers: slots 2 to 53 are the default ones and the screen's own events, slots 54 and 55 are SSX 3's
+// SetState and SetAction. Member names are SSX 3's where the function does the same job; the layout is older and smaller.
 class cMCOverlayManager {
 public:
     cMCOverlayManager();
@@ -364,7 +364,7 @@ public:
     /* 0x000 */ int mFileType;
     /* 0x004 */ int mAction;
     /* 0x008 */ bool mSave;
-    /* 0x00C */ bool mDelete;
+    /* 0x00C */ bool mCardChanged; // the card has to be read again
     /* 0x010 */ int mCanSaveTo; // what the selected slot can be used for
     /* 0x014 */ int mCanLoadFrom;
     /* 0x018 */ int mCanDelete;
@@ -378,7 +378,7 @@ public:
     /* 0x038 */ int mFileCursor;
     /* 0x03C */ int mWrapItems;
     /* 0x040 */ int mStackDepth;
-    /* 0x044 */ int mDisplayWaitTicks;
+    /* 0x044 */ int mDisplayWaitTicks; // how many updates the state still waits, 60 a second
     /* 0x048 */ float mProgress;
     /* 0x04C */ float mFlash;
     /* 0x050 */ float mFlashStep;

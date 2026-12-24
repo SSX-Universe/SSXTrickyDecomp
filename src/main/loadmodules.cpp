@@ -100,6 +100,9 @@ inline tRiderResult* getRecord(int pad)
         formatLoadTime(EA::Math::floatToInt((record)->BiggestRailTime * 100.0f), Texts[(first) + kText_LongestRail]); \
     }
 
+// Descriptive name: the yellow of the screens' titles.
+#define TITLE_COLOUR tARGB(1.0f, 0.953f, 0.729f, 0.106f)
+
 // Descriptive names: where the rows of labels and values stand, and how large they are.
 static const float kLabelRight = 460.0f;
 static const float kValueLeft = 475.0f;
@@ -111,6 +114,17 @@ static const float kRowHeight = 26.0f;
 #define DRAW_VALUE(line, y, name, step)                                                                                \
     (line).drawTypedWithCursor(TEXT_LEFT, kRowTextScale, kValueLeft, y, Texts[kText_##name],                           \
                                Timeline.getCount(kTiming_##name), 0, Timeline.Step == (step))
+
+// Descriptive name: the next pictures are drawn in their own colours.
+static inline void setWhite()
+{
+    tARGB white;
+    white.A = 1.0f;
+    white.R = 1.0f;
+    white.G = 1.0f;
+    white.B = 1.0f;
+    gShapeRenderer.setColour(white);
+}
 
 // Descriptive name: the roster's mode.
 inline int getMode(const tRaceRoster* roster)
@@ -125,14 +139,17 @@ INCLUDE_RODATA("main/loadmodules", D_003A4B30);
 
 INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
 #ifdef SKIP_ASM
+// Descriptive names: the time of a rider who didn't finish, and the longest one that is written, 59:59.99.
+enum { kDidNotFinishTime = 50000, kLongestShownTime = 359999 };
+
 // Descriptive name: writes a time in hundredths of a second as text, as formatRaceTime (ui/overlayman) does.
 void formatLoadTime(int time, unsigned short* out)
 {
-    if (time == 50000) {
+    if (time == kDidNotFinishTime) {
         formatText(out, appText(kOvDidNotFinish));
     } else if (time < 0) {
         formatText(out, appText(kOvNotApplicable));
-    } else if (time > 359999) {
+    } else if (time > kLongestShownTime) {
         widenText(out, "59:59.99");
     } else {
         int seconds = time / 100;
@@ -235,6 +252,7 @@ int cFlakeSpinnerLoad::continueLoad()
     case kFlakeLoad_Pictures:
         if (!ArePicturesLoaded) {
             if (PictureHandle) {
+                // A picture has been loading: makes a texture of it, unpacked first if it is packed.
                 if (ASYNCFILE_getstatus(PictureHandle) != 1) {
                     return 0;
                 }
@@ -258,6 +276,7 @@ int cFlakeSpinnerLoad::continueLoad()
                 LoadingPicture = 0;
                 PictureHandle = 0;
             } else {
+                // Starts to load the next one, or frees the buffer when all are there.
                 for (int i = 0; i < static_cast<signed char>(NumPictures); i++) {
                     tLoadPicture* picture = &PictureList[i];
                     if (picture->IsLoaded != 1) {
@@ -385,12 +404,14 @@ INCLUDE_ASM("main/loadmodules", drawProgressIcons__17cFlakeSpinnerLoadP12tSpinne
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
 {
-    float steps[10] = {0.0f, 50.0f, 45.0f, 50.0f, 54.0f, 43.0f, 43.0f, 52.0f, 52.0f, 57.0f};
-    float heights[10] = {430.0f, 422.0f, 419.0f, 415.0f, 406.0f, 410.0f, 413.0f, 418.0f, 426.0f, 430.0f};
-    float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
-    int numReached = progress > 10 ? 10 : progress;
+    // How far each icon is from the one before it, and its height on the screen.
+    float steps[kNumProgressIcons] = {0.0f, 50.0f, 45.0f, 50.0f, 54.0f, 43.0f, 43.0f, 52.0f, 52.0f, 57.0f};
+    float heights[kNumProgressIcons] = {430.0f, 422.0f, 419.0f, 415.0f, 406.0f, 410.0f, 413.0f, 418.0f, 426.0f, 430.0f};
+    float scales[kNumProgressIcons] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
+    int numReached = progress > kNumProgressIcons ? kNumProgressIcons : progress;
     float x = 120.0f;
-    for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
+    // The first icon is left out in French. Those that the load has reached are yellow, the others faint.
+    for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < kNumProgressIcons; i++) {
         x += steps[i];
         if (i >= numReached) {
             gShapeRenderer.setColour(0.38f, 1.0f, 1.0f, 1.0f);
@@ -405,23 +426,25 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
 INCLUDE_ASM("main/loadmodules", drawPanel__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text,
-    float shade,
-                                      float size, int context)
+                                  float alpha, float size, int layer)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFont& font = TitleFont;
+    // The shadow, three pixels down and to the right.
     gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    gShapeRenderer.Colour.A *= shade;
-    graphics->SetDrawLayer(context);
+    gShapeRenderer.Colour.A *= alpha;
+    graphics->SetDrawLayer(layer);
     graphics->SetTexture(texture, 0);
     gShapeRenderer.drawRect(x + 3.0f, y + 3.0f, 254.0f, 79.0f);
+    // The picture.
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    gShapeRenderer.Colour.A *= shade;
-    graphics->SetDrawLayer(context + 1);
+    gShapeRenderer.Colour.A *= alpha;
+    graphics->SetDrawLayer(layer + 1);
     gShapeRenderer.drawRect(x, y, 254.0f, 79.0f);
-    graphics->SetDrawLayer(context + 3);
+    // The text at its lower right, in a size of its own.
+    graphics->SetDrawLayer(layer + 3);
     gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    gShapeRenderer.Colour.A *= shade;
+    gShapeRenderer.Colour.A *= alpha;
     float scaleX = font.ScaleX;
     float scaleY = font.ScaleY;
     font.ScaleX = 1.27f;
@@ -439,14 +462,10 @@ INCLUDE_ASM("main/loadmodules", drawBorder__17cFlakeSpinnerLoadP12tSpinnerSlot);
 void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    tARGB white;
-    white.A = 1.0f;
-    white.R = 1.0f;
-    white.G = 1.0f;
-    white.B = 1.0f;
-    gShapeRenderer.setColour(white);
+    setWhite();
     graphics->SetDrawLayer(5);
-    float height = slots[kSlot_Border].ScaleY;
+    float height = slots[kSlot_Border].Height;
+    // Six tiles along the bottom of the screen, and six upside down along the top.
     drawPictureTiled(&slots[kSlot_Border], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
     drawPictureTiled(&slots[kSlot_Border], -57.0f, -76.0f, 700.0f, height + height, PICTURE_UPSIDE_DOWN, 6.0f, 1.0f);
 }
@@ -495,6 +514,7 @@ INCLUDE_ASM("main/loadmodules", drawFlake__17cFlakeSpinnerLoadff);
 void cFlakeSpinnerLoad::drawFlake(float x, float angle)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    // The flake turns about its upright axis, so that its width changes with the angle.
     float width = fCos(angle) * 45.0f;
     x -= 30.0f;
     x -= width * 0.5f;
@@ -509,13 +529,16 @@ INCLUDE_ASM("main/loadmodules", drawBackdrop__17cFlakeSpinnerLoadP12tSpinnerSlot
 void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    float width = slots[kSlot_BackdropStep].ScaleX;
-    float height = slots[kSlot_BackdropStep].ScaleY;
+    float width = slots[kSlot_BackdropStep].Width;
+    float height = slots[kSlot_BackdropStep].Height;
     float right = 640.0f - width;
+    // A yellow screen.
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(4);
     gShapeRenderer.setColour(tARGB(1.0f, 1.519f, 1.162f, 0.169f));
     gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+    // The black strip along the top, whose lower edge has steps at 120, at 520 and at the right. Then its shadow, eight pixels
+    // down and to the right.
     graphics->SetDrawLayer(6);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float x = 0.0f;
@@ -535,6 +558,7 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
         y += 8.0f;
         gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
     }
+    // The strip along the bottom in the same way, with its steps at the upper edge and the shadow above it.
     x = 0.0f;
     y = 0.0f;
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
@@ -554,6 +578,7 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
         y -= 8.0f;
         gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
     }
+    // Three faint lines that move up and down.
     gShapeRenderer.setColour(0.3f, 1.0f, 1.0f, 1.0f);
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(7);
@@ -628,12 +653,7 @@ void cFirstLoad::renderPictures()
     if (SplashTexture >= 0) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetTexture(SplashTexture, 0);
-        tARGB white;
-        white.A = 1.0f;
-        white.R = 1.0f;
-        white.G = 1.0f;
-        white.B = 1.0f;
-        gShapeRenderer.setColour(white);
+        setWhite();
         graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
@@ -822,19 +842,17 @@ void c1PTrackLoad::startLoad()
 
 #ifdef SKIP_ASM
 // Descriptive name: one picture: its texture, its edges there in 512ths, and its size.
-#define SET_SLOT(index, texture, top, bottom, left, right, scaleX, scaleY) \
+#define SET_SLOT(index, texture, top, bottom, left, right, width, height) \
     screen->Slots[index].Id = textures->TextureIds[texture]; \
     screen->Slots[index].TexTop = top / 512.0f; \
     screen->Slots[index].TexBottom = bottom / 512.0f; \
     screen->Slots[index].TexLeft = left / 512.0f; \
     screen->Slots[index].TexRight = right / 512.0f; \
-    screen->Slots[index].ScaleX = scaleX; \
-    screen->Slots[index].ScaleY = scaleY
+    screen->Slots[index].Width = width; \
+    screen->Slots[index].Height = height
 
-// Descriptive name: sets the 28 pictures every loading screen draws. Each screen class has its own Slots, at an offset of its
-// own.
-// That it is a template is inferred: with the slots as an argument it doesn't match. A picture's corners are in 512ths of its
-// texture.
+// Descriptive name: sets the 28 pictures that the loading screens draw from. That it is a template is inferred: each screen
+// class has its own Slots, and with these as an argument it doesn't match.
 template <class tScreen>
 static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
@@ -844,6 +862,7 @@ static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
     SET_SLOT(kSlot_Border, 0, 299.0f, 511.0f, 1.0f, 129.0f, 65.0f, 107.0f);
     SET_SLOT(4, 0, 309.0f, 347.0f, 245.0f, 281.0f, 19.0f, 20.0f);
     SET_SLOT(5, 0, 307.0f, 355.0f, 155.0f, 199.0f, 23.0f, 25.0f);
+    // The ten icons of the progress, from kSlot_ProgressIcons on.
     SET_SLOT(6, 1, 323.0f, 375.0f, 13.0f, 89.0f, 39.0f, 27.0f);
     SET_SLOT(7, 1, 317.0f, 371.0f, 113.0f, 173.0f, 31.0f, 28.0f);
     SET_SLOT(8, 1, 323.0f, 377.0f, 197.0f, 277.0f, 41.0f, 28.0f);
@@ -855,17 +874,17 @@ static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
     SET_SLOT(14, 1, 407.0f, 503.0f, 305.0f, 397.0f, 47.0f, 49.0f);
     SET_SLOT(15, 1, 411.0f, 497.0f, 419.0f, 485.0f, 34.0f, 44.0f);
     SET_SLOT(kSlot_FrontEnd, 1, 5.0f, 311.0f, 3.0f, 513.0f, 256.0f, 154.0f);
-    SET_SLOT(17, 0, 305.0f, 325.0f, 479.0f, 495.0f, 9.0f, 11.0f);
-    SET_SLOT(18, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
-    SET_SLOT(19, 0, 305.0f, 325.0f, 499.0f, 511.0f, 7.0f, 11.0f);
+    SET_SLOT(kSlot_BarFilled, 0, 305.0f, 325.0f, 479.0f, 495.0f, 9.0f, 11.0f);
+    SET_SLOT(kSlot_BarEmpty, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
+    SET_SLOT(kSlot_BarEnd, 0, 305.0f, 325.0f, 499.0f, 511.0f, 7.0f, 11.0f);
     SET_SLOT(kSlot_Tutorial, 2, 1.0f, 371.0f, 1.0f, 511.0f, 256.0f, 186.0f);
-    SET_SLOT(21, 0, 273.0f, 367.0f, 295.0f, 369.0f, 38.0f, 48.0f);
-    SET_SLOT(22, 0, 285.0f, 359.0f, 371.0f, 465.0f, 48.0f, 38.0f);
+    SET_SLOT(kSlot_StickUpDown, 0, 273.0f, 367.0f, 295.0f, 369.0f, 38.0f, 48.0f);
+    SET_SLOT(kSlot_StickLeftRight, 0, 285.0f, 359.0f, 371.0f, 465.0f, 48.0f, 38.0f);
     SET_SLOT(kSlot_BackdropLast, 0, 229.0f, 275.0f, 451.0f, 497.0f, 24.0f, 24.0f);
     SET_SLOT(kSlot_BackdropStep, 0, 229.0f, 275.0f, 397.0f, 443.0f, 24.0f, 24.0f);
-    SET_SLOT(25, 0, 305.0f, 325.0f, 495.0f, 479.0f, 9.0f, 11.0f);
-    SET_SLOT(26, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
-    SET_SLOT(27, 0, 305.0f, 325.0f, 511.0f, 499.0f, 7.0f, 11.0f);
+    SET_SLOT(kSlot_MirroredBarFilled, 0, 305.0f, 325.0f, 495.0f, 479.0f, 9.0f, 11.0f);
+    SET_SLOT(kSlot_MirroredBarEmpty, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
+    SET_SLOT(kSlot_MirroredBarEnd, 0, 305.0f, 325.0f, 511.0f, 499.0f, 7.0f, 11.0f);
 }
 #endif
 
@@ -991,7 +1010,7 @@ void c1PTrackLoad::update()
 {
     cFlakeSpinnerLoad::update();
     Timeline.update();
-    if (cAppMan::TheAppMan->LoadStep >= 8) {
+    if (cAppMan::TheAppMan->LoadStep >= kSoundStopStep) {
         gpBXAudio->StopLoadingSound(1);
     }
 }
@@ -1005,11 +1024,12 @@ void c1PTrackLoad::renderPictures()
     if (gGameData.HasNextEvent == 1) {
         mode = gGameData.NextMode;
     }
-    float scale = 80.0f / Slots[kSlot_Map].ScaleY;
+    float scale = 80.0f / Slots[kSlot_Map].Height;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (HasTextures) {
         drawBackdrop(Slots);
         drawBorder(Slots);
+        // The pictures of the kind of event, of the course and of the rider.
         for (int i = 0; i < 3; i++) {
             tLoadPicture* picture = &Pictures[i];
             if (picture->IsLoaded == 1) {
@@ -1027,12 +1047,13 @@ void c1PTrackLoad::renderPictures()
                 }
             }
         }
+        // The map with the mark where the course is. Untracked isn't on it.
         graphics->SetDrawLayer(8);
         gShapeRenderer.setColour(1.0f, 0.45f, 0.45f, 0.45f);
         gShapeRenderer.Colour.A *= Timeline.getValue(kTiming_Map);
         drawPictureScaled(&Slots[kSlot_Map], 320.0f, 0.0f, 0, 1.8f, scale);
-        float width = Slots[kSlot_Map].ScaleX * 1.8f;
-        float height = Slots[kSlot_Map].ScaleY * scale;
+        float width = Slots[kSlot_Map].Width * 1.8f;
+        float height = Slots[kSlot_Map].Height * scale;
         graphics->SetDrawLayer(9);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Timeline.getValue(kTiming_MapMarker);
@@ -1067,16 +1088,17 @@ void c1PTrackLoad::renderTexts()
     line.setFont(&MenuFont);
     line.setSound(1);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(TITLE_COLOUR);
         TitleFont.textShadowed(1.1f, 15.0f, 25.0f, appText(kLOAD_world));
         TitleFont.textShadowed(1.1f, 46.0f, 54.0f, appText(kLOAD_circuit));
     } else {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(TITLE_COLOUR);
         title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[kText_Title], Timeline.getCount(kTiming_Title), 0, 1);
     }
     gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
     title.drawTyped(TEXT_LEFT, 0.8f, 395.0f, 30.0f, Texts[kText_Track], Timeline.getCount(kTiming_Track), 0, 1);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    // The labels. The medal only counts in the world circuit.
     float y = 186.0f;
     DRAW_LABEL(y, Difficulty);
     y += kRowHeight;
@@ -1095,6 +1117,7 @@ void c1PTrackLoad::renderTexts()
         DRAW_LABEL(131.0f, Medal);
         DRAW_VALUE(line, 131.0f, Medal, 1);
     }
+    // The values beside them, one after the other.
     y = 186.0f;
     DRAW_VALUE(line, y, Difficulty, 3);
     y += kRowHeight;
@@ -1275,7 +1298,7 @@ INCLUDE_ASM("main/loadmodules", update__12c2PTrackLoad);
 void c2PTrackLoad::update()
 {
     cFlakeSpinnerLoad::update();
-    if (cAppMan::TheAppMan->LoadStep >= 8) {
+    if (cAppMan::TheAppMan->LoadStep >= kSoundStopStep) {
         gpBXAudio->StopLoadingSound(1);
     }
 }
@@ -1297,6 +1320,7 @@ void c2PTrackLoad::renderPictures()
         gGameData.getStats(gGameData.getSlotId(1), stats[1]);
         bar.setHeight(10.0f);
         float y = 237.0f;
+        // Each stat has a bar for the first player, which grows to the left, and one for the second.
         for (int i = 0; i < 4; i++) {
             bar.setEmptyPicture(kPicture_MirroredBarEmpty);
             bar.setFilledPicture(kPicture_MirroredBarFilled);
@@ -1324,6 +1348,7 @@ void c2PTrackLoad::renderPictures()
             bar.renderText();
             y += getWidgetSize(bar).Vector.Y + 10.0f;
         }
+        // The pictures of the two riders.
         for (int i = 0; i < 2; i++) {
             tLoadPicture* picture = &Pictures[i];
             if (picture->IsLoaded == 1) {
@@ -1347,6 +1372,7 @@ INCLUDE_ASM("main/loadmodules", drawFadingLine__12c2PTrackLoadffff);
 void c2PTrackLoad::drawFadingLine(float x, float y, float w, float h)
 {
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
+    // Two halves, each clear at its outer end.
     w *= 0.5f;
     gShapeRenderer.drawRect(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
                             tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1369,7 +1395,7 @@ void c2PTrackLoad::renderTexts()
     case kGameModeTest:
         break;
     default:
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(TITLE_COLOUR);
         TitleFont.text(30.0f, 30.0f, Texts[kText_Title], 1.2f);
         TitleFont.textExtent(Texts[kText_Title], 0, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1504,7 +1530,7 @@ void c1PFELoad::update()
 {
     cFlakeSpinnerLoad::update();
     Timeline.update();
-    if (cAppMan::TheAppMan->LoadStep >= 8) {
+    if (cAppMan::TheAppMan->LoadStep >= kSoundStopStep) {
         gpBXAudio->StopLoadingSound(0);
     }
 }
@@ -1519,12 +1545,7 @@ void c1PFELoad::renderPictures()
         drawBackdrop(Slots);
         drawBorder(Slots);
         graphics->SetDrawLayer(7);
-        tARGB white;
-        white.A = 1.0f;
-        white.R = 1.0f;
-        white.G = 1.0f;
-        white.B = 1.0f;
-        gShapeRenderer.setColour(white);
+        setWhite();
         drawPictureScaled(&Slots[kSlot_FrontEnd], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -1542,9 +1563,10 @@ void c1PFELoad::renderTexts()
     title.setSound(1);
     line.setFont(&MenuFont);
     line.setSound(1);
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(TITLE_COLOUR);
     title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[kText_Title], Timeline.getCount(kTiming_Title), 0, 1);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    // The labels.
     float y = 98.0f;
     DRAW_LABEL(y, Rider);
     y += kRowHeight;
@@ -1565,6 +1587,7 @@ void c1PFELoad::renderTexts()
     DRAW_LABEL(y, LongestGrab);
     y += kRowHeight;
     DRAW_LABEL(y, LongestRail);
+    // The values beside them, one after the other.
     y = 98.0f;
     DRAW_VALUE(line, y, Rider, 4);
     y += kRowHeight;
@@ -1729,7 +1752,7 @@ void c2PFELoad::update()
 {
     cFlakeSpinnerLoad::update();
     Timeline.update();
-    if (cAppMan::TheAppMan->LoadStep >= 8) {
+    if (cAppMan::TheAppMan->LoadStep >= kSoundStopStep) {
         gpBXAudio->StopLoadingSound(0);
     }
 }
@@ -1742,12 +1765,7 @@ void c2PFELoad::renderPictures()
     if (HasTextures) {
         drawBackdrop(Slots);
         drawBorder(Slots);
-        tARGB white;
-        white.A = 1.0f;
-        white.R = 1.0f;
-        white.G = 1.0f;
-        white.B = 1.0f;
-        gShapeRenderer.setColour(white);
+        setWhite();
         for (int i = 0; i < 2; i++) {
             tLoadPicture* picture = &Pictures[i];
             if (picture->IsLoaded == 1) {
@@ -1771,9 +1789,10 @@ INCLUDE_ASM("main/loadmodules", renderTexts__9c2PFELoad);
 void c2PFELoad::renderTexts()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(TITLE_COLOUR);
     TitleFont.textCentred(1.2f, 320.0f, 30.0f, Texts[kText_Title]);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    // The labels in the middle.
     float y = 202.0f;
     MenuFont.centertext(320.0f, y, Texts[kText_RankLabel], kRowTextScale);
     y += kRowHeight;
@@ -1786,6 +1805,7 @@ void c2PFELoad::renderTexts()
     MenuFont.centertext(320.0f, y, Texts[kText_TricksLabel], kRowTextScale);
     y += kRowHeight;
     MenuFont.centertext(320.0f, y, Texts[kText_UberTricksLabel], kRowTextScale);
+    // The first player's values to their left.
     y = 202.0f;
     MenuFont.righttext(210.0f, y, Texts[kText_Rank], kRowTextScale);
     y += kRowHeight;
@@ -1798,6 +1818,7 @@ void c2PFELoad::renderTexts()
     MenuFont.righttext(210.0f, y, Texts[kText_Tricks], kRowTextScale);
     y += kRowHeight;
     MenuFont.righttext(210.0f, y, Texts[kText_UberTricks], kRowTextScale);
+    // The second player's to their right.
     y = 202.0f;
     MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_Rank], kRowTextScale);
     y += kRowHeight;
@@ -1914,7 +1935,7 @@ void cFELoadFromQuit::update()
 {
     cFlakeSpinnerLoad::update();
     Timeline.update();
-    if (cAppMan::TheAppMan->LoadStep >= 8) {
+    if (cAppMan::TheAppMan->LoadStep >= kSoundStopStep) {
         gpBXAudio->StopLoadingSound(0);
     }
 }
@@ -1929,12 +1950,7 @@ void cFELoadFromQuit::renderPictures()
         drawBackdrop(Slots);
         drawBorder(Slots);
         graphics->SetDrawLayer(7);
-        tARGB white;
-        white.A = 1.0f;
-        white.R = 1.0f;
-        white.G = 1.0f;
-        white.B = 1.0f;
-        gShapeRenderer.setColour(white);
+        setWhite();
         drawPictureScaled(&Slots[kSlot_FrontEnd], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -1955,7 +1971,7 @@ void cFELoadFromQuit::renderTexts()
         line.setSound(1);
     }
     if (LoadStage == kFlakeLoad_Finish) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(TITLE_COLOUR);
         TitleFont.textShadowed(1.2f, 30.0f, 27.0f, Texts[0]);
         float x = 320.0f;
         float left = 620.0f - MenuFont.textExtent(LOCALE_getstr(getTexts(), Hint * 2 + kHint00_title), 0, 1.2f);
@@ -2048,7 +2064,7 @@ void cTrickTutorialLoad::update()
 {
     cFlakeSpinnerLoad::update();
     Timeline.update();
-    if (cAppMan::TheAppMan->LoadStep >= 8) {
+    if (cAppMan::TheAppMan->LoadStep >= kSoundStopStep) {
         gpBXAudio->StopLoadingSound(1);
     }
 }
@@ -2063,12 +2079,7 @@ void cTrickTutorialLoad::renderPictures()
         drawBackdrop(Slots);
         drawBorder(Slots);
         graphics->SetDrawLayer(7);
-        tARGB white;
-        white.A = 1.0f;
-        white.R = 1.0f;
-        white.G = 1.0f;
-        white.B = 1.0f;
-        gShapeRenderer.setColour(white);
+        setWhite();
         drawPictureScaled(&Slots[kSlot_Tutorial], 320.0f, 240.0f, PICTURE_CENTRED, 1.1f, 1.1f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -2081,7 +2092,7 @@ void cTrickTutorialLoad::renderTexts()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     if (HasTextures) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(TITLE_COLOUR);
         TitleFont.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         if (gGameData.Options.Settings.PadConfigs[0] == 0) {
@@ -2089,6 +2100,7 @@ void cTrickTutorialLoad::renderTexts()
         } else {
             MenuFont.centertext(320.0f, 374.0f, appText(kLoadScr_controladvanced), 1.0f);
         }
+        // What the directions, the left stick and the triangle do in this kind of control. The rest is the same for both.
         if (gGameData.Options.Settings.PadConfigs[0] == 0) {
             MenuFont.righttext(160.0f, 153.0f, appText(kLD_DC_ud1), 1.0f);
             MenuFont.righttext(160.0f, 167.0f, appText(kLD_DC_ud2), 1.0f);
@@ -2108,8 +2120,8 @@ void cTrickTutorialLoad::renderTexts()
             MenuFont.righttext(130.0f, 309.0f, appText(kLD_DC_la_lr2), 1.0f);
             MenuFont.text(470.0f, 159.0f, appText(kLD_PS2DC_buttontri), 1.0f);
         }
-        drawPictureScaled(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
-        drawPictureScaled(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
+        drawPictureScaled(&Slots[kSlot_StickUpDown], 140.0f, 240.0f, 0, 0.72f, 0.72f);
+        drawPictureScaled(&Slots[kSlot_StickLeftRight], 140.0f, 290.0f, 0, 0.72f, 0.72f);
         MenuFont.text(190.0f, 125.0f, appText(kLD_DC_trigger), 1.0f);
         MenuFont.text(360.0f, 125.0f, appText(kLD_DC_trigger), 1.0f);
         MenuFont.righttext(310.0f, 320.0f, appText(kLD_DC_select), 1.0f);
@@ -2249,12 +2261,7 @@ void cRiderRankingLoad::renderPictures()
         drawBackdrop(Slots);
         drawBorder(Slots);
         graphics->SetDrawLayer(8);
-        tARGB white;
-        white.A = 1.0f;
-        white.R = 1.0f;
-        white.G = 1.0f;
-        white.B = 1.0f;
-        gShapeRenderer.setColour(white);
+        setWhite();
         drawPictureScaled(&Slots[kSlot_Circuit], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->IsLoaded == 1) {
@@ -2278,7 +2285,7 @@ void cRiderRankingLoad::renderTexts()
     line.setSound(1);
     if (LoadStage == kFlakeLoad_Finish) {
         graphics->SetDrawLayer(10);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(TITLE_COLOUR);
         TitleFont.textShadowed(1.1f, 15.0f, 25.0f, appText(kLOAD_world));
         TitleFont.textShadowed(1.1f, 46.0f, 54.0f, appText(kLOAD_circuit));
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
