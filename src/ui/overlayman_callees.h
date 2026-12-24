@@ -20,7 +20,8 @@ class cBXAudio;
 
 // Speech of the results and selection screens (sound/ssxSpeech).
 
-int func_0017F158(cGame* game);
+// Descriptive name: returns how much of the race display is shown.
+int getHUDDetail(cGame* game);
 // Descriptive name: Draws a number with the digit pictures.
 float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
 // Descriptive name: draws a text in lines of at most a width, broken at the spaces and centred on x.

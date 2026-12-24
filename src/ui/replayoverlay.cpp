@@ -1280,7 +1280,7 @@ void cReplayOverlay::onShow(int arg)
     cAppMan::TheAppMan->Game->Replay->saveGameState();
     ManagerGainState();
     NextOverlay = -1;
-    writeSetSize(0x80000);
+    writeSetSize(kReplayFileSize);
     writeSetFileType(0);
     PreviousRider = cAppMan::TheAppMan->Game->Views[0].Camera->getRider();
     static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->MinFlipWait = 2;
@@ -1377,7 +1377,7 @@ void cReplayOverlay::setState(int state)
                 gpBXAudio->ResumeAudio();
                 gpBXAudio->MUSIC_Stop();
             } else {
-                cAppMan::TheAppMan->Game->Unknown54 = 1;
+                cAppMan::TheAppMan->Game->IsLeaving = 1;
             }
             startFade();
             break;

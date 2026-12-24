@@ -55,7 +55,7 @@ places and percentages over.
 | ai/boardersequence | `loadBank__12cAnimBankManii` | 0x00159738 | 88.76% | same | script |  |
 | camera/bxcamera | `startScene__9cBxCameraP15tCamDirectorCue` | 0x00176850 | 79.68% | same | by hand | 0x00176A9C / +240: our list of the free riders is filled and read with an index and a byte offset instead of two pointers (same entries, same order); 0x00176978 / +12C, 0x00176B20 / +2E4: the cue is loaded again only after calls, retail loads it every time round; jump table compared case by case |
 | main/game | `restartRace__FP5cGame` | 0x00180B58 | 97.93% | same | script |  |
-| main/game | `update__5cGame` | 0x00181638 | 98.92% | same | script |  |
+| main/game | `updateGame__5cGame` | 0x00181638 | 98.92% | same | script |  |
 | main/loadscreens | `drawButtons__12cStartScreenii` | 0x00183C20 | 96.34% | same | script |  |
 | replay/replay | `__7cReplayiii` | 0x0018E850 | 97.06% | same | script |  |
 | ui/hudoverlay | `drawPictures__11cHUDOverlayiffff` | 0x001A2C40 | 99.45% | same | by hand | 0x001A2EC0 / +280: a local is set to -1 before a call instead of after it, and its address isn't given to the call; 0x001A2F50 / +318: the loop over the number scales reads the same members through another pointer; left-over registers at virtual calls (the first in the script's list is 0x001A3D84 / +114C, which takes `this`, two integers and a float) |

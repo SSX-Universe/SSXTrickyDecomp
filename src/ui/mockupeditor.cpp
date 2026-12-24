@@ -419,7 +419,7 @@ void cMockupEditor::render()
 {
     if (Count > 0 && Visible) {
         gShapeRenderer.Colour.A = 1.0f;
-        cAppMan::TheAppMan->func_0017C2E8()
+        cAppMan::TheAppMan->getMenuFont()
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
@@ -658,11 +658,11 @@ INCLUDE_ASM("ui/mockupeditor", makeTestPage__13cMockupEditori);
 void cMockupEditor::makeTestPage(int page)
 {
     if (page == 0) {
-        addText("test text", "tuvwxyz", cAppMan::TheAppMan->func_0017C2E8(), 50.0f, 50.0f, 1.0f,
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->getMenuFont(), 50.0f, 50.0f, 1.0f,
                 tARGB(1.0f, 1.0f, 1.0f, 1.0f), MOCKUPALIGN_LEFT);
-        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->func_0017C2F0(), 70.0f, 150.0f, 1.3f,
+        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->getTitleFont(), 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), MOCKUPALIGN_LEFT);
-        addStringId("string ID", kPauseOptHUDDetail, cAppMan::TheAppMan->func_0017C2E8(), 70.0f, 200.0f, 1.0f,
+        addStringId("string ID", kPauseOptHUDDetail, cAppMan::TheAppMan->getMenuFont(), 70.0f, 200.0f, 1.0f,
             tARGB(1.0f, 1.0f, 1.0f, 1.0f), MOCKUPALIGN_LEFT);
         addTexture("texture", PICTURE_MULTIPLIER, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
