@@ -1767,11 +1767,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `clearAsyncBigFileRequests()` | Matching | 100.00% | 24 |
 | `cAsyncBigFile::clearIsLoading` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::clearOneAtATime` | Matching | 100.00% | 8 |
+| `cAsyncBigFile::closeAsync` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::close` | Matching | 100.00% | 8 |
 | `cMemoryBigFile::close` | Matching | 100.00% | 56 |
 | `cBigFile::close` | Matching | 100.00% | 80 |
 | `finishBigFileRequest(int, void*, int)` | Matching | 100.00% | 248 |
-| `cAsyncBigFile::func_0023BEA8` | Matching | 100.00% | 8 |
 | `func_0023D0C8(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0023D108(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `cAsyncBigFile::getArchivePath(char *, char const *)` | Matching | 100.00% | 64 |
@@ -1852,11 +1852,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxObjNode::equal(cBxObjNode *) const` | Matching | 100.00% | 8 |
 | `cBxSortObjNode::equal(cBxObjNode *) const` | Matching | 100.00% | 64 |
 | `cBucketMan::first(int)` | Matching | 100.00% | 40 |
-| `func_0017D1C8(cControllerNode&)` | Matching | 100.00% | 8 |
 | `func_0017D1D0(void*)` | Matching | 100.00% | 8 |
 | `func_0017DF70(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0017DFB0(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0017E0B8` | Matching | 100.00% | 64 |
+| `getAnimObjectNode(cControllerNode&)` | Matching | 100.00% | 8 |
 | `cBxTypeObjNode::getInstance` | Matching | 100.00% | 8 |
 | `cBxObjNode::getSectionId` | Matching | 100.00% | 8 |
 | `cBxSortObjNode::getSectionId` | Matching | 100.00% | 8 |
@@ -4213,8 +4213,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `bxSphereTree::~bxSphereTree(void)` | Matching | 100.00% | 24 |
 | `bxSphereTree::operator=(bxSphereTree const &)` | Matching | 100.00% | 344 |
 | `bxSphereTree type_info function` | Matching | 100.00% | 80 |
+| `assertTrue(bool)` | Matching | 100.00% | 8 |
 | `bxSphereTree::drawLeaves(int, t4Vector const &, int, int)` | Matching | 100.00% | 400 |
-| `func_002391C8(bool)` | Matching | 100.00% | 8 |
 | `func_00239930(const t4Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
 
 ### `intersect/intersect`
@@ -4315,7 +4315,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SphereTreeBufCache::AllocBuf(tSphTreeInfo *)` | Matching | 100.00% | 568 |
-| `func_00239188(void*)` | Matching | 100.00% | 64 |
+| `freeTreeBlock(void*)` | Matching | 100.00% | 64 |
 | `SphereTreeBufCache::initCache(int, int, int, int)` | Matching | 100.00% | 736 |
 | `SphereTreeBufCache::purgeCache` | Matching | 100.00% | 384 |
 
@@ -4362,9 +4362,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `global constructors keyed to func_0023B5F8(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 192 |
-| `func_0023B5F8(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 184 |
+| `global constructors keyed to gIsPointInsideTri(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 192 |
 | `gIsBoxSphereInt(t3Vector const &, t3Vector const &, t4Vector const &, float, t4Vector &, t4Vector &, float &)` | Matching | 100.00% | 968 |
+| `gIsPointInsideTri(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 184 |
 | `gIsPointInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 100.00% | 56 |
 
 ### `intersect/worldboarder` (descriptive)
@@ -4410,8 +4410,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cWorldIntersectType::IsInBox(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
 | `cWorldIntersectType::IsMeshInt(tPolyModelMesh const *, bool, t4Vector *, t4Vector *, float *)` | Matching | 100.00% | 480 |
 | `cWorldIntersectType type_info function` | Matching | 100.00% | 64 |
-| `cWorldIntersectType::func_0025D700(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
 | `cWorldIntersectType::getBoxCenter(void) const` | Matching | 100.00% | 8 |
+| `cWorldIntersectType::overlapsBox(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
 | `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, tIntHint *)` | Partial | 98.81% | 3088 |
 
 ### `intersect/worldline`
