@@ -86,7 +86,8 @@ struct tFE3DEventName {
     /* 0x0 */ const char* Name;
     /* 0x4 */ const char* Unknown4; // the event that ends it
 };
-extern tFE3DEventName D_00347180[];
+// Descriptive name: The two scripts of each venue on the front end's stage.
+extern tFE3DEventName kVenueScriptNames[];
 
 // The front end's 3D module. Allocated by cApplication::CreateModule (func_00263280 is its constructor, with a
 // flag). Size 0x128 or more.

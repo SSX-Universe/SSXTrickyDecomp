@@ -30,7 +30,8 @@ struct tReplayRefRecord {
 int peekObjNodeType(cBxReplayFrame* frame);
 
 // The buckets a replay frame restores node by node.
-extern const int D_0038AAC0[4];
+// Descriptive name: The buckets the replay saves and restores.
+extern const int kReplayBuckets[4];
 
 void func_0023D5B0(cBxReplayFrame* data);
 void func_0023D5C0(cBxReplayFrame* data);
@@ -449,7 +450,8 @@ void cReplay::saveFrame(cReplayFrame* frame, int ticks, int purge)
     func_0023D5B0(frame);
     frame->FrameStartTick = ticks;
     for (int i = 0; i < 4; i++) {
-        for (cBxObjNode* node = gBucketMan.first(D_0038AAC0[i]); node; node = gBucketMan.next(node, D_0038AAC0[i])) {
+        for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node;
+            node = gBucketMan.next(node, kReplayBuckets[i])) {
             node->writeToReplayFrame(frame);
         }
     }
@@ -506,7 +508,8 @@ void cReplay::restoreFrame(cBxReplayFrame* data)
     data->readRewind();
     func_0023D5C0(data);
     for (int i = 0; i < 4; i++) {
-        for (cBxObjNode* node = gBucketMan.first(D_0038AAC0[i]); node; node = gBucketMan.next(node, D_0038AAC0[i])) {
+        for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node;
+            node = gBucketMan.next(node, kReplayBuckets[i])) {
             node->readFromReplayFrame(data);
         }
     }
@@ -3428,7 +3431,7 @@ INCLUDE_ASM("replay/replay", func_00195770__FPv);
 INCLUDE_RODATA("replay/replay", D_0038A3F8);
 
 // The buckets the replay saves and restores.
-extern const int D_0038AAC0[4] = {
+extern const int kReplayBuckets[4] = {
     2, 5, 7, 8,
 };
 

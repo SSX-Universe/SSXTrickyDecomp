@@ -60,7 +60,7 @@ INCLUDE_ASM("ai/ai", loadRaceSounds__3cAI);
 int cAI::loadRaceSounds()
 {
     int count;
-    int* list = D_0032EDC0.getSounds(&count);
+    int* list = gRaceLoadList.getSounds(&count);
     if (count == 0) {
         return 0;
     }
@@ -77,7 +77,7 @@ INCLUDE_ASM("ai/ai", startRaceView__3cAI);
 #ifdef SKIP_ASM
 void cAI::startRaceView()
 {
-    const char* list = D_0032EDC0.getViewName();
+    const char* list = gRaceLoadList.getViewName();
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript(list, 1);
     startSqueeze(cAppMan::TheAppMan->Unknown72C, 1.0f);
@@ -192,7 +192,7 @@ void cAI::shutdown()
     }
     AsyncFile1.func_0023BEA0();
     AsyncFile0.func_0023BEA0();
-    D_003211A8.reset();
+    gAnimBankMan.reset();
 }
 #endif
 
@@ -255,17 +255,17 @@ void cAI::func_00111108(int load, int restart)
     }
     if (isLessonMode()) {
         if (load && !restart) {
-            D_003211A8.loadMode(2, 1, 0, 0);
+            gAnimBankMan.loadMode(2, 1, 0, 0);
         }
         setAIState(AIS_LoadLesson);
     } else {
         checkAllClasses();
         if (load) {
-            D_003211A8.reset();
-            D_0032EDC0.setup(D_0032B390.getRoster());
+            gAnimBankMan.reset();
+            gRaceLoadList.setup(D_0032B390.getRoster());
             int count;
-            int* list = D_0032EDC0.getAnimations(&count);
-            D_003211A8.loadMode(1, restart ^ 1, list, count);
+            int* list = gRaceLoadList.getAnimations(&count);
+            gAnimBankMan.loadMode(1, restart ^ 1, list, count);
         }
         setAIState(AIS_PreRace);
     }
@@ -801,7 +801,7 @@ void cAI::updateModelLoad()
             }
         }
     }
-    int animations = D_003211A8.isLoaded();
+    int animations = gAnimBankMan.isLoaded();
     bool sounds = gpBXAudio->IsScriptLineReady();
     if (animations != 0 && idle && sounds) {
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(8, -1);
@@ -877,7 +877,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         if (D_0032B390.Roster.Modes[0].View == 0x39) {
             State = 6;
         } else {
-            D_0032EDC0.setMode(0);
+            gRaceLoadList.setMode(0);
             if (ai.loadRaceSounds()) {
                 State = 3;
             } else {
@@ -903,7 +903,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         if (D_0032B390.Roster.Modes[1].View == 0x39) {
             State = 10;
         } else {
-            D_0032EDC0.setMode(1);
+            gRaceLoadList.setMode(1);
             if (ai.loadRaceSounds()) {
                 State = 7;
             } else {
@@ -932,7 +932,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
             for (int i = 0; i < ai.Unknown88; i++) {
                 ai.Boarders[i]->initAlways();
             }
-            D_0032EDC0.setMode(2);
+            gRaceLoadList.setMode(2);
             if (ai.loadRaceSounds()) {
                 State = 11;
             } else {
@@ -1292,7 +1292,7 @@ void cEndRaceHandler::goOn(cAI& ai)
 #include "ui/replayoverlay.h"
 #include "_Unknown/tu_0016B9A0.h"
 
-extern int D_0032ECA0;
+extern int gBeatenRecords;
 
 INCLUDE_ASM("ai/ai", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -1412,7 +1412,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         if (Unknown08 == kRaceLoadModeNone || D_0032B390.Roster.Modes[Unknown08].View == 0x39) {
             Unknown04 = kEndRaceStep4;
         } else {
-            D_0032EDC0.setMode(Unknown08);
+            gRaceLoadList.setMode(Unknown08);
             if (ai.loadRaceSounds()) {
                 Unknown04 = kEndRaceStep1;
             } else {
@@ -1438,7 +1438,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         if (Unknown0C == kRaceLoadModeNone || D_0032B390.Roster.Modes[Unknown0C].View == 0x39) {
             Unknown04 = kEndRaceStep8;
         } else {
-            D_0032EDC0.setMode(Unknown0C);
+            gRaceLoadList.setMode(Unknown0C);
             if (ai.loadRaceSounds()) {
                 Unknown04 = kEndRaceStep5;
             } else {
@@ -1464,7 +1464,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         if (!overlay->cBackdropOverlay::Unknown18) {
             cAppMan::TheAppMan->Unknown72C->func_001FF4C8(1.0f);
             ai.func_00110980();
-            if (D_0032ECA0 >= 0) {
+            if (gBeatenRecords >= 0) {
                 cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(2, -1);
             } else {
                 int count = 0;

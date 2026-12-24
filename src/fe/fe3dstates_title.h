@@ -68,7 +68,6 @@ inline void skipTween(cFE3DThing* thing)
         }
     }
 }
-extern const float D_003AE520; // the scale of the menu text
 
 // The texts of the DVD content screen's entries (12 bytes each).
 struct tFE3DStateDVDText {
@@ -76,18 +75,26 @@ struct tFE3DStateDVDText {
     /* 0x4 */ const char* Unknown4;
     /* 0x8 */ const char* Unknown8;
 };
-extern tFE3DStateDVDText D_003480C8[];
-extern const char* D_00348098[]; // the texts of the riders' entries, or 0
+// Descriptive name: The title, artist and length of each song on the DVD content screen.
+extern tFE3DStateDVDText kDVDSongs[];
+// Descriptive name: The full name of each rider on the DVD content screen.
+extern const char* kDVDRiderNames[]; // the texts of the riders' entries, or 0
 // Descriptive name: The line spacing of the front end's lists.
 extern float kFrontEndListSpacing; // the line spacing of the lists
-extern const int D_003AE51C; // a duration in frames
-extern const float D_003AE524; // the scale of the title
-extern float D_003481C4;
-extern float D_003481C8;
-extern float D_003481CC;
-extern const char* D_00348038[]; // their real names, or 0
-extern unsigned short D_00337E48[]; // a tilde: what a question starts with
-extern const char* D_00348068[]; // the riders' names on the DVD content screen
+// Descriptive name: The scale of a screen title's text.
+extern const float kTitleTextScale; // the scale of the title
+// Descriptive name: The scale of the songs' text on the DVD content screen.
+extern float kDVDSongTextScale;
+// Descriptive name: The scale of the riders' text on the DVD content screen.
+extern float kDVDRiderTextScale;
+// Descriptive name: The scale of the demos' text on the DVD content screen.
+extern float kDVDDemoTextScale;
+// Descriptive name: The actor of each rider, as the headings of the DVD content show it.
+extern const char* kDVDActorCreditNames[]; // their real names, or 0
+// Descriptive name: The character that starts a heading in the scrolling text.
+extern unsigned short kHeadingMark[]; // a tilde: what a question starts with
+// Descriptive name: The actor of each rider on the DVD content screen.
+extern const char* kDVDActorNames[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
 class cFE3DStateTitle : public cFE3DState {

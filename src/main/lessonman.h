@@ -40,14 +40,15 @@ public:
     /* 0x18 */ tLessonTrick Tricks[7200]; // Total of them are used
 };
 
-// A picture of the pad drawing: where it goes and the buttons it stands for (table D_0031DF88, 14 entries).
+// A picture of the pad drawing: where it goes and the buttons it stands for (table kPadPictures, 14 entries).
 struct tUnknown31DF88 {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;
     /* 0x8 */ int Picture; // descriptive name
     /* 0xC */ int Buttons;
 };
-extern tUnknown31DF88 D_0031DF88[14];
+// Descriptive name: The pictures of the pad drawing and the buttons they stand for.
+extern tUnknown31DF88 kPadPictures[14];
 
 // The lesson states (cLessonManState::State), numbered after the handler each one selects (changeState).
 enum tLessonState {

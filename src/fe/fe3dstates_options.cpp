@@ -576,17 +576,18 @@ void cFE3DStateOptions::func_002A36E8()
     cFE3DWGroup* page = Unknown7C[1].Unknown8;
     cFE3DMenu* menu = Unknown7C[1].Unknown4;
     if (!gControllerPagePlaced) {
-        D_003D35A8 = (640.0f - getOverlay(0x3D)->ScaleX * 0.8f) * 0.5f;
+        gControllerPageLeft = (640.0f - getOverlay(0x3D)->ScaleX * 0.8f) * 0.5f;
         gControllerPagePlaced = 1;
     }
     for (int i = 0; i < 3; i++) {
         cFE3DIcon* icon = new ("f3CtrlIcon", 0) cFE3DIcon(this, 0);
-        int picture = D_003483C8[i].Unknown0C;
+        int picture = kControllerPagePictures[i].Unknown0C;
         float width = getOverlay(picture)->ScaleX * 0.8f;
         float height = getOverlay(picture)->ScaleY * 0.8f;
         icon->Unknown110 = picture;
         icon->setSize(width, height, 0.0f, 0.0f);
-        icon->setPosition(D_003D35A8 + D_003483C8[i].X, D_0034845C + D_003483C8[i].Y, 0.0f, 1.0f);
+        icon->setPosition(gControllerPageLeft + kControllerPagePictures[i].X,
+            kControllerPageTop + kControllerPagePictures[i].Y, 0.0f, 1.0f);
         page->addToEnd(icon);
     }
     for (int group = 0; group < 3; group++) {
@@ -594,17 +595,17 @@ void cFE3DStateOptions::func_002A36E8()
         int count;
         // Retail tests for the second group twice and sets the same values both times.
         if (group == 1) {
-            table = D_00348338;
+            table = kControllerLabels1;
             count = 9;
         }
         if (group == 0) {
-            table = D_003482C8;
+            table = kControllerLabels0;
             count = 7;
         } else if (group == 1) {
-            table = D_00348338;
+            table = kControllerLabels1;
             count = 9;
         } else if (group == 2) {
-            table = D_00348258;
+            table = kControllerLabels2;
             count = 7;
         }
         UnknownC0[group] = new ("f3ctrlcfggrp", 0) cFE3DWGroup(this, page);
@@ -618,7 +619,7 @@ void cFE3DStateOptions::func_002A36E8()
             UnknownC0[group]->addToEnd(text);
         }
         UnknownC0[group]->setVisible(0);
-        UnknownC0[group]->setPosition(D_003D35A8, D_0034845C, 0.0f, 1.0f);
+        UnknownC0[group]->setPosition(gControllerPageLeft, kControllerPageTop, 0.0f, 1.0f);
         page->addToEnd(UnknownC0[group]);
     }
     UnknownC0[2]->setVisible(1);
@@ -996,7 +997,7 @@ void cFE3DStateOptions::onCreateScreen()
     for (int i = 0; i < 5; i++) {
         cFE3DWSingleLineText* item = new ("f3stopname", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(Unknown7C[i].Unknown0);
         item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1142,13 +1143,13 @@ void cFE3DStateOptions::func_002A9488()
         tFE3DStateOptionsLayout* table;
         if (group == 0) {
             count = 7;
-            table = D_003482C8;
+            table = kControllerLabels0;
         } else if (group == 1) {
             count = 9;
-            table = D_00348338;
+            table = kControllerLabels1;
         } else if (group == 2) {
             count = 7;
-            table = D_00348258;
+            table = kControllerLabels2;
         }
         float baseX = UnknownC0[group]->Unknown80.Vector.X;
         float baseY = UnknownC0[group]->Unknown80.Vector.Y;
@@ -1615,19 +1616,19 @@ void cFE3DStateOptions::showHelpText(cListNode* widget)
     } else {
         switch (Unknown78) {
         case -1:
-            setTextByID(Unknown4C, D_003481D0[id]);
+            setTextByID(Unknown4C, kOptionsHelpTexts[id]);
             break;
         case 0:
-            setTextByID(Unknown4C, D_003481E8[id]);
+            setTextByID(Unknown4C, kOptionsPage0HelpTexts[id]);
             break;
         case 1:
-            setTextByID(Unknown4C, D_00348238[id]);
+            setTextByID(Unknown4C, kOptionsPage1HelpTexts[id]);
             break;
         case 2:
-            setTextByID(Unknown4C, D_003483F8[id]);
+            setTextByID(Unknown4C, kOptionsPage2HelpTexts[id]);
             break;
         case 3:
-            setTextByID(Unknown4C, D_00348450[id]);
+            setTextByID(Unknown4C, kOptionsPage3HelpTexts[id]);
             break;
         case 4:
             setText(Unknown4C, D_003B42C8);
@@ -1751,13 +1752,13 @@ INCLUDE_ASM("fe/fe3dstates_options", func_002AB7D0);
 INCLUDE_ASM("fe/fe3dstates_options", func_002AB820);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_003481D0[5] = { 3287, 3297, 3302, 3310, 3314 };
-int D_003481E8[20] = {
+int kOptionsHelpTexts[5] = { 3287, 3297, 3302, 3310, 3314 };
+int kOptionsPage0HelpTexts[20] = {
     3288, 3289, 3290, 3291, 3293, 3294, 3295, 3296, 3288, 3288, 3288, 3288, 3289, 3289, 3289, 3289, 3289, 3289, 3296,
     3296,
 };
-int D_00348238[8] = { 3298, 3299, 3300, 3301, 3298, 3298, 3300, 3300 };
-tFE3DStateOptionsLayout D_00348258[7] = {
+int kOptionsPage1HelpTexts[8] = { 3298, 3299, 3300, 3301, 3298, 3298, 3300, 3300 };
+tFE3DStateOptionsLayout kControllerLabels2[7] = {
     { 118.0f, 125.0f, 0, 3212 },
     { 75.0f, 145.0f, 32, 3211 },
     { 40.0f, -20.0f, 8, 3213 },
@@ -1766,7 +1767,7 @@ tFE3DStateOptionsLayout D_00348258[7] = {
     { 210.0f, 88.0f, 0, 3217 },
     { 210.0f, 107.0f, 0, 3210 },
 };
-tFE3DStateOptionsLayout D_003482C8[7] = {
+tFE3DStateOptionsLayout kControllerLabels0[7] = {
     { 210.0f, 24.0f, 0, 3554 },
     { -10.0f, 10.0f, 8, 3196 },
     { -10.0f, 26.0f, 8, 3197 },
@@ -1775,7 +1776,7 @@ tFE3DStateOptionsLayout D_003482C8[7] = {
     { -45.0f, 91.0f, 8, 3208 },
     { -36.0f, 127.0f, 8, 3209 },
 };
-tFE3DStateOptionsLayout D_00348338[9] = {
+tFE3DStateOptionsLayout kControllerLabels1[9] = {
     { 210.0f, 24.0f, 0, 3214 },
     { -10.0f, 10.0f, 8, 3196 },
     { -10.0f, 26.0f, 8, 3197 },
@@ -1786,16 +1787,16 @@ tFE3DStateOptionsLayout D_00348338[9] = {
     { -36.0f, 120.0f, 8, 3202 },
     { -36.0f, 136.0f, 8, 3203 },
 };
-tFE3DStateOptionsLayout D_003483C8[3] = {
+tFE3DStateOptionsLayout kControllerPagePictures[3] = {
     { 0.0f, 0.0f, 0, 61 },
     { -25.0f, 122.0f, 0, 38 },
     { -35.0f, 80.0f, 0, 39 },
 };
-int D_003483F8[22] = {
+int kOptionsPage2HelpTexts[22] = {
     3303, 3304, 3305, 3306, 3307, 3308, 3309, 3303, 3303, 3304, 3304, 3304, 3305, 3305, 3306, 3306, 3307, 3307, 3307,
     3307, 3307,
 };
-int D_00348450[3] = { 3311, 3312, 3313 };
-float D_0034845C = 115.0f;
+int kOptionsPage3HelpTexts[3] = { 3311, 3312, 3313 };
+float kControllerPageTop = 115.0f;
 int gControllerPagePlaced = 0;
 float kNameEntryCellSize = 30.0f;

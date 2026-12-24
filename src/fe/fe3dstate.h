@@ -23,4 +23,9 @@ void startFade(cAIUnknown72C* obj, const tRGB& colour, float a, float b, float c
 
 #include "fe/fe3dwidgets.h"
 
+// Descriptive name: How many frames the front end's tweens take.
+extern const int kFrontEndTweenFrames;
+// Descriptive name: The scale of the menus' text.
+extern const float kMenuTextScale;
+
 #endif /* FE_FE3DSTATE_H */

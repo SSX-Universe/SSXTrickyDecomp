@@ -563,7 +563,7 @@ void cSkelSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00202520", __13cSkelSequence);
 
-INCLUDE_RODATA("_Unknown/tu_00202520", D_0039E468);
+INCLUDE_RODATA("_Unknown/tu_00202520", kAnimIDInvalid);
 
 INCLUDE_RODATA("_Unknown/tu_00202520", D_0039E470);
 

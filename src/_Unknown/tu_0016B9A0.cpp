@@ -3,9 +3,8 @@
 #ifdef SKIP_ASM
 #include "_Unknown/tu_0016B9A0.h"
 
-extern const tVenue D_0037EE18[10];
-extern bool D_003353F0; // whether the prize of number 6 was given
-extern bool D_003353F4; // the same for 7
+// Descriptive name: The venue of each index.
+extern const tVenue kVenues[10];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016B9A0", getRaceVenue__Fi);
@@ -26,7 +25,7 @@ tVenue getShowoffVenue(int index)
     if (index < 0 || index >= 8) {
         return kVenueNone;
     }
-    return D_00335370[index].Course;
+    return kShowoffCourseOrder[index].Course;
 }
 #endif
 
@@ -37,7 +36,7 @@ tVenue getVenue(int index)
     if (index < 0 || index >= 10) {
         return kVenueNone;
     }
-    return D_0037EE18[index];
+    return kVenues[index];
 }
 #endif
 
@@ -59,11 +58,11 @@ INCLUDE_ASM("_Unknown/tu_0016B9A0", findShowoffOrder__FiPi);
 tCourseOrder* findShowoffOrder(int course, int* index)
 {
     for (*index = 0; *index < 8; (*index)++) {
-        if (D_00335370[*index].Course == course) {
-            return &D_00335370[*index];
+        if (kShowoffCourseOrder[*index].Course == course) {
+            return &kShowoffCourseOrder[*index];
         }
     }
-    return &D_00335370[7];
+    return &kShowoffCourseOrder[7];
 }
 #endif
 
@@ -155,7 +154,7 @@ INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BC30__14tAIUnknown320C);
 #ifdef SKIP_ASM
 bool tAIUnknown320C::func_0016BC30()
 {
-    return D_003353F4;
+    return gPrize7Given;
 }
 #endif
 
@@ -163,7 +162,7 @@ INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BC40__14tAIUnknown320C);
 #ifdef SKIP_ASM
 bool tAIUnknown320C::func_0016BC40()
 {
-    return D_003353F0;
+    return gPrize6Given;
 }
 #endif
 
@@ -200,7 +199,7 @@ void tAIUnknown320C::func_0016BCA8()
 #endif
 
 // The venue of each index.
-extern const tVenue D_0037EE18[10] = {
+extern const tVenue kVenues[10] = {
     kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
     kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
 };
@@ -218,7 +217,7 @@ tCourseOrder kCourseOrder[8] = {
     { (tVenue)5, { 1, 2, 3 } },
     { (tVenue)11, { 1, 2, 3 } },
 };
-tCourseOrder D_00335370[8] = {
+tCourseOrder kShowoffCourseOrder[8] = {
     { (tVenue)0, { 55000, 40000, 25000 } },
     { (tVenue)1, { 95000, 65000, 35000 } },
     { (tVenue)2, { 225000, 150000, 75000 } },

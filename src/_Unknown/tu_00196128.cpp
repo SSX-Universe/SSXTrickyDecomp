@@ -12,7 +12,8 @@
 
 // Adds src to the end of dest (a 16-bit strcat).
 void appendText(unsigned short* dest, const unsigned short* src);
-extern unsigned short D_00337E58[];
+// Descriptive name: A space as a wide string.
+extern unsigned short kWideSpace[];
 
 INCLUDE_RODATA("_Unknown/tu_00196128", D_0038AAD0);
 
@@ -239,7 +240,7 @@ int cUnknown195FF0::addText(const unsigned short* text)
 {
     if (Text[0]) {
         if (Text[textLength(Text) - 1] != '\\') {
-            appendText(Text, D_00337E58);
+            appendText(Text, kWideSpace);
         }
         appendText(Text, text);
     } else {
@@ -414,8 +415,9 @@ INCLUDE_ASM("_Unknown/tu_00196128", func_001966E8__14cUnknown337FE8ffff);
 // that a file defines, and retail's is named after a function.
 
 // Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
-unsigned short D_00337E48[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
-unsigned short D_00337E50[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
-unsigned short D_00337E58[] = { ' ', 0 };
+unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
+// Descriptive name: The character that starts a line the scrolling text leaves empty.
+unsigned short kBlankLineMark[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
+unsigned short kWideSpace[] = { ' ', 0 };
 unsigned short D_00337E60[] = { '\\', 0 };
 unsigned short D_00337E68[] = { 0 };

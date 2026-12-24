@@ -15,14 +15,16 @@
 #include "ui/overlaycolours.h"
 #include <stdio.h>
 
-extern tAnimKey D_0039E468;
-extern tAnimKey D_003BC530[0x584];
-extern int D_003BDB40[0x584];
+extern tAnimKey kAnimIDInvalid;
+// Descriptive name: The bank and number of each animation.
+extern tAnimKey gAnimationKeys[0x584];
+// Descriptive name: The hashes of the animations' names.
+extern int gAnimationNameHashes[0x584];
 
 int bxStringHash(char* name);
 
-char D_00321190[] = "data/char/anm.big"; // the archive of the animations
-cAIUnknown3211A8 D_003211A8; // its constructor and the colours make the initialiser
+char kAnimArchiveFilename[] = "data/char/anm.big"; // the archive of the animations
+cAIUnknown3211A8 gAnimBankMan; // its constructor and the colours make the initialiser
 #endif
 
 #include "_Unknown/tu_00157DA0_data.inc"
@@ -366,7 +368,7 @@ void tAnimBankEntry::load(int index)
 {
     if (!Header) {
         char path[128];
-        sprintf(path, "|data/char/%s.afl", D_003258B0[index]);
+        sprintf(path, "|data/char/%s.afl", kAnimBankNames[index]);
         void* packed = REAL__loadfileadr_(path, 0x10);
         char* data = Bank->allocate(REAL__unpacksize_wrapper_(packed));
         REAL__unpack_wrapper_(packed, data);
@@ -389,7 +391,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", startLoad__14tAnimBankEntryP13cAsyncBigFilei
 void tAnimBankEntry::startLoad(cAsyncBigFile* file, int index)
 {
     char path[128];
-    sprintf(path, "|data/char/%s.afl", D_003258B0[index]);
+    sprintf(path, "|data/char/%s.afl", kAnimBankNames[index]);
     Request = file->requestFile(path, 0x10, 0, 0);
 }
 #endif
@@ -436,8 +438,8 @@ void tAnimBankEntry::mapNames(tAnimKey* key)
             int hash = Records[i].NameHash;
             if (hash) {
                 for (int j = 0; j < 0x584; j++) {
-                    if (hash == D_003BDB40[j]) {
-                        D_003BC530[j] = *key;
+                    if (hash == gAnimationNameHashes[j]) {
+                        gAnimationKeys[j] = *key;
                         break;
                     }
                 }
@@ -499,7 +501,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", getKey__16cAIUnknown3211A8i);
 #ifdef SKIP_ASM
 tAnimKey cAIUnknown3211A8::getKey(int index)
 {
-    return D_003BC530[index];
+    return gAnimationKeys[index];
 }
 #endif
 
@@ -531,7 +533,7 @@ void cAIUnknown3211A8::loadMode(int mode, int immediate, int* list, int count)
     reset();
     Unknown010 = mode;
     if (!immediate) {
-        File.cAsyncBigFile::func_0023BE98(D_00321190, 0x10);
+        File.cAsyncBigFile::func_0023BE98(kAnimArchiveFilename, 0x10);
         Unknown014 = 1;
     }
     switch (mode) {
@@ -597,9 +599,9 @@ void cAIUnknown3211A8::reset()
         file->cAsyncBigFile::func_0023BEA0();
     }
     for (int j = 0; j < 0x584; j++) {
-        tAnimKey key = D_0039E468;
-        D_003BC530[j].Bank = key.Bank;
-        D_003BC530[j].Anim = key.Anim;
+        tAnimKey key = kAnimIDInvalid;
+        gAnimationKeys[j].Bank = key.Bank;
+        gAnimationKeys[j].Anim = key.Anim;
     }
 }
 #endif
@@ -793,7 +795,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", InitAnimationNameHash__16cAIUnknown3211A8);
 void cAIUnknown3211A8::InitAnimationNameHash()
 {
     for (int i = 0; i < 0x584; i++) {
-        D_003BDB40[i] = bxStringHash(D_003242A0[i]);
+        gAnimationNameHashes[i] = bxStringHash(kAnimationNames[i]);
     }
 }
 #endif
@@ -919,11 +921,11 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", setAnimID__16cBoarderSequenceii);
 #ifdef SKIP_ASM
 void cBoarderSequence::setAnimID(int index, int animation)
 {
-    tAnimKey key = D_003BC530[animation];
-    if (key == D_0039E468) {
+    tAnimKey key = gAnimationKeys[animation];
+    if (key == kAnimIDInvalid) {
         for (int i = 0; i < 0x584; i++) {
-            if (D_003BC530[i] != D_0039E468) {
-                key = D_003BC530[i];
+            if (gAnimationKeys[i] != kAnimIDInvalid) {
+                key = gAnimationKeys[i];
                 break;
             }
         }
@@ -935,7 +937,7 @@ void cBoarderSequence::setAnimID(int index, int animation)
     if (Animations[index]) {
         Animations[index]->destroy();
     }
-    Animations[index] = D_003211A8.createAnim(key);
+    Animations[index] = gAnimBankMan.createAnim(key);
     Unknown60 = -1;
 }
 #endif
@@ -1170,7 +1172,7 @@ void cBoarderSequence::readFromReplayFrame(cBxReplayFrame* data)
         tAnimKey key;
         key.Anim = anim;
         key.Bank = bank;
-        Animations[j] = D_003211A8.createAnim(key);
+        Animations[j] = gAnimBankMan.createAnim(key);
     }
 }
 #endif
@@ -1273,9 +1275,9 @@ void tSkelSequenceList::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", _$_16cAIUnknown3211A8);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", _GLOBAL_$D$D_00321190);
+INCLUDE_ASM("_Unknown/tu_00157DA0", _GLOBAL_$D$kAnimArchiveFilename);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", _GLOBAL_$I$D_00321190);
+INCLUDE_ASM("_Unknown/tu_00157DA0", _GLOBAL_$I$kAnimArchiveFilename);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA18__16cBoarderSequence);
 

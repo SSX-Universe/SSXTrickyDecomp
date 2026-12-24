@@ -27,8 +27,10 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern tUnknown33F0B0 D_0033F0B0[13];
-extern tUnknown33F150 D_0033F150[18];
+// Descriptive name: The pictures of the replay's help and where they go.
+extern tUnknown33F0B0 kReplayHelpPictures[13];
+// Descriptive name: The texts of the replay's help and where they go.
+extern tUnknown33F150 kReplayHelpTexts[18];
 #endif
 
 INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
@@ -1105,78 +1107,85 @@ void cReplayControlOverlay::drawHelp()
     int i;
     for (i = 0; i < 13; i++) {
         graphics->SetDrawLayer(0xE);
-        drawPicture(D_0033F0B0[i].Picture, centre + D_0033F0B0[i].X, top + D_0033F0B0[i].Y, 0x60, 1.0f, 1.0f);
+        drawPicture(kReplayHelpPictures[i].Picture, centre + kReplayHelpPictures[i].X, top + kReplayHelpPictures[i].Y,
+            0x60, 1.0f, 1.0f);
     }
     graphics->SetDrawLayer(0xD);
     graphics->SetBlendMode(3);
     for (i = 0; i < 18; i++) {
-        float offset = Unknown348->textExtent(appText(D_0033F150[i].Text), 0, scale);
-        if (D_0033F150[i].Align == 0) {
+        float offset = Unknown348->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
+        if (kReplayHelpTexts[i].Align == 0) {
             offset *= 0.5f;
-        } else if (D_0033F150[i].Align == 1) {
+        } else if (kReplayHelpTexts[i].Align == 1) {
             offset = 0.0f;
         }
         D_00337FE8.setColour(textColour);
-        float x = centre + D_0033F150[i].X - offset;
-        float y = top + D_0033F150[i].Y;
-        Unknown348->textShadowed(scale, x, y, appText(D_0033F150[i].Text));
+        float x = centre + kReplayHelpTexts[i].X - offset;
+        float y = top + kReplayHelpTexts[i].Y;
+        Unknown348->textShadowed(scale, x, y, appText(kReplayHelpTexts[i].Text));
     }
     graphics->SetBlendMode(3);
     D_00337FE8.setColour(lineColour);
     for (i = 0; i < 18; i++) {
-        if (D_0033F150[i].Length > 0.0f) {
+        if (kReplayHelpTexts[i].Length > 0.0f) {
             float x;
             float y;
             float end;
-            if (D_0033F150[i].Align == 0) {
-                x = centre + D_0033F150[i].X;
-                y = top + D_0033F150[i].Y + Unknown348->MaxCharHeight * scale + 5.0f;
-                end = x + D_0033F150[i].Length;
-                drawPicture(-5, x, y, 0, 3.0f, D_0033F150[i].Length);
-            } else if (D_0033F150[i].Align == 1) {
-                x = centre + D_0033F150[i].X - 2.0f;
-                y = top + D_0033F150[i].Y + Unknown348->MaxCharHeight * scale * 0.4f;
-                end = x - D_0033F150[i].Length;
-                drawPicture(-5, x, y, 8, D_0033F150[i].Length, 3.0f);
-                if (D_0033F150[i].Picture != -1) {
-                    float width = Unknown348->textExtent(appText(D_0033F150[i].Text), 0, scale);
-                    tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(D_0033F150[i].Picture));
+            if (kReplayHelpTexts[i].Align == 0) {
+                x = centre + kReplayHelpTexts[i].X;
+                y = top + kReplayHelpTexts[i].Y + Unknown348->MaxCharHeight * scale + 5.0f;
+                end = x + kReplayHelpTexts[i].Length;
+                drawPicture(-5, x, y, 0, 3.0f, kReplayHelpTexts[i].Length);
+            } else if (kReplayHelpTexts[i].Align == 1) {
+                x = centre + kReplayHelpTexts[i].X - 2.0f;
+                y = top + kReplayHelpTexts[i].Y + Unknown348->MaxCharHeight * scale * 0.4f;
+                end = x - kReplayHelpTexts[i].Length;
+                drawPicture(-5, x, y, 8, kReplayHelpTexts[i].Length, 3.0f);
+                if (kReplayHelpTexts[i].Picture != -1) {
+                    float width = Unknown348->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
+                    tOverlayPicture* picture =
+                        static_cast<tOverlayPicture*>(getOverlayPicture(kReplayHelpTexts[i].Picture));
                     float pictureX;
                     float pictureY;
-                    if (D_0033F150[i].Unknown1C == 0) {
-                        pictureX = centre + D_0033F150[i].X + (width + 7.0f);
-                        pictureY = top + D_0033F150[i].Y + 2.0f;
+                    if (kReplayHelpTexts[i].Unknown1C == 0) {
+                        pictureX = centre + kReplayHelpTexts[i].X + (width + 7.0f);
+                        pictureY = top + kReplayHelpTexts[i].Y + 2.0f;
                     } else {
-                        pictureX = centre + D_0033F150[i].X + (width + 7.0f);
-                        pictureY = top + D_0033F150[i].Y + Unknown348->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
+                        pictureX = centre + kReplayHelpTexts[i].X + (width + 7.0f);
+                        pictureY =
+                            top + kReplayHelpTexts[i].Y + Unknown348->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
                     }
-                    drawPicture(D_0033F150[i].Picture, pictureX, pictureY, D_0033F150[i].Unknown1C, 0.65f, 0.65f);
+                    drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
+                        0.65f);
                 }
             } else {
-                x = centre + D_0033F150[i].X + 4.0f;
-                y = top + D_0033F150[i].Y + Unknown348->MaxCharHeight * scale * 0.4f;
-                end = x + D_0033F150[i].Length;
-                drawPicture(-5, x, y, 0, D_0033F150[i].Length, 3.0f);
-                if (D_0033F150[i].Picture != -1) {
-                    float width = Unknown348->textExtent(appText(D_0033F150[i].Text), 0, scale);
-                    tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(D_0033F150[i].Picture));
+                x = centre + kReplayHelpTexts[i].X + 4.0f;
+                y = top + kReplayHelpTexts[i].Y + Unknown348->MaxCharHeight * scale * 0.4f;
+                end = x + kReplayHelpTexts[i].Length;
+                drawPicture(-5, x, y, 0, kReplayHelpTexts[i].Length, 3.0f);
+                if (kReplayHelpTexts[i].Picture != -1) {
+                    float width = Unknown348->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
+                    tOverlayPicture* picture =
+                        static_cast<tOverlayPicture*>(getOverlayPicture(kReplayHelpTexts[i].Picture));
                     float pictureX;
                     float pictureY;
-                    if (D_0033F150[i].Unknown1C == 0) {
-                        pictureX = centre + D_0033F150[i].X - (width + picture->Unknown04 * 0.4f + 10.0f);
-                        pictureY = top + D_0033F150[i].Y + 4.0f;
+                    if (kReplayHelpTexts[i].Unknown1C == 0) {
+                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Unknown04 * 0.4f + 10.0f);
+                        pictureY = top + kReplayHelpTexts[i].Y + 4.0f;
                     } else {
-                        pictureX = centre + D_0033F150[i].X - (width + picture->Unknown08 * 0.4f + 10.0f);
-                        pictureY = top + D_0033F150[i].Y + Unknown348->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
+                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Unknown08 * 0.4f + 10.0f);
+                        pictureY =
+                            top + kReplayHelpTexts[i].Y + Unknown348->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
                     }
-                    drawPicture(D_0033F150[i].Picture, pictureX, pictureY, D_0033F150[i].Unknown1C, 0.65f, 0.65f);
+                    drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
+                        0.65f);
                 }
             }
-            if (D_0033F150[i].Drop != 0.0f) {
-                float drop = EA::Math::fAbs(D_0033F150[i].Drop);
-                if (D_0033F150[i].Drop < 0.0f) {
-                    y += D_0033F150[i].Drop;
-                    if (D_0033F150[i].Align == 2) {
+            if (kReplayHelpTexts[i].Drop != 0.0f) {
+                float drop = EA::Math::fAbs(kReplayHelpTexts[i].Drop);
+                if (kReplayHelpTexts[i].Drop < 0.0f) {
+                    y += kReplayHelpTexts[i].Drop;
+                    if (kReplayHelpTexts[i].Align == 2) {
                         drawPicture(-5, end - 3.0f, y, 0x11, drop, 3.0f);
                     } else {
                         drawPicture(-5, end, y, 0x10, drop, 3.0f);
@@ -1575,7 +1584,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001F08B8);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "ui/replayoverlay.h"
 
-tUnknown33F0B0 D_0033F0B0[13] = {
+tUnknown33F0B0 kReplayHelpPictures[13] = {
     { 18.0f, 155.0f, 107 },
     { -18.0f, 155.0f, 106 },
     { 28.0f, 185.0f, 108 },
@@ -1590,7 +1599,7 @@ tUnknown33F0B0 D_0033F0B0[13] = {
     { 75.0f, 42.0f, 113 },
     { 75.0f, 72.0f, 112 },
 };
-tUnknown33F150 D_0033F150[18] = {
+tUnknown33F150 kReplayHelpTexts[18] = {
     { -108.0f, 64.0f, 421, 2, 20.0f, 0.0f, -1, 0 },
     { 118.0f, 64.0f, 432, 1, 21.0f, 0.0f, -1, 0 },
     { -108.0f, 36.0f, 433, 2, 20.0f, 0.0f, -1, 0 },

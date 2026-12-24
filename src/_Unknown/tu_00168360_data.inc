@@ -1,6 +1,7 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
-static const char* D_0032F380[58] = {
+// Descriptive name: The names of the race views.
+static const char* kRaceViewNames[58] = {
     "RaceLoaded", "FreeLoaded", "ShowLoaded", "STG_VEN_1", "STG_VEN_2", "STG_VEN_3", "STG_VEN_4", "UNTR_VEN",
     "PIPE_VEN", "STG_COM_1", "STG_COM_2", "STG_COM_3", "STG_COM_4", "GAT_6COM_1", "GAT_6COM_2", "GAT_6COM_3",
     "GAT_6COM_4", "GAT_SO", "GAT_FR_1", "GAT_FR_2", "GAT_FR_3", "GAT_FO_1", "GAT_FO_2", "GAT_FO_3", "CRD_1", "CRD_2",
@@ -11,7 +12,8 @@ static const char* D_0032F380[58] = {
     "FL_PSY_VS_USR", "FL_SEE_VS_USR", "FL_BRO_VS_USR", "FL_MAR_VS_USR", "Null",
 };
 // The variants of each record (see tu_00168720.h).
-static short D_0032F468[901][6] = {
+// Descriptive name: The sequences of the six parts of each race opening variant.
+static short kRaceVariantSequences[901][6] = {
     { 121, 122, 123, 124, 125, 126 }, { 127, 128, 129, 130, 131, 132 }, { 133, 134, 135, 136, 137, 138 },
     { 139, 140, 141, 142, 143, 144 }, { 1, 126, 121, 122, 123, 125 }, { 2, 128, 129, 127, 130, 131 },
     { 3, 133, 134, 135, 136, 137 }, { 4, 139, 140, 141, 142, 144 }, { 5, 126, 121, 122, 123, 125 },
@@ -317,7 +319,8 @@ static short D_0032F468[901][6] = {
 
 // The race opening tables (0x37B390-0x37DD0F). Static, as in retail: GCC writes them after the type names.
 
-static const tAIUnknown37B390 D_0037B390[9] = {
+// Descriptive name: The rules for slot 0 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules0[9] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 12, 13, 1, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 1 },
     { 12, 13, 3, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 2 },
@@ -329,7 +332,8 @@ static const tAIUnknown37B390 D_0037B390[9] = {
     { 12, 13, 4, 2, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
 };
 
-static const tAIUnknown37B390 D_0037B400[133] = {
+// Descriptive name: The rules for slot 1 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules1[133] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 1, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 2, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -465,7 +469,8 @@ static const tAIUnknown37B390 D_0037B400[133] = {
     { 2, 6, 11, 4, { 12, 12, 12, 12, 12 }, 0x77, 8 },
 };
 
-static const tAIUnknown37B390 D_0037BA40[159] = {
+// Descriptive name: The rules for slot 2 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules2[159] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 1, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 7, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -627,7 +632,8 @@ static const tAIUnknown37B390 D_0037BA40[159] = {
     { 2, 11, 4, 0, { 12, 3, 12, 12, 12 }, 0x10D, 0x16 },
 };
 
-static const tAIUnknown37B390 D_0037C1B8[63] = {
+// Descriptive name: The rules for slot 3 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules3[63] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 1, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 0, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -693,7 +699,8 @@ static const tAIUnknown37B390 D_0037C1B8[63] = {
     { 2, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0xDB, 0x1B },
 };
 
-static const tAIUnknown37B390 D_0037C4B0[52] = {
+// Descriptive name: The rules for slot 4 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules4[52] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 1, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 0, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -748,7 +755,8 @@ static const tAIUnknown37B390 D_0037C4B0[52] = {
     { 2, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0xAB, 0x1F },
 };
 
-static const tAIUnknown37B390 D_0037C720[133] = {
+// Descriptive name: The rules for slots 10 to 14 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules10To14[133] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 3, 13, 10, 3, { 12, 0, 12, 12, 12 }, 0x128, 0x2D },
     { 3, 13, 10, 3, { 12, 8, 12, 12, 12 }, 0x129, 0x35 },
@@ -884,11 +892,13 @@ static const tAIUnknown37B390 D_0037C720[133] = {
     { 2, 13, 10, 3, { 12, 5, 12, 12, 12 }, 0x1AB, 0x32 },
 };
 
-static const tAIUnknown37B390 D_0037CD60[1] = {
+// Descriptive name: The rules for slots 5 to 9 of a race's opening.
+static const tAIUnknown37B390 kOpeningRules5To9[1] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
 };
 
-static const tAIUnknown37CD70 D_0037CD70[500] = {
+// Descriptive name: The animation of each race sequence.
+static const tAIUnknown37CD70 kRaceSequenceAnims[500] = {
     { 0x79, 0xC, { -1 } }, { 0x7A, 0xC, { -1 } }, { 0x7B, 0xC, { -1 } }, { 0x7C, 0xC, { -1 } },
     { 0x7D, 0xC, { -1 } }, { 0x7E, 0xC, { -1 } }, { 0x7F, 0xD, { -1 } }, { 0x80, 0xD, { -1 } },
     { 0x81, 0xD, { -1 } }, { 0x82, 0xD, { -1 } }, { 0x83, 0xD, { -1 } }, { 0x84, 0xD, { -1 } },

@@ -36,7 +36,8 @@ struct tUnknown343710 {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4;
 };
-extern tUnknown343710 D_00343710[];
+// Descriptive name: The sentence and the choice of each line the announcer says in the menus.
+extern tUnknown343710 kFrontEndLines[];
 
 INCLUDE_ASM("_Unknown/tu_0022E550", SayFrontEndLine__8cBXAudioi);
 #ifdef SKIP_ASM
@@ -47,13 +48,13 @@ static inline void sayLine(int a, int b, int language)
     AddSpeechEvent0(a, b, language);
 }
 
-// Stops the announcer and says a line of D_00343710, unless line is -1.
+// Stops the announcer and says a line of kFrontEndLines, unless line is -1.
 void cBXAudio::SayFrontEndLine(int line)
 {
     ClearAndPurge(0);
     if (line != -1) {
         // Pointer arithmetic for retail's address order (93.0% with an index).
-        sayLine((D_00343710 + line)->Unknown0, (D_00343710 + line)->Unknown4, GetSpeechLanguageMask());
+        sayLine((kFrontEndLines + line)->Unknown0, (kFrontEndLines + line)->Unknown4, GetSpeechLanguageMask());
         SPEECH_Update();
     }
 }
@@ -62,7 +63,7 @@ void cBXAudio::SayFrontEndLine(int line)
 INCLUDE_ASM("_Unknown/tu_0022E550", _GLOBAL_$I$GetSpeechLanguageMask__Fv);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tUnknown343710 D_00343710[81] = {
+tUnknown343710 kFrontEndLines[81] = {
     { 0x1, 0x20000000 }, { 0x1, 0x1 }, { 0x1, 0x2 }, { 0x2, 0x20000000 },
     { 0x2, 0x1 }, { 0x2, 0x2 }, { 0x2, 0x4 }, { 0x4, 0x20000000 },
     { 0x4, 0x1 }, { 0x4, 0x2 }, { 0x4, 0x4 }, { 0x4, 0x8 },

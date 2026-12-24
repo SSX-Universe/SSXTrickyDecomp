@@ -291,7 +291,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         tVec4F colour(0.0f, 1.0f, 1.0f, 1.0f);
         icon->setTweenStart(5, reinterpret_cast<const t4Vector&>(colour));
         colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        icon->setTween(5, reinterpret_cast<const t4Vector&>(colour), D_003AE51C, 1);
+        icon->setTween(5, reinterpret_cast<const t4Vector&>(colour), kFrontEndTweenFrames, 1);
         addWidgetToEnd(icon);
     }
     func_002719C0(0xE, 0);
@@ -324,12 +324,12 @@ void cFE3DStateDVDContent::onCreateScreen()
     Unknown58 = new ("f3DVDTitle", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown60);
     Unknown5C = new ("f3DVDTitleShadow", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown5C);
     static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setUnicodeStringByID(0xCFC);
-    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setTextScale(D_003AE524);
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setTextScale(kTitleTextScale);
     Unknown58->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setShadow(0);
     Unknown58->Unknown11C = 5;
     static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setUnicodeStringByID(0xCFC);
-    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setTextScale(D_003AE524);
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setTextScale(kTitleTextScale);
     Unknown5C->unknownSlot9(tVec4F(0.2f, 1.0f, 1.0f, 1.0f));
     Unknown5C->Unknown11C = 5;
     static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setShadow(0);
@@ -576,7 +576,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
     list->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     setMenuKey(list, 4, -1);
     setMenuKey(list, 5, -1);
-    Unknown64->setAsciiString(D_00348038[id]);
+    Unknown64->setAsciiString(kDVDActorCreditNames[id]);
     int first = 0;
     int last = 0;
     switch (id) {
@@ -629,7 +629,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
         cFE3DWSingleLineText* line;
         float scale;
         bool unknown114;
-        if (*text == D_00337E48[0]) {
+        if (*text == kHeadingMark[0]) {
             line = new ("f3DVDtxt", 0)
                 cFE3DWBufferedSingleLineText(this, list, cAppMan::TheAppMan->Unknown5C);
             line->setUnicodeString(text + 1);
@@ -836,13 +836,13 @@ void cFE3DStateDVDContent::func_00297178()
             right->addEntry(item);
         }
         item->ID = i;
-        item->setAsciiString(D_003480C8[i].Unknown0);
+        item->setAsciiString(kDVDSongs[i].Unknown0);
         item->setFocusedColour(colour0);
         item->setUnfocusedColour(colour1);
         item->setDisabledColour(colour3);
         item->setDisabledFocusedColour(colour2);
         item->unknownSlot9(colour1);
-        item->setTextScale(D_003481C4);
+        item->setTextScale(kDVDSongTextScale);
         item->setShadow(0);
     }
     left->setPosition(-600.0f, 0.0f, 0.0f, 1.0f);
@@ -932,13 +932,13 @@ void cFE3DStateDVDContent::func_00297FA0()
     list->Unknown15C = spacing;
     int ids[] = { 0, 9, 7, 5, 8, 2, 11, 10, 4, 3, 6, 1 };
     for (int i = 0; i < 12; i++) {
-        if (D_00348098[ids[i]]) {
+        if (kDVDRiderNames[ids[i]]) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
                 cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
             item->ID = ids[i];
-            item->setAsciiString(D_00348098[ids[i]]);
+            item->setAsciiString(kDVDRiderNames[ids[i]]);
             item->setShadow(0);
-            item->setTextScale(D_003481C8);
+            item->setTextScale(kDVDRiderTextScale);
             item->setFocusedColour(colour0);
             item->setUnfocusedColour(colour1);
             item->setDisabledFocusedColour(colour2);
@@ -991,7 +991,7 @@ void cFE3DStateDVDContent::func_00298368()
         item->ID = i;
         item->setUnicodeStringByID(texts[i]);
         item->setShadow(0);
-        item->setTextScale(D_003481CC);
+        item->setTextScale(kDVDDemoTextScale);
         item->setFocusedColour(colour0);
         item->setUnfocusedColour(colour1);
         item->setDisabledFocusedColour(colour2);
@@ -1115,7 +1115,7 @@ void cFE3DStateDVDContent::onUpdate()
                     UnknownA8 = 0;
                     Unknown94 = 0;
                     setFocusedWidget(Unknown6C);
-                    func_002995A8(D_00348098[Unknown68->Unknown140->ID]);
+                    func_002995A8(kDVDRiderNames[Unknown68->Unknown140->ID]);
                     Unknown60->setActive(1);
                     Unknown60->Unknown30 = 0;
                     break;
@@ -1261,8 +1261,8 @@ void cFE3DStateDVDContent::func_00299338(cFE3DWidget* widget)
     position.Vector.Y += size.Vector.Y * 0.5f;
     position.Vector.X -= 5.0f;
     Unknown9C->setPosition(position);
-    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown114)->setAsciiString(D_003480C8[widget->ID].Unknown0);
-    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown114)->setAsciiString(D_003480C8[widget->ID].Unknown4);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown114)->setAsciiString(kDVDSongs[widget->ID].Unknown0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown114)->setAsciiString(kDVDSongs[widget->ID].Unknown4);
     UnknownA0->format();
     UnknownA4->format();
 }
@@ -1365,13 +1365,13 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         skipTween(Unknown78);
         Unknown78->setActive(1);
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setUnicodeStringByID(0xDD0);
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString(D_00348068[next->ID]);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString(kDVDActorNames[next->ID]);
         Unknown60->format();
     } else {
         Unknown78->setVisible(0);
     }
     if (Unknown30 == Unknown6C) {
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setAsciiString(D_00348068[next->ID]);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setAsciiString(kDVDActorNames[next->ID]);
         // A sum rather than an index: retail's addition has the scaled number first and the table's address second.
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString((gRiderRecords + next->ID)->Unknown04);
         Unknown60->format();
@@ -1433,7 +1433,7 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
             entry = static_cast<cFE3DMenu*>(next)->Unknown140;
         }
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setUnicodeStringByID(0xDD4);
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString(D_003480C8[entry->ID].Unknown4);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString(kDVDSongs[entry->ID].Unknown4);
         Unknown60->format();
     }
 }
@@ -1582,7 +1582,7 @@ void cFE3DStateModeSelect::onCreateScreen()
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->ID = i;
         menu->addEntry(item);
@@ -1746,7 +1746,7 @@ void cFE3DStateNumPlayers::onCreateScreen()
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1932,7 +1932,7 @@ void cFE3DStateEventSel::onCreateScreen()
     for (unsigned int i = 0; i < count; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[events[i]]);
         item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -2081,7 +2081,7 @@ void cFE3DStateDifficultSel::onCreateScreen()
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -2194,7 +2194,7 @@ void cFE3DStateVenueSel::onCreateScreen()
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
         Unknown54[i] = item;
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setAsciiString(name);
         item->Unknown74 = bxStringHash(const_cast<char*>(name));
         item->ID = i;
@@ -2368,7 +2368,7 @@ void cFE3DStateUserName::onCreateScreen()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
         cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-    item->setTextScale(D_003AE520);
+    item->setTextScale(kMenuTextScale);
     item->setUnicodeStringByID(0xE1C);
     menu->addEntry(item);
     Unknown70 = new ("f3namEntry", 0) cFE3DWNameEntry(this, 0, 14);
@@ -2772,19 +2772,19 @@ extern const char D_003B2858[];
 
 // The line spacing of the lists.
 float kFrontEndListSpacing = 10.0f;
-const char* D_00348038[12] = {
+const char* kDVDActorCreditNames[12] = {
     D_003B2238, 0, D_003B2248, D_003B2258, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
     D_003B22E0,
 };
-const char* D_00348068[12] = {
+const char* kDVDActorNames[12] = {
     D_003B2238, 0, D_003B2248, D_003B22F8, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
     D_003B22E0,
 };
-const char* D_00348098[12] = {
+const char* kDVDRiderNames[12] = {
     D_003B2308, 0, D_003B2318, D_003B2330, D_003B2340, D_003B2350, 0, D_003B2360, D_003B2370, D_003B2380, D_003B2390,
     D_003B23A0,
 };
-tFE3DStateDVDText D_003480C8[21] = {
+tFE3DStateDVDText kDVDSongs[21] = {
     { D_003B2560, D_003B2570, D_003B2580 },
     { D_003B2588, D_003B2598, D_003B25A0 },
     { D_003B25A8, D_003B2570, D_003B25B8 },
@@ -2807,6 +2807,6 @@ tFE3DStateDVDText D_003480C8[21] = {
     { D_003B2820, D_003B2830, D_003B2838 },
     { D_003B2840, D_003B2848, D_003B2858 },
 };
-float D_003481C4 = 0.8f;
-float D_003481C8 = 0.9f;
-float D_003481CC = 0.9f;
+float kDVDSongTextScale = 0.8f;
+float kDVDRiderTextScale = 0.9f;
+float kDVDDemoTextScale = 0.9f;

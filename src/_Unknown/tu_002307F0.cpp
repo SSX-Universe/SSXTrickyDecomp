@@ -460,14 +460,14 @@ INCLUDE_ASM("_Unknown/tu_002307F0", SayPointDistribution__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::SayPointDistribution(int index)
 {
-    int which = D_003A2750[index];
+    int which = kPointDistributionBits[index];
     func_00230400(which, GetSpeechLanguageMask(this));
     SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
 }
 #endif
 
 // Which entry each index takes.
-extern const int D_003A2750[10] = {
+extern const int kPointDistributionBits[10] = {
     1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200,
 };
 
@@ -653,7 +653,7 @@ int SayRaceResult(cBXAudio* audio)
         }
     }
     int known = 1;
-    tHiScoreRecord* records = D_0032ECA0;
+    tHiScoreRecord* records = gBeatenRecords;
     for (int i = 0; records[i].Unknown00 >= 0; i++) {
         if (records[i].Unknown00 == id) {
             known = 2;
@@ -975,7 +975,7 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
 {
     if (!ReplayMode() && Unknown6E04 && rider->Unknown418 < 0) {
         int kind = 2;
-        while (kind >= 0 && points < D_003A38E8[kind]) {
+        while (kind >= 0 && points < kTrickRemarkPoints[kind]) {
             kind--;
         }
         if (ShouldSay(this, kind)) {
@@ -3181,7 +3181,7 @@ int ShouldSay(cBXAudio* audio, int kind)
     if (audio->Unknown6E68 < level) {
         level = audio->Unknown6E68;
     }
-    return static_cast<int>(BXrand() & 0x3FF) < D_003A3528[kind][level];
+    return static_cast<int>(BXrand() & 0x3FF) < kLineChances[kind][level];
 }
 #endif
 
@@ -3194,7 +3194,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235EC8__FPv);
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235F08__FPv);
 
 // The chance, out of 1024, of each kind at each level.
-extern const int D_003A3528[24][10] = {
+extern const int kLineChances[24][10] = {
     { 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0, 0, 0, 0 },
     { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0 },
     { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
@@ -3222,7 +3222,7 @@ extern const int D_003A3528[24][10] = {
 };
 
 // The points a trick needs for each kind of remark.
-extern const int D_003A38E8[3] = {
+extern const int kTrickRemarkPoints[3] = {
     0, 0xFA0, 0x2710,
 };
 

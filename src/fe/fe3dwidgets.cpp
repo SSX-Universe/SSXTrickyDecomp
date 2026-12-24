@@ -30,14 +30,17 @@ unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, in
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 
-static tVec4F D_003D3700(1.0f, 0.8f, 0.1f, 0.1f);
-static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
+// Descriptive name: The colour an icon's tween starts from.
+static tVec4F kIconTweenStart(1.0f, 0.8f, 0.1f, 0.1f);
+// Descriptive name: The colour an icon's tween ends at, white.
+static tVec4F kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f); // white
 #endif
-extern float D_00348468;
+// Descriptive name: The height of a row of the front end's name entry.
+extern float kNameEntryRowHeight;
 // Descriptive name: The scale of the text in the front end name entry's last cell.
 extern float kNameEntryLastCellScale; // the scale of its last cell's text
-extern unsigned short D_00337E48[]; // '~': starts a heading of the scrolling text
-extern unsigned short D_00337E50[]; // '-': starts a line that the scrolling text leaves empty
+extern unsigned short kHeadingMark[]; // '~': starts a heading of the scrolling text
+extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling text leaves empty
 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
@@ -79,9 +82,9 @@ void cFE3DIcon::func_002ADE40(int icon, int duration, float x, float y)
 {
     unknownSlot38(t4Vector(x, y, 0, 0));
     Unknown110 = icon;
-    unknownSlot9(D_003D36F0);
-    setTweenStart(5, reinterpret_cast<const t4Vector&>(D_003D3700));
-    setTween(5, reinterpret_cast<const t4Vector&>(D_003D36F0), duration, 0);
+    unknownSlot9(kIconTweenEnd);
+    setTweenStart(5, reinterpret_cast<const t4Vector&>(kIconTweenStart));
+    setTween(5, reinterpret_cast<const t4Vector&>(kIconTweenEnd), duration, 0);
     setActive(0);
     Unknown114 = 0;
 }
@@ -915,7 +918,7 @@ void cFE3DWNameEntry::unknownSlot37(t4Vector* out)
     int columns = Unknown114;
     int rows = (columns + 41) / columns;
     out->x() = columns * kNameEntryCellSize * Unknown118 - kNameEntryCellSize * 0.5f * Unknown118;
-    out->y() = rows * D_00348468 * Unknown118;
+    out->y() = rows * kNameEntryRowHeight * Unknown118;
 }
 #endif
 
@@ -945,7 +948,7 @@ void cFE3DWNameEntry::renderText()
     t4Vector position = Unknown80;
     for (int i = 0; i < 42; i++) {
         float x = (i % Unknown114) * kNameEntryCellSize * Unknown118 + position.Vector.X;
-        float y = (i / Unknown114) * D_00348468 * Unknown118 + position.Vector.Y;
+        float y = (i / Unknown114) * kNameEntryRowHeight * Unknown118 + position.Vector.Y;
         char text[2];
         text[0] = D_003B7F58[i];
         text[1] = 0;
@@ -1620,7 +1623,8 @@ void cFE3DScrollingText::renderText()
     graphics->SetDrawLayer(saved + Unknown70);
     for (int i = 0; i < Unknown1B0; i++) {
         if (Unknown110[i] != -1 &&
-            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) != D_00337E50[0]) {
+            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50),
+                Unknown110[i]) != kBlankLineMark[0]) {
             float alpha = 1.0f;
             if (i == 0) {
                 alpha = 1.0f - EA::Math::fAbs(Unknown1A4) / step;
@@ -1635,7 +1639,9 @@ void cFE3DScrollingText::renderText()
             if (Unknown1A0 == 1) {
                 alpha = 1.0f - alpha;
             }
-            int heading = *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) == D_00337E48[0];
+            int heading =
+                *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50),
+                    Unknown110[i]) == kHeadingMark[0];
             const unsigned short* text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]);
             if (heading) {
                 font = Unknown188;
@@ -2113,5 +2119,5 @@ extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F88);
 
-float D_00348468 = 25.0f; // the height of a row of the name entry
+float kNameEntryRowHeight = 25.0f; // the height of a row of the name entry
 float kNameEntryLastCellScale = 0.8f;

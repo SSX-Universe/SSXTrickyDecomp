@@ -2110,8 +2110,22 @@ INCLUDE_ASM("render/bxps2tex", WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl);
 #ifdef SKIP_ASM
 // 93.1%, see doc/problematic_functions.md
 // The patch shaders' VU1 programs (DMA chains).
-extern char D_0030F960[], D_003110F0[], D_00312AF0[], D_00314620[];
-extern char D_00319E30[], D_0031C260[], D_0031C790[], D_00318080[];
+// Descriptive name: The VU1 program of shader 1.
+extern char gVu1Shader1Program[];
+// Descriptive name: The VU1 program of shader 2.
+extern char gVu1Shader2Program[];
+// Descriptive name: The VU1 program of shader 3.
+extern char gVu1Shader3Program[];
+// Descriptive name: The VU1 program of shader 4.
+extern char gVu1Shader4Program[];
+// Descriptive name: The VU1 program of shader 5.
+extern char gVu1Shader5Program[];
+// Descriptive name: The VU1 program of shader 6.
+extern char gVu1Shader6Program[];
+// Descriptive name: The VU1 program of shader 7.
+extern char gVu1Shader7Program[];
+// Descriptive name: The VU1 program of shaders 8 and 9.
+extern char gVu1Shader8Program[];
 
 // Descriptive name. Adds count vectors to the packet, two doublewords each.
 static inline void addVectors(unsigned long*& packet, const void* vectors, int count)
@@ -2136,7 +2150,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0030F960)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader3Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x1000000C;
             p[2] = 0;
@@ -2204,7 +2218,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_003110F0)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader2Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x1000000C;
             p[2] = 0;
@@ -2272,7 +2286,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00312AF0)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader1Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x1000000C;
             p[2] = 0;
@@ -2340,7 +2354,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00314620)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader4Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x1000000C;
             p[2] = 0;
@@ -2408,7 +2422,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00319E30)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader5Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x10000007;
             p[2] = 0;
@@ -2468,7 +2482,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0031C260)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader6Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x10000008;
             p[2] = 0;
@@ -2512,7 +2526,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0031C790)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader7Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x10000008;
             p[2] = 0;
@@ -2556,7 +2570,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00318080)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader8Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x10000007;
             p[2] = 0;
@@ -2666,7 +2680,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case 0: {
             unsigned long* p = packet;
-            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00318080)) << 32) | 0x50000000;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(gVu1Shader8Program)) << 32) | 0x50000000;
             p[0] = 0;
             p[1] = 0x10000004;
             p[2] = 0;

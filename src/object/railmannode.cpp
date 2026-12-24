@@ -29,7 +29,8 @@
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 
-extern int D_0031D498[];
+// Descriptive name: How many collision emitters each rider has.
+extern int gNumCollideEmitters[];
 int bxStringHash(char* name);
 void renderInstance(cObjUnknown346488* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights); // draws it
 // The course's light at a point: an ambient colour, three colours and three directions.
@@ -873,7 +874,7 @@ void cLapBoostNode::update()
                     type = 1;
                 }
             }
-            D_0031D338[rider->Unknown460] = type;
+            gTubeEnds[rider->Unknown460] = type;
         }
         if (rider->Unknown424 == 6) {
             static_cast<t4Vector&>(rider->Velocity) *= 0.95f;
@@ -1061,7 +1062,7 @@ INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP14cBxReplayFrame);
 cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, cBxReplayFrame* data) : cBoostNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cTubeEndBoostNodeState*>(this)), sizeof(cTubeEndBoostNodeState));
-    data->read(reinterpret_cast<char*>(D_0031D338), sizeof(D_0031D338));
+    data->read(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
 }
 #endif
 
@@ -1072,11 +1073,11 @@ void cTubeEndBoostNode::applyBoost(cBoarder* rider)
 {
     t4Vector& direction = StateUnknown40[rider->Unknown460];
     if (direction.Vector.X == 1e10f) {
-        direction = StateUnknown10[D_0031D338[rider->Unknown460]];
+        direction = StateUnknown10[gTubeEnds[rider->Unknown460]];
         direction = !direction;
     }
     t4Vector& velocity = static_cast<t4Vector&>(rider->Velocity);
-    float speed = StateUnknownA0[D_0031D338[rider->Unknown460]] - velocity * direction;
+    float speed = StateUnknownA0[gTubeEnds[rider->Unknown460]] - velocity * direction;
     if (speed > 0.0f) {
         t4Vector push = direction * (speed * Drag * (1.0f / 60.0f));
         velocity += push;
@@ -1116,7 +1117,7 @@ void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cTubeEndBoostNodeState);
     state->StateMarker = 0xDEADBF29;
     data->write(reinterpret_cast<const char*>(state), sizeof(cTubeEndBoostNodeState));
-    data->write(reinterpret_cast<char*>(D_0031D338), sizeof(D_0031D338));
+    data->write(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
 }
 #endif
 
@@ -2377,7 +2378,7 @@ void loadCrowdTextures()
     if (pack) {
         REAL__MEM_free(pack);
     }
-    D_0031D370 = 1;
+    gCrowdTexturesLoaded = 1;
 }
 #endif
 
@@ -2386,7 +2387,7 @@ INCLUDE_ASM("object/railmannode", clearCrowdTextures__Fv);
 // Forgets the textures of the crowd's materials.
 void clearCrowdTextures()
 {
-    D_0031D370 = 0;
+    gCrowdTexturesLoaded = 0;
     for (int i = 0; i < 16; i++) {
         gCrowdMaterials[i].Texture = 0;
     }
@@ -3187,7 +3188,7 @@ cCollideEmitterNode::cCollideEmitterNode(const int bucket, tInstanceRecord* inst
     t4Vector velocity = pose->Unknown20 * speed;
     StateUnknown20 = velocity;
     setupEffect();
-    D_0031D498[StateUnknown30]++;
+    gNumCollideEmitters[StateUnknown30]++;
 }
 #endif
 
@@ -3201,7 +3202,7 @@ cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* data)
     Unknown64 = reinterpret_cast<tMakeParticleData*>(func_00192EC0(data, data));
     Effect.readFromReplayFrame(data);
     setupEffect();
-    D_0031D498[StateUnknown30]++;
+    gNumCollideEmitters[StateUnknown30]++;
 }
 #endif
 
@@ -3224,7 +3225,7 @@ INCLUDE_ASM("object/railmannode", _$_19cCollideEmitterNode);
 #ifdef SKIP_ASM
 cCollideEmitterNode::~cCollideEmitterNode()
 {
-    D_0031D498[StateUnknown30]--;
+    gNumCollideEmitters[StateUnknown30]--;
 }
 #endif
 
@@ -3233,9 +3234,9 @@ INCLUDE_ASM("object/railmannode", canAddEmitter__FP8cBoarder);
 bool canAddEmitter(cBoarder* rider)
 {
     if (rider->Unknown41C != 1) {
-        return D_0031D498[rider->Unknown460] < 1;
+        return gNumCollideEmitters[rider->Unknown460] < 1;
     }
-    return D_0031D498[rider->Unknown460] < 3;
+    return gNumCollideEmitters[rider->Unknown460] < 3;
 }
 #endif
 
@@ -3759,9 +3760,9 @@ INCLUDE_ASM("object/railmannode", func_0014AA60);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "object/railmannode.h"
 
-int D_0031D338[6] = { 0 };
+int gTubeEnds[6] = { 0 };
 float bendtable[8] = { 0.0f, 0.38267f, 0.7071f, 0.92387f, 0.92387f, 0.7071f, 0.38267f, 0.0f };
-int D_0031D370 = 0;
+int gCrowdTexturesLoaded = 0;
 int kCrowdAnimMaterials[4][16] = {
     { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
     { 0, 1, 2, 3, 2, 1, 0, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
@@ -3769,7 +3770,7 @@ int kCrowdAnimMaterials[4][16] = {
     { 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 },
 };
 unsigned int kCrowdPauseChance[8] = { 256, 0, 50, 100, 200, 100, 50, 0 };
-int D_0031D498[6] = { 0 };
+int gNumCollideEmitters[6] = { 0 };
 cRailManNode* cRailManNode::ActiveNode = 0;
 tMaterialRecord gCrowdMaterials[16] = { { 0 } };
 

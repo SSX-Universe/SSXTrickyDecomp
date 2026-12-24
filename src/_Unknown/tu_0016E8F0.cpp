@@ -9,9 +9,12 @@
 #include "math/matrix3.h"
 #include "object/objunknown346488.h"
 
-extern int D_00335718;
-extern int D_0033571C;
-extern int D_00335720;
+// Descriptive name: Where the camera shake is in the offsets for x.
+extern int gCameraShakeIndexX;
+// Descriptive name: Where the camera shake is in the offsets for z.
+extern int gCameraShakeIndexZ;
+// Descriptive name: Counts the calls of keepInView.
+extern int gKeepInViewCalls;
 // Descriptive name: How far a shaking camera is off, frame by frame.
 extern float kCameraShakeOffsets[189]; // how far a shaking camera is off, over the frames
 
@@ -194,15 +197,15 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
     }
     shot->Unknown00 = offset;
     if (Unknown11C->Unknown0B8 > 0.0f) {
-        shot->Unknown00 += t3Vector(kCameraShakeOffsets[D_00335718] * Unknown11C->Unknown0C4, 0.0f,
-                                    kCameraShakeOffsets[D_0033571C] * Unknown11C->Unknown0C4);
-        D_00335718 += 3;
-        if (D_00335718 >= 189) {
-            D_00335718 = 0;
+        shot->Unknown00 += t3Vector(kCameraShakeOffsets[gCameraShakeIndexX] * Unknown11C->Unknown0C4, 0.0f,
+                                    kCameraShakeOffsets[gCameraShakeIndexZ] * Unknown11C->Unknown0C4);
+        gCameraShakeIndexX += 3;
+        if (gCameraShakeIndexX >= 189) {
+            gCameraShakeIndexX = 0;
         }
-        D_0033571C += 3;
-        if (D_0033571C >= 189) {
-            D_0033571C = 0;
+        gCameraShakeIndexZ += 3;
+        if (gCameraShakeIndexZ >= 189) {
+            gCameraShakeIndexZ = 0;
         }
         Unknown11C->Unknown0B8 -= 1.0f / 60.0f;
     }
@@ -247,7 +250,7 @@ int keepInView(t3Vector* position, const t3Vector* target, float distance)
     t4Vector from(*position, 1.0f);
     t3Vector centre = *target;
     tIntersectInfo info;
-    D_00335720++;
+    gKeepInViewCalls++;
     if (centre != t3Vector(0.0f, 0.0f, 0.0f)) {
         cWorldLine line(t4Vector(centre, 1.0f), t4Vector(centre, 1.0f) + t4Vector(0.0f, 0.0f, 150.0f, 0.0f), 0.0f,
                         kIntPrecision_High);
@@ -306,6 +309,6 @@ INCLUDE_ASM("_Unknown/tu_0016E8F0", _GLOBAL_$I$func_0016E8F0__8tCamDataff);
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_00170440);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_00335718 = 1;
-int D_0033571C = 1;
-int D_00335720 = 0;
+int gCameraShakeIndexX = 1;
+int gCameraShakeIndexZ = 1;
+int gKeepInViewCalls = 0;

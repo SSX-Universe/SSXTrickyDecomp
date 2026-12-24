@@ -56,7 +56,8 @@ static const char* kRiderModelParts[13][4][3] = {
         { "BodyShdw750", "KaoriPackShdw750", 0 }
     }
 };
-static const char* D_00341588[13][4][5] = {
+// Descriptive name: The names of the parts of each head model, for each level of detail.
+static const char* kHeadModelParts[13][4][5] = {
     {
         { "Goggles3000", "EddieHair3000", "Head3000", "Face3000", "Eyes3000" },
         { 0, "EddieHair1500", "Head1500", 0, 0 }, { 0, "EddieHair750", "Head750", 0, 0 },
@@ -129,13 +130,15 @@ static const char* kRiderHeadParts[2][2][3] = {
         { "ShdwBx", "ShdwFr", "ShdwAlGoofy" }
     }
 };
-const char* D_003419C8[14] = {
+// Descriptive name: The file of each body model.
+const char* kBodyModelFilenames[14] = {
     "|data/char/eddie_body.mpf", "|data/char/kaori_body.mpf", "|data/char/luther_body.mpf", "|data/char/mac_body.mpf",
     "|data/char/moby_body.mpf", "|data/char/zoe_body.mpf", "|data/char/jp_body.mpf", "|data/char/elise_body.mpf",
     "|data/char/psymon_body.mpf", "|data/char/seeiah_body.mpf", "|data/char/brodi_body.mpf",
     "|data/char/marisol_body.mpf", "|data/char/zz_mmm_body.mpf", 0,
 };
-const char* D_00341A00[14] = {
+// Descriptive name: The file of each head model.
+const char* kHeadModelFilenames[14] = {
     "|data/char/eddie_head.mpf", "|data/char/kaori_head.mpf", "|data/char/luther_head.mpf", "|data/char/mac_head.mpf",
     "|data/char/moby_head.mpf", "|data/char/zoe_head.mpf", "|data/char/jp_head.mpf", "|data/char/elise_head.mpf",
     "|data/char/psymon_head.mpf", "|data/char/seeiah_head.mpf", "|data/char/brodi_head.mpf",
@@ -228,7 +231,8 @@ tUnknown341CE8 kBoardModelFiles[86] = {
     { "|data/char/mmm1_suit.ssh", "|data/char/mmm1_boot.ssh" },
     { "|data/char/mallora_suit.ssh", "|data/char/elise1_boot.ssh" }
 };
-tUnknown341CE8 D_00341CE8[13] = {
+// Descriptive name: The two files of each head's textures, head and helmet.
+tUnknown341CE8 kHeadTextureFilenames[13] = {
     { "|data/char/eddie_head.ssh", "|data/char/eddie_helm.ssh" },
     { "|data/char/kaori_head.ssh", "|data/char/kaori_helm.ssh" },
     { "|data/char/luther_head.ssh", "|data/char/luther_helm.ssh" },
@@ -243,7 +247,8 @@ tUnknown341CE8 D_00341CE8[13] = {
     { "|data/char/mmm_head.ssh", "|data/char/mmm_helm.ssh" }
 };
 
-const char* D_00341D50[146] = {
+// Descriptive name: The file of each board's textures.
+const char* kBoardTextureFilenames[146] = {
     "|data/char/eddie1_bord.ssh", "|data/char/eddie2_bord.ssh", "|data/char/eddie3_bord.ssh",
     "|data/char/eddie4_bord.ssh", "|data/char/eddie5_bord.ssh", "|data/char/eddie6_bord.ssh",
     "|data/char/eddie7_bord.ssh", "|data/char/eddie8_bord.ssh", "|data/char/eddie9_bord.ssh",
@@ -290,7 +295,8 @@ const char* D_00341D50[146] = {
     "|data/char/marisol9_bord.ssh", "|data/char/marisol10_bord.ssh", "|data/char/marisol11_bord.ssh",
     "|data/char/marisol12_bord.ssh", "|data/char/mallora_bord.ssh", "|data/char/mmm1_bord.ssh",
 };
-const char* D_00341F98 = "|data/char/board.mpf";
+// Descriptive name: The path of the board models' file.
+const char* kpBoardModelFilename = "|data/char/board.mpf";
 int D_00341F9C = 0;
 int D_00341FA0 = 0;
 int D_00341FA4 = 0;

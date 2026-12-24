@@ -4,8 +4,8 @@
 #include "spch_internal.h"
 #include <stdarg.h>
 
-extern int D_003488FC;
-extern int D_00348900;
+extern int gAddEventStatus;
+extern int gSPCHPlayStatus;
 extern unsigned int gLastTick;
 extern unsigned short gLastSubTick;
 
@@ -14,8 +14,10 @@ struct UnkIdList {
     unsigned short* ids;
 };
 
-extern int D_00348DC0;
-extern int D_00348DC4;
+// Descriptive name: The speech parameter whose mask was noted.
+extern int gSpchNotedParm;
+// Descriptive name: The mask of the noted speech parameter.
+extern int gSpchNotedMask;
 
 #endif
 
@@ -229,10 +231,10 @@ int iSPCH_AddEvent(int* data)
     int prev = -1;
     int last = -1;
 
-    if (D_003488FC == 0) {
+    if (gAddEventStatus == 0) {
         UnkEventRec* rec;
 
-        D_003488FC = 1;
+        gAddEventStatus = 1;
         key = *reinterpret_cast<EventKey*>(data);
         rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
         if (rec != 0 && func_002BB700(&key, &slot)) {
@@ -244,7 +246,7 @@ int iSPCH_AddEvent(int* data)
 
             if (linked) {
                 if (!iSPCH_CheckLastEventIndex(slot)) {
-                    D_003488FC = 0;
+                    gAddEventStatus = 0;
                     return ok;
                 }
                 last = gVoxEvents.b[slot];
@@ -252,7 +254,7 @@ int iSPCH_AddEvent(int* data)
                 level = gVoxEvents.voices[last].sound->level;
             } else {
                 if (rec->priority < func_002BE908(100, -1)) {
-                    D_003488FC = 0;
+                    gAddEventStatus = 0;
                     return ok;
                 }
                 level = rec->level;
@@ -262,7 +264,7 @@ int iSPCH_AddEvent(int* data)
                 if (linked) {
                     iSPCH_ClearEvent(last);
                 }
-                D_003488FC = 0;
+                gAddEventStatus = 0;
                 return ok;
             }
             now = func_002BEBB0();
@@ -295,7 +297,7 @@ int iSPCH_AddEvent(int* data)
             ok = 1;
         }
     }
-    D_003488FC = 0;
+    gAddEventStatus = 0;
     return ok;
 }
 #endif
@@ -600,15 +602,15 @@ int SPCH_Play(int key)
 {
     int result = 0;
 
-    if (!D_00348900) {
-        D_00348900 = 1;
+    if (!gSPCHPlayStatus) {
+        gSPCHPlayStatus = 1;
         if (iSPCH_OneChosen(key)) {
             result = iSPCH_PlayChosen(key);
         } else if (SPCH_Choose(key)) {
             result = iSPCH_PlayChosen(key);
         }
     }
-    D_00348900 = 0;
+    gSPCHPlayStatus = 0;
     return result;
 }
 #endif
@@ -689,8 +691,8 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC750);
 #ifdef SKIP_ASM
 void func_002BC750(int key, int value)
 {
-    D_00348DC0 = key;
-    D_00348DC4 = value;
+    gSpchNotedParm = key;
+    gSpchNotedMask = value;
 }
 #endif
 
@@ -700,8 +702,8 @@ int func_002BC768(int key)
 {
     int result = 0;
 
-    if (D_00348DC0 == key) {
-        result = D_00348DC4;
+    if (gSpchNotedParm == key) {
+        result = gSpchNotedMask;
     }
     return result;
 }
@@ -711,11 +713,11 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC788);
 #ifdef SKIP_ASM
 void func_002BC788(void)
 {
-    D_00348DC0 = -1;
-    D_00348DC4 = 0;
+    gSpchNotedParm = -1;
+    gSpchNotedMask = 0;
 }
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_003488FC = 0; // iSPCH_AddEvent is running
-int D_00348900 = 0; // SPCH_Play is running
+int gAddEventStatus = 0; // iSPCH_AddEvent is running
+int gSPCHPlayStatus = 0; // SPCH_Play is running

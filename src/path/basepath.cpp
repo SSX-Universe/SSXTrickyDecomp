@@ -6,7 +6,8 @@
 #include "ai/boarderstate.h"
 #include "math/eamath.h"
 
-extern tPathEventNode* D_00337EF0[];
+// Descriptive name: The events getEventsInRange found.
+extern tPathEventNode* gEventsInRange[];
 extern int kEventTypeToUID[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
@@ -268,7 +269,7 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
     if (h < l) {
         return 0;
     }
-    *list = &D_00337EF0[index];
+    *list = &gEventsInRange[index];
     int n = 0;
     for (int i = 0; i < NumEvents; i++) {
         if (h < Events[i].ParamStart || Events[i].ParamEnd < l) {
@@ -279,7 +280,7 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
         }
         (*list)[n++] = &Events[i];
     }
-    *list = D_00337EF0;
+    *list = gEventsInRange;
     return n;
 }
 #endif
@@ -396,4 +397,4 @@ int kEventTypeToUID[0x20] = {
     15, 16, 17, 18, 19, 20, 21, 22,
     23, 100, 101, 102, 103, 104, 105, 300
 };
-tPathEventNode* D_00337EF0[50] = { 0 };
+tPathEventNode* gEventsInRange[50] = { 0 };

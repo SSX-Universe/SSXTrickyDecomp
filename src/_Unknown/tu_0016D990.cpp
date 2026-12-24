@@ -37,7 +37,7 @@ void CamAnimation::start(int rider, bool flag, const t4Vector& position, float v
     int animation;
     if (Animations && (animation = Animations->Ids[Index]) >= 0) {
         Unknown10 = 1;
-        D_0032EDC0.playSequence(boarder, animation);
+        gRaceLoadList.playSequence(boarder, animation);
     } else {
         Unknown10 = 0;
     }
@@ -58,7 +58,7 @@ void CamAnimation::update()
         if (Animations->Ids[Index] < 0) {
             Index = 0;
         }
-        D_0032EDC0.playSequence(boarder, Animations->Ids[Index]);
+        gRaceLoadList.playSequence(boarder, Animations->Ids[Index]);
     }
 }
 #endif

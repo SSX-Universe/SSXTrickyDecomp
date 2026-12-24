@@ -277,7 +277,7 @@ struct SNDFXCONFIG { // descriptive name
 };
 
 extern SNDMIXSTATE sndmix;
-extern SNDFXSTATE D_00358EC0;
+extern SNDFXSTATE sndfx;
 // Descriptive name: The effect's 11 delay lines.
 extern SNDFXDELAY sndfxdelaylines[11];
 // Descriptive name: How many delay lines are in use, by stage.

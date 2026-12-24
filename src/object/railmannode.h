@@ -136,7 +136,8 @@ void loadCrowdTextures(); // loads the crowd's pictures and gives every crowd in
 // The crowd's 16 materials, one per picture of data/textures/crowd.ssh.
 // Descriptive name: The crowd's 16 materials, one per picture of data/textures/crowd.ssh.
 extern tMaterialRecord gCrowdMaterials[16];
-extern int D_0031D370;
+// Descriptive name: Set while the crowd's textures are loaded.
+extern int gCrowdTexturesLoaded;
 // Descriptive name: forgets the textures of the crowd's materials.
 void clearCrowdTextures();
 
@@ -391,7 +392,8 @@ public:
 };
 
 // Written to the replay after the node's own state: 0x18 bytes of an unnamed global.
-extern int D_0031D338[6];
+// Descriptive name: Which end of the tube each rider is boosted from.
+extern int gTubeEnds[6];
 
 // A tube-end boost node's saved state. Size 0xC0.
 class cTubeEndBoostNodeState : public cReplayRecordHeader {
@@ -413,7 +415,7 @@ class cTubeEndBoostNode : public cBoostNode, private cTubeEndBoostNodeState {
 public:
     virtual ~cTubeEndBoostNode() {}
     // Its place in retail, before the destructor, makes it a member; no code calls it.
-    static void func_00149B60(int index, int value) { D_0031D338[index] = value; }
+    static void func_00149B60(int index, int value) { gTubeEnds[index] = value; }
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
     virtual void boostStart();

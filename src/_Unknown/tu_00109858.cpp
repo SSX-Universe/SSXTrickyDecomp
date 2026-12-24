@@ -4,11 +4,11 @@
 #include "math/eamath.h"
 #include "sound/bxaudio.h"
 
-extern float D_0031D304;
 void fSinCos(float angle, float* sine, float* cosine);
 float fCos(float angle); // the cosine (fCos in SSX 3)
 #ifdef SKIP_ASM
-float D_0031D308 = D_0031D304 / 30.0f;
+// Descriptive name: How much the force of the snow counts for the slip force.
+float kSlipSnowFactor = kSnowForceDivisor / 30.0f;
 #include "ui/overlaycolours.h"
 #endif
 
@@ -29,7 +29,7 @@ float cGroundMotion::getSnowForce(const tAIUnknown24* surface, float depth, floa
 {
     float force;
     if (depth > 0.0f) {
-        force = -(surface->Gravity / D_0031D304) * depth;
+        force = -(surface->Gravity / kSnowForceDivisor) * depth;
         if (depthSpeed > 0.0f) {
             force += -surface->PowderDamping * depthSpeed;
         }
@@ -178,7 +178,7 @@ void cGroundMotion::resolve()
     const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[SurfaceType];
     float snowForce = getSnowForce(surface, SnowOffset, normalSpeed, time);
     float boostForce = getBoostForce(surface);
-    float slipForce = getSlipForce(surface, slipSpeed, D_0031D308 * snowForce / surface->Gravity);
+    float slipForce = getSlipForce(surface, slipSpeed, kSlipSnowFactor * snowForce / surface->Gravity);
     float digForce = getDigForce(surface, digSpeed, slipSpeed, lean);
     if (GroundNormal.Vector.Z < 0.0f && snowForce < 0.0f) {
         snowForce = 0.0f;
@@ -371,6 +371,6 @@ void cGroundMotion::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00109858", _GLOBAL_$I$D_0031D308);
+INCLUDE_ASM("_Unknown/tu_00109858", _GLOBAL_$I$kSlipSnowFactor);
 
 INCLUDE_ASM("_Unknown/tu_00109858", func_0010AFB0);

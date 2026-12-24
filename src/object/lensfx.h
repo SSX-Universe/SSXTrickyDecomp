@@ -88,7 +88,7 @@ struct tLensSun {
     /* 0x35C */ char Unknown35C[4];
 };
 
-// An entry of the rays' table at D_00391CF8 (descriptive name).
+// An entry of the rays' table at kSunRays (descriptive name).
 struct tLensRay {
     /* 0x0 */ float Angle; // in radians, rising
     /* 0x4 */ float Alpha;

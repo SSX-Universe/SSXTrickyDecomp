@@ -30,7 +30,7 @@ rom:0x7F43C reloc:MIPS_HI16 symbol:D_003867D0
 rom:0x7F440 reloc:MIPS_HI16 symbol:D_003867E0
 rom:0x7F444 reloc:MIPS_HI16 symbol:D_003867F0
 // reportUsedMemory__Fv (bx/ps2main)
-rom:0x837B0 reloc:MIPS_LO16 symbol:D_003CDD18
+rom:0x837B0 reloc:MIPS_LO16 symbol:gPreHeapStart
 // update__7cReplay (replay/replay)
 rom:0x9247C reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 rom:0x9248C reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
@@ -93,10 +93,10 @@ rom:0xBC7C0 reloc:MIPS_HI16 symbol:D_0038E220
 // func_001C72E8 (unsplit)
 rom:0xC8494 reloc:MIPS_HI16 symbol:gMenuSystem
 // UpdateSave (main/memcard)
-rom:0xD1D64 reloc:MIPS_LO16 symbol:D_0033EFE8
+rom:0xD1D64 reloc:MIPS_LO16 symbol:gSaveDeletePressed
 // UpdateLoad__17cMCOverlayManager (main/memcard)
-rom:0xD2590 reloc:MIPS_LO16 symbol:D_0033EFF4
-rom:0xD25B4 reloc:MIPS_LO16 symbol:D_0033EFF8
+rom:0xD2590 reloc:MIPS_LO16 symbol:gLoadPressed
+rom:0xD25B4 reloc:MIPS_LO16 symbol:gLoadDeletePressed
 // func_00202B00 (unsplit)
 rom:0x103B60 reloc:MIPS_HI16 symbol:D_003D21C8
 rom:0x103B64 reloc:MIPS_HI16 symbol:D_003D22D0

@@ -61,6 +61,7 @@ public:
     /* 0x434 */ int TitleText; // 0x1C2 after construction
 };
 
-extern const unsigned short* D_00338230[4];
+// Descriptive name: Four texts of the pause menu's options page.
+extern const unsigned short* gPauseOptionTexts[4];
 
 #endif /* UI_SAVEOVERLAY_H */

@@ -871,7 +871,7 @@ INCLUDE_ASM("main/gamedata", func_00163B10__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_00163B10(int bit)
 {
-    if (D_003352A0) {
+    if (gCheatUnlockAll) {
         return 1;
     }
     return (Unknown0C >> bit) & 1;
@@ -893,7 +893,7 @@ bool tAIUnknownTable::isCourseOpen(int mode, int index)
 {
     int masks[10] = {0xFFFFFBFF, 0xFFFFFBFF, 0xFFFFFB3F, 0xFFFFFB7F, 0xFFFFFB3F,
                      0xFFFFFB3F, 0xFFFFFE00, 0xFFFFFB3F, 0xFFFFFBFF, 0xFFFFFFFF};
-    if (D_003352A0) {
+    if (gCheatUnlockAll) {
         return (masks[mode] >> index) & 1;
     }
     if (mode - 4 < 3U) {
@@ -916,7 +916,7 @@ INCLUDE_ASM("main/gamedata", isThisCourseOpen__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::isThisCourseOpen(int which)
 {
-    if (D_003352A0) {
+    if (gCheatUnlockAll) {
         return 1;
     }
     if (which - 4 < 2U) {
@@ -936,7 +936,7 @@ INCLUDE_ASM("main/gamedata", hasBoard__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::hasBoard(int id, int bit)
 {
-    if (D_003352A0) {
+    if (gCheatUnlockAll) {
         return 1;
     }
     return (Slots[findSlot(id)].Unknown18->Unknown58 >> bit) & 1;
@@ -947,7 +947,7 @@ INCLUDE_ASM("main/gamedata", func_00163D98__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163D98(int id, int bit)
 {
-    if (D_003352A0) {
+    if (gCheatUnlockAll) {
         return 1;
     }
     return (Slots[findSlot(id)].Unknown18->Unknown5C >> bit) & 1;
@@ -1561,7 +1561,7 @@ void tAIUnknownTable::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__15tAIUnknownTable);
 #ifdef SKIP_ASM
-extern tAIUnknown32ECA0 D_0032ECA0[5]; // in _Unknown/tu_00166840
+extern tAIUnknown32ECA0 gBeatenRecords[5]; // in _Unknown/tu_00166840
 
 // Puts an entry in the list where its value belongs; 0 when it isn't good enough.
 tAIUnknownCourseEntry* insertRecord(tAIUnknownCoursePart* part, int value, const tAIUnknownCourseEntry* entry);
@@ -1587,7 +1587,7 @@ void tAIUnknownTable::endRace()
         Slots[i].Unknown10 = 0;
     }
     for (i = 0; i < 5; i++) {
-        D_0032ECA0[i].Rider = -1;
+        gBeatenRecords[i].Rider = -1;
     }
     int count = 0;
     tAIUnknownCourseEntry entry;
@@ -1605,10 +1605,10 @@ void tAIUnknownTable::endRace()
                 tAIUnknownCourseEntry* added =
                     insertRecord(&record->B, Unknown3264.Unknown30[index].Unknown7C, &entry);
                 if (added) {
-                    D_0032ECA0[count].Rider = rider->Unknown65;
-                    D_0032ECA0[count].Kind = kRecordList_B;
-                    D_0032ECA0[count].Part = &record->B;
-                    D_0032ECA0[count].Entry = added;
+                    gBeatenRecords[count].Rider = rider->Unknown65;
+                    gBeatenRecords[count].Kind = kRecordList_B;
+                    gBeatenRecords[count].Part = &record->B;
+                    gBeatenRecords[count].Entry = added;
                     count++;
                 }
             }
@@ -1625,10 +1625,10 @@ void tAIUnknownTable::endRace()
                 entry.Unknown0C = Slots[slot].Unknown14->Unknown00;
                 tAIUnknownCourseEntry* added = insertRecord(&record->A, Unknown3264.Unknown18[index], &entry);
                 if (added) {
-                    D_0032ECA0[count].Rider = rider->Unknown65;
-                    D_0032ECA0[count].Kind = kRecordList_A;
-                    D_0032ECA0[count].Part = &record->A;
-                    D_0032ECA0[count].Entry = added;
+                    gBeatenRecords[count].Rider = rider->Unknown65;
+                    gBeatenRecords[count].Kind = kRecordList_A;
+                    gBeatenRecords[count].Part = &record->A;
+                    gBeatenRecords[count].Entry = added;
                     count++;
                 }
             }
@@ -1642,10 +1642,10 @@ void tAIUnknownTable::endRace()
         entry.Unknown0C = Slots[slot].Unknown14->Unknown00;
         tAIUnknownCourseEntry* added = insertRecord(&record->C, Unknown3264.Unknown18[index], &entry);
         if (added) {
-            D_0032ECA0[count].Rider = rider->Unknown65;
-            D_0032ECA0[count].Kind = kRecordList_C;
-            D_0032ECA0[count].Part = &record->C;
-            D_0032ECA0[count].Entry = added;
+            gBeatenRecords[count].Rider = rider->Unknown65;
+            gBeatenRecords[count].Kind = kRecordList_C;
+            gBeatenRecords[count].Part = &record->C;
+            gBeatenRecords[count].Entry = added;
             count++;
         }
         break;
@@ -1685,7 +1685,7 @@ void tAIUnknownTable::fillStats(tAIUnknownTableSlot* slot, tBoardInfo* board, tR
         stats[i].Unknown04 = extra->Stats[i];
         stats[i].BoardBonus = bonus;
         stats[i].Total = MaxStats[index][i] + stats[i].BoardBonus;
-        if (D_003352AC) {
+        if (gCheatMaxAttrib) {
             stats[i].Unknown04 = MaxStats[index][i];
         }
     }
@@ -1757,8 +1757,8 @@ void tAIUnknownTable::setupSingle()
         }
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
-    D_0032ECF0.func_00168B88(&Roster);
+    gRaceOpening.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
+    gRaceOpening.func_00168B88(&Roster);
 }
 #endif
 
@@ -1786,8 +1786,8 @@ void tAIUnknownTable::setupPractice()
     }
     Roster.Count = 1;
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
-    D_0032ECF0.func_00168B88(&Roster);
+    gRaceOpening.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
+    gRaceOpening.func_00168B88(&Roster);
 }
 #endif
 
@@ -1810,8 +1810,8 @@ void tAIUnknownTable::func_00165A40()
         setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
-    D_0032ECF0.func_00168B88(&Roster);
+    gRaceOpening.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
+    gRaceOpening.func_00168B88(&Roster);
 }
 #endif
 
@@ -1834,8 +1834,8 @@ void tAIUnknownTable::setupComputers()
         setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
-    D_0032ECF0.func_00168B88(&Roster);
+    gRaceOpening.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
+    gRaceOpening.func_00168B88(&Roster);
 }
 #endif
 
@@ -1868,8 +1868,8 @@ void tAIUnknownTable::setupRace()
         used |= 1 << riders[0];
         count++;
     }
-    D_0032ECF0.func_00168720(riders[0], Roster.Unknown31C, Roster.Unknown320, 3);
-    tRaceRivals* rivals = D_0032ECF0.getRivals();
+    gRaceOpening.func_00168720(riders[0], Roster.Unknown31C, Roster.Unknown320, 3);
+    tRaceRivals* rivals = gRaceOpening.getRivals();
     for (int i = 0; i < 5 && count != Roster.Count; i++) {
         if (rivals->Riders[i] != 12 && !((used >> rivals->Riders[i]) & 1)) {
             riders[count] = rivals->Riders[i];
@@ -2033,7 +2033,7 @@ void tAIUnknownTable::setupRace()
             Slots[slot].Unknown14->Unknown0C = outfit;
         }
     }
-    D_0032ECF0.func_00168B88(&Roster);
+    gRaceOpening.func_00168B88(&Roster);
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
 }
 #endif

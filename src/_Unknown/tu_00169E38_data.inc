@@ -201,7 +201,7 @@ tBoardInfo gBoardInfo[12][12] = {
         { "UBERBOARD", 11, (tBoardKind)2, 999, { 90, 90, 90, 80 } },
     },
 };
-tFE3DOutfit D_00332C88[12][7] = {
+tFE3DOutfit kCharacterOutfits[12][7] = {
     {
         { "Retro Thunder", 0 }, { "Electric Jelly", 0 }, { "Five Oh", 50 }, { "Pro Bowl", 120 },
         { "Yippee-Ki-Yay", 200 }, { "Dungeon Master", 250 }, { "Master", 25000 },
@@ -512,16 +512,19 @@ int kTrickInputs[12][3][15][4] = {
 
 // Descriptive name: Set until the rider option tables are filled in.
 bool gRiderOptionsPending = true;
-tAIUnknown335260 D_00335260[4] = {
+// Descriptive name: Which of a rider's attributes each of the four stats is made of.
+tAIUnknown335260 kStatAttributes[4] = {
     { 2, { 3, 5, 16 } },
     { 2, { 0, 11, 16 } },
     { 2, { 4, 8, 16 } },
     { 3, { 6, 12, 15 } },
 };
-int D_003352A0 = 0;
+int gCheatUnlockAll = 0;
 bool D_003352A4 = false;
 bool D_003352A8 = false;
-int D_003352AC = 0;
-int D_003352B0 = 0;
+int gCheatMaxAttrib = 0;
+// Descriptive name: Set by the Mallora cheat.
+int gCheatMallora = 0;
 cAggressionManager* gpAggressionManager = 0;
-int D_003352B8[1] = { 0 };
+// Descriptive name: One switch for each cheat character, of which one can be on.
+int gCheatCharacters[1] = { 0 };

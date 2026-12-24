@@ -18,7 +18,8 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
-extern const float D_00368540[5];
+// Descriptive name: The spins of which a hard bump gives a rider one at random.
+extern const float kBumpSpins[5];
 
 #ifdef SKIP_ASM
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
@@ -263,13 +264,13 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
         }
         if (side < 0.0f) {
             if (spun) {
-                Unknown5AE0->setSpin(D_00368540[func_0023D4D8() % 5], 0.0f);
+                Unknown5AE0->setSpin(kBumpSpins[func_0023D4D8() % 5], 0.0f);
                 Unknown46C0.play(0x249, 0, 5);
             } else {
                 Unknown46C0.play(0x247, 0, 5);
             }
         } else if (spun) {
-            Unknown5AE0->setSpin(D_00368540[func_0023D4D8() % 5], 0.0f);
+            Unknown5AE0->setSpin(kBumpSpins[func_0023D4D8() % 5], 0.0f);
             Unknown46C0.play(0x248, 0, 5);
         } else {
             Unknown46C0.play(0x246, 0, 5);
@@ -282,7 +283,7 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
 
 INCLUDE_RODATA("_Unknown/tu_00123FC8", D_00368528);
 
-INCLUDE_RODATA("_Unknown/tu_00123FC8", D_00368540);
+INCLUDE_RODATA("_Unknown/tu_00123FC8", kBumpSpins);
 
 INCLUDE_ASM("_Unknown/tu_00123FC8", checkObjectCollisions__8cBoarder);
 #ifdef SKIP_ASM

@@ -716,7 +716,7 @@ int SNDPLATFORM_init()
             EE_READ_STATUS(status);
         } while (status & EE_STATUS_EIE);
         func_00308C70(snddrvsifhandlers, 0x10);
-        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, D_00403C10);
+        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, snddrvsifdata);
         EE_EI();
         do {
             if (func_003096F8(&SndDrvPs2.sifclient, 0x534E44, 0) < 0) {
@@ -1271,7 +1271,7 @@ void SNDPLATFORM_set3dpos(int key)
     short rear[6];
     CHANPUB* chan = &sndgs.chan[key];
     SNDDRVVOICE* gains = &SndDrvPs2.Unknown338[key];
-    SNDDRVSOURCE* layout = D_00358BC8;
+    SNDDRVSOURCE* layout = sndspkrlayout0;
     int i;
     int j;
 
@@ -1306,9 +1306,9 @@ void SNDPLATFORM_set3dpos(int key)
         if (sndgs.sso.set.outputchannels == 2) {
             if (chan->rendermode & 0x40) {
                 if (chan->numchan == 6) {
-                    layout = D_00358BF8;
+                    layout = sndspkrlayout3swapped;
                 } else if (chan->numchan == 4) {
-                    layout = D_00358C20;
+                    layout = sndspkrlayout5swapped;
                 }
             } else if (chan->numchan == 6) {
                 layout = sndspkrlayout3;
@@ -1973,19 +1973,19 @@ unsigned char snddrvdefaultfx[24] = {
 };
 int sndreverbmemsize[10] = { 16, 140992, 139072, 149568, 159712, 175584, 194240, 229440, 229440, 146432 };
 int snddrvfxchanges = 0;
-SNDDRVSOURCE D_00358BC8[6] = {
+SNDDRVSOURCE sndspkrlayout0[6] = {
     { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 },
 };
 SNDDRVSOURCE sndspkrlayout3[6] = {
     { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 0, 0 },
 };
-SNDDRVSOURCE D_00358BF8[6] = {
+SNDDRVSOURCE sndspkrlayout3swapped[6] = {
     { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 }, { 0, 0 },
 };
 SNDDRVSOURCE sndspkrlayout5[4] = {
     { -8192, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 },
 };
-SNDDRVSOURCE D_00358C20[4] = {
+SNDDRVSOURCE sndspkrlayout5swapped[4] = {
     { -8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 },
 };
 int snddrvlastdma = 0;

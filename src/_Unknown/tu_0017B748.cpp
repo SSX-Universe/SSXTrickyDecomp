@@ -123,8 +123,8 @@ INCLUDE_ASM("_Unknown/tu_0017B748", Init__12cApplicationiPPc);
 void cApplication::Init(int, char**)
 {
     func_0017BDF0();
-    D_00346480.open();
-    D_00346480.UploadProgramChainA();
+    gPatchTessellator.open();
+    gPatchTessellator.UploadProgramChainA();
     Unknown724 = cGraphicsMan::construct();
     Unknown724->Init();
     Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
@@ -205,7 +205,7 @@ void cApplication::InitOnce()
     }
     FILESYS_addbigsync("data/char/mdlps2.big", 0, 100, &Unknown38);
     FILESYS_addbigsync("data/char/brdps2.big", 0, 100, &Unknown3C);
-    FILESYS_addbigsync(D_00321190, 0, 100, &Unknown34);
+    FILESYS_addbigsync(kAnimArchiveFilename, 0, 100, &Unknown34);
     FILESYS_addbigsync("data/char/texps2.big", 0, 100, &Unknown40);
     if (FILE_exists("data/audio/music.big")) {
         FILESYS_addbigsync("data/audio/music.big", 0, 100, &Unknown48);
@@ -238,8 +238,8 @@ void cApplication::Purge()
         FILESYS_delbigsync(Unknown44, 100);
     }
     freeTextTable();
-    D_003211A8.reset();
-    D_003211A8.purge();
+    gAnimBankMan.reset();
+    gAnimBankMan.purge();
     delete Unknown728;
     delete Unknown72C;
     Unknown724->Purge();

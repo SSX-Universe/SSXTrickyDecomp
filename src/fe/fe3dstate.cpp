@@ -30,7 +30,8 @@ struct tFE3DUnknown347F20 {
     /* 0x4 */ int Unknown4; // -1 or a texture's number; two commands can share one
     /* 0x8 */ int Unknown8;
 };
-extern tFE3DUnknown347F20 D_00347F20[17];
+// Descriptive name: The picture and the text of each button command.
+extern tFE3DUnknown347F20 kCommandIcons[17];
 
 extern const char D_003AE5C8[]; // an empty string
 
@@ -39,23 +40,23 @@ INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
 INCLUDE_RODATA("fe/fe3dstate", D_003AE510);
 
 // A duration in frames.
-extern const int D_003AE51C = 0x1E;
+extern const int kFrontEndTweenFrames = 0x1E;
 
 // The scale of a menu entry's text.
-extern const float D_003AE520 = 1.0f;
+extern const float kMenuTextScale = 1.0f;
 
 // The scale of the title.
-extern const float D_003AE524 = 1.0f;
+extern const float kTitleTextScale = 1.0f;
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE528);
 
 // The x of a menu position.
-extern const float D_003AE538 = 20.0f;
+extern const float kBoardTypeLeft = 20.0f;
 // Nothing refers to the float after it.
 extern const float D_003AE53C = 37.0f;
 
 // A text scale.
-extern const float D_003AE540 = 0.8f;
+extern const float kBoardTypeTextScale = 0.8f;
 
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
 #ifdef SKIP_ASM
@@ -172,14 +173,14 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
         Unknown48 = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, 2, 0);
         Unknown48->setStatic(1);
         for (int i = 0; i < 17; i++) {
-            if (D_00347F20[i].ID && (D_00347F20[i].ID & commands)) {
+            if (kCommandIcons[i].ID && (kCommandIcons[i].ID & commands)) {
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Unknown48, cAppMan::TheAppMan->Unknown60);
-                entry->func_002AE230(D_00347F20[i].Unknown4, D_00347F20[i].Unknown8);
-                entry->ID = D_00347F20[i].ID;
+                entry->func_002AE230(kCommandIcons[i].Unknown4, kCommandIcons[i].Unknown8);
+                entry->ID = kCommandIcons[i].ID;
                 entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
                 static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->Unknown114 = 1;
                 Unknown48->addEntry(entry);
-                commands &= ~D_00347F20[i].ID;
+                commands &= ~kCommandIcons[i].ID;
             }
         }
         Unknown48->Unknown15C = 2.0f;
@@ -756,10 +757,10 @@ int cFE3DState::func_002754D8()
     }
     int count = 0;
     for (int i = 0; i < 17; i++) {
-        if (Unknown48->List.getByID(D_00347F20[i].ID)) {
+        if (Unknown48->List.getByID(kCommandIcons[i].ID)) {
             int j;
             for (j = 0; j < i; j++) {
-                if (D_00347F20[i].Unknown4 == D_00347F20[j].Unknown4) {
+                if (kCommandIcons[i].Unknown4 == kCommandIcons[j].Unknown4) {
                     break;
                 }
             }
@@ -933,7 +934,7 @@ void cFE3DUnknown2759F0::destroyStates()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$D_003AE51C);
+INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$kFrontEndTweenFrames);
 
 INCLUDE_ASM("fe/fe3dstate", isEntry__13cFE3DTextIcon);
 
@@ -1160,7 +1161,7 @@ INCLUDE_ASM("fe/fe3dstate", func_00276B58);
 INCLUDE_ASM("fe/fe3dstate", func_00276BA8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-tFE3DUnknown347F20 D_00347F20[17] = {
+tFE3DUnknown347F20 kCommandIcons[17] = {
     { 0, -1, 529 },
     { 1, 81, 535 },
     { 2, 81, 541 },

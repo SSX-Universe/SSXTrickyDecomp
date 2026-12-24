@@ -61,7 +61,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<tModelRecord*>(D_00337CE8.func_00185D68(index));
+    Data = static_cast<tModelRecord*>(gCourseResolver.func_00185D68(index));
 }
 #endif
 

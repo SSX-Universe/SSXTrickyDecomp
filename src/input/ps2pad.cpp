@@ -12,7 +12,8 @@ struct tPadKey {
     int ShiftKey;
 };
 
-extern const tPadKey D_003857C0[14];
+// Descriptive name: The key each pad button types, alone and with a shoulder button.
+extern const tPadKey kPadKeys[14];
 
 // Frees a block from the memory pool (unnamed).
 
@@ -146,8 +147,8 @@ void cPadDevice::updateKey()
 
     int i = 0;
     do {
-        if (buttons & D_003857C0[i].Mask) {
-            key = (buttons & 0x3600) ? D_003857C0[i].ShiftKey : D_003857C0[i].Key;
+        if (buttons & kPadKeys[i].Mask) {
+            key = (buttons & 0x3600) ? kPadKeys[i].ShiftKey : kPadKeys[i].Key;
             break;
         }
         i++;
@@ -376,7 +377,7 @@ cPadDevice::~cPadDevice()
 
 
 // Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
-extern const tPadKey D_003857C0[14] = {
+extern const tPadKey kPadKeys[14] = {
     { 0x100, 0x1B, 0x1B },
     { 0x80, 0x0D, 0x0D },
     { 0x10, 0x61, 0x41 },

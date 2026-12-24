@@ -97,25 +97,44 @@ struct sdevice {
     /* 0x10 */ int iFreeSpace;
     /* 0x14 */ unsigned short szName[33];
 };
-extern int D_0033F008;
-extern int D_0033EFF4;
-extern int D_0033EFF8;
-extern int D_0033EFFC;
-extern int D_0033EFC8;
-extern int D_0033EFCC;
-extern int D_0033F000;
-extern int D_0033F004;
-extern int D_0033F00C;
-extern int D_0033EFD0;
-extern int D_0033EFF0;
-extern int D_0033EFE0;
-extern int D_0033EFE4;
-extern int D_0033EFE8;
-extern int D_0033EFEC;
-extern int D_0033EFDC;
-extern int D_0033EFC0;
-extern int D_0033EFC4;
-extern int D_0033EFD4;
+// Descriptive name: Set when the message that deleting failed was left.
+extern int gDeleteFailedPressed;
+// Descriptive name: Set when a file to load was chosen.
+extern int gLoadPressed;
+// Descriptive name: Set when a file was to be deleted on the load screen.
+extern int gLoadDeletePressed;
+// Descriptive name: Set when back was pressed on the load screen.
+extern int gLoadBackPressed;
+// Descriptive name: Set when back was pressed on an invalid card.
+extern int gCardInvalidBackPressed;
+// Descriptive name: Set when a new try was asked for on an invalid card.
+extern int gCardInvalidRetryPressed;
+// Descriptive name: Set when the deletion was confirmed.
+extern int gDeleteConfirmed;
+// Descriptive name: Set when the deletion was cancelled.
+extern int gDeleteCancelled;
+// Descriptive name: Set when the overwriting was confirmed.
+extern int gOverwriteConfirmed;
+// Descriptive name: Set when the format was confirmed.
+extern int gFormatConfirmed;
+// Descriptive name: Set when the message that loading failed was left.
+extern int gLoadFailedPressed;
+// Descriptive name: Set when a new try was asked for on a full card.
+extern int gNoBlocksRetryPressed;
+// Descriptive name: Set when a place to save to was chosen.
+extern int gSavePressed;
+// Descriptive name: Set when a file was to be deleted on the save screen.
+extern int gSaveDeletePressed;
+// Descriptive name: Set when back was pressed on the save screen.
+extern int gSaveBackPressed;
+// Descriptive name: Set when back was pressed on a full card.
+extern int gNoBlocksBackPressed;
+// Descriptive name: Set when back was pressed while no card was found.
+extern int gNoCardsBackPressed;
+// Descriptive name: Set when a new try was asked for while no card was found.
+extern int gNoCardsRetryPressed;
+// Descriptive name: Set when the message that saving failed was left.
+extern int gSaveFailedPressed;
 extern int D_0033EFD8;
 
 class cMCOverlayManager {

@@ -20,9 +20,9 @@ INCLUDE_ASM("util/courseresolve", loadCourse__21cCourseResolveUnknowni);
 void cCourseResolveUnknown::loadCourse(int id)
 {
     const tCourseEntry* course = 0;
-    for (int i = 0; D_003880C0[i].Id >= 0; i++) {
-        if (D_003880C0[i].Id == id) {
-            course = &D_003880C0[i];
+    for (int i = 0; kCourseFiles[i].Id >= 0; i++) {
+        if (kCourseFiles[i].Id == id) {
+            course = &kCourseFiles[i];
             break;
         }
     }
@@ -35,7 +35,7 @@ void cCourseResolveUnknown::loadCourse(int id)
 #endif
 
 // The files of each course (see the header).
-extern const tCourseEntry D_003880C0[13] = {
+extern const tCourseEntry kCourseFiles[13] = {
     { 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 1, 1, { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2, 1, { 2, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -178,7 +178,7 @@ void cCourseResolveUnknown::setTextures(cCourseResolve* resolve, const char* pat
 INCLUDE_ASM("util/courseresolve", _GLOBAL_$D$loadCourse__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
 // The global; the compiler writes its destructor call here and its constructor in the next function.
-cCourseResolveUnknown D_00337CE8;
+cCourseResolveUnknown gCourseResolver;
 #endif
 
 INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$loadCourse__21cCourseResolveUnknowni);

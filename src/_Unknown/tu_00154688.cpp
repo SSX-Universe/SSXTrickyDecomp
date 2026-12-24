@@ -57,7 +57,8 @@ struct tButtonCharacter {
 };
 
 #ifdef SKIP_ASM
-extern tButtonCharacter D_0031E090[12];
+// Descriptive name: The character of the font that draws each button.
+extern tButtonCharacter kButtonCharacters[12];
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #endif
@@ -121,8 +122,8 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
         int buttons = input->Unknown1CC[trick->Grab];
         if (buttons != -1) {
             for (unsigned int i = 0; i < 12; i++) {
-                if (buttons & D_0031E090[i].Mask) {
-                    text[length++] = D_0031E090[i].Character;
+                if (buttons & kButtonCharacters[i].Mask) {
+                    text[length++] = kButtonCharacters[i].Character;
                 }
             }
         }
@@ -132,7 +133,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
         int count = 0;
         int buttons = input->Unknown1CC[32];
         for (unsigned int i = 0; i < 12; i++) {
-            if (buttons & D_0031E090[i].Mask) {
+            if (buttons & kButtonCharacters[i].Mask) {
                 if (count == 1) {
                     text[length] = text[length - 1];
                     text[length - 1] = '(';
@@ -142,7 +143,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
                 if (count != 1) {
                     length += sprintf(text + length, "OR");
                 }
-                text[length++] = D_0031E090[i].Character;
+                text[length++] = kButtonCharacters[i].Character;
             }
         }
         if (count > 1) {
@@ -154,8 +155,8 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
         int buttons = input->Unknown1CC[trick->NextGrab];
         if (buttons != -1) {
             for (unsigned int i = 0; i < 12; i++) {
-                if (buttons & D_0031E090[i].Mask) {
-                    text[length++] = D_0031E090[i].Character;
+                if (buttons & kButtonCharacters[i].Mask) {
+                    text[length++] = kButtonCharacters[i].Character;
                 }
             }
         }
@@ -165,7 +166,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
         int count = 0;
         int buttons = input->Unknown1CC[32];
         for (unsigned int i = 0; i < 12; i++) {
-            if (buttons & D_0031E090[i].Mask) {
+            if (buttons & kButtonCharacters[i].Mask) {
                 if (count == 1) {
                     text[length] = text[length - 1];
                     text[length - 1] = '(';
@@ -175,7 +176,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
                 if (count != 1) {
                     length += sprintf(text + length, "OR");
                 }
-                text[length++] = D_0031E090[i].Character;
+                text[length++] = kButtonCharacters[i].Character;
             }
         }
         if (count > 1) {
@@ -315,7 +316,7 @@ INCLUDE_ASM("_Unknown/tu_00154688", __tf10cTrickInfo);
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155180);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-tButtonCharacter D_0031E090[12] = {
+tButtonCharacter kButtonCharacters[12] = {
     { 512, '@' },
     { 1024, '!' },
     { 4096, '$' },

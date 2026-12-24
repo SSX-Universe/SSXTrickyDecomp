@@ -27,14 +27,20 @@ struct tFE3DStateOptionsLayout {
     /* 0xC */ int Unknown0C;
 };
 
-extern tFE3DStateOptionsLayout D_003482C8[];
-extern tFE3DStateOptionsLayout D_00348338[];
-extern tFE3DStateOptionsLayout D_00348258[];
-extern tFE3DStateOptionsLayout D_003483C8[]; // the three pictures of the controller page
+// Descriptive name: The labels of the controller page's group 0 and where they go.
+extern tFE3DStateOptionsLayout kControllerLabels0[];
+// Descriptive name: The labels of the controller page's group 1 and where they go.
+extern tFE3DStateOptionsLayout kControllerLabels1[];
+// Descriptive name: The labels of the controller page's group 2 and where they go.
+extern tFE3DStateOptionsLayout kControllerLabels2[];
+// Descriptive name: The three pictures of the controller page and where they go.
+extern tFE3DStateOptionsLayout kControllerPagePictures[]; // the three pictures of the controller page
 
 // Where the controller page's picture stands: x is worked out once from the picture's width (gControllerPagePlaced is set then).
-extern float D_003D35A8;
-extern float D_0034845C;
+// Descriptive name: The x of the controller page's picture.
+extern float gControllerPageLeft;
+// Descriptive name: The y of the controller page's picture.
+extern float kControllerPageTop;
 // Descriptive name: Set once the controller page's x is worked out.
 extern int gControllerPagePlaced;
 
@@ -53,12 +59,16 @@ void func_00262770(tFE3DUnknown70* manager);
 void func_002627B0(tFE3DUnknown70* manager);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
-extern const float D_003AE520; // the scale of the menu text
-extern int D_003481D0[];
-extern int D_003481E8[];
-extern int D_00348238[];
-extern int D_003483F8[];
-extern int D_00348450[];
+// Descriptive name: The help text of each page of the options.
+extern int kOptionsHelpTexts[];
+// Descriptive name: The help text of each row of the options' page 0.
+extern int kOptionsPage0HelpTexts[];
+// Descriptive name: The help text of each row of the options' page 1.
+extern int kOptionsPage1HelpTexts[];
+// Descriptive name: The help text of each row of the options' page 2.
+extern int kOptionsPage2HelpTexts[];
+// Descriptive name: The help text of each row of the options' page 3.
+extern int kOptionsPage3HelpTexts[];
 extern const char D_003B42C8[]; // the empty string
 
 // Descriptive name: the float the front end's message record keeps at 0x160.

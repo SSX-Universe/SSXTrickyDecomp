@@ -33,14 +33,19 @@ extern float gSFXScaling;
 extern float gMusicScaling;
 extern float gCharSpchScaling;
 extern float gPASpchScaling;
-extern float D_00343064;
-extern float D_00343068;
-extern const char* D_00343070; // paths of sound .INF files
+// Descriptive name: Scales the volume of the jukebox.
+extern float gJukeboxScaling;
+// Descriptive name: Scales the volume that the sound settings call uber.
+extern float gUberScaling;
+// Descriptive name: The path of the sound levels' .INF file.
+extern const char* kpAudioConfigFilename; // paths of sound .INF files
 extern const char* kpSoundBankConfigFilename;
-extern int D_0034308C;
+// Descriptive name: Set while the wind of a long jump fades the music.
+extern int gWindFadesMusic;
 // Descriptive name: The application tick of the last punch sound.
 extern int gLastPunchSoundTick; // the app's tick (Unknown10) of the last punch sound
-extern float D_0034306C;
+// Descriptive name: The level the music goes down to during the introduction.
+extern float gIntroDuckLevel;
 tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const char* surface, const char* sound); // unnamed
 int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
@@ -72,7 +77,8 @@ struct tSoundCurve {
     /* 0x0 */ short In[4];
     /* 0x8 */ short Out[4];
 };
-extern tSoundCurve D_00343098[];
+// Descriptive name: The curves that turn a value into a volume.
+extern tSoundCurve kSoundCurves[];
 
 INCLUDE_RODATA("sound/bxaudio", D_0039E970);
 
@@ -96,7 +102,7 @@ INCLUDE_ASM("sound/bxaudio", func_0020D928__Fii);
 // The curve's output for an input, interpolated between its points and held at the ends.
 int func_0020D928(int curve, int input)
 {
-    tSoundCurve* points = &D_00343098[curve];
+    tSoundCurve* points = &kSoundCurves[curve];
     for (int i = 1; i < 4; i++) {
         if (input >= points->In[i - 1] && input < points->In[i]) {
             int range = points->In[i] - points->In[i - 1];
@@ -159,7 +165,8 @@ void SSXAUDIO_DeInit()
 
 INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-extern const char* D_00343088; // the volume scale factors' .INF file
+// Descriptive name: The path of the jukebox's .INF file.
+extern const char* kpJukeboxConfigFilename; // the volume scale factors' .INF file
 
 cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cController(MaxBanks, numStreams, audioMode),
@@ -205,7 +212,7 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     Unknown3838 = audioMode;
     mPreset = 0;
     SetPreset(0);
-    LoadJukeboxNames(D_00343088);
+    LoadJukeboxNames(kpJukeboxConfigFilename);
     SetCurrVolume(5, 1.0f);
     SetCurrVolume(6, 1.0f);
     for (int i = 0; i < 4; i++) {
@@ -239,7 +246,7 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
     if (*beatIndex >= beats) {
         if (Unknown3708 == 0) {
             *beatIndex = 0;
-        } else if (Unknown3710 || D_0034308C) {
+        } else if (Unknown3710 || gWindFadesMusic) {
             *beatIndex = 0;
             Unknown3710 = 0;
         } else {
@@ -407,7 +414,7 @@ void cBXAudio::func_0020EE58(int a, float b)
     StartTunnelAmbience();
     switch (Unknown6E34) {
     case 2:
-        func_0021D610(0, D_0034306C);
+        func_0021D610(0, gIntroDuckLevel);
         if (STREAM_Requests(2) < 4) {
             SetAudioUpdateState(3);
         }
@@ -455,7 +462,7 @@ void cBXAudio::func_0020F160(int character)
     if (Unknown6E64) {
         PurgeScriptSpeech();
     }
-    FileParser levels(D_00343070, 0x10);
+    FileParser levels(kpAudioConfigFilename, 0x10);
     func_0021CA20(&levels, "FELEVELSCALING", "FE");
     Unknown6E4C = -1;
     Unknown389C = *GetCurrAppliedVolumePtr(1);
@@ -911,7 +918,8 @@ INCLUDE_ASM("sound/bxaudio", func_00211098__8cBXAudio);
 // 98.7%, see doc/problematic_functions.md
 // Descriptive name: SSX 3 (descriptive): kpCrowdConfigFilename at 0x004A3558.
 extern const char* kpCrowdConfigFilename; // paths of sound .INF files
-extern const char* D_00343084;
+// Descriptive name: The path of the crowd chants' .INF file.
+extern const char* kpChantConfigFilename;
 
 // Descriptive name.
 static inline char toUpper(char c)
@@ -935,7 +943,7 @@ void cBXAudio::func_00211098()
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
     }
-    FileParser levels(D_00343070, 0x10);
+    FileParser levels(kpAudioConfigFilename, 0x10);
     func_0021CA20(&levels, "IGLEVELSCALING", track);
     i = 5; // retail sets it before these calls
     Unknown6E48 = -1;
@@ -1029,7 +1037,7 @@ void cBXAudio::func_00211098()
     BANK_ShareBank(10, 8);
     BANK_ShareBank(11, 8);
     CROWD_Init(kpCrowdConfigFilename, track, GetNumViews(), 3);
-    func_0021C510(D_00343084);
+    func_0021C510(kpChantConfigFilename);
     LoadNarratorBreakpoints(track);
 }
 #endif
@@ -1238,11 +1246,11 @@ void cBXAudio::SetCurrVolume(int control, float volume)
         break;
     case 5:
         pCurrVolume.setVolume = volume;
-        pCurrVolume.curVolume = volume * D_00343064;
+        pCurrVolume.curVolume = volume * gJukeboxScaling;
         break;
     case 6:
         pCurrVolume.setVolume = volume;
-        pCurrVolume.curVolume = volume * D_00343068;
+        pCurrVolume.curVolume = volume * gUberScaling;
         break;
     }
     pCurrVolume.appliedVolume = pCurrVolume.curVolume * mDuckLevel[control];
@@ -3072,7 +3080,8 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 
 INCLUDE_ASM("sound/bxaudio", func_0021B828__8cBXAudio);
 #ifdef SKIP_ASM
-extern int D_00343090; // D_0034308C as it was in the last update
+// Descriptive name: Whether the wind faded the music in the last update.
+extern int gWindFadedMusic; // gWindFadesMusic as it was in the last update
 
 // Fades the music out, and the wind in, while the focused rider is on a long jump.
 void cBXAudio::func_0021B828()
@@ -3084,8 +3093,8 @@ void cBXAudio::func_0021B828()
     } else {
         Unknown389C = *GetCurrAppliedVolumePtr(6);
     }
-    D_00343090 = D_0034308C;
-    D_0034308C = 0;
+    gWindFadedMusic = gWindFadesMusic;
+    gWindFadesMusic = 0;
     if (!ReplayMode() && airTime > 1.5f) {
         int lowest = 0x10;
         if (D_0032B390.Roster.Unknown31C == 7) {
@@ -3095,7 +3104,7 @@ void cBXAudio::func_0021B828()
         float time = jump->Unknown4C;
         float fadeEnd = jump->Unknown50 * 0.5f;
         fadeEnd += time;
-        D_0034308C = 1;
+        gWindFadesMusic = 1;
         float level = (1.0f - (1.0f - lowest / 127.0f) * airTime * 0.5f) * 127.0f;
         level = BXAUDIO_CLAMP(level, lowest, 127.0f);
         if (time < fadeEnd) {
@@ -3117,12 +3126,12 @@ void cBXAudio::func_0021B828()
             }
         }
         mWindVolume *= *GetCurrAppliedVolumePtr(4);
-        if (D_00343090 == 0) {
+        if (gWindFadedMusic == 0) {
             BeginWind();
         }
     } else {
         MUSIC_SetVolume(127);
-        if (D_00343090 == 1) {
+        if (gWindFadedMusic == 1) {
             EndWind();
         }
     }
@@ -3608,9 +3617,9 @@ void cBXAudio::func_0021CA20(FileParser* parser, const char* section, const char
     gMusicScaling = 1.0f;
     gCharSpchScaling = 1.0f;
     gPASpchScaling = 1.0f;
-    D_00343064 = 1.0f;
-    D_00343068 = 1.0f;
-    D_0034306C = 0.75f;
+    gJukeboxScaling = 1.0f;
+    gUberScaling = 1.0f;
+    gIntroDuckLevel = 0.75f;
     if (parser->FindSection(section)) {
         while (!parser->IsEOF()) {
             parser->GetName();
@@ -3648,13 +3657,13 @@ void cBXAudio::func_0021CA20(FileParser* parser, const char* section, const char
         gPASpchScaling = paSpeech / 100.0f;
     }
     if (jukebox >= 0 && jukebox <= 200) {
-        D_00343064 = jukebox / 100.0f;
+        gJukeboxScaling = jukebox / 100.0f;
     }
     if (uber >= 0 && uber <= 200) {
-        D_00343068 = uber / 100.0f;
+        gUberScaling = uber / 100.0f;
     }
     if (introDuck >= 0 && introDuck <= 100) {
-        D_0034306C = introDuck / 100.0f;
+        gIntroDuckLevel = introDuck / 100.0f;
     }
     SetCurrVolume(0, GetCurrSetVolume(0));
     SetCurrVolume(1, GetCurrSetVolume(1));
@@ -4034,20 +4043,20 @@ float gSFXScaling = 1.0f;
 float gMusicScaling = 1.0f;
 float gCharSpchScaling = 1.0f;
 float gPASpchScaling = 1.0f;
-float D_00343064 = 1.0f;
-float D_00343068 = 1.0f;
-float D_0034306C = 0.75f;
-const char* D_00343070 = D_0039E988;
+float gJukeboxScaling = 1.0f;
+float gUberScaling = 1.0f;
+float gIntroDuckLevel = 0.75f;
+const char* kpAudioConfigFilename = D_0039E988;
 const char* kpSoundBankConfigFilename = D_0039E9A0;
 const char* kpTrackAmbienceFilename = D_0039E9B8;
 const char* kpBoardSoundFilename = D_0039E9D8;
 const char* kpCrowdConfigFilename = D_0039E9F0;
-const char* D_00343084 = D_0039EA08;
-const char* D_00343088 = D_0039EA20;
-int D_0034308C = 0;
-int D_00343090 = 0;
+const char* kpChantConfigFilename = D_0039EA08;
+const char* kpJukeboxConfigFilename = D_0039EA20;
+int gWindFadesMusic = 0;
+int gWindFadedMusic = 0;
 // The curves of func_0020D928.
-tSoundCurve D_00343098[8] = {
+tSoundCurve kSoundCurves[8] = {
     { { 100, 300, 800, 1200 }, { 22, 60, 100, 127 } },
     { { 100, 300, 800, 2000 }, { 11, 30, 60, 120 } },
     { { 200, 400, 550, 800 }, { 33, 70, 100, 127 } },

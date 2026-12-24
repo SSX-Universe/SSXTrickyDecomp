@@ -46,8 +46,10 @@ extern char D_0031DF38[];
 extern char D_0031DF58[];
 extern char D_0031DF70[];
 // The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
-extern float D_0031E068;
-extern float D_0031E06C;
+// Descriptive name: The scale of the chosen text of the trick menu, which goes up and down.
+extern float gLessonTextScale;
+// Descriptive name: How much the scale of the chosen text changes each frame.
+extern float gLessonTextScaleStep;
 extern const char D_0036E3E0[];
 struct tARGB;
 void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
@@ -462,10 +464,10 @@ void cLessonMan::func_0014BD98()
         buttons |= 1 << first;
     }
     for (int i = 0; i < 14; i++) {
-        float x = UnknownA0 + D_0031DF88[i].X;
-        float y = UnknownA4 + D_0031DF88[i].Y;
-        if (buttons & D_0031DF88[i].Buttons) {
-            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, D_0031DF88[i].Picture), x, y, 0, 1.0f, 1.0f);
+        float x = UnknownA0 + kPadPictures[i].X;
+        float y = UnknownA4 + kPadPictures[i].Y;
+        if (buttons & kPadPictures[i].Buttons) {
+            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, kPadPictures[i].Picture), x, y, 0, 1.0f, 1.0f);
         }
     }
 }
@@ -586,16 +588,16 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     formatText(progress,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xE6B),
         slot->countDoneOnPage(man->Unknown50C), getPageSize(man->Unknown50C));
-    if (D_0031E068 > 1.05f || D_0031E068 < 0.95f) {
-        D_0031E06C = -D_0031E06C;
+    if (gLessonTextScale > 1.05f || gLessonTextScale < 0.95f) {
+        gLessonTextScaleStep = -gLessonTextScaleStep;
     }
-    D_0031E068 += D_0031E06C;
+    gLessonTextScale += gLessonTextScaleStep;
     float centres[5] = {0.166f, 0.333f, 0.5f, 0.666f, 0.833f};
     float widths[5] = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
     float heights[5] = {70.0f, 70.0f, 70.0f, 70.0f, 70.0f};
     float y = 215.0f;
     if (man->UnknownB0 == 1) {
-        float scale = D_0031E068 * 0.97f;
+        float scale = gLessonTextScale * 0.97f;
         widths[man->UnknownB4] *= scale;
         heights[man->UnknownB4] *= scale;
         y += (1.0f - scale) * 45.0f;
@@ -628,7 +630,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         D_00337FE8.drawRect(left - half, bottom - half, widths[man->UnknownB4] + thickness, thickness);
     }
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    float scale = D_0031E068 * 1.2f;
+    float scale = gLessonTextScale * 1.2f;
     if (man->UnknownB0 == 0) {
         if (man->Unknown50C > 0) {
             overlay->drawPicture(0x2B, 192.0f, 126.0f, 0x60, scale, scale);
@@ -1514,7 +1516,7 @@ INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);
 char D_0031DF38[] = "|data\\tutorial\\%s%02d.inp";
 char D_0031DF58[] = "data/tutorial/%s.big";
 char D_0031DF70[] = "data/textures/tb_%s%d%s";
-tUnknown31DF88 D_0031DF88[14] = {
+tUnknown31DF88 kPadPictures[14] = {
     { 29.0f, 9.0f, 127, 512 },
     { 192.0f, 9.0f, 129, 1024 },
     { 34.0f, 0.0f, 128, 4096 },
@@ -1530,8 +1532,8 @@ tUnknown31DF88 D_0031DF88[14] = {
     { 94.0f, 62.0f, 123, 256 },
     { 142.0f, 62.0f, 124, 128 },
 };
-float D_0031E068 = 1.0f;
-float D_0031E06C = 0.004f;
+float gLessonTextScale = 1.0f;
+float gLessonTextScaleStep = 0.004f;
 
 INCLUDE_ASM("main/lessonman", func_0014F508__Fv);
 

@@ -253,7 +253,8 @@ void cLensFXObjNode::func_001CC190()
 INCLUDE_RODATA("object/lensfx", _vt$14cLensFXObjNode);
 
 #ifdef SKIP_ASM
-extern const tLensRay D_00391CF8[37]; // the sun's rays
+// Descriptive name: The angle and alpha of the sun's rays.
+extern const tLensRay kSunRays[37]; // the sun's rays
 
 void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
@@ -385,14 +386,14 @@ void cLensFXObjNode::func_001CD040()
     for (int i = 0; i < 37; i++) {
         float angle;
         float alpha;
-        if (corner < 4 && angles[corner] < D_00391CF8[i].Angle) {
+        if (corner < 4 && angles[corner] < kSunRays[i].Angle) {
             angle = angles[corner];
-            alpha = D_00391CF8[i - 1].Alpha;
+            alpha = kSunRays[i - 1].Alpha;
             corner++;
             i--;
         } else {
-            angle = D_00391CF8[i].Angle;
-            alpha = D_00391CF8[i].Alpha;
+            angle = kSunRays[i].Angle;
+            alpha = kSunRays[i].Alpha;
         }
         fSinCos(angle, &sine, &cosine);
         float scaleX = 10.0f;

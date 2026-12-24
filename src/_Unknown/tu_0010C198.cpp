@@ -604,14 +604,13 @@ void cWipeOutMotion::playFallAnim()
 
 INCLUDE_ASM("_Unknown/tu_0010C198", getSnowForce__14cWipeOutMotionPC12tAIUnknown24ff);
 #ifdef SKIP_ASM
-extern float D_0031D304;
 
 // The snow's push on the body at a depth, like cGroundMotion::getSnowForce.
 float cWipeOutMotion::getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed)
 {
     float force;
     if (depth > 0.0f) {
-        force = -(surface->Gravity / D_0031D304) * depth;
+        force = -(surface->Gravity / kSnowForceDivisor) * depth;
         if (depthSpeed > 0.0f) {
             force += -surface->PowderDamping * depthSpeed;
         }

@@ -37,8 +37,10 @@
 #include "ui/overlaydefaults.h"
 // Descriptive name: The draw buckets in the order they are updated (11 entries).
 extern int kUpdateBuckets[11];
-extern int D_00337CA0[3];
-extern int D_00337CB0[1];
+// Descriptive name: The buckets the game updates while it is paused.
+extern int kPausedUpdateBuckets[3];
+// Descriptive name: The buckets the game merges.
+extern int kMergeBuckets[1];
 
 void func_001782A8(void* control, void* camera);
 void loadTrickDefs();
@@ -108,7 +110,7 @@ void cGame::Init()
     cAppMan::TheAppMan->Unknown730 = this;
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
-    D_00346480.UploadProgramChainB();
+    gPatchTessellator.UploadProgramChainB();
     cAppMan::TheAppMan->Unknown724->func_001E1088(0);
     cAppMan::TheAppMan->Unknown08 = 1;
     cAppMan::TheAppMan->Pads->GetPad(0)->setMotorsOn(table->getOptions()->Unknown1670 != 0);
@@ -124,7 +126,7 @@ void cGame::Init()
     static_cast<cBlockMan*>(&gBlockMan)->init(12, blockPools);
     gBucketMan.init(14);
     gBucketMan.setsortflag(3);
-    D_003211A8.init(1500000);
+    gAnimBankMan.init(1500000);
     Unknown14 = new ("AIWorld", 0x80000000) cAIWorld(2);
     Unknown1C = new ("AI", 0x80000000) cAI(7);
     PreAI = new ("PREAI", 0x80000000) cPreAI(5);
@@ -264,8 +266,8 @@ cGame::~cGame()
     clearCrowdTextures();
     delete DebugMenu;
     cAppMan::TheAppMan->Unknown724->MinFlipWait = 1;
-    D_003211A8.reset();
-    D_003211A8.purge();
+    gAnimBankMan.reset();
+    gAnimBankMan.purge();
     cAppMan::TheAppMan->Unknown08 = 2;
     cAppMan::TheAppMan->Unknown730 = 0;
 }
@@ -656,7 +658,7 @@ void cGame::func_00180C70()
     if (Unknown40) {
         D_0032B390.loadReplay();
         if (Unknown40->Loaded) {
-            D_003211A8.loadMode(1, 1, 0, 0);
+            gAnimBankMan.loadMode(1, 1, 0, 0);
         }
     }
 }
@@ -792,14 +794,14 @@ void cGame::updateBuckets()
 {
     if (isPaused()) {
         for (int i = 0; i < 3; i++) {
-            gBucketMan.updateBucket(D_00337CA0[i]);
+            gBucketMan.updateBucket(kPausedUpdateBuckets[i]);
         }
     } else {
         for (int i = 0; i < 11; i++) {
             gBucketMan.updateBucket(kUpdateBuckets[i]);
         }
         for (int i = 0; i < 1; i++) {
-            gBucketMan.mergeBucket(D_00337CB0[i]);
+            gBucketMan.mergeBucket(kMergeBuckets[i]);
         }
         gBucketMan.updateBucket(12);
     }
@@ -1056,5 +1058,5 @@ INCLUDE_ASM("main/game", func_00182070);
 // that a file defines, and retail's is named after a function.
 // The draw buckets of each pass, by id.
 int kUpdateBuckets[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
-int D_00337CA0[3] = { 8, 10, 12 };
-int D_00337CB0[1] = { 3 };
+int kPausedUpdateBuckets[3] = { 8, 10, 12 };
+int kMergeBuckets[1] = { 3 };

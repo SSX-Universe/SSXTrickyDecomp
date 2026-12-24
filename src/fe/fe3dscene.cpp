@@ -39,7 +39,8 @@ void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
 void func_001EA408(int a, int b);
 void loadCourse(cObjUnknown346488* object, int course);
-extern const tBlockPoolDesc D_003A8D78[4];
+// Descriptive name: The pools of memory blocks the front end uses.
+extern const tBlockPoolDesc kFrontEndBlockPools[4];
 void freeCourse(cObjUnknown346488* object, int flag);
 #endif
 
@@ -60,38 +61,45 @@ const char* D_00347080[14] = {
 };
 
 char D_003470B8[12] = { 3, 1, 8, 10, 0, 7, 11, 9, 2, 6, 5, 4 };
-char* D_003470C8[14] = {
+// Descriptive name: The instance of each character on the front end's stage.
+char* kCharacterModelNames[14] = {
     "mdl_csMac_0", "mdl_csKaori_0", "mdl_csPsymon_0", "mdl_csBrodi_0", "mdl_csEddie_0", "mdl_csElise_0",
     "mdl_csMarisol_0", "mdl_csSeeiah_0", "mdl_csLuther_0", "mdl_csJp_0", "mdl_csZoe_0", "mdl_csMoby_0", "mdl_csMarty_0",
     0,
 };
-char* D_00347100[12] = {
+// Descriptive name: The instance of each character's platform on the front end's stage.
+char* kPlatformModelNames[12] = {
     "mdl_Cplatform_01", "mdl_Cplatform_02", "mdl_Cplatform_03", "mdl_Cplatform_04", "mdl_Cplatform_05",
     "mdl_Cplatform_06", "mdl_Cplatform_07", "mdl_Cplatform_08", "mdl_Cplatform_09", "mdl_Cplatform_010",
     "mdl_Cplatform_011", "mdl_Cplatform_012",
 };
-char* D_00347130[10] = {
+// Descriptive name: The instance of each venue's video screen on the front end's stage.
+char* kVideoScreenModelNames[10] = {
     "mdl_videoscreen_00", "mdl_videoscreen_09", "mdl_videoscreen_08", "mdl_videoscreen_07", "mdl_videoscreen_06",
     "mdl_videoscreen_05", "mdl_videoscreen_04", "mdl_videoscreen_03", "mdl_videoscreen_02", "mdl_videoscreen_01",
 };
-char* D_00347158[10] = {
+// Descriptive name: The instance of each venue's medal on the front end's stage.
+char* kMedalModelNames[10] = {
     "mdl_medal_00", "mdl_medal_09", "mdl_medal_08", "mdl_medal_07", "mdl_medal_06", "mdl_medal_05", "mdl_medal_04",
     "mdl_medal_03", "mdl_medal_02", "mdl_medal_01",
 };
 // The order of the venues in the title screen's lists.
 extern const char D_003A8AF0[10] = { 0, 1, 2, 3, 4, 8, 5, 11, 7, 6 };
-tFE3DEventName D_00347180[10] = {
+tFE3DEventName kVenueScriptNames[10] = {
     { "FEGari1", "FEGari2" }, { "FESnow1", "FESnow2" }, { "FEElys1", "FEElys2" }, { "FEMesa1", "FEMesa2" },
     { "FEMerq1", "FEMerq2" }, { "FEMega1", "FEMega2" }, { "FEAloha1", "FEAloha2" }, { "FEAlas1", "FEAlas2" },
     { "FEUntr1", "FEUntr2" }, { "FEPipe1", "FEPipe2" },
 };
-const char* D_003471D0[10] = {
+// Descriptive name: The movie of each venue.
+const char* kVenueMovieFilenames[10] = {
     "data/video/gari.sss", "data/video/snow.sss", "data/video/elysium.sss", "data/video/mesa.sss",
     "data/video/merquer.sss", "data/video/megaple.sss", "data/video/aloha.sss", "data/video/alaska.sss",
     "data/video/untrack.sss", "data/video/pipe.sss",
 };
-unsigned char D_003471F8 = 0;
-cFE3DState* D_003471FC = 0;
+// Descriptive name: Which of two sets of sounds the front end uses, the other one each time.
+unsigned char gFrontEndSoundSet = 0;
+// Descriptive name: The state the front end starts with.
+cFE3DState* gpStartState = 0;
 unsigned char D_00347200 = 0;
 
 INCLUDE_ASM("fe/fe3dscene", func_00261B38__FPviii);
@@ -112,24 +120,28 @@ void func_00261B38(void* scene, int player, int current, int selected)
     module->Unknown20[(selected + 10) % 12]->setVisible(1);
     cFE3DThing* thing;
     thing = static_cast<cFE3DThing*>(findByHashName(
-        &cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_003470C8[module->Unknown7C[index].getUnknown1()])));
+        &cAppMan::TheAppMan->Unknown734->Scene,
+        bxStringHash(kCharacterModelNames[module->Unknown7C[index].getUnknown1()])));
     if (thing) {
         signalInstance(thing, 2, 0.0f);
     }
-    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_003470C8[selected])));
+    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->Unknown734->Scene,
+        bxStringHash(kCharacterModelNames[selected])));
     if (thing) {
         signalInstance(thing, 2, 1.0f);
     }
     for (int i = 0; i < 12; i++) {
         module->Unknown20[i]->func_002670E0(0);
-        thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_00347100[i])));
+        thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->Unknown734->Scene,
+            bxStringHash(kPlatformModelNames[i])));
         if (thing) {
             signalInstance(thing, 2, 0.0f);
         }
     }
     module->Unknown20[selected]->func_002670E0(1);
     module->Unknown7C[index].setUnknown1(selected);
-    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_00347100[selected])));
+    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->Unknown734->Scene,
+        bxStringHash(kPlatformModelNames[selected])));
     if (thing) {
         signalInstance(thing, 2, 1.0f);
     }
@@ -142,7 +154,7 @@ INCLUDE_ASM("fe/fe3dscene", closeEntry__14tFE3DUnknown70);
 void tFE3DUnknown70::closeEntry()
 {
     if (Unknown01 >= 0) {
-        restartScript(D_00347180[Unknown01].Unknown4);
+        restartScript(kVenueScriptNames[Unknown01].Unknown4);
         Unknown01 = -1;
     }
 }
@@ -593,7 +605,7 @@ void tFE3DUnknown70::func_00262D80(int flag)
 {
     for (int i = 0; i < 10; i++) {
         cFE3DThing* thing = static_cast<cFE3DThing*>(
-            findByHashName(&cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_00347158[i])));
+            findByHashName(&cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(kMedalModelNames[i])));
         if (thing) {
             if (cAppMan::TheAppMan->Unknown734->UnknownF0 == 2 && flag) {
                 switch (D_0032B390.getMedal(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i])) {
@@ -655,7 +667,7 @@ void tFE3DUnknown70::func_00263000(char value, int flag)
     }
     if (static_cast<unsigned char>(value) < 10) {
         if (flag) {
-            cAppMan::TheAppMan->Unknown734->UnknownFC[value]->openMovie(D_003471D0[value]);
+            cAppMan::TheAppMan->Unknown734->UnknownFC[value]->openMovie(kVenueMovieFilenames[value]);
             cAppMan::TheAppMan->Unknown734->UnknownFC[value]->setVisible(1);
         }
         cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714A0(D_003A8AF0[value]);
@@ -668,7 +680,7 @@ INCLUDE_ASM("fe/fe3dscene", openEntry__14tFE3DUnknown70c);
 void tFE3DUnknown70::openEntry(char value)
 {
     Unknown01 = value;
-    restartScript(D_00347180[value].Name);
+    restartScript(kVenueScriptNames[value].Name);
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714A8(0);
 }
 #endif
@@ -719,7 +731,7 @@ cFE3D::cFE3D(int flag)
     if (flag) {
         D_0032B390.Unknown3260 = 1;
     }
-    D_003211A8.init(0x7D3E8);
+    gAnimBankMan.init(0x7D3E8);
     Unknown08 = 0;
     Unknown04 = D_0032B390.countPlayers();
     setNumPlayers(Unknown04);
@@ -754,8 +766,8 @@ cFE3D::~cFE3D()
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown5C)->purge();
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown60)->purge();
     cAppMan::TheAppMan->Unknown724->func_001E10B0();
-    D_003211A8.reset();
-    D_003211A8.purge();
+    gAnimBankMan.reset();
+    gAnimBankMan.purge();
     gBucketMan.purge();
     static_cast<cBlockMan&>(gBlockMan).purge();
     cAppMan::TheAppMan->Unknown734 = 0;
@@ -824,7 +836,7 @@ void cFE3D::gainFocus()
     if (D_0032B390.Unknown3260 == 1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
-        intro->func_002ABB50(D_003471FC);
+        intro->func_002ABB50(gpStartState);
         intro->onCreateScreen();
         UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
         static_cast<cFE3DStateVideo*>(UnknownF8)->setFileName("data/video/eabig.mpc");
@@ -834,7 +846,7 @@ void cFE3D::gainFocus()
         UnknownA8.push(UnknownF8);
         D_0032B390.Unknown3260 = 2;
     } else {
-        UnknownA8.push(D_003471FC);
+        UnknownA8.push(gpStartState);
     }
     Unknown08 = 1;
 }
@@ -848,13 +860,13 @@ void cFE3D::Init()
     int flags = mb_default;
     mb_default = 0x10;
     cAppMan::TheAppMan->Unknown734 = this;
-    static_cast<cBlockMan&>(gBlockMan).init(4, D_003A8D78);
+    static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
     gBucketMan.init(14);
     for (int i = 0; i < 2; i++) {
         Unknown74[i] = new ("fe3dinput", 0) tFE3DUnknown74(i);
         func_0026CF28(Unknown74[i], 0);
     }
-    D_003211A8.loadMode(0, 1, 0, 0);
+    gAnimBankMan.loadMode(0, 1, 0, 0);
     cAppMan::TheAppMan->Unknown08 = 3;
     cAppMan::TheAppMan->Unknown724->func_001E1088(0);
     cAppMan::TheAppMan->loadEffects();
@@ -925,7 +937,7 @@ void cFE3D::Init()
         t4Vector position;
         {
             cFE3DGeometry geometry;
-            geometry.setInstanceByName(D_00347100[0]);
+            geometry.setInstanceByName(kPlatformModelNames[0]);
             geometry.getInstancePosition(&position);
         }
         // How far the character is from the axis the group turns around.
@@ -940,42 +952,42 @@ void cFE3D::Init()
     cAppMan::TheAppMan->Unknown08 = 8;
     for (char i = 0; i < 12; i++) {
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
-        geometry->Unknown74 = bxStringHash(D_003470C8[i]);
-        geometry->setInstanceByName(D_003470C8[i]);
+        geometry->Unknown74 = bxStringHash(kCharacterModelNames[i]);
+        geometry->setInstanceByName(kCharacterModelNames[i]);
         geometry->setVisible(0);
         signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
     {
         cFE3DGeometry geometry;
-        geometry.setInstanceByName(D_003470C8[12]);
+        geometry.setInstanceByName(kCharacterModelNames[12]);
         signalInstance(&geometry, 4, 0.0f);
         geometry.Unknown14 = 0;
     }
     for (int i = 0; i < 12; i++) {
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
-        geometry->Unknown74 = bxStringHash(D_00347100[i]);
-        geometry->setInstanceByName(D_00347100[i]);
+        geometry->Unknown74 = bxStringHash(kPlatformModelNames[i]);
+        geometry->setInstanceByName(kPlatformModelNames[i]);
         geometry->setVisible(0);
         signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
     for (int i = 0; i < 10; i++) {
         UnknownFC[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
-        UnknownFC[i]->setInstanceByName(D_00347130[i]);
+        UnknownFC[i]->setInstanceByName(kVideoScreenModelNames[i]);
         Scene.addToEnd(UnknownFC[i]);
     }
     for (int i = 0; i < 10; i++) {
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
-        geometry->Unknown74 = bxStringHash(D_00347158[i]);
-        geometry->setInstanceByName(D_00347158[i]);
+        geometry->Unknown74 = bxStringHash(kMedalModelNames[i]);
+        geometry->setInstanceByName(kMedalModelNames[i]);
         geometry->setVisible(0);
         signalInstance(geometry, 4, 0.0f);
         Scene.addToEnd(geometry);
     }
     if (UnknownA4 == 0) {
-        D_003471F8 ^= 1;
-        UnknownA4 = new ("fe3dsound", 0) cFE3DSound(static_cast<char>(D_003471F8));
+        gFrontEndSoundSet ^= 1;
+        UnknownA4 = new ("fe3dsound", 0) cFE3DSound(static_cast<char>(gFrontEndSoundSet));
         UnknownA4->func_002713B0();
     }
     cAppMan::TheAppMan->Unknown08 = 9;
@@ -987,10 +999,10 @@ void cFE3D::Init()
     case 2:
     case 4:
     case 8:
-        D_003471FC = new ("f3stttl", 0) cFE3DStateTitle;
+        gpStartState = new ("f3stttl", 0) cFE3DStateTitle;
         break;
     }
-    D_003471FC->onCreateScreen();
+    gpStartState->onCreateScreen();
     mb_default = flags;
     cAppMan::TheAppMan->Unknown08 = 10;
 }
@@ -1110,7 +1122,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00265758__5cFE3D);
 #ifdef SKIP_ASM
 char cFE3D::func_00265758()
 {
-    char result = D_00347200 + D_003471F8 * 2;
+    char result = D_00347200 + gFrontEndSoundSet * 2;
     D_00347200 ^= 1;
     return result;
 }

@@ -337,8 +337,8 @@ INCLUDE_ASM("snd/mix/smixer", func_002E0C10);
 // Clears the effect send.
 void func_002E0C10(void)
 {
-    D_00358EC0.idle = 2000;
-    memset(D_00358EC0.bus[0], 0, sizeof(D_00358EC0.bus[0]));
+    sndfx.idle = 2000;
+    memset(sndfx.bus[0], 0, sizeof(sndfx.bus[0]));
 }
 #endif
 
@@ -348,8 +348,8 @@ INCLUDE_ASM("snd/mix/smixer", func_002E0C40);
 void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 {
     if (psmv->Unknown08 != 0) {
-        sndmix.mix(frames, psmv->Unknown08, psrc, &D_00358EC0.bus[0][offset]);
-        D_00358EC0.idle = 0;
+        sndmix.mix(frames, psmv->Unknown08, psrc, &sndfx.bus[0][offset]);
+        sndfx.idle = 0;
     }
 }
 #endif
@@ -370,31 +370,31 @@ void func_002E0C90(int frames)
     SNDFXDELAY* pdelay;
 
     if (sndmix.Unknown1C != 0) {
-        func_002DECAC(sndmix.Unknown1C, D_00358EC0.bus[0], frames * 4);
-        memset(D_00358EC0.bus[0], 0, frames * 4);
+        func_002DECAC(sndmix.Unknown1C, sndfx.bus[0], frames * 4);
+        memset(sndfx.bus[0], 0, frames * 4);
         return;
     }
     line = 0;
-    D_00358EC0.idle++;
-    pdst = D_00358EC0.bus[0];
-    psrc = D_00358EC0.bus[0];
-    if (D_00358EC0.idle >= 2000) {
+    sndfx.idle++;
+    pdst = sndfx.bus[0];
+    psrc = sndfx.bus[0];
+    if (sndfx.idle >= 2000) {
         return;
     }
     for (stage = 0; stage < 3; stage++) {
         for (i = 0; i < sndfxnumdelays[stage]; line++, i++) {
             if (stage == 1) {
                 if (i == 0) {
-                    pdst = D_00358EC0.bus[1];
+                    pdst = sndfx.bus[1];
                 } else if (i == 1) {
-                    psrc = D_00358EC0.bus[1];
+                    psrc = sndfx.bus[1];
                 }
             } else if (stage == 2) {
                 if (i == 0) {
-                    psrc = D_00358EC0.bus[0];
-                    pdst = D_00358EC0.bus[2];
+                    psrc = sndfx.bus[0];
+                    pdst = sndfx.bus[2];
                 } else if (i == 1) {
-                    psrc = D_00358EC0.bus[2];
+                    psrc = sndfx.bus[2];
                 }
             }
             pdelay = &sndfxdelaylines[line];
@@ -426,25 +426,25 @@ void func_002E0C90(int frames)
         }
         if ((i & 1) && sndfxnumdelays[1] != 0) {
             if (sndmix.mc.Unknown4 != 0) {
-                func_002E4F18(frames, D_00358EC0.bus[2], sndmix.pmixbuf[i]);
+                func_002E4F18(frames, sndfx.bus[2], sndmix.pmixbuf[i]);
             } else {
-                func_002DECAC(sndmix.pmixbuf[i], D_00358EC0.bus[2], frames * 4);
+                func_002DECAC(sndmix.pmixbuf[i], sndfx.bus[2], frames * 4);
             }
         } else if (sndfxnumdelays[2] != 0) {
             if (sndmix.mc.Unknown4 != 0) {
-                func_002E4F18(frames, D_00358EC0.bus[1], sndmix.pmixbuf[i]);
+                func_002E4F18(frames, sndfx.bus[1], sndmix.pmixbuf[i]);
             } else {
-                func_002DECAC(sndmix.pmixbuf[i], D_00358EC0.bus[1], frames * 4);
+                func_002DECAC(sndmix.pmixbuf[i], sndfx.bus[1], frames * 4);
             }
         } else {
             if (sndmix.mc.Unknown4 != 0) {
-                func_002E4F18(frames, D_00358EC0.bus[0], sndmix.pmixbuf[i]);
+                func_002E4F18(frames, sndfx.bus[0], sndmix.pmixbuf[i]);
             } else {
-                func_002DECAC(sndmix.pmixbuf[i], D_00358EC0.bus[0], frames * 4);
+                func_002DECAC(sndmix.pmixbuf[i], sndfx.bus[0], frames * 4);
             }
         }
     }
-    memset(D_00358EC0.bus[0], 0, frames * 4);
+    memset(sndfx.bus[0], 0, frames * 4);
 }
 #endif
 
@@ -472,6 +472,6 @@ void func_002E1000(int voice, int level)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sndmix.h"
 
-SNDFXSTATE D_00358EC0 __attribute__((aligned(64))) = { { { 0 } } };
+SNDFXSTATE sndfx __attribute__((aligned(64))) = { { { 0 } } };
 // Nothing refers to these: the rest of the piece.
 int D_0035A6C8[14] = { 0 };

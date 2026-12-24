@@ -150,7 +150,7 @@ public:
     /* 0x14 */ int Request;
 };
 
-// The animation manager at D_003211A8. Each entry points back to the shared bank.
+// The animation manager at gAnimBankMan. Each entry points back to the shared bank.
 class cAIUnknown3211A8 {
 public:
     cAIUnknown3211A8();
@@ -191,7 +191,9 @@ public:
     /* 0x710 */ cAsyncBigFile File;
     /* 0x724 */ tAnimBankEntry Entries[0x1BE];
 };
-extern cAIUnknown3211A8 D_003211A8;
-extern char D_00321190[]; // "data/char/anm.big"; bx/appman's cApplication::InitOnce opens it too
+// Descriptive name: The manager of the animation banks.
+extern cAIUnknown3211A8 gAnimBankMan;
+// Descriptive name: The path of the archive of the animations.
+extern char kAnimArchiveFilename[]; // "data/char/anm.big"; bx/appman's cApplication::InitOnce opens it too
 
 #endif

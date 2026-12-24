@@ -74,7 +74,8 @@ void func_00180B58(cGame* game);
 
 // Unnamed globals the AI code reads.
 void debug_printf(const char* format, ...); // the game's own printf
-extern tRaceLoadList D_0032EDC0;
+// Descriptive name: What a race has to load: animations, sounds and views.
+extern tRaceLoadList gRaceLoadList;
 // A record of the table at 0x332F28 (0x1C bytes).
 class tAIUnknownRecord {
 public:

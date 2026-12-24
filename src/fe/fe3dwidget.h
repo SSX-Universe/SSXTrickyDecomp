@@ -36,10 +36,10 @@ public:
     // Descriptive name: Passes a made-up input message to the widget's own onInput slot.
     void sendInput(int type, int value)
     {
-        D_00347E10.Unknown00 = type;
-        D_00347E10.Index = value;
-        D_00347E10.Unknown3C = 1;
-        onInput(&D_00347E10);
+        gKeyMessage.Unknown00 = type;
+        gKeyMessage.Index = value;
+        gKeyMessage.Unknown3C = 1;
+        onInput(&gKeyMessage);
     }
     // Descriptive name: Returns the widget at 0xF0 that owns this one.
     cFE3DWidget* getParent() { return Unknown0F0; }

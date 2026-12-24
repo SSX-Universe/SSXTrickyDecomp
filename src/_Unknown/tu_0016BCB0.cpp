@@ -16,12 +16,12 @@ struct tRivalChoice {
 #include "render/ps2graphicsman.h"
 #include "ui/overlaycolours.h"
 
-extern tRivalChoice D_00335658[12];
+// Descriptive name: Which riders can still be chosen as rivals.
+extern tRivalChoice gRivalChoices[12];
 
-extern const int D_0037EE40[4]; // the points for each medal, and none
+// Descriptive name: The points of each medal.
+extern const int kMedalPoints[4]; // the points for each medal, and none
 extern int kFrontEndRiderOrder[12];
-extern bool D_003353F0; // whether the prize of number 6 was given
-extern bool D_003353F4; // the same for 7
 
 int getRaceMedal(int place);
 
@@ -48,8 +48,8 @@ inline void tAIUnknown320C::givePrizes(int before, int after, int medal)
 
 void tAIUnknown320C::func_0016BCB0()
 {
-    D_003353F4 = false;
-    D_003353F0 = false;
+    gPrize7Given = false;
+    gPrize6Given = false;
     gNumPrizes = 0;
     if ((Roster->Unknown320 != 4 && Roster->Unknown320 != 5) || (Roster->Unknown320 == 4 && Unknown14 != RIVAL_RACE_LAST)) {
         givePrizes(0, 0, 3);
@@ -68,7 +68,7 @@ void tAIUnknown320C::func_0016BCB0()
                 }
             }
         }
-        int gain = D_0037EE40[medal] - D_0037EE40[old];
+        int gain = kMedalPoints[medal] - kMedalPoints[old];
         int before = Slot->Unknown18->Unknown04 + Slot->Unknown18->Unknown08;
         if (medal < old) {
             if (Roster->Unknown320 == 5) {
@@ -98,7 +98,7 @@ void tAIUnknown320C::func_0016BCB0()
                 }
                 if (all) {
                     for (int i = 0; i < 8; i++) {
-                        if (Slot->Unknown18->Unknown24[D_00335370[i].Course].A != 0) {
+                        if (Slot->Unknown18->Unknown24[kShowoffCourseOrder[i].Course].A != 0) {
                             all = false;
                             break;
                         }
@@ -322,7 +322,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
         int index;
         findShowoffOrder(course, &index);
         if (index < 7) {
-            course = D_00335370[index + 1].Course;
+            course = kShowoffCourseOrder[index + 1].Course;
             if (!((Options->Unknown0000 >> course) & 1)) {
                 Options->Unknown0000 |= 1 << course;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_2, course);
@@ -339,7 +339,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
         if (!((Options->Unknown0000 >> opened) & 1)) {
             Options->Unknown0000 |= 1 << opened;
             ADD_PRIZE(Slot->Id, PRIZE_KIND_2, opened);
-            D_003353F4 = true;
+            gPrize7Given = true;
         }
     }
     if (Slot->Unknown18->Unknown24[last].A < 3) {
@@ -347,7 +347,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
         if (!((Options->Unknown0000 >> opened) & 1)) {
             Options->Unknown0000 |= 1 << opened;
             ADD_PRIZE(Slot->Id, PRIZE_KIND_2, opened);
-            D_003353F0 = true;
+            gPrize6Given = true;
         }
     }
     if (medal == 0) {
@@ -446,10 +446,10 @@ bool tAIUnknown320C::checkQualified()
             }
         }
         if (i >= 3) {
-            D_00335658[rider].UnknownC = RIVAL_TAKEN;
+            gRivalChoices[rider].UnknownC = RIVAL_TAKEN;
         }
     }
-    if (Unknown14 == RIVAL_RACE_LAST && !D_00335658[Slot->Unknown14->Unknown00].UnknownC) {
+    if (Unknown14 == RIVAL_RACE_LAST && !gRivalChoices[Slot->Unknown14->Unknown00].UnknownC) {
         saveRelations();
     }
     return result;
@@ -478,9 +478,9 @@ void tAIUnknown320C::setupShowoff()
     int index;
     findShowoffOrder(Roster->Unknown31C, &index);
     Roster->Unknown330 = Unknown14 + (index << 16);
-    D_0032ECF0.reset();
-    D_0032ECF0.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, 3);
-    D_0032ECF0.func_00168B88(Roster);
+    gRaceOpening.reset();
+    gRaceOpening.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, 3);
+    gRaceOpening.func_00168B88(Roster);
 }
 #endif
 
@@ -495,24 +495,24 @@ void tAIUnknown320C::setupRace()
     if (Unknown14 == RIVAL_RACE_FIRST) {
         tRaceRivals others[3];
         for (int i = 0; i < 3; i++) {
-            D_0032ECF0.reset();
-            D_0032ECF0.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, i);
-            others[i] = *D_0032ECF0.getRivals();
+            gRaceOpening.reset();
+            gRaceOpening.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, i);
+            others[i] = *gRaceOpening.getRivals();
         }
         for (int i = 0; i < 12; i++) {
-            D_00335658[i].UnknownC = RIVAL_NO;
+            gRivalChoices[i].UnknownC = RIVAL_NO;
             for (int j = 0; j < 3; j++) {
-                D_00335658[i].Unknown0[j] = RIVAL_FREE;
+                gRivalChoices[i].Unknown0[j] = RIVAL_FREE;
             }
             for (int j = 0; j < 3; j++) {
                 if (gRiderRecords[i].Unknown00 == Slot->Unknown14->Unknown00) {
-                    D_00335658[i].Unknown0[j] = RIVAL_NO;
+                    gRivalChoices[i].Unknown0[j] = RIVAL_NO;
                 } else {
                     for (int k = 0; k < 5; k++) {
                         if (gRiderRecords[i].Unknown00 == others[j].Riders[k]) {
-                            D_00335658[i].Unknown0[j] = RIVAL_NO;
+                            gRivalChoices[i].Unknown0[j] = RIVAL_NO;
                             for (int l = 0; l < j; l++) {
-                                D_00335658[i].Unknown0[l] = RIVAL_TAKEN;
+                                gRivalChoices[i].Unknown0[l] = RIVAL_TAKEN;
                             }
                             break;
                         }
@@ -521,9 +521,9 @@ void tAIUnknown320C::setupRace()
             }
         }
     }
-    D_0032ECF0.reset();
-    D_0032ECF0.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, Unknown14);
-    tRaceRivals* rivals = D_0032ECF0.getRivals();
+    gRaceOpening.reset();
+    gRaceOpening.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, Unknown14);
+    tRaceRivals* rivals = gRaceOpening.getRivals();
     tRiderId riders[6];
     for (int i = 0; i < 6; i++) {
         riders[i] = RIDER_COUNT;
@@ -535,13 +535,13 @@ void tAIUnknown320C::setupRace()
     riders[place] = Slot->Unknown14->Unknown00;
     if (rivals->Riders[0] != RIDER_COUNT) {
         riders[place - 1] = rivals->Riders[0];
-        D_00335658[rivals->Riders[0]].UnknownC = RIVAL_NO;
-        D_00335658[rivals->Riders[0]].Unknown0[Unknown14] = RIVAL_NO;
+        gRivalChoices[rivals->Riders[0]].UnknownC = RIVAL_NO;
+        gRivalChoices[rivals->Riders[0]].Unknown0[Unknown14] = RIVAL_NO;
     }
     if (rivals->Riders[1] != RIDER_COUNT) {
         riders[place + 1] = rivals->Riders[1];
-        D_00335658[rivals->Riders[1]].UnknownC = RIVAL_NO;
-        D_00335658[rivals->Riders[1]].Unknown0[Unknown14] = RIVAL_NO;
+        gRivalChoices[rivals->Riders[1]].UnknownC = RIVAL_NO;
+        gRivalChoices[rivals->Riders[1]].Unknown0[Unknown14] = RIVAL_NO;
     }
     for (int i = 0; i < 5; i++) {
         if (i != 0 && i != 1) {
@@ -550,8 +550,8 @@ void tAIUnknown320C::setupRace()
                 for (int j = 0; j < 6; j++) {
                     if (riders[j] == RIDER_COUNT) {
                         riders[j] = rival;
-                        D_00335658[rival].UnknownC = RIVAL_NO;
-                        D_00335658[rival].Unknown0[Unknown14] = RIVAL_NO;
+                        gRivalChoices[rival].UnknownC = RIVAL_NO;
+                        gRivalChoices[rival].Unknown0[Unknown14] = RIVAL_NO;
                         break;
                     }
                 }
@@ -560,7 +560,7 @@ void tAIUnknown320C::setupRace()
     }
     int weights[12];
     for (int i = 0; i < 12; i++) {
-        if (!D_00335658[i].UnknownC && D_00335658[i].Unknown0[Unknown14] == RIVAL_FREE) {
+        if (!gRivalChoices[i].UnknownC && gRivalChoices[i].Unknown0[Unknown14] == RIVAL_FREE) {
             weights[i] = BXrand() % 10000;
         } else {
             weights[i] = -1;
@@ -597,14 +597,14 @@ void tAIUnknown320C::setupRace()
         setupEntry(i, riders[i]);
     }
     setupRelations(Roster->Count, Roster->Entries, Slot);
-    D_0032ECF0.func_00168B88(Roster);
+    gRaceOpening.func_00168B88(Roster);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", _GLOBAL_$I$func_0016BCB0__14tAIUnknown320C);
 
 // The points for each medal, and none; the rest of the piece is zero padding.
-extern const int D_0037EE40[4] = {
+extern const int kMedalPoints[4] = {
     0xF, 0xA, 5, 0,
 };
 
@@ -613,8 +613,8 @@ INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE50);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "main/loadmodules.h"
 
-bool D_003353F0 = false;
-bool D_003353F4 = false;
+bool gPrize6Given = false;
+bool gPrize7Given = false;
 int gNumPrizes = 0;
 tAIUnknown335400 gPrizes[50] = { { 0 } };
-tRivalChoice D_00335658[12] = { { { RIVAL_NO } } };
+tRivalChoice gRivalChoices[12] = { { { RIVAL_NO } } };

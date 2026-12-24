@@ -596,7 +596,7 @@ int cUnknown346480::GetVi1()
 #endif
 
 #ifdef SKIP_ASM
-cUnknown346480 D_00346480;
+cUnknown346480 gPatchTessellator;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$func_00256188__12cAIUnknown24);

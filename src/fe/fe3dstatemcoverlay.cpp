@@ -76,14 +76,14 @@ void cFEStateMCOverlay::onCreateScreen()
     t4Vector position;
     int i;
     cFE3DWidget* widget;
-    func_00273F18(450.0f, D_003AE51C);
+    func_00273F18(450.0f, kFrontEndTweenFrames);
     if (mSave == 1) {
-        func_002720F8(0xDD5, 0x1F40, D_003AE51C);
+        func_002720F8(0xDD5, 0x1F40, kFrontEndTweenFrames);
     } else {
         if (mFileType == 0) {
-            func_002720F8(0xDD7, 0x1F40, D_003AE51C);
+            func_002720F8(0xDD7, 0x1F40, kFrontEndTweenFrames);
         } else {
-            func_002720F8(0xDD6, 0x1F40, D_003AE51C);
+            func_002720F8(0xDD6, 0x1F40, kFrontEndTweenFrames);
         }
         static_cast<cFE3DWidget*>(getButton(0x800))->setVisible(0);
     }

@@ -97,7 +97,7 @@ void tAIUnknownTable::setupStatPoints()
             PointScale[i] = extra->ScaledPoints;
             AvailablePoints[i] = static_cast<int>(PointScale[i] * 0.4f + 0.5f);
             Unknown3840[i] = AvailablePoints[i];
-            if (D_003352AC) {
+            if (gCheatMaxAttrib) {
                 AvailablePoints[i] = 0;
                 Unknown3840[i] = 0;
             }
@@ -106,7 +106,7 @@ void tAIUnknownTable::setupStatPoints()
                 MinStats[i][j] = extra->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
                 MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
-                if (D_003352AC) {
+                if (gCheatMaxAttrib) {
                     CurrentStats[i][j] = MaxStats[i][j];
                     MinStats[i][j] = MaxStats[i][j];
                 }
@@ -247,5 +247,5 @@ INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$freeReplayFile__15tAIUnknownTable
 INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$freeReplayFile__15tAIUnknownTable);
 #ifdef SKIP_ASM
 tAIUnknownTable D_0032B390; // its constructor and the colours make the initialiser
-tAIUnknown32ECA0 D_0032ECA0[5] = { { 0 } };
+tAIUnknown32ECA0 gBeatenRecords[5] = { { 0 } };
 #endif

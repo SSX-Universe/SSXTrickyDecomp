@@ -9,12 +9,12 @@ class tAIUnknownRoster;
 // alias. The constants aren't known; those here only give the range of the values that occur.
 enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into gRiderRecords; RIDER_COUNT also stands for none
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
-// Descriptive names: a record of a race's opening (an index into D_003CC028), and how the opening is shown. Enums rather
-// than ints: retail keeps the roster's ints in registers across the stores of these.
+// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how the opening is shown.
+// Enums rather than ints: retail keeps the roster's ints in registers across the stores of these.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };
-// Descriptive names: which opening is shown, who a part of an opening is played by, a key into D_0037CD70, and the
-// animation it gives.
+// Descriptive names: which opening is shown, who a part of an opening is played by, a key into kRaceSequenceAnims, and
+// the animation it gives.
 enum tRaceModeId { RACEMODE_NONE = 16 };
 enum tRacePerformer { RACEPERFORMER_NONE = 13 };
 enum tRaceSequence { RACESEQUENCE_NONE = 0x300 };
@@ -79,13 +79,14 @@ struct tAIUnknown37B390 {
     /* 0xB */ unsigned int View : 8;
 };
 
-// Where the variants of a record are in D_0032F468, and the riders of its parts (unnamed). Size 0xA.
+// Where the variants of a record are in kRaceVariantSequences, and the riders of its parts (unnamed). Size 0xA.
 struct tAIUnknown3CC028 {
     /* 0x0 */ signed char Riders[6];
     /* 0x6 */ short First;
     /* 0x8 */ short Count;
 };
-extern tAIUnknown3CC028 D_003CC028[];
+// Descriptive name: Where the variants of each race opening record start, how many there are, and their riders.
+extern tAIUnknown3CC028 gRaceRecordVariants[];
 
 // The other riders of a race's opening, RIDER_COUNT where there is none (descriptive name): retail copies the five as one.
 struct tRaceRivals {
@@ -125,6 +126,7 @@ public:
     /* 0xC8 */ int Rider;
     /* 0xCC */ char UnknownCC[4];
 };
-extern cAIUnknown32ECF0 D_0032ECF0;
+// Descriptive name: Picks the records of a race's opening.
+extern cAIUnknown32ECF0 gRaceOpening;
 
 #endif /* TU_00168360_H */

@@ -32,7 +32,8 @@ struct tHUDTable {
 };
 // Descriptive name: The places of the HUD's parts, one table for each layout.
 extern tHUDTable gHUDLayouts[];
-extern int D_003381E4; // the layout in use
+// Descriptive name: The layout of the HUD in use.
+extern int gHUDLayout; // the layout in use
 
 // How one number of the HUD is drawn: gHUDNumberScales has 14 of them. Descriptive name.
 struct tHUDScale {
@@ -112,11 +113,11 @@ public:
 
     // GCC writes the class's inline functions after the unit's static initialiser, the last one declared first.
     // Descriptive name: Returns where a part of the display is drawn.
-    tHUDEntry* getEntry(int index) { return &gHUDLayouts[D_003381E4].Entries[index]; }
+    tHUDEntry* getEntry(int index) { return &gHUDLayouts[gHUDLayout].Entries[index]; }
     // Descriptive name: Returns the layout of the display.
-    int getLayout() { return D_003381E4; }
+    int getLayout() { return gHUDLayout; }
     // Descriptive name: Sets the layout of the display.
-    void setLayout(int index) { D_003381E4 = index; }
+    void setLayout(int index) { gHUDLayout = index; }
 
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];

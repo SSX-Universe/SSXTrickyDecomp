@@ -853,11 +853,12 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", func_00224CF8__9cMusicSysPCc);
 #ifdef SKIP_ASM
-extern const char* D_0034314C; // data/config/music.inf
+// Descriptive name: The path of the music map's .INF file.
+extern const char* kpMusicMapFilename; // data/config/music.inf
 
 void cMusicSys::func_00224CF8(const char* section)
 {
-    FileParser file(D_0034314C, 0x10);
+    FileParser file(kpMusicMapFilename, 0x10);
     PlayedSongMask = 0;
     Unknown36E4 = 0;
     if (file.FindPartialSection(section)) {
@@ -1434,6 +1435,6 @@ int (*D_0034313C)() = 0;
 void (*gMusic100HzCallback)() = 0;
 void (*gMusicShutdownCallback)() = 0;
 const char* kpMusicConfigFilename = D_0039FF00;
-const char* D_0034314C = D_0039FF18;
+const char* kpMusicMapFilename = D_0039FF18;
 cMusicSys* gMusicSys = 0;
 tPathSlot gPathSlots[24] = { { 0 } };

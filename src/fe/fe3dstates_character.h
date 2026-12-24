@@ -39,10 +39,12 @@ void func_0019E840(int index, tVec4F* colour);
 // Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
 void loadTrickDefs();
 
-extern const float D_003AE520; // the scale of a menu entry's text
-extern const float D_003AE538;
-extern const float D_003AE540;
-extern int D_00348020; // the frames of the trick book's tweens
+// Descriptive name: The x of the text with the board's type.
+extern const float kBoardTypeLeft;
+// Descriptive name: The scale of the text with the board's type.
+extern const float kBoardTypeTextScale;
+// Descriptive name: How many frames the trick book's tweens take.
+extern int kTrickBookTweenFrames; // the frames of the trick book's tweens
 extern float D_00348024;
 
 // Descriptive name: the keys of the trick book's two menus. Retail reads the menu once for the three stores; this order
@@ -308,7 +310,9 @@ public:
 void func_002622C8(void* object);
 
 // The text of func_00285230's lines, one row each.
-extern unsigned short D_003D3098[20][20];
-extern char D_003D33B8[0x100];
+// Descriptive name: The numbers of the rider profile's lines as text.
+extern unsigned short gProfileLineTexts[20][20];
+// Descriptive name: The favourite venue of the rider profile as text.
+extern char gProfileVenueText[0x100];
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */

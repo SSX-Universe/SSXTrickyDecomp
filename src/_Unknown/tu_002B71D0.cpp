@@ -41,7 +41,8 @@ extern char gDeci2SendBuffer[0x10000]; // sent from here
 extern char gDeci2PacketBuffer[0x10000]; // the last whole packet
 // Descriptive name: Where the debug link receives into.
 extern char gDeci2ReceiveBuffer[0x10000]; // received into here
-extern CDeci2CopydataCommDriver* D_00403800;
+// Descriptive name: The driver that receives the DECI2 data.
+extern CDeci2CopydataCommDriver* gpDeci2Driver;
 
 // Descriptive name: Copies received data out, as much as fits.
 int readData(void* buffer, int size);
@@ -65,7 +66,7 @@ void CDeci2CopydataCommDriver::unknownSlot1()
     gDeci2State.Unknown14 = 0;
     gDeci2State.Socket = ps2sdk__sceDeci2Open(0xE001, &gDeci2State, CDeci2CopyDataDriver__DeciHandler);
     if (gDeci2State.Socket >= 0) {
-        D_00403800 = this;
+        gpDeci2Driver = this;
         SYNCTASK_add(func_002B7848, 0, 0);
     }
 }
@@ -265,10 +266,10 @@ int readData(void* buffer, int size)
     EIntr();
     if (gDeci2State.Unknown18 == 0) {
         printf("Received a data packet (size = %d bytes)\n", count);
-        D_00403800->unknownSlot5(D_00403800->unknownSlot3(static_cast<int*>(buffer), count));
+        gpDeci2Driver->unknownSlot5(gpDeci2Driver->unknownSlot3(static_cast<int*>(buffer), count));
     } else if (gDeci2State.Unknown18 == 1) {
         printf("Received a status packet (value = %d)\n", *static_cast<int*>(buffer));
-        D_00403800->unknownSlot4(static_cast<int*>(buffer), count);
+        gpDeci2Driver->unknownSlot4(static_cast<int*>(buffer), count);
     }
     return count;
 }

@@ -16,19 +16,23 @@ extern int Patch8x8_0[], Patch8x8_28[], Patch8x8_50[], Patch8x8_68[], Patch8x8_8
 extern int PatchMixed_0[], PatchMixed_28[], PatchMixed_50[], PatchMixed_68[], PatchMixed_80[], PatchMixed_180[];
 #define VU1_ADDRESS(label) (reinterpret_cast<unsigned int>(label) >> 3)
 // The entry points as MSCAL takes them, one table for each list.
-static unsigned int D_003D0F58[6] = {
+// Descriptive name: The VU1 entry points for the 4 by 4 patches.
+static unsigned int kPatch4x4Programs[6] = {
     VU1_ADDRESS(Patch4x4_50), VU1_ADDRESS(Patch4x4_0), VU1_ADDRESS(Patch4x4_80),
     VU1_ADDRESS(Patch4x4_68), VU1_ADDRESS(Patch4x4_28), VU1_ADDRESS(Patch4x4_E0)
 };
-static unsigned int D_003D0F40[6] = {
+// Descriptive name: The VU1 entry points for the 6 by 6 patches.
+static unsigned int kPatch6x6Programs[6] = {
     VU1_ADDRESS(Patch6x6_50), VU1_ADDRESS(Patch6x6_0), VU1_ADDRESS(Patch6x6_80),
     VU1_ADDRESS(Patch6x6_68), VU1_ADDRESS(Patch6x6_28), VU1_ADDRESS(Patch6x6_E0)
 };
-static unsigned int D_003D0F28[6] = {
+// Descriptive name: The VU1 entry points for the 8 by 8 patches.
+static unsigned int kPatch8x8Programs[6] = {
     VU1_ADDRESS(Patch8x8_50), VU1_ADDRESS(Patch8x8_0), VU1_ADDRESS(Patch8x8_80),
     VU1_ADDRESS(Patch8x8_68), VU1_ADDRESS(Patch8x8_28), VU1_ADDRESS(Patch8x8_E0)
 };
-static unsigned int D_003D0F10[6] = {
+// Descriptive name: The VU1 entry points for the patches of mixed size.
+static unsigned int kPatchMixedPrograms[6] = {
     VU1_ADDRESS(PatchMixed_50), VU1_ADDRESS(PatchMixed_0), VU1_ADDRESS(PatchMixed_80),
     VU1_ADDRESS(PatchMixed_68), VU1_ADDRESS(PatchMixed_28), VU1_ADDRESS(PatchMixed_180)
 };
@@ -227,19 +231,19 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
     mLists[0].NumPatches = mNum4x4Patches;
     mLists[0].Patches = m4x4Patches;
     mLists[0].Command = 3;
-    mLists[0].Programs = D_003D0F58;
+    mLists[0].Programs = kPatch4x4Programs;
     mLists[1].NumPatches = mNum6x6Patches;
     mLists[1].Patches = m6x6Patches;
     mLists[1].Command = 2;
-    mLists[1].Programs = D_003D0F40;
+    mLists[1].Programs = kPatch6x6Programs;
     mLists[2].NumPatches = mNum8x8Patches;
     mLists[2].Patches = m8x8Patches;
     mLists[2].Command = 1;
-    mLists[2].Programs = D_003D0F28;
+    mLists[2].Programs = kPatch8x8Programs;
     mLists[3].NumPatches = mNumMixedPatches;
     mLists[3].Patches = mMixedPatches;
     mLists[3].Command = 4;
-    mLists[3].Programs = D_003D0F10;
+    mLists[3].Programs = kPatchMixedPrograms;
     gfxMan->ComputeNetMatrix();
     if (mShadowsEnabled) {
         func_001DA5C8(gfxMan);

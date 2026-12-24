@@ -12,8 +12,10 @@ extern t3Vector D_003D0D80;
 extern t3Vector D_003D0D90;
 
 // The bones and the corners of the board that the shadow has to cover.
-extern const int D_00391590[6];
-extern const int D_003915A8[4];
+// Descriptive name: The bones a player's shadow has to cover.
+extern const int kShadowBones[6];
+// Descriptive name: The corners of the board a player's shadow has to cover.
+extern const int kShadowBoardCorners[4];
 extern const float D_00391458; // the largest float
 extern const float D_0039145C; // and its negative
 
@@ -83,7 +85,7 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     t4Vector p;
     int i;
     for (i = 0; i < 6; i++) {
-        p = transform(mProjMat, skelMatrices[D_00391590[i]].getOffset());
+        p = transform(mProjMat, skelMatrices[kShadowBones[i]].getOffset());
         if (p.x() < minX) {
             minX = p.x();
         }
@@ -104,7 +106,7 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
         }
     }
     for (i = 0; i < 4; i++) {
-        p = transform(mProjMat, boardCorners[D_003915A8[i]]);
+        p = transform(mProjMat, boardCorners[kShadowBoardCorners[i]]);
         if (p.x() < minX) {
             minX = p.x();
         }
@@ -244,12 +246,12 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8D88);
 INCLUDE_RODATA("_Unknown/tu_001C7E90", D_0039145C);
 
 // The bones the shadow projection reads.
-extern const int D_00391590[6] = {
+extern const int kShadowBones[6] = {
     4, 8, 0xC, 0xF, 0x12, 0,
 };
 
 // The board corners it uses.
-extern const int D_003915A8[4] = {
+extern const int kShadowBoardCorners[4] = {
     0, 1, 2, 3,
 };
 

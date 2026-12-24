@@ -12,7 +12,8 @@
 #include "render/ps2graphicsman.h"
 #include "string.h"
 
-extern const float D_003A3F68[18]; // the masses of a boarder's collision spheres
+// Descriptive name: The masses of a boarder's collision spheres.
+extern const float kBoarderSphereMasses[18]; // the masses of a boarder's collision spheres
 
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
@@ -157,12 +158,12 @@ void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& cen
     center = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     MEM_fill(inertia, 0, 9 * sizeof(float));
     for (int i = 0; i < spheres->Count; i++) {
-        mass += D_003A3F68[i];
-        center += spheres->Spheres[i].Center * D_003A3F68[i];
+        mass += kBoarderSphereMasses[i];
+        center += spheres->Spheres[i].Center * kBoarderSphereMasses[i];
     }
     center /= mass;
     for (int i = 0; i < spheres->Count; i++) {
-        float weight = D_003A3F68[i];
+        float weight = kBoarderSphereMasses[i];
         t3vect at;
         t4Vector offset = spheres->Spheres[i].Center - center;
         at = *reinterpret_cast<const t3vect*>(&offset);
@@ -180,7 +181,7 @@ void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& cen
 #endif
 
 // The masses of a boarder's collision spheres.
-extern const float D_003A3F68[18] = {
+extern const float kBoarderSphereMasses[18] = {
     4.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 4.0f, 4.0f, 2.0f, 2.0f, 2.0f, 2.0f, 3.0f, 3.0f, 3.0f,
     3.0f,
 };

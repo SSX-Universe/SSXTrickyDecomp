@@ -26,7 +26,8 @@ struct tUnknown340A20 {
 };
 
 #ifdef SKIP_ASM
-static tOverlayRecord D_003D2060; // the picture a negative index gives
+// Descriptive name: The picture a negative index gives.
+static tOverlayRecord gNoPicture; // the picture a negative index gives
 
 void func_001F9CA0(void* pictures, int file, int async);
 #endif
@@ -388,9 +389,9 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9550__14cUnknown1F8C98Pv);
 void cUnknown1F8C98::func_001F9550(void* shapes)
 {
     for (int i = 0; i < 30; i++) {
-        SHAPE* shape = SHAPE_locatez(shapes, D_00340A20[i].Name);
+        SHAPE* shape = SHAPE_locatez(shapes, kReloadedPictures[i].Name);
         if (shape) {
-            cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown1610[D_00340A20[i].Index].Unknown00, shape);
+            cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown1610[kReloadedPictures[i].Index].Unknown00, shape);
         }
     }
 }
@@ -480,7 +481,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9970__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F9970(int file, int async)
 {
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, 0x10);
         func_001F8C98(shapes);
@@ -496,7 +497,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F99F8__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F99F8(int file, int async)
 {
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9080(shapes);
@@ -512,7 +513,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9A80__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F9A80(int file, int async)
 {
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F93C8(shapes);
@@ -528,7 +529,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9B08__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F9B08(int file, int async)
 {
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9550(shapes);
@@ -544,7 +545,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9B90__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F9B90(int file, int async)
 {
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9608(shapes);
@@ -560,7 +561,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9C18__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F9C18(int file, int async)
 {
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9660(shapes);
@@ -577,7 +578,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9CA0__FPvii);
 void func_001F9CA0(void* pictures, int file, int async)
 {
     cUnknown1F8C98* self = static_cast<cUnknown1F8C98*>(pictures);
-    const tUnknown33F3B8* entry = &D_0033F3B8[file];
+    const tUnknown33F3B8* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         self->func_001F9798(shapes);
@@ -630,7 +631,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", getPicture__FPvi);
 void* getPicture(void* base, int index)
 {
     if (index < 0) {
-        return &D_003D2060;
+        return &gNoPicture;
     }
     return &static_cast<cUnknown1F8C98*>(base)->Unknown0008[index];
 }

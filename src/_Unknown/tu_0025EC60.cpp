@@ -296,9 +296,9 @@ void loadCourse(cObjUnknown346488* obj, int course)
     markLoadStep("InitMap10");
     func_00260898(&obj->Resolver.RefMan, lightmapFile);
     markLoadStep("InitMap11");
-    D_00337CE8.init();
+    gCourseResolver.init();
     if (course != -1) {
-        D_00337CE8.loadCourse(D_0032B390.Roster.Unknown31C);
+        gCourseResolver.loadCourse(D_0032B390.Roster.Unknown31C);
     }
     markLoadStep("InitMap12");
     cLightMan::TheLightMan->Init(file->NumLights);
@@ -359,7 +359,7 @@ void freeCourse(cObjUnknown346488* obj, int keepPaths)
     for (int i = 0; i < 512; i++) {
         obj->Unknown2C8[i] = -1;
     }
-    D_00337CE8.freeAll();
+    gCourseResolver.freeAll();
     char* table = reinterpret_cast<char*>(obj->Resolver.RefMan.Table);
     char* header = reinterpret_cast<char*>(obj->Resolver.RefMan.Header);
     delete[] table;

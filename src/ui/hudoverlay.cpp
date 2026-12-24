@@ -32,7 +32,8 @@
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.
 extern tHUDScale gHUDNumberScales[14];
-extern tHUDLetter D_00338198[6];
+// Descriptive name: The HUD's six letters: their entry of the layout and their two pictures.
+extern tHUDLetter kHUDLetters[6];
 
 void formatRaceTime(int time, unsigned short* out);
 void func_001A6C90(int time, unsigned short* out);
@@ -893,7 +894,7 @@ INCLUDE_ASM("ui/hudoverlay", drawPictures__11cHUDOverlayiffff);
 // Draws one view's shapes and the texts of the score events. The panel positions are the layout's, moved by the view's.
 void cHUDOverlay::drawPictures(int index, float top, float left, float width, float height)
 {
-    int layout = D_003381E4;
+    int layout = gHUDLayout;
     cBoarder* boarder = cAppMan::TheAppMan->Unknown730->func_00181D40(index)->Unknown14;
     tHUDRider* rider = &Riders[index];
     float alpha;
@@ -995,12 +996,12 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             D_00337FE8.Colour.A *= alpha;
             int count = boarder->Unknown5820.Unknown74.Unknown14;
             for (int i = 0; i < 6; i++) {
-                const tHUDEntry& entry = *getEntry(D_00338198[i].Entry);
+                const tHUDEntry& entry = *getEntry(kHUDLetters[i].Entry);
                 if (i < count) {
-                    drawPicture(D_00338198[i].OnShape, entryX + entry.X, entryY + entry.Y, entry.Flags,
+                    drawPicture(kHUDLetters[i].OnShape, entryX + entry.X, entryY + entry.Y, entry.Flags,
                                   entry.ScaleX, entry.ScaleY);
                 } else {
-                    drawPicture(D_00338198[i].OffShape, entryX + entry.X, entryY + entry.Y, entry.Flags,
+                    drawPicture(kHUDLetters[i].OffShape, entryX + entry.X, entryY + entry.Y, entry.Flags,
                                   entry.ScaleX, entry.ScaleY);
                 }
             }
@@ -1435,7 +1436,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     cBoarder* boarder = (&cAppMan::TheAppMan->Unknown730->Views[index])->Unknown14;
     cFont* font = getFont();
     float lineHeight = font->MaxCharHeight;
-    int layout = D_003381E4;
+    int layout = gHUDLayout;
     tHUDRider* rider = &Riders[index];
     float alpha;
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -1843,14 +1844,14 @@ void cHUDOverlay::func_001A6860(int index)
 {
     switch (cAppMan::TheAppMan->Unknown730->Unknown298) {
     case 1:
-        D_003381E4 = 0;
+        gHUDLayout = 0;
         break;
     case 2:
         if (!cAppMan::TheAppMan->Unknown730->func_0017F190()) {
             if (index == 0) {
-                D_003381E4 = 1;
+                gHUDLayout = 1;
             } else if (index == 1) {
-                D_003381E4 = 2;
+                gHUDLayout = 2;
             }
         }
         break;
@@ -1936,7 +1937,7 @@ tScoreColour kScoreColours[6] = {
 };
 
 // The letters: the part of the layout, and the pictures of the letter that is off and on.
-tHUDLetter D_00338198[6] = {
+tHUDLetter kHUDLetters[6] = {
     { 24, 0x19, 0x1F },
     { 25, 0x1A, 0x20 },
     { 26, 0x1B, 0x21 },
@@ -1947,4 +1948,4 @@ tHUDLetter D_00338198[6] = {
 
 // Without values, so that GCC writes them last. gHUDLayouts is in ui/overlayman.cpp.
 cPadDevice* gOverlayInputPad;
-int D_003381E4;
+int gHUDLayout;

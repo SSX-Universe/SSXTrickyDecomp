@@ -129,7 +129,7 @@ link-order position agree.
 | `tu_0017CFE0` | cBxObjNode, cBxTypeObjNode, cBxSortObjNode, cBucketMan | SSX 3 `object/objnode.cpp` (Tricky's header is `bxobjnode.h`) | same classes and logic under `Bx` names |
 | `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/ps2pad` |
 | `tu_00178240` | cCamControl, CamAnimation | none in SSX 3 | camera control and replay camera editor |
-| `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at D_00337CE8 |
+| `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at gCourseResolver |
 | `tu_00115E28` | cAIWorld | none in SSX 3 | replay table of reference-counted objects |
 | `tu_002578C0` | cWorldBoarder | SSX 3 `intersect/worldrider.cpp` (`cWorldRider`); name it `intersect/worldboarder` | same 11-slot vtable; UnTransform and GetIdealParam identical |
 | `tu_001C7810` | cSkyBoxObjNode, cModelsObjNode, cTerrainObjNode | none in SSX 3 | Tricky-only world nodes |

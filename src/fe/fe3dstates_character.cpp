@@ -93,7 +93,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->Unknown5C);
         CharacterItems[i] = item;
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setAsciiString(riderRecord(character).Unknown04);
         item->ID = i;
         menu->addEntry(item);
@@ -193,11 +193,11 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     Unknown118->setDrawLayer(3);
     group->addToEnd(Unknown118);
     Unknown11C = new ("f3boadType", 0) cFE3DWSingleLineText(this, Unknown44, cAppMan::TheAppMan->Unknown60);
-    Unknown11C->setTextScale(D_003AE540);
+    Unknown11C->setTextScale(kBoardTypeTextScale);
     Unknown11C->setDrawLayer(8);
     Unknown11C->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown11C->setShadow(1);
-    Unknown11C->setPosition(D_003AE538, 18.0f, 0.0f, 1.0f);
+    Unknown11C->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
     Unknown11C->setAsciiString(D_003AF5C8);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown11C);
     func_002742E8();
@@ -561,7 +561,7 @@ void cFE3DStateCharacterModify::onCreateScreen()
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = i;
@@ -698,7 +698,7 @@ void cFE3DStateCharacterAccept::onCreateScreen()
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->ID = i;
         menu->addEntry(item);
@@ -874,7 +874,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DMenu* menu = Unknown3C; // the state's menu
     for (int i = 0; i < 6; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(titles[i]);
         item->ID = i;
         menu->addEntry(item);
@@ -903,7 +903,7 @@ void cFE3DStateTrickBook::onCreateScreen()
         t4Vector from(1.0f, 0.5f, 0.5f, 0.8f); // the tween's first value
         t4Vector to(1.0f, 1.0f, 1.0f, 1.0f); // and its last
         portrait->setTweenStart(5, from);
-        portrait->setTween(5, to, D_00348020, 2);
+        portrait->setTween(5, to, kTrickBookTweenFrames, 2);
     }
     portrait->setEnabled(1);
     portrait->setActive(1);
@@ -1073,7 +1073,7 @@ void cFE3DStateTrickBook::onCreateScreen()
             t4Vector from(1.0f, 0.0f, 0.0f, 0.0f); // the tween's first value
             t4Vector to(1.0f, 0.5f, 0.5f, 0.8f); // and its last
             entry->setTweenStart(5, from);
-            entry->setTween(5, to, D_00348020, 1);
+            entry->setTween(5, to, kTrickBookTweenFrames, 1);
         }
         entry->setEnabled(1);
         list->addEntry(entry);
@@ -2114,13 +2114,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC60);
             if (bests.Unknown00[0].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown00[0].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[0].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown00[0].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2146,13 +2146,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC61);
             if (bests.Unknown00[1].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown00[1].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[1].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown00[1].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2178,13 +2178,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC62);
             if (bests.Unknown00[2].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown00[2].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[2].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown00[2].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2210,13 +2210,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC68);
             if (bests.Unknown6C[0].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown6C[0].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[0].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown6C[0].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2242,13 +2242,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC69);
             if (bests.Unknown6C[1].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown6C[1].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[1].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown6C[1].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2274,13 +2274,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC6A);
             if (bests.Unknown6C[2].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown6C[2].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[2].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown6C[2].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2306,13 +2306,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC6B);
             if (bests.Unknown6C[3].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown6C[3].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[3].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown6C[3].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2338,13 +2338,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC6C);
             if (bests.Unknown6C[4].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown6C[4].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[4].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown6C[4].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2370,13 +2370,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xDB2);
             if (bests.Unknown6C[5].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown6C[5].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[5].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown6C[5].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2402,13 +2402,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC63);
             if (bests.Unknown00[3].Value <= 0) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(D_003D3098[line], "%d", bests.Unknown00[3].Value);
+                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[3].Value);
                 venue->setAsciiString(trackRecord(bests.Unknown00[3].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2434,13 +2434,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC64);
             if (bests.Unknown20[0].Value <= 0.0f) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[0].Value * 100.0f), D_003D3098[line]);
+                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[0].Value * 100.0f), gProfileLineTexts[line]);
                 venue->setAsciiString(trackRecord(bests.Unknown20[0].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2466,13 +2466,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC65);
             if (bests.Unknown20[1].Value <= 0.0f) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[1].Value * 100.0f), D_003D3098[line]);
+                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[1].Value * 100.0f), gProfileLineTexts[line]);
                 venue->setAsciiString(trackRecord(bests.Unknown20[1].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2498,13 +2498,13 @@ void cFE3DStateRiderProfile::func_00285230()
             venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC66);
             if (bests.Unknown20[2].Value <= 0.0f) {
-                widenText(D_003D3098[line], "-");
+                widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[2].Value * 100.0f), D_003D3098[line]);
+                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[2].Value * 100.0f), gProfileLineTexts[line]);
                 venue->setAsciiString(trackRecord(bests.Unknown20[2].Track).Unknown04);
             }
-            value->setText(D_003D3098[line++]);
+            value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setTextScale(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->setShadow(0);
@@ -2535,8 +2535,8 @@ void cFE3DStateRiderProfile::func_00285230()
             }
         }
         if (favourite != 13) {
-            sprintf(D_003D33B8, "%s (%d)", trackRecord(favourite).Unknown04, most);
-            venue->setAsciiString(D_003D33B8);
+            sprintf(gProfileVenueText, "%s (%d)", trackRecord(favourite).Unknown04, most);
+            venue->setAsciiString(gProfileVenueText);
         } else {
             venue->setAsciiString("---");
         }
@@ -2580,7 +2580,7 @@ void cFE3DStateRiderProfile::onCreateScreen()
     for (int i = 0; i < 5; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->ID = i;
         menu->addEntry(item);
@@ -2785,7 +2785,7 @@ void cFE3DStateHintBook::onCreateScreen()
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
         item->ID = i;
         menu->addEntry(item);
@@ -2837,7 +2837,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
         item->ID = i;
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         menu->addEntry(item);
         item->setAsciiString(riderBoard(character->getRider(), i).Unknown00);
         item->setEnabled(character->func_00267C70(player, i));
@@ -2884,11 +2884,11 @@ void cFE3DStateCustomBoard::onCreateScreen()
     }
     func_002755E8(D_00348024);
     Unknown88 = new ("f3boadType", 0) cFE3DWSingleLineText(this, Unknown44, cAppMan::TheAppMan->Unknown60);
-    Unknown88->setTextScale(D_003AE540);
+    Unknown88->setTextScale(kBoardTypeTextScale);
     Unknown88->Unknown70 = 8;
     Unknown88->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown88->setShadow(1);
-    Unknown88->setPosition(D_003AE538, 18.0f, 0.0f, 1.0f);
+    Unknown88->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown88);
     func_002742E8();
     setBackFade(0);
@@ -3014,7 +3014,7 @@ void cFE3DStateCustomBody::onCreateScreen()
     for (int i = 0; i < 7; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
-        item->setTextScale(D_003AE520);
+        item->setTextScale(kMenuTextScale);
         item->ID = i;
         menu->addEntry(item);
         item->setAsciiString(characterOutfit(character->getRider(), i).Name);
@@ -3306,5 +3306,5 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028F1D0);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028F220);
 
-int D_00348020 = 30; // the frames of the trick book's tweens
+int kTrickBookTweenFrames = 30; // the frames of the trick book's tweens
 float D_00348024 = 120.0f;

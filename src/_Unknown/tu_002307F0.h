@@ -62,9 +62,13 @@ void fSinCos(float angle, float* sine, float* cosine);
 
 // Descriptive name: How near a camera must be for a rider's speech to be heard.
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
-extern const int D_003A2750[10];
-extern const int D_003A3528[24][10]; // the chance (of 1024) of each kind of line, for each of ten levels of talkativeness
-extern const int D_003A38E8[3]; // the points a trick needs for each kind of remark
+// Descriptive name: The bit that says each point distribution line.
+extern const int kPointDistributionBits[10];
+// Descriptive name: The chance out of 1024 of each kind of line, for each level of talkativeness.
+// the chance (of 1024) of each kind of line, for each of ten levels of talkativeness
+extern const int kLineChances[24][10];
+// Descriptive name: The points a trick needs for each kind of remark.
+extern const int kTrickRemarkPoints[3]; // the points a trick needs for each kind of remark
 // Descriptive name: The path of the narrator's script file.
 extern const char* kpNarratorScriptFilename; // the narrator's script file
 

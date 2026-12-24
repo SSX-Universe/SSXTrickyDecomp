@@ -422,8 +422,10 @@ inline const tBoardInfo& riderBoard(int rider, int board)
     return gBoardInfo[rider][board];
 }
 
-extern int D_003352AC;
-extern int D_003352A0;
+// Descriptive name: Set by the cheat that gives full attributes.
+extern int gCheatMaxAttrib;
+// Descriptive name: Set by the cheat that unlocks everything.
+extern int gCheatUnlockAll;
 int func_002CE04C(const void* data, int size); // a checksum of the bytes
 // Descriptive name: how many entries a page of the book has: five.
 int getPageSize(int count);
