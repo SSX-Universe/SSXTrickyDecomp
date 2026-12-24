@@ -92,7 +92,7 @@ public:
 // Keeps an instance that is out of use.
 class cDeadNode : public cControllerNode {
 public:
-    cDeadNode(tInstanceRecord* inst, int flag);
+    cDeadNode(tInstanceRecord* inst, int stopped);
     virtual ~cDeadNode();
     virtual void expire(const bool runscript) {}
     virtual void loseFocus() {}

@@ -7,6 +7,9 @@
 #include "object/animrecord.h"
 #include "replay/recordheader.h"
 
+// Descriptive name: what an animation can move, each one a bit of tAnimRecord::m_ChannelMask.
+enum { NUM_ANIM_CHANNELS = 16 };
+
 // Small methods over the segment and channel records.
 class cAnimSegment : public tSegmentRecord {
 public:
@@ -34,13 +37,13 @@ public:
 
 // A frame of an animation. Only the header and Seg go to the replay; the values are worked out again.
 // Descriptive name: the size of that part.
-#define ANIM_FRAME_REPLAY_SIZE (sizeof(cReplayRecordHeader) + 16 * sizeof(int))
+#define ANIM_FRAME_REPLAY_SIZE (sizeof(cReplayRecordHeader) + NUM_ANIM_CHANNELS * sizeof(int))
 
 class cAnimFrameState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Seg[16]; // each active channel's current segment
+    /* 0x08 */ int Seg[NUM_ANIM_CHANNELS]; // each active channel's current segment
     /* 0x48 */ const tAnimRecord* AnimRecord;
-    /* 0x4C */ float Vals[16];
+    /* 0x4C */ float Vals[NUM_ANIM_CHANNELS];
 };
 
 // The values of one animation at a time.

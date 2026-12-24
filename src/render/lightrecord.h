@@ -25,7 +25,7 @@ enum tLightFlags {
 struct tLightRecord {
     /* 0x00 */ eNEWLightType m_eLightType;
     /* 0x04 */ unsigned int m_iFlags;
-    /* 0x08 */ float Unknown08; // a factor of the colour
+    /* 0x08 */ float ColourScale; // descriptive name: a factor of the colour
     /* 0x0C */ char Unknown0C[4];
     /* 0x10 */ t3Vector Colour;
     /* 0x1C */ t3Vector m_fvDirection;

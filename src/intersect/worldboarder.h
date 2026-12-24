@@ -12,6 +12,9 @@ struct tBoarderSphere {
     /* 0x14 */ int Unknown14[3];
 };
 
+// Descriptive name.
+enum { NUM_BOARDER_SPHERES = 18 };
+
 // The collision spheres of a boarder (SSX 3's cRiderSphereTree under Tricky's rename; the class has no RTTI, so the
 // name is a guess). Size 0x270.
 class cBoarderSphereTree {
@@ -21,7 +24,7 @@ public:
     ~cBoarderSphereTree();
     void setSphMask(unsigned int mask) { sphMask = mask; }
     cBoarderSphereTree& operator=(const cBoarderSphereTree& other);
-    // Descriptive name: Clears the 18 body spheres and sets their radii.
+    // Descriptive name: Clears the body spheres and sets their radii.
     void init(float size);
     // Descriptive name: Stores the pointer to the bone matrices.
     void setBones(t4Matrix* bones);
@@ -50,7 +53,7 @@ public:
     /* 0x24 */ unsigned int sphMask; // a bit for each active sphere
     /* 0x28 */ int Count;
     /* 0x2C */ int Unknown2C;
-    /* 0x30 */ tBoarderSphere Spheres[18];
+    /* 0x30 */ tBoarderSphere Spheres[NUM_BOARDER_SPHERES];
 };
 
 // A boarder's collision spheres as a world intersection shape (RTTI name; SSX 3's cWorldRider in

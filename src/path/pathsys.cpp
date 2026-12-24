@@ -31,16 +31,16 @@ void cPathSys::loadPaths(const char* fileName)
     Data = data;
     int value;
     pathREAD_tInt32(&value, data);
-    data += 4;
+    data += sizeof(int);
     pathREAD_tInt32(&value, data);
-    data += 4;
+    data += sizeof(int);
     int numBlocks = value;
     for (int i = 0; i < numBlocks; i++) {
         pathREAD_tInt32(&value, data);
-        data += 4;
+        data += sizeof(int);
         int type = value;
         pathREAD_tInt32(&value, data);
-        data += 4;
+        data += sizeof(int);
         int size = value;
         if (type == kPathFileBlock_AIPaths) {
             loadAIPaths(data);
@@ -201,11 +201,11 @@ int cPathSys::loadTrackPaths(char* data)
     char* start = data;
     int count;
     pathREAD_tInt32(&count, data);
-    data += 4;
+    data += sizeof(int);
     NumTrackPaths = count;
     TrackPaths = new ("EventPaths", 0) cEventPath[count];
     pathREAD_tInt32(&count, data);
-    data += 4;
+    data += sizeof(int);
     MainPath = &TrackPaths[count];
     for (int i = 0; i < NumTrackPaths; i++) {
         data += TrackPaths[i].initPath(data);
@@ -222,15 +222,15 @@ int cPathSys::loadAIPaths(char* data)
     char* start = data;
     int count;
     pathREAD_tInt32(&count, data);
-    data += 4;
+    data += sizeof(int);
     NumAIPaths = count;
     pathREAD_tInt32(&count, data);
-    data += 4;
+    data += sizeof(int);
     int starts = count;
     AIPaths = new ("AIPaths", 0) cAIPath[NumAIPaths];
     for (int i = 0; i < starts; i++) {
         pathREAD_tInt32(&count, data);
-        data += 4;
+        data += sizeof(int);
         StartPaths[i] = &AIPaths[count];
     }
     for (int i = 0; i < NumAIPaths; i++) {

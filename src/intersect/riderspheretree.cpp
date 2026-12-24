@@ -15,7 +15,7 @@
 #include "intersect/treedef.h"
 
 // Descriptive name: The masses of a boarder's collision spheres.
-extern const float kBoarderSphereMasses[18]; // the masses of a boarder's collision spheres
+extern const float kBoarderSphereMasses[18];
 #endif
 
 INCLUDE_ASM("intersect/riderspheretree", __18cBoarderSphereTree);
@@ -39,7 +39,7 @@ INCLUDE_ASM("intersect/riderspheretree", init__18cBoarderSphereTreef);
 void cBoarderSphereTree::init(float size)
 {
     sphMask = 0xFFFFFFFF;
-    Count = 18;
+    Count = NUM_BOARDER_SPHERES;
     MEM_fill(Spheres, 0, sizeof(Spheres));
     Spheres[0].Radius = 25.0f;
     Spheres[1].Radius = 20.0f;
@@ -73,7 +73,7 @@ void cBoarderSphereTree::setBones(t4Matrix* bones)
 
 INCLUDE_ASM("intersect/riderspheretree", __as__18cBoarderSphereTreeRC18cBoarderSphereTree);
 #ifdef SKIP_ASM
-// Copies the bounding sphere and all 18 spheres.
+// Copies the bounding sphere and all the others.
 cBoarderSphereTree& cBoarderSphereTree::operator=(const cBoarderSphereTree& other)
 {
     Bones = other.Bones;
@@ -95,22 +95,23 @@ cBoarderSphereTree::~cBoarderSphereTree()
 
 INCLUDE_ASM("intersect/riderspheretree", Update__18cBoarderSphereTree);
 #ifdef SKIP_ASM
-// Moves the spheres to the bones; the last four lie on the line through spheres 12 and 13.
+// Moves the spheres to the joints of the skeleton (tRiderJoint has their names); the last four lie on the line through the
+// two feet, along the board.
 void cBoarderSphereTree::Update()
 {
     Spheres[0].Center = getMatrixPosition(Bones[2]);
-    Spheres[1].Center = getMatrixPosition(Bones[4]);
-    Spheres[2].Center = getMatrixPosition(Bones[6]);
+    Spheres[1].Center = getMatrixPosition(Bones[4]);  // the head
+    Spheres[2].Center = getMatrixPosition(Bones[6]);  // the elbows
     Spheres[3].Center = getMatrixPosition(Bones[10]);
-    Spheres[4].Center = getMatrixPosition(Bones[7]);
+    Spheres[4].Center = getMatrixPosition(Bones[7]);  // the wrists
     Spheres[5].Center = getMatrixPosition(Bones[11]);
-    Spheres[6].Center = getMatrixPosition(Bones[8]);
+    Spheres[6].Center = getMatrixPosition(Bones[8]);  // the hands
     Spheres[7].Center = getMatrixPosition(Bones[12]);
     Spheres[8].Center = getMatrixPosition(Bones[13]);
     Spheres[9].Center = getMatrixPosition(Bones[16]);
     Spheres[10].Center = getMatrixPosition(Bones[14]);
     Spheres[11].Center = getMatrixPosition(Bones[17]);
-    Spheres[12].Center = getMatrixPosition(Bones[15]);
+    Spheres[12].Center = getMatrixPosition(Bones[15]); // the feet
     Spheres[13].Center = getMatrixPosition(Bones[18]);
     boundCen = 0.5f * (Spheres[8].Center + Spheres[9].Center);
     t4Vector direction = !(Spheres[12].Center - Spheres[13].Center);

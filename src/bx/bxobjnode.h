@@ -119,13 +119,14 @@ public:
     /* 0x08 */ // vtable pointer
 };
 
-// Descriptive names: the buckets of gBucketMan, after the nodes cGame puts there. They are updated and drawn in turn. 4 and 10
-// stay empty in a race.
+// Descriptive names: the buckets of gBucketMan, after the nodes cGame puts there. They are updated and drawn in turn. 10 stays
+// empty in a race.
 enum tBucket {
     kBucket_Background = 0, // the sky and the terrain
     kBucket_Models = 1, // the course's models, the lens flares and the fog
     kBucket_Effects = 2, // particles, falling snow and videos, but also cAIWorld
     kBucket_Objects = 3, // the nodes that move the course's objects
+    kBucket_Emitters = 4, // the particles that scripts start on the course's objects
     kBucket_PreAI = 5,
     kBucket_Lesson = 6,
     kBucket_AI = 7,

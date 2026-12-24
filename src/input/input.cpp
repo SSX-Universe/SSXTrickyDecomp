@@ -34,7 +34,7 @@ INCLUDE_ASM("input/input", checkAny__6cInputi);
 bool cInput::checkAny(int index)
 {
     if (Buttons[index] == PAD_NONE) {
-        return 0;
+        return false;
     }
     return (Pad->Buttons & Buttons[index]) != 0;
 }
@@ -53,7 +53,7 @@ INCLUDE_ASM("input/input", checkAnyPressed__6cInputi);
 bool cInput::checkAnyPressed(int index)
 {
     if (Buttons[index] == PAD_NONE) {
-        return 0;
+        return false;
     }
     return (Pad->Buttons & ~Pad->LastButtons & Buttons[index]) != 0;
 }
@@ -66,6 +66,7 @@ float cInput::readAxis(int index)
 {
     unsigned int inputs = Axes[index].Inputs;
     float value = 0.0f;
+    const float kDeadZone = 0.38046828f; // descriptive name
 
     if (inputs & ANALOG_PAD_ALL) {
         value = -((inputs & ANALOG_ALL_X) ? Pad->DirectionX : Pad->DirectionY);
@@ -77,7 +78,7 @@ float cInput::readAxis(int index)
         value = -((inputs & ANALOG_ALL_X) ? Pad->RightStickX : Pad->RightStickY);
     }
     if (((inputs & ANALOG_ALL_POS) && value < 0.0f) || ((inputs & ANALOG_ALL_NEG) && value > 0.0f)
-        || 0.38046828f > EA::Math::fAbs(value)) {
+        || kDeadZone > EA::Math::fAbs(value)) {
         value = 0.0f;
     } else if (Axes[index].Inverted) {
         value = -value;
@@ -110,6 +111,20 @@ int cPadConfigParser::loadFile(int index)
 
 INCLUDE_ASM("input/input", parse__16cPadConfigParser);
 #ifdef SKIP_ASM
+// Descriptive name: reads a list; add takes the two texts of each entry.
+#define READ_LIST(name, add, format, first, second)            \
+    if (findEntry(name)) {                                     \
+        while (!isAtEnd() && skipSpace()) {                    \
+            if (sscanf(Text, format, first, second) == 2) {    \
+                add(first, second);                            \
+            }                                                  \
+            if (!nextLine()) {                                 \
+                break;                                         \
+            }                                                  \
+        }                                                      \
+    }
+
+// An entry is { name, (first), (second); the name is skipped.
 void cPadConfigParser::parse()
 {
     char first[0x50];
@@ -118,36 +133,9 @@ void cPadConfigParser::parse()
     NumBools = 0;
     NumBoolGrabs = 0;
     NumAnalogs = 0;
-    if (findEntry("IS_BOOL")) {
-        while (!isAtEnd() && skipSpace()) {
-            if (sscanf(Text, format, first, second) == 2) {
-                addBool(first, second);
-            }
-            if (!nextLine()) {
-                break;
-            }
-        }
-    }
-    if (findEntry("IS_BOOLGRAB")) {
-        while (!isAtEnd() && skipSpace()) {
-            if (sscanf(Text, format, first, second) == 2) {
-                addBoolGrab(first, second);
-            }
-            if (!nextLine()) {
-                break;
-            }
-        }
-    }
-    if (findEntry("IS_ANALOG")) {
-        while (!isAtEnd() && skipSpace()) {
-            if (sscanf(Text, format, first, second) == 2) {
-                addAnalog(first, second);
-            }
-            if (!nextLine()) {
-                break;
-            }
-        }
-    }
+    READ_LIST("IS_BOOL", addBool, format, first, second);
+    READ_LIST("IS_BOOLGRAB", addBoolGrab, format, first, second);
+    READ_LIST("IS_ANALOG", addAnalog, format, first, second);
 }
 #endif
 
@@ -182,14 +170,14 @@ INCLUDE_ASM("input/input", parseButtons__16cPadConfigParserPCc);
 int cPadConfigParser::parseButtons(const char* names)
 {
     int mask = 0;
-    while (*names != 0) {
+    while (*names != '\0') {
         int i = 0;
         for (; i < NUM_PAD_BUTTON_NAMES; i++) {
             int length = libc__strlen(kPadButtonNames[i].Name);
             int available = libc__strlen(names);
             const char* end = names + (length < available ? length : available);
             if (libc__strncmp(names, kPadButtonNames[i].Name, length) == 0
-                && (*end == 0 || *end == ' ' || *end == '|' || *end == '\t')) {
+                && (*end == '\0' || *end == ' ' || *end == '|' || *end == '\t')) {
                 mask |= kPadButtonNames[i].Mask;
                 names += length;
                 break;
@@ -198,7 +186,7 @@ int cPadConfigParser::parseButtons(const char* names)
         if (i >= NUM_PAD_BUTTON_NAMES) {
             return mask;
         }
-        while (*names != 0 && (*names == ' ' || *names == '|' || *names == '\t')) {
+        while (*names != '\0' && (*names == ' ' || *names == '|' || *names == '\t')) {
             names++;
         }
     }
@@ -290,7 +278,7 @@ int cPadConfigParser::skipSpace()
     if (Remaining <= 0) {
         return 0;
     }
-    while (*Text != 0 && *Text <= ' ' && Remaining > 0) {
+    while (*Text != '\0' && *Text <= ' ' && Remaining > 0) {
         Remaining--;
         Text++;
     }
@@ -350,11 +338,11 @@ int cPadConfigParser::nextLine()
     if (Remaining <= 0) {
         return 0;
     }
-    while (*Text != 0 && *Text != '\n' && Remaining > 0) {
+    while (*Text != '\0' && *Text != '\n' && Remaining > 0) {
         Remaining--;
         Text++;
     }
-    if (*Text != 0) {
+    if (*Text != '\0') {
         Remaining--;
         Text++;
     }

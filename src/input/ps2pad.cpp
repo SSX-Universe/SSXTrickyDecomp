@@ -100,7 +100,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         break;
     case kPadSetup_SetMode:
         if (IsDualShock2 != WantAnalog && (LockMode || !Reconnecting)) {
-            int lock = LockMode ? 3 : 2;
+            int lock = LockMode ? 3 : 2; // 3 keeps the player from changing the mode on the pad
             int mode = 0;
             if (WantAnalog) {
                 mode = 1;
