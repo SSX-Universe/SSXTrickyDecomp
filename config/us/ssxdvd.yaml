@@ -123,9 +123,7 @@ segments:
       - [0x17828, cpp, ai/boarder]  # descriptive
       - [0x24a88, cpp, ai/airpredictor]
       - [0x24fc8, cpp, ai/boardercollide]  # descriptive
-      - [0x27948, cpp, _Unknown/tu_00126948]
-      - [0x27fc0, cpp, _Unknown/tu_00126FC0]
-      - [0x28298, cpp, _Unknown/tu_00127298]
+      - [0x27948, cpp, ai/boardercontrol]  # descriptive
       - [0x29470, cpp, ai/boarderground]  # descriptive
       - [0x2d0e8, cpp, ai/boarderrender]  # descriptive
       - [0x381e0, cpp, ai/cmpturn]
@@ -695,7 +693,7 @@ segments:
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]
       - [0x269528, .rodata, ai/boardercollide]
-      - [0x269be0, .rodata, _Unknown/tu_00126FC0]
+      - [0x269be0, .rodata, ai/boardercontrol]
       - [0x26a3b0, .rodata, ai/boarderground]
       - [0x26aa40, rodata]  # 16 zero bytes, nothing reads them
       - [0x26aa50, .rodata, ai/boarderrender]

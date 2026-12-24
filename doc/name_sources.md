@@ -638,3 +638,9 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00105BC0` | `src/ai/control/gatecontrol` | real | joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol |
 | `tu_00115100` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
 | `tu_00115A30` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
+| `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |

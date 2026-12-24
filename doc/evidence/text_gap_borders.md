@@ -38,8 +38,8 @@ from splat's empty functions and are no evidence of a file.
 | 1166F0-116828 | `ai/boardersound` | static initialiser 0x1165C8; type info 0x1166A0 end the file before it | - |
 | 123A88-123FC8 | `ai/airpredictor` | type info 0x123A48 (18); per-file copy of __builtin_delete 0x123238 end the file before it | - |
 | 123FC8-126948 | `ai/boardercollide` (joined 2026-12-24) | static initialiser 0x123F48 ends the file before it | - |
-| 126948-126FC0 | `_Unknown/tu_00126948` | static initialiser 0x126888; per-file inline copy 0x126918 end the file before it | `_Unknown/tu_00126FC0` |
-| 127298-128470 | `_Unknown/tu_00127298` | none: it starts where the unit before ends | `_Unknown/tu_00126FC0` |
+| 126948-126FC0 | `ai/boardercontrol` | static initialiser 0x126888; per-file inline copy 0x126918 end the file before it | `ai/boardercontrol` |
+| 127298-128470 | `ai/boardercontrol` | none: it starts where the unit before ends | `ai/boardercontrol` |
 | 128470-12C0E8 | `ai/boarderground` | static initialiser 0x1283F0 ends the file before it | - |
 | 12C0E8-132648 | `ai/boarderrender` (start; `_Unknown/tu_0012C0E8` until the join of 2026-12-24) | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | - |
 | 1371E0-138210 | `ai/cmpturn` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
