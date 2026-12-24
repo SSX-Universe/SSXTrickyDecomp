@@ -663,7 +663,6 @@ INCLUDE_ASM("sound/bxaudio", FrontEndPurge__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::FrontEndPurge()
 {
-    int bank = 0;
     SPEECH_Deinit();
     MUSIC_Stop();
     SetAudioUpdateState(DEFAULT_UPDATE);
@@ -671,12 +670,11 @@ void cBXAudio::FrontEndPurge()
     ASYNCSYS_DeInit();
     MONITOR_DestroyAll();
     BANKMONITOR_DestroyAll();
-    do {
-        if (bank != 13) {
+    for (int bank = 0; bank < 14; bank++) {
+        if (bank != SOUND_BANK_LOADING) {
             BANK_UnLoad(bank);
         }
-        bank++;
-    } while (bank < 14);
+    }
     if (ScriptSpeechReady) {
         PurgeScriptSpeech();
     }
@@ -1220,19 +1218,16 @@ void cBXAudio::InGameDeInit()
             UpdateAudio(1, 1.0f / 60.0f);
         }
     }
-    int bank = 0;
-    do {
-        if (bank != 13) {
+    int bank;
+    for (bank = 0; bank < 14; bank++) {
+        if (bank != SOUND_BANK_LOADING) {
             BANK_UnLoad(bank);
         }
-        bank++;
-    } while (bank < 14);
+    }
     BANK_DeallocMem(SOUND_BANK_SWAP);
-    bank = 1;
-    do {
-        BANK_UnshareBank(bank + 8);
-        bank++;
-    } while (bank < 4);
+    for (bank = 1; bank < 4; bank++) {
+        BANK_UnshareBank(SOUND_BANK_MUSIC + bank);
+    }
     BANK_DeallocMem(SOUND_BANK_MUSIC);
     BANK_UnLoad(SOUND_BANK_MAIN);
     ASYNCSYS_DeInit();

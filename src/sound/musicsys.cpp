@@ -1088,10 +1088,8 @@ void cMusicSys::MUSIC_SelectSong(int count)
 {
     CurrentSong = -1;
     MUSIC_NextSong();
-    if (count > 0) {
-        do {
-            MUSIC_NextSong();
-        } while (--count);
+    for (int i = 0; i < count; i++) {
+        MUSIC_NextSong();
     }
 }
 #endif

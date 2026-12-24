@@ -1046,14 +1046,12 @@ void cPS2GraphicsMan::InitNodeLists()
     ListCounts[0] = 0;
     ListCounts[1] = 0;
     ListCounts[2] = 0;
-    int i = 0;
-    do {
+    for (int i = 0; i < 64; i++) {
         Nodes[i].ListIndex = GRAPHICSLIST_NONE;
         Nodes[i].Object = 0;
         Nodes[i].LastFrame = 0;
         AddNode(&Nodes[i], GRAPHICSLIST_FREE);
-        i++;
-    } while (i < 64);
+    }
 }
 #endif
 
@@ -1100,10 +1098,7 @@ void cPS2GraphicsMan::DeleteQueuedObjects(int force)
         return;
     }
     tGraphicsNode* iter = ListHeads[GRAPHICSLIST_DELETED];
-    if (iter == 0) {
-        return;
-    }
-    do {
+    while (iter != 0) {
         tGraphicsNode* node = iter;
         iter = iter->Next;
         if (force || node->LastFrame + 2 <= static_cast<unsigned int>(FrameCount)) {
@@ -1112,7 +1107,7 @@ void cPS2GraphicsMan::DeleteQueuedObjects(int force)
             node->LastFrame = 0;
             AddNode(node, GRAPHICSLIST_FREE);
         }
-    } while (iter != 0);
+    }
 }
 #endif
 

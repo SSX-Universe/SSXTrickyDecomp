@@ -184,12 +184,8 @@ char* FileParser::GetName()
 {
     int i = 0;
     SkipSpace();
-    char c = *mCursor;
-    if (c != 0 && c != ' ' && c != '\t' && c != '\n' && c != '\r') {
-        do {
-            mKey[i++] = GetChar();
-            c = *mCursor;
-        } while (c != 0 && c != ' ' && c != '\t' && c != '\n' && c != '\r');
+    while (*mCursor != 0 && *mCursor != ' ' && *mCursor != '\t' && *mCursor != '\n' && *mCursor != '\r') {
+        mKey[i++] = GetChar();
     }
     mKey[i] = 0;
     return mKey;
