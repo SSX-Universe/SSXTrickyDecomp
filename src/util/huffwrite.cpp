@@ -891,8 +891,8 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
         }
 
         // Nothing reads curpc, but retail keeps it: without it the function drops from 99.96 to 98.1%.
-        if (((int) bptr1- (int) EC->buffer) >= (int)(EC->plen+curpc)) {
-            curpc = (int) bptr1 - (int) EC->buffer - EC->plen;
+        if ((bptr1 - EC->buffer) >= (int)(EC->plen+curpc)) {
+            curpc = bptr1 - EC->buffer - EC->plen;
         }
     }
 

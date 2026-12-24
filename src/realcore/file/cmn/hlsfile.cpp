@@ -128,7 +128,7 @@ void* FILE_loadz(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    return (void*)FILESYS_atomic(loadfileatom, func_002CEBB0(name), sync_priority, &req);
+    return reinterpret_cast<void*>(FILESYS_atomic(loadfileatom, func_002CEBB0(name), sync_priority, &req));
 }
 #endif
 
@@ -156,7 +156,7 @@ int loadfilesizeatom(int priority, void* data)
     FILESYS_readsync(handle, 0, buffer, size, pri);
     FILESYS_closesync(handle, pri);
     req->parm = size;
-    return (int)buffer;
+    return reinterpret_cast<int>(buffer);
 }
 #endif
 
@@ -169,7 +169,7 @@ void* FILE_loadsize(const char* name, int* size, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), sync_priority, &req);
+    buffer = reinterpret_cast<void*>(FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), sync_priority, &req));
     if (size != 0) {
         *size = req.parm;
     }
@@ -186,7 +186,7 @@ void* FILE_loadsizez(const char* name, int* size, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), sync_priority, &req);
+    buffer = reinterpret_cast<void*>(FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), sync_priority, &req));
     if (size != 0) {
         *size = req.parm;
     }
@@ -348,7 +348,7 @@ void* FILE_loadbigheader(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), sync_priority, &req);
+    return reinterpret_cast<void*>(FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), sync_priority, &req));
 }
 #endif
 
@@ -360,7 +360,7 @@ void* FILE_loadbigheaderz(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), sync_priority, &req);
+    return reinterpret_cast<void*>(FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), sync_priority, &req));
 }
 #endif
 

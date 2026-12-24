@@ -211,7 +211,7 @@ static inline void NextStep(tCdRead* read, int count)
         read->Sectors = 1;
         gDiscState.Flags |= 1;
         read->Chunk = count;
-    } else if ((int)read->Dest & 0x3F) {
+    } else if (reinterpret_cast<int>(read->Dest) & 0x3F) {
         read->Sectors = 1;
         gDiscState.Flags |= 1;
         read->Chunk = 0x800;
@@ -255,7 +255,7 @@ void CDVD_readerthread(void*)
                 read->Chunk = read->Remaining;
                 gDiscState.Flags |= 1;
                 read->Sectors = 1;
-            } else if ((int)read->Dest & 0x3F) {
+            } else if (reinterpret_cast<int>(read->Dest) & 0x3F) {
                 read->Chunk = 0x800;
                 gDiscState.Flags |= 1;
                 read->Sectors = 1;

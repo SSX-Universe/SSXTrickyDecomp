@@ -186,8 +186,8 @@ void SNDDRV_sprsave(void)
     SndDrvPs2.UnknownB3C[4] = *(volatile int*)0x1000D430;
     SndDrvPs2.UnknownB3C[5] = *(volatile int*)0x1000D480;
     SndDrvPs2.UnknownB3C[6] = *(volatile int*)0x1000D420;
-    SNDDRV_dmafromspr(sndgs.sso.set.fastramaddr, (int)SndDrvPs2.pscratchsave, SndDrvPs2.fastramsize >> 4,
-                      0x10000);
+    SNDDRV_dmafromspr(sndgs.sso.set.fastramaddr, reinterpret_cast<int>(SndDrvPs2.pscratchsave),
+                      SndDrvPs2.fastramsize >> 4, 0x10000);
 }
 #endif
 
@@ -196,7 +196,8 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprrestore);
 // Puts back what SNDDRV_sprsave saved.
 void SNDDRV_sprrestore(void)
 {
-    SNDDRV_dmatospr((int)SndDrvPs2.pscratchsave, sndgs.sso.set.fastramaddr, SndDrvPs2.fastramsize >> 4, 0x10000);
+    SNDDRV_dmatospr(reinterpret_cast<int>(SndDrvPs2.pscratchsave), sndgs.sso.set.fastramaddr,
+                    SndDrvPs2.fastramsize >> 4, 0x10000);
     *(volatile int*)0x1000D010 = SndDrvPs2.UnknownB3C[0];
     *(volatile int*)0x1000D080 = SndDrvPs2.UnknownB3C[1];
     *(volatile int*)0x1000D020 = SndDrvPs2.UnknownB3C[2];
@@ -494,7 +495,7 @@ void SNDDRV_initpacketbuffer(void)
     int channels;
     int i;
 
-    SndDrvPs2.ppacketbuf = (char*)((int)snddrvcmdbuffer | 0x20000000);
+    SndDrvPs2.ppacketbuf = reinterpret_cast<char*>(reinterpret_cast<int>(snddrvcmdbuffer) | 0x20000000);
     memset(SndDrvPs2.ppacketbuf, 0, 0x2C00);
     length = samples = (sndgs.sso.set.outputrate << 9) / 48000;
     SndDrvPs2.packetbufused = 0;
@@ -551,7 +552,7 @@ void SNDDRV_initpacketbuffer(void)
     *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 7;
     SndDrvPs2.packetbufused += 0x10;
     SndDrvPs2.ppackethdr[1] = SndDrvPs2.packetbufused;
-    SndDrvPs2.transfer.data = (unsigned int)snddrvcmdbuffer;
+    SndDrvPs2.transfer.data = reinterpret_cast<unsigned int>(snddrvcmdbuffer);
     SndDrvPs2.transfer.mode = 0;
     SndDrvPs2.transfer.size = SndDrvPs2.packetbufused;
 }
@@ -579,7 +580,7 @@ void SNDDRV_thread(void* arg)
                 SNDDRV_sprsave();
             }
             SNDDRV_vu0save(snddrvvu0save);
-            snddtsencode((int*)SndDrvPs2.UnknownAF8, (int)SndDrvPs2.pdtsout, SndDrvPs2.pdtswork);
+            snddtsencode(SndDrvPs2.UnknownAF8, reinterpret_cast<int>(SndDrvPs2.pdtsout), SndDrvPs2.pdtswork);
             SNDDRV_vu0restore(snddrvvu0save);
             if (SndDrvPs2.fastramsize != 0) {
                 SNDDRV_sprrestore();
@@ -636,7 +637,7 @@ int SNDPLATFORM_init()
         }
         if (sndgs.sso.set.fastramaddr != 0 && workSize < sndgs.sso.set.fastramsize) {
             SndDrvPs2.pdtsstate = (char*)SNDMEMI_allocz(stateSize);
-            SndDrvPs2.pdtswork = (char*)sndgs.sso.set.fastramaddr;
+            SndDrvPs2.pdtswork = reinterpret_cast<char*>(sndgs.sso.set.fastramaddr);
             SndDrvPs2.fastramsize = workSize;
         } else {
             SndDrvPs2.pdtsstate = (char*)SNDMEMI_allocz(stateSize + workSize);
@@ -1111,7 +1112,7 @@ void SNDDRV_setupiopfx(int type)
         SndDrvPs2.UnknownB1C[1] = 0;
     } else {
         if (type == 1) {
-            config = (SNDFXCONFIG*)bus->Unknown08;
+            config = reinterpret_cast<SNDFXCONFIG*>(bus->Unknown08);
         } else {
             config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
         }
@@ -1180,7 +1181,7 @@ void SNDDRV_initfx(int flags, int type)
             MIX_restorereverb();
         } else {
             if (type == 1) {
-                config = (SNDFXCONFIG*)bus->Unknown08;
+                config = reinterpret_cast<SNDFXCONFIG*>(bus->Unknown08);
             } else {
                 config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
             }
@@ -1362,7 +1363,7 @@ int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start
     if (*start == 0) {
         *start = patch->sampleoffset[0];
     }
-    *patch->paudioramaddr = (int)mem + (patch->sampleoffset[0] - *start);
+    *patch->paudioramaddr = reinterpret_cast<int>(mem) + (patch->sampleoffset[0] - *start);
     return 0;
 }
 #endif
@@ -1432,7 +1433,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_download);
 #ifdef SKIP_ASM
 int SNDPLATFORM_download(int type, void* src, void* dst, int size)
 {
-    return SNDDRV_queuedownload(type, (int)src, (int)dst, size, 10);
+    return SNDDRV_queuedownload(type, reinterpret_cast<int>(src), reinterpret_cast<int>(dst), size, 10);
 }
 #endif
 
@@ -1517,7 +1518,7 @@ void SNDDRV_startnexttransfer(int inInterrupt)
         }
     }
     chosen = &SndDrvPs2.transfers[(signed char)SndDrvPs2.nexttransfer];
-    sendBlockToIop(chosen->src, (unsigned int)SndDrvPs2.Unknown328[0].Unknown4, chosen->size, inInterrupt);
+    sendBlockToIop(chosen->src, reinterpret_cast<unsigned int>(SndDrvPs2.Unknown328[0].Unknown4), chosen->size, inInterrupt);
     SndDrvPs2.transferactive = 1;
     request.size = sizeof(SNDDRVREQUEST);
     request.Unknown10 = 1;
@@ -1673,7 +1674,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sendblock);
 // Sends a block to the IOP once the last transfer is done.
 void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt)
 {
-    sendBlockToIop((unsigned int)data, (unsigned int)addr, size, inInterrupt);
+    sendBlockToIop(reinterpret_cast<unsigned int>(data), reinterpret_cast<unsigned int>(addr), size, inInterrupt);
 }
 #endif
 
@@ -1799,7 +1800,7 @@ void* SNDPLATFORM_memalloc(int type, int size)
                 segment->start = start;
                 segment->size = size;
                 SndDrvPs2.numsegments++;
-                return (void*)(start << 6);
+                return reinterpret_cast<void*>(start << 6);
             }
         }
         previous = &SndDrvPs2.psegments[i - 1];
@@ -1814,7 +1815,7 @@ void* SNDPLATFORM_memalloc(int type, int size)
     segment->start = start;
     segment->size = size;
     SndDrvPs2.numsegments++;
-    return (void*)(start << 6);
+    return reinterpret_cast<void*>(start << 6);
 }
 #endif
 
@@ -1830,7 +1831,7 @@ int SNDPLATFORM_memfree(int type, void* mem)
     if (type == 0x100) {
         return sceSifFreeSysMemory(mem);
     }
-    address = (unsigned int)mem >> 6;
+    address = reinterpret_cast<unsigned int>(mem) >> 6;
     for (i = 0; i < SndDrvPs2.numsegments; i++) {
         SNDDRVSEGMENT* segment = &SndDrvPs2.psegments[i];
 
@@ -1972,7 +1973,7 @@ SNDPLATFORMSTATE SndDrvPs2 __attribute__((aligned(64))) = { { 0 } };
 // The DTS encoder's functions, which DTSENC_install sets.
 int (*snddtsgetsizes)(int, int, int*, int*) __attribute__((aligned(64))) = 0;
 int (*snddtsinit)(int, int, char*) = 0;
-int (*snddtsencode)(int*, int, char*) = 0;
+int (*snddtsencode)(char**, int, char*) = 0;
 char snddrvvu0save[0x210] __attribute__((aligned(16))) = { 0 };
 char snddrvthreadstack[0x2000] __attribute__((aligned(16))) = { 0 };
 int snddrvthreadid = 0;
