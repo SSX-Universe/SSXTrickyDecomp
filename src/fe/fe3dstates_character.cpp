@@ -3,9 +3,6 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "fe3dstates_character.h"
-#endif
 #include "ai/ai.h"
 #include "fe/fe3dstates_character.h"
 #include "fe/fe3dstates_title.h"
@@ -234,7 +231,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
         for (int i = 0; i < 12; i++) {
             scene->Unknown20[i]->func_00267B18(Unknown2E);
         }
-        scene->getCharacter(player);
+        getChosenCharacter(scene, player);
     }
     for (int i = 0; i < 12; i++) {
         if (cAppMan::TheAppMan->Unknown734->func_00265AF8() && i == selected) {
@@ -275,7 +272,7 @@ void cFE3DStateCharacterSelect::func_00278840(cListNode* cursor)
         D_0032B390.setupSlot(player, -1, character);
         int id = *D_0032B390.func_00164318(player);
         tRiderStat stats[4];
-        D_0032B390.getStatsWithBoard(id, scene->getCharacter(player)->getBoard(), stats);
+        D_0032B390.getStatsWithBoard(id, getChosenCharacter(scene, player)->getBoard(), stats);
         for (int i = 0; i < 4; i++) {
             StatBars[i]->setWidth(stats[i].Total * 5.0f);
             StatBars[i]->setMaximum(stats[i].Total);
@@ -295,17 +292,17 @@ void cFE3DStateCharacterSelect::func_00278840(cListNode* cursor)
             }
         }
         float x = UnknownF0[level]->Unknown80.Vector.X;
-        Unknown118->setPosition(t4Vector(x, Unknown118->Unknown80.Vector.Y, 0.0f, 1.0f));
+        Unknown118->setPosition(x, Unknown118->Unknown80.Vector.Y, 0.0f, 1.0f);
         t4Vector size;
         UnknownEC->setUnicodeStringByID(D_0032B390.getRankTextId(id));
         UnknownEC->unknownSlot37(&size);
-        UnknownEC->setPosition(t4Vector(x - size.Vector.X * 0.5f, UnknownEC->Unknown80.Vector.Y, 0.0f, 1.0f));
+        UnknownEC->setPosition(x - size.Vector.X * 0.5f, UnknownEC->Unknown80.Vector.Y, 0.0f, 1.0f);
         int name = D_0032B390.getRankTextId(id);
         int count = 9 - D_0032B390.getRank(id);
         float right = UnknownF0[count]->Unknown80.Vector.X;
         UnknownEC->setUnicodeStringByID(name);
         UnknownEC->unknownSlot37(&size);
-        UnknownEC->setPosition(t4Vector(right - size.Vector.X * 0.5f, UnknownEC->Unknown80.Vector.Y, 0.0f, 1.0f));
+        UnknownEC->setPosition(right - size.Vector.X * 0.5f, UnknownEC->Unknown80.Vector.Y, 0.0f, 1.0f);
         tVec4F from(1.0f, 0.953f, 0.729f, 0.106f);
         tVec4F to(1.0f, 1.0f, 0.0f, 0.0f);
         for (int i = 0; i <= count; i++) {
@@ -321,7 +318,7 @@ void cFE3DStateCharacterSelect::func_00278840(cListNode* cursor)
             UnknownF0[i]->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
             UnknownF0[i]->Unknown110 = 0x1C;
         }
-        Unknown118->setPosition(t4Vector(right, Unknown118->Unknown80.Vector.Y, 0.0f, 1.0f));
+        Unknown118->setPosition(right, Unknown118->Unknown80.Vector.Y, 0.0f, 1.0f);
         Unknown120->setVisible(1);
         setText(Unknown4C, D_003AF5C8);
     } else {
@@ -445,7 +442,7 @@ void cFE3DStateCharacterSelect::onSelect(cFE3DWidget* widget)
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int player = Unknown2E;
     scene->func_00265C10(player, widget->ID);
-    scene->getCharacter(player)->func_002661E8(1);
+    getChosenCharacter(scene, player)->func_002661E8(1);
     scene->Unknown50->func_0026B8A8(widget->ID);
     startClosingForward();
 }
@@ -732,7 +729,7 @@ void cFE3DStateCharacterAccept::onLoseFocus(cFE3DState* other)
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->getCharacter(index)->func_00266190(*value);
+    getChosenCharacter(scene, index)->func_00266190(*value);
     scene->UnknownA4->func_00271470(0);
     cFE3DState::onLoseFocus(other);
 }
@@ -754,7 +751,7 @@ void cFE3DStateCharacterAccept::onSelect(cFE3DWidget* widget)
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int player = Unknown2E;
     D_0032B390.func_00164318(player);
-    scene->getCharacter(player);
+    getChosenCharacter(scene, player);
     if (Unknown2E == scene->Unknown04 - 1) {
         D_0032B390.saveRecords();
         D_0032B390.applyOptions();
@@ -857,7 +854,7 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
     formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xE6B), total, Unknown58);
     Unknown108->setUnicodeString(text);
     Unknown108->unknownSlot37(&size);
-    Unknown108->setPosition(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown108->Unknown80.Vector.Y, 0.0f, 1.0f));
+    Unknown108->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown108->Unknown80.Vector.Y, 0.0f, 1.0f);
 }
 #endif
 
@@ -886,7 +883,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DIcon* shade = new ("f3icnblackcirc", 0) cFE3DIcon(this, 0);
     shade->unknownSlot9(tVec4F(1.0f, 1.1137f, 0.8627f, 0.0f));
     shade->setSize(640.0f, 480.0f, 0.0f, 0.0f);
-    shade->setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    shade->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     addWidgetToEnd(shade);
     cFE3DTiledIcon* tile = new ("f3tileiconTB", 0) cFE3DTiledIcon(this, 0);
     tile->Unknown70 = 1;
@@ -894,14 +891,14 @@ void cFE3DStateTrickBook::onCreateScreen()
     tile->Unknown110 = 0x3C;
     tile->setTileUV(6.0f, 1.0f);
     tile->setSize(640.0f, 80.0f, 0.0f, 0.0f);
-    tile->setPosition(t4Vector(0.0f, 320.0f, 0.0f, 1.0f));
+    tile->setPosition(0.0f, 320.0f, 0.0f, 1.0f);
     tile->Unknown114 = 4;
     addWidgetToEnd(tile);
     cFE3DIcon* portrait = new ("f3icnchar", 0) cFE3DIcon(this, 0);
     portrait->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     portrait->Unknown70 = 2;
     portrait->setSize(195.0f, 195.0f, 0.0f, 0.0f);
-    portrait->setPosition(t4Vector(0.0f, 150.0f, 0.0f, 1.0f));
+    portrait->setPosition(0.0f, 150.0f, 0.0f, 1.0f);
     {
         t4Vector from(1.0f, 0.5f, 0.5f, 0.8f); // the tween's first value
         t4Vector to(1.0f, 1.0f, 1.0f, 1.0f); // and its last
@@ -926,8 +923,8 @@ void cFE3DStateTrickBook::onCreateScreen()
         t4Vector nameSize;
         Unknown110->unknownSlot37(&iconSize);
         name->unknownSlot37(&nameSize);
-        name->setPosition(t4Vector(
-            Unknown110->Unknown80.Vector.X + (iconSize.Vector.X - nameSize.Vector.X) * 0.5f, 105.0f, 0.0f, 1.0f));
+        name->setPosition(
+            Unknown110->Unknown80.Vector.X + (iconSize.Vector.X - nameSize.Vector.X) * 0.5f, 105.0f, 0.0f, 1.0f);
     }
     addWidgetToEnd(name);
     // the size of picture 0x2B, for the grid behind the trick's text
@@ -939,12 +936,12 @@ void cFE3DStateTrickBook::onCreateScreen()
     Unknown100->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown100->Unknown70 = 2;
     Unknown100->setSize(gridWidth, gridHeight, 0.0f, 0.0f);
-    Unknown100->setPosition(t4Vector(480.0f, 105.0f, 0.0f, 1.0f));
+    Unknown100->setPosition(480.0f, 105.0f, 0.0f, 1.0f);
     addWidgetToEnd(Unknown100);
 
     Unknown10C = new ("f3trickname", 0) cFE3DWText(this, 0, cAppMan::TheAppMan->Unknown60);
     Unknown10C->setSize(150.0f, 175.0f, 0.0f, 0.0f);
-    setPosition(Unknown10C, 460.0f, 142.0f);
+    Unknown10C->setPosition(460.0f, 142.0f, 0.0f, 1.0f);
     Unknown10C->Unknown70 = 2;
     Unknown10C->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     static_cast<cFE3DWText*>(Unknown10C)->func_002B4CC8(0.85f);
@@ -955,7 +952,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     UnknownFC->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     UnknownFC->Unknown70 = 4;
     UnknownFC->setSize(257.0f, 158.0f, 0.0f, 0.0f);
-    UnknownFC->setPosition(t4Vector(320.0f, 205.0f, 0.0f, 1.0f));
+    UnknownFC->setPosition(320.0f, 205.0f, 0.0f, 1.0f);
     UnknownFC->Unknown114 = 0x60;
     addWidgetToEnd(UnknownFC);
 
@@ -966,7 +963,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(191.5f, 126.0f, 0.0f, 1.0f));
+    icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
     icon->Unknown114 = 5;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -974,7 +971,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(320.0f, 126.0f, 0.0f, 1.0f));
+    icon->setPosition(320.0f, 126.0f, 0.0f, 1.0f);
     icon->Unknown114 = 4;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -982,7 +979,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(448.5f, 126.0f, 0.0f, 1.0f));
+    icon->setPosition(448.5f, 126.0f, 0.0f, 1.0f);
     icon->Unknown114 = 0x12;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -990,7 +987,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(448.5f, 205.0f, 0.0f, 1.0f));
+    icon->setPosition(448.5f, 205.0f, 0.0f, 1.0f);
     icon->Unknown114 = 0x13;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -998,7 +995,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(320.0f, 284.0f, 0.0f, 1.0f));
+    icon->setPosition(320.0f, 284.0f, 0.0f, 1.0f);
     icon->Unknown114 = 2;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -1006,7 +1003,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(191.5f, 284.0f, 0.0f, 1.0f));
+    icon->setPosition(191.5f, 284.0f, 0.0f, 1.0f);
     icon->Unknown114 = 3;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -1014,7 +1011,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(191.5f, 205.0f, 0.0f, 1.0f));
+    icon->setPosition(191.5f, 205.0f, 0.0f, 1.0f);
     icon->Unknown114 = 0x19;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
@@ -1022,7 +1019,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Unknown110 = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(191.5f, 126.0f, 0.0f, 1.0f));
+    icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
     icon->Unknown114 = 0x18;
     addWidgetToEnd(icon);
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
@@ -1034,19 +1031,19 @@ void cFE3DStateTrickBook::onCreateScreen()
     back->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(320.0f, barHeight, 0.0f, 0.0f);
     back->Unknown114 = 1;
-    back->setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    back->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     group->addToEnd(back);
     back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Unknown110 = 0x29;
     back->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(320.0f, barHeight, 0.0f, 0.0f);
-    back->setPosition(t4Vector(320.0f, 0.0f, 0.0f, 1.0f));
+    back->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     group->addToEnd(back);
     back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Unknown110 = -5;
     back->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(640.0f, 165.0f, 0.0f, 0.0f);
-    back->setPosition(t4Vector(0.0f, barHeight, 0.0f, 1.0f));
+    back->setPosition(0.0f, barHeight, 0.0f, 1.0f);
     group->addToEnd(back);
 
     cFE3DWList* list = new ("f3wlstTricks", 0) cFE3DWList(this, group, 2, 0, 0, 1);
@@ -1054,15 +1051,15 @@ void cFE3DStateTrickBook::onCreateScreen()
     list->unknownSlot44();
     list->setStyle(3);
     list->Unknown15C = 9.0f;
-    list->setPosition(t4Vector(68.0f, 10.0f, 0.0f, 1.0f));
+    list->setPosition(68.0f, 10.0f, 0.0f, 1.0f);
     list->Unknown158 = 0;
     list->setFocus(0);
     list->Unknown70 = 1;
     // the arrows' sizes (30.000002f is the value retail loads)
     static_cast<cFE3DWidget*>(list->Unknown148)->setSize(30.000002f, 40.0f, 0.0f, 0.0f);
     static_cast<cFE3DWidget*>(list->Unknown14C)->setSize(30.000002f, 40.0f, 0.0f, 0.0f);
-    setPosition(list->Unknown148, 29.0f, 15.0f);
-    setPosition(list->Unknown14C, 563.0f, 15.0f);
+    list->Unknown148->setPosition(29.0f, 15.0f, 0.0f, 1.0f);
+    list->Unknown14C->setPosition(563.0f, 15.0f, 0.0f, 1.0f);
     list->Unknown144 = 1;
     for (int i = 0; i < 5; i++) {
         cFE3DIcon* entry = new ("f3icnTrick", 0) cFE3DIcon(this, list);
@@ -1109,12 +1106,12 @@ void cFE3DStateTrickBook::onCreateScreen()
     {
         t4Vector size;
         Unknown108->unknownSlot37(&size);
-        Unknown108->setPosition(t4Vector((640.0f - size.Vector.X) * 0.5f, 65.0f, 0.0f, 1.0f));
+        Unknown108->setPosition((640.0f - size.Vector.X) * 0.5f, 65.0f, 0.0f, 1.0f);
     }
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown108);
     UnknownF8 = group;
     group->format();
-    group->setPosition(t4Vector(0.0f, 305.0f, 0.0f, 1.0f));
+    group->setPosition(0.0f, 305.0f, 0.0f, 1.0f);
     addWidgetToEnd(group);
     Unknown60 = -1;
     func_002742E8();
@@ -1123,7 +1120,7 @@ void cFE3DStateTrickBook::onCreateScreen()
         t4Vector position = static_cast<cFE3DWidget*>(Unknown104->getByIndex(0))->Unknown80;
         position[0] -= 5.0f;
         position[1] -= 5.0f;
-        placeThing(static_cast<cFE3DWList*>(Unknown104)->Unknown194, position);
+        static_cast<cFE3DWList*>(Unknown104)->Unknown194->setPosition(position);
     }
     setFocusedWidget(0);
 }
@@ -1167,13 +1164,13 @@ void cFE3DStateTrickBook::onUpdate()
             float gap = Unknown104->Unknown15C;
             float step = gap + 90.0f;
             float x = (640.0f - Unknown58 * step) * 0.5f;
-            Unknown104->setPosition(t4Vector(x, Unknown104->Unknown80.Vector.Y, 0.0f, 1.0f));
+            Unknown104->setPosition(x, Unknown104->Unknown80.Vector.Y, 0.0f, 1.0f);
             t4Vector size;
             cFE3DWidget* left = static_cast<cFE3DWidget*>(Unknown104->Unknown148);
             left->unknownSlot37(&size);
-            left->setPosition(t4Vector(x - size.Vector.X - gap, left->Unknown80.Vector.Y, 0.0f, 1.0f));
+            left->setPosition(x - size.Vector.X - gap, left->Unknown80.Vector.Y, 0.0f, 1.0f);
             cFE3DThing* right = Unknown104->Unknown14C;
-            right->setPosition(t4Vector(x + Unknown58 * step, right->Unknown80.Vector.Y, 0.0f, 1.0f));
+            right->setPosition(x + Unknown58 * step, right->Unknown80.Vector.Y, 0.0f, 1.0f);
             UnknownFC->Unknown110 = static_cast<cFE3DIcon*>(Unknown104->Unknown140)->Unknown110;
             UnknownFC->unknownSlot9(Unknown104->Unknown140->Unknown60);
             Unknown54 = 0;
@@ -1389,12 +1386,12 @@ void cFE3DStateRiderProfile::func_0027E918()
     cFE3DIcon* back = new ("f3drdrprflback", 0) cFE3DIcon(this, 0);
     back->unknownSlot9(tVec4F(1.0f, 0.6235f, 0.8392f, 0.8274f));
     back->setSize(460.0f, 480.0f, 0.0f, 0.0f);
-    back->setPosition(t4Vector(180.0f, 0.0f, 0.0f, 1.0f));
+    back->setPosition(180.0f, 0.0f, 0.0f, 1.0f);
     back->Unknown70 = 0;
     addWidgetToEnd(back);
     cFE3DIcon* portrait = new ("f3drdrPIC", 0) cFE3DIcon(this, 0);
     portrait->setSize(180.0f, 364.0f, 0.0f, 0.0f);
-    portrait->setPosition(t4Vector(0.0f, 58.0f, 0.0f, 1.0f));
+    portrait->setPosition(0.0f, 58.0f, 0.0f, 1.0f);
     portrait->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     portrait->Unknown110 = 0x7C;
     portrait->Unknown70 = 2;
@@ -1404,21 +1401,21 @@ void cFE3DStateRiderProfile::func_0027E918()
     edge->Unknown110 = 0x28;
     edge->setSize(getOverlay(0x28)->ScaleX, 364.0f, 0.0f, 0.0f);
     edge->unknownSlot9(tVec4F(1.0f, 0.3912f, 0.5265f, 0.5191f));
-    edge->setPosition(t4Vector(180.0f - getOverlay(0x28)->ScaleX, 58.0f, 0.0f, 1.0f));
+    edge->setPosition(180.0f - getOverlay(0x28)->ScaleX, 58.0f, 0.0f, 1.0f);
     edge->Unknown70 = 3;
     edge->setTileUV(1.0f, 480.0f / getOverlay(0x28)->ScaleY);
     addWidgetToEnd(edge);
     cFE3DIcon* bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
     bar->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     bar->Unknown110 = -5;
-    bar->setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    bar->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     bar->setSize(640.0f, 58.0f, 0.0f, 0.0f);
     bar->Unknown70 = 2;
     addWidgetToEnd(bar);
     bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
     bar->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     bar->Unknown110 = -5;
-    bar->setPosition(t4Vector(0.0f, 422.0f, 0.0f, 1.0f));
+    bar->setPosition(0.0f, 422.0f, 0.0f, 1.0f);
     bar->setSize(640.0f, 58.0f, 0.0f, 0.0f);
     bar->Unknown70 = 2;
     addWidgetToEnd(bar);
@@ -1714,7 +1711,7 @@ void cFE3DStateRiderProfile::func_0027F600()
         menu->addEntry(entry);
     }
     menu->setOrientation(1);
-    menu->setPosition(t4Vector(350.0f, 111.0f, 0.0f, 1.0f));
+    menu->setPosition(350.0f, 111.0f, 0.0f, 1.0f);
     menu->setAlignment(2);
     menu->setSpacing(4.0f);
     group->addToEnd(menu);
@@ -1826,12 +1823,12 @@ void cFE3DStateRiderProfile::func_00282D30()
         times->addEntry(entry);
     }
     times->setOrientation(1);
-    times->setPosition(t4Vector(320.0f, 150.0f, 0.0f, 1.0f));
+    times->setPosition(320.0f, 150.0f, 0.0f, 1.0f);
     times->setAlignment(2);
     times->setSpacing(6.0f);
     group->addToEnd(times);
     scores->setOrientation(1);
-    scores->setPosition(t4Vector(470.0f, 150.0f, 0.0f, 1.0f));
+    scores->setPosition(470.0f, 150.0f, 0.0f, 1.0f);
     scores->setAlignment(2);
     scores->setSpacing(6.0f);
     group->addToEnd(scores);
@@ -1839,42 +1836,42 @@ void cFE3DStateRiderProfile::func_00282D30()
     title->setUnicodeStringByID(0xC70);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(320.0f, 110.0f, 0.0f, 1.0f));
+    title->setPosition(320.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown60);
     title->setUnicodeStringByID(0xC72);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(320.0f, 125.0f, 0.0f, 1.0f));
+    title->setPosition(320.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown60);
     title->setUnicodeStringByID(0xC73);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(390.0f, 125.0f, 0.0f, 1.0f));
+    title->setPosition(390.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown60);
     title->setUnicodeStringByID(0xC71);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(470.0f, 110.0f, 0.0f, 1.0f));
+    title->setPosition(470.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown60);
     title->setUnicodeStringByID(0xC74);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(470.0f, 125.0f, 0.0f, 1.0f));
+    title->setPosition(470.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown60);
     title->setUnicodeStringByID(0xC73);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(540.0f, 125.0f, 0.0f, 1.0f));
+    title->setPosition(540.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     t4Vector offset(120.0f, 20.0f, 0.0f, 0.0f);
@@ -1937,7 +1934,7 @@ void cFE3DStateRiderProfile::func_00282D30()
     bar->Unknown70 = -2;
     group->addToEnd(bar);
     RowMarker = bar;
-    list->setPosition(t4Vector(45.0f, 100.0f, 0.0f, 1.0f));
+    list->setPosition(45.0f, 100.0f, 0.0f, 1.0f);
     group->addToEnd(list);
     Unknown504 = list;
 }
@@ -1964,7 +1961,7 @@ void cFE3DStateRiderProfile::func_00284C70()
     text->setLastString(last);
     text->func_002B2728(0);
     text->unknownSlot38(t4Vector(350.0f, 260.0f, 0.0f, 1.0f));
-    text->setPosition(t4Vector(205.0f, 120.0f, 0.0f, 1.0f));
+    text->setPosition(205.0f, 120.0f, 0.0f, 1.0f);
     text->setFocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     text->setUnfocusedColour(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
@@ -2068,7 +2065,7 @@ void cFE3DStateRiderProfile::func_00284F60()
     text->setLastString(last);
     text->func_002B2728(0);
     text->unknownSlot38(t4Vector(350.0f, 260.0f, 0.0f, 1.0f));
-    text->setPosition(t4Vector(205.0f, 120.0f, 0.0f, 1.0f));
+    text->setPosition(205.0f, 120.0f, 0.0f, 1.0f);
     text->setFocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     text->setUnfocusedColour(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
@@ -2545,7 +2542,7 @@ void cFE3DStateRiderProfile::func_00285230()
         }
         menu->addEntry(entry);
         menu->setOrientation(1);
-        menu->setPosition(t4Vector(390.0f, 135.0f, 0.0f, 1.0f));
+        menu->setPosition(390.0f, 135.0f, 0.0f, 1.0f);
         menu->setAlignment(2);
         menu->setSpacing(3.0f);
         group->addToEnd(menu);
@@ -2554,14 +2551,14 @@ void cFE3DStateRiderProfile::func_00285230()
     title->setUnicodeStringByID(0xC6D);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(375.0f, 110.0f, 0.0f, 1.0f));
+    title->setPosition(375.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown60);
     title->setUnicodeStringByID(0xC6E);
     title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
-    title->setPosition(t4Vector(500.0f, 110.0f, 0.0f, 1.0f));
+    title->setPosition(500.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     group->setActive(1);
@@ -2833,7 +2830,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     D_0032B390.func_00164318(player);
-    cFE3DCharacter* character = scene->getCharacter(player);
+    cFE3DCharacter* character = getChosenCharacter(scene, player);
     func_00274208(105.0f, 0xB5, 0x200A);
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < 12; i++) {
@@ -2927,7 +2924,7 @@ void cFE3DStateCustomBoard::onBack(cFE3DWidget* widget)
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     D_0032B390.func_00164318(player);
-    scene->getCharacter(player)->setBoard(Unknown54);
+    getChosenCharacter(scene, player)->setBoard(Unknown54);
     cFE3DState::onBack(widget);
 }
 #endif
@@ -2950,7 +2947,7 @@ void cFE3DStateCustomBoard::onSelect(cFE3DWidget* widget)
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->getCharacter(index)->func_00266190(*value);
+    getChosenCharacter(scene, index)->func_00266190(*value);
     cFE3DState::onBack(widget);
 }
 #endif
@@ -2963,7 +2960,7 @@ void cFE3DStateCustomBoard::func_0028D668(cFE3DWidget* widget)
     int board = widget->ID;
     int character = *D_0032B390.func_00164318(player);
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    scene->getCharacter(player)->setBoard(board);
+    getChosenCharacter(scene, player)->setBoard(board);
     if (widget->Unknown0A8) {
         tRiderStat stats[4];
         D_0032B390.getStatsWithBoard(character, board, stats);
@@ -3011,7 +3008,7 @@ void cFE3DStateCustomBody::onCreateScreen()
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     D_0032B390.func_00164318(player);
-    cFE3DCharacter* character = scene->getCharacter(player);
+    cFE3DCharacter* character = getChosenCharacter(scene, player);
     func_00274208(105.0f, 0xB6, 0x200A);
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < 7; i++) {
@@ -3038,7 +3035,7 @@ void cFE3DStateCustomBody::onGainFocus(cFE3DState* other)
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     D_0032B390.func_00164318(player);
-    cFE3DCharacter* character = scene->getCharacter(player);
+    cFE3DCharacter* character = getChosenCharacter(scene, player);
     Unknown3C->setSelectedByIndex(character->getBody());
     func_0028DE90(Unknown3C->Unknown140);
     cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BCB8(0);
@@ -3062,7 +3059,7 @@ void cFE3DStateCustomBody::onBack(cFE3DWidget* widget)
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     D_0032B390.func_00164318(player);
-    scene->getCharacter(player)->setBody(Unknown54);
+    getChosenCharacter(scene, player)->setBody(Unknown54);
     cFE3DState::onBack(widget);
 }
 #endif
@@ -3076,7 +3073,7 @@ void cFE3DStateCustomBody::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         int player = Unknown2E;
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         D_0032B390.func_00164318(player);
-        scene->getCharacter(player)->setBody(next->ID);
+        getChosenCharacter(scene, player)->setBody(next->ID);
     }
     func_0028DE90(next);
 }
@@ -3089,7 +3086,7 @@ void cFE3DStateCustomBody::onSelect(cFE3DWidget* widget)
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->getCharacter(index)->func_00266190(*value);
+    getChosenCharacter(scene, index)->func_00266190(*value);
     cFE3DState::onBack(widget);
 }
 #endif
@@ -3160,126 +3157,56 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028E0A0);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E0B8);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_20cFE3DStateCustomBody);
-#ifdef SKIP_ASM
-cFE3DStateCustomBody::~cFE3DStateCustomBody()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __20cFE3DStateCustomBody);
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf20cFE3DStateCustomBody);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_21cFE3DStateCustomBoard);
-#ifdef SKIP_ASM
-cFE3DStateCustomBoard::~cFE3DStateCustomBoard()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf21cFE3DStateCustomBoard);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_18cFE3DStateHintBook);
-#ifdef SKIP_ASM
-cFE3DStateHintBook::~cFE3DStateHintBook()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __18cFE3DStateHintBook);
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf18cFE3DStateHintBook);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_22cFE3DStateRiderProfile);
-#ifdef SKIP_ASM
-cFE3DStateRiderProfile::~cFE3DStateRiderProfile()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __22cFE3DStateRiderProfile);
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf22cFE3DStateRiderProfile);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E358__19cFE3DStateTrickBook);
-#ifdef SKIP_ASM
-int cFE3DStateTrickBook::func_0028E358()
-{
-    return UnknownF4;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_19cFE3DStateTrickBook);
-#ifdef SKIP_ASM
-cFE3DStateTrickBook::~cFE3DStateTrickBook()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __19cFE3DStateTrickBook);
 
 INCLUDE_ASM("fe/fe3dstates_character", getStateType__19cFE3DStateTrickBook);
-#ifdef SKIP_ASM
-int cFE3DStateTrickBook::getStateType()
-{
-    return 7;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf19cFE3DStateTrickBook);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_25cFE3DStateCharacterAccept);
-#ifdef SKIP_ASM
-cFE3DStateCharacterAccept::~cFE3DStateCharacterAccept()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __25cFE3DStateCharacterAccept);
 
 INCLUDE_ASM("fe/fe3dstates_character", getStateType__25cFE3DStateCharacterAccept);
-#ifdef SKIP_ASM
-int cFE3DStateCharacterAccept::getStateType()
-{
-    return 5;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf25cFE3DStateCharacterAccept);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_25cFE3DStateCharacterModify);
-#ifdef SKIP_ASM
-cFE3DStateCharacterModify::~cFE3DStateCharacterModify()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __25cFE3DStateCharacterModify);
 
 INCLUDE_ASM("fe/fe3dstates_character", getStateType__25cFE3DStateCharacterModify);
-#ifdef SKIP_ASM
-int cFE3DStateCharacterModify::getStateType()
-{
-    return 6;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf25cFE3DStateCharacterModify);
 
 INCLUDE_ASM("fe/fe3dstates_character", _$_25cFE3DStateCharacterSelect);
-#ifdef SKIP_ASM
-cFE3DStateCharacterSelect::~cFE3DStateCharacterSelect()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", getStateType__25cFE3DStateCharacterSelect);
-#ifdef SKIP_ASM
-int cFE3DStateCharacterSelect::getStateType()
-{
-    return 4;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __tf25cFE3DStateCharacterSelect);
 

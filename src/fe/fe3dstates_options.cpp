@@ -1153,7 +1153,7 @@ void cFE3DStateOptions::func_002A9488()
         for (int i = 0; i < count; i++) {
             cFE3DWidget* node = static_cast<cFE3DWidget*>(UnknownC0[group]->List.getByIndex(i));
             node->format();
-            node->setPosition(t4Vector(baseX + table[i].X, baseY + table[i].Y, 0.0f, 1.0f));
+            node->setPosition(baseX + table[i].X, baseY + table[i].Y, 0.0f, 1.0f);
             int flags = table[i].Flags;
             if (flags & 0x68) {
                 t4Vector size;
@@ -1589,14 +1589,14 @@ void cFE3DStateOptions::formatWidgets()
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(Unknown7C[i].Unknown8->List.getByIndex(0));
         t4Vector size;
         widget->unknownSlot37(&size);
-        widget->setPosition(t4Vector((640.0f - size.Vector.X) * 0.5f, widget->Unknown80.Vector.Y, 0.0f, 1.0f));
+        widget->setPosition((640.0f - size.Vector.X) * 0.5f, widget->Unknown80.Vector.Y, 0.0f, 1.0f);
     }
     func_002A9488();
     cFE3DMenu* menu = Unknown7C[3].Unknown4;
     t4Vector low;
     t4Vector high;
     menu->getExtent(&low, &high);
-    menu->setPosition(t4Vector((640.0f - (high.Vector.X - low.Vector.X)) * 0.5f, menu->Unknown80.Vector.Y, 0.0f, 1.0f));
+    menu->setPosition((640.0f - (high.Vector.X - low.Vector.X)) * 0.5f, menu->Unknown80.Vector.Y, 0.0f, 1.0f);
 }
 #endif
 

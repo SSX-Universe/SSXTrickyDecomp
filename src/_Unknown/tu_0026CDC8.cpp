@@ -3,6 +3,7 @@
 #include "_Unknown/tu_0026CDC8.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "_Unknown/tu_0026D1C0.h"
 #include "input/padcache.h"
 #include "string.h"
 #endif

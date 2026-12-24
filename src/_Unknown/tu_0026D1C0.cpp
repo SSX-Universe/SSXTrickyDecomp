@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "_Unknown/tu_0026D1C0.h"
 #include "input/padcache.h"
 // These two add part of the static initialiser retail has.
 #include "ui/overlaydefaults.h"

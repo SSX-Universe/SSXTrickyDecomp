@@ -8,13 +8,6 @@
 // 0x002AB820 in fe/fe3dstates_options is a complete set), because GCC writes the copies from the last class to the first.
 // The operators for widgets follow in fe/fe3dwgroup.h.
 
-// Visits list nodes (the cListFE3D...Op classes).
-class cListOperator {
-public:
-    virtual ~cListOperator() {}
-    virtual void* onListNode(cListNode* pNode) = 0;
-};
-
 // The operators the front end runs over its things. Each calls one virtual slot of cFE3DThing on every node.
 class cListFE3DRenderOp : public cListOperator {
 public:

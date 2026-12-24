@@ -1,8 +1,5 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "fe3dscene.h"
-#endif
 #include "fe/fe3dscene.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dstates_character.h"
@@ -810,131 +807,42 @@ int cFE3D::func_00265AF8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", _GLOBAL_$I$_$_10cFE3DScene);
+INCLUDE_ASM("fe/fe3dscene", _GLOBAL_$I$func_00262960__14tFE3DUnknown70c);
 
 INCLUDE_ASM("fe/fe3dscene", func_00265BB8__14tFE3DUnknown74);
-#ifdef SKIP_ASM
-void tFE3DUnknown74::func_00265BB8()
-{
-    Unknown44 = -1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", _$_14tFE3DUnknown74);
-#ifdef SKIP_ASM
-tFE3DUnknown74::~tFE3DUnknown74() {}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265BE8__5cFE3D);
-#ifdef SKIP_ASM
-void cFE3D::func_00265BE8()
-{
-    UnknownF4 = 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265BF0__5cFE3D);
-#ifdef SKIP_ASM
-int cFE3D::func_00265BF0()
-{
-    return UnknownF0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265BF8__5cFE3Di);
-#ifdef SKIP_ASM
-void cFE3D::func_00265BF8(int value)
-{
-    UnknownF0 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C00__5cFE3Di);
-#ifdef SKIP_ASM
-char cFE3D::func_00265C00(int index)
-{
-    return (index + Unknown7C)->Unknown0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C10__5cFE3Dic);
-
-void func_00265C20()
-{
-}
+INCLUDE_ASM("fe/fe3dscene", func_00265C20__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", hasTwoPads__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C50__5cFE3D);
-#ifdef SKIP_ASM
-t4Vector* cFE3D::func_00265C50()
-{
-    return &Unknown60;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C58__5cFE3DRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3D::func_00265C58(const t4Vector& value)
-{
-    Unknown60 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot3__5cFE3D);
-#ifdef SKIP_ASM
-int cFE3D::unknownSlot3()
-{
-    return Unknown08;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C70__5cFE3D);
-#ifdef SKIP_ASM
-char cFE3D::func_00265C70()
-{
-    return Unknown06;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C78__5cFE3D);
-#ifdef SKIP_ASM
-void cFE3D::func_00265C78()
-{
-    Unknown06 = 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", setActivePad__5cFE3Dc);
-#ifdef SKIP_ASM
-void cFE3D::setActivePad(char value)
-{
-    Unknown05 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", getActivePad__5cFE3D);
-#ifdef SKIP_ASM
-char cFE3D::getActivePad()
-{
-    return Unknown05;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", getNumPlayers__5cFE3D);
-#ifdef SKIP_ASM
-char cFE3D::getNumPlayers()
-{
-    return Unknown04;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", __5cFE3D);
-#ifdef SKIP_ASM
-cFE3D::cFE3D()
-{
-}
-#endif
 
 INCLUDE_RODATA("fe/fe3dscene", _vt$5cFE3D);
 
@@ -943,9 +851,6 @@ INCLUDE_RODATA("fe/fe3dscene", _vt$10cFE3DScene);
 INCLUDE_ASM("fe/fe3dscene", __tf5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", _$_14tFE3DUnknown70);
-#ifdef SKIP_ASM
-tFE3DUnknown70::~tFE3DUnknown70() {}
-#endif
 
 INCLUDE_ASM("fe/fe3dscene", _$_10cFE3DScene);
 

@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_00268940.h"
 #include "_Unknown/tu_00268940.h"
 #include "fe/fe3dstate.h"
 #include "bx/appman.h"
@@ -107,7 +106,7 @@ void cFE3DDialog::func_002686C0(float y)
     unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
-    setPosition(t4Vector(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f));
+    setPosition(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, EdgeRecords[4]))->ScaleY;
 }
 #endif
@@ -125,7 +124,7 @@ void cFE3DDialog::func_00268808(float y)
     unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
-    setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
 }
 #endif
@@ -172,7 +171,7 @@ void cFE3DDialog::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", _GLOBAL_$I$_$_11cFE3DDialog);
+INCLUDE_ASM("_Unknown/tu_00268940", _GLOBAL_$I$__11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM

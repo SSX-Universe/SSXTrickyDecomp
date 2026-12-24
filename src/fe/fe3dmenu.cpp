@@ -52,7 +52,7 @@ public:
             } else if (!(Unknown24 & 4)) {
                 position.Vector.Y += (Unknown30.Vector.Y - size.Vector.Y) * 0.5f;
             }
-            placeThing(widget, position);
+            widget->setPosition(position);
         }
         return 0;
     }
@@ -170,7 +170,7 @@ void cFE3DMenu::placeArrows()
                     t4Vector position = Unknown80;
                     position.Vector.X = min.Vector.X - size.Vector.X - 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                    placeThing(Unknown148, position);
+                    Unknown148->setPosition(position);
                 }
             }
         }
@@ -185,7 +185,7 @@ void cFE3DMenu::placeArrows()
                     t4Vector position = Unknown80;
                     position.Vector.X = max.Vector.X + 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                    placeThing(Unknown14C, position);
+                    Unknown14C->setPosition(position);
                 }
             }
         }
@@ -202,7 +202,7 @@ void cFE3DMenu::placeArrows()
                 t4Vector position = Unknown80;
                 position.Vector.X = x - 5.0f;
                 position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                placeThing(Unknown148, position);
+                Unknown148->setPosition(position);
             }
         }
         if (Unknown14C) {
@@ -216,7 +216,7 @@ void cFE3DMenu::placeArrows()
                 t4Vector position = Unknown80;
                 position.Vector.X = x - 5.0f;
                 position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                placeThing(Unknown14C, position);
+                Unknown14C->setPosition(position);
             }
         }
     }
@@ -251,7 +251,7 @@ void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
             position.Vector.Y -= size.Vector.Y + Unknown15C;
         }
     }
-    placeThing(other, position);
+    other->setPosition(position);
 }
 #endif
 
@@ -283,7 +283,7 @@ void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
             position.Vector.Y += size.Vector.Y + Unknown15C;
         }
     }
-    placeThing(other, position);
+    other->setPosition(position);
 }
 #endif
 
@@ -296,7 +296,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     }
     if (Unknown10 && Unknown0EC) {
         Unknown0EC->skipTransition();
-        if (!Unknown0EC->isUnknown10(2)) {
+        if (!Unknown0EC->isOpen()) {
             return 0;
         }
     }

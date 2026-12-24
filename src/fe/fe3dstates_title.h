@@ -9,9 +9,6 @@
 #include "main/gamedata.h"
 #include "string.h"
 
-// Inline functions have out-of-line copies in fe/fe3dstates_title (#pragma implementation in the .cpp).
-#pragma interface
-
 // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a
 // screen overrides takes the base slot's name (cFE3DState's), since none of the screens' own functions is named.
 // The Unknown members are laid out from the constructors and the code in tu_002933D0.
@@ -63,11 +60,6 @@ inline void setMenuKey(cFE3DMenu* menu, int index, char value)
 {
     menu->Unknown110[index] = value;
 }
-// Descriptive name: moves a thing on the screen's plane.
-inline void setPosition(cFE3DThing* thing, float x, float y)
-{
-    thing->setPosition(t4Vector(x, y, 0.0f, 1.0f));
-}
 // Descriptive name: moves a thing's running tween to its last frame.
 inline void skipTween(cFE3DThing* thing)
 {
@@ -103,7 +95,8 @@ extern const char* D_00348068[]; // the riders' names on the DVD content screen
 class cFE3DStateTitle : public cFE3DState {
 public:
     cFE3DStateTitle();
-    ~cFE3DStateTitle() {}
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 0; }
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
@@ -120,166 +113,16 @@ public:
     void onClosedForward();
     // Descriptive name: Called when the player selects a widget.
     void onSelect(cFE3DWidget* widget);
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 0; }
+    ~cFE3DStateTitle() {}
 
     /* 0x54 */ cFE3DWSingleLineText* Unknown54;
     /* 0x58 */ cFE3DWSingleLineText* Unknown58;
 };
 
-class cFE3DStateModeSelect : public cFE3DState {
-public:
-    cFE3DStateModeSelect() {}
-    ~cFE3DStateModeSelect() {}
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
-    cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
-    void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the old and the new entry when the selection changes.
-    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
-    void onSelect(cFE3DWidget* widget);
-    // Descriptive name: Shows the help text of the entry.
-    void showHelpText(cListNode* widget);
-    // Descriptive name: Called when the screen starts to close on the way back.
-    void onStartClosingBack();
-    // Descriptive name: Called when the opening has ended.
-    void onOpened();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
-    void onClosedForward();
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 1; }
-};
-
-class cFE3DStateNumPlayers : public cFE3DState {
-public:
-    cFE3DStateNumPlayers() {}
-    ~cFE3DStateNumPlayers() {}
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
-    void onGainFocus(cFE3DState* other);
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
-    cFE3DState* createNextState();
-    // Descriptive name: Called when the opening has ended.
-    void onOpened();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
-    void onClosedForward();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
-    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
-    void onSelect(cFE3DWidget* widget);
-    // Descriptive name: Shows the help text of the entry.
-    void showHelpText(cListNode* widget);
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 3; }
-};
-
-class cFE3DStateUserName : public cFE3DState {
-public:
-    cFE3DStateUserName()
-    {
-        Unknown68 = 1;
-        Unknown6C = 0;
-        Unknown70 = 0;
-    }
-    ~cFE3DStateUserName() {}
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
-    cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
-    void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called when the player goes back from a widget.
-    void onBack(cFE3DWidget* widget);
-    // Descriptive name: Called when the player selects a widget.
-    void onSelect(cFE3DWidget* widget);
-    void func_0029D7A8(int value);
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 0xA; }
-
-    /* 0x54 */ char Unknown54[0x14]; // the name being typed
-    /* 0x68 */ int Unknown68; // the next key replaces the name
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ cFE3DWNameEntry* Unknown70;
-    /* 0x74 */ cFE3DWSingleLineText* Unknown74; // shows the name
-};
-
-class cFE3DStateVenueSel : public cFE3DState {
-public:
-    cFE3DStateVenueSel() {}
-    ~cFE3DStateVenueSel() {}
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
-    void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the other state when this one stops being the top of the stack.
-    void onLoseFocus(cFE3DState* other);
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
-    cFE3DState* createNextState();
-    // Descriptive name: Lays out all of the screen's widgets.
-    void formatWidgets();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
-    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the screen starts to close on the way back.
-    void onStartClosingBack();
-    // Descriptive name: Enables the venues that are unlocked in the game mode.
-    void enableUnlockedVenues();
-    // Descriptive name: Called when the player selects a widget.
-    void onSelect(cFE3DWidget* widget);
-    void func_0029C010(cFE3DWidget* widget);
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 8; }
-
-    /* 0x54 */ cFE3DWidget* Unknown54[10]; // the menu's entries, one per track
-};
-
-class cFE3DStateEventSel : public cFE3DState {
-public:
-    cFE3DStateEventSel() {}
-    ~cFE3DStateEventSel() {}
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
-    cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
-    void onGainFocus(cFE3DState* other);
-    // Descriptive name: Called with the old and the new entry when the selection changes.
-    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
-    void onSelect(cFE3DWidget* widget);
-    // Descriptive name: Shows the help text of the entry.
-    void showHelpText(cListNode* widget);
-    // Descriptive name: Called when the screen starts to close on the way back.
-    void onStartClosingBack();
-    // Descriptive name: Called when the closing on the way to the next screen has ended.
-    void onClosedForward();
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 2; }
-};
-
-class cFE3DStateDifficultSel : public cFE3DState {
-public:
-    cFE3DStateDifficultSel() {}
-    ~cFE3DStateDifficultSel() {}
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    void onCreateScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
-    void onGainFocus(cFE3DState* other);
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
-    cFE3DState* createNextState();
-    // Descriptive name: Called with the old and the new entry when the selection changes.
-    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Shows the help text of the entry.
-    void showHelpText(cListNode* widget);
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 9; }
-};
-
 class cFE3DStateDVDContent : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 0xB; }
     cFE3DStateDVDContent()
     {
         Unknown54 = 0;
@@ -296,7 +139,6 @@ public:
         Unknown98 = 0;
         Unknown9C = 0;
     }
-    ~cFE3DStateDVDContent() {}
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     cFE3DState* createNextState();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
@@ -313,12 +155,11 @@ public:
     void onGainFocus(cFE3DState* other);
     // Descriptive name: Called with the other state when this one stops being the top of the stack.
     void onLoseFocus(cFE3DState* other);
-    // Descriptive name: Returns the number of the kind of screen.
-    int getStateType() { return 0xB; }
-    // Descriptive name: Called when the player presses key 0x61 on a menu entry.
-    void onKeyA(cFE3DWidget* widget) {}
+    ~cFE3DStateDVDContent() {}
     // Descriptive name: Called when the player presses key 0x63 on a menu entry.
-    void onKeyC(cFE3DWidget* widget) {}
+    void onKeyC(cFE3DWidget* widget);
+    // Descriptive name: Called when the player presses key 0x61 on a menu entry.
+    void onKeyA(cFE3DWidget* widget);
     void func_00296870(int id);
     void func_00297178();
     void func_00297FA0();
@@ -350,6 +191,157 @@ public:
     /* 0xAC */ int UnknownAC;
     /* 0xB0 */ int UnknownB0;
     /* 0xB4 */ int UnknownB4;
+};
+
+class cFE3DStateModeSelect : public cFE3DState {
+public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 1; }
+    cFE3DStateModeSelect() {}
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    void onSelect(cFE3DWidget* widget);
+    // Descriptive name: Shows the help text of the entry.
+    void showHelpText(cListNode* widget);
+    // Descriptive name: Called when the screen starts to close on the way back.
+    void onStartClosingBack();
+    // Descriptive name: Called when the opening has ended.
+    void onOpened();
+    // Descriptive name: Called when the closing on the way to the next screen has ended.
+    void onClosedForward();
+    ~cFE3DStateModeSelect() {}
+};
+
+class cFE3DStateNumPlayers : public cFE3DState {
+public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 3; }
+    cFE3DStateNumPlayers() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    void onGainFocus(cFE3DState* other);
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    cFE3DState* createNextState();
+    // Descriptive name: Called when the opening has ended.
+    void onOpened();
+    // Descriptive name: Called when the closing on the way to the next screen has ended.
+    void onClosedForward();
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    void onSelect(cFE3DWidget* widget);
+    // Descriptive name: Shows the help text of the entry.
+    void showHelpText(cListNode* widget);
+    ~cFE3DStateNumPlayers() {}
+};
+
+class cFE3DStateEventSel : public cFE3DState {
+public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 2; }
+    cFE3DStateEventSel() {}
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    void onSelect(cFE3DWidget* widget);
+    // Descriptive name: Shows the help text of the entry.
+    void showHelpText(cListNode* widget);
+    // Descriptive name: Called when the screen starts to close on the way back.
+    void onStartClosingBack();
+    // Descriptive name: Called when the closing on the way to the next screen has ended.
+    void onClosedForward();
+    ~cFE3DStateEventSel() {}
+};
+
+class cFE3DStateDifficultSel : public cFE3DState {
+public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 9; }
+    cFE3DStateDifficultSel() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    void onGainFocus(cFE3DState* other);
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    cFE3DState* createNextState();
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Shows the help text of the entry.
+    void showHelpText(cListNode* widget);
+    ~cFE3DStateDifficultSel() {}
+};
+
+class cFE3DStateVenueSel : public cFE3DState {
+public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 8; }
+    cFE3DStateVenueSel() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called with the other state when this one stops being the top of the stack.
+    void onLoseFocus(cFE3DState* other);
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    cFE3DState* createNextState();
+    // Descriptive name: Lays out all of the screen's widgets.
+    void formatWidgets();
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the screen starts to close on the way back.
+    void onStartClosingBack();
+    // Descriptive name: Enables the venues that are unlocked in the game mode.
+    void enableUnlockedVenues();
+    // Descriptive name: Called when the player selects a widget.
+    void onSelect(cFE3DWidget* widget);
+    void func_0029C010(cFE3DWidget* widget);
+    ~cFE3DStateVenueSel() {}
+
+    /* 0x54 */ cFE3DWidget* Unknown54[10]; // the menu's entries, one per track
+};
+
+class cFE3DStateUserName : public cFE3DState {
+public:
+    // Descriptive name: Returns the number of the kind of screen.
+    int getStateType() { return 0xA; }
+    cFE3DStateUserName()
+    {
+        Unknown68 = 1;
+        Unknown6C = 0;
+        Unknown70 = 0;
+    }
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called when the player goes back from a widget.
+    void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called when the player selects a widget.
+    void onSelect(cFE3DWidget* widget);
+    ~cFE3DStateUserName() {}
+    void func_0029D7A8(int value) { Unknown6C = value; }
+
+    /* 0x54 */ char Unknown54[0x14]; // the name being typed
+    /* 0x68 */ int Unknown68; // the next key replaces the name
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ cFE3DWNameEntry* Unknown70;
+    /* 0x74 */ cFE3DWSingleLineText* Unknown74; // shows the name
 };
 
 #endif /* FE_FE3DSTATES_TITLE_H */

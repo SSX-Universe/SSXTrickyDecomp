@@ -1431,7 +1431,7 @@ void c2PTrackLoad::unknownSlot7()
             bar.setValue(stats[0][i].Unknown04);
             bar.Unknown158 = static_cast<float>(stats[0][i].Unknown04) + stats[0][i].BoardBonus;
             bar.func_002B37E8(stats[0][i].Total, 1.0f);
-            bar.setPosition(t4Vector(215.0f - width, y, 0.0f, 1.0f));
+            bar.setPosition(215.0f - width, y, 0.0f, 1.0f);
             bar.renderText();
 
             bar.func_002B3818(0xC6);
@@ -1443,7 +1443,7 @@ void c2PTrackLoad::unknownSlot7()
             bar.setValue(stats[1][i].Unknown04);
             bar.Unknown158 = static_cast<float>(stats[1][i].Unknown04) + stats[1][i].BoardBonus;
             bar.func_002B37E8(stats[1][i].Total, 1.0f);
-            bar.setPosition(t4Vector(425.0f, y, 0.0f, 1.0f));
+            bar.setPosition(425.0f, y, 0.0f, 1.0f);
             bar.renderText();
             y += getWidgetSize(bar).Vector.Y + 10.0f;
         }

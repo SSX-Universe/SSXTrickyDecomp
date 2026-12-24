@@ -6,14 +6,6 @@
 #include "math/vector.h"
 #include "ui/uilistops.h"
 
-// Descriptive name: places a thing at pos. A cFE3DThing method in all but name: it would sit beside setPosition in ui/uidef.h.
-inline void placeThing(cFE3DThing* thing, const t4Vector& pos)
-{
-    t4Vector offset = pos - thing->Unknown80;
-    offset[3] = 1.0f;
-    thing->unknownSlot13(offset);
-}
-
 // The menu widget: a cFE3DWidget that holds a list of entries (cFE3DWidget-derived) and the selection among them.
 // The class has 44 slots (the widget's 40 and four new ones); its only retail derived class is cFE3DWList. There is no
 // counterpart in SSX 3, so member and virtual names are placeholders; the class name, base and slot count come from

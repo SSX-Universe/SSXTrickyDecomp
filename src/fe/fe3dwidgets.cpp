@@ -3,10 +3,6 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "fe3dwidgets.h"
-#pragma implementation "fe3dwentry.h"
-#endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
 #include "_Unknown/tu_0026CDC8.h"
@@ -955,7 +951,7 @@ void cFE3DWNameEntry::renderText()
             if (Unknown11C) {
                 cFont* font = cAppMan::TheAppMan->Unknown60;
                 float cursorY = y + font->MaxCharHeight * Unknown118 * 0.5f + 2.0f;
-                Unknown11C->setPosition(t4Vector(x + 1.0f, cursorY, 0.0f, 1.0f));
+                Unknown11C->setPosition(x + 1.0f, cursorY, 0.0f, 1.0f);
                 Unknown11C->renderText();
             }
             D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown0AC));
@@ -1728,7 +1724,7 @@ int cFE3DScrollingText::onInput(const tFE3DUnknown74* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", _GLOBAL_$I$setValue__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", _GLOBAL_$I$renderText__9cFE3DIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B26B0__18cFE3DScrollingTexti);
 
@@ -1737,12 +1733,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B26B8__18cFE3DScrollingTexti);
 INCLUDE_ASM("fe/fe3dwidgets", func_002B26C0__18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__18cFE3DScrollingTextP8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DScrollingText::unknownSlot37(t4Vector* out)
-{
-    *out = Unknown100;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setLineSpacing__18cFE3DScrollingTextf);
 
@@ -1775,9 +1765,6 @@ INCLUDE_ASM("fe/fe3dwidgets", getTextScale__18cFE3DScrollingText);
 INCLUDE_ASM("fe/fe3dwidgets", getFont__18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_18cFE3DScrollingText);
-#ifdef SKIP_ASM
-cFE3DScrollingText::~cFE3DScrollingText() {}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DScrollingText);
 
@@ -1820,19 +1807,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B2980__15cFE3DWNameEntryi);
 INCLUDE_ASM("fe/fe3dwidgets", isNameEntry__15cFE3DWNameEntry);
 
 INCLUDE_ASM("fe/fe3dwidgets", update__15cFE3DWNameEntry);
-#ifdef SKIP_ASM
-void cFE3DWNameEntry::update()
-{
-    if (Unknown10) {
-        updateActivity();
-    }
-    if (Unknown0A0) {
-        if (Unknown11C) {
-            Unknown11C->update();
-        }
-    }
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B2A08__15cFE3DWNameEntryP11cFE3DWidget);
 
@@ -1845,12 +1819,6 @@ INCLUDE_ASM("fe/fe3dwidgets", setNumColumns__15cFE3DWNameEntryi);
 INCLUDE_ASM("fe/fe3dwidgets", getNumColumns__15cFE3DWNameEntry);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_15cFE3DWNameEntry);
-#ifdef SKIP_ASM
-cFE3DWNameEntry::~cFE3DWNameEntry()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __15cFE3DWNameEntryP10cFE3DStateP11cFE3DWidgeti);
 
@@ -1859,12 +1827,6 @@ INCLUDE_ASM("fe/fe3dwidgets", __tf15cFE3DWNameEntry);
 INCLUDE_ASM("fe/fe3dwidgets", getSelected__13cFE3DWListBox);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_13cFE3DWListBox);
-#ifdef SKIP_ASM
-cFE3DWListBox::~cFE3DWListBox()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __13cFE3DWListBoxP10cFE3DStateP11cFE3DWidget);
 
@@ -1873,248 +1835,66 @@ INCLUDE_ASM("fe/fe3dwidgets", __13cFE3DWListBox);
 INCLUDE_ASM("fe/fe3dwidgets", __tf13cFE3DWListBox);
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntry__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntry()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", update__11cFE3DWEntry);
-#ifdef SKIP_ASM
-void cFE3DWEntry::update()
-{
-    if (Unknown10) {
-        updateActivity();
-    }
-    if (Unknown110) {
-        Unknown110->update();
-    }
-    if (Unknown114) {
-        Unknown114->update();
-    }
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetCentredVertically__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetCentredVertically()
-{
-    return (Unknown130 & 0xC) == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedBottom__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetAlignedBottom()
-{
-    return (Unknown130 >> 3) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedTop__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetAlignedTop()
-{
-    return (Unknown130 >> 2) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetCentred__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetCentred()
-{
-    return Unknown130 == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetCentredHorizontally__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetCentredHorizontally()
-{
-    return (Unknown130 & 3) == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedLeft__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetAlignedLeft()
-{
-    return (Unknown130 >> 1) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedRight__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isWidgetAlignedRight()
-{
-    return Unknown130 & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setWidgetAlignment__11cFE3DWEntryi);
-#ifdef SKIP_ASM
-void cFE3DWEntry::setWidgetAlignment(int value)
-{
-    Unknown130 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getWidgetAlignment__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::getWidgetAlignment()
-{
-    return Unknown130;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setWidgetBox__11cFE3DWEntryRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DWEntry::setWidgetBox(const t4Vector& value)
-{
-    Unknown140 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getWidgetBox__11cFE3DWEntry);
-#ifdef SKIP_ASM
-t4Vector cFE3DWEntry::getWidgetBox()
-{
-    return Unknown140;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryCentredVertically__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryCentredVertically()
-{
-    return (Unknown11C & 0xC) == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedBottom__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryAlignedBottom()
-{
-    return (Unknown11C >> 3) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedTop__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryAlignedTop()
-{
-    return (Unknown11C >> 2) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryCentred__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryCentred()
-{
-    return Unknown11C == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryCentredHorizontally__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryCentredHorizontally()
-{
-    return (Unknown11C & 3) == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedLeft__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryAlignedLeft()
-{
-    return (Unknown11C >> 1) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedRight__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::isEntryAlignedRight()
-{
-    return Unknown11C & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setEntryAlignment__11cFE3DWEntryi);
-#ifdef SKIP_ASM
-void cFE3DWEntry::setEntryAlignment(int value)
-{
-    Unknown11C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getEntryAlignment__11cFE3DWEntry);
-#ifdef SKIP_ASM
-int cFE3DWEntry::getEntryAlignment()
-{
-    return Unknown11C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setEntryBox__11cFE3DWEntryRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DWEntry::setEntryBox(const t4Vector& value)
-{
-    Unknown120 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getEntryBox__11cFE3DWEntry);
-#ifdef SKIP_ASM
-t4Vector cFE3DWEntry::getEntryBox()
-{
-    return Unknown120;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setSpacing__11cFE3DWEntryf);
-#ifdef SKIP_ASM
-void cFE3DWEntry::setSpacing(float value)
-{
-    Unknown118 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getSpacing__11cFE3DWEntry);
-#ifdef SKIP_ASM
-float cFE3DWEntry::getSpacing()
-{
-    return Unknown118;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setWidget__11cFE3DWEntryP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dwidgets", getWidget__11cFE3DWEntry);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DWEntry::getWidget()
-{
-    return Unknown114;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setEntry__11cFE3DWEntryP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dwidgets", getEntry__11cFE3DWEntry);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DWEntry::getEntry()
-{
-    return Unknown110;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_11cFE3DWEntry);
-#ifdef SKIP_ASM
-cFE3DWEntry::~cFE3DWEntry()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __11cFE3DWEntryP10cFE3DStateP11cFE3DWidgetii);
 
@@ -2123,20 +1903,8 @@ INCLUDE_ASM("fe/fe3dwidgets", __11cFE3DWEntry);
 INCLUDE_ASM("fe/fe3dwidgets", __tf11cFE3DWEntry);
 
 INCLUDE_ASM("fe/fe3dwidgets", isProgressBar__16cFE3DProgressBar);
-#ifdef SKIP_ASM
-int cFE3DProgressBar::isProgressBar()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", format__16cFE3DProgressBar);
-#ifdef SKIP_ASM
-void cFE3DProgressBar::format()
-{
-    placeArrows();
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B37E8__16cFE3DProgressBarff);
 
@@ -2191,63 +1959,20 @@ INCLUDE_ASM("fe/fe3dwidgets", getStep__16cFE3DProgressBar);
 INCLUDE_ASM("fe/fe3dwidgets", getValue__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__16cFE3DProgressBar);
-#ifdef SKIP_ASM
-void cFE3DProgressBar::destroyListNode()
-{
-    if (Unknown188) {
-        delete Unknown188;
-    }
-    if (Unknown18C) {
-        delete Unknown18C;
-    }
-    Unknown188 = 0;
-    Unknown18C = 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_16cFE3DProgressBar);
-#ifdef SKIP_ASM
-cFE3DProgressBar::~cFE3DProgressBar()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __16cFE3DProgressBarP10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dwidgets", __16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", setIncreaseArrow__16cFE3DProgressBarP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DProgressBar::setIncreaseArrow(cFE3DWidget* value)
-{
-    Unknown18C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getIncreaseArrow__16cFE3DProgressBar);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DProgressBar::getIncreaseArrow()
-{
-    return Unknown18C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", setDecreaseArrow__16cFE3DProgressBarP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DProgressBar::setDecreaseArrow(cFE3DWidget* value)
-{
-    Unknown188 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", getDecreaseArrow__16cFE3DProgressBar);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DProgressBar::getDecreaseArrow()
-{
-    return Unknown188;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __tf16cFE3DProgressBar);
 
@@ -2260,9 +1985,6 @@ INCLUDE_ASM("fe/fe3dwidgets", getTileV__14cFE3DTiledIcon);
 INCLUDE_ASM("fe/fe3dwidgets", getTileU__14cFE3DTiledIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_14cFE3DTiledIcon);
-#ifdef SKIP_ASM
-cFE3DTiledIcon::~cFE3DTiledIcon() {}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __14cFE3DTiledIconP10cFE3DStateP11cFE3DWidget);
 
@@ -2279,9 +2001,6 @@ INCLUDE_ASM("fe/fe3dwidgets", setTexture__9cFE3DIconi);
 INCLUDE_ASM("fe/fe3dwidgets", getTexture__9cFE3DIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_9cFE3DIcon);
-#ifdef SKIP_ASM
-cFE3DIcon::~cFE3DIcon() {}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __9cFE3DIconP10cFE3DStateP11cFE3DWidget);
 
@@ -2348,47 +2067,16 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC8__10cFE3DWTextf);
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4CD8__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__10cFE3DWTextRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DWText::unknownSlot13(const t4Vector& value)
-{
-    t4Vector offset = value;
-    offset.Vector.W = 0;
-    Unknown80 += offset;
-    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__10cFE3DWTextRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DWText::unknownSlot38(const t4Vector& value)
-{
-    Unknown100 = value;
-    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
-    Unknown12C.wrapText(Unknown11C);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", format__10cFE3DWText);
-#ifdef SKIP_ASM
-void cFE3DWText::format()
-{
-    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
-    Unknown12C.wrapText(Unknown11C);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTextb);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DWText::unknownSlot9(const tVec4F& value)
-{
-    Unknown60 = value;
-    Unknown12C.TextColour = tVec4F(Unknown60);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4E60__10cFE3DWTexti);
 
@@ -2403,9 +2091,6 @@ INCLUDE_ASM("fe/fe3dwidgets", setFont__10cFE3DWTextP5cFont);
 INCLUDE_ASM("fe/fe3dwidgets", getFont__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_10cFE3DWText);
-#ifdef SKIP_ASM
-cFE3DWText::~cFE3DWText() {}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __10cFE3DWText);
 

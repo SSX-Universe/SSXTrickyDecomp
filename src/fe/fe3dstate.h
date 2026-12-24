@@ -21,6 +21,6 @@ void startFade(cAIUnknown72C* obj, const tRGB& colour, float a, float b, float c
 
 #include "fe/fe3dwgroup.h"
 
-#include "fe/fe3dwentry.h"
+#include "fe/fe3dwidgets.h"
 
 #endif /* FE_FE3DSTATE_H */

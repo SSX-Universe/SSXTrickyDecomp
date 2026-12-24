@@ -16,8 +16,8 @@ public:
     {
         func_00265BB8();
     }
-    ~tFE3DUnknown74();
-    void func_00265BB8();
+    ~tFE3DUnknown74() {}
+    void func_00265BB8() { Unknown44 = -1; }
     void func_0026D1C0(int value);
     void func_0026D1C8();
     void func_0026D348();
