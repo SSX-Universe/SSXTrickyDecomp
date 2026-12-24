@@ -6,6 +6,15 @@
 
 // cFE3DWidget. Descriptive file name.
 
+// How a widget lies in its box: one bit for each side, and centred where neither side is set (descriptive names).
+enum tFE3DAlign {
+    kAlignCentre = 0,
+    kAlignRight = 1,
+    kAlignLeft = 2,
+    kAlignTop = 4,
+    kAlignBottom = 8,
+};
+
 class cFE3DState;
 
 // Base of the widgets. The slot numbers follow doc/evidence/vtables_ntsc.tsv: slots 0-27 are cFE3DThing's,

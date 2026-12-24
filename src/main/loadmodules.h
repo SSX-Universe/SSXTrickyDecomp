@@ -76,19 +76,20 @@ void getTrackPictureName(int track, char* file); // the picture of a track
 // Descriptive name: Writes the file name of the picture for the rider.
 void getRiderPictureName(int rider, char* file); // the picture of a rider
 
-// The kinds of prize, by number (descriptive names; 4 is a board). An enum: addPrizes orders its stores to the kind
+// The kinds of prize, named after EA's text ids for them (kUnlockSSXCourse..; MEDAL is ours).
+// An enum: addPrizes orders its stores to the kind
 // freely against those to the ints beside it.
 enum tPrizeKind {
-    PRIZE_KIND_0,
-    PRIZE_KIND_1,
-    PRIZE_KIND_2,
-    PRIZE_KIND_3,
+    PRIZE_KIND_SHOWOFF_COURSE,
+    PRIZE_KIND_SSX_COURSE,
+    PRIZE_KIND_COURSE,
+    PRIZE_KIND_CHARACTER,
     PRIZE_KIND_BOARD,
-    PRIZE_KIND_5,
-    PRIZE_KIND_6,
-    PRIZE_KIND_7,
-    PRIZE_KIND_8,
-    PRIZE_KIND_9
+    PRIZE_KIND_OUTFIT,
+    PRIZE_KIND_STATUS_LEVEL,
+    PRIZE_KIND_MEDAL,
+    PRIZE_KIND_TRICK_BOOK_COMPLETED,
+    PRIZE_KIND_TRICK_BOOK
 };
 
 // One of the prizes a race gave (0xC bytes); gNumPrizes is their number.

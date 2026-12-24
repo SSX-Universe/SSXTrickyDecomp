@@ -594,13 +594,13 @@ INCLUDE_ASM("main/gamedata", getRecords__9cGameDataii);
 #ifdef SKIP_ASM
 tRecordTable* cGameData::getRecords(int which, int index)
 {
-    if (which == 0) {
+    if (which == kRecordList_Race) {
         return &Options.CourseRecords[index].A;
     }
-    if (which == 1) {
+    if (which == kRecordList_Showoff) {
         return &Options.CourseRecords[index].B;
     }
-    if (which == 2) {
+    if (which == kRecordList_TimedRace) {
         return &Options.CourseRecords[index].C;
     }
     return 0;
@@ -1503,7 +1503,7 @@ void cGameData::endRace()
                     insertRecord(&record->B, Unknown3264.Records[index].Unknown7C, &entry);
                 if (added) {
                     gBeatenRecords[count].Rider = rider->SlotId;
-                    gBeatenRecords[count].Kind = kRecordList_B;
+                    gBeatenRecords[count].Kind = kRecordList_Showoff;
                     gBeatenRecords[count].Part = &record->B;
                     gBeatenRecords[count].Entry = added;
                     count++;
@@ -1523,7 +1523,7 @@ void cGameData::endRace()
                 tRecordEntry* added = insertRecord(&record->A, Unknown3264.Unknown18[index], &entry);
                 if (added) {
                     gBeatenRecords[count].Rider = rider->SlotId;
-                    gBeatenRecords[count].Kind = kRecordList_A;
+                    gBeatenRecords[count].Kind = kRecordList_Race;
                     gBeatenRecords[count].Part = &record->A;
                     gBeatenRecords[count].Entry = added;
                     count++;
@@ -1540,7 +1540,7 @@ void cGameData::endRace()
         tRecordEntry* added = insertRecord(&record->C, Unknown3264.Unknown18[index], &entry);
         if (added) {
             gBeatenRecords[count].Rider = rider->SlotId;
-            gBeatenRecords[count].Kind = kRecordList_C;
+            gBeatenRecords[count].Kind = kRecordList_TimedRace;
             gBeatenRecords[count].Part = &record->C;
             gBeatenRecords[count].Entry = added;
             count++;

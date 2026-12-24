@@ -930,7 +930,7 @@ void cBXAudio::SayUnlocked()
         if (entries[i].Unknown04 < 0) {
             continue;
         }
-        if (entries[i].Unknown04 < 3) {
+        if (entries[i].Unknown04 < PRIZE_KIND_CHARACTER) {
             int track = 0;
             switch (entries[i].Unknown08) {
             case kVenueGaribaldi:

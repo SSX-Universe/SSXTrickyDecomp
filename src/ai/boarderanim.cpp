@@ -3170,7 +3170,7 @@ INCLUDE_ASM("ai/boarderanim", func_001615E8__14cAIUnknown46C0P16cBoarderSequence
 int cAIUnknown46C0::func_001615E8(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    if (Rider->BoardKind == 2) {
+    if (Rider->BoardKind == kBoard_Alpine) {
         return play(kAID_R_FAKIECRUISE, 0, 5);
     }
     return play(kAID_RL_BASECYCLEFAST, 0, 5);

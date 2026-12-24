@@ -17,7 +17,7 @@ void cSitAndWaitControl::update(const tControlCmd& cmd)
             (game->Views + ViewIndex)->Camera->startScript("RaceStarted2", 0);
         }
         RiderAnim.play(kAID_SG_FREERIDEGU, 0, 5);
-        setMotionState(6);
+        setMotionState(MS_WipeoutRecover);
         setControlState(CS_GetupFromSit);
     }
 }
@@ -33,7 +33,7 @@ void cGetupFromSitControl::update(const tControlCmd& cmd)
             RiderAnim.play(kAID_J_2GO, 0, 5);
         }
         setControlState(CS_Cruise);
-        setMotionState(2);
+        setMotionState(MS_Ground);
         cBoarder* rider = this;
         rider->Velocity += rider->Forward * 416.66666f;
     } else {
@@ -66,7 +66,7 @@ void cGate2BaseControl::update(const tControlCmd& cmd)
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     } else if (RiderAnim.getCurrentAnimID(0) != kAID_G_GATE2BASE) {
-        setMotionState(2);
+        setMotionState(MS_Ground);
         setControlState(CS_Cruise);
     }
 }
@@ -169,12 +169,12 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
     if (~Velocity == 0.0f) {
         if (Unknown238.X >= RiderAnim.getCurrentAnimMarkTime(2, 0)) {
             Velocity = Forward * ((Entry->Stats[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
-            setMotionState(2);
+            setMotionState(MS_Ground);
         }
     }
     if (Unknown238.X == 1.0f) {
-        if (MotionState != 2) {
-            setMotionState(2);
+        if (MotionState != MS_Ground) {
+            setMotionState(MS_Ground);
         }
         RiderAnim.play(kAID_G_GATE2BASE, 0, 5);
         setControlState(CS_Gate2Base);

@@ -23,7 +23,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeOutMotioni);
 void cWipeOutMotion::gainFocus(int previous)
 {
     setupBody();
-    IsRidingFakie = Entry->IsGoofy && BoardKind == 2;
+    IsRidingFakie = Entry->IsGoofy && BoardKind == kBoard_Alpine;
     float heading = IsRidingFakie ? 3.1415927f : 0.0f;
     RiderAnim.setHeadingOffset(heading);
     RiderAnim.setUnknown014(IsRidingFakie);
@@ -164,7 +164,7 @@ void cWipeOutMotion::resolve()
                     if (facing > 0.9f && spin < 4.0f) {
                         Unknown1F0.clear();
                         RiderAnim.play(kAID_A_FALLRECOVER, 0, 5);
-                        setMotionState(1);
+                        setMotionState(MS_Air);
                         setControlState(CS_NaturalAir);
                         return;
                     }
@@ -204,7 +204,7 @@ void cWipeOutMotion::resolve()
             } else {
                 RiderAnim.play(kAID_CT_STRETCH2BASE, 0, 5);
             }
-            setMotionState(2);
+            setMotionState(MS_Ground);
             setControlState(CS_Cruise);
             return;
         }
@@ -481,7 +481,7 @@ void cWipeOutMotion::playGetUpAnim()
         if (side > limit) {
             RiderAnim.play(kAID_GU_FROMFACEFWD, 0, 5);
         } else if (front > limit) {
-            if (Entry->IsGoofy && BoardKind == 2) {
+            if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
                 rotateOrientation(Up, 1.5707964f);
                 RiderAnim.setHeadingOffset(0.0f);
                 IsRidingFakie = 0;
@@ -490,7 +490,7 @@ void cWipeOutMotion::playGetUpAnim()
                 RiderAnim.setHeadingOffset(3.1415927f);
                 IsRidingFakie = 1;
             }
-            if (BoardKind == 2) {
+            if (BoardKind == kBoard_Alpine) {
                 RiderAnim.play(kAID_GU_FROMFACERIGHT2FAKIE, 0, 5);
             } else {
                 RiderAnim.setUnknown014(1);
@@ -500,7 +500,7 @@ void cWipeOutMotion::playGetUpAnim()
             rotateOrientation(Up, 3.1415927f);
             RiderAnim.play(kAID_GU_FROMFACEBWD, 0, 5);
         } else {
-            if (Entry->IsGoofy && BoardKind == 2) {
+            if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
                 rotateOrientation(Up, -1.5707964f);
             } else {
                 rotateOrientation(Up, 1.5707964f);
@@ -513,7 +513,7 @@ void cWipeOutMotion::playGetUpAnim()
             rotateOrientation(Up, 3.1415927f);
             RiderAnim.play(kAID_CT_ROLLBWD2BASE, 0, 5);
         } else if (front > limit) {
-            if (Entry->IsGoofy && BoardKind == 2) {
+            if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
                 rotateOrientation(Up, 1.5707964f);
                 RiderAnim.setHeadingOffset(0.0f);
                 IsRidingFakie = 0;
@@ -522,7 +522,7 @@ void cWipeOutMotion::playGetUpAnim()
                 RiderAnim.setHeadingOffset(3.1415927f);
                 IsRidingFakie = 1;
             }
-            if (BoardKind == 2) {
+            if (BoardKind == kBoard_Alpine) {
                 RiderAnim.play(kAID_GU_FROMBUTTRIGHT2FAKIE, 0, 5);
             } else {
                 RiderAnim.setUnknown014(1);
@@ -531,7 +531,7 @@ void cWipeOutMotion::playGetUpAnim()
         } else if (side < -limit) {
             RiderAnim.play(kAID_GU_FROMBUTTFWD, 0, 5);
         } else {
-            if (Entry->IsGoofy && BoardKind == 2) {
+            if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
                 rotateOrientation(Up, -1.5707964f);
             } else {
                 rotateOrientation(Up, 1.5707964f);
@@ -542,7 +542,7 @@ void cWipeOutMotion::playGetUpAnim()
     t4Vector moved = RiderAnim.getCurrentAnimPosition(0);
     t4Vector after = Rotation.xform(moved);
     Position += before - after;
-    setMotionState(6);
+    setMotionState(MS_WipeoutRecover);
     setControlState(CS_WipeoutRecover);
 }
 #endif

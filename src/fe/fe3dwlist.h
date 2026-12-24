@@ -7,7 +7,7 @@
 class cFE3DWList : public cFE3DMenu {
 public:
     cFE3DWList()
-        : cFE3DMenu(0, 0, 1, 2, 0)
+        : cFE3DMenu(0, 0, 1, kAlignLeft, 0)
     {
     }
     // Retail's constructor; it takes the kind of list before the menu's three values.

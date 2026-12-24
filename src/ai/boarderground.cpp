@@ -28,7 +28,7 @@ INCLUDE_ASM("ai/boarderground", func_00128470__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00128470()
 {
-    setMotionState(1);
+    setMotionState(MS_Air);
     if (ControlState == CS_Jump) {
         applyJumpPop(0.0f);
         leavePrewind();
@@ -59,7 +59,7 @@ void cBoarder::applyJumpPop(float minimum)
         pop = minimum;
     }
     bool isPipe = false;
-    if (MotionState == 3) {
+    if (MotionState == MS_Railslide) {
         Velocity += Up * pop;
     } else {
         float cosMin = fCos(0.87266463f);
@@ -179,7 +179,7 @@ INCLUDE_ASM("ai/boarderground", func_00129500__8cBoarder);
 void cBoarder::func_00129500()
 {
     float lean = Lean.X;
-    if (MotionState == 3) {
+    if (MotionState == MS_Railslide) {
         Unknown244.RateSlide(0.0f, 66.666664f);
     } else {
         float speed = ~Velocity * 0.69444442f;
@@ -304,10 +304,10 @@ static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
 void cBoarder::func_00129628()
 {
     setRotation(RiderMatrix, reinterpret_cast<const tquat&>(Rotation));
-    if (Lean.X != 0.0f && MotionState != 3) {
-        if (BoardKind == 2) {
+    if (Lean.X != 0.0f && MotionState != MS_Railslide) {
+        if (BoardKind == kBoard_Alpine) {
             rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 1.13446403f);
-        } else if (BoardKind == 0) {
+        } else if (BoardKind == kBoard_BX) {
             rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
         } else {
             rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
@@ -333,13 +333,13 @@ void cBoarder::func_00129628()
     if ((ControlState != CS_Void || sequence == kAID_G_GATESTART) && sequence != kAID_T_EXPERIMENT &&
         sequence != kAID_TW_EXPERIMENT && RiderAnim.getCurrentAnimCategory(0) != 0x10) {
         t4Vector place = center;
-        if (MotionState == 2 || MotionState == 4) {
+        if (MotionState == MS_Ground || MotionState == MS_Static) {
             place += DampGroundNormal * KneeOffset * Entry->Scale;
         }
         t4Vector first;
         t4Vector second;
         if (Entry->Unknown78) {
-            if (MotionState == 2 || MotionState == 3) {
+            if (MotionState == MS_Ground || MotionState == MS_Railslide) {
                 float sine;
                 float cosine;
                 fSinCos(Unknown164 * (-0.00785398204f / Entry->Scale), &sine, &cosine);
@@ -381,11 +381,11 @@ void cBoarder::func_00129628()
     float front;
     float back;
     float half;
-    if (BoardKind == 0) {
+    if (BoardKind == kBoard_BX) {
         front = 96.0936813f;
         back = 98.0285797f;
         half = 16.2265091f;
-    } else if (BoardKind == 1) {
+    } else if (BoardKind == kBoard_Freestyle) {
         front = 84.922966f;
         back = 84.0726318f;
         half = 16.2327843f;
@@ -417,7 +417,7 @@ void cBoarder::func_0012AE18(float)
 {
     Model.poseBoard(&RiderMatrix);
     t4Matrix* board = getMatrices(Model.Parts[1]);
-    if (MotionState == 2) {
+    if (MotionState == MS_Ground) {
         t4Vector side;
         side = board->Rows[0];
         t4Vector axis = DampGroundNormal % side;
@@ -529,7 +529,7 @@ void cBoarder::func_0012BEE0()
     }
     func_00106DC0(this);
     if (RailslideMode == 3 || RailslideMode == 4) {
-        if (BoardKind == 2 && Entry->IsGoofy != 0) {
+        if (BoardKind == kBoard_Alpine && Entry->IsGoofy != 0) {
             RiderAnim.setHeadingOffset(3.1415927f);
         } else {
             RiderAnim.setHeadingOffset(0.0f);
