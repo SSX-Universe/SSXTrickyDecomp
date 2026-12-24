@@ -3,6 +3,8 @@
 #include "string.h"
 #include <stdio.h>
 #ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "sound/bxaudio.h"
 #include "fe/fe3dstatemcoverlay.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dsound.h"
