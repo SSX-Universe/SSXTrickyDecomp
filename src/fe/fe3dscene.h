@@ -145,7 +145,7 @@ public:
     // Descriptive name: which of four animations the chosen character plays next.
     char getNextAnimVariant();
     // Descriptive name: Sets the number of players in the front end.
-    void setNumPlayers(char value);
+    void setNumPlayers(char players);
     // Descriptive name: sets the roster up for the chosen mode and ends the front end.
     void startRace();
     // Descriptive name: Returns how many of the two pads are connected.

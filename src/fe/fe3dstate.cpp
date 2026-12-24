@@ -22,6 +22,7 @@
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -184,7 +185,7 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Buttons, cAppMan::TheAppMan->MenuFont);
                 entry->setRightIcon(kCommandIcons[i].Picture, kCommandIcons[i].TextID);
                 entry->ID = kCommandIcons[i].ID;
-                entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                entry->setColour(COLOUR_WHITE);
                 static_cast<cFE3DWSingleLineText*>(entry->Entry)->Shadow = 1;
                 Buttons->addEntry(entry);
                 commands &= ~kCommandIcons[i].ID;
@@ -217,11 +218,12 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     float cornerHeight = getOverlayPicture(kFEPicture_TopPanelEdgeLeft)->Height;
     float sideHeight = getOverlayPicture(kFEPicture_TopPanelLeft)->Height;
     getOverlayPicture(kFEPicture_TopPanelEdgeLeft);
+    // The panel at the top: the title on its bar, the area behind and the edge below.
     cFE3DWGroup* group = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     cFE3DIcon* icon;
     {
         cFE3DWSingleLineText* title = new ("f3wtxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        title->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title->setColour(COLOUR_WHITE);
         title->TextScale = 1.0f;
         title->setUnicodeStringByID(titleId);
         title->setPosition(20.0f, 20.0f, 0.0f, 1.0f);
@@ -252,6 +254,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     ADD_PANEL_PIECE(group, cFE3DIcon, "f3icn", icon, kFEPicture_TopPanelEdgeLeft, 0.0f, sideHeight, cornerHeight, 1.0f);
     ADD_PANEL_PIECE(group, cFE3DIcon, "f3icn", icon, kFEPicture_TopPanelEdgeRight, 320.0f, sideHeight, cornerHeight, 1.0f);
     TitlePanel = group;
+    // The panel at the bottom: its area, the edge above, the buttons and the help text.
     cFE3DWGroup* panel = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     float panelHeight = sideHeight + barHeight;
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
@@ -275,7 +278,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     }
     BottomPanel = panel;
     HelpText = new ("f3hlptxt", 0) cFE3DWText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
-    HelpText->setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    HelpText->setColour(COLOUR_YELLOW);
     static_cast<cFE3DWText*>(HelpText)->setShadow(1);
     HelpText->setPosition(20.0f, 37.0f, 0.0f, 1.0f);
     HelpText->DrawLayer = 3;
@@ -365,11 +368,14 @@ void cFE3DState::createMenuScreen(float y, int titleId, int mask)
 
 INCLUDE_ASM("fe/fe3dstate", finishList__10cFE3DState);
 #ifdef SKIP_ASM
+// Lays the finished screen out: centres the menu, starts the pulsing of its entries and lets the panels slide in from
+// above and below.
 void cFE3DState::finishList()
 {
     if (Menu) {
         Menu->format();
         Menu->moveBy(Menu->CellSize * -0.5f);
+        // Arrows that stay in place are at the two sides of the panel.
         if (Menu->ArrowsFixed && Menu->PreviousArrow) {
             t4Vector size;
             static_cast<cFE3DWidget*>(Menu->PreviousArrow)->getSize(&size);
@@ -380,6 +386,7 @@ void cFE3DState::finishList()
             Menu->PreviousArrow->setPosition(left);
             Menu->NextArrow->setPosition(right);
         }
+        // The colour of the chosen entry goes between white and orange.
         if (Menu->isVertical()) {
             t4Vector from(1.0f, 1.0f, 1.0f, 1.0f);
             t4Vector to(1.0f, 0.953f, 0.729f, 0.106f);
@@ -460,13 +467,13 @@ void cFE3DState::startClosingBack()
     case kFade_InAndOut:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
-        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, GM_BLEND_ALPHA);
         break;
     }
     case kFade_Out:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
-        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, GM_BLEND_ALPHA);
         break;
     }
     }
@@ -485,13 +492,13 @@ void cFE3DState::startClosingForward()
     case kFade_InAndOut:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
-        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, GM_BLEND_ALPHA);
         break;
     }
     case kFade_Out:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
-        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, GM_BLEND_ALPHA);
         break;
     }
     }
@@ -656,23 +663,26 @@ INCLUDE_RODATA("fe/fe3dstate", D_003AE5D8);
 
 INCLUDE_ASM("fe/fe3dstate", onUpdate__10cFE3DState);
 #ifdef SKIP_ASM
+// Handles the pads once the screen is open and the camera has arrived, and opens the next screen when this one is done.
 void cFE3DState::onUpdate()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     updateTransition();
+    // A press of select cuts the way of the camera short.
     if (scene->Camera && !scene->Camera->isFinished() && CameraSkippable) {
         for (int i = 0; i < 2; i++) {
             if (isSelectKey(scene->Inputs[i])) {
                 scene->Camera->rushScript();
                 scene->Sound->stopTransitionSound();
                 tRGB colour(0.0f, 0.0f, 0.0f);
-                startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 0.5f, 3);
+                startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 0.5f, GM_BLEND_ALPHA);
             }
         }
     }
     if (isOpen() && (!scene->Camera || scene->Camera->isFinished())) {
         int handled = 0;
         for (int i = 0; i < 2; i++) {
+            // Square opens the options over any screen that allows it.
             if (OptionsAllowed && isSquareKey(scene->Inputs[i])) {
                 ForwardFade = kFade_None;
                 startClosingForward();

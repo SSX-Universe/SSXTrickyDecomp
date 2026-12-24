@@ -23,6 +23,7 @@
 #include "render/font.h"
 #include "render/graphicsman.h"
 #include "replay/replay.h"
+#include "ui/medalpoints.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlayrecord.h"
 #include "ui/replayoverlay.h"
@@ -286,14 +287,6 @@ INCLUDE_RODATA("ui/hudoverlay", D_0038D990);
 INCLUDE_RODATA("ui/hudoverlay", D_0038D9A8);
 
 INCLUDE_RODATA("ui/hudoverlay", D_0038D9C0);
-
-// Descriptive name: the points for the gold, silver and bronze medal, if it is this course.
-#define SET_MEDAL_POINTS(points, course, venue, gold, silver, bronze) \
-    if (course == venue) { \
-        points[0] = gold; \
-        points[1] = silver; \
-        points[2] = bronze; \
-    }
 
 INCLUDE_ASM("ui/hudoverlay", __11cHUDOverlay);
 #ifdef SKIP_ASM

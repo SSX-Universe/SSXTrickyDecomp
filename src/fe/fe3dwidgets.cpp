@@ -23,6 +23,7 @@
 #include "render/graphicsman.h"
 #include <string.h>
 #include "render/ps2screentint.h"
+#include "ui/menudrawing.h"
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.
@@ -67,11 +68,11 @@ void cFE3DIcon::renderText()
 
 INCLUDE_ASM("fe/fe3dwidgets", setIcon__9cFE3DIconffi);
 #ifdef SKIP_ASM
-void cFE3DIcon::setIcon(float x, float y, int value)
+void cFE3DIcon::setIcon(float width, float height, int picture)
 {
     setStatic(1);
-    setSize(t4Vector(x, y, 0.0f, 0.0f));
-    Texture = value;
+    setSize(t4Vector(width, height, 0.0f, 0.0f));
+    Texture = picture;
     PictureFlags = 0;
 }
 #endif
@@ -155,7 +156,7 @@ void cFE3DWEntry::setLeftIcon(int icon, int text)
         height = 17.0f;
     }
     iconWidget->setIcon(width, height, icon);
-    iconWidget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    iconWidget->setColour(COLOUR_WHITE);
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Widget);
     Spacing = 5.0f;
     line->setUnicodeStringByID(text);
@@ -185,7 +186,7 @@ void cFE3DWEntry::setRightIcon(int icon, int text)
         height = 17.0f;
     }
     iconWidget->setIcon(width, height, icon);
-    iconWidget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    iconWidget->setColour(COLOUR_WHITE);
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Entry);
     line->setUnicodeStringByID(text);
     line->TextScale = 0.7f;
@@ -309,20 +310,21 @@ void cFE3DProgressBar::renderText()
     if (!Visible) {
         return;
     }
-    int flags = 0;
+    int pictureFlags = 0;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
+    // The colour goes from that of the empty end to that of the value.
     tARGB corner0;
     tARGB corner1;
     tARGB corner2;
     tARGB corner3;
     float range = Maximum - Minimum;
-    float value = Value - Minimum;
+    float filled = Value - Minimum;
     tARGB colour = StartColour;
-    colour.R += (EndColour.R - StartColour.R) * value / range;
-    colour.G += (EndColour.G - StartColour.G) * value / range;
-    colour.B += (EndColour.B - StartColour.B) * value / range;
+    colour.R += (EndColour.R - StartColour.R) * filled / range;
+    colour.G += (EndColour.G - StartColour.G) * filled / range;
+    colour.B += (EndColour.B - StartColour.B) * filled / range;
     float x;
     float y;
     float width;
@@ -335,10 +337,10 @@ void cFE3DProgressBar::renderText()
         height = Size.Vector.Y;
         x = Position.Vector.X;
         y = Position.Vector.Y;
-        width = value * Size.Vector.X / range;
+        width = filled * Size.Vector.X / range;
         if (Direction == kBar_Left) {
             x += Size.Vector.X;
-            flags = 1;
+            pictureFlags = PICTURE_MIRRORED;
             width = -width;
         }
         break;
@@ -349,10 +351,10 @@ void cFE3DProgressBar::renderText()
         width = Size.Vector.X;
         x = Position.Vector.X;
         y = Position.Vector.Y;
-        height = value * Size.Vector.Y / range;
+        height = filled * Size.Vector.Y / range;
         if (Direction == kBar_Up) {
             y += Size.Vector.Y;
-            flags = 2;
+            pictureFlags = PICTURE_UPSIDE_DOWN;
             height = -height;
         }
         break;
@@ -361,7 +363,8 @@ void cFE3DProgressBar::renderText()
     }
     gShapeRenderer.setColour(EmptyColour);
     drawPictureTiled(getOverlayPicture(this, EmptyPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
-                  Size.Vector.Y, flags, EmptyTileU, EmptyTileV);
+                  Size.Vector.Y, pictureFlags, EmptyTileU, EmptyTileV);
+    // The end of the bar, behind its full side.
     if (EndPicture >= 0) {
         if (Direction == kBar_Right) {
             drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
@@ -378,6 +381,7 @@ void cFE3DProgressBar::renderText()
         }
     }
     graphics->SetDrawLayer(saved + DrawLayer + 1);
+    // The part between the value and the upper limit (-9999: none), in a colour of its own.
     if (Value < UpperLimit && UpperLimit != -9999.0f) {
         float part = (UpperLimit - Minimum) / range;
         gShapeRenderer.setColour(LimitColour);
@@ -403,10 +407,10 @@ void cFE3DProgressBar::renderText()
     }
     if (Direction == kBar_Right || Direction == kBar_Left) {
         drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
-                      value / range * FilledTileU, FilledTileV);
+                      filled / range * FilledTileU, FilledTileV);
     } else {
         drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
-                      FilledTileU, value / range * FilledTileV);
+                      FilledTileU, filled / range * FilledTileV);
     }
     if (Focused) {
         if (DecreaseArrow) {
@@ -896,10 +900,10 @@ char cFE3DWNameEntry::getSelectedChar()
 
 INCLUDE_ASM("fe/fe3dwidgets", selectChar__15cFE3DWNameEntryc);
 #ifdef SKIP_ASM
-void cFE3DWNameEntry::selectChar(char value)
+void cFE3DWNameEntry::selectChar(char character)
 {
     for (int i = 0; i < kNumNameEntryCharacters; i++) {
-        if (kNameEntryCharacters[i] == value) {
+        if (kNameEntryCharacters[i] == character) {
             CurrentCell = i;
         }
     }
@@ -931,8 +935,8 @@ void cFE3DWNameEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", renderText__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
-// Draws the grid of 42 characters, with the cursor widget at the selected one. An 'e' stands for the text of string 0x112
-// and a 'd' for an icon.
+// Draws the grid of 42 characters, with the cursor widget at the selected one. An 'e' stands for the word "End" and a
+// 'd' for the picture of the delete key.
 void cFE3DWNameEntry::renderText()
 {
     if (!Visible) {
@@ -1001,7 +1005,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
@@ -1020,7 +1024,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
@@ -1041,7 +1045,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
@@ -1058,21 +1062,21 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
     if (isSelectKey(message)) {
         State->onSelect(this);
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Select]);
         }
         return 1;
     }
     if (isBackKey(message)) {
         State->onBack(this);
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[2]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Back]);
         }
         return 1;
     }
@@ -1495,11 +1499,11 @@ void cFE3DScrollingText::format()
 
 INCLUDE_ASM("fe/fe3dwidgets", addLine__18cFE3DScrollingTexti);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::addLine(int value)
+void cFE3DScrollingText::addLine(int textId)
 {
     for (int i = NumLines - 1; i >= 0; i++) {
         if (Lines[i] == -1) {
-            Lines[i] = value;
+            Lines[i] = textId;
             return;
         }
     }
@@ -1575,15 +1579,15 @@ void cFE3DScrollingText::clearLines()
 
 INCLUDE_ASM("fe/fe3dwidgets", setSpeed__18cFE3DScrollingTextf);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::setSpeed(float value)
+void cFE3DScrollingText::setSpeed(float speed)
 {
     float limit = Font->MaxCharHeight * 0.35f;
-    if (value < 0.1f) {
-        value = 0.1f;
-    } else if (limit < value) {
-        value = limit;
+    if (speed < 0.1f) {
+        speed = 0.1f;
+    } else if (limit < speed) {
+        speed = limit;
     }
-    Speed = value;
+    Speed = speed;
 }
 #endif
 
@@ -1628,6 +1632,7 @@ void cFE3DScrollingText::renderText()
             if (Direction == kScroll_Down) {
                 alpha = 1.0f - alpha;
             }
+            // A line that starts with the mark is a heading; the mark itself is not drawn.
             int heading =
                 *LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                     Lines[i]) == kHeadingMark[0];
@@ -1638,9 +1643,9 @@ void cFE3DScrollingText::renderText()
                 text++;
             }
             float x = Position.Vector.X;
-            if (Alignment == 2) {
+            if (Alignment == 2) { // in the middle
                 x += (Size.Vector.X - font->textExtent(text, 0, TextScale)) * 0.5f;
-            } else if (Alignment == 1) {
+            } else if (Alignment == 1) { // on the right
                 x += Size.Vector.X - font->textExtent(text, 0, TextScale);
             }
             if (heading) {
