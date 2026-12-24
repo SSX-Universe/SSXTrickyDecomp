@@ -560,6 +560,7 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | `_Unknown/tu_002D2DB0` | `snd/cmn/sstqreqi`, `snd/cmn/sstcrtap` (0x2D2DD8) | border based on SSX 3's file layout: the same two functions with the same instructions but for how `$ra` is saved, one file each (SSX 3 has `sstqueuemem` between them, which Tricky lacks). Nothing in retail speaks for or against the border |
 | `_Unknown/tu_002E13F8` | `snd/mix/smixfilt` (its end, to 0x2E1480), `snd/mix/sfilter` | border based on SSX 3's file layout: `MIX_filteradd` and `MIX_filterremove` in one file, `SFILTER_add` and `SFILTER_remove` first in the next. The code is the same but for the places of three members and a link back that SSX 3 adds. In retail too `MIX_filterremove` is called only by the driver, as `MIX_filteradd`, and the SFILTER ones by several files |
 | 0x2E0C10-0x2E1030 of `snd/mix/smixer` | `snd/mix/smixfx` (descriptive) | the effect's state and buffers (0x358EC0-0x35A6C0) need an alignment of 64, which the mixer's own block `sndmix` (0x358CB8), 520 bytes before them, doesn't have, and no function of the mixer uses them. SSX 3's `snd/mix/smixer` ends at the same function, as does the PSP build's `smixer.c`. SSX 3 has `MIX_setfxdest` in `snd/mix/sfxrevc`, but it can't be that file here: `MIX_initreverb` and `MIX_restorereverb` stand at 0x2E4CA0, and a file has one place in .text |
+| 0x256188-0x2575B8 of `_Unknown/tu_00256188` | `util/surfprop` (`render/vu0patch` starts at 0x2575B8) | retail has two type-name lists between those of `main/courseresolve_ps2` and `intersect/worldboarder`: `cErrorMenu` alone (0x3A7788), and three names with `cErrorMenu` again (0x3A7798). Both parts link from C++, each with its own list. SSX 3 has both files |
 
 Second sign for the start of `gamesock/checksum` (0x2B7180), beside the copies that close `gamesock/commdriver`: nothing in commdriver
 calls `computeChecksum` or reads its table; its only callers are in `gamesock/deci2packetlink`, a file further on.
@@ -666,7 +667,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_002EB630` | `src/sce/libmpeg/decode` | descriptive | macroblock decoding and colour conversion |
 | `unk_002FB528` | `src/libc/mlock` | descriptive | two empty functions, probably the allocator's lock and unlock |
 | `tu_0022E4E0` | `src/sound/speechevents_fe` | descriptive | one generated speech event function |
-| `tu_00256188` | `src/render/vu0patch` | descriptive | cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open |
+| `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop |
 | `tu_00257DC0` | `src/intersect/intersect` | descriptive | the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open |
 | `tu_002714C0` | `src/fe/flagindex` | descriptive | getFlagIndex, its only function; may belong to fe/fe3dstate |
 | `tu_002F44E0` | `src/libgcc/_eh` | descriptive | the core of the exception runtime; its last function is libgcc/_exit |

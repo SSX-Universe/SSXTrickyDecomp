@@ -571,6 +571,9 @@ render/ps2bezierman =__ti10cBezierMan 0x003BBBE0
 render/ps2bezierman =__ti10cErrorMenu 0x0040AC88
 render/ps2bezierman =__ti13cPS2BezierMan 0x0040BA98
 render/recordempty .bss 0x003D0EF0
+render/vu0patch =__ti10cErrorMenu 0x0040AC88
+render/vu0patch =__ti14cCourseResolve 0x0040ADA8
+render/vu0patch =__ti18SphereTreeBufCache 0x003BBB48
 sound/bankmanager =__ti12cBankManager 0x0040BB68
 sound/bankmanager =__ti13cSoundManager 0x003BBB50
 sound/bankmonitor =__ti12cBankMonitor 0x0040BB78
@@ -660,6 +663,7 @@ util/menu =__ti17cRGBTitleMenuItem 0x0040B708
 util/menu =__ti19cExpandMenuItemMenu 0x0040B6B8
 util/menu =__ti5cMenu 0x003BBBF8
 util/menu =__ti9cMenuItem 0x003BBC00
+util/surfprop =__ti10cErrorMenu 0x0040AC88
 video/videostreamman =__ti11cGameModule 0x003BBB58
 video/videostreamman =__ti11cLoadModule 0x003BBB60
 video/videostreamman =__ti15cVideoStreamMan 0x0040BB18

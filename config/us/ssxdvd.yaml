@@ -294,7 +294,8 @@ segments:
       - [0x152ba0, cpp, intersect/aifwddiff]
       - [0x1531e8, cpp, main/courseresolve_common]  # descriptive
       - [0x1565a8, cpp, main/courseresolve_ps2]  # descriptive
-      - [0x157188, cpp, render/vu0patch]  # descriptive
+      - [0x157188, cpp, util/surfprop]
+      - [0x1585b8, cpp, render/vu0patch]
       - [0x158810, cpp, intersect/worldboarder]  # descriptive
       - [0x158dc0, cpp, intersect/intersect]  # descriptive
       - [0x15d7c8, cpp, intersect/worldinttypes]
@@ -611,7 +612,7 @@ segments:
       - [0x246f40, .data, util/bxps2memcard]
       - [0x2473d8, .data, main/loadmodules]
       - [0x247410, .data, bx/math3d]
-      - [0x247480, data, intersect/worldline]
+      - [0x247480, data, render/vu0patch]
       - [0x247488, .data, world/coursedata]
       - [0x248080, .data, fe/fe3dscene]
       - [0x248208, .data, fe/fe3danim]
@@ -830,6 +831,8 @@ segments:
       - [0x2a74e8, .rodata, intersect/aifwddiff]
       - [0x2a7550, .rodata, main/courseresolve_common]
       - [0x2a81a8, .rodata, main/courseresolve_ps2]
+      - [0x2a8788, .rodata, util/surfprop]
+      - [0x2a8798, .rodata, render/vu0patch]
       - [0x2a87d8, .rodata, intersect/worldboarder]
       - [0x2a88d8, .rodata, intersect/intersect]
       - [0x2a89f8, .rodata, intersect/worldinttypes]

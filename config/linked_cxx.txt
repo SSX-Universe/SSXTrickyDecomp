@@ -254,3 +254,5 @@ ui/uidef
 fe/fe3dwidget
 fe/fe3dwidgets
 main/loadmodules
+util/surfprop
+render/vu0patch
