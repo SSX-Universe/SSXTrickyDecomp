@@ -52,7 +52,7 @@ struct tAudioVolumeAmbient : public tAudioVolume {
 
 // What tInstanceAudio points to (SSX 3 has a word more in front; the name is the SSX 3 decomp's).
 struct tInstanceAudioData {
-    /* 0x0 */ int Unknown00; // the sound a collision with the instance triggers
+    /* 0x0 */ int CollisionTrigger; // descriptive name: the tAudioTrigger of a collision with the instance
     /* 0x4 */ int NumVolumes;
     /* 0x8 */ char Volumes[1]; // the volume records
 };
@@ -65,7 +65,7 @@ struct tInstanceAudio {
 
 // The file's start. In the file an instance is its key and its data an offset (descriptive name).
 struct tWorldAudioFile {
-    /* 0x0 */ char Unknown00; // must be 0
+    /* 0x0 */ char m_cEndian; // SSX 3's name: 0 for a file this build can read
     /* 0x4 */ float Version; // must be 1.0f
     /* 0x8 */ int NumInstances;
     /* 0xC */ tInstanceAudio Instances[1];
@@ -101,7 +101,7 @@ public:
     float CalculateVolume(float type, float distance);
 
     /* 0x00 */ char* File;
-    /* 0x04 */ int Unknown04; // the file's size
+    /* 0x04 */ int FileSize; // descriptive name
     /* 0x08 */ int NumInstances;
     /* 0x0C */ tInstanceAudio* Instances;
     /* 0x10 */ int Width; // in cells

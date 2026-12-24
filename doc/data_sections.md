@@ -227,7 +227,6 @@ library units can both use it.
 - 54 game units, among them `main/raceprogress`, `render/bxps2ds` (0x11C),
   `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/padcache` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
-- one of them keeps functions as asm: `ai/aggressionmanager` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x33D810), `util/courseresolve` (0x337CE8),
