@@ -2,6 +2,7 @@
 #pragma implementation "boardersequence.h"
 #endif
 #include "common.h"
+#include "bx/core/hashname.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #include "gamedelete.h"
@@ -20,8 +21,6 @@ extern tAnimKey kAnimIDInvalid;
 static tAnimKey gAnimationKeys[0x584];
 // Descriptive name: The hashes of the animations' names.
 static int gAnimationNameHashes[0x584];
-
-int bxStringHash(char* name);
 
 char kAnimArchiveFilename[] = "data/char/anm.big"; // the archive of the animations
 cAnimBankMan gAnimBankMan; // its constructor and the colours make the initialiser

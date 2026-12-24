@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "bx/core/hashname.h"
 #include "gamevecdelete.h"
 #include "gamedelete.h"
 #include "realthread.h"
@@ -52,7 +53,6 @@ extern float gIntroDuckLevel;
 // unnamed
 tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
-int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
 // Descriptive name: the size of the rider's speed along his slip direction, as a whole number.
 int GetSlipSpeed(cBoarder* rider); // unnamed: defined below

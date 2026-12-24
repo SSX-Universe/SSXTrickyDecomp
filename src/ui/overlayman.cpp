@@ -4850,22 +4850,22 @@ INCLUDE_ASM("ui/overlayman", showNextRecord__21cHiScoreRecordOverlay);
 int cHiScoreRecordOverlay::showNextRecord()
 {
     tHiScoreRecord* record = &gBeatenRecords[Unknown110];
-    tRecordTable* part = record->Unknown08;
+    tRecordTable* part = record->Part;
     if (Unknown110 > 0) {
         const char* name = gGameData.setPlayerName(cAppMan::TheAppMan->Game->OverlayMan->Unknown0C, Name);
         libc__strcpy_newlib_(Name, name);
-        libc__strcpy_newlib_((gBeatenRecords + Unknown110 - 1)->Unknown0C->Name, name);
+        libc__strcpy_newlib_((gBeatenRecords + Unknown110 - 1)->Entry->Name, name);
     }
     int mode = gGameData.Roster.Mode;
-    if (record->Unknown00 < 0) {
+    if (record->Rider < 0) {
         return 0;
     }
     MEM_fill(gResultsText, 0, sizeof(gResultsText));
-    cAppMan::TheAppMan->Game->OverlayMan->setPad(record->Unknown00);
-    for (int i = 0; i < record->Unknown08->Count; i++) {
+    cAppMan::TheAppMan->Game->OverlayMan->setPad(record->Rider);
+    for (int i = 0; i < record->Part->Count; i++) {
         tRecordEntry* entry = &part->Entries[i];
         setColumnText(0, i, i + 1);
-        if (entry == record->Unknown0C) {
+        if (entry == record->Entry) {
             gResultsRowColours[i] = kResultsColourWhite;
             Unknown054 = gResultsRowPositions[i];
             gpBXAudio->SayNewRecord(i);
@@ -4879,7 +4879,7 @@ int cHiScoreRecordOverlay::showNextRecord()
             setColumnText(1, i, entry->Name);
         }
         setColumnText(2, i, (gRiderRecords + entry->Rider)->Unknown04);
-        if (record->Unknown08->Unknown6C) {
+        if (record->Part->Unknown6C) {
             formatRaceTime(entry->Value, gResultsText[3][i]);
         } else {
             setColumnText(3, i, entry->Value);
@@ -4891,7 +4891,7 @@ int cHiScoreRecordOverlay::showNextRecord()
             setColumnText(3, i, "");
         }
     }
-    if (record->Unknown08->Unknown6C) {
+    if (record->Part->Unknown6C) {
         setColumnHeader(3, appText(0xE61));
     } else {
         setColumnHeader(3, appText(0xE5E));

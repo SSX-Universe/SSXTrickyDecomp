@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "bx/core/hashname.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -42,13 +43,13 @@
 #include "sound/bxaudio.h"
 #include "video/videostreamman.h"
 #include "render/unknown337fe8.h"
+#include "object/lensfx.h"
 
 
 void clearLightMats(tLightMats* mats);
 
 void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
-void createLensFX(int a, int b);
 void loadCourse(cCourseData* object, int course);
 // Descriptive name: The pools of memory blocks the front end uses.
 extern const tBlockPoolDesc kFrontEndBlockPools[4];
@@ -58,7 +59,6 @@ void freeCourse(cCourseData* object, int flag);
 
 void func_00261B38(void* module, int a, int b, int c);
 void signalInstance(cFE3DThing* thing, int index, float value);
-int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash);
 int isPadConnected(tFE3DUnknown74* record);
 void restartScript(const char* name);

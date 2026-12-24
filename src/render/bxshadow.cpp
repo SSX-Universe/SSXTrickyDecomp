@@ -23,8 +23,6 @@ extern const float D_00391458; // the largest float
 extern const float D_0039145C; // and its negative
 
 // The operators below are SSX 3's (t3vect's in the PSP build); retail has them in line here.
-static inline t3Vector operator-(const t3Vector& v) { return t3Vector(-v.Vector.X, -v.Vector.Y, -v.Vector.Z); }
-
 static inline bool operator==(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z;

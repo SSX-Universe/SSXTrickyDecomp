@@ -7,7 +7,7 @@
 
 #pragma interface
 
-struct bxSphereTree;
+class bxSphereTree;
 struct tAIFwdDiff;
 struct tPatchRecord;
 

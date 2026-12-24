@@ -21,8 +21,6 @@ static inline t4Matrix* getMatrices(cBoarderModelPart* part)
     return 0;
 }
 
-static inline t3Vector operator-(const t3Vector& v) { return t3Vector(-v.Vector.X, -v.Vector.Y, -v.Vector.Z); }
-
 // The cross product (t3vect::operator% in the PSP build).
 static inline t3Vector operator%(const t3vect& a, const t3vect& b)
 {

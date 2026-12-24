@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "bx/core/hashname.h"
 #include "math/eamath.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
@@ -22,10 +23,6 @@
 // The scripts a front-end camera can play.
 // Descriptive name: The scripts a front-end camera can play.
 extern tFE3DCameraScriptEntry kFrontEndCameraScripts[];
-
-#ifdef SKIP_ASM
-int bxStringHash(char* name);
-#endif
 
 INCLUDE_ASM("fe/fe3danim", setInstanceByName__13cFE3DGeometryPc);
 #ifdef SKIP_ASM

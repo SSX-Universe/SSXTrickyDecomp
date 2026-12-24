@@ -9,7 +9,7 @@
 class cAIUnknownRefItem;
 class cCourseData;
 class cWorldIntersectType;
-struct bxSphereTree;
+class bxSphereTree;
 struct tBoarderRenderVector;
 struct tInstanceRecord;
 struct tIntHint;

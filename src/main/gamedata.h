@@ -788,13 +788,18 @@ enum tRecordList {
 };
 
 // Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
-// negative rider. ui/resultsoverlay.h has the same struct as tHiScoreRecord. Size 0x10.
-struct tAIUnknown32ECA0 {
+// negative rider. Size 0x10.
+struct tHiScoreRecord {
     /* 0x0 */ int Rider;
     /* 0x4 */ tRecordList Kind; // the list it is in
     /* 0x8 */ tRecordTable* Part;
     /* 0xC */ tRecordEntry* Entry;
 };
+// Descriptive name: The records the riders of the race have beaten.
+extern tHiScoreRecord gBeatenRecords[5]; // in main/gamedatarecords
+
+// Descriptive name: The riders in the order the front end shows them.
+extern tRiderId kFrontEndRiderOrder[12];
 
 // A record of the table at 0x332F28 (0x1C bytes).
 // Descriptive name: A course's fixed data: its name and its files.

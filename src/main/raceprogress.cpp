@@ -33,7 +33,6 @@ extern tRivalChoice gRivalChoices[12];
 
 // Descriptive name: The points of each medal, and of none.
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
-extern int kFrontEndRiderOrder[12];
 
 // Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments are
 // constants.
