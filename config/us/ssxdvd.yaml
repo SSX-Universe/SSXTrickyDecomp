@@ -108,9 +108,7 @@ segments:
       - [0x6bc0, cpp, ai/control/sitcontrol]  # descriptive
       - [0x6dc0, cpp, ai/control/gatecontrol]
       - [0x7500, cpp, ai/control/lessonwaitcontrol]  # descriptive
-      - [0x75c8, cpp, _Unknown/tu_001065C8]
-      - [0x7668, cpp, _Unknown/tu_00106668]
-      - [0x7a00, cpp, _Unknown/tu_00106A00]
+      - [0x75c8, cpp, ai/control/finishlinecontrol]
       - [0x7dc0, cpp, ai/control/railslidecontrol]
       - [0x9110, cpp, ai/control/wipeoutcontrol]
       - [0x9310, cpp, _Unknown/tu_00108310]
@@ -686,7 +684,7 @@ segments:
       - [0x260700, .rodata, ai/control/spincontrol]
       - [0x260ec0, .rodata, ai/control/cruisecontrol]
       - [0x261610, .rodata, ai/control/sitcontrol]
-      - [0x262350, .rodata, _Unknown/tu_00106668]
+      - [0x262350, .rodata, ai/control/finishlinecontrol]
       - [0x262a10, .rodata, ai/control/railslidecontrol]
       - [0x262fd0, .rodata, ai/control/wipeoutcontrol]
       - [0x2635b8, .rodata, _Unknown/tu_00108378]

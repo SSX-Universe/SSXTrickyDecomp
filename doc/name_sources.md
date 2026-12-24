@@ -584,3 +584,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00106DC8` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
 | `tu_00107628` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
 | `tu_00107730` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_001065C8` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00106668` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00106A00` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
