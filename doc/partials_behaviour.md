@@ -135,7 +135,7 @@ places and percentages over.
 | snd/ps2/dtsencoder | `DTSENC_bandpeaks` | 0x002DA510 | 95.59% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_quantize10bit` | 0x002DA694 | 93.55% | same | script |  |
 | snd/ps2/snddrv | `SNDPLATFORM_init__Fv` | 0x002DBC10 | 98.31% | same | by hand | 0x002DC1B8 / +5A8: a byte is loaded again instead of kept; nothing writes it in between |
-| snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 84.76% | same | script, by hand |  |
+| snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 87.86% | same | script, by hand |  |
 | snd/ps2/snddrv | `SNDPLATFORM_memalloc` | 0x002DE640 | 69.40% | same | by hand | 0x002DE744 / +F4, 0x002DE83C / +22C: the entry's byte offset is counted along with the index instead of worked out from it; the stores into the new entry stand on two paths in ours; same loads and stores on each path |
 | snd/cmn/srender | `SNDI_validrendermode__FPiP15SNDIPATCHHEADER` | 0x002DEF00 | 97.16% | same | by hand | 0x002DEF90 / +90, 0x002DEFD8 / +D8: the branch at +54 is turned round, so that values meet in other registers; same tests and values on each path |
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
