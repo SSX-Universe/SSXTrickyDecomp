@@ -6,6 +6,16 @@
 
 INCLUDE_ASM("snd/mix/sfclip", SFILTER_clip);
 #ifdef SKIP_ASM
+// Descriptive name: sets clipped to sample, kept between min and max.
+#define CLAMP_SAMPLE(clipped, sample, min, max) \
+    if ((sample) > (max)) {                     \
+        clipped = (max);                        \
+    } else if ((sample) < (min)) {              \
+        clipped = (min);                        \
+    } else {                                    \
+        clipped = (sample);                     \
+    }
+
 // The clip filter's process function: clamps the samples to the node's range and scales them, four at a time. The node that
 // feeds it runs first; its result is passed on if it is 0 or less.
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester)
@@ -29,37 +39,13 @@ int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int request
         short clipped0, clipped1, clipped2, clipped3;
 
         sample0 = sp[0];
-        if (sample0 > clipper->Max[0]) {
-            clipped0 = clipper->Max[0];
-        } else if (sample0 < clipper->Min[0]) {
-            clipped0 = clipper->Min[0];
-        } else {
-            clipped0 = sample0;
-        }
+        CLAMP_SAMPLE(clipped0, sample0, clipper->Min[0], clipper->Max[0]);
         sample1 = sp[1];
-        if (sample1 > clipper->Max[0]) {
-            clipped1 = clipper->Max[0];
-        } else if (sample1 < clipper->Min[0]) {
-            clipped1 = clipper->Min[0];
-        } else {
-            clipped1 = sample1;
-        }
+        CLAMP_SAMPLE(clipped1, sample1, clipper->Min[0], clipper->Max[0]);
         sample2 = sp[2];
-        if (sample2 > clipper->Max[0]) {
-            clipped2 = clipper->Max[0];
-        } else if (sample2 < clipper->Min[0]) {
-            clipped2 = clipper->Min[0];
-        } else {
-            clipped2 = sample2;
-        }
+        CLAMP_SAMPLE(clipped2, sample2, clipper->Min[0], clipper->Max[0]);
         sample3 = sp[3];
-        if (sample3 > clipper->Max[0]) {
-            clipped3 = clipper->Max[0];
-        } else if (sample3 < clipper->Min[0]) {
-            clipped3 = clipper->Min[0];
-        } else {
-            clipped3 = sample3;
-        }
+        CLAMP_SAMPLE(clipped3, sample3, clipper->Min[0], clipper->Max[0]);
         dp[0] = clipped0 * clipper->Gain[0] >> 7;
         dp[1] = clipped1 * clipper->Gain[0] >> 7;
         dp[2] = clipped2 * clipper->Gain[0] >> 7;

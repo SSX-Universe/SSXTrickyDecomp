@@ -17,6 +17,14 @@ static inline unsigned short convertColour(unsigned short c)
     return c;
 }
 
+// Descriptive name: writes four pixels, for each the colour that two bits of the byte pick.
+#define PUT_FOUR_PIXELS(dst, palette, index, byte) \
+    index = (byte);                                \
+    dst[0] = palette[index & 3];                   \
+    dst[1] = palette[(index >> 2) & 3];            \
+    dst[2] = palette[(index >> 4) & 3];            \
+    dst[3] = palette[index >> 6]
+
 // Decodes 4x4 pixels: two 565 colours, two mixed from them (or one and nothing), then 2 bits a pixel that pick one of the
 // four. 0 means no pixel, so a black that isn't is made nearly black.
 void s3DecodeRow(unsigned short* dst, int stride, const unsigned char* src)
@@ -53,29 +61,13 @@ void s3DecodeRow(unsigned short* dst, int stride, const unsigned char* src)
     palette[2] = convertColour(palette[2]);
     palette[3] = convertColour(palette[3]);
     unsigned int index;
-    index = src[4];
-    dst[0] = palette[index & 3];
-    dst[1] = palette[(index >> 2) & 3];
-    dst[2] = palette[(index >> 4) & 3];
-    dst[3] = palette[index >> 6];
+    PUT_FOUR_PIXELS(dst, palette, index, src[4]);
     dst = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(dst) + stride);
-    index = src[5];
-    dst[0] = palette[index & 3];
-    dst[1] = palette[(index >> 2) & 3];
-    dst[2] = palette[(index >> 4) & 3];
-    dst[3] = palette[index >> 6];
+    PUT_FOUR_PIXELS(dst, palette, index, src[5]);
     dst = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(dst) + stride);
-    index = src[6];
-    dst[0] = palette[index & 3];
-    dst[1] = palette[(index >> 2) & 3];
-    dst[2] = palette[(index >> 4) & 3];
-    dst[3] = palette[index >> 6];
+    PUT_FOUR_PIXELS(dst, palette, index, src[6]);
     dst = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(dst) + stride);
-    index = src[7];
-    dst[0] = palette[index & 3];
-    dst[1] = palette[(index >> 2) & 3];
-    dst[2] = palette[(index >> 4) & 3];
-    dst[3] = palette[index >> 6];
+    PUT_FOUR_PIXELS(dst, palette, index, src[7]);
 }
 #endif
 
