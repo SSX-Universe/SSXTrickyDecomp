@@ -212,8 +212,7 @@ segments:
       - [0x99810, cpp, _Unknown/tu_00198810]
       - [0x9c0d0, cpp, _Unknown/tu_0019B0D0]
       - [0x9d788, cpp, render/font]
-      - [0x9f7a0, cpp, _Unknown/tu_0019E7A0]
-      - [0x9f888, cpp, ui/hudoverlay]  # descriptive
+      - [0x9f7a0, cpp, ui/hudoverlay]  # descriptive
       - [0xa7ba0, cpp, ui/overlayman]  # descriptive
       - [0xc1340, cpp, render/bxps2ds]
       - [0xc18a8, cpp, _Unknown/tu_001C08A8]
