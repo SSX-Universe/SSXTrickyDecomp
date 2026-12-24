@@ -1,6 +1,11 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "bx/appman.h"
 #include "ai/boarderhandler.h"
 #include "ai/ai.h"
+#include "main/lessonman.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("ai/control/lessonwaitcontrol", gainFocus__18cLessonWaitControli);
 #ifdef SKIP_ASM

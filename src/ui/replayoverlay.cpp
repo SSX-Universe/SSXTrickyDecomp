@@ -30,7 +30,7 @@
 #include "ai/player.h"
 #include "camera/bxcamera.h"
 #include "replay/replay.h"
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "render/font.h"
 #include "render/unknown337fe8.h"
 // The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.
@@ -518,7 +518,7 @@ INCLUDE_ASM("ui/replayoverlay", onShow__21cReplayControlOverlayi);
 void cReplayControlOverlay::onShow(int arg)
 {
     Player = 0;
-    Unknown4A8 = gGameData.Options.FullReplayControls == 1;
+    Unknown4A8 = gGameData.Options.Settings.FullReplayControls == 1;
     findPadPlayer(this);
     int player = Player;
     if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
@@ -1314,7 +1314,7 @@ void cReplayOverlay::setState(int state)
             startReplayCamera(1, Player);
             cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             if (cAppMan::TheAppMan->Game->Replay->Loaded) {
-                if (!gGameData.Options.FullReplayControls) {
+                if (!gGameData.Options.Settings.FullReplayControls) {
                     cAppMan::TheAppMan->Game->Replay->updateCameraCut(0);
                 }
                 cAppMan::TheAppMan->Game->Replay->applyCamera();

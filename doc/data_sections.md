@@ -86,7 +86,7 @@ come first in its `.rodata`, in the tables' order, before the functions' constan
 defined above the functions with string literals (`{ "Eddie", "Eddi", ... }`), so such a table owns its strings too and
 needs no `INCLUDE_RODATA`. The static initialiser keeps its name if the table is `static`; asm functions of the same
 unit still reach it by its `D_` label. A table that another unit reads must stay global, so it can only go in a unit
-without a static initialiser. Examples: `tu_001F8C98`, `ai/ridermetrix` (static), `main/riderstats`, `tu_002010C8` (global).
+without a static initialiser. Examples: `render/pictureman`, `ai/ridermetrix` (static), `main/riderstats`, `animation/bdrload` (global).
 
 `tools/undefined_data.py --data` (SSX 3's) lists the variables the C++ uses but nothing defines yet. SSX 3's
 `data_reloc_check.py` isn't ported: `tools/check_bytes.py` and `tools/check_addresses.py` already resolve every
@@ -98,7 +98,7 @@ Things the second round (2026-12-24) added to the steps:
   inside `SKIP_ASM` moves out of it.
 - **A variable that the C++ build already defines above the functions** keeps that definition (the static
   initialiser may be named after it), and the definition at the end is inside `#ifndef SKIP_ASM`
-  (`main/memcard`, `_Unknown/tu_001722E8`).
+  (`main/memcard`, `camera/camlook`).
 - **Alignment.** Some pieces need `__attribute__((aligned(N)))` (`snd/ps2/snddrv`'s state and buffers). It raises
   the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
@@ -128,7 +128,7 @@ Not moved yet, and why:
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
-- `_Unknown/tu_002BAB58`: no decompiled code uses the piece, so its type isn't known.
+- `libgcc/ctors`: the toolchain's table of the C++ runtime's 7 exception-frame tables (0x348678), which stays assembly.
 - `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
   one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
 - The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
@@ -187,9 +187,9 @@ smaller, and listed here. With the list empty the build is the same as before.
   names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
 - `INPUT(...)` names the linked objects in the order of their code. Inline copies are weak symbols, and the linker keeps the first
   one it loads for every reference. Without the line a unit with a placed `.bss` loads first and its copies win: with
-  `_Unknown/tu_0025EC60` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
+  `world/coursedata` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
 - the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
-  next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/ps2pad ends 8 bytes short
+  next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/padcache ends 8 bytes short
   of its entry without it).
 
 **What Tricky doesn't need of SSX 3's.** This compiler writes no `.gnu.linkonce` sections: inline copies (the
@@ -216,7 +216,7 @@ library units can both use it.
 3. `python3 tools/unit_link_place.py --write <unit>`: learns from retail's code (through tools/check_bytes.py) the
    addresses of the object's COMMON symbols and `.bss`, and prints names for `config/linked_cxx_symbols.txt`.
    A type info object used only by the rows in the unit's `.rodata` is reported as "no reference from a compiled
-   function"; its address is in retail's `.rodata` at the same place (17 of them in `_Unknown/tu_0025EC60`).
+   function"; its address is in retail's `.rodata` at the same place (17 of them in `world/coursedata`).
    `python3 tools/unit_link_carve.py <unit>` finds where retail holds the compiled `.rodata`/`.data`; `--write` gives
    the unit its own entry when that place is an unnamed piece. Make the new entry dotted (`.rodata`): splat refuses
    an undotted entry named after a unit with a source file (rodata migration). After any yaml change delete `asm/`
@@ -226,24 +226,29 @@ library units can both use it.
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
 **Linked: 182 units**, every one verified by the link:
-- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C),
-  `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
+- 54 game units, among them `main/raceprogress`, `render/bxps2ds` (0x11C),
+  `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/padcache` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
 - one of them keeps functions as asm: `ai/aggressionmanager` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x33D810), `util/courseresolve` (0x337CE8),
-`_Unknown/tu_0025EC60` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
+`world/coursedata` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
 - The type names at the end of `.rodata` stand in the reverse order of the classes' declarations, and the inline copies at the end of
   `.text` in the reverse order of the functions' definitions. So both show the file's include order.
 - A small function behind the static initialiser that other files have in line is an inline member of the class whose vtable the unit has.
 - An object that comes from C++ must be named by its members elsewhere: `tools/check_callees.py` finds the `D_` names that are left.
 - Many files start with 16 zero bytes in front of "CircFIFOBuff" (camera/camcontrol's are 0x3837F0), from a header that isn't known.
   They are plain `rodata` rows.
+- **`main/gamedata`: linked, but its `.rodata` (0x379D20-0x37A748, 2,600 bytes) still comes from asm**, a plain `rodata` row. Its list of
+  type names equals retail's; only the 16 zero bytes behind "CircFIFOBuff" (0x379D30) are missing, which an unknown inline of
+  `camera/camera.h` writes. `config/linked_cxx_sections.txt` gives the object's `.rodata` the address 0x379D30, so the code
+  finds everything behind the zeros at retail's place, and the binary holds retail's bytes. Once the inline is known: name the row
+  `.rodata, main/gamedata` and take the unit's `.rodata` line out of the table.
 - 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `camera/camdata` reads it, whose own `.data` is at
-  0x335718, and five units can own it by its place (camera/camcontrol to `_Unknown/tu_001791B8`).
-Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
-tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
+  0x335718, and five units can own it by its place (camera/camcontrol to `camera/camempty3`).
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8 (part of `fe/fe3dinput` since),
+tu_0019E7A0 (the start of ui/hudoverlay now). video/videostreamman is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
 moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA lines included.

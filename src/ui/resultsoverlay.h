@@ -160,7 +160,7 @@ public:
         copyText(gResultsText[group][index], text);
     }
     // These four format a number into a text of the table. Retail has their strings once for every file that includes the
-    // header (ui/hudoverlay and _Unknown/tu_002307F0 too). In the build made of retail's asm those copies are in the data
+    // header (ui/hudoverlay and sound/ssxSpeech too). In the build made of retail's asm those copies are in the data
     // already, so the bodies are left out there.
 #ifdef SKIP_ASM
     // Descriptive name: Writes a number into a cell of the results table.

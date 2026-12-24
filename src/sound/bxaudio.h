@@ -298,7 +298,7 @@ public:
     // Descriptive name: Requests a character script's line ahead of time and holds it.
     void QueueScriptLine(int value);
     // Descriptive name: Loads the breakpoints of the narrator's sentences.
-    void LoadNarratorBreakpoints(const char* name); // reads the narrator's lines, _Unknown/tu_002307F0
+    void LoadNarratorBreakpoints(const char* name); // reads the narrator's lines, sound/ssxSpeech
     // Descriptive name: Stops the narrator's speech.
     void StopNarrator();
     // Descriptive name: Plays the narrator's line for a point in a lesson, some of them only once.
@@ -310,7 +310,7 @@ public:
     void TurboOn(cBoarder* rider, int flag);
     void TurboDeny(cBoarder* rider);
     void func_00233EE0(cBoarder* rider);
-    // The announcer (in _Unknown/tu_002307F0).
+    // The announcer (in sound/ssxSpeech).
     // Descriptive name: Plays the narrator's line for the point distribution screen.
     void SayPointDistribution(int index);
     // Descriptive name: Plays the narrator's lines for the race results screen once.

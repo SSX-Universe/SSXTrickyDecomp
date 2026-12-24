@@ -1,18 +1,23 @@
 #include "common.h"
+#ifdef SKIP_ASM
 #include "ai/boarderhandler.h"
-#include "ai/ai.h"
-#include "math/eamath.h"
+#include "bx/appman.h"
+#include "main/memcard.h"
 #include "sound/bxaudio.h"
+#include "main/game.h"
+#include "math/eamath.h"
+#include "ui/overlaycolours.h"
+#endif
 
 void fSinCos(float angle, float* sine, float* cosine);
 float fCos(float angle); // the cosine (fCos in SSX 3)
 #ifdef SKIP_ASM
 // Descriptive name: The rider's collision spheres tested while on the ground.
 unsigned int kGroundSphereMask = 3;
+// Descriptive name: What a surface's gravity is divided by for the force of the snow.
 float kSnowForceDivisor = 30.0f;
 // Descriptive name: How much the force of the snow counts for the slip force.
 float kSlipSnowFactor = kSnowForceDivisor / 30.0f;
-#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotioni);
@@ -159,10 +164,6 @@ float cGroundMotion::getDigForce(const tSurfData* surface, float speed, float sl
     }
     return speed;
 }
-#endif
-
-
-#ifdef SKIP_ASM
 #endif
 
 INCLUDE_ASM("ai/motion/groundmotion", resolve__13cGroundMotion);

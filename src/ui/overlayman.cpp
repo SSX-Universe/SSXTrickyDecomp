@@ -7,7 +7,7 @@
 #include <string.h>
 // In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations:
 // the application, the memory card, the overlays, the riders, the camera, the sound, the lessons and the front end.
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
 #include "main/memcard.h"
@@ -28,7 +28,7 @@
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dsound.h"
 #include "fe/fe3dtextentry.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "render/pictureman.h"
 #include "ui/overlayman_callees.h"
 #include "math/eamath.h"
 #include "render/font.h"
@@ -2226,7 +2226,7 @@ void cPauseMenuOverlay::updateOptionsPage()
                 gpBXAudio->PlayVolumeTick(0);
             }
             entry->Value = value;
-            gGameData.getOptions()->MasterVolume = gpBXAudio->GetCurrSetVolume(0);
+            gGameData.getOptions()->Settings.MasterVolume = gpBXAudio->GetCurrSetVolume(0);
             break;
         }
         case 15: {
@@ -2240,7 +2240,7 @@ void cPauseMenuOverlay::updateOptionsPage()
                 gpBXAudio->PlayVolumeTick(1);
             }
             entry->Value = value;
-            gGameData.getOptions()->MusicVolume = gpBXAudio->GetCurrSetVolume(1);
+            gGameData.getOptions()->Settings.MusicVolume = gpBXAudio->GetCurrSetVolume(1);
             break;
         }
         case 16: {
@@ -2254,7 +2254,7 @@ void cPauseMenuOverlay::updateOptionsPage()
                 gpBXAudio->PlayVolumeTick(2);
             }
             entry->Value = value;
-            gGameData.getOptions()->PAVolume = gpBXAudio->GetCurrSetVolume(2);
+            gGameData.getOptions()->Settings.PAVolume = gpBXAudio->GetCurrSetVolume(2);
             break;
         }
         case 19: {
@@ -2268,7 +2268,7 @@ void cPauseMenuOverlay::updateOptionsPage()
                 gpBXAudio->PlayVolumeTick(4);
             }
             entry->Value = value;
-            gGameData.getOptions()->SFXVolume = gpBXAudio->GetCurrSetVolume(4);
+            gGameData.getOptions()->Settings.SFXVolume = gpBXAudio->GetCurrSetVolume(4);
             break;
         }
         case 21: {
@@ -2282,7 +2282,7 @@ void cPauseMenuOverlay::updateOptionsPage()
                 gpBXAudio->PlayVolumeTick(3);
             }
             entry->Value = value;
-            gGameData.getOptions()->SpeechVolume = gpBXAudio->GetCurrSetVolume(3);
+            gGameData.getOptions()->Settings.CharVolume = gpBXAudio->GetCurrSetVolume(3);
             break;
         }
         case 13:
@@ -2316,9 +2316,9 @@ void cPauseMenuOverlay::updateOptionsPage()
             getCamera(view)->update();
             entry->Value = getCamera(view)->getViewNumber();
             if (entry->Id == 11) {
-                gGameData.Options.Cameras[0] = entry->Value;
+                gGameData.Options.Settings.Cameras[0] = entry->Value;
             } else if (entry->Id == 12) {
-                gGameData.Options.Cameras[1] = entry->Value;
+                gGameData.Options.Settings.Cameras[1] = entry->Value;
             }
             playConfirmSound();
             break;
@@ -2594,7 +2594,7 @@ void cPopFinishOverlay::renderBack()
         gShapeRenderer.scaleAlpha(Entries[view].Unknown38);
         if (Entries[view].Unknown10 != -1) {
             float y = 217.0f;
-            if (gGameData.Options.Language == 3) {
+            if (gGameData.Options.Settings.Language == 3) {
                 y = 211.0f;
             }
             drawPicture(Entries[view].Unknown10, 72.0f, y, 0, 1.3f, 1.3f);
@@ -2675,7 +2675,7 @@ void cPopFinishOverlay::renderFront()
         }
         usprintf(text, "%c%s %s", Entries[view].Unknown14[0], appText(suffix), appText(0xE4F));
         float scale = 2.0f;
-        if (gGameData.Options.Language == 3) {
+        if (gGameData.Options.Settings.Language == 3) {
             scale = 1.76f;
         }
         Unknown08->textShadowed(scale, 175.0f, 225.0f, text);
@@ -3230,7 +3230,7 @@ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
     setColumnText(group, line++, stats->Unknown7C);
     char speed[16];
     strcpy(speed, "");
-    if (gGameData.Options.UseMph) {
+    if (gGameData.Options.Settings.UseMph) {
         sprintf(speed, "%d%s", static_cast<int>(stats->Unknown68 / stats->Unknown6C * 0.621f), " mph");
     } else {
         sprintf(speed, "%d%s", static_cast<int>(stats->Unknown68 / stats->Unknown6C), " km/h");
@@ -6035,10 +6035,10 @@ void cSelectNextEventOverlay::updateOverlay()
                     playConfirmSound();
                     if (gGameData.getRoster()->Mode == 4 || gGameData.getRoster()->Mode == 5) {
                         gGameData.Unknown3818 = kGameMode4;
-                        gGameData.Unknown381C = gGameData.Options.Unknown16B0;
+                        gGameData.Unknown381C = gGameData.Options.Settings.Unknown16B0;
                     } else {
                         gGameData.Unknown3818 = kGameMode2;
-                        gGameData.Unknown381C = gGameData.Options.Unknown16B0;
+                        gGameData.Unknown381C = gGameData.Options.Settings.Unknown16B0;
                     }
                     leave = 1;
                     break;

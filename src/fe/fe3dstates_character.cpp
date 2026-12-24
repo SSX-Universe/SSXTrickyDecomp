@@ -9,8 +9,8 @@
 #include "fe/fe3dtextentry.h"
 #endif
 #include "fe/fe3dstates_title.h"
-#include "_Unknown/tu_002AB860.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "fe/fe3dstatevideo.h"
+#include "render/pictureman.h"
 #include "realmem.h"
 #include "stdio.h"
 #ifdef SKIP_ASM

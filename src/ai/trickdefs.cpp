@@ -8,8 +8,6 @@ extern char kTrickDefFilename[]; // data/tutorial/trickdef.dat
 extern int gTrickDefLoaded;    // whether it is loaded
 #endif
 
-INCLUDE_ASM("ai/trickdefs", func_00154578);
-
 INCLUDE_ASM("ai/trickdefs", loadTrickDefs__Fv);
 #ifdef SKIP_ASM
 void loadTrickDefs()

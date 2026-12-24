@@ -5,7 +5,7 @@
 #include "ai/boarder.h"
 #include "ai/boarderhandler.h"
 #include "ui/resultsoverlay.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 #include "ai/aimanager.h"
 #include "object/scriptnode.h"
@@ -1303,7 +1303,7 @@ void cEndRaceHandler::goOn(cAI& ai)
 #endif
 
 #include "ui/replayoverlay.h"
-#include "_Unknown/tu_0016B9A0.h"
+#include "main/raceprogress.h"
 
 INCLUDE_ASM("ai/ai", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM

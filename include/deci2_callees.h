@@ -1,4 +1,4 @@
-// Sony's Deci2 calls and the kernel's interrupt switches, for _Unknown/tu_002B71D0.
+// Sony's Deci2 calls and the kernel's interrupt switches, for gamesock/deci2copydatacommdriver.
 #ifndef DECI2_CALLEES_H
 #define DECI2_CALLEES_H
 

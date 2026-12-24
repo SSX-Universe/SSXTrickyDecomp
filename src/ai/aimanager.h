@@ -7,7 +7,7 @@
 
 #include "ai/aistate.h"
 #include "bx/bxobjnode.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 
 class cBoarder;

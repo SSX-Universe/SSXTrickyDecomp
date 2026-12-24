@@ -331,7 +331,7 @@ float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opt
     pos.Vector.Z += -100.0f;
     pos.Vector.Y += 25.0f;
     pos *= 0.01f;
-    if (gGameData.Options.SoundMode == 0) {
+    if (gGameData.Options.Settings.SoundMode == 0) {
         opts->azimuth = 0;
         opts->elevation = 0;
     } else {

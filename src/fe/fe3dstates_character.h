@@ -8,7 +8,7 @@
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
 #include "main/riderstats.h"
-#include "_Unknown/tu_002B51D8.h"
+#include "fe/fe3dwlist.h"
 #include "bx/asyncbigfile.h"
 #include "main/gamedata.h"
 #include "fe/fe3dwidgets.h"
@@ -28,7 +28,7 @@ void func_00261F60(tFE3DUnknown70* manager);
 void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
-#include "main/gamelists.h"
+#include "main/raceprogress.h"
 // Descriptive name: marks the tutorial's trick file as not loaded.
 void unloadTrickDefs();
 void func_002621A0(tFE3DUnknown70* manager);

@@ -7,12 +7,12 @@
 #include "ai/boardercache.h"
 #include "main/lessonman.h"
 #include "ai/boarderhandler.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 #include "ai/ai.h"
 #include "main/loadmodules.h"
 #include "math/quat.h"
-#include "_Unknown/tu_00257DC0.h"
+#include "intersect/intersect.h"
 #include "intersect/worldline.h"
 #include "math/matrix3.h"
 #include "ui/overlaycolours.h"
@@ -21,7 +21,7 @@
 #include "sound/soundsys.h"
 #include "sound/asyncsys.h"
 
-void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
+void func_00106DC0(cBoarder* rider); // empty (ai/control/railslidecontrol)
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
 #endif
 

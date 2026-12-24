@@ -2,8 +2,8 @@
 and what the linker writes itself.
 
 The project keeps this code as assembly, so it would only blur how much of the game is done. The linker put it in one block
-at the end of .text and of each data section, so an address says whose it is (doc/evidence/libsplit_2CFEB0_end.md has the
-units in address order). EA's own libraries (REAL, SND, SPCH, STREAM) lie before these blocks and are counted.
+at the end of .text and of each data section, but for the two functions of libgcc/ctors, so an address says whose it is
+(doc/evidence/libsplit_2CFEB0_end.md has the units in address order). EA's own libraries (REAL, SND, SPCH, STREAM) lie before these blocks and are counted.
 Used by tools/matching_report.py, tools/progress.py and tools/name_progress.py.
 """
 import re
@@ -14,16 +14,19 @@ SONY = "Sony's SDK"
 RUNTIME = "the compiler's runtime and the C library"
 FILE_TO_ADDRESS = 0xFF000           # the same for .text, .data, .rodata and .sdata
 # (first address, end, whose)
-CODE = ((0x2E55B0, 0x2F44C0, SONY),       # libgraph to libm
-        (0x2F44C0, 0x3063C0, RUNTIME),    # libgcc, libstdc++, newlib
+CODE = ((0x2BAC00, 0x2BAC78, RUNTIME),    # libgcc/ctors: registers the exception-frame tables at startup, between game and EA code
+        (0x2E55B0, 0x2F43B8, SONY),       # libgraph to libm
+        (0x2F43B8, 0x3063C0, RUNTIME),    # libgcc, libstdc++, newlib
         (0x3063C0, 0x30E4D8, SONY),       # libkernl
         (0x30E4D8, 0x30F960, RUNTIME))    # libgcc's long long routines
 DATA = ((0x35AD40, 0x35F6D0),             # .data from libgraph's to its end
         (0x3B91E8, 0x3BB790))             # .rodata from libdma's to its end
 # The linker's lists of the functions that run at startup and at exit: a count, the addresses in ascending order, and a 0.
 # No source file has them. Checked against retail's bytes: 137 startup functions, 123 of them the _GLOBAL_$I$ ones of the
-# symbol files, and 11 at exit, 10 of them _GLOBAL_$D$. The functions themselves are counted.
-LINKER = ((0x348698, 0x3488C8),           # __CTOR_LIST__, with 4 bytes to the next 8-byte boundary
+# symbol files, and 11 at exit, 10 of them _GLOBAL_$D$. The functions themselves are counted, except the last one of each
+# list: libgcc/ctors, which hands the table of exception-frame tables before the lists to the C++ runtime.
+LINKER = ((0x348678, 0x348698),           # 7 exception-frame tables and a 0
+          (0x348698, 0x3488C8),           # __CTOR_LIST__, with 4 bytes to the next 8-byte boundary
           (0x3488C8, 0x3488FC))           # __DTOR_LIST__
 
 

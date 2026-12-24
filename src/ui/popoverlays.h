@@ -6,7 +6,7 @@
 #include "ui/backdropoverlay.h"
 #include "ui/overlayman.h"
 #include "ui/saveoverlay.h"
-#include "main/gamelists.h"
+#include "main/raceprogress.h"
 
 // The countdown before a race. Size 0x38.
 class cCountdownOverlay : public cScreenOverlay {
