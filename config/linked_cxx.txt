@@ -202,3 +202,4 @@ realcore/file/cmn/hlsfile
 realcore/file/ps2/cdvd
 realcore/file/cmn/locatbig
 realcore/file/ps2/filedev
+mem/memalloc
