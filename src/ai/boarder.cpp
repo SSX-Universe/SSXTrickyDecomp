@@ -1094,16 +1094,16 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                     }
                     break;
                 case 19:
-                    gpBXAudio->func_00234558(this, 0);
+                    gpBXAudio->SayPathEvent19Or20(this, 0);
                     break;
                 case 20:
-                    gpBXAudio->func_00234558(this, 1);
+                    gpBXAudio->SayPathEvent19Or20(this, 1);
                     break;
                 case 21:
-                    gpBXAudio->func_00234610(this, 0);
+                    gpBXAudio->SayPathEvent21(this, 0);
                     break;
                 case 22:
-                    gpBXAudio->func_00233740(this);
+                    gpBXAudio->SayPathEvent22(this);
                     break;
                 case PE_FinishLine:
                     if (LapsLeft == 0) {

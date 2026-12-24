@@ -38,7 +38,7 @@ int GetResultBits(cBXAudio* audio, int id);
 int GetRiderSpeakerBit(cBoarder* rider);
 // Descriptive name: Returns the speech bit of the rider's character as the one spoken to.
 int GetRiderSubjectBit(cBoarder* rider);
-// Descriptive name: whether a rider dislikes another, or was made angry by him not long ago.
+// Descriptive name: whether a rider dislikes another, or was made angry by them not long ago.
 int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 #endif
 
@@ -47,7 +47,7 @@ int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 enum tRemarkKind {
     REMARK_TRICK_SMALL, REMARK_TRICK_GOOD, REMARK_TRICK_BIG, REMARK_SCORE_EVENT, REMARK_REPEATED_TRICK,
     REMARK_EVENT_START, REMARK_RANKING_CHANGE, REMARK_PUNCH, REMARK_WIPEOUT, REMARK_TURBO_USE,
-    REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_PATH_EVENT_19,
+    REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_PATH_EVENT_19_OR_20,
     REMARK_PATH_EVENT_21, REMARK_SHOWOFF_REMARK, REMARK_RIDER_ANGRY, REMARK_PATH_EVENT_22, REMARK_UBER_START,
     REMARK_RIDER_COLLISION, REMARK_BIG_JUMP, REMARK_FINISH_LINE, REMARK_UBER_TRICK, NUM_REMARKS
 };
@@ -832,7 +832,7 @@ void cBXAudio::SayResultsScreen()
                 next = 4;
                 break;
             }
-            func_00230240(0xB, next, language, kind);
+            addResultsLineEvent(0xB, next, language, kind);
             SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
             int best = 0;
             int player = 0;
@@ -860,7 +860,7 @@ void cBXAudio::SayResultsScreen()
                     addNarratorLine5000Event(2);
                     SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
                 }
-                func_00230168(best, language);
+                addTopAttackerEvent(best, language);
                 SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
             }
         }
@@ -868,7 +868,7 @@ void cBXAudio::SayResultsScreen()
         // The match needs the named result (98.3% with the call in the test).
         bool medal = getShowoffMedal(results->Records[0].TotalPoints, roster->Course) != kMedalNone;
         if (medal) {
-            func_00230240(0x11, 4, language, kind);
+            addResultsLineEvent(0x11, 4, language, kind);
             SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
         }
     }
@@ -2355,16 +2355,16 @@ void cBXAudio::SayRiderAngry(cBoarder* rider, cBoarder* opponent)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233740__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayPathEvent22__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_00233740(cBoarder* rider)
+void cBXAudio::SayPathEvent22(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, REMARK_PATH_EVENT_22) &&
         rider == GetFocusRider(-1)) {
-        func_0022F2F8();
+        addPathEvent22Event();
     }
 }
 #endif
@@ -2402,26 +2402,26 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         ShouldSay(audio, REMARK_RIDER_COLLISION) &&
         rider == audio->GetFocusRider(-1)) {
         int relation = gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider);
-        int mood = 0;
+        int relationBit = 0;
         switch (relation) {
         case RELATION_NEUTRAL:
-            mood = kSpeechRelation_Neutral;
+            relationBit = kSpeechRelation_Neutral;
             break;
         case RELATION_RIVAL:
-            mood = kSpeechRelation_Rival;
+            relationBit = kSpeechRelation_Rival;
             break;
         case RELATION_FRIEND:
-            mood = kSpeechRelation_Friend;
+            relationBit = kSpeechRelation_Friend;
             break;
         }
-        addRiderCollisionEvent(mood);
+        addRiderCollisionEvent(relationBit);
     }
 }
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", SayBigJump__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void cBXAudio::SayBigJump(cBoarder* rider, int which)
+void cBXAudio::SayBigJump(cBoarder* rider, int isNaturalAir)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
@@ -2429,7 +2429,7 @@ void cBXAudio::SayBigJump(cBoarder* rider, int which)
         ShouldSay(this, REMARK_BIG_JUMP) &&
         !(rider->Velocity.Vector.Z < 30.0f * 44.704f) &&
         rider == GetFocusRider(-1)) {
-        addBigJumpEvent(which == 1 ? 2 : 1);
+        addBigJumpEvent(isNaturalAir == 1 ? 2 : 1);
     }
 }
 #endif
@@ -2654,7 +2654,7 @@ void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider)
         audio->SFX_Begin(SOUND_BANK_MAIN, 0x73);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         audio->SFX_End();
-        func_0022EE88(2);
+        addSpeedBoostEvent(2);
     }
 }
 #endif
@@ -2672,15 +2672,15 @@ void func_00234308(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00234558__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("sound/ssxSpeech", SayPathEvent19Or20__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void cBXAudio::func_00234558(cBoarder* rider, int which)
+void cBXAudio::SayPathEvent19Or20(cBoarder* rider, int which)
 {
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
         rider->Driver == kDriver_Player &&
         gGameData.Roster.Mode != kGameModeLesson &&
-        ShouldSay(this, REMARK_PATH_EVENT_19)) {
+        ShouldSay(this, REMARK_PATH_EVENT_19_OR_20)) {
         int parameter = 0;
         switch (which) {
         case 1:
@@ -2691,21 +2691,21 @@ void cBXAudio::func_00234558(cBoarder* rider, int which)
             parameter |= 1;
             break;
         }
-        func_0022F1B0(parameter);
+        addPathEvent19Or20Event(parameter);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00234610__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("sound/ssxSpeech", SayPathEvent21__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void cBXAudio::func_00234610(cBoarder* rider, int)
+void cBXAudio::SayPathEvent21(cBoarder* rider, int)
 {
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
         rider->Driver == kDriver_Player &&
         gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, REMARK_PATH_EVENT_21)) {
-        func_0022F238();
+        addPathEvent21Event();
     }
 }
 #endif
@@ -3017,19 +3017,19 @@ void cBXAudio::SayHurt(cBoarder* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", SayJumpRemark__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void cBXAudio::SayJumpRemark(cBoarder* rider, int which)
+void cBXAudio::SayJumpRemark(cBoarder* rider, int isNaturalAir)
 {
     if (rider->FinishTime < 0 && !(rider->AirPredictor.getTotalAirTime() < 3.0f) &&
         (rider->Driver == kDriver_Player || GetFocusRider(-1) == rider) && rider->FinishTime < 0 &&
         SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
-            switch (which) {
+            switch (isNaturalAir) {
             case 0:
-                func_0022F730(speaker);
+                addLongJumpEvent(speaker);
                 break;
             case 1:
-                func_0022F6E0(speaker);
+                addNaturalAirEvent(speaker);
                 break;
             }
             SPEECH_SetRequest(SPEECH_CHARACTER, &rider->Position, 0, rider->Entry->Speaker, 0.0f);

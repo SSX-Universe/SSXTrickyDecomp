@@ -2256,7 +2256,7 @@ void cBXAudio::CollisionSound(cBoarder* rider, tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", PlayLandingSurface__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", PlayLiftSound__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 #define BXAUDIO_CLAMP(value, low, high) SNDOPTS_FMAX(SNDOPTS_MIN(value, high), low)
 // Descriptive name: value of range, on a volume's scale of 0 to 127.
@@ -2264,7 +2264,7 @@ INCLUDE_ASM("sound/bxaudio", PlayLandingSurface__8cBXAudioP8cBoarder);
     BXAUDIO_CLAMP(EA::Math::floatToInt(static_cast<float>((value) * 127 / (range))), 0, 127)
 
 // Louder the harder the board digs in.
-void cBXAudio::PlayLandingSurface(cBoarder* rider)
+void cBXAudio::PlayLiftSound(cBoarder* rider)
 {
     if (rider->Driver != kDriver_Player) {
         return;
@@ -2282,13 +2282,13 @@ void cBXAudio::PlayLandingSurface(cBoarder* rider)
 INCLUDE_ASM("sound/bxaudio", Lift__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
-void cBXAudio::Lift(cBoarder* rider, int a2)
+void cBXAudio::Lift(cBoarder* rider, int isNaturalAir)
 {
     float airTime = rider->AirPredictor.getTotalAirTime();
     if (airTime > 5.0f) {
-        SayBigJump(rider, a2);
+        SayBigJump(rider, isNaturalAir);
     }
-    SayJumpRemark(rider, a2);
+    SayJumpRemark(rider, isNaturalAir);
     int view = -1;
     if (ReplayMode()) {
         view = 0;

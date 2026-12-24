@@ -103,7 +103,7 @@ enum tSpeechScore {
     kSpeechScore_Knockdown = 0x40,
 };
 
-// How a rider gets on with the one he runs into.
+// How a rider gets on with the one they run into.
 enum tSpeechRelation {
     kSpeechRelation_Neutral = 0x1,
     kSpeechRelation_Rival = 0x2,
@@ -111,7 +111,8 @@ enum tSpeechRelation {
 };
 
 // The generated sentence functions: each fills in an event from its parameters, bit masks of the choices for a word,
-// and returns what the speech library makes of it.
+// and returns what the speech library makes of it. All but one of those without a name have no caller, in retail
+// either, and nothing else shows which lines they queue.
 // Descriptive name: Sends the speech event 0.
 // The one in sound/speechevents_fe.
 int AddSpeechEvent0(const int& choice1, const int& choice2, const int& language);
@@ -154,7 +155,8 @@ int addTenSecondsLeftEvent();
 int addTimeUpEvent();
 // Descriptive name: queues the line for a boost.
 int addTurboUseEvent(const int& choice);
-int func_0022EE88(const int& choice);
+// Descriptive name: queues the line for a speed boost.
+int addSpeedBoostEvent(const int& choice);
 int func_0022EED8(const int& choice);
 // Descriptive name: queues a change of the ranking.
 int addRankingEvent(const int& player, const int& ranking, const int& size);
@@ -170,22 +172,25 @@ int addScoreLineEvent(const int& choice);
 // Descriptive name: queues the line for a rider who gets angry.
 int addRiderAngryEvent();
 // Descriptive name: queues the line for riders who collide.
-int addRiderCollisionEvent(const int& mood);
-int func_0022F1B0(const int& choice);
+int addRiderCollisionEvent(const int& relation);
+// Descriptive name: queues the line for path event 19 (choice 1) or 20 (choice 2).
+int addPathEvent19Or20Event(const int& choice);
 // Descriptive name: queues the line for the finish line.
 int addFinishLineEvent();
-int func_0022F238();
+// Descriptive name: queues the line for path event 21.
+int addPathEvent21Event();
 // Descriptive name: a remark in a show-off, after a trick or a wipeout.
 int addShowoffRemarkEvent(const int& choice);
 int func_0022F2C0();
-int func_0022F2F8();
+// Descriptive name: queues the line for path event 22.
+int addPathEvent22Event();
 // Descriptive name: queues what a rider says to another.
 int addRiderToRiderEvent(const int& speaker, const int& listener);
-// Descriptive name: queues what a rider says who passes one he is angry at.
+// Descriptive name: queues what a rider says who passes one they are angry at.
 int addAngryPassingEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who passes another.
 int addPassingEvent(const int& speaker, const int& listener);
-// Descriptive name: queues what a rider says who is passed by one he is angry at.
+// Descriptive name: queues what a rider says who is passed by one they are angry at.
 int addAngryPassedEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who is passed by another.
 int addPassedEvent(const int& speaker, const int& listener);
@@ -197,8 +202,10 @@ int addBumpedEvent(const int& speaker);
 int addHurtEvent(const int& speaker, const int& line);
 // Descriptive name: the other words of a rider who is hurt.
 int addHurtEvent2(const int& speaker, const int& line);
-int func_0022F6E0(const int& speaker);
-int func_0022F730(const int& speaker);
+// Descriptive name: queues a rider's remark on a long flight they didn't jump for.
+int addNaturalAirEvent(const int& speaker);
+// Descriptive name: queues a rider's remark on their long jump.
+int addLongJumpEvent(const int& speaker);
 // Descriptive name: queues a rider's good reaction.
 int addGoodReactionEvent(const int& speaker);
 // Descriptive name: queues a rider's good reaction, of 0.65 and more.
@@ -238,10 +245,12 @@ int addRaceResultEvent(const int& position, const int& choice2, const int& langu
 int func_00230050(const int& choice1, const int& choice2, const int& choice3);
 // Descriptive name: queues the medal of a race.
 int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& record, const int& choice5);
-int func_00230168(const int& rider, const int& language);
+// Descriptive name: queues the rider who attacked the player most in the race.
+int addTopAttackerEvent(const int& rider, const int& language);
 // Descriptive name: queues a new record.
 int addNewRecordEvent(const int& eventKind, const int& list, const int& language);
-int func_00230240(const int& choice1, const int& choice2, const int& language, const int& choice4);
+// Descriptive name: queues a line for the results of a circuit's race or showoff.
+int addResultsLineEvent(const int& choice1, const int& choice2, const int& language, const int& choice4);
 // Descriptive name: queues a track that is now open.
 int addTrackUnlockedEvent(const int& track, const int& language);
 int func_00230328(const int& choice1, const int& choice2);
@@ -264,6 +273,7 @@ int addOpponentMoodEvent(const int& mood, const int& language);
 
 // Turn a number into the bit mask that the events above take.
 int func_00230720(int value);
-int func_00230788(int value);
+// Descriptive name: the bit of a choice from 0 to 3, 0 for others. No caller found.
+int getChoiceBit(int value);
 
 #endif /* SOUND_SPEECHEVENTS_H */

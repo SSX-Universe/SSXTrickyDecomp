@@ -435,13 +435,16 @@ public:
     void SayUnlocked();
     // Descriptive name: Sends the announcer's speech events for a player's trick, by its points and parts.
     void SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points);
-    void func_00233740(cBoarder* rider);
+    // Descriptive name: has the announcer comment path event 22.
+    void SayPathEvent22(cBoarder* rider);
     // Descriptive name: says the player's change of the ranking.
     void SayRankingChange(cBoarder* rider, int previous, int current);
     // Descriptive name: Sends the announcer's speech event for the time running out in a showoff.
     void SayTimeUp();
-    void func_00234558(cBoarder* rider, int value);
-    void func_00234610(cBoarder* rider, int value);
+    // Descriptive name: has the announcer comment path event 19 (0) or 20 (1).
+    void SayPathEvent19Or20(cBoarder* rider, int value);
+    // Descriptive name: has the announcer comment path event 21.
+    void SayPathEvent21(cBoarder* rider, int value);
     // Called by the in-game overlays with the sound system object.
     // Descriptive name: Plays the menu's select sound.
     void PlayMenuSelect();
@@ -503,14 +506,14 @@ public:
     // Descriptive name: Sends the announcer's speech event for the focused player crossing the finish line.
     void SayFinishLine(cBoarder* rider);
     // Descriptive name: has the announcer comment a fast take-off for a long jump.
-    void SayBigJump(cBoarder* rider, int a2);
+    void SayBigJump(cBoarder* rider, int isNaturalAir);
     // Descriptive name: the rider's own remark on a long jump.
-    void SayJumpRemark(cBoarder* rider, int a2);
+    void SayJumpRemark(cBoarder* rider, int isNaturalAir);
     // Descriptive name: plays the menu's tick at the volume setting being changed.
     void PlayVolumeTick(int which);
-    // Descriptive name: the surface's sound for the player's landing.
-    void PlayLandingSurface(cBoarder* rider);
-    void Lift(cBoarder* rider, int a2);
+    // Descriptive name: the surface's sound of the player's take-off, as at the end of Lift.
+    void PlayLiftSound(cBoarder* rider);
+    void Lift(cBoarder* rider, int isNaturalAir);
     // Descriptive name: says the line for a boost that is refused.
     void SayTurboDeny(cBoarder* rider);
 
