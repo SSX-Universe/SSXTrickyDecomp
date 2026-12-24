@@ -2396,7 +2396,7 @@ void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
     cWipeOutMotion* wipeout = static_cast<cWipeOutMotion*>(Inst->mPtr);
     if (wipeout->mWipeoutSlideHandle < 0) {
         Inst->Reset();
-    } else if (wipeout->Unknown08 > 0.1f) {
+    } else if (wipeout->InAirSec > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
         Inst->mBaseVol = wipeout->Unknown5AEC;

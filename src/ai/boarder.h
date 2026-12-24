@@ -288,7 +288,7 @@ public:
     void checkOpponentCollisions();
     void func_00129500();
     // Descriptive name: puts the rider back on his path, near the others when he is far behind.
-    void resetToPath(float time);
+    void resetToPath(float height);
     // Descriptive name: the turn that makes the rider stand on the predicted landing and look along his way.
     void getAirTurn(t4Vector& axis, float& angle);
     bool doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t4Vector& direction, float impulse);
@@ -431,10 +431,10 @@ public:
     int estimateFinishTime();
     void func_00116A18(int flag);
     // Descriptive name: starts to put the rider back at a distance of the course.
-    void startReset(float first, float second);
+    void startReset(float ahead, float height);
     // Descriptive name: sends the rider into the reset control and the static motion, with the three values the reset
     // uses.
-    void startReset(float first, float second, int third);
+    void startReset(float ahead, float height, int third);
     void updateAIPath();
     void updateTrackPath();
     void checkTrackPathSwitch(int leave);

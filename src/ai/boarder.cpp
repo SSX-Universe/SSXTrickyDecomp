@@ -716,7 +716,7 @@ INCLUDE_ASM("ai/boarder", resetToPath__8cBoarderf);
 #ifdef SKIP_ASM
 // 99.28%, see doc/problematic_functions.md
 // Puts the rider back on his path, near the others when he is far behind.
-void cBoarder::resetToPath(float time)
+void cBoarder::resetToPath(float height)
 {
     if (FinishTime >= 0 || !isResetPermitted(AIPath, PathParam)) {
         return;
@@ -731,7 +731,7 @@ void cBoarder::resetToPath(float time)
             for (int i = 0; i < roster->Count; i++) {
                 sum += cAppMan::TheAppMan->Game->getRider(i)->DistanceLeft;
             }
-            startReset(sum / (roster->Count - 1), time);
+            startReset(sum / (roster->Count - 1), height);
             return;
         }
     } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != kVenueTokyoMegaplex &&
@@ -751,16 +751,16 @@ void cBoarder::resetToPath(float time)
         if (Entry->SlotId < 0) {
             speed = 0.0f;
         }
-        Unknown5AE0->cResetWaitControlState::Unknown0C = time;
+        Unknown5AE0->ResetHeight = height;
         Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = speed * 0.8003195f;
+        Unknown5AE0->ResetAhead = speed * 0.8003195f;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
         return;
     }
-    Unknown5AE0->cResetWaitControlState::Unknown0C = time;
+    Unknown5AE0->ResetHeight = height;
     Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
-    Unknown5AE0->cResetWaitControlState::Unknown10 = 0.0f;
+    Unknown5AE0->ResetAhead = 0.0f;
     setMotionState(MS_Static);
     setControlState(CS_ResetWait);
 }
@@ -919,14 +919,14 @@ void cBoarder::putAtPath(float height, int avoid)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderff);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float first, float second)
+void cBoarder::startReset(float ahead, float height)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
-        if (first < 0.0f) {
-            first = 0.0f;
+        if (ahead < 0.0f) {
+            ahead = 0.0f;
         }
-        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
+        Unknown5AE0->ResetHeight = height;
+        Unknown5AE0->ResetAhead = ahead;
         Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
@@ -936,12 +936,12 @@ void cBoarder::startReset(float first, float second)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderffi);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float first, float second, int third)
+void cBoarder::startReset(float ahead, float height, int third)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
         Unknown5AE0->cResetWaitControlState::Unknown14 = third;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
-        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
+        Unknown5AE0->ResetAhead = ahead;
+        Unknown5AE0->ResetHeight = height;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
     }
@@ -1727,7 +1727,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         flagEventBoostPowerUp(RiderMetrix.evReset());
     }
     Unknown5AE0->cBoarderRender::Unknown020.clear();
-    Unknown5AE0->cPrewindControl::setUnknown08(0);
+    Unknown5AE0->setAborted(false);
     Unknown5AE0->cBoarderRender::Unknown200.clear();
     func_00122D70();
     if (flag && Model.Loaded) {
@@ -1920,7 +1920,7 @@ void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
         UberStateSec = 0.0f;
     }
     gpBXAudio->Wipeout(this, value);
-    Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
+    Unknown5AE0->Hit = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
     func_00122D90(2);

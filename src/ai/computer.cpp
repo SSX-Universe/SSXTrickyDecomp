@@ -286,7 +286,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
             }
             angle %= 360;
             if (angle < 5 || angle > 340) {
-                if (time < 6.2831855f / __builtin_fabsf(Unknown5AE0->Unknown770)) {
+                if (time < 6.2831855f / __builtin_fabsf(Unknown5AE0->FlipSpeed)) {
                     mFlipAxis = 0.0f;
                 }
             }
@@ -299,7 +299,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
             }
             angle %= half;
             if (angle > half - 20 || angle < 5) {
-                if (time < half * 0.017453292f / EA::Math::fAbs(Unknown5AE0->Unknown76C)) {
+                if (time < half * 0.017453292f / EA::Math::fAbs(Unknown5AE0->SpinSpeed)) {
                     mSpinAxis = 0.0f;
                 }
             }
