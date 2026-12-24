@@ -5,7 +5,7 @@
 #include "filesys_internal.h"
 #include "refpack.h"
 
-extern int (*D_003BB928)(const void* data, void* dest); // an optional decoder for types 0x1E and 0x9E
+int (*D_003BB928)(const void* data, void* dest) = 0; // an optional decoder for types 0x1E and 0x9E
 #endif
 
 INCLUDE_ASM("realcore/codec/cmn/unpack", REAL__unpack);

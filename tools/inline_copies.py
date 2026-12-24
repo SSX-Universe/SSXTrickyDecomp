@@ -21,7 +21,7 @@ sends every call to the first copy, the one that has the name.) A copy counts on
   5. the unit's object writes neither more nor fewer copies than retail has in the unit. With one too many or too few, none
      of the unit's copies count, because then a declaration or a border is wrong. Whatever retail has behind the unit's
      static initialiser, or without one behind its last ordinary function, is such a copy, however small.
-     A body written by hand for such a copy, under its address, counts as missing.
+     A body written by hand for such a copy counts as missing.
 Type-info functions have their own rule (tools/type_info.py), which claims them first.
 
     python3 tools/inline_copies.py             the copies of each unit of the list, and what keeps a unit from counting
@@ -213,6 +213,10 @@ def imbalance(retail, left, obj, found):
     first = max((a for a in fixed if a < places[0]), default=places[0])
     last = min((a for a in fixed if a > places[-1]), default=1 << 32)
     behind = tail(retail, left, obj)
+    # In our object the bodies of the source stand in front of the static initialiser, as the ordinary functions do.
+    value = {c.name: c.value for c in compiled(obj)}
+    weak = {c.name for c in compiled(obj) if c.weak}
+    written = max((v for n, v in value.items() if n.startswith("_GLOBAL_$")), default=0)
     missing = []
     for name, size in left.items():
         addr = symbol_address(retail, name)
@@ -220,7 +224,8 @@ def imbalance(retail, left, obj, found):
             continue
         if name in names:
             # A body written by hand under the address, where retail has a copy, isn't the compiler's copy.
-            if places[0] < addr < places[-1] and re.fullmatch(r"func_[0-9A-F]{8}(__F\w*)?", name):
+            if name not in weak and (addr > behind and value[name] < written or (places[0] < addr < places[-1] or addr > behind)
+                                     and re.fullmatch(r"func_[0-9A-F]{8}(__F\w*)?", name)):
                 missing.append(name)
             continue
         if addr in retail.functions:
@@ -299,7 +304,7 @@ def selftest(retail):
             print(f"NOT REJECTED: {unit} {', '.join(sorted(set(got) & set(names))[:3])} ({what})")
 
     def altered(obj, copy_, **change):
-        """obj with one symbol's size or binding changed, or with one word changed."""
+        """obj with one symbol's size, binding, name or place changed, or with one word changed."""
         new = copy.copy(obj)
         d = bytearray(obj.data)
         for s in obj.sh:
@@ -312,6 +317,10 @@ def selftest(retail):
                         struct.pack_into("<I", d, off + 8, change["size"])
                     if "strong" in change:
                         d[off + 12] = 0x12
+                    if "name" in change:                             # behind the file: names are found by their offset
+                        struct.pack_into("<I", d, off, len(d) - obj.sh[s[6]][4])
+                        struct.pack_into("<I", d, off + 4, change["value"])
+                        d += change["name"].encode() + b"\0"
         if "word" in change:
             d[obj.sh[copy_.sec][4] + copy_.value + change["word"]] ^= 4
         new.data = bytes(d)
@@ -339,6 +348,8 @@ def selftest(retail):
                 expect("one instruction", unit, [name], left, altered(obj, c, word=plain), alone=True)
             expect("not an inline copy", unit, [name], left, altered(obj, c, strong=True), alone=True)
             expect("a missing copy", unit, found, left, altered(obj, c, size=0))
+            if any(n.startswith("_GLOBAL_$") for n in by_name):
+                expect("a body written by hand", unit, found, left, altered(obj, c, strong=True, name=name, value=0))
             expect("a surplus copy", unit, found, {n: z for n, z in left.items() if n != name}, obj)
             for (sec, at), (kind, target) in obj.relocs.items():
                 if sec == c.sec and c.value <= at < c.value + c.size and kind in (R_MIPS_26, R_MIPS_LO16) and target[3] != 3:

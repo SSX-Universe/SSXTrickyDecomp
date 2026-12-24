@@ -37,6 +37,11 @@ _Unknown/tu_00203E98 func_00204638__FP7tDmaTagf
 _Unknown/tu_00157DA0 getSegmentValue__10tAnimTrackPCUcf
 _Unknown/tu_00157DA0 loadBank__12cAnimBankManii
 _Unknown/tu_00128470 func_0012AE18__8cBoarderf
+_Unknown/tu_002C2088 func_002C2088
+realcore/file/ps2/cdvd CDVD_readstep
+mem/memclass MEM_totalunused
+mem/memclass func_002CD620
+mem/memclass func_002CD6B0
 camera/camcontrol loadCameraFiles__Fv
 _Unknown/tu_001731F8 getSharedShot__9cBxCamera
 _Unknown/tu_001731F8 startScene__9cBxCameraP15tCamDirectorCue

@@ -7,13 +7,13 @@
 #include "stdarg.h"
 #include "string.h"
 
-extern const char* D_003BB9B0;       // a message to report instead of the caller's, or 0
-extern const char* REALabortfilename;       // the source file to report, or 0
-extern int REALabortlinenum;               // and its line
+const char* D_003BB9B0 = 0;       // a message to report instead of the caller's, or 0
+const char* REALabortfilename = 0;       // the source file to report, or 0
+int REALabortlinenum = 0;               // and its line
 // Descriptive name: Sees an abort message first.
-extern int (*gAbortFilter)(char* message); // sees the message first; returns 0 to go on running
+int (*gAbortFilter)(char* message) = 0; // sees the message first; returns 0 to go on running
 // Descriptive name: Set while an abort message is being reported.
-extern int gReportingAbort;               // set while a message is being reported
+int gReportingAbort = 0;               // set while a message is being reported
 extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
 #endif
 

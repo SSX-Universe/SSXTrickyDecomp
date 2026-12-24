@@ -13,8 +13,8 @@ extern void (*tmrsub[8])(void);
 #define T1_MODE (*reinterpret_cast<volatile int*>(0x10000810))
 #define T1_COMP (*reinterpret_cast<volatile int*>(0x10000820))
 
-extern int hTimerId;            // AddIntcHandler's id (SSX 3's hTimerId)
-extern unsigned short uSecTime; // timer 1's compare step (uSecTime)
+int hTimerId = 0;            // AddIntcHandler's id (SSX 3's hTimerId)
+unsigned short uSecTime = 0; // timer 1's compare step (uSecTime)
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF550);

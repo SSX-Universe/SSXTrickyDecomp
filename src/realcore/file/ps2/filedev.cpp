@@ -18,11 +18,11 @@ extern volatile FILEDEV_READREQ gReadRequest;
 extern int currentfilesystem;         // the file system in use: 1 the disc, 2 the host (SSX 3's currentfilesystem)
 extern int availablefilesystems;         // the ones that can be used: bit 0 the disc, bit 1 the host (availablefilesystems)
 extern const char* REAL_filedevice; // the host prefix (REAL_filedevice)
-extern const char* CDdevicename; // the disc prefix (CDdevicename)
+const char* CDdevicename = "cd:"; // the disc prefix (CDdevicename)
 // Descriptive name: SSX 3 (descriptive): hostreadfd at 0x00450C40.
-extern int hostreadfd;         // the host file FILEDEV_readexec last read (hostreadfd)
+int hostreadfd = -1;         // the host file FILEDEV_readexec last read (hostreadfd)
 // Descriptive name: SSX 3 (descriptive): hostreadpos at 0x00450C4C.
-extern int hostreadpos;         // and where its read position is (hostreadpos)
+int hostreadpos = 0;         // and where its read position is (hostreadpos)
 extern char currentdirectory[];      // the current directory (currentdirectory)
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp

@@ -444,32 +444,6 @@ void cBoarder::func_0012AE18(float)
 
 INCLUDE_ASM("_Unknown/tu_00128470", predictFlight__8cBoarderfR8t4VectorT2i);
 #ifdef SKIP_ASM
-// Descriptive names: a place and a velocity, or how fast the two change.
-struct tFlight {
-    tFlight() {}
-    tFlight(const t4Vector& place, const t4Vector& velocity) : Place(place), Velocity(velocity) {}
-    tFlight operator+(const tFlight& other) const { return tFlight(Place + other.Place, Velocity + other.Velocity); }
-    tFlight operator*(float scale) const { return tFlight(Place * scale, Velocity * scale); }
-    tFlight operator/(float divisor) const { return tFlight(Place / divisor, Velocity / divisor); }
-
-    /* 0x00 */ t4Vector Place;
-    /* 0x10 */ t4Vector Velocity;
-};
-
-// Descriptive name: the change of a rider in the air. Drag on the horizontal velocity, and a weaker gravity while rising
-// (what SSX 3's cAirPredictor::simOneTick does in one step).
-static inline void getChange(const tFlight& flight, tFlight& change)
-{
-    float gravity = -1900.83594f;
-    if (flight.Velocity.Vector.Z > 0.0f) {
-        gravity = -850.241394f;
-    }
-    t4Vector fall(0.0f, 0.0f, gravity, 0.0f);
-    change.Place = flight.Velocity;
-    t4Vector drag(flight.Velocity.Vector.X * -0.200024784f, flight.Velocity.Vector.Y * -0.200024784f, 0.0f, 0.0f);
-    change.Velocity = fall + drag;
-}
-
 // Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
 // step, as retail does.
 void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine)
@@ -485,13 +459,13 @@ void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity,
         tFlight change3;
         tFlight change4;
         tFlight flight(position, velocity);
-        getChange(flight, change1);
+        getFlightChange(flight, change1);
         change1 = change1 * step;
-        getChange(flight + change1 / 2.0f, change2);
+        getFlightChange(flight + change1 / 2.0f, change2);
         change2 = change2 * step;
-        getChange(flight + change2 / 2.0f, change3);
+        getFlightChange(flight + change2 / 2.0f, change3);
         change3 = change3 * step;
-        getChange(flight + change3, change4);
+        getFlightChange(flight + change3, change4);
         change4 = change4 * step;
         flight = flight + (change1 + change4) / 6.0f + (change2 + change3) / 3.0f;
         position = flight.Place;

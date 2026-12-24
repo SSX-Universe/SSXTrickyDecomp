@@ -19,7 +19,7 @@ struct FILELISTREQUEST {
     /* 0x0C */ int memFlags;
     /* 0x10 */ int abortflag;
 };
-extern int sync_priority; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
+int sync_priority = 100; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
 extern const char* REAL_filedevice; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)

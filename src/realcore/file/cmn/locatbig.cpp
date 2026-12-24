@@ -118,7 +118,7 @@ int BIG_locateentry(void* header, const char* name, int index, int* offset, int*
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateoffset);
 #ifdef SKIP_ASM
-extern int D_003BB960; // takes the sizes the calls below have no use for
+int D_003BB960 = 0; // takes the sizes the calls below have no use for
 
 int BIG_locateoffset(const void* data, const char* name)
 {

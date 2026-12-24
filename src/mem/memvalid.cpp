@@ -7,7 +7,7 @@
 // Why the last check failed: 1 bad free link, 2 an end block or free block without its type bit, 3 no end mark,
 // 4 unknown signature, 5 a neighbour doesn't link back, 6 a broken free list (SSX 3's gMemValidError).
 // Descriptive name: SSX 3 (descriptive): gMemValidError at 0x004A2E74.
-extern int gMemValidError;
+int gMemValidError = 0;
 #endif
 
 INCLUDE_ASM("mem/memvalid", func_00252248);
