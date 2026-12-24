@@ -1972,9 +1972,9 @@ void cRGBTitleMenuItem::render(tRect rect)
 }
 #endif
 
-INCLUDE_ASM("util/menu", _GLOBAL_$D$_$_9cMenuItem);
+INCLUDE_ASM("util/menu", _GLOBAL_$D$__9cMenuItemi);
 
-INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
+INCLUDE_ASM("util/menu", _GLOBAL_$I$__9cMenuItemi);
 
 INCLUDE_ASM("util/menu", func_0018DF38__14cUnknown337FE8RC5tRect);
 

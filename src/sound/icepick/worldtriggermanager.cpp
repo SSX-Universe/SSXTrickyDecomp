@@ -9,11 +9,11 @@
 #include "sound/bxaudio.h"
 #include "sound/sndplayopts.h"
 #include "ai/ai.h"
+#include "object/objunknown346488.h"
 
 // The world sound object's lookup of an instance's four volume triggers (SSX 3's cWorldSound::GetAudioVolumeTriggers;
-// the class isn't known here) and the object (D_00346F58), both unnamed.
+// the class isn't known here), unnamed. The object is gCourseData.WorldSound.
 void GetAudioVolumeTriggers(void* worldSound, int pInst, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
-extern void* D_00346F58;
 #include "sound/icepick/worldtriggermanager.h"
 
 #ifdef SKIP_ASM
@@ -1273,7 +1273,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWo
 bool cWorldTriggerManager::HasAfterCollisionTrigger(int pInst)
 {
     int triggers[4];
-    GetAudioVolumeTriggers(D_00346F58, pInst, triggers[0], triggers[1], triggers[2], triggers[3]);
+    GetAudioVolumeTriggers(gCourseData.WorldSound, pInst, triggers[0], triggers[1], triggers[2], triggers[3]);
     if (AfterCollisionTrigger(triggers[0])) {
         return true;
     }
