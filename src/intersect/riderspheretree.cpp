@@ -11,13 +11,11 @@
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include "string.h"
+#include "intersect/riderspheretree.h"
+#include "intersect/treedef.h"
 
 // Descriptive name: The masses of a boarder's collision spheres.
 extern const float kBoarderSphereMasses[18]; // the masses of a boarder's collision spheres
-
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
-bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
-                     t4Vector& inorm, float& param);
 #endif
 
 INCLUDE_ASM("intersect/riderspheretree", __18cBoarderSphereTree);

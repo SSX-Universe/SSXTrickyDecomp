@@ -34,11 +34,6 @@
 extern int gNumCollideEmitters[];
 // draws it
 void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights);
-// The course's light at a point: an ambient colour, three colours and three directions.
-void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient,
-                   tBoarderRenderVector* colours, tBoarderRenderVector* directions);
-// render/lightman's functions for a model's lights, as in object/animobject.h.
-void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 
 extern float bendtable[8]; // half a sine wave, the bend of a fence's grid

@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "ai/boarderhandler.h"
 #include "ui/overlaycolours.h"
+#include "ai/control/railslidecontrol.h"
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", func_00106DC0__FP8cBoarder);

@@ -9,6 +9,7 @@
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotioni);
@@ -32,10 +33,6 @@ void cAirMotion::loseFocus(int next)
     rider->Unknown13C = 0;
     rider->Unknown138 = 0.0f;
 }
-#endif
-
-#ifdef SKIP_ASM
-void func_00233448(cBXAudio* audio, cBoarder* rider);
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);

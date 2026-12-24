@@ -16,7 +16,6 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "realmem.h"
-void* getOverlay(void* object, int index); // the overlay record of an icon
 #endif
 
 INCLUDE_RODATA("fe/fe3ddialog", D_003A9D00);

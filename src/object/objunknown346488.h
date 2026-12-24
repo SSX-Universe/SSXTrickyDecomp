@@ -153,11 +153,6 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
     }
 }
 
-// The lights at a position: the ambient colour, and three colours and directions.
-// Descriptive name: works out the ambient light and the three brightest lights at a point.
-void getLightsAt(cCourseData* object, const t4vect* position, struct tBoarderRenderVector* ambient,
-                   struct tBoarderRenderVector* colours, struct tBoarderRenderVector* directions);
-
 // Draws an instance with a transform and lights of the caller's.
 // Descriptive name: Renders one instance.
 void renderInstance(cCourseData* data, tInstanceRecord* instance, const t4Matrix* transform, tLightMats* lights);

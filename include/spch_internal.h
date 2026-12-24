@@ -117,4 +117,7 @@ int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first);
 int iSPCH_ChooseSentence(int* data);
 }
 
+extern unsigned int gLastTick;
+extern unsigned short gLastSubTick;
+
 #endif
