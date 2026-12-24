@@ -50,7 +50,7 @@ INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP12tScriptRiderPC11tScriptPo
 #ifdef SKIP_ASM
 cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScriptRider* rider,
                          const tScriptPose* start, const tScriptPose* end)
-    : cBxSortObjNode(bucket, 0x3E9)
+    : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
     Instance = static_cast<tInstanceRecord*>(unknown);
@@ -66,7 +66,7 @@ INCLUDE_ASM("object/scriptnode", __11cScriptNodeiPCcP12tScriptRiderPC11tScriptPo
 #ifdef SKIP_ASM
 cScriptNode::cScriptNode(const int bucket, const char* name, tScriptRider* rider, const tScriptPose* start,
                          const tScriptPose* end)
-    : cBxSortObjNode(bucket, 0x3E9)
+    : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
     Script = getNamedScript(&gCourseData, findNamedScript(&gCourseData, name));
@@ -133,7 +133,7 @@ void stopScript(int script)
         cBxObjNode* node = gBucketMan.first(3);
         while (node) {
             cBxTypeObjNode* typed = static_cast<cBxTypeObjNode*>(node);
-            if (isNodeType(typed, 0x3E9)) {
+            if (isNodeType(typed, ATYPE_SCRIPT)) {
                 cScriptNode* scriptNode = static_cast<cScriptNode*>(typed);
                 if (scriptNode->Script == data) {
                     delete scriptNode;
@@ -149,7 +149,7 @@ void stopScript(int script)
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiP12tScriptRiderPC11tScriptPoseT4);
 #ifdef SKIP_ASM
 cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
-    : cBxSortObjNode(bucket, 0x3E9)
+    : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
     Instance = 0;
@@ -401,7 +401,7 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     const tCollideInfo* collide = reinterpret_cast<const tCollideInfo*>(&Start);
     const tCollideInfo* start = Flag0D0 ? collide : 0;
     if (node) {
-        if (node->ObjNodeType == 5) {
+        if (node->ObjNodeType == ATYPE_DEAD) {
             return;
         }
         if (node->func_0013B7D0()) {
@@ -412,7 +412,7 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
         } else if (node->func_0017DD88(command->Args[0].Integer)) {
             return;
         }
-        if (command->Args[0].Integer == 20) {
+        if (command->Args[0].Integer == ATYPE_MESHANIM) {
             new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
                 cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, node);
             delete node;
@@ -421,96 +421,96 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
         delete node;
     }
     switch (command->Args[0].Integer) {
-    case 0:
+    case ATYPE_ROLLER:
         new ("Roller", 0x40000000)
             cRollerNode(3, Instance, reinterpret_cast<cBoarder*>(Rider), collide, &End,
                         reinterpret_cast<tMakeRollerData*>(command));
         break;
-    case 2:
+    case ATYPE_DEBOUNCE:
         new ("Debounce", 0x40000000) cDebounceNode(3, Instance, reinterpret_cast<tMakeDebounceData*>(command));
         break;
-    case 0x100:
+    case ATYPE_ANIMOBJECT:
         new ("AnimObject", 0x40000000)
-            cAnimObjectNode(3, 0x100, Instance, reinterpret_cast<tAnimObjectData*>(command),
+            cAnimObjectNode(3, ATYPE_ANIMOBJECT, Instance, reinterpret_cast<tAnimObjectData*>(command),
                             reinterpret_cast<int>(start), 1);
         break;
-    case 0x101:
+    case ATYPE_ANIMDELTA:
         new ("AnimDelta", 0x40000000)
             cAnimDeltaNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
-    case 0x102:
+    case ATYPE_ANIMCOMBO:
         new ("AnimCombo", 0x40000000)
             cAnimComboNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
-    case 5:
+    case ATYPE_DEAD:
         makeDead(Instance, reinterpret_cast<tMakeDeadData*>(command));
         break;
-    case 6:
+    case ATYPE_COUNTER:
         new ("Counter", 0x40000000) cCounterNode(3, Instance, reinterpret_cast<tMakeCounterData*>(command));
         break;
-    case 7:
-        new ("Boost", 0x40000000) cBoostNode(3, 7, Instance, reinterpret_cast<tMakeBoostData*>(command));
+    case ATYPE_BOOST:
+        new ("Boost", 0x40000000) cBoostNode(3, ATYPE_BOOST, Instance, reinterpret_cast<tMakeBoostData*>(command));
         break;
-    case 8:
+    case ATYPE_TIMER:
         new ("Timer", 0x40000000) cTimerNode(3, Instance, reinterpret_cast<tMakeTimerData*>(command));
         break;
-    case 9:
+    case ATYPE_RAIL:
         new ("Rail", 0x40000000) cRailNode(3, Instance, reinterpret_cast<tMakeRailData*>(command));
         break;
-    case 10:
-        new ("UVScroll", 0x40000000) cUVScrollNode(3, 10, Instance, reinterpret_cast<tMakeUVScrollData*>(command));
+    case ATYPE_UVSCROLL:
+        new ("UVScroll", 0x40000000) cUVScrollNode(3, ATYPE_UVSCROLL, Instance, reinterpret_cast<tMakeUVScrollData*>(command));
         break;
-    case 11:
+    case ATYPE_TEXFLIP:
         new ("TexFlip", 0x40000000) cTexFlipNode(3, Instance, reinterpret_cast<tMakeTexFlipData*>(command));
         break;
-    case 19:
+    case ATYPE_UVSCROLLTEXFLIP:
         new ("UVScrollTexFlip", 0x40000000)
             cUVScrollTexFlipNode(3, Instance, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
         break;
-    case 12:
+    case ATYPE_FENCE:
         new ("Fence", 0x40000000) cFenceNode(3, Instance, reinterpret_cast<tMakeFenceData*>(command), collide);
         break;
-    case 13:
+    case ATYPE_FLAG:
         new ("Flag", 0x40000000) cFlagNode(3, Instance, reinterpret_cast<tMakeFlagData*>(command));
         break;
-    case 14:
+    case ATYPE_CRACKED:
         new ("Cracked", 0x40000000) cCrackedNode(3, Instance, reinterpret_cast<tMakeCrackedData*>(command), collide);
         break;
-    case 15:
+    case ATYPE_LAPBOOST:
         new ("LapBoost", 0x40000000) cLapBoostNode(3, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
         break;
-    case 16:
+    case ATYPE_RANDOMBOOST:
         new ("RandomBoost", 0x40000000)
             cRandomBoostNode(3, Instance, reinterpret_cast<tMakeRandomBoostData*>(command));
         break;
-    case 17:
+    case ATYPE_CROWDBOX:
         new ("CrowdBox", 0x40000000) cCrowdBoxNode(3, Instance, reinterpret_cast<tMakeCrowdBoxData*>(command));
         break;
-    case 18:
+    case ATYPE_ZBOOST:
         new ("ZBoost", 0x40000000) cZBoostNode(3, Instance, reinterpret_cast<tMakeZBoostData*>(command));
         break;
-    case 0x103:
+    case ATYPE_ANIMTEXFLIP:
         new ("AnimTexFlip", 0x40000000)
             cAnimTexFlipNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
-    case 20:
+    case ATYPE_MESHANIM:
         new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
             cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
         break;
-    case 21:
+    case ATYPE_TRICKTRIGGER:
         if (reinterpret_cast<cBoarder*>(Rider)) {
             new ("TrickTrigger", 0x40000000)
                 cTrickTriggerNode(3, Instance, reinterpret_cast<tMakeTrickTriggerData*>(command),
                                   reinterpret_cast<cBoarder*>(Rider));
         }
         break;
-    case 22:
+    case ATYPE_PARTICLE:
         new ("Particle", 0x40000000) cParticleNode(3, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
-    case 23:
+    case ATYPE_MOVIE:
         new ("Movie", 0x40000000) cMovieNode(3, Instance, reinterpret_cast<tMakeNodeData*>(command));
         break;
-    case 24:
+    case ATYPE_TUBEENDBOOST:
         new ("TubeEndBoost", 0x40000000)
             cTubeEndBoostNode(3, Instance, reinterpret_cast<tMakeTubeEndBoostData*>(command));
         break;
@@ -531,7 +531,7 @@ INCLUDE_ASM("object/scriptnode", makeEffect__11cScriptNodeP17tScriptArgCommand);
 // Makes the emitter or the spline path a command asks for.
 void cScriptNode::makeEffect(tScriptArgCommand* command)
 {
-    if (Instance && Instance->m_pActiveNode && Instance->m_pActiveNode->ObjNodeType == 5) {
+    if (Instance && Instance->m_pActiveNode && Instance->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
         return;
     }
     switch (command->Args[0].Integer) {

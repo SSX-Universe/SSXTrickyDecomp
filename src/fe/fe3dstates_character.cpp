@@ -789,40 +789,40 @@ void cFE3DStateTrickBook::func_0027A288(int index)
     if (index >= 0 && index < 6) {
         int file;
         switch (gGameData.getRiderId(*gGameData.getSlotIdPointer(UserNum))) {
-        case 0:
+        case RIDER_EDDIE:
             file = 0x60;
             break;
-        case 1:
+        case RIDER_KAORI:
             file = 0x108;
             break;
-        case 2:
+        case RIDER_LUTHER:
             file = 0xD0;
             break;
-        case 3:
+        case RIDER_MAC:
             file = 0x140;
             break;
-        case 4:
+        case RIDER_MOBY:
             file = 0x178;
             break;
-        case 5:
+        case RIDER_ZOE:
             file = 0x1B0;
             break;
-        case 6:
+        case RIDER_JP:
             file = 0x98;
             break;
-        case 7:
+        case RIDER_ELISE:
             file = 0x28;
             break;
-        case 8:
+        case RIDER_PSYMON:
             file = 0x1E8;
             break;
-        case 9:
+        case RIDER_SEEIAH:
             file = 0x220;
             break;
-        case 10:
+        case RIDER_BRODI:
             file = 0x258;
             break;
-        case 11:
+        case RIDER_MARISOL:
             file = 0x290;
             break;
         }
@@ -1445,40 +1445,40 @@ void cFE3DStateRiderProfile::func_0027F600()
     float scale = 0.8f;
     int first = 0;
     switch (gGameData.getRiderId(character)) {
-    case 0:
+    case RIDER_EDDIE:
         first = kFEEddieShortBio1;
         break;
-    case 1:
+    case RIDER_KAORI:
         first = kFEKaoriShortBio1;
         break;
-    case 2:
+    case RIDER_LUTHER:
         first = kFELutherShortBio1;
         break;
-    case 3:
+    case RIDER_MAC:
         first = kFEMacShortBio1;
         break;
-    case 4:
+    case RIDER_MOBY:
         first = kFEMobyShortBio1;
         break;
-    case 5:
+    case RIDER_ZOE:
         first = kFEZoeShortBio1;
         break;
-    case 6:
+    case RIDER_JP:
         first = kFEJPShortBio1;
         break;
-    case 7:
+    case RIDER_ELISE:
         first = kFEEliseShortBio1;
         break;
-    case 8:
+    case RIDER_PSYMON:
         first = kFEPsymonShortBio1;
         break;
-    case 9:
+    case RIDER_SEEIAH:
         first = kFESeeiahShortBio1;
         break;
-    case 10:
+    case RIDER_BRODI:
         first = kFEBrodiShortBio1;
         break;
-    case 11:
+    case RIDER_MARISOL:
         first = kFEMarisolShortBio1;
         break;
     }
@@ -2046,51 +2046,51 @@ void cFE3DStateRiderProfile::func_00284F60()
     int first = 0;
     int last = 0;
     switch (index) {
-    case 0:
+    case RIDER_EDDIE:
         first = kBioEddieFirst;
         last = kBioEddieLast;
         break;
-    case 1:
+    case RIDER_KAORI:
         first = kBioKaoriFirst;
         last = kBioKaoriLast;
         break;
-    case 2:
+    case RIDER_LUTHER:
         first = kBioLutherFirst;
         last = kBioLutherLast;
         break;
-    case 3:
+    case RIDER_MAC:
         first = kBioMacFirst;
         last = kBioMacLast;
         break;
-    case 4:
+    case RIDER_MOBY:
         first = kBioMobyFirst;
         last = kBioMobyLast;
         break;
-    case 5:
+    case RIDER_ZOE:
         first = kBioZoeFirst;
         last = kBioZoeLast;
         break;
-    case 6:
+    case RIDER_JP:
         first = kBioJPFirst;
         last = kBioJPLast;
         break;
-    case 7:
+    case RIDER_ELISE:
         first = kBioEliseFirst;
         last = kBioEliseLast;
         break;
-    case 8:
+    case RIDER_PSYMON:
         first = kBioPsymonFirst;
         last = kBioPsymonLast;
         break;
-    case 9:
+    case RIDER_SEEIAH:
         first = kBioSeeiahFirst;
         last = kBioSeeiahLast;
         break;
-    case 10:
+    case RIDER_BRODI:
         first = kBioBrodiFirst;
         last = kBioBrodiLast;
         break;
-    case 11:
+    case RIDER_MARISOL:
         first = kBioMarisolFirst;
         last = kBioMarisolLast;
         break;
@@ -2723,40 +2723,40 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
     if (Unknown54 == 0) {
         int file;
         switch (gGameData.getRiderId(character)) {
-        case 0:
+        case RIDER_EDDIE:
             file = 0x11;
             break;
-        case 1:
+        case RIDER_KAORI:
             file = 0x14;
             break;
-        case 2:
+        case RIDER_LUTHER:
             file = 0x13;
             break;
-        case 3:
+        case RIDER_MAC:
             file = 0x15;
             break;
-        case 4:
+        case RIDER_MOBY:
             file = 0x16;
             break;
-        case 5:
+        case RIDER_ZOE:
             file = 0x17;
             break;
-        case 6:
+        case RIDER_JP:
             file = 0x12;
             break;
-        case 7:
+        case RIDER_ELISE:
             file = 0x10;
             break;
-        case 8:
+        case RIDER_PSYMON:
             file = 0x18;
             break;
-        case 9:
+        case RIDER_SEEIAH:
             file = 0x19;
             break;
-        case 10:
+        case RIDER_BRODI:
             file = 0x1A;
             break;
-        case 11:
+        case RIDER_MARISOL:
             file = 0x1B;
             break;
         }

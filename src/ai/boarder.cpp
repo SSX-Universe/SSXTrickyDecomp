@@ -1304,7 +1304,7 @@ void cBoarder::updateBoost()
 
 INCLUDE_ASM("ai/boarder", __15cBoarderHandleris);
 #ifdef SKIP_ASM
-cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, 0x3EF)
+cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, ATYPE_BOARDER)
 {
     Unknown5AE0 = this;
     BroadPhaseBox.setOwner(this);

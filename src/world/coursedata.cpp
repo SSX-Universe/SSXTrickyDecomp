@@ -658,7 +658,7 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
             for (int j = 0; j < count; j++, refs++) {
                 tInstanceRecord* inst = *refs;
                 inst->m_iFlags &= 0xFFFFFEFF;
-                if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == 5) {
+                if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                     continue;
                 }
                 int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, 2);

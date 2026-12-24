@@ -395,10 +395,10 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
         int other = pair->getOtherIndex(&BroadPhaseBox);
         cBxSortObjNode* node = pair->Boxes[other]->Owner;
         switch (node->ObjNodeType) {
-        case 0:
+        case ATYPE_ROLLER:
             hitRoller(static_cast<cRollerNode*>(node));
             break;
-        case 0x3EF:
+        case ATYPE_BOARDER:
             func_0010EBC8(static_cast<cBoarderHandler*>(node));
             break;
         }

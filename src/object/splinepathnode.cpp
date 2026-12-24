@@ -31,7 +31,7 @@ static tRGB PathDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 INCLUDE_ASM("object/splinepathnode", __15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);
 #ifdef SKIP_ASM
 cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplinePathData* data)
-    : cBxSortObjNode(bucket, 0x3EA)
+    : cBxSortObjNode(bucket, ATYPE_SPLINEPATH)
 {
     Instance = inst;
     NumPoses = data->NumPoses;

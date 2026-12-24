@@ -49,29 +49,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetSpeakerBit__Fi);
 int GetSpeakerBit(int value)
 {
     switch (value) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x10;
-    case 1:
+    case RIDER_KAORI:
         return 0x100;
-    case 2:
+    case RIDER_LUTHER:
         return 0x40;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 0x800;
-    case 5:
+    case RIDER_ZOE:
         return 4;
-    case 6:
+    case RIDER_JP:
         return 0x20;
-    case 7:
+    case RIDER_ELISE:
         return 2;
-    case 8:
+    case RIDER_PSYMON:
         return 0x400;
-    case 9:
+    case RIDER_SEEIAH:
         return 8;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0;
@@ -85,29 +85,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetRelationBit__Fi);
 int GetRelationBit(int value)
 {
     switch (value) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x10;
-    case 1:
+    case RIDER_KAORI:
         return 0x100;
-    case 2:
+    case RIDER_LUTHER:
         return 0x40;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 0x800;
-    case 5:
+    case RIDER_ZOE:
         return 4;
-    case 6:
+    case RIDER_JP:
         return 0x20;
-    case 7:
+    case RIDER_ELISE:
         return 2;
-    case 8:
+    case RIDER_PSYMON:
         return 0x400;
-    case 9:
+    case RIDER_SEEIAH:
         return 8;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0x2000;
@@ -2662,29 +2662,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetRiderSpeakerBit__FP8cBoarder);
 int GetRiderSpeakerBit(cBoarder* rider)
 {
     switch (rider->Entry->Speaker) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x40;
-    case 1:
+    case RIDER_KAORI:
         return 0x10;
-    case 2:
+    case RIDER_LUTHER:
         return 0x20;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 2;
-    case 5:
+    case RIDER_ZOE:
         return 8;
-    case 6:
+    case RIDER_JP:
         return 0x400;
-    case 7:
+    case RIDER_ELISE:
         return 4;
-    case 8:
+    case RIDER_PSYMON:
         return 0x100;
-    case 9:
+    case RIDER_SEEIAH:
         return 0x800;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0;
@@ -2698,29 +2698,29 @@ INCLUDE_ASM("sound/ssxSpeech", GetRiderSubjectBit__FP8cBoarder);
 int GetRiderSubjectBit(cBoarder* rider)
 {
     switch (rider->Entry->Speaker) {
-    case 0:
+    case RIDER_EDDIE:
         return 0x40;
-    case 1:
+    case RIDER_KAORI:
         return 0x10;
-    case 2:
+    case RIDER_LUTHER:
         return 0x20;
-    case 3:
+    case RIDER_MAC:
         return 1;
-    case 4:
+    case RIDER_MOBY:
         return 2;
-    case 5:
+    case RIDER_ZOE:
         return 8;
-    case 6:
+    case RIDER_JP:
         return 0x400;
-    case 7:
+    case RIDER_ELISE:
         return 4;
-    case 8:
+    case RIDER_PSYMON:
         return 0x100;
-    case 9:
+    case RIDER_SEEIAH:
         return 0x800;
-    case 10:
+    case RIDER_BRODI:
         return 0x80;
-    case 11:
+    case RIDER_MARISOL:
         return 0x200;
     default:
         return 0;

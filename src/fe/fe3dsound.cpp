@@ -56,40 +56,40 @@ INCLUDE_ASM("fe/fe3dsound", sayCharacterName__10cFE3DSoundSc);
 void cFE3DSound::sayCharacterName(signed char value)
 {
     switch (value) {
-    case 0:
+    case RIDER_EDDIE:
         sayLine(21);
         break;
-    case 1:
+    case RIDER_KAORI:
         sayLine(19);
         break;
-    case 2:
+    case RIDER_LUTHER:
         sayLine(20);
         break;
-    case 3:
+    case RIDER_MAC:
         sayLine(17);
         break;
-    case 4:
+    case RIDER_MOBY:
         sayLine(18);
         break;
-    case 5:
+    case RIDER_ZOE:
         sayLine(25);
         break;
-    case 6:
+    case RIDER_JP:
         sayLine(22);
         break;
-    case 7:
+    case RIDER_ELISE:
         sayLine(24);
         break;
-    case 8:
+    case RIDER_PSYMON:
         sayLine(26);
         break;
-    case 9:
+    case RIDER_SEEIAH:
         sayLine(27);
         break;
-    case 10:
+    case RIDER_BRODI:
         sayLine(28);
         break;
-    case 11:
+    case RIDER_MARISOL:
         sayLine(23);
         break;
     }
@@ -109,34 +109,34 @@ INCLUDE_ASM("fe/fe3dsound", sayVenueName__10cFE3DSoundSc);
 void cFE3DSound::sayVenueName(signed char value)
 {
     switch (value) {
-    case 0:
+    case kVenueGaribaldi:
         sayLine(48);
         break;
-    case 1:
+    case kVenueSnowdream:
         sayLine(49);
         break;
-    case 2:
+    case kVenueElysiumAlps:
         sayLine(50);
         break;
-    case 3:
+    case kVenueMesablanca:
         sayLine(51);
         break;
-    case 4:
+    case kVenueMerquryCity:
         sayLine(52);
         break;
-    case 5:
+    case kVenueAlohaIceJam:
         sayLine(54);
         break;
-    case 6:
+    case kVenuePipedream:
         sayLine(57);
         break;
-    case 7:
+    case kVenueUntracked:
         sayLine(56);
         break;
-    case 8:
+    case kVenueTokyoMegaplex:
         sayLine(53);
         break;
-    case 11:
+    case kVenueAlaska:
         sayLine(55);
         break;
     }
