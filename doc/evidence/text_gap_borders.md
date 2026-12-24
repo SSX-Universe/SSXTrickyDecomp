@@ -97,7 +97,7 @@ from splat's empty functions and are no evidence of a file.
 | 2057A0-2086D8 | `_Unknown/tu_00203E98` (end; `_Unknown/tu_002057A0` until the join of 2026-12-24) | end of file | the static initialiser 0x208540 and the copies 0x2085E8 to 0x208698 end the file | - |
 | 2086D8-208950 | `_Unknown/tu_002086D8` | static initialiser 0x208540; per-file copy of __builtin_delete 0x208698 end the file before it | `sound/asyncsys` |
 | 20C538-20C560 | `_Unknown/tu_0020C538` | type info 0x20C468; per-file copy of __builtin_delete 0x20C4F8 end the file before it | `sound/banksys` |
-| 20D928-20DA50 | `_Unknown/tu_0020D928` | type info 0x20D898; per-file copy of __builtin_delete 0x20D8E8 end the file before it | `sound/bxaudio` |
+| 20D928-20DA50 | `sound/bxaudio` (start; `_Unknown/tu_0020D928` until split pass 11) | type info 0x20D898; per-file copy of __builtin_delete 0x20D8E8 end the file before it | - |
 | 222998-222BA0 | `_Unknown/tu_00222998` | static initialiser 0x222888; type info 0x222908; per-file copy of __builtin_delete 0x222958 end the file before it | `sound/monitor` (0x222B10 shares class cMonitor with it) |
 | 222F88-222FE8 | `sound/musicsys` (start; `_Unknown/tu_00222F88` until split pass 9) | type info 0x222EF8; per-file copy of __builtin_delete 0x222F48 end the file before it | - |
 | 225A90-225FA0 | `_Unknown/tu_00225A90` | none: it starts where the unit before ends | `sound/musicsys` |

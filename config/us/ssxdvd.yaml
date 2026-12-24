@@ -263,8 +263,7 @@ segments:
       - [0x10b888, cpp, sound/bankmonitor]
       - [0x10d538, cpp, _Unknown/tu_0020C538]
       - [0x10d560, cpp, sound/banksys]
-      - [0x10e928, cpp, _Unknown/tu_0020D928]
-      - [0x10ea50, cpp, sound/bxaudio]  # descriptive
+      - [0x10e928, cpp, sound/bxaudio]  # descriptive
       - [0x11f8a0, cpp, sound/controller]
       - [0x11fca8, cpp, sound/crowdsys]
       - [0x122668, cpp, sound/fileparser]
@@ -609,8 +608,6 @@ segments:
       - [0x243c40, .data, sound/asyncsys]
       - [0x243c48, .data, sound/banksys]
       - [0x244050, .data, sound/bxaudio]
-      - [0x244098, .data, _Unknown/tu_0020D928]
-      - [0x244118, data]
       - [0x244120, .data, sound/crowdsys]
       - [0x244128, .data, sound/monitor]
       - [0x244130, .data, sound/musicsys]
