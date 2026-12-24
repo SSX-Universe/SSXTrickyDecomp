@@ -975,7 +975,7 @@ char* C8bitBuffer::unknownSlot3(const CString& value)
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9F90);
+INCLUDE_ASM("gamesock/string_", func_002B9F90__11C8bitBuffer);
 
 INCLUDE_RODATA("gamesock/string_", _vt$11C8bitBuffer);
 
