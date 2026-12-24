@@ -149,7 +149,7 @@ void cSnowStrips::shapeFan(tSnowStrip& strip, float size, const t4Vector& normal
 
 INCLUDE_ASM("ai/boarderrender", addTrail__11cSnowStripsP8cBoarderRC8t4VectorT2T2);
 #ifdef SKIP_ASM
-// Lays a strip where the rider is, when he has moved far enough.
+// Lays a strip where the rider is, once they have moved far enough.
 void cSnowStrips::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& velocity,
                                           const t4Vector& normal)
 {
@@ -299,8 +299,8 @@ t4Vector cSnowStrips::getPoint(const tSnowStrip* strip, int index, float time)
 
 INCLUDE_ASM("ai/boarderrender", render__11cSnowStrips);
 #ifdef SKIP_ASM
-// Descriptive name: a colour channel of a strip, brightened, as the GS takes it. Written in place three times, two of
-// the draw function's stack slots swap (99.99%).
+// Descriptive name: a colour channel of a strip, brightened, as the GS takes it. A function because the
+// match needs it.
 static inline int brightChannel(float value)
 {
     return static_cast<int>(bracket(0.0f, value + 0.5286169f, 1.9941003f) * 128.0f);
@@ -1296,8 +1296,7 @@ void cBoardTrailRing::reset()
 
 INCLUDE_ASM("ai/boarderrender", getLight__15cBoardTrailRingP15cBoarderHandlerRC8t4Vector);
 #ifdef SKIP_ASM
-// The three below have descriptive names. They are inferred: with the members read in place the loop runs over the
-// directions instead of the colours (83.9%).
+// The three below have descriptive names; the match needs them as functions.
 // The sum of a colour's red, green and blue.
 static inline float brightness(const tBoarderRenderVector& colour)
 {
@@ -1449,8 +1448,7 @@ INCLUDE_RODATA("ai/boarderrender", D_00369A50);
 
 INCLUDE_ASM("ai/boarderrender", update__15cBoardTrailRingP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive names, from update. The match needs along, clamp and cBoardTrailRing::fadeEnd in line: retail
-// takes the addresses and constants again at each of them, and written in place GCC keeps them in registers.
+// Descriptive names, from update. The match needs them as functions.
 // The part of a vector along a unit vector.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
 
@@ -1859,7 +1857,7 @@ void cPlayerIndicator::update(cBoarder* boarder)
     MiddlePoint = LowerPoint + t4Vector(0.0f, 0.0f, Height * 0.5f, 0.0f);
     TopPoint = LowerPoint + t4Vector(0.0f, 0.0f, Height, 0.0f);
 
-    // The four rows of the texture. Written in place, the top one costs the match (89.9%).
+    // The four rows of the texture; the match needs the top one named.
     float top = 0.0f;
     float bottom = (Height + FadeHeight) / TextureHeight;
     float lower = bottom - FadeHeight / TextureHeight;
@@ -2429,7 +2427,7 @@ void cBoarderRender::updateStreamers()
 
 INCLUDE_ASM("ai/boarderrender", updateLOD__14cBoarderRender);
 #ifdef SKIP_ASM
-// Picks the rider's two levels of detail from how large he is on the screen.
+// Picks the rider's two levels of detail from how large they are on the screen.
 void cBoarderRender::updateLOD()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -2462,7 +2460,7 @@ void cBoarderRender::updateLOD()
 
 INCLUDE_ASM("ai/boarderrender", renderEffects__15cBoarderHandler);
 #ifdef SKIP_ASM
-// Draws the rider and what goes with him: the trails, the displays above him and his shadow.
+// Draws the rider and what goes with them: the trails, the displays above and the shadow.
 void cBoarderHandler::renderEffects()
 {
     if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_LoadLesson || Opacity == 0.0f) {
@@ -2664,7 +2662,7 @@ INCLUDE_RODATA("ai/boarderrender", D_00369C68);
 
 INCLUDE_ASM("ai/boarderrender", __tf14cBoarderRender);
 
-// Retail's copies of cBoarderCache's six inline members (ai/boarder.h).
+// Copies of cBoarderCache's six inline members.
 INCLUDE_ASM("ai/boarderrender", func_00137098__Fv);
 
 INCLUDE_ASM("ai/boarderrender", func_001370A0__Fv);

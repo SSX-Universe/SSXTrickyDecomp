@@ -99,7 +99,7 @@ void cBoarder::createModelBanks(int flag)
 INCLUDE_ASM("ai/boarder", initAlways__8cBoarder);
 #ifdef SKIP_ASM
 // 96.5%, see doc/problematic_functions.md
-// Puts the rider at the start of his path and resets him.
+// Puts the rider at the start of their path and resets them.
 void cBoarder::initAlways()
 {
     LastImpactNormal = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
@@ -399,9 +399,9 @@ INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame
 void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *this;
-    state.StateSize = 0x450;
+    state.StateSize = kStateSize;
     state.StateMarker = 0xDEADBEF8;
-    data->write(reinterpret_cast<const char*>(&state), 0x450);
+    data->write(reinterpret_cast<const char*>(&state), kStateSize);
     int version[2];
     version[0] = 1;
     data->write(reinterpret_cast<const char*>(version), 8);
@@ -435,7 +435,7 @@ INCLUDE_ASM("ai/boarder", readFromReplayFrame__15cBoarderHandlerP14cBxReplayFram
 void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *this;
-    data->read(reinterpret_cast<char*>(&state), 0x450);
+    data->read(reinterpret_cast<char*>(&state), kStateSize);
     int version[2];
     data->read(reinterpret_cast<char*>(version), 8);
     RiderAnim.readFromReplayFrame(data);
@@ -560,7 +560,7 @@ void cBoarder::updateTrackPath()
 
 INCLUDE_ASM("ai/boarder", checkTrackPathSwitch__8cBoarderi);
 #ifdef SKIP_ASM
-// Picks the event path that fits where the rider is and where he is heading. With leave set, he must change paths.
+// Picks the event path that fits where the rider is and heads for. With leave set, they must change paths.
 void cBoarder::checkTrackPathSwitch(int leave)
 {
     t4Vector position = getAhead(800.0f);
@@ -592,8 +592,8 @@ void cBoarder::checkTrackPathSwitch(int leave)
 
 INCLUDE_ASM("ai/boarder", checkAIPathSwitch__8cBoarderi);
 #ifdef SKIP_ASM
-// Picks the AI path that fits where the rider is and where he is heading. With leave set, he must change paths. A computer
-// rider also looks at the paths' attributes: he wants 0, 50 or 100, by the race and how he is doing.
+// Picks the AI path that fits where the rider is and heads for. With leave set, they must change paths. A computer rider also
+// looks at the paths' attributes and wants 0, 50 or 100, by the race and how it goes.
 void cBoarder::checkAIPathSwitch(int leave)
 {
     t4Vector position = getAhead(800.0f);
@@ -715,7 +715,7 @@ void cBoarder::chooseResetPath(float ahead)
 INCLUDE_ASM("ai/boarder", resetToPath__8cBoarderf);
 #ifdef SKIP_ASM
 // 99.28%, see doc/problematic_functions.md
-// Puts the rider back on his path, near the others when he is far behind.
+// Puts the rider back on their path, near the others when far behind.
 void cBoarder::resetToPath(float height)
 {
     if (FinishTime >= 0 || !isResetPermitted(AIPath, PathParam)) {
@@ -740,8 +740,7 @@ void cBoarder::resetToPath(float height)
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
         for (int i = 0; i < roster->getCount(); i++) {
-            // Retail looks the rider up twice: it keeps the first result for the speed and tests the place of the second.
-            // With other in the condition this gives 45.6%, with other inside the if 91.3%.
+            // The rider is looked up twice; the match needs it.
             cBoarder* other = cAppMan::TheAppMan->getGame()->getRider(i);
             if (cAppMan::TheAppMan->getGame()->getRider(i)->getPlace() == place) {
                 speed = ~other->getVelocity();
@@ -777,17 +776,17 @@ void* func_00119218(void* object)
 
 INCLUDE_ASM("ai/boarder", putAtPath__8cBoarderfi);
 #ifdef SKIP_ASM
-// Descriptive name: another rider near the place this one is put at, and the plane along his way. Size 0x30.
+// Descriptive name: another rider near the place this one is put at, and the plane along that rider's way.
 struct tNearRider {
     /* 0x00 */ cBoarder* Rider;
-    /* 0x10 */ t4Vector Side; // to the side of his way, in the ground plane
+    /* 0x10 */ t4Vector Side; // to the side of the way, in the ground plane
     /* 0x20 */ float Distance;
-    /* 0x24 */ int IsPassed; // whether the place was moved away from him already
-    /* 0x28 */ float Gap; // how far the place is from his way, to one side or the other
+    /* 0x24 */ int IsPassed; // whether the place was moved away from that rider already
+    /* 0x28 */ float Gap; // how far the place is from the way, to one side or the other
     /* 0x2C */ int Direction; // to which side the place was moved
 };
 
-// Puts the rider at his place on the AI path, height above the ground and in the path's direction. With avoid, beside the
+// Puts the rider in place on the AI path, height above the ground and in the path's direction. With avoid, beside the
 // riders within 1,000 units: 200 to the side of each one's way.
 void cBoarder::putAtPath(float height, int avoid)
 {
@@ -797,7 +796,6 @@ void cBoarder::putAtPath(float height, int avoid)
     if (avoid) {
         tNearRider riders[6];
         int count = 0;
-        // Set before the loop: retail keeps the roster's address in a register of its own.
         tRaceRoster* roster = gGameData.getRoster();
         for (int i = 0; i < roster->Count; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
@@ -1002,7 +1000,7 @@ void cBoarder::putNearRider(float first, float second, int index)
 
 INCLUDE_ASM("ai/boarder", putAtStart__8cBoarderRC8t4Matrix);
 #ifdef SKIP_ASM
-// Puts the rider at his place by a start position: 300 units to the side of it, ahead of it or both.
+// Puts the rider in place by a start position: 300 units to the side of it, ahead of it or both.
 void cBoarder::putAtStart(const t4Matrix& start)
 {
     t4Vector position;
@@ -1188,8 +1186,7 @@ void cBoarder::waitAtGate(int flag)
 
 INCLUDE_ASM("ai/boarder", putAtGate__8cBoarderi);
 #ifdef SKIP_ASM
-// Descriptive name: turns the rider's sequences to an angle. Inlined in retail: written in place, putAtGate drops to
-// 99.8%, because the two stores no longer go through the saved address of the sequences.
+// Descriptive name: turns the rider's sequences to an angle. A function because the match needs it.
 static inline void setDirection(cBoarderAnim* sequences, bool fakie, float angle)
 {
     sequences->HeadingOffset = minradian(angle);
@@ -1689,7 +1686,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
                 if (sine > 0.99999f) {
                     sine = 0.99999f;
                 }
-                // How far the ground leans. Written in place, the call falls to 99.3%.
+                // How far the ground leans; named, as the match needs it.
                 float angle = -EA::Math::fASin(sine);
                 rotateOrientation(axis, angle);
             }
@@ -1978,15 +1975,14 @@ void cBoarder::doFinishEvent()
 }
 #endif
 
-// Descriptive name: the part of v along n. Written in place the function drops to 99.3% (an address kept in a register);
-// update has the same helper.
+// Descriptive name: the part of v along n.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
 
 // Descriptive name: the product in line, where multiplyQuats is the real function.
 
 INCLUDE_ASM("ai/boarder", getAirTurn__8cBoarderR8t4VectorRf);
 #ifdef SKIP_ASM
-// The turn that takes the rider's rotation to the one that stands on Unknown57B0's normal and looks along the
+// The turn that takes the rider's rotation to the one that stands on the landing AirPredictor expects and looks along the
 // velocity, forwards or backwards, whichever is the smaller turn.
 void cBoarder::getAirTurn(t4Vector& axis, float& angle)
 {

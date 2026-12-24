@@ -23,8 +23,7 @@ extern const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.1
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
 static inline int getTick() { return cAppMan::TheAppMan->Game->AI->Tick; }
 
-// Descriptive name: a value between two by a byte of the roster entry. Inlined in retail: written in place,
-// checkOpponentCollisions drops from a match with 991111b to 98.2%.
+// Descriptive name: a value between two by a byte of the roster entry. A function because the match needs it.
 static inline float lerpByte(float from, float to, unsigned char amount)
 {
     return from + (to - from) * amount * (1.0f / 255.0f);
@@ -441,8 +440,7 @@ void cBoarder::addNormalDivergence(const t4Vector& vector)
 
 INCLUDE_ASM("ai/boardercollide", checkRailBoardCollisions__8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive names: the larger and the smaller of two, as in cGroundMotion::getBoostForce. In line in function 0x125CB8:
-// with the comparisons written there it drops to 99.7%.
+// Descriptive names: the larger and the smaller of two, as in cGroundMotion::getBoostForce.
 static inline float most(const float& a, const float& b)
 {
     return a < b ? b : a;
@@ -603,7 +601,7 @@ INCLUDE_ASM("ai/boardercollide", moveFromCollision__8cBoarderRC8t4Vector);
 // Moves the rider's collision spheres and box (SSX 3's cRider::moveFromCollision).
 void cBoarder::moveFromCollision(const t4Vector& offset)
 {
-    t4Vector move = offset; // retail works this out too and then moves by offset
+    t4Vector move = offset; // worked out, but the moves below use offset
     if (MotionState == MS_Ground) {
         float depth = offset * GroundNormal;
         if (depth < 0.0f) {
