@@ -166,7 +166,6 @@ _Unknown/tu_00196E58
 _Unknown/tu_001D9BA8
 _Unknown/tu_0022A3C8
 _Unknown/tu_00235F48
-_Unknown/tu_0018E850
 _Unknown/tu_00167208
 path/aipath
 lib/spch/spchpick

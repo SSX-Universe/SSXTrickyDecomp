@@ -2,6 +2,7 @@
 #define REPLAY_REPLAY_H
 
 #include "common.h"
+#include "string.h"
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 
@@ -26,6 +27,21 @@ enum tReplayState {
     kReplayEnd = 13,
 };
 
+class cUnknown194D18;
+
+// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
+class cUnknown1956B0 {
+public:
+    void func_001956B0() { MEM_fill(this, 0, sizeof(cUnknown1956B0)); } // zeroes it
+
+    /* 0x00 */ int FrameCount;
+    /* 0x04 */ unsigned int Unknown04; // the replay's Unknown30
+    /* 0x08 */ unsigned int FrameTicks[16]; // the tick each frame starts at
+    /* 0x48 */ int SlotCount;
+    /* 0x4C */ cUnknown193A78* Slots[10];
+    /* 0x74 */ cUnknown194D18* Unknown74;
+};
+
 // The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
 class cUnknown195440 {
 public:
@@ -36,7 +52,12 @@ public:
     unsigned int getEndTick();
     cReplayFrame* func_001955A0();
     // Descriptive name: Empties the playlist.
-    void clear(); // empties the list
+    void clear()
+    {
+        Count = 0;
+        Current = 0;
+        MEM_fill(Slots, 0, sizeof(Slots));
+    }
     void func_001955B8(cUnknown193A78* slot); // adds a slot
     // Descriptive name: Returns the current highlight of the playlist.
     cUnknown193A78* getCurrent(); // the current slot
@@ -128,18 +149,6 @@ struct tReplayManSaveHeader {
     /* 0x1C */ int SlotCounts[4]; // how many slots each player holds
     /* 0x2C */ int Player;
     /* 0x30 */ char Unknown30[0x14];
-};
-// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
-class cUnknown1956B0 {
-public:
-    void func_001956B0(); // zeroes it
-
-    /* 0x00 */ int FrameCount;
-    /* 0x04 */ unsigned int Unknown04; // the replay's Unknown30
-    /* 0x08 */ unsigned int FrameTicks[16]; // the tick each frame starts at
-    /* 0x48 */ int SlotCount;
-    /* 0x4C */ cUnknown193A78* Slots[10];
-    /* 0x74 */ cUnknown194D18* Unknown74;
 };
 class cReplay {
 public:
