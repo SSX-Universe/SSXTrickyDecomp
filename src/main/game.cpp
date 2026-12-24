@@ -841,7 +841,7 @@ void cGame::update()
         int pad = 0;
         if (!Replay || !Replay->Loaded) {
             for (int i = 0; i < AI->getNumPlayers(); i++) {
-                if (!AI->Players[i]->Input->Pad->Unknown04) {
+                if (!AI->Players[i]->Input->Pad->Connected) {
                     pad = AI->Players[i]->Entry->SlotId;
                     found = true;
                     break;

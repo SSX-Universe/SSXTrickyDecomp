@@ -126,8 +126,8 @@ void cReplayControlOverlay::updateOverlay()
         return;
     }
     int command = 0;
-    int pressed = gOverlayInputPad->Unknown10 & ~gOverlayInputPad->Unknown0C;
-    int held = gOverlayInputPad->Unknown10;
+    int pressed = gOverlayInputPad->Buttons & ~gOverlayInputPad->LastButtons;
+    int held = gOverlayInputPad->Buttons;
     int repeat = RepeatFrames;
     RepeatFrames = 0;
     if (RepeatButton) {
@@ -1392,7 +1392,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001EFDB0__14cReplayOverlayi);
 #ifdef SKIP_ASM
 void cReplayOverlay::func_001EFDB0(int pad)
 {
-    if (OverlayState == 1 && (!gOverlayInputPad->Unknown04 || cAppMan::TheAppMan->Pads->GetPad(pad) == gOverlayInputPad)) {
+    if (OverlayState == 1 && (!gOverlayInputPad->Connected || cAppMan::TheAppMan->Pads->GetPad(pad) == gOverlayInputPad)) {
         playConfirmSound();
         setState(2);
     }

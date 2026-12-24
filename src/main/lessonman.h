@@ -16,9 +16,9 @@ class cAsyncBdrLoad;
 
 // What the lesson saves of a cInput (descriptive name): its three tables.
 struct tLessonControls {
-    /* 0x000 */ unsigned int Values[41];
-    /* 0x0A4 */ int Masks[41];
-    /* 0x148 */ cInput::tAxis Axes[16];
+    /* 0x000 */ unsigned int Buttons[kIS_Num];
+    /* 0x0A4 */ int Masks[kIS_Num];
+    /* 0x148 */ cInput::tAxis Axes[kISAxis_Num];
 };
 
 union tComputerInput;
@@ -26,8 +26,8 @@ union tComputerInput;
 // Descriptive name: the tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
 struct tLessonTrick {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04; // a bit for each entry of the last 14 of cInput::Values
-    /* 0x08 */ int Unknown08; // a bit for each entry of the first 26 of cInput::Values
+    /* 0x04 */ int Unknown04; // a bit for each entry of the last 14 of cInput::Buttons
+    /* 0x08 */ int Unknown08; // a bit for each entry of the first 26 of cInput::Buttons
     /* 0x0C */ tPadDeviceState Pose;
 };
 

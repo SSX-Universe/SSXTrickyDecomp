@@ -111,7 +111,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     UnknownA8 = new ("inputbig", 0) cUnknown23BB70;
     UnknownA8->open(path, 0);
     cInput* input = player->Input;
-    input->getMap(Controls.Values, Controls.Masks, Controls.Axes);
+    input->getMap(Controls.Buttons, Controls.Masks, Controls.Axes);
     int buttons[16] = {
         0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
         0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0
@@ -120,41 +120,41 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     if (parser.loadFile(0)) {
         int (*row)[4] = kTrickInputs[player->Entry->TrickSet][player->Entry->BoardKind];
         for (int i = 0; buttons[i] != 0; i++) {
-            input->setButtons(row[i][0], parser.getBoolGrabFirst(i), parser.getBoolGrabSecond(i));
+            input->setButtons(row[i][0], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
         }
-        input->setButtons(27, parser.getBoolFirst(0), parser.getBoolSecond(0));
-        input->setButtons(28, parser.getBoolFirst(1), parser.getBoolSecond(1));
-        input->setButtons(29, parser.getBoolFirst(2), parser.getBoolSecond(2));
-        input->setButtons(30, parser.getBoolFirst(3), parser.getBoolSecond(3));
-        input->setButtons(31, parser.getBoolFirst(4), parser.getBoolSecond(4));
-        input->setButtons(32, parser.getBoolFirst(5), parser.getBoolSecond(5));
-        input->setButtons(33, parser.getBoolFirst(6), parser.getBoolSecond(6));
-        input->setButtons(34, parser.getBoolFirst(7), parser.getBoolSecond(7));
-        input->setButtons(35, parser.getBoolFirst(8), parser.getBoolSecond(8));
-        input->setButtons(36, parser.getBoolFirst(9), parser.getBoolSecond(9));
-        input->setButtons(37, parser.getBoolFirst(10), parser.getBoolSecond(10));
-        input->setButtons(38, parser.getBoolFirst(11), parser.getBoolSecond(11));
-        input->setButtons(39, parser.getBoolFirst(12), parser.getBoolSecond(12));
-        input->setButtons(40, parser.getBoolFirst(13), parser.getBoolSecond(13));
-        input->setAxis(0, parser.getAnalogFirst(0), parser.getAnalogSecond(0));
-        input->setAxis(1, parser.getAnalogFirst(1), parser.getAnalogSecond(1));
-        input->setAxis(2, parser.getAnalogFirst(2), parser.getAnalogSecond(2));
-        input->setAxis(3, parser.getAnalogFirst(3), parser.getAnalogSecond(3));
-        input->setAxis(4, parser.getAnalogFirst(4), parser.getAnalogSecond(4));
-        input->setAxis(5, parser.getAnalogFirst(5), parser.getAnalogSecond(5));
-        input->setAxis(6, parser.getAnalogFirst(6), parser.getAnalogSecond(6));
-        input->setAxis(7, parser.getAnalogFirst(7), parser.getAnalogSecond(7));
-        input->setAxis(8, parser.getAnalogFirst(8), parser.getAnalogSecond(8));
-        input->setAxis(9, parser.getAnalogFirst(9), parser.getAnalogSecond(9));
-        input->setAxis(10, parser.getAnalogFirst(10), parser.getAnalogSecond(10));
-        input->setAxis(11, parser.getAnalogFirst(11), parser.getAnalogSecond(11));
-        input->setAxis(12, parser.getAnalogFirst(12), parser.getAnalogSecond(12));
-        input->setAxis(13, parser.getAnalogFirst(13), parser.getAnalogSecond(13));
-        input->setAxis(14, parser.getAnalogFirst(14), parser.getAnalogSecond(14));
-        input->setAxis(15, parser.getAnalogFirst(15), parser.getAnalogSecond(15));
+        input->setButtons(kIS_Antic, parser.getBoolButtons(0), parser.getBoolOthers(0));
+        input->setButtons(kIS_AnticAbort, parser.getBoolButtons(1), parser.getBoolOthers(1));
+        input->setButtons(kIS_Boost, parser.getBoolButtons(2), parser.getBoolOthers(2));
+        input->setButtons(kIS_CameraToggle, parser.getBoolButtons(3), parser.getBoolOthers(3));
+        input->setButtons(kIS_CameraReverse, parser.getBoolButtons(4), parser.getBoolOthers(4));
+        input->setButtons(kIS_Tweak, parser.getBoolButtons(5), parser.getBoolOthers(5));
+        input->setButtons(kIS_LateSpinMode, parser.getBoolButtons(6), parser.getBoolOthers(6));
+        input->setButtons(kIS_RailSpinMode, parser.getBoolButtons(7), parser.getBoolOthers(7));
+        input->setButtons(kIS_PrewindTurnMode, parser.getBoolButtons(8), parser.getBoolOthers(8));
+        input->setButtons(kIS_RandomGrab, parser.getBoolButtons(9), parser.getBoolOthers(9));
+        input->setButtons(kIS_Reset, parser.getBoolButtons(10), parser.getBoolOthers(10));
+        input->setButtons(kIS_ShoveLeft, parser.getBoolButtons(11), parser.getBoolOthers(11));
+        input->setButtons(kIS_ShoveRight, parser.getBoolButtons(12), parser.getBoolOthers(12));
+        input->setButtons(kIS_LessonWait, parser.getBoolButtons(13), parser.getBoolOthers(13));
+        input->setAxis(kISAxis_Brake, parser.getAnalogInputs(0), parser.getAnalogInverted(0));
+        input->setAxis(kISAxis_Crouch, parser.getAnalogInputs(1), parser.getAnalogInverted(1));
+        input->setAxis(kISAxis_Spin, parser.getAnalogInputs(2), parser.getAnalogInverted(2));
+        input->setAxis(kISAxis_Flip, parser.getAnalogInputs(3), parser.getAnalogInverted(3));
+        input->setAxis(kISAxis_Turn, parser.getAnalogInputs(4), parser.getAnalogInverted(4));
+        input->setAxis(kISAxis_ShoveSide, parser.getAnalogInputs(5), parser.getAnalogInverted(5));
+        input->setAxis(kISAxis_ShoveFwd, parser.getAnalogInputs(6), parser.getAnalogInverted(6));
+        input->setAxis(kISAxis_RailSpin, parser.getAnalogInputs(7), parser.getAnalogInverted(7));
+        input->setAxis(kISAxis_LateSpin, parser.getAnalogInputs(8), parser.getAnalogInverted(8));
+        input->setAxis(kISAxis_LateFlip, parser.getAnalogInputs(9), parser.getAnalogInverted(9));
+        input->setAxis(kISAxis_AirTurn, parser.getAnalogInputs(10), parser.getAnalogInverted(10));
+        input->setAxis(kISAxis_AirTilt, parser.getAnalogInputs(11), parser.getAnalogInverted(11));
+        input->setAxis(kISAxis_PrewindTurn, parser.getAnalogInputs(12), parser.getAnalogInverted(12));
+        input->setAxis(kISAxis_PrewindSpin, parser.getAnalogInputs(13), parser.getAnalogInverted(13));
+        input->setAxis(kISAxis_PrewindFlip, parser.getAnalogInputs(14), parser.getAnalogInverted(14));
+        input->setAxis(kISAxis_GateRock, parser.getAnalogInputs(15), parser.getAnalogInverted(15));
     }
-    input->getMap(PreviewControls.Values, PreviewControls.Masks, PreviewControls.Axes);
-    input->setMap(Controls.Values, Controls.Masks, Controls.Axes);
+    input->getMap(PreviewControls.Buttons, PreviewControls.Masks, PreviewControls.Axes);
+    input->setMap(Controls.Buttons, Controls.Masks, Controls.Axes);
 }
 #endif
 
@@ -440,19 +440,19 @@ void cLessonMan::drawController()
     int i;
     for (i = 0; i < 14; i++) {
         if ((trick.Unknown04 >> i) & 1) {
-            buttons |= player->Input->Values[27 + i];
+            buttons |= player->Input->Buttons[kIS_Antic + i];
         }
     }
     for (i = 0; i < 26; i++) {
         if ((trick.Unknown08 >> i) & 1) {
-            int mask = player->Input->Values[i];
+            int mask = player->Input->Buttons[i];
             if (mask != -1) {
                 buttons |= mask;
             }
         }
     }
-    buttons |= trick.Pose.Unknown04 & 0xF;
-    int directions = buttons & player->Input->Values[32];
+    buttons |= trick.Pose.Buttons & 0xF;
+    int directions = buttons & player->Input->Buttons[kIS_Tweak];
     int first = -1;
     int count = 0;
     for (int i = 0; i < 32; i++) {
@@ -799,8 +799,8 @@ int cLessonMan::updateMenu()
 {
     int state = UnknownB0;
     cPadDevice* pad = cAppMan::TheAppMan->Game->AI->Players[0]->Input->Pad;
-    int pressed = pad->Unknown10 & ~pad->Unknown0C;
-    pad->Unknown0C |= pad->Unknown10 & pressed;
+    int pressed = pad->Buttons & ~pad->LastButtons;
+    pad->LastButtons |= pad->Buttons & pressed;
     if (state == 2) {
         if (pressed & PAD_UP) {
             if (Selected > 0) {
@@ -1096,7 +1096,7 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
 {
     char path[256];
     cAppMan::TheAppMan->Game->AI->Players[0]->Input->setMap(
-        man.PreviewControls.Values, man.PreviewControls.Masks, man.PreviewControls.Axes);
+        man.PreviewControls.Buttons, man.PreviewControls.Masks, man.PreviewControls.Axes);
     man.resetRider();
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(1);
@@ -1128,7 +1128,7 @@ INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPreviewHandlerR10cLessonMan)
 void cLessonPreviewHandler::OnLoseState(cLessonMan& man)
 {
     cAppMan::TheAppMan->Game->AI->Players[0]->Input->setMap(
-        man.Controls.Values, man.Controls.Masks, man.Controls.Axes);
+        man.Controls.Buttons, man.Controls.Masks, man.Controls.Axes);
 }
 #endif
 
@@ -1140,7 +1140,7 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->endLesson();
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    player->Input->Pad->Unknown2C = 0;
+    player->Input->Pad->Key = 0;
     player->doFinishEvent();
     man.setupPreviewEndMenu();
     man.Unknown53C = 240.0f;
@@ -1264,7 +1264,7 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->endLesson();
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    player->Input->Pad->Unknown2C = 0;
+    player->Input->Pad->Key = 0;
     player->doFinishEvent();
     man.setupPracticeEndMenu();
     man.Unknown53C = 240.0f;
@@ -1304,7 +1304,7 @@ void cLessonEndHandler::OnGainState(cLessonMan& man)
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->endLesson();
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    player->Input->Pad->Unknown2C = 0;
+    player->Input->Pad->Key = 0;
     player->doFinishEvent();
     man.setupLessonEndMenu();
     man.Unknown53C = 330.0f;
@@ -1404,7 +1404,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndLessonHandler::OnGainState(cAI& ai)
 {
-    cAppMan::TheAppMan->Game->AI->Players[0]->Input->Pad->Unknown2C = 0;
+    cAppMan::TheAppMan->Game->AI->Players[0]->Input->Pad->Key = 0;
 }
 #endif
 

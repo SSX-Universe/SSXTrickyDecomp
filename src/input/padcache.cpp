@@ -5,17 +5,15 @@
 #include "input/padcache.h"
 #include "realmem.h"
 
-// Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
+// Descriptive name: the key that a button types, alone and with a shoulder button held.
 struct tPadKey {
     int Mask;
     int Key;
     int ShiftKey;
 };
 
-// Descriptive name: The key each pad button types, alone and with a shoulder button.
-extern const tPadKey kPadKeys[14];
-
-// Frees a block from the memory pool (unnamed).
+enum { NUM_PAD_KEYS = 14 };
+extern const tPadKey kPadKeys[NUM_PAD_KEYS];
 
 INCLUDE_ASM("input/padcache", init__9cPadCache);
 #ifdef SKIP_ASM
@@ -106,7 +104,7 @@ int cPadCache::findKey(int* pad)
 {
     int numPads = NumPads;
     for (int i = 0; i < numPads; i++) {
-        int key = Pads[i]->Unknown2C;
+        int key = Pads[i]->Key;
         if (key) {
             if (pad) {
                 *pad = i;
@@ -122,7 +120,7 @@ INCLUDE_ASM("input/padcache", getKey__9cPadCachei);
 #ifdef SKIP_ASM
 int cPadCache::getKey(int pad)
 {
-    return Pads[pad]->Unknown2C;
+    return Pads[pad]->Key;
 }
 #endif
 
@@ -139,33 +137,31 @@ void cPadCache::clearAllVibrations()
 
 INCLUDE_ASM("input/padcache", updateKey__10cPadDevice);
 #ifdef SKIP_ASM
-// Turns the pressed buttons into a key, with auto-repeat while it is held.
+// A held key comes again after 15 frames and then every 8.
 void cPadDevice::updateKey()
 {
-    int buttons = Unknown10;
+    int buttons = Buttons;
     int key = 0;
 
-    int i = 0;
-    do {
+    for (int i = 0; i < NUM_PAD_KEYS; i++) {
         if (buttons & kPadKeys[i].Mask) {
             key = (buttons & PAD_SHOULDERS) ? kPadKeys[i].ShiftKey : kPadKeys[i].Key;
             break;
         }
-        i++;
-    } while (i < 14);
+    }
 
-    Unknown2C = 0;
-    if (key && Unknown30 == key) {
-        Unknown34++;
-        if (Unknown34 >= 8 && Unknown08) {
-            Unknown2C = key;
-            Unknown34 = 0;
+    Key = 0;
+    if (key && HeldKey == key) {
+        RepeatCount++;
+        if (RepeatCount >= 8 && KeyRepeats) {
+            Key = key;
+            RepeatCount = 0;
         }
         return;
     }
-    Unknown30 = key;
-    Unknown34 = -7;
-    Unknown2C = key;
+    HeldKey = key;
+    RepeatCount = -7;
+    Key = key;
 }
 #endif
 
@@ -173,14 +169,14 @@ INCLUDE_ASM("input/padcache", __10cPadDevice);
 #ifdef SKIP_ASM
 cPadDevice::cPadDevice()
 {
-    Unknown30 = -1;
-    Unknown08 = 1;
-    Unknown10 = 0;
-    Unknown0C = 0;
-    Unknown14 = 0.0f;
-    Unknown18 = 0.0f;
-    Unknown2C = 0;
-    Unknown34 = 0;
+    HeldKey = -1;
+    KeyRepeats = 1;
+    Buttons = 0;
+    LastButtons = 0;
+    DirectionX = 0.0f;
+    DirectionY = 0.0f;
+    Key = 0;
+    RepeatCount = 0;
     LeftStickX = 0.0f;
     LeftStickY = 0.0f;
     RightStickX = 0.0f;
@@ -241,9 +237,9 @@ void cPadDevice::setMotorsOn(int on)
 
 INCLUDE_ASM("input/padcache", setKeyRepeat__10cPadDevicei);
 #ifdef SKIP_ASM
-void cPadDevice::setKeyRepeat(int value)
+void cPadDevice::setKeyRepeat(int on)
 {
-    Unknown08 = value;
+    KeyRepeats = on;
 }
 #endif
 
@@ -251,8 +247,8 @@ INCLUDE_ASM("input/padcache", clearPressed__10cPadDevice);
 #ifdef SKIP_ASM
 void cPadDevice::clearPressed()
 {
-    Unknown2C = 0;
-    Unknown0C |= Unknown10;
+    Key = 0;
+    LastButtons |= Buttons;
 }
 #endif
 
@@ -260,7 +256,7 @@ INCLUDE_ASM("input/padcache", clearPressedButtons__10cPadDevicei);
 #ifdef SKIP_ASM
 void cPadDevice::clearPressedButtons(int mask)
 {
-    Unknown0C |= Unknown10 & mask;
+    LastButtons |= Buttons & mask;
 }
 #endif
 
@@ -268,7 +264,7 @@ INCLUDE_ASM("input/padcache", clearKey__10cPadDevice);
 #ifdef SKIP_ASM
 void cPadDevice::clearKey()
 {
-    Unknown2C = 0;
+    Key = 0;
 }
 #endif
 
@@ -276,7 +272,7 @@ INCLUDE_ASM("input/padcache", getKey__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getKey()
 {
-    return Unknown2C;
+    return Key;
 }
 #endif
 
@@ -316,7 +312,7 @@ INCLUDE_ASM("input/padcache", getDirectionY__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getDirectionY()
 {
-    return Unknown18;
+    return DirectionY;
 }
 #endif
 
@@ -324,7 +320,7 @@ INCLUDE_ASM("input/padcache", getDirectionX__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getDirectionX()
 {
-    return Unknown14;
+    return DirectionX;
 }
 #endif
 
@@ -332,7 +328,7 @@ INCLUDE_ASM("input/padcache", getReleased__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getReleased()
 {
-    return ~Unknown10 & Unknown0C;
+    return ~Buttons & LastButtons;
 }
 #endif
 
@@ -340,7 +336,7 @@ INCLUDE_ASM("input/padcache", getPressed__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getPressed()
 {
-    return Unknown10 & ~Unknown0C;
+    return Buttons & ~LastButtons;
 }
 #endif
 
@@ -348,7 +344,7 @@ INCLUDE_ASM("input/padcache", getHeld__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getHeld()
 {
-    return Unknown10;
+    return Buttons;
 }
 #endif
 
@@ -356,7 +352,7 @@ INCLUDE_ASM("input/padcache", isConnected__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::isConnected()
 {
-    return Unknown04;
+    return Connected;
 }
 #endif
 
@@ -375,19 +371,17 @@ cPadDevice::~cPadDevice()
 }
 #endif
 
-
-// Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
-extern const tPadKey kPadKeys[14] = {
-    { PAD_SELECT, 0x1B, 0x1B },
-    { PAD_START, 0x0D, 0x0D },
+extern const tPadKey kPadKeys[NUM_PAD_KEYS] = {
+    { PAD_SELECT, KEY_ESCAPE, KEY_ESCAPE },
+    { PAD_START, KEY_ENTER, KEY_ENTER },
     { PAD_SQUARE, 'a', 'A' },
     { PAD_TRIANGLE, 'b', 'B' },
     { PAD_CIRCLE, 'c', 'C' },
     { PAD_X, 'd', 'D' },
-    { PAD_LEFT, 0x4B00, 0x4700 },
-    { PAD_RIGHT, 0x4D00, 0x4F00 },
-    { PAD_DOWN, 0x5000, 0x5100 },
-    { PAD_UP, 0x4800, 0x4900 },
+    { PAD_LEFT, KEY_LEFT, KEY_HOME },
+    { PAD_RIGHT, KEY_RIGHT, KEY_END },
+    { PAD_DOWN, KEY_DOWN, KEY_PAGE_DOWN },
+    { PAD_UP, KEY_UP, KEY_PAGE_UP },
     { PAD_RSHIFT, 'r', 'r' },
     { PAD_RSHIFT2, 'R', 'R' },
     { PAD_LSHIFT, 'l', 'l' },
