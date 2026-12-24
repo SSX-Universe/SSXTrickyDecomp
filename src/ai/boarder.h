@@ -48,28 +48,54 @@ public:
     virtual ~cBoarder();
     virtual void update();
     virtual void initAlways();
-    virtual void getControlCmd(tComputerInput* input);
+    void func_00122EA8() { Unknown418 = 0; }
+    bool isPastFinishLine() { return Unknown418 >= 0; }
+    // Descriptive name: his finish time in hundredths of a second, below 0 until he finishes.
+    int getFinishTime() { return Unknown418; }
+    // Descriptive name: whether he is in another grid cell than on the tick before.
+    bool hasChangedGridCell() { return Unknown42C != Unknown16C; }
+    // Descriptive name: keeps the grid cell he is in as the one of the tick before.
+    void savePrevGridCell() { Unknown42C = Unknown16C; }
+    // Descriptive name: forgets the grid cell he was in on the tick before.
+    void clearPrevGridCell() { Unknown42C = -1; }
+    virtual void getControlCmd(tComputerInput*) {}
+    int func_00122E48() { return Unknown41C; }
+    int func_00122E40() { return Unknown420; }
+    int getMotionState() { return Unknown424; }
+    eControlState getControlState() { return Unknown428; }
     virtual void flagEventPathEvent(tPathEventNode* event);
     // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float value);
     // Descriptive name: how skilled the rider is, 1 being the most.
-    virtual float getSkill();
-    virtual void func_00122D90(int value);
-    virtual void func_00122D88(float value);
-    virtual void func_00122D80(float value);
-    virtual void func_00122D78();
-    virtual void func_00122D70();
-    virtual void func_00122D68();
-    virtual void func_00122D60();
+    virtual float getSkill() { return 1.0f; }
+    void setViewIndex(int value) { Unknown38 = value; }
+    int getViewIndex() { return Unknown38; }
+    // The direction of a vector with half as much again of its height. Nothing calls it.
+    t4Vector func_00122D98(const t4Vector& vector)
+    {
+        return !(vector + t4Vector(0.0f, 0.0f, vector.Vector.Z * 0.5f, 0.0f));
+    }
+    virtual void func_00122D90(int) {}
+    virtual void func_00122D88(float) {}
+    virtual void func_00122D80(float) {}
+    virtual void func_00122D78() {}
+    virtual void func_00122D70() {}
+    virtual void func_00122D68() {}
+    virtual void func_00122D60() {}
+    int func_00122D58() { return Unknown5AE4; }
+    void func_00122D50(int value) { Unknown5AE8 = value; }
+    int func_00122D48() { return Unknown5AE8; }
+    void func_00122D40(int value) { Unknown5AEC = value; }
+    int func_00122D38() { return Unknown5AEC; }
+    // Descriptive name: the value between two others, by an amount out of 255.
+    float mixByte(float from, float to, unsigned char amount) { return from + amount * (to - from) * (1.0f / 255.0f); }
+    bool func_00122CE0(int type) { return type != 6 && type != 10; }
     // Descriptive name: moves the rider's animations on by a frame.
     void updateAnimation();
     // Descriptive name: ends the rider's finished animations.
     void expireAnimation();
-    bool func_00122CE0(int type);
-    // Descriptive name: the value between two others, by an amount out of 255.
-    float mixByte(float from, float to, unsigned char amount);
     void func_00129628();
     void updateCollideInfo();
     // Descriptive name: starts the sounds of the world near each view, once for all riders.
@@ -135,27 +161,6 @@ public:
     void setControlState(eControlState state);
     // Descriptive name: gives the rider his number and his roster entry.
     void setEntry(int count, tAIUnknownEntry* entry);
-    int func_00122D38();
-    void func_00122D40(int value);
-    int func_00122D48();
-    void func_00122D50(int value);
-    int func_00122D58();
-    int getViewIndex();
-    void setViewIndex(int value);
-    eControlState getControlState();
-    int getMotionState();
-    int func_00122E40();
-    int func_00122E48();
-    // Descriptive name: his finish time in hundredths of a second, below 0 until he finishes.
-    int getFinishTime();
-    void func_00122EA8();
-    // Descriptive name: forgets the grid cell he was in on the tick before.
-    void clearPrevGridCell();
-    // Descriptive name: keeps the grid cell he is in as the one of the tick before.
-    void savePrevGridCell();
-    // Descriptive name: whether he is in another grid cell than on the tick before.
-    bool hasChangedGridCell();
-    bool isPastFinishLine();
     float getTotalPathDistance();
     bool func_0011F430();
     void func_0011F440(int value);
@@ -225,7 +230,6 @@ public:
     float getDistanceLeft();
     // Descriptive name: works out anew how the rider feels about another one from their contacts in the race.
     void updateRelation(cBoarder* other);
-    t4Vector func_00122D98(const t4Vector& vector);
     // Descriptive name: picks now and then how the rider leans, from his speed and direction.
     void updateLeanAnim();
     void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);

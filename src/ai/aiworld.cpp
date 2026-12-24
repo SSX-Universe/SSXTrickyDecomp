@@ -1,7 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "aiworld.h"
 #endif
 #include "ai/aiworld.h"
 #include "camera/camera.h"
@@ -289,18 +288,12 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", _GLOBAL_$I$_$_8cAIWorld);
+INCLUDE_ASM("ai/aiworld", _GLOBAL_$I$func_00115DB8__FP8cAIWorld);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("ai/aiworld", restartWorld__FP8cAIWorld);
-#ifdef SKIP_ASM
-void restartWorld(cAIWorld* world)
-{
-    resetWorld(world);
-}
-#endif
+INCLUDE_ASM("ai/aiworld", restartWorld__8cAIWorld);
 
 // The destructor and the constructor are inline in ai/aiworld.h.
 INCLUDE_ASM("ai/aiworld", _$_8cAIWorld);

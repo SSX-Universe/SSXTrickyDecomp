@@ -11,20 +11,20 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,982 | 96.39% |
+| Matching | 7,987 | 96.45% |
 | Partial | 146 | 1.76% |
-| Not started | 153 | 1.85% |
+| Not started | 148 | 1.79% |
 | **Total** | **8,281** | |
 
-Of the matching functions, 471 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 95 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
+Of the matching functions, 472 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 96 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 244 of the matching functions (13,192 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 253 of the matching functions (13,760 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,237 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,232 matching functions written as C++ by hand.
 
-Code matched: 1,778,684 of 1,987,832 bytes (89.48%).
+Code matched: 1,778,964 of 1,987,832 bytes (89.49%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 287 functions (61,200 bytes) of Sony's SDK and 138 functions (16,768 bytes) of the compiler's runtime and the C library, in 35 files (listed at the end), and 485 more functions (94,496 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out.
 
@@ -41,8 +41,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dwidgets` | descriptive | 255 | 1 | 5 | 261 |
 | `ai/boarder` | descriptive | 221 | 1 | 0 | 222 |
 | `sound/bxaudio` | descriptive | 204 | 3 | 1 | 208 |
+| `render/ps2graphicsman` |  | 201 | 4 | 0 | 205 |
 | `util/menu` |  | 203 | 1 | 1 | 205 |
-| `render/ps2graphicsman` |  | 197 | 4 | 4 | 205 |
 | `replay/replay` |  | 168 | 0 | 0 | 168 |
 | `fe/fe3dstates_title` | descriptive | 154 | 3 | 0 | 157 |
 | `fe/fe3dstates_character` | descriptive | 147 | 4 | 0 | 151 |
@@ -69,9 +69,9 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/ps2/snddrv` |  | 56 | 3 | 0 | 59 |
 | `_Unknown/tu_00270328` | placeholder | 58 | 0 | 0 | 58 |
 | `_Unknown/tu_00157DA0` | placeholder | 54 | 2 | 1 | 57 |
+| `_Unknown/tu_00198810` | placeholder | 56 | 0 | 0 | 56 |
 | `_Unknown/tu_00271238` | placeholder | 56 | 0 | 1 | 57 |
 | `sound/streamsys` |  | 56 | 0 | 0 | 56 |
-| `_Unknown/tu_00198810` | placeholder | 55 | 0 | 1 | 56 |
 | `object/counternode` |  | 54 | 0 | 0 | 54 |
 | `bx/asyncbigfile` | descriptive | 48 | 1 | 0 | 49 |
 | `render/bxps2tex` |  | 46 | 2 | 0 | 48 |
@@ -1081,7 +1081,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cTrickInfo::draw(cInput *, float, float)` | Matching | 100.00% | 8 |
 | `cGameTrickInfo::draw(cInput *, float, float)` | Matching | 100.00% | 520 |
 | `func_00155040(void*, float, float, int, float, float)` | Matching | 100.00% | 24 |
-| `cGameTrickInfo::func_001550C0(int)` | Matching | 100.00% | 8 |
+| `cTrickInfo::func_001550C0(int)` | Matching | 100.00% | 8 |
 | `cTrickInfo::func_001550E8` | Matching | 100.00% | 8 |
 | `getTrickKeysText(cInput*, char*, const tTrickKeys*)` | Matching | 100.00% | 1104 |
 | `cTrickInfo::getWidth(cInput *)` | Matching | 100.00% | 16 |
@@ -2178,7 +2178,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00198810` (placeholder)
 
-55 matching, 0 partial, 1 not started (56 total)
+56 matching, 0 partial, 0 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2214,8 +2214,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAnimObjectNode::func_00199CC8(t4Vector const &, t3Vector const &)` | Matching | 100.00% | 64 |
 | `cAnimObjectNode::func_0019AA18` | Matching | 100.00% | 152 |
 | `cAnimObjectNode::func_0019AAB0` | Matching | 100.00% | 408 |
-| `func_0019AE90(void*)` | Matching | 100.00% | 64 |
-| `func_0019AED0(void*)` | Matching | 100.00% | 64 |
+| `func_0019AE68` | Matching (inline copy) | 100.00% | 40 |
+| `func_0019AE90(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `func_0019AED0(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0019B050` | Matching | 100.00% | 64 |
 | `func_0019B090` | Matching | 100.00% | 64 |
 | `cAnimObjectNode::getBounds` | Matching | 100.00% | 8 |
@@ -4102,7 +4103,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAIWorld::~cAIWorld(void)` | Matching | 100.00% | 24 |
-| `global constructors keyed to cAIWorld::~cAIWorld(void)` | Matching | 100.00% | 128 |
+| `global constructors keyed to func_00115DB8(cAIWorld *)` | Matching | 100.00% | 128 |
 | `cAIWorld::cAIWorld(int)` | Matching | 100.00% | 56 |
 | `cAIWorld type_info function` | Matching | 100.00% | 80 |
 | `cAIWorld::ageEntries` | Matching | 100.00% | 56 |
@@ -4116,7 +4117,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIWorld::request(int)` | Matching | 100.00% | 160 |
 | `resetObjects(cAIWorld*)` | Matching | 100.00% | 272 |
 | `resetWorld(cAIWorld*)` | Matching | 100.00% | 40 |
-| `restartWorld(cAIWorld*)` | Matching | 100.00% | 8 |
+| `cAIWorld::restartWorld` | Matching | 100.00% | 8 |
 | `cAIWorld::update` | Matching | 100.00% | 448 |
 | `cAIWorld::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
 
@@ -4261,12 +4262,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_00122D48` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D50(int)` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D58` | Matching | 100.00% | 8 |
-| `func_00122D60()` | Matching | 100.00% | 8 |
-| `func_00122D68()` | Matching | 100.00% | 8 |
-| `func_00122D70()` | Matching | 100.00% | 8 |
-| `func_00122D78()` | Matching | 100.00% | 8 |
+| `cBoarder::func_00122D60` | Matching | 100.00% | 8 |
+| `cBoarder::func_00122D68` | Matching | 100.00% | 8 |
+| `cBoarder::func_00122D70` | Matching | 100.00% | 8 |
+| `cBoarder::func_00122D78` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D80(float)` | Matching | 100.00% | 8 |
-| `func_00122D88()` | Matching | 100.00% | 8 |
+| `cBoarder::func_00122D88(float)` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D90(int)` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D98(t4Vector const &)` | Matching | 100.00% | 120 |
 | `cBoarder::func_00122E40` | Matching | 100.00% | 8 |
@@ -4368,19 +4369,19 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderHandler::addLanding(float)` | Matching | 100.00% | 16 |
 | `cAIUnknown3E0::addTrail(cBoarder *, t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 16 |
 | `cBoarderHandler::addTrail(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 32 |
-| `cBoarderHandler::clearStreamers` | Matching | 100.00% | 32 |
+| `cBoarderRender::clearStreamers` | Matching | 100.00% | 32 |
 | `func_00137098()` | Matching | 100.00% | 8 |
 | `func_001370A0()` | Matching | 100.00% | 8 |
 | `func_001370A8()` | Matching | 100.00% | 8 |
 | `func_001370B0()` | Matching | 100.00% | 8 |
 | `func_001370B8()` | Matching | 100.00% | 8 |
 | `func_001370C0()` | Matching | 100.00% | 8 |
-| `cBoarderHandler::getAmbient` | Matching | 100.00% | 8 |
+| `cBoarderRender::getAmbient` | Matching | 100.00% | 8 |
 | `cBoarderRender::getBoardPoints(tBoarderRenderMatrix *)` | Matching | 100.00% | 56 |
 | `cBoarderRender::getHandPoints(tBoarderRenderMatrix *)` | Matching | 100.00% | 496 |
-| `cBoarderHandler::getLightColour(int)` | Matching | 100.00% | 16 |
-| `cBoarderHandler::getLightDirection(int)` | Matching | 100.00% | 16 |
-| `cBoarderHandler::getTotalLight` | Matching | 100.00% | 8 |
+| `cBoarderRender::getLightColour(int)` | Matching | 100.00% | 16 |
+| `cBoarderRender::getLightDirection(int)` | Matching | 100.00% | 16 |
+| `cBoarderRender::getTotalLight` | Matching | 100.00% | 8 |
 | `cAIUnknown3E4::init` | Matching | 100.00% | 176 |
 | `cBoarderHandler::renderEffects` | Matching | 100.00% | 1912 |
 | `cAIUnknown3E0Part8020::renderSide(int)` | Matching | 100.00% | 1096 |
@@ -4747,7 +4748,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `setReplayCamera(float, float, float, float, int, int)` | Matching | 100.00% | 448 |
 | `startReplayCamera(int, int)` | Matching | 100.00% | 192 |
 | `cCamControl::update` | Matching | 100.00% | 240 |
-| `loadCameraFiles()` | Partial | 92.50% | 232 |
+| `loadCameraFiles()` | Partial | 92.33% | 232 |
 
 ### `fe/fe3danim` (descriptive)
 
@@ -7247,7 +7248,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCamAnimFrame type_info function` | Matching | 100.00% | 80 |
 | `cMeshAnimFrame type_info function` | Matching | 100.00% | 80 |
 | `cAnimFrameState type_info function` | Matching | 100.00% | 80 |
-| `func_001CBAF8(void*)` | Matching | 100.00% | 64 |
+| `func_001CBAF8(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_001CBB88` | Matching | 100.00% | 64 |
 | `cCamAnimFrame::getAngles(t3Vector &) const` | Matching | 100.00% | 48 |
 | `cCamAnimFrame::getFocalLength(float &) const` | Matching | 100.00% | 16 |
@@ -8398,7 +8399,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `render/ps2graphicsman`
 
-197 matching, 4 partial, 4 not started (205 total)
+201 matching, 4 partial, 0 not started (205 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8591,11 +8592,15 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::func_001E9F50(int)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9F58(int)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9FD0` | Matching | 100.00% | 8 |
-| `tPS2DrawState::func_001EA138` | Matching | 100.00% | 96 |
+| `func_001EA138` | Matching (inline copy) | 100.00% | 96 |
+| `func_001EA198` | Matching | 100.00% | 64 |
 | `cGraphicsMan::func_001EA2E0` | Matching | 100.00% | 8 |
 | `cGraphicsMan::func_001EA2E8(cUnknown205018 *, float *)` | Matching | 100.00% | 8 |
 | `cGraphicsMan::func_001EA2F8` | Matching | 100.00% | 8 |
 | `cGraphicsMan::func_001EA300` | Matching | 100.00% | 8 |
+| `func_001EA358` | Matching (inline copy) | 100.00% | 48 |
+| `func_001EA388` | Matching (inline copy) | 100.00% | 64 |
+| `func_001EA3C8` | Matching (inline copy) | 100.00% | 64 |
 | `cGraphicsMan::getCurrentFrameCount` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::getCurrentFrameCount` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::projOutCode(t4Vector const &)` | Matching | 100.00% | 176 |
@@ -10108,7 +10113,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_0021E6E0(int)` | Matching | 100.00% | 8 |
 | `func_0021E820(void*)` | Matching | 100.00% | 64 |
 | `func_0021E860(void*)` | Matching | 100.00% | 64 |
-| `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | Partial | 99.32% | 1448 |
+| `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | Partial | 99.30% | 1448 |
 | `cBXAudio::func_00211098` | Partial | 98.70% | 1600 |
 | `cBXAudio::func_0021B828` | Partial | 98.10% | 1080 |
 
@@ -10279,7 +10284,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cWorldTriggerInstance::cWorldTriggerInstance(void)` | Matching | 100.00% | 80 |
 | `cWorldTriggerInstance::func_0022C648(int, int &)` | Matching | 100.00% | 2616 |
 | `cWorldTriggerManager::func_0022E3F0(int)` | Matching | 100.00% | 16 |
-| `func_0022E4A0(void*)` | Matching | 100.00% | 64 |
+| `func_0022E4A0(void*)` | Matching (inline copy) | 100.00% | 64 |
 
 ### `sound/midisys`
 

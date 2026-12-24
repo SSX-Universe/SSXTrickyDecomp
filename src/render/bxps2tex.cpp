@@ -1,6 +1,7 @@
 #include "math/eamath.h"
 #include "math.h"
 #include "common.h"
+#include "render/ps2drawstate_inline.h"
 #include "render/bxps2tex.h"
 #include "render/dmautil.h"
 #include "render/ps2bezierman.h"
@@ -2805,28 +2806,6 @@ int cPS2DrawStateMan::getSortKey()
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C71B0__13tPS2DrawState);
-#ifdef SKIP_ASM
-void tPS2DrawState::func_001C71B0()
-{
-    Unknown0F = 3;
-    Unknown12 = 1;
-    Unknown13 = 2;
-    Unknown06 = 12;
-    Unknown0E = 0;
-    Unknown04 = 0;
-    Unknown10 = 0;
-    Unknown00 = 0;
-    Unknown11 = 0;
-    Unknown14 = 0;
-    Unknown15 = 0;
-    Unknown0C = 0;
-    Unknown16 = 0;
-    Unknown17 = 0;
-    Unknown0D = 0;
-    Unknown08 = -1;
-    Unknown0A = -1;
-}
-#endif
 
 INCLUDE_RODATA("render/bxps2tex", D_00390B10);
 

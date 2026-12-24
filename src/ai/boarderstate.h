@@ -85,8 +85,6 @@ struct tBoarderValue {
     // Descriptive name. In line eleven times in update__8cBoarder.
     void update() { X = rateslide(X, Z, Y * (1.0f / 60.0f)); }
     tBoarderValue() { setValue(0.0f); }
-    // Descriptive name: puts the value at a number at once, without a speed.
-    void setValue(float value);
     void clear()
     {
         Z = 0.0f;
@@ -111,6 +109,14 @@ struct tBoarderValue {
         Z = value;
         X = value;
         Y = 0.0f;
+    }
+
+    // Descriptive name: puts the value at a number at once, without a speed.
+    void setValue(float value)
+    {
+        Y = 0.0f;
+        Z = value;
+        X = value;
     }
 
     /* 0x0 */ float X;
@@ -167,8 +173,7 @@ enum eControlState {
 
 class cBoarderState : public cReplayRecordHeader {
 public:
-    cBoarderState();
-
+    // No constructor is declared: retail's cBoarder constructor calls the compiler's own instead of having it in line.
     /* 0x008 */ float Unknown18; // the time the rider was reset
     /* 0x00C */ float Unknown1C;
     /* 0x010 */ int Unknown20;

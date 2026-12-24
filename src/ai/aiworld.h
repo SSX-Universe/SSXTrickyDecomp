@@ -1,8 +1,7 @@
 #ifndef AI_AIWORLD_H
 #define AI_AIWORLD_H
 
-// The inline members have out-of-line copies in ai/aiworld.cpp (#pragma implementation there).
-#pragma interface
+// The inline members have out-of-line copies in ai/aiworld: it defines cAIWorld::update, the first virtual function that is not inline.
 
 #include "ai/ai.h"
 #include "ai/airefman.h"
@@ -11,6 +10,12 @@
 void func_00260060(cAIUnknownRefMan* man, void* object);
 void func_0025FED0(cAIUnknownRefMan* man, void* object);
 void func_00260108(cAIUnknownRefMan* man, void* object);
+
+class cAIWorld;
+
+// Clears the entries, then calls resetObjects; restartWorld forwards to it.
+// Descriptive name: forgets every loaded part of the course and puts its objects back as they were.
+void resetWorld(cAIWorld* world);
 
 // A slot of cAIWorld's table: the object, how many updates it has left, and a flag.
 struct tAIWorldEntry {
@@ -39,6 +44,9 @@ public:
     void dropAll();
     // Descriptive name: asks for a part of the course by its number.
     void request(int id);
+    // Descriptive name: forgets every loaded part of the course and puts its objects back as they were. A member: retail has it out
+    // of line only in ai/aiworld, although _Unknown/tu_0017E0F8 calls it.
+    void restartWorld() { resetWorld(this); }
 
     /* 0x00C */ tAIWorldEntry Entries[0x6C];
     /* 0x36C */ int Slots[0x6C]; // the id of each entry's object (-1 for none)
@@ -48,11 +56,6 @@ void func_00115DB8(cAIWorld* world); // the same as clear
 // Called with a cAIWorld, which it doesn't use.
 // Descriptive name: puts the course's objects back as they were, and frees what was made for them.
 void resetObjects(cAIWorld* world);
-// Clears the entries, then calls resetObjects; restartWorld forwards to it.
-// Descriptive name: forgets every loaded part of the course and puts its objects back as they were.
-void resetWorld(cAIWorld* world);
 void func_00115DE8(cAIWorld* world);
-// Descriptive name: forgets every loaded part of the course and puts its objects back as they were.
-void restartWorld(cAIWorld* world);
 
 #endif /* AI_AIWORLD_H */

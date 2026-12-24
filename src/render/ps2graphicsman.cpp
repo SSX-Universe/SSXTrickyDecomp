@@ -3,6 +3,9 @@
 #include "gamevecdelete.h"
 #endif
 #include "eeasm.h"
+#include "render/graphicsman.h"
+#include "render/ps2lightman.h"
+#include "render/ps2drawstate_inline.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #include "eekernel.h"
@@ -14,7 +17,6 @@
 #include "math/vu0micro.h"
 #include "render/dmautil.h"
 #include "render/ps2bezierman.h"
-#include "render/ps2lightman.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
 #include "render/charmodel.h"
@@ -4398,30 +4400,7 @@ INCLUDE_ASM("render/ps2graphicsman", __15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", _$_15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA138__13tPS2DrawState);
-#ifdef SKIP_ASM
-// The same code as func_001C71B0 (nothing calls it).
-void tPS2DrawState::func_001EA138()
-{
-    Unknown0F = 3;
-    Unknown12 = 1;
-    Unknown13 = 2;
-    Unknown06 = 12;
-    Unknown0E = 0;
-    Unknown04 = 0;
-    Unknown10 = 0;
-    Unknown00 = 0;
-    Unknown11 = 0;
-    Unknown14 = 0;
-    Unknown15 = 0;
-    Unknown0C = 0;
-    Unknown16 = 0;
-    Unknown17 = 0;
-    Unknown0D = 0;
-    Unknown08 = -1;
-    Unknown0A = -1;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", func_001EA138);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA198);
 

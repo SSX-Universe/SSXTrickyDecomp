@@ -3,9 +3,9 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
+#include "input/input.h"
 #include "ai/player.h"
 #include "ai/ai.h"
-#include "input/input.h"
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "main/loadmodules.h"
@@ -614,91 +614,20 @@ void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("ai/player", _GLOBAL_$I$__7cPlayerii);
 
 INCLUDE_ASM("ai/player", func_00153538__7cPlayeri);
-#ifdef SKIP_ASM
-cUnknown193A78* cPlayer::func_00153538(int index)
-{
-    if (Unknown87C) {
-        return Unknown87C->Unknown08[index];
-    }
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_00153558__7cPlayeri);
-#ifdef SKIP_ASM
-bool cPlayer::func_00153558(int index)
-{
-    if (Unknown87C) {
-        cUnknown193A78* slot = Unknown87C->Unknown08[index];
-        return slot && slot->Unknown00;
-    }
-    return false;
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_00122D68__7cPlayer);
-#ifdef SKIP_ASM
-void cPlayer::func_00122D68()
-{
-    if (Unknown87C) {
-        Unknown87C->func_001932E8();
-    }
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_00122D70__7cPlayer);
-#ifdef SKIP_ASM
-void cPlayer::func_00122D70()
-{
-    if (Unknown87C) {
-        Unknown87C->func_00193448();
-    }
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_00122D80__7cPlayerf);
-#ifdef SKIP_ASM
-void cPlayer::func_00122D80(float value)
-{
-    if (Unknown87C) {
-        cUnknown193A78* slot = Unknown87C->Unknown04;
-        if (slot && value != 0.0f) {
-            slot->Unknown10 = value;
-        }
-    }
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_00122D88__7cPlayerf);
-#ifdef SKIP_ASM
-void cPlayer::func_00122D88(float value)
-{
-    if (Unknown87C) {
-        cUnknown193A78* slot = Unknown87C->Unknown04;
-        if (slot && value != 0.0f) {
-            slot->Unknown0C = value;
-        }
-    }
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_00122D90__7cPlayeri);
-#ifdef SKIP_ASM
-void cPlayer::func_00122D90(int value)
-{
-    if (Unknown87C) {
-        Unknown87C->func_00193370(value);
-    }
-}
-#endif
 
 INCLUDE_ASM("ai/player", getInput__7cPlayer);
-#ifdef SKIP_ASM
-cInput* cPlayer::getInput()
-{
-    return Unknown870;
-}
-#endif
 
 INCLUDE_RODATA("ai/player", _vt$7cPlayer$8cBoarder);
 
