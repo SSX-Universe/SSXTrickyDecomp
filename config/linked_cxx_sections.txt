@@ -441,7 +441,14 @@ intersect/rider_init =__ti26cWipeOutRecoverMotionState 0x0040AC08
 intersect/rider_init =__ti27cGateAnticipateControlState 0x0040AB68
 intersect/riderspheretree =__ti11cGameModule 0x003BBB58
 intersect/riderspheretree =__ti11cLoadModule 0x003BBB60
+intersect/worldboarder =__ti10cErrorMenu 0x0040AC88
+intersect/worldboarder =__ti11cGameModule 0x003BBB58
+intersect/worldboarder =__ti11cLoadModule 0x003BBB60
+intersect/worldboarder =__ti13cExecutionMan 0x003BBB88
 intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
+intersect/worldboarder =__ti14cCourseResolve 0x0040ADA8
+intersect/worldboarder =__ti18SphereTreeBufCache 0x003BBB48
+intersect/worldconf =__ti10cErrorMenu 0x0040AC88
 main/loadmodules .bss 0x003D2C88
 main/loadmodules =__ti10cFirstLoad 0x0040BCD8
 main/loadmodules =__ti11cGameModule 0x003BBB58

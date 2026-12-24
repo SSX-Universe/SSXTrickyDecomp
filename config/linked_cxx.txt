@@ -256,3 +256,5 @@ fe/fe3dwidgets
 main/loadmodules
 util/surfprop
 render/vu0patch
+intersect/worldconf
+intersect/worldboarder

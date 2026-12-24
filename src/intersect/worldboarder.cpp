@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-#include "util/menu.h"
+#include "gamedelete.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
 #endif
@@ -124,52 +124,16 @@ float cWorldBoarder::GetIdealParam() const
 }
 #endif
 
-INCLUDE_ASM("intersect/worldboarder", func_00257C80__13cWorldBoarderi);
-#ifdef SKIP_ASM
-void cWorldBoarder::func_00257C80(int value)
-{
-    Unknown2F0 = value;
-}
-#endif
+INCLUDE_ASM("intersect/worldboarder", setUnknown2F0__13cWorldBoarderi);
 
-INCLUDE_ASM("intersect/worldboarder", func_00257C88__13cWorldBoarderRC8t4Vector);
-#ifdef SKIP_ASM
-void cWorldBoarder::func_00257C88(const t4Vector& vector)
-{
-    Unknown2D0 = 1;
-    Unknown2E0 = vector;
-}
-#endif
+INCLUDE_ASM("intersect/worldboarder", setUnknown2E0__13cWorldBoarderRC8t4Vector);
 
 INCLUDE_ASM("intersect/worldboarder", _$_13cWorldBoarder);
-#ifdef SKIP_ASM
-cWorldBoarder::~cWorldBoarder()
-{
-}
-#endif
 
 INCLUDE_RODATA("intersect/worldboarder", _vt$13cWorldBoarder);
 
 INCLUDE_ASM("intersect/worldboarder", __tf13cWorldBoarder);
 
 INCLUDE_ASM("intersect/worldboarder", func_00257D50__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-// This unit's out-of-line copy of the operator.
-t4Vector func_00257D50(const t4Vector& v, float scale)
-{
-    return v * scale;
-}
-#endif
 
 INCLUDE_ASM("intersect/worldboarder", func_00257D80__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_00257D80(void* block)
-{
-    if (isInPool(&gBlockMan, block)) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

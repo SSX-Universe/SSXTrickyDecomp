@@ -115,7 +115,7 @@ _Unknown/tu_002EB630	sce/libmpeg/decode	descriptive	macroblock decoding and colo
 _Unknown/unk_002FB528	libc/mlock	descriptive	two empty functions, probably the allocator's lock and unlock
 _Unknown/tu_0022E4E0	sound/speechevents_fe	descriptive	one generated speech event function
 _Unknown/tu_00256188	render/vu0patch	real	SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188
-_Unknown/tu_00257DC0	intersect/intersect	descriptive	the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open
+_Unknown/tu_00257DC0	intersect/intersect	real	SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0
 _Unknown/tu_002714C0	fe/flagindex	descriptive	getFlagIndex, its only function; may belong to fe/fe3dstate
 _Unknown/tu_002F44E0	libgcc/_eh	descriptive	the core of the exception runtime; its last function is libgcc/_exit
 _Unknown/tu_002F67B0	libgcc/exception	descriptive	C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame
