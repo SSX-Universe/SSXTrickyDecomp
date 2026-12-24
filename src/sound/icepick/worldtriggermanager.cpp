@@ -192,7 +192,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", CrowdTrigger__21cWorldTriggerIn
 #ifdef SKIP_ASM
 bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 {
-    return trigger >= 0x61 && trigger <= 0x63;
+    return trigger >= kAUDIO_TRIGGER_Crowd_1 && trigger <= kAUDIO_TRIGGER_Crowd_3;
 }
 #endif
 
@@ -204,65 +204,65 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
 {
     char path[0x40];
     switch (trigger) {
-    case 0x4F:
+    case kAUDIO_TRIGGER_Dynkicker1:
         __builtin_strcpy(path, "|data\\audio\\Dynkicker1.bnk");
         break;
-    case 0x50:
+    case kAUDIO_TRIGGER_Dynkicker2:
         __builtin_strcpy(path, "|data\\audio\\Dynkicker2.bnk");
         break;
-    case 0x51:
+    case kAUDIO_TRIGGER_GoGo1:
         __builtin_strcpy(path, "|data\\audio\\GoGo1.bnk");
         break;
-    case 0x52:
+    case kAUDIO_TRIGGER_GoGo2:
         __builtin_strcpy(path, "|data\\audio\\GoGo2.bnk");
         break;
-    case 0x53:
+    case kAUDIO_TRIGGER_Gravelpit:
         __builtin_strcpy(path, "|data\\audio\\Gravelpit.bnk");
         break;
-    case 0x54:
+    case kAUDIO_TRIGGER_Helicopter2:
         __builtin_strcpy(path, "|data\\audio\\Helicopter2.bnk");
         break;
-    case 0x55:
+    case kAUDIO_TRIGGER_Megaplexfan:
         __builtin_strcpy(path, "|data\\audio\\Megaplexfan.bnk");
         break;
-    case 0x56:
+    case kAUDIO_TRIGGER_Movingramp:
         __builtin_strcpy(path, "|data\\audio\\Movingramp.bnk");
         break;
-    case 0x57:
+    case kAUDIO_TRIGGER_Octocar1:
         __builtin_strcpy(path, "|data\\audio\\Octocar1.bnk");
         break;
-    case 0x58:
+    case kAUDIO_TRIGGER_River:
         __builtin_strcpy(path, "|data\\audio\\River.bnk");
         break;
-    case 0x59:
+    case kAUDIO_TRIGGER_RiverSmall:
         __builtin_strcpy(path, "|data\\audio\\RiverSmall.bnk");
         break;
-    case 0x5A:
+    case kAUDIO_TRIGGER_Snowmachine:
         __builtin_strcpy(path, "|data\\audio\\Snowmachine.bnk");
         break;
-    case 0x5B:
+    case kAUDIO_TRIGGER_Snowmachinemist:
         __builtin_strcpy(path, "|data\\audio\\Snowmachinemist.bnk");
         break;
-    case 0x5C:
+    case kAUDIO_TRIGGER_Snowcat:
         __builtin_strcpy(path, "|data\\audio\\Snowcat.bnk");
         break;
-    case 0x5D:
+    case kAUDIO_TRIGGER_Steam1:
         __builtin_strcpy(path, "|data\\audio\\Steam1.bnk");
         break;
-    case 0x5E:
+    case kAUDIO_TRIGGER_Steam2:
         __builtin_strcpy(path, "|data\\audio\\Steam2.bnk");
         break;
-    case 0x5F:
+    case kAUDIO_TRIGGER_Trafficloop:
         if (gWorldTriggerManager->Unknown4440) {
             __builtin_strcpy(path, "|data\\audio\\Trafficloop.bnk");
         } else {
             __builtin_strcpy(path, "|data\\audio\\Traffic_Loop2.bnk");
         }
         break;
-    case 0x60:
+    case kAUDIO_TRIGGER_Truckidle:
         __builtin_strcpy(path, "|data\\audio\\Truckidle.bnk");
         break;
-    case 0x66: {
+    case kAUDIO_TRIGGER_Chant: {
         cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
         int index;
         if (rider == gpBXAudio->GetFocusRider(-1)) {
@@ -294,212 +294,212 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         }
         break;
     }
-    case 0x67:
+    case kAUDIO_TRIGGER_Birds1:
         __builtin_strcpy(path, "|data\\audio\\Birds1.bnk");
         break;
-    case 0x68:
+    case kAUDIO_TRIGGER_Cowbell:
         __builtin_strcpy(path, "|data\\audio\\Cowbell.bnk");
         break;
-    case 0x69:
+    case kAUDIO_TRIGGER_CowbellsWoo:
         __builtin_strcpy(path, "|data\\audio\\CowbellsWoo.bnk");
         break;
-    case 0x6A:
+    case kAUDIO_TRIGGER_Dog1:
         __builtin_strcpy(path, "|data\\audio\\Dog1.bnk");
         break;
-    case 0x6B:
+    case kAUDIO_TRIGGER_Tunnel1:
         __builtin_strcpy(path, "|data\\audio\\Tunnel1.bnk");
         break;
-    case 0x6C:
+    case kAUDIO_TRIGGER_Woo1:
         __builtin_strcpy(path, "|data\\audio\\Woo1.bnk");
         break;
-    case 0x6D:
+    case kAUDIO_TRIGGER_Woo2:
         __builtin_strcpy(path, "|data\\audio\\Woo2.bnk");
         break;
-    case 0x6E:
+    case kAUDIO_TRIGGER_Bird_Crows:
         __builtin_strcpy(path, "|data\\audio\\Bird_Crows.bnk");
         break;
-    case 0x6F:
+    case kAUDIO_TRIGGER_Bird_Eagle:
         __builtin_strcpy(path, "|data\\audio\\Bird_Eagle.bnk");
         break;
-    case 0x70:
+    case kAUDIO_TRIGGER_Bird_Flap:
         __builtin_strcpy(path, "|data\\audio\\Bird_Flap.bnk");
         break;
-    case 0x71:
+    case kAUDIO_TRIGGER_Bird_Owl:
         __builtin_strcpy(path, "|data\\audio\\Bird_Owl.bnk");
         break;
-    case 0x72:
+    case kAUDIO_TRIGGER_Bird_Woodpecker:
         __builtin_strcpy(path, "|data\\audio\\Bird_Woodpecker.bnk");
         break;
-    case 0x73:
+    case kAUDIO_TRIGGER_Coyote:
         __builtin_strcpy(path, "|data\\audio\\Coyote.bnk");
         break;
-    case 0x74:
+    case kAUDIO_TRIGGER_Wind1:
         __builtin_strcpy(path, "|data\\audio\\Wind1.bnk");
         break;
-    case 0x75:
+    case kAUDIO_TRIGGER_Wind2:
         __builtin_strcpy(path, "|data\\audio\\Wind2.bnk");
         break;
-    case 0x76:
+    case kAUDIO_TRIGGER_Wolf:
         __builtin_strcpy(path, "|data\\audio\\Wolf.bnk");
         break;
-    case 0x77:
+    case kAUDIO_TRIGGER_Plane_Far:
         __builtin_strcpy(path, "|data\\audio\\Plane_Far.bnk");
         break;
-    case 0x78:
+    case kAUDIO_TRIGGER_Birds_Summer:
         __builtin_strcpy(path, "|data\\audio\\Birds_Summer.bnk");
         break;
-    case 0x79:
+    case kAUDIO_TRIGGER_Birds_Vulture:
         __builtin_strcpy(path, "|data\\audio\\Birds_Vulture.bnk");
         break;
-    case 0x7A:
+    case kAUDIO_TRIGGER_Birds_Tropical:
         __builtin_strcpy(path, "|data\\audio\\Birds_Tropical.bnk");
         break;
-    case 0x7B:
+    case kAUDIO_TRIGGER_Boat:
         __builtin_strcpy(path, "|data\\audio\\Boat.bnk");
         break;
-    case 0x7C:
+    case kAUDIO_TRIGGER_TV1:
         __builtin_strcpy(path, "|data\\audio\\TV1.bnk");
         break;
-    case 0x7D:
+    case kAUDIO_TRIGGER_TV2:
         __builtin_strcpy(path, "|data\\audio\\TV2.bnk");
         break;
-    case 0x7E:
+    case kAUDIO_TRIGGER_TV3:
         __builtin_strcpy(path, "|data\\audio\\TV3.bnk");
         break;
-    case 0x7F:
+    case kAUDIO_TRIGGER_TV4:
         __builtin_strcpy(path, "|data\\audio\\TV4.bnk");
         break;
-    case 0x80:
+    case kAUDIO_TRIGGER_Dog2:
         __builtin_strcpy(path, "|data\\audio\\Dog2.bnk");
         break;
-    case 0x81:
+    case kAUDIO_TRIGGER_Parkade:
         __builtin_strcpy(path, "|data\\audio\\Parkade.bnk");
         break;
-    case 0x82:
+    case kAUDIO_TRIGGER_MineShaft:
         __builtin_strcpy(path, "|data\\audio\\MineShaft.bnk");
         break;
-    case 0x83:
+    case kAUDIO_TRIGGER_RattleSnake:
         __builtin_strcpy(path, "|data\\audio\\RattleSnake.bnk");
         break;
-    case 0x84:
+    case kAUDIO_TRIGGER_Seagulls1:
         __builtin_strcpy(path, "|data\\audio\\Seagulls1.bnk");
         break;
-    case 0x85:
+    case kAUDIO_TRIGGER_Seagulls2:
         __builtin_strcpy(path, "|data\\audio\\Seagulls2.bnk");
         break;
-    case 0x86:
+    case kAUDIO_TRIGGER_Traffic_Loop2:
         if (gWorldTriggerManager->Unknown4444) {
             __builtin_strcpy(path, "|data\\audio\\Trafficloop.bnk");
         } else {
             __builtin_strcpy(path, "|data\\audio\\Traffic_Loop2.bnk");
         }
         break;
-    case 0x87:
+    case kAUDIO_TRIGGER_Penguins:
         __builtin_strcpy(path, "|data\\audio\\Penguins.bnk");
         break;
-    case 0x88:
+    case kAUDIO_TRIGGER_Birds_Nightingale:
         __builtin_strcpy(path, "|data\\audio\\Birds_Nightingale.bnk");
         break;
-    case 0x89:
+    case kAUDIO_TRIGGER_Dog3:
         __builtin_strcpy(path, "|data\\audio\\Dog3.bnk");
         break;
-    case 0x8A:
+    case kAUDIO_TRIGGER_Birds_Hawk:
         __builtin_strcpy(path, "|data\\audio\\Birds_Hawk.bnk");
         break;
-    case 0x8B:
+    case kAUDIO_TRIGGER_Birds_Lark:
         __builtin_strcpy(path, "|data\\audio\\Birds_Lark.bnk");
         break;
-    case 0x8C:
+    case kAUDIO_TRIGGER_Birds_Pigeon:
         __builtin_strcpy(path, "|data\\audio\\Birds_Pigeon.bnk");
         break;
-    case 0x8D:
+    case kAUDIO_TRIGGER_Birds_Falcon:
         __builtin_strcpy(path, "|data\\audio\\Birds_Falcon.bnk");
         break;
-    case 0x8E:
+    case kAUDIO_TRIGGER_Birds_Woodpecker2:
         __builtin_strcpy(path, "|data\\audio\\Birds_Woodpecker2.bnk");
         break;
-    case 0x8F:
+    case kAUDIO_TRIGGER_Birds_Sparrow:
         __builtin_strcpy(path, "|data\\audio\\Birds_Sparrow.bnk");
         break;
-    case 0x90:
+    case kAUDIO_TRIGGER_Bird_Crows2:
         __builtin_strcpy(path, "|data\\audio\\Bird_Crows2.bnk");
         break;
-    case 0x91:
+    case kAUDIO_TRIGGER_Bird_Crows3:
         __builtin_strcpy(path, "|data\\audio\\Bird_Crows3.bnk");
         break;
-    case 0x92:
+    case kAUDIO_TRIGGER_Bird_Eagle2:
         __builtin_strcpy(path, "|data\\audio\\Bird_Eagle2.bnk");
         break;
-    case 0x93:
+    case kAUDIO_TRIGGER_Bird_Eagle3:
         __builtin_strcpy(path, "|data\\audio\\Bird_Eagle3.bnk");
         break;
-    case 0x9F:
+    case kAUDIO_TRIGGER_SkyTrain_Outdoors:
         __builtin_strcpy(path, "|data\\audio\\SkyTrain_Outdoors.bnk");
         break;
-    case 0xA0:
+    case kAUDIO_TRIGGER_SkyTrainStation:
         __builtin_strcpy(path, "|data\\audio\\SkyTrainStation.bnk");
         break;
-    case 0xA1:
+    case kAUDIO_TRIGGER_Mall:
         __builtin_strcpy(path, "|data\\audio\\Mall.bnk");
         break;
-    case 0xA2:
+    case kAUDIO_TRIGGER_Sewer:
         __builtin_strcpy(path, "|data\\audio\\Sewer.bnk");
         break;
-    case 0xA3:
+    case kAUDIO_TRIGGER_Office:
         __builtin_strcpy(path, "|data\\audio\\Office.bnk");
         break;
-    case 0xA4:
+    case kAUDIO_TRIGGER_Port:
         __builtin_strcpy(path, "|data\\audio\\Port.bnk");
         break;
-    case 0xA5:
+    case kAUDIO_TRIGGER_Alleyway_1:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_1.bnk");
         break;
-    case 0xA6:
+    case kAUDIO_TRIGGER_Alleyway_2:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_2.bnk");
         break;
-    case 0xA7:
+    case kAUDIO_TRIGGER_Alleyway_3:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_3.bnk");
         break;
-    case 0xA8:
+    case kAUDIO_TRIGGER_Alleyway_4:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_4.bnk");
         break;
-    case 0xA9:
+    case kAUDIO_TRIGGER_Alleyway_5:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_5.bnk");
         break;
-    case 0xAA:
+    case kAUDIO_TRIGGER_Alleyway_6:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_6.bnk");
         break;
-    case 0xAB:
+    case kAUDIO_TRIGGER_Alleyway_7:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_7.bnk");
         break;
-    case 0xAC:
+    case kAUDIO_TRIGGER_Alleyway_8:
         __builtin_strcpy(path, "|data\\audio\\Alleyway_8.bnk");
         break;
-    case 0xAD:
+    case kAUDIO_TRIGGER_ElectricRoof:
         __builtin_strcpy(path, "|data\\audio\\ElectricRoof.bnk");
         break;
-    case 0xAE:
+    case kAUDIO_TRIGGER_ElectricRoof2:
         __builtin_strcpy(path, "|data\\audio\\ElectricRoof2.bnk");
         break;
-    case 0xAF:
+    case kAUDIO_TRIGGER_Magnetic_Turbo_Donut:
         __builtin_strcpy(path, "|data\\audio\\Magnetic_Turbo_Donut.bnk");
         break;
-    case 0xB0:
+    case kAUDIO_TRIGGER_Super_Conducting_Collider:
         __builtin_strcpy(path, "|data\\audio\\Super_Conducting_Collider.bnk");
         break;
-    case 0xB1:
+    case kAUDIO_TRIGGER_CopCar:
         __builtin_strcpy(path, "|data\\audio\\CopCar.bnk");
         break;
-    case 0xB2:
+    case kAUDIO_TRIGGER_Waterfall:
         __builtin_strcpy(path, "|data\\audio\\Waterfall.bnk");
         break;
-    case 0xB7:
+    case kAUDIO_TRIGGER_Construction1:
         __builtin_strcpy(path, "|data\\audio\\Construction1.bnk");
         break;
-    case 0xB8:
+    case kAUDIO_TRIGGER_Construction2:
         __builtin_strcpy(path, "|data\\audio\\Construction2.bnk");
         break;
-    case 0xB9:
+    case kAUDIO_TRIGGER_UFO:
         __builtin_strcpy(path, "|data\\audio\\UFO.bnk");
         break;
     default:
@@ -1070,15 +1070,15 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, in
     case 0x4E:
         patch = 0x35;
         break;
-    case 0x61:
+    case kAUDIO_TRIGGER_Crowd_1:
         bank = 3;
         patch = 0;
         break;
-    case 0x62:
+    case kAUDIO_TRIGGER_Crowd_2:
         bank = 3;
         patch = 1;
         break;
-    case 0x63:
+    case kAUDIO_TRIGGER_Crowd_3:
         bank = 3;
         patch = 2;
         break;
@@ -1363,8 +1363,10 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTrigger__20cWorldTriggerMan
 // Whether a trigger swaps a sound bank.
 bool cWorldTriggerManager::SwapTrigger(int trigger)
 {
-    if ((trigger >= 0x4F && trigger <= 0x60) || (trigger >= 0x67 && trigger <= 0x93) ||
-        (trigger >= 0x9F && trigger <= 0xB2) || (trigger >= 0xB7 && trigger <= 0xB9) || func_0022E3F0(trigger)) {
+    if ((trigger >= kAUDIO_TRIGGER_Dynkicker1 && trigger <= kAUDIO_TRIGGER_Truckidle) ||
+        (trigger >= kAUDIO_TRIGGER_Birds1 && trigger <= kAUDIO_TRIGGER_Bird_Eagle3) ||
+        (trigger >= kAUDIO_TRIGGER_SkyTrain_Outdoors && trigger <= kAUDIO_TRIGGER_Waterfall) ||
+        (trigger >= kAUDIO_TRIGGER_Construction1 && trigger <= kAUDIO_TRIGGER_UFO) || func_0022E3F0(trigger)) {
         return true;
     }
     return false;
@@ -1375,7 +1377,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E3F0__20cWorldTriggerM
 #ifdef SKIP_ASM
 bool cWorldTriggerManager::func_0022E3F0(int trigger)
 {
-    return trigger == 0x66;
+    return trigger == kAUDIO_TRIGGER_Chant;
 }
 #endif
 

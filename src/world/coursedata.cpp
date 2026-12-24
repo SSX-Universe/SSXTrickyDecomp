@@ -595,7 +595,7 @@ void activateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
+            if (gGameData.Roster.getMode() == kGameModePracticeShowoff || gGameData.Roster.getMode() == kGameModeCircuitShowoff) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
@@ -652,7 +652,7 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
+            if (gGameData.Roster.getMode() == kGameModePracticeShowoff || gGameData.Roster.getMode() == kGameModeCircuitShowoff) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {

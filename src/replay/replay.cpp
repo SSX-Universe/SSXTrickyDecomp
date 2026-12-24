@@ -694,7 +694,7 @@ void cReplay::stepFrame(int arg)
             int unused;
             getReplayCamera(&a, &b, &c, &d, &unused);
             setReplayCamera(a, b, c, d, rider->AIIndex, 0);
-            setReplayCameraMode(7);
+            setReplayCameraMode(kCameraMode_Demo);
         } else {
             CameraTracks[Player].seek(PlaybackTick);
             applyCamera();

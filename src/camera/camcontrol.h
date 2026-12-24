@@ -42,6 +42,19 @@ int getReplayCameraMode(); // the kind of view the camera shows
 void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
 // Descriptive name: sets the angles, the distance, the zoom and the rider of the replay camera within their limits.
 void setReplayCamera(float a, float b, float c, float d, int rider, int update);
+// The commands of moveReplayCamera (descriptive names).
+enum tReplayCameraCommand {
+    kReplayCamera_TurnLeft,
+    kReplayCamera_TurnRight,
+    kReplayCamera_TurnUp,
+    kReplayCamera_TurnDown,
+    kReplayCamera_NextRider,
+    kReplayCamera_PreviousRider,
+    kReplayCamera_ZoomIn,
+    kReplayCamera_ZoomOut,
+    kReplayCamera_Closer,
+    kReplayCamera_Farther,
+};
 // Descriptive name: turns, moves or zooms the replay camera by a command.
 void moveReplayCamera(int command, float scale);
 
