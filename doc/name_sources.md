@@ -627,7 +627,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016D990` | `src/camera/camanimation` | descriptive | CamAnimation |
 | `tu_0016DD68` | `src/camera/camcamera` | descriptive | CamCamera |
 | `tu_0016DF80` | `src/camera/camfile` | descriptive | finds the records of the camera files |
-| `tu_0016E4C0` | `src/camera/camfileload` | descriptive | the one function that loads a camera file |
 | `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
@@ -754,5 +753,17 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00200390` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, there a method of cGame; joined |
 | `tu_002086D8` | `src/sound/asyncsys` | real | SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined |
 | `tu_001C7290` | `src/object/objnodes` | descriptive | the draw function of the game, with the nodes for terrain, models and sky; joined |
+| `tu_00115100` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
+| `tu_00115A30` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
+| `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_0016E4C0` | `src/camera/offlineobject` | descriptive | reads a camera file and finds cOfflineObject's records in it; joined |
+| `unk_0010AFE0` | `src/ai/motion/staticmotion` | real | SSX 3 ai/motion/staticmotion, between groundmotion and railslidemotion as here; cStaticMotion |
+| `tu_0010AFE8` | `src/ai/motion/motionempty` | descriptive | a file behind ai/motion/staticmotion without code: only the static initialiser of a header's colours is left; perhaps part of ai/motion/staticmotion |
+| `tu_0016E870` | `src/camera/camempty4` | descriptive | as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own |
 | `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188 |
 | `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0 |

@@ -149,8 +149,8 @@ sound/fileparser
 sound/soundsys
 main/main
 intersect/spheretreebufcache
-_Unknown/tu_0010AFE8
-_Unknown/tu_0016E870
+ai/motion/motionempty
+camera/camempty4
 camera/camempty1
 camera/camempty2
 camera/camempty3
@@ -217,7 +217,6 @@ intersect/aifwddiff
 object/objnodes
 intersect/overlapman
 camera/camcamera
-camera/camfileload
 ai/computer
 path/basepath
 render/ps2bezierman
@@ -239,7 +238,7 @@ main/gamedata
 ai/control/wipeoutcontrol
 ai/control/finishlinecontrol
 ai/motion/airmotion
-_Unknown/unk_0010AFE0
+ai/motion/staticmotion
 ai/motion/wipeoutmotion
 ai/motion/groundmotion
 ai/motion/railslidemotion
@@ -289,6 +288,9 @@ gamesock/string_
 snd/cmn/smemman
 util/huffread
 fe/fe3dstatemcoverlay
+camera/offlineobject
+ai/aistate
+ai/boardercontrol
 fe/fe3dstate
 util/bxmemcard
 intersect/worldline

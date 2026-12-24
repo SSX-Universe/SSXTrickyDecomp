@@ -49,6 +49,7 @@ gamesock/string_ GetLine__7CStringR7CStringb
 snd/cmn/smemman SNDMEMI_allocz__Fi
 util/huffread HUFF_decompress__FPUcT0
 fe/fe3dstatemcoverlay showMessage__17cFEStateMCOverlayPCUs
+ai/aistate func_00115100__12cRaceHandlerR3cAI
 fe/fe3dstate createFrame__10cFE3DStateiii
 util/bxmemcard shiftJISToAscii__Fi
 gamesock/deci2copydatacommdriver CDeci2CopyDataDriver__DeciHandler
