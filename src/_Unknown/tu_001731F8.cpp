@@ -670,10 +670,9 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
     return 0;
 }
 #endif
-#ifndef SKIP_ASM
-int D_00336648 = 0; // the guards of its two statics, which the compiler makes itself in the C++ build
+// The guards of blendCameras's two statics.
+int D_00336648 = 0;
 int D_0033664C = 0;
-#endif
 
 INCLUDE_ASM("_Unknown/tu_001731F8", blendValues__9cBxCameraPCcT1if);
 #ifdef SKIP_ASM
