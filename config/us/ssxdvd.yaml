@@ -739,7 +739,7 @@ segments:
       - [0x2868e0, .rodata, _Unknown/tu_0017AD10]
       - [0x286978, .rodata, _Unknown/tu_0017B748]
       - [0x287398, .rodata, bx/appman]
-      - [0x287458, .rodata, bx/bxobjnode]
+      - [0x287450, .rodata, bx/bxobjnode]
       - [0x287700, rodata]
       - [0x287748, .rodata, main/game]
       - [0x2881a8, .rodata, _Unknown/tu_001820B0]

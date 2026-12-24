@@ -5,14 +5,15 @@
 #include "gamedelete.h"
 #include "gamevecdelete.h"
 #include "bx/bxobjnode.h"
-#include "realmem.h"
 #include "bx/appman.h"
 #include "_Unknown/tu_00201B50.h"
 #include "ai/aistatehandler.h"
 #include "object/objunknown346488.h"
+#include "object/scriptnode.h"
 #include "object/railmannode.h"
 #include "main/game.h"
 #include "ai/aimanager.h"
+#include "realmem.h"
 #include "_Unknown/tu_00198810.h"
 
 // Their definitions: the bucket manager and the sort index counters.
@@ -154,6 +155,8 @@ cBucketMan::cBucketMan()
     NumBuckets = 0;
 }
 #endif
+
+INCLUDE_RODATA("bx/bxobjnode", D_00386450);
 
 INCLUDE_ASM("bx/bxobjnode", init__10cBucketMani);
 #ifdef SKIP_ASM
