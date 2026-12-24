@@ -3412,53 +3412,16 @@ void cUnknown195440::func_001955E0(int index)
 INCLUDE_ASM("replay/replay", _GLOBAL_$I$__7cReplayiii);
 
 INCLUDE_ASM("replay/replay", clear__14cUnknown195440);
-#ifdef SKIP_ASM
-void cUnknown195440::clear()
-{
-    Count = 0;
-    Current = 0;
-    MEM_fill(Slots, 0, sizeof(Slots));
-}
-#endif
 
 INCLUDE_ASM("replay/replay", func_001956B0__14cUnknown1956B0);
-#ifdef SKIP_ASM
-void cUnknown1956B0::func_001956B0()
-{
-    MEM_fill(this, 0, sizeof(cUnknown1956B0));
-}
-#endif
 
 INCLUDE_ASM("replay/replay", func_001956C0__14cUnknown193A78);
-#ifdef SKIP_ASM
-void cUnknown193A78::func_001956C0()
-{
-    func_00193A78();
-}
-#endif
 
 INCLUDE_ASM("replay/replay", func_001956C8__14cUnknown193A78);
-#ifdef SKIP_ASM
-void cUnknown193A78::func_001956C8()
-{
-    clearFrame();
-    func_00193A78();
-}
-#endif
 
 INCLUDE_ASM("replay/replay", _$_14cUnknown193A78);
-#ifdef SKIP_ASM
-cUnknown193A78::~cUnknown193A78()
-{
-}
-#endif
 
 INCLUDE_ASM("replay/replay", _$_12cReplayFrame);
-#ifdef SKIP_ASM
-cReplayFrame::~cReplayFrame()
-{
-}
-#endif
 
 INCLUDE_ASM("replay/replay", func_00195730__FPv);
 #ifdef SKIP_ASM
