@@ -252,6 +252,7 @@ _Unknown/tu_001731F8 =__ti9cBxCamera 0x003BBBB8
 _Unknown/tu_001790B8 .bss 0x003CDBE8
 _Unknown/tu_00179138 .bss 0x003CDC18
 _Unknown/tu_001791B8 .bss 0x003CDC48
+_Unknown/tu_0017AD10 =__ti10cPS2Device 0x0040B468
 _Unknown/tu_001820B0 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_001820B0 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_001845A0 .bss 0x003CDD48

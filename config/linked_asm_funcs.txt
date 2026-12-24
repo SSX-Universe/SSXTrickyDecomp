@@ -47,3 +47,4 @@ _Unknown/tu_001731F8 getSharedShot__9cBxCamera
 _Unknown/tu_001731F8 startScene__9cBxCameraP15tCamDirectorCue
 _Unknown/tu_001731F8 stopScene__9cBxCamera
 _Unknown/tu_001551C0 addToHistory__12cRiderMetrixPC13tTrickNameDef
+_Unknown/tu_0017AD10 PadReadImpl__10cPS2DevicePv
