@@ -4069,12 +4069,12 @@ void cNextRaceOverlay::renderBack()
         int line = 0;
         for (int i = 0; i < roster->Count; i++) {
             if (roster->Entries[i].SlotId == -1) {
-                int time = roster->Entries[i].Opinions[gGameData.findEntry(0)].Unknown0;
-                int unknown = roster->Entries[i].Opinions[gGameData.findEntry(0)].Unknown2;
+                int time = roster->Entries[i].Opinions[gGameData.findEntry(0)].Anger;
+                int unknown = roster->Entries[i].Opinions[gGameData.findEntry(0)].AngerLimit;
                 func_001A8FA0(gResultsColumnPositions[1], gResultsRowPositions[line] + 3.0f, time, unknown);
                 if (gGameData.countPlayers() == 2) {
-                    time = roster->Entries[i].Opinions[gGameData.findEntry(1)].Unknown0;
-                    unknown = roster->Entries[i].Opinions[gGameData.findEntry(1)].Unknown2;
+                    time = roster->Entries[i].Opinions[gGameData.findEntry(1)].Anger;
+                    unknown = roster->Entries[i].Opinions[gGameData.findEntry(1)].AngerLimit;
                     func_001A8FA0(gResultsColumnPositions[2], gResultsRowPositions[line] + 3.0f, time, unknown);
                 }
                 line++;

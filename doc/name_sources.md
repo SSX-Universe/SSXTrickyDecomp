@@ -767,3 +767,19 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E870` | `src/camera/camempty4` | descriptive | as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own |
 | `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188 |
 | `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0 |
+
+## How the riders get on: `cAggressionManager`, `tOpinion`, `tRiderId`, `tRelation` (2026-12-24)
+
+The names are ours. What shows the meaning:
+
+- Riders: `gRiderRecords` has the names Eddie to Marisol with the numbers 0 to 11.
+- AngerLimit: `cBoarder::flagEventBump`, `flagEventHardBump` and `flagEventKnockdown` add 9, 15 and 30 to a rider's annoyance at the
+  other one and start his anger when it reaches this value.
+- Anger, MaxAnger: `cBoarder::startAnger` chooses how hard he hits back by Anger (from 60, from 81) and then adds 15, at most to
+  MaxAnger. The next-race screen draws it in green up to 20 and in red above 80.
+- StartAnger: the first Anger of a computer rider, and the least that `coolRoster` leaves.
+- Friend (1): AngerLimit 66 to 100, StartAnger 10 to 19, and `startAnger` never gets past the lightest kind of contact.
+- Rival (2): AngerLimit 15 to 36, StartAnger 81 to 83, and the speech's `IsAngryAt` always says yes. SSX 3's `eBEAggState` has the words
+  FRIEND, NEUTRAL, RIVAL and ENEMY; that this one is the rival and not the enemy is our choice of word.
+- Each of the twelve has exactly one of both.
+- `coolRoster` and `coolRosterFirstRace` have the same code. `setupRelations` calls the second before an event's first race.

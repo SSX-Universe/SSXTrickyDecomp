@@ -852,7 +852,7 @@ void cBXAudio::SayNextRace()
         for (int i = 0; i < roster->Count; i++) {
             if (roster->Entries[i].SlotId == -1) {
                 const tOpinion& opinion = roster->Entries[i].Opinions[entry];
-                float feeling = opinion.Unknown0;
+                float feeling = opinion.Anger;
                 if (feeling > 80.0f) {
                     friends++;
                 } else if (feeling <= 20.0f) {

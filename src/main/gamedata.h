@@ -8,13 +8,12 @@
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
 
-// Two numbers an entry has per rider (4 bytes; the race overlay draws the first as a time).
-// Descriptive name: What a rider thinks of another one at the start.
+// Descriptive names: how a rider gets on with another one of the race (cAggressionManager's tAggressionRelation).
 struct tOpinion {
-    /* 0x0 */ signed char Unknown0;
-    /* 0x1 */ unsigned char Unknown1;
-    /* 0x2 */ unsigned int Unknown2 : 8;
-    /* 0x3 */ unsigned char Unknown3;
+    /* 0x0 */ signed char Anger; // how angry he is, 0 to 100
+    /* 0x1 */ unsigned char MaxAnger;
+    /* 0x2 */ unsigned int AngerLimit : 8;
+    /* 0x3 */ unsigned char Relation; // a tRelation
 };
 
 // Which of three kinds a board is (descriptive name; the values are only numbered).
@@ -24,7 +23,7 @@ enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 // Descriptive name: One rider of the race as he was set up.
 class tRosterEntry {
 public:
-    // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
+    // Descriptive name: the rider the entry is for. Weak evidence: only coolRoster and coolRosterFirstRace, the same loop
     // twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with this.
     tRiderId getRider() const { return Rider; }
 
@@ -147,7 +146,7 @@ public:
 // descriptive name
 struct tSlotValue {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Anger; // descriptive name: how angry the rider is at the player
 };
 
 

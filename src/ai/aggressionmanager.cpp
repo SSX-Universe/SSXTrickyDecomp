@@ -3,597 +3,193 @@
 #include "ui/overlaycolours.h"
 #include "main/gamedata.h"
 #include "ai/aggressionmanager.h"
+
+// Descriptive name: how one rider gets on with another: the annoyance that makes him angry, his anger at the start and
+// the most it can get to (0 to 100), and the relation. A macro, because the code doesn't match with an inline function.
+#define SET_RELATION(rider, other, angerLimit, startAnger, maxAnger, relation) \
+    Relations[rider][other].AngerLimit = angerLimit;                           \
+    Relations[rider][other].StartAnger = startAnger;                           \
+    Relations[rider][other].MaxAnger = maxAnger;                               \
+    Relations[rider][other].Relation = relation
 #endif
 
 INCLUDE_ASM("ai/aggressionmanager", initRelations__18cAggressionManager);
 #ifdef SKIP_ASM
 void cAggressionManager::initRelations()
 {
-    for (int i = 0; i < 12; i++) {
-        for (int j = 0; j < 12; j++) {
-            Relations[i][j].Unknown0 = 10;
-            Relations[i][j].Unknown4 = 50;
-            Relations[i][j].Unknown8 = 100;
-            Relations[i][j].UnknownC = 0;
+    for (int rider = 0; rider < RIDER_COUNT; rider++) {
+        for (int other = 0; other < RIDER_COUNT; other++) {
+            SET_RELATION(rider, other, 10, 50, 100, RELATION_NEUTRAL);
         }
     }
 
-    Relations[0][0].Unknown0 = 66;
-    Relations[0][0].Unknown4 = 50;
-    Relations[0][0].Unknown8 = 100;
-    Relations[0][0].UnknownC = 0;
-    Relations[1][0].Unknown0 = 80;
-    Relations[1][0].Unknown4 = 23;
-    Relations[1][0].Unknown8 = 59;
-    Relations[1][0].UnknownC = 0;
-    Relations[2][0].Unknown0 = 33;
-    Relations[2][0].Unknown4 = 66;
-    Relations[2][0].Unknown8 = 100;
-    Relations[2][0].UnknownC = 0;
-    Relations[3][0].Unknown0 = 80;
-    Relations[3][0].Unknown4 = 28;
-    Relations[3][0].Unknown8 = 100;
-    Relations[3][0].UnknownC = 0;
-    Relations[4][0].Unknown0 = 66;
-    Relations[4][0].Unknown4 = 65;
-    Relations[4][0].Unknown8 = 100;
-    Relations[4][0].UnknownC = 0;
-    Relations[5][0].Unknown0 = 45;
-    Relations[5][0].Unknown4 = 63;
-    Relations[5][0].Unknown8 = 100;
-    Relations[5][0].UnknownC = 0;
-    Relations[6][0].Unknown0 = 33;
-    Relations[6][0].Unknown4 = 65;
-    Relations[6][0].Unknown8 = 100;
-    Relations[6][0].UnknownC = 0;
-    Relations[7][0].Unknown0 = 100;
-    Relations[7][0].Unknown4 = 10;
-    Relations[7][0].Unknown8 = 80;
-    Relations[7][0].UnknownC = 1;
-    Relations[8][0].Unknown0 = 50;
-    Relations[8][0].Unknown4 = 70;
-    Relations[8][0].Unknown8 = 100;
-    Relations[8][0].UnknownC = 0;
-    Relations[9][0].Unknown0 = 66;
-    Relations[9][0].Unknown4 = 31;
-    Relations[9][0].Unknown8 = 100;
-    Relations[9][0].UnknownC = 0;
-    Relations[10][0].Unknown0 = 100;
-    Relations[10][0].Unknown4 = 10;
-    Relations[10][0].Unknown8 = 59;
-    Relations[10][0].UnknownC = 1;
-    Relations[11][0].Unknown0 = 66;
-    Relations[11][0].Unknown4 = 63;
-    Relations[11][0].Unknown8 = 100;
-    Relations[11][0].UnknownC = 0;
-    Relations[0][1].Unknown0 = 80;
-    Relations[0][1].Unknown4 = 34;
-    Relations[0][1].Unknown8 = 100;
-    Relations[0][1].UnknownC = 0;
-    Relations[1][1].Unknown0 = 100;
-    Relations[1][1].Unknown4 = 50;
-    Relations[1][1].Unknown8 = 100;
-    Relations[1][1].UnknownC = 0;
-    Relations[2][1].Unknown0 = 100;
-    Relations[2][1].Unknown4 = 61;
-    Relations[2][1].Unknown8 = 100;
-    Relations[2][1].UnknownC = 0;
-    Relations[3][1].Unknown0 = 100;
-    Relations[3][1].Unknown4 = 11;
-    Relations[3][1].Unknown8 = 79;
-    Relations[3][1].UnknownC = 1;
-    Relations[4][1].Unknown0 = 66;
-    Relations[4][1].Unknown4 = 65;
-    Relations[4][1].Unknown8 = 100;
-    Relations[4][1].UnknownC = 0;
-    Relations[5][1].Unknown0 = 66;
-    Relations[5][1].Unknown4 = 28;
-    Relations[5][1].Unknown8 = 100;
-    Relations[5][1].UnknownC = 0;
-    Relations[6][1].Unknown0 = 60;
-    Relations[6][1].Unknown4 = 65;
-    Relations[6][1].Unknown8 = 100;
-    Relations[6][1].UnknownC = 0;
-    Relations[7][1].Unknown0 = 60;
-    Relations[7][1].Unknown4 = 31;
-    Relations[7][1].Unknown8 = 100;
-    Relations[7][1].UnknownC = 0;
-    Relations[8][1].Unknown0 = 36;
-    Relations[8][1].Unknown4 = 82;
-    Relations[8][1].Unknown8 = 100;
-    Relations[8][1].UnknownC = 2;
-    Relations[9][1].Unknown0 = 77;
-    Relations[9][1].Unknown4 = 32;
-    Relations[9][1].Unknown8 = 100;
-    Relations[9][1].UnknownC = 0;
-    Relations[10][1].Unknown0 = 90;
-    Relations[10][1].Unknown4 = 24;
-    Relations[10][1].Unknown8 = 59;
-    Relations[10][1].UnknownC = 0;
-    Relations[11][1].Unknown0 = 66;
-    Relations[11][1].Unknown4 = 28;
-    Relations[11][1].Unknown8 = 100;
-    Relations[11][1].UnknownC = 0;
-    Relations[0][2].Unknown0 = 33;
-    Relations[0][2].Unknown4 = 62;
-    Relations[0][2].Unknown8 = 100;
-    Relations[0][2].UnknownC = 0;
-    Relations[1][2].Unknown0 = 56;
-    Relations[1][2].Unknown4 = 30;
-    Relations[1][2].Unknown8 = 79;
-    Relations[1][2].UnknownC = 0;
-    Relations[2][2].Unknown0 = 100;
-    Relations[2][2].Unknown4 = 50;
-    Relations[2][2].Unknown8 = 100;
-    Relations[2][2].UnknownC = 0;
-    Relations[3][2].Unknown0 = 33;
-    Relations[3][2].Unknown4 = 70;
-    Relations[3][2].Unknown8 = 100;
-    Relations[3][2].UnknownC = 0;
-    Relations[4][2].Unknown0 = 33;
-    Relations[4][2].Unknown4 = 70;
-    Relations[4][2].Unknown8 = 100;
-    Relations[4][2].UnknownC = 0;
-    Relations[5][2].Unknown0 = 33;
-    Relations[5][2].Unknown4 = 70;
-    Relations[5][2].Unknown8 = 100;
-    Relations[5][2].UnknownC = 0;
-    Relations[6][2].Unknown0 = 90;
-    Relations[6][2].Unknown4 = 15;
-    Relations[6][2].Unknown8 = 79;
-    Relations[6][2].UnknownC = 1;
-    Relations[7][2].Unknown0 = 15;
-    Relations[7][2].Unknown4 = 70;
-    Relations[7][2].Unknown8 = 100;
-    Relations[7][2].UnknownC = 0;
-    Relations[8][2].Unknown0 = 50;
-    Relations[8][2].Unknown4 = 70;
-    Relations[8][2].Unknown8 = 100;
-    Relations[8][2].UnknownC = 0;
-    Relations[9][2].Unknown0 = 16;
-    Relations[9][2].Unknown4 = 82;
-    Relations[9][2].Unknown8 = 100;
-    Relations[9][2].UnknownC = 2;
-    Relations[10][2].Unknown0 = 15;
-    Relations[10][2].Unknown4 = 83;
-    Relations[10][2].Unknown8 = 100;
-    Relations[10][2].UnknownC = 2;
-    Relations[11][2].Unknown0 = 33;
-    Relations[11][2].Unknown4 = 68;
-    Relations[11][2].Unknown8 = 100;
-    Relations[11][2].UnknownC = 0;
-    Relations[0][3].Unknown0 = 85;
-    Relations[0][3].Unknown4 = 30;
-    Relations[0][3].Unknown8 = 100;
-    Relations[0][3].UnknownC = 0;
-    Relations[1][3].Unknown0 = 80;
-    Relations[1][3].Unknown4 = 22;
-    Relations[1][3].Unknown8 = 59;
-    Relations[1][3].UnknownC = 0;
-    Relations[2][3].Unknown0 = 16;
-    Relations[2][3].Unknown4 = 83;
-    Relations[2][3].Unknown8 = 100;
-    Relations[2][3].UnknownC = 2;
-    Relations[3][3].Unknown0 = 100;
-    Relations[3][3].Unknown4 = 50;
-    Relations[3][3].Unknown8 = 100;
-    Relations[3][3].UnknownC = 0;
-    Relations[4][3].Unknown0 = 44;
-    Relations[4][3].Unknown4 = 65;
-    Relations[4][3].Unknown8 = 100;
-    Relations[4][3].UnknownC = 0;
-    Relations[5][3].Unknown0 = 50;
-    Relations[5][3].Unknown4 = 37;
-    Relations[5][3].Unknown8 = 100;
-    Relations[5][3].UnknownC = 0;
-    Relations[6][3].Unknown0 = 48;
-    Relations[6][3].Unknown4 = 68;
-    Relations[6][3].Unknown8 = 100;
-    Relations[6][3].UnknownC = 0;
-    Relations[7][3].Unknown0 = 33;
-    Relations[7][3].Unknown4 = 68;
-    Relations[7][3].Unknown8 = 100;
-    Relations[7][3].UnknownC = 0;
-    Relations[8][3].Unknown0 = 50;
-    Relations[8][3].Unknown4 = 70;
-    Relations[8][3].Unknown8 = 100;
-    Relations[8][3].UnknownC = 0;
-    Relations[9][3].Unknown0 = 50;
-    Relations[9][3].Unknown4 = 70;
-    Relations[9][3].Unknown8 = 100;
-    Relations[9][3].UnknownC = 0;
-    Relations[10][3].Unknown0 = 70;
-    Relations[10][3].Unknown4 = 25;
-    Relations[10][3].Unknown8 = 79;
-    Relations[10][3].UnknownC = 0;
-    Relations[11][3].Unknown0 = 66;
-    Relations[11][3].Unknown4 = 68;
-    Relations[11][3].Unknown8 = 100;
-    Relations[11][3].UnknownC = 0;
-    Relations[0][4].Unknown0 = 16;
-    Relations[0][4].Unknown4 = 82;
-    Relations[0][4].Unknown8 = 100;
-    Relations[0][4].UnknownC = 2;
-    Relations[1][4].Unknown0 = 71;
-    Relations[1][4].Unknown4 = 27;
-    Relations[1][4].Unknown8 = 59;
-    Relations[1][4].UnknownC = 0;
-    Relations[2][4].Unknown0 = 33;
-    Relations[2][4].Unknown4 = 67;
-    Relations[2][4].Unknown8 = 100;
-    Relations[2][4].UnknownC = 0;
-    Relations[3][4].Unknown0 = 16;
-    Relations[3][4].Unknown4 = 81;
-    Relations[3][4].Unknown8 = 100;
-    Relations[3][4].UnknownC = 2;
-    Relations[4][4].Unknown0 = 66;
-    Relations[4][4].Unknown4 = 60;
-    Relations[4][4].Unknown8 = 100;
-    Relations[4][4].UnknownC = 0;
-    Relations[5][4].Unknown0 = 95;
-    Relations[5][4].Unknown4 = 10;
-    Relations[5][4].Unknown8 = 79;
-    Relations[5][4].UnknownC = 1;
-    Relations[6][4].Unknown0 = 50;
-    Relations[6][4].Unknown4 = 67;
-    Relations[6][4].Unknown8 = 100;
-    Relations[6][4].UnknownC = 0;
-    Relations[7][4].Unknown0 = 33;
-    Relations[7][4].Unknown4 = 69;
-    Relations[7][4].Unknown8 = 100;
-    Relations[7][4].UnknownC = 0;
-    Relations[8][4].Unknown0 = 50;
-    Relations[8][4].Unknown4 = 70;
-    Relations[8][4].Unknown8 = 100;
-    Relations[8][4].UnknownC = 0;
-    Relations[9][4].Unknown0 = 87;
-    Relations[9][4].Unknown4 = 22;
-    Relations[9][4].Unknown8 = 100;
-    Relations[9][4].UnknownC = 0;
-    Relations[10][4].Unknown0 = 68;
-    Relations[10][4].Unknown4 = 62;
-    Relations[10][4].Unknown8 = 80;
-    Relations[10][4].UnknownC = 0;
-    Relations[11][4].Unknown0 = 66;
-    Relations[11][4].Unknown4 = 25;
-    Relations[11][4].Unknown8 = 100;
-    Relations[11][4].UnknownC = 0;
-    Relations[0][5].Unknown0 = 66;
-    Relations[0][5].Unknown4 = 63;
-    Relations[0][5].Unknown8 = 100;
-    Relations[0][5].UnknownC = 0;
-    Relations[1][5].Unknown0 = 66;
-    Relations[1][5].Unknown4 = 25;
-    Relations[1][5].Unknown8 = 59;
-    Relations[1][5].UnknownC = 0;
-    Relations[2][5].Unknown0 = 59;
-    Relations[2][5].Unknown4 = 66;
-    Relations[2][5].Unknown8 = 100;
-    Relations[2][5].UnknownC = 0;
-    Relations[3][5].Unknown0 = 71;
-    Relations[3][5].Unknown4 = 30;
-    Relations[3][5].Unknown8 = 100;
-    Relations[3][5].UnknownC = 0;
-    Relations[4][5].Unknown0 = 99;
-    Relations[4][5].Unknown4 = 10;
-    Relations[4][5].Unknown8 = 79;
-    Relations[4][5].UnknownC = 1;
-    Relations[5][5].Unknown0 = 66;
-    Relations[5][5].Unknown4 = 50;
-    Relations[5][5].Unknown8 = 100;
-    Relations[5][5].UnknownC = 0;
-    Relations[6][5].Unknown0 = 59;
-    Relations[6][5].Unknown4 = 64;
-    Relations[6][5].Unknown8 = 100;
-    Relations[6][5].UnknownC = 0;
-    Relations[7][5].Unknown0 = 33;
-    Relations[7][5].Unknown4 = 67;
-    Relations[7][5].Unknown8 = 100;
-    Relations[7][5].UnknownC = 0;
-    Relations[8][5].Unknown0 = 66;
-    Relations[8][5].Unknown4 = 19;
-    Relations[8][5].Unknown8 = 79;
-    Relations[8][5].UnknownC = 1;
-    Relations[9][5].Unknown0 = 59;
-    Relations[9][5].Unknown4 = 69;
-    Relations[9][5].Unknown8 = 100;
-    Relations[9][5].UnknownC = 0;
-    Relations[10][5].Unknown0 = 88;
-    Relations[10][5].Unknown4 = 35;
-    Relations[10][5].Unknown8 = 79;
-    Relations[10][5].UnknownC = 0;
-    Relations[11][5].Unknown0 = 95;
-    Relations[11][5].Unknown4 = 23;
-    Relations[11][5].Unknown8 = 100;
-    Relations[11][5].UnknownC = 0;
-    Relations[0][6].Unknown0 = 33;
-    Relations[0][6].Unknown4 = 62;
-    Relations[0][6].Unknown8 = 100;
-    Relations[0][6].UnknownC = 0;
-    Relations[1][6].Unknown0 = 55;
-    Relations[1][6].Unknown4 = 37;
-    Relations[1][6].Unknown8 = 79;
-    Relations[1][6].UnknownC = 0;
-    Relations[2][6].Unknown0 = 93;
-    Relations[2][6].Unknown4 = 18;
-    Relations[2][6].Unknown8 = 79;
-    Relations[2][6].UnknownC = 1;
-    Relations[3][6].Unknown0 = 33;
-    Relations[3][6].Unknown4 = 70;
-    Relations[3][6].Unknown8 = 100;
-    Relations[3][6].UnknownC = 0;
-    Relations[4][6].Unknown0 = 16;
-    Relations[4][6].Unknown4 = 83;
-    Relations[4][6].Unknown8 = 100;
-    Relations[4][6].UnknownC = 2;
-    Relations[5][6].Unknown0 = 16;
-    Relations[5][6].Unknown4 = 83;
-    Relations[5][6].Unknown8 = 100;
-    Relations[5][6].UnknownC = 2;
-    Relations[6][6].Unknown0 = 66;
-    Relations[6][6].Unknown4 = 60;
-    Relations[6][6].Unknown8 = 100;
-    Relations[6][6].UnknownC = 0;
-    Relations[7][6].Unknown0 = 33;
-    Relations[7][6].Unknown4 = 65;
-    Relations[7][6].Unknown8 = 100;
-    Relations[7][6].UnknownC = 0;
-    Relations[8][6].Unknown0 = 50;
-    Relations[8][6].Unknown4 = 70;
-    Relations[8][6].Unknown8 = 100;
-    Relations[8][6].UnknownC = 0;
-    Relations[9][6].Unknown0 = 33;
-    Relations[9][6].Unknown4 = 65;
-    Relations[9][6].Unknown8 = 100;
-    Relations[9][6].UnknownC = 0;
-    Relations[10][6].Unknown0 = 60;
-    Relations[10][6].Unknown4 = 50;
-    Relations[10][6].Unknown8 = 79;
-    Relations[10][6].UnknownC = 0;
-    Relations[11][6].Unknown0 = 33;
-    Relations[11][6].Unknown4 = 63;
-    Relations[11][6].Unknown8 = 100;
-    Relations[11][6].UnknownC = 0;
-    Relations[0][7].Unknown0 = 100;
-    Relations[0][7].Unknown4 = 10;
-    Relations[0][7].Unknown8 = 80;
-    Relations[0][7].UnknownC = 1;
-    Relations[1][7].Unknown0 = 62;
-    Relations[1][7].Unknown4 = 27;
-    Relations[1][7].Unknown8 = 79;
-    Relations[1][7].UnknownC = 0;
-    Relations[2][7].Unknown0 = 66;
-    Relations[2][7].Unknown4 = 68;
-    Relations[2][7].Unknown8 = 100;
-    Relations[2][7].UnknownC = 0;
-    Relations[3][7].Unknown0 = 50;
-    Relations[3][7].Unknown4 = 65;
-    Relations[3][7].Unknown8 = 100;
-    Relations[3][7].UnknownC = 0;
-    Relations[4][7].Unknown0 = 50;
-    Relations[4][7].Unknown4 = 65;
-    Relations[4][7].Unknown8 = 100;
-    Relations[4][7].UnknownC = 0;
-    Relations[5][7].Unknown0 = 33;
-    Relations[5][7].Unknown4 = 70;
-    Relations[5][7].Unknown8 = 100;
-    Relations[5][7].UnknownC = 0;
-    Relations[6][7].Unknown0 = 66;
-    Relations[6][7].Unknown4 = 28;
-    Relations[6][7].Unknown8 = 100;
-    Relations[6][7].UnknownC = 0;
-    Relations[7][7].Unknown0 = 66;
-    Relations[7][7].Unknown4 = 60;
-    Relations[7][7].Unknown8 = 100;
-    Relations[7][7].UnknownC = 0;
-    Relations[8][7].Unknown0 = 50;
-    Relations[8][7].Unknown4 = 70;
-    Relations[8][7].Unknown8 = 100;
-    Relations[8][7].UnknownC = 0;
-    Relations[9][7].Unknown0 = 28;
-    Relations[9][7].Unknown4 = 65;
-    Relations[9][7].Unknown8 = 100;
-    Relations[9][7].UnknownC = 0;
-    Relations[10][7].Unknown0 = 50;
-    Relations[10][7].Unknown4 = 21;
-    Relations[10][7].Unknown8 = 80;
-    Relations[10][7].UnknownC = 0;
-    Relations[11][7].Unknown0 = 16;
-    Relations[11][7].Unknown4 = 82;
-    Relations[11][7].Unknown8 = 100;
-    Relations[11][7].UnknownC = 2;
-    Relations[0][8].Unknown0 = 35;
-    Relations[0][8].Unknown4 = 63;
-    Relations[0][8].Unknown8 = 100;
-    Relations[0][8].UnknownC = 0;
-    Relations[1][8].Unknown0 = 20;
-    Relations[1][8].Unknown4 = 82;
-    Relations[1][8].Unknown8 = 100;
-    Relations[1][8].UnknownC = 2;
-    Relations[2][8].Unknown0 = 50;
-    Relations[2][8].Unknown4 = 40;
-    Relations[2][8].Unknown8 = 100;
-    Relations[2][8].UnknownC = 0;
-    Relations[3][8].Unknown0 = 60;
-    Relations[3][8].Unknown4 = 65;
-    Relations[3][8].Unknown8 = 100;
-    Relations[3][8].UnknownC = 0;
-    Relations[4][8].Unknown0 = 66;
-    Relations[4][8].Unknown4 = 68;
-    Relations[4][8].Unknown8 = 100;
-    Relations[4][8].UnknownC = 0;
-    Relations[5][8].Unknown0 = 45;
-    Relations[5][8].Unknown4 = 63;
-    Relations[5][8].Unknown8 = 100;
-    Relations[5][8].UnknownC = 0;
-    Relations[6][8].Unknown0 = 50;
-    Relations[6][8].Unknown4 = 66;
-    Relations[6][8].Unknown8 = 100;
-    Relations[6][8].UnknownC = 0;
-    Relations[7][8].Unknown0 = 33;
-    Relations[7][8].Unknown4 = 68;
-    Relations[7][8].Unknown8 = 100;
-    Relations[7][8].UnknownC = 0;
-    Relations[8][8].Unknown0 = 66;
-    Relations[8][8].Unknown4 = 60;
-    Relations[8][8].Unknown8 = 100;
-    Relations[8][8].UnknownC = 0;
-    Relations[9][8].Unknown0 = 50;
-    Relations[9][8].Unknown4 = 64;
-    Relations[9][8].Unknown8 = 100;
-    Relations[9][8].UnknownC = 0;
-    Relations[10][8].Unknown0 = 63;
-    Relations[10][8].Unknown4 = 65;
-    Relations[10][8].Unknown8 = 79;
-    Relations[10][8].UnknownC = 0;
-    Relations[11][8].Unknown0 = 50;
-    Relations[11][8].Unknown4 = 62;
-    Relations[11][8].Unknown8 = 100;
-    Relations[11][8].UnknownC = 0;
-    Relations[0][9].Unknown0 = 70;
-    Relations[0][9].Unknown4 = 33;
-    Relations[0][9].Unknown8 = 100;
-    Relations[0][9].UnknownC = 0;
-    Relations[1][9].Unknown0 = 66;
-    Relations[1][9].Unknown4 = 25;
-    Relations[1][9].Unknown8 = 59;
-    Relations[1][9].UnknownC = 0;
-    Relations[2][9].Unknown0 = 57;
-    Relations[2][9].Unknown4 = 69;
-    Relations[2][9].Unknown8 = 100;
-    Relations[2][9].UnknownC = 0;
-    Relations[3][9].Unknown0 = 79;
-    Relations[3][9].Unknown4 = 62;
-    Relations[3][9].Unknown8 = 100;
-    Relations[3][9].UnknownC = 0;
-    Relations[4][9].Unknown0 = 87;
-    Relations[4][9].Unknown4 = 24;
-    Relations[4][9].Unknown8 = 100;
-    Relations[4][9].UnknownC = 0;
-    Relations[5][9].Unknown0 = 81;
-    Relations[5][9].Unknown4 = 22;
-    Relations[5][9].Unknown8 = 100;
-    Relations[5][9].UnknownC = 0;
-    Relations[6][9].Unknown0 = 66;
-    Relations[6][9].Unknown4 = 65;
-    Relations[6][9].Unknown8 = 100;
-    Relations[6][9].UnknownC = 0;
-    Relations[7][9].Unknown0 = 33;
-    Relations[7][9].Unknown4 = 68;
-    Relations[7][9].Unknown8 = 100;
-    Relations[7][9].UnknownC = 0;
-    Relations[8][9].Unknown0 = 50;
-    Relations[8][9].Unknown4 = 70;
-    Relations[8][9].Unknown8 = 100;
-    Relations[8][9].UnknownC = 0;
-    Relations[9][9].Unknown0 = 66;
-    Relations[9][9].Unknown4 = 50;
-    Relations[9][9].Unknown8 = 100;
-    Relations[9][9].UnknownC = 0;
-    Relations[10][9].Unknown0 = 80;
-    Relations[10][9].Unknown4 = 30;
-    Relations[10][9].Unknown8 = 59;
-    Relations[10][9].UnknownC = 0;
-    Relations[11][9].Unknown0 = 99;
-    Relations[11][9].Unknown4 = 13;
-    Relations[11][9].Unknown8 = 79;
-    Relations[11][9].UnknownC = 1;
-    Relations[0][10].Unknown0 = 66;
-    Relations[0][10].Unknown4 = 35;
-    Relations[0][10].Unknown8 = 100;
-    Relations[0][10].UnknownC = 0;
-    Relations[1][10].Unknown0 = 100;
-    Relations[1][10].Unknown4 = 10;
-    Relations[1][10].Unknown8 = 59;
-    Relations[1][10].UnknownC = 1;
-    Relations[2][10].Unknown0 = 54;
-    Relations[2][10].Unknown4 = 65;
-    Relations[2][10].Unknown8 = 100;
-    Relations[2][10].UnknownC = 0;
-    Relations[3][10].Unknown0 = 66;
-    Relations[3][10].Unknown4 = 23;
-    Relations[3][10].Unknown8 = 100;
-    Relations[3][10].UnknownC = 0;
-    Relations[4][10].Unknown0 = 50;
-    Relations[4][10].Unknown4 = 64;
-    Relations[4][10].Unknown8 = 100;
-    Relations[4][10].UnknownC = 0;
-    Relations[5][10].Unknown0 = 66;
-    Relations[5][10].Unknown4 = 33;
-    Relations[5][10].Unknown8 = 100;
-    Relations[5][10].UnknownC = 0;
-    Relations[6][10].Unknown0 = 16;
-    Relations[6][10].Unknown4 = 82;
-    Relations[6][10].Unknown8 = 100;
-    Relations[6][10].UnknownC = 2;
-    Relations[7][10].Unknown0 = 66;
-    Relations[7][10].Unknown4 = 27;
-    Relations[7][10].Unknown8 = 100;
-    Relations[7][10].UnknownC = 0;
-    Relations[8][10].Unknown0 = 50;
-    Relations[8][10].Unknown4 = 67;
-    Relations[8][10].Unknown8 = 100;
-    Relations[8][10].UnknownC = 0;
-    Relations[9][10].Unknown0 = 66;
-    Relations[9][10].Unknown4 = 26;
-    Relations[9][10].Unknown8 = 100;
-    Relations[9][10].UnknownC = 0;
-    Relations[10][10].Unknown0 = 66;
-    Relations[10][10].Unknown4 = 50;
-    Relations[10][10].Unknown8 = 100;
-    Relations[10][10].UnknownC = 0;
-    Relations[11][10].Unknown0 = 86;
-    Relations[11][10].Unknown4 = 26;
-    Relations[11][10].Unknown8 = 100;
-    Relations[11][10].UnknownC = 0;
-    Relations[0][11].Unknown0 = 66;
-    Relations[0][11].Unknown4 = 62;
-    Relations[0][11].Unknown8 = 100;
-    Relations[0][11].UnknownC = 0;
-    Relations[1][11].Unknown0 = 70;
-    Relations[1][11].Unknown4 = 24;
-    Relations[1][11].Unknown8 = 59;
-    Relations[1][11].UnknownC = 0;
-    Relations[2][11].Unknown0 = 50;
-    Relations[2][11].Unknown4 = 64;
-    Relations[2][11].Unknown8 = 100;
-    Relations[2][11].UnknownC = 0;
-    Relations[3][11].Unknown0 = 60;
-    Relations[3][11].Unknown4 = 62;
-    Relations[3][11].Unknown8 = 100;
-    Relations[3][11].UnknownC = 0;
-    Relations[4][11].Unknown0 = 83;
-    Relations[4][11].Unknown4 = 27;
-    Relations[4][11].Unknown8 = 100;
-    Relations[4][11].UnknownC = 0;
-    Relations[5][11].Unknown0 = 75;
-    Relations[5][11].Unknown4 = 23;
-    Relations[5][11].Unknown8 = 100;
-    Relations[5][11].UnknownC = 0;
-    Relations[6][11].Unknown0 = 70;
-    Relations[6][11].Unknown4 = 25;
-    Relations[6][11].Unknown8 = 100;
-    Relations[6][11].UnknownC = 0;
-    Relations[7][11].Unknown0 = 15;
-    Relations[7][11].Unknown4 = 83;
-    Relations[7][11].Unknown8 = 100;
-    Relations[7][11].UnknownC = 2;
-    Relations[8][11].Unknown0 = 50;
-    Relations[8][11].Unknown4 = 70;
-    Relations[8][11].Unknown8 = 100;
-    Relations[8][11].UnknownC = 0;
-    Relations[9][11].Unknown0 = 100;
-    Relations[9][11].Unknown4 = 10;
-    Relations[9][11].Unknown8 = 79;
-    Relations[9][11].UnknownC = 1;
-    Relations[10][11].Unknown0 = 80;
-    Relations[10][11].Unknown4 = 24;
-    Relations[10][11].Unknown8 = 59;
-    Relations[10][11].UnknownC = 0;
-    Relations[11][11].Unknown0 = 66;
-    Relations[11][11].Unknown4 = 50;
-    Relations[11][11].Unknown8 = 100;
-    Relations[11][11].UnknownC = 0;
+    // What they think of Eddie.
+    SET_RELATION(RIDER_EDDIE, RIDER_EDDIE, 66, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_EDDIE, 80, 23, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_EDDIE, 33, 66, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_EDDIE, 80, 28, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_EDDIE, 66, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_EDDIE, 45, 63, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_EDDIE, 33, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_EDDIE, 100, 10, 80, RELATION_FRIEND);
+    SET_RELATION(RIDER_PSYMON, RIDER_EDDIE, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_EDDIE, 66, 31, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_EDDIE, 100, 10, 59, RELATION_FRIEND);
+    SET_RELATION(RIDER_MARISOL, RIDER_EDDIE, 66, 63, 100, RELATION_NEUTRAL);
+
+    // What they think of Kaori.
+    SET_RELATION(RIDER_EDDIE, RIDER_KAORI, 80, 34, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_KAORI, 100, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_KAORI, 100, 61, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_KAORI, 100, 11, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_MOBY, RIDER_KAORI, 66, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_KAORI, 66, 28, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_KAORI, 60, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_KAORI, 60, 31, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_KAORI, 36, 82, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_KAORI, 77, 32, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_KAORI, 90, 24, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_KAORI, 66, 28, 100, RELATION_NEUTRAL);
+
+    // What they think of Luther.
+    SET_RELATION(RIDER_EDDIE, RIDER_LUTHER, 33, 62, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_LUTHER, 56, 30, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_LUTHER, 100, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_LUTHER, 33, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_LUTHER, 33, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_LUTHER, 33, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_LUTHER, 90, 15, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_ELISE, RIDER_LUTHER, 15, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_LUTHER, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_LUTHER, 16, 82, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_BRODI, RIDER_LUTHER, 15, 83, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_LUTHER, 33, 68, 100, RELATION_NEUTRAL);
+
+    // What they think of Mac.
+    SET_RELATION(RIDER_EDDIE, RIDER_MAC, 85, 30, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_MAC, 80, 22, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_MAC, 16, 83, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_MAC, RIDER_MAC, 100, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_MAC, 44, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_MAC, 50, 37, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_MAC, 48, 68, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_MAC, 33, 68, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_MAC, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_MAC, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_MAC, 70, 25, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_MAC, 66, 68, 100, RELATION_NEUTRAL);
+
+    // What they think of Moby.
+    SET_RELATION(RIDER_EDDIE, RIDER_MOBY, 16, 82, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_KAORI, RIDER_MOBY, 71, 27, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_MOBY, 33, 67, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_MOBY, 16, 81, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_MOBY, RIDER_MOBY, 66, 60, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_MOBY, 95, 10, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_JP, RIDER_MOBY, 50, 67, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_MOBY, 33, 69, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_MOBY, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_MOBY, 87, 22, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_MOBY, 68, 62, 80, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_MOBY, 66, 25, 100, RELATION_NEUTRAL);
+
+    // What they think of Zoe.
+    SET_RELATION(RIDER_EDDIE, RIDER_ZOE, 66, 63, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_ZOE, 66, 25, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_ZOE, 59, 66, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_ZOE, 71, 30, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_ZOE, 99, 10, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_ZOE, RIDER_ZOE, 66, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_ZOE, 59, 64, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_ZOE, 33, 67, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_ZOE, 66, 19, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_SEEIAH, RIDER_ZOE, 59, 69, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_ZOE, 88, 35, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_ZOE, 95, 23, 100, RELATION_NEUTRAL);
+
+    // What they think of JP.
+    SET_RELATION(RIDER_EDDIE, RIDER_JP, 33, 62, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_JP, 55, 37, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_JP, 93, 18, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_MAC, RIDER_JP, 33, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_JP, 16, 83, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_ZOE, RIDER_JP, 16, 83, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_JP, RIDER_JP, 66, 60, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_JP, 33, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_JP, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_JP, 33, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_JP, 60, 50, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_JP, 33, 63, 100, RELATION_NEUTRAL);
+
+    // What they think of Elise.
+    SET_RELATION(RIDER_EDDIE, RIDER_ELISE, 100, 10, 80, RELATION_FRIEND);
+    SET_RELATION(RIDER_KAORI, RIDER_ELISE, 62, 27, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_ELISE, 66, 68, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_ELISE, 50, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_ELISE, 50, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_ELISE, 33, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_ELISE, 66, 28, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_ELISE, 66, 60, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_ELISE, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_ELISE, 28, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_ELISE, 50, 21, 80, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_ELISE, 16, 82, 100, RELATION_RIVAL);
+
+    // What they think of Psymon.
+    SET_RELATION(RIDER_EDDIE, RIDER_PSYMON, 35, 63, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_PSYMON, 20, 82, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_PSYMON, 50, 40, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_PSYMON, 60, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_PSYMON, 66, 68, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_PSYMON, 45, 63, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_PSYMON, 50, 66, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_PSYMON, 33, 68, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_PSYMON, 66, 60, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_PSYMON, 50, 64, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_PSYMON, 63, 65, 79, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_PSYMON, 50, 62, 100, RELATION_NEUTRAL);
+
+    // What they think of Seeiah.
+    SET_RELATION(RIDER_EDDIE, RIDER_SEEIAH, 70, 33, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_SEEIAH, 66, 25, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_SEEIAH, 57, 69, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_SEEIAH, 79, 62, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_SEEIAH, 87, 24, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_SEEIAH, 81, 22, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_SEEIAH, 66, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_SEEIAH, 33, 68, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_SEEIAH, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_SEEIAH, 66, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_SEEIAH, 80, 30, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_SEEIAH, 99, 13, 79, RELATION_FRIEND);
+
+    // What they think of Brodi.
+    SET_RELATION(RIDER_EDDIE, RIDER_BRODI, 66, 35, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_BRODI, 100, 10, 59, RELATION_FRIEND);
+    SET_RELATION(RIDER_LUTHER, RIDER_BRODI, 54, 65, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_BRODI, 66, 23, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_BRODI, 50, 64, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_BRODI, 66, 33, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_BRODI, 16, 82, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_ELISE, RIDER_BRODI, 66, 27, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_BRODI, 50, 67, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_BRODI, 66, 26, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_BRODI, RIDER_BRODI, 66, 50, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_BRODI, 86, 26, 100, RELATION_NEUTRAL);
+
+    // What they think of Marisol.
+    SET_RELATION(RIDER_EDDIE, RIDER_MARISOL, 66, 62, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_KAORI, RIDER_MARISOL, 70, 24, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_LUTHER, RIDER_MARISOL, 50, 64, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MAC, RIDER_MARISOL, 60, 62, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MOBY, RIDER_MARISOL, 83, 27, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ZOE, RIDER_MARISOL, 75, 23, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_JP, RIDER_MARISOL, 70, 25, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_ELISE, RIDER_MARISOL, 15, 83, 100, RELATION_RIVAL);
+    SET_RELATION(RIDER_PSYMON, RIDER_MARISOL, 50, 70, 100, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_SEEIAH, RIDER_MARISOL, 100, 10, 79, RELATION_FRIEND);
+    SET_RELATION(RIDER_BRODI, RIDER_MARISOL, 80, 24, 59, RELATION_NEUTRAL);
+    SET_RELATION(RIDER_MARISOL, RIDER_MARISOL, 66, 50, 100, RELATION_NEUTRAL);
 }
 #endif
 
@@ -604,143 +200,142 @@ void func_00167D98()
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00167DA0__18cAggressionManagerii);
+INCLUDE_ASM("ai/aggressionmanager", getStartAnger__18cAggressionManagerii);
 #ifdef SKIP_ASM
-int cAggressionManager::func_00167DA0(int first, int second)
+int cAggressionManager::getStartAnger(int rider, int other)
 {
-    return Relations[first][second].Unknown4;
+    return Relations[rider][other].StartAnger;
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00167DC0__18cAggressionManagerii);
+INCLUDE_ASM("ai/aggressionmanager", getAngerLimit__18cAggressionManagerii);
 #ifdef SKIP_ASM
-int cAggressionManager::func_00167DC0(int first, int second)
+int cAggressionManager::getAngerLimit(int rider, int other)
 {
-    return Relations[first][second].Unknown0;
+    return Relations[rider][other].AngerLimit;
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00167DE0__18cAggressionManagerii);
+INCLUDE_ASM("ai/aggressionmanager", getMaxAnger__18cAggressionManagerii);
 #ifdef SKIP_ASM
-int cAggressionManager::func_00167DE0(int first, int second)
+int cAggressionManager::getMaxAnger(int rider, int other)
 {
-    return Relations[first][second].Unknown8;
+    return Relations[rider][other].MaxAnger;
 }
 #endif
 
 INCLUDE_ASM("ai/aggressionmanager", getRelation__18cAggressionManagerii);
 #ifdef SKIP_ASM
-int cAggressionManager::getRelation(int first, int second)
+tRelation cAggressionManager::getRelation(int rider, int other)
 {
-    return Relations[first][second].UnknownC;
+    return Relations[rider][other].Relation;
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00167E20__18cAggressionManageri);
+INCLUDE_ASM("ai/aggressionmanager", getFriend__18cAggressionManageri);
 #ifdef SKIP_ASM
-// The rider this one has a relation of 1 with, 12 for none.
-int cAggressionManager::func_00167E20(int rider)
+int cAggressionManager::getFriend(int rider)
 {
-    int other = 12;
-    for (int i = 0; i < 12; i++) {
-        if (Relations[rider][i].UnknownC == 1) {
-            other = i;
+    int friendId = RIDER_COUNT;
+    for (int other = 0; other < RIDER_COUNT; other++) {
+        if (Relations[rider][other].Relation == RELATION_FRIEND) {
+            friendId = other;
         }
     }
-    return other;
+    return friendId;
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00167E60__18cAggressionManageri);
+INCLUDE_ASM("ai/aggressionmanager", getRival__18cAggressionManageri);
 #ifdef SKIP_ASM
-// The rider this one has a relation of 2 with, 12 for none.
-int cAggressionManager::func_00167E60(int rider)
+int cAggressionManager::getRival(int rider)
 {
-    int other = 12;
-    for (int i = 0; i < 12; i++) {
-        if (Relations[rider][i].UnknownC == 2) {
-            other = i;
+    int rival = RIDER_COUNT;
+    for (int other = 0; other < RIDER_COUNT; other++) {
+        if (Relations[rider][other].Relation == RELATION_RIVAL) {
+            rival = other;
         }
     }
-    return other;
+    return rival;
 }
 #endif
 
 INCLUDE_ASM("ai/aggressionmanager", setupRoster__18cAggressionManageriP12tRosterEntryP11tPlayerSlot);
 #ifdef SKIP_ASM
-// Fills in how each entry's rider gets on with the others.
 void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            int first = entries[i].Rider;
-            int second = entries[j].Rider;
+            int rider = entries[i].Rider;
+            int other = entries[j].Rider;
             if (entries[j].SlotId >= 0) {
-                entries[i].Opinions[j].Unknown0 =
-                    slots[gGameData.findSlot(entries[j].SlotId)].Progress->Values[first].Unknown04;
+                // The other one is a player: his progress keeps how angry the rider is at him.
+                tPlayerSlot* slot = &slots[gGameData.findSlot(entries[j].SlotId)];
+                entries[i].Opinions[j].Anger = slot->Progress->Values[rider].Anger;
             } else {
-                entries[i].Opinions[j].Unknown0 = func_00167DA0(first, second);
+                entries[i].Opinions[j].Anger = getStartAnger(rider, other);
             }
-            entries[i].Opinions[j].Unknown1 = func_00167DE0(first, second);
-            entries[i].Opinions[j].Unknown2 = func_00167DC0(first, second);
-            entries[i].Opinions[j].Unknown3 = getRelation(first, second);
+            entries[i].Opinions[j].MaxAnger = getMaxAnger(rider, other);
+            entries[i].Opinions[j].AngerLimit = getAngerLimit(rider, other);
+            entries[i].Opinions[j].Relation = getRelation(rider, other);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00168028__18cAggressionManageriP12tRosterEntry);
+INCLUDE_ASM("ai/aggressionmanager", coolRoster__18cAggressionManageriP12tRosterEntry);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00168028(int count, tRosterEntry* entries)
+// Anger at a friend goes down fastest and at a rival slowest, but never below what it started at.
+void cAggressionManager::coolRoster(int count, tRosterEntry* entries)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            switch (entries[i].Opinions[j].Unknown3) {
-            case 1:
-                entries[i].Opinions[j].Unknown0 -= 3;
+            switch (entries[i].Opinions[j].Relation) {
+            case RELATION_FRIEND:
+                entries[i].Opinions[j].Anger -= 3;
                 break;
-            case 2:
-                entries[i].Opinions[j].Unknown0--;
+            case RELATION_RIVAL:
+                entries[i].Opinions[j].Anger -= 1;
                 break;
-            case 0:
-                entries[i].Opinions[j].Unknown0 -= 2;
+            case RELATION_NEUTRAL:
+                entries[i].Opinions[j].Anger -= 2;
                 break;
             }
-            if (entries[i].Opinions[j].Unknown0 < 0) {
-                entries[i].Opinions[j].Unknown0 = 0;
+            if (entries[i].Opinions[j].Anger < 0) {
+                entries[i].Opinions[j].Anger = 0;
             }
-            int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
-            if (entries[i].Opinions[j].Unknown0 < start) {
-                entries[i].Opinions[j].Unknown0 = start;
+            int startAnger = getStartAnger(entries[i].getRider(), entries[j].getRider());
+            if (entries[i].Opinions[j].Anger < startAnger) {
+                entries[i].Opinions[j].Anger = startAnger;
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00168180__18cAggressionManageriP12tRosterEntry);
+INCLUDE_ASM("ai/aggressionmanager", coolRosterFirstRace__18cAggressionManageriP12tRosterEntry);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00168180(int count, tRosterEntry* entries)
+void cAggressionManager::coolRosterFirstRace(int count, tRosterEntry* entries)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            switch (entries[i].Opinions[j].Unknown3) {
-            case 1:
-                entries[i].Opinions[j].Unknown0 -= 3;
+            switch (entries[i].Opinions[j].Relation) {
+            case RELATION_FRIEND:
+                entries[i].Opinions[j].Anger -= 3;
                 break;
-            case 2:
-                entries[i].Opinions[j].Unknown0--;
+            case RELATION_RIVAL:
+                entries[i].Opinions[j].Anger -= 1;
                 break;
-            case 0:
-                entries[i].Opinions[j].Unknown0 -= 2;
+            case RELATION_NEUTRAL:
+                entries[i].Opinions[j].Anger -= 2;
                 break;
             }
-            if (entries[i].Opinions[j].Unknown0 < 0) {
-                entries[i].Opinions[j].Unknown0 = 0;
+            if (entries[i].Opinions[j].Anger < 0) {
+                entries[i].Opinions[j].Anger = 0;
             }
-            int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
-            if (entries[i].Opinions[j].Unknown0 < start) {
-                entries[i].Opinions[j].Unknown0 = start;
+            int startAnger = getStartAnger(entries[i].getRider(), entries[j].getRider());
+            if (entries[i].Opinions[j].Anger < startAnger) {
+                entries[i].Opinions[j].Anger = startAnger;
             }
         }
     }
