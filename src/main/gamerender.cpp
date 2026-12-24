@@ -1,19 +1,123 @@
 #include "common.h"
-
 #ifdef SKIP_ASM
-#include "ui/overlaycolours.h"
-#include "ai/ai.h"
-#include "ai/airefman.h"
 #include "bx/appman.h"
-#include "main/courseresolve_ps2.h"
-#include "math/eamath.h"
-#include "math/matrix.h"
-#include "object/objunknown346488.h"
+#include "util/courseresolve.h"
+#include "main/game.h"
+#include "ai/boardercache.h"
+#include "animation/bdrload.h"
+#include "ai/aistatehandler.h"
+#include "object/scriptnode.h"
+#include "object/railmannode.h"
 #include "render/ps2bezierman.h"
 #include "render/lightmangeneric.h"
-#include "render/graphicsman.h"
 #include "main/gamedata.h"
+#include "object/lensfx.h"
+#include "render/graphicsman.h"
+#include "math/eamath.h"
+#include "ui/overlaycolours.h"
+#endif
 
+INCLUDE_ASM("main/gamerender", renderModels__FP11cCourseData);
+#ifdef SKIP_ASM
+// Draws the instances of the groups in view.
+void renderModels(cCourseData* obj)
+{
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetPixelTest(0, 2, 0.01f);
+    graphics->SetBlendMode(3);
+    for (int i = 0; i < 128; i++) {
+        gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
+    }
+    for (int i = 0; i < 0xA2; i++) {
+        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
+        if (!group) {
+            break;
+        }
+        if (!group->NodesInView) {
+            continue;
+        }
+        for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
+            tPS2INode* inode = &group->Unknown38INodes[j];
+            int count;
+            if (gGameData.getRoster()->Mode == 3 || gGameData.getRoster()->Mode == 5) {
+                count = inode->NumModelsAndGemsInside;
+            } else {
+                count = inode->NumModelsInside;
+            }
+            if (count && (group->NodesInView >> j & 1)) {
+                tInstanceRecord** instances = inode->Models;
+                int clip = !(group->NodesWhollyInView >> j & 1);
+                for (int k = 0; k < count; k++) {
+                    tInstanceRecord* inst = instances[k];
+                    tModelRecord* model = inst->m_Model;
+                    if ((inst->m_iFlags & 3) == 3) {
+                        if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
+                            continue;
+                        }
+                        graphics->RenderModel(model, model->UnknownC, inst->m_fmTransform, &inst->Unknown40, 0, 0);
+                    }
+                }
+            }
+        }
+    }
+    graphics->SetPixelTest(0, 2, 0.08f);
+    cLightMan::TheLightMan->ClearChannel(0);
+}
+#endif
+
+INCLUDE_ASM("main/gamerender", renderInstance__FP11cCourseDataP15tInstanceRecordPC8t4MatrixP10tLightMats);
+#ifdef SKIP_ASM
+// Draws an instance with a transform and lights of the caller's.
+void renderInstance(cCourseData* obj, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
+{
+    tModelRecord* model = inst->m_Model;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    bool hidden = !(inst->m_iFlags & 1);
+    if (!hidden) {
+        graphics->RenderModel(model, model->UnknownC, *transform, &lights->Matrix0, 0, 0);
+    }
+}
+#endif
+
+INCLUDE_ASM("main/gamerender", addHalos__FP11cCourseDataP14cLensFXObjNode);
+#ifdef SKIP_ASM
+// Gives the lens effects the lights in view that have a halo.
+// Descriptive name: Adds the halos of the lights.
+void addHalos(cCourseData* obj, cLensFXObjNode* node)
+{
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
+    for (int i = 0; i < 0xA2; i++) {
+        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
+        if (!group) {
+            break;
+        }
+        if (!group->NodesInView) {
+            continue;
+        }
+        for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
+            tPS2INode* inode = &group->Unknown38INodes[j];
+            if (group->NodesInView >> j & 1) {
+                int count = inode->NumLightsInside;
+                for (int k = 0; k < count; k++) {
+                    tLightRecord* light = reinterpret_cast<tLightRecord**>(inode->LightsInsideOffset)[k];
+                    if (light->Unknown04 & 0x70) {
+                        t4Vector pos(light->m_fvWorldPos, 1.0f);
+                        if (!graphics->GetOutCode(pos)) {
+                            t4Vector viewPos = graphics->GetView() * pos;
+                            if (viewPos.Vector.Z < settings->HaloDistance) {
+                                node->func_001CC088(light, viewPos.Vector.Z);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
+
+#ifdef SKIP_ASM
 // Descriptive name: keeps a level of detail between two others.
 static inline float clampLevel(float level, float low, float high)
 {
@@ -36,7 +140,7 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP11cCourseData);
+INCLUDE_ASM("main/gamerender", renderPatches__FP11cCourseData);
 #ifdef SKIP_ASM
 // Adds the patches of the terrain groups in view to the patch manager, each edge with a level of detail that falls
 // with the distance of its two corners from the camera.
@@ -149,11 +253,11 @@ void renderPatches(cCourseData* obj)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP11cCourseData);
+INCLUDE_ASM("main/gamerender", _GLOBAL_$I$renderModels__FP11cCourseData);
 
-INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
+INCLUDE_ASM("main/gamerender", func_00201098);
 
-INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB0);
+INCLUDE_RODATA("main/gamerender", D_0039AFB0);
 
-INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB8);
+INCLUDE_RODATA("main/gamerender", D_0039AFB8);
 

@@ -2,6 +2,7 @@
 #define CAMERA_CAMERA_H
 
 #include "math/vector.h"
+#include "camera/offlineobject.h"
 
 class cBoarder;
 struct tCamDirectorCue;
@@ -9,20 +10,12 @@ struct tCamDirectorCue;
 // The camera's classes. Their names come from the RTTI; the file's name is SSX 3's. The classes that derive from
 // cOfflineObject have implicit destructors: retail has a copy of each in several files, all just a jump to the base's.
 // The order of the classes is retail's: the type names in the files that include this header stand in the reverse of it.
-// CamRegion and CamDirector aren't among them and have headers of their own.
+// CamRegion and CamDirector aren't among them and have headers of their own. So has CamAnimation, with a file name of
+// ours: four lists of retail's have it and cOfflineObject without the others, and in camera/camlook it comes before
+// CamCamera.
 // Only 37 of retail's files have those type names, so ai/ai.h doesn't include this header.
 // cBxCamera is in camera/bxcamera.h: in its own file its name stands apart from these, after the riders' classes.
 
-// What the camera code reads from the camera files (RTTI name; type-info function 0x16DCE8, vtable 0x37F350).
-class cOfflineObject {
-public:
-    virtual ~cOfflineObject() {}
-    // The record with this name and kind of the first camera file that has it; the second adds a suffix to the name.
-    // Descriptive name: finds a record by name in the three camera files.
-    void* find(const char* name, int kind);
-    // Descriptive name: finds a record by name and node in the three camera files, or by its name alone.
-    void* findOfNode(const char* name, const char* suffix, int kind);
-};
 // Descriptive names. An enum, as retail copies the member out of its order among the ints (it doesn't alias with them)
 // and compares it as signed.
 enum tCamShotKind {
@@ -205,32 +198,7 @@ public:
 
     /* 0x4 */ tCamDataPair* Data;
 };
-// A camera file's record of kind 1 (unnamed): the numbers of the animations, below zero after the last one.
-struct tCamAnimationList {
-    int Ids[1];
-};
-
-// CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
-class CamAnimation : public cOfflineObject {
-public:
-    CamAnimation() {}
-    CamAnimation(const char* name);
-    CamAnimation(const char* name, const char* suffix);
-    // Descriptive name: starts the first animation of a rider in the scene, at a place if there is one.
-    void start(int rider, bool flag, const t4Vector& position, float value);
-    // Descriptive name: goes to the next animation when one has ended, and starts again after the last.
-    void update();
-    // Descriptive name: whether the rider's animation has ended.
-    bool isDone();
-
-    /* 0x04 */ tCamAnimationList* Animations;
-    /* 0x08 */ int Index;
-    /* 0x0C */ int Rider;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x20 */ t4Vector Position;
-    /* 0x30 */ float Unknown30;
-};
+#include "camera/camanimation.h"
 
 // A camera path (unnamed): the names of the cameras it goes through.
 struct tCamPathData {

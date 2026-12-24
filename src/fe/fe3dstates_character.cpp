@@ -198,7 +198,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     Unknown11C->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown11C->setShadow(1);
     Unknown11C->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
-    Unknown11C->setAsciiString(D_003AF5C8);
+    Unknown11C->setAsciiString("");
     static_cast<cFE3DWGroup*>(BottomPanel)->addToEnd(Unknown11C);
     finishList();
 }
@@ -321,7 +321,7 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
         }
         Unknown118->setPosition(right, Unknown118->Position.Vector.Y, 0.0f, 1.0f);
         Unknown120->setVisible(1);
-        setText(HelpText, D_003AF5C8);
+        setText(HelpText, "");
     } else {
         Unknown120->setVisible(0);
         int i;
@@ -1277,7 +1277,7 @@ void cFE3DStateTrickBook::onBack(cFE3DWidget* widget)
     if (getID(widget) >= 7 && getID(widget) < 12) {
         setFocusedWidget(Menu);
         UnknownFC->Texture = static_cast<cFE3DIcon*>(Unknown104->Selected)->Texture;
-        setText(Unknown10C, D_003AF5C8);
+        setText(Unknown10C, "");
     } else {
         UnknownF4 = 1;
         cFE3DState::onBack(widget);
@@ -3045,7 +3045,7 @@ void cFE3DStateCustomBoard::showBoard(cFE3DWidget* widget)
             Unknown78[i]->setAsciiString(text);
         }
         Unknown8C->setVisible(1);
-        setText(HelpText, D_003AF5C8);
+        setText(HelpText, "");
     } else {
         Unknown8C->setVisible(0);
         int entry = board - 2;

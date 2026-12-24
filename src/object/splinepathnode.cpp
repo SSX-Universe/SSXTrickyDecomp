@@ -1,11 +1,18 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+// The order of the headers is the one that retail's .rodata shows.
 #include "gamevecdelete.h"
-#endif
-#ifdef SKIP_ASM
-#include "ai/ai.h" // before the node's header: retail's name strings have the node after the rider's classes
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "main/memcard.h"
+#include "animation/bdrload.h"
+#include "ai/aistatehandler.h"
+#include "object/scriptnode.h"
 #include "object/splinepathnode.h"
+#include "ai/ai.h"
 #include "ai/player.h"
 #include "math/matrix.h"
 #include "realmem.h"
@@ -279,6 +286,8 @@ INCLUDE_ASM("object/splinepathnode", _GLOBAL_$I$__15cSplinePathNodeiP15tInstance
 INCLUDE_ASM("object/splinepathnode", setColour__15cSplinePathNodeRC4tRGB);
 
 INCLUDE_ASM("object/splinepathnode", setSpeed__15cSplinePathNodef);
+
+INCLUDE_RODATA("object/splinepathnode", D_0039A6F0);
 
 INCLUDE_RODATA("object/splinepathnode", D_0039A6F8);
 

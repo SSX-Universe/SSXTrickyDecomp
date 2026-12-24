@@ -1,11 +1,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
+// The order of the headers is the one that retail's .rodata shows.
 #include "bx/appman.h"
+#include "render/ps2bezierman.h"
+#include "render/lightmangeneric.h"
+#include "render/ps2lightman.h"
+#include "render/ps2drawstate.h"
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
-#include "ui/uidef.h"
 #include <string.h>
 #include "render/ps2screentint.h"
 
@@ -937,3 +941,5 @@ unsigned int kSwizzleColumnOrderB[32] = {
     0x0A, 0x0B, 0x0E, 0x0F, 0x1A, 0x1B, 0x1E, 0x1F
 };
 unsigned int D_00341310 = 1; // nothing refers to it
+
+INCLUDE_RODATA("render/ps2screentint", D_0039AE10);

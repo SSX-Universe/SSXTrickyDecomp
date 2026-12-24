@@ -102,6 +102,11 @@ Things the second round (2026-12-24) added to the steps:
 - **Alignment.** Some pieces need `__attribute__((aligned(N)))` (`snd/ps2/snddrv`'s state and buffers). It raises
   the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
+- **Strings of a table.** Retail has a table's strings where the table stands in the source. Define the table there, with literals, in place
+  of the strings' `INCLUDE_RODATA` lines: both builds then write them at the right address (`input/input`, `sound/bxaudio`,
+  `fe/fe3dstates_title`). If the table stands before the first function, the static initialiser is named after its first variable.
+  It fails where a function written before the table uses one of its strings, as in `fe/fe3danim`: its `.data` is an undotted row
+  until the unit is linked.
 - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
   unit's piece that only that unit uses are its own (`ai/trickinfo`'s trick keys, `ai/boardersequence`'s name table).
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
@@ -124,8 +129,6 @@ Not moved yet, and why:
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
 - `libgcc/ctors`: the toolchain's table of the C++ runtime's 7 exception-frame tables (0x348678), which stays assembly.
-- `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
-  one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
 - The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
   a gap before them, so they could be `spchpick`'s, `spchdata`'s or another file's.
 - Bytes that nothing reads: 0x348904 (12), 0x34F038 (192) and 0x3505F8 (144, not all zero).
@@ -288,5 +291,4 @@ data_reloc_check.py does.
 
 - **The remaining pieces** above.
 - **`.sbss`/`.bss`** stay unsplit. Every variable is defined in C++ in the end.
-- **More tables in unnamed `.rodata` pieces** (`kNumRaceVenues`-`kNumVenues`, `kAnimIDInvalid`): find the owner first.
 - **Data bar.** `tools/matching_report.py` counts the bytes of owned `.data`/`.rodata`/`.sdata` entries.

@@ -305,99 +305,33 @@ int cPadConfigParser::skipSpace()
 }
 #endif
 
-INCLUDE_RODATA("input/input", D_00385488);
-
-INCLUDE_RODATA("input/input", D_00385490);
-
-INCLUDE_RODATA("input/input", D_00385498);
-
-INCLUDE_RODATA("input/input", D_003854A0);
-
-INCLUDE_RODATA("input/input", D_003854B0);
-
-INCLUDE_RODATA("input/input", D_003854C0);
-
-INCLUDE_RODATA("input/input", D_003854D0);
-
-INCLUDE_RODATA("input/input", D_003854D8);
-
-INCLUDE_RODATA("input/input", D_003854E8);
-
-INCLUDE_RODATA("input/input", D_003854F8);
-
-INCLUDE_RODATA("input/input", D_00385508);
-
-INCLUDE_RODATA("input/input", D_00385510);
-
-INCLUDE_RODATA("input/input", D_00385520);
-
-INCLUDE_RODATA("input/input", D_00385530);
-
-INCLUDE_RODATA("input/input", D_00385540);
-
-INCLUDE_RODATA("input/input", D_00385548);
-
-INCLUDE_RODATA("input/input", D_00385558);
-
-INCLUDE_RODATA("input/input", D_00385560);
-
-INCLUDE_RODATA("input/input", D_00385568);
-
-INCLUDE_RODATA("input/input", D_00385570);
-
-INCLUDE_RODATA("input/input", D_00385578);
-
-INCLUDE_RODATA("input/input", D_00385580);
-
-INCLUDE_RODATA("input/input", D_00385588);
-
-INCLUDE_RODATA("input/input", D_00385590);
-
-INCLUDE_RODATA("input/input", D_00385598);
-
-INCLUDE_RODATA("input/input", D_003855A0);
-
-INCLUDE_RODATA("input/input", D_003855A8);
-
-INCLUDE_RODATA("input/input", D_003855B8);
-
-INCLUDE_RODATA("input/input", D_003855C8);
-
-INCLUDE_RODATA("input/input", D_003855E0);
-
-INCLUDE_RODATA("input/input", D_003855F8);
-
-INCLUDE_RODATA("input/input", D_00385608);
-
-INCLUDE_RODATA("input/input", D_00385620);
-
-INCLUDE_RODATA("input/input", D_00385638);
-
-INCLUDE_RODATA("input/input", D_00385648);
-
-INCLUDE_RODATA("input/input", D_00385660);
-
-INCLUDE_RODATA("input/input", D_00385678);
-
-INCLUDE_RODATA("input/input", D_00385688);
-
-INCLUDE_RODATA("input/input", D_003856A0);
-
-INCLUDE_RODATA("input/input", D_003856B8);
-
-INCLUDE_RODATA("input/input", D_003856C8);
-
-INCLUDE_RODATA("input/input", D_003856E0);
-
-INCLUDE_RODATA("input/input", D_003856F8);
-
-INCLUDE_RODATA("input/input", D_00385708);
-
-INCLUDE_RODATA("input/input", D_00385720);
-
-INCLUDE_RODATA("input/input", D_00385738);
-
-INCLUDE_RODATA("input/input", D_00385740);
+// The button names the controller settings file uses.
+tPadButtonName kPadButtonNames[47] = {
+    { "NONE", 0xFFFFFFFF }, { "ALL", 0x0 },
+    { "DPAD_UP", 0x1 }, { "DPAD_DOWN", 0x2 },
+    { "DPAD_RIGHT", 0x4 }, { "DPAD_LEFT", 0x8 },
+    { "LJOY_UP", 0x20000 }, { "LJOY_DOWN", 0x40000 },
+    { "LJOY_RIGHT", 0x80000 }, { "LJOY_LEFT", 0x100000 },
+    { "RJOY_UP", 0x200000 }, { "RJOY_DOWN", 0x400000 },
+    { "RJOY_RIGHT", 0x800000 }, { "RJOY_LEFT", 0x1000000 },
+    { "SQUARE", 0x10 }, { "TRIANGLE", 0x20 },
+    { "CIRCLE", 0x40 }, { "X", 0x800 },
+    { "LJOY", 0x4000 }, { "RJOY", 0x8000 },
+    { "START", 0x80 }, { "SELECT", 0x100 },
+    { "LSHIFT2", 0x1000 }, { "RSHIFT2", 0x2000 },
+    { "LSHIFT", 0x200 }, { "RSHIFT", 0x400 },
+    { "ANALOG_NULL", 0x0 }, { "ANALOG_JOY_L_X", 0x1 },
+    { "ANALOG_JOY_L_POS_X", 0x2 }, { "ANALOG_JOY_L_NEG_X", 0x4 },
+    { "ANALOG_JOY_L_Y", 0x8 }, { "ANALOG_JOY_L_POS_Y", 0x10 },
+    { "ANALOG_JOY_L_NEG_Y", 0x20 }, { "ANALOG_JOY_R_X", 0x40 },
+    { "ANALOG_JOY_R_POS_X", 0x80 }, { "ANALOG_JOY_R_NEG_X", 0x100 },
+    { "ANALOG_JOY_R_Y", 0x200 }, { "ANALOG_JOY_R_POS_Y", 0x400 },
+    { "ANALOG_JOY_R_NEG_Y", 0x800 }, { "ANALOG_PAD_X", 0x1000 },
+    { "ANALOG_PAD_POS_X", 0x2000 }, { "ANALOG_PAD_NEG_X", 0x4000 },
+    { "ANALOG_PAD_Y", 0x8000 }, { "ANALOG_PAD_POS_Y", 0x10000 },
+    { "ANALOG_PAD_NEG_Y", 0x20000 }, { "true", 0x1 },
+    { "false", 0x0 }
+};
 
 INCLUDE_ASM("input/input", isAtEnd__16cPadConfigParser);
 #ifdef SKIP_ASM
@@ -502,80 +436,3 @@ INCLUDE_RODATA("input/input", _vt$6cInput);
 INCLUDE_ASM("input/input", __tf6cInput);
 
 INCLUDE_ASM("input/input", func_0017A3E0);
-
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-extern const char D_00385488[];
-extern const char D_00385490[];
-extern const char D_00385498[];
-extern const char D_003854A0[];
-extern const char D_003854B0[];
-extern const char D_003854C0[];
-extern const char D_003854D0[];
-extern const char D_003854D8[];
-extern const char D_003854E8[];
-extern const char D_003854F8[];
-extern const char D_00385508[];
-extern const char D_00385510[];
-extern const char D_00385520[];
-extern const char D_00385530[];
-extern const char D_00385540[];
-extern const char D_00385548[];
-extern const char D_00385558[];
-extern const char D_00385560[];
-extern const char D_00385568[];
-extern const char D_00385570[];
-extern const char D_00385578[];
-extern const char D_00385580[];
-extern const char D_00385588[];
-extern const char D_00385590[];
-extern const char D_00385598[];
-extern const char D_003855A0[];
-extern const char D_003855A8[];
-extern const char D_003855B8[];
-extern const char D_003855C8[];
-extern const char D_003855E0[];
-extern const char D_003855F8[];
-extern const char D_00385608[];
-extern const char D_00385620[];
-extern const char D_00385638[];
-extern const char D_00385648[];
-extern const char D_00385660[];
-extern const char D_00385678[];
-extern const char D_00385688[];
-extern const char D_003856A0[];
-extern const char D_003856B8[];
-extern const char D_003856C8[];
-extern const char D_003856E0[];
-extern const char D_003856F8[];
-extern const char D_00385708[];
-extern const char D_00385720[];
-extern const char D_00385738[];
-extern const char D_00385740[];
-// The button names the controller settings file uses.
-tPadButtonName kPadButtonNames[47] = {
-    { D_00385488, 0xFFFFFFFF }, { D_00385490, 0x0 },
-    { D_00385498, 0x1 }, { D_003854A0, 0x2 },
-    { D_003854B0, 0x4 }, { D_003854C0, 0x8 },
-    { D_003854D0, 0x20000 }, { D_003854D8, 0x40000 },
-    { D_003854E8, 0x80000 }, { D_003854F8, 0x100000 },
-    { D_00385508, 0x200000 }, { D_00385510, 0x400000 },
-    { D_00385520, 0x800000 }, { D_00385530, 0x1000000 },
-    { D_00385540, 0x10 }, { D_00385548, 0x20 },
-    { D_00385558, 0x40 }, { D_00385560, 0x800 },
-    { D_00385568, 0x4000 }, { D_00385570, 0x8000 },
-    { D_00385578, 0x80 }, { D_00385580, 0x100 },
-    { D_00385588, 0x1000 }, { D_00385590, 0x2000 },
-    { D_00385598, 0x200 }, { D_003855A0, 0x400 },
-    { D_003855A8, 0x0 }, { D_003855B8, 0x1 },
-    { D_003855C8, 0x2 }, { D_003855E0, 0x4 },
-    { D_003855F8, 0x8 }, { D_00385608, 0x10 },
-    { D_00385620, 0x20 }, { D_00385638, 0x40 },
-    { D_00385648, 0x80 }, { D_00385660, 0x100 },
-    { D_00385678, 0x200 }, { D_00385688, 0x400 },
-    { D_003856A0, 0x800 }, { D_003856B8, 0x1000 },
-    { D_003856C8, 0x2000 }, { D_003856E0, 0x4000 },
-    { D_003856F8, 0x8000 }, { D_00385708, 0x10000 },
-    { D_00385720, 0x20000 }, { D_00385738, 0x1 },
-    { D_00385740, 0x0 }
-};

@@ -16,7 +16,6 @@
 #include "ui/overlaycolours.h"
 #include <stdio.h>
 
-extern tAnimKey kAnimIDInvalid;
 // Descriptive name: The bank and number of each animation.
 static tAnimKey gAnimationKeys[0x584];
 // Descriptive name: The hashes of the animations' names.

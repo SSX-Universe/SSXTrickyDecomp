@@ -1,7 +1,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
+// The order of the headers is the one that retail's .rodata shows.
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "camera/camera.h"
+#include "sound/bxaudio.h"
 #include "ui/basiccolours.h"
 #include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("path/pathempty5", func_00196D88);
+
+INCLUDE_RODATA("path/pathempty5", D_0038BAA0);
