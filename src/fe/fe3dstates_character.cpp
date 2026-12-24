@@ -3304,3 +3304,6 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028F198);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028F1D0);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028F220);
+
+int D_00348020 = 30; // the frames of the trick book's tweens
+float D_00348024 = 120.0f;
