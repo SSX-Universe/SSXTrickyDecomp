@@ -20,8 +20,7 @@ from splat's empty functions and are no evidence of a file.
 
 | Range | Unit | Sign for its start | Open towards |
 |---|---|---|---|
-| 1000B8-102800 | `_Unknown/tu_001000B8` | crt0's own object ends: entry, _exit and _root are Sony's; from here on the code works on cBxReplayFrame and the riders' AI classes | `_Unknown/tu_00102800` (func_00100908 calls func_00102800) |
-| 1029D0-102FB0 | `_Unknown/tu_001029D0` | none: it starts where the unit before ends | `_Unknown/tu_00102800` |
+| 1000B8-102FB0 | `_Unknown/tu_001000B8` | crt0's own object ends: entry, _exit and _root are Sony's; from here on the code works on cBxReplayFrame and the riders' AI classes | - |
 | 102FB0-1055F0 | `_Unknown/tu_00102FB0` | static initialiser 0x102E00; per-file inline copy 0x102F80 end the file before it | `_Unknown/tu_001055F0` |
 | 105A60-105BC0 | `_Unknown/tu_00105A60` | none: it starts where the unit before ends | `_Unknown/tu_001055F0` |
 | 105DC0-106500 | `_Unknown/tu_00105DC0` | none: it starts where the unit before ends | `_Unknown/tu_00105BC0` |
@@ -400,6 +399,16 @@ only what GCC writes at the end of a file.
 | 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 | 186AB0-186BA8 | `_Unknown/tu_001864F8` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
 | 114C00-115100 | `ai/aistate` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
+
+### Files joined by the copies of their inline functions
+
+GCC writes a copy of an inline function only into an object that needs it. So a unit that calls one without a copy of its
+own belongs to the file whose end has the copy. The linker sends every call to the first copy in retail, so the address
+in the `jal` says nothing about the file. The owner agreed to these joins on 2026-12-24.
+
+| Range | Unit | Joined from | Sign | Its end |
+|---|---|---|---|---|
+| 1000B8-102FB0 | `_Unknown/tu_001000B8` | `_Unknown/tu_001000B8`, `_Unknown/tu_00102800`, `_Unknown/tu_001029D0` | cSpinControl::update (0x100908, first unit) calls t4Vector's product with a float, which GCC writes into every object that needs it (34 copies in retail). The first unit has no copy; the next one is 0x102F50, at the end of the third unit, whose own code doesn't call it. cSpinControl's functions stand in all three, and the only static initialiser is 0x102E00 | the copies 0x102E80, 0x102F50 and 0x102F80 behind the static initialiser end the file |
 
 ## Small units kept
 

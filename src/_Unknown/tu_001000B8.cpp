@@ -1,5 +1,9 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001000B8", gainFocus__18cNaturalAirControli);
 #ifdef SKIP_ASM
@@ -495,5 +499,154 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
         return 1;
     }
     return 0;
+}
+#endif
+
+INCLUDE_RODATA("_Unknown/tu_001000B8", D_0035F700);
+
+INCLUDE_ASM("_Unknown/tu_001000B8", func_00102800__12cSpinControl);
+#ifdef SKIP_ASM
+void cSpinControl::func_00102800()
+{
+    cAIUnknown46C0* animation = &Unknown46C0;
+    animation->Unknown018 = Unknown464->Unknown0E[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
+    switch (animation->getCurrentAnimID(0)) {
+    case 0x227:
+        Unknown46C0.play(0x237, 0, 5);
+        break;
+    case 0x226:
+        Unknown46C0.play(0x236, 0, 5);
+        break;
+    case 0x228:
+        Unknown46C0.play(0x238, 0, 5);
+        break;
+    case 0x229:
+        Unknown46C0.play(0x239, 0, 5);
+        break;
+    case 0x22A:
+        Unknown46C0.play(0x23A, 0, 5);
+        break;
+    case 0x22B:
+        Unknown46C0.play(0x23B, 0, 5);
+        break;
+    case 0x22D:
+        Unknown46C0.play(0x23D, 0, 5);
+        break;
+    case 0x270:
+        Unknown46C0.play(0x23D, 0, 5);
+        break;
+    case 0x272:
+        Unknown46C0.play(0x237, 0, 5);
+        break;
+    case 0x273:
+        Unknown46C0.play(0x236, 0, 5);
+        break;
+    case 0x274:
+        Unknown46C0.play(0x23D, 0, 5);
+        break;
+    case 0x276:
+        Unknown46C0.play(0x237, 0, 5);
+        break;
+    case 0x277:
+        Unknown46C0.play(0x236, 0, 5);
+        break;
+    case 0x22F:
+        Unknown46C0.play(0x237, 0, 5);
+        break;
+    case 0x22E:
+        Unknown46C0.play(0x236, 0, 5);
+        break;
+    case 0x230:
+        Unknown46C0.play(0x238, 0, 5);
+        break;
+    case 0x231:
+        Unknown46C0.play(0x239, 0, 5);
+        break;
+    case 0x232:
+        Unknown46C0.play(0x23A, 0, 5);
+        break;
+    case 0x233:
+        Unknown46C0.play(0x23B, 0, 5);
+        break;
+    case 0x22C:
+    case 0x234:
+    case 0x271:
+    case 0x275:
+        Unknown46C0.play(0x23C, 0, 5);
+        break;
+    case 0x235:
+        Unknown46C0.play(0x23D, 0, 5);
+        break;
+    }
+    Unknown46C0.Unknown018 = 1.0f;
+}
+#endif
+
+INCLUDE_RODATA("_Unknown/tu_001000B8", D_0035F858);
+
+INCLUDE_ASM("_Unknown/tu_001000B8", loseFocus__12cSpinControli);
+#ifdef SKIP_ASM
+// Takes the spin and the flip into the rider's own rotation, about the bone's height.
+void cSpinControl::loseFocus(int next)
+{
+    if (SpinAngle != 0.0f || FlipAngle != 0.0f) {
+        float sine;
+        float cosine;
+        fSinCos(SpinAngle * -0.5f, &sine, &cosine);
+        tquat rotation(cosine, 0.0f, 0.0f, sine);
+        fSinCos(FlipAngle * -0.5f, &sine, &cosine);
+        rotation *= tquat(cosine, sine, 0.0f, 0.0f);
+        Unknown170 *= rotation;
+        updateOrientationImplicit();
+        t4Vector pivot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108().Vector.Z, 0.0f);
+        Position += Unknown170.xform(rotation.invxform(pivot) - pivot);
+        SpinAngle = 0.0f;
+        FlipAngle = 0.0f;
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001000B8", writeToReplayFrame__12cSpinControlP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cSpinControl::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    cSpinControlState& state = *this;
+    state.StateMarker = 0xDEADBF19;
+    state.StateSize = sizeof(cSpinControlState);
+    frame->write(reinterpret_cast<const char*>(&state), sizeof(cSpinControlState));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001000B8", readFromReplayFrame__12cSpinControlP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cSpinControl::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    cSpinControlState& state = *this;
+    frame->read(reinterpret_cast<char*>(&state), sizeof(cSpinControlState));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001000B8", _GLOBAL_$I$gainFocus__18cNaturalAirControli);
+
+INCLUDE_ASM("_Unknown/tu_001000B8", multiplyQuats__FRC5tquatT0);
+#ifdef SKIP_ASM
+tquat multiplyQuats(const tquat& a, const tquat& b)
+{
+    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
+            a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
+            a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
+    return q;
+}
+#endif
+
+// A copy of the inline operator (math/vector.h).
+INCLUDE_ASM("_Unknown/tu_001000B8", __ml__FRC8t4Vectorf);
+
+INCLUDE_ASM("_Unknown/tu_001000B8", scaled__FRC8t3Vectorf);
+#ifdef SKIP_ASM
+t3Vector scaled(const t3Vector& v, float scale)
+{
+    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
 #endif
