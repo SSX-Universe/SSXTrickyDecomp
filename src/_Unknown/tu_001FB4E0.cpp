@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "bx/appman.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
 #include "ui/uidef.h"
@@ -365,7 +365,7 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureSized__FPvffffi);
 void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
@@ -422,7 +422,7 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
@@ -496,7 +496,7 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiff);
 void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
@@ -599,7 +599,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
@@ -806,7 +806,7 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureRotated__FPvfffiff);
 void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;

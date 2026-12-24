@@ -264,7 +264,7 @@ cGame::~cGame()
     freeCourse(&gCourseData, 0);
     clearCrowdTextures();
     delete DebugMenu;
-    cAppMan::TheAppMan->GraphicsMan->MinFlipWait = 1;
+    static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->MinFlipWait = 1;
     gAnimBankMan.reset();
     gAnimBankMan.purge();
     cAppMan::TheAppMan->LoadStep = 2;
@@ -748,7 +748,7 @@ int cGame::unknownSlot6()
         gWorldTriggerManager->Update();
         Unknown50 = 0;
     } else {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1000.0f);
         graphics->IdentityView();

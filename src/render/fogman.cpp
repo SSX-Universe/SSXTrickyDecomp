@@ -7,7 +7,7 @@
 #include "render/fogman.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "math/vu0micro.h"
@@ -137,7 +137,7 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 // from 12,500.
 void cFogObjMan::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int texture = cAppMan::TheAppMan->EffectsLoader->Textures[34]; // read before the calls below
     graphics->PushDrawState();
     graphics->SetDrawLayer(4);
@@ -296,7 +296,7 @@ INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolumeRC8t4Matrixif);
 // 100.
 void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alpha)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->ComputeNetMatrix();
     graphics->SetAlphaSort(2, calcSortZ(graphics, transform.getOffset()));
     t4Matrix net = transform * graphics->ScreenNetMatrix;

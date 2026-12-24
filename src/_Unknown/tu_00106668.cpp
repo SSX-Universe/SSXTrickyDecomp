@@ -1,7 +1,11 @@
 #include "common.h"
+#ifdef SKIP_ASM
 #include "ai/boarderhandler.h"
-#include "ai/ai.h"
 #include "main/lessonman.h"
+#include "camera/bxcamera.h"
+#include "main/memcard.h"
+#include "main/game.h"
+#endif
 #include "ui/overlayman_callees.h"
 
 INCLUDE_RODATA("_Unknown/tu_00106668", D_00361350);

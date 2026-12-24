@@ -1,5 +1,9 @@
-#include "intersect/worldsphere.h"
+#ifdef SKIP_ASM
 #include "intersect/tree.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
+#endif
+#include "intersect/worldsphere.h"
 
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
 bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,

@@ -5,7 +5,7 @@
 #include "stricmp.h"
 #ifdef SKIP_ASM
 #include "object/counternode.h"
-#include "render/lightman.h"
+#include "render/ps2lightman.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -80,7 +80,7 @@ void cSkyBoxObjNode::render()
     if (Data == 0) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Matrix transform = t4Matrix::Identity;
     transform.Rows[3].Quad = cAppMan::TheAppMan->Game->getCurrentView()->View.Position.Quad;
     tLightMats lights;

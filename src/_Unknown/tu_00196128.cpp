@@ -1,6 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ui/resultsoverlay.h"
 #endif
 #include "math/eamath.h"
 #include "render/unknown337fe8.h"

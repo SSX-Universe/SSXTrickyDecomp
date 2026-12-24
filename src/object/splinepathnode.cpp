@@ -9,7 +9,7 @@
 #include "ai/player.h"
 #include "math/matrix.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "_Unknown/tu_00198810.h"
 #include "ui/overlaycolours.h"
 
@@ -239,7 +239,7 @@ void cSplinePathNode::render()
     if (Unknown3C) {
         Path.draw(&Unknown54);
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tModelRecord* model = Instance->m_Model;
     for (int i = 0; i < NumPoses; i++) {
         t4Vector min = Unknown80 + Poses[i].Position;

@@ -1,12 +1,15 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "main/memcard.h"
+#include "sound/bxaudio.h"
+#include "render/ps2graphicsman.h"
+#include "main/startscreensingle.h"
+#endif
 
 #ifdef SKIP_ASM
-#include "main/memcard.h"
-#include "main/startscreensingle.h"
-#include "bx/appman.h"
 #include "main/gamedata.h"
-#include "render/ps2graphicsman.h"
-#include "sound/bxaudio.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -165,7 +168,7 @@ void cStartScreenSingle::unknownSlot5()
                 }
                 table->applyOptions();
                 Unknown3CB0 = 1;
-                cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+                cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
                 tRGB scale = graphics->GetRGBScale();
                 float low = 0.0f;
                 float brightness = Options.Brightness + 0.5f;

@@ -1,13 +1,17 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "intersect/tree.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
+#include "bx/appman.h"
+#endif
 
 #ifdef SKIP_ASM
-#include "bx/appman.h"
-#include "intersect/tree.h"
 #include "intersect/worldboarder.h"
 #include "math/eamath.h"
 #include "realmem.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #endif
 
 INCLUDE_ASM("intersect/bxtree", func_002391C8__Fb);

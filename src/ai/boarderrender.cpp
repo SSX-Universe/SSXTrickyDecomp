@@ -16,7 +16,7 @@
 #include "realmem.h"
 #include "render/bxps2tex.h"
 #include "render/lightman.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "render/particleman.h"
 #include "_Unknown/tu_00203E98.h"
 #include "main/game.h"
@@ -307,7 +307,7 @@ static inline int brightChannel(float value)
 void cAIUnknown3E0PartA320::render()
 {
     if (NumStrips != 0) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(0, 0, 0.08f);
         graphics->SetBlendMode(3);
@@ -508,7 +508,7 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part99B0);
 void cAIUnknown3E0Part99B0::render()
 {
     Unknown0970.render();
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetBlendMode(5);
@@ -622,7 +622,7 @@ INCLUDE_ASM("ai/boarderrender", render__18cAIUnknown3E0Part0);
 #ifdef SKIP_ASM
 void cAIUnknown3E0Part0::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetBlendMode(5);
@@ -739,7 +739,7 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0PartB600);
 #ifdef SKIP_ASM
 void cAIUnknown3E0PartB600::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetBlendMode(5);
@@ -922,7 +922,7 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part1C20);
 void cAIUnknown3E0Part1C20::render()
 {
     if (Unknown0050 != 0) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
         graphics->SetTextureClamp(0, 0);
         graphics->SetBlendMode(5);
@@ -1241,7 +1241,7 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part4B60);
 #ifdef SKIP_ASM
 void cAIUnknown3E0Part4B60::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetAlphaSort(2, 0);
@@ -1666,7 +1666,7 @@ INCLUDE_ASM("ai/boarderrender", render__15cBoardTrailRing);
 void cBoardTrailRing::render()
 {
     if (NumRecords >= 2) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(2);
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[23], 0);
@@ -1693,7 +1693,7 @@ INCLUDE_ASM("ai/boarderrender", renderSide__15cBoardTrailRingi);
 // Draws one side of the trail as strips; the texture's narrow end is at the fainter edge.
 void cBoardTrailRing::renderSide(int side)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector offset = 10.0f * getRow(graphics->GetView(), 2);
     int brightness = side ? 0x80 : -0x40;
     int count = 0;
@@ -1912,7 +1912,7 @@ INCLUDE_ASM("ai/boarderrender", render__16cPlayerIndicator);
 // Draws the indicator: a strip through the four points, as wide on the screen at any distance within a range.
 void cPlayerIndicator::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[33], 0);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
@@ -2087,7 +2087,7 @@ void cVisualAnger::render()
     if (!Unknown050[i].IsShown || (!Unknown050[i].Unknown6C && !Unknown050[i].Unknown5C)) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Matrix view = graphics->GetView();
     t4Vector position = view * Unknown050[i].Position;
     if (position.Vector.Z <= 0.0f || position.Vector.Z >= 3700.0784f) {
@@ -2434,7 +2434,7 @@ void fSinCos(float angle, float* sine, float* cosine);
 // Picks the rider's two levels of detail from how large he is on the screen.
 void cBoarderRender::updateLOD()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector position = graphics->GetView() * Position;
     float distance = position.Vector.Z;
     float sine;
@@ -2470,7 +2470,7 @@ void cBoarderHandler::renderEffects()
     if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == 6 || Unknown448 == 0.0f) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (Unknown020.isDrawable()) {
         tBoarderRenderMatrix newest;
         getHandPoints(&newest);

@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "_Unknown/tu_001FECC8.h"
 #include "bx/appman.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "render/unknown337fe8.h"
 #endif
 
@@ -105,7 +105,7 @@ INCLUDE_ASM("_Unknown/tu_001FECC8", renderFade__14cTransitionMan);
 void cTransitionMan::renderFade()
 {
     if (Active && Type == 2) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->PushView();
         graphics->PushDrawState();
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());

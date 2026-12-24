@@ -4,7 +4,6 @@
 #include "main/gamedata.h"
 #include "_Unknown/tu_00196128.h"
 #include "bx/appman.h"
-#include "fe/fe3dscene.h"
 
 class cMemCard;
 

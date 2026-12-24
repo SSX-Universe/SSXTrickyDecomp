@@ -2,16 +2,16 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "_Unknown/tu_00201B50.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dcharacter.h"
 #endif
 #include "ai/boardermodel.h"
-#include "_Unknown/tu_00201B50.h"
-#include "fe/fe3dcharacter.h"
-#include "ai/ai.h"
 #include "realmem.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
-#include "bx/appman.h"
-#include "fe/fe3dscene.h"
 #include "ui/overlayman_callees.h"
 #include "render/lightman.h"
 #ifdef SKIP_ASM
@@ -184,7 +184,7 @@ void cFE3DCharacter::render(int value)
 {
     if (Visible && func_002663E8()) {
         cFE3D* fe = cAppMan::TheAppMan->FE3D; // read before the calls
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         t4Matrix matrix = *reinterpret_cast<t4Matrix*>(value);
         if (Unknown0B8 >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);

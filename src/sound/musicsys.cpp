@@ -1,6 +1,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "bx/appman.h"
+#include "sound/bankmanager.h"
+#include "ai/boarder.h"
+#include "sound/musicsys.h"
 #endif
 #include "file_stubs.h"
 #include "filesys_internal.h"
@@ -11,7 +15,6 @@
 #include "pathxsnd.h"
 #include "stdio.h"
 #include "string.h"
-#include "sound/musicsys.h"
 #include "sound/controller.h"
 #include "sound/soundsys.h"
 #include "math/vector.h"

@@ -3,7 +3,10 @@
 #include "gamedelete.h"
 #include "main/memcard.h"
 #include "render/unknown337fe8.h"
+#include "_Unknown/tu_00196128.h"
+#include "bx/appman.h"
 #include "main/loadscreens.h"
+#include "render/ps2graphicsman.h"
 #include "main/startscreensingle.h"
 #include "main/loadmodules.h"
 #include "ui/overlaydefaults.h"
@@ -13,7 +16,6 @@
 #include "realmem.h"
 #include "render/bxps2tex.h"
 #include "render/font.h"
-#include "render/ps2graphicsman.h"
 #include "input/padcache.h"
 #endif
 
@@ -40,7 +42,7 @@ void cStartScreen::gainFocus()
 {
     cAppMan::TheAppMan->GraphicsMan->UploadTextures();
     MemCard = cMemCard::CreateInstance();
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     graphics->SetScreenBrightness(0.0f);
     Unknown14B8 = 0;
@@ -59,7 +61,7 @@ INCLUDE_ASM("main/loadscreens", unknownSlot2__12cStartScreen);
 int cStartScreen::unknownSlot2()
 {
     if (Unknown44) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         while (!graphics->IsRenderReady()) {
         }
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
@@ -96,7 +98,7 @@ INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
 #ifdef SKIP_ASM
 int cStartScreen::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (!graphics->IsRenderReady()) {
         return 0;
     }

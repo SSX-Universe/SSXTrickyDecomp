@@ -1,10 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
-#include "ai/ai.h"
 #include "math/eamath.h"
 #include "ai/boardersequence.h"
-#include "sound/bxaudio.h"
 #include "_Unknown/tu_0015ADA8.h"
 
 // The animations of a rider's ride style: what each number is for is unknown.

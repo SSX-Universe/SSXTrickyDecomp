@@ -1,10 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "util/menu.h"
+#include "render/ps2graphicsman.h"
 #endif
 #include "render/ps2bezierman.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
 #include "math/eamath.h"
 
 #ifdef SKIP_ASM

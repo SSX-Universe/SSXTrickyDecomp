@@ -6,7 +6,7 @@
 #include "input/padcache.h"
 #include "bx/asyncbigfile.h"
 
-class cPS2GraphicsMan;
+class cGraphicsMan;
 class cTransitionMan;
 class cGame;
 class cFE3D;
@@ -184,7 +184,7 @@ public:
     // Descriptive name: the front end, 0 if it isn't running.
     cFE3D* getFE3D() { return FE3D; }
     // Descriptive name: the graphics manager.
-    cPS2GraphicsMan* getGraphicsMan() { return GraphicsMan; }
+    cGraphicsMan* getGraphicsMan() { return GraphicsMan; }
     // Descriptive name: the pictures that drawing code takes by index.
     void* getPictures() { return Pictures; }
     cTransitionMan* func_0017C328() { return Unknown72C; }
@@ -230,7 +230,7 @@ public:
     /* 0x064 */ cModelNameList Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
     // Descriptive name: The graphics manager.
-    /* 0x724 */ cPS2GraphicsMan* GraphicsMan;
+    /* 0x724 */ cGraphicsMan* GraphicsMan;
     // Descriptive name: The pictures of the menus and the race display.
     /* 0x728 */ cPictureMan* Pictures;
     /* 0x72C */ cTransitionMan* Unknown72C;

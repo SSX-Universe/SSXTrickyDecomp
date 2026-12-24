@@ -1,5 +1,10 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "util/menu.h"
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#endif
 #include "intersect/worldboarder.h"
 #include "intersect/tree.h"
 #include "realmem.h"

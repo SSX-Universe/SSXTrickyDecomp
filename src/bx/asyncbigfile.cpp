@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #endif
-#include "ai/ai.h"
+#include "ai/asyncbigfile.h"
 #include "bx/asyncbigfile.h"
 #include "math/vector.h"
 #include "math/vu0micro.h"

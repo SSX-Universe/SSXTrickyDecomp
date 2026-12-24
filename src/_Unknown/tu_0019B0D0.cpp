@@ -1,6 +1,6 @@
 #include "common.h"
 #include "main/loadmodules.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayman_callees.h"
 #include "ui/uidef.h"

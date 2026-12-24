@@ -1,10 +1,13 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "bx/appman.h"
+#include "ai/boarder.h"
+#include "render/ps2graphicsman.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
 #include "main/gamedata.h"
 #include "math/matrix.h"
 #include "math/vector.h"
-#include "render/ps2graphicsman.h"
 #include "_Unknown/tu_001C7E90.h"
 
 extern t3Vector D_003D0D70;

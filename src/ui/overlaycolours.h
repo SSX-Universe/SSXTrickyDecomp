@@ -2,7 +2,7 @@
 #ifndef UI_OVERLAYCOLOURS_H
 #define UI_OVERLAYCOLOURS_H
 
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 // Three colours that every file including this header gets its own copy of. See ui/overlaydefaults.h for the
 // evidence and for where this may be included. The "= tRGB(...)" form matters: written as "OverlayRed(...)" the zeros

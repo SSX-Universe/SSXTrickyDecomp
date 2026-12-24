@@ -1,8 +1,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#include "ai/ai.h"
+#include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
 
 int stageAreaToWorld(int which, t4Vector* position, float* angle);

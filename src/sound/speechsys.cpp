@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "sound/bankmanager.h"
+#include "ai/boarder.h"
+#include "sound/speechsys.h"
+#endif
 #include "realmem.h"
 #include "snd2.h"
 #include "spch.h"

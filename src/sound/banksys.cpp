@@ -1,7 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "sound/banksys.h"
+#include "ai/boarder.h"
+#endif
 #include "math/vector.h"
 #include "realmem.h"
-#include "sound/banksys.h"
 #include "sound/sndplayopts.h"
 #include "sound/controller.h"
 #include "snd2.h"

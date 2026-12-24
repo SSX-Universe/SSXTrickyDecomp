@@ -26,7 +26,7 @@
 #include "main/loadmodules.h"
 #include "filesys.h"
 #include "main/gamedata.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "ui/backdropoverlay.h"
 #include <stdio.h>
 
@@ -89,7 +89,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     Unknown510 = player->Entry->Rider;
     const tRiderRecord* rider = &gRiderRecords[Unknown510];
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int texture = 0;
     char path[0x100];
     for (int page = 0; page < 6; page++) {
@@ -393,7 +393,7 @@ INCLUDE_ASM("main/lessonman", render__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->PushViewport();
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
@@ -416,7 +416,7 @@ INCLUDE_ASM("main/lessonman", drawController__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::drawController()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(8);
     gShapeRenderer.Colour.A = 1.0f;
     gShapeRenderer.Colour.R = 1.0f;
@@ -513,7 +513,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         break;
     }
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->hasMessage()) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetDrawLayer(8);
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
@@ -562,7 +562,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
     cGameData& data = gGameData; // retail takes its address here, before the first call
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(6);
     unsigned short title[0x38];
     formatText(title,

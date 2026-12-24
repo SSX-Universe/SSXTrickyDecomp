@@ -2,6 +2,11 @@
 #pragma implementation "basepath.h"
 #endif
 #include "common.h"
+#ifdef SKIP_ASM
+#include "path/pathsys.h"
+#include "object/objunknown346488.h"
+#include "bx/appman.h"
+#endif
 #include "path/pathsys.h"
 #include "ai/boarderstate.h"
 #include "math/eamath.h"

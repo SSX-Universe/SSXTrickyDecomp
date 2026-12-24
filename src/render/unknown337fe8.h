@@ -2,7 +2,7 @@
 #define RENDER_UNKNOWN337FE8_H
 
 #include "render/bxps2tex.h"
-#include "util/menu.h"
+#include "render/rect.h"
 
 struct tVec4F;
 

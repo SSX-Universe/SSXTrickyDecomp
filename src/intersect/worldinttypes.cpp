@@ -1,4 +1,9 @@
 #ifdef SKIP_ASM
+#include "intersect/tree.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "worldinttypes.h"
 #endif
 #include "intersect/worldinttypes.h"

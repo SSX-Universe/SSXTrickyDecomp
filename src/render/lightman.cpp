@@ -2,7 +2,8 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "render/lightman.h"
-#include "render/ps2graphicsman.h"
+#include "render/lightmangeneric.h"
+#include "render/graphicsman.h"
 #include "math/matrix.h"
 #endif
 

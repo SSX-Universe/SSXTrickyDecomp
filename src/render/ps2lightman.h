@@ -2,7 +2,7 @@
 #define RENDER_PS2LIGHTMAN_H
 
 #include "common.h"
-#include "render/lightman.h"
+#include "render/lightmangeneric.h"
 
 // The PS2 light manager (RTTI name; size 0x90). It does nothing: every function is empty or returns 0. As in cLightMan,
 // the names are SSX 3's and only the slots are proven (vtable 0x00393958; slot 8 stays cLightMan's).

@@ -1,10 +1,12 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "render/ps2graphicsman.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "tu_001EA408.h"
 #include "_Unknown/tu_001EA408.h"
-#include "bx/appman.h"
 #include "render/dmautil.h"
-#include "render/ps2graphicsman.h"
 #include "eekernel.h"
 #include "eeregs.h"
 #include "libgraph.h"
@@ -64,7 +66,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", sampleZBuffer__17cPS2LensFXObjNodeR9tLensRec
 // that share is above a half (0 at worst).
 float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     tDisplayMode* mode = &graphics->DisplayModes[graphics->CurrentDisplayMode];
     Unknown2FE0[0] = 0x1000000000008001;
     Unknown2FE0[1] = 0xE;
@@ -145,7 +147,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", beginPacket__17cPS2LensFXObjNode);
 #ifdef SKIP_ASM
 void cPS2LensFXObjNode::beginPacket()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     PacketSize = 0;
     Packet = graphics->ActiveVifHead;
     Packet[0] = 0x10000005;
@@ -208,7 +210,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", drawHalo__17cPS2LensFXObjNodeP9tLensHalo);
 void cPS2LensFXObjNode::drawHalo(tLensHalo* halo)
 {
     if (halo->Active) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
         float level = halo->Unknown48 * halo->Visibility;
@@ -290,7 +292,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", drawSun__17cPS2LensFXObjNodeP8tLensSun);
 void cPS2LensFXObjNode::drawSun(tLensSun* sun)
 {
     if (sun->Active) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
         int red = static_cast<int>(sun->Red * 128.0f);

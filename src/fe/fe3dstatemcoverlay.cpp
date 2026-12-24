@@ -1,17 +1,23 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#include "string.h"
-#include <stdio.h>
 #ifdef SKIP_ASM
 #include "ai/motionstates.h"
 #include "sound/bxaudio.h"
-#include "fe/fe3dstatemcoverlay.h"
-#include "fe/fe3dmenu.h"
-#include "fe/fe3dsound.h"
-#include "fe/fe3dscene.h"
-#include "render/ps2graphicsman.h"
-#include "main/gamedata.h"
 #include "bx/appman.h"
+#include "render/ps2graphicsman.h"
+#include "main/memcard.h"
+#include "ui/resultsoverlay.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dtextentry.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dstatemcoverlay.h"
+#endif
+#include "string.h"
+#include <stdio.h>
+#ifdef SKIP_ASM
+#include "fe/fe3dmenu.h"
+#include "main/gamedata.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -692,7 +698,7 @@ void cFEStateMCOverlay::SetState(int state)
             gGameData.setSinglePad(cAppMan::TheAppMan->FE3D->ActivePad - 1);
             cAppMan::TheAppMan->FE3D->Unknown06 = 1;
         } else if (Unknown49C) {
-            cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+            cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
             tRGB scale = graphics->GetRGBScale();
             float brightness = gGameData.Options.Brightness + 0.5f;
             // cPS2GraphicsMan::SetFilterBrightness, inlined in retail

@@ -2,7 +2,7 @@
 #ifndef UI_BASICCOLOURS_H
 #define UI_BASICCOLOURS_H
 
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 // Four colours that several files' static initialisers build, each file with its own copy. The header is inferred: the
 // same four also stand alone in some units, without ui/overlaycolours.h. Include only under SKIP_ASM. The copies' order

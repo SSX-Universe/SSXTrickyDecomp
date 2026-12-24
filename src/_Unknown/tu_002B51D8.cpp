@@ -1,11 +1,16 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#include "_Unknown/tu_002B51D8.h"
+#include "ai/motionstates.h"
 #include "bx/appman.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
+#include "_Unknown/tu_002B51D8.h"
+#include "fe/fe3dtextentry.h"
+#include "fe/fe3dscene.h"
 #include "fe/fe3dwidgets.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -146,7 +151,7 @@ void cFE3DWList::render(int value)
     if (Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     switch (ListKind) {
@@ -202,7 +207,7 @@ void cFE3DWList::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     if (ListKind == 2) {

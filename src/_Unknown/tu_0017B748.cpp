@@ -1,9 +1,22 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
+#include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "_Unknown/tu_001F8C98.h"
+#include "fe/fe3dscene.h"
+#include "util/menu.h"
+#include "main/memcard.h"
+#include "sound/bxaudio.h"
+#include "_Unknown/tu_00201B50.h"
+#include "camera/camera.h"
+#include "render/lightmangeneric.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2lightman.h"
+#include "render/ps2drawstate.h"
+#include "main/game.h"
+#include "_Unknown/tu_001FECC8.h"
+#endif
 #include "realmem.h"
 #include "file_stubs.h"
 #include "filesys_internal.h"
@@ -12,17 +25,12 @@
 #include "render/font.h"
 #include "stdio.h"
 #include "synctask.h"
-#include "ai/ai.h"
 #include "ai/animbank.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
-#include "main/memcard.h"
 #include "main/startscreensingle.h"
-#include "render/lightman.h"
 #include "video/videomodule.h"
-#include "sound/bxaudio.h"
 #include "sound/icepick/worldtriggermanager.h"
-#include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #ifdef SKIP_ASM
@@ -66,7 +74,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", loadEffects__12cApplication);
 void cApplication::loadEffects()
 {
     EffectsLoader = new ("EffectsLoader", 0) cEffectsLoader;
-    cPS2TexMan* texMan = GraphicsMan->mTexMan;
+    cPS2TexMan* texMan = static_cast<cPS2GraphicsMan*>(GraphicsMan)->mTexMan;
     cEffectsLoader* effects = cAppMan::TheAppMan->EffectsLoader;
     texMan->Unknown44 = effects->Textures[30];
     texMan->Unknown48 = effects->Textures[31];
@@ -97,7 +105,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", setBrightness__12cApplicationf);
 // Sets the brightness and marks the options as changed.
 void cApplication::setBrightness(float value)
 {
-    cPS2GraphicsMan* graphics = GraphicsMan;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GraphicsMan);
     tRGB scale = graphics->GetRGBScale();
     float low = 0.0f;
     float brightness = value + 0.5f;
