@@ -755,7 +755,7 @@ INCLUDE_ASM("fe/fe3dstates_options", onCreateScreen__17cFE3DStateOptions);
 void cFE3DStateOptions::onCreateScreen()
 {
     createMenuScreen(450.0f, kFETitleOptions, kCommand_Select | kCommand_Previous);
-    getMenuPanel()->setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    getMenuPanel()->setColour(COLOUR_PANEL);
     createArrows();
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getMenu());
     Pages[kOptionsPage_Sound].TitleID = kFESound;
@@ -881,6 +881,7 @@ void cFE3DStateOptions::showControllerLabels(cListNode* selection)
     if (option == kOptionDone) {
         return;
     }
+    // One of the choices is selected: the line it stands in counts.
     if (option <= kControllerOption_Pro) {
         if (option >= kControllerOption_VibrationOff) {
             option = menu->Selected->ID;
@@ -1002,7 +1003,7 @@ void cFE3DStateOptions::onControllerChange(cFE3DWidget* previous, cFE3DWidget* n
     case kControllerOption_Controller2P:
     case kControllerOption_VibrationOff:
         break;
-    case kControllerOption_VibrationOn:
+    case kControllerOption_VibrationOn: // the pad shakes once to show it
         if (next->Parent->ID == kControllerOption_Vibration1P) {
             cAppMan::TheAppMan->FE3D->Inputs[0]->setVibration(1);
             cAppMan::TheAppMan->FE3D->Inputs[0]->vibrate();
@@ -1102,16 +1103,16 @@ cFE3DState* cFE3DStateOptions::createNextState()
         return 0;
     }
     int save = 0;
-    int fileType = 0;
+    int fileType = kMCFileType_Replay;
     switch (Pages[kOptionsPage_MemoryCard].Menu->Selected->ID) {
     case kMemoryOption_SaveGameOptions:
         save = 1;
         // falls through
     case kMemoryOption_LoadGameOptions:
-        fileType = 1;
+        fileType = kMCFileType_Settings;
         break;
     case kMemoryOption_LoadReplay:
-        fileType = 0;
+        fileType = kMCFileType_Replay;
         break;
     }
     return new ("cFEStateMCOverlay", MEMF_FROMTOP) cFEStateMCOverlay(fileType, save);

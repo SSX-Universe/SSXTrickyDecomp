@@ -278,6 +278,7 @@ void cFE3DCamera::drawWorld(const cRenderView* view)
 
 INCLUDE_ASM("fe/fe3danim", render__11cFE3DCamerai);
 #ifdef SKIP_ASM
+// Makes the view: Y and Z change places, then come the rotations and the position.
 void cFE3DCamera::render(int matrix)
 {
     if (Visible) {
@@ -519,6 +520,7 @@ void cFE3DCameraScripted::render(int matrix)
         angles.Vector.Z *= EA::Math::kPi / 180.0f;
         position = -1.0f * position;
         position.Vector.W = 1.0f;
+        // The lens of the script as a field of view; without one it is 45 degrees.
         float fov = EA::Math::kPi / 4.0f;
         if (focalLength > 0.0f) {
             fov = EA::Math::fATan(8.9979506f / focalLength) * 2.0f;

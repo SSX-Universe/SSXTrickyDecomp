@@ -305,6 +305,9 @@ enum tBarDirection {
     kBar_Down = 3
 };
 
+// Descriptive name: the UpperLimit or LowerLimit of a bar without one.
+#define NO_BAR_LIMIT -9999.0f
+
 // A bar that shows a value and lets the player change it. A limit of -9999 is none. Size 0x190.
 class cFE3DProgressBar : public cFE3DWidget {
 public:
@@ -327,8 +330,8 @@ public:
           LimitColour(1.0f, 1.0f, 0.0f, 0.0f),
           Maximum(100.0f),
           Minimum(0.0f),
-          UpperLimit(-9999.0f),
-          LowerLimit(-9999.0f),
+          UpperLimit(NO_BAR_LIMIT),
+          LowerLimit(NO_BAR_LIMIT),
           Value(0.0f),
           Step(1.0f),
           Direction(kBar_Right),

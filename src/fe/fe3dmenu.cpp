@@ -579,6 +579,7 @@ void cFE3DMenu::update()
 
 INCLUDE_ASM("fe/fe3dmenu", getExtent__9cFE3DMenuP8t4VectorT1);
 #ifdef SKIP_ASM
+// The corners of the box around the visible entries and the two arrows.
 void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
 {
     cListNode* node = List.first();

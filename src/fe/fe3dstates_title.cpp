@@ -726,6 +726,7 @@ void cFE3DStateDVDContent::createJukebox()
         item->setTextScale(kDVDSongTextScale);
         item->setShadow(0);
     }
+    // The columns wait outside the screen, one on each side, until they are moved in.
     left->setPosition(-600.0f, 0.0f, 0.0f, 1.0f);
     right->setPosition(1020.0f, 0.0f, 0.0f, 1.0f);
     left->Alignment = kAlignTop | kAlignLeft;
@@ -755,6 +756,7 @@ void cFE3DStateDVDContent::createJukebox()
     columns->format();
     Jukebox = columns;
     addWidgetToEnd(columns);
+    // The title and the artist of the song that plays.
     // Declared before they are set: no other order matches.
     float y;
     float x;

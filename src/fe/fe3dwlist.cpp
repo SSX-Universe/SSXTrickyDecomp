@@ -330,15 +330,15 @@ void cFE3DWList::getExtent(t4Vector* min, t4Vector* max)
 {
     cFE3DMenu::getExtent(min, max);
     if (Cursor) {
-        t4Vector otherMin;
-        t4Vector otherMax;
-        Cursor->getExtent(&otherMin, &otherMax);
-        min->Vector.X = otherMin.Vector.X < min->Vector.X ? otherMin.Vector.X : min->Vector.X;
-        min->Vector.Y = otherMin.Vector.Y < min->Vector.Y ? otherMin.Vector.Y : min->Vector.Y;
-        min->Vector.Z = otherMin.Vector.Z < min->Vector.Z ? otherMin.Vector.Z : min->Vector.Z;
-        max->Vector.X = max->Vector.X < otherMax.Vector.X ? otherMax.Vector.X : max->Vector.X;
-        max->Vector.Y = max->Vector.Y < otherMax.Vector.Y ? otherMax.Vector.Y : max->Vector.Y;
-        max->Vector.Z = max->Vector.Z < otherMax.Vector.Z ? otherMax.Vector.Z : max->Vector.Z;
+        t4Vector cursorMin;
+        t4Vector cursorMax;
+        Cursor->getExtent(&cursorMin, &cursorMax);
+        min->Vector.X = cursorMin.Vector.X < min->Vector.X ? cursorMin.Vector.X : min->Vector.X;
+        min->Vector.Y = cursorMin.Vector.Y < min->Vector.Y ? cursorMin.Vector.Y : min->Vector.Y;
+        min->Vector.Z = cursorMin.Vector.Z < min->Vector.Z ? cursorMin.Vector.Z : min->Vector.Z;
+        max->Vector.X = max->Vector.X < cursorMax.Vector.X ? cursorMax.Vector.X : max->Vector.X;
+        max->Vector.Y = max->Vector.Y < cursorMax.Vector.Y ? cursorMax.Vector.Y : max->Vector.Y;
+        max->Vector.Z = max->Vector.Z < cursorMax.Vector.Z ? cursorMax.Vector.Z : max->Vector.Z;
     }
 }
 #endif

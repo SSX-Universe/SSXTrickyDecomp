@@ -68,8 +68,8 @@ cReplayControlOverlay::cReplayControlOverlay()
     TitleHeight = MessageFont->MaxCharHeight;
     ViewStart = 0;
     Player = -1;
-    PanelSize = 1;
-    MaxPanelSize = 1;
+    PanelSize = kReplayPanel_Controls;
+    MaxPanelSize = kReplayPanel_Controls;
     RepeatFrames = 0;
     RepeatButton = 0;
     MarkStartTick = 0;
@@ -170,7 +170,7 @@ void cReplayControlOverlay::updateOverlay()
             PanelSize++;
         }
     } else if (pressed & PAD_DPAD_DOWN) {
-        if (PanelSize > 0) {
+        if (PanelSize > kReplayPanel_Hidden) {
             gpBXAudio->PlayReplayPanelMove();
             PanelMoving = true;
             PanelSize--;
@@ -549,12 +549,12 @@ void cReplayControlOverlay::onShow(int view)
     if (FullControls) {
         ControlsTop = 360.0f;
         FullTop = 105.0f;
-        MaxPanelSize = 2;
-        PanelSize = 1;
+        MaxPanelSize = kReplayPanel_Full;
+        PanelSize = kReplayPanel_Controls;
     } else {
         FullTop = ControlsTop = 360.0f;
-        MaxPanelSize = 1;
-        PanelSize = 0;
+        MaxPanelSize = kReplayPanel_Controls;
+        PanelSize = kReplayPanel_Hidden;
     }
     PanelRight = 640.0f;
     PanelLeft = 0.0f;
@@ -572,9 +572,9 @@ INCLUDE_ASM("ui/replayoverlay", snapPanel__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::snapPanel()
 {
-    if (PanelSize == 2) {
+    if (PanelSize == kReplayPanel_Full) {
         PanelTop = FullTop;
-    } else if (PanelSize == 1) {
+    } else if (PanelSize == kReplayPanel_Controls) {
         PanelTop = ControlsTop;
     } else {
         PanelTop = 480.0f;
@@ -589,9 +589,9 @@ void cReplayControlOverlay::slidePanel()
     float target = PanelTop;
     PanelMoving = false;
     float rest;
-    if (PanelSize == 2) {
+    if (PanelSize == kReplayPanel_Full) {
         rest = FullTop;
-    } else if (PanelSize == 1) {
+    } else if (PanelSize == kReplayPanel_Controls) {
         rest = ControlsTop;
     } else {
         rest = 480.0f;
@@ -1318,7 +1318,7 @@ void cReplayOverlay::onShow(int view)
     ManagerGainState();
     NextOverlay = -1;
     writeSetSize(kReplayFileSize);
-    writeSetFileType(0);
+    writeSetFileType(kMCFileType_Replay);
     PreviousRider = cAppMan::TheAppMan->Game->Views[0].Camera->getRider();
     static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->MinFlipWait = 2;
 }
@@ -1548,7 +1548,7 @@ void cReplayOverlay::drawReplayMenu()
     texts[REPLAY_MENU_CONTINUE] = appText(kPauseMainContinue);
     drawBackdrop(165.0f, 15);
     drawMenu(320.0f, 240.0f, MENU_CENTRED_X | MENU_CENTRED_Y, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
-    drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
+    drawTitle(appText(kOVReplayMenu), 17, 155.0f);
 }
 #endif
 
@@ -1566,7 +1566,7 @@ void cReplayOverlay::callbackWriteStart()
     roster->Checksum = 0;
     roster->Checksum = MEM_checksum(roster, sizeof(tRaceRoster));
     getProductCode(product, 0x10);
-    if (mFileType == 0) {
+    if (mFileType == kMCFileType_Replay) {
         copyReplayFileName(type, 8);
         sprintf(name, "%s-%s%04d", product, type, mFileCursor + 1);
     } else {

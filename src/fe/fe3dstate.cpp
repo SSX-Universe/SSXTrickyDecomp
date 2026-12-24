@@ -138,12 +138,12 @@ int cFE3DState::isCtrlBitSet(char bit)
 
 INCLUDE_ASM("fe/fe3dstate", setCtrlBitsByCtrlIndex__10cFE3DStatec);
 #ifdef SKIP_ASM
-void cFE3DState::setCtrlBitsByCtrlIndex(char bit)
+void cFE3DState::setCtrlBitsByCtrlIndex(char index)
 {
-    if (bit < 0) {
+    if (index < 0) {
         CtrlBits = -1;
     } else {
-        char mask = 1 << bit;
+        char mask = 1 << index;
         CtrlBits |= mask;
     }
 }
