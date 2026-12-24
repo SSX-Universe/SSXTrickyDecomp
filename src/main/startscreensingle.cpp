@@ -10,6 +10,7 @@
 
 #ifdef SKIP_ASM
 #include "main/gamedata.h"
+#include "main/textids.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -449,67 +450,67 @@ void cStartScreenSingle::unknownSlot7()
     case 11:
     case 12:
         box->setCentred(true);
-        formatText(text, getText(0x178), 1);
+        formatText(text, getText(kOVMCCheckingCard), 1);
         drawText(text, 0, 1);
         break;
     case 6:
     case 7:
     case 8:
         box->setCentred(true);
-        drawText(getText(0x147), 0, 1);
+        drawText(getText(kOVAutoLoading), 0, 1);
         break;
     case 13:
         box->setCentred(true);
-        drawText(getText(0x180), 0, 1);
+        drawText(getText(kOVMCNotFormatted), 0, 1);
         break;
     case 16:
         if (MemCard->IsDamaged()) {
-            usprintf(text, "%s\\%s", appText(0x166), appText(0xDE3));
+            usprintf(text, "%s\\%s", appText(kOVFormatFailed), appText(kOVDeviceDamaged));
         } else if (!MemCard->IsAvailable()) {
-            usprintf(text, "%s\\%s", appText(0x166), appText(0x19A));
+            usprintf(text, "%s\\%s", appText(kOVFormatFailed), appText(kOVPulledOut));
         } else {
-            copyText(text, appText(0x166));
+            copyText(text, appText(kOVFormatFailed));
         }
         drawText(text, 0x22, 0);
         break;
     case 15:
-        drawText(getText(0x164), 0, 1);
+        drawText(getText(kOVFormatComplete), 0, 1);
         break;
     case 23:
     case 24:
     case 25:
         box->setCentred(true);
-        drawText(getText(0x17F), 0, 1);
+        drawText(getText(kOVMCNotDetected), 0, 1);
         break;
     case 26:
         box->setCentred(true);
-        usprintf(text, "%s\\%s", getText(0x179), getText(0x184));
+        usprintf(text, "%s\\%s", getText(kOVMCError), getText(kOVMCWantToStart));
         drawText(text, 5, 1);
         break;
     case 18:
         box->setCentred(true);
-        usprintf(text, "%s\\%s", getText(0x17B), getText(0x184));
+        usprintf(text, "%s\\%s", getText(kOVMCGameCorrupt), getText(kOVMCWantToStart));
         drawText(text, 5, 1);
         break;
     case 19:
         box->setCentred(true);
-        formatText(text, getText(0x17D), Unknown14BC);
-        usprintf(message, "%s\\%s", text, getText(0x184));
+        formatText(text, getText(kOVMCNoGameSpace), Unknown14BC);
+        usprintf(message, "%s\\%s", text, getText(kOVMCWantToStart));
         drawText(message, 5, 1);
         break;
     case 20:
         box->setCentred(true);
-        usprintf(text, "%s\\%s", appText(0x181), getText(0x184));
+        usprintf(text, "%s\\%s", appText(kOVMCReplayCorrupt), getText(kOVMCWantToStart));
         drawText(text, 5, 1);
         break;
     case 21:
         box->setCentred(true);
-        formatText(text, getText(0x17E), Unknown14BC);
+        formatText(text, getText(kOVMCNoReplaySpace), Unknown14BC);
         if (Unknown14C0 == 1) {
-            usprintf(message, "%s\\%s\\%s", text, getText(0x183), getText(0x184));
+            usprintf(message, "%s\\%s\\%s", text, getText(kOVMCThereIsAReplay), getText(kOVMCWantToStart));
         } else {
-            formatText(number, getText(0x182), Unknown14C0);
-            usprintf(message, "%s\\%s\\%s", text, number, getText(0x184));
+            formatText(number, getText(kOVMCThereAreReplays), Unknown14C0);
+            usprintf(message, "%s\\%s\\%s", text, number, getText(kOVMCWantToStart));
         }
         drawText(message, 5, 1);
         break;

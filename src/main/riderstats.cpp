@@ -45,6 +45,7 @@ extern tStatSources kStatAttributes[4];
 #endif
 
 #include "main/riderstats_data.inc"
+#include "main/textids.h"
 
 INCLUDE_ASM("main/riderstats", __14cUnknown169E38);
 #ifdef SKIP_ASM
@@ -775,29 +776,29 @@ const unsigned short* cGameData::func_0016B330(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEF);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_difficulty);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x20C);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_difficulty);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2B);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_difficulty);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x141);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_difficulty);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13B);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_difficulty);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xD);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_difficulty);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F1);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_difficulty);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x224);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_difficulty);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x241);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_difficulty);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC96);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_difficulty);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x117);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_difficulty);
     }
 }
 #endif
@@ -808,29 +809,29 @@ const unsigned short* cGameData::func_0016B3F8(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF2);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_location);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x20F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_location);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_location);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x144);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_location);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_location);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x10);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_location);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F4);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_location);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x227);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_location);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x244);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_location);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC98);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_location);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x119);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_location);
     }
 }
 #endif
@@ -841,29 +842,29 @@ const unsigned short* cGameData::func_0016B4C0(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF3);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_verticaldrop);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x210);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_verticaldrop);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_verticaldrop);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x145);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_verticaldrop);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_verticaldrop);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x11);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_verticaldrop);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F5);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_verticaldrop);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x228);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_verticaldrop);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x245);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_verticaldrop);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC97);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_verticaldrop);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x11A);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_verticaldrop);
     }
 }
 #endif
@@ -874,29 +875,29 @@ const unsigned short* cGameData::func_0016B588(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF1);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_length);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x20E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_length);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2D);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_length);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x143);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_length);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13D);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_length);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_length);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F3);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_length);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x226);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_length);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x243);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_length);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC94);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_length);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x118);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_length);
     }
 }
 #endif
@@ -908,30 +909,30 @@ int cGameData::getTrackNameId(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return 0xE1D;
+        return kGaribaldi_namenocaps;
     case kVenueSnowdream:
-        return 0xE68;
+        return kSnowdream_namenocaps;
     case kVenueElysiumAlps:
-        return 0xDF8;
+        return kElysium_namenocaps;
     case kVenueMesablanca:
-        return 0xE3E;
+        return kMesablanca_namenocaps;
     case kVenueMerquryCity:
-        return 0xE3D;
+        return kMerqueryCity_namenocaps;
     case kVenueAlohaIceJam:
-        return 0xDF5;
+        return kAlohaIcejam_namenocaps;
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return 0xE65;
+        return kPipedream_namenocaps;
     case kVenueTokyoMegaplex:
-        return 0xE69;
+        return kTokyoMegaplex_namenocaps;
     case kVenueUntracked:
-        return 0xE6C;
+        return kUntracked_namenocaps;
     case kVenueAlaska:
-        return 0xE6D;
+        return kAlaska_namenocaps;
     case kVenueTrickTutorial:
-        return 0xE1A;
+        return kFETrickBook;
     }
-    return 0xE1D;
+    return kGaribaldi_namenocaps;
 }
 #endif
 
@@ -1001,28 +1002,28 @@ int cGameData::getLockedVenueTextId(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return 0xF0;
+        return kGaribaldi_howtounlock;
     case kVenueSnowdream:
-        return 0x20D;
+        return kSnowdream_howtounlock;
     case kVenueElysiumAlps:
-        return 0x2C;
+        return kElysium_howtounlock;
     case kVenueMesablanca:
-        return 0x142;
+        return kMesablanca_howtounlock;
     case kVenueMerquryCity:
-        return 0x13C;
+        return kMerqueryCity_howtounlock;
     case kVenueAlohaIceJam:
         return 0xE;
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return 0x1F2;
+        return kPipedream_howtounlock;
     case kVenueTokyoMegaplex:
-        return 0x225;
+        return kTokyoMegaplex_howtounlock;
     case kVenueUntracked:
-        return 0x242;
+        return kUntracked_howtounlock;
     case kVenueAlaska:
-        return 0xD30;
+        return kAlaska_howtounlock;
     }
-    return 0x242;
+    return kUntracked_howtounlock;
 }
 #endif
 
@@ -1032,28 +1033,28 @@ int cGameData::getVenueHelpTextId(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return 0xCCD;
+        return kFEHelp_Garibaldi;
     case kVenueSnowdream:
-        return 0xCCE;
+        return kFEHelp_Snowdream;
     case kVenueElysiumAlps:
-        return 0xCCF;
+        return kFEHelp_Elysium;
     case kVenueMesablanca:
-        return 0xCD0;
+        return kFEHelp_MesaBlanca;
     case kVenueMerquryCity:
-        return 0xCD1;
+        return kFEHelp_Merquery;
     case kVenueAlohaIceJam:
-        return 0xCD2;
+        return kFEHelp_Aloha;
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return 0xCD3;
+        return kFEHelp_PipeDream;
     case kVenueTokyoMegaplex:
-        return 0xCD4;
+        return kFEHelp_Tokyo;
     case kVenueUntracked:
-        return 0xCD6;
+        return kFEHelp_Untracked;
     case kVenueAlaska:
-        return 0xCD5;
+        return kFEHelp_Alaska;
     }
-    return 0x240;
+    return kUntracked_description;
 }
 #endif
 

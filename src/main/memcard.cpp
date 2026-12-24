@@ -11,6 +11,7 @@
 #include <string.h>
 #include "ui/overlayman_callees.h"
 #include "main/gamedata.h"
+#include "main/textids.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -179,10 +180,10 @@ void cMCOverlayManager::setTitleString(int file)
         tVenueRecord* record = &gVenueRecords[gGameData.Roster.Course];
         strncpy(name, record->Unknown10, 4);
         name[4] = 0;
-        copyText(title, getText(0x1CC));
+        copyText(title, getText(kOVSSXReplay));
         formatText(fullTitle, title, file + 1, name);
     } else {
-        copyText(fullTitle, getText(0x1CB));
+        copyText(fullTitle, getText(kOVGameOptions));
     }
     mpMemCard->SetTitleString(fullTitle);
     copyText(mActiveTitleString, fullTitle);
@@ -1666,7 +1667,7 @@ INCLUDE_ASM("main/memcard", drawSaveDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawSaveDone()
 {
-    drawQuestion(getText(0x1BF), getText(0x155), 0, 1);
+    drawQuestion(getText(kOVSaveDone), getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1676,7 +1677,7 @@ void cMCOverlayManager::drawSaveFailed()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x155), 0, 1);
+    drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1686,7 +1687,7 @@ void cMCOverlayManager::drawSaveTooBig()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x155), 0, 1);
+    drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1705,7 +1706,7 @@ INCLUDE_ASM("main/memcard", drawLoadDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawLoadDone()
 {
-    drawQuestion(getText(0x173), getText(0x155), 0, 1);
+    drawQuestion(getText(kOVLoadDone), getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1715,7 +1716,7 @@ void cMCOverlayManager::drawLoadFailed()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x155), 0, 1);
+    drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1755,7 +1756,7 @@ void cMCOverlayManager::drawOverwriteConfirm()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x1D6), getText(0x188), 1);
+    drawQuestion(message, getText(kOVYes), getText(kOVNo), 1);
 }
 #endif
 
@@ -1765,7 +1766,7 @@ void cMCOverlayManager::drawNoCardsError()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x1BA), getText(0x154), 1);
+    drawQuestion(message, getText(kOVRetry), getText(kOVCancel), 1);
 }
 #endif
 
@@ -1775,7 +1776,7 @@ void cMCOverlayManager::drawCardInvalid()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x1BA), getText(0x154), 1);
+    drawQuestion(message, getText(kOVRetry), getText(kOVCancel), 1);
 }
 #endif
 
@@ -1785,7 +1786,7 @@ void cMCOverlayManager::drawNoFreeBlocks()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x1BA), getText(0x154), 1);
+    drawQuestion(message, getText(kOVRetry), getText(kOVCancel), 1);
 }
 #endif
 
@@ -1795,7 +1796,7 @@ void cMCOverlayManager::drawFormatConfirm()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x162), getText(0x154), 0);
+    drawQuestion(message, getText(kOVFormat), getText(kOVCancel), 0);
 }
 #endif
 
@@ -1816,7 +1817,7 @@ void cMCOverlayManager::drawFormatFailed()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x155), 0, 1);
+    drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1826,7 +1827,7 @@ void cMCOverlayManager::drawDeleteConfirm()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x1D6), getText(0x188), 1);
+    drawQuestion(message, getText(kOVYes), getText(kOVNo), 1);
 }
 #endif
 
@@ -1856,7 +1857,7 @@ INCLUDE_ASM("main/memcard", drawDeleteDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawDeleteDone()
 {
-    drawQuestion(getText(0x158), getText(0x155), 0, 1);
+    drawQuestion(getText(kOVDeleteDone), getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1866,7 +1867,7 @@ void cMCOverlayManager::drawDeleteFailed()
 {
     unsigned short message[256];
     GetMessage(message, 256);
-    drawQuestion(message, getText(0x155), 0, 1);
+    drawQuestion(message, getText(kOVContinue), 0, 1);
 }
 #endif
 
@@ -1874,7 +1875,7 @@ INCLUDE_ASM("main/memcard", drawDeviceWait__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::drawDeviceWait()
 {
-    drawMessage(getText(0x1A2));
+    drawMessage(getText(kOVQueryingDevices));
 }
 #endif
 
@@ -1884,18 +1885,18 @@ void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* pStri
 {
     if (mDevices[device].bPluggedIn) {
         if (!mDevices[device].bValid) {
-            copyText(pString, getText(0x16E));
+            copyText(pString, getText(kOVInvalidCard));
         } else if (!mDevices[device].bFormatted) {
-            copyText(pString, getText(0x180));
+            copyText(pString, getText(kOVMCNotFormatted));
         } else if (mDevices[device].bCorrectEncoding) {
             if (textLength(mDevices[device].szName) == 0) {
-                usprintf(pString, "%s %d %s", getText(0x186), mDevices[device].iFreeSpace, getText(0x17A));
+                usprintf(pString, "%s %d %s", getText(kOVMemDevice), mDevices[device].iFreeSpace, getText(kOVMCFree));
             } else {
-                usprintf(pString, "%s %d %s", mDevices[device].szName, mDevices[device].iFreeSpace, getText(0x17A));
+                usprintf(pString, "%s %d %s", mDevices[device].szName, mDevices[device].iFreeSpace, getText(kOVMCFree));
             }
         }
     } else {
-        copyText(pString, getText(0x16E));
+        copyText(pString, getText(kOVInvalidCard));
     }
 }
 #endif
@@ -1948,44 +1949,44 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
     switch (mState) {
     case 2:
     case 3:
-        copyText(pString, getText(0x40));
+        copyText(pString, getText(kFE_CheckingCard));
         break;
     case 4:
-        formatText(pString, getText(0x18A), 1);
+        formatText(pString, getText(kOVNoCardsError), 1);
         break;
     case 5:
-        formatText(pString, getText(0x18A), 1);
+        formatText(pString, getText(kOVNoCardsError), 1);
         break;
     case 0xA:
-        formatText(pString, getText(0x163), mpMemCard->GetDevice() + 1);
+        formatText(pString, getText(kOVFormatCard), mpMemCard->GetDevice() + 1);
         break;
     case 0xB:
         MEM_fill(pString, 0, iNumberOfChars * 2);
-        formatText(pString, getText(0x168), mpMemCard->GetDevice() + 1);
+        formatText(pString, getText(kOVFormatting), mpMemCard->GetDevice() + 1);
         break;
     case 0xC:
         if (!mpMemCard->IsAvailable()) {
             if (mpMemCard->IsInvalid()) {
-                formatText(pString, getText(0x166), mpMemCard->GetDevice() + 1);
+                formatText(pString, getText(kOVFormatFailed), mpMemCard->GetDevice() + 1);
             } else {
-                usprintf(pString, "%s\\%s", getText(0x166), getText(0x19A));
+                usprintf(pString, "%s\\%s", getText(kOVFormatFailed), getText(kOVPulledOut));
             }
         } else if (mpMemCard->IsDamaged()) {
-            usprintf(pString, "%s\\%s", getText(0x166), getText(0xDE3));
+            usprintf(pString, "%s\\%s", getText(kOVFormatFailed), getText(kOVDeviceDamaged));
         } else {
-            copyText(pString, getText(0x166));
+            copyText(pString, getText(kOVFormatFailed));
         }
         break;
     case 0x14:
         if (!mpMemCard->IsAvailable() && !mpMemCard->IsInvalid()) {
-            usprintf(pString, "%s\\%s", getText(0x1C0), getText(0x19A));
+            usprintf(pString, "%s\\%s", getText(kOVSaveFailed), getText(kOVPulledOut));
         } else {
-            copyText(pString, getText(0x1C0));
+            copyText(pString, getText(kOVSaveFailed));
         }
         break;
     case 0x15:
     case 0x16:
-        formatText(pString, getText(0x1CE), mpMemCard->GetDevice() + 1, mpMemCard->SpaceRequired());
+        formatText(pString, getText(kOVTooBig), mpMemCard->GetDevice() + 1, mpMemCard->SpaceRequired());
         break;
     case 0xD:
     case 0xE:
@@ -1993,13 +1994,13 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
     case 0x10:
     case 0x11:
     case 0x12:
-        formatText(pString, getText(0x1C3), mActiveTitleString);
+        formatText(pString, getText(kOvSaveSaving), mActiveTitleString);
         break;
     case 0x22:
         if (!mpMemCard->IsAvailable()) {
-            usprintf(pString, "%s\\%s", getText(0x174), getText(0x19A));
+            usprintf(pString, "%s\\%s", getText(kOVLoadFailed), getText(kOVPulledOut));
         } else {
-            copyText(pString, getText(0x174));
+            copyText(pString, getText(kOVLoadFailed));
         }
         break;
     case 0x1D:
@@ -2007,31 +2008,31 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
     case 0x1F:
     case 0x20:
         MEM_fill(pString, 0, iNumberOfChars * 2);
-        formatText(pString, getText(0x17C), mActiveTitleString);
+        formatText(pString, getText(kOVMCLoading), mActiveTitleString);
         break;
     case 6:
         if (mpMemCard->IsRemovable()) {
-            formatText(pString, getText(0x1A0), mpMemCard->GetDevice() + 1);
+            formatText(pString, getText(kOVReadingCard), mpMemCard->GetDevice() + 1);
         } else {
-            copyText(pString, getText(0x1A1));
+            copyText(pString, getText(kOVReadingHardDrive));
         }
         break;
     case 9:
-        formatText(pString, getText(0x194), mActiveTitleString);
+        formatText(pString, getText(kOVOverWriteFile), mActiveTitleString);
         break;
     case 0x17:
-        formatText(pString, getText(0x15A), mActiveTitleString);
+        formatText(pString, getText(kOVDeleteFile), mActiveTitleString);
         break;
     case 0x18:
     case 0x19:
         MEM_fill(pString, 0, iNumberOfChars * 2);
-        formatText(pString, getText(0x15C), mActiveTitleString);
+        formatText(pString, getText(kOVDeleting), mActiveTitleString);
         break;
     case 0x1B:
         if (!mpMemCard->IsAvailable()) {
-            usprintf(pString, "%s\\%s", getText(0x159), getText(0x19A));
+            usprintf(pString, "%s\\%s", getText(kOVDeleteFailed), getText(kOVPulledOut));
         } else {
-            formatText(pString, getText(0x159), mpMemCard->GetDevice() + 1);
+            formatText(pString, getText(kOVDeleteFailed), mpMemCard->GetDevice() + 1);
         }
         break;
     }

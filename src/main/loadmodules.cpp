@@ -17,6 +17,7 @@
 #include "filesys.h"
 #include "string.h"
 #include "main/gamedata.h"
+#include "main/textids.h"
 #include "math/eamath.h"
 #include "ui/overlayman_callees.h"
 #include <stdio.h>
@@ -78,9 +79,9 @@ INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
 void formatLoadTime(int time, unsigned short* out)
 {
     if (time == 50000) {
-        formatText(out, LOCALE_getstr(getTexts(), 0x15D));
+        formatText(out, LOCALE_getstr(getTexts(), kOvDidNotFinish));
     } else if (time < 0) {
-        formatText(out, LOCALE_getstr(getTexts(), 0x18C));
+        formatText(out, LOCALE_getstr(getTexts(), kOvNotApplicable));
     } else if (time > 359999) {
         widenText(out, "59:59.99");
     } else {
@@ -424,7 +425,7 @@ void cFlakeSpinnerLoad::unknownSlot6()
         graphics->SetDrawLayer(9);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         if (UnknownB4 == 4) {
-            Font0.textShadowed(1.0f, 28.0f, 430.0f, LOCALE_getstr(getTexts(), 0x175));
+            Font0.textShadowed(1.0f, 28.0f, 430.0f, LOCALE_getstr(getTexts(), kOVLoading));
         }
         if (FadeAlpha > 0.0f) {
             graphics->SetDrawLayer(19);
@@ -1006,49 +1007,49 @@ void c1PTrackLoad::setupTexts()
     switch (mode) {
     case kGameModePracticeFreeride:
     case kGameModeLesson:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2B));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_practice));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE71));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_singleevent));
         break;
     case kGameModeDemo:
     case kGameModeTest:
         return;
     default:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2F));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_worldcircuit));
         break;
     }
     switch (mode) {
     case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
         break;
     case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE72));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_timedracesubheading));
         break;
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
         break;
     default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
         break;
     }
     copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(getLoadTrack())));
     int rider = gGameData.getRiderId(gGameData.getSlotId(0));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), 0x11D));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), 0x11F));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), 0x124));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), 0x11E));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), 0x121));
-    copyText(Texts[8], LOCALE_getstr(getTexts(), 0x120));
-    copyText(Texts[9], LOCALE_getstr(getTexts(), 0x123));
-    copyText(Texts[10], LOCALE_getstr(getTexts(), 0x11C));
+    copyText(Texts[3], LOCALE_getstr(getTexts(), kLOAD_difficulty));
+    copyText(Texts[4], LOCALE_getstr(getTexts(), kLOAD_location));
+    copyText(Texts[5], LOCALE_getstr(getTexts(), kLOAD_verticaldrop));
+    copyText(Texts[6], LOCALE_getstr(getTexts(), kLOAD_length));
+    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_rider));
+    copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_ranking));
+    copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
+    copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_currentmedal));
     copyText(Texts[11], gGameData.func_0016B330(getLoadTrack()));
     copyText(Texts[12], gGameData.func_0016B3F8(getLoadTrack()));
     copyText(Texts[13], gGameData.func_0016B4C0(getLoadTrack()));
@@ -1057,22 +1058,22 @@ void c1PTrackLoad::setupTexts()
     copyText(Texts[16], gGameData.getRankText(gGameData.getSlotId(0)));
     int level = getLevel(0);
     if (level == 6) {
-        formatText(Texts[17], LOCALE_getstr(getTexts(), 0xC9E));
+        formatText(Texts[17], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
     } else {
         usprintf(Texts[17], "%d", level + 1);
     }
     switch (gGameData.getMedal(mode, getLoadTrack())) {
     case 0:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), 0x12F));
+        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_gold_camelcaps));
         break;
     case 1:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), 0x135));
+        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_silver_camelcaps));
         break;
     case 2:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), 0x12C));
+        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_bronze_camelcaps));
         break;
     default:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), 0x132));
+        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_none_camelcaps));
         break;
     }
     Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Texts[0]));
@@ -1198,8 +1199,8 @@ void c1PTrackLoad::unknownSlot8()
     line.setSound(1);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
-        Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
+        Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), kLOAD_world));
+        Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), kLOAD_circuit));
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
@@ -1320,52 +1321,52 @@ void c2PTrackLoad::setupTexts()
     if (gGameData.Unknown3708 == 1) {
         mode = gGameData.Unknown3818;
     }
-    gTwoPlayerLoadTexts[0] = 0xE81;
-    gTwoPlayerLoadTexts[1] = 0xE82;
-    gTwoPlayerLoadTexts[2] = 0xE83;
-    gTwoPlayerLoadTexts[3] = 0xE84;
+    gTwoPlayerLoadTexts[0] = kLOAD_attribedging;
+    gTwoPlayerLoadTexts[1] = kLOAD_attribspeed;
+    gTwoPlayerLoadTexts[2] = kLOAD_attribstability;
+    gTwoPlayerLoadTexts[3] = kLOAD_attribtricks;
     switch (mode) {
     case kGameModePracticeFreeride:
     case kGameModeLesson:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2B));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_practice));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE71));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_singleevent));
         break;
     case kGameModeDemo:
     case kGameModeTest:
         return;
     default:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2F));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_worldcircuit));
         break;
     }
     switch (mode) {
     case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
         break;
     case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE72));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_timedracesubheading));
         break;
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
         break;
     default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
         break;
     }
     int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
     int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
     widenText(Texts[8], getRiderName(rider0));
     widenText(Texts[9], getRiderName(rider1));
-    copyText(Texts[2], LOCALE_getstr(getTexts(), 0x120));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), 0x123));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), kLOAD_ranking));
+    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
     copyText(Texts[3], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[0]));
     copyText(Texts[4], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[1]));
     copyText(Texts[5], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[2]));
@@ -1375,12 +1376,12 @@ void c2PTrackLoad::setupTexts()
     int level0 = getLevel(0);
     int level1 = getLevel(1);
     if (level0 == 6) {
-        formatText(Texts[12], LOCALE_getstr(getTexts(), 0xC9E));
+        formatText(Texts[12], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
     } else {
         usprintf(Texts[12], "%d", level0 + 1);
     }
     if (level1 == 6) {
-        formatText(Texts[13], LOCALE_getstr(getTexts(), 0xC9E));
+        formatText(Texts[13], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
     } else {
         usprintf(Texts[13], "%d", level1 + 1);
     }
@@ -1594,53 +1595,53 @@ void c1PFELoad::setupTexts()
     tRiderResult* record = getRecord(0);
     switch (getMode(&gGameData.Roster)) {
     case kGameModePracticeFreeride:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_FreerideSummary));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7E));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_SingleEventSummary));
         break;
     case kGameModeCircuitRace:
     case kGameModeCircuitShowoff:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7F));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_WorldCircuitSummary));
         break;
     }
     switch (gGameData.Roster.Mode) {
     case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
         break;
     case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE72));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_timedracesubheading));
         break;
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
         break;
     default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
         break;
     }
     copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), 0x125));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), 0x126));
-    copyText(Texts[8], LOCALE_getstr(getTexts(), 0x127));
-    copyText(Texts[9], LOCALE_getstr(getTexts(), 0x128));
-    copyText(Texts[10], LOCALE_getstr(getTexts(), 0x129));
-    copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
-    copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
+    copyText(Texts[3], LOCALE_getstr(getTexts(), kLOAD_rider));
+    copyText(Texts[5], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
+    copyText(Texts[4], LOCALE_getstr(getTexts(), kLOAD_ranking));
+    copyText(Texts[6], LOCALE_getstr(getTexts(), kLOAD_knockdowns));
+    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_wipeouts));
+    copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_tricks));
+    copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_ubertricks));
+    copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_longestair));
+    copyText(Texts[11], LOCALE_getstr(getTexts(), kLOAD_longestgrab));
+    copyText(Texts[12], LOCALE_getstr(getTexts(), kLOAD_longestrail));
     widenText(Texts[13], getRiderName(rider));
     copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
-        formatText(Texts[15], LOCALE_getstr(getTexts(), 0xC9E));
+        formatText(Texts[15], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
     } else {
         usprintf(Texts[15], "%d", level0 + 1);
     }
@@ -1850,49 +1851,49 @@ void c2PFELoad::setupTexts()
     tRiderResult* record1 = getRecord(1);
     switch (getMode(&gGameData.Roster)) {
     case kGameModePracticeFreeride:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_FreerideSummary));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7E));
+        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_SingleEventSummary));
         break;
     }
     switch (gGameData.Roster.Mode) {
     case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
         break;
     case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
         break;
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
         break;
     default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
+        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
         break;
     }
     copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), 0x125));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), 0x126));
-    copyText(Texts[8], LOCALE_getstr(getTexts(), 0x127));
-    copyText(Texts[9], LOCALE_getstr(getTexts(), 0x128));
-    copyText(Texts[10], LOCALE_getstr(getTexts(), 0x129));
-    copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
-    copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
+    copyText(Texts[3], LOCALE_getstr(getTexts(), kLOAD_rider));
+    copyText(Texts[4], LOCALE_getstr(getTexts(), kLOAD_ranking));
+    copyText(Texts[5], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
+    copyText(Texts[6], LOCALE_getstr(getTexts(), kLOAD_knockdowns));
+    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_wipeouts));
+    copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_tricks));
+    copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_ubertricks));
+    copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_longestair));
+    copyText(Texts[11], LOCALE_getstr(getTexts(), kLOAD_longestgrab));
+    copyText(Texts[12], LOCALE_getstr(getTexts(), kLOAD_longestrail));
     widenText(Texts[13], getRiderName(rider0));
     copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
-        formatText(Texts[15], LOCALE_getstr(getTexts(), 0xC9E));
+        formatText(Texts[15], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
     } else {
         usprintf(Texts[15], "%d", level0 + 1);
     }
@@ -1907,7 +1908,7 @@ void c2PFELoad::setupTexts()
     copyText(Texts[24], gGameData.getRankText(gGameData.getSlotId(1)));
     int level1 = getLevel(1);
     if (level1 == 6) {
-        formatText(Texts[25], LOCALE_getstr(getTexts(), 0xC9E));
+        formatText(Texts[25], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
     } else {
         usprintf(Texts[25], "%d", level1 + 1);
     }
@@ -2070,7 +2071,7 @@ INCLUDE_ASM("main/loadmodules", setupTexts__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::setupTexts()
 {
-    copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE30));
+    copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_hints));
     if (Unknown1E64) {
         do {
             Unknown1B4C = BXrand() % 19;
@@ -2088,8 +2089,8 @@ void cFELoadFromQuit::setupTexts()
         }
     }
     Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Texts[0]));
-    Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF)));
-    Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00)));
+    Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + kHint00_title)));
+    Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + kHint00_text)));
 }
 #endif
 
@@ -2143,12 +2144,12 @@ void cFELoadFromQuit::unknownSlot8()
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.2f, 30.0f, 27.0f, Texts[0]);
         float x = 320.0f;
-        float left = 620.0f - Font0.textExtent(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 0, 1.2f);
+        float left = 620.0f - Font0.textExtent(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + kHint00_title), 0, 1.2f);
         if (left < 320.0f) {
             x = left;
         }
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        Font0.text(x, 127.0f, LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 1.2f);
+        Font0.text(x, 127.0f, LOCALE_getstr(getTexts(), Unknown1B4C * 2 + kHint00_title), 1.2f);
         cTextBlock& message = Unknown6DC;
         message.setFont(&Font0);
         message.init();
@@ -2156,7 +2157,7 @@ void cFELoadFromQuit::unknownSlot8()
         message.HasShadow = 0;
         message.setScale(1.07f, 1.07f);
         message.setRect(320.0f, 205.0f, 280.0f, 320.0f);
-        message.addText(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00));
+        message.addText(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + kHint00_text));
         message.wrapText(0);
         message.HasShadow = 0;
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -2223,7 +2224,7 @@ INCLUDE_ASM("main/loadmodules", setupTexts__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::setupTexts()
 {
-    copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE80));
+    copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_TitleTrickTutorial));
 }
 #endif
 
@@ -2270,38 +2271,38 @@ void cTrickTutorialLoad::unknownSlot8()
         Font1.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         if (gGameData.Options.Settings.PadConfigs[0] == 0) {
-            Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD28), 1.0f);
+            Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), kLoadScr_controldefault), 1.0f);
         } else {
-            Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD29), 1.0f);
+            Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), kLoadScr_controladvanced), 1.0f);
         }
         if (gGameData.Options.Settings.PadConfigs[0] == 0) {
-            Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), 0xC7C), 1.0f);
-            Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), 0xC7D), 1.0f);
-            Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), 0xC7E), 1.0f);
-            Font0.righttext(160.0f, 214.0f, LOCALE_getstr(getTexts(), 0xC7F), 1.0f);
-            Font0.righttext(130.0f, 245.0f, LOCALE_getstr(getTexts(), 0xC80), 0.85f);
-            Font0.righttext(130.0f, 295.0f, LOCALE_getstr(getTexts(), 0xC82), 1.0f);
-            Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), 0xDE2), 1.0f);
+            Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), kLD_DC_ud1), 1.0f);
+            Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), kLD_DC_ud2), 1.0f);
+            Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), kLD_DC_lr1), 1.0f);
+            Font0.righttext(160.0f, 214.0f, LOCALE_getstr(getTexts(), kLD_DC_lr2), 1.0f);
+            Font0.righttext(130.0f, 245.0f, LOCALE_getstr(getTexts(), kLD_DC_la_ud1), 0.85f);
+            Font0.righttext(130.0f, 295.0f, LOCALE_getstr(getTexts(), kLD_DC_la_lr1), 1.0f);
+            Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttonnofunction), 1.0f);
         } else {
-            Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), 0xC84), 1.0f);
-            Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), 0xC85), 1.0f);
-            Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), 0xC86), 1.0f);
-            Font0.righttext(160.0f, 214.0f, LOCALE_getstr(getTexts(), 0xC87), 1.0f);
-            Font0.righttext(130.0f, 245.0f, LOCALE_getstr(getTexts(), 0xC88), 0.85f);
-            Font0.righttext(130.0f, 259.0f, LOCALE_getstr(getTexts(), 0xC81), 0.85f);
-            Font0.righttext(130.0f, 295.0f, LOCALE_getstr(getTexts(), 0xC89), 1.0f);
-            Font0.righttext(130.0f, 309.0f, LOCALE_getstr(getTexts(), 0xC83), 1.0f);
-            Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), 0xC8E), 1.0f);
+            Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), kLD_PRO_ud1), 1.0f);
+            Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), kLD_PRO_ud2), 1.0f);
+            Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), kLD_PRO_lr1), 1.0f);
+            Font0.righttext(160.0f, 214.0f, LOCALE_getstr(getTexts(), kLD_PRO_lr2), 1.0f);
+            Font0.righttext(130.0f, 245.0f, LOCALE_getstr(getTexts(), kLD_PRO_la_ud1), 0.85f);
+            Font0.righttext(130.0f, 259.0f, LOCALE_getstr(getTexts(), kLD_DC_la_ud2), 0.85f);
+            Font0.righttext(130.0f, 295.0f, LOCALE_getstr(getTexts(), kLD_PRO_la_lr1), 1.0f);
+            Font0.righttext(130.0f, 309.0f, LOCALE_getstr(getTexts(), kLD_DC_la_lr2), 1.0f);
+            Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttontri), 1.0f);
         }
         drawPictureScaled(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
         drawPictureScaled(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
-        Font0.text(190.0f, 125.0f, LOCALE_getstr(getTexts(), 0xC8D), 1.0f);
-        Font0.text(360.0f, 125.0f, LOCALE_getstr(getTexts(), 0xC8D), 1.0f);
-        Font0.righttext(310.0f, 320.0f, LOCALE_getstr(getTexts(), 0xC8B), 1.0f);
-        Font0.text(330.0f, 320.0f, LOCALE_getstr(getTexts(), 0xC8C), 1.0f);
-        Font0.text(470.0f, 228.0f, LOCALE_getstr(getTexts(), 0xC90), 1.0f);
-        Font0.text(470.0f, 253.0f, LOCALE_getstr(getTexts(), 0xC91), 0.85f);
-        Font0.text(470.0f, 290.0f, LOCALE_getstr(getTexts(), 0xC8A), 1.0f);
+        Font0.text(190.0f, 125.0f, LOCALE_getstr(getTexts(), kLD_DC_trigger), 1.0f);
+        Font0.text(360.0f, 125.0f, LOCALE_getstr(getTexts(), kLD_DC_trigger), 1.0f);
+        Font0.righttext(310.0f, 320.0f, LOCALE_getstr(getTexts(), kLD_DC_select), 1.0f);
+        Font0.text(330.0f, 320.0f, LOCALE_getstr(getTexts(), kLD_DC_start), 1.0f);
+        Font0.text(470.0f, 228.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttoncross), 1.0f);
+        Font0.text(470.0f, 253.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttonsquare), 0.85f);
+        Font0.text(470.0f, 290.0f, LOCALE_getstr(getTexts(), kLD_DC_ra), 1.0f);
     }
 }
 #endif
@@ -2390,20 +2391,20 @@ void cRiderRankingLoad::setupTexts()
             }
         }
     }
-    copyText(Text0, LOCALE_getstr(getTexts(), 0xD2A));
-    copyText(Text1, LOCALE_getstr(getTexts(), 0xD2B));
-    copyText(Text2, LOCALE_getstr(getTexts(), 0xD2C));
+    copyText(Text0, LOCALE_getstr(getTexts(), kLoadBoard_congrats));
+    copyText(Text1, LOCALE_getstr(getTexts(), kLoadBoard_newmsg));
+    copyText(Text2, LOCALE_getstr(getTexts(), kLoadBoard_titlerank));
     copyText(Text3, gGameData.getRankText(gGameData.getSlotId(0)));
-    copyText(Text4, LOCALE_getstr(getTexts(), 0xD2D));
+    copyText(Text4, LOCALE_getstr(getTexts(), kLoadBoard_titleboard));
     const tBoardInfo* info = &gBoardInfo[rider][board];
     widenText(Text5, info->Unknown00);
-    copyText(Text6, LOCALE_getstr(getTexts(), 0xD2E));
+    copyText(Text6, LOCALE_getstr(getTexts(), kLoadBoard_titleboardtype));
     if (info->Unknown08 == 0) {
-        copyText(Text7, LOCALE_getstr(getTexts(), 0x81));
+        copyText(Text7, LOCALE_getstr(getTexts(), kFEBX));
     } else if (info->Unknown08 == 1) {
-        copyText(Text7, LOCALE_getstr(getTexts(), 0xB9));
+        copyText(Text7, LOCALE_getstr(getTexts(), kFEFreestyle));
     } else if (info->Unknown08 == 2) {
-        copyText(Text7, LOCALE_getstr(getTexts(), 0x79));
+        copyText(Text7, LOCALE_getstr(getTexts(), kFEAlpine));
     }
     Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Text0));
     Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(Text1));
@@ -2464,8 +2465,8 @@ void cRiderRankingLoad::unknownSlot8()
     if (UnknownB4 == 4) {
         graphics->SetDrawLayer(10);
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
-        Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
+        Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), kLOAD_world));
+        Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), kLOAD_circuit));
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         title.drawTyped(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
         cTextBlock message;

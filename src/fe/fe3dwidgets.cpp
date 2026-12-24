@@ -18,6 +18,7 @@
 #include "bx/appman.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
+#include "main/textids.h"
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include <string.h>
@@ -963,7 +964,7 @@ void cFE3DWNameEntry::renderText()
             float scale = TextScale * kNameEntryLastCellScale;
             float textY = y + font->MaxCharHeight * (TextScale - kNameEntryLastCellScale) * 0.5f;
             font->textCentred(scale, x, textY,
-                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x112));
+                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kHSButtonEnd));
         } else if (text[0] == 'd') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;
