@@ -3,14 +3,13 @@
 
 #include "_Unknown/tu_00150670.h"
 #include "ai/boarderhandler.h"
+#include "replay/frame.h"
 #include "replay/recordheader.h"
 
 class cBxReplayFrame;
 class cInput;
 class cPadDevice;
 class cReplayCache;
-class cUnknown193118;
-class cUnknown193A78;
 union tComputerInput;
 
 class cPlayerState : public cReplayRecordHeader {
@@ -29,11 +28,58 @@ public:
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float amount);
-    virtual void func_00122D90(int value);
-    virtual void func_00122D88(float value);
-    virtual void func_00122D80(float value);
-    virtual void func_00122D70();
-    virtual void func_00122D68();
+    cInput* getInput() { return Unknown870; }
+    virtual void func_00122D90(int value)
+    {
+        if (Unknown87C) {
+            Unknown87C->func_00193370(value);
+        }
+    }
+    virtual void func_00122D88(float value)
+    {
+        if (Unknown87C) {
+            cUnknown193A78* slot = Unknown87C->Unknown04;
+            if (slot && value != 0.0f) {
+                slot->Unknown0C = value;
+            }
+        }
+    }
+    virtual void func_00122D80(float value)
+    {
+        if (Unknown87C) {
+            cUnknown193A78* slot = Unknown87C->Unknown04;
+            if (slot && value != 0.0f) {
+                slot->Unknown10 = value;
+            }
+        }
+    }
+    virtual void func_00122D70()
+    {
+        if (Unknown87C) {
+            Unknown87C->func_00193448();
+        }
+    }
+    virtual void func_00122D68()
+    {
+        if (Unknown87C) {
+            Unknown87C->func_001932E8();
+        }
+    }
+    bool func_00153558(int index)
+    {
+        if (Unknown87C) {
+            cUnknown193A78* slot = Unknown87C->Unknown08[index];
+            return slot && slot->Unknown00;
+        }
+        return false;
+    }
+    cUnknown193A78* func_00153538(int index)
+    {
+        if (Unknown87C) {
+            return Unknown87C->Unknown08[index];
+        }
+        return 0;
+    }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     // Whether an event of the type lies on the AI path up to this far ahead of the rider.
@@ -42,9 +88,6 @@ public:
     void setInput(cInput* input);
     // Descriptive name: speeds the player up a little by how far behind the rider he is tied to he is.
     void updateSpeedScale();
-    cUnknown193A78* func_00153538(int index);
-    bool func_00153558(int index);
-    cInput* getInput();
 
     /* 0x870 */ cInput* Unknown870;
     /* 0x874 */ cUnknown150A70* Unknown874;
