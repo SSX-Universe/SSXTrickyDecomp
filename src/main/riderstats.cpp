@@ -1,9 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
-#include "ai/ai.h"
+#include "bx/appman.h"
 #include "math/eamath.h"
 #include "bx/bxutil.h"
 #include "ui/overlayman_callees.h"
@@ -1059,11 +1057,3 @@ int cGameData::func_0016B8E0(int course)
 #endif
 
 INCLUDE_ASM("main/riderstats", func_0016B960__FPv);
-
-INCLUDE_RODATA("main/riderstats", D_0037ECE0);
-
-INCLUDE_RODATA("main/riderstats", kNumRaceVenues);
-
-INCLUDE_RODATA("main/riderstats", kNumShowoffVenues);
-
-INCLUDE_RODATA("main/riderstats", kNumVenues);

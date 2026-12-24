@@ -30,6 +30,12 @@ tVenue getRaceVenue(int index); // entries of three tables, -1 when out of range
 tVenue getShowoffVenue(int index);
 // Descriptive name: the venue at a place in the list of all venues.
 tVenue getVenue(int index);
+// Descriptive name: How many venues getRaceVenue can give.
+extern const int kNumRaceVenues;
+// Descriptive name: How many venues getShowoffVenue can give.
+extern const int kNumShowoffVenues;
+// Descriptive name: How many venues getVenue can give.
+extern const int kNumVenues;
 
 // Descriptive name: Set when prize 6 was given.
 extern bool gPrize6Given;

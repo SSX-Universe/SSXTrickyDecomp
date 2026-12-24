@@ -293,3 +293,9 @@ ai/cmpturn
 ai/boardersound
 ai/airpredictor
 camera/camdata
+ai/trickinfo
+ai/trickdefs
+ai/player
+object/rollermodifier
+main/riderstats
+object/counternode

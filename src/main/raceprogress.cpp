@@ -75,6 +75,10 @@ tVenue getVenue(int index)
     }
     return kVenues[index];
 }
+
+const int kNumRaceVenues = 8;
+const int kNumShowoffVenues = 8;
+const int kNumVenues = 10;
 #endif
 
 INCLUDE_ASM("main/raceprogress", findRaceOrder__FiPi);

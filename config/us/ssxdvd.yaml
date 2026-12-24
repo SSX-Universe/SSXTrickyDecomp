@@ -712,6 +712,8 @@ segments:
       - [0x26f3e0, .rodata, main/lessonman]
       - [0x270028, .rodata, intersect/overlapman]
       - [0x2700a0, .rodata, ai/player]
+      - [0x270910, .rodata, object/rollermodifier]
+      - [0x270950, .rodata, ai/trickdefs]
       - [0x270a50, .rodata, ai/trickinfo]
       - [0x271180, .rodata, ai/ridermetrix]
       - [0x272790, .rodata, ai/boardersequence]
@@ -720,7 +722,7 @@ segments:
       - [0x27b748, .rodata, main/gamedatarecords]
       - [0x27b7d8, .rodata, main/raceopening]
       - [0x27ed10, .rodata, main/riderstats]
-      - [0x27fd30, .rodata, main/raceprogress]
+      - [0x27fd20, .rodata, main/raceprogress]
       - [0x27fe50, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x27fe60, .rodata, camera/camanimation]
       - [0x280538, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't

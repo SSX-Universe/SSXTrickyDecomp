@@ -1,7 +1,14 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#include "ai/boardercache.h"
+#include "ai/aimanager.h"
+#include "object/railmannode.h"
+#include "object/scriptnode.h"
 #include "ai/trickname.h"
 #include "filesys_internal.h"
+
 // Descriptive name: The path "data/tutorial/trickdef.dat".
 extern char kTrickDefFilename[]; // data/tutorial/trickdef.dat
 // Descriptive name: Set while the trick definition file is loaded.

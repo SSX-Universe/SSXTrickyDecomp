@@ -56,3 +56,4 @@ gamesock/string_ GetLine__7CStringR7CStringb
 snd/cmn/smemman SNDMEMI_allocz__Fi
 util/huffread HUFF_decompress__FPUcT0
 fe/fe3dstatemcoverlay showMessage__17cFEStateMCOverlayPCUs
+object/rollermodifier stepMotion__10cRigidBodyfRC8t4VectorT2

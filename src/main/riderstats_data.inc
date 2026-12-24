@@ -1,6 +1,5 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
-#include "ai/ai.h"
 #include "main/gamedata.h"
 #include "main/riderstats.h"
 
