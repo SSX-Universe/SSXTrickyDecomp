@@ -14,7 +14,7 @@
 #include "math/eamath.h"
 #include "ai/ai.h"
 #include "main/memcard.h"
-#include "render/lightman.h"
+#include "render/lightmangeneric.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
 #include "render/ps2drawstate.h"
