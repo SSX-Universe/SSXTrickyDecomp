@@ -221,10 +221,10 @@ INCLUDE_ASM("ai/boardercontrol", playJumpAnim__8cBoarder);
 void cBoarder::playJumpAnim()
 {
     switch (RailslideMode) {
-    case 4:
+    case kRSM_BS:
         RiderAnim.play(kAID_RSA_INTOBSAIR, 0, PLAY_FROM_START);
         break;
-    case 3:
+    case kRSM_FS:
         RiderAnim.play(kAID_RSA_INTOFSAIR, 0, PLAY_FROM_START);
         break;
     default:

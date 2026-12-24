@@ -91,6 +91,32 @@ enum tTweenRepeat {
     kTweenRepeat_BackAndForth = 2
 };
 
+// Descriptive names: the sounds of the front end's widgets (their Sounds), then those the options screen plays for its entries.
+enum tFrontEndSound {
+    kFESound_None = -1,
+    // The menus in front of the stage: mode, character and venue.
+    kFESound_StageMove = 0,
+    kFESound_StageSelect = 1,
+    kFESound_StageBack = 2,
+    kFESound_StageRefused = 3,
+    // The other menus.
+    kFESound_Move = 4,
+    kFESound_Select = 5,
+    kFESound_Back = 6,
+    kFESound_Refused = 7,
+    // The table of letters.
+    kFESound_LetterMove = 12,
+    kFESound_LetterChosen = 13,
+    kFESound_SpeakerMode = 16,
+    kFESound_SoundPreset = 17,
+    kFESound_MasterVolume = 18,
+    kFESound_MCSpeechVolume = 19,
+    kFESound_CharacterSpeechVolume = 21,
+    kFESound_SFXVolume = 22,
+    kFESound_ArcadeSFX = 23,
+    kFESound_MusicVolume = 24,
+};
+
 // Base of the front end's 3D things: a place, a colour, and a tween that changes one of them over some frames.
 class cFE3DThing : public cListNode {
 public:

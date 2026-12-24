@@ -79,7 +79,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
             float x = getComponent(targets[Values->Target].Direction, 0);
             float y = getComponent(targets[Values->Target].Direction, 1);
             float z = getComponent(targets[Values->Target].Direction, 2);
-            float slope = 3.1415927f / 2.0f - EA::Math::fATan2(EA::Math::fSqrt(x * x + y * y), z);
+            float slope = EA::Math::kPi / 2.0f - EA::Math::fATan2(EA::Math::fSqrt(x * x + y * y), z);
             slope /= z < 0.0f ? Values->DownhillDivisor : Values->UphillDivisor;
             pitch += slope;
             if (Values->LimitsPitch) {
@@ -112,7 +112,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         rotation = t3Matrix::Identity;
         float yaw = Values->Yaw;
         if (Values->MirrorsForGoofy && targets[Values->Target].Boarder->Entry->IsGoofy) {
-            yaw = angleDifference(3.1415927f, yaw) + 3.1415927f;
+            yaw = angleDifference(EA::Math::kPi, yaw) + EA::Math::kPi;
         }
         if (Values->TurnsWithTarget && Values->FollowsTarget && targets[Values->Target].Boarder) {
             const tCamTarget& target = targets[Values->Target];
@@ -125,7 +125,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
             }
             yaw += turn;
             if (yaw < 0.0f) {
-                yaw += 6.2831855f;
+                yaw += 2.0f * EA::Math::kPi;
             }
             follows = 1;
         }

@@ -11,9 +11,9 @@
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
 // Descriptive name: copies "REP", the replays' part of a file name.
-void copyReplayFileName(char* dest, int size); // copies "REP" (the replay file name part)
+void copyReplayFileName(char* dest, int size);
 // Descriptive name: copies "SET", the settings' part of a file name.
-void copySettingsFileName(char* dest, int size); // copies "SET" (the settings file name part)
+void copySettingsFileName(char* dest, int size);
 
 class cMemCard {
 public:
@@ -370,7 +370,7 @@ public:
     /* 0x010 */ int mCanSaveTo; // what the selected slot can be used for
     /* 0x014 */ int mCanLoadFrom;
     /* 0x018 */ int mCanDelete;
-    /* 0x01C */ int Unknown1C;
+    /* 0x01C */ int mCanCancel;
     /* 0x020 */ bool mSaved;
     /* 0x024 */ int mSavedSize;
     /* 0x028 */ int mLoadedSize;

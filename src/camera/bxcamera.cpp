@@ -435,8 +435,8 @@ void cBxCamera::moveView()
                 pushOffGround(&Shot.Position, &WantedShot.TargetDirection, 50.0f);
             }
             if (angleDifference(WantedShot.Yaw, WantedShot.PlaceYaw) < 0.0f) {
-                WantedShot.Yaw = angleDifference(WantedShot.Yaw + 3.1415927f, 0.0f);
-                WantedShot.Pitch = angleDifference(3.1415927f, WantedShot.Pitch);
+                WantedShot.Yaw = angleDifference(WantedShot.Yaw + EA::Math::kPi, 0.0f);
+                WantedShot.Pitch = angleDifference(EA::Math::kPi, WantedShot.Pitch);
             }
         }
         if (StillFrames == 3) {
@@ -450,8 +450,8 @@ void cBxCamera::moveView()
         WantedShot.Restart = CAMSHOT_UNSET;
         if (WantedShot.HasTargetDirection) {
             if (angleDifference(WantedShot.Yaw, WantedShot.PlaceYaw) < 0.0f) {
-                WantedShot.Yaw = angleDifference(WantedShot.Yaw + 3.1415927f, 0.0f);
-                WantedShot.Pitch = angleDifference(3.1415927f, WantedShot.Pitch);
+                WantedShot.Yaw = angleDifference(WantedShot.Yaw + EA::Math::kPi, 0.0f);
+                WantedShot.Pitch = angleDifference(EA::Math::kPi, WantedShot.Pitch);
             }
         }
         if (StillFrames == 3) {
@@ -664,9 +664,9 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
     float turn = angleDifference(secondData->Values->Yaw, firstData->Values->Yaw);
     if (arg) {
         if (turn < 0.0f) {
-            turn += 6.2831855f;
+            turn += 2.0f * EA::Math::kPi;
         } else {
-            turn += -6.2831855f;
+            turn += -2.0f * EA::Math::kPi;
         }
     }
     turn = firstData->Values->Yaw + turn * amount;

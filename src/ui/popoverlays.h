@@ -150,8 +150,8 @@ public:
     /* 0x448 */ float TimeLeft;
 };
 
-// Descriptive name: The text ids of the four stats' titles.
-extern int gStatTitleIds[4]; // pictures
+// Descriptive name: the text ids of the four stats' titles.
+extern int gStatTitleIds[4];
 
 // The screen that offers the next venue (RTTI name: the string "23cSelectNextVenueOverlay" in the type-info
 // function at 0x1BE088, which calls cSaveOverlay's). The backdrop is at 0x570.

@@ -68,7 +68,7 @@ public:
     void drawBox(int flags, float x, float y, float width, float height);
     // Descriptive name: Sets the message with its two lines and its prompts.
     void setMessage(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
-                       const unsigned short* prompt1, const unsigned short* prompt2);
+                    const unsigned short* prompt1, const unsigned short* prompt2);
     // Descriptive name: Draws the message set with setMessage and its prompts.
     void drawPromptMessage();
     // Draws a column of texts under a title (either may be missing). align: 1 right, 4 centred, 2 above y, 8 centred

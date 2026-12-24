@@ -220,7 +220,7 @@ void cSkyBoxObjNode::render()
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets that are drawn, in order
+int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets (tBucket) that are drawn, in order
 
 INCLUDE_ASM("object/objnodes", _GLOBAL_$I$renderBuckets__FP5cGame);
 

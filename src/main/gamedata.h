@@ -35,27 +35,28 @@ public:
 
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
-    // Descriptive name: The rider's sixteen abilities, 0 to 255.
-    /* 0x0E */ unsigned char Stats[0x10]; // the rider's sixteen values (percent of 255)
+    // Descriptive name: the rider's sixteen abilities, 0 to 255.
+    /* 0x0E */ unsigned char Stats[0x10];
     // Descriptive name: The rider's weight, from which getMass works out the mass.
     /* 0x1E */ unsigned char Weight;
     /* 0x1F */ char Unknown1F;
-    // Descriptive name: What the rider thinks of each of the riders at the start.
-    /* 0x20 */ tOpinion Opinions[6]; // one per rider
+    // Descriptive name: what the rider thinks of each of the riders at the start.
+    /* 0x20 */ tOpinion Opinions[6];
     // Descriptive name: Which rider it is.
     /* 0x38 */ tRiderId Rider;
     /* 0x3C */ tRiderId AnimRider;
-    // Descriptive name: Whether the rider stands goofy.
-    /* 0x40 */ bool IsGoofy; // rides with the right foot in front, so starts with IsRidingFakie set
+    // Descriptive name: rides with the right foot in front, so starts with IsRidingFakie set.
+    /* 0x40 */ bool IsGoofy;
     // Descriptive name: The kind of the rider's board.
     /* 0x44 */ tBoardKind BoardKind;
-    /* 0x48 */ tEntryValue BoardTexture; // which of the rider's models and textures to load: the board's
+    // Which of its files each of these is loaded from.
+    /* 0x48 */ tEntryValue BoardTexture;
     /* 0x4C */ tEntryValue SuitTexture;
-    /* 0x50 */ tEntryValue BodyModel; // the character's
-    /* 0x54 */ tEntryValue HeadTexture; // the board's
-    /* 0x58 */ tEntryValue HeadModel; // the character's
-    // Descriptive name: Which of the sets of trick inputs in kTrickInputs the rider uses.
-    /* 0x5C */ tEntryValue TrickSet; // an index into kTrickInputs (0x2D0 bytes each)
+    /* 0x50 */ tEntryValue BodyModel;
+    /* 0x54 */ tEntryValue HeadTexture;
+    /* 0x58 */ tEntryValue HeadModel;
+    // Descriptive name: which of the sets of trick inputs in kTrickInputs the rider uses.
+    /* 0x5C */ tEntryValue TrickSet;
     // Descriptive name: The scale the rider's model and spheres are drawn and tested with.
     /* 0x60 */ float Scale;
     // Descriptive name: The number of the rider's voice for the speech.
@@ -66,12 +67,12 @@ public:
     /* 0x67 */ signed char Unknown67;
     /* 0x68 */ signed char Slot; // descriptive name: the number of the player's slot, -1 for none
     /* 0x69 */ char Unknown69[3];
-    // Descriptive name: The number of the button map file the player's pad is set up from.
-    /* 0x6C */ int PadConfig; // the number of the button map file the player's pad is set up from
+    // Descriptive name: the number of the button map file the player's pad is set up from.
+    /* 0x6C */ int PadConfig;
     // Descriptive name: What the boost power bar holds at the start of the race.
     /* 0x70 */ float StartBoost;
-    // Descriptive name: The player's rank, 0 to 9.
-    /* 0x74 */ int Rank; // 0-9; getTrickGrade picks its thresholds by it
+    // Descriptive name: the player's rank, 0 to 9. getTrickGrade picks its thresholds by it.
+    /* 0x74 */ int Rank;
     /* 0x78 */ bool WalksWithoutBoard;
     /* 0x7C */ bool Unknown7C;
     /* 0x80 */ tEntryValue CheatCharacter;
@@ -112,10 +113,10 @@ public:
 // Descriptive name: One line of a course's table of records.
 class tRecordEntry {
 public:
-    // Descriptive name: The name of the player who holds the record.
-    /* 0x00 */ char Name[0xC]; // a name
-    // Descriptive name: The rider the record was made with.
-    /* 0x0C */ int Rider; // an index into gRiderRecords
+    // Descriptive name: the name of the player who holds the record.
+    /* 0x00 */ char Name[0xC];
+    // Descriptive name: the rider the record was made with.
+    /* 0x0C */ int Rider;
     // Descriptive name: The record itself: a time or a number of points.
     /* 0x10 */ int Value;
 };
@@ -124,7 +125,7 @@ public:
 class tRecordTable {
 public:
     // Descriptive name: sets up a course's table of bests with random riders and no values.
-    void init(int highestIsBest, bool areTimes, int count); // empties the entries, with random riders
+    void init(int highestIsBest, bool areTimes, int count);
 
     /* 0x00 */ tRecordEntry Entries[5];
     /* 0x64 */ int Count;
@@ -253,13 +254,13 @@ struct tGameSettings {
     // Descriptive name: The television format the picture is shown in.
     /* 0x2C */ int DisplayFormat;
     /* 0x30 */ int SplitMode;
-    // Descriptive name: The number of the button map file of each player.
-    /* 0x34 */ int PadConfigs[4]; // one per player (copied to the player's slot)
+    // Descriptive name: the number of the button map file of each player.
+    /* 0x34 */ int PadConfigs[4];
     /* 0x44 */ int Unknown1694;
     /* 0x48 */ int Unknown1698;
     /* 0x4C */ int AutoLoad;
-    // Descriptive name: The number of the camera each view uses.
-    /* 0x50 */ int Cameras[2]; // per view: the camera (getViewNumber)
+    // Descriptive name: the number of the camera each view uses.
+    /* 0x50 */ int Cameras[2];
     /* 0x58 */ int HUDDetail;
     // SSX 3 name (iBrightness): The brightness the player set, less a half.
     /* 0x5C */ float Brightness; // the filter brightness less 0.5
@@ -289,10 +290,10 @@ public:
     /* 0x1628 */ char PlayerNames[4][10];
     // Descriptive name: The settings of the options menus.
     /* 0x1650 */ tGameSettings Settings;
-    // Descriptive name: The records of each course, three tables for each.
-    /* 0x16BC */ tCourseRecords CourseRecords[13]; // table + 0x16C4
-    // Descriptive name: The checksum of the saved options, taken with this word zero.
-    /* 0x27CC */ int Checksum; // set to the result of MEM_checksum over the block (a checksum); table + 0x27D4
+    // Descriptive name: the records of each course, three tables for each.
+    /* 0x16BC */ tCourseRecords CourseRecords[13];
+    // Descriptive name: the checksum of the saved options, taken with this word zero.
+    /* 0x27CC */ int Checksum;
     /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
 };
 
@@ -325,8 +326,13 @@ public:
     tEntryValue getHeadModelId(int rider, int outfit);
 };
 
-// Descriptive name: which of the three races against the rivals is next.
-enum tRivalRace { RIVAL_RACE_FIRST, RIVAL_RACE_SECOND, RIVAL_RACE_LAST, RIVAL_RACE_NONE };
+// The heats of a circuit race, after the game's titles for them (kOvNextRaceQuarterFinal and on).
+enum tHeat {
+    kHeat_QuarterFinal = 0,
+    kHeat_SemiFinal = 1,
+    kHeat_Final = 2,
+    kHeat_None = 3 // a single event
+};
 
 // Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at
 // 0x264EB0, ahead of the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a
@@ -347,7 +353,7 @@ public:
     ~cWorldCircuit();
     // Descriptive name: points at the player's slot, the options, the roster and the results.
     void init(tPlayerSlot* slot);
-    // Descriptive name: goes back to the first rival race.
+    // Descriptive name: goes back to the first heat.
     void resetRivalRace();
     // Descriptive name: goes back to the first heat, as resetRivalRace.
     void restartHeats();
@@ -375,11 +381,12 @@ public:
     // Descriptive name: fills in how each rider of the roster gets on with the others, with the values kept from the
     // last heat.
     void setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots);
-    // Descriptive name: gives the prizes for a medal and for what is complete now.
-    void addPrizes(int before, int after, int medal); // gives the prizes for the points before and after the race
+    // Descriptive name: gives the prizes for a medal, for the points before and after the race, and for what is
+    // complete now.
+    void addPrizes(int before, int after, int medal);
     void givePrizes(int before, int after, int medal); // descriptive name
     // Descriptive name: fills a roster entry: the player's own or a rival's.
-    void setupEntry(int index, int rider); // fills an entry of the roster in for a rider
+    void setupEntry(int index, int rider);
     // Descriptive name: sets the roster up for a showoff, with the player alone.
     void setupShowoff();
 
@@ -387,7 +394,7 @@ public:
     /* 0x08 */ tRaceRoster* Roster;
     /* 0x0C */ tRaceResults* Results; // descriptive name
     /* 0x10 */ tPlayerSlot* Slot;
-    /* 0x14 */ tRivalRace Heat;
+    /* 0x14 */ tHeat Heat; // descriptive name
     /* 0x18 */ float StartBoost;
     /* 0x1C */ int RivalAnger[12];
 };
@@ -447,21 +454,21 @@ public:
 
     /* 0x000 */ int Count; // the number of entries
     /* 0x004 */ tRosterEntry Entries[6];
-    // Descriptive name: The course the event is on, an index into gVenueRecords.
-    /* 0x31C */ tVenue Course; // an index into gVenueRecords
-    // Descriptive name: The game mode.
-    /* 0x320 */ tGameMode Mode; // a mode (3 and 5 read gVenueRecords)
+    // Descriptive name: the course the event is on, an index into gVenueRecords.
+    /* 0x31C */ tVenue Course;
+    // Descriptive name: the game mode.
+    /* 0x320 */ tGameMode Mode;
     // Descriptive name: A seed for the random numbers, chosen when the race is set up.
-    /* 0x324 */ int RandomSeed; // a random seed (BXrand)
+    /* 0x324 */ int RandomSeed;
     /* 0x328 */ int AIRandomSeed; // another
     // Descriptive name: The first time in the course's records when the race is loaded, which the race's times are
     // compared with.
     /* 0x32C */ int TimeToBeat;
-    /* 0x330 */ int HeatAndCourse; // two unsigned 16-bit halves in one word; the low one is tested first
-    // Descriptive name: The checksum of the roster, taken with this word zero.
-    /* 0x334 */ int Checksum; // the checksum of the 0x920 bytes, taken with this word zero
-    // Descriptive name: The difficulty chosen for a race, 0 to 2.
-    /* 0x338 */ int Difficulty; // a tDifficulty
+    /* 0x330 */ int HeatAndCourse; // the tHeat in the low 16 bits, the place of the course in the circuit in the high ones
+    // Descriptive name: the checksum of the roster, taken with this word zero.
+    /* 0x334 */ int Checksum;
+    // Descriptive name: the difficulty chosen for a race, 0 to 2.
+    /* 0x338 */ int Difficulty;
     /* 0x33C */ tRaceLoadMode Modes[15];
     /* 0x918 */ int OpeningEntry; // an index into Entries, -1 for none
     /* 0x91C */ int Unknown91C;
@@ -581,8 +588,8 @@ struct tRaceResults {
     // Descriptive name: a rider's record.
     tRiderResult* getRecord(int index) { return &Records[index]; }
 
-    // Descriptive name: The riders' numbers by place.
-    /* 0x00 */ int Order[6]; // the riders' numbers by place
+    // Descriptive name: the riders' numbers by place.
+    /* 0x00 */ int Order[6];
     /* 0x18 */ int FinishTimes[6]; // another order of the riders
     // Descriptive name: What each rider did in the race.
     /* 0x30 */ tRiderResult Records[6];
@@ -602,8 +609,8 @@ public:
     int takeSoundOptions();
     // Descriptive name: makes the roster for the race, and keeps the players' slots as they are now.
     void setupRoster();
-    // Descriptive name: changes the player's name, also in the roster.
-    char* setPlayerName(int id, const char* name); // sets the name of a pad's rider, returns the stored one
+    // Descriptive name: changes the player's name, also in the roster, and returns the stored one.
+    char* setPlayerName(int id, const char* name);
     // Descriptive name: fills the roster with the first player alone.
     void setupSingle();
     // Descriptive name: copies each rider's record from the slot of the first player who uses the rider to the saved
@@ -621,7 +628,7 @@ public:
     int hasVideo();
     // Descriptive name: whether a rider can be chosen.
     int isRiderOpen(int rider);
-    // Descriptive name: goes back to the first rival race.
+    // Descriptive name: goes back to the first heat.
     void resetRivalRace();
     // Descriptive name: whether the course is the last one of its kind of race.
     int isLastCourse();
@@ -631,7 +638,7 @@ public:
     int hasOpenedPipedream();
     // Descriptive name: whether a player is in the slot.
     int isSlotUsed(int index);
-    // Descriptive name: the heat of the race, the low half of the roster's member at 0x330.
+    // Descriptive name: the heat of the race (a tHeat), the low half of the roster's member at 0x330.
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tRaceRoster* getRoster() { return &Roster; }
@@ -710,7 +717,7 @@ public:
     // Descriptive name: how many stat points the player has left.
     int getPoints(int id);
     // Descriptive name: the player's name.
-    char* getPlayerName(int id); // the name in the slot of id
+    char* getPlayerName(int id);
     // Descriptive name: the outfit of a player's rider.
     int getOutfit(int id);
     // Descriptive name: the player's board.
@@ -754,7 +761,7 @@ public:
     // Descriptive name: the text for how long a course is.
     const unsigned short* getLengthText(int course);
     // Descriptive name: the text id of a track's name.
-    int getTrackNameId(int track); // the text id of a track
+    int getTrackNameId(int track);
     // Descriptive name: where a course is on the map of the loading screen, across, as a part of its width.
     float getMapX(int course);
     // Descriptive name: where a course is on the map of the loading screen, down, as a part of its height.

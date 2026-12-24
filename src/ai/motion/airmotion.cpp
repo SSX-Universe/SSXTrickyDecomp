@@ -201,7 +201,7 @@ INCLUDE_ASM("ai/motion/airmotion", playLandAnim__10cAirMotionfff);
 // Starts the landing: picks the animation by how far the rider is turned and leans, and how fast he falls.
 void cAirMotion::playLandAnim(float turn, float lean, float fall)
 {
-    bool backwards = 1.5707964f < EA::Math::fAbs(turn);
+    bool backwards = EA::Math::kPi / 2.0f < EA::Math::fAbs(turn);
     bool leaning = lean < -0.7853982f;
     bool hard = fall < -2777.1052f;
     setMotionState(MS_Ground);
@@ -216,11 +216,11 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
     } else if (BoardKind == kBoard_Alpine) {
         if (backwards) {
             IsRidingFakie = !IsRidingFakie;
-            float direction = IsRidingFakie ? 3.1415927f : 0.0f;
+            float direction = IsRidingFakie ? EA::Math::kPi : 0.0f;
             cBoarderAnim* animation = &RiderAnim;
             animation->HeadingOffset = minradian(direction);
-            rotateOrientation(Up, 3.1415927f);
-            RiderAnim.changeHeadingOffset(-3.1415927f);
+            rotateOrientation(Up, EA::Math::kPi);
+            RiderAnim.changeHeadingOffset(-EA::Math::kPi);
             SlipDir = -SlipDir;
             DigDir = -DigDir;
             if (IsRidingFakie != Entry->IsGoofy) {

@@ -46,7 +46,7 @@
 #include "ui/overlaydefaults.h"
 #include "memclass.h"
 #include "world/coursedata.h"
-// Descriptive name: The draw buckets in the order they are updated (11 entries).
+// Descriptive name: The buckets (tBucket) in the order they are updated in.
 extern int kUpdateBuckets[11];
 // Descriptive name: The buckets the game updates while it is paused.
 extern int kPausedUpdateBuckets[3];
@@ -140,7 +140,7 @@ void cGame::Init()
     WorldConf->initConfigs();
     CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
-                     CourseConf->ScreenColour[2] / 255.0f);
+                       CourseConf->ScreenColour[2] / 255.0f);
     initWorld(AIWorld);
     AI->init();
     SideBySide = false;
@@ -151,8 +151,8 @@ void cGame::Init()
     VideoStreamMan->CreateVideoStream(128, 64);
     PostAI = new ("PostAI", 0) cPostAI(kBucket_PostAI);
     ParticleMan = new ("PowerFX Particles", 0) cParticleMan(kBucket_Effects);
-    if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace || AI->NumberOfPlayersAllocated >= 2 ||
-        AI->NumberOfRidersAllocated >= 3) {
+    if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace ||
+        AI->NumberOfPlayersAllocated >= 2 || AI->NumberOfRidersAllocated >= 3) {
         IsSnowing = false;
     } else {
         IsSnowing = frand(0.0f, 1.0f) < CourseConf->SnowChance;
@@ -406,7 +406,7 @@ void cGame::updateViews()
         const tCamShot* shot = Views[i].Camera->getSharedShot();
         t3Vector forward(0.0f, -1.0f, 0.0f);
         t3Matrix rotation = t3Matrix::Identity;
-        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Yaw - 1.5707964f);
+        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Yaw - EA::Math::kPi / 2.0f);
         rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), shot->Pitch);
         forward = rotation * forward;
 

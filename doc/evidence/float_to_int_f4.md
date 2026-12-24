@@ -106,7 +106,7 @@ No C++ body yet (53):
 | snd/ps2/dtsencoder | `func_002D7F38` | 1 |
 | sound/bxaudio | `func_0020E730` | 1 |
 | sound/bxaudio | `func_0020EE58__8cBXAudioif` | 1 |
-| sound/bxaudio | `func_00216D58` | 16 |
+| sound/bxaudio | `PlayLandingSurface` | 16 |
 | sound/bxaudio | `Lift` | 16 |
 | sound/bxaudio | `GetSlipSpeed__FP8cBoarder` | 1 |
 | sound/bxaudio | `RunBoardProgram__FP10tBoardProgP8cBoarderPiT2` | 4 |

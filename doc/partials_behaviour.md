@@ -101,7 +101,7 @@ places and percentages over.
 | fe/fe3dstates_title | `onGainFocus__18cFE3DStateUserNameP10cFE3DState` | 0x0029D2D0 | 92.53% | same | script | stack frame 0x80, ours 0x70 |
 | fe/fe3dstates_options | `restoreGameSettings__17cFE3DStateOptions` | 0x0029EE30 | 96.39% | same | script |  |
 | fe/fe3dstates_options | `showGameOptions__17cFE3DStateOptions` | 0x0029F5F0 | 94.39% | same | script |  |
-| fe/fe3dstates_options | `func_002A7FD8__17cFE3DStateOptions` | 0x002A7FD8 | 92.13% | same | script |  |
+| fe/fe3dstates_options | `createMemoryCardPage__17cFE3DStateOptions` | 0x002A7FD8 | 92.13% | same | script |  |
 | gamesock/deci2copydatacommdriver | `receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet` | 0x002B7550 | 99.50% | same | script | stack frame 0x4F0, ours 0x10 |
 | gamesock/deci2copydatacommdriver | `CDeci2CopyDataDriver__DeciHandler` | 0x002B7590 | 90.41% | same | by hand | 0x002B76F4 / +15C: only $v0 at the end differs, and the function returns nothing |
 | gamesock/deci2packetlink | `open__16cDeci2PacketLink` | 0x002B7B78 | 98.46% | same | script |  |

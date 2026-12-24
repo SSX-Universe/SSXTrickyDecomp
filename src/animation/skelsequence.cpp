@@ -31,11 +31,11 @@ t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to)
     t3Vector direct;
     t3Vector other;
     direct.Vector.X = minradian(to.Vector.X - from.Vector.X);
-    other.Vector.X = minradian(to.Vector.X - from.Vector.X + 3.1415927f);
+    other.Vector.X = minradian(to.Vector.X - from.Vector.X + EA::Math::kPi);
     direct.Vector.Y = minradian(to.Vector.Y - from.Vector.Y);
-    other.Vector.Y = minradian(-to.Vector.Y - from.Vector.Y + 3.1415927f);
+    other.Vector.Y = minradian(-to.Vector.Y - from.Vector.Y + EA::Math::kPi);
     direct.Vector.Z = minradian(to.Vector.Z - from.Vector.Z);
-    other.Vector.Z = minradian(to.Vector.Z - from.Vector.Z + 3.1415927f);
+    other.Vector.Z = minradian(to.Vector.Z - from.Vector.Z + EA::Math::kPi);
     if (EA::Math::fAbs(direct.Vector.X) + EA::Math::fAbs(direct.Vector.Y) + EA::Math::fAbs(direct.Vector.Z)
         < EA::Math::fAbs(other.Vector.X) + EA::Math::fAbs(other.Vector.Y) + EA::Math::fAbs(other.Vector.Z)) {
         return direct;

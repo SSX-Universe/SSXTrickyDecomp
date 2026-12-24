@@ -129,7 +129,7 @@ void cControllerNode::runCollideScript(cBoarder* rider, const tCollideInfo* star
 {
     int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
     if (script != -1) {
-        new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
+        new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
     }
 }
 #endif
@@ -206,7 +206,7 @@ void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/counternode", __9cDeadNodeP15tInstanceRecordi);
 #ifdef SKIP_ASM
-cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(13, ATYPE_DEAD, inst)
+cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(kBucket_Dead, ATYPE_DEAD, inst)
 {
     Instance->m_iFlags &= ~INST_COLLISION;
     Instance->m_iFlags &= ~INST_DRAWN_BY_COURSE;
@@ -229,7 +229,7 @@ cDeadNode::~cDeadNode()
 
 INCLUDE_ASM("object/counternode", __12cRestoreNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(3, ATYPE_RESTORE, inst)
+cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(kBucket_Objects, ATYPE_RESTORE, inst)
 {
     Instance->m_iFlags &= ~INST_COLLISION;
     Instance->m_iFlags &= ~INST_DRAWN_BY_COURSE;

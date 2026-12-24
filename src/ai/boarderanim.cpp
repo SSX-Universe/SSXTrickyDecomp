@@ -1530,16 +1530,16 @@ void cBoarderAnim::onUpdateASYNC_AIR_ADJ(cBoarderSequence* sequence)
     // The two animations next to the direction are mixed; the four directions are 90 degrees (1.5707964) apart.
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
     float rest = 0.0f; // needed for the match
-    if (angle >= 1.5707964f) {
-        rest = angle - 1.5707964f;
+    if (angle >= EA::Math::kPi / 2.0f) {
+        rest = angle - EA::Math::kPi / 2.0f;
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_BS]);
         sequence->setAnimID(1, kAirDirectionAnims[board][AIR_FWD]);
     } else if (angle >= 0.0f) {
         rest = angle - 0.0f;
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_FWD]);
         sequence->setAnimID(1, kAirDirectionAnims[board][AIR_FS]);
-    } else if (angle <= -1.5707964f) {
-        rest = angle - -1.5707964f;
+    } else if (angle <= -EA::Math::kPi / 2.0f) {
+        rest = angle - (-EA::Math::kPi / 2.0f);
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_BS]);
         sequence->setAnimID(1, kAirDirectionAnims[board][AIR_BWD]);
     } else {
@@ -1693,8 +1693,8 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
         rest = angle - 2.3561945f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_MISTY_FS][mode]);
-    } else if (angle >= 1.5707964f) {
-        rest = angle - 1.5707964f;
+    } else if (angle >= EA::Math::kPi / 2.0f) {
+        rest = angle - EA::Math::kPi / 2.0f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_MISTY_FS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_FWD][mode]);
     } else if (angle >= 0.7853982f) {
@@ -1709,8 +1709,8 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
         rest = angle - -2.3561945f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_RODEO_FS][mode]);
-    } else if (angle <= -1.5707964f) {
-        rest = angle - -1.5707964f;
+    } else if (angle <= -EA::Math::kPi / 2.0f) {
+        rest = angle - (-EA::Math::kPi / 2.0f);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_RODEO_FS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_BWD][mode]);
     } else if (angle <= -0.7853982f) {

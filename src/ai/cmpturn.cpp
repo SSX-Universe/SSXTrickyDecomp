@@ -157,7 +157,7 @@ void cComputer::attackTargetCruise(tComputerInput* input)
     float speed = ~static_cast<t4Vector&>(Velocity);
     float targetSpeed = ~static_cast<t4Vector&>(target->Velocity);
     float turn;
-    if (EA::Math::fAbs(angle) > 3.1415927f / 2.0f) {
+    if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         turn = calcTurn(IntersectPos);
         if (Slots[mTargetID].XYDist > 200.0f && targetSpeed + 0.0f < speed) {
             input->Air.Unknown17 = 31;
@@ -206,7 +206,7 @@ void cComputer::avoidTargetCruise(tComputerInput* input)
     float targetSpeed = ~static_cast<t4Vector&>(target->Velocity);
     float speed = ~static_cast<t4Vector&>(Velocity);
     float turn;
-    if (EA::Math::fAbs(angle) > 3.1415927f / 2.0f) {
+    if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         turn = calcTurn(IntersectPos);
         if (speed < targetSpeed) {
             setupRecklessCrouch(input);

@@ -53,10 +53,12 @@ void renderModels(cCourseData* courseData)
                     tInstanceRecord* inst = instances[k];
                     tModelRecord* model = inst->m_Model;
                     if ((inst->m_iFlags & 3) == 3) {
-                        if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
+                        if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f),
+                                                            t4Vector(inst->m_fvMax, 1.0f)) == 1) {
                             continue;
                         }
-                        graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform, &inst->Unknown40, 0, 0);
+                        graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform,
+                                              &inst->Unknown40, 0, 0);
                     }
                 }
             }
@@ -204,7 +206,8 @@ void renderPatches(cCourseData* courseData)
                         continue;
                     }
                     if (clip == 2) {
-                        clip = graphics->ClipBoxToGuardBand(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
+                        clip = graphics->ClipBoxToGuardBand(t4Vector(patch->m_fvMin, 1.0f),
+                                                            t4Vector(patch->m_fvMax, 1.0f));
                     }
                     clipped = clip != 0;
                 } else {

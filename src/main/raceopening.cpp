@@ -228,7 +228,7 @@ int cRaceOpening::getScore(int rider, int course, int mode, int heat, const tRac
 INCLUDE_ASM("main/raceopening", getScoreWithRivals__12cRaceOpeningiiiiPCiiPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
 int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int heat, const int* others, int count,
-                                    const tRaceOpeningRule* rule)
+                                     const tRaceOpeningRule* rule)
 {
     int score = getScore(rider, course, mode, heat, rule);
     if (score < 0) {
