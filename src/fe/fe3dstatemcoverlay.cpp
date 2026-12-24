@@ -5,6 +5,7 @@
 #ifdef SKIP_ASM
 #include "fe/fe3dstatemcoverlay.h"
 #include "fe/fe3dmenu.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "main/gamedata.h"

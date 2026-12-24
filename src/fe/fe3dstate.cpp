@@ -5,6 +5,7 @@
 #endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dtextentry.h"
 #include "fe/fe3dwidgets.h"
