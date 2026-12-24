@@ -1,12 +1,12 @@
 #include "common.h"
 
+#define MAXTIMERSUBS 8 // descriptive name
+
 #ifdef SKIP_ASM
 #include "eeasm.h"
 #include "eekernel.h"
 #include "realthread.h"
 #include "realtimer.h"
-
-#define MAXTIMERSUBS 8 // descriptive name
 
 extern void (*tmrsub[MAXTIMERSUBS])(void);
 
