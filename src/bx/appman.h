@@ -64,7 +64,7 @@ public:
     virtual void Init() = 0;
     virtual int unknownSlot2() = 0;
     virtual int unknownSlot3() = 0;
-    virtual void func_00182068() {}
+    virtual void gainFocus() {}
     virtual void unknownSlot5() = 0;
     virtual int unknownSlot6() = 0; // renders; whether it did
 };
@@ -77,7 +77,8 @@ public:
     virtual void unknownSlot1() = 0;
     virtual int unknownSlot2() = 0;
     virtual int unknownSlot3() = 0;
-    virtual void func_00182060() {}
+    // Descriptive name: what the loading screen does as it is first shown: clears the screen and starts its flakes.
+    virtual void onShow() {}
     virtual void unknownSlot5() = 0;
     virtual void unknownSlot6() = 0;
 
