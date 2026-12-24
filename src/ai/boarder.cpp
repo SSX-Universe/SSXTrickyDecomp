@@ -2748,25 +2748,26 @@ struct tAIUnknownMotion {
     /* 0x10 */ t4Vector Velocity;
 };
 
-// 60.4%, see doc/problematic_functions.md
-// How a falling rider's position and velocity change: gravity (weaker on the way up) and drag in the ground plane.
-// Nothing calls it.
+// Descriptive name: the acceleration of the fall, weaker on the way up. An inline function, like getDrag: with either written
+// in place func_00122C38 drops from 100% to 57.8%.
+static inline t4Vector getGravity(const t4Vector& velocity)
+{
+    return t4Vector(0.0f, 0.0f, velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f, 0.0f);
+}
+
+// Descriptive name: the drag, in the ground plane only.
+static inline t4Vector getDrag(const t4Vector& velocity)
+{
+    return t4Vector(velocity.Vector.X * -0.20002478f, velocity.Vector.Y * -0.20002478f, 0.0f, 0.0f);
+}
+
+// How a falling rider's position and velocity change: gravity and drag. Nothing calls it.
 void func_00122C38(void*, const tAIUnknownMotion* state, tAIUnknownMotion* change)
 {
-    const t4Vector& velocity = state->Velocity;
-    t4Vector fall;
-    fall.Vector.Z = velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f;
-    fall.Vector.X = 0.0f;
-    fall.Vector.Y = 0.0f;
-    fall.Vector.W = 0.0f;
-    t4Vector drag;
-    drag.Vector.X = velocity.Vector.X * -0.20002478f;
-    drag.Vector.Y = velocity.Vector.Y * -0.20002478f;
-    drag.Vector.Z = 0.0f;
-    drag.Vector.W = 0.0f;
-    change->Position = velocity;
-    t4Vector acceleration = fall + drag;
-    change->Velocity = acceleration;
+    t4Vector gravity = getGravity(state->Velocity);
+    t4Vector drag = getDrag(state->Velocity);
+    change->Position = state->Velocity;
+    change->Velocity = gravity + drag;
 }
 #endif
 
