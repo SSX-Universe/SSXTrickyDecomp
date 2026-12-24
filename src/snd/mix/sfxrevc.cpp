@@ -29,7 +29,7 @@ void MIX_initreverb(int rate, SNDFXCONFIG* config)
             sndfxdelaylines[line].Unknown10 = pconfig[line].Unknown2 * 128 / 127;
             sndfxdelaylines[line].Unknown14 = -sndfxdelaylines[line].Unknown10;
             size = SNDI_findprime(rate, SNDI_getb(pconfig[line].time, 2));
-            sndfxdelaylines[line].pbuf = (int*)SNDMEMI_allocz(size * 4);
+            sndfxdelaylines[line].pbuf = static_cast<int*>(SNDMEMI_allocz(size * 4));
             memset(sndfxdelaylines[line].pbuf, 0, size * 4);
             sndfxdelaylines[line].size = size;
             sndfxdelaylines[line].Unknown04 = size;

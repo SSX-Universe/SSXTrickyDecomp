@@ -34,13 +34,13 @@ struct tDtsWork { // descriptive name
     /* 0x600 */ char Unknown600[0x200]; // two work blocks the transform passes bounce between
     /* 0x800 */ char Unknown800[0x200];
     /* 0xA00 */ unsigned short UnknownA00[16]; // the codes of one band
-    /* 0xA20 */ char* UnknownA20;              // the line buffer, then the band peaks
-    /* 0xA24 */ char* UnknownA24;              // the window table
-    /* 0xA28 */ char* UnknownA28;              // the transform tables
-    /* 0xA2C */ char* UnknownA2C;
-    /* 0xA30 */ char* UnknownA30;
-    /* 0xA34 */ char* UnknownA34;
-    /* 0xA38 */ char* UnknownA38;
+    /* 0xA20 */ float* UnknownA20;             // the line buffer, then the band peaks
+    /* 0xA24 */ float* UnknownA24;             // the window table
+    /* 0xA28 */ float* UnknownA28;             // the transform tables
+    /* 0xA2C */ float* UnknownA2C;
+    /* 0xA30 */ float* UnknownA30;
+    /* 0xA34 */ float* UnknownA34;
+    /* 0xA38 */ float* UnknownA38;
     /* 0xA3C */ unsigned char UnknownA3C; // the work area is in the scratchpad
 };
 

@@ -44,7 +44,7 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", filesizeatom);
 // FILE_size's atom: the size of the request's file, 0 when it doesn't open.
 int filesizeatom(int priority, void* data)
 {
-    FILEREQUEST* req = (FILEREQUEST*)data;
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
     int handle;
     int size;
     int pri;
@@ -200,7 +200,7 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatatom__FiPv);
 // number of bytes read.
 int loadfileatatom(int priority, void* data)
 {
-    FILEREQUEST* req = (FILEREQUEST*)data;
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
     int handle;
     int size = req->parm;
 
@@ -309,7 +309,7 @@ int loadbigheaderatom(int priority, void* data)
     char* full;
 
     if (FILESYS_opensync(req->name, 1, priority, &handle)) {
-        header = (char*)gFileAlloc(req->name, 0xA90, req->parm);
+        header = static_cast<char*>(gFileAlloc(req->name, 0xA90, req->parm));
         if (header != 0) {
             FILESYS_readsync(handle, 0, header, 0xA90, priority - 1);
             if (!BIG_typeofheader(header)) {
@@ -319,7 +319,7 @@ int loadbigheaderatom(int priority, void* data)
             }
             size = BIG_sizeofheader(header);
             if (size > 0xA90) {
-                full = (char*)gFileAlloc(req->name, size, req->parm);
+                full = static_cast<char*>(gFileAlloc(req->name, size, req->parm));
                 if (full == 0) {
                     gFileFree(header);
                     FILESYS_closesync(handle, priority - 1);

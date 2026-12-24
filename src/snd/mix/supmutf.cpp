@@ -9,7 +9,7 @@ INCLUDE_ASM("snd/mix/supmutf", SFILTER_unpackmtf);
 // Decodes MicroTalk speech, clearing what lies past the end of the sample; -1 once it has ended.
 int SFILTER_unpackmtf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKMTFSTATE* pups = (UNPACKMTFSTATE*)pstate;
+    UNPACKMTFSTATE* pups = static_cast<UNPACKMTFSTATE*>(pstate);
     int silent;
     int frames;
 
@@ -28,7 +28,8 @@ int SFILTER_unpackmtf(void* pstate, int framestoup, short* psrc, short* pdst, in
         frames = framestoup;
     }
     framestoup -= frames;
-    pups->ft16s.sfn.filterfn(&pups->ft16s, frames, (short*)&pups->mutstate.data[432 - pups->bufframes], pdst, 0);
+    pups->ft16s.sfn.filterfn(&pups->ft16s, frames,
+                             reinterpret_cast<short*>(&pups->mutstate.data[432 - pups->bufframes]), pdst, 0);
     pdst += frames;
     pups->bufframes -= frames;
     while (framestoup > 0) {
@@ -39,7 +40,7 @@ int SFILTER_unpackmtf(void* pstate, int framestoup, short* psrc, short* pdst, in
             frames = framestoup;
         }
         framestoup -= frames;
-        pups->ft16s.sfn.filterfn(&pups->ft16s, frames, (short*)pups->mutstate.data, pdst, 0);
+        pups->ft16s.sfn.filterfn(&pups->ft16s, frames, reinterpret_cast<short*>(pups->mutstate.data), pdst, 0);
         pdst += frames;
         pups->bufframes -= frames;
     }
@@ -55,9 +56,9 @@ INCLUDE_ASM("snd/mix/supmutf", SFILTER_unpackmtfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackmtfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKMTFSTATE* pups = (UNPACKMTFSTATE*)pstate;
+    UNPACKMTFSTATE* pups = static_cast<UNPACKMTFSTATE*>(pstate);
 
-    Snd::initmut((unsigned char*)pupip->psample, &pups->mutstate);
+    Snd::initmut(static_cast<unsigned char*>(pupip->psample), &pups->mutstate);
     pups->sfn.filterfn = SFILTER_unpackmtf;
     pups->totalframes = pupip->totalframes;
     pups->bufframes = 0;
