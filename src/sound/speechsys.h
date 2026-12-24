@@ -32,10 +32,10 @@ struct tSpeechSample {
     /* 0x4 */ int mOffset;
 };
 
-// The speech system. Only what decompiled code uses is declared.
+// The speech system.
 class cSpeechSys : public cMusicSys {
 public:
-    cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
+    cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode);
     ~cSpeechSys();
     // Slot 14, filled by cBXAudio (SSX 3's name): plays a file on a stream at a position.
     virtual int PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
@@ -74,18 +74,14 @@ public:
     /* 0x3724 */ int mCallbackIndex;
 };
 
-// The speech system, set by its constructor.
-// Descriptive name: SSX 3 (descriptive): gpSpeechSys at 0x004A37B4.
+// The speech system, set by its constructor. Descriptive name.
 extern cSpeechSys* gpSpeechSys;
-// The number of banks loaded by all channels.
 // Descriptive name: The number of speech banks loaded by all channels.
 extern int gNumSpeechBanksLoaded;
-// Set while SPEECH_ClearRequests and ClearAndPurge play out a channel.
 // Descriptive name: Set while a speech channel's queue is played out.
 extern int gPlayingOutSpeech;
 
-// One speaking channel ("SpeechInstance" is its allocation tag). Tricky's layout, not SSX 3's. Only what
-// decompiled code uses is declared.
+// One speaking channel ("SpeechInstance" is its allocation tag). Tricky's layout, not SSX 3's.
 class cSpeechInstance {
 public:
     cSpeechInstance(int index, int stream, const char* section, float* volControl, int syncStream);

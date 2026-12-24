@@ -7,6 +7,25 @@
 class cCrowdSys;
 class cSndPlayOpts;
 
+// The strengths of the crowd's reaction, 0 to 2 (SSX 3's name). The count also stands for none.
+enum eCrowdIntensity {
+    keCrowdIntensity_Num = 3
+};
+
+// The first is SSX 3's name, the others are descriptive.
+enum {
+    kCROWDSYS_MAXVARIATIONS_PER_CATEGORY = 5,
+    MAX_CROWD_OBJECTS = 15,
+    MAX_CROWD_AMBIENCES = 3
+};
+
+// tCrowdInstance::mState. Descriptive names.
+enum tCrowdAnticipation {
+    CROWD_ANTICIPATE_OFF,
+    CROWD_ANTICIPATE_WAITING, // for the rider's trick to be worth it
+    CROWD_ANTICIPATE_PLAYING
+};
+
 // A list of up to five loaded files, one of which is picked at random (SSX 3's tCrowdFileList). Size 0x18.
 struct tCrowdFileList {
     tCrowdFileList();
@@ -16,7 +35,7 @@ struct tCrowdFileList {
     void Purge(); // frees the files
 
     /* 0x00 */ int mNumEventData;
-    /* 0x04 */ char* mpData[5];
+    /* 0x04 */ char* mpData[kCROWDSYS_MAXVARIATIONS_PER_CATEGORY];
 };
 
 // The data for one intensity level (SSX 3's tCrowdLevelData, filled from CROWD.INF). Size 0x54, the stride
@@ -48,9 +67,7 @@ struct tCrowdSlot {
     /* 0x8 */ tCrowdEntry* pInfo;
 };
 
-// One crowd (SSX 3's tCrowdInstance; "CrowdInstances" is the allocation tag of the array). Size 0x190. Only what
-// decompiled code uses is declared. The functions keep their addresses as names: SSX 3's names for them are its
-// own descriptions.
+// One crowd (SSX 3's tCrowdInstance; "CrowdInstances" is the allocation tag of the array). Size 0x190.
 struct tCrowdInstance {
     tCrowdInstance();
     ~tCrowdInstance();
@@ -80,23 +97,22 @@ struct tCrowdInstance {
     /* 0x000 */ int mViewPort;
     /* 0x004 */ char Unknown004[0xC];
     /* 0x010 */ t4Vector mPosition; // the crowd's position vector, given to the play options
-    /* 0x020 */ tCrowdSlot mCrowdObjectsInfo[15];
+    /* 0x020 */ tCrowdSlot mCrowdObjectsInfo[MAX_CROWD_OBJECTS];
     /* 0x0D4 */ int mNumCrowdObjects;
     /* 0x0D8 */ int mBank;
     /* 0x0DC */ char Unknown0DC[0x4];
-    /* 0x0E0 */ tCrowdEntry mCrowdAmbientInfo[3];
+    /* 0x0E0 */ tCrowdEntry mCrowdAmbientInfo[MAX_CROWD_AMBIENCES];
     /* 0x170 */ int mNumCrowdAmbience;
     /* 0x174 */ int mHandle;
     /* 0x178 */ int mVolume;
     /* 0x17C */ float* mVolControl;
-    /* 0x180 */ int mState;
+    /* 0x180 */ int mState; // a tCrowdAnticipation
     /* 0x184 */ int mAmbientCheerIntensity;
     /* 0x188 */ float mSwellTime;
-    /* 0x18C */ int mLevel;
+    /* 0x18C */ int mLevel; // what it does: 1 to 3 cheers (intensity + 1), -1 to -3 reacts to a fall, 0 neither
 };
 
-// The crowd sound system, on the speech system (RTTI: cCrowdSys : cSpeechSys). Size 0x382C. Only what decompiled
-// code uses is declared.
+// The crowd sound system, on the speech system (RTTI: cCrowdSys : cSpeechSys). Size 0x382C.
 class cCrowdSys : public cSpeechSys {
 public:
     cCrowdSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode);
@@ -135,7 +151,7 @@ public:
 
     /* 0x3728 */ int mNumInstances;
     /* 0x372C */ tCrowdInstance* mpCrowdInstances;
-    /* 0x3730 */ tCrowdLevelData CrowdData[3];
+    /* 0x3730 */ tCrowdLevelData CrowdData[keCrowdIntensity_Num];
 };
 
 // The crowd system, set by its constructor.

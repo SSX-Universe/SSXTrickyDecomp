@@ -2,6 +2,8 @@
 #ifndef AI_AISTATEHANDLER_H
 #define AI_AISTATEHANDLER_H
 
+#include "main/raceopening.h"
+
 class cAI;
 
 // The AI state handlers (RTTI names). Each is a vtable pointer, apart from the pre-race and end-of-race
@@ -124,27 +126,6 @@ enum tEndRaceStep {
     kEndRace_Restart = 11,
     kEndRace_WatchReplay = 12, // the player has asked for the replay
     kEndRace_GoOn = 14 // to the next heat of the circuit
-};
-
-// A mode of tRaceLoadList, which says what camera animation and riders to load. Descriptive names, after the views that the
-// tables of raceopening_data.inc give each (kRaceViewNames). The rivals are counted in the order of the roster.
-enum tRaceLoadModeId {
-    kRaceLoadMode_Loaded = 0, // RaceLoaded, FreeLoaded, ShowLoaded
-    kRaceLoadMode_Course = 1, // STG_VEN_1, STG_COM_1, PIPE_VEN; our reading of VEN, not certain
-    kRaceLoadMode_Gate = 2, // GAT_6COM_1, GAT_SO, CRD_1
-    kRaceLoadMode_Win = 3, // FL_WIN_1 and on
-    kRaceLoadMode_Lose = 4, // FL_LOS_1 and on
-    kRaceLoadMode_PlayerVsRival0 = 5, // inferred from FL_USR_VS_EDD and on: the table for these has no view
-    kRaceLoadMode_PlayerVsRival1 = 6,
-    kRaceLoadMode_PlayerVsRival2 = 7,
-    kRaceLoadMode_PlayerVsRival3 = 8,
-    kRaceLoadMode_PlayerVsRival4 = 9,
-    kRaceLoadMode_RivalVsPlayer0 = 10, // FL_EDD_VS_USR and on
-    kRaceLoadMode_RivalVsPlayer1 = 11,
-    kRaceLoadMode_RivalVsPlayer2 = 12,
-    kRaceLoadMode_RivalVsPlayer3 = 13,
-    kRaceLoadMode_RivalVsPlayer4 = 14,
-    kRaceLoadMode_None = 0x10
 };
 
 class cEndRaceHandler : public cAIStateHandler {

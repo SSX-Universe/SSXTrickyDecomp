@@ -139,7 +139,7 @@ void cBoarder::checkOpponentCollisions()
                 t4Vector push = 6.6016498f * normal;
                 impulse += push * (other->Velocity - Velocity) * mass / (mass + otherMass);
                 if (impulse > 0.0f) {
-                    float strength = lerpByte(0.54663557f, 1.2865676f, Entry->Stats[4]);
+                    float strength = lerpByte(0.54663557f, 1.2865676f, Entry->Stats[kAbility_Collision]);
                     if (other->doOpponentCollision(this, theirs, normal, impulse * strength)) {
                         awardKnockdown();
                         other->recordWipeout();
@@ -204,7 +204,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         flagEventWipeout(hit);
         flagEventKnockdown(other);
         PlayBumpSpeech(gpBXAudio, other, this, other->RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_Punch, 1);
-        SayRiderCollision(gpBXAudio, this, other);
+        SayKnockdown(gpBXAudio, this, other);
         return true;
     }
     if (hardness > 167.31738f) {

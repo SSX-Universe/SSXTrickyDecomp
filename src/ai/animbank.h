@@ -38,6 +38,9 @@ struct tSequenceFrames {
     /* 0x1C */ unsigned short Sounds[4]; // the sounds the animation plays
 };
 
+// Descriptive name: the mask of an animation that moves every joint of the rider.
+#define ALL_JOINTS 0xFFFFFFFF
+
 // What an animation does with a joint; the rest of the bits aren't known.
 enum tAnimJointFlag {
     kJoint_PositionTracks = 1, // three tracks for its position

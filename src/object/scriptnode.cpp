@@ -363,7 +363,7 @@ int cScriptNode::runCommand()
         break;
     case kScript_TrickBoost:
         Rider->extendTrickBoost(command->Args[0].Real);
-        func_00234308(gpBXAudio, Rider);
+        PlayTrickBoost(gpBXAudio, Rider);
         break;
     case kScript_RunScript:
         if (command->Args[0].Integer >= 0) {

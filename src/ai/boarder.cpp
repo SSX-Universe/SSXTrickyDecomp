@@ -722,7 +722,7 @@ void cBoarder::resetToPath(float height)
         return;
     }
     if (Driver == kDriver_Player) {
-        gpBXAudio->PlayFinishLine(this);
+        gpBXAudio->PlayReset(this);
     }
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModePracticeKnockdown) {
@@ -1088,16 +1088,16 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                     }
                     break;
                 case 19:
-                    gpBXAudio->func_00234558(this, 0);
+                    gpBXAudio->SayShortcutStart(this, 0);
                     break;
                 case 20:
-                    gpBXAudio->func_00234558(this, 1);
+                    gpBXAudio->SayShortcutStart(this, 1);
                     break;
                 case 21:
-                    gpBXAudio->func_00234610(this, 0);
+                    gpBXAudio->SayShortcutComplete(this, 0);
                     break;
                 case 22:
-                    gpBXAudio->func_00233740(this);
+                    gpBXAudio->SayPathBigJump(this);
                     break;
                 case PE_FinishLine:
                     if (LapsLeft == 0) {
@@ -1256,7 +1256,7 @@ INCLUDE_ASM("ai/boarder", flagEventBoostPowerUp__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventBoostPowerUp(float value)
 {
-    float amount = value * (Entry->Stats[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
+    float amount = value * (Entry->Stats[kAbility_Trick] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
     setTrickScore(amount);
     if (BoostPowerBar < 0.85f && BoostPowerBar + amount >= 1.0f) {
         gpBXAudio->StartTurboUseCheck(this);
@@ -1293,7 +1293,7 @@ void cBoarder::updateBoost()
         BoostPowerBar = 1.0f;
         UberStateSec = 1.0f;
     } else if (FinishTime < 0 && BoostPowerBar != 0.0f) {
-        BoostPowerBar -= (Entry->Stats[13] * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
+        BoostPowerBar -= (Entry->Stats[kAbility_BoostKeep] * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
         if (BoostPowerBar < 0.0f) {
             BoostPowerBar = 0.0f;
         }
@@ -1805,8 +1805,8 @@ INCLUDE_ASM("ai/boarder", chooseRandomGrab__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::chooseRandomGrab()
 {
-    int (*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
-    return row[_AIrand() % 15][0];
+    int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
+    return row[_AIrand() % kNumTrickRows][kTrickCol_Input];
 }
 #endif
 
@@ -1814,8 +1814,8 @@ INCLUDE_ASM("ai/boarder", chooseBasicGrab__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::chooseBasicGrab()
 {
-    int (*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
-    return row[_AIrand() & 3][0];
+    int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
+    return row[_AIrand() & 3][kTrickCol_Input];
 }
 #endif
 
@@ -1900,7 +1900,7 @@ INCLUDE_ASM("ai/boarder", getMass__8cBoarder);
 #ifdef SKIP_ASM
 float cBoarder::getMass()
 {
-    float scale = Entry->Weight * (Entry->Stats[4] * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
+    float scale = Entry->Weight * (Entry->Stats[kAbility_Collision] * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
     return BoostWarp * 7.999995f * scale + scale;
 }
 #endif

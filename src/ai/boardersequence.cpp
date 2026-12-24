@@ -953,7 +953,7 @@ INCLUDE_ASM("ai/boardersequence", clear__16cBoarderSequence);
 #ifdef SKIP_ASM
 void cBoarderSequence::clear()
 {
-    GraftingMask = 0xFFFFFFFF;
+    GraftingMask = ALL_JOINTS;
     HoldFrame = -1;
     Id = kAID_Invalid;
     IsLooping = 0;

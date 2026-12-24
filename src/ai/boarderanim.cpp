@@ -973,7 +973,7 @@ void cBoarderAnim::reset()
         CurrentAnimID[i] = kAID_Invalid;
     }
     HeadingOffset = 0.0f;
-    GraftingMask = 0xFFFFFFFF;
+    GraftingMask = ALL_JOINTS;
     FrameRateFactor = 1.0f;
     IsFlipped = false;
 }

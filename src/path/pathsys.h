@@ -36,6 +36,9 @@ public:
 };
 extern cPathSys gPaths;
 
+// km/h to centimetres per second (SSX 3's name; its factor differs in the last bit, so the form is ours).
+inline float kph2cps(float kph) { return kph * (1000.0f / 60.0f / 60.0f * 100.0f); }
+
 // Copy a value out of path data (SSX 3 names).
 void pathREAD_float(float* dest, const char* src);
 void pathREAD_tInt32(int* dest, const char* src);

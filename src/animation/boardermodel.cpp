@@ -11,6 +11,7 @@
 #include "math/eamath.h"
 #include "math/matrix.h"
 #include "render/bxps2tex.h"
+#include "render/gsregs.h"
 #include "render/charmodel.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxshadow.h"
@@ -140,7 +141,7 @@ void cBoarderTextures::loadTextureFile(const char* path)
 
 INCLUDE_ASM("animation/boardermodel", loadTextures__16cBoarderTexturesPv);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md: retail hoists the address of the name first
+// Does not match yet, see doc/problematic_functions.md.
 void cBoarderTextures::loadTextures(void* shapes)
 {
     for (int i = 0; i < NumTextures; i++) {
@@ -244,7 +245,7 @@ static inline char* skipPadded6(char* data, int count)
 
 INCLUDE_ASM("animation/boardermodel", func_00204638__FP7tDmaTagf);
 #ifdef SKIP_ASM
-// 90.3%, see doc/problematic_functions.md: the mask of the last tag
+// Does not match yet, see doc/problematic_functions.md.
 tDmaTag* func_00204638(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
@@ -293,7 +294,7 @@ tDmaTag* func_00204638(tDmaTag* packet, float scale)
         value = tag->Tag;
         kind = static_cast<int>(value >> 28) & 7;
         size = static_cast<int>(value) & 0xFFFF;
-        if (kind == 6) {
+        if (kind == DMA_ID_RET) {
             tag++;
             tag += size;
             done = 1;
@@ -349,7 +350,7 @@ tDmaTag* func_00204810(tDmaTag* tag, float scale)
         value = tag->Tag;
         kind = static_cast<int>(value >> 28) & 7;
         size = static_cast<int>(value) & 0xFFFF;
-        if (kind == 6) {
+        if (kind == DMA_ID_RET) {
             tag++;
             tag += size;
             done = 1;
@@ -434,12 +435,12 @@ tDmaTag* func_00204B80(tDmaTag* packet, float scale)
         run = runs->Runs;
         vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * 16 + 0x30));
         for (int i = 0; i < numRuns; i++) {
-            int count = run->Unknown4;
+            int count = run->NumToScale;
             for (int j = 0; j < count; j++) {
                 *vertex *= scale;
                 vertex++;
             }
-            vertex += run->Unknown8;
+            vertex += run->NumToSkip;
             run++;
         }
         tag += size;
@@ -452,7 +453,7 @@ tDmaTag* func_00204B80(tDmaTag* packet, float scale)
         value = tag->Tag;
         kind = static_cast<int>(value >> 28) & 7;
         size = static_cast<int>(value) & 0xFFFF;
-        if (kind == 6) {
+        if (kind == DMA_ID_RET) {
             tag++;
             tag += size;
             done = 1;
@@ -506,7 +507,7 @@ tDmaTag* func_00204CB8(tDmaTag* packet, float scale)
         value = tag->Tag;
         kind = static_cast<int>(value >> 28) & 7;
         size = static_cast<int>(value) & 0xFFFF;
-        if (kind == 6) {
+        if (kind == DMA_ID_RET) {
             tag++;
             tag += size;
             done = 1;
@@ -539,7 +540,7 @@ tDmaTag* func_00204E00(tDmaTag* packet, float scale)
         run = runs->Runs;
         vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * 16 + 0x30));
         for (int i = 0; i < numRuns; i++) {
-            int count = run->Unknown4;
+            int count = run->NumToScale;
             for (int j = 0; j < count; j++) {
                 *vertex *= scale;
                 vertex++;
@@ -556,7 +557,7 @@ tDmaTag* func_00204E00(tDmaTag* packet, float scale)
         value = tag->Tag;
         kind = static_cast<int>(value >> 28) & 7;
         size = static_cast<int>(value) & 0xFFFF;
-        if (kind == 6) {
+        if (kind == DMA_ID_RET) {
             tag++;
             tag += size;
             done = 1;
@@ -570,7 +571,7 @@ INCLUDE_ASM("animation/boardermodel", scaleTracks__12tMdfMaterialiif);
 #ifdef SKIP_ASM
 void tMdfMaterial::scaleTracks(int unused, int count, float scale)
 {
-    if (Flags & 0x100) {
+    if (Flags & MDF_MATERIAL_MORPH) {
         for (int i = 0; i < NumTracks; i++) {
             for (int j = 0; j < Tracks[i].NumKeys; j++) {
                 scaleTrackVertices(reinterpret_cast<tDmaTag*>(Tracks[i].Keys[j].Packet), scale, count);
@@ -602,32 +603,32 @@ INCLUDE_ASM("animation/boardermodel", load__17cBoarderModelPartPC15tMdfModelHead
 #ifdef SKIP_ASM
 void cBoarderModelPart::load(const tMdfModelHeader* header, const void* data)
 {
-    if (header->mPartId == 1) {
-        Header = reinterpret_cast<tMdfModelHeader*>(Unknown44->alloc(sizeof(tMdfModelHeader)));
+    if (header->mPartId == kModelPart_Board) {
+        Header = reinterpret_cast<tMdfModelHeader*>(BoardBank->alloc(sizeof(tMdfModelHeader)));
         *Header = *header;
-        Data = Unknown44->alloc(header->DataSize);
+        Data = BoardBank->alloc(header->DataSize);
         memcpy(Data, data, header->DataSize);
     } else {
-        Header = reinterpret_cast<tMdfModelHeader*>(Unknown40->alloc(sizeof(tMdfModelHeader)));
+        Header = reinterpret_cast<tMdfModelHeader*>(Bank->alloc(sizeof(tMdfModelHeader)));
         *Header = *header;
-        Data = Unknown40->alloc(header->DataSize);
+        Data = Bank->alloc(header->DataSize);
         memcpy(Data, data, header->DataSize);
     }
 
     char* base = Data;
-    Joints = reinterpret_cast<tAnimJoint*>(base + header->Unknown18);
+    Joints = reinterpret_cast<tAnimJoint*>(base + header->JointOffset);
     Names = reinterpret_cast<tMaterialTextures*>(base);
-    MatrixBlocks = reinterpret_cast<tMpfMatrixBlock*>(base + header->Unknown2C);
-    for (int i = 0; i < header->Unknown3E; i++) {
+    MatrixBlocks = reinterpret_cast<tMpfMatrixBlock*>(base + header->MatrixBlockOffset);
+    for (int i = 0; i < header->NumMatrixBlocks; i++) {
         MatrixBlocks[i].Ids = reinterpret_cast<int*>(base + reinterpret_cast<int>(MatrixBlocks[i].Ids));
     }
-    BlendedMatrices = reinterpret_cast<tMdfBlendedMatrix*>(base + header->Unknown30);
-    for (int i = 0; i < header->Unknown3C; i++) {
+    BlendedMatrices = reinterpret_cast<tMdfBlendedMatrix*>(base + header->BlendedMatrixOffset);
+    for (int i = 0; i < header->NumBlendedMatrices; i++) {
         BlendedMatrices[i].m_matrixList =
             reinterpret_cast<tMdfBlendedMatrixComponent*>(base + reinterpret_cast<int>(BlendedMatrices[i].m_matrixList));
     }
-    Unknown1C = reinterpret_cast<tUnknown205080Unknown1C*>(base + header->Unknown1C);
-    Unknown20 = reinterpret_cast<tUnknown205080Unknown20*>(base + header->Unknown28);
+    HotSpots = reinterpret_cast<tModelHotSpot*>(base + header->HotSpotOffset);
+    DataBlocks = reinterpret_cast<tModelDataBlock*>(base + header->DataBlockOffset);
     Materials = reinterpret_cast<tMdfMaterial*>(base + header->MaterialOffset);
     for (int i = 0; i < header->mNumMaterialGroups; i++) {
         Materials[i].Tracks = reinterpret_cast<tMdfTrack*>(base + reinterpret_cast<int>(Materials[i].Tracks));
@@ -648,8 +649,8 @@ INCLUDE_ASM("animation/boardermodel", func_002054C8__17cBoarderModelPartiPi);
 #ifdef SKIP_ASM
 char* cBoarderModelPart::func_002054C8(int index, int* unknown0)
 {
-    *unknown0 = Unknown20[index].Unknown0;
-    return Data + Unknown20[index].Unknown4;
+    *unknown0 = DataBlocks[index].Unknown0;
+    return Data + DataBlocks[index].Offset;
 }
 #endif
 
@@ -663,8 +664,8 @@ void cBoarderModelPart::setScale(float scale)
         for (int i = 0; i < Header->mNumBones; i++) {
             Joints[i].StartPosition *= scale;
         }
-        for (int i = 0; i < Header->Unknown46; i++) {
-            Unknown1C[i].Unknown0 *= scale;
+        for (int i = 0; i < Header->NumHotSpots; i++) {
+            HotSpots[i].Position *= scale;
         }
     }
 }
@@ -674,7 +675,7 @@ INCLUDE_ASM("animation/boardermodel", addTextureNames__17cBoarderModelPartP16cBo
 #ifdef SKIP_ASM
 void cBoarderModelPart::addTextureNames(cBoarderTextures* textures)
 {
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NUM_MATERIAL_TEXTURES; i++) {
         for (int j = 0; j < Header->NumNames; j++) {
             textures->addName(Names[j].Names[i]);
         }
@@ -691,14 +692,14 @@ void cBoarderModelPart::resolveTextures(cBoarderTextures* textures)
 
         for (int i = 0; i < Header->mNumMaterialGroups; i++) {
             if (libc__strncmp(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
-                materials[i].Flags |= 0x8000;
+                materials[i].Flags |= MDF_MATERIAL_BLENDED;
             }
             const tMaterialTextures* names = &Names[materials[i].TextureId];
             float value;
             if (names->Names[3][0]) {
-                value = names->Unknown14;
+                value = names->EnvMapStrength;
             } else if (names->Names[4][0]) {
-                value = -names->Unknown14;
+                value = -names->EnvMapStrength;
             } else {
                 value = 0.0f;
             }
@@ -768,7 +769,7 @@ static inline void poseJoint(t4Matrix& joint, const t4Matrix& parent, const t3Ve
 static t3Vector D_003D2978 = t3Vector(1.0f, 0.0758f, 0.002f);
 static t3Vector D_003D2968 = t3Vector(1.0f, 0.4746f, 0.0f);
 static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
-t4Matrix gBoneMatrices[50];
+t4Matrix gBoneMatrices[kMaxBones];
 #endif
 
 INCLUDE_ASM("animation/boardermodel", poseChildren__17cBoarderModelPartiP8t4Matrix);
@@ -788,7 +789,7 @@ INCLUDE_ASM("animation/boardermodel", transformHotSpot__17cBoarderModelPartiP8t4
 #ifdef SKIP_ASM
 t4Vector cBoarderModelPart::transformHotSpot(int index, t4Matrix* matrices)
 {
-    return matrices[Unknown1C[index].UnknownC] * t4Vector(Unknown1C[index].Unknown0, 1.0f);
+    return matrices[HotSpots[index].Joint] * t4Vector(HotSpots[index].Position, 1.0f);
 }
 #endif
 
@@ -807,7 +808,7 @@ void cBoarderModelPart::poseWithIK(t4Matrix* matrix, const t4Vector* first, cons
 
 INCLUDE_ASM("animation/boardermodel", solveTwoBoneIK__17cBoarderModelPartiiiPC8t4VectorP8t4Matrix);
 #ifdef SKIP_ASM
-// SSX 3's t4Matrix::setRotation: the rotation by an angle about an axis.
+// Sets the rotation by an angle about an axis.
 static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {
     float s;
@@ -838,7 +839,7 @@ static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
     m.Rows[3].w() = 1.0f;
 }
 
-// SSX 3's t4Matrix::preRotate: rotates about an axis before the matrix, which keeps its position.
+// Rotates about an axis before the matrix, which keeps its position.
 static inline void preRotate(t4Matrix& m, const t4Vector& axis, float angle)
 {
     t4Matrix old(m);
@@ -952,7 +953,7 @@ INCLUDE_ASM("animation/boardermodel", addPart__10tCharModelPC15tMdfModelHeaderPC
 void tCharModel::addPart(const tMdfModelHeader* header, const void* data)
 {
     int id = header->mPartId;
-    int index = Unknown08[id];
+    int index = PartIndices[id];
     if (index < 0) {
         for (index = 0; index < NumParts; index++) {
             if (!Parts[index].Header) {
@@ -960,7 +961,7 @@ void tCharModel::addPart(const tMdfModelHeader* header, const void* data)
             }
         }
     }
-    Unknown08[id] = index;
+    PartIndices[id] = index;
     Parts[index].load(header, data);
     mergeBlendedMatrices();
 }
@@ -1003,7 +1004,7 @@ void tCharModel::mergeBlendedMatrices()
         if (!header) {
             break;
         }
-        for (int j = 0; j < header->Unknown3C; j++) {
+        for (int j = 0; j < header->NumBlendedMatrices; j++) {
             tMdfBlendedMatrix* matrix = &part->BlendedMatrices[j];
             int id;
             for (id = 0; id < NumBlendedMatrices; id++) {
@@ -1027,13 +1028,13 @@ INCLUDE_ASM("animation/boardermodel", allocParts__10tCharModeli);
 #ifdef SKIP_ASM
 void tCharModel::allocParts(int numParts)
 {
-    Parts = reinterpret_cast<cBoarderModelPart*>(Unknown58F4->alloc(numParts * sizeof(cBoarderModelPart)));
+    Parts = reinterpret_cast<cBoarderModelPart*>(Bank->alloc(numParts * sizeof(cBoarderModelPart)));
     for (int i = 0; i < numParts; i++) {
-        new (&Parts[i]) cBoarderModelPart(Unknown58F4, Unknown58F8);
+        new (&Parts[i]) cBoarderModelPart(Bank, BoardBank);
     }
     NumParts = numParts;
-    for (int i = 0; i < 17; i++) {
-        Unknown08[i] = -1;
+    for (int i = 0; i < NUM_MODEL_PARTS; i++) {
+        PartIndices[i] = -1;
     }
 }
 #endif
@@ -1103,12 +1104,11 @@ void cBoarderModel::reset()
 
 INCLUDE_ASM("animation/boardermodel", resetBoards__FP13cBoarderModel);
 #ifdef SKIP_ASM
-// Drops what the parts with ID 1 loaded, and all that is in the second block.
 // Descriptive name: Drops the board parts of every model and empties the second pool.
 void resetBoards(cBoarderModel* model)
 {
     for (int i = 0; i < model->NumModels; i++) {
-        cBoarderModelPart* part = model->Models[i].getPart(1);
+        cBoarderModelPart* part = model->Models[i].getPart(kModelPart_Board);
         if (part) {
             part->clear();
         }
@@ -1141,15 +1141,15 @@ static inline void setPose(cBoarderModelPart* part, cBoarderSkeleton& skeleton, 
 {
     part->Skeleton = &skeleton;
     part->Matrices = &joints;
-    part->Unknown08 = &start;
+    part->InverseStartMatrices = &start;
 }
 
 // Gives each of the models' parts its skeleton and matrices, sets the matrices its joints start with, and turns the ones
-// at Unknown4C70 round: all 50 the first time, later only the board's.
+// in InverseStartMatrices round: all 50 the first time, later only the board's.
 void cBoarderModel::setupParts(t4Matrix* matrices, float value)
 {
     BoneMatrices = matrices;
-    for (int i = 0; i < 17; i++) {
+    for (int i = 0; i < kMaxParts; i++) {
         Parts[i] = 0;
         PartSkeletons[i] = -1;
     }
@@ -1169,7 +1169,7 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
                         break;
                     }
                 }
-                setPose(part, Skeletons[index], matrices[offset], model->Unknown4C70[offset]);
+                setPose(part, Skeletons[index], matrices[offset], model->InverseStartMatrices[offset]);
                 if (index > NumSkeletons - 1) {
                     NumSkeletons++;
                     setPartId(Skeletons[index], id);
@@ -1188,7 +1188,7 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
             cBoarderModelPart* part = &model->Parts[j];
             if (!part->IsScaled) {
                 for (int k = 0; k < part->Header->mNumBones; k++) {
-                    setFrameMatrix(part->Unknown08[k], part->Joints[k].StartPosition, part->Joints[k].StartAngles);
+                    setFrameMatrix(part->InverseStartMatrices[k], part->Joints[k].StartPosition, part->Joints[k].StartAngles);
                 }
             }
         }
@@ -1198,24 +1198,25 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
                 for (int k = 0; k < part->Header->mNumBones; k++) {
                     if (part->Joints[k].ParentPartId >= 0) {
                         cBoarderModelPart* other = model->getPart(part->Joints[k].ParentPartId);
-                        part->Unknown08[k] = part->Unknown08[k] * other->Unknown08[part->Joints[k].ParentJoint];
+                        part->InverseStartMatrices[k] =
+                            part->InverseStartMatrices[k] * other->InverseStartMatrices[part->Joints[k].ParentJoint];
                     }
                 }
             }
         }
-        if (model->Unknown4C == 0) {
-            model->Unknown4C = 1;
-            for (int j = 0; j < 50; j++) {
-                model->Unknown4C70[j].transposeInverse();
+        if (model->IsSetUp == 0) {
+            model->IsSetUp = 1;
+            for (int j = 0; j < kMaxBones; j++) {
+                model->InverseStartMatrices[j].transposeInverse();
                 t4Matrix scale = t4Matrix::Identity;
                 scale = scale.scale(t4Vector(value, value, value, 1.0f));
-                model->Unknown4C70[j] = model->Unknown4C70[j] * scale;
+                model->InverseStartMatrices[j] = model->InverseStartMatrices[j] * scale;
             }
         } else {
-            model->Unknown4C70[19].transposeInverse();
+            model->InverseStartMatrices[kBoardMatrix].transposeInverse();
             t4Matrix scale = t4Matrix::Identity;
             scale = scale.scale(t4Vector(value, value, value, 1.0f));
-            model->Unknown4C70[19] = model->Unknown4C70[19] * scale;
+            model->InverseStartMatrices[kBoardMatrix] = model->InverseStartMatrices[kBoardMatrix] * scale;
         }
     }
 }
@@ -1228,8 +1229,8 @@ void cBoarderModel::allocModels(int count)
     Models = reinterpret_cast<tCharModel*>(First.alloc(count * sizeof(tCharModel)));
     for (int i = 0; i < count; i++) {
         tCharModel* model = new (&Models[i]) tCharModel;
-        model->Unknown58F4 = &First;
-        model->Unknown58F8 = &Second;
+        model->Bank = &First;
+        model->BoardBank = &Second;
     }
     NumModels = count;
 }
@@ -1253,7 +1254,7 @@ void cBoarderModel::render(int index)
         cBoarderModelPart& part = getPartAt(model, i);
         partOffsets[part.Header->mPartId] = offset;
         for (int j = 0; j < part.Header->mNumBones; j++) {
-            gBoneMatrices[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
+            gBoneMatrices[offset + j] = part.InverseStartMatrices[j] * getBoneMatrices()[offset + j];
         }
         offset += part.Header->mNumBones;
     }
@@ -1313,7 +1314,7 @@ void cBoarderModel::drawFullDetail(int index)
             cBoarderModelPart& part = getPartAt(model, i);
             partOffsets[part.Header->mPartId] = offset;
             for (int j = 0; j < part.Header->mNumBones; j++) {
-                gBoneMatrices[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
+                gBoneMatrices[offset + j] = part.InverseStartMatrices[j] * getBoneMatrices()[offset + j];
             }
             offset += part.Header->mNumBones;
         }
@@ -1329,7 +1330,7 @@ INCLUDE_ASM("animation/boardermodel", setScale__13cBoarderModelf);
 void cBoarderModel::setScale(float value)
 {
     cBoarderSkeleton* skeleton = Skeletons;
-    for (int i = 0; i < 17; i++, skeleton++) {
+    for (int i = 0; i < kMaxParts; i++, skeleton++) {
         skeleton->Scale = value;
     }
     for (int i = 0; i < NumModels; i++) {
@@ -1370,7 +1371,7 @@ INCLUDE_ASM("animation/boardermodel", poseBoard__13cBoarderModelP8t4Matrix);
 #ifdef SKIP_ASM
 void cBoarderModel::poseBoard(t4Matrix* matrix)
 {
-    Parts[1]->poseChildren(-1, matrix);
+    Parts[kModelPart_Board]->poseChildren(-1, matrix);
 }
 #endif
 
@@ -1378,7 +1379,7 @@ INCLUDE_ASM("animation/boardermodel", poseBody__13cBoarderModelP8t4Matrix);
 #ifdef SKIP_ASM
 void cBoarderModel::poseBody(t4Matrix* matrix)
 {
-    Parts[0]->poseChildren(-1, matrix);
+    Parts[kModelPart_Body]->poseChildren(-1, matrix);
 }
 #endif
 
@@ -1386,7 +1387,7 @@ INCLUDE_ASM("animation/boardermodel", poseBodyWithIK__13cBoarderModelP8t4MatrixP
 #ifdef SKIP_ASM
 void cBoarderModel::poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
 {
-    Parts[0]->poseWithIK(matrix, first, second);
+    Parts[kModelPart_Body]->poseWithIK(matrix, first, second);
 }
 #endif
 
@@ -1395,7 +1396,7 @@ INCLUDE_ASM("animation/boardermodel", copyBones__13cBoarderModel);
 // Poses the parts from the third on, whose joints hang on other parts'.
 void cBoarderModel::copyBones()
 {
-    for (int i = 2; i < 17; i++) {
+    for (int i = 2; i < kMaxParts; i++) {
         if (Parts[i]) {
             Parts[i]->copyBones(Parts);
         }
@@ -1421,7 +1422,7 @@ void cMdfArchive::addModelPart(const char* name, tCharModel* model)
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
         const tMdfModelHeader* header = &ModelHeaders[i];
         if (func_002FD398(header->Name, name, 15) == 0) {
-            model->addPart(header, Data + header->Unknown10);
+            model->addPart(header, Data + header->DataOffset);
             return;
         }
     }
