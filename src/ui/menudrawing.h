@@ -1,6 +1,6 @@
 // Descriptive file name.
-#ifndef UI_MENUCOLOURS_H
-#define UI_MENUCOLOURS_H
+#ifndef UI_MENUDRAWING_H
+#define UI_MENUDRAWING_H
 
 #include "render/graphicstypes.h"
 
@@ -11,4 +11,13 @@
 #define COLOUR_RED tARGB(1.0f, 1.0f, 0.0f, 0.0f)
 #define COLOUR_GREEN tARGB(1.0f, 0.0f, 1.0f, 0.0f)
 
-#endif /* UI_MENUCOLOURS_H */
+// Descriptive names: where drawMenu puts the lines of a menu, as bits. Without a bit for x or y that is their left or
+// top edge.
+enum tMenuAlign {
+    MENU_UP_TO_X = 0x1, // x is the right edge
+    MENU_UP_TO_Y = 0x2, // y is the bottom edge
+    MENU_CENTRED_X = 0x4,
+    MENU_CENTRED_Y = 0x8
+};
+
+#endif /* UI_MENUDRAWING_H */

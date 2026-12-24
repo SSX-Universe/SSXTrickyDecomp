@@ -15,7 +15,7 @@
 #endif
 #include "string.h"
 #include <stdio.h>
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "fe/fe3dmenu.h"
 #include "main/gamedata.h"

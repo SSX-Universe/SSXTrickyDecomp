@@ -22,7 +22,7 @@
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"

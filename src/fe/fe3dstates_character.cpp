@@ -15,7 +15,7 @@
 #include "render/picturefiles.h"
 #include "realmem.h"
 #include "stdio.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlayman_callees.h"

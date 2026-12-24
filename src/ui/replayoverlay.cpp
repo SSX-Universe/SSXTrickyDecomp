@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/textids.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -1517,7 +1517,7 @@ void cReplayOverlay::drawReplayMenu()
     texts[REPLAY_MENU_EXIT] = appText(kOVExitReplay);
     texts[REPLAY_MENU_CONTINUE] = appText(kPauseMainContinue);
     drawBackdrop(165.0f, 0xF);
-    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
+    drawMenu(320.0f, 240.0f, MENU_CENTRED_X | MENU_CENTRED_Y, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
     drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
 }
 #endif

@@ -23,7 +23,7 @@
 #include "render/graphicsman.h"
 #include <string.h>
 #include "render/ps2screentint.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.

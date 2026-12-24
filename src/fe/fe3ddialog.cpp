@@ -1,5 +1,5 @@
 #include "common.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"

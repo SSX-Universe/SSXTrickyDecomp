@@ -7,7 +7,7 @@
 #include "fe/fe3dlistwidgets.h"
 #include "fe/fe3dstate.h"
 #include "main/gamedata.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 
 // The options screen (RTTI name): a menu of five pages, each with a menu of its own.
 

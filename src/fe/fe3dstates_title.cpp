@@ -22,7 +22,7 @@
 #include "realmem.h"
 #include "render/graphicsman.h"
 #include "stdio.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"

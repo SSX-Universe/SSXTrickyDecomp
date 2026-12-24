@@ -26,7 +26,7 @@
 #include "fe/fe3dwlist.h"
 #include "render/pictureman.h"
 #include "main/gamedata.h"
-#include "ui/menucolours.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
