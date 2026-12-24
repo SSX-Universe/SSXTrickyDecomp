@@ -236,7 +236,7 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   retail: intersect/aifwddiff's two 8-byte cBxCache members, most small members
   of cBXAudio, cMusicSys and the riders. A copy of a header's inline non-virtual function in one unit alone points to `#pragma
   implementation` there. A linked unit needs the right order; the match count doesn't see it.
-- `.text` size differences (main/courseresolve_common, object/counternode, ai/aistate, intersect/tree, ...): inline
+- `.text` size differences (main/courseresolve_common, object/counternode, ai/ai, intersect/tree, ...): inline
   copies retail has elsewhere or functions of a neighbour, not looked at.
 
 **Next steps:**
