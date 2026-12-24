@@ -507,7 +507,7 @@ void cBoarder::checkRailBoardCollisions()
         } else {
             RailslideMode = tUnknown1DC_1;
         }
-        gpBXAudio->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
+        gpBXAudio->RailSurface = static_cast<tRailSurface>(info.Stype);
         SurfaceType = info.Stype;
         flagEventBoostPowerUp(RiderMetrix.evLand(RailslideMode, IsRidingFakie, 0));
         setMotionState(3);

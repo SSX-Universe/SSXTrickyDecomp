@@ -156,7 +156,7 @@ INCLUDE_ASM("sound/ssxSpeech", StoreNarratorHandle__Fi);
 // Descriptive name: Keeps the sample handle of the narrator line that was requested last.
 void StoreNarratorHandle(int handle)
 {
-    gpBXAudio->Unknown7DC8 = handle;
+    gpBXAudio->LastNarratorHandle = handle;
 }
 #endif
 
@@ -187,10 +187,10 @@ INCLUDE_ASM("sound/ssxSpeech", LoadNarratorBreakpoints__8cBXAudioPCc);
 // Reads the narrator's lines from its script: the section `name`, then the one of the language.
 void cBXAudio::LoadNarratorBreakpoints(const char* name)
 {
-    Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
-    Unknown7DC0 = new ("NarrSpeechSamples", 0) tSpokenSequence[15];
-    Unknown7DC4 = 0;
-    MEM_clear(Unknown7DC0, 15 * sizeof(tSpokenSequence));
+    NarratorHandles = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
+    NarratorSentences = new ("NarrSpeechSamples", 0) tSpokenSequence[15];
+    NumNarratorSentences = 0;
+    MEM_clear(NarratorSentences, 15 * sizeof(tSpokenSequence));
     FileParser parser(kpNarratorScriptFilename, 0x10);
     for (int pass = 0; pass < 2; pass++) {
         const char* suffixes[5] = {"_ENG", "_ENG", "_GER", "_FRE", "_JAP"};
@@ -208,7 +208,7 @@ void cBXAudio::LoadNarratorBreakpoints(const char* name)
         }
         if (parser.FindSection(section)) {
             while (!parser.IsEOF()) {
-                tSpokenSequence* line = &Unknown7DC0[Unknown7DC4++];
+                tSpokenSequence* line = &NarratorSentences[NumNarratorSentences++];
                 int count = 0;
                 char* id = parser.GetName();
                 sscanf(id, "%d", &line->Unknown00);
@@ -246,15 +246,15 @@ INCLUDE_ASM("sound/ssxSpeech", FreeNarratorBreakpoints__FP8cBXAudio);
 // Descriptive name: Frees the breakpoints of the narrator's sentences.
 void FreeNarratorBreakpoints(cBXAudio* audio)
 {
-    if (audio->Unknown7DBC) {
-        delete audio->Unknown7DBC;
-        audio->Unknown7DBC = 0;
+    if (audio->NarratorHandles) {
+        delete audio->NarratorHandles;
+        audio->NarratorHandles = 0;
     }
-    if (audio->Unknown7DC0) {
-        delete[] audio->Unknown7DC0;
-        audio->Unknown7DC0 = 0;
+    if (audio->NarratorSentences) {
+        delete[] audio->NarratorSentences;
+        audio->NarratorSentences = 0;
     }
-    audio->Unknown7DC4 = 0;
+    audio->NumNarratorSentences = 0;
 }
 #endif
 
@@ -292,17 +292,17 @@ INCLUDE_ASM("sound/ssxSpeech", PlayNarratorLines__FP8cBXAudioi);
 void PlayNarratorLines(cBXAudio* audio, int id)
 {
     tSpokenSequence* line = 0;
-    for (int i = 0; i < audio->Unknown7DC4; i++) {
-        if (audio->Unknown7DC0[i].Unknown00 == id) {
-            line = &audio->Unknown7DC0[i];
+    for (int i = 0; i < audio->NumNarratorSentences; i++) {
+        if (audio->NarratorSentences[i].Unknown00 == id) {
+            line = &audio->NarratorSentences[i];
         }
     }
     if (line) {
-        audio->Unknown7DC8 = -1;
+        audio->LastNarratorHandle = -1;
         int sentence;
         for (int i = 0; (sentence = line->Unknown04[i]) != 0; i++) {
             if (sentence == -1) {
-                Push(audio->Unknown7DBC, audio->Unknown7DC8);
+                Push(audio->NarratorHandles, audio->LastNarratorHandle);
             } else {
                 AddNarratorLine(audio, sentence);
             }
@@ -317,13 +317,13 @@ INCLUDE_ASM("sound/ssxSpeech", PopPlayedNarratorLines__FP8cBXAudio);
 // Descriptive name: Removes the narrator lines that have been played from the queue and returns how many there were.
 int PopPlayedNarratorLines(cBXAudio* audio)
 {
-    if (!audio->Unknown7DBC || Empty(audio->Unknown7DBC)) {
+    if (!audio->NarratorHandles || Empty(audio->NarratorHandles)) {
         return 1;
     }
     int count = 0;
-    while ((!Empty(audio->Unknown7DBC) && audio->STREAM_IsRequestedDequeued(audio->Unknown7DBC->Array[audio->Unknown7DBC->Tail])) ||
-           Peek(audio->Unknown7DBC) < 0) {
-        Pop(audio->Unknown7DBC);
+    while ((!Empty(audio->NarratorHandles) && audio->STREAM_IsRequestedDequeued(audio->NarratorHandles->Array[audio->NarratorHandles->Tail])) ||
+           Peek(audio->NarratorHandles) < 0) {
+        Pop(audio->NarratorHandles);
         count++;
     }
     return count;
@@ -392,8 +392,8 @@ void cBXAudio::StopNarrator()
         cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
         if (instance && reinterpret_cast<int>(instance->mPtr) == 1) {
             ClearAndPurge(0);
-            if (Unknown7DBC) {
-                Unknown7DBC->Tail = Unknown7DBC->Head;
+            if (NarratorHandles) {
+                NarratorHandles->Tail = NarratorHandles->Head;
             }
         }
     }
@@ -421,20 +421,20 @@ void cBXAudio::SayLessonLine(int value)
         int event = 0;
         switch (value) {
         case 0:
-            if (!(Unknown7DCC & 2)) {
-                Unknown7DCC |= 2;
+            if (!(LinesSaid & 2)) {
+                LinesSaid |= 2;
                 event |= 1;
             }
             break;
         case 1:
-            if (!(Unknown7DCC & 4)) {
-                Unknown7DCC |= 4;
+            if (!(LinesSaid & 4)) {
+                LinesSaid |= 4;
                 event |= 2;
             }
             break;
         case 2:
-            if (!(Unknown7DCC & 8)) {
-                Unknown7DCC |= 8;
+            if (!(LinesSaid & 8)) {
+                LinesSaid |= 8;
                 event |= 2;
             }
             break;
@@ -482,7 +482,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayEventResult__FP8cBXAudio);
 // Introduces the riders once, before a race or a show-off.
 int SayEventResult(cBXAudio* audio)
 {
-    if (audio->Unknown7DCC & 1) {
+    if (audio->LinesSaid & 1) {
         return 0;
     }
     if (audio->ReplayMode()) {
@@ -616,7 +616,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayRaceResult__FP8cBXAudio);
 // Introduces the first player's rider and its place.
 int SayRaceResult(cBXAudio* audio)
 {
-    if (audio->Unknown7DCC & 1) {
+    if (audio->LinesSaid & 1) {
         return 0;
     }
     if (audio->ReplayMode()) {
@@ -687,7 +687,7 @@ int SayRaceResult(cBXAudio* audio)
         addRaceMedalEvent(medal, 2, language, record, 1);
     }
     audio->SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
-    audio->Unknown7DCC |= 1;
+    audio->LinesSaid |= 1;
     return 1;
 }
 #endif
@@ -697,7 +697,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayShowoffResult__FP8cBXAudio);
 
 int SayShowoffResult(cBXAudio* audio)
 {
-    if (audio->Unknown7DCC & 1) {
+    if (audio->LinesSaid & 1) {
         return 0;
     }
     if (audio->ReplayMode()) {
@@ -729,7 +729,7 @@ int SayShowoffResult(cBXAudio* audio)
     audio->ClearAndPurge(0);
     addShowoffResultEvent(medal, 3, language, record, 0x11, 1);
     audio->SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
-    audio->Unknown7DCC |= 1;
+    audio->LinesSaid |= 1;
     return 1;
 }
 #endif
@@ -739,10 +739,10 @@ INCLUDE_ASM("sound/ssxSpeech", SayResultsScreen__8cBXAudio);
 // Sums up the race once it is over.
 void cBXAudio::SayResultsScreen()
 {
-    if (Unknown7DCC & 0x10) {
+    if (LinesSaid & 0x10) {
         return;
     }
-    Unknown7DCC |= 0x10;
+    LinesSaid |= 0x10;
     if (SayEventResult(this)) {
         func_00230610(2);
         SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
@@ -973,19 +973,19 @@ void cBXAudio::SayUnlocked()
 
 INCLUDE_ASM("sound/ssxSpeech", SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi);
 #ifdef SKIP_ASM
-// Announces a trick, and describes it when Unknown6E00 is still 0. The original assigns lineB again at the end without
+// Announces a trick, and describes it when NumTrickNamesSaid is still 0. The original assigns lineB again at the end without
 // using it: the second name is never spoken, but its jump table is in the game.
 // 98.4%, see doc/problematic_functions.md
 void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
 {
-    if (!ReplayMode() && Unknown6E04 && rider->FinishTime < 0) {
+    if (!ReplayMode() && TrickSpeechAccepted && rider->FinishTime < 0) {
         int kind = 2;
         while (kind >= 0 && points < kTrickRemarkPoints[kind]) {
             kind--;
         }
         if (ShouldSay(this, kind)) {
             func_0022E8F8(4, 2, 2, points < 4000 ? 1 : 2);
-            if (Unknown6E00 == 0) {
+            if (NumTrickNamesSaid == 0) {
                 int mask24 = 0;
                 int mask10 = 0;
                 int mask14 = 0;
@@ -1588,9 +1588,9 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                             break;
                         }
                     }
-                    Unknown6E04 = addTrickNameEvent(mask10, mask14, mask18, mask1C, mask20, lineA, lineB, mask24);
-                    if (Unknown6E04) {
-                        Unknown6E00++;
+                    TrickSpeechAccepted = addTrickNameEvent(mask10, mask14, mask18, mask1C, mask20, lineA, lineB, mask24);
+                    if (TrickSpeechAccepted) {
+                        NumTrickNamesSaid++;
                         if (trick->lateGrab) {
                             lineA = -1;
                             switch (trick->lateGrab) {
@@ -2389,7 +2389,7 @@ void cBXAudio::SayFinishLine(cBoarder* rider)
         !ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
         rider == GetFocusRider(-1) &&
-        Unknown6E50 &&
+        MusicSection &&
         ShouldSay(this, 0x16)) {
         addFinishLineEvent();
     }
@@ -2557,10 +2557,10 @@ void cBXAudio::SayCheckpoint(cBoarder* rider)
     if (rider->FinishTime < 0 && !ReplayMode()) {
         tRaceRoster* roster = gGameData.getRoster();
         if (roster->Mode != kGameModeLesson && rider->Unknown41C == 1) {
-            Unknown6E6C[rider->ViewIndex]++;
+            NumCheckpoints[rider->ViewIndex]++;
             if (rider == GetFocusRider(-1) && ShouldSay(this, 0xB) && roster->Mode >= kGameModePracticeRace &&
                 roster->Mode < kGameModeLesson) {
-                addCheckpointEvent(1, (1 << (Unknown6E6C[rider->ViewIndex] + 1)) | 1);
+                addCheckpointEvent(1, (1 << (NumCheckpoints[rider->ViewIndex] + 1)) | 1);
             }
         }
     }
@@ -2733,7 +2733,7 @@ INCLUDE_ASM("sound/ssxSpeech", PositionChangeSpeech__8cBXAudioP8cBoarderT1);
 // Two riders near each other meet: one of them talks to the other.
 void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
 {
-    if (cAppMan::TheAppMan->Game->AI->Tick - Unknown7DDC < 600) {
+    if (cAppMan::TheAppMan->Game->AI->Tick - EventStartTick < 600) {
         return;
     }
     if (rider->FinishTime >= 0 || opponent->FinishTime >= 0) {
@@ -3041,9 +3041,9 @@ INCLUDE_ASM("sound/ssxSpeech", StoreScriptHandle__Fi);
 // Queues the handle of a tutorial sentence.
 void StoreScriptHandle(int handle)
 {
-    Push(gpBXAudio->Unknown7DD4, handle);
+    Push(gpBXAudio->ScriptHandles, handle);
     gpBXAudio->func_00228BB0(1, 0);
-    gpBXAudio->Unknown7DD8 = 1;
+    gpBXAudio->ScriptHandleStored = 1;
 }
 #endif
 
@@ -3051,9 +3051,9 @@ INCLUDE_ASM("sound/ssxSpeech", InitScriptSpeech__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::InitScriptSpeech()
 {
-    if (!Unknown6E64) {
-        Unknown6E64 = 1;
-        Unknown7DD4 = new ("CharScriptSampleHandles", 0x10) cCircBuffer(20);
+    if (!ScriptSpeechReady) {
+        ScriptSpeechReady = 1;
+        ScriptHandles = new ("CharScriptSampleHandles", 0x10) cCircBuffer(20);
         ClearAndPurge(1);
     }
 }
@@ -3064,11 +3064,11 @@ INCLUDE_ASM("sound/ssxSpeech", PurgeScriptSpeech__8cBXAudio);
 // Stops the speech and frees its queue.
 void cBXAudio::PurgeScriptSpeech()
 {
-    if (Unknown6E64) {
+    if (ScriptSpeechReady) {
         ClearAndPurge(1);
-        Unknown6E64 = 0;
-        delete Unknown7DD4;
-        Unknown7DD4 = 0;
+        ScriptSpeechReady = 0;
+        delete ScriptHandles;
+        ScriptHandles = 0;
     }
 }
 #endif
@@ -3089,7 +3089,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsScriptLineReady__8cBXAudio);
 #ifdef SKIP_ASM
 bool cBXAudio::IsScriptLineReady()
 {
-    if (!Unknown6E64) {
+    if (!ScriptSpeechReady) {
         return 1;
     }
     int handle = SPEECH_GetStreamHandle(1);
@@ -3113,7 +3113,7 @@ INCLUDE_ASM("sound/ssxSpeech", PlayScriptEvent__8cBXAudioP8cBoarderi);
 // of speech. When there is a speech queue, the lines waiting in it are given the rider's position and started.
 void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
 {
-    if (!Unknown7DD0) {
+    if (!ScriptEventsOn) {
         return;
     }
     if (event < 1000) {
@@ -3123,7 +3123,7 @@ void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
             OPTS_VolControl(GetCurrAppliedVolumePtr(3));
             OPTS_Radius(gRiderHearingRadius, -1.0f);
             OPTS_Position(&rider->Position);
-            Unknown6E08 = SFX_End();
+            ScriptSoundHandle = SFX_End();
         } else if (event < 0x100) {
             int musicEvent = event - 0x80;
             if (musicEvent == 0x50) {
@@ -3132,16 +3132,16 @@ void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
                 BindingsOff(rider);
             }
         }
-    } else if (!Unknown6E64) {
+    } else if (!ScriptSpeechReady) {
         SayScriptLine(this, rider, event, 0);
-    } else if (Unknown7DD4->Head != Unknown7DD4->Tail) {
-        int handle = Pop(Unknown7DD4);
+    } else if (ScriptHandles->Head != ScriptHandles->Tail) {
+        int handle = Pop(ScriptHandles);
         while (handle != -2) {
             if (handle >= 0) {
                 BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Position;
                 STREAM_ReleaseHold(SPEECH_GetStreamHandle(1), handle);
             }
-            handle = Pop(Unknown7DD4);
+            handle = Pop(ScriptHandles);
         }
     }
 }
@@ -3152,7 +3152,7 @@ INCLUDE_ASM("sound/ssxSpeech", StopAISpeech__8cBXAudio);
 // Stops the rider's sound and the speech.
 void cBXAudio::StopAISpeech()
 {
-    BANKMONITOR_StopHandle(Unknown6E08, 0.0f, MONITOR_BANK);
+    BANKMONITOR_StopHandle(ScriptSoundHandle, 0.0f, MONITOR_BANK);
     ClearAndPurge(1);
 }
 #endif
@@ -3174,12 +3174,12 @@ void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue)
     }
     if (queue) {
         audio->func_00228BB0(1, -1);
-        audio->Unknown7DD8 = 0;
+        audio->ScriptHandleStored = 0;
         audio->SPEECH_SetRequest(1, position, StoreScriptHandle, 0, 1500.0f);
-        if (!audio->Unknown7DD8) {
-            Push(audio->Unknown7DD4, -1);
+        if (!audio->ScriptHandleStored) {
+            Push(audio->ScriptHandles, -1);
         }
-        Push(audio->Unknown7DD4, -2);
+        Push(audio->ScriptHandles, -2);
         audio->func_00228BB0(1, 0);
     } else {
         audio->SPEECH_SetRequest(1, position, 0, 0, 1500.0f);
@@ -3191,9 +3191,9 @@ INCLUDE_ASM("sound/ssxSpeech", ShouldSay__FP8cBXAudioi);
 #ifdef SKIP_ASM
 int ShouldSay(cBXAudio* audio, int kind)
 {
-    int level = audio->Unknown383C;
-    if (audio->Unknown6E68 < level) {
-        level = audio->Unknown6E68;
+    int level = audio->SpeechAmount;
+    if (audio->SpeechAmountLimit < level) {
+        level = audio->SpeechAmountLimit;
     }
     return static_cast<int>(BXrand() & 0x3FF) < kLineChances[kind][level];
 }

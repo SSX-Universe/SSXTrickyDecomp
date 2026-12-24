@@ -1097,8 +1097,8 @@ INCLUDE_ASM("ai/ridermetrix", evTakeoff__12cRiderMetrixiiii);
 float cRiderMetrix::evTakeoff(int arg1, int rail, int arg3, int arg4)
 {
     if (func_00157C50()) {
-        gpBXAudio->Unknown6E04 = 1;
-        gpBXAudio->Unknown6E00 = 0;
+        gpBXAudio->TrickSpeechAccepted = 1;
+        gpBXAudio->NumTrickNamesSaid = 0;
     }
     float score = 0.0f;
     if (InitTrickRailslideMode) {

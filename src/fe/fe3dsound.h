@@ -28,11 +28,15 @@ public:
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech() {} // slot 11
     virtual void func_00271460(int value) {} // slot 12
-    virtual void func_00271458(int value) {} // slot 13
-    virtual void func_00271450(int value) {} // slot 14
+    // Descriptive name: the sound of leaving the title screen..
+    virtual void playTitleTransition(int value) {} // slot 13
+    // Descriptive name: the sound of moving to the character screens..
+    virtual void playCharacterTransition(int value) {} // slot 14
     virtual void func_00271448(int value) {} // slot 15
-    virtual void func_00271440() {} // slot 16
-    virtual void func_00271438() {} // slot 17
+    // Descriptive name: the sound of moving to the DVD content..
+    virtual void playDVDContentTransition() {} // slot 16
+    // Descriptive name: fades out the sound of a move through the front end..
+    virtual void stopTransitionSound() {} // slot 17
     // Descriptive name: resumes the music with the title screen's part.
     virtual void playTitleMusic() {} // slot 18
     // Descriptive name: goes to the part of the music for the choice of the mode.
@@ -102,8 +106,10 @@ public:
     virtual float getSFXVolume() { return 0.0f; } // slot 51
     // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
     virtual void setSFXVolume(float value) {} // slot 52
-    virtual int func_002712E8() { return 0; } // slot 53
-    virtual void func_002712E0(int value) {} // slot 54
+    // Descriptive name: whether the arcade sounds are on..
+    virtual int getArcadeSFX() { return 0; } // slot 53
+    // Descriptive name: turns the arcade sounds on or off..
+    virtual void setArcadeSFX(int value) {} // slot 54
 };
 
 class cFE3DSound : public cFE3DSoundBase {
@@ -131,11 +137,15 @@ public:
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech(); // slot 11
     virtual void func_00271460(int value); // slot 12
-    virtual void func_00271458(int value); // slot 13
-    virtual void func_00271450(int value); // slot 14
+    // Descriptive name: the sound of leaving the title screen..
+    virtual void playTitleTransition(int value); // slot 13
+    // Descriptive name: the sound of moving to the character screens..
+    virtual void playCharacterTransition(int value); // slot 14
     virtual void func_00271448(int value); // slot 15
-    virtual void func_00271440(); // slot 16
-    virtual void func_00271438(); // slot 17
+    // Descriptive name: the sound of moving to the DVD content..
+    virtual void playDVDContentTransition(); // slot 16
+    // Descriptive name: fades out the sound of a move through the front end..
+    virtual void stopTransitionSound(); // slot 17
     // Descriptive name: resumes the music with the title screen's part.
     virtual void playTitleMusic(); // slot 18
     // Descriptive name: goes to the part of the music for the choice of the mode.
@@ -205,8 +215,10 @@ public:
     virtual float getSFXVolume(); // slot 51
     // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
     virtual void setSFXVolume(float value); // slot 52
-    virtual int func_002712E8(); // slot 53
-    virtual void func_002712E0(int value); // slot 54
+    // Descriptive name: whether the arcade sounds are on..
+    virtual int getArcadeSFX(); // slot 53
+    // Descriptive name: turns the arcade sounds on or off..
+    virtual void setArcadeSFX(int value); // slot 54
 
     /* 0x04 */ int Unknown04;
 };

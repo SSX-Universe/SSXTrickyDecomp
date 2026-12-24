@@ -200,7 +200,7 @@ void cFE3DStateOptions::showSoundOptions()
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(6))->Widget)->setValue(
         object->getSFXVolume());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(7))->Widget);
-    if (object->func_002712E8()) {
+    if (object->getArcadeSFX()) {
         menu->setSelectedByIndex(0);
     } else {
         menu->setSelectedByIndex(1);
@@ -253,11 +253,11 @@ void cFE3DStateOptions::applySoundOptions()
     options->Settings.SFXVolume = bar->Value;
     menu = static_cast<cFE3DMenu*>(getItem(items, 7));
     if (menu->Selected->ID == 0x12) {
-        object->func_002712E0(1);
-        options->Settings.Unknown166C = 1;
+        object->setArcadeSFX(1);
+        options->Settings.UseArcadeSFX = 1;
     } else {
-        object->func_002712E0(0);
-        options->Settings.Unknown166C = 0;
+        object->setArcadeSFX(0);
+        options->Settings.UseArcadeSFX = 0;
     }
 }
 #endif
@@ -1259,7 +1259,7 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
         break;
     case 18:
     case 19:
-        object->func_002712E0(next->ID == 0x12);
+        object->setArcadeSFX(next->ID == 0x12);
         object->playSound(0x17);
         break;
     }

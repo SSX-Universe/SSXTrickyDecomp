@@ -49,7 +49,7 @@ cFE3DState* cFE3DStateTitle::createNextState()
     } else if (selection == 1) {
         state = new ("f3stdvd", 0) cFE3DStateDVDContent;
         scene->Sound->playDVDContentMusic();
-        scene->Sound->func_00271440();
+        scene->Sound->playDVDContentTransition();
     }
     return state;
 }

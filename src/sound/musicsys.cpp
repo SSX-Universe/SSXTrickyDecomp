@@ -496,8 +496,8 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
                            int bank)
     : mHandle(-1), mpStreamBuffer(0), mBank(bank), mpVolControl(volControl), mVolume(volume), mFadingOut(0),
       mNumBankData(0), mTransitioning(0), mBPM(120.0f), mBeatsPerMeasure(4), mMeasuresPerBar(2), mPhrasesPerBank(4),
-      Unknown110(2), Unknown114(8), mPhraseAlign(16), mDelayCount(0), mDelayFeedback(90), mDelayTime(100),
-      Unknown128(50), mPathLevel(100), Unknown130(100)
+      NumSectionPhrases(2), mBeatsPerPhrase(8), mPhraseAlign(16), mDelayCount(0), mDelayFeedback(90), mDelayTime(100),
+      mDelayLevel(50), mPathLevel(100), mAsyncLevel(100)
 {
     mpStreamBuffer = new ("PathfinderStream", 0) char[0x37000];
     gMusicSys->mParser.rewind();
@@ -510,14 +510,14 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
             gMusicSys->mParser.AssignInt("BeatsPerMeasure", &mBeatsPerMeasure);
             gMusicSys->mParser.AssignInt("MeasuresPerBar", &mMeasuresPerBar);
             gMusicSys->mParser.AssignInt("PhrasesPerbank", reinterpret_cast<int*>(&mPhrasesPerBank));
-            gMusicSys->mParser.AssignInt("BeatsPerPhrase", &Unknown114);
+            gMusicSys->mParser.AssignInt("BeatsPerPhrase", &mBeatsPerPhrase);
             gMusicSys->mParser.AssignInt("PhraseAlign", &mPhraseAlign);
             gMusicSys->mParser.AssignInt("DelayCount", &mDelayCount);
             gMusicSys->mParser.AssignInt("DelayTime", &mDelayTime);
             gMusicSys->mParser.AssignInt("DelayFeedback", &mDelayFeedback);
-            gMusicSys->mParser.AssignInt("DelayLevel", &Unknown128);
+            gMusicSys->mParser.AssignInt("DelayLevel", &mDelayLevel);
             gMusicSys->mParser.AssignInt("PathLevel", &mPathLevel);
-            gMusicSys->mParser.AssignInt("AsyncLevel", &Unknown130);
+            gMusicSys->mParser.AssignInt("AsyncLevel", &mAsyncLevel);
             if (gMusicSys->mParser.AssignString("LOOPDATA", mLoopData[mNumBankData])) {
                 mNumBankData++;
             }
@@ -662,14 +662,14 @@ int cMusicStream::GetRandomBank()
 
 INCLUDE_ASM("sound/musicsys", pickPhraseOffset__12cMusicStreamii);
 #ifdef SKIP_ASM
-int cMusicStream::pickPhraseOffset(int a, int b)
+int cMusicStream::pickPhraseOffset(int section, int uberBeat)
 {
-    if (!a) {
-        if (!b) {
+    if (!section) {
+        if (!uberBeat) {
             return (SoundSys->SndRand() % (mPhrasesPerBank - 1)) * mPhraseAlign;
         }
-    } else if (!b) {
-        return (SoundSys->SndRand() % Unknown110 + mPhrasesPerBank) * mPhraseAlign;
+    } else if (!uberBeat) {
+        return (SoundSys->SndRand() % NumSectionPhrases + mPhrasesPerBank) * mPhraseAlign;
     }
     return (mPhrasesPerBank - 1) * mPhraseAlign;
 }
@@ -814,14 +814,14 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cStreamSys(MaxBanks, numStreams, audioMode), mParser(kpMusicConfigFilename, 0)
 {
     mNumSongs = 0;
-    Unknown36E4 = 0;
+    NumMarkedSongs = 0;
     CurrentSong = 0;
     PlayedSongMask = 0;
     mSongInstance = 0;
-    Unknown3700 = 0;
-    Unknown3704 = 0;
-    Unknown3708 = 0;
-    Unknown3714 = 0;
+    mSongPlaying = 0;
+    PhraseSection = 0;
+    BeatTracking = 0;
+    FrontEndPart = MUSIC_TITLE;
     gMusicSys = this;
     mParser.rewind();
     if (mParser.FindSection("GLOBAL")) {
@@ -872,7 +872,7 @@ void cMusicSys::SetSectionSongs(const char* section)
 {
     FileParser file(kpMusicMapFilename, 0x10);
     PlayedSongMask = 0;
-    Unknown36E4 = 0;
+    NumMarkedSongs = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
         while (!file.IsEOF() && getNumActiveSongs() < 4) {
@@ -882,7 +882,7 @@ void cMusicSys::SetSectionSongs(const char* section)
                 for (int i = 0; i < mNumSongs; i++) {
                     if (func_002FD7F0(SongNames[i], song)) {
                         PlayedSongMask |= 1 << i;
-                        Unknown36E4++;
+                        NumMarkedSongs++;
                         break;
                     }
                 }
@@ -891,7 +891,7 @@ void cMusicSys::SetSectionSongs(const char* section)
     }
     if (PlayedSongMask == 0) {
         PlayedSongMask = 1;
-        Unknown36E4++;
+        NumMarkedSongs++;
     }
     CurrentSong = -1;
     MUSIC_NextSong();
@@ -921,14 +921,14 @@ void cMusicSys::MUSIC_Start(const char* name, int bank)
     if (volControl) {
         OPTS_Vol(static_cast<signed char>(SNDOPTS_FMAX(SNDOPTS_MIN(volume * *volControl, 127.0f), 0.0f)));
     }
-    Unknown3714 = 0;
+    FrontEndPart = MUSIC_TITLE;
     if (name) {
         mSongInstance = NewSongInstance(mBasePath, name, this, volume, volControl, bank);
     } else {
         mSongInstance = NewSongInstance(mBasePath, SongNames[CurrentSong], this, volume, volControl, bank);
     }
     MUSIC_LoadLoopBank();
-    Unknown3700 = 1;
+    mSongPlaying = 1;
 }
 #endif
 
@@ -965,7 +965,7 @@ void cMusicSys::MUSIC_Stop()
     MUSIC_Resume();
     delete mSongInstance;
     mSongInstance = 0;
-    Unknown3700 = 0;
+    mSongPlaying = 0;
 }
 #endif
 
@@ -973,14 +973,14 @@ INCLUDE_ASM("sound/musicsys", MUSIC_Event__9cMusicSysi);
 #ifdef SKIP_ASM
 void cMusicSys::MUSIC_Event(int value)
 {
-    if (value == 10 && Unknown3700 == 0) {
+    if (value == 10 && mSongPlaying == 0) {
         return;
     }
     if (mSongInstance) {
         mSongInstance->sendEvent(value);
     }
     if (value == 10) {
-        Unknown3700 = 0;
+        mSongPlaying = 0;
     }
 }
 #endif
@@ -989,14 +989,14 @@ INCLUDE_ASM("sound/musicsys", sendUrgentEvent__9cMusicSysi);
 #ifdef SKIP_ASM
 void cMusicSys::sendUrgentEvent(int value)
 {
-    if (value == 10 && Unknown3700 == 0) {
+    if (value == 10 && mSongPlaying == 0) {
         return;
     }
     if (mSongInstance) {
         mSongInstance->sendUrgentEvent(value);
     }
     if (value == 10) {
-        Unknown3700 = 0;
+        mSongPlaying = 0;
     }
 }
 #endif
@@ -1168,7 +1168,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_StartBeatMonitor__9cMusicSysi);
 void cMusicSys::MUSIC_StartBeatMonitor(int force)
 {
     cMusicStream* stream = mSongInstance;
-    if (stream && !stream->mTransitioning && (!force ? !Unknown3708 : (Unknown3710 = 1))) {
+    if (stream && !stream->mTransitioning && (!force ? !BeatTracking : (BeatRestart = 1))) {
         stream->mTransitioning = 1;
         MONITOR_Create(0, static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatMonitorCallback), 0, 0, 0, 0, 0);
     }
@@ -1179,7 +1179,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_StopBeatMonitor__9cMusicSysi);
 #ifdef SKIP_ASM
 void cMusicSys::MUSIC_StopBeatMonitor(int force)
 {
-    if (mSongInstance && (force || !Unknown3708)) {
+    if (mSongInstance && (force || !BeatTracking)) {
         MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatMonitorCallback));
         MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback));
         MUSIC_ClearBeatMonitor();
@@ -1203,7 +1203,7 @@ void cMusicSys::MUSIC_QueueBeat(cMusicStream* stream)
         float beatLength = stream->GetBeatLength();
         float timeLeft = stream->GetTimeToNextBeat();
         int beat = stream->GetCurrentBeat() + 1;
-        int offset = stream->pickPhraseOffset(Unknown3704, Unknown3708);
+        int offset = stream->pickPhraseOffset(PhraseSection, BeatTracking);
         MONITOR_Create(static_cast<int>(timeLeft), static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback), mSongInstance, offset, beat,
                        static_cast<int>(beatLength), 0);
     }
@@ -1267,9 +1267,9 @@ INCLUDE_ASM("sound/musicsys", playTitleMusic__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::playTitleMusic()
 {
-    if (Unknown3714 != 0) {
-        MUSIC_Event(0);
-        Unknown3714 = 0;
+    if (FrontEndPart != MUSIC_TITLE) {
+        MUSIC_Event(MUSIC_TITLE);
+        FrontEndPart = MUSIC_TITLE;
     }
 }
 #endif
@@ -1278,9 +1278,9 @@ INCLUDE_ASM("sound/musicsys", playModeSelectMusic__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::playModeSelectMusic()
 {
-    if (Unknown3714 != 1) {
-        MUSIC_Event(1);
-        Unknown3714 = 1;
+    if (FrontEndPart != MUSIC_MODE_SELECT) {
+        MUSIC_Event(MUSIC_MODE_SELECT);
+        FrontEndPart = MUSIC_MODE_SELECT;
     }
 }
 #endif
@@ -1289,9 +1289,9 @@ INCLUDE_ASM("sound/musicsys", playCharacterMusic__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::playCharacterMusic()
 {
-    if (Unknown3714 != 2) {
-        MUSIC_Event(2);
-        Unknown3714 = 2;
+    if (FrontEndPart != MUSIC_CHARACTER) {
+        MUSIC_Event(MUSIC_CHARACTER);
+        FrontEndPart = MUSIC_CHARACTER;
     }
 }
 #endif
@@ -1300,9 +1300,9 @@ INCLUDE_ASM("sound/musicsys", playEventMusic__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::playEventMusic()
 {
-    if (Unknown3714 != 3) {
-        MUSIC_Event(3);
-        Unknown3714 = 3;
+    if (FrontEndPart != MUSIC_EVENT) {
+        MUSIC_Event(MUSIC_EVENT);
+        FrontEndPart = MUSIC_EVENT;
     }
 }
 #endif
@@ -1311,9 +1311,9 @@ INCLUDE_ASM("sound/musicsys", playOptionsMusic__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::playOptionsMusic()
 {
-    if (Unknown3714 != 5) {
-        MUSIC_Event(5);
-        Unknown3714 = 5;
+    if (FrontEndPart != MUSIC_OPTIONS) {
+        MUSIC_Event(MUSIC_OPTIONS);
+        FrontEndPart = MUSIC_OPTIONS;
     }
 }
 #endif
@@ -1322,9 +1322,9 @@ INCLUDE_ASM("sound/musicsys", playDVDContentMusic__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::playDVDContentMusic()
 {
-    if (Unknown3714 != 4) {
-        MUSIC_Event(4);
-        Unknown3714 = 4;
+    if (FrontEndPart != MUSIC_DVD_CONTENT) {
+        MUSIC_Event(MUSIC_DVD_CONTENT);
+        FrontEndPart = MUSIC_DVD_CONTENT;
     }
 }
 #endif
@@ -1341,10 +1341,10 @@ INCLUDE_ASM("sound/musicsys", startBeatTracking__9cMusicSysP8cBoarder);
 #ifdef SKIP_ASM
 void cMusicSys::startBeatTracking(cBoarder* rider)
 {
-    if (!Unknown3708) {
+    if (!BeatTracking) {
         MUSIC_StopBeatMonitor(0);
-        Unknown370C = rider;
-        Unknown3708 = 1;
+        BeatRider = rider;
+        BeatTracking = 1;
         MUSIC_StartBeatMonitor(1);
     }
 }
@@ -1354,9 +1354,9 @@ INCLUDE_ASM("sound/musicsys", stopBeatTracking__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::stopBeatTracking()
 {
-    if (Unknown3708) {
+    if (BeatTracking) {
         MUSIC_StopBeatMonitor(1);
-        Unknown3708 = 0;
+        BeatTracking = 0;
     }
 }
 #endif

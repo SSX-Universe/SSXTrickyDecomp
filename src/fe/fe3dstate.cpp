@@ -703,7 +703,7 @@ void cFE3DState::onUpdate()
         for (int i = 0; i < 2; i++) {
             if (isSelectKey(scene->Inputs[i])) {
                 scene->Camera->rushScript();
-                scene->Sound->func_00271438();
+                scene->Sound->stopTransitionSound();
                 tRGB colour(0.0f, 0.0f, 0.0f);
                 startFade(cAppMan::TheAppMan->Unknown72C, colour, 0.0f, 0.0f, 0.5f, 3);
             }

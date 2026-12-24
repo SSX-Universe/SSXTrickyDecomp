@@ -51,7 +51,7 @@ public:
     // Descriptive name: the node of the music path that is playing.
     int getPlayingNode();
     // Descriptive name: picks where in the bank a phrase starts.
-    int pickPhraseOffset(int a, int b);
+    int pickPhraseOffset(int section, int uberBeat);
     void ApplyDelay(cMusicSys* sys); // copies the song's delay settings into the system's play options
 
     /* 0x000 */ int mHandle;
@@ -69,16 +69,26 @@ public:
     /* 0x104 */ int mBeatsPerMeasure;
     /* 0x108 */ int mMeasuresPerBar;
     /* 0x10C */ unsigned int mPhrasesPerBank;
-    /* 0x110 */ unsigned int Unknown110;
-    /* 0x114 */ int Unknown114;
+    /* 0x110 */ unsigned int NumSectionPhrases; // how many phrases of the bank are for the sections of a course
+    /* 0x114 */ int mBeatsPerPhrase;
     /* 0x118 */ int mPhraseAlign;
     /* 0x11C */ int mDelayCount;
     /* 0x120 */ int mDelayFeedback;
     /* 0x124 */ int mDelayTime;
-    /* 0x128 */ int Unknown128;
+    /* 0x128 */ int mDelayLevel;
     /* 0x12C */ int mPathLevel;
-    /* 0x130 */ int Unknown130; // the beats' level, in percent
+    /* 0x130 */ int mAsyncLevel; // the beats' level, in percent
     /* 0x134 */ char mPathFile[0x7000]; // the path file mPathData names
+};
+
+// Descriptive name: the parts of the front end's song. The numbers are the song's events.
+enum eFrontEndMusic {
+    MUSIC_TITLE,
+    MUSIC_MODE_SELECT,
+    MUSIC_CHARACTER,
+    MUSIC_EVENT,
+    MUSIC_DVD_CONTENT,
+    MUSIC_OPTIONS
 };
 
 // The music system. Only the members used by decompiled code are declared.
@@ -156,7 +166,7 @@ public:
     }
     int MUSIC_GetNumSongs() { return mNumSongs; }
     // Descriptive name: returns how many songs SetSectionSongs marked.
-    int getNumMarkedSongs() { return Unknown36E4; }
+    int getNumMarkedSongs() { return NumMarkedSongs; }
     char* MUSIC_SongName() { return SongNames[CurrentSong]; }
     // Descriptive name: Returns the loop path of the current song.
     char* getCurrentLoopPath() { return mLoopPaths[CurrentSong]; }
@@ -164,15 +174,15 @@ public:
     // Descriptive name: Calls ApplyDelay on the playing song.
     void applySongDelay() { mSongInstance->ApplyDelay(this); }
     // Descriptive name: Returns the flag that says the beat monitor was started for a rider.
-    int isBeatTracking() { return Unknown3708; }
+    int isBeatTracking() { return BeatTracking; }
     // Descriptive name: Returns the rider the beat monitor was started for.
-    cBoarder* getBeatRider() { return Unknown370C; }
-    int func_00225E28() { return Unknown3710; }
-    void func_00225E20() { Unknown3710 = 0; }
-    int func_00225E18() { return Unknown3704; }
-    void func_00225E10(int value) { Unknown3704 = value; }
-    int func_00225E08() { return Unknown3700; }
-    int func_00225E00() { return Unknown3714; }
+    cBoarder* getBeatRider() { return BeatRider; }
+    int func_00225E28() { return BeatRestart; }
+    void func_00225E20() { BeatRestart = 0; }
+    int func_00225E18() { return PhraseSection; }
+    void func_00225E10(int value) { PhraseSection = value; }
+    int func_00225E08() { return mSongPlaying; }
+    int func_00225E00() { return FrontEndPart; }
     // Unnamed.
     // Descriptive name: the loop bank file of the song with this index among the marked ones.
     char* getPlayedSongPath(int index); // a played song's loop bank file
@@ -186,19 +196,19 @@ public:
     /* 0x12E0 */ char SongNames[32][0x20];
     /* 0x16E0 */ char mLoopPaths[32][0x100]; // each song's loop bank file
     /* 0x36E0 */ int mNumSongs;
-    /* 0x36E4 */ int Unknown36E4;
+    /* 0x36E4 */ int NumMarkedSongs;
     /* 0x36E8 */ int CurrentSong;
     /* 0x36EC */ int PlayedSongMask; // one bit per song
     /* 0x36F0 */ cMusicStream* mSongInstance;
     /* 0x36F4 */ float mFadeStep; // volume fade: step per callback
     /* 0x36F8 */ float mFadeVolume; // the volume reached
     /* 0x36FC */ int mFadeTarget;
-    /* 0x3700 */ int Unknown3700;
-    /* 0x3704 */ int Unknown3704;
-    /* 0x3708 */ bool Unknown3708;
-    /* 0x370C */ cBoarder* Unknown370C; // the rider startBeatTracking was called for
-    /* 0x3710 */ int Unknown3710;
-    /* 0x3714 */ int Unknown3714;
+    /* 0x3700 */ int mSongPlaying; // SSX 3's name
+    /* 0x3704 */ int PhraseSection; // the course's music section the beats are picked for, 0 for none
+    /* 0x3708 */ bool BeatTracking; // set while the beat plays for a rider
+    /* 0x370C */ cBoarder* BeatRider;
+    /* 0x3710 */ int BeatRestart; // starts the beat's phrase again once
+    /* 0x3714 */ int FrontEndPart; // an eFrontEndMusic
 };
 
 // The PATH player table (unnamed): one slot per player, 24 in all. Size 0x3C.
