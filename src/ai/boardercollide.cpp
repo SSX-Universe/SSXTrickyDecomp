@@ -116,9 +116,9 @@ void cBoarder::checkOpponentCollisions()
         mine = &Slots[i];
         other = cAppMan::TheAppMan->Game->getRider(i);
         theirs = &other->Slots[AIIndex];
-        if (theirs->PunchTick < getTick() - 3 && RiderAnim.getCurrentAnimCategory(1) == 0x15 &&
-            mine->PunchTick <= getTick() - 3 && RiderAnim.isCurrentAnimEventSet(1, 1) &&
-                !RiderAnim.isCurrentAnimEventSet(2, 1)) {
+        if (theirs->PunchTick < getTick() - 3 && RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch &&
+            mine->PunchTick <= getTick() - 3 && RiderAnim.isCurrentAnimEventSet(1, kSEQR_Graft) &&
+            !RiderAnim.isCurrentAnimEventSet(2, kSEQR_Graft)) {
             t4Vector toOther = other->RiderMatrix.getOffset() - RiderMatrix.getOffset();
             float height = toOther * RiderMatrix.getZAxis();
             if (EA::Math::fAbs(height) > 150.0f) {
@@ -203,13 +203,13 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         hit.Unknown30 = impulse;
         flagEventWipeout(hit);
         flagEventKnockdown(other);
-        PlayBumpSpeech(gpBXAudio, other, this, other->RiderAnim.getCurrentAnimCategory(1) != 0x15, 1);
+        PlayBumpSpeech(gpBXAudio, other, this, other->RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_Punch, 1);
         SayRiderCollision(gpBXAudio, this, other);
         return true;
     }
     if (hardness > 167.31738f) {
         doBump(direction, 0);
-        if (other->RiderAnim.getCurrentAnimCategory(1) == 0x15) {
+        if (other->RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
             flagEventHardBump(other);
             PlayBumpSpeech(gpBXAudio, other, this, 0, 0);
         } else {
@@ -237,9 +237,9 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
     int spun = 0;
     float ahead = Forward * normal;
     if (ahead > 0.707107f) {
-        RiderAnim.play(kAID_B_BWD, 0, 5);
+        RiderAnim.play(kAID_B_BWD, 0, PLAY_FROM_START);
     } else if (ahead < -0.707107f) {
-        RiderAnim.play(kAID_B_FWD, 0, 5);
+        RiderAnim.play(kAID_B_FWD, 0, PLAY_FROM_START);
     } else {
         float speed = normal * Velocity;
         float side = Side * normal;
@@ -252,15 +252,15 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
         if (side < 0.0f) {
             if (spun) {
                 Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
-                RiderAnim.play(kAID_B_TS2, 0, 5);
+                RiderAnim.play(kAID_B_TS2, 0, PLAY_FROM_START);
             } else {
-                RiderAnim.play(kAID_B_TS, 0, 5);
+                RiderAnim.play(kAID_B_TS, 0, PLAY_FROM_START);
             }
         } else if (spun) {
             Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
-            RiderAnim.play(kAID_B_HS2, 0, 5);
+            RiderAnim.play(kAID_B_HS2, 0, PLAY_FROM_START);
         } else {
-            RiderAnim.play(kAID_B_HS, 0, 5);
+            RiderAnim.play(kAID_B_HS, 0, PLAY_FROM_START);
         }
     }
     func_00235398(gpBXAudio, this, spun);
@@ -323,7 +323,9 @@ void cBoarder::checkObjectCollisions()
                     float closing = hit.Unknown30 * 1.3f;
                     t4Vector r = position - roller->Pose.P;
                     float inverse = 1.0f;
-                    float impulse = closing / (hit.Velocity * t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Velocity)) % asVector3(r), 0.0f) + roller->getInvM() + inverse / getMass());
+                    float impulse = closing /
+                                    (hit.Velocity *
+                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Velocity)) % asVector3(r), 0.0f) + roller->getInvM() + inverse / getMass());
                     t4Vector force = impulse * hit.Velocity;
                     roller->applyImpulse(r, force);
                     roller->startRolling(this);
@@ -473,9 +475,10 @@ void cBoarder::checkRailBoardCollisions()
     bool canLand = true;
     if (offset * direction < -0.2f) {
         canLand = false;
-    } else if (RiderAnim.getCurrentAnimCategory(0) == 0xE || RiderAnim.getCurrentAnimCategory(0) == 0xF ||
-               RiderAnim.getCurrentAnimCategory(0) == 0x10) {
-        if (!RiderAnim.isCurrentAnimEventSet(4, 0)) {
+    } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
+               RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak ||
+               RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+        if (!RiderAnim.isCurrentAnimEventSet(4, kSEQR_Body)) {
             canLand = false;
         }
     }
@@ -499,13 +502,13 @@ void cBoarder::checkRailBoardCollisions()
         float height = up * info.Inorm;
         float angle = EA::Math::fATan2(height, across);
         if (EA::Math::fAbs(angle) > 2.6179938f) {
-            RailslideMode = tUnknown1DC_2;
+            RailslideMode = kRSM_Fakie;
         } else if (angle < -0.5235988f) {
-            RailslideMode = tUnknown1DC_4;
+            RailslideMode = kRSM_BS;
         } else if (angle > 0.5235988f) {
-            RailslideMode = tUnknown1DC_3;
+            RailslideMode = kRSM_FS;
         } else {
-            RailslideMode = tUnknown1DC_1;
+            RailslideMode = kRSM_Riding;
         }
         gpBXAudio->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
         SurfaceType = info.Stype;

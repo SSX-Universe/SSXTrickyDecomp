@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
-// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units that include this header have cBoarderCache's type name,
+// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units
+// that include this header have cBoarderCache's type name,
 // and those with a class derived from cBoarder have copies of its functions.
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
@@ -266,7 +267,7 @@ public:
     // Descriptive name: works out anew how the rider feels about another one from their contacts in the race.
     void updateRelation(cBoarder* other);
     // Descriptive name: picks now and then how the rider leans, from his speed and direction.
-    void updateLeanAnim();
+    void updateHairAnim();
     void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);
     // Descriptive name: the rider's finish time, or before the finish an estimate from the distance he has done (near
     // estimateFinishTick of SSX 3).
@@ -308,7 +309,7 @@ public:
     /* 0x798 */ float LastLandSpeed; // the landing and wipeout sounds take their volume from it
     // Descriptive name: The rider's model: its skeletons, its parts and their meshes.
     /* 0x79C */ cBoarderModel Model;
-    /* 0x46C0 */ cAIUnknown46C0 RiderAnim;
+    /* 0x46C0 */ cBoarderAnim RiderAnim;
     /* 0x4838 */ cBoarderTextures Unknown4838;
     // Descriptive name: The matrix that places the board in the world.
     /* 0x4A60 */ t4Matrix BoardMatrix;

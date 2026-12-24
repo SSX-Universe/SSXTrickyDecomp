@@ -17,13 +17,11 @@ struct tPathIntersectInfo {
     /* 0x18 */ char Unknown18[8];
 };
 
+// How the rider slides on a rail: straight on, straight on backwards, or across it on the front or back side (SSX 3's names).
+enum eRailslideMode { kRSM_None, kRSM_Riding, kRSM_Fakie, kRSM_FS, kRSM_BS };
+
 // Who steers a rider: the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
 // inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
-// Which way a rider is on a rail: 1 to 4 by the angle to it (checkRailBoardCollisions), 0 when he isn't on one. An enum, as retail's
-// order of loads and stores in updateLean needs a type of its own; with an int it is 97.5%.
-// Descriptive name: Which way a rider is on a rail.
-enum tRailslideKind { tUnknown1DC_0, tUnknown1DC_1, tUnknown1DC_2, tUnknown1DC_3, tUnknown1DC_4 };
-
 enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
 
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
@@ -245,7 +243,7 @@ public:
     /* 0x1C4 */ float FlipAngle; // the flip's
     // Descriptive name: How far the rider leans, in radians.
     /* 0x1C8 */ float LeanAngle; // how far the rider leans, in radians
-    /* 0x1CC */ tRailslideKind RailslideMode;
+    /* 0x1CC */ eRailslideMode RailslideMode;
     /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
     /* 0x1D4 */ int Unknown1E4;
     /* 0x1D8 */ int Unknown1E8;
@@ -254,17 +252,17 @@ public:
     /* 0x1EC */ tBoarderValue Brake;
     /* 0x1F8 */ tBoarderValue Crouch;
     /* 0x204 */ tBoarderValue Lean; // X is scaled by 127 for audio (GetLeanAmount)
-    /* 0x210 */ tBoarderValue Unknown220;
-    /* 0x21C */ tBoarderValue Unknown22C;
-    /* 0x228 */ tBoarderValue Unknown238;
+    /* 0x210 */ tBoarderValue PrewindSpin;
+    /* 0x21C */ tBoarderValue PrewindFlip;
+    /* 0x228 */ tBoarderValue GateRock;
     /* 0x234 */ tBoarderValue Unknown244;
     /* 0x240 */ tBoarderValue Unknown250;
     /* 0x24C */ tBoarderValue Unknown25C;
     /* 0x258 */ tBoarderValue AnimLean;
-    /* 0x264 */ float Unknown274; // what Unknown27C goes to
-    /* 0x268 */ float Unknown278; // what Unknown280 goes to
-    /* 0x26C */ float Unknown27C;
-    /* 0x270 */ float Unknown280;
+    /* 0x264 */ float AirAdjTargetLR; // what AirAdjRotLR goes to
+    /* 0x268 */ float AirAdjTargetFB; // what AirAdjRotFB goes to
+    /* 0x26C */ float AirAdjRotLR;
+    /* 0x270 */ float AirAdjRotFB;
     /* 0x274 */ tBoarderValue Unknown284;
     /* 0x280 */ int SurfaceType; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ float PowderDepth1G;
@@ -312,8 +310,8 @@ public:
     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
     // Descriptive name: The kind of board he rides, taken from his roster entry.
     /* 0x410 */ tBoardKind BoardKind;
-    // Descriptive name. Retail has it in line in updateLean: with the member read in place that is 97.8%.
-    tBoardKind getUnknown420() const { return BoardKind; }
+    // Descriptive name. Needed for the match of cBoarderAnim::onUpdateASYNC_RAIL.
+    tBoardKind getBoardKind() const { return BoardKind; }
     /* 0x414 */ eMotionState MotionState; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
     /* 0x418 */ eControlState ControlState;
     // Descriptive name. An inline, as retail compares MotionState with two numbers one after the other

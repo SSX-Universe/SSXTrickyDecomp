@@ -109,7 +109,7 @@ INCLUDE_ASM("ai/boardercontrol", leavePrewind__8cBoarder);
 void cBoarder::leavePrewind()
 {
     func_0012BEE0();
-    switch (RiderAnim.getCurrentAnimID(0)) {
+    switch (RiderAnim.getCurrentAnimID(kSEQR_Body)) {
     case kAID_J_TAKEOFF:
         Unknown1F0.set(1.0f - Crouch.X);
         // fall through
@@ -125,8 +125,8 @@ void cBoarder::leavePrewind()
     }
     default: {
         float amount = (Entry->Stats[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
-        float turn = amount * Unknown220.X;
-        float flip = amount * (2.0f / 3.0f) * Unknown22C.X;
+        float turn = amount * PrewindSpin.X;
+        float flip = amount * (2.0f / 3.0f) * PrewindFlip.X;
         if (BoardKind == 2) {
             turn *= 2.0f / 3.0f;
         }
@@ -142,8 +142,8 @@ void cBoarder::leavePrewind()
         break;
     }
     }
-    Unknown220.clear();
-    Unknown22C.clear();
+    PrewindSpin.clear();
+    PrewindFlip.clear();
 }
 #endif
 
@@ -151,66 +151,66 @@ INCLUDE_ASM("ai/boardercontrol", playPrewindAnim__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playPrewindAnim()
 {
-    switch (RiderAnim.getCurrentAnimID(0)) {
+    switch (RiderAnim.getCurrentAnimID(kSEQR_Body)) {
     case kAID_J_TAKEOFFFLIPFWD:
-        RiderAnim.play(kAID_A_INTOFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFFLIPBWD:
-        RiderAnim.play(kAID_A_INTOFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFMISTYBS:
-        RiderAnim.play(kAID_A_INTOMISTYBS, 0, 5);
+        RiderAnim.play(kAID_A_INTOMISTYBS, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFMISTYFS:
-        RiderAnim.play(kAID_A_INTOMISTYFS, 0, 5);
+        RiderAnim.play(kAID_A_INTOMISTYFS, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFRODEOBS:
-        RiderAnim.play(kAID_A_INTORODEOBS, 0, 5);
+        RiderAnim.play(kAID_A_INTORODEOBS, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFRODEOFS:
-        RiderAnim.play(kAID_A_INTORODEOFS, 0, 5);
+        RiderAnim.play(kAID_A_INTORODEOFS, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFSPINBS:
-        RiderAnim.play(kAID_A_INTOSPINBS, 0, 5);
+        RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
         break;
     case kAID_J_TAKEOFFSPINFS:
-        RiderAnim.play(kAID_A_INTOSPINFS, 0, 5);
+        RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_FS_TOFSROT:
-        RiderAnim.play(kAID_RSA_FS_INTOFSROT, 0, 5);
+        RiderAnim.play(kAID_RSA_FS_INTOFSROT, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_FS_TOBSROT:
-        RiderAnim.play(kAID_RSA_FS_INTOBSROT, 0, 5);
+        RiderAnim.play(kAID_RSA_FS_INTOBSROT, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_FS_TOFLIPFWD:
-        RiderAnim.play(kAID_RSA_FS_INTOFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_RSA_FS_INTOFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_FS_TOFLIPBWD:
-        RiderAnim.play(kAID_RSA_FS_INTOFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_RSA_FS_INTOFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_BS_TOFSROT:
-        RiderAnim.play(kAID_RSA_BS_INTOFSROT, 0, 5);
+        RiderAnim.play(kAID_RSA_BS_INTOFSROT, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_BS_TOBSROT:
-        RiderAnim.play(kAID_RSA_BS_INTOBSROT, 0, 5);
+        RiderAnim.play(kAID_RSA_BS_INTOBSROT, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_BS_TOFLIPFWD:
-        RiderAnim.play(kAID_RSA_BS_INTOFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_RSA_BS_INTOFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_BS_TOFLIPBWD:
-        RiderAnim.play(kAID_RSA_BS_INTOFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_RSA_BS_INTOFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_TOFSROT:
-        RiderAnim.play(kAID_A_INTOSPINFS, 0, 5);
+        RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_TOBSROT:
-        RiderAnim.play(kAID_A_INTOSPINBS, 0, 5);
+        RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_TOFLIPFWD:
-        RiderAnim.play(kAID_A_INTOFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSJ_TOFLIPBWD:
-        RiderAnim.play(kAID_A_INTOFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
         break;
     }
 }
@@ -222,13 +222,13 @@ void cBoarder::playJumpAnim()
 {
     switch (RailslideMode) {
     case 4:
-        RiderAnim.play(kAID_RSA_INTOBSAIR, 0, 5);
+        RiderAnim.play(kAID_RSA_INTOBSAIR, 0, PLAY_FROM_START);
         break;
     case 3:
-        RiderAnim.play(kAID_RSA_INTOFSAIR, 0, 5);
+        RiderAnim.play(kAID_RSA_INTOFSAIR, 0, PLAY_FROM_START);
         break;
     default:
-        RiderAnim.play(kAID_J_AIRT2S, 0, 5);
+        RiderAnim.play(kAID_J_AIRT2S, 0, PLAY_FROM_START);
         break;
     }
 }
@@ -246,17 +246,18 @@ bool cBoarder::updateTweak(bool start, int tweak)
         Unknown1E8 = 0;
     }
     if (Unknown1E4 != 0x1A) {
-        if (RiderAnim.isCurrentAnimEventSet(2, 0)) {
+        if (RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
             if (Unknown1EC == 0) {
-                RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(0));
+                RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(kSEQR_Body));
             }
             Unknown1EC++;
             gpBXAudio->func_00218E20(this);
         }
-        if (Unknown1E8 == 4 && RiderAnim.getCurrentAnimCategory(0) == 0x10 && !RiderAnim.isCurrentAnimEventSet(3, 0)) {
-            if (RiderAnim.isCurrentAnimEventJustSet(1, 0)) {
-                float time = RiderAnim.getCurrentAnimDuration(0);
-                RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(0), time);
+        if (Unknown1E8 == 4 && RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber &&
+            !RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body)) {
+            if (RiderAnim.isCurrentAnimEventJustSet(1, kSEQR_Body)) {
+                float time = RiderAnim.getCurrentAnimDuration(kSEQR_Body);
+                RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(kSEQR_Body), time);
             }
             return true;
         }
@@ -265,34 +266,35 @@ bool cBoarder::updateTweak(bool start, int tweak)
         }
         if (Unknown1E4 != tweak || Unknown1E8 != 0) {
             gpBXAudio->func_00218E28(this);
-            if (RiderAnim.getCurrentAnimCategory(0) == 0xF) {
-                RiderAnim.stopKind(0xF);
-            } else if (RiderAnim.getCurrentAnimCategory(0) == 0xE) {
-                if (!RiderAnim.isCurrentAnimEventSet(2, 0)) {
-                    if (!RiderAnim.isCurrentAnimEventSet(1, 0)) {
-                        RiderAnim.play(kAID_J_AIRT2S, 0, 5);
+            if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
+                RiderAnim.stopKind(kANCAT_Tweak);
+            } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
+                if (!RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
+                    if (!RiderAnim.isCurrentAnimEventSet(1, kSEQR_Body)) {
+                        RiderAnim.play(kAID_J_AIRT2S, 0, PLAY_FROM_START);
                     } else {
-                        RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(0));
+                        RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(kSEQR_Body));
                     }
                 }
-                RiderAnim.stopKind(0xE);
+                RiderAnim.stopKind(kANCAT_Grab);
             }
             Unknown1E8 = 0;
             Unknown1EC = 0;
             Unknown1E4 = 0x1A;
-            RiderAnim.func_0015F050();
-        } else if (RiderAnim.getCurrentAnimCategory(0) == 0xE && RiderAnim.isCurrentAnimEventSet(2, 0)) {
+            RiderAnim.blendOutAll();
+        } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab &&
+                   RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
             RiderAnim.setFrameRateFactor(Entry->Stats[6] * 0.805783391f * 0.003921569f + 0.782120347f);
             int(*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < 15; i++) {
-                if (row[i][1] == RiderAnim.getCurrentAnimID(0)) {
-                    if (UberStateSec > 0.0f && row[i][3] != 0x300) {
+                if (row[i][1] == RiderAnim.getCurrentAnimID(kSEQR_Body)) {
+                    if (UberStateSec > 0.0f && row[i][3] != kAID_Invalid) {
                         RiderAnim.setFrameRateFactor(1.0f);
-                        RiderAnim.play(row[i][3], 0, 5);
+                        RiderAnim.play(row[i][3], 0, PLAY_FROM_START);
                         RiderMetrix.setGrabPower(row[i][3]);
                         Unknown1E8 = 4;
                     } else {
-                        RiderAnim.play(row[i][2], 0, 5);
+                        RiderAnim.play(row[i][2], 0, PLAY_FROM_START);
                         RiderMetrix.setGrabPower(row[i][2]);
                         Unknown1E8 = 1;
                         gpBXAudio->Tweak(this);
@@ -304,21 +306,22 @@ bool cBoarder::updateTweak(bool start, int tweak)
         }
     } else if (tweak != 0x1A) {
         int ready = 1;
-        if (RiderAnim.getCurrentAnimCategory(0) == 0xE || RiderAnim.getCurrentAnimCategory(0) == 0xF) {
+        if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
+            RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
             ready = 0;
-            if (RiderAnim.isCurrentAnimEventSet(3, 0) || !RiderAnim.isCurrentAnimEventSet(1, 0)) {
+            if (RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body) || !RiderAnim.isCurrentAnimEventSet(1, kSEQR_Body)) {
                 ready = 1;
             }
-        } else if (RiderAnim.getCurrentAnimCategory(0) == 0x10) {
-            ready = RiderAnim.isCurrentAnimEventSet(3, 0);
+        } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+            ready = RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body);
         }
         if (ready) {
             RiderAnim.setFrameRateFactor(Entry->Stats[6] * 0.805783391f * 0.003921569f + 0.782120347f);
-            RiderAnim.func_0015F050();
+            RiderAnim.blendOutAll();
             int(*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < 15; i++) {
                 if ((*row)[0] == tweak) {
-                    RiderAnim.play((*row)[1], 0, 5);
+                    RiderAnim.play((*row)[1], 0, PLAY_FROM_START);
                     break;
                 }
                 row++;
@@ -330,16 +333,17 @@ bool cBoarder::updateTweak(bool start, int tweak)
             return true;
         }
     }
-    if (RiderAnim.getCurrentAnimCategory(0) == 0xE || RiderAnim.getCurrentAnimCategory(0) == 0xF) {
-        if (RiderAnim.isCurrentAnimEventJustSet(2, 0)) {
-            RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(0), 0.0f);
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
+        RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
+        if (RiderAnim.isCurrentAnimEventJustSet(2, kSEQR_Body)) {
+            RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(kSEQR_Body), 0.0f);
         }
         return true;
     }
-    if (RiderAnim.getCurrentAnimCategory(0) == 0x10) {
-        if (RiderAnim.isCurrentAnimEventJustSet(1, 0)) {
-            float time = RiderAnim.getCurrentAnimDuration(0);
-            RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(0), time);
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+        if (RiderAnim.isCurrentAnimEventJustSet(1, kSEQR_Body)) {
+            float time = RiderAnim.getCurrentAnimDuration(kSEQR_Body);
+            RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(kSEQR_Body), time);
         }
         return true;
     }
@@ -355,7 +359,7 @@ void cBoarder::func_00127918(float x, float y)
     if (x == 0.0f && y == 0.0f) {
         return;
     }
-    if (RiderAnim.getCurrentAnimCategory(1) == 0x15) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return;
     }
     int index = Model.PartSkeletons[0];
@@ -367,13 +371,13 @@ void cBoarder::func_00127918(float x, float y)
     Unknown1E0 = angle;
     float size = EA::Math::fAbs(angle);
     if (size < 0.52359879f) {
-        RiderAnim.play(kAID_R_COMBATFWD, 0, 5);
+        RiderAnim.play(kAID_R_COMBATFWD, 0, PLAY_FROM_START);
     } else if (size > 2.6179938f) {
-        RiderAnim.play(kAID_R_COMBATBWD, 0, 5);
+        RiderAnim.play(kAID_R_COMBATBWD, 0, PLAY_FROM_START);
     } else if (angle > 0.0f) {
-        RiderAnim.play(IsRidingFakie != 0 ? 0x205 : 0x206, 0, 5);
+        RiderAnim.play(IsRidingFakie != 0 ? 0x205 : 0x206, 0, PLAY_FROM_START);
     } else {
-        RiderAnim.play(IsRidingFakie != 0 ? 0x206 : 0x205, 0, 5);
+        RiderAnim.play(IsRidingFakie != 0 ? 0x206 : 0x205, 0, PLAY_FROM_START);
     }
     RiderAnim.clearGraftingMask();
 }
@@ -386,9 +390,9 @@ void cBoarder::func_00127D08()
     int index = Model.PartSkeletons[0];
     unsigned int mask = Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
                         Model.getMask(index, 6) | Model.getMask(index, 7) | Model.getMask(index, 8);
-    if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
         RiderAnim.setGraftingMask(mask);
-        RiderAnim.play(kAID_A_LANDBOBBLE, 0, 5);
+        RiderAnim.play(kAID_A_LANDBOBBLE, 0, PLAY_FROM_START);
         RiderAnim.clearGraftingMask();
     }
 }
@@ -399,15 +403,16 @@ INCLUDE_ASM("ai/boardercontrol", playBadReaction__8cBoarder);
 void cBoarder::playBadReaction()
 {
     if (BadReactionTick >= 0) {
-        if (RiderAnim.getCurrentAnimCategory(1) == 8 &&
-            (RiderAnim.getCurrentAnimID(0) == kAID_RL_BASECYCLEFAST || RiderAnim.getCurrentAnimID(0) == kAID_FL_FINISHCYCLE)) {
+        if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None &&
+            (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_RL_BASECYCLEFAST ||
+             RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_FL_FINISHCYCLE)) {
             if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 360) {
                 int index = Model.PartSkeletons[0];
                 RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
                                         Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
                                         Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
                                         Model.getMask(index, 8) | Model.getMask(index, 2));
-                RiderAnim.play(kAID_RR_NEG, 0, 5);
+                RiderAnim.play(kAID_RR_NEG, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
             }
             if (ControlState != CS_FinishLine) {
@@ -424,14 +429,14 @@ INCLUDE_ASM("ai/boardercontrol", playGoodReaction__8cBoarder);
 void cBoarder::playGoodReaction()
 {
     if (GoodReactionTick >= 0) {
-        if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+        if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 360) {
                 int index = Model.PartSkeletons[0];
                 RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
                                         Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
                                         Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
                                         Model.getMask(index, 8) | Model.getMask(index, 2));
-                RiderAnim.play(kAID_RR_POS, 0, 5);
+                RiderAnim.play(kAID_RR_POS, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
                 SayGoodReaction(gpBXAudio, this, Unknown34);
             }
