@@ -1,0 +1,41 @@
+0x00136EA0	func_00136EA0	resetHandlerEffects	DESC	forgets the rider's sprays, trails and streamers	high
+0x0013BAD8	func_0013BAD8	restartScript	DESC	starts the script of this name, ending a node that plays it already	high
+0x0016BAA8	func_0016BAA8	getShowoffMedal	DESC	the medal for a score on a course: 0 gold, 1 silver, 2 bronze, 3 none	high
+0x0017CC48	func_0017CC48	textLength	DESC	how many characters a 16-bit text has | SSX 3 calls it strlen, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CCB8	func_0017CCB8	widenText	DESC	copies an 8-bit text into 16-bit characters | SSX 3 calls it strcpy, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x00186350	func_00186350	getModelEntryName	DESC	the name of a model in the list	high
+0x002408C8	func_002408C8	sendGifChain	DESC	Sends a DMA chain to the GIF. | SSX 3 (descriptive) sendGifChain__FPvi 0x00371F98 src/render/dmautil.cpp:203: same body; opcode similarity 0.81; called by UploadImageRows__15cPS2GraphicsManiiiiiiii, func_001C3BA8__10cPS2TexManii	high
+0x00240A98	func_00240A98	FlattenChain	DESC	Turns a DMA chain into one flat block. | SSX 3 (descriptive) FlattenChain__FPciii 0x00372198 src/render/dmautil.cpp:284: same body; opcode similarity 0.71; called by func_00256080__FP18cCourseResolve_PS2P11tPS2MeshDMAi	high
+0x00240C78	func_00240C78	PackChainCntBlocks	DESC	Packs a DMA chain's blocks into CNT blocks. | SSX 3 (descriptive) PackChainCntBlocks__FPciii 0x00372348 src/render/dmautil.cpp:361: same body; opcode similarity 0.66; called by func_00256080__FP18cCourseResolve_PS2P11tPS2MeshDMAi	high
+0x001C90D0	func_001C90D0	setDensity	DESC	Sets the density of the snowfall. | called by Init__5cGame, func_0017DF00__12cSnowFallMan	high
+0x001C91C0	func_001C91C0	setRange	DESC	Sets the near and far range of the snowfall. | called by Init__5cGame	high
+0x001FC178	func_001FC178	drawPictureSized	DESC	Draws an overlay picture at a size. | called by func_0014EED0__FPvffiff, func_00155040__FPvffiff, func_001843E0__FPvffiff	high
+0x001FC728	func_001FC728	drawPictureTiled	DESC	Draws an overlay picture as tiles. | called by func_001A2C40__11cHUDOverlayiffff, func_001AD628__17cPauseMenuOverlay, func_002449F8__17cFlakeSpinnerLoadP12tSpinnerSlot	high
+00325FA8	D_00325FA8	gRiderSequenceInfo	DESC	The kind and data of each rider animation sequence.; declared "tRiderSequenceInfo it[767] at src/_Unknown/tu_0015ADA8_data.inc:3"	high
+00331EA8	D_00331EA8	gRiderRecords	DESC	One record per rider, indexed by the rider's number.; declared "tAIUnknown331EA8 it[12] at src/main/gamedata.cpp:2199"	high
+00332148	D_00332148	gBoardInfo	DESC	The board records, by rider and board ([][12]).; declared "tBoardInfo it[][12] at src/main/gamedata.h:376"	high
+00332F28	D_00332F28	gVenueRecords	DESC	One record per venue, indexed by tVenue.; declared "tAIUnknownRecord it[] at src/ai/ai.h:273"	high
+003352B4	D_003352B4	gpAggressionManager	DESC	The one cAggressionManager, made with the text "Aggression Manager".; declared "cAggressionManager* it at src/_Unknown/tu_00169E38.cpp:1068"	high
+00337E08	D_00337E08	gMenuSystem	DESC	The menu system that the debug menu runs in.; declared "cMenuSys it at src/util/menu.cpp:1743"	high
+00338120	D_00338120	kScoreColours	DESC	The colour of a score, by the points it reaches (6 entries).; declared "tScoreColour it[6] at src/ui/hudoverlay.cpp:30"	high
+00341FC0	D_00341FC0	gBoneMatrices	DESC	The bones' matrices of the model being drawn (50).; declared "t4Matrix it[50] at src/_Unknown/tu_002057A0.cpp:67"	high
+00343050	D_00343050	gpBXAudio	DESC	The pointer to the game's cBXAudio object; the PSP build calls its counterpart gSSXAudio; a name of ours: it keeps func_00180A10 matching, and func_00180B58 stays a partial with it (~/tricky-workers/notes/global_names.md)	high
+00343140	D_00343140	gMusic100HzCallback	DESC	The callback the sound library calls at 100 Hz for the music.; declared "void (*it at src/sound/musicsys.cpp:1524"	high
+00343144	D_00343144	gMusicShutdownCallback	DESC	Called once when the music system shuts down.; declared "void (*it at src/sound/musicsys.cpp:1525"	high
+00348464	D_00348464	kNameEntryCellSize	DESC	The size of a cell in the front end's name entry.; declared "float it at src/fe/fe3dstates_options.cpp:1798"	high
+00351B00	D_00351B00	snddtsbandcos	DESC	SSX 3 (descriptive): snddtsbandcos at 0x0044C700; same access at the same place in both bodies (code similarity): DTSENC_init 0.86	high
+00351B60	D_00351B60	snddtsscalefactors	DESC	SSX 3 (descriptive): snddtsscalefactors at 0x0044C760; same access at the same place in both bodies (code similarity): DTSENC_quantize51 0.96, DTSENC_quantize40 0.92, DTSENC_encodelfe 0.91	high
+00351D80	D_00351D80	snddtscos4	DESC	SSX 3 (descriptive): snddtscos4 at 0x0044C980; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351D90	D_00351D90	snddtscos8	DESC	SSX 3 (descriptive): snddtscos8 at 0x0044C990; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351DB0	D_00351DB0	snddtscos16	DESC	SSX 3 (descriptive): snddtscos16 at 0x0044C9B0; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351DE0	D_00351DE0	snddtscos32	DESC	SSX 3 (descriptive): snddtscos32 at 0x0044C9E0; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351E40	D_00351E40	snddtsbandlevels	DESC	SSX 3 (descriptive): snddtsbandlevels at 0x0044CA40; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95, DTSENC_init 0.86	high
+00351F00	D_00351F00	snddtsqmfwindow0	DESC	SSX 3 (descriptive): snddtsqmfwindow0 at 0x0044CB00; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00352300	D_00352300	snddtsqmfwindow1	DESC	SSX 3 (descriptive): snddtsqmfwindow1 at 0x0044CF00; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00352900	D_00352900	snddtsqmfwindow2	DESC	SSX 3 (descriptive): snddtsqmfwindow2 at 0x0044D500; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00353100	D_00353100	snddtslfefilter	DESC	SSX 3 (descriptive): snddtslfefilter at 0x0044DD00; same access at the same place in both bodies (code similarity): DTSENC_encodelfe 0.91	high
+00353138	D_00353138	snddtslfescale	DESC	SSX 3 (descriptive): snddtslfescale at 0x0044DD38; same access at the same place in both bodies (code similarity): DTSENC_quantize51 0.96, DTSENC_quantize40 0.92, DTSENC_encodelfe 0.91	high
+00353D40	D_00353D40	snddtsgetsizes	DESC	SSX 3 (descriptive): snddtsgetsizes at 0x0050C840; same access at the same place in both bodies (code similarity): SNDSYS_linkdtsencoder 0.88, SNDPLATFORM_init 0.66	high
+00353D44	D_00353D44	snddtsinit	DESC	SSX 3 (descriptive): snddtsinit at 0x0050C844; same access at the same place in both bodies (code similarity): SNDSYS_linkdtsencoder 0.88, SNDPLATFORM_init 0.66	high
+00353D48	D_00353D48	snddtsencode	DESC	SSX 3 (descriptive): snddtsencode at 0x0050C848; same access at the same place in both bodies (code similarity): SNDSYS_linkdtsencoder 0.88	high
+003BB9BC	D_003BB9BC	gAbortFilter	DESC	Sees an abort message first; returning 0 lets the game go on.; declared "int (*it at src/realcore/system/cmn/abortmsg.cpp:13"	high

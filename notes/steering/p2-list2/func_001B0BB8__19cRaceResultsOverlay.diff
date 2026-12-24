@@ -1,0 +1,19 @@
+--- a/src/ui/overlayman.cpp
++++ b/src/ui/overlayman.cpp
+@@ -3079,6 +3079,7 @@
+ void cRaceResultsOverlay::func_001B0BB8()
+ {
+     tRaceRoster* roster = gGameData.getRoster();
++    tRaceResults* results = gGameData.getResults();
+     cResultsOverlay::Unknown44 = 0;
+     Unknown14 = 363.0f;
+     Unknown18 = 320.0f;
+@@ -3130,7 +3131,7 @@
+     cResultsOverlay::Unknown08 = roster->Count * 3;
+     setTitle(appText(0xE56));
+     if (roster->Count == 1) {
+-        Unknown1C = getShowoffMedal(gGameData.Unknown3264.getRecord(0)->Unknown7C, roster->Course);
++        Unknown1C = getShowoffMedal(results->getRecord(0)->Unknown7C, roster->Course);
+         if (roster->Mode == 5) {
+             setMedalText();
+         }

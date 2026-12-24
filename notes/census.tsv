@@ -1,0 +1,848 @@
+address	size	unit	function	sort	reason
+00000000	0	_Unknown/tu_002EB630	D_002ED380	label	label without code
+00000000	0	_Unknown/tu_002F44E0	D_002F4768	label	label without code
+00000000	0	_Unknown/tu_002F44E0	D_002F48D0	label	label without code
+00000000	0	_Unknown/tu_002F44E0	D_002F51F8	label	label without code
+00000000	0	_Unknown/tu_002F44E0	D_002F5314	label	label without code
+00000000	0	_Unknown/tu_002F44E0	D_002F53E0	label	label without code
+00106668	920	_Unknown/tu_00106668	func_00106668__FPvi	real	
+00108378	3984	_Unknown/tu_00108378	func_00108378__FPv	real	
+00110BF8	816	ai/ai	func_00110BF8__3cAI	real	
+00111820	3376	ai/ai	func_00111820__3cAIi	real	
+00114D98	80	_Unknown/tu_00114C00	__tf15cEndRaceHandler	type info	type_info.py: 15cEndRaceHandler
+00114DE8	80	_Unknown/tu_00114C00	__tf12cRaceHandler	type info	type_info.py: 12cRaceHandler
+00114E38	80	_Unknown/tu_00114C00	__tf17cStartRaceHandler	type info	type_info.py: 17cStartRaceHandler
+00114E88	80	_Unknown/tu_00114C00	__tf17cCountdownHandler	type info	type_info.py: 17cCountdownHandler
+00114ED8	80	_Unknown/tu_00114C00	__tf15cPreRaceHandler	type info	type_info.py: 15cPreRaceHandler
+00114F30	64	_Unknown/tu_00114C00	__tf15cAIStateHandler	type info	type_info.py: 15cAIStateHandler
+00115100	2352	_Unknown/tu_00115100	func_00115100__12cRaceHandlerR3cAI	real	
+00119220	2496	ai/boarder	func_00119220__8cBoarderfi	real	
+0011CAE8	1288	ai/boarder	func_0011CAE8__8cBoarderRC8t4VectorT1iff	real	
+00122EB0	96	ai/boarder	__tf8cBoarder	type info	type_info.py: 8cBoarder
+00123020	64	ai/boarder	__tf13cBoarderCache	type info	type_info.py: 13cBoarderCache
+00123278	80	ai/boarder	__tf13cBoarderState	type info	type_info.py: 13cBoarderState
+00124DD0	696	_Unknown/tu_00124DD0	func_00124DD0	real	
+001331A8	536	ai/boarderrender	func_001331A8__21cAIUnknown3E0Part8020	real	
+00133C20	1640	ai/boarderrender	func_00133C20__13cAIUnknown3E4	real	
+001356F8	1984	ai/boarderrender	update__14cBoarderRender	real	
+00137040	88	ai/boarderrender	__tf14cBoarderRender	type info	type_info.py: 14cBoarderRender
+0013B880	64	_Unknown/tu_0013B880	func_0013B880	type info	type_info.py: 19cReplayRecordHeader
+0013BFD0	1536	object/scriptnode	func_0013BFD0__11cScriptNode	real	
+0013C5D0	2792	object/scriptnode	func_0013C5D0	real	
+0013D130	456	object/scriptnode	func_0013D130	real	
+0013D680	64	_Unknown/tu_0013D680	func_0013D680	type info	type_info.py: 19cReplayRecordHeader
+00149550	96	_Unknown/tu_00149550	__tf17cTrickTriggerNode	type info	type_info.py: 17cTrickTriggerNode
+001495B0	96	_Unknown/tu_00149550	__tf13cMeshAnimNode	type info	type_info.py: 13cMeshAnimNode
+001497A8	96	_Unknown/tu_001497A8	__tf9cFlagNode	type info	type_info.py: 9cFlagNode
+00149808	96	_Unknown/tu_001497A8	__tf10cFenceNode	type info	type_info.py: 10cFenceNode
+00149B00	96	_Unknown/tu_00149B00	__tf11cZBoostNode	type info	type_info.py: 11cZBoostNode
+00149C68	96	_Unknown/tu_00149B00	__tf13cLapBoostNode	type info	type_info.py: 13cLapBoostNode
+00149CD8	96	_Unknown/tu_00149B00	__tf10cBoostNode	type info	type_info.py: 10cBoostNode
+00149D38	96	_Unknown/tu_00149B00	__tf9cRailNode	type info	type_info.py: 9cRailNode
+00149E80	104	_Unknown/tu_00149B00	__tf11cRollerNode	type info	type_info.py: 11cRollerNode
+0014A0C0	80	_Unknown/tu_00149B00	__tf10cRigidBody	type info	type_info.py: 10cRigidBody
+0014A110	120	_Unknown/tu_00149B00	__tf16cRollerNodeState	type info	type_info.py: 16cRollerNodeState
+0014A200	120	_Unknown/tu_00149B00	__tf14cRailNodeState	type info	type_info.py: 14cRailNodeState
+0014A278	120	_Unknown/tu_00149B00	__tf15cBoostNodeState	type info	type_info.py: 15cBoostNodeState
+0014A2F0	120	_Unknown/tu_00149B00	__tf18cLapBoostNodeState	type info	type_info.py: 18cLapBoostNodeState
+0014A458	120	_Unknown/tu_00149B00	__tf16cZBoostNodeState	type info	type_info.py: 16cZBoostNodeState
+0014A4D0	120	_Unknown/tu_00149B00	__tf18cUVScrollNodeState	type info	type_info.py: 18cUVScrollNodeState
+0014A548	120	_Unknown/tu_00149B00	__tf17cTexFlipNodeState	type info	type_info.py: 17cTexFlipNodeState
+0014A5C0	120	_Unknown/tu_00149B00	__tf25cUVScrollTexFlipNodeState	type info	type_info.py: 25cUVScrollTexFlipNodeState
+0014A638	120	_Unknown/tu_00149B00	__tf15cFenceNodeState	type info	type_info.py: 15cFenceNodeState
+0014A6B0	120	_Unknown/tu_00149B00	__tf14cFlagNodeState	type info	type_info.py: 14cFlagNodeState
+0014A728	120	_Unknown/tu_00149B00	__tf17cCrackedNodeState	type info	type_info.py: 17cCrackedNodeState
+0014A7A0	120	_Unknown/tu_00149B00	__tf18cCrowdBoxNodeState	type info	type_info.py: 18cCrowdBoxNodeState
+0014A818	120	_Unknown/tu_00149B00	__tf18cMeshAnimNodeState	type info	type_info.py: 18cMeshAnimNodeState
+0014A890	120	_Unknown/tu_00149B00	__tf22cTrickTriggerNodeState	type info	type_info.py: 22cTrickTriggerNodeState
+0014A908	120	_Unknown/tu_00149B00	__tf16cCameraNodeState	type info	type_info.py: 16cCameraNodeState
+0014A980	120	_Unknown/tu_00149B00	__tf24cCollideEmitterNodeState	type info	type_info.py: 24cCollideEmitterNodeState
+0014AA10	80	_Unknown/tu_00149B00	__tf15cRigidBodyState	type info	type_info.py: 15cRigidBodyState
+0014AA60	64	_Unknown/tu_00149B00	func_0014AA60	type info	type_info.py: 19cReplayRecordHeader
+0014F510	64	_Unknown/tu_0014F510	func_0014F510	type info	type_info.py: 15cAIStateHandler
+001589B0	8	_Unknown/tu_00157DA0	func_001589B0	real	read: returns 0, nothing calls it
+0015AD18	80	_Unknown/tu_0015AD18	__tf21cBoarderSequenceState	type info	type_info.py: 21cBoarderSequenceState
+0015AD68	64	_Unknown/tu_0015AD18	__tf19cReplayRecordHeader	type info	type_info.py: 19cReplayRecordHeader
+00161B40	6168	main/gamedata	func_00161B40__15tAIUnknownTable	real	
+0016DBE8	128	_Unknown/tu_0016D990	func_0016DBE8	static initialiser	name or initialiser table
+0016DC68	80	_Unknown/tu_0016D990	__tf12CamAnimation	type info	type_info.py: 12CamAnimation
+0016DCB8	8	_Unknown/tu_0016D990	_$_12CamAnimation	destructor copy	jumps to _$_14cOfflineObject
+0016DF00	64	_Unknown/tu_0016DF00	func_0016DF00	type info	type_info.py: 14cOfflineObject
+0016E7F0	64	_Unknown/tu_0016E7F0	func_0016E7F0	type info	type_info.py: 14cOfflineObject
+00171410	64	_Unknown/tu_00171410	func_00171410	type info	type_info.py: 14cOfflineObject
+00171FE0	64	_Unknown/tu_00171FE0	func_00171FE0	type info	type_info.py: 14cOfflineObject
+00172268	64	_Unknown/tu_00172268	func_00172268	type info	type_info.py: 14cOfflineObject
+00177D48	80	_Unknown/tu_00175450	func_00177D48	type info	type_info.py: 9CamRegion
+00177D98	8	_Unknown/tu_00175450	func_00177D98	destructor copy	jumps to _$_14cOfflineObject
+00177DA0	8	_Unknown/tu_00175450	func_00177DA0	destructor copy	jumps to _$_14cOfflineObject
+00177F00	80	_Unknown/tu_00177F00	func_00177F00	type info	type_info.py: 8CamScene
+00177F50	8	_Unknown/tu_00177F00	func_00177F50	destructor copy	jumps to _$_14cOfflineObject
+00177F58	80	_Unknown/tu_00177F00	func_00177F58	type info	type_info.py: 7CamPath
+00177FA8	8	_Unknown/tu_00177F00	func_00177FA8	destructor copy	jumps to _$_14cOfflineObject
+00177FB0	80	_Unknown/tu_00177F00	func_00177FB0	type info	type_info.py: 12CamAnimation
+00178000	8	_Unknown/tu_00177F00	func_00178000	destructor copy	jumps to _$_14cOfflineObject
+00178008	8	_Unknown/tu_00177F00	func_00178008	destructor copy	jumps to _$_14cOfflineObject
+00178010	40	_Unknown/tu_00177F00	func_00178010	destructor copy	vtable and __builtin_delete only
+00178038	64	_Unknown/tu_00177F00	func_00178038	type info	type_info.py: 14cOfflineObject
+00178FA0	80	_Unknown/tu_00178FA0	func_00178FA0	type info	type_info.py: 12CamAnimation
+00178FF0	8	_Unknown/tu_00178FA0	func_00178FF0	destructor copy	jumps to _$_14cOfflineObject
+00178FF8	8	_Unknown/tu_00178FA0	func_00178FF8	destructor copy	jumps to _$_14cOfflineObject
+00179000	40	_Unknown/tu_00178FA0	func_00179000	destructor copy	vtable and __builtin_delete only
+00179028	64	_Unknown/tu_00178FA0	func_00179028	type info	type_info.py: 14cOfflineObject
+0017CBA0	40	bx/appman	func_0017CBA0	destructor copy	vtable and __builtin_delete only
+0017CBC8	64	bx/appman	func_0017CBC8	type info	type_info.py: 7cAppMan
+0017D1C8	8	bx/bxobjnode	func_0017D1C8__FP15cControllerNode	real	
+0017E0B8	64	bx/bxobjnode	func_0017E0B8	type info	type_info.py: 19cReplayRecordHeader
+00181AD0	80	_Unknown/tu_00181AD0	func_00181AD0	type info	type_info.py: 20cSelectLessonHandler
+00181B28	64	_Unknown/tu_00181AD0	func_00181B28	type info	type_info.py: 15cAIStateHandler
+00181E48	40	_Unknown/tu_00181AD0	_$_11cLoadModule	destructor copy	vtable and __builtin_delete only
+00181E70	64	_Unknown/tu_00181AD0	__tf11cLoadModule	type info	type_info.py: 11cLoadModule
+00181EB0	40	_Unknown/tu_00181AD0	_$_11cGameModule	destructor copy	vtable and __builtin_delete only
+00181ED8	64	_Unknown/tu_00181AD0	__tf11cGameModule	type info	type_info.py: 11cGameModule
+00182070	64	_Unknown/tu_00182060	func_00182070	type info	type_info.py: 19cReplayRecordHeader
+001844A0	40	main/loadscreens	func_001844A0	destructor copy	vtable and __builtin_delete only
+001844C8	64	main/loadscreens	func_001844C8	type info	type_info.py: 11cGameModule
+001859B8	8	_Unknown/tu_001845A0	_$_18cStartScreenSingle	destructor copy	jumps to _$_12cStartScreen
+00186AB0	80	_Unknown/tu_00186AB0	__tf12cVideoModule	type info	type_info.py: 12cVideoModule
+00186B00	40	_Unknown/tu_00186AB0	func_00186B00	destructor copy	vtable and __builtin_delete only
+00186B28	64	_Unknown/tu_00186AB0	func_00186B28	type info	type_info.py: 11cGameModule
+0018DF70	16	util/menu	func_0018DF70	inline copy	read: func_00181A48__14cUnknown337FE8RC4tRGB (inline in render/unknown337fe8.h)
+0018F8A8	3512	replay/replay	restoreObject__7cReplayP14cBxReplayFramei	real	
+0019AE68	40	_Unknown/tu_00198810	func_0019AE68	destructor copy	vtable and __builtin_delete only
+0019B050	64	_Unknown/tu_00198810	func_0019B050	type info	type_info.py: 8cTexFlip
+0019B090	64	_Unknown/tu_0019B090	func_0019B090	type info	type_info.py: 19cReplayRecordHeader
+001A6FB8	1792	ui/overlayman	__11cOverlayMani	real	
+001C79E8	624	object/objnodes	func_0017DF00__14cSkyBoxObjNode	real	
+001C7E90	3384	_Unknown/tu_001C7E90	func_001C7E90__14cUnknown1C8C38RC6t3vectRC6t4vectT1PC8t4MatrixT4	real	
+001C8D50	56	_Unknown/tu_001C7E90	func_001C8D50	inline copy	same bytes as __dv__C8t3Vectorf (render/lightman, 0x001CE088, Matching)
+001C8D88	48	_Unknown/tu_001C7E90	func_001C8D88	inline copy	same bytes as __ml__C8t3VectorRC8t3Vector (render/lightman, 0x001CE0C0, Matching)
+001C9D58	1392	render/fogman	func_0017DF00__10cFogObjMan	real	
+001CA3A8	496	render/fogman	unknownSlot1__13cPS2FogVolumeP14tFogVolumeData	real	
+001CA5A0	1928	render/fogman	unknownSlot3__13cPS2FogVolume	real	
+001CB658	192	object/keyframeanim	func_001CB658__14cMeshAnimFrameRC8t4Matrix	real	
+001CBB38	80	_Unknown/tu_001CBB38	__tf15cAnimFrameState	type info	type_info.py: 15cAnimFrameState
+001CBB88	64	_Unknown/tu_001CBB38	func_001CBB88	type info	type_info.py: 19cReplayRecordHeader
+001CD040	3128	render/lightman	func_001CD040__14cLensFXObjNode	real	
+001CE008	80	render/lightman	__tf14cLensFXObjNode	type info	type_info.py: 14cLensFXObjNode
+001CE058	48	render/lightman	func_001CE058	inline copy	same bytes as func_001231D8__FRC8t4Vectorf (ai/boarder, 0x001231D8, Matching)
+001CE140	312	render/lightman	func_001CE140__FP10tLightMatsPC8t4VectorT1T1T1T1T1T1	real	
+001CE310	208	render/lightman	func_001CE310__FP10tLightMatsPC8t4Matrix	real	
+001D8BC8	384	_Unknown/tu_001D8BC8	func_001D8BC8__11tNodeEffect	real	
+001D8DC0	48	_Unknown/tu_001D8BC8	func_001D8DC0	inline copy	same bytes as func_001231D8__FRC8t4Vectorf (ai/boarder, 0x001231D8, Matching)
+001D9208	1272	_Unknown/tu_001D8BC8	func_001D9208	real	
+001D9700	504	_Unknown/tu_001D8BC8	func_001D9700__12cParticleMani	real	
+001D9F58	1648	render/ps2bezierman	func_001D9F58	real	
+001DA5C8	2952	render/ps2bezierman	func_001DA5C8	real	
+001DB1E8	784	render/ps2bezierman	func_001DB1E8__13cPS2BezierMan	real	
+001DB640	512	render/ps2bezierman	func_001DB640	static initialiser	name or initialiser table
+001E3FA8	56	render/ps2graphicsman	GSInterruptHandler__FiPvT1	real	
+001E4028	56	render/ps2graphicsman	DMAInterruptHandler__FiPvT1	real	
+001EA198	64	render/ps2graphicsman	func_001EA198	type info	type_info.py: 13tPS2DrawState
+001EA318	64	_Unknown/tu_001EA318	__tf12cGraphicsMan	type info	type_info.py: 12cGraphicsMan
+00202428	80	_Unknown/tu_00201B50	__tf13cAsyncBdrLoad	type info	type_info.py: 13cAsyncBdrLoad
+00203DC8	48	_Unknown/tu_00203A40	func_00203DC8	inline copy	same bytes as func_00123208__FRC6t3vectf (ai/boarder, 0x00123208, Matching)
+00203E48	64	_Unknown/tu_00203A40	func_00203E48	type info	type_info.py: 19cReplayRecordHeader
+0023B588	48	_Unknown/tu_0023B520	func_0023B588	inline copy	same bytes as func_001231D8__FRC8t4Vectorf (ai/boarder, 0x001231D8, Matching)
+0023B5B8	64	_Unknown/tu_0023B520	func_0023B5B8	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+0023B6B0	56	_Unknown/tu_0023B520	gIsPointInsideTri__FRC8t4VectorT0T0T0f	real	
+0023D448	16	bx/blockman	func_0023D448	static initialiser	name or initialiser table
+0023D458	64	bx/blockman	func_0023D458	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+00240160	64	_Unknown/tu_002400F8	func_00240160	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+00243F00	912	main/loadmodules	unknownSlot2__17cFlakeSpinnerLoad	real	
+002447A8	592	main/loadmodules	func_002447A8	real	
+00244B20	968	main/loadmodules	unknownSlot6__17cFlakeSpinnerLoad	real	
+00244FC8	1488	main/loadmodules	func_00244FC8__17cFlakeSpinnerLoadP12tSpinnerSlot	real	
+00245760	216	main/loadmodules	func_00245760	real	
+00246700	2072	main/loadmodules	func_00246700__12c1PTrackLoad	real	
+00246FE0	1016	main/loadmodules	func_00246FE0	real	
+002473D8	1672	main/loadmodules	func_002473D8	real	
+00248B18	1848	main/loadmodules	func_00248B18	real	
+00249250	400	main/loadmodules	func_00249250	real	
+002493E0	888	main/loadmodules	func_002493E0	real	
+0024AA70	1464	main/loadmodules	func_0024AA70	real	
+0024C2D0	344	main/loadmodules	func_0024C2D0	real	
+0024C428	800	main/loadmodules	func_0024C428	real	
+0024D4D0	808	main/loadmodules	func_0024D4D0	real	
+0024E3A8	1656	main/loadmodules	func_0024E3A8	real	
+0024F918	304	main/loadmodules	func_0024F918	real	
+0024FA48	1296	main/loadmodules	func_0024FA48	real	
+00250328	64	_Unknown/tu_00250328	func_00250328	type info	type_info.py: 11cLoadModule
+00255310	40	main/courseresolve_common	ResolveDebugPrint__FPCce	inline copy	same bytes as bxLogPrint__FPce (bx/core/logprint, 0x00188990, Matching)
+00255630	1520	main/courseresolve_ps2	ResolveDataHeader__18cCourseResolve_PS2P12tResolveFile	real	
+0025EDF0	1704	_Unknown/tu_0025EDF0	func_0025EDF0__FP17cObjUnknown346488i	real	
+0025F498	256	_Unknown/tu_0025EDF0	func_0025F498__FP17cObjUnknown346488i	real	
+0025F598	1960	_Unknown/tu_0025EDF0	func_0025F598	real	
+0025FD40	312	_Unknown/tu_0025EDF0	func_0025FD40	real	
+00260FE0	80	_Unknown/tu_00260FE0	func_00260FE0	type info	type_info.py: 14cCourseResolve
+002633D0	672	fe/fe3dscene	_$_5cFE3D	real	
+002637A0	912	fe/fe3dscene	func_00182068__5cFE3D	real	
+00263B30	5288	fe/fe3dscene	Init__5cFE3D	real	
+00264FD8	960	fe/fe3dscene	unknownSlot6__5cFE3D	real	
+00265398	960	fe/fe3dscene	unknownSlot5__5cFE3D	real	
+002657A8	200	fe/fe3dscene	func_002657A8__5cFE3D	real	
+00265E50	64	_Unknown/tu_00265E50	func_00265E50	type info	type_info.py: 11cGameModule
+002663F8	2560	fe/fe3dcharacter	unknownSlot10__14cFE3DCharacteri	real	
+00267EA0	40	fe/fe3dcharacter	func_00267EA0	destructor copy	vtable and __builtin_delete only
+00267EC8	64	fe/fe3dcharacter	func_00267EC8	type info	type_info.py: 8cBdrLoad
+002693C0	48	_Unknown/tu_00269388	func_002693C0	inline copy	same bytes as onListNode__17cListFE3DUpdateOpP9cListNode (ui/uidef, 0x002AC878, Matching)
+00269448	48	_Unknown/tu_00269388	func_00269448	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+002694D0	56	_Unknown/tu_00269388	func_002694D0	inline copy	same bytes as onListNode__17cListFE3DRenderOpP9cListNode (ui/uidef, 0x002AC988, Matching)
+00269588	64	_Unknown/tu_00269388	__tf13cListOperator	type info	type_info.py: 13cListOperator
+002698E8	48	_Unknown/tu_00269388	func_002698E8	inline copy	same bytes as onListNode__24cListFE3DResetActivityOpP9cListNode (ui/uidef, 0x002AD0C8, Matching)
+00269968	48	_Unknown/tu_00269388	func_00269968	inline copy	same bytes as onListNode__23cListFE3DSkipActivityOpP9cListNode (ui/uidef, 0x002AD148, Matching)
+002699E8	56	_Unknown/tu_00269388	func_002699E8	inline copy	same bytes as onListNode__17cListFE3DOffsetOpP9cListNode (ui/uidef, 0x002AD1C8, Matching)
+0026FAA0	80	_Unknown/tu_0026FAA0	func_0026FAA0	type info	type_info.py: 17cListFE3DFormatOp
+0026FAF0	8	_Unknown/tu_0026FAA0	func_0026FAF0	destructor copy	jumps to _$_13cListOperator
+0026FB80	48	_Unknown/tu_0026FAA0	func_0026FB80	inline copy	same bytes as onListNode__24cListFE3DResetActivityOpP9cListNode (ui/uidef, 0x002AD0C8, Matching)
+0026FBB0	80	_Unknown/tu_0026FAA0	func_0026FBB0	type info	type_info.py: 24cListFE3DResetActivityOp
+0026FC00	8	_Unknown/tu_0026FAA0	func_0026FC00	destructor copy	jumps to _$_13cListOperator
+0026FC08	8	_Unknown/tu_0026FAA0	func_0026FC08	destructor copy	jumps to _$_13cListOperator
+0026FC10	48	_Unknown/tu_0026FAA0	func_0026FC10	inline copy	same bytes as onListNode__17cListFE3DUpdateOpP9cListNode (ui/uidef, 0x002AC878, Matching)
+0026FC40	80	_Unknown/tu_0026FAA0	func_0026FC40	type info	type_info.py: 17cListFE3DUpdateOp
+0026FC90	8	_Unknown/tu_0026FAA0	func_0026FC90	destructor copy	jumps to _$_13cListOperator
+0026FC98	48	_Unknown/tu_0026FAA0	func_0026FC98	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+0026FCC8	80	_Unknown/tu_0026FAA0	func_0026FCC8	type info	type_info.py: 21cListFE3DRenderTextOp
+0026FD18	8	_Unknown/tu_0026FAA0	func_0026FD18	destructor copy	jumps to _$_13cListOperator
+0026FD20	40	_Unknown/tu_0026FAA0	func_0026FD20	destructor copy	vtable and __builtin_delete only
+0026FD48	64	_Unknown/tu_0026FAA0	func_0026FD48	type info	type_info.py: 13cListOperator
+0026FDC8	56	_Unknown/tu_0026FAA0	func_0026FDC8	inline copy	same bytes as onListNode__17cListFE3DOffsetOpP9cListNode (ui/uidef, 0x002AD1C8, Matching)
+0026FE00	80	_Unknown/tu_0026FAA0	func_0026FE00	type info	type_info.py: 17cListFE3DOffsetOp
+00270038	80	_Unknown/tu_00270038	func_00270038	type info	type_info.py: 17cListFE3DUpdateOp
+00270088	8	_Unknown/tu_00270038	func_00270088	destructor copy	jumps to _$_13cListOperator
+00270090	48	_Unknown/tu_00270038	func_00270090	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+002700C0	80	_Unknown/tu_00270038	func_002700C0	type info	type_info.py: 21cListFE3DRenderTextOp
+00270110	8	_Unknown/tu_00270038	func_00270110	destructor copy	jumps to _$_13cListOperator
+00270118	56	_Unknown/tu_00270038	func_00270118	inline copy	same bytes as onListNode__17cListFE3DRenderOpP9cListNode (ui/uidef, 0x002AC988, Matching)
+00270150	80	_Unknown/tu_00270038	func_00270150	type info	type_info.py: 17cListFE3DRenderOp
+002701A0	8	_Unknown/tu_00270038	func_002701A0	destructor copy	jumps to _$_13cListOperator
+00270238	40	_Unknown/tu_00270038	func_00270238	destructor copy	vtable and __builtin_delete only
+00270260	64	_Unknown/tu_00270038	func_00270260	type info	type_info.py: 13cListOperator
+002712A0	64	_Unknown/tu_00271238	func_002712A0	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+00275D68	80	fe/fe3dstate	__tf13cFE3DTextIcon	type info	type_info.py: 13cFE3DTextIcon
+00275DE0	80	fe/fe3dstate	__tf15cFE3DWTextEntry	type info	type_info.py: 15cFE3DWTextEntry
+00275E30	8	fe/fe3dstate	func_00275E30	inline copy	read: returns 1, among the copies of the text entry classes
+00275E38	80	fe/fe3dstate	func_00275E38	inline copy	same bytes as unknownSlot8__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268E40, Matching)
+00275E88	80	fe/fe3dstate	func_00275E88	inline copy	same bytes as unknownSlot7__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268E90, Matching)
+00275ED8	80	fe/fe3dstate	func_00275ED8	inline copy	same bytes as unknownSlot6__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268EE0, Matching)
+00275F28	96	fe/fe3dstate	func_00275F28	inline copy	same bytes as unknownSlot28__11cFE3DWGroupPCi (_Unknown/tu_00268940, 0x00268F30, Matching)
+00275F88	96	fe/fe3dstate	func_00275F88	inline copy	same bytes as unknownSlot12__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268F90, Matching)
+00275FE8	200	fe/fe3dstate	func_00275FE8	inline copy	same bytes as unknownSlot11__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268FF0, Matching)
+002760B0	216	fe/fe3dstate	func_002760B0	inline copy	same bytes as unknownSlot10__11cFE3DWGroupi (_Unknown/tu_00268940, 0x002690B8, Matching)
+00276188	56	fe/fe3dstate	func_00276188	inline copy	same bytes as unknownSlot39__11cFE3DWGroup (_Unknown/tu_00268940, 0x00269190, Matching)
+002761C0	48	fe/fe3dstate	func_002761C0	inline copy	same bytes as destroyListNode__11cFE3DWGroup (_Unknown/tu_00268940, 0x002691C8, Matching)
+002761F0	120	fe/fe3dstate	func_002761F0	inline copy	same bytes as unknownSlot36__11cFE3DWGroupP8t3VectorT1 (_Unknown/tu_00268940, 0x002691F8, Matching)
+00276268	120	fe/fe3dstate	func_00276268	inline copy	same bytes as unknownSlot13__11cFE3DWGroupRC8t4Vector (_Unknown/tu_00268940, 0x00269270, Matching)
+002762E0	8	fe/fe3dstate	func_002762E0__11cFE3DWGroupP9cListNode	inline copy	read: func_002762E0__11cFE3DWGroupP9cListNode, adds a node to the list at 0x110
+002762E8	80	fe/fe3dstate	func_002762E8	inline copy	same bytes as _$_11cFE3DWGroup (_Unknown/tu_00268940, 0x002692E8, Matching)
+00276338	80	fe/fe3dstate	func_00276338	type info	type_info.py: 11cFE3DWGroup
+00276388	8	fe/fe3dstate	func_00276388	destructor copy	jumps to _$_13cListOperator
+00276390	8	fe/fe3dstate	func_00276390	destructor copy	jumps to _$_13cListOperator
+00276398	8	fe/fe3dstate	func_00276398	destructor copy	jumps to _$_13cListOperator
+002766B8	80	_Unknown/tu_002766B8	func_002766B8	type info	type_info.py: 20cListFE3DGetExtentOp
+00276708	64	_Unknown/tu_002766B8	func_00276708	inline copy	same bytes as onListNode__18cListFE3DOnInputOpP9cListNode (_Unknown/tu_00269388, 0x00269758, Matching)
+00276748	80	_Unknown/tu_002766B8	func_00276748	type info	type_info.py: 18cListFE3DOnInputOp
+00276798	48	_Unknown/tu_002766B8	func_00276798	inline copy	same bytes as onListNode__17cListFE3DFormatOpP9cListNode (_Unknown/tu_00269388, 0x002697E8, Matching)
+002767C8	80	_Unknown/tu_002766B8	func_002767C8	type info	type_info.py: 17cListFE3DFormatOp
+00276818	48	_Unknown/tu_002766B8	func_00276818	inline copy	same bytes as onListNode__25cListFE3DUpdateActivityOpP9cListNode (_Unknown/tu_00269388, 0x00269868, Matching)
+00276848	80	_Unknown/tu_002766B8	func_00276848	type info	type_info.py: 25cListFE3DUpdateActivityOp
+00276898	48	_Unknown/tu_002766B8	func_00276898	inline copy	same bytes as onListNode__24cListFE3DResetActivityOpP9cListNode (ui/uidef, 0x002AD0C8, Matching)
+002768C8	80	_Unknown/tu_002766B8	func_002768C8	type info	type_info.py: 24cListFE3DResetActivityOp
+00276918	48	_Unknown/tu_002766B8	func_00276918	inline copy	same bytes as onListNode__23cListFE3DSkipActivityOpP9cListNode (ui/uidef, 0x002AD148, Matching)
+00276948	80	_Unknown/tu_002766B8	func_00276948	type info	type_info.py: 23cListFE3DSkipActivityOp
+00276998	56	_Unknown/tu_002766B8	func_00276998	inline copy	same bytes as onListNode__17cListFE3DOffsetOpP9cListNode (ui/uidef, 0x002AD1C8, Matching)
+002769D0	80	_Unknown/tu_002766B8	func_002769D0	type info	type_info.py: 17cListFE3DOffsetOp
+00276A20	48	_Unknown/tu_002766B8	func_00276A20	inline copy	same bytes as onListNode__17cListFE3DUpdateOpP9cListNode (ui/uidef, 0x002AC878, Matching)
+00276A50	80	_Unknown/tu_002766B8	func_00276A50	type info	type_info.py: 17cListFE3DUpdateOp
+00276AA0	48	_Unknown/tu_002766B8	func_00276AA0	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+00276AD0	80	_Unknown/tu_002766B8	func_00276AD0	type info	type_info.py: 21cListFE3DRenderTextOp
+00276B20	56	_Unknown/tu_002766B8	func_00276B20	inline copy	same bytes as onListNode__17cListFE3DRenderOpP9cListNode (ui/uidef, 0x002AC988, Matching)
+00276B58	80	_Unknown/tu_002766B8	func_00276B58	type info	type_info.py: 17cListFE3DRenderOp
+00276BA8	64	_Unknown/tu_002766B8	func_00276BA8	type info	type_info.py: 13cListOperator
+00276E28	6000	fe/fe3dstates_character	func_00276460__25cFE3DStateCharacterSelect	real	
+0027A5B8	13984	fe/fe3dstates_character	func_00276460__19cFE3DStateTrickBook	real	
+0028C718	3392	fe/fe3dstates_character	func_00276460__21cFE3DStateCustomBoard	real	
+0028DF58	168	fe/fe3dstates_character	_GLOBAL_$I$func_00274F18__25cFE3DStateCharacterSelect	static initialiser	name or initialiser table
+0028E000	8	fe/fe3dstates_character	func_0028E000	inline copy	read: returns 1, among the copies of the text entry classes
+0028E008	8	fe/fe3dstates_character	func_0028E008	inline copy	read: returns 1, among the copies of the text entry classes
+0028E010	8	fe/fe3dstates_character	func_0028E010	inline copy	read: returns 1, among the copies of the text entry classes
+0028E018	8	fe/fe3dstates_character	func_0028E018	inline copy	read: returns 1, among the copies of the text entry classes
+0028E028	24	fe/fe3dstates_character	func_0028E028	inline copy	same bytes as _$_13cFE3DTextIcon (fe/fe3dstate, 0x00275D50, Matching)
+0028E040	80	fe/fe3dstates_character	func_0028E040	type info	type_info.py: 13cFE3DTextIcon
+0028E090	8	fe/fe3dstates_character	func_0028E090	inline copy	read: returns 1, among the copies of the text entry classes
+0028E098	8	fe/fe3dstates_character	func_0028E098	inline copy	read: returns 1, among the copies of the text entry classes
+0028E0A0	24	fe/fe3dstates_character	func_0028E0A0	inline copy	same bytes as _$_15cFE3DWTextEntry (fe/fe3dstate, 0x00275DC8, Matching)
+0028E0B8	80	fe/fe3dstates_character	func_0028E0B8	type info	type_info.py: 15cFE3DWTextEntry
+0028EB40	80	_Unknown/tu_0028EB40	func_0028EB40	type info	type_info.py: 11cFE3DWGroup
+0028EB90	8	_Unknown/tu_0028EB40	func_0028EB90	destructor copy	jumps to _$_13cListOperator
+0028EB98	8	_Unknown/tu_0028EB40	func_0028EB98	destructor copy	jumps to _$_13cListOperator
+0028EBA0	8	_Unknown/tu_0028EB40	func_0028EBA0	destructor copy	jumps to _$_13cListOperator
+0028EBA8	8	_Unknown/tu_0028EB40	func_0028EBA8	destructor copy	jumps to _$_13cListOperator
+0028EBB0	8	_Unknown/tu_0028EB40	func_0028EBB0	destructor copy	jumps to _$_13cListOperator
+0028EBB8	8	_Unknown/tu_0028EB40	func_0028EBB8	destructor copy	jumps to _$_13cListOperator
+0028EBC0	8	_Unknown/tu_0028EB40	func_0028EBC0	destructor copy	jumps to _$_13cListOperator
+0028EBC8	8	_Unknown/tu_0028EB40	func_0028EBC8	destructor copy	jumps to _$_13cListOperator
+0028EBD0	8	_Unknown/tu_0028EB40	func_0028EBD0	destructor copy	jumps to _$_13cListOperator
+0028EBD8	8	_Unknown/tu_0028EB40	func_0028EBD8	destructor copy	jumps to _$_13cListOperator
+0028EBE0	40	_Unknown/tu_0028EB40	func_0028EBE0	destructor copy	vtable and __builtin_delete only
+0028EC08	64	_Unknown/tu_0028EB40	func_0028EC08	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+0028EC48	232	_Unknown/tu_0028EB40	func_0028EC48	inline copy	same bytes as onListNode__20cListFE3DGetExtentOpP9cListNode (_Unknown/tu_00269388, 0x00269620, Matching)
+0028ED30	80	_Unknown/tu_0028EB40	func_0028ED30	type info	type_info.py: 20cListFE3DGetExtentOp
+0028ED80	64	_Unknown/tu_0028EB40	func_0028ED80	inline copy	same bytes as onListNode__18cListFE3DOnInputOpP9cListNode (_Unknown/tu_00269388, 0x00269758, Matching)
+0028EDC0	80	_Unknown/tu_0028EB40	func_0028EDC0	type info	type_info.py: 18cListFE3DOnInputOp
+0028EE10	48	_Unknown/tu_0028EB40	func_0028EE10	inline copy	same bytes as onListNode__17cListFE3DFormatOpP9cListNode (_Unknown/tu_00269388, 0x002697E8, Matching)
+0028EE40	80	_Unknown/tu_0028EB40	func_0028EE40	type info	type_info.py: 17cListFE3DFormatOp
+0028EE90	48	_Unknown/tu_0028EB40	func_0028EE90	inline copy	same bytes as onListNode__25cListFE3DUpdateActivityOpP9cListNode (_Unknown/tu_00269388, 0x00269868, Matching)
+0028EEC0	80	_Unknown/tu_0028EB40	func_0028EEC0	type info	type_info.py: 25cListFE3DUpdateActivityOp
+0028EF10	48	_Unknown/tu_0028EB40	func_0028EF10	inline copy	same bytes as onListNode__24cListFE3DResetActivityOpP9cListNode (ui/uidef, 0x002AD0C8, Matching)
+0028EF40	80	_Unknown/tu_0028EB40	func_0028EF40	type info	type_info.py: 24cListFE3DResetActivityOp
+0028EF90	48	_Unknown/tu_0028EB40	func_0028EF90	inline copy	same bytes as onListNode__23cListFE3DSkipActivityOpP9cListNode (ui/uidef, 0x002AD148, Matching)
+0028EFC0	80	_Unknown/tu_0028EB40	func_0028EFC0	type info	type_info.py: 23cListFE3DSkipActivityOp
+0028F010	56	_Unknown/tu_0028EB40	func_0028F010	inline copy	same bytes as onListNode__17cListFE3DOffsetOpP9cListNode (ui/uidef, 0x002AD1C8, Matching)
+0028F048	80	_Unknown/tu_0028EB40	func_0028F048	type info	type_info.py: 17cListFE3DOffsetOp
+0028F098	48	_Unknown/tu_0028EB40	func_0028F098	inline copy	same bytes as onListNode__17cListFE3DUpdateOpP9cListNode (ui/uidef, 0x002AC878, Matching)
+0028F0C8	80	_Unknown/tu_0028EB40	func_0028F0C8	type info	type_info.py: 17cListFE3DUpdateOp
+0028F118	48	_Unknown/tu_0028EB40	func_0028F118	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+0028F148	80	_Unknown/tu_0028EB40	func_0028F148	type info	type_info.py: 21cListFE3DRenderTextOp
+0028F198	56	_Unknown/tu_0028EB40	func_0028F198	inline copy	same bytes as onListNode__17cListFE3DRenderOpP9cListNode (ui/uidef, 0x002AC988, Matching)
+0028F1D0	80	_Unknown/tu_0028EB40	func_0028F1D0	type info	type_info.py: 17cListFE3DRenderOp
+0028F220	64	_Unknown/tu_0028EB40	func_0028F220	type info	type_info.py: 13cListOperator
+002914D0	376	fe/fe3dstatemcoverlay	func_001D3A70__17cFEStateMCOverlayi	real	
+0029D730	8	fe/fe3dstates_title	func_0029D730	inline copy	read: returns 1, among the copies of the text entry classes
+0029D738	8	fe/fe3dstates_title	func_0029D738	inline copy	read: returns 1, among the copies of the text entry classes
+0029D740	24	fe/fe3dstates_title	func_0029D740	inline copy	same bytes as _$_15cFE3DWTextEntry (fe/fe3dstate, 0x00275DC8, Matching)
+0029D758	80	fe/fe3dstates_title	func_0029D758	type info	type_info.py: 15cFE3DWTextEntry
+0029E200	80	_Unknown/tu_0029E200	func_0029E200	type info	type_info.py: 11cFE3DWGroup
+0029E250	8	_Unknown/tu_0029E200	func_0029E250	destructor copy	jumps to _$_13cListOperator
+0029E258	8	_Unknown/tu_0029E200	func_0029E258	destructor copy	jumps to _$_13cListOperator
+0029E260	8	_Unknown/tu_0029E200	func_0029E260	destructor copy	jumps to _$_13cListOperator
+0029E268	8	_Unknown/tu_0029E200	func_0029E268	destructor copy	jumps to _$_13cListOperator
+0029E270	8	_Unknown/tu_0029E200	func_0029E270	destructor copy	jumps to _$_13cListOperator
+0029E278	8	_Unknown/tu_0029E200	func_0029E278	destructor copy	jumps to _$_13cListOperator
+0029E280	8	_Unknown/tu_0029E200	func_0029E280	destructor copy	jumps to _$_13cListOperator
+0029E288	8	_Unknown/tu_0029E200	func_0029E288	destructor copy	jumps to _$_13cListOperator
+0029E290	8	_Unknown/tu_0029E200	func_0029E290	destructor copy	jumps to _$_13cListOperator
+0029E298	8	_Unknown/tu_0029E200	func_0029E298	destructor copy	jumps to _$_13cListOperator
+0029E2A0	40	_Unknown/tu_0029E200	func_0029E2A0	destructor copy	vtable and __builtin_delete only
+0029E2C8	64	_Unknown/tu_0029E200	func_0029E2C8	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+0029E308	232	_Unknown/tu_0029E200	func_0029E308	inline copy	same bytes as onListNode__20cListFE3DGetExtentOpP9cListNode (_Unknown/tu_00269388, 0x00269620, Matching)
+0029E3F0	80	_Unknown/tu_0029E200	func_0029E3F0	type info	type_info.py: 20cListFE3DGetExtentOp
+0029E440	64	_Unknown/tu_0029E200	func_0029E440	inline copy	same bytes as onListNode__18cListFE3DOnInputOpP9cListNode (_Unknown/tu_00269388, 0x00269758, Matching)
+0029E480	80	_Unknown/tu_0029E200	func_0029E480	type info	type_info.py: 18cListFE3DOnInputOp
+0029E4D0	48	_Unknown/tu_0029E200	func_0029E4D0	inline copy	same bytes as onListNode__17cListFE3DFormatOpP9cListNode (_Unknown/tu_00269388, 0x002697E8, Matching)
+0029E500	80	_Unknown/tu_0029E200	func_0029E500	type info	type_info.py: 17cListFE3DFormatOp
+0029E550	48	_Unknown/tu_0029E200	func_0029E550	inline copy	same bytes as onListNode__25cListFE3DUpdateActivityOpP9cListNode (_Unknown/tu_00269388, 0x00269868, Matching)
+0029E580	80	_Unknown/tu_0029E200	func_0029E580	type info	type_info.py: 25cListFE3DUpdateActivityOp
+0029E5D0	48	_Unknown/tu_0029E200	func_0029E5D0	inline copy	same bytes as onListNode__24cListFE3DResetActivityOpP9cListNode (ui/uidef, 0x002AD0C8, Matching)
+0029E600	80	_Unknown/tu_0029E200	func_0029E600	type info	type_info.py: 24cListFE3DResetActivityOp
+0029E650	48	_Unknown/tu_0029E200	func_0029E650	inline copy	same bytes as onListNode__23cListFE3DSkipActivityOpP9cListNode (ui/uidef, 0x002AD148, Matching)
+0029E680	80	_Unknown/tu_0029E200	func_0029E680	type info	type_info.py: 23cListFE3DSkipActivityOp
+0029E6D0	56	_Unknown/tu_0029E200	func_0029E6D0	inline copy	same bytes as onListNode__17cListFE3DOffsetOpP9cListNode (ui/uidef, 0x002AD1C8, Matching)
+0029E708	80	_Unknown/tu_0029E200	func_0029E708	type info	type_info.py: 17cListFE3DOffsetOp
+0029E758	48	_Unknown/tu_0029E200	func_0029E758	inline copy	same bytes as onListNode__17cListFE3DUpdateOpP9cListNode (ui/uidef, 0x002AC878, Matching)
+0029E788	80	_Unknown/tu_0029E200	func_0029E788	type info	type_info.py: 17cListFE3DUpdateOp
+0029E7D8	48	_Unknown/tu_0029E200	func_0029E7D8	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+0029E808	80	_Unknown/tu_0029E200	func_0029E808	type info	type_info.py: 21cListFE3DRenderTextOp
+0029E858	56	_Unknown/tu_0029E200	func_0029E858	inline copy	same bytes as onListNode__17cListFE3DRenderOpP9cListNode (ui/uidef, 0x002AC988, Matching)
+0029E890	80	_Unknown/tu_0029E200	func_0029E890	type info	type_info.py: 17cListFE3DRenderOp
+0029E8E0	64	_Unknown/tu_0029E200	func_0029E8E0	type info	type_info.py: 13cListOperator
+002AABC0	8	fe/fe3dstates_options	func_002AABC0	inline copy	read: returns 1, among the copies of the text entry classes
+002AABC8	8	fe/fe3dstates_options	func_002AABC8	inline copy	read: returns 1, among the copies of the text entry classes
+002AABD0	24	fe/fe3dstates_options	func_002AABD0	inline copy	same bytes as _$_15cFE3DWTextEntry (fe/fe3dstate, 0x00275DC8, Matching)
+002AABE8	80	fe/fe3dstates_options	func_002AABE8	type info	type_info.py: 15cFE3DWTextEntry
+002AAC38	8	fe/fe3dstates_options	func_002AAC38	inline copy	read: returns 1, among the copies of the text entry classes
+002AAC40	80	fe/fe3dstates_options	func_002AAC40	inline copy	same bytes as unknownSlot8__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268E40, Matching)
+002AAC90	80	fe/fe3dstates_options	func_002AAC90	inline copy	same bytes as unknownSlot7__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268E90, Matching)
+002AACE0	80	fe/fe3dstates_options	func_002AACE0	inline copy	same bytes as unknownSlot6__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268EE0, Matching)
+002AAD30	96	fe/fe3dstates_options	func_002AAD30	inline copy	same bytes as unknownSlot28__11cFE3DWGroupPCi (_Unknown/tu_00268940, 0x00268F30, Matching)
+002AAD90	96	fe/fe3dstates_options	func_002AAD90	inline copy	same bytes as unknownSlot12__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268F90, Matching)
+002AADF0	200	fe/fe3dstates_options	func_002AADF0	inline copy	same bytes as unknownSlot11__11cFE3DWGroup (_Unknown/tu_00268940, 0x00268FF0, Matching)
+002AAEB8	216	fe/fe3dstates_options	func_002AAEB8	inline copy	same bytes as unknownSlot10__11cFE3DWGroupi (_Unknown/tu_00268940, 0x002690B8, Matching)
+002AAF90	56	fe/fe3dstates_options	func_002AAF90	inline copy	same bytes as unknownSlot39__11cFE3DWGroup (_Unknown/tu_00268940, 0x00269190, Matching)
+002AAFC8	48	fe/fe3dstates_options	func_002AAFC8	inline copy	same bytes as destroyListNode__11cFE3DWGroup (_Unknown/tu_00268940, 0x002691C8, Matching)
+002AAFF8	120	fe/fe3dstates_options	func_002AAFF8	inline copy	same bytes as unknownSlot36__11cFE3DWGroupP8t3VectorT1 (_Unknown/tu_00268940, 0x002691F8, Matching)
+002AB070	120	fe/fe3dstates_options	func_002AB070	inline copy	same bytes as unknownSlot13__11cFE3DWGroupRC8t4Vector (_Unknown/tu_00268940, 0x00269270, Matching)
+002AB0E8	8	fe/fe3dstates_options	func_002AB0E8	inline copy	read: same bytes as 0x2762E0
+002AB0F0	80	fe/fe3dstates_options	func_002AB0F0	inline copy	same bytes as _$_11cFE3DWGroup (_Unknown/tu_00268940, 0x002692E8, Matching)
+002AB140	80	fe/fe3dstates_options	func_002AB140	type info	type_info.py: 11cFE3DWGroup
+002AB190	8	fe/fe3dstates_options	func_002AB190	destructor copy	jumps to _$_13cListOperator
+002AB198	8	fe/fe3dstates_options	func_002AB198	destructor copy	jumps to _$_13cListOperator
+002AB1A0	8	fe/fe3dstates_options	func_002AB1A0	destructor copy	jumps to _$_13cListOperator
+002AB1A8	8	fe/fe3dstates_options	func_002AB1A8	destructor copy	jumps to _$_13cListOperator
+002AB1B0	8	fe/fe3dstates_options	func_002AB1B0	destructor copy	jumps to _$_13cListOperator
+002AB1B8	8	fe/fe3dstates_options	func_002AB1B8	destructor copy	jumps to _$_13cListOperator
+002AB1C0	8	fe/fe3dstates_options	func_002AB1C0	destructor copy	jumps to _$_13cListOperator
+002AB1C8	8	fe/fe3dstates_options	func_002AB1C8	destructor copy	jumps to _$_13cListOperator
+002AB1D0	8	fe/fe3dstates_options	func_002AB1D0	destructor copy	jumps to _$_13cListOperator
+002AB1D8	8	fe/fe3dstates_options	func_002AB1D8	destructor copy	jumps to _$_13cListOperator
+002AB1E0	40	fe/fe3dstates_options	func_002AB1E0	destructor copy	vtable and __builtin_delete only
+002AB208	64	fe/fe3dstates_options	func_002AB208	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+002AB248	232	fe/fe3dstates_options	func_002AB248	inline copy	same bytes as onListNode__20cListFE3DGetExtentOpP9cListNode (_Unknown/tu_00269388, 0x00269620, Matching)
+002AB330	80	fe/fe3dstates_options	func_002AB330	type info	type_info.py: 20cListFE3DGetExtentOp
+002AB380	64	fe/fe3dstates_options	func_002AB380	inline copy	same bytes as onListNode__18cListFE3DOnInputOpP9cListNode (_Unknown/tu_00269388, 0x00269758, Matching)
+002AB3C0	80	fe/fe3dstates_options	func_002AB3C0	type info	type_info.py: 18cListFE3DOnInputOp
+002AB410	48	fe/fe3dstates_options	func_002AB410	inline copy	same bytes as onListNode__17cListFE3DFormatOpP9cListNode (_Unknown/tu_00269388, 0x002697E8, Matching)
+002AB440	80	fe/fe3dstates_options	func_002AB440	type info	type_info.py: 17cListFE3DFormatOp
+002AB490	48	fe/fe3dstates_options	func_002AB490	inline copy	same bytes as onListNode__25cListFE3DUpdateActivityOpP9cListNode (_Unknown/tu_00269388, 0x00269868, Matching)
+002AB4C0	80	fe/fe3dstates_options	func_002AB4C0	type info	type_info.py: 25cListFE3DUpdateActivityOp
+002AB510	48	fe/fe3dstates_options	func_002AB510	inline copy	same bytes as onListNode__24cListFE3DResetActivityOpP9cListNode (ui/uidef, 0x002AD0C8, Matching)
+002AB540	80	fe/fe3dstates_options	func_002AB540	type info	type_info.py: 24cListFE3DResetActivityOp
+002AB590	48	fe/fe3dstates_options	func_002AB590	inline copy	same bytes as onListNode__23cListFE3DSkipActivityOpP9cListNode (ui/uidef, 0x002AD148, Matching)
+002AB5C0	80	fe/fe3dstates_options	func_002AB5C0	type info	type_info.py: 23cListFE3DSkipActivityOp
+002AB610	56	fe/fe3dstates_options	func_002AB610	inline copy	same bytes as onListNode__17cListFE3DOffsetOpP9cListNode (ui/uidef, 0x002AD1C8, Matching)
+002AB648	80	fe/fe3dstates_options	func_002AB648	type info	type_info.py: 17cListFE3DOffsetOp
+002AB698	48	fe/fe3dstates_options	func_002AB698	inline copy	same bytes as onListNode__17cListFE3DUpdateOpP9cListNode (ui/uidef, 0x002AC878, Matching)
+002AB6C8	80	fe/fe3dstates_options	func_002AB6C8	type info	type_info.py: 17cListFE3DUpdateOp
+002AB718	48	fe/fe3dstates_options	func_002AB718	inline copy	same bytes as onListNode__21cListFE3DRenderTextOpP9cListNode (ui/uidef, 0x002AC900, Matching)
+002AB748	80	fe/fe3dstates_options	func_002AB748	type info	type_info.py: 21cListFE3DRenderTextOp
+002AB798	56	fe/fe3dstates_options	func_002AB798	inline copy	same bytes as onListNode__17cListFE3DRenderOpP9cListNode (ui/uidef, 0x002AC988, Matching)
+002AB7D0	80	fe/fe3dstates_options	func_002AB7D0	type info	type_info.py: 17cListFE3DRenderOp
+002AB820	64	fe/fe3dstates_options	func_002AB820	type info	type_info.py: 13cListOperator
+002AB918	224	_Unknown/tu_002AB860	func_002717E8__15cFE3DStateVideo	real	
+002AC860	8	ui/uidef	func_002AC860	destructor copy	jumps to _$_13cListOperator
+002AC868	8	ui/uidef	func_002AC868	destructor copy	jumps to _$_13cListOperator
+002AC870	8	ui/uidef	func_002AC870	destructor copy	jumps to _$_13cListOperator
+002AC8F8	8	ui/uidef	func_002AC8F8	destructor copy	jumps to _$_13cListOperator
+002AC980	8	ui/uidef	func_002AC980	destructor copy	jumps to _$_13cListOperator
+002ACA10	8	ui/uidef	func_002ACA10	destructor copy	jumps to _$_13cListOperator
+002ACE58	32	ui/uidef	func_002ACE58	destructor copy	vtable and __builtin_delete only
+002AD020	40	ui/uidef	func_002AD020	destructor copy	vtable and __builtin_delete only
+002AD088	64	ui/uidef	func_002AD088	inline copy	same bytes as __builtin_delete (_Unknown/tu_00114C00, 0x00114F80, Matching)
+002B69B0	80	_Unknown/tu_002B69B0	func_002B69B0	type info	type_info.py: 17cListFE3DOffsetOp
+002B6A00	8	_Unknown/tu_002B69B0	func_002B6A00	destructor copy	jumps to _$_13cListOperator
+002B6A08	40	_Unknown/tu_002B69B0	func_002B6A08	destructor copy	vtable and __builtin_delete only
+002B6A30	64	_Unknown/tu_002B69B0	func_002B6A30	type info	type_info.py: 13cListOperator
+002BAC00	64	_Unknown/tu_002BAB58	func_002BAC00	library	read: frame-info start-up code of the toolchain
+002BAC40	56	_Unknown/tu_002BAB58	func_002BAC40	library	read: frame-info start-up code of the toolchain
+002C2088	656	_Unknown/tu_002C2088	func_002C2088	real	
+002C2318	528	_Unknown/tu_002C2088	UnpackStreamingShape	real	
+002C34D8	104	_Unknown/tu_002C34D8	func_002C34D8	real	
+002C3540	496	_Unknown/tu_002C34D8	func_002C3540	real	
+002CE1F4	0	realcore/system/cmn/memcopy	func_002CE1F4	label	label without code
+002CE2C8	224	realcore/system/cmn/abortmsg	func_002CE2C8	real	
+002CE3A8	16	realcore/system/cmn/abortmsg	func_002CE3A8	real	
+002CE3B8	8	realcore/system/cmn/abortmsg	func_002CE3B8	real	
+002DED8C	0	_Unknown/tu_002DECAC	func_002DED8C	label	label without code
+002E28FC	0	_Unknown/tu_002E1D80	func_002E28FC	label	label without code
+002E3A78	0	_Unknown/tu_002E3A5C	func_002E3A78	label	label without code
+002E4B0C	0	_Unknown/tu_002E4510	func_002E4B0C	label	label without code
+002E55B0	160	sce/libgraph/graph002	sceGsResetPath	library	sce/libgraph/graph002
+002E5650	144	_Unknown/tu_002E5650	sceGsSyncPath	library	unit _Unknown/tu_002E5650
+002E56E0	272	sce/libgraph/graph001	sceGsResetGraph	library	sce/libgraph/graph001
+002E57F0	16	sce/libgraph/graph001	sceGsGetGParam	library	sce/libgraph/graph001
+002E5800	56	sce/libdma/libdma	memclr	library	sce/libdma/libdma
+002E5838	40	sce/libdma/libdma	sceDmaGetChan	library	sce/libdma/libdma
+002E5860	224	sce/libdma/libdma	sceDmaReset	library	sce/libdma/libdma
+002E5940	16	sce/libdma/libdma	func_002E5940	library	sce/libdma/libdma
+002E5950	472	sce/libdma/libdma	sceDmaPutEnv	library	sce/libdma/libdma
+002E5B28	56	sce/libdma/libdma	func_002E5B28	library	sce/libdma/libdma
+002E5B60	40	sce/libdma/libdma	func_002E5B60	library	sce/libdma/libdma
+002E5B88	216	sce/libdma/libdma	func_002E5B88	library	sce/libdma/libdma
+002E5C60	232	sce/libdma/libdma	func_002E5C60	library	sce/libdma/libdma
+002E5D48	232	sce/libdma/libdma	func_002E5D48	library	sce/libdma/libdma
+002E5E30	200	sce/libdma/libdma	func_002E5E30	library	sce/libdma/libdma
+002E5EF8	240	sce/libdma/libdma	func_002E5EF8	library	sce/libdma/libdma
+002E5FE8	240	sce/libdma/libdma	func_002E5FE8	library	sce/libdma/libdma
+002E60D8	200	sce/libdma/libdma	func_002E60D8	library	sce/libdma/libdma
+002E61A0	208	sce/libdma/libdma	func_002E61A0	library	sce/libdma/libdma
+002E6270	32	sce/libdma/libdma	func_002E6270	library	sce/libdma/libdma
+002E6290	32	sce/libdma/libdma	func_002E6290	library	sce/libdma/libdma
+002E62B0	24	_Unknown/tu_002E62B0	func_002E62B0	library	unit _Unknown/tu_002E62B0
+002E62C8	24	_Unknown/tu_002E62B0	func_002E62C8	library	unit _Unknown/tu_002E62B0
+002E62E0	96	_Unknown/tu_002E62B0	func_002E62E0	library	unit _Unknown/tu_002E62B0
+002E6340	80	_Unknown/tu_002E62B0	func_002E6340	library	unit _Unknown/tu_002E62B0
+002E6390	48	_Unknown/tu_002E62B0	func_002E6390	library	unit _Unknown/tu_002E62B0
+002E63C0	48	_Unknown/tu_002E62B0	func_002E63C0	library	unit _Unknown/tu_002E62B0
+002E63F0	16	_Unknown/tu_002E62B0	func_002E63F0	library	unit _Unknown/tu_002E62B0
+002E6400	16	_Unknown/tu_002E62B0	func_002E6400	library	unit _Unknown/tu_002E62B0
+002E6410	64	_Unknown/tu_002E62B0	func_002E6410	library	unit _Unknown/tu_002E62B0
+002E6450	16	_Unknown/tu_002E62B0	func_002E6450	library	unit _Unknown/tu_002E62B0
+002E6460	16	_Unknown/tu_002E62B0	func_002E6460	library	unit _Unknown/tu_002E62B0
+002E6470	224	_Unknown/tu_002E62B0	func_002E6470	library	unit _Unknown/tu_002E62B0
+002E6550	368	_Unknown/tu_002E62B0	func_002E6550	library	unit _Unknown/tu_002E62B0
+002E66C0	48	_Unknown/tu_002E62B0	func_002E66C0	library	unit _Unknown/tu_002E62B0
+002E66F0	64	_Unknown/tu_002E62B0	func_002E66F0	library	unit _Unknown/tu_002E62B0
+002E6730	72	_Unknown/tu_002E62B0	func_002E6730	library	unit _Unknown/tu_002E62B0
+002E6778	24	_Unknown/tu_002E62B0	func_002E6778	library	unit _Unknown/tu_002E62B0
+002E6790	96	_Unknown/tu_002E62B0	func_002E6790	library	unit _Unknown/tu_002E62B0
+002E67F0	80	_Unknown/tu_002E62B0	func_002E67F0	library	unit _Unknown/tu_002E62B0
+002E6840	48	_Unknown/tu_002E62B0	func_002E6840	library	unit _Unknown/tu_002E62B0
+002E6870	48	_Unknown/tu_002E62B0	func_002E6870	library	unit _Unknown/tu_002E62B0
+002E68A0	16	_Unknown/tu_002E62B0	func_002E68A0	library	unit _Unknown/tu_002E62B0
+002E68B0	16	_Unknown/tu_002E62B0	func_002E68B0	library	unit _Unknown/tu_002E62B0
+002E68C0	72	_Unknown/tu_002E62B0	func_002E68C0	library	unit _Unknown/tu_002E62B0
+002E6908	16	_Unknown/tu_002E62B0	func_002E6908	library	unit _Unknown/tu_002E62B0
+002E6918	40	_Unknown/tu_002E62B0	func_002E6918	library	unit _Unknown/tu_002E62B0
+002E6940	400	_Unknown/tu_002E62B0	func_002E6940	library	unit _Unknown/tu_002E62B0
+002E6AD0	328	_Unknown/tu_002E62B0	func_002E6AD0	library	unit _Unknown/tu_002E62B0
+002E6C18	40	sce/libdev/devvif0	sceDevVif0Reset	library	sce/libdev/devvif0
+002E6C40	104	sce/libdev/devvif0	sceDevVif0Pause	library	sce/libdev/devvif0
+002E6CA8	64	sce/libdev/devvif0	sceDevVif0Continue	library	sce/libdev/devvif0
+002E6CE8	32	sce/libdev/devvif0	func_002E6CE8	library	sce/libdev/devvif0
+002E6D08	16	sce/libdev/devvif0	func_002E6D08	library	sce/libdev/devvif0
+002E6D18	80	sce/libdev/devvif0	sceDevVif0Sync	library	sce/libdev/devvif0
+002E6D68	384	sce/libdev/devvif0	sceDevVif0GetCnd	library	sce/libdev/devvif0
+002E6EE8	96	sce/libdev/devvif0	func_002E6EE8	library	sce/libdev/devvif0
+002E6F48	304	sce/libpad/libpad	func_002E6F48	library	sce/libpad/libpad
+002E7078	320	sce/libpad/libpad	func_002E7078	library	sce/libpad/libpad
+002E71B8	160	sce/libpad/libpad	func_002E71B8	library	sce/libpad/libpad
+002E7258	128	sce/libpad/libpad	func_002E7258	library	sce/libpad/libpad
+002E72D8	488	sce/libpad/libpad	scePadPortOpen	library	sce/libpad/libpad
+002E74C0	184	sce/libpad/libpad	scePadPortClose	library	sce/libpad/libpad
+002E7578	96	sce/libpad/libpad	ps2sdk__scePadGetDmaStr	library	sce/libpad/libpad
+002E75D8	80	sce/libpad/libpad	func_002E75D8	library	sce/libpad/libpad
+002E7628	128	sce/libpad/libpad	ps2sdk__scePadRead	library	sce/libpad/libpad
+002E76A8	120	sce/libpad/libpad	func_002E76A8	library	sce/libpad/libpad
+002E7720	56	sce/libpad/libpad	func_002E7720	library	sce/libpad/libpad
+002E7758	104	sce/libpad/libpad	func_002E7758	library	sce/libpad/libpad
+002E77C0	80	sce/libpad/libpad	func_002E77C0	library	sce/libpad/libpad
+002E7810	56	sce/libpad/libpad	func_002E7810	library	sce/libpad/libpad
+002E7848	288	sce/libpad/libpad	func_002E7848	library	sce/libpad/libpad
+002E7968	288	sce/libpad/libpad	func_002E7968	library	sce/libpad/libpad
+002E7A88	312	sce/libpad/libpad	func_002E7A88	library	sce/libpad/libpad
+002E7BC0	184	sce/libpad/libpad	func_002E7BC0	library	sce/libpad/libpad
+002E7C78	184	sce/libpad/libpad	ps2sdk__sceDoSomething	library	sce/libpad/libpad
+002E7D30	216	sce/libpad/libpad	func_002E7D30	library	sce/libpad/libpad
+002E7E08	184	sce/libpad/libpad	func_002E7E08	library	sce/libpad/libpad
+002E7EC0	176	sce/libpad/libpad	func_002E7EC0	library	sce/libpad/libpad
+002E7F70	96	sce/libpad/libpad	func_002E7F70	library	sce/libpad/libpad
+002E7FD0	88	sce/libpad/libpad	func_002E7FD0	library	sce/libpad/libpad
+002E8028	88	sce/libpad/libpad	func_002E8028	library	sce/libpad/libpad
+002E8080	208	sce/libpad/libpad	func_002E8080	library	sce/libpad/libpad
+002E8150	104	sce/libpad/libpad	func_002E8150	library	sce/libpad/libpad
+002E81B8	104	sce/libpad/libpad	func_002E81B8	library	sce/libpad/libpad
+002E8220	104	sce/libpad/libpad	func_002E8220	library	sce/libpad/libpad
+002E8288	104	sce/libpad/libpad	func_002E8288	library	sce/libpad/libpad
+002E82F0	40	_Unknown/tu_002E82F0	func_002E82F0	library	unit _Unknown/tu_002E82F0
+002E8318	104	_Unknown/tu_002E82F0	func_002E8318	library	unit _Unknown/tu_002E82F0
+002E8380	88	_Unknown/tu_002E82F0	func_002E8380	library	unit _Unknown/tu_002E82F0
+002E83D8	160	_Unknown/tu_002E82F0	_sceCd_cd_callback	library	unit _Unknown/tu_002E82F0
+002E8478	192	_Unknown/tu_002E82F0	_Cdvd_cbLoop	library	unit _Unknown/tu_002E82F0
+002E8538	216	_Unknown/tu_002E82F0	func_002E8538	library	unit _Unknown/tu_002E82F0
+002E8610	160	_Unknown/tu_002E82F0	func_002E8610	library	unit _Unknown/tu_002E82F0
+002E86B0	152	_Unknown/tu_002E82F0	func_002E86B0	library	unit _Unknown/tu_002E82F0
+002E8748	128	_Unknown/tu_002E82F0	cdvd_exit	library	unit _Unknown/tu_002E82F0
+002E87C8	112	_Unknown/tu_002E82F0	func_002E87C8	library	unit _Unknown/tu_002E82F0
+002E8838	64	_Unknown/tu_002E82F0	func_002E8838	library	unit _Unknown/tu_002E82F0
+002E8878	392	_Unknown/tu_002E82F0	func_002E8878	library	unit _Unknown/tu_002E82F0
+002E8A00	768	_Unknown/tu_002E82F0	sceCdLayerSearchFile	library	unit _Unknown/tu_002E82F0
+002E8D00	368	_Unknown/tu_002E82F0	_sceCd_ncmd_prechk	library	unit _Unknown/tu_002E82F0
+002E8E70	152	_Unknown/tu_002E82F0	sceCdNcmdDiskReady	library	unit _Unknown/tu_002E82F0
+002E8F08	160	_Unknown/tu_002E82F0	sceCdSync	library	unit _Unknown/tu_002E82F0
+002E8FA8	112	_Unknown/tu_002E82F0	sceCdSyncS	library	unit _Unknown/tu_002E82F0
+002E9018	368	_Unknown/tu_002E82F0	_sceCd_scmd_prechk	library	unit _Unknown/tu_002E82F0
+002E9188	736	_Unknown/tu_002E82F0	sceCdInit	library	unit _Unknown/tu_002E82F0
+002E9468	504	_Unknown/tu_002E82F0	sceCdDiskReady_old	library	unit _Unknown/tu_002E82F0
+002E9660	200	_Unknown/tu_002E82F0	func_002E9660	library	unit _Unknown/tu_002E82F0
+002E9728	480	sce/libcdvd/cdvd005	sceCdRead	library	sce/libcdvd/cdvd005
+002E9908	656	sce/libcdvd/cdvd009	sceCdGetToc	library	sce/libcdvd/cdvd009
+002E9B98	176	_Unknown/tu_002E9B98	func_002E9B98	library	unit _Unknown/tu_002E9B98
+002E9C48	152	_Unknown/tu_002E9C48	func_002E9C48	library	unit _Unknown/tu_002E9C48
+002E9CE0	152	sce/libcdvd/cdvd015	sceCdGetError	library	sce/libcdvd/cdvd015
+002E9D78	248	sce/libcdvd/cdvd039	sceCdReadClock	library	sce/libcdvd/cdvd039
+002E9E70	160	_Unknown/tu_002E9E70	func_002E9E70	library	unit _Unknown/tu_002E9E70
+002E9F10	576	_Unknown/tu_002E9E70	sceMpegCreate	library	unit _Unknown/tu_002E9E70
+002EA150	8	_Unknown/tu_002E9E70	func_002EA150	library	unit _Unknown/tu_002E9E70
+002EA158	56	_Unknown/tu_002E9E70	func_002EA158	library	unit _Unknown/tu_002E9E70
+002EA190	72	_Unknown/tu_002E9E70	sceMpegGetPicture	library	unit _Unknown/tu_002E9E70
+002EA1D8	72	_Unknown/tu_002E9E70	sceMpegGetPictureRAW8	library	unit _Unknown/tu_002E9E70
+002EA220	80	_Unknown/tu_002E9E70	sceMpegGetPictureRAW8xy	library	unit _Unknown/tu_002E9E70
+002EA270	24	_Unknown/tu_002E9E70	func_002EA270	library	unit _Unknown/tu_002E9E70
+002EA288	32	_Unknown/tu_002E9E70	func_002EA288	library	unit _Unknown/tu_002E9E70
+002EA2A8	16	_Unknown/tu_002E9E70	func_002EA2A8	library	unit _Unknown/tu_002E9E70
+002EA2B8	16	_Unknown/tu_002E9E70	func_002EA2B8	library	unit _Unknown/tu_002E9E70
+002EA2C8	64	_Unknown/tu_002E9E70	func_002EA2C8	library	unit _Unknown/tu_002E9E70
+002EA308	104	_Unknown/tu_002E9E70	func_002EA308	library	unit _Unknown/tu_002E9E70
+002EA370	40	_Unknown/tu_002E9E70	func_002EA370	library	unit _Unknown/tu_002E9E70
+002EA398	80	_Unknown/tu_002E9E70	func_002EA398	library	unit _Unknown/tu_002E9E70
+002EA3E8	40	_Unknown/tu_002E9E70	_dispatchMpegCbNodata	library	unit _Unknown/tu_002E9E70
+002EA410	24	_Unknown/tu_002E9E70	func_002EA410	library	unit _Unknown/tu_002E9E70
+002EA428	16	_Unknown/tu_002E9E70	func_002EA428	library	unit _Unknown/tu_002E9E70
+002EA438	24	_Unknown/tu_002E9E70	func_002EA438	library	unit _Unknown/tu_002E9E70
+002EA450	16	_Unknown/tu_002E9E70	func_002EA450	library	unit _Unknown/tu_002E9E70
+002EA460	16	_Unknown/tu_002E9E70	func_002EA460	library	unit _Unknown/tu_002E9E70
+002EA470	16	_Unknown/tu_002E9E70	func_002EA470	library	unit _Unknown/tu_002E9E70
+002EA480	16	_Unknown/tu_002E9E70	func_002EA480	library	unit _Unknown/tu_002E9E70
+002EA490	16	_Unknown/tu_002E9E70	func_002EA490	library	unit _Unknown/tu_002E9E70
+002EA4A0	24	_Unknown/tu_002E9E70	func_002EA4A0	library	unit _Unknown/tu_002E9E70
+002EA4B8	24	sce/libmpeg/alalc	_sceMpegAlalcInit	library	sce/libmpeg/alalc
+002EA4D0	16	sce/libmpeg/alalc	func_002EA4D0	library	sce/libmpeg/alalc
+002EA4E0	16	sce/libmpeg/alalc	func_002EA4E0	library	sce/libmpeg/alalc
+002EA4F0	104	sce/libmpeg/alalc	_sceMpegAlalcAlloc	library	sce/libmpeg/alalc
+002EA558	24	sce/libmpeg/alalc	func_002EA558	library	sce/libmpeg/alalc
+002EA570	392	_Unknown/tu_002EA570	func_002EA570	library	unit _Unknown/tu_002EA570
+002EA6F8	296	_Unknown/tu_002EA570	func_002EA6F8	library	unit _Unknown/tu_002EA570
+002EA820	64	_Unknown/tu_002EA570	func_002EA820	library	unit _Unknown/tu_002EA570
+002EA860	368	_Unknown/tu_002EA570	func_002EA860	library	unit _Unknown/tu_002EA570
+002EA9D0	112	_Unknown/tu_002EA570	func_002EA9D0	library	unit _Unknown/tu_002EA570
+002EAA40	16	sce/libmpeg/init	func_002EAA40	library	sce/libmpeg/init
+002EAA50	136	sce/libmpeg/init	_lastFrame	library	sce/libmpeg/init
+002EAAD8	80	sce/libmpeg/init	func_002EAAD8	library	sce/libmpeg/init
+002EAB28	200	sce/libmpeg/init	func_002EAB28	library	sce/libmpeg/init
+002EABF0	16	sce/libmpeg/init	_ErrMessage	library	sce/libmpeg/init
+002EAC00	48	sce/libmpeg/init	func_002EAC00	library	sce/libmpeg/init
+002EAC30	88	sce/libmpeg/init	func_002EAC30	library	sce/libmpeg/init
+002EAC88	216	sce/libmpeg/init	func_002EAC88	library	sce/libmpeg/init
+002EAD60	32	sce/libmpeg/init	_RefImageInit	library	sce/libmpeg/init
+002EAD80	344	sce/libmpeg/init	func_002EAD80	library	sce/libmpeg/init
+002EAED8	840	sce/libmpeg/init	func_002EAED8	library	sce/libmpeg/init
+002EB220	232	sce/libmpeg/init	func_002EB220	library	sce/libmpeg/init
+002EB308	192	sce/libmpeg/init	func_002EB308	library	sce/libmpeg/init
+002EB3C8	360	sce/libmpeg/init	_sequenceExtension	library	sce/libmpeg/init
+002EB530	160	sce/libmpeg/init	func_002EB530	library	sce/libmpeg/init
+002EB5D0	16	sce/libmpeg/defhandler	func_002EB5D0	library	sce/libmpeg/defhandler
+002EB5E0	16	sce/libmpeg/defhandler	func_002EB5E0	library	sce/libmpeg/defhandler
+002EB5F0	16	sce/libmpeg/defhandler	func_002EB5F0	library	sce/libmpeg/defhandler
+002EB600	16	sce/libmpeg/defhandler	func_002EB600	library	sce/libmpeg/defhandler
+002EB610	16	sce/libmpeg/defhandler	func_002EB610	library	sce/libmpeg/defhandler
+002EB620	16	sce/libmpeg/defhandler	func_002EB620	library	sce/libmpeg/defhandler
+002EB630	824	_Unknown/tu_002EB630	_motionComp0	library	unit _Unknown/tu_002EB630
+002EB968	1712	_Unknown/tu_002EB630	_getAllRefs	library	unit _Unknown/tu_002EB630
+002EC018	1056	_Unknown/tu_002EB630	func_002EC018	library	unit _Unknown/tu_002EB630
+002EC438	400	_Unknown/tu_002EB630	_doMC	library	unit _Unknown/tu_002EB630
+002EC5C8	120	_Unknown/tu_002EB630	func_002EC5C8	library	unit _Unknown/tu_002EB630
+002EC640	152	_Unknown/tu_002EB630	func_002EC640	library	unit _Unknown/tu_002EB630
+002EC6D8	184	_Unknown/tu_002EB630	func_002EC6D8	library	unit _Unknown/tu_002EB630
+002EC790	208	_Unknown/tu_002EB630	func_002EC790	library	unit _Unknown/tu_002EB630
+002EC860	176	_Unknown/tu_002EB630	func_002EC860	library	unit _Unknown/tu_002EB630
+002EC910	184	_Unknown/tu_002EB630	func_002EC910	library	unit _Unknown/tu_002EB630
+002EC9C8	248	_Unknown/tu_002EB630	func_002EC9C8	library	unit _Unknown/tu_002EB630
+002ECAC0	256	_Unknown/tu_002EB630	func_002ECAC0	library	unit _Unknown/tu_002EB630
+002ECBC0	168	_Unknown/tu_002EB630	func_002ECBC0	library	unit _Unknown/tu_002EB630
+002ECC68	176	_Unknown/tu_002EB630	func_002ECC68	library	unit _Unknown/tu_002EB630
+002ECD18	232	_Unknown/tu_002EB630	func_002ECD18	library	unit _Unknown/tu_002EB630
+002ECE00	232	_Unknown/tu_002EB630	func_002ECE00	library	unit _Unknown/tu_002EB630
+002ECEE8	224	_Unknown/tu_002EB630	func_002ECEE8	library	unit _Unknown/tu_002EB630
+002ECFC8	208	_Unknown/tu_002EB630	func_002ECFC8	library	unit _Unknown/tu_002EB630
+002ED098	296	_Unknown/tu_002EB630	func_002ED098	library	unit _Unknown/tu_002EB630
+002ED1C0	280	_Unknown/tu_002EB630	func_002ED1C0	library	unit _Unknown/tu_002EB630
+002ED2D8	96	_Unknown/tu_002EB630	func_002ED2D8	library	unit _Unknown/tu_002EB630
+002ED338	96	_Unknown/tu_002EB630	func_002ED338	library	unit _Unknown/tu_002EB630
+002ED398	40	_Unknown/tu_002EB630	_ipuSetMPEG1	library	unit _Unknown/tu_002EB630
+002ED3C0	488	_Unknown/tu_002EB630	func_002ED3C0	library	unit _Unknown/tu_002EB630
+002ED5A8	32	_Unknown/tu_002EB630	func_002ED5A8	library	unit _Unknown/tu_002EB630
+002ED5C8	392	_Unknown/tu_002EB630	func_002ED5C8	library	unit _Unknown/tu_002EB630
+002ED750	272	_Unknown/tu_002EB630	func_002ED750	library	unit _Unknown/tu_002EB630
+002ED860	296	_Unknown/tu_002EB630	func_002ED860	library	unit _Unknown/tu_002EB630
+002ED988	296	_Unknown/tu_002EB630	_sliceA0	library	unit _Unknown/tu_002EB630
+002EDAB0	512	_Unknown/tu_002EB630	_slice0	library	unit _Unknown/tu_002EB630
+002EDCB0	208	_Unknown/tu_002EB630	_skipMB0	library	unit _Unknown/tu_002EB630
+002EDD80	1320	_Unknown/tu_002EB630	_decMB0	library	unit _Unknown/tu_002EB630
+002EE2A8	136	_Unknown/tu_002EB630	_decode_motion_vector	library	unit _Unknown/tu_002EB630
+002EE330	384	_Unknown/tu_002EB630	func_002EE330	library	unit _Unknown/tu_002EB630
+002EE4B0	320	_Unknown/tu_002EB630	func_002EE4B0	library	unit _Unknown/tu_002EB630
+002EE5F0	48	_Unknown/tu_002EB630	func_002EE5F0	library	unit _Unknown/tu_002EB630
+002EE620	168	_Unknown/tu_002EB630	func_002EE620	library	unit _Unknown/tu_002EB630
+002EE6C8	176	_Unknown/tu_002EB630	func_002EE6C8	library	unit _Unknown/tu_002EB630
+002EE778	440	_Unknown/tu_002EB630	func_002EE778	library	unit _Unknown/tu_002EB630
+002EE930	312	_Unknown/tu_002EB630	func_002EE930	library	unit _Unknown/tu_002EB630
+002EEA68	280	_Unknown/tu_002EB630	func_002EEA68	library	unit _Unknown/tu_002EB630
+002EEB80	360	_Unknown/tu_002EB630	func_002EEB80	library	unit _Unknown/tu_002EB630
+002EECE8	104	_Unknown/tu_002EB630	func_002EECE8	library	unit _Unknown/tu_002EB630
+002EED50	112	_Unknown/tu_002EB630	func_002EED50	library	unit _Unknown/tu_002EB630
+002EEDC0	296	_Unknown/tu_002EB630	func_002EEDC0	library	unit _Unknown/tu_002EB630
+002EEEE8	208	_Unknown/tu_002EB630	func_002EEEE8	library	unit _Unknown/tu_002EB630
+002EEFB8	176	_Unknown/tu_002EB630	func_002EEFB8	library	unit _Unknown/tu_002EB630
+002EF068	560	_Unknown/tu_002EB630	func_002EF068	library	unit _Unknown/tu_002EB630
+002EF298	56	_Unknown/tu_002EB630	func_002EF298	library	unit _Unknown/tu_002EB630
+002EF2D0	224	_Unknown/tu_002EB630	func_002EF2D0	library	unit _Unknown/tu_002EB630
+002EF3B0	232	_Unknown/tu_002EB630	func_002EF3B0	library	unit _Unknown/tu_002EB630
+002EF498	176	_Unknown/tu_002EB630	func_002EF498	library	unit _Unknown/tu_002EB630
+002EF548	240	_Unknown/tu_002EB630	func_002EF548	library	unit _Unknown/tu_002EB630
+002EF638	176	_Unknown/tu_002EB630	func_002EF638	library	unit _Unknown/tu_002EB630
+002EF6E8	224	_Unknown/tu_002EB630	_decPicture	library	unit _Unknown/tu_002EB630
+002EF7C8	184	_Unknown/tu_002EB630	func_002EF7C8	library	unit _Unknown/tu_002EB630
+002EF880	992	_Unknown/tu_002EB630	func_002EF880	library	unit _Unknown/tu_002EB630
+002EFC60	160	_Unknown/tu_002EB630	_isOutSizeOK	library	unit _Unknown/tu_002EB630
+002EFD00	496	_Unknown/tu_002EB630	func_002EFD00	library	unit _Unknown/tu_002EB630
+002EFEF0	56	_Unknown/tu_002EB630	func_002EFEF0	library	unit _Unknown/tu_002EB630
+002EFF28	408	_Unknown/tu_002EB630	func_002EFF28	library	unit _Unknown/tu_002EB630
+002F00C0	280	_Unknown/tu_002EB630	func_002F00C0	library	unit _Unknown/tu_002EB630
+002F01D8	448	_Unknown/tu_002EB630	func_002F01D8	library	unit _Unknown/tu_002EB630
+002F0398	232	_Unknown/tu_002EB630	func_002F0398	library	unit _Unknown/tu_002EB630
+002F0480	328	_Unknown/tu_002EB630	func_002F0480	library	unit _Unknown/tu_002EB630
+002F05C8	448	_Unknown/tu_002EB630	_doCSC2	library	unit _Unknown/tu_002EB630
+002F0788	216	_Unknown/tu_002EB630	func_002F0788	library	unit _Unknown/tu_002EB630
+002F0860	600	_Unknown/tu_002EB630	func_002F0860	library	unit _Unknown/tu_002EB630
+002F0AB8	104	sce/libipu/libipu	setD3_CHCR	library	sce/libipu/libipu
+002F0B20	104	sce/libipu/libipu	func_002F0B20	library	sce/libipu/libipu
+002F0B88	232	sce/libipu/libipu	func_002F0B88	library	sce/libipu/libipu
+002F0C70	336	sce/libipu/libipu	sceIpuRestartDMA	library	sce/libipu/libipu
+002F0DC0	104	sce/libipu/libipu	sceIpuSync	library	sce/libipu/libipu
+002F0E28	104	sce/libipu/ipuinit	setD4_CHCR	library	sce/libipu/ipuinit
+002F0E90	568	sce/libipu/ipuinit	sceIpuInit	library	sce/libipu/ipuinit
+002F10C8	440	sce/libmc/libmc	func_002F10C8	library	sce/libmc/libmc
+002F1280	48	sce/libmc/libmc	func_002F1280	library	sce/libmc/libmc
+002F12B0	184	sce/libmc/libmc	func_002F12B0	library	sce/libmc/libmc
+002F1368	192	sce/libmc/libmc	func_002F1368	library	sce/libmc/libmc
+002F1428	312	sce/libmc/libmc	func_002F1428	library	sce/libmc/libmc
+002F1560	56	sce/libmc/libmc	func_002F1560	library	sce/libmc/libmc
+002F1598	184	sce/libmc/libmc	func_002F1598	library	sce/libmc/libmc
+002F1650	216	sce/libmc/libmc	func_002F1650	library	sce/libmc/libmc
+002F1728	144	sce/libmc/libmc	func_002F1728	library	sce/libmc/libmc
+002F17B8	288	sce/libmc/libmc	func_002F17B8	library	sce/libmc/libmc
+002F18D8	384	sce/libmc/libmc	func_002F18D8	library	sce/libmc/libmc
+002F1A58	40	sce/libmc/libmc	func_002F1A58	library	sce/libmc/libmc
+002F1A80	72	sce/libmc/libmc	func_002F1A80	library	sce/libmc/libmc
+002F1AC8	224	sce/libmc/libmc	func_002F1AC8	library	sce/libmc/libmc
+002F1BA8	88	sce/libmc/libmc	func_002F1BA8	library	sce/libmc/libmc
+002F1C00	392	sce/libmc/libmc	func_002F1C00	library	sce/libmc/libmc
+002F1D88	344	sce/libmc/libmc	func_002F1D88	library	sce/libmc/libmc
+002F1EE0	136	sce/libmc/libmc	func_002F1EE0	library	sce/libmc/libmc
+002F1F68	336	sce/libmc/libmc	func_002F1F68	library	sce/libmc/libmc
+002F20B8	200	sce/libmc/libmc	func_002F20B8	library	sce/libmc/libmc
+002F2180	296	sce/libmc/libmc	func_002F2180	library	sce/libmc/libmc
+002F22A8	184	sce/libmc/libmc	func_002F22A8	library	sce/libmc/libmc
+002F2360	472	sce/libmc/libmc	func_002F2360	library	sce/libmc/libmc
+002F2538	360	sce/libmc/libmc	func_002F2538	library	sce/libmc/libmc
+002F26A0	200	sce/libmc/libmc	func_002F26A0	library	sce/libmc/libmc
+002F2768	280	sce/libmc/libmc	func_002F2768	library	sce/libmc/libmc
+002F2880	136	sce/libm/libm	tanf	library	sce/libm/libm
+002F2908	320	sce/libm/libm	fmodf	library	sce/libm/libm
+002F2A48	328	sce/libm/libm	logf	library	sce/libm/libm
+002F2B90	592	sce/libm/libm	__ieee754_fmodf	library	sce/libm/libm
+002F2DE0	808	sce/libm/libm	__ieee754_logf	library	sce/libm/libm
+002F3108	992	sce/libm/libm	func_002F3108	library	sce/libm/libm
+002F34E8	2384	sce/libm/libm	func_002F34E8	library	sce/libm/libm
+002F3E38	664	sce/libm/libm	func_002F3E38	library	sce/libm/libm
+002F40D0	40	sce/libm/libm	matherr	library	sce/libm/libm
+002F40F8	32	sce/libm/libm	func_002F40F8	library	sce/libm/libm
+002F4118	232	sce/libm/libm	func_002F4118	library	sce/libm/libm
+002F4200	40	sce/libm/libm	isnanf	library	sce/libm/libm
+002F4228	352	sce/libm/libm	func_002F4228	library	sce/libm/libm
+002F4388	48	sce/libm/libm	func_002F4388	library	sce/libm/libm
+002F43B8	88	sce/libm/libm	func_002F43B8	library	sce/libm/libm
+002F4410	176	sce/libm/libm	func_002F4410	library	sce/libm/libm
+002F44C0	32	libgcc/_main	__main	library	libgcc/_main
+002F44E0	16	_Unknown/tu_002F44E0	func_002F44E0	library	unit _Unknown/tu_002F44E0
+002F44F0	40	_Unknown/tu_002F44E0	__terminate	library	unit _Unknown/tu_002F44E0
+002F4518	48	_Unknown/tu_002F44E0	func_002F4518	library	unit _Unknown/tu_002F44E0
+002F4550	88	_Unknown/tu_002F44E0	func_002F4550	library	unit _Unknown/tu_002F44E0
+002F45A8	40	_Unknown/tu_002F44E0	func_002F45A8	library	unit _Unknown/tu_002F44E0
+002F45D0	40	_Unknown/tu_002F44E0	func_002F45D0	library	unit _Unknown/tu_002F44E0
+002F45F8	40	_Unknown/tu_002F44E0	func_002F45F8	library	unit _Unknown/tu_002F44E0
+002F4620	104	_Unknown/tu_002F44E0	func_002F4620	library	unit _Unknown/tu_002F44E0
+002F4688	40	_Unknown/tu_002F44E0	func_002F4688	library	unit _Unknown/tu_002F44E0
+002F46B0	728	_Unknown/tu_002F44E0	func_002F46B0	library	unit _Unknown/tu_002F44E0
+002F4988	8	_Unknown/tu_002F44E0	func_002F4988	library	unit _Unknown/tu_002F44E0
+002F4990	8	_Unknown/tu_002F44E0	func_002F4990	library	unit _Unknown/tu_002F44E0
+002F4998	216	_Unknown/tu_002F44E0	func_002F4998	library	unit _Unknown/tu_002F44E0
+002F4A70	328	_Unknown/tu_002F44E0	func_002F4A70	library	unit _Unknown/tu_002F44E0
+002F4BB8	136	_Unknown/tu_002F44E0	func_002F4BB8	library	unit _Unknown/tu_002F44E0
+002F4C40	128	_Unknown/tu_002F44E0	func_002F4C40	library	unit _Unknown/tu_002F44E0
+002F4CC0	144	_Unknown/tu_002F44E0	func_002F4CC0	library	unit _Unknown/tu_002F44E0
+002F4D58	816	_Unknown/tu_002F44E0	func_002F4D58	library	unit _Unknown/tu_002F44E0
+002F5088	480	_Unknown/tu_002F44E0	func_002F5088	library	unit _Unknown/tu_002F44E0
+002F5268	488	_Unknown/tu_002F44E0	func_002F5268	library	unit _Unknown/tu_002F44E0
+002F5450	48	_Unknown/tu_002F44E0	func_002F5450	library	unit _Unknown/tu_002F44E0
+002F5480	96	libgcc/_muldi3	__muldi3	library	libgcc/_muldi3
+002F54E0	8	libgcc/_pure	cxxabi____pure_virtual	library	libgcc/_pure
+002F54E8	1488	libgcc/_udivdi3	__udivdi3	library	libgcc/_udivdi3
+002F5AB8	304	libgcc/dp-bit	__pack_d	library	libgcc/dp-bit
+002F5BE8	160	libgcc/dp-bit	__unpack_d	library	libgcc/dp-bit
+002F5C88	576	libgcc/dp-bit	_fpadd_parts	library	libgcc/dp-bit
+002F5EC8	88	libgcc/dp-bit	dpadd	library	libgcc/dp-bit
+002F5F20	104	libgcc/dp-bit	dpsub	library	libgcc/dp-bit
+002F5F88	680	libgcc/dp-bit	dpmul	library	libgcc/dp-bit
+002F6230	360	libgcc/dp-bit	dpdiv	library	libgcc/dp-bit
+002F6398	280	libgcc/dp-bit	__fpcmp_parts_d	library	libgcc/dp-bit
+002F64B0	80	libgcc/dp-bit	dpcmp	library	libgcc/dp-bit
+002F6500	184	libgcc/dp-bit	litodp	library	libgcc/dp-bit
+002F65B8	152	libgcc/dp-bit	dptoli	library	libgcc/dp-bit
+002F6650	160	libgcc/dp-bit	dptoul	library	libgcc/dp-bit
+002F66F0	56	libgcc/dp-bit	__negdf2	library	libgcc/dp-bit
+002F6728	48	libgcc/dp-bit	__make_dp	library	libgcc/dp-bit
+002F6758	88	libgcc/dp-bit	dptofp	library	libgcc/dp-bit
+002F67B0	56	_Unknown/tu_002F67B0	func_002F67B0	library	unit _Unknown/tu_002F67B0
+002F67E8	16	_Unknown/tu_002F67B0	func_002F67E8	library	unit _Unknown/tu_002F67B0
+002F67F8	64	_Unknown/tu_002F67B0	func_002F67F8	library	unit _Unknown/tu_002F67B0
+002F6838	32	_Unknown/tu_002F67B0	func_002F6838	library	unit _Unknown/tu_002F67B0
+002F6858	56	_Unknown/tu_002F67B0	func_002F6858	library	unit _Unknown/tu_002F67B0
+002F6890	40	_Unknown/tu_002F67B0	func_002F6890	library	unit _Unknown/tu_002F67B0
+002F68B8	32	_Unknown/tu_002F67B0	func_002F68B8	library	unit _Unknown/tu_002F67B0
+002F68D8	112	_Unknown/tu_002F67B0	func_002F68D8	library	unit _Unknown/tu_002F67B0
+002F6948	144	_Unknown/tu_002F67B0	func_002F6948	library	unit _Unknown/tu_002F67B0
+002F69D8	200	_Unknown/tu_002F67B0	func_002F69D8	library	unit _Unknown/tu_002F67B0
+002F6AA0	48	_Unknown/tu_002F67B0	func_002F6AA0	library	unit _Unknown/tu_002F67B0
+002F6AD0	440	_Unknown/tu_002F67B0	func_002F6AD0	library	unit _Unknown/tu_002F67B0
+002F6C88	128	_Unknown/tu_002F67B0	__throw_bad_cast	library	unit _Unknown/tu_002F67B0
+002F6D08	128	_Unknown/tu_002F67B0	__throw_bad_typeid	library	unit _Unknown/tu_002F67B0
+002F6D88	56	_Unknown/tu_002F67B0	uncaught_exception	library	unit _Unknown/tu_002F67B0
+002F6DC0	40	_Unknown/tu_002F67B0	func_002F6DC0	library	unit _Unknown/tu_002F67B0
+002F6DE8	48	_Unknown/tu_002F67B0	func_002F6DE8	library	unit _Unknown/tu_002F67B0
+002F6E18	24	_Unknown/tu_002F67B0	func_002F6E18	library	unit _Unknown/tu_002F67B0
+002F6E30	80	_Unknown/tu_002F67B0	__tf13bad_exception	type info	type_info.py: 13bad_exception
+002F6E80	48	_Unknown/tu_002F67B0	func_002F6E80	library	unit _Unknown/tu_002F67B0
+002F81E0	264	_Unknown/tu_002F81E0	func_002F81E0	library	unit _Unknown/tu_002F81E0
+002F82E8	920	_Unknown/tu_002F81E0	func_002F82E8	library	unit _Unknown/tu_002F81E0
+002F8680	40	_Unknown/tu_002F81E0	func_002F8680	library	unit _Unknown/tu_002F81E0
+002F86A8	48	_Unknown/tu_002F81E0	func_002F86A8	library	unit _Unknown/tu_002F81E0
+002F86D8	40	_Unknown/tu_002F81E0	func_002F86D8	library	unit _Unknown/tu_002F81E0
+002F8700	48	_Unknown/tu_002F81E0	func_002F8700	library	unit _Unknown/tu_002F81E0
+002F8730	120	_Unknown/tu_002F81E0	__deregister_frame_info	library	unit _Unknown/tu_002F81E0
+002F87A8	32	_Unknown/tu_002F81E0	ctime	library	unit _Unknown/tu_002F81E0
+002F87C8	472	_Unknown/tu_002F81E0	func_002F87C8	library	unit _Unknown/tu_002F81E0
+002F89A0	376	_Unknown/tu_002F81E0	func_002F89A0	library	unit _Unknown/tu_002F81E0
+002F8B18	16	_Unknown/tu_002F81E0	set_new_handler__FPFv_v	library	unit _Unknown/tu_002F81E0
+002F8B28	8	_Unknown/tu_002F81E0	__nw__FUiPv	library	unit _Unknown/tu_002F81E0
+002F8B30	8	_Unknown/tu_002F81E0	__vn__FUiPv	library	unit _Unknown/tu_002F81E0
+002F8B38	16	_Unknown/tu_002F81E0	func_002F8B38	library	unit _Unknown/tu_002F81E0
+002F8B48	80	_Unknown/tu_002F81E0	__tf9bad_alloc	type info	type_info.py: 9bad_alloc
+002F8B98	48	_Unknown/tu_002F81E0	func_002F8B98	library	unit _Unknown/tu_002F81E0
+002F8D68	48	_Unknown/tu_002F8D68	cxxabi____user_type_info_____user_type_info	library	unit _Unknown/tu_002F8D68
+002F8D98	64	_Unknown/tu_002F8D68	func_002F8D98	library	unit _Unknown/tu_002F8D68
+002F8DD8	40	_Unknown/tu_002F8D68	__rtti_class	library	unit _Unknown/tu_002F8D68
+002F8E00	32	_Unknown/tu_002F8D68	__rtti_si	library	unit _Unknown/tu_002F8D68
+002F8E20	32	_Unknown/tu_002F8D68	__rtti_user	library	unit _Unknown/tu_002F8D68
+002F8E40	48	_Unknown/tu_002F8D68	func_002F8E40	library	unit _Unknown/tu_002F8D68
+002F8E70	152	_Unknown/tu_002F8D68	func_002F8E70	library	unit _Unknown/tu_002F8D68
+002F8F08	472	_Unknown/tu_002F8D68	func_002F8F08	library	unit _Unknown/tu_002F8D68
+002F90E0	32	_Unknown/tu_002F8D68	func_002F90E0	library	unit _Unknown/tu_002F8D68
+002F9100	80	_Unknown/tu_002F8D68	cxxabi____class_type_info_____class_type_info	type info	type_info.py: 17__class_type_info
+002F9150	32	_Unknown/tu_002F8D68	func_002F9150	library	unit _Unknown/tu_002F8D68
+002F9170	32	_Unknown/tu_002F8D68	func_002F9170	library	unit _Unknown/tu_002F8D68
+002F9190	80	_Unknown/tu_002F8D68	cxxabi____si_type_info___rtti_init	type info	type_info.py: 14__si_type_info
+002F91E0	32	_Unknown/tu_002F8D68	cxxabi____si_type_info_____si_type_info	library	unit _Unknown/tu_002F8D68
+002F9200	24	_Unknown/tu_002F8D68	func_002F9200	library	unit _Unknown/tu_002F8D68
+002F9218	80	_Unknown/tu_002F8D68	cxxabi____user_type_info___rtti_init	type info	type_info.py: 16__user_type_info
+002F9268	32	_Unknown/tu_002F8D68	func_002F9268	library	unit _Unknown/tu_002F8D68
+002F9288	48	_Unknown/tu_002F8D68	func_002F9288	library	unit _Unknown/tu_002F8D68
+002F92B8	24	_Unknown/tu_002F8D68	func_002F92B8	library	unit _Unknown/tu_002F8D68
+002F92D0	80	_Unknown/tu_002F8D68	__tf10bad_typeid	type info	type_info.py: 10bad_typeid
+002F9320	48	_Unknown/tu_002F8D68	func_002F9320	library	unit _Unknown/tu_002F8D68
+002F9350	24	_Unknown/tu_002F8D68	func_002F9350	library	unit _Unknown/tu_002F8D68
+002F9368	80	_Unknown/tu_002F8D68	__tf8bad_cast	type info	type_info.py: 8bad_cast
+002F93B8	32	_Unknown/tu_002F8D68	func_002F93B8	library	unit _Unknown/tu_002F8D68
+002F93D8	8	_Unknown/tu_002F8D68	func_002F93D8	library	unit _Unknown/tu_002F8D68
+002F93E0	24	_Unknown/tu_002F8D68	func_002F93E0	library	unit _Unknown/tu_002F8D68
+002F93F8	64	_Unknown/tu_002F8D68	std__type_info___rtti_init	type info	type_info.py: 9type_info
+002F9AF0	56	_Unknown/tu_002F9AF0	func_002F9AF0	library	unit _Unknown/tu_002F9AF0
+002F9B28	56	_Unknown/tu_002F9AF0	func_002F9B28	library	unit _Unknown/tu_002F9AF0
+002F9B60	56	_Unknown/tu_002F9AF0	func_002F9B60	library	unit _Unknown/tu_002F9AF0
+002F9B98	56	_Unknown/tu_002F9AF0	func_002F9B98	library	unit _Unknown/tu_002F9AF0
+002F9BD0	56	_Unknown/tu_002F9AF0	func_002F9BD0	library	unit _Unknown/tu_002F9AF0
+002F9C08	56	_Unknown/tu_002F9AF0	func_002F9C08	library	unit _Unknown/tu_002F9AF0
+002F9C40	56	_Unknown/tu_002F9AF0	func_002F9C40	library	unit _Unknown/tu_002F9AF0
+002F9C78	56	_Unknown/tu_002F9AF0	func_002F9C78	library	unit _Unknown/tu_002F9AF0
+002F9CB0	56	_Unknown/tu_002F9AF0	func_002F9CB0	library	unit _Unknown/tu_002F9AF0
+002F9CE8	56	_Unknown/tu_002F9AF0	func_002F9CE8	library	unit _Unknown/tu_002F9AF0
+002F9D20	56	_Unknown/tu_002F9AF0	func_002F9D20	library	unit _Unknown/tu_002F9AF0
+002F9D58	56	_Unknown/tu_002F9AF0	func_002F9D58	library	unit _Unknown/tu_002F9AF0
+002F9D90	56	_Unknown/tu_002F9AF0	func_002F9D90	library	unit _Unknown/tu_002F9AF0
+002F9DC8	56	_Unknown/tu_002F9AF0	func_002F9DC8	library	unit _Unknown/tu_002F9AF0
+002F9E00	56	_Unknown/tu_002F9AF0	func_002F9E00	library	unit _Unknown/tu_002F9AF0
+002F9E38	56	_Unknown/tu_002F9AF0	func_002F9E38	library	unit _Unknown/tu_002F9AF0
+002F9E70	56	_Unknown/tu_002F9AF0	func_002F9E70	library	unit _Unknown/tu_002F9AF0
+002F9EA8	80	_Unknown/tu_002F9AF0	__tf17__array_type_info	type info	type_info.py: 17__array_type_info
+002F9EF8	32	_Unknown/tu_002F9AF0	func_002F9EF8	library	unit _Unknown/tu_002F9AF0
+002F9F18	80	_Unknown/tu_002F9AF0	__tf16__ptmd_type_info	type info	type_info.py: 16__ptmd_type_info
+002F9F68	32	_Unknown/tu_002F9AF0	func_002F9F68	library	unit _Unknown/tu_002F9AF0
+002F9F88	80	_Unknown/tu_002F9AF0	__tf16__ptmf_type_info	type info	type_info.py: 16__ptmf_type_info
+002F9FD8	32	_Unknown/tu_002F9AF0	func_002F9FD8	library	unit _Unknown/tu_002F9AF0
+002F9FF8	80	_Unknown/tu_002F9AF0	__tf16__func_type_info	type info	type_info.py: 16__func_type_info
+002FA048	32	_Unknown/tu_002F9AF0	func_002FA048	library	unit _Unknown/tu_002F9AF0
+002FA068	80	_Unknown/tu_002F9AF0	__tf19__builtin_type_info	type info	type_info.py: 19__builtin_type_info
+002FA0B8	32	_Unknown/tu_002F9AF0	func_002FA0B8	library	unit _Unknown/tu_002F9AF0
+002FA0D8	80	_Unknown/tu_002F9AF0	__tf16__attr_type_info	type info	type_info.py: 16__attr_type_info
+002FA128	32	_Unknown/tu_002F9AF0	func_002FA128	library	unit _Unknown/tu_002F9AF0
+002FA148	80	_Unknown/tu_002F9AF0	__tf19__pointer_type_info	type info	type_info.py: 19__pointer_type_info
+002FA198	32	_Unknown/tu_002F9AF0	func_002FA198	library	unit _Unknown/tu_002F9AF0

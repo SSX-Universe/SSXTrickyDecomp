@@ -1,0 +1,67 @@
+diff --git a/src/ai/ai.cpp b/src/ai/ai.cpp
+index 6ffe46eb..e7868b6c 100644
+--- a/src/ai/ai.cpp
++++ b/src/ai/ai.cpp
+@@ -1092,7 +1092,7 @@ INCLUDE_ASM("ai/ai", OnUpdate__17cCountdownHandlerR3cAI);
+ #ifdef SKIP_ASM
+ void cCountdownHandler::OnUpdate(cAI& ai)
+ {
+-    ai.Unknown08 = ai.Unknown08 + 2.0f;
++    ai.Unknown08 += 2.0f;
+     if (ai.Unknown08 >= 0.0f) {
+         ai.setAIState(AIS_Race);
+         if (ai.hasCountdown()) {
+@@ -1539,18 +1539,14 @@ INCLUDE_ASM("ai/ai", update__7cPostAI);
+ #ifdef SKIP_ASM
+ void cPostAI::update()
+ {
+-    int i = 0;
+-    if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
+-        do {
+-            cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
+-            boarder->updateAnimation();
+-            if (boarder->Model.Loaded) {
+-                boarder->func_00129628();
+-            }
+-            boarder->updateCollideInfo();
+-            boarder->PrevGridCell = boarder->GridCell;
+-            i++;
+-        } while (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated);
++    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
++        cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
++        boarder->updateAnimation();
++        if (boarder->Model.Loaded) {
++            boarder->func_00129628();
++        }
++        boarder->updateCollideInfo();
++        boarder->PrevGridCell = boarder->GridCell;
+     }
+     cAppMan::TheAppMan->Game->AI->updateEyesView();
+ }
+@@ -1560,18 +1556,14 @@ INCLUDE_ASM("ai/ai", poseRiders__7cPostAI);
+ #ifdef SKIP_ASM
+ void cPostAI::poseRiders()
+ {
+-    int i = 0;
+-    if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
+-        do {
+-            cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
+-            if (boarder->Model.Loaded) {
+-                boarder->RiderAnim.setupAnimation();
+-                boarder->func_00129628();
+-            }
+-            boarder->updateCollideInfo();
+-            boarder->PrevGridCell = boarder->GridCell;
+-            i++;
+-        } while (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated);
++    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
++        cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
++        if (boarder->Model.Loaded) {
++            boarder->RiderAnim.setupAnimation();
++            boarder->func_00129628();
++        }
++        boarder->updateCollideInfo();
++        boarder->PrevGridCell = boarder->GridCell;
+     }
+     cAppMan::TheAppMan->Game->OverlapMan->sortEdges();
+     cAppMan::TheAppMan->Game->OverlapMan->sortPairs();

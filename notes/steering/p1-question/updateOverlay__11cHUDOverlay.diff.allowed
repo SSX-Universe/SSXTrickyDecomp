@@ -1,0 +1,39 @@
+# updateOverlay__11cHUDOverlay (ui/hudoverlay): a const reference used three times. NOT in the branch, a question for the user.
+# Base cd78eab2. check_func: MATCH with it, 99.53% without; the unit's other functions are the same with both (22 and 21 of 23).
+# 1. Address: only retail and the version with the reference form it. Retail: addiu $2, $19, 0x5894 at 0x1A26D8 ($19 = boarder),
+#    lw $4, 0x7C($2) at 0x1A26F8. Without the reference: lw a0, 0x5910(s3), and 0x5894 is never formed.
+# 2. Place: retail forms it in the delay slot (0x1A26D8) of the branch on Unknown098 > 0 (bc1f at 0x1A26D4), so it runs on both
+#    paths, though only the else branch (0x1A26F8) uses it. That fits a declaration above the test. A delay slot alone can't prove
+#    it, since GCC may also fill one from the branch's target; but the reference declared inside the else branch gives the same
+#    code as no reference at all.
+# 3. The 8 words: three instructions (bc1f for bc1fl; the addiu for the direct lw; one more lw 0x7C), the other five are branches
+#    whose distance changes because retail has one instruction more. No register differs.
+# For it: cRaceHandler::func_00115100 has the same line for the same member. Against it: an older form was filed as steering.
+diff --git a/src/ui/hudoverlay.cpp b/src/ui/hudoverlay.cpp
+index 86b65e0a..44d0f487 100644
+--- a/src/ui/hudoverlay.cpp
++++ b/src/ui/hudoverlay.cpp
+@@ -850,19 +850,20 @@ void cHUDOverlay::updateOverlay()
+                 rider->Unknown0A4 = true;
+             }
+             if (gGameData.getRoster()->getMode() == 3 || gGameData.getRoster()->getMode() == 5) {
++                const tRiderStats& totals = boarder->RiderMetrix.Totals;
+                 if (rider->Unknown098 > 0.0f) {
+                     rider->Unknown098 += 1.0f / 120.0f;
+                     if (rider->Unknown098 > 1.0f) {
+                         rider->Unknown098 = 0.0f;
+                     }
+                 } else {
+-                    if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[0] && rider->Unknown094 == 2) {
++                    if (totals.TotalPoints >= Unknown0F8[0] && rider->Unknown094 == 2) {
+                         rider->Unknown094 = 3;
+                         rider->Unknown098 += 1.0f / 120.0f;
+-                    } else if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[1] && rider->Unknown094 == 1) {
++                    } else if (totals.TotalPoints >= Unknown0F8[1] && rider->Unknown094 == 1) {
+                         rider->Unknown094 = 2;
+                         rider->Unknown098 += 1.0f / 120.0f;
+-                    } else if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[2] && rider->Unknown094 == 0) {
++                    } else if (totals.TotalPoints >= Unknown0F8[2] && rider->Unknown094 == 0) {
+                         rider->Unknown094 = 1;
+                         rider->Unknown098 += 1.0f / 120.0f;
+                     }

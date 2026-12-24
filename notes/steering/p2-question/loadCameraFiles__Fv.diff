@@ -1,0 +1,18 @@
+--- a/src/camera/camcontrol.cpp
++++ b/src/camera/camcontrol.cpp
+@@ -172,12 +172,12 @@
+     char path[0x80];
+     const char* name = getTrackName();
+     if (name) {
+-        sprintf(path, format, name);
++        sprintf(path, "data/camera/%s", name);
+         loadCameraFile(&D_00336688, path);
+     }
+-    sprintf(path, format, getCommonName());
++    sprintf(path, "data/camera/%s", getCommonName());
+     loadCameraFile(&D_00336690, path);
+-    sprintf(path, format, getScriptsName());
++    sprintf(path, "data/camera/%s", getScriptsName());
+     loadCameraFile(&D_00336698, path);
+ }
+ #endif

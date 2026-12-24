@@ -1,0 +1,1414 @@
+address	size	name	unit	state	percent	kind	worker	branch
+00000000	0	D_002ED380	_Unknown/tu_002EB630	not started		label		
+00000000	0	D_002F4768	_Unknown/tu_002F44E0	not started		label		
+00000000	0	D_002F48D0	_Unknown/tu_002F44E0	not started		label		
+00000000	0	D_002F51F8	_Unknown/tu_002F44E0	not started		label		
+00000000	0	D_002F5314	_Unknown/tu_002F44E0	not started		label		
+00000000	0	D_002F53E0	_Unknown/tu_002F44E0	not started		label		
+00100908	6224	func_00100908__FPv	_Unknown/tu_001000B8	partial	99.9		w01	33324248
+00102E00	128	func_00102E00	_Unknown/tu_001029D0	not started		static initialiser		
+00102F50	48	__ml__FRC8t4Vectorf	_Unknown/tu_001029D0	not started		inline copy		
+001050E8	1216	func_001050E8__FPvi	_Unknown/tu_00102FB0	partial	99.6		w01	33324248
+00105B10	128	func_00105B10	_Unknown/tu_00105A60	not started		static initialiser		
+001062B0	464	func_001062B0__FPvi	_Unknown/tu_00105DC0	partial	98.8		w01	33324248
+00106480	128	func_00106480	_Unknown/tu_00105DC0	not started		static initialiser		
+00106548	128	func_00106548	_Unknown/tu_00106500	not started		static initialiser		
+00106D18	168	func_00106D18	_Unknown/tu_00106A00	not started		static initialiser		
+00108090	128	func_00108090	_Unknown/tu_00107730	not started		static initialiser		
+00108290	128	func_00108290	_Unknown/tu_00108110	not started		static initialiser		
+00108378	3984	func_00108378__FPv	_Unknown/tu_00108378	not started		real code		
+001096A8	128	func_001096A8	_Unknown/tu_00109308	not started		static initialiser		
+00109728	208	func_00109728	_Unknown/tu_00109308	not started		inline copy		
+001097F8	48	func_001097F8	_Unknown/tu_00109308	not started		inline copy		
+00109828	48	func_00109828	_Unknown/tu_00109308	not started		inline copy		
+00109950	872	func_00109950	_Unknown/tu_00109858	partial	99.9		w09	w09-onsplit
+0010AF18	152	func_0010AF18	_Unknown/tu_00109858	not started		static initialiser		
+0010AFB0	48	func_0010AFB0	_Unknown/tu_00109858	not started		inline copy		
+0010AFE8	128	func_0010AFE8	_Unknown/tu_0010AFE8	not started		static initialiser		
+0010B0D0	3984	func_0010B0D0__FPv	_Unknown/tu_0010B068	partial	99.7		w09	690b5180
+0010C0A0	128	func_0010C0A0	_Unknown/tu_0010B068	not started		static initialiser		
+0010C120	24	func_0010C120__5tquatffff	_Unknown/tu_0010B068	not started		inline copy		
+0010C138	48	func_0010C138	_Unknown/tu_0010B068	not started		inline copy		
+0010C168	48	func_0010C168	_Unknown/tu_0010B068	not started		inline copy		
+0010DAD8	464	func_0010DAD8	_Unknown/tu_0010C198	partial	88.8		w09	w09-onsplit
+0010E190	2616	func_0010E190	_Unknown/tu_0010C198	partial	99.8		w09	w09-onsplit
+001101C0	88	func_001101C0__FPvP14cBxReplayFrame	_Unknown/tu_0010C198	not started		real code		
+00110218	72	func_00110218__FPvP14cBxReplayFrame	_Unknown/tu_0010C198	not started		real code		
+001107B0	128	func_001107B0	_Unknown/tu_0010C198	not started		static initialiser		
+00110830	8	func_00110830__10cRigidBodyRC8t4Vector	_Unknown/tu_0010C198	not started		tiny		
+00110838	16	func_00110838__15cBroadPhasePairP14cBroadPhaseBox	_Unknown/tu_0010C198	not started		tiny		
+00110848	24	func_00110848	_Unknown/tu_0010C198	not started		inline copy		
+00110860	8	func_00110860	_Unknown/tu_0010C198	not started		tiny		
+00110868	48	func_00110868	_Unknown/tu_0010C198	not started		inline copy		
+00110898	8	func_00110898	_Unknown/tu_0010C198	not started		tiny		
+001108A0	48	func_001108A0	_Unknown/tu_0010C198	not started		inline copy		
+001108D0	8	func_001108D0__FR8t4VectorRC8t4Vector	_Unknown/tu_0010C198	not started		tiny		
+001108D8	24	func_001108D8__FR8t4VectorRC8t4Vector	_Unknown/tu_0010C198	not started		inline copy		
+00111820	3376	func_00111820__3cAIi	ai/ai	partial	99.4		w12	w12-ai
+00114D98	80	__tf15cEndRaceHandler	_Unknown/tu_00114C00	not started		type info		
+00114DE8	80	__tf12cRaceHandler	_Unknown/tu_00114C00	not started		type info		
+00114E38	80	__tf17cStartRaceHandler	_Unknown/tu_00114C00	not started		type info		
+00114E88	80	__tf17cCountdownHandler	_Unknown/tu_00114C00	not started		type info		
+00114ED8	80	__tf15cPreRaceHandler	_Unknown/tu_00114C00	not started		type info		
+00114F30	64	__tf15cAIStateHandler	_Unknown/tu_00114C00	not started		type info		
+00115100	2352	func_00115100__12cRaceHandlerR3cAI	_Unknown/tu_00115100	not started		real code		
+00115CE8	208	func_00115CE8	_Unknown/tu_00115A30	not started		static initialiser		
+001160F8	456	func_001160F8__8cAIWorldRC6t4vect	ai/aiworld	partial	79.9		w01	33324248
+001164D8	240	readFromReplayFrame__8cAIWorldP14cBxReplayFrame	ai/aiworld	partial	97.9		w01	33324248
+001167A8	128	func_001167A8	_Unknown/tu_001166F0	not started		static initialiser		
+00116AB8	1560	func_00116AB8__8cBoarder	ai/boarder	partial	96.5		w01	33324248
+00118F10	776	func_00118F10__8cBoarderf	ai/boarder	partial	99.3			b8406d35
+00119220	2496	func_00119220__8cBoarderfi	ai/boarder	not started		real code		
+0011CAE8	1288	func_0011CAE8__8cBoarderRC8t4VectorT1iff	ai/boarder	not started		real code		
+0011D4E8	712	func_0011D4E8__8cBoarder	ai/boarder	partial	97.2			b8406d35
+0011F628	328	__tf15cBoarderHandler	ai/boarder	partial	95.9			b8406d35
+00120E78	96	__tf12cSpinControl	ai/boarder	partial	94.0			b8406d35
+00120FB8	96	__tf17cRailSlideControl	ai/boarder	partial	94.0			b8406d35
+001210F8	96	__tf15cPrewindControl	ai/boarder	partial	94.0			b8406d35
+00121238	96	__tf18cNaturalAirControl	ai/boarder	partial	94.0			b8406d35
+00121378	96	__tf18cLandNormalControl	ai/boarder	partial	94.0			b8406d35
+00121860	96	__tf22cGateAnticipateControl	ai/boarder	partial	94.0			b8406d35
+001219A0	96	__tf18cLessonWaitControl	ai/boarder	partial	94.0			b8406d35
+00121C18	96	__tf17cResetWaitControl	ai/boarder	partial	94.0			b8406d35
+00121D58	96	__tf18cFinishLineControl	ai/boarder	partial	94.0			b8406d35
+00122108	96	__tf14cCruiseControl	ai/boarder	partial	94.0			b8406d35
+00122248	96	__tf12cBumpControl	ai/boarder	partial	94.0			b8406d35
+001224C0	96	__tf21cWipeOutRecoverMotion	ai/boarder	partial	94.0			b8406d35
+00122600	96	__tf14cWipeOutMotion	ai/boarder	partial	94.0			b8406d35
+00122878	96	__tf16cRailSlideMotion	ai/boarder	partial	94.0			b8406d35
+001229B8	96	__tf13cGroundMotion	ai/boarder	partial	94.0			b8406d35
+00122AF8	96	__tf10cAirMotion	ai/boarder	partial	94.0			b8406d35
+00122C38	168	func_00122C38__FPvPC16tAIUnknownMotionP16tAIUnknownMotion	ai/boarder	partial	60.4			b8406d35
+00122EB0	96	__tf8cBoarder	ai/boarder	not started		type info		
+00123020	64	__tf13cBoarderCache	ai/boarder	not started		type info		
+00123278	80	__tf13cBoarderState	ai/boarder	not started		type info		
+001232C8	120	__tf15cAirMotionState	ai/boarder	partial	47.9			b8406d35
+00123B10	952	func_00123B10	_Unknown/tu_00123A88	partial	97.2		w07	w07-range3c
+00123F48	128	func_00123F48	_Unknown/tu_00123A88	not started		static initialiser		
+00125CB8	1432	func_00125CB8	_Unknown/tu_00125088	partial	98.8		w07	w07-range3c
+00126888	128	func_00126888	_Unknown/tu_00125088	not started		static initialiser		
+00126908	16	func_00126908	_Unknown/tu_00125088	not started		tiny		
+00126918	48	func_00126918	_Unknown/tu_00125088	not started		inline copy		
+001283F0	128	func_001283F0	_Unknown/tu_00127298	not started		static initialiser		
+00129628	6128	func_00129628__8cBoarder	_Unknown/tu_00128470	partial	0.0		w01	33324248
+0012AE18	1320	func_0012AE18	_Unknown/tu_00128470	partial	97.2		w01	33324248
+0012B340	1848	func_0012B340	_Unknown/tu_00128470	partial	0.0		w01	33324248
+0012BFF0	128	func_0012BFF0	_Unknown/tu_00128470	not started		static initialiser		
+0012D890	1736	func_0012D890	_Unknown/tu_0012C0E8	partial	100.0		w14	worktree-agent-w14
+0012E330	952	func_0012E330	_Unknown/tu_0012C0E8	partial	97.7		w14	worktree-agent-w14
+0012E918	752	func_0012E918__21cAIUnknown3E0Part99B0	_Unknown/tu_0012C0E8	partial	99.1		w14	worktree-agent-w14
+0012ECA8	1232	func_0012ECA8__18cAIUnknown3E0Part0P8cBoarder	_Unknown/tu_0012C0E8	partial	98.9		w14	worktree-agent-w14
+0012F178	680	func_0012F178__18cAIUnknown3E0Part0	_Unknown/tu_0012C0E8	partial	99.3		w14	worktree-agent-w14
+0012FB40	776	func_0012FB40__21cAIUnknown3E0PartB600	_Unknown/tu_0012C0E8	partial	99.9		w14	worktree-agent-w14
+0012FEF0	1984	func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder	_Unknown/tu_0012C0E8	partial	97.5		w14	worktree-agent-w14
+00130960	568	func_00130960	_Unknown/tu_0012C0E8	partial	99.1		w14	worktree-agent-w14
+00130B98	1400	func_00130B98__21cAIUnknown3E0Part1C20	_Unknown/tu_0012C0E8	partial	97.4		w14	worktree-agent-w14
+001311B0	4440	func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder	_Unknown/tu_0012C0E8	partial	96.6		w14	worktree-agent-w14
+00132308	448	func_00132308__21cAIUnknown3E0Part4B60	_Unknown/tu_0012C0E8	partial	99.8		w14	worktree-agent-w14
+001343D0	1120	func_001343D0__13cAIUnknown3E8P8cBoarder	ai/boarderrender	partial	99.3		w01	33324248
+001356F8	1984	update__14cBoarderRender	ai/boarderrender	not started		real code		
+001364D0	1912	func_001364D0__15cBoarderHandler	ai/boarderrender	partial	99.2		w01	33324248
+00137040	88	__tf14cBoarderRender	ai/boarderrender	not started		type info		
+001370C8	16	func_001370C8	ai/boarderrender	not started		tiny		
+001370D8	48	func_001370D8	ai/boarderrender	not started		inline copy		
+00137108	56	__dv__C6t3vectf	ai/boarderrender	not started		inline copy		
+00137140	48	__ml__C6t3vectRC6t3vect	ai/boarderrender	not started		inline copy		
+00137170	48	func_00137170	ai/boarderrender	not started		inline copy		
+001371A0	64	func_001371A0	ai/boarderrender	not started		inline copy		
+00138160	128	func_00138160	_Unknown/tu_001371E0	not started		static initialiser		
+001381E0	48	func_001381E0	_Unknown/tu_001371E0	not started		inline copy		
+001383B0	136	func_001383B0__9cComputer	_Unknown/tu_00138210	partial	96.3		w01	33324248
+00138460	88	func_00122E20__9cComputer	_Unknown/tu_00138210	partial	92.7			b8406d35
+0013A758	8	func_0013A758	_Unknown/tu_00138210	not started		tiny		
+0013A760	8	func_0013A760	_Unknown/tu_00138210	not started		tiny		
+0013A788	64	func_0013A788	_Unknown/tu_00138210	not started		inline copy		
+0013A7C8	120	__tf14cComputerState	_Unknown/tu_00138210	partial	50.4			b8406d35
+0013B610	96	__tf12cCounterNode	object/counternode	partial	94.4			b8406d35
+0013B830	80	__tf17cCounterNodeState	object/counternode	partial	58.2			b8406d35
+0013B880	64	func_0013B880	_Unknown/tu_0013B880	not started		type info		
+0013BE78	344	func_0013BE78__11cScriptNode	object/scriptnode	partial	99.3			b8406d35
+0013D630	80	__tf16cScriptNodeState	object/scriptnode	partial	58.2			b8406d35
+0013D680	64	func_0013D680	_Unknown/tu_0013D680	not started		type info		
+0013D6C0	1320	__11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC11tScriptPoseP15tMakeRollerData	_Unknown/tu_0013D6C0	partial	97.8		w02	fe99a928
+00140B90	1528	update__13cLapBoostNode	object/railmannode	partial	97.5		w09	w09-onsplit
+00142AF0	392	func_00142AF0__8cTexFlipP15tInstanceRecordi	object/railmannode	partial	99.8			b8406d35
+00142E90	432	__12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData	object/railmannode	partial	99.0		w02	w02-trial
+001460F0	360	__20cUVScrollTexFlipNodeiP15tInstanceRecordP24tMakeUVScrollTexFlipData	object/railmannode	partial	98.8		w02	fe99a928
+00147518	896	func_0017DF00__13cMeshAnimNode	object/railmannode	partial	99.7			b8406d35
+00148350	296	func_00148350__11cCameraNodePC15tCameraNodeData	object/railmannode	partial	92.8			b8406d35
+00149550	96	__tf17cTrickTriggerNode	_Unknown/tu_00149550	not started		type info		
+001495B0	96	__tf13cMeshAnimNode	_Unknown/tu_00149550	not started		type info		
+00149628	96	__tf13cCrowdBoxNode	_Unknown/tu_00149550	partial	94.4			b8406d35
+00149748	96	__tf12cCrackedNode	_Unknown/tu_001497A8	not started		type info		
+001497A8	96	__tf9cFlagNode	_Unknown/tu_001497A8	not started		type info		
+00149808	96	__tf10cFenceNode	_Unknown/tu_001497A8	not started		type info		
+001498D8	96	__tf20cUVScrollTexFlipNode	_Unknown/tu_001497A8	partial	94.4			b8406d35
+00149988	96	__tf12cTexFlipNode	_Unknown/tu_001497A8	partial	94.4			b8406d35
+00149AA0	96	__tf13cUVScrollNode	_Unknown/tu_001497A8	not started		type info		
+00149B00	96	__tf11cZBoostNode	_Unknown/tu_00149B00	not started		type info		
+00149B90	96	__tf17cTubeEndBoostNode	_Unknown/tu_00149B00	partial	94.4			b8406d35
+00149C08	96	__tf16cRandomBoostNode	_Unknown/tu_00149B00	partial	94.4			b8406d35
+00149C68	96	__tf13cLapBoostNode	_Unknown/tu_00149B00	not started		type info		
+00149CD8	96	__tf10cBoostNode	_Unknown/tu_00149B00	not started		type info		
+00149D38	96	__tf9cRailNode	_Unknown/tu_00149B00	not started		type info		
+00149DB0	96	__tf10cTimerNode	_Unknown/tu_00149B00	partial	94.4			b8406d35
+00149E80	104	__tf11cRollerNode	_Unknown/tu_00149B00	not started		type info		
+0014A0C0	80	__tf10cRigidBody	_Unknown/tu_00149B00	not started		type info		
+0014A110	120	__tf16cRollerNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A188	120	__tf15cTimerNodeState	_Unknown/tu_00149B00	partial	50.4			b8406d35
+0014A200	120	__tf14cRailNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A278	120	__tf15cBoostNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A2F0	120	__tf18cLapBoostNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A368	120	__tf21cRandomBoostNodeState	_Unknown/tu_00149B00	partial	50.4			b8406d35
+0014A3E0	120	__tf22cTubeEndBoostNodeState	_Unknown/tu_00149B00	partial	50.4			b8406d35
+0014A458	120	__tf16cZBoostNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A4D0	120	__tf18cUVScrollNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A548	120	__tf17cTexFlipNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A5C0	120	__tf25cUVScrollTexFlipNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A638	120	__tf15cFenceNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A6B0	120	__tf14cFlagNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A728	120	__tf17cCrackedNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A7A0	120	__tf18cCrowdBoxNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A818	120	__tf18cMeshAnimNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A890	120	__tf22cTrickTriggerNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A908	120	__tf16cCameraNodeState	_Unknown/tu_00149B00	not started		type info		
+0014A980	120	__tf24cCollideEmitterNodeState	_Unknown/tu_00149B00	not started		type info		
+0014AA10	80	__tf15cRigidBodyState	_Unknown/tu_00149B00	not started		type info		
+0014AA60	64	func_0014AA60	_Unknown/tu_00149B00	not started		type info		
+0014AAA0	2688	__10cLessonManP13cAsyncBdrLoadi	main/lessonman	partial	99.7		w12	2d6f1629
+0014C2D0	3176	func_0014C2D0__FP10cLessonManP14cScreenOverlay	main/lessonman	partial	99.9			b8406d35
+0014EF70	96	__tf10cLessonMan	main/lessonman	partial	94.4			b8406d35
+0014F510	64	func_0014F510	_Unknown/tu_0014F510	not started		type info		
+0014F550	32	_$_19cInputParserUnknown	_Unknown/tu_0014F550	not started		destructor copy		
+0014F570	64	func_0014F570	_Unknown/tu_0014F550	not started		inline copy		
+0014F5B0	64	__tf15cLessonManState	_Unknown/tu_0014F550	not started		type info		
+0014F5F0	24	func_0014F5F0__14cUnknown337FE8ffff	_Unknown/tu_0014F550	not started		inline copy		
+001505F0	64	func_001505F0	_Unknown/tu_0014FA00	not started		inline copy		
+00150630	64	func_00150630	_Unknown/tu_0014FA00	not started		inline copy		
+001507E8	48	func_001507E8__FPvP6t4vectT1	_Unknown/tu_00150670	not started		real code		
+00150A60	16	func_00150A60	_Unknown/tu_00150670	not started		tiny		
+00151250	5408	func_00122E50__7cPlayerP14tComputerInput	_Unknown/tu_00150E38	partial	99.8		w12	2d6f1629
+001536F8	32	func_001536F8	_Unknown/tu_00150E38	not started		destructor copy		
+00153718	64	func_00153718	_Unknown/tu_00150E38	not started		inline copy		
+00153758	120	__tf12cPlayerState	_Unknown/tu_00150E38	partial	50.4			b8406d35
+001537D0	56	__13cAIUnknown560	_Unknown/tu_001537D0	not started		real code		
+00153C50	664	stepMotion__10cRigidBodyfRC8t4VectorT2	_Unknown/tu_001537D0	partial	99.3		w02	fe99a928
+001544C0	128	func_001544C0	_Unknown/tu_001537D0	not started		static initialiser		
+00154540	8	func_00154540	_Unknown/tu_001537D0	not started		tiny		
+00154548	48	func_00154548	_Unknown/tu_001537D0	not started		inline copy		
+00154578	8	func_00154578	_Unknown/tu_00154578	not started		tiny		
+001546C8	1104	func_001546C8__FP6cInputPcPC10tTrickKeys	_Unknown/tu_00154688	partial	91.6		w12	2d6f1629
+00155180	64	func_00155180	_Unknown/tu_00154688	not started		inline copy		
+00157268	160	func_00157268__14cAIUnknown5820PC13tTrickNameDef	_Unknown/tu_001551C0	partial	82.8		w15	w15-onsplit
+00157CB0	168	func_00157CB0	_Unknown/tu_001551C0	not started		static initialiser		
+00157ED8	344	func_00157ED8__10tAnimTrackf	_Unknown/tu_00157DA0	partial	98.4			b8406d35
+00158030	1680	func_00158030__10tAnimTrackPCUcf	_Unknown/tu_00157DA0	partial	99.1			b8406d35
+001589B0	8	func_001589B0	_Unknown/tu_00157DA0	not started		tiny		
+00159738	152	func_00159738__16cAIUnknown3211A8ii	_Unknown/tu_00157DA0	partial	88.8			b8406d35
+00159D88	176	func_00159D88__16cBoarderSequencei	_Unknown/tu_00157DA0	partial	97.0			b8406d35
+00159E80	104	func_00159E80__16cBoarderSequence	_Unknown/tu_00157DA0	partial	90.2			b8406d35
+0015A330	120	func_0015A330__16cBoarderSequencei	_Unknown/tu_00157DA0	partial	83.0		-	land/early-2
+0015A980	16	func_0015A980	_Unknown/tu_0015A760	not started		real code		
+0015A990	136	func_0015A990	_Unknown/tu_0015A760	not started		static initialiser		
+0015ABE8	96	__tf16cBoarderSequence	_Unknown/tu_0015A760	not started		type info		
+0015AC98	64	func_0015AC98	_Unknown/tu_0015A760	not started		inline copy		
+0015ACD8	64	func_0015ACD8	_Unknown/tu_0015A760	not started		inline copy		
+0015AD18	80	__tf21cBoarderSequenceState	_Unknown/tu_0015AD18	not started		type info		
+0015AD68	64	__tf19cReplayRecordHeader	_Unknown/tu_0015AD18	not started		type info		
+0015ADA8	280	func_0015ADA8__FiP8cBoarder	_Unknown/tu_0015ADA8	partial	97.9		w03	w03-onsplit
+0015AEC0	16040	func_0015AEC0	_Unknown/tu_0015ADA8	partial	99.2		w10	w10-onsplit
+0015EF98	136	func_0015EF98	_Unknown/tu_0015ADA8	partial	90.3		w03	w03-onsplit
+0015F060	672	func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii	_Unknown/tu_0015F060	partial	97.2			b8406d35
+0015F7C8	632	func_0015F7C8__14cAIUnknown46C0	_Unknown/tu_0015F060	partial	94.4		-	land/early-2
+00161118	488	func_00161118__14cAIUnknown46C0P16cBoarderSequencef	_Unknown/tu_0015F060	partial	96.2		-	land/early-2
+001616A0	128	func_001616A0	_Unknown/tu_0015F060	not started		static initialiser		
+00161B40	6168	func_00161B40__15tAIUnknownTable	main/gamedata	partial	98.9		w03	w03-onsplit
+00164258	48	func_00164258__18tAIUnknownSlotInfoi	main/gamedata	partial	82.5			b8406d35
+00164398	336	func_00164398__15tAIUnknownTableii	main/gamedata	partial	97.1			b8406d35
+001644E8	328	func_001644E8__15tAIUnknownTableii	main/gamedata	partial	98.3			b8406d35
+00164968	352	func_00164968__15tAIUnknownTableiPCc	main/gamedata	partial	92.9			b8406d35
+00164FC0	1088	func_00164FC0__15tAIUnknownTable	main/gamedata	partial	95.9		w14	w14-onsplit
+00165CF0	1888	func_00165CF0__15tAIUnknownTable	main/gamedata	partial	98.1			b8406d35
+00167170	16	func_00167170	_Unknown/tu_00166840	not started		real code		
+00167180	136	func_00167180	_Unknown/tu_00166840	not started		static initialiser		
+00168028	344	func_00168028__18cAggressionManageriP15tAIUnknownEntry	_Unknown/tu_00167208	partial	99.3		w03	w03-onsplit
+00168180	344	func_00168180__18cAggressionManageriP15tAIUnknownEntry	_Unknown/tu_00167208	partial	99.3		w03	w03-onsplit
+001682E0	128	func_001682E0	_Unknown/tu_00167208	not started		static initialiser		
+00168B88	1640	func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster	_Unknown/tu_00168720	partial	98.4		-	land/early-2
+00169E38	2880	__14cUnknown169E38	_Unknown/tu_00168720	partial	98.8			b8406d35
+0016DBE8	128	func_0016DBE8	_Unknown/tu_0016D990	not started		static initialiser		
+0016DC68	80	__tf12CamAnimation	_Unknown/tu_0016D990	not started		type info		
+0016DCB8	8	_$_12CamAnimation	_Unknown/tu_0016D990	not started		destructor copy		
+0016DCE8	64	__tf14cOfflineObject	_Unknown/tu_0016D990	not started		type info		
+0016DE00	128	func_0016DE00	_Unknown/tu_0016DD68	not started		static initialiser		
+0016DE80	80	__tf9CamCamera	_Unknown/tu_0016DD68	not started		type info		
+0016DED0	8	_$_9CamCamera	_Unknown/tu_0016DD68	not started		destructor copy		
+0016DED8	40	func_0016DED8	_Unknown/tu_0016DD68	not started		destructor copy		
+0016DF00	64	func_0016DF00	_Unknown/tu_0016DF00	not started		type info		
+0016E630	128	func_0016E630	_Unknown/tu_0016E518	not started		static initialiser		
+0016E6F0	128	func_0016E6F0	_Unknown/tu_0016E6B0	not started		static initialiser		
+0016E770	80	__tf11CamDirector	_Unknown/tu_0016E6B0	not started		type info		
+0016E7C0	8	_$_11CamDirector	_Unknown/tu_0016E6B0	not started		destructor copy		
+0016E7C8	40	func_0016E7C8	_Unknown/tu_0016E6B0	not started		destructor copy		
+0016E7F0	64	func_0016E7F0	_Unknown/tu_0016E7F0	not started		type info		
+0016E870	128	func_0016E870	_Unknown/tu_0016E870	not started		static initialiser		
+0016E900	4616	func_0016E900__8tCamDataP8tCamShotP10tCamTargetiPf	_Unknown/tu_0016E8F0	partial	97.3		w03	w03-onsplit-cam
+0016FB08	856	func_0016FB08	_Unknown/tu_0016E8F0	partial	98.4		w03	w03-onsplit-cam
+0016FE60	1344	func_0016FE60	_Unknown/tu_0016E8F0	partial	97.9		w03	w03-onsplit-cam
+001703C0	128	func_001703C0	_Unknown/tu_0016E8F0	not started		static initialiser		
+00170440	48	func_00170440	_Unknown/tu_0016E8F0	not started		inline copy		
+00170CA8	1624	func_00170CA8__7CamPathP10tCamTargetPi	_Unknown/tu_00170470	partial	95.9		w03	w03-onsplit-cam
+00171308	128	func_00171308	_Unknown/tu_00170470	not started		static initialiser		
+00171388	80	__tf7CamPath	_Unknown/tu_00170470	not started		type info		
+001713D8	8	_$_7CamPath	_Unknown/tu_00170470	not started		destructor copy		
+001713E0	8	func_001713E0	_Unknown/tu_00170470	not started		destructor copy		
+001713E8	40	func_001713E8	_Unknown/tu_00170470	not started		destructor copy		
+00171410	64	func_00171410	_Unknown/tu_00171410	not started		type info		
+00171450	48	func_00171450	_Unknown/tu_00171450	not started		inline copy		
+00171480	64	func_00171480	_Unknown/tu_00171450	not started		inline copy		
+00171610	2072	func_00171610	_Unknown/tu_001714C0	partial	95.4		w03	w03-onsplit-cam
+00171EE0	128	func_00171EE0	_Unknown/tu_001714C0	not started		static initialiser		
+00171F60	80	__tf9CamRegion	_Unknown/tu_001714C0	not started		type info		
+00171FB0	8	_$_9CamRegion	_Unknown/tu_001714C0	not started		destructor copy		
+00171FB8	40	func_00171FB8	_Unknown/tu_001714C0	not started		destructor copy		
+00171FE0	64	func_00171FE0	_Unknown/tu_00171FE0	not started		type info		
+00172020	48	func_00172020	_Unknown/tu_00172020	not started		inline copy		
+00172050	48	func_00172050	_Unknown/tu_00172020	not started		inline copy		
+00172080	64	func_00172080	_Unknown/tu_00172020	not started		inline copy		
+00172100	104	func_00172100__8CamSceneiP8t4VectorPf	_Unknown/tu_001720C0	partial	89.2		w03	w03-onsplit-cam
+00172168	128	func_00172168	_Unknown/tu_001720C0	not started		static initialiser		
+001721E8	80	__tf8CamScene	_Unknown/tu_001720C0	not started		type info		
+00172238	8	_$_8CamScene	_Unknown/tu_001720C0	not started		destructor copy		
+00172240	40	func_00172240	_Unknown/tu_001720C0	not started		destructor copy		
+00172268	64	func_00172268	_Unknown/tu_00172268	not started		type info		
+001722A8	64	func_001722A8	_Unknown/tu_001722A8	not started		inline copy		
+001730E0	128	func_001730E0	_Unknown/tu_001722E8	not started		static initialiser		
+00173270	1456	func_00173270	_Unknown/tu_001731F8	partial	97.9		w03	w03-onsplit-cam
+00175F50	2000	func_00175F50__9cBxCamera	_Unknown/tu_00175450	partial	97.2		w03	w03-onsplit-cam
+00176850	1768	func_00176850__9cBxCameraP15tCamDirectorCue	_Unknown/tu_00175450	partial	88.5		w03	w03-onsplit-cam
+00176F38	232	func_00176F38__9cBxCamera	_Unknown/tu_00175450	partial	87.2		-	land/early-2
+00177078	1480	func_00177078__9cBxCamera	_Unknown/tu_00175450	partial	95.1		-	land/early-2
+00177D48	80	func_00177D48	_Unknown/tu_00175450	not started		type info		
+00177D98	8	func_00177D98	_Unknown/tu_00175450	not started		destructor copy		
+00177DA0	8	func_00177DA0	_Unknown/tu_00175450	not started		destructor copy		
+00177EC0	64	__tf9cBxCamera	_Unknown/tu_00175450	not started		type info		
+00177F00	80	func_00177F00	_Unknown/tu_00177F00	not started		type info		
+00177F50	8	func_00177F50	_Unknown/tu_00177F00	not started		destructor copy		
+00177F58	80	func_00177F58	_Unknown/tu_00177F00	not started		type info		
+00177FA8	8	func_00177FA8	_Unknown/tu_00177F00	not started		destructor copy		
+00177FB0	80	func_00177FB0	_Unknown/tu_00177F00	not started		type info		
+00178000	8	func_00178000	_Unknown/tu_00177F00	not started		destructor copy		
+00178008	8	func_00178008	_Unknown/tu_00177F00	not started		destructor copy		
+00178010	40	func_00178010	_Unknown/tu_00177F00	not started		destructor copy		
+00178038	64	func_00178038	_Unknown/tu_00177F00	not started		type info		
+00178078	64	func_00178078__FRC8t4MatrixRC8t4Vector	_Unknown/tu_00177F00	not started		real code		
+001780B8	48	func_001780B8	_Unknown/tu_00177F00	not started		inline copy		
+001780E8	56	func_001780E8	_Unknown/tu_00177F00	not started		inline copy		
+00178120	48	func_00178120	_Unknown/tu_00177F00	not started		inline copy		
+00178150	48	func_00178150	_Unknown/tu_00177F00	not started		inline copy		
+00178180	64	func_00178180	_Unknown/tu_00177F00	not started		inline copy		
+001781C0	128	__11cCamControli	camera/camcontrol	partial	96.2		w03	w03-onsplit-cam
+001783E8	232	func_001783E8__Fv	camera/camcontrol	partial	92.3		w06	w06-open
+00178DC8	120	func_00178DC8	camera/camcontrol	not started		real code		
+00178E40	224	func_00178E40	camera/camcontrol	not started		static initialiser		
+00178FA0	80	func_00178FA0	_Unknown/tu_00178FA0	not started		type info		
+00178FF0	8	func_00178FF0	_Unknown/tu_00178FA0	not started		destructor copy		
+00178FF8	8	func_00178FF8	_Unknown/tu_00178FA0	not started		destructor copy		
+00179000	40	func_00179000	_Unknown/tu_00178FA0	not started		destructor copy		
+00179028	64	func_00179028	_Unknown/tu_00178FA0	not started		type info		
+00179068	8	func_00179068__FPPv	_Unknown/tu_00178FA0	not started		real code		
+00179070	64	func_00179070	_Unknown/tu_00178FA0	not started		inline copy		
+001790B8	128	func_001790B8	_Unknown/tu_001790B8	not started		static initialiser		
+00179138	128	func_00179138	_Unknown/tu_00179138	not started		static initialiser		
+001791B8	128	func_001791B8	_Unknown/tu_001791B8	not started		static initialiser		
+00179758	40	func_00179758__16cLessonRiderLinki	_Unknown/tu_00179238	not started		real code		
+001797A8	40	func_001797A8__16cLessonRiderLinki	_Unknown/tu_00179238	not started		real code		
+0017A2F8	96	func_0017A2F8__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock	input/input	not started		real code		
+0017A3E0	64	func_0017A3E0	input/input	not started		inline copy		
+0017ABC0	64	func_0017ABC0	input/ps2pad	not started		inline copy		
+0017AC00	64	func_0017AC00	input/ps2pad	not started		inline copy		
+0017AC40	208	__10cPS2Deviceiiii	_Unknown/tu_0017AD10	partial	93.9		w03	w03-onsplit-cam
+0017AD68	1288	PadReadImpl__10cPS2DevicePv	_Unknown/tu_0017AD10	partial	93.7			b8406d35
+0017BA50	392	Init__12cApplicationiPPc	_Unknown/tu_0017B748	partial	92.7			b8406d35
+0017C6E8	544	RunModule__7cAppMan	bx/appman	partial	26.4			b8406d35
+0017CBA0	40	func_0017CBA0	bx/appman	not started		destructor copy		
+0017CBC8	64	func_0017CBC8	bx/appman	not started		type info		
+0017CC08	64	func_0017CC08	bx/appman	not started		inline copy		
+0017DFF0	80	__tf19cBxTypeObjNodeState	bx/bxobjnode	partial	58.2			b8406d35
+0017E040	120	__tf19cBxSortObjNodeState	bx/bxobjnode	partial	50.4			b8406d35
+0017E0B8	64	func_0017E0B8	bx/bxobjnode	not started		type info		
+0017E148	2992	Init__5cGame	_Unknown/tu_0017E0F8	partial	98.4		-	land/early-2
+00180B58	280	func_00180B58__FP5cGame	_Unknown/tu_0017E0F8	partial	98.1		w05	w05-onsplit
+00181638	576	func_00181638__5cGame	_Unknown/tu_0017E0F8	partial	85.9		w12	2d6f1629
+00181A68	80	__tf21cReplayEndRaceHandler	_Unknown/tu_0017E0F8	not started		type info		
+00181AD0	80	func_00181AD0	_Unknown/tu_00181AD0	not started		type info		
+00181B28	64	func_00181B28	_Unknown/tu_00181AD0	not started		type info		
+00181DE8	96	__tf5cGame	_Unknown/tu_00181AD0	partial	94.4			b8406d35
+00181E48	40	_$_11cLoadModule	_Unknown/tu_00181AD0	not started		destructor copy		
+00181E70	64	__tf11cLoadModule	_Unknown/tu_00181AD0	not started		type info		
+00181EB0	40	_$_11cGameModule	_Unknown/tu_00181AD0	not started		destructor copy		
+00181ED8	64	__tf11cGameModule	_Unknown/tu_00181AD0	not started		type info		
+00181F18	56	func_00181F18	_Unknown/tu_00181AD0	not started		inline copy		
+00181F50	48	func_00181F50	_Unknown/tu_00181AD0	not started		inline copy		
+00181F80	48	func_00181F80	_Unknown/tu_00181AD0	not started		inline copy		
+00181FB0	64	func_00181FB0	_Unknown/tu_00181AD0	not started		inline copy		
+00181FF0	80	__tf10cGameState	_Unknown/tu_00181AD0	partial	58.2			b8406d35
+00182070	64	func_00182070	_Unknown/tu_00182060	not started		type info		
+00183C20	1672	func_00183C20__12cStartScreenii	main/loadscreens	partial	96.3			b8406d35
+001842A8	112	func_001842A8__12cStartScreeni	main/loadscreens	partial	97.1			b8406d35
+00184318	136	func_00184318__Fv	main/loadscreens	partial	84.4			b8406d35
+001844A0	40	func_001844A0	main/loadscreens	not started		destructor copy		
+001844C8	64	func_001844C8	main/loadscreens	not started		type info		
+00185430	1168	unknownSlot7__18cStartScreenSingle	_Unknown/tu_001845A0	partial	94.4			b8406d35
+001859B8	8	_$_18cStartScreenSingle	_Unknown/tu_001845A0	not started		destructor copy		
+00185C28	296	func_00185C28__21cCourseResolveUnknownPCc	util/courseresolve	partial	90.9			b8406d35
+00186AB0	80	__tf12cVideoModule	_Unknown/tu_00186AB0	not started		type info		
+00186B00	40	func_00186B00	_Unknown/tu_00186AB0	not started		destructor copy		
+00186B28	64	func_00186B28	_Unknown/tu_00186AB0	not started		type info		
+0018B258	1032	input__15cStringMenuItem	util/menu	partial	96.2		-	land/early-2
+0018C380	936	drawBox__FG5tRectG4tRGBi	util/menu	partial	98.7		-	land/early-2
+0018D6A0	568	preRender__14cColorMenuItem	util/menu	partial	99.8			b8406d35
+0018DF70	16	func_0018DF70	util/menu	not started		tiny		
+001955E8	168	func_001955E8	replay/replay	not started		static initialiser		
+001965E8	168	func_001965E8	_Unknown/tu_00196128	not started		static initialiser		
+00196B18	208	func_00196B18	_Unknown/tu_00196B18	not started		static initialiser		
+00196BE8	104	func_00196BE8	_Unknown/tu_00196BE8	not started		static initialiser		
+00196C50	104	func_00196C50	_Unknown/tu_00196C50	not started		static initialiser		
+00196CB8	208	func_00196CB8	_Unknown/tu_00196CB8	not started		static initialiser		
+00196D88	208	func_00196D88	_Unknown/tu_00196D88	not started		static initialiser		
+00196E58	208	func_00196E58	_Unknown/tu_00196E58	not started		static initialiser		
+00197250	552	func_00197250__5cPathRC6t4vectP6t4vectPf	path/pathsys	partial	85.4		w05	w05-onsplit
+00197478	704	func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390	path/pathsys	partial	87.7		w05	w05-onsplit
+00198110	448	func_00198110__8cPathSysRC6t4vectPP10cEventPathi	_Unknown/tu_00197DA0	not started		real code		
+001999E8	736	func_0013B760__15cAnimObjectNode	_Unknown/tu_00198810	partial	98.8		w05	w05-onsplit
+0019A5A8	344	__16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai	_Unknown/tu_00198810	partial	99.8			b8406d35
+0019ACB8	96	__tf16cAnimTexFlipNode	_Unknown/tu_00198810	partial	94.4			b8406d35
+0019AD18	96	__tf14cAnimComboNode	_Unknown/tu_00198810	partial	94.4			b8406d35
+0019AE68	40	func_0019AE68	_Unknown/tu_00198810	not started		destructor copy		
+0019AF10	80	__tf20cAnimObjectNodeState	_Unknown/tu_00198810	partial	58.2			b8406d35
+0019AF60	120	__tf19cAnimComboNodeState	_Unknown/tu_00198810	partial	50.4			b8406d35
+0019AFD8	120	__tf21cAnimTexFlipNodeState	_Unknown/tu_00198810	partial	50.4			b8406d35
+0019B050	64	func_0019B050	_Unknown/tu_00198810	not started		type info		
+0019B090	64	func_0019B090	_Unknown/tu_0019B090	not started		type info		
+0019E6A0	128	func_0019E6A0	render/font	not started		static initialiser		
+001A1F18	2232	func_001A88F8__11cHUDOverlay	ui/hudoverlay	partial	97.9			b8406d35
+001A2C40	9008	func_001A2C40__11cHUDOverlayiffff	ui/hudoverlay	partial	97.6			b8406d35
+001A6D38	640	func_001A6D38__FPCcffffRC5tARGBi	ui/overlayman	partial	87.8			b8406d35
+001A6FB8	1792	__11cOverlayMani	ui/overlayman	not started		real code		
+001A8900	176	__16cBackdropOverlay	ui/overlayman	partial	92.6		w14	w14-onsplit
+001AB1A0	2136	func_001C0058__15cResultsOverlay	ui/overlayman	partial	97.2		w12	w12-language
+001AB9F8	520	__17cPauseMenuOverlayi	ui/overlayman	partial	97.6		w14	w14-onsplit
+001AED50	1488	func_001C0058__17cPopFinishOverlay	ui/overlayman	partial	91.8		w14	w14-onsplit
+001AF950	2104	func_001AF950__19cRaceResultsOverlay	ui/overlayman	partial	85.5		w14	w14-onsplit
+001B0188	1648	func_001B0188__19cRaceResultsOverlay	ui/overlayman	partial	87.5		w14	w14-onsplit
+001B0BB8	1728	func_001B0BB8__19cRaceResultsOverlay	ui/overlayman	partial	85.1		w14	w14-onsplit
+001B1278	1144	func_001B1278__19cRaceResultsOverlayP13tResultsRideri	ui/overlayman	partial	84.9			b8406d35
+001B16F0	952	func_001B16F0__19cRaceResultsOverlay	ui/overlayman	partial	96.7		w14	w14-onsplit
+001B2158	720	func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff	ui/overlayman	partial	99.5		w12	w12-language
+001B2428	3736	func_001C0058__19cRaceResultsOverlay	ui/overlayman	partial	86.6		w14	w14-onsplit
+001B32C0	1584	func_001A88F8__19cRaceResultsOverlay	ui/overlayman	partial	99.6		-	land/early-2
+001B3A00	1072	func_001C0050__20cViewHiScoresOverlayi	ui/overlayman	partial	93.0		w14	w14-onsplit
+001B4250	624	func_001B4250__16cNextRaceOverlay	ui/overlayman	partial	97.8		w14	w14-onsplit
+001B44C0	976	func_001B44C0__16cNextRaceOverlay	ui/overlayman	partial	94.8		w14	w14-onsplit
+001B4D98	2784	func_001C0058__16cNextRaceOverlay	ui/overlayman	partial	95.8		w12	w12-language
+001B5BF8	768	func_001B5BF8__16cUnlockedOverlayii	ui/overlayman	partial	82.4		w14	w14-onsplit
+001B5EF8	1376	func_001C0050__16cUnlockedOverlayi	ui/overlayman	partial	98.4		w14	w14-onsplit
+001B6B90	464	__21cHiScoreRecordOverlayi	ui/overlayman	partial	71.8			b8406d35
+001B6D60	776	func_001C0050__21cHiScoreRecordOverlayi	ui/overlayman	partial	99.6		w14	w14-onsplit
+001B81B8	912	func_001B81B8__21cHiScoreRecordOverlay	ui/overlayman	partial	90.4		w14	w14-onsplit
+001B8718	1184	func_001D22C8__12cSaveOverlay	ui/overlayman	partial	85.6			b8406d35
+001B8D08	2088	func_001D3AA0__12cSaveOverlay	ui/overlayman	partial	92.0		w14	w14-onsplit
+001B9530	1080	func_001D3AB0__12cSaveOverlayPCUsT1T1i	ui/overlayman	partial	98.9			b8406d35
+001BA788	3816	func_001C0058__25cPointDistributionOverlay	ui/overlayman	partial	99.5		w14	w14-onsplit
+001BB678	1208	func_001C0050__23cSelectNextVenueOverlayi	ui/overlayman	partial	92.9		w14	w14-onsplit
+001BBF20	1920	func_001C0058__23cSelectNextVenueOverlay	ui/overlayman	partial	98.2		w14	w14-onsplit
+001C0340	120	setScissor__9cGSPacketiiii	render/bxps2ds	partial	94.0		w05	w05-onsplit
+001C04F8	104	setClamp__9cGSPacketii	render/bxps2ds	partial	91.7		w05	w05-onsplit
+001C0DA8	208	func_001C0DA8__10cPS2TexMan	render/bxps2tex	partial	99.8		w07	w07-parts
+001C4468	464	func_001C4468__16cPS2DrawStateMani	render/bxps2tex	partial	98.7		w15	w15-partials
+001C5C88	4880	func_001C5C88__16cPS2DrawStateManiiiRPUl	render/bxps2tex	partial	91.2			b8406d35
+001C8D50	56	func_001C8D50	_Unknown/tu_001C7E90	not started		inline copy		
+001C8D88	48	func_001C8D88	_Unknown/tu_001C7E90	not started		inline copy		
+001C9AF0	48	func_001C9AF0	visualfx/snowfall	not started		inline copy		
+001C9BA8	296	func_001C9BA8__10cFogObjMan	render/fogman	partial	94.5		w08	w08-onsplit
+001C9D58	1392	func_0017DF00__10cFogObjMan	render/fogman	partial	92.6		w08	w08-onsplit
+001CA5A0	1928	unknownSlot3__13cPS2FogVolume	render/fogman	partial	99.6		w08	w08-onsplit
+001CAD38	48	func_001CAD38	render/fogman	not started		static initialiser		
+001CAE48	48	func_001CAE48	render/fogman	not started		inline copy		
+001CAE78	64	func_001CAE78	render/fogman	not started		inline copy		
+001CAEB8	64	func_001CAEB8	render/fogman	not started		inline copy		
+001CAFD0	168	func_001CAFD0	_Unknown/tu_001CAEF8	not started		static initialiser		
+001CB300	408	update__10cAnimFramef	object/keyframeanim	partial	92.2			b8406d35
+001CBAA0	88	__tf10cAnimFrame	object/keyframeanim	partial	70.9			b8406d35
+001CBB38	80	__tf15cAnimFrameState	_Unknown/tu_001CBB38	not started		type info		
+001CBB88	64	func_001CBB88	_Unknown/tu_001CBB38	not started		type info		
+001CC190	3760	func_001CC190__14cLensFXObjNode	_Unknown/tu_001CBDB8	partial	98.5		w08	w08-onsplit
+001CD040	3128	func_001CD040__14cLensFXObjNode	render/lightman	partial	99.8		w08	w08-onsplit
+001CE008	80	__tf14cLensFXObjNode	render/lightman	not started		type info		
+001CE058	48	func_001CE058	render/lightman	not started		inline copy		
+001CE450	64	func_001CE450	render/lightman	not started		inline copy		
+001CF040	1512	ManagerLoadSaveUpdate__17cMCOverlayManager	main/memcard	partial	99.6			b8406d35
+001D47F0	1264	func_001D47F0__14cUnknown1D42F0	ui/mockupeditor	partial	99.6			b8406d35
+001D4DE8	408	func_001D4DE8__14cUnknown1D42F0i	ui/mockupeditor	partial	97.1			b8406d35
+001D4F80	168	func_001D4F80	ui/mockupeditor	not started		static initialiser		
+001D5570	544	func_001D5570	_Unknown/tu_001D50B0	partial	83.8		w08	w08-onsplit
+001D8BC8	384	func_001D8BC8__11tNodeEffect	_Unknown/tu_001D8BC8	partial	87.6		w08	w08-onsplit
+001D8DC0	48	func_001D8DC0	_Unknown/tu_001D8BC8	not started		inline copy		
+001D9A68	128	func_001D9A68	_Unknown/tu_001D8BC8	not started		static initialiser		
+001D9B38	48	func_001D9B38	_Unknown/tu_001D8BC8	not started		inline copy		
+001D9B68	64	func_001D9B68	_Unknown/tu_001D8BC8	not started		inline copy		
+001D9BA8	56	func_001D9BA8	_Unknown/tu_001D9BA8	not started		static initialiser		
+001DA5C8	2952	func_001DA5C8	render/ps2bezierman	partial	99.9		w08	w08-onsplit
+001DB640	512	func_001DB640	render/ps2bezierman	not started		static initialiser		
+001DBAD8	1680	Init__15cPS2GraphicsMan	render/ps2graphicsman	partial	97.3		-	land/early-2
+001DCE08	1608	SetViewportOrthographic__15cPS2GraphicsManffffff	render/ps2graphicsman	partial	97.2		-	land/early-2
+001DFF88	1328	func_001DFF88__15cPS2GraphicsManiiPC13cAIUnknown79CRC5tARGB	render/ps2graphicsman	partial	96.9		w11	w11-onsplit
+001E04B8	280	EnumerateDisplayModes__15cPS2GraphicsMan	render/ps2graphicsman	partial	91.3		-	land/early-2
+001E11D0	392	SetNewTextureData__15cPS2GraphicsManiPC5SHAPE	render/ps2graphicsman	partial	94.0		w07	w07-parts
+001E4120	32	RenderThreadEntry__15cPS2GraphicsManPv	render/ps2graphicsman	partial	17.5			b8406d35
+001E4288	2968	FlipDisplayBuffers__15cPS2GraphicsManbb	render/ps2graphicsman	partial	90.0		w07	w07-filter
+001E4EB8	544	UploadImageRows__15cPS2GraphicsManiiiiiiii	render/ps2graphicsman	partial	95.3		-	land/early-2
+001E74E8	1480	BuildPacket__12cPS2GridMeshiiP10tGridStripPc	render/ps2graphicsman	partial	53.8			b8406d35
+001EA198	64	func_001EA198	render/ps2graphicsman	not started		type info		
+001EA358	48	func_001EA358	render/ps2graphicsman	not started		inline copy		
+001EA388	64	func_001EA388	render/ps2graphicsman	not started		inline copy		
+001EA3C8	64	func_001EA3C8	render/ps2graphicsman	not started		inline copy		
+001EAB90	1304	func_001EAB90__17cPS2LensFXObjNodeP9tLensHalo	_Unknown/tu_001EA408	partial	33.1		w11	w11-lensfx
+001EB0A8	1240	func_001EB0A8__17cPS2LensFXObjNodeP8tLensSun	_Unknown/tu_001EA408	partial	46.7		w08	w08-onsplit
+001EB580	80	__tf17cPS2LensFXObjNode	_Unknown/tu_001EA408	not started		type info		
+001EB6D0	3704	func_001A88F8__21cReplayControlOverlay	ui/replayoverlay	partial	99.7		w08	w08-onsplit
+001EDEF0	1904	func_001EDEF0__21cReplayControlOverlay	ui/replayoverlay	partial	99.2		w05	w05-onsplit
+001EF990	1056	func_001EF990__14cReplayOverlayi	ui/replayoverlay	partial	98.1		w08	w08-onsplit
+001F00C8	288	func_001F00C8__14cReplayOverlay	ui/replayoverlay	partial	89.1			b8406d35
+001F0858	32	func_001F0858	ui/replayoverlay	not started		real code		
+001F0878	64	func_001F0878	ui/replayoverlay	not started		inline copy		
+001F08B8	24	func_001F08B8	ui/replayoverlay	not started		inline copy		
+001F0F48	376	func_001F0F48	_Unknown/tu_001F08D0	partial	61.3		w08	w08-onsplit
+001F14E0	64	func_001F14E0	_Unknown/tu_001F08D0	not started		inline copy		
+001F9D28	296	func_001F9D28__FPv	_Unknown/tu_001F8C98	partial	97.5			b8406d35
+001F9F38	344	func_001F9F38__14cUnknown1F8C98	_Unknown/tu_001F8C98	partial	98.2			b8406d35
+001FA090	56	func_001FA090	_Unknown/tu_001F8C98	not started		static initialiser		
+001FA0C8	64	func_001FA0C8	_Unknown/tu_001F8C98	not started		inline copy		
+001FA8D8	504	func_001FA8D8__15cSplinePathNodeiP8t4Vectorf	object/splinepathnode	partial	97.2			b8406d35
+001FAAD0	248	func_001FAAD0__15cSplinePathNodeP8t4Vector	object/splinepathnode	partial	95.5		w12	2d6f1629
+001FB230	208	func_001FB230	object/splinepathnode	not started		static initialiser		
+001FB368	96	__tf15cSplinePathNode	object/splinepathnode	partial	94.4			b8406d35
+001FB3E8	64	func_001FB3E8	object/splinepathnode	not started		inline copy		
+001FB428	64	func_001FB428	object/splinepathnode	not started		inline copy		
+001FB468	120	__tf20cSplinePathNodeState	object/splinepathnode	partial	50.4			b8406d35
+001FCCC8	7720	func_001FCCC8__FPvffffiffRC6tVec4FT8T8T8	_Unknown/tu_001FB4E0	partial	99.3		w07	w07-onsplit
+001FEC90	56	func_001FEC90	_Unknown/tu_001FB4E0	not started		static initialiser		
+001FFA88	248	Update__12cVideoStream	_Unknown/tu_001FF6F0	partial	94.8			b8406d35
+00200350	64	func_00200350	_Unknown/tu_001FF6F0	not started		inline copy		
+00201018	128	func_00201018	_Unknown/tu_002008F8	not started		static initialiser		
+00201098	48	func_00201098	_Unknown/tu_002008F8	not started		inline copy		
+00201138	1616	func_00201138__8cBdrLoadP12tBdrLoadSlot	_Unknown/tu_002010C8	partial	100.0		w07	w07-onsplit
+00202428	80	__tf13cAsyncBdrLoad	_Unknown/tu_00201B50	not started		type info		
+002024A0	64	__tf8cBdrLoad	_Unknown/tu_00201B50	not started		type info		
+002024E0	64	func_002024E0	_Unknown/tu_00201B50	not started		inline copy		
+00203DC8	48	func_00203DC8	_Unknown/tu_00203A40	not started		inline copy		
+00203DF8	80	__tf18cSkelSequenceState	_Unknown/tu_00203A40	partial	58.2			b8406d35
+00203E48	64	func_00203E48	_Unknown/tu_00203A40	not started		type info		
+002042E8	200	func_002042E8__14cAIUnknown4838Pv	_Unknown/tu_00203E98	partial	97.5			b8406d35
+00204638	472	func_00204638__FP14tUnknown204638f	_Unknown/tu_00203E98	partial	90.3		-	land/early-2
+00204B80	312	func_00204B80__FP14tUnknown204638f	_Unknown/tu_00203E98	partial	95.6			b8406d35
+00207198	2496	func_00207198	_Unknown/tu_002057A0	partial	90.7		w11	w11-onsplit
+00207C30	544	func_00207C30__13cAIUnknown79Ci	_Unknown/tu_002057A0	partial	97.7		w11	w11-onsplit
+00208010	528	func_00208010	_Unknown/tu_002057A0	partial	97.7		w11	w11-onsplit
+00208540	168	func_00208540	_Unknown/tu_002057A0	not started		static initialiser		
+002085E8	64	func_002085E8	_Unknown/tu_002057A0	not started		real code		
+00208628	48	func_00208628	_Unknown/tu_002057A0	not started		inline copy		
+00208658	64	func_00208658	_Unknown/tu_002057A0	not started		inline copy		
+00208698	64	func_00208698	_Unknown/tu_002057A0	not started		inline copy		
+00209B98	64	func_00209B98	sound/asyncsys	not started		inline copy		
+00209BD8	64	func_00209BD8	sound/asyncsys	not started		inline copy		
+0020A808	64	func_0020A808	sound/bankmanager	not started		inline copy		
+0020A848	64	func_0020A848	sound/bankmanager	not started		inline copy		
+0020C948	1128	SFX_End__8cBankSys	sound/banksys	partial	98.1			b8406d35
+00211098	1600	func_00211098__8cBXAudio	sound/bxaudio	partial	97.9		w15	w15-onsplit
+0021AE90	1448	func_0021AE90__FP15tAudioUnknown50P8cBoarderPiT2	sound/bxaudio	partial	99.3		w15	w15-partials
+0021B828	1080	func_0021B828__8cBXAudio	sound/bxaudio	partial	98.1		w15	w15-onsplit
+0021E788	88	func_0021E788	sound/bxaudio	not started		real code		
+00222160	504	MIDI_Open__8cMidiSysiPc	sound/midisys	partial	83.7			b8406d35
+00222358	1088	MIDI_Play__8cMidiSys	sound/midisys	partial	0.0		-	land/early-2
+00225ED0	80	__tf9cMusicSys	_Unknown/tu_00225A90	not started		type info		
+00226788	64	__tf13cSoundManager	sound/ps2soundman	not started		type info		
+0022A3C8	168	func_0022A3C8	_Unknown/tu_0022A3C8	not started		static initialiser		
+0022BF60	1600	Update__21cWorldTriggerInstance	sound/icepick/worldtriggermanager	partial	0.0		-	land/early-2
+0022E5A8	128	func_0022E5A8__8cBXAudioi	_Unknown/tu_0022E5A8	partial	60.8		w15	w15-onsplit
+00231C50	936	func_00231C50__8cBXAudio	_Unknown/tu_002307F0	partial	98.3		w15	w15-onsplit
+00231FF8	584	func_00231FF8__8cBXAudio	_Unknown/tu_002307F0	partial	97.3		w15	w15-onsplit
+00232498	3232	func_00232498__8cBXAudioP8cBoarderPC19tAudioUnknown232498i	_Unknown/tu_002307F0	partial	98.4		w10	w10-onsplit
+002337C8	144	func_002337C8__8cBXAudioP8cBoarder	_Unknown/tu_002307F0	partial	82.5			b8406d35
+00233BA0	280	func_00233BA0__8cBXAudioP8cBoarderii	_Unknown/tu_002307F0	partial	96.3			b8406d35
+00233CB8	128	func_00233CB8__FP8cBXAudioP8cBoarder	_Unknown/tu_002307F0	partial	80.1			b8406d35
+002347C8	1008	func_002347C8__8cBXAudioP8cBoarderT1	_Unknown/tu_002307F0	partial	99.1		w15	w15-onsplit
+00235DC8	168	func_00235DC8	_Unknown/tu_00235D58	not started		static initialiser		
+00235F48	128	func_00235F48	_Unknown/tu_00235F48	not started		static initialiser		
+00238DD0	384	purgeCache__18SphereTreeBufCache	_Unknown/tu_00238DD0	partial	100.0		w16	w16-onsplit
+002398E0	80	__tf12bxSphereTree	_Unknown/tu_002391D0	not started		type info		
+0023ADA0	1528	func_0023ADA0	_Unknown/tu_00239960	partial	99.8		w16	w16-onsplit
+0023B4C8	88	__tf10SphereTree	_Unknown/tu_00239960	not started		type info		
+0023B588	48	func_0023B588	_Unknown/tu_0023B520	not started		inline copy		
+0023B5B8	64	func_0023B5B8	_Unknown/tu_0023B520	not started		inline copy		
+0023C210	352	func_0023C210__13cAsyncBigFilePCciii	_Unknown/tu_0023B520	partial	99.9			b8406d35
+0023D448	16	func_0023D448	bx/blockman	not started		static initialiser		
+0023D458	64	func_0023D458	bx/blockman	not started		inline copy		
+0023D868	160	shiftJISToAscii__Fi	util/bxmemcard	partial	88.9		w16	w16-onsplit
+0023D998	368	Init__11cPS2MemCard	util/bxps2memcard	partial	98.7			b8406d35
+0023EDC8	3480	Update__11cPS2MemCard	util/bxps2memcard	partial	99.8			b8406d35
+00240160	64	func_00240160	_Unknown/tu_002400F8	not started		inline copy		
+00240C78	520	func_00240C78__Fiiii	_Unknown/tu_002400F8	partial	99.1			b8406d35
+00240EF8	3264	HUFF_decompress__FPUcT0	util/huffread	partial	98.6			b8406d35
+0024A188	1960	func_0024A188__9c1PFELoad	main/loadmodules	partial	98.4			b8406d35
+0024BBD0	1704	func_0024BBD0__9c2PFELoad	main/loadmodules	partial	99.5			b8406d35
+0024F520	928	func_0024F520__17cRiderRankingLoad	main/loadmodules	partial	85.5		w11	w11-onsplit
+0024FF58	168	func_0024FF58	main/loadmodules	not started		static initialiser		
+00250300	40	func_00250300	main/loadmodules	not started		destructor copy		
+00250328	64	func_00250328	_Unknown/tu_00250328	not started		type info		
+00250A48	456	func_00250A48	_Unknown/tu_00250428	partial	97.7		w16	w16-onsplit
+00250FD0	296	fASin__Q22EA4Mathf	_Unknown/tu_00250428	not started		real code		
+002510F8	320	fATan__Q22EA4Mathf	_Unknown/tu_00250428	not started		real code		
+00251238	136	func_00251238	_Unknown/tu_00250428	not started		static initialiser		
+00251390	304	func_00251390	_Unknown/tu_00251390	partial	93.8		w16	w16-onsplit
+002516A8	160	func_002516A8	_Unknown/tu_00251390	partial	21.1		w16	w16-onsplit
+00251B20	128	func_00251B20	_Unknown/tu_00251390	not started		static initialiser		
+00255310	40	ResolveDebugPrint__FPCce	main/courseresolve_common	not started		inline copy		
+00257790	16	func_00257790	_Unknown/tu_00256188	not started		real code		
+002577A0	16	func_002577A0	_Unknown/tu_00256188	not started		static initialiser		
+00259030	768	func_00259030	_Unknown/tu_00257DC0	partial	98.4		w06	w06-onsplit
+0025A160	3600	func_0025A160__FP17cObjUnknown346488PC6t4vectP20tBoarderRenderVectorT2T2	_Unknown/tu_00257DC0	partial	99.1		w06	w06-onsplit
+0025C7C8	3088	IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint	intersect/worldinttypes	partial	98.8			b8406d35
+0025EC30	48	func_0025EC30	intersect/worldline	not started		inline copy		
+0025ECE8	136	cCourseResolve__cCourseResolve	_Unknown/tu_0025EC60	not started		real code		
+0025ED70	128	cCourseResolve___cCourseResolve	_Unknown/tu_0025EC60	not started		real code		
+0025EDF0	1704	func_0025EDF0__FP17cObjUnknown346488i	_Unknown/tu_0025EDF0	not started		real code		
+0025F498	256	func_0025F498__FP17cObjUnknown346488i	_Unknown/tu_0025EDF0	not started		real code		
+0025F598	1960	func_0025F598	_Unknown/tu_0025EDF0	not started		real code		
+0025FD40	312	func_0025FD40	_Unknown/tu_0025EDF0	not started		real code		
+0025FE78	64	func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi	_Unknown/tu_0025EDF0	partial	97.2		w06	w06-onsplit
+00260060	168	func_00260060__FP16cAIUnknownRefManPv	_Unknown/tu_0025EDF0	partial	56.3			b8406d35
+00260CB8	72	func_00260CB8__FP16cAIUnknownRefManUsUsUs	_Unknown/tu_00260B18	partial	83.1		w06	w06-onsplit
+00260E98	16	func_00260E98	_Unknown/tu_00260B18	not started		real code		
+00260EA8	232	func_00260EA8	_Unknown/tu_00260B18	not started		static initialiser		
+00260FE0	80	func_00260FE0	_Unknown/tu_00260FE0	not started		type info		
+00261030	8	func_00261030	_Unknown/tu_00261030	not started		destructor copy		
+00261038	40	func_00261038	_Unknown/tu_00261030	not started		destructor copy		
+00261060	64	__tf18SphereTreeBufCache	_Unknown/tu_00261030	not started		type info		
+00261608	48	func_00261608	intersect/worldsphere	not started		inline copy		
+00263B30	5288	Init__5cFE3D	fe/fe3dscene	partial	98.5		w11	w11-onsplit
+00265E28	40	func_00265E28	fe/fe3dscene	not started		destructor copy		
+00265E50	64	func_00265E50	_Unknown/tu_00265E50	not started		type info		
+00265E90	64	func_00265E90	_Unknown/tu_00265E90	not started		inline copy		
+002663F8	2560	unknownSlot10__14cFE3DCharacteri	fe/fe3dcharacter	not started		real code		
+00267EA0	40	func_00267EA0	fe/fe3dcharacter	not started		destructor copy		
+00267EC8	64	func_00267EC8	fe/fe3dcharacter	not started		type info		
+00267F08	16	func_00267F08	fe/fe3dcharacter	not started		real code		
+00267F18	64	func_00267F18	fe/fe3dcharacter	not started		inline copy		
+00268308	952	func_00268308__11cFE3DDialog	_Unknown/tu_00268940	partial	92.9		w13	w13-onsplit
+00269338	80	__tf11cFE3DWGroup	_Unknown/tu_00268940	not started		type info		
+002693C0	48	func_002693C0	_Unknown/tu_00269388	not started		inline copy		
+00269448	48	func_00269448	_Unknown/tu_00269388	not started		inline copy		
+002694D0	56	func_002694D0	_Unknown/tu_00269388	not started		inline copy		
+00269588	64	__tf13cListOperator	_Unknown/tu_00269388	not started		type info		
+002698E8	48	func_002698E8	_Unknown/tu_00269388	not started		inline copy		
+00269968	48	func_00269968	_Unknown/tu_00269388	not started		inline copy		
+002699E8	56	func_002699E8	_Unknown/tu_00269388	not started		inline copy		
+0026CD98	48	func_0026CD98	fe/fe3danim	not started		inline copy		
+0026D250	16	func_0026D250	_Unknown/tu_0026D1C0	not started		real code		
+0026D260	232	func_0026D260	_Unknown/tu_0026D1C0	not started		static initialiser		
+0026D358	32	func_0026D358	_Unknown/tu_0026D1C0	not started		destructor copy		
+0026D378	64	func_0026D378	_Unknown/tu_0026D1C0	not started		inline copy		
+0026EC40	920	unknownSlot36__9cFE3DMenuP8t3VectorT1	fe/fe3dmenu	partial	99.6			b8406d35
+0026FA70	48	func_0026FA70	fe/fe3dmenu	not started		inline copy		
+0026FAA0	80	func_0026FAA0	_Unknown/tu_0026FAA0	not started		type info		
+0026FAF0	8	func_0026FAF0	_Unknown/tu_0026FAA0	not started		destructor copy		
+0026FB80	48	func_0026FB80	_Unknown/tu_0026FAA0	not started		inline copy		
+0026FBB0	80	func_0026FBB0	_Unknown/tu_0026FAA0	not started		type info		
+0026FC00	8	func_0026FC00	_Unknown/tu_0026FAA0	not started		destructor copy		
+0026FC08	8	func_0026FC08	_Unknown/tu_0026FAA0	not started		destructor copy		
+0026FC10	48	func_0026FC10	_Unknown/tu_0026FAA0	not started		inline copy		
+0026FC40	80	func_0026FC40	_Unknown/tu_0026FAA0	not started		type info		
+0026FC90	8	func_0026FC90	_Unknown/tu_0026FAA0	not started		destructor copy		
+0026FC98	48	func_0026FC98	_Unknown/tu_0026FAA0	not started		inline copy		
+0026FCC8	80	func_0026FCC8	_Unknown/tu_0026FAA0	not started		type info		
+0026FD18	8	func_0026FD18	_Unknown/tu_0026FAA0	not started		destructor copy		
+0026FD20	40	func_0026FD20	_Unknown/tu_0026FAA0	not started		destructor copy		
+0026FD48	64	func_0026FD48	_Unknown/tu_0026FAA0	not started		type info		
+0026FDC8	56	func_0026FDC8	_Unknown/tu_0026FAA0	not started		inline copy		
+0026FE00	80	func_0026FE00	_Unknown/tu_0026FAA0	not started		type info		
+0026FFD0	56	func_0026FFD0	_Unknown/tu_0026FE50	not started		static initialiser		
+00270008	48	func_00270008	_Unknown/tu_0026FE50	not started		inline copy		
+00270038	80	func_00270038	_Unknown/tu_00270038	not started		type info		
+00270088	8	func_00270088	_Unknown/tu_00270038	not started		destructor copy		
+00270090	48	func_00270090	_Unknown/tu_00270038	not started		inline copy		
+002700C0	80	func_002700C0	_Unknown/tu_00270038	not started		type info		
+00270110	8	func_00270110	_Unknown/tu_00270038	not started		destructor copy		
+00270118	56	func_00270118	_Unknown/tu_00270038	not started		inline copy		
+00270150	80	func_00270150	_Unknown/tu_00270038	not started		type info		
+002701A0	8	func_002701A0	_Unknown/tu_00270038	not started		destructor copy		
+00270238	40	func_00270238	_Unknown/tu_00270038	not started		destructor copy		
+00270260	64	func_00270260	_Unknown/tu_00270038	not started		type info		
+002702A0	64	func_002702A0	_Unknown/tu_00270038	not started		inline copy		
+00271140	168	func_00271140	_Unknown/tu_00270328	not started		static initialiser		
+002712A0	64	func_002712A0	_Unknown/tu_00271238	not started		inline copy		
+002719C0	1848	func_002719C0__10cFE3DStateiP11cFE3DWidget	fe/fe3dstate	partial	93.5		w13	w13-onsplit
+002720F8	7712	func_002720F8__10cFE3DStateiii	fe/fe3dstate	partial	96.3			b8406d35
+00274000	264	func_00274000__10cFE3DStateP11cFE3DWidget	fe/fe3dstate	partial	99.7			b8406d35
+00274DF0	208	func_00274DF0__10cFE3DStateP10cFE3DState	fe/fe3dstate	partial	71.3			b8406d35
+00275148	800	func_00275148__10cFE3DState	fe/fe3dstate	partial	99.3		-	land/early-2
+002755E8	376	func_002755E8__10cFE3DStatef	fe/fe3dstate	partial	98.4			b8406d35
+00275D68	80	__tf13cFE3DTextIcon	fe/fe3dstate	not started		type info		
+00275DE0	80	__tf15cFE3DWTextEntry	fe/fe3dstate	not started		type info		
+00275E30	8	func_00275E30	fe/fe3dstate	not started		tiny		
+00275E38	80	func_00275E38	fe/fe3dstate	not started		inline copy		
+00275E88	80	func_00275E88	fe/fe3dstate	not started		inline copy		
+00275ED8	80	func_00275ED8	fe/fe3dstate	not started		inline copy		
+00275F28	96	func_00275F28	fe/fe3dstate	not started		inline copy		
+00275F88	96	func_00275F88	fe/fe3dstate	not started		inline copy		
+00275FE8	200	func_00275FE8	fe/fe3dstate	not started		inline copy		
+002760B0	216	func_002760B0	fe/fe3dstate	not started		inline copy		
+00276188	56	func_00276188	fe/fe3dstate	not started		inline copy		
+002761C0	48	func_002761C0	fe/fe3dstate	not started		inline copy		
+002761F0	120	func_002761F0	fe/fe3dstate	not started		inline copy		
+00276268	120	func_00276268	fe/fe3dstate	not started		inline copy		
+002762E0	8	func_002762E0__11cFE3DWGroupP9cListNode	fe/fe3dstate	not started		real code		
+002762E8	80	func_002762E8	fe/fe3dstate	not started		inline copy		
+00276338	80	func_00276338	fe/fe3dstate	not started		type info		
+00276388	8	func_00276388	fe/fe3dstate	not started		destructor copy		
+00276390	8	func_00276390	fe/fe3dstate	not started		destructor copy		
+00276398	8	func_00276398	fe/fe3dstate	not started		destructor copy		
+00276530	8	func_00276530	fe/fe3dstate	not started		destructor copy		
+00276538	8	func_00276538	fe/fe3dstate	not started		destructor copy		
+00276540	8	func_00276540	fe/fe3dstate	not started		destructor copy		
+00276548	8	func_00276548	fe/fe3dstate	not started		destructor copy		
+00276550	8	func_00276550	fe/fe3dstate	not started		destructor copy		
+00276558	8	func_00276558	fe/fe3dstate	not started		destructor copy		
+00276560	8	func_00276560	fe/fe3dstate	not started		destructor copy		
+00276568	40	func_00276568	fe/fe3dstate	not started		destructor copy		
+00276590	64	func_00276590	fe/fe3dstate	not started		inline copy		
+002765D0	232	func_002765D0	fe/fe3dstate	not started		inline copy		
+002766B8	80	func_002766B8	_Unknown/tu_002766B8	not started		type info		
+00276708	64	func_00276708	_Unknown/tu_002766B8	not started		inline copy		
+00276748	80	func_00276748	_Unknown/tu_002766B8	not started		type info		
+00276798	48	func_00276798	_Unknown/tu_002766B8	not started		inline copy		
+002767C8	80	func_002767C8	_Unknown/tu_002766B8	not started		type info		
+00276818	48	func_00276818	_Unknown/tu_002766B8	not started		inline copy		
+00276848	80	func_00276848	_Unknown/tu_002766B8	not started		type info		
+00276898	48	func_00276898	_Unknown/tu_002766B8	not started		inline copy		
+002768C8	80	func_002768C8	_Unknown/tu_002766B8	not started		type info		
+00276918	48	func_00276918	_Unknown/tu_002766B8	not started		inline copy		
+00276948	80	func_00276948	_Unknown/tu_002766B8	not started		type info		
+00276998	56	func_00276998	_Unknown/tu_002766B8	not started		inline copy		
+002769D0	80	func_002769D0	_Unknown/tu_002766B8	not started		type info		
+00276A20	48	func_00276A20	_Unknown/tu_002766B8	not started		inline copy		
+00276A50	80	func_00276A50	_Unknown/tu_002766B8	not started		type info		
+00276AA0	48	func_00276AA0	_Unknown/tu_002766B8	not started		inline copy		
+00276AD0	80	func_00276AD0	_Unknown/tu_002766B8	not started		type info		
+00276B20	56	func_00276B20	_Unknown/tu_002766B8	not started		inline copy		
+00276B58	80	func_00276B58	_Unknown/tu_002766B8	not started		type info		
+00276BA8	64	func_00276BA8	_Unknown/tu_002766B8	not started		type info		
+00276E28	6000	func_00276460__25cFE3DStateCharacterSelect	fe/fe3dstates_character	partial	89.1		w04	w04-screens
+00279E30	144	func_002764A0__25cFE3DStateCharacterAccept	fe/fe3dstates_character	partial	88.1			b8406d35
+0027A5B8	13984	func_00276460__19cFE3DStateTrickBook	fe/fe3dstates_character	partial	99.4		w04	w04-screens
+0027E918	3304	func_0027E918__22cFE3DStateRiderProfile	fe/fe3dstates_character	partial	98.8			b8406d35
+00285230	26424	func_00285230__22cFE3DStateRiderProfile	fe/fe3dstates_character	partial	99.0			b8406d35
+0028BF08	544	func_00274DF0__22cFE3DStateRiderProfileP10cFE3DState	fe/fe3dstates_character	partial	97.4			b8406d35
+0028C718	3392	func_00276460__21cFE3DStateCustomBoard	fe/fe3dstates_character	partial	95.2		w04	w04-screens
+0028DF58	168	_GLOBAL_$I$func_00274F18__25cFE3DStateCharacterSelect	fe/fe3dstates_character	not started		static initialiser		
+0028E000	8	func_0028E000	fe/fe3dstates_character	not started		tiny		
+0028E008	8	func_0028E008	fe/fe3dstates_character	not started		tiny		
+0028E010	8	func_0028E010	fe/fe3dstates_character	not started		tiny		
+0028E018	8	func_0028E018	fe/fe3dstates_character	not started		tiny		
+0028E028	24	func_0028E028	fe/fe3dstates_character	not started		inline copy		
+0028E040	80	func_0028E040	fe/fe3dstates_character	not started		type info		
+0028E090	8	func_0028E090	fe/fe3dstates_character	not started		tiny		
+0028E098	8	func_0028E098	fe/fe3dstates_character	not started		tiny		
+0028E0A0	24	func_0028E0A0	fe/fe3dstates_character	not started		inline copy		
+0028E0B8	80	func_0028E0B8	fe/fe3dstates_character	not started		type info		
+0028E638	8	func_0028E638	fe/fe3dstates_character	not started		tiny		
+0028E640	80	func_0028E640	fe/fe3dstates_character	not started		inline copy		
+0028E690	80	func_0028E690	fe/fe3dstates_character	not started		inline copy		
+0028E6E0	80	func_0028E6E0	fe/fe3dstates_character	not started		inline copy		
+0028E730	96	func_0028E730	fe/fe3dstates_character	not started		inline copy		
+0028E790	96	func_0028E790	fe/fe3dstates_character	not started		inline copy		
+0028E7F0	200	func_0028E7F0	fe/fe3dstates_character	not started		inline copy		
+0028E8B8	216	func_0028E8B8	fe/fe3dstates_character	not started		inline copy		
+0028E990	56	func_0028E990	fe/fe3dstates_character	not started		inline copy		
+0028E9C8	48	func_0028E9C8	fe/fe3dstates_character	not started		inline copy		
+0028E9F8	120	func_0028E9F8	fe/fe3dstates_character	not started		inline copy		
+0028EA70	120	func_0028EA70	fe/fe3dstates_character	not started		inline copy		
+0028EAE8	8	func_0028EAE8	fe/fe3dstates_character	not started		real code		
+0028EAF0	80	func_0028EAF0	fe/fe3dstates_character	not started		inline copy		
+0028EB40	80	func_0028EB40	_Unknown/tu_0028EB40	not started		type info		
+0028EB90	8	func_0028EB90	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EB98	8	func_0028EB98	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBA0	8	func_0028EBA0	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBA8	8	func_0028EBA8	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBB0	8	func_0028EBB0	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBB8	8	func_0028EBB8	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBC0	8	func_0028EBC0	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBC8	8	func_0028EBC8	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBD0	8	func_0028EBD0	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBD8	8	func_0028EBD8	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EBE0	40	func_0028EBE0	_Unknown/tu_0028EB40	not started		destructor copy		
+0028EC08	64	func_0028EC08	_Unknown/tu_0028EB40	not started		inline copy		
+0028EC48	232	func_0028EC48	_Unknown/tu_0028EB40	not started		inline copy		
+0028ED30	80	func_0028ED30	_Unknown/tu_0028EB40	not started		type info		
+0028ED80	64	func_0028ED80	_Unknown/tu_0028EB40	not started		inline copy		
+0028EDC0	80	func_0028EDC0	_Unknown/tu_0028EB40	not started		type info		
+0028EE10	48	func_0028EE10	_Unknown/tu_0028EB40	not started		inline copy		
+0028EE40	80	func_0028EE40	_Unknown/tu_0028EB40	not started		type info		
+0028EE90	48	func_0028EE90	_Unknown/tu_0028EB40	not started		inline copy		
+0028EEC0	80	func_0028EEC0	_Unknown/tu_0028EB40	not started		type info		
+0028EF10	48	func_0028EF10	_Unknown/tu_0028EB40	not started		inline copy		
+0028EF40	80	func_0028EF40	_Unknown/tu_0028EB40	not started		type info		
+0028EF90	48	func_0028EF90	_Unknown/tu_0028EB40	not started		inline copy		
+0028EFC0	80	func_0028EFC0	_Unknown/tu_0028EB40	not started		type info		
+0028F010	56	func_0028F010	_Unknown/tu_0028EB40	not started		inline copy		
+0028F048	80	func_0028F048	_Unknown/tu_0028EB40	not started		type info		
+0028F098	48	func_0028F098	_Unknown/tu_0028EB40	not started		inline copy		
+0028F0C8	80	func_0028F0C8	_Unknown/tu_0028EB40	not started		type info		
+0028F118	48	func_0028F118	_Unknown/tu_0028EB40	not started		inline copy		
+0028F148	80	func_0028F148	_Unknown/tu_0028EB40	not started		type info		
+0028F198	56	func_0028F198	_Unknown/tu_0028EB40	not started		inline copy		
+0028F1D0	80	func_0028F1D0	_Unknown/tu_0028EB40	not started		type info		
+0028F220	64	func_0028F220	_Unknown/tu_0028EB40	not started		type info		
+002912E8	360	callbackReadEnd__17cFEStateMCOverlay	fe/fe3dstatemcoverlay	partial	94.4			b8406d35
+00291E00	1464	func_00291E00__17cFEStateMCOverlayPCUsii	fe/fe3dstatemcoverlay	partial	97.2		-	land/early-2
+00292810	176	func_00292810__17cFEStateMCOverlayPCUs	fe/fe3dstatemcoverlay	partial	88.4			b8406d35
+00293388	8	func_00293388	_Unknown/tu_00293388	not started		real code		
+00293E10	10848	func_00276460__20cFE3DStateDVDContent	fe/fe3dstates_title	partial	98.9		-	land/early-2
+00296870	2312	func_00296870__20cFE3DStateDVDContenti	fe/fe3dstates_title	partial	99.7		-	land/early-2
+00297178	3624	func_00297178__20cFE3DStateDVDContent	fe/fe3dstates_title	partial	99.9			b8406d35
+00297FA0	968	func_00297FA0__20cFE3DStateDVDContent	fe/fe3dstates_title	partial	93.8			b8406d35
+00298368	856	func_00298368__20cFE3DStateDVDContent	fe/fe3dstates_title	partial	89.7			b8406d35
+0029BAA0	240	func_0029BAA0__18cFE3DStateVenueSel	fe/fe3dstates_title	partial	97.0			b8406d35
+0029C370	3936	func_00276460__18cFE3DStateUserName	fe/fe3dstates_title	partial	99.8			b8406d35
+0029D2D0	280	func_00274DF0__18cFE3DStateUserNameP10cFE3DState	fe/fe3dstates_title	partial	92.5			b8406d35
+0029D730	8	func_0029D730	fe/fe3dstates_title	not started		tiny		
+0029D738	8	func_0029D738	fe/fe3dstates_title	not started		tiny		
+0029D740	24	func_0029D740	fe/fe3dstates_title	not started		inline copy		
+0029D758	80	func_0029D758	fe/fe3dstates_title	not started		type info		
+0029DCF8	8	func_0029DCF8	fe/fe3dstates_title	not started		tiny		
+0029DD00	80	func_0029DD00	fe/fe3dstates_title	not started		inline copy		
+0029DD50	80	func_0029DD50	fe/fe3dstates_title	not started		inline copy		
+0029DDA0	80	func_0029DDA0	fe/fe3dstates_title	not started		inline copy		
+0029DDF0	96	func_0029DDF0	fe/fe3dstates_title	not started		inline copy		
+0029DE50	96	func_0029DE50	fe/fe3dstates_title	not started		inline copy		
+0029DEB0	200	func_0029DEB0	fe/fe3dstates_title	not started		inline copy		
+0029DF78	216	func_0029DF78	fe/fe3dstates_title	not started		inline copy		
+0029E050	56	func_0029E050	fe/fe3dstates_title	not started		inline copy		
+0029E088	48	func_0029E088	fe/fe3dstates_title	not started		inline copy		
+0029E0B8	120	func_0029E0B8	fe/fe3dstates_title	not started		inline copy		
+0029E130	120	func_0029E130	fe/fe3dstates_title	not started		inline copy		
+0029E1A8	8	func_0029E1A8	fe/fe3dstates_title	not started		real code		
+0029E1B0	80	func_0029E1B0	fe/fe3dstates_title	not started		inline copy		
+0029E200	80	func_0029E200	_Unknown/tu_0029E200	not started		type info		
+0029E250	8	func_0029E250	_Unknown/tu_0029E200	not started		destructor copy		
+0029E258	8	func_0029E258	_Unknown/tu_0029E200	not started		destructor copy		
+0029E260	8	func_0029E260	_Unknown/tu_0029E200	not started		destructor copy		
+0029E268	8	func_0029E268	_Unknown/tu_0029E200	not started		destructor copy		
+0029E270	8	func_0029E270	_Unknown/tu_0029E200	not started		destructor copy		
+0029E278	8	func_0029E278	_Unknown/tu_0029E200	not started		destructor copy		
+0029E280	8	func_0029E280	_Unknown/tu_0029E200	not started		destructor copy		
+0029E288	8	func_0029E288	_Unknown/tu_0029E200	not started		destructor copy		
+0029E290	8	func_0029E290	_Unknown/tu_0029E200	not started		destructor copy		
+0029E298	8	func_0029E298	_Unknown/tu_0029E200	not started		destructor copy		
+0029E2A0	40	func_0029E2A0	_Unknown/tu_0029E200	not started		destructor copy		
+0029E2C8	64	func_0029E2C8	_Unknown/tu_0029E200	not started		inline copy		
+0029E308	232	func_0029E308	_Unknown/tu_0029E200	not started		inline copy		
+0029E3F0	80	func_0029E3F0	_Unknown/tu_0029E200	not started		type info		
+0029E440	64	func_0029E440	_Unknown/tu_0029E200	not started		inline copy		
+0029E480	80	func_0029E480	_Unknown/tu_0029E200	not started		type info		
+0029E4D0	48	func_0029E4D0	_Unknown/tu_0029E200	not started		inline copy		
+0029E500	80	func_0029E500	_Unknown/tu_0029E200	not started		type info		
+0029E550	48	func_0029E550	_Unknown/tu_0029E200	not started		inline copy		
+0029E580	80	func_0029E580	_Unknown/tu_0029E200	not started		type info		
+0029E5D0	48	func_0029E5D0	_Unknown/tu_0029E200	not started		inline copy		
+0029E600	80	func_0029E600	_Unknown/tu_0029E200	not started		type info		
+0029E650	48	func_0029E650	_Unknown/tu_0029E200	not started		inline copy		
+0029E680	80	func_0029E680	_Unknown/tu_0029E200	not started		type info		
+0029E6D0	56	func_0029E6D0	_Unknown/tu_0029E200	not started		inline copy		
+0029E708	80	func_0029E708	_Unknown/tu_0029E200	not started		type info		
+0029E758	48	func_0029E758	_Unknown/tu_0029E200	not started		inline copy		
+0029E788	80	func_0029E788	_Unknown/tu_0029E200	not started		type info		
+0029E7D8	48	func_0029E7D8	_Unknown/tu_0029E200	not started		inline copy		
+0029E808	80	func_0029E808	_Unknown/tu_0029E200	not started		type info		
+0029E858	56	func_0029E858	_Unknown/tu_0029E200	not started		inline copy		
+0029E890	80	func_0029E890	_Unknown/tu_0029E200	not started		type info		
+0029E8E0	64	func_0029E8E0	_Unknown/tu_0029E200	not started		type info		
+0029EE30	288	func_0029EE30__17cFE3DStateOptions	fe/fe3dstates_options	partial	96.4			b8406d35
+0029F5F0	304	func_0029F5F0__17cFE3DStateOptions	fe/fe3dstates_options	partial	94.4			b8406d35
+002A36E8	7400	func_002A36E8__17cFE3DStateOptions	fe/fe3dstates_options	partial	99.0			b8406d35
+002A7FD8	936	func_002A7FD8__17cFE3DStateOptions	fe/fe3dstates_options	partial	92.1			b8406d35
+002A8A30	2008	func_00276460__17cFE3DStateOptions	fe/fe3dstates_options	partial	99.7			b8406d35
+002AABC0	8	func_002AABC0	fe/fe3dstates_options	not started		tiny		
+002AABC8	8	func_002AABC8	fe/fe3dstates_options	not started		tiny		
+002AABD0	24	func_002AABD0	fe/fe3dstates_options	not started		inline copy		
+002AABE8	80	func_002AABE8	fe/fe3dstates_options	not started		type info		
+002AAC38	8	func_002AAC38	fe/fe3dstates_options	not started		tiny		
+002AAC40	80	func_002AAC40	fe/fe3dstates_options	not started		inline copy		
+002AAC90	80	func_002AAC90	fe/fe3dstates_options	not started		inline copy		
+002AACE0	80	func_002AACE0	fe/fe3dstates_options	not started		inline copy		
+002AAD30	96	func_002AAD30	fe/fe3dstates_options	not started		inline copy		
+002AAD90	96	func_002AAD90	fe/fe3dstates_options	not started		inline copy		
+002AADF0	200	func_002AADF0	fe/fe3dstates_options	not started		inline copy		
+002AAEB8	216	func_002AAEB8	fe/fe3dstates_options	not started		inline copy		
+002AAF90	56	func_002AAF90	fe/fe3dstates_options	not started		inline copy		
+002AAFC8	48	func_002AAFC8	fe/fe3dstates_options	not started		inline copy		
+002AAFF8	120	func_002AAFF8	fe/fe3dstates_options	not started		inline copy		
+002AB070	120	func_002AB070	fe/fe3dstates_options	not started		inline copy		
+002AB0E8	8	func_002AB0E8	fe/fe3dstates_options	not started		real code		
+002AB0F0	80	func_002AB0F0	fe/fe3dstates_options	not started		inline copy		
+002AB140	80	func_002AB140	fe/fe3dstates_options	not started		type info		
+002AB190	8	func_002AB190	fe/fe3dstates_options	not started		destructor copy		
+002AB198	8	func_002AB198	fe/fe3dstates_options	not started		destructor copy		
+002AB1A0	8	func_002AB1A0	fe/fe3dstates_options	not started		destructor copy		
+002AB1A8	8	func_002AB1A8	fe/fe3dstates_options	not started		destructor copy		
+002AB1B0	8	func_002AB1B0	fe/fe3dstates_options	not started		destructor copy		
+002AB1B8	8	func_002AB1B8	fe/fe3dstates_options	not started		destructor copy		
+002AB1C0	8	func_002AB1C0	fe/fe3dstates_options	not started		destructor copy		
+002AB1C8	8	func_002AB1C8	fe/fe3dstates_options	not started		destructor copy		
+002AB1D0	8	func_002AB1D0	fe/fe3dstates_options	not started		destructor copy		
+002AB1D8	8	func_002AB1D8	fe/fe3dstates_options	not started		destructor copy		
+002AB1E0	40	func_002AB1E0	fe/fe3dstates_options	not started		destructor copy		
+002AB208	64	func_002AB208	fe/fe3dstates_options	not started		inline copy		
+002AB248	232	func_002AB248	fe/fe3dstates_options	not started		inline copy		
+002AB330	80	func_002AB330	fe/fe3dstates_options	not started		type info		
+002AB380	64	func_002AB380	fe/fe3dstates_options	not started		inline copy		
+002AB3C0	80	func_002AB3C0	fe/fe3dstates_options	not started		type info		
+002AB410	48	func_002AB410	fe/fe3dstates_options	not started		inline copy		
+002AB440	80	func_002AB440	fe/fe3dstates_options	not started		type info		
+002AB490	48	func_002AB490	fe/fe3dstates_options	not started		inline copy		
+002AB4C0	80	func_002AB4C0	fe/fe3dstates_options	not started		type info		
+002AB510	48	func_002AB510	fe/fe3dstates_options	not started		inline copy		
+002AB540	80	func_002AB540	fe/fe3dstates_options	not started		type info		
+002AB590	48	func_002AB590	fe/fe3dstates_options	not started		inline copy		
+002AB5C0	80	func_002AB5C0	fe/fe3dstates_options	not started		type info		
+002AB610	56	func_002AB610	fe/fe3dstates_options	not started		inline copy		
+002AB648	80	func_002AB648	fe/fe3dstates_options	not started		type info		
+002AB698	48	func_002AB698	fe/fe3dstates_options	not started		inline copy		
+002AB6C8	80	func_002AB6C8	fe/fe3dstates_options	not started		type info		
+002AB718	48	func_002AB718	fe/fe3dstates_options	not started		inline copy		
+002AB748	80	func_002AB748	fe/fe3dstates_options	not started		type info		
+002AB798	56	func_002AB798	fe/fe3dstates_options	not started		inline copy		
+002AB7D0	80	func_002AB7D0	fe/fe3dstates_options	not started		type info		
+002AB820	64	func_002AB820	fe/fe3dstates_options	not started		type info		
+002AC860	8	func_002AC860	ui/uidef	not started		destructor copy		
+002AC868	8	func_002AC868	ui/uidef	not started		destructor copy		
+002AC870	8	func_002AC870	ui/uidef	not started		destructor copy		
+002AC8F8	8	func_002AC8F8	ui/uidef	not started		destructor copy		
+002AC980	8	func_002AC980	ui/uidef	not started		destructor copy		
+002ACA10	8	func_002ACA10	ui/uidef	not started		destructor copy		
+002ACA88	32	func_002ACA88__10cFE3DThingRC8t3Vector	ui/uidef	partial	98.5			b8406d35
+002ACE58	32	func_002ACE58	ui/uidef	not started		destructor copy		
+002AD020	40	func_002AD020	ui/uidef	not started		destructor copy		
+002AD088	64	func_002AD088	ui/uidef	not started		inline copy		
+002ADCB8	48	func_002ADCB8	_Unknown/tu_002AD250	not started		inline copy		
+002AF5C0	768	unknownSlot36__11cFE3DWEntryP8t3VectorT1	fe/fe3dwidgets	partial	98.9			b8406d35
+002B0850	832	unknownSlot28__15cFE3DWNameEntryPCi	fe/fe3dwidgets	partial	98.1		w14	w14-onsplit
+002B1770	648	unknownSlot11__18cFE3DWColouredText	fe/fe3dwidgets	partial	99.2		w14	w14-onsplit
+002B5130	32	func_002B5130	fe/fe3dwidgets	not started		destructor copy		
+002B5150	24	func_002B5150	fe/fe3dwidgets	not started		inline copy		
+002B5168	24	func_002B5168	fe/fe3dwidgets	not started		inline copy		
+002B5180	64	func_002B5180	fe/fe3dwidgets	not started		inline copy		
+002B51C0	24	func_002B51C0	fe/fe3dwidgets	not started		inline copy		
+002B6978	56	func_002B6978	_Unknown/tu_002B51D8	not started		inline copy		
+002B69B0	80	func_002B69B0	_Unknown/tu_002B69B0	not started		type info		
+002B6A00	8	func_002B6A00	_Unknown/tu_002B69B0	not started		destructor copy		
+002B6A08	40	func_002B6A08	_Unknown/tu_002B69B0	not started		destructor copy		
+002B6A30	64	func_002B6A30	_Unknown/tu_002B69B0	not started		type info		
+002B6A70	48	func_002B6A70	_Unknown/tu_002B69B0	not started		inline copy		
+002B6AA0	64	func_002B6AA0	_Unknown/tu_002B69B0	not started		inline copy		
+002B7550	32	func_002B7550__24CDeci2CopydataCommDriverP12tDeci2Packet	_Unknown/tu_002B71D0	partial	99.5			b8406d35
+002B7590	368	CDeci2CopyDataDriver__DeciHandler	_Unknown/tu_002B71D0	partial	90.3			b8406d35
+002B79A0	88	func_002B79A0	_Unknown/tu_002B71D0	not started		real code		
+002B79F8	16	func_002B79F8	_Unknown/tu_002B79F8	not started		real code		
+002B7A08	264	func_002B7A08	_Unknown/tu_002B79F8	partial	92.2		w15	w15-onsplit
+002B7B78	104	func_002B7B78	_Unknown/tu_002B79F8	partial	98.5		w15	w15-onsplit
+002B7C50	224	func_002B7C50	_Unknown/tu_002B79F8	partial	95.4		w15	w15-onsplit
+002B99F8	272	func_002B99F8__7CStringR7CStringb	_Unknown/tu_002B7F58	partial	89.2			b8406d35
+002B9F90	8	func_002B9F90	_Unknown/tu_002B7F58	not started		tiny		
+002BA290	376	func_002BA290__15cPS2VideoPlayerP5tMpegPUc	_Unknown/tu_002B9FD8	partial	85.1			b8406d35
+002BAC00	64	func_002BAC00	_Unknown/tu_002BAB58	not started		static initialiser		
+002BAC40	56	func_002BAC40	_Unknown/tu_002BAB58	not started		real code		
+002BB370	192	iSPCHBank_GetSampleTimeInQueue	lib/spch/spchbank	partial	96.6		w16	w16-spch-rest
+002BB4F0	288	SPCH_AddBank	lib/spch/spchbank	partial	94.9		w16	w16-spch-rest
+002BB8D8	376	iSPCH_FindEventSlot	lib/spch/spchevnt	partial	92.9			b8406d35
+002BBA80	632	iSPCH_AddEvent	lib/spch/spchevnt	partial	94.8		-	land/early-2
+002BC5E0	288	SPCH_Choose	lib/spch/spchevnt	partial	99.5		w16	w16-spch-rest
+002BD078	288	iSPCH_SentenceGetChoices	lib/spch/spchpick	partial	84.6		w16	w16-spch-rest
+002BD6A8	240	iSPCH_SentenceMakeChoice	lib/spch/spchpick	partial	97.1		w16	w16-spch-rest
+002BDE40	768	iSPCH_ChooseSentence	lib/spch/spchpick	partial	94.9		-	land/early-2
+002C00D0	952	PATHI_calcwaitbeat__FP12PATHFINDNODET0Pi	_Unknown/tu_002BECA0	partial	98.4			b8406d35
+002C0488	1040	PATHI_servicetask__Fv	_Unknown/tu_002BECA0	partial	97.1			b8406d35
+002C0B08	424	PATH_addmapfile__FPc	_Unknown/tu_002BECA0	partial	95.7		w06	w06-open
+002C15C8	712	PATH_event__Fisi	_Unknown/tu_002BECA0	partial	99.3		w13	w13-next
+002C1A38	352	PATH_destroy__Fi	_Unknown/tu_002BECA0	partial	97.2			b8406d35
+002C2088	656	func_002C2088	_Unknown/tu_002C2088	partial	96.5		w16	w16-spch-rest
+002C2318	528	UnpackStreamingShape	_Unknown/tu_002C2088	partial	91.5		w16	w16-spch-rest
+002C3540	496	func_002C3540	_Unknown/tu_002C34D8	partial	99.0		w16	w16-spch-rest
+002C3730	3400	HUFF_decompress__FPCvPvi	_Unknown/tu_002C3730	partial	96.4			b8406d35
+002C45E0	776	output_number__FPPUsdiiiiPCUs	realcore/std/cmn/ustrspf	partial	97.7			b8406d35
+002C5160	408	func_002C5160__FP17cUnknownTextTablei	realcore/std/cmn/locale	partial	96.1			b8406d35
+002C8938	312	FILE_loadpackz	realcore/file/cmn/loadpack	partial	96.2			b8406d35
+002C8A90	312	FILE_loadpackatz	realcore/file/cmn/loadpack	partial	94.9			b8406d35
+002C9E20	656	CDVD_readstep	realcore/file/ps2/cdvd	partial	97.9		w15	w15-partials
+002CBDC0	592	BIG_locateentryz	realcore/file/cmn/locatbig	partial	92.1		w15	w15-partials
+002CD620	144	func_002CD620	mem/memclass	partial	97.2			b8406d35
+002CD6B0	136	func_002CD6B0	mem/memclass	partial	97.1			b8406d35
+002CD738	88	MEM_totalunused	mem/memclass	partial	95.5			b8406d35
+002CE1F4	0	func_002CE1F4	realcore/system/cmn/memcopy	not started		label		
+002CF648	336	REAL__inittimer	realcore/system/ps2/inittmr	partial	96.0			b8406d35
+002D05A0	248	SNDSYSI_timerservice__Fi	snd/cmn/sserver	partial	91.3			b8406d35
+002D0B98	568	SNDMEMI_allocz__Fi	snd/cmn/smemman	partial	89.8			b8406d35
+002D1AB8	184	SNDSTRMI_framescallback	snd/cmn/sst	partial	97.8		-	land/early-2
+002D1E88	520	SNDSTRMI_parsedata	snd/cmn/sst	partial	95.3		-	land/early-2
+002D2178	248	SNDSTRMI_isheld	snd/cmn/sst	partial	81.3			b8406d35
+002D24E0	584	SNDSTRMI_create	snd/cmn/sst	partial	83.4			b8406d35
+002D3548	176	SNDI_fxrestore	snd/cmn/seffect	partial	96.8			b8406d35
+002D5E18	664	SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS	snd/cmn/stagpat	partial	98.7			b8406d35
+002D6618	656	func_002D6618	_Unknown/tu_002D65F0	partial	91.3		w06	w06-open
+002D8E78	936	DTSENC_init	snd/ps2/dtsencoder	partial	90.8			b8406d35
+002D9E90	288	DTSENC_transform7	snd/ps2/dtsencoder	partial	94.4			b8406d35
+002DAD58	400	SNDPLATFORM_outputcaps__Fv	snd/ps2/snddrv	partial	53.9			b8406d35
+002DB738	896	SNDDRV_initpacketbuffer	snd/ps2/snddrv	partial	98.3			b8406d35
+002DBC10	1504	SNDPLATFORM_init__Fv	snd/ps2/snddrv	partial	98.3			b8406d35
+002DD560	1072	SNDPLATFORM_set3dpos__Fi	snd/ps2/snddrv	partial	99.5			b8406d35
+002DE108	336	SNDDRV_queuetransfer	snd/ps2/snddrv	partial	87.9			b8406d35
+002DE3B8	96	SNDDRV_transferdone	snd/ps2/snddrv	partial	82.6			b8406d35
+002DE640	520	SNDPLATFORM_memalloc	snd/ps2/snddrv	partial	69.3			b8406d35
+002DED8C	0	func_002DED8C	_Unknown/tu_002DECAC	not started		label		
+002DEF00	232	SNDI_validrendermode__FPiP15SNDIPATCHHEADER	snd/cmn/srender	partial	97.2			b8406d35
+002DF278	312	SNDPKTPLAY_create	snd/cmn/spktplay	partial	68.7			b8406d35
+002DF3B0	840	SNDPKTPLAY_start	snd/cmn/spktplay	partial	98.6			b8406d35
+002DF6F8	328	SNDPKTPLAY_submit	snd/cmn/spktplay	partial	78.3		-	land/early-2
+002DF9B8	592	SNDPKTPLAYI_get__FiiPiT2	snd/cmn/spktplay	partial	99.3			b8406d35
+002E0C90	864	func_002E0C90	_Unknown/tu_002E00E0	partial	92.3			b8406d35
+002E1078	184	MIX_setpitch	snd/mix/smixptch	partial	92.3			b8406d35
+002E28FC	0	func_002E28FC	_Unknown/tu_002E1D80	not started		label		
+002E3A78	0	func_002E3A78	_Unknown/tu_002E3A5C	not started		label		
+002E45A0	296	func_002E45A0	_Unknown/tu_002E4510	partial	84.8			b8406d35
+002E4B0C	0	func_002E4B0C	_Unknown/tu_002E4510	not started		label		
+002E55B0	160	sceGsResetPath	sce/libgraph/graph002	not started		SDK		
+002E5650	144	sceGsSyncPath	_Unknown/tu_002E5650	not started		SDK		
+002E56E0	272	sceGsResetGraph	sce/libgraph/graph001	not started		SDK		
+002E57F0	16	sceGsGetGParam	sce/libgraph/graph001	not started		SDK		
+002E5800	56	memclr	sce/libdma/libdma	not started		SDK		
+002E5838	40	sceDmaGetChan	sce/libdma/libdma	not started		SDK		
+002E5860	224	sceDmaReset	sce/libdma/libdma	not started		SDK		
+002E5940	16	func_002E5940	sce/libdma/libdma	not started		SDK		
+002E5950	472	sceDmaPutEnv	sce/libdma/libdma	not started		SDK		
+002E5B28	56	func_002E5B28	sce/libdma/libdma	not started		SDK		
+002E5B60	40	func_002E5B60	sce/libdma/libdma	not started		SDK		
+002E5B88	216	func_002E5B88	sce/libdma/libdma	not started		SDK		
+002E5C60	232	func_002E5C60	sce/libdma/libdma	not started		SDK		
+002E5D48	232	func_002E5D48	sce/libdma/libdma	not started		SDK		
+002E5E30	200	func_002E5E30	sce/libdma/libdma	not started		SDK		
+002E5EF8	240	func_002E5EF8	sce/libdma/libdma	not started		SDK		
+002E5FE8	240	func_002E5FE8	sce/libdma/libdma	not started		SDK		
+002E60D8	200	func_002E60D8	sce/libdma/libdma	not started		SDK		
+002E61A0	208	func_002E61A0	sce/libdma/libdma	not started		SDK		
+002E6270	32	func_002E6270	sce/libdma/libdma	not started		SDK		
+002E6290	32	func_002E6290	sce/libdma/libdma	not started		SDK		
+002E62B0	24	func_002E62B0	_Unknown/tu_002E62B0	not started		SDK		
+002E62C8	24	func_002E62C8	_Unknown/tu_002E62B0	not started		SDK		
+002E62E0	96	func_002E62E0	_Unknown/tu_002E62B0	not started		SDK		
+002E6340	80	func_002E6340	_Unknown/tu_002E62B0	not started		SDK		
+002E6390	48	func_002E6390	_Unknown/tu_002E62B0	not started		SDK		
+002E63C0	48	func_002E63C0	_Unknown/tu_002E62B0	not started		SDK		
+002E63F0	16	func_002E63F0	_Unknown/tu_002E62B0	not started		SDK		
+002E6400	16	func_002E6400	_Unknown/tu_002E62B0	not started		SDK		
+002E6410	64	func_002E6410	_Unknown/tu_002E62B0	not started		SDK		
+002E6450	16	func_002E6450	_Unknown/tu_002E62B0	not started		SDK		
+002E6460	16	func_002E6460	_Unknown/tu_002E62B0	not started		SDK		
+002E6470	224	func_002E6470	_Unknown/tu_002E62B0	not started		SDK		
+002E6550	368	func_002E6550	_Unknown/tu_002E62B0	not started		SDK		
+002E66C0	48	func_002E66C0	_Unknown/tu_002E62B0	not started		SDK		
+002E66F0	64	func_002E66F0	_Unknown/tu_002E62B0	not started		SDK		
+002E6730	72	func_002E6730	_Unknown/tu_002E62B0	not started		SDK		
+002E6778	24	func_002E6778	_Unknown/tu_002E62B0	not started		SDK		
+002E6790	96	func_002E6790	_Unknown/tu_002E62B0	not started		SDK		
+002E67F0	80	func_002E67F0	_Unknown/tu_002E62B0	not started		SDK		
+002E6840	48	func_002E6840	_Unknown/tu_002E62B0	not started		SDK		
+002E6870	48	func_002E6870	_Unknown/tu_002E62B0	not started		SDK		
+002E68A0	16	func_002E68A0	_Unknown/tu_002E62B0	not started		SDK		
+002E68B0	16	func_002E68B0	_Unknown/tu_002E62B0	not started		SDK		
+002E68C0	72	func_002E68C0	_Unknown/tu_002E62B0	not started		SDK		
+002E6908	16	func_002E6908	_Unknown/tu_002E62B0	not started		SDK		
+002E6918	40	func_002E6918	_Unknown/tu_002E62B0	not started		SDK		
+002E6940	400	func_002E6940	_Unknown/tu_002E62B0	not started		SDK		
+002E6AD0	328	func_002E6AD0	_Unknown/tu_002E62B0	not started		SDK		
+002E6C18	40	sceDevVif0Reset	sce/libdev/devvif0	not started		SDK		
+002E6C40	104	sceDevVif0Pause	sce/libdev/devvif0	not started		SDK		
+002E6CA8	64	sceDevVif0Continue	sce/libdev/devvif0	not started		SDK		
+002E6CE8	32	func_002E6CE8	sce/libdev/devvif0	not started		SDK		
+002E6D08	16	func_002E6D08	sce/libdev/devvif0	not started		SDK		
+002E6D18	80	sceDevVif0Sync	sce/libdev/devvif0	not started		SDK		
+002E6D68	384	sceDevVif0GetCnd	sce/libdev/devvif0	not started		SDK		
+002E6EE8	96	func_002E6EE8	sce/libdev/devvif0	not started		SDK		
+002E6F48	304	func_002E6F48	sce/libpad/libpad	not started		SDK		
+002E7078	320	func_002E7078	sce/libpad/libpad	not started		SDK		
+002E71B8	160	func_002E71B8	sce/libpad/libpad	not started		SDK		
+002E7258	128	func_002E7258	sce/libpad/libpad	not started		SDK		
+002E72D8	488	scePadPortOpen	sce/libpad/libpad	not started		SDK		
+002E74C0	184	scePadPortClose	sce/libpad/libpad	not started		SDK		
+002E7578	96	ps2sdk__scePadGetDmaStr	sce/libpad/libpad	not started		SDK		
+002E75D8	80	func_002E75D8	sce/libpad/libpad	not started		SDK		
+002E7628	128	ps2sdk__scePadRead	sce/libpad/libpad	not started		SDK		
+002E76A8	120	func_002E76A8	sce/libpad/libpad	not started		SDK		
+002E7720	56	func_002E7720	sce/libpad/libpad	not started		SDK		
+002E7758	104	func_002E7758	sce/libpad/libpad	not started		SDK		
+002E77C0	80	func_002E77C0	sce/libpad/libpad	not started		SDK		
+002E7810	56	func_002E7810	sce/libpad/libpad	not started		SDK		
+002E7848	288	func_002E7848	sce/libpad/libpad	not started		SDK		
+002E7968	288	func_002E7968	sce/libpad/libpad	not started		SDK		
+002E7A88	312	func_002E7A88	sce/libpad/libpad	not started		SDK		
+002E7BC0	184	func_002E7BC0	sce/libpad/libpad	not started		SDK		
+002E7C78	184	ps2sdk__sceDoSomething	sce/libpad/libpad	not started		SDK		
+002E7D30	216	func_002E7D30	sce/libpad/libpad	not started		SDK		
+002E7E08	184	func_002E7E08	sce/libpad/libpad	not started		SDK		
+002E7EC0	176	func_002E7EC0	sce/libpad/libpad	not started		SDK		
+002E7F70	96	func_002E7F70	sce/libpad/libpad	not started		SDK		
+002E7FD0	88	func_002E7FD0	sce/libpad/libpad	not started		SDK		
+002E8028	88	func_002E8028	sce/libpad/libpad	not started		SDK		
+002E8080	208	func_002E8080	sce/libpad/libpad	not started		SDK		
+002E8150	104	func_002E8150	sce/libpad/libpad	not started		SDK		
+002E81B8	104	func_002E81B8	sce/libpad/libpad	not started		SDK		
+002E8220	104	func_002E8220	sce/libpad/libpad	not started		SDK		
+002E8288	104	func_002E8288	sce/libpad/libpad	not started		SDK		
+002E82F0	40	func_002E82F0	_Unknown/tu_002E82F0	not started		SDK		
+002E8318	104	func_002E8318	_Unknown/tu_002E82F0	not started		SDK		
+002E8380	88	func_002E8380	_Unknown/tu_002E82F0	not started		SDK		
+002E83D8	160	_sceCd_cd_callback	_Unknown/tu_002E82F0	not started		SDK		
+002E8478	192	_Cdvd_cbLoop	_Unknown/tu_002E82F0	not started		SDK		
+002E8538	216	func_002E8538	_Unknown/tu_002E82F0	not started		SDK		
+002E8610	160	func_002E8610	_Unknown/tu_002E82F0	not started		SDK		
+002E86B0	152	func_002E86B0	_Unknown/tu_002E82F0	not started		SDK		
+002E8748	128	cdvd_exit	_Unknown/tu_002E82F0	not started		SDK		
+002E87C8	112	func_002E87C8	_Unknown/tu_002E82F0	not started		SDK		
+002E8838	64	func_002E8838	_Unknown/tu_002E82F0	not started		SDK		
+002E8878	392	func_002E8878	_Unknown/tu_002E82F0	not started		SDK		
+002E8A00	768	sceCdLayerSearchFile	_Unknown/tu_002E82F0	not started		SDK		
+002E8D00	368	_sceCd_ncmd_prechk	_Unknown/tu_002E82F0	not started		SDK		
+002E8E70	152	sceCdNcmdDiskReady	_Unknown/tu_002E82F0	not started		SDK		
+002E8F08	160	sceCdSync	_Unknown/tu_002E82F0	not started		SDK		
+002E8FA8	112	sceCdSyncS	_Unknown/tu_002E82F0	not started		SDK		
+002E9018	368	_sceCd_scmd_prechk	_Unknown/tu_002E82F0	not started		SDK		
+002E9188	736	sceCdInit	_Unknown/tu_002E82F0	not started		SDK		
+002E9468	504	sceCdDiskReady_old	_Unknown/tu_002E82F0	not started		SDK		
+002E9660	200	func_002E9660	_Unknown/tu_002E82F0	not started		SDK		
+002E9728	480	sceCdRead	sce/libcdvd/cdvd005	not started		SDK		
+002E9908	656	sceCdGetToc	sce/libcdvd/cdvd009	not started		SDK		
+002E9B98	176	func_002E9B98	_Unknown/tu_002E9B98	not started		SDK		
+002E9C48	152	func_002E9C48	_Unknown/tu_002E9C48	not started		SDK		
+002E9CE0	152	sceCdGetError	sce/libcdvd/cdvd015	not started		SDK		
+002E9D78	248	sceCdReadClock	sce/libcdvd/cdvd039	not started		SDK		
+002E9E70	160	func_002E9E70	_Unknown/tu_002E9E70	not started		SDK		
+002E9F10	576	sceMpegCreate	_Unknown/tu_002E9E70	not started		SDK		
+002EA150	8	func_002EA150	_Unknown/tu_002E9E70	not started		SDK		
+002EA158	56	func_002EA158	_Unknown/tu_002E9E70	not started		SDK		
+002EA190	72	sceMpegGetPicture	_Unknown/tu_002E9E70	not started		SDK		
+002EA1D8	72	sceMpegGetPictureRAW8	_Unknown/tu_002E9E70	not started		SDK		
+002EA220	80	sceMpegGetPictureRAW8xy	_Unknown/tu_002E9E70	not started		SDK		
+002EA270	24	func_002EA270	_Unknown/tu_002E9E70	not started		SDK		
+002EA288	32	func_002EA288	_Unknown/tu_002E9E70	not started		SDK		
+002EA2A8	16	func_002EA2A8	_Unknown/tu_002E9E70	not started		SDK		
+002EA2B8	16	func_002EA2B8	_Unknown/tu_002E9E70	not started		SDK		
+002EA2C8	64	func_002EA2C8	_Unknown/tu_002E9E70	not started		SDK		
+002EA308	104	func_002EA308	_Unknown/tu_002E9E70	not started		SDK		
+002EA370	40	func_002EA370	_Unknown/tu_002E9E70	not started		SDK		
+002EA398	80	func_002EA398	_Unknown/tu_002E9E70	not started		SDK		
+002EA3E8	40	_dispatchMpegCbNodata	_Unknown/tu_002E9E70	not started		SDK		
+002EA410	24	func_002EA410	_Unknown/tu_002E9E70	not started		SDK		
+002EA428	16	func_002EA428	_Unknown/tu_002E9E70	not started		SDK		
+002EA438	24	func_002EA438	_Unknown/tu_002E9E70	not started		SDK		
+002EA450	16	func_002EA450	_Unknown/tu_002E9E70	not started		SDK		
+002EA460	16	func_002EA460	_Unknown/tu_002E9E70	not started		SDK		
+002EA470	16	func_002EA470	_Unknown/tu_002E9E70	not started		SDK		
+002EA480	16	func_002EA480	_Unknown/tu_002E9E70	not started		SDK		
+002EA490	16	func_002EA490	_Unknown/tu_002E9E70	not started		SDK		
+002EA4A0	24	func_002EA4A0	_Unknown/tu_002E9E70	not started		SDK		
+002EA4B8	24	_sceMpegAlalcInit	sce/libmpeg/alalc	not started		SDK		
+002EA4D0	16	func_002EA4D0	sce/libmpeg/alalc	not started		SDK		
+002EA4E0	16	func_002EA4E0	sce/libmpeg/alalc	not started		SDK		
+002EA4F0	104	_sceMpegAlalcAlloc	sce/libmpeg/alalc	not started		SDK		
+002EA558	24	func_002EA558	sce/libmpeg/alalc	not started		SDK		
+002EA570	392	func_002EA570	_Unknown/tu_002EA570	not started		SDK		
+002EA6F8	296	func_002EA6F8	_Unknown/tu_002EA570	not started		SDK		
+002EA820	64	func_002EA820	_Unknown/tu_002EA570	not started		SDK		
+002EA860	368	func_002EA860	_Unknown/tu_002EA570	not started		SDK		
+002EA9D0	112	func_002EA9D0	_Unknown/tu_002EA570	not started		SDK		
+002EAA40	16	func_002EAA40	sce/libmpeg/init	not started		SDK		
+002EAA50	136	_lastFrame	sce/libmpeg/init	not started		SDK		
+002EAAD8	80	func_002EAAD8	sce/libmpeg/init	not started		SDK		
+002EAB28	200	func_002EAB28	sce/libmpeg/init	not started		SDK		
+002EABF0	16	_ErrMessage	sce/libmpeg/init	not started		SDK		
+002EAC00	48	func_002EAC00	sce/libmpeg/init	not started		SDK		
+002EAC30	88	func_002EAC30	sce/libmpeg/init	not started		SDK		
+002EAC88	216	func_002EAC88	sce/libmpeg/init	not started		SDK		
+002EAD60	32	_RefImageInit	sce/libmpeg/init	not started		SDK		
+002EAD80	344	func_002EAD80	sce/libmpeg/init	not started		SDK		
+002EAED8	840	func_002EAED8	sce/libmpeg/init	not started		SDK		
+002EB220	232	func_002EB220	sce/libmpeg/init	not started		SDK		
+002EB308	192	func_002EB308	sce/libmpeg/init	not started		SDK		
+002EB3C8	360	_sequenceExtension	sce/libmpeg/init	not started		SDK		
+002EB530	160	func_002EB530	sce/libmpeg/init	not started		SDK		
+002EB5D0	16	func_002EB5D0	sce/libmpeg/defhandler	not started		SDK		
+002EB5E0	16	func_002EB5E0	sce/libmpeg/defhandler	not started		SDK		
+002EB5F0	16	func_002EB5F0	sce/libmpeg/defhandler	not started		SDK		
+002EB600	16	func_002EB600	sce/libmpeg/defhandler	not started		SDK		
+002EB610	16	func_002EB610	sce/libmpeg/defhandler	not started		SDK		
+002EB620	16	func_002EB620	sce/libmpeg/defhandler	not started		SDK		
+002EB630	824	_motionComp0	_Unknown/tu_002EB630	not started		SDK		
+002EB968	1712	_getAllRefs	_Unknown/tu_002EB630	not started		SDK		
+002EC018	1056	func_002EC018	_Unknown/tu_002EB630	not started		SDK		
+002EC438	400	_doMC	_Unknown/tu_002EB630	not started		SDK		
+002EC5C8	120	func_002EC5C8	_Unknown/tu_002EB630	not started		SDK		
+002EC640	152	func_002EC640	_Unknown/tu_002EB630	not started		SDK		
+002EC6D8	184	func_002EC6D8	_Unknown/tu_002EB630	not started		SDK		
+002EC790	208	func_002EC790	_Unknown/tu_002EB630	not started		SDK		
+002EC860	176	func_002EC860	_Unknown/tu_002EB630	not started		SDK		
+002EC910	184	func_002EC910	_Unknown/tu_002EB630	not started		SDK		
+002EC9C8	248	func_002EC9C8	_Unknown/tu_002EB630	not started		SDK		
+002ECAC0	256	func_002ECAC0	_Unknown/tu_002EB630	not started		SDK		
+002ECBC0	168	func_002ECBC0	_Unknown/tu_002EB630	not started		SDK		
+002ECC68	176	func_002ECC68	_Unknown/tu_002EB630	not started		SDK		
+002ECD18	232	func_002ECD18	_Unknown/tu_002EB630	not started		SDK		
+002ECE00	232	func_002ECE00	_Unknown/tu_002EB630	not started		SDK		
+002ECEE8	224	func_002ECEE8	_Unknown/tu_002EB630	not started		SDK		
+002ECFC8	208	func_002ECFC8	_Unknown/tu_002EB630	not started		SDK		
+002ED098	296	func_002ED098	_Unknown/tu_002EB630	not started		SDK		
+002ED1C0	280	func_002ED1C0	_Unknown/tu_002EB630	not started		SDK		
+002ED2D8	96	func_002ED2D8	_Unknown/tu_002EB630	not started		SDK		
+002ED338	96	func_002ED338	_Unknown/tu_002EB630	not started		SDK		
+002ED398	40	_ipuSetMPEG1	_Unknown/tu_002EB630	not started		SDK		
+002ED3C0	488	func_002ED3C0	_Unknown/tu_002EB630	not started		SDK		
+002ED5A8	32	func_002ED5A8	_Unknown/tu_002EB630	not started		SDK		
+002ED5C8	392	func_002ED5C8	_Unknown/tu_002EB630	not started		SDK		
+002ED750	272	func_002ED750	_Unknown/tu_002EB630	not started		SDK		
+002ED860	296	func_002ED860	_Unknown/tu_002EB630	not started		SDK		
+002ED988	296	_sliceA0	_Unknown/tu_002EB630	not started		SDK		
+002EDAB0	512	_slice0	_Unknown/tu_002EB630	not started		SDK		
+002EDCB0	208	_skipMB0	_Unknown/tu_002EB630	not started		SDK		
+002EDD80	1320	_decMB0	_Unknown/tu_002EB630	not started		SDK		
+002EE2A8	136	_decode_motion_vector	_Unknown/tu_002EB630	not started		SDK		
+002EE330	384	func_002EE330	_Unknown/tu_002EB630	not started		SDK		
+002EE4B0	320	func_002EE4B0	_Unknown/tu_002EB630	not started		SDK		
+002EE5F0	48	func_002EE5F0	_Unknown/tu_002EB630	not started		SDK		
+002EE620	168	func_002EE620	_Unknown/tu_002EB630	not started		SDK		
+002EE6C8	176	func_002EE6C8	_Unknown/tu_002EB630	not started		SDK		
+002EE778	440	func_002EE778	_Unknown/tu_002EB630	not started		SDK		
+002EE930	312	func_002EE930	_Unknown/tu_002EB630	not started		SDK		
+002EEA68	280	func_002EEA68	_Unknown/tu_002EB630	not started		SDK		
+002EEB80	360	func_002EEB80	_Unknown/tu_002EB630	not started		SDK		
+002EECE8	104	func_002EECE8	_Unknown/tu_002EB630	not started		SDK		
+002EED50	112	func_002EED50	_Unknown/tu_002EB630	not started		SDK		
+002EEDC0	296	func_002EEDC0	_Unknown/tu_002EB630	not started		SDK		
+002EEEE8	208	func_002EEEE8	_Unknown/tu_002EB630	not started		SDK		
+002EEFB8	176	func_002EEFB8	_Unknown/tu_002EB630	not started		SDK		
+002EF068	560	func_002EF068	_Unknown/tu_002EB630	not started		SDK		
+002EF298	56	func_002EF298	_Unknown/tu_002EB630	not started		SDK		
+002EF2D0	224	func_002EF2D0	_Unknown/tu_002EB630	not started		SDK		
+002EF3B0	232	func_002EF3B0	_Unknown/tu_002EB630	not started		SDK		
+002EF498	176	func_002EF498	_Unknown/tu_002EB630	not started		SDK		
+002EF548	240	func_002EF548	_Unknown/tu_002EB630	not started		SDK		
+002EF638	176	func_002EF638	_Unknown/tu_002EB630	not started		SDK		
+002EF6E8	224	_decPicture	_Unknown/tu_002EB630	not started		SDK		
+002EF7C8	184	func_002EF7C8	_Unknown/tu_002EB630	not started		SDK		
+002EF880	992	func_002EF880	_Unknown/tu_002EB630	not started		SDK		
+002EFC60	160	_isOutSizeOK	_Unknown/tu_002EB630	not started		SDK		
+002EFD00	496	func_002EFD00	_Unknown/tu_002EB630	not started		SDK		
+002EFEF0	56	func_002EFEF0	_Unknown/tu_002EB630	not started		SDK		
+002EFF28	408	func_002EFF28	_Unknown/tu_002EB630	not started		SDK		
+002F00C0	280	func_002F00C0	_Unknown/tu_002EB630	not started		SDK		
+002F01D8	448	func_002F01D8	_Unknown/tu_002EB630	not started		SDK		
+002F0398	232	func_002F0398	_Unknown/tu_002EB630	not started		SDK		
+002F0480	328	func_002F0480	_Unknown/tu_002EB630	not started		SDK		
+002F05C8	448	_doCSC2	_Unknown/tu_002EB630	not started		SDK		
+002F0788	216	func_002F0788	_Unknown/tu_002EB630	not started		SDK		
+002F0860	600	func_002F0860	_Unknown/tu_002EB630	not started		SDK		
+002F0AB8	104	setD3_CHCR	sce/libipu/libipu	not started		SDK		
+002F0B20	104	func_002F0B20	sce/libipu/libipu	not started		SDK		
+002F0B88	232	func_002F0B88	sce/libipu/libipu	not started		SDK		
+002F0C70	336	sceIpuRestartDMA	sce/libipu/libipu	not started		SDK		
+002F0DC0	104	sceIpuSync	sce/libipu/libipu	not started		SDK		
+002F0E28	104	setD4_CHCR	sce/libipu/ipuinit	not started		SDK		
+002F0E90	568	sceIpuInit	sce/libipu/ipuinit	not started		SDK		
+002F10C8	440	func_002F10C8	sce/libmc/libmc	not started		SDK		
+002F1280	48	func_002F1280	sce/libmc/libmc	not started		SDK		
+002F12B0	184	func_002F12B0	sce/libmc/libmc	not started		SDK		
+002F1368	192	func_002F1368	sce/libmc/libmc	not started		SDK		
+002F1428	312	func_002F1428	sce/libmc/libmc	not started		SDK		
+002F1560	56	func_002F1560	sce/libmc/libmc	not started		SDK		
+002F1598	184	func_002F1598	sce/libmc/libmc	not started		SDK		
+002F1650	216	func_002F1650	sce/libmc/libmc	not started		SDK		
+002F1728	144	func_002F1728	sce/libmc/libmc	not started		SDK		
+002F17B8	288	func_002F17B8	sce/libmc/libmc	not started		SDK		
+002F18D8	384	func_002F18D8	sce/libmc/libmc	not started		SDK		
+002F1A58	40	func_002F1A58	sce/libmc/libmc	not started		SDK		
+002F1A80	72	func_002F1A80	sce/libmc/libmc	not started		SDK		
+002F1AC8	224	func_002F1AC8	sce/libmc/libmc	not started		SDK		
+002F1BA8	88	func_002F1BA8	sce/libmc/libmc	not started		SDK		
+002F1C00	392	func_002F1C00	sce/libmc/libmc	not started		SDK		
+002F1D88	344	func_002F1D88	sce/libmc/libmc	not started		SDK		
+002F1EE0	136	func_002F1EE0	sce/libmc/libmc	not started		SDK		
+002F1F68	336	func_002F1F68	sce/libmc/libmc	not started		SDK		
+002F20B8	200	func_002F20B8	sce/libmc/libmc	not started		SDK		
+002F2180	296	func_002F2180	sce/libmc/libmc	not started		SDK		
+002F22A8	184	func_002F22A8	sce/libmc/libmc	not started		SDK		
+002F2360	472	func_002F2360	sce/libmc/libmc	not started		SDK		
+002F2538	360	func_002F2538	sce/libmc/libmc	not started		SDK		
+002F26A0	200	func_002F26A0	sce/libmc/libmc	not started		SDK		
+002F2768	280	func_002F2768	sce/libmc/libmc	not started		SDK		
+002F2880	136	tanf	sce/libm/libm	not started		SDK		
+002F2908	320	fmodf	sce/libm/libm	not started		SDK		
+002F2A48	328	logf	sce/libm/libm	not started		SDK		
+002F2B90	592	__ieee754_fmodf	sce/libm/libm	not started		SDK		
+002F2DE0	808	__ieee754_logf	sce/libm/libm	not started		SDK		
+002F3108	992	func_002F3108	sce/libm/libm	not started		SDK		
+002F34E8	2384	func_002F34E8	sce/libm/libm	not started		SDK		
+002F3E38	664	func_002F3E38	sce/libm/libm	not started		SDK		
+002F40D0	40	matherr	sce/libm/libm	not started		SDK		
+002F40F8	32	func_002F40F8	sce/libm/libm	not started		SDK		
+002F4118	232	func_002F4118	sce/libm/libm	not started		SDK		
+002F4200	40	isnanf	sce/libm/libm	not started		SDK		
+002F4228	352	func_002F4228	sce/libm/libm	not started		SDK		
+002F4388	48	func_002F4388	sce/libm/libm	not started		SDK		
+002F43B8	88	func_002F43B8	sce/libm/libm	not started		SDK		
+002F4410	176	func_002F4410	sce/libm/libm	not started		SDK		
+002F44C0	32	__main	libgcc/_main	not started		SDK		
+002F44E0	16	func_002F44E0	_Unknown/tu_002F44E0	not started		SDK		
+002F44F0	40	__terminate	_Unknown/tu_002F44E0	not started		SDK		
+002F4518	48	func_002F4518	_Unknown/tu_002F44E0	not started		SDK		
+002F4550	88	func_002F4550	_Unknown/tu_002F44E0	not started		SDK		
+002F45A8	40	func_002F45A8	_Unknown/tu_002F44E0	not started		SDK		
+002F45D0	40	func_002F45D0	_Unknown/tu_002F44E0	not started		SDK		
+002F45F8	40	func_002F45F8	_Unknown/tu_002F44E0	not started		SDK		
+002F4620	104	func_002F4620	_Unknown/tu_002F44E0	not started		SDK		
+002F4688	40	func_002F4688	_Unknown/tu_002F44E0	not started		SDK		
+002F46B0	728	func_002F46B0	_Unknown/tu_002F44E0	not started		SDK		
+002F4988	8	func_002F4988	_Unknown/tu_002F44E0	not started		SDK		
+002F4990	8	func_002F4990	_Unknown/tu_002F44E0	not started		SDK		
+002F4998	216	func_002F4998	_Unknown/tu_002F44E0	not started		SDK		
+002F4A70	328	func_002F4A70	_Unknown/tu_002F44E0	not started		SDK		
+002F4BB8	136	func_002F4BB8	_Unknown/tu_002F44E0	not started		SDK		
+002F4C40	128	func_002F4C40	_Unknown/tu_002F44E0	not started		SDK		
+002F4CC0	144	func_002F4CC0	_Unknown/tu_002F44E0	not started		SDK		
+002F4D58	816	func_002F4D58	_Unknown/tu_002F44E0	not started		SDK		
+002F5088	480	func_002F5088	_Unknown/tu_002F44E0	not started		SDK		
+002F5268	488	func_002F5268	_Unknown/tu_002F44E0	not started		SDK		
+002F5450	48	func_002F5450	_Unknown/tu_002F44E0	not started		SDK		
+002F5480	96	__muldi3	libgcc/_muldi3	not started		SDK		
+002F54E0	8	cxxabi____pure_virtual	libgcc/_pure	not started		SDK		
+002F54E8	1488	__udivdi3	libgcc/_udivdi3	not started		SDK		
+002F5AB8	304	__pack_d	libgcc/dp-bit	not started		SDK		
+002F5BE8	160	__unpack_d	libgcc/dp-bit	not started		SDK		
+002F5C88	576	_fpadd_parts	libgcc/dp-bit	not started		SDK		
+002F5EC8	88	dpadd	libgcc/dp-bit	not started		SDK		
+002F5F20	104	dpsub	libgcc/dp-bit	not started		SDK		
+002F5F88	680	dpmul	libgcc/dp-bit	not started		SDK		
+002F6230	360	dpdiv	libgcc/dp-bit	not started		SDK		
+002F6398	280	__fpcmp_parts_d	libgcc/dp-bit	not started		SDK		
+002F64B0	80	dpcmp	libgcc/dp-bit	not started		SDK		
+002F6500	184	litodp	libgcc/dp-bit	not started		SDK		
+002F65B8	152	dptoli	libgcc/dp-bit	not started		SDK		
+002F6650	160	dptoul	libgcc/dp-bit	not started		SDK		
+002F66F0	56	__negdf2	libgcc/dp-bit	not started		SDK		
+002F6728	48	__make_dp	libgcc/dp-bit	not started		SDK		
+002F6758	88	dptofp	libgcc/dp-bit	not started		SDK		
+002F67B0	56	func_002F67B0	_Unknown/tu_002F67B0	not started		SDK		
+002F67E8	16	func_002F67E8	_Unknown/tu_002F67B0	not started		SDK		
+002F67F8	64	func_002F67F8	_Unknown/tu_002F67B0	not started		SDK		
+002F6838	32	func_002F6838	_Unknown/tu_002F67B0	not started		SDK		
+002F6858	56	func_002F6858	_Unknown/tu_002F67B0	not started		SDK		
+002F6890	40	func_002F6890	_Unknown/tu_002F67B0	not started		SDK		
+002F68B8	32	func_002F68B8	_Unknown/tu_002F67B0	not started		SDK		
+002F68D8	112	func_002F68D8	_Unknown/tu_002F67B0	not started		SDK		
+002F6948	144	func_002F6948	_Unknown/tu_002F67B0	not started		SDK		
+002F69D8	200	func_002F69D8	_Unknown/tu_002F67B0	not started		SDK		
+002F6AA0	48	func_002F6AA0	_Unknown/tu_002F67B0	not started		SDK		
+002F6AD0	440	func_002F6AD0	_Unknown/tu_002F67B0	not started		SDK		
+002F6C88	128	__throw_bad_cast	_Unknown/tu_002F67B0	not started		SDK		
+002F6D08	128	__throw_bad_typeid	_Unknown/tu_002F67B0	not started		SDK		
+002F6D88	56	uncaught_exception	_Unknown/tu_002F67B0	not started		SDK		
+002F6DC0	40	func_002F6DC0	_Unknown/tu_002F67B0	not started		SDK		
+002F6DE8	48	func_002F6DE8	_Unknown/tu_002F67B0	not started		SDK		
+002F6E18	24	func_002F6E18	_Unknown/tu_002F67B0	not started		SDK		
+002F6E30	80	__tf13bad_exception	_Unknown/tu_002F67B0	not started		SDK		
+002F6E80	48	func_002F6E80	_Unknown/tu_002F67B0	not started		SDK		
+002F81E0	264	func_002F81E0	_Unknown/tu_002F81E0	not started		SDK		
+002F82E8	920	func_002F82E8	_Unknown/tu_002F81E0	not started		SDK		
+002F8680	40	func_002F8680	_Unknown/tu_002F81E0	not started		SDK		
+002F86A8	48	func_002F86A8	_Unknown/tu_002F81E0	not started		SDK		
+002F86D8	40	func_002F86D8	_Unknown/tu_002F81E0	not started		SDK		
+002F8700	48	func_002F8700	_Unknown/tu_002F81E0	not started		SDK		
+002F8730	120	__deregister_frame_info	_Unknown/tu_002F81E0	not started		SDK		
+002F87A8	32	ctime	_Unknown/tu_002F81E0	not started		SDK		
+002F87C8	472	func_002F87C8	_Unknown/tu_002F81E0	not started		SDK		
+002F89A0	376	func_002F89A0	_Unknown/tu_002F81E0	not started		SDK		
+002F8B18	16	set_new_handler__FPFv_v	_Unknown/tu_002F81E0	not started		SDK		
+002F8B28	8	__nw__FUiPv	_Unknown/tu_002F81E0	not started		SDK		
+002F8B30	8	__vn__FUiPv	_Unknown/tu_002F81E0	not started		SDK		
+002F8B38	16	func_002F8B38	_Unknown/tu_002F81E0	not started		SDK		
+002F8B48	80	__tf9bad_alloc	_Unknown/tu_002F81E0	not started		SDK		
+002F8B98	48	func_002F8B98	_Unknown/tu_002F81E0	not started		SDK		
+002F8D68	48	cxxabi____user_type_info_____user_type_info	_Unknown/tu_002F8D68	not started		SDK		
+002F8D98	64	func_002F8D98	_Unknown/tu_002F8D68	not started		SDK		
+002F8DD8	40	__rtti_class	_Unknown/tu_002F8D68	not started		SDK		
+002F8E00	32	__rtti_si	_Unknown/tu_002F8D68	not started		SDK		
+002F8E20	32	__rtti_user	_Unknown/tu_002F8D68	not started		SDK		
+002F8E40	48	func_002F8E40	_Unknown/tu_002F8D68	not started		SDK		
+002F8E70	152	func_002F8E70	_Unknown/tu_002F8D68	not started		SDK		
+002F8F08	472	func_002F8F08	_Unknown/tu_002F8D68	not started		SDK		
+002F90E0	32	func_002F90E0	_Unknown/tu_002F8D68	not started		SDK		
+002F9100	80	cxxabi____class_type_info_____class_type_info	_Unknown/tu_002F8D68	not started		SDK		
+002F9150	32	func_002F9150	_Unknown/tu_002F8D68	not started		SDK		
+002F9170	32	func_002F9170	_Unknown/tu_002F8D68	not started		SDK		
+002F9190	80	cxxabi____si_type_info___rtti_init	_Unknown/tu_002F8D68	not started		SDK		
+002F91E0	32	cxxabi____si_type_info_____si_type_info	_Unknown/tu_002F8D68	not started		SDK		
+002F9200	24	func_002F9200	_Unknown/tu_002F8D68	not started		SDK		
+002F9218	80	cxxabi____user_type_info___rtti_init	_Unknown/tu_002F8D68	not started		SDK		
+002F9268	32	func_002F9268	_Unknown/tu_002F8D68	not started		SDK		
+002F9288	48	func_002F9288	_Unknown/tu_002F8D68	not started		SDK		
+002F92B8	24	func_002F92B8	_Unknown/tu_002F8D68	not started		SDK		
+002F92D0	80	__tf10bad_typeid	_Unknown/tu_002F8D68	not started		SDK		
+002F9320	48	func_002F9320	_Unknown/tu_002F8D68	not started		SDK		
+002F9350	24	func_002F9350	_Unknown/tu_002F8D68	not started		SDK		
+002F9368	80	__tf8bad_cast	_Unknown/tu_002F8D68	not started		SDK		
+002F93B8	32	func_002F93B8	_Unknown/tu_002F8D68	not started		SDK		
+002F93D8	8	func_002F93D8	_Unknown/tu_002F8D68	not started		SDK		
+002F93E0	24	func_002F93E0	_Unknown/tu_002F8D68	not started		SDK		
+002F93F8	64	std__type_info___rtti_init	_Unknown/tu_002F8D68	not started		SDK		
+002F9AF0	56	func_002F9AF0	_Unknown/tu_002F9AF0	not started		SDK		
+002F9B28	56	func_002F9B28	_Unknown/tu_002F9AF0	not started		SDK		
+002F9B60	56	func_002F9B60	_Unknown/tu_002F9AF0	not started		SDK		
+002F9B98	56	func_002F9B98	_Unknown/tu_002F9AF0	not started		SDK		
+002F9BD0	56	func_002F9BD0	_Unknown/tu_002F9AF0	not started		SDK		
+002F9C08	56	func_002F9C08	_Unknown/tu_002F9AF0	not started		SDK		
+002F9C40	56	func_002F9C40	_Unknown/tu_002F9AF0	not started		SDK		
+002F9C78	56	func_002F9C78	_Unknown/tu_002F9AF0	not started		SDK		
+002F9CB0	56	func_002F9CB0	_Unknown/tu_002F9AF0	not started		SDK		
+002F9CE8	56	func_002F9CE8	_Unknown/tu_002F9AF0	not started		SDK		
+002F9D20	56	func_002F9D20	_Unknown/tu_002F9AF0	not started		SDK		
+002F9D58	56	func_002F9D58	_Unknown/tu_002F9AF0	not started		SDK		
+002F9D90	56	func_002F9D90	_Unknown/tu_002F9AF0	not started		SDK		
+002F9DC8	56	func_002F9DC8	_Unknown/tu_002F9AF0	not started		SDK		
+002F9E00	56	func_002F9E00	_Unknown/tu_002F9AF0	not started		SDK		
+002F9E38	56	func_002F9E38	_Unknown/tu_002F9AF0	not started		SDK		
+002F9E70	56	func_002F9E70	_Unknown/tu_002F9AF0	not started		SDK		
+002F9EA8	80	__tf17__array_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002F9EF8	32	func_002F9EF8	_Unknown/tu_002F9AF0	not started		SDK		
+002F9F18	80	__tf16__ptmd_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002F9F68	32	func_002F9F68	_Unknown/tu_002F9AF0	not started		SDK		
+002F9F88	80	__tf16__ptmf_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002F9FD8	32	func_002F9FD8	_Unknown/tu_002F9AF0	not started		SDK		
+002F9FF8	80	__tf16__func_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002FA048	32	func_002FA048	_Unknown/tu_002F9AF0	not started		SDK		
+002FA068	80	__tf19__builtin_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002FA0B8	32	func_002FA0B8	_Unknown/tu_002F9AF0	not started		SDK		
+002FA0D8	80	__tf16__attr_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002FA128	32	func_002FA128	_Unknown/tu_002F9AF0	not started		SDK		
+002FA148	80	__tf19__pointer_type_info	_Unknown/tu_002F9AF0	not started		SDK		
+002FA198	32	func_002FA198	_Unknown/tu_002F9AF0	not started		SDK		

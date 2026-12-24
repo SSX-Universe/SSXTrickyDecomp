@@ -1,0 +1,565 @@
+0x00192178	func_00192178	findHighlight	DESC	Finds the player's highlight that starts at a tick. | called by func_001939A0__14cUnknown193118PPc	high
+0x00192CE8	func_00192CE8	peekReplayData	DESC	Copies data from the frame without moving its read position.	high
+0x00193AD0	func_00193AD0	clearFrame	DESC	Clears the highlight's frame pointer. | called by func_00192058__7cReplayiP14cUnknown193A78, func_001956C8__14cUnknown193A78, purge__7cReplay	high
+0x00193CE0	func_00193CE0	isCameraTarget	DESC	Tells whether a replay camera follows the boarder. | called by GetFocusRider__8cBXAudioi, func_0017F1F0__5cGamei, func_001C0060__17cBlackFadeOverlay	high
+0x00194CC0	func_00194CC0	clear	DESC	Empties the camera track. | called by __7cReplayiii, func_00194D10__14cUnknown194D18	high
+0x00194D18	func_00194D18	init	DESC	Empties the track and adds the player's camera at tick 0. | called by func_00190D40__7cReplay	high
+0x00194D78	func_00194D78	addCut	DESC	Adds the current camera to the track at a tick. | called by func_00190C40__7cReplayUi, func_00194D18__14cUnknown194D18i	high
+0x001950B8	func_001950B8	updateCut	DESC	Stores the current camera in the entry that covers a tick. | called by func_00190C70__7cReplayUi	high
+0x001951D0	func_001951D0	hasRoom	DESC	Tells whether the track has room for another entry. | called by func_00190C88__7cReplay	high
+0x001952D8	func_001952D8	seek	DESC	Moves the track's position to a tick. | called by func_00190878__7cReplayi, func_00194D18__14cUnknown194D18i, func_00194D78__14cUnknown194D18Ui	high
+0x00195340	func_00195340	advance	DESC	Goes to the next entry when its tick has come, and tells if it did. | called by func_00190878__7cReplayi, func_00190CB8__7cReplayi	high
+0x00195428	func_00195428	getCurrent	DESC	Returns the current highlight of the playlist. | called by func_00190878__7cReplayi	high
+0x00195440	func_00195440	getStartTick	DESC	Returns the start tick of the current highlight. | called by func_0018F0D8__7cReplay, func_0018F168__7cReplay	high
+0x00195460	func_00195460	getEndTick	DESC	Returns the end tick of the current highlight. | called by func_00190878__7cReplayi, isPauseAI__C7cReplay	high
+0x00195488	func_00195488	next	DESC	Goes to the next highlight. | called by func_00190878__7cReplayi	high
+0x001954B8	func_001954B8	seekNext	DESC	Goes to the next highlight after a tick. | called by func_001A88F8__21cReplayControlOverlay	high
+0x00195510	func_00195510	seekPrev	DESC	Goes to the last highlight before a tick. | called by func_001A88F8__21cReplayControlOverlay	high
+0x00195690	func_00195690	clear	DESC	Empties the playlist. | called by __21cReplayControlOverlay, __7cReplayiii, func_00191298__7cReplay	high
+0x001957D8	func_001957D8	draw	DESC	Draws the given number of characters, with a cursor if asked. | called by func_0014D320__FP10cLessonManP14cScreenOverlay, func_00183538__12cStartScreenPCUsii, func_00183660__12cStartScreen	high
+0x00195A48	func_00195A48	draw	DESC	Draws the text in its rectangle.	high
+0x00195C88	func_00195C88	drawCentred	DESC	Draws the text in the middle of its rectangle.	high
+0x00195DE0	func_00195DE0	drawVCentred	DESC	Draws the text centred between the top and bottom.	high
+0x00195EE8	func_00195EE8	init	DESC	Resets the text, the scale and the line height. | called by __14cUnknown195FF0, func_0014D320__FP10cLessonManP14cScreenOverlay, func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff	high
+0x00195FF0	func_00195FF0	clearText	DESC	Empties the text. | called by func_00183660__12cStartScreen, func_002B0F18__10cFE3DWTextPCUs, func_002B0F68__FP11cFE3DWidgeti	high
+0x00196028	func_00196028	setFont	DESC	Sets the font of the text box. | called by __10cFE3DWTextP10cFE3DStateP11cFE3DWidgetP5cFont, func_0014D320__FP10cLessonManP14cScreenOverlay, func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff	high
+0x00196070	func_00196070	setRect	DESC	Sets the rectangle the text is wrapped to. | called by func_0014D320__FP10cLessonManP14cScreenOverlay, func_00183538__12cStartScreenPCUsii, func_00183660__12cStartScreen	high
+0x00196088	func_00196088	addText	DESC	Adds the text to the box and wraps it. | called by func_0014D320__FP10cLessonManP14cScreenOverlay, func_00183538__12cStartScreenPCUsii, func_00183660__12cStartScreen	high
+0x00196128	func_00196128	addText	DESC	Adds the text to the box and wraps it. | called by func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff, func_002B10C8__10cFE3DWTextPCc	high
+0x001961E8	func_001961E8	setLineHeight	DESC	Sets the height of a line. | called by func_0014D320__FP10cLessonManP14cScreenOverlay, func_00183538__12cStartScreenPCUsii, func_00183660__12cStartScreen	high
+0x001961F0	func_001961F0	setScale	DESC	Sets the scale of the text. | called by func_0014D320__FP10cLessonManP14cScreenOverlay, func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff, func_001C0058__16cNextRaceOverlay	high
+0x00196218	func_00196218	wrapText	DESC	Splits the text into lines that fit the rectangle. | called by func_0014D320__FP10cLessonManP14cScreenOverlay, func_00196028__14cUnknown195FF0P5cFont, func_00196088__14cUnknown195FF0PCUs	high
+0x001964A0	func_001964A0	getNumLines	DESC	Returns the number of lines of the text. | called by func_00183538__12cStartScreenPCUsii, func_00195C88__14cUnknown195FF0ii, func_00195DE0__14cUnknown195FF0ii	high
+0x001964D8	func_001964D8	getWidth	DESC	Returns the width of the widest line. | called by func_00195C88__14cUnknown195FF0ii, unknownSlot37__10cFE3DWTextP8t4Vector	high
+0x00196530	func_00196530	getHeight	DESC	Returns the height of all lines. | called by unknownSlot37__10cFE3DWTextP8t4Vector	high
+0x001965B8	func_001965B8	scrollUp	DESC	Drops the first line and moves the rest up by one.	high
+0x001977A0	func_001977A0	findEvent	DESC	Returns the path's event of a type with an argument.	high
+0x001977F0	func_001977F0	findEvent	DESC	Returns the path's first event of a type. | called by func_00116AB8__8cBoarder	high
+0x00197EF0	func_00197EF0	getMainPath	DESC	Returns the main event path. | called by func_00111108__3cAIii, func_00115100__12cRaceHandlerR3cAI, func_00116AB8__8cBoarder	high
+0x00197EF8	func_00197EF8	getStartPath	DESC	Returns the start path with this index. | called by func_00111108__3cAIii, func_0014D898__10cLessonMan	high
+0x0019ADE8	func_0019ADE8	getFrameCount	DESC	Returns the number of frames.	high
+0x0019B108	func_0019B108	drawRect	DESC	Draws a filled rectangle. | called by func_0014C098__10cLessonManP14cScreenOverlay, func_0014C2D0__FP10cLessonManP14cScreenOverlay, func_0018DF38__14cUnknown337FE8RC5tRect	high
+0x0019B2A0	func_0019B2A0	drawRect	DESC	Draws a filled rectangle with a colour for each corner. | called by func_00249250__12c2PTrackLoadffff, render__14cColorMenuItemG5tRect	high
+0x0019B4D8	func_0019B4D8	drawTexturedRect	DESC	Draws a textured rectangle with a colour for each corner. | called by func_001FC330__FPvffiffRC6tVec4FT6T6T6, func_001FCCC8__FPvffffiffRC6tVec4FT8T8T8	high
+0x0019B730	func_0019B730	drawTexturedRect	DESC	Draws a textured rectangle. | called by func_001FC178__FPvffffi, func_001FC728__FPvffffiff, unknownSlot6__12cStartScreen	high
+0x0019B8C8	func_0019B8C8	drawRotatedRect	DESC	Draws a filled rectangle turned by an angle.	high
+0x0019BB48	func_0019BB48	drawRotatedTexturedRect	DESC	Draws a textured rectangle turned by an angle. | called by func_001FEAF0__FPvfffiff	high
+0x0019C1E8	func_0019C1E8	drawLine	DESC	Draws a line. | called by drawBox__FG5tRectG4tRGBi, func_001D22C8__12cSaveOverlay, func_001ED490__21cReplayControlOverlay	high
+0x0019C310	func_0019C310	drawLine	DESC	Draws a line with a colour for each end.	high
+0x0019C458	func_0019C458	drawRectOutline	DESC	Draws the four sides of a rectangle.	high
+0x0019C620	func_0019C620	drawTriangle	DESC	Draws a filled triangle.	high
+0x0019D3F0	func_0019D3F0	textShadowed	DESC	Draws the text with a shadow. | called by func_00154B18__14cGameTrickInfoP6cInputff, func_0019D6E0__5cFontfffPCc, func_001A4F70__11cHUDOverlayiffff	high
+0x0019D568	func_0019D568	textShadowed	DESC	Draws the text with a shadow. | called by func_0014C2D0__FP10cLessonManP14cScreenOverlay, func_0019D770__5cFontfffPCUs, func_0019D868__5cFontfffPCUs	high
+0x0019D6E0	func_0019D6E0	textCentred	DESC	Draws the shadowed text centred on x. | called by func_0014C2D0__FP10cLessonManP14cScreenOverlay, func_001A2C40__11cHUDOverlayiffff, func_001AC7E0__17cPauseMenuOverlay	high
+0x0019D770	func_0019D770	textCentred	DESC	Draws the shadowed text centred on x. | called by func_0014C2D0__FP10cLessonManP14cScreenOverlay, func_0014CFB0__FP10cLessonManP14cScreenOverlay, func_0014D138__FP10cLessonManP14cScreenOverlay	high
+0x0019D800	func_0019D800	textRight	DESC	Draws the shadowed text so that it ends at x. | called by func_001A91C8__16cBackdropOverlayfffff, func_001AD628__17cPauseMenuOverlay	high
+0x0019D868	func_0019D868	textRight	DESC	Draws the shadowed text so that it ends at x. | called by func_0019D800__5cFontfffPCc, func_0019DF90__14cUnknown19DEC0ifffPCUsiii, func_001AD628__17cPauseMenuOverlay	high
+0x001A1958	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001A1960	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001A1968	func_001A1968	findTrackMarkers	DESC	Finds the markers of the track. | called by __11cHUDOverlay, func_001C0048__11cHUDOverlayi, func_001C0050__11cHUDOverlayi	high
+0x001A1F18	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001A27D0	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001A2A00	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001A2C40	func_001A2C40	drawPictures	DESC	Draws the pictures of a player's display. | called by func_001C0060__11cHUDOverlay	high
+0x001A4F70	func_001A4F70	drawText	DESC	Draws the text of a player's display. | called by func_001C0058__11cHUDOverlay	high
+0x001A6AD0	func_001A6AD0	setLayout	DESC	Sets the layout of the display.	high
+0x001A6AE0	func_001A6AE0	getLayout	DESC	Returns the layout of the display.	high
+0x001A6BA0	func_001A6BA0	formatRaceTime	DESC	Writes a race time as text, or the text for no time. | called by func_001A4F70__11cHUDOverlayiffff, func_001A88F8__17cPopFinishOverlay, func_001AF950__19cRaceResultsOverlay	high
+0x001A7758	func_001A7758	hideAll	DESC	Hides every overlay. | called by OnGainState__15cPreRaceHandlerR3cAI, func_00111108__3cAIii	high
+0x001A7848	func_001A7848	showOverlay	DESC	Shows the overlay with this index for a player. | called by OnGainState__17cCountdownHandlerR3cAI, OnGainState__17cLessonEndHandlerR10cLessonMan, OnGainState__19cLessonIntroHandlerR10cLessonMan	high
+0x001A7860	func_001A7860	hideOverlay	DESC	Hides the overlay with this index for a player. | called by OnGainState__15cEndRaceHandlerR3cAI, OnGainState__17cLessonEndHandlerR10cLessonMan, OnGainState__21cLessonPerformHandlerR10cLessonMan	high
+0x001A7878	func_001A7878	setPad	DESC	Gives the overlays the pad to read. | called by func_00181638__5cGame, func_00182068__5cGame, func_001B81B8__21cHiScoreRecordOverlay	high
+0x001A7BE0	func_001A7BE0	getReplayOverlay	DESC	Returns the replay overlay. | called by OnUpdate__15cEndRaceHandlerR3cAI, func_00181638__5cGame, func_00182068__5cGame	high
+0x001A7C10	func_001A7C10	getPopFinishOverlay	DESC	Returns the finish overlay.	high
+0x001A7C58	func_001A7C58	getPauseMenuOverlay	DESC	Returns the pause menu. | called by func_0014C098__10cLessonManP14cScreenOverlay, func_001A4F70__11cHUDOverlayiffff, func_001C0058__11cHUDOverlay	high
+0x001A7C88	func_001A7C88	getRaceResultsOverlay	DESC	Returns the race results overlay. | called by func_001C0058__11cHUDOverlay, func_001C0060__11cHUDOverlay	high
+0x001A7CB8	func_001A7CB8	getPointDistributionOverlay	DESC	Returns the point distribution overlay.	high
+0x001A7CE8	func_001A7CE8	getSelectNextEventOverlay	DESC	Returns the overlay that selects the next event. | called by func_001A88F8__19cRaceResultsOverlay	high
+0x001A7D18	func_001A7D18	getNextRaceOverlay	DESC	Returns the next race overlay.	high
+0x001A7D48	func_001A7D48	getSelectNextVenueOverlay	DESC	Returns the overlay that selects the next venue. | called by func_001A88F8__19cRaceResultsOverlay	high
+0x001A7DB8	func_001A7DB8	show	DESC	Shows the overlay for a player. | called by func_001A7848__11cOverlayManii	high
+0x001A7E70	func_001A7E70	hide	DESC	Hides the overlay for a player. | called by _$_11cOverlayMan, func_001A7758__11cOverlayMan, func_001A7860__11cOverlayManii	high
+0x001A82E8	func_001A82E8	drawNumber	DESC	Draws a number with the digit pictures. | called by func_001A2C40__11cHUDOverlayiffff, func_001A4F70__11cHUDOverlayiffff, func_001C0060__17cCountdownOverlay	high
+0x001A8628	func_001A8628	playSelectSound	DESC	Plays the menu's select sound.	high
+0x001A8648	func_001A8648	playMoveSound	DESC	Plays the menu's move sound. | called by OnHighlightNextDevice__12cSaveOverlay, OnHighlightNextFile__12cSaveOverlay, OnHighlightPrevDevice__12cSaveOverlay	high
+0x001A8658	func_001A8658	playBackSound	DESC	Plays the menu's back sound. | called by OnUpdate__18cLessonWaitHandlerR10cLessonMan, func_001A88F8__21cHiScoreRecordOverlay, func_001A88F8__23cSelectNextEventOverlay	high
+0x001A8688	func_001A8688	getPressed	DESC	Returns the buttons that were just pressed on a pad. | called by func_001A88F8__16cUnlockedOverlay, func_001A88F8__19cRaceResultsOverlay, func_001A88F8__20cViewHiScoresOverlay	high
+0x001A87A0	func_001A87A0	getPressedRepeat	DESC	Returns the buttons that were just pressed on a pad, repeated while held. | called by func_001ADD28__17cPauseMenuOverlay	high
+0x001A88F8	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001A8BD8	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001A9928	func_001A9928	drawTitle	DESC	Draws the title of the screen. | called by func_001AC7E0__17cPauseMenuOverlay, func_001AD628__17cPauseMenuOverlay, func_001D3AA0__12cSaveOverlay	high
+0x001A9BB8	func_001A9BB8	drawBackdrop	DESC	Draws the backdrop with the given height on a draw layer. | called by func_0014C2D0__FP10cLessonManP14cScreenOverlay, func_0014CFB0__FP10cLessonManP14cScreenOverlay, func_0014D138__FP10cLessonManP14cScreenOverlay	high
+0x001AA090	func_001AA090	setMessage	DESC	Sets the message with its two lines and its prompts. | called by OnUpdate__18cLessonWaitHandlerR10cLessonMan, func_001A88F8__19cRaceResultsOverlay, func_001A88F8__23cSelectNextEventOverlay	high
+0x001AA268	func_001AA268	drawPromptMessage	DESC	Draws the message set with setMessage and its prompts. | called by func_0014C098__10cLessonManP14cScreenOverlay, func_001C0058__23cSelectNextEventOverlay, func_001C0058__23cSelectNextVenueOverlay	high
+0x001AA628	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001AA630	func_001AA630	drawMenu	DESC	Draws the lines of a menu and marks the selected one. | called by func_0014D5E0__10cLessonMani, func_001AC7E0__17cPauseMenuOverlay, func_001C0058__15cResultsOverlay	high
+0x001AAC08	func_001AAC08	getMessageAnswer	DESC	Returns the prompt that was chosen for the message and closes the message. | called by OnUpdate__18cLessonWaitHandlerR10cLessonMan, func_001A88F8__17cPauseMenuOverlay, func_001A88F8__19cRaceResultsOverlay	high
+0x001AAE10	func_001AAE10	setRowLayout	DESC	Sets where the rows of the results table start and the space between them. | called by func_001AF950__19cRaceResultsOverlay, func_001B0188__19cRaceResultsOverlay, func_001B07F8__19cRaceResultsOverlay	high
+0x001AAE88	func_001AAE88	clear	DESC	Empties the results table. | called by func_001C0050__16cHelpRaceOverlayi, func_001C0050__16cNextRaceOverlayi, func_001C0050__16cUnlockedOverlayi	high
+0x001AAEC0	func_001AAEC0	drawHeader	DESC	Draws the backdrop and the header of the results table. | called by func_001C0060__16cNextRaceOverlay, func_001C0060__16cUnlockedOverlay, func_001C0060__19cRaceResultsOverlay	high
+0x001AB148	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001AB1A0	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001ABC00	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001ABE70	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001AC080	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001AC130	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001AC410	func_001AC410	pushPage	DESC	Opens a page of the pause menu on top of the current one. | called by func_001ACE00__17cPauseMenuOverlay, func_001C0050__17cPauseMenuOverlayi	high
+0x001AC580	func_001AC580	popPage	DESC	Goes back to the page of the pause menu before this one. | called by func_001A88F8__17cPauseMenuOverlay, func_001ACE00__17cPauseMenuOverlay, func_001ADD28__17cPauseMenuOverlay	high
+0x001AC678	func_001AC678	setUpMainPage	DESC	Sets the lines of the pause menu's main page. | called by __17cPauseMenuOverlayi	high
+0x001AC7E0	func_001AC7E0	drawMainPage	DESC	Draws the pause menu's main page.	high
+0x001ACE00	func_001ACE00	updateMainPage	DESC	Handles the input on the pause menu's main page.	high
+0x001AD198	func_001AD198	setUpOptionsPage	DESC	Sets the lines of the pause menu's options page. | called by __17cPauseMenuOverlayi	high
+0x001AD628	func_001AD628	drawOptionsPage	DESC	Draws the pause menu's options page.	high
+0x001ADD28	func_001ADD28	updateOptionsPage	DESC	Handles the input on the pause menu's options page.	high
+0x001AE350	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001AE3B8	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001AE4B0	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001AE650	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001AE660	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001AE7A0	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001AE7A8	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001AE7E0	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001AE7F0	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001AEB88	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001AED50	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001AF320	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001AF720	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001AF940	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001B1CF0	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B2428	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001B32C0	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001B3A00	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001B3E30	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B3EC8	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001B4120	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001B4240	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001B4950	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B4D98	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001B5878	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001B5EF8	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001B6458	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001B6468	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B65F0	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001B6AC0	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001B6D60	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001B7068	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001B7078	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B73E0	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001B7D98	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001B8548	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B8560	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001B8658	func_001B8658	drawRect	DESC	Draws a filled rectangle.	high
+0x001B8718	func_001D22C8	drawSaving	DESC	Draws the message shown while a file is saved. | virtual, 2 addresses share the slot name;	high
+0x001B8D08	func_001D3AA0	drawSaveScreen	DESC	Draws the save screen. | virtual, 2 addresses share the slot name;	high
+0x001B9530	func_001D3AB0	drawQuestion	DESC	Draws the text in a box with a yes and a no. | virtual, 2 addresses share the slot name;	high
+0x001B9968	func_001D3AA8	drawMessage	DESC	Draws the text in a box. | virtual, 2 addresses share the slot name;	high
+0x001B9B80	func_001D3A90	drawDeviceSelect	DESC	Draws the screen that lists the memory card slots. | virtual, 3 addresses share the slot name;	high
+0x001BA208	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001BA2F0	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001BA330	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001BA788	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001BB670	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001BB678	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001BBB30	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001BBF20	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001BC6A0	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001BC6A8	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001BC8A0	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001BCD28	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001BD188	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001BD2B0	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001BD308	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001BD310	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001BD358	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001BD3B8	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001BDA38	func_001C01B8	getSelectNextEventOverlay	DESC	Returns the overlay itself if it selects the next event, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BDD90	func_001C01B0	getSelectNextVenueOverlay	DESC	Returns the overlay itself if it selects the next venue, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BE0E0	func_001C01C0	getPointDistributionOverlay	DESC	Returns the overlay itself if it's the point distribution overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BE630	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001BE6E0	func_001C01C8	getPopFinishOverlay	DESC	Returns the overlay itself if it's the finish overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BE840	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001BE850	func_001C01D8	getPauseMenuOverlay	DESC	Returns the overlay itself if it's the pause menu, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BECD0	func_001C01A0	getHelpRaceOverlay	DESC	Returns the overlay itself if it's the race help overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BEF00	func_001C01A8	getNextRaceOverlay	DESC	Returns the overlay itself if it's the next race overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BF570	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001BF578	func_001C01D0	getRaceResultsOverlay	DESC	Returns the overlay itself if it's the race results overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001BF918	func_001BF918	setColumnText	DESC	Writes a number and a suffix into a cell of the results table.	high
+0x001BF980	func_001BF980	setColumnText	DESC	Writes a number into a cell of the results table.	high
+0x001BF9D8	func_001BF9D8	setColumnText	DESC	Writes a number and a suffix into a cell of the results table.	high
+0x001BFA08	func_001BFA08	setColumnText	DESC	Writes a number into a cell of the results table. | called by func_001B0998__19cRaceResultsOverlayP13tResultsRider, func_001B1278__19cRaceResultsOverlayP13tResultsRideri, func_001B81B8__21cHiScoreRecordOverlay	high
+0x001BFA30	func_001BFA30	setColumnText	DESC	Copies a text into a cell of the results table. | called by func_001AF950__19cRaceResultsOverlay, func_001B0188__19cRaceResultsOverlay, func_001B0998__19cRaceResultsOverlayP13tResultsRider	high
+0x001BFA50	func_001BFA50	setColumnText	DESC	Copies a text into a cell of the results table. | called by func_001AF950__19cRaceResultsOverlay, func_001B0188__19cRaceResultsOverlay, func_001B1278__19cRaceResultsOverlayP13tResultsRideri	high
+0x001BFA70	func_001BFA70	getColumnText	DESC	Returns the text of a cell of the results table.	high
+0x001BFA90	func_001BFA90	getColumnText	DESC	Returns the text of a cell of the results table.	high
+0x001BFAB0	func_001BFAB0	setColumnHeader	DESC	Sets the header text of a column. | called by func_001AF950__19cRaceResultsOverlay, func_001B0188__19cRaceResultsOverlay, func_001B81B8__21cHiScoreRecordOverlay	high
+0x001BFAC8	func_001BFAC8	setColumnHeader	DESC	Sets the header text of a column. | called by func_001B81B8__21cHiScoreRecordOverlay	high
+0x001BFAE0	func_001BFAE0	getColumnHeader	DESC	Returns the header text of a column.	high
+0x001BFAF8	func_001BFAF8	getColumnHeader	DESC	Returns the header text of a column.	high
+0x001BFB10	func_001BFB10	setTitle	DESC	Sets the title of the results screen. | called by func_001AF950__19cRaceResultsOverlay, func_001B0188__19cRaceResultsOverlay, func_001B07F8__19cRaceResultsOverlay	high
+0x001BFB20	func_001BFB20	setTitle	DESC	Sets the title of the results screen. | called by func_001C0050__16cUnlockedOverlayi	high
+0x001BFB30	func_001BFB30	getTitle	DESC	Returns the title of the results screen.	high
+0x001BFB40	func_001BFB40	getTitle	DESC	Returns the title of the results screen.	high
+0x001BFB50	func_001BFB50	setColumnAlign	DESC	Sets the alignment of a column.	high
+0x001BFB68	func_001BFB68	getColumnAlign	DESC	Returns the alignment of a column.	high
+0x001BFB80	func_001BFB80	setColumnWidth	DESC	Sets the width of a column by placing the next one.	high
+0x001BFBB0	func_001BFBB0	getColumnWidth	DESC	Returns the distance from a column to the next one.	high
+0x001BFBE0	func_001BFBE0	setColumnX	DESC	Sets the x position of a column.	high
+0x001BFBF8	func_001BFBF8	getColumnX	DESC	Returns the x position of a column.	high
+0x001BFDC8	func_001D3B00	getInput	DESC	Returns the buttons that were just pressed; the base class returns none. | virtual, 4 addresses share the slot name;	high
+0x001BFDE8	func_001BFDE8	isManagerActive	DESC	Tells whether the memory card manager is running for the overlay.	high
+0x001BFF68	func_001BFF68	hasMessage	DESC	Tells whether a message is up.	high
+0x001C0020	func_001C0020	getOverlayPicture	DESC	Returns the overlay picture with this index. | called by func_001C0068__14cScreenOverlayiffiff	high
+0x001C0048	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001C0050	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001C0058	func_001C0058	renderFront	DESC	Draws the overlay's front layer. | virtual, 14 addresses share the slot name;	high
+0x001C0060	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001C0068	func_001C0068	drawPicture	DESC	Draws the overlay picture with this index at a position and scale. | called by func_0014C2D0__FP10cLessonManP14cScreenOverlay, func_001A2C40__11cHUDOverlayiffff, func_001A91C8__16cBackdropOverlayfffff	high
+0x001C00D8	func_001C00D8	isShown	DESC	Tells whether the overlay is shown.	high
+0x001C0180	func_001C0180	restoreFlags	DESC	Sets the overlay's flags back to the remembered ones.	high
+0x001C0190	func_001C0190	saveFlags	DESC	Remembers the overlay's flags.	high
+0x001C01A0	func_001C01A0	getHelpRaceOverlay	DESC	Returns the overlay itself if it's the race help overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01A8	func_001C01A8	getNextRaceOverlay	DESC	Returns the overlay itself if it's the next race overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01B0	func_001C01B0	getSelectNextVenueOverlay	DESC	Returns the overlay itself if it selects the next venue, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01B8	func_001C01B8	getSelectNextEventOverlay	DESC	Returns the overlay itself if it selects the next event, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01C0	func_001C01C0	getPointDistributionOverlay	DESC	Returns the overlay itself if it's the point distribution overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01C8	func_001C01C8	getPopFinishOverlay	DESC	Returns the overlay itself if it's the finish overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01D0	func_001C01D0	getRaceResultsOverlay	DESC	Returns the overlay itself if it's the race results overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01D8	func_001C01D8	getPauseMenuOverlay	DESC	Returns the overlay itself if it's the pause menu, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C01E0	func_001C01E0	getReplayOverlay	DESC	Returns the overlay itself if it's the replay overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001C0DA8	func_001C0DA8	UpdateLodSettings	DESC	Works out the texture LOD settings from the game's current view mode. | called by Init__10cPS2TexMan, func_001C1F50__10cPS2TexManiiii, func_001C3348__10cPS2TexMan	high
+0x001C3348	func_001C3348	UpdateTextures	DESC	Lowers every texture's use count each frame and sets the LOD values again when the view mode changes. | called by DrawFrame__15cPS2GraphicsMan	high
+0x001C3650	func_001C3650	EvictBlock	DESC	Returns a free texture block of this size, or frees the least used one. | called by func_001C3818__10cPS2TexManiiRPUl	high
+0x001C3760	func_001C3760	EvictSlot	DESC	Returns a free palette slot, or frees the least used one. | called by func_001C3818__10cPS2TexManiiRPUl	high
+0x001C3BA8	func_001C3BA8	UploadImage	DESC	Sends a texture's image to an address in GS memory. | called by func_001C1F50__10cPS2TexManiiii	high
+0x001C4088	func_001C4088	Init	DESC	Allocates the texture state and draw state pools and clears the manager. | called by Init__15cPS2GraphicsMan	high
+0x001C4158	func_001C4158	Purge	DESC	Frees the texture state and draw state pools. | called by Purge__15cPS2GraphicsMan	high
+0x001C41A0	func_001C41A0	Clear	DESC	Empties the manager for a new frame and sets the default draw state. | called by DrawFrame__15cPS2GraphicsMan, func_001C4088__16cPS2DrawStateMan	high
+0x001C4220	func_001C4220	SetDefaultState	DESC	Writes the default values into a draw state. | called by func_001C41A0__16cPS2DrawStateMan, func_001C4FE0__16cPS2DrawStateManRPUl, func_001C51F0__16cPS2DrawStateManRPUl	high
+0x001C4270	func_001C4270	ClearBuckets	DESC	Empties the 512 texture state buckets. | called by func_001C41A0__16cPS2DrawStateMan	high
+0x001C42A0	func_001C42A0	SortDrawStates	DESC	Sorts the draw states by their key, the low half first and then the high half. | called by func_001C4FE0__16cPS2DrawStateManRPUl	high
+0x001C4340	func_001C4340	SelectTexState	DESC	Selects the node for the current two textures, or adds it. | called by func_001C4F28__16cPS2DrawStateManPUlT1i	high
+0x001C4468	func_001C4468	SelectDrawState	DESC	Selects the node with the current draw state under the current texture state, or adds it. | called by func_001C4F28__16cPS2DrawStateManPUlT1i	high
+0x001C4638	func_001C4638	SetZBuffer	DESC	Sets the format and the page of the Z buffer. | called by ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss	high
+0x001C4D30	func_001C4D30	SetTextures	DESC	Sets the two current textures. | called by AddDMAToWorld__15cPS2GraphicsManPUlT1b, func_001C4EE8__16cPS2DrawStateManP13tPS2DrawState, func_001E88C8__15cPS2GraphicsMan	high
+0x001C4EE8	func_001C4EE8	SetStateAndTextures	DESC	Sets the current draw state and its two textures.	high
+0x001C4F28	func_001C4F28	AddDMA	DESC	Links a DMA packet to the node of the current textures and draw state. | called by AddDMAToWorld__15cPS2GraphicsManPUlT1b	high
+0x001C56A8	func_001C56A8	WriteScissor	DESC	Adds a packet that sets the scissor rectangle of both contexts to a window.	high
+0x001C57B8	func_001C57B8	WriteAlpha	DESC	Adds a packet that sets the blend equation of a context.	high
+0x001C5A18	func_001C5A18	WriteClamp	DESC	Adds a packet that sets the texture clamp of a context.	high
+0x001C5AC0	func_001C5AC0	WriteZBuffer	DESC	Adds a packet that sets the Z buffer and its mask for a context.	high
+0x001C5B78	func_001C5B78	WriteTest	DESC	Adds a packet that sets the alpha and depth tests of a context.	high
+0x001C6F98	func_001C6F98	isSameDrawState	DESC	Returns whether two draw states have the same settings, textures aside. | called by func_001C4468__16cPS2DrawStateMani	high
+0x001C7068	func_001C7068	hasTextures	DESC	Returns whether a texture state is for these two textures. | called by func_001C4340__16cPS2DrawStateMan	high
+0x001C7290	func_001C7290	renderBuckets	DESC	Renders the game's draw buckets. | called by func_001C72E8__FP5cGame	high
+0x001C8EC8	func_001C8EC8	initCells	DESC	Sets up the eight cells of the snowfall. | called by __12cSnowFallMani	high
+0x001C90C8	func_001C90C8	setAlpha	DESC	Sets the alpha of the snowfall.	high
+0x001C90D0	func_001C90D0	setDensity	DESC	Sets the density of the snowfall. | called by Init__5cGame, func_0017DF00__12cSnowFallMan	high
+0x001C9130	func_001C9130	setCellSize	DESC	Sets the size of a snowfall cell.	high
+0x001C91C0	func_001C91C0	setRange	DESC	Sets the near and far range of the snowfall. | called by Init__5cGame	high
+0x001C9208	func_001C9208	setVelocity	DESC	Sets the velocity of the snowfall.	high
+0x001C9BA8	func_001C9BA8	createVolumes	DESC	Creates the fog volumes. | called by __10cFogObjMani	high
+0x001C9CD0	func_001C9CD0	deleteVolumes	DESC	Deletes the fog volumes. | called by _$_10cFogObjMan	high
+0x001CDFC0	func_001CDFC0	setIntensity	DESC	Sets the intensity of the lens flare.	high
+0x001CE000	func_001CE000	getIntensity	DESC	Returns the intensity of the lens flare.	high
+0x001CF6E8	func_001CF6E8	drawManagerState	DESC	Draws the message or screen that belongs to the manager's state. | called by func_001CF628__17cMCOverlayManager	high
+0x001D22C8	func_001D22C8	drawSaving	DESC	Draws the message shown while a file is saved. | virtual, 2 addresses share the slot name;	high
+0x001D2320	func_001D2320	drawSaveDone	DESC	Draws the message for a finished save.	high
+0x001D23B0	func_001D23B0	drawSaveFailed	DESC	Draws the message for a failed save.	high
+0x001D2428	func_001D2428	drawSaveTooBig	DESC	Draws the message for a save that doesn't fit on the card.	high
+0x001D24A0	func_001D24A0	drawLoading	DESC	Draws the message shown while a file is loaded.	high
+0x001D24F8	func_001D24F8	drawLoadDone	DESC	Draws the message for a finished load.	high
+0x001D2588	func_001D2588	drawLoadFailed	DESC	Draws the message for a failed load.	high
+0x001D2600	func_001D2600	drawCheckCards	DESC	Draws the message for the state that checks the cards.	high
+0x001D2648	func_001D2648	drawCheckCardsWait	DESC	Draws the message for the state that waits for the card check.	high
+0x001D2690	func_001D2690	drawReadingCard	DESC	Draws the message shown while the card is read.	high
+0x001D26D8	func_001D26D8	drawOverwriteConfirm	DESC	Draws the question whether to overwrite the file.	high
+0x001D2770	func_001D2770	drawNoCardsError	DESC	Draws the message for the state without a card.	high
+0x001D2808	func_001D2808	drawCardInvalid	DESC	Draws the message for the state with an invalid card.	high
+0x001D28A0	func_001D28A0	drawNoFreeBlocks	DESC	Draws the message for a card without free blocks.	high
+0x001D2938	func_001D2938	drawFormatConfirm	DESC	Draws the question whether to format the card.	high
+0x001D29D0	func_001D29D0	drawFormatProgress	DESC	Draws the message shown while the card is formatted.	high
+0x001D2A28	func_001D2A28	drawFormatFailed	DESC	Draws the message for a failed format.	high
+0x001D2AA0	func_001D2AA0	drawDeleteConfirm	DESC	Draws the question whether to delete the file.	high
+0x001D2B38	func_001D2B38	drawDeleteDoneWait	DESC	Draws the message for the wait after a delete.	high
+0x001D2B90	func_001D2B90	drawDeleteProgress	DESC	Draws the message shown while a file is deleted.	high
+0x001D2BE8	func_001D2BE8	drawDeleteDone	DESC	Draws the message for a finished delete.	high
+0x001D2C78	func_001D2C78	drawDeleteFailed	DESC	Draws the message for a failed delete.	high
+0x001D3A90	func_001D3A90	drawDeviceSelect	DESC	Draws the screen that lists the memory card slots. | virtual, 3 addresses share the slot name;	high
+0x001D3A98	func_001D3A98	drawLoadScreen	DESC	Draws the load screen.	high
+0x001D3AA0	func_001D3AA0	drawSaveScreen	DESC	Draws the save screen. | virtual, 2 addresses share the slot name;	high
+0x001D3AA8	func_001D3AA8	drawMessage	DESC	Draws the text in a box. | virtual, 2 addresses share the slot name;	high
+0x001D3AB0	func_001D3AB0	drawQuestion	DESC	Draws the text in a box with a yes and a no. | virtual, 2 addresses share the slot name;	high
+0x001D3AF8	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001D3B00	func_001D3B00	getInput	DESC	Returns the buttons that were just pressed; the base class returns none. | virtual, 4 addresses share the slot name;	high
+0x001D3BB0	func_001D3BB0	clear	DESC	Empties the item. | called by func_001D42F0__14cUnknown1D42F0	high
+0x001D3C00	func_001D3C00	render	DESC	Draws the item and marks it when it's selected. | called by func_001D4338__14cUnknown1D42F0	high
+0x001D3E40	func_001D3E40	increaseField	DESC	Raises the selected field of the item. | called by func_001D47F0__14cUnknown1D42F0	high
+0x001D3F30	func_001D3F30	decreaseField	DESC	Lowers the selected field of the item. | called by func_001D47F0__14cUnknown1D42F0	high
+0x001D4020	func_001D4020	nextField	DESC	Selects the next field of the item.	high
+0x001D40F0	func_001D40F0	previousField	DESC	Selects the previous field of the item.	high
+0x001D41C0	func_001D41C0	setField	DESC	Selects a field of the item. | called by func_001D4020__14cUnknown1D3BB0, func_001D40F0__14cUnknown1D3BB0, func_001D47F0__14cUnknown1D42F0	high
+0x001D42F0	func_001D42F0	clear	DESC	Empties the page. | called by __14cUnknown1D42F0	high
+0x001D4338	func_001D4338	render	DESC	Draws the items of the page.	high
+0x001D4410	func_001D4410	addTexture	DESC	Adds a texture item to the page. | called by func_001D4DE8__14cUnknown1D42F0i	high
+0x001D4538	func_001D4538	addStringId	DESC	Adds an item with a text from the text table to the page. | called by func_001D4DE8__14cUnknown1D42F0i	high
+0x001D4660	func_001D4660	addText	DESC	Adds a text item to the page. | called by func_001D4DE8__14cUnknown1D42F0i	high
+0x001D4790	func_001D4790	nextItem	DESC	Selects the next item. | called by func_001D47F0__14cUnknown1D42F0	high
+0x001D47C0	func_001D47C0	previousItem	DESC	Selects the previous item. | called by func_001D47F0__14cUnknown1D42F0	high
+0x001D47F0	func_001D47F0	update	DESC	Handles the input of the editor.	high
+0x001D4CF0	func_001D4CF0	show	DESC	Shows the editor. | called by func_001D47F0__14cUnknown1D42F0	high
+0x001D4D00	func_001D4D00	hide	DESC	Hides the editor. | called by __14cUnknown1D42F0, func_001D47F0__14cUnknown1D42F0	high
+0x001D8490	func_001D8490	init	DESC	Sets up the particle effect at a matrix from its data. | called by __12cEmitterNodeiP14cBxReplayFrame, __12cEmitterNodeiP15tInstanceRecordP17tMakeParticleData, __13cParticleNodeiP14cBxReplayFrame	high
+0x001D8B20	func_001D8B20	update	DESC	Steps the emitter by one 60th of a second, until its time is over. | called by update__12cEmitterNode, update__13cParticleNode, update__19cCollideEmitterNode	high
+0x001D8BC8	func_001D8BC8	render	DESC	Draws the emitter's particles if its box is in view. | called by func_0017DF00__12cEmitterNode, func_0017DF00__13cParticleNode, func_0017DF00__19cCollideEmitterNode	high
+0x001D8FD8	func_001D8FD8	allocParticle	DESC	Takes a particle from the free list, or returns 0 if it's empty. | called by func_001D9208__12cParticleManiRC8t4VectorT2	high
+0x001D9018	func_001D9018	freeParticle	DESC	Puts a particle back in the free list. | called by func_001D9138__12cParticleMani, func_001D9208__12cParticleManiRC8t4VectorT2	high
+0x001D9060	func_001D9060	addSlot	DESC	Copies the settings into a free emitter slot and returns its index, or -1. | called by update__14cBoarderRender	high
+0x001D9108	func_001D9108	getSettings	DESC	Returns the settings of an active emitter slot. | called by update__14cBoarderRender	high
+0x001D9138	func_001D9138	removeSlot	DESC	Frees the particles of an emitter slot and the slot. | called by update__14cBoarderRender	high
+0x001D9208	func_001D9208	updateSlot	DESC	Moves an emitter slot to a position and updates its particles. | called by update__14cBoarderRender	high
+0x001D9700	func_001D9700	renderSlot	DESC	Draws the particles of an emitter slot. | called by func_0017DF00__12cParticleMan	high
+0x001D9EB8	func_001D9EB8	QueueProjectiveTexture	DESC	Adds a projective texture to the queue for the patches.	high
+0x001DB150	func_001DB150	InitPatchPool	DESC	Allocates the patch pool and clears the patch lists. | called by Init__13cPS2BezierMan	high
+0x001DB1C8	func_001DB1C8	PurgePatchPool	DESC	Frees the patch pool. | called by Purge__13cPS2BezierMan	high
+0x001DB1E8	func_001DB1E8	InitTables	DESC	Allocates and fills the bezier tables. | called by Init__13cPS2BezierMan	high
+0x001DB4F8	func_001DB4F8	PurgeTables	DESC	Frees the bezier tables. | called by Purge__13cPS2BezierMan	high
+0x001DB530	func_001DB530	FillBasisTable	DESC	Fills a table with t cubed, t squared, t and 1 for each step. | called by func_001DB1E8__13cPS2BezierMan	high
+0x001DEA88	func_001DEA88	InitNodeLists	DESC	Empties the three object lists and puts the 64 nodes in the free one. | called by Init__15cPS2GraphicsMan	high
+0x001DEB40	func_001DEB40	AddNode	DESC	Moves a node to the front of a list. | called by CreateGridMesh__15cPS2GraphicsManiii, DeleteGridMesh__15cPS2GraphicsManP9cGridMesh, func_001DEA88__15cPS2GraphicsMan	high
+0x001DEBD0	func_001DEBD0	RemoveNode	DESC	Takes a node out of its list. | called by func_001DEB40__15cPS2GraphicsManP13tGraphicsNodei	high
+0x001DEC38	func_001DEC38	DeleteQueuedObjects	DESC	Deletes the queued objects that are two frames old, or all of them if forced. | called by DrawFrame__15cPS2GraphicsMan, func_001E40F0__15cPS2GraphicsMan	high
+0x001E1B10	func_001E1B10	ClipBoxToView	DESC	Tests a box against the view with the current matrix.	high
+0x001E1E68	func_001E1E68	ClipBoxToGuardBand	DESC	Tests a box against the guard band.	high
+0x001E88C8	func_001E88C8	ApplyDrawState	DESC	Passes the current draw state and textures to the draw state manager if they have changed. | called by func_001E9628__15cPS2GraphicsMan	high
+0x001E93B8	func_001E93B8	SetVu1Program	DESC	Sets the VU1 program and its packet in the current draw state.	high
+0x001E9FE0	func_001E9FE0	GetDrawStateMan	DESC	Returns the draw state manager.	high
+0x001EA068	func_001EA068	GetBezierMan	DESC	Returns the bezier patch manager.	high
+0x001EB6D0	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001EC548	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001EC6E8	func_001EC6E8	snapPanel	DESC	Puts the replay panel at the resting place for its state. | called by func_001C0050__21cReplayControlOverlayi	high
+0x001EC728	func_001EC728	slidePanel	DESC	Moves the replay panel a step towards the resting place for its state. | called by func_001A88F8__21cReplayControlOverlay	high
+0x001EC7D8	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001EC808	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001ECEA0	func_001ECEA0	drawStateText	DESC	Draws the text of the replay's state. | called by func_001C0060__21cReplayControlOverlay	high
+0x001ED490	func_001ED490	drawTimelineMarks	DESC	Draws the marks on the replay timeline. | called by func_001C0060__21cReplayControlOverlay	high
+0x001EDEF0	func_001EDEF0	drawTimeline	DESC	Draws the replay timeline. | called by func_001C0060__21cReplayControlOverlay	high
+0x001EEE00	func_001EEE00	drawHelp	DESC	Draws the help for the replay controls. | called by func_001C0060__21cReplayControlOverlay	high
+0x001EF750	func_001A88F8	updateOverlay	DESC	Updates the overlay each frame. | virtual, 19 addresses share the slot name; called by func_001A88F8__11cHUDOverlay	high
+0x001EF7F0	func_001C0050	onShow	DESC	Sets the overlay up when it's shown for a player. | virtual, 18 addresses share the slot name;	high
+0x001EF918	func_001C0048	onHide	DESC	Cleans up when the overlay is hidden for a player. | virtual, 11 addresses share the slot name;	high
+0x001EF990	func_001EF990	setState	DESC	Sets the state of the replay overlay. | called by OnUpdate__15cEndRaceHandlerR3cAI, func_00182068__5cGame, func_001A88F8__14cReplayOverlay	high
+0x001EFE38	func_001C0060	renderBack	DESC	Draws the overlay's back layer. | virtual, 17 addresses share the slot name;	high
+0x001EFEF0	func_001EFEF0	updateMenu	DESC	Handles the input in the replay menu. | called by func_001A88F8__14cReplayOverlay	high
+0x001F00C8	func_001F00C8	updateQuitMessage	DESC	Handles the answer to the question whether to quit the replay. | called by func_001A88F8__14cReplayOverlay	high
+0x001F01E8	func_001F01E8	drawReplayMenu	DESC	Draws the replay menu. | called by func_001C0060__14cReplayOverlay	high
+0x001F0308	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x001F0498	func_001D3B00	getInput	DESC	Returns the buttons that were just pressed; the base class returns none. | virtual, 4 addresses share the slot name;	high
+0x001F0598	func_001C01E0	getReplayOverlay	DESC	Returns the overlay itself if it's the replay overlay, else 0. | virtual, 2 addresses share the slot name;	high
+0x001F0E80	func_001F0E80	update	DESC	Advances the counter and tells whether it has reached its end. | called by func_001F12D0__14cUnknown1F10C0	high
+0x001F0F48	func_001F0F48	getValue	DESC	Returns the counter's current value. | called by func_001F1488__14cUnknown1F10C0i	high
+0x001F11C0	func_001F11C0	addRecord	DESC	Adds a record. | called by func_00182060__17cFlakeSpinnerLoad, func_001C0050__16cUnlockedOverlayi, func_00246700__12c1PTrackLoad	high
+0x001F1258	func_001F1258	reset	DESC	Empties the records. | called by __14cUnknown1F10C0, func_001C0050__16cUnlockedOverlayi	high
+0x001F1448	func_001F1448	getCount	DESC	Returns the count of the record with this id. | called by func_001C0058__16cUnlockedOverlay, unknownSlot8__12c1PTrackLoad, unknownSlot8__17cRiderRankingLoad	high
+0x001F1488	func_001F1488	getValue	DESC	Returns the value of the record with this id. | called by func_00244FC8__17cFlakeSpinnerLoadP12tSpinnerSlot, unknownSlot7__12c1PTrackLoad	high
+0x001F9E50	func_001F9E50	getPicture	DESC	Returns the picture with this index. | called by func_0014BD98__10cLessonMan, func_001550E0__14cGameTrickInfoPfif, func_00183AE8__12cStartScreenffiPCUs	high
+0x001F9E90	func_001F9E90	copyPicture	DESC	Copies one picture's record to another. | called by unknownSlot10__12c2PTrackLoad	high
+0x001FA838	func_001FA838	updatePoses	DESC	Updates the poses of the node. | called by update__15cSplinePathNode	high
+0x001FA8D8	func_001FA8D8	updatePose	DESC	Updates the pose with this index. | called by func_001FA838__15cSplinePathNodeP8t4Vector	high
+0x001FB300	func_001FB300	setColour	DESC	Sets the colour of the node.	high
+0x001FB350	func_001FB350	setSpeed	DESC	Sets the speed along the path.	high
+0x001FC178	func_001FC178	drawPictureSized	DESC	Draws an overlay picture at a size. | called by func_0014EED0__FPvffiff, func_00155040__FPvffiff, func_001843E0__FPvffiff	high
+0x001FC330	func_001FC330	drawPicture	DESC	Draws an overlay picture with a colour for each corner.	high
+0x001FC728	func_001FC728	drawPictureTiled	DESC	Draws an overlay picture as tiles. | called by func_001A2C40__11cHUDOverlayiffff, func_001AD628__17cPauseMenuOverlay, func_002449F8__17cFlakeSpinnerLoadP12tSpinnerSlot	high
+0x001FCCC8	func_001FCCC8	drawPictureTiled	DESC	Draws an overlay picture as tiles with a colour for each corner. | called by unknownSlot11__16cFE3DProgressBar	high
+0x001FEAF0	func_001FEAF0	drawPictureRotated	DESC	Draws an overlay picture turned by an angle.	high
+0x001FECE8	func_001FECE8	update	DESC	Advances the screen fade and the squeeze. | called by unknownSlot5__5cFE3D, unknownSlot5__5cGame	high
+0x001FF000	func_001FF000	renderFade	DESC	Draws the screen fade. | called by unknownSlot6__5cFE3D, unknownSlot6__5cGame	high
+0x001FF2B0	func_001FF2B0	startSqueeze	DESC	Starts to squeeze the picture on the screen. | called by func_00110A40__3cAI	high
+0x001FF608	func_001FF608	applyDisplayFormat	DESC	Sets the squeezed display format while the squeeze is on.	high
+0x001FF648	func_001FF648	startFade	DESC	Starts a fade with a colour and the times to fade in, hold and fade out. | called by Init__5cFE3D, func_00274878__10cFE3DState, func_002749F0__10cFE3DState	high
+0x001FF6A0	func_001FF6A0	stop	DESC	Stops the screen fade. | called by _$_5cFE3D, func_001FF2B0__FP13cAIUnknown72Cf, func_001FF4C8__13cAIUnknown72Cf	high
+0x00200098	func_00200098	releaseStream	DESC	Releases a video stream. | called by _$_10cMovieNode, func_00269CC8__18cFE3DMovieGeometry, func_00274EC0__19cFE3DStateTrickBookP10cFE3DState	high
+0x00200148	func_00200148	resetAll	DESC	Releases all video streams. | called by func_00274EC0__19cFE3DStateTrickBookP10cFE3DState	high
+0x002002E8	func_002002E8	getStreamStatus	DESC	Returns the status of a video stream. | called by func_00275148__19cFE3DStateTrickBook	high
+0x00200390	func_00200390	renderModels	DESC	Renders the models of the world. | called by func_0017DF00__14cModelsObjNode, unknownSlot6__5cFE3D	high
+0x00200680	func_00200680	renderInstance	DESC	Renders one instance. | called by func_0017DF00__11cRollerNode, unknownSlot10__13cFE3DGeometryi	high
+0x002006E8	func_002006E8	addHalos	DESC	Adds the halos of the lights. | called by func_0017DF00__14cLensFXObjNode	high
+0x002008F8	func_002008F8	renderPatches	DESC	Renders the terrain patches. | called by func_0017DF00__15cTerrainObjNode, unknownSlot6__5cFE3D	high
+0x002010C8	func_002010C8	createTextures	DESC	Creates the textures of the boarder. | called by __14cFE3DCharacteri, func_00111108__3cAIii, func_002670A0__14cFE3DCharacter	high
+0x00201138	func_00201138	buildBoarder	DESC	Builds the boarder from the loaded files. | called by func_00201790__8cBdrLoadP8cBoarderiG14tUnknown201A98, func_002021F8__13cAsyncBdrLoadi	high
+0x00201790	func_00201790	loadBoarder	DESC	Loads the boarder's files and builds him before it returns. | called by func_00111108__3cAIii	high
+0x00201C20	func_00201C20	cancel	DESC	Cancels the load in a slot. | called by _$_13cAsyncBdrLoad, func_00112920__3cAI, func_00266390__14cFE3DCharacter	high
+0x00201D30	func_00201D30	isLoaded	DESC	Tells whether the files of a slot are loaded. | called by func_00112920__3cAI, unknownSlot12__14cFE3DCharacter	high
+0x00201E68	func_00201E68	startLoad	DESC	Starts to load a boarder's files and returns the slot. | called by func_00112920__3cAI, func_00266320__14cFE3DCharacter, unknownSlot12__14cFE3DCharacter	high
+0x002021F8	func_002021F8	finishLoad	DESC	Builds the boarder from the loaded files of a slot. | called by func_00112920__3cAI, unknownSlot12__14cFE3DCharacter	high
+0x002027F0	func_002027F0	blendArrays	DESC	Blends two arrays of values. | called by func_00202B00__13cAIUnknown7C0	high
+0x00202868	func_00202868	reset	DESC	Removes all animations from the blend. | called by func_0015F7C8__14cAIUnknown46C0	high
+0x00202930	func_00202930	addAnim	DESC	Adds an animation with its weight to the blend. | called by func_0015F7C8__14cAIUnknown46C0	high
+0x00203AE0	func_00203AE0	addHead	DESC	Adds the sequence at the front of the list. | called by func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii	high
+0x00203B48	func_00203B48	init	DESC	Empties the list. | called by __14cAIUnknown46C0, func_00203C20__17tSkelSequenceList	high
+0x00203B60	func_00203B60	get	DESC	Returns the sequence with this index.	high
+0x00203B98	func_00203B98	getCount	DESC	Returns the number of sequences in the list. | called by func_0015A798__17tSkelSequenceListP14cBxReplayFrame	high
+0x00203C20	func_00203C20	clear	DESC	Removes every sequence from the list. | called by func_0015EE30__14cAIUnknown46C0, func_0015F020__14cAIUnknown46C0, func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii	high
+0x00203C90	func_00203C90	setNext	DESC	Sets the next sequence.	high
+0x00203C98	func_00203C98	setPrevious	DESC	Sets the previous sequence.	high
+0x00203CA0	func_00203CA0	getNext	DESC	Returns the next sequence.	high
+0x00203CA8	func_00203CA8	getPrevious	DESC	Returns the previous sequence.	high
+0x00203CB0	func_00203CB0	unlink	DESC	Takes the sequence out of its list.	high
+0x00203CD8	func_00203CD8	insertAfter	DESC	Puts the sequence into a list after another one.	high
+0x00203E98	func_00203E98	create	DESC	Allocates the memory bank. | called by func_00123060__13cAIUnknown79Cii	high
+0x00203F60	func_00203F60	alloc	DESC	Hands out the next bytes of the memory bank. | called by func_00205080__14cUnknown205018PC15tMdfModelHeaderPCv, func_00206D68__10tCharModeli, func_00207B58__13cAIUnknown79Ci	high
+0x00203FA0	func_00203FA0	reset	DESC	Makes the whole memory bank free again. | called by func_00203E98__18cAIUnknown79CTimeri, func_002070A8__13cAIUnknown79C, func_002070E8__FP13cAIUnknown79C	high
+0x00204048	func_00204048	reset	DESC	Clears the texture table. | called by _$_14cAIUnknown4838, __14cAIUnknown4838	high
+0x00204068	func_00204068	createTextures	DESC	Creates the textures of the table. | called by func_002010C8__8cBdrLoadP8cBoarderi	high
+0x002042A0	func_002042A0	loadTextureFile	DESC	Loads a shape pack from the file and adds its textures.	high
+0x002042E8	func_002042E8	loadTextures	DESC	Adds the textures of a shape file. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot, func_002042A0__14cAIUnknown4838PCc	high
+0x002043B0	func_002043B0	updateTextureFile	DESC	Loads a shape pack from the file and replaces the data of its textures.	high
+0x002043F8	func_002043F8	updateTextures	DESC	Replaces the data of the textures whose names are in the shape pack. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot, func_002043B0__14cAIUnknown4838PCc	high
+0x002044C0	func_002044C0	addName	DESC	Returns the index of a texture name, adding it if it's new. | called by func_00204068__14cAIUnknown4838, func_002055C0__14cUnknown205018P14cAIUnknown4838	high
+0x00204588	func_00204588	getTextureId	DESC	Returns the texture id at an index. | called by func_002043F8__14cAIUnknown4838Pv	high
+0x00204598	func_00204598	findTextureId	DESC	Returns the texture id for a name, or -1. | called by func_00205670__14cUnknown205018P14cAIUnknown4838	high
+0x00204F28	func_00204F28	scaleTracks	DESC	Scales the vertices of every key of the material's morph tracks.	high
+0x00205068	func_00205068	clear	DESC	Drops the model header and sets the scale to 1. | called by _$_14cUnknown205018, func_002070E8__FP13cAIUnknown79C	high
+0x00205080	func_00205080	load	DESC	Loads the model part from its header and data. | called by func_00206AC0__10tCharModelPC15tMdfModelHeaderPCv	high
+0x002054F0	func_002054F0	setScale	DESC	Scales the model part. | called by func_00206E30__10tCharModelf	high
+0x002055C0	func_002055C0	addTextureNames	DESC	Adds the names of the part's textures to the texture list. | called by func_00206EA0__10tCharModelP14cAIUnknown4838	high
+0x00205670	func_00205670	resolveTextures	DESC	Replaces the materials' name indices with texture ids, and marks the boots. | called by func_00206F10__10tCharModelP14cAIUnknown4838	high
+0x002057A0	func_002057A0	poseChildren	DESC	Works out the matrices of the child bones. | called by func_002057A0__14cUnknown205018iP8t4Matrix, func_002083D8__13cAIUnknown79CP8t4Matrix, func_002083E8__13cAIUnknown79CP8t4Matrix	high
+0x00205A78	func_00205A78	poseWithIK	DESC	Poses the bones from the matrix, with the two legs or arms solved to reach two points. | called by func_002083F8__13cAIUnknown79CP8t4MatrixPC8t4VectorT2	high
+0x00205E98	func_00205E98	solveTwoBoneIK	DESC	Bends a two-bone chain so that its end reaches a target. | called by func_00205A78__14cUnknown205018P8t4MatrixPC8t4VectorT2	high
+0x00206818	func_00206818	copyBones	DESC	Takes the bone matrices of the parts that this part hangs on. | called by func_00208400__13cAIUnknown79C	high
+0x00206AC0	func_00206AC0	addPart	DESC	Adds a part to the character model. | called by func_00208488__11cMdfArchivePCcP10tCharModel	high
+0x00206B60	func_00206B60	isEqual	DESC	Tells whether two weights of a blended matrix are equal. | called by func_00206B88__FPC17tMdfBlendedMatrixT0	high
+0x00206B88	func_00206B88	isEqual	DESC	Tells whether two blended matrices are equal. | called by func_00206C10__10tCharModel	high
+0x00206C10	func_00206C10	mergeBlendedMatrices	DESC	Gives equal blended matrices of the parts one shared index. | called by func_00206AC0__10tCharModelPC15tMdfModelHeaderPCv	high
+0x00206D68	func_00206D68	allocParts	DESC	Allocates the parts of the character model. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot	high
+0x00206E30	func_00206E30	setScale	DESC	Sets the scale of every part. | called by func_00208220__13cAIUnknown79Cf	high
+0x00206EA0	func_00206EA0	addTextureNames	DESC	Adds the texture names of every part to the texture list. | called by func_002082B8__13cAIUnknown79CP14cAIUnknown4838	high
+0x00206F10	func_00206F10	resolveTextures	DESC	Finds the texture ids of every part. | called by func_00208328__13cAIUnknown79CP14cAIUnknown4838	high
+0x002070E8	func_002070E8	resetBoards	DESC	Drops the board parts of every model and empties the second pool. | called by func_002021F8__13cAsyncBdrLoadi	high
+0x00207B58	func_00207B58	allocModels	DESC	Allocates this many character models from the first pool. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot	high
+0x00207C30	func_00207C30	render	DESC	Blends the bone matrices of a model and draws it. | called by func_001364D0__15cBoarderHandler	high
+0x00207F18	func_00207F18	renderShadow	DESC	Draws the model's shadow with the player's shadow projection. | called by func_001364D0__15cBoarderHandler	high
+0x00208220	func_00208220	setScale	DESC	Sets the scale of the skeleton and of every model. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot	high
+0x002082B8	func_002082B8	addTextureNames	DESC	Adds the texture names of every model to the texture list. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot	high
+0x00208328	func_00208328	resolveTextures	DESC	Finds the texture ids of every model. | called by func_00201138__8cBdrLoadP12tBdrLoadSlot	high
+0x00208398	func_00208398	transformHotSpot	DESC	Works out the matrix of a hot spot on a part. | called by func_00129628__8cBoarder	high
+0x002083D8	func_002083D8	poseBoard	DESC	Poses the bones of the board part. | called by func_0011A840__8cBoarderi, func_0012AE18__8cBoarderf, unknownSlot10__14cFE3DCharacteri	high
+0x002083E8	func_002083E8	poseBody	DESC	Poses the bones of the body part. | called by func_0011A840__8cBoarderi, func_00129628__8cBoarder, unknownSlot10__14cFE3DCharacteri	high
+0x002083F8	func_002083F8	poseBodyWithIK	DESC	Poses the bones of the body part with two limbs solved to reach two points. | called by func_00129628__8cBoarder	high
+0x00208400	func_00208400	copyBones	DESC	Gives the other parts the bone matrices of the parts they hang on. | called by func_001364D0__15cBoarderHandler, unknownSlot10__14cFE3DCharacteri	high
+0x00208488	func_00208488	addModelPart	DESC	Finds the model by name in the archive and adds it to a character model. | called by func_00201118__8cBdrLoadPCcP10tCharModelP11cMdfArchive	high
+0x0020D9F0	func_0020D9F0	GetVolumeControl	DESC	Returns the volume control that a kind of stream uses. | called by func_0020EE58__8cBXAudioif, func_0021D610__8cBXAudioif	high
+0x0020F430	func_0020F430	StartMenuMusic	DESC	Starts the menu music. | called by func_00271390__10cFE3DSoundi, func_002713B0__10cFE3DSound	high
+0x0020F530	func_0020F530	StopMusicAndSpeech	DESC	Stops the music and the speech. | called by func_00271390__10cFE3DSoundi, func_002713A8__10cFE3DSound	high
+0x00210C38	func_00210C38	LoadBoardPrograms	DESC	Loads the sound programs of the boards. | called by func_00211098__8cBXAudio	high
+0x002138F0	func_002138F0	PlayMenuSelect	DESC	Plays the menu's select sound. | called by func_001A8628__14cScreenOverlay, func_001A8668__14cScreenOverlay	high
+0x00213D60	func_00213D60	PlayMenuMove	DESC	Plays the menu's move sound. | called by func_001A8648__14cScreenOverlay, func_001ADD28__17cPauseMenuOverlay	high
+0x00213F88	func_00213F88	PlayMenuBack	DESC	Plays the menu's back sound. | called by func_001A8658__14cScreenOverlay	high
+0x00214878	func_00214878	LoadLoadingScreenBank	DESC	Loads the sound bank of the load screen. | called by unknownSlot9__12c1PTrackLoad, unknownSlot9__12c2PTrackLoad, unknownSlot9__15cFELoadFromQuit	high
+0x002148C8	func_002148C8	IsLoadingScreenBankLoaded	DESC	Tells whether the sound bank of the load screen is loaded. | called by unknownSlot10__12c1PTrackLoad, unknownSlot10__12c2PTrackLoad, unknownSlot10__15cFELoadFromQuit	high
+0x00214D78	func_00214D78	UnloadLoadingScreenBank	DESC	Unloads the sound bank of the load screen. | called by _$_12c1PTrackLoad, _$_12c2PTrackLoad, _$_15cFELoadFromQuit	high
+0x00215220	func_00215220	PlayReplayMusic	DESC	Plays the music of the replay. | called by func_001ADD28__17cPauseMenuOverlay, func_002116D8__8cBXAudio, func_00211B58__8cBXAudio	high
+0x00218EB0	func_00218EB0	PlayFinishLine	DESC	Plays the sounds for the finish line. | called by func_00118F10__8cBoarderf	high
+0x0021A468	func_0021A468	ClearBankUse	DESC	Clears the table of used sound banks. | called by func_00211098__8cBXAudio, func_0021A548__8cBXAudioi	high
+0x0021A498	func_0021A498	FillBankNames	DESC	Writes the names of the sound banks.	high
+0x0021A640	func_0021A640	FindBank	DESC	Returns the sound bank with this name. | called by func_0021D0C0__8cBXAudio, func_0022C648__21cWorldTriggerInstanceiRi	high
+0x0021CE78	func_0021CE78	LoadJukeboxNames	DESC	Loads the song names of the jukebox. | called by __8cBXAudioii14eSOUNDDEF_MODE	high
+0x0021CF38	func_0021CF38	StartJukebox	DESC	Starts the jukebox. | called by func_002713E8__10cFE3DSound	high
+0x0021CFA0	func_0021CFA0	PlayJukeboxSong	DESC	Plays a song in the jukebox. | called by func_002713E0__10cFE3DSoundi	high
+0x0021D020	func_0021D020	StopJukeboxSong	DESC	Stops the song of the jukebox. | called by func_002713D8__10cFE3DSound, func_002713E0__10cFE3DSoundi	high
+0x0021D028	func_0021D028	IsJukeboxSongDone	DESC	Tells whether the song of the jukebox has ended. | called by func_002713D0__10cFE3DSound	high
+0x0021D078	func_0021D078	EndJukebox	DESC	Ends the jukebox. | called by func_002713C8__10cFE3DSound	high
+0x0021D0C0	func_0021D0C0	StartTunnelAmbience	DESC	Starts the ambience sound of the tunnel or river. | called by func_0020EE58__8cBXAudioif	high
+0x0021D5C8	func_0021D5C8	StopTunnelAmbience	DESC	Stops the tunnel ambience. | called by func_0011A348__8cBoarderP14tPathEventNode, func_00211B58__8cBXAudio, func_00218EB0__8cBXAudioP8cBoarder	high
+0x0021E7E0	func_0021E7E0	SetPitchBend	DESC	Sets the pitch bend of the sound. | called by HandleAIGlide__8cBXAudioP20cBankMonitorInstancef, HandleCarve__8cBXAudioP20cBankMonitorInstancef, HandleChatter__8cBXAudioP20cBankMonitorInstancef	high
+0x00222FB0	func_00222FB0	FindFreePathSlot	DESC	Returns the first of the 24 PATH sound slots with no handle. | called by func_002231D8__FPCcP11SNDPLAYOPTSiiPvi	high
+0x00223098	func_00223098	LoadPathBank	DESC	Allocates a buffer the size of the file, reads the bank file into it and returns it. | called by func_00222FE8__FiPCc	high
+0x002235A0	func_002235A0	GetPathTimeRemaining	DESC	Returns the time left in ms of a PATH sound slot, bank or stream, never below 0. | called by PATHI_queuenode__FP9PATHTRACKSc, PATHI_servicetask__Fv, PATHI_servicetimer__Fv	high
+0x00224498	func_00224498	updateVolume	DESC	Works out the song's volume from its own, path and control levels and sets it on the stream unless it's fading out. | called by func_002256A0__9cMusicSys	high
+0x00225588	func_00225588	getNumActiveSongs	DESC	Counts the songs set in PlayedSongMask. | called by func_00187F58__16cSoundVolumeMenu, func_001AD198__17cPauseMenuOverlay, func_00224CF8__9cMusicSysPCc	high
+0x002256A0	func_002256A0	updateVolume	DESC	Updates the playing song's volume, if there is one. | called by SetCurrVolume__8cBXAudioif, Update__11cControllerf	high
+0x00225C30	func_00225C30	fadeOutSong	DESC	Fades the song out over four seconds. | called by func_00271400__10cFE3DSound	high
+0x00225C40	func_00225C40	startBeatTracking	DESC	Remembers the rider and starts the beat monitor, unless it's running already. | called by func_0021C610__8cBXAudioP8cBoarder	high
+0x00225CA8	func_00225CA8	stopBeatTracking	DESC	Stops the beat monitor if it was started for a rider. | called by func_0021C6C0__8cBXAudio	high
+0x00225CE0	func_00225CE0	getCurrentSongIndex	DESC	Counts the active songs before CurrentSong, which is its place in the active list. | called by func_00215220__8cBXAudio	high
+0x00225E30	func_00225E30	getBeatRider	DESC	Returns the rider the beat monitor was started for.	high
+0x00225E38	func_00225E38	isBeatTracking	DESC	Returns the flag that says the beat monitor was started for a rider.	high
+0x00225E40	func_00225E40	applySongDelay	DESC	Calls ApplyDelay on the playing song. | called by MusicBeatCallback__8cBXAudioP16cMonitorInstance	high
+0x00225E58	func_00225E58	getCurrentLoopPath	DESC	Returns the loop path of the current song.	high
+0x00228D10	func_00228D10	ClearAndPurge	DESC	Clears the channel's four requests, then purges its speech instance. | called by OnGainState__19cLessonIntroHandlerR10cLessonMan, OnGainState__21cLessonPerformHandlerR10cLessonMan, OnGainState__21cLessonPreviewHandlerR10cLessonMan	high
+0x0022E4E0	func_0022E4E0	AddSpeechEvent0	DESC	Sends the speech event 0. | called by func_0022E5A8__8cBXAudioi	high
+0x0022E550	func_0022E550	GetSpeechLanguageMask	DESC	Returns the speech bit of the game's language. | called by func_0022E5A8__8cBXAudioi	high
+0x0022E5A8	func_0022E5A8	SayFrontEndLine	DESC	Stops the current speech and plays a character's front end line. | called by func_002714B8__10cFE3DSoundi	high
+0x00230910	func_00230910	GetTrackBit	DESC	Returns the narrator's speech bit for the current track. | called by func_002310C8__FP8cBXAudioP8cBoarderi	high
+0x00230998	func_00230998	StoreNarratorHandle	DESC	Keeps the sample handle of the narrator line that was requested last.	high
+0x00230A00	func_00230A00	LoadNarratorBreakpoints	DESC	Loads the breakpoints of the narrator's sentences. | called by func_00211098__8cBXAudio	high
+0x00230D78	func_00230D78	FreeNarratorBreakpoints	DESC	Frees the breakpoints of the narrator's sentences. | called by _$_8cBXAudio, func_00211960__8cBXAudio	high
+0x00230DD0	func_00230DD0	AddNarratorLine	DESC	Sends the narrator event for a line number and requests its speech. | called by func_00230EE0__FP8cBXAudioi	high
+0x00230EE0	func_00230EE0	PlayNarratorLines	DESC	Requests the narrator lines listed under this id. | called by func_00175F50__9cBxCamera	high
+0x00230FF8	func_00230FF8	PopPlayedNarratorLines	DESC	Removes the narrator lines that have been played from the queue and returns how many there were. | called by func_00175F50__9cBxCamera	high
+0x002312B0	func_002312B0	IsNarratorPlaying	DESC	Tells whether the narrator is speaking. | called by func_00175F50__9cBxCamera	high
+0x00231318	func_00231318	StopNarrator	DESC	Stops the narrator's speech. | called by func_00175EB8__9cBxCamerai, func_00175F50__9cBxCamera	high
+0x00231398	func_00231398	SayLessonLine	DESC	Plays the narrator's line for a point in a lesson, some of them only once. | called by OnGainState__19cLessonIntroHandlerR10cLessonMan, OnGainState__21cLessonPerformHandlerR10cLessonMan, OnGainState__21cLessonPreviewHandlerR10cLessonMan	high
+0x002314E0	func_002314E0	SayPointDistribution	DESC	Plays the narrator's line for the point distribution screen. | called by func_001C0050__25cPointDistributionOverlayi	high
+0x00231548	func_00231548	SayEventResult	DESC	Plays the narrator's line for the result of a race or showoff and returns whether it did. | called by func_00231C50__8cBXAudio, func_00232240__8cBXAudioi, func_00232330__8cBXAudio	high
+0x002315E0	func_002315E0	GetResultBits	DESC	Rates a player's result against the track's limits, as speech bits. | called by func_00231800__FP8cBXAudio, func_00231AF8__FP8cBXAudio	high
+0x00231800	func_00231800	SayRaceResult	DESC	Plays the narrator's line for the player's race result once. | called by func_00231548__FP8cBXAudio	high
+0x00231AF8	func_00231AF8	SayShowoffResult	DESC	Plays the narrator's line for a single player's showoff medal once. | called by func_00231548__FP8cBXAudio	high
+0x00231C50	func_00231C50	SayResultsScreen	DESC	Plays the narrator's lines for the race results screen once. | called by func_001C0050__19cRaceResultsOverlayi	high
+0x00231FF8	func_00231FF8	SayNextRace	DESC	Plays the narrator's lines for the next race screen. | called by func_001C0050__16cNextRaceOverlayi	high
+0x00232240	func_00232240	SayNewRecord	DESC	Plays the narrator's line for a new entry in the record table. | called by func_001B81B8__21cHiScoreRecordOverlay	high
+0x00232330	func_00232330	SayUnlocked	DESC	Plays the narrator's lines for the unlocked screen. | called by func_001C0050__16cUnlockedOverlayi	high
+0x00232498	func_00232498	SayTrick	DESC	Sends the announcer's speech events for a player's trick, by its points and parts. | called by func_00157088__14cAIUnknown5820PC13tTrickNameDefi	high
+0x00233138	func_00233138	SetRoundBits	DESC	Works out the announcer's speech bits for the event type, round and track. | called by func_002334B0__FP8cBXAudio	high
+0x002334B0	func_002334B0	SayEventStart	DESC	Sends the announcer's speech events for the start of an event, by its type, track and round. | called by func_00215288__8cBXAudio	high
+0x00233A18	func_00233A18	SayFinishLine	DESC	Sends the announcer's speech event for the focused player crossing the finish line. | called by func_00218EB0__8cBXAudioP8cBoarder	high
+0x00233D38	func_00233D38	SayWipeout	DESC	Sends the announcer's speech events for the focused player's wipeout. | called by Wipeout__8cBXAudioP8cBoarderf	high
+0x00233E10	func_00233E10	SayTurboUse	DESC	Sends the announcer's speech event for a player using the turbo. | called by TurboUseCheck__8cBXAudioP16cMonitorInstance	high
+0x00233FF0	func_00233FF0	SayTenSecondsLeft	DESC	Sends the announcer's speech event for ten seconds left in a showoff. | called by func_001A88F8__11cHUDOverlay	high
+0x00234058	func_00234058	SayTimeUp	DESC	Sends the announcer's speech event for the time running out in a showoff. | called by OnUpdate__12cRaceHandlerR3cAI	high
+0x00235530	func_00235530	StoreScriptHandle	DESC	Adds the sample handle of a character script's speech to its queue.	high
+0x002355C8	func_002355C8	InitScriptSpeech	DESC	Creates the queue for the sample handles of the character scripts' speech. | called by func_001109B0__3cAI	high
+0x002356A0	func_002356A0	PurgeScriptSpeech	DESC	Stops the character scripts' speech and frees its queue. | called by _$_8cBXAudio, func_00110980__3cAI, func_0020F160__8cBXAudioi	high
+0x002356F0	func_002356F0	QueueScriptLine	DESC	Requests a character script's line ahead of time and holds it. | called by func_001109B0__3cAI	high
+0x00235710	func_00235710	IsScriptLineReady	DESC	Returns whether the queued line of a character script has loaded enough to play. | called by func_00112920__3cAI	high
+0x00235780	func_00235780	PlayScriptEvent	DESC	Plays the sound, music event or speech line of a character script event. | called by func_0015F300__14cAIUnknown46C0P16cBoarderSequence	high
+0x00235B70	func_00235B70	StopAISpeech	DESC	Stops the AI speech. | called by func_00110980__3cAI, func_00271468__10cFE3DSound	high
+0x00235BA8	func_00235BA8	SayScriptLine	DESC	Requests a character script's speech line, at the rider if there is one. | called by func_002356F0__8cBXAudioi, func_00235780__8cBXAudioP8cBoarderi	high
+0x00235D58	func_00235D58	ShouldSay	DESC	Decides at random whether an announcer line of this kind is said, by its chance at the current speech level. | called by func_00232498__8cBXAudioP8cBoarderPC13tTrickNameDefi, func_00233220__FP8cBXAudioP8cBoarderii, func_002333E0__FP8cBXAudioP8cBoarder	high
+0x00236050	func_00236050	init	DESC	Clears the 18 body spheres and sets their radii. | called by func_00116AB8__8cBoarder	high
+0x00236128	func_00236128	setBones	DESC	Stores the pointer to the bone matrices. | called by __8cBoarder, func_00116AB8__8cBoarder	high
+0x00239D18	func_00239D18	addOffset	DESC	Moves the transformed centre of the tree by the offset. | called by func_0013ED30__11cRollerNodeRC8t4Vector	high
+0x0023BBE8	func_0023BBE8	reset	DESC	Clears the archive's handle, name and mounted flag. | called by __14cUnknown23BB70, func_0023BCC0__14cUnknown23BB70	high
+0x0023BE28	func_0023BE28	clearAsyncBigFileRequests	DESC	Clears the table of 100 big-file requests. | called by InitOnce__12cApplication	high
+0x0023BF18	func_0023BF18	finishBigFileRequest	DESC	Marks the request with this handle as loaded, stores its data and calls its callback. | called by func_0023BEB0__Fi	high
+0x0023C010	func_0023C010	startLoad	DESC	Starts an asynchronous load of the path and sets the finish callback on it.	high
+0x0023C050	func_0023C050	cancelLoad	DESC	Cancels and releases the request's asynchronous load.	high
+0x0023C088	func_0023C088	startPendingLoads	DESC	Starts the loads that are waiting for this archive, when it's open and allowed to. | virtual, 2 addresses share the slot name;	high
+0x0023C190	func_0023C190	getArchivePath	DESC	Copies the path in the form the archive wants, with or without the leading bar. | virtual, 2 addresses share the slot name;	high
+0x0023C1D0	func_0023C1D0	getNumPending	DESC	Counts the requests that haven't finished loading.	high
+0x0023C210	func_0023C210	requestFile	DESC	Returns the request for the file, adding a reference to an existing one or making a new one.	high
+0x0023C370	func_0023C370	isLoaded	DESC	Tells whether the request has finished loading. | virtual, 2 addresses share the slot name;	high
+0x0023C398	func_0023C398	getFile	DESC	Unpacks the loaded file into a buffer the request keeps, and returns it. | virtual, 2 addresses share the slot name;	high
+0x0023C5C0	func_0023C5C0	takeFile	DESC	Unpacks the loaded file into a new buffer that belongs to the caller, and returns it. | virtual, 2 addresses share the slot name;	high
+0x0023C7C8	func_0023C7C8	getFileSize	DESC	Returns the unpacked size of the loaded file. | called by func_00158A30__14tAnimBankEntryP13cAsyncBigFile	high
+0x0023C818	func_0023C818	readFile	DESC	Unpacks the loaded file into the caller's buffer and frees the packed data. | called by func_00158A30__14tAnimBankEntryP13cAsyncBigFile	high
+0x0023C8D0	func_0023C8D0	releaseFile	DESC	Drops a reference to the request and frees it when the last one is gone. | virtual, 2 addresses share the slot name;	high
+0x0023CA50	func_0023C190	getArchivePath	DESC	Copies the path in the form the archive wants, with or without the leading bar. | virtual, 2 addresses share the slot name;	high
+0x0023CAD8	func_0023C8D0	releaseFile	DESC	Drops a reference to the request and frees it when the last one is gone. | virtual, 2 addresses share the slot name;	high
+0x0023CB70	func_0023C088	startPendingLoads	DESC	Starts the loads that are waiting for this archive, when it's open and allowed to. | virtual, 2 addresses share the slot name;	high
+0x0023CB78	func_0023C370	isLoaded	DESC	Tells whether the request has finished loading. | virtual, 2 addresses share the slot name;	high
+0x0023CB80	func_0023C398	getFile	DESC	Unpacks the loaded file into a buffer the request keeps, and returns it. | virtual, 2 addresses share the slot name;	high
+0x0023CDB8	func_0023C5C0	takeFile	DESC	Unpacks the loaded file into a new buffer that belongs to the caller, and returns it. | virtual, 2 addresses share the slot name;	high
+0x0023D368	func_0023D368	purge	DESC	Frees every group of blocks. | called by _$_5cFE3D, _$_5cGame	high
+0x00244540	func_00244540	drawProgressIcons	DESC	Draws the icons that show the progress of the load. | called by unknownSlot7__12c1PTrackLoad, unknownSlot7__12c2PTrackLoad, unknownSlot7__15cFELoadFromQuit	high
+0x002449F8	func_002449F8	drawBorder	DESC	Draws the border of the load screen. | called by unknownSlot7__12c1PTrackLoad, unknownSlot7__12c2PTrackLoad, unknownSlot7__15cFELoadFromQuit	high
+0x00244EE8	func_00244EE8	drawFlake	DESC	Draws the spinning snowflake.	high
+0x00244FC8	func_00244FC8	drawBackdrop	DESC	Draws the backdrop of the load screen. | called by unknownSlot7__12c1PTrackLoad, unknownSlot7__12c2PTrackLoad, unknownSlot7__15cFELoadFromQuit	high
+0x00245598	func_00245598	getLoadTrack	DESC	Returns the track that is loaded. | called by func_00246700__12c1PTrackLoad, unknownSlot7__12c1PTrackLoad, unknownSlot9__12c1PTrackLoad	high
+0x002459B0	func_002459B0	getModePictureName	DESC	Writes the file name of the picture for the game mode. | called by unknownSlot9__12c1PTrackLoad	high
+0x00245A48	func_00245A48	getTrackPictureName	DESC	Writes the file name of the picture for the track. | called by unknownSlot9__12c1PTrackLoad	high
+0x00245B68	func_00245B68	getRiderPictureName	DESC	Writes the file name of the picture for the rider. | called by unknownSlot9__12c1PTrackLoad, unknownSlot9__12c2PTrackLoad, unknownSlot9__17cRiderRankingLoad	high
+0x00290DE0	func_001D3B00	getInput	DESC	Returns the buttons that were just pressed; the base class returns none. | virtual, 4 addresses share the slot name;	high
+0x00291470	func_001D3AF8	callbackWriteStart	DESC	Called when the manager starts to write a file; the overrides call SettingsWriteStart. | virtual, 8 addresses share the slot name;	high
+0x00293210	func_001D3A90	drawDeviceSelect	DESC	Draws the screen that lists the memory card slots. | virtual, 3 addresses share the slot name;	high

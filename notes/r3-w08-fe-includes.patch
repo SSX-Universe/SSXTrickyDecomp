@@ -1,0 +1,115 @@
+diff --git a/src/fe/fe3dmenu.cpp b/src/fe/fe3dmenu.cpp
+index 14c14057..f5308017 100644
+--- a/src/fe/fe3dmenu.cpp
++++ b/src/fe/fe3dmenu.cpp
+@@ -1,9 +1,13 @@
+ // Descriptive file name (the real one isn't known).
+ #ifdef SKIP_ASM
+ #include "gamedelete.h"
+-#endif
+-#include "fe/fe3dmenu.h"
++#include "ai/motionstates.h"
++#include "bx/appman.h"
++#include "fe/fe3dscene.h"
++#include "fe/fe3dwgroup.h"
+ #include "fe/fe3dsound.h"
++#include "fe/fe3dmenu.h"
++#endif
+ #include "fe/fe3dstates_character.h"
+ #ifdef SKIP_ASM
+ // This order: the file's static initialiser builds the record first.
+diff --git a/src/fe/fe3dscene.cpp b/src/fe/fe3dscene.cpp
+index fae6dfed..35c59647 100644
+--- a/src/fe/fe3dscene.cpp
++++ b/src/fe/fe3dscene.cpp
+@@ -2,8 +2,19 @@
+ #include "common.h"
+ #ifdef SKIP_ASM
+ #include "gamedelete.h"
+-#endif
++#include "ai/motionstates.h"
++#include "bx/appman.h"
++#include "ai/aimanager.h"
++#include "object/objunknown346488.h"
++#include "object/scriptnode.h"
++#include "video/videoplayer.h"
+ #include "fe/fe3dscene.h"
++#include "ai/boarder.h"
++#include "ai/boarderhandler.h"
++#include "fe/fe3dsound.h"
++#include "fe/fe3dwgroup.h"
++#include "fe/fe3dtextentry.h"
++#endif
+ #include "fe/fe3dstate.h"
+ #include "fe/fe3dstates_character.h"
+ #include "fe/fe3dstates_title.h"
+@@ -18,14 +29,12 @@
+ #include "bx/blockman.h"
+ #include "math/eamath.h"
+ #include "render/fogman.h"
+-#include "fe/fe3dsound.h"
+ #include "bx/asyncbigfile.h"
+ #include "_Unknown/tu_001F8C98.h"
+ #include "bx/bxobjnode.h"
+ #include "main/gamedata.h"
+ #include "main/loadmodules.h"
+ #include "object/objnodes.h"
+-#include "object/scriptnode.h"
+ #include "synctask.h"
+ #include "render/graphicsman.h"
+ #include "sound/bxaudio.h"
+diff --git a/src/fe/fe3dstate.cpp b/src/fe/fe3dstate.cpp
+index d448eec6..289f8557 100644
+--- a/src/fe/fe3dstate.cpp
++++ b/src/fe/fe3dstate.cpp
+@@ -2,19 +2,22 @@
+ #include "common.h"
+ #ifdef SKIP_ASM
+ #include "gamedelete.h"
+-#endif
+-#include "fe/fe3dstate.h"
++#include "ai/motionstates.h"
++#include "bx/appman.h"
+ #include "fe/fe3dscene.h"
++#include "fe/fe3dstate.h"
++#include "fe/fe3dwgroup.h"
+ #include "fe/fe3dsound.h"
+-#include "fe/fe3dmenu.h"
++#include "video/videoplayer.h"
+ #include "fe/fe3dtextentry.h"
++#endif
++#include "fe/fe3dmenu.h"
+ #include "fe/fe3dwidgets.h"
+ #include "_Unknown/tu_001F8C98.h"
+ #include "_Unknown/tu_00268940.h"
+ #include "_Unknown/tu_0026CDC8.h"
+ #include "_Unknown/tu_002B51D8.h"
+ #include "fe/fe3danim.h"
+-#include "fe/fe3dtextentry.h"
+ #include "fe/fe3dstates_options.h"
+ #include "realmem.h"
+ #include "render/graphicsman.h"
+diff --git a/src/fe/fe3dwidgets.cpp b/src/fe/fe3dwidgets.cpp
+index 447b3547..fa8b110b 100644
+--- a/src/fe/fe3dwidgets.cpp
++++ b/src/fe/fe3dwidgets.cpp
+@@ -9,6 +9,7 @@
+ #include "render/unknown337fe8.h"
+ #include "ui/overlayrecord.h"
+ #include "fe/fe3dwidgets.h"
++#include "fe/fe3dtextentry.h"
+ #endif
+ #include "fe/fe3dstate.h"
+ #include "_Unknown/tu_0026CDC8.h"
+diff --git a/src/ui/uidef.cpp b/src/ui/uidef.cpp
+index 6ad09344..c52cc8e2 100644
+--- a/src/ui/uidef.cpp
++++ b/src/ui/uidef.cpp
+@@ -5,6 +5,7 @@
+ #include "bx/appman.h"
+ #include "fe/fe3dscene.h"
+ #include "ai/boarder.h"
++#include "ui/resultsoverlay.h"
+ #include "main/memcard.h"
+ #endif
+ #include "fe/fe3dstatebase.h"

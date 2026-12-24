@@ -1,0 +1,223 @@
+0x001108F0	func_001108F0	init	SSX3	SSX 3 cAI::init (ai/ai.cpp:58), virtual in both: clears the states, handlers and rider lists, then calls InitPlayers; cAI vtable 0x364738 slot 10	high
+0x00110BF8	func_00110BF8	InitPlayers	SSX3	SSX 3 cAI::InitPlayers (ai/ai.cpp:476), virtual in both, called by init: makes the cPlayers ("Player") and gives them their inputs; slot 11	high
+0x00110FA0	func_00110FA0	shutdown	SSX3	SSX 3 cAI::shutdown (ai/ai.cpp:1038): deletes every rider and frees the animations; slot 13	high
+0x00111108	func_00111108	commonInit	SSX3	SSX 3 cAI::commonInit(bool) resets the timers and runs every rider's initAlways, as here; this one also loads the riders' parts (int load, int restart)	medium
+0x00115100	func_00115100	UpdateRankingPlacement	SSX3	SSX 3 cAI::UpdateRankingPlacement: same keys, SORT_shell and ChangePosition, but here a member of cRaceHandler that also sets the catch-up limits	medium
+0x00115A80	func_00115A80	UpdateGroupAI	SSX3	distance and bearing of every pair of riders, as in SSX 3 cAI::UpdateGroupAI, which does more; here a member of cRaceHandler	medium
+0x00116AB8	func_00116AB8	initAlways	SSX3	SSX 3 cRider::initAlways (ai/rider.cpp:802): resets the rider and puts him at the start of his path; run for every rider by 0x111108 as in SSX 3 cAI::commonInit	high
+0x001170D0	func_001170D0	getDistanceLeft	SSX3	SSX 3 cRider::getDistanceLeft; the ranking key -(getDistanceLeft() + (float)(ranking * 20)) is the same in SSX 3 UpdateRankingPlacement and in 0x115100; here it adds the laps left	high
+0x00118090	func_00118090	updateAIPath	SSX3	SSX 3 cRider::updateAIPath (ai/riderpath.cpp:118): finds the rider on the path, aims 800 ahead, the same three tests (500, length - 200, isForkInPath) and the heading by fATan2	high
+0x00118298	func_00118298	updateTrackPath	SSX3	SSX 3 cRider::updateTrackPath (ai/riderpath.cpp:47): the same on the event path, then passes the events to flagEventPathEvent	high
+0x00118610	func_00118610	checkTrackPathSwitch	SSX3	SSX 3 cRider::checkTrackPathSwitch(bool) (ai/riderpath.cpp:146): up to 3 near paths, the same score, 1600 = twice 800, NodeID = -1	high
+0x00118830	func_00118830	checkAIPathSwitch	SSX3	SSX 3 cRider::checkAIPathSwitch(bool) (ai/riderpath.cpp:186): up to 6 near AI paths, the length - 200 test, the same score, a choice of its own for computer riders	high
+0x0011A348	func_0011A348	flagEventPathEvent	SSX3	SSX 3 cRider::flagEventPathEvent (ai/riderevent.cpp:150): called by updateTrackPath with each event; the finish line type (0xA) calls doFinishEvent	high
+0x0011B018	func_0011B018	flagEventBoostPowerUp	SSX3	SSX 3 cRider::flagEventBoostPowerUp (ai/riderevent.cpp:56): bar = bracket(0, bar + amount, 1), and a full bar starts the 20 second timer	high
+0x0011B1F8	func_0011B1F8	updateBoost	SSX3	SSX 3 cRider::updateBoost (ai/rider.cpp:1391): runs down the timer by 1/60, holds it at 1/60 in the air, and drains the bar	high
+0x0011C648	func_0011C648	_setMotionState	SSX3	SSX 3 cRiderHandler::_setMotionState: loseMotionState(new), sets the state, gainMotionState(old) if it changes	high
+0x0011C6B0	func_0011C6B0	loseMotionState	SSX3	SSX 3 cRiderHandler::loseMotionState: loseFocus of the current state's motion class	high
+0x0011C710	func_0011C710	gainMotionState	SSX3	SSX 3 cRiderHandler::gainMotionState: gainFocus of the current state's motion class	high
+0x0011C770	func_0011C770	resolveMotion	SSX3	SSX 3 cRiderHandler::resolveMotion: resolve of the current state's motion class	high
+0x0011C7D8	func_0011C7D8	_setControlState	SSX3	SSX 3 cRiderHandler::_setControlState: loseControlState(new), sets the state, gainControlState(old) if it changes	high
+0x0011C840	func_0011C840	loseControlState	SSX3	SSX 3 cRiderHandler::loseControlState: loseFocus of the current state's control class	high
+0x0011C8E8	func_0011C8E8	gainControlState	SSX3	SSX 3 cRiderHandler::gainControlState: gainFocus of the current state's control class	high
+0x0011C9A0	func_0011C9A0	updateControl	SSX3	SSX 3 cRiderHandler::updateControl(const tControlCmd&): update of the current state's control class	high
+0x0011CAE8	func_0011CAE8	putAt	SSX3	SSX 3 cRider::putAt (ai/rider.cpp:895): puts the rider at a place by a height above the ground and a heading, and resets the motion values	high
+0x0011CFF0	func_0011CFF0	updateTimeWarp	SSX3	SSX 3 cRider::updateTimeWarp (ai/rider.cpp:1376): moves the value towards the target by at most a small step; called with setupWarp	high
+0x0011D038	func_0011D038	setupBoostWarp	SSX3	SSX 3 cRider::setupBoostWarp(bool, bool), same arguments and place; bodies not compared in full	medium
+0x0011D7B0	func_0011D7B0	getMass	SSX3	SSX 3 cRider::getMass (ai/rider.cpp:1354): weight * (toughness * a + b) * (BoostWarp * c + 1), the toughness being attribute 4	high
+0x0011D830	func_0011D830	flagEventWipeout	SSX3	SSX 3 cRider::flagEventWipeout: tells the audio (Wipeout), stores the wipe-out for the motion and sets the wipe-out control and motion states	high
+0x0011DA40	func_0011DA40	doFinishEvent	SSX3	SSX 3 cRider::doFinishEvent (ai/rider.cpp:2935): records the finish time from the race clock once and shows the finish; called by flagEventPathEvent for the finish line	high
+0x0011E608	func_0011E608	flagEventAddPoints	SSX3	SSX 3 cRider::flagEventAddPoints(int) (ai/riderevent.cpp:211): flagEventBoostPowerUp(metrix->evAddPoints(points))	high
+0x0011E660	func_0011E660	flagEventTrickMultiplier	SSX3	SSX 3 cRider::flagEventTrickMultiplier(float) (ai/riderevent.cpp:200): only in the air or on a rail, passes the multiplier to the metrix, then the icon's sound	high
+0x0011E6F8	func_0011E6F8	flagEventPathCheckpoint	SSX3	SSX 3 cRider::flagEventPathCheckpoint (ai/riderevent.cpp:136): called for the checkpoint path event (0xC), passes the time bonus to the metrix	high
+0x0011E910	func_0011E910	flagEventSpeedBoost	SSX3	SSX 3 cRider::flagEventSpeedBoost(float seconds) (ai/riderevent.cpp:180) adds the seconds and plays a sound; this one keeps the longer time	medium
+0x0011E930	func_0011E930	flagEventTrickBoost	SSX3	SSX 3 cRider::flagEventTrickBoost; script command 18 calls it, the next command after 0x11E910	medium
+0x0011E9D8	func_0011E9D8	getStartGateKneeOffset	SSX3	SSX 3 cRider::getStartGateKneeOffset: scale * -90 + 75 there, scale * -100 + 75 here; next to getStartGateHorizOffset in both	high
+0x0011EA00	func_0011EA00	getStartGateHorizOffset	SSX3	SSX 3 cRider::getStartGateHorizOffset (ai/ridercontrol.cpp:469): scale * 90 - 90 in both	high
+0x0011EA20	func_0011EA20	getTotalPathDistance	SSX3	SSX 3 cRider::getTotalPathDistance: used as getTotalPathDistance() - distance left over the time, as in SSX 3 estimateFinishTick	high
+0x0011F2A0	func_0011F2A0	estimateFinishTick	SSX3	SSX 3 cRider::estimateFinishTick extrapolates the same way, but this returns hundredths of a second, not ticks	medium
+0x0011F608	func_0011F608	setControlState	SSX3	SSX 3 cRider::setControlState (ai/rider.cpp:1306): passes the state to the handler's _setControlState (0x11C7D8)	high
+0x0011F610	func_0011F610	setMotionState	SSX3	SSX 3 cRider::setMotionState (ai/rider.cpp:1282): passes the state to the handler's _setMotionState (0x11C648)	high
+0x0011F620	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00122E10	func_00122E10	getViewIndex	SSX3	SSX 3 cRider::getViewIndex: returns 0x38, the index into cGame::Views (-1 for none), as 0x11CA88 uses it	high
+0x00122E18	func_00122E18	setViewIndex	SSX3	SSX 3 cRider::setViewIndex: sets 0x38, see getViewIndex	high
+0x00122E30	func_00122E30	getControlState	SSX3	SSX 3 cRider::getControlState: returns the state (0x428) that setControlState sets	high
+0x00122E38	func_00122E38	getMotionState	SSX3	SSX 3 cRider::getMotionState: returns the state (0x424) that setMotionState sets	high
+0x00122E50	func_00122E50	getControlCmd	SSX3	SSX 3 cRider's virtual getControlCmd; the empty base of 0x1384B8 and 0x151250	high
+0x00122E98	func_00122E98	isPastFinishLine	SSX3	SSX 3 cRider::isPastFinishLine: finish value >= 0, which doFinishEvent sets once	high
+0x00123AB8	func_00123AB8	reset	SSX3	SSX 3 cAirPredictor::reset (ai/airpredictor.cpp:28): clears the times, land normal to the z axis, land velocity to zero	high
+0x00123B10	func_00123B10	startLaunchIntoAir	SSX3	SSX 3 cAirPredictor::startLaunchIntoAir: called when a rider leaves the ground, reset first; here the whole prediction is done at once, without simStep	medium
+0x00123F00	func_00123F00	land	SSX3	SSX 3 cAirPredictor::land (ai/airpredictor.cpp:192): only sets TotalAirTime (0x44) to 0	high
+0x00123F08	func_00123F08	writeToReplayFrame	SSX3	SSX 3 cAirPredictor::writeToReplayFrame (ai/airpredictor.cpp:225): writes the whole object to the frame	high
+0x00123F30	func_00123F30	readFromReplayFrame	SSX3	SSX 3 cAirPredictor::readFromReplayFrame (ai/airpredictor.cpp:233): reads the whole object	high
+0x00123FC8	func_00123FC8	checkOpponentCollisions	SSX3	SSX 3 cRider::checkOpponentCollisions (ai/ridercollide.cpp:682): the other riders' overlap, impulses by getMass, punch hits	high
+0x00124920	func_00124920	doOpponentCollision	SSX3	SSX 3 cRider::doOpponentCollision (ai/ridercollide.cpp:763): impulse clamped, flattened on the ground normal and added to the velocity, then bump, knockdown or punch	high
+0x00124DD0	func_00124DD0	doBump	SSX3	SSX 3 cRider::doBump (ai/ridercollide.cpp:854): bump animations from behind, front and side by the same 0.7071 tests	high
+0x00125088	func_00125088	checkObjectCollisions	SSX3	SSX 3 cRider::checkObjectCollisions (ai/ridercollide.cpp:128): tests the rider's spheres against instances and nodes, runs the collide scripts, calls doObjectCollision	high
+0x001257A0	func_001257A0	turnFromCollision	SSX3	SSX 3 cRider::turnFromCollision (ai/ridercollide.cpp:411): the same steps, limits 110 and 20 degrees	high
+0x00125A00	func_00125A00	doObjectCollision	SSX3	SSX 3 cRider::doObjectCollision (ai/ridercollide.cpp:181): mass 0 bumps only, else pushes out and bounces by mass and elasticity	high
+0x00125CB8	func_00125CB8	checkRailBoardCollisions	SSX3	SSX 3 cRider::checkRailBoardCollisions (ai/ridercollide.cpp:442): lands the board on a rail it touches, slide mode by the board's angle	high
+0x00126540	func_00126540	reactToCollision	SSX3	SSX 3 cRider::reactToCollision decides what a hit does to the rider too, but there picks a wipe-out animation; here only a fall, a bump or nothing	medium
+0x00126748	func_00126748	updateCollideInfo	SSX3	SSX 3 cRider::updateCollideInfo (ai/ridercollide.cpp:434): SphereTree->Update(); here with the bound box after it	high
+0x001267A0	func_001267A0	moveFromCollision	SSX3	SSX 3 cRider::moveFromCollision (ai/ridercollide.cpp:399): ApplyOffset on the spheres, both corners of the box moved	high
+0x00126948	func_00126948	setupLean	SSX3	SSX 3 cRider::setupLean (ai/ridercontrol.cpp:26): scaled by speed / full speed, rate 0.1 to 8 by the distance, damped in deep snow	high
+0x00126AC8	func_00126AC8	setupRailBalance	SSX3	SSX 3 cRider::setupRailBalance (ai/ridercontrol.cpp:44): bracket(0.1, 7 * distance, 8), then RateSlide	high
+0x00126B38	func_00126B38	setupCrouchBrake	SSX3	SSX 3 cRider::setupCrouchBrake (ai/ridercontrol.cpp:54): one slider must be back at 0 before the other moves	high
+0x001284E0	func_001284E0	applyJumpPop	SSX3	SSX 3 cRider::applyJumpPop (ai/ridercontrol.cpp:121): the pop's strength by how long the crouch was held, added along the normal, pipe case apart	high
+0x00128E90	func_00128E90	rotateOrientation	SSX3	SSX 3 cRider::rotateOrientation (ai/rider.cpp:1080): the same sine and cosine quaternion, then updateOrientationImplicit	high
+0x00129008	func_00129008	updateOrientationImplicit	SSX3	SSX 3 cRider::updateOrientationImplicit (ai/rider.cpp:1093): normalises the rotation and rebuilds the axes	high
+0x0012AE18	func_0012AE18	updateSkeleton	SSX3	SSX 3 cRider::updateSkeleton poses the whole skeleton; this has only its last part, the bones and the board's turn to the snow	medium
+0x00136370	func_00136370	updateLOD	SSX3	cRider::updateLOD ai/rider.cpp:1891: depth in the view times sin/cos of the field of view, limits to level 0, 1 or 2; same body, two levels here	high
+0x001383B0	func_001383B0	Init	SSX3	SSX 3 cComputer::Init (ai/computer.cpp:49): clears the AI state, sets up the difficulty and the cruise logic	high
+0x00138438	func_00116AB8	initAlways	SSX3	SSX 3 cRider::initAlways, the computer riders' override: Init, then cBoarder's	high
+0x001384B8	func_00122E50	getControlCmd	SSX3	SSX 3 cComputer::getControlCmd (ai/computer.cpp:102): clears the command, updateTimeWarp(setupWarp()), then one builder for each control state	high
+0x00138628	func_00138628	getGateCmd	SSX3	SSX 3 cComputer::getGateCmd (ai/computer.cpp:445): leans one way and the other in the last ticks before the start, else at will	high
+0x001387E8	func_001387E8	getPrewindCmd	SSX3	SSX 3 cComputer::getPrewindCmd (ai/computer.cpp:192): holds jump at a jump event within 50, boosts below the wanted speed, sets turn, spin and flip	high
+0x001389C8	func_001389C8	getCruiseCmd	SSX3	SSX 3 cComputer::getCruiseCmd (ai/computer.cpp:170): checkForReset, checkForPunching, then the cruise logic by member pointer	high
+0x00138AC0	func_00138AC0	getNaturalAirCmd	SSX3	SSX 3 cComputer::getNaturalAirCmd (ai/computer.cpp:399): no trick; steers with -calcTurn when under 0.5 seconds of air are left	high
+0x00138B60	func_00138B60	getWipeoutCmd	SSX3	SSX 3 cComputer::getWipeoutCmd (ai/computer.cpp:437): only the reset bit, from checkForReset	high
+0x00138BB8	func_00138BB8	getRailslideCmd	SSX3	SSX 3 cComputer::getRailslideCmd (ai/computer.cpp:256): jumps at a jump event with setupPrewindState, else balances and spins	high
+0x00138D60	func_00138D60	getSpinCmd	SSX3	SSX 3 cComputer::getSpinCmd (ai/computer.cpp:331): ends the spin and flip in time to land, picks and holds the grab	high
+0x00139210	func_00139210	checkForRail	SSX3	SSX 3 cComputer::checkForRail (ai/computer.cpp:543): whether an event of type 27 lies on the path right here	high
+0x001392A8	func_001392A8	checkForJumpEvent	SSX3	SSX 3 cComputer::checkForJumpEvent (ai/computer.cpp:469): events within 300, speed and flags unpacked from the argument, * 27.77778	high
+0x001393E0	func_001393E0	checkForSpeedZone	SSX3	SSX 3 cComputer::checkForSpeedZone (ai/computer.cpp:501): events within 600, speed * 27.77778, whether the zone is reached	high
+0x001394E0	func_001394E0	checkForPunching	SSX3	SSX 3 cComputer::checkForPunching (ai/computer.cpp:1329): every sixth tick, a rider within 200 at 30 to 150 degrees, and the side	high
+0x001396C8	func_001396C8	checkForTargets	SSX3	SSX 3 cComputer::checkForTargets (ai/computer.cpp:559): 1050, 600, 540, every 12th tick, 700: the same numbers and scoring	high
+0x00139928	func_00139928	checkForAttack	SSX3	SSX 3 cComputer::checkForAttack(int) (ai/computer.cpp:1288): whether the rider is angry at that one; called by checkForTargets	high
+0x001399A8	func_001399A8	isFarBehind	SSX3	SSX 3 cComputer::isFarBehind (ai/computer.cpp:1264): the distance to the rider he is tied to is under the low limit (0x104)	high
+0x00139A30	func_00139A30	isFarAhead	SSX3	SSX 3 cComputer::isFarAhead (ai/computer.cpp:1276): the same against the high limit (0x108)	high
+0x00139AB8	func_00139AB8	checkForReset	SSX3	SSX 3 cComputer::checkForReset (ai/computer.cpp:1085): bad heading over 60 degrees for 60 ticks, wandering, over 30 seconds in the air	high
+0x00139D58	func_00139D58	setupPrewindState	SSX3	SSX 3 cComputer::setupPrewindState (ai/computer.cpp:599): spin and flip flags, a random direction for each, and the grab	high
+0x00139F60	func_00139F60	setupCrouch	SSX3	SSX 3 cComputer::setupCrouch (ai/computer.cpp:626): crouches, fully under 833.33 cm/s	high
+0x0013A028	func_0013A028	setupRecklessCrouch	SSX3	SSX 3 cComputer::setupRecklessCrouch (ai/computer.cpp:642): the same as setupCrouch, with the boost bit	high
+0x0013A0F0	func_0013A0F0	setupWarp	SSX3	SSX 3 cComputer::setupWarp (ai/computer.cpp:1368): ((lead - low) / low + 1) * factor below the low limit, 1 / (lead - high) above the high one	high
+0x0013A2B0	func_0013A2B0	updateRiderDifficulty	SSX3	SSX 3 cComputer::updateRiderDifficulty sets the difficulty from round, heat and mode; or initRiderDifficulty, which Init calls at this place	medium
+0x0013A5A0	func_0013A5A0	setCruiseLogic	SSX3	SSX 3 cComputer::setCruiseLogic(int): sets the member pointer from the table of four cruise functions, inline in the class in both games	high
+0x0013AAF8	func_0013AAF8	runCollideScript	SSX3	SSX 3 cInstanceNode::runCollideScript (object/instancenode.cpp:121): starts the instance's collision script with the rider and the hit	high
+0x0013ABF0	func_0013ABF0	makeThisDead	SSX3	SSX 3 cInstanceNode::makeThisDead (object/instancenode.cpp:129): deletes itself, then a new cDeadNode on the instance	high
+0x0013B798	func_0013B798	onCollide	SSX3	SSX 3 cInstanceNode::onCollide, virtual: cFenceNode's override is the same code (object/fencenode.cpp:240), the others run the collision script at most twice a second	high
+0x0013E6A0	func_0013E6A0	getBodyPose	SSX3	SSX 3 cRollerModifier::getBodyPose (object/rollermodifier.cpp:226): the pose moved back by the turned offset of the centre of mass	high
+0x0013ED30	func_0013ED30	translateMe	SSX3	SSX 3 cRollerModifier::translateMe (object/rollermodifier.cpp:280): moves the pose and the sphere tree; here the box too	high
+0x0013EDA8	func_0013EDA8	collide	SSX3	SSX 3 cRollerModifier::collide() (object/rollermodifier.cpp:289): terrain overlap, translateMe, damps L and V, rigidImpact; here the overlapping nodes too	high
+0x0013F9F8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00141188	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00142690	func_0013B798	onCollide	SSX3	SSX 3 onCollide, virtual, see 0x13B798: runCollideScript, then 30 ticks of rest	high
+0x001426D0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00143378	func_0013B798	onCollide	SSX3	SSX 3 onCollide, virtual, see 0x13B798: runCollideScript, then 30 ticks of rest	high
+0x001433B8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00144428	func_0013B798	onCollide	SSX3	SSX 3 cFenceNode::onCollide (object/fencenode.cpp:240): the same body: ForceMax, setForce with 0.001, the two PropTimes set to 4	high
+0x00144578	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00145258	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001457A0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001457E8	func_0013B798	onCollide	SSX3	SSX 3 onCollide, virtual, see 0x13B798: the hit wears the ice out	high
+0x00145FC0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00146550	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00147518	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00147F28	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001481C8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001489E8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00148D28	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001493C0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x0014BBE8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00151250	func_00122E50	getControlCmd	SSX3	SSX 3 cPlayer::getControlCmd(tControlCmd&) (ai/player.cpp): fills the command from the pad for each control state; override of 0x122E50	high
+0x00152770	func_00152770	setInput	SSX3	SSX 3 cPlayer::setInput(cInput*, cPadDevice*): keeps the pad input at the member getInput returns, called when the riders are made	high
+0x00153660	func_00153660	getInput	SSX3	SSX 3 cPlayer::getInput: returns the cInput that setInput stored	high
+0x00155410	func_00155410	getCurTrickPower	SSX3	SSX 3 cRiderMetrix::getCurTrickPower (ai/ridermetrix.cpp:644): the power of the trick being made; used where SSX 3 uses it (wipe-out, boost)	high
+0x00155440	func_00155440	getCurTrickPointsWithMult	SSX3	SSX 3 cRiderMetrix::getCurTrickPointsWithMult (ai/ridermetrix.cpp:672): multiplier * power * 10000 + 5, rounded down to a multiple of 10	high
+0x001554C0	func_001554C0	getCurTrickPoints	SSX3	SSX 3 cRiderMetrix::getCurTrickPoints (ai/ridermetrix.cpp:662): the same without the multiplier	high
+0x00155A20	func_00155A20	reset	SSX3	SSX 3 cRiderMetrix::reset (ai/ridermetrix.cpp:489): clears the totals, the events, the trick history and the multiplier; called by the constructor and initAlways	high
+0x00155AA8	func_00155AA8	evReset	SSX3	SSX 3 cRiderMetrix::evReset: shows the lost points, resetCurTrick, counts the reset in the totals and returns the boost lost	high
+0x00155B10	func_00155B10	evAddPoints	SSX3	SSX 3 cRiderMetrix::evAddPoints(int) (ai/ridermetrix.cpp:1486): called by flagEventAddPoints, shows the points for 2.5 seconds, adds them to the totals, returns the boost	high
+0x00155C60	func_00155C60	evCheckpoint	SSX3	SSX 3 cRiderMetrix::evCheckpoint(int) shows the checkpoint's time for 2.5 seconds, as with flag set; with flag 0 this does evSplitTime's job	medium
+0x00155CD0	func_00155CD0	evCollectMultiplier	SSX3	SSX 3 cRiderMetrix::evCollectMultiplier(float) (ai/ridermetrix.cpp:1433): counts the icon, and shows and keeps a multiplier above the present one	high
+0x00155D98	func_00155D98	evFrag	SSX3	SSX 3 cRiderMetrix::evFrag (ai/ridermetrix.cpp:1423): counts it and shows event 4; called when the rider knocked another down	high
+0x00155E00	func_00155E00	evSpin	SSX3	SSX 3 cRiderMetrix::evSpin (ai/ridermetrix.cpp:1556): stores the spin angle and adds power for a new half turn	high
+0x00155E68	func_00155E68	evFlip	SSX3	SSX 3 cRiderMetrix::evFlip (ai/ridermetrix.cpp:1571): stores the flip angle and adds power for a new whole turn	high
+0x00155EE8	func_00155EE8	evGrabHold	SSX3	SSX 3 cRiderMetrix::evGrabHold (ai/ridermetrix.cpp:1505): starts the hold time (0x38), adds power and sets the power per tick (0x2C) by the grab	high
+0x00156148	func_00156148	evReleaseGrab	SSX3	SSX 3 cRiderMetrix::evReleaseGrab (ai/ridermetrix.cpp:1527): records the held grab with addGrab, keeps the hold times and ends the hold	high
+0x00156568	func_00156568	evLateSpin	SSX3	SSX 3 cRiderMetrix::evLateSpin (ai/ridermetrix.cpp:1735): names and shows the trick so far, clears the spin, flip and grabs and goes on as a new trick	high
+0x00156618	func_00156618	evTakeoff	SSX3	SSX 3 cRiderMetrix::evTakeoff (ai/ridermetrix.cpp:1793): scores the rail or ground trick and starts the air trick; its result goes to flagEventBoostPowerUp	high
+0x001569B0	func_001569B0	evLand	SSX3	SSX 3 cRiderMetrix::evLand (ai/ridermetrix.cpp:1758): names and scores the trick on landing, with the rail's and the press's kind, and returns the boost	high
+0x00156DE0	func_00156DE0	evWipeout	SSX3	SSX 3 cRiderMetrix::evWipeout(bool) (ai/ridermetrix.cpp:1667): counts a death (shown) or a wipe-out, shows the lost points, resetCurTrick, returns the boost lost	high
+0x00156E80	func_00156E80	update	SSX3	SSX 3 cRiderMetrix::update (ai/ridermetrix.cpp:763): one tick: advances the air, grab and rail times, adds their power and ages the events	high
+0x00157008	func_00157008	resetCurTrick	SSX3	SSX 3 cRiderMetrix::resetCurTrick (ai/ridermetrix.cpp:600): clears the angles, power, times and the grab list, multiplier 1	high
+0x00157088	func_00157088	addTrick	SSX3	SSX 3 cRiderMetrix::addTrick(const tTrickNameDef*, bool repeat) (ai/ridermetrix.cpp:1271): gGenTrickName, then addHUDfx for 3 seconds	high
+0x001571E0	func_001571E0	addGrab	SSX3	SSX 3 cRiderMetrix::addGrab (ai/ridermetrix.cpp:1285): the same loop over three slots	high
+0x00157268	func_00157268	addToHistory	SSX3	SSX 3 cRiderMetrix::addToHistory (ai/ridermetrix.cpp:1306): counts the last tricks equal to this one and stores it in the ring	high
+0x00157308	func_00157308	removeHUDfx	SSX3	SSX 3 cRiderMetrix::removeHUDfx (ai/ridermetrix.cpp:682): clears the events with the id	high
+0x00157330	func_00157330	addHUDfx	SSX3	SSX 3 cRiderMetrix::addHUDfx(id, int, float, int) (ai/ridermetrix.cpp:749) with allocHUDfx in line: a free slot, or the one closest to its end	high
+0x00157490	func_00157490	buildTrickName	SSX3	SSX 3 cRiderMetrix::buildTrickName (ai/ridermetrix.cpp:2097): fills a tTrickNameDef from the spins, flips and grabs, 0 if there is nothing to name	high
+0x00157980	func_00157980	writeToReplayFrame	SSX3	SSX 3 cRiderMetrix::writeToReplayFrame(cBxReplayFrame*): writes the metrics' block to the frame	high
+0x001579A8	func_001579A8	readFromReplayFrame	SSX3	SSX 3 cRiderMetrix::readFromReplayFrame(cBxReplayFrame*): reads the block back	high
+0x0015ADA8	func_0015ADA8	mapAIDToGAD	SSX3	SSX 3 cRiderAnim::mapAIDToGAD (ai/rideranim.cpp:742): which animation plays for an animation id with this rider, a random variant among several; a free function here	high
+0x0015EE30	func_0015EE30	reset	SSX3	SSX 3 cRiderAnimBase::reset (animation/rideranimbase.cpp:1076): empties every sequencer, current ids to invalid, frame rate factor 1, not flipped	high
+0x0015EEC0	func_0015EEC0	getCurrentAnimCategory	SSX3	SSX 3 cRiderAnimBase::getCurrentAnimCategory (animation/rideranimbase.cpp:1091): invalid id gives the none category, else the category of the table; doBump and checkForPunching use it alike	high
+0x0015EEF8	func_0015EEF8	changeHeadingOffset	SSX3	SSX 3 cRiderAnimBase::changeHeadingOffset (animation/rideranimbase.cpp:1111): turns the heading offset of every playing sequence	high
+0x0015EF48	func_0015EF48	changeIsFlipped	SSX3	SSX 3 cRiderAnimBase::changeIsFlipped (animation/rideranimbase.cpp:1144): sets the flipped flag of every playing sequence	high
+0x0015F020	func_0015F020	removeAll	SSX3	SSX 3 cRiderAnimBase::removeAll(sequencer) (animation/rideranimbase.cpp:1159) does this to a sequencer it is given; this one always to number 1	medium
+0x0015F050	func_0015F050	blendOutAll	SSX3	SSX 3 cRiderAnimBase::blendOutAll(sequencer, time) (animation/rideranimbase.cpp:1168); this one always sequencer 1 and 10 frames, and the id stays	medium
+0x0015F300	func_0015F300	checkForSoundEvents	SSX3	SSX 3 cRiderAnim::checkForSoundEvents (ai/rideranim.cpp:122): plays the sound of each sound mark the sequence has just reached	high
+0x0015F390	func_0015F390	updateAnimation	SSX3	SSX 3 cRiderAnimBase::updateAnimation (animation/rideranimbase.cpp:1253): updateRule for every sequence of every layer, then setupAnimation	high
+0x0015F440	func_0015F440	updateRule	SSX3	SSX 3 cRiderAnim::updateRule (ai/rideranim.cpp:15): one handler for each update rule of the id, then checkForSoundEvents	high
+0x0015F5B8	func_0015F5B8	expireRule	SSX3	SSX 3 cRiderAnim::expireRule (ai/rideranim.cpp:78): one handler for each expire rule, its result is the layer's current id	high
+0x0015F700	func_0015F700	expireAnimation	SSX3	SSX 3 cRiderAnimBase::expireAnimation (animation/rideranimbase.cpp:1270): collects the ended sequences first, then expireRule for each	high
+0x0015F7C8	func_0015F7C8	setupAnimation	SSX3	SSX 3 cRiderAnimBase::setupAnimation (animation/rideranimbase.cpp:1299): gathers every layer's frames and weights and poses the model	high
+0x0015FCF8	func_0015FCF8	play	SSX3	SSX 3 cRiderAnimBase::play (animation/rideranimbase.cpp:1367): layer from the id's table, current id set to what was started and returned; doBump calls it alike	high
+0x0015FDD0	func_0015FDD0	getCurrentAnimID	SSX3	SSX 3 cRiderAnimBase::getCurrentAnimID (animation/rideranimbase.cpp:1411): the current id of a layer	high
+0x0015FE70	func_0015FE70	getCurrentAnimFramePercent	SSX3	SSX 3 cRiderAnimBase::getCurrentAnimFramePercent (animation/rideranimbase.cpp:1419): frame / length of the layer's current sequence	high
+0x0015FF40	func_0015FF40	isCurrentAnimEndFlag	SSX3	SSX 3 cRiderAnimBase::isCurrentAnimEndFlag (animation/rideranimbase.cpp:1428): whether the layer's current sequence has ended	high
+0x00160058	func_00160058	writeToReplayFrame	SSX3	SSX 3 cRiderAnim::writeToReplayFrame (ai/rideranim.cpp): writes its state and every layer's sequences	high
+0x001600D0	func_001600D0	readFromReplayFrame	SSX3	SSX 3 cRiderAnim::readFromReplayFrame (ai/rideranim.cpp): reads its state and every layer's sequences	high
+0x00160AF0	func_00160AF0	onUpdateASYNC_GATEROCK	SSX3	SSX 3 cRiderAnim::onUpdateASYNC_GATEROCK (ai/rideranim.cpp:473): the frame follows how far the rider leans at the start gate (0x238, which getGateCmd steers)	high
+0x00161118	func_00161118	onUpdateASYNC_RAIL	SSX3	SSX 3 cRiderAnim::onUpdateASYNC_RAIL blends by the rail balance too; here the crouch is blended in as well	medium
+0x00161340	func_00161340	onUpdateFWD	SSX3	SSX 3 cRiderAnim::onUpdateFWD (ai/rideranim.cpp:571), update rule 0 in both games: only moves the sequence on	high
+0x00161350	func_00161350	onUpdateHOLD_LAST	SSX3	SSX 3 cRiderAnim::onUpdateHOLD_LAST (ai/rideranim.cpp:579): the rule whose sequence startSequence (0x15F060) stops at its last frame	high
+0x00161358	func_00161358	onUpdateCYCLE	SSX3	SSX 3 cRiderAnim::onUpdateCYCLE (ai/rideranim.cpp:587): the rule whose sequence startSequence (0x15F060) makes loop	high
+0x00161640	func_00161640	onExpireNOP	SSX3	SSX 3 cRiderAnim::onExpireNOP (ai/rideranim.cpp:723), expire rule 0 in both games: only removes the sequence, result the invalid id	high
+0x00178DC0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x0017A658	func_0017A658	flush	SSX3	SSX 3 cPadCache::flush (input/padcache.cpp:65) keeps the newest input and counts the dropped ones; this one drops all	medium
+0x0017A8B0	func_0017A8B0	clearAllVibrations	SSX3	SSX 3 cPadCache::clearAllVibrations (input/padcache.cpp:28): stops both motors of every pad	high
+0x0017CE70	func_0017CE70	usprintf	SSX3	SSX 3 usprintf (util/bxustr.cpp:128), same body; its sprintf overload at :147 has the same body too, but that name can't be used	high
+0x0017CF18	func_0017CF18	strtolower	SSX3	SSX 3 0x2C2868 (util/bxustr), all 12 instructions the same; the PSP DWARF declares strtolower(char*)	high
+0x0017D9D8	func_0017D9D8	renderBucket	SSX3	SSX 3 cBucketMan::renderBucket (object/objnode.cpp:330): calls the draw slot of every node of the bucket; the same place between updateBucket and purgeBucket	high
+0x0017DCF0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x0017DDA0	func_0017DDA0	shouldRebound	SSX3	SSX 3 shouldRebound: doObjectCollision tests !node || node->shouldRebound() at the same place; 1 in the base, as there	high
+0x0017DDB0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x0017DF00	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00180D08	func_00182068	gainFocus	SSX3	slot of cGameModule: cAppMan::RunModule calls it once loading has ended, as SSX 3's cAppMan calls cAppModule::gainFocus (bx/appman.cpp:76)	high
+0x00181CF8	func_00181CF8	getCurrentRenderViewNum	SSX3	cGame::getCurrentRenderViewNum inline/game_244240.cpp:181: the number of the view being drawn; the loop over the views in render sets it	high
+0x00181D78	func_00181D78	getNumGameView	SSX3	cGame::getNumGameView inline/game_244240.cpp:177: the number of views	high
+0x00182068	func_00182068	gainFocus	SSX3	slot of cGameModule, see 0x180D08; the empty base	high
+0x00182DD8	func_00182068	gainFocus	SSX3	slot of cGameModule, see 0x180D08	high
+0x001845A0	func_00182068	gainFocus	SSX3	slot of cGameModule, see 0x180D08	high
+0x001865D8	func_00182068	gainFocus	SSX3	slot of cGameModule, see 0x180D08	high
+0x0018F0D8	func_0018F0D8	rewind	SSX3	cReplay::rewind replay/replay.cpp:785 with no frame: first frame, its tick, then every input cache moveTo; Tricky also takes the first frame from a chosen highlight	high
+0x0018F168	func_0018F168	lastFrame	SSX3	cReplay::lastFrame replay/replay.cpp:804: findFrame(100000000), its tick, then every input cache moveTo	high
+0x0018F328	func_0018F328	saveReplayFrame	SSX3	cReplay::saveReplayFrame replay/frame.cpp:119: allocReplayFrame, saveFrame, returns the frame; Tricky also sorts it into the list by its tick	high
+0x0018F448	func_0018F448	saveFrame	SSX3	cReplay::saveFrame replay/frame.cpp: writeRewind, each bucket's nodes writeToReplayFrame, saveBucket 3 and 4, saveDeadBucket, putFrameBlock	high
+0x00190878	func_00190878	stepFrame	SSX3	cReplay::stepFrame replay/replay.cpp:820: with the argument finds the frame at the tick, moves the caches and restores it, else one tick on	high
+0x00190DB0	func_00190DB0	findFrame	SSX3	cReplay::findFrame replay/frame.cpp:405, the frame that holds a tick; same callers (lastFrame, findNextFrame, findPrevFrame)	high
+0x00190E78	func_00190E78	findNextFrame	SSX3	cReplay::findNextFrame replay/frame.cpp:413: findFrame, then its next one, or itself if it's the last; Tricky skips frames of other players	high
+0x00190EE8	func_00190EE8	findPrevFrame	SSX3	cReplay::findPrevFrame replay/frame.cpp:423: findFrame, then the one before, or itself; Tricky skips frames of other players	high
+0x00191100	func_00191100	rewindFrame	SSX3	cReplay::rewindFrame replay/frame.cpp:432: findFrame at the tick, its start tick, caches moveTo	high
+0x00191190	func_00191190	nextFrame	SSX3	cReplay::nextFrame replay/frame.cpp:447: findNextFrame, its start tick, rewindFrame	high
+0x001911E0	func_001911E0	prevFrame	SSX3	cReplay::prevFrame replay/frame.cpp:457: findPrevFrame, its start tick, rewindFrame	high
+0x00191298	func_00191298	update	SSX3	cReplay::update replay/replay.cpp: the switch over the replay's state, once a tick	high
+0x00191778	func_00191778	purgeIdleFrames	SSX3	cReplay::purgeIdleFrames replay/replay.cpp:859: frees every frame that no chapter or highlight holds	high
+0x00191830	func_00191830	processInput	SSX3	cReplay::processInput replay/replay.cpp:585: switch over the command, 1 rewind and stepFrame(true), 2 lastFrame, then the state by whether the tick is 0	high
+0x00191B60	func_00191B60	startReplay	SSX3	cReplay::startReplay replay/replay.cpp: saves the present frame, rewinds and steps with restore; other arguments	medium
+0x00191BE0	func_00191BE0	stopReplay	SSX3	cReplay::stopReplay replay/replay.cpp: restores the frame saved at the start, frees it and leaves the replay state; not compared line by line	medium
+0x00198EB8	func_0013B798	onCollide	SSX3	SSX 3 onCollide, virtual, see 0x13B798: cAnimObjectNode's override	high
+0x001992E0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x0019A8B0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001A78C0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001C7810	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001C78F0	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001C79E8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001C9740	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001C9D58	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001CBE20	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001D9900	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x001FABC8	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x00200270	func_0017DF00	render	SSX3	SSX 3 cObjNode::render, virtual slot of every node class: cBucketMan::renderBucket (0x17D9D8 here) calls it on each node; these bodies draw	high
+0x002637A0	func_00182068	gainFocus	SSX3	slot of cGameModule, see 0x180D08	high

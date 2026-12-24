@@ -1,0 +1,18 @@
+# n2: proposed names for src/fe, not applied. old, new, d = descriptive, what it is. Check each against the code first.
+func_00268DB0	hasTopEdge	d	whether the box has the two pictures of an edge above
+func_00268D90	hasBottomEdge	d	whether the box has the two pictures of an edge below
+func_00268D70	getEdgeRecord	d	one of the box's pictures
+func_00268D60	setEdgeRecord	d	sets one of the box's pictures
+func_00268D38	getEdgeColour	d	the colour of the edges
+func_00268D10	setEdgeColour	d	sets the colour of the edges
+func_00268D08	getEdgeHeight	d	the height of the edges
+func_00268D00	setEdgeHeight	d	sets the height of the edges
+func_002686C0	setMiddleBox	d	makes it a box across the middle of the screen
+func_00268808	setTopBox	d	makes it a box across the top of the screen
+func_0026B4E8	moveToRider	d	moves the camera to the rider next to the last one
+func_0026B760	showRider	d	goes to a rider in the character select
+func_0026B8A8	showChosenRider	d	goes to the rider who is chosen
+func_0026B9F0	showRiderToModify	d	goes to the rider whose things are changed
+func_0026C1A8	moveToNextVenue	d	goes on to the venue after the last one
+func_0026C090	moveToPreviousVenue	d	goes back to the venue before the last one
+func_0026C2C0	showChosenVenue	d	goes to the venue that is chosen

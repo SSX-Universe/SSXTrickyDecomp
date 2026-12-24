@@ -1,0 +1,54 @@
+# render of cAIUnknown3E0Part0, PartB600 and Part4B60 (ai/boarderrender): the ring's count read into i before the setup,
+# then overwritten by the loop's i = 0. NOT in the branch: a value nobody reads. A question for the user, one for all three.
+# Base 36543f5c. check_func: MATCH for all three with it (99.3%, 99.9%, 99.8% without); the rest of the unit is unchanged.
+# Retail's sign: in all three, and only at the loop's end, retail loads the count before the graphics vtable; without the early
+# read it is the other way round. GCC puts those two loads in the order in which the function first uses them, so in retail the
+# count came first. The read itself leaves no instruction in retail.
+# For it: one cause and one form for three functions. PartA320 and Part1C20, whose renders match, do read their count first
+# (if (NumStrips != 0)); here retail has no such branch.
+# Against it: the value is dead, and what the original line was isn't known. About 60 natural forms don't match.
+diff --git a/src/ai/boarderrender.cpp b/src/ai/boarderrender.cpp
+index 63034708..1c63a173 100644
+--- a/src/ai/boarderrender.cpp
++++ b/src/ai/boarderrender.cpp
+@@ -623,11 +623,12 @@ INCLUDE_ASM("ai/boarderrender", render__18cAIUnknown3E0Part0);
+ void cAIUnknown3E0Part0::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
++    int i = Unknown1C10;
+     graphics->SetPixelTest(0, 0, 0.08f);
+     graphics->SetDepthMask(1);
+     graphics->SetBlendMode(5);
+     graphics->SetAlphaSort(2, 0);
+-    for (int i = 0; i < Unknown1C10; i++) {
++    for (i = 0; i < Unknown1C10; i++) {
+         tBoardSprayParticle0& particle = Unknown0010[(Unknown1C14 + i) % 64];
+         if (particle.Unknown00 > particle.Unknown5C) {
+             continue;
+@@ -740,11 +741,12 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0PartB600);
+ void cAIUnknown3E0PartB600::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
++    int i = Unknown0D50;
+     graphics->SetPixelTest(0, 0, 0.08f);
+     graphics->SetDepthMask(1);
+     graphics->SetBlendMode(5);
+     graphics->SetAlphaSort(2, 0);
+-    for (int i = 0; i < Unknown0D50; i++) {
++    for (i = 0; i < Unknown0D50; i++) {
+         tBoardSprayParticleB600& particle = Unknown0050[(Unknown0D54 + i) % 64];
+         if (particle.Unknown00 > particle.Unknown28) {
+             continue;
+@@ -1242,10 +1244,11 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part4B60);
+ void cAIUnknown3E0Part4B60::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
++    int i = Unknown0000;
+     graphics->SetDepthMask(1);
+     graphics->SetPixelTest(0, 0, 0.08f);
+     graphics->SetAlphaSort(2, 0);
+-    for (int i = 0; i < Unknown0000; i++) {
++    for (i = 0; i < Unknown0000; i++) {
+         tBoardSprayParticle4B60& particle = Unknown0040[(Unknown0004 + i) % 40];
+         if (particle.Unknown000.NumParticles) {
+             graphics->SetTexture(particle.Unknown140, 0);

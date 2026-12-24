@@ -1,0 +1,151 @@
+commit 76360bf9afd7fdd635edcc2140575dbcbfaf6a91
+Author: GlitcherOG <54088472+GlitcherOG@users.noreply.github.com>
+Date:   Thu Dec 24 10:00:13 2026 +1100
+
+    Define the rest of snddrv's data
+    
+    The effect settings, reverb sizes, speaker layouts and the author string's
+    pointer (0x358B80-0x358C38), with the strings at 0x3B9130 and 0x3B91A0. The
+    default effect settings hold four delays, so they are bytes, not a whole
+    SNDFXCONFIG. doc/data_sections.md: why D_00337FFC stays.
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/config/us/rodata_labels.txt b/config/us/rodata_labels.txt
+index 01a3c053..208dac4b 100644
+--- a/config/us/rodata_labels.txt
++++ b/config/us/rodata_labels.txt
+@@ -102,3 +102,5 @@ D_003B0030 = 0x003B0030;
+ D_003A78E0 = 0x003A78E0;
+ D_00370180 = 0x00370180;
+ D_00371168 = 0x00371168;
++D_003B9130 = 0x003B9130;
++D_003B91A0 = 0x003B91A0;
+diff --git a/config/us/ssxdvd.yaml b/config/us/ssxdvd.yaml
+index f71302c2..a7fb1d06 100644
+--- a/config/us/ssxdvd.yaml
++++ b/config/us/ssxdvd.yaml
+@@ -723,7 +723,7 @@ segments:
+       - [0x252a98, .data, snd/cmn/srandom]
+       - [0x252b00, .data, snd/ps2/dtsencoder]
+       - [0x254180, .data, snd/ps2/snddrv]
+-      - [0x259b80, data]
++      - [0x259c38, data]
+       - [0x259ec0, .data, snd/mix/smixer]
+       - [0x25b700, .data, _Unknown/tu_002E1D80]
+       - [0x25b710, .data, snd/extern/coda/cmn/mtdecf]
+@@ -952,8 +952,7 @@ segments:
+       - [0x2ba0f0, rodata]
+       - [0x2ba110, .rodata, realcore/system/ps2/threads]
+       - [0x2ba120, rodata]
+-      - [0x2ba138, .rodata, snd/ps2/snddrv]
+-      - [0x2ba1a0, rodata]
++      - [0x2ba130, .rodata, snd/ps2/snddrv]
+       - [0x2ba1e8, .rodata, sce/libdma/libdma]
+       - [0x2ba200, .rodata, _Unknown/tu_002E62B0]
+       - [0x2ba238, .rodata, sce/libpad/libpad]
+diff --git a/doc/data_sections.md b/doc/data_sections.md
+index 5a6c366e..cc288e33 100644
+--- a/doc/data_sections.md
++++ b/doc/data_sections.md
+@@ -102,11 +102,9 @@ Things the second round (2026-12-24) added to the steps:
+   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
+ - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
+   unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
+-- **The checks pair `%hi`/`%lo` wrongly** (`tools/check_bytes.py`, `check_addresses.py`) when a function takes the
+-  addresses of two of its own file's variables with both `lui`s first: once both are defined in the unit, the
+-  relocations are against `.data`, and a match is reported as lost or an address as wrong. The link is right. Two
+-  pieces stop short for this until the tools are fixed: `snd/ps2/snddrv`'s before its effect settings (0x358B80),
+-  and `render/font`'s starts at `D_00338000`, leaving `D_00337FFC` (also font's) in asm.
++- **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
++  piece is whole. `D_00337FFC` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
++  can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
+ - **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
+   `D_00348DF8`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
+ 
+diff --git a/include/snddrv.h b/include/snddrv.h
+index 85eb5255..d6c12053 100644
+--- a/include/snddrv.h
++++ b/include/snddrv.h
+@@ -186,7 +186,7 @@ extern char D_003B9188[];
+ extern char* D_00353180; // the IOP module path prefix
+ extern char D_00353D50[];            // where the sound thread saves VU0
+ extern char D_00355F80[];            // the packet buffer
+-extern SNDFXCONFIG D_00358B80;       // the settings of any effect type but 1
++extern unsigned char D_00358B80[24]; // the settings (a SNDFXCONFIG with four delays) of any effect type but 1
+ extern int D_00358B98[10];           // the memory each reverb mode takes
+ extern int D_00358BC0;               // counts the effect changes
+ extern SNDDRVSOURCE D_00358BC8[6];   // the usual layout
+@@ -195,6 +195,7 @@ extern SNDDRVSOURCE D_00358BF8[6];   // the same with render mode bit 0x40
+ extern SNDDRVSOURCE D_00358C10[4];   // four channels on two speakers
+ extern SNDDRVSOURCE D_00358C20[4];   // the same with render mode bit 0x40
+ extern int D_00358C30;               // the last SIF transfer
++extern char* D_00358C34;             // the library's author string (SSX 3's sndlibauthor)
+ extern struct SemaParam D_00403B70;  // the mutex's parameters
+ 
+ int SNDPLATFORM_init(void);
+diff --git a/src/snd/ps2/snddrv.cpp b/src/snd/ps2/snddrv.cpp
+index d9395ad3..46ee1ad8 100644
+--- a/src/snd/ps2/snddrv.cpp
++++ b/src/snd/ps2/snddrv.cpp
+@@ -587,6 +587,8 @@ void SNDDRV_thread(void* arg)
+ }
+ #endif
+ 
++INCLUDE_RODATA("snd/ps2/snddrv", D_003B9130);
++
+ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
+ #ifdef SKIP_ASM
+ // 98.3%, see doc/problematic_functions.md
+@@ -1097,7 +1099,7 @@ void SNDDRV_setupiopfx(int type)
+         if (type == 1) {
+             config = (SNDFXCONFIG*)bus->Unknown08;
+         } else {
+-            config = &D_00358B80;
++            config = reinterpret_cast<SNDFXCONFIG*>(D_00358B80);
+         }
+         func_002DECAC(&D_003531C0.UnknownB1C[1], config,
+                       (config->numdelays[0] + config->numdelays[1] + config->numdelays[2]) * 4 + 8);
+@@ -1166,7 +1168,7 @@ void SNDDRV_initfx(int flags, int type)
+             if (type == 1) {
+                 config = (SNDFXCONFIG*)bus->Unknown08;
+             } else {
+-                config = &D_00358B80;
++                config = reinterpret_cast<SNDFXCONFIG*>(D_00358B80);
+             }
+             func_002E4CA0(D_00350FB8.sso.set.outputrate, config);
+             sndmix.Unknown10 = func_002E0C10;
+@@ -1964,3 +1966,33 @@ char D_00353D50[0x210] __attribute__((aligned(16))) = { 0 };
+ char D_00353F60[0x2000] __attribute__((aligned(16))) = { 0 };
+ int D_00355F60 = 0;
+ char D_00355F80[0x2C00] __attribute__((aligned(64))) = { 0 };
++unsigned char D_00358B80[24] = {
++    'F', 'X', 0x00, 0x00, 0x04, 0x00, 0x00, 0xFA,
++    0x00, 0x64, 0x40, 0x00,
++    0x00, 0x46, 0x40, 0x5F,
++    0x00, 0x31, 0x4C, 0x00,
++    0x00, 0x22, 0x4C, 0x5F,
++};
++int D_00358B98[10] = { 16, 140992, 139072, 149568, 159712, 175584, 194240, 229440, 229440, 146432 };
++int D_00358BC0 = 0;
++SNDDRVSOURCE D_00358BC8[6] = {
++    { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 },
++};
++SNDDRVSOURCE D_00358BE0[6] = {
++    { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 0, 0 },
++};
++SNDDRVSOURCE D_00358BF8[6] = {
++    { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 }, { 0, 0 },
++};
++SNDDRVSOURCE D_00358C10[4] = {
++    { -8192, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 },
++};
++SNDDRVSOURCE D_00358C20[4] = {
++    { -8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 },
++};
++int D_00358C30 = 0;
++extern char D_003B91A0[];
++char* D_00358C34 = D_003B91A0;
++
++INCLUDE_RODATA("snd/ps2/snddrv", D_003B91A0);
++

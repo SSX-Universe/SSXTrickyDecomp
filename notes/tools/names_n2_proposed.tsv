@@ -1,0 +1,70 @@
+# old	new	kind	what it is
+func_00122E40	getBoardKind	d	the kind of the rider's board
+func_00122D50	setWipeoutSlideHandle	d	sets the handle of the sliding sound
+func_00122D48	getWipeoutSlideHandle	d	the handle of the sliding sound
+func_0015AAC8	hasSoundFlag	d	whether one of SoundFlags is set
+func_0017C2F8	getLanguage	d	the language of the game
+func_0017C2F0	getTitleFont	d	the font of the titles
+func_0017C2E8	getMenuFont	d	the font of the menus
+func_0017C2A0	getBuildDate	d	the date of the build
+func_0017C328	getTransitionMan	d	the manager of the transitions
+func_0017B848	openCourseFile	d	opens the big file of a course
+func_0017C2E0	closeCourseFile	d	closes the big file of the course
+func_0017B970	getBrightness	d	the brightness from the options
+func_0017DD88	isNodeType	d	whether the node is of a type
+func_00268DB0	hasTopEdge	d	whether the box has the two pictures of an edge above
+func_00268D90	hasBottomEdge	d	whether the box has the two pictures of an edge below
+func_00268D70	getEdgeRecord	d	one of the box's pictures
+func_00268D60	setEdgeRecord	d	sets one of the box's pictures
+func_00268D38	getEdgeColour	d	the colour of the edges
+func_00268D10	setEdgeColour	d	sets the colour of the edges
+func_00268D08	getEdgeHeight	d	the height of the edges
+func_00268D00	setEdgeHeight	d	sets the height of the edges
+func_002686C0	setMiddleBox	d	makes it a box across the middle of the screen
+func_00268808	setTopBox	d	makes it a box across the top of the screen
+func_00181DD8	getCourseIndex	d	the course of the race
+func_00181DC8	getIsSnowing	d	whether it snows
+func_00181DC0	getSnowDensity	d	how much it snows
+func_00181DB8	getLeaderView	d	the view of the leading player
+func_00181D90	getTitleFont	d	the font of the titles
+func_00181D80	getMenuFont	d	the font of the menus
+func_00181CE0	getRenderView	d	the render view of a player's view
+func_00181CC8	getCurrentRenderView	d	the render view of the current view
+func_0017F158	getHudMode	d	which of its three sets of parts the HUD shows
+func_0017F168	setHudMode	d	sets which of its three sets of parts the HUD shows
+func_001A1EB0	applyHudMode	d	takes the parts to draw from the HUD's mode
+func_00123098	setBounds	d	sets the box from its two corners in one array
+func_00149E38	getMass	d	the mass of the roller
+func_00149E30	getElast	d	how elastic the roller is
+func_00149B60	setTubeEnd	d	sets an entry of gTubeEnds
+func_00110830	moveBody	d	moves the body by an offset
+func_0018DF38	drawRect	d	draws a filled rectangle
+func_002B9F90	getData	d	the buffer's characters
+func_00191038	getSavedFrameIndex	d	the number of a frame in a saved replay, which leaves the save frame out
+func_00193B00	save	d	writes the highlight to a saved replay
+func_00193BD0	load	d	reads the highlight from a saved replay
+func_00193A78	clear	d	empties the highlight
+func_001956B0	clear	d	empties the info
+func_001932F8	freeCurrent	d	gives the held frame and the current highlight back
+func_00193D30	pushReplaySaveFrame	d	saves the race's state before the replay, as SSX 3's function of the name
+func_0023BE90	openFile	d	opens the big file
+func_0023BEA0	closeFile	d	closes the big file
+func_0023BE40	onBigFileOpened	d	notes that the big file is open and starts the loads that wait for it
+func_0023BE88	onBigFileClosed	d	notes that the big file is closed
+func_0023BEB0	onBigFileLoaded	d	takes the data of a load that is done
+func_0023D080	isFileOpen	d	whether the big file is open
+func_0026B4E8	moveToRider	d	moves the camera to the rider next to the last one
+func_0026B760	showRider	d	goes to a rider in the character select
+func_0026B8A8	showChosenRider	d	goes to the rider who is chosen
+func_0026B9F0	showRiderToModify	d	goes to the rider whose things are changed
+func_0026C1A8	moveToNextVenue	d	goes on to the venue after the last one
+func_0026C090	moveToPreviousVenue	d	goes back to the venue before the last one
+func_0026C2C0	showChosenVenue	d	goes to the venue that is chosen
+func_00118C08	followPathAhead	d	follows the AI path to a distance ahead of the rider
+func_0011D3D8	getRandomTrickInput	d	one of the inputs for the rider's tricks
+func_0011D9E0	isFinishReactionDone	d	whether the rider has finished and is done with his reaction
+func_0011E958	addShowoffBoost	d	gives a boost in a showoff
+func_0011F430	hasAllUberTricks	d	whether the rider has landed the six uber tricks
+func_00116A18	resetModel	d	resets the rider's model
+func_00128A18	getSlopeUp	d	the way up of a surface along a direction
+func_00128470	leaveGround	d	puts the rider in the air

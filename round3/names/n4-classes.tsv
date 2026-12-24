@@ -1,0 +1,7 @@
+old_class	new_class	source	evidence	confidence
+tAIUnknown24	tSurfData	SSX3	getSnowForce__13cGroundMotionPC12tAIUnknown24fff is getSnowForce__13cGroundMotionPC9tSurfDatafff in SSX 3, same body; Gravity, Dig, AirHeight, PowderDepth1G/3G, PowderDamping, AutoBoostSpeed/Factor read the same way (n4-members.tsv)	high
+tAIUnknownSlot	tOpponentInfo	SSX3	a rider keeps one per other rider, 0x20 bytes, with XYDist and Theta read by attackTargetCruise__9cComputer (src/ai/cmpturn.cpp:155-162); SSX 3 cRiderState::Opponents, src/ai/rider.h:119	high
+cAIUnknown5820	cRiderMetrix	SSX3	func_00157490 (tu_001551C0.cpp:1543) does what cRiderMetrix::buildTrickName does (SSX 3 ridermetrix.cpp:2104), down to the kicker and wall tables; the class name is not in Tricky's RTTI and SSX 3's object is a pointer	medium
+cUnknown23BB70	cBigFile	SSX3	a mounted .big archive (src/bx/asyncbigfile.h:9); noted by an earlier worker, bodies not compared	medium
+tAIUnknownRef70	tParticleInstanceRecord	SSX3	noted in src/ai/airefman.h:78; members m_fmTransform, m_fvMin, m_fvMax fit	medium
+cUnknown337FE8	c2DRender	SSX3	does its job (src/render/unknown337fe8.h:9), but nothing shows the class is the same one	medium

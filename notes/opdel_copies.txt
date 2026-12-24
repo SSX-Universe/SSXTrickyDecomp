@@ -1,0 +1,140 @@
+head 52e02209
+first unit 0x10b8 0x1000b8
+sizes 52 52 same code True
+copies 129
+called ['0x114f80', '0x14a040']
+unit: copies; calls to delete, delete[]
+   _Unknown/tu_00114C00 ['0x114f80'] (0, 0)
+   _Unknown/tu_00138210 ['0x13a788'] (1, 0)
+   _Unknown/tu_0014F550 ['0x14f570'] (1, 0)
+   _Unknown/tu_0014FA00 ['0x1505f0', '0x150630'] (1, 1)
+   _Unknown/tu_00150E38 ['0x153718'] (3, 0)
+   _Unknown/tu_00154688 ['0x155180'] (1, 0)
+   _Unknown/tu_0015A760 ['0x15ac98', '0x15acd8'] (2, 0)
+   _Unknown/tu_00168720 ['0x169df8', '0x16b960'] (2, 0)
+   _Unknown/tu_0016D990 ['0x16dd28'] (1, 0)
+   _Unknown/tu_0016DF40 ['0x16df40'] (0, 0)
+   _Unknown/tu_0016E830 ['0x16e830'] (0, 0)
+   _Unknown/tu_00171450 ['0x171480'] (0, 0)
+   _Unknown/tu_00172020 ['0x172080'] (0, 0)
+   _Unknown/tu_001722A8 ['0x1722a8'] (0, 0)
+   _Unknown/tu_00177F00 ['0x178180'] (1, 0)
+   _Unknown/tu_00178FA0 ['0x179070'] (2, 0)
+   _Unknown/tu_0017B748 ['0x17c4f0'] (4, 0)
+   _Unknown/tu_00181AD0 ['0x181fb0'] (2, 0)
+   _Unknown/tu_00186268 ['0x186460'] (1, 0)
+   _Unknown/tu_00186AB0 ['0x186b68'] (1, 0)
+   _Unknown/tu_00196128 ['0x1966a8'] (0, 1)
+   _Unknown/tu_001983D0 ['0x1987d0'] (0, 0)
+   _Unknown/tu_00198810 ['0x19ae90', '0x19aed0'] (5, 2)
+   _Unknown/tu_001D8BC8 ['0x1d8df0', '0x1d9b68'] (0, 1)
+   _Unknown/tu_001F08D0 ['0x1f14e0'] (2, 0)
+   _Unknown/tu_001F8C98 ['0x1fa0c8'] (0, 1)
+   _Unknown/tu_001FF6F0 ['0x200350'] (1, 0)
+   _Unknown/tu_00201B50 ['0x2024e0'] (1, 0)
+   _Unknown/tu_002057A0 ['0x208658', '0x208698'] (2, 0)
+   _Unknown/tu_00225A90 ['0x225f20', '0x225f60'] (0, 0)
+   _Unknown/tu_00235D58 ['0x235ec8', '0x235f08'] (1, 1)
+   _Unknown/tu_00236758 ['0x238ab0'] (0, 0)
+   _Unknown/tu_00238DD0 ['0x239188'] (0, 6)
+   _Unknown/tu_0023B520 ['0x23b5b8', '0x23d0c8', '0x23d108'] (3, 2)
+   _Unknown/tu_002400F8 ['0x240160'] (1, 0)
+   _Unknown/tu_00250368 ['0x250388', '0x2503c8'] (1, 0)
+   _Unknown/tu_00256188 ['0x2577d0'] (1, 0)
+   _Unknown/tu_00261030 ['0x2610a0', '0x2610e0'] (1, 0)
+   _Unknown/tu_00265E90 ['0x265e90'] (0, 0)
+   _Unknown/tu_00268940 ['0x2695c8'] (1, 0)
+   _Unknown/tu_0026D1C0 ['0x26d378'] (1, 0)
+   _Unknown/tu_00270038 ['0x2702a0'] (2, 0)
+   _Unknown/tu_00271238 ['0x2712a0'] (1, 0)
+   _Unknown/tu_002B69B0 ['0x2b6aa0'] (1, 0)
+   _Unknown/tu_002BAB58 ['0x2babc0'] (1, 0)
+   ai/boarder ['0x123238'] (32, 0)
+   ai/boarderrender ['0x1371a0'] (5, 0)
+   bx/appman ['0x17cc08'] (2, 0)
+   bx/blockman ['0x23d458'] (0, 1)
+   bx/bxobjnode ['0x17df70', '0x17dfb0'] (2, 1)
+   bx/ps2main ['0x182cc8'] (1, 0)
+   fe/fe3dcharacter ['0x267f18'] (2, 0)
+   fe/fe3dmenu ['0x26fd88'] (1, 0)
+   fe/fe3dstate ['0x276590'] (2, 0)
+   fe/fe3dstates_character ['0x28ec08'] (1, 0)
+   fe/fe3dstates_options ['0x2ab208'] (1, 0)
+   fe/fe3dstates_title ['0x29e2c8'] (1, 0)
+   fe/fe3dwidgets ['0x2b5180'] (1, 0)
+   input/input ['0x17a3e0'] (0, 1)
+   input/ps2pad ['0x17abc0', '0x17ac00'] (1, 1)
+   intersect/aifwddiff ['0x252168', '0x2521a8'] (1, 2)
+   intersect/worldboarder ['0x257d80'] (1, 0)
+   intersect/worldsphtree ['0x261af8'] (1, 0)
+   main/loadscreens ['0x184538'] (2, 0)
+   main/memcard ['0x1d3b48'] (1, 0)
+   object/keyframeanim ['0x1cbaf8'] (1, 0)
+   object/railmannode ['0x14a040', '0x14a080'] (3, 1)
+   object/splinepathnode ['0x1fb3e8', '0x1fb428'] (1, 1)
+   render/bxps2tex ['0x1c7250'] (0, 7)
+   render/fogman ['0x1cae78', '0x1caeb8'] (1, 1)
+   render/font ['0x19e720', '0x19e760'] (1, 2)
+   render/lightman ['0x1ce450'] (1, 0)
+   render/ps2graphicsman ['0x1db970', '0x1db9b0', '0x1ea388', '0x1ea3c8'] (6, 2)
+   replay/replay ['0x195730', '0x195770'] (4, 5)
+   sound/asyncsys ['0x209b98', '0x209bd8'] (1, 2)
+   sound/bankmanager ['0x20a808', '0x20a848'] (1, 1)
+   sound/bankmonitor ['0x20c4b8', '0x20c4f8'] (1, 1)
+   sound/banksys ['0x20d8e8'] (0, 2)
+   sound/bxaudio ['0x21e820', '0x21e860'] (12, 1)
+   sound/crowdsys ['0x2215e8', '0x221628'] (3, 2)
+   sound/icepick/worldtrigger ['0x22b2f0', '0x22b330'] (0, 0)
+   sound/icepick/worldtriggermanager ['0x22e4a0'] (2, 0)
+   sound/midisys ['0x222040', '0x222958'] (2, 1)
+   sound/monitor ['0x222f48'] (0, 0)
+   sound/ps2soundman ['0x2267c8', '0x226808'] (1, 2)
+   sound/sndplayopts ['0x227920'] (0, 11)
+   sound/soundsys ['0x227ac0'] (2, 0)
+   sound/speechsys ['0x228f08', '0x228f48'] (2, 1)
+   sound/streamsys ['0x22a348', '0x22a388'] (1, 2)
+   ui/mockupeditor ['0x1d5058'] (2, 0)
+   ui/overlayman ['0x1c02e8'] (14, 0)
+   ui/replayoverlay ['0x1f0878'] (1, 0)
+   ui/uidef ['0x2ad088'] (4, 0)
+   util/courseresolve ['0x186170', '0x1861b0'] (1, 1)
+   util/menu ['0x18e7d8'] (3, 0)
+call, no copy: 36 of 119
+   _Unknown/tu_0012C0E8 (2, 0), _Unknown/tu_0014F608 (2, 2), _Unknown/tu_00157DA0 (3, 2), _Unknown/tu_00168360 (1, 0), _Unknown/tu_0016DD68 (1, 0), _Unknown/tu_0016E6B0 (1, 0), _Unknown/tu_00170470 (1, 0), _Unknown/tu_001714C0 (1, 0), _Unknown/tu_001720C0 (1, 0), _Unknown/tu_00175450 (1, 0), _Unknown/tu_0017E0F8 (3, 0), _Unknown/tu_001859C0 (0, 1), _Unknown/tu_0018E850 (1, 0), _Unknown/tu_00197DA0 (0, 3), _Unknown/tu_0019C788 (1, 2), _Unknown/tu_001D50B0 (1, 0), _Unknown/tu_00203E98 (3, 2), _Unknown/tu_00222998 (1, 0), _Unknown/tu_0022A470 (1, 2), _Unknown/tu_0022A6D8 (1, 0), _Unknown/tu_002307F0 (0, 1), _Unknown/tu_00235FC8 (1, 0), _Unknown/tu_0025EC60 (1, 0), _Unknown/tu_0025EDF0 (0, 10), _Unknown/tu_00260B18 (2, 0), _Unknown/tu_002B6AE0 (1, 0), _Unknown/tu_002B7118 (1, 0), _Unknown/tu_002B79F8 (1, 0), _Unknown/tu_002B7F58 (2, 1), ai/ai (1, 0), fe/fe3dscene (3, 0), main/courseresolve_common (1, 0), main/lessonman (2, 0), main/loadmodules (1, 2), render/ps2bezierman (0, 3), sound/musicsys (1, 1)
+== units that call but have no copy: the next copies in the code after the unit
+  ai/ai 0x1108F0-0x112848 (1, 0) -> 0x114F80 in _Unknown/tu_00114C00; calling units between: 0
+  _Unknown/tu_0012C0E8 0x12C0E8-0x132648 (2, 0) -> 0x1371A0 in ai/boarderrender; calling units between: 0
+  main/lessonman 0x14AAA0-0x14F508 (2, 0) -> 0x14F570 in _Unknown/tu_0014F550; calling units between: 0
+  _Unknown/tu_0014F608 0x14F608-0x14FA00 (2, 2) -> 0x1505F0 in _Unknown/tu_0014FA00; calling units between: 0
+  _Unknown/tu_00157DA0 0x157D58-0x15A760 (3, 2) -> 0x15AC98 in _Unknown/tu_0015A760; calling units between: 0
+  _Unknown/tu_00168360 0x168360-0x168720 (1, 0) -> 0x169DF8 in _Unknown/tu_00168720; calling units between: 0
+  _Unknown/tu_0016DD68 0x16DD68-0x16DF00 (1, 0) -> 0x16DF40 in _Unknown/tu_0016DF40; calling units between: 0
+  _Unknown/tu_0016E6B0 0x16E6B0-0x16E7F0 (1, 0) -> 0x16E830 in _Unknown/tu_0016E830; calling units between: 0
+  _Unknown/tu_00170470 0x170470-0x171410 (1, 0) -> 0x171480 in _Unknown/tu_00171450; calling units between: 0
+  _Unknown/tu_001714C0 0x1714C0-0x171FE0 (1, 0) -> 0x172080 in _Unknown/tu_00172020; calling units between: 0
+  _Unknown/tu_001720C0 0x1720C0-0x172268 (1, 0) -> 0x1722A8 in _Unknown/tu_001722A8; calling units between: 0
+  _Unknown/tu_00175450 0x175450-0x177F00 (1, 0) -> 0x178180 in _Unknown/tu_00177F00; calling units between: 0
+  _Unknown/tu_0017E0F8 0x17E0F8-0x181AB8 (3, 0) -> 0x181FB0 in _Unknown/tu_00181AD0; calling units between: 0
+  _Unknown/tu_001859C0 0x1859C0-0x185B18 (0, 1) -> 0x186170 in util/courseresolve; calling units between: 0
+  _Unknown/tu_0018E850 0x18E850-0x18F020 (1, 0) -> 0x195730 in replay/replay; calling units between: 0
+  _Unknown/tu_00197DA0 0x197DA0-0x1983D0 (0, 3) -> 0x1987D0 in _Unknown/tu_001983D0; calling units between: 0
+  _Unknown/tu_0019C788 0x19C788-0x19C910 (1, 2) -> 0x19E720 in render/font; calling units between: 0
+  _Unknown/tu_001D50B0 0x1D50B0-0x1D8BC8 (1, 0) -> 0x1D8DF0 in _Unknown/tu_001D8BC8; calling units between: 0
+  render/ps2bezierman 0x1D9BE0-0x1DB908 (0, 3) -> 0x1DB970 in render/ps2graphicsman; calling units between: 0
+  _Unknown/tu_00203E98 0x203E98-0x2057A0 (3, 2) -> 0x208658 in _Unknown/tu_002057A0; calling units between: 0
+  _Unknown/tu_00222998 0x222998-0x222BA0 (1, 0) -> 0x222F48 in sound/monitor; calling units between: 0
+  sound/musicsys 0x222FE8-0x225A90 (1, 1) -> 0x225F20 in _Unknown/tu_00225A90; calling units between: 0
+  _Unknown/tu_0022A470 0x22A470-0x22A6D8 (1, 2) -> 0x22B2F0 in sound/icepick/worldtrigger; calling units between: 1
+  _Unknown/tu_0022A6D8 0x22A6D8-0x22AAA0 (1, 0) -> 0x22B2F0 in sound/icepick/worldtrigger; calling units between: 0
+  _Unknown/tu_002307F0 0x2307F0-0x2356A0 (0, 1) -> 0x235EC8 in _Unknown/tu_00235D58; calling units between: 0
+  _Unknown/tu_00235FC8 0x235FC8-0x236530 (1, 0) -> 0x238AB0 in _Unknown/tu_00236758; calling units between: 0
+  main/loadmodules 0x243B88-0x250328 (1, 2) -> 0x250388 in _Unknown/tu_00250368; calling units between: 0
+  main/courseresolve_common 0x2521E8-0x2555A8 (1, 0) -> 0x2577D0 in _Unknown/tu_00256188; calling units between: 0
+  _Unknown/tu_0025EC60 0x25EC60-0x25EDF0 (1, 0) -> 0x2610A0 in _Unknown/tu_00261030; calling units between: 2
+  _Unknown/tu_0025EDF0 0x25EDF0-0x260B18 (0, 10) -> 0x2610A0 in _Unknown/tu_00261030; calling units between: 1
+  _Unknown/tu_00260B18 0x260B18-0x260FE0 (2, 0) -> 0x2610A0 in _Unknown/tu_00261030; calling units between: 0
+  fe/fe3dscene 0x262960-0x265E50 (3, 0) -> 0x265E90 in _Unknown/tu_00265E90; calling units between: 0
+  _Unknown/tu_002B6AE0 0x2B6AE0-0x2B7118 (1, 0) -> 0x2BABC0 in _Unknown/tu_002BAB58; calling units between: 3
+  _Unknown/tu_002B7118 0x2B7118-0x2B71D0 (1, 0) -> 0x2BABC0 in _Unknown/tu_002BAB58; calling units between: 2
+  _Unknown/tu_002B79F8 0x2B79F8-0x2B7F58 (1, 0) -> 0x2BABC0 in _Unknown/tu_002BAB58; calling units between: 1
+  _Unknown/tu_002B7F58 0x2B7F58-0x2B9FD8 (2, 1) -> 0x2BABC0 in _Unknown/tu_002BAB58; calling units between: 0

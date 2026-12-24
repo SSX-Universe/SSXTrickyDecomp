@@ -1,0 +1,85 @@
+score	text_start	unit	partial/not started	first cause	open join/split proposal
+0	154580	ai/trickdefs		sections equal	
+0	2D6AD0	snd/ps2/dtsencoder	partial/not started (6, 0)	sections equal	
+2	2DECAC	snd/ps2/smemcpy		functions only retail has: func_002DED8C	
+2	2E1D80	snd/mix/supxaf		functions only retail has: func_002E28FC	
+2	2E3A5C	snd/mix/sflpf		functions only retail has: func_002E3A78	
+5	1166F0	ai/boardersound		.rodata 0x63c without a row, begins ['"22cWipeOutRecoverControl"', '0', 'ptr']	
+5	123A88	ai/airpredictor		.rodata 0x63c without a row, begins ['"22cWipeOutRecoverControl"', '0', 'ptr']	
+5	1371E0	ai/cmpturn		.rodata 0x63c without a row, begins ['"21cReplayEndRaceHandler"', '"20cSelectLessonHandler"', '"15cAIStateHandler"']	
+5	1537D0	object/rollermodifier	partial/not started (1, 0)	.rodata 0x25 without a row, begins ['"8cTexFlip"', '0', '"18SphereTreeBufCache"']	
+5	16E518	camera/offlineobject		.rodata 0x694 without a row, begins ['"8CamScene"', '0', '"7CamPath"']	
+5	16E8F0	camera/camdata		.rodata 0x694 without a row, begins ['"8CamScene"', '0', '"7CamPath"']	
+5	1722E8	camera/camlook		.rodata 0x694 without a row, begins ['"8CamScene"', '0', '"7CamPath"']	
+5	1C7290	_Unknown/tu_001C7290		.rodata 0x69c without a row, begins ['"13tPS2DrawState"', '"12cPS2LightMan"', '"17cLightMan_Generic"']	
+5	1F08D0	render/valuetimeline		.rodata 0x63c without a row, begins ['"21cReplayEndRaceHandler"', '"20cSelectLessonHandler"', '"15cAIStateHandler"']	
+5	1FB4E0	render/ps2screentint		.rodata 0x50 without a row, begins ['"13cListOperator"', '"7cAppMan"', '0']	
+5	1FECC8	visualfx/transitionman		.rodata 0x40 without a row, begins ['"7cAppMan"', '0', '"11cLoadModule"']	
+5	200390	_Unknown/tu_00200390		.rodata 0x64c without a row, begins ['"8cTexFlip"', '0', '"22cWipeOutRecoverControl"']	
+5	2086D8	_Unknown/tu_002086D8		.rodata 0x60 without a row, begins ['"CircFIFOBuff"', '"13cSoundManager"', '"7cAppMan"']	
+5	251390	object/spline3d		.rodata 0x80 without a row, begins ['"18SphereTreeBufCache"', '"10cErrorMenu"', '"14cCourseResolve"']	
+5	256188	render/vu0patch		.rodata 0x63c without a row, begins ['"22cWipeOutRecoverControl"', '0', 'ptr']	
+5	2BECA0	lib/path/pathfinder	partial/not started (2, 0)	.rodata 3B8E40 retail "PATHAUTH:  Barton Jaques, Friday 12:14PM May 25, 2001, v11S" 0 | ours 	
+6	222F88	sound/musicsys		.rodata 39FF00 retail "data/config/music.inf" "data/config/musicmap.inf" 0 | ours 	
+8	17C530	bx/appman		.rodata 386410 retail "7cAppMan" 0 "11cLoadModule" "11cGameModule" | ours 	
+8	1861F0	util/modelnamelist		.rodata 388508 retail  | ours "7cAppMan" 0 "11cLoadModule" "11cGameModule"	
+8	1957B0	ui/textblock		.rodata 38AB98 retail "7cAppMan" 0 "11cLoadModule" "11cGameModule" | ours 	
+8	208950	sound/asyncsys		.rodata 39E6B8 retail  | ours "7cAppMan" 0 "11cLoadModule" "11cGameModule"	
+8	23BB70	bx/asyncbigfile	partial/not started (1, 0)	.rodata 3A4230 retail  | ours "7cAppMan" 0 "11cLoadModule" "11cGameModule"	
+8	276BE8	fe/fe3dstates_character	partial/not started (2, 0)	.rodata 3B06B8 retail  | ours "12cVideoPlayer" ; (2 places)	
+9	1000B8	ai/control/spincontrol		.rodata 35F700 retail "CircFIFOBuff" | ours  ; (2 places)	
+9	2521E8	main/courseresolve_common		.rodata 3A7178 retail  | ours "18SphereTreeBufCache" "10cErrorMenu" ; copies retail has not: isHidden__C15tAIUnknownRef28 ; .text:0x33d0!=0x33c0	
+10	1864A0	video/videomodule		.rodata 388990 retail  | ours "12cVideoModule" ; (2 places)	
+10	19B0D0	render/2drender		.rodata 0x50 without a row, begins ['"13cListOperator"', '"7cAppMan"', '0'] ; .data 0x14 without a row, begins ['0', '0', '0']	
+10	1D8E30	render/particleman		.rodata 392D80 retail "7cAppMan" | ours "8cTexFlip" ; (2 places)	
+11	1D50B0	render/particle		.rodata 392D18 retail  | ours "7cAppMan" 0 "11cLoadModule" "11cGameModule"	
+11	2555A8	main/courseresolve_ps2		.rodata 3A7758 retail "14cCourseResolve" 0 "18cCourseResolve_PS2" "10cErrorMenu" | ours  ; (2 places)	
+12	257810	intersect/worldboarder		.rodata 3A7860 retail "10cErrorMenu" | ours  ; copies retail has not: __ml__FRC8t4Vectorf, setUnknown2F0__13cWorldBoarderi, setUnknown2E0__13cWorldBoarderRC8t4Vector ; .text:0x5fc!=0x5b0	
+14	1C0CD8	render/bxps2tex	partial/not started (2, 0)	.rodata 390AD0 retail 0 &__tf13tPS2DrawState 0 &setDefaults__13tPS2DrawState | ours  ; (2 places)	
+14	202520	animation/skelsequence		.rodata 39E468 retail ffffffff 0 | ours  ; .data 0x18 without a row, begins ['0', '0', '0'] ; copies retail has not: __17tSkelSequenceList ; .text:0x19b8!=0x1968	
+14	29E920	fe/fe3dstates_options	partial/not started (3, 0)	.rodata 3B3FBC retail  | ours 0 "f3wsngltxt" ; (3 places)	
+14	2DA8D8	snd/ps2/snddrv	partial/not started (3, 0)	.rodata 3B9130 retail "host0:" "libsd.irx" 0 "host0:/usr/local/sce/iop/modules/libsd.irx" | ours 	
+15	123FC8	ai/boardercollide		.rodata 368540 retail 0 40490fdb c0490fdb 40c90fdb | ours  ; (2 places)	
+17	1D3B88	ui/mockupeditor	partial/not started (1, 0)	.rodata 3924E0 retail  | ours "CircFIFOBuff" ; (3 places)	
+18	1CAEF8	visualfx/fxloader		.rodata 391880 retail "7cAppMan" | ours "8CamScene" ; (3 places)	
+20	19E7A0	ui/hudoverlay	partial/not started (2, 0)	.rodata 38D020 retail  | ours "CircFIFOBuff" ; (4 places)	
+21	1108F0	ai/ai		.rodata 364478 retail 0 0 0 0 | ours  ; (3 places) ; copies retail has not: getNumPlayers__3cAI, getNumRiders__C3cAI ; .text:0x4820!=0x4810	
+21	1EB5D0	ui/replayoverlay	partial/not started (1, 0)	.rodata 393FF0 retail 0 0 0 0 | ours  ; (2 places)	
+23	228FB0	sound/streamsys		.rodata 3A0628 retail "7cAppMan" | ours "13cBoarderCache" "8CamScene" ; (4 places)	
+25	13A840	object/counternode		.rodata 36B468 retail "8cTexFlip" | ours "18SphereTreeBufCache" "10cErrorMenu" "14cCourseResolve" ; (2 places)	
+26	102FB0	ai/control/cruisecontrol		.rodata 35FF88 retail "8cMemCard" 0 "13cSoundManager" | ours  ; (4 places) ; copies retail has not: __ml__FRC8t4Vectorf ; .text:0x2c3c!=0x2c10	
+26	1C7E90	render/bxshadow		.rodata 391458 retail 7f7fffff ff7fffff | ours 4 8 c f ; (2 places)	
+26	1DB9F0	render/ps2graphicsman	partial/not started (3, 0)	.rodata 3935C4 retail  | ours 0 0 0 &.text ; (2 places)	
+27	154688	ai/trickinfo		.rodata 36FA58 retail "%d%s" "%f" 0 "%f%s" | ours  ; (3 places)	
+30	2AB860	fe/fe3dstatevideo		.rodata 3B50F8 retail "15cFE3DStateVideo" 0 | ours  ; (3 places)	
+34	115DB8	ai/aiworld		.rodata 365770 retail "Script" 0 0 0 | ours  ; (2 places)	
+37	13D6C0	object/railmannode	partial/not started (1, 0)	.rodata 36DC10 retail  | ours "21cReplayEndRaceHandler" "20cSelectLessonHandler" "15cAIStateHandler" 0 ; (3 places)	
+37	198810	object/animobject		.rodata 38C748 retail "8cMemCard" | ours "10cErrorMenu" "14cCourseResolve" ; (5 places)	
+38	17B748	main/application		.rodata 385988 retail 0 0 0 0 | ours  ; (7 places)	
+38	23D908	util/bxps2memcard		.rodata 3A4290 retail "ssx1.ico" 0 | ours  ; (6 places)	
+40	16D990	camera/camanimation		.rodata 37EE60 retail "CircFIFOBuff" | ours  ; (5 places)	
+42	1FA108	object/splinepathnode		.rodata 39A6F0 retail "Script" | ours  ; (4 places)	
+43	13B8C0	object/scriptnode		.rodata 36B618 retail 0 0 0 0 | ours  ; (5 places)	
+43	179860	input/input		.rodata 385488 retail "NONE" "ALL" 0 "DPAD_UP" | ours 	
+43	196990	path/eventpath		.rodata 38AC48 retail 0 0 0 0 | ours 	
+43	1CBBC8	object/lensfx	partial/not started (2, 0)	.rodata 391CF8 retail 0 3e92491b 3e860a85 3ef3cf2d | ours 	
+48	12C0E8	ai/boarderrender	partial/not started (6, 0)	.rodata 369BD0 retail "8cMemCard" 0 | ours  ; (2 places)	
+67	18E850	replay/replay	partial/not started (1, 0)	.rodata 38A0A0 retail  | ours "CircFIFOBuff" ; (6 places)	
+69	17E0F8	main/game	partial/not started (2, 0)	.rodata 386728 retail 0 0 0 0 | ours  ; (5 places)	
+70	116828	ai/boarder	partial/not started (1, 0)	.rodata 365FD0 retail "%d" 0 "%d%s" "%f" | ours  ; (4 places) ; copies retail has not: getVelocity__C8cBoarder, getPlace__C8cBoarder, getAhead__C8cBoarderf ; .text:0xd2f8!=0xd260	
+71	269A70	fe/fe3danim		.rodata 3AA900 retail "Script" "CircFIFOBuff" | ours  ; (5 places)	
+80	261B38	fe/fe3dscene	partial/not started (1, 0)	.rodata 3A8D20 retail "gainFocus Marker" 0 | ours  ; (14 places)	
+83	2008F8	_Unknown/tu_002008F8		.rodata 39AFB0 retail "Script" | ours  ; (4 places)	
+88	257DC0	intersect/intersect	partial/not started (1, 0)	.rodata 3A7910 retail "8cTexFlip" | ours "22cWipeOutRecoverControl" 0 &__ti8cBoarder 60000000 ; (4 places) ; copies retail has not: __ml__FRC8t4Vectorf, __ml__FRC8t4MatrixRC8t4Vector ; .text:0x4a74!=0x4a08	
+90	169E38	main/riderstats		.rodata 37ECE0 retail  | ours "22cWipeOutRecoverControl" 0 &__ti8cBoarder 60000000 ; (3 places) ; .data 3322FC retail "F2FF" | ours 46463246 &.rodata ; (3 places)	
+90	293390	fe/fe3dstates_title	partial/not started (2, 0)	.rodata 3B2238 retail "DAVID ARQUETTE" "OLIVER PLATT" "DJ PRECISE (aka RYAN WALL)" 0 | ours  ; (4 places)	
+91	2307F0	sound/ssxSpeech	partial/not started (3, 0)	.rodata 3A25F0 retail "data/config/nascript.inf" 0 | ours  ; (3 places)	
+94	1A6BA0	ui/overlayman	partial/not started (10, 0)	.rodata 38E220 retail 0 0 0 0 | ours  ; (8 places) ; .data 338230 retail  | ours 0 0 0 0	
+96	14AAA0	main/lessonman	partial/not started (1, 0)	.rodata 36E3E0 retail 0 0 0 0 | ours  ; (9 places)	
+102	20D928	sound/bxaudio	partial/not started (2, 0)	.rodata 39E960 retail 0 0 0 0 | ours  ; (14 places)	
+5	115100	_Unknown/tu_00115100	partial/not started (1, 0)	.rodata 365120 retail "8cMemCard" 0 | ours 	2a row 13 (join, likely)
+5	115A30	_Unknown/tu_00115A30		.rodata 0x63c without a row, begins ['"22cWipeOutRecoverControl"', '0', 'ptr']	2a row 13 (join, likely)
+5	126948	_Unknown/tu_00126948		.rodata 0x63c without a row, begins ['"22cWipeOutRecoverControl"', '0', 'ptr']	2a row 14 (join, likely)
+5	127298	_Unknown/tu_00127298		.rodata 0x65c without a row, begins ['"CircFIFOBuff"', '"13cSoundManager"', '"22cWipeOutRecoverControl"']	2a row 14 (join, likely)
+27	150A70	ai/player		.rodata 36F910 retail "7cAppMan" 0 "11cLoadModule" "11cGameModule" | ours 	2a row 2 (split + join, proven)
+34	126FC0	_Unknown/tu_00126FC0		.rodata 368BE0 retail "CircFIFOBuff" | ours  ; (3 places)	2a row 14 (join, likely)

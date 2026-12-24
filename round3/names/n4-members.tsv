@@ -1,0 +1,81 @@
+class	offset	old_member	new_member	type	source	evidence	confidence
+cAIUnknown46C0	0x1C	Unknown01C	GraftingMask	unsigned int it	SSX3	noted in src/ai/ai.h by an earlier worker, not read again	medium
+cBoarder	0x57A0	Unknown57A0	TrackPath	cEventPath* it	SSX3	TrackPath->getEventsInRange and isForkInPath in the same order: src/ai/boarder.cpp:514-545, SSX 3 riderpath.cpp:294-310	high
+cBoarder	0x57A4	Unknown57A4	AIPath	cAIPath* it	SSX3	type cAIPath*; AIPath->intersectPath and getPathPos: src/ai/boarder.cpp:492-493, SSX 3 riderpath.cpp:127-131	high
+cBoarder	0x57B0	Unknown57B0	AirPredictor	cAirPredictor it	SSX3	the rider's cAirPredictor (class named by RTTI); an object here, a pointer AirPredictor in SSX 3 and the PSP DWARF	high
+cBoarder	0x5820	Unknown5820	RiderMetrix	cAIUnknown5820 it	SSX3	buildTrickName's object: Tricky tu_001551C0.cpp:1543-1600, SSX 3 ridermetrix.cpp:2104-2260 (class cRiderMetrix); an object here, a pointer in SSX 3	medium
+cBoarderState	0xF4	Unknown104	LoCheckOffset	float it	SSX3	cComputer compares a rival's DistanceLeft lead with it, as SSX 3 computer.cpp:1269; the Tricky body differs	medium
+cBoarderState	0xF8	Unknown108	HiCheckOffset	float it	SSX3	the upper one of the pair, as SSX 3 computer.cpp:1281; the Tricky body differs	medium
+cBoarderState	0x124	Unknown134	SpeedBoostSec	float it	SSX3	getBoostForce/getSnowForce do the same step: src/_Unknown/tu_00109858.cpp:27-100, SSX 3 src/ai/motion/groundmotion.cpp:85-160: a minimum boost while it is above 0; it counts down by 1/60	high
+cBoarderState	0x140	Unknown150	Velocity	t4Vector it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: normalSpeed = Velocity * GroundNormal	high
+cBoarderState	0x150	Unknown160	DigForce	float it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: DigForce = slipForce	high
+cBoarderState	0x1AC	Unknown1BC	SnowOffset	float it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: getSnowForce(surface, SnowOffset, ...); depth = PowderDepth3G + SnowOffset	high
+cBoarderState	0x1B4	Unknown1C4	TerminalVelocity	float it	SSX3	the top speed now: src/ai/boarder.cpp:342-348 eases it to a limit, SSX 3 rider.cpp:161-166 does it with another formula	medium
+cBoarderState	0x1BC	Unknown1CC	ChatterMag	float it	SSX3	how far the board chatters; found by the worker who wrote src/ai/boarderstate.h, not read again	medium
+cBoarderState	0x1EC	Unknown1FC	Brake	tBoarderValue it	SSX3	getBoostForce/getSnowForce do the same step: src/_Unknown/tu_00109858.cpp:27-100, SSX 3 src/ai/motion/groundmotion.cpp:85-160: no boost force while its value is above 0	high
+cBoarderState	0x204	Unknown214	Lean	tBoarderValue it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: lean = Lean.Value (X here)	high
+cBoarderState	0x280	Unknown290	SurfaceType	int it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: index of the surface data	high
+cBoarderState	0x284	Unknown294	PowderDepth1G	float it	SSX3	getSnowForce divides the depth by it: src/_Unknown/tu_00109858.cpp:35-41, SSX 3 groundmotion.cpp:85-160; SSX 3 keeps it in cGroundMotionState	high
+cBoarderState	0x288	Unknown298	PowderDepth3G	float it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: depth = PowderDepth3G + SnowOffset; SSX 3 keeps it in cGroundMotionState	high
+cBoarderState	0x290	Unknown2A0	GroundNormal	t4Vector it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: normalSpeed = Velocity * GroundNormal	high
+cBoarderState	0x310	Unknown320	SlipDir	t4Vector it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: slipSpeed = Velocity * SlipDir	high
+cBoarderState	0x320	Unknown330	DigDir	t4Vector it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: digSpeed = Velocity * DigDir	high
+cBoarderState	0x334	Unknown344	PathParam	float it	SSX3	PathParam = AIPath->intersectPath(position, PathPos, PathDistXY, ...): src/ai/boarder.cpp:492, SSX 3 src/ai/riderpath.cpp:127-131	high
+cBoarderState	0x338	Unknown348	PathDistXY	float it	SSX3	third argument of the same call: src/ai/boarder.cpp:492, SSX 3 riderpath.cpp:127	high
+cBoarderState	0x340	Unknown350	PathPos	t4Vector it	SSX3	second argument of the same call: src/ai/boarder.cpp:492, SSX 3 riderpath.cpp:127	high
+cBoarderState	0x350	Unknown360	IntersectPos	t4Vector it	SSX3	IntersectPos = AIPath->getPathPos(PathParam + ahead, 0): src/ai/boarder.cpp:493, SSX 3 riderpath.cpp:131	high
+cBoarderState	0x360	Unknown370	PathHeading	float it	SSX3	fATan2(IntersectPos.y - PathPos.y, IntersectPos.x - PathPos.x): src/ai/boarder.cpp:503, SSX 3 riderpath.cpp:142	high
+cBoarderState	0x364	Unknown374	DistanceLeft	float it	SSX3	TrackPath->BaseDistanceLeft - param: src/ai/boarder.cpp:514, SSX 3 riderpath.cpp:294	high
+cBoarderState	0x368	Unknown378	MinDistanceLeft	float it	SSX3	lowered to DistanceLeft after getEventsInRange(MinDistanceLeft, DistanceLeft, ...): src/ai/boarder.cpp:523-525, SSX 3 riderpath.cpp:295-308	high
+cComputerState	0x8	Unknown868	mDesiredSpeed	float it	SSX3	checkForJumpEvent's speed, compared +- 5 km/h: src/ai/cmpturn.cpp:141-143, SSX 3 cmpturn.cpp:166-168. Second use, in both games: the lean direction before the start (computer.cpp:162-169, SSX 3 computer.cpp:459-464)	high
+cComputerState	0xC	Unknown86C	mAccuracy	float it	SSX3	calcTilt and calcTurn scale by it unless it is 1.0: src/ai/cmpturn.cpp:24-45, SSX 3 cmpturn.cpp:22	high
+cComputerState	0x18	Unknown878	mGrabID	int it	SSX3	the grab chosen in the air and dropped before landing, input GrabID (none is 26 here, -1 in SSX 3): src/ai/computer.cpp:305-324, SSX 3 computer.cpp:363-382	high
+cComputerState	0x1C	Unknown87C	mIsSpinTrick	int it	SSX3	spin and flip axes are only checked while it is set: src/ai/computer.cpp:278, SSX 3 computer.cpp:312	high
+cComputerState	0x20	Unknown880	mIsGonnaMessUp	int it	SSX3	cleared with the two flags beside it in the same order (src/ai/computer.cpp:50-52, SSX 3 computer.cpp:54-56) and lets the grab go too late, but SSX 3's use is another	medium
+cComputerState	0x24	Unknown884	mIsNaturalAir	int it	SSX3	allows one grab when there is no jump event, then cleared: src/ai/computer.cpp:225,306-310, SSX 3 computer.cpp:360-362,408	high
+cComputerState	0x28	Unknown888	mSpinAxis	float it	SSX3	set to 0 once the spin has only time to land; input spin: src/ai/computer.cpp:291-322, SSX 3 computer.cpp:313-380	high
+cComputerState	0x2C	Unknown88C	mFlipAxis	float it	SSX3	the same for the flip: src/ai/computer.cpp:279-323, SSX 3 computer.cpp:320-381	high
+cComputerState	0x30	Unknown890	mTargetID	int it	SSX3	-1 or the rider attacked: src/ai/cmpturn.cpp:155-188, SSX 3 cmpturn.cpp:184-222	high
+cComputerState	0x34	Unknown894	mWanderTime	int it	SSX3	counts up while off the path, reset at the same places: src/ai/computer.cpp:537-559, SSX 3 computer.cpp:1107-1119	high
+cComputerState	0x38	Unknown898	mBadHeadingTime	int it	SSX3	++ while the heading is over 60 degrees off, wrong way above 60: src/ai/computer.cpp:530-534, SSX 3 computer.cpp:1097-1104	high
+cEventPath	0x38	Unknown38	BaseDistanceLeft	float it	SSX3	DistanceLeft = TrackPath->BaseDistanceLeft - along: src/ai/boarder.cpp:514, SSX 3 riderpath.cpp:294	high
+cFenceNode	0x58	Unknown58	Verts	t3Vector it[16]	SSX3	verts[i] = Verts[i] + offsets[i] in updateGrid__10cFenceNode in both games; t3Vector[16]	high
+cGroundMotionState	0x8	Unknown08	ChatterTime	float it	SSX3	noted in src/ai/boarderhandler.h:39 by an earlier worker, not read again	medium
+cMCOverlayManager	0x10	Unknown10	mSaveOk	int it	SSX3	= mpMemCard->IsAvailable() && ...: ManagerLoadSaveUpdate in both games (Tricky src/main/memcard.cpp)	high
+cMCOverlayManager	0x14	Unknown14	mLoadOk	int it	SSX3	= mpMemCard->IsFormatted() && ...: ManagerLoadSaveUpdate in both games (Tricky src/main/memcard.cpp)	high
+cMCOverlayManager	0x18	Unknown18	mDeleteOk	int it	SSX3	= mpMemCard->HasFileName(mFileCursor): ManagerLoadSaveUpdate in both games (Tricky src/main/memcard.cpp)	high
+cMCOverlayManager	0x1C	Unknown1C	mCancelOk	int it	SSX3	= 1 in the same states: ManagerLoadSaveUpdate in both games (Tricky src/main/memcard.cpp)	high
+cMCOverlayManager	0x21C	Unknown21C	mSelectedDevice	int it	SSX3	mpMemCard->CheckDevice(it) in UpdateDeleteDoneWait in both games (Tricky src/main/memcard.cpp)	high
+cPS2MemCard	0xC	Unknown0C	TitleLineFeed	int it	SSX3	if (it > 0) before the icon's title offset in SetState; same statement in src/util/bxps2memcard.cpp of both games	high
+cPS2MemCard	0x18	Unknown18	FileHandle	int it	SSX3	the open libmc file, closed when it is >= 0 in SetState; same statement in src/util/bxps2memcard.cpp of both games	high
+cPS2MemCard	0x28	Unknown28	FileSlot	int it	SSX3	HasFileName(FileSlot) in SetState; same statement in src/util/bxps2memcard.cpp of both games	high
+cPS2MemCard	0x34	Unknown34	LoadSize	int it	SSX3	cleared between LoadBuffer and ReadFailed in Init; same statement in src/util/bxps2memcard.cpp of both games	high
+cPS2MemCard	0x38	Unknown38	LoadHandle	int it	SSX3	= ASYNCFILE_load(...) in SetState, ASYNCFILE_getstatus(it) in Update; same statement in src/util/bxps2memcard.cpp of both games	high
+cPS2MemCard	0x3C	Unknown3C	InfoPending	int it	SSX3	State != 0 || InfoPending != 0 in IsBusy; same statement in src/util/bxps2memcard.cpp of both games	high
+cPS2MemCard	0x4C	Unknown4C	NumDirEntries	int it	SSX3	the loop bound over the directory entries in Update; same statement in src/util/bxps2memcard.cpp of both games	high
+cRailSlideMotionState	0x8	Unknown08	RailLeanAngle	float it	SSX3	noted in src/ai/boarderhandler.h:44 by an earlier worker, not read again	medium
+cRailSlideMotionState	0xC	Unknown0C	RailTime	float it	SSX3	noted in src/ai/boarderhandler.h:45 by an earlier worker, not read again	medium
+cReplay	0x4	Unknown04	FreeFrameList	cReplayFrame* it	SSX3	only the head of a list here; Tricky and SSX 3 src/replay/replay.cpp	medium
+cReplay	0xC	Unknown0C	FrameBlockSize	int it	SSX3	Frames[i].initBlock(FrameBlockSize) in init__7cReplay; Tricky and SSX 3 src/replay/replay.cpp	high
+cReplay	0x14	Unknown14	PlaybackFrame	cReplayFrame* it	SSX3	the frame that is restored for PlaybackTick; Tricky and SSX 3 src/replay/replay.cpp	medium
+cReplay	0x18	Unknown18	NextCandidate	cReplayFrame* it	SSX3	where the search for a frame to free goes on; Tricky and SSX 3 src/replay/replay.cpp	medium
+cReplay	0x1C	Unknown1C	SaveFrame	cReplayFrame* it	SSX3	WriteFrame && WriteFrame == SaveFrame in writeFrames__7cReplay; Tricky and SSX 3 src/replay/replay.cpp	high
+cReplay	0x2C	Unknown2C	RecordTick	unsigned int it	SSX3	header->RecordTick = RecordTick in writeHeaderStart__7cReplay; Tricky and SSX 3 src/replay/replay.cpp	high
+cReplay	0x30	Unknown30	EndRecordTick	unsigned int it	SSX3	header->EndRecordTick = EndRecordTick in writeHeaderStart__7cReplay; Tricky and SSX 3 src/replay/replay.cpp	high
+cReplay	0x34	Unknown34	PlaybackTick	unsigned int it	SSX3	!(PlaybackTick < EndRecordTick) in isPauseAI__C7cReplay; Tricky and SSX 3 src/replay/replay.cpp	high
+cReplay	0x38	Unknown38	SaveFrameTicks	unsigned int it	SSX3	header->SaveFrameTicks = SaveFrameTicks in writeHeaderStart__7cReplay; Tricky and SSX 3 src/replay/replay.cpp	high
+cReplayFrame	0x18	Unknown18	FrameEndTick	int it	SSX3	loadFrame__12cReplayFramePPc copies size, start tick, end tick and type from the saved header in the same order in both games	high
+cReplayFrame	0x1C	Unknown1C	FrameType	int it	SSX3	loadFrame__12cReplayFramePPc copies size, start tick, end tick and type from the saved header in the same order in both games	high
+cReplayFrame	0x20	Unknown20	FrameStartTick	unsigned int it	SSX3	loadFrame__12cReplayFramePPc copies size, start tick, end tick and type from the saved header in the same order in both games	high
+tAIUnknown24	0x0	Unknown00	Gravity	float it	SSX3	getBoostForce/getSnowForce do the same step: src/_Unknown/tu_00109858.cpp:27-100, SSX 3 src/ai/motion/groundmotion.cpp:85-160: gravity * depth / PowderDepth1G; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x10	Unknown10	Dig	float it	SSX3	getDigForce: edge *= -surface->Dig, tu_00109858.cpp:149, SSX 3 groundmotion.cpp:224; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x14	Unknown14	MaxLeanAngle	float it	SSX3	cGroundMotion::resolve does the same step: src/_Unknown/tu_00109858.cpp:167-222, SSX 3 src/ai/motion/groundmotion.cpp:330-385: degrees to radians times the lean; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x18	Unknown18	AirHeight	float it	SSX3	the rider is in the air above this snow offset: tu_00109858.cpp:299, SSX 3 groundmotion.cpp:554; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x1C	Unknown1C	PowderDepth1G	float it	SSX3	the rider's PowderDepth1G slides to it at 100 a second: src/ai/boarder.cpp:309, SSX 3 groundmotion.cpp:332; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x20	Unknown20	PowderDepth3G	float it	SSX3	the rider's PowderDepth3G slides to it: src/ai/boarder.cpp:310, SSX 3 groundmotion.cpp:333; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x24	Unknown24	PowderDamping	float it	SSX3	getBoostForce/getSnowForce do the same step: src/_Unknown/tu_00109858.cpp:27-100, SSX 3 src/ai/motion/groundmotion.cpp:85-160: -damping * depthSpeed; PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x28	Unknown28	TerminalVelocity	float it	SSX3	used as the surface's part of the top speed only while on the ground (src/ai/boarder.cpp:300-303, SSX 3 rider.cpp:122); Tricky slides to it first	medium
+tAIUnknown24	0x2C	Unknown2C	AutoBoostSpeed	float it	SSX3	getBoostForce/getSnowForce do the same step: src/_Unknown/tu_00109858.cpp:27-100, SSX 3 src/ai/motion/groundmotion.cpp:85-160: speed * 27.7778 - ~Velocity (tu_00109858.cpp:84); PSP DWARF tSurfData has the member	high
+tAIUnknown24	0x30	Unknown30	AutoBoostFactor	float it	SSX3	getBoostForce/getSnowForce do the same step: src/_Unknown/tu_00109858.cpp:27-100, SSX 3 src/ai/motion/groundmotion.cpp:85-160: factor * force is returned (tu_00109858.cpp:99); PSP DWARF tSurfData has the member	high
+tAIUnknownSlot	0x0	Unknown00	XYDist	float it	SSX3	attackTargetCruise__9cComputer reads Slots[target] as SSX 3 reads Opponents[mTargetID]: src/ai/cmpturn.cpp:155-162, SSX 3 src/ai/cmpturn.cpp:184-194; tOpponentInfo in the PSP DWARF	high
+tAIUnknownSlot	0x4	Unknown04	Theta	float it	SSX3	attackTargetCruise__9cComputer reads Slots[target] as SSX 3 reads Opponents[mTargetID]: src/ai/cmpturn.cpp:155-162, SSX 3 src/ai/cmpturn.cpp:184-194; tOpponentInfo in the PSP DWARF	high

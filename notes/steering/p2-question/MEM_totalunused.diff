@@ -1,0 +1,11 @@
+--- a/src/mem/memclass.cpp
++++ b/src/mem/memclass.cpp
+@@ -173,6 +173,8 @@
+     FREEBLOCK* block = memclass[mb_default & 0xF]->freehead.nextfree;
+     int total;
+     for (total = 0; block->signature != 0x4253; block = block->nextfree) {
++        do {
++        } while (0);
+         total += block->size - 16;
+     }
+     return total;

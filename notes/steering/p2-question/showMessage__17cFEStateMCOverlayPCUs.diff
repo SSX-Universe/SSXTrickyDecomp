@@ -1,0 +1,11 @@
+--- a/src/fe/fe3dstatemcoverlay.cpp
++++ b/src/fe/fe3dstatemcoverlay.cpp
+@@ -913,6 +913,8 @@
+ // 88.4%, see doc/problematic_functions.md
+ void cFEStateMCOverlay::showMessage(const unsigned short* text)
+ {
++    t4Vector size;
++    t4Vector position;
+     Unknown2C7C->setUnicodeString(text);
+     Unknown2C7C->setAlign(0);
+     Unknown2C7C->format();

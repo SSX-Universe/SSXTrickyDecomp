@@ -1,0 +1,469 @@
+class	offset	old	new	type	source	evidence	confidence
+cApplication	0x730	Unknown730	Game	cGame* it	PSPDWARF	the running cGame, setGame and getGame are its accessors; cSSXApp::Game in SSX 3	high
+cUnknown1F8C98	0x0008	Unknown0008	Pictures	tOverlayRecord it[200]	DESC	The pictures, each with its texture, size and texture coordinates.	high
+cAIUnknown24	0x000	Unknown000	SurfData	tAIUnknown24 it[20]	PSPDWARF	one tSurfData for each surface type, indexed by SurfaceType: src/ai/boarder.cpp:293, SSX 3 cSurfPropCache::getSurfData	high
+cBoarder	0x46C0	Unknown46C0	RiderAnim	cAIUnknown46C0 it	SSX3	play, setHeadingOffset, getCurrentAnimCategory are called on it at the same places: src/ai/boarder.cpp:1704, SSX 3 src/ai/rider.cpp:1004; an object here, a pointer there	high
+tAIUnknownOptions	0x16BC	Unknown16BC	CourseRecords	tAIUnknownRecord150 it[13]	DESC	The records of each course, three tables for each.	high
+cApplication	0x724	Unknown724	GraphicsMan	cPS2GraphicsMan* it	DESC	The graphics manager.	high
+cUnknown1F8C98	0x15E8	Unknown15E8	TextureIds	int it[10]	DESC	The texture ids of the shapes in the file loaded last.	high
+cApplication	0x734	Unknown734	FE3D	cFE3D* it	DESC	The front end's module while it runs, 0 otherwise.	high
+tOverlayRecord	0x00	Unknown00	TextureId	int it	DESC	The id of the texture the picture is taken from, -1 for none.	high
+cApplication	0x060	Unknown60	MenuFont	cFont* it	DESC	The font of the menus.	high
+cFE3DWEntry	0x110	Unknown110	Entry	cFE3DWidget* it	DESC	The text or icon the entry shows.	high
+cGame	0x1C	Unknown1C	AI	cAI* it	PSPDWARF	the game's cAI, made in Init: src/main/game.cpp, SSX 3 src/main/game.cpp:336	high
+cGame	0x40	Unknown40	Replay	cReplay* it	PSPDWARF	the game's cReplay, 0 outside a race, isPlayback is asked of it; SSX 3 src/main/game.cpp:323	high
+cBoarder	0x79C	Unknown79C	Model	cAIUnknown79C it	DESC	The rider's model: its skeletons, its parts and their meshes.	high
+cPlayer	0x870	Unknown870	Input	cInput* it	PSPDWARF	the player's cInput, getInput returns it (src/ai/player.h); cPlayer::Input	high
+tAIUnknownRoster	0x320	Unknown320	Mode	tGameMode it	DESC	The game mode.	high
+cBoarderState	0x454	Unknown464	Entry	tAIUnknownEntry* it	DESC	The rider's entry in the race's roster.	high
+tAIUnknownCourseEntry	0x10	Unknown10	Value	int it	DESC	The record itself: a time or a number of points.	high
+tAIUnknownCourseEntry	0x00	Unknown00	Name	char it[0xC]	DESC	The name of the player who holds the record.	high
+cGame	0x38	Unknown38	OverlayMan	cOverlayMan* it	DESC	The manager of the screen overlays.	high
+cFE3DMenu	0x140	Unknown140	Selected	cFE3DWidget* it	DESC	The widget of the menu that is chosen.	high
+cFE3D	0xA4	UnknownA4	Sound	cFE3DSoundBase* it	DESC	The sounds of the front end.	high
+cFE3DThing	0x80	Unknown80	Position	t4Vector it	DESC	Where the thing is.	high
+cFE3DState	0x3C	Unknown3C	Menu	cFE3DMenu* it	DESC	The screen's menu.	high
+cApplication	0x050	Unknown50	TextTable	void* it	DESC	The table of the game's texts in the chosen language, read from the locale file.	high
+tAIUnknownRoster	0x31C	Unknown31C	Course	tVenue it	DESC	The course the event is on, an index into gVenueRecords.	high
+tCamData	0x11C	Unknown11C	Values	tCamDataValues* it	DESC	The values of the camera in use.	high
+cFE3DThing	0x70	Unknown70	DrawLayer	int it	DESC	How many layers above the current one the thing is drawn.	high
+cFE3DWEntry	0x11C	Unknown11C	EntryAlignment	int it	DESC	How the entry is placed in its box, one bit for each side.	high
+cBoarderState	0x408	Unknown418	FinishTime	int it	DESC	The race time at the finish in hundredths of a second, negative until he has finished.	high
+cBoarderState	0x1A4	Unknown1B4	IsRidingFakie	bool it	SSX3	reset to the stance, then setIsFlipped and setHeadingOffset(it ? pi : 0): putAt, src/ai/boarder.cpp:1703-1706, SSX 3 src/ai/rider.cpp:1000-1004	high
+cBoarderState	0x414	Unknown424	MotionState	eMotionState it	SSX3	resolveMotion switches on it: src/ai/boarder.cpp:1390, SSX 3 src/ai/riderhandler.cpp:124	high
+cBoarder	0x5820	Unknown5820	RiderMetrix	cAIUnknown5820 it	SSX3	evReset, evTakeoff, evLand and evWipeout are called on it: src/ai/boarder.cpp:1722-1727, SSX 3 src/ai/ridercontrol.cpp:178; an object here, a pointer there	high
+cBackdropOverlay	0x70	Unknown70	TextAlpha	float it	DESC	The alpha that scales the text's colours while it fades in.	high
+cAIUnknown5820	0x074	Unknown74	Totals	tAIUnknown5894 it	PSPDWARF	the rider's tRiderStats over the race; cRiderMetrixState::Totals, SSX 3 src/ai/ridermetrix.cpp:511,1409	high
+tAIUnknownEntry	0x65	Unknown65	SlotId	signed char it	DESC	The id of the player's slot, negative for a computer rider.	high
+cAI	0x88	Unknown88	NumberOfRidersAllocated	int it	SSX3	counts all riders, getNumRiders returns it and the loops over the riders end at it: src/ai/ai.cpp:135,142,180, SSX 3 src/ai/ai.cpp:603,1043	high
+tCamShot	0x00	Unknown00	Position	t3Vector it	DESC	Where the camera is.	high
+cFE3DWEntry	0x130	Unknown130	WidgetAlignment	int it	DESC	How the second widget is placed in its box, one bit for each side.	high
+cFE3DIcon	0x110	Unknown110	Texture	int it	DESC	The number of the picture the icon shows, -1 for none.	high
+tGameView	0x10	Unknown10	Camera	cBxCamera* it	DESC	The camera of the view.	high
+cBxCamera	0x484	Unknown484	WantedShot	tCamShot it	DESC	The shot the camera moves to.	high
+cWipeOutMotion	0x70	Unknown70	Body	cRigidBody it	DESC	The rigid body that tumbles in the rider's place.	high
+tAIUnknownTableSlot	0x18	Unknown18	Progress	tAIUnknownSlotExtra* it	DESC	What has been won and unlocked with the chosen rider.	high
+cBoarderState	0x450	Unknown460	AIIndex	int it	SSX3	the rider's number, an index into the other riders' Slots (SSX 3 Opponents): src/ai/boarder.cpp:82,2227-2230, SSX 3 src/ai/ridercollide.cpp:701-703	high
+cFE3DWidget	0x100	Unknown100	Size	t4Vector it	DESC	The width and height of the widget.	high
+cFE3DState	0x4C	Unknown4C	HelpText	cFE3DWidget* it	DESC	The help text at the bottom.	high
+cBoarderState	0x410	Unknown420	BoardKind	tBoardKind it	DESC	The kind of board he rides, taken from his roster entry.	high
+cBoarderState	0x190	Unknown1A0	Up	t4Vector it	DESC	The rider's up axis, the rotation applied to the z axis.	high
+cStartScreen	0x0004	Unknown04	MemCard	cMemCard* it	DESC	The memory card.	high
+tAIUnknownOptions	0x00F8	Unknown00F8	RiderProgress	tAIUnknownSlotExtra it[12]	DESC	What has been won and unlocked with each rider.	high
+tCamLook	0x44	Unknown44	Values	tCamLookValues* it	DESC	The values of the camera's aim in use.	high
+cFE3DWEntry	0x114	Unknown114	Widget	cFE3DWidget* it	DESC	The second widget of the entry, shown beside the first.	high
+tAIUnknownTableSlot	0x14	Unknown14	Info	tAIUnknownSlotInfo* it	DESC	The chosen rider's outfit, board and tricks.	high
+cFE3DStateOptions	0x7C	Unknown7C	Pages	tFE3DStateOptionsEntry it[5]	DESC	The five pages of the options.	high
+cFE3DThing	0x30	Unknown30	TweenReversed	int it	DESC	Whether the move runs backwards.	high
+cFE3DMenu	0x148	Unknown148	PreviousArrow	cFE3DThing* it	DESC	The arrow drawn at the front end of the menu.	high
+cFE3DStateOptionsItem	0x114	Unknown114	Control	cFE3DWidget* it	DESC	The list or slider that sets the option.	high
+cReplay	0x24	Unknown24	Player	int it	DESC	The player the replay follows.	high
+cFE3DMenu	0x14C	Unknown14C	NextArrow	cFE3DThing* it	DESC	The arrow drawn at the far end of the menu.	high
+cFE3DState	0x2E	Unknown2E	UserNum	char it	DESC	The number of the player the screen belongs to.	high
+cAIUnknown79C	0x3D3C	Unknown3D3C	PartSkeletons	int it[17]	DESC	The number of the skeleton each part is posed with, -1 for none.	high
+cFE3DThing	0x14	Unknown14	Visible	bool it	DESC	Whether the thing is drawn.	high
+cBoarder	0x4AA0	Unknown4AA0	RiderMatrix	t4Matrix it	DESC	The matrix that places the rider in the world.	high
+cFE3DMenu	0x154	Unknown154	Alignment	int it	DESC	How the widgets are placed across the menu, one bit for each side.	high
+tPauseMenuEntry	0x08	Unknown08	Value	int it	DESC	The value the option is set to.	high
+cScriptNode	0xE4	Unknown0E4	Instance	tInstanceRecord* it	DESC	The instance the script runs on, 0 for none.	high
+cAI	0x8C	Unknown8C	Players	cPlayer* it[4]	SSX3	new ("Player", ...) cPlayer goes into it: src/ai/ai.cpp:138, SSX 3 src/ai/ai.cpp:494	high
+tAIUnknownEntry	0x40	Unknown40	IsGoofy	bool it	DESC	Whether the rider stands goofy.	high
+cBoarderState	0x1CC	Unknown1DC	RailslideMode	tUnknown1DC it	SSX3	the four kinds chosen by the angle to the rail, none after a reset: checkRailBoardCollisions, tu_00125088.cpp:258-266, SSX 3 src/ai/ridercollide.cpp:476-503, rider.cpp:992	high
+cBoarderState	0x170	Unknown180	Forward	t4Vector it	DESC	The rider's forward axis, the rotation applied to the y axis.	high
+tAIUnknownEntry	0x38	Unknown38	Rider	tRiderId it	DESC	Which rider it is.	high
+cApplication	0x05C	Unknown5C	TitleFont	cFont* it	DESC	The font of the titles, data/fonts/title.sfn.	high
+tAIUnknownSlotExtra	0x60	Unknown60	Bests	tRiderBests it	DESC	The rider's best results.	high
+cFE3DState	0x30	Unknown30	FocusedWidget	cFE3DWidget* it	DESC	The widget that has the focus.	high
+cBoarderState	0x1F8	Unknown208	Crouch	tBoarderValue it	SSX3	setupCrouchBrake slides it to 0 while braking and to the input's value by the distance: tu_00126948.cpp:48-66, SSX 3 src/ai/ridercontrol.cpp:63-72	high
+cBoarderState	0x418	Unknown428	ControlState	eControlState it	SSX3	setControlState switches on the old one: src/ai/boarder.cpp:1432, SSX 3 src/ai/riderhandler.cpp:162	high
+tAIUnknownEntry	0x0E	Unknown0E	Stats	unsigned char it[0x10]	DESC	The rider's sixteen abilities, 0 to 255.	high
+cUnknown193A78	0x00	Unknown00	Frame	cReplayFrame* it	DESC	The replay frame the highlight starts at.	high
+cBoarderState	0x100	Unknown110	RaceRanking	int it	PSPDWARF	the rider's place, set from the results' order and copied to the previous one after the audio is told: src/ai/boarder.cpp:1074-1075, SSX 3 src/ai/riderevent.cpp:140	high
+tAIUnknown3264	0x30	Unknown30	Records	tAIUnknown3294 it[6]	DESC	What each rider did in the race.	high
+cAIUnknown2C	0x48	Unknown48	ScreenColour	int it[3]	DESC	The colour the screen is cleared to, 0 to 255.	high
+cGame	0x298	Unknown298	NumViews	int it	DESC	The number of views drawn, one or two.	high
+tGameView	0x14	Unknown14	Boarder	cBoarder* it	DESC	The rider the view follows.	high
+cApplication	0x728	Unknown728	Pictures	cUnknown1F8C98* it	DESC	The pictures of the menus and the race display.	high
+tAIUnknownSlotInfo	0x00	Unknown00	Rider	tRiderId it	DESC	Which rider it is.	high
+cFE3DWEntry	0x120	Unknown120	EntryBox	t4Vector it	DESC	The box the entry is placed in.	high
+cFE3DState	0x44	Unknown44	BottomPanel	cFE3DWidget* it	DESC	The panel at the bottom with the help text and the buttons.	high
+cFE3DProgressBar	0x160	Unknown160	Value	float it	DESC	The value the bar shows.	high
+cAppMan	0x08	Unknown08	LoadStep	int it	DESC	How far the loading has got, counted from 0 to 10 for the loading screen.	high
+tCamShot	0x0C	Unknown0C	Yaw	float it	DESC	The camera's turn about the vertical axis, in radians.	high
+cBxCamera	0x4E8	Unknown4E8	Targets	tCamTarget it[26]	DESC	What the camera can follow: the riders first.	high
+cAIUnknown7C0	0x388	Unknown388	Joints	tAnimJoint* it	DESC	The joints, 0 for a skeleton that only has weights.	high
+tAudioUnknown50	0x00	Unknown00	Code	unsigned char* it	DESC	The bytes of the compiled program.	high
+cAIUnknown46C0	0x024	Unknown24	Rider	cBoarder* it	PSPDWARF	the rider that is animated; cRiderAnim::Rider	high
+cBoarderState	0x00C	Unknown1C	BoostPowerBar	float it	SSX3	bracketed to 0-1 after adding, over 2/3 and 1/3 for the boost, drained a little a frame: src/ai/boarder.cpp:1266-1267,1758-1781, SSX 3 src/ai/riderevent.cpp:74, ridercontrol.cpp:93-107	high
+tAIUnknownEntry	0x20	Unknown20	Opinions	tAIUnknownEntry20 it[6]	DESC	What the rider thinks of each of the riders at the start.	high
+cBxCamera	0x42C	Unknown42C	Shot	tCamShot it	DESC	The shot the camera shows, moved a little to the wanted one each frame.	high
+tFE3DStateOptionsEntry	0x4	Unknown4	Menu	cFE3DMenu* it	DESC	The menu of the page.	high
+cAIUnknown79C	0x3CF8	Unknown3CF8	Parts	cUnknown205018* it[17]	DESC	The parts of the model by their id, 0 for one he doesn't have.	high
+tAudioUnknown50	0x44	Unknown44	CodePos	int it	DESC	The place in the program, its length once it is compiled.	high
+tCamShot	0x10	Unknown10	Pitch	float it	DESC	How far the camera looks up or down, in radians.	high
+cFE3DMenu	0x15C	Unknown15C	Spacing	float it	DESC	The space between the widgets.	high
+cReplayControlOverlay	0x348	Unknown348	MessageFont	cFont* it	DESC	The font of the overlay's texts, the application's menu font.	high
+cGame	0x30	Unknown30	OverlapMan	cAIUnknown30* it	STRING	allocated in Init as "OverlapMan"	high
+cBoarderState	0x028	Unknown38	ViewIndex	int it	PSPDWARF	setViewIndex and getViewIndex (src/ai/boarder.h) are its accessors, -1 for no view as in SSX 3 (src/ai/rider.cpp:189)	high
+cReplay	0x391C	Unknown391C	Playlist	cUnknown195440* it	DESC	The highlights being played one after the other, 0 for none.	high
+cUnknown193118	0x08	Unknown08	Highlights	cUnknown193A78* it[4]	DESC	The highlights that are held.	high
+cFE3DWidget	0xEC	Unknown0EC	State	cFE3DState* it	DESC	The screen the widget belongs to.	high
+cFE3DState	0x40	Unknown40	TitlePanel	cFE3DWidget* it	DESC	The panel the title is in.	high
+cFE3D	0x74	Unknown74	Inputs	tFE3DUnknown74* it[2]	DESC	What each player's pad does in the front end.	high
+cFE3DCharacter	0xAC	Unknown0AC	Boarder	cBoarder* it	DESC	The rider object that is drawn.	high
+tCamShot	0x14	Unknown14	Roll	float it	DESC	The camera's turn about its own direction, in radians.	high
+cFE3D	0x50	Unknown50	Camera	cFE3DCameraCombined* it	DESC	The front end's camera.	high
+cFE3DProgressBar	0x168	Unknown168	Direction	int it	DESC	The way the bar grows.	high
+cReplayControlOverlay	0x378	Unknown378	SaveInfo	cUnknown1956B0 it	DESC	What the replay holds, filled by fillSaveInfo.	high
+cBoarderState	0x110	Unknown120	PissedAIIndex	int it	SSX3	the index of the rider this one is angry with: src/ai/boarder.cpp:2227,2269, SSX 3 src/ai/computer.cpp:1176,1293	high
+cGame	0x2C	Unknown2C	CourseConf	cAIUnknown2C* it	DESC	The entry of WorldConf for the course being ridden.	high
+cBoarderState	0x160	Unknown170	Rotation	tquat it	DESC	The quaternion that turns the rider, from which the three axes are made.	high
+cAI	0x7C	Unknown7C	NumberOfPlayersAllocated	int it	SSX3	counts the players while they are made, getNumPlayers returns it: src/ai/ai.cpp:138-142, SSX 3 src/ai/ai.cpp:494-541	high
+cAIUnknown5820	0x02C	Unknown2C	CurGrabPowerPerTick	float it	SSX3	the power added to the trick each frame while the grab is held: tu_001551C0.cpp:1334, SSX 3 src/ai/ridermetrix.cpp:787,1513	high
+cFE3DMenu	0x110	Unknown110	Sounds	char it[8]	DESC	The sounds of the menu's actions.	high
+cFE3DState	0x38	Unknown38	MenuPanel	cFE3DWGroup* it	DESC	The panel the menu is in.	high
+cFE3DWText	0x12C	Unknown12C	TextLayout	cUnknown195FF0 it	DESC	The text broken into lines for its box.	high
+cFE3DWNameEntry	0x110	Unknown110	CurrentCell	int it	DESC	The cell of the letter table that is chosen.	high
+tAudioUnknown50	0x4C	Unknown4C	Value	int it	DESC	The value being worked on.	high
+cApplication	0x030	Unknown30	EffectsLoader	cUnknown1CAEF8* it	STRING	allocated as "EffectsLoader"	high
+cFE3DState	0x48	Unknown48	Buttons	cFE3DMenu* it	DESC	The menu of the button hints at the bottom.	high
+cFE3DWSingleLineText	0x118	Unknown118	TextScale	float it	DESC	The scale of the text.	high
+cFE3DWListBox	0x110	Unknown110	Selected	cFE3DWidget* it	DESC	The widget of the list that is chosen.	high
+cUnknown205018	0x04	Unknown04	Matrices	t4Matrix* it	DESC	The matrices of the part's joints.	high
+cBackdropOverlay	0x328	Unknown328	MessageLines	const unsigned short* it[2]	DESC	The two lines of the message that is shown, 0 for none.	high
+cFE3DWEntry	0x118	Unknown118	Spacing	float it	DESC	The space between the entry and its second widget.	high
+cFE3DStateOptions	0x78	Unknown78	Page	int it	DESC	The page that is open, -1 for none.	high
+cBoarder	0x4A60	Unknown4A60	BoardMatrix	t4Matrix it	DESC	The matrix that places the board in the world.	high
+cFE3D	0x20	Unknown20	Characters	cFE3DCharacter* it[12]	DESC	The twelve riders shown in the front end.	high
+cFE3DWNameEntry	0x114	Unknown114	NumColumns	int it	DESC	The number of columns of the letter table.	high
+cBoarderState	0x014	Unknown24	UberStateSec	float it	SSX3	20 seconds, held at one frame while in the air: updateBoost, src/ai/boarder.cpp:1286-1296, SSX 3 src/ai/rider.cpp:1417-1430	high
+cFE3DThing	0x20	Unknown20	TweenKind	int it	DESC	Which way the thing moves between its two states.	high
+cFE3DMenu	0x150	Unknown150	Orientation	int it	DESC	Whether the menu runs across (0) or down (1).	high
+tAIUnknownSlot	0x13	Unknown13	Annoyance	signed char it	DESC	How much the other rider has annoyed him since the last anger, raised by each bump.	high
+cFE3DThing	0x10	Unknown10	Active	int it	DESC	Whether the thing is updated.	high
+cBoarderState	0x120	Unknown130	BoostWarp	float it	SSX3	getMass scales by it, and the boost function sets it from the power bar's thirds: src/ai/boarder.cpp:1758-1799,1904, SSX 3 src/ai/rider.cpp:1362, ridercontrol.cpp:93-116	high
+tAIUnknownEntry	0x60	Unknown60	Scale	float it	DESC	The scale the rider's model and spheres are drawn and tested with.	high
+tCamDataValues	0x004	Unknown004	Target	int it	DESC	Which target the camera follows.	high
+cReplay	0x00	Unknown00	FirstFrame	cReplayFrame* it	DESC	The first of the recorded frames.	high
+cFE3DWidget	0xA8	Unknown0A8	Enabled	int it	DESC	Whether the widget can be used.	high
+cFE3DWSingleLineText	0x110	Unknown110	Font	cFont* it	DESC	The font of the text.	high
+cUnknown205018	0x18	Unknown18	Joints	tAnimJoint* it	DESC	The part's joints.	high
+cApplication	0x058	Unknown58	Language	tLanguage it	DESC	The language the game runs in.	high
+cFE3DMenu	0x158	Unknown158	Wrap	int it	DESC	Whether the choice goes round from the last widget to the first.	high
+cFE3DState	0x34	Unknown34	RootGroup	cFE3DGroup* it	DESC	The group all widgets of the screen are in.	high
+cBoarderState	0x2C0	Unknown2D0	SurfacePos	t4Vector it	SSX3	= the rider's position after a reset and = info.Ipos in updateGround: src/ai/boarder.cpp:166, tu_00128470.cpp:117, SSX 3 src/ai/rider.cpp:963,2784	high
+cBoarderState	0x2D0	Unknown2E0	HitType	tUnknown2E0 it	DESC	The hit type the line under the board returned last.	high
+cUnknown193118	0x04	Unknown04	Current	cUnknown193A78* it	DESC	The highlight that is being marked, 0 for none.	high
+cFE3DThing	0x60	Unknown60	Colour	tVec4F it	DESC	The colour the thing is drawn with, alpha first.	high
+cFE3DWidget	0xA0	Unknown0A0	Focused	int it	DESC	Whether the widget has the focus.	high
+cFE3D	0x04	Unknown04	NumPlayers	char it	DESC	The number of players.	high
+cFE3DProgressBar	0x188	Unknown188	DecreaseArrow	cFE3DWidget* it	DESC	The arrow at the end that lowers the value.	high
+cFE3DProgressBar	0x18C	Unknown18C	IncreaseArrow	cFE3DWidget* it	DESC	The arrow at the end that raises the value.	high
+cBoarderState	0x104	Unknown114	LapsLeft	int it	DESC	The laps he still has to ride, 0 on a course without laps.	high
+cBoarderState	0x378	Unknown388	EventMask	int it	DESC	The path event types he is in, one bit each, filled by getEventsInRange.	high
+cFE3DThing	0x24	Unknown24	TweenTime	int it	DESC	The frames the move has run.	high
+cFE3DWEntry	0x140	Unknown140	WidgetBox	t4Vector it	DESC	The box the second widget is placed in.	high
+cFE3D	0xF8	UnknownF8	Video	cFE3DState* it	DESC	The screen that plays a movie instead of the scene, 0 for none.	high
+cBoarderState	0x258	Unknown268	AnimLean	tBoarderValue it	SSX3	slides to Lean and only the animation reads it: tu_00102FB0.cpp:48-50, tu_0015F060.cpp:521, SSX 3 src/ai/control/naturalaircontrol.cpp:77, prewindcontrol.cpp:40	high
+cBackdropOverlay	0x60	Unknown60	PanelFlags	int it	DESC	Which ways the panel comes in: bits for fading, sliding and growing.	high
+tAIUnknownEntry	0x64	Unknown64	Speaker	unsigned char it	DESC	The number of the rider's voice for the speech.	high
+tAIUnknownSlotInfo	0x0C	Unknown0C	Outfit	int it	DESC	The outfit the rider wears.	high
+cFE3DWidget	0xA4	Unknown0A4	Static	int it	DESC	Whether the widget can't be chosen.	high
+cFE3DMenu	0x13C	Unknown13C	FlipInput	int it	DESC	Whether the directions of the pad are swapped.	high
+cFE3DCharacter	0xA8	Unknown0A8	Entry	tAIUnknownEntry* it	DESC	The roster entry the rider's model is loaded with.	high
+cAIUnknown79C	0x0024	Unknown24	Skeletons	cAIUnknown7C0 it[17]	DESC	The skeletons the parts are posed with.	high
+cBackdropOverlay	0x2C	Unknown2C	PanelHeight	float it	DESC	The height the panel is drawn with, growing while it opens.	high
+cReplay	0x14	Unknown14	PlaybackFrame	cReplayFrame* it	SSX3	the frame being played, nextFrame moves to its Next: src/replay/replay.cpp:1286, SSX 3 src/replay/replay.cpp:628	high
+cFE3D	0x124	Unknown124	VideoStreams	cVideoStreamMan* it	DESC	The manager of the movies' streams.	high
+cAIUnknown79C	0x3F18	Unknown3F18	Models	tCharModel* it	DESC	The models, the most detailed first.	high
+cBoarderState	0x180	Unknown190	Side	t4Vector it	DESC	The rider's side axis, the rotation applied to the x axis.	high
+cAirPredictor	0x08	Unknown08	AirTimeLeft	float it	DESC	The seconds until he lands: the time of the whole flight less the time flown.	high
+cGame	0x24	Unknown24	SnowCache	cAIUnknown24* it	STRING	allocated in Init as "SnowCache"	high
+tAIUnknownOptions	0x1684	Unknown1684	PadConfigs	int it[4]	DESC	The number of the button map file of each player.	high
+tAIUnknown3264	0x00	Unknown00	Order	int it[6]	DESC	The riders' numbers by place.	high
+cReplay	0x3920	Unknown3920	HighlightRecorders	cUnknown193118* it[4]	DESC	What marks the highlights of each player.	high
+tAIUnknown5894	0x7C	Unknown7C	TotalPoints	int it	SSX3	evLand adds the trick's points: tu_001551C0.cpp:1280, SSX 3 src/ai/ridermetrix.cpp:1500	high
+cFE3DCharacter	0xB0	Unknown0B0	Rider	tFE3DCharacterRider it	DESC	Which rider it is.	high
+cBoarder	0x700	Unknown700	BroadPhaseBox	cBroadPhaseBox it	DESC	The rider's box in the broad phase of the collisions.	high
+tAIUnknownEntry	0x44	Unknown44	BoardKind	tBoardKind it	DESC	The kind of board he rides.	high
+cReplay	0x5C	Unknown5C	CameraTracks	cUnknown194D18 it[4]	DESC	The camera changes chosen for each player during the recording.	high
+cFE3DState	0x10	Unknown10	Phase	int it	DESC	What the screen is doing: opening, open, closing or done.	high
+cFE3DState	0x24	Unknown24	ForwardFade	int it	DESC	How the screen fades when the player goes on.	high
+cFE3DState	0x2D	Unknown2D	CtrlBits	char it	DESC	The pads that may control the screen, one bit each.	high
+cFE3D	0xA8	UnknownA8	StateStack	cFE3DUnknown2759F0 it	DESC	The stack of the open screens.	high
+cUnknown205018	0x00	Unknown00	Skeleton	cAIUnknown7C0* it	DESC	The skeleton the part is posed with.	high
+cBoarderState	0x108	Unknown118	PissedOff	bool it	SSX3	isAngry's flag, tested with PissedAIIndex == the other rider: src/ai/boarder.cpp:2227, SSX 3 src/ai/computer.cpp:1293	high
+cBoarderState	0x374	Unknown384	PrevEventMask	int it	DESC	The path event types he was in on the frame before, one bit each.	high
+tAIUnknown390	0x14	Unknown14	NodeID	int it	SSX3	-1 to search the whole path: src/ai/boarder.cpp:581,663, SSX 3 src/ai/riderpath.cpp:170,235	high
+cAirPredictor	0x60	Unknown60	Rider	cBoarder* it	DESC	The rider whose flight is predicted.	high
+cAIUnknown5820	0x060	Unknown60	CurTrickGrabList	int it[3]	SSX3	the first three grabs, the new one goes into the first free place: addGrab, tu_001551C0.cpp:1434-1440, SSX 3 src/ai/ridermetrix.cpp:1292-1299	high
+cFE3DState	0x20	Unknown20	BackFade	int it	DESC	How the screen fades when the player goes back.	high
+cFE3DScrollingText	0x18C	Unknown18C	TextScale	float it	DESC	The scale of the text.	high
+cFE3DWSingleLineText	0x114	Unknown114	Shadow	bool it	DESC	Whether the text has a shadow.	high
+cFE3DWNameEntry	0x118	Unknown118	TextScale	float it	DESC	The scale of the letters.	high
+tFE3DStateOptionsEntry	0x8	Unknown8	Group	cFE3DWGroup* it	DESC	The group the page's widgets are in.	high
+cUnknown195FF0	0x04	Unknown04	X	float it	DESC	The left edge of the box.	high
+cAIUnknown2C	0x54	Unknown54	SnowChance	float it	DESC	How likely it is to snow on the course, 0 to 1.	high
+cBoarderState	0x0F4	Unknown104	LoCheckOffset	float it	SSX3	(lead - it) / it + 1.0f in the same step: src/ai/computer.cpp:656, SSX 3 src/ai/computer.cpp:1383	high
+cBoarderState	0x11C	Unknown12C	TimeWarp	float it	SSX3	updateTimeWarp does the same step: src/ai/boarder.cpp:1741-1749, SSX 3 src/ai/rider.cpp:1384	high
+cAirPredictor	0x30	Unknown30	GuessLandNormal	t4Vector it	SSX3	= info.Inorm when the line hits, the z axis in reset: tu_00123A88.cpp:29,96, SSX 3 simStep and reset	high
+cUnknown1F8C98	0x0004	Unknown0004	LoadHandle	int it	DESC	The handle of the texture file being loaded, 0 for none.	high
+tAIUnknownOptions	0x167C	Unknown167C	DisplayFormat	int it	DESC	The television format the picture is shown in.	high
+cUnknown193A78	0x08	Unknown08	Type	int it	DESC	The kind of the highlight.	high
+cFE3DThing	0x28	Unknown28	TweenDuration	int it	DESC	The frames the move takes.	high
+cUnknown195FF0	0x00	Unknown00	Font	cFont* it	DESC	The font of the text.	high
+cUnknown195FF0	0x14	Unknown14	LineHeight	float it	DESC	The height of a line.	high
+cAIUnknown7C0	0x000	Unknown000	JointAngles	t3Vector it[22]	DESC	The joints' angles.	high
+cAIUnknown79C	0x3F14	Unknown3F14	Loaded	int it	DESC	Whether the model is loaded.	high
+cBoarderRender	0x400	Unknown400	Ambient	tBoarderRenderVector it	DESC	The ambient light on the rider.	high
+cBoarderRender	0x410	Unknown410	LightColours	tBoarderRenderVector it[3]	DESC	The colours of the three lights on the rider.	high
+cBoarderState	0x1A0	Unknown1B0	Heading	float it	DESC	The angle of the rider's forward direction in the ground plane, in radians.	high
+cBoarderState	0x330	Unknown340	PrevPathParam	float it	SSX3	AIPath->isForkInPath(it, PathParam): src/ai/boarder.cpp:496, SSX 3 src/ai/riderpath.cpp:138	high
+cGame	0x68	Unknown68	LeaderView	int it	DESC	The number of the view that showLeaderFirst swapped with the first, 0 for none.	high
+cBackdropOverlay	0x64	Unknown64	TextX	float it	DESC	How far the text is from its place sideways while it slides in.	high
+tAIUnknownRoster	0x32C	Unknown32C	TimeToBeat	int it	DESC	The first time in the course's records when the race is loaded, which the race's times are compared with.	high
+tCamDataValues	0x02C	Unknown02C	Bone	int it	DESC	The bone of the rider the camera follows, negative for other places of him.	high
+cFE3DWidget	0xF0	Unknown0F0	Parent	cFE3DWidget* it	DESC	The widget it belongs to.	high
+cFE3DState	0x28	Unknown28	CameraSkippable	int it	DESC	Whether a button skips the camera's move.	high
+cAIUnknown7C0	0x28C	Unknown28C	NumAnims	int it	DESC	The number of animations that move the skeleton in this frame.	high
+cAIUnknown7C0	0x290	Unknown290	Anims	tSequenceAnim* it[10]	DESC	The animations that move the skeleton in this frame.	high
+cAIUnknown7C0	0x38C	Unknown38C	NumJoints	int it	DESC	The number of joints or weights.	high
+cBoarderState	0x114	Unknown124	PissedOffType	tContactStrength it	SSX3	the level of the anger, set beside PissedOff and PissedAIIndex: startAnger, src/ai/boarder.cpp:2281-2292, SSX 3 src/ai/aigroup.cpp:125-128	high
+cBoarderState	0x1B0	Unknown1C0	KneeOffset	float it	SSX3	= getStartGateKneeOffset(), and it moves the rider's pose along the up direction: tu_00128470.cpp:324, SSX 3 src/ai/rider.cpp:1157,2845; a cSlider there, a float here	high
+cBoarderState	0x1B4	Unknown1C4	TerminalVelocity	float it	SSX3	Velocity *= it / speed when the speed is over it, and it eases to the limit: src/ai/boarder.cpp:339-347, SSX 3 src/ai/ridercontrol.cpp:209-210, rider.cpp:161-166	high
+tAIUnknownSlot	0x12	Unknown12	AngerLimit	signed char it	DESC	How much annoyance at the other rider starts the anger.	high
+cGame	0x14	Unknown14	AIWorld	cAIWorld* it	STRING	allocated in Init as "AIWorld", type cAIWorld	high
+cBackdropOverlay	0x80	Unknown80	TitleX	float it	DESC	How far the title is from its place sideways while it slides in.	high
+cBackdropOverlay	0x88	Unknown88	TitleY	float it	DESC	How far the title is from its place up or down while it slides in.	high
+tAIUnknownOptions	0x0000	Unknown0000	OpenCourses	int it	DESC	The courses that are open, one bit each.	high
+cFE3DThing	0x90	Unknown90	Rotation	t3Vector it	DESC	The turns of the thing about the three axes.	high
+cFE3DProgressBar	0x110	Unknown110	StartColour	tVec4F it	DESC	The colour of the bar's start.	high
+cFE3DProgressBar	0x150	Unknown150	Maximum	float it	DESC	The largest value the bar shows.	high
+cFE3DProgressBar	0x158	Unknown158	UpperLimit	float it	DESC	The largest value the player can set.	high
+cFE3DScrollingText	0x1A0	Unknown1A0	Direction	int it	DESC	The way the text scrolls.	high
+cUnknown195FF0	0x08	Unknown08	Y	float it	DESC	The top edge of the box.	high
+cUnknown195FF0	0x18	Unknown18	TextScale	float it	DESC	The scale of the text.	high
+cUnknown195FF0	0x20	Unknown20	Centred	bool it	DESC	Whether the lines are centred.	high
+cUnknown195FF0	0x24	Unknown24	RightAligned	bool it	DESC	Whether the lines end at the right edge.	high
+cAIUnknown7C0	0x108	Unknown108	JointPositions	t3Vector it[22]	DESC	The joints' positions, the first one the middle of the rider's turns.	high
+cBoarderState	0x2B0	Unknown2C0	DampGroundNormal	t4Vector it	SSX3	the smoothed normal the board is turned to: axis = it % side, then the turn by the sine: tu_00128470.cpp:180,410-417, SSX 3 src/ai/rider.cpp:1170-1176	high
+cBoarder	0x5AE8	Unknown5AE8	mWipeoutSlideHandle	int it	PSPDWARF	the handle of the wipe-out's sliding sound, -1 for none, stopped with BANKMONITOR_StopHandle: src/sound/bxaudio.cpp:2263-2312, SSX 3 src/ai/rider.cpp:232	high
+tAIUnknownEntry	0x5C	Unknown5C	TrickSet	tEntryValue it	DESC	Which of the sets of trick inputs in kTrickInputs he uses.	high
+tAIUnknownOptions	0x1668	Unknown1668	SoundMode	int it	DESC	The sound mode the audio is set to.	high
+tAIUnknownSlotInfo	0x10	Unknown10	Board	int it	DESC	The board the rider has, an index into his row of gBoardInfo.	high
+tCamDataValues	0x0CC	Unknown0CC	Distance	float it	DESC	How far the camera stays behind its position.	high
+cReplay	0x04	Unknown04	FreeFrames	cReplayFrame* it	DESC	The list of the frames that are free.	high
+cUnknown193A78	0x18	Unknown18	Player	int it	DESC	The player the highlight belongs to, -1 while it is free.	high
+tAIUnknown5894	0x14	Unknown14	NumUberTricks	int it	PSPDWARF	evLand adds CurTrickNumUbers: tu_001551C0.cpp:1252	high
+cFE3DProgressBar	0x154	Unknown154	Minimum	float it	DESC	The smallest value the bar shows.	high
+cFE3DScrollingText	0x194	Unknown194	NextString	int it	DESC	The number of the string that comes in next.	high
+cFE3DScrollingText	0x1A8	Unknown1A8	Speed	float it	DESC	How far the text scrolls each frame.	high
+cFE3DStateOptions	0xB8	UnknownB8	LeftArrow	cFE3DIcon* it	DESC	The left arrow of the menus.	high
+cFE3DStateOptions	0xBC	UnknownBC	RightArrow	cFE3DIcon* it	DESC	The right arrow of the menus.	high
+cUnknown195FF0	0x0C	Unknown0C	Width	float it	DESC	The width of the box.	high
+cAIUnknown79C	0x3F1C	Unknown3F1C	NumModels	int it	DESC	The number of models.	high
+cPadDevice	0x1C	Unknown1C	LeftStickX	float it	DESC	The left stick sideways, -1 to 1.	high
+cPadDevice	0x20	Unknown20	LeftStickY	float it	DESC	The left stick up and down, -1 to 1.	high
+cPadDevice	0x24	Unknown24	RightStickX	float it	DESC	The right stick sideways, -1 to 1.	high
+cPadDevice	0x28	Unknown28	RightStickY	float it	DESC	The right stick up and down, -1 to 1.	high
+cBoarderState	0x380	Unknown390	AIPathIntersect	tAIUnknown390 it	SSX3	the last place found on the AI path, NodeID = -1 when the path changes: src/ai/boarder.cpp:663, SSX 3 src/ai/riderpath.cpp:235; an object here, a pointer there	high
+cBoarderState	0x3A0	Unknown3B0	TrackPathIntersect	tAIUnknown390 it	SSX3	the last place found on the event path, NodeID = -1 when too far away: src/ai/boarder.cpp:581, SSX 3 src/ai/riderpath.cpp:170; an object here, a pointer there	high
+cBoarderState	0x41C	Unknown42C	PrevGridCell	int it	DESC	The cell of the course's grid he was in before.	high
+cAirPredictor	0x40	Unknown40	GuessLandSurface	int it	SSX3	= info.Stype when the line hits: tu_00123A88.cpp:97, SSX 3 simStep	high
+cAI	0x80	Unknown80	NumberOfComputersAllocated	int it	SSX3	counts the computer riders while they are made: src/ai/ai.cpp:132-135, SSX 3 src/ai/ai.cpp:585-598	high
+cAI	0x9C	Unknown9C	Computers	cComputer* it[6]	SSX3	the new cComputer goes into it: src/ai/ai.cpp:132, SSX 3 src/ai/ai.cpp:597	high
+cGame	0x10	Unknown10	CourseIndex	int it	DESC	The index of the course in the list of the models' names.	high
+cAppMan	0x10	Unknown10	TimerTick	int it	PSPDWARF	counted up first in each timer call, before FracTick: src/bx/appman.cpp:168, SSX 3 src/bx/appman.cpp timerFunction	high
+cBackdropOverlay	0x68	Unknown68	TextStepX	float it	DESC	How far the text slides sideways each frame.	high
+tPauseMenuEntry	0x00	Unknown00	Id	int it	DESC	Which option the line stands for.	high
+tAIUnknownTableSlot	0x04	Unknown04	PadConfig	int it	DESC	The number of the button map file of the player's pad.	high
+cReplay	0x28	Unknown28	Cmd	int it	SSX3	the replay command, 0 for none, compared with 7: src/replay/replay.cpp:1318, SSX 3 src/replay/replay.cpp:279,657	high
+cAIUnknown5820	0x038	Unknown38	CurGrabHoldTicks	int it	DESC	The frames the current grab has been held, -1 for none.	high
+cAIUnknown5820	0x020	Unknown20	InitTrickRailslideMode	int it	SSX3	evTakeoff keeps its second argument, the rail, in it, 0 after a reset: tu_001551C0.cpp:1083,1142, SSX 3 src/ai/ridermetrix.cpp:610,1771	high
+cFE3DState	0x18	Unknown18	OptionsAllowed	int it	DESC	Whether the options screen can be opened from here.	high
+cFE3D	0xFC	UnknownFC	VenueMovies	cFE3DMovieGeometry* it[10]	DESC	The surfaces the venues' movies are played on.	high
+cFE3DScrollingText	0x188	Unknown188	Font	cFont* it	DESC	The font of the text.	high
+cAIUnknown7C0	0x2B8	Unknown2B8	AnimFrames	float it[10]	DESC	The frame each animation is at.	high
+cAIUnknown46C0	0x018	Unknown018	FrameRateFactor	float it	SSX3	setFrameRateFactor sets it, SSX 3's function of that name	high
+cBoarderState	0x0F8	Unknown108	HiCheckOffset	float it	SSX3	written with LoCheckOffset as the upper limit of the same check (tu_00115100.cpp) and compared in shouldTakePath's step: src/ai/computer.cpp:515, SSX 3 src/ai/computer.cpp:1281	high
+cBoarderState	0x2D4	Unknown2E4	NormalDivergence	float it	SSX3	it += 1 - max(vector * LastImpactNormal, 0), decays each frame and resets the rider above a limit: src/ai/boarder.cpp:368-372, SSX 3 src/ai/ridercollide.cpp:265, rider.cpp:1710-1712	high
+cBoarderState	0x15C	Unknown16C	GridCell	int it	DESC	The cell of the course's grid he is in.	high
+tAIUnknownSlot	0x15	Unknown15	Relation	unsigned char it	DESC	The kind of relation he has with the other rider, as getRelation gives it.	high
+cAirPredictor	0x20	Unknown20	GuessLandVelocity	t4Vector it	SSX3	= the two velocities mixed by depth when the line hits: tu_00123A88.cpp:95, SSX 3 simStep	high
+cAirPredictor	0x4C	Unknown4C	CurAirTime	float it	SSX3	the time flown so far, moved on each step and 0 in reset: tu_00123A88.cpp:25,121, SSX 3 updateFlightPath and reset	high
+cAI	0x6C	Unknown6C	Inputs	cInput* it[4]	DESC	The players' inputs, one for each player.	high
+cBackdropOverlay	0x7C	Unknown7C	TextFlags	int it	DESC	Which ways the text comes in: bits for fading and sliding.	high
+cBackdropOverlay	0x90	Unknown90	TitleFlags	int it	DESC	Which ways the title comes in: bits for sliding sideways and down.	high
+tAIUnknownEntry	0x74	Unknown74	Rank	int it	DESC	The player's rank, 0 to 9.	high
+tAIUnknownOptions	0x1678	Unknown1678	UseMph	int it	DESC	Whether speeds are shown in miles an hour.	high
+tAIUnknownCourseEntry	0x0C	Unknown0C	Rider	int it	DESC	The rider the record was made with.	high
+tCamShot	0x20	Unknown20	Brightness	float it	DESC	How far the view is whitened out.	high
+tCamDataValues	0x0DC	Unknown0DC	Yaw	float it	DESC	The turn about the vertical axis.	high
+cReplay	0x08	Unknown08	MaxFrames	int it	SSX3	= 0xC9800 / FrameBlockSize and the end of the loops over the frame blocks: src/replay/replay.cpp:60,111, SSX 3 src/replay/replay.cpp:144-146; Tricky also limits it to 16	high
+cBXAudio	0x743C	Unknown743C	mDuckStream	int it	SSX3	the stream whose volume is ducked, tested with STREAM_Playing in Update: src/sound/bxaudio.cpp:339-347, SSX 3 src/sound/ssxAudio.cpp:348-353	high
+cBXAudio	0x7444	Unknown7444	mStreamIsDucked	int it	SSX3	set and cleared beside DuckVolume on the stream: src/sound/bxaudio.cpp:341-347, SSX 3 src/sound/ssxAudio.cpp:1304-1305	high
+cUnknown193A78	0x14	Unknown14	NextFree	cUnknown193A78* it	DESC	The next free highlight.	high
+cAIUnknown5820	0x03C	Unknown3C	CurTrickRailTicks	int it	DESC	The frames spent on the current rail, -1 off a rail.	high
+cAIUnknown5820	0x044	Unknown44	CurTrickAirTicks	int it	DESC	The frames spent in the air in the current trick, -1 on the ground.	high
+cFE3DWidget	0xAC	Unknown0AC	FocusedColour	tVec4F it	DESC	The colour of the widget while it has the focus.	high
+cFE3DWidget	0xBC	Unknown0BC	UnfocusedColour	tVec4F it	DESC	The colour of the widget without the focus.	high
+cFE3DState	0x14	Unknown14	NextState	cFE3DState* it	DESC	The screen that follows this one.	high
+cFE3DState	0x1C	Unknown1C	BackAllowed	int it	DESC	Whether the player can go back from here.	high
+cFE3D	0x05	Unknown05	ActivePad	char it	DESC	The pad that controls the front end.	high
+cFE3DProgressBar	0x120	Unknown120	EndColour	tVec4F it	DESC	The colour of the bar's end.	high
+cFE3DProgressBar	0x164	Unknown164	Step	float it	DESC	How much one press changes the value.	high
+cFE3DScrollingText	0x1AC	Unknown1AC	LineSpacing	float it	DESC	The space between the lines.	high
+cFE3DCamera	0xA8	Unknown0A8	FarPlane	float it	DESC	The distance of the far plane.	high
+cFE3DCharacter	0x159	Unknown159	Body	char it	DESC	The outfit shown.	high
+cUnknown195FF0	0x1C	Unknown1C	FirstLine	int it	DESC	The first line that is drawn.	high
+cAIUnknown79C	0x0020	Unknown20	NumSkeletons	int it	DESC	The number of skeletons in use.	high
+cBoarderState	0x01C	Unknown2C	GoodReactionTick	int it	DESC	The tick a good reaction was scheduled at, -1 for none.	high
+cBoarderState	0x020	Unknown30	BadReactionTick	int it	DESC	The tick a bad reaction was scheduled at, -1 for none.	high
+cBoarderState	0x43C	Unknown44C	FadeAlpha	float it	DESC	The alpha the black fade over his view is drawn with.	high
+tAIUnknownSlot	0x1A	Unknown1A	NumKnockdowns	unsigned short it	DESC	How often the other rider has knocked him down.	high
+cAirPredictor	0x44	Unknown44	TotalAirTime	float it	SSX3	the time of the whole flight, set to 0 by land: tu_00123A88.cpp:98,130, SSX 3 land, src/ai/airpredictor.cpp:196	high
+cAirPredictor	0x50	Unknown50	ApexTimeLeft	float it	DESC	The seconds until the highest point of the flight, negative after it.	high
+cGame	0x28	Unknown28	WorldConf	cAIUnknown28* it	STRING	allocated in Init as "WorldConf"	high
+cGame	0x74	Unknown74	IsSnowing	bool it	DESC	Whether snow falls on this course.	high
+cAppMan	0x1C	Unknown1C	FracTick	float it	SSX3	the part of a tick left over: src/bx/appman.cpp:41,169-172, SSX 3 src/bx/appman.cpp:22,183-186	high
+cApplication	0x73C	Unknown73C	NextModule	int it	DESC	Which module CreateModule makes next.	high
+tOverlayRecord	0x0C	Unknown0C	TexTop	float it	DESC	The texture coordinate of the picture's top edge.	high
+tOverlayRecord	0x10	Unknown10	TexLeft	float it	DESC	The texture coordinate of the picture's left edge.	high
+tOverlayRecord	0x14	Unknown14	TexRight	float it	DESC	The texture coordinate of the picture's right edge.	high
+tOverlayRecord	0x18	Unknown18	TexBottom	float it	DESC	The texture coordinate of the picture's bottom edge.	high
+tPauseMenuEntry	0x0C	Unknown0C	NumValues	int it	DESC	The number of values the option can take, 0 when the line has none.	high
+tAIUnknownOptions	0x1650	Unknown1650	MasterVolume	float it	DESC	The volume of all sound.	high
+tAIUnknownOptions	0x1654	Unknown1654	MusicVolume	float it	DESC	The volume of the music.	high
+tAIUnknownOptions	0x1658	Unknown1658	PAVolume	float it	DESC	The volume of the announcer.	high
+tAIUnknownOptions	0x1660	Unknown1660	SpeechVolume	float it	DESC	The volume of the characters' speech.	high
+tAIUnknownOptions	0x1664	Unknown1664	SFXVolume	float it	DESC	The volume of the sound effects.	high
+tAIUnknownOptions	0x27CC	Unknown27CC	Checksum	int it	DESC	The checksum of the saved options, taken with this word zero.	high
+tCamDataValues	0x000	Unknown000	FollowsTarget	int it	DESC	Whether the camera follows a target.	high
+tCamDataValues	0x100	Unknown100	Pitch	float it	DESC	The turn up or down.	high
+cReplay	0x48	Unknown48	NextFrame	int it	SSX3	if (!it) at the start of the playback: src/replay/replay.cpp:313, SSX 3 src/replay/replay.cpp:758	high
+cAIUnknown5820	0x054	Unknown54	CurTrickMaxGrabHoldSec	float it	SSX3	the longer of it and the grab's time in evReleaseGrab: tu_001551C0.cpp:1062, SSX 3 src/ai/ridermetrix.cpp:1549	high
+cFE3DScrollingText	0x198	Unknown198	FirstString	int it	DESC	The number of the first string.	high
+cFE3DWText	0x110	Unknown110	Font	cFont* it	DESC	The font of the text.	high
+cFE3DAnim	0xA0	Unknown0A0	Progress	float it	DESC	How far the animation has got.	high
+cFE3DAnim	0xAC	Unknown0AC	Target	cFE3DThing* it	DESC	The thing the animation moves.	high
+cFE3DCharacter	0x158	Unknown158	Board	char it	DESC	The board shown.	high
+cUnknown195FF0	0x10	Unknown10	Height	float it	DESC	The height of the box.	high
+cAIUnknown79C	0x3D80	Unknown3D80	BoneMatrices	t4Matrix* it	DESC	The matrices of the bones.	high
+cBoarderRender	0x440	Unknown440	LightDirections	tBoarderRenderVector it[3]	DESC	The directions of the three lights on the rider.	high
+cAIUnknown46C0	0x020	Unknown020	HeadingOffset	float it	SSX3	setHeadingOffset sets it to minradian of the angle, SSX 3's function of that name	high
+cBoarderState	0x1BC	Unknown1CC	ChatterMag	float it	SSX3	if (it > 0) the board moves along GroundNormal * it: tu_00128470.cpp:423, SSX 3 src/ai/rider.cpp:1187-1188	high
+cBoarderState	0x2E0	Unknown2F0	LastImpactNormal	t4Vector it	SSX3	the normal of the last hit, compared with the next one and damped each frame: src/ai/boarder.cpp:367, SSX 3 src/ai/ridercollide.cpp:265-266, rider.cpp:1709	high
+cBoarderState	0x2F0	Unknown300	AirBounceyFactor	float it	SSX3	it += (2.5f - upDot) * max(normal.z, 0.2f), decays each frame: src/ai/boarder.cpp:374-378, SSX 3 src/ai/ridercollide.cpp:220, rider.cpp:1711-1716	high
+cBoarder	0x798	Unknown798	LastLandSpeed	float it	SSX3	the closing speed of the last landing, the volume of the landing sounds follows it: src/sound/bxaudio.cpp:2174, SSX 3 src/ai/rider.h:736	high
+tAIUnknownSlot	0x0C	Unknown0C	PunchTick	int it	SSX3	the tick of the last punch, tested against tick - 3: checkOpponentCollisions, SSX 3 src/ai/ridercollide.cpp:733,758	high
+cPlayer	0x874	Unknown874	Vibration	cUnknown150A70* it	DESC	The pad rumble of the player, allocated as "Vibration".	high
+cGame	0x70	Unknown70	FrameRate	float it	DESC	The smoothed number of frames drawn a second.	high
+cGame	0x78	Unknown78	SnowDensity	float it	DESC	The density of the falling snow, chosen at random for the race.	high
+cBackdropOverlay	0x54	Unknown54	PanelAlphaStep	float it	DESC	How much the panel's alpha grows each frame.	high
+cBackdropOverlay	0x74	Unknown74	TextAlphaStep	float it	DESC	How much the text's alpha grows each frame.	high
+tAIUnknownEntry	0x70	Unknown70	StartBoost	float it	DESC	What the boost power bar holds at the start of the race.	high
+tAIUnknownOptions	0x1670	Unknown1670	Player1Vibration	int it	DESC	Whether the first player's pad vibrates.	high
+tAIUnknownOptions	0x1674	Unknown1674	Player2Vibration	int it	DESC	Whether the second player's pad vibrates.	high
+tAIUnknownOptions	0x16AC	Unknown16AC	Brightness	float it	DESC	The brightness the player set, less a half.	high
+cUnknown193118	0x00	Unknown00	Player	int it	DESC	The player whose highlights are marked.	high
+cAIUnknown5820	0x010	Unknown10	InitTrickIsFakie	int it	SSX3	evTakeoff keeps its first argument in it: tu_001551C0.cpp:1140, SSX 3 src/ai/ridermetrix.cpp:1769	high
+tAIUnknown5894	0x70	Unknown70	BestTrickPoints	int it	SSX3	-1 in reset, then the most points of a trick: tu_001551C0.cpp:265,1288, SSX 3 src/ai/ridermetrix.cpp:511	high
+cFE3DWidget	0xCC	Unknown0CC	DisabledColour	tVec4F it	DESC	The colour of the widget while it is disabled.	high
+cFE3DWidget	0xDC	Unknown0DC	DisabledFocusedColour	tVec4F it	DESC	The colour of the widget while it is disabled and has the focus.	high
+cFE3DState	0x2C	Unknown2C	CurrentCtrl	char it	DESC	The pad that controls the screen.	high
+cFE3DProgressBar	0x15C	Unknown15C	LowerLimit	float it	DESC	The smallest value the player can set.	high
+cFE3DScrollingText	0x19C	Unknown19C	LastString	int it	DESC	The number of the last string.	high
+cFE3DCamera	0xA0	Unknown0A0	FieldOfView	float it	DESC	The field of view, in radians.	high
+cFE3DCamera	0xA4	Unknown0A4	NearPlane	float it	DESC	The distance of the near plane.	high
+cAIUnknown7C0	0x2E0	Unknown2E0	AnimWeights	float it[10]	DESC	How much each animation counts.	high
+cAIUnknown79C	0x3F20	Unknown3F20	ShadowModel	tCharModel* it	DESC	The model the shadow is made from.	high
+tAudioUnknown50	0x48	Unknown48	StackDepth	int it	DESC	The number of values on the stack.	high
+cBoarderState	0x008	Unknown18	SnowDensity	float it	DESC	The density of the snow that falls around the rider.	high
+cBoarderState	0x10C	Unknown11C	AngerStartTick	int it	DESC	The tick his anger at another rider last started or was renewed.	high
+cBoarder	0x4AE0	Unknown4AE0	DefaultBones	t4Matrix it[50]	DESC	The bone matrices the sphere tree uses until the model has its own, all set to the identity.	high
+tAIUnknownSlot	0x08	Unknown08	CollideTick	int it	SSX3	the tick of the last bump, tested against tick - 3 and set in both riders' slots: checkOpponentCollisions, SSX 3 src/ai/ridercollide.cpp:720-726	high
+cAirPredictor	0x10	Unknown10	GuessLandPosition	t4Vector it	SSX3	= info.Ipos when the line hits: func_00123B10, tu_00123A88.cpp:94, SSX 3 simStep, src/ai/airpredictor.cpp	high
+cAirPredictor	0x48	Unknown48	ApexTime	float it	SSX3	the time of the highest point of the flight, 0 in reset: tu_00123A88.cpp:28,60, SSX 3 simStep and reset	high
+cAppMan	0x20	Unknown20	Quit	bool it	DESC	Set to leave the loop that runs the modules.	high
+cApplication	0x044	Unknown44	mAudioBigFile	int it	SSX3	FILESYS_addbigsync("data/audio/audio.big", 0, 100, &it): src/_Unknown/tu_0017B748.cpp, SSX 3 src/main/ssxapp.cpp:632	high
+cApplication	0x048	Unknown48	mMusicBigFile	int it	SSX3	FILESYS_addbigsync("data/audio/music.big", 0, 100, &it): src/_Unknown/tu_0017B748.cpp, SSX 3 src/main/ssxapp.cpp:626	high
+cApplication	0x04C	Unknown4C	mSpeechBigFile	int it	SSX3	FILESYS_addbigsync("data/audio/speech.big", 0, 100, &it): src/_Unknown/tu_0017B748.cpp, SSX 3 src/main/ssxapp.cpp:635	high
+cBackdropOverlay	0x58	Unknown58	PanelFullAlpha	float it	DESC	The alpha the panel fades in to.	high
+cBackdropOverlay	0x78	Unknown78	TextDelay	float it	DESC	The frames to wait before the text comes in.	high
+cBackdropOverlay	0x84	Unknown84	TitleStepX	float it	DESC	How far the title slides sideways each frame.	high
+cBackdropOverlay	0x8C	Unknown8C	TitleStepY	float it	DESC	How far the title slides up or down each frame.	high
+cBackdropOverlay	0x33C	Unknown33C	MessageWidth	float it	DESC	The width of the message's widest line.	high
+cBackdropOverlay	0x340	Unknown340	MessageHeight	float it	DESC	The height of the message's box.	high
+tAIUnknownRoster	0x324	Unknown324	RandomSeed	int it	DESC	A seed for the random numbers, chosen when the race is set up.	high
+tAIUnknownRoster	0x334	Unknown334	Checksum	int it	DESC	The checksum of the roster, taken with this word zero.	high
+tAIUnknownOptions	0x16A0	Unknown16A0	Cameras	int it[2]	DESC	The number of the camera each view uses.	high
+tAIUnknownOptions	0x16B8	Unknown16B8	Language	int it	DESC	The language the player chose.	high
+tCamShot	0x1C	Unknown1C	NearPlane	float it	DESC	The distance of the near plane, at least 1.	high
+cFE3DTiledIcon	0x120	Unknown120	TileU	float it	DESC	How often the picture repeats across.	high
+cFE3DTiledIcon	0x124	Unknown124	TileV	float it	DESC	How often the picture repeats down.	high
+cFE3DCameraScripted	0xB4	Unknown0B4	Script	int it	DESC	The number of the camera script.	high
+cAIUnknown7C0	0x210	Unknown210	MorphWeights	float it[30]	DESC	The weights of the morph targets.	high
+cAIUnknown7C0	0x330	Unknown330	AnimMirrored	bool it[10]	DESC	Whether each animation is mirrored.	high
+cAIUnknown46C0	0x01C	Unknown01C	GraftingMask	unsigned int it	SSX3	clearGraftingMask sets it to all bits, SSX 3's cRiderAnim function of that name	high
+cBoarderState	0x0FC	Unknown10C	PrevRanking	int it	PSPDWARF	takes the place after the audio is told both: src/ai/boarder.cpp:1074-1075, SSX 3 src/ai/riderevent.cpp:140	high
+cBoarderState	0x370	Unknown380	TotalPathDistance	float it	SSX3	getTotalPathDistance returns it: src/ai/boarder.cpp:2171, SSX 3 src/ai/riderpath.cpp:327	high
+tAIUnknownSlot	0x16	Unknown16	NumBumps	unsigned short it	DESC	How often the other rider has bumped him.	high
+tAIUnknownSlot	0x18	Unknown18	NumHardBumps	unsigned short it	DESC	How often the other rider has bumped him hard.	high
+cApplication	0x034	Unknown34	AnimBigFile	int it	DESC	The handle of the open archive of the animations, data/char/anm.big.	high
+cApplication	0x038	Unknown38	CharModelBigFile	int it	DESC	The handle of the open archive of the characters' models, data/char/mdlps2.big.	high
+cApplication	0x03C	Unknown3C	BoardModelBigFile	int it	DESC	The handle of the open archive of the boards' models, data/char/brdps2.big.	high
+cApplication	0x040	Unknown40	CharTextureBigFile	int it	DESC	The handle of the open archive of the characters' textures, data/char/texps2.big.	high
+tPauseMenuEntry	0x14	Unknown14	Text	const unsigned short* it	DESC	The text of the line.	high
+tAIUnknownEntry	0x1E	Unknown1E	Weight	unsigned char it	DESC	The rider's weight, from which getMass works out his mass.	high
+tAIUnknownEntry	0x6C	Unknown6C	PadConfig	int it	DESC	The number of the button map file the player's pad is set up from.	high
+tAIUnknownOptions	0x0004	Unknown0004	OpenRiders	int it	DESC	The riders that are open, one bit each.	high
+tCamDataValues	0x0B8	Unknown0B8	ShakeTime	float it	DESC	The seconds left of the shake.	high
+tCamDataValues	0x0C4	Unknown0C4	ShakeStrength	float it	DESC	How strong the shake is.	high
+cBXAudio	0x7440	Unknown7440	mDuckScale	float it	SSX3	the volume the stream is ducked to: src/sound/bxaudio.cpp:342,3745, SSX 3 src/sound/ssxAudio.cpp:181	high
+cAIUnknown5820	0x050	Unknown50	CurTrickTotalGrabHoldSec	float it	SSX3	+= the grab's time in evReleaseGrab: tu_001551C0.cpp:1061, SSX 3 src/ai/ridermetrix.cpp:1548	high
+cAIUnknown5820	0x058	Unknown58	CurTrickNumGrabs	int it	SSX3	++ for a grab that is no uber trick in evReleaseGrab: tu_001551C0.cpp:1058, SSX 3 src/ai/ridermetrix.cpp:1546	high
+cAIUnknown5820	0x05C	Unknown5C	CurTrickNumUbers	int it	SSX3	++ for an uber trick in evReleaseGrab: tu_001551C0.cpp:1056, SSX 3 src/ai/ridermetrix.cpp:1534	high
+tAIUnknown5894	0x60	Unknown60	BiggestGrabTime	float it	PSPDWARF	the longest of the grabs: tu_001551C0.cpp:1253	high
+cFE3DWText	0x114	Unknown114	Shadow	int it	DESC	Whether the text has a shadow.	high
+cFE3DCameraScripted	0xB8	Unknown0B8	Finished	int it	DESC	Whether the script has ended.	high
+cFE3DAnim	0xA4	Unknown0A4	Duration	float it	DESC	How long the animation takes.	high
+cAIUnknown7C0	0x380	Unknown380	Scale	float it	DESC	The scale of the joints' positions.	high
+tAIUnknown390	0x00	Unknown00	Pos	t4vect it	SSX3	the nearest place on the path, tPathIntersectInfo's layout, 0x20 bytes: cPath's search keeps cur in it (src/_Unknown and src/ai path code), PSP DWARF tPathIntersectInfo::Pos	high
+tAIUnknown390	0x10	Unknown10	Param	float it	PSPDWARF	the distance along the path that goes with Pos; tPathIntersectInfo::Param	high
+cGame	0x5C	Unknown5C	ClearColour	tRGB it	DESC	The colour the screen is cleared to.	high
+tFE3DStateDVDText	0x0	Unknown0	Title	const char* it	DESC	The title of the song.	high
+tFE3DStateDVDText	0x4	Unknown4	Artist	const char* it	DESC	The artist of the song.	high
+cAppMan	0x14	Unknown14	MaxUpdateSteps	int it	SSX3	the most updates a frame may run: src/bx/appman.cpp:37,115, SSX 3 src/bx/appman.cpp:14,137	high
+cAppMan	0x18	Unknown18	GameRate	float it	SSX3	1.0f, added to FracTick each timer call: src/bx/appman.cpp:38,170, SSX 3 src/bx/appman.cpp:15,184	high
+cApplication	0x740	Unknown740	BuildDate	char it[0x80]	DESC	The text with the build's date and time.	high
+cScreenOverlay	0x00	Unknown00	Pictures	void* it	DESC	The application's pictures.	high
+cScreenOverlay	0x24	Unknown24	SavedFlags	int it	DESC	The flags saveFlags kept for restoreFlags.	high
+cBackdropOverlay	0x30	Unknown30	PanelHeightStep	float it	DESC	How much the panel's height grows each frame.	high
+tCamDataValues	0x10C	Unknown10C	MinPitch	float it	DESC	The least the pitch may be.	high
+tCamDataValues	0x110	Unknown110	MaxPitch	float it	DESC	The most the pitch may be.	high
+tAIUnknown5894	0x48	Unknown48	NumFrags	int it	SSX3	++ in evFrag: tu_001551C0.cpp:382, SSX 3 src/ai/ridermetrix.cpp:1427	high
+tAIUnknown5894	0x4C	Unknown4C	NumDeaths	int it	SSX3	++ in evWipeout with its argument: tu_001551C0.cpp:1310, SSX 3 src/ai/ridermetrix.cpp:1673	high
+tAIUnknown5894	0x5C	Unknown5C	BiggestAirTime	float it	PSPDWARF	the longest of the times in the air: tu_001551C0.cpp:1265-1266	high
+tAIUnknown5894	0x74	Unknown74	BestTrick	tTrickNameDef it	PSPDWARF	the trick that made BestTrickPoints: tu_001551C0.cpp:1289	high
+tAIUnknown5894	0x64	Unknown64	BiggestRailTime	float it	DESC	The longest time on one rail, in seconds.	high
+cAIUnknown7C0	0x358	Unknown358	AnimMasks	int it[10]	DESC	The joints each animation moves, one bit each.	high
+tAudioUnknown50	0x04	Unknown04	Stack	int it[16]	DESC	The stack of the program while it runs.	high
+cBoarderState	0x1A8	Unknown1B8	IsGoofyStance	bool it	PSPDWARF	the stance the rider was set up with, next to IsRidingFakie in both layouts: setEntry, src/ai/boarder.cpp:82-99, SSX 3 src/ai/rider.cpp:819	high
+tAIUnknown5894	0x00	Unknown00	SpinDegs	int it	PSPDWARF	evLand adds the spin's degrees without the sign: tu_001551C0.cpp:1248	high
+tAIUnknown5894	0x04	Unknown04	FlipDegs	int it	PSPDWARF	evLand adds the flip's degrees without the sign: tu_001551C0.cpp:1249	high
+tAIUnknown5894	0x08	Unknown08	NumGrabs	int it	PSPDWARF	evLand adds CurTrickNumGrabs: tu_001551C0.cpp:1251	high
+tAIUnknown5894	0x0C	Unknown0C	NumRails	int it	PSPDWARF	++ in evTakeoff when it ends a rail: tu_001551C0.cpp:1106	high
+tAIUnknown5894	0x10	Unknown10	NumTricksLanded	int it	PSPDWARF	++ in evLand when the trick has points: tu_001551C0.cpp:1285	high
+tAIUnknown5894	0x18	Unknown18	NumResets	int it	SSX3	++ in evReset: tu_001551C0.cpp:288, SSX 3 src/ai/ridermetrix.cpp:1409	high
+tAIUnknown5894	0x1C	Unknown1C	NumWipeouts	int it	SSX3	++ in evWipeout without its argument: tu_001551C0.cpp:1313, SSX 3 src/ai/ridermetrix.cpp:1678	high
+tAIUnknown5894	0x50	Unknown50	AirTime	float it	PSPDWARF	evLand adds the seconds in the air: tu_001551C0.cpp:1264	high
+tAIUnknown5894	0x54	Unknown54	GrabTime	float it	PSPDWARF	evLand adds CurTrickTotalGrabHoldSec: tu_001551C0.cpp:1250	high
+tAIUnknown5894	0x6C	Unknown6C	SumTick	float it	SSX3	+= 1.0f beside the sum of the speeds: tu_001551C0.cpp:392, SSX 3 src/ai/ridermetrix.cpp:824	high
+tAIUnknown5894	0x84	Unknown84	TricksAtLevel	int it[6]	PSPDWARF	++ at the level of the trick's points in evLand: tu_001551C0.cpp:1283	high
+tAIUnknown5894	0x58	Unknown58	RailTime	float it	DESC	The seconds spent on rails.	high
+tAIUnknown5894	0x68	Unknown68	SumSpeedKmh	float it	DESC	The sum of the speeds of all frames in km/h, divided by SumTick for the average.	high
+tFE3DStateDVDText	0x8	Unknown8	Length	const char* it	DESC	The length of the song, as text.	high
+tAIUnknownRoster	0x338	Unknown338	Difficulty	int it	DESC	The difficulty chosen for a race, 0 to 2. | the menu in fe3dstates_title.cpp sets it; computer.cpp:736-745 takes the skill and accuracy of the computer riders from it	high
+tAIUnknownOptions	0x16B4	Unknown16B4	FullReplayControls	int it	DESC	Whether the replay offers all its controls, such as marking highlights. | replayoverlay.cpp:502 copies it to Unknown4A8, which these buttons are tested with (248-421); without it the camera cuts are cleared too (1283)	high
+tAIUnknownTable	0x3258	Unknown3258	HasUnsavedChanges	int it	DESC	Whether anything that is saved has changed since. | takeSoundOptions sets and returns it, and the menus then ask before leaving (gamedata.cpp:96-135, overlayman.cpp:2005)	high
+tAIUnknownTable	0x325C	Unknown325C	ReplayPad	int it	DESC	The pad that controls a replay loaded from the memory card. | set when the replay is read (fe3dstatemcoverlay.cpp:429), given to the overlays for it (game.cpp:681)	high

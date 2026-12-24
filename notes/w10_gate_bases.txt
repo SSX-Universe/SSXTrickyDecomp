@@ -1,0 +1,165 @@
+Wrote MATCHING.md: 5604 matching, 443 partial, 844 not started
+matching: 5566 -> 5604
+renamed, moved or gone (were Matching, check by hand): 1
+   func_0014C098(cLessonMan*, cScreenOverlay*)
+0 unknown symbols used by code, 109 only in vtables, in 407 units
+5825 compiled functions, 188 with jump tables (45 of them partials), 209 tables compared, 0 inline copies skipped
+0 matching function(s) with a wrong table, 0 partial(s) to check by hand, 0 jr(s) not followed
+Different data in partials:
+  ui/overlayman: func_001AC678__17cPauseMenuOverlay
+    0x0038E338 (+0x8) is 0x63697254, the C++ has 0x0
+  ui/overlayman: func_001C0058__19cRaceResultsOverlay
+    0x0038E450 (+0x8) is 0x1B3518, the C++ has 0x0
+Check by hand:
+  ui/overlayman: func_001AC678__17cPauseMenuOverlay (partial)
+    0x0038E33C (+0xC) is 0x6F42206B, the C++ has 0x0 or it ends here
+  ui/overlayman: func_001C0058__19cRaceResultsOverlay (partial)
+    0x0038E454 (+0xC) is 0x1B36E0, the C++ has 0x0 or it ends here
+  _Unknown/tu_002307F0: func_00232498__8cBXAudioP8cBoarderPC19tAudioUnknown232498i (partial)
+    +0x0: points to the middle of a function, retail to 0x002330D8
+    +0x4: points to the middle of a function, retail to 0x002330D8
+    +0x8: points to the middle of a function, retail to 0x002330D8
+    +0xC: points to the middle of a function, retail to 0x002330D8
+    +0x10: points to the middle of a function, retail to 0x002330D8
+    +0x14: points to the middle of a function, retail to 0x002330D8
+    +0x18: points to the middle of a function, retail to 0x002330D8
+    +0x1C: points to the middle of a function, retail to 0x002330D8
+    +0x20: points to the middle of a function, retail to 0x002330D8
+    +0x24: points to the middle of a function, retail to 0x002330D8
+    +0x28: points to the middle of a function, retail to 0x002330D8
+    +0x2C: points to the middle of a function, retail to 0x002330D8
+    +0x30: points to the middle of a function, retail to 0x002330D8
+    +0x34: points to the middle of a function, retail to 0x002330D8
+    +0x38: points to the middle of a function, retail to 0x002330D8
+    +0x3C: points to the middle of a function, retail to 0x002330D8
+    +0x40: points to the middle of a function, retail to 0x002330D8
+    +0x44: points to the middle of a function, retail to 0x002330D8
+    +0x48: points to the middle of a function, retail to 0x002330D8
+    +0x4C: points to the middle of a function, retail to 0x002330D8
+    +0x50: points to the middle of a function, retail to 0x002330D8
+    +0x54: points to the middle of a function, retail to 0x002330D8
+    +0x58: points to the middle of a function, retail to 0x002330D8
+    +0x5C: points to the middle of a function, retail to 0x002330D8
+    +0x60: points to the middle of a function, retail to 0x002330D8
+    +0x64: points to the middle of a function, retail to 0x002330D8
+    +0x68: points to the middle of a function, retail to 0x002330D8
+    +0x6C: points to the middle of a function, retail to 0x002330D8
+    +0x70: points to the middle of a function, retail to 0x002330D8
+    +0x74: points to the middle of a function, retail to 0x002330D8
+    +0x78: points to the middle of a function, retail to 0x002330D8
+    +0x7C: points to the middle of a function, retail to 0x002330D8
+    +0x80: points to the middle of a function, retail to 0x002330D8
+    +0x84: points to the middle of a function, retail to 0x002330D8
+    +0x88: points to the middle of a function, retail to 0x002330D8
+    +0x8C: points to the middle of a function, retail to 0x002330D8
+    +0x90: points to the middle of a function, retail to 0x002330D8
+    +0x94: points to the middle of a function, retail to 0x002330D8
+    +0x98: points to the middle of a function, retail to 0x002330D8
+    +0x9C: points to the middle of a function, retail to 0x002330D8
+    +0xA0: points to the middle of a function, retail to 0x002330D8
+    +0xA4: points to the middle of a function, retail to 0x002330D8
+    +0xA8: points to the middle of a function, retail to 0x002330D8
+    +0xAC: points to the middle of a function, retail to 0x002330D8
+    +0xB0: points to the middle of a function, retail to 0x002330D8
+5822 compiled functions, 3241 references to their own data compared, 9 in partials without a counterpart
+0 matching function(s) with a wrong value, 2 partial(s) with a difference, 3 to check by hand
+Different addresses in partials (their rows may be paired wrongly):
+  bx/appman: RunModule__7cAppMan
+    +0x80: call func_0017A658__9cPadCache = 0x0017A658, retail 0x0017C998
+  ui/hudoverlay: func_001A2C40__11cHUDOverlayiffff
+    +0x244: %hi D_00337FE8 = 0x00337FE8, retail lui 0x34
+  ui/overlayman: func_001C0058__17cPopFinishOverlay
+    +0x4B8: %lo D_0032B390+0x16C0 = 0x0032CA50, retail 0x000016C0
+  ui/overlayman: func_001C0050__16cUnlockedOverlayi
+    +0x294: %lo D_00331EA8+0x4 = 0x00331EAC, retail 0x00331EA8
+  _Unknown/tu_00203E98: func_002042E8__14cAIUnknown4838Pv
+    +0x38: %hi D_00337C58 = 0x00337C58, retail lui 0x3A
+  util/bxps2memcard: Init__11cPS2MemCard
+    +0x48: %lo D_00345F50 = 0x00345F50, retail 0x00345F54
+    +0x50: %lo D_00345F54 = 0x00345F54, retail 0x00345F50
+  snd/cmn/sst: SNDSTRMI_create
+    +0x60: %lo D_00350768 = 0x00350768, retail 0x00000000
+Own .bss that is laid out differently (check by hand):
+  ui/overlayman: section 4
+    +0x18 is 0x003CE7A0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x28 is 0x003CE7B0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x38 is 0x003CE7C0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x4 is 0x003CE788 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x48 is 0x003CE7D0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x68 is 0x003CE7F0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x78 is 0x003CE800 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x8 is 0x003CE790 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x88 is 0x003CE810 in _GLOBAL_$I$_$_14cScreenOverlay
+5592 matching functions, 26172 relocated instructions, 4373 of them to the units' own data
+0 wrong address(es) in 0 function(s), 0 variable(s) at two addresses; 0 not resolved, 0 other different word(s)
+check by hand: 0 own data, 1 .bss section(s), 8 address(es) in 7 partial(s)
+Only names differ:
+  _vt$10cFirstLoad (0x003A52D8)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__10cFirstLoad, retail 0x00245760
+  _vt$12c1PTrackLoad (0x003A5278)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__12c1PTrackLoad, retail 0x00246FE0
+    slot 8: unnamed: unknownSlot8__12c1PTrackLoad, retail 0x002473D8
+  _vt$12c2PTrackLoad (0x003A5218)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__12c2PTrackLoad, retail 0x00248B18
+    slot 8: unnamed: unknownSlot8__12c2PTrackLoad, retail 0x002493E0
+  _vt$12cCrackedNode (0x0036CBD8)  [object/railmannode]
+    slot 0: unnamed: _$_12cCrackedNode, retail 0x001496F8
+  _vt$13cPS2BezierMan (0x00392FD8)  [render/ps2bezierman]
+    slot 15: unnamed: DrawPatches__13cPS2BezierManP15cPS2GraphicsMan, retail 0x001D9F58
+  _vt$15cFELoadFromQuit (0x003A50F8)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__15cFELoadFromQuit, retail 0x0024D4D0
+  _vt$17cListFE3DOffsetOp (0x003AA6F0)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DOffsetOpP9cListNode, retail 0x002699E8
+  _vt$17cListFE3DRenderOp (0x003AA010)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DRenderOpP9cListNode, retail 0x002694D0
+  _vt$17cListFE3DUpdateOp (0x003A9FE0)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DUpdateOpP9cListNode, retail 0x002693C0
+  _vt$17cRiderRankingLoad (0x003A5038)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__17cRiderRankingLoad, retail 0x0024F918
+    slot 8: unnamed: unknownSlot8__17cRiderRankingLoad, retail 0x0024FA48
+  _vt$18cTrickTutorialLoad (0x003A5098)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__18cTrickTutorialLoad, retail 0x0024E3A8
+  _vt$21cListFE3DRenderTextOp (0x003A9FF8)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__21cListFE3DRenderTextOpP9cListNode, retail 0x00269448
+  _vt$23cListFE3DSkipActivityOp (0x003AA6D8)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__23cListFE3DSkipActivityOpP9cListNode, retail 0x00269968
+  _vt$24cListFE3DResetActivityOp (0x003AA6C0)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__24cListFE3DResetActivityOpP9cListNode, retail 0x002698E8
+  _vt$9c1PFELoad (0x003A51B8)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__9c1PFELoad, retail 0x0024AA70
+  _vt$9c2PFELoad (0x003A5158)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__9c2PFELoad, retail 0x0024C2D0
+    slot 8: unnamed: unknownSlot8__9c2PFELoad, retail 0x0024C428
+Known, not found in retail:
+  _vt$19cLessonRiderControl  [main/lessonman]
+    our own placeholder class: retail has no type info of a class with this name
+  _vt$19cLessonStateHandler  [main/lessonman]
+    retail has its type info, but no table: nothing makes an object of the class itself
+  _vt$19tFE3DSceneUnknownA4  [fe/fe3dscene]
+    our own placeholder class: retail has no type info of a class with this name
+Known wrong slots:
+  _vt$10cFirstLoad (0x003A52D8)  [main/loadmodules]
+    slot 8: no function has the name unknownSlot8__10cFirstLoad, retail has func_00245838__Fv (0x00245838)
+  _vt$10cTrickInfo (0x0036FAD0)  [_Unknown/tu_00154688]
+    slot 5: func_00154B18__10cTrickInfoP16cLessonRiderLinkff, retail has func_001550C8__Fv (0x001550C8)
+  _vt$11cFE3DWidget (0x003B5E18)  [_Unknown/tu_00269388, _Unknown/tu_002AD250]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$12cRaceHandler (0x00364800)  [ai/aistate]
+    slot 1: no function has the name OnLoseState__12cRaceHandlerR3cAI, retail has OnLoseState__15cAIStateHandlerR3cAI (0x00114F28)
+  _vt$13cFE3DWListBox (0x003B6A68)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$13cSkelSequence (0x0039E470)  [_Unknown/tu_00203A40]
+    slot 0: no function has the name unknownSlot0__13cSkelSequence, retail has func_00203D38__Fv (0x00203D38)
+  _vt$14cFE3DTiledIcon (0x003B6E40)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$15cFE3DWNameEntry (0x003B6920)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$9cComputer$8cBoarder (0x0036A910)  [_Unknown/tu_00138210]
+    slot 9: func_00122E50__8cBoarderP14tComputerInput has `this` adjustment (0, 0), retail (-2224, 0)
+    slot 9: func_00122E50__8cBoarderP14tComputerInput, retail has func_001384B8__9cComputerP14tComputerInput (0x001384B8)
+  _vt$9cFE3DIcon (0x003B6F88)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+325 vtables compared, 352 times with 6073 slots; 0 with a wrong slot that isn't known, 10 with 10 known ones, 0 to take out of the list, 3 not found in retail; 23 classes with a vtable that we don't emit
+76 asm statements in src/ outside the shared math headers, 0 without a row
+out/SLUS_203.26: OK
+PASS

@@ -1,0 +1,754 @@
+diff --git a/config/us/symbol_addrs.txt b/config/us/symbol_addrs.txt
+index 9be54a1..99e8ac9 100644
+--- a/config/us/symbol_addrs.txt
++++ b/config/us/symbol_addrs.txt
+@@ -138,6 +138,7 @@ func_0017CC80__FPUsPCUs = 0x0017CC80; //type:func
+ func_0017CCB8__FPUsPCc = 0x0017CCB8; //type:func
+ func_0017CCF8__FPcPCUs = 0x0017CCF8; //type:func
+ func_0017CD30__FPUsPCUsi = 0x0017CD30; //type:func
++func_0017CDB8__FPcPCUsi = 0x0017CDB8; //type:func
+ func_0017CE38__FPUsPCUse = 0x0017CE38; //type:func
+ func_0017CE70__FPUsPCce = 0x0017CE70; //type:func
+ OnVBlankEnd__7cAppMan = 0x0017C9D8; //type:func
+@@ -3365,28 +3366,29 @@ __tf15cAnimObjectNode = 0x0019AE08; //type:func
+ func_0019AE90__FPv = 0x0019AE90; //type:func
+ func_0019AED0__FPv = 0x0019AED0; //type:func
+ __tf21cAnimTexFlipNodeState = 0x0019AFD8; // type:func
++func_0019B108__14cUnknown337FE8ffff = 0x0019B108; //type:func
+ __14cUnknown19C788i = 0x0019C788; //type:func
+ _$_14cUnknown19C788 = 0x0019C808; //type:func
+ func_0019C8D0__14cUnknown19C788 = 0x0019C8D0; //type:func
+ linkFont__5cFontPCcii = 0x0019C910; //type:func
+ findChar__C5cFonti = 0x0019CC10; //type:func
+ downloadTexture__5cFontPC5SHAPE = 0x0019CCA8; //type:func
+-text__5cFontfffPCc = 0x0019CF70; //type:func
+-text__5cFontfffPCUs = 0x0019D0C0; //type:func
+-centertext__5cFontfffPCc = 0x0019D210; //type:func
+-centertext__5cFontfffPCUs = 0x0019D278; //type:func
+-righttext__5cFontfffPCc = 0x0019D308; //type:func
+-righttext__5cFontfffPCUs = 0x0019D370; //type:func
++text__5cFontffPCcf = 0x0019CF70; //type:func
++text__5cFontffPCUsf = 0x0019D0C0; //type:func
++centertext__5cFontffPCcf = 0x0019D210; //type:func
++centertext__5cFontffPCUsf = 0x0019D278; //type:func
++righttext__5cFontffPCcf = 0x0019D308; //type:func
++righttext__5cFontffPCUsf = 0x0019D370; //type:func
+ func_0019D3F0__5cFontfffPCce = 0x0019D3F0; //type:func
+-func_0019D568__FiPCUsfff = 0x0019D568; //type:func
+-func_0019D770__FiPCUsfff = 0x0019D770; //type:func
++func_0019D568__5cFontfffPCUse = 0x0019D568; //type:func
++func_0019D770__5cFontfffPCUs = 0x0019D770; //type:func
+ func_0019D800__5cFontfffPCc = 0x0019D800; //type:func
+ func_0019D868__5cFontfffPCUs = 0x0019D868; //type:func
+ textf__5cFontfffPCce = 0x0019D8E0; //type:func
+ charAdvance__C5cFontc = 0x0019D9E0; //type:func
+ charAdvance__C5cFontUs = 0x0019DA08; //type:func
+-func_0019DA30__FP9tFE3DFontPCcP8t4Vectorf = 0x0019DA30; //type:func
+-func_0019DC78__FP9tFE3DFontPCUsP8t4Vectorf = 0x0019DC78; //type:func
++textExtent__C5cFontPCcP5tRectf = 0x0019DA30; //type:func
++textExtent__C5cFontPCUsP5tRectf = 0x0019DC78; //type:func
+ __14cUnknown19DEC0 = 0x0019DEC0; //type:func
+ _$_14cUnknown19DEC0 = 0x0019DED0; //type:func
+ func_0019DEF0__14cUnknown19DEC0iPCcfffii = 0x0019DEF0; //type:func
+@@ -6037,3 +6039,5 @@ func_0017DF00__14cSkyBoxObjNode = 0x001C79E8; //type:func
+ _GLOBAL_$I$func_0017DF00__15cTerrainObjNode = 0x001C7C58; //type:func
+ _vt$9type_info = 0x003BA2B8;
+ // --- end RTTI ---
++func_0019D6E0__5cFontfffPCc = 0x0019D6E0; //type:func
++textf__5cFontfffPCUse = 0x0019D960; //type:func
+diff --git a/include/ustr.h b/include/ustr.h
+index 6599a5f..ef40e42 100644
+--- a/include/ustr.h
++++ b/include/ustr.h
+@@ -2,6 +2,7 @@
+ #define USTR_H
+ 
+ extern "C" {
++void USTR_vsprintf(unsigned short* dest, const unsigned short* format, char* args);
+ int USTR_length(const unsigned short* str);
+ int USTR_findchar(const unsigned short* str, unsigned short ch);
+ int USTR_ncompare(const unsigned short* a, const unsigned short* b, int count);
+diff --git a/src/_Unknown/tu_0019C910.cpp b/src/_Unknown/tu_0019C910.cpp
+index ccf22be..419a0c3 100644
+--- a/src/_Unknown/tu_0019C910.cpp
++++ b/src/_Unknown/tu_0019C910.cpp
+@@ -3,9 +3,21 @@
+ #include "_Unknown/tu_0019C910.h"
+ #include "bx/appman.h"
+ #include "gamesock_libc.h"
++#include "math/eamath.h"
+ #include "realmem.h"
+ #include "render/ps2graphicsman.h"
++#include "sound/bxaudio.h"
++#include "ustr.h"
+ #include <stdarg.h>
++#include <string.h>
++
++int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
++void func_0017CD30(unsigned short* out, const unsigned short* text, int count); // copies the first count characters
++void func_0017CDB8(char* out, const unsigned short* text, int count); // the same, narrowing them
++
++extern cBXAudio* D_00343050;
++extern int D_00337FFC; // whether the cursor shows
++extern int D_00338000; // counts down to the cursor's next change
+ #endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", linkFont__5cFontPCcii);
+@@ -138,10 +150,10 @@ void cFont::downloadTexture(const SHAPE* shape)
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCc);
++INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontffPCcf);
+ #ifdef SKIP_ASM
+ // Draws str at (x, y).
+-void cFont::text(float x, float y, float scale, const char* str)
++void cFont::text(float x, float y, const char* str, float scale)
+ {
+     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+     float scaleX = scale * ScaleX;
+@@ -156,9 +168,9 @@ void cFont::text(float x, float y, float scale, const char* str)
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCUs);
++INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontffPCUsf);
+ #ifdef SKIP_ASM
+-void cFont::text(float x, float y, float scale, const unsigned short* str)
++void cFont::text(float x, float y, const unsigned short* str, float scale)
+ {
+     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+     float scaleX = scale * ScaleX;
+@@ -173,29 +185,43 @@ void cFont::text(float x, float y, float scale, const unsigned short* str)
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", centertext__5cFontfffPCc);
++INCLUDE_ASM("_Unknown/tu_0019C910", centertext__5cFontffPCcf);
+ #ifdef SKIP_ASM
+-void cFont::centertext(float x, float y, float scale, const char* str)
++void cFont::centertext(float x, float y, const char* str, float scale)
+ {
+     unsigned short buffer[200];
+     func_0017CCB8(buffer, str);
+-    centertext(x, y, scale, buffer);
++    centertext(x, y, buffer, scale);
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", centertext__5cFontfffPCUs);
++INCLUDE_ASM("_Unknown/tu_0019C910", centertext__5cFontffPCUsf);
++#ifdef SKIP_ASM
++void cFont::centertext(float x, float y, const unsigned short* str, float scale)
++{
++    tRect bounds;
++    textExtent(str, &bounds, scale);
++    text(x - bounds.W * 0.5f, y, str, scale);
++}
++#endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", righttext__5cFontfffPCc);
++INCLUDE_ASM("_Unknown/tu_0019C910", righttext__5cFontffPCcf);
+ #ifdef SKIP_ASM
+-void cFont::righttext(float x, float y, float scale, const char* str)
++void cFont::righttext(float x, float y, const char* str, float scale)
+ {
+     unsigned short buffer[200];
+     func_0017CCB8(buffer, str);
+-    righttext(x, y, scale, buffer);
++    righttext(x, y, buffer, scale);
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", righttext__5cFontfffPCUs);
++INCLUDE_ASM("_Unknown/tu_0019C910", righttext__5cFontffPCUsf);
++#ifdef SKIP_ASM
++void cFont::righttext(float x, float y, const unsigned short* str, float scale)
++{
++    text(x - textExtent(str, 0, scale), y, str, scale);
++}
++#endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D3F0__5cFontfffPCce);
+ #ifdef SKIP_ASM
+@@ -216,20 +242,61 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
+         layer = 0;
+     }
+     D_00337C58->Unknown724->func_001E9458(layer);
+-    text(x + 2.0f, y + 2.0f, scale, buffer);
++    text(x + 2.0f, y + 2.0f, buffer, scale);
+     D_00337FE8.Colour.R = colour.R;
+     D_00337FE8.Colour.G = colour.G;
+     D_00337FE8.Colour.B = colour.B;
+     D_00337C58->Unknown724->func_001E9458(layer + 1);
+-    text(x, y, scale, buffer);
++    text(x, y, buffer, scale);
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D568__FiPCUsfff);
++INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D568__5cFontfffPCUse);
++#ifdef SKIP_ASM
++void cFont::func_0019D568(float scale, float x, float y, const unsigned short* format, ...)
++{
++    unsigned short buffer[0x800];
++    va_list args;
++    va_start(args, format);
++    USTR_vsprintf(buffer, format, args);
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D6E0);
++    int layer = D_00337C58->Unknown724->func_001E9448() - 1;
++    tARGB colour = D_00337FE8.Colour;
++    D_00337FE8.Colour.R = 0.0f;
++    D_00337FE8.Colour.G = 0.0f;
++    D_00337FE8.Colour.B = 0.0f;
++    if (layer < 0) {
++        layer = 0;
++    }
++    D_00337C58->Unknown724->func_001E9458(layer);
++    text(x + 2.0f, y + 2.0f, buffer, scale);
++    D_00337FE8.Colour.R = colour.R;
++    D_00337FE8.Colour.G = colour.G;
++    D_00337FE8.Colour.B = colour.B;
++    D_00337C58->Unknown724->func_001E9458(layer + 1);
++    text(x, y, buffer, scale);
++}
++#endif
++
++INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D6E0__5cFontfffPCc);
++#ifdef SKIP_ASM
++void cFont::func_0019D6E0(float scale, float x, float y, const char* str)
++{
++    tRect bounds;
++    textExtent(str, &bounds, scale);
++    func_0019D3F0(scale, x - bounds.W * 0.5f, y, str);
++}
++#endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D770__FiPCUsfff);
++INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D770__5cFontfffPCUs);
++#ifdef SKIP_ASM
++void cFont::func_0019D770(float scale, float x, float y, const unsigned short* str)
++{
++    tRect bounds;
++    textExtent(str, &bounds, scale);
++    func_0019D568(scale, x - bounds.W * 0.5f, y, str);
++}
++#endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D800__5cFontfffPCc);
+ #ifdef SKIP_ASM
+@@ -242,6 +309,12 @@ void cFont::func_0019D800(float scale, float x, float y, const char* str)
+ #endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D868__5cFontfffPCUs);
++#ifdef SKIP_ASM
++void cFont::func_0019D868(float scale, float x, float y, const unsigned short* str)
++{
++    func_0019D568(scale, x - textExtent(str, 0, scale), y, str);
++}
++#endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", textf__5cFontfffPCce);
+ #ifdef SKIP_ASM
+@@ -251,11 +324,21 @@ void cFont::textf(float scale, float x, float y, const char* format, ...)
+     va_list args;
+     va_start(args, format);
+     vsprintf(buffer, format, args);
+-    text(x, y, scale, buffer);
++    text(x, y, buffer, scale);
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D960);
++INCLUDE_ASM("_Unknown/tu_0019C910", textf__5cFontfffPCUse);
++#ifdef SKIP_ASM
++void cFont::textf(float scale, float x, float y, const unsigned short* format, ...)
++{
++    unsigned short buffer[0x800];
++    va_list args;
++    va_start(args, format);
++    USTR_vsprintf(buffer, format, args);
++    text(x, y, buffer, scale);
++}
++#endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", charAdvance__C5cFontc);
+ #ifdef SKIP_ASM
+@@ -276,9 +359,83 @@ int cFont::charAdvance(unsigned short ch) const
+ }
+ #endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DA30__FP9tFE3DFontPCcP8t4Vectorf);
++INCLUDE_ASM("_Unknown/tu_0019C910", textExtent__C5cFontPCcP5tRectf);
++#ifdef SKIP_ASM
++// The bounds of str at the given scale; returns the width.
++int cFont::textExtent(const char* str, tRect* rect, float scale) const
++{
++    tRect bounds;
++    tRect* box = rect ? rect : &bounds;
++    box->X = 0;
++    box->Y = 0;
++    box->W = 0;
++    box->H = 0;
++    float scaleX = scale * ScaleX;
++    float scaleY = scale * ScaleY;
++    float x = OffsetX * scaleX;
++    float y = OffsetY * scaleY;
++    for (; *str; str++) {
++        const tGlyph* glyph = findChar(static_cast<unsigned char>(*str));
++        if (glyph) {
++            int left = box->X;
++            int glyphLeft = static_cast<int>(EA::Math::fFloor(x + glyph->xoffset * scaleX));
++            box->X = left < glyphLeft ? left : glyphLeft;
++            int top = box->Y;
++            int glyphTop = static_cast<int>(EA::Math::fFloor(y + (glyph->yoffset + glyph->height) * scaleY));
++            box->Y = top < glyphTop ? top : glyphTop;
++            int right = box->W;
++            int glyphRight = static_cast<int>(EA::Math::fCeil(x + (glyph->xoffset + glyph->width) * scaleX));
++            box->W = right > glyphRight ? right : glyphRight;
++            int bottom = box->H;
++            int glyphBottom = static_cast<int>(EA::Math::fCeil(y + glyph->yoffset * scaleY));
++            box->H = bottom > glyphBottom ? bottom : glyphBottom;
++            x += glyph->advance * scaleX;
++        }
++    }
++    box->W -= box->X;
++    box->H -= box->Y;
++    return box->W;
++}
++#endif
+ 
+-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DC78__FP9tFE3DFontPCUsP8t4Vectorf);
++INCLUDE_ASM("_Unknown/tu_0019C910", textExtent__C5cFontPCUsP5tRectf);
++#ifdef SKIP_ASM
++// The bounds of str at the given scale; returns the width.
++int cFont::textExtent(const unsigned short* str, tRect* rect, float scale) const
++{
++    tRect bounds;
++    tRect* box = rect ? rect : &bounds;
++    box->X = 0;
++    box->Y = 0;
++    box->W = 0;
++    box->H = 0;
++    float scaleX = scale * ScaleX;
++    float scaleY = scale * ScaleY;
++    float x = OffsetX * scaleX;
++    float y = OffsetY * scaleY;
++    for (; *str; str++) {
++        const tGlyph* glyph = findChar(*str);
++        if (glyph) {
++            int left = box->X;
++            int glyphLeft = static_cast<int>(EA::Math::fFloor(x + glyph->xoffset * scaleX));
++            box->X = left < glyphLeft ? left : glyphLeft;
++            int top = box->Y;
++            int glyphTop = static_cast<int>(EA::Math::fFloor(y + (glyph->yoffset + glyph->height) * scaleY));
++            box->Y = top < glyphTop ? top : glyphTop;
++            int right = box->W;
++            int glyphRight = static_cast<int>(EA::Math::fCeil(x + (glyph->xoffset + glyph->width) * scaleX));
++            box->W = right > glyphRight ? right : glyphRight;
++            int bottom = box->H;
++            int glyphBottom = static_cast<int>(EA::Math::fCeil(y + glyph->yoffset * scaleY));
++            box->H = bottom > glyphBottom ? bottom : glyphBottom;
++            x += glyph->advance * scaleX;
++        }
++    }
++    box->W -= box->X;
++    box->H -= box->Y;
++    return box->W;
++}
++#endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", __14cUnknown19DEC0);
+ #ifdef SKIP_ASM
+@@ -306,6 +463,103 @@ void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, flo
+ #endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DF90__14cUnknown19DEC0iPCUsfffiii);
++#ifdef SKIP_ASM
++// 97.8%, see doc/problematic_functions.md
++// Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
++void cUnknown19DEC0::func_0019DF90(int align, const unsigned short* text, float scale, float x, float y, int count,
++                                   int shadow, int unknown)
++{
++    float alpha = D_00337FE8.Colour.A;
++    if (count == -1) {
++        switch (align) {
++        case 0:
++            if (shadow) {
++                Unknown00->func_0019D568(scale, x, y, text);
++            } else {
++                Unknown00->text(x, y, text, scale);
++            }
++            break;
++        case 1:
++            if (shadow) {
++                Unknown00->func_0019D770(scale, x, y, text);
++            } else {
++                Unknown00->text(x, y, text, scale);
++            }
++            break;
++        case 2:
++            if (shadow) {
++                Unknown00->func_0019D868(scale, x, y, text);
++            } else {
++                Unknown00->righttext(x, y, text, scale);
++            }
++            break;
++        }
++        return;
++    }
++    int length = func_0017CC48(text);
++    unsigned short typed[176];
++    unsigned short next[2];
++    next[0] = 0;
++    func_0017CD30(typed, text, count);
++    if (count > 0 && count < length) {
++        next[1] = 0;
++        next[0] = text[count];
++    }
++    switch (align) {
++    case 0:
++        if (shadow) {
++            Unknown00->func_0019D568(scale, x, y, typed);
++        } else {
++            Unknown00->text(x, y, typed, scale);
++        }
++        break;
++    case 1:
++        if (shadow) {
++            Unknown00->func_0019D770(scale, x, y, typed);
++        } else {
++            Unknown00->text(x, y, typed, scale);
++        }
++        break;
++    case 2:
++        if (shadow) {
++            Unknown00->func_0019D868(scale, x, y, typed);
++        } else {
++            Unknown00->righttext(x, y, typed, scale);
++        }
++        break;
++    }
++    float width = Unknown00->textExtent(typed, 0, scale);
++    if (count > 0 && typed[count - 1] == ' ') {
++        width += scale * 6.0f;
++    }
++    D_00337FE8.Colour.A *= 0.5f;
++    switch (align) {
++    case 0:
++        if (shadow) {
++            Unknown00->func_0019D568(scale, x + width, y, next);
++        } else {
++            Unknown00->text(x + width, y, next, scale);
++        }
++        break;
++    case 1:
++        if (shadow) {
++            Unknown00->func_0019D770(scale, x + width, y, next);
++        } else {
++            Unknown00->text(x + width, y, next, scale);
++        }
++        break;
++    case 2:
++        if (shadow) {
++            Unknown00->func_0019D868(scale, x + width, y, next);
++        } else {
++            Unknown00->righttext(x + width, y, next, scale);
++        }
++        break;
++    }
++    Unknown00->textExtent(next, 0, scale);
++    D_00337FE8.Colour.A = alpha;
++}
++#endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", func_0019E380__14cUnknown19DEC0P5cFont);
+ #ifdef SKIP_ASM
+@@ -341,3 +595,38 @@ void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, flo
+ #endif
+ 
+ INCLUDE_ASM("_Unknown/tu_0019C910", func_0019E460__14cUnknown19E388iPCUsfffiii);
++#ifdef SKIP_ASM
++void cUnknown19E388::func_0019E460(int align, const unsigned short* text, float scale, float x, float y, int count,
++                                   int shadow, int cursor)
++{
++    if (count == -1) {
++        if (shadow) {
++            Unknown00->func_0019D568(scale, x, y, text);
++        } else {
++            Unknown00->text(x, y, text, scale);
++        }
++        return;
++    }
++    int length = func_0017CC48(text);
++    char typed[176];
++    strcpy(typed, "");
++    func_0017CDB8(typed, text, count);
++    func_0019DF90(align, text, scale, x, y, count, shadow, 0);
++    if (--D_00338000 < 0) {
++        D_00338000 = 70;
++        D_00337FFC ^= 1;
++    }
++    float width = Unknown00->textExtent(typed, 0, scale);
++    if (count > 0 && count < length && typed[count - 1] == ' ') {
++        width += scale * 6.0f;
++    }
++    float height = Unknown00->MaxCharHeight * scale;
++    D_00337C58->Unknown724->SetTexture(-1, 0);
++    if (D_00337FFC && cursor) {
++        D_00337FE8.func_0019B108(x + width + 3.0f, y, 10.0f, height);
++    }
++    if (count > 0 && length >= count && Unknown04) {
++        D_00343050->func_00214DD0();
++    }
++}
++#endif
+diff --git a/src/_Unknown/tu_0019C910.h b/src/_Unknown/tu_0019C910.h
+index ff0ae9d..66dfac4 100644
+--- a/src/_Unknown/tu_0019C910.h
++++ b/src/_Unknown/tu_0019C910.h
+@@ -5,6 +5,7 @@
+ #include "render/unknown337fe8.h"
+ 
+ struct SHAPE;
++struct tRect;
+ 
+ // One character of a font texture (SSX 3's name and members). Size 0xC.
+ struct tGlyph {
+@@ -52,16 +53,22 @@ public:
+     void linkFont(const char* data, int advance, int offsetY);
+     const tGlyph* findChar(int code) const;
+     void downloadTexture(const SHAPE* shape);
+-    void text(float x, float y, float scale, const char* str);
+-    void text(float x, float y, float scale, const unsigned short* str);
+-    void centertext(float x, float y, float scale, const char* str);
+-    void centertext(float x, float y, float scale, const unsigned short* str);
+-    void righttext(float x, float y, float scale, const char* str);
+-    void righttext(float x, float y, float scale, const unsigned short* str);
++    void text(float x, float y, const char* str, float scale);
++    void text(float x, float y, const unsigned short* str, float scale);
++    void centertext(float x, float y, const char* str, float scale);
++    void centertext(float x, float y, const unsigned short* str, float scale);
++    void righttext(float x, float y, const char* str, float scale);
++    void righttext(float x, float y, const unsigned short* str, float scale);
+     void func_0019D3F0(float scale, float x, float y, const char* format, ...); // textf with a black shadow
++    void func_0019D568(float scale, float x, float y, const unsigned short* format, ...);
++    void func_0019D6E0(float scale, float x, float y, const char* str); // centred, with a shadow
++    void func_0019D770(float scale, float x, float y, const unsigned short* str);
+     void func_0019D800(float scale, float x, float y, const char* str);
+     void func_0019D868(float scale, float x, float y, const unsigned short* str); // right-aligned, with a shadow
+     void textf(float scale, float x, float y, const char* format, ...);
++    void textf(float scale, float x, float y, const unsigned short* format, ...);
++    int textExtent(const char* str, tRect* rect, float scale) const;
++    int textExtent(const unsigned short* str, tRect* rect, float scale) const;
+     int charAdvance(char ch) const;
+     int charAdvance(unsigned short ch) const;
+ 
+diff --git a/src/fe/fe3dwidgets.cpp b/src/fe/fe3dwidgets.cpp
+index d2ab17f..8f13787 100644
+--- a/src/fe/fe3dwidgets.cpp
++++ b/src/fe/fe3dwidgets.cpp
+@@ -32,8 +32,6 @@ extern float D_00348464; // the width and the height of a cell of the name entry
+ extern float D_00348468;
+ 
+ // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
+-int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
+-int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent, float scale);
+ 
+ // The characters a name can hold, in the order the name entry cycles through them.
+ extern char D_003B7F58[];
+@@ -610,18 +608,16 @@ void cFE3DWSingleLineText::unknownSlot11()
+     D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
+     if (Unknown11C) {
+         if (Unknown114) {
+-            func_0019D568(reinterpret_cast<int>(Unknown110), static_cast<const unsigned short*>(Unknown124), Unknown118,
+-                          Unknown80.Vector.X, Unknown80.Vector.Y);
++            Unknown110->func_0019D568(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const unsigned short*>(Unknown124));
+         } else {
+-            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown118,
+-                             static_cast<const unsigned short*>(Unknown124));
++            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const unsigned short*>(Unknown124), Unknown118);
+         }
+     } else {
+         if (Unknown114) {
+             Unknown110->func_0019D3F0(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
+                                       static_cast<const char*>(Unknown124));
+         } else {
+-            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown118, static_cast<const char*>(Unknown124));
++            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const char*>(Unknown124), Unknown118);
+         }
+     }
+     graphics->func_001E9458(saved);
+@@ -647,9 +643,9 @@ void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
+     }
+     int width;
+     if (Unknown11C) {
+-        width = func_0019DC78(Unknown110, static_cast<const unsigned short*>(Unknown124), 0, Unknown118);
++        width = Unknown110->textExtent(static_cast<const unsigned short*>(Unknown124), 0, Unknown118);
+     } else {
+-        width = func_0019DA30(Unknown110, static_cast<const char*>(Unknown124), 0, Unknown118);
++        width = Unknown110->textExtent(static_cast<const char*>(Unknown124), 0, Unknown118);
+     }
+     out->Vector.X = width;
+     out->Vector.Y = Unknown110->MaxCharHeight * Unknown118;
+@@ -753,11 +749,11 @@ void cFE3DWColouredText::unknownSlot11()
+             func_0017CD30(buffer, static_cast<const unsigned short*>(Unknown124), Unknown140);
+             buffer[Unknown140] = 0;
+             if (Unknown114) {
+-                func_0019D568(reinterpret_cast<int>(Unknown110), buffer, Unknown118, x, Unknown80.Vector.Y);
++                Unknown110->func_0019D568(Unknown118, x, Unknown80.Vector.Y, buffer);
+             } else {
+-                Unknown110->text(x, Unknown80.Vector.Y, Unknown118, buffer);
++                Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
+             }
+-            width = func_0019DC78(Unknown110, buffer, 0, Unknown118);
++            width = Unknown110->textExtent(buffer, 0, Unknown118);
+         } else {
+             char buffer[256];
+             strncpy(buffer, static_cast<const char*>(Unknown124), Unknown140);
+@@ -765,9 +761,9 @@ void cFE3DWColouredText::unknownSlot11()
+             if (Unknown114) {
+                 Unknown110->func_0019D3F0(Unknown118, x, Unknown80.Vector.Y, buffer);
+             } else {
+-                Unknown110->text(x, Unknown80.Vector.Y, Unknown118, buffer);
++                Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
+             }
+-            width = func_0019DA30(Unknown110, buffer, 0, Unknown118);
++            width = Unknown110->textExtent(buffer, 0, Unknown118);
+         }
+         x += width;
+         D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
+@@ -777,16 +773,16 @@ void cFE3DWColouredText::unknownSlot11()
+     if (Unknown11C) {
+         const unsigned short* text = static_cast<const unsigned short*>(Unknown124) + Unknown140 + 1;
+         if (Unknown114) {
+-            func_0019D568(reinterpret_cast<int>(Unknown110), text, Unknown118, x, Unknown80.Vector.Y);
++            Unknown110->func_0019D568(Unknown118, x, Unknown80.Vector.Y, text);
+         } else {
+-            Unknown110->text(x, Unknown80.Vector.Y, Unknown118, text);
++            Unknown110->text(x, Unknown80.Vector.Y, text, Unknown118);
+         }
+     } else {
+         const char* text = static_cast<const char*>(Unknown124) + Unknown140 + 1;
+         if (Unknown114) {
+             Unknown110->func_0019D3F0(Unknown118, x, Unknown80.Vector.Y, text);
+         } else {
+-            Unknown110->text(x, Unknown80.Vector.Y, Unknown118, text);
++            Unknown110->text(x, Unknown80.Vector.Y, text, Unknown118);
+         }
+     }
+     graphics->func_001E9458(saved);
+@@ -807,7 +803,7 @@ void cFE3DWColouredText::unknownSlot37(t4Vector* out)
+ {
+     cFE3DWSingleLineText::unknownSlot37(out);
+     if (Unknown140 > 0) {
+-        int width = func_0019DA30(Unknown110, " ", 0, Unknown118);
++        int width = Unknown110->textExtent(" ", 0, Unknown118);
+         out->Vector.X -= width;
+     }
+ }
+diff --git a/src/math/eamath.h b/src/math/eamath.h
+index 33a3233..8f88522 100644
+--- a/src/math/eamath.h
++++ b/src/math/eamath.h
+@@ -16,6 +16,15 @@ inline float fTrunc(float x)
+     return r;
+ }
+ 
++inline float fFloor(float x)
++{
++    float f = fTrunc(x);
++    if (x < f) {
++        f -= 1.0f;
++    }
++    return f;
++}
++
+ inline float fCeil(float x)
+ {
+     float f = fTrunc(x);
+diff --git a/src/ui/mockupeditor.cpp b/src/ui/mockupeditor.cpp
+index 0f2562d..e8161f8 100644
+--- a/src/ui/mockupeditor.cpp
++++ b/src/ui/mockupeditor.cpp
+@@ -9,7 +9,6 @@
+ #include "string.h"
+ #include "ui/overlayman_callees.h"
+ 
+-int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the width of a text
+ void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
+ char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
+ 
+@@ -141,7 +140,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
+             libc__strcpy_newlib_(text, Text);
+         }
+         float offset = 0.0f;
+-        float width = func_0019DA30(Font, text, 0, Scale);
++        float width = Font->textExtent(text, 0, Scale);
+         switch (Align) {
+         case MOCKUPALIGN_LEFT:
+             break;
+diff --git a/src/ui/overlayman.cpp b/src/ui/overlayman.cpp
+index 5dabc0f..f196f02 100644
+--- a/src/ui/overlayman.cpp
++++ b/src/ui/overlayman.cpp
+@@ -858,8 +858,9 @@ void cCountdownOverlay::func_001C0060()
+         D_00337FE8.Colour.R = 0.2f;
+         D_00337FE8.Colour.G = 1.0f;
+         D_00337FE8.Colour.B = 0.2f;
+-        func_0019D770(Unknown08, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEAF),
+-                      Unknown34 * 3.5f, 320.0f, 215.0f - (Unknown34 - 1.0f) * 13.0f);
++        reinterpret_cast<cFont*>(Unknown08)->func_0019D770(
++            Unknown34 * 3.5f, 320.0f, 215.0f - (Unknown34 - 1.0f) * 13.0f,
++            func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEAF));
+     } else {
+         D_00337FE8.Colour.A = 1.0f;
+         D_00337FE8.Colour.R = 0.2f;
+@@ -883,15 +884,15 @@ INCLUDE_ASM("ui/overlayman", func_001C0060__20cPopAsyncLoadOverlay);
+ void cPopAsyncLoadOverlay::func_001C0060()
+ {
+     D_00337C58->Unknown724->func_001E9458(0x13);
+-    int font = D_00337C58->Unknown60;
+-    float width = 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(font),
+-                                         func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 0,
+-                                         1.0f);
++    cFont* font = reinterpret_cast<cFont*>(D_00337C58->Unknown60);
++    float width = 600.0f - font->textExtent(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175),
++                                            0, 1.0f);
+     D_00337FE8.Colour.A = 1.0f;
+     D_00337FE8.Colour.R = 1.0f;
+     D_00337FE8.Colour.G = 1.0f;
+     D_00337FE8.Colour.B = 1.0f;
+-    func_0019D568(font, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 1.0f, width, 440.0f);
++    font->func_0019D568(1.0f, width, 440.0f,
++                        func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175));
+     func_00250D60(Unknown2C * (1.0f / 120.0f) * EA::Math::kPi);
+     D_00337FE8.Colour.A = 1.0f;
+     D_00337FE8.Colour.R = 1.0f;
+diff --git a/src/ui/overlayman_callees.h b/src/ui/overlayman_callees.h
+index d9ca1bc..10450a6 100644
+--- a/src/ui/overlayman_callees.h
++++ b/src/ui/overlayman_callees.h
+@@ -2,6 +2,7 @@
+ #define UI_OVERLAYMAN_CALLEES_H
+ 
+ #include "render/unknown337fe8.h"
++#include "_Unknown/tu_0019C910.h"
+ 
+ // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
+ // strings of the locale tables).
+@@ -11,13 +12,7 @@ class cScreenOverlay;
+ class cAIUnknown730;
+ 
+ int func_0017F158(cAIUnknown730* game);
+-// Draws a text at (x, y) scaled; the font is the application's object at 0x5C (an int in cApplication).
+-void func_0019D770(int font, const unsigned short* text, float scale, float x, float y);
+ void func_001A82E8(cScreenOverlay* overlay, int a, int b, float x, float y, float z, float w);
+-class tFE3DFont;
+-class t4Vector;
+-int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent, float scale); // the width of a text
+-void func_0019D568(int font, const unsigned short* text, float scale, float x, float y);
+ float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
+ 
+ const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id

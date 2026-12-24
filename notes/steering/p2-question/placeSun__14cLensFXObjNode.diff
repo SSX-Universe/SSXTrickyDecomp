@@ -1,0 +1,10 @@
+--- a/src/object/lensfx.cpp
++++ b/src/object/lensfx.cpp
+@@ -286,6 +286,7 @@
+         distance = settings->SunDistance;
+     }
+ 
++    t4Matrix unusedMatrix;
+     float sinHeading, cosHeading, sinPitch, cosPitch;
+     fSinCos(settings->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
+     fSinCos(settings->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);

@@ -1,0 +1,80 @@
+copy	instructions	the same code as
+func_00177D48	20	type info of a class
+func_00177D98	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00177DA0	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00177F00	20	type info of a class
+func_00177F50	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00177F58	20	type info of a class
+func_00177FA8	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00177FB0	20	type info of a class
+func_00178000	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00178008	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00178010	10	_$_14cOfflineObject
+func_00178038	139	not identified (no twin with a name)
+func_001780B8	12	__ml__FRC8t4Vectorf
+func_001780E8	14	__dv__C6t3vectf
+func_00178120	12	__ml__C6t3vectRC6t3vect
+func_00178150	12	scaled__FRC8t3Vectorf
+func_00178180	16	__builtin_vec_delete
+func_0016DD28__FPv	16	__builtin_vec_delete
+func_0016DED8	10	_$_14cOfflineObject
+func_0016DF00	10	type info of cOfflineObject, with its type name and vtable
+func_0016DF40__FPv	16	__builtin_vec_delete
+func_00178FA0	20	type info of a class
+func_00178FF0	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00178FF8	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00179000	10	_$_14cOfflineObject
+func_00179028	10	type info of cOfflineObject, with its type name and vtable
+func_00179070	16	__builtin_vec_delete
+func_00170440	12	__ml__FRC8t4Vectorf
+func_0016E7C8	10	_$_14cOfflineObject
+func_0016E7F0	10	type info of cOfflineObject, with its type name and vtable
+func_0016E830__FPv	16	__builtin_vec_delete
+func_001790B8	32	the static initialiser of the colours in ui/overlaycolours.h
+func_00179138	32	the static initialiser of the colours in ui/overlaycolours.h
+func_001791B8	32	the static initialiser of the colours in ui/overlaycolours.h
+func_0016E870	32	the static initialiser of the colours in ui/overlaycolours.h
+func_00173160	14	__dv__C6t3vectf
+func_00173198	12	__ml__C6t3vectRC6t3vect
+func_001731C8	12	scaled__FRC8t3Vectorf
+func_001713E0	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_001713E8	10	_$_14cOfflineObject
+func_00171410	10	type info of cOfflineObject, with its type name and vtable
+func_00171450	12	__ml__C6t3vectRC6t3vect
+func_00171480	16	__builtin_vec_delete
+func_00171FB8	10	_$_14cOfflineObject
+func_00171FE0	10	type info of cOfflineObject, with its type name and vtable
+func_00172020	12	__ml__C6t3vectRC6t3vect
+func_00172050	12	scaled__FRC8t3Vectorf
+func_00172080	16	__builtin_vec_delete
+func_00172240	10	_$_14cOfflineObject
+func_00172268	10	type info of cOfflineObject, with its type name and vtable
+func_001722A8	16	__builtin_vec_delete
+func_0019AE68	10	_$_8cTexFlip
+func_0019AE90__FPv	16	__builtin_vec_delete
+func_0019AED0__FPv	16	__builtin_vec_delete
+func_0019B050	16	type info of a class
+func_0019B090	16	type info of a class
+func_00150A60	4	isSecond__15cBroadPhasePairP14cBroadPhaseBox
+func_0013B880	16	type info of a class
+func_001CBAF8__FPv	16	__builtin_vec_delete
+func_001CBB88	16	type info of a class
+func_001CE058	12	__ml__FRC8t4Vectorf
+func_001CE088	14	__dv__C6t3vectf
+func_001CE0C0	12	__ml__C6t3vectRC6t3vect
+func_00149EE8__FPvP6t4vect	2	setBox__14cBroadPhaseBoxP6t4vect
+func_00149EF0__FR8t4MatrixRC8t4Vector	2	move__10cRigidBodyRC8t4Vector
+func_00149EF8__FPC20tObjectUnknown149EF8i	4	isSecond__15cBroadPhasePairP14cBroadPhaseBox
+func_00149F08__FRC5tquatT0	52	multiplyQuats__FRC5tquatT0
+func_00149FD8__FRC8t4Vectorf	12	__ml__FRC8t4Vectorf
+func_0014A008__FRC8t3Vectorf	12	scaled__FRC8t3Vectorf
+func_0014A038__FR8t4VectorRC8t4Vector	2	translate__FR8t4VectorRC8t4Vector
+func_0014A080__FPv	16	__builtin_vec_delete
+func_0014A9F8__FR8t4VectorRC8t4Vector	6	__apl__FR8t4VectorRC8t4Vector
+func_0014AA60	16	type info of a class
+func_00154540	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_00154548	12	__ml__FRC8t4Vectorf
+func_00154578	2	an empty destructor or a constructor that returns itself (2 instructions, many twins)
+func_0013D680	16	type info of a class
+func_001FB3E8	16	__builtin_vec_delete
+func_001FB428	16	__builtin_vec_delete

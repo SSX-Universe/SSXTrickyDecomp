@@ -1,0 +1,29 @@
+--- a/src/fe/fe3dstates_options.cpp
++++ b/src/fe/fe3dstates_options.cpp
+@@ -961,22 +961,23 @@
+ void cFE3DStateOptions::func_002A7FD8()
+ {
+     cFE3DMenu* menu = Pages[3].Menu;
++    cApplication*& app = cAppMan::TheAppMan;
+     menu->Alignment = 0;
+-    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);
++    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, app->MenuFont);
+     item->ID = 0;
+     item->setUnicodeStringByID(0xDE);
+     item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+     item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+     menu->addEntry(item);
+-    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);
++    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, app->MenuFont);
+     item->ID = 1;
+     item->setUnicodeStringByID(0xC6);
+     item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+     item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+     menu->addEntry(item);
+-    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);
++    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, app->MenuFont);
+     item->ID = 2;
+     item->setUnicodeStringByID(0xC7);
+     item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));

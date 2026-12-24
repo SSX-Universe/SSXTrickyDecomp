@@ -1,0 +1,14 @@
+--- a/src/main/loadmodules.cpp
++++ b/src/main/loadmodules.cpp
+@@ -1590,9 +1590,10 @@
+ // 98.8%, see doc/problematic_functions.md
+ void c1PFELoad::setupTexts()
+ {
++    const tRaceRoster* roster = gGameData.getRoster();
+     int rider = gGameData.getRiderId(gGameData.getSlotId(0));
+     tRiderResult* record = getRecord(0);
+-    switch (getMode(&gGameData.Roster)) {
++    switch (roster->Mode) {
+     case 1:
+         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
+         break;

@@ -1,0 +1,91 @@
+0x0022E6A8	func_0022E6A8	AddSpeechEvent100200F	DESC	Sends the speech event 0x100200F. | called by func_00232498__8cBXAudioP8cBoarderPC13tTrickNameDefi	high
+0x0022E778	func_0022E778	AddSpeechEvent1002010	DESC	Sends the speech event 0x1002010. | called by func_00232498__8cBXAudioP8cBoarderPC13tTrickNameDefi	high
+0x0022E7C0	func_0022E7C0	AddSpeechEvent1002012	DESC	Sends the speech event 0x1002012.	high
+0x0022E838	func_0022E838	AddSpeechEvent1002013	DESC	Sends the speech event 0x1002013.	high
+0x0022E8C0	func_0022E8C0	AddSpeechEvent100201A	DESC	Sends the speech event 0x100201A. | called by func_002333E0__FP8cBXAudioP8cBoarder	high
+0x0022E8F8	func_0022E8F8	AddSpeechEvent100201C	DESC	Sends the speech event 0x100201C. | called by func_00232498__8cBXAudioP8cBoarderPC13tTrickNameDefi	high
+0x0022E980	func_0022E980	AddSpeechEvent100201E	DESC	Sends the speech event 0x100201E.	high
+0x0022E9B8	func_0022E9B8	AddSpeechEvent100201F	DESC	Sends the speech event 0x100201F. | called by func_002334B0__FP8cBXAudio	high
+0x0022EA30	func_0022EA30	AddSpeechEvent1002020	DESC	Sends the speech event 0x1002020. | called by func_002334B0__FP8cBXAudio	high
+0x0022EAA8	func_0022EAA8	AddSpeechEvent100202A	DESC	Sends the speech event 0x100202A.	high
+0x0022EAE0	func_0022EAE0	AddSpeechEvent100202B	DESC	Sends the speech event 0x100202B.	high
+0x0022EB30	func_0022EB30	AddSpeechEvent100202C	DESC	Sends the speech event 0x100202C. | called by func_00233CB8__FP8cBXAudioP8cBoarder	high
+0x0022EB68	func_0022EB68	AddSpeechEvent100202D	DESC	Sends the speech event 0x100202D.	high
+0x0022EBB8	func_0022EBB8	AddSpeechEvent100202E	DESC	Sends the speech event 0x100202E. | called by func_00233D38__8cBXAudioP8cBoarder	high
+0x0022EC08	func_0022EC08	AddSpeechEvent100202F	DESC	Sends the speech event 0x100202F.	high
+0x0022EC40	func_0022EC40	AddSpeechEvent1002030	DESC	Sends the speech event 0x1002030. | called by func_00233950__8cBXAudioP8cBoarderi	high
+0x0022EC90	func_0022EC90	AddSpeechEvent1002031	DESC	Sends the speech event 0x1002031. | called by func_00233220__FP8cBXAudioP8cBoarderii	high
+0x0022ECE0	func_0022ECE0	AddSpeechEvent1002033	DESC	Sends the speech event 0x1002033. | called by func_00233E78__8cBXAudioP8cBoarder	high
+0x0022ED30	func_0022ED30	AddSpeechEvent1002034	DESC	Sends the speech event 0x1002034. | called by func_00233EE0__8cBXAudioP8cBoarder	high
+0x0022ED90	func_0022ED90	AddSpeechEvent1002035	DESC	Sends the speech event 0x1002035.	high
+0x0022EDC8	func_0022EDC8	AddSpeechEvent1002036	DESC	Sends the speech event 0x1002036. | called by func_00233FF0__FP8cBXAudioP8cBoarder	high
+0x0022EE00	func_0022EE00	AddSpeechEvent1002037	DESC	Sends the speech event 0x1002037. | called by func_00234058__8cBXAudio	high
+0x0022EE38	func_0022EE38	AddSpeechEvent1002046	DESC	Sends the speech event 0x1002046. | called by func_00233E10__8cBXAudioP8cBoarder	high
+0x0022EE88	func_0022EE88	AddSpeechEvent1002047	DESC	Sends the speech event 0x1002047. | called by func_002340B8__FP8cBXAudioP8cBoarder	high
+0x0022EED8	func_0022EED8	AddSpeechEvent1002048	DESC	Sends the speech event 0x1002048. | called by func_00234308__FP8cBXAudioP8cBoarder	high
+0x0022EF28	func_0022EF28	AddSpeechEvent1002049	DESC	Sends the speech event 0x1002049. | called by func_00233BA0__8cBXAudioP8cBoarderii	high
+0x0022EFA0	func_0022EFA0	AddSpeechEvent100204A	DESC	Sends the speech event 0x100204A. | called by func_002334B0__FP8cBXAudio	high
+0x0022F018	func_0022F018	AddSpeechEvent100204B	DESC	Sends the speech event 0x100204B.	high
+0x0022F068	func_0022F068	AddSpeechEvent100204C	DESC	Sends the speech event 0x100204C. | called by func_002337C8__8cBXAudioP8cBoarder	high
+0x0022F0A0	func_0022F0A0	AddSpeechEvent100204D	DESC	Sends the speech event 0x100204D. | called by func_00233448__FP8cBXAudioP8cBoarder	high
+0x0022F0D8	func_0022F0D8	AddSpeechEvent100204E	DESC	Sends the speech event 0x100204E. | called by func_00233220__FP8cBXAudioP8cBoarderii	high
+0x0022F128	func_0022F128	AddSpeechEvent100204F	DESC	Sends the speech event 0x100204F. | called by func_002336B8__8cBXAudioP8cBoarderT1	high
+0x0022F160	func_0022F160	AddSpeechEvent1002050	DESC	Sends the speech event 0x1002050. | called by func_00233858__FP8cBXAudioP8cBoarderT1	high
+0x0022F1B0	func_0022F1B0	AddSpeechEvent1002051	DESC	Sends the speech event 0x1002051. | called by func_00234558__8cBXAudioP8cBoarderi	high
+0x0022F200	func_0022F200	AddSpeechEvent1002052	DESC	Sends the speech event 0x1002052. | called by func_00233A18__8cBXAudioP8cBoarder	high
+0x0022F238	func_0022F238	AddSpeechEvent1002053	DESC	Sends the speech event 0x1002053. | called by func_00234610__8cBXAudioP8cBoarderi	high
+0x0022F270	func_0022F270	AddSpeechEvent1002054	DESC	Sends the speech event 0x1002054. | called by func_00232498__8cBXAudioP8cBoarderPC13tTrickNameDefi, func_00233D38__8cBXAudioP8cBoarder	high
+0x0022F2C0	func_0022F2C0	AddSpeechEvent1002055	DESC	Sends the speech event 0x1002055.	high
+0x0022F2F8	func_0022F2F8	AddSpeechEvent1002056	DESC	Sends the speech event 0x1002056. | called by func_00233740__8cBXAudioP8cBoarder	high
+0x0022F330	func_0022F330	AddSpeechEvent300600F	DESC	Sends the speech event 0x300600F. | called by func_00234F68__FP8cBXAudioP8cBoarderT1	high
+0x0022F390	func_0022F390	AddSpeechEvent3006019	DESC	Sends the speech event 0x3006019. | called by func_002347C8__8cBXAudioP8cBoarderT1	high
+0x0022F3F0	func_0022F3F0	AddSpeechEvent300601A	DESC	Sends the speech event 0x300601A. | called by func_002347C8__8cBXAudioP8cBoarderT1	high
+0x0022F450	func_0022F450	AddSpeechEvent300601B	DESC	Sends the speech event 0x300601B. | called by func_002347C8__8cBXAudioP8cBoarderT1	high
+0x0022F4B0	func_0022F4B0	AddSpeechEvent300601C	DESC	Sends the speech event 0x300601C. | called by func_002347C8__8cBXAudioP8cBoarderT1	high
+0x0022F510	func_0022F510	AddSpeechEvent3006020	DESC	Sends the speech event 0x3006020.	high
+0x0022F570	func_0022F570	AddSpeechEvent3006021	DESC	Sends the speech event 0x3006021.	high
+0x0022F5D0	func_0022F5D0	AddSpeechEvent3006022	DESC	Sends the speech event 0x3006022. | called by func_00235398__FP8cBXAudioP8cBoarderi	high
+0x0022F620	func_0022F620	AddSpeechEvent3006023	DESC	Sends the speech event 0x3006023. | called by func_00235090__8cBXAudioP8cBoarder	high
+0x0022F680	func_0022F680	AddSpeechEvent3006024	DESC	Sends the speech event 0x3006024. | called by func_00235090__8cBXAudioP8cBoarder	high
+0x0022F6E0	func_0022F6E0	AddSpeechEvent3006025	DESC	Sends the speech event 0x3006025. | called by func_00235170__8cBXAudioP8cBoarderi	high
+0x0022F730	func_0022F730	AddSpeechEvent3006026	DESC	Sends the speech event 0x3006026. | called by func_00235170__8cBXAudioP8cBoarderi	high
+0x0022F780	func_0022F780	AddSpeechEvent3006027	DESC	Sends the speech event 0x3006027. | called by func_00235298__FP8cBXAudioP8cBoarderf	high
+0x0022F7D0	func_0022F7D0	AddSpeechEvent3006028	DESC	Sends the speech event 0x3006028. | called by func_00235298__FP8cBXAudioP8cBoarderf	high
+0x0022F820	func_0022F820	AddSpeechEvent300602B	DESC	Sends the speech event 0x300602B. | called by func_00235468__FP8cBXAudioP8cBoarder	high
+0x0022F870	func_0022F870	AddSpeechEvent3006030	DESC	Sends the speech event 0x3006030.	high
+0x0022F8D0	func_0022F8D0	AddSpeechEvent3006031	DESC	Sends the speech event 0x3006031.	high
+0x0022F930	func_0022F930	AddSpeechEvent3006032	DESC	Sends the speech event 0x3006032.	high
+0x0022F990	func_0022F990	AddSpeechEvent3006033	DESC	Sends the speech event 0x3006033.	high
+0x0022F9E0	func_0022F9E0	AddSpeechEvent3006034	DESC	Sends the speech event 0x3006034.	high
+0x0022FA30	func_0022FA30	AddSpeechEvent3006036	DESC	Sends the speech event 0x3006036. | called by func_00234D00__FP8cBXAudioP8cBoarderT1ii	high
+0x0022FA90	func_0022FA90	AddSpeechEvent3006038	DESC	Sends the speech event 0x3006038.	high
+0x0022FAE0	func_0022FAE0	AddSpeechEvent8000	DESC	Sends the speech event 0x8000.	high
+0x0022FB38	func_0022FB38	AddSpeechEvent8001	DESC	Sends the speech event 0x8001.	high
+0x0022FB90	func_0022FB90	AddSpeechEvent8002	DESC	Sends the speech event 0x8002.	high
+0x0022FBE8	func_0022FBE8	AddSpeechEvent8003	DESC	Sends the speech event 0x8003.	high
+0x0022FC50	func_0022FC50	AddSpeechEvent8004	DESC	Sends the speech event 0x8004.	high
+0x0022FCA8	func_0022FCA8	AddSpeechEvent8005	DESC	Sends the speech event 0x8005.	high
+0x0022FD00	func_0022FD00	AddSpeechEvent500A000	DESC	Sends the speech event 0x500A000. | called by func_00235BA8__FP8cBXAudioP8cBoarderii	high
+0x0022FD48	func_0022FD48	AddSpeechEvent4008000	DESC	Sends the speech event 0x4008000.	high
+0x0022FDA8	func_0022FDA8	AddSpeechEvent4008002	DESC	Sends the speech event 0x4008002. | called by func_00230DD0__FP8cBXAudioi	high
+0x0022FE08	func_0022FE08	AddSpeechEvent4008003	DESC	Sends the speech event 0x4008003. | called by func_00230DD0__FP8cBXAudioi	high
+0x0022FE68	func_0022FE68	AddSpeechEvent4008004	DESC	Sends the speech event 0x4008004. | called by func_00230DD0__FP8cBXAudioi	high
+0x0022FEC8	func_0022FEC8	AddSpeechEvent4008005	DESC	Sends the speech event 0x4008005. | called by func_00230DD0__FP8cBXAudioi	high
+0x0022FF28	func_0022FF28	AddSpeechEvent4008006	DESC	Sends the speech event 0x4008006. | called by func_002310C8__FP8cBXAudioP8cBoarderi	high
+0x0022FFB0	func_0022FFB0	AddSpeechEvent4008007	DESC	Sends the speech event 0x4008007. | called by func_00231800__FP8cBXAudio	high
+0x00230050	func_00230050	AddSpeechEvent4008008	DESC	Sends the speech event 0x4008008.	high
+0x002300C8	func_002300C8	AddSpeechEvent4008009	DESC	Sends the speech event 0x4008009. | called by func_00231800__FP8cBXAudio	high
+0x00230168	func_00230168	AddSpeechEvent400800A	DESC	Sends the speech event 0x400800A. | called by func_00231C50__8cBXAudio	high
+0x002301C8	func_002301C8	AddSpeechEvent400800B	DESC	Sends the speech event 0x400800B. | called by func_00232240__8cBXAudioi	high
+0x00230240	func_00230240	AddSpeechEvent400800C	DESC	Sends the speech event 0x400800C. | called by func_00231C50__8cBXAudio	high
+0x002302C8	func_002302C8	AddSpeechEvent400800D	DESC	Sends the speech event 0x400800D. | called by func_00232330__8cBXAudio	high
+0x00230328	func_00230328	AddSpeechEvent400800E	DESC	Sends the speech event 0x400800E.	high
+0x00230388	func_00230388	AddSpeechEvent400800F	DESC	Sends the speech event 0x400800F. | called by func_00231398__8cBXAudioi	high
+0x00230400	func_00230400	AddSpeechEvent4008010	DESC	Sends the speech event 0x4008010. | called by func_002314E0__8cBXAudioi	high
+0x00230460	func_00230460	AddSpeechEvent4008011	DESC	Sends the speech event 0x4008011.	high
+0x002304B0	func_002304B0	AddSpeechEvent4008012	DESC	Sends the speech event 0x4008012.	high
+0x00230500	func_00230500	AddSpeechEvent4008013	DESC	Sends the speech event 0x4008013. | called by func_00231AF8__FP8cBXAudio	high
+0x002305B0	func_002305B0	AddSpeechEvent4008014	DESC	Sends the speech event 0x4008014.	high
+0x00230610	func_00230610	AddSpeechEvent4008015	DESC	Sends the speech event 0x4008015. | called by func_00230DD0__FP8cBXAudioi, func_00231C50__8cBXAudio, func_00231FF8__8cBXAudio	high
+0x00230660	func_00230660	AddSpeechEvent4008016	DESC	Sends the speech event 0x4008016. | called by func_00230DD0__FP8cBXAudioi	high
+0x002306C0	func_002306C0	AddSpeechEvent4008017	DESC	Sends the speech event 0x4008017. | called by func_00231FF8__8cBXAudio	high

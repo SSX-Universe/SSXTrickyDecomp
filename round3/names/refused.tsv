@@ -1,0 +1,18 @@
+# Rows that apply.py leaves out by itself, from a dry run of n1-n4 and their -desc lists. Their old names stay until the cause is gone.
+address	old_name	new_name	source	list	reason
+0x00180D08	func_00182068	gainFocus	SSX3	n1.tsv:187	a virtual function, but func_00182068__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x00182068	func_00182068	gainFocus	SSX3	n1.tsv:190	a virtual function, but func_00182068__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x00182DD8	func_00182068	gainFocus	SSX3	n1.tsv:191	a virtual function, but func_00182068__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x001845A0	func_00182068	gainFocus	SSX3	n1.tsv:192	a virtual function, but func_00182068__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x001865D8	func_00182068	gainFocus	SSX3	n1.tsv:193	a virtual function, but func_00182068__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x002637A0	func_00182068	gainFocus	SSX3	n1.tsv:223	a virtual function, but func_00182068__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x001819C0	func_00182060	onShow	DESC	n1-desc.tsv:735	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x00182060	func_00182060	onShow	DESC	n1-desc.tsv:748	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x002443B0	func_00182060	onShow	DESC	n1-desc.tsv:801	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x00246F18	func_00182060	onShow	DESC	n1-desc.tsv:802	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x00248A60	func_00182060	onShow	DESC	n1-desc.tsv:803	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x002498C8	func_00182060	onShow	DESC	n1-desc.tsv:804	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x0024BB60	func_00182060	onShow	DESC	n1-desc.tsv:805	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x0024D168	func_00182060	onShow	DESC	n1-desc.tsv:806	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x0024E1F0	func_00182060	onShow	DESC	n1-desc.tsv:807	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder
+0x0024F4E8	func_00182060	onShow	DESC	n1-desc.tsv:808	a virtual function, but func_00182060__Fv is a free one: tools/check_vtables.py matches the two by the address in the placeholder

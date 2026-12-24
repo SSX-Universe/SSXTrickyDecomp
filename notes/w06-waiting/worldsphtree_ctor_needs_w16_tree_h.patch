@@ -1,0 +1,61 @@
+From a8c162f453c7c4fe75731336ef4e085612ebdbea Mon Sep 17 00:00:00 2001
+From: GlitcherOG <54088472+GlitcherOG@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 20:36:08 +1100
+Subject: [PATCH] Match cWorldSphTree's constructor
+
+Every function of the class matches now. Unlike SSX 3's it ignores its
+second parameter: the precision is always low.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/intersect/worldsphtree.cpp | 20 ++++++++++++++++++++
+ src/intersect/worldsphtree.h   |  2 +-
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/src/intersect/worldsphtree.cpp b/src/intersect/worldsphtree.cpp
+index 07fd18bb..9b1fe500 100644
+--- a/src/intersect/worldsphtree.cpp
++++ b/src/intersect/worldsphtree.cpp
+@@ -2,6 +2,26 @@
+ #include "realmem.h"
+ 
+ INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
++#ifdef SKIP_ASM
++// The test's box is the one around the tree's largest sphere. The precision is always low.
++cWorldSphTree::cWorldSphTree(bxSphereTree* tree, bool)
++{
++    Precision = kIntPrecision_Low;
++    st = origSt = tree;
++    IsTransformed = 0;
++    t4Vector center = tree->GetCenter();
++    float radius = tree->GetRadius();
++    boxMax.Vector.X = center.Vector.X + radius;
++    boxMax.Vector.Y = center.Vector.Y + radius;
++    boxMax.Vector.Z = center.Vector.Z + radius;
++    boxMax.Vector.W = 1.0f;
++    boxMin.Vector.X = center.Vector.X - radius;
++    boxMin.Vector.Y = center.Vector.Y - radius;
++    boxMin.Vector.Z = center.Vector.Z - radius;
++    boxMin.Vector.W = 1.0f;
++    boxCenter = center;
++}
++#endif
+ 
+ INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrix);
+ #ifdef SKIP_ASM
+diff --git a/src/intersect/worldsphtree.h b/src/intersect/worldsphtree.h
+index 86965194..5db2822e 100644
+--- a/src/intersect/worldsphtree.h
++++ b/src/intersect/worldsphtree.h
+@@ -8,7 +8,7 @@
+ // 0x60, SSX 3 a pointer). Only what decompiled code uses is declared.
+ class cWorldSphTree : public cWorldIntersectType {
+ public:
+-    cWorldSphTree(bxSphereTree* tree, bool localize);
++    cWorldSphTree(bxSphereTree* tree, bool); // the second parameter is not used
+     virtual void Transform(const t4Matrix& matrix);
+     virtual void UnTransform();
+     virtual float GetIdealParam() const;
+-- 
+2.43.0
+

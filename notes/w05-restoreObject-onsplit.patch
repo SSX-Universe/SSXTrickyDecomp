@@ -1,0 +1,132 @@
+diff --git a/src/replay/replay.cpp b/src/replay/replay.cpp
+index e1f9425b..73af54c0 100644
+--- a/src/replay/replay.cpp
++++ b/src/replay/replay.cpp
+@@ -6,6 +6,10 @@
+ #include "ai/aiworld.h"
+ #include "replay/frame.h"
+ #include "replay/replaycache.h"
++#include "_Unknown/tu_00198810.h"
++#include "object/splinepathnode.h"
++#include "object/scriptnode.h"
++#include "object/railmannode.h"
+ #include "object/counternode.h"
+ #include "realmem.h"
+ #include <huff.h>
+@@ -21,6 +25,8 @@ struct tReplayRefRecord {
+     unsigned short Valid;
+ };
+ 
++int func_00192D20(cBxReplayFrame* frame);
++
+ // The buckets a replay frame restores node by node.
+ extern const int D_0038AAC0[4];
+ 
+@@ -271,6 +277,107 @@ void cReplay::restoreBucket(cBxReplayFrame* data, int bucket)
+ #endif
+ 
+ INCLUDE_ASM("replay/replay", restoreObject__7cReplayP14cBxReplayFramei);
++#ifdef SKIP_ASM
++// Makes the node the frame's next object record describes; the node's constructor reads the record.
++void cReplay::restoreObject(cBxReplayFrame* data, int bucket)
++{
++    switch (func_00192D20(data)) {
++    case 0x2:
++        new ("Debounce", 0x40000000) cDebounceNode(bucket, data);
++        break;
++    case 0x0:
++        new ("Roller", 0x40000000) cRollerNode(bucket, data);
++        break;
++    case 0x100:
++        new ("AnimObject", 0x40000000) cAnimObjectNode(bucket, data);
++        break;
++    case 0x101:
++        new ("AnimDelta", 0x40000000) cAnimDeltaNode(bucket, data);
++        break;
++    case 0x102:
++        new ("AnimCombo", 0x40000000) cAnimComboNode(bucket, data);
++        break;
++    case 0x6:
++        new ("Counter", 0x40000000) cCounterNode(bucket, data);
++        break;
++    case 0x3E9:
++        new ("Script", 0x40000000) cScriptNode(bucket, data);
++        break;
++    case 0x3EA:
++        new ("Splinepath", 0x40000000) cSplinePathNode(bucket, data);
++        break;
++    case 0x7:
++        new ("Boost", 0x40000000) cBoostNode(bucket, data);
++        break;
++    case 0x3EB:
++        new ("Emitter", 0x40000000) cEmitterNode(bucket, data);
++        break;
++    case 0x8:
++        new ("Timer", 0x40000000) cTimerNode(bucket, data);
++        break;
++    case 0x9:
++        new ("Rail", 0x40000000) cRailNode(bucket, data);
++        break;
++    case 0xA:
++        new ("UVScroll", 0x40000000) cUVScrollNode(bucket, data);
++        break;
++    case 0xB:
++        new ("TexFlip", 0x40000000) cTexFlipNode(bucket, data);
++        break;
++    case 0x13:
++        new ("UVScrollTexFlip", 0x40000000) cUVScrollTexFlipNode(bucket, data);
++        break;
++    case 0xC:
++        new ("Fence", 0x40000000) cFenceNode(bucket, data);
++        break;
++    case 0xD:
++        new ("Flag", 0x40000000) cFlagNode(bucket, data);
++        break;
++    case 0xE:
++        new ("Cracked", 0x40000000) cCrackedNode(bucket, data);
++        break;
++    case 0xF:
++        new ("LapBoost", 0x40000000) cLapBoostNode(bucket, data);
++        break;
++    case 0x10:
++        new ("RandomBoost", 0x40000000) cRandomBoostNode(bucket, data);
++        break;
++    case 0x11:
++        new ("CrowdBox", 0x40000000) cCrowdBoxNode(bucket, data);
++        break;
++    case 0x12:
++        new ("ZBoost", 0x40000000) cZBoostNode(bucket, data);
++        break;
++    case 0x103:
++        new ("AnimTexFlip", 0x40000000) cAnimTexFlipNode(bucket, data);
++        break;
++    case 0x14:
++        new ("MeshAnim", 0x40000000) cMeshAnimNode(bucket, data);
++        break;
++    case 0x15:
++        new ("TrickTrigger", 0x40000000) cTrickTriggerNode(bucket, data);
++        break;
++    case 0x16:
++        new ("Particle", 0x40000000) cParticleNode(bucket, data);
++        break;
++    case 0x3EC:
++        new ("CollideEmitter", 0x40000000) cCollideEmitterNode(bucket, data);
++        break;
++    case 0x17:
++        new ("Movie", 0x40000000) cMovieNode(bucket, data);
++        break;
++    case 0x18:
++        new ("TubeEndBoost", 0x40000000) cTubeEndBoostNode(bucket, data);
++        break;
++    case 0x3ED:
++        new ("RailMan", 0x40000000) cRailManNode(bucket, data);
++        break;
++    case 0x3EE:
++        new ("Restore", 0x40000000) cRestoreNode(bucket, data);
++        break;
++    }
++}
++#endif
+ 
+ INCLUDE_ASM("replay/replay", saveDeadBucket__7cReplayP14cBxReplayFrame);
+ #ifdef SKIP_ASM

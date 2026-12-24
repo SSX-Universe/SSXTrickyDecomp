@@ -1,0 +1,50 @@
+# What left.py reads: kind, then branch or hash, then who. Later lines don't outrank earlier ones, except:
+# land   reviewed batches for main: their rows win over a range's older version (steering forms made partial again)
+# split  ranges on the split
+# old    ranges on an older base (their percentages may be the old compiler's)
+land	land/early-2	-
+land	w07-parts	w07
+land	w07-filter	w07
+land	w06-open	w06
+land	w13-next	w13
+land	w15-partials	w15
+land	w16-spch-rest	w16
+land	w12-language	w12
+split	33324248	w01
+split	w03-onsplit	w03
+split	w03-onsplit-cam	w03
+split	w04-onsplit	w04
+split	w05-onsplit	w05
+split	w06-onsplit	w06
+split	w07-onsplit	w07
+split	w08-onsplit	w08
+split	w09-onsplit	w09
+split	w10-onsplit	w10
+split	71b7dad4	w10
+split	403d39ce	w10
+split	w11-onsplit	w11
+split	w13-onsplit	w13
+split	w14-onsplit	w14
+split	w15-onsplit	w15
+split	w16-onsplit	w16
+split	worktree-agent-w09j	w09
+split	split-stack	w05
+old	fe99a928	w02
+old	w02-trial	w02
+old	690b5180	w09
+old	w07-range3c	w07
+old	2d6f1629	w12
+old	w14-overlayman	w14
+old	w11-lensfx	w11
+# fill   older branches with bodies that no line above has; used only where a function would be "not started" otherwise.
+#        left.md lists them on their own, because these still have to be moved to the split.
+fill	worktree-agent-w14	w14
+fill	worktree-agent-w16-tree	w16
+fill	worktree-agent-w16-card	w16
+fill	w04-screens	w04
+fill	w12-ai	w12
+fill	w05-restoreobject	w05
+fill	w06-range15	w06
+fill	w03-camshot	w03
+fill	worktree-agent-w03	w03
+fill	worktree-agent-w05	w05

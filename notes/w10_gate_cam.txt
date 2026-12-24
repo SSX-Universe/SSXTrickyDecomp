@@ -1,0 +1,391 @@
+Wrote MATCHING.md: 5198 matching, 444 partial, 1377 not started
+matching: 5104 -> 5198
+renamed, moved or gone (were Matching, check by hand): 7
+   func_001703B8()
+   func_001730D8()
+   tAIUnknownTable::func_0016B1D0(int, int)
+   tAIUnknownTable::func_0016B1F8(int, int)
+   tAIUnknownTable::func_0016B220(int, int)
+   tAIUnknownTable::func_0016B248(int, int)
+   tAIUnknownTable::func_0016B270(int, int)
+0 unknown symbols used by code, 139 only in vtables, in 418 units
+5393 compiled functions, 166 with jump tables (38 of them partials), 179 tables compared, 0 inline copies skipped
+0 matching function(s) with a wrong table, 0 partial(s) to check by hand, 0 jr(s) not followed
+Different data in partials:
+  ui/overlayman: func_001AC678__17cPauseMenuOverlay
+    0x0038E338 (+0x8) is 0x63697254, the C++ has 0x0
+  ui/overlayman: func_001C0058__19cRaceResultsOverlay
+    0x0038E450 (+0x8) is 0x1B3518, the C++ has 0x0
+Check by hand:
+  ui/overlayman: func_001AC678__17cPauseMenuOverlay (partial)
+    0x0038E33C (+0xC) is 0x6F42206B, the C++ has 0x0 or it ends here
+  ui/overlayman: func_001C0058__19cRaceResultsOverlay (partial)
+    0x0038E454 (+0xC) is 0x1B36E0, the C++ has 0x0 or it ends here
+5642 compiled functions, 2756 references to their own data compared, 11 in partials without a counterpart
+0 matching function(s) with a wrong value, 2 partial(s) with a difference, 2 to check by hand
+Only names differ:
+  _vt$10cBoostNode (0x0036D4D8)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00140688
+  _vt$10cFirstLoad (0x003A52D8)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__10cFirstLoad, retail 0x00245760
+  _vt$10cTimerNode (0x0036D6B0)  [_Unknown/tu_00149B00]
+    slot 1: unnamed: update__10cTimerNode, retail 0x0013FEA0
+  _vt$11cRollerNode (0x0036D790)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x0013E8A8
+  _vt$11cZBoostNode (0x0036D128)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00141CD8
+  _vt$12c1PTrackLoad (0x003A5278)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__12c1PTrackLoad, retail 0x00246FE0
+    slot 8: unnamed: unknownSlot8__12c1PTrackLoad, retail 0x002473D8
+  _vt$12c2PTrackLoad (0x003A5218)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__12c2PTrackLoad, retail 0x00248B18
+    slot 8: unnamed: unknownSlot8__12c2PTrackLoad, retail 0x002493E0
+  _vt$12cCrackedNode (0x0036CBD8)  [object/railmannode]
+    slot 0: unnamed: _$_12cCrackedNode, retail 0x001496F8
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x001455A0
+  _vt$12cTexFlipNode (0x0036CF58)  [_Unknown/tu_001497A8]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x001430B8
+  _vt$13cCrowdBoxNode (0x0036CA18)  [_Unknown/tu_00149550]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00145C88
+  _vt$13cLapBoostNode (0x0036D3F8)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00140B90
+  _vt$13cMeshAnimNode (0x0036C938)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00147230
+  _vt$13cPS2BezierMan (0x00392FD8)  [render/ps2bezierman]
+    slot 15: unnamed: DrawPatches__13cPS2BezierManP15cPS2GraphicsMan, retail 0x001D9F58
+  _vt$13cUVScrollNode (0x0036D048)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x001422E0
+  _vt$15cFELoadFromQuit (0x003A50F8)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__15cFELoadFromQuit, retail 0x0024D4D0
+  _vt$16cRandomBoostNode (0x0036D300)  [_Unknown/tu_00149B00]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00140688
+  _vt$17cListFE3DOffsetOp (0x003AA6F0)  [ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DOffsetOpP9cListNode, retail 0x002699E8
+  _vt$17cListFE3DRenderOp (0x003AA010)  [ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DRenderOpP9cListNode, retail 0x002694D0
+  _vt$17cListFE3DUpdateOp (0x003A9FE0)  [ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DUpdateOpP9cListNode, retail 0x002693C0
+  _vt$17cRiderRankingLoad (0x003A5038)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__17cRiderRankingLoad, retail 0x0024F918
+    slot 8: unnamed: unknownSlot8__17cRiderRankingLoad, retail 0x0024FA48
+  _vt$17cTrickTriggerNode (0x0036C858)  [object/railmannode]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00147AD8
+  _vt$17cTubeEndBoostNode (0x0036D208)  [_Unknown/tu_00149B00]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x00140688
+  _vt$18cTrickTutorialLoad (0x003A5098)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__18cTrickTutorialLoad, retail 0x0024E3A8
+  _vt$20cUVScrollTexFlipNode (0x0036CE78)  [_Unknown/tu_001497A8]
+    slot 1: unnamed: update__14cBxSortObjNode, retail 0x001462D0
+  _vt$21cListFE3DRenderTextOp (0x003A9FF8)  [ui/uidef]
+    slot 1: copy: onListNode__21cListFE3DRenderTextOpP9cListNode, retail 0x00269448
+  _vt$23cListFE3DSkipActivityOp (0x003AA6D8)  [ui/uidef]
+    slot 1: copy: onListNode__23cListFE3DSkipActivityOpP9cListNode, retail 0x00269968
+  _vt$24cListFE3DResetActivityOp (0x003AA6C0)  [ui/uidef]
+    slot 1: copy: onListNode__24cListFE3DResetActivityOpP9cListNode, retail 0x002698E8
+  _vt$9c1PFELoad (0x003A51B8)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__9c1PFELoad, retail 0x0024AA70
+  _vt$9c2PFELoad (0x003A5158)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__9c2PFELoad, retail 0x0024C2D0
+    slot 8: unnamed: unknownSlot8__9c2PFELoad, retail 0x0024C428
+Known, not found in retail:
+  _vt$19cLessonRiderControl  [main/lessonman]
+    our own placeholder class: retail has no type info of a class with this name
+  _vt$19cLessonStateHandler  [main/lessonman]
+    retail has its type info, but no table: nothing makes an object of the class itself
+  _vt$19tFE3DSceneUnknownA4  [fe/fe3dscene]
+    our own placeholder class: retail has no type info of a class with this name
+Known wrong slots:
+  _vt$10cBoostNode (0x0036D4D8)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    28 slots, retail 30: also func_00149CD0__Fv, func_00149CC8__Fv
+  _vt$10cBxObjNode (0x00386520)  [bx/bxobjnode]
+    slot 1: no function has the name update__10cBxObjNode, retail has func_0017DF08__Fv (0x0017DF08)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$10cFenceNode (0x0036CD98)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has an unnamed function (0x00144578)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 17: func_0013B798__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2, retail has func_00144428__10cFenceNodeiPC11tNodeImpact (0x00144428)
+  _vt$10cFirstLoad (0x003A52D8)  [main/loadmodules]
+    slot 8: no function has the name unknownSlot8__10cFirstLoad, retail has func_00245838__Fv (0x00245838)
+  _vt$10cFogObjMan (0x003916F0)  [render/fogman]
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$10cLessonMan (0x0036E570)  [main/lessonman]
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    13 slots, retail 9: also func_0014EFD0__10cLessonMan, func_0014EBE8__10cLessonMan, func_0014F348__10cLessonMan, func_0014EBF0__10cLessonMan
+  _vt$10cMovieNode (0x0036C570)  [object/railmannode]
+    slot 1: no function has the name update__14cBxSortObjNode, retail has func_00148D20__Fv (0x00148D20)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$10cPS2Device (0x00385908)  [_Unknown/tu_0017AD10]
+    slot 1: func_0017AA68__10cPadDevice, retail has func_0017B610__10cPS2Devicei (0x0017B610)
+    slot 2: func_0017AA70__10cPadDevice, retail has func_0017B640__10cPS2Devicei (0x0017B640)
+    slot 3: func_0017AA58__10cPadDeviceii, retail has func_0017B590__10cPS2Deviceii (0x0017B590)
+    slot 4: func_0017AA60__10cPadDeviceif, retail has func_0017B5B0__10cPS2Deviceif (0x0017B5B0)
+    slot 5: func_0017AA90__10cPadDevice, retail has func_0017B5E8__10cPS2Devicei (0x0017B5E8)
+    slot 6: func_0017AA88__10cPadDevice, retail has func_0017B668__10cPS2DeviceP15tPadDeviceState (0x0017B668)
+    slot 7: func_0017AA80__10cPadDevice, retail has func_0017B6B0__10cPS2DeviceP15tPadDeviceState (0x0017B6B0)
+  _vt$10cTimerNode (0x0036D6B0)  [_Unknown/tu_00149B00]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$10cTrickInfo (0x0036FAD0)  [_Unknown/tu_00154688]
+    slot 5: func_00154B18__10cTrickInfoP16cLessonRiderLinkff, retail has func_001550C8__Fv (0x001550C8)
+  _vt$11CCommDriver (0x003B89A0)  [_Unknown/tu_002B6AE0]
+    slot 1: no function has the name unknownSlot1__11CCommDriver, retail has func_002B6EC0__Fv (0x002B6EC0)
+  _vt$11cCamControl (0x00383958)  [camera/camcontrol]
+    slot 2: func_0017DF00__10cBxObjNode, retail has func_00178DC0__Fv (0x00178DC0)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$11cFE3DWidget (0x003B5E18)  [_Unknown/tu_00269388, _Unknown/tu_002AD250]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$11cOverlayMan (0x0038FCA8)  [ui/overlayman]
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$11cRollerNode (0x0036D790)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has an unnamed function (0x0013F9F8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$11cScriptNode (0x0036BC20)  [object/scriptnode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$11cZBoostNode (0x0036D128)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$12cCounterNode (0x0036B0E8)  [object/counternode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$12cCrackedNode (0x0036CBD8)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_001457A0__12cCrackedNode (0x001457A0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 17: func_0013B798__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2, retail has func_001457E8__12cCrackedNodeiPC11tNodeImpact (0x001457E8)
+  _vt$12cEmitterNode (0x0036C7F8)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxTypeObjNode, retail has func_00147F28__12cEmitterNode (0x00147F28)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$12cGraphicsMan (0x00393A20)  [render/ps2graphicsman]
+    1 slots, retail 99: also cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual
+  _vt$12cParticleMan (0x00392D30)  [_Unknown/tu_001D8BC8]
+    slot 1: no function has the name update__10cBxObjNode, retail has func_001D98F8__Fv (0x001D98F8)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$12cRaceHandler (0x00364800)  [ai/aistate]
+    slot 1: no function has the name OnLoseState__12cRaceHandlerR3cAI, retail has func_00114F28__Fv (0x00114F28)
+  _vt$12cRailManNode (0x0036C510)  [object/railmannode]
+    slot 1: no function has the name update__14cBxSortObjNode, retail has func_0017DCF8__Fv (0x0017DCF8)
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$12cRestoreNode (0x0036B1C8)  [object/counternode]
+    slot 1: no function has the name update__14cBxSortObjNode, retail has func_0017DCF8__Fv (0x0017DCF8)
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 21: expire__15cControllerNodeb, retail has func_0013B678__Fv (0x0013B678)
+    slot 23: signal__15cControllerNodeif, retail has func_0013B670__Fv (0x0013B670)
+  _vt$12cSnowFallMan (0x003915B8)  [visualfx/snowfall]
+    slot 2: func_0017DF00__10cBxObjNode, retail has an unnamed function (0x001C9740)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$12cTexFlipNode (0x0036CF58)  [_Unknown/tu_001497A8]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_001433B8__12cTexFlipNode (0x001433B8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$13cAIUnknown730 (0x00386980)  [_Unknown/tu_0017E0F8]
+    slot 1: no function has the name unknownSlot1__13cAIUnknown730, retail has cGame__Init (0x0017E148)
+  _vt$13cCrowdBoxNode (0x0036CA18)  [_Unknown/tu_00149550]
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$13cDebounceNode (0x0036CAF8)  [_Unknown/tu_00149550]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$13cFE3DWListBox (0x003B6A68)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$13cLapBoostNode (0x0036D3F8)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_00141188__Fv (0x00141188)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 22: loseFocus__15cControllerNode, retail has func_00141190__Fv (0x00141190)
+  _vt$13cMeshAnimNode (0x0036C938)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has an unnamed function (0x00147518)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$13cParticleNode (0x0036C718)  [object/railmannode]
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$13cSkelSequence (0x0039E470)  [_Unknown/tu_00203A40]
+    slot 0: no function has the name unknownSlot0__13cSkelSequence, retail has func_00203D38__Fv (0x00203D38)
+  _vt$13cUVScrollNode (0x0036D048)  [object/railmannode]
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$14cAnimComboNode (0x0038C460)  [_Unknown/tu_00198810]
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 15: func_0013B7B0__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 15: func_0013B7B0__15cControllerNode, retail has func_0019ADF8__15cAnimObjectNode (0x0019ADF8)
+    slot 20: func_0013B760__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 20: func_0013B760__15cControllerNode, retail has func_001999E8__15cAnimObjectNode (0x001999E8)
+    slot 24: func_0013B758__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 24: func_0013B758__15cControllerNode, retail has func_0019ADF0__15cAnimObjectNodeRC8t4VectorRC8t3Vector (0x0019ADF0)
+    slot 26: func_0013B748__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 26: func_0013B748__15cControllerNode, retail has func_00199D08__15cAnimObjectNode (0x00199D08)
+  _vt$14cAnimDeltaNode (0x0038C558)  [_Unknown/tu_00198810]
+    slot 1: update__15cAnimObjectNode, retail has update__14cAnimDeltaNode (0x00199DB8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 15: func_0013B7B0__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 15: func_0013B7B0__15cControllerNode, retail has func_0019ADF8__15cAnimObjectNode (0x0019ADF8)
+    slot 20: func_0013B760__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 20: func_0013B760__15cControllerNode, retail has func_001999E8__15cAnimObjectNode (0x001999E8)
+    slot 24: func_0013B758__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 24: func_0013B758__15cControllerNode, retail has func_0019ADF0__15cAnimObjectNodeRC8t4VectorRC8t3Vector (0x0019ADF0)
+    slot 26: func_0013B748__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 26: func_0013B748__15cControllerNode, retail has func_00199D08__15cAnimObjectNode (0x00199D08)
+  _vt$14cBxSortObjNode (0x00386460)  [bx/bxobjnode]
+    slot 1: no function has the name update__14cBxSortObjNode, retail has func_0017DCF8__Fv (0x0017DCF8)
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$14cBxTypeObjNode (0x003864C0)  [bx/bxobjnode]
+    slot 1: no function has the name update__14cBxTypeObjNode, retail has func_0017DDB8__Fv (0x0017DDB8)
+    slot 2: func_0017DF00__14cBxTypeObjNode, retail has func_0017DDB0__Fv (0x0017DDB0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$14cFE3DTiledIcon (0x003B6E40)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$14cLensFXObjNode (0x00391BD8)  [_Unknown/tu_001CBDB8]
+    slot 1: no function has the name update__10cBxObjNode, retail has func_0017DF08__Fv (0x0017DF08)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$14cMemoryBigFile (0x003A4120)  [_Unknown/tu_0023B520]
+    slot 6: func_0023C088__13cAsyncBigFile, retail has func_0023CB70__Fv (0x0023CB70)
+  _vt$14cModelsObjNode (0x00390C48)  [object/objnodes]
+    slot 1: no function has the name update__10cBxObjNode, retail has func_0017DF08__Fv (0x0017DF08)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$14cSkyBoxObjNode (0x00390BF8)  [object/objnodes]
+    slot 1: no function has the name update__10cBxObjNode, retail has func_0017DF08__Fv (0x0017DF08)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$15cAnimObjectNode (0x0038C650)  [_Unknown/tu_00198810]
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 15: func_0013B7B0__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 15: func_0013B7B0__15cControllerNode, retail has func_0019ADF8__15cAnimObjectNode (0x0019ADF8)
+    slot 20: func_0013B760__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 20: func_0013B760__15cControllerNode, retail has func_001999E8__15cAnimObjectNode (0x001999E8)
+    slot 24: func_0013B758__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 24: func_0013B758__15cControllerNode, retail has func_0019ADF0__15cAnimObjectNodeRC8t4VectorRC8t3Vector (0x0019ADF0)
+    slot 26: func_0013B748__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 26: func_0013B748__15cControllerNode, retail has func_00199D08__15cAnimObjectNode (0x00199D08)
+  _vt$15cControllerNode (0x0036B388)  [object/counternode]
+    slot 1: no function has the name update__14cBxSortObjNode, retail has func_0017DCF8__Fv (0x0017DCF8)
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$15cFE3DWNameEntry (0x003B6920)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$15cTerrainObjNode (0x00390C98)  [object/objnodes]
+    slot 1: no function has the name update__10cBxObjNode, retail has func_0017DF08__Fv (0x0017DF08)
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$15cVideoStreamMan (0x0039AF08)  [_Unknown/tu_001FF6F0]
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$16cAnimTexFlipNode (0x0038C368)  [_Unknown/tu_00198810]
+    slot 1: update__15cAnimObjectNode has `this` adjustment (-48, 0), retail (-72, 0)
+    slot 1: update__15cAnimObjectNode, retail has update__16cAnimTexFlipNode (0x0019A778)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 15: func_0013B7B0__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 15: func_0013B7B0__15cControllerNode, retail has func_0019ADF8__15cAnimObjectNode (0x0019ADF8)
+    slot 20: func_0013B760__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 20: func_0013B760__15cControllerNode, retail has func_001999E8__15cAnimObjectNode (0x001999E8)
+    slot 24: func_0013B758__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 24: func_0013B758__15cControllerNode, retail has func_0019ADF0__15cAnimObjectNodeRC8t4VectorRC8t3Vector (0x0019ADF0)
+    slot 26: func_0013B748__15cControllerNode has `this` adjustment (0, 0), retail (-48, 0)
+    slot 26: func_0013B748__15cControllerNode, retail has func_00199D08__15cAnimObjectNode (0x00199D08)
+  _vt$16cRandomBoostNode (0x0036D300)  [_Unknown/tu_00149B00]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 27: func_00140838__10cBoostNodeP8cBoarder, retail has an unnamed function (0x00141360)
+    28 slots, retail 30: also func_001415A0__16cRandomBoostNode, func_001415B0__16cRandomBoostNode
+  _vt$17cEndLessonHandler (0x0036E720)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__15cAIStateHandlerR3cAI, retail has func_00114F28__Fv (0x00114F28)
+  _vt$17cLessonEndHandler (0x0036E5E0)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__17cLessonEndHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+  _vt$17cPreLessonHandler (0x0036E760)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__15cAIStateHandlerR3cAI, retail has func_0014F458__Fv (0x0014F458)
+  _vt$17cTrickTriggerNode (0x0036C858)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$17cTubeEndBoostNode (0x0036D208)  [_Unknown/tu_00149B00]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 27: func_00140838__10cBoostNodeP8cBoarder, retail has an unnamed function (0x001418A8)
+    28 slots, retail 30: also func_001419F8__17cTubeEndBoostNode, func_00141A08__17cTubeEndBoostNode
+  _vt$18cLessonInitHandler (0x0036E700)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__18cLessonInitHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+    slot 2: no function has the name OnUpdate__18cLessonInitHandlerR10cLessonMan, retail has func_0014F2F0__Fv (0x0014F2F0)
+  _vt$18cLessonWaitHandler (0x0036E6A0)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__18cLessonWaitHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+  _vt$18cLoadLessonHandler (0x0036E780)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__15cAIStateHandlerR3cAI, retail has func_0014F4B0__Fv (0x0014F4B0)
+  _vt$19cCollideEmitterNode (0x0036C650)  [object/railmannode]
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$19cLessonIntroHandler (0x0036E6E0)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__19cLessonIntroHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+  _vt$19cLessonStartHandler (0x0036E6C0)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__19cLessonStartHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+  _vt$20cUVScrollTexFlipNode (0x0036CE78)  [_Unknown/tu_001497A8]
+    slot 1: update__14cBxSortObjNode has `this` adjustment (0, 0), retail (-36, 0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$21cRestartLessonHandler (0x0036E740)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__15cAIStateHandlerR3cAI, retail has func_0014F400__Fv (0x0014F400)
+  _vt$24cLessonPreviewEndHandler (0x0036E660)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__24cLessonPreviewEndHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+  _vt$25cLessonPracticeEndHandler (0x0036E600)  [main/lessonman]
+    slot 1: no function has the name OnLoseState__25cLessonPracticeEndHandlerR10cLessonMan, retail has func_0014F348__Fv (0x0014F348)
+  _vt$6cPreAI (0x003646E8)  [ai/aistate]
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$7cPostAI (0x00364698)  [ai/aistate]
+    slot 7: no function has the name writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED8__Fv (0x0017DED8)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+  _vt$8cMemCard (0x003A47F0)  [_Unknown/tu_002400F8]
+    62 slots, retail 61: also __pure_virtual
+  _vt$9cComputer$8cBoarder (0x0036A910)  [_Unknown/tu_00138210]
+    slot 9: func_00122E50__8cBoarderP14tComputerInput has `this` adjustment (0, 0), retail (-2224, 0)
+    slot 9: func_00122E50__8cBoarderP14tComputerInput, retail has func_001384B8__9cComputerP14tComputerInput (0x001384B8)
+  _vt$9cDeadNode (0x0036B2A8)  [object/counternode]
+    slot 1: no function has the name update__14cBxSortObjNode, retail has func_0017DCF8__Fv (0x0017DCF8)
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+    slot 21: expire__15cControllerNodeb, retail has func_0013B6E8__Fv (0x0013B6E8)
+    slot 22: loseFocus__15cControllerNode, retail has func_0013B6E0__Fv (0x0013B6E0)
+    slot 23: signal__15cControllerNodeif, retail has func_0013B6D8__Fv (0x0013B6D8)
+  _vt$9cFE3DIcon (0x003B6F88)  [fe/fe3dwidgets]
+    slot 39: no function has the name unknownSlot39__11cFE3DWidget, retail has func_002AD7D0__Fv (0x002AD7D0)
+  _vt$9cFlagNode (0x0036CCB8)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has an unnamed function (0x00145258)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+  _vt$9cLightMan (0x00391E20)  [render/lightman]
+    1 slots, retail 15: also cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual, cxxabi____pure_virtual
+  _vt$9cRailNode (0x0036D5D0)  [object/railmannode]
+    slot 2: func_0017DF00__14cBxSortObjNode, retail has func_0017DCF0__Fv (0x0017DCF0)
+    slot 8: no function has the name readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame, retail has func_0017DED0__Fv (0x0017DED0)
+    slot 10: func_0017DD98__14cBxTypeObjNode, retail has an unnamed function (0x0013B7A8)
+315 vtables compared, 334 times with 5755 slots; 0 with a wrong slot that isn't known, 76 with 197 known ones, 0 to take out of the list, 3 not found in retail; 33 classes with a vtable that we don't emit
+out/SLUS_203.26: OK
+PASS

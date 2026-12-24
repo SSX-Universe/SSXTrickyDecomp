@@ -1,0 +1,801 @@
+0x00102158	func_00102158	startGrabSpin	DESC	starts a spin during a grab in the direction of the stick, if there is one	high
+0x00102E80	func_00102E80	multiplyQuats	DESC	the product of two rotations	high
+0x00102F80	func_00102F80	scaled	DESC	a vector times a number	high
+0x001033D0	func_001033D0	lookBehind	DESC	once a second, turns the head to a rider close behind	high
+0x00103660	func_00103660	gestureAtRival	DESC	now and then, plays a gesture at a close rider who is angry or friendly; what the test of 0x118 to 0x124 means isn't sure	medium
+0x00103B88	func_00103B88	playLeanAnim	DESC	now and then, moves the arms while the rider leans far into a turn	high
+0x001049A0	func_001049A0	setImpact	DESC	keeps how hard the landing was, from 0.25 to 1	medium
+0x001055F0	func_001055F0	playPrewindAnim	DESC	starts the animation for the direction of the prewind | near SSX 3's cPrewindControl::setupPrewind(const tAIAnimID*)	high
+0x00105A60	func_00105A60	slidePrewind	DESC	moves one of the two prewind values towards its target, faster for a better rider	high
+0x001065C8	func_001065C8	canReset	DESC	whether the rider has waited long enough after the finish; 0x08 of the state is over 1 and 240 frames are done	medium
+0x00107628	func_00107628	updateTurn	DESC	starts the animation for the way the rider now stands on the rail, when a turn is done	high
+0x00107730	func_00107730	turnOnRail	DESC	turns the rider a quarter on the rail to one side, with its animation	high
+0x00107FC8	func_00107FC8	changeFakie	DESC	turns the rider's front to his back: flips him, his heading and his stick values	high
+0x00109308	func_00109308	playLandAnim	DESC	starts the landing: the animation goes by how far the rider is turned and leans, and by how fast he falls	high
+0x0010D6F8	func_0010D6F8	setupMass	DESC	gives the body the rider's mass and inertia, and returns the centre of it	high
+0x0010DAD8	func_0010DAD8	setupBody	DESC	gives the body the rider's place and motion	high
+0x0010DCA8	func_0010DCA8	stepBody	DESC	moves the body, and the rider with it	high
+0x0010E190	func_0010E190	resolveBody	DESC	moves the body out of the ground and off the objects it hits	high
+0x0010EBD0	func_0010EBD0	hitNode	DESC	bounces the body off an object that a controller node drives, and lets the node react	high
+0x0010ED68	func_0010ED68	hitRoller	DESC	bounces the body and a roller off each other, and sets the roller off	high
+0x0010F178	func_0010F178	playGetUpAnim	DESC	starts the animation for getting up, by how the rider lies to the point he is to face	high
+0x0010F9A0	func_0010F9A0	playFallAnim	DESC	starts the animation for the way the rider falls	high
+0x0010FC88	func_0010FC88	getSnowForce	DESC	the snow's push on the body at a depth | cGroundMotion::getSnowForce does this for a rider on his board	high
+0x0010FD58	func_0010FD58	findGround	DESC	looks for the ground under the body and keeps its surface, normal and height	high
+0x00110838	func_00110838	isSecond	DESC	whether a box is the second one of the pair	high
+0x00110980	func_00110980	stopRaceSounds	DESC	two calls to the sound system, when the scene before a race is left	medium
+0x001109B0	func_001109B0	loadRaceSounds	DESC	gives the sound system the sounds of the mode's parts	high
+0x00110A40	func_00110A40	startRaceView	DESC	starts the camera script of the mode's view	high
+0x00110AB8	func_00110AB8	checkSkip	DESC	whether a player has pressed the button to skip the scene; stops its sounds and camera if so	high
+0x00110F28	func_00110F28	isPadInUse	DESC	whether a rider is steered with the pad, or in a replay whether it is the pad that controls it | compares the roster entries' pad (0x65), or D_0032E5EC while a replay is loaded	high
+0x001114D0	func_001114D0	restart	DESC	empties the buckets of effects and starts the race again	high
+0x00111560	func_00111560	restartLesson	DESC	empties the buckets, gives every rider his roster entry again and starts the race again	medium
+0x00111708	func_00111708	startRace	DESC	starts the race by going to the state AIS_StartRace | setAIState(AIS_StartRace); cAI vtable slot 18	high
+0x00111738	func_00111738	finishRace	DESC	ends the race or the replay of one, and ranks the riders	high
+0x001117F0	func_001117F0	endLesson	DESC	ends the lesson by going to the state AIS_EndLesson | setAIState(AIS_EndLesson)	high
+0x00111820	func_00111820	rankRiders	DESC	ranks the riders at the end of a race and keeps what each did for the results	high
+0x00112550	func_00112550	startModeScripts	DESC	starts the scripts of the present kind of event: freeride, race or showoff	high
+0x00112848	func_00112848	hasPreRace	DESC	whether the event has the scenes before a race; one course never has them	medium
+0x001128B8	func_001128B8	resetRiderEffects	DESC	calls 0x11A7A8 for every rider	medium
+0x00112920	func_00112920	updateModelLoad	DESC	loads the riders' models one after the other	high
+0x00112AF0	func_00112AF0	isBeginner	DESC	whether one of the players has one of the two lowest ranks	high
+0x00113A88	func_00113A88	updateLookBack	DESC	gives each player's camera the look back while its button is held	medium
+0x00113BB0	func_00113BB0	endContinue	DESC	leaves the results for what comes next	medium
+0x00113BC0	func_00113BC0	endReplay	DESC	leaves the results for step 11	medium
+0x00113BD0	func_00113BD0	endRestart	DESC	leaves the results and starts the event again	high
+0x00113BE0	func_00113BE0	endQuit	DESC	leaves the results for step 12	medium
+0x00113BF0	func_00113BF0	endReplay	DESC	stops the replay behind the results and goes to step 11	medium
+0x00113C60	func_00113C60	restart	DESC	stops the replay behind the results and starts the event again from its first heat	high
+0x00113CE8	func_00113CE8	quit	DESC	stops the replay behind the results and goes to step 12	medium
+0x00113D58	func_00113D58	goOn	DESC	stops the replay behind the results and goes to the next heat, or ends the event	high
+0x001147F8	func_001147F8	poseRiders	DESC	poses the riders' models after they have moved, and sorts the boxes of all nodes	high
+0x001148D0	func_001148D0	isLessonMode	DESC	whether the game mode is the lesson mode (6); commonInit-like 0x111108 then goes to AIS_LoadLesson	high
+0x001148E8	func_001148E8	getPlayerByPad	DESC	the player who uses the pad, or the first one; compares each entry's pad number (0x65)	high
+0x00114F70	func_00114F70	keepRiderRelations	DESC	keeps how each rider feels about the player at the end of a race	high
+0x00115A30	func_00115A30	clearTargets	DESC	clears which rider each computer rider is paired with; sets 0x100 to -1, the value 0x115100 sets	high
+0x00115DB8	func_00115DB8	initWorld	DESC	forgets every loaded part of the course	medium
+0x00115DC0	func_00115DC0	resetWorld	DESC	forgets every loaded part of the course and puts its objects back as they were	high
+0x00115DF0	func_00115DF0	clear	DESC	forgets every loaded part of the course	high
+0x00115FE8	func_00115FE8	resetObjects	DESC	puts the course's objects back as they were, and frees what was made for them	high
+0x001160F8	func_001160F8	loadAround	DESC	asks for the parts of the course near a position	medium
+0x001162C0	func_001162C0	ageEntries	DESC	counts every loaded part of the course down; one in use is asked for again	high
+0x001162F8	func_001162F8	updateEntries	DESC	starts the parts just asked for and drops those not asked for any more	medium
+0x001163A0	func_001163A0	dropAll	DESC	drops every loaded part of the course	high
+0x00116420	func_00116420	request	DESC	asks for a part of the course by its number	high
+0x00116648	func_00116648	restartWorld	DESC	forgets every loaded part of the course and puts its objects back as they were	high
+0x001166F0	func_001166F0	updateWorldSounds	DESC	starts the sounds of the world near each view, once for all riders	high
+0x00116A68	func_00116A68	setEntry	DESC	gives the rider his number and his roster entry	high
+0x00117170	func_00117170	initAnimation	DESC	empties the rider's animations	high
+0x00117180	func_00117180	updateAnimation	DESC	moves the rider's animations on by a frame | SSX 3's cRider::updateAnimation also ends the finished ones	high
+0x00117190	func_00117190	expireAnimation	DESC	ends the rider's finished animations | SSX 3 has this in cRider::updateAnimation	high
+0x00118068	func_00118068	setPaths	DESC	sets the event path and the AI path he follows and forgets the place on them | called by 0x111108 before initAlways	high
+0x00118C08	func_00118C08	updateAIPath	DESC	follows the AI path to a distance ahead of the rider, changing to another one when that fits better | SSX 3's cRider::updateAIPath takes no distance	medium
+0x00118F10	func_00118F10	resetToPath	DESC	puts the rider back on his path, near the others when he is far behind	high
+0x00119220	func_00119220	putAtPath	DESC	puts the rider at his place on the AI path, at a height above the ground and in the path's direction | with avoid set, beside the riders within 1,000 units	high
+0x00119BE0	func_00119BE0	startReset	DESC	starts to put the rider back at a distance of the course	high
+0x00119C90	func_00119C90	startReset	DESC	sends the rider into the reset control and the static motion, with the three values the reset uses; cResetWaitControlState 0xC-0x14, control state 0x16, motion state 4	high
+0x00119D30	func_00119D30	putAtDistance	DESC	puts the rider on the path at a distance of the course	high
+0x0011A020	func_0011A020	putNearRider	DESC	puts the rider on the path at a distance from another rider	high
+0x0011A098	func_0011A098	putAtStart	DESC	puts the rider at his place by a start position; 300 units to the side of it, ahead of it or both, by his number	high
+0x0011A798	func_0011A798	rumbleOnHit	DESC	shakes the player's pad when he hits a surface, by the speed into it; empty for the other riders	high
+0x0011A7A0	func_0011A7A0	rumble	DESC	shakes the player's pad by an amount; empty for the other riders	high
+0x0011A7A8	func_0011A7A8	resetEffects	DESC	forgets the rider's sprays, trails and streamers	high
+0x0011A7D0	func_0011A7D0	startGate	DESC	closes the overlay and starts the gate, by jumping or from standing	medium
+0x0011A840	func_0011A840	putAtGate	DESC	puts the rider at his place at the start gate	high
+0x0011AFA8	func_0011AFA8	startWaiting	DESC	empties the animations and sets the control and motion states 1 and 4	medium
+0x0011CA88	func_0011CA88	getViewCamera	DESC	the camera of his view, or none without a view | func_00181470(view index) unless it is -1	high
+0x0011CAC0	func_0011CAC0	hasNoMission	DESC	whether the entry's member at 0x66 is -1	medium
+0x0011D368	func_0011D368	chooseRandomGrab	DESC	picks one of the rider's fifteen grabs at random | SSX 3 has cComputer::chooseRandomGrab, with a history, in another class	high
+0x0011D3D8	func_0011D3D8	getRandomAnim	DESC	one of four values of a table by the rider and his board	medium
+0x0011D438	func_0011D438	updateGridCell	DESC	works out which cell of the course's grid he is in | 0x16C, from his position and the table of the reference manager at D_00346488	high
+0x0011D4E8	func_0011D4E8	updateLeanAnim	DESC	picks now and then how the rider leans, from his speed and direction	high
+0x0011D998	func_0011D998	canReset	DESC	whether the rider has finished and waited long enough	medium
+0x0011D9E0	func_0011D9E0	isDoneRacing	DESC	whether the rider has finished and has nothing left to do	medium
+0x0011DB00	func_0011DB00	getAirTurn	DESC	the turn that makes the rider stand on the predicted landing and look along his way	high
+0x0011E8A0	func_0011E8A0	flagEventTimeBonus	DESC	gives the rider more time in a showoff, with its sound	high
+0x0011E988	func_0011E988	flagEventReset	DESC	only calls the metrics' evWipeout, whether it is mode 0 passed on	medium
+0x0011E9A0	func_0011E9A0	awardKnockdown	DESC	counts a rider he knocked down and fills his boost bar; evFrag, then flagEventBoostPowerUp(1.0f)	high
+0x0011EA28	func_0011EA28	getRaceTime	DESC	his finish time, or the race clock so far, in hundredths of a second; 0x418 or the cAI clock (0x8) * 100, not below 0	high
+0x0011EA70	func_0011EA70	flagEventBump	DESC	another rider bumped this one: counts it and raises the anger at a player by 9 | SSX 3's cRider::flagEventBump does this through its aggression interface	high
+0x0011EAF8	func_0011EAF8	flagEventHardBump	DESC	another rider hit this one hard: counts it and raises the anger at a player by 15	high
+0x0011EBF8	func_0011EBF8	flagEventKnockdown	DESC	another rider knocked this one down: counts it and raises the anger at a player by 30	high
+0x0011ECF8	func_0011ECF8	startAnger	DESC	makes the rider go after another one, from a player who has bumped him too often	high
+0x0011EF00	func_0011EF00	coolAnger	DESC	lowers the anger at the rider he goes after, by what has happened	high
+0x0011EFD8	func_0011EFD8	updateAnger	DESC	ends going after another rider when it has lasted six seconds without contact	high
+0x0011F050	func_0011F050	updateRelation	DESC	works out anew how the rider feels about another one from their contacts in the race	high
+0x0011F118	func_0011F118	getLead	DESC	how many ticks the rider is ahead of the next one, or behind the first	high
+0x0011F350	func_0011F350	isRecord	DESC	whether the rider's time is good enough for the course's table of bests	high
+0x0011F3B8	func_0011F3B8	scheduleGoodReaction	DESC	asks for the good reaction animation, or calls it off	high
+0x0011F3F8	func_0011F3F8	scheduleBadReaction	DESC	asks for the bad reaction animation, or calls it off	high
+0x0011F430	func_0011F430	hasSixUbers	DESC	whether a count of the metrics' totals is six or more	medium
+0x0011F488	func_0011F488	isGrabbing	DESC	whether the rider is in a grab that counts	medium
+0x00122D00	func_00122D00	mixByte	DESC	the value between two others, by an amount out of 255; from + amount * (to - from) / 255	high
+0x00122E20	func_00122E20	getSkill	DESC	how skilled the rider is, 1 being the most | computer riders: 0x86C / 1.104 or 1; base returns 1	high
+0x00122E58	func_00122E58	clearPrevGridCell	DESC	forgets the grid cell he was in on the tick before | 0x42C = -1; 0x42C is copied from 0x16C	high
+0x00122E68	func_00122E68	savePrevGridCell	DESC	keeps the grid cell he is in as the one of the tick before | 0x42C = 0x16C	high
+0x00122E78	func_00122E78	hasChangedGridCell	DESC	whether he is in another grid cell than on the tick before | 0x42C != 0x16C	high
+0x00122E90	func_00122E90	getFinishTime	DESC	his finish time in hundredths of a second, below 0 until he finishes; 0x418, which doFinishEvent sets	high
+0x001230E0	func_001230E0	setValue	DESC	puts the value at a number at once, without a speed	high
+0x00123EC8	func_00123EC8	updateTimes	DESC	moves the prediction's times on by a frame	high
+0x00125C48	func_00125C48	addNormalDivergence	DESC	adds how far a hit's normal turned from the last one, and keeps it | SSX 3 has this in line in reactToCollision (NormalDivergence, LastImpactNormal)	high
+0x00126250	func_00126250	checkTerrainCollision	DESC	pushes the rider's spheres out of the terrain, and whether they hit it; bounces the velocity off it	high
+0x00126C00	func_00126C00	moveCrouch	DESC	moves the crouch towards a value, unless the rider brakes | the crouch half of SSX 3's cRider::setupCrouchBrake	high
+0x00126C78	func_00126C78	moveBrake	DESC	moves the brake towards a value, unless the rider crouches; mirrors it when the lean changes side | the brake half of SSX 3's cRider::setupCrouchBrake	high
+0x00126E30	func_00126E30	leavePrewind	DESC	starts the spin that was wound up as he jumps	high
+0x00126FC0	func_00126FC0	playPrewindAnim	DESC	plays the animation for the flip or spin that's being wound up	high
+0x00127298	func_00127298	playJumpAnim	DESC	plays the jump animation, by the stance on a rail	high
+0x001272E8	func_001272E8	updateTweak	DESC	updates how far the grab is tweaked	high
+0x00127918	func_00127918	playLeanAnim	DESC	plays an animation by the direction he leans to	medium
+0x00127E80	func_00127E80	playBadReaction	DESC	plays the bad reaction animation once its time has come	high
+0x00128150	func_00128150	playGoodReaction	DESC	plays the good reaction animation once its time has come	high
+0x00128AE8	func_00128AE8	updateGround	DESC	finds the surface under the board, with its type and normal; false in the air	high
+0x00128E20	func_00128E20	resetOrientation	DESC	turns the rider to the direction of the start; identity, then a quarter turn about z	high
+0x0012B340	func_0012B340	predictFlight	DESC	flies a place and a velocity on for a time, as a rider in the air	high
+0x0012BA78	func_0012BA78	checkLanding	DESC	whether the rider lands on his feet; gives the board's angles off the direction and the surface | called when a flight ends	high
+0x0012C178	func_0012C178	reset	DESC	forgets all strips; clears count, ring index and timers	high
+0x0012C190	func_0012C190	shapeArch	DESC	shapes a strip as an arch of uneven radius, leaning along the velocity	high
+0x0012C4D0	func_0012C4D0	shapeFan	DESC	shapes a strip as a fan that tapers to its two ends	high
+0x0012C7E0	func_0012C7E0	addTrail	DESC	lays a strip where the rider is, when he has moved far enough	high
+0x0012CCC8	func_0012CCC8	addLanding	DESC	throws up a strip from a landing, by the speed of it	high
+0x0012D108	func_0012D108	update	DESC	throws up a strip when the rider digs an edge in, and moves the old ones	high
+0x0012D6C0	func_0012D6C0	getPoint	DESC	where a point of a strip is at its age, for a share of its flight	high
+0x0012D890	func_0012D890	render	DESC	draws every strip that is alive and in view	high
+0x0012DFD0	func_0012DFD0	reset	DESC	forgets all particles and strips	high
+0x0012E008	func_0012E008	addTrail	DESC	adds a strip and a particle where the rider is	high
+0x0012E0E8	func_0012E0E8	addLanding	DESC	throws up spray around the board, more of it the harder the landing	high
+0x0012E330	func_0012E330	addParticle	DESC	adds one particle in the light's colour, moving over the surface	high
+0x0012E6E8	func_0012E6E8	update	DESC	throws up spray while the rider digs an edge in, and moves the old particles	high
+0x0012E918	func_0012E918	render	DESC	draws the landing marks and the particles	high
+0x0012EC98	func_0012EC98	reset	DESC	forgets all particles	high
+0x0012ECA8	func_0012ECA8	update	DESC	ages the particles and adds one where the board has moved far enough	high
+0x0012F178	func_0012F178	render	DESC	draws the particles	high
+0x0012F4B0	func_0012F4B0	reset	DESC	forgets all particles	high
+0x0012F4C0	func_0012F4C0	update	DESC	ages the particles and adds some along the board on powder, more the faster he goes	high
+0x0012FB40	func_0012FB40	render	DESC	draws the particles	high
+0x0012FED8	func_0012FED8	reset	DESC	forgets the trail	high
+0x0012FEF0	func_0012FEF0	update	DESC	moves the trail's particles and adds to it while he carves through the snow	high
+0x001306B0	func_001306B0	placeNewest	DESC	sets the place, the speed and the opacity of the trail's newest particle	high
+0x00130960	func_00130960	addParticle	DESC	adds a particle of about this colour at the start of the trail	high
+0x00130B98	func_00130B98	render	DESC	draws the trail	high
+0x00131160	func_00131160	reset	DESC	forgets all emitters	high
+0x001311B0	func_001311B0	update	DESC	steps the emitters and starts a new one behind the board, by the ground he is on	high
+0x00132308	func_00132308	render	DESC	draws the emitters	high
+0x00132518	func_00132518	reset	DESC	forgets the trail of the board	high
+0x001325B8	func_001325B8	getLight	DESC	how much light the rider gets from a direction	high
+0x00132648	func_00132648	update	DESC	makes the trail of the board, a new record when he has moved or turned far enough	high
+0x001331A8	func_001331A8	render	DESC	draws both sides of the trail	high
+0x001333C0	func_001333C0	renderSide	DESC	draws one side of the trail as strips	high
+0x00133890	func_00133890	init	DESC	sets the sizes of the indicator and clears its points	high
+0x00133940	func_00133940	update	DESC	puts the indicator above the rider's head and pulses its middle rows	high
+0x00133C20	func_00133C20	render	DESC	draws the indicator above the rider	high
+0x001343D0	func_001343D0	update	DESC	works out what the display above another rider shows, for each player	high
+0x00134830	func_00134830	render	DESC	draws the display above the rider for the player whose view this is	high
+0x001350C0	func_001350C0	update	DESC	updates all sprays and trails of the rider | SSX 3's cRiderHandler::updateRiderFX does this for its effects; another class	high
+0x00135170	func_00135170	render	DESC	draws all sprays and trails of the rider | SSX 3's cRiderHandler::renderRiderFX does this for its effects; another class	high
+0x00135200	func_00135200	reset	DESC	forgets all sprays and trails of the rider | SSX 3's cRiderHandler::resetRiderFX does this for its effects; another class	high
+0x00135258	func_00135258	addTrail	DESC	hands a trail to the landing spray | func_0012E008, addTrail in this list	high
+0x00135268	func_00135268	addLanding	DESC	hands a landing to the spray | func_0012E0E8, addLanding in this list	high
+0x00135EB8	func_00135EB8	updateLights	DESC	takes the light at the rider from the world: the ambient colour, three lights and their sum	high
+0x00136148	func_00136148	updateStreamers	DESC	adds a point to the streamers behind the hands and the board, or takes one away	high
+0x001364D0	func_001364D0	renderEffects	DESC	draws what goes with the rider: the trails, the displays above him and his shadow	high
+0x00136C48	func_00136C48	getHandPoints	DESC	the points past both hands and at both elbows, for the streamer	high
+0x00136E38	func_00136E38	getBoardPoints	DESC	the four points of the board's streamer	high
+0x00136E70	func_00136E70	addTrail	DESC	hands a trail to the rider's sprays | func_00135258	high
+0x00136E90	func_00136E90	addLanding	DESC	hands a landing to the rider's sprays | func_00135268	high
+0x00136EA0	func_00136EA0	resetHandlerEffects	DESC	forgets the rider's sprays, trails and streamers	high
+0x00136FF0	func_00136FF0	getLightDirection	DESC	the direction of one of the rider's lights	high
+0x00137000	func_00137000	getLightColour	DESC	the colour of one of the rider's lights	high
+0x00137010	func_00137010	getAmbient	DESC	the ambient colour at the rider	high
+0x00137018	func_00137018	getTotalLight	DESC	the sum of the lights at the rider	high
+0x00137020	func_00137020	clearStreamers	DESC	clears both streamers	high
+0x00138460	func_00122E20	getSkill	DESC	how skilled the rider is, 1 being the most | see 0x122E20	high
+0x0013A220	func_0013A220	updateSkill	DESC	every second, picks the lower or higher skill factor by whether the rival is ahead; 0x874 and 0x870 into 0x86C	high
+0x0013AAD0	func_0013AAD0	intersectInstance	DESC	tests a shape against the node's instance | SSX 3 has cInstanceNode::intersect(cWorldIntersectType&, tIntersectInfo*, int, int), virtual	high
+0x0013B748	func_0013B748	getBounds	DESC	the bounds of an animated object, 0 for the other nodes	high
+0x0013B758	func_0013B758	setPosition	DESC	takes the place and rotation a spline path gives its instance; the other nodes ignore it	high
+0x0013BA30	func_0013BA30	setRider	DESC	keeps the rider and copies of the two poses the script gets	high
+0x0013BAD8	func_0013BAD8	restartScript	DESC	starts the script of this name, ending a node that plays it already	high
+0x0013BB88	func_0013BB88	stopScript	DESC	ends the node that plays the script of this name	high
+0x0013BBC0	func_0013BBC0	stopScript	DESC	ends the node that plays this script; the number of the script, see 0x13BB88	high
+0x0013BD40	func_0013BD40	onInstanceCollide	DESC	starts an instance's collision script, or tells the node that drives it of the hit	high
+0x0013BE78	func_0013BE78	runCommands	DESC	counts the delay down, then runs commands until one has to wait or the script ends	high
+0x0013BFD0	func_0013BFD0	runCommand	DESC	runs the current command; 1 to go on, 0 to wait, -1 to end the script | see its comment	high
+0x0013C5D0	func_0013C5D0	makeNode	DESC	makes the node a command asks for, in place of the one that drives the instance	high
+0x0013D0B8	func_0013D0B8	makeCamera	DESC	makes a camera node from a command	high
+0x0013D130	func_0013D130	makeEffect	DESC	makes the emitter or the spline path a command asks for	high
+0x0013D538	func_0013D538	startScript	DESC	starts a script, without a rider	high
+0x0013D5C8	func_0013D5C8	getRider	DESC	the rider the script follows	high
+0x0013F330	func_0013F330	collideNode	DESC	bounces off another instance, and tells its node about the hit	high
+0x0013F448	func_0013F448	startRolling	DESC	starts it rolling: takes its energy and runs the instance's script	high
+0x0013F5C8	func_0013F5C8	collideRoller	DESC	bounces off another roller node and sets that one off	high
+0x001403C0	func_001403C0	enableRail	DESC	turns the rail on; sets bit 0 of its flags	high
+0x00140400	func_00140400	disableRail	DESC	turns the rail off; clears bit 0 of its flags	high
+0x001421A8	func_001421A8	readScrollData	DESC	takes the scroll speeds and times from the script data and counts the model's strips	high
+0x00142220	func_00142220	findModelSlot	DESC	finds or takes the model's slot in the table that keeps a model from being scrolled twice a frame	high
+0x001427B8	func_001427B8	renderTexFlip	DESC	draws the instance with its scrolled UVs and a texture flip's materials	high
+0x00142AF0	func_00142AF0	init	DESC	sets the flip up for an instance: copies its materials, with the first texture	medium
+0x00142C78	func_00142C78	setTexIndex	DESC	picks the texture to show, a random one for a negative index	high
+0x00142DA8	func_00142DA8	render	DESC	draws the instance with this flip's materials, when it is in view	high
+0x00144938	func_00144938	setupFlag	DESC	reads the wave from the script data and builds the flag's grid	high
+0x00144EC8	func_00144EC8	updateGrid	DESC	bends the flag's grid into a wave that grows towards the free end	high
+0x00145808	func_00145808	applyHit	DESC	wears the ice out by the force of a hit	high
+0x001458E0	func_001458E0	loadCrowdTextures	DESC	loads the crowd's pictures and gives every crowd instance random ones; SSX 3 has a free loadCrowdTextures of its own, marked descriptive	high
+0x00145AE8	func_00145AE8	clearCrowdTextures	DESC	forgets the textures of the crowd's materials	high
+0x00145C00	func_00145C00	initMaterials	DESC	gives every person of the box a random picture and place in the cheer	high
+0x00145E08	func_00145E08	updateMaterials	DESC	moves every person of the box on by a picture, by how loud the crowd is	high
+0x00148350	func_00148350	init	DESC	finds the camera animation by name and sets its start, end and speed	medium
+0x00148550	func_00148550	updateFrame	DESC	works out the camera's frame at the present time	high
+0x00148748	func_00148748	setupEffect	DESC	starts the effect where the rider hit the instance	high
+0x00148900	func_00148900	canAddEmitter	DESC	whether a rider may have another collide emitter; one each, three for the first kind of rider	high
+0x00148B28	func_00148B28	openMovie	DESC	opens the movie of the current track	high
+0x00148ED8	func_00148ED8	applyRailState	DESC	turns a rail on or off, as its record says	high
+0x00149338	func_00149338	getFocalLength	DESC	the camera's focal length in this frame	high
+0x00149348	func_00149348	getAngles	DESC	the camera's angles in this frame	high
+0x00149380	func_00149380	getPosition	DESC	the camera's position in this frame	high
+0x00149A50	func_00149A50	clearUVScrollDrawn	DESC	marks every scrolled model as not yet drawn this frame	high
+0x00149A88	func_00149A88	clearUVScrollModels	DESC	empties the table of the scrolled models	high
+0x00149FD8	func_00149FD8	scaled	DESC	a vector times a number	medium
+0x0014B5A8	func_0014B5A8	reset	DESC	sets the lesson back to its first state	high
+0x0014B638	func_0014B638	restart	DESC	starts the lesson's present step again	high
+0x0014B768	func_0014B768	resetRider	DESC	clears the lesson's flags and gives the rider the boost the lesson needs	high
+0x0014B7C8	func_0014B7C8	showPose	DESC	gives the pad the pose of the current trick and keeps the player's own state	high
+0x0014B8A8	func_0014B8A8	nextPose	DESC	goes on to the next recorded pose and gives the pad the player's state back	medium
+0x0014B958	func_0014B958	restorePad	DESC	gives the pad the player's own state back	high
+0x0014BAA8	func_0014BAA8	setNextState	DESC	asks for a state at the next update	high
+0x0014BB08	func_0014BB08	changeState	DESC	goes to a state now, with its handler	high
+0x0014BD98	func_0014BD98	drawButtons	DESC	draws the pad and the buttons of the trick on it	medium
+0x0014C098	func_0014C098	drawOverlay	DESC	draws the lesson's part of an overlay	high
+0x0014C2D0	func_0014C2D0	drawTrickMenu	DESC	draws the trick menu: five pictures with the chosen one framed, and the trick's name and buttons	high
+0x0014CF38	func_0014CF38	drawTrick	DESC	draws the keys of the trick at a place	high
+0x0014CFB0	func_0014CFB0	drawPreviewEnd	DESC	draws the end of the preview: the trick's number and name	high
+0x0014D138	func_0014D138	drawPracticeEnd	DESC	draws the trick the player made in the practice	medium
+0x0014D320	func_0014D320	drawLessonEnd	DESC	draws the end of a lesson: the trick and whether it was passed	high
+0x0014D5E0	func_0014D5E0	drawMenu	DESC	draws the menu under the overlay, unless the overlay asks a question of its own	high
+0x0014D6E0	func_0014D6E0	updateMenu	DESC	moves the menu's choice by the buttons pressed, and returns them	high
+0x0014D7D0	func_0014D7D0	clearWorld	DESC	clears the course's scripts and effects and puts the rider back	high
+0x0014D898	func_0014D898	resetPlayer	DESC	puts the player back on the start of his path	high
+0x0014D948	func_0014D948	setPauseChoices	DESC	fills the menu with its four choices	medium
+0x0014DAA8	func_0014DAA8	setupTrickMenu	DESC	fills the menu for the present state of the trick menu	medium
+0x0014ED88	func_0014ED88	getText	DESC	the text with a number, in the game's language	high
+0x0014EEE8	func_0014EEE8	setColour	DESC	sets the colour things are drawn with	high
+0x0014EF18	func_0014EF18	isPerforming	DESC	whether the player performs the lesson's trick now	high
+0x0014EF28	func_0014EF28	isPreviewing	DESC	whether the lesson shows its trick now	high
+0x0014F720	func_0014F720	allocate	DESC	takes a pair out of the pool	high
+0x0014F740	func_0014F740	free	DESC	puts a pair back into the pool	high
+0x0014F760	func_0014F760	getPair	DESC	the pair with a number	high
+0x0014F770	func_0014F770	getIndex	DESC	the number of a pair	high
+0x0014F780	func_0014F780	addLast	DESC	adds an edge at the end of the list	high
+0x0014F7A8	func_0014F7A8	remove	DESC	takes an edge out of the list	high
+0x0014F7E0	func_0014F7E0	swapWithNext	DESC	makes an edge and the one after it change places	high
+0x0014F920	func_0014F920	allocate	DESC	takes a free box number	high
+0x0014F940	func_0014F940	free	DESC	gives a box number back	high
+0x0014FA70	func_0014FA70	addBox	DESC	adds a box: gives it a number, enters its edges and finds what it overlaps	high
+0x0014FB38	func_0014FB38	removeBox	DESC	takes out a box, with its edges and its pairs	high
+0x0014FD80	func_0014FD80	removePair	DESC	takes a pair out of the active ones and frees it	high
+0x0014FDB8	func_0014FDB8	addPair	DESC	takes a new pair and puts it at the end of the active ones	high
+0x0014FE18	func_0014FE18	sortEdges	DESC	sorts the edges along all three axes	high
+0x0014FE68	func_0014FE68	updateBox	DESC	moves a box's edges to their new places on all three axes	high
+0x0014FEC8	func_0014FEC8	sortAxis	DESC	sorts the edges along one axis	high
+0x0014FFC8	func_0014FFC8	updateBoxAxis	DESC	moves a box's two edges to their new places on one axis	high
+0x00150248	func_00150248	changeOverlap	DESC	notes that two boxes start or stop overlapping on an axis, and makes or removes their pair	high
+0x001503B0	func_001503B0	getOverlapIndex	DESC	where the overlap of two boxes is in the table, the smaller number first	high
+0x001503E0	func_001503E0	getOverlap	DESC	the overlap of two boxes	high
+0x00150428	func_00150428	sortPairs	DESC	sorts the active pairs, and every box's own, by the sort numbers of their nodes	high
+0x001506D8	func_001506D8	addPair	DESC	adds a pair to the box's list	high
+0x00150740	func_00150740	removePair	DESC	takes a pair out of the box's list of pairs	high
+0x00150818	func_00150818	setBounds	DESC	sets the corners the box takes its six ends from	high
+0x00150848	func_00150848	sortPairs	DESC	sorts the box's pairs by the sort numbers of the other boxes' nodes	high
+0x00150A80	func_00150A80	addHit	DESC	adds a hit to the rumble, by the speed into the surface	high
+0x00150BE8	func_00150BE8	addAmount	DESC	adds an amount to the rumble, up to 2	high
+0x00150D18	func_00150D18	update	DESC	passes the rumble's level to the pad and lets it fade; off while a replay plays back	high
+0x00153130	func_00153130	updateSpeedScale	DESC	speeds the player up a little by how far behind the rider he is tied to he is; updateTimeWarp of 1 to 1.17	high
+0x00153220	func_00153220	isEventAhead	DESC	whether the path has an event of a type within a distance ahead	high
+0x001532C0	func_0011A798	rumbleOnHit	DESC	shakes the player's pad when he hits a surface, by the speed into it | see 0x11A798	high
+0x00153350	func_0011A7A0	rumble	DESC	shakes the player's pad by an amount | see 0x11A7A0	high
+0x00154580	func_00154580	loadTrickDefs	DESC	loads the tutorial's trick file, data/tutorial/trickdef.dat	high
+0x001545B8	func_001545B8	unloadTrickDefs	DESC	marks the tutorial's trick file as not loaded	high
+0x001545C8	func_001545C8	setTrickDef	DESC	changes a trick of the tutorial's trick file and saves the file	high
+0x00154638	func_00154638	getTrickDef	DESC	a trick of the tutorial's trick file, to read	high
+0x00154660	func_00154660	getTrickDefToEdit	DESC	a trick of the tutorial's trick file, to change	high
+0x00154688	func_00154688	setTrick	DESC	sets which trick is shown and measures its width	high
+0x001546C8	func_001546C8	getTrickKeysText	DESC	writes how a trick is done, with a character for each button	high
+0x00154B18	func_00154B18	draw	DESC	draws the keys of the trick, centred on x	high
+0x00154D60	func_001550E0	drawIcon	DESC	draws the picture of a key and moves x on	high
+0x00154E20	func_00154E20	getWidth	DESC	how wide the trick is drawn; 0 in the base class cTrickInfo | the placeholder is shared: cGameTrickInfo 0x154E20 and cTrickInfo 0x1550D0	high
+0x00155040	func_00155040	setPictureScaled	DESC	draws or places an overlay record with its scale times the given ones; func_001FC178 has no name yet	medium
+0x001550C8	func_00154B18	draw	DESC	draws the keys of the trick; nothing in the base class	high
+0x001550D0	func_00154E20	getWidth	DESC	how wide the trick is drawn; 0 in the base class cTrickInfo | see 0x154E20	high
+0x001550E0	func_001550E0	drawIcon	DESC	draws the picture of a key; nothing in the base class	high
+0x001550E8	func_001550E8	startDraw	DESC	called before a trick is drawn; empty	medium
+0x001550F0	func_001550F0	setFont	DESC	sets the font the trick is drawn with	high
+0x00155538	func_00155538	getShownTrickName	DESC	the name of the trick on show, if there is one, and whether it is a repeat; looks for an event of type 7 or 8	high
+0x00155588	func_00155588	getTrickGrade	DESC	grades the points of the trick being made from 0, the best, to 5 | by the thresholds of the rider's roster entry (0x74)	high
+0x00155BB8	func_00155BB8	addTimeBonus	DESC	shows the seconds a time icon gives and counts the icon; counts 1, 5 and 10 apart	high
+0x00155CA0	func_00155CA0	showLapsLeft	DESC	shows how many laps are left when it is at least two; called with 0x114 at the lap event	high
+0x00155DC8	func_00155DC8	addSpeed	DESC	adds a speed to the sum and count the average speed comes from; 0x68 += speed * 0.036 (km/h), 0x6C += 1	high
+0x00156050	func_00156050	setGrabPower	DESC	picks the power a held grab earns each tick, by its animation; sets 0x2C, which update adds while the grab is held	high
+0x00156898	func_00156898	start	DESC	sets the flag once	medium
+0x001568B0	func_001568B0	getComboPoints	DESC	the points for this many tricks in a row	high
+0x00156900	func_00156900	getComboCount	DESC	how many tricks in a row these points stand for	high
+0x00156968	func_00156968	getAirTimeBonus	DESC	the bonus for a time in the air, 1000 points for each second from the fourth	high
+0x00157198	func_00157198	roundToHalfTurn	DESC	the angle rounded to the nearest half turn; the PSP build has it as the free function gRound180, here it is called with this	high
+0x00157978	func_00157978	getTrickName	DESC	the name of the last trick; returns the text at 0x250 that addTrick writes	high
+0x001579E0	func_001579E0	checkTrickGoals	DESC	checks the trick against the lesson's, or against the rider's list of tricks to do	high
+0x00157C18	func_00157C18	isSameTrick	DESC	whether two tricks are the same for a lesson; rail, takeoff, land, orient and toLate don't count	high
+0x00157C50	func_00157C50	isLeading	DESC	whether his view leads and no rider is ahead	medium
+0x00157D68	func_00157D68	purge	DESC	frees the bank's memory	high
+0x00157DA0	func_00157DA0	init	DESC	takes memory for animations of this size	high
+0x00157E68	func_00157E68	allocate	DESC	gives the next block of the bank, rounded up to 128 bytes	high
+0x00157EA8	func_00157EA8	reset	DESC	makes the whole bank free again	high
+0x00157ED8	func_00157ED8	getValue	DESC	the track's value at a time	high
+0x00158030	func_00158030	getSegmentValue	DESC	the value of one segment of a track at a time	high
+0x001586C0	func_001586C0	getPosition	DESC	where the first joint of an animation is at its start	high
+0x00158798	func_00158798	getMarkTime	DESC	when a mark of an animation comes, as a share of its length	high
+0x001587E8	func_001587E8	getSoundMark	DESC	the frame of a sound mark, -1 if there is none	high
+0x00158818	func_00158818	setSoundMark	DESC	sets one of the sounds or marks of an animation, -1 for none	high
+0x00158868	func_00158868	createAnim	DESC	makes the object that plays an animation of the bank	high
+0x00158908	func_00158908	load	DESC	loads the bank's file and unpacks it	high
+0x001589B8	func_001589B8	startLoad	DESC	asks for the bank's file	high
+0x00158A30	func_00158A30	updateLoad	DESC	whether the bank's file is there; unpacks it when it has come	high
+0x00158AF0	func_00158AF0	reset	DESC	forgets the bank's data	high
+0x00158B10	func_00158B10	mapNames	DESC	enters the bank's animations in the table of keys, by the hash of their names	high
+0x00158C10	func_00158C10	setData	DESC	finds the parts of a loaded bank	high
+0x00158CC8	func_00158CC8	purge	DESC	frees the animations' memory	high
+0x00158D18	func_00158D18	init	DESC	takes memory for the animations of all banks	high
+0x00158D68	func_00158D68	getKey	DESC	the bank and the number of an animation	high
+0x00158DC0	func_00158DC0	createAnim	DESC	makes the object that plays an animation, with one for each of its parts	high
+0x00158EA0	func_00158EA0	loadMode	DESC	loads the banks a part of the game needs, at once or in the background	high
+0x00158FC0	func_00158FC0	isLoaded	DESC	whether every bank asked for has been loaded	high
+0x00159070	func_00159070	reset	DESC	forgets every bank	high
+0x00159140	func_00159140	loadRiderBank	DESC	loads the animation bank 4	medium
+0x00159150	func_00159150	loadRace	DESC	loads the banks a race needs, by its riders	high
+0x00159730	func_00159730	loadRaceBanks	DESC	loads the animations of a race	high
+0x00159738	func_00159738	loadBank	DESC	loads a bank, at once or in the background	high
+0x001597D0	func_001597D0	mapNames	DESC	enters the animations of every bank in the table of keys	high
+0x001598E8	func_001598E8	setData	DESC	points the animation at its frames and tracks; one with parts has none of its own	high
+0x00159910	func_00159910	setupTracks	DESC	finds the track of each joint's values	high
+0x00159A80	func_00159A80	destroy	DESC	deletes the animation and its parts	high
+0x00159B50	func_00159B50	reset	DESC	forgets the sequence's animations	high
+0x00159BA8	func_00159BA8	setAnimation	DESC	puts an animation in a slot without looking at the old one	medium
+0x00159BB8	func_00159BB8	setAnimID	DESC	puts an animation in a slot, unless it is there already	high
+0x00159D88	func_00159D88	fadeOut	DESC	makes the sequence fade out in a number of frames, or in those it has left	high
+0x00159E38	func_00159E38	fadeIn	DESC	makes the sequence fade in in a number of frames	high
+0x00159E80	func_00159E80	getProgress	DESC	how much of the sequence has played, from 0 to 1	high
+0x0015A030	func_0015A030	updateFrames	DESC	moves the sequence on and notes the marks and sounds it passes	high
+0x0015A330	func_0015A330	setFadeOutFrame	DESC	sets where before its end the sequence starts to fade out; 0 is never	high
+0x0015A600	func_0015A600	fadeOutAll	DESC	makes every sequence of the list fade out	high
+0x0015A658	func_0015A658	changeHeadingOffset	DESC	turns every sequence of the list by an angle	high
+0x0015A690	func_0015A690	setIsFlipped	DESC	sets the mirror flag of every sequence of the list	high
+0x0015A6C8	func_0015A6C8	getSequence	DESC	the list's sequence with this id	high
+0x0015A700	func_0015A700	newSequence	DESC	makes a sequence	high
+0x0015A760	func_0015A760	clearWaiting	DESC	clears a mark of every sequence in the list	medium
+0x0015A798	func_0015A798	writeToReplayFrame	DESC	writes every sequence of the list to the replay	high
+0x0015A818	func_0015A818	readFromReplayFrame	DESC	reads the sequences of the list from the replay	high
+0x0015AAE8	func_0015AAE8	isEventJustSet	DESC	whether the sequence passed a mark in this frame	high
+0x0015AAF8	func_0015AAF8	isEventSet	DESC	whether the sequence has passed a mark	high
+0x0015AEC0	func_0015AEC0	initAnimMap	DESC	fills the tables that say which animation plays for each animation id	high
+0x0015EF98	func_0015EF98	stopKind	DESC	ends every sequence whose animation is of this kind	high
+0x0015F060	func_0015F060	startSequence	DESC	sets a sequence up for an animation id and adds it to its layer | the work of SSX 3's cRiderAnimBase::onInput, other arguments	high
+0x0015FA40	func_0015FA40	getCurrentAnimPosition	DESC	where the current animation of a layer starts, scaled to the rider	high
+0x0015FB08	func_0015FB08	getAnimMark	DESC	the first mark of an animation, -1 if it has none	high
+0x0015FBB8	func_0015FBB8	setAnimMark	DESC	sets the first mark of an animation; -1 clears them all	high
+0x0015FDE0	func_0015FDE0	getCurrentAnimMarkTime	DESC	when a mark of the layer's current animation comes, as a share of its length	high
+0x0015FEC8	func_0015FEC8	getCurrentAnimDuration	DESC	how many seconds the layer's current animation lasts	high
+0x0015FFB8	func_0015FFB8	isCurrentAnimEventSet	DESC	whether the layer's current animation has passed a mark | SSX 3 asks the sequence itself: cAnimSequence::isEventSet	high
+0x00160008	func_00160008	isCurrentAnimEventJustSet	DESC	whether the layer's current animation passed a mark in this frame | SSX 3 asks the sequence itself: cAnimSequence::isEventJustSet	high
+0x00160140	func_00160140	updateProgress	DESC	shows the frame of the one animation that fits how far he is	medium
+0x001601D0	func_001601D0	updateDirection	DESC	blends two animations by the direction of the stick	medium
+0x001605A0	func_001605A0	updateWind	DESC	blends two animations by how far he has wound up	medium
+0x00161300	func_00161300	updateReversed	DESC	shows the frame of the animation backwards by the blend	medium
+0x00161348	func_00161348	updatePlain	DESC	moves the animation on by the time	high
+0x00161360	func_00161360	playStand	DESC	ends the sequence and plays animation 0x202	medium
+0x00161720	func_00161720	compareUnknown8	DESC	the order of two entries by the member at 0x8, for a sort	medium
+0x001617A0	func_001617A0	init	DESC	makes the aggression manager and gives everything that is saved its starting values	high
+0x00161838	func_00161838	resetRivalRace	DESC	goes back to the first rival race	high
+0x00161840	func_00161840	startEvent	DESC	goes back to the first heat and clears what each player has just earned	medium
+0x001618A0	func_001618A0	isLastCourse	DESC	whether the course is the last one of its kind of race	high
+0x00161900	func_00161900	isSlotUsed	DESC	whether a player is in the slot	high
+0x00161928	func_00161928	takeSoundOptions	DESC	copies the sound's volumes and speaker mode into the options; whether anything has changed since the save	high
+0x00161A98	func_00161A98	applyOptions	DESC	gives the sound the volumes and speaker mode of the options	high
+0x00161B40	func_00161B40	resetOptions	DESC	gives everything that is saved its starting values	high
+0x00163358	func_00163358	resetPlayerNames	DESC	names the four players by number, in the game's language	high
+0x00163468	func_00163468	getRecords	DESC	one of a course's three tables of bests	high
+0x001634C0	func_001634C0	getRankName	DESC	the name of a rank, from 0 for the highest to 9	high
+0x001635B0	func_001635B0	getHeat	DESC	the heat of the race, the low half of the roster's member at 0x330	high
+0x001635B8	func_001635B8	setupSlot	DESC	puts a player with a rider in a slot	high
+0x001637D0	func_001637D0	clearSlot	DESC	empties a player's slot	high
+0x001637F8	func_001637F8	saveRecords	DESC	copies each rider's record from the slot of the first player who uses him to the saved ones	high
+0x00163980	func_00163980	setupRoster	DESC	makes the roster for the race, and keeps the players' slots as they are now	high
+0x00163AA8	func_00163AA8	startRace	DESC	only makes the roster	medium
+0x00163AB0	func_00163AB0	finishRace	DESC	decides what comes after a race: the next heat or the menus	medium
+0x00163B10	func_00163B10	hasOutfit	DESC	whether a bit of the record's member at 0xC is set	medium
+0x00163B38	func_00163B38	isCourseInMode	DESC	whether the present mode's mask has a bit	medium
+0x00163BB8	func_00163BB8	isCourseOpen	DESC	whether a course can be chosen in a mode	high
+0x00163CC0	func_00163CC0	isThisCourseOpen	DESC	whether the present course can be chosen in a race or a showoff	high
+0x00163D30	func_00163D30	hasBoard	DESC	whether the player's rider has a board	high
+0x00163D98	func_00163D98	hasOutfitUnlocked	DESC	whether the player's rider has a bit of the member at 0x5C	medium
+0x00163E00	func_00163E00	isSingleEvent	DESC	whether the mode is none of race, showoff and practice	high
+0x00163E28	func_00163E28	getMedal	DESC	the player's medal for a course in a race or a showoff, 3 for none	high
+0x00163E70	func_00163E70	resetRider	DESC	gives the player's rider his starting values and record again	high
+0x00163F10	func_00163F10	setReplayName	DESC	sets the name at 0x3714	medium
+0x00163F88	func_00163F88	countNew	DESC	how many bits of the slot's member at 0x10 are set, what the player has just earned	high
+0x00163FE8	func_00163FE8	getProgress	DESC	the saved progress of the player's rider	high
+0x00164020	func_00164020	isPageComplete	DESC	whether every entry of a page of the book is done	high
+0x00164060	func_00164060	countCompletePages	DESC	the first page of the book that isn't complete	high
+0x001640A8	func_001640A8	getPage	DESC	which page of the book an entry is on	high
+0x00164108	func_00164108	getPageSize	DESC	how many entries a page of the book has: five	high
+0x00164110	func_00164110	getFirstOfPage	DESC	the first entry of a page of the book	high
+0x00164178	func_00164178	countDoneOnPage	DESC	how many entries of a page are done	high
+0x001641F8	func_001641F8	getFirstNotDone	DESC	the first of the book's 30 entries that isn't done, -1 if all are	high
+0x00164258	func_00164258	isDone	DESC	whether an entry of the book is done, now or before	high
+0x00164288	func_00164288	countPlayers	DESC	how many players have a rider	high
+0x00164330	func_00164330	getRiderId	DESC	the player's rider	high
+0x00164368	func_00164368	getPoints	DESC	how many stat points the player has left	high
+0x00164398	func_00164398	raiseStat	DESC	spends a point on a stat, if there is one and the stat can go up	high
+0x001644E8	func_001644E8	lowerStat	DESC	takes a point back from a stat, down to what it was	high
+0x00164638	func_00164638	getStats	DESC	the player's stats with his own board	high
+0x001646B0	func_001646B0	getStatsWithBoard	DESC	the player's stats with another board	high
+0x00164730	func_00164730	getRankTextId	DESC	the number of the text for the player's rank	high
+0x00164808	func_00164808	getRankText	DESC	the name of the player's rank	high
+0x00164840	func_00164840	getRank	DESC	the player's rank, from 0 for the highest to 9	high
+0x00164918	func_00164918	getPlayerName	DESC	the player's name	high
+0x00164950	func_00164950	setSlotId	DESC	sets which player is in a slot	high
+0x00164968	func_00164968	setPlayerName	DESC	changes the player's name, also in the roster; an empty one changes nothing	high
+0x00164DC0	func_00164DC0	getOutfit	DESC	the player's choice at 0xC; the roster's setup reads the rider's file tables with it	medium
+0x00164DF8	func_00164DF8	setOutfit	DESC	sets the player's choice at 0xC	medium
+0x00164E40	func_00164E40	getBoard	DESC	the player's board	high
+0x00164E78	func_00164E78	setBoard	DESC	sets the player's board	high
+0x00164FC0	func_00164FC0	endRace	DESC	ends a race: enters the players' riders in the course's tables of bests	high
+0x00165400	func_00165400	clearNew	DESC	forgets what the player has just earned	high
+0x00165468	func_00165468	fillStats	DESC	works out a player's four stats with a board	high
+0x00165558	func_00165558	setupEvent	DESC	makes the roster for the present mode	high
+0x00165660	func_00165660	resetRecord	DESC	gives a rider's record the values he starts with	high
+0x00165688	func_00165688	setupSingle	DESC	fills the roster with the first player alone	high
+0x00165778	func_00165778	setupPractice	DESC	fills the roster with the first player alone, with middling stats and the first board	high
+0x00165A40	func_00165A40	setupDemo	DESC	fills the roster with six riders of the computer in random order	medium
+0x00165B98	func_00165B98	setupComputers	DESC	fills the roster with as many riders of the computer as the options ask for	high
+0x00165CF0	func_00165CF0	setupRace	DESC	fills the roster for a race: the players' riders, their rivals and others, in a random order	high
+0x00166450	func_00166450	setupVersusFull	DESC	as setupVersus, and sets the riders' member at 0x70 to 1	medium
+0x001664B0	func_001664B0	setupVersus	DESC	fills the roster with the players' riders alone	high
+0x001664E8	func_001664E8	getLastRider	DESC	the rider the player had when the roster was last made, -1 for another player and 12 for none	high
+0x00166550	func_00166550	findSlot	DESC	the slot a player is in, or -1	high
+0x00166580	func_00166580	getSlotId	DESC	which player is in a slot	high
+0x00166598	func_00166598	findEntry	DESC	the roster entry of the player in a slot, or -1	high
+0x00166600	func_00166600	resetProgress	DESC	gives a rider's record and progress their starting values	high
+0x00166800	func_00166800	allocReplayFile	DESC	takes memory for a replay file that is to be read	high
+0x00166840	func_00166840	freeReplayFile	DESC	frees the replay file that was read	high
+0x00166870	func_00166870	useReplayRoster	DESC	takes the roster of the replay file that was read	high
+0x001668A0	func_001668A0	loadReplay	DESC	loads the replay from the file that was read, and frees the file	high
+0x001668F0	func_001668F0	init	DESC	sets up a course's table of bests with random riders and no values	high
+0x00166968	func_00166968	insertRecord	DESC	puts an entry in its place in a table of bests; returns where, or 0 if it isn't good enough	high
+0x00166A58	func_00166A58	setupStatPoints	DESC	gives each pad's rider his points, his stats and what these can be raised to	high
+0x00166C70	func_00166C70	resetRiderRecords	DESC	resets three values of every rider's records	medium
+0x00166CB0	func_00166CB0	updateRiderRecords	DESC	keeps a rider's bests, and the course each was made on	high
+0x00166FA0	func_00166FA0	setLowestValue	DESC	keeps a rider's lowest value on a course	medium
+0x00166FE0	func_00166FE0	setHighestValue	DESC	keeps a rider's highest value on a course	medium
+0x00167060	func_00167060	setSinglePad	DESC	empties all slots and gives the first one this pad	high
+0x00167208	func_00167208	initRelations	DESC	sets how the twelve riders get on with each other at the start	high
+0x00167DA0	func_00167DA0	getStartAggression	DESC	the relation value at 0x4, the start and lowest value of the entry's own	medium
+0x00167E00	func_00167E00	getRelation	DESC	what kind of relation a rider has with another: 1 or 2 for a special one	high
+0x00167EA0	func_00167EA0	setupRoster	DESC	fills in how each rider of the roster gets on with the others	high
+0x001686A8	func_001686A8	reset	DESC	forgets the chosen records, their views and the other riders	high
+0x00168720	func_00168720	choosePreRace	DESC	chooses the records of the first three slots for a race, before the other riders are known	medium
+0x001687F0	func_001687F0	getScore	DESC	how well a rule fits the race, -1 if it doesn't	high
+0x001688F0	func_001688F0	getScoreWithRivals	DESC	how well a rule fits the race and its other riders, -1 if it doesn't	high
+0x001689E0	func_001689E0	takeRivals	DESC	takes over the other riders a rule asks for	high
+0x00168A18	func_00168A18	chooseRecord	DESC	picks one of the rules that fit the race best for a slot, and takes its other riders	high
+0x00168B80	func_00168B80	getRivals	DESC	the other riders the chosen rules ask for	high
+0x001691F0	func_001691F0	chooseRecordWithRivals	DESC	picks one of the rules that fit the race and its other riders best for a slot	high
+0x00169378	func_00169378	setupRoster	DESC	writes the chosen records' views and parts to the roster	high
+0x00169688	func_00169688	reset	DESC	forgets the modes	high
+0x00169698	func_00169698	setup	DESC	takes the parts from the roster and lists the animations they need, each once	high
+0x00169948	func_00169948	getAnimations	DESC	the animations the parts need, and how many	high
+0x001699A0	func_001699A0	setMode	DESC	sets the mode and lists the sounds of its parts, the earliest first	high
+0x00169B60	func_00169B60	getSounds	DESC	the sounds of the mode's parts, and how many	high
+0x00169BB8	func_00169BB8	getViewName	DESC	the name of the mode's view	high
+0x00169BE8	func_00169BE8	playSequence	DESC	starts the sequence of the mode's part that the rider plays	high
+0x0016A998	func_0016A998	toggleFlag	DESC	flips a flag and clears the others; the table has only one	medium
+0x0016A9D8	func_0016A9D8	setupPlayer	DESC	fills a roster entry for a player	high
+0x0016AE68	func_0016AE68	setupComputer	DESC	fills a roster entry for a rider of the computer, with a random outfit and board	high
+0x0016B298	func_0016B298	averageStats	DESC	makes the four shown stats, each the average of some of the rider's values	high
+0x0016B9A0	func_0016B9A0	getRaceVenue	DESC	the venue at a place in the order of the races	high
+0x0016B9C8	func_0016B9C8	getShowoffVenue	DESC	the venue at a place in the order of the showoffs	high
+0x0016B9F0	func_0016B9F0	getVenue	DESC	the venue at a place in the list of all venues	high
+0x0016BA18	func_0016BA18	findRaceOrder	DESC	the race order's entry for a venue, and its place	high
+0x0016BA60	func_0016BA60	findShowoffOrder	DESC	the showoff order's entry for a venue, and its place	high
+0x0016BAA8	func_0016BAA8	getShowoffMedal	DESC	the medal for a score on a course: 0 gold, 1 silver, 2 bronze, 3 none	high
+0x0016BB58	func_0016BB58	getRaceMedal	DESC	the medal for a finishing place: 0 gold, 1 silver, 2 bronze, 3 none	high
+0x0016BBA0	func_0016BBA0	init	DESC	points at the player's slot, the options, the roster and the results	high
+0x0016BBD0	func_0016BBD0	isLastCourse	DESC	whether the course is the last one of its kind of race	high
+0x0016BC50	func_0016BC50	setup	DESC	clears the values and sets up the race or the showoff by the mode	high
+0x0016BCA0	func_0016BCA0	resetRivalRace	DESC	goes back to the first rival race	high
+0x0016BCB0	func_0016BCB0	finishRace	DESC	keeps the medal and gives the prizes after a race	medium
+0x0016C008	func_0016C008	setupRelations	DESC	fills in how each rider of the roster gets on with the others, with the values kept from the last heat	high
+0x0016C228	func_0016C228	keepRelations	DESC	keeps how each rider feels about the player at the end of a race	high
+0x0016C328	func_0016C328	saveRelations	DESC	writes the kept relations to the player's save slot	high
+0x0016C3B0	func_0016C3B0	nextRace	DESC	goes to the next heat when the player got through, otherwise back to the first	high
+0x0016C420	func_0016C420	addPrizes	DESC	gives the prizes for a medal and for what is complete now	high
+0x0016CFD8	func_0016CFD8	setupEntry	DESC	fills a roster entry: the player's own or a rival's	high
+0x0016D0B0	func_0016D0B0	checkQualified	DESC	whether the player got into the next heat, with a head start by his place; notes the riders who did not	high
+0x0016D1F8	func_0016D1F8	changeRelations	DESC	adds an amount to the first value of every relation of the slot	medium
+0x0016D230	func_0016D230	setupShowoff	DESC	sets the roster up for a showoff, with the player alone	high
+0x0016D300	func_0016D300	setupRace	DESC	sets the roster up for a race, with rivals for the heat	high
+0x0016DA10	func_0016DA10	start	DESC	starts the first animation of a rider in the scene, at a place if there is one	high
+0x0016DAA8	func_0016DAA8	update	DESC	goes to the next animation when one has ended, and starts again after the last	high
+0x0016DB88	func_0016DB88	isDone	DESC	whether the rider's animation has ended	high
+0x0016DDA8	func_0016DDA8	getPosition	DESC	the part of the camera that says where it stands	high
+0x0016DDB8	func_0016DDB8	getLook	DESC	the part of the camera that says what it looks at	high
+0x0016DF80	func_0016DF80	getHash	DESC	the hash of a name in a camera file	high
+0x0016DFD0	func_0016DFD0	getAddress	DESC	the address of an offset in a camera file	high
+0x0016DFE0	func_0016DFE0	findNodeByOtherHash	DESC	finds a node of a camera file's tree by its second hash	high
+0x0016E098	func_0016E098	findNode	DESC	finds a node of a camera file's tree by its name	high
+0x0016E168	func_0016E168	findByOtherHash	DESC	looks a name up in a camera file's tree by its second hash	high
+0x0016E1D8	func_0016E1D8	findByName	DESC	looks a name up in a camera file's tree	high
+0x0016E248	func_0016E248	findRecord	DESC	finds a record of a camera file by its kind and name	high
+0x0016E318	func_0016E318	findRecordOfNode	DESC	finds a record of a camera file by its name among those of one node	high
+0x0016E408	func_0016E408	getFirstRecord	DESC	the first record of a kind in a camera file	high
+0x0016E468	func_0016E468	getNextRecord	DESC	the record after this one of the same kind in a camera file	high
+0x0016E4C0	func_0016E4C0	loadCameraFile	DESC	loads a camera file (.cml) if there is one	high
+0x0016E518	func_0016E518	find	DESC	finds a record by name in the three camera files	high
+0x0016E588	func_0016E588	findOfNode	DESC	finds a record by name and node in the three camera files, or by its name alone	high
+0x0016E8F0	func_0016E8F0	setValues	DESC	sets the members at 0xB8 and 0xC4 of the camera's position	medium
+0x0016E900	func_0016E900	placeShot	DESC	places the shot's camera: behind the target it follows, or where the file says	high
+0x0016FB08	func_0016FB08	pushOffGround	DESC	moves a camera off the ground or wall it is too near to	high
+0x0016FE60	func_0016FE60	keepInView	DESC	moves a camera so that the course isn't between it and its target	high
+0x001703A0	func_001703A0	setPosition	DESC	sets where the camera stands	high
+0x001704B0	func_001704B0	hermite	DESC	a cubic between two values with a slope at each	high
+0x00170510	func_00170510	start	DESC	puts the path at its first camera	high
+0x00170610	func_00170610	getPosition	DESC	the position between two cameras of the path	high
+0x001708E8	func_001708E8	getShot	DESC	the shot between two cameras of the path: position, angles and field of view	high
+0x00170CA8	func_00170CA8	update	DESC	moves along the path by a frame's distance and returns the shot there	high
+0x00171500	func_00171500	isInState	DESC	whether the region's target is in the state the region is for	high
+0x00171610	func_00171610	isInside	DESC	whether the region's target is inside it, and in the state it is for	high
+0x00171E28	func_00171E28	check	DESC	whether the target has come into the region, has left it or is inside, by the kind asked for	high
+0x00172100	func_00172100	getActorPosition	DESC	where one of the scene's riders stands, and which way he faces	high
+0x001722E8	func_001722E8	aimShot	DESC	turns the shot to what the camera looks at	high
+0x001730C0	func_001730C0	setOffset	DESC	sets the four values from 0x14 on of what the camera looks at	medium
+0x001731F8	func_001731F8	updatePosition	DESC	takes the rider's position and speed; the target has no direction	high
+0x00173270	func_00173270	update	DESC	follows the rider: position, speed and the direction he goes in, smoothed	high
+0x001739F0	func_001739F0	setAtStart	DESC	puts the view at the start of the course's first path	high
+0x00173A60	func_00173A60	resetAll	DESC	restarts this player's view, or the shared one if there is one	medium
+0x00173A88	func_00173A88	resetToDefault	DESC	resets the camera, with the second of the player's views	high
+0x00173A98	func_00173A98	reset	DESC	resets the camera and keeps the view the player chose	high
+0x00173C18	func_00173C18	getSharedShot	DESC	the shot to draw with, the shared camera's if that is in use	high
+0x00173C48	func_00173C48	getShot	DESC	this camera's own shot	high
+0x00173C50	func_00173C50	setRider	DESC	sets the targets up for a rider: himself, the others and those before and after him	high
+0x00173E08	func_00173E08	getViewNumber	DESC	the number of the present view among the player's four	high
+0x00173E70	func_00173E70	changeView	DESC	goes to the next or the previous of the player's four views	high
+0x00173EB0	func_00173EB0	setView	DESC	goes to one of the player's four views	high
+0x00173EB8	func_00173EB8	applyView	DESC	goes to the mode of the view the player chose	high
+0x00173F60	func_00173F60	getTargetRider	DESC	the number of a target's rider	high
+0x00174008	func_00174008	getRider	DESC	the rider the camera follows	high
+0x00174010	func_00174010	updateTargets	DESC	keeps the targets of the last frame and makes the targets follow their riders	high
+0x001741D0	func_001741D0	angleDifference	DESC	the difference of two angles, within half a turn	high
+0x00174238	func_00174238	moveView	DESC	moves the view towards where the camera wants it, or puts it there	high
+0x00174888	func_00174888	updateCamera	DESC	works out where a camera wants the view, and moves the view	high
+0x00174B38	func_00174B38	updateFade	DESC	works out how dark the view is during a fade	high
+0x00174C30	func_00174C30	startFade	DESC	starts the view's fade from dark	high
+0x00174C48	func_00174C48	startBlack	DESC	keeps the view dark for ten frames	high
+0x00174C58	func_00174C58	finishView	DESC	takes over the camera's value at 0x168 and updates the fade	medium
+0x00174C70	func_00174C70	useCameraIfFree	DESC	uses a camera unless a script or a path has the view	high
+0x00174C98	func_00174C98	useCamera	DESC	uses a camera for this frame	high
+0x00174D28	func_00174D28	blendCameras	DESC	moves the view from one camera to another	high
+0x00175450	func_00175450	blendValues	DESC	moves the view between two cameras by blending their values, round either side	high
+0x00175A08	func_00175A08	blendTimed	DESC	moves the view from one camera to another between two times, with one of four curves	high
+0x00175BA0	func_00175BA0	startPath	DESC	starts a path of cameras	high
+0x00175C70	func_00175C70	stopPath	DESC	stops the path of cameras	high
+0x00175CB0	func_00175CB0	updatePath	DESC	moves the view along the path of cameras, and stops at its end	high
+0x00175DE0	func_00175DE0	startScript	DESC	starts a script of the camera	high
+0x00175E88	func_00175E88	setScript	DESC	puts a script at its first cue	high
+0x00175EB8	func_00175EB8	stopScript	DESC	stops the script, its scene and its path	high
+0x00175F50	func_00175F50	updateScript	DESC	moves the script on by a frame and does what its cues say	high
+0x00176720	func_00176720	findLeaders	DESC	finds the riders in the first two places, and those before and after the first in the list	high
+0x00176850	func_00176850	startScene	DESC	starts a scene: finds the riders for its actors and gives each an animation and a place	high
+0x00176F38	func_00176F38	stopScene	DESC	stops the scene and its riders' animations	high
+0x00177020	func_00177020	updateScene	DESC	moves the animations of the scene's riders on	high
+0x00177078	func_00177078	update	DESC	moves the camera on by a frame: its targets, regions, script and view	high
+0x00177640	func_00177640	changeMode	DESC	goes to the next or the previous mode the player can choose	high
+0x001776D0	func_001776D0	setMode	DESC	sets the mode; a new one starts at once	high
+0x001776F0	func_001776F0	setLookBack	DESC	turns mode 3 on, or goes back to the mode before it	medium
+0x00177758	func_00177758	setCameraValues	DESC	sets two values of the camera in use	medium
+0x001777D0	func_001777D0	stageAreaToWorld	DESC	takes a position from the start or finish area's frame to the course's	high
+0x001779B8	func_001779B8	worldToStageArea	DESC	takes a position from the course's frame to the start or finish area's	high
+0x00177DB0	func_00177DB0	restartView	DESC	makes the view start anew instead of moving smoothly	high
+0x00177DD0	func_00177DD0	getMode	DESC	the present mode	high
+0x00178310	func_00178310	getCommonName	DESC	the name of the camera data file for all tracks	high
+0x00178320	func_00178320	getScriptsName	DESC	the name of the camera scripts file	high
+0x00178330	func_00178330	getTrackName	DESC	the name of the current track's camera data	high
+0x001783E8	func_001783E8	loadCameraFiles	DESC	loads the camera data of the track, the common one and the scripts	high
+0x001785C0	func_001785C0	startReplayCamera	DESC	turns the replay camera on for a rider, or off	high
+0x00178680	func_00178680	nextReplayCamera	DESC	goes on to the next mode of the replay camera	high
+0x001786C0	func_001786C0	getReplayCameraMode	DESC	the mode of the replay camera	high
+0x001786D0	func_001786D0	setReplayCameraMode	DESC	sets the mode of the replay camera and starts from that mode's place	high
+0x00178968	func_00178968	getReplayCamera	DESC	the angles, the distance, the zoom and the rider of the replay camera	high
+0x00178A28	func_00178A28	setReplayCamera	DESC	sets the angles, the distance, the zoom and the rider of the replay camera within their limits	high
+0x00178BE8	func_00178BE8	moveReplayCamera	DESC	turns, moves or zooms the replay camera by a command	high
+0x00178F20	func_00178F20	getReplayCameraRider	DESC	the rider the replay camera follows	high
+0x00178F30	func_00178F30	getReplayView	DESC	the camera of the replay	high
+0x00178F40	func_00178F40	isReplayCameraOn	DESC	whether the replay camera is on	high
+0x00179238	func_00179238	setDefaults	DESC	sets up the default controls on a pad	high
+0x00179758	func_00179758	isExact	DESC	whether the buttons held are exactly an entry's	high
+0x00179780	func_00179780	isAny	DESC	whether any of an entry's buttons is held	high
+0x001797A8	func_001797A8	isExactPressed	DESC	whether the buttons that just went down are exactly an entry's	high
+0x001797D0	func_001797D0	isAnyPressed	DESC	whether any of an entry's buttons just went down	high
+0x001797F8	func_001797F8	getAxis	DESC	the value of an axis entry	high
+0x00179818	func_00179818	setButtons	DESC	sets an entry's buttons, and the others that must be up	high
+0x00179838	func_00179838	setAxis	DESC	sets an axis entry's inputs, and whether it is inverted	high
+0x00179860	func_00179860	checkExact	DESC	whether the buttons held are exactly an entry's	high
+0x00179890	func_00179890	checkAny	DESC	whether any of an entry's buttons is held	high
+0x001798C8	func_001798C8	checkExactPressed	DESC	whether the buttons that just went down are exactly an entry's	high
+0x00179900	func_00179900	checkAnyPressed	DESC	whether any of an entry's buttons just went down	high
+0x00179940	func_00179940	readAxis	DESC	the value of an axis entry, 0 inside the dead zone or when it points the wrong way	high
+0x00179A88	func_00179A88	loadFile	DESC	loads a button map file, data/config/btnmap%d.dat	high
+0x00179B18	func_00179B18	parse	DESC	reads the three lists of a button map	high
+0x00179D98	func_00179D98	findEntry	DESC	skips to a list by its name and past its opening bracket; whether it was found	high
+0x00179E60	func_00179E60	parseButtons	DESC	turns a list of button names into their mask	high
+0x00179FB0	func_00179FB0	addExact	DESC	adds an entry to the list IS_BOOL	medium
+0x0017A038	func_0017A038	addGrab	DESC	adds an entry to the list IS_BOOLGRAB	medium
+0x0017A0A0	func_0017A0A0	addAnalog	DESC	adds an entry to the list IS_ANALOG	high
+0x0017A148	func_0017A148	skipSpace	DESC	skips the white space at the read position; whether any text is left	high
+0x0017A1A8	func_0017A1A8	isAtEnd	DESC	whether the text is at the end of a list or has run out; moves past the end of the list	high
+0x0017A208	func_0017A208	nextLine	DESC	moves to the start of the next line; whether any text is left	high
+0x0017A290	func_0017A290	getMap	DESC	copies the buttons and axes out	high
+0x0017A2F8	func_0017A2F8	setMap	DESC	copies the buttons and axes in	high
+0x0017A368	func_0017A368	getButtons	DESC	an entry's buttons	high
+0x0017A378	func_0017A378	getPad	DESC	the pad the controls are on	high
+0x0017A380	func_0017A380	clearKey	DESC	forgets the pad's present key	high
+0x0017A390	func_0017A390	getKey	DESC	the pad's present key	high
+0x0017A840	func_0017A840	findKey	DESC	the first key pressed on any pad, and which pad	high
+0x0017A898	func_0017A898	getKey	DESC	a pad's present key	high
+0x0017A958	func_0017A958	updateKey	DESC	turns the buttons held into a key that repeats while it is held	high
+0x0017AA58	func_0017AA58	setSmallMotor	DESC	runs the pad's small motor for a number of frames	high
+0x0017AA60	func_0017AA60	setLargeMotor	DESC	runs the pad's large motor for a number of frames	high
+0x0017AA68	func_0017AA68	hasPressure	DESC	whether the pad says how hard this button is pressed	high
+0x0017AA70	func_0017AA70	getPressure	DESC	how hard a button is pressed, from 0 to 1	high
+0x0017AA80	func_0017AA80	setState	DESC	copies the buttons and sticks in	high
+0x0017AA88	func_0017AA88	getState	DESC	copies the buttons and sticks out	high
+0x0017AA90	func_0017AA90	setMotorsOn	DESC	turns the pad's motors on or off	high
+0x0017AA98	func_0017AA98	setKeyRepeat	DESC	sets whether a held key repeats	high
+0x0017AAA0	func_0017AAA0	clearPressed	DESC	makes no button count as just pressed, and forgets the key	high
+0x0017AAB8	func_0017AAB8	clearPressedButtons	DESC	makes the buttons of a mask not count as just pressed	high
+0x0017AAD0	func_0017AAD0	clearKey	DESC	forgets the present key	high
+0x0017AAD8	func_0017AAD8	getKey	DESC	the present key	high
+0x0017AB10	func_0017AB10	getReleased	DESC	the buttons that just went up	high
+0x0017AB28	func_0017AB28	getPressed	DESC	the buttons that just went down	high
+0x0017AB40	func_0017AB40	getHeld	DESC	the buttons held	high
+0x0017B590	func_0017AA58	setSmallMotor	DESC	runs the pad's small motor for a number of frames	high
+0x0017B5B0	func_0017AA60	setLargeMotor	DESC	runs the pad's large motor for a number of frames	high
+0x0017B5E8	func_0017AA90	setMotorsOn	DESC	turns the pad's motors on or off	high
+0x0017B610	func_0017AA68	hasPressure	DESC	whether the pad says how hard this button is pressed	high
+0x0017B640	func_0017AA70	getPressure	DESC	how hard a button is pressed, from 0 to 1	high
+0x0017B668	func_0017AA88	getState	DESC	copies the buttons and sticks out	high
+0x0017B6B0	func_0017AA80	setState	DESC	copies the buttons and sticks in	high
+0x0017B8A8	func_0017B8A8	loadEffects	DESC	loads the particle textures and gives three of them to the texture manager	high
+0x0017B938	func_0017B938	freeEffects	DESC	deletes the particle textures	high
+0x0017B980	func_0017B980	setBrightness	DESC	sets the brightness and marks the options as changed	high
+0x0017C118	func_0017C118	freeTextTable	DESC	frees the text table	high
+0x0017C300	func_0017C300	getTextTable	DESC	the text table	high
+0x0017C308	func_0017C308	hasFE3D	DESC	whether the front end is running	high
+0x0017C318	func_0017C318	hasGame	DESC	whether the race game is running	high
+0x0017C330	func_0017C330	getPictures	DESC	the pictures that drawing code takes by index	high
+0x0017C338	func_0017C338	getGraphicsMan	DESC	the graphics manager	high
+0x0017C340	func_0017C340	getFE3D	DESC	the front end, 0 if it isn't running	high
+0x0017C348	func_0017C348	getGame	DESC	the race game, 0 if it isn't running	high
+0x0017C350	func_0017C350	setGame	DESC	sets the race game	high
+0x0017C358	func_0017C358	setFE3D	DESC	sets the front end	high
+0x0017C3A8	func_0017C3A8	getModelName	DESC	the name of a model by its index	high
+0x0017C6B8	func_0017C6B8	startLoadModule	DESC	takes a loading screen and prepares it	high
+0x0017C908	func_0017C908	endLoadModule	DESC	waits for the loading screen to end and deletes it	high
+0x0017C998	func_0017C998	showLoadModule	DESC	starts to show the loading screen	high
+0x0017CB40	func_0017CB40	updateLoadModule	DESC	updates the loading screen for each input there is, and draws it	high
+0x0017CC48	func_0017CC48	textLength	DESC	how many characters a 16-bit text has | SSX 3 calls it strlen, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CC80	func_0017CC80	copyText	DESC	copies a 16-bit text | SSX 3 calls it strcpy, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CCB8	func_0017CCB8	widenText	DESC	copies an 8-bit text into 16-bit characters | SSX 3 calls it strcpy, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CCF8	func_0017CCF8	narrowText	DESC	copies a 16-bit text into 8-bit characters | SSX 3 calls it strcpy, an overload (util/bxustr.cpp:47); not used here because GCC knows that name	high
+0x0017CD30	func_0017CD30	copyTextPart	DESC	copies at most so many characters of a 16-bit text | SSX 3 calls it strncpy, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CD70	func_0017CD70	widenTextPart	DESC	copies at most so many characters of an 8-bit text into 16-bit ones | SSX 3 calls it strncpy, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CDB8	func_0017CDB8	narrowTextPart	DESC	copies at most so many characters of a 16-bit text into 8-bit ones | SSX 3 calls it strncpy, an overload (util/bxustr.cpp:90); not used here because GCC knows that name	high
+0x0017CE00	func_0017CE00	appendText	DESC	adds a 16-bit text to the end of another | SSX 3 calls it strcat, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017CE38	func_0017CE38	formatText	DESC	fills a 16-bit text in from a 16-bit format | SSX 3 calls it sprintf, an overload (util/bxustr.cpp); not used here because GCC knows that name	high
+0x0017D260	func_0017D260	writeSortIndices	DESC	writes the two counters the sorted nodes get their index from	high
+0x0017D2A0	func_0017D2A0	readSortIndices	DESC	reads the two counters the sorted nodes get their index from	high
+0x0017D740	func_0017D740	moveToBucket	DESC	takes a node out of its bucket and adds it to another	high
+0x0017D788	func_0017D788	moveBucket	DESC	moves every node of one bucket to another	high
+0x0017DB00	func_0017DB00	limitBucket	DESC	deletes the nodes with the lowest section ids until fewer than a count are left	high
+0x0017F078	func_0017F078	isPaused	DESC	whether the game stands still: paused, in the debug menu, in a replay that stops the riders or by an overlay	high
+0x0017F0F8	func_0017F0F8	isPausedNoReplay	DESC	as isPaused, without the replay's part	medium
+0x0017F190	func_0017F190	isSplitVertical	DESC	the option at 0x1680; setSplitVertical divides the screen by it	medium
+0x0017F1A0	func_0017F1A0	setSplitVertical	DESC	sets which way the screen is divided for two players, and marks the options as changed	medium
+0x0017F1F0	func_0017F1F0	isLeadingView	DESC	whether this rider is the one the sounds or effects belong to: the replay's or the best placed of the views	medium
+0x0017F328	func_0017F328	restartCameras	DESC	makes the camera of every view start anew instead of moving smoothly	high
+0x0017F390	func_0017F390	updateViews	DESC	fills in each view's place, matrix and field of view from its camera	high
+0x00180030	func_00180030	createViews	DESC	makes the views with their cameras, one for each player of up to two	high
+0x001802B8	func_001802B8	deleteViews	DESC	deletes the views' cameras	high
+0x00180350	func_00180350	divideScreen	DESC	divides the screen between the views	high
+0x00180518	func_00180518	resetViews	DESC	gives each view its own rider again	high
+0x00180760	func_00180760	getLeader	DESC	which view's rider leads, by score or by place	high
+0x00180848	func_00180848	showLeaderFirst	DESC	puts the view of the leading rider first	high
+0x00180A10	func_00180A10	restart	DESC	starts the race again	high
+0x00180B58	func_00180B58	restartLesson	DESC	starts the race again with the lesson from its first state	medium
+0x00180C70	func_00180C70	startRace	DESC	sets up what comes after loading: the debug menu, the riders, the effects and the replay	medium
+0x00181470	func_00181470	getCamera	DESC	the camera of a view, 0 if there is no such view	high
+0x001814A8	func_001814A8	getRider	DESC	the rider with a number	high
+0x001814C0	func_001814C0	updateBuckets	DESC	updates the buckets of nodes, only some of them during a pause	high
+0x001815A0	func_001815A0	canPause	DESC	whether the player may pause now	high
+0x00181638	func_00181638	update	DESC	updates the game for a frame, or its pause menu	high
+0x00181878	func_00181878	updateCameras	DESC	updates the cameras and the views they give	high
+0x001819C0	func_00182060	onShow	DESC	what the loading screen does as it is first shown | empty here	high
+0x00181B68	func_00181B68	getCamControl	DESC	the camera control of the game	high
+0x00181B70	func_00181B70	getViewMatrix	DESC	the matrix of a view	high
+0x00181B80	func_00181B80	toView	DESC	a point through the matrix of a view	high
+0x00181C08	func_00181C08	getViewMatrix	DESC	the matrix of the view being drawn	high
+0x00181C30	func_00181C30	getViewCamera	DESC	the camera of the view being drawn	high
+0x00181C48	func_00181C48	getViewCamera	DESC	the camera of a view	high
+0x00181D00	func_00181D00	getViewRider	DESC	the rider of a view	high
+0x00181D10	func_00181D10	getViewRider	DESC	the rider of the view being drawn	high
+0x00181D50	func_00181D50	restoreViews	DESC	goes back to the usual number of views and divides the screen again	high
+0x00181D60	func_00181D60	useOneView	DESC	gives the whole screen to one view	high
+0x00181D70	func_00181D70	getUsualNumViews	DESC	the usual number of views	high
+0x00182040	func_00182040	setColour	DESC	sets the colour, with an alpha of 1	high
+0x00182060	func_00182060	onShow	DESC	what the loading screen does as it is first shown: clears the screen and starts its flakes | the empty base	high
+0x00182680	func_00182680	markFreeMemory	DESC	fills the unused space before the heap and the stack with a marker	high
+0x00182728	func_00182728	reportUsedMemory	DESC	prints how much of the marked space was used	high
+0x001834A8	func_001834A8	getPressed	DESC	the buttons that just went down on any pad	high
+0x00183538	func_00183538	drawText	DESC	draws a text in the middle of the screen, with the names of the buttons under it if asked	high
+0x00183660	func_00183660	drawCheckingText	DESC	draws the text with number 0x15E, faded by the member at 0x3CA8	medium
+0x00183788	func_00183788	getButtonsWidth	DESC	how wide the row of buttons with their names is	high
+0x00183AE8	func_00183AE8	drawButton	DESC	draws a button with its name and returns their width	high
+0x00183C20	func_00183C20	drawButtons	DESC	draws the row of buttons with their names	high
+0x001842A8	func_001842A8	getText	DESC	a text of the game without the quotation marks round it	high
+0x00184318	func_00184318	createStartScreen	DESC	makes the start screen	high
+0x001850E8	func_001850E8	setState	DESC	goes to a state of the start screen and sets the message it shows	high
+0x001859C0	func_001859C0	init	DESC	empties every resolver and forgets the loaded models	high
+0x00185A28	func_00185A28	freeAll	DESC	frees every loaded model, the last one first	high
+0x00185A78	func_00185A78	free	DESC	frees one loaded model	high
+0x00185B18	func_00185B18	loadCourse	DESC	loads the model files of a course into their slots	high
+0x00185C28	func_00185C28	load	DESC	loads a model file into the next free resolver and returns its number, or -1	high
+0x00185D50	func_00185D50	getResolver	DESC	the resolver of a course by its index	high
+0x00185D68	func_00185D68	getSlotModel	DESC	the first model of the file in a slot, 0 if there is none	medium
+0x00185DC0	func_00185DC0	getNumLoaded	DESC	how many resolvers are loaded	high
+0x00185DC8	func_00185DC8	setNumLoaded	DESC	sets how many resolvers are loaded	high
+0x00185DD0	func_00185DD0	setTextures	DESC	replaces a loaded file's texture numbers with the textures of its shape file	high
+0x00186268	func_00186268	fill	DESC	fills the list with the models of the character table	high
+0x00186348	func_00186348	clear	DESC	empties the list	high
+0x00186350	func_00186350	getModelEntryName	DESC	the name of a model in the list	high
+0x00186368	func_00186368	getPath	DESC	the file of an entry	high
+0x00186380	func_00186380	findName	DESC	the number of the entry with this name, or how many entries there are	high
+0x001863F8	func_001863F8	findId	DESC	the number of the entry with this id, or -1	high
+0x00186440	func_00186440	getId	DESC	the id of an entry, at most 13	high
+0x00187F58	func_00187F58	setupSongs	DESC	fills the menu's list of songs	high
+0x001883B8	func_001883B8	getSoundMenu	DESC	the menu of the sound volumes	high
+0x00188B68	func_00188B68	isKey	DESC	whether this is the present key of the pad the menu listens to	high
+0x00188B88	func_00188B88	getButtons	DESC	which buttons of a mask are held on the pad the menu listens to	high
+0x00189720	func_00189720	isKey	DESC	whether this is the present key of the pad the menus listen to	high
+0x00189760	func_00189760	getButtons	DESC	which buttons of a mask are held on the pad the menus listen to	high
+0x001897A8	func_001897A8	getActivePad	DESC	the pad the menus listen to	high
+0x0018EEC0	func_0018EEC0	getNextShownFrame	DESC	the next frame whose member at 0x18 is clear, if two such frames follow	medium
+0x00190D88	func_00190D88	getFrame	DESC	the frame with this number, counted from the first	high
+0x00190FC0	func_00190FC0	getFrameIndex	DESC	the number of a frame, counted from the first	high
+0x00190FF0	func_00190FF0	getNumFrames	DESC	how many frames there are	high
+0x00191038	func_00191038	getShownFrameIndex	DESC	the number of a frame without counting the one saved at the start of the replay	medium
+0x00191078	func_00191078	getNumShownFrames	DESC	how many frames there are without the one saved at the start of the replay	medium
+0x001910C0	func_001910C0	getLastFrameIndex	DESC	the number of the last frame	high
+0x00191728	func_00191728	freeIfIdle	DESC	frees a frame that nothing holds, but not the first or the last two	high
+0x00191820	func_00191820	getFrameBeforeLast	DESC	the frame before the last one, or the last if it's alone	high
+0x00191A18	func_00191A18	addSnapShot	DESC	makes the record of a player in the first free place | the allocation's name is PlayerSnapShot	high
+0x00191AC0	func_00191AC0	removeSnapShot	DESC	deletes the record of a player and frees its place	high
+0x00191B18	func_00191B18	playHighlight	DESC	sets the highlight to play and goes to its start	medium
+0x00191D88	func_00191D88	fillSaveInfo	DESC	notes the ticks of the frames and the marks of the player for saving	high
+0x00199D08	func_0013B748	getBounds	DESC	the bounds of an animated object, 0 for the other nodes	high
+0x0019ADF0	func_0013B758	setPosition	DESC	takes the place and rotation a spline path gives its instance; the other nodes ignore it	high
+0x002443B0	func_00182060	onShow	DESC	what the loading screen does as it is first shown: clears the screen and starts its flakes	high
+0x00246F18	func_00182060	onShow	DESC	what the loading screen does as it is first shown: a sound call, then cFlakeSpinnerLoad's	high
+0x00248A60	func_00182060	onShow	DESC	what the loading screen does as it is first shown | slot of cLoadModule, see 0x246F18	high
+0x002498C8	func_00182060	onShow	DESC	what the loading screen does as it is first shown | slot of cLoadModule, see 0x246F18	high
+0x0024BB60	func_00182060	onShow	DESC	what the loading screen does as it is first shown | slot of cLoadModule, see 0x246F18	high
+0x0024D168	func_00182060	onShow	DESC	what the loading screen does as it is first shown | slot of cLoadModule, see 0x246F18	high
+0x0024E1F0	func_00182060	onShow	DESC	what the loading screen does as it is first shown | slot of cLoadModule, see 0x246F18	high
+0x0024F4E8	func_00182060	onShow	DESC	what the loading screen does as it is first shown | slot of cLoadModule, see 0x246F18	high
+0x00181A48	func_00181A48	setColour	DESC	sets the colour from red, green and blue	high
+0x0010C120	func_0010C120	set	DESC	sets the four parts of the rotation	high
+0x001108D8	func_001108D8	addTo	DESC	adds a vector to another one	high

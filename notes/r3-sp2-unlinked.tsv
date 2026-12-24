@@ -1,0 +1,12 @@
+# 0x170000-0x21FFFF: units not linked from their C++, and why
+main/application	16 zero bytes of camera.h between "CircFIFOBuff" and "Title Font": the compiled section can't be put around them. data/lang/american.loc and british.loc are static arrays in retail
+main/game	zeros between "Script" and "CircFIFOBuff"; also cErrorMenu's place in the type names and the strings VideoStreamMan/VideoLoad; 2 partials
+replay/replay	zeros between "Script" and "CircFIFOBuff"; header order not worked out; 1 partial
+ui/hudoverlay	zeros between "%f%s" and "CircFIFOBuff"; 2 partials
+ui/overlayman	the same zeros, and the unit's functions use the first 8 of them as ""; "Trick Book not available" is not referred to by any function; 10 partials
+ui/mockupeditor	the same zeros; the unit's functions use the second 8 of them as ""; 1 partial
+ui/replayoverlay	the same zeros; 1 partial
+sound/bxaudio	the same zeros; the InGameLoad markers are strings no function refers to; 2 partials
+render/ps2graphicsman	.data and .rodata are right now; the inline copies projOutCode, CalcSortZ, ComputeNetMatrix, cLineBuilder's four and cPS2GridMesh's type info stand elsewhere in retail. inline on the declarations changes nothing; bodies in the class break 8 matches. 3 partials
+object/scriptnode	.text and list of type names equal retail (ee477831)	16 zero bytes behind "CircFIFOBuff" at 0x36B618; six places read the "Script" in front of them, so a shifted .rodata does not work
+main/lessonman	.text and list of type names equal retail (ee477831)	16 zero bytes at 0x36E3E0 are the "" that 0x14D23C reads; ours writes its own "" further back; drawTrickMenu is a partial

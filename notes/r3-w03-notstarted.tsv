@@ -1,0 +1,210 @@
+address	unit	name	size	kind	needs	who
+00102F50	_Unknown/tu_001029D0	__ml__FRC8t4Vectorf	48	inline function, first copy with callers	make it the inline function or operator that its callers use	w03
+00109728	_Unknown/tu_00109308	func_00109728	208	copy of an inline function	copy of multiplyQuats__FRC5tquatT0 or one of 3 more with the same code; ours does not write it	w15
+001097F8	_Unknown/tu_00109308	func_001097F8	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many [] / too few ['func_00109728', 'func_00109828']	w15
+00109828	_Unknown/tu_00109308	func_00109828	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+0010AFB0	_Unknown/tu_00109858	func_0010AFB0	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+0010C120	_Unknown/tu_0010B068	set__5tquatffff	24	inline function, first copy with callers	make it the inline function or operator that its callers use	w03	done: 3b1418ec
+0010C138	_Unknown/tu_0010B068	func_0010C138	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many [] / too few ['func_0010C168']	w15
+0010C168	_Unknown/tu_0010B068	func_0010C168	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+00110848	_Unknown/tu_0010C198	func_00110848	24	copy of an inline function	copy of set__5tquatffff or one of 2 more with the same code; ours does not write it	w15
+00110868	_Unknown/tu_0010C198	func_00110868	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; ours does not write it	w15
+001108A0	_Unknown/tu_0010C198	func_001108A0	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+001108D0	_Unknown/tu_0010C198	func_001108D0__FR8t4VectorRC8t4Vector	8	inline function, first copy with callers	make it the inline function or operator that its callers use	w03
+001108D8	_Unknown/tu_0010C198	addTo__FR8t4VectorRC8t4Vector	24	inline function, first copy with callers	make it the inline function or operator that its callers use	w03
+00114F30	ai/aistate	__tf15cAIStateHandler	64	type info	the unit has to write the class out (its key function or a use of its vtable)	w03	done: 2d066269
+00126908	_Unknown/tu_00125088	func_00126908	16	copy of an inline function	copy of isSecond__15cBroadPhasePairP14cBroadPhaseBox or one of 2 more with the same code; ours does not write it	w15
+00126918	_Unknown/tu_00125088	func_00126918	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many [] / too few ['func_00126908']	w15
+001370C8	ai/boarderrender	func_001370C8	16	copy of an inline function	copy of setValue__13tBoarderValuef; ours does not write it	w15
+001370D8	ai/boarderrender	func_001370D8	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many ['func_00122FC8__13cBoarderCache', 'func_00122FD0__13cBoarderCache', 'func_00122FD8__13cBoarderCache', 'func_00122FE0__13cBoarderCache', 'func_00122FE8__13cBoarderCache', 'func_00122FF0__13cBoarderCache'] / too few ['func_001370C8', 'func_00137170']	w15
+00137108	ai/boarderrender	__dv__C6t3vectf	56	inline function, first copy with callers	make it the inline function or operator that its callers use	w03	done: d16a36ad
+00137140	ai/boarderrender	__ml__C6t3vectRC6t3vect	48	inline function, first copy with callers	make it the inline function or operator that its callers use	w03	done: d16a36ad
+00137170	ai/boarderrender	func_00137170	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+001371A0	ai/boarderrender	func_001371A0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many ['func_00122FC8__13cBoarderCache', 'func_00122FD0__13cBoarderCache', 'func_00122FD8__13cBoarderCache', 'func_00122FE0__13cBoarderCache', 'func_00122FE8__13cBoarderCache', 'func_00122FF0__13cBoarderCache'] / too few ['func_001370C8', 'func_00137170']	w15
+0014F510	main/lessonman	func_0014F510	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w06
+0014F570	main/lessonman	func_0014F570	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+0014F5F0	main/lessonman	func_0014F5F0__14cUnknown337FE8ffff	24	inline function, first copy with callers	make it the inline function or operator that its callers use	w06
+001505F0	_Unknown/tu_0014FA00	func_001505F0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_vec_delete), needs only its row	w15
+00150630	_Unknown/tu_0014FA00	func_00150630	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+001507E8	_Unknown/tu_00150670	func_001507E8__FPvP6t4vectT1	48	inline function, first copy with callers	make it the inline function or operator that its callers use	w03	done: 3dfb5d8e
+00150A60	_Unknown/tu_00150670	func_00150A60	16	copy of an inline function	copy of isSecond__15cBroadPhasePairP14cBroadPhaseBox or one of 2 more with the same code; ours does not write it	w15
+001536F8	ai/player	func_001536F8	32	copy of an inline function	copy of _$_14cAIUnknown5820 or one of 36 more with the same code; pairs with ours (_$_19cInputParserUnknown), unit has too many ['func_00122FC8__13cBoarderCache', 'func_00122FD0__13cBoarderCache', 'func_00122FD8__13cBoarderCache', 'func_00122FE0__13cBoarderCache', 'func_00122FE8__13cBoarderCache', 'func_00122FF0__13cBoarderCache'] / too few []	w15
+00153718	ai/player	func_00153718	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many ['func_00122FC8__13cBoarderCache', 'func_00122FD0__13cBoarderCache', 'func_00122FD8__13cBoarderCache', 'func_00122FE0__13cBoarderCache', 'func_00122FE8__13cBoarderCache', 'func_00122FF0__13cBoarderCache'] / too few []	w15
+00154540	_Unknown/tu_001537D0	func_00154540	8	copy of an inline function	copy of __5tquat or one of 18 more with the same code; ours does not write it	w15
+00154548	_Unknown/tu_001537D0	func_00154548	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; ours does not write it	w15
+00154578	_Unknown/tu_00154578	func_00154578	8	copy of an inline function	copy of __5tquat or one of 18 more with the same code; ours does not write it	w15
+00155180	_Unknown/tu_00154688	func_00155180	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+001589B0	_Unknown/tu_00157DA0	func_001589B0	8	copy of an inline function	copy of getBounds__15cControllerNode or one of 79 more with the same code; ours does not write it	w15
+0015AC98	_Unknown/tu_0015A760	func_0015AC98	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+0015ACD8	_Unknown/tu_0015A760	func_0015ACD8	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+0016DED8	_Unknown/tu_0016DD68	func_0016DED8	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+0016E7C8	_Unknown/tu_0016E6B0	func_0016E7C8	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+0016E7F0	_Unknown/tu_0016E7F0	func_0016E7F0	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00170440	_Unknown/tu_0016E8F0	func_00170440	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+001713E0	_Unknown/tu_00170470	func_001713E0	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; pairs with ours (_$_9CamCamera), unit has too many ['_$_14cOfflineObject'] / too few ['func_001713E8', 'func_00171450', 'func_00171480']	w15
+001713E8	_Unknown/tu_00170470	func_001713E8	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+00171450	_Unknown/tu_00170470	func_00171450	48	copy of an inline function	copy of __ml__C6t3vectRC6t3vect or one of 8 more with the same code; ours does not write it	w15
+00171480	_Unknown/tu_00170470	func_00171480	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00171FB8	_Unknown/tu_001714C0	func_00171FB8	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+00172020	_Unknown/tu_001714C0	func_00172020	48	copy of an inline function	copy of __ml__C6t3vectRC6t3vect or one of 8 more with the same code; ours does not write it	w15
+00172050	_Unknown/tu_001714C0	func_00172050	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+00172080	_Unknown/tu_001714C0	func_00172080	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00172240	_Unknown/tu_001720C0	func_00172240	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+001722A8	_Unknown/tu_001720C0	func_001722A8	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00177D98	_Unknown/tu_00175450	func_00177D98	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; pairs with ours (_$_9CamRegion), unit has too many ['_$_8CamScene', '_$_7CamPath', '_$_12CamAnimation', '_$_9CamCamera', '_$_14cOfflineObject'] / too few ['func_00177F00', 'func_00177F50', 'func_00177F58', 'func_00177FA8', 'func_00177FB0', 'func_00178000', 'func_00178008', 'func_00178010', 'func_00178078__FRC8t4MatrixRC8t4Vector', 'func_001780E8', 'func_00178120', 'func_00178150', 'func_00178180']	w15
+00177DA0	_Unknown/tu_00175450	func_00177DA0	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; pairs with ours (_$_11CamDirector), unit has too many ['_$_8CamScene', '_$_7CamPath', '_$_12CamAnimation', '_$_9CamCamera', '_$_14cOfflineObject'] / too few ['func_00177F00', 'func_00177F50', 'func_00177F58', 'func_00177FA8', 'func_00177FB0', 'func_00178000', 'func_00178008', 'func_00178010', 'func_00178078__FRC8t4MatrixRC8t4Vector', 'func_001780E8', 'func_00178120', 'func_00178150', 'func_00178180']	w15
+00177F00	_Unknown/tu_00175450	func_00177F00	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00177F50	_Unknown/tu_00175450	func_00177F50	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; ours does not write it	w15
+00177F58	_Unknown/tu_00175450	func_00177F58	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00177FA8	_Unknown/tu_00175450	func_00177FA8	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; ours does not write it	w15
+00177FB0	_Unknown/tu_00175450	func_00177FB0	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00178000	_Unknown/tu_00175450	func_00178000	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; ours does not write it	w15
+00178008	_Unknown/tu_00175450	func_00178008	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; ours does not write it	w15
+00178010	_Unknown/tu_00175450	func_00178010	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+00178078	_Unknown/tu_00175450	func_00178078__FRC8t4MatrixRC8t4Vector	64	inline function, first copy with callers	make it the inline function or operator that its callers use	w03	done: 249e577c
+001780B8	_Unknown/tu_00175450	func_001780B8	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many ['_$_8CamScene', '_$_7CamPath', '_$_12CamAnimation', '_$_9CamCamera', '_$_14cOfflineObject'] / too few ['func_00177F00', 'func_00177F50', 'func_00177F58', 'func_00177FA8', 'func_00177FB0', 'func_00178000', 'func_00178008', 'func_00178010', 'func_00178078__FRC8t4MatrixRC8t4Vector', 'func_001780E8', 'func_00178120', 'func_00178150', 'func_00178180']	w15
+001780E8	_Unknown/tu_00175450	func_001780E8	56	copy of an inline function	copy of __dv__C6t3vectf or one of 4 more with the same code; ours does not write it	w15
+00178120	_Unknown/tu_00175450	func_00178120	48	copy of an inline function	copy of __ml__C6t3vectRC6t3vect or one of 8 more with the same code; ours does not write it	w15
+00178150	_Unknown/tu_00175450	func_00178150	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+00178180	_Unknown/tu_00175450	func_00178180	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00178FA0	_Unknown/tu_00178FA0	func_00178FA0	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00178FF0	_Unknown/tu_00178FA0	func_00178FF0	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; ours does not write it	w15
+00178FF8	_Unknown/tu_00178FA0	func_00178FF8	8	copy of an inline function	copy of _$_12CamAnimation or one of 13 more with the same code; ours does not write it	w15
+00179000	_Unknown/tu_00178FA0	func_00179000	40	copy of an inline function	copy of _$_14cOfflineObject or one of 6 more with the same code; ours does not write it	w15
+00179028	_Unknown/tu_00178FA0	func_00179028	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00179068	_Unknown/tu_00178FA0	func_00179068__FPPv	8	inline function, first copy with callers	make it the inline function or operator that its callers use	w03
+00179070	_Unknown/tu_00178FA0	func_00179070	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+0017A3E0	input/input	func_0017A3E0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_vec_delete), needs only its row	w15
+0017CBA0	bx/appman	func_0017CBA0	40	copy of an inline function	copy of _$_7cAppMan; pairs with ours (_$_7cAppMan), needs only its row	w15
+0017CC08	bx/appman	func_0017CC08	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+00181A68	_Unknown/tu_0017E0F8	__tf21cReplayEndRaceHandler	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w12
+00181AD0	_Unknown/tu_00181AD0	func_00181AD0	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00181B28	_Unknown/tu_00181AD0	func_00181B28	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00181E48	_Unknown/tu_00181AD0	_$_11cLoadModule	40	destructor	the first copy, named: destructor inline in the class, unit has to write it	w03
+00181E70	_Unknown/tu_00181AD0	__tf11cLoadModule	64	type info	the unit has to write the class out (its key function or a use of its vtable)	w03
+00181EB0	_Unknown/tu_00181AD0	_$_11cGameModule	40	destructor	the first copy, named: destructor inline in the class, unit has to write it	w03
+00181F18	_Unknown/tu_00181AD0	func_00181F18	56	copy of an inline function	copy of __dv__C6t3vectf or one of 4 more with the same code; ours does not write it	w15
+00181F50	_Unknown/tu_00181AD0	func_00181F50	48	copy of an inline function	copy of __ml__C6t3vectRC6t3vect or one of 8 more with the same code; ours does not write it	w15
+00181F80	_Unknown/tu_00181AD0	func_00181F80	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+00181FB0	_Unknown/tu_00181AD0	func_00181FB0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+001844A0	main/loadscreens	func_001844A0	40	copy of an inline function	copy of _$_11cGameModule or one of 2 more with the same code; ours does not write it	w15
+001859B8	_Unknown/tu_001845A0	_$_18cStartScreenSingle	8	destructor	the first copy, named: destructor inline in the class, unit has to write it	w03	done: 7390089c
+00186B00	_Unknown/tu_001864F8	func_00186B00	40	copy of an inline function	copy of _$_11cGameModule or one of 2 more with the same code; ours does not write it	w15
+0018DF70	util/menu	func_0018DF70	16	copy of an inline function	copy of setColour__14cUnknown337FE8RC4tRGB or one of 1 more with the same code; pairs with ours (setColour__14cUnknown337FE8RC4tRGB), needs only its row	w15
+0019AE68	_Unknown/tu_00198810	func_0019AE68	40	copy of an inline function	copy of _$_8cTexFlip; ours does not write it	w15
+0019B050	_Unknown/tu_00198810	func_0019B050	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w12
+001A6B88	ui/hudoverlay	func_001A6B88	24	copy of an inline function	copy of func_0014F5F0__14cUnknown337FE8ffff or one of 9 more with the same code; ours does not write it	w15
+001C8D50	_Unknown/tu_001C7E90	func_001C8D50	56	copy of an inline function	copy of __dv__C6t3vectf or one of 4 more with the same code; ours does not write it	w15
+001C8D88	_Unknown/tu_001C7E90	func_001C8D88	48	copy of an inline function	copy of __ml__C6t3vectRC6t3vect or one of 8 more with the same code; ours does not write it	w15
+001C9AF0	visualfx/snowfall	func_001C9AF0	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+001CBB88	object/keyframeanim	func_001CBB88	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w12
+001CE008	render/lightman	__tf14cLensFXObjNode	80	type info	the unit has to write the class out (its key function or a use of its vtable)	w03
+001CE058	render/lightman	func_001CE058	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; ours does not write it	w15
+001CE450	render/lightman	func_001CE450	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many ['__ml__FRC8t4Vectorf'] / too few ['__tf14cLensFXObjNode', 'func_001CE058']	w15
+001EA198	render/ps2graphicsman	func_001EA198	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+001EA358	render/ps2graphicsman	func_001EA358	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many [] / too few ['func_001EA198']	w15
+001EA388	render/ps2graphicsman	func_001EA388	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_vec_delete), unit has too many [] / too few ['func_001EA198']	w15
+001EA3C8	render/ps2graphicsman	func_001EA3C8	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many [] / too few ['func_001EA198']	w15
+001EB580	_Unknown/tu_001EA408	__tf17cPS2LensFXObjNode	80	type info	the unit has to write the class out (its key function or a use of its vtable)	w03	done: ebf42e58
+001F0858	ui/replayoverlay	func_001F0858	32	copy of an inline function	copy of clear__14cUnknown195440; ours does not write it	w15
+001F0878	ui/replayoverlay	func_001F0878	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many [] / too few ['func_001F0858', 'func_001F08B8']	w15
+001F08B8	ui/replayoverlay	func_001F08B8	24	copy of an inline function	copy of func_0014F5F0__14cUnknown337FE8ffff or one of 9 more with the same code; ours does not write it	w15
+001FA0C8	_Unknown/tu_001F8C98	func_001FA0C8	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_vec_delete), needs only its row	w15
+001FEC90	_Unknown/tu_001FB4E0	func_001FEC90	56	static initialiser	define the globals it builds as C++ objects in this unit	w03	done: 78131dc3
+00200350	_Unknown/tu_001FF6F0	func_00200350	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+00201098	_Unknown/tu_002008F8	func_00201098	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+002024E0	_Unknown/tu_00201B50	func_002024E0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+00203DC8	_Unknown/tu_00203A40	func_00203DC8	48	copy of an inline function	copy of scaled__FRC8t3Vectorf or one of 11 more with the same code; ours does not write it	w15
+002085E8	_Unknown/tu_002057A0	func_002085E8	64	copy of an inline function	copy of func_00178078__FRC8t4MatrixRC8t4Vector or one of 1 more with the same code; ours does not write it	w15
+00208628	_Unknown/tu_002057A0	func_00208628	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many [] / too few ['func_002085E8', 'func_00208658', 'func_00208698']	w15
+00208658	_Unknown/tu_002057A0	func_00208658	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00208698	_Unknown/tu_002057A0	func_00208698	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00209B98	sound/asyncsys	func_00209B98	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_vec_delete), needs only its row	w15
+00209BD8	sound/asyncsys	func_00209BD8	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+0021E788	sound/bxaudio	func_0021E788	88	copy of an inline function	copy of _$_11cCircBuffer or one of 1 more with the same code; ours does not write it	w15
+00239930	intersect/bxtree	func_00239930__FRC8t4Vectorf	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+0023D448	bx/blockman	func_0023D448	16	static initialiser	define the globals it builds as C++ objects in this unit	w03	done: 2ac896fd
+0023D458	bx/blockman	func_0023D458	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00240160	util/bxps2memcard	func_00240160	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), needs only its row	w15
+00250300	main/loadmodules	func_00250300	40	copy of an inline function	copy of _$_11cLoadModule; ours does not write it	w15
+00257790	_Unknown/tu_00256188	_GLOBAL_$D$UploadProgramChainA__14cUnknown346480	16	static initialiser	define the globals it builds as C++ objects in this unit	w03	done: 78131dc3
+002577A0	_Unknown/tu_00256188	_GLOBAL_$I$UploadProgramChainA__14cUnknown346480	16	static initialiser	define the globals it builds as C++ objects in this unit	w03	done: 78131dc3
+0025EC30	intersect/worldline	func_0025EC30	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+00260E98	_Unknown/tu_00260B18	func_00260E98	16	static initialiser	define the globals it builds as C++ objects in this unit	w03	done: 78131dc3
+00260EA8	_Unknown/tu_00260B18	func_00260EA8	232	static initialiser	define the globals it builds as C++ objects in this unit	w03	done: 78131dc3
+00260FE0	_Unknown/tu_00260FE0	func_00260FE0	80	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00261030	_Unknown/tu_00261030	func_00261030	8	copy of an inline function	copy of _$_14cCourseResolve; ours does not write it	w15
+00261038	_Unknown/tu_00261030	func_00261038	40	copy of an inline function	copy of _$_18SphereTreeBufCache; ours does not write it	w15
+00261060	_Unknown/tu_00261030	func_00261060	64	type info, further copy	the unit has to write the class out (its key function or a use of its vtable)	w03
+00261608	intersect/worldsphere	func_00261608	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+00265E28	fe/fe3dscene	func_00265E28	40	copy of an inline function	copy of _$_11cGameModule or one of 2 more with the same code; ours does not write it	w15
+00265E90	fe/fe3dscene	func_00265E90	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+00267EA0	fe/fe3dcharacter	func_00267EA0	40	copy of an inline function	copy of _$_8cBdrLoad; ours does not write it	w15
+00267F18	fe/fe3dcharacter	func_00267F18	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many ['_$_8cBdrLoad'] / too few ['func_00267EA0']	w15
+002693C0	_Unknown/tu_00268940	func_002693C0	48	copy of an inline function	copy of onListNode__17cListFE3DUpdateOpP9cListNode or one of 6 more with the same code; pairs with ours (onListNode__17cListFE3DUpdateOpP9cListNode), unit has too many [] / too few ['func_002695C8__FPv', 'func_00269608__FP8t4Vectorffff']	w15
+00269448	_Unknown/tu_00268940	func_00269448	48	copy of an inline function	copy of onListNode__21cListFE3DRenderTextOpP9cListNode or one of 6 more with the same code; pairs with ours (onListNode__21cListFE3DRenderTextOpP9cListNode), unit has too many [] / too few ['func_002695C8__FPv', 'func_00269608__FP8t4Vectorffff']	w15
+002694D0	_Unknown/tu_00268940	func_002694D0	56	copy of an inline function	copy of onListNode__17cListFE3DRenderOpP9cListNode or one of 5 more with the same code; pairs with ours (onListNode__17cListFE3DRenderOpP9cListNode), unit has too many [] / too few ['func_002695C8__FPv', 'func_00269608__FP8t4Vectorffff']	w15
+002698E8	_Unknown/tu_00268940	func_002698E8	48	copy of an inline function	copy of onListNode__24cListFE3DResetActivityOpP9cListNode or one of 5 more with the same code; pairs with ours (onListNode__24cListFE3DResetActivityOpP9cListNode), unit has too many [] / too few ['func_002695C8__FPv', 'func_00269608__FP8t4Vectorffff']	w15
+00269968	_Unknown/tu_00268940	func_00269968	48	copy of an inline function	copy of onListNode__23cListFE3DSkipActivityOpP9cListNode or one of 4 more with the same code; pairs with ours (onListNode__23cListFE3DSkipActivityOpP9cListNode), unit has too many [] / too few ['func_002695C8__FPv', 'func_00269608__FP8t4Vectorffff']	w15
+002699E8	_Unknown/tu_00268940	func_002699E8	56	copy of an inline function	copy of onListNode__17cListFE3DOffsetOpP9cListNode or one of 6 more with the same code; pairs with ours (onListNode__17cListFE3DOffsetOpP9cListNode), unit has too many [] / too few ['func_002695C8__FPv', 'func_00269608__FP8t4Vectorffff']	w15
+0026CD98	fe/fe3danim	func_0026CD98	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+0026D358	_Unknown/tu_0026D1C0	func_0026D358	32	copy of an inline function	copy of _$_14cAIUnknown5820 or one of 36 more with the same code; ours does not write it	w15
+0026D378	_Unknown/tu_0026D1C0	func_0026D378	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+002712A0	_Unknown/tu_00271238	func_002712A0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+002AC860	ui/uidef	func_002AC860	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; ours does not write it	w15
+002AC868	ui/uidef	func_002AC868	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; ours does not write it	w15
+002AC870	ui/uidef	func_002AC870	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; ours does not write it	w15
+002AC8F8	ui/uidef	func_002AC8F8	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; ours does not write it	w15
+002AC980	ui/uidef	func_002AC980	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; ours does not write it	w15
+002ACA10	ui/uidef	func_002ACA10	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; ours does not write it	w15
+002ACE58	ui/uidef	func_002ACE58	32	copy of an inline function	copy of _$_14cAIUnknown5820 or one of 36 more with the same code; ours does not write it	w15
+002AD020	ui/uidef	func_002AD020	40	copy of an inline function	copy of _$_13cListOperator or one of 7 more with the same code; ours does not write it	w15
+002AD088	ui/uidef	func_002AD088	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+002ADCB8	_Unknown/tu_002AD250	func_002ADCB8	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), needs only its row	w15
+002B5130	fe/fe3dwidgets	func_002B5130	32	copy of an inline function	copy of _$_14cAIUnknown5820 or one of 36 more with the same code; pairs with ours (_$_14cUnknown195FF0), unit has too many [] / too few ['func_002B5150', 'func_002B5168', 'func_002B51C0']	w15
+002B5150	fe/fe3dwidgets	func_002B5150	24	copy of an inline function	copy of func_0014EED0__FPvffiff or one of 5 more with the same code; ours does not write it	w15
+002B5168	fe/fe3dwidgets	func_002B5168	24	copy of an inline function	copy of setColour__14cUnknown337FE8RC5tARGB or one of 7 more with the same code; ours does not write it	w15
+002B5180	fe/fe3dwidgets	func_002B5180	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; pairs with ours (__builtin_delete), unit has too many [] / too few ['func_002B5150', 'func_002B5168', 'func_002B51C0']	w15
+002B51C0	fe/fe3dwidgets	func_002B51C0	24	copy of an inline function	copy of func_0014F5F0__14cUnknown337FE8ffff or one of 9 more with the same code; ours does not write it	w15
+002B6978	_Unknown/tu_002B51D8	func_002B6978	56	copy of an inline function	copy of onListNode__17cListFE3DOffsetOpP9cListNode or one of 6 more with the same code; pairs with ours (onListNode__17cListFE3DOffsetOpP9cListNode), unit has too many [] / too few ['func_002B6AA0']	w15
+002B6A00	_Unknown/tu_002B51D8	func_002B6A00	8	copy of an inline function	copy of _$_20cListFE3DGetExtentOp or one of 66 more with the same code; pairs with ours (_$_17cListFE3DOffsetOp), unit has too many [] / too few ['func_002B6AA0']	w15
+002B6A08	_Unknown/tu_002B51D8	func_002B6A08	40	copy of an inline function	copy of _$_13cListOperator or one of 7 more with the same code; pairs with ours (_$_13cListOperator), unit has too many [] / too few ['func_002B6AA0']	w15
+002B6A70	_Unknown/tu_002B51D8	func_002B6A70	48	copy of an inline function	copy of __ml__FRC8t4Vectorf or one of 32 more with the same code; pairs with ours (__ml__FRC8t4Vectorf), unit has too many [] / too few ['func_002B6AA0']	w15
+002B6AA0	_Unknown/tu_002B51D8	func_002B6AA0	64	copy of an inline function	copy of __builtin_delete or one of 127 more with the same code; ours does not write it	w15
+002B79A0	_Unknown/tu_002B71D0	func_002B79A0	88	copy of an inline function	copy of resize__14cUnknown2B70C0i; ours does not write it	w15
+002B79F8	_Unknown/tu_002B79F8	func_002B79F8	16	copy of an inline function	copy of pop__14cUnknown2B70C0; ours does not write it	w15
+002B9F90	gamesock/string_	func_002B9F90	8	copy of an inline function	copy of getPad__6cInput or one of 11 more with the same code; ours does not write it	w15
+002BAC00	_Unknown/tu_002BAB58	func_002BAC00	64	SDK or library code in our unit	GCC's crtstuff: compiled without optimisation (keeps $30 as frame pointer), 0x2BAC00 passes the start of .eh_frame data (0x348678) and an object (0x4039C0) to 0x2F86D8 in libgcc's frame unit, 0x2BAC40 the same start to __deregister_frame_info; they are the last entries of .ctors (0x3488BC) and .dtors (0x3488F4); stays asm	-
+002BAC40	_Unknown/tu_002BAB58	func_002BAC40	56	SDK or library code in our unit	GCC's crtstuff: compiled without optimisation (keeps $30 as frame pointer), 0x2BAC00 passes the start of .eh_frame data (0x348678) and an object (0x4039C0) to 0x2F86D8 in libgcc's frame unit, 0x2BAC40 the same start to __deregister_frame_info; they are the last entries of .ctors (0x3488BC) and .dtors (0x3488F4); stays asm	-
+002CE1F4	realcore/system/cmn/memcopy	func_002CE1F4	0	label, not a function	branch target inside hand-written asm; the report should not count it	coordinator (tools)
+002DED8C	_Unknown/tu_002DECAC	func_002DED8C	0	label, not a function	the report should not count it	coordinator (tools)
+002E28FC	_Unknown/tu_002E1D80	func_002E28FC	0	label, not a function	the report should not count it	coordinator (tools)
+002E3A78	_Unknown/tu_002E3A5C	func_002E3A78	0	label, not a function	the report should not count it	coordinator (tools)
+002E4B0C	_Unknown/tu_002E4510	func_002E4B0C	0	label, not a function	the report should not count it	coordinator (tools)
+002ED380	_Unknown/tu_002EB630	D_002ED380	0	label, not a function	the report should not count it	coordinator (tools)
+002F44E0	_Unknown/tu_002F44E0	func_002F44E0	16	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F44F0	_Unknown/tu_002F44E0	__terminate	40	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4518	_Unknown/tu_002F44E0	func_002F4518	48	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4550	_Unknown/tu_002F44E0	func_002F4550	88	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F45A8	_Unknown/tu_002F44E0	func_002F45A8	40	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F45D0	_Unknown/tu_002F44E0	func_002F45D0	40	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F45F8	_Unknown/tu_002F44E0	func_002F45F8	40	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4620	_Unknown/tu_002F44E0	func_002F4620	104	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4688	_Unknown/tu_002F44E0	func_002F4688	40	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F46B0	_Unknown/tu_002F44E0	func_002F46B0	728	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4768	_Unknown/tu_002F44E0	D_002F4768	0	label, not a function	the report should not count it	coordinator (tools)
+002F48D0	_Unknown/tu_002F44E0	D_002F48D0	0	label, not a function	the report should not count it	coordinator (tools)
+002F4988	_Unknown/tu_002F44E0	func_002F4988	8	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4990	_Unknown/tu_002F44E0	func_002F4990	8	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4998	_Unknown/tu_002F44E0	func_002F4998	216	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4A70	_Unknown/tu_002F44E0	func_002F4A70	328	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4BB8	_Unknown/tu_002F44E0	func_002F4BB8	136	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4C40	_Unknown/tu_002F44E0	func_002F4C40	128	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4CC0	_Unknown/tu_002F44E0	func_002F4CC0	144	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F4D58	_Unknown/tu_002F44E0	func_002F4D58	816	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F5088	_Unknown/tu_002F44E0	func_002F5088	480	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F51F8	_Unknown/tu_002F44E0	D_002F51F8	0	label, not a function	the report should not count it	coordinator (tools)
+002F5268	_Unknown/tu_002F44E0	func_002F5268	488	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-
+002F5314	_Unknown/tu_002F44E0	D_002F5314	0	label, not a function	the report should not count it	coordinator (tools)
+002F53E0	_Unknown/tu_002F44E0	D_002F53E0	0	label, not a function	the report should not count it	coordinator (tools)
+002F5450	_Unknown/tu_002F44E0	func_002F5450	48	SDK or library code in our unit	libgcc exception_eh (doc/evidence/libsplit_2CFEB0_end.md): stays asm	-

@@ -1,0 +1,17 @@
+--- a/src/mem/memclass.cpp
++++ b/src/mem/memclass.cpp
+@@ -160,7 +160,13 @@
+         }
+         block = block->nextfree;
+     }
+-    return found ? found->size : 0;
++    int size = 0;
++    if (found) {
++        size = found->size;
++    }
++    do {
++    } while (0);
++    return size;
+ }
+ #endif
+ 

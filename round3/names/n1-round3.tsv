@@ -1,0 +1,154 @@
+0x002BB060	func_002BB060	iSPCH_InitBanks	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): clears the same two words, called by SPCH_Init in both	high
+0x002BB078	func_002BB078	iSPCH_DisposeBanks	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): clears the same two words, called by SPCH_Deinit in both	high
+0x002BB750	func_002BB750	iSPCH_GetDatID	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): finds the event's entry in gEventDats and gives byte 9 of its bank	high
+0x002BB7D0	func_002BB7D0	iSPCH_GetFilterLength	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): finds the event's entry in gEventDats and returns the halfword at 0x14 of its bank	high
+0x002BBD68	func_002BBD68	iSPCH_InitFollowData	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): clears the count and the pointer of a follow list	high
+0x002BC170	func_002BC170	SPCH_ClearEventQueue	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): drops the active ones of 16 entries, clears the 8 counts and calls iSPCH_InitInGame	high
+0x002BC1E8	func_002BC1E8	SPCH_GetEventCount	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): returns gVoxEvents' count of an index	high
+0x002BC490	func_002BC490	iSPCH_Callback_EventRule	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): calls the event rule callback at 0xC of gCallbacks, or returns 1	high
+0x002BC4C0	func_002BC4C0	SPCH_PlayLastEvent	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): iSPCH_InitSentenceChoice, iSPCH_ChooseSingleSentence, iSPCH_ClearEvent and iSPCH_PlayChosen in the same order	high
+0x002BC5D8	func_002BC5D8	SPCH_PlaySpeech	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): SPCH_Play for channel 0 (in line there)	high
+0x002BC700	func_002BC700	SPCH_ChooseSpeech	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): SPCH_Choose for channel 0	high
+0x002BC720	func_002BC720	SPCH_SetFilter	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): stores a value in gFilterSetting	high
+0x002BC738	func_002BC738	SPCH_GetEventDatInfo	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): gives bytes 8 and 9 of a bank; called by iSPCH_BindData in both	high
+0x002BAEE8	func_002BAEE8	SPCH_InitReparmCallback	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): tests gSPCH_Initialized for 0x1789A34 and stores the callback at 0x10 of gCallbacks	high
+0x002BAF10	func_002BAF10	SPCH_InitEventRuleCallback	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): tests gSPCH_Initialized for 0x1789A34 and stores the callback at 0xC of gCallbacks	high
+0x002BCCD0	func_002BCCD0	iSPCH_ConvertTime	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): a * 100 / data rate, 0 without a rate; called by iSPCH_SentenceLength	high
+0x002BCF90	func_002BCF90	iSPCH_ShortRuleStatus	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): the same three cases of the low two bits against 2	high
+0x002BDAD0	func_002BDAD0	iSPCH_InitSentencePickInfo	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): clears bytes 0x60 and 0x61 of the pick info; called by iSPCH_ChooseSentence	high
+0x002BE208	func_002BE208	SPCH_SetPreLoadTicks	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): one store, to the word that iSPCH_ClearOldEvents and the like read	high
+0x002BE8C8	func_002BE8C8	iSPCH_InitRandom	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): fills gRandArray with 0xFFFF and seeds seedX with the same six constants (in line there)	high
+0x002BE908	func_002BE908	iSPCH_Rand	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): up to 32 tries with iSPCH_EACrandom for a value not used lately, limit range / 2 up to 10	high
+0x002BAC78	func_002BAC78	iSPCH_BindData	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): tests the bank's format, then puts it in the first free one of 8 gEventDats	high
+0x002BAD70	func_002BAD70	SPCH_AddEventDB	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): iSPCH_BindData if the key is below 8	high
+0x002BADA0	func_002BADA0	SPCH_ResolveData	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): iSPCH_BindData with key 0	high
+0x002BEBB0	func_002BEBB0	SPCHEXT_gettick	SSX3	SSX 3 (asm/nonmatchings/lib/spch, read against this body): calls the third function of gExtVecs, or returns 0	high
+0x002CD278	func_002CD278	MEMCLASS_create	SSX3	SSX 3 src/mem/memclass.cpp: the same LOW and HIGH blocks, signatures, free list head and mutex	high
+0x002CD570	func_002CD570	MEMCLASS_purge	SSX3	SSX 3 src/mem/memclass.cpp: frees every block of a class but its end blocks	high
+0x002CD5D8	func_002CD5D8	MEMCLASS_getfree	SSX3	SSX 3 src/mem/memclass.cpp: the first unused class id; 64 classes from 2 there, 16 from 3 here	high
+0x002CD9B0	func_002CD9B0	MEM_size	SSX3	SSX 3 src/mem/memstd.cpp: the size in the block header before the data	high
+0x002CD9B8	func_002CD9B8	MEM_name	SSX3	SSX 3 src/mem/memstd.cpp: the same argument and place after MEM_size; gives the name kept after the data, which SSX 3 no longer has (it returns 0)	high
+0x002CCF50	func_002CCF50	_MEM_allocalign	SSX3	SSX 3 src/mem/memalloc.cpp: _MEM_allocaligna with the same arguments and a last one of 1	high
+0x002CCF98	func_002CCF98	_MEM_allocz	SSX3	SSX 3 src/mem/memalloc.cpp: _MEM_allocaligna(name, size, 0, 0, flags, 0)	high
+0x002CE2C0	func_002CE2C0	MEMSYS_validaddress	SSX3	SSX 3 src/realcore/system/cmn/validadr.cpp: (address, size, flags) to whether memory can be there; after MEM_bcopy in both; here it only tests for 0	high
+0x002CE2C8	func_002CE2C8	SYSTEM_abortmessage	SSX3	SSX 3 src/realcore/system/cmn/abortmsg.cpp: the REALabortmessage handler; prints "ERROR: %s" and "FILE %s LINE %d" to channel 2, then REAL_exit	high
+0x0023D4D8	func_0023D4D8	_AIrand	SSX3	SSX 3 src/bx/bxutil.cpp: AIrandom.random()	high
+0x00197250	func_00197250	intersectPath	SSX3	SSX 3 cPath::intersectPath (path/basepath.cpp) with xyOnly set: the same search over the nodes, step by step	high
+0x00197478	func_00197478	intersectPath	SSX3	SSX 3 cPath::intersectPath with a tPathIntersectInfo (path/basepath.cpp): the same search that resumes at the last node, with the 3000 unit limit	high
+0x001DF120	func_001DF120	InitCharMatrices	SSX3	SSX 3 cPS2GraphicsMan::InitCharMatrices(float): sends the light data to VU1 before a character model; the first call of DrawCharModel in both	high
+0x001DFE30	func_001DFE30	SetShadowCharMatrices	SSX3	SSX 3 cPS2GraphicsMan::SetShadowCharMatrices: the same packet (0x60000007, 0x6C060000) of a matrix and two vectors	high
+0x001DF478	func_001DF478	DrawCharModel	SSX3	SSX 3 cPS2GraphicsMan::DrawCharModel: InitCharMatrices, ComputeNetMatrix, then the material groups with their matrix blocks	high
+0x001DFF88	func_001DFF88	DrawCharShadowModel	SSX3	SSX 3 cPS2GraphicsMan::DrawCharShadowModel: draws the groups with Flags & 1 in one colour, without textures	high
+0x001E2948	func_001E2948	GetMeshQuad	SSX3	SSX 3 cPS2GraphicsMan::GetMeshQuad: unpacks the four corners of a mesh, UVs by 1/4096 and vertices by 1/32767; called for the fence and flag nodes	high
+0x001E1088	func_001E1088	InitTextures	SSX3	SSX 3 cPS2GraphicsMan::InitTextures(int): before the textures of the game, the front end (0) and a loading screen (0x10; 0x100 there) are loaded	high
+0x001E1090	func_001E1090	UploadTextures	SSX3	SSX 3 cGraphicsMan::UploadTextures: the same places in the game, the front end and the loading screens, after the textures are loaded	high
+0x001E10B0	func_001E10B0	PurgeTextures	SSX3	SSX 3 cGraphicsMan::PurgeTextures: the same places in the game, the front end and the loading screens; gives the textures up	high
+0x002162F0	func_002162F0	WallCollision	SSX3	SSX 3 cSSXAudio::WallCollision: play history of 50 ticks, radius, closest camera, position; the last call of the terrain collision in both	high
+0x00215458	func_00215458	PlayPauseSound	SSX3	SSX 3 cSSXAudio::PlayPauseSound: plays one sound of bank 0 right after PauseAudio when the pause menu opens	high
+0x0021DCE0	func_0021DCE0	MaxPowerEvent	SSX3	SSX 3 cSSXAudio::MaxPowerEvent: for the player outside a replay, MONITOR_Create of Play2DCallback with the same 0x6B and 0x7F, when the boost bar gets full	high
+0x0020D928	func_0020D928	interpolateSoundCurve	DESC	a sound curve's output for an input, interpolated between its four points	high
+0x00215370	func_00215370	UpdateCrowdAnticipation	DESC	has the crowd hold its breath while the rider of a view is in a long jump	high
+0x0021E520	func_0021E520	ResumeMusicAndSounds	DESC	resumes what PauseMusicAndSounds paused	high
+0x0021C0A0	func_0021C0A0	RiderMusicEvent	DESC	changes the music as a rider goes into or out of an event of his path	high
+0x0021C348	func_0021C348	DelayMusicEvent	DESC	has MusicEventCallback handle a music event after a second	high
+0x0021C370	func_0021C370	MusicEventCallback	DESC	ends the music's change a second after a music event, unless another one has begun	high
+0x0021C4D0	func_0021C4D0	EndMusicEvent	DESC	ends the music's change for an event, if one is on	high
+0x0017A658	func_0017A658	flush	DESC	throws away the input that hasn't been read yet	high
+0x00179FB0	func_00179FB0	addBool	DESC	adds an entry to the list IS_BOOL	high
+0x0017A038	func_0017A038	addBoolGrab	DESC	adds an entry to the list IS_BOOLGRAB	high
+0x0017A018	func_0017A018	getBoolFirst	DESC	returns the first button mask of an entry of IS_BOOL	high
+0x0017A028	func_0017A028	getBoolSecond	DESC	returns the second button mask of an entry of IS_BOOL	high
+0x0017A128	func_0017A128	getBoolGrabFirst	DESC	returns the first button mask of an entry of IS_BOOLGRAB	high
+0x0017A138	func_0017A138	getBoolGrabSecond	DESC	returns the second button mask of an entry of IS_BOOLGRAB	high
+0x0017A108	func_0017A108	getAnalogFirst	DESC	returns the first button mask of an entry of IS_ANALOG	high
+0x0017A118	func_0017A118	getAnalogSecond	DESC	returns the second button mask of an entry of IS_ANALOG	high
+0x001CC088	func_001CC088	addHalo	DESC	adds a halo for a light, or replaces the farthest one when all are used	high
+0x001CC190	func_001CC190	placeHalos	DESC	works out where the halos of the current view are on the screen	high
+0x001CD040	func_001CD040	placeSun	DESC	works out where the sun of the current view is on the screen	high
+0x001CDC80	func_001CDC80	drawReadyBuffer	DESC	tests which suns and halos of the ready buffer can be seen, and draws them	high
+0x001CE278	func_001CE278	clearLightMats	DESC	fills in light matrices without lights and with full ambient light	high
+0x001CE310	func_001CE310	turnLightMats	DESC	turns the lights' directions into a model's space	high
+0x001EA408	func_001EA408	createLensFX	DESC	makes the object that draws the lens effects	high
+0x001EA990	func_001EA990	beginPacket	DESC	starts the packet of the lens effects	high
+0x001EAA40	func_001EAA40	endPacket	DESC	ends the packet of the lens effects	high
+0x001EAA68	func_001EAA68	setView	DESC	sets the view to draw in and clips to its rectangle	high
+0x001EAB90	func_001EAB90	drawHalo	DESC	draws a halo	high
+0x001EB0A8	func_001EB0A8	drawSun	DESC	draws the sun	high
+0x001DEE80	func_001DEE80	sendLightsAndMatrices	DESC	sends the light matrices and a block of matrices to VU1	high
+0x001DF2D8	func_001DF2D8	sendMatrices	DESC	sends a block of matrices to VU1	high
+0x001E9008	func_001E9008	addPatch	DESC	passes a patch on to the patch manager	high
+0x001E9038	func_001E9038	drawPatches	DESC	has the patch manager draw its patches	high
+0x001E9068	func_001E9068	clearPatches	DESC	has the patch manager forget its patches	high
+0x001C1F50	func_001C1F50	layOutMemory	DESC	divides the GS memory up among the textures and uploads the locked ones	high
+0x001C3480	func_001C3480	beginLoad	DESC	starts a new list of textures to load	high
+0x001C3560	func_001C3560	freeTextures	DESC	gives up all textures and the memory laid out for them	high
+0x001C4D68	func_001C4D68	setState	DESC	makes a state the current one, and notes whether anything changed	high
+0x001C71B0	func_001C71B0	setDefaults	DESC	sets every field to its default	high
+0x001DA5C8	func_001DA5C8	drawQueued	DESC	draws a second pass over the patches that the queued boxes fall on	high
+0x001CAD28	func_001CAD28	compareFogDepth	DESC	sorts the fog entries by depth	high
+0x0019DEF0	func_0019DEF0	drawTyped	DESC	draws the first characters of a text, the next one at half the alpha	high
+0x0019DF90	func_0019DF90	drawTyped	DESC	draws the first characters of a text, the next one at half the alpha	high
+0x0019E3B8	func_0019E3B8	drawTypedWithCursor	DESC	draws the first characters of a text and a blinking cursor after them	high
+0x0019E460	func_0019E460	drawTypedWithCursor	DESC	draws the first characters of a text and a blinking cursor after them	high
+0x0019E380	func_0019E380	setFont	DESC	sets the font to draw with	high
+0x00160140	func_00160140	updateAirSwitch	DESC	moves the animation for a switch in the air to where the rider's switch is	high
+0x001601D0	func_001601D0	updateAirTurn	DESC	mixes the four air animations by the direction the rider pushes in	high
+0x001605A0	func_001605A0	updateSwitch	DESC	mixes the animations for riding forwards and switch	high
+0x00160680	func_00160680	updateTurn	DESC	mixes the animations for turning, braking and riding switch	high
+0x00161118	func_00161118	updateLean	DESC	mixes the animations for leaning to a side, forwards and switch	high
+0x001F8C98	func_001F8C98	setFrontEndPictures	DESC	gives the pictures of the front end their textures from a loaded file	high
+0x001F9080	func_001F9080	setOverlayPictures	DESC	gives the pictures of the overlays their textures from a loaded file	high
+0x001F93C8	func_001F93C8	setLoadingPictures	DESC	gives the pictures of the loading screens their textures from a loaded file	high
+0x001F9550	func_001F9550	setTrickPagePictures	DESC	puts the pictures of a trick book page into the textures kept for them	high
+0x001F9608	func_001F9608	setTrickBookPicture	DESC	puts the first picture of a file into the texture kept for the trick book	high
+0x001F9660	func_001F9660	setProfilePictures	DESC	puts the pictures of a rider's profile into the textures kept for them	high
+0x001F9798	func_001F9798	setDVDPictures	DESC	puts the pictures of the DVD content into the textures kept for them	high
+0x001F9970	func_001F9970	loadFrontEndPictures	DESC	loads the file for setFrontEndPictures, at once or in the background	high
+0x001F99F8	func_001F99F8	loadOverlayPictures	DESC	loads the file for setOverlayPictures, at once or in the background	high
+0x001F9A80	func_001F9A80	loadLoadingPictures	DESC	loads the file for setLoadingPictures, at once or in the background	high
+0x001F9B08	func_001F9B08	loadTrickPagePictures	DESC	loads the file for setTrickPagePictures, at once or in the background	high
+0x001F9B90	func_001F9B90	loadTrickBookPicture	DESC	loads the file for setTrickBookPicture, at once or in the background	high
+0x001F9C18	func_001F9C18	loadProfilePictures	DESC	loads the file for setProfilePictures, at once or in the background	high
+0x001F9CA0	func_001F9CA0	loadDVDPictures	DESC	loads the file for setDVDPictures, at once or in the background	high
+0x001F9EE8	func_001F9EE8	setPicture	DESC	sets a picture by its index	high
+0x001F9F38	func_001F9F38	createSpareTextures	DESC	makes the textures that are filled from files later	high
+0x002059F8	func_002059F8	transformHotSpot	DESC	turns one of the part's hot spots by the matrix of its bone	high
+0x002070A8	func_002070A8	reset	DESC	forgets the models and the animations	high
+0x00202520	func_00202520	getShortestTurn	DESC	the shortest turn from one set of angles to another	high
+0x00202758	func_00202758	blendAngles	DESC	turns part of the way from one set of angles to another	high
+0x00202990	func_00202990	mixAnimations	DESC	mixes the animations into the joints, or into the morph targets without a skeleton	high
+0x002029D8	func_002029D8	mixMorphs	DESC	adds up the weights that the animations give the morph targets	high
+0x00202B00	func_00202B00	mixJoints	DESC	mixes the animations into the angles and positions of the joints	high
+0x00159BA8	func_00159BA8	setAnim	DESC	puts an animation in a slot	high
+0x0015AA40	func_0015AA40	setId	DESC	sets the sequence's id	high
+0x0015AB98	func_0015AB98	getId	DESC	returns the sequence's id	high
+0x0015AA48	func_0015AA48	setWeight	DESC	sets the weight of an animation	high
+0x0015ABA0	func_0015ABA0	getWeight	DESC	returns the weight of an animation	high
+0x0015AA58	func_0015AA58	setProgress	DESC	moves an animation to a part of its length, from 0 to 1	high
+0x0015AA90	func_0015AA90	setFrame	DESC	moves an animation to a frame, not before the first	high
+0x0015ABB0	func_0015ABB0	getFrame	DESC	returns the frame an animation is at	high
+0x0015AAC0	func_0015AAC0	setCount	DESC	sets how many animations are mixed	high
+0x0015ABC0	func_0015ABC0	getCount	DESC	returns how many animations are mixed	high
+0x0015AB58	func_0015AB58	getNumFrames	DESC	returns the number of frames of the first animation	high
+0x0015AB80	func_0015AB80	getMark	DESC	returns the frame of one of the first animation's marks	high
+0x0015ABC8	func_0015ABC8	getAnim	DESC	returns the animation in a slot	high
+0x0015ABD8	func_0015ABD8	getAnim	DESC	returns the animation in a slot	high
+0x00198FC0	func_00198FC0	updateBounds	DESC	moves the bounds to where the object is	high
+0x001998D0	func_001998D0	getFrameMatrix	DESC	returns the matrix of an animated mesh	high
+0x00199320	func_00199320	drawInstance	DESC	draws the instance with the matrices of its animated meshes | virtual, 2 addresses share the slot name	high
+0x0019A8F0	func_00199320	drawInstance	DESC	draws the instance with the matrices of its animated meshes | virtual, 2 addresses share the slot name	high
+0x0019AA18	func_0019AA18	isInView	DESC	whether the instance is in view	high
+0x0019AAB0	func_0019AAB0	createFrames	DESC	makes the frames of the meshes that have an animation	high
+0x0023D4C8	func_0023D4C8	seedAIRandom	DESC	seeds the AI's random numbers	high
+0x0023D5B0	func_0023D5B0	saveAIRandom	DESC	saves the state of the AI's random numbers to a replay frame	high
+0x0023D5C0	func_0023D5C0	restoreAIRandom	DESC	takes the state of the AI's random numbers from a replay frame	high
+0x001C9218	func_001C9218	wrapOffset	DESC	keeps the snow's offset within two boxes	high
+0x001C9310	func_001C9310	drawBox	DESC	draws one box of snow	high
+0x001C9388	func_001C9388	drawBoxes	DESC	draws the boxes of snow that are in view, an eighth of the cube at a time	high
+0x001FAAD0	func_001FAAD0	updateSpeed	DESC	sets the speed by how far ahead of the last player the object is	high
+0x00142AF0	func_00142AF0	init	DESC	makes the instance's own materials, whose textures can be flipped	high
+0x00148350	func_00148350	startAnimation	DESC	starts a camera animation, found by its name	high
+0x0013DBE8	func_0013DBE8	launch	DESC	sends the object off with a velocity, spinning	high
+0x00236530	func_00236530	getMassProperties	DESC	adds up the mass, the centre and the inertia of a rider's spheres	high
+0x001982D0	func_001982D0	findTrackPathAt	DESC	the first path that reaches a distance from the end of the course, with the position there	high
+0x00197738	func_00197738	getPathHeading	SSX3	SSX 3 cPath::getPathHeading(float) (path/basepath.cpp): the direction of the segment that holds the distance	high

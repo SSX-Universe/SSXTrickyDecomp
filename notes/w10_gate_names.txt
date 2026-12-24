@@ -1,0 +1,1253 @@
+Wrote MATCHING.md: 5601 matching, 443 partial, 847 not started
+38 partial(s) without a row in doc/problematic_functions.md:
+  ai/boarder: __tf15cBoarderHandler
+  ai/boarder: __tf12cSpinControl
+  ai/boarder: __tf17cRailSlideControl
+  ai/boarder: __tf15cPrewindControl
+  ai/boarder: __tf18cNaturalAirControl
+  ai/boarder: __tf18cLandNormalControl
+  ai/boarder: __tf22cGateAnticipateControl
+  ai/boarder: __tf18cLessonWaitControl
+  ai/boarder: __tf17cResetWaitControl
+  ai/boarder: __tf18cFinishLineControl
+  ai/boarder: __tf14cCruiseControl
+  ai/boarder: __tf12cBumpControl
+  ai/boarder: __tf21cWipeOutRecoverMotion
+  ai/boarder: __tf14cWipeOutMotion
+  ai/boarder: __tf16cRailSlideMotion
+  ai/boarder: __tf13cGroundMotion
+  ai/boarder: __tf10cAirMotion
+  ai/boarder: __tf15cAirMotionState
+  object/counternode: __tf12cCounterNode
+  _Unknown/tu_00149550: __tf13cCrowdBoxNode
+  _Unknown/tu_001497A8: __tf20cUVScrollTexFlipNode
+  _Unknown/tu_001497A8: __tf12cTexFlipNode
+  _Unknown/tu_00149B00: __tf17cTubeEndBoostNode
+  _Unknown/tu_00149B00: __tf16cRandomBoostNode
+  _Unknown/tu_00149B00: __tf10cTimerNode
+  _Unknown/tu_00149B00: __tf15cTimerNodeState
+  _Unknown/tu_00149B00: __tf21cRandomBoostNodeState
+  _Unknown/tu_00149B00: __tf22cTubeEndBoostNodeState
+  main/lessonman: __tf10cLessonMan
+  bx/bxobjnode: __tf19cBxTypeObjNodeState
+  bx/bxobjnode: __tf19cBxSortObjNodeState
+  _Unknown/tu_00181AD0: __tf5cGame
+  _Unknown/tu_00198810: __tf16cAnimTexFlipNode
+  _Unknown/tu_00198810: __tf14cAnimComboNode
+  _Unknown/tu_00198810: __tf20cAnimObjectNodeState
+  _Unknown/tu_00198810: __tf19cAnimComboNodeState
+  _Unknown/tu_00198810: __tf21cAnimTexFlipNodeState
+  _Unknown/tu_00203A40: __tf18cSkelSequenceState
+matching: 5601 -> 5601
+renamed, moved or gone (were Matching, check by hand): 3
+   func_00203D38()
+   func_00245838()
+   func_002AD7D0()
+0 unknown symbols used by code, 106 only in vtables, in 407 units
+5826 compiled functions, 188 with jump tables (42 of them partials), 209 tables compared, 0 inline copies skipped
+0 matching function(s) with a wrong table, 0 partial(s) to check by hand, 0 jr(s) not followed
+Different data in partials:
+  ui/overlayman: func_001AC678__17cPauseMenuOverlay
+    0x0038E338 (+0x8) is 0x63697254, the C++ has 0x0
+  ui/overlayman: func_001C0058__19cRaceResultsOverlay
+    0x0038E450 (+0x8) is 0x1B3518, the C++ has 0x0
+Check by hand:
+  ui/overlayman: func_001AC678__17cPauseMenuOverlay (partial)
+    0x0038E33C (+0xC) is 0x6F42206B, the C++ has 0x0 or it ends here
+  ui/overlayman: func_001C0058__19cRaceResultsOverlay (partial)
+    0x0038E454 (+0xC) is 0x1B36E0, the C++ has 0x0 or it ends here
+  _Unknown/tu_002307F0: func_00232498__8cBXAudioP8cBoarderPC19tAudioUnknown232498i (partial)
+    +0x0: points to the middle of a function, retail to 0x002330D8
+    +0x4: points to the middle of a function, retail to 0x002330D8
+    +0x8: points to the middle of a function, retail to 0x002330D8
+    +0xC: points to the middle of a function, retail to 0x002330D8
+    +0x10: points to the middle of a function, retail to 0x002330D8
+    +0x14: points to the middle of a function, retail to 0x002330D8
+    +0x18: points to the middle of a function, retail to 0x002330D8
+    +0x1C: points to the middle of a function, retail to 0x002330D8
+    +0x20: points to the middle of a function, retail to 0x002330D8
+    +0x24: points to the middle of a function, retail to 0x002330D8
+    +0x28: points to the middle of a function, retail to 0x002330D8
+    +0x2C: points to the middle of a function, retail to 0x002330D8
+    +0x30: points to the middle of a function, retail to 0x002330D8
+    +0x34: points to the middle of a function, retail to 0x002330D8
+    +0x38: points to the middle of a function, retail to 0x002330D8
+    +0x3C: points to the middle of a function, retail to 0x002330D8
+    +0x40: points to the middle of a function, retail to 0x002330D8
+    +0x44: points to the middle of a function, retail to 0x002330D8
+    +0x48: points to the middle of a function, retail to 0x002330D8
+    +0x4C: points to the middle of a function, retail to 0x002330D8
+    +0x50: points to the middle of a function, retail to 0x002330D8
+    +0x54: points to the middle of a function, retail to 0x002330D8
+    +0x58: points to the middle of a function, retail to 0x002330D8
+    +0x5C: points to the middle of a function, retail to 0x002330D8
+    +0x60: points to the middle of a function, retail to 0x002330D8
+    +0x64: points to the middle of a function, retail to 0x002330D8
+    +0x68: points to the middle of a function, retail to 0x002330D8
+    +0x6C: points to the middle of a function, retail to 0x002330D8
+    +0x70: points to the middle of a function, retail to 0x002330D8
+    +0x74: points to the middle of a function, retail to 0x002330D8
+    +0x78: points to the middle of a function, retail to 0x002330D8
+    +0x7C: points to the middle of a function, retail to 0x002330D8
+    +0x80: points to the middle of a function, retail to 0x002330D8
+    +0x84: points to the middle of a function, retail to 0x002330D8
+    +0x88: points to the middle of a function, retail to 0x002330D8
+    +0x8C: points to the middle of a function, retail to 0x002330D8
+    +0x90: points to the middle of a function, retail to 0x002330D8
+    +0x94: points to the middle of a function, retail to 0x002330D8
+    +0x98: points to the middle of a function, retail to 0x002330D8
+    +0x9C: points to the middle of a function, retail to 0x002330D8
+    +0xA0: points to the middle of a function, retail to 0x002330D8
+    +0xA4: points to the middle of a function, retail to 0x002330D8
+    +0xA8: points to the middle of a function, retail to 0x002330D8
+    +0xAC: points to the middle of a function, retail to 0x002330D8
+    +0xB0: points to the middle of a function, retail to 0x002330D8
+5822 compiled functions, 3241 references to their own data compared, 9 in partials without a counterpart
+0 matching function(s) with a wrong value, 2 partial(s) with a difference, 3 to check by hand
+Different addresses in partials (their rows may be paired wrongly):
+  ai/boarder: __tf12cSpinControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x001239D0
+    +0x24: call __tf17cSpinControlState = 0x001239D0, retail 0x00122EB0
+  ai/boarder: __tf17cRailSlideControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123958
+    +0x24: call __tf22cRailSlideControlState = 0x00123958, retail 0x00122EB0
+  ai/boarder: __tf15cPrewindControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x001238E0
+    +0x24: call __tf20cPrewindControlState = 0x001238E0, retail 0x00122EB0
+  ai/boarder: __tf18cNaturalAirControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123868
+    +0x24: call __tf23cNaturalAirControlState = 0x00123868, retail 0x00122EB0
+  ai/boarder: __tf18cLandNormalControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x001237F0
+    +0x24: call __tf23cLandNormalControlState = 0x001237F0, retail 0x00122EB0
+  ai/boarder: __tf22cGateAnticipateControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123778
+    +0x24: call __tf27cGateAnticipateControlState = 0x00123778, retail 0x00122EB0
+  ai/boarder: __tf18cLessonWaitControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123700
+    +0x24: call __tf23cLessonWaitControlState = 0x00123700, retail 0x00122EB0
+  ai/boarder: __tf17cResetWaitControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123688
+    +0x24: call __tf22cResetWaitControlState = 0x00123688, retail 0x00122EB0
+  ai/boarder: __tf18cFinishLineControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123610
+    +0x24: call __tf23cFinishLineControlState = 0x00123610, retail 0x00122EB0
+  ai/boarder: __tf14cCruiseControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123598
+    +0x24: call __tf19cCruiseControlState = 0x00123598, retail 0x00122EB0
+  ai/boarder: __tf12cBumpControl
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123520
+    +0x24: call __tf17cBumpControlState = 0x00123520, retail 0x00122EB0
+  ai/boarder: __tf21cWipeOutRecoverMotion
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x001234A8
+    +0x24: call __tf26cWipeOutRecoverMotionState = 0x001234A8, retail 0x00122EB0
+  ai/boarder: __tf14cWipeOutMotion
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123430
+    +0x24: call __tf19cWipeoutMotionState = 0x00123430, retail 0x00122EB0
+  ai/boarder: __tf16cRailSlideMotion
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x001233B8
+    +0x24: call __tf21cRailSlideMotionState = 0x001233B8, retail 0x00122EB0
+  ai/boarder: __tf13cGroundMotion
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x00123340
+    +0x24: call __tf18cGroundMotionState = 0x00123340, retail 0x00122EB0
+  ai/boarder: __tf10cAirMotion
+    +0x1C: call __tf8cBoarder = 0x00122EB0, retail 0x001232C8
+    +0x24: call __tf15cAirMotionState = 0x001232C8, retail 0x00122EB0
+  bx/appman: RunModule__7cAppMan
+    +0x80: call func_0017A658__9cPadCache = 0x0017A658, retail 0x0017C998
+  bx/bxobjnode: __tf19cBxTypeObjNodeState
+    +0x24: call __rtti_user = 0x002F8E20, retail 0x00123A48
+  _Unknown/tu_00198810: __tf20cAnimObjectNodeState
+    +0x24: call __rtti_user = 0x002F8E20, retail 0x00123A48
+  ui/hudoverlay: func_001A2C40__11cHUDOverlayiffff
+    +0x244: %hi D_00337FE8 = 0x00337FE8, retail lui 0x34
+  ui/overlayman: func_001C0058__17cPopFinishOverlay
+    +0x4B8: %lo D_0032B390+0x16C0 = 0x0032CA50, retail 0x000016C0
+  ui/overlayman: func_001C0050__16cUnlockedOverlayi
+    +0x294: %lo D_00331EA8+0x4 = 0x00331EAC, retail 0x00331EA8
+  _Unknown/tu_00203A40: __tf18cSkelSequenceState
+    +0x24: call __rtti_user = 0x002F8E20, retail 0x00123A48
+  _Unknown/tu_00203E98: func_002042E8__14cAIUnknown4838Pv
+    +0x38: %hi D_00337C58 = 0x00337C58, retail lui 0x3A
+  util/bxps2memcard: Init__11cPS2MemCard
+    +0x48: %lo D_00345F50 = 0x00345F50, retail 0x00345F54
+    +0x50: %lo D_00345F54 = 0x00345F54, retail 0x00345F50
+  snd/cmn/sst: SNDSTRMI_create
+    +0x60: %lo D_00350768 = 0x00350768, retail 0x00000000
+Not resolved:
+  ai/aistate: __tf7cPostAI
+    0x00114ABC (+0x4): %hi __ti7cPostAI, retail 0x00410000
+    0x00114AC4 (+0xC): %lo __ti7cPostAI, retail 0x0040AF08
+    0x00114AC8 (+0x10): %lo __ti7cPostAI, retail 0x0040AF08
+    0x00114AE0 (+0x28): %hi __ti10cBxObjNode, retail 0x003C0000
+    0x00114AE8 (+0x30): %lo __ti10cBxObjNode, retail 0x003BBBE8
+  _Unknown/tu_00114C00: __tf3cAI
+    0x00114CD4 (+0x4): %hi __ti3cAI, retail 0x00410000
+    0x00114CDC (+0xC): %lo __ti3cAI, retail 0x0040AEC8
+    0x00114CE0 (+0x10): %lo __ti3cAI, retail 0x0040AEC8
+  _Unknown/tu_00114C00: __tf8cAIState
+    0x00114FC8 (+0x8): %hi __ti8cAIState, retail 0x00410000
+    0x00114FD0 (+0x10): %lo __ti8cAIState, retail 0x0040AEF8
+    0x00114FD4 (+0x14): %lo __ti8cAIState, retail 0x0040AEF8
+    0x00114FE4 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00114FE8 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00114FF0 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00115018 (+0x58): %lo __ti8cAIState, retail 0x0040AEF8
+  ai/boarder: __tf22cWipeOutRecoverControl
+    0x0012099C (+0x4): %hi __ti22cWipeOutRecoverControl, retail 0x00410000
+    0x001209A4 (+0xC): %lo __ti22cWipeOutRecoverControl, retail 0x0040AD98
+    0x001209A8 (+0x10): %lo __ti22cWipeOutRecoverControl, retail 0x0040AD98
+  ai/boarder: __tf15cWipeOutControl
+    0x00120AD4 (+0x4): %hi __ti15cWipeOutControl, retail 0x00410000
+    0x00120ADC (+0xC): %lo __ti15cWipeOutControl, retail 0x0040AE08
+    0x00120AE0 (+0x10): %lo __ti15cWipeOutControl, retail 0x0040AE08
+  ai/boarder: __tf20cGetupFromSitControl
+    0x00120C0C (+0x4): %hi __ti20cGetupFromSitControl, retail 0x00410000
+    0x00120C14 (+0xC): %lo __ti20cGetupFromSitControl, retail 0x0040AE38
+    0x00120C18 (+0x10): %lo __ti20cGetupFromSitControl, retail 0x0040AE38
+  ai/boarder: __tf18cSitAndWaitControl
+    0x00120D44 (+0x4): %hi __ti18cSitAndWaitControl, retail 0x00410000
+    0x00120D4C (+0xC): %lo __ti18cSitAndWaitControl, retail 0x0040AD18
+    0x00120D50 (+0x10): %lo __ti18cSitAndWaitControl, retail 0x0040AD18
+  ai/boarder: __tf16cLandHardControl
+    0x001214BC (+0x4): %hi __ti16cLandHardControl, retail 0x00410000
+    0x001214C4 (+0xC): %lo __ti16cLandHardControl, retail 0x0040ABC8
+    0x001214C8 (+0x10): %lo __ti16cLandHardControl, retail 0x0040ABC8
+  ai/boarder: __tf12cJumpControl
+    0x001215F4 (+0x4): %hi __ti12cJumpControl, retail 0x00410000
+    0x001215FC (+0xC): %lo __ti12cJumpControl, retail 0x0040AC98
+    0x00121600 (+0x10): %lo __ti12cJumpControl, retail 0x0040AC98
+  ai/boarder: __tf18cGateLaunchControl
+    0x0012172C (+0x4): %hi __ti18cGateLaunchControl, retail 0x00410000
+    0x00121734 (+0xC): %lo __ti18cGateLaunchControl, retail 0x0040ACE8
+    0x00121738 (+0x10): %lo __ti18cGateLaunchControl, retail 0x0040ACE8
+  ai/boarder: __tf17cGate2BaseControl
+    0x00121AE4 (+0x4): %hi __ti17cGate2BaseControl, retail 0x00410000
+    0x00121AEC (+0xC): %lo __ti17cGate2BaseControl, retail 0x0040AD78
+    0x00121AF0 (+0x10): %lo __ti17cGate2BaseControl, retail 0x0040AD78
+  ai/boarder: __tf19cFakieCruiseControl
+    0x00121E9C (+0x4): %hi __ti19cFakieCruiseControl, retail 0x00410000
+    0x00121EA4 (+0xC): %lo __ti19cFakieCruiseControl, retail 0x0040AB98
+    0x00121EA8 (+0x10): %lo __ti19cFakieCruiseControl, retail 0x0040AB98
+  ai/boarder: __tf19cChangeFakieControl
+    0x00121FD4 (+0x4): %hi __ti19cChangeFakieControl, retail 0x00410000
+    0x00121FDC (+0xC): %lo __ti19cChangeFakieControl, retail 0x0040AD68
+    0x00121FE0 (+0x10): %lo __ti19cChangeFakieControl, retail 0x0040AD68
+  ai/boarder: __tf12cVoidControl
+    0x0012238C (+0x4): %hi __ti12cVoidControl, retail 0x00410000
+    0x00122394 (+0xC): %lo __ti12cVoidControl, retail 0x0040ADC8
+    0x00122398 (+0x10): %lo __ti12cVoidControl, retail 0x0040ADC8
+  ai/boarder: __tf13cStaticMotion
+    0x00122744 (+0x4): %hi __ti13cStaticMotion, retail 0x00410000
+    0x0012274C (+0xC): %lo __ti13cStaticMotion, retail 0x0040AD88
+    0x00122750 (+0x10): %lo __ti13cStaticMotion, retail 0x0040AD88
+  ai/boarder: __tf18cGroundMotionState
+    0x00123348 (+0x8): %hi __ti18cGroundMotionState, retail 0x00410000
+    0x00123350 (+0x10): %lo __ti18cGroundMotionState, retail 0x0040ACC8
+    0x00123354 (+0x14): %lo __ti18cGroundMotionState, retail 0x0040ACC8
+    0x00123364 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123368 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123370 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123398 (+0x58): %lo __ti18cGroundMotionState, retail 0x0040ACC8
+  ai/boarder: __tf21cRailSlideMotionState
+    0x001233C0 (+0x8): %hi __ti21cRailSlideMotionState, retail 0x00410000
+    0x001233C8 (+0x10): %lo __ti21cRailSlideMotionState, retail 0x0040AE58
+    0x001233CC (+0x14): %lo __ti21cRailSlideMotionState, retail 0x0040AE58
+    0x001233DC (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x001233E0 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001233E8 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123410 (+0x58): %lo __ti21cRailSlideMotionState, retail 0x0040AE58
+  ai/boarder: __tf19cWipeoutMotionState
+    0x00123438 (+0x8): %hi __ti19cWipeoutMotionState, retail 0x00410000
+    0x00123440 (+0x10): %lo __ti19cWipeoutMotionState, retail 0x0040AD28
+    0x00123444 (+0x14): %lo __ti19cWipeoutMotionState, retail 0x0040AD28
+    0x00123454 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123458 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123460 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123488 (+0x58): %lo __ti19cWipeoutMotionState, retail 0x0040AD28
+  ai/boarder: __tf26cWipeOutRecoverMotionState
+    0x001234B0 (+0x8): %hi __ti26cWipeOutRecoverMotionState, retail 0x00410000
+    0x001234B8 (+0x10): %lo __ti26cWipeOutRecoverMotionState, retail 0x0040AC08
+    0x001234BC (+0x14): %lo __ti26cWipeOutRecoverMotionState, retail 0x0040AC08
+    0x001234CC (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x001234D0 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001234D8 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123500 (+0x58): %lo __ti26cWipeOutRecoverMotionState, retail 0x0040AC08
+  ai/boarder: __tf17cBumpControlState
+    0x00123528 (+0x8): %hi __ti17cBumpControlState, retail 0x00410000
+    0x00123530 (+0x10): %lo __ti17cBumpControlState, retail 0x0040AD38
+    0x00123534 (+0x14): %lo __ti17cBumpControlState, retail 0x0040AD38
+    0x00123544 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123548 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123550 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123578 (+0x58): %lo __ti17cBumpControlState, retail 0x0040AD38
+  ai/boarder: __tf19cCruiseControlState
+    0x001235A0 (+0x8): %hi __ti19cCruiseControlState, retail 0x00410000
+    0x001235A8 (+0x10): %lo __ti19cCruiseControlState, retail 0x0040ACB8
+    0x001235AC (+0x14): %lo __ti19cCruiseControlState, retail 0x0040ACB8
+    0x001235BC (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x001235C0 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001235C8 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001235F0 (+0x58): %lo __ti19cCruiseControlState, retail 0x0040ACB8
+  ai/boarder: __tf23cFinishLineControlState
+    0x00123618 (+0x8): %hi __ti23cFinishLineControlState, retail 0x00410000
+    0x00123620 (+0x10): %lo __ti23cFinishLineControlState, retail 0x0040ADF8
+    0x00123624 (+0x14): %lo __ti23cFinishLineControlState, retail 0x0040ADF8
+    0x00123634 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123638 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123640 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123668 (+0x58): %lo __ti23cFinishLineControlState, retail 0x0040ADF8
+  ai/boarder: __tf22cResetWaitControlState
+    0x00123690 (+0x8): %hi __ti22cResetWaitControlState, retail 0x00410000
+    0x00123698 (+0x10): %lo __ti22cResetWaitControlState, retail 0x0040ADB8
+    0x0012369C (+0x14): %lo __ti22cResetWaitControlState, retail 0x0040ADB8
+    0x001236AC (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x001236B0 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001236B8 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001236E0 (+0x58): %lo __ti22cResetWaitControlState, retail 0x0040ADB8
+  ai/boarder: __tf23cLessonWaitControlState
+    0x00123708 (+0x8): %hi __ti23cLessonWaitControlState, retail 0x00410000
+    0x00123710 (+0x10): %lo __ti23cLessonWaitControlState, retail 0x0040AC28
+    0x00123714 (+0x14): %lo __ti23cLessonWaitControlState, retail 0x0040AC28
+    0x00123724 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123728 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123730 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123758 (+0x58): %lo __ti23cLessonWaitControlState, retail 0x0040AC28
+  ai/boarder: __tf27cGateAnticipateControlState
+    0x00123780 (+0x8): %hi __ti27cGateAnticipateControlState, retail 0x00410000
+    0x00123788 (+0x10): %lo __ti27cGateAnticipateControlState, retail 0x0040AB68
+    0x0012378C (+0x14): %lo __ti27cGateAnticipateControlState, retail 0x0040AB68
+    0x0012379C (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x001237A0 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001237A8 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001237D0 (+0x58): %lo __ti27cGateAnticipateControlState, retail 0x0040AB68
+  ai/boarder: __tf23cLandNormalControlState
+    0x001237F8 (+0x8): %hi __ti23cLandNormalControlState, retail 0x00410000
+    0x00123800 (+0x10): %lo __ti23cLandNormalControlState, retail 0x0040AB78
+    0x00123804 (+0x14): %lo __ti23cLandNormalControlState, retail 0x0040AB78
+    0x00123814 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123818 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123820 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123848 (+0x58): %lo __ti23cLandNormalControlState, retail 0x0040AB78
+  ai/boarder: __tf23cNaturalAirControlState
+    0x00123870 (+0x8): %hi __ti23cNaturalAirControlState, retail 0x00410000
+    0x00123878 (+0x10): %lo __ti23cNaturalAirControlState, retail 0x0040AC48
+    0x0012387C (+0x14): %lo __ti23cNaturalAirControlState, retail 0x0040AC48
+    0x0012388C (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123890 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123898 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001238C0 (+0x58): %lo __ti23cNaturalAirControlState, retail 0x0040AC48
+  ai/boarder: __tf20cPrewindControlState
+    0x001238E8 (+0x8): %hi __ti20cPrewindControlState, retail 0x00410000
+    0x001238F0 (+0x10): %lo __ti20cPrewindControlState, retail 0x0040ABD8
+    0x001238F4 (+0x14): %lo __ti20cPrewindControlState, retail 0x0040ABD8
+    0x00123904 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123908 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123910 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123938 (+0x58): %lo __ti20cPrewindControlState, retail 0x0040ABD8
+  ai/boarder: __tf22cRailSlideControlState
+    0x00123960 (+0x8): %hi __ti22cRailSlideControlState, retail 0x00410000
+    0x00123968 (+0x10): %lo __ti22cRailSlideControlState, retail 0x0040ACF8
+    0x0012396C (+0x14): %lo __ti22cRailSlideControlState, retail 0x0040ACF8
+    0x0012397C (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x00123980 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123988 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x001239B0 (+0x58): %lo __ti22cRailSlideControlState, retail 0x0040ACF8
+  ai/boarder: __tf17cSpinControlState
+    0x001239D8 (+0x8): %hi __ti17cSpinControlState, retail 0x00410000
+    0x001239E0 (+0x10): %lo __ti17cSpinControlState, retail 0x0040AC68
+    0x001239E4 (+0x14): %lo __ti17cSpinControlState, retail 0x0040AC68
+    0x001239F4 (+0x24): %hi __ti19cReplayRecordHeader, retail 0x003C0000
+    0x001239F8 (+0x28): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123A00 (+0x30): %lo __ti19cReplayRecordHeader, retail 0x003BBB78
+    0x00123A28 (+0x58): %lo __ti17cSpinControlState, retail 0x0040AC68
+  _Unknown/tu_00138210: __tf9cComputer
+    0x0013A5CC (+0x4): %hi __ti9cComputer, retail 0x00410000
+    0x0013A5D4 (+0xC): %lo __ti9cComputer, retail 0x0040AF88
+    0x0013A5D8 (+0x10): %lo __ti9cComputer, retail 0x0040AF88
+  object/counternode: __tf12cCounterNode
+    0x0013B614 (+0x4): %hi __ti12cCounterNode, retail 0x00410000
+    0x0013B61C (+0xC): %lo __ti12cCounterNode, retail 0x0040AFB8
+    0x0013B620 (+0x10): %lo __ti12cCounterNode, retail 0x0040AFB8
+  object/counternode: __tf12cRestoreNode
+    0x0013B684 (+0x4): %hi __ti12cRestoreNode, retail 0x00410000
+    0x0013B68C (+0xC): %lo __ti12cRestoreNode, retail 0x0040AFE8
+    0x0013B690 (+0x10): %lo __ti12cRestoreNode, retail 0x0040AFE8
+  object/counternode: __tf9cDeadNode
+    0x0013B6F4 (+0x4): %hi __ti9cDeadNode, retail 0x00410000
+    0x0013B6FC (+0xC): %lo __ti9cDeadNode, retail 0x0040AFD8
+    0x0013B700 (+0x10): %lo __ti9cDeadNode, retail 0x0040AFD8
+  object/railmannode: __tf12cRailManNode
+    0x0014921C (+0x4): %hi __ti12cRailManNode, retail 0x00410000
+    0x00149224 (+0xC): %lo __ti12cRailManNode, retail 0x0040B128
+    0x00149228 (+0x10): %lo __ti12cRailManNode, retail 0x0040B128
+  object/railmannode: __tf10cMovieNode
+    0x00149274 (+0x4): %hi __ti10cMovieNode, retail 0x00410000
+    0x0014927C (+0xC): %lo __ti10cMovieNode, retail 0x0040B1D8
+    0x00149280 (+0x10): %lo __ti10cMovieNode, retail 0x0040B1D8
+  object/railmannode: __tf19cCollideEmitterNode
+    0x001492CC (+0x4): %hi __ti19cCollideEmitterNode, retail 0x00410000
+    0x001492D4 (+0xC): %lo __ti19cCollideEmitterNode, retail 0x0040B078
+    0x001492D8 (+0x10): %lo __ti19cCollideEmitterNode, retail 0x0040B078
+  object/railmannode: __tf11cCameraNode
+    0x001493EC (+0x4): %hi __ti11cCameraNode, retail 0x00410000
+    0x001493F4 (+0xC): %lo __ti11cCameraNode, retail 0x0040B0A8
+    0x001493F8 (+0x10): %lo __ti11cCameraNode, retail 0x0040B0A8
+  object/railmannode: __tf13cParticleNode
+    0x001494A4 (+0x4): %hi __ti13cParticleNode, retail 0x00410000
+    0x001494AC (+0xC): %lo __ti13cParticleNode, retail 0x0040B188
+    0x001494B0 (+0x10): %lo __ti13cParticleNode, retail 0x0040B188
+  _Unknown/tu_00149550: __tf13cCrowdBoxNode
+    0x0014962C (+0x4): %hi __ti13cCrowdBoxNode, retail 0x00410000
+    0x00149634 (+0xC): %lo __ti13cCrowdBoxNode, retail 0x0040B048
+    0x00149638 (+0x10): %lo __ti13cCrowdBoxNode, retail 0x0040B048
+  _Unknown/tu_00149550: __tf13cDebounceNode
+    0x001496A4 (+0x4): %hi __ti13cDebounceNode, retail 0x00410000
+    0x001496AC (+0xC): %lo __ti13cDebounceNode, retail 0x0040B238
+    0x001496B0 (+0x10): %lo __ti13cDebounceNode, retail 0x0040B238
+  _Unknown/tu_001497A8: __tf20cUVScrollTexFlipNode
+    0x001498DC (+0x4): %hi __ti20cUVScrollTexFlipNode, retail 0x00410000
+    0x001498E4 (+0xC): %lo __ti20cUVScrollTexFlipNode, retail 0x0040B158
+    0x001498E8 (+0x10): %lo __ti20cUVScrollTexFlipNode, retail 0x0040B158
+  _Unknown/tu_001497A8: __tf12cTexFlipNode
+    0x0014998C (+0x4): %hi __ti12cTexFlipNode, retail 0x00410000
+    0x00149994 (+0xC): %lo __ti12cTexFlipNode, retail 0x0040B298
+    0x00149998 (+0x10): %lo __ti12cTexFlipNode, retail 0x0040B298
+  _Unknown/tu_001497A8: __tf8cTexFlip
+    0x00149A14 (+0x4): %hi __ti8cTexFlip, retail 0x003C0000
+    0x00149A1C (+0xC): %lo __ti8cTexFlip, retail 0x003BBBA0
+    0x00149A20 (+0x10): %lo __ti8cTexFlip, retail 0x003BBBA0
+  _Unknown/tu_00149B00: __tf17cTubeEndBoostNode
+    0x00149B94 (+0x4): %hi __ti17cTubeEndBoostNode, retail 0x00410000
+    0x00149B9C (+0xC): %lo __ti17cTubeEndBoostNode, retail 0x0040B148
+    0x00149BA0 (+0x10): %lo __ti17cTubeEndBoostNode, retail 0x0040B148
+  _Unknown/tu_00149B00: __tf16cRandomBoostNode
+    0x00149C0C (+0x4): %hi __ti16cRandomBoostNode, retail 0x00410000
+    0x00149C14 (+0xC): %lo __ti16cRandomBoostNode, retail 0x0040B288
+    0x00149C18 (+0x10): %lo __ti16cRandomBoostNode, retail 0x0040B288
+  _Unknown/tu_00149B00: __tf10cTimerNode
+    0x00149DB4 (+0x4): %hi __ti10cTimerNode, retail 0x00410000
+    0x00149DBC (+0xC): %lo __ti10cTimerNode, retail 0x0040B1E8
+    0x00149DC0 (+0x10): %lo __ti10cTimerNode, retail 0x0040B1E8
+  main/lessonman: __tf10cLessonMan
+    0x0014EF74 (+0x4): %hi __ti10cLessonMan, retail 0x00410000
+    0x0014EF7C (+0xC): %lo __ti10cLessonMan, retail 0x0040B358
+    0x0014EF80 (+0x10): %lo __ti10cLessonMan, retail 0x0040B358
+  main/lessonman: __tf18cLessonExitHandler
+    0x0014EFD4 (+0x4): %hi __ti18cLessonExitHandler, retail 0x00410000
+    0x0014EFDC (+0xC): %lo __ti18cLessonExitHandler, retail 0x0040B388
+    0x0014EFE0 (+0x10): %lo __ti18cLessonExitHandler, retail 0x0040B388
+    0x0014EFF8 (+0x28): %hi __ti19cLessonStateHandler, retail 0x003C0000
+    0x0014F000 (+0x30): %lo __ti19cLessonStateHandler, retail 0x003BBB80
+  _Unknown/tu_00150E38: __tf7cPlayer
+    0x0015366C (+0x4): %hi __ti7cPlayer, retail 0x00410000
+    0x00153674 (+0xC): %lo __ti7cPlayer, retail 0x0040B3E8
+    0x00153678 (+0x10): %lo __ti7cPlayer, retail 0x0040B3E8
+  _Unknown/tu_00154688: __tf14cGameTrickInfo
+    0x00155074 (+0x4): %hi __ti14cGameTrickInfo, retail 0x00410000
+    0x0015507C (+0xC): %lo __ti14cGameTrickInfo, retail 0x0040B408
+    0x00155080 (+0x10): %lo __ti14cGameTrickInfo, retail 0x0040B408
+    0x00155098 (+0x28): %hi __ti10cTrickInfo, retail 0x003C0000
+    0x001550A0 (+0x30): %lo __ti10cTrickInfo, retail 0x003BBBB0
+  input/ps2pad: __tf10cPadDevice
+    0x0017AB84 (+0x4): %hi __ti10cPadDevice, retail 0x003C0000
+    0x0017AB8C (+0xC): %lo __ti10cPadDevice, retail 0x003BBBC8
+    0x0017AB90 (+0x10): %lo __ti10cPadDevice, retail 0x003BBBC8
+  _Unknown/tu_0017AD10: __tf10cPS2Device
+    0x0017B6FC (+0x4): %hi __ti10cPS2Device, retail 0x00410000
+    0x0017B704 (+0xC): %lo __ti10cPS2Device, retail 0x0040B468
+    0x0017B708 (+0x10): %lo __ti10cPS2Device, retail 0x0040B468
+    0x0017B720 (+0x28): %hi __ti10cPadDevice, retail 0x003C0000
+    0x0017B728 (+0x30): %lo __ti10cPadDevice, retail 0x003BBBC8
+  bx/appman: __tf12cApplication
+    0x0017C3CC (+0x4): %hi __ti12cApplication, retail 0x00410000
+    0x0017C3D4 (+0xC): %lo __ti12cApplication, retail 0x0040B568
+    0x0017C3D8 (+0x10): %lo __ti12cApplication, retail 0x0040B568
+    0x0017C3F0 (+0x28): %hi __ti7cAppMan, retail 0x003C0000
+    0x0017C3F8 (+0x30): %lo __ti7cAppMan, retail 0x003BBB40
+  bx/appman: __tf7cAppMan
+    0x0017C4B4 (+0x4): %hi __ti7cAppMan, retail 0x003C0000
+    0x0017C4BC (+0xC): %lo __ti7cAppMan, retail 0x003BBB40
+    0x0017C4C0 (+0x10): %lo __ti7cAppMan, retail 0x003BBB40
+  bx/bxobjnode: __tf14cBxSortObjNode
+    0x0017DD1C (+0x4): %hi __ti14cBxSortObjNode, retail 0x00410000
+    0x0017DD24 (+0xC): %lo __ti14cBxSortObjNode, retail 0x0040B5A8
+    0x0017DD28 (+0x10): %lo __ti14cBxSortObjNode, retail 0x0040B5A8
+  bx/bxobjnode: __tf14cBxTypeObjNode
+    0x0017DDFC (+0x4): %hi __ti14cBxTypeObjNode, retail 0x00410000
+    0x0017DE04 (+0xC): %lo __ti14cBxTypeObjNode, retail 0x0040B578
+    0x0017DE08 (+0x10): %lo __ti14cBxTypeObjNode, retail 0x0040B578
+  bx/bxobjnode: __tf10cBxObjNode
+    0x0017DF34 (+0x4): %hi __ti10cBxObjNode, retail 0x003C0000
+    0x0017DF3C (+0xC): %lo __ti10cBxObjNode, retail 0x003BBBE8
+    0x0017DF40 (+0x10): %lo __ti10cBxObjNode, retail 0x003BBBE8
+  _Unknown/tu_0017E0F8: __5cGame
+    0x0017E0F8 (+0x0): %hi _vt$5cGame, retail 0x00380000
+    0x0017E100 (+0x8): %lo _vt$5cGame, retail 0x00386980
+  _Unknown/tu_0017E0F8: _$_5cGame
+    0x0017ECFC (+0x4): %hi _vt$5cGame, retail 0x00380000
+    0x0017ED04 (+0xC): %lo _vt$5cGame, retail 0x00386980
+  _Unknown/tu_00181AD0: __tf5cGame
+    0x00181DEC (+0x4): %hi __ti5cGame, retail 0x00410000
+    0x00181DF4 (+0xC): %lo __ti5cGame, retail 0x0040B5B8
+    0x00181DF8 (+0x10): %lo __ti5cGame, retail 0x0040B5B8
+  bx/ps2main: __tf16cPS2ExecutionMan
+    0x00182C14 (+0x4): %hi __ti16cPS2ExecutionMan, retail 0x00410000
+    0x00182C1C (+0xC): %lo __ti16cPS2ExecutionMan, retail 0x0040B5D8
+    0x00182C20 (+0x10): %lo __ti16cPS2ExecutionMan, retail 0x0040B5D8
+    0x00182C38 (+0x28): %hi __ti13cExecutionMan, retail 0x003C0000
+    0x00182C40 (+0x30): %lo __ti13cExecutionMan, retail 0x003BBB88
+  bx/ps2main: __tf13cExecutionMan
+    0x00182C8C (+0x4): %hi __ti13cExecutionMan, retail 0x003C0000
+    0x00182C94 (+0xC): %lo __ti13cExecutionMan, retail 0x003BBB88
+    0x00182C98 (+0x10): %lo __ti13cExecutionMan, retail 0x003BBB88
+  main/loadscreens: __tf12cStartScreen
+    0x00184404 (+0x4): %hi __ti12cStartScreen, retail 0x00410000
+    0x0018440C (+0xC): %lo __ti12cStartScreen, retail 0x0040B5E8
+    0x00184410 (+0x10): %lo __ti12cStartScreen, retail 0x0040B5E8
+  _Unknown/tu_001845A0: __tf18cStartScreenSingle
+    0x0018596C (+0x4): %hi __ti18cStartScreenSingle, retail 0x00410000
+    0x00185974 (+0xC): %lo __ti18cStartScreenSingle, retail 0x0040B5F8
+    0x00185978 (+0x10): %lo __ti18cStartScreenSingle, retail 0x0040B5F8
+    0x00185990 (+0x28): %hi __ti12cStartScreen, retail 0x00410000
+    0x00185998 (+0x30): %lo __ti12cStartScreen, retail 0x0040B5E8
+  util/courseresolve: __tf14cCourseResolve
+    0x0018611C (+0x4): %hi __ti14cCourseResolve, retail 0x00410000
+    0x00186124 (+0xC): %lo __ti14cCourseResolve, retail 0x0040ADA8
+    0x00186128 (+0x10): %lo __ti14cCourseResolve, retail 0x0040ADA8
+    0x00186140 (+0x28): %hi __ti18cCourseResolve_PS2, retail 0x00410000
+    0x00186148 (+0x30): %lo __ti18cCourseResolve_PS2, retail 0x0040BD18
+  _Unknown/tu_00186BB0: __tf10cDebugMenu
+    0x001883C4 (+0x4): %hi __ti10cDebugMenu, retail 0x00410000
+    0x001883CC (+0xC): %lo __ti10cDebugMenu, retail 0x0040B668
+    0x001883D0 (+0x10): %lo __ti10cDebugMenu, retail 0x0040B668
+    0x001883E8 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x001883F0 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  _Unknown/tu_00186BB0: __tf16cSoundVolumeMenu
+    0x001884E4 (+0x4): %hi __ti16cSoundVolumeMenu, retail 0x00410000
+    0x001884EC (+0xC): %lo __ti16cSoundVolumeMenu, retail 0x0040B638
+    0x001884F0 (+0x10): %lo __ti16cSoundVolumeMenu, retail 0x0040B638
+    0x00188508 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x00188510 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  _Unknown/tu_00186BB0: __tf16cGameOptionsMenu
+    0x001885EC (+0x4): %hi __ti16cGameOptionsMenu, retail 0x00410000
+    0x001885F4 (+0xC): %lo __ti16cGameOptionsMenu, retail 0x0040B628
+    0x001885F8 (+0x10): %lo __ti16cGameOptionsMenu, retail 0x0040B628
+    0x00188610 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x00188618 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  _Unknown/tu_00186BB0: __tf18cRenderOptionsMenu
+    0x001886AC (+0x4): %hi __ti18cRenderOptionsMenu, retail 0x00410000
+    0x001886B4 (+0xC): %lo __ti18cRenderOptionsMenu, retail 0x0040B648
+    0x001886B8 (+0x10): %lo __ti18cRenderOptionsMenu, retail 0x0040B648
+    0x001886D0 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x001886D8 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  _Unknown/tu_00186BB0: __tf15cResolutionMenu
+    0x001887AC (+0x4): %hi __ti15cResolutionMenu, retail 0x00410000
+    0x001887B4 (+0xC): %lo __ti15cResolutionMenu, retail 0x0040B658
+    0x001887B8 (+0x10): %lo __ti15cResolutionMenu, retail 0x0040B658
+    0x001887D0 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x001887D8 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  _Unknown/tu_00186BB0: __tf18cBezierOptionsMenu
+    0x001888BC (+0x4): %hi __ti18cBezierOptionsMenu, retail 0x00410000
+    0x001888C4 (+0xC): %lo __ti18cBezierOptionsMenu, retail 0x0040B618
+    0x001888C8 (+0x10): %lo __ti18cBezierOptionsMenu, retail 0x0040B618
+    0x001888E0 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x001888E8 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  util/menu: __tf10cErrorMenu
+    0x0018DF84 (+0x4): %hi __ti10cErrorMenu, retail 0x00410000
+    0x0018DF8C (+0xC): %lo __ti10cErrorMenu, retail 0x0040AC88
+    0x0018DF90 (+0x10): %lo __ti10cErrorMenu, retail 0x0040AC88
+    0x0018DFA8 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x0018DFB0 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  util/menu: __tf12cRGBMenuItem
+    0x0018E034 (+0x4): %hi __ti12cRGBMenuItem, retail 0x00410000
+    0x0018E03C (+0xC): %lo __ti12cRGBMenuItem, retail 0x0040B6C8
+    0x0018E040 (+0x10): %lo __ti12cRGBMenuItem, retail 0x0040B6C8
+    0x0018E058 (+0x28): %hi __ti15cExpandMenuItem, retail 0x00410000
+    0x0018E060 (+0x30): %lo __ti15cExpandMenuItem, retail 0x0040B678
+  util/menu: __tf17cRGBTitleMenuItem
+    0x0018E0F4 (+0x4): %hi __ti17cRGBTitleMenuItem, retail 0x00410000
+    0x0018E0FC (+0xC): %lo __ti17cRGBTitleMenuItem, retail 0x0040B708
+    0x0018E100 (+0x10): %lo __ti17cRGBTitleMenuItem, retail 0x0040B708
+    0x0018E118 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E120 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf15cExpandMenuItem
+    0x0018E14C (+0x4): %hi __ti15cExpandMenuItem, retail 0x00410000
+    0x0018E154 (+0xC): %lo __ti15cExpandMenuItem, retail 0x0040B678
+    0x0018E158 (+0x10): %lo __ti15cExpandMenuItem, retail 0x0040B678
+    0x0018E170 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E178 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf19cExpandMenuItemMenu
+    0x0018E1DC (+0x4): %hi __ti19cExpandMenuItemMenu, retail 0x00410000
+    0x0018E1E4 (+0xC): %lo __ti19cExpandMenuItemMenu, retail 0x0040B6B8
+    0x0018E1E8 (+0x10): %lo __ti19cExpandMenuItemMenu, retail 0x0040B6B8
+    0x0018E200 (+0x28): %hi __ti5cMenu, retail 0x003C0000
+    0x0018E208 (+0x30): %lo __ti5cMenu, retail 0x003BBBF8
+  util/menu: __tf14cColorMenuItem
+    0x0018E234 (+0x4): %hi __ti14cColorMenuItem, retail 0x00410000
+    0x0018E23C (+0xC): %lo __ti14cColorMenuItem, retail 0x0040B6D8
+    0x0018E240 (+0x10): %lo __ti14cColorMenuItem, retail 0x0040B6D8
+    0x0018E258 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E260 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf15cStringMenuItem
+    0x0018E28C (+0x4): %hi __ti15cStringMenuItem, retail 0x00410000
+    0x0018E294 (+0xC): %lo __ti15cStringMenuItem, retail 0x0040B758
+    0x0018E298 (+0x10): %lo __ti15cStringMenuItem, retail 0x0040B758
+    0x0018E2B0 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E2B8 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf14cAngleMenuItem
+    0x0018E314 (+0x4): %hi __ti14cAngleMenuItem, retail 0x00410000
+    0x0018E31C (+0xC): %lo __ti14cAngleMenuItem, retail 0x0040B688
+    0x0018E320 (+0x10): %lo __ti14cAngleMenuItem, retail 0x0040B688
+    0x0018E338 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E340 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf14cFloatMenuItem
+    0x0018E39C (+0x4): %hi __ti14cFloatMenuItem, retail 0x00410000
+    0x0018E3A4 (+0xC): %lo __ti14cFloatMenuItem, retail 0x0040B728
+    0x0018E3A8 (+0x10): %lo __ti14cFloatMenuItem, retail 0x0040B728
+    0x0018E3C0 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E3C8 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf12cIntMenuItem
+    0x0018E404 (+0x4): %hi __ti12cIntMenuItem, retail 0x00410000
+    0x0018E40C (+0xC): %lo __ti12cIntMenuItem, retail 0x0040B738
+    0x0018E410 (+0x10): %lo __ti12cIntMenuItem, retail 0x0040B738
+    0x0018E428 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E430 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf14cSpaceMenuItem
+    0x0018E45C (+0x4): %hi __ti14cSpaceMenuItem, retail 0x00410000
+    0x0018E464 (+0xC): %lo __ti14cSpaceMenuItem, retail 0x0040B698
+    0x0018E468 (+0x10): %lo __ti14cSpaceMenuItem, retail 0x0040B698
+    0x0018E480 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E488 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf13cNullMenuItem
+    0x0018E4C4 (+0x4): %hi __ti13cNullMenuItem, retail 0x00410000
+    0x0018E4CC (+0xC): %lo __ti13cNullMenuItem, retail 0x0040B718
+    0x0018E4D0 (+0x10): %lo __ti13cNullMenuItem, retail 0x0040B718
+    0x0018E4E8 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E4F0 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf16cCommandMenuItem
+    0x0018E52C (+0x4): %hi __ti16cCommandMenuItem, retail 0x00410000
+    0x0018E534 (+0xC): %lo __ti16cCommandMenuItem, retail 0x0040B768
+    0x0018E538 (+0x10): %lo __ti16cCommandMenuItem, retail 0x0040B768
+    0x0018E550 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E558 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf12cPopMenuItem
+    0x0018E58C (+0x4): %hi __ti12cPopMenuItem, retail 0x00410000
+    0x0018E594 (+0xC): %lo __ti12cPopMenuItem, retail 0x0040B6F8
+    0x0018E598 (+0x10): %lo __ti12cPopMenuItem, retail 0x0040B6F8
+    0x0018E5B0 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E5B8 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf12cSubMenuItem
+    0x0018E5EC (+0x4): %hi __ti12cSubMenuItem, retail 0x00410000
+    0x0018E5F4 (+0xC): %lo __ti12cSubMenuItem, retail 0x0040B6A8
+    0x0018E5F8 (+0x10): %lo __ti12cSubMenuItem, retail 0x0040B6A8
+    0x0018E610 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E618 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf13cEnumMenuItem
+    0x0018E664 (+0x4): %hi __ti13cEnumMenuItem, retail 0x00410000
+    0x0018E66C (+0xC): %lo __ti13cEnumMenuItem, retail 0x0040B6E8
+    0x0018E670 (+0x10): %lo __ti13cEnumMenuItem, retail 0x0040B6E8
+    0x0018E688 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E690 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  util/menu: __tf13cBoolMenuItem
+    0x0018E6CC (+0x4): %hi __ti13cBoolMenuItem, retail 0x00410000
+    0x0018E6D4 (+0xC): %lo __ti13cBoolMenuItem, retail 0x0040B748
+    0x0018E6D8 (+0x10): %lo __ti13cBoolMenuItem, retail 0x0040B748
+    0x0018E6F0 (+0x28): %hi __ti9cMenuItem, retail 0x003C0000
+    0x0018E6F8 (+0x30): %lo __ti9cMenuItem, retail 0x003BBC00
+  _Unknown/tu_00198810: __tf16cAnimTexFlipNode
+    0x0019ACBC (+0x4): %hi __ti16cAnimTexFlipNode, retail 0x00410000
+    0x0019ACC4 (+0xC): %lo __ti16cAnimTexFlipNode, retail 0x0040B7A8
+    0x0019ACC8 (+0x10): %lo __ti16cAnimTexFlipNode, retail 0x0040B7A8
+  _Unknown/tu_00198810: __tf14cAnimComboNode
+    0x0019AD1C (+0x4): %hi __ti14cAnimComboNode, retail 0x00410000
+    0x0019AD24 (+0xC): %lo __ti14cAnimComboNode, retail 0x0040B7F8
+    0x0019AD28 (+0x10): %lo __ti14cAnimComboNode, retail 0x0040B7F8
+  _Unknown/tu_00198810: __tf14cAnimDeltaNode
+    0x0019AD94 (+0x4): %hi __ti14cAnimDeltaNode, retail 0x00410000
+    0x0019AD9C (+0xC): %lo __ti14cAnimDeltaNode, retail 0x0040B7D8
+    0x0019ADA0 (+0x10): %lo __ti14cAnimDeltaNode, retail 0x0040B7D8
+  _Unknown/tu_00198810: __tf15cAnimObjectNode
+    0x0019AE0C (+0x4): %hi __ti15cAnimObjectNode, retail 0x00410000
+    0x0019AE14 (+0xC): %lo __ti15cAnimObjectNode, retail 0x0040B798
+    0x0019AE18 (+0x10): %lo __ti15cAnimObjectNode, retail 0x0040B798
+  ui/overlayman: __tf23cSelectNextEventOverlay
+    0x001BDD34 (+0x4): %hi __ti23cSelectNextEventOverlay, retail 0x00410000
+    0x001BDD3C (+0xC): %lo __ti23cSelectNextEventOverlay, retail 0x0040B908
+    0x001BDD40 (+0x10): %lo __ti23cSelectNextEventOverlay, retail 0x0040B908
+  ui/overlayman: __tf23cSelectNextVenueOverlay
+    0x001BE08C (+0x4): %hi __ti23cSelectNextVenueOverlay, retail 0x00410000
+    0x001BE094 (+0xC): %lo __ti23cSelectNextVenueOverlay, retail 0x0040B8E8
+    0x001BE098 (+0x10): %lo __ti23cSelectNextVenueOverlay, retail 0x0040B8E8
+  ui/overlayman: __tf25cPointDistributionOverlay
+    0x001BE3FC (+0x4): %hi __ti25cPointDistributionOverlay, retail 0x00410000
+    0x001BE404 (+0xC): %lo __ti25cPointDistributionOverlay, retail 0x0040B848
+    0x001BE408 (+0x10): %lo __ti25cPointDistributionOverlay, retail 0x0040B848
+  ui/overlayman: __tf24cLessonControllerOverlay
+    0x001BE4A4 (+0x4): %hi __ti24cLessonControllerOverlay, retail 0x00410000
+    0x001BE4AC (+0xC): %lo __ti24cLessonControllerOverlay, retail 0x0040B928
+    0x001BE4B0 (+0x10): %lo __ti24cLessonControllerOverlay, retail 0x0040B928
+    0x001BE4C8 (+0x28): %hi __ti16cBackdropOverlay, retail 0x00410000
+    0x001BE4D0 (+0x30): %lo __ti16cBackdropOverlay, retail 0x0040B888
+  ui/overlayman: __tf14cLessonOverlay
+    0x001BE544 (+0x4): %hi __ti14cLessonOverlay, retail 0x00410000
+    0x001BE54C (+0xC): %lo __ti14cLessonOverlay, retail 0x0040B8B8
+    0x001BE550 (+0x10): %lo __ti14cLessonOverlay, retail 0x0040B8B8
+    0x001BE568 (+0x28): %hi __ti16cBackdropOverlay, retail 0x00410000
+    0x001BE570 (+0x30): %lo __ti16cBackdropOverlay, retail 0x0040B888
+  ui/overlayman: __tf17cBlackFadeOverlay
+    0x001BE5E4 (+0x4): %hi __ti17cBlackFadeOverlay, retail 0x00410000
+    0x001BE5EC (+0xC): %lo __ti17cBlackFadeOverlay, retail 0x0040B8A8
+    0x001BE5F0 (+0x10): %lo __ti17cBlackFadeOverlay, retail 0x0040B8A8
+    0x001BE608 (+0x28): %hi __ti14cScreenOverlay, retail 0x003C0000
+    0x001BE610 (+0x30): %lo __ti14cScreenOverlay, retail 0x003BBC10
+  ui/overlayman: __tf20cPopAsyncLoadOverlay
+    0x001BE68C (+0x4): %hi __ti20cPopAsyncLoadOverlay, retail 0x00410000
+    0x001BE694 (+0xC): %lo __ti20cPopAsyncLoadOverlay, retail 0x0040B878
+    0x001BE698 (+0x10): %lo __ti20cPopAsyncLoadOverlay, retail 0x0040B878
+    0x001BE6B0 (+0x28): %hi __ti14cScreenOverlay, retail 0x003C0000
+    0x001BE6B8 (+0x30): %lo __ti14cScreenOverlay, retail 0x003BBC10
+  ui/overlayman: __tf17cPopFinishOverlay
+    0x001BE73C (+0x4): %hi __ti17cPopFinishOverlay, retail 0x00410000
+    0x001BE744 (+0xC): %lo __ti17cPopFinishOverlay, retail 0x0040B8D8
+    0x001BE748 (+0x10): %lo __ti17cPopFinishOverlay, retail 0x0040B8D8
+    0x001BE760 (+0x28): %hi __ti14cScreenOverlay, retail 0x003C0000
+    0x001BE768 (+0x30): %lo __ti14cScreenOverlay, retail 0x003BBC10
+  ui/overlayman: __tf17cCountdownOverlay
+    0x001BE7DC (+0x4): %hi __ti17cCountdownOverlay, retail 0x00410000
+    0x001BE7E4 (+0xC): %lo __ti17cCountdownOverlay, retail 0x0040B9B8
+    0x001BE7E8 (+0x10): %lo __ti17cCountdownOverlay, retail 0x0040B9B8
+    0x001BE800 (+0x28): %hi __ti14cScreenOverlay, retail 0x003C0000
+    0x001BE808 (+0x30): %lo __ti14cScreenOverlay, retail 0x003BBC10
+  ui/overlayman: __tf17cPauseMenuOverlay
+    0x001BEA64 (+0x4): %hi __ti17cPauseMenuOverlay, retail 0x00410000
+    0x001BEA6C (+0xC): %lo __ti17cPauseMenuOverlay, retail 0x0040B858
+    0x001BEA70 (+0x10): %lo __ti17cPauseMenuOverlay, retail 0x0040B858
+  ui/overlayman: __tf16cUnlockedOverlay
+    0x001BEC7C (+0x4): %hi __ti16cUnlockedOverlay, retail 0x00410000
+    0x001BEC84 (+0xC): %lo __ti16cUnlockedOverlay, retail 0x0040B958
+    0x001BEC88 (+0x10): %lo __ti16cUnlockedOverlay, retail 0x0040B958
+  ui/overlayman: __tf16cHelpRaceOverlay
+    0x001BEEAC (+0x4): %hi __ti16cHelpRaceOverlay, retail 0x00410000
+    0x001BEEB4 (+0xC): %lo __ti16cHelpRaceOverlay, retail 0x0040B918
+    0x001BEEB8 (+0x10): %lo __ti16cHelpRaceOverlay, retail 0x0040B918
+  ui/overlayman: __tf16cNextRaceOverlay
+    0x001BF0DC (+0x4): %hi __ti16cNextRaceOverlay, retail 0x00410000
+    0x001BF0E4 (+0xC): %lo __ti16cNextRaceOverlay, retail 0x0040B988
+    0x001BF0E8 (+0x10): %lo __ti16cNextRaceOverlay, retail 0x0040B988
+  ui/overlayman: __tf21cHiScoreRecordOverlay
+    0x001BF2F4 (+0x4): %hi __ti21cHiScoreRecordOverlay, retail 0x00410000
+    0x001BF2FC (+0xC): %lo __ti21cHiScoreRecordOverlay, retail 0x0040B828
+    0x001BF300 (+0x10): %lo __ti21cHiScoreRecordOverlay, retail 0x0040B828
+  ui/overlayman: __tf20cViewHiScoresOverlay
+    0x001BF504 (+0x4): %hi __ti20cViewHiScoresOverlay, retail 0x00410000
+    0x001BF50C (+0xC): %lo __ti20cViewHiScoresOverlay, retail 0x0040B818
+    0x001BF510 (+0x10): %lo __ti20cViewHiScoresOverlay, retail 0x0040B818
+  ui/overlayman: __tf19cRaceResultsOverlay
+    0x001BF8BC (+0x4): %hi __ti19cRaceResultsOverlay, retail 0x00410000
+    0x001BF8C4 (+0xC): %lo __ti19cRaceResultsOverlay, retail 0x0040B938
+    0x001BF8C8 (+0x10): %lo __ti19cRaceResultsOverlay, retail 0x0040B938
+  ui/overlayman: __tf15cResultsOverlay
+    0x001BFD74 (+0x4): %hi __ti15cResultsOverlay, retail 0x00410000
+    0x001BFD7C (+0xC): %lo __ti15cResultsOverlay, retail 0x0040B968
+    0x001BFD80 (+0x10): %lo __ti15cResultsOverlay, retail 0x0040B968
+  ui/overlayman: __tf12cSaveOverlay
+    0x001BFF0C (+0x4): %hi __ti12cSaveOverlay, retail 0x00410000
+    0x001BFF14 (+0xC): %lo __ti12cSaveOverlay, retail 0x0040B9A8
+    0x001BFF18 (+0x10): %lo __ti12cSaveOverlay, retail 0x0040B9A8
+  ui/overlayman: __tf16cBackdropOverlay
+    0x001BFFCC (+0x4): %hi __ti16cBackdropOverlay, retail 0x00410000
+    0x001BFFD4 (+0xC): %lo __ti16cBackdropOverlay, retail 0x0040B888
+    0x001BFFD8 (+0x10): %lo __ti16cBackdropOverlay, retail 0x0040B888
+    0x001BFFF0 (+0x28): %hi __ti14cScreenOverlay, retail 0x003C0000
+    0x001BFFF8 (+0x30): %lo __ti14cScreenOverlay, retail 0x003BBC10
+  object/objnodes: __tf14cSkyBoxObjNode
+    0x001C7D04 (+0x4): %hi __ti14cSkyBoxObjNode, retail 0x00410000
+    0x001C7D0C (+0xC): %lo __ti14cSkyBoxObjNode, retail 0x0040B9F8
+    0x001C7D10 (+0x10): %lo __ti14cSkyBoxObjNode, retail 0x0040B9F8
+    0x001C7D28 (+0x28): %hi __ti10cBxObjNode, retail 0x003C0000
+    0x001C7D30 (+0x30): %lo __ti10cBxObjNode, retail 0x003BBBE8
+  object/objnodes: __tf14cModelsObjNode
+    0x001C7DA4 (+0x4): %hi __ti14cModelsObjNode, retail 0x00410000
+    0x001C7DAC (+0xC): %lo __ti14cModelsObjNode, retail 0x0040B9D8
+    0x001C7DB0 (+0x10): %lo __ti14cModelsObjNode, retail 0x0040B9D8
+    0x001C7DC8 (+0x28): %hi __ti10cBxObjNode, retail 0x003C0000
+    0x001C7DD0 (+0x30): %lo __ti10cBxObjNode, retail 0x003BBBE8
+  visualfx/snowfall: __tf12cSnowFallMan
+    0x001C9A9C (+0x4): %hi __ti12cSnowFallMan, retail 0x00410000
+    0x001C9AA4 (+0xC): %lo __ti12cSnowFallMan, retail 0x0040BA08
+    0x001C9AA8 (+0x10): %lo __ti12cSnowFallMan, retail 0x0040BA08
+    0x001C9AC0 (+0x28): %hi __ti10cBxObjNode, retail 0x003C0000
+    0x001C9AC8 (+0x30): %lo __ti10cBxObjNode, retail 0x003BBBE8
+  object/keyframeanim: __tf13cCamAnimFrame
+    0x001CB90C (+0x4): %hi __ti13cCamAnimFrame, retail 0x00410000
+    0x001CB914 (+0xC): %lo __ti13cCamAnimFrame, retail 0x0040BA38
+    0x001CB918 (+0x10): %lo __ti13cCamAnimFrame, retail 0x0040BA38
+    0x001CB930 (+0x28): %hi __ti10cAnimFrame, retail 0x00410000
+    0x001CB938 (+0x30): %lo __ti10cAnimFrame, retail 0x0040BA68
+  object/keyframeanim: __tf14cMeshAnimFrame
+    0x001CB9F4 (+0x4): %hi __ti14cMeshAnimFrame, retail 0x00410000
+    0x001CB9FC (+0xC): %lo __ti14cMeshAnimFrame, retail 0x0040BA48
+    0x001CBA00 (+0x10): %lo __ti14cMeshAnimFrame, retail 0x0040BA48
+    0x001CBA18 (+0x28): %hi __ti10cAnimFrame, retail 0x00410000
+    0x001CBA20 (+0x30): %lo __ti10cAnimFrame, retail 0x0040BA68
+  render/ps2graphicsman: __tf10cBezierMan
+    0x001DB934 (+0x4): %hi __ti10cBezierMan, retail 0x003C0000
+    0x001DB93C (+0xC): %lo __ti10cBezierMan, retail 0x003BBBE0
+    0x001DB940 (+0x10): %lo __ti10cBezierMan, retail 0x003BBBE0
+  render/ps2graphicsman: __tf12cPS2GridMesh
+    0x001E8DD4 (+0x4): %hi __ti12cPS2GridMesh, retail 0x00410000
+    0x001E8DDC (+0xC): %lo __ti12cPS2GridMesh, retail 0x0040BAB8
+    0x001E8DE0 (+0x10): %lo __ti12cPS2GridMesh, retail 0x0040BAB8
+    0x001E8DF8 (+0x28): %hi __ti9cGridMesh, retail 0x003C0000
+    0x001E8E00 (+0x30): %lo __ti9cGridMesh, retail 0x003BBC40
+  render/ps2graphicsman: __tf15cPS2GraphicsMan
+    0x001EA074 (+0x4): %hi __ti15cPS2GraphicsMan, retail 0x00410000
+    0x001EA07C (+0xC): %lo __ti15cPS2GraphicsMan, retail 0x0040BAA8
+    0x001EA080 (+0x10): %lo __ti15cPS2GraphicsMan, retail 0x0040BAA8
+    0x001EA098 (+0x28): %hi __ti12cGraphicsMan, retail 0x003C0000
+    0x001EA0A0 (+0x30): %lo __ti12cGraphicsMan, retail 0x003BBC38
+  render/ps2graphicsman: __tf12cPS2LightMan
+    0x001EA244 (+0x4): %hi __ti12cPS2LightMan, retail 0x00410000
+    0x001EA24C (+0xC): %lo __ti12cPS2LightMan, retail 0x0040B528
+    0x001EA250 (+0x10): %lo __ti12cPS2LightMan, retail 0x0040B528
+    0x001EA268 (+0x28): %hi __ti9cLightMan, retail 0x003C0000
+    0x001EA270 (+0x30): %lo __ti9cLightMan, retail 0x003BBC28
+  render/ps2graphicsman: __tf9cGridMesh
+    0x001EA29C (+0x4): %hi __ti9cGridMesh, retail 0x003C0000
+    0x001EA2A4 (+0xC): %lo __ti9cGridMesh, retail 0x003BBC40
+    0x001EA2A8 (+0x10): %lo __ti9cGridMesh, retail 0x003BBC40
+  ui/replayoverlay: __tf14cReplayOverlay
+    0x001F0784 (+0x4): %hi __ti14cReplayOverlay, retail 0x00410000
+    0x001F078C (+0xC): %lo __ti14cReplayOverlay, retail 0x0040BAD8
+    0x001F0790 (+0x10): %lo __ti14cReplayOverlay, retail 0x0040BAD8
+  ui/replayoverlay: __tf21cReplayControlOverlay
+    0x001F080C (+0x4): %hi __ti21cReplayControlOverlay, retail 0x00410000
+    0x001F0814 (+0xC): %lo __ti21cReplayControlOverlay, retail 0x0040BAE8
+    0x001F0818 (+0x10): %lo __ti21cReplayControlOverlay, retail 0x0040BAE8
+    0x001F0830 (+0x28): %hi __ti16cBackdropOverlay, retail 0x00410000
+    0x001F0838 (+0x30): %lo __ti16cBackdropOverlay, retail 0x0040B888
+  _Unknown/tu_001FF6F0: __tf15cVideoStreamMan
+    0x00200304 (+0x4): %hi __ti15cVideoStreamMan, retail 0x00410000
+    0x0020030C (+0xC): %lo __ti15cVideoStreamMan, retail 0x0040BB18
+    0x00200310 (+0x10): %lo __ti15cVideoStreamMan, retail 0x0040BB18
+    0x00200328 (+0x28): %hi __ti10cBxObjNode, retail 0x003C0000
+    0x00200330 (+0x30): %lo __ti10cBxObjNode, retail 0x003BBBE8
+  _Unknown/tu_00203A40: __tf13cSkelSequence
+    0x00203D7C (+0x4): %hi __ti13cSkelSequence, retail 0x00410000
+    0x00203D84 (+0xC): %lo __ti13cSkelSequence, retail 0x0040BB48
+    0x00203D88 (+0x10): %lo __ti13cSkelSequence, retail 0x0040BB48
+    0x00203DA0 (+0x28): %hi __ti18cSkelSequenceState, retail 0x00410000
+    0x00203DA8 (+0x30): %lo __ti18cSkelSequenceState, retail 0x0040BB38
+  _Unknown/tu_0023B520: __tf14cMemoryBigFile
+    0x0023CFF4 (+0x4): %hi __ti14cMemoryBigFile, retail 0x00410000
+    0x0023CFFC (+0xC): %lo __ti14cMemoryBigFile, retail 0x0040BC58
+    0x0023D000 (+0x10): %lo __ti14cMemoryBigFile, retail 0x0040BC58
+    0x0023D018 (+0x28): %hi __ti13cAsyncBigFile, retail 0x003C0000
+    0x0023D020 (+0x30): %lo __ti13cAsyncBigFile, retail 0x003BBC50
+  _Unknown/tu_002400F8: __tf8cMemCard
+    0x00240124 (+0x4): %hi __ti8cMemCard, retail 0x003C0000
+    0x0024012C (+0xC): %lo __ti8cMemCard, retail 0x003BBB90
+    0x00240130 (+0x10): %lo __ti8cMemCard, retail 0x003BBB90
+  main/courseresolve_common: __tf21cCourseResolve_Common
+    0x0025556C (+0x4): %hi __ti21cCourseResolve_Common, retail 0x003C0000
+    0x00255574 (+0xC): %lo __ti21cCourseResolve_Common, retail 0x003BBC60
+    0x00255578 (+0x10): %lo __ti21cCourseResolve_Common, retail 0x003BBC60
+  main/courseresolve_ps2: __tf18cCourseResolve_PS2
+    0x0025613C (+0x4): %hi __ti18cCourseResolve_PS2, retail 0x00410000
+    0x00256144 (+0xC): %lo __ti18cCourseResolve_PS2, retail 0x0040BD18
+    0x00256148 (+0x10): %lo __ti18cCourseResolve_PS2, retail 0x0040BD18
+    0x00256160 (+0x28): %hi __ti21cCourseResolve_Common, retail 0x003C0000
+    0x00256168 (+0x30): %lo __ti21cCourseResolve_Common, retail 0x003BBC60
+  fe/fe3dscene: __tf5cFE3D
+    0x00265D54 (+0x4): %hi __ti5cFE3D, retail 0x00410000
+    0x00265D5C (+0xC): %lo __ti5cFE3D, retail 0x0040BD68
+    0x00265D60 (+0x10): %lo __ti5cFE3D, retail 0x0040BD68
+  fe/fe3dcharacter: __tf14cFE3DCharacter
+    0x00267E54 (+0x4): %hi __ti14cFE3DCharacter, retail 0x00410000
+    0x00267E5C (+0xC): %lo __ti14cFE3DCharacter, retail 0x0040BD78
+    0x00267E60 (+0x10): %lo __ti14cFE3DCharacter, retail 0x0040BD78
+    0x00267E78 (+0x28): %hi __ti10cFE3DThing, retail 0x00410000
+    0x00267E80 (+0x30): %lo __ti10cFE3DThing, retail 0x0040BF88
+  _Unknown/tu_00268940: __tf11cFE3DDialog
+    0x00268DEC (+0x4): %hi __ti11cFE3DDialog, retail 0x00410000
+    0x00268DF4 (+0xC): %lo __ti11cFE3DDialog, retail 0x0040BD88
+    0x00268DF8 (+0x10): %lo __ti11cFE3DDialog, retail 0x0040BD88
+    0x00268E10 (+0x28): %hi __ti11cFE3DWGroup, retail 0x00410000
+    0x00268E18 (+0x30): %lo __ti11cFE3DWGroup, retail 0x0040B838
+  _Unknown/tu_00269388: __tf17cListFE3DUpdateOp
+    0x002693F4 (+0x4): %hi __ti17cListFE3DUpdateOp, retail 0x00410000
+    0x002693FC (+0xC): %lo __ti17cListFE3DUpdateOp, retail 0x0040B488
+    0x00269400 (+0x10): %lo __ti17cListFE3DUpdateOp, retail 0x0040B488
+    0x00269418 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x00269420 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf21cListFE3DRenderTextOp
+    0x0026947C (+0x4): %hi __ti21cListFE3DRenderTextOp, retail 0x00410000
+    0x00269484 (+0xC): %lo __ti21cListFE3DRenderTextOp, retail 0x0040B538
+    0x00269488 (+0x10): %lo __ti21cListFE3DRenderTextOp, retail 0x0040B538
+    0x002694A0 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x002694A8 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf17cListFE3DRenderOp
+    0x0026950C (+0x4): %hi __ti17cListFE3DRenderOp, retail 0x00410000
+    0x00269514 (+0xC): %lo __ti17cListFE3DRenderOp, retail 0x0040B4E8
+    0x00269518 (+0x10): %lo __ti17cListFE3DRenderOp, retail 0x0040B4E8
+    0x00269530 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x00269538 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf20cListFE3DGetExtentOp
+    0x0026970C (+0x4): %hi __ti20cListFE3DGetExtentOp, retail 0x00410000
+    0x00269714 (+0xC): %lo __ti20cListFE3DGetExtentOp, retail 0x0040B978
+    0x00269718 (+0x10): %lo __ti20cListFE3DGetExtentOp, retail 0x0040B978
+    0x00269730 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x00269738 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf18cListFE3DOnInputOp
+    0x0026979C (+0x4): %hi __ti18cListFE3DOnInputOp, retail 0x00410000
+    0x002697A4 (+0xC): %lo __ti18cListFE3DOnInputOp, retail 0x0040B998
+    0x002697A8 (+0x10): %lo __ti18cListFE3DOnInputOp, retail 0x0040B998
+    0x002697C0 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x002697C8 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf17cListFE3DFormatOp
+    0x0026981C (+0x4): %hi __ti17cListFE3DFormatOp, retail 0x00410000
+    0x00269824 (+0xC): %lo __ti17cListFE3DFormatOp, retail 0x0040B8F8
+    0x00269828 (+0x10): %lo __ti17cListFE3DFormatOp, retail 0x0040B8F8
+    0x00269840 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x00269848 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf25cListFE3DUpdateActivityOp
+    0x0026989C (+0x4): %hi __ti25cListFE3DUpdateActivityOp, retail 0x00410000
+    0x002698A4 (+0xC): %lo __ti25cListFE3DUpdateActivityOp, retail 0x0040B4D8
+    0x002698A8 (+0x10): %lo __ti25cListFE3DUpdateActivityOp, retail 0x0040B4D8
+    0x002698C0 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x002698C8 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf24cListFE3DResetActivityOp
+    0x0026991C (+0x4): %hi __ti24cListFE3DResetActivityOp, retail 0x00410000
+    0x00269924 (+0xC): %lo __ti24cListFE3DResetActivityOp, retail 0x0040B478
+    0x00269928 (+0x10): %lo __ti24cListFE3DResetActivityOp, retail 0x0040B478
+    0x00269940 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x00269948 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00269388: __tf23cListFE3DSkipActivityOp
+    0x0026999C (+0x4): %hi __ti23cListFE3DSkipActivityOp, retail 0x00410000
+    0x002699A4 (+0xC): %lo __ti23cListFE3DSkipActivityOp, retail 0x0040B508
+    0x002699A8 (+0x10): %lo __ti23cListFE3DSkipActivityOp, retail 0x0040B508
+    0x002699C0 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x002699C8 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  fe/fe3danim: __tf19cFE3DCameraCombined
+    0x0026C4A4 (+0x4): %hi __ti19cFE3DCameraCombined, retail 0x00410000
+    0x0026C4AC (+0xC): %lo __ti19cFE3DCameraCombined, retail 0x0040BD98
+    0x0026C4B0 (+0x10): %lo __ti19cFE3DCameraCombined, retail 0x0040BD98
+    0x0026C4C8 (+0x28): %hi __ti11cFE3DCamera, retail 0x00410000
+    0x0026C4D0 (+0x30): %lo __ti11cFE3DCamera, retail 0x0040BDB8
+  fe/fe3danim: __tf19cFE3DCameraScripted
+    0x0026C54C (+0x4): %hi __ti19cFE3DCameraScripted, retail 0x00410000
+    0x0026C554 (+0xC): %lo __ti19cFE3DCameraScripted, retail 0x0040BDF8
+    0x0026C558 (+0x10): %lo __ti19cFE3DCameraScripted, retail 0x0040BDF8
+    0x0026C570 (+0x28): %hi __ti11cFE3DCamera, retail 0x00410000
+    0x0026C578 (+0x30): %lo __ti11cFE3DCamera, retail 0x0040BDB8
+  fe/fe3danim: __tf11cFE3DCamera
+    0x0026C61C (+0x4): %hi __ti11cFE3DCamera, retail 0x00410000
+    0x0026C624 (+0xC): %lo __ti11cFE3DCamera, retail 0x0040BDB8
+    0x0026C628 (+0x10): %lo __ti11cFE3DCamera, retail 0x0040BDB8
+    0x0026C640 (+0x28): %hi __ti10cFE3DThing, retail 0x00410000
+    0x0026C648 (+0x30): %lo __ti10cFE3DThing, retail 0x0040BF88
+  fe/fe3danim: __tf18cFE3DAnimTranslate
+    0x0026C794 (+0x4): %hi __ti18cFE3DAnimTranslate, retail 0x00410000
+    0x0026C79C (+0xC): %lo __ti18cFE3DAnimTranslate, retail 0x0040BDA8
+    0x0026C7A0 (+0x10): %lo __ti18cFE3DAnimTranslate, retail 0x0040BDA8
+    0x0026C7B8 (+0x28): %hi __ti9cFE3DAnim, retail 0x00410000
+    0x0026C7C0 (+0x30): %lo __ti9cFE3DAnim, retail 0x0040BDD8
+  fe/fe3danim: __tf15cFE3DAnimRotate
+    0x0026C934 (+0x4): %hi __ti15cFE3DAnimRotate, retail 0x00410000
+    0x0026C93C (+0xC): %lo __ti15cFE3DAnimRotate, retail 0x0040BE08
+    0x0026C940 (+0x10): %lo __ti15cFE3DAnimRotate, retail 0x0040BE08
+    0x0026C958 (+0x28): %hi __ti9cFE3DAnim, retail 0x00410000
+    0x0026C960 (+0x30): %lo __ti9cFE3DAnim, retail 0x0040BDD8
+  fe/fe3danim: __tf9cFE3DAnim
+    0x0026CAB4 (+0x4): %hi __ti9cFE3DAnim, retail 0x00410000
+    0x0026CABC (+0xC): %lo __ti9cFE3DAnim, retail 0x0040BDD8
+    0x0026CAC0 (+0x10): %lo __ti9cFE3DAnim, retail 0x0040BDD8
+    0x0026CAD8 (+0x28): %hi __ti10cFE3DThing, retail 0x00410000
+    0x0026CAE0 (+0x30): %lo __ti10cFE3DThing, retail 0x0040BF88
+  fe/fe3danim: __tf18cFE3DMovieGeometry
+    0x0026CBF4 (+0x4): %hi __ti18cFE3DMovieGeometry, retail 0x00410000
+    0x0026CBFC (+0xC): %lo __ti18cFE3DMovieGeometry, retail 0x0040BDE8
+    0x0026CC00 (+0x10): %lo __ti18cFE3DMovieGeometry, retail 0x0040BDE8
+    0x0026CC18 (+0x28): %hi __ti13cFE3DGeometry, retail 0x00410000
+    0x0026CC20 (+0x30): %lo __ti13cFE3DGeometry, retail 0x0040BDC8
+  fe/fe3dmenu: __tf22cListFE3DWMenuFormatOp
+    0x0026F474 (+0x4): %hi __ti22cListFE3DWMenuFormatOp, retail 0x00410000
+    0x0026F47C (+0xC): %lo __ti22cListFE3DWMenuFormatOp, retail 0x0040BE28
+    0x0026F480 (+0x10): %lo __ti22cListFE3DWMenuFormatOp, retail 0x0040BE28
+    0x0026F498 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x0026F4A0 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_0026FAA0: __tf36cListFE3DSetActiveDefaultStartDataOp
+    0x0026FB2C (+0x4): %hi __ti36cListFE3DSetActiveDefaultStartDataOp, retail 0x00410000
+    0x0026FB34 (+0xC): %lo __ti36cListFE3DSetActiveDefaultStartDataOp, retail 0x0040B4A8
+    0x0026FB38 (+0x10): %lo __ti36cListFE3DSetActiveDefaultStartDataOp, retail 0x0040B4A8
+    0x0026FB50 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x0026FB58 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00270038: __tf23cListFE3DFindHashNameOp
+    0x002701C4 (+0x4): %hi __ti23cListFE3DFindHashNameOp, retail 0x00410000
+    0x002701CC (+0xC): %lo __ti23cListFE3DFindHashNameOp, retail 0x0040B558
+    0x002701D0 (+0x10): %lo __ti23cListFE3DFindHashNameOp, retail 0x0040B558
+    0x002701E8 (+0x28): %hi __ti13cListOperator, retail 0x003C0000
+    0x002701F0 (+0x30): %lo __ti13cListOperator, retail 0x003BBBD0
+  _Unknown/tu_00271238: __tf14cFE3DSoundBase
+    0x00271264 (+0x4): %hi __ti14cFE3DSoundBase, retail 0x003C0000
+    0x0027126C (+0xC): %lo __ti14cFE3DSoundBase, retail 0x003BBC18
+    0x00271270 (+0x10): %lo __ti14cFE3DSoundBase, retail 0x003BBC18
+  fe/fe3dstates_character: __tf20cFE3DStateCustomBody
+    0x0028E15C (+0x4): %hi __ti20cFE3DStateCustomBody, retail 0x00410000
+    0x0028E164 (+0xC): %lo __ti20cFE3DStateCustomBody, retail 0x0040BE98
+    0x0028E168 (+0x10): %lo __ti20cFE3DStateCustomBody, retail 0x0040BE98
+    0x0028E180 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E188 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_character: __tf21cFE3DStateCustomBoard
+    0x0028E1C4 (+0x4): %hi __ti21cFE3DStateCustomBoard, retail 0x00410000
+    0x0028E1CC (+0xC): %lo __ti21cFE3DStateCustomBoard, retail 0x0040BE68
+    0x0028E1D0 (+0x10): %lo __ti21cFE3DStateCustomBoard, retail 0x0040BE68
+    0x0028E1E8 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E1F0 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_character: __tf18cFE3DStateHintBook
+    0x0028E264 (+0x4): %hi __ti18cFE3DStateHintBook, retail 0x00410000
+    0x0028E26C (+0xC): %lo __ti18cFE3DStateHintBook, retail 0x0040BE88
+    0x0028E270 (+0x10): %lo __ti18cFE3DStateHintBook, retail 0x0040BE88
+    0x0028E288 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E290 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_character: __tf22cFE3DStateRiderProfile
+    0x0028E30C (+0x4): %hi __ti22cFE3DStateRiderProfile, retail 0x00410000
+    0x0028E314 (+0xC): %lo __ti22cFE3DStateRiderProfile, retail 0x0040BE78
+    0x0028E318 (+0x10): %lo __ti22cFE3DStateRiderProfile, retail 0x0040BE78
+    0x0028E330 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E338 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_character: __tf19cFE3DStateTrickBook
+    0x0028E42C (+0x4): %hi __ti19cFE3DStateTrickBook, retail 0x00410000
+    0x0028E434 (+0xC): %lo __ti19cFE3DStateTrickBook, retail 0x0040BEA8
+    0x0028E438 (+0x10): %lo __ti19cFE3DStateTrickBook, retail 0x0040BEA8
+    0x0028E450 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E458 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_character: __tf25cFE3DStateCharacterAccept
+    0x0028E4D4 (+0x4): %hi __ti25cFE3DStateCharacterAccept, retail 0x00410000
+    0x0028E4DC (+0xC): %lo __ti25cFE3DStateCharacterAccept, retail 0x0040BE58
+    0x0028E4E0 (+0x10): %lo __ti25cFE3DStateCharacterAccept, retail 0x0040BE58
+    0x0028E4F8 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E500 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_character: __tf25cFE3DStateCharacterModify
+    0x0028E57C (+0x4): %hi __ti25cFE3DStateCharacterModify, retail 0x00410000
+    0x0028E584 (+0xC): %lo __ti25cFE3DStateCharacterModify, retail 0x0040BEB8
+    0x0028E588 (+0x10): %lo __ti25cFE3DStateCharacterModify, retail 0x0040BEB8
+    0x0028E5A0 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0028E5A8 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstatemcoverlay: __tf17cFEStateMCOverlay
+    0x00293234 (+0x4): %hi __ti17cFEStateMCOverlay, retail 0x00410000
+    0x0029323C (+0xC): %lo __ti17cFEStateMCOverlay, retail 0x0040BED8
+    0x00293240 (+0x10): %lo __ti17cFEStateMCOverlay, retail 0x0040BED8
+  fe/fe3dstatemcoverlay: __tf13cFE3DIconText
+    0x002932C4 (+0x4): %hi __ti13cFE3DIconText, retail 0x00410000
+    0x002932CC (+0xC): %lo __ti13cFE3DIconText, retail 0x0040B948
+    0x002932D0 (+0x10): %lo __ti13cFE3DIconText, retail 0x0040B948
+    0x002932E8 (+0x28): %hi __ti14cFE3DIconEntry, retail 0x00410000
+    0x002932F0 (+0x30): %lo __ti14cFE3DIconEntry, retail 0x0040B9C8
+  fe/fe3dstates_title: __tf18cFE3DStateUserName
+    0x0029D81C (+0x4): %hi __ti18cFE3DStateUserName, retail 0x00410000
+    0x0029D824 (+0xC): %lo __ti18cFE3DStateUserName, retail 0x0040BEF8
+    0x0029D828 (+0x10): %lo __ti18cFE3DStateUserName, retail 0x0040BEF8
+    0x0029D840 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029D848 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_title: __tf18cFE3DStateVenueSel
+    0x0029D8C4 (+0x4): %hi __ti18cFE3DStateVenueSel, retail 0x00410000
+    0x0029D8CC (+0xC): %lo __ti18cFE3DStateVenueSel, retail 0x0040BF08
+    0x0029D8D0 (+0x10): %lo __ti18cFE3DStateVenueSel, retail 0x0040BF08
+    0x0029D8E8 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029D8F0 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_title: __tf22cFE3DStateDifficultSel
+    0x0029D96C (+0x4): %hi __ti22cFE3DStateDifficultSel, retail 0x00410000
+    0x0029D974 (+0xC): %lo __ti22cFE3DStateDifficultSel, retail 0x0040BF48
+    0x0029D978 (+0x10): %lo __ti22cFE3DStateDifficultSel, retail 0x0040BF48
+    0x0029D990 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029D998 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_title: __tf18cFE3DStateEventSel
+    0x0029DA14 (+0x4): %hi __ti18cFE3DStateEventSel, retail 0x00410000
+    0x0029DA1C (+0xC): %lo __ti18cFE3DStateEventSel, retail 0x0040BF28
+    0x0029DA20 (+0x10): %lo __ti18cFE3DStateEventSel, retail 0x0040BF28
+    0x0029DA38 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029DA40 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_title: __tf20cFE3DStateNumPlayers
+    0x0029DABC (+0x4): %hi __ti20cFE3DStateNumPlayers, retail 0x00410000
+    0x0029DAC4 (+0xC): %lo __ti20cFE3DStateNumPlayers, retail 0x0040BF58
+    0x0029DAC8 (+0x10): %lo __ti20cFE3DStateNumPlayers, retail 0x0040BF58
+    0x0029DAE0 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029DAE8 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_title: __tf20cFE3DStateModeSelect
+    0x0029DB64 (+0x4): %hi __ti20cFE3DStateModeSelect, retail 0x00410000
+    0x0029DB6C (+0xC): %lo __ti20cFE3DStateModeSelect, retail 0x0040BEE8
+    0x0029DB70 (+0x10): %lo __ti20cFE3DStateModeSelect, retail 0x0040BEE8
+    0x0029DB88 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029DB90 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_title: __tf20cFE3DStateDVDContent
+    0x0029DC3C (+0x4): %hi __ti20cFE3DStateDVDContent, retail 0x00410000
+    0x0029DC44 (+0xC): %lo __ti20cFE3DStateDVDContent, retail 0x0040BF18
+    0x0029DC48 (+0x10): %lo __ti20cFE3DStateDVDContent, retail 0x0040BF18
+    0x0029DC60 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x0029DC68 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  fe/fe3dstates_options: __tf17cFE3DStateOptions
+    0x002AAB74 (+0x4): %hi __ti17cFE3DStateOptions, retail 0x00410000
+    0x002AAB7C (+0xC): %lo __ti17cFE3DStateOptions, retail 0x0040BF68
+    0x002AAB80 (+0x10): %lo __ti17cFE3DStateOptions, retail 0x0040BF68
+    0x002AAB98 (+0x28): %hi __ti10cFE3DState, retail 0x00410000
+    0x002AABA0 (+0x30): %lo __ti10cFE3DState, retail 0x0040BE48
+  ui/uidef: __tf10cFE3DGroup
+    0x002AC814 (+0x4): %hi __ti10cFE3DGroup, retail 0x00410000
+    0x002AC81C (+0xC): %lo __ti10cFE3DGroup, retail 0x0040BF98
+    0x002AC820 (+0x10): %lo __ti10cFE3DGroup, retail 0x0040BF98
+    0x002AC838 (+0x28): %hi __ti10cFE3DThing, retail 0x00410000
+    0x002AC840 (+0x30): %lo __ti10cFE3DThing, retail 0x0040BF88
+  ui/uidef: __tf10cFE3DThing
+    0x002ACE0C (+0x4): %hi __ti10cFE3DThing, retail 0x00410000
+    0x002ACE14 (+0xC): %lo __ti10cFE3DThing, retail 0x0040BF88
+    0x002ACE18 (+0x10): %lo __ti10cFE3DThing, retail 0x0040BF88
+    0x002ACE30 (+0x28): %hi __ti9cListNode, retail 0x003C0000
+    0x002ACE38 (+0x30): %lo __ti9cListNode, retail 0x003BBC70
+  ui/uidef: __tf5cList
+    0x002ACEEC (+0x4): %hi __ti5cList, retail 0x003C0000
+    0x002ACEF4 (+0xC): %lo __ti5cList, retail 0x003BBC78
+    0x002ACEF8 (+0x10): %lo __ti5cList, retail 0x003BBC78
+  ui/uidef: __tf9cListNode
+    0x002ACFE4 (+0x4): %hi __ti9cListNode, retail 0x003C0000
+    0x002ACFEC (+0xC): %lo __ti9cListNode, retail 0x003BBC70
+    0x002ACFF0 (+0x10): %lo __ti9cListNode, retail 0x003BBC70
+  fe/fe3dwidgets: __tf18cFE3DScrollingText
+    0x002B2924 (+0x4): %hi __ti18cFE3DScrollingText, retail 0x00410000
+    0x002B292C (+0xC): %lo __ti18cFE3DScrollingText, retail 0x0040BFE8
+    0x002B2930 (+0x10): %lo __ti18cFE3DScrollingText, retail 0x0040BFE8
+    0x002B2948 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B2950 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  fe/fe3dwidgets: __tf15cFE3DWNameEntry
+    0x002B2C5C (+0x4): %hi __ti15cFE3DWNameEntry, retail 0x00410000
+    0x002B2C64 (+0xC): %lo __ti15cFE3DWNameEntry, retail 0x0040C028
+    0x002B2C68 (+0x10): %lo __ti15cFE3DWNameEntry, retail 0x0040C028
+    0x002B2C80 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B2C88 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  fe/fe3dwidgets: __tf13cFE3DWListBox
+    0x002B3084 (+0x4): %hi __ti13cFE3DWListBox, retail 0x00410000
+    0x002B308C (+0xC): %lo __ti13cFE3DWListBox, retail 0x0040C008
+    0x002B3090 (+0x10): %lo __ti13cFE3DWListBox, retail 0x0040C008
+    0x002B30A8 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B30B0 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  fe/fe3dwidgets: __tf11cFE3DWEntry
+    0x002B378C (+0x4): %hi __ti11cFE3DWEntry, retail 0x00410000
+    0x002B3794 (+0xC): %lo __ti11cFE3DWEntry, retail 0x0040C058
+    0x002B3798 (+0x10): %lo __ti11cFE3DWEntry, retail 0x0040C058
+    0x002B37B0 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B37B8 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  fe/fe3dwidgets: __tf16cFE3DProgressBar
+    0x002B3EEC (+0x4): %hi __ti16cFE3DProgressBar, retail 0x00410000
+    0x002B3EF4 (+0xC): %lo __ti16cFE3DProgressBar, retail 0x0040BFF8
+    0x002B3EF8 (+0x10): %lo __ti16cFE3DProgressBar, retail 0x0040BFF8
+    0x002B3F10 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B3F18 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  fe/fe3dwidgets: __tf14cFE3DTiledIcon
+    0x002B439C (+0x4): %hi __ti14cFE3DTiledIcon, retail 0x00410000
+    0x002B43A4 (+0xC): %lo __ti14cFE3DTiledIcon, retail 0x0040BFD8
+    0x002B43A8 (+0x10): %lo __ti14cFE3DTiledIcon, retail 0x0040BFD8
+    0x002B43C0 (+0x28): %hi __ti9cFE3DIcon, retail 0x00410000
+    0x002B43C8 (+0x30): %lo __ti9cFE3DIcon, retail 0x0040C018
+  fe/fe3dwidgets: __tf9cFE3DIcon
+    0x002B47DC (+0x4): %hi __ti9cFE3DIcon, retail 0x00410000
+    0x002B47E4 (+0xC): %lo __ti9cFE3DIcon, retail 0x0040C018
+    0x002B47E8 (+0x10): %lo __ti9cFE3DIcon, retail 0x0040C018
+    0x002B4800 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B4808 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  fe/fe3dwidgets: __tf18cFE3DWColouredText
+    0x002B48F4 (+0x4): %hi __ti18cFE3DWColouredText, retail 0x00410000
+    0x002B48FC (+0xC): %lo __ti18cFE3DWColouredText, retail 0x0040BFB8
+    0x002B4900 (+0x10): %lo __ti18cFE3DWColouredText, retail 0x0040BFB8
+    0x002B4918 (+0x28): %hi __ti20cFE3DWSingleLineText, retail 0x00410000
+    0x002B4920 (+0x30): %lo __ti20cFE3DWSingleLineText, retail 0x0040C038
+  fe/fe3dwidgets: __tf28cFE3DWBufferedSingleLineText
+    0x002B49DC (+0x4): %hi __ti28cFE3DWBufferedSingleLineText, retail 0x00410000
+    0x002B49E4 (+0xC): %lo __ti28cFE3DWBufferedSingleLineText, retail 0x0040C048
+    0x002B49E8 (+0x10): %lo __ti28cFE3DWBufferedSingleLineText, retail 0x0040C048
+    0x002B4A00 (+0x28): %hi __ti20cFE3DWSingleLineText, retail 0x00410000
+    0x002B4A08 (+0x30): %lo __ti20cFE3DWSingleLineText, retail 0x0040C038
+  fe/fe3dwidgets: __tf20cFE3DWSingleLineText
+    0x002B4C6C (+0x4): %hi __ti20cFE3DWSingleLineText, retail 0x00410000
+    0x002B4C74 (+0xC): %lo __ti20cFE3DWSingleLineText, retail 0x0040C038
+    0x002B4C78 (+0x10): %lo __ti20cFE3DWSingleLineText, retail 0x0040C038
+    0x002B4C90 (+0x28): %hi __ti11cFE3DWidget, retail 0x00410000
+    0x002B4C98 (+0x30): %lo __ti11cFE3DWidget, retail 0x0040BFA8
+  _Unknown/tu_002B71D0: __tf24CDeci2CopydataCommDriver
+    0x002B7954 (+0x4): %hi __ti24CDeci2CopydataCommDriver, retail 0x00410000
+    0x002B795C (+0xC): %lo __ti24CDeci2CopydataCommDriver, retail 0x0040C078
+    0x002B7960 (+0x10): %lo __ti24CDeci2CopydataCommDriver, retail 0x0040C078
+  _Unknown/tu_002BAB58: __tf12cVideoPlayer
+    0x002BAB84 (+0x4): %hi __ti12cVideoPlayer, retail 0x003C0000
+    0x002BAB8C (+0xC): %lo __ti12cVideoPlayer, retail 0x003BBBF0
+    0x002BAB90 (+0x10): %lo __ti12cVideoPlayer, retail 0x003BBBF0
+Own .bss that is laid out differently (check by hand):
+  ui/overlayman: section 4
+    +0x18 is 0x003CE7A0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x28 is 0x003CE7B0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x38 is 0x003CE7C0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x4 is 0x003CE788 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x48 is 0x003CE7D0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x68 is 0x003CE7F0 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x78 is 0x003CE800 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x8 is 0x003CE790 in _GLOBAL_$I$_$_14cScreenOverlay
+    +0x88 is 0x003CE810 in _GLOBAL_$I$_$_14cScreenOverlay
+5602 matching functions, 26727 relocated instructions, 4584 of them to the units' own data
+0 wrong address(es) in 0 function(s), 0 variable(s) at two addresses; 820 not resolved, 0 other different word(s)
+check by hand: 0 own data, 1 .bss section(s), 43 address(es) in 26 partial(s)
+Only names differ:
+  _vt$10cFirstLoad (0x003A52D8)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__10cFirstLoad, retail 0x00245760
+  _vt$12c1PTrackLoad (0x003A5278)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__12c1PTrackLoad, retail 0x00246FE0
+    slot 8: unnamed: unknownSlot8__12c1PTrackLoad, retail 0x002473D8
+  _vt$12c2PTrackLoad (0x003A5218)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__12c2PTrackLoad, retail 0x00248B18
+    slot 8: unnamed: unknownSlot8__12c2PTrackLoad, retail 0x002493E0
+  _vt$12cCrackedNode (0x0036CBD8)  [object/railmannode]
+    slot 0: unnamed: _$_12cCrackedNode, retail 0x001496F8
+  _vt$13cPS2BezierMan (0x00392FD8)  [render/ps2bezierman]
+    slot 15: unnamed: DrawPatches__13cPS2BezierManP15cPS2GraphicsMan, retail 0x001D9F58
+  _vt$15cFELoadFromQuit (0x003A50F8)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__15cFELoadFromQuit, retail 0x0024D4D0
+  _vt$17cListFE3DOffsetOp (0x003AA6F0)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DOffsetOpP9cListNode, retail 0x002699E8
+  _vt$17cListFE3DRenderOp (0x003AA010)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DRenderOpP9cListNode, retail 0x002694D0
+  _vt$17cListFE3DUpdateOp (0x003A9FE0)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__17cListFE3DUpdateOpP9cListNode, retail 0x002693C0
+  _vt$17cRiderRankingLoad (0x003A5038)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__17cRiderRankingLoad, retail 0x0024F918
+    slot 8: unnamed: unknownSlot8__17cRiderRankingLoad, retail 0x0024FA48
+  _vt$18cTrickTutorialLoad (0x003A5098)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__18cTrickTutorialLoad, retail 0x0024E3A8
+  _vt$21cListFE3DRenderTextOp (0x003A9FF8)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__21cListFE3DRenderTextOpP9cListNode, retail 0x00269448
+  _vt$23cListFE3DSkipActivityOp (0x003AA6D8)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__23cListFE3DSkipActivityOpP9cListNode, retail 0x00269968
+  _vt$24cListFE3DResetActivityOp (0x003AA6C0)  [_Unknown/tu_00269388, ui/uidef]
+    slot 1: copy: onListNode__24cListFE3DResetActivityOpP9cListNode, retail 0x002698E8
+  _vt$9c1PFELoad (0x003A51B8)  [main/loadmodules]
+    slot 8: unnamed: unknownSlot8__9c1PFELoad, retail 0x0024AA70
+  _vt$9c2PFELoad (0x003A5158)  [main/loadmodules]
+    slot 7: unnamed: unknownSlot7__9c2PFELoad, retail 0x0024C2D0
+    slot 8: unnamed: unknownSlot8__9c2PFELoad, retail 0x0024C428
+Known, not found in retail:
+  _vt$19cLessonRiderControl  [main/lessonman]
+    our own placeholder class: retail has no type info of a class with this name
+  _vt$19cLessonStateHandler  [main/lessonman]
+    retail has its type info, but no table: nothing makes an object of the class itself
+  _vt$19tFE3DSceneUnknownA4  [fe/fe3dscene]
+    our own placeholder class: retail has no type info of a class with this name
+Known wrong slots:
+  _vt$10cTrickInfo (0x0036FAD0)  [_Unknown/tu_00154688]
+    slot 5: func_00154B18__10cTrickInfoP16cLessonRiderLinkff, retail has func_001550C8__Fv (0x001550C8)
+  _vt$12cRaceHandler (0x00364800)  [ai/aistate]
+    slot 1: no function has the name OnLoseState__12cRaceHandlerR3cAI, retail has OnLoseState__15cAIStateHandlerR3cAI (0x00114F28)
+  _vt$9cComputer$8cBoarder (0x0036A910)  [_Unknown/tu_00138210]
+    slot 9: func_00122E50__8cBoarderP14tComputerInput has `this` adjustment (0, 0), retail (-2224, 0)
+    slot 9: func_00122E50__8cBoarderP14tComputerInput, retail has func_001384B8__9cComputerP14tComputerInput (0x001384B8)
+325 vtables compared, 352 times with 6073 slots; 0 with a wrong slot that isn't known, 3 with 3 known ones, 0 to take out of the list, 3 not found in retail; 23 classes with a vtable that we don't emit
+76 asm statements in src/ outside the shared math headers, 0 without a row
+out/SLUS_203.26: OK
+PASS

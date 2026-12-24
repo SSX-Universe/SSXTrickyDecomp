@@ -1,0 +1,183 @@
+@src/ai/aggressionmanager.cpp:7-8  >> #define SET_RELATION(rider, other, angerLimit, startAnger, maxAnger, relation) \
+// Descriptive name: how one rider gets on with another: the annoyance that leads to anger, the anger at the start and
+// the most it can get to (0 to 100), and the relation. A macro, because the code doesn't match with an inline function.
+@src/ai/ai.cpp:1546-1546  >> INCLUDE_ASM("ai/ai", _$_7cPostAI);
+// The rest is inline in ai/aimanager.h.
+@src/ai/ai.h:21-22  >> 
+// The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
+// are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
+@src/ai/aimanager.h:5-6  >> 
+// The AI manager and the two nodes that run before and after the game's update. ai/ai.h includes this at its
+// end. The inline members have out-of-line copies in ai/ai, which defines each class's first virtual function that is not inline.
+@src/ai/aimanager.h:79-80  >> tAIState getAIState() { return CurrentAIState; }
+    // Descriptive name (getEventTimer).
+    // The declaration order is the reverse of the copies' order in retail (0x114BA8-0x114BF8).
+@src/ai/aistate.cpp:17-18  >> void cRaceHandler::UpdateRankingPlacement(cAI& ai)
+// Every sixth tick: sorts the riders into their places, then pairs each one with a rider to follow and sets the limits of how
+// far behind and ahead of that rider they may be. Partial: see doc/problematic_functions.md.
+@src/ai/aistate.h:1-2  >> #ifndef AI_AISTATE_H
+// Descriptive file name. The AI's states and the block of them that the replay saves, apart from ai/ai.h: retail has files with
+// the AI manager and without the rider's classes (bx/bxobjnode).
+@src/ai/aistatehandler.h:13-13  >> virtual void OnGainState(cAI& ai) = 0;
+    // Retail has a body for OnLoseState only, among the copies of inline functions in ai/ai.
+@src/ai/aistatehandler.h:112-113  >> enum tEndRaceStep {
+// The step the end of a race is at (descriptive names; cEndRaceHandler::OnUpdate goes through them). An enum and not an
+// int, because retail reads the riders' count past the stores to it.
+@src/ai/aiworld.cpp:290-290  >> INCLUDE_ASM("ai/aiworld", _$_8cAIWorld);
+// The destructor and the constructor are inline in ai/aiworld.h.
+@src/ai/aiworld.h:4-5  >> 
+// The inline members have out-of-line copies in ai/aiworld: it defines cAIWorld::update, the first virtual function that is not
+// inline.
+@src/ai/animbank.h:203-203  >> 
+void InitAnimationNameHash(); // retail's name
+@src/ai/boarder.cpp:101-102  >> void cBoarder::initAlways()
+// 96.5%, see doc/problematic_functions.md
+// Puts the rider at the start of their path and resets them.
+@src/ai/boarder.cpp:720-721  >> void cBoarder::resetToPath(float height)
+// 99.28%, see doc/problematic_functions.md
+// Puts the rider back on their path, near the others when far behind.
+@src/ai/boarder.cpp:746-746  >> cBoarder* other = cAppMan::TheAppMan->getGame()->getRider(i);
+            // The rider is looked up twice; the match needs it.
+@src/ai/boarder.cpp:1192-1192  >> static inline void setDirection(cBoarderAnim* sequences, bool fakie, float angle)
+// Descriptive name: turns the rider's sequences to an angle. A function because the match needs it.
+@src/ai/boarder.cpp:1691-1691  >> float angle = -EA::Math::fASin(sine);
+                // How far the ground leans; named, as the match needs it.
+@src/ai/boarder.h:1-2  >> #ifndef AI_BOARDER_H
+// Descriptive file name (the real one isn't known).
+// No #pragma interface: the units that include this header have copies of its inline functions and type names.
+@src/ai/boarder.h:73-73  >> /* 0x01C */ int GoodReactionTick;
+    // Descriptive name: The tick a good reaction was scheduled at, -1 for none.
+@src/ai/boarder.h:75-75  >> /* 0x020 */ int BadReactionTick;
+    // Descriptive name: The tick a bad reaction was scheduled at, -1 for none.
+@src/ai/boarderanim.cpp:40-40  >> 
+int variant = variants.First + _AIrand() % variants.Count; // the match needs the name
+@src/ai/boarderanim.cpp:81-81  >> #define ADD_VARIANT(variant, id, animation0, animation1, animation2) \
+// Descriptive name: adds a variant to a sequence that has several. A macro, as an inline function gives other code.
+@src/ai/boarderanim.cpp:1015-1015  >> static inline cSkelSequence* getHead(tSkelSequenceList* list) { return list->Head.Next; }
+// Descriptive names: the first sequence of a layer, and the node that ends the list. Needed for the match.
+@src/ai/boarderanim.cpp:1025-1025  >> 
+int id = sequence->Id; // needed for the match
+@src/ai/boarderanim.cpp:1532-1532  >> 
+float rest = 0.0f; // needed for the match
+@src/ai/boarderanim.cpp:1691-1691  >> 
+float rest = 0.0f; // needed for the match
+@src/ai/boardercollide.cpp:27-27  >> static inline float lerpByte(float from, float to, unsigned char amount)
+// Descriptive name: a value between two by a byte of the roster entry. A function because the match needs it.
+@src/ai/boarderground.cpp:415-416  >> void cBoarder::poseBoard(float)
+// Places the board under the rider and turns it to the ground (part of SSX 3's cRider::updateSkeleton).
+// 97.2%, see doc/problematic_functions.md
+@src/ai/boarderground.cpp:546-546  >> INCLUDE_ASM("ai/boarderground", func_0012C070__FP8t4Vectorffff);
+// The compiler writes the last three: t4Vector's constructor, its scaling and t3Vector's.
+@src/ai/boarderhandler.h:4-6  >> 
+// No #pragma interface here: in retail the units that include this header keep the name strings of its classes (for
+// ai/ai those before cAIState's at 0x365040). They give the order of the classes: the motions and
+// controls stand in the reverse of their declaration, their states in the order of theirs.
+@src/ai/boarderhandler.h:83-83  >> inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
+// Descriptive name: a vector times scale. Needed for the match of cGroundMotion::resolve and cRailSlideMotion::resolve.
+@src/ai/boarderhandler.h:130-132  >> class cWipeOutMotion : virtual public cBoarder, private cWipeoutMotionState {
+// 0x4F0 (motion state 5). Size 0x100.
+// The state is a private base in retail (its type info), and cBoarder::flagEventWipeout and cBXAudio::HandleWipeoutSlide use it
+// from outside. Retail has no copy of an accessor for it, so the two classes are friends here (inferred).
+@src/ai/boarderhandler.h:327-327  >> int isAborted() const { return IsAborted; }
+    // Descriptive names: the state is a private base in retail, and the riders' code reads it.
+@src/ai/boarderhandler.h:439-439  >> cBoarder::update();
+        // Retail calls the rider's own update directly, not through the vtable.
+@src/ai/boarderhandler.h:460-460  >> inline void cBoarder::setMotionState(int arg)
+// The rider's members that need the whole of cBoarderHandler: retail has their copies in front of its own.
+@src/ai/boarderrender.cpp:120-121  >> void cSnowStrips::shapeFan(tSnowStrip& strip, float size, const t4Vector& normal, const t4
+// Shapes a strip as a fan, tapering to its two ends.
+// Partial, 97.9% (doc/problematic_functions.md).
+@src/ai/boarderrender.cpp:226-226  >> 
+float lean = EA::Math::fAbs(boarder->Brake.X); // named: the match needs it
+@src/ai/boarderrender.cpp:302-303  >> static inline int brightChannel(float value)
+// Descriptive name: a colour channel of a strip, brightened, as the GS takes it. A function because the
+// match needs it.
+@src/ai/boarderrender.cpp:449-450  >> void cSnowBursts::addParticle(const tBoarderRenderVector& colour, const t4Vector& position
+// Adds one particle of the light's colour, half greyed, moving over the surface.
+// Partial, 97.7% (doc/problematic_functions.md).
+@src/ai/boarderrender.cpp:482-482  >> 
+float speed = ~boarder->Velocity; // the rider's speed; named: the match needs it
+@src/ai/boarderrender.cpp:531-531  >> t4Vector position = particle.Position + (size * 0.9f) * particle.Direction;
+        // where the particle is drawn; named: the match needs it
+@src/ai/boarderrender.cpp:646-646  >> t4Vector position = particle.Position + (size * 0.5f) * particle.Direction;
+        // where the particle is drawn; named: the match needs it
+@src/ai/boarderrender.cpp:764-764  >> t4Vector position = Centre + (particle.Along - particle.Age * 200.0f) * Forward +
+        // where the particle is drawn; named: the match needs it
+@src/ai/boarderrender.cpp:1038-1040  >> void cBoardEmitters::update(cBoarder* boarder)
+// Partial, 99.97% (doc/problematic_functions.md).
+// Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
+// sparks on the hard surfaces.
+@src/ai/boarderrender.cpp:1299-1300  >> static inline float brightness(const tBoarderRenderVector& colour)
+// The three below have descriptive names; the match needs them as functions.
+// The sum of a colour's red, green and blue.
+@src/ai/boarderrender.cpp:1451-1452  >> static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
+// Descriptive names, from update. The match needs them as functions.
+// The part of a vector along a unit vector.
+@src/ai/boarderrender.cpp:1860-1860  >> float top = 0.0f;
+    // The four rows of the texture; the match needs the top one named.
+@src/ai/boarderrender.cpp:2665-2665  >> INCLUDE_ASM("ai/boarderrender", func_00137098__Fv);
+// Copies of cBoarderCache's six inline members.
+@src/ai/boardersequence.cpp:237-238  >> float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
+// The value at a time: that of a polynomial, or one between two values of a table. Partial: see
+// doc/problematic_functions.md.
+@src/ai/boardersequence.cpp:730-730  >> void cAnimBankMan::loadBank(int index, int immediate)
+// Partial: see doc/problematic_functions.md.
+@src/ai/boardersequence.cpp:769-769  >> 
+for (int i = 127; i != -1; i--) { // the match needs the count down
+@src/ai/boardersequence.cpp:941-941  >> 
+float frame = Frames[0]; // read before the test; the match needs the name
+@src/ai/boardersequence.h:4-5  >> #pragma interface
+// The inline functions have out-of-line copies in ai/boardersequence (#pragma implementation in the .cpp), in the
+// reverse of the declaration order.
+@src/ai/boardersequence.h:73-73  >> bool hasEnded() const { return Frames[0] >= Animations[0]->Frames->Count - 1; }
+    // Descriptive name: inlined by updateFrames and in the rider's sequences (ai/boarderanim).
+@src/ai/boardersequence_data.inc:1-4  >> static char* kAnimationNames[0x584] = {
+// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
+// come before the functions' constants.
+// Names hashed into gAnimationNameHashes.
+// Descriptive name: The names of the animations.
+@src/ai/boarderstate.h:94-94  >> void set(float value)
+    // Descriptive name: setValue again; the match needs both.
+@src/ai/cmpturn.cpp:62-62  >> static inline float scaleByAccuracy(float accuracy, float value)
+// Descriptive name: a value scaled by the rider's accuracy, unless that is 1. Written in place, followPathCruise doesn't match.
+@src/ai/computer.cpp:410-410  >> switch (PissedOffType) {
+                    // Retail has the empty case 0: without it the test for values below 1 is gone.
+@src/ai/computer.cpp:707-708  >> switch (event) {
+        // Retail has all eight cases, with the same value: its jump table has eight equal entries, and with the labels
+        // stacked on one body the compiler makes no table.
+@src/ai/computer.h:89-89  >> inline void cComputer::setCruiseLogic(int index)
+// Inlined into readFromReplayFrame; the compiler also emits the out-of-line copy at 0x13A5A0.
+@src/ai/control/finishlinecontrol.cpp:120-120  >> #include "ui/resultsoverlay.h"
+// Here and not on top: retail has this header's strings (0x361378) behind the jump table of update.
+@src/ai/control/spincontrol.cpp:268-268  >> float off = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * (120.0f * (EA::Math::kPi / 1
+        // The 120 degrees are written out: deg2rad doesn't match here.
+@src/ai/control/spincontrol.cpp:593-593  >> INCLUDE_ASM("ai/control/spincontrol", multiplyQuats__FRC5tquatT0);
+// Retail's copy of multiplyQuats (math/quat.h).
+@src/ai/control/spincontrol.cpp:596-596  >> INCLUDE_ASM("ai/control/spincontrol", __ml__FRC8t4Vectorf);
+// A copy of the inline operator (math/vector.h).
+@src/ai/motion/airmotion.cpp:159-159  >> turn = bracket(25.0f * (EA::Math::kPi / 180.0f), EA::Math::fAbs(turn), deg2rad(80.0f));
+            // deg2rad(25.0f) here doesn't match.
+@src/ai/motion/airmotion.cpp:197-197  >> static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
+// As in ai/boarderrender.cpp. Needed for the match of playLandAnim.
+@src/ai/motion/groundmotion.cpp:56-56  >> static inline float least(const float& a, const float& b)
+// Descriptive name: the smaller of the two. Needed for the match of getBoostForce, by reference too.
+@src/ai/motion/wipeoutmotion.cpp:96-96  >> 
+float slow = OnGroundSec * 694.4444f + kph2cps(30.0f); // 25 km/h more a second; kph2cps doesn't match
+@src/ai/motion/wipeoutmotion.cpp:270-270  >> t4Vector centre = setupMass();
+    // The centre has a name of its own, as in stepBody: needed for the match.
+@src/ai/motion/wipeoutmotion.cpp:775-776  >> unsigned int kGetUpSphereMask = 0xFC3; // the spheres to test while they get up
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+@src/ai/motionstates.h:1-3  >> #ifndef AI_MOTIONSTATES_H
+// Descriptive file name. The saved states of the rider's motions and controls, apart from ai/boarderhandler.h: in retail's files
+// that have all of them, their type names come from the first declarations, before cBoarderCache's (replay/replay,
+// main/gamedata).
+@src/ai/ridermetrix.cpp:996-996  >> const unsigned int* last = reinterpret_cast<const unsigned int*>(&RecentTricks[i]);
+        // The match needs both words read before the first is compared.
+@src/ai/ridermetrix_data.inc:1-3  >> static const char* gStrTrickNameTakeoff[6] = { "", "Switch ", "Rail To ", "Rail To Switch 
+// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
+// come before the functions' constants.
+// The words trick names are put together from.
+@src/ai/skelsequencelist.h:4-5  >> 
+// Descriptive file name. Not in ai/skelsequence.h: that header's inline functions are all written in animation/skelsequence
+// (#pragma interface), and the list's constructor isn't there.

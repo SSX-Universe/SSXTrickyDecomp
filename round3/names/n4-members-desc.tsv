@@ -1,0 +1,170 @@
+class	offset	old_member	new_member	type	source	evidence	confidence
+CamPath	0x4	Unknown04	Index	int it	DESC	The camera of the path it is at.	high
+CamPath	0x8	Unknown08	Amount	float it	DESC	How far it is to the next camera, 0 to 1.	high
+CamPath	0xC	Unknown0C	LastStep	float it	DESC	The last change of the amount.	high
+CamPath	0x10	Unknown10	Position	t3Vector it	DESC	The position on the path.	high
+CamPath	0x1C	Unknown1C	Speed	float it	DESC	The speed, 0 for the path's own.	high
+CamPath	0x20	Unknown20	EaseMode	int it	DESC	Whether it speeds up at the start and slows down at the end, 0 to 3.	high
+cAIUnknown3E0Part8020	0x1940	Unknown1940	NextRecord	int it	DESC	The next record to write.	high
+cAIUnknown3E0Part8020	0x1944	Unknown1944	NumRecords	int it	DESC	The number of records in use.	high
+cAIUnknown3E0Part8020	0x1948	Unknown1948	TrailFade	float it	DESC	Goes up to 1 while the trail is made.	high
+cAIUnknown3E0Part8020	0x194C	Unknown194C	LightSide	float it	DESC	The side the light is on, -1 to 1.	high
+cAIUnknown3E0Part8020	0x1950	Unknown1950	RecordDrawn	bool it	DESC	Whether the current record is drawn.	high
+cAIUnknown3E0Part8020	0x1960	Unknown1960	LastPosition	t4Vector it	DESC	Where the last record was made.	high
+cAIUnknown3E0Part8020	0x1970	Unknown1970	LastDirection	t4Vector it	DESC	The direction of travel at the last record.	high
+cAIUnknown3E0Part8020	0x1980	Unknown1980	LastWidth	float it	DESC	The trail's width at the last record.	high
+cAIUnknown3E0PartA320	0x0	Unknown0000	LastPosition	t4Vector it	DESC	Where the last strip was laid.	high
+cAIUnknown3E0PartA320	0x14	Unknown0014	NextStripTime	float it	DESC	The time to the next strip.	high
+cAIUnknown3E0PartA320	0x18	Unknown0018	NumStrips	int it	DESC	The strips in use.	high
+cAIUnknown3E0PartA320	0x1C	Unknown001C	NewestStrip	int it	DESC	The newest strip.	high
+cAIUnknown5820	0x6C	Unknown6C	LastTrick	tTrickNameDef it	DESC	The last trick named.	high
+cAIUnknown5820	0x130	Unknown130	RecentTricks	tTrickNameDef it[5]	DESC	The last five tricks.	high
+cAIUnknown5820	0x158	Unknown158	NextRecentTrick	int it	DESC	Which of the recent tricks is replaced next.	high
+cAIUnknown5820	0x24C	Unknown24C	Rider	cBoarder* it	DESC	The rider whose score it keeps.	high
+cAIUnknown5820	0x250	Unknown250	LastTrickName	char it[0x70]	DESC	The name of the last trick.	high
+cAsyncBdrLoad	0x8	Unknown08	CharacterArchive	cAsyncBigFile* it	DESC	The archive of the character's files.	high
+cAsyncBdrLoad	0xC	Unknown0C	BodyArchive	cAsyncBigFile* it	DESC	The archive the third character file comes from, or 0.	high
+cAsyncBdrLoad	0x10	Unknown10	BoardArchive	cAsyncBigFile* it	DESC	The archive of the board's files.	high
+cBoarderState	0x130	Unknown140	Position	t4Vector it	DESC	The rider's position; SSX 3 has it in Orientation.P.	high
+cBoarderState	0x1C0	Unknown1D0	SpinAngle	float it	DESC	The spin's angle, in radians.	high
+cBoarderState	0x1C4	Unknown1D4	FlipAngle	float it	DESC	The flip's angle, in radians.	high
+cBoarderState	0x1C8	Unknown1D8	LeanAngle	float it	DESC	How far the rider leans, in radians.	high
+cComputerState	0x10	Unknown870	BaseAccuracy	float it	DESC	The accuracy the difficulty gives, copied to mAccuracy at the start.	high
+cFE3DDialog	0x140	Unknown140	EdgeRecords	int it[5]	DESC	The overlay records of the middle and of the halves of the edges.	high
+cFE3DDialog	0x154	Unknown154	EdgeHeight	float it	DESC	The height of an edge.	high
+cFE3DDialog	0x158	Unknown158	EdgeColour	tVec4F it	DESC	The colour of the edges.	high
+cFE3DStateCharacterSelect	0x84	Unknown84	RiderRecords	const tAIUnknown331EA8* it[12]	DESC	The rider's record for each character.	high
+cFE3DStateCharacterSelect	0xC4	UnknownC4	SwapCountdown	int it	DESC	Counts down the frames until the two sets of widgets swap.	high
+cFE3DStateCharacterSelect	0xC8	UnknownC8	StatBars	cFE3DProgressBar* it[4]	DESC	One bar for each stat.	high
+cFE3DStateCharacterSelect	0xD8	UnknownD8	StatTexts	cFE3DWSingleLineText* it[4]	DESC	The stats as text.	high
+cFE3DStateCharacterSelect	0x124	Unknown124	CharacterItems	cFE3DWidget* it[12]	DESC	One menu entry for each character.	high
+cFE3DStateRiderProfile	0x58	Unknown58	BestTimeTexts	unsigned short it[13][30]	DESC	The texts of the best times, by track.	high
+cFE3DStateRiderProfile	0x364	Unknown364	BestScoreTexts	char it[13][30]	DESC	The texts of the best scores, by track.	high
+cFE3DStateRiderProfile	0x4F0	Unknown4F0	PageGroups	cFE3DWGroup* it[5]	DESC	The widgets of each page.	high
+cFE3DStateRiderProfile	0x508	Unknown508	RowMarker	cFE3DWidget* it	DESC	The bar that marks the menu's row.	high
+cFE3DWList	0x190	Unknown190	ListKind	int it	DESC	The kind of list, 1 to 4.	high
+cFE3DWList	0x198	Unknown198	FirstShown	cListNode* it	DESC	The first entry shown.	high
+cFE3DWList	0x19C	Unknown19C	LastShown	cListNode* it	DESC	The last entry shown.	high
+cFE3DWList	0x1A0	Unknown1A0	NumShown	int it	DESC	How many entries are shown.	high
+cFE3DWSingleLineText	0x11C	Unknown11C	IsWideText	int it	DESC	Whether the text has 16-bit characters.	high
+cFE3DWSingleLineText	0x120	Unknown120	TextID	int it	DESC	The string id, or -1.	high
+cFE3DWSingleLineText	0x124	Unknown124	Text	const void* it	DESC	The text.	high
+cFenceNode	0x118	Unknown118	GridUVs	t2Vector it[16]	DESC	The grid's texture coordinates.	high
+cFenceNode	0x198	Unknown198	GridNormal	t3Vector it	DESC	The normal of the whole grid.	high
+cFenceNode	0x1A4	Unknown1A4	DrawScale	t3Vector it	DESC	The scale the grid is drawn with.	high
+cFlagNode	0x3C	Unknown3C	PhaseStep	float it	DESC	Added to the phase every update.	high
+cFlagNode	0x44	Unknown44	Phase	float it	DESC	The wave's phase, 0 to 1.	high
+cFlagNode	0x50	Unknown50	GridVertices	t3Vector it[16]	DESC	The grid's 16 vertices at rest.	high
+cFlagNode	0x110	Unknown110	GridUVs	t2Vector it[16]	DESC	The grid's texture coordinates.	high
+cFlagNode	0x190	Unknown190	DrawScale	t3Vector it	DESC	The scale the grid is drawn with.	high
+cFlakeSpinnerLoad	0x8C	Unknown8C	FadeAlpha	volatile float it	DESC	The alpha of the full-screen fade.	high
+cFlakeSpinnerLoad	0x90	Unknown90	FadingIn	volatile int it	DESC	Set when the screen fades in instead of out.	high
+cFlakeSpinnerLoad	0x168	Unknown168	LoadingPicture	tLoadPicture* it	DESC	The picture that is loading.	high
+cFlakeSpinnerLoad	0x174	Unknown174	NumPictures	unsigned char it	DESC	How many pictures there are.	high
+cFont	0x0	Unknown00	MemFlags	int it	DESC	The memory flags the font was loaded with.	high
+cFont	0x30	Unknown30	TextureWidth	int it	DESC	The texture's width.	high
+cFont	0x34	Unknown34	TextureHeight	int it	DESC	The texture's height.	high
+cHiScoreRecordOverlay	0x58	Unknown058	CursorRow	int it	DESC	The row of the selected character.	high
+cHiScoreRecordOverlay	0x5C	Unknown05C	CursorColumn	int it	DESC	The column of the selected character.	high
+cHiScoreRecordOverlay	0x60	Unknown060	NameLength	int it	DESC	The length of the name typed.	high
+cHiScoreRecordOverlay	0x64	Unknown064	Name	char it[0xC]	DESC	The name typed.	high
+cHiScoreRecordOverlay	0x114	Unknown114	ReplaceName	bool it	DESC	Whether the next character replaces the name.	high
+cMeshAnimNode	0x6CC	Unknown6CC	MeshActive	int it	DESC	Whether the meshes still move and draw.	high
+cMeshAnimNode	0x6D0	Unknown6D0	WasInView	int it	DESC	Set once it has been in view.	high
+cPS2Device	0x4C	Unknown4C	HasPressure	int it	DESC	Whether the buttons report pressure.	high
+cPS2Device	0x50	Unknown50	IsDualShock2	int it	DESC	Whether the pad is a DualShock 2.	high
+cPS2Device	0x54	Unknown54	MotorsReady	int it	DESC	Set once the motors are set up.	high
+cPS2Device	0x64	Unknown64	ReadsSinceRequest	int it	DESC	How often the pad was read since the last request was done.	high
+cPS2VideoPlayer	0x8	Unknown08	Skipped	int it	DESC	Set when a button is pressed to skip the film.	high
+cPS2VideoPlayer	0xC	Unknown0C	CanSkip	int it	DESC	Whether the film may be skipped.	high
+cPS2VideoPlayer	0x10	Unknown10	Finished	int it	DESC	Set once the player's work is over; its thread loops wait on it.	high
+cPS2VideoPlayer	0x14	Unknown14	LastPictureShown	int it	DESC	Set once the last picture has been shown.	high
+cPS2VideoPlayer	0x18	Unknown18	ScreenWidth	int it	DESC	The screen's width.	high
+cPS2VideoPlayer	0x1C	Unknown1C	ScreenHeight	int it	DESC	The screen's height.	high
+cPS2VideoPlayer	0x20	Unknown20	CopyBuffer	unsigned char* it	DESC	The buffer tagged "Copy Buffer" that is uploaded in strips.	high
+cPS2VideoPlayer	0x24	Unknown24	PictureBuffer	unsigned char* it	DESC	The buffer tagged "rgbbuff" that sceMpegGetPicture decodes into.	high
+cPS2VideoPlayer	0x28	Unknown28	MpegBuffer	void* it	DESC	The work buffer tagged "mpegbuff" for sceMpegCreate.	high
+cPS2VideoPlayer	0x2C	Unknown2C	StreamBuffer	void* it	DESC	The buffer tagged "streambuff" for STREAM_create.	high
+cPS2VideoPlayer	0x30	Unknown30	AudioBuffer	void* it	DESC	The buffer tagged "audiobuff" for the sound stream.	high
+cPS2VideoPlayer	0x34	Unknown34	AudioTap	int it	DESC	The handle STREAM_taphandle gives for the sound in the stream.	high
+cPS2VideoPlayer	0x38	Unknown38	Stream	int it	DESC	The film's stream from STREAM_create.	high
+cPS2VideoPlayer	0x3C	Unknown3C	FileRequest	int it	DESC	The request STREAM_queuefile gives for the film's file.	high
+cPS2VideoPlayer	0xB0	UnknownB0	AudioStream	int it	DESC	The sound stream from SNDSTRM_createtap.	high
+cPS2VideoPlayer	0xB4	UnknownB4	AudioRequest	int it	DESC	The sound stream's request, negative without sound.	high
+cPS2VideoPlayer	0xB8	UnknownB8	ChunkBuffer	void* it	DESC	The buffer tagged "chunkbuff" as allocated.	high
+cPS2VideoPlayer	0xBC	UnknownBC	ChunkBufferUncached	char* it	DESC	The same chunk buffer through its uncached address.	high
+cPauseMenuOverlay	0x438	Unknown438	Pages	tPauseMenuPage it[3]	DESC	The menu's pages.	high
+cPauseMenuOverlay	0x7E8	Unknown7E8	PageDepth	int it	DESC	The index of the open page in the stack, -1 for none.	high
+cPauseMenuOverlay	0x7F0	Unknown7F0	TrickBookOpen	int it	DESC	Set while the trick book is open.	high
+cPauseMenuOverlay	0x7F4	Unknown7F4	TrickBookPage	int it	DESC	The open page of the trick book.	high
+cPointDistributionOverlay	0x440	Unknown440	SelectedStat	int it	DESC	The selected stat, 0 to 3.	high
+cPointDistributionOverlay	0x448	Unknown448	TimeLeft	float it	DESC	The seconds left before the screen closes.	high
+cReplay	0x394C	Unknown394C	NumSlots	int it[4]	DESC	How many slots each player holds.	high
+cReplay	0x395C	Unknown395C	RecordingSlot	cUnknown193A78* it	DESC	The slot being recorded.	high
+cReplay	0x3960	Unknown3960	RecordingStartTick	unsigned int it	DESC	The tick at which the slot's recording started.	high
+cReplay	0x3964	Unknown3964	FreeSlots	cUnknown193A78* it	DESC	The list of free slots.	high
+cReplay	0x3DC8	Unknown3DC8	PlayerSlots	cUnknown193A78* it[4][10]	DESC	The slots each player holds, in tick order.	high
+cReplayControlOverlay	0x350	Unknown350	PanelTop	float it	DESC	The top of the sliding panel.	high
+cReplayControlOverlay	0x35C	Unknown35C	PanelLeft	float it	DESC	The panel's left edge.	high
+cReplayControlOverlay	0x460	Unknown460	ViewTicks	int it	DESC	How many ticks the view covers.	high
+cReplayControlOverlay	0x464	Unknown464	ViewStart	int it	DESC	The first tick of the view.	high
+cReplayControlOverlay	0x46C	Unknown46C	MarkStartTick	int it	DESC	The tick at which the marked part starts.	high
+cReplayControlOverlay	0x478	Unknown478	MessageAlpha	float it	DESC	How opaque the message is.	high
+cReplayControlOverlay	0x480	Unknown480	MessageText	int it	DESC	The message's text id.	high
+cReplayControlOverlay	0x484	Unknown484	Player	int it	DESC	The player the replay follows.	high
+cReplayControlOverlay	0x490	Unknown490	RepeatFrames	int it	DESC	How many frames a repeating button has been held.	high
+cReplayControlOverlay	0x494	Unknown494	RepeatButton	int it	DESC	The button that repeats.	high
+cReplayControlOverlay	0x4A0	Unknown4A0	Marking	bool it	DESC	Set while a part is being marked.	high
+cReplayControlOverlay	0x4A4	Unknown4A4	PanelMoving	bool it	DESC	Set while the panel slides.	high
+cReplayOverlay	0x438	Unknown438	OverlayState	int it	DESC	What the overlay does: 0 saving, 1 playing, 2 menu, 4 asking to leave, 5 leaving.	high
+cReplayOverlay	0x43C	Unknown43C	SelectedLine	int it	DESC	The selected line of the menu.	high
+cReplayOverlay	0x440	Unknown440	NextOverlay	int it	DESC	The overlay to open afterwards, -1 for none.	high
+cReplayOverlay	0x444	Unknown444	PreviousRider	cBoarder* it	DESC	The rider the camera goes back to.	high
+cReplayOverlay	0x448	Unknown448	Player	int it	DESC	The player the replay follows.	high
+cSaveOverlay	0x434	Unknown434	TitleText	int it	DESC	The text id of the title.	high
+cSelectNextEventOverlay	0x438	Unknown438	LineTexts	const unsigned short* it[5]	DESC	The texts of the five lines.	high
+cSelectNextEventOverlay	0x44C	Unknown44C	LineEnabled	bool it[5]	DESC	Whether each line can be chosen.	high
+cSelectNextEventOverlay	0x460	Unknown460	SelectedLine	int it	DESC	The selected line, 0 to 4.	high
+cSelectNextVenueOverlay	0x438	Unknown438	NumLines	int it	DESC	The number of lines: the venues and two more.	high
+cSelectNextVenueOverlay	0x43C	Unknown43C	NumVenues	int it	DESC	The number of venues listed.	high
+cSelectNextVenueOverlay	0x440	Unknown440	Venues	tVenue it[13]	DESC	The venue of each line.	high
+cSelectNextVenueOverlay	0x474	Unknown474	LineTexts	unsigned short* it[15]	DESC	The text of each line.	high
+cSelectNextVenueOverlay	0x4B0	Unknown4B0	VenueEnabled	bool it[13]	DESC	Whether each venue can be chosen.	high
+cSelectNextVenueOverlay	0x4EC	Unknown4EC	VenuePictures	int it[13]	DESC	The picture of each venue.	high
+cSelectNextVenueOverlay	0x558	Unknown558	SelectedLine	int it	DESC	The selected line.	high
+cUVScrollNode	0x68	Unknown68	ModelUseSlot	int it	DESC	The slot of the instance's model in the UV scroll model table, -1 for none.	high
+cUnknown195FF0	0x28	Unknown28	LineIndent	float it	DESC	How far every line but the first starts to the right.	high
+cUnknown195FF0	0x2C	Unknown2C	FirstLineX	int it	DESC	Where the first line was drawn.	high
+cUnknown195FF0	0x38	Unknown38	AlphaScale	float it	DESC	Multiplies the alpha.	high
+cUnknown195FF0	0x3C	Unknown3C	TextColour	tVec4F it	DESC	The text's colour.	high
+cUnknown195FF0	0x4C	Unknown4C	HeadingColour	tARGB it	DESC	The colour of a line that starts with a tilde.	high
+cUnknown195FF0	0x5C	Unknown5C	ShadowColour	tARGB it	DESC	The shadow's colour.	high
+cUnknown195FF0	0x6C	Unknown6C	HasShadow	bool it	DESC	Whether the text has a shadow.	high
+cUnknown195FF0	0x270	Unknown270	SplitText	unsigned short it[0x400]	DESC	The text, split into lines.	high
+cUnknown195FF0	0xA70	UnknownA70	Text	unsigned short it[0x400]	DESC	The text as it was given.	high
+cUnknown195FF0	0x1270	Unknown1270	LineWidths	int it[0x80]	DESC	The width of each line.	high
+cUnlockedOverlay	0x54	Unknown054	UnlockCounts	int it[4][10]	DESC	How many of each kind each player slot unlocked.	high
+cUnlockedOverlay	0xF4	Unknown0F4	LastUnlocks	int it[4][10]	DESC	The last unlocked thing of each kind, by player slot.	high
+cUnlockedOverlay	0x194	Unknown194	HasUnlocks	bool it[4]	DESC	Whether each player slot unlocked something.	high
+cUnlockedOverlay	0x1A4	Unknown1A4	NumLines	int it	DESC	The number of text lines filled in, so the next one's index.	high
+cUnlockedOverlay	0x1D0	Unknown1D0	KindPictures	int it[10]	DESC	The picture of each kind.	high
+cUnlockedOverlay	0x1F8	Unknown1F8	LinePictures	int it[28]	DESC	The picture of each line, -1 for none.	high
+cVideoStream	0x80	Unknown80	Stream	int it	DESC	The stream from STREAM_create.	high
+cVideoStream	0x84	Unknown84	StreamRequest	int it	DESC	The request STREAM_queuefile gives.	high
+cVideoStream	0x88	Unknown88	StreamBuffer	void* it	DESC	The buffer given to STREAM_create.	high
+cVideoStream	0x8C	Unknown8C	TextureID	int it	DESC	The texture the frames are uploaded to.	high
+cVideoStream	0x90	Unknown90	FrameReady	int it	DESC	Set when a new frame waits for its upload.	high
+cVideoStream	0x94	Unknown94	FrameShape	SHAPE* it	DESC	The shape that holds the current frame.	high
+cVideoStream	0x98	Unknown98	FrameSize	int it	DESC	The size of the frame's pixels in bytes.	high
+cVideoStream	0x100	Unknown100	LastFrameTick	int it	DESC	The update count at the last new frame.	high
+cVideoStream	0x104	Unknown104	UpdateTicks	int it	DESC	The updates since the file was opened.	high
+cVideoStream	0x108	Unknown108	FramesPerSecond	int it	DESC	The frames per second.	high
+cVideoStream	0x10C	Unknown10C	Loop	int it	DESC	Whether the film starts over at its end.	high
+cVideoStream	0x110	Unknown110	Ended	int it	DESC	Set once the film is over.	high
+cVideoStream	0x114	Unknown114	FileOpen	int it	DESC	Set while a file is open.	high
+tAIUnknown24	0x3C	Unknown3C	SprayMinLife	float it	DESC	The shortest life of a spray particle.	high
+tAIUnknown24	0x40	Unknown40	SprayMaxLife	float it	DESC	The longest life of a spray particle.	high
+tAIUnknown24	0x44	Unknown44	SprayTexture	int it	DESC	The texture of the snow spray's particles.	high
+tAIUnknown24	0x50	Unknown50	SprayOpacity	float it	DESC	The opacity of a spray particle.	high
+tDeci2State	0x0	Unknown00	Socket	int it	DESC	The socket that sceDeci2 calls take.	high
+tDeci2State	0x8	Unknown08	BytesReceived	int it	DESC	The bytes received so far.	high

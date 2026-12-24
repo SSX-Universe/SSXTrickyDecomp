@@ -1,0 +1,12 @@
+--- a/src/camera/bxcamera.cpp
++++ b/src/camera/bxcamera.cpp
+@@ -1319,7 +1319,8 @@
+     if (Unknown210) {
+         for (int i = 0; i < 8; i++) {
+             if ((Resources + i)->Unknown10) {
+-                for (int j = 0; j < gGameData.getRoster()->Count; j++) {
++                tRaceRoster* roster = gGameData.getRoster();
++                for (int j = 0; j < roster->Count; j++) {
+                     cAppMan::TheAppMan->Game->getRider(j)->RiderAnim.reset();
+                 }
+                 (Resources + i)->Unknown10 = 0;

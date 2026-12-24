@@ -1,0 +1,227 @@
+diff --git a/src/ai/ai.h b/src/ai/ai.h
+index d012a7a6..2c06a97d 100644
+--- a/src/ai/ai.h
++++ b/src/ai/ai.h
+@@ -1,9 +1,6 @@
+ #ifndef AI_AI_H
+ #define AI_AI_H
+ 
+-// The inline constructors have out-of-line copies in ai/aistate.
+-#pragma interface
+-
+ #include "math/vector.h"
+ #include "ai/animbank.h"
+ #include "path/pathsys.h"
+@@ -292,8 +289,6 @@ public:
+ };
+ // Descriptive name: One record per venue, indexed by tVenue.
+ extern tAIUnknownRecord gVenueRecords[];
+-// Descriptive name: keeps how each rider feels about the player at the end of a race.
+-void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
+ 
+ // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI (size 0x18 and
+ // marker 0xDEADBEF1 when written).
+diff --git a/src/ai/aimanager.h b/src/ai/aimanager.h
+index a83cb817..3c582ee4 100644
+--- a/src/ai/aimanager.h
++++ b/src/ai/aimanager.h
+@@ -3,15 +3,13 @@
+ #define AI_AIMANAGER_H
+ 
+ // The AI manager and the two nodes that run before and after the game's update. Only ai/ai.h includes this, at its
+-// end. The inline members have out-of-line copies in ai/aistate (#pragma implementation there).
+-#pragma interface
++// end. The inline members have out-of-line copies in ai/aistate, which defines each class's first virtual function that is not inline.
+ 
+ // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
+ class cAI : public cBxObjNode, public cAIState {
+ public:
+     void func_001128B8();
+     cAI(int bucket) : cBxObjNode(bucket) {}
+-    virtual ~cAI();
+     virtual void update();
+     virtual void writeToReplayFrame(cBxReplayFrame* data);
+     virtual void readFromReplayFrame(cBxReplayFrame* data);
+diff --git a/src/ai/aistate.cpp b/src/ai/aistate.cpp
+index 1e8b95a7..79110aac 100644
+--- a/src/ai/aistate.cpp
++++ b/src/ai/aistate.cpp
+@@ -1,7 +1,6 @@
+ #include "common.h"
+ #ifdef SKIP_ASM
+-#pragma implementation "ai.h"
+-#pragma implementation "aimanager.h"
++#include "gamedelete.h"
+ #endif
+ #include "ai/ai.h"
+ #include "realmem.h"
+@@ -840,11 +839,6 @@ INCLUDE_ASM("ai/aistate", __3cAIi);
+ INCLUDE_ASM("ai/aistate", __tf3cAI);
+ 
+ INCLUDE_ASM("ai/aistate", _$_3cAI);
+-#ifdef SKIP_ASM
+-cAI::~cAI()
+-{
+-}
+-#endif
+ 
+ INCLUDE_RODATA("ai/aistate", D_00364930);
+ 
+@@ -862,37 +856,13 @@ INCLUDE_RODATA("ai/aistate", D_003649B0);
+ 
+ INCLUDE_ASM("ai/aistate", __tf15cPreRaceHandler);
+ 
+-void cAIStateHandler::OnLoseState(cAI& ai)
+-{
+-}
++INCLUDE_ASM("ai/aistate", OnLoseState__15cAIStateHandlerR3cAI);
+ 
+ INCLUDE_ASM("ai/aistate", __tf15cAIStateHandler);
+ 
+ INCLUDE_ASM("ai/aistate", keepRiderRelations__15tAIUnknownTable);
+-#ifdef SKIP_ASM
+-void tAIUnknownTable::keepRiderRelations()
+-{
+-    keepRelations(&Unknown320C, Roster.Count, Roster.Entries);
+-}
+-#endif
+ 
+ INCLUDE_ASM("ai/aistate", __builtin_delete);
+-#ifdef SKIP_ASM
+-// Gives a block back to the game's pool when it came from there, otherwise to REAL.
+-void operator delete(void* block)
+-{
+-    int offset = (int)block - gBlockMan.Start;
+-    int inPool = 0;
+-    if (offset > 0) {
+-        inPool = offset < gBlockMan.Size;
+-    }
+-    if (inPool) {
+-        func_0023D420(&gBlockMan, block);
+-    } else {
+-        REAL__MEM_free(block);
+-    }
+-}
+-#endif
+ 
+ INCLUDE_RODATA("ai/aistate", _vt$21cReplayEndRaceHandler);
+ 
+@@ -900,32 +870,16 @@ INCLUDE_RODATA("ai/aistate", _vt$20cSelectLessonHandler);
+ 
+ INCLUDE_ASM("ai/aistate", __tf8cAIState);
+ 
+-void cReplayEndRaceHandler::OnUpdate(cAI& ai)
+-{
+-}
++INCLUDE_ASM("ai/aistate", OnUpdate__21cReplayEndRaceHandlerR3cAI);
+ 
+ INCLUDE_ASM("ai/aistate", OnGainState__21cReplayEndRaceHandlerR3cAI);
+-#ifdef SKIP_ASM
+-void cReplayEndRaceHandler::OnGainState(cAI& ai)
+-{
+-}
+-#endif
+ 
+ INCLUDE_ASM("ai/aistate", func_00115048);
+ 
+-void cSelectLessonHandler::OnUpdate(cAI& ai)
+-{
+-}
++INCLUDE_ASM("ai/aistate", OnUpdate__20cSelectLessonHandlerR3cAI);
+ 
+-void cSelectLessonHandler::OnLoseState(cAI& ai)
+-{
+-}
++INCLUDE_ASM("ai/aistate", OnLoseState__20cSelectLessonHandlerR3cAI);
+ 
+ INCLUDE_ASM("ai/aistate", OnGainState__20cSelectLessonHandlerR3cAI);
+-#ifdef SKIP_ASM
+-void cSelectLessonHandler::OnGainState(cAI& ai)
+-{
+-}
+-#endif
+ 
+ INCLUDE_ASM("ai/aistate", __tf20cSelectLessonHandler);
+diff --git a/src/ai/aistatehandler.h b/src/ai/aistatehandler.h
+index 45f24800..26eb2d2f 100644
+--- a/src/ai/aistatehandler.h
++++ b/src/ai/aistatehandler.h
+@@ -1,5 +1,4 @@
+-// Descriptive file name. The handlers aren't in ai/ai.h because that's an interface header (#pragma interface): the unit
+-// that implements it emits the vtable of every class in it, and retail has none for cAIStateHandler itself.
++// Descriptive file name.
+ #ifndef AI_AISTATEHANDLER_H
+ #define AI_AISTATEHANDLER_H
+ 
+@@ -9,9 +8,11 @@ class cAI;
+ // handlers; they live inside the cAI.
+ class cAIStateHandler {
+ public:
+-    virtual void OnGainState(cAI& ai);
+-    virtual void OnLoseState(cAI& ai);
+-    virtual void OnUpdate(cAI& ai);
++    // All three are inline: about 44 of retail's units have the class's type name, so no unit owns it. Only OnLoseState has a copy,
++    // because every handler has its own version of the other two.
++    virtual void OnGainState(cAI& ai) {}
++    virtual void OnLoseState(cAI& ai) {}
++    virtual void OnUpdate(cAI& ai) {}
+ };
+ 
+ class cPreRaceHandler : public cAIStateHandler {
+@@ -129,9 +130,9 @@ public:
+ };
+ class cSelectLessonHandler : public cAIStateHandler {
+ public:
+-    virtual void OnGainState(cAI& ai);
+-    virtual void OnLoseState(cAI& ai);
+-    virtual void OnUpdate(cAI& ai);
++    virtual void OnGainState(cAI& ai) {}
++    virtual void OnLoseState(cAI& ai) {}
++    virtual void OnUpdate(cAI& ai) {}
+ };
+ class cEndLessonHandler : public cAIStateHandler {
+ public:
+@@ -140,8 +141,8 @@ public:
+ };
+ class cReplayEndRaceHandler : public cAIStateHandler {
+ public:
+-    virtual void OnGainState(cAI& ai);
+-    virtual void OnUpdate(cAI& ai);
++    virtual void OnGainState(cAI& ai) {}
++    virtual void OnUpdate(cAI& ai) {}
+ };
+ 
+ #endif /* AI_AISTATEHANDLER_H */
+diff --git a/src/main/gamedata.h b/src/main/gamedata.h
+index dee66491..36ac506f 100644
+--- a/src/main/gamedata.h
++++ b/src/main/gamedata.h
+@@ -478,6 +478,9 @@ struct tAIUnknown3264 {
+     /* 0x30 */ tAIUnknown3294 Unknown30[6];
+ };
+ 
++// Descriptive name: keeps how each rider feels about the player at the end of a race.
++void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
++
+ class tAIUnknownTable : public cUnknown169E38 {
+ public:
+     tAIUnknownTable();
+@@ -496,8 +499,6 @@ public:
+     void func_00163AB0();
+     // Descriptive name: the slot a player is in, or -1.
+     int findSlot(int id);
+-    // Descriptive name: keeps how each rider feels about the player at the end of a race.
+-    void keepRiderRelations();
+     // Descriptive name: makes the aggression manager and gives everything that is saved its starting values.
+     void init();
+     // Descriptive name: gives everything that is saved its starting values.
+@@ -659,6 +660,9 @@ public:
+     // cFE3DStateRiderProfile), as a method that returns them by value does.
+     tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
+ 
++    // Descriptive name: keeps how each rider feels about the player at the end of a race.
++    void keepRiderRelations() { keepRelations(&Unknown320C, Roster.Count, Roster.Entries); }
++
+     /* 0x0004 */ int Unknown0004;
+     /* 0x0008 */ tAIUnknownOptions Options;
+     /* 0x27DC */ tAIUnknownRoster Roster;

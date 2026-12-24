@@ -1,0 +1,524 @@
+diff -ru a/src/_Unknown/tu_001000B8.cpp b/src/_Unknown/tu_001000B8.cpp
+--- a/src/_Unknown/tu_001000B8.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_001000B8.cpp	2026-12-24 09:05:41.109500426 +1100
+@@ -362,7 +362,7 @@
+                         float heading = Unknown1B4 ? 3.1415927f : 0.0f;
+                         cAIUnknown46C0* animation = &Unknown46C0;
+                         animation->setHeadingOffset(heading);
+-                        animation->Unknown014 = Unknown1B4;
++                        animation->Unknown014 = tUnknown014(Unknown1B4);
+                         Unknown46C0.func_0015FCF8(0x225, 0, 5);
+                         Unknown64 ^= 1;
+                         if (cSpinControlState::Unknown34 != 0.0f) {
+diff -ru a/src/_Unknown/tu_00102FB0.cpp b/src/_Unknown/tu_00102FB0.cpp
+--- a/src/_Unknown/tu_00102FB0.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00102FB0.cpp	2026-12-24 09:05:41.103018618 +1100
+@@ -7,10 +7,10 @@
+ #ifdef SKIP_ASM
+ void cCruiseControl::gainFocus(int previous)
+ {
+-    Unknown10 = 0;
+-    Unknown1DC = 0;
+-    Unknown0C = 0.0f;
+     cCruiseControlState::Unknown08 = 0.0f;
++    Unknown0C = 0.0f;
++    Unknown1DC = tUnknown1DC_0;
++    Unknown10 = 0;
+ }
+ #endif
+ 
+@@ -226,7 +226,7 @@
+             animation->func_0015FCF8(0x1FF, 0, 5);
+         }
+     } else {
+-        animation->Unknown014 = isFakie;
++        animation->Unknown014 = tUnknown014(isFakie);
+         animation->func_0015FCF8(0x200, 0, 5);
+     }
+ }
+@@ -343,7 +343,7 @@
+         if (EA::Math::fAbs(turn) > 0.5f || Unknown180 * Unknown150 < 0.0f) {
+             Unknown1B4 ^= 1;
+             Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
+-            Unknown46C0.setUnknown014(Unknown1B4);
++            Unknown46C0.setUnknown014(tUnknown014(Unknown1B4));
+             if (Unknown464->Unknown40) {
+                 turn = -turn;
+             }
+diff -ru a/src/_Unknown/tu_00106DC8.cpp b/src/_Unknown/tu_00106DC8.cpp
+--- a/src/_Unknown/tu_00106DC8.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00106DC8.cpp	2026-12-24 09:05:41.122423314 +1100
+@@ -14,9 +14,9 @@
+     Unknown46C0.func_0015F050();
+     if (Unknown420 == 2 && Unknown464->Unknown40) {
+         if (Unknown1DC == 2) {
+-            Unknown1DC = 1;
++            Unknown1DC = tUnknown1DC_1;
+         } else if (Unknown1DC == 1) {
+-            Unknown1DC = 2;
++            Unknown1DC = tUnknown1DC_2;
+         }
+     }
+     if (Unknown1DC == 4) {
+@@ -70,13 +70,13 @@
+             if (Unknown464->Unknown40) {
+                 if (Unknown1B4) {
+                     func_00107FC8();
+-                    Unknown46C0.setUnknown014(1);
++                    Unknown46C0.setUnknown014(tUnknown014_1);
+                     Unknown46C0.func_0015EEF8(3.1415927f);
+                     Unknown46C0.setHeadingOffset(0.0f);
+                 }
+             } else if (!Unknown1B4) {
+                 func_00107FC8();
+-                Unknown46C0.setUnknown014(0);
++                Unknown46C0.setUnknown014(tUnknown014_0);
+                 Unknown46C0.func_0015EEF8(3.1415927f);
+                 Unknown46C0.setHeadingOffset(3.1415927f);
+             }
+diff -ru a/src/_Unknown/tu_00107628.cpp b/src/_Unknown/tu_00107628.cpp
+--- a/src/_Unknown/tu_00107628.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00107628.cpp	2026-12-24 09:05:41.106823587 +1100
+@@ -11,7 +11,7 @@
+     case 0:
+         break;
+     case 3:
+-        Unknown1DC = 1;
++        Unknown1DC = tUnknown1DC_1;
+         Unknown46C0.func_0015FCF8(0x254, 0, 5);
+         break;
+     case 4:
+@@ -23,17 +23,17 @@
+             }
+         } else {
+             Unknown1B4 = 1;
+-            Unknown46C0.Unknown014 = 1;
++            Unknown46C0.Unknown014 = tUnknown014_1;
+         }
+-        Unknown1DC = 2;
++        Unknown1DC = tUnknown1DC_2;
+         Unknown46C0.func_0015FCF8(0x255, 0, 5);
+         break;
+     case 2:
+-        Unknown1DC = 3;
++        Unknown1DC = tUnknown1DC_3;
+         Unknown46C0.func_0015FCF8(0x256, 0, 5);
+         break;
+     case 1:
+-        Unknown1DC = 4;
++        Unknown1DC = tUnknown1DC_4;
+         Unknown46C0.func_0015FCF8(0x257, 0, 5);
+         break;
+     }
+diff -ru a/src/_Unknown/tu_00107730.cpp b/src/_Unknown/tu_00107730.cpp
+--- a/src/_Unknown/tu_00107730.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00107730.cpp	2026-12-24 09:05:41.122085199 +1100
+@@ -32,7 +32,7 @@
+                 Unknown46C0.setHeadingOffset(-1.5707964f);
+             } else {
+                 Unknown1B4 = 0;
+-                Unknown46C0.setUnknown014(0);
++                Unknown46C0.setUnknown014(tUnknown014_0);
+                 Unknown46C0.func_0015EF48(0);
+                 Unknown46C0.setHeadingOffset(1.5707964f);
+             }
+@@ -79,7 +79,7 @@
+                 Unknown46C0.setHeadingOffset(1.5707964f);
+             } else {
+                 Unknown1B4 = 0;
+-                Unknown46C0.setUnknown014(0);
++                Unknown46C0.setUnknown014(tUnknown014_0);
+                 Unknown46C0.func_0015EF48(0);
+                 Unknown46C0.setHeadingOffset(-1.5707964f);
+             }
+@@ -117,7 +117,7 @@
+     func_00128E90(Unknown1A0, 3.1415927f);
+     cBoarder* rider = this;
+     rider->Unknown214.X = -rider->Unknown214.X;
+-    rider->Unknown46C0.Unknown014 = rider->Unknown1B4;
++    rider->Unknown46C0.Unknown014 = tUnknown014(rider->Unknown1B4);
+     rider->Unknown244.X = -rider->Unknown244.X;
+     rider->Unknown280 = -rider->Unknown280;
+     rider->Unknown27C = -rider->Unknown27C;
+diff -ru a/src/_Unknown/tu_00109858.cpp b/src/_Unknown/tu_00109858.cpp
+--- a/src/_Unknown/tu_00109858.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00109858.cpp	2026-12-24 09:05:41.120244750 +1100
+@@ -15,7 +15,7 @@
+ #ifdef SKIP_ASM
+ void cGroundMotion::gainFocus(int previous)
+ {
+-    Unknown1DC = 0;
++    Unknown1DC = tUnknown1DC_0;
+     Unknown08 = 0.0f;
+     D_00343050->func_00218B68(this);
+ }
+diff -ru a/src/_Unknown/tu_0010C198.cpp b/src/_Unknown/tu_0010C198.cpp
+--- a/src/_Unknown/tu_0010C198.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_0010C198.cpp	2026-12-24 09:05:41.122978129 +1100
+@@ -23,14 +23,14 @@
+     Unknown1B4 = Unknown464->Unknown40 && Unknown420 == 2;
+     float heading = Unknown1B4 ? 3.1415927f : 0.0f;
+     Unknown46C0.setHeadingOffset(heading);
+-    Unknown46C0.setUnknown014(Unknown1B4);
++    Unknown46C0.setUnknown014(tUnknown014(Unknown1B4));
+     Unknown46C0.func_0015F050();
+     cWipeoutMotionState::Unknown08 = 0.0f;
+     cWipeoutMotionState::Unknown0C = 0.0f;
+     cWipeoutMotionState::Unknown10 = 0.0f;
+     Unknown310 = Unknown290;
+     Unknown290 = 10;
+-    Unknown1DC = 0;
++    Unknown1DC = tUnknown1DC_0;
+     func_0010F9A0();
+     cBoarder* rider = this;
+     rider->Unknown208.RateSlide(0.0f, 2.0f);
+@@ -489,7 +489,7 @@
+             if (Unknown420 == 2) {
+                 Unknown46C0.func_0015FCF8(0x253, 0, 5);
+             } else {
+-                Unknown46C0.setUnknown014(1);
++                Unknown46C0.setUnknown014(tUnknown014_1);
+                 Unknown46C0.func_0015FCF8(0x24F, 0, 5);
+             }
+         } else if (side < -limit) {
+@@ -521,7 +521,7 @@
+             if (Unknown420 == 2) {
+                 Unknown46C0.func_0015FCF8(0x252, 0, 5);
+             } else {
+-                Unknown46C0.setUnknown014(1);
++                Unknown46C0.setUnknown014(tUnknown014_1);
+                 Unknown46C0.func_0015FCF8(0x24C, 0, 5);
+             }
+         } else if (side < -limit) {
+diff -ru a/src/_Unknown/tu_00125088.cpp b/src/_Unknown/tu_00125088.cpp
+--- a/src/_Unknown/tu_00125088.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00125088.cpp	2026-12-24 09:05:41.108682389 +1100
+@@ -245,13 +245,13 @@
+         float height = up * info.Inorm;
+         float angle = EA::Math::fATan2(height, across);
+         if (EA::Math::fAbs(angle) > 2.6179938f) {
+-            Unknown1DC = 2;
++            Unknown1DC = tUnknown1DC_2;
+         } else if (angle < -0.5235988f) {
+-            Unknown1DC = 4;
++            Unknown1DC = tUnknown1DC_4;
+         } else if (angle > 0.5235988f) {
+-            Unknown1DC = 3;
++            Unknown1DC = tUnknown1DC_3;
+         } else {
+-            Unknown1DC = 1;
++            Unknown1DC = tUnknown1DC_1;
+         }
+         int mode = Unknown1DC;
+         int press = Unknown1B4;
+diff -ru a/src/_Unknown/tu_00157DA0.cpp b/src/_Unknown/tu_00157DA0.cpp
+--- a/src/_Unknown/tu_00157DA0.cpp	2026-12-24 08:51:06.328456711 +1100
++++ b/src/_Unknown/tu_00157DA0.cpp	2026-12-24 09:05:41.108486807 +1100
+@@ -450,7 +450,7 @@
+ cAIUnknown3211A8::cAIUnknown3211A8()
+ {
+     InitAnimationNameHash();
+-    Unknown014 = 0;
++    Unknown014 = tUnknown014_0;
+     Unknown010 = 4;
+     MEM_fill(Pending, 0, sizeof(Pending));
+ }
+@@ -519,7 +519,7 @@
+     Unknown010 = mode;
+     if (!immediate) {
+         File.cAsyncBigFile::func_0023BE98(D_00321190, 0x10);
+-        Unknown014 = 1;
++        Unknown014 = tUnknown014_1;
+     }
+     switch (mode) {
+     case 0:
+@@ -561,7 +561,7 @@
+     }
+     if (done) {
+         File.func_0023BEA0();
+-        Unknown014 = 0;
++        Unknown014 = tUnknown014_0;
+         func_001597D0();
+     }
+     return done;
+@@ -579,7 +579,7 @@
+         Pending[i] = 0;
+     }
+     Unknown010 = 4;
+-    Unknown014 = 0;
++    Unknown014 = tUnknown014_0;
+     if (File.Unknown00) {
+         file->cAsyncBigFile::func_0023BEA0();
+     }
+@@ -997,7 +997,7 @@
+         Frames[i] = 0.0f;
+         Weights[i] = 1.0f;
+     }
+-    Unknown64 = 0;
++    Unknown64 = tUnknown014_0;
+     Unknown68 = 0;
+     Flags74 = 0;
+     Flags75 = 0;
+@@ -1188,7 +1188,7 @@
+ void tSkelSequenceList::func_0015A690(int value)
+ {
+     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
+-        static_cast<cBoarderSequence*>(node)->Unknown64 = value;
++        static_cast<cBoarderSequence*>(node)->Unknown64 = tUnknown014(value);
+     }
+ }
+ #endif
+diff -ru a/src/_Unknown/tu_0015ADA8.cpp b/src/_Unknown/tu_0015ADA8.cpp
+--- a/src/_Unknown/tu_0015ADA8.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_0015ADA8.cpp	2026-12-24 09:05:41.125776212 +1100
+@@ -2139,7 +2139,7 @@
+     Unknown020 = 0.0f;
+     Unknown01C = 0xFFFFFFFF;
+     Unknown018 = 1.0f;
+-    Unknown014 = 0;
++    Unknown014 = tUnknown014_0;
+ }
+ #endif
+ 
+diff -ru a/src/_Unknown/tu_0015F060.cpp b/src/_Unknown/tu_0015F060.cpp
+--- a/src/_Unknown/tu_0015F060.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_0015F060.cpp	2026-12-24 09:05:41.102217469 +1100
+@@ -50,23 +50,23 @@
+     int frame = 0;
+     switch (start) {
+     case 1:
+-        if (sequence->Animations[0]->Frames->Marks[0] != 0xFFFF) {
+-            frame = sequence->Animations[0]->Frames->Marks[0];
++        if (sequence->getMark(0) != 0xFFFF) {
++            frame = sequence->getMark(0);
+         }
+         break;
+     case 2:
+-        if (sequence->Animations[0]->Frames->Marks[1] != 0xFFFF) {
+-            frame = sequence->Animations[0]->Frames->Marks[1];
++        if (sequence->getMark(1) != 0xFFFF) {
++            frame = sequence->getMark(1);
+         }
+         break;
+     case 3:
+-        if (sequence->Animations[0]->Frames->Marks[2] != 0xFFFF) {
+-            frame = sequence->Animations[0]->Frames->Marks[2];
++        if (sequence->getMark(2) != 0xFFFF) {
++            frame = sequence->getMark(2);
+         }
+         break;
+     case 4:
+-        if (sequence->Animations[0]->Frames->Marks[3] != 0xFFFF) {
+-            frame = sequence->Animations[0]->Frames->Marks[3];
++        if (sequence->getMark(3) != 0xFFFF) {
++            frame = sequence->getMark(3);
+         }
+         break;
+     case 6:
+@@ -681,8 +681,8 @@
+     float weight = Unknown24->Unknown208.X;
+     float speed = Unknown24->Unknown214.X;
+     float amount = EA::Math::fAbs(speed);
+-    int style = Unknown24->Unknown420;
+     int kind = Unknown24->Unknown1DC;
++    int style = Unknown24->getUnknown420();
+     sequence->Count = 2;
+     sequence->Weights[0] = 1.0f - weight;
+     sequence->Weights[1] = weight;
+diff -ru a/src/_Unknown/tu_00168720.cpp b/src/_Unknown/tu_00168720.cpp
+--- a/src/_Unknown/tu_00168720.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00168720.cpp	2026-12-24 09:05:41.113415439 +1100
+@@ -493,7 +493,7 @@
+ // func_00169BE8 drops to 92.1%, because the constants and the sequences' address leave their registers.
+ static inline void resetSequences(cAIUnknown46C0* sequences)
+ {
+-    sequences->Unknown014 = 0;
++    sequences->Unknown014 = tUnknown014_0;
+     sequences->Unknown020 = minradian(0.0f);
+     sequences->Unknown018 = 1.0f;
+ }
+diff -ru a/src/_Unknown/tu_001731F8.cpp b/src/_Unknown/tu_001731F8.cpp
+--- a/src/_Unknown/tu_001731F8.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_001731F8.cpp	2026-12-24 09:05:41.123078676 +1100
+@@ -175,7 +175,7 @@
+     Unknown03C = 0;
+     Unknown1E4 = 0;
+     Unknown210 = 0;
+-    Unknown420 = 0;
++    Unknown420 = tBoardKind_0;
+     Unknown044 = 0;
+     UnknownEB4 = 0;
+     Unknown048 = 0;
+diff -ru a/src/_Unknown/tu_00175450.cpp b/src/_Unknown/tu_00175450.cpp
+--- a/src/_Unknown/tu_00175450.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/_Unknown/tu_00175450.cpp	2026-12-24 09:05:41.112903529 +1100
+@@ -186,7 +186,7 @@
+         Unknown00C = 0;
+         Unknown020 = 0.0f;
+         Unknown038 = 0;
+-        Unknown420 = 0;
++        Unknown420 = tBoardKind_0;
+         Unknown044 = 0;
+         Unknown034 = 1;
+         func_00175E88(name);
+@@ -234,7 +234,7 @@
+     Unknown034 = 0;
+     Unknown038 = 0;
+     Unknown03C = 0;
+-    Unknown420 = 0;
++    Unknown420 = tBoardKind_0;
+     Unknown044 = 0;
+ }
+ #endif
+@@ -393,7 +393,7 @@
+                 break;
+             case 0x16:
+                 Unknown424 = director.Data->Cues[index].Unknown1C;
+-                Unknown420 = 1;
++                Unknown420 = tBoardKind_1;
+                 break;
+             case 0x17:
+                 D_003365F8 = 1;
+diff -ru a/src/ai/ai.h b/src/ai/ai.h
+--- a/src/ai/ai.h	2026-12-01 00:00:00.000000000 +1100
++++ b/src/ai/ai.h	2026-12-24 09:05:41.161227162 +1100
+@@ -172,6 +172,7 @@
+ };
+ // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
+ // the next object at 0x4838, so it is at most 0x178 bytes.
++#include "ai/boardersequence.h"
+ class cAIUnknown46C0 {
+ public:
+     cAIUnknown46C0();
+@@ -179,7 +180,7 @@
+     void setFrameRateFactor(float factor) { Unknown018 = factor; } // SSX 3's name
+     void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
+     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
+-    void setUnknown014(int value) { Unknown014 = value; }
++    void setUnknown014(tUnknown014 value) { Unknown014 = value; }
+     void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
+     void func_0015F7C8();
+     void func_0015EE30();
+@@ -233,7 +234,7 @@
+     /* 0x000 */ int StateSize;
+     /* 0x004 */ int StateMarker;
+     /* 0x008 */ int SequenceIds[3];
+-    /* 0x014 */ int Unknown014;
++    /* 0x014 */ tUnknown014 Unknown014;
+     /* 0x018 */ float Unknown018;
+     /* 0x01C */ unsigned int Unknown01C; // SSX 3's GraftingMask
+     /* 0x020 */ float Unknown020;
+diff -ru a/src/ai/boarder.cpp b/src/ai/boarder.cpp
+--- a/src/ai/boarder.cpp	2026-12-01 00:00:00.000000000 +1100
++++ b/src/ai/boarder.cpp	2026-12-24 09:05:41.161505072 +1100
+@@ -214,7 +214,7 @@
+     Unknown57B0.func_00123AB8();
+     Unknown5820.func_00155AA8();
+     Unknown5820.func_00155A20();
+-    Unknown1DC = 0;
++    Unknown1DC = tUnknown1DC_0;
+     Unknown5820.setUnknown24C(this);
+ }
+ #endif
+@@ -1195,7 +1195,7 @@
+ static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angle)
+ {
+     sequences->Unknown020 = minradian(angle);
+-    sequences->Unknown014 = fakie;
++    sequences->Unknown014 = tUnknown014(fakie);
+ }
+ 
+ // Descriptive name.
+@@ -1663,7 +1663,7 @@
+     Unknown238.clear();
+     Unknown250.clear();
+     Unknown25C.clear();
+-    Unknown1DC = 0;
++    Unknown1DC = tUnknown1DC_0;
+     Unknown268.clear();
+     Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+     Unknown274 = 0.0f;
+@@ -1706,7 +1706,7 @@
+     }
+     Unknown1B4 = Unknown464->Unknown40;
+     Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
+-    Unknown46C0.setUnknown014(Unknown1B4);
++    Unknown46C0.setUnknown014(tUnknown014(Unknown1B4));
+     if (flag) {
+         func_0011F610(4);
+         func_0011F608(1);
+diff -ru a/src/ai/boardersequence.h b/src/ai/boardersequence.h
+--- a/src/ai/boardersequence.h	2026-12-01 00:00:00.000000000 +1100
++++ b/src/ai/boardersequence.h	2026-12-24 09:05:41.160897926 +1100
+@@ -10,6 +10,10 @@
+ #include "replay/recordheader.h"
+ 
+ // Replay state occupies 0x40 bytes. Offsets below are relative to cBoarderSequence.
++// Which way round an animation is played (tSequence func_00202930 takes it, unnamed). An enum, as the order of the loads
++// and stores in func_0015F060 needs a type of its own; the rider's Unknown1B4, which is flipped with ^ 1, is an int.
++enum tUnknown014 { tUnknown014_0, tUnknown014_1 };
++
+ class cBoarderSequenceState : public cReplayRecordHeader { // the header is at 0x38
+ public:
+     /* 0x40 */ int Id;
+@@ -17,7 +21,7 @@
+     /* 0x48 */ float Frames[3];
+     /* 0x54 */ float Weights[3];
+     /* 0x60 */ int Unknown60;
+-    /* 0x64 */ int Unknown64;
++    /* 0x64 */ tUnknown014 Unknown64;
+     /* 0x68 */ int Unknown68;
+     /* 0x6C */ int Unknown6C;
+     /* 0x70 */ float Unknown70;
+@@ -49,6 +53,8 @@
+     float func_0015ABB0(int index) const { return Frames[index]; }
+     float func_0015ABA0(int index) const { return Weights[index]; }
+     int func_0015AB98() const { return Id; }
++    // Descriptive name. Inlined by func_0015F060.
++    unsigned short getMark(int index) const { return Animations[0]->Frames->Marks[index]; }
+     int func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
+     int func_0015AB68(int index) const { return Animations[0]->Frames->Unknown1C[index]; }
+     int func_0015AB58() const { return Animations[0]->Frames->Count; }
+@@ -67,7 +73,7 @@
+     void func_0015AA48(int index, float weight) { Weights[index] = weight; }
+     void func_0015AA40(int id) { Id = id; }
+     void func_0015AA38(int value) { Unknown68 = value; }
+-    void func_0015AA30(int value) { Unknown64 = value; }
++    void func_0015AA30(int value) { Unknown64 = tUnknown014(value); }
+     void func_0015AA28(int value) { Unknown60 = value; }
+     void func_0015AA18() { Unknown60 = -1; }
+ 
+diff -ru a/src/ai/boarderstate.h b/src/ai/boarderstate.h
+--- a/src/ai/boarderstate.h	2026-12-01 00:00:00.000000000 +1100
++++ b/src/ai/boarderstate.h	2026-12-24 09:05:41.161461764 +1100
+@@ -19,6 +19,10 @@
+ 
+ // Who steers a rider (unnamed): the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
+ // inferred from cComputer::func_001383B0, whose stores come in another order with an int (96.3%).
++// Which of the four directions a rail is taken in (func_00125CB8 sets 1 to 4 from the angle to it), 0 for none. An enum,
++// as the order of the loads in func_00161118 needs a type of its own.
++enum tUnknown1DC { tUnknown1DC_0, tUnknown1DC_1, tUnknown1DC_2, tUnknown1DC_3, tUnknown1DC_4 };
++
+ enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
+ 
+ // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
+@@ -182,7 +186,7 @@
+     /* 0x1C0 */ float Unknown1D0; // the spin's angle, in radians
+     /* 0x1C4 */ float Unknown1D4; // the flip's
+     /* 0x1C8 */ float Unknown1D8; // how far the rider leans, in radians
+-    /* 0x1CC */ int Unknown1DC;
++    /* 0x1CC */ tUnknown1DC Unknown1DC;
+     /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
+     /* 0x1D4 */ int Unknown1E4;
+     /* 0x1D8 */ int Unknown1E8;
+@@ -243,7 +247,9 @@
+     /* 0x3E4 */ t3Matrix Unknown3F4;
+     /* 0x408 */ int Unknown418;
+     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
+-    /* 0x410 */ int Unknown420;
++    /* 0x410 */ tBoardKind Unknown420;
++    // Descriptive name. An inline: func_00161118 has the copy its return value makes.
++    tBoardKind getUnknown420() const { return Unknown420; }
+     /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::func_00139AB8 (0x139C20-0x139C30)
+     /* 0x418 */ int Unknown428;
+     // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other

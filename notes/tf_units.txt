@@ -1,0 +1,115 @@
+371 classes with type info in our objects, 395 in retail
+55 classes that we write only in another unit than retail has them:
+
+== ours: ai/aistate | retail: _Unknown/tu_00114C00 (5)
+  0x00114D98 cEndRaceHandler
+  0x00114DE8 cRaceHandler
+  0x00114E38 cStartRaceHandler
+  0x00114E88 cCountdownHandler
+  0x00114ED8 cPreRaceHandler
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: ai/boarder (3)
+  0x00122EB0 cBoarder
+  0x00123020 cBoarderCache
+  0x00123278 cBoarderState
+
+== ours: ai/boarder | retail: ai/boarderrender (1)
+  0x00137040 cBoarderRender
+
+== ours: object/railmannode | retail: _Unknown/tu_00149550 (2)
+  0x00149550 cTrickTriggerNode
+  0x001495B0 cMeshAnimNode
+
+== ours: object/railmannode | retail: _Unknown/tu_001497A8 (4)
+  0x00149748 cCrackedNode
+  0x001497A8 cFlagNode
+  0x00149808 cFenceNode
+  0x00149AA0 cUVScrollNode
+
+== ours: object/railmannode | retail: _Unknown/tu_00149B00 (20)
+  0x00149B00 cZBoostNode
+  0x00149C68 cLapBoostNode
+  0x00149CD8 cBoostNode
+  0x00149D38 cRailNode
+  0x00149E80 cRollerNode
+  0x0014A0C0 cRigidBody
+  0x0014A110 cRollerNodeState
+  0x0014A200 cRailNodeState
+  0x0014A278 cBoostNodeState
+  0x0014A2F0 cLapBoostNodeState
+  0x0014A458 cZBoostNodeState
+  0x0014A4D0 cUVScrollNodeState
+  0x0014A638 cFenceNodeState
+  0x0014A6B0 cFlagNodeState
+  0x0014A728 cCrackedNodeState
+  0x0014A818 cMeshAnimNodeState
+  0x0014A890 cTrickTriggerNodeState
+  0x0014A908 cCameraNodeState
+  0x0014A980 cCollideEmitterNodeState
+  0x0014AA10 cRigidBodyState
+
+== ours: _Unknown/tu_001497A8 | retail: _Unknown/tu_00149B00 (2)
+  0x0014A548 cTexFlipNodeState
+  0x0014A5C0 cUVScrollTexFlipNodeState
+
+== ours: _Unknown/tu_00149550 | retail: _Unknown/tu_00149B00 (1)
+  0x0014A7A0 cCrowdBoxNodeState
+
+== ours: main/lessonman | retail: _Unknown/tu_0014F550 (1)
+  0x0014F5B0 cLessonManState
+
+== ours: _Unknown/tu_00157DA0 | retail: _Unknown/tu_0015A760 (1)
+  0x0015ABE8 cBoarderSequence
+
+== ours: _Unknown/tu_00157DA0 | retail: _Unknown/tu_0015AD18 (1)
+  0x0015AD18 cBoarderSequenceState
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_0016D990, _Unknown/tu_00177F00, _Unknown/tu_00178FA0 (1)
+  0x0016DC68 CamAnimation
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_0016D990, _Unknown/tu_0016DF00, _Unknown/tu_0016E7F0, _Unknown/tu_00171410, _Unknown/tu_00171FE0, _Unknown/tu_00172268, _Unknown/tu_00177F00, _Unknown/tu_00178FA0 (1)
+  0x0016DCE8 cOfflineObject
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_0016DD68 (1)
+  0x0016DE80 CamCamera
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_0016E6B0 (1)
+  0x0016E770 CamDirector
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_00170470, _Unknown/tu_00177F00 (1)
+  0x00171388 CamPath
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_001714C0, _Unknown/tu_00175450 (1)
+  0x00171F60 CamRegion
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_001720C0, _Unknown/tu_00177F00 (1)
+  0x001721E8 CamScene
+
+== ours: ai/aistate, _Unknown/tu_00114C00 | retail: _Unknown/tu_00175450 (1)
+  0x00177EC0 cBxCamera
+
+== ours: _Unknown/tu_001864F8 | retail: _Unknown/tu_00186AB0 (1)
+  0x00186AB0 cVideoModule
+
+== ours: _Unknown/tu_001CBDB8 | retail: render/lightman (1)
+  0x001CE008 cLensFXObjNode
+
+== ours: sound/musicsys | retail: _Unknown/tu_00225A90 (1)
+  0x00225ED0 cMusicSys
+
+== ours: _Unknown/tu_00269388, _Unknown/tu_002AD250 | retail: _Unknown/tu_00268940, fe/fe3dstate, _Unknown/tu_0028EB40, _Unknown/tu_0029E200, fe/fe3dstates_options (1)
+  0x00269338 cFE3DWGroup
+
+== ours: _Unknown/tu_00269388, _Unknown/tu_002AD250 | retail: fe/fe3dstate, fe/fe3dstates_character (1)
+  0x00275D68 cFE3DTextIcon
+
+== ours: _Unknown/tu_00269388, _Unknown/tu_002AD250 | retail: fe/fe3dstate, fe/fe3dstates_character, fe/fe3dstates_title, fe/fe3dstates_options (1)
+  0x00275DE0 cFE3DWTextEntry
+
+11 further copies of ours in units where retail has none (the class is right somewhere else):
+  _Unknown/tu_00114C00: cReplayRecordHeader, cPreAI, cPostAI
+  _Unknown/tu_00269388: cFE3DWidget
+  _Unknown/tu_002AD250: cListFE3DFormatOp, cListFE3DOnInputOp, cListFE3DGetExtentOp, cListFE3DUpdateActivityOp
+  ai/aistate: cReplayRecordHeader, cAI, cAIState
+
+2 classes with type info only in ours: cLessonRiderControl (main/lessonman), tFE3DSceneUnknownA4 (fe/fe3dscene)

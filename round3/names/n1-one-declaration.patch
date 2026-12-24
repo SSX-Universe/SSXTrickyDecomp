@@ -1,0 +1,132 @@
+diff --git a/src/_Unknown/tu_00198810.cpp b/src/_Unknown/tu_00198810.cpp
+index c286a89c..92046e00 100644
+--- a/src/_Unknown/tu_00198810.cpp
++++ b/src/_Unknown/tu_00198810.cpp
+@@ -9,6 +9,7 @@
+ #include "bx/appman.h"
+ #include "main/game.h"
+ #include "realmem.h"
++#include "render/lightman.h"
+ #include "render/ps2graphicsman.h"
+ #include "bx/bxutil.h"
+ #include "math/eamath.h"
+diff --git a/src/_Unknown/tu_00198810.h b/src/_Unknown/tu_00198810.h
+index fde3fc7d..eec57943 100644
+--- a/src/_Unknown/tu_00198810.h
++++ b/src/_Unknown/tu_00198810.h
+@@ -37,9 +37,6 @@ struct tAnimTexFlipData : tAnimObjectData {
+ 
+ // render/lightman's functions for a model's lights. Column i of the first matrix is light i's direction, and the last
+ // row of the second, which has their colours, is the ambient colour.
+-void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
+-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
+-                   const t4Vector* colour2);
+ void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
+ 
+ // Animating course objects. The state precedes the controller in each replay constructor.
+diff --git a/src/_Unknown/tu_001F8C98.cpp b/src/_Unknown/tu_001F8C98.cpp
+index 8fa49b3c..610897c0 100644
+--- a/src/_Unknown/tu_001F8C98.cpp
++++ b/src/_Unknown/tu_001F8C98.cpp
+@@ -29,7 +29,6 @@ struct tUnknown340A20 {
+ static tOverlayRecord D_003D2060; // the picture a negative index gives
+ 
+ void func_001F9CA0(void* pictures, int file, int async);
+-int func_001F9D28(void* pictures);
+ #endif
+ 
+ #include "_Unknown/tu_001F8C98_data.inc"
+diff --git a/src/_Unknown/tu_001F8C98.h b/src/_Unknown/tu_001F8C98.h
+index 2326b19b..26848894 100644
+--- a/src/_Unknown/tu_001F8C98.h
++++ b/src/_Unknown/tu_001F8C98.h
+@@ -51,4 +51,7 @@ public:
+     /* 0x1610 */ tOverlayRecord* Unknown1610;
+ };
+ 
++// Finishes a load that was only started: 1 when nothing is left to load.
++int func_001F9D28(void* pictures);
++
+ #endif /* UNKNOWN_TU_001F8C98_H */
+diff --git a/src/ai/boarderrender.cpp b/src/ai/boarderrender.cpp
+index e68f2fee..e2ca84e0 100644
+--- a/src/ai/boarderrender.cpp
++++ b/src/ai/boarderrender.cpp
+@@ -1319,10 +1319,6 @@ float cAIUnknown3E0Part8020::getLight(cBoarderHandler* handler, const t4Vector&
+ #endif
+ 
+ #ifdef SKIP_ASM
+-// Fills the light matrices from seven vectors (render/lightman).
+-void func_001CE140(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
+-                   const t4Vector* e, const t4Vector* f, const t4Vector* g);
+-
+ // Descriptive helper: a vector against the matrix's rows, one component each (in line in render).
+ inline t4Vector operator*(const t4Vector& v, const t4Matrix& m)
+ {
+diff --git a/src/fe/fe3dstates_character.h b/src/fe/fe3dstates_character.h
+index f617494f..b414ee1f 100644
+--- a/src/fe/fe3dstates_character.h
++++ b/src/fe/fe3dstates_character.h
+@@ -306,7 +306,6 @@ public:
+ // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
+ // first is the scene's object or the game data record).
+ void func_002622C8(void* object);
+-int func_001F9D28(void* application);
+ 
+ // The text of func_00285230's lines, one row each.
+ extern unsigned short D_003D3098[20][20];
+diff --git a/src/fe/fe3dstates_title.h b/src/fe/fe3dstates_title.h
+index 394df102..f610348a 100644
+--- a/src/fe/fe3dstates_title.h
++++ b/src/fe/fe3dstates_title.h
+@@ -7,6 +7,7 @@
+ #include "fe/fe3dstate.h"
+ #include "fe/fe3dwidgets.h"
+ #include "main/gamedata.h"
++#include "_Unknown/tu_001F8C98.h"
+ #include "string.h"
+ 
+ // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a
+@@ -44,7 +45,6 @@ void func_001F9CA0(void* application, int a, int b);
+ void func_00262338(tFE3DUnknown70* manager);
+ extern const char D_003A8AF0[10];
+ extern int D_0032DEA4;
+-int func_001F9D28(void* application);
+ class tAIUnknownTable;
+ int bxStringHash(char* name);
+ // Descriptive name of the helper below: the text table the application keeps at 0x50.
+diff --git a/src/main/loadmodules.h b/src/main/loadmodules.h
+index 0b7ee56e..2531f160 100644
+--- a/src/main/loadmodules.h
++++ b/src/main/loadmodules.h
+@@ -107,8 +107,6 @@ struct tSpinnerSlot {
+     }
+ };
+ 
+-int func_001F9D28(void* application); // whether the textures are loaded
+-
+ // A picture a loading screen takes from the picture archive.
+ struct tLoadPicture {
+     /* 0x00 */ int Unknown00;
+diff --git a/src/object/railmannode.cpp b/src/object/railmannode.cpp
+index 4e82a647..9bd9e7f9 100644
+--- a/src/object/railmannode.cpp
++++ b/src/object/railmannode.cpp
+@@ -18,6 +18,7 @@
+ #include "object/objunknown346488.h"
+ #include "math/matrix.h"
+ #include "math/vector.h"
++#include "render/lightman.h"
+ #include "render/ps2graphicsman.h"
+ #include "object/scriptnode.h"
+ #include "_Unknown/tu_00198810.h"
+@@ -36,9 +37,6 @@ void renderInstance(cObjUnknown346488* table, tInstanceRecord* inst, const t4Mat
+ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
+                    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
+ // render/lightman's functions for a model's lights, as in _Unknown/tu_00198810.h.
+-void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
+-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
+-                   const t4Vector* colour2);
+ void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
+ #endif
+ 

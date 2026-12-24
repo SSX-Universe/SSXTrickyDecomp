@@ -1,0 +1,381 @@
+0x0020F160	func_0020F160	FrontEndLoad	SSX3	SSX 3 cSSXAudio::FrontEndLoad (sound/ssxAudio.cpp:447): sets the volume levels and the update state, reads BASEPATH and the FE section of the bank list and loads its banks; here with the character whose speech bank is loaded too	high
+0x0020F578	func_0020F578	FrontEndPurge	SSX3	SSX 3 cSSXAudio::FrontEndPurge (sound/ssxAudio.cpp:496): stops the music, SetAudioUpdateState(0), MONITOR_DestroyAll, BANKMONITOR_DestroyAll and unloads the banks; the next function after FrontEndLoad's in both	high
+0x0020F500	func_0020F500	fadeOutMusic	DESC	fades the music out over a second	high
+0x0020F510	func_0020F510	isMusicDone	DESC	whether the music stream has no more requests; the front end waits for it before it goes on	high
+0x00211098	func_00211098	InGameLoad	SSX3	SSX 3 cSSXAudio::InGameLoad (sound/ssxAudio.cpp:513), called by cGame's start (main/game.cpp:401, here Init__5cGame): sets the levels, inits speech and the async loader, reads the bank list and loads the course's banks and the crowd	high
+0x002116D8	func_002116D8	InGameInit	SSX3	SSX 3 cSSXAudio::InGameInit (sound/ssxAudio.cpp:602), called by cGame's gain-focus: picks and starts the music, ends the ducking, resumes the sound and sets the in-game state	high
+0x00211960	func_00211960	InGameDeInit	SSX3	SSX 3 cSSXAudio::InGameDeInit (sound/ssxAudio.cpp:653), called by ~cGame just before InGamePurge in both: state 0, MUSIC_Stop, StopAllRiderSounds, MONITOR_DestroyAll, BANKMONITOR_DestroyAll	high
+0x00211B18	func_00211B18	InGamePurge	SSX3	SSX 3 cSSXAudio::InGamePurge (sound/ssxAudio.cpp:684), called by ~cGame just after InGameDeInit in both; begins with CROWD_Free	high
+0x00211B58	func_00211B58	RestartEvent	SSX3	SSX 3 cSSXAudio::RestartEvent, called by cGame::restart in both: ends the ducking, resets the world triggers and the riders' sounds for a new run	high
+0x00212210	func_00212210	SetSpeechAmount	DESC	sets, from 0 to 1, the value that ShouldSay weighs the announcer's lines with; the options screen has it as a bar	high
+0x002122C8	func_002122C8	IncSpeechAmount	DESC	raises the amount of announcer speech by an eleventh, as IncCurrVolume does a volume	high
+0x002122E0	func_002122E0	DecSpeechAmount	DESC	lowers the amount of announcer speech by an eleventh, as DecCurrVolume does a volume	high
+0x0021E6B0	func_0021E6B0	GetSpeechAmount	DESC	returns the amount of announcer speech	high
+0x00212E98	func_00212E98	PlayVolumeTick	DESC	plays the menu's tick at the volume setting being changed	high
+0x00214910	func_00214910	StartLoadingSound	DESC	starts the loop of the loading screen's bank (bank 13), one of two by the flag	high
+0x00214D10	func_00214D10	StopLoadingSound	DESC	fades out the loop that StartLoadingSound started	high
+0x002151C8	func_002151C8	StopAmbience	DESC	closes the ambience stream and frees its buffer	high
+0x00214E60	func_00214E60	StartAmbience	DESC	opens the stream of the ambience file listed for the current track, and queues its first pieces	high
+0x00215288	func_00215288	StartEvent	SSX3	SSX 3 cSSXAudio::StartEvent (sound/ssxAudio.cpp): sets the in-game update state, gWorldTriggerManager->ResetStates, BeginAllRiderSound, keeps the AI tick and says the intro	high
+0x00215F18	func_00215F18	RiderCollision	SSX3	SSX 3 cSSXAudio::RiderCollision(cRider*, cRider*) (sound/ssxSFX.cpp): CameraInRange, InCameraView, PlayHistoryExists, the volume from the sum of both velocities, then the same OPTS_ calls and PlayHistoryAdd with mCounter + 50	high
+0x00216930	func_00216930	CountdownBeep	SSX3	SSX 3 cSSXAudio::CountdownBeep plays the same patch 78 of bank 0, and the countdown handler calls it in both	high
+0x002174F8	func_002174F8	Lift	SSX3	SSX 3 cSSXAudio::Lift (sound/ssxSFX.cpp): the view of the focus rider, the volume clamped from 64 to 127 by the speed, then patch Surface(rider) * 8 + 2; called when a rider takes off	high
+0x002190F0	func_002190F0	PlayTrickGoalSound	DESC	plays a sound three times, at 250, 500 and 750 ms, when a trick goal is done	high
+0x002191C0	func_002191C0	StartTurboUseCheck	DESC	starts the check that reminds the player to use the turbo, after three seconds	high
+0x00219D70	func_00219D70	PlayMultiplierSound	DESC	plays the sound for a trick multiplier, higher for 3 and for 5	high
+0x00219FC0	func_00219FC0	PlayTimeBonusSound	DESC	plays the sound for a time bonus, higher for 5 and for 10 seconds	high
+0x0021A548	func_0021A548	LoadAmbienceBank	DESC	loads the bank with this index in the background: 1 once it is there, else -1	high
+0x0021A6A8	func_0021A6A8	GetSlipSpeed	DESC	the size of the rider's speed along his slip direction, as a whole number; the sound program's SLIP value	high
+0x0021A6F0	func_0021A6F0	GetDigForce	DESC	the size of the rider's dig force as a whole number; the sound program's DIG value	high
+0x0021A710	func_0021A710	GetLeanAmount	DESC	how far the rider leans, from 0 to 127; the sound program's LEAN value	high
+0x0021A740	func_0021A740	GetBoardAmount	DESC	the slip and the dig together; the sound program's BOARD value	high
+0x0021A788	func_0021A788	GetBendAmount	DESC	the board value plus the slip; the sound program's BEND value	high
+0x0021A7C8	func_0021A7C8	CompileBoardProgram	DESC	compiles the surface's section for a sound into the byte program that RunBoardProgram runs; LoadBoardPrograms calls it for each surface	high
+0x0021AE90	func_0021AE90	RunBoardProgram	DESC	runs a surface's sound program for the rider and gives the volume and the bend	high
+0x0021B828	func_0021B828	UpdateJumpFade	DESC	fades the music out, and the wind in, while the focused rider is on a long jump	high
+0x0021C510	func_0021C510	LoadAmbienceNames	DESC	reads the names of the banks that LoadAmbienceBank loads	high
+0x0021CA20	func_0021CA20	ReadVolumeScaling	DESC	reads the volume scale factors from a section, then from the named one within it, and applies them	high
+0x0021D610	func_0021D610	DuckToStream	SSX3	SSX 3 cSSXAudio::DuckToStream(int stream, float, float) (sound/ssxAudio.cpp): for "no stream" it ends the ducking with DuckVolume(..., 1.0), else it keeps the stream and the scale; called from the same places	high
+0x0021D680	func_0021D680	BindingsOff	SSX3	SSX 3 cSSXAudio::BindingsOff (sound/ssxSFX.cpp:2326): the same body and the same patch 81, played for the same animation tag	high
+0x0021D9B0	func_0021D9B0	BindingsOn	SSX3	SSX 3 cSSXAudio::BindingsOn (sound/ssxSFX.cpp:2311): the same body and the same patch 80, played for the same animation tag	high
+0x0021E6E0	func_0021E6E0	EnableScriptEvents	DESC	sets the flag without which PlayScriptEvent does nothing	high
+0x0021E4F0	func_0021E4F0	PauseMusicAndSounds	DESC	drops the music stream's requests and pauses the sound	high
+0x00230880	func_00230880	GetRelationBit	DESC	the bit of a rider (0 to 11) in the mask that the relation line takes	high
+0x002310C8	func_002310C8	SayRelations	DESC	has the announcer tell whom a rider likes or dislikes, or that there is nobody	high
+0x002336B8	func_002336B8	SayRiderAngry	DESC	has the announcer say that a rider got angry at the player	high
+0x00233858	func_00233858	SayRiderCollision	DESC	has the announcer comment that the focused rider ran into another, by how the two get on	high
+0x00233950	func_00233950	SayBigJump	DESC	has the announcer comment a fast take-off for a long jump	high
+0x00234C38	func_00234C38	IsAngryAt	DESC	whether a rider dislikes another, or was made angry by him not long ago	high
+0x00234F68	func_00234F68	SayToRider	DESC	one rider talks to another, if the player is close to both	high
+0x00235090	func_00235090	SayHurt	DESC	the rider cries out when he is hit; stops what he was saying	high
+0x00235170	func_00235170	SayJumpRemark	DESC	the rider's own remark on a long jump	high
+0x00235298	func_00235298	SayGoodReaction	DESC	the rider's remark for a good reaction, stronger from 0.65 up; playGoodReaction calls it	high
+0x00235468	func_00235468	SayBadReaction	DESC	the rider's remark for a bad reaction; playBadReaction calls it	high
+0x00224458	func_00224458	sendEvent	DESC	sends an event to the music path of the stream	high
+0x00224768	func_00224768	getPlayingNode	DESC	the node of the music path that is playing	high
+0x00224CF8	func_00224CF8	SetSectionSongs	DESC	marks the songs that a section of music.inf lists as the ones to play, and goes to the first	high
+0x00225D20	func_00225D20	getPlayedSongPath	DESC	the loop bank file of the song with this index among the marked ones	high
+0x00225E88	func_00225E88	getNumMarkedSongs	DESC	returns how many songs SetSectionSongs marked	high
+0x002714B8	func_002714B8	sayLine	DESC	says a front end line (SayFrontEndLine) | virtual, 2 addresses share the slot name	high
+0x00270378	func_002714B8	sayLine	DESC	says a front end line (SayFrontEndLine) | virtual, 2 addresses share the slot name	high
+0x00271498	func_00271498	fadeOutMusic	DESC	fades the music out over a second | virtual, 2 addresses share the slot name	high
+0x002705D0	func_00271498	fadeOutMusic	DESC	fades the music out over a second | virtual, 2 addresses share the slot name	high
+0x00271490	func_00271490	nextSong	DESC	goes to the next song | virtual, 2 addresses share the slot name	high
+0x002705E0	func_00271490	nextSong	DESC	goes to the next song | virtual, 2 addresses share the slot name	high
+0x00271488	func_00271488	prevSong	DESC	goes to the previous song | virtual, 2 addresses share the slot name	high
+0x002705F0	func_00271488	prevSong	DESC	goes to the previous song | virtual, 2 addresses share the slot name	high
+0x00271478	func_00271478	playSound	DESC	plays the menu sound with this number | virtual, 2 addresses share the slot name	high
+0x00270610	func_00271478	playSound	DESC	plays the menu sound with this number | virtual, 2 addresses share the slot name	high
+0x00271470	func_00271470	enableScriptEvents	DESC	sets whether the animations' sound events play | virtual, 2 addresses share the slot name	high
+0x00270770	func_00271470	enableScriptEvents	DESC	sets whether the animations' sound events play | virtual, 2 addresses share the slot name	high
+0x00271468	func_00271468	stopSpeech	DESC	stops the characters' speech | virtual, 2 addresses share the slot name	high
+0x00270780	func_00271468	stopSpeech	DESC	stops the characters' speech | virtual, 2 addresses share the slot name	high
+0x002713E8	func_002713E8	startJukebox	DESC	starts the jukebox | virtual, 2 addresses share the slot name	high
+0x00270A60	func_002713E8	startJukebox	DESC	starts the jukebox | virtual, 2 addresses share the slot name	high
+0x002713E0	func_002713E0	playJukeboxSong	DESC	plays a song of the jukebox | virtual, 2 addresses share the slot name	high
+0x00270A70	func_002713E0	playJukeboxSong	DESC	plays a song of the jukebox | virtual, 2 addresses share the slot name	high
+0x002713D8	func_002713D8	stopJukeboxSong	DESC	stops the jukebox's song | virtual, 2 addresses share the slot name	high
+0x00270AB0	func_002713D8	stopJukeboxSong	DESC	stops the jukebox's song | virtual, 2 addresses share the slot name	high
+0x002713D0	func_002713D0	isJukeboxSongDone	DESC	whether the jukebox's song is over | virtual, 2 addresses share the slot name	high
+0x00270AC0	func_002713D0	isJukeboxSongDone	DESC	whether the jukebox's song is over | virtual, 2 addresses share the slot name	high
+0x002713C8	func_002713C8	endJukebox	DESC	ends the jukebox | virtual, 2 addresses share the slot name	high
+0x00270AE8	func_002713C8	endJukebox	DESC	ends the jukebox | virtual, 2 addresses share the slot name	high
+0x002713C0	func_002713C0	pauseSound	DESC	drops the music stream's requests and pauses the sound | virtual, 2 addresses share the slot name	high
+0x00270AF8	func_002713C0	pauseSound	DESC	drops the music stream's requests and pauses the sound | virtual, 2 addresses share the slot name	high
+0x002713B8	func_002713B8	resumeSound	DESC	resumes the paused sound | virtual, 2 addresses share the slot name	high
+0x00270B08	func_002713B8	resumeSound	DESC	resumes the paused sound | virtual, 2 addresses share the slot name	high
+0x002713B0	func_002713B0	startMenuMusic	DESC	applies the player's sound options and starts the menu music | virtual, 2 addresses share the slot name	high
+0x00270B18	func_002713B0	startMenuMusic	DESC	applies the player's sound options and starts the menu music | virtual, 2 addresses share the slot name	high
+0x002713A8	func_002713A8	stopMusicAndSpeech	DESC	stops the music and the speech | virtual, 2 addresses share the slot name	high
+0x00270BE8	func_002713A8	stopMusicAndSpeech	DESC	stops the music and the speech | virtual, 2 addresses share the slot name	high
+0x002713A0	func_002713A0	isMusicDone	DESC	whether the music stream has no more requests | virtual, 2 addresses share the slot name	high
+0x00270BF8	func_002713A0	isMusicDone	DESC	whether the music stream has no more requests | virtual, 2 addresses share the slot name	high
+0x00271398	func_00271398	getAudioMode	DESC	returns the audio mode, as GetAudioMode does | virtual, 2 addresses share the slot name	high
+0x00270C20	func_00271398	getAudioMode	DESC	returns the audio mode, as GetAudioMode does | virtual, 2 addresses share the slot name	high
+0x00271390	func_00271390	setAudioMode	DESC	sets the audio mode, and restarts the sound system if the mode needs it | virtual, 2 addresses share the slot name	high
+0x00270C30	func_00271390	setAudioMode	DESC	sets the audio mode, and restarts the sound system if the mode needs it | virtual, 2 addresses share the slot name	high
+0x00271370	func_00271370	getMasterVolume	DESC	returns the master volume (volume 0, the one given to SNDmastervol) | virtual, 2 addresses share the slot name	high
+0x00270FD0	func_00271370	getMasterVolume	DESC	returns the master volume (volume 0, the one given to SNDmastervol) | virtual, 2 addresses share the slot name	high
+0x00271368	func_00271368	setMasterVolume	DESC	sets the master volume (volume 0, the one given to SNDmastervol) | virtual, 2 addresses share the slot name	high
+0x00270FF8	func_00271368	setMasterVolume	DESC	sets the master volume (volume 0, the one given to SNDmastervol) | virtual, 2 addresses share the slot name	high
+0x00271358	func_00271358	getMusicVolume	DESC	returns the music volume (volume 1, scaled by gMusicScaling) | virtual, 2 addresses share the slot name	high
+0x00271008	func_00271358	getMusicVolume	DESC	returns the music volume (volume 1, scaled by gMusicScaling) | virtual, 2 addresses share the slot name	high
+0x00271350	func_00271350	setMusicVolume	DESC	sets the music volume (volume 1, scaled by gMusicScaling) | virtual, 2 addresses share the slot name	high
+0x00271030	func_00271350	setMusicVolume	DESC	sets the music volume (volume 1, scaled by gMusicScaling) | virtual, 2 addresses share the slot name	high
+0x00271340	func_00271340	getAnnouncerVolume	DESC	returns the announcer's volume (volume 2, scaled by gPASpchScaling) | virtual, 2 addresses share the slot name	high
+0x00271040	func_00271340	getAnnouncerVolume	DESC	returns the announcer's volume (volume 2, scaled by gPASpchScaling) | virtual, 2 addresses share the slot name	high
+0x00271338	func_00271338	setAnnouncerVolume	DESC	sets the announcer's volume (volume 2, scaled by gPASpchScaling) | virtual, 2 addresses share the slot name	high
+0x00271068	func_00271338	setAnnouncerVolume	DESC	sets the announcer's volume (volume 2, scaled by gPASpchScaling) | virtual, 2 addresses share the slot name	high
+0x00271328	func_00271328	getSpeechAmount	DESC	returns how much the announcer says | virtual, 2 addresses share the slot name	high
+0x00271078	func_00271328	getSpeechAmount	DESC	returns how much the announcer says | virtual, 2 addresses share the slot name	high
+0x00271320	func_00271320	setSpeechAmount	DESC	sets how much the announcer says | virtual, 2 addresses share the slot name	high
+0x00271088	func_00271320	setSpeechAmount	DESC	sets how much the announcer says | virtual, 2 addresses share the slot name	high
+0x00271310	func_00271310	getCharSpeechVolume	DESC	returns the characters' speech volume (volume 3, scaled by gCharSpchScaling) | virtual, 2 addresses share the slot name	high
+0x00271098	func_00271310	getCharSpeechVolume	DESC	returns the characters' speech volume (volume 3, scaled by gCharSpchScaling) | virtual, 2 addresses share the slot name	high
+0x00271308	func_00271308	setCharSpeechVolume	DESC	sets the characters' speech volume (volume 3, scaled by gCharSpchScaling) | virtual, 2 addresses share the slot name	high
+0x002710C0	func_00271308	setCharSpeechVolume	DESC	sets the characters' speech volume (volume 3, scaled by gCharSpchScaling) | virtual, 2 addresses share the slot name	high
+0x002712F8	func_002712F8	getSFXVolume	DESC	returns the volume of the sound effects (volume 4, scaled by gSFXScaling) | virtual, 2 addresses share the slot name	high
+0x002710D0	func_002712F8	getSFXVolume	DESC	returns the volume of the sound effects (volume 4, scaled by gSFXScaling) | virtual, 2 addresses share the slot name	high
+0x002712F0	func_002712F0	setSFXVolume	DESC	sets the volume of the sound effects (volume 4, scaled by gSFXScaling) | virtual, 2 addresses share the slot name	high
+0x002710F8	func_002712F0	setSFXVolume	DESC	sets the volume of the sound effects (volume 4, scaled by gSFXScaling) | virtual, 2 addresses share the slot name	high
+0x00190C28	func_00190C28	applyCamera	DESC	gives the current entry of the focused player's camera track to the replay camera	high
+0x00190C40	func_00190C40	addCameraCut	DESC	adds the current camera to the focused player's track at a tick	high
+0x00190C70	func_00190C70	updateCameraCut	DESC	stores the current camera in the entry of the focused player's track that covers a tick	high
+0x00190C88	func_00190C88	hasCameraRoom	DESC	whether the focused player's camera track has room for another entry	high
+0x00190CB8	func_00190CB8	removeCameraCut	DESC	removes a cut from the focused player's camera track, and applies the camera that now covers the tick	high
+0x00190D40	func_00190D40	initCameras	DESC	starts the four players' camera tracks anew	high
+0x00190F58	func_00190F58	isHighlightFrame	DESC	whether one of the player's highlights starts at the frame	high
+0x00191078	func_00191078	countFrames	DESC	counts the frames, without the one that keeps the game's own state	high
+0x00191B18	func_00191B18	setPlaylist	DESC	sets the highlights that the replay plays, and rewinds	high
+0x00191B60	func_00191B60	startReplay	SSX3	SSX 3 cReplay::startReplay (replay/replay.cpp): keeps the game's state in SaveFrame unless a replay is loaded, State = kPlaybackStart, clears Cmd and AutoReplay, rewind, stepFrame; here with the playlist to follow	high
+0x00191BE0	func_00191BE0	stopReplay	SSX3	SSX 3 cReplay::stopReplay (replay/replay.cpp): clears AutoReplay, does nothing more for a loaded replay, restores and frees SaveFrame, then State = kReplayEnd or kGameRecording by EndReplay	high
+0x00191EB0	func_00191EB0	allocHighlight	DESC	takes a free highlight for the player and puts it in tick order; 0 when he holds ten, or has one at the tick	high
+0x00192058	func_00192058	freeHighlight	DESC	gives a player's highlight back to the free ones	high
+0x001921E0	func_001921E0	canAddHighlight	DESC	whether the current tick can go into a highlight: -1 at the end, 1 inside one, else whether there is room	high
+0x001922A8	func_001922A8	beginHighlight	DESC	starts recording a highlight at the current tick, or goes on with the one that covers it	high
+0x001924A0	func_001924A0	endHighlight	DESC	ends the highlight being recorded, and takes in the ones that start inside it	high
+0x001925F8	func_001925F8	removeHighlight	DESC	gives up the highlight that covers the current tick	high
+0x00192458	func_00192458	cancelSnapShots	DESC	gives up the highlight that each player's recorder has begun	high
+0x00193198	func_00193198	clear	DESC	empties the recorder	high
+0x001931D0	func_001931D0	freeHighlights	DESC	gives the recorder's highlights back to the replay	high
+0x001932E8	func_001932E8	reset	DESC	gives the recorder's highlights back to the replay; the player's reset and the replay's call it	high
+0x001932F0	func_001932F0	cancel	DESC	gives up the highlight that has begun	high
+0x00193370	func_00193370	begin	DESC	begins a highlight of a type at the last frame	high
+0x00193448	func_00193448	end	DESC	ends the highlight that has begun, and keeps it if it is good enough	high
+0x00193250	func_00193250	getLimit	DESC	how many highlights of a type a player may hold	high
+0x001932A8	func_001932A8	countType	DESC	how many of the held highlights are of a type	high
+0x001934F0	func_001934F0	findWorst	DESC	the index of the held highlight with the lowest score of a type, or -1	high
+0x001935D8	func_001935D8	findSlotFor	DESC	which of the held highlights a new one should replace, or -1 for none	high
+0x001937D0	func_001937D0	keepHighlight	DESC	keeps the highlight that has begun if there is a place for it, else gives it up	high
+0x001938A0	func_001938A0	forgetHighlight	DESC	drops a highlight from the recorder	high
+0x001938C8	func_001938C8	save	DESC	writes the recorder: a header, then each highlight	high
+0x001939A0	func_001939A0	load	DESC	reads what save wrote	high
+0x00193AA0	func_00193AA0	getScore	DESC	the highlight's score of a type	high
+0x00193AD8	func_00193AD8	setLength	DESC	sets the highlight's length, from its start to a second after now	high
+0x00194230	func_00194230	writeCamerasStart	DESC	gets ready to save the players' camera tracks	high
+0x00194268	func_00194268	writeCameras	DESC	saves the next player's camera track	high
+0x00194418	func_00194418	writeHighlights	DESC	saves the highlights of every player	high
+0x001946D0	func_001946D0	writeSnapShots	DESC	saves the players' highlight recorders	high
+0x00194870	func_00194870	freeSaveBuffers	DESC	frees the save buffers	high
+0x00194C88	func_00194C88	getLastTick	DESC	the tick of the camera track's last entry, or 0	high
+0x001951F8	func_001951F8	removeCut	DESC	removes the first entry at the tick or after it, except the one at the start	high
+0x001953A0	func_001953A0	getTick	DESC	returns an entry's tick	high
+0x001953C8	func_001953C8	applyCamera	DESC	gives the current entry's settings to the replay camera	high
+0x001955A0	func_001955A0	getCurrentFrame	DESC	returns the frame at which the playlist's current highlight starts	high
+0x001955B8	func_001955B8	add	DESC	adds a highlight to the playlist	high
+0x001955E0	func_001955E0	setCurrent	DESC	makes a highlight of the playlist the current one	high
+0x001D02E8	func_001D02E8	UpdateFormatFailed	SSX3	SSX 3 cMCOverlayManager::UpdateFormatFailed (main/memcard.cpp): the update of state 0xC, whose draw is drawFormatFailed; waits for the button and leaves the state	high
+0x001D0358	func_001D0358	UpdateSaveFailed	SSX3	SSX 3 cMCOverlayManager::UpdateSaveFailed (main/memcard.cpp): the update of state 0x14 (WriteFailed sets it), whose draw is drawSaveFailed; tests IsBusy, waits for the button and tries again	high
+0x001D0420	func_001D0420	UpdateSaveTooBig	SSX3	SSX 3 cMCOverlayManager::UpdateSaveTooBig (main/memcard.cpp): the update of state 0x15, whose draw is drawSaveTooBig; UpdateSave goes there when there is too little space	high
+0x001D1A10	func_001D1A10	UpdateDeleteFailed	SSX3	SSX 3 cMCOverlayManager::UpdateDeleteFailed (main/memcard.cpp): the update of state 0x1B, whose draw is drawDeleteFailed; tests IsBusy and waits for the button	high
+0x001CF628	func_001CF628	drawManager	DESC	draws what belongs to the manager's state, unless the player is still choosing a device	high
+0x001CF648	func_001CF648	drawDeviceScreen	DESC	draws the list of memory card slots, or the message for the wait before it	high
+0x001CF698	func_001CF698	drawFileScreen	DESC	draws the save screen or the load screen	high
+0x00292C70	func_001D0EC8	startDeviceSelect	DESC	goes back to the choice of a memory card slot | virtual, 2 addresses share the slot name	high
+0x001D0EC8	func_001D0EC8	startDeviceSelect	DESC	goes back to the choice of a memory card slot | virtual, 2 addresses share the slot name	high
+0x001D2CF0	func_001D2CF0	drawDeviceWait	DESC	draws the message for the wait before the list of memory card slots	high
+0x001D2FA0	func_001D2FA0	copyReplayFileName	DESC	copies "REP", the replays' part of a file name	high
+0x001D2FC8	func_001D2FC8	copySettingsFileName	DESC	copies "SET", the settings' part of a file name	high
+0x001BA200	func_001D3A48	onCancel	DESC	called when the player gives up; the save overlay plays the back sound | virtual, 2 addresses share the slot name	high
+0x001D3A48	func_001D3A48	onCancel	DESC	called when the player gives up; the save overlay plays the back sound | virtual, 2 addresses share the slot name	high
+0x001BA1F8	func_001D3A50	onAccept	DESC	called when the player goes on; the save overlay plays the select sound | virtual, 2 addresses share the slot name	high
+0x001D3A50	func_001D3A50	onAccept	DESC	called when the player goes on; the save overlay plays the select sound | virtual, 2 addresses share the slot name	high
+0x001BA170	func_001D3A58	onDeviceSelected	DESC	called when the player has chosen a memory card slot | virtual, 3 addresses share the slot name	high
+0x001D3A58	func_001D3A58	onDeviceSelected	DESC	called when the player has chosen a memory card slot | virtual, 3 addresses share the slot name	high
+0x002916C8	func_001D3A58	onDeviceSelected	DESC	called when the player has chosen a memory card slot | virtual, 3 addresses share the slot name	high
+0x001D3A70	func_001D3A70	updateDeviceDisplay	DESC	shows a memory card slot's name and whether it can be chosen | virtual, 2 addresses share the slot name	high
+0x002914D0	func_001D3A70	updateDeviceDisplay	DESC	shows a memory card slot's name and whether it can be chosen | virtual, 2 addresses share the slot name	high
+0x001B8BB8	func_001D3A88	drawCardWarning	DESC	draws the warning not to remove the card while it is in use | virtual, 3 addresses share the slot name	high
+0x001D3A88	func_001D3A88	drawCardWarning	DESC	draws the warning not to remove the card while it is in use | virtual, 3 addresses share the slot name	high
+0x00293218	func_001D3A88	drawCardWarning	DESC	draws the warning not to remove the card while it is in use | virtual, 3 addresses share the slot name	high
+0x001D3AD0	func_001D3AD0	callbackReadStart	SSX3	SSX 3 cMCOverlayManager::callbackReadStart, called by SetState for the state that loads (main/memcard.cpp:425) just before callbackReadUpdate in the order of both; starts to read the file | virtual, 2 addresses share the slot name	high
+0x00291198	func_001D3AD0	callbackReadStart	SSX3	SSX 3 cMCOverlayManager::callbackReadStart, called by SetState for the state that loads (main/memcard.cpp:425) just before callbackReadUpdate in the order of both; starts to read the file | virtual, 2 addresses share the slot name	high
+0x001D3AD8	func_001D3AD8	callbackLoadStart	SSX3	SSX 3 cMCOverlayManager::callbackLoadStart, called by SetState for the state before (main/memcard.cpp:421), after GetTitleString and mLoadedSize as here; between callbackWriteEnd and callbackReadStart in the order of both | virtual, 2 addresses share the slot name	high
+0x00291178	func_001D3AD8	callbackLoadStart	SSX3	SSX 3 cMCOverlayManager::callbackLoadStart, called by SetState for the state before (main/memcard.cpp:421), after GetTitleString and mLoadedSize as here; between callbackWriteEnd and callbackReadStart in the order of both | virtual, 2 addresses share the slot name	high
+0x001BE828	func_001D3AE0	callbackWriteFailed	DESC	called when a write failed; the replay overlay frees its buffers | virtual, 5 addresses share the slot name	high
+0x001BF558	func_001D3AE0	callbackWriteFailed	DESC	called when a write failed; the replay overlay frees its buffers | virtual, 5 addresses share the slot name	high
+0x001D3AE0	func_001D3AE0	callbackWriteFailed	DESC	called when a write failed; the replay overlay frees its buffers | virtual, 5 addresses share the slot name	high
+0x002914A0	func_001D3AE0	callbackWriteFailed	DESC	called when a write failed; the replay overlay frees its buffers | virtual, 5 addresses share the slot name	high
+0x001F0468	func_001D3AE0	callbackWriteFailed	DESC	called when a write failed; the replay overlay frees its buffers | virtual, 5 addresses share the slot name	high
+0x001A6C90	func_001A6C90	formatSignedTime	DESC	writes a time in hundredths of a second as text, with a minus sign for a negative one	high
+0x001A6D38	func_001A6D38	drawWrappedText	DESC	draws a text in lines of at most a width, broken at the spaces and centred on x	high
+0x001A77A8	func_001A77A8	isInputBlocked	DESC	whether a shown overlay keeps the pad from the riders	high
+0x001A77F8	func_001A77F8	isGamePaused	DESC	whether a shown overlay pauses the game	high
+0x001A7B30	func_001A7B30	saveAllFlags	DESC	saves the flags of every overlay	high
+0x001A7B88	func_001A7B88	restoreAllFlags	DESC	gives every overlay its saved flags back	high
+0x001A7C40	func_001A7C40	getReplayControlOverlay	DESC	returns the overlay with the replay's controls	high
+0x001A7C48	func_001A7C48	getLessonOverlay	DESC	returns the lesson's overlay	high
+0x001A7C50	func_001A7C50	getLessonControllerOverlay	DESC	returns the overlay with the lesson's controller	high
+0x001A7F40	func_001A7F40	renderBackForView	DESC	draws the back of the overlay if it is shown in the current view	high
+0x001A8110	func_001A8110	renderFrontForView	DESC	draws the front of the overlay if it is shown in the current view	high
+0x001A8668	func_001A8668	playConfirmSound	DESC	plays the menu's select sound	high
+0x001A91C8	func_001A91C8	drawChangeBar	DESC	draws a percentage bar for a change from one value to another, with the new value and a word for it	high
+0x001A9F80	func_001A9F80	drawBox	DESC	draws a box: its filling (bit 0) and its frame (bit 1)	high
+0x001AB028	func_001AB028	drawColumnDivider	DESC	draws the line between the two columns of the results	high
+0x001B1BA8	func_001B1BA8	setMedalText	DESC	sets the text for the medal the rider has now against the one before the race	high
+0x001B5BF8	func_001B5BF8	addUnlockLine	DESC	adds a line for what a player has unlocked	high
+0x001B81B8	func_001B81B8	showNextRecord	DESC	shows the next of the new records; 0 when there is none left	high
+0x001BFC10	func_001BFC10	setRowHeight	DESC	sets the height of a row of the results, by the place of the next one	high
+0x001BFC40	func_001BFC40	getRowHeight	DESC	returns the height of a row of the results	high
+0x001BFDF8	func_001BFDF8	setTitleText	DESC	sets the title's text	high
+0x001BE6D8	func_001C0040	isPerView	DESC	whether the overlay is shown and hidden for each view by itself | virtual, 2 addresses share the slot name	high
+0x001C0040	func_001C0040	isPerView	DESC	whether the overlay is shown and hidden for each view by itself | virtual, 2 addresses share the slot name	high
+0x001C00E8	func_001C00E8	pausesGame	DESC	whether the overlay is shown and pauses the game	high
+0x001C0108	func_001C0108	blocksInput	DESC	whether the overlay is shown and keeps the pad from the riders	high
+0x001C0128	func_001C0128	setBlocking	DESC	sets whether the overlay keeps the pad from the riders, and whether it pauses the game, while it is shown	high
+0x001C0138	func_001C0138	setInputPad	DESC	sets the pad that the overlays listen to	high
+0x001C0148	func_001C0148	updateIfShown	DESC	updates the overlay if it is shown	high
+0x001A1E50	func_001A1E50	hasMarkerNear	DESC	whether a marker of this type is within 500 units of a position	high
+0x001A6860	func_001A6860	selectLayout	DESC	picks the layout for one of the views	high
+0x001A68F8	func_001A68F8	getBounceOffset	DESC	an offset that swings and dies out	high
+0x001EDED0	func_001EDED0	showMessage	DESC	shows a message over the replay for a while	high
+0x001EE660	func_001EE660	beginTimelineView	DESC	sets the view up in which the timeline is drawn	high
+0x001EE6E8	func_001EE6E8	endTimelineView	DESC	ends the view that beginTimelineView set up	high
+0x001EE720	func_001EE720	drawShortHelp	DESC	draws the short list of the buttons, without the replay controls	high
+0x001F07E0	func_001F07E0	undim	DESC	draws the help in full colours again	high
+0x001F07F8	func_001F07F8	dim	DESC	draws the help in faint colours	high
+0x001F0590	func_001F0590	setNextOverlay	DESC	sets the overlay to show after this one	high
+0x001D4CE0	func_001D4CE0	setPosition	DESC	sets the editor's position	high
+0x00110980	func_00110980	stopScriptSpeech	DESC	stops the riders' speech and drops the speech lines of a scene	high
+0x00111560	func_00111560	restartRiders	DESC	gives every rider his roster entry again for a new run, and sets the race up anew	high
+0x00112848	func_00112848	hasCountdown	DESC	whether the mode starts with a countdown	high
+0x001128B8	func_001128B8	resetAllEffects	DESC	resets the effects of every rider	high
+0x00113BB0	func_00113BB0	endRaceGoOn	DESC	has the handler for the end of the race go on to what comes next	high
+0x00114BE8	func_00114BE8	getAITick	SSX3	SSX 3 cAI::getAITick (ai/ai.h) returns the same counter, which commonInit clears	high
+0x00114BF0	func_00114BF0	getAIStateName	DESC	returns the name of the current state	high
+0x00114BF8	func_00114BF8	getAIState	SSX3	SSX 3 cAI::getAIState (ai/ai.h) returns CurrentAIState, as here	high
+0x001160F8	func_001160F8	requestCellsAround	DESC	asks for the cells of the AI world around a position	high
+0x0011A7B0	func_0011A7B0	launchFromGate	DESC	lets a rider who waits at the gate start	high
+0x0011A7D0	func_0011A7D0	waitAtGate	DESC	puts the rider in the state that waits for the start	high
+0x0011AFA8	func_0011AFA8	stopRider	DESC	stops the rider's animation and takes him out of the race at its end	high
+0x0011AFE8	func_0011AFE8	putAtLessonGate	DESC	puts the rider back at the gate to wait for the lesson	high
+0x0011E910	func_0011E910	limitSpeedBoost	DESC	shortens the rider's speed boost to a time, if it is longer	high
+0x0011E988	func_0011E988	recordWipeout	DESC	counts a wipeout for the rider's score	high
+0x0011F2A0	func_0011F2A0	estimateFinishTime	DESC	the rider's finish time, or before the finish an estimate from the distance he has done (near estimateFinishTick of SSX 3)	high
+0x00122C38	func_00122C38	getFallChange	DESC	how a falling rider's position and velocity change: gravity and drag	high
+0x0013A2B0	func_0013A2B0	initSkill	DESC	sets the rider's two skill factors for the mode, the round and the difficulty	high
+0x0014B8A8	func_0014B8A8	stepTrickInput	DESC	goes to the next step of the trick's input while the game shows or performs it	high
+0x0014BD98	func_0014BD98	drawController	DESC	draws the controller and the input of the trick	high
+0x0014D138	func_0014D138	drawPracticeEnd	DESC	draws the screen at the end of a practice	high
+0x0014D948	func_0014D948	setupPreviewEndMenu	DESC	sets the choices for the end of the preview	high
+0x0014D9C8	func_0014D9C8	setupPracticeEndMenu	DESC	sets the choices for the end of the practice	high
+0x0014DA38	func_0014DA38	setupLessonEndMenu	DESC	sets the choices for the end of the lesson	high
+0x0014DAA8	func_0014DAA8	setupWaitMenu	DESC	sets the choices for the menu before a lesson	high
+0x0017F0F8	func_0017F0F8	isPausedOrInMenu	DESC	whether the game is paused or a menu is open; isPaused also counts a replay	high
+0x0017F190	func_0017F190	getSplitMode	DESC	returns how the screen is divided for two players	high
+0x0017F1A0	func_0017F1A0	setSplitMode	DESC	sets how the screen is divided for two players	high
+0x0017F1F0	func_0017F1F0	isFocusRider	DESC	whether the rider with this id is the one to follow	high
+0x00180B58	func_00180B58	restartRace	DESC	starts the race again: views, replay, lesson, riders	high
+0x00181D28	func_00181D28	getCurrentView	DESC	returns the view being drawn	high
+0x00181D40	func_00181D40	getView	DESC	returns a view by its index	high
+0x00181DD0	func_00181DD0	setPaused	DESC	sets the flag that isPaused tests first	high
+0x00161840	func_00161840	clearAllNew	DESC	forgets which things are new for every player	high
+0x00163D98	func_00163D98	hasBody	DESC	whether a player has an outfit, as hasBoard tells for a board	high
+0x00164DC0	func_00164DC0	getBody	DESC	returns a player's outfit, as getBoard does his board	high
+0x00164DF8	func_00164DF8	setBody	DESC	sets a player's outfit, as setBoard does his board	high
+0x00164318	func_00164318	getSlotIdPointer	DESC	returns the address of a slot's id	high
+0x00165A40	func_00165A40	setupRandomRoster	DESC	fills the roster with six riders in random order	high
+0x0016B650	func_0016B650	getTrackNameId	DESC	the text id of a track's name	high
+0x0016A998	func_0016A998	toggleCharacterCheat	DESC	flips one character cheat and clears the others	high
+0x00243B88	func_00243B88	formatLoadTime	DESC	writes a time in hundredths of a second as text, as formatRaceTime does	high
+0x00244290	func_00244290	openPictures	DESC	opens the archive with the loading screen's pictures and gets the buffer to load them	high
+0x00244330	func_00244330	closePictures	DESC	gives up the picture that is loading and frees the buffer	high
+0x002447A8	func_002447A8	drawPanel	DESC	draws a panel of the loading screen: its picture, shadow and text	high
+0x00246700	func_00246700	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x002485F8	func_002485F8	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x0024A188	func_0024A188	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x0024BBD0	func_0024BBD0	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x0024D1A0	func_0024D1A0	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x0024E228	func_0024E228	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x0024F520	func_0024F520	setupTexts	DESC	writes the texts of the loading screen and sets their timings	high
+0x00249250	func_00249250	drawFadingLine	DESC	draws a line that fades out to both sides	high
+0x002ADE40	func_002ADE40	showPulsing	DESC	shows an icon at a size and starts its colour pulsing	high
+0x002AE098	func_002AE098	setLeftIcon	DESC	sets an entry up with a line of text and an icon on its left	high
+0x002AE230	func_002AE230	setRightIcon	DESC	sets an entry up with a line of text and an icon on its right	high
+0x002B1A68	func_002B1A68	findFirstSpace	DESC	finds the first space in the text	high
+0x002B4CC0	func_002B4CC0	setLineHeight	DESC	sets the height of the text's lines	high
+0x002B4CD8	func_002B4CD8	isEmpty	DESC	whether there is no text	high
+0x002B4E60	func_002B4E60	setAlign	DESC	sets how the lines are aligned	high
+0x002B4EA0	func_002B4EA0	getAlign	DESC	returns how the lines are aligned	high
+0x0026DD60	func_0026DD60	placeBefore	DESC	puts a widget before an entry, above or left of it	high
+0x0026DF58	func_0026DF58	placeAfter	DESC	puts a widget after an entry, below or right of it	high
+0x00262960	func_00262960	showMode	DESC	plays the scripts that close the last game mode's scene and open the new one's	high
+0x00262D80	func_00262D80	showMedals	DESC	shows the medals that the player has on each venue, or hides them	high
+0x00263000	func_00263000	showVenueMovie	DESC	plays the movie of a venue and stops the others	high
+0x00265970	func_00265970	createCharacterSelect	DESC	makes the screen to choose a character	high
+0x00265A58	func_00265A58	createNumPlayers	DESC	makes the screen for the number of players, or with one pad the character select	high
+0x0026BB38	func_0026BB38	moveForBoard	DESC	moves the camera for the choice of a board, or back	high
+0x0026BCB8	func_0026BCB8	moveForBody	DESC	moves the camera for the choice of an outfit, or back	high
+0x0026BE38	func_0026BE38	goToPlace	DESC	moves the camera to one of the front end's places	high
+0x00266190	func_00266190	applyLooks	DESC	gives the board and the outfit shown to the player	high
+0x00266208	func_00266208	fillEntry	DESC	fills in what the boarder is loaded with, from the rider and the looks	high
+0x00266320	func_00266320	startLoad	DESC	starts to load the boarder with the looks shown	high
+0x00266390	func_00266390	cancelLoad	DESC	cancels the boarder's load and frees him	high
+0x002670A0	func_002670A0	createTextures	DESC	makes the boarder's textures	high
+0x002670E0	func_002670E0	setBright	DESC	sets whether the character is lit by the bright lights	high
+0x002670E8	func_002670E8	updateLights	DESC	moves the blend between the two light rigs and works out the lights' directions	high
+0x002673F8	func_002673F8	getPlainLights	DESC	fills in the plain light rig	high
+0x00267508	func_00267508	getBrightLights	DESC	fills in the bright light rig	high
+0x00267858	func_00267858	isBodyBlocked	DESC	whether a player can't take an outfit: another has it on the same rider, or he doesn't own it	high
+0x00267910	func_00267910	isSameBody	DESC	whether a player has this rider in this outfit	high
+0x002679A0	func_002679A0	findFreeBody	DESC	the next outfit that no other player has on the same rider	high
+0x00267B18	func_00267B18	takeLooks	DESC	takes the player's board and outfit over, if he owns them and they are free	high
+0x00267C70	func_00267C70	hasBoard	DESC	whether a player has a board	high
+0x00267CC0	func_00267CC0	canUseBody	DESC	whether a player has an outfit that no other player wears on the same rider	high
+0x002719C0	func_002719C0	createButtons	DESC	makes the row of buttons at the bottom of the screen	high
+0x002720F8	func_002720F8	createFrame	DESC	makes the screen's frame with its title and buttons	high
+0x00273F18	func_00273F18	createDialog	DESC	makes the screen's dialog	high
+0x00274208	func_00274208	createScreen	DESC	makes the screen's frame, dialog and list	high
+0x00274278	func_00274278	createMenuScreen	DESC	makes the screen's frame, dialog and menu list	high
+0x00274000	func_00274000	createList	DESC	makes the list of a screen made by createScreen	high
+0x00274108	func_00274108	createMenuList	DESC	makes the list of a screen made by createMenuScreen	high
+0x002742E8	func_002742E8	finishList	DESC	formats the list and puts it in its place, when the entries are in	high
+0x002754D8	func_002754D8	countButtons	DESC	counts the buttons with different icons	high
+0x002755E8	func_002755E8	resizePanel	DESC	changes the height of the screen's panel	high
+0x00291DA8	func_00291DA8	showDialog	DESC	shows a text, by its id, in the box with a yes and a no	high
+0x00291E00	func_00291E00	showDialog	DESC	shows a text in the box with a yes and a no	high
+0x002923B8	func_002923B8	hideDialog	DESC	hides the box that showDialog shows	high
+0x00292428	func_00292428	showFileWidgets	DESC	shows or hides the list of files and the card's details	high
+0x002924D0	func_002924D0	enableFileButtons	DESC	enables or disables the buttons for the files	high
+0x00292638	func_00292638	showWarning	DESC	shows the warning not to remove the card	high
+0x002927A8	func_002927A8	hideWarning	DESC	hides the warning not to remove the card	high
+0x002927D8	func_002927D8	showMessage	DESC	shows a text by its id	high
+0x00292810	func_00292810	showMessage	DESC	shows a text	high
+0x002928C0	func_002928C0	hideMessage	DESC	hides the text that showMessage shows	high
+0x00292968	func_00292968	updateFileButtons	DESC	enables the buttons that can be used for the file under the cursor	high
+0x00292D80	func_00292D80	clearFileList	DESC	puts the text for an empty file in every line of the list	high
+0x00292E70	func_00292E70	showDeviceInfo	DESC	shows the name and the details of the chosen memory card slot	high
+0x002930A8	func_002930A8	hideDeviceInfo	DESC	hides what showDeviceInfo shows	high
+0x00276D78	func_00276D78	updateLocks	DESC	enables the characters that the player has unlocked	high
+0x00278840	func_00278840	showStats	DESC	shows the stats of the character under the cursor	high
+0x0027A4A8	func_0027A4A8	showPageTotal	DESC	shows how many tricks of a page are done	high
+0x0027E918	func_0027E918	createPages	DESC	makes the background, the portrait and the pages of the profile	high
+0x00282D30	func_00282D30	createRecordsPage	DESC	makes the page with the best times and scores on each track, and the ranks	high
+0x00285230	func_00285230	createBestsPage	DESC	makes the page with the rider's bests and his favourite track	high
+0x00284C70	func_00284C70	createBiographyPage	DESC	makes the page with the rider's biography	high
+0x0028D668	func_0028D668	showBoard	DESC	puts a board on the character and shows the stats with it	high
+0x0028DE90	func_0028DE90	showBodyText	DESC	shows the text for an outfit, or how to get it	high
+0x0028E020	func_0028E020	setIcon	DESC	sets the icon and its size	high
+0x0029E988	func_0029E988	keepSoundSettings	DESC	keeps the settings of the sound page, to go back to them	high
+0x0029EA90	func_0029EA90	restoreSoundSettings	DESC	goes back to the kept settings of the sound page	high
+0x0029EBC0	func_0029EBC0	keepControllerSettings	DESC	keeps the settings of the controller page, to go back to them	high
+0x0029EC70	func_0029EC70	restoreControllerSettings	DESC	goes back to the kept settings of the controller page	high
+0x0029ED50	func_0029ED50	keepGameSettings	DESC	keeps the settings of the third page, to go back to them	high
+0x0029EE30	func_0029EE30	restoreGameSettings	DESC	goes back to the kept settings of the third page	high
+0x0029EF50	func_0029EF50	showSoundOptions	DESC	sets the sound page's items to the current options	high
+0x0029F178	func_0029F178	applySoundOptions	DESC	takes the sound page's items as the options	high
+0x0029F430	func_0029F430	showControllerOptions	DESC	sets the controller page's items to the current options	high
+0x0029F508	func_0029F508	applyControllerOptions	DESC	takes the controller page's items as the options	high
+0x0029F5F0	func_0029F5F0	showGameOptions	DESC	sets the third page's items to the current options	high
+0x0029F720	func_0029F720	applyGameOptions	DESC	takes the third page's items as the options	high
+0x0029FB40	func_0029FB40	showOptions	DESC	sets the items of the three pages to the current options	high
+0x0029FB70	func_0029FB70	createSoundPage	DESC	makes the page with the sound options	high
+0x002A36E8	func_002A36E8	createControllerPage	DESC	makes the page with the controller options	high
+0x002A53D0	func_002A53D0	createGamePage	DESC	makes the third page of options	high
+0x002A8380	func_002A8380	createCreditsPage	DESC	makes the page with the credits	high
+0x00296870	func_00296870	createRiderExtras	DESC	fills the list with what the DVD tells about one rider	high
+0x00297178	func_00297178	createJukebox	DESC	makes the jukebox: two columns of tracks, and the title and artist of the one that plays	high
+0x00297FA0	func_00297FA0	createRiderList	DESC	makes the list of the riders that the DVD tells about	high
+0x00299338	func_00299338	playSong	DESC	plays the jukebox song of an entry, and shows its title and artist	high
+0x0011D038	func_0011D038	setupBoostWarp	SSX3	SSX 3 cRider::setupBoostWarp(bool, bool) (ai/ridercontrol.cpp:88): the same three steps of the boost bar at 1/3 and 2/3, TurboOn(this, second), the bar's loss without unlimited boost, and TurboDeny / TurboOff in the other branch	high
+0x002197D8	func_002197D8	TurboDeny	SSX3	SSX 3 cSSXAudio::TurboDeny (sound/ssxSFX.cpp): for the player only, drops the TurboUseCheck monitors and plays patch 108 of bank 0; called from the same branch of setupBoostWarp	high

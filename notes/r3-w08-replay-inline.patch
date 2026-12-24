@@ -1,0 +1,156 @@
+diff --git a/src/replay/frame.h b/src/replay/frame.h
+index 57eb59e3..2a4b0a5d 100644
+--- a/src/replay/frame.h
++++ b/src/replay/frame.h
+@@ -14,7 +14,7 @@ public:
+         FrameEndTick = 0;
+         FrameType = 0;
+     }
+-    ~cReplayFrame();
++    ~cReplayFrame() {}
+     // Reads a saved frame: its header, then its block (SSX 3's loadFrame).
+     bool loadFrame(char** d);
+ 
+@@ -64,10 +64,14 @@ struct tUnknown193A78Save {
+ class cUnknown193A78 {
+ public:
+     cUnknown193A78() {}
+-    ~cUnknown193A78();
+-    void func_001956C8();
++    ~cUnknown193A78() {}
++    void func_001956C8()
++    {
++        clearFrame();
++        func_00193A78();
++    }
+     void func_00193A78();
+-    void func_001956C0();
++    void func_001956C0() { func_00193A78(); }
+     float func_00193AA0(int which);
+     // Descriptive name: Clears the highlight's frame pointer.
+     void clearFrame();
+diff --git a/src/replay/replay.cpp b/src/replay/replay.cpp
+index 624a90e0..1cb43a3f 100644
+--- a/src/replay/replay.cpp
++++ b/src/replay/replay.cpp
+@@ -3164,53 +3164,16 @@ void cUnknown195440::func_001955E0(int index)
+ INCLUDE_ASM("replay/replay", _GLOBAL_$I$isPauseAI__C7cReplay);
+ 
+ INCLUDE_ASM("replay/replay", clear__14cUnknown195440);
+-#ifdef SKIP_ASM
+-void cUnknown195440::clear()
+-{
+-    Count = 0;
+-    Current = 0;
+-    MEM_fill(Slots, 0, sizeof(Slots));
+-}
+-#endif
+ 
+ INCLUDE_ASM("replay/replay", func_001956B0__14cUnknown1956B0);
+-#ifdef SKIP_ASM
+-void cUnknown1956B0::func_001956B0()
+-{
+-    MEM_fill(this, 0, sizeof(cUnknown1956B0));
+-}
+-#endif
+ 
+ INCLUDE_ASM("replay/replay", func_001956C0__14cUnknown193A78);
+-#ifdef SKIP_ASM
+-void cUnknown193A78::func_001956C0()
+-{
+-    func_00193A78();
+-}
+-#endif
+ 
+ INCLUDE_ASM("replay/replay", func_001956C8__14cUnknown193A78);
+-#ifdef SKIP_ASM
+-void cUnknown193A78::func_001956C8()
+-{
+-    clearFrame();
+-    func_00193A78();
+-}
+-#endif
+ 
+ INCLUDE_ASM("replay/replay", _$_14cUnknown193A78);
+-#ifdef SKIP_ASM
+-cUnknown193A78::~cUnknown193A78()
+-{
+-}
+-#endif
+ 
+ INCLUDE_ASM("replay/replay", _$_12cReplayFrame);
+-#ifdef SKIP_ASM
+-cReplayFrame::~cReplayFrame()
+-{
+-}
+-#endif
+ 
+ INCLUDE_ASM("replay/replay", func_00195730__FPv);
+ #ifdef SKIP_ASM
+diff --git a/src/replay/replay.h b/src/replay/replay.h
+index dafa72aa..dfae68f7 100644
+--- a/src/replay/replay.h
++++ b/src/replay/replay.h
+@@ -2,6 +2,7 @@
+ #define REPLAY_REPLAY_H
+ 
+ #include "common.h"
++#include "string.h"
+ #include "replay/frame.h"
+ #include "replay/replaycache.h"
+ 
+@@ -26,6 +27,21 @@ enum tReplayState {
+     kReplayEnd = 13,
+ };
+ 
++class cUnknown194D18;
++
++// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
++class cUnknown1956B0 {
++public:
++    void func_001956B0() { MEM_fill(this, 0, sizeof(cUnknown1956B0)); } // zeroes it
++
++    /* 0x00 */ int FrameCount;
++    /* 0x04 */ unsigned int Unknown04; // the replay's Unknown30
++    /* 0x08 */ unsigned int FrameTicks[16]; // the tick each frame starts at
++    /* 0x48 */ int SlotCount;
++    /* 0x4C */ cUnknown193A78* Slots[10];
++    /* 0x74 */ cUnknown194D18* Unknown74;
++};
++
+ // The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
+ class cUnknown195440 {
+ public:
+@@ -36,7 +52,12 @@ public:
+     unsigned int getEndTick();
+     cReplayFrame* func_001955A0();
+     // Descriptive name: Empties the playlist.
+-    void clear(); // empties the list
++    void clear()
++    {
++        Count = 0;
++        Current = 0;
++        MEM_fill(Slots, 0, sizeof(Slots));
++    }
+     void func_001955B8(cUnknown193A78* slot); // adds a slot
+     // Descriptive name: Returns the current highlight of the playlist.
+     cUnknown193A78* getCurrent(); // the current slot
+@@ -129,18 +150,6 @@ struct tReplayManSaveHeader {
+     /* 0x2C */ int Player;
+     /* 0x30 */ char Unknown30[0x14];
+ };
+-// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
+-class cUnknown1956B0 {
+-public:
+-    void func_001956B0(); // zeroes it
+-
+-    /* 0x00 */ int FrameCount;
+-    /* 0x04 */ unsigned int Unknown04; // the replay's Unknown30
+-    /* 0x08 */ unsigned int FrameTicks[16]; // the tick each frame starts at
+-    /* 0x48 */ int SlotCount;
+-    /* 0x4C */ cUnknown193A78* Slots[10];
+-    /* 0x74 */ cUnknown194D18* Unknown74;
+-};
+ class cReplay {
+ public:
+     cReplay(int players, int count, int minutes);

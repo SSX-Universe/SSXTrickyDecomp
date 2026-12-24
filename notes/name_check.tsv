@@ -1,0 +1,227 @@
+name	file	owner	verdict	proof	proposal
+cBoarder::limitSpeedBoost(float)	src/ai/boarder.h, src/ai/boarder.cpp	w08	false	The body (0x0011E910) stores the larger of the value and SpeedBoostSec, so it lengthens the boost; the comment says it shortens it.	extendSpeedBoost; comment: keeps the boost going for at least so many seconds
+isReplayIdle	src/camera/bxcamera.cpp	p2	false	Returns 1 when State isn't kPlaybackInput and the playback isn't at its end. kPlaybackInput is the state in which the replay is stopped (replay.cpp, the pause of the playback), so the answer is the opposite of idle. (in the sample of 150)	isReplayRunning; correct the comment too
+cBxCamera::startBlack	src/camera/bxcamera.cpp, src/main/lessonman.h (declaration), uses in main/game.cpp, main/lessonman.cpp	p2 (uses: p1)	false	EndScene's flip packet draws the new frame into the display buffer with ALPHA (Cs-Cd)*As+Cd and ScreenFade as vertex alpha, and without blending at 0x80. ScreenFade is the weight of the new frame: 128 shows it whole, 0 leaves the last picture. Nothing goes black. startBlack sets the full value for ten frames.	holdPicture: keeps the last picture on the screen for ten frames
+gBlackFrames	src/camera/bxcamera.cpp	p2	false	EndScene's flip packet draws the new frame into the display buffer with ALPHA (Cs-Cd)*As+Cd and ScreenFade as vertex alpha, and without blending at 0x80. ScreenFade is the weight of the new frame: 128 shows it whole, 0 leaves the last picture. Nothing goes black. 	gHoldFrames: how many frames the last picture stays
+tCamShot::Brightness	src/camera/camera.h	p2	false	EndScene's flip packet draws the new frame into the display buffer with ALPHA (Cs-Cd)*As+Cd and ScreenFade as vertex alpha, and without blending at 0x80. ScreenFade is the weight of the new frame: 128 shows it whole, 0 leaves the last picture. Nothing goes black. The member goes to SetScreenBrightness; the comment says how far the view is whitened.	LastPicture (weight of the last picture, 0 none, 1 frozen)
+cPS2GraphicsMan::SetScreenBrightness / GetScreenBrightness	src/render/ps2graphicsman.h, .cpp	p2	false	EndScene's flip packet draws the new frame into the display buffer with ALPHA (Cs-Cd)*As+Cd and ScreenFade as vertex alpha, and without blending at 0x80. ScreenFade is the weight of the new frame: 128 shows it whole, 0 leaves the last picture. Nothing goes black. SetScreenBrightness(x) stores (1-x)*128: 0 is the normal picture and 1 a frozen one. The name comes from SSX 3 by likeness; the project there has the same doubt (its July 17 name belongs to the filter's brightness, which is SetFilterBrightness here).	SetLastPictureWeight / GetLastPictureWeight, marked descriptive; tell SSX 3
+cPS2GraphicsMan::ScreenFade (comment)	src/render/ps2graphicsman.h	p2	false comment	EndScene's flip packet draws the new frame into the display buffer with ALPHA (Cs-Cd)*As+Cd and ScreenFade as vertex alpha, and without blending at 0x80. ScreenFade is the weight of the new frame: 128 shows it whole, 0 leaves the last picture. Nothing goes black. The comment says 128 is black and 0 full brightness.	The weight of the new frame over the last picture: 128 shows only the new one
+local brightness	src/object/objnodes.cpp (the loop over the views)	p2	false	The largest tCamShot::Brightness of all views, see there.	lastPicture
+cReplayFrame::FrameEndTick	src/replay/frame.h, src/replay/replay.cpp	w08	false	cHighlightRecorder raises it by one when a highlight begins on the frame (0 -> 1 -> 2) and lowers it when the highlight is freed; frames with 0 may be thrown away. Never compared with a tick. The name was taken from SSX 3's position in the class.	HoldCount: how many highlights keep the frame
+tCamTarget::Speed	src/camera/camera.h, src/camera/camdata.cpp	p2	false	Set from Boarder->Heading and used as the turn of the camera round the target.	Heading; the comments that speak of position and speed too
+cMusicSystem PlayedSongMask, getPlayedSongPath, NumMarkedSongs	src/sound/musicsys.h, src/sound/musicsys.cpp	n2	false	The bits are the songs that music.inf's section makes active; no code sets a bit when a song was played.	ActiveSongMask, getActiveSongPath, NumActiveSongs; local played -> active
+cBXAudio::SayNewRecord(int seconds)	src/sound/bxaudio.h, src/sound/ssxSpeech.cpp	n2	false	cHiScoreRecordOverlay passes the row of the record table; the lines are chosen by place.	parameter place
+playSequence(cBoarder*, int animation)	src/main/raceopening.h, .cpp	n2	false	The parameter is compared with Choices[].Unknown0, which holds the tRacePerformer.	parameter performer
+cRaceOpening::setMode: comment, locals animations, lengths, shortest	src/main/raceopening.cpp	n2	false	The values are the numbers of sounds and the frames they start at, sorted by the frame; not animations and lengths.	sounds, frames, earliest; comment: lists the sounds of the mode's parts, the earliest first
+tRaceAnimation, tRaceLoadPart::Unknown8, cRaceLoadList::Animations, getAnimations	src/main/raceopening.h, use in src/ai/ai.cpp	n2	false	The values go to gAnimBankMan.loadMode as a list of banks: each one is an animation bank, not an animation.	tRaceAnimBank, AnimBanks, getAnimBanks (n1 agrees; needs a row in enums.tsv)
+cBoarderAnim::getAnimMark / setAnimMark, tAnimBankEntry::setSoundMark, cAnimBankMan::setMark / getMark	src/ai/boarderanim.h, src/ai/animbank.h	w08	false	get returns the frame at which the sound plays, set (0x00158818) writes the number of the sound: two different things under one word, and Marks[] is a third.	getAnimSoundFrame, setAnimSound, tAnimBankEntry::setSound, cAnimBankMan::setSound / getSoundFrame
+cStartScreen::Picture	src/main/loadscreens.h	n2	false	The member's type is cFont and it draws the texts.	Font
+cFELoadFromQuit::setupTexts: local track	src/main/loadmodules.cpp	n2	false	It holds the result of getRankTextId: 31 and 32 are the two lowest ranks (32 is the text of the beginner), not tracks.	rankText
+setMenuKey, setTrickBookKeys, setItemKeys, setSideItemKeys	src/fe/fe3dstates_title.h, fe3dstates_character.h, fe3dstates_options.h and their .cpp	w15	false	They write cFE3DMenu::Sounds[], whose values are given to playSound by the kind of event. No keys are involved. About 55 calls.	setMenuSound, setTrickBookSounds, setItemSounds, setSideItemSounds (the last two set the bar's pictures as well: setItemLook)
+skipTween	src/fe/fe3dstates_title.h, src/fe/fe3dstates_title.cpp	w15	false	Sets TweenReversed and brings TweenTime back below the end: the tween runs backwards from where it is, it isn't moved to its last frame.	reverseTween
+cFE3DStateRiderProfile::createBiographyPage	src/fe/fe3dstates_character.h, .cpp	w15	false	It fills PageGroups[4] with the kInterview texts; entry 4 of the menu is kFERiderInterview. The biography is entry 0, func_0027F600.	createInterviewPage; createBiographyPage for func_0027F600
+getMessageFloat, parameter message of onValueChange	src/fe/fe3dstates_options.h, src/fe/fe3dstatebase.h	w15	false	The bar passes itself (fe3dwidgets.cpp): word 0 is its ID, word 0x58 its Value.	getBarValue; parameter bar, and its type if the code allows it
+gResultsRowLeft, setRowLayout(float x, ...)	src/ui/resultsoverlay.h, src/ui/overlayman.cpp	n2	false	The value is given to textShadowed as y for the headings, and gResultsRowPositions, counted from it by the font's height, are the y of the rows (NameY).	gResultsHeadingY (or gResultsRowTop), parameter y; comments say x
+tParticleSettings::Brightness	src/render/particleman.h, use in particleman.cpp (renderSlot)	p2	false	Its only use is the first value of a tARGB, the alpha; the colour beside it is fixed.	Alpha
+tCourse header NumFogVolumes	src/ai/airefman.h (already gone on w08-r3)	w08	too narrow	getNumParticleModels returns it, and fogman makes one volume for each particle model.	NumParticleModels
+cAirPredictor::getUnknown44	src/ai/riderscore.h	w08	too narrow	Returns TotalAirTime. (in the sample of 150)	getTotalAirTime
+cBoarder::getUnknown424	src/ai/boarder.h	w08	too narrow	Returns MotionState; the accessor kept the offset after the member got its name.	getMotionState
+riderUnknown428	src/camera/bxcamera.cpp	p2	too narrow	Returns ControlState.	getControlState
+cListNode::getTrickID	src/ui/uidef.h	n2	too narrow	Returns the ID of any node of a list; SSX 3's symbols don't have the name.	getID
+cTextBlock::setUnknown6C	src/ui/textblock.h (already gone on n1-enums and n2-data)	n2	too narrow	Sets HasShadow.	setHasShadow
+cFE3DWList::setStyle / getStyle against ListKind	src/fe/fe3dwlist.h	w15	too narrow	Two words for one value. (in the sample of 150)	setListKind / getListKind
+cGameData::getBody / setBody / hasBody against Outfit	src/main/gamedata.h	n2	too narrow	Two words for one value: the same number is called outfit in the texts and the other members.	getOutfit / setOutfit / hasOutfit
+cBoarder::getLead (comment)	src/ai/boarder.h	w08	false comment	It says ticks; the value is in hundredths of a second.	hundredths of a second
+cBoarder::updateHairAnim (comment)	src/ai/boarder.h	w08	false comment	It speaks of how the rider leans; the function chooses the animation of the hair.	chooses the hair's animation
+cHighlightRecorder::begin (comment)	src/replay/replay.cpp	w08	false comment	It says the last frame; the frame before it is taken.	the frame before the last
+cBoarderModel::transformHotSpot (comment)	src/ai/boardermodel.h	w08	false comment	It says it gives a matrix; the result is the position.	gives the position in the world
+tAIUnknown320C::checkQualified (comment)	src/main/gamedata.h	n2	false comment	It says head start; the value becomes StartBoost, which fills the boost meter.	the boost he starts with
+cGameData::isSingleEvent (comment)	src/main/gamedata.h	n2	false comment	It says none of race, showoff and practice; the code excludes the lesson, the circuit race and the circuit showoff.	whether the event is one of its own: no lesson and no part of a circuit
+cModelNameList::fill (comment)	src/util/modelnamelist.h, .cpp	p1	false comment	It says the models of the character table; the names come from gVenueRecords, the courses.	the names of the courses' models
+cCourseResolvers::getResolver (comment)	src/util/courseresolve.h	p1	false comment	It says of a course; each resolver belongs to a loaded model.	of a loaded model
+cPadConfigParser::isAtEnd (comment)	src/input/input.h	p1	false comment	It says or has run out; with nothing remaining it returns 0.	leave the half sentence out
+cFlakeSpinnerLoad::FadingIn (comment)	src/main/loadmodules.h	n2	false comment	It says the screen fades in; FadeAlpha rises, so the full-screen quad comes in and covers the screen. The remark on the member itself is right.	Set when the quad fades in, which covers the screen
+cRaceResultsOverlay::setShowoffStats / setFreerideStats (comment)	src/ui/resultsoverlay.h	n2	false comment	The number of columns is given to NumRows, and setColumnText's first number is the column.	number of rows
+cRaceResultsOverlay::setMedalText (comment, locals)	src/ui/overlayman.cpp	n2	false comment	Unknown1C is the medal won now (renderBack shows its picture), place is the medal held (cGameData::getMedal): the text 'better' says that the current medal is better than this one. The comment has it the other way round, and 'worse' is the text for any medal won.	place -> held, Unknown1C -> WonMedal, better -> heldIsBetter, worse -> won, best -> wonGold; comment: the text for the medal won now against the one held
+cFEStateMCOverlay::showDialog (comment)	src/fe/fe3dstatemcoverlay.h	w15	false comment	The list of the flags is wrong: 0x10 and 4 continue, 1 try again, 8 delete, 0x20 format, 0x40 yes, 2 cancel, 0x80 the second choice.	list them so, or an enum
+cFE3DState::createButtons (comment)	src/fe/fe3dstatebase.h	w15	false comment	It says a row; the menu is made with the vertical orientation.	a column of buttons
+cBoarderSkeleton::addAnim(..., int count)	src/animation/skelsequence.cpp, src/ai/boardermodel.h	p2 (header: w08)	false	The parameter goes to AnimMasks, one bit for each joint.	parameter mask
+tVideoStream LastFrameTick (comment)	src/video/videostreamman.h	p2	false comment	It speaks of Unknown104, which is UpdateTicks now.	UpdateTicks at the last new frame
+light limits: cAIUnknownRefMan::getFirstLight / getSecondLight	src/main/courseresolve_common.cpp	n2	true	Header+0x1C is the number of lights (getLight compares index with it), so the names hold; the limits are the original's, see original_bugs.tsv.	
+direction	src/ai/computer.cpp	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+gVu1Shader8Program	src/render/bxps2tex.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+resizePanel	src/fe/fe3dstatebase.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+Index	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+gDeleteConfirmed	src/main/memcard.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+isIcon	src/ui/uidef.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+gMcInfoFree	src/util/bxps2memcard.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+setDrawLayer	src/ui/uidef.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+tTrackHeader	src/ai/boardersequence.cpp	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+SPEECH_LoadConfig	src/sound/speechsys.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getNumActiveSongs	src/sound/musicsys.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+gMcInfoType	src/util/bxps2memcard.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+getFirstNotDone	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setShowoffStats	src/ui/resultsoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses; the comment or the locals are wrong, see their row	
+getPosition	src/object/railmannode.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+resetBoards	src/animation/boardermodel.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getMaterialBlocks	src/main/courseresolve_common.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+LeftArrow	src/fe/fe3dstates_options.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+clearPressed	src/input/padcache.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+getColumnWidth	src/ui/resultsoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+updatePanelMove	src/ui/backdropoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+int	src/realcore/system/cmn/abortmsg.cpp	sp2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setMedalText	src/ui/resultsoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses; the comment or the locals are wrong, see their row	
+kCameraModeNames	src/camera/bxcamera.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setShake	src/camera/camera.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+loadLoadingPictures	src/render/pictureman.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+selectNext	src/fe/fe3dwlist.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+clearPressedButtons	src/input/padcache.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+drawPicture	src/video/ps2videoplayer.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+gGameData	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+kOptionsPage3HelpTexts	src/fe/fe3dstates_options.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+FocusedWidget	src/fe/fe3dstatebase.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+addEntry	src/fe/fe3dmenu.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+drawCentred	src/ui/textblock.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+kCourseOrder	src/main/raceprogress.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+runCommand	src/object/scriptnode.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+gLoadDeletePressed	src/main/memcard.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+showDialog	src/fe/fe3dstatemcoverlay.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses; the comment or the locals are wrong, see their row	
+StopAmbience	src/sound/bxaudio.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setText	src/fe/fe3dtextentry.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+gProfileVenueText	src/fe/fe3dstates_character.cpp	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+AddSound	src/sound/crowdsys.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+end	src/replay/frame.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+getCommonName	src/camera/camcontrol.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getFrameMatrix	src/object/animobject.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setLineHeight	src/fe/fe3dwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+worldToStageArea	src/camera/bxcamera.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+Free	src/gamesock/string_.h	sp2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getCourse	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getRecord	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+selectChar	src/fe/fe3dlistwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+tPatchInfo	src/sound/musicsys.cpp	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+freeHighlight	src/replay/replay.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+tVenueRecord	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+loadCourseScripts	src/world/coursedata.cpp	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+getReplayControlOverlay	src/ui/overlayman.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+MessageHeight	src/ui/backdropoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+blendArrays	src/animation/skelsequence.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getLightHashes	src/ai/airefman.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+drawLessonEnd	src/main/lessonman.cpp	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+getValue	src/ai/riderscore.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+loadMode	src/ai/animbank.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+eProjection	src/render/graphicsman.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+updatePose	src/object/splinepathnode.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getComboPoints	src/ai/riderscore.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+SayGoodReaction	src/sound/ssxSpeech.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+UploadProgramChainA	src/render/vu0patch.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+LoadPathBank	src/sound/musicsys.cpp	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+loadProfilePictures	src/render/pictureman.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setupPlayer	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+addLast	src/object/broadphasebox.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+kPolyModelExtension	src/world/coursedata.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+copyBones	src/animation/boardermodel.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+SayHurt	src/sound/bxaudio.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getLook	src/camera/camera.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+freeSaveBuffers	src/replay/replay.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+tUVScrollDrawn	src/object/railmannode.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setUnicodeStringPrivate	src/fe/fe3dwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+sayGameOptionsLine	src/fe/fe3dstates_options.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+raiseStat	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+isUnicode	src/fe/fe3dwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+getNextAnimVariant	src/fe/fe3dscene.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+getAirTurn	src/ai/boarder.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+HighlightRecorders	src/replay/replay.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+tHighlightRecorderSave	src/replay/frame.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+BoundMin	src/ai/airefman.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+Pictures	src/bx/appman.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+updateDeviceDisplay	src/fe/fe3dstatemcoverlay.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+getCurrentAnimPosition	src/ai/boarderanim.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+start	src/camera/camera.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+writeHighlights	src/replay/replay.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+getColumnAlign	src/ui/resultsoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+kCharacterModelNames	src/fe/fe3dscene.cpp	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+kLoadScreenArchive	src/main/loadmodules.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+tMakeUVScrollData	src/object/railmannode.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+addAnalog	src/input/input.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+hasChangedGridCell	src/ai/boarder.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+restoreAIRandom	src/bx/bxutil.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+ShouldSay	src/sound/ssxSpeech.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+onShow	src/ui/hudoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+kSwizzleBlockOrderB	src/render/ps2screentint.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+isEqual	src/animation/boardermodel.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+textShadowed	src/render/font.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+loadLightmaps	src/world/coursedata.cpp	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+WantedShot	src/camera/bxcamera.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+kNameEntryCellHeight	src/ui/resultsoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setupRoster	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+layOutMemory	src/render/bxps2tex.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getPopFinishOverlay	src/ui/overlayman.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setSplitMode	src/main/game.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+init	src/render/particle.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+isColouredText	src/fe/fe3dwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+Value	src/ai/riderscore.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+tParticleSlot	src/render/particleman.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+setVisible	src/ui/uidef.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+PlayPanelClose	src/sound/bxaudio.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+enterDVDContent	src/fe/fe3dstates_title.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+cBoarderAnim	src/ai/boarderanim.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+drawPictureTiled	src/ui/overlayrecord.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+updateLights	src/ai/boarderhandler.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+startTitleMove	src/ui/backdropoverlay.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+trackRecord	src/fe/fe3dstates_character.cpp	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+CROWD_SetVolume	src/sound/crowdsys.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+MenuFont	src/ui/overlayman.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+finishList	src/fe/fe3dstatebase.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+addBumpEvent	src/sound/speechevents.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+openPictures	src/main/loadmodules.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+Weight	src/main/gamedata.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getNumLightHashes	src/ai/airefman.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+snddrvdefaultfx	include/snddrv.h	sp2	true	sample of 150 (seed 20261224): read with its body and its uses	
+updateSkill	src/ai/computer.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+setChild	src/animation/boardermodel.cpp	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+tAudioGridNode	src/sound/icepick/worldsound.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+Flags	src/ai/animbank.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+Joints	src/ai/boardermodel.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+setVisible	src/fe/fe3dwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+setMotorsOn	src/input/padcache.h	p1	true	sample of 150 (seed 20261224): read with its body and its uses	
+setAbortMessage	include/abortmsg.h	sp2	true	sample of 150 (seed 20261224): read with its body and its uses	
+BiggestRailTime	src/ai/riderscore.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+tRaceLoadModeId	src/ai/aistatehandler.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+kMalloraCode	src/fe/fe3dinput.cpp	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+setPosition	src/ui/uidef.h	n2	true	sample of 150 (seed 20261224): read with its body and its uses	
+putAtGate	src/ai/boarder.h	w08	true	sample of 150 (seed 20261224): read with its body and its uses	
+tMakeNodeData	src/object/railmannode.h	p2	true	sample of 150 (seed 20261224): read with its body and its uses	
+getNextString	src/fe/fe3dlistwidgets.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+startFade	src/fe/fe3dstate.h	w15	true	sample of 150 (seed 20261224): read with its body and its uses	
+gStreamRequestIds	src/realcore/file/cmn/stream.cpp	sp2	true	sample of 150 (seed 20261224): read with its body and its uses	
+cAnimBankMan::loadRaceBanks	src/ai/animbank.h, src/ai/boardersequence.cpp	w08	false	Only loadMode(2), the lesson, calls it (ai.cpp); a race goes to loadRace directly, which this one calls. Found by n1.	loadLesson: loads what a lesson needs, the same as a race
+PRIZE_KIND_SSX_COURSE, _BOARD, _COURSE, _MEDAL, _CHARACTER in cSelectNextVenueOverlay::onShow (and the local kind)	ui/overlayman.cpp	n2	false	kind is gGameData.Unknown3818, a tGameMode: main/application.cpp:180 copies it to Roster.Mode, overlayman.cpp:3629 and 5996-6020 store kGameMode values in it, and the function passes it to isCourseOpen(int mode, ...). The numbers are right, the enum is the wrong one	int mode; 1 kGameModePracticeFreeride, 4 kGameModeCircuitRace, 2 kGameModePracticeRace, 7 kGameModePracticeTimedRace, 3 kGameModePracticeShowoff
+cBackdropOverlay::drawBox and BOX_FRAME (comment)	ui/overlayman.cpp	n2	false comment	the function (272 bytes, matching) draws only the filling; for BOX_FRAME it raises the draw layer by one, draws nothing and does not put the layer back	"Draws a box: its filling (bit 0). For its frame (bit 1) only the draw layer goes up by one; retail draws nothing"
+cReplayOverlay::openMenu (comment)	ui/replayoverlay.h	n2	false comment	two "Descriptive name:" comments above one declaration, the second ends in ".."	take the second out
+cSplineSegment (comment)	src/object/splinepathnode.h	p2 (from w08's 50601e63)	false comment	"A position on one of the course's spline paths ... The first three members are what is written to the replay" stands above `class cSplineSegment;`, but it describes cSplineCursor below it, which has its own comment	take it out, or join it with the one of cSplineCursor
+MEM_allocsize, MEM_free (comments)	include/memfill.h	sp2	double comment	two comments above the pair say the same; "Descriptive names" is only in the second	keep one
+PathHeading, MinDistanceLeft (comments)	src/ai/boarder.h	w08	stale comment	old member names, 0x10 higher than today's offsets	the direction from PathPos to IntersectPos; the lowest DistanceLeft so far
+tBoarderStrip record 0x34 (comment)	src/ai/boardspray.h	w08	stale comment	"the rider's Unknown290": boarderrender.cpp stores the rider's SurfaceType there	the rider's SurfaceType; the member can be SurfaceType too
+cBoarder::getAirTurn (comment)	src/ai/boarder.cpp	w08	stale comment	"Unknown57B0's normal" is AirPredictor.GuessLandNormal	that stands on the ground where he will land
+cBoarderModel::getNumSkeletons (comment)	src/ai/boardermodel.h	w08	stale comment	two Descriptive name comments above one declaration; the first names func_002663F8, today cFE3DCharacter::render, and a worker (w11)	keep the second
+tCameraCut Default, NumSlots (comments)	src/replay/replay.h	w08	stale comment	Unknown16B4 is Settings.FullReplayControls, Unknown3DC8 is PlayerSlots; w08's own branch has them right already	-
+cNaturalAirControlState::Unknown08 (comment)	src/ai/motionstates.h	p1	stale comment	"the rider's Unknown214" is offset 0x204 today, Lean	the rider's Lean.X when the control began, after a look at the code
+tRosterEntry::IsGoofy, BoardKind (comments)	src/main/gamedata.h	n2	stale comment	"the rider's Unknown1B4 at the start" is IsRidingFakie (0x1A4), "Unknown420" is the rider's BoardKind (0x410)	the rider starts with IsRidingFakie set to it; no comment for BoardKind
+cFE3D (comment)	src/fe/fe3dscene.h	w15	stale comment	func_00263280 is cFE3D::cFE3D(int) today	leave the bracket out
+vector operators (comment)	src/math/vector.h	p2	stale comment	func_00257988 is cWorldBoarder::IsTriInt today	the name (done by sp2 in fbf14800: the comment is gone)
+tRosterEntry::HeadTexture (comment)	src/main/gamedata.h	n2	wrong comment	"the board's" stands at the head's texture; SuitTexture has none, BodyModel and HeadModel "the character's". From the order before the names	one comment above the five: which of the files the rider is loaded from
+cFE3D::isBackFromRace	src/fe/fe3dscene.h, .cpp	w15	false name	It is false for NEXT_FRONT_END, which cGameData::chooseNextScreen and the pause menu set after a race, too. In the front end it is true only for NEXT_RIDER_SETUP (and 8): the next event of the circuit, where title, mode select and player select pass by themselves (finishClosing) up to the rider setup	goesToRiderSetup: whether the front end opens at the rider setup, for the next event, instead of the title
+kpMusicMapFilename (comment at the declaration)	src/sound/musicsys.cpp	n2	wrong comment	says data/config/music.inf; the definition is data/config/musicmap.inf	leave it out
+gStatTitleIds (comment)	src/ui/popoverlays.h	n2	wrong comment	says pictures; they are text ids (kCharTitleEdging ..., read through appText)	text ids
+time (local of cBoarder::update)	src/ai/boarder.cpp	w08	false name	holds the snow density to reach: the game's, or 0 in a tunnel	density
+kDVDActorNames, kDVDRiderNames (comments at the end of the line)	src/fe/fe3dstates_title.h	w15	wrong comment	"the riders' names on the DVD content screen" stands at kDVDActorNames, which holds the actors; "the texts of the riders' entries" at kDVDRiderNames says less than the line above	leave both out
+cBXAudio::PlayLandingSurface (0x00216D58)	src/sound/bxaudio.h	n2	false name	plays kBoardSound_Lift at a volume by GetSlipSpeed, as the end of cBXAudio::Lift does (take-off); Land plays kBoardSound_PlayerLand/AILand by LastLandSpeed. No reference to the address in retail	PlayLiftSound: the surface's sound of the player's take-off, as at the end of Lift
+tSpinnerSlot::X, Y, W, H	src/main/loadmodules.h	n2	false	X is the top edge in the texture, H the bottom, Y the left, W the right: H-X fits ScaleY and W-Y fits ScaleX in 26 of 28 slots (the other two are one pixel high), and tOverlayRecord has the same layout	TexTop, TexLeft, TexRight, TexBottom as in tOverlayRecord
+kTexFlip_Flicker (its comment)	src/object/railmannode.h:520, src/object/railmannode.cpp (above cTexFlipNode::update)	p2	false comment	Speed is a part of 1 added each tick (Speed = data->Speed * (1.0f / 60.0f)); the flicker sets 1.0f / 6.0f, so it lasts 6 ticks, a tenth of a second	the enum name stays; comment: after a tenth of a second
+kTweak_Dropped (its comment)	src/ai/boarderstate.h:56	w08	false comment	updateTweak (0x001272E8) returns false in this state unless Velocity.Vector.Z > 0 (c.lt.s 0 < Z; bc1f to the return), and only then sets kTweak_None: grabs come back when the rider rises, not when he falls	put in the air by a reset: no grabs until the rider goes up again
+getDownHill (comment in the header)	src/ai/boarderground.h:9	w08	false comment	normal % (normal % up) for the normal (x, 0, z), x > 0, is (z, 0, -x): it points down, as the name says. Also "along direction" is a former parameter; the comment in boarderground.cpp is right	take the comment of the .cpp into the header, or leave it out there
+ctime (0x002F87A8)	config/us/symbol_addrs.txt:8882, src/libgcc/frame.cpp:36	sp2	false	Its body calls __deregister_frame_info (0x002F8730) and passes the result to free (0x002FA840); it stands between __deregister_frame_info and __frame_state_for in the frame code. No time is involved.	__deregister_frame
+func_002FD398 (its comment "like strncmp")	src/animation/boardermodel.cpp:725	p2	false comment	It folds upper case through the ctype table (adds 32) before it compares; strncmp itself is 0x002FD478.	strncasecmp, declared in include/string.h like its neighbours
+func_00239188 (its body)	src/intersect/spheretreebufcache.cpp:130	w08	compiler copy	The same bytes as __builtin_vec_delete (0x0014A040); it stands behind the last function of the file, where the compiler writes the inline operators of gamedelete.h.	try the file without the hand-written body (tools/inline_copies.py, funcs_lost.py)
+comment above func_00230720	src/sound/speechevents.h:301	n2	not shown	The function gives 1, 2, 4, 0x20 and nobody calls it: that the events above take this mask is not shown.	say only what it returns

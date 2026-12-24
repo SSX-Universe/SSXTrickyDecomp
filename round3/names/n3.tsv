@@ -1,0 +1,26 @@
+address	old_name	new_name	source	evidence	confidence
+00250A48	func_00250A48	slerp	SSX3	tquat::slerp at 0x0031BCB0 in src/bx/math3d.cpp:230: same spherical interpolation with the shorter way round; a free function here, a member in SSX 3	medium
+00250C10	func_00250C10	fSinCos	SSX3	fSinCos__Q22EA4MathfRfT2 at 0x0031BE50: returns sine and cosine from one reduction to a quadrant	high
+00250D60	func_00250D60	fSin	SSX3	fSin__Q22EA4Mathf at 0x0031BF60: reduces the angle to a quadrant and evaluates the same polynomial	high
+00250E98	func_00250E98	fCos	SSX3	fCos__Q22EA4Mathf at 0x0031C040: reduces the angle to a quadrant and evaluates the same polynomial	high
+00251390	func_00251390	getPos	SSX3	cSplineSegment::getPos at 0x00345048 in src/object/spline3d.h:18: gets the curve parameter from the distance with one cubic, then the point and direction from the segment's curve	high
+002514C0	func_002514C0	init	SSX3	cSpline::init at 0x003451C0 in src/object/spline3d.h:80: looks the spline up by its ID, stores its first segment and the length from calcLength	high
+002515C8	func_002515C8	getPos	SSX3	cSpline::getPos at 0x00345248 in src/object/spline3d.h:86: wraps the distance into the length, walks to the segment that holds it and evaluates that one	high
+002516A8	func_002516A8	isVisible	SSX3	cSpline::isVisible at 0x00345320 in src/object/spline3d.h:77: tests the bounding box against the view with the same clip call, != 1	high
+00251748	func_00251748	draw	SSX3	cSpline::draw at 0x00345430 in src/object/spline3d.h:84: draws each visible segment as a line strip of ten points	high
+00251968	func_00251968	calcLength	SSX3	cSpline::calcLength at 0x003454E8 in src/object/spline3d.h:81: the length of all segments; SSX 3 reads the last one's start plus its length	high
+002519B0	func_002519B0	writeToReplayFrame	SSX3	cSpline::writeToReplayFrame at 0x00345538 in src/object/spline3d.h:82: writes the ID and the position in the spline to a replay frame	high
+00251A28	func_00251A28	readFromReplayFrame	SSX3	cSpline::readFromReplayFrame at 0x00345570 in src/object/spline3d.h:83: reads the same back, finds the segment again and calls calcLength	high
+00251A98	func_00251A98	isVisible	SSX3	cSpline::isVisible at 0x00345320 in src/object/spline3d.h:77: tests the bounding box against the view with the same clip call, != 1	high
+00251EF8	func_00251EF8	Init	SSX3	cAIFwdDiffCache::Init at 0x00327890 in src/intersect/bxnash.h:37: allocates the entries and clears each one's patch	high
+00251F50	func_00251F50	GetFwdDiff	SSX3	cAIFwdDiffCache::GetFwdDiff at 0x003279D0 in src/intersect/bxnash.h:28: finds the patch's cache entry and counts the hit, or takes a free one and fills it	high
+00252028	func_00252028	InitializeCache	SSX3	cAIFwdDiffCache::InitializeCache at 0x00327C68 in src/intersect/bxnash.h:33: marks the 80 steps of an entry as not computed with 1.0e10	high
+00259030	func_00259030	getGroundHeight	SSX3	cBXNash::getGroundHeight at 0x003369D8 in src/intersect/bxnash.h:59: sends a vertical line through the position against the terrain and returns whether it hit, with height and normal; a free function here	high
+00259330	func_00259330	splineIntersect	SSX3	cBXNash::splineIntersect at 0x00337A48 in src/intersect/bxnash.h:61: finds the nearest spline segment to a point, by chords and then a golden-section search; a free function here	high
+0025AFF8	func_0025AFF8	terrainIntersect	SSX3	cBXNash::terrainIntersect at 0x00335D78 in src/intersect/bxnash.h:51: the hit nearest the test's ideal parameter on patches and instances with a surface type, -1 for none; a free function here	high
+0025B878	func_0025B878	staticObjectIntersect	SSX3	cBXNash::staticObjectIntersect at 0x00336F30 in src/intersect/bxnash.h:52: the hit on instances without a surface type, -1 for none; a free function here	high
+0025BF48	func_0025BF48	instanceIntersect	SSX3	intersect::instanceIntersect at 0x00334888 in src/intersect/intersect.cpp:38: tests each mesh in its own space by box (method 2), sphere tree (3) or polygon mesh (1), then transforms the hit back; a free function here	high
+0025FE78	func_0025FE78	getWScriptHeaderId	SSX3	cWorld::getWScriptHeaderId at 0x003A6B78 in src/world/world.h:69: returns the script ID of an instance for an index, -1 when the instance has none; a free function here	high
+0025FEB8	func_0025FEB8	getWScriptScript	SSX3	cWorld::getWScriptScript at 0x003A6D18 in src/world/world.h:77: returns the script with the ID; a free function here	high
+00260CA0	func_00260CA0	getSphereTreeInfo	SSX3	cWorld::getSphereTreeInfo at 0x003A6CD8 in src/world/world.h:62: returns the sphere trees of an instance's collision model; a member of cObjUnknown346488 here	high
+002C5160	func_002C5160	LOCALE_getstr	SSX3	LOCALE_getstr at 0x003DBB68: looks a string up by its ID in the text table	high

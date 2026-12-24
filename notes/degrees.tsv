@@ -1,0 +1,99 @@
+# 3.1415927 and 1.5707964 stay EA::Math::kPi and kPi / 2.0f where a half or quarter turn is meant (coordinator), and 6.2831855
+# is 2.0f * kPi: don't use deg2rad(180), (90) or (360) for them.
+# Floats that are bit for bit deg2rad(d) or kph2cps(k), at 94f31dd0. Owner ? = nobody named. Which factor fits: ours = kPi/180 or 27.777777,
+# ssx3 = 3.141593/180 or 100/3.6, both = either. Change one only if it IS an angle or a speed. The table in object/lensfx.cpp (l. 255-263)
+# has six decimals and most of its values fit nothing: leave it. A static const float with a call as its value may need a constructor: check it.
+file	line	owner	constant	round value	fits	code
+src/ai/boarder.cpp	303	w08	0.05235988f	deg2rad(3)	ours	WalkTurn = rateslide(WalkTurn, angle, 0.05235988f);
+src/ai/boarder.cpp	905	w08	833.33331f	kph2cps(30)	ours	direction.Vector.X *= 833.33331f;
+src/ai/boarder.cpp	906	w08	833.33331f	kph2cps(30)	ours	direction.Vector.Y *= 833.33331f;
+src/ai/boarder.cpp	1866	w08	138.88889f	kph2cps(5)	both	if (speed < 138.88889f) {
+src/ai/boarder.cpp	1877	w08	833.3333f	kph2cps(30)	ours	if (speed < 833.3333f) {
+src/ai/boarder.cpp	1884	w08	611.1111f	kph2cps(22)	ours	if (sideSize < upSize && upSize > 611.1111f) {
+src/ai/boarder.cpp	1886	w08	416.66666f	kph2cps(15)	ours	} else if (sideSize > 416.66666f) {
+src/ai/boarderanim.cpp	1692	w08	2.3561945f	deg2rad(135)	ours	if (angle >= 2.3561945f) {
+src/ai/boarderanim.cpp	1693	w08	2.3561945f	deg2rad(135)	ours	rest = angle - 2.3561945f;
+src/ai/boarderanim.cpp	1700	w08	0.7853982f	deg2rad(45)	ours	} else if (angle >= 0.7853982f) {
+src/ai/boarderanim.cpp	1701	w08	0.7853982f	deg2rad(45)	ours	rest = angle - 0.7853982f;
+src/ai/boarderanim.cpp	1708	w08	2.3561945f	deg2rad(135)	ours	} else if (angle <= -2.3561945f) {
+src/ai/boarderanim.cpp	1709	w08	2.3561945f	deg2rad(135)	ours	rest = angle - -2.3561945f;
+src/ai/boarderanim.cpp	1716	w08	0.7853982f	deg2rad(45)	ours	} else if (angle <= -0.7853982f) {
+src/ai/boarderanim.cpp	1717	w08	0.7853982f	deg2rad(45)	ours	rest = angle - -0.7853982f;
+src/ai/boardercollide.cpp	131	w08	0.9599311f	deg2rad(55)	ours	if (EA::Math::fAbs(minradian(angle - PunchAngle)) < 0.9599311f) {
+src/ai/boardercollide.cpp	172	w08	0.7853982f	deg2rad(45)	ours	if (hardness > 1000.0f && MotionState == MS_Ground && EA::Math::fAbs(angle) < 0.7853982f && up > 0.0f) {
+src/ai/boardercollide.cpp	246	w08	1111.1111f	kph2cps(40)	both	if (speed < 1111.1111f && ~Velocity > 1388.8888f) {
+src/ai/boardercollide.cpp	246	w08	1388.8888f	kph2cps(50)	ours	if (speed < 1111.1111f && ~Velocity > 1388.8888f) {
+src/ai/boardercollide.cpp	376	w08	1.9198622f	deg2rad(110)	ours	turn = bracket(0.0f, 1.9198622f - angle, 0.34906584f);
+src/ai/boardercollide.cpp	376	w08	0.34906584f	deg2rad(20)	ours	turn = bracket(0.0f, 1.9198622f - angle, 0.34906584f);
+src/ai/boardercollide.cpp	378	w08	0.34906584f	deg2rad(20)	ours	turn = bracket(-0.34906584f, -1.9198622f - angle, 0.0f);
+src/ai/boardercollide.cpp	378	w08	1.9198622f	deg2rad(110)	ours	turn = bracket(-0.34906584f, -1.9198622f - angle, 0.0f);
+src/ai/boardercollide.cpp	410	w08	55.555553f	kph2cps(2)	ours	if (impulse < speed + 55.555553f) {
+src/ai/boardercollide.cpp	411	w08	55.555553f	kph2cps(2)	ours	impulse = speed + 55.555553f;
+src/ai/boardercollide.cpp	494	w08	555.55554f	kph2cps(20)	both	float speed = most(555.55554f, along);
+src/ai/boardercollide.cpp	501	w08	2.6179938f	deg2rad(150)	ours	if (EA::Math::fAbs(angle) > 2.6179938f) {
+src/ai/boardercollide.cpp	503	w08	0.5235988f	deg2rad(30)	ours	} else if (angle < -0.5235988f) {
+src/ai/boardercollide.cpp	505	w08	0.5235988f	deg2rad(30)	ours	} else if (angle > 0.5235988f) {
+src/ai/boardercollide.cpp	540	w08	55.555553f	kph2cps(2)	ours	if (bounce < 55.555553f) {
+src/ai/boardercollide.cpp	541	w08	55.555553f	kph2cps(2)	ours	bounce = 55.555553f;
+src/ai/boardercollide.cpp	571	w08	833.3333f	kph2cps(30)	ours	float limit = facing * 833.3333f;
+src/ai/boardercollide.cpp	572	w08	833.3333f	kph2cps(30)	ours	if (MotionState == MS_Air && ~Velocity < 833.3333f) {
+src/ai/boardercollide.cpp	578	w08	1944.4443f	kph2cps(70)	ours	if (limit + 1944.4443f < speed) {
+src/ai/boardercontrol.cpp	373	n1	0.52359879f	deg2rad(30)	ours	if (size < 0.52359879f) {
+src/ai/boardercontrol.cpp	375	n1	2.6179938f	deg2rad(150)	ours	} else if (size > 2.6179938f) {
+src/ai/boarderground.cpp	66	w08	0.87266463f	deg2rad(50)	ours	float cosMin = fCos(0.87266463f);
+src/ai/boarderground.cpp	67	w08	1.2217305f	deg2rad(70)	ours	float cosMax = fCos(1.2217305f);
+src/ai/boarderground.cpp	76	w08	0.34906584f	deg2rad(20)	ours	float sinMax = fSin(0.34906584f);
+src/ai/boarderground.cpp	310	w08	1.13446403f	deg2rad(65)	ours	rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 1.13446403f);
+src/ai/boarderground.cpp	312	w08	0.87266463f	deg2rad(50)	ours	rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
+src/ai/boarderground.cpp	314	w08	0.87266463f	deg2rad(50)	ours	rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
+src/ai/boarderrender.cpp	41	w08	833.33333f	kph2cps(30)	ours	static const float kMaxSpeed = 833.33333f;
+src/ai/boarderrender.cpp	293	w08	55.555553f	kph2cps(2)	ours	t4Vector gravity(0.0f, 0.0f, -55.555553f, 0.0f);
+src/ai/boarderrender.cpp	484	w08	277.77777f	kph2cps(10)	both	boarder->MotionState == MS_Ground && speed > 277.77777f) {
+src/ai/boarderrender.cpp	734	w08	972.222168f	kph2cps(35)	ours	particle.Life = frand(0.8f, 1.2f) * 0.44652596f * (speed / 972.222168f > 1.0f ? 1.0f : speed / 972.222168f);
+src/ai/boarderrender.cpp	734	w08	972.222168f	kph2cps(35)	ours	particle.Life = frand(0.8f, 1.2f) * 0.44652596f * (speed / 972.222168f > 1.0f ? 1.0f : speed / 972.222168f);
+src/ai/boarderrender.cpp	1117	w08	277.77777f	kph2cps(10)	both	float share = speed / 277.77777f;
+src/ai/boarderrender.cpp	1214	w08	1666.6666f	kph2cps(60)	ours	float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
+src/ai/boarderrender.cpp	1214	w08	1666.6666f	kph2cps(60)	ours	float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
+src/ai/boarderrender.cpp	1215	w08	1111.1111f	kph2cps(40)	both	float upSpread = spread * 0.35f < 1111.1111f ? spread * 0.35f : 1111.1111f;
+src/ai/boarderrender.cpp	1215	w08	1111.1111f	kph2cps(40)	both	float upSpread = spread * 0.35f < 1111.1111f ? spread * 0.35f : 1111.1111f;
+src/ai/boarderrender.cpp	1598	w08	138.88889f	kph2cps(5)	both	(speed > 138.88889f && (EA::Math::fAbs(width - LastWidth) > 10.0799465f || move * LastDirection < 0.99604887f)
+src/ai/cmpturn.cpp	10	?	138.88889f	kph2cps(5)	both	static const float SpeedTolerance = 138.88889f; // 5 km/h in cm/s (descriptive name)
+src/ai/computer.cpp	186	n1	138.88889f	kph2cps(5)	both	if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 138.88889f) {
+src/ai/computer.cpp	363	n1	27.777777f	kph2cps(1)	ours	*angle = (arg >> 2) * 27.777777f;
+src/ai/computer.cpp	383	n1	27.777777f	kph2cps(1)	ours	*angle = events[i]->Arg * 27.777777f;
+src/ai/computer.cpp	408	n1	0.5235988f	deg2rad(30)	ours	if (size > 0.5235988f && size < 2.6179938f) {
+src/ai/computer.cpp	408	n1	2.6179938f	deg2rad(150)	ours	if (size > 0.5235988f && size < 2.6179938f) {
+src/ai/computer.cpp	532	n1	1.0471976f	deg2rad(60)	ours	if (mTargetID < 0 && EA::Math::fAbs(angle) > 1.0471976f) {
+src/ai/computer.cpp	621	n1	833.3333f	kph2cps(30)	ours	if (~static_cast<t4Vector&>(Velocity) < 833.3333f) {
+src/ai/computer.cpp	638	n1	833.3333f	kph2cps(30)	ours	if (~static_cast<t4Vector&>(Velocity) < 833.3333f) {
+src/ai/motion/wipeoutmotion.cpp	96	p1	694.4444f	kph2cps(25)	ours	float slow = OnGroundSec * 694.4444f + kph2cps(30.0f); // 25 km/h more a second; kph2cps doesn't match
+src/ai/motion/wipeoutmotion.cpp	185	p1	0.34906584f	deg2rad(20)	ours	if (GroundNormal.Vector.Z > 0.34906584f) {
+src/ai/motion/wipeoutmotion.cpp	198	p1	0.34906584f	deg2rad(20)	ours	&& GroundNormal.Vector.Z > 0.34906584f) {
+src/camera/camcontrol.cpp	325	?	0.034906585f	deg2rad(2)	ours	float turnStep = scale * 0.034906585f;
+src/fe/fe3dcharacter.cpp	192	w15	3.1415927f	deg2rad(180)	ours	rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
+src/fe/fe3dcharacter.cpp	192	w15	1.5707964f	deg2rad(90)	ours	rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
+src/fe/fe3dcharacter.cpp	201	w15	1.5707964f	deg2rad(90)	ours	rotate(board, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
+src/fe/fe3dcharacter.cpp	202	w15	1.5707964f	deg2rad(90)	ours	rotate(board, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), 1.5707964f);
+src/fe/fe3dcharacter.cpp	393	w15	0.017453292f	deg2rad(1)	ours	float pitch = Lights.Pitch[i] * 0.017453292f;
+src/fe/fe3dcharacter.cpp	394	w15	0.017453292f	deg2rad(1)	ours	float yaw = Lights.Yaw[i] * 0.017453292f;
+src/main/game.cpp	432	n2	1.3962634f	deg2rad(80)	ours	Views[i].View.HalfFieldOfView = bracket(0.054831136f, shot->FieldOfView * 0.5f, 1.3962634f);
+src/object/lensfx.cpp	214	p2	3.1415927f	deg2rad(180)	ours	float angle = -(x * 3.1415927f * 0.5f);
+src/object/lensfx.cpp	216	p2	3.1415927f	deg2rad(180)	ours	angle += 3.1415927f / 2.0f;
+src/object/lensfx.cpp	257	p2	2.268928f	deg2rad(130)	ours	{ 1.937315f, 0.857143f }, { 1.989675f, 0.238095f }, { 2.268928f, 0.428571f }, { 2.478367f, 0.714286f },
+src/object/lensfx.cpp	260	p2	4.24115f	deg2rad(243)	ours	{ 3.961897f, 0.238095f }, { 4.24115f, 0.428571f }, { 4.450589f, 0.333333f }, { 4.694935f, 0.714286f },
+src/object/lensfx.cpp	261	p2	5.131268f	deg2rad(294)	ours	{ 4.799655f, 0.428571f }, { 5.009095f, 0.666667f }, { 5.131268f, 0.47619f }, { 5.323254f, 0.761905f },
+src/object/lensfx.cpp	261	p2	5.323254f	deg2rad(305)	ours	{ 4.799655f, 0.428571f }, { 5.009095f, 0.666667f }, { 5.131268f, 0.47619f }, { 5.323254f, 0.761905f },
+src/object/lensfx.cpp	262	p2	5.410521f	deg2rad(310)	ssx3	{ 5.410521f, 0.523809f }, { 5.585053f, 0.190476f }, { 5.881759f, 0.761905f }, { 5.969026f, 0.523809f },
+src/object/lensfx.cpp	262	p2	5.969026f	deg2rad(342)	ours	{ 5.410521f, 0.523809f }, { 5.585053f, 0.190476f }, { 5.881759f, 0.761905f }, { 5.969026f, 0.523809f },
+src/object/lensfx.cpp	263	p2	6.143559f	deg2rad(352)	ours	{ 6.143559f, 0.619048f },
+src/object/lensfx.cpp	295	p2	3.1415927f	deg2rad(180)	ours	fSinCos(course->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
+src/object/lensfx.cpp	296	p2	3.1415927f	deg2rad(180)	ours	fSinCos(course->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);
+src/object/lensfx.cpp	377	p2	3.1415927f	deg2rad(180)	ours	angle = EA::Math::fATan(sine / cosine) + 3.1415927f;
+src/object/lensfx.cpp	379	p2	3.1415927f	deg2rad(180)	ours	angle = 3.1415927f / 2.0f;
+src/object/lensfx.cpp	381	p2	3.1415927f	deg2rad(180)	ours	angle = -(3.1415927f / 2.0f);
+src/object/lensfx.cpp	384	p2	6.2831855f	deg2rad(360)	ours	angle += 6.2831855f;
+src/object/rollermodifier.cpp	36	p2	3.14159265f	deg2rad(180)	ours	if (spin > 7.5f * 3.14159265f) {
+src/object/rollermodifier.cpp	37	p2	3.14159265f	deg2rad(180)	ours	float scale = 7.5f * 3.14159265f / spin;
+src/object/scriptnode.cpp	312	p2	27.777777f	kph2cps(1)	ours	if (speed < command->Args[2].Real * 27.777777f) {
+src/sound/bxaudio.cpp	420	n2	3.1415927f	deg2rad(180)	ours	opts->azimuth = EA::Math::floatToInt(EA::Math::fATan2(pos.Vector.X, pos.Vector.Z) * (32768.0f / 3.1415927f));
+src/sound/bxaudio.cpp	423	n2	3.1415927f	deg2rad(180)	ours	(32768.0f / 3.1415927f));

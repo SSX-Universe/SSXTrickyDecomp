@@ -1,0 +1,67 @@
+diff --git a/src/sound/bankmonitor.h b/src/sound/bankmonitor.h
+index a654f841..3a51135e 100644
+--- a/src/sound/bankmonitor.h
++++ b/src/sound/bankmonitor.h
+@@ -3,6 +3,7 @@
+ 
+ #include "common.h"
+ #include "math/vector.h"
++#include "snd_internal.h"
+ #include "sound/monitor.h"
+ 
+ class cController;
+@@ -42,7 +43,14 @@ public:
+     void PitchUpdate(int Pitch);
+     void Fade(float Duration, int Level, bool ResetMonitor);
+     // Descriptive name: Sets the pitch bend of the sound.
+-    void SetPitchBend(int bend); // pitch-bends the sound in mHandle inside a critical section (unnamed)
++    // Pitch-bends the sound in mHandle inside a critical section (unnamed). Inline: retail has it in sound/bxaudio and again
++    // in sound/crowdsys.
++    void SetPitchBend(int bend)
++    {
++        SNDSYS_entercritical();
++        SNDpitchbend(mHandle, bend);
++        SNDSYS_leavecritical();
++    }
+     // Whether callback is the one this instance calls.
+     // Runs the instance's callback, then repositions the sound (the controller is the bank monitor).
+     void Update(cController* Monitor, float Time);
+diff --git a/src/sound/bxaudio.cpp b/src/sound/bxaudio.cpp
+index 32a0bfaf..2de9fd1b 100644
+--- a/src/sound/bxaudio.cpp
++++ b/src/sound/bxaudio.cpp
+@@ -3998,14 +3998,6 @@ tAudioUnknown50::~tAudioUnknown50()
+ INCLUDE_ASM("sound/bxaudio", func_0021E788);
+ 
+ INCLUDE_ASM("sound/bxaudio", SetPitchBend__20cBankMonitorInstancei);
+-#ifdef SKIP_ASM
+-void cBankMonitorInstance::SetPitchBend(int bend)
+-{
+-    SNDSYS_entercritical();
+-    SNDpitchbend(mHandle, bend);
+-    SNDSYS_leavecritical();
+-}
+-#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", func_0021E820__FPv);
+ #ifdef SKIP_ASM
+diff --git a/src/sound/crowdsys.cpp b/src/sound/crowdsys.cpp
+index 75053ccc..ba06d198 100644
+--- a/src/sound/crowdsys.cpp
++++ b/src/sound/crowdsys.cpp
+@@ -786,15 +786,6 @@ INCLUDE_ASM("sound/crowdsys", __tf9cCrowdSys);
+ INCLUDE_ASM("sound/crowdsys", _$_15tCrowdLevelData);
+ 
+ INCLUDE_ASM("sound/crowdsys", func_002215A8__FP20cBankMonitorInstancei);
+-#ifdef SKIP_ASM
+-// The same code as cBankMonitorInstance::SetPitchBend again.
+-void func_002215A8(cBankMonitorInstance* instance, int bend)
+-{
+-    SNDSYS_entercritical();
+-    SNDpitchbend(instance->mHandle, bend);
+-    SNDSYS_leavecritical();
+-}
+-#endif
+ 
+ INCLUDE_ASM("sound/crowdsys", func_002215E8__FPv);
+ 

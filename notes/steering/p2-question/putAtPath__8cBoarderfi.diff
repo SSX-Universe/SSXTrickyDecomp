@@ -1,0 +1,12 @@
+--- a/src/ai/boarder.cpp
++++ b/src/ai/boarder.cpp
+@@ -802,7 +802,8 @@
+     if (avoid) {
+         tNearRider riders[6];
+         int count = 0;
+-        for (int i = 0; i < gGameData.Roster.Count; i++) {
++        tRaceRoster* roster = gGameData.getRoster();
++        for (int i = 0; i < roster->Count; i++) {
+             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
+             if (other != this && ~(other->Position - PathPos) < 1000.0f) {
+                 riders[count].Rider = other;

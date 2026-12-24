@@ -1,0 +1,55 @@
+marker	enum name	state class	class that writes it	file	type name in retail	order
+0xDEADBEF0	kStateMarker_AirMotion	cAirMotionState	cAirMotion	ai/motion/airmotion.cpp	state	fits
+0xDEADBEF1	kStateMarker_AI	cAIState	cAI	ai/ai.cpp	state	fits
+0xDEADBEF2	kStateMarker_AnimFrame	cAnimFrameState	cMeshAnimFrame	object/keyframeanim.cpp	class only	fits
+0xDEADBEF3	kStateMarker_AnimObjectNode	cAnimObjectNodeState	cAnimObjectNode	object/animobject.cpp	state	fits
+0xDEADBEF4	kStateMarker_AnimComboNode	cAnimComboNodeState	cAnimComboNode	object/animobject.cpp	state	DOES NOT FIT: a name between cAnimObjectNodeState and cAnimTexFlipNodeState is expected
+0xDEADBEF5	kStateMarker_AnimTexFlipNode	cAnimTexFlipNodeState	cAnimTexFlipNode	object/animobject.cpp	state	fits
+0xDEADBEF6	kStateMarker_BoarderAnim	cBoarderAnimState	cBoarderAnim	ai/boarderanim.cpp	neither	fits
+0xDEADBEF7	kStateMarker_BoarderSequence	cBoarderSequenceState	cBoarderSequence	ai/boardersequence.cpp	class only	fits
+0xDEADBEF8	kStateMarker_Boarder	cBoarderState	cBoarderHandler	ai/boarder.cpp	state	fits
+0xDEADBEF9	kStateMarker_AirPredictor	cAirPredictorState	cAirPredictor	ai/airpredictor.cpp	neither	DOES NOT FIT: a name between cBoarderState and cBoostNodeState is expected
+0xDEADBEFA	kStateMarker_BoostNode	cBoostNodeState	cBoostNode	object/railmannode.cpp	state	fits
+0xDEADBEFB	kStateMarker_BxSortObjNode	cBxSortObjNodeState	cBxSortObjNode	bx/bxobjnode.cpp	state	fits
+0xDEADBEFC	kStateMarker_BxTypeObjNode	cBxTypeObjNodeState	cBxTypeObjNode	bx/bxobjnode.cpp	state	fits
+0xDEADBEFD	kStateMarker_Computer	cComputerState	cComputer	ai/computer.cpp	state	fits
+0xDEADBEFE	kStateMarker_CounterNode	cCounterNodeState	cCounterNode	object/counternode.cpp	state	fits
+0xDEADBEFF	kStateMarker_CrackedNode	cCrackedNodeState	cCrackedNode	object/railmannode.cpp	state	fits
+0xDEADBF00	kStateMarker_CrowdBoxNode	cCrowdBoxNodeState	cCrowdBoxNode	object/railmannode.cpp	state	fits
+0xDEADBF01	kStateMarker_ScriptNode	cScriptNodeState	cScriptNode	object/scriptnode.cpp	state	DOES NOT FIT: a name between cCrowdBoxNodeState and cFenceNodeState is expected
+0xDEADBF03	kStateMarker_FenceNode	cFenceNodeState	cFenceNode	object/railmannode.cpp	state	fits
+0xDEADBF04	kStateMarker_FlagNode	cFlagNodeState	cFlagNode	object/railmannode.cpp	state	fits
+0xDEADBF05	kStateMarker_RollerNode	cRollerNodeState	cRollerNode	object/railmannode.cpp	state	DOES NOT FIT: a name between cFlagNodeState and cGateAnticipateControlState is expected
+0xDEADBF06	kStateMarker_BumpControl	cBumpControlState	cBumpControl	ai/control/cruisecontrol.cpp	state	DOES NOT FIT: a name between cFlagNodeState and cGateAnticipateControlState is expected
+0xDEADBF07	kStateMarker_CruiseControl	cCruiseControlState	cCruiseControl	ai/control/cruisecontrol.cpp	state	DOES NOT FIT: a name between cFlagNodeState and cGateAnticipateControlState is expected
+0xDEADBF08	kStateMarker_GateAnticipateControl	cGateAnticipateControlState	cGateAnticipateControl	ai/control/gatecontrol.cpp	state	fits
+0xDEADBF09	kStateMarker_GroundMotion	cGroundMotionState	cGroundMotion	ai/motion/groundmotion.cpp	state	fits
+0xDEADBF0A	kStateMarker_FinishLineControl	cFinishLineControlState	cFinishLineControl	ai/control/finishlinecontrol.cpp	state	DOES NOT FIT: a name between cGroundMotionState and cLandNormalControlState is expected
+0xDEADBF0B	kStateMarker_ResetWaitControl	cResetWaitControlState	cResetWaitControl	ai/control/finishlinecontrol.cpp	state	DOES NOT FIT: a name between cGroundMotionState and cLandNormalControlState is expected
+0xDEADBF0C	kStateMarker_LandNormalControl	cLandNormalControlState	cLandNormalControl	ai/control/cruisecontrol.cpp	state	fits
+0xDEADBF0D	kStateMarker_LapBoostNode	cLapBoostNodeState	cLapBoostNode	object/railmannode.cpp	state	fits
+0xDEADBF0F	kStateMarker_NaturalAirControl	cNaturalAirControlState	cNaturalAirControl	ai/control/spincontrol.cpp	state	fits
+0xDEADBF10	kStateMarker_MeshAnimNode	cMeshAnimNodeState	cMeshAnimNode	object/railmannode.cpp	state	DOES NOT FIT: a name between cNaturalAirControlState and cPlayerState is expected
+0xDEADBF11	kStateMarker_Player	cPlayerState	cPlayer	ai/player.cpp	state	fits
+0xDEADBF12	kStateMarker_PrewindControl	cPrewindControlState	cPrewindControl	ai/control/cruisecontrol.cpp	state	fits
+0xDEADBF13	kStateMarker_RailNode	cRailNodeState	cRailNode	object/railmannode.cpp	state	fits
+0xDEADBF14	kStateMarker_RailSlideControl	cRailSlideControlState	cRailSlideControl	ai/control/railslidecontrol.cpp	state	fits
+0xDEADBF15	kStateMarker_RailSlideMotion	cRailSlideMotionState	cRailSlideMotion	ai/motion/railslidemotion.cpp	state	fits
+0xDEADBF16	kStateMarker_RandomBoostNode	cRandomBoostNodeState	cRandomBoostNode	object/railmannode.cpp	state	fits
+0xDEADBF17	kStateMarker_RigidBody	cRigidBodyState	cRigidBody	object/rollermodifier.cpp	state	fits
+0xDEADBF18	kStateMarker_SkelSequence	cSkelSequenceState	cSkelSequence	animation/skelsequence.cpp	state	fits
+0xDEADBF19	kStateMarker_SpinControl	cSpinControlState	cSpinControl	ai/control/spincontrol.cpp	state	fits
+0xDEADBF1A	kStateMarker_SplineCursor	cSplineCursorState	cSplineCursor	object/spline3d.cpp	neither	fits
+0xDEADBF1C	kStateMarker_SplinePathNode	cSplinePathNodeState	cSplinePathNode	object/splinepathnode.cpp	state	fits
+0xDEADBF1D	kStateMarker_TexFlipNode	cTexFlipNodeState	cTexFlipNode	object/railmannode.cpp	state	fits
+0xDEADBF1F	kStateMarker_RiderMetrix	cRiderMetrixState	cRiderMetrix	ai/ridermetrix.cpp	neither	DOES NOT FIT: a name between cTexFlipNodeState and cTrickTriggerNodeState is expected
+0xDEADBF20	kStateMarker_TrickTriggerNode	cTrickTriggerNodeState	cTrickTriggerNode	object/railmannode.cpp	state	fits
+0xDEADBF21	kStateMarker_TimerNode	cTimerNodeState	cTimerNode	object/railmannode.cpp	state	DOES NOT FIT: a name between cTrickTriggerNodeState and cUVScrollNodeState is expected
+0xDEADBF22	kStateMarker_UVScrollNode	cUVScrollNodeState	cUVScrollNode	object/railmannode.cpp	state	fits
+0xDEADBF23	kStateMarker_UVScrollTexFlipNode	cUVScrollTexFlipNodeState	cUVScrollTexFlipNode	object/railmannode.cpp	state	fits
+0xDEADBF24	kStateMarker_WipeOutMotion	cWipeoutMotionState	cWipeOutMotion	ai/motion/wipeoutmotion.cpp	state	fits
+0xDEADBF25	kStateMarker_WipeOutRecoverMotion	cWipeOutRecoverMotionState	cWipeOutRecoverMotion	ai/motion/wipeoutmotion.cpp	state	fits
+0xDEADBF26	kStateMarker_ZBoostNode	cZBoostNodeState	cZBoostNode	object/railmannode.cpp	state	fits
+0xDEADBF28	kStateMarker_CollideEmitterNode	cCollideEmitterNodeState	cCollideEmitterNode	object/railmannode.cpp	state	added behind the end
+0xDEADBF29	kStateMarker_TubeEndBoostNode	cTubeEndBoostNodeState	cTubeEndBoostNode	object/railmannode.cpp	state	added behind the end
+# cAirPredictor and cRiderMetrix keep the names from SSX 3, though the order speaks against them (coordinator, 2026-12-24).

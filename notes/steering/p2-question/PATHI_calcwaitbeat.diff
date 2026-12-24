@@ -1,0 +1,18 @@
+--- a/src/lib/path/pathfinder.c
++++ b/src/lib/path/pathfinder.c
+@@ -532,6 +532,7 @@
+     int targetBeat;
+     PATHTRACK* targetTrack;
+     signed char sync;
++    int beats;
+ 
+     *wait = 0;
+     if (pfstate->MasterTrack < 0) {
+@@ -566,6 +567,7 @@
+         }
+         position = record.Duration - left;
+     }
++    beats = position / beat;
+     targetTrack = pfstate->Tracks[target->Track];
+     sync = node->Sync;
+     position += targetTrack->Latency;

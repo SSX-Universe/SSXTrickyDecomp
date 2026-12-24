@@ -1,0 +1,27 @@
+--- a/src/ui/overlayman.cpp
++++ b/src/ui/overlayman.cpp
+@@ -3209,12 +3209,12 @@
+ // 84.9%, see doc/problematic_functions.md
+ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
+ {
++    tRaceRoster* roster = gGameData.getRoster();
++    tRaceResults* results = gGameData.getResults();
+     int group = rider->Unknown04;
+     int first = line;
+     int entry = gGameData.findEntry(rider->Unknown00);
+-    int index = gGameData.Roster.Entries[entry].Index;
+-    tRaceResults* results = &gGameData.Unknown3264;
+-    tRiderResult* stats = &results->Records[index];
++    tRiderResult* stats = results->getRecord(roster->Entries[entry].Index);
+     setColumnText(group, line++, appText(0xDE6));
+     setColumnText(group, line++, appText(0x1F8));
+     setColumnText(group, line++, appText(0x202));
+@@ -3243,7 +3243,7 @@
+     formatRaceTime(EA::Math::floatToInt(stats->Unknown54 * 100.0f), getColumnText(group, line++));
+     formatRaceTime(EA::Math::floatToInt(stats->Unknown58 * 100.0f), getColumnText(group, line++));
+     setColumnText(group, line++, "");
+-    formatRaceTime(gGameData.Unknown3264.Unknown18[gGameData.Roster.Entries[entry].Index],
++    formatRaceTime(gGameData.getResults()->Unknown18[roster->Entries[entry].Index],
+         getColumnText(group, line++));
+     return line;
+ }

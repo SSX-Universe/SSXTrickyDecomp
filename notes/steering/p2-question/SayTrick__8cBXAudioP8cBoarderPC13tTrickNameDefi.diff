@@ -1,0 +1,15 @@
+--- a/src/sound/ssxSpeech.cpp
++++ b/src/sound/ssxSpeech.cpp
+@@ -982,7 +982,11 @@
+             kind--;
+         }
+         if (ShouldSay(this, kind)) {
+-            func_0022E8F8(4, 2, 2, points < 4000 ? 1 : 2);
++            int a = 4;
++            int b = 2;
++            int c = 2;
++            int d = points < 4000 ? 1 : 2;
++            func_0022E8F8(a, b, c, d);
+             if (Unknown6E00 == 0) {
+                 int mask24 = 0;
+                 int mask10 = 0;

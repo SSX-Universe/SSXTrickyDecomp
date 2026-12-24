@@ -1,0 +1,14 @@
+--- a/src/camera/bxcamera.cpp
++++ b/src/camera/bxcamera.cpp
+@@ -230,8 +230,9 @@
+ // 71.7%, see doc/problematic_functions.md
+ const tCamShot* cBxCamera::getSharedShot()
+ {
+-    if (D_00337774 && this != &D_003368B0) {
+-        return D_003368B0.getSharedShot();
++    cBxCamera* replay = &D_003368B0;
++    if (D_00337774 && this != replay) {
++        return replay->getSharedShot();
+     }
+     return &Shot;
+ }

@@ -1,0 +1,73 @@
+offset or address	old name	new name	id	proof
+0x20	Unknown20	NumCheckpoints	w08	descriptive; the checkpoints passed in a showoff
+0x28	Unknown28	NextUberTrick	w08	descriptive; which of four uber tricks the display offers
+0x34	Unknown34	GoodReactionAmount	w08	descriptive; how good the reason was
+0x100	Unknown100	CheckID	w08	SSX 3 name; the rider whose distance sets this one's speed, -1 for none (SSX 3 name)
+0x128	Unknown128	HasGivenUpAnger	w08	descriptive; the anger has cooled without contact
+0x138	Unknown138	TrickBoostSec	w08	SSX 3 name; the seconds left of faster spins (SSX 3 name)
+0x13C	Unknown13C	HasTrickBoost	w08	descriptive; until the rider lands; the hands glow
+0x164	Unknown164	ForwardDistance	w08	descriptive; drives the steps of a rider without a board
+0x168	Unknown168	WalkTurn	w08	descriptive; how far the body is turned from the way ahead
+0x1C8	Unknown1C8	LaunchAmount	w08	descriptive; the crouch a jump starts from, or the speed out of the gate
+0x1E0	Unknown1E0	PunchAngle	w08	descriptive; see its uses
+0x1E4	Unknown1E4	CurGrab	w08	descriptive; the grab, kIS_NoGrab for none
+0x1E8	Unknown1E8	TweakState	w08	descriptive; a tTweakState
+0x1EC	Unknown1EC	GrabHoldTicks	w08	descriptive; how long the hand has been on the board
+0x1F0	Unknown1F0	AirCycle	w08	descriptive; the place in the air's cycle animation
+0x244	Unknown244	LeanOffset	w08	descriptive; how far the lean moves the board aside
+0x250	Unknown250	BoostPulse	w08	descriptive; rises when the boost starts, and falls again;
+0x25C	Unknown25C	BoostPulseHold	w08	descriptive; how long it stays up. Nothing reads them
+0x284	Unknown284	RailBoardTolScale	w08	SSX 3 name; SSX 3's name: 1 catches a rail from the furthest
+0x2B0	Unknown2B0	DownHill	w08	SSX 3 name; SSX 3's name
+0x304	Unknown304	IsResetFree	w08	descriptive; the next reset costs no boost
+0x308	Unknown308	RideHeight	w08	descriptive; how high the rider is over the surface now
+0x30C	Unknown30C	GroundAmount	w08	descriptive; slowly goes to 1 on the ground and to 0 off it
+0x310	Unknown310	WipeoutSurfaceType	w08	descriptive; the surface the wipeout began on
+0x37C	Unknown37C	LapDistanceLeft	w08	descriptive; the distance left at the lap's line
+0x3D0	Unknown3D0	FootRotation0	w08	descriptive; how the feet stand on the board
+0x3F4	Unknown3F4	FootRotation1	w08	descriptive; 
+0x430	Unknown430	GroundHint	w08	descriptive; the patch the rider was on, for the next test
+0x448	Unknown448	Opacity	w08	descriptive; see its uses
+0x450	Unknown450	StartPos	w08	descriptive; see its uses
+0x470	Unknown470	SphereTree	w08	SSX 3 name; SSX 3's name
+0x6E0	Unknown6E0	BoxCorners	w08	descriptive; the corners of BroadPhaseBox
+0x788	Unknown788	SoundMotionState	w08	descriptive; 
+0x790	Unknown790	GlideSurface	w08	descriptive; 
+0x794	Unknown794	CarveSurface	w08	descriptive; 
+0x4838	Unknown4838	Textures	w08	descriptive; see its uses
+0x5760	Unknown5760	BoardCorners	w08	descriptive; see its uses
+0x5AE0	Unknown5AE0	Handler	w08	descriptive; this rider as the whole object
+0x5AE4	Unknown5AE4	BoardSoundsMuted	w08	descriptive; no board sounds during a wipeout
+0x5AEC	Unknown5AEC	WipeoutSlideVol	w08	descriptive; 
+0x5AF0	Unknown5AF0	BoardSoundSteps	w08	descriptive; while the board sounds come back
+0x00116A18	func_00116A18	dropModel	w08	descriptive; drops the model, and the animations if asked
+0x00116A88	func_00116A88	createModelBanks	w08	descriptive; makes the banks the model is loaded into, smaller ones if asked
+0x00118C08	func_00118C08	chooseResetPath	w08	descriptive; takes the reset path nearest to a point ahead of the rider
+0x0011D3D8	func_0011D3D8	chooseBasicGrab	w08	descriptive; picks one of the rider's first four grabs at random
+0x0011D9E0	func_0011D9E0	hasReacted	w08	descriptive; whether the rider is past the finish and through with the reaction to it
+0x0011E910	limitSpeedBoost	extendSpeedBoost	w08	descriptive; takes the longer of the two times
+0x0011E930	func_0011E930	extendTrickBoost	w08	descriptive; sets TrickBoostSec
+0x0011E958	func_0011E958	addShowoffBoost	w08	descriptive; fills the boost bar by an amount, in a showoff only
+0x0011F430	func_0011F430	hasAllUberTricks	w08	descriptive; whether the rider has done six uber tricks, after which the boost never ends
+0x0011F440	func_0011F440	setBoardSoundsMuted	w08	descriptive; turns the board's sounds off for a wipeout, or on again
+0x0011F468	func_0011F468	takeBoardSoundStep	w08	descriptive; counts down the ticks in which the board's sounds come back, and gives what was left
+0x0011F488	func_0011F488	isHoldingTrick	w08	descriptive; whether a grab is held, or an uber trick is half done
+0x00122CE0	func_00122CE0	isLandableSurface	w08	descriptive; its one line of code
+0x00122D38	func_00122D38	getWipeoutSlideVol	w08	descriptive; its one line of code
+0x00122D40	func_00122D40	setWipeoutSlideVol	w08	descriptive; its one line of code
+0x00122D48	func_00122D48	getWipeoutSlideHandle	w08	descriptive; its one line of code
+0x00122D50	func_00122D50	setWipeoutSlideHandle	w08	descriptive; its one line of code
+0x00122D58	func_00122D58	getBoardSoundsMuted	w08	descriptive; its one line of code
+0x00122D98	func_00122D98	getRaisedDirection	w08	descriptive; its one line of code
+0x00122E48	func_00122E48	getDriver	w08	descriptive; its one line of code
+0x00126540	func_00126540	reactToCollision	w08	SSX 3 name
+0x00127918	func_00127918	playPunchAnim	w08	descriptive; plays the punch that fits the direction (x, y)
+0x00127D08	func_00127D08	playLandBobble	w08	descriptive; plays the wobble of the arms after a landing
+0x00128470	func_00128470	leaveGround	w08	descriptive; puts the rider in the air: with the spin of a jump, or in a natural air
+0x00128A18	func_00128A18	getDownHill	w08	descriptive; fills DownHill
+0x00129500	func_00129500	updateLeanOffset	w08	descriptive; moves the board to the side the rider leans to, and follows the ground's normal
+0x00129628	func_00129628	updateSkeleton	w08	SSX 3 name
+0x0012AE18	func_0012AE18	poseBoard	w08	descriptive; places the board and turns it to the ground; the amount isn't used
+0x0012BEE0	func_0012BEE0	endRailslide	w08	descriptive; ends a slide on a rail and turns the rider the way they left it
+0x28C	Unknown29C	SurfaceChanged	p1	descriptive; updateGround and cAirMotion::resolve set it to 0x80000001 when SurfaceType changes; nothing reads it
+0x00122D70	func_00122D70	endHighlight	p1	descriptive; empty for cBoarder, cPlayer ends the highlight that is running (cHighlight manager end())

@@ -1,0 +1,284 @@
+# old	new	kind (d = descriptive)	what it is
+D_00335730	gManualCamera	d	the camera whose place the "manual target" mode takes
+D_003365F0	gpManualCamera	d	points at gManualCamera
+D_003365F4	gBlackFrames	d	how many frames the view stays black
+D_003365F8	gFadeRunning	d	whether the view's fade runs
+D_003365FC	gFadeTime	d	how long the view's fade has run
+D_00336608	kCameraModeNames	d	the camera of each camera mode
+D_00336688	gpTrackCameraFile	d	the camera data of the current track
+D_00336690	gpCommonCameraFile	d	the camera data that all tracks share
+D_00336698	gpCameraScriptsFile	d	the camera scripts
+D_003368A0	gReplayCameraMode	d	the mode of the replay camera
+D_003368B0	gReplayCamera	d	the replay camera
+D_00337770	gReplayCameraRider	d	the rider that the replay camera follows
+D_00337774	gReplayCameraOn	d	whether the replay camera is on
+D_0033777C	gCameraFilesPending	d	whether the camera files must be loaded
+D_00337780	gNumPlayerCameras	d	how many cameras gPlayerCameras has
+D_00337788	gPlayerCameras	d	the players' cameras
+D_003352A4	gRidersWalk	d	whether the riders walk without a board; nothing sets it
+D_00337C5C	gRenderAfterUpdates	d	whether a frame is drawn once after its updates, and not after each of them
+D_0033EFD8	gSaveTooBigPressed	d	Set when the message that the save is too big was left
+D_00343130	gpSndAbortHook	d	the PATH library's abort message function
+D_00343134	gpSndPrintHook	d	the PATH library's print function
+D_0034313C	gpSndUpdateHook	d	the PATH library's update, which SND_update runs
+D_003470B8	kCharacterOrder	d	the character at each place of the selection screen
+D_003A8AF0	kFrontEndVenueOrder	d	the venue at each place of the front end's lists
+D_00347200	gCharacterAnimVariant	d	which of two animations a chosen character plays, the other one each time
+D_00348028	gMemCardPromptShown	d	whether the memory card screen shows its choices
+D_00346F60	kSpecularMaps	d	two reflection textures for each course
+D_003A7B58	kPolyModelExtension	d	the extension of the course's polygon model files
+D_0031DF38	kLessonInputFormat	d	the path of a lesson's recorded input
+D_0031DF58	kLessonArchiveFormat	d	the path of a rider's lesson archive
+D_0031DF70	kTrickBookTextureFormat	d	the path of a page of a rider's trick book
+D_00337E60	kWideBackslash	d	a backslash as a wide string; nothing refers to it
+D_00337E68	kWideEmptyString	d	the empty wide string; nothing refers to it
+D_0031CAC0	gVu0ProgramChainA	d	the DMA chain with VU0's first microprograms
+D_0031D1D0	gVu0ProgramChainB	d	the DMA chain with VU0's second microprograms
+D_003BBA6C	gFrameWidth	d	the width of the display mode's frame
+D_003BBA70	gFrameHeight	d	the height of the display mode's frame
+D_003BB928	gCustomDecoder	d	an optional decoder for the packed types 0x1E and 0x9E
+D_003BB94C	hostroot	SSX 3	-
+D_003BB958	gFileAlloc	d	the file library's allocator
+D_003BB95C	gFileFree	d	what the file library frees its blocks with
+D_003BB960	gUnusedEntrySize	d	takes the sizes that the callers of BIG_locateentry have no use for
+D_003BB98C	gDefaultBlockName	d	the name of a block that is allocated without one
+D_003BB9B0	gAbortMessage	d	a message to report instead of the caller's, or 0
+D_003BBA3C	gSystemTasksReady	d	set once the task table is cleared
+D_003BBA48	threadmutex	SSX 3	-
+D_003BBB2C	gStreamRequestIds	d	counts the ids of the stream requests, in steps of 0x100
+D_003CDF68	AIPathMagenta	d	a colour the file makes, unused here
+D_003CDF58	AIPathPurple	d	a colour the file makes, unused here
+D_003CDF48	AIPathBlue	d	a colour the file makes, unused here
+D_003CDF38	AIPathDarkBlue	d	a colour the file makes, unused here
+D_003CDFA8	EventPathMagenta	d	a colour the file makes, unused here
+D_003CDF98	EventPathPurple	d	a colour the file makes, unused here
+D_003CDF88	EventPathBlue	d	a colour the file makes, unused here
+D_003CDF78	EventPathDarkBlue	d	a colour the file makes, unused here
+D_003CE228	BasePathMagenta	d	a colour the file makes, unused here
+D_003CE218	BasePathPurple	d	a colour the file makes, unused here
+D_003CE208	BasePathBlue	d	a colour the file makes, unused here
+D_003CE1F8	BasePathDarkBlue	d	a colour the file makes, unused here
+D_003CE268	PathSysMagenta	d	a colour the file makes, unused here
+D_003CE258	PathSysPurple	d	a colour the file makes, unused here
+D_003CE248	PathSysBlue	d	a colour the file makes, unused here
+D_003CE238	PathSysDarkBlue	d	a colour the file makes, unused here
+kBoardModelFiles	kSuitTextureFilenames	d	-
+func_00173A60	restartActiveView	d	starts the view anew, of the replay camera when it is on
+func_00174C58	finishShot	d	takes the near plane of the camera and moves the fade on
+func_00175E50	isScriptPlaying	d	whether a script holds the camera
+func_001776F0	setEyesView	d	goes to the view through the rider's eyes, or back to the mode before it
+func_00177758	startShake	d	shakes the camera for a time, by a part of its distance
+func_001782A8	addPlayerCamera	d	adds a player's camera to the ones that are updated
+func_001782D0	loadPendingCameraFiles	d	loads the camera files if they are still to be loaded
+func_0016E8F0	setShake	d	sets how long and how strongly the camera shakes
+func_001065C8	isFinishWaitOver	d	whether the rider has stood behind the finish line for four seconds
+func_001065F0	isReactionDone	d	whether the rider's reaction to the result is over
+func_0011D998	hasFinishedWaiting	d	whether the rider has finished and stood behind the line for four seconds
+func_0014C2A8	markTrickDone	d	notes that the lesson's trick was done
+func_0014D930	onFinishLine	d	notes that the rider crossed the finish line
+func_0014EF00	isOnLastPage	d	whether the trick book shows its last page
+func_0014EF60	getSelectedTrick	d	the number of the lesson's trick
+func_0014EF68	isTrickDone	d	whether the lesson's trick was done
+func_0014F5F0	setColour	d	sets the colour from its four parts
+func_0018DF60	setColour	d	sets the colour and its alpha
+func_0016B1D0	getBoardTextureId	d	the texture file of a rider's board
+func_0016B1F8	getSuitTextureId	d	the suit and boot texture files of a rider's outfit
+func_0016B220	getBodyModelId	d	the body model file of a rider's outfit
+func_0016B248	getHeadTextureId	d	the head texture files of a rider's outfit
+func_0016B270	getHeadModelId	d	the head model file of a rider's outfit
+func_00164AC8	getSlotBoardTextureId	d	the texture file of the board that a player chose
+func_00164B10	getSlotBoardTextureId	d	the texture file of another board of a player's rider
+func_00164B60	getSlotSuitTextureId	d	the suit texture files of the outfit that a player chose
+func_00164BA8	getSlotSuitTextureId	d	the suit texture files of another outfit of a player's rider
+func_00164BF8	getSlotBodyModelId	d	the body model file of the outfit that a player chose
+func_00164C40	getSlotBodyModelId	d	the body model file of another outfit of a player's rider
+func_00164C90	getSlotHeadTextureId	d	the head texture files of the outfit that a player chose
+func_00164CD8	getSlotHeadTextureId	d	the head texture files of another outfit of a player's rider
+func_00164D28	getSlotHeadModelId	d	the head model file of the outfit that a player chose
+func_00164D70	getSlotHeadModelId	d	the head model file of another outfit of a player's rider
+func_0016B8E0	getVenueHelpTextId	d	the help text of a venue that is open
+func_0016B860	getLockedVenueTextId	d	the help text of a venue that isn't open yet
+func_00222FE8	loadSlotBank	d	loads a bank file for a slot and returns its handle
+func_002231A8	PATHI_memsize	SSX 3	-
+func_002231D8	PATHI_createplayer	SSX 3	-
+func_002234E0	pathxSND_canqueue	d	whether a slot can take another request
+func_00223780	pathxSND_getposition	d	how much of a slot's request was played and how much is left, in ms
+func_00223B70	pathxSND_setvolume	d	would set a slot's volume; does nothing
+func_00224470	sendUrgentEvent	d	sends an event with priority 1 to the stream's tracks
+func_00225380	sendUrgentEvent	d	sends an event with priority 1 to the song
+func_002246A8	pickPhraseOffset	d	picks where in the bank a phrase starts
+func_00225A90	playTitleMusic	d	goes to the title screen's part of the music
+func_00225AC8	playModeSelectMusic	d	goes to the part of the music for the choice of the mode
+func_00225B10	playCharacterMusic	d	goes to the part of the music for the character screens
+func_00225B58	playEventMusic	d	goes to the part of the music for the event and venue screens
+func_00225BA0	playOptionsMusic	d	goes to the options' part of the music
+func_00225BE8	playDVDContentMusic	d	goes to the part of the music for the DVD content
+func_00271430	playTitleMusic	d	resumes the music with the title screen's part
+func_00271428	playModeSelectMusic	d	goes to the part of the music for the choice of the mode
+func_00271420	playCharacterMusic	d	goes to the part of the music for the character screens
+func_00271418	playEventMusic	d	goes to the part of the music for the event and venue screens
+func_00271410	playOptionsMusic	d	goes to the options' part of the music
+func_00271408	playDVDContentMusic	d	goes to the part of the music for the DVD content
+func_002714B0	sayCharacterName	d	says the line of a character
+func_002714A0	sayVenueName	d	says the line of a venue
+func_002713F8	playPanelCloseSound	d	plays the sound of the panels that close
+func_002713F0	playPanelOpenSound	d	plays the sound of the panels that open
+func_00261B38	showCharactersAround	d	shows the five characters around the chosen one
+func_00261EE0	sayCharacter	d	says the line of a character
+func_00261F20	sayCustomBodyLine	d	says the line of the choice of the body
+func_00261F60	sayCustomBoardLine	d	says the line of the choice of the board
+func_00261FA0	sayRiderProfileLine	d	says the line of the rider's profile
+func_00261FE0	sayTrickBookLine	d	says the line of the trick book
+func_00262020	sayUserNameLine	d	says the line of the user's name
+func_002620E0	sayFreerideLine	d	says the line of the free ride
+func_00262060	sayRaceLine	d	says the line of the race
+func_002620A0	sayShowoffLine	d	says the line of the showoff
+func_00262120	sayLessonLine	d	says the line of the lessons
+func_00262160	sayTimedRaceLine	d	says the line of the timed race
+func_002621A0	enterCharacterSelect	d	says the line of the character select and starts its music
+func_00262228	enterCharacterAccept	d	starts the music of the character screens
+func_00262260	enterCharacterModify	d	says the line of the character's menu and starts its music
+func_002622C8	enterCustomBoard	d	starts the music of the character screens
+func_00262300	enterCustomBody	d	starts the music of the character screens
+func_00262338	enterDifficultySelect	d	says the line of the difficulty and starts the event music
+func_00262388	enterEventSelect	d	says the line of the events and starts their music
+func_002623D8	enterModeSelect	d	moves the camera to the choice of the mode
+func_002623F0	enterNumPlayers	d	ends the title and says the line of the number of players
+func_00262438	enterTitle	d	moves the camera to the title and starts its music
+func_002624B8	enterVenueSelect	d	says the line of the venues and starts the event music
+func_00262508	enterDVDContent	d	says the line of the DVD content
+func_00262608	enterOptions	d	says the line of the options and starts their music
+func_002627B0	saySoundOptionsLine	d	says the line of the sound options
+func_00262670	sayControllerOptionsLine	d	says the line of the controller options
+func_002626F0	sayGameOptionsLine	d	says the line of the game options
+func_002626B0	sayCreditsLine	d	says the line of the credits
+func_002627F0	showPracticeMode	d	says the line of the practice and opens its scene
+func_00262840	showSingleEventMode	d	says the line of the single event and opens its scene
+func_00262890	showWorldCircuitMode	d	says the line of the world circuit and opens its scene
+func_002628E0	sayOnePlayerLine	d	says the line of one player
+func_00262920	sayTwoPlayersLine	d	says the line of two players
+func_00262A68	leaveTitle	d	moves the camera from the title to the choice of the mode
+func_00262AD0	openCharacterSelect	d	resets the chosen characters and moves the camera to them
+func_00262CD8	stopTitle	d	ends the title's scene and starts the music for the choice of the mode
+func_00262D48	playTitleMusic	d	starts the title's music
+func_00262F48	playEventMusic	d	starts the music of the events and venues
+func_002631B0	sayEasyLine	d	says the line of the lowest difficulty
+func_002631F0	sayMediumLine	d	says the line of the middle difficulty
+func_00263230	sayHardLine	d	says the line of the highest difficulty
+func_00263270	resetCharacter	d	goes back to the character that is chosen at first
+func_00265758	getNextAnimVariant	d	which of four animations the chosen character plays next
+func_002657A8	startRace	d	sets the roster up for the chosen mode and ends the front end
+func_00265C10	setChosenCharacter	d	keeps the character that a player chose
+func_002049B0	scaleTrackVertices	d	scales the vertices of a track's packet
+func_00207198	setupParts	d	gives each part its skeleton and matrices
+func_00208010	drawFullDetail	d	blends the bones' matrices and draws the most detailed model
+func_00201118	addPart	d	adds a part to the model by its name, if there are both
+func_00201788	setWaitForDrawing	d	sets whether to wait for the drawing before a rider's models change
+func_00201A38	setForFrontEnd	d	everything in one level of detail
+func_00201A98	setForRace	d	everything in all levels of detail
+func_00201C10	setArchives	d	sets the archives that the files come from
+func_002CE3A8	resetAbortHandler	d	makes SYSTEM_abortmessage the abort handler again
+func_002CE3B8	setAbortMessage	d	sets the message to report instead of the caller's
+func_002CEE88	freeEndedStack	d	frees the stack of the thread that ended
+func_002CF068	wakeSleepers	d	wakes the threads whose sleep is over
+func_002CF3C0	createSemaphore	d	creates a semaphore that starts at 0
+func_002CF3E8	deleteSemaphore	d	deletes a semaphore
+func_002CF408	signalSemaphore	d	signals a semaphore
+func_002CF428	waitSemaphore	d	waits for a semaphore
+func_002CF448	pollSemaphore	d	polls a semaphore
+func_002CF468	createThreadLock	d	creates a semaphore for use as a mutex
+func_002CF4B0	deleteThreadLock	d	deletes the semaphore of a mutex
+func_002CF4D0	takeThreadLock	d	takes a mutex; its owner may take it again
+func_002CF550	releaseThreadLock	d	releases one lock of a mutex
+func_002CF598	addTimerCallback	d	adds a function that the timer interrupt calls
+func_002CF608	removeTimerCallback	d	removes a function that the timer interrupt calls
+D_00348024	kBoardPanelBottom	d	where the panel of the board screen ends
+func_0014C2B8	onWrongTrick	d	called when another trick than the lesson's was done; does nothing
+func_0022E6A8	addTrickNameEvent	d	queues the name of a trick, by its parts
+func_0022E778	addLateGrabEvent	d	queues the late grab of a trick
+func_0022E9B8	addRoundEvent	d	queues the round an event is in
+func_0022EB30	addPunchEvent	d	queues the line for a rider who is hit by another
+func_0022EBB8	addWipeoutEvent	d	queues the line for a wipeout
+func_0022EC40	addBigJumpEvent	d	queues the line for a big jump
+func_0022ECE0	addTurboDenyEvent	d	queues the line for a boost that is refused
+func_0022ED30	addCheckpointEvent	d	queues the line for a checkpoint
+func_0022EDC8	addTenSecondsLeftEvent	d	queues the line for the last ten seconds
+func_0022EE00	addTimeUpEvent	d	queues the line for the end of the time
+func_0022EE38	addTurboUseEvent	d	queues the line for a boost
+func_0022EF28	addRankingEvent	d	queues a change of the ranking
+func_0022EFA0	addEventIntroEvent	d	queues the introduction of an event
+func_0022F068	addUberStartEvent	d	queues the line for a full boost bar
+func_0022F0A0	addUberTrickEvent	d	queues the line for an uber trick that is landed
+func_0022F128	addRiderAngryEvent	d	queues the line for a rider who gets angry
+func_0022F160	addRiderCollisionEvent	d	queues the line for riders who collide
+func_0022F200	addFinishLineEvent	d	queues the line for the finish line
+func_0022F330	addRiderToRiderEvent	d	queues what a rider says to another
+func_0022F390	addAngryPassingEvent	d	queues what a rider says who passes one he is angry at
+func_0022F3F0	addPassingEvent	d	queues what a rider says who passes another
+func_0022F450	addAngryPassedEvent	d	queues what a rider says who is passed by one he is angry at
+func_0022F4B0	addPassedEvent	d	queues what a rider says who is passed by another
+func_0022F780	addGoodReactionEvent	d	queues a rider's good reaction
+func_0022F7D0	addGreatReactionEvent	d	queues a rider's good reaction, of 0.65 and more
+func_0022F820	addBadReactionEvent	d	queues a rider's bad reaction
+func_0022FA30	addBumpEvent	d	queues what a rider says at a bump
+func_0022FD00	addScriptLineEvent	d	queues a line that a script asks for
+func_0022FDA8	addNarratorLine1000Event	d	queues a line of the narrator, of the numbers from 1000
+func_0022FE08	addNarratorLine3000Event	d	queues a line of the narrator, of the numbers from 3000
+func_0022FE68	addNarratorLine2000Event	d	queues a line of the narrator, of the numbers from 2000
+func_0022FEC8	addNarratorLine4000Event	d	queues a line of the narrator, of the numbers from 4000
+func_0022FF28	addRelationsEvent	d	queues whom a rider likes or dislikes
+func_0022FFB0	addRaceResultEvent	d	queues the place in a race
+func_002300C8	addRaceMedalEvent	d	queues the medal of a race
+func_002301C8	addNewRecordEvent	d	queues a new record
+func_002302C8	addTrackUnlockedEvent	d	queues a track that is now open
+func_00230388	addLessonLineEvent	d	queues a line of a lesson
+func_00230400	addPointDistributionEvent	d	queues a line on the points to give out
+func_00230500	addShowoffResultEvent	d	queues the result of a showoff
+func_00230660	addNarratorLine6000Event	d	queues a line of the narrator, of the numbers from 6000
+func_002306C0	addOpponentMoodEvent	d	queues how the opponents feel about the player
+func_00233448	SayUberTrick	d	says the line for an uber trick that is landed
+func_002337C8	SayUberStart	d	says the line for a full boost bar
+func_00233AB0	SetRankingBits	d	sets the bits for a change from the ranking previous to current
+func_00233B70	GetRankSpeechParm	d	the speech parameter for a rider's rank
+func_00233BA0	SayRankingChange	d	says the player's change of the ranking
+func_00233CB8	SayPunch	d	says the line for a rider who is hit by another
+func_00233E78	SayTurboDeny	d	says the line for a boost that is refused
+func_00233EE0	SayCheckpoint	d	counts the rider's checkpoints and says the line for one
+func_002128D8	PlayPanelClose	d	the sound of a panel that closes
+func_00212960	PlayPanelOpen	d	the sound of a panel that opens
+func_00214DD0	PlayTextTyping	d	the sound of a text that is typed out
+func_00214428	PlayReplayPanelMove	d	the sound of the replay panel's move
+func_00214650	PlayReplayCameraChange	d	the sound for the replay's next camera
+func_0021A210	PlayPointsCount	d	the tick of the points that count up
+func_0021C5F0	ScaleByRatio	d	a times c over b
+func_0021C610	StartUberBeat	d	starts to follow the beat, for a full boost bar
+func_0021C6C0	StopUberBeat	d	stops to follow the beat
+func_0021C6D0	UpdateUberBeat	d	ends the beat and plays the sounds when the uber state runs out or its trick is landed
+func_0021D0B0	RequestTunnelAmbience	d	asks for the ambience of a kind of tunnel, which StartTunnelAmbience starts
+func_0021DDC0	PlayUberEnding	d	the sound of the last seconds of the uber state
+func_0021DFE8	PlayUberExpired	d	the sound of an uber state that has run out
+func_0021E248	PlayUberLanded	d	the sound of an uber trick that is landed
+func_001A89B0	startPanelMove	d	sets how the panel comes in
+func_001A8AD8	startTextMove	d	sets how the text comes in
+func_001A8B70	startTitleMove	d	sets how the title comes in
+func_001A8C50	updatePanelMove	d	moves and fades the panel on
+func_001A8E10	updateTextMove	d	moves and fades the text on
+func_001A8F28	updateTitleMove	d	moves the title on
+func_001A8638	playPointSound	d	the sound of a point that is moved
+func_001A8678	playRefusedSound	d	the sound of a point that can't be moved
+func_00213B38	PlayPointMove	d	the sound of a point that is moved
+func_002141D0	PlayPointRefused	d	the sound of a point that can't be moved
+func_001AF950	setupCircuitRaceResults	d	the results page of a circuit's race
+func_001B0188	setupRaceResults	d	the results page of a single race
+func_001B07F8	setupTimedRaceResults	d	the results page of a timed race
+func_001B0BB8	setupShowoffResults	d	the results page of a showoff
+func_001B16F0	setupFreerideResults	d	the results page of a freeride
+func_001B1AA8	setupLessonResults	d	the results page of a lesson
+func_001B0998	setShowoffStats	d	writes a rider's figures in a showoff, returns the number of columns
+func_001B1278	setFreerideStats	d	writes a rider's figures in a freeride, returns the number of columns
+func_001B4250	setupNextRace	d	the page before a race
+func_001B44C0	setupNextShowoff	d	the page before a showoff
+func_001B4890	setupNextTimedRace	d	the page before a timed race
+func_001BE848	getTrickInfo	d	the trick info of the menu
+func_00113A88	updateEyesView	d	goes to the view through the rider's eyes while its button is held
+func_00167DA0	getBaseOpinion	d	the opinion one rider starts with of another, its lowest value

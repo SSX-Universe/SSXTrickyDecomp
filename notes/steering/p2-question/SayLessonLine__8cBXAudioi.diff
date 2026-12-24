@@ -1,0 +1,12 @@
+--- a/src/sound/ssxSpeech.cpp
++++ b/src/sound/ssxSpeech.cpp
+@@ -453,7 +453,8 @@
+             event |= 0x40;
+             break;
+         }
+-        func_00230388(event, GetSpeechLanguageMask(this), 1);
++        const int which = 1;
++        func_00230388(event, GetSpeechLanguageMask(this), which);
+         SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
+     }
+ }

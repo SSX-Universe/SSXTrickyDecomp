@@ -1,0 +1,292 @@
+From f340af1e42efe9c03a4699650352a2c065a14fc2 Mon Sep 17 00:00:00 2001
+From: GlitcherOG <54088472+GlitcherOG@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 15:45:55 +1100
+Subject: [PATCH] Add cCircBuffer's inlines and Calc3DPos, with the cBXAudio
+ functions that need them
+
+For sound/asyncsys.h and sound/bankmonitor.h (w08). cCircBuffer's inlines and Calc3DPos have SSX 3's names. SSXAUDIO_Init,
+the four PlayHistory functions and the static initialiser match; cBXAudio's constructor is a partial.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/sound/asyncsys.h    |  41 +++++++++++
+ src/sound/bankmonitor.h |   3 +-
+ src/sound/bxaudio.cpp   | 148 ++++++++++++++++++++++++++++++++++++++++
+ src/sound/bxaudio.h     |   1 +
+ 4 files changed, 192 insertions(+), 1 deletion(-)
+
+diff --git a/src/sound/asyncsys.h b/src/sound/asyncsys.h
+index 6d9f48d..6171fe5 100644
+--- a/src/sound/asyncsys.h
++++ b/src/sound/asyncsys.h
+@@ -2,6 +2,7 @@
+ #define SOUND_ASYNCSYS_H
+ 
+ #include "common.h"
++#include "realmem.h"
+ #include "sound/bankmonitor.h"
+ 
+ // How an asynchronous load ended (the PSP build's DWARF names, via the SSX 3 decomp).
+@@ -14,7 +15,47 @@ enum eAsyncSysEndState {
+ // A circular FIFO of ints (SSX 3's cCircBuffer). Size 0x10.
+ class cCircBuffer {
+ public:
++    cCircBuffer(int Size)
++    {
++        ArraySize = Size;
++        Head = 0;
++        Tail = 0;
++        Array = new ("CircFIFOBuff", 0) int[ArraySize];
++    }
+     ~cCircBuffer();
++    bool Empty() const { return Head == Tail; }
++    bool Full() const { return (Head + 1) % ArraySize == Tail; }
++    int Used() const { return (Head - Tail + ArraySize) % ArraySize; }
++    void Push(int value)
++    {
++        if (!Full()) {
++            Array[Head] = value;
++            if (++Head >= ArraySize) {
++                Head = 0;
++            }
++        }
++    }
++    int Peek(int index) const
++    {
++        if (Empty()) {
++            return -1;
++        }
++        if (index >= Used()) {
++            return -1;
++        }
++        return Array[(Tail + index) % ArraySize];
++    }
++    int Pop()
++    {
++        if (Empty()) {
++            return -1;
++        }
++        int value = Array[Tail];
++        if (++Tail >= ArraySize) {
++            Tail = 0;
++        }
++        return value;
++    }
+ 
+     /* 0x0 */ int ArraySize;
+     /* 0x4 */ int* Array;
+diff --git a/src/sound/bankmonitor.h b/src/sound/bankmonitor.h
+index ca26d12..6fa84a0 100644
+--- a/src/sound/bankmonitor.h
++++ b/src/sound/bankmonitor.h
+@@ -55,7 +55,8 @@ public:
+     virtual void BANKMONITOR_DestroyAll();
+     virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback); // destroys the instances that call callback
+     virtual void BANKMONITOR_Update(float Time) = 0; // slot 7, overridden by cController (SSX 3's name)
+-    virtual void Unknown_8() = 0;
++    // Slot 8, overridden by cBXAudio (SSX 3's name): sets the options' azimuth and elevation, returns the distance squared.
++    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts) = 0;
+ 
+     int FindFreeInstance(int SkipCount);
+     void BANKMONITOR_Pause();
+diff --git a/src/sound/bxaudio.cpp b/src/sound/bxaudio.cpp
+index 91df469..1e7ea23 100644
+--- a/src/sound/bxaudio.cpp
++++ b/src/sound/bxaudio.cpp
+@@ -13,6 +13,12 @@
+ #include "object/objnodes.h"
+ #include "fe/fe3dscene.h"
+ 
++#ifdef SKIP_ASM
++// The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
++#include "ui/overlaycolours.h"
++#include "ui/overlaydefaults.h"
++#endif
++
+ // The volume controls' scale factors (unnamed).
+ extern float D_00343054;
+ extern float D_00343058;
+@@ -44,6 +50,14 @@ void func_002CED00(int); // unnamed
+ void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
+ 
+ INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
++#ifdef SKIP_ASM
++void SSXAUDIO_Init(int mode)
++{
++    if (D_00343050 == 0) {
++        D_00343050 = new ("BXAudioSystem", 0x80000040) cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
++    }
++}
++#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", SSXAUDIO_DeInit__Fv);
+ #ifdef SKIP_ASM
+@@ -55,6 +69,62 @@ void SSXAUDIO_DeInit()
+ #endif
+ 
+ INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
++#ifdef SKIP_ASM
++// 90.6%, see doc/problematic_functions.md
++extern const char* D_00343088; // the volume scale factors' .INF file
++
++cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
++    : cController(MaxBanks, numStreams, audioMode),
++      Unknown3830(0),
++      Unknown3840(1),
++      Unknown3844(1),
++      mWindPlaying(0),
++      mDucking(0),
++      mDuckCurValue(1.0f),
++      Unknown38D8(0),
++      mPlayHistory(80),
++      Unknown6E34(0),
++      Unknown6E3C(0),
++      Unknown6E50(0),
++      Unknown6E64(0),
++      Unknown6E68(10),
++      Unknown6E80(0),
++      Unknown6E98(0),
++      Unknown7420(0),
++      Unknown7424(-1),
++      Unknown742C(0),
++      Unknown7430(0),
++      Unknown7434(0),
++      Unknown7438(0),
++      Unknown743C(4),
++      Unknown7440(1.0f),
++      Unknown7444(0),
++      Unknown7448(0),
++      Unknown744C(0),
++      Unknown7450(0),
++      Unknown7454(0),
++      Unknown7DBC(0),
++      Unknown7DC0(0),
++      Unknown7DC4(0),
++      Unknown7DCC(0),
++      Unknown7DD0(0),
++      Unknown7DD4(0)
++{
++    for (int i = 0; i < 7; i++) {
++        mDuckLevel[i] = 1.0f;
++    }
++    SetCurrVolume(0, 0.90909094f);
++    Unknown3838 = audioMode;
++    mPreset = 0;
++    SetPreset(0);
++    func_0021CE78(D_00343088);
++    SetCurrVolume(5, 1.0f);
++    SetCurrVolume(6, 1.0f);
++    for (int i = 0; i < 4; i++) {
++        Unknown6E6C[i] = 0;
++    }
++}
++#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", _$_8cBXAudio);
+ #ifdef SKIP_ASM
+@@ -1604,12 +1674,90 @@ void cBXAudio::ResumeAudio()
+ #endif
+ 
+ INCLUDE_ASM("sound/bxaudio", PlayHistoryExists__8cBXAudioi);
++#ifdef SKIP_ASM
++int cBXAudio::PlayHistoryExists(int instance)
++{
++    int used = mPlayHistory.Used();
++    for (int i = 0; i < used; i += 4) {
++        if (instance == mPlayHistory.Peek(i)) {
++            int handle = mPlayHistory.Peek(i + 1);
++            if (handle == 0 || BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
++                return 1;
++            }
++        }
++    }
++    return 0;
++}
++#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", PlayHistoryUpdate__8cBXAudio);
++#ifdef SKIP_ASM
++void cBXAudio::PlayHistoryUpdate()
++{
++    int count = mPlayHistory.Used() >> 2;
++    for (int i = 0; i < count; i++) {
++        int instance = mPlayHistory.Pop();
++        int handle = mPlayHistory.Pop();
++        int time = mPlayHistory.Pop();
++        int stop = mPlayHistory.Pop();
++        if (handle < 0) {
++            continue;
++        }
++        if (handle != 0 && !BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
++            continue;
++        }
++        if (mCounter < time) {
++            mPlayHistory.Push(instance);
++            mPlayHistory.Push(handle);
++            mPlayHistory.Push(time);
++            mPlayHistory.Push(stop);
++        } else if (stop) {
++            BANKMONITOR_StopHandle(handle, 0.0f, MONITOR_BANK);
++        }
++    }
++}
++#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", PlayHistoryAdd__8cBXAudioiiii);
++#ifdef SKIP_ASM
++void cBXAudio::PlayHistoryAdd(int instance, int handle, int time, int stop)
++{
++    if (mPlayHistory.Full()) {
++        mPlayHistory.Pop();
++        BANKMONITOR_StopHandle(mPlayHistory.Pop(), 0.0f, MONITOR_BANK);
++        mPlayHistory.Pop();
++        mPlayHistory.Pop();
++    }
++    mPlayHistory.Push(instance);
++    mPlayHistory.Push(handle);
++    mPlayHistory.Push(time);
++    mPlayHistory.Push(stop);
++}
++#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", PlayHistoryTimeout__8cBXAudioi);
++#ifdef SKIP_ASM
++void cBXAudio::PlayHistoryTimeout(int instance)
++{
++    int count = mPlayHistory.Used(); // as retail: not divided by the 4 words of an entry
++    for (int i = 0; i < count; i++) {
++        int entryInstance = mPlayHistory.Pop();
++        int handle = mPlayHistory.Pop();
++        int time = mPlayHistory.Pop();
++        int stop = mPlayHistory.Pop();
++        if (instance == entryInstance) {
++            if (stop) {
++                BANKMONITOR_StopHandle(handle, 0.0f, MONITOR_BANK);
++            }
++        } else {
++            mPlayHistory.Push(entryInstance);
++            mPlayHistory.Push(handle);
++            mPlayHistory.Push(time);
++            mPlayHistory.Push(stop);
++        }
++    }
++}
++#endif
+ 
+ INCLUDE_ASM("sound/bxaudio", func_00215F18);
+ 
+diff --git a/src/sound/bxaudio.h b/src/sound/bxaudio.h
+index e34c585..0e601d4 100644
+--- a/src/sound/bxaudio.h
++++ b/src/sound/bxaudio.h
+@@ -93,6 +93,7 @@ public:
+     void func_0021C610(cBoarder* rider);
+     void func_002337C8(cBoarder* rider);
+     virtual void Unknown_2(); // empty
++    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // SSX 3's name
+     int func_0021C370(cMonitorInstance* Inst); // monitor callback
+     void func_0021C0A0(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
+     void func_0021C348(int* event); // starts func_0021C370 after a second for the event whose number event holds
+-- 
+2.43.0
+

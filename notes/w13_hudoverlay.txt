@@ -1,0 +1,1182 @@
+w13: ui/hudoverlay bodies tried in ~/tw/w13/.scratch/hud (w05 d5fa25fc + w06 d16e86c9 + font patch), not committed yet. Whole file:
+// Descriptive file name (the real one isn't known).
+#include "common.h"
+#include "math/eamath.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#include "main/gamedata.h"
+#include "main/lessonman.h"
+#include "math/eamath.h"
+#include "path/pathsys.h"
+#include "render/font.h"
+#include "ui/saveoverlay.h"
+#include "ui/replayoverlay.h"
+#include "ui/resultsoverlay.h"
+#include "replay/replay.h"
+#include <stdio.h>
+extern int D_0032DE98;
+extern int D_0032CA10;
+void func_001A6BA0(int time, unsigned short* out);
+void func_001A6C90(int time, unsigned short* out);
+#include "sound/bxaudio.h"
+#include "ui/hudoverlay.h"
+#include "ui/overlayman_callees.h"
+
+extern tHUDScale D_00338008[14];
+extern int D_003381E4;
+extern tHUDTable D_0033CA40[];
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", __11cHUDOverlay);
+#ifdef SKIP_ASM
+cHUDOverlay::cHUDOverlay()
+{
+    D_00338008[0].Unknown08 = 0x14;
+    D_00338008[0].Unknown10 = 288.0f;
+    float position = 1.0f / 14.0f;
+    for (int i = 1; i < 14; i++) {
+        float next = position + 1.0f / 14.0f;
+        if (next >= 0.66599226f) {
+            D_00338008[i].Unknown08 = 0x12;
+            if (position >= 0.66599226f) {
+                D_00338008[i].Unknown10 = D_00338008[i - 1].Unknown10 - 18.0f;
+            } else {
+                D_00338008[i].Unknown10 = D_00338008[i - 1].Unknown10 - 28.0f;
+            }
+        } else if (next >= 0.33362994f) {
+            D_00338008[i].Unknown08 = 0x13;
+            if (position >= 0.33362994f) {
+                D_00338008[i].Unknown10 = D_00338008[i - 1].Unknown10 - 18.0f;
+            } else {
+                D_00338008[i].Unknown10 = D_00338008[i - 1].Unknown10 - 28.0f;
+            }
+        } else {
+            D_00338008[i].Unknown08 = 0x14;
+            D_00338008[i].Unknown10 = D_00338008[i - 1].Unknown10 - 18.0f;
+        }
+        position = next;
+    }
+    func_001A1968();
+    Unknown614 = D_00337C58->Unknown730->Unknown1C->Unknown08;
+    D_0033CA40[0].Entries[0] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[1] = (tHUDEntry){66.0f, 27.0f, 0x8, 1.9f, 2.0f};
+    D_0033CA40[0].Entries[2] = (tHUDEntry){71.0f, 30.0f, 0x0, 0.7f, 1.0f};
+    D_0033CA40[0].Entries[3] = (tHUDEntry){66.0f, 49.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[4] = (tHUDEntry){620.0f, 24.0f, 0x8, 1.1f, 1.0f};
+    D_0033CA40[0].Entries[5] = (tHUDEntry){26.0f, 460.0f, 0x0, 0.9f, 1.0f};
+    D_0033CA40[0].Entries[6] = (tHUDEntry){90.0f, 430.0f, 0x0, 0.9f, 0.7f};
+    D_0033CA40[0].Entries[7] = (tHUDEntry){55.0f, 90.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[8] = (tHUDEntry){0.0f, 150.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[9] = (tHUDEntry){0.0f, 0.0f, 0x20, 0.75f, 0.75f};
+    D_0033CA40[0].Entries[10] = (tHUDEntry){0.0f, 18.0f, 0x20, 1.0f, 264.0f};
+    D_0033CA40[0].Entries[11] = (tHUDEntry){0.0f, 282.0f, 0x23, 0.75f, 0.75f};
+    D_0033CA40[0].Entries[12] = (tHUDEntry){570.0f, 450.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[13] = (tHUDEntry){320.0f, 45.0f, 0xE0, 0.9f, 0.9f};
+    D_0033CA40[0].Entries[14] = (tHUDEntry){570.0f, 140.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[15] = (tHUDEntry){0.0f, 34.0f, 0x20, 1.0f, 254.0f};
+    D_0033CA40[0].Entries[16] = (tHUDEntry){-45.0f, 0.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[17] = (tHUDEntry){0.0f, 0.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[18] = (tHUDEntry){21.0f, -8.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[19] = (tHUDEntry){38.0f, -10.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[20] = (tHUDEntry){50.0f, -6.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[21] = (tHUDEntry){61.0f, 4.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[22] = (tHUDEntry){0.0f, 10.0f, 0x60, 1.25f, 1.25f};
+    D_0033CA40[0].Entries[23] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[24] = (tHUDEntry){-42.0f, -25.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[25] = (tHUDEntry){-27.0f, -35.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[26] = (tHUDEntry){-13.0f, -43.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[27] = (tHUDEntry){2.0f, -42.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[28] = (tHUDEntry){20.0f, -41.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[29] = (tHUDEntry){35.0f, -24.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[30] = (tHUDEntry){320.0f, 80.0f, 0xA0, 0.75f, 1.4f};
+    D_0033CA40[0].Entries[31] = (tHUDEntry){320.0f, 110.0f, 0x60, 1.9f, 1.0f};
+    D_0033CA40[0].Entries[32] = (tHUDEntry){320.0f, 38.0f, 0x3, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[33] = (tHUDEntry){320.0f, 38.0f, 0xE0, 1.0f, 1.3f};
+    D_0033CA40[0].Entries[34] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[35] = (tHUDEntry){320.0f, 160.0f, 0x60, 2.0f, 1.3f};
+    D_0033CA40[0].Entries[36] = (tHUDEntry){40.0f, 46.0f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[0].Entries[37] = (tHUDEntry){70.0f, 50.0f, 0x60, 0.9f, 0.6f};
+    D_0033CA40[0].Entries[38] = (tHUDEntry){30.0f, 46.0f, 0x0, 0.6f, 0.8f};
+    D_0033CA40[0].Entries[39] = (tHUDEntry){70.0f, 46.0f, 0x0, 0.6f, 0.8f};
+    D_0033CA40[0].Entries[40] = (tHUDEntry){320.0f, 240.0f, 0xE0, 2.0f, 1.8f};
+    D_0033CA40[0].Entries[41] = (tHUDEntry){320.0f, 240.0f, 0xE0, 1.0f, 1.0f};
+    D_0033CA40[0].Entries[42] = (tHUDEntry){210.0f, 440.0f, 0x0, 0.7f, 1.0f};
+    D_0033CA40[0].Entries[43] = (tHUDEntry){0.0f, 0.0f, 0x40, 1.7f, 0.4f};
+    D_0033CA40[0].Entries[44] = (tHUDEntry){65.0f, 0.0f, 0x40, 2.2f, 0.4f};
+    D_0033CA40[0].Entries[45] = (tHUDEntry){171.0f, 0.0f, 0x40, 1.7f, 0.4f};
+    D_0033CA40[0].Entries[46] = (tHUDEntry){180.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[0].Entries[47] = (tHUDEntry){320.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[0].Entries[48] = (tHUDEntry){460.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[0].Entries[49] = (tHUDEntry){250.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[0].Entries[50] = (tHUDEntry){390.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[0].Entries[51] = (tHUDEntry){247.0f, 120.0f, 0x0, 1.2f, 1.2f};
+    D_0033CA40[0].Entries[52] = (tHUDEntry){110.0f, 365.0f, 0x0, 0.6f, 0.6f};
+    for (int i = 0; i < 53; i++) {
+        D_0033CA40[1].Entries[i] = D_0033CA40[0].Entries[i];
+        D_0033CA40[2].Entries[i] = D_0033CA40[0].Entries[i];
+    }
+    D_0033CA40[1].Entries[1] = (tHUDEntry){274.0f, 24.0f, 0x8, 1.8f, 1.0f};
+    D_0033CA40[1].Entries[2] = (tHUDEntry){274.0f, 24.0f, 0x0, 0.5f, 1.0f};
+    D_0033CA40[1].Entries[3] = (tHUDEntry){274.0f, 42.0f, 0x0, 1.1f, 1.0f};
+    D_0033CA40[1].Entries[4] = (tHUDEntry){24.0f, 20.0f, 0x0, 0.9f, 1.0f};
+    D_0033CA40[1].Entries[5] = (tHUDEntry){241.0f, 440.0f, 0x0, 1.1f, 1.0f};
+    D_0033CA40[1].Entries[6] = (tHUDEntry){100.0f, 460.0f, 0x8, 0.9f, 0.6f};
+    D_0033CA40[1].Entries[7] = (tHUDEntry){320.0f, 100.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[12] = (tHUDEntry){60.0f, 426.0f, 0x60, 0.8f, 0.8f};
+    D_0033CA40[1].Entries[13] = (tHUDEntry){140.0f, 55.0f, 0xE0, 0.6f, 0.6f};
+    D_0033CA40[1].Entries[14] = (tHUDEntry){60.0f, 120.0f, 0x0, 0.75f, 1.0f};
+    D_0033CA40[1].Entries[22] = (tHUDEntry){0.0f, 13.0f, 0x60, 0.9f, 0.9f};
+    D_0033CA40[1].Entries[23] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[24] = (tHUDEntry){-29.4f, -17.5f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[1].Entries[25] = (tHUDEntry){-18.9f, -24.5f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[1].Entries[26] = (tHUDEntry){-9.1f, -30.1f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[1].Entries[27] = (tHUDEntry){1.4f, -29.4f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[1].Entries[28] = (tHUDEntry){14.0f, -28.7f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[1].Entries[29] = (tHUDEntry){24.5f, -16.8f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[1].Entries[30] = (tHUDEntry){160.0f, 80.0f, 0xE0, 0.75f, 1.5f};
+    D_0033CA40[1].Entries[31] = (tHUDEntry){160.0f, 110.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[1].Entries[32] = (tHUDEntry){160.0f, 70.0f, 0x3, 0.8f, 1.0f};
+    D_0033CA40[1].Entries[33] = (tHUDEntry){160.0f, 38.0f, 0xE0, 1.0f, 1.3f};
+    D_0033CA40[1].Entries[34] = (tHUDEntry){160.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[35] = (tHUDEntry){160.0f, 160.0f, 0x60, 0.6f, 0.3f};
+    D_0033CA40[1].Entries[36] = (tHUDEntry){294.0f, 65.0f, 0x60, 0.5f, 0.5f};
+    D_0033CA40[1].Entries[37] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[1].Entries[38] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[1].Entries[39] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[1].Entries[40] = (tHUDEntry){160.0f, 240.0f, 0xE0, 2.0f, 1.8f};
+    D_0033CA40[1].Entries[41] = (tHUDEntry){160.0f, 240.0f, 0xE0, 0.75f, 0.75f};
+    D_0033CA40[1].Entries[46] = (tHUDEntry){90.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[47] = (tHUDEntry){160.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[48] = (tHUDEntry){230.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[49] = (tHUDEntry){125.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[50] = (tHUDEntry){195.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[1].Entries[52] = (tHUDEntry){287.0f, 372.0f, 0x0, 0.47f, 0.47f};
+    D_0033CA40[2].Entries[1] = (tHUDEntry){49.0f, 24.0f, 0x8, 1.8f, 1.0f};
+    D_0033CA40[2].Entries[2] = (tHUDEntry){49.0f, 24.0f, 0x0, 0.5f, 1.0f};
+    D_0033CA40[2].Entries[3] = (tHUDEntry){49.0f, 42.0f, 0x0, 1.1f, 1.0f};
+    D_0033CA40[2].Entries[4] = (tHUDEntry){296.0f, 20.0f, 0x8, 0.9f, 1.0f};
+    D_0033CA40[2].Entries[5] = (tHUDEntry){0.0f, 0.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[2].Entries[6] = (tHUDEntry){215.0f, 460.0f, 0x8, 0.9f, 0.6f};
+    D_0033CA40[2].Entries[7] = (tHUDEntry){0.0f, 100.0f, 0x0, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[9] = (tHUDEntry){0.0f, 0.0f, 0x20, 0.0f, 0.0f};
+    D_0033CA40[2].Entries[12] = (tHUDEntry){260.0f, 426.0f, 0x60, 0.8f, 0.8f};
+    D_0033CA40[2].Entries[13] = (tHUDEntry){170.0f, 55.0f, 0xE0, 0.6f, 0.6f};
+    D_0033CA40[2].Entries[14] = (tHUDEntry){260.0f, 120.0f, 0x0, 0.75f, 1.0f};
+    D_0033CA40[2].Entries[22] = (tHUDEntry){0.0f, 13.0f, 0x60, 0.9f, 0.9f};
+    D_0033CA40[2].Entries[23] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[24] = (tHUDEntry){-29.4f, -17.5f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[2].Entries[25] = (tHUDEntry){-18.9f, -24.5f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[2].Entries[26] = (tHUDEntry){-9.1f, -30.1f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[2].Entries[27] = (tHUDEntry){1.4f, -29.4f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[2].Entries[28] = (tHUDEntry){14.0f, -28.7f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[2].Entries[29] = (tHUDEntry){24.5f, -16.8f, 0x60, 0.7f, 0.7f};
+    D_0033CA40[2].Entries[30] = (tHUDEntry){160.0f, 80.0f, 0xE0, 0.75f, 1.5f};
+    D_0033CA40[2].Entries[31] = (tHUDEntry){160.0f, 110.0f, 0x60, 2.0f, 2.0f};
+    D_0033CA40[2].Entries[32] = (tHUDEntry){160.0f, 70.0f, 0x3, 0.8f, 1.0f};
+    D_0033CA40[2].Entries[33] = (tHUDEntry){160.0f, 38.0f, 0xE0, 1.0f, 1.3f};
+    D_0033CA40[2].Entries[34] = (tHUDEntry){160.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[35] = (tHUDEntry){160.0f, 160.0f, 0x60, 0.6f, 0.3f};
+    D_0033CA40[2].Entries[36] = (tHUDEntry){68.0f, 65.0f, 0x60, 0.5f, 0.5f};
+    D_0033CA40[2].Entries[37] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[2].Entries[38] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[2].Entries[39] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    D_0033CA40[2].Entries[40] = (tHUDEntry){160.0f, 240.0f, 0xE0, 2.0f, 1.8f};
+    D_0033CA40[2].Entries[41] = (tHUDEntry){160.0f, 240.0f, 0xE0, 0.75f, 0.75f};
+    D_0033CA40[2].Entries[46] = (tHUDEntry){410.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[47] = (tHUDEntry){480.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[48] = (tHUDEntry){550.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[49] = (tHUDEntry){445.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[50] = (tHUDEntry){515.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    D_0033CA40[2].Entries[52] = (tHUDEntry){351.0f, 372.0f, 0x0, 0.47f, 0.47f};
+    int course = D_0032B390.getRoster().getCourse();
+    int mode = D_0032B390.getRoster().getMode();
+    if (mode == 3 && course == 6) {
+        Unknown0F8[0] = 800000;
+        Unknown0F8[1] = 500000;
+        Unknown0F8[2] = 250000;
+    } else {
+        if (course == 0) {
+            Unknown0F8[0] = 55000;
+            Unknown0F8[1] = 40000;
+            Unknown0F8[2] = 25000;
+        }
+        if (course == 1) {
+            Unknown0F8[0] = 95000;
+            Unknown0F8[1] = 65000;
+            Unknown0F8[2] = 35000;
+        }
+        if (course == 2) {
+            Unknown0F8[0] = 225000;
+            Unknown0F8[1] = 150000;
+            Unknown0F8[2] = 75000;
+        }
+        if (course == 3) {
+            Unknown0F8[0] = 225000;
+            Unknown0F8[1] = 150000;
+            Unknown0F8[2] = 75000;
+        }
+        if (course == 4) {
+            Unknown0F8[0] = 275000;
+            Unknown0F8[1] = 175000;
+            Unknown0F8[2] = 125000;
+        }
+        if (course == 8) {
+            Unknown0F8[0] = 350000;
+            Unknown0F8[1] = 225000;
+            Unknown0F8[2] = 100000;
+        }
+        if (course == 5) {
+            Unknown0F8[0] = 175000;
+            Unknown0F8[1] = 115000;
+            Unknown0F8[2] = 75000;
+        }
+        if (course == 11) {
+            Unknown0F8[0] = 500000;
+            Unknown0F8[1] = 300000;
+            Unknown0F8[2] = 150000;
+        }
+    }
+    int raceCourse = D_0032B390.getRoster().getCourse();
+    Unknown108 = 0xB000;
+    Unknown10C = 0x4002B9C0;
+    Unknown104 = 0;
+    Unknown110 = 0;
+    if (raceCourse == 8) {
+        Unknown108 = 0xB400;
+        Unknown10C = 0x4002BDC0;
+    }
+    if (D_0032B390.Roster.Count >= 2) {
+        Unknown108 |= 0x200;
+        Unknown10C |= 0x300;
+    }
+    int raceMode = D_0032B390.getRoster().getMode();
+    if (raceMode == 6) {
+        Unknown108 &= ~0x40000000;
+        Unknown10C &= ~0x40000000;
+    }
+    switch (raceMode) {
+    case 0:
+        break;
+    case 1:
+    case 6:
+        Unknown110 &= ~0x300;
+        Unknown108 &= ~0x300;
+        Unknown10C &= ~0x300;
+        Unknown108 |= 0x10000000;
+        Unknown10C |= 0x10000000;
+        break;
+    case 2:
+    case 4:
+    case 9:
+        Unknown108 |= 0x1C410009;
+        Unknown10C |= 0x1C410009;
+        break;
+    case 7:
+        Unknown108 |= 0x30000000;
+        Unknown10C |= 0x30000000;
+        Unknown108 &= ~0x100;
+        Unknown10C &= ~0x100;
+        break;
+    case 3:
+    case 5:
+        Unknown108 |= 0x1CD10009;
+        if (D_00337C58->Unknown730->Unknown1C->Unknown7C + D_00337C58->Unknown730->Unknown1C->Unknown84 == 2) {
+            Unknown10C |= 0x1CD10009;
+        } else {
+            Unknown10C |= 0x1DD10009;
+        }
+        break;
+    case 8:
+        Unknown110 = 0x80000;
+        Unknown108 = 0x80000;
+        Unknown10C = 0x80000;
+        break;
+    }
+    Unknown108 |= 0x2000000;
+    Unknown10C |= 0x2000000;
+    Unknown110 |= 0x2000000;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001C0050__11cHUDOverlayi);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001C0050(int arg)
+{
+    func_001A1968();
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001C0048__11cHUDOverlayi);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001C0048(int arg)
+{
+    func_001A1968();
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A1968__11cHUDOverlay);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001A1968()
+{
+    NumMarkers = 0;
+    for (int i = 0; i < 25; i++) {
+        MarkerPositions[i] = 0.0f;
+        MarkerTypes[i] = -1;
+    }
+    MarkerTypes[0] = NumMarkers = 1;
+    MarkerPositions[0] = 0.0f;
+    int count = 1;
+    for (int i = 0; i < D_00337FB8.getNumTrackPaths(); i++) {
+        cEventPath* path = &D_00337FB8.TrackPaths[i];
+        float length = path->Unknown38;
+        tPathEventNode* event = path->Events;
+        for (int j = 0; j < path->NumEvents; j++, event++) {
+            switch (event->Type) {
+            case 12:
+                if (D_0032B390.Roster.Unknown31C == 8) {
+                    float lapLength = D_00337FB8.func_00197EF0()->Unknown38;
+                    for (int lap = 0; lap < 3; lap++) {
+                        float position = length - event->ParamStart + lap * lapLength;
+                        if (!func_001A1E50(position, 0)) {
+                            MarkerTypes[count] = 0;
+                            MarkerPositions[count] = position;
+                            count++;
+                        }
+                    }
+                } else {
+                    float position = length - event->ParamStart;
+                    if (!func_001A1E50(position, 0)) {
+                        MarkerTypes[count] = 0;
+                        MarkerPositions[count] = position;
+                        count++;
+                    }
+                }
+                break;
+            case 13:
+                if (D_0032B390.Roster.Unknown31C == 8) {
+                    float lapLength = D_00337FB8.func_00197EF0()->Unknown38;
+                    for (int lap = 1; lap < 3; lap++) {
+                        float position = length - event->ParamStart + lap * lapLength;
+                        if (!func_001A1E50(position, 2)) {
+                            MarkerTypes[count] = 2;
+                            MarkerPositions[count] = position;
+                            count++;
+                        }
+                    }
+                } else {
+                    float position = length - event->ParamStart;
+                    if (!func_001A1E50(position, 2)) {
+                        MarkerTypes[count] = 2;
+                        MarkerPositions[count] = position;
+                        count++;
+                    }
+                }
+                break;
+            }
+        }
+    }
+    NumMarkers = count;
+    for (int i = 0; i < 4; i++) {
+        tHUDRider* rider = &Riders[i];
+        cBoarder* boarder = reinterpret_cast<cBoarder*>((&D_00337C58->Unknown730->Views[i])->Unknown14);
+        if (boarder) {
+            rider->Unknown07C = 0.0f;
+            rider->Unknown080 = 0.0f;
+            for (int j = 0; j < 14; j++) {
+                rider->Unknown00C[j].Unknown4 = 0;
+                rider->Unknown00C[j].Unknown0 = D_00338008[j].Unknown00;
+            }
+            rider->Unknown09C = 0;
+            rider->Unknown094 = 0;
+            rider->Unknown0A0 = 0;
+            rider->Unknown000 = 1.0f;
+            rider->Unknown084 = 1.0f;
+            rider->Unknown08C = false;
+            rider->Unknown090 = 0.0f;
+            rider->Unknown098 = 0.0f;
+            rider->Unknown088 = 0.0f;
+            rider->Unknown0A4 = false;
+            rider->Unknown0A8 = 0.0f;
+            rider->Unknown0AC = 0.0f;
+            rider->Unknown0B0 = 1.0f;
+            rider->Unknown0B4 = -1;
+            rider->Unknown0B8 = 0.0f;
+            rider->Unknown0BC = 1.0f;
+            rider->Unknown0C0 = 0.0f;
+            for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumBoarders(); j++) {
+                rider->Unknown0C4[j] = 0.0f;
+            }
+            for (int j = 0; j < 25; j++) {
+                rider->MarkerDistances[j] = MarkerPositions[j] - boarder->func_0011EA20();
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A1E50__11cHUDOverlayfi);
+#ifdef SKIP_ASM
+// 96.8%, see doc/problematic_functions.md
+bool cHUDOverlay::func_001A1E50(float position, int type)
+{
+    for (int i = 0; i < 25; i++) {
+        if (MarkerTypes[i] == type) {
+            float distance = position - MarkerPositions[i];
+            if (EA::Math::fAbs(distance) < 500.0f) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A1EB0__11cHUDOverlay);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001A1EB0()
+{
+    if (func_0017F158(D_00337C58->Unknown730) == 0) {
+        Unknown104 = Unknown10C;
+    } else if (func_0017F158(D_00337C58->Unknown730) == 1) {
+        Unknown104 = Unknown108;
+    } else {
+        Unknown104 = Unknown110;
+    }
+}
+#endif
+
+#ifdef SKIP_ASM
+// Descriptive name.
+inline float clamp(float value, float low, float high)
+{
+    return value < low ? low : value > high ? high : value;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A88F8__11cHUDOverlay);
+#ifdef SKIP_ASM
+// 97.6%, see doc/problematic_functions.md
+void cHUDOverlay::func_001A88F8()
+{
+    func_001A1EB0();
+    if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
+        cScreenOverlay::func_001A88F8();
+        return;
+    }
+    switch (D_0032DE8C) {
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+    case 7:
+        break;
+    case 3:
+    case 5: {
+        int last = EA::Math::floatToInt(Unknown614);
+        int time = EA::Math::floatToInt(D_00337C58->Unknown730->Unknown1C->Unknown08);
+        if (time >= 1 && time <= 10 && time == last - 1) {
+            int i = 0;
+            do {
+                cBoarder* boarder = reinterpret_cast<cBoarder*>((&D_00337C58->Unknown730->Views[i])->Unknown14);
+                if (boarder && boarder->Unknown418 < 0) {
+                    if (time == 10) {
+                        func_00233FF0(D_00343050, boarder);
+                    }
+                    D_00343050->func_00216930();
+                    break;
+                }
+                i++;
+            } while (i < 4);
+        }
+        break;
+    }
+    }
+    Unknown614 = EA::Math::floatToInt(D_00337C58->Unknown730->Unknown1C->Unknown08);
+    for (int i = 0; i < 4; i++) {
+        cBoarder* boarder = reinterpret_cast<cBoarder*>((&D_00337C58->Unknown730->Views[i])->Unknown14);
+        if (boarder) {
+            tHUDRider* rider = &Riders[i];
+            int state = boarder->Unknown428;
+            rider->Unknown09C = (rider->Unknown09C + 1) % 54;
+            rider->Unknown0A0 = 0;
+            rider->Unknown0A4 = false;
+            if (state == 0x13 || boarder->Unknown290 == 0) {
+                if (rider->Unknown09C >= 0x13) {
+                    rider->Unknown0A0 = 1;
+                }
+            } else {
+                rider->Unknown09C = 0;
+            }
+            cAIUnknown5820& score = boarder->Unknown5820;
+            int points = score.func_00155440();
+            if (points > 0 && points >= rider->Unknown004) {
+                float previous = rider->Unknown004;
+                rider->Unknown004 = rateslide(rider->Unknown004, points, 50);
+                rider->Unknown008 = score.func_001554C0();
+                if (Unknown104 & 0x10000) {
+                    if (rider->Unknown004 % 100 < EA::Math::floatToInt(previous) % 100) {
+                        D_00343050->func_0021A210();
+                    }
+                }
+            } else {
+                rider->Unknown004 = 0;
+                rider->Unknown008 = 0;
+            }
+            rider->Unknown07C = rateslide(rider->Unknown07C, boarder->Unknown1C, 0.3f * (1.0f / 60.0f));
+            rider->Unknown080 = rateslide(rider->Unknown080, score.func_00155410(), 0.3f * (1.0f / 60.0f));
+            if (D_0032B390.Roster.getMode() == 6 && D_00337C58->Unknown730->LessonMan->func_0014EF00()) {
+                rider->Unknown07C = boarder->Unknown1C;
+                if (boarder->Unknown24 >= 20.0f) {
+                    for (int j = 0; j < 14; j++) {
+                        rider->Unknown00C[j].Unknown4 = 1;
+                        rider->Unknown00C[j].Unknown0 = D_00338008[j].Unknown04;
+                    }
+                }
+            }
+            float first = rider->Unknown07C;
+            float second = rider->Unknown080;
+            for (int j = 0; j < 14; j++) {
+                float part;
+                if (first > 0.0f) {
+                    rider->Unknown00C[j].Unknown4 = 1;
+                    part = first / (1.0f / 14.0f);
+                } else {
+                    rider->Unknown00C[j].Unknown4 = 0;
+                    part = (second + first) / (1.0f / 14.0f);
+                }
+                part = clamp(part, 0.0f, 1.0f);
+                rider->Unknown00C[j].Unknown0 = part * D_00338008[j].Unknown04 + (1.0f - part) * D_00338008[j].Unknown00;
+                first -= 1.0f / 14.0f;
+            }
+            rider->Unknown084 = 1.0f;
+            rider->Unknown088 = 0.0f;
+            for (int j = 0; j < 12; j++) {
+                const tRiderScoreEvent& event = score.Events[j];
+                if (event.getType() == 2 || event.getType() == 3) {
+                    rider->Unknown084 = func_001A68F8(event.Time / event.Duration, 1.4f) + 1.0f;
+                    rider->Unknown088 = event.Time / event.Duration;
+                }
+            }
+            if (rider->Unknown090 > 0.0f) {
+                rider->Unknown090 += 1.0f / 120.0f;
+                if (rider->Unknown090 > 1.0f) {
+                    rider->Unknown090 = 0.0f;
+                }
+            }
+            if (~static_cast<const t4Vector&>(boarder->Unknown150) >= 3319.4443f) {
+                if (!rider->Unknown08C) {
+                    rider->Unknown090 = 1.0f / 120.0f;
+                    rider->Unknown08C = true;
+                }
+            } else {
+                rider->Unknown08C = false;
+            }
+            float position = boarder->func_001170D0();
+            if (boarder->Unknown418 >= 0) {
+                position = 0.0f;
+            }
+            for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumBoarders(); j++) {
+                float distance = D_00337C58->Unknown730->func_001814A8(j)->func_001170D0() - position;
+                rider->Unknown0C4[j] -= (rider->Unknown0C4[j] - distance) / 36.0f;
+            }
+            for (int j = 0; j < NumMarkers; j++) {
+                float distance = MarkerPositions[j] - position;
+                rider->MarkerDistances[j] -= (rider->MarkerDistances[j] - distance) / 36.0f;
+            }
+            if (!boarder->Unknown110) {
+                if (rider->Unknown000 < 1.0f) {
+                    rider->Unknown000 += 1.0f / 180.0f;
+                } else {
+                    rider->Unknown000 = 1.0f;
+                }
+            } else {
+                rider->Unknown000 = 0.0f;
+            }
+            if (boarder->Unknown1B4 != boarder->Unknown464->Unknown40) {
+                rider->Unknown0A4 = true;
+            }
+            if (D_0032B390.Roster.getMode() == 3 || D_0032B390.Roster.getMode() == 5) {
+                if (rider->Unknown098 > 0.0f) {
+                    rider->Unknown098 += 1.0f / 120.0f;
+                    if (rider->Unknown098 > 1.0f) {
+                        rider->Unknown098 = 0.0f;
+                    }
+                } else {
+                    int total = boarder->Unknown5820.UnknownF0;
+                    if (total >= Unknown0F8[0] && rider->Unknown094 == 2) {
+                        rider->Unknown094 = 3;
+                        rider->Unknown098 += 1.0f / 120.0f;
+                    } else if (total >= Unknown0F8[1] && rider->Unknown094 == 1) {
+                        rider->Unknown094 = 2;
+                        rider->Unknown098 += 1.0f / 120.0f;
+                    } else if (total >= Unknown0F8[2] && rider->Unknown094 == 0) {
+                        rider->Unknown094 = 1;
+                        rider->Unknown098 += 1.0f / 120.0f;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001C0060__11cHUDOverlay);
+#ifdef SKIP_ASM
+// C0060>
+void cHUDOverlay::func_001C0060()
+{
+    if (D_00337C58->Unknown730->Unknown38->func_001A7BE0()->Flags) {
+        return;
+    }
+    if (D_00337C58->Unknown730->Unknown38->func_001A7C88()->func_001BFDE8()) {
+        return;
+    }
+    if (D_00337C58->Unknown730->Unknown38->func_001A7C58()->func_001BFDE8()) {
+        return;
+    }
+    if (D_00337C58->Unknown730->LessonMan && D_00337C58->Unknown730->LessonMan->func_0014EF38()) {
+        return;
+    }
+    float scaleX = 640.0f / D_00337C58->Unknown724->GetScreenWidth();
+    float scaleY = 480.0f / D_00337C58->Unknown724->GetScreenHeight();
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown298; i++) {
+        func_001A6860(i);
+        tGameView* view = &D_00337C58->Unknown730->Views[i];
+        func_001A2C40(i, view->Top * scaleY, view->Left * scaleX, view->Width * scaleX, view->Height * scaleY);
+    }
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001C0058__11cHUDOverlay);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001C0058()
+{
+    if (D_00337C58->Unknown730->Unknown38->func_001A7BE0()->Flags) {
+        return;
+    }
+    if (D_00337C58->Unknown730->Unknown38->func_001A7C88()->func_001BFDE8()) {
+        return;
+    }
+    if (D_00337C58->Unknown730->Unknown38->func_001A7C58()->func_001BFDE8()) {
+        return;
+    }
+    if (D_00337C58->Unknown730->LessonMan && D_00337C58->Unknown730->LessonMan->func_0014EF38()) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9458(5);
+    float scaleX = 640.0f / graphics->GetScreenWidth();
+    float scaleY = 480.0f / graphics->GetScreenHeight();
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown298; i++) {
+        func_001A6860(i);
+        tGameView* view = &D_00337C58->Unknown730->Views[i];
+        func_001A4F70(i, view->Top * scaleY, view->Left * scaleX, view->Width * scaleX, view->Height * scaleY);
+    }
+}
+// <C0060
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A2C40);
+
+INCLUDE_ASM("ui/hudoverlay", func_001A4F70__11cHUDOverlayiffff);
+#ifdef SKIP_ASM
+// Descriptive names (sandbox stand-ins).
+inline const tHUDEntry* getEntry(int index) { return &D_0033CA40[D_003381E4].Entries[index]; }
+// 4F70>
+void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, float height)
+{
+    cBoarder* boarder = reinterpret_cast<cBoarder*>((&D_00337C58->Unknown730->Views[index])->Unknown14);
+    cFont* font = D_00337C58->Unknown5C;
+    float lineHeight = font->MaxCharHeight;
+    int layout = D_003381E4;
+    tHUDRider* rider = &Riders[index];
+    float alpha;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (D_00337C58->Unknown730->Unknown38->func_001A77A8() || boarder->Unknown418 >= 0) {
+        alpha = 0.35f;
+    } else {
+        alpha = 1.0f;
+    }
+    graphics->func_001E9458(7);
+    if (Unknown104 & 0x200) {
+        const tHUDEntry& entry = *getEntry(1);
+        const tHUDEntry& suffix = *getEntry(2);
+        int position = boarder->Unknown110;
+        int suffixes[4] = {0xE44, 0xE54, 0xE58, 0xE45};
+        int place = position + 1;
+        if (position == 0) {
+            D_00337FE8.setColour(alpha, 243.0f / 255.0f, 186.0f / 255.0f, 27.0f / 255.0f);
+        } else {
+            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        }
+        func_001A82E8(this, place, entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX, 0.0f);
+        float x = left + suffix.X;
+        float y = top + suffix.Y;
+        if (place >= 5) {
+            place = 4;
+        }
+        font->func_0019D568(suffix.ScaleX, x, y, func_002C5160(suffixes[place - 1]));
+    }
+    if (Unknown104 & 1) {
+        if (D_00337C58->Unknown730->Unknown1C->CurrentAIState != 3) {
+            const tHUDEntry& entry = *getEntry(5);
+            if (entry.ScaleX > 0.0f) {
+                float fade = alpha;
+                int time = boarder->func_0011EA28();
+                if (boarder->Unknown418 >= 0 && layout == 1) {
+                    cBoarder* other = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[1].Unknown14);
+                    if (other->Unknown418 < 0 && !D_00337C58->Unknown730->Unknown38->func_001A77A8()) {
+                        fade = 1.0f;
+                    }
+                    if (time < other->func_0011EA28()) {
+                        time = other->func_0011EA28();
+                    }
+                }
+                tRect extent;
+                unsigned short text[24];
+                func_001A6BA0(time, text);
+                D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                if (entry.Flags & 0x60) {
+                    font->textExtent(text, &extent, entry.ScaleX);
+                    float x = left + entry.X;
+                    float y = top + entry.Y;
+                    if (entry.Flags & 0x20) {
+                        x -= extent.W * 0.5f;
+                    }
+                    if (entry.Flags & 0x40) {
+                        y -= extent.H * 0.5f;
+                    }
+                    font->func_0019D568(entry.ScaleX, x, y, text);
+                } else {
+                    font->func_0019D568(entry.ScaleX, left + entry.X, top + entry.Y - lineHeight * entry.ScaleX, text);
+                }
+            }
+        }
+    }
+    if (Unknown104 & 0x20000000) {
+        const tHUDEntry& entry = *getEntry(51);
+        if (entry.ScaleX > 0.0f && (layout == 0 || layout == 1)) {
+            int target = D_0032DE98;
+            cBoarder* first = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[0].Unknown14);
+            cBoarder* second = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[1].Unknown14);
+            bool finished = first->Unknown418 >= 0;
+            cBoarder* shown = finished && second ? second : first;
+            if (shown->func_0011EA28() >= 0) {
+                target -= shown->func_0011EA28();
+            }
+            float fade = 1.0f;
+            float scale = entry.ScaleX;
+            if (first->Unknown418 >= 0 && (!second || second->Unknown418 >= 0)) {
+                fade = alpha;
+            }
+            if (layout != 0 || boarder->Unknown418 < 0) {
+                float seconds = target / 100.0f;
+                if (seconds > 0.0f && seconds < 10.0f) {
+                    float part = seconds - static_cast<int>(seconds);
+                    if (part < 0.5f) {
+                        scale += part * 2.0f * 0.7f;
+                    } else {
+                        scale += (1.0f - part) * 2.0f * 0.7f;
+                    }
+                }
+                unsigned short text[24];
+                tRect extent;
+                func_001A6C90(target, text);
+                if (seconds > 0.0f) {
+                    D_00337FE8.setColour(fade, 0.0f, 0.85f, 0.0f);
+                } else {
+                    D_00337FE8.setColour(fade, 0.9f, 0.1f, 0.1f);
+                }
+                if (entry.Flags & 0x60) {
+                    font->textExtent(text, &extent, scale);
+                    float x = left + entry.X;
+                    float y = top + entry.Y;
+                    if (entry.Flags & 0x20) {
+                        x -= extent.W * 0.5f;
+                    }
+                    if (entry.Flags & 0x40) {
+                        y -= extent.H * 0.5f;
+                    }
+                    font->func_0019D568(scale, x, y, text);
+                } else {
+                    float grown = scale - entry.ScaleX;
+                    font->func_0019D568(scale, left + entry.X - grown * 65.0f, top + entry.Y - grown * 10.0f - scale, text);
+                }
+            }
+        }
+    }
+    if (Unknown104 & 0x800) {
+        char speedText[16];
+        char unit[16];
+        float speed = ~static_cast<const t4Vector&>(boarder->Unknown150);
+        if (D_0032CA10) {
+            sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
+            sprintf(unit, " mph");
+        } else {
+            sprintf(speedText, "%d", static_cast<int>(speed * (0.01f * 0.001f * 3600.0f)));
+            sprintf(unit, " km/h");
+        }
+        const tHUDEntry& entry = *getEntry(6);
+        float bounce = func_001A68F8(rider->Unknown090, 1.5f);
+        float textWidth = font->textExtent(speedText, 0, entry.ScaleX + bounce);
+        float scale = entry.ScaleX + bounce;
+        float x = left + entry.X;
+        float y = top + entry.Y;
+        float unitHeight = lineHeight * (entry.ScaleY + bounce);
+        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        font->func_0019D3F0(scale, x - textWidth, y - lineHeight * scale, speedText);
+        font->func_0019D3F0(entry.ScaleY + bounce, x, y - unitHeight, unit);
+    }
+    if ((Unknown104 & 0x1000200) == 0x200) {
+        char text[4];
+        text[0] = '/';
+        text[1] = '0' + D_00337C58->Unknown730->Unknown1C->Unknown88;
+        text[2] = 0;
+        const tHUDEntry& entry = *getEntry(3);
+        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        font->func_0019D3F0(entry.ScaleX, left + entry.X, top + entry.Y, text);
+    }
+    if (Unknown104 & 0x400) {
+        for (int i = 0; i < 12; i++) {
+            cAIUnknown5820& score = boarder->Unknown5820;
+            const tRiderScoreEvent& event = score.Events[i];
+            if (event.Type == 13) {
+                const tHUDEntry& entry = *getEntry(35);
+                float time = event.Time / event.Duration;
+                float scale = entry.ScaleY + entry.ScaleX * time;
+                float fade = (1.0f - time) * alpha;
+                unsigned short text[32];
+                if (event.Value - 1 == 1) {
+                    func_0017CC80(text, func_002C5160(0x115));
+                } else {
+                    func_0017CE38(text, func_002C5160(0x116), event.Value - 1);
+                }
+                float textWidth = font->textExtent(text, 0, scale);
+                D_00337FE8.setColour(fade, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
+                font->func_0019D568(scale, left + entry.X - textWidth * 0.5f, top + entry.Y, text);
+                break;
+            }
+        }
+    }
+    if (Unknown104 & 8) {
+        const tHUDEntry& entry = *getEntry(4);
+        char text[16];
+        sprintf(text, "%d", boarder->Unknown5820.UnknownF0);
+        float x = left + entry.X;
+        float scale = entry.ScaleX * rider->Unknown084;
+        if (entry.Flags & 8) {
+            x -= font->textExtent(text, 0, scale);
+        }
+        if (rider->Unknown084 != 1.0f) {
+            D_00337FE8.setColour(alpha, 0.0f, 1.0f, 0.0f);
+        } else {
+            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        }
+        font->func_0019D3F0(scale, x, top + entry.Y, text);
+    }
+    if (Unknown104 & 0x100000) {
+        for (int i = 0; i < 12; i++) {
+            cAIUnknown5820& score = boarder->Unknown5820;
+            const tRiderScoreEvent& event = score.Events[i];
+            if (event.Type == 12) {
+                const tHUDEntry& entry = *getEntry(31);
+                if (event.Value == 2) {
+                    D_00337FE8.setColour(alpha, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
+                } else if (event.Value == 3) {
+                    D_00337FE8.setColour(alpha, 1.0f, 120.0f / 255.0f, 10.0f / 255.0f);
+                } else if (event.Value == 5) {
+                    D_00337FE8.setColour(alpha, 253.0f / 255.0f, 0.0f, 0.0f);
+                }
+                char text[4];
+                text[0] = 'X';
+                text[1] = event.getValue() + '0';
+                text[2] = 0;
+                float textWidth = font->textExtent(text, 0, entry.ScaleX);
+                font->func_0019D3F0(entry.ScaleX, left + entry.X - textWidth * 0.5f, top + entry.Y, text);
+                break;
+            }
+        }
+    }
+    if (Unknown104 & 0x20000) {
+        int flag;
+        const char* text = boarder->Unknown5820.func_00155538(&flag);
+        const tHUDEntry& entry = *getEntry(32);
+        tARGB colour(alpha, 1.0f, 221.0f / 255.0f, 0.0f);
+        if (text) {
+            func_001A6D38(text, left + entry.X, top + height - entry.Y, width * 0.4f, entry.ScaleX, colour, entry.Flags);
+        } else if (!D_00337C58->Unknown730->LessonMan && boarder->Unknown24 > 0.0f &&
+                   D_0032B390.func_00164840(boarder->Unknown464->Unknown65) >= 8 && boarder->Unknown418 < 0) {
+            cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(boarder->Unknown464->Unknown65);
+            float part = boarder->Unknown24 / 5.0f;
+            if (part > 1.0f) {
+                part = 1.0f;
+            }
+            if (boarder->func_0011F430()) {
+                part = 1.0f;
+            }
+            float fade = part * alpha;
+            tARGB titleColour(fade, 1.0f, 0.0f, 0.0f);
+            float titleY = height - height * 0.16f;
+            float trickY = height - height * 0.09f;
+            if (D_00337C58->Unknown730->Unknown298 == 2) {
+                titleY = height - height * 0.2f;
+                trickY = height - height * 0.14f;
+            }
+            int trick = boarder->Unknown28 + 0x19;
+            if (D_00337C58->Unknown730->Unknown1C->Tick & 0x20) {
+                D_00337FE8.func_0014EEE8(titleColour);
+                cFont* titleFont = D_00337C58->Unknown60;
+                titleFont->func_0019D770(entry.ScaleX, left + entry.X, top + titleY, func_002C5160(0xDF2));
+            }
+            cGameTrickInfo* info = &D_00337C58->Unknown730->Unknown38->func_001A7C58()->Unknown7F8;
+            info->func_00154688(player->Unknown870, boarder->Unknown464->Unknown38, trick);
+            D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+            info->func_00154B18(player->Unknown870, left + width * 0.5f, top + trickY);
+        }
+    }
+    if (Unknown104 & 0x400000) {
+        for (int i = 0; i < 12; i++) {
+            cAIUnknown5820& score = boarder->Unknown5820;
+            const tRiderScoreEvent& event = score.Events[i];
+            unsigned short text[32];
+            if (event.Type == 11) {
+                const tHUDEntry& entry = *getEntry(13);
+                float time = event.Time / event.Duration * 2.0f;
+                if (time > 1.0f) {
+                    int value = event.Value;
+                    time -= 1.0f;
+                    D_00337FE8.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 0.0f);
+                    func_0017CE38(text, func_002C5160(0xE29), value);
+                    float x = left + entry.X;
+                    float textWidth = font->textExtent(text, 0, entry.ScaleY);
+                    font->func_0019D568(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
+                }
+                break;
+            } else if (event.Type == 10) {
+                const tHUDEntry& entry = *getEntry(13);
+                float time = event.Time / event.Duration * 2.0f;
+                if (time > 1.0f) {
+                    time -= 1.0f;
+                    float fade = (1.0f - time) * alpha;
+                    if (event.Value < 0) {
+                        D_00337FE8.setColour(fade, 1.0f, 0.0f, 0.0f);
+                        text[0] = '-';
+                        func_001A6BA0(-event.Value, text + 1);
+                    } else {
+                        D_00337FE8.setColour(fade, 0.0f, 1.0f, 0.0f);
+                        text[0] = '+';
+                        func_001A6BA0(event.Value, text + 1);
+                    }
+                    float x = left + entry.X;
+                    float textWidth = font->textExtent(text, 0, entry.ScaleY);
+                    font->func_0019D568(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
+                }
+                break;
+            }
+        }
+    }
+    if (Unknown104 & 0x100) {
+        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        const tHUDEntry& bar = *getEntry(7);
+        const tHUDEntry& track = *getEntry(8);
+        for (int i = 0; i < NumMarkers; i++) {
+            float distance = rider->MarkerDistances[i];
+            distance /= 20000.0f;
+            if (distance > -1.0f && distance < 1.0f) {
+                float offset = distance * 150.0f;
+                float fade;
+                if (offset > 0.0f) {
+                    fade = (EA::Math::fAbs(distance) - 0.25f) * 4.0f;
+                } else {
+                    fade = (EA::Math::fAbs(distance) - 0.5f) * 2.0f;
+                }
+                if (fade < 0.0f) {
+                    fade = alpha;
+                } else if (fade > 1.0f) {
+                    fade = 0.0f;
+                } else {
+                    fade = (1.0f - fade) * alpha;
+                }
+                float x = left + bar.X + track.X;
+                float scale = 0.5f;
+                float y = bar.Y + track.Y - lineHeight * scale;
+                D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                switch (MarkerTypes[i]) {
+                case 0:
+                case 1:
+                case 2: {
+                    int id = 0xE23;
+                    if (MarkerTypes[i] != 1) {
+                        if (MarkerTypes[i] == 0) {
+                            id = 0xE22;
+                        } else if (MarkerTypes[i] == 2) {
+                            id = 0xE27;
+                        }
+                    }
+                    float textWidth = font->textExtent(func_002C5160(id), 0, scale);
+                    if (offset > 0.0f && MarkerTypes[i] == 1) {
+                        offset = 0.0f;
+                    }
+                    if (layout == 0) {
+                        x -= 20.0f;
+                    } else if (layout == 1) {
+                        x -= textWidth + 3.0f;
+                    } else {
+                        x += 3.0f;
+                    }
+                    font->func_0019D568(scale, x, y + offset, func_002C5160(id));
+                    break;
+                }
+                case -1:
+                    break;
+                }
+            }
+        }
+    }
+    if (Unknown104 & 0x1000000) {
+        if (D_00337C58->Unknown730->Unknown1C->getNumBoarders() == 1) {
+            const tHUDEntry& entry = *getEntry(37);
+            unsigned short goal[32];
+            unsigned short points[32];
+            unsigned short name[32];
+            unsigned short title[32];
+            func_0017CE38(title, func_002C5160(0xE28));
+            switch (rider->Unknown094) {
+            case 3:
+                func_0017CE38(name, func_002C5160(0xE35));
+                break;
+            case 2:
+                func_0017CE38(name, func_002C5160(0xE3B));
+                func_0017CE38(goal, func_002C5160(0xE25));
+                func_0017CE70(points, "%d", Unknown0F8[0]);
+                break;
+            case 1:
+                func_0017CE38(name, func_002C5160(0xE32));
+                func_0017CE38(goal, func_002C5160(0xE26));
+                func_0017CE70(points, "%d", Unknown0F8[1]);
+                break;
+            case 0:
+                func_0017CE38(goal, func_002C5160(0xE32));
+                func_0017CE70(points, "%d", Unknown0F8[2]);
+                break;
+            }
+            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+            if (rider->Unknown098 != 0.0f) {
+                float bounce = func_001A68F8(rider->Unknown098, 0.7f);
+                float nameScale = entry.ScaleX + bounce;
+                float titleScale = entry.ScaleY + bounce;
+                font->func_0019D568(nameScale, left + entry.X, top + entry.Y - lineHeight * nameScale, name);
+                font->func_0019D568(titleScale, left + entry.X, top + entry.Y, title);
+            } else if (rider->Unknown094 < 3) {
+                const tHUDEntry& next = rider->Unknown094 == 0 ? *getEntry(38) : *getEntry(39);
+                font->func_0019D568(next.ScaleX, left + next.X, top + next.Y - lineHeight * next.ScaleX, goal);
+                font->func_0019D568(next.ScaleY, left + next.X, top + next.Y, points);
+            }
+        }
+    }
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (replay && replay->ReplayError && replay->State == 0) {
+        cFont* errorFont = D_00337C58->Unknown60;
+        if (replay->ShowError > 0) {
+            float scale = 1.0f;
+            float textWidth = errorFont->textExtent(func_002C5160(0x1B8), 0, scale);
+            float x = left + width * 0.5f - textWidth * 0.5f;
+            float y = top + height - 30.0f;
+            D_00337FE8.setColour(alpha, 1.0f, 198.0f / 255.0f, 0.0f);
+            errorFont->func_0019D568(scale, x, y, func_002C5160(0x1B8));
+        }
+    }
+}
+
+// <4F70
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A6860__11cHUDOverlayi);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001A6860(int index)
+{
+    switch (D_00337C58->Unknown730->Unknown298) {
+    case 1:
+        D_003381E4 = 0;
+        break;
+    case 2:
+        if (!D_00337C58->Unknown730->func_0017F190()) {
+            if (index == 0) {
+                D_003381E4 = 1;
+            } else if (index == 1) {
+                D_003381E4 = 2;
+            }
+        }
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A68F8__11cHUDOverlayff);
+#ifdef SKIP_ASM
+float cHUDOverlay::func_001A68F8(float time, float scale)
+{
+    if (time > 0.25f) {
+        return 0.0f;
+    }
+    float angle = time * EA::Math::kPi * 4.0f;
+    float size = (1.0f - time) * 0.5f;
+    if (size < 0.05f) {
+        return 0.0f;
+    }
+    return func_00250D60(angle) * size * scale;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", _GLOBAL_$I$__11cHUDOverlay);
+
+INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__14cUnknown337FE8RC5tARGB);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_001A6AB8(const tARGB& colour)
+{
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A6AD0__11cHUDOverlayi);
+#ifdef SKIP_ASM
+void cHUDOverlay::func_001A6AD0(int index)
+{
+    D_003381E4 = index;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A6AE0__11cHUDOverlay);
+#ifdef SKIP_ASM
+int cHUDOverlay::func_001A6AE0()
+{
+    return D_003381E4;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_001A6AF0__11cHUDOverlayi);
+#ifdef SKIP_ASM
+tHUDEntry* cHUDOverlay::func_001A6AF0(int index)
+{
+    return &D_0033CA40[D_003381E4].Entries[index];
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", _$_11cHUDOverlay);
+#ifdef SKIP_ASM
+cHUDOverlay::~cHUDOverlay()
+{
+}
+#endif
+
+#ifdef SKIP_ASM
+// Last, so that the static initialiser comes after the file's functions.
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+
+// The file's own colours (descriptive names). Nothing but the static initialiser touches them.
+static tRGB HUDMagenta = tRGB(1.0f, 0.0f, 1.0f);
+static tRGB HUDPurple = tRGB(0.5f, 0.0f, 0.5f);
+static tRGB HUDBlue = tRGB(0.0f, 0.0f, 1.0f);
+static tRGB HUDDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
+#endif

@@ -1,0 +1,3 @@
+0x00181A48	func_00181A48	setColour	DESC	sets the colour from red, green and blue	high
+0x0010C120	func_0010C120	set	DESC	sets the four parts of the rotation	high
+0x001108D8	func_001108D8	addTo	DESC	adds a vector to another one	high

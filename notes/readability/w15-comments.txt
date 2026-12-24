@@ -1,0 +1,215 @@
+@src/fe/fe3danim.cpp:227-228  >> inline t3Vector getPartOfWay(const t3Vector& from, const t3Vector& to, float fraction)
+// Descriptive name: the part of the way from one vector to another. Inlined in retail: written in place, the function
+// below drops to 86%.
+@src/fe/fe3danim.cpp:320-320  >> tFE3DCameraScriptEntry kFrontEndCameraScripts[kNumFECam] = {
+// In retail its strings follow the constructor's.
+@src/fe/fe3danim.h:12-15  >> 
+// The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
+// the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
+// Every virtual an override replaces keeps the base slot's name (cFE3DThing's `unknownSlotN`). Inline functions have
+// out-of-line copies in the unit; GCC writes the classes and their inline functions in the reverse of the order here.
+@src/fe/fe3dcharacter.cpp:213-213  >> min.z() = position.Vector.Z + -50.0f;
+            // Only the added negative number matches.
+@src/fe/fe3dcharacter.h:12-13  >> enum tFE3DCharacterRider {
+// Which rider a character shows: an index into gRiderRecords. A type of its own, or fillEntry doesn't match.
+// Descriptive name: the real one isn't known.
+@src/fe/fe3dinput.cpp:3-3  >> #include "gamedelete.h"
+// The order follows retail's .rodata, which has the type names of these headers' classes, the last declared first.
+@src/fe/fe3dinput.cpp:16-16  >> #include "ui/overlaydefaults.h"
+// These two add part of the static initialiser retail has.
+@src/fe/fe3dinput.cpp:260-260  >> INCLUDE_ASM("fe/fe3dinput", func_0026D348__10cFE3DInput);
+// The compiler writes the last three: clearPlayer, the destructor and operator delete.
+@src/fe/fe3dlistwidgets.h:6-7  >> 
+// Descriptive file name. The widgets with lists; their code is in fe/fe3dwidgets.cpp too. In retail their type names stand
+// behind those of the text entries (fe/fe3dtextentry.h), so they are declared after them.
+@src/fe/fe3dscene.cpp:59-60  >> 
+// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
+// come before the functions' constants.
+@src/fe/fe3dscene.cpp:872-873  >> void cFE3D::Init()
+// The names of the steps are in retail's strings, in this order and behind the strings of the step each one names. For a step
+// without strings of its own only the order of the names is known.
+@src/fe/fe3dscene.h:227-229  >> inline cFE3DCharacter* getChosenCharacter(cFE3D* scene, int player)
+// Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
+// "% 12" in two functions that don't use the character (0x00274DF0 and 0x002759A0 of the select and accept screens). Not a
+// member: fe/fe3dscene has a copy of every inline member of cFE3D and none of this.
+@src/fe/fe3dscenelist.cpp:5-5  >> #include "ui/overlaydefaults.h"
+// This one adds the static initialiser retail has.
+@src/fe/fe3dsound.cpp:11-11  >> #include "ui/overlaycolours.h"
+// These two add the static initialiser retail has.
+@src/fe/fe3dstate.cpp:204-204  >> void cFE3DState::createFrame(int titleId, int commands, int duration)
+// 96.3%, see doc/problematic_functions.md
+@src/fe/fe3dstate.cpp:625-627  >> inline cFE3DInput*& getPad(cFE3DInput** pads, int index)
+// Descriptive name: one of the pad records. An accessor inferred from the code alone: retail works out the element's
+// address before the call of isCtrlBitSet and reads the pointer after it, as when an inline returns a reference.
+// Indexing the array in cFE3DState::onGainFocus gives 71.3%.
+@src/fe/fe3dstate.cpp:957-957  >> tMenuCommand kCommandIcons[17] = {
+// The unit's .data (doc/data_sections.md). It stands here because retail has the names' strings here.
+@src/fe/fe3dstatemcoverlay.cpp:712-712  >> float low = 0.0f;
+            // cPS2GraphicsMan::SetFilterBrightness, inlined in retail
+@src/fe/fe3dstatemcoverlay.cpp:921-921  >> void cFEStateMCOverlay::showMessage(const unsigned short* text)
+// 88.4%, see doc/problematic_functions.md
+@src/fe/fe3dstatemcoverlay.cpp:1061-1061  >> 
+int i = 0; // a for loop here doesn't match
+@src/fe/fe3dstates_character.cpp:79-79  >> void cFE3DStateCharacterSelect::onCreateScreen()
+// 98.7%, see doc/problematic_functions.md
+@src/fe/fe3dstates_character.cpp:687-687  >> cFE3DState* next = 0;
+    // Starts at 0 as in cFE3DStateCharacterModify's: retail goes on with a second copy of the new state, which needs it.
+@src/fe/fe3dstates_character.cpp:1071-1071  >> static_cast<cFE3DWidget*>(list->PreviousArrow)->setSize(30.000002f, 40.0f, 0.0f, 0.0f);
+    // the arrows' sizes (30.000002f is the value retail loads)
+@src/fe/fe3dstates_character.cpp:2899-2899  >> void cFE3DStateCustomBoard::onCreateScreen()
+// 99.8%, see doc/problematic_functions.md
+@src/fe/fe3dstates_character.h:56-57  >> inline void setTrickBookSounds(cFE3DMenu* menu)
+// Descriptive name: the sounds of the trick book's two menus. Retail reads the menu once for the three stores; this order
+// of the calls gives retail's order of the stores (2, 6, 4).
+@src/fe/fe3dstates_options.cpp:158-158  >> void cFE3DStateOptions::restoreGameSettings()
+// 96.4%, see doc/problematic_functions.md
+@src/fe/fe3dstates_options.cpp:308-308  >> void cFE3DStateOptions::showGameOptions()
+// 94.4%, see doc/problematic_functions.md
+@src/fe/fe3dstates_options.cpp:656-656  >> if (group == 1) {
+        // Retail tests for the second group twice and sets the same values both times.
+@src/fe/fe3dstates_options.cpp:972-972  >> void cFE3DStateOptions::createMemoryCardPage()
+// 92.1%, see doc/problematic_functions.md
+@src/fe/fe3dstates_options.cpp:1328-1328  >> case kGameOption_KmPerHour:
+    // Retail has these two the wrong way round; applyGameOptions sets the right one when the page is left.
+@src/fe/fe3dstates_title.cpp:254-256  >> void cFE3DStateDVDContent::onCreateScreen()
+// Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
+// two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
+// 99.5%, see doc/problematic_functions.md
+@src/fe/fe3dstates_title.cpp:695-696  >> void cFE3DStateDVDContent::createJukebox()
+// Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
+// That y, x and scale are declared first and set afterwards rests on the match alone: no plain order matches (99.6-99.9%).
+@src/fe/fe3dstates_title.cpp:820-820  >> 
+float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
+@src/fe/fe3dstates_title.cpp:877-877  >> 
+float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
+@src/fe/fe3dstates_title.cpp:1269-1269  >> static_cast<cFE3DWSingleLineText*>(Credit->Widget)->setAsciiString((gRiderRecords + next->
+        // A sum rather than an index: retail's addition has the scaled number first and the table's address second.
+@src/fe/fe3dstates_title.cpp:2067-2067  >> cFE3DMovieGeometry* movie = cAppMan::TheAppMan->FE3D->VenueMovies[i];
+        // The venue's; read before the test, as in retail. The match needs it so (97.0% without).
+@src/fe/fe3dstates_title.cpp:2342-2342  >> void cFE3DStateUserName::onGainFocus(cFE3DState* other)
+// 92.5%, see doc/problematic_functions.md
+@src/fe/fe3dtextentry.h:8-11  >> 
+// Descriptive file name. The entries with an icon, and the inline constructors of all four kinds of entry; they need both
+// headers above. The order of the constructors is that of their strings in retail's .rodata (0x003B3F80 in
+// fe/fe3dstates_options). They are inside SKIP_ASM, because the strings of an inline function reach .rodata even when
+// nothing calls it.
+@src/fe/fe3dtextentry.h:69-70  >> inline void cFE3DWTextEntry::setText(const unsigned short* text)
+// Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::createRecordsPage: with the
+// call written in place, the sum for the text's address has its operands the other way round.
+@src/fe/fe3dtextentry.h:81-82  >> inline void cFE3DWTextEntry::setText(int id)
+// Descriptive name, like the two above: the text of a string id. Retail reads an id out of an array before it sets up the call
+// (the stat loops of onCreateScreen of cFE3DStateCustomBoard and cFE3DStateCharacterSelect), as an argument of an inline is.
+@src/fe/fe3dwgroup.h:35-35  >> inline void lowerTo(float& limit, float value)
+// Descriptive name: lowers a limit to a smaller value. Only an inline like this and the next one matches.
+@src/fe/fe3dwidget.cpp:10-10  >> #include "ui/overlaydefaults.h"
+// These two add the static initialiser retail has.
+@src/fe/fe3dwidget.h:23-23  >> cFE3DWidget(cFE3DState* state = 0, cFE3DWidget* parent = 0)
+    // Always inlined in retail. The widgets with a default constructor of their own pass no state.
+@src/fe/fe3dwidget.h:147-150  >> inline const t4Vector& getWidgetSize(const cFE3DWidget& widget) { return widget.Size; }
+// Descriptive name: the widget's size by reference. No member of the class: retail has a copy of every inline member in
+// fe/fe3dwidget and none of this one. c2PTrackLoad's slot 7 reads the bar's height through the address of the size, which
+// retail keeps on the stack from the constructor on: with this getter the function matches, with the member or getHeight it is
+// at 95.9%.
+@src/fe/fe3dwidgets.cpp:28-28  >> #include "ui/overlaydefaults.h"
+// These two add the static initialiser retail has.
+@src/fe/fe3dwlist.cpp:14-14  >> #include "ui/overlaydefaults.h"
+// These two add the static initialiser retail has.
+@src/fe/fe3dwlist.cpp:43-43  >> static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == kMenu_Ver
+// Descriptive name: whether the list runs down. Only an inline matches where the list tests this.
+@src/ui/fe3dgroup.h:4-4  >> #include "ui/uilistops.h"
+// Descriptive file name. Apart from ui/uidef.h, as the inline members use the operators of ui/uilistops.h. ui/uidef.cpp has the rest.
+@src/ui/hudoverlay.cpp:4-4  >> #include "bx/appman.h"
+// Keep the order of the includes (doc/decomp_workflow.md).
+@src/ui/hudoverlay.cpp:733-733  >> 
+int i = 0; // a for loop here doesn't match
+@src/ui/hudoverlay.cpp:938-939  >> void cHUDOverlay::drawPictures(int index, float top, float left, float width, float height
+// Does not match yet, see doc/problematic_functions.md
+// Draws one view's shapes and the texts of the score events. The panel positions are the layout's, moved by the view's.
+@src/ui/hudoverlay.cpp:1977-1977  >> 
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+@src/ui/hudoverlay.h:230-231  >> tHUDEntry* getEntry(int index) { return &gHUDLayouts[gHUDLayout].Entries[index]; }
+    // Keep the order of the inline functions (doc/decomp_workflow.md).
+    // Descriptive name: Returns where a part of the display is drawn.
+@src/ui/mockupeditor.cpp:682-682  >> int gMockupBlinkTimer = 0;
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+@src/ui/overlaycolours.h:7-8  >> static tRGB OverlayRed = tRGB(1.0f, 0.0758f, 0.002f);
+// Descriptive names: three colours that every file including this header gets its own copy of. Where it may be included
+// and why the colours are written like this is in doc/decomp_workflow.md.
+@src/ui/overlaydefaults.h:7-8  >> static tOverlayRecord DefaultOverlayRecord;
+// Descriptive name: a default overlay record that every file including this header gets its own copy of.
+// Include it only under #ifdef SKIP_ASM, and only where doc/decomp_workflow.md says.
+@src/ui/overlayman.cpp:8-8  >> #include "ui/textblock.h"
+// Keep the order of the includes (doc/decomp_workflow.md).
+@src/ui/overlayman.cpp:707-707  >> 
+int i = 0; // a for loop here doesn't match
+@src/ui/overlayman.cpp:741-741  >> 
+int i = 0; // a for loop here doesn't match
+@src/ui/overlayman.cpp:1515-1515  >> void cResultsOverlay::renderFront()
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:2811-2811  >> void cRaceResultsOverlay::setupCircuitRaceResults()
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:3064-3064  >> void cRaceResultsOverlay::setupShowoffResults()
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:3182-3182  >> int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:3432-3432  >> void cRaceResultsOverlay::renderFront()
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:4218-4218  >> inline cUnknownTextTable* textTable()
+// Descriptive name: the game's text table. An inline of its own, as the table has to be read before the text's id.
+@src/ui/overlayman.cpp:4272-4272  >> void cUnlockedOverlay::onShow(int arg)
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:4803-4803  >> bool cHiScoreRecordOverlay::showNextRecord()
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:4932-4932  >> 
+float filled = step * 14.0f * mProgress + step; // named: the match needs it
+@src/ui/overlayman.cpp:5092-5092  >> void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes,
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:5604-5604  >> 
+help.setAlign(1); // the first text's, as in retail
+@src/ui/overlayman.cpp:5621-5621  >> void cSelectNextVenueOverlay::onShow(int arg)
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/overlayman.cpp:6457-6457  >> 
+// Defined inline in saveoverlay.h.
+@src/ui/overlayman.h:4-6  >> 
+// The in-game screen overlays (RTTI names) and the manager that owns them. This is the header of the unit
+// `ui/overlayman` (the file's real name is unknown; SSX 3 has no such classes).
+// Keep the order of the classes and of their inline functions (doc/decomp_workflow.md).
+@src/ui/overlayman.h:62-65  >> class cOverlayMan : public cBxObjNode {
+// Keeps 19 overlays (the retail constructor, 0x700 bytes, makes them in this order: the HUD, ..., the
+// countdown at 4, the pop-finish at 7, the pop-async-load at 8, the lesson at 10, the black fade at 12, the
+// lesson controller at 14, ...).
+// The game holds it at 0x38 of the object the application keeps at 0x730. Size 0x5C.
+@src/ui/replayoverlay.cpp:1482-1482  >> void cReplayOverlay::updateQuitMessage()
+// Does not match yet, see doc/problematic_functions.md
+@src/ui/replayoverlay.h:4-4  >> 
+// The two overlays of a replay. Keep the order of their inline functions (doc/decomp_workflow.md).
+@src/ui/resultsoverlay.h:4-6  >> 
+// The base of the results screens, with the tables of texts, places and colours that they fill in and that renderFront
+// draws: gResultsText by column and row, gResultsHeadings by column, and gResultsTitle.
+// Keep the order of the variables and of the inline functions (doc/decomp_workflow.md).
+@src/ui/saveoverlay.h:4-10  >> 
+// The overlays of the unit `ui/overlayman` that also act as memory card screens. cSaveOverlay (RTTI name: the string
+// "12cSaveOverlay" in the type-info function at 0x1BFF08) derives from cMCOverlayManager and has cBackdropOverlay as
+// a virtual base: its constructor (0x1B8568) takes the in-charge flag in a1 and builds the backdrop at 0x438 when
+// asked to, so every constructor and destructor here has a flag parameter. The vtable pointer of the memory card
+// part is at 0x428, the pointer to the backdrop at 0x42C. In the pause overlay the backdrop sits at 0x820, after
+// the overlay's own data.
+// The inline functions have out-of-line copies in the unit.
+@src/ui/textblock.cpp:415-415  >> 
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+@src/ui/uidef.h:70-71  >> class cUnknown270218 : public t4Matrix {
+// The matrix that a group draws its things with; its real name isn't known. It stands here because retail has the copy of its
+// destructor between those of cFE3DThing and cList.
+@src/ui/uidef.h:193-194  >> void setPosition(float x, float y, float z, float w) { setPosition(t4Vector(x, y, z, w)); 
+    // Descriptive name: Moves the thing, and what it holds, to a position. This one stands before the function that it calls: in
+    // retail it is always in line and still calls the other one.
+@src/ui/uilistops.h:6-10  >> 
+// Descriptive file name. No #pragma interface here: retail has the out-of-line copies of these functions in every object
+// file that uses the classes, not in one alone. The classes stand in the reverse of the copies' order (0x002AB1E0 to
+// 0x002AB820 in fe/fe3dstates_options is a complete set), because GCC writes the copies from the last class to the first.
+// More operators follow in fe/fe3dwgroup.h. In retail every file with cListOperator's type
+// name has those of all the operators here, in this order.
+@src/ui/uilistops.h:23-23  >> class cListFE3DDestroyOp : public cListOperator {
+// Only its type name is in retail: nothing makes one, so its function and members are unknown.
+@src/ui/uilistops.h:57-57  >> class cListFE3DVisibleOp : public cListOperator {
+// Only its type name is in retail, like cListFE3DDestroyOp's.

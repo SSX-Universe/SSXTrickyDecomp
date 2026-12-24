@@ -1,0 +1,165 @@
+address	old_name	new_name	source	evidence	confidence
+002663F8	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DCharacter	high
+00266DF8	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DCharacter	high
+00268940	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DDialog	high
+00268A80	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DDialog	high
+00268BD0	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DDialog	high
+00268CF8	unknownSlot16	isDialog	DESC	Whether this is a dialog; only cFE3DDialog returns 1. | slot 16 of cFE3DDialog	high
+00268E38	unknownSlot21	isGroup	DESC	Whether this is a widget group; 1 from cFE3DWGroup down. | slot 21 of cFE3DWGroup	high
+00268E40	unknownSlot8	updateActivity	RTTI	cListFE3DUpdateActivityOp calls exactly this slot; slot 8 of cFE3DWGroup	high
+00268E90	unknownSlot7	resetActivity	RTTI	cListFE3DResetActivityOp calls exactly this slot; slot 7 of cFE3DWGroup	high
+00268EE0	unknownSlot6	skipActivity	RTTI	cListFE3DSkipActivityOp calls exactly this slot; slot 6 of cFE3DWGroup	high
+00268F30	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DWGroup	high
+00268F90	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWGroup	high
+00268FF0	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWGroup	high
+002690B8	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DWGroup	high
+00269190	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWGroup	high
+002691F8	unknownSlot36	getExtent	RTTI	cListFE3DGetExtentOp calls exactly this slot; slot 36 of cFE3DWGroup	high
+00269270	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DWGroup	high
+00269B08	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DGeometry	high
+00269D10	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DMovieGeometry	high
+00269ED0	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DAnim	high
+00269EE8	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DAnimRotate	high
+0026A370	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DAnimRotate	high
+0026A430	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DAnimTranslate	high
+0026A658	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DCamera	high
+0026AC98	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DCameraScripted	high
+0026B2B0	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DCameraScripted	high
+0026B450	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DCameraCombined	high
+0026B480	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DCameraCombined	high
+0026B4B8	unknownSlot28	isFinished	DESC	Whether the camera has finished moving; the plain camera always has. | slot 28 of cFE3DCameraCombined	high
+0026C4F0	unknownSlot28	isFinished	DESC	Whether the camera has finished moving; the plain camera always has. | slot 28 of cFE3DCameraScripted	high
+0026C598	unknownSlot28	isFinished	DESC	Whether the camera has finished moving; the plain camera always has. | slot 28 of cFE3DCamera	high
+0026D658	unknownSlot40	addEntry	DESC	Adds an entry to the end of the menu's list (cFE3DMenu and cFE3DWList only). | slot 40 of cFE3DMenu	high
+0026D660	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DMenu	high
+0026E150	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DMenu	high
+0026E658	unknownSlot41	selectNext	DESC	Selects the next entry (cFE3DMenu and cFE3DWList only). | slot 41 of cFE3DMenu	high
+0026E7B8	unknownSlot42	selectPrevious	DESC	Selects the previous entry (cFE3DMenu and cFE3DWList only). | slot 42 of cFE3DMenu	high
+0026E918	unknownSlot5	setActiveDefaultStartData	RTTI	cListFE3DSetActiveDefaultStartDataOp calls exactly this slot; slot 5 of cFE3DMenu	high
+0026E9A8	unknownSlot7	resetActivity	RTTI	cListFE3DResetActivityOp calls exactly this slot; slot 7 of cFE3DMenu	high
+0026EA98	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DMenu	high
+0026EB98	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DMenu	high
+0026EC40	unknownSlot36	getExtent	RTTI	cListFE3DGetExtentOp calls exactly this slot; slot 36 of cFE3DMenu	high
+0026EFD8	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DMenu	high
+0026F4C8	unknownSlot18	isMenu	DESC	Whether this is a menu; 1 from cFE3DMenu down. | slot 18 of cFE3DMenu	high
+0026F4D0	unknownSlot29	setFocus	DESC	Stores the focus flag and updates the colour. | SSX 3: cUIThing::setFocus at 0x003A4A48 in src/ui/uithing.h:114; slot 29 of cFE3DMenu	high
+0026F5C0	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DMenu	high
+0026F8D8	unknownSlot43	setSelectedByIndex	DESC	Takes the focus from the selected entry and selects the one with the index. | SSX 3: cUIMenu::setSelectedByIndex at 0x0039B960 in src/ui/uimenu.h:131; slot 43 of cFE3DMenu	high
+00275D30	unknownSlot22	isEntry	DESC	Whether this is an entry with a widget; 1 from cFE3DWEntry down. | slot 22 of cFE3DTextIcon	high
+00275D48	unknownSlot19	isIcon	DESC	Whether this is an icon; 1 from cFE3DIcon down. | slot 19 of cFE3DTextIcon	high
+00293290	unknownSlot22	isEntry	DESC	Whether this is an entry with a widget; 1 from cFE3DWEntry down. | slot 22 of cFE3DIconText	high
+002932A0	unknownSlot19	isIcon	DESC	Whether this is an icon; 1 from cFE3DIcon down. | slot 19 of cFE3DIconText	high
+00293318	unknownSlot19	isIcon	DESC	Whether this is an icon; 1 from cFE3DIcon down. | slot 19 of cFE3DIconEntry	high
+002ABCA0	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DGroup	high
+002ABDA8	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DGroup	high
+002ABE60	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DGroup	high
+002AC288	unknownSlot5	setActiveDefaultStartData	RTTI	cListFE3DSetActiveDefaultStartDataOp calls exactly this slot; slot 5 of cFE3DThing	high
+002AC428	unknownSlot6	skipActivity	RTTI	cListFE3DSkipActivityOp calls exactly this slot; slot 6 of cFE3DThing	high
+002AC478	unknownSlot7	resetActivity	RTTI	cListFE3DResetActivityOp calls exactly this slot; slot 7 of cFE3DThing	high
+002AC580	unknownSlot7	resetActivity	RTTI	cListFE3DResetActivityOp calls exactly this slot; slot 7 of cFE3DGroup	high
+002AC5D0	unknownSlot6	skipActivity	RTTI	cListFE3DSkipActivityOp calls exactly this slot; slot 6 of cFE3DGroup	high
+002AC620	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DGroup	high
+002ACA20	unknownSlot26	isNameEntry	DESC	Whether this is the name entry; only cFE3DWNameEntry returns 1. | slot 26 of cFE3DThing	high
+002ACA28	unknownSlot25	isColouredText	DESC	Whether this is a coloured text; only cFE3DWColouredText returns 1. | slot 25 of cFE3DThing	high
+002ACA30	unknownSlot24	isText	DESC	Whether this is a text box; only cFE3DWText returns 1. | slot 24 of cFE3DThing	high
+002ACA38	unknownSlot23	isProgressBar	DESC	Whether this is a progress bar; only cFE3DProgressBar returns 1. | slot 23 of cFE3DThing	high
+002ACA40	unknownSlot22	isEntry	DESC	Whether this is an entry with a widget; 1 from cFE3DWEntry down. | slot 22 of cFE3DThing	high
+002ACA48	unknownSlot21	isGroup	DESC	Whether this is a widget group; 1 from cFE3DWGroup down. | slot 21 of cFE3DThing	high
+002ACA50	unknownSlot20	isTiledIcon	DESC	Whether this is a tiled icon; only cFE3DTiledIcon returns 1. | slot 20 of cFE3DThing	high
+002ACA58	unknownSlot19	isIcon	DESC	Whether this is an icon; 1 from cFE3DIcon down. | slot 19 of cFE3DThing	high
+002ACA60	unknownSlot18	isMenu	DESC	Whether this is a menu; 1 from cFE3DMenu down. | slot 18 of cFE3DThing	high
+002ACA68	unknownSlot17	isList	DESC	Whether this is a list; only cFE3DWList returns 1. | slot 17 of cFE3DThing	high
+002ACA70	unknownSlot16	isDialog	DESC	Whether this is a dialog; only cFE3DDialog returns 1. | slot 16 of cFE3DThing	high
+002ACA78	unknownSlot15	isWidget	DESC	Whether this is a widget; 1 from cFE3DWidget down. | slot 15 of cFE3DThing	high
+002ACAF8	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DThing	high
+002ACBB8	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DThing	high
+002ACBE0	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DThing	high
+002ACBE8	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DThing	high
+002ACC80	unknownSlot9	setColour	DESC	Stores the colour. | SSX 3: cUIThing::setColour at 0x003A4AF8 in src/ui/uithing.h:118; slot 9 of cFE3DThing	high
+002ACCA8	unknownSlot8	updateActivity	RTTI	cListFE3DUpdateActivityOp calls exactly this slot; slot 8 of cFE3DThing	high
+002ACCF0	unknownSlot4	setVisible	DESC	Stores the visible flag that isVisible returns. | SSX 3: cUIThing::setVisible at 0x003A4A88 in src/ui/uithing.h:116; slot 4 of cFE3DThing	high
+002ACCF8	unknownSlot3	setActive	DESC	Stores the active flag that isActive returns; groups pass it on. | SSX 3: cUIThing::setActive at 0x003A49E8 in src/ui/uithing.h:110; slot 3 of cFE3DThing	high
+002AD250	unknownSlot5	setActiveDefaultStartData	RTTI	cListFE3DSetActiveDefaultStartDataOp calls exactly this slot; slot 5 of cFE3DWidget	high
+002AD2C0	unknownSlot7	resetActivity	RTTI	cListFE3DResetActivityOp calls exactly this slot; slot 7 of cFE3DWidget	high
+002AD380	unknownSlot8	updateActivity	RTTI	cListFE3DUpdateActivityOp calls exactly this slot; slot 8 of cFE3DWidget	high
+002AD7D0	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWidget	high
+002AD7D8	unknownSlot15	isWidget	DESC	Whether this is a widget; 1 from cFE3DWidget down. | slot 15 of cFE3DWidget	high
+002AD828	unknownSlot38	setSize	DESC	Stores the widget's size. | SSX 3: cUIThing::setSize at 0x003A4CB0 in src/ui/uithing.h:128; slot 38 of cFE3DWidget	high
+002AD838	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWidget	high
+002AD848	unknownSlot36	getExtent	RTTI	cListFE3DGetExtentOp calls exactly this slot; slot 36 of cFE3DWidget	high
+002AD8E8	unknownSlot35	setDisabledFocusedColour	DESC	Sets the colour used while the widget is disabled and focused. | slot 35 of cFE3DWidget	high
+002AD910	unknownSlot34	setDisabledColour	DESC	Sets the colour used while the widget is disabled without the focus. | slot 34 of cFE3DWidget	high
+002AD938	unknownSlot33	setUnfocusedColour	DESC	Sets the colour used while the widget is enabled without the focus. | slot 33 of cFE3DWidget	high
+002AD960	unknownSlot32	setFocusedColour	DESC	Sets the colour used while the widget is focused and enabled. | slot 32 of cFE3DWidget	high
+002ADA20	unknownSlot31	setEnabled	DESC	Stores the enabled flag and updates the colour. | SSX 3: cUIThing::setEnabled at 0x003A4A28 in src/ui/uithing.h:112; slot 31 of cFE3DWidget	high
+002ADA28	unknownSlot30	setStatic	DESC	Stores the static flag; menus skip static entries. | SSX 3: cUIThing::setStatic at 0x003A4A68 in src/ui/uithing.h:115; slot 30 of cFE3DWidget	high
+002ADA30	unknownSlot29	setFocus	DESC	Stores the focus flag and updates the colour. | SSX 3: cUIThing::setFocus at 0x003A4A48 in src/ui/uithing.h:114; slot 29 of cFE3DWidget	high
+002ADAA0	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DWidget	high
+002ADCE8	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DIcon	high
+002ADFC8	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DTiledIcon	high
+002AE880	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DProgressBar	high
+002AEF28	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DProgressBar	high
+002AF0B8	unknownSlot9	setColour	DESC	Stores the colour. | SSX 3: cUIThing::setColour at 0x003A4AF8 in src/ui/uithing.h:118; slot 9 of cFE3DWEntry	high
+002AF140	unknownSlot32	setFocusedColour	DESC	Sets the colour used while the widget is focused and enabled. | slot 32 of cFE3DWEntry	high
+002AF1C8	unknownSlot33	setUnfocusedColour	DESC	Sets the colour used while the widget is enabled without the focus. | slot 33 of cFE3DWEntry	high
+002AF250	unknownSlot34	setDisabledColour	DESC	Sets the colour used while the widget is disabled without the focus. | slot 34 of cFE3DWEntry	high
+002AF2D8	unknownSlot35	setDisabledFocusedColour	DESC	Sets the colour used while the widget is disabled and focused. | slot 35 of cFE3DWEntry	high
+002AF360	unknownSlot4	setVisible	DESC	Stores the visible flag that isVisible returns. | SSX 3: cUIThing::setVisible at 0x003A4A88 in src/ui/uithing.h:116; slot 4 of cFE3DWEntry	high
+002AF3C8	unknownSlot29	setFocus	DESC	Stores the focus flag and updates the colour. | SSX 3: cUIThing::setFocus at 0x003A4A48 in src/ui/uithing.h:114; slot 29 of cFE3DWEntry	high
+002AF438	unknownSlot3	setActive	DESC	Stores the active flag that isActive returns; groups pass it on. | SSX 3: cUIThing::setActive at 0x003A49E8 in src/ui/uithing.h:110; slot 3 of cFE3DWEntry	high
+002AF4A0	unknownSlot31	setEnabled	DESC	Stores the enabled flag and updates the colour. | SSX 3: cUIThing::setEnabled at 0x003A4A28 in src/ui/uithing.h:112; slot 31 of cFE3DWEntry	high
+002AF510	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DWEntry	high
+002AF5C0	unknownSlot36	getExtent	RTTI	cListFE3DGetExtentOp calls exactly this slot; slot 36 of cFE3DWEntry	high
+002AF8C0	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWEntry	high
+002AFB30	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWEntry	high
+002AFE48	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DWEntry	high
+002AFEC8	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWEntry	high
+002B0000	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DWListBox	high
+002B0150	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWListBox	high
+002B01F8	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWListBox	high
+002B0468	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWNameEntry	high
+002B0528	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWNameEntry	high
+002B0850	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DWNameEntry	high
+002B0DD8	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWText	high
+002B0E78	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWText	high
+002B0EA0	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWText	high
+002B1340	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWSingleLineText	high
+002B1388	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWSingleLineText	high
+002B14B8	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWSingleLineText	high
+002B14E0	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWSingleLineText	high
+002B1770	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWColouredText	high
+002B19F8	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWColouredText	high
+002B1A00	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWColouredText	high
+002B1D60	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DScrollingText	high
+002B2048	unknownSlot38	setSize	DESC	Stores the widget's size. | SSX 3: cUIThing::setSize at 0x003A4CB0 in src/ui/uithing.h:128; slot 38 of cFE3DScrollingText	high
+002B2080	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DScrollingText	high
+002B2420	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DScrollingText	high
+002B2510	unknownSlot28	onInput	RTTI	cListFE3DOnInputOp calls exactly this slot; also cUIThing::onInput in SSX 3; slot 28 of cFE3DScrollingText	high
+002B26C8	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DScrollingText	high
+002B2990	unknownSlot26	isNameEntry	DESC	Whether this is the name entry; only cFE3DWNameEntry returns 1. | slot 26 of cFE3DWNameEntry	high
+002B2998	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWNameEntry	high
+002B30D0	unknownSlot22	isEntry	DESC	Whether this is an entry with a widget; 1 from cFE3DWEntry down. | slot 22 of cFE3DWEntry	high
+002B30D8	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWEntry	high
+002B37D8	unknownSlot23	isProgressBar	DESC	Whether this is a progress bar; only cFE3DProgressBar returns 1. | slot 23 of cFE3DProgressBar	high
+002B37E0	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DProgressBar	high
+002B3F38	unknownSlot20	isTiledIcon	DESC	Whether this is a tiled icon; only cFE3DTiledIcon returns 1. | slot 20 of cFE3DTiledIcon	high
+002B43E8	unknownSlot19	isIcon	DESC	Whether this is an icon; 1 from cFE3DIcon down. | slot 19 of cFE3DIcon	high
+002B4828	unknownSlot25	isColouredText	DESC	Whether this is a coloured text; only cFE3DWColouredText returns 1. | slot 25 of cFE3DWColouredText	high
+002B4830	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWColouredText	high
+002B4CB8	unknownSlot24	isText	DESC	Whether this is a text box; only cFE3DWText returns 1. | slot 24 of cFE3DWText	high
+002B4CE8	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DWText	high
+002B4D38	unknownSlot38	setSize	DESC	Stores the widget's size. | SSX 3: cUIThing::setSize at 0x003A4CB0 in src/ui/uithing.h:128; slot 38 of cFE3DWText	high
+002B4D90	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWText	high
+002B4DF0	unknownSlot9	setColour	DESC	Stores the colour. | SSX 3: cUIThing::setColour at 0x003A4AF8 in src/ui/uithing.h:118; slot 9 of cFE3DWText	high
+002B5A30	unknownSlot12	update	RTTI	cListFE3DUpdateOp calls exactly this slot; slot 12 of cFE3DWList	high
+002B5A78	unknownSlot10	render	RTTI	cListFE3DRenderOp calls exactly this slot; slot 10 of cFE3DWList	high
+002B5C80	unknownSlot11	renderText	RTTI	cListFE3DRenderTextOp calls exactly this slot; slot 11 of cFE3DWList	high
+002B5E40	unknownSlot41	selectNext	DESC	Selects the next entry (cFE3DMenu and cFE3DWList only). | slot 41 of cFE3DWList	high
+002B5E98	unknownSlot42	selectPrevious	DESC	Selects the previous entry (cFE3DMenu and cFE3DWList only). | slot 42 of cFE3DWList	high
+002B5EF0	unknownSlot39	format	RTTI	cListFE3DFormatOp calls exactly this slot; slot 39 of cFE3DWList	high
+002B60F0	unknownSlot36	getExtent	RTTI	cListFE3DGetExtentOp calls exactly this slot; slot 36 of cFE3DWList	high
+002B6210	unknownSlot37	getSize	DESC	Copies the widget's size out. | SSX 3: cUIThing::getSize at 0x003A4C90 in src/ui/uithing.h:127; slot 37 of cFE3DWList	high
+002B6560	unknownSlot17	isList	DESC	Whether this is a list; only cFE3DWList returns 1. | slot 17 of cFE3DWList	high
+002B6568	unknownSlot43	setSelectedByIndex	DESC	Takes the focus from the selected entry and selects the one with the index. | SSX 3: cUIMenu::setSelectedByIndex at 0x0039B960 in src/ui/uimenu.h:131; slot 43 of cFE3DWList	high
+002B66D8	unknownSlot5	setActiveDefaultStartData	RTTI	cListFE3DSetActiveDefaultStartDataOp calls exactly this slot; slot 5 of cFE3DWList	high
+002B6720	unknownSlot13	offset	RTTI	cListFE3DOffsetOp calls exactly this slot; slot 13 of cFE3DWList	high

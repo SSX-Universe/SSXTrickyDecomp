@@ -1,0 +1,36 @@
+## intersect/worldsphtree > fe/fe3dscene: border 0x2a9708, plain rows []; best start 0x2a96b0 (moves 0x58), equal 0x670 of 0x11b4 (1165 own bytes), align 16; second 0x2a9660 0x1 
+   bytes b'Script|CircFIFOBuff|f3txtNTRY|f3icnNTRY|f3icnTXTntry|f3txtICNntr|'
+   code refs none ; data words none
+   before start b'18SphereTreeBufCache|'
+## fe/fe3dcharacter > _Unknown/tu_00268940: border 0x2aad50, plain rows []; best start 0x2aad00 (moves 0x50), equal 0xbf4 of 0xbf4 (1571 own bytes), align 8; second 0x2aad50 0x0 
+   bytes b'CircFIFOBuff|f3txtNTRY|f3icnNTRY|f3icnTXTntry|f3txtICNntr|'
+   code refs none ; data words none
+   before start b'11cGameModule|13cExecutionMan|'
+## _Unknown/tu_0026CF60 > fe/fe3dmenu: border 0x2add18, plain rows ['0x2add08']; best start 0x2add08 (moves 0x10), equal 0xa24 of 0xa24 (1500 own bytes), align 8; second 0x2add18 0x0 
+   bytes b'CircFIFOBuff|'
+   code refs none ; data words none
+   before start b'|17cSpinControlState|'
+## _Unknown/tu_0026FE50 > _Unknown/tu_00270328: border 0x2ae910, plain rows []; best start 0x2ae900 (moves 0x10), equal 0xbcc of 0xbcc (1404 own bytes), align 16; second 0x2ae910 0x0 
+   bytes b'CircFIFOBuff|'
+   code refs none ; data words none
+   before start b'perator|\x88\x95&|`\x95&|\xe0T/|'
+## _Unknown/tu_00270328 > fe/fe3dstate: border 0x2af4e0, plain rows []; best start 0x2af4d0 (moves 0x10), equal 0x59 of 0xf04 (58 own bytes), align 8; second 0x2af4e0 0x0 
+   bytes b'CircFIFOBuff|'
+   code refs none ; data words none
+   before start b'|17cSpinControlState|'
+## _Unknown/tu_002AB860 > ui/uidef: border 0x2b68b0, plain rows []; best start 0x2b6890 (moves 0x20), equal 0x300 of 0x520 (96 own bytes), align 16; second 0x2b6898 0x2 
+   bytes b'%d|%d%s|%f|%f%s|'
+   code refs none ; data words none
+   before start b'17cSpinControlState|'
+## ui/uidef > _Unknown/tu_002AD250: border 0x2b6e00, plain rows []; best start 0x2b6db0 (moves 0x50), equal 0x651 of 0x9cc (846 own bytes), align 16; second 0x2b6e00 0x0 
+   bytes b'CircFIFOBuff|f3txtNTRY|f3icnNTRY|f3icnTXTntry|f3txtICNntr|'
+   code refs none ; data words none
+   before start b'|\xe8\x99&|\x88\x95&|`\x95&|\xe0T/|'
+## _Unknown/tu_002AD250 > fe/fe3dwidgets: border 0x2b77d0, plain rows []; best start 0x2b7780 (moves 0x50), equal 0x58 of 0x1804 (54 own bytes), align 8; second 0x2b77d0 0x0 
+   bytes b'CircFIFOBuff|f3txtNTRY|f3icnNTRY|f3icnTXTntry|f3txtICNntr|'
+   code refs none ; data words none
+   before start b'|17cSpinControlState|'
+## fe/fe3dwidgets > _Unknown/tu_002B51D8: border 0x2b8fd8, plain rows []; best start 0x2b8f88 (moves 0x50), equal 0xa14 of 0xa14 (1588 own bytes), align 8; second 0x2b8fd8 0x0 
+   bytes b'CircFIFOBuff|f3txtNTRY|f3icnNTRY|f3icnTXTntry|f3txtICNntr|'
+   code refs none ; data words none
+   before start b'QRSTUVWXYZ1234567890 !()de|'

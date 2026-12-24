@@ -1,0 +1,360 @@
+diff --git a/src/ai/boarder.cpp b/src/ai/boarder.cpp
+index a779f5f1..938965a5 100644
+--- a/src/ai/boarder.cpp
++++ b/src/ai/boarder.cpp
+@@ -1211,8 +1211,7 @@ void cBoarder::putAtGate(int countdown)
+     initAlways();
+     RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
+     RiderAnim.updateAnimation(1.0f);
+-    t4Matrix matrix;
+-    matrix = t4Matrix::Identity;
++    t4Matrix matrix = t4Matrix::Identity;
+     Model.poseBoard(&matrix);
+     Model.poseBody(&matrix);
+     t4Matrix* bones = getMatrices(Model.Parts[0]);
+diff --git a/src/ai/boarderrender.cpp b/src/ai/boarderrender.cpp
+index 67ddeef7..5b5358d0 100644
+--- a/src/ai/boarderrender.cpp
++++ b/src/ai/boarderrender.cpp
+@@ -311,11 +311,11 @@ void cAIUnknown3E0PartA320::render()
+     if (NumStrips != 0) {
+         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+         graphics->SetDepthMask(1);
+-        graphics->SetPixelTest(0, 0, 0.08f);
+-        graphics->SetBlendMode(3);
+-        graphics->SetAlphaSort(2, 0);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
++        graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
+-        graphics->SetTextureClamp(0, 0);
++        graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
+         for (int i = 0; i < NumStrips; i++) {
+             tBoardSprayStrip& strip = Unknown0020[(NewestStrip + i) % 5];
+             if (strip.Unknown3B8 > strip.Unknown3BC) {
+@@ -371,9 +371,9 @@ void cAIUnknown3E0PartA320::render()
+             }
+         }
+         graphics->SetDepthMask(0);
+-        graphics->SetPixelTest(0, 2, 0.08f);
+-        graphics->SetAlphaSort(0, 0);
+-        graphics->SetBlendMode(3);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
++        graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+     }
+ }
+ #endif
+@@ -511,10 +511,10 @@ void cAIUnknown3E0Part99B0::render()
+ {
+     Unknown0970.render();
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetPixelTest(0, 0, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
+     graphics->SetDepthMask(1);
+-    graphics->SetBlendMode(5);
+-    graphics->SetAlphaSort(2, 0);
++    graphics->SetBlendMode(GM_BLEND_ADD);
++    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+     for (int i = 0; i < Unknown0960; i++) {
+         tBoardSprayParticle99B0& particle = Unknown0000[(Unknown0964 + i) % 30];
+         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Unknown44 + 24], 0);
+@@ -532,10 +532,10 @@ void cAIUnknown3E0Part99B0::render()
+         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown30[0], particle.Unknown30[1],
+                              reinterpret_cast<const tARGB&>(particle.Unknown20));
+     }
+-    graphics->SetPixelTest(0, 2, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+     graphics->SetDepthMask(0);
+-    graphics->SetAlphaSort(0, 0);
+-    graphics->SetBlendMode(3);
++    graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+ }
+ #endif
+ 
+@@ -625,10 +625,10 @@ INCLUDE_ASM("ai/boarderrender", render__18cAIUnknown3E0Part0);
+ void cAIUnknown3E0Part0::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetPixelTest(0, 0, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
+     graphics->SetDepthMask(1);
+-    graphics->SetBlendMode(5);
+-    graphics->SetAlphaSort(2, 0);
++    graphics->SetBlendMode(GM_BLEND_ADD);
++    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+     for (int i = 0; i < Unknown1C10; i++) {
+         tBoardSprayParticle0& particle = Unknown0010[(Unknown1C14 + i) % 64];
+         if (particle.Unknown00 > particle.Unknown5C) {
+@@ -647,10 +647,10 @@ void cAIUnknown3E0Part0::render()
+         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1],
+                              reinterpret_cast<const tARGB&>(particle.Unknown48));
+     }
+-    graphics->SetPixelTest(0, 2, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+     graphics->SetDepthMask(0);
+-    graphics->SetAlphaSort(0, 0);
+-    graphics->SetBlendMode(3);
++    graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+ }
+ #endif
+ 
+@@ -742,10 +742,10 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0PartB600);
+ void cAIUnknown3E0PartB600::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetPixelTest(0, 0, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
+     graphics->SetDepthMask(1);
+-    graphics->SetBlendMode(5);
+-    graphics->SetAlphaSort(2, 0);
++    graphics->SetBlendMode(GM_BLEND_ADD);
++    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+     for (int i = 0; i < Unknown0D50; i++) {
+         tBoardSprayParticleB600& particle = Unknown0050[(Unknown0D54 + i) % 64];
+         if (particle.Unknown00 > particle.Unknown28) {
+@@ -765,10 +765,10 @@ void cAIUnknown3E0PartB600::render()
+         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1],
+                              reinterpret_cast<const tARGB&>(Unknown0040));
+     }
+-    graphics->SetPixelTest(0, 2, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+     graphics->SetDepthMask(0);
+-    graphics->SetAlphaSort(0, 0);
+-    graphics->SetBlendMode(3);
++    graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+ }
+ #endif
+ 
+@@ -927,11 +927,11 @@ void cAIUnknown3E0Part1C20::render()
+     if (Unknown0050 != 0) {
+         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
+-        graphics->SetTextureClamp(0, 0);
+-        graphics->SetBlendMode(5);
++        graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
++        graphics->SetBlendMode(GM_BLEND_ADD);
+         graphics->SetDepthMask(1);
+-        graphics->SetPixelTest(0, 0, 0.08f);
+-        graphics->SetAlphaSort(2, 0);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
++        graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+         const tBoardSprayParticle1C20& newest = Unknown0060[Unknown0054];
+         float fade = (0.9f - newest.Unknown94) * (1.0f / 0.9f); // the share of its life the newest has left
+         // the newest particle's colour as the GS takes it
+@@ -1003,9 +1003,9 @@ void cAIUnknown3E0Part1C20::render()
+             }
+         }
+         graphics->SetDepthMask(0);
+-        graphics->SetPixelTest(0, 2, 0.08f);
+-        graphics->SetAlphaSort(0, 0);
+-        graphics->SetBlendMode(3);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
++        graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+     }
+ }
+ #endif
+@@ -1246,8 +1246,8 @@ void cAIUnknown3E0Part4B60::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+     graphics->SetDepthMask(1);
+-    graphics->SetPixelTest(0, 0, 0.08f);
+-    graphics->SetAlphaSort(2, 0);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
++    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+     for (int i = 0; i < Unknown0000; i++) {
+         tBoardSprayParticle4B60& particle = Unknown0040[(Unknown0004 + i) % 40];
+         if (particle.Unknown000.NumParticles) {
+@@ -1256,10 +1256,10 @@ void cAIUnknown3E0Part4B60::render()
+             graphics->RenderParticleEmitter(particle.Unknown000);
+         }
+     }
+-    graphics->SetPixelTest(0, 2, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+     graphics->SetDepthMask(0);
+-    graphics->SetAlphaSort(0, 0);
+-    graphics->SetBlendMode(3);
++    graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+ }
+ #endif
+ 
+@@ -1673,19 +1673,19 @@ void cBoardTrailRing::render()
+         int previous = graphics->GetDrawLayer();
+         graphics->SetDrawLayer(2);
+         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[23], 0);
+-        graphics->SetPixelTest(0, 0, 0.08f);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
+         graphics->SetDepthMask(1);
+-        graphics->SetAlphaSort(2, 0);
+-        graphics->SetTextureClamp(1, 0);
+-        graphics->SetBlendMode(4);
++        graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
++        graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
++        graphics->SetBlendMode(GM_BLEND_DARKEN);
+         renderSide(0);
+-        graphics->SetBlendMode(8);
++        graphics->SetBlendMode(GM_BLEND_BRIGHTEN);
+         renderSide(1);
+-        graphics->SetPixelTest(0, 2, 0.08f);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+         graphics->SetDepthMask(0);
+-        graphics->SetAlphaSort(0, 0);
+-        graphics->SetBlendMode(3);
+-        graphics->SetTextureClamp(0, 0);
++        graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
++        graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
+         graphics->SetDrawLayer(previous);
+     }
+ }
+@@ -1917,10 +1917,10 @@ void cPlayerIndicator::render()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[33], 0);
+-    graphics->SetPixelTest(0, 0, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
+     graphics->SetDepthMask(1);
+-    graphics->SetAlphaSort(2, 0);
+-    graphics->SetBlendMode(3);
++    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     t4Matrix view = graphics->GetView();
+     t4Vector seen = Unknown020 * view;
+     float size;
+@@ -1946,10 +1946,10 @@ void cPlayerIndicator::render()
+     Unknown0C0[6].Position = Unknown030 - side + up;
+     Unknown0C0[7].Position = Unknown030 + side + up;
+     graphics->DrawMenuStrip(8, Unknown0C0, 0);
+-    graphics->SetBlendMode(3);
+-    graphics->SetPixelTest(0, 2, 0.08f);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+     graphics->SetDepthMask(0);
+-    graphics->SetAlphaSort(0, 0);
++    graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
+ }
+ #endif
+ 
+@@ -2157,8 +2157,8 @@ void cVisualAnger::render()
+     Unknown050[i].Colour.B = colour.Vector.W;
+ 
+     graphics->PushDrawState();
+-    graphics->SetPixelTest(0, 2, 0.01f);
+-    graphics->SetAlphaSort(2, 0);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
++    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[37], 0);
+     if (position.Vector.Z <= 500.0f) {
+         Unknown050[i].Size.Vector.Y = Unknown050[i].Size.Vector.X = position.Vector.Z / 500.0f * 33.20431f;
+@@ -2525,18 +2525,18 @@ void cBoarderHandler::renderEffects()
+     graphics->SetViewportZBias(-35.02286f, Position);
+     if (Unknown448 < 0.95f) {
+         graphics->SetLightMats(lights);
+-        graphics->SetBlendMode(1);
+-        graphics->SetAlphaSort(0, 0);
++        graphics->SetBlendMode(GM_BLEND_KEEP);
++        graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
+         Model.render(Unknown3F8);
+-        graphics->SetPixelTest(1, 0, 0.08f);
+-        graphics->SetBlendMode(3);
+-        graphics->SetAlphaSort(2, 0);
++        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
++        graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+         Model.render(Unknown3F8);
+-        graphics->SetAlphaSort(0, 0);
+-        graphics->SetPixelTest(0, 2, 0.08f);
++        graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
++        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+     } else {
+         graphics->SetLightMats(lights);
+-        graphics->SetBlendMode(3);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+         Model.render(Unknown3F8);
+     }
+     graphics->SetViewportZBias(0.0f, Position);
+@@ -2560,9 +2560,9 @@ void cBoarderHandler::renderEffects()
+                                                   DefaultBones, Unknown5760.Rows);
+             int previous = graphics->GetDrawLayer();
+             graphics->SetDrawLayer(1);
+-            graphics->SetPixelTest(2, 0, 0.08f);
++            graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
+             graphics->SetDepthMask(1);
+-            graphics->SetBlendMode(0);
++            graphics->SetBlendMode(GM_BLEND_OPAQUE);
+             graphics->LockFrameToTexture(Unknown008->GetShadowLockTID());
+             graphics->ShadowClearLockTexture(Unknown008->GetShadowLockTID(), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+             float height = 0.0f;
+@@ -2574,13 +2574,13 @@ void cBoarderHandler::renderEffects()
+             tARGB colour2(1.0f, 0.3f, 0.3f, 0.3f);
+             Model.renderShadow(Unknown008, colour, colour2);
+             graphics->RestoreFrameLock();
+-            graphics->SetPixelTest(0, 2, 0.08f);
++            graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+             graphics->SetDepthMask(0);
+             graphics->SetDrawLayer(previous);
+         }
+         Unknown008->AddShadow();
+     }
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+ }
+ #endif
+ 
+diff --git a/src/replay/replay.cpp b/src/replay/replay.cpp
+index e1c0a46a..9cdbb7b9 100644
+--- a/src/replay/replay.cpp
++++ b/src/replay/replay.cpp
+@@ -445,7 +445,7 @@ void cReplay::saveFrame(cReplayFrame* frame, int tick, int purge)
+         }
+     }
+     if (purge) {
+-        gBucketMan.purgeBucket(3);
++        gBucketMan.purgeBucket(kBucket_Objects);
+         gBucketMan.purgeBucket(4);
+     }
+     saveBucket(frame, 3);
+@@ -491,8 +491,8 @@ INCLUDE_ASM("replay/replay", restoreFrame__7cReplayP14cBxReplayFrame);
+ void cReplay::restoreFrame(cBxReplayFrame* data)
+ {
+     data->getFrameBlock(true);
+-    gBucketMan.purgeBucket(3);
+-    gBucketMan.purgeBucket(0xD);
++    gBucketMan.purgeBucket(kBucket_Objects);
++    gBucketMan.purgeBucket(kBucket_Dead);
+     gBucketMan.purgeBucket(4);
+     data->readRewind();
+     restoreAIRandom(data);
+@@ -630,13 +630,13 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
+ {
+     tNumObj numobj;
+     numobj.clear();
+-    cBxObjNode* node = gBucketMan.first(0xD);
+-    for (; node; node = gBucketMan.next(node, 0xD)) {
++    cBxObjNode* node = gBucketMan.first(kBucket_Dead);
++    for (; node; node = gBucketMan.next(node, kBucket_Dead)) {
+         numobj.Count++;
+     }
+     data->write(reinterpret_cast<const char*>(&numobj), sizeof(numobj));
+     if (numobj.Count > 0) {
+-        for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
++        for (node = gBucketMan.first(kBucket_Dead); node; node = gBucketMan.next(node, kBucket_Dead)) {
+             // The instance that the controller node drives.
+             int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->getInstance())
+                 - gCourseData.Resolver.getInstances();
+@@ -1050,8 +1050,8 @@ void cReplay::update()
+     }
+     switch (State) {
+     case kStartRace:
+-        gBucketMan.purgeBucket(3);
+-        gBucketMan.purgeBucket(0xD);
++        gBucketMan.purgeBucket(kBucket_Objects);
++        gBucketMan.purgeBucket(kBucket_Dead);
+         gBucketMan.purgeBucket(4);
+         cAppMan::TheAppMan->Game->AIWorld->clear();
+         resetObjects(cAppMan::TheAppMan->Game->AIWorld);

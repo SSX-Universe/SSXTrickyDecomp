@@ -1,0 +1,101 @@
+old_class	new_class	source	evidence	confidence
+tAIUnknown24	tSurfData	SSX3	getSnowForce__13cGroundMotionPC12tAIUnknown24fff is getSnowForce__13cGroundMotionPC9tSurfDatafff in SSX 3, same body; Gravity, Dig, AirHeight, PowderDepth1G/3G, PowderDamping, AutoBoostSpeed/Factor read the same way (n4-members.tsv)	high
+tAIUnknownSlot	tOpponentInfo	SSX3	a rider keeps one per other rider, 0x20 bytes, with XYDist and Theta read by attackTargetCruise__9cComputer (src/ai/cmpturn.cpp:155-162); SSX 3 cRiderState::Opponents, src/ai/rider.h:119	high
+cAIUnknown5820	cRiderMetrix	SSX3	its ev functions do what those of cRiderMetrix do, one by one: evReset, evTakeoff, evLand, evGrab, evReleaseGrab, evWipeout, addGrab and buildTrickName in tu_001551C0.cpp against SSX 3 src/ai/ridermetrix.cpp; not in the RTTI	high
+tAIUnknown5894	tRiderStats	PSPDWARF	cRiderMetrixState::Totals has this type, and 20 members agree in order and use (n4-round2-members.tsv)	high
+tAIUnknown390	tPathIntersectInfo	PSPDWARF	0x20 bytes with Pos, Param and NodeID, used the same way: src/ai/boarder.cpp:581,663, SSX 3 src/ai/riderpath.cpp:170,235	high
+tAIUnknownWipeOut	tCollideInfo	SSX3	filled the same way in the object collisions: tu_00125088.cpp:75-120, SSX 3 src/ai/ridercollide.cpp:255-285 | the name is already used in the tree	medium
+cAIUnknown46C0	cRiderAnim	SSX3	the same functions under the same names, but SSX 3 splits them over cRiderAnimBase and cRiderAnim	medium
+cAIUnknown24	cSurfPropCache	SSX3	one tSurfData per surface type as in SSX 3, but Tricky's allocation is called "SnowCache" (other candidate: cSnowCache)	medium
+cUnknown23BB70	cBigFile	SSX3	a mounted archive (src/bx/asyncbigfile.h), bodies not compared	medium
+tAIUnknownRef70	tParticleInstanceRecord	SSX3	m_fmTransform, m_fvMin and m_fvMax fit (src/ai/airefman.h:78)	medium
+tAIUnknownRef5C	tLightRecord	SSX3	the course's lights; layouts not compared in full | the name is already used in the tree	medium
+tAIUnknownRef28	tSplineRecord	SSX3	the course's splines; layouts not compared in full	medium
+tAIUnknownRef80	tSplineSegmentRecord	SSX3	the segments of a spline; layouts not compared in full	medium
+cUnknown337FE8	c2DRender	SSX3	does its job, but nothing shows the class is the same one	medium
+cAIUnknown72C	cTransitionMan	STRING	allocated as "Transition Man"; SSX 3 has a class of this name, built differently	high
+cAIUnknown28	cWorldConf	STRING	allocated in cGame::Init as "WorldConf"	high
+cAIUnknown30	cOverlapMan	STRING	allocated in cGame::Init as "OverlapMan"	high
+cUnknown1CAEF8	cEffectsLoader	STRING	allocated as "EffectsLoader"	high
+cAIUnknown3E0	cBoardSpray	STRING	allocated as "BoardSpray"	high
+cAIUnknown3E4	cPlayerIndicator	STRING	allocated as "PlayerIndicator"	high
+cAIUnknown3E8	cVisualAnger	STRING	allocated as "VisualAnger"	high
+cAIUnknown79CTimer	cMdfMemBank	STRING	its block is allocated as "MdfMemBank"	high
+tAudioUnknown50	tBoardProg	STRING	its bytes are allocated as "BoardProg"	high
+cUnknown1D42F0	cMockupEditor	STRING	its own text says "PRESS START TO EXIT MOCKUP EDITOR"	high
+cUnknown1D3BB0	cMockupItem	DESC	One item of the mockup editor: a text or a texture at a position.	high
+tAIUnknown3E8Entry	tVisualAngerEntry	DESC	What the display above another rider shows for one player.	high
+cAIUnknown2C	cCourseConf	DESC	The settings of one course.	high
+cAIUnknown3211A8	cAnimBankMan	DESC	The manager of the animation banks.	high
+cAIUnknown32ECF0	cRaceOpening	DESC	What picks the records of a race's opening.	high
+tAIUnknown37B390	tRaceOpeningRule	DESC	What the race must be for a record of the opening to be picked.	high
+cAIUnknown3E0Part8020	cBoardTrailRing	DESC	The trail the board leaves in the snow.	high
+tAIUnknownTrail	tBoardTrailRecord	DESC	A record of the board's trail: its two edges.	high
+cAIUnknown4838	cBoarderTextures	DESC	The names and ids of a rider's textures.	high
+cAIUnknown64	cModelNameList	DESC	The list of the courses' model names.	high
+tAIUnknown64Entry	tModelNameEntry	DESC	An entry of the list of the courses' model names.	high
+cAIUnknown79C	cBoarderModel	DESC	The model of a rider: its skeletons, parts and meshes.	high
+cAIUnknown7C0	cBoarderSkeleton	DESC	One of the skeletons the rider's animations move.	high
+cUnknown205018	cBoarderModelPart	DESC	One part of a rider's model.	high
+cAIUnknownRefTable	cPatchGroupTable	DESC	The course's grid of patch groups: its origin, its cell size and the pointers to the groups. | cAIUnknownRefMan::setTable and getGroupSlot	high
+cObjUnknown346488	cCourseData	DESC	The loaded course: its resolver, scripts, sphere trees and the patch groups to draw. | the class of the global gCourseData, src/object/objunknown346488.h	high
+tAIUnknownRefTextures	tTextureList	DESC	A counted list of texture indices.	high
+tAIUnknownRefHash	tCourseHashEntry	DESC	An entry of a sorted table of hashes and values.	high
+cAIUnknownView	cRenderView	DESC	The camera's matrix, planes and brightness for one view.	high
+cCourseResolveUnknown	cCourseResolvers	DESC	The course's ten resolvers and the slots of the files loaded into them.	high
+cFE3DUnknown2759F0	cFE3DStateStack	DESC	The stack of the open screens.	high
+cInputParserUnknown	cPadConfigParser	DESC	Reads the text that sets up a pad's buttons.	high
+cUnknown150A70	cPadRumble	DESC	The pad rumble of a player.	high
+cUnknown193118	cHighlightRecorder	DESC	Marks the highlights of one player and holds the best ones.	high
+cUnknown193A78	cHighlight	DESC	A highlight of the replay: its first frame, its length and its scores.	high
+tUnknown193118Save	tHighlightRecorderSave	DESC	What a highlight recorder is saved as.	high
+tUnknown193A78Save	tHighlightSave	DESC	What a highlight is saved as.	high
+cUnknown194D18	cCameraTrack	DESC	The camera cuts of one player in a replay, in the order of their ticks.	high
+tUnknown194D18Entry	tCameraCut	DESC	The camera settings of the replay from a tick on.	high
+cUnknown195440	cHighlightPlaylist	DESC	The list of highlights the replay plays.	high
+cUnknown1956B0	cReplaySaveInfo	DESC	What is known about a replay when it is saved.	high
+cUnknown195FF0	cTextBlock	DESC	A text broken into lines for its box.	high
+cUnknown19DEC0	cTextPrinter	DESC	What draws a line of text with a font.	high
+cUnknown19E388	cCursorTextPrinter	DESC	What draws a line of text with a blinking cursor after it.	high
+cUnknown1F0E58	cValueTimeline	DESC	One value that changes over time.	high
+eUnknown1F0E58Type	eValueTimelineType	DESC	How a value changes over time.	high
+cUnknown1F8C98	cPictureMan	DESC	The pictures of the menus and the race display.	high
+cUnknown2514C0	cSplineCursor	DESC	A place on a spline that can be moved along it.	high
+cUnknown25EC60	cPatchGroupList	DESC	A list of the terrain's patch groups.	high
+cUnknown2B70C0	cBoolStack	DESC	A stack of truth values.	high
+cUnknown2B7A08	cDeci2PacketLink	DESC	Sends and receives checked packets over the Deci2 link.	high
+cUnknown346480	cPatchTessellator	DESC	What runs the patch tessellation on VU0.	high
+tAIUnknown331EA8	tRiderRecord	DESC	A rider's fixed data: his name, his abilities and his weight.	high
+tAIUnknownRecord	tVenueRecord	DESC	A course's fixed data: its name and its files.	high
+tAIUnknownCell	tGridCell	DESC	The cell of the course's grid a rider is in.	high
+tAIUnknownCourseEntry	tRecordEntry	DESC	One line of a course's table of records.	high
+tAIUnknownCoursePart	tRecordTable	DESC	A course's table of five records of one kind.	high
+tAIUnknownRecord150	tCourseRecords	DESC	A course's three tables of records.	high
+tAIUnknownEntry	tRosterEntry	DESC	One rider of the race as he was set up.	high
+tAIUnknownEntry20	tOpinion	DESC	What a rider thinks of another one at the start.	high
+tAIUnknownRoster	tRaceRoster	DESC	The race's riders, course and mode.	high
+tAIUnknownOptions	tGameOptions	DESC	The options and the progress that are saved.	high
+tAIUnknownSlotExtra	tRiderProgress	DESC	What has been won and unlocked with a rider.	high
+tAIUnknownSlotInfo	tRiderSetup	DESC	The rider, outfit and board a player chose.	high
+tAIUnknownTableSlot	tPlayerSlot	DESC	What a player has set up.	high
+tAIUnknownTable	cGameData	DESC	The game's options, players, roster and results.	high
+tAIUnknown3264	tRaceResults	DESC	The results of a race.	high
+tAIUnknown3294	tRiderResult	DESC	What one rider did in the race.	high
+tAIUnknown335400	tPrize	DESC	One of the prizes a race gave.	high
+tAIUnknown335260	tStatSources	DESC	Which of a rider's sixteen abilities a stat averages.	high
+tAudioUnknown7C	tSpokenSequence	DESC	A line that is spoken as several sentences.	high
+tFE3DUnknown347F20	tMenuCommand	DESC	A command a screen's menu can show.	high
+tUnknown2E0	eHitType	DESC	What a line hit.	high
+tUnknown201A98	tBoarderLoadFlags	DESC	Which of a rider's files to load.	high
+tUnknown204638	tDmaTag	DESC	A DMA tag of a model's packet.	high
+tUnknown204638Run	tVertexRun	DESC	A run of vertices of a packet.	high
+tUnknown204638Runs	tVertexRuns	DESC	The runs of vertices at the start of a packet's data.	high
+tUnknown205080Names	tMaterialTextures	DESC	The texture names of a material.	high
+tUnknown31DF88	tPadPicture	DESC	A picture of the pad drawing and the buttons it stands for.	high
+tUnknown31E210	tTrickKey	DESC	A trick of the lessons, an entry of gTrickKeys.	high
+tUnknown33F0B0	tButtonListPicture	DESC	A picture of the full button list.	high
+tUnknown33F150	tButtonListText	DESC	A text of the full button list with the lines to its button.	high
+tUnknown33F3B8	tTextureFile	DESC	A texture file and the flags it is loaded with.	high
+tUnknown340A20	tPictureShape	DESC	A picture and the name of its shape.	high
+tUnknown341CE8	tHeadTextureFiles	DESC	The texture files of a rider's head and helmet.	high
+tUnknown1DC	tRailslideKind	DESC	Which way a rider is on a rail.	high

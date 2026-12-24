@@ -1,0 +1,61 @@
+@src/math/eamath.h:56-61  >> inline int floatToInt(float x)
+// REVISIT (user-approved exception, 2026-12-23; doc/styleguide.md): the asm hard-codes $f4, which is close to a
+// register pin. Retail has this pair of instructions at 173 sites in 73 functions, and our compiler never picks $f4
+// for a cast; that the original was inline asm too is a reasoned guess. Use it only where retail has `cvt.w.s $f4`
+// with the mfc1 right after it, and a plain cast everywhere else. See "REVISIT: $f4 float-to-int helper" in
+// doc/problematic_functions.md.
+// Descriptive name: truncates towards zero to an int.
+@src/math/eamath.h:69-69  >> inline float fVURandom(float seed)
+// The next random number of VU0's R register after seeding it with seed; the result is in [1, 2).
+@src/math/eamath.h:115-115  >> inline float bracket(float lo, float x, float hi) { return x < lo ? lo : hi < x ? hi : x; 
+// Clamps x to [lo, hi]. The match needs a conditional expression, as in the int overload.
+@src/math/matrix.h:7-7  >> struct __attribute__((aligned(16))) t4Matrix {
+// A 4x4 matrix of four rows, 16-byte aligned. Size 0x40. Only what decompiled code uses is declared.
+@src/math/matrix.h:292-292  >> inline void t4Matrix::transposeInverse()
+// The match needs it before the operator it uses.
+@src/math/matrix.h:311-313  >> inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
+// A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w.
+// The compiler only gets the matrix's address, so it isn't told that the asm reads the matrix (an "m" input would tell it,
+// but DrawString3D doesn't match with one): check a caller that fills a local matrix just before.
+@src/math/matrix.h:393-393  >> inline t4Vector getMatrixPosition(const t4Matrix& m)
+// Descriptive name: a transform's position, by value; the match needs the local.
+@src/math/quat.h:106-106  >> inline tquat& tquat::set(float w, float x, float y, float z)
+// The match needs it after the function that uses it.
+@src/math/quat.h:203-203  >> inline tquat multiplyQuats(const tquat& a, const tquat& b)
+// The match needs it after the members that use it.
+@src/math/vector.h:4-6  >> 
+// EA's small vector types, declared as far as decompiled code needs them. The layout and the Vector.X/Y/Z
+// member names follow the SSX 3 decomp's vector.h (PSP names): the components sit in a base without a
+// constructor (t3vect, t4vect) and the vector class derives from it.
+@src/math/vector.h:117-117  >> inline void translate(t4Vector& a, const t4Vector& b) { a += b; }
+// Descriptive name: a += b. The match needs it here, before the operator and before scaled.
+@src/math/vector.h:120-120  >> inline t3Vector scaled(const t3Vector& v, float scale);
+// Descriptive name: v times scale. The match needs it after the operator that uses it.
+@src/math/vector.h:127-127  >> inline float t3vect::operator*(const t3vect& v) const
+// The match needs these two after the operators that use them.
+@src/math/vector.h:273-274  >> inline t4Vector::t4Vector() {}
+// The empty constructors come after tPose on purpose: the match needs real calls to them in tPose(), and everything
+// below has them in line.
+@src/math/vector.h:277-278  >> inline const t3Vector& asVector3(const t4Vector& v) { return reinterpret_cast<const t3Vect
+// The x, y and z of a vector, in place (descriptive name). The match needs an inline function here: a cast in place
+// doesn't keep the address.
+@src/math/vector.h:290-290  >> inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
+// Every component times scale. The match needs it before the operator it uses.
+@src/math/vector.h:293-293  >> inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
+// EA's VU0 vector operators (SSX 3's). The match needs them without a "memory" clobber.
+@src/math/vector.h:367-367  >> inline tquat::tquat() {}
+// The match needs it here: ai/motion/wipeoutmotion has copies, written in the reverse order of the definitions.
+@src/math/vector2.h:4-4  >> struct t2Vector {
+// EA's two-float vector (SSX 3's name). Only what decompiled code uses is declared.
+@src/math/vu0micro.h:6-13  >> 
+// EA's hand-written VU0 sequences: calls of microprograms, and the graphics manager's projections. The plain vector and
+// matrix operators are in math/vector.h and math/matrix.h.
+//
+// A call of a microprogram loads its arguments into fixed vf registers, puts the subroutine's address / 8 in vi27, starts
+// it with vcallmsr and reads the results from vi registers. The entry symbols are addresses in VU0's own memory.
+//
+// Only vu0ProjectToScreen tells the compiler that it reads the matrix (doc/problematic_functions.md, "The inline
+// functions of src/math"): pass a member or a reference parameter, never a local that was just written.
+@src/math/vu0micro.h:44-45  >> inline int vu0IsPointInTriangle(const t4Vector& a, const t4Vector& b, const t4Vector& c, c
+// Descriptive name: whether the point is inside the triangle. In: vf10-vf12 = the corners, vf13 = the point.
+// Out: vi2 (nonzero = inside). The match needs a signed entry here.

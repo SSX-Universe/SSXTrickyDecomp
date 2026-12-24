@@ -1,0 +1,2 @@
+
+- render/ps2graphicsman BuildPacket__12cPS2GridMesh (87.85%), from Tricky's (p2, 2026-12-24; not tried in SSX 3): Tricky's went from 57% to 91.9% with a pointer of its own for each section's words (`code = p + n * 2; code[0] = ..; p = code + 6;`), the GIF tag's fields (NREG, PRIM, REGS) in locals and the UV, colour and vertex addresses worked out together. It matches with a running quadword count beside each step of the packet pointer (`qwc += size & 15 ? size / 16 + 1 : size / 16;`), which nothing reads.

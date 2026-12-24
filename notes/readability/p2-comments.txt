@@ -1,0 +1,187 @@
+@src/camera/bxcamera.cpp:57-57  >> static inline eControlState getControlState(const cBoarder* boarder) { return boarder->Con
+// Descriptive name. The match needs it.
+@src/camera/bxcamera.cpp:60-60  >> static inline t3Vector mixed(const t3Vector& a, const t3Vector& b, float amount)
+// Descriptive name: the point that is amount of the way from a to b. The match needs it.
+@src/camera/bxcamera.cpp:230-230  >> static inline void setCharacterTarget(cBxCamera* camera, int index)
+// Descriptive name: the target of a rider's character, from 14 on, is that rider. The match needs it.
+@src/camera/bxcamera.cpp:359-359  >> 
+const tCamTarget& entry = Targets[target]; // looked up once, before the search: the match needs it
+@src/camera/bxcamera.cpp:424-424  >> float positionFrames = 1.0f;
+        // How long the position takes, as frames is for the angles. The match needs the name.
+@src/camera/bxcamera.cpp:1158-1159  >> void cBxCamera::startScene(tCamDirectorCue* cue)
+// Does not match yet, see doc/problematic_functions.md.
+// Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
+@src/camera/bxcamera.cpp:1299-1299  >> tRaceRoster* roster = gGameData.getRoster();
+                // Set before the loop: the match needs it.
+@src/camera/bxcamera.cpp:1330-1330  >> static inline bool hasFinished(cBoarder* boarder)
+// Descriptive name: whether the rider has finished (FinishTime is -1 until then). The match needs it.
+@src/camera/bxcamera.cpp:1336-1336  >> static inline bool isReplayRunning(cReplay* replay)
+// Descriptive name: whether the replay neither stands still nor is at its end. The match needs it.
+@src/camera/camdata.cpp:50-51  >> int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* angle)
+// Places the shot's camera: behind the target it follows, or where the file says. snap: at once, not smoothly. Whether the
+// course was in the way. The match needs the name bones.
+@src/camera/camdata.cpp:222-222  >> 
+t4Vector toTarget = t4Vector(*target, 1.0f) - from; // the match needs the name
+@src/camera/camdata.cpp:260-260  >> 
+t4Vector pastHit = from - info.Ipos; // the match needs the name
+@src/camera/camera.h:13-13  >> enum tCamShotKind {
+// Not clear what for: the match needs an enum (descriptive names).
+@src/camera/camera.h:17-17  >> enum tCamShotValue {
+// Whether parts of a shot are set: the match needs an enum (descriptive names).
+@src/camera/camlook.cpp:65-65  >> t4Matrix* root = getMatrices(targets[Values->Target].Boarder->Model.Parts[1]);
+                // With asVector3 it doesn't match.
+@src/camera/camregion.cpp:25-25  >> static inline float distance(const t3Vector& a, const t3Vector& b) { return ~(a - b); }
+// Descriptive name. The match needs it.
+@src/object/broadphasepair.h:13-13  >> cBroadPhasePair* getNext(cBroadPhaseBox* box) { return Next[isSecond(box)]; }         // t
+    // Descriptive names. The match needs isSecond behind the first five.
+@src/object/keyframeanim.h:13-13  >> void getValue(const float time, float& value) const
+    // The segment's cubic at time, which is held inside the segment. The match needs it stored in each branch.
+@src/object/lensfx.cpp:22-22  >> inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
+// Descriptive name: transform with the vector first. The match of placeHalos needs that order.
+@src/object/objnodes.cpp:4-4  >> #include "ai/motionstates.h"
+// The order of the headers is the one that retail's .rodata shows.
+@src/object/objnodes.cpp:221-222  >> int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets (tBu
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+@src/object/objnodes.h:25-25  >> 
+// The classes stand in the order that puts their destructors and type info in retail's order.
+@src/object/railmannode.cpp:2812-2813  >> void cMeshAnimNode::render()
+// Does not match yet, see doc/problematic_functions.md.
+// Draws each mesh at its own place and rotation, lit by the course's lights unless the model has its own.
+@src/object/railmannode.cpp:3099-3099  >> static inline tPS2Camera* findCamera(const int& index)
+// Descriptive name: a camera of the course by its index. The match needs it, and the reference.
+@src/object/railmannode.h:434-434  >> enum tUVScrollDrawn { kUVScrollNotDrawn, kUVScrollDrawn };
+// Descriptive names: whether a scrolled model has been drawn. The match needs an enum here.
+@src/object/railmannode.h:729-729  >> void setMaterial(int i, tMaterialRecord* material) { Materials[i] = material; }
+    // Descriptive name: gives a block its material. The match needs it.
+@src/object/rollermodifier.cpp:46-47  >> void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& torque)
+// Does not match yet, see doc/problematic_functions.md.
+// Moves the body on by dt: position and rotation by the velocities, the momenta by the force and torque.
+@src/object/scriptnode.cpp:24-24  >> inline void* operator new(unsigned int, void* place) throw() { return place; }
+// The STL's construct. The match needs the throw().
+@src/object/scriptnode.h:233-234  >> #ifdef SKIP_ASM
+    // Descriptive name: starts a script on an instance, without a rider. The build from retail's asm has the string already, so
+    // the body is left out there.
+@src/object/spline3d.cpp:23-23  >> t4Vector powers(t2 * t, t2, t, 1.0f);
+    // The match needs the names of the two vectors (91.5% without).
+@src/object/spline3d.cpp:95-95  >> t4Vector min(spline->mBoxMin, 1.0f);
+    // Retail makes the smallest corner first, which needs the names (21.1% without).
+@src/object/spline3d.cpp:183-183  >> int cSplineSegment::isVisible() const
+// Is any of the segment's box in view? Retail passes the smallest corner twice.
+@src/object/splinepathnode.cpp:4-4  >> #include "gamevecdelete.h"
+// The order of the headers is the one that retail's .rodata shows.
+@src/object/splinepathnode.cpp:24-24  >> static tRGB PathMagenta = tRGB(1.0f, 0.0f, 1.0f);
+// Four more colours of this file's own, and the order retail's initialiser sets them up in. Descriptive names.
+@src/object/splinepathnode.cpp:165-165  >> 
+float roll = 0.0f; // stays 0; the match needs it in the pitch below
+@src/render/bxps2intc.cpp:8-8  >> #define VIF1_STATUS (*reinterpret_cast<int*>(0x10003C00))
+// VIF1_STAT, read as a plain value: with the volatile one of eeregs.h it doesn't match.
+@src/render/bxps2intc.cpp:11-11  >> #define SAVE_FPR(n, offset) "mfc1 $2, $f" #n "\nnop\nsd $2, " #offset "(%0)\n"
+// One register of the save and the restore below, through $2.
+@src/render/bxps2intc.cpp:81-81  >> void saveRegisters(unsigned long* registers)
+// Hand-written in retail, see doc/evidence/handwritten_asm.tsv.
+@src/render/bxps2intc.cpp:129-129  >> void restoreRegisters(const unsigned long* registers)
+// Hand-written in retail, see doc/evidence/handwritten_asm.tsv.
+@src/render/bxps2tex.cpp:26-27  >> #define BEGIN_REGISTER_PACKET(p, count, vifCode) \
+// Descriptive name: starts a packet that writes count GS registers. Their values and numbers follow from p[5]. vifCode is
+// what the VIF does first.
+@src/render/bxps2tex.cpp:36-36  >> #define ADD_REGISTER_PACKET(packet, value, reg) \
+// Descriptive name: a packet that writes one GS register.
+@src/render/bxps2tex.cpp:87-88  >> void cPS2TexMan::UpdateLodSettings()
+// The course has a pair of settings for one player and another for more: a distance, and the shift L. TEX1's K is -log2 of the
+// distance, shifted by L, with four fraction bits. The match needs the bias in a variable.
+@src/render/bxps2tex.cpp:1452-1454  >> void cPS2DrawStateMan::SelectDrawState(int linked)
+// Does not match yet, see doc/problematic_functions.md.
+// Makes the draw state node of the current state current: one already queued with the current textures, or a new one.
+// A linked node (linked != 0) hangs off the last node instead of being sorted on its own.
+@src/render/bxps2tex.cpp:2044-2046  >> void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprogram, unsig
+// Does not match yet, see doc/problematic_functions.md.
+// Adds what a patch shader needs to the packet. Stage 0 calls its VU1 program and sends the clip matrix with the
+// shader's constants, stage 1 sends the matrix again for another view, stage 2 only calls the microprogram (8 and 9).
+@src/render/bxps2tex.h:6-7  >> struct cGSPacket {
+// Descriptive name: a list of GS register writes being built. Each entry is a 64-bit value followed by its register number.
+// The code is in render/bxps2ds.
+@src/render/bxps2tex.h:53-53  >> 
+/* 0x4C */ int LodLCM; // three fields of its TEX1 register
+@src/render/bxps2tex.h:161-161  >> 
+/* 0x00 */ int LodLCM; // the LOD settings of the current view mode, for the TEX1 register
+@src/render/bxps2tex.h:181-181  >> 
+/* 0x50 */ long MipAddresses[3]; // their addresses for the MIPTBP1 register, picked by the texture's MipKind
+@src/render/fogman.cpp:26-26  >> static inline int floatBits(float value)
+// The bits of a float, as the GS registers take them.
+@src/render/fogman.cpp:124-124  >> static inline tPS2TGroup* groupInView(cCourseData& course, int i)
+// Descriptive name: a group of the course's list. The match needs it.
+@src/render/fogman.cpp:129-130  >> static inline t4Vector viewPosition(const t4Matrix& view)
+// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. The
+// match needs it.
+@src/render/graphicsman.h:213-213  >> struct tGS_DIMX {
+// The GS DIMX register: a 4x4 dither matrix of 3-bit entries, each followed by an unused bit.
+@src/render/graphicstypes.h:23-23  >> tRGB(const tRGB& c)
+    // Written out, as arguments passed by value don't match without it.
+@src/render/gsregs.h:5-6  >> 
+// The registers of the GS (the PS2's rasteriser) and the tags of the packets that reach it: DMA tag, VIF code, GIF tag. The
+// SCE_ names are those of the PS2 manuals; the others are descriptive.
+@src/render/gsregs.h:8-8  >> #define SCE_GS_PRIM 0x00
+// Register numbers. Most registers exist twice, one for each drawing context.
+@src/render/gsregs.h:77-77  >> #define SCE_GS_SET_PRIM(prim, iip, tme, fge, abe, aa1, fst, ctxt, fix) \
+// Register values.
+@src/render/gsregs.h:172-172  >> #define SCE_GIF_SET_TAG(nloop, eop, pre, prim, flg, nreg) \
+// A GIF tag; behind it, in the next doubleword, stands which registers the nreg values of each loop go to.
+@src/render/gsregs.h:179-179  >> 
+#define GIF_ADDRESS_DATA 0xE // each value is followed by the number of the register that it is for
+@src/render/gsregs.h:180-180  >> 
+#define GIF_ST_RGBAQ_XYZF 0x412 // three registers for each vertex
+@src/render/lightman.h:13-15  >> class cLightMan {
+// The light manager's interface (SSX 3 name). The vtable pointer is its only member. The number of virtual functions
+// and which of them are pure come from retail's vtable (0x00391E20). Their names, arguments and return types are SSX 3's
+// (its src/render/lightman.h): here every body is empty, so nothing in retail proves them.
+@src/render/lightman.h:19-19  >> 
+static cLightMan* getTheLightMan() { return TheLightMan; } // before slot 8: retail writes it behind the inline slots
+@src/render/lightmangeneric.h:7-9  >> class cLightMan_Generic : public cLightMan {
+// A light manager that nothing uses (RTTI name). Retail has only its name: in render/lightman, in front of cLightMan's, and
+// in the units that include the PS2 one or this one alone (main/gamerender); units that use only cLightMan don't have it. So its
+// virtual functions are inline; which it has isn't known.
+@src/render/particle.cpp:432-432  >> int blendMode = *(kParticleBlendModes + bracket(0, BlendMode, 10));
+    // Written with a pointer: with an index it doesn't match.
+@src/render/pictureman.cpp:595-595  >> int finishPictureLoad(void* pictures)
+// Does not match yet, see doc/problematic_functions.md.
+@src/render/pictureman_data.inc:1-3  >> static tTextureFile kPictureFiles[717] = {
+// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
+// come before the functions' constants.
+// Descriptive name: The path and memory flags of each file of pictures.
+@src/render/ps2bezierman.cpp:45-45  >> static inline void setShader(cPS2GraphicsMan* graphics, int shader)
+// Descriptive name: SetVu1Program with no packet, in line. The match needs it.
+@src/render/ps2bezierman.h:78-78  >> class cPS2BezierMan : public cBezierMan {
+// The PS2 patch renderer. Only the members used by decompiled code are declared.
+@src/render/ps2drawstate.h:6-8  >> class tPS2DrawState {
+// The state of one GS draw call that the draw state manager (render/ps2drawstateman.h) compares and caches (0x1C bytes; the
+// vtable pointer is at 0x18, its one virtual resets the state). Only the offsets are known. Which members are
+// bit-fields shows in the order the compiler stores them against the bool flags (they do not alias, plain bytes do).
+@src/render/ps2graphicsman.cpp:45-45  >> static inline int floatBits(float value)
+// The bits of a float, as the GS registers take them.
+@src/render/ps2graphicsman.cpp:56-56  >> static inline void setShader(tDrawState* state, bool& dirty, int shader, unsigned long* pa
+// Descriptive name: what SetVu1Program does, inlined.
+@src/render/ps2graphicsman.cpp:725-725  >> inline int cPS2GraphicsMan::projOutCode(const t4Vector& point)
+// The clip outcode of a point already in clip space, an inline.
+@src/render/ps2graphicsman.cpp:1435-1436  >> void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cBoarderModel* mode
+// Does not match yet, see doc/problematic_functions.md.
+// Draws the rider's shadow model with its bones, in one colour.
+@src/render/ps2graphicsman.cpp:2618-2620  >> void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
+// Does not match yet, see doc/problematic_functions.md.
+// Shows the frame that was drawn and gets the frame buffer ready for the next one. Unless the filter is off, the frame is
+// copied to the other buffer, which applies the brightness. In widescreen the bars above and below the picture are black.
+@src/render/ps2graphicsman.h:214-214  >> 
+int GetCurrentField(); // the GS status register's FIELD bit
+@src/render/ps2intc.h:25-25  >> void saveRegisters(unsigned long* registers);
+// Descriptive name: Saves the floating-point registers for an interrupt handler.
+@src/render/ps2intc.h:27-27  >> void restoreRegisters(const unsigned long* registers);
+// Descriptive name: Restores the floating-point registers after an interrupt handler.
+@src/render/vu0patch.h:19-21  >> void LoadBasis(const t4Matrix* basis);
+    // Loads a patch's four matrices into vf1-vf16 and starts the microprogram at VU0 address 0.
+    // Descriptive name: loads the patch's basis matrices into the VU0
+    // registers.
+@src/render/vu0patch.h:26-27  >> int GetVi1();
+    // Reads vi1, which waits for the running microprogram to finish.
+    // Descriptive name: waits for the VU0 program and returns its register vi1.
+@src/render/vu0patch.h:30-30  >> 
+/* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)

@@ -1,0 +1,11 @@
+--- a/src/_Unknown/tu_002B79F8.cpp
++++ b/src/_Unknown/tu_002B79F8.cpp
+@@ -126,6 +126,8 @@
+     packet->Size = size;
+     memcpy(buffer, packet, sizeof(tCommPacket));
+     memcpy(buffer + sizeof(tCommPacket), data, size);
++    do {
++    } while (0);
+     Driver.unknownSlot2(buffer, size + sizeof(tCommPacket));
+     int answer;
+     if (packet->NeedsAnswer) {

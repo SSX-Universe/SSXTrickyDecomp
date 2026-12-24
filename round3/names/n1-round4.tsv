@@ -1,0 +1,57 @@
+0x002CD798	func_002CD798	MEM_initadr	SSX3	SSX 3 MEM_initadr (src/mem/meminit.cpp): MEMCLASS_create(0, "RAM", memory, size, 0x40, 0x80, ...); here class 1 shares it too	high
+0x002DECAC	func_002DECAC	SNDI_memcpy	SSX3	SSX 3 SNDI_memcpy: copies memory by hand-written quadwords; called by SNDI_patchtohdr and SNDDRV_thread in both	high
+0x002D6618	func_002D6618	SNDI_precalcaztospkrvol	SSX3	SSX 3 SNDI_precalcaztospkrvol (src/snd/cmn/satospkr.cpp): each speaker's volume for 256 azimuths from virtualspkrcfg3d, 127 for one channel	high
+0x002D68A8	func_002D68A8	SNDI_aztospkrvol	SSX3	SSX 3 SNDI_aztospkrvol (src/snd/cmn/satospkr.cpp): the table's row (azimuth & 0xFFFF) >> 8 for each output channel; after SNDI_precalcaztospkrvol in both	high
+0x002E3C00	func_002E3C00	SFILTER_lpfRC	SSX3	SSX 3 SFILTER_lpfRC (src/snd/mix/sflpf.cpp): reads through pfnnext, then runs the one-pole filter; installed by SFILTER_createLPFRC	high
+0x002E3C90	func_002E3C90	SFILTER_modifyLPFRC	SSX3	SSX 3 SFILTER_modifyLPFRC (src/snd/mix/sflpf.cpp): sets inverse and leakage from the ratio; called by MIX_setlowpass in both	high
+0x002E3CC0	func_002E3CC0	SFILTER_createLPFRC	SSX3	SSX 3 SFILTER_createLPFRC (src/snd/mix/sflpf.cpp): sets filterfn, accumulator and restorefn; called by MIX_setlowpass in both	high
+0x002E3CE8	func_002E3CE8	SNDI_fir8	SSX3	SSX 3 SNDI_fir8 (src/snd/mix/sfir8.c): the symmetric 9-tap FIR filter with 5 coefficients and 8 samples of history; called by SFILTER_hpfFIR8 in both	high
+0x002E3E08	func_002E3E08	SFILTER_createHPFFIR8	SSX3	SSX 3 SFILTER_createHPFFIR8 (src/snd/mix/sfhpffir8.c): sets filterfn and clears the 8 samples of history; called by MIX_sethighpass in both	high
+0x002E4238	func_002E4238	SFILTER_modifyHPFFIR8	SSX3	SSX 3 SFILTER_modifyHPFFIR8 (src/snd/mix/sfhpffir8.c): works the coefficients out for a cutoff and a rate; called by MIX_sethighpass in both	high
+0x002E4280	func_002E4280	SFILTER_hpfFIR8	SSX3	SSX 3 SFILTER_hpfFIR8 (src/snd/mix/sfhpffir8.c): reads through pfnnext, then SNDI_fir8; installed by SFILTER_createHPFFIR8	high
+0x002E4CA0	func_002E4CA0	MIX_initreverb	SSX3	SSX 3 MIX_initreverb (src/snd/mix/sfxrevc.cpp): called by SNDDRV_initfx with the output rate and the effect's settings, and calls MIX_restorereverb first, in both; the reverb itself is a newer one there	high
+0x002E4EC0	func_002E4EC0	MIX_restorereverb	SSX3	SSX 3 MIX_restorereverb (src/snd/mix/sfxrevc.cpp): called by SNDDRV_initfx when the effect is off and by MIX_initreverb first, in both; gives the reverb's memory up	high
+0x00250A48	func_00250A48	slerp	SSX3	SSX 3 tquat::slerp (src/bx/math3d.cpp): the same steps, with the 0.001 limit for nearly parallel ones	high
+0x0017AAE0	func_0017AAE0	getRightStickY	DESC	returns the right stick's vertical position, from -1 to 1	high
+0x0017AAE8	func_0017AAE8	getRightStickX	DESC	returns the right stick's horizontal position, from -1 to 1	high
+0x0017AAF0	func_0017AAF0	getLeftStickY	DESC	returns the left stick's vertical position, from -1 to 1	high
+0x0017AAF8	func_0017AAF8	getLeftStickX	DESC	returns the left stick's horizontal position, from -1 to 1	high
+0x0017AB00	func_0017AB00	getDirectionY	DESC	returns the vertical direction of the direction buttons, -1, 0 or 1	high
+0x0017AB08	func_0017AB08	getDirectionX	DESC	returns the horizontal direction of the direction buttons, -1, 0 or 1	high
+0x0017AB48	func_0017AB48	isConnected	DESC	whether the pad was connected when it was last read	high
+0x001F08D0	func_001F08D0	draw	DESC	draws the trail as two strips	high
+0x001F12D0	func_001F12D0	update	DESC	updates the records of the present step	high
+0x001F13B0	func_001F13B0	advanceStep	DESC	goes on to the next step once every record of this one is over	high
+0x001FF4C8	func_001FF4C8	startRestore	DESC	starts to bring the squeezed picture back to the player's display format	high
+0x001FF590	func_001FF590	setFullHeight	DESC	shows the squeezed picture at its full height	high
+0x001FF988	func_001FF988	freeFrameShape	DESC	frees the shape that holds the current frame	high
+0x001FFA38	func_001FFA38	recreateStream	DESC	stops the film and makes the stream anew	high
+0x002000F0	func_002000F0	resetStream	DESC	releases a video stream, and makes it anew when nothing else holds it	high
+0x002001C8	func_002001C8	getMaterial	DESC	returns the material block that a stream's film is drawn with	high
+0x00250428	func_00250428	toMatrix	DESC	returns the rotation and the position as a matrix	high
+0x00256188	func_00256188	initSurfaces	DESC	fills in the values of each surface type	high
+0x00257DC0	func_00257DC0	initConfigs	DESC	fills in the values of each course	high
+0x0025A028	func_0025A028	keepBrightestLights	DESC	puts a light among the three brightest if it is brighter than one of them	high
+0x0025A160	func_0025A160	getLightsAt	DESC	works out the ambient light and the three brightest lights at a point	high
+0x0025AF70	func_0025AF70	replaceDimmestLight	DESC	puts a light's brightness in place of the lowest of four if it is higher	high
+0x0025C690	func_0025C690	hitsSolid	DESC	whether a test hits the terrain or a solid object	high
+0x0025C750	func_0025C750	getFwdDiff	DESC	looks a patch up in the forward difference cache	high
+0x0025FED0	func_0025FED0	activateGroup	DESC	marks a group's instances as active and starts their scripts	high
+0x00260060	func_00260060	markGroupActive	DESC	marks a group's instances as active without starting anything	high
+0x00260108	func_00260108	deactivateGroup	DESC	marks a group's instances as inactive and runs their end scripts	high
+0x00260278	func_00260278	listGroupsNear	DESC	lists the groups around the view	high
+0x00260458	func_00260458	clipGroups	DESC	works out which of the listed groups and their nodes are in view	high
+0x002606F8	func_002606F8	loadCourseTextures	DESC	loads the course's textures and puts them into the materials and patches	high
+0x00260898	func_00260898	loadLightmaps	DESC	loads the course's lightmaps and puts them into the patches	high
+0x002609B0	func_002609B0	getRail	DESC	returns a rail by its index	high
+0x002609D0	func_002609D0	loadShapeTextures	DESC	makes a texture of every image in a shape file	high
+0x002B5668	func_002B5668	moveToSelection	DESC	moves the list, or its cursor, to a new selection	high
+0x002B5958	func_002B5958	getCursorOffset	DESC	returns how far the cursor is from the middle of the selected entry	high
+0x002B67F8	func_002B67F8	getNumShown	DESC	returns how many entries are shown	high
+0x002B6800	func_002B6800	setNumShown	DESC	sets how many entries are shown	high
+0x002B6808	func_002B6808	setCursor	DESC	sets the widget that is moved to the selected entry	high
+0x002B6810	func_002B6810	getCursor	DESC	returns the widget that is moved to the selected entry	high
+0x002BA290	func_002BA290	drawPicture	DESC	draws a decoded picture in columns of 16 pixels	high
+0x0014EED0	func_0014EED0	drawPictureScaled	DESC	draws a picture record at a place, scaled	high
+0x001CE140	func_001CE140	setLightMats	DESC	fills in the light matrices from an ambient colour and three lights	high
+0x001F9D28	func_001F9D28	finishPictureLoad	DESC	finishes a load in the background; 1 when nothing is left to load	high

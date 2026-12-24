@@ -1,0 +1,63 @@
+file	proposed	source	evidence	confidence
+src/_Unknown/tu_001000B8.cpp	src/ai/control/spincontrol.cpp	SSX3	5 functions of SSX 3's spincontrol.cpp and 4 of naturalaircontrol.cpp: more than one file or one joined file	medium
+src/_Unknown/tu_00102FB0.cpp	src/ai/control/cruisecontrol.cpp	SSX3	3 functions each of SSX 3's cruisecontrol.cpp and prewindcontrol.cpp, 1 of bumpcontrol.cpp: more than one file or one joined file	medium
+src/_Unknown/tu_00105BC0.cpp	src/ai/control/gatecontrol.cpp	SSX3	cGate2BaseControl; SSX 3 has a gatecontrol.cpp, its functions not compared	medium
+src/_Unknown/tu_00105DC0.cpp	src/ai/control/gatecontrol.cpp	SSX3	the three gate control classes; SSX 3 has a gatecontrol.cpp, its functions not compared	medium
+src/_Unknown/tu_001065C8.cpp	src/ai/control/finishlinecontrol.cpp	SSX3	cFinishLineControl::gainFocus is in SSX 3's file	high
+src/_Unknown/tu_00106668.cpp	src/ai/control/finishlinecontrol.cpp	SSX3	cFinishLineControl::update is in SSX 3's file	high
+src/_Unknown/tu_00106A00.cpp	src/ai/control/resetcontrol.cpp	SSX3	5 functions of cResetWaitControl, but also 2 that SSX 3 has in finishlinecontrol.cpp	medium
+src/_Unknown/tu_00106DC8.cpp	src/ai/control/railslidecontrol.cpp	SSX3	only cRailSlideControl; SSX 3 has a file of that name	medium
+src/_Unknown/tu_00107628.cpp	src/ai/control/railslidecontrol.cpp	SSX3	only cRailSlideControl; SSX 3 has a file of that name	medium
+src/_Unknown/tu_00107730.cpp	src/ai/control/railslidecontrol.cpp	SSX3	only cRailSlideControl; SSX 3 has a file of that name	medium
+src/_Unknown/tu_00108110.cpp	src/ai/control/wipeoutcontrol.cpp	SSX3	only the two wipe-out controls; SSX 3 has a file of that name	medium
+src/_Unknown/tu_00108310.cpp	src/ai/motion/airmotion.cpp	SSX3	cAirMotion::gainFocus and loseFocus are in SSX 3's file	high
+src/_Unknown/tu_00108378.cpp	src/ai/motion/airmotion.cpp	SSX3	cAirMotion::resolve, writeToReplayFrame and readFromReplayFrame are in SSX 3's file	high
+src/_Unknown/tu_00109858.cpp	src/ai/motion/groundmotion.cpp	SSX3	9 functions of cGroundMotion are in SSX 3's file	high
+src/_Unknown/tu_0010B068.cpp	src/ai/motion/railslidemotion.cpp	SSX3	6 functions of cRailSlideMotion; SSX 3 has a file of that name	medium
+src/_Unknown/tu_0010C198.cpp	src/ai/motion/wipeoutmotion.cpp	SSX3	21 functions of the wipe-out motions; SSX 3 has a file of that name	medium
+src/_Unknown/tu_00123A88.cpp	src/ai/airpredictor.cpp	SSX3	5 functions of cAirPredictor are in SSX 3's file	high
+src/_Unknown/tu_00123FC8.cpp	src/ai/boardercollide.cpp	SSX3	checkOpponentCollisions and doOpponentCollision are in SSX 3's ridercollide.cpp (Rider is Boarder here, as in worldboarder.cpp)	high
+src/_Unknown/tu_00124DD0.cpp	src/ai/boardercollide.cpp	SSX3	doBump is in SSX 3's ridercollide.cpp	high
+src/_Unknown/tu_00125088.cpp	src/ai/boardercollide.cpp	SSX3	6 functions are in SSX 3's ridercollide.cpp, among them checkObjectCollisions and checkRailBoardCollisions	high
+src/_Unknown/tu_00126948.cpp	src/ai/boardercontrol.cpp	SSX3	setupLean, setupRailBalance and setupCrouchBrake are in SSX 3's ridercontrol.cpp	high
+src/_Unknown/tu_00128470.cpp	src/ai/boardercontrol.cpp	SSX3	applyJumpPop is in SSX 3's ridercontrol.cpp, but two orientation functions are in its rider.cpp	medium
+src/_Unknown/tu_001537D0.cpp	src/object/rigidbody.cpp	DESC	8 functions of cRigidBody, which has a header object/rigidbody.h here; SSX 3 has them in object/rollermodifier.cpp	medium
+src/_Unknown/tu_001551C0.cpp	src/ai/boardermetrix.cpp	SSX3	39 functions of the class that is SSX 3's cRiderMetrix (ridermetrix.cpp)	high
+src/_Unknown/tu_00157DA0.cpp	src/ai/boardersequence.cpp	DESC	12 functions of cRiderSequence; its header is ai/boardersequence.h	medium
+src/_Unknown/tu_0015ADA8.cpp	src/ai/boarderanim.cpp	SSX3	only cAIUnknown46C0; SSX 3 has a rideranim.cpp	medium
+src/_Unknown/tu_0015F060.cpp	src/ai/boarderanim.cpp	SSX3	27 functions of cAIUnknown46C0; SSX 3 has a rideranim.cpp	medium
+src/_Unknown/tu_001731F8.cpp	src/camera/camera.cpp	DESC	36 functions of cBxCamera; its header is camera/camera.h	medium
+src/_Unknown/tu_001820B0.cpp	src/bx/ps2main.cpp	SSX3	main is in SSX 3's bx/ps2main.cpp; a file of that name exists here, so a join	high
+src/_Unknown/tu_001845A0.cpp	src/main/startscreensingle.cpp	DESC	cStartScreenSingle; its header is main/startscreensingle.h	medium
+src/_Unknown/tu_00196990.cpp	src/path/eventpath.cpp	DESC	only cEventPath; its header is path/eventpath.h	medium
+src/_Unknown/tu_0017CC48.cpp	src/util/bxustr.cpp	SSX3	usprintf and strtolower are in SSX 3's file, and all functions are named	high
+src/_Unknown/tu_0019B0D0.cpp	src/render/2drender.cpp	SSX3	11 functions of cUnknown337FE8, which does c2DRender's job	medium
+src/_Unknown/tu_0019C788.cpp	src/render/font.cpp	SSX3	4 functions of cFont are in SSX 3's file; a file of that name exists here, so a join	high
+src/_Unknown/tu_001C08A8.cpp	src/render/bxps2intc.cpp	SSX3	saveRegisters, restoreRegisters and vif1IntcHandler are in SSX 3's file	high
+src/_Unknown/tu_001C7E90.cpp	src/render/bxshadow.cpp	SSX3	4 functions of cPlayerShadow are in SSX 3's file	high
+src/_Unknown/tu_001D50B0.cpp	src/render/particle.cpp	SSX3	18 functions of tParticleEmitter are in SSX 3's file	high
+src/_Unknown/tu_001FB4E0.cpp	src/render/ps2screentint.cpp	SSX3	6 swizzle functions of cPS2TexMan are in SSX 3's file; cPS2TexMan may have had a file of its own	high
+src/_Unknown/tu_001FF6F0.cpp	src/video/videostreamman.cpp	DESC	15 functions of cVideoStreamMan and cVideoStream; the header is video/videostreamman.h	medium
+src/_Unknown/tu_00202520.cpp	src/animation/skelsequence.cpp	DESC	13 functions of the skeleton sequences; the header is ai/skelsequence.h	medium
+src/_Unknown/tu_002086D8.cpp	src/sound/asyncsys.cpp	SSX3	cAsyncSys::DoCancel is in SSX 3's file; a file of that name exists here, so a join	high
+src/_Unknown/tu_00227B00.cpp	src/sound/speechsys.cpp	SSX3	findSpeechBank is in SSX 3's file; a file of that name exists here, so a join	high
+src/_Unknown/tu_002307F0.cpp	src/sound/ssxSpeech.cpp	SSX3	GetSpeakerBit and GetRiderSpeakerBit are in SSX 3's file; 20 more functions of cBXAudio not compared	medium
+src/_Unknown/tu_002401A0.cpp	src/bx/bxutil.cpp	SSX3	the three functions of cRandom are in SSX 3's file; a file of that name exists here, so a join	high
+src/_Unknown/tu_00250428.cpp	src/bx/math3d.cpp	SSX3	5 functions are in SSX 3's file, among them tquat::rotateto and EA::fASin	high
+src/_Unknown/tu_0025D7F0.cpp	src/intersect/worldline.cpp	SSX3	cWorldLine's constructor is in SSX 3's file; a file of that name exists here, so a join	high
+src/_Unknown/tu_00261120.cpp	src/intersect/worldsphere.cpp	DESC	cWorldSphere's constructor alone; a file of that name exists here	medium
+src/_Unknown/tu_00256188.cpp	src/render/vu0patch.cpp	SSX3	5 functions of the class at D_00346480, SSX 3's tVu0Patch by its job	medium
+src/_Unknown/tu_002AB860.cpp	src/fe/fe3dstatevideo.cpp	DESC	8 functions of cFE3DStateVideo	medium
+src/_Unknown/tu_002AD250.cpp	src/fe/fe3dwidget.cpp	DESC	23 functions of cFE3DWidget; its header is fe/fe3dwidget.h	medium
+src/_Unknown/tu_002B51D8.cpp	src/fe/fe3dwlist.cpp	DESC	14 functions of cFE3DWList	medium
+src/_Unknown/tu_002B9FD8.cpp	src/video/ps2videoplayer.cpp	DESC	cPS2VideoPlayer	medium
+src/_Unknown/tu_002BECA0.c	src/lib/path/	SSX3	a joined file: 9 functions of SSX 3's pathinit.cpp, 7 of pathnode.cpp, 6 of pathcontrol.cpp; needs a split, not a name	medium
+src/_Unknown/tu_002C3730.cpp	src/util/huffread.cpp	SSX3	HUFF_decompress is in SSX 3's file; a file of that name exists here, so a join	high
+src/_Unknown/tu_002D0A80.cpp	src/snd/cmn/smemlmt.cpp	SSX3	SNDmemlimits is in SSX 3's smemlmt.cpp and SNDmemlargest in its smemlargest.c: two files	medium
+src/_Unknown/tu_002D2DB0.cpp	src/snd/cmn/sstqreqi.c	SSX3	SNDSTRM_queuerequestid is in SSX 3's sstqreqi.c and SNDSTRM_createtap in its sstcrtap.c: two files	medium
+src/_Unknown/tu_002E12A0.cpp	src/snd/mix/smixlowp.cpp	SSX3	MIX_setlowpass, its only function, is in SSX 3's file	high
+src/_Unknown/tu_002E13F8.cpp	src/snd/mix/sfilter.c	SSX3	SFILTER_add and SFILTER_remove are in SSX 3's sfilter.c, MIX_filterremove in its smixfilt.cpp: two files	medium
+src/_Unknown/tu_002E1D80.cpp	src/snd/mix/supxaf.cpp	SSX3	functions of SSX 3's supxaf.cpp, supxalf.cpp and supxapf.cpp: three files	medium
+src/_Unknown/tu_002E39D0.cpp	src/snd/mix/sfft16.cpp	SSX3	both functions, SFILTER_ft16 and SFILTER_ft16init, are in SSX 3's file	high
+src/_Unknown/tu_002E4510.cpp	src/snd/mix/sfrsf.cpp	SSX3	3 functions are in SSX 3's sfrsf.cpp, MIXI_mixscaled in its sfxrevc.cpp: more than one file	medium
+src/_Unknown/tu_00198810.cpp	src/object/animobject.cpp	SSX3	functions of SSX 3's animcombo.cpp and animobject.cpp and others: a joined file	medium

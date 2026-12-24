@@ -1,0 +1,7 @@
+Wrong vtable slots on w10-names 9ad13f5d, which stands on main 2f177eb1 (tools/check_vtables.py; slots count from 0 = the first function after the type info).
+325 tables compared, 3 with a wrong slot. The list on main itself has 7 more, which only need the three names of 9ad13f5d.
+
+- _vt$10cTrickInfo, slot 5 (w03): ours func_00154B18, retail 0x001550C8.
+- _vt$12cRaceHandler, slot 1 (w01, ai/ai.h): ours declares OnLoseState; retail has cAIStateHandler's own (0x00114F28). Remove the declaration.
+- _vt$9cComputer$8cBoarder, slot 9 (w02): ours func_00122E50__8cBoarder, retail cComputer's func_001384B8 with a `this` adjustment of -2224.
+Not found in retail: cLessonRiderControl and tFE3DSceneUnknownA4 (our own placeholder classes), cLessonStateHandler (type info, but no table).

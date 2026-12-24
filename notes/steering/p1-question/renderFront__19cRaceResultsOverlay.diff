@@ -1,0 +1,28 @@
+# renderFront__19cRaceResultsOverlay (ui/overlayman): two values with names, each used once. NOT in the branch, a question for the user.
+# Base cd78eab2. check_func: MATCH with it, 99.4% without.
+# Retail's sign: it loads and converts UnknownAC (the later argument) before UnknownA4 for both drawChangeBar calls; written in
+# place, GCC takes them the other way round.
+# For it: both values get the names of drawChangeBar's own parameters, the same way in both calls.
+# Against it: each name is used once, and it only matches with `to` declared before `from`; the natural order gives 99.4%.
+diff --git a/src/ui/overlayman.cpp b/src/ui/overlayman.cpp
+index 62c0a811..5458e299 100644
+--- a/src/ui/overlayman.cpp
++++ b/src/ui/overlayman.cpp
+@@ -3522,11 +3522,15 @@ void cRaceResultsOverlay::renderFront()
+         for (int i = 0; i < cResultsOverlay::Unknown04; i++) {
+             int entry = results->Order[i];
+             if (roster->Entries[entry].SlotId == -1) {
++                int to = results->Records[entry].UnknownAC[0];
++                int from = results->Records[entry].UnknownA4[0];
+                 drawChangeBar(gResultsColumnPositions[2], gResultsRowPositions[i] + 3.0f,
+-                    results->Records[entry].UnknownA4[0], results->Records[entry].UnknownAC[0], time);
++                    from, to, time);
+                 if (gGameData.countPlayers() == 2) {
++                    int to = results->Records[entry].UnknownAC[1];
++                    int from = results->Records[entry].UnknownA4[1];
+                     drawChangeBar(gResultsColumnPositions[3], gResultsRowPositions[i] + 3.0f,
+-                        results->Records[entry].UnknownA4[1], results->Records[entry].UnknownAC[1], time);
++                        from, to, time);
+                 }
+                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);

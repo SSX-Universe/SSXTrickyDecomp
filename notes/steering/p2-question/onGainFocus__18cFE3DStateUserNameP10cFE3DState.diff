@@ -1,0 +1,10 @@
+--- a/src/fe/fe3dstates_title.cpp
++++ b/src/fe/fe3dstates_title.cpp
+@@ -2449,6 +2449,7 @@
+ // 92.5%, see doc/problematic_functions.md
+ void cFE3DStateUserName::onGainFocus(cFE3DState* other)
+ {
++    cFE3D* fe3d = cAppMan::TheAppMan->FE3D;
+     sprintf(Unknown54,
+         reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
+     t4Vector size;

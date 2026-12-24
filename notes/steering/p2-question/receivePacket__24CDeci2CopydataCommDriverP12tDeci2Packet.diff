@@ -1,0 +1,12 @@
+--- a/src/gamesock/deci2copydatacommdriver.cpp
++++ b/src/gamesock/deci2copydatacommdriver.cpp
+@@ -168,7 +168,8 @@
+ // Reads one packet of a fixed size into the caller's buffer. receivePacket calls it.
+ int CDeci2CopydataCommDriver::receivePacket(tDeci2Packet* packet)
+ {
+-    return readData(packet, sizeof(tDeci2Packet));
++    tDeci2Packet local;
++    return readData(packet, sizeof(local));
+ }
+ #endif
+ 

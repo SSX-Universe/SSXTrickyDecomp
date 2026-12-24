@@ -1,0 +1,189 @@
+address	old_name	new_name	source	evidence	confidence
+0031D300	D_0031D300	kGroundSphereMask	DESC	The rider's collision spheres tested while on the ground.; declared "unsigned int it at src/_Unknown/tu_00109858.cpp:161"	high
+0031D310	D_0031D310	kGetUpSphereMask	DESC	The rider's collision spheres tested while getting up.; declared "unsigned int it at src/_Unknown/tu_0010C198.cpp:787"	high
+0031D314	D_0031D314	kLyingSphereMask	DESC	The rider's collision spheres tested while lying down.; declared "int it at src/_Unknown/tu_0010C198.cpp:788"	high
+0031D378	D_0031D378	kCrowdAnimMaterials	DESC	The crowd material numbers of each of the four animations (int[4][16]).; declared "int it[4][16] at src/object/railmannode.cpp:3922"	high
+0031D478	D_0031D478	kCrowdPauseChance	DESC	The chance of 256 that a crowd block pauses, by the crowd's state.; declared "unsigned int it[8] at src/object/railmannode.cpp:3928"	high
+0031D4B8	D_0031D4B8	gCrowdMaterials	DESC	The crowd's 16 materials, one per picture of data/textures/crowd.ssh.; declared "tMaterialRecord it[16] at src/object/railmannode.cpp:3931"	high
+0031D938	D_0031D938	gUVScrollModelUses	DESC	Counts how many UV scroll nodes use each model (128 entries).; declared "tUVScrollModelUse it[128] at src/object/railmannode.h:484"	high
+0031E070	D_0031E070	kTrickDefFilename	DESC	The path "data/tutorial/trickdef.dat".; declared "char it[] at src/_Unknown/tu_00154578.cpp:58"	high
+0031E08C	D_0031E08C	gTrickDefLoaded	DESC	Set while the trick definition file is loaded.; declared "int it at src/_Unknown/tu_00154578.cpp:59"	high
+0031E0F0	D_0031E0F0	kTrickTextPictures	DESC	The characters of a trick text that are drawn as pictures, with offsets and width.; declared "tTrickInfoEntry it[12] at src/_Unknown/tu_00154688.cpp:376"	high
+0031E210	D_0031E210	gTrickKeys	DESC	The keys of each lesson trick, by rider and trick ([12][30]).; declared "tTrickKeys it[12][30] at src/_Unknown/tu_00154688.cpp:391"	high
+00325FA8	D_00325FA8	gRiderSequenceInfo	DESC	The kind and data of each rider animation sequence.; declared "tRiderSequenceInfo it[767] at src/_Unknown/tu_0015ADA8_data.inc:3"	high
+00331EA8	D_00331EA8	gRiderRecords	DESC	One record per rider, indexed by the rider's number.; declared "tAIUnknown331EA8 it[12] at src/main/gamedata.cpp:2199"	high
+00332148	D_00332148	gBoardInfo	DESC	The board records, by rider and board ([][12]).; declared "tBoardInfo it[][12] at src/main/gamedata.h:376"	high
+00332F28	D_00332F28	gVenueRecords	DESC	One record per venue, indexed by tVenue.; declared "tAIUnknownRecord it[] at src/ai/ai.h:273"	high
+00333098	D_00333098	kTrickInputs	DESC	The trick inputs, by trick set and board kind.; declared "int it[][3][15][4] at src/_Unknown/tu_00127298.cpp:9"	high
+00335258	D_00335258	gRiderOptionsPending	DESC	Set until the rider option tables are filled in.; declared "int it at src/_Unknown/tu_00169E38.cpp:1056"	high
+003352B4	D_003352B4	gpAggressionManager	DESC	The one cAggressionManager, made with the text "Aggression Manager".; declared "cAggressionManager* it at src/_Unknown/tu_00169E38.cpp:1068"	high
+003352C0	D_003352C0	kFrontEndRiderOrder	DESC	The riders in the order the front end shows them.; declared "int it[12] at src/_Unknown/tu_0016BCB0.cpp:21"	high
+003352F0	D_003352F0	kCourseOrder	DESC	The courses in the order the results go through them (8 entries).; declared "tCourseOrder it[8] at src/_Unknown/tu_0016B9A0.cpp:212"	high
+003353F8	D_003353F8	gNumPrizes	DESC	How many prizes the last race gave.; declared "int it at src/main/loadmodules.h:147"	high
+00335400	D_00335400	gPrizes	DESC	The prizes the last race gave.; declared "tAIUnknown335400 it[] at src/main/loadmodules.h:148"	high
+00336650	D_00336650	kRiderAnimSuffix	DESC	For each rider, the suffix of its own animations' names, or none.; declared "const char* it[] at src/_Unknown/tu_00175450.cpp:21"	high
+00337798	D_00337798	kCameraShakeOffsets	DESC	How far a shaking camera is off, frame by frame.; declared "float it[189] at src/_Unknown/tu_0016E8F0.cpp:15"	high
+00337A90	D_00337A90	kPadButtonNames	DESC	The controller settings file's button names and their masks (47 entries).; declared "tPadButtonName it[47] at src/input/input.cpp:554"	high
+00337C08	D_00337C08	kPadButtonMasks	DESC	The pad's bit for each of cPadDevice's button bits, -1 for none.; declared "int it[16] at src/_Unknown/tu_0017AD10.cpp:416"	high
+00337C50	D_00337C50	kPadMotorOrder	DESC	The order of the motor bytes handed to the pad library.; declared "unsigned char it[6] at src/_Unknown/tu_0017AD10.cpp:422"	high
+00337C70	D_00337C70	kUpdateBuckets	DESC	The draw buckets in the order they are updated (11 entries).; declared "int it[11] at src/_Unknown/tu_0017E0F8.cpp:991"	high
+00337CB8	D_00337CB8	kCourseFileNames	DESC	The course file names, by file id.; declared "const char* it[] at src/util/courseresolve.h:58"	high
+00337DE8	D_00337DE8	gDebugMenuCaption	DESC	The caption of the debug menu's second line.; declared "char it[] at src/_Unknown/tu_00186BB0.cpp:506"	high
+00337E08	D_00337E08	gMenuSystem	DESC	The menu system that the debug menu runs in.; declared "cMenuSys it at src/util/menu.cpp:1743"	high
+00337FFC	D_00337FFC	gTextCursorVisible	DESC	Whether the blinking text cursor shows.; declared "int it at src/render/font.cpp:21"	high
+00338000	D_00338000	gTextCursorTimer	DESC	Counts down the frames to the text cursor's next change.; declared "int it at src/render/font.cpp:677"	high
+00338008	D_00338008	gHUDNumberScales	DESC	How each of the HUD's 14 numbers is drawn.; declared "tHUDScale it[14] at src/ui/hudoverlay.cpp:24"	high
+00338120	D_00338120	kScoreColours	DESC	The colour of a score, by the points it reaches (6 entries).; declared "tScoreColour it[6] at src/ui/hudoverlay.cpp:30"	high
+003381E0	D_003381E0	gOverlayInputPad	DESC	The pad of the overlay that read the input last.; declared "cPadDevice* it at src/ui/overlayman.h:24"	high
+00338208	D_00338208	gSelectedTextScale	DESC	The pulsing scale of a list's selected text.; declared "float it at src/ui/backdropoverlay.h:16"	high
+0033820C	D_0033820C	gSelectedTextScaleStep	DESC	How much the selected text's scale changes per draw.; declared "float it at src/ui/backdropoverlay.h:17"	high
+00338218	D_00338218	kNameEntryCellWidth	DESC	The width of a character's cell in the name entry.; declared "float it at src/ui/resultsoverlay.h:204"	high
+0033821C	D_0033821C	kNameEntryCellHeight	DESC	The height of a character's cell in the name entry.; declared "float it at src/ui/resultsoverlay.h:205"	high
+00338224	D_00338224	kNameEntryTop	DESC	The y of the name entry's first row.; declared "float it at src/ui/resultsoverlay.h:206"	high
+003382A0	D_003382A0	gNameEntryCharacters	DESC	The characters of the name entry by row and column; 'd' deletes and 'e' ends.; declared "char it[3][14] at src/ui/resultsoverlay.h:207"	high
+003382D0	D_003382D0	gResultsRiders	DESC	The four riders the results screens show.; declared "tResultsRider it[4] at src/ui/resultsoverlay.h:239"	high
+003384D0	D_003384D0	gResultsColumnAlign	DESC	The alignment of each results column.; declared "tResultsAlign it[8] at src/ui/resultsoverlay.h:32"	high
+003384F0	D_003384F0	gResultsColumnColours	DESC	The colour of each results column.; declared "tResultsColour it[8] at src/ui/resultsoverlay.h:41"	high
+00338510	D_00338510	gResultsRowColours	DESC	The colour of each results row.; declared "tResultsColour it[16] at src/ui/resultsoverlay.h:42"	high
+00338550	D_00338550	gResultsRowPositions	DESC	The 17 edges that the results rows lie between.; declared "float it[17] at src/ui/resultsoverlay.h:44"	high
+00338598	D_00338598	gResultsColumnPositions	DESC	The x of the edges between the results columns.; declared "float it[] at src/ui/resultsoverlay.h:43"	high
+003385C0	D_003385C0	gResultsText	DESC	The results screens' texts, by group and index, 64 characters each.; declared "unsigned short it[8][16][64] at src/ui/resultsoverlay.h:22"	high
+0033C5C0	D_0033C5C0	gResultsHeadings	DESC	The heading of each results column.; declared "unsigned short it[8][64] at src/ui/resultsoverlay.h:23"	high
+0033CA40	D_0033CA40	gHUDLayouts	DESC	The places of the HUD's parts, one table for each layout.; declared "tHUDTable it[3] at src/ui/hudoverlay.cpp:1938"	high
+0033D6C0	D_0033D6C0	gGSPacketCall	DESC	SSX 3 (descriptive): where cGSPacket::closeList builds the tags of a list sent as a DMA subroutine.; declared "unsigned long it[30] at src/render/bxps2ds.cpp:236"	high
+0033D7B0	D_0033D7B0	gPS2IntC	DESC	SSX 3 (descriptive): gPS2IntC at 0x005059D8; same access at the same place in both bodies (code similarity): Purge 0.61, Init 0.4	high
+0033D810	D_0033D810	gFogParticles	DESC	The fog's 100 particles.; declared "tFogParticle it[100] at src/render/fogman.cpp:15"	high
+0033F010	D_0033F010	gMockupBlinkTimer	DESC	Counts the frames of the selected mock-up item's blinking, 0 to 40.; declared "int it at src/ui/mockupeditor.cpp:678"	high
+0033F398	D_0033F398	kTrailFade	DESC	How opaque the trail is, from its newest end.; declared "float it[8] at src/_Unknown/tu_001F08D0.cpp:280"	high
+00340B10	D_00340B10	kSwizzle4Order	DESC	SSX 3 (descriptive): kSwizzle4Order at 0x0044B9E0; same access at the same place in both bodies (code similarity): Swizzle4Block 0.6	high
+00340F10	D_00340F10	kSwizzle8Order	DESC	SSX 3 (descriptive): kSwizzle8Order at 0x0044BDE0; same access at the same place in both bodies (code similarity): Swizzle8Block 0.97	high
+00341110	D_00341110	kSwizzleBlockOrderA	DESC	SSX 3 (descriptive): kSwizzleBlockOrderA at 0x0044BFE0; used by the same functions: cPS2TexMan::Swizzle4Tile	high
+00341190	D_00341190	kSwizzleColumnOrderA	DESC	SSX 3 (descriptive): kSwizzleColumnOrderA at 0x0044C060; same access at the same place in both bodies (code similarity): Swizzle4Tile 0.5	high
+00341210	D_00341210	kSwizzleBlockOrderB	DESC	SSX 3 (descriptive): kSwizzleBlockOrderB at 0x0044C0E0; used by the same functions: cPS2TexMan::Swizzle8Tile	high
+00341290	D_00341290	kSwizzleColumnOrderB	DESC	SSX 3 (descriptive): kSwizzleColumnOrderB at 0x0044C160; same access at the same place in both bodies (code similarity): Swizzle8Tile 0.5	high
+00341318	D_00341318	kRiderModelParts	DESC	The names of the riders' model parts, by model, level of detail and part.; declared "const char* it[13][4][3] at src/_Unknown/tu_002010C8.cpp:371"	high
+00341998	D_00341998	kRiderHeadParts	DESC	The names of the riders' head parts, one table for the shadow.; declared "const char* it[2][2][3] at src/_Unknown/tu_002010C8.cpp:531"	high
+00341A38	D_00341A38	kBoardModelFiles	DESC	The two files of each board model (86 entries).; declared "tUnknown341CE8 it[86] at src/_Unknown/tu_00201B50.cpp:396"	high
+00341FC0	D_00341FC0	gBoneMatrices	DESC	The bones' matrices of the model being drawn (50).; declared "t4Matrix it[50] at src/_Unknown/tu_002057A0.cpp:67"	high
+00343050	D_00343050	gpBXAudio	DESC	The pointer to the game's cBXAudio object; the PSP build calls its counterpart gSSXAudio; a name of ours: it keeps func_00180A10 matching, and func_00180B58 stays a partial with it (~/tricky-workers/notes/global_names.md)	high
+00343078	D_00343078	kpTrackAmbienceFilename	DESC	The path of the track ambience .inf file.; declared "const char* it at src/sound/bxaudio.cpp:1693"	high
+0034307C	D_0034307C	kpBoardSoundFilename	DESC	The path of the board sound programs' .inf file.; declared "const char* it at src/sound/bxaudio.cpp:799"	high
+00343080	D_00343080	kpCrowdConfigFilename	DESC	SSX 3 (descriptive): kpCrowdConfigFilename at 0x004A3558	high
+00343118	D_00343118	gLastPunchSoundTick	DESC	The application tick of the last punch sound.; declared "int it at src/sound/bxaudio.cpp:42"	high
+00343124	D_00343124	gpMidiSys	DESC	SSX 3 (descriptive): gpMidiSys at 0x004A3744; used by the same functions: cMidiSys::(), cMidiSys::~	high
+00343140	D_00343140	gMusic100HzCallback	DESC	The callback the sound library calls at 100 Hz for the music.; declared "void (*it at src/sound/musicsys.cpp:1524"	high
+00343144	D_00343144	gMusicShutdownCallback	DESC	Called once when the music system shuts down.; declared "void (*it at src/sound/musicsys.cpp:1525"	high
+00343148	D_00343148	kpMusicConfigFilename	DESC	SSX 3 (descriptive): kpMusicConfigFilename at 0x004A37E8; used by the same functions: cMusicSys::()	high
+00343158	D_00343158	gPathSlots	DESC	The music system's 24 PATH slots.; declared "tPathSlot it[24] at src/sound/musicsys.cpp:1529"	high
+003436FC	D_003436FC	kpSpeechConfigFilename	DESC	SSX 3 (descriptive): kpSpeechConfigFilename at 0x004A37B0; used by the same functions: cSpeechInstance::LoadConfig	high
+00343700	D_00343700	gpSpeechSys	DESC	SSX 3 (descriptive): gpSpeechSys at 0x004A37B4	high
+00343704	D_00343704	gNumSpeechBanksLoaded	DESC	The number of speech banks loaded by all channels.; declared "int it at src/sound/speechsys.cpp:611"	high
+00343708	D_00343708	gPlayingOutSpeech	DESC	Set while a speech channel's queue is played out.; declared "int it at src/sound/speechsys.h:69"	high
+00343998	D_00343998	gRiderHearingRadius	DESC	How near a camera must be for a rider's speech to be heard.; declared "float it at src/_Unknown/tu_002307F0.cpp:3061"	high
+0034399C	D_0034399C	kpNarratorScriptFilename	DESC	The path of the narrator's script file.; declared "const char* it at src/_Unknown/tu_002307F0.cpp:3062"	high
+00343A50	D_00343A50	gBigFileMutex	DESC	The mutex around the asynchronous big file requests.; declared "int it at src/bx/asyncbigfile.cpp:622"	high
+00343A54	D_00343A54	gBigFileUsers	DESC	How many asynchronous big file objects share the mutex.; declared "int it at src/bx/asyncbigfile.cpp:623"	high
+00343A58	D_00343A58	gBigFileRequests	DESC	The 100 asynchronous big file requests.; declared "tBigFileRequest it[100] at src/bx/asyncbigfile.cpp:624"	high
+00345E88	D_00345E88	kSjisAsciiRanges	DESC	SSX 3 (descriptive): kSjisAsciiRanges at 0x00445940; same access at the same place in both bodies (code similarity): asciiToShiftJIS 1.0	high
+00345E98	D_00345E98	kSjisPunctuation	DESC	SSX 3 (descriptive): kSjisPunctuation at 0x00445950; same access at the same place in both bodies (code similarity): asciiToShiftJIS 1.0	high
+00345EE8	D_00345EE8	kSJISPunctuationToAscii	DESC	SSX 3 (descriptive): kSJISPunctuationToAscii at 0x00445998; same access at the same place in both bodies (code similarity): shiftJISToAscii 0.85	high
+00345F40	D_00345F40	kMemCardIconFiles	DESC	SSX 3 (descriptive): kMemCardIconFiles at 0x004459F0; same access at the same place in both bodies (code similarity): SetState 0.82	high
+00345F4C	D_00345F4C	gMcInfoType	DESC	SSX 3 (descriptive): gMcInfoType at 0x004A3938; used by the same functions: cPS2MemCard::Update	high
+00345F50	D_00345F50	gMcInfoFree	DESC	SSX 3 (descriptive): gMcInfoFree at 0x004A393C; used by the same functions: cPS2MemCard::Update	high
+00345F54	D_00345F54	gLastMcSyncResult	DESC	SSX 3 (descriptive): gLastMcSyncResult at 0x004A3940; used by the same functions: cPS2MemCard::SetState, cPS2MemCard::Update	high
+00345F58	D_00345F58	gMcInfoFormat	DESC	SSX 3 (descriptive): gMcInfoFormat at 0x004A3944; used by the same functions: cPS2MemCard::Update	high
+00345F60	D_00345F60	kMemCardIconBgColour	DESC	SSX 3 (descriptive): kMemCardIconBgColour at 0x00445A00; same access at the same place in both bodies (code similarity): SetState 0.82	high
+00345FA0	D_00345FA0	kMemCardIconLightDir	DESC	SSX 3 (descriptive): kMemCardIconLightDir at 0x00445A40; same access at the same place in both bodies (code similarity): SetState 0.82	high
+00345FD0	D_00345FD0	kMemCardIconLightColour	DESC	SSX 3 (descriptive): kMemCardIconLightColour at 0x00445A70; same access at the same place in both bodies (code similarity): SetState 0.82	high
+00346000	D_00346000	kMemCardIconAmbient	DESC	SSX 3 (descriptive): kMemCardIconAmbient at 0x00445AA0; used by the same functions: cPS2MemCard::SetState	high
+00346010	D_00346010	gMemCardIconSys	DESC	SSX 3 (descriptive): gMemCardIconSys at 0x005376F8; same access at the same place in both bodies (code similarity): SetState 0.82	high
+003463D8	D_003463D8	kLoadScreenArchive	DESC	The path "data/textures/ps2load.big".; declared "char it[] at src/main/loadmodules.cpp:2541"	high
+003463F8	D_003463F8	gTwoPlayerLoadTexts	DESC	The text ids of the two-player loading screen.; declared "int it[4] at src/main/loadmodules.cpp:2542"	high
+00346488	D_00346488	gCourseData	DESC	The loaded course's shared data that the world nodes read.; declared "cObjUnknown346488 it at src/object/objunknown346488.h:98"	high
+0034649C	D_0034649C	gReplayPointerBase	DESC	The base that the replay stores pointers as offsets from.; declared "char* it at src/replay/replay.cpp:21"	high
+00347208	D_00347208	kFrontEndCameraScripts	DESC	The scripts a front-end camera can play.; declared "tFE3DCameraScriptEntry it[154] at src/fe/fe3danim.cpp:1330"	high
+00348030	D_00348030	kFrontEndListSpacing	DESC	The line spacing of the front end's lists.; declared "float it at src/fe/fe3dstates_title.cpp:2769"	high
+00348460	D_00348460	gControllerPagePlaced	DESC	Set once the controller page's x is worked out.; declared "int it at src/fe/fe3dstates_options.cpp:1797"	high
+00348464	D_00348464	kNameEntryCellSize	DESC	The size of a cell in the front end's name entry.; declared "float it at src/fe/fe3dstates_options.cpp:1798"	high
+0034846C	D_0034846C	kNameEntryLastCellScale	DESC	The scale of the text in the front end name entry's last cell.; declared "float it at src/fe/fe3dwidgets.cpp:48"	high
+00348470	D_00348470	kCRC16Table	DESC	SSX 3 (descriptive): kCRC16Table at 0x00441D38	high
+00348670	D_00348670	gCommPacketBuffer	DESC	The buffer of the debug link packet being sent or received.; declared "char* it at src/_Unknown/tu_002B79F8.cpp:193"	high
+00348950	D_00348950	gChosenKey	DESC	SSX 3 (descriptive): gChosenKey at 0x00450700; same access at the same place in both bodies (code similarity): iSPCH_InitSentenceChoice 0.97, iSPCH_SaveChosenSentence 0.96, iSPCH_OneChosen 0.89	high
+00349D30	D_00349D30	pathlibauthor	DESC	SSX 3 (descriptive): points to "PATHAUTH: ..."; PATH_version returns it	high
+00349D40	D_00349D40	cdoptions	DESC	SSX 3 (descriptive): cdoptions at 0x00450C58; same access at the same place in both bodies (code similarity): CDVD_findfile 0.58, CDVD_init 0.49	high
+00349D50	D_00349D50	gDiscState	DESC	SSX 3 (descriptive): gDiscState at 0x00519C40; same access at the same place in both bodies (code similarity): CDVD_readstep 0.89, CDVD_readerthread 0.84, CDVD_checkread 0.8	high
+00349DC0	D_00349DC0	cdsectorbuffer	DESC	SSX 3 (descriptive): cdsectorbuffer at 0x00519C80; same access at the same place in both bodies (code similarity): CDVD_readsector 0.53	high
+0034A5C0	D_0034A5C0	cdcallbackstack	DESC	The disc callback thread's stack.; declared "char it[0x800] at src/realcore/file/ps2/cdvd.cpp:565"	high
+0034ADC0	D_0034ADC0	cdreaderstack	DESC	The disc reader thread's stack.; declared "char it[0x4000] at src/realcore/file/ps2/cdvd.cpp:566"	high
+0034EDC0	D_0034EDC0	cdcurrentpath	DESC	SSX 3 (descriptive): cdcurrentpath at 0x0051EC80; same access at the same place in both bodies (code similarity): CDVD_scandir 0.57, CDVD_init 0.49	high
+0034F0F8	D_0034F0F8	kMemCRCTable	DESC	The CRC table that the memory check uses.; declared "unsigned char it[512] at src/mem/memvalid.cpp:252"	high
+0034F5F8	D_0034F5F8	gSleepers	DESC	The threads sleeping until a tick (256 slots).; declared "tSleeper it[256] at src/realcore/system/ps2/threads.cpp:342"	high
+0034FDF8	D_0034FDF8	gSemaOwners	DESC	The owner thread and lock count of each semaphore.; declared "tSemaLock it[] at include/realthread.h:11"	high
+00351398	D_00351398	sndspeakervolumes	DESC	Each speaker's volume, by azimuth.; declared "signed char it[256][6] at src/_Unknown/tu_002D65F0.cpp:80"	high
+00351B00	D_00351B00	snddtsbandcos	DESC	SSX 3 (descriptive): snddtsbandcos at 0x0044C700; same access at the same place in both bodies (code similarity): DTSENC_init 0.86	high
+00351B60	D_00351B60	snddtsscalefactors	DESC	SSX 3 (descriptive): snddtsscalefactors at 0x0044C760; same access at the same place in both bodies (code similarity): DTSENC_quantize51 0.96, DTSENC_quantize40 0.92, DTSENC_encodelfe 0.91	high
+00351D80	D_00351D80	snddtscos4	DESC	SSX 3 (descriptive): snddtscos4 at 0x0044C980; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351D90	D_00351D90	snddtscos8	DESC	SSX 3 (descriptive): snddtscos8 at 0x0044C990; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351DB0	D_00351DB0	snddtscos16	DESC	SSX 3 (descriptive): snddtscos16 at 0x0044C9B0; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351DE0	D_00351DE0	snddtscos32	DESC	SSX 3 (descriptive): snddtscos32 at 0x0044C9E0; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00351E40	D_00351E40	snddtsbandlevels	DESC	SSX 3 (descriptive): snddtsbandlevels at 0x0044CA40; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95, DTSENC_init 0.86	high
+00351F00	D_00351F00	snddtsqmfwindow0	DESC	SSX 3 (descriptive): snddtsqmfwindow0 at 0x0044CB00; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00352300	D_00352300	snddtsqmfwindow1	DESC	SSX 3 (descriptive): snddtsqmfwindow1 at 0x0044CF00; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00352900	D_00352900	snddtsqmfwindow2	DESC	SSX 3 (descriptive): snddtsqmfwindow2 at 0x0044D500; same access at the same place in both bodies (code similarity): DTSENC_encodeframe 0.95	high
+00353100	D_00353100	snddtslfefilter	DESC	SSX 3 (descriptive): snddtslfefilter at 0x0044DD00; same access at the same place in both bodies (code similarity): DTSENC_encodelfe 0.91	high
+00353138	D_00353138	snddtslfescale	DESC	SSX 3 (descriptive): snddtslfescale at 0x0044DD38; same access at the same place in both bodies (code similarity): DTSENC_quantize51 0.96, DTSENC_quantize40 0.92, DTSENC_encodelfe 0.91	high
+00353180	D_00353180	snddrvmodulepath	DESC	SSX 3 (descriptive): snddrvmodulepath at 0x0044DD3C; same access at the same place in both bodies (code similarity): SNDPLATFORM_outputcaps 0.7	high
+00353184	D_00353184	snddrvbound	DESC	SSX 3 (descriptive): snddrvbound at 0x0044DD40; same access at the same place in both bodies (code similarity): SNDPLATFORM_init 0.66	high
+003531C0	D_003531C0	SndDrvPs2	DESC	SSX 3 (descriptive): SndDrvPs2 at 0x0050AD00; same access at the same place in both bodies (code similarity): SNDDRV_clipsegment 1.0, SNDPLATFORM_memlimits 0.98, SNDDRV_sprsave 0.95	high
+00353D40	D_00353D40	snddtsgetsizes	DESC	SSX 3 (descriptive): snddtsgetsizes at 0x0050C840; same access at the same place in both bodies (code similarity): SNDSYS_linkdtsencoder 0.88, SNDPLATFORM_init 0.66	high
+00353D44	D_00353D44	snddtsinit	DESC	SSX 3 (descriptive): snddtsinit at 0x0050C844; same access at the same place in both bodies (code similarity): SNDSYS_linkdtsencoder 0.88, SNDPLATFORM_init 0.66	high
+00353D48	D_00353D48	snddtsencode	DESC	SSX 3 (descriptive): snddtsencode at 0x0050C848; same access at the same place in both bodies (code similarity): SNDSYS_linkdtsencoder 0.88	high
+00353D50	D_00353D50	snddrvvu0save	DESC	Where the sound thread saves VU0's registers.; declared "char it[0x210] at src/snd/ps2/snddrv.cpp:1963"	high
+00353F60	D_00353F60	snddrvthreadstack	DESC	The sound thread's stack.; declared "char it[0x2000] at src/snd/ps2/snddrv.cpp:1964"	high
+00355F60	D_00355F60	snddrvthreadid	DESC	The sound thread's id.; declared "int it at src/snd/ps2/snddrv.cpp:1965"	high
+00355F80	D_00355F80	snddrvcmdbuffer	DESC	SSX 3 (descriptive): snddrvcmdbuffer at 0x00512B80; same access at the same place in both bodies (code similarity): SNDDRV_initpacketbuffer 0.84	high
+00358B80	D_00358B80	snddrvdefaultfx	DESC	The effect settings used for every effect type but 1.; declared "SNDFXCONFIG it at include/snddrv.h:189"	high
+00358B98	D_00358B98	sndreverbmemsize	DESC	SSX 3 (descriptive): sndreverbmemsize at 0x0044DD48; same access at the same place in both bodies (code similarity): SNDDRV_reverbmode 0.86	high
+00358BC0	D_00358BC0	snddrvfxchanges	DESC	Counts the effect changes.; declared "int it at include/snddrv.h:191"	high
+00358BE0	D_00358BE0	sndspkrlayout3	DESC	SSX 3 (descriptive): sndspkrlayout3 at 0x0044E210; used by the same functions: SNDPLATFORM_set3dpos	high
+00358C10	D_00358C10	sndspkrlayout5	DESC	SSX 3 (descriptive): sndspkrlayout5 at 0x0044E240; used by the same functions: SNDPLATFORM_set3dpos	high
+00358C30	D_00358C30	snddrvlastdma	DESC	SSX 3 (descriptive): snddrvlastdma at 0x0044E178; same access at the same place in both bodies (code similarity): SNDDRV_sendblock 0.88	high
+0035AB98	D_0035AB98	sndfxdelaylines	DESC	The effect's 11 delay lines.; declared "SNDFXDELAY it[11] at include/sndmix.h:281"	high
+0035AD28	D_0035AD28	sndfxnumdelays	DESC	How many delay lines are in use, by stage.; declared "int it[3] at include/sndmix.h:282"	high
+003A49E0	D_003A49E0	kSaveFileSizes	DESC	SSX 3 (descriptive): kSaveFileSizes at 0x00487450; same access at the same place in both bodies (code similarity): Update 0.38	high
+003BB970	D_003BB970	hostreadfd	DESC	SSX 3 (descriptive): hostreadfd at 0x00450C40; same access at the same place in both bodies (code similarity): FILEDEV_close 0.81, FILEDEV_readexec 0.78	high
+003BB974	D_003BB974	hostreadpos	DESC	SSX 3 (descriptive): hostreadpos at 0x00450C4C; same access at the same place in both bodies (code similarity): FILEDEV_readexec 0.78	high
+003BB97C	D_003BB97C	gDefaultHeap	DESC	The memory block that the default heap was made from.; declared "void* it at src/_Unknown/tu_002CD798.cpp:9"	high
+003BB9AC	D_003BB9AC	gMemValidError	DESC	SSX 3 (descriptive): gMemValidError at 0x004A2E74	high
+003BB9BC	D_003BB9BC	gAbortFilter	DESC	Sees an abort message first; returning 0 lets the game go on.; declared "int (*it at src/realcore/system/cmn/abortmsg.cpp:13"	high
+003BB9C0	D_003BB9C0	gReportingAbort	DESC	Set while an abort message is being reported.; declared "int it at src/realcore/system/cmn/abortmsg.cpp:14"	high
+003BBA4C	D_003BBA4C	gEndedThreadStack	DESC	The stack of the last thread that ended, until it is freed.; declared "void* it at src/realcore/system/ps2/threads.cpp:20"	high
+003BBABC	D_003BBABC	timertimeout	DESC	SSX 3 (descriptive): timertimeout at 0x00450DE8; same access at the same place in both bodies (code similarity): TIMER_testtimeout 0.68	high
+003BBAC0	D_003BBAC0	timerlastelapsed	DESC	SSX 3 (descriptive): timerlastelapsed at 0x00450DEC; same access at the same place in both bodies (code similarity): TIMER_elapsedticks 0.5	high
+003BBB0C	D_003BBB0C	gUnpackSource	DESC	The next byte of the packed data being unpacked.; declared "const unsigned char* it at src/_Unknown/tu_002C34D8.cpp:10"	high
+003BBB30	D_003BBB30	gMainThreadId	DESC	The main thread's id; SSX 3 keeps it in s_Ps2MainThread.; declared "int it at src/realcore/system/ps2/threads.cpp:18"	high
+003BFFD0	D_003BFFD0	gSequenceAnims	DESC	The animation of each sequence that has only one.; declared "int it[767] at src/_Unknown/tu_0015ADA8.h:29"	high
+003C2FC8	D_003C2FC8	gRiderSequenceAnims	DESC	The animation of each rider, by sequence.; declared "int it[767][12] at src/_Unknown/tu_0015ADA8.h:28"	high
+003CD0E0	D_003CD0E0	gRiderOptions	DESC	Each rider's seven option records.; declared "tRiderOption it[12][7] at src/_Unknown/tu_00169E38.cpp:20"	high
+003CDE38	D_003CDE38	kLockedItemTextColour	DESC	The text colour of a locked menu item.; declared "const tRGB it at src/util/menu.cpp:1749"	high
+003CDE48	D_003CDE48	kFocusItemTextColour	DESC	The text colour of the focused menu item.; declared "const tRGB it at src/util/menu.cpp:1748"	high
+003CDE58	D_003CDE58	kItemTextColour	DESC	The text colour of the other menu items.; declared "const tRGB it at src/util/menu.cpp:1747"	high
+003CDE68	D_003CDE68	kLockedItemBoxColour	DESC	The box colour of a locked menu item.; declared "const tRGB it at src/util/menu.cpp:1746"	high
+003CDE78	D_003CDE78	kFocusItemBoxColour	DESC	The box colour of the focused menu item.; declared "const tRGB it at src/util/menu.cpp:1745"	high
+003CDE88	D_003CDE88	kItemBoxColour	DESC	The box colour of the other menu items.; declared "const tRGB it at src/util/menu.cpp:1744"	high
+003CE788	D_003CE788	gNameEntryLeft	DESC	The x of the name entry's first column.; declared "float it at src/ui/overlayman.cpp:50"	high
+003CE820	D_003CE820	gTexPoolMemory	DESC	Room for the texture manager's block sizes and blocks.; declared "char it[0x2000] at src/render/bxps2tex.cpp:410"	high
+003D0820	D_003D0820	gTexSlotList	DESC	The texture manager's slot list.; declared "tPS2TexSlot it[80] at src/render/bxps2tex.cpp:411"	high
+003D1070	D_003D1070	gFlipPacket	DESC	SSX 3 (descriptive): gFlipPacket at 0x004FFCC0; used by the same functions: cPS2GraphicsMan::FlipDisplayBuffers	high
+003D2D70	D_003D2D70	gDefaultInstanceScripts	DESC	What an instance has when the course has no script file.; declared "tInstanceScripts it at src/_Unknown/tu_0025EDF0.cpp:49"	high
+003D37C0	D_003D37C0	gDeci2State	DESC	The state of the debug link to the host.; declared "tDeci2State it at src/_Unknown/tu_002B71D0.cpp:34"	high
+003D3800	D_003D3800	gDeci2SendBuffer	DESC	The debug link packet that is sent.; declared "char it[0x10000] at src/_Unknown/tu_002B71D0.cpp:35"	high
+003E3800	D_003E3800	gDeci2PacketBuffer	DESC	The last whole packet the debug link received.; declared "char it[0x10000] at src/_Unknown/tu_002B71D0.cpp:36"	high
+003F3800	D_003F3800	gDeci2ReceiveBuffer	DESC	Where the debug link receives into.; declared "char it[0x10000] at src/_Unknown/tu_002B71D0.cpp:37"	high
+00403B00	D_00403B00	snddtsbitpos	DESC	SSX 3 (descriptive): snddtsbitpos at 0x0050AC68; same access at the same place in both bodies (code similarity): DTSENC_packscales40 1.0, DTSENC_packscales51 0.99, DTSENC_writeheader 0.98	high
+00403B04	D_00403B04	snddtsstate	DESC	SSX 3 (descriptive): snddtsstate at 0x0050AC6C; same access at the same place in both bodies (code similarity): DTSENC_quantize51 0.96, DTSENC_encodeframe 0.95, DTSENC_quantize40 0.92	high
+00403B10	D_00403B10	snddrvthreadparam	DESC	SSX 3 (descriptive): snddrvthreadparam at 0x0050AC80; same access at the same place in both bodies (code similarity): SNDPLATFORM_init 0.66	high
+00403B40	D_00403B40	snddrvsemaparam	DESC	SSX 3 (descriptive): snddrvsemaparam at 0x0050ACB0; used by the same functions: SNDPLATFORM_init	high
+00403B58	D_00403B58	snddrvinitcmd	DESC	SSX 3 (descriptive): snddrvinitcmd at 0x0050ACC8; same access at the same place in both bodies (code similarity): SNDPLATFORM_init 0.66	high
+00403B70	D_00403B70	snddrvmutexparam	DESC	SSX 3 (descriptive): snddrvmutexparam at 0x0050ACE0; same access at the same place in both bodies (code similarity): SNDI_mutexalloc 0.85	high
+00403B90	D_00403B90	snddrvsifhandlers	DESC	The SIF command handler table.; declared "char it[] at include/snddrv.h:180"	high

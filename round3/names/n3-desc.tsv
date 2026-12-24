@@ -1,0 +1,642 @@
+address	old_name	new_name	source	evidence	confidence
+00251508	func_00251508	findSegmentForward	DESC	Goes forward to the segment that holds the distance.	high
+00251568	func_00251568	findSegmentBackward	DESC	Goes back to the segment that holds the distance.	high
+00251C20	func_00251C20	allocate	DESC	Allocates the cache's slots and their data.	high
+00251D18	func_00251D18	release	DESC	Frees the cache's slots and data.	high
+00251D70	func_00251D70	ageHits	DESC	Moves each slot's hit count to the last period's and starts counting from 0 again.	high
+00251DB8	func_00251DB8	takeSlot	DESC	Returns the data of an unused slot, or of the one with the fewest hits, and marks it used.	high
+00251E60	func_00251E60	countHit	DESC	Adds a hit to a slot, up to a limit.	high
+002520A0	func_002520A0	takeDiff	DESC	Returns the entry to reuse next, as a tAIFwdDiff.	high
+002520C0	func_002520C0	getDiffs	DESC	Returns the cache's entries.	high
+00252118	func_00252118	getNumSlots	DESC	Returns the number of slots.	high
+00252120	func_00252120	getData	DESC	Returns the slots' data.	high
+002522E0	func_002522E0	getModel	DESC	Returns the model with the index, 0 if there is none.	high
+00252318	func_00252318	getParticleModel	DESC	Returns the particle model with the index, 0 if there is none.	high
+00254970	func_00254970	getEntry	DESC	Returns an entry of the table, 0 past the end.	high
+002549A0	func_002549A0	getGroupSlot	DESC	Returns the address of a patch group's pointer in the table, 0 past the end.	high
+002549C8	func_002549C8	getPlayerStart	DESC	Returns the player start with the index, 0 past the end.	high
+002549F8	func_002549F8	getPatch	DESC	Returns the patch with the index, 0 past the end.	high
+00254A28	func_00254A28	getInstance	DESC	Returns the instance with the index, 0 past the end.	high
+00254A50	func_00254A50	getParticleInstance	DESC	Returns the particle instance with the index, 0 past the end.	high
+00254A80	func_00254A80	getLight	DESC	Returns the light with the index, 0 past the end.	high
+00254AB0	func_00254AB0	getFirstLight	DESC	Returns the first light.	high
+00254AD0	func_00254AD0	getSecondLight	DESC	Returns the light after the first one, 0 if there are no lights.	high
+00254AF0	func_00254AF0	getMaterial	DESC	Returns the material with the index, 0 past the end.	high
+00254B20	func_00254B20	getSpline	DESC	Returns the spline with the index, 0 past the end.	high
+00254B50	func_00254B50	getSplineSegment	DESC	Returns the spline segment with the index, 0 past the end.	high
+00254B78	func_00254B78	getCamera	DESC	Returns the camera with the index, 0 without a camera table.	high
+00254BA8	func_00254BA8	getHashTable	DESC	Returns the course file's hash table.	high
+00254BB8	func_00254BB8	getNumLightHashes	DESC	Returns the number of lights in the hash table.	high
+00254BF0	func_00254BF0	getLightHashes	DESC	Returns the lights' hashes.	high
+00254C28	func_00254C28	getNumPatchHashes	DESC	Returns the number of patches in the hash table.	high
+00254C60	func_00254C60	getPatchHashes	DESC	Returns the patches' hashes.	high
+00254C98	func_00254C98	getNumModelHashes	DESC	Returns the number of models in the hash table.	high
+00254CD0	func_00254CD0	getModelHashes	DESC	Returns the models' hashes.	high
+00254D08	func_00254D08	getNumInstanceHashes	DESC	Returns the number of instances in the hash table.	high
+00254D40	func_00254D40	getInstanceHashes	DESC	Returns the instances' hashes.	high
+00254D78	func_00254D78	getNumCameraHashes	DESC	Returns the number of cameras in the hash table.	high
+00254DB0	func_00254DB0	getCameraHashes	DESC	Returns the cameras' hashes.	high
+00254DE8	func_00254DE8	getNumSplineHashes	DESC	Returns the number of splines in the hash table.	high
+00254E20	func_00254E20	getSplineHashes	DESC	Returns the splines' hashes.	high
+00254E58	func_00254E58	indexMaterialBlocks	DESC	Fills the table of pointers to the material blocks, which differ in size.	high
+00254E98	func_00254E98	indexTextureFlips	DESC	Fills the table of pointers to the texture flips, which differ in size.	high
+00254ED8	func_00254ED8	findHash	DESC	Finds a key in a sorted hash list by binary search and returns its index, -1 without one.	high
+00254F30	func_00254F30	findLightByHash	DESC	Finds a light by its hash.	high
+00254FB8	func_00254FB8	findPatchByHash	DESC	Finds a patch by its hash.	high
+00255040	func_00255040	findModelByHash	DESC	Finds a model by its hash.	high
+002550C8	func_002550C8	findInstanceByHash	DESC	Finds an instance by its hash.	high
+00255150	func_00255150	findCameraByHash	DESC	Finds a camera by its hash.	high
+002551D8	func_002551D8	findSplineByHash	DESC	Finds a spline by its hash.	high
+00255260	func_00255260	findObjectByHash	DESC	Looks a hash up in the patches, instances, lights, splines and cameras, and returns the object and its kind.	high
+00255338	func_00255338	setHeader	DESC	Stores the course file's header.	high
+00255340	func_00255340	setTable	DESC	Stores the table of patch groups.	high
+00255348	func_00255348	getTextureFlip	DESC	Returns the texture flip with the index.	high
+00255360	func_00255360	getTextureFlips	DESC	Returns the table of pointers to the texture flips.	high
+00255368	func_00255368	setTextureFlips	DESC	Stores the table of pointers to the texture flips.	high
+00255370	func_00255370	getMaterialBlock	DESC	Returns the material block with the index.	high
+00255388	func_00255388	getMaterialBlocks	DESC	Returns the table of pointers to the material blocks.	high
+00255390	func_00255390	setMaterialBlocks	DESC	Stores the table of pointers to the material blocks.	high
+00255398	func_00255398	getNumCameras	DESC	Returns the header's number of cameras.	high
+002553A8	func_002553A8	getCameraData	DESC	Returns where the header's cameras start.	high
+002553B8	func_002553B8	getNumSplineSegments	DESC	Returns the header's number of spline segments.	high
+002553C8	func_002553C8	getSplineSegments	DESC	Returns the header's spline segments.	high
+002553D8	func_002553D8	getNumSplines	DESC	Returns the header's number of splines.	high
+002553E8	func_002553E8	getSplines	DESC	Returns the header's splines.	high
+002553F8	func_002553F8	getNumMaterialBlocks	DESC	Returns the header's number of material blocks.	high
+00255408	func_00255408	getTextureFlipData	DESC	Returns where the header's texture flips start.	high
+00255418	func_00255418	getMaterialBlockData	DESC	Returns where the header's material blocks start.	high
+00255428	func_00255428	getNumMaterials	DESC	Returns the header's number of materials.	high
+00255438	func_00255438	getMaterials	DESC	Returns the header's materials.	high
+00255468	func_00255468	getLights	DESC	Returns the header's lights.	high
+00255478	func_00255478	getNumParticleInstances	DESC	Returns the header's number of particle instances.	high
+00255488	func_00255488	getParticleInstances	DESC	Returns the header's particle instances.	high
+00255498	func_00255498	getNumParticleModels	DESC	Returns the header's number of particle models.	high
+002554A8	func_002554A8	getParticleModelData	DESC	Returns where the header's particle models start.	high
+002554B8	func_002554B8	getNumInstances	DESC	Returns the header's number of instances.	high
+002554C8	func_002554C8	getInstances	DESC	Returns the header's instances.	high
+002554D8	func_002554D8	getNumModels	DESC	Returns the header's number of models.	high
+002554E8	func_002554E8	getModelData	DESC	Returns where the header's models start.	high
+002554F8	func_002554F8	getNumPatches	DESC	Returns the header's number of patches.	high
+00255508	func_00255508	getPatches	DESC	Returns the header's patches.	high
+00255518	func_00255518	getNumPlayerStarts	DESC	Returns the header's number of player starts.	high
+00255528	func_00255528	getPlayerStarts	DESC	Returns the header's player starts.	high
+00255538	func_00255538	getGroups	DESC	Returns the table's patch groups.	high
+00255548	func_00255548	getEntries	DESC	Returns the table's entries.	high
+00255558	func_00255558	getHeader	DESC	Returns the course file's header.	high
+00255560	func_00255560	getTable	DESC	Returns the table of patch groups.	high
+00255EB8	func_00255EB8	ResolveModelDMA	DESC	Resolves the DMA data of a model (prints "RESOLVING MODEL DMA").	high
+00255F08	func_00255F08	ResolveModelDMAHierarchies	DESC	Resolves the DMA data of a model's mesh hierarchy (prints "RESOLVING MODEL DMA HEIRARCHIES").	high
+00255FF0	func_00255FF0	ResolveMeshDMA	DESC	Resolves the DMA data of each mesh in a list (prints "RESOLVING MESH DMA").	high
+00256080	func_00256080	ResolveMeshContextDMA	DESC	Resolves the DMA data of a mesh context (prints "RESOLVING PS2 MESH CONTEXT DMA").	high
+002575B8	func_002575B8	UploadProgramChainA	DESC	SSX 3 (descriptive), render/vu0patch.h: sends the first VU0 program by DMA.	high
+00257630	func_00257630	UploadProgramChainB	DESC	SSX 3 (descriptive), render/vu0patch.h: sends the second VU0 program by DMA.	high
+002576A8	func_002576A8	LoadBasis	DESC	SSX 3 (descriptive), render/vu0patch.h: loads the patch's basis matrices into the VU0 registers.	high
+00257708	func_00257708	ReadResults	DESC	SSX 3 (descriptive), render/vu0patch.h: copies the results out of the VU0's memory.	high
+00257780	func_00257780	GetVi1	DESC	SSX 3 (descriptive), render/vu0patch.h: waits for the VU0 program and returns its register vi1.	high
+0025D5B8	func_0025D5B8	getBoxCenter	DESC	Returns the centre of the test's bounding box.	high
+0025EC88	func_0025EC88	clear	DESC	Empties the list of patch groups.	high
+0025ECB8	func_0025ECB8	getGroup	DESC	Returns the patch group with the index.	high
+0025ECC8	func_0025ECC8	addGroup	DESC	Adds a patch group to the list.	high
+0025EDF0	func_0025EDF0	loadCourse	DESC	Loads a course's files.	high
+0025F498	func_0025F498	freeCourse	DESC	Frees what loadCourse loaded, on request without the paths.	high
+0025F598	func_0025F598	loadCourseScripts	DESC	Loads a course's script file.	high
+0025FD40	func_0025FD40	freeCourseScripts	DESC	Frees the course's scripts, polygon models and sphere trees.	high
+00260B18	func_00260B18	getINodeAt	DESC	Returns the patch node under a position and its column and row.	high
+00260BA8	func_00260BA8	getINode	DESC	Returns the patch node in a column and row of the whole course, 0 outside.	high
+00260CB8	func_00260CB8	getGroupPatch	DESC	Returns a patch by its group, node and number, 0 for group 0xFFFF.	high
+00260D08	func_00260D08	getINodeInGroup	DESC	Returns the node of a patch group that holds a point given relative to the group's centre.	high
+00260DD8	func_00260DD8	findNamedScript	DESC	Finds a script by its name and returns its index, -1 without one.	high
+00260E68	func_00260E68	getNamedScript	DESC	Returns the named script with the index, 0 without scripts or for a negative index.	high
+00260F90	func_00260F90	clearGroups	DESC	Empties the list of patch groups to draw.	high
+00260F98	func_00260F98	addGroup	DESC	Adds a patch group to the list to draw.	high
+00261E98	func_00261E98	closeEntry	DESC	Fires the closing event of the entry that openEntry opened.	high
+00263150	func_00263150	openEntry	DESC	Fires the opening event of an entry and remembers it.	high
+00263670	func_00263670	setNumPlayers	DESC	Sets the number of players in the front end.	high
+00265788	func_00265788	getCharacterAt	DESC	Returns the character at a place in the selection screen.	high
+00265870	func_00265870	getNumPads	DESC	Returns how many of the two pads are connected.	high
+002658E8	func_002658E8	findCharacterPlace	DESC	Returns the place of a character in the selection screen.	high
+00265C28	func_00265C28	hasTwoPads	DESC	Whether two pads are connected.	high
+00265C88	func_00265C88	setActivePad	DESC	Stores the pad that gave the last input, counted from 1.	high
+00265C90	func_00265C90	getActivePad	DESC	Returns the pad that gave the last input, counted from 1.	high
+00265C98	func_00265C98	getNumPlayers	DESC	Returns the number of players in the front end.	high
+00267670	func_00267670	blendLights	DESC	Blends two sets of lights by an amount.	high
+00267C20	func_00267C20	setBoard	DESC	Changes the character's board and asks for a reload.	high
+00267C48	func_00267C48	setBody	DESC	Changes the character's body and asks for a reload.	high
+00267E30	func_00267E30	getBody	DESC	Returns the character's body.	high
+00267E38	func_00267E38	getBoard	DESC	Returns the character's board.	high
+00267E48	func_00267E48	getRider	DESC	Returns which rider the character is.	high
+00267F08	func_00267F08	clearJointAngles	DESC	Clears the joints' angles.	high
+00268308	func_00268308	drawBox	DESC	Draws the dialog's box from its overlay pieces.	high
+00269A70	func_00269A70	setInstanceByName	DESC	Looks up the course instance to draw by its name.	high
+00269AD0	func_00269AD0	getInstancePosition	DESC	Returns the position of the instance.	high
+00269BE8	func_00269BE8	signalInstance	DESC	Sends a signal to the instance's node, if there is one.	high
+00269C70	func_00269C70	openMovie	DESC	Opens the movie file that is played on the instance.	high
+00269CC8	func_00269CC8	closeMovie	DESC	Closes the movie file.	high
+00269EA0	func_00269EA0	updateStep	DESC	Works out the progress per frame from the duration.	high
+0026A5D0	func_0026A5D0	drawWorld	DESC	Collects the course's patch groups in view and draws them.	high
+0026AC30	func_0026AC30	rushScript	DESC	Makes the camera script run 100 times faster, so it ends at once.	high
+0026B2F0	func_0026B2F0	startScript	DESC	Starts the camera script with the index, unless it is the current one.	high
+0026C370	func_0026C370	startScript	DESC	Switches to the scripted camera and starts a camera script.	high
+0026C430	func_0026C430	rushScript	DESC	Makes the scripted camera's script end at once.	high
+0026C438	func_0026C438	isScripted	DESC	Whether the scripted camera is the current one.	high
+0026C4F8	func_0026C4F8	getScript	DESC	Returns the index of the current camera script.	high
+0026C5A0	func_0026C5A0	setFarPlane	DESC	Sets the distance of the far plane.	high
+0026C5A8	func_0026C5A8	getFarPlane	DESC	Returns the distance of the far plane.	high
+0026C5B0	func_0026C5B0	setNearPlane	DESC	Sets the distance of the near plane.	high
+0026C5B8	func_0026C5B8	getNearPlane	DESC	Returns the distance of the near plane.	high
+0026C5C0	func_0026C5C0	setFieldOfView	DESC	Sets the field of view.	high
+0026C5C8	func_0026C5C8	getFieldOfView	DESC	Returns the field of view.	high
+0026C668	func_0026C668	setRange	DESC	Stores the positions that the animation moves between.	high
+0026C7E0	func_0026C7E0	setRange	DESC	Stores the rotations that the animation moves between.	high
+0026C980	func_0026C980	setTarget	DESC	Stores the thing that the animation moves.	high
+0026C988	func_0026C988	setProgress	DESC	Stores how far the animation is.	high
+0026C990	func_0026C990	getProgress	DESC	Returns how far the animation is.	high
+0026C998	func_0026C998	setDuration	DESC	Stores the animation's duration.	high
+0026CDE8	func_0026CDE8	isEnterKey	DESC	Whether the key is Enter (0x0D).	high
+0026CDF8	func_0026CDF8	isEscapeKey	DESC	Whether the key is Escape (0x1B).	high
+0026CE08	func_0026CE08	isSelectKey	DESC	Whether the pad's key selects (0x64 or Enter).	high
+0026CE30	func_0026CE30	isBackKey	DESC	Whether the pad's key goes back (0x62 or Escape).	high
+0026CE58	func_0026CE58	isKeyA	DESC	Whether the pad's key is 0x61, which opens the options.	high
+0026CE68	func_0026CE68	isKeyC	DESC	Whether the key is 0x63.	high
+0026CE78	func_0026CE78	isUpKey	DESC	Whether the key is up (0x4800).	high
+0026CE88	func_0026CE88	isDownKey	DESC	Whether the key is down (0x5000).	high
+0026CE98	func_0026CE98	isLeftKey	DESC	Whether the key is left (0x4B00).	high
+0026CEA8	func_0026CEA8	isRightKey	DESC	Whether the key is right (0x4D00).	high
+0026CEB8	func_0026CEB8	isLowerRKey	DESC	Whether the key is 0x72.	high
+0026CEC8	func_0026CEC8	isUpperRKey	DESC	Whether the key is 0x52.	high
+0026CED8	func_0026CED8	isLowerLKey	DESC	Whether the key is 0x6C.	high
+0026CEE8	func_0026CEE8	isUpperLKey	DESC	Whether the key is 0x4C.	high
+0026CEF8	func_0026CEF8	isPadConnected	DESC	Whether the pad is connected.	high
+0026CF60	func_0026CF60	readPad	DESC	Reads the key that is pressed on the pad, if it is connected.	high
+0026D8C8	func_0026D8C8	placeArrows	DESC	Puts the menu's two arrows beside the selected entry and hides one at the end of the list.	high
+0026E538	func_0026E538	getNext	DESC	Walks forward over the sentinel and entries that are hidden or static, and stays put at the end without wrapping. | SSX 3: cUIMenu::getNext at 0x0039AB50 in src/ui/uimenu.h:140	high
+0026E5C8	func_0026E5C8	getPrev	DESC	Walks backward over the sentinel and entries that are hidden or static, and stays put at the start without wrapping. | SSX 3: cUIMenu::getPrev at 0x0039AC48 in src/ui/uimenu.h:141	high
+0026F6F0	func_0026F6F0	setSpacing	DESC	Stores the space between the entries.	high
+0026F6F8	func_0026F6F8	getSpacing	DESC	Returns the space between the entries.	high
+0026F700	func_0026F700	setWrap	DESC	Stores the flag that lets getNext and getPrev go past the ends. | SSX 3: cUIThing::setWrap at 0x003A4AA8 in src/ui/uithing.h:163	high
+0026F708	func_0026F708	isWrap	DESC	Returns the wrap flag. | SSX 3: cUIThing::isWrap at 0x003A49D8 in src/ui/uithing.h:148	high
+0026F710	func_0026F710	isCentredVertically	DESC	Whether the entries are centred between top and bottom.	high
+0026F720	func_0026F720	isAlignedBottom	DESC	Whether the entries are aligned at the bottom.	high
+0026F730	func_0026F730	isAlignedTop	DESC	Whether the entries are aligned at the top.	high
+0026F740	func_0026F740	isCentred	DESC	Whether the entries are centred in both directions.	high
+0026F750	func_0026F750	isCentredHorizontally	DESC	Whether the entries are centred between left and right.	high
+0026F760	func_0026F760	isAlignedLeft	DESC	Whether the entries are aligned at the left.	high
+0026F770	func_0026F770	isAlignedRight	DESC	Whether the entries are aligned at the right.	high
+0026F780	func_0026F780	setAlignment	DESC	Stores the alignment flags of the entries.	high
+0026F788	func_0026F788	getAlignment	DESC	Returns the alignment flags of the entries.	high
+0026F790	func_0026F790	isVertical	DESC	Tests the orientation, 1 for vertical; the menu picks up and down with it. | SSX 3: cUIThing::isVertical at 0x003A4968 in src/ui/uithing.h:143	high
+0026F7A0	func_0026F7A0	isHorizontal	DESC	Tests the orientation, 0 for horizontal; the menu picks left and right with it. | SSX 3: cUIThing::isHorizontal at 0x003A4958 in src/ui/uithing.h:142	high
+0026F7B0	func_0026F7B0	setOrientation	DESC	Stores the orientation that isVertical and isHorizontal test. | SSX 3: cUIThing::setOrientation at 0x003A4AD8 in src/ui/uithing.h:162	high
+0026F7B8	func_0026F7B8	getOrientation	DESC	Returns the menu's orientation, 0 horizontal and 1 vertical.	high
+0026F7C0	func_0026F7C0	renderArrowText	DESC	Calls the arrows' text drawing while the menu has the focus.	high
+0026F830	func_0026F830	renderArrows	DESC	Draws the arrows while the menu has the focus.	high
+0026F8A8	func_0026F8A8	setNextArrow	DESC	Stores the arrow that shows there is a next entry.	high
+0026F8B0	func_0026F8B0	getNextArrow	DESC	Returns the arrow that shows there is a next entry.	high
+0026F8B8	func_0026F8B8	setPreviousArrow	DESC	Stores the arrow that shows there is a previous entry.	high
+0026F8C0	func_0026F8C0	getPreviousArrow	DESC	Returns the arrow that shows there is a previous entry.	high
+0026F958	func_0026F958	getSelected	DESC	Returns the selected widget. | SSX 3: cUIMenu::getSelected at 0x003A5410 in src/ui/uimenu.h:136	high
+0026F960	func_0026F960	setFlipInput	DESC	Stores the flag that swaps next and previous. | SSX 3: cUIMenu::setFlipInput at 0x003A5360 in src/ui/uimenu.h:115	high
+0026F968	func_0026F968	isFlipInput	DESC	Returns the flag that swaps next and previous. | SSX 3: cUIMenu::isFlipInput at 0x003A5350 in src/ui/uimenu.h:114	high
+0026F970	func_0026F970	getByIndex	DESC	Returns the entry with the index from the menu's list. | SSX 3: cUIGroup::getByIndex at 0x003A5140 in src/ui/uimenu.h:62	high
+0026F990	func_0026F990	getEntryByID	DESC	Returns the entry with the ID.	high
+0026F9B0	func_0026F9B0	setSound	DESC	Stores a sound number in the table of sounds by event. | SSX 3: cUIThing::setSound at 0x003A0330 in src/ui/uithing.h:151	high
+0026F9C0	func_0026F9C0	getSound	DESC	Returns the sound number of an event. | SSX 3: cUIThing::getSound at 0x003A0318 in src/ui/uithing.h:152	high
+0026FE50	func_0026FE50	findByHashName	DESC	Finds a thing in a list by the hash of its name.	high
+0026FEB0	func_0026FEB0	destroyThings	DESC	Destroys everything in the scene.	high
+0026FEB8	func_0026FEB8	render	DESC	Draws the scene's things, starting from the identity matrix.	high
+0026FF40	func_0026FF40	renderText	DESC	Draws the text of the scene's things.	high
+0026FF88	func_0026FF88	update	DESC	Updates the scene's things.	high
+00270FB0	func_00271388	getPreset	DESC	Returns the sound manager's preset. | vtable slot 39 of cFE3DSound	high
+00270FC0	func_00271380	setPreset	DESC	Sets the sound manager's preset. | vtable slot 40 of cFE3DSound	high
+00271380	func_00271380	setPreset	DESC	Sets the sound manager's preset. | vtable slot 40 of cFE3DSoundBase	high
+00271388	func_00271388	getPreset	DESC	Returns the sound manager's preset. | vtable slot 39 of cFE3DSoundBase	high
+002714C0	func_002714C0	getFlagIndex	DESC	Turns a value with one flag set into the flag's number, counted from 1.	high
+002717E8	func_002717E8	onDestroyScreen	DESC	Called when the state is popped; deletes the widgets. | SSX 3: cUIState::onDestroyScreen at 0x0039E4A0 in src/ui/uistate.h:151; vtable slot 12 of cFE3DState	high
+00271848	func_00271848	getButton	DESC	Returns the command button with the ID.	high
+00271868	func_00271868	isCtrlBitSet	DESC	Whether the state listens to a pad.	high
+00271888	func_00271888	setCtrlBitsByCtrlIndex	DESC	SSX 3 (descriptive), ui/uistate.h: adds one pad to the mask, or all pads for a negative number.	high
+002718C0	func_002718C0	clearCtrlBits	DESC	SSX 3 (descriptive), ui/uistate.h: takes one pad out of the mask.	high
+002718F0	func_002718F0	enableButtons	DESC	Enables the command buttons whose bits are in the mask.	high
+002747B0	func_002747B0	startOpening	DESC	Starts moving the panels in.	high
+00274878	func_00274878	startClosingBack	DESC	Starts the way back: fades if asked to and moves the panels out.	high
+002749F0	func_002749F0	startClosingForward	DESC	Starts the way to the next screen: fades if asked to and moves the panels out.	high
+00274B48	func_00274B48	finishClosing	DESC	Ends the closing: goes back to the screen before, or creates the next one.	high
+00274BE0	func_00274BE0	skipTransition	DESC	Ends the opening or closing at once.	high
+00274C78	func_00274C78	updateTransition	DESC	Goes on to the next step when the panels have stopped moving.	high
+00274DF0	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DState	high
+00274EC0	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DState	high
+00274F18	func_00274F18	formatWidgets	DESC	Lays out all of the screen's widgets. | vtable slot 16 of cFE3DState	high
+00275148	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158; vtable slot 17 of cFE3DState	high
+00275468	func_00275468	setFocusedWidget	DESC	Moves the focus to a widget, or away from the old one for 0.	high
+00275760	func_00275760	setTitle	DESC	Sets the text of the title panel and fits the panel to it.	high
+00275888	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DState	high
+002758C0	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DState	high
+002759A0	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DState	high
+002759C8	func_002759C8	getOverlay	DESC	Returns the overlay picture with the index.	high
+00275A70	func_00275A70	formatStates	DESC	Lays out the widgets of every open screen.	high
+00275AC8	func_00275AC8	update	DESC	Updates the top state, then destroys the closed ones. | SSX 3: cUIStateStack::update at 0x0039F100 in src/ui/uistatestack.cpp:200	high
+00275B10	func_00275B10	push	DESC	Tells the old top it loses focus, adds the state to the end and gives it focus. | SSX 3: cUIStateStack::push at 0x0039F400 in src/ui/uistatestack.cpp:311	high
+00275B90	func_00275B90	removeTop	DESC	Takes the top state off the stack and gives the focus to the one below.	high
+00275C10	func_00275C10	pop	DESC	Takes off the top state, destroys its screen and queues it for deletion. | SSX 3: cUIStateStack::pop at 0x0039F190 in src/ui/uistatestack.cpp:222	high
+00275C60	func_00275C60	destroyStates	DESC	Destroys the open and the closed states. | SSX 3: cUIStateStack::destroyStates at 0x0039F8C8 in src/ui/uistatestack.cpp:486	high
+002762E0	func_002762E0	addToEnd	DESC	Adds the node to the end of the group's list. | SSX 3: cUIGroup::addToEnd at 0x003A5180 in src/ui/uimenu.h:64	high
+002763A0	func_002763A0	onKeyA	DESC	Called when the player presses key 0x61 on a menu entry. | vtable slot 25 of cFE3DState	high
+002763A8	func_002763A8	onKeyC	DESC	Called when the player presses key 0x63 on a menu entry. | vtable slot 24 of cFE3DState	high
+002763B0	func_002763B0	onValueChange	DESC	Called with the progress bar whose value the player changed. | vtable slot 23 of cFE3DState	high
+002763C0	func_002763C0	getHelpText	DESC	Returns the widget that shows the help text.	high
+002763C8	func_002763C8	getBottomPanel	DESC	Returns the panel that comes in from the bottom.	high
+002763D0	func_002763D0	getTitlePanel	DESC	Returns the panel with the title.	high
+002763D8	func_002763D8	getMenu	DESC	Returns the screen's menu.	high
+002763E0	func_002763E0	getMenuPanel	DESC	Returns the panel that holds the menu.	high
+002763E8	func_002763E8	getRootGroup	DESC	Returns the group that holds all of the screen's widgets.	high
+002763F0	func_002763F0	addWidgetToEnd	DESC	Adds a widget to the end of the screen's group.	high
+002763F8	func_002763F8	addWidgetToFront	DESC	Adds a widget to the front of the screen's group.	high
+00276400	func_00276400	getFocusedWidget	DESC	Returns the widget with the focus.	high
+00276408	func_00276408	getUserNum	DESC	Returns the player that the screen is for, counted from 0. | SSX 3: cUIState::getUserNum at 0x003A5B00 in src/ui/uistate.h:116	high
+00276410	func_00276410	setUserNum	DESC	Stores the player that the screen is for, counted from 0. | SSX 3: cUIState::setUserNum at 0x003A5AF8 in src/ui/uistate.h:115	high
+00276418	func_00276418	onClosedForward	DESC	Called when the closing on the way to the next screen has ended. | vtable slot 20 of cFE3DState	high
+00276420	func_00276420	onOpened	DESC	Called when the opening has ended. | vtable slot 19 of cFE3DState	high
+00276428	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DState	high
+00276430	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DState	high
+00276438	func_00276438	clearAllCtrlBits	DESC	Takes all pads out of the mask.	high
+00276440	func_00276440	getCtrlBitMask	DESC	Returns the mask of the pads that the screen listens to, one bit each. | SSX 3: cUIState::getCtrlBitMask at 0x003A5830 in src/ui/uistate.h:109	high
+00276448	func_00276448	setAllCtrlBits	DESC	Stores the mask of the pads that the screen listens to, one bit each. | SSX 3: cUIState::setAllCtrlBits at 0x003A5828 in src/ui/uistate.h:103	high
+00276450	func_00276450	getCurrentCtrl	DESC	Returns the number of the pad that selected the character, counted from 1. | SSX 3: cUIState::getCurrentCtrl at 0x003A5820 in src/ui/uistate.h:102	high
+00276458	func_00276458	setCurrentCtrl	DESC	Stores the number of the pad that selected the character, counted from 1. | SSX 3: cUIState::setCurrentCtrl at 0x003A5818 in src/ui/uistate.h:101	high
+00276460	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DState	high
+00276468	func_00276468	isCameraSkippable	DESC	Whether select may rush the camera script.	high
+00276470	func_00276470	setCameraSkippable	DESC	Stores whether select may rush the camera script.	high
+00276478	func_00276478	setForwardFade	DESC	Stores the kind of fade on the way to the next screen.	high
+00276480	func_00276480	setBackFade	DESC	Stores the kind of fade on the way back.	high
+00276488	func_00276488	isBackAllowed	DESC	Whether the player can go back from the screen.	high
+00276490	func_00276490	setBackAllowed	DESC	Stores whether the player can go back from the screen.	high
+00276498	func_00276498	setOptionsAllowed	DESC	Stores whether key 0x61 opens the options.	high
+002764A0	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DState	high
+002764A8	func_002764A8	markOpen	DESC	Marks the screen as open.	high
+002764B8	func_002764B8	isDone	DESC	Whether the screen has done its closing (phase 5).	high
+002764C8	func_002764C8	isOpen	DESC	Whether the screen is open (phase 2).	high
+002764D8	func_002764D8	getPhase	DESC	Returns what the screen is doing: opening, open, closing or done.	high
+00276C70	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateCharacterSelect	high
+00276E28	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateCharacterSelect	high
+00278598	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateCharacterSelect	high
+00278810	func_00274F18	formatWidgets	DESC	Lays out all of the screen's widgets. | vtable slot 16 of cFE3DStateCharacterSelect	high
+00278F60	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158; vtable slot 17 of cFE3DStateCharacterSelect	high
+002791C8	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DStateCharacterSelect	high
+002791F0	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateCharacterSelect	high
+00279318	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateCharacterSelect	high
+00279468	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateCharacterModify	high
+00279908	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateCharacterModify	high
+00279A80	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateCharacterModify	high
+00279C10	func_00276418	onClosedForward	DESC	Called when the closing on the way to the next screen has ended. | vtable slot 20 of cFE3DStateCharacterModify	high
+00279CA8	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateCharacterModify	high
+00279E18	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateCharacterModify	high
+00279E30	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateCharacterAccept	high
+00279EC0	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateCharacterAccept	high
+0027A000	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateCharacterAccept	high
+0027A0A0	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DStateCharacterAccept	high
+0027A158	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateCharacterAccept	high
+0027A1A8	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateCharacterAccept	high
+0027A240	func_0027A240	showHelpText	DESC	Shows the help text of the entry.	high
+0027A5B8	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateTrickBook	high
+0027DC58	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158; vtable slot 17 of cFE3DStateTrickBook	high
+0027E008	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateTrickBook	high
+0027E2A8	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DStateTrickBook	high
+0027E338	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateTrickBook	high
+0027E3C0	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateTrickBook	high
+0027E5D0	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateTrickBook	high
+0027E7F8	func_002763A8	onKeyC	DESC	Called when the player presses key 0x63 on a menu entry. | vtable slot 24 of cFE3DStateTrickBook	high
+0028B968	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateRiderProfile	high
+0028BDD0	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158; vtable slot 17 of cFE3DStateRiderProfile	high
+0028BE20	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateRiderProfile	high
+0028BF08	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateRiderProfile	high
+0028C128	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateRiderProfile	high
+0028C198	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateRiderProfile	high
+0028C1B8	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateRiderProfile	high
+0028C560	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateHintBook	high
+0028C688	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateHintBook	high
+0028C718	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateCustomBoard	high
+0028D458	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateCustomBoard	high
+0028D4C0	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DStateCustomBoard	high
+0028D4D8	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateCustomBoard	high
+0028D570	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateCustomBoard	high
+0028D5D0	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateCustomBoard	high
+0028D9C0	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateCustomBody	high
+0028DBB8	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateCustomBody	high
+0028DCA0	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DStateCustomBody	high
+0028DCB8	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateCustomBody	high
+0028DD50	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateCustomBody	high
+0028DDF8	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateCustomBody	high
+0028E420	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateTrickBook	high
+0028E4C8	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateCharacterAccept	high
+0028E570	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateCharacterModify	high
+0028E5E0	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateCharacterSelect	high
+0028F3E0	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150	high
+00290DD8	func_002717E8	onDestroyScreen	DESC	Called when the state is popped; deletes the widgets. | SSX 3: cUIState::onDestroyScreen at 0x0039E4A0 in src/ui/uistate.h:151	high
+00290FD8	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158	high
+00292D18	func_00275888	onBack	DESC	Called when the player goes back from a widget.	high
+00293118	func_002759A0	onSelect	DESC	Called when the player selects a widget.	high
+00293120	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152	high
+00293228	func_00276430	getStateType	DESC	Returns the number of the kind of screen.	high
+002933D0	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateTitle	high
+00293528	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateTitle	high
+00293938	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateTitle	high
+00293A58	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DStateTitle	high
+00293AD8	func_00276420	onOpened	DESC	Called when the opening has ended. | vtable slot 19 of cFE3DStateTitle	high
+00293B18	func_00276418	onClosedForward	DESC	Called when the closing on the way to the next screen has ended. | vtable slot 20 of cFE3DStateTitle	high
+00293B80	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateTitle	high
+00293BA0	func_00274F18	formatWidgets	DESC	Lays out all of the screen's widgets. | vtable slot 16 of cFE3DStateTitle	high
+00293C20	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateDVDContent	high
+00293E10	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateDVDContent	high
+002986C0	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158; vtable slot 17 of cFE3DStateDVDContent	high
+00299270	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateDVDContent	high
+002992F0	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DStateDVDContent	high
+00299700	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateDVDContent	high
+00299E10	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateDVDContent	high
+00299FF0	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateDVDContent	high
+0029A248	func_002763A0	onKeyA	DESC	Called when the player presses key 0x61 on a menu entry. | vtable slot 25 of cFE3DStateDVDContent	high
+0029A250	func_002763A8	onKeyC	DESC	Called when the player presses key 0x63 on a menu entry. | vtable slot 24 of cFE3DStateDVDContent	high
+0029A258	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateModeSelect	high
+0029A330	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateModeSelect	high
+0029A4E0	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateModeSelect	high
+0029A600	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DStateModeSelect	high
+0029A618	func_00276420	onOpened	DESC	Called when the opening has ended. | vtable slot 19 of cFE3DStateModeSelect	high
+0029A630	func_00276418	onClosedForward	DESC	Called when the closing on the way to the next screen has ended. | vtable slot 20 of cFE3DStateModeSelect	high
+0029A6B0	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateModeSelect	high
+0029A7A8	func_0029A7A8	showHelpText	DESC	Shows the help text of the entry.	high
+0029A800	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateModeSelect	high
+0029A8C8	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateNumPlayers	high
+0029A928	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateNumPlayers	high
+0029AB48	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateNumPlayers	high
+0029AC50	func_00276420	onOpened	DESC	Called when the opening has ended. | vtable slot 19 of cFE3DStateNumPlayers	high
+0029AC68	func_00276418	onClosedForward	DESC	Called when the closing on the way to the next screen has ended. | vtable slot 20 of cFE3DStateNumPlayers	high
+0029AC80	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateNumPlayers	high
+0029AD00	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateNumPlayers	high
+0029AD28	func_0029AD28	showHelpText	DESC	Shows the help text of the entry.	high
+0029AD48	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateEventSel	high
+0029B000	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateEventSel	high
+0029B2C8	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateEventSel	high
+0029B3A8	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DStateEventSel	high
+0029B3D8	func_00276418	onClosedForward	DESC	Called when the closing on the way to the next screen has ended. | vtable slot 20 of cFE3DStateEventSel	high
+0029B458	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateEventSel	high
+0029B550	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateEventSel	high
+0029B5D0	func_0029B5D0	showHelpText	DESC	Shows the help text of the entry.	high
+0029B640	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateDifficultSel	high
+0029B6A8	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateDifficultSel	high
+0029B8C8	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateDifficultSel	high
+0029B920	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateDifficultSel	high
+0029B9F8	func_0029B9F8	showHelpText	DESC	Shows the help text of the entry.	high
+0029BA50	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateVenueSel	high
+0029BAA0	func_0029BAA0	enableUnlockedVenues	DESC	Enables the venues that are unlocked in the game mode.	high
+0029BB90	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateVenueSel	high
+0029BD88	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateVenueSel	high
+0029BE58	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DStateVenueSel	high
+0029BEE0	func_00276428	onStartClosingBack	DESC	Called when the screen starts to close on the way back. | vtable slot 18 of cFE3DStateVenueSel	high
+0029BF10	func_00274F18	formatWidgets	DESC	Lays out all of the screen's widgets. | vtable slot 16 of cFE3DStateVenueSel	high
+0029BF40	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateVenueSel	high
+0029C238	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateVenueSel	high
+0029C2D8	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateUserName	high
+0029C370	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateUserName	high
+0029D2D0	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateUserName	high
+0029D3E8	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateUserName	high
+0029D4C8	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateUserName	high
+0029D810	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateUserName	high
+0029D8B8	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateVenueSel	high
+0029D960	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateDifficultSel	high
+0029DA08	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateEventSel	high
+0029DAB0	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateNumPlayers	high
+0029DB58	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateModeSelect	high
+0029DC30	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateDVDContent	high
+0029DCA0	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateTitle	high
+002A8A30	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateOptions	high
+002A9208	func_002717E8	onDestroyScreen	DESC	Called when the state is popped; deletes the widgets. | SSX 3: cUIState::onDestroyScreen at 0x0039E4A0 in src/ui/uistate.h:151; vtable slot 12 of cFE3DStateOptions	high
+002A9258	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateOptions	high
+002A9C58	func_002764A0	createNextState	DESC	Creates the screen that the selection leads to, 0 for none. | vtable slot 10 of cFE3DStateOptions	high
+002A9D38	func_002758C0	onSelectionChange	DESC	Called with the old and the new entry when the selection changes. | vtable slot 22 of cFE3DStateOptions	high
+002AA098	func_002763B0	onValueChange	DESC	Called with the progress bar whose value the player changed. | vtable slot 23 of cFE3DStateOptions	high
+002AA1F8	func_002759A0	onSelect	DESC	Called when the player selects a widget. | vtable slot 26 of cFE3DStateOptions	high
+002AA5C0	func_00275888	onBack	DESC	Called when the player goes back from a widget. | vtable slot 21 of cFE3DStateOptions	high
+002AA820	func_00274F18	formatWidgets	DESC	Lays out all of the screen's widgets. | vtable slot 16 of cFE3DStateOptions	high
+002AA998	func_002AA998	showHelpText	DESC	Shows the help text of the entry.	high
+002AB860	func_00275148	onUpdate	DESC	Called every frame on the top state by the stack's update. | SSX 3: cUIState::onUpdate at 0x0039E510 in src/ui/uistate.h:158; vtable slot 17 of cFE3DStateVideo	high
+002AB910	func_00276460	onCreateScreen	DESC	Called once before the state is pushed; every override builds its widgets here. | SSX 3: cUIState::onCreateScreen at 0x003A5AA8 in src/ui/uistate.h:150; vtable slot 11 of cFE3DStateVideo	high
+002AB918	func_002717E8	onDestroyScreen	DESC	Called when the state is popped; deletes the widgets. | SSX 3: cUIState::onDestroyScreen at 0x0039E4A0 in src/ui/uistate.h:151; vtable slot 12 of cFE3DStateVideo	high
+002AB9F8	func_00274DF0	onGainFocus	DESC	Called with the other state when this one becomes the top of the stack. | SSX 3: cUIState::onGainFocus at 0x0039E4C0 in src/ui/uistate.h:152; vtable slot 14 of cFE3DStateVideo	high
+002ABA30	func_00274EC0	onLoseFocus	DESC	Called with the other state when this one stops being the top of the stack. | SSX 3: cUIState::onLoseFocus at 0x003A5AC8 in src/ui/uistate.h:157; vtable slot 15 of cFE3DStateVideo	high
+002ABB58	func_002ABB58	setFileName	DESC	Stores the name of the video's file.	high
+002ABBC0	func_00276430	getStateType	DESC	Returns the number of the kind of screen. | vtable slot 13 of cFE3DStateVideo	high
+002ABC18	func_002ABC18	copyMatrix	DESC	Copies a matrix.	high
+002ABC60	func_002ABC60	addToFront	DESC	Adds the node to the front of the group's list. | SSX 3: cUIGroup::addToFront at 0x003A5160 in src/ui/uimenu.h:63	high
+002ABC68	func_002ABC68	addToEnd	DESC	Adds the node to the end of the group's list. | SSX 3: cUIGroup::addToEnd at 0x003A5180 in src/ui/uimenu.h:64	high
+002ABEC0	func_002ABEC0	getIndex	DESC	Returns the node's place in its list.	high
+002AC348	func_002AC348	setTweenStart	DESC	Stores the value that a kind of tween starts from.	high
+002AC3B0	func_002AC3B0	setTween	DESC	Sets up a tween: its kind, target, duration and repeat.	high
+002AC4B0	func_002AC4B0	getOverlay	DESC	Returns the overlay picture with the index.	high
+002AC698	func_002AC698	first	DESC	Returns the first node of the group's list. | SSX 3: cUIGroup::first at 0x003A5100 in src/ui/uimenu.h:60	high
+002ACA88	func_002ACA88	setRotation	DESC	Stores the rotation.	high
+002ACAA8	func_002ACAA8	setRotation	DESC	Stores the rotation from three floats.	high
+002ACAD0	func_002ACAD0	getRotation	DESC	Copies the rotation out.	high
+002ACAF0	func_002ACAF0	getRotationPtr	DESC	Returns a pointer to the rotation.	high
+002ACB20	func_002ACB20	setPosition	DESC	Moves the thing by the difference to the wanted position, through offset (slot 13). | SSX 3: cUIThing::setPosition at 0x003A4C28 in src/ui/uithing.h:181	high
+002ACB70	func_002ACB70	setPosition	DESC	Moves the thing by the difference to the wanted position, through offset (slot 13). | SSX 3: cUIThing::setPosition at 0x003A4C28 in src/ui/uithing.h:181	high
+002ACBA0	func_002ACBA0	getPosition	DESC	Copies the position at 0x80 out. | SSX 3: cUIThing::getPosition at 0x003A4C08 in src/ui/uithing.h:182	high
+002ACBB0	func_002ACBB0	getPositionPtr	DESC	Returns a pointer to the position.	high
+002ACC00	func_002ACC00	setDrawLayer	DESC	Stores 0x70, which every render function adds to the current graphics layer. | SSX 3: cUIThing::setDrawLayer at 0x003A4B70 in src/ui/uithing.h:155	high
+002ACC08	func_002ACC08	getDrawLayer	DESC	Returns 0x70, the layer offset. | SSX 3: cUIThing::getDrawLayer at 0x003A4B60 in src/ui/uithing.h:156	high
+002ACC10	func_002ACC10	getColour	DESC	Copies the colour out, or returns it (two overloads in both games). | SSX 3: cUIThing::getColour at 0x003A4B20 in src/ui/uithing.h:167	high
+002ACC38	func_002ACC38	getColour	DESC	Copies the colour out, or returns it (two overloads in both games). | SSX 3: cUIThing::getColour at 0x003A4B20 in src/ui/uithing.h:167	high
+002ACC40	func_002ACC40	setColour	DESC	Builds a colour from four floats and passes it to the virtual setColour (slot 9). | SSX 3: cUIThing::setColour at 0x003A4AF8 in src/ui/uithing.h:118	high
+002ACCB0	func_002ACCB0	setTweenDuration	DESC	Stores the tween's duration in frames.	high
+002ACCB8	func_002ACCB8	getTweenDuration	DESC	Returns the tween's duration in frames.	high
+002ACCC0	func_002ACCC0	setTweenTime	DESC	Stores the tween's current frame.	high
+002ACCC8	func_002ACCC8	getTweenTime	DESC	Returns the tween's current frame.	high
+002ACCD0	func_002ACCD0	setTweenKind	DESC	Stores the kind of tween: position, size or colour.	high
+002ACCD8	func_002ACCD8	getTweenKind	DESC	Returns the kind of tween: position, size or colour.	high
+002ACCE0	func_002ACCE0	setTweenReversed	DESC	Stores whether the tween runs from its target to its start.	high
+002ACCE8	func_002ACCE8	isTweenReversed	DESC	Whether the tween runs from its target to its start.	high
+002ACD00	func_002ACD00	isVisible	DESC	Returns the flag that setVisible (slot 4) stores; the render functions test it. | SSX 3: cUIThing::isVisible at 0x003A49C8 in src/ui/uithing.h:144	high
+002ACD08	func_002ACD08	isActive	DESC	Returns the flag that setActive (slot 3) stores. | SSX 3: cUIThing::isActive at 0x003A4978 in src/ui/uithing.h:141	high
+002ACF40	func_002ACF40	setID	DESC	Stores the node's ID.	high
+002ACF48	func_002ACF48	getTrickID	DESC	Returns the node's ID.	high
+002AD7E0	func_002AD7E0	getState	DESC	Returns the screen that the widget belongs to.	high
+002AD7E8	func_002AD7E8	setSize	DESC	Builds a vector from four floats and passes it to the virtual setSize (slot 38). | SSX 3: cUIThing::setSize at 0x003A4CB0 in src/ui/uithing.h:128	high
+002AD988	func_002AD988	updateColour	DESC	Sets the colour that fits the focus and enabled flags, unless a colour tween runs.	high
+002ADA38	func_002ADA38	isEnabled	DESC	Returns the flag 0xA8 that setEnabled (slot 31) stores. | SSX 3: cUIThing::isEnabled at 0x003A4998 in src/ui/uithing.h:149	high
+002ADA40	func_002ADA40	isStatic	DESC	Returns the flag 0xA4 that setStatic (slot 30) stores; menus skip static entries. | SSX 3: cUIThing::isStatic at 0x003A49B8 in src/ui/uithing.h:145	high
+002ADA48	func_002ADA48	isFocused	DESC	Returns the flag 0xA0 that setFocus (slot 29) stores. | SSX 3: cUIThing::isFocused at 0x003A49A8 in src/ui/uithing.h:140	high
+002ADA50	func_002ADA50	getParent	DESC	Returns the widget at 0xF0 that owns this one. | SSX 3: cUIThing::getParent at 0x003A4C00 in src/ui/uithing.h:173	high
+002ADA58	func_002ADA58	sendInput	DESC	Passes a made-up input message to the widget's own onInput slot.	high
+002ADDB0	func_002ADDB0	setIcon	DESC	Sets the icon's picture and size and makes it static.	high
+002AE3C0	func_002AE3C0	placeArrows	DESC	Puts the bar's two arrows beside it.	high
+002AE760	func_002AE760	increase	DESC	Adds a step to the value, up to the limit, and returns it.	high
+002AE7F0	func_002AE7F0	decrease	DESC	Takes a step off the value, down to the limit, and returns it.	high
+002AFF90	func_002AFF90	addEntry	DESC	Adds an entry to the list box and selects the first one.	high
+002AFFD0	func_002AFFD0	getSelectedIndex	DESC	Returns the selected entry's index, -1 without one.	high
+002B0410	func_002B0410	getSelectedChar	DESC	Returns the selected character.	high
+002B0428	func_002B0428	selectChar	DESC	Selects a character.	high
+002B0F18	func_002B0F18	setUnicodeString	DESC	Clears the text box, sets the text, marks it as Unicode and clears the string ID. | SSX 3: cUIText::setUnicodeString at 0x003A0E90 in src/ui/uitext.h:87	high
+002B0F68	func_002B0F68	setTextByID	DESC	Replaces a text box's text with the string that has the ID.	high
+002B0FB8	func_002B0FB8	setText	DESC	Replaces a text box's text with an 8-bit string.	high
+002B1008	func_002B1008	setUnicodeStringPrivate	DESC	Fills the text box with a Unicode text. | SSX 3: cUIText::setUnicodeStringPrivate at 0x003A0EB0 in src/ui/uitext.h:83	high
+002B1070	func_002B1070	setUnicodeStringByID	DESC	Looks the string up by its ID, sets it, keeps the ID and marks it as Unicode. | SSX 3: cUIText::setUnicodeStringByID at 0x003A1000 in src/ui/uitext.h:52	high
+002B10C8	func_002B10C8	setAsciiString	DESC	Sets the 8-bit text, clears the Unicode flag and the string ID. | SSX 3: cUIText::setAsciiString at 0x003A0C50 in src/ui/uitext.h:86	high
+002B15D0	func_002B15D0	setUnicodeString	DESC	Stores the text, marks it as Unicode and clears the string ID. | SSX 3: cUIText::setUnicodeString at 0x003A0E90 in src/ui/uitext.h:87; vtable slot 40 of cFE3DWSingleLineText	high
+002B15E8	func_002B15E8	setUnicodeStringByID	DESC	Looks the string up by its ID, stores it with the ID and marks it as Unicode. | SSX 3: cUIText::setUnicodeStringByID at 0x003A1000 in src/ui/uitext.h:52; vtable slot 41 of cFE3DWSingleLineText	high
+002B1638	func_002B1638	setAsciiString	DESC	Stores the text, marks it as not Unicode and clears the string ID. | SSX 3: cUIText::setAsciiString at 0x003A0C50 in src/ui/uitext.h:86; vtable slot 42 of cFE3DWSingleLineText	high
+002B1650	func_002B15D0	setUnicodeString	DESC	Stores the text, marks it as Unicode and clears the string ID. | SSX 3: cUIText::setUnicodeString at 0x003A0E90 in src/ui/uitext.h:87; vtable slot 40 of cFE3DWBufferedSingleLineText	high
+002B1690	func_002B15E8	setUnicodeStringByID	DESC	Looks the string up by its ID, stores it with the ID and marks it as Unicode. | SSX 3: cUIText::setUnicodeStringByID at 0x003A1000 in src/ui/uitext.h:52; vtable slot 41 of cFE3DWBufferedSingleLineText	high
+002B16A0	func_002B1638	setAsciiString	DESC	Stores the text, marks it as not Unicode and clears the string ID. | SSX 3: cUIText::setAsciiString at 0x003A0C50 in src/ui/uitext.h:86; vtable slot 42 of cFE3DWBufferedSingleLineText	high
+002B1DE8	func_002B1DE8	scrollUp	DESC	Moves every line up by one and empties the last.	high
+002B1E58	func_002B1E58	scrollDown	DESC	Moves every line down by one and empties the first.	high
+002B1EA0	func_002B1EA0	countLines	DESC	Returns the number of lines in use.	high
+002B1EE8	func_002B1EE8	addNextLine	DESC	Adds the next line of text if there is room, and starts again when all are gone.	high
+002B1FA8	func_002B1FA8	clearLines	DESC	Empties every line.	high
+002B1FF0	func_002B1FF0	setSpeed	DESC	Stores the scrolling speed, kept in a range.	high
+002B26D8	func_002B26D8	setLineSpacing	DESC	Stores the space between the lines.	high
+002B26E0	func_002B26E0	getLineSpacing	DESC	Returns the space between the lines.	high
+002B26E8	func_002B26E8	getSpeed	DESC	Returns the scrolling speed.	high
+002B26F0	func_002B26F0	setDirection	DESC	Stores the scrolling direction, 0 for up.	high
+002B26F8	func_002B26F8	getDirection	DESC	Returns the scrolling direction, 0 for up.	high
+002B2700	func_002B2700	setLastString	DESC	Stores the last string ID to show.	high
+002B2708	func_002B2708	getLastString	DESC	Returns the last string ID to show.	high
+002B2710	func_002B2710	setFirstString	DESC	Stores the first string ID to show.	high
+002B2718	func_002B2718	getFirstString	DESC	Returns the first string ID to show.	high
+002B2720	func_002B2720	getNextString	DESC	Returns the string ID to show next.	high
+002B2738	func_002B2738	setTextScale	DESC	Stores the scale of the text.	high
+002B2740	func_002B2740	getTextScale	DESC	Returns the scale of the text.	high
+002B2748	func_002B2748	getFont	DESC	Returns the text's font.	high
+002B2A10	func_002B2A10	setTextScale	DESC	Stores the scale of the characters.	high
+002B2A18	func_002B2A18	getTextScale	DESC	Returns the scale of the characters.	high
+002B2A20	func_002B2A20	setNumColumns	DESC	Stores the number of columns of characters.	high
+002B2A28	func_002B2A28	getNumColumns	DESC	Returns the number of columns of characters.	high
+002B2CA8	func_002B2CA8	getSelected	DESC	Returns the selected entry.	high
+002B3158	func_002B3158	isWidgetCentredVertically	DESC	Whether the second widget is centred between top and bottom.	high
+002B3168	func_002B3168	isWidgetAlignedBottom	DESC	Whether the second widget is aligned at the bottom.	high
+002B3178	func_002B3178	isWidgetAlignedTop	DESC	Whether the second widget is aligned at the top.	high
+002B3188	func_002B3188	isWidgetCentred	DESC	Whether the second widget is centred in both directions.	high
+002B3198	func_002B3198	isWidgetCentredHorizontally	DESC	Whether the second widget is centred between left and right.	high
+002B31A8	func_002B31A8	isWidgetAlignedLeft	DESC	Whether the second widget is aligned at the left.	high
+002B31B8	func_002B31B8	isWidgetAlignedRight	DESC	Whether the second widget is aligned at the right.	high
+002B31C8	func_002B31C8	setWidgetAlignment	DESC	Stores the second widget's alignment flags.	high
+002B31D0	func_002B31D0	getWidgetAlignment	DESC	Returns the second widget's alignment flags.	high
+002B31D8	func_002B31D8	setWidgetBox	DESC	Stores the size of the box that the second widget is aligned in.	high
+002B31E8	func_002B31E8	getWidgetBox	DESC	Returns the size of the box that the second widget is aligned in.	high
+002B31F8	func_002B31F8	isEntryCentredVertically	DESC	Whether the first widget is centred between top and bottom.	high
+002B3208	func_002B3208	isEntryAlignedBottom	DESC	Whether the first widget is aligned at the bottom.	high
+002B3218	func_002B3218	isEntryAlignedTop	DESC	Whether the first widget is aligned at the top.	high
+002B3228	func_002B3228	isEntryCentred	DESC	Whether the first widget is centred in both directions.	high
+002B3238	func_002B3238	isEntryCentredHorizontally	DESC	Whether the first widget is centred between left and right.	high
+002B3248	func_002B3248	isEntryAlignedLeft	DESC	Whether the first widget is aligned at the left.	high
+002B3258	func_002B3258	isEntryAlignedRight	DESC	Whether the first widget is aligned at the right.	high
+002B3268	func_002B3268	setEntryAlignment	DESC	Stores the first widget's alignment flags.	high
+002B3270	func_002B3270	getEntryAlignment	DESC	Returns the first widget's alignment flags.	high
+002B3278	func_002B3278	setEntryBox	DESC	Stores the size of the box that the first widget is aligned in.	high
+002B3288	func_002B3288	getEntryBox	DESC	Returns the size of the box that the first widget is aligned in.	high
+002B3298	func_002B3298	setSpacing	DESC	Stores the space between the two widgets.	high
+002B32A0	func_002B32A0	getSpacing	DESC	Returns the space between the two widgets.	high
+002B32A8	func_002B32A8	setWidget	DESC	Deletes the pair's old second widget and stores the new one. | SSX 3: cUIPair::setWidget at 0x003A5588 in src/ui/uipair.h:59	high
+002B32F8	func_002B32F8	getWidget	DESC	Returns the pair's second widget. | SSX 3: cUIPair::getWidget at 0x003A5580 in src/ui/uipair.h:58	high
+002B3300	func_002B3300	setEntry	DESC	Deletes the pair's old first widget and stores the new one. | SSX 3: cUIPair::setEntry at 0x003A5530 in src/ui/uipair.h:51	high
+002B3350	func_002B3350	getEntry	DESC	Returns the pair's first widget. | SSX 3: cUIPair::getEntry at 0x003A5528 in src/ui/uipair.h:50	high
+002B3820	func_002B3820	setHeight	DESC	Sets the bar's height.	high
+002B3860	func_002B3860	setWidth	DESC	Sets the bar's width.	high
+002B38A0	func_002B38A0	setDirection	DESC	Stores the direction the bar grows in: right, left, up or down.	high
+002B38F8	func_002B38F8	setEndColour	DESC	Stores the colour that the bar has at its maximum.	high
+002B3920	func_002B3920	setStartColour	DESC	Stores the colour that the bar has at its minimum.	high
+002B3948	func_002B3948	setStep	DESC	Stores how much a key press changes the value.	high
+002B3950	func_002B3950	setValue	DESC	Stores the bar's value and moves what follows it. | SSX 3: cUIProgress::setValue at 0x0039C428 in src/ui/uiprogress.cpp:62	high
+002B3958	func_002B3958	setLowerLimit	DESC	Stores the value that decrease stops at.	high
+002B3960	func_002B3960	setUpperLimit	DESC	Stores the value that increase stops at.	high
+002B3968	func_002B3968	setMinimum	DESC	Stores the value of an empty bar.	high
+002B3970	func_002B3970	setMaximum	DESC	Stores the value of a full bar.	high
+002B3990	func_002B3990	getHeight	DESC	Returns the bar's height.	high
+002B3998	func_002B3998	getWidth	DESC	Returns the bar's width.	high
+002B39A0	func_002B39A0	getDirection	DESC	Returns the direction the bar grows in: right, left, up or down.	high
+002B39A8	func_002B39A8	getStep	DESC	Returns how much a key press changes the value.	high
+002B39B0	func_002B39B0	getValue	DESC	Returns the bar's value. | SSX 3: cUIProgress::getValue at 0x003A6180 in src/ui/uiprogress.h:16	high
+002B3EC8	func_002B3EC8	setIncreaseArrow	DESC	Stores the arrow that is activated when the value goes up.	high
+002B3ED0	func_002B3ED0	getIncreaseArrow	DESC	Returns the arrow that is activated when the value goes up.	high
+002B3ED8	func_002B3ED8	setDecreaseArrow	DESC	Stores the arrow that is activated when the value goes down.	high
+002B3EE0	func_002B3EE0	getDecreaseArrow	DESC	Returns the arrow that is activated when the value goes down.	high
+002B3F40	func_002B3F40	setTileUV	DESC	Stores how often the picture repeats in both directions. | SSX 3: cUIIcon::setTileUV at 0x003A4FA0 in src/ui/uiicon.h:44	high
+002B3F50	func_002B3F50	getTileV	DESC	Returns how often the picture repeats downwards.	high
+002B3F58	func_002B3F58	getTileU	DESC	Returns how often the picture repeats sideways.	high
+002B43F8	func_002B43F8	setTexture	DESC	Stores the number of the picture that render draws. | SSX 3: cUIIcon::setTexture at 0x003A4F78 in src/ui/uiicon.h:51	high
+002B4400	func_002B4400	getTexture	DESC	Returns the number of the picture. | SSX 3: cUIIcon::getTexture at 0x003A4F70 in src/ui/uiicon.h:64	high
+002B4A30	func_002B4A30	getUnicodeString	DESC	Returns the text pointer; 0x2B4A38 has the same body, so the two could be swapped. | SSX 3: cUIText::getUnicodeString at 0x003A0C28 in src/ui/uitext.h:85	medium
+002B4A38	func_002B4A38	getAsciiString	DESC	Returns the text pointer; 0x2B4A30 has the same body, so the two could be swapped. | SSX 3: cUIText::getAsciiString at 0x003A0C00 in src/ui/uitext.h:84	medium
+002B4A40	func_002B4A40	getStringID	DESC	Returns the ID of the string, -1 if the text was given directly.	high
+002B4A48	func_002B4A48	isUnicode	DESC	Returns the flag that the string setters store; render picks the text call with it. | SSX 3: cUIText::isUnicode at 0x003A5E28 in src/ui/uitext.h:69	high
+002B4A50	func_002B4A50	isEmpty	DESC	Whether there is no text to draw.	high
+002B4A80	func_002B4A80	setTextScale	DESC	Stores the scale of the text.	high
+002B4A88	func_002B4A88	getTextScale	DESC	Returns the scale of the text.	high
+002B4A90	func_002B4A90	setShadow	DESC	Stores the flag that makes render draw a black copy 2 pixels off first (cFont 0x19D3F0, 0x19D568). | SSX 3: cUIText::setShadow at 0x003A5E68 in src/ui/uitext.h:46	high
+002B4A98	func_002B4A98	hasShadow	DESC	Returns the shadow flag. | SSX 3: cUIText::hasShadow at 0x003A5E18 in src/ui/uitext.h:54	high
+002B4AA0	func_002B4AA0	setFont	DESC	Stores the text's font.	high
+002B4AA8	func_002B4AA8	getFont	DESC	Returns the text's font. | SSX 3: cUIText::getFont at 0x003A04F0 in src/ui/uitext.h:73	high
+002B4EA8	func_002B4EA8	setShadow	DESC	Stores the flag that makes render draw a black copy 2 pixels off first (cFont 0x19D3F0, 0x19D568). | SSX 3: cUIText::setShadow at 0x003A5E68 in src/ui/uitext.h:46	high
+002B4EB8	func_002B4EB8	hasShadow	DESC	Returns the shadow flag. | SSX 3: cUIText::hasShadow at 0x003A5E18 in src/ui/uitext.h:54	high
+002B4EC0	func_002B4EC0	setFont	DESC	Stores the text's font.	high
+002B4EC8	func_002B4EC8	getFont	DESC	Returns the text's font. | SSX 3: cUIText::getFont at 0x003A04F0 in src/ui/uitext.h:73	high
+002B6818	func_002B6818	setStyle	DESC	Stores the list's style; in style 4 next and previous are swapped.	high
+002B6830	func_002B6830	getStyle	DESC	Returns the list's style.	high
+002B6E60	func_002B6E60	getAnswers	DESC	Returns the stack of answers.	high
+002B6E68	func_002B6E68	getAnswered	DESC	Returns the stack that tells which answers have come.	high
+002B70C0	func_002B70C0	resize	DESC	Changes the number of values on the stack.	high
+002B7118	func_002B7118	pop	DESC	Removes the last value.	high
+002B7178	func_002B7178	clear	DESC	Removes every value.	high
+002B7180	func_002B7180	computeChecksum	DESC	Works out the checksum of a packet's data from a table.	high
+002B7530	func_002B7530	fillHeader	DESC	Fills the header of a DECI2 packet.	high
+002B7550	func_002B7550	receivePacket	DESC	Reads one packet into the caller's buffer.	high
+002B7570	func_002B7570	readPacket	DESC	Reads one packet into a buffer of its own.	high
+002B7700	func_002B7700	isDataWaiting	DESC	Whether received data is waiting.	high
+002B7718	func_002B7718	readData	DESC	Copies received data out, as much as fits.	high
+002B7B70	func_002B7B70	isOpen	DESC	Whether the link is open.	high
+002B7B78	func_002B7B78	open	DESC	Sets the driver's callbacks and starts it.	high
+002B7C30	func_002B7C30	setHandler	DESC	Stores the function that handles a kind of packet.	high
+002B7C50	func_002B7C50	sendPacket	DESC	Sends a packet with its checksum.	high
+002B7D30	func_002B7D30	receivePacket	DESC	Receives a packet and answers whether the checksum fits.	high
+002B7E30	func_002B7E30	poll	DESC	Handles a packet if one is waiting.	high
+002B7E78	func_002B7E78	handlePacket	DESC	Receives a packet and passes it to the handler of its kind.	high
+002B83D0	func_002B83D0	GetData	DESC	Returns the characters; asserts that there are some.	high
+002B8418	func_002B8418	CopyTo	DESC	Copies the text into an 8-bit buffer, up to a size.	high
+002B84B0	func_002B84B0	To8bitBuffer	DESC	Makes a new C8bitBuffer with the text.	high
+002B8578	func_002B8578	Append	DESC	Appends another string.	high
+002B85F8	func_002B85F8	Append	DESC	Appends one character.	high
+002B8658	func_002B8658	Append	DESC	Appends an 8-bit text.	high
+002B8948	func_002B8948	GetCapacity	DESC	Returns how many characters fit without a new allocation.	high
+002B8950	func_002B8950	Resize	DESC	Changes the length and allocates more room if needed.	high
+002B89D0	func_002B89D0	Free	DESC	Frees the characters.	high
+002B8A18	func_002B8A18	Find	DESC	Finds the first place of another string.	high
+002B8B20	func_002B8B20	FindLast	DESC	Finds the last place of another string; it doesn't stop when there is none.	high
+002B8C00	func_002B8C00	Match	DESC	Finds another string and remembers where it is.	high
+002B8C48	func_002B8C48	BeforeMatch	DESC	Returns the text before the last match.	high
+002B8C78	func_002B8C78	AfterMatch	DESC	Returns the text after the last match.	high
+002B8CB0	func_002B8CB0	Left	DESC	Returns the first characters.	high
+002B8D50	func_002B8D50	Right	DESC	Returns the last characters.	high
+002B8E10	func_002B8E10	Mid	DESC	Returns the text from a position on.	high
+002B8E68	func_002B8E68	Mid	DESC	Returns a number of characters from a position on.	high
+002B8F88	func_002B8F88	Shrink	DESC	Gives back the room that the text doesn't use.	high
+002B9000	func_002B9000	Trim	DESC	Removes white space at both ends.	high
+002B9028	func_002B9028	TrimLeft	DESC	Removes white space at the start.	high
+002B90E0	func_002B90E0	TrimRight	DESC	Removes white space at the end.	high
+002B91A8	func_002B91A8	Prepend	DESC	Puts another string in front.	high
+002B9258	func_002B9258	Replace	DESC	Replaces every place of one string by another and returns how many there were.	high
+002B93B0	func_002B93B0	ToInt	DESC	Returns the text as an integer.	high
+002B9400	func_002B9400	ToFloat	DESC	Returns the text as a float.	high
+002B9458	func_002B9458	Format	DESC	Sets the text from a format string.	high
+002B9520	func_002B9520	GetBytes	DESC	Copies out the bytes that were stored with their count in front.	high
+002B9598	func_002B9598	GetNumBytes	DESC	Returns the number of stored bytes.	high
+002B9688	func_002B9688	GetPackedSize	DESC	Returns the size of the packed string that Pack makes.	high
+002B96F8	func_002B96F8	GetPackedSize	DESC	Returns the size of a packed string.	high
+002B9770	func_002B9770	AllocatePacked	DESC	Allocates a packed string that is big enough.	high
+002B97C8	func_002B97C8	FreePacked	DESC	Frees a packed string.	high
+002B97E0	func_002B97E0	Pack	DESC	Writes the text into a packed string, allocated if none is given.	high
+002B98D0	func_002B98D0	Unpack	DESC	Sets the text from a packed string.	high
+002B9990	func_002B9990	StartsWith	DESC	Whether the text starts with another string.	high
+002B99F8	func_002B99F8	GetLine	DESC	Takes the first line off the text, on request skipping blank ones.	high
+002B9FD8	func_002B9FD8	createVideoPlayer	DESC	Creates the PS2's video player.	high
+002BA240	func_002BA240	drainStream	DESC	Throws away what a stream still holds.	high
+002BA408	func_002BA408	supplyDataCallback	DESC	Passes the MPEG library's request for data on to the player.	high
+002BA438	func_002BA438	supplyData	DESC	Gives the decoder the next chunk of the stream.	high
+002BA998	func_002BA998	shutDown	DESC	Destroys the streams and the decoder and frees the buffers.	high
+002CDFD8	func_002CDFD8	checkAllClasses	DESC	Checks every memory class and returns whether all are valid.	high

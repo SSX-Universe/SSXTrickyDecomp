@@ -1,0 +1,54 @@
+figure (612244, 619661) ((2220800, 271312), (2492160, 376976), (2869504, 457))
+{'data': 1912, 'rodata': 5112, 'sdata': 512} 45
+data 337798 760 own=- after camera/camcontrol before input/input
+data 34F038 192 own=- after mem/memclass before mem/memvalid
+data 3505F8 144 own=- after realcore/system/ps2/threads before realcore/system/ps2/inittmr
+data 358CB8 520 own=- after snd/cmn/spktplay before snd/mix/smixer
+rodata 3840A0 4944 own=- after camera/camcontrol before input/input
+sdata 3BB9C8 112 own=- after realcore/system/cmn/abortmsg before realcore/system/cmn/printstr
+small 39 864
+## Stage A: per-unit pieces (2026-12-24)
+## Taking a unit's .data into C++ (stage A, 2026-12-24)
+## .rodata in C++ (stage A, 2026-12-24)
+## Stage B: units linked from their compiled C++ (2026-12-24)
+## Next
+1:# w16, round 3: data
+4:- 999f4921 .rodata pieces with a known owner; header literals start a unit.
+6:- 02665f18 six more .data pieces.
+8:- 76360bf9 snddrv's data: failed the full gate (check_addresses.py only; the bytes are right), so c80eb1ed puts the .data back in asm
+9:  and keeps the two strings. The definitions are in r3-w16-snddrv-data.patch, ready for when that tool pairs %hi/%lo as check_bytes.py does.
+10:- 0153da87 tu_002008F8's .rodata starts at 0x39AFB0 (w15).
+13:- 35be9f02 snddrv's .data whole (0x358B80-0x358C38), full gate PASS.
+18:- 073fb962 has main d4b62ed3. f6338ee8 tools/check_data.py: a literal ends at the compiler's next label (w06's 02ff9cf6). Gate PASS, 7976 -> 7976.
+19:  ui/overlayman lacks in its .rodata: 16 zeros at 0x38E220 (hudoverlay, memcard and tu_001EA408 have them too, between %f%s and
+26:- A unit's .rodata is: header-inline literals ("CircFIFOBuff", "Script"), strings of its tables, function constants, vtables, type names.
+28:- The compiled .rodata of bankmanager, bankmonitor, streamsys, asyncsys, worldboarder, worldinttypes is in retail as a whole.
+30:## .rodata not owned, with the reason
+38:## .data not owned, with the reason
+43:  .data, so both can't be hudoverlay's. Swapping them loses 3,184 bytes for 480; leave it until overlayman is linked.
+44:- 0x337FFC (render/font): not aligned to 8, so it can't start an object file's .data: it is in the section of 0x337FE8's unit, which has a constructor.
+52:- tu_001731F8 + tu_00175450 one file: the guards of blendCameras' statics (0x336648, 0x33664C) are in tu_00175450's .data, and
+53:  tu_001731F8's .data (0x18 bytes) is exactly the gap between D_00335730 and tu_00175450's other variables.
+57:- tu_00235D58's file starts at .rodata 0x3A38F8. main/loadscreens' jump tables are in tu_001845A0's block. sound/bxaudio loads 0x39E960 (banksys').
+59:# ui/overlayman and ui/hudoverlay: the last data (2026-12-24)
+61:- 3a6c5ab2: 0x338008-0x3381E8 is ui/hudoverlay's .data, 0x3381E8-0x33D6C0 ui/overlayman's. gHUDLayouts (0x33CA40) is defined in
+notes/landing-4.md:583:- NAMES: n1 has follow.sh and refused.tsv (66). getPicture -> getOverlayPicture (1C0020), getID -> getTrickID (2ACF48) fixed in the lists. NOT adopting n1s check_vtables change: names like gainFocus are shared by many addresses, so compa
+notes/landing-4.md:600:- w05: SNDPACKETCHAN::Unknown23 volatile APPROVED (shared by game and sound thread, shown by call chains; neighbours volatile in the PSP info; 3 matches, batch 3). OPEN: SNDSTREAMREQUEST Unknown08/20/24 are volatile for a reason that is 
+round3/names/scratch-n3/bod.pkl
+round3/names/scratch-n3/t.pkl
+round3/names/scratch-n2/t.pkl
+round3/names/applied.tsv
+round3/names/scratch-n4/mem.pkl
+round3/names/scratch-n4/all.log
+round3/names/scratch-n4/base.json
+round3/names/scratch-n4/glob.log
+round3/names/scratch-n4/glob.json
+round3/names/scratch-n4/one.json
+round3/names/scratch-n4/all.json
+round3/names/scratch-n4/desc_as_real.tsv
+round3/names/scratch-n1/patches/0002-Name-the-three-originals-of-those-copies.patch
+round3/names/scratch-n1/base-held.md
+round3/names/scratch-n1/it.pkl
+round3/names/scratch-n1/fwd.diff
+round3/names/scratch-n1/tree/.git/index
+round3/names/scratch-n1/tree/src/_Unknown/tu_00181AD0.cpp

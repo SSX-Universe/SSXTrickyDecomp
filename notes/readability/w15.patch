@@ -1,0 +1,734 @@
+diff --git a/src/fe/fe3danim.cpp b/src/fe/fe3danim.cpp
+index 441535c9..97d138f1 100644
+--- a/src/fe/fe3danim.cpp
++++ b/src/fe/fe3danim.cpp
+@@ -125,7 +125,7 @@ void cFE3DMovieGeometry::render(int value)
+         if (Stream >= 0) {
+             int material =
+                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Stream);
+-            graphics->SetBlendMode(3);
++            graphics->SetBlendMode(GM_BLEND_ALPHA);
+             tLightMats lights;
+             t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
+             t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
+@@ -153,7 +153,7 @@ INCLUDE_ASM("fe/fe3danim", update__9cFE3DAnim);
+ #ifdef SKIP_ASM
+ void cFE3DAnim::update()
+ {
+-    Progress = Progress + Step;
++    Progress += Step;
+ }
+ #endif
+ 
+diff --git a/src/fe/fe3dcharacter.cpp b/src/fe/fe3dcharacter.cpp
+index 7547b6f5..ff501d84 100644
+--- a/src/fe/fe3dcharacter.cpp
++++ b/src/fe/fe3dcharacter.cpp
+@@ -225,7 +225,7 @@ void cFE3DCharacter::render(int value)
+             graphics->SetShinyBoarder(true);
+         }
+         graphics->PushDrawState();
+-        graphics->SetPixelTest(1, 0, 0.08f);
++        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
+         graphics->SetDepthMask(0);
+         t4Vector directions[3];
+         t4Matrix view = graphics->GetView();
+@@ -243,10 +243,10 @@ void cFE3DCharacter::render(int value)
+                       reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
+         graphics->SetLightMats(lights);
+         graphics->SetDepthMask(0);
+-        graphics->SetBlendMode(1);
++        graphics->SetBlendMode(GM_BLEND_KEEP);
+         Boarder->Model.drawFullDetail(0);
+         graphics->SetDepthMask(1);
+-        graphics->SetBlendMode(3);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+         Lights.Ambient.A = alpha;
+         setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
+                       reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
+@@ -256,7 +256,7 @@ void cFE3DCharacter::render(int value)
+         graphics->SetDepthMask(0);
+         Boarder->Model.drawFullDetail(0);
+         graphics->SetDepthMask(1);
+-        graphics->SetPixelTest(1, 2, 0.08f);
++        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
+         graphics->PopDrawState();
+         clearLightMats(&full);
+         graphics->SetLightMats(full);
+diff --git a/src/fe/fe3dscene.cpp b/src/fe/fe3dscene.cpp
+index 4d316602..ee26aba2 100644
+--- a/src/fe/fe3dscene.cpp
++++ b/src/fe/fe3dscene.cpp
+@@ -130,8 +130,7 @@ void showCharactersAround(void* scene, int player, int current, int selected)
+     module->Characters[(selected + 2) % RIDER_COUNT]->setVisible(true);
+     module->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(true);
+     module->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(true);
+-    cFE3DThing* thing;
+-    thing = static_cast<cFE3DThing*>(findByHashName(
++    cFE3DThing* thing = static_cast<cFE3DThing*>(findByHashName(
+         &cAppMan::TheAppMan->FE3D->Scene,
+         bxStringHash(kCharacterModelNames[module->PlayerChoices[index].getShown()])));
+     if (thing) {
+diff --git a/src/fe/fe3dstates_options.cpp b/src/fe/fe3dstates_options.cpp
+index 88dc89f8..6d243df7 100644
+--- a/src/fe/fe3dstates_options.cpp
++++ b/src/fe/fe3dstates_options.cpp
+@@ -275,8 +275,7 @@ void cFE3DStateOptions::applyControllerOptions()
+ {
+     tGameOptions* options = gGameData.getOptions();
+     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
+-    cFE3DMenu* menu;
+-    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
++    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
+     if (menu->Selected->ID == kControllerOption_VibrationOn) {
+         options->Settings.Player1Vibration = 1;
+     } else {
+@@ -331,8 +330,7 @@ void cFE3DStateOptions::applyGameOptions()
+     tGameOptions* options = gGameData.getOptions();
+     cList* items = &Pages[kOptionsPage_Game].Menu->List;
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    cFE3DMenu* menu;
+-    menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits));
++    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits));
+     if (menu->Selected->ID == kGameOption_MilesPerHour) {
+         options->Settings.UseMph = 1;
+     } else {
+diff --git a/src/fe/fe3dstates_title.cpp b/src/fe/fe3dstates_title.cpp
+index 0da0a1ea..71d4b71e 100644
+--- a/src/fe/fe3dstates_title.cpp
++++ b/src/fe/fe3dstates_title.cpp
+@@ -271,8 +271,7 @@ void cFE3DStateDVDContent::onCreateScreen()
+     }
+     createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
+     Buttons->DrawLayer = 2;
+-    cFE3DWEntry* entry;
+-    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
++    cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
+     entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
+     entry = static_cast<cFE3DWEntry*>(getButton(kCommand_PlayVideo));
+diff --git a/src/fe/fe3dwidgets.cpp b/src/fe/fe3dwidgets.cpp
+index e3f30535..eec99cce 100644
+--- a/src/fe/fe3dwidgets.cpp
++++ b/src/fe/fe3dwidgets.cpp
+@@ -1014,7 +1014,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
+                     CurrentCell = 0;
+                 }
+             } else if (CurrentCell == kNumNameEntryCharacters - 1) {
+-                CurrentCell = CurrentCell - column;
++                CurrentCell -= column;
+             } else {
+                 CurrentCell++;
+             }
+@@ -1567,12 +1567,8 @@ INCLUDE_ASM("fe/fe3dwidgets", clearLines__18cFE3DScrollingText);
+ #ifdef SKIP_ASM
+ void cFE3DScrollingText::clearLines()
+ {
+-    int i = 0;
+-    if (NumLines > 0) {
+-        do {
+-            Lines[i] = -1;
+-            i++;
+-        } while (i < NumLines);
++    for (int i = 0; i < NumLines; i++) {
++        Lines[i] = -1;
+     }
+ }
+ #endif
+@@ -1679,9 +1675,9 @@ void cFE3DScrollingText::update()
+ {
+     if (Visible) {
+         if (Direction == kScroll_Up) {
+-            Offset = Offset + Speed;
++            Offset += Speed;
+         } else {
+-            Offset = Offset - Speed;
++            Offset -= Speed;
+         }
+         float step = Font->MaxCharHeight * TextScale + LineSpacing;
+         if (step < EA::Math::fAbs(Offset)) {
+@@ -1691,9 +1687,9 @@ void cFE3DScrollingText::update()
+                 scrollDown();
+             }
+             if (Offset > 0.0f) {
+-                Offset = Offset - step;
++                Offset -= step;
+             } else {
+-                Offset = Offset + step;
++                Offset += step;
+             }
+             addNextLine();
+         }
+diff --git a/src/ui/hudoverlay.cpp b/src/ui/hudoverlay.cpp
+index 1e6b8de1..a5f9cb5a 100644
+--- a/src/ui/hudoverlay.cpp
++++ b/src/ui/hudoverlay.cpp
+@@ -949,8 +949,8 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
+         alpha = 1.0f;
+     }
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     graphics->SetDrawLayer(6);
+     if (ShownParts & HUD_MEDAL) {
+         int medal = rider->Medal;
+@@ -1216,7 +1216,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
+                 }
+             }
+         }
+-        graphics->SetPixelTest(1, 0, 0.08f);
++        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
+         graphics->SetDrawLayer(layer);
+         gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
+         const tHUDEntry& end = *getEntry(HUD_AT_PROGRESS_TOP);
+@@ -1231,7 +1231,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
+             drawPicture(PICTURE_PROGRESS_END, barX + otherEnd.X, barY + otherEnd.Y, otherEnd.Flags, otherEnd.ScaleX,
+                 otherEnd.ScaleY);
+         }
+-        graphics->SetPixelTest(1, 2, 0.08f);
++        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
+     }
+     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
+         return;
+diff --git a/src/ui/overlayman.cpp b/src/ui/overlayman.cpp
+index c68633b6..409adf6c 100644
+--- a/src/ui/overlayman.cpp
++++ b/src/ui/overlayman.cpp
+@@ -336,10 +336,10 @@ void cOverlayMan::render()
+     graphics->PushViewport();
+     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
+     graphics->IdentityView();
+-    graphics->SetBlendMode(0);
++    graphics->SetBlendMode(GM_BLEND_OPAQUE);
+     gShapeRenderer.Depth = 0.15f;
+     graphics->SetDepthMask(1);
+-    graphics->SetPixelTest(2, 2, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
+     for (int i = 0; i < 19; i++) {
+         graphics->SetDrawLayer(4);
+         Items[i]->renderBackForView();
+@@ -349,7 +349,7 @@ void cOverlayMan::render()
+         Items[i]->renderFrontForView();
+     }
+     graphics->PopViewport();
+-    graphics->SetPixelTest(1, 2, 0.08f);
++    graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
+     graphics->SetDepthMask(0);
+     graphics->SetDrawLayer(layer);
+ }
+@@ -762,7 +762,7 @@ int cScreenOverlay::getPressedRepeat(int pad)
+     cPadDevice* device = cAppMan::TheAppMan->Pads->GetPad(pad);
+     buttons = device->Buttons;
+     if (buttons != 0 && buttons == HeldButtons) {
+-        HeldFrames = HeldFrames + 1;
++        HeldFrames += 1;
+         if (HeldFrames > 60) {
+             if (HeldFrames & 1) {
+                 buttons = 0;
+@@ -913,7 +913,7 @@ INCLUDE_ASM("ui/overlayman", updatePanelMove__16cBackdropOverlay);
+ void cBackdropOverlay::updatePanelMove()
+ {
+     if (PanelFlags & MOVE_FADE) {
+-        PanelAlpha = PanelAlpha + PanelAlphaStep;
++        PanelAlpha += PanelAlphaStep;
+         if (PanelAlpha < 0.0f) {
+             PanelAlpha = 0.0f;
+             PanelAlphaStep = 0.0f;
+@@ -923,8 +923,8 @@ void cBackdropOverlay::updatePanelMove()
+             PanelAlphaStep = 0.0f;
+         }
+     }
+-    PanelX = PanelX + PanelStepX;
+-    PanelStepX = PanelStepX + PanelStepChangeX;
++    PanelX += PanelStepX;
++    PanelStepX += PanelStepChangeX;
+     if (PanelFlags & MOVE_FROM_LEFT) {
+         if (PanelX > 0.0f) {
+             PanelX = 0.0f;
+@@ -945,24 +945,24 @@ void cBackdropOverlay::updatePanelMove()
+         }
+     }
+     if (PanelFlags & MOVE_FROM_TOP) {
+-        PanelY = PanelY + PanelStepY;
++        PanelY += PanelStepY;
+         if (PanelY > 0.0f) {
+             PanelY = 0.0f;
+             PanelStepY = 0.0f;
+         }
+     } else if (PanelFlags & MOVE_FROM_BOTTOM) {
+-        PanelY = PanelY + PanelStepY;
++        PanelY += PanelStepY;
+         if (PanelY < 0.0f) {
+             PanelY = 0.0f;
+             PanelStepY = 0.0f;
+         }
+     }
+     if (PanelDelay > 0.0f) {
+-        PanelDelay = PanelDelay - 1.0f;
++        PanelDelay -= 1.0f;
+         return;
+     }
+     if (PanelFlags & MOVE_GROW) {
+-        PanelHeight = PanelHeight + PanelHeightStep;
++        PanelHeight += PanelHeightStep;
+         if (PanelHeight > PanelFullHeight) {
+             PanelHeight = PanelFullHeight;
+         }
+@@ -976,11 +976,11 @@ void cBackdropOverlay::updateTextMove()
+ {
+     if (TextDelay > 0.0f) {
+         TextAlpha = 0.0f;
+-        TextDelay = TextDelay - 1.0f;
++        TextDelay -= 1.0f;
+     } else {
+         int flags = TextFlags;
+         if (flags & MOVE_FADE) {
+-            TextAlpha = TextAlpha + TextAlphaStep;
++            TextAlpha += TextAlphaStep;
+             if (TextAlpha < 0.0f) {
+                 TextAlpha = 0.0f;
+                 TextAlphaStep = 0.0f;
+@@ -990,8 +990,8 @@ void cBackdropOverlay::updateTextMove()
+                 TextAlphaStep = 0.0f;
+             }
+         }
+-        TextX = TextX + TextStepX;
+-        TextStepX = TextStepX + TextStepChangeX;
++        TextX += TextStepX;
++        TextStepX += TextStepChangeX;
+         if ((flags & MOVE_FROM_LEFT) && TextX > 0.0f) {
+             TextX = 0.0f;
+             TextStepX = 0.0f;
+@@ -1013,14 +1013,14 @@ void cBackdropOverlay::updateTitleMove()
+ {
+     int flags = TitleFlags;
+     if (flags & TITLE_MOVE_FROM_LEFT) {
+-        TitleX = TitleX + TitleStepX;
++        TitleX += TitleStepX;
+         if (TitleX > 0.0f) {
+             TitleX = 0.0f;
+             TitleStepX = 0.0f;
+         }
+     }
+     if (flags & TITLE_MOVE_FROM_TOP) {
+-        TitleY = TitleY + TitleStepY;
++        TitleY += TitleStepY;
+         if (TitleY > 0.0f) {
+             TitleY = 0.0f;
+             TitleStepY = 0.0f;
+@@ -1143,8 +1143,8 @@ void cBackdropOverlay::drawTitle(const unsigned short* text, int layer, float y)
+     float scaleX = 0.9f;
+     float scaleY = 0.87f;
+     graphics->SetDepthMask(0);
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+     graphics->SetDrawLayer(layer);
+     float width = TitleFont->textExtent(text, 0, scale) + inset + 10.0f;
+@@ -1170,9 +1170,9 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+     gShapeRenderer.Depth = 0.15f;
+     graphics->SetDepthMask(1);
+-    graphics->SetPixelTest(2, 2, 0.08f);
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     float width = getOverlayPicture(PICTURE_PANEL_CORNER)->Width;
+     float corner = getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
+     float scale = 340.0f / width;
+@@ -1211,7 +1211,7 @@ INCLUDE_ASM("ui/overlayman", drawBox__16cBackdropOverlayiffff);
+ void cBackdropOverlay::drawBox(int flags, float x, float y, float width, float height)
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(PICTURE_BOX_FILLING));
+     if (flags & BOX_FILLING) {
+         float scaleY = (height - 0.5f) / picture->Height;
+@@ -1263,18 +1263,15 @@ INCLUDE_ASM("ui/overlayman", drawPromptMessage__16cBackdropOverlay);
+ void cBackdropOverlay::drawPromptMessage()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     int layer = graphics->GetDrawLayer();
+     graphics->SetDrawLayer(0x12);
+     float left = 320.0f - MessageWidth * 0.5f;
+     float top = 240.0f - MessageHeight * 0.5f;
+     drawBackdrop(165.0f, 0x11);
+     graphics->SetDrawLayer(0x13);
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     float y = top + 20.0f;
+     for (int i = 0; i < 2; i++) {
+         if (!MessageLines[i]) {
+@@ -1325,8 +1322,8 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
+         gSelectedTextScale += gSelectedTextScaleStep;
+     }
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     float lineHeight = MenuFont->MaxCharHeight * scale + 4.0f;
+     if (align & 0xA) {
+         float total = count * lineHeight;
+@@ -1445,11 +1442,9 @@ void cResultsOverlay::setRowLayout(float y, float spacing)
+     float height = MenuFont->MaxCharHeight * 0.85f;
+     gResultsRowPositions[0] = y + height + 12.0f;
+     float step = height + spacing;
+-    int i = 1;
+-    do {
++    for (int i = 1; i <= 16; i++) {
+         gResultsRowPositions[i] = gResultsRowPositions[i - 1] + step;
+-        i++;
+-    } while (i <= 16);
++    }
+ }
+ #endif
+ 
+@@ -1486,7 +1481,7 @@ void cResultsOverlay::drawColumnDivider()
+     graphics->SetDrawLayer(5);
+     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+     graphics->SetTexture(-1, 0);
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     if (gGameData.Roster.Mode == kGameModePracticeShowoff) {
+         gShapeRenderer.drawRect(286.5f, 155.0f, 3.0f, 260.0f);
+     } else {
+@@ -1572,10 +1567,7 @@ void cResultsOverlay::renderFront()
+                     gShapeRenderer.scaleAlpha(TextAlpha);
+                     break;
+                 case kResultsColourOrange:
+-                    gShapeRenderer.Colour.A = 1.0f;
+-                    gShapeRenderer.Colour.R = 1.0f;
+-                    gShapeRenderer.Colour.G = 0.5f;
+-                    gShapeRenderer.Colour.B = 0.0f;
++                    gShapeRenderer.setColour(1.0f, 1.0f, 0.5f, 0.0f);
+                     gShapeRenderer.scaleAlpha(TextAlpha);
+                     break;
+                 case kResultsColourWhite:
+@@ -2107,8 +2099,8 @@ void cPauseMenuOverlay::drawOptionsPage()
+     float x = 305.0f;
+     float inset = 3.0f;
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     graphics->SetDrawLayer(0x10);
+     drawTitle(page->Title, 0x10, (480.0f - PanelHeight) * 0.5f - 8.0f);
+     float lineHeight = MenuFont->MaxCharHeight * 0.8f + 6.0f;
+@@ -2401,18 +2393,12 @@ void cCountdownOverlay::renderBack()
+         if (Progress > 0.5f) {
+             alpha = 2.0f - (Progress + Progress);
+         }
+-        gShapeRenderer.Colour.A = alpha;
+-        gShapeRenderer.Colour.R = 0.2f;
+-        gShapeRenderer.Colour.G = 1.0f;
+-        gShapeRenderer.Colour.B = 0.2f;
++        gShapeRenderer.setColour(alpha, 0.2f, 1.0f, 0.2f);
+         float y = 215.0f - (Progress - 1.0f) * 13.0f;
+         float scale = Progress * 3.5f;
+         TitleFont->textCentred(scale, 320.0f, y, appText(kGO));
+     } else {
+-        gShapeRenderer.Colour.A = 1.0f;
+-        gShapeRenderer.Colour.R = 0.2f;
+-        gShapeRenderer.Colour.G = 1.0f;
+-        gShapeRenderer.Colour.B = 0.2f;
++        gShapeRenderer.setColour(1.0f, 0.2f, 1.0f, 0.2f);
+         drawNumber(this, Number, 0x60, 320.0f, 215.0f, Progress, 0.0f);
+     }
+ }
+@@ -2435,17 +2421,11 @@ void cPopAsyncLoadOverlay::renderBack()
+     float width = 600.0f -
+         font->textExtent(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading), 0,
+         1.0f);
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     font->textShadowed(1.0f, width, 440.0f,
+                        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading));
+     fSin(Frames * (1.0f / 120.0f) * EA::Math::kPi);
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+ }
+ #endif
+ 
+@@ -2592,8 +2572,8 @@ void cPopFinishOverlay::renderBack()
+         Entries[view].Alpha = 1.0f;
+     }
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetPixelTest(0, 2, 0.0f);
+-    graphics->SetBlendMode(3);
++    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.0f);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     graphics->SetDrawLayer(0xD);
+     if (Entries[view].ShowsPlace) {
+         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+@@ -2708,11 +2688,8 @@ void cBlackFadeOverlay::renderBack()
+             cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+             graphics->SetDrawLayer(0xB);
+             graphics->SetTexture(-1, 0);
+-            graphics->SetBlendMode(3);
+-            gShapeRenderer.Colour.A = rider->FadeAlpha;
+-            gShapeRenderer.Colour.R = 1.0f;
+-            gShapeRenderer.Colour.G = 1.0f;
+-            gShapeRenderer.Colour.B = 1.0f;
++            graphics->SetBlendMode(GM_BLEND_ALPHA);
++            gShapeRenderer.setColour(rider->FadeAlpha, 1.0f, 1.0f, 1.0f);
+             graphics->SetDepthMask(0);
+             gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+             graphics->SetDepthMask(1);
+@@ -4564,7 +4541,7 @@ void cHiScoreRecordOverlay::renderBack()
+     } else {
+         drawHeader(460.0f);
+     }
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     graphics->SetDrawLayer(7);
+     char text[2];
+     text[0] = gNameEntryCharacters[CursorRow][CursorColumn];
+@@ -4890,7 +4867,7 @@ INCLUDE_ASM("ui/overlayman", drawRect__12cSaveOverlayRC5tARGBffff);
+ void cSaveOverlay::drawRect(const tARGB& colour, float x, float y, float width, float height)
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(0);
++    graphics->SetBlendMode(GM_BLEND_OPAQUE);
+     graphics->SetTexture(-1, 0);
+     gShapeRenderer.setColour(colour);
+     gShapeRenderer.drawRect(x, y, width, height);
+@@ -4902,20 +4879,14 @@ INCLUDE_ASM("ui/overlayman", drawSaving__12cSaveOverlay);
+ void cSaveOverlay::drawSaving()
+ {
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     graphics->SetTexture(-1, 0);
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     drawBackdrop(290.0f, 0xE);
+     float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.8f;
+     float top = 240.0f - height * 0.5f;
+     graphics->SetDrawLayer(0xF);
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     float bottom = top + height;
+     float left = 104.0f;
+     float step = 412.0f / 15.0f;
+@@ -4934,10 +4905,7 @@ void cSaveOverlay::drawSaving()
+         drawBox(BOX_FILLING, left - 1.0f, top, filled, height);
+     }
+     graphics->SetDrawLayer(0x12);
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     drawBox(BOX_FRAME, 104.0f, top - 0.5f, 412.0f, height);
+     cFont* font = cAppMan::TheAppMan->MenuFont;
+     unsigned short message[0x100];
+@@ -4953,10 +4921,7 @@ void cSaveOverlay::drawSaving()
+             width = 320.0f;
+         }
+     }
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     float boxWidth = width + 10.0f;
+     left = 320.0f - boxWidth * 0.5f;
+     text.setFont(font);
+@@ -5010,8 +4975,8 @@ void cSaveOverlay::drawSaveScreen()
+     float y = 480.0f * 0.18f;
+     float step = 36.0f; // from one line to the next
+     graphics->SetDrawLayer(0xB);
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     graphics->SetTexture(-1, 0);
+     graphics->SetDrawLayer(0xD);
+     gShapeRenderer.setColour(on);
+@@ -5079,7 +5044,7 @@ void cSaveOverlay::drawSaveScreen()
+     gShapeRenderer.setColour(cMCOverlayManager::mCanDelete ? on : off);
+     drawPicture(PICTURE_CIRCLE, x, eraseY, 0, 1.0f, 1.0f);
+     if (mState != kMCOverlay_Save) {
+-        graphics->SetBlendMode(3);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+         graphics->SetTexture(-1, 0);
+         gShapeRenderer.setColour(0.8f, 0.0f, 0.0f, 0.0f);
+         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+@@ -5118,12 +5083,9 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
+     }
+     text.setAlign(1);
+     text.getNumLines();
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     graphics->SetDrawLayer(0x13);
+-    graphics->SetBlendMode(2);
++    graphics->SetBlendMode(GM_BLEND_SCALE);
+     text.draw(-1, 0);
+     int yesPicture;
+     int noPicture;
+@@ -5143,17 +5105,11 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
+         float x = centre - (centre + right + 24.0f + noWidth - (centre - left)) * 0.5f - (centre - left) + centre;
+         itemX = x - left;
+         drawPicture(yesPicture, itemX, y, 0, 1.0f, 1.0f);
+-        gShapeRenderer.Colour.A = 1.0f;
+-        gShapeRenderer.Colour.R = 1.0f;
+-        gShapeRenderer.Colour.G = 1.0f;
+-        gShapeRenderer.Colour.B = 1.0f;
++        gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+         font->textShadowed(1.0f, itemX + 24.0f, 296.0f, yes);
+         itemX = x + right;
+         drawPicture(noPicture, itemX, y, 0, 1.0f, 1.0f);
+-        gShapeRenderer.Colour.A = 1.0f;
+-        gShapeRenderer.Colour.R = 1.0f;
+-        gShapeRenderer.Colour.G = 1.0f;
+-        gShapeRenderer.Colour.B = 1.0f;
++        gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+         font->textShadowed(1.0f, itemX + 24.0f, 296.0f, no);
+     } else if (yes || no) {
+         const unsigned short* prompt = no;
+@@ -5162,10 +5118,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
+         }
+         itemX = centre - (font->textExtent(prompt, 0, 1.0f) + 24.0f) * 0.5f;
+         drawPicture(yesPicture, itemX, y, 0, 1.0f, 1.0f);
+-        gShapeRenderer.Colour.A = 1.0f;
+-        gShapeRenderer.Colour.R = 1.0f;
+-        gShapeRenderer.Colour.G = 1.0f;
+-        gShapeRenderer.Colour.B = 1.0f;
++        gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+         font->textShadowed(1.0f, itemX + 24.0f, y + 1.0f, prompt);
+     }
+ }
+@@ -5204,10 +5157,7 @@ void cSaveOverlay::drawMessage(const unsigned short* message)
+         text.setLineHeight(text.LineHeight + 4.0f);
+     }
+     text.getNumLines();
+-    gShapeRenderer.Colour.A = 1.0f;
+-    gShapeRenderer.Colour.R = 1.0f;
+-    gShapeRenderer.Colour.G = 1.0f;
+-    gShapeRenderer.Colour.B = 1.0f;
++    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
+     text.draw(-1, 0);
+ }
+ #endif
+@@ -5223,8 +5173,8 @@ void cSaveOverlay::drawDeviceSelect()
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+     cFont* font = cAppMan::TheAppMan->MenuFont;
+     graphics->SetDrawLayer(0xB);
+-    graphics->SetBlendMode(3);
+-    graphics->SetTextureClamp(1, 0);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
++    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+     graphics->SetTexture(-1, 0);
+     font->text(640.0f * 0.06f, 480.0f * 0.04f, appText(TitleText), 1.3f);
+     for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {
+diff --git a/src/ui/replayoverlay.cpp b/src/ui/replayoverlay.cpp
+index 53d5f1a8..786f4e40 100644
+--- a/src/ui/replayoverlay.cpp
++++ b/src/ui/replayoverlay.cpp
+@@ -620,8 +620,8 @@ void cReplayControlOverlay::renderBack()
+ {
+     if (!cAppMan::TheAppMan->Game->LessonMan && !IsHidden) {
+         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-        graphics->SetBlendMode(3);
+-        graphics->SetTextureClamp(1, 0);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
++        graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+         graphics->SetDepthMask(0);
+         tARGB shadow(0.43f, 1.0f, 1.0f, 1.0f);
+         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
+@@ -702,7 +702,7 @@ void cReplayControlOverlay::drawStateText()
+ {
+     if (!cAppMan::TheAppMan->Game->LessonMan) {
+         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-        graphics->SetBlendMode(3);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
+         tARGB yellow(1.0f, 0.953f, 0.729f, 0.106f);
+         tARGB red(1.0f, 1.0f, 0.0f, 0.0f);
+@@ -818,8 +818,8 @@ void cReplayControlOverlay::drawTimelineMarks()
+             marked = tARGB(0.5f, 0.4f, 0.0f, 0.0f);
+         }
+         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+-        graphics->SetBlendMode(3);
+-        graphics->SetTextureClamp(1, 0);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
++        graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+         if (ViewStart + ViewTicks < now) {
+             ScrollOffset = 1 - ScrollTicks;
+             ViewStart = now - (ViewTicks - ScrollTicks);
+@@ -958,7 +958,7 @@ void cReplayControlOverlay::drawTimeline()
+         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+         float left = PanelCentre * 0.8f - 204.8f;
+         float y = PanelTop * (448.0f / 480.0f) + 26.046511f;
+-        graphics->SetBlendMode(3);
++        graphics->SetBlendMode(GM_BLEND_ALPHA);
+         gShapeRenderer.setColour(white);
+         drawBox(BOX_FILLING, left, y, 409.6f, 9.0f);
+         graphics->SetTexture(-1, 0);
+@@ -1051,7 +1051,7 @@ void cReplayControlOverlay::drawShortHelp()
+     float pictureX2 = 593.0f;
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+     graphics->SetDrawLayer(0xE);
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     gShapeRenderer.setColour(white);
+     float shift = MessageFont->MaxCharHeight * 0.5f;
+     if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
+@@ -1127,7 +1127,7 @@ void cReplayControlOverlay::drawHelp()
+     float scale = 0.9f;
+     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+     graphics->SetDrawLayer(0xD);
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     gShapeRenderer.setColour(pictureColour);
+     float top = PanelTop + 70.0f;
+     if (cAppMan::TheAppMan->Language == kLanguageGerman) {
+@@ -1142,7 +1142,7 @@ void cReplayControlOverlay::drawHelp()
+             PICTURE_CENTRED, 1.0f, 1.0f);
+     }
+     graphics->SetDrawLayer(0xD);
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     for (i = 0; i < 18; i++) {
+         float offset = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
+         if (kReplayHelpTexts[i].Align == BUTTON_TEXT_CENTRED) {
+@@ -1155,7 +1155,7 @@ void cReplayControlOverlay::drawHelp()
+         float y = top + kReplayHelpTexts[i].Y;
+         MessageFont->textShadowed(scale, x, y, appText(kReplayHelpTexts[i].Text));
+     }
+-    graphics->SetBlendMode(3);
++    graphics->SetBlendMode(GM_BLEND_ALPHA);
+     gShapeRenderer.setColour(lineColour);
+     for (i = 0; i < 18; i++) {
+         if (kReplayHelpTexts[i].Length > 0.0f) {

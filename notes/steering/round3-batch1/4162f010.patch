@@ -1,0 +1,65 @@
+commit 4162f010f5577186a3a8439af8bfaa8b8e91ed71
+Author: GlitcherOG <54088472+GlitcherOG@users.noreply.github.com>
+Date:   Thu Dec 24 08:30:38 2026 +1100
+
+    tu_00167208: match func_00168028 and func_00168180 (the two riders named, as in func_00167EA0)
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/doc/problematic_functions.md b/doc/problematic_functions.md
+index a0994f51..dac65dad 100644
+--- a/doc/problematic_functions.md
++++ b/doc/problematic_functions.md
+@@ -232,8 +232,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
+ | `func_001FA8D8__15cSplinePathNodeiP8t4Vectorf` | `object/splinepathnode` | 97.2% | Retail keeps the starting pitch in a float register of its own. | pitch as 0.0f plus or minus z, a start local, a t3Vector built in place, the sum first and overwritten (97.4) |
+ | `func_00122E50__7cPlayerP14tComputerInput` | `ai/player` | 99.8% | The fill of the 12-byte input record: retail loads both of the rider's states, then stores them, with the rider's state in v0; ours loads and stores one at a time, with it in v1. | Both orders of the stores; one or two locals; a setter with the parameters in both orders; the rider by reference or pointer; `getUnknown424()`; a struct assignment, also through a constructor (98.9%); float and unsigned members. Enum members for the record give retail's order but not its registers. Storing -1 and 1 directly for buttons 0x26 and 0x27 costs 0.6%: `axisDirection(-1.0f)` gives retail's masks. |
+ | `func_00161B40__15tAIUnknownTable` | `main/gamedata` | 98.9% | Order of four stores and two constants after the course records, and with it the stack slots of the loop addresses. | All orders of the last four statements, twelve forms of the bit set, other types for 0x36FC, four orders of name and value |
+-| `func_00168028__18cAggressionManageriP15tAIUnknownEntry` | `_Unknown/tu_00167208` | 96.6% | Which constants are hoisted out of the outer loop: retail 0x84 and 1, ours 1 and 2 (both load with `lbu`). | An unsigned bit field, an `unsigned char` member, an enum bit field, a cast and a mask in the `switch`: all change more; the loads are lbu in both now: what differs is that retail hoists 0x84 and 1 out of the outer loop, ours 1 and 2 (reference to the relation 83%, to the entry 74%) |
+-| `func_00168180__18cAggressionManageriP15tAIUnknownEntry` | `_Unknown/tu_00167208` | 96.6% | The same load as in func_00168028. | The same |
+ | `func_002B7B78__14cUnknown2B7A08` | `_Unknown/tu_002B79F8` | 98.5% | retail skips $a1 when it loads the second and third function | the driver through a reference, unused parameters |
+ | `func_002B7C50__14cUnknown2B7A08P11tCommPacketPCvi` | `_Unknown/tu_002B79F8` | 95.4% | retail adds the driver's offset to `this` after the copy, we do it at the start | one return and two, `answer` set first or in an else, a pointer to the driver, a total size local, func_002B7C08; inline helpers for the driver, the send and the wait (80 to 95.4%), the header copied as a struct (89.6%), a bool answer (93.6%) |
+ | `func_00157268__14cAIUnknown5820PC13tTrickNameDef` | `_Unknown/tu_001551C0` | 82.8% | retail reads the two words of the trick before the loop | the comparison in place and as an inline helper, both ways round |
+diff --git a/src/_Unknown/tu_00167208.cpp b/src/_Unknown/tu_00167208.cpp
+index c97dbc23..360beb25 100644
+--- a/src/_Unknown/tu_00167208.cpp
++++ b/src/_Unknown/tu_00167208.cpp
+@@ -690,7 +690,6 @@ void cAggressionManager::func_00167EA0(int count, tAIUnknownEntry* entries, tAIU
+ 
+ INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP15tAIUnknownEntry);
+ #ifdef SKIP_ASM
+-// 96.6%, see doc/problematic_functions.md
+ void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
+ {
+     for (int i = 0; i < count; i++) {
+@@ -709,7 +708,10 @@ void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
+             if (entries[i].Unknown20[j].Unknown0 < 0) {
+                 entries[i].Unknown20[j].Unknown0 = 0;
+             }
+-            int start = func_00167DA0(entries[i].Unknown38, entries[j].Unknown38);
++            // The two riders are named, as in func_00167EA0: the match needs it (96.6% without).
++            int rider = entries[i].Unknown38;
++            int other = entries[j].Unknown38;
++            int start = func_00167DA0(rider, other);
+             if (entries[i].Unknown20[j].Unknown0 < start) {
+                 entries[i].Unknown20[j].Unknown0 = start;
+             }
+@@ -720,7 +722,6 @@ void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
+ 
+ INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP15tAIUnknownEntry);
+ #ifdef SKIP_ASM
+-// 96.6%, see doc/problematic_functions.md
+ void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
+ {
+     for (int i = 0; i < count; i++) {
+@@ -739,7 +740,10 @@ void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
+             if (entries[i].Unknown20[j].Unknown0 < 0) {
+                 entries[i].Unknown20[j].Unknown0 = 0;
+             }
+-            int start = func_00167DA0(entries[i].Unknown38, entries[j].Unknown38);
++            // The two riders are named, as in func_00167EA0: the match needs it (96.6% without).
++            int rider = entries[i].Unknown38;
++            int other = entries[j].Unknown38;
++            int start = func_00167DA0(rider, other);
+             if (entries[i].Unknown20[j].Unknown0 < start) {
+                 entries[i].Unknown20[j].Unknown0 = start;
+             }

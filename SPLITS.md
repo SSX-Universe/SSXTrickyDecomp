@@ -1,0 +1,30 @@
+# Agreed splits (manager, 2026-12-23). Do as one gated commit after w03, w07 and w10 hand in their batches
+- tu_0016BCB0 at 0x16D990: second part `_Unknown/tu_0016D990`
+- tu_001C7E90 at 0x1C8DB8: second part `visualfx/snowfall`
+- tu_0023D160: 0x23D160 `bx/blockman`, 0x23D498 `bx/bxutil`, 0x23D628 `util/bxmemcard`
+- each move gets a row in doc/name_sources.md (constructor table + SSX 3 match)
+- rename unit tu_0019C910 to render/font: APPROVED by the manager. name_sources row: Glyphs 0x38C9E8, FontTemp 0x38C9F0, FontPalTemp 0x38CA00 and the matching SSX 3 functions
+- cFont (w05): once w05, w06 and w14 are all on main, w05 converts tFE3DFont/int font and all call sites in one commit
+- tu_0023D160 (w10) and tu_001C7E90 (w07): owners told to stop editing them; tu_0016BCB0 waits for w03's batch
+- LANDING ORDER: w06 before w08 (w08 holds picks of 12 w06 commits; 861c6fb was symmerged). w05 f2ce73d and w06 861c6fb clash on 0x19CF70-0x19D868: w05 cFont names win
+- tARGB in render/bxps2tex.h: w07 has the superset (w04 constructors + w11 func_0014EEE8 line). func_0014EEE8 finally belongs to w04 cUnknown337FE8 (049561e): move it when w04, w06, w07 and w11 are all on main
+- toolchain: w15 notes have the measured flags table per unit
+- after w12, w13 and w14 are on main: w14 moves cFE3DWEntry and cFE3DWTextEntry from fe/fe3dstate.h to fe/fe3dwidgets.h
+- styleguide "Allowed so far" list, one line per header in the push that lands it: math/matrix.h (w14 batch), math/vu0micro.h (w07 batch; box clip microprogram at 0x320): "EA hand-written VU0 code, user-approved on SSX 3's terms". include/eeasm.h (w15 batch): EE_SYNC and any cache macro, "EE instructions GCC never generates, SSX 3's rule" (not VU0)
+- when vu0micro.h lands: show the manager that the microprogram bytes at 0x320 are retail's
+- LANDING ORDER sound: w09 (5bfebf1) before w08's next batch (w08 holds w09's chain and edits bxaudio, midisys, musicsys, sndplayopts.h, asyncsys.h, bankmonitor.h). sndplayopts.h: w09 3c22814 wins over w10 2d0d90f
+- w10's free cCircBuffer inlines in tu_002307F0.h: switch to the class methods in sound/asyncsys.h once w08/w09 are on main
+- styleguide list: EA::Math::fSqrt in math/eamath.h (SSX 3's helper; w09)
+- cBdrLoad/cAsyncBdrLoad and tUnknown201A98: one definition only, w08's in _Unknown/tu_00201B50.h; w01 drops its copies from ai/ai.h (asked 2026-12-23). func_002010C8 is a cBdrLoad method
+- w12 3505fb1 (accessors): remove the two lessonman 99.6% rows (cLessonPreviewHandler, cLessonPerformHandler OnGainState) from doc/problematic_functions.md when it lands
+- _Unknown/tu_00149B00 moved from w02 to w10 (2026-12-23). cFE3DWEntry goes to fe/fe3dwentry.h (w14)
+- w06: 0x43C of the rider state becomes float (w01 checks boarder.cpp:157); cBxCamera::func_00177078 virtual in w03 form
+- w09 takes the list-operation units _Unknown/tu_00269388 (from w11), tu_0026FAA0, tu_00270038, tu_002766B8, tu_0028EB40 (from w12), tu_0029E200 (from w13) (2026-12-23)
+- _Unknown/tu_002BEBE8 (EA PathFinder, second half) moved from w14 to w15, who has tu_002C0AF8 (2026-12-23). w15 rebases with --onto after set 5 lands
+- bx/bxobjnode and _Unknown/tu_00186BB0 moved from w04 to w07 (2026-12-23)
+- fe/fe3dstates_title moved from w13 to w09 (2026-12-23)
+- ui/hudoverlay moved from w05 to w13 (2026-12-23)
+- _Unknown/tu_00186BB0 moved from w07 to w08 (2026-12-23)
+- render/ps2bezierman, render/fogman, render/lightman, _Unknown/tu_001C7E90, _Unknown/tu_001D8BC8 moved from w07 to w08; tu_00186BB0 is done (w04) (2026-12-23)
+- PLANNED (w15): join tu_002BEBE8 and tu_002C0AF8 (EA PathFinder), and cut 0x2BEBE8-0x2BECA0 off as pathdebug. Evidence: SSX 3's pathinit has
+  functions from both sides of the cut at 0x2C0AF8, and the data is one run (0x3495C8-0x349D33). Real file names if other EA symbols show them.

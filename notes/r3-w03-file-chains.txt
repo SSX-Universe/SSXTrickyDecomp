@@ -1,0 +1,22 @@
+Units that look like one original file (w03, 2026-12-24). GCC writes a copy of an inline function only into an object that uses it.
+So a unit that calls one and has no copy, followed by a unit that has the copy and no call to it, are parts of one file.
+Evidence, not proof: the function must really be inline (bxLogPrint and the func_...__FPce ones, for example, may be static copies),
+and a file has at most one static initialiser (all chains below have none or one).
+
+tu_001000B8 -> tu_001029D0 | between: ['tu_00102800'] | initialisers: [0, 0, 1] | ['__ml__FRC8t4Vectorf']
+tu_00102FB0 -> tu_00105A60 | between: ['tu_001055F0'] | initialisers: [0, 0, 1] | ['func_00105B90__FfRC8t4Vector']
+tu_00108378 -> tu_00109308 | between: [] | initialisers: [0, 1] | ['func_00109728', 'func_00109828']
+ai/ai -> ai/aistate | between: ['tu_00112848'] | initialisers: [0, 0, 1] | ['__builtin_delete']
+tu_0016E6B0 -> tu_0016E830 | between: ['tu_0016E7F0'] | initialisers: [1, 0, 0] | ['func_0016E830__FPv']
+tu_001731F8 -> tu_00175450 | between: [] | initialisers: [0, 1] | ['func_001780E8', 'func_00178120', 'func_00178150']
+tu_0017E0F8 -> tu_00181AD0 | between: ['unk_00181AB8'] | initialisers: [1, 0, 0] | ['_$_11cGameModule', '_$_11cLoadModule', 'func_00181F18', 'func_00181F50', 'func_00181F80', 'setColour__14cUnknown337FE8f']
+tu_00186BB0 -> bx/core/logprint | between: [] | initialisers: [1, 0] | ['bxLogPrint__FPce']
+tu_0018E850 -> replay/replay | between: [] | initialisers: [0, 1] | ['__14cBxReplayFrame']
+tu_001CBDB8 -> render/lightman | between: [] | initialisers: [0, 0] | ['__dv__C8t3Vectorf', '__ml__C8t3VectorRC8t3Vector']
+tu_00202520 -> tu_00203A40 | between: [] | initialisers: [0, 0] | ['func_00203DC8']
+sound/bankmonitor -> tu_0020C538 | between: [] | initialisers: [0, 0] | ['func_0020C538__FPce']
+sound/speechsys -> tu_00228F88 | between: [] | initialisers: [1, 0] | ['func_00228F88__FPce']
+tu_002356A0 -> tu_00235D58 | between: [] | initialisers: [0, 1] | ['func_00235E70__FP11cCircBuff']
+bx/bxutil -> tu_002401A0 | between: ['util/bxmemcard', 'util/bxps2memcard'] | initialisers: [1, 0, 0, 0] | ['func_002401C8__7cRandomP14cB']
+tu_0025EDF0 -> tu_00260B18 | between: [] | initialisers: [0, 1] | ['_$_14cUnknown25EC60', '_$_15tSphereTreeList']
+lib/spch/spchinit -> lib/spch/spchbank | between: [] | initialisers: [0, 0] | ['func_002BB060', 'func_002BB078']

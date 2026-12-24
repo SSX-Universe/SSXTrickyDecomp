@@ -1,0 +1,54 @@
+diff --git a/src/math/vector.h b/src/math/vector.h
+index eac85628..3065258a 100644
+--- a/src/math/vector.h
++++ b/src/math/vector.h
+@@ -323,6 +323,9 @@ inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
+     return result;
+ }
+ 
++inline t4Vector& operator+=(t4Vector& a, const t4Vector& b);
++// a += b. Defined before the operator, so that GCC keeps a real call there, as retail's copies have (the first is 0x1108D0).
++inline void func_001108D0(t4Vector& a, const t4Vector& b) { a += b; }
+ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
+ {
+     asm("lqc2 $vf3, %1\n"
+diff --git a/src/object/railmannode.cpp b/src/object/railmannode.cpp
+index 7813c848..735004be 100644
+--- a/src/object/railmannode.cpp
++++ b/src/object/railmannode.cpp
+@@ -3532,9 +3532,6 @@ struct tObjectUnknown149EF8 {
+     /* 0x4 */ int Unknown4;
+ };
+ 
+-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is addTo
+-// Descriptive name: adds a vector to another one.
+-t4Vector& addTo(t4Vector& a, const t4Vector& b);
+ #endif
+ 
+ INCLUDE_RODATA("object/railmannode", D_0036DDF0);
+@@ -3646,12 +3643,6 @@ t3Vector func_0014A008(const t3Vector& a, float scale)
+ #endif
+ 
+ INCLUDE_ASM("object/railmannode", func_0014A038__FR8t4VectorRC8t4Vector);
+-#ifdef SKIP_ASM
+-void func_0014A038(t4Vector& a, const t4Vector& b)
+-{
+-    addTo(a, b);
+-}
+-#endif
+ 
+ INCLUDE_ASM("object/railmannode", __builtin_vec_delete);
+ #ifdef SKIP_ASM
+diff --git a/src/object/railmannode.h b/src/object/railmannode.h
+index 0ffc2fc5..fe01ebab 100644
+--- a/src/object/railmannode.h
++++ b/src/object/railmannode.h
+@@ -149,8 +149,6 @@ struct tCollideInfo {
+     /* 0x30 */ float Vel;
+ };
+ 
+-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // a += b, out of line
+-
+ inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; } // SSX 3's
+ 
+ struct tMakeRollerData;
