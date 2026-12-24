@@ -9,14 +9,14 @@
 #include "ai/computer.h"
 #include "ssort.h"
 #include "ui/overlaycolours.h"
+#include "math/eamath.h"
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00115100__12cRaceHandlerR3cAI);
+INCLUDE_ASM("ai/aistate", UpdateRankingPlacement__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
-// Every sixth tick: sorts the riders into their places, then pairs each one with a rider to follow and sets the limits
-// of how far he may be behind and ahead of him.
-void cRaceHandler::func_00115100(cAI& ai)
+// Every sixth tick: sorts the riders into their places, then pairs each one with a rider to follow and sets the limits of how
+// far behind and ahead of that rider they may be. Partial: see doc/problematic_functions.md.
+void cRaceHandler::UpdateRankingPlacement(cAI& ai)
 {
     int order[6];
     int keys[6];
@@ -49,7 +49,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         default: {
             cBoarder* rider = ai.Boarders[i];
             if (rider->FinishTime >= 0) {
-                keys[i] = 0x7FFFFFFF - rider->FinishTime;
+                keys[i] = 0x7FFFFFFF - rider->FinishTime; // ahead of all who still ride
             } else {
                 keys[i] = -static_cast<int>(rider->getDistanceLeft() + static_cast<float>(rider->RaceRanking * 20));
             }
@@ -72,10 +72,11 @@ void cRaceHandler::func_00115100(cAI& ai)
         }
         ai.Boarders[order[i]]->RaceRanking = i;
     }
-    float table0[6] = {-800.1697f, -1101.8032f, -1415.9347f, -1809.3298f, -3506.754f, -3911.98f};
-    float table1[6] = {6030.3633f, 5509.6865f, 5008.2197f, 5000.6826f, 4017.698f, 1508.1605f};
-    float table2[6] = {-1869.0436f, -2147.7544f, -2427.94f, -2937.5317f, -3560.3767f, -4086.2075f};
-    float table3[6] = {5014.8394f, 4519.0815f, 4034.013f, 4097.2847f, 3029.9338f, 2022.4232f};
+    // By rider: how far ahead or behind they may be, in a single race and in a circuit.
+    float raceAhead[6] = {-800.1697f, -1101.8032f, -1415.9347f, -1809.3298f, -3506.754f, -3911.98f};
+    float raceBehind[6] = {6030.3633f, 5509.6865f, 5008.2197f, 5000.6826f, 4017.698f, 1508.1605f};
+    float circuitAhead[6] = {-1869.0436f, -2147.7544f, -2427.94f, -2937.5317f, -3560.3767f, -4086.2075f};
+    float circuitBehind[6] = {5014.8394f, 4519.0815f, 4034.013f, 4097.2847f, 3029.9338f, 2022.4232f};
     switch (mode) {
     case kGameModePracticeKnockdown:
         for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
@@ -159,15 +160,15 @@ void cRaceHandler::func_00115100(cAI& ai)
             rider->LoCheckOffset = -length;
             if (mode == kGameModeCircuitRace) {
                 switch (static_cast<unsigned short>(gGameData.Roster.HeatAndCourse)) {
-                case 0:
+                case kHeat_QuarterFinal:
                     finishScale = 1.0f;
                     gapScale = 0.60011744f;
                     break;
-                case 1:
+                case kHeat_SemiFinal:
                     finishScale = 0.5f;
                     gapScale = 0.39999962f;
                     break;
-                case 2:
+                case kHeat_Final:
                     finishScale = 0.0f;
                     gapScale = 0.35052386f;
                     break;
@@ -189,7 +190,7 @@ void cRaceHandler::func_00115100(cAI& ai)
                 }
             }
             if (target->RaceRanking > rider->RaceRanking) {
-                float limit = mode == kGameModePracticeRace ? table1[computers[i]] : table3[computers[i]];
+                float limit = mode == kGameModePracticeRace ? raceBehind[computers[i]] : circuitBehind[computers[i]];
                 if (limit < 0.0f) {
                     limit = length;
                 } else {
@@ -201,7 +202,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             } else if (target->MinDistanceLeft < finish) {
                 rider->LoCheckOffset = -length;
             } else {
-                float limit = mode == kGameModePracticeRace ? table0[computers[i]] : table2[computers[i]];
+                float limit = mode == kGameModePracticeRace ? raceAhead[computers[i]] : circuitAhead[computers[i]];
                 if (limit > 0.0f) {
                     limit = -length;
                 } else {
@@ -225,7 +226,8 @@ void cRaceHandler::func_00115100(cAI& ai)
 #endif
 
 #ifdef SKIP_ASM
-static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names; nothing in the file uses these four
+// Descriptive names; nothing in the file uses these four.
+static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f);
 static tRGB Purple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB Blue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB Navy = tRGB(0.0f, 0.0f, 0.5f);
@@ -241,10 +243,10 @@ void cEndRaceHandler::clearTargets(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00115A80__12cRaceHandlerR3cAI);
+INCLUDE_ASM("ai/aistate", UpdateGroupAI__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// Works out how far apart the riders are, and in which direction.
-void cRaceHandler::func_00115A80(cAI& ai)
+// Works out how far apart the riders are, and in which direction from each other.
+void cRaceHandler::UpdateGroupAI(cAI& ai)
 {
     for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
         cBoarder* rider = ai.Boarders[i];
@@ -258,11 +260,11 @@ void cRaceHandler::func_00115A80(cAI& ai)
             rider->Slots[j].XYDist = distance;
             other->Slots[i].XYDist = distance;
             float angle = EA::Math::fATan2(between.Vector.Y, between.Vector.X);
-            rider->Slots[j].Theta = minradian(angle + 3.1415927f);
+            rider->Slots[j].Theta = minradian(angle + EA::Math::kPi);
             other->Slots[i].Theta = angle;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", _GLOBAL_$I$func_00115100__12cRaceHandlerR3cAI);
+INCLUDE_ASM("ai/aistate", _GLOBAL_$I$UpdateRankingPlacement__12cRaceHandlerR3cAI);

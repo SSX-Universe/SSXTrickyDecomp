@@ -1,7 +1,8 @@
 #ifndef SOUND_SNDPLAYOPTS_H
 #define SOUND_SNDPLAYOPTS_H
 
-// The members written in the class have out-of-line copies in sound/sndplayopts, in the reverse of the declaration order.
+// The members written in the class have out-of-line copies in sound/sndplayopts, in the reverse of the declaration
+// order.
 
 #include "common.h"
 #include "snd.h"

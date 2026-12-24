@@ -20,7 +20,8 @@ class cBXAudio;
 
 // Speech of the results and selection screens (sound/ssxSpeech).
 
-int func_0017F158(cGame* game);
+// Descriptive name: returns how much of the race display is shown.
+int getHUDDetail(cGame* game);
 // Descriptive name: Draws a number with the digit pictures.
 float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
 // Descriptive name: draws a text in lines of at most a width, broken at the spaces and centred on x.
@@ -29,8 +30,8 @@ class cFont;
 class t4Vector;
 
 const unsigned short* LOCALE_getstr(cUnknownTextTable* table, int id); // the text of a string id
-// Descriptive name: copies a 16-bit text.
-unsigned short* copyText(unsigned short* dest, const unsigned short* src); // copies a 16-bit string, returns dest
+// Descriptive name: copies a 16-bit text and returns dest.
+unsigned short* copyText(unsigned short* dest, const unsigned short* src);
 // Descriptive name: appText. The text of a string id from the application's table.
 inline const unsigned short* appText(int id)
 {

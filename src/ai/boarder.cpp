@@ -53,8 +53,8 @@ cBoarder::cBoarder()
     mWipeoutSlideHandle = -1;
     Unknown3C = 0;
     FadeAlpha = 0;
-    Unknown5AE4 = 0;
-    Unknown5AF0 = 0;
+    BoardSoundsMuted = 0;
+    BoardSoundSteps = 0;
 }
 #endif
 
@@ -93,9 +93,9 @@ INCLUDE_ASM("ai/boarder", func_00116A88__8cBoarderi);
 void cBoarder::func_00116A88(int flag)
 {
     if (flag) {
-        Model.func_00123060(0x50910, 0x1388);
+        Model.createBanks(0x50910, 0x1388);
     } else {
-        Model.func_00123060(0x927C0, 0x4E20);
+        Model.createBanks(0x927C0, 0x4E20);
     }
 }
 #endif
@@ -214,7 +214,7 @@ void cBoarder::initAlways()
     RiderMetrix.evReset();
     RiderMetrix.reset();
     RailslideMode = kRSM_None;
-    RiderMetrix.setUnknown24C(this);
+    RiderMetrix.setRider(this);
 }
 #endif
 
@@ -1223,7 +1223,7 @@ void cBoarder::putAtGate(int countdown)
     Unknown3F4 = rotation * as3Matrix(bones[18]);
     RiderAnim.reset();
     IsRidingFakie = Entry->IsGoofy;
-    setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? 3.1415927f : 0.0f);
+    setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? EA::Math::kPi : 0.0f);
     if (countdown) {
         RiderAnim.play(kAID_G_GATESTART, 0, PLAY_FROM_START);
         GateRock.clear();
@@ -1264,7 +1264,7 @@ INCLUDE_ASM("ai/boarder", flagEventBoostPowerUp__8cBoarderf);
 void cBoarder::flagEventBoostPowerUp(float value)
 {
     float amount = value * (Entry->Stats[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
-    func_00122D88(amount);
+    setTrickScore(amount);
     if (BoostPowerBar < 0.85f && BoostPowerBar + amount >= 1.0f) {
         gpBXAudio->StartTurboUseCheck(this);
     }
@@ -1314,7 +1314,7 @@ cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, ATYPE_BO
 {
     Unknown5AE0 = this;
     BroadPhaseBox.setOwner(this);
-    BroadPhaseBox.func_00123098(Unknown6E0);
+    BroadPhaseBox.setBox(Unknown6E0);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&BroadPhaseBox);
 }
 #endif
@@ -1707,7 +1707,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         RiderAnim.reset();
     }
     IsRidingFakie = Entry->IsGoofy;
-    RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
+    RiderAnim.setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
     RiderAnim.setIsFlipped(IsRidingFakie);
     if (flag) {
         setMotionState(MS_Static);
@@ -1716,7 +1716,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         setMotionState(MS_Air);
         setControlState(CS_NaturalAir);
         RiderAnim.play(kAID_J_AIRT2S, 0, PLAY_FROM_START);
-        AirPredictor.func_00123B10();
+        AirPredictor.startLaunchIntoAir();
         Unknown1E8 = 3;
     } else {
         updateGround();
@@ -1733,7 +1733,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Unknown5AE0->cBoarderRender::Unknown020.clear();
     Unknown5AE0->cPrewindControl::setUnknown08(0);
     Unknown5AE0->cBoarderRender::Unknown200.clear();
-    func_00122D70();
+    endHighlight();
     if (flag && Model.Loaded) {
         func_00129628();
     }
@@ -1833,7 +1833,7 @@ static inline int clamp(int x, int low, int high)
 }
 
 // Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
-// cAIWorld::requestCellsAround has the first in line too.
+// cAIWorld::requestGroupsAround has the first in line too.
 static inline int getCell(const cCourseRefMan& man, int x, int y)
 {
     x = clamp(x, 0, man.Table->TGroupWidth - 1);
@@ -1912,10 +1912,10 @@ float cBoarder::getMass()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC17tAIUnknownWipeOut);
+INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC12tCollideInfo);
 #ifdef SKIP_ASM
 // Starts a wipe-out: the unbanked trick points are lost.
-void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
+void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
 {
     cRiderMetrix* tricks = &RiderMetrix;
     float value = tricks->getCurTrickPower();
@@ -1927,8 +1927,8 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
     Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
-    func_00122D90(2);
-    func_00122D80(~wipeOut.Velocity);
+    beginHighlight(kHighlight_Wipeout);
+    setWipeoutScore(~wipeOut.Reflect);
     tricks->CurTrickAirTicks = -1;
 }
 #endif
@@ -1967,7 +1967,7 @@ void cBoarder::doFinishEvent()
         FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
         if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
             FinishTime == 0) {
-            RiderMetrix.Unknown0C = 1;
+            RiderMetrix.ScoreIsZero = 1;
         }
         if (ViewIndex >= 0) {
             cGame* game = cAppMan::TheAppMan->Game;
@@ -2017,13 +2017,13 @@ void cBoarder::getAirTurn(t4Vector& axis, float& angle)
             sine = 0.99999f;
         }
         if (forward * direction < 0.0f) {
-            between = 3.1415927f - EA::Math::fASin(sine);
+            between = EA::Math::kPi - EA::Math::fASin(sine);
         } else {
             between = EA::Math::fASin(sine);
         }
         rotation.prerotate(turn, between);
     } else if (forward * direction < 0.0f) {
-        rotation.prerotate(up, 3.1415927f);
+        rotation.prerotate(up, EA::Math::kPi);
     }
     rotation = multiply(Rotation.invert(), rotation);
     rotation.getAngleAxis(angle, axis);
@@ -2031,10 +2031,10 @@ void cBoarder::getAirTurn(t4Vector& axis, float& angle)
         float otherAngle;
         t4Vector otherAxis;
         if (sine > 0.0001f) {
-            between -= 3.1415927f;
+            between -= EA::Math::kPi;
             other.prerotate(turn, between);
         } else if (forward * direction > 0.0f) {
-            other.prerotate(up, 3.1415927f);
+            other.prerotate(up, EA::Math::kPi);
         }
         other = multiply(Rotation.invert(), other);
         other.getAngleAxis(otherAngle, otherAxis);
@@ -2091,11 +2091,11 @@ void cBoarder::flagEventPathCheckpoint(int amount)
             }
         }
         float value = amount;
-        RiderMetrix.func_00155C60(1, value);
+        RiderMetrix.evCheckpoint(1, value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
-        RiderMetrix.func_00155C60(0, points);
+        RiderMetrix.evCheckpoint(0, points);
     }
     gpBXAudio->SayCheckpoint(this);
 }
@@ -2457,25 +2457,25 @@ bool cBoarder::func_0011F430()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F440__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setBoardSoundsMuted__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::func_0011F440(int value)
+void cBoarder::setBoardSoundsMuted(int value)
 {
-    if (Unknown5AE4 != value) {
-        Unknown5AE4 = value;
+    if (BoardSoundsMuted != value) {
+        BoardSoundsMuted = value;
         if (!value) {
-            Unknown5AF0 = 5;
+            BoardSoundSteps = 5;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F468__8cBoarder);
+INCLUDE_ASM("ai/boarder", takeBoardSoundStep__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011F468()
+int cBoarder::takeBoardSoundStep()
 {
-    if (Unknown5AF0 > 0) {
-        return Unknown5AF0--;
+    if (BoardSoundSteps > 0) {
+        return BoardSoundSteps--;
     }
     return 0;
 }
@@ -2725,29 +2725,29 @@ INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", mixByte__8cBoarderffUc);
 
-INCLUDE_ASM("ai/boarder", func_00122D38__8cBoarder);
+INCLUDE_ASM("ai/boarder", getWipeoutSlideVol__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D40__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setWipeoutSlideVol__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00122D48__8cBoarder);
+INCLUDE_ASM("ai/boarder", getWipeoutSlideHandle__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D50__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setWipeoutSlideHandle__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00122D58__8cBoarder);
+INCLUDE_ASM("ai/boarder", getBoardSoundsMuted__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D60__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D68__8cBoarder);
+INCLUDE_ASM("ai/boarder", clearHighlights__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D70__8cBoarder);
+INCLUDE_ASM("ai/boarder", endHighlight__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D78__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D80__8cBoarderf);
+INCLUDE_ASM("ai/boarder", setWipeoutScore__8cBoarderf);
 
-INCLUDE_ASM("ai/boarder", func_00122D88__8cBoarderf);
+INCLUDE_ASM("ai/boarder", setTrickScore__8cBoarderf);
 
-INCLUDE_ASM("ai/boarder", func_00122D90__8cBoarderi);
+INCLUDE_ASM("ai/boarder", beginHighlight__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", func_00122D98__8cBoarderRC8t4Vector);
 
@@ -2803,9 +2803,9 @@ INCLUDE_RODATA("ai/boarder", D_00367C60);
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
-INCLUDE_ASM("ai/boarder", func_00123060__13cBoarderModelii);
+INCLUDE_ASM("ai/boarder", createBanks__13cBoarderModelii);
 
-INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
+INCLUDE_ASM("ai/boarder", setBox__14cBroadPhaseBoxP6t4vect);
 
 INCLUDE_ASM("ai/boarder", _$_12cRiderMetrix);
 

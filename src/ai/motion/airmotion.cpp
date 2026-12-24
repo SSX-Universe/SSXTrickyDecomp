@@ -16,7 +16,7 @@ INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotioni);
 #ifdef SKIP_ASM
 void cAirMotion::gainFocus(int previous)
 {
-    AirPredictor.func_00123B10();
+    AirPredictor.startLaunchIntoAir();
     cBoarder* rider = this;
     rider->Unknown1E4 = 0x1A;
     rider->Unknown1E8 = 0;
@@ -54,7 +54,7 @@ void cAirMotion::resolve()
     int inAir = 1;
     float closing = 0.0f;
     const t4Vector& up = RiderMatrix.getZAxis();
-    t4Vector offset(-Model.Skeletons[Model.PartSkeletons[0]].getUnknown108(), 1.0f);
+    t4Vector offset(-Model.Skeletons[Model.PartSkeletons[0]].getMiddle(), 1.0f);
     t4Vector base = RiderMatrix * offset;
     t4Vector start = base + -100.0f * up;
     t4Vector end = base + 200.0f * up;
@@ -73,7 +73,7 @@ void cAirMotion::resolve()
             fSinCos(FlipAngle * -0.5f, &sine, &cosine);
             lean *= tquat(cosine, sine, 0.0f, 0.0f);
             turned *= lean;
-            t4Vector foot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z, 0.0f);
+            t4Vector foot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getMiddle().Vector.Z, 0.0f);
             t4Vector offset = turned.xform(lean.invxform(foot) - foot);
             Position += offset;
             bool free = updateGround();
@@ -122,11 +122,11 @@ void cAirMotion::resolve()
                     }
                     Velocity -= closing * info.Inorm;
                 } else {
-                    tAIUnknownWipeOut wipeOut;
-                    wipeOut.Unknown00 = info.Ipos;
-                    wipeOut.Unknown10 = !Velocity;
-                    wipeOut.Velocity = info.Inorm;
-                    wipeOut.Unknown30 = closing;
+                    tCollideInfo wipeOut;
+                    wipeOut.Pos = info.Ipos;
+                    wipeOut.Direct = !Velocity;
+                    wipeOut.Reflect = info.Inorm;
+                    wipeOut.Vel = closing;
                     rumbleOnHit(info.Ipos, Velocity, info.Inorm);
                     flagEventWipeout(wipeOut);
                     flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
@@ -164,7 +164,7 @@ void cAirMotion::resolve()
             flagEventBoostPowerUp(points);
             float levels[10] = { 0.75f, 0.68f, 0.6f, 0.55f, 0.5f, 0.45f, 0.4f, 0.35f, 0.3f, 0.25f };
             if (RiderMetrix.Totals.NumUberTricks > tricks) {
-                func_00122D88(2.0f);
+                setTrickScore(2.0f);
                 scheduleGoodReaction(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
                     SayUberTrick(gpBXAudio, this);
@@ -177,16 +177,16 @@ void cAirMotion::resolve()
             gpBXAudio->Land(this, points);
         } else {
             LastLandSpeed = -closing;
-            tAIUnknownWipeOut wipeOut;
-            wipeOut.Unknown00 = info.Ipos;
-            wipeOut.Unknown10 = !Velocity;
-            wipeOut.Velocity = info.Inorm;
-            wipeOut.Unknown30 = closing;
+            tCollideInfo wipeOut;
+            wipeOut.Pos = info.Ipos;
+            wipeOut.Direct = !Velocity;
+            wipeOut.Reflect = info.Inorm;
+            wipeOut.Vel = closing;
             rumbleOnHit(info.Ipos, Velocity, info.Inorm);
             flagEventWipeout(wipeOut);
             flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
         }
-        func_00122D70();
+        endHighlight();
     }
 }
 #endif
@@ -201,7 +201,7 @@ INCLUDE_ASM("ai/motion/airmotion", playLandAnim__10cAirMotionfff);
 // Starts the landing: picks the animation by how far the rider is turned and leans, and how fast he falls.
 void cAirMotion::playLandAnim(float turn, float lean, float fall)
 {
-    bool backwards = 1.5707964f < EA::Math::fAbs(turn);
+    bool backwards = EA::Math::kPi / 2.0f < EA::Math::fAbs(turn);
     bool leaning = lean < -0.7853982f;
     bool hard = fall < -2777.1052f;
     setMotionState(MS_Ground);
@@ -216,11 +216,11 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
     } else if (BoardKind == kBoard_Alpine) {
         if (backwards) {
             IsRidingFakie = !IsRidingFakie;
-            float direction = IsRidingFakie ? 3.1415927f : 0.0f;
+            float direction = IsRidingFakie ? EA::Math::kPi : 0.0f;
             cBoarderAnim* animation = &RiderAnim;
             animation->HeadingOffset = minradian(direction);
-            rotateOrientation(Up, 3.1415927f);
-            RiderAnim.changeHeadingOffset(-3.1415927f);
+            rotateOrientation(Up, EA::Math::kPi);
+            RiderAnim.changeHeadingOffset(-EA::Math::kPi);
             SlipDir = -SlipDir;
             DigDir = -DigDir;
             if (IsRidingFakie != Entry->IsGoofy) {

@@ -9,10 +9,9 @@
 #include "ai/trickname.h"
 #include "filesys_internal.h"
 
-// Descriptive name: The path "data/tutorial/trickdef.dat".
-extern char kTrickDefFilename[]; // data/tutorial/trickdef.dat
-// Descriptive name: Set while the trick definition file is loaded.
-extern int gTrickDefLoaded;    // whether it is loaded
+// Descriptive names, in all of this file. The tricks of the riders' trick books, which the tutorial teaches.
+extern char kTrickDefFilename[];
+extern int gTrickDefLoaded;
 
 #endif
 
@@ -35,33 +34,30 @@ void unloadTrickDefs()
 
 INCLUDE_ASM("ai/trickdefs", setTrickDef__FiiRC10tTrickKeys);
 #ifdef SKIP_ASM
-// Changes a trick and saves the file.
-// Descriptive name: changes a trick of the tutorial's trick file and saves the file.
-void setTrickDef(int page, int index, const tTrickKeys& trick)
+// Changes a trick and saves the file. Nothing calls it or getTrickDefToEdit: they are left from an editor.
+void setTrickDef(int rider, int trick, const tTrickKeys& keys)
 {
-    gTrickKeys[page][index] = trick;
+    gTrickKeys[rider][trick] = keys;
     FILE_save(kTrickDefFilename, reinterpret_cast<const char*>(gTrickKeys), sizeof(gTrickKeys));
 }
 #endif
 
 INCLUDE_ASM("ai/trickdefs", getTrickDef__Fii);
 #ifdef SKIP_ASM
-const tTrickKeys* getTrickDef(int page, int index)
+const tTrickKeys* getTrickDef(int rider, int trick)
 {
-    return &gTrickKeys[page][index];
+    return &gTrickKeys[rider][trick];
 }
 #endif
 
 INCLUDE_ASM("ai/trickdefs", getTrickDefToEdit__Fii);
 #ifdef SKIP_ASM
-// Descriptive name: a trick of the tutorial's trick file, to change.
-tTrickKeys* getTrickDefToEdit(int page, int index)
+tTrickKeys* getTrickDefToEdit(int rider, int trick)
 {
-    return &gTrickKeys[page][index];
+    return &gTrickKeys[rider][trick];
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// They stand after the functions, so that the file's start function is named after a function.
 char kTrickDefFilename[] = "data/tutorial/trickdef.dat";
-int gTrickDefLoaded = 0; // whether it is loaded
+int gTrickDefLoaded = 0;

@@ -66,11 +66,11 @@ void cTextBlock::draw(int count, int cursor)
             if (cursor) {
                 cCursorTextPrinter text;
                 text.setFont(Font);
-                text.drawTypedWithCursor(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
+                text.drawTypedWithCursor(TEXT_LEFT, TextScale, x, y, Lines[i], n, HasShadow, 1);
             } else {
                 cTextPrinter text;
                 text.setFont(Font);
-                text.drawTyped(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
+                text.drawTyped(TEXT_LEFT, TextScale, x, y, Lines[i], n, HasShadow, 1);
             }
             if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
@@ -416,8 +416,8 @@ INCLUDE_ASM("ui/textblock", func_001966E8__9c2DRenderffff);
 
 // Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
 unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
-// Descriptive name: The character that starts a line the scrolling text leaves empty.
-unsigned short kBlankLineMark[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
+// Descriptive name: the character that starts a line the scrolling text leaves empty.
+unsigned short kBlankLineMark[] = { '-', 0 };
 unsigned short kWideSpace[] = { ' ', 0 };
 // Descriptive name: a backslash as a wide string; nothing refers to it.
 unsigned short kWideBackslash[] = { '\\', 0 };

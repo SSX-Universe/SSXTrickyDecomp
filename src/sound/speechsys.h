@@ -43,8 +43,8 @@ public:
     void SPEECH_Init(); // starts the speech library and gives it its bank memory
     // Descriptive name: Deletes the speech channels and frees the bank memory.
     void SPEECH_Deinit();
-    // Descriptive name: Loads the settings of a speech channel.
-    void SPEECH_LoadConfig(int index, const char* section); // loads another section into the channel's instance
+    // Descriptive name: loads the settings of a speech channel.
+    void SPEECH_LoadConfig(int index, const char* section);
     // Descriptive name: Finds a speech sample's bank in the channels and queues the sample.
     int SPEECH_FindBank(tSpeechSample* sample);
     // Descriptive name: turns a channel's timing against the other stream on or off.
@@ -57,10 +57,10 @@ public:
     void SPEECH_ClearRequests(int index);
     // Descriptive name: Clears the channel's four requests, then purges its speech instance.
     void ClearAndPurge(int index);
-    // Descriptive name: Tells whether a speech channel is playing.
-    int SPEECH_IsPlaying(int index); // whether the channel is playing
-    // Descriptive name: Returns the stream of a speech channel.
-    int SPEECH_GetStreamHandle(int index); // the channel's stream, or -1
+    // Descriptive name: tells whether a speech channel is playing.
+    int SPEECH_IsPlaying(int index);
+    // Descriptive name: the stream of a speech channel, or -1.
+    int SPEECH_GetStreamHandle(int index);
     // Descriptive name: Tells whether a speech channel has room for the next sample.
     int SPEECH_IsReady(int index);
     // Descriptive name: Updates the two speech channels.
@@ -93,8 +93,8 @@ public:
     ~cSpeechInstance();
     // Descriptive name: Tells whether the channel has room for the next speech sample.
     int IsReady();
-    // Descriptive name: Finds the bank of a speech sample and queues the sample.
-    int FindBank(tSpeechSample* sample); // plays the sample, or times it against the other stream (unnamed)
+    // Descriptive name: finds the bank of a speech sample and queues the sample, or times it against the other stream.
+    int FindBank(tSpeechSample* sample);
     // Descriptive name: Plays the channel's next speech when it is ready.
     void Update(int value);
     void AddBank(const char* name, void* data);

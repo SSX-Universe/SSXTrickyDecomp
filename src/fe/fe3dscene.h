@@ -135,12 +135,12 @@ public:
     cFE3D(int firstTime);
     virtual ~cFE3D();
     virtual void Init();
-    virtual int unknownSlot2();
+    virtual int loseFocus();
     // Descriptive name: Returns the number of players in the front end.
     char getNumPlayers() { return NumPlayers; }
     virtual void gainFocus();
-    virtual void unknownSlot5();
-    virtual int unknownSlot6();
+    virtual void update();
+    virtual int render();
 
     // Descriptive name: which of four animations the chosen character plays next.
     char getNextAnimVariant();
@@ -168,7 +168,7 @@ public:
     void startLeaving() { Leaving = 1; }
     // Descriptive name: whether the front end is about to end.
     char isLeaving() { return Leaving; }
-    virtual int unknownSlot3() { return Running; }
+    virtual int isRunning() { return Running; }
     // Descriptive names: where a character stands, seen from the middle of the circle they stand in.
     void setCharacterOffset(const t4Vector& offset) { CharacterOffset = offset; }
     t4Vector* getCharacterOffset() { return &CharacterOffset; }

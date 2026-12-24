@@ -31,6 +31,8 @@ enum tCamCueType {
     kCue_Narrate = 0x21,
     kCue_StopNarrator = 0x22,
     kCue_ScriptByNumber = 0x25,
+    kCue_PauseGame = 0x26, // only the cameras go on
+    kCue_ResumeGame = 0x27,
     kCue_WaitForNarrator = 0x28,
     kCue_SayNoRelations = 0x29,
     kCue_SayFriends = 0x2A,

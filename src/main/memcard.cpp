@@ -41,10 +41,10 @@ cMCOverlayManager::cMCOverlayManager()
     mStackDepth = 0;
     mDisplayWaitTicks = 0;
     mDelete = false;
-    Unknown10 = 0;
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
+    mCanSaveTo = 0;
+    mCanLoadFrom = 0;
+    mCanDelete = 0;
+    mCanCancel = 0;
     mSize = 0;
     mLoadedSize = 0;
     mSavedSize = 0;
@@ -53,7 +53,7 @@ cMCOverlayManager::cMCOverlayManager()
     mWrapItems = 0;
     mFlash = 1.0f;
     mFlashStep = 0.01667f;
-    Unknown218 = -1;
+    mNumDevices = -1;
     MEM_fill(mDevices, 0, sizeof(mDevices));
     mSelectedDevice = 0;
     mCurrCheckDevice = 0;
@@ -86,13 +86,13 @@ void cMCOverlayManager::readSetFileType(int filetype)
     mSave = false;
     if (mFileType == kMCFileType_Replay) {
         mMaxFiles = 4;
-        mpMemCard->SetDataSize(0x80000);
+        mpMemCard->SetDataSize(kReplayFileSize);
         getProductCode(prefix, 16);
         copyReplayFileName(replayName, 8);
         sprintf(mMatch, "%s-%s*", prefix, replayName);
     } else {
         mMaxFiles = 1;
-        mpMemCard->SetDataSize(0x27D4);
+        mpMemCard->SetDataSize(sizeof(tGameOptions));
         getProductCode(prefix, 16);
         copySettingsFileName(settingsName, 8);
         sprintf(mMatch, "%s-%s*", prefix, settingsName);
@@ -138,13 +138,13 @@ void cMCOverlayManager::writeSetFileType(int filetype)
     mSave = true;
     if (mFileType == kMCFileType_Replay) {
         mMaxFiles = 4;
-        mpMemCard->SetDataSize(0x80000);
+        mpMemCard->SetDataSize(kReplayFileSize);
         getProductCode(prefix, 16);
         copyReplayFileName(replayName, 8);
         sprintf(mMatch, "%s-%s*", prefix, replayName);
     } else {
         mMaxFiles = 1;
-        mpMemCard->SetDataSize(0x27D4);
+        mpMemCard->SetDataSize(sizeof(tGameOptions));
         getProductCode(prefix, 16);
         copySettingsFileName(settingsName, 8);
         sprintf(mMatch, "%s-%s*", prefix, settingsName);
@@ -405,24 +405,24 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
         func_001D3A78();
         return;
     }
-    Unknown10 = 0;
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
+    mCanSaveTo = 0;
+    mCanLoadFrom = 0;
+    mCanDelete = 0;
+    mCanCancel = 0;
     if (mpMemCard->IsBusy() || (mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed &&
-                                 mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed)) {
+                                mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed)) {
         mpMemCard->Update();
         if (mState == kMCOverlay_Save || mState == kMCOverlay_Load) {
-            Unknown1C = 1;
-            Unknown10 = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
-                        !mpMemCard->IsFileSlotDisabled(mFileCursor);
-            Unknown14 = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
-                        mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
-                        !mpMemCard->IsFileSlotDisabled(mFileCursor);
+            mCanCancel = 1;
+            mCanSaveTo = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                         !mpMemCard->IsFileSlotDisabled(mFileCursor);
+            mCanLoadFrom = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+                            mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                            !mpMemCard->IsFileSlotDisabled(mFileCursor);
             if (mState == kMCOverlay_Load) {
-                Unknown18 = 0;
+                mCanDelete = 0;
             } else {
-                Unknown18 = mpMemCard->HasFileName(mFileCursor);
+                mCanDelete = mpMemCard->HasFileName(mFileCursor);
             }
         }
         if (mpMemCard->CardChanged()) {
@@ -435,8 +435,9 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
         mCheckDeviceTicks = 5;
     }
     if (mState == kMCOverlay_Save || mState == kMCOverlay_Load || mState == kMCOverlay_NoCardsError ||
-        mState == kMCOverlay_NoFreeBlocks || mState == kMCOverlay_DeleteConfirm || mState == kMCOverlay_OverwriteConfirm ||
-        mState == kMCOverlay_FormatConfirm || mState == kMCOverlay_DeleteFailed) {
+        mState == kMCOverlay_NoFreeBlocks || mState == kMCOverlay_DeleteConfirm ||
+        mState == kMCOverlay_OverwriteConfirm || mState == kMCOverlay_FormatConfirm ||
+        mState == kMCOverlay_DeleteFailed) {
         mCheckDeviceTicks--;
         if (!mCheckCard && mCheckDeviceTicks <= 0) {
             mpMemCard->CheckDevice(mSelectedDevice);
@@ -909,7 +910,7 @@ INCLUDE_ASM("main/memcard", UpdateFormatFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateFormatFailed()
 {
-    if (getInput() & 0x880) {
+    if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         SetState(kMCOverlay_CheckCardsWait);
     }
@@ -924,7 +925,7 @@ void cMCOverlayManager::UpdateSaveFailed()
         gSaveFailedPressed = 0;
         mpMemCard->CleanUp();
         SetState(kMCOverlay_ReadingCard);
-    } else if (getInput() & 0x880) {
+    } else if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gSaveFailedPressed = 1;
     }
@@ -940,7 +941,7 @@ void cMCOverlayManager::UpdateSaveTooBig()
         mpMemCard->CleanUp();
         SetState(kMCOverlay_Save);
     }
-    if (getInput() & 0x880) {
+    if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gSaveTooBigPressed = 1;
     }
@@ -1092,7 +1093,7 @@ void cMCOverlayManager::UpdateSave()
             gSavePressed = 0;
             mFlash = 1.0f;
             mFlashStep = 0.01667f;
-            if (Unknown10) {
+            if (mCanSaveTo) {
                 if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
                     if (!mpMemCard->HasFileName(mFileCursor) &&
                         mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
@@ -1112,7 +1113,7 @@ void cMCOverlayManager::UpdateSave()
             }
         } else if (gSaveDeletePressed) {
             gSaveDeletePressed = 0;
-            if (Unknown18) {
+            if (mCanDelete) {
                 mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
                 SetState(kMCOverlay_DeleteConfirm);
                 return;
@@ -1180,7 +1181,7 @@ void cMCOverlayManager::UpdateLoadFailed()
         gLoadFailedPressed = 0;
         mpMemCard->CleanUp();
         SetState(kMCOverlay_ReadingCard);
-    } else if (getInput() & 0x880) {
+    } else if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gLoadFailedPressed = 1;
     }
@@ -1284,13 +1285,13 @@ void cMCOverlayManager::UpdateLoad()
         }
         if (gLoadPressed) {
             gLoadPressed = 0;
-            if (Unknown14) {
+            if (mCanLoadFrom) {
                 SetState(kMCOverlay_LoadStart);
                 return;
             }
         } else if (gLoadDeletePressed) {
             gLoadDeletePressed = 0;
-            if (Unknown18) {
+            if (mCanDelete) {
                 mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
                 SetState(kMCOverlay_DeleteConfirm);
                 return;
@@ -1393,7 +1394,7 @@ void cMCOverlayManager::UpdateDeleteFailed()
     if (!mpMemCard->IsBusy() && gDeleteFailedPressed) {
         gDeleteFailedPressed = 0;
         SetState(kMCOverlay_ReadingCard);
-    } else if (getInput() & 0x880) {
+    } else if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gDeleteFailedPressed = 1;
     }
@@ -1427,7 +1428,7 @@ INCLUDE_ASM("main/memcard", UpdateDeleteDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateDeleteDone()
 {
-    if (getInput() & 0x880) {
+    if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         SetState(kMCOverlay_ReadingCard);
     }
@@ -1561,11 +1562,11 @@ void cMCOverlayManager::SettingsWriteStart()
     gGameData.takeSoundOptions();
     gGameData.getOptions()->Checksum = 0;
     gGameData.getOptions()->Unknown27D0 = 0x12300003;
-    gGameData.getOptions()->Checksum = MEM_checksum(gGameData.getOptions(), 0x27D4);
+    gGameData.getOptions()->Checksum = MEM_checksum(gGameData.getOptions(), sizeof(tGameOptions));
     copySettingsFileName(settingsName, 0x41);
     getProductCode(prefix, 16);
     sprintf(fileName, "%s-%s%04d", prefix, settingsName, 1);
-    WriteFile(fileName, reinterpret_cast<char*>(gGameData.getOptions()), 0x27D4);
+    WriteFile(fileName, reinterpret_cast<char*>(gGameData.getOptions()), sizeof(tGameOptions));
 }
 #endif
 
@@ -1610,7 +1611,7 @@ INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::OnHighlightNextDevice()
 {
-    if (mSelectedDevice < Unknown218 - 1) {
+    if (mSelectedDevice < mNumDevices - 1) {
         mSelectedDevice++;
     } else if (mWrapItems) {
         mSelectedDevice = 0;
@@ -1625,7 +1626,7 @@ void cMCOverlayManager::OnHighlightPrevDevice()
     if (mSelectedDevice > 0) {
         mSelectedDevice--;
     } else if (mWrapItems) {
-        mSelectedDevice = Unknown218 - 1;
+        mSelectedDevice = mNumDevices - 1;
     }
 }
 #endif

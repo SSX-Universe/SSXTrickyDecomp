@@ -41,13 +41,13 @@ extern float gPASpchScaling;
 extern float gJukeboxScaling;
 // Descriptive name: Scales the volume that the sound settings call uber.
 extern float gUberScaling;
-// Descriptive name: The path of the sound levels' .INF file.
-extern const char* kpAudioConfigFilename; // paths of sound .INF files
+// Descriptive name: the path of the sound levels' .INF file.
+extern const char* kpAudioConfigFilename;
 extern const char* kpSoundBankConfigFilename;
 // Descriptive name: Set while the wind of a long jump fades the music.
 extern int gWindFadesMusic;
-// Descriptive name: The application tick of the last punch sound.
-extern int gLastPunchSoundTick; // the app's tick (TimerTick) of the last punch sound
+// Descriptive name: the application tick of the last punch sound.
+extern int gLastPunchSoundTick;
 // Descriptive name: The level the music goes down to during the introduction.
 extern float gIntroDuckLevel;
 // The board sound's language, as data/config/snow.inf explains it: a small assembler with one value and a stack.
@@ -71,10 +71,10 @@ enum tSoundSurface {
 // unnamed
 tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
-// Descriptive name: the size of the rider's speed along his slip direction, as a whole number.
-int GetSlipSpeed(cBoarder* rider); // unnamed: defined below
+// Descriptive name: the size of the rider's speed along their slip direction, as a whole number.
+int GetSlipSpeed(cBoarder* rider);
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
-void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch); // unnamed
+void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch);
 
 // Two inline functions that are no members: the unit would have a copy of an inline member, and retail has none.
 // Descriptive name: frees the sound programs of the boards.
@@ -192,8 +192,8 @@ void SSXAUDIO_DeInit()
 
 INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the jukebox's .INF file.
-extern const char* kpJukeboxConfigFilename; // the volume scale factors' .INF file
+// Descriptive name: the path of the jukebox's .INF file.
+extern const char* kpJukeboxConfigFilename;
 
 cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cController(MaxBanks, numStreams, audioMode),
@@ -215,8 +215,8 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
       TunnelSoundRequested(0),
       TunnelSoundHandle(-1),
       PointsCountHandle(0),
-      Unknown7430(0),
-      Unknown7434(0),
+      CharacterMoveHandle(0),
+      FrontEndMoveHandle(0),
       PanelSoundHandle(0),
       mDuckStream(SOUND_STREAM_NONE),
       mDuckScale(1.0f),
@@ -772,6 +772,19 @@ int cBXAudio::GetClosestCamera(const cBoarder* rider)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive names: the sounds that the board's bank has for each surface, one after another.
+enum tBoardSound {
+    kBoardSound_PlayerLand = 1,
+    kBoardSound_Lift = 2,
+    kBoardSound_Carve = 3,
+    kBoardSound_PlayerGlide = 4,
+    kBoardSound_AILand = 5,
+    kBoardSound_AIGlide = 6,
+    kBoardSoundsPerSurface = 8
+};
+#endif
+
 INCLUDE_ASM("sound/bxaudio", BeginChatter__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BeginChatter(cBoarder* rider)
@@ -796,7 +809,7 @@ INCLUDE_ASM("sound/bxaudio", BeginGlide__8cBXAudioP8cBoarderi);
 void cBXAudio::BeginGlide(cBoarder* rider, int surface)
 {
     if (rider->Driver == kDriver_Player) {
-        SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 4);
+        SFX_Begin(SOUND_BANK_BOARD, surface * kBoardSoundsPerSurface + kBoardSound_PlayerGlide);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
@@ -807,7 +820,7 @@ void cBXAudio::BeginGlide(cBoarder* rider, int surface)
         OPTS_Radius(40.0f, -1.0f);
         SFX_End();
     } else {
-        SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 6);
+        SFX_Begin(SOUND_BANK_BOARD, surface * kBoardSoundsPerSurface + kBoardSound_AIGlide);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
@@ -825,7 +838,7 @@ INCLUDE_ASM("sound/bxaudio", BeginCarve__8cBXAudioP8cBoarderi);
 void cBXAudio::BeginCarve(cBoarder* rider, int surface)
 {
     if (rider->Driver == kDriver_Player) {
-        SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 3);
+        SFX_Begin(SOUND_BANK_BOARD, surface * kBoardSoundsPerSurface + kBoardSound_Carve);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
@@ -857,10 +870,10 @@ void cBXAudio::BeginRiderSound(cBoarder* rider)
 {
     int state = rider->MotionState;
     int surface = Surface(rider);
-    rider->Unknown788 = state;
+    rider->SoundMotionState = state;
     rider->Unknown78C = state;
-    rider->Unknown790 = surface;
-    rider->Unknown794 = surface;
+    rider->GlideSurface = surface;
+    rider->CarveSurface = surface;
     BeginChatter(rider);
     BeginGlide(rider, surface);
     BeginCarve(rider, surface);
@@ -899,8 +912,8 @@ INCLUDE_RODATA("sound/bxaudio", D_0039EB60);
 
 INCLUDE_ASM("sound/bxaudio", LoadBoardPrograms__8cBXAudio);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the board sound programs' .inf file.
-extern const char* kpBoardSoundFilename; // the board sound programs' .INF file
+// Descriptive name: the path of the board sound programs' .inf file.
+extern const char* kpBoardSoundFilename;
 
 // Loads the programs of the glide, AI glide and carve sounds for each of the ten surfaces.
 void cBXAudio::LoadBoardPrograms()
@@ -943,8 +956,8 @@ void cBXAudio::LoadBoardPrograms()
 INCLUDE_ASM("sound/bxaudio", InGameLoad__8cBXAudio);
 #ifdef SKIP_ASM
 // 98.7%, see doc/problematic_functions.md
-// Descriptive name: SSX 3 (descriptive): kpCrowdConfigFilename at 0x004A3558.
-extern const char* kpCrowdConfigFilename; // paths of sound .INF files
+// Descriptive name: the path of the crowd sounds' .INF file, as SSX 3's kpCrowdConfigFilename.
+extern const char* kpCrowdConfigFilename;
 // Descriptive name: The path of the crowd chants' .INF file.
 extern const char* kpChantConfigFilename;
 
@@ -1411,13 +1424,13 @@ INCLUDE_ASM("sound/bxaudio", SetArcadeSFX__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::SetArcadeSFX(int value)
 {
-    func_00212278(value);
+    setArcadeSFXSetting(value);
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212278__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", setArcadeSFXSetting__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212278(int value)
+void cBXAudio::setArcadeSFXSetting(int value)
 {
     mArcadeSFX = static_cast<tArcadeSFX>(value);
 }
@@ -1455,9 +1468,9 @@ void func_002122F8()
 {
 }
 
-INCLUDE_ASM("sound/bxaudio", func_00212300__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayFrontEndSelect__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212300()
+void cBXAudio::PlayFrontEndSelect()
 {
     if (FrontEndPart >= MUSIC_DVD_CONTENT) {
         SFX_Play2D(SOUND_BANK_MAIN, 0x32);
@@ -1465,9 +1478,9 @@ void cBXAudio::func_00212300()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212348__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayFrontEndBack__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212348()
+void cBXAudio::PlayFrontEndBack()
 {
     SFX_Play2D(SOUND_BANK_MAIN, 0x30);
 }
@@ -1481,9 +1494,9 @@ void cBXAudio::func_00212378()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212388__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayFrontEndRefused__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212388()
+void cBXAudio::PlayFrontEndRefused()
 {
     SFX_Play2D(SOUND_BANK_MAIN, 0x31);
 }
@@ -1513,35 +1526,35 @@ void cBXAudio::func_002123F8()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212428__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayCharacterMove__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212428()
+void cBXAudio::PlayCharacterMove()
 {
     SNDSYS_entercritical();
-    int over = SNDover(Unknown7430) != 0;
+    int over = SNDover(CharacterMoveHandle) != 0;
     SNDSYS_leavecritical();
     if (!over) {
-        BANKMONITOR_StopHandle(Unknown7430, 0.0f, MONITOR_BANK);
+        BANKMONITOR_StopHandle(CharacterMoveHandle, 0.0f, MONITOR_BANK);
     }
     SFX_Begin(SOUND_BANK_MAIN, 0x10);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
-    Unknown7430 = SFX_End();
+    CharacterMoveHandle = SFX_End();
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212680__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayFrontEndMove__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212680()
+void cBXAudio::PlayFrontEndMove()
 {
     SNDSYS_entercritical();
-    int over = SNDover(Unknown7434) != 0;
+    int over = SNDover(FrontEndMoveHandle) != 0;
     SNDSYS_leavecritical();
     if (!over) {
-        BANKMONITOR_StopHandle(Unknown7434, 0.0f, MONITOR_BANK);
+        BANKMONITOR_StopHandle(FrontEndMoveHandle, 0.0f, MONITOR_BANK);
     }
     SFX_Begin(SOUND_BANK_MAIN, 0x11);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
-    Unknown7434 = SFX_End();
+    FrontEndMoveHandle = SFX_End();
 }
 #endif
 
@@ -1599,7 +1612,7 @@ void cBXAudio::PlayVolumeSample(int value)
         SFX_End();
         break;
     case keVolumeControl_SFX:
-        func_00212680();
+        PlayFrontEndMove();
         break;
     }
 }
@@ -1815,8 +1828,8 @@ void cBXAudio::EndPreraceAmbience()
 
 INCLUDE_ASM("sound/bxaudio", StartAmbience__8cBXAudioi);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the track ambience .inf file.
-extern const char* kpTrackAmbienceFilename; // the track ambience .INF file
+// Descriptive name: the path of the track ambience .inf file.
+extern const char* kpTrackAmbienceFilename;
 
 // Descriptive name: a letter in lower case.
 static inline char toLower(char c)
@@ -1933,7 +1946,7 @@ void cBXAudio::UpdateCrowdAnticipation(int viewport)
 {
     CROWD_StopAnticipate(viewport);
     cBoarder* rider = GetFocusRider(viewport);
-    if (rider->MotionState == MS_Air && rider->AirPredictor.getUnknown44() > 2.0f) {
+    if (rider->MotionState == MS_Air && rider->AirPredictor.getTotalAirTime() > 2.0f) {
         CROWD_StartAnticipate(viewport);
     }
 }
@@ -2186,21 +2199,21 @@ void cBXAudio::CollisionSound(cBoarder* rider, tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", PlayLandingSurface__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 #define BXAUDIO_CLAMP(value, low, high) SNDOPTS_FMAX(SNDOPTS_MIN(value, high), low)
 // Descriptive name: value of range, on a volume's scale of 0 to 127.
 #define BXAUDIO_SCALE(value, range) \
     BXAUDIO_CLAMP(EA::Math::floatToInt(static_cast<float>((value) * 127 / (range))), 0, 127)
 
-// The surface's sound for the player's landing (unnamed), louder the harder the board digs in.
-void cBXAudio::func_00216D58(cBoarder* rider)
+// Louder the harder the board digs in.
+void cBXAudio::PlayLandingSurface(cBoarder* rider)
 {
     if (rider->Driver != kDriver_Player) {
         return;
     }
     int vol = BXAUDIO_CLAMP(BXAUDIO_SCALE(GetSlipSpeed(rider), 1000), 64, 127);
-    SFX_Begin(SOUND_BANK_BOARD, Surface(rider) * 8 + 2);
+    SFX_Begin(SOUND_BANK_BOARD, Surface(rider) * kBoardSoundsPerSurface + kBoardSound_Lift);
     OPTS_Vol(vol);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&rider->Position);
@@ -2214,7 +2227,7 @@ INCLUDE_ASM("sound/bxaudio", Lift__8cBXAudioP8cBoarderi);
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
 void cBXAudio::Lift(cBoarder* rider, int a2)
 {
-    float airTime = rider->AirPredictor.getUnknown44();
+    float airTime = rider->AirPredictor.getTotalAirTime();
     if (airTime > 5.0f) {
         SayBigJump(rider, a2);
     }
@@ -2235,7 +2248,7 @@ void cBXAudio::Lift(cBoarder* rider, int a2)
         MUSIC_StartBeatMonitor(0);
     }
     int vol = BXAUDIO_CLAMP(BXAUDIO_SCALE(GetSlipSpeed(rider), 1000), 64, 127);
-    SFX_Begin(SOUND_BANK_BOARD, Surface(rider) * 8 + 2);
+    SFX_Begin(SOUND_BANK_BOARD, Surface(rider) * kBoardSoundsPerSurface + kBoardSound_Lift);
     OPTS_Vol(vol);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&rider->Position);
@@ -2281,9 +2294,9 @@ void cBXAudio::Land(cBoarder* rider, float speed)
     }
     int patch;
     if (rider->Driver == kDriver_Player) {
-        patch = Surface(rider) * 8 + 1;
+        patch = Surface(rider) * kBoardSoundsPerSurface + kBoardSound_PlayerLand;
     } else {
-        patch = Surface(rider) * 8 + 5;
+        patch = Surface(rider) * kBoardSoundsPerSurface + kBoardSound_AILand;
     }
     SFX_Begin(SOUND_BANK_BOARD, patch);
     OPTS_Vol(vol);
@@ -2319,11 +2332,11 @@ void cBXAudio::Wipeout(cBoarder* rider, float boost)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00218318__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", MuteBoardSounds__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_00218318(cBoarder* rider)
+void cBXAudio::MuteBoardSounds(cBoarder* rider)
 {
-    rider->func_0011F440(1);
+    rider->setBoardSoundsMuted(1);
 }
 #endif
 
@@ -2375,7 +2388,7 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
     if (vol < 0) {
         vol = 0;
     }
-    wipeout->Unknown5AEC = vol;
+    wipeout->WipeoutSlideVol = vol;
     SFX_Begin(SOUND_BANK_MAIN, 0x33);
     OPTS_Vol(vol);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -2399,7 +2412,7 @@ void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
     } else if (wipeout->Unknown08 > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
-        Inst->mBaseVol = wipeout->Unknown5AEC;
+        Inst->mBaseVol = wipeout->WipeoutSlideVol;
     }
 }
 #endif
@@ -2415,11 +2428,11 @@ void cBXAudio::WipeoutSlideEnd(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00218B68__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", UnmuteBoardSounds__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_00218B68(cBoarder* rider)
+void cBXAudio::UnmuteBoardSounds(cBoarder* rider)
 {
-    rider->func_0011F440(0);
+    rider->setBoardSoundsMuted(0);
 }
 #endif
 
@@ -3011,11 +3024,11 @@ void cBXAudio::HandleChatter(cBankMonitorInstance* Inst, float Time)
         vol = interpolateSoundCurve(5, speed);
         pitch = interpolateSoundCurve(6, speed);
     }
-    if (rider->Unknown5AE4 != 0) {
+    if (rider->BoardSoundsMuted != 0) {
         vol = 0;
         pitch = 0;
     }
-    int count = rider->func_0011F468();
+    int count = rider->takeBoardSoundStep();
     if (count > 0) {
         vol /= count;
     }
@@ -3030,8 +3043,8 @@ void cBXAudio::HandleGlide(cBankMonitorInstance* Inst, float Time)
 {
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int state = rider->MotionState;
-    if (state != rider->Unknown788) {
-        rider->Unknown788 = state;
+    if (state != rider->SoundMotionState) {
+        rider->SoundMotionState = state;
         if (state != 1) {
             MUSIC_StopBeatMonitor(0);
         }
@@ -3040,19 +3053,19 @@ void cBXAudio::HandleGlide(cBankMonitorInstance* Inst, float Time)
     int pitch = 0x40;
     if (state != 1) {
         int surface = Surface(rider);
-        if (surface != rider->Unknown790) {
-            rider->Unknown790 = surface;
+        if (surface != rider->GlideSurface) {
+            rider->GlideSurface = surface;
             Inst->Reset();
             BeginGlide(rider, surface);
         } else {
             RunBoardProgram(&GlidePrograms[surface], rider, &vol, &pitch);
         }
     }
-    if (rider->Unknown5AE4 != 0) {
+    if (rider->BoardSoundsMuted != 0) {
         vol = 0;
         pitch = 0;
     }
-    int count = rider->func_0011F468();
+    int count = rider->takeBoardSoundStep();
     if (count > 0) {
         vol /= count;
     }
@@ -3067,16 +3080,16 @@ void cBXAudio::HandleAIGlide(cBankMonitorInstance* Inst, float Time)
 {
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int state = rider->MotionState;
-    if (state != rider->Unknown788) {
-        rider->Unknown788 = state;
+    if (state != rider->SoundMotionState) {
+        rider->SoundMotionState = state;
     }
     int vol = 0;
     int pitch = 0x40;
     if (state < 4) {
         if (state >= 2) {
             int surface = Surface(rider);
-            if (surface != rider->Unknown790) {
-                rider->Unknown790 = surface;
+            if (surface != rider->GlideSurface) {
+                rider->GlideSurface = surface;
                 Inst->Reset();
                 BeginGlide(rider, Surface(rider));
             }
@@ -3097,19 +3110,19 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
     int pitch = 0x40;
     if (rider->MotionState != MS_Air) {
         int surface = Surface(rider);
-        if (surface != rider->Unknown794) {
-            rider->Unknown794 = surface;
+        if (surface != rider->CarveSurface) {
+            rider->CarveSurface = surface;
             Inst->Reset();
             BeginCarve(rider, Surface(rider));
         } else {
             RunBoardProgram(&CarvePrograms[Surface(rider)], rider, &vol, &pitch);
         }
     }
-    if (rider->Unknown5AE4 != 0) {
+    if (rider->BoardSoundsMuted != 0) {
         vol = 0;
         pitch = 0;
     }
-    int count = rider->func_0011F468();
+    int count = rider->takeBoardSoundStep();
     if (count > 0) {
         vol /= count;
     }
@@ -3120,14 +3133,14 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 
 INCLUDE_ASM("sound/bxaudio", UpdateJumpFade__8cBXAudio);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the wind faded the music in the last update.
-extern int gWindFadedMusic; // gWindFadesMusic as it was in the last update
+// Descriptive name: gWindFadesMusic as it was in the last update.
+extern int gWindFadedMusic;
 
 // Fades the music out, and the wind in, while the focused rider is on a long jump.
 void cBXAudio::UpdateJumpFade()
 {
     cBoarder* rider = GetFocusRider(-1);
-    float airTime = rider->MotionState == MS_Air ? rider->AirPredictor.getUnknown44() : 0.0f;
+    float airTime = rider->MotionState == MS_Air ? rider->AirPredictor.getTotalAirTime() : 0.0f;
     if (!BeatTracking) {
         BeatVolume = 0.0f;
     } else {
@@ -3584,9 +3597,9 @@ void cBXAudio::PlayCharacterTransition()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C8A8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayVenueTransition__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C8A8()
+void cBXAudio::PlayVenueTransition()
 {
     TransitionSoundHandle = SFX_Play2D(SOUND_BANK_MAIN, 2);
 }
@@ -3616,7 +3629,7 @@ INCLUDE_ASM("sound/bxaudio", PlayOptionsTransition__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayOptionsTransition()
 {
-    func_00212680();
+    PlayFrontEndMove();
     if (FrontEndPart == MUSIC_TITLE) {
         PanelOpenWanted = 1;
         PlayPanelOpen();
@@ -4008,7 +4021,7 @@ INCLUDE_ASM("sound/bxaudio", GetAudioUpdateState__8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", GetAudioMode__8cBXAudio);
 
-INCLUDE_ASM("sound/bxaudio", func_0021E688__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", getArcadeSFXSetting__8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", GetArcadeSFX__8cBXAudio);
 

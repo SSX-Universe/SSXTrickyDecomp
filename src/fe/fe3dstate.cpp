@@ -476,13 +476,13 @@ void cFE3DState::startClosingBack()
     case kFade_InAndOut:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
-        startFade(cAppMan::TheAppMan->Unknown72C, colour, 0.5f, 0.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, 3);
         break;
     }
     case kFade_Out:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
-        startFade(cAppMan::TheAppMan->Unknown72C, colour, 0.0f, 0.0f, 1.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, 3);
         break;
     }
     }
@@ -512,13 +512,13 @@ void cFE3DState::startClosingForward()
     case kFade_InAndOut:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
-        startFade(cAppMan::TheAppMan->Unknown72C, colour, 0.5f, 0.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, 3);
         break;
     }
     case kFade_Out:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
-        startFade(cAppMan::TheAppMan->Unknown72C, colour, 0.0f, 0.0f, 1.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, 3);
         break;
     }
     }
@@ -704,7 +704,7 @@ void cFE3DState::onUpdate()
                 scene->Camera->rushScript();
                 scene->Sound->stopTransitionSound();
                 tRGB colour(0.0f, 0.0f, 0.0f);
-                startFade(cAppMan::TheAppMan->Unknown72C, colour, 0.0f, 0.0f, 0.5f, 3);
+                startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 0.5f, 3);
             }
         }
     }

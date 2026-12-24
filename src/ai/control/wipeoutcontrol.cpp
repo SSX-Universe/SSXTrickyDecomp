@@ -9,7 +9,7 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeOutControli);
 #ifdef SKIP_ASM
 void cWipeOutControl::gainFocus(int previous)
 {
-    func_00122D70();
+    endHighlight();
 }
 #endif
 

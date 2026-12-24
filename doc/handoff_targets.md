@@ -592,7 +592,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/overlayman` | `isManagerActive__12cSaveOverlay` | 0x10 |
 | `ui/overlayman` | `setTitleText__12cSaveOverlayi` | 0x8 |
 | `ui/overlayman` | `hasMessage__C16cBackdropOverlay` | 0xc |
-| `ui/overlayman` | `func_001C0018__C14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `isShown__C14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `getOverlayPicture__14cScreenOverlayi` | 0x1c |
 | `ui/overlayman` | `isPerView__14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `isPerView__17cPopFinishOverlay` | 0x8 |

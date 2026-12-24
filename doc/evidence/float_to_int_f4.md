@@ -30,7 +30,7 @@ Not found: no $f4 site has 0.5/-0.5 and a compare before it. What does precede i
 
 ## 4. Functions with `cvt.w.s $f4`
 
-Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__12cRiderMetrixf and evCollectMultiplier__12cRiderMetrixf match; requestCellsAround__8cAIWorldRC6t4vect got lower.
+Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__12cRiderMetrixf and evCollectMultiplier__12cRiderMetrixf match; requestGroupsAround__8cAIWorldRC6t4vect got lower.
 
 Partials (20):
 
@@ -39,10 +39,10 @@ Partials (20):
 | _Unknown/tu_001551C0 | `getCurTrickPointsWithMult__12cRiderMetrix` | 1 | 79.8% |
 | _Unknown/tu_001551C0 | `getCurTrickPoints__12cRiderMetrix` | 1 | 78.5% |
 | _Unknown/tu_001551C0 | `addTimeBonus__12cRiderMetrixf` | 4 | 61.5% |
-| _Unknown/tu_001551C0 | `func_00155C60__12cRiderMetrixif` | 2 | 48.8% |
+| _Unknown/tu_001551C0 | `evCheckpoint__12cRiderMetrixif` | 2 | 48.8% |
 | _Unknown/tu_001551C0 | `evCollectMultiplier__12cRiderMetrixf` | 4 | 69.5% |
 | ai/ai | `OnUpdate__17cCountdownHandlerR3cAI` | 1 | 91.9% |
-| ai/aiworld | `requestCellsAround__8cAIWorldRC6t4vect` | 2 | 57.1% |
+| ai/aiworld | `requestGroupsAround__8cAIWorldRC6t4vect` | 2 | 57.1% |
 | ai/boarder | `updateGridCell__8cBoarder` | 2 | 35.9% |
 | object/railmannode | `__10cBoostNodeiiP15tInstanceRecordP14tMakeBoostData` | 1 | 35.6% |
 | object/railmannode | `__12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData` | 2 | 61.2% |
@@ -106,7 +106,7 @@ No C++ body yet (53):
 | snd/ps2/dtsencoder | `func_002D7F38` | 1 |
 | sound/bxaudio | `func_0020E730` | 1 |
 | sound/bxaudio | `func_0020EE58__8cBXAudioif` | 1 |
-| sound/bxaudio | `func_00216D58` | 16 |
+| sound/bxaudio | `PlayLandingSurface` | 16 |
 | sound/bxaudio | `Lift` | 16 |
 | sound/bxaudio | `GetSlipSpeed__FP8cBoarder` | 1 |
 | sound/bxaudio | `RunBoardProgram__FP10tBoardProgP8cBoarderPiT2` | 4 |

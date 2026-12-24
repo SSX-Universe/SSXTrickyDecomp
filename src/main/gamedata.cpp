@@ -1379,7 +1379,7 @@ INCLUDE_ASM("main/gamedata", setupSingle__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupSingle()
 {
-    Roster.HeatAndCourse = RIVAL_RACE_NONE;
+    Roster.HeatAndCourse = kHeat_None;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
             Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
@@ -1389,7 +1389,7 @@ void cGameData::setupSingle()
         }
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
     gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
@@ -1399,7 +1399,7 @@ INCLUDE_ASM("main/gamedata", setupPractice__9cGameData);
 // As setupSingle, but the rider starts with middling stats and the first board.
 void cGameData::setupPractice()
 {
-    Roster.HeatAndCourse = RIVAL_RACE_NONE;
+    Roster.HeatAndCourse = kHeat_None;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
             Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
@@ -1418,7 +1418,7 @@ void cGameData::setupPractice()
     }
     Roster.Count = 1;
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
     gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
@@ -1431,7 +1431,7 @@ void cGameData::setupRandomRoster()
     int riders[RIDER_COUNT];
     int keys[RIDER_COUNT];
     int i;
-    Roster.HeatAndCourse = RIVAL_RACE_NONE;
+    Roster.HeatAndCourse = kHeat_None;
     Roster.Count = 6;
     for (i = 0; i < RIDER_COUNT; i++) {
         riders[i] = i;
@@ -1442,7 +1442,7 @@ void cGameData::setupRandomRoster()
         setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
     gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
@@ -1455,7 +1455,7 @@ void cGameData::setupComputers()
     int riders[RIDER_COUNT];
     int keys[RIDER_COUNT];
     int i;
-    Roster.HeatAndCourse = RIVAL_RACE_NONE;
+    Roster.HeatAndCourse = kHeat_None;
     Roster.Count = Options.Settings.MaxBoarders;
     for (i = 0; i < RIDER_COUNT; i++) {
         riders[i] = i;
@@ -1466,7 +1466,7 @@ void cGameData::setupComputers()
         setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
     gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
-    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRace(Roster.Entries[0].Rider, Roster.Course, Roster.Mode, kHeat_None);
     gRaceOpening.chooseForRoster(&Roster);
 }
 #endif
@@ -1481,7 +1481,7 @@ void cGameData::setupRace()
     tRiderProgress* progress = 0;
     int used = 0;
     int count = 0;
-    Roster.HeatAndCourse = RIVAL_RACE_NONE;
+    Roster.HeatAndCourse = kHeat_None;
     for (int i = 0; i < 6; i++) {
         riders[i] = RIDER_COUNT;
         slots[i] = -1;
@@ -1500,7 +1500,7 @@ void cGameData::setupRace()
         used |= 1 << riders[0];
         count++;
     }
-    gRaceOpening.chooseForRace(riders[0], Roster.Course, Roster.Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRace(riders[0], Roster.Course, Roster.Mode, kHeat_None);
     tRaceRivals* rivals = gRaceOpening.getRivals();
     for (int i = 0; i < 5 && count != Roster.Count; i++) {
         if (rivals->Riders[i] != RIDER_COUNT && !((used >> rivals->Riders[i]) & 1)) {
@@ -1781,7 +1781,7 @@ INCLUDE_ASM("main/gamedata", allocReplayFile__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::allocReplayFile()
 {
-    ReplayFileSize = 0x80000;
-    ReplayFile = REAL__MEM_alloc("Replay load", 0x80000, 0x10);
+    ReplayFileSize = kReplayFileSize;
+    ReplayFile = REAL__MEM_alloc("Replay load", kReplayFileSize, 0x10);
 }
 #endif

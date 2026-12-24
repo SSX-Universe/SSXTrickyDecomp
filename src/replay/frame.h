@@ -4,6 +4,24 @@
 #include "common.h"
 #include "bx/bxobjnode.h"
 
+// Descriptive names: what a highlight shows.
+enum tHighlightType {
+    kHighlight_None = 0,
+    kHighlight_Trick = 1,
+    kHighlight_Wipeout = 2,
+};
+
+// Descriptive names: what the parts of a saved replay start with.
+enum tReplaySaveMark {
+    kSaveMark_FrameBlock = 0x11111111,
+    kSaveMark_Cache = 0x11111112,
+    kSaveMark_Frame = 0x11111113,
+    kSaveMark_Recorder = 0x11111114,
+    kSaveMark_Highlight = 0x11111115,
+};
+
+enum { kNoTick = 0xFFFFFFFF }; // descriptive name
+
 // One recorded replay frame, a node of the replay's doubly linked list (SSX 3's cReplayFrame, which is a
 // cReplayFramePtr with its list links after the block; Tricky's cBxReplayFrame has no vtable, so they start
 // at 0x10).
@@ -11,95 +29,89 @@ class cReplayFrame : public cBxReplayFrame {
 public:
     cReplayFrame()
     {
-        FrameEndTick = 0;
+        HoldCount = 0;
         FrameType = 0;
     }
     ~cReplayFrame() {}
-    // Reads a saved frame: its header, then its block (SSX 3's loadFrame).
+    // Reads a saved frame, its header, then its block, and moves the pointer past it (SSX 3's name).
     bool loadFrame(char** d);
+    // Empties the frame's block and fields (SSX 3's name).
+    void clearFrame();
+    unsigned int getFrameStartTick() const { return FrameStartTick; } // SSX 3's name
 
     /* 0x10 */ cReplayFrame* Next;
     /* 0x14 */ cReplayFrame* Prev;
-    /* 0x18 */ int FrameEndTick;
-    /* 0x1C */ int FrameType;
+    /* 0x18 */ int HoldCount; // descriptive name: how many highlights use the frame; it is kept while there are any
+    /* 0x1C */ int FrameType; // not 0 for a frame that is always kept
     /* 0x20 */ unsigned int FrameStartTick; // the tick the frame starts at
-
-    unsigned int getFrameStartTick() const { return FrameStartTick; } // SSX 3 has the same accessor
-
-    // Empties the frame's block and fields (SSX 3's cReplayFrame::clearFrame, older layout).
-    void clearFrame();
 };
 
-// A frame as the replay saves it: this header, then the block (unnamed; 0x18 bytes, SSX 3's tReplayFrameSave).
+// A frame as the replay saves it: this header, then the block (SSX 3's name). Size 0x18.
 struct tReplayFrameSave {
-    /* 0x00 */ int Marker;
+    /* 0x00 */ int Marker; // kSaveMark_Frame
     /* 0x04 */ int Size; // of the frame's block
     /* 0x08 */ unsigned int Tick; // the frame starts at
-    /* 0x0C */ int Unknown0C; // the frame's Unknown18
-    /* 0x10 */ int Unknown10; // the frame's Unknown1C
+    /* 0x0C */ int HoldCount;
+    /* 0x10 */ int FrameType;
     /* 0x14 */ tFramePtrSave Data;
 };
 
-// What a player's record is saved as, before its slots (0x18 bytes).
-// Descriptive name: What a highlight recorder is saved as.
+// Descriptive name: what a highlight recorder is saved as, before its highlights. Size 0x18.
 struct tHighlightRecorderSave {
-    /* 0x00 */ int Marker; // 0x11111114
+    /* 0x00 */ int Marker; // kSaveMark_Recorder
     /* 0x04 */ int Count;
-    /* 0x08 */ unsigned int Ticks[4]; // of each slot's frame
+    /* 0x08 */ unsigned int Ticks[4]; // where each highlight starts
 };
 
-// A slot as the replay saves it (0x20 bytes).
-// Descriptive name: What a highlight is saved as.
+// Descriptive name: what a highlight is saved as. Size 0x20.
 struct tHighlightSave {
-    /* 0x00 */ int Marker; // 0x11111115
-    /* 0x04 */ int Type;
-    /* 0x08 */ unsigned int Tick; // of the slot's frame, -1 for none
-    /* 0x0C */ int Unknown04;
-    /* 0x10 */ float Unknown0C;
-    /* 0x14 */ float Unknown10;
-    /* 0x18 */ int Index; // of the frame in the replay's list
+    /* 0x00 */ int Marker; // kSaveMark_Highlight
+    /* 0x04 */ int Type; // tHighlightType
+    /* 0x08 */ unsigned int Tick; // where it starts, kNoTick for none
+    /* 0x0C */ int Length;
+    /* 0x10 */ float TrickScore;
+    /* 0x14 */ float WipeoutScore;
+    /* 0x18 */ int Index; // of its first frame among the saved ones, -1 for none
     /* 0x1C */ int Player;
 };
 
-// A slot of the replay's per-player tables at 0x3DC8: it keeps a frame, a position in a run of
-// frames and two floats, and sits in a free list while unused (owner -1).
-// Descriptive name: A highlight of the replay: its first frame, its length and its scores.
+// Descriptive name: a highlight of the replay: its first frame, its length and its scores.
 class cHighlight {
 public:
     cHighlight() {}
     ~cHighlight() {}
-    void func_001956C8()
+    // Descriptive name: empties the highlight when the replay is reset.
+    void purge()
     {
         clearFrame();
-        func_00193A78();
+        clear();
     }
-    void func_00193A78();
-    void func_001956C0() { func_00193A78(); }
+    // Descriptive name: empties the highlight.
+    void clear();
+    // Descriptive name: gets the highlight ready for use.
+    void init() { clear(); }
     // Descriptive name: the highlight's score of a type.
-    float getScore(int which);
-    // Descriptive name: Clears the highlight's frame pointer.
+    float getScore(int type);
+    // Descriptive name: forgets the frame the highlight starts at.
     void clearFrame();
     // Descriptive name: sets the highlight's length, from its start to a second after now.
-    void setLength(int frames);
-    void func_00193B00(char** data);
-    bool func_00193BD0(char** data);
+    void setLength(int startTick);
+    // Descriptive name: writes the highlight, and moves the pointer past it.
+    void save(char** data);
+    // Descriptive name: reads what save wrote.
+    bool load(char** data);
 
-    // Descriptive name: The replay frame the highlight starts at.
-    /* 0x00 */ cReplayFrame* Frame;
-    /* 0x04 */ int Unknown04;
-    // Descriptive name: The kind of the highlight.
-    /* 0x08 */ int Type;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
-    // Descriptive name: The next free highlight.
-    /* 0x14 */ cHighlight* NextFree; // the next free slot
-    // Descriptive name: The player the highlight belongs to, -1 while it is free.
-    /* 0x18 */ int Player; // the owning player, -1 when free
+    // Descriptive names.
+    /* 0x00 */ cReplayFrame* Frame; // it starts at
+    /* 0x04 */ int Length; // in ticks
+    /* 0x08 */ int Type; // tHighlightType
+    /* 0x0C */ float TrickScore;
+    /* 0x10 */ float WipeoutScore; // the speed of the crash
+    /* 0x14 */ cHighlight* NextFree; // the next one in the list of free highlights
+    /* 0x18 */ int Player; // it belongs to, -1 while it is free
 };
 
-// What the replay keeps for each of up to four players (the replay holds them at 0x3920): the frame
-// being marked, four more frames, and a frame it holds a count on.
-// Descriptive name: Marks the highlights of one player and holds the best ones.
+// Descriptive name: marks the highlights of one player during the race and holds the best ones.
 class cHighlightRecorder {
 public:
     cHighlightRecorder(int player);
@@ -112,36 +124,34 @@ public:
     void reset();
     // Descriptive name: gives up the highlight that has begun.
     void cancel();
-    void func_001932F8();
-    // Descriptive name: begins a highlight of a type at the last frame.
-    void begin(int value);
+    // Descriptive name: lets go of the highlight that has begun and of its frame.
+    void dropCurrent();
+    // Descriptive name: begins a highlight of a type at the frame before the last one.
+    void begin(int type);
     // Descriptive name: ends the highlight that has begun, and keeps it if it is good enough.
     void end();
     // Descriptive name: which of the held highlights a new one should replace, or -1 for none.
-    int findSlotFor(cHighlight* slot);
+    int findSlotFor(cHighlight* highlight);
     // Descriptive name: keeps the highlight that has begun if there is a place for it, else gives it up.
     void keepHighlight();
     // Descriptive name: the index of the held highlight with the lowest score of a type, or -1.
-    int findWorst(int which);
+    int findWorst(int type);
     // Descriptive name: writes the recorder: a header, then each highlight.
     void save(char** data);
     // Descriptive name: reads what save wrote.
     bool load(char** data);
     // Descriptive name: how many highlights of a type a player may hold.
-    int getLimit(int which);
+    int getLimit(int type);
     // Descriptive name: how many of the held highlights are of a type.
     int countType(int type);
-    // Forgets a frame.
     // Descriptive name: drops a highlight from the recorder.
-    void forgetHighlight(cHighlight* slot);
+    void forgetHighlight(cHighlight* highlight);
 
-    // Descriptive name: The player whose highlights are marked.
-    /* 0x00 */ int Player;
-    // Descriptive name: The highlight that is being marked, 0 for none.
-    /* 0x04 */ cHighlight* Current;
-    // Descriptive name: The highlights that are held.
-    /* 0x08 */ cHighlight* Highlights[4];
-    /* 0x18 */ cReplayFrame* Unknown18;
+    // Descriptive names.
+    /* 0x00 */ int Player; // whose highlights it marks
+    /* 0x04 */ cHighlight* Current; // the highlight that has begun, 0 for none
+    /* 0x08 */ cHighlight* Highlights[4]; // the ones that are held, 0 for none
+    /* 0x18 */ cReplayFrame* HeldFrame; // the frame that Current starts at
 };
 
 #endif /* REPLAY_FRAME_H */

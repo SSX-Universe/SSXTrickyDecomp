@@ -33,16 +33,17 @@ enum ePictureFlags {
     PICTURE_ON_SIDE = 0x10,
     PICTURE_CENTRED_X = 0x20,
     PICTURE_CENTRED_Y = 0x40,
+    PICTURE_CENTRED = PICTURE_CENTRED_X | PICTURE_CENTRED_Y,
 };
 
 // Descriptive name: Draws an overlay picture at a size.
 void drawPictureSized(void* record, float x, float y, float width, float height, int flags);
 
 // Descriptive name: draws a picture record at a place, scaled.
-inline void drawPictureScaled(void* record, float a, float b, int arg, float c, float d)
+inline void drawPictureScaled(void* record, float x, float y, int flags, float scaleX, float scaleY)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+    drawPictureSized(record, x, y, entry->ScaleX * scaleX, entry->ScaleY * scaleY, flags);
 }
 // Descriptive name: Draws an overlay picture as tiles.
 void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tilesX, float tilesY);

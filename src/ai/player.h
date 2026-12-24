@@ -45,54 +45,57 @@ public:
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float amount);
     cInput* getInput() { return Input; }
-    virtual void func_00122D90(int value)
+    // Descriptive names: mark a highlight for the replay, and how good it is.
+    virtual void beginHighlight(int type)
     {
-        if (Unknown87C) {
-            Unknown87C->begin(value);
+        if (Recorder) {
+            Recorder->begin(type);
         }
     }
-    virtual void func_00122D88(float value)
+    virtual void setTrickScore(float value)
     {
-        if (Unknown87C) {
-            cHighlight* slot = Unknown87C->Current;
-            if (slot && value != 0.0f) {
-                slot->Unknown0C = value;
+        if (Recorder) {
+            cHighlight* highlight = Recorder->Current;
+            if (highlight && value != 0.0f) {
+                highlight->TrickScore = value;
             }
         }
     }
-    virtual void func_00122D80(float value)
+    virtual void setWipeoutScore(float value)
     {
-        if (Unknown87C) {
-            cHighlight* slot = Unknown87C->Current;
-            if (slot && value != 0.0f) {
-                slot->Unknown10 = value;
+        if (Recorder) {
+            cHighlight* highlight = Recorder->Current;
+            if (highlight && value != 0.0f) {
+                highlight->WipeoutScore = value;
             }
         }
     }
-    virtual void func_00122D70()
+    virtual void endHighlight()
     {
-        if (Unknown87C) {
-            Unknown87C->end();
+        if (Recorder) {
+            Recorder->end();
         }
     }
-    virtual void func_00122D68()
+    virtual void clearHighlights()
     {
-        if (Unknown87C) {
-            Unknown87C->reset();
+        if (Recorder) {
+            Recorder->reset();
         }
     }
-    bool func_00153558(int index)
+    // Descriptive name: whether the recorder holds a highlight at the index.
+    bool hasHighlight(int index)
     {
-        if (Unknown87C) {
-            cHighlight* slot = Unknown87C->Highlights[index];
-            return slot && slot->Frame;
+        if (Recorder) {
+            cHighlight* highlight = Recorder->Highlights[index];
+            return highlight && highlight->Frame;
         }
         return false;
     }
-    cHighlight* func_00153538(int index)
+    // Descriptive name: a highlight that the recorder holds, 0 for none.
+    cHighlight* getHighlight(int index)
     {
-        if (Unknown87C) {
-            return Unknown87C->Highlights[index];
+        if (Recorder) {
+            return Recorder->Highlights[index];
         }
         return 0;
     }
@@ -109,7 +112,7 @@ public:
     // Descriptive name: The pad rumble of the player, allocated as "Vibration".
     /* 0x874 */ cPadRumble* Vibration;
     /* 0x878 */ cReplayCache* ReplayCache; // SSX 3 name
-    /* 0x87C */ cHighlightRecorder* Unknown87C;
+    /* 0x87C */ cHighlightRecorder* Recorder;
 };
 
 #endif /* AI_PLAYER_H */

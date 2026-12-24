@@ -110,7 +110,7 @@ public:
                     int drawFlags);
     // Descriptive name: Adds an item with a text from the text table to the page.
     void addStringId(const char* name, int textId, cFont* font, float x, float y, float scale, tARGB colour,
-                       int align);
+                     int align);
     // Descriptive name: Adds a text item to the page.
     void addText(const char* name, const char* text, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
@@ -419,7 +419,7 @@ void cMockupEditor::render()
 {
     if (Count > 0 && Visible) {
         gShapeRenderer.Colour.A = 1.0f;
-        cAppMan::TheAppMan->func_0017C2E8()
+        cAppMan::TheAppMan->getMenuFont()
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
@@ -453,8 +453,8 @@ void cMockupEditor::addTexture(const char* name, int record, float x, float y, f
 INCLUDE_ASM("ui/mockupeditor", addStringId__13cMockupEditorPCciP5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 void cMockupEditor::addStringId(const char* name, int textId, cFont* font, float x, float y, float scale,
-                                   tARGB colour,
-                                   int align)
+                                tARGB colour,
+                                int align)
 {
     Items[Count].Type = MOCKUPITEM_STRINGID;
     libc__strcpy_newlib_(Items[Count].Name, name);
@@ -658,11 +658,11 @@ INCLUDE_ASM("ui/mockupeditor", makeTestPage__13cMockupEditori);
 void cMockupEditor::makeTestPage(int page)
 {
     if (page == 0) {
-        addText("test text", "tuvwxyz", cAppMan::TheAppMan->func_0017C2E8(), 50.0f, 50.0f, 1.0f,
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->getMenuFont(), 50.0f, 50.0f, 1.0f,
                 tARGB(1.0f, 1.0f, 1.0f, 1.0f), MOCKUPALIGN_LEFT);
-        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->func_0017C2F0(), 70.0f, 150.0f, 1.3f,
+        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->getTitleFont(), 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), MOCKUPALIGN_LEFT);
-        addStringId("string ID", kPauseOptHUDDetail, cAppMan::TheAppMan->func_0017C2E8(), 70.0f, 200.0f, 1.0f,
+        addStringId("string ID", kPauseOptHUDDetail, cAppMan::TheAppMan->getMenuFont(), 70.0f, 200.0f, 1.0f,
             tARGB(1.0f, 1.0f, 1.0f, 1.0f), MOCKUPALIGN_LEFT);
         addTexture("texture", PICTURE_MULTIPLIER, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }

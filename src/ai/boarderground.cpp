@@ -22,6 +22,7 @@
 #include "sound/asyncsys.h"
 #include "ai/boarderground.h"
 #include "ai/control/railslidecontrol.h"
+#include "math/eamath.h"
 #endif
 
 INCLUDE_ASM("ai/boarderground", func_00128470__8cBoarder);
@@ -141,7 +142,7 @@ INCLUDE_ASM("ai/boarderground", resetOrientation__8cBoarder);
 void cBoarder::resetOrientation()
 {
     identity(reinterpret_cast<tquat&>(Rotation));
-    rotateOrientation(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -1.5707964f);
+    rotateOrientation(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -EA::Math::kPi / 2.0f);
 }
 #endif
 
@@ -511,7 +512,7 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
     angle = EA::Math::fACos(bracket(-0.9999999f, Forward * direction, 0.9999999f));
     turn = -EA::Math::fATan2(Forward * normal, Up * normal);
     float landing = turn;
-    if (EA::Math::fAbs(angle) > 1.5707964f) {
+    if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         landing = -landing;
     }
     landing *= Entry->Stats[8] * -1.0374061f * 0.003921569f + 2.0408039f;
@@ -530,9 +531,9 @@ void cBoarder::func_0012BEE0()
         setControlState(CS_Void);
     }
     func_00106DC0(this);
-    if (RailslideMode == 3 || RailslideMode == 4) {
+    if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
         if (BoardKind == kBoard_Alpine && Entry->IsGoofy != 0) {
-            RiderAnim.setHeadingOffset(3.1415927f);
+            RiderAnim.setHeadingOffset(EA::Math::kPi);
         } else {
             RiderAnim.setHeadingOffset(0.0f);
         }

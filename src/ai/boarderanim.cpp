@@ -1321,7 +1321,7 @@ void cBoarderAnim::setupAnimation()
     }
     for (int i = 0; i < Rider->Model.getNumSkeletons(); i++) {
         cBoarderSkeleton* skeleton = Rider->Model.getSkeleton(i);
-        int id = skeleton->Unknown384;
+        int partId = skeleton->PartId;
         skeleton->reset();
         for (int j = 0; j < count; j++) {
             sequence = sequences[j];
@@ -1330,7 +1330,7 @@ void cBoarderAnim::setupAnimation()
                 if (sequence->Weights[k] != 0.0f) {
                     for (int m = 0; m < anim->Frames->ChildCount; m++) {
                         tSequenceAnim* child = anim->Children[m];
-                        if (child->Frames->Unknown08 == id) {
+                        if (child->Frames->PartId == partId) {
                             skeleton->addAnim(child, sequence->Frames[k], sequence->Weights[k] * sequence->Weight,
                                               sequence->HeadingOffset, sequence->IsFlipped, sequence->GraftingMask);
                         }
@@ -1356,38 +1356,37 @@ t4Vector cBoarderAnim::getCurrentAnimPosition(int layer)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderanim", getAnimMark__12cBoarderAnimi);
+INCLUDE_ASM("ai/boarderanim", getAnimSoundFrame__12cBoarderAnimi);
 #ifdef SKIP_ASM
-int cBoarderAnim::getAnimMark(int id)
+int cBoarderAnim::getAnimSoundFrame(int id)
 {
     int sequence = mapAIDToGAD(id, Rider);
     tAnimKey key = gAnimBankMan.getKey(sequence);
     for (int i = 0; i < 4; i++) {
-        int mark = gAnimBankMan.getMark(key, i);
-        if (mark >= 0) {
-            return mark;
+        int frame = gAnimBankMan.getSoundFrame(key, i);
+        if (frame >= 0) {
+            return frame;
         }
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("ai/boarderanim", setAnimMark__12cBoarderAnimii);
+INCLUDE_ASM("ai/boarderanim", setAnimSound__12cBoarderAnimii);
 #ifdef SKIP_ASM
-// Sets the first mark an animation has; -1 clears them all.
-void cBoarderAnim::setAnimMark(int id, int mark)
+void cBoarderAnim::setAnimSound(int id, int sound)
 {
     int sequence = mapAIDToGAD(id, Rider);
     tAnimKey key = gAnimBankMan.getKey(sequence);
     for (int i = 0; i < 4; i++) {
-        if (gAnimBankMan.getMark(key, i) >= 0) {
-            gAnimBankMan.setMark(key, i, mark);
+        if (gAnimBankMan.getSoundFrame(key, i) >= 0) {
+            gAnimBankMan.setSound(key, i, sound);
             break;
         }
     }
-    if (mark == -1) {
+    if (sound == -1) {
         for (int i = 0; i < 4; i++) {
-            gAnimBankMan.setMark(key, i, -1);
+            gAnimBankMan.setSound(key, i, -1);
         }
     }
 }
@@ -1531,16 +1530,16 @@ void cBoarderAnim::onUpdateASYNC_AIR_ADJ(cBoarderSequence* sequence)
     // The two animations next to the direction are mixed; the four directions are 90 degrees (1.5707964) apart.
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
     float rest = 0.0f; // needed for the match
-    if (angle >= 1.5707964f) {
-        rest = angle - 1.5707964f;
+    if (angle >= EA::Math::kPi / 2.0f) {
+        rest = angle - EA::Math::kPi / 2.0f;
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_BS]);
         sequence->setAnimID(1, kAirDirectionAnims[board][AIR_FWD]);
     } else if (angle >= 0.0f) {
         rest = angle - 0.0f;
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_FWD]);
         sequence->setAnimID(1, kAirDirectionAnims[board][AIR_FS]);
-    } else if (angle <= -1.5707964f) {
-        rest = angle - -1.5707964f;
+    } else if (angle <= -EA::Math::kPi / 2.0f) {
+        rest = angle - (-EA::Math::kPi / 2.0f);
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_BS]);
         sequence->setAnimID(1, kAirDirectionAnims[board][AIR_BWD]);
     } else {
@@ -1694,8 +1693,8 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
         rest = angle - 2.3561945f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_MISTY_FS][mode]);
-    } else if (angle >= 1.5707964f) {
-        rest = angle - 1.5707964f;
+    } else if (angle >= EA::Math::kPi / 2.0f) {
+        rest = angle - EA::Math::kPi / 2.0f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_MISTY_FS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_FWD][mode]);
     } else if (angle >= 0.7853982f) {
@@ -1710,8 +1709,8 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
         rest = angle - -2.3561945f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_RODEO_FS][mode]);
-    } else if (angle <= -1.5707964f) {
-        rest = angle - -1.5707964f;
+    } else if (angle <= -EA::Math::kPi / 2.0f) {
+        rest = angle - (-EA::Math::kPi / 2.0f);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_RODEO_FS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_BWD][mode]);
     } else if (angle <= -0.7853982f) {

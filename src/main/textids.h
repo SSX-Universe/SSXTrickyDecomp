@@ -7,6 +7,7 @@ enum tTextId {
     kAggression_Level2_c = 0x4,
     kAggression_Level4_c = 0x8,
     kAlohaIcejam_difficulty = 0xD,
+    kAlohaIcejam_howtounlock = 0xE,
     kAlohaIcejam_length = 0xF,
     kAlohaIcejam_location = 0x10,
     kAlohaIcejam_verticaldrop = 0x11,

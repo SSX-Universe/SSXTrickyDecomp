@@ -11,9 +11,9 @@
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
 // Descriptive name: copies "REP", the replays' part of a file name.
-void copyReplayFileName(char* dest, int size); // copies "REP" (the replay file name part)
+void copyReplayFileName(char* dest, int size);
 // Descriptive name: copies "SET", the settings' part of a file name.
-void copySettingsFileName(char* dest, int size); // copies "SET" (the settings file name part)
+void copySettingsFileName(char* dest, int size);
 
 class cMemCard {
 public:
@@ -152,8 +152,8 @@ enum tMCOverlayManagerAction {
     kMCOVAction_DeviceSelect = 1,
 };
 
-// The states of the memory card overlay. SSX 3's names, whose states call the same functions (UpdateSaveDone and so on); the
-// numbers after Save differ, as SSX 3 has more states.
+// The states of the memory card overlay. SSX 3's names, whose states call the same functions (UpdateSaveDone and so
+// on); the numbers after Save differ, as SSX 3 has more states.
 enum tMCOverlayManagerState {
     kMCOverlay_Idle = 0,
     kMCOverlay_Done = 1,
@@ -367,10 +367,10 @@ public:
     /* 0x004 */ int mAction;
     /* 0x008 */ bool mSave;
     /* 0x00C */ bool mDelete;
-    /* 0x010 */ int Unknown10;
-    /* 0x014 */ int Unknown14;
-    /* 0x018 */ int Unknown18;
-    /* 0x01C */ int Unknown1C;
+    /* 0x010 */ int mCanSaveTo; // what the selected slot can be used for
+    /* 0x014 */ int mCanLoadFrom;
+    /* 0x018 */ int mCanDelete;
+    /* 0x01C */ int mCanCancel;
     /* 0x020 */ bool mSaved;
     /* 0x024 */ int mSavedSize;
     /* 0x028 */ int mLoadedSize;
@@ -393,7 +393,7 @@ public:
     /* 0x160 */ int mCheckDeviceTicks;
     /* 0x164 */ bool mCheckAllowed;
     /* 0x168 */ sdevice mDevices[2];
-    /* 0x218 */ int Unknown218;
+    /* 0x218 */ int mNumDevices; // the constructor sets -1, nothing else sets it
     /* 0x21C */ int mSelectedDevice;
     /* 0x220 */ int mCurrCheckDevice;
     /* 0x224 */ cMemCard* mpMemCard;

@@ -43,9 +43,9 @@ public:
     /* 0xC */ int Size; // bytes written
 };
 
-// The types of object node: what a script's command asks for and what a replay frame stores. The type's name and the prefix are
-// SSX 3's (its numbers differ); the names are the classes', which are also the names of retail's allocations. The ones with
-// 0x100 are the animated objects.
+// The types of object node: what a script's command asks for and what a replay frame stores. The type's name and the
+// prefix are SSX 3's (its numbers differ); the names are the classes', which are also the names of retail's
+// allocations. The ones with 0x100 are the animated objects.
 enum tObjNodeType {
     ATYPE_ROLLER = 0,
     ATYPE_DEBOUNCE = 2,
@@ -86,7 +86,7 @@ enum tObjNodeType {
 // The saved state of a node with a type, written to the replay as one block. Size 0xC.
 class cBxTypeObjNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int ObjNodeType; // bit 8 is a flag (func_0017DD78)
+    /* 0x08 */ int ObjNodeType; // bit 8 is a flag (isAnimObject)
 };
 
 // The saved state of a node with a render sort index. Size 0x10.
@@ -121,6 +121,24 @@ public:
     /* 0x00 */ cBxObjNode* Next;
     /* 0x04 */ cBxObjNode* Prev;
     /* 0x08 */ // vtable pointer
+};
+
+// Descriptive names: the buckets of gBucketMan, after the nodes cGame puts there. They are updated and drawn in turn. 4 and 10
+// stay empty in a race.
+enum tBucket {
+    kBucket_Background = 0, // the sky and the terrain
+    kBucket_Models = 1, // the course's models, the lens flares and the fog
+    kBucket_Effects = 2, // particles, falling snow and videos, but also cAIWorld
+    kBucket_Objects = 3, // the nodes that move the course's objects
+    kBucket_PreAI = 5,
+    kBucket_Lesson = 6,
+    kBucket_AI = 7,
+    kBucket_Riders = 8,
+    kBucket_Cameras = 9,
+    kBucket_PostAI = 11,
+    kBucket_Overlays = 12,
+    kBucket_Dead = 13, // the objects that are gone (cDeadNode)
+    kNumBuckets = 14
 };
 
 // Keeps the nodes in buckets (the SSX 3 decomp's cBucketMan). Each bucket has a main list (Head..Tail) and a
@@ -179,10 +197,10 @@ public:
     virtual void render() {}
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual int shouldRebound() { return ObjNodeType != 0; }
-    virtual int func_0017DD98() { return 0; }
+    virtual int getInstance() { return 0; }
 
-    bool func_0017DD88(int type) { return ObjNodeType == type; }
-    bool func_0017DD78() { return (ObjNodeType >> 8) & 1; }
+    bool isType(int type) { return ObjNodeType == type; }
+    bool isAnimObject() { return (ObjNodeType >> 8) & 1; }
 };
 
 // The base of the world's objects that update each frame (cBxSortObjNodeState). Size 0x28. Its retail vtable

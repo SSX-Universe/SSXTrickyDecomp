@@ -6,23 +6,24 @@
 
 INCLUDE_ASM("lib/spch/spchrslv", iSPCH_BindData);
 #ifdef SKIP_ASM
-int iSPCH_BindData(VoxDat* bank, int key)
+// Takes a file of events for a channel, unless it has it already.
+int iSPCH_BindData(VoxDat* bank, int channel)
 {
-    int b8, b9;
+    int unknown08, datId;
     int result = 0;
     int i;
 
-    if (bank->Format == 0x803) {
-        SPCH_GetEventDatInfo(bank, &b8, &b9);
-        for (i = 0; i < 8; i++) {
-            if (gEventDats[i].bank && gEventDats[i].bank->b9 == b9 && gEventDats[i].bank->b8 == b8) {
+    if (bank->Format == VOXDAT_FORMAT) {
+        SPCH_GetEventDatInfo(bank, &unknown08, &datId);
+        for (i = 0; i < SPCH_MAXEVENTDATS; i++) {
+            if (gEventDats[i].bank && gEventDats[i].bank->datId == datId && gEventDats[i].bank->Unknown08 == unknown08) {
                 return result;
             }
         }
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < SPCH_MAXEVENTDATS; i++) {
             if (gEventDats[i].bank == 0) {
                 gEventDats[i].bank = bank;
-                gEventDats[i].value = key;
+                gEventDats[i].channel = channel;
                 result = 1;
                 break;
             }
@@ -34,11 +35,11 @@ int iSPCH_BindData(VoxDat* bank, int key)
 
 INCLUDE_ASM("lib/spch/spchrslv", SPCH_AddEventDB);
 #ifdef SKIP_ASM
-int SPCH_AddEventDB(VoxDat* bank, unsigned int key)
+int SPCH_AddEventDB(VoxDat* bank, unsigned int channel)
 {
     int result = 0;
-    if (key < 8) {
-        result = iSPCH_BindData(bank, key);
+    if (channel < SPCH_MAXCHANNELS) {
+        result = iSPCH_BindData(bank, channel);
     }
     return result;
 }

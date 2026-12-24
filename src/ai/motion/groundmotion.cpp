@@ -24,7 +24,7 @@ void cGroundMotion::gainFocus(int previous)
 {
     RailslideMode = kRSM_None;
     Unknown08 = 0.0f;
-    gpBXAudio->func_00218B68(this);
+    gpBXAudio->UnmuteBoardSounds(this);
 }
 #endif
 
@@ -186,7 +186,7 @@ void cGroundMotion::resolve()
     DigForce = slipForce;
     float sine;
     float cosine;
-    LeanAngle = surface->MaxLeanAngle * 0.017453292f * Lean.X;
+    LeanAngle = surface->MaxLeanAngle * (EA::Math::kPi / 180.0f) * Lean.X;
     fSinCos(LeanAngle, &sine, &cosine);
     float leanForce;
     if (surface->Gravity * 2.0f < snowForce) {
@@ -303,11 +303,11 @@ void cGroundMotion::resolve()
     }
     bool safe = SurfaceType != 6 && SurfaceType != 0xA;
     if (!safe) {
-        tAIUnknownWipeOut wipeOut;
-        wipeOut.Unknown00 = Position;
-        wipeOut.Unknown10 = !Velocity;
-        wipeOut.Velocity = GroundNormal;
-        wipeOut.Unknown30 = GroundNormal * Velocity;
+        tCollideInfo wipeOut;
+        wipeOut.Pos = Position;
+        wipeOut.Direct = !Velocity;
+        wipeOut.Reflect = GroundNormal;
+        wipeOut.Vel = GroundNormal * Velocity;
         rumbleOnHit(Position, Velocity, GroundNormal);
         flagEventWipeout(wipeOut);
         flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
@@ -335,8 +335,8 @@ void cGroundMotion::resolve()
     }
     float amount = chatter * shake;
     Unknown08 += amount * 2.65f;
-    if (Unknown08 >= 6.2831855f) {
-        Unknown08 -= 6.2831855f;
+    if (Unknown08 >= 2.0f * EA::Math::kPi) {
+        Unknown08 -= 2.0f * EA::Math::kPi;
     }
     ChatterMag = amount * 7.5f * fCos(Unknown08);
     checkRailBoardCollisions();

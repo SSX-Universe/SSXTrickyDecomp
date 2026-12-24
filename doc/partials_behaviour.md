@@ -40,7 +40,7 @@ places and percentages over.
 
 | Unit | Function | Retail | Match | Result | Checked | Remark |
 |---|---|---|---|---|---|---|
-| ai/aistate | `func_00115100__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
+| ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
 | ai/boarderground | `func_0012AE18__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
 | ai/boarderrender | `shapeFan__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
 | ai/boarderrender | `addParticle__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
@@ -55,7 +55,7 @@ places and percentages over.
 | ai/boardersequence | `loadBank__12cAnimBankManii` | 0x00159738 | 88.76% | same | script |  |
 | camera/bxcamera | `startScene__9cBxCameraP15tCamDirectorCue` | 0x00176850 | 79.68% | same | by hand | 0x00176A9C / +240: our list of the free riders is filled and read with an index and a byte offset instead of two pointers (same entries, same order); 0x00176978 / +12C, 0x00176B20 / +2E4: the cue is loaded again only after calls, retail loads it every time round; jump table compared case by case |
 | main/game | `restartRace__FP5cGame` | 0x00180B58 | 97.93% | same | script |  |
-| main/game | `update__5cGame` | 0x00181638 | 98.92% | same | script |  |
+| main/game | `updateGame__5cGame` | 0x00181638 | 98.92% | same | script |  |
 | main/loadscreens | `drawButtons__12cStartScreenii` | 0x00183C20 | 96.34% | same | script |  |
 | replay/replay | `__7cReplayiii` | 0x0018E850 | 97.06% | same | script |  |
 | ui/hudoverlay | `drawPictures__11cHUDOverlayiffff` | 0x001A2C40 | 99.45% | same | by hand | 0x001A2EC0 / +280: a local is set to -1 before a call instead of after it, and its address isn't given to the call; 0x001A2F50 / +318: the loop over the number scales reads the same members through another pointer; left-over registers at virtual calls (the first in the script's list is 0x001A3D84 / +114C, which takes `this`, two integers and a float) |
@@ -74,7 +74,7 @@ places and percentages over.
 | render/ps2graphicsman | `DrawCharShadowModel__15cPS2GraphicsManiiPC13cBoarderModelRC5tARGB` | 0x001DFF88 | 96.93% | same | by hand | 0x001E0170 / +1DC: retail writes the local at 0x108 twice, before the loops over the bones and after them, and nothing reads the first value; for this store the script takes the loops' ends (0x001E010C / +17C, 0x001E0134 / +1A0) for two different loads, both read the same number of bones at the same point; left-over registers at 0x001E0214 / +27C |
 | render/ps2graphicsman | `FlipDisplayBuffers__15cPS2GraphicsManbb` | 0x001E4288 | 90.03% | same | script | the object's members and the drawing environments in .bss are taken for different places; stack frame 0x130, ours 0x120 |
 | visualfx/ps2lensfx | `drawHalo__17cPS2LensFXObjNodeP9tLensHalo` | 0x001EAB90 | 48.38% | same | script | the packet, the halo's data and the object's own members are taken for different places; stack frame 0xE0, ours 0xF0 |
-| visualfx/ps2lensfx | `drawSun__17cPS2LensFXObjNodeP8tLensSun` | 0x001EB0A8 | 68.32% | same | script | the packet, the sun's data and the object's own members are taken for different places |
+| visualfx/ps2lensfx | `drawSun__17cPS2LensFXObjNodeP8tLensSun` | 0x001EB0A8 | 77.58% | same | script | the packet, the sun's data and the object's own members are taken for different places |
 | ui/replayoverlay | `updateQuitMessage__14cReplayOverlay` | 0x001F00C8 | 89.07% | same | by hand | 0x001F014C / +80: the search over the pads ends with a test of the index in ours, retail leaves directly; ours loads the number of pads once more, nothing changes it |
 | render/pictureman | `finishPictureLoad__FPv` | 0x001F9D28 | 97.47% | same | script |  |
 | animation/boardermodel | `loadTextures__16cBoarderTexturesPv` | 0x002042E8 | 97.60% | same | script |  |
@@ -91,8 +91,8 @@ places and percentages over.
 | intersect/intersect | `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2` | 0x0025A160 | 99.09% | same | by hand | 0x0025A3C8 / +268: stores to different stack slots in another order; a minimum is chosen with movz instead of movn |
 | intersect/worldinttypes | `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint` | 0x0025C7C8 | 98.81% | same | by hand | 0x0025CFD0 / +804, 0x0025D000 / +834: two addresses in the object are worked out behind the two paths instead of on each; same addresses, same floats compared |
 | world/coursedata | `loadCourse__FP11cCourseDatai` | 0x0025EDF0 | 98.34% | same | by hand | 0x0025F3C4 / +5CC: stack slots of the path buffers swapped throughout; the last loop keeps its pointer in another register |
-| world/coursedata | `markGroupActive__FP16cAIUnknownRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
-| world/coursedata | `getGroupPatch__FP16cAIUnknownRefManiii` | 0x00260CB8 | 83.06% | same | script, by hand |  |
+| world/coursedata | `markGroupActive__FP13cCourseRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
+| world/coursedata | `getGroupPatch__FP13cCourseRefManiii` | 0x00260CB8 | 83.06% | same | script, by hand |  |
 | fe/fe3dstate | `createFrame__10cFE3DStateiii` | 0x002720F8 | 96.38% | same | script | a float and an integer access are taken not to overlap |
 | fe/fe3dstates_character | `onCreateScreen__25cFE3DStateCharacterSelect` | 0x00276E28 | 98.76% | same | by hand | 0x00276FE0 / +1B4, 0x00277DE4 / +FBC: a left-over register at virtual calls |
 | fe/fe3dstates_character | `onCreateScreen__21cFE3DStateCustomBoard` | 0x0028C718 | 99.86% | same | script | new widgets and the function's own locals are taken for different places; locals at other places in the frame (0x38 in ours is 0x40, 0x40 in ours is 0x38 in retail) |
@@ -168,7 +168,7 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
-- `markGroupActive__FP16cAIUnknownRefManPv`: 00260084 condition; 002600F4 condition
+- `markGroupActive__FP13cCourseRefManPv`: 00260084 condition; 002600F4 condition
 - `onCreateScreen__25cFE3DStateCharacterSelect`: 00276FE0 r6?; 00277DE4 r6?
 - `CDeci2CopyDataDriver__DeciHandler`: 002B76F4 r2 at the end
 - `iSPCH_ChooseSentence`: 002BDEAC stores differ; 002BE010 condition; 002BE084 condition; 002BE134 stores before this point differed already

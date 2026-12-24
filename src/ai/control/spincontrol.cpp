@@ -6,6 +6,7 @@
 #include "main/lessonman.h"
 #include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
+#include "math/eamath.h"
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__18cNaturalAirControli);
@@ -39,7 +40,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
                PrewindSpin.X == 0.0f && PrewindFlip.X == 0.0f) {
         if (cmd.NaturalAirCmd.getUnknown8() != 0.0f || Crouch.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Crouch.X);
-            if (AirPredictor.getUnknown44() > 0.35f) {
+            if (AirPredictor.getTotalAirTime() > 0.35f) {
                 playJumpAnim();
             }
             cSpinControl& spin = *Unknown5AE0;
@@ -204,8 +205,9 @@ void cSpinControl::update(const tControlCmd& cmd)
     }
     SpinAngle += cSpinControlState::Unknown76C * time;
     FlipAngle += cSpinControlState::Unknown770 * time;
-    RiderMetrix.evSpin(static_cast<int>(Entry->IsGoofy ? -SpinAngle * 57.295776f : SpinAngle * 57.295776f));
-    RiderMetrix.evFlip(static_cast<int>(FlipAngle * 57.295776f));
+    RiderMetrix.evSpin(static_cast<int>(Entry->IsGoofy ? -SpinAngle * (180.0f / EA::Math::kPi)
+                                                 : SpinAngle * (180.0f / EA::Math::kPi)));
+    RiderMetrix.evFlip(static_cast<int>(FlipAngle * (180.0f / EA::Math::kPi)));
 
     float spin = cmd.SpinCmd.getUnknown12();
     float flip = cmd.SpinCmd.getUnknown14();
@@ -234,7 +236,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
             if (id == kAID_A_OUTOFSPINBS || id == kAID_A_OUTOFSPINFS) {
                 Unknown0C = 0.0f;
-                Unknown10 = 3.1415927f;
+                Unknown10 = EA::Math::kPi;
                 if (IsRidingFakie) {
                     Unknown10 = -Unknown10;
                 }
@@ -244,12 +246,12 @@ void cSpinControl::update(const tControlCmd& cmd)
             } else {
                 Unknown10 = 0.0f;
             }
-            Unknown54 = Unknown50 = 6.2831855f;
+            Unknown54 = Unknown50 = 2.0f * EA::Math::kPi;
         } else {
             int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
             if (id == kAID_A_OUTOFSPINBS || id == kAID_A_OUTOFSPINFS) {
                 float progress = RiderAnim.getCurrentAnimFramePercent(kSEQR_Body);
-                float turn = (progress - Unknown0C) * 3.1415927f;
+                float turn = (progress - Unknown0C) * EA::Math::kPi;
                 Unknown0C = progress;
                 if (IsRidingFakie) {
                     turn = -turn;
@@ -267,23 +269,23 @@ void cSpinControl::update(const tControlCmd& cmd)
         if (off < 0.6981317f) {
             spinLeft = -spinLeft;
         } else if (off > 2.443461f) {
-            spinLeft = -minradian(spinLeft - 3.1415927f);
+            spinLeft = -minradian(spinLeft - EA::Math::kPi);
         } else if (Unknown14 > 0.0f) {
             if (spinLeft < 0.0f) {
-                spinLeft += 3.1415927f;
+                spinLeft += EA::Math::kPi;
             }
         } else if (spinLeft > 0.0f) {
-            spinLeft -= 3.1415927f;
+            spinLeft -= EA::Math::kPi;
         }
         float flipLeft = minradian(FlipAngle);
         if (EA::Math::fAbs(minradian(FlipAngle - AirAdjTargetFB * 2.0943952f)) < 0.6981317f) {
             flipLeft = -flipLeft;
         } else if (cSpinControlState::Unknown20 > 0.0f) {
             if (flipLeft < 0.0f) {
-                flipLeft += 6.2831855f;
+                flipLeft += 2.0f * EA::Math::kPi;
             }
         } else if (flipLeft > 0.0f) {
-            flipLeft -= 6.2831855f;
+            flipLeft -= 2.0f * EA::Math::kPi;
         }
         if (EA::Math::fAbs(spinLeft) < Unknown50) {
             Unknown50 = EA::Math::fAbs(spinLeft);
@@ -363,12 +365,12 @@ void cSpinControl::update(const tControlCmd& cmd)
                         rotation *= tquat(spinCosine, 0.0f, 0.0f, -spinSine);
                         Rotation *= rotation;
                         updateOrientationImplicit();
-                        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z,
+                        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getMiddle().Vector.Z,
                             0.0f);
                         Position -= Rotation.xform(pivot - rotation.xform(pivot));
                         IsRidingFakie = !IsRidingFakie;
-                        RiderAnim.changeHeadingOffset(3.1415927f);
-                        RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
+                        RiderAnim.changeHeadingOffset(EA::Math::kPi);
+                        RiderAnim.setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
                         RiderAnim.setIsFlipped(IsRidingFakie);
                         RiderAnim.play(kAID_A_FAKIETOAIR, 0, PLAY_FROM_START);
                         Unknown64 ^= 1;
@@ -420,7 +422,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             RiderAnim.play(kAID_AA_BWD, 0, PLAY_FROM_START);
             func_00127D08();
             Unknown5C = 1;
-            Unknown60 = isStill && EA::Math::fAbs(minradian(SpinAngle)) > 1.5707964f;
+            Unknown60 = isStill && EA::Math::fAbs(minradian(SpinAngle)) > EA::Math::kPi / 2.0f;
             if (Unknown64) {
                 Unknown60 ^= 1;
             }
@@ -485,19 +487,19 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
         RiderAnim.blendOutAll();
         if (angle > 2.3561945f || angle < -2.3561945f) {
             RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
-        } else if (angle > 1.5707964f && angle < 3.1415927f) {
+        } else if (angle > EA::Math::kPi / 2.0f && angle < EA::Math::kPi) {
             RiderAnim.play(kAID_A_INTOMISTYFS, 0, PLAY_FROM_START);
         } else if (angle > 0.7853982f && angle < 2.3561945f) {
             RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
-        } else if (angle > 0.0f && angle < 1.5707964f) {
+        } else if (angle > 0.0f && angle < EA::Math::kPi / 2.0f) {
             RiderAnim.play(kAID_A_INTOMISTYBS, 0, PLAY_FROM_START);
         } else if (angle > -0.7853982f && angle < 0.7853982f) {
             RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
-        } else if (angle > -1.5707964f && angle < 0.0f) {
+        } else if (angle > -EA::Math::kPi / 2.0f && angle < 0.0f) {
             RiderAnim.play(kAID_A_INTORODEOBS, 0, PLAY_FROM_START);
         } else if (angle > -2.3561945f && angle < -0.7853982f) {
             RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
-        } else if (angle > -3.1415927f && angle < -1.5707964f) {
+        } else if (angle > -EA::Math::kPi && angle < -EA::Math::kPi / 2.0f) {
             RiderAnim.play(kAID_A_INTORODEOFS, 0, PLAY_FROM_START);
         }
         flagEventBoostPowerUp(RiderMetrix.evLateSpin(IsRidingFakie));
@@ -601,7 +603,7 @@ void cSpinControl::loseFocus(int next)
         rotation *= tquat(cosine, sine, 0.0f, 0.0f);
         Rotation *= rotation;
         updateOrientationImplicit();
-        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z, 0.0f);
+        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getMiddle().Vector.Z, 0.0f);
         Position += Rotation.xform(rotation.invxform(pivot) - pivot);
         SpinAngle = 0.0f;
         FlipAngle = 0.0f;

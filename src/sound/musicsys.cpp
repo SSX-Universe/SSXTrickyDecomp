@@ -20,16 +20,16 @@
 #include "sound/soundsys.h"
 #include "math/vector.h"
 
-// Descriptive name: Allocates a buffer the size of the file, reads the bank file into it and returns it.
-void* LoadPathBank(const char* file); // reads a file into a new block
-// Descriptive name: Calls the PATH library's timer hook.
-int SND_update(); // the library timer callback
+// Descriptive name: reads a file into a new buffer of its size.
+void* LoadPathBank(const char* file);
+// Descriptive name: calls the PATH library's timer hook.
+int SND_update();
 // Descriptive name: the PATH library's update, which SND_update runs.
 extern int (*gpSndUpdateHook)();
-// Descriptive name: The callback the sound library calls at 100 Hz for the music.
-extern void (*gMusic100HzCallback)(); // the callback the library calls at 100 Hz
-// Descriptive name: Called once when the music system shuts down.
-extern void (*gMusicShutdownCallback)(); // called at shutdown
+// Descriptive name: the callback the sound library calls at 100 Hz for the music.
+extern void (*gMusic100HzCallback)();
+// Descriptive name: called once when the music system shuts down.
+extern void (*gMusicShutdownCallback)();
 extern cMusicSys* gMusicSys;
 
 INCLUDE_ASM("sound/musicsys", PathDebugPrint__FPce);
@@ -480,8 +480,8 @@ const char* kpMusicMapFilename = "data/config/musicmap.inf";
 INCLUDE_ASM("sound/musicsys", NewSongInstance__FPCcT0P8cMonitorScPfi);
 #ifdef SKIP_ASM
 // Descriptive name: Creates the stream object for a song.
-cMusicStream* NewSongInstance(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
-                            int bank)
+cMusicStream* NewSongInstance(const char* path, const char* name, cMonitor* monitor, signed char volume,
+                              float* volControl, int bank)
 {
     return new ("SongInstance", 0) cMusicStream(path, name, monitor, volume, volControl, bank);
 }
@@ -805,16 +805,16 @@ INCLUDE_RODATA("sound/musicsys", D_003A0068);
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// Descriptive name: SSX 3 (descriptive): kpMusicConfigFilename at 0x004A37E8.
-extern const char* kpMusicConfigFilename; // data/config/music.inf
+// Descriptive name: the path of data/config/music.inf, as SSX 3's kpMusicConfigFilename.
+extern const char* kpMusicConfigFilename;
 
 cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cStreamSys(MaxBanks, numStreams, audioMode), mParser(kpMusicConfigFilename, 0)
 {
     mNumSongs = 0;
-    NumMarkedSongs = 0;
+    NumActiveSongs = 0;
     CurrentSong = 0;
-    PlayedSongMask = 0;
+    ActiveSongMask = 0;
     mSongInstance = 0;
     mSongPlaying = 0;
     PhraseSection = 0;
@@ -835,7 +835,7 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
         if (stricmp_(section, "GLOBAL") == 0) {
             continue;
         }
-        PlayedSongMask |= 1 << mNumSongs;
+        ActiveSongMask |= 1 << mNumSongs;
         libc__strcpy_newlib_(SongNames[mNumSongs], section);
         while (!mParser.IsEOF()) {
             if (stricmp_(mParser.GetName(), "LOOPDATA") == 0) {
@@ -863,14 +863,14 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", SetSectionSongs__9cMusicSysPCc);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the music map's .INF file.
-extern const char* kpMusicMapFilename; // data/config/music.inf
+// Descriptive name: the path of data/config/music.inf, which also maps the songs to the courses' sections.
+extern const char* kpMusicMapFilename;
 
 void cMusicSys::SetSectionSongs(const char* section)
 {
     FileParser file(kpMusicMapFilename, 0x10);
-    PlayedSongMask = 0;
-    NumMarkedSongs = 0;
+    ActiveSongMask = 0;
+    NumActiveSongs = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
         while (!file.IsEOF() && getNumActiveSongs() < 4) {
@@ -879,17 +879,17 @@ void cMusicSys::SetSectionSongs(const char* section)
                 file.AssignString("SONG", song);
                 for (int i = 0; i < mNumSongs; i++) {
                     if (func_002FD7F0(SongNames[i], song)) {
-                        PlayedSongMask |= 1 << i;
-                        NumMarkedSongs++;
+                        ActiveSongMask |= 1 << i;
+                        NumActiveSongs++;
                         break;
                     }
                 }
             }
         }
     }
-    if (PlayedSongMask == 0) {
-        PlayedSongMask = 1;
-        NumMarkedSongs++;
+    if (ActiveSongMask == 0) {
+        ActiveSongMask = 1;
+        NumActiveSongs++;
     }
     CurrentSong = -1;
     MUSIC_NextSong();
@@ -1074,7 +1074,7 @@ INCLUDE_ASM("sound/musicsys", getNumActiveSongs__9cMusicSys);
 int cMusicSys::getNumActiveSongs()
 {
     int count = 0;
-    unsigned int mask = PlayedSongMask;
+    unsigned int mask = ActiveSongMask;
     while (mask) {
         count += mask & 1;
         mask >>= 1;
@@ -1102,7 +1102,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_PrevSong__9cMusicSys);
 void cMusicSys::MUSIC_PrevSong()
 {
     int last = mNumSongs - 1;
-    int mask = PlayedSongMask;
+    int mask = ActiveSongMask;
     int song = CurrentSong;
     do {
         CurrentSong = song - 1;
@@ -1119,7 +1119,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_NextSong__9cMusicSys);
 void cMusicSys::MUSIC_NextSong()
 {
     int count = mNumSongs;
-    int mask = PlayedSongMask;
+    int mask = ActiveSongMask;
     int song = CurrentSong;
     do {
         CurrentSong = song + 1;
@@ -1365,22 +1365,22 @@ int cMusicSys::getCurrentSongIndex()
 {
     int count = 0;
     for (int i = 0; i < CurrentSong; i++) {
-        count += (PlayedSongMask >> i) & 1;
+        count += (ActiveSongMask >> i) & 1;
     }
     return count;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", getPlayedSongPath__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", getActiveSongPath__9cMusicSysi);
 #ifdef SKIP_ASM
-// The loop bank file of the played song with this index among the played ones; -1 gives the first song's.
-char* cMusicSys::getPlayedSongPath(int index)
+// The loop bank file of the song with this index among the active ones; -1 gives the first song's.
+char* cMusicSys::getActiveSongPath(int index)
 {
     int song = 0;
-    int played = -1;
-    while (played != index && song < mNumSongs) {
-        played += (PlayedSongMask >> song) & 1;
-        if (played != index) {
+    int active = -1;
+    while (active != index && song < mNumSongs) {
+        active += (ActiveSongMask >> song) & 1;
+        if (active != index) {
             song++;
         }
     }
@@ -1417,7 +1417,7 @@ INCLUDE_ASM("sound/musicsys", getCurrentLoopPath__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SongName__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", getNumMarkedSongs__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getActiveSongCount__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetNumSongs__9cMusicSys);
 

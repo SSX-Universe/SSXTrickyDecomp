@@ -315,7 +315,8 @@ void cFE3DStateOptions::showGameOptions()
     static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad))->setSelectedByIndex(options->Settings.AutoLoad == 0);
     static_cast<cFE3DMenu*>(getItem(items, kGameOption_ReplayMode))->setSelectedByIndex(options->Settings.FullReplayControls);
     static_cast<cFE3DMenu*>(getItem(items, kGameOption_MaxBoarders))->setSelectedByIndex(options->Settings.MaxBoarders - 2);
-    static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->setValue(cAppMan::TheAppMan->func_0017B970());
+    static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))
+        ->setValue(cAppMan::TheAppMan->getBrightness());
 }
 #endif
 
@@ -961,7 +962,7 @@ void cFE3DStateOptions::createGamePage()
     bar->Maximum = 1.0f;
     bar->Minimum = 0.0f;
     bar->Step = 0.02f;
-    bar->setValue(cAppMan::TheAppMan->func_0017B970());
+    bar->setValue(cAppMan::TheAppMan->getBrightness());
     menu->format();
 }
 #endif

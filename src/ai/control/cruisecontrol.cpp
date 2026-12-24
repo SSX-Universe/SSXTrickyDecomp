@@ -9,6 +9,7 @@
 #include "sound/ssxSpeech.h"
 #include "bx/bxutil.h"
 #include "ui/overlaycolours.h"
+#include "math/eamath.h"
 #endif
 
 INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__14cCruiseControli);
@@ -56,7 +57,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
             moveBrake(0.0f);
             if (Brake.X == 0.0f) {
                 setControlState(CS_Prewind);
-                func_00122D90(1);
+                beginHighlight(kHighlight_Trick);
                 return;
             }
         } else if (Crouch.X > 0.0f && EA::Math::fAbs(Lean.X) < 0.2f && Brake.X == 0.0f &&
@@ -217,11 +218,11 @@ INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__19cChangeFakieControli);
 void cChangeFakieControl::gainFocus(int previous)
 {
     IsRidingFakie = !IsRidingFakie;
-    rotateOrientation(Up, 3.1415927f);
-    RiderAnim.changeHeadingOffset(3.1415927f);
+    rotateOrientation(Up, EA::Math::kPi);
+    RiderAnim.changeHeadingOffset(EA::Math::kPi);
     cBoarder* rider = this;
     bool isFakie = rider->IsRidingFakie;
-    float heading = isFakie ? 3.1415927f : 0.0f;
+    float heading = isFakie ? EA::Math::kPi : 0.0f;
     cBoarderAnim* animation = &rider->RiderAnim;
     animation->setHeadingOffset(heading);
     rider->Lean.X = -rider->Lean.X;
@@ -349,7 +350,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
         }
         if (EA::Math::fAbs(turn) > 0.5f || Forward * Velocity < 0.0f) {
             IsRidingFakie = !IsRidingFakie;
-            RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
+            RiderAnim.setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
             RiderAnim.setIsFlipped(IsRidingFakie);
             if (Entry->IsGoofy) {
                 turn = -turn;
@@ -359,7 +360,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
             } else if (turn < -0.5f) {
                 RiderAnim.play(kAID_R_SWITCH180TS, 0, PLAY_FROM_START);
             } else {
-                rotateOrientation(Up, 3.1415927f);
+                rotateOrientation(Up, EA::Math::kPi);
                 RiderAnim.play(kAID_R_UNSWITCH, 0, PLAY_FROM_START);
             }
         }
@@ -419,7 +420,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__16cLandHardControli);
 #ifdef SKIP_ASM
 void cLandHardControl::loseFocus(int next)
 {
-    func_00122D70();
+    endHighlight();
     cBoarder* rider = this;
     rider->Crouch.clear();
     rider->Brake.clear();
@@ -500,7 +501,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__18cLandNormalControli);
 #ifdef SKIP_ASM
 void cLandNormalControl::loseFocus(int next)
 {
-    func_00122D70();
+    endHighlight();
 }
 #endif
 
@@ -572,7 +573,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__15cPrewindControlRC11tControlCmd
 #ifdef SKIP_ASM
 void cPrewindControl::update(const tControlCmd& cmd)
 {
-    if (RailslideMode == 0 && (cmd.CruiseCmd.Unknown2 || cPrewindControlState::Unknown08 || FinishTime >= 0)) {
+    if (RailslideMode == kRSM_None && (cmd.CruiseCmd.Unknown2 || cPrewindControlState::Unknown08 || FinishTime >= 0)) {
         PrewindSpin.RateSlide(0.0f, 2.000505f);
         PrewindFlip.RateSlide(0.0f, 2.000505f);
         cPrewindControlState::Unknown08 = 1;

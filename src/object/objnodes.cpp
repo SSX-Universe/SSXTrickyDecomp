@@ -34,8 +34,7 @@ extern int gRenderBuckets[13]; // the buckets that are drawn, in order
 
 INCLUDE_ASM("object/objnodes", renderBuckets__FP5cGame);
 #ifdef SKIP_ASM
-// Draws the nodes of the buckets, in the order of the table.
-// Descriptive name: Renders the game's draw buckets.
+// Descriptive name: draws the nodes of the buckets, in the order of the table.
 void renderBuckets(cGame* game)
 {
     for (int i = 0; i < 13; i++) {
@@ -44,7 +43,7 @@ void renderBuckets(cGame* game)
 }
 #endif
 
-INCLUDE_ASM("object/objnodes", func_001C72E8__FP5cGame);
+INCLUDE_ASM("object/objnodes", renderGame__FP5cGame);
 #ifdef SKIP_ASM
 // Descriptive name: a value kept between two limits.
 static inline float clamp(float value, float low, float high)
@@ -53,15 +52,15 @@ static inline float clamp(float value, float low, float high)
 }
 
 // Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
-void func_001C72E8(cGame* game)
+void renderGame(cGame* game)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     if (game->FrameRate < 0.0f) {
         game->FrameRate = 0.0f;
     }
     int now = cAppMan::TheAppMan->TimerTick;
-    int last = game->Unknown6C;
-    game->Unknown6C = now;
+    int last = game->LastDrawTick;
+    game->LastDrawTick = now;
     int ticks = now - last;
     if (ticks > 0) {
         game->FrameRate = game->FrameRate * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
@@ -90,8 +89,8 @@ void func_001C72E8(cGame* game)
     for (int i = 0; i < game->NumViews; i++) {
         game->CurrentView = i;
         graphics->SetViewportWindow(reinterpret_cast<const tViewportWindow&>(game->Views[i].Window));
-        graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
-                                         (game->Views + game->CurrentView)->View.Unknown54, farZ);
+        graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.HalfFieldOfView,
+                                         (game->Views + game->CurrentView)->View.NearPlane, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->SetBlendMode(GM_BLEND_OPAQUE);
         int layer = graphics->GetDrawLayer();
@@ -103,8 +102,8 @@ void func_001C72E8(cGame* game)
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->drawPatches();
         graphics->SetDrawLayer(layer);
-        if (game->Views[game->CurrentView].View.Unknown58 > lastPicture) {
-            lastPicture = game->Views[game->CurrentView].View.Unknown58;
+        if (game->Views[game->CurrentView].View.LastPicture > lastPicture) {
+            lastPicture = game->Views[game->CurrentView].View.LastPicture;
         }
     }
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
@@ -175,7 +174,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<tModelRecord*>(gCourseResolver.func_00185D68(index));
+    Data = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
 }
 #endif
 
@@ -221,7 +220,7 @@ void cSkyBoxObjNode::render()
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets that are drawn, in order
+int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets (tBucket) that are drawn, in order
 
 INCLUDE_ASM("object/objnodes", _GLOBAL_$I$renderBuckets__FP5cGame);
 
