@@ -2,17 +2,22 @@
 #include "common.h"
 #include "main/gamedata.h"
 #include "realmem.h"
-#include "ai/ai.h"
-#include "bx/appman.h"
+#ifdef SKIP_ASM
+#include "ai/motionstates.h"
 #include "sound/bxaudio.h"
+#include "ai/boarder.h"
+#include "main/memcard.h"
+#include "bx/appman.h"
+#include "ai/ai.h"
+#include "main/lessonman.h"
+#include "camera/camera.h"
 #include "ui/overlayman_callees.h"
 #include "string.h"
 #include "bx/bxutil.h"
 #include "ssort.h"
 #include <stdio.h>
-
-#ifdef SKIP_ASM
 #include "ai/aggressionmanager.h"
+
 extern tRiderId kFrontEndRiderOrder[12]; // the riders in the order of the front end
 
 // Descriptive name: the locale text with this id.
@@ -21,8 +26,6 @@ static inline const unsigned short* getText(int id)
     return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379D20);
 
 INCLUDE_ASM("main/gamedata", init__9cGameData);
 #ifdef SKIP_ASM
@@ -155,8 +158,6 @@ void cGameData::applyOptions()
     setupStatPoints();
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379D58);
 
 INCLUDE_ASM("main/gamedata", resetOptions__9cGameData);
 #ifdef SKIP_ASM
@@ -565,104 +566,6 @@ void cGameData::resetOptions()
     func_00166C70();
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379D88);
-
-INCLUDE_RODATA("main/gamedata", D_00379D90);
-
-INCLUDE_RODATA("main/gamedata", D_00379D98);
-
-INCLUDE_RODATA("main/gamedata", D_00379DA0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DA8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DB0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DB8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DC0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DC8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DD0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DE0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DE8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DF8);
-
-INCLUDE_RODATA("main/gamedata", D_00379E00);
-
-INCLUDE_RODATA("main/gamedata", D_00379E08);
-
-INCLUDE_RODATA("main/gamedata", D_00379E10);
-
-INCLUDE_RODATA("main/gamedata", D_00379E20);
-
-INCLUDE_RODATA("main/gamedata", D_00379E28);
-
-INCLUDE_RODATA("main/gamedata", D_00379E30);
-
-INCLUDE_RODATA("main/gamedata", D_00379E40);
-
-INCLUDE_RODATA("main/gamedata", D_00379E48);
-
-INCLUDE_RODATA("main/gamedata", D_00379E50);
-
-INCLUDE_RODATA("main/gamedata", D_00379E58);
-
-INCLUDE_RODATA("main/gamedata", D_00379E60);
-
-INCLUDE_RODATA("main/gamedata", D_00379E68);
-
-INCLUDE_RODATA("main/gamedata", D_00379E70);
-
-INCLUDE_RODATA("main/gamedata", D_00379E78);
-
-INCLUDE_RODATA("main/gamedata", D_00379E80);
-
-INCLUDE_RODATA("main/gamedata", D_00379E88);
-
-INCLUDE_RODATA("main/gamedata", D_00379E90);
-
-INCLUDE_RODATA("main/gamedata", D_00379E98);
-
-INCLUDE_RODATA("main/gamedata", D_00379EA0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EA8);
-
-INCLUDE_RODATA("main/gamedata", D_00379EB0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EB8);
-
-INCLUDE_RODATA("main/gamedata", D_00379EC8);
-
-INCLUDE_RODATA("main/gamedata", D_00379ED0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EE0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EE8);
-
-INCLUDE_RODATA("main/gamedata", D_00379EF8);
-
-INCLUDE_RODATA("main/gamedata", D_00379F00);
-
-INCLUDE_RODATA("main/gamedata", D_00379F10);
-
-INCLUDE_RODATA("main/gamedata", D_00379F18);
-
-INCLUDE_RODATA("main/gamedata", D_00379F20);
-
-INCLUDE_RODATA("main/gamedata", D_00379F30);
-
-INCLUDE_RODATA("main/gamedata", D_00379F38);
-
-INCLUDE_RODATA("main/gamedata", D_00379F40);
-
-INCLUDE_RODATA("main/gamedata", D_00379F48);
-
-INCLUDE_RODATA("main/gamedata", D_00379F58);
 
 INCLUDE_ASM("main/gamedata", resetPlayerNames__9cGameData);
 #ifdef SKIP_ASM
@@ -1093,10 +996,6 @@ int getPageSize(int count)
     return 5;
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379FA8);
-
-INCLUDE_RODATA("main/gamedata", D_00379FD0);
 
 INCLUDE_ASM("main/gamedata", getFirstOfPage__Fi);
 #ifdef SKIP_ASM
@@ -1563,7 +1462,7 @@ void cGameData::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 #ifdef SKIP_ASM
-extern tAIUnknown32ECA0 gBeatenRecords[5]; // in _Unknown/tu_00166840
+extern tAIUnknown32ECA0 gBeatenRecords[5]; // in main/gamedatarecords
 
 // Puts an entry in the list where its value belongs; 0 when it isn't good enough.
 tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);

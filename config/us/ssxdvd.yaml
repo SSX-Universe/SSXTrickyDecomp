@@ -714,7 +714,7 @@ segments:
       - [0x271180, .rodata, ai/ridermetrix]
       - [0x272790, .rodata, ai/boardersequence]
       - [0x27a100, .rodata, ai/boarderanim]
-      - [0x27ad20, .rodata, main/gamedata]
+      - [0x27ad20, rodata]  # main/gamedata; from asm until the inline of camera/camera.h that writes the 16 zero bytes at 0x379D30 is known
       - [0x27b748, .rodata, _Unknown/tu_00166840]
       - [0x27b7d8, .rodata, main/raceopening]
       - [0x27ed10, .rodata, main/riderstats]
