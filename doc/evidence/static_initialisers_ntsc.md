@@ -39,7 +39,7 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 0010AFE8 | 0010B064 | `func_0010AFE8` | `bx/text_0010AFE8` | gap | yes |
 | 0010C0A0 | 0010C11C | `func_0010C0A0` | `bx/text_0010AFE8` | gap | yes |
 | 001107B0 | 0011082C | `func_001107B0` | `bx/text_0010EBD0` | gap | yes |
-| 00114948 | 00114A64 | `func_00114948__Fv` | `ai/aistate` | open (4) | yes |
+| 00114948 | 00114A64 | `func_00114948__Fv` | `ai/ai` | open (4) | yes |
 | 00115CE8 | 00115DB8 | `func_00115CE8` | `bx/text_00115A30` | gap | yes |
 | 001165C8 | 00116644 | `func_001165C8__Fv` | `ai/aiworld` | open (2) | yes |
 | 001167A8 | 00116824 | `func_001167A8` | `bx/text_00116668` | gap | yes |
