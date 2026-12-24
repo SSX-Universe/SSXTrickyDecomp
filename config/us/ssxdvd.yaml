@@ -178,7 +178,6 @@ segments:
       - [0x732e8, cpp, _Unknown/tu_001722E8]
       - [0x741f8, cpp, _Unknown/tu_001731F8]
       - [0x791c0, cpp, camera/camcontrol]  # descriptive
-      - [0x79fa0, cpp, _Unknown/tu_00178FA0]
       - [0x7a0b0, cpp, _Unknown/unk_001790B0]
       - [0x7a0b8, cpp, _Unknown/tu_001790B8]
       - [0x7a138, cpp, _Unknown/tu_00179138]
@@ -745,7 +744,7 @@ segments:
       - [0x283170, .rodata, _Unknown/tu_001720C0]
       - [0x283df0, .rodata, _Unknown/tu_001731F8]
       - [0x284830, .rodata, camera/camcontrol]
-      - [0x284e80, .rodata, _Unknown/tu_00178FA0]
+      - [0x2850b0, rodata]
       - [0x2863f0, .rodata, input/input]
       - [0x286790, .rodata, input/ps2pad]
       - [0x2868e0, .rodata, _Unknown/tu_0017AD10]
