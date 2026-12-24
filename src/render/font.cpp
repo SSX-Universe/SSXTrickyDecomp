@@ -17,8 +17,6 @@
 #include "render/unknown337fe8.h"
 
 
-// Descriptive name: Whether the blinking text cursor shows.
-extern int gTextCursorVisible; // whether the cursor shows
 // Descriptive name: Counts down the frames to the text cursor's next change.
 extern int gTextCursorTimer; // counts down to the cursor's next change
 #endif

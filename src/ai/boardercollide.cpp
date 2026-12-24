@@ -18,10 +18,10 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
-// Descriptive name: The spins of which a hard bump gives a rider one at random.
-extern const float kBumpSpins[5];
 
 #ifdef SKIP_ASM
+// Descriptive name: The spins of which a hard bump gives a rider one at random.
+extern const float kBumpSpins[5];
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
 static inline int getTick() { return cAppMan::TheAppMan->Game->AI->Tick; }
 
@@ -273,6 +273,9 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
 INCLUDE_RODATA("ai/boardercollide", D_00368528);
 
 INCLUDE_RODATA("ai/boardercollide", kBumpSpins);
+#ifdef SKIP_ASM
+const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.14159265f, -2.0f * 3.14159265f };
+#endif
 
 INCLUDE_ASM("ai/boardercollide", checkObjectCollisions__8cBoarder);
 #ifdef SKIP_ASM

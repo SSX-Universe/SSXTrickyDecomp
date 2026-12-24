@@ -1425,8 +1425,6 @@ void PATH_fade(int tracks, int volume, int milliseconds)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "pathi.h"
 
-extern char D_003B8E40[];
-
 PATHPROJECT* pfstate = 0;
 void (*songprogress)(int project, int node) = 0;
 signed char inited = 0;
@@ -1437,10 +1435,7 @@ signed char pflock = -1;
 int D_003495D4 = 0;
 int D_003495D8[2] = { 0 };
 PATHPROJECT pfstates[4] = { { 0 } };
-char* pathlibauthor = D_003B8E40;
+char* pathlibauthor = "PATHAUTH:  Barton Jaques, Friday 12:14PM May 25, 2001, v11S";
 // Nothing refers to these.
 int D_00349D34 = 0;
 int D_00349D38[2] = { 0 };
-
-INCLUDE_RODATA("lib/path/pathfinder", D_003B8E40);
-

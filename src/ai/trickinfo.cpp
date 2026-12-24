@@ -326,4 +326,6 @@ tTrickInfoEntry kTrickTextPictures[12] = {
     { 'x', 1.0f, 5, 4, 18, 101 },
 };
 // The trick keys, by rider and trick.
+#include "ai/trickname.h"
+
 tTrickKeys gTrickKeys[12][30] = { { { 0 } } };

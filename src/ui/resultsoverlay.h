@@ -9,6 +9,7 @@
 // the unit, in the reverse of the declaration order.
 
 #include "main/memcard.h"
+#include "main/gamedata.h"
 #include "ui/backdropoverlay.h"
 #include "ui/overlayman_callees.h"
 #include "ui/saveoverlay.h"

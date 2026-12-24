@@ -807,11 +807,8 @@ struct tHiScoreRecord {
     /* 0x8 */ tRecordTable* Part;
     /* 0xC */ tRecordEntry* Entry;
 };
-// Descriptive name: The records the riders of the race have beaten.
-extern tHiScoreRecord gBeatenRecords[5]; // in main/gamedatarecords
-
-// Descriptive name: The riders in the order the front end shows them.
-extern tRiderId kFrontEndRiderOrder[12];
+// Descriptive name: The records the riders of the race have beaten. In main/gamedatarecords.
+extern tHiScoreRecord gBeatenRecords[5];
 
 // A record of the table at 0x332F28 (0x1C bytes).
 // Descriptive name: A course's fixed data: its name and its files.

@@ -1018,6 +1018,8 @@ void cFE3D::Init()
     mb_default = flags;
     cAppMan::TheAppMan->LoadStep = 10;
 }
+
+const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200 }, { 200, 0x400 }, { 32, 0x800 } };
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
