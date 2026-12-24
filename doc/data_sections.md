@@ -204,11 +204,11 @@ library units can both use it.
    `python3 tools/check_bytes.py <unit>` must be clean. If the SHA-1 differs, the first differing byte's object in
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
-**Linked: 184 units**, every one verified by the link:
-- 56 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
+**Linked: 182 units**, every one verified by the link:
+- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
   (0x80), `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
-- two of them keep functions as asm: `_Unknown/tu_0018E850` (1) and `_Unknown/tu_00167208` (2);
+- one of them keeps functions as asm: `_Unknown/tu_00167208` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0022E550 (the pilot), tu_0026CDC8,
