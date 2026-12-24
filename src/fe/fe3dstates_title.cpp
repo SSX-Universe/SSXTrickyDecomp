@@ -11,7 +11,6 @@
 #include "_Unknown/tu_002B51D8.h"
 #include "ai/ai.h"
 #include "main/gamedata.h"
-#include "main/memcard.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"

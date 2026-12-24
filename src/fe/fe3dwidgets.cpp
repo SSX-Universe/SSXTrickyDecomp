@@ -10,7 +10,6 @@
 #include "fe/fe3dscene.h"
 #include "main/lessonman.h"
 #include "ui/overlayman_callees.h"
-#include "main/memcard.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlayrecord.h"
