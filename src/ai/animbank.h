@@ -129,6 +129,8 @@ public:
     tSequenceAnim* createAnim(int anim);
     // Descriptive name: loads the bank's file and unpacks it.
     void load(int index);
+    // Nothing calls it. That it belongs to this class is taken from its place between load and startLoad.
+    int func_001589B0();
     // Descriptive name: asks for the bank's file.
     void startLoad(cAsyncBigFile* file, int index);
     // Descriptive name: whether the bank's file is there.
@@ -190,5 +192,6 @@ public:
     /* 0x724 */ tAnimBankEntry Entries[0x1BE];
 };
 extern cAIUnknown3211A8 D_003211A8;
+extern char D_00321190[]; // "data/char/anm.big"; bx/appman's cApplication::InitOnce opens it too
 
 #endif

@@ -1536,11 +1536,6 @@ INCLUDE_RODATA("util/bxps2memcard", _vt$11cPS2MemCard);
 INCLUDE_ASM("util/bxps2memcard", __tf11cPS2MemCard);
 
 INCLUDE_ASM("util/bxps2memcard", _$_8cMemCard);
-#ifdef SKIP_ASM
-cMemCard::~cMemCard()
-{
-}
-#endif
 
 INCLUDE_ASM("util/bxps2memcard", __tf8cMemCard);
 

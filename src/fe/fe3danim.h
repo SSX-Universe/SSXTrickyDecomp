@@ -4,9 +4,9 @@
 #include "bx/bxobjnode.h"
 #include "ui/uidef.h"
 #include "math/vector.h"
-#include "object/railmannode.h"
 
 class cAIUnknownView;
+class cCameraNode;
 struct tInstanceRecord;
 
 // The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and

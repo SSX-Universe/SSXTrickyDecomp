@@ -604,7 +604,7 @@ void func_0025FED0(cAIUnknownRefMan* man, void* object)
                 } else {
                     int script = getWScriptHeaderId(reinterpret_cast<cObjUnknown346488*>(man), inst, 0);
                     if (script != -1) {
-                        startScript(script, inst);
+                        cScriptNode::startScript(script, inst);
                     }
                 }
             }
@@ -659,7 +659,7 @@ void func_00260108(cAIUnknownRefMan* man, void* object)
                 }
                 int script = getWScriptHeaderId(reinterpret_cast<cObjUnknown346488*>(man), inst, 2);
                 if (script != -1) {
-                    startScript(script, inst);
+                    cScriptNode::startScript(script, inst);
                 } else if (inst->m_pActiveNode) {
                     inst->m_pActiveNode->loseFocus();
                 }

@@ -519,4 +519,20 @@ struct tBoundBox {
     /* 0x10 */ t4Vector MaxPoint;
 };
 
+// Four floats without the 16-byte alignment of t4Vector (retail copies one with ldl/ldr/sdl/sdr).
+struct tVec4F {
+    tVec4F() {}
+    tVec4F(float x, float y, float z, float w)
+        : X(x),
+          Y(y),
+          Z(z),
+          W(w)
+    {
+    }
+    float X;
+    float Y;
+    float Z;
+    float W;
+};
+
 #endif /* MATH_VECTOR_H */

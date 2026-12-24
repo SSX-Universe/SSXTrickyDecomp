@@ -5,7 +5,8 @@
 // ai/ai those before cAIState's at 0x365040). They give the order of the classes: the motions and
 // controls stand in the reverse of their declaration, their states in the order of theirs.
 
-#include "ai/ai.h"
+#include "ai/motionstates.h"
+#include "ai/boarder.h"
 #include "ai/boardercmd.h"
 #include "render/ps2graphicsman.h"
 #include "math/quat.h"
@@ -25,134 +26,6 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
-
-// The saved states. Each derives from cReplayRecordHeader (their type info).
-class cAirMotionState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ char Unknown08[0x18];
-};
-
-class cGroundMotionState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // where the board's chatter is, in radians (SSX 3's ChatterTime)
-};
-
-class cRailSlideMotionState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // how far the rider leans on the rail, in degrees or radians (SSX 3's RailLeanAngle)
-    /* 0x0C */ float Unknown0C; // the time on the rail in seconds (SSX 3's RailTime)
-};
-
-// How a wipe-out starts (unnamed).
-// It is SSX 3's tCollideInfo (position, direction, reflection and speed of a hit).
-struct tAIUnknownWipeOut {
-    /* 0x00 */ t4Vector Unknown00;
-    /* 0x10 */ t4Vector Unknown10;
-    /* 0x20 */ t4Vector Velocity;
-    /* 0x30 */ float Unknown30;
-};
-
-class cWipeoutMotionState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // over 0.1 the slide sound is silent
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ float Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x20 */ tAIUnknownWipeOut WipeOut;
-};
-
-class cWipeOutRecoverMotionState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ int Unknown08;
-};
-
-class cBumpControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // the spin a hard bump gives him
-    /* 0x0C */ float Unknown0C; // the angle turned so far
-};
-
-class cCruiseControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // the seconds since lookBehind last had something to do
-    /* 0x0C */ float Unknown0C; // the same for func_00103660
-    /* 0x10 */ int Unknown10;
-};
-
-class cFinishLineControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ int Unknown08; // the step of the sequence after the finish
-    /* 0x0C */ int Unknown0C; // the frames since
-};
-
-class cResetWaitControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // the seconds waited
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ int Unknown14;
-};
-
-class cLessonWaitControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ int Unknown08;
-};
-
-class cGateAnticipateControlState : public cReplayRecordHeader {
-public:
-    // SSX 3's names (its cGateControlState).
-    /* 0x08 */ float HeldAtExtremeSec;
-    /* 0x0C */ float CurThrustMin;
-    /* 0x10 */ float CurThrustMax;
-};
-
-class cLandNormalControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08;
-};
-
-class cNaturalAirControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08; // the rider's Unknown214 when the control began
-};
-
-class cPrewindControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ int Unknown08;
-};
-
-class cRailSlideControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C; // the angle turned so far, in degrees
-    /* 0x10 */ int Unknown10;
-};
-
-class cSpinControlState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ float Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ float Unknown24;
-    /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown76C; // how fast he turns, in radians a second; its handler offset, as the rider has an Unknown2C
-    /* 0x30 */ float Unknown770; // how fast he flips; its handler offset
-    /* 0x34 */ float Unknown34; // the angle about Unknown40 (getAirTurn)
-    /* 0x38 */ char Unknown38[8];
-    /* 0x40 */ t4Vector Unknown40;
-    /* 0x50 */ float Unknown50;
-    /* 0x54 */ float Unknown54;
-    /* 0x58 */ bool Unknown58;
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64;
-    /* 0x68 */ char Unknown68[8];
-};
 
 struct tBoarderRenderVector {
     tBoarderRenderVector() {}

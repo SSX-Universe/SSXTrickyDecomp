@@ -5,19 +5,8 @@
 #include "object/counternode.h"
 #include "object/objunknown346488.h"
 #include "object/nodereplay.h"
+#include "realmem.h"
 #include "replay/recordheader.h"
-
-// A pose's pointer is saved relative to its table (descriptive names).
-inline void makeRelative(tScriptPose& pose)
-{
-    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) -
-                                             reinterpret_cast<int>(gCourseData.SphereTrees));
-}
-inline void makeAbsolute(tScriptPose& pose)
-{
-    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(gCourseData.SphereTrees) +
-                                             reinterpret_cast<int>(pose.Unknown30));
-}
 
 // A script of the script table (unnamed): a run of commands, each starting with its type and its size.
 struct tScriptCommand {
@@ -143,25 +132,12 @@ void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScript
 void restartScript(const char* name); // fires a script event by name
 // Descriptive name: ends the node that plays the script of this name.
 void stopScript(const char* name);
-// Descriptive name: starts a script, without a rider.
-void startScript(int script, void* unknown);
 
 // A script node's saved state (RTTI name), written to the replay as one piece. Size 0xB0.
 class cScriptNodeState : public cReplayRecordHeader {
 public:
-    void write(cBxReplayFrame* data)
-    {
-        makeRelative(End);
-        StateSize = sizeof(cScriptNodeState);
-        StateMarker = 0xDEADBF01;
-        data->write(reinterpret_cast<const char*>(this), sizeof(cScriptNodeState));
-        makeAbsolute(End);
-    }
-    void read(cBxReplayFrame* data)
-    {
-        data->read(reinterpret_cast<char*>(this), sizeof(cScriptNodeState));
-        makeAbsolute(End);
-    }
+    void write(cBxReplayFrame* data);
+    void read(cBxReplayFrame* data);
 
     // StateSize is 0xB0 and StateMarker 0xDEADBF01 when written.
     /* 0x08 */ int Unknown38;
@@ -201,6 +177,14 @@ public:
     void makeCamera(struct tMakeCameraData* data);
     // Descriptive name: the rider the script follows.
     tScriptRider* getRider() { return Rider; }
+    // Descriptive name: starts a script, without a rider. Retail has one copy, behind object/scriptnode's static initialiser, and
+    // the string at the start of the .rodata of every file that includes the header. In the build made of retail's asm those
+    // strings are in the data already, so the body is left out there.
+#ifdef SKIP_ASM
+    static void startScript(int script, void* unknown) { new ("Script", 0x40000000) cScriptNode(3, script, unknown, 0, 0, 0); }
+#else
+    static void startScript(int script, void* unknown);
+#endif
 
     /* 0xE0 */ tScriptData* Script; // from the script table
     /* 0xE4 */ tInstanceRecord* Unknown0E4; // the instance the script runs on, 0 for none
