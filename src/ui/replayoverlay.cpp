@@ -629,8 +629,8 @@ void cReplayControlOverlay::renderBack()
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
         }
         if (PanelMoving || Unknown488) {
-            float width = getOverlayPicture(0x37)->Width;
-            float height = getOverlayPicture(0x37)->Height;
+            float width = getOverlayPicture(PICTURE_PANEL_CORNER)->Width;
+            float height = getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
             float scale = 340.0f / width;
             float top = PanelTop - 26.0f;
             float bottomEdge = height * 0.21f;
@@ -649,8 +649,8 @@ void cReplayControlOverlay::renderBack()
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             }
             graphics->SetDrawLayer(0xC);
-            drawPicture(0x37, -20.0f, top, 2, scale, 1.0f);
-            drawPicture(0x37, 320.0f, top, 3, scale, 1.0f);
+            drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, 2, scale, 1.0f);
+            drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, 3, scale, 1.0f);
         }
         graphics->SetDrawLayer(0xD);
         if (!PanelMoving) {
@@ -662,14 +662,14 @@ void cReplayControlOverlay::renderBack()
             }
             graphics->SetDrawLayer(0xE);
             gShapeRenderer.setColour(shadow);
-            drawPicture(0x61, Unknown360 - width - 42.0f, PanelTop - 43.0f, 0x60, 1.0f, 1.0f);
+            drawPicture(PICTURE_DPAD, Unknown360 - width - 42.0f, PanelTop - 43.0f, 0x60, 1.0f, 1.0f);
             graphics->SetDrawLayer(0xF);
             if (Unknown488 == Unknown48C) {
                 gShapeRenderer.setColour(white);
-                drawPicture(0x65, Unknown360 - width - 42.0f, PanelTop - 33.0f, 0x60, 1.0f, 1.0f);
+                drawPicture(PICTURE_DPAD_DOWN, Unknown360 - width - 42.0f, PanelTop - 33.0f, 0x60, 1.0f, 1.0f);
             } else {
                 gShapeRenderer.setColour(white);
-                drawPicture(0x64, Unknown360 - width - 41.0f, PanelTop - 52.0f, 0x60, 1.0f, 1.0f);
+                drawPicture(PICTURE_DPAD_UP, Unknown360 - width - 41.0f, PanelTop - 52.0f, 0x60, 1.0f, 1.0f);
             }
         }
         graphics->SetDrawLayer(0xD);
@@ -832,7 +832,7 @@ void cReplayControlOverlay::drawTimelineMarks()
         int first = ViewStart + Unknown474;
         int i;
         bool atSlot = false;
-        float height = getOverlayPicture(0x2A)->Height * 0.85f;
+        float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.85f;
         float y = PanelTop * (448.0f / 480.0f) + 68.92308f;
         float half = height * 0.5f - 1.0f;
         float left = Unknown36C * 0.8f + 15.0f - 179.2f;
@@ -911,8 +911,8 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
             x -= 2.0f;
             y -= half + 2.0f;
-            float scale = 7.0f / getOverlayPicture(0x2A)->Width;
-            drawPicture(0x2A, x - 1.0f, y - 4.0f, 0, scale, 1.2f);
+            float scale = 7.0f / getOverlayPicture(PICTURE_BOX_FILLING)->Width;
+            drawPicture(PICTURE_BOX_FILLING, x - 1.0f, y - 4.0f, 0, scale, 1.2f);
         }
         endTimelineView();
     }
@@ -998,8 +998,8 @@ void cReplayControlOverlay::drawTimeline()
             gShapeRenderer.setColour(red);
         }
         float offset = progress * 409.6f;
-        float scale = 5.0f / getOverlayPicture(0x2A)->Width;
-        drawPicture(0x2A, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
+        float scale = 5.0f / getOverlayPicture(PICTURE_BOX_FILLING)->Width;
+        drawPicture(PICTURE_BOX_FILLING, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
         endTimelineView();
     }
 }
@@ -1057,15 +1057,15 @@ void cReplayControlOverlay::drawShortHelp()
     }
     float y0 = PanelTop + 35.0f;
     float y1 = PanelTop + 83.0f;
-    drawPicture(0x74, pictureX0, y0, 0x60, 1.0f, 1.0f);
-    drawPicture(0x6B, pictureX0, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(0x6A, pictureX1, y0 - 1.0f, 0x60, 1.0f, 1.0f);
-    drawPicture(0x62, pictureX1 - 10.0f, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(0x63, pictureX1 + 10.0f, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_X, pictureX0, y0, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_START, pictureX0, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_SELECT, pictureX1, y0 - 1.0f, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD_LEFT, pictureX1 - 10.0f, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD_RIGHT, pictureX1 + 10.0f, y1, 0x60, 1.0f, 1.0f);
     drawPicture(0x71, pictureX2, y0 + 1.0f, 0x60, 1.0f, 1.0f);
     drawPicture(0x6F, pictureX2, y1 + 1.0f, 0x60, 1.0f, 1.0f);
     gShapeRenderer.setColour(shadow);
-    drawPicture(0x61, pictureX1, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD, pictureX1, y1, 0x60, 1.0f, 1.0f);
     gShapeRenderer.setColour(white);
     y0 -= shift;
     y1 -= shift;
@@ -1502,7 +1502,7 @@ void cReplayOverlay::drawReplayMenu()
     texts[1] = appText(kOVExitReplay);
     texts[2] = appText(kPauseMainContinue);
     drawBackdrop(165.0f, 0xF);
-    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, 0x74, 1, 1, flags);
+    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
     drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
 }
 #endif

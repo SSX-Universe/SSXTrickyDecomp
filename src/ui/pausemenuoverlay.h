@@ -7,6 +7,26 @@
 
 class cPauseMenuOverlay;
 
+// Descriptive names: the lines of the pause menu (tPauseMenuEntry::Id).
+enum tPauseOption {
+    PAUSE_CONTINUE = 1,
+    PAUSE_RESTART = 4,
+    PAUSE_OPTIONS = 5,
+    PAUSE_TRICK_BOOK = 6,
+    PAUSE_QUIT = 7,
+    PAUSE_BRIGHTNESS = 8,
+    PAUSE_HUD_DETAIL = 9,
+    PAUSE_SPLIT_SCREEN = 10,
+    PAUSE_CAMERA_1 = 11,
+    PAUSE_CAMERA_2 = 12,
+    PAUSE_SONG = 13,
+    PAUSE_MASTER_VOLUME = 14,
+    PAUSE_MUSIC_VOLUME = 15,
+    PAUSE_SPEECH_VOLUME = 16,
+    PAUSE_SFX_VOLUME = 19,
+    PAUSE_CHARACTER_SPEECH = 21,
+};
+
 // Descriptive name: a line of a pause menu page. Size 0x18.
 struct tPauseMenuEntry {
     // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.

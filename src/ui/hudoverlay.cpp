@@ -1363,11 +1363,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 graphics->SetDrawLayer(layer);
                 gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
-                float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, 0x38))->ScaleX + boxHeight * 0.37f;
+                float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX + boxHeight * 0.37f;
                 y -= scale * 7.0f;
-                drawPictureTiled(getOverlayPicture(0x3A), x, y, textWidth, boxHeight, 0x20, textWidth, 1.0f);
-                drawPictureSized(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
-                drawPictureSized(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
+                drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight, 0x20, textWidth, 1.0f);
+                drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
+                drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
             } else {
                 gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 drawNumber(this, rider->Unknown008, entry.Flags, left + entry.X, top + entry.Y, scale, 0.0f);
@@ -1404,11 +1404,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth =
-                            static_cast<tOverlayRecord*>(getPicture(Pictures, 0x38))->ScaleX + boxHeight * 0.37f;
+                            static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX + boxHeight * 0.37f;
                         y -= scale * 7.0f;
-                        drawPictureSized(getOverlayPicture(0x3A), x, y, textWidth, boxHeight, 0x20);
-                        drawPictureSized(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
-                        drawPictureSized(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
+                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight, 0x20);
+                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
+                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
                     }
                 } else if (event.getType() == 1) {
                     float time = event.Time / event.Duration;

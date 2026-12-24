@@ -78,6 +78,16 @@ extern unsigned short gResultsHeadings[8][64];
 // Descriptive name: The title of the results screen.
 extern unsigned short gResultsTitle[64];
 
+// Descriptive names: the lines of the menu below the results (tResultsEntry::Id).
+enum tResultsOption {
+    RESULTS_CONTINUE,
+    RESULTS_REPLAY,
+    RESULTS_RESTART,
+    RESULTS_QUIT,
+    RESULTS_HI_SCORES,
+    RESULTS_RESTART_NOW // no menu has this line
+};
+
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
     // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.

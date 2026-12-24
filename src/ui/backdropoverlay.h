@@ -124,9 +124,9 @@ public:
     /* 0x328 */ const unsigned short* MessageLines[2];
     // Descriptive name: the text beside the X button, 0 for none.
     /* 0x330 */ const unsigned short* AcceptPrompt;
-    // Descriptive name: the text beside the triangle, 0 for none.
+    // Descriptive name: the text beside the triangle, which SELECT stands for too; 0 for none.
     /* 0x334 */ const unsigned short* CancelPrompt;
-    // Descriptive name: the text beside the square, 0 for none.
+    // Descriptive name: the text beside the circle, 0 for none.
     /* 0x338 */ const unsigned short* RefusePrompt;
     // Descriptive name: The width of the message's widest line.
     /* 0x33C */ float MessageWidth;

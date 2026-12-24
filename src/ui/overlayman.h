@@ -13,6 +13,7 @@
 #include "bx/appman.h"
 #include "ui/overlayrecord.h"
 #include "fe3d_callees.h"
+#include "ui/overlaypictures.h"
 
 class cPadDevice;
 class cScreenOverlay;
