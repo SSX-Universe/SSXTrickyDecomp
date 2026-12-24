@@ -422,7 +422,7 @@ tAnimObjectBounds* cAnimObjectNode::getBounds()
 INCLUDE_ASM("object/animobject", __14cAnimDeltaNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
 cAnimDeltaNode::cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
-    : cAnimObjectNode(bucket, 0x101, instance, data, start, 1)
+    : cAnimObjectNode(bucket, ATYPE_ANIMDELTA, instance, data, start, 1)
 {
     Delta = 0.0f;
     AnimActive = 0;
@@ -494,7 +494,7 @@ void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/animobject", __14cAnimComboNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
 cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
-    : cAnimObjectNode(bucket, 0x102, instance, data, start, 0)
+    : cAnimObjectNode(bucket, ATYPE_ANIMCOMBO, instance, data, start, 0)
 {
     tModelRecord* model = instance->m_Model;
     tAnimComboData* combo = static_cast<tAnimComboData*>(data);
@@ -641,7 +641,7 @@ void cAnimComboNode::cacheFrame()
 INCLUDE_ASM("object/animobject", __16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
 cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
-    : cAnimObjectNode(bucket, 0x103, instance, data, start, 1)
+    : cAnimObjectNode(bucket, ATYPE_ANIMTEXFLIP, instance, data, start, 1)
 {
     tAnimTexFlipData* flipData = static_cast<tAnimTexFlipData*>(data);
     FlipStep = flipData->FlipSpeed * (1.0f / 60.0f);

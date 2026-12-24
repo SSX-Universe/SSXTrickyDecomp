@@ -118,6 +118,15 @@ public:
     /* 0x24 */ cList Unknown24;
 };
 
+// What the player has chosen to play (UnknownF0); named after EA's texts for the menu's entries.
+enum tFE3DMode {
+    kFEMode_SingleEvent = 0,
+    kFEMode_Practice = 1,
+    kFEMode_WorldCircuit = 2,
+    kFEMode_TrickTutorial = 3,
+    kFEMode_FreeRide = 4,
+};
+
 class cFE3D : public cGameModule {
 public:
     cFE3D() {}

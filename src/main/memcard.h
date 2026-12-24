@@ -140,6 +140,58 @@ extern int gSaveFailedPressed;
 // Descriptive name: Set when the message that the save is too big was left.
 extern int gSaveTooBigPressed;
 
+// What the memory card screens save and load. SSX 3's names; its Profile has no counterpart here.
+enum tMCFileType {
+    kMCFileType_Replay = 0,
+    kMCFileType_Settings = 1,
+};
+
+// The two screens of the memory card overlay, SSX 3's names.
+enum tMCOverlayManagerAction {
+    kMCOVAction_LoadSave = 0,
+    kMCOVAction_DeviceSelect = 1,
+};
+
+// The states of the memory card overlay. SSX 3's names, whose states call the same functions (UpdateSaveDone and so on); the
+// numbers after Save differ, as SSX 3 has more states.
+enum tMCOverlayManagerState {
+    kMCOverlay_Idle = 0,
+    kMCOverlay_Done = 1,
+    kMCOverlay_CheckCardsWait = 2,
+    kMCOverlay_CheckCards = 3,
+    kMCOverlay_NoCardsError = 4,
+    kMCOverlay_CardInvalid = 5,
+    kMCOverlay_ReadingCard = 6,
+    kMCOverlay_Save = 7,
+    kMCOverlay_Cancel = 8,
+    kMCOverlay_OverwriteConfirm = 9,
+    kMCOverlay_FormatConfirm = 10,
+    kMCOverlay_FormatProgress = 11,
+    kMCOverlay_FormatFailed = 12,
+    kMCOverlay_PreSaveFile = 13,
+    kMCOverlay_PreSaveFileDelete = 14,
+    kMCOverlay_CreateFile = 15,
+    kMCOverlay_SaveFile = 16,
+    kMCOverlay_SaveProgress = 17,
+    kMCOverlay_SaveClosing = 18,
+    kMCOverlay_SaveDone = 19,
+    kMCOverlay_SaveFailed = 20,
+    kMCOverlay_SaveTooBig = 21,
+    kMCOverlay_NoFreeBlocks = 22,
+    kMCOverlay_DeleteConfirm = 23,
+    kMCOverlay_DeleteProgress = 24,
+    kMCOverlay_DeleteDoneWait = 25,
+    kMCOverlay_DeleteDone = 26,
+    kMCOverlay_DeleteFailed = 27,
+    kMCOverlay_Load = 28,
+    kMCOverlay_LoadStart = 29,
+    kMCOverlay_LoadProgress = 30,
+    kMCOverlay_LoadClosing = 31,
+    kMCOverlay_LoadDoneWait = 32,
+    kMCOverlay_LoadDone = 33,
+    kMCOverlay_LoadFailed = 34,
+};
+
 class cMCOverlayManager {
 public:
     cMCOverlayManager();

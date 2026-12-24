@@ -3,6 +3,37 @@
 
 #include "main/loadscreens.h"
 
+// Descriptive names: the states of the start screen, after the message each one shows or the call it makes. 4 and 10 only
+// show that the card is being checked; nothing sets them.
+enum tStartScreenState {
+    kStart_Begin = 0,
+    kStart_CheckCard = 1,
+    kStart_CardChecked = 2,
+    kStart_FindSettings = 3,
+    kStart_OpenSettings = 5,
+    kStart_LoadSettings = 6,
+    kStart_CloseSettings = 7,
+    kStart_SettingsLoaded = 8,
+    kStart_FindReplays = 9,
+    kStart_RecheckCard = 11,
+    kStart_CardRechecked = 12,
+    kStart_NotFormatted = 13,
+    kStart_Formatting = 14,
+    kStart_FormatComplete = 15,
+    kStart_FormatFailed = 16,
+    kStart_WrongEncoding = 17,
+    kStart_SettingsCorrupt = 18,
+    kStart_NoSettingsSpace = 19,
+    kStart_ReplayCorrupt = 20,
+    kStart_NoReplaySpace = 21,
+    kStart_CheckFreeEntries = 22,
+    kStart_NoCard = 23,
+    kStart_InvalidCard = 24,
+    kStart_DamagedCard = 25,
+    kStart_CardError = 26,
+    kStart_Done = 27,
+};
+
 // The start screen the game makes (RTTI name; createStartScreen). Size 0x3CC8.
 class cStartScreenSingle : public cStartScreen {
 public:
@@ -17,7 +48,7 @@ public:
     /* 0x3CB8 */ int Unknown3CB8;
     /* 0x3CBC */ int Unknown3CBC;
     /* 0x3CC0 */ int Unknown3CC0;
-    /* 0x3CC4 */ int Unknown3CC4; // the state, 0 to 27
+    /* 0x3CC4 */ int Unknown3CC4; // a tStartScreenState
 };
 
 // Descriptive name: makes the start screen.
