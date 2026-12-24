@@ -38,3 +38,4 @@ _Unknown/tu_00157DA0 getSegmentValue__10tAnimTrackPCUcf
 _Unknown/tu_00157DA0 loadBank__16cAIUnknown3211A8ii
 _Unknown/tu_00128470 func_0012AE18__8cBoarderf
 _Unknown/tu_002C2088 func_002C2088
+realcore/file/ps2/cdvd CDVD_readstep
