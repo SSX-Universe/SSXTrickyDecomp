@@ -17,7 +17,12 @@ struct tOpinion {
 };
 
 // Which of three kinds a board is (descriptive name; the values are only numbered).
-enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
+// The three kinds of board. The names are those of EA's texts for them (kCharBoardBX, ..Freestyle, ..Alpine).
+enum tBoardKind {
+    kBoard_BX = 0,
+    kBoard_Freestyle = 1,
+    kBoard_Alpine = 2,
+};
 
 // An entry of the roster: 0x84 bytes at 0x27E0.
 // Descriptive name: One rider of the race as he was set up.
@@ -811,9 +816,9 @@ extern cGameData gGameData;
 // Descriptive names. The three record lists of a course (tCourseRecords). An enum: with an int here the stores into the
 // list below come in another order than retail's.
 enum tRecordList {
-    kRecordList_A,
-    kRecordList_B,
-    kRecordList_C
+    kRecordList_Race,
+    kRecordList_Showoff,
+    kRecordList_TimedRace
 };
 
 // Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a

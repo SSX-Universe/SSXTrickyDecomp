@@ -291,7 +291,7 @@ void cComputer::getSpinCmd(tComputerInput* input)
             }
         }
         if (mSpinAxis != 0.0f) {
-            int half = BoardKind == 2 ? 360 : 180;
+            int half = BoardKind == kBoard_Alpine ? 360 : 180;
             int angle = static_cast<int>(SpinAngle * 57.295776f);
             if (angle < 0) {
                 angle = -angle;

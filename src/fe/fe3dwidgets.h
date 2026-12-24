@@ -528,7 +528,7 @@ public:
     // Descriptive name: Whether the first widget is centred between left and right.
     int isEntryCentredHorizontally() { return (EntryAlignment & 3) == 0; }
     // Descriptive name: Whether the first widget is centred in both directions.
-    int isEntryCentred() { return EntryAlignment == 0; }
+    int isEntryCentred() { return EntryAlignment == kAlignCentre; }
     // Descriptive name: Whether the first widget is aligned at the top.
     int isEntryAlignedTop() { return (EntryAlignment >> 2) & 1; }
     // Descriptive name: Whether the first widget is aligned at the bottom.
@@ -550,7 +550,7 @@ public:
     // Descriptive name: Whether the second widget is centred between left and right.
     int isWidgetCentredHorizontally() { return (WidgetAlignment & 3) == 0; }
     // Descriptive name: Whether the second widget is centred in both directions.
-    int isWidgetCentred() { return WidgetAlignment == 0; }
+    int isWidgetCentred() { return WidgetAlignment == kAlignCentre; }
     // Descriptive name: Whether the second widget is aligned at the top.
     int isWidgetAlignedTop() { return (WidgetAlignment >> 2) & 1; }
     // Descriptive name: Whether the second widget is aligned at the bottom.
