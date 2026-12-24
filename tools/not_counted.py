@@ -15,8 +15,8 @@ RUNTIME = "the compiler's runtime and the C library"
 FILE_TO_ADDRESS = 0xFF000           # the same for .text, .data, .rodata and .sdata
 # (first address, end, whose)
 CODE = ((0x2BAC00, 0x2BAC78, RUNTIME),    # libgcc/ctors: registers the exception-frame tables at startup, between game and EA code
-        (0x2E55B0, 0x2F44C0, SONY),       # libgraph to libm
-        (0x2F44C0, 0x3063C0, RUNTIME),    # libgcc, libstdc++, newlib
+        (0x2E55B0, 0x2F43B8, SONY),       # libgraph to libm
+        (0x2F43B8, 0x3063C0, RUNTIME),    # libgcc, libstdc++, newlib
         (0x3063C0, 0x30E4D8, SONY),       # libkernl
         (0x30E4D8, 0x30F960, RUNTIME))    # libgcc's long long routines
 DATA = ((0x35AD40, 0x35F6D0),             # .data from libgraph's to its end

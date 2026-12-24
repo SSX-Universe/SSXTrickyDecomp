@@ -31,10 +31,6 @@ INCLUDE_ASM("sce/libm/libm", func_002F4228);
 
 INCLUDE_ASM("sce/libm/libm", func_002F4388);
 
-INCLUDE_ASM("sce/libm/libm", func_002F43B8);
-
-INCLUDE_ASM("sce/libm/libm", func_002F4410);
-
 INCLUDE_RODATA("sce/libm/libm", D_003B9AF0);
 
 INCLUDE_RODATA("sce/libm/libm", D_003B9B00);

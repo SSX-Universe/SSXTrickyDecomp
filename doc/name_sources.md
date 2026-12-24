@@ -550,6 +550,14 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | 0x2B7118-0x2B7180 of `_Unknown/tu_002B7118` | `gamesock/commdriver` (its end) | copies of `cBoolStack`'s inline `pop`, destructor and `clear`. `resize` and `pop` stand a second time at 0x2B79A0 and 0x2B79F8, so they close two files. Compiled from inline functions, our object writes the four copies at retail's distances from the file's start (0x5E0, 0x638, 0x648, 0x698) |
 | 0x2B79F8-0x2B7A08 of `_Unknown/tu_002B79F8` | `gamesock/deci2copydatacommdriver` (its end) | its copy of `pop`, behind its type info 0x2B7950 and its copy of `resize` 0x2B79A0 |
 | 0x2B7180-0x2B71D0 of `_Unknown/tu_002B7118` | `gamesock/checksum` | ordinary code directly behind commdriver's last copy, so a file starts here; only it reads its table 0x348470. Its end is the older border: it may be the start of `deci2copydatacommdriver` |
+| 0x2F43B8-0x2F44C0 of `sce/libm/libm` | `libgcc/_main` (its start) | 0x2F43B8 walks the linker's exit list and 0x2F4410 the startup list 0x348698; `__main` (0x2F44C0) ends by jumping to 0x2F4410; nothing in the maths library calls them |
+| `_Unknown/tu_002F44E0` | `libgcc/_eh`, `libgcc/_exit` (from 0x2F5450) | the exception-frame table 0x35D3B4 lists exactly 0x2F44E0-0x2F544C. The last function is missing in it, and calls the exit-list function 0x2F43B8 |
+| `_Unknown/tu_002F67B0`, asm 0x2F6EB0-0x2F81E0, `_Unknown/tu_002F81E0`, asm 0x2F8BC8-0x2F8D68 | `libgcc/exception` (0x2F67B0), `fp-bit` (0x2F6F08), `frame` (0x2F7AE8), `new` (0x2F8B18), `opnew` (0x2F8BC8), `opvnew` (0x2F8CF0) | one frame table for each C++ file: 0x35D9A8, 0x35DD40, 0x35DDE0, 0x35DE34. `fp-bit` has the functions of `dp-bit` in the same order; `frame` is one .bss object (0x406BD0) used across the old border. The border between those two rests on `fp-bit` ending like `dp-bit` |
+| `_Unknown/tu_002F8D68` | `libgcc/tinfo` | frame table 0x35DE7C |
+| asm 0x2F9438-0x2F9AF0, `_Unknown/tu_002F9AF0` | `libgcc/tinfo2` | frame table 0x35E288 lists 0x2F9438-0x2FA1B4, across the old border |
+
+Second sign for the start of `gamesock/checksum` (0x2B7180), beside the copies that close `gamesock/commdriver`: nothing in commdriver
+calls `computeChecksum` or reads its table; its only callers are in `gamesock/deci2packetlink`, a file further on.
 
 Each joined part was also compiled alone, with its file's headers in the same order, and retail was searched for the .rodata it
 writes (a list found at the part's own place would make it a file of its own):
@@ -653,3 +661,8 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00256188` | `src/render/vu0patch` | descriptive | cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open |
 | `tu_00257DC0` | `src/intersect/intersect` | descriptive | the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open |
 | `tu_002714C0` | `src/fe/flagindex` | descriptive | getFlagIndex, its only function; may belong to fe/fe3dstate |
+| `tu_002F44E0` | `src/libgcc/_eh` | descriptive | the core of the exception runtime; its last function is libgcc/_exit |
+| `tu_002F67B0` | `src/libgcc/exception` | descriptive | C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame |
+| `tu_002F81E0` | `src/libgcc/frame` | descriptive | the lookup of exception-frame tables, from 0x2F7AE8; the end is libgcc/new |
+| `tu_002F8D68` | `src/libgcc/tinfo` | descriptive | type info of classes |
+| `tu_002F9AF0` | `src/libgcc/tinfo2` | descriptive | type info of the built-in and pointer types, from 0x2F9438 |

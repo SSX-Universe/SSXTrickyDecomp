@@ -50,11 +50,6 @@ LIBRARY_UNKNOWN_UNITS = {
     "_Unknown/tu_002E39D0",
     "_Unknown/tu_002E3A5C",
     "_Unknown/tu_002E4510",
-    "_Unknown/tu_002F44E0",
-    "_Unknown/tu_002F67B0",
-    "_Unknown/tu_002F81E0",
-    "_Unknown/tu_002F8D68",
-    "_Unknown/tu_002F9AF0",
     "libc/mlock",
 }
 COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"

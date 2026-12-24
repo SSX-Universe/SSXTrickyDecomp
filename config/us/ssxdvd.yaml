@@ -513,19 +513,21 @@ segments:
       - [0x1f1e28, cpp, sce/libipu/ipuinit]
       - [0x1f20c8, cpp, sce/libmc/libmc]  # descriptive
       - [0x1f3880, cpp, sce/libm/libm]  # descriptive
-      - [0x1f54c0, cpp, libgcc/_main]
-      - [0x1f54e0, cpp, _Unknown/tu_002F44E0]
+      - [0x1f53b8, cpp, libgcc/_main]
+      - [0x1f54e0, cpp, libgcc/_eh]  # descriptive
+      - [0x1f6450, cpp, libgcc/_exit]  # descriptive
       - [0x1f6480, cpp, libgcc/_muldi3]
       - [0x1f64e0, cpp, libgcc/_pure]
       - [0x1f64e8, cpp, libgcc/_udivdi3]
       - [0x1f6ab8, cpp, libgcc/dp-bit]
-      - [0x1f77b0, cpp, _Unknown/tu_002F67B0]
-      - { type: asm, start: 0x1f7eb0, name: bx/text_002F6EB0 }
-      - [0x1f91e0, cpp, _Unknown/tu_002F81E0]
-      - { type: asm, start: 0x1f9bc8, name: bx/text_002F8BC8 }
-      - [0x1f9d68, cpp, _Unknown/tu_002F8D68]
-      - { type: asm, start: 0x1fa438, name: bx/text_002F9438 }
-      - [0x1faaf0, cpp, _Unknown/tu_002F9AF0]
+      - [0x1f77b0, cpp, libgcc/exception]  # descriptive
+      - [0x1f7f08, cpp, libgcc/fp-bit]  # descriptive
+      - [0x1f8ae8, cpp, libgcc/frame]  # descriptive
+      - [0x1f9b18, cpp, libgcc/new]  # descriptive
+      - [0x1f9bc8, cpp, libgcc/opnew]  # descriptive
+      - [0x1f9cf0, cpp, libgcc/opvnew]  # descriptive
+      - [0x1f9d68, cpp, libgcc/tinfo]  # descriptive
+      - [0x1fa438, cpp, libgcc/tinfo2]  # descriptive
       - { type: asm, start: 0x1fb1b8, name: bx/text_002FA1B8 }
       - [0x1fc528, cpp, libc/mlock]  # descriptive
       - { type: asm, start: 0x1fc538, name: bx/text_002FB538 }
@@ -674,11 +676,15 @@ segments:
       - [0x25da48, data]
       - [0x25e320, data, sce/libipu/ipuinit]
       - [0x25e3a0, data, sce/libmc/libmc]
-      - [0x25e3a8, data]
-      - [0x25e3b0, data, _Unknown/tu_002F44E0]
-      - [0x25e9a8, data]
-      - [0x25f200, data, _Unknown/tu_002F9AF0]
-      - [0x25f288, data]
+      - [0x25e3a8, data, libgcc/_main]
+      - [0x25e3ac, data, libgcc/_eh]
+      - [0x25e9a4, data, libgcc/exception]
+      - [0x25ed3c, data, libgcc/new]
+      - [0x25ede0, data, libgcc/opnew]
+      - [0x25ee34, data, libgcc/opvnew]
+      - [0x25ee7c, data, libgcc/tinfo]
+      - [0x25f200, data, libgcc/tinfo2]
+      - [0x25f704, data]
 
       # --- .vudata
       - { type: databin, vram: 0x35f6d0, start: 0x2606d0, name: vudata }
@@ -881,11 +887,11 @@ segments:
       - [0x2baa70, .rodata, sce/libmc/libmc]
       - [0x2baad8, .rodata, sce/libm/libm]
       - [0x2bafb0, .rodata, libgcc/_udivdi3]
-      - [0x2bb0b0, .rodata, _Unknown/tu_002F67B0]
-      - [0x2bb0f0, rodata]
-      - [0x2bb100, .rodata, _Unknown/tu_002F81E0]
-      - [0x2bb240, .rodata, _Unknown/tu_002F8D68]
-      - [0x2bb350, .rodata, _Unknown/tu_002F9AF0]
+      - [0x2bb0b0, .rodata, libgcc/exception]
+      - [0x2bb100, .rodata, libgcc/frame]
+      - [0x2bb1d0, .rodata, libgcc/new]
+      - [0x2bb240, .rodata, libgcc/tinfo]
+      - [0x2bb350, .rodata, libgcc/tinfo2]
       - [0x2bb4f0, rodata]
 
       - { type: gcc_except_table, vram: 0x3bb800, start: 0x2bc800, name: gcc_except_table }

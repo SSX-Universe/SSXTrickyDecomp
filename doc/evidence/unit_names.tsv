@@ -71,3 +71,8 @@ _Unknown/tu_0022E4E0	sound/speechevents_fe	descriptive	one generated speech even
 _Unknown/tu_00256188	render/vu0patch	descriptive	cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open
 _Unknown/tu_00257DC0	intersect/intersect	descriptive	the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open
 _Unknown/tu_002714C0	fe/flagindex	descriptive	getFlagIndex, its only function; may belong to fe/fe3dstate
+_Unknown/tu_002F44E0	libgcc/_eh	descriptive	the core of the exception runtime; its last function is libgcc/_exit
+_Unknown/tu_002F67B0	libgcc/exception	descriptive	C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame
+_Unknown/tu_002F81E0	libgcc/frame	descriptive	the lookup of exception-frame tables, from 0x2F7AE8; the end is libgcc/new
+_Unknown/tu_002F8D68	libgcc/tinfo	descriptive	type info of classes
+_Unknown/tu_002F9AF0	libgcc/tinfo2	descriptive	type info of the built-in and pointer types, from 0x2F9438
