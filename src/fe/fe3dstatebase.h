@@ -3,21 +3,9 @@
 
 #include "ui/uilistops.h"
 #include "fe/fe3dwidget.h"
-
-// Descriptive file name (the real one isn't known). fe/fe3dscene.h includes this: every file with cFE3DScene's type name in
-// retail has those of the operators up to cListFE3DSetActiveDefaultStartDataOp in front of it.
-
-// Operators the front end runs over its widgets. Each calls one virtual slot of the widget on every node.
-class cListFE3DUpdateActivityOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode)
-    {
-        static_cast<cFE3DWidget*>(pNode)->updateActivity();
-        return 0;
-    }
-};
-
 #include "ui/fe3dgroup.h"
+
+// Descriptive file name (the real one isn't known).
 
 class cFE3DWGroup;
 class cFE3DMenu;
@@ -208,16 +196,6 @@ public:
     // Descriptive name: The help text at the bottom.
     /* 0x4C */ cFE3DWidget* HelpText;
     /* 0x50 */ int Unknown50;
-};
-
-// An operator the menu runs over its entries (fe/fe3dmenu).
-class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode)
-    {
-        static_cast<cFE3DThing*>(pNode)->setActiveDefaultStartData();
-        return 0;
-    }
 };
 
 #endif /* FE_FE3DSTATEBASE_H */

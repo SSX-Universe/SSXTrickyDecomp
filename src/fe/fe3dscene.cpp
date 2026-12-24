@@ -9,6 +9,7 @@
 #include "object/scriptnode.h"
 #include "video/videoplayer.h"
 #include "fe/fe3dscene.h"
+#include "sound/soundsys.h"
 #include "ai/boarder.h"
 #include "ai/boarderhandler.h"
 #include "fe/fe3dsound.h"

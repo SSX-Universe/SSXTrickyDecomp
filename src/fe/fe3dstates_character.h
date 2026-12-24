@@ -12,6 +12,7 @@
 #include "bx/asyncbigfile.h"
 #include "main/gamedata.h"
 #include "fe/fe3dwidgets.h"
+#include "fe/fe3dlistwidgets.h"
 
 // The front-end menu screens of the unit `fe/fe3dstates_character` (RTTI names; each derives from cFE3DState and
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names

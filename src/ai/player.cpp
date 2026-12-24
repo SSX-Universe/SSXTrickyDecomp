@@ -696,49 +696,16 @@ INCLUDE_RODATA("ai/player", _vt$7cPlayer);
 INCLUDE_ASM("ai/player", __tf7cPlayer);
 
 INCLUDE_ASM("ai/player", func_001536C8__Fv);
-#ifdef SKIP_ASM
-// No reference to this function or to the next one is known.
-int func_001536C8()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_001536D0__Fv);
-#ifdef SKIP_ASM
-int func_001536D0()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_001536D8__Fv);
-#ifdef SKIP_ASM
-void func_001536D8()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_001536E0__Fv);
-#ifdef SKIP_ASM
-void func_001536E0()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_001536E8__Fv);
-#ifdef SKIP_ASM
-void func_001536E8()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_001536F0__Fv);
-#ifdef SKIP_ASM
-void func_001536F0()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/player", func_001536F8);
 

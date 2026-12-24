@@ -249,3 +249,7 @@ mem/memvars
 realcore/file/cmn/filevars
 realcore/system/cmn/systemvars
 object/broadphasebox
+ui/uidef
+_Unknown/tu_002AD250
+fe/fe3dwidgets
+main/loadmodules
