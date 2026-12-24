@@ -1,9 +1,11 @@
 #include "common.h"
-#include "ai/ai.h"
+#ifdef SKIP_ASM
+#include "ai/boarder.h"
 #include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
 #include "object/objunknown346488.h"
 #include "sound/icepick/worldsound.h"
-#ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
 

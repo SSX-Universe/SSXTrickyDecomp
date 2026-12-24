@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "render/graphicsman.h"
 #include "video/videomodule.h"
+#include "video/videoplayer.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "realmem.h"

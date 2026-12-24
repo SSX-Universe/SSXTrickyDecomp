@@ -107,8 +107,6 @@ cPlayer::~cPlayer()
 }
 #endif
 
-INCLUDE_RODATA("ai/player", D_0036F0A0);
-
 INCLUDE_ASM("ai/player", getControlCmd__7cPlayerP14tComputerInput);
 #ifdef SKIP_ASM
 // The input word of a frame, as each of the rider's control states packs it. ai/computer.cpp has the
@@ -505,8 +503,6 @@ void cPlayer::getControlCmd(tComputerInput* input)
 }
 #endif
 
-INCLUDE_RODATA("ai/player", D_0036F118);
-
 INCLUDE_ASM("ai/player", setInput__7cPlayerP6cInput);
 #ifdef SKIP_ASM
 // Sets up the player's pad from a button map file, and the rumble with it.
@@ -689,10 +685,6 @@ INCLUDE_ASM("ai/player", func_00122D90__7cPlayeri);
 
 INCLUDE_ASM("ai/player", getInput__7cPlayer);
 
-INCLUDE_RODATA("ai/player", _vt$7cPlayer$8cBoarder);
-
-INCLUDE_RODATA("ai/player", _vt$7cPlayer);
-
 INCLUDE_ASM("ai/player", __tf7cPlayer);
 
 INCLUDE_ASM("ai/player", func_001536C8__Fv);
@@ -710,7 +702,5 @@ INCLUDE_ASM("ai/player", func_001536F0__Fv);
 INCLUDE_ASM("ai/player", func_001536F8);
 
 INCLUDE_ASM("ai/player", func_00153718);
-
-INCLUDE_RODATA("ai/player", D_0036F2F8);
 
 INCLUDE_ASM("ai/player", __tf12cPlayerState);
