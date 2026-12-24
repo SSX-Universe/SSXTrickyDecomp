@@ -63,6 +63,7 @@ class cPadDevice {
 public:
     cPadDevice();
     virtual ~cPadDevice() {}
+    int func_0017AB50() { return Unknown00; }
     // Descriptive name: whether the pad says how hard a button is pressed. A button is the number of its bit here.
     virtual int hasPressure(int button);
     // Descriptive name: returns how hard a button is pressed, from 0 to 1.
@@ -109,7 +110,6 @@ public:
     float getRightStickY();
     float getDirectionX();
     float getDirectionY();
-    int func_0017AB50() { return Unknown00; }
 
     // Descriptive names.
     /* 0x00 */ int Unknown00;
