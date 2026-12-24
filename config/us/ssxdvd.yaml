@@ -635,7 +635,7 @@ segments:
       - [0x244998, .data, _Unknown/tu_002307F0]
       - [0x2449a0, data]
       - [0x244a50, .data, bx/asyncbigfile]
-      - [0x246e48, data]
+      - [0x246e48, .data, bx/blockman]
       - [0x246e58, data, bx/bxutil]
       - [0x246e88, .data, util/bxmemcard]
       - [0x246f40, .data, util/bxps2memcard]
