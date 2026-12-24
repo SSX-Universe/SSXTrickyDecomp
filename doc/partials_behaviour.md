@@ -1,8 +1,7 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: ea9e3e12, 102 partials; the code of none of them has changed since 99fffdc9 but
-for the offsets of a few texts.
+all the same. The PC port runs these versions. State: c88c3ff7, 102 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
@@ -165,6 +164,7 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `SayLessonLine__8cBXAudioi`: 00231494 stores differ; 002314A8 stores differ
 - `SayNextRace__8cBXAudio`: 00232174 condition
 - `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi`: 00232540 retail has a branch on lt
+- `shiftJISToAscii__Fi`: 0023D88C r2 at the end; 0023D8A4 condition
 - `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition

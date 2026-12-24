@@ -863,7 +863,7 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", SetSectionSongs__9cMusicSysPCc);
 #ifdef SKIP_ASM
-// Descriptive name: the path of data/config/music.inf, which also maps the songs to the courses' sections.
+// Descriptive name: the path of data/config/musicmap.inf.
 extern const char* kpMusicMapFilename;
 
 void cMusicSys::SetSectionSongs(const char* section)
