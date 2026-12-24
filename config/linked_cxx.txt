@@ -198,3 +198,4 @@ bx/bxobjnode
 util/menu
 _Unknown/tu_001731F8
 _Unknown/tu_0026CF60
+object/keyframeanim
