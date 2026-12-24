@@ -844,7 +844,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
             entry->setVisible(0);
         }
         tARGB colour;
-        func_0019E840(index, &colour);
+        getScoreColourAt(index, &colour);
         Unknown100->unknownSlot9(colour);
         showPageTotal(index);
     }
@@ -1357,7 +1357,7 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
         char text[0x70];
         tARGB colour;
         gGenTrickName(text, &getTrickDef(gGameData.getRiderId(character), trick)->Name);
-        func_0019E840(trick / 5, &colour);
+        getScoreColourAt(trick / 5, &colour);
         Unknown100->unknownSlot9(colour);
         setText(Unknown10C, text);
         Unknown10C->format();

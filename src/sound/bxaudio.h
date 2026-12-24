@@ -179,7 +179,7 @@ public:
     void RiderMusicEvent(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
     // Descriptive name: has MusicEventCallback handle a music event after a second.
     void DelayMusicEvent(int* event); // starts MusicEventCallback after a second for the event whose number event holds
-    // Descriptive name: has the crowd cheer the rider who finishes..
+    // Descriptive name: has the crowd cheer the rider who finishes.
     void CheerFinish(cBoarder* rider);
     void DuckToStream(int mode, float value);
     // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
@@ -219,7 +219,7 @@ public:
     void PlayUberLanded();
     void MaxPowerEvent(cBoarder* rider);
     void InGameDeInit();
-    // Descriptive name: the audio system's update for a frame..
+    // Descriptive name: the audio system's update for a frame.
     void UpdateAudio(int inGame, float seconds);
     // Descriptive name: Loads the song names of the jukebox.
     void LoadJukeboxNames(const char* path);
@@ -228,7 +228,7 @@ public:
     // Descriptive name: Plays a song in the jukebox.
     void PlayJukeboxSong(int index);
     void func_00218E20(cBoarder* rider);
-    // Descriptive name: fades out the sound kept for the rider..
+    // Descriptive name: fades out the sound kept for the rider.
     void FadeRiderSound(cBoarder* rider);
     // Descriptive name: Writes the names of the sound banks.
     void FillBankNames(char* names);
@@ -239,7 +239,7 @@ public:
     int LoadAmbienceBank(int index);
     // Descriptive name: Starts the jukebox.
     void StartJukebox();
-    // Descriptive name: fades out the sound of a move through the front end..
+    // Descriptive name: fades out the sound of a move through the front end.
     void StopTransitionSound();
     // Descriptive name: drops the music stream's requests and pauses the sound.
     void PauseMusicAndSounds();
@@ -248,7 +248,7 @@ public:
     void StopAmbience();
     // Descriptive name: Stops the tunnel ambience.
     void StopTunnelAmbience();
-    // Descriptive name: the sound of leaving the title screen..
+    // Descriptive name: the sound of leaving the title screen.
     void PlayTitleTransition();
     // Descriptive name: sets, from 0 to 1, the value that ShouldSay weighs the announcer's lines with.
     void SetSpeechAmount(float value);
@@ -266,32 +266,32 @@ public:
     int GetPreset() { return mPreset; }
     // Descriptive name: returns the amount of announcer speech.
     float GetSpeechAmount() { return SpeechAmount; }
-    // Descriptive name: whether the arcade sounds are on..
+    // Descriptive name: whether the arcade sounds are on.
     int GetArcadeSFX() { return func_0021E688(); }
     int func_0021E688() { return mArcadeSFX; }
     int GetAudioMode() { return mAudioMode; }
     int GetAudioUpdateState() { return mAudioUpdateState; }
     void SetRailSurface(int value) { RailSurface = static_cast<tRailSurface>(value); }
-    // Descriptive name: lets the next trick's name be said..
+    // Descriptive name: lets the next trick's name be said.
     void allowTrickSpeech()
     {
         NumTrickNamesSaid = 0;
         TrickSpeechAccepted = 1;
     }
-    // Descriptive name: sets the course's section whose music plays..
+    // Descriptive name: sets the course's section whose music plays.
     void setMusicSection(int value)
     {
         MusicSection = value;
         PhraseSection = value;
     }
-    // Descriptive name: sets the section whose inner part was reached..
+    // Descriptive name: sets the section whose inner part was reached.
     void setMusicInnerSection(int value) { MusicInnerSection = value; }
-    // Descriptive name: the course's section whose music plays..
+    // Descriptive name: the course's section whose music plays.
     int getMusicSection() { return MusicSection; }
-    // Descriptive name: turns the arcade sounds on or off (SSX 3's name)..
+    // Descriptive name: turns the arcade sounds on or off (SSX 3's name).
     void SetArcadeSFX(int value);
     void func_00212278(int value);
-    // Descriptive name: goes on with the track's ambience until the start..
+    // Descriptive name: goes on with the track's ambience until the start.
     void StartPreraceAmbience();
     void SetAudioUpdateState(int value);
     // Descriptive name: Stops the song of the jukebox.
@@ -304,7 +304,7 @@ public:
     void func_002123C8();
     void func_002123F8();
     void func_00212428();
-    // Descriptive name: plays a sound at the volume setting being changed..
+    // Descriptive name: plays a sound at the volume setting being changed.
     void PlayVolumeSample(int value);
     // Descriptive name: the sound of a text that is typed out.
     void PlayTextTyping();
@@ -313,10 +313,10 @@ public:
     // Descriptive name: the tick of the points that count up.
     void PlayPointsCount();
     void func_0021C930();
-    // Descriptive name: the sound of moving to the character screens..
+    // Descriptive name: the sound of moving to the character screens.
     void PlayCharacterTransition();
     void func_0021C8A8();
-    // Descriptive name: the sound of moving to the DVD content..
+    // Descriptive name: the sound of moving to the DVD content.
     void PlayDVDContentTransition();
     void func_00212300();
     // Descriptive name: Clears the table of used sound banks.
@@ -339,7 +339,7 @@ public:
     void StopLoadingSound(int flag);
     // Descriptive name: Unloads the sound bank of the load screen.
     void UnloadLoadingScreenBank();
-    // Descriptive name: ends the track's ambience with its last piece..
+    // Descriptive name: ends the track's ambience with its last piece.
     void EndPreraceAmbience();
     // Descriptive name: Plays the music of the replay.
     void PlayReplayMusic();
@@ -371,7 +371,7 @@ public:
     void RequestTunnelAmbience(int value);
     // Descriptive name: a times c over b.
     int ScaleByRatio(int a, int b, int c);
-    // Descriptive name: the sound of moving to the options..
+    // Descriptive name: the sound of moving to the options.
     void PlayOptionsTransition();
     void func_00212680();
     // Descriptive name: the sound of a panel that closes.

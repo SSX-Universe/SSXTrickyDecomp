@@ -2803,15 +2803,15 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
             int opponentTalks = 0;
             if (rider->Driver == kDriver_Player || rider == focus) {
                 riderTalks = 1;
-            } else if (gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider) == 1 ||
-                       (rider->Slots[opponent->AIIndex].Unknown10 > 60.0f &&
-                        rider->Slots[opponent->AIIndex].Unknown1C > 0)) {
+            } else if (gpAggressionManager->getRelation(rider->Entry->Rider,
+                opponent->Entry->Rider) == RELATION_FRIEND ||
+                (rider->Slots[opponent->AIIndex].Unknown10 > 60.0f && rider->Slots[opponent->AIIndex].Unknown1C > 0)) {
                 riderTalks = 1;
             }
             if (opponent->Driver == kDriver_Player || opponent == focus) {
                 opponentTalks = 1;
-            } else if (gpAggressionManager->getRelation(opponent->Entry->Rider, rider->Entry->Rider) == 1 ||
-                       opponent->Slots[rider->AIIndex].Unknown10 > 60.0f) {
+            } else if (gpAggressionManager->getRelation(opponent->Entry->Rider,
+                rider->Entry->Rider) == RELATION_FRIEND || opponent->Slots[rider->AIIndex].Unknown10 > 60.0f) {
                 opponentTalks = 1;
             }
             if (opponentTalks || riderTalks) {
@@ -2909,7 +2909,8 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     if (!audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         return;
     }
-    int opponentHeard = audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius) >= 0;
+    int opponentHeard =
+        audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius) >= 0;
     int riderHeard = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0;
     if (!opponentHeard && !riderHeard) {
         return;

@@ -3,16 +3,13 @@
 
 // The in-game screen overlays (RTTI names) and the manager that owns them. This is the header of the unit
 // `ui/overlayman` (the file's real name is unknown; SSX 3 has no such classes).
-// Inline functions have out-of-line copies in that unit, behind its static initialiser: retail has them at
-// 0x1C0018-0x1C01E8, the destructor last, in the reverse of the declaration order. The overlays' classes follow the same
-// rule, over the headers too, so their order here is the reverse of retail's: this header, ui/backdropoverlay.h,
-// ui/saveoverlay.h, ui/resultsoverlay.h, ui/pausemenuoverlay.h, ui/popoverlays.h. They have no interface pragma: with it
-// the destructors and the members that end in a call come at the start of the unit.
+// Keep the order of the classes and of their inline functions (doc/decomp_workflow.md).
 
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
 #include "ui/overlayrecord.h"
 #include "fe3d_callees.h"
+#include "ui/overlaypictures.h"
 
 class cPadDevice;
 class cScreenOverlay;
@@ -73,8 +70,10 @@ public:
     virtual void update();
     virtual void render();
 
-    int func_001C0258() { return ActivePad; }
-    void func_001C0250(int value) { ActivePad = value; }
+    // Descriptive name: the number of the pad that the overlays read.
+    int getActivePad() { return ActivePad; }
+    // Descriptive name: sets the pad that the overlays read.
+    void setActivePad(int value) { ActivePad = value; }
     // Descriptive name: Hides every overlay.
     void hideAll();
     // Descriptive name: whether a shown overlay keeps the pad from the riders.
