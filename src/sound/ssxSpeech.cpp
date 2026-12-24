@@ -876,9 +876,8 @@ void cBXAudio::SayResultsScreen()
 
 INCLUDE_ASM("sound/ssxSpeech", SayNextRace__8cBXAudio);
 #ifdef SKIP_ASM
-// Tells the crowd's favour before the race: how many of the others are angry with the first player's rider, and how many
-// are not.
-// 97.3%, see doc/problematic_functions.md
+// Tells the crowd's favour before the race: how many of the others are angry with the first player's rider, and how
+// many are not. 97.3%, see doc/problematic_functions.md
 void cBXAudio::SayNextRace()
 {
     SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
@@ -2369,8 +2368,8 @@ void cBXAudio::SayPathBigJump(cBoarder* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", SayUberStart__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayUberStartEvent. The return value it passes on is why retail doesn't end with a tail call (82.5% with
-// the call in place).
+// Descriptive name: sayUberStartEvent. The return value it passes on is why retail doesn't end with a tail call (82.5%
+// with the call in place).
 static inline int sayUberStartEvent()
 {
     return addUberStartEvent();
