@@ -14,7 +14,7 @@ public:
         FrameEndTick = 0;
         FrameType = 0;
     }
-    ~cReplayFrame();
+    ~cReplayFrame() {}
     // Reads a saved frame: its header, then its block (SSX 3's loadFrame).
     bool loadFrame(char** d);
 
@@ -64,10 +64,14 @@ struct tUnknown193A78Save {
 class cUnknown193A78 {
 public:
     cUnknown193A78() {}
-    ~cUnknown193A78();
-    void func_001956C8();
+    ~cUnknown193A78() {}
+    void func_001956C8()
+    {
+        clearFrame();
+        func_00193A78();
+    }
     void func_00193A78();
-    void func_001956C0();
+    void func_001956C0() { func_00193A78(); }
     float func_00193AA0(int which);
     // Descriptive name: Clears the highlight's frame pointer.
     void clearFrame();
