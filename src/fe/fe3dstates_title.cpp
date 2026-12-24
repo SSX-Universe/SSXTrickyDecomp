@@ -2183,17 +2183,17 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
         return;
     }
     unsigned short text[300];
-    if (track == 6) {
-        if (gGameData.isCourseOpen(kGameModePracticeFreeride, 6)) {
+    if (track == kVenuePipedream) {
+        if (gGameData.isCourseOpen(kGameModePracticeFreeride, kVenuePipedream)) {
             copyText(text, LOCALE_getstr(getTextTable(), 0xDE7));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(6)));
+            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenuePipedream)));
         }
-    } else if (track == 7) {
-        if (gGameData.isCourseOpen(kGameModePracticeFreeride, 7)) {
+    } else if (track == kVenueUntracked) {
+        if (gGameData.isCourseOpen(kGameModePracticeFreeride, kVenueUntracked)) {
             copyText(text, LOCALE_getstr(getTextTable(), 0xDE8));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(7)));
+            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenueUntracked)));
         }
     } else {
         switch (gGameData.Roster.Mode) {

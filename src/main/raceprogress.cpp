@@ -111,7 +111,7 @@ INCLUDE_ASM("main/raceprogress", getShowoffMedal__Fii);
 #ifdef SKIP_ASM
 int getShowoffMedal(int score, int course)
 {
-    if (course == 6) {
+    if (course == kVenuePipedream) {
         if (score >= 800000) {
             return 0;
         }
@@ -735,7 +735,7 @@ void tAIUnknown320C::setupRace()
         riders[i] = RIDER_COUNT;
     }
     int place = (BXrand() & 3) + 1;
-    if (Roster->Course == 11 && (place == 2 || place == 3)) {
+    if (Roster->Course == kVenueAlaska && (place == 2 || place == 3)) {
         place = 1;
     }
     riders[place] = Slot->Info->Rider;

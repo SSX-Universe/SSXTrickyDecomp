@@ -28,7 +28,7 @@
 #include "ui/resultsoverlay.h"
 #include "ui/pausemenuoverlay.h"
 #include "ui/saveoverlay.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.
 extern tHUDScale gHUDNumberScales[14];
@@ -1915,7 +1915,7 @@ float cHUDOverlay::getBounceOffset(float time, float scale)
 
 INCLUDE_ASM("ui/hudoverlay", _GLOBAL_$I$func_0019E7A0__FiP5tARGB);
 
-INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/hudoverlay", setLayout__11cHUDOverlayi);
 

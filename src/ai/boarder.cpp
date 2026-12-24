@@ -182,7 +182,7 @@ void cBoarder::initAlways()
     Unknown37C = 0.0f;
     IntersectPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     FinishTime = -1;
-    if (roster->Course == 8) {
+    if (roster->Course == kVenueTokyoMegaplex) {
         for (int i = 0; i < gPaths.NumTrackPaths; i++) {
             cEventPath* path = &gPaths.TrackPaths[i];
             tPathEventNode* event = path->findEvent(13);
@@ -197,7 +197,7 @@ void cBoarder::initAlways()
     }
     updateTrackPath();
     TotalPathDistance = DistanceLeft;
-    if (roster->Course == 8) {
+    if (roster->Course == kVenueTokyoMegaplex) {
         TotalPathDistance += gPaths.getMainPath()->BaseDistanceLeft * 3.0f;
     }
     Unknown20 = 0;
@@ -732,7 +732,7 @@ void cBoarder::resetToPath(float time)
             startReset(sum / (roster->Count - 1), time);
             return;
         }
-    } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != 8 &&
+    } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != kVenueTokyoMegaplex &&
                (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModePracticeTimedRace ||
                 roster->Mode == kGameModeCircuitRace)) {
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
@@ -1203,7 +1203,7 @@ static inline t4Matrix* getMatrices(cBoarderModelPart* bones)
 void cBoarder::putAtGate(int countdown)
 {
     initAlways();
-    RiderAnim.play(0x1FF, 0, 5);
+    RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
     RiderAnim.updateAnimation(1.0f);
     t4Matrix matrix;
     matrix = t4Matrix::Identity;
@@ -1219,11 +1219,11 @@ void cBoarder::putAtGate(int countdown)
     IsRidingFakie = Entry->IsGoofy;
     setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? 3.1415927f : 0.0f);
     if (countdown) {
-        RiderAnim.play(0x1FC, 0, 5);
+        RiderAnim.play(kAID_G_GATESTART, 0, 5);
         Unknown238.clear();
         KneeOffset = getStartGateKneeOffset();
     } else {
-        RiderAnim.play(0, 0, 5);
+        RiderAnim.play(kAID_SG_FREERIDEAMBIENT, 0, 5);
         KneeOffset = 0.0f;
     }
     if (Entry->Unknown3C == 2 || Entry->Unknown3C == 0xB) {
@@ -1709,7 +1709,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     } else if (height > 0.0f) {
         setMotionState(1);
         setControlState(CS_NaturalAir);
-        RiderAnim.play(0x223, 0, 5);
+        RiderAnim.play(kAID_J_AIRT2S, 0, 5);
         AirPredictor.func_00123B10();
         Unknown1E8 = 3;
     } else {

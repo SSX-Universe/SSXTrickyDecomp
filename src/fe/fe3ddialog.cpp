@@ -11,7 +11,7 @@
 #include "render/graphicsman.h"
 #include "ui/overlayman_callees.h"
 #include "render/bxps2tex.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -179,7 +179,7 @@ void cFE3DDialog::update()
 
 INCLUDE_ASM("fe/fe3ddialog", _GLOBAL_$I$__11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268CE0__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("fe/fe3ddialog", func_00268CE0__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("fe/fe3ddialog", isDialog__11cFE3DDialog);
 

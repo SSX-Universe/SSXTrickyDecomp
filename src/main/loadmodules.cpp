@@ -25,7 +25,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #endif
 
 
@@ -661,34 +661,34 @@ INCLUDE_ASM("main/loadmodules", getTrackPictureName__FiPc);
 void getTrackPictureName(int track, char* file)
 {
     switch (track) {
-    case 0:
+    case kVenueGaribaldi:
         sprintf(file, "ldtrackgari%s", ".ssh");
         break;
-    case 1:
+    case kVenueSnowdream:
         sprintf(file, "ldtracksnow%s", ".ssh");
         break;
-    case 2:
+    case kVenueElysiumAlps:
         sprintf(file, "ldtrackelys%s", ".ssh");
         break;
-    case 3:
+    case kVenueMesablanca:
         sprintf(file, "ldtrackmesa%s", ".ssh");
         break;
-    case 4:
+    case kVenueMerquryCity:
         sprintf(file, "ldtrackmerq%s", ".ssh");
         break;
-    case 5:
+    case kVenueAlohaIceJam:
         sprintf(file, "ldtrackaloh%s", ".ssh");
         break;
-    case 6:
+    case kVenuePipedream:
         sprintf(file, "ldtrackpipe%s", ".ssh");
         break;
-    case 7:
+    case kVenueUntracked:
         sprintf(file, "ldtrackuntr%s", ".ssh");
         break;
-    case 8:
+    case kVenueTokyoMegaplex:
         sprintf(file, "ldtracktoky%s", ".ssh");
         break;
-    case 11:
+    case kVenueAlaska:
         sprintf(file, "ldtrackalas%s", ".ssh");
         break;
     }
@@ -1166,7 +1166,7 @@ void c1PTrackLoad::unknownSlot7()
         graphics->SetDrawLayer(9);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Unknown40C.getValue(7);
-        if (getLoadTrack() != 7) {
+        if (getLoadTrack() != kVenueUntracked) {
             drawPictureScaled(&Slots[2], width * gGameData.func_0016B6D8(getLoadTrack()) + 320.0f,
                           height * gGameData.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
         }
@@ -2499,7 +2499,7 @@ void cRiderRankingLoad::unknownSlot8()
 
 INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$formatLoadTime__FiPUs);
 
-INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("main/loadmodules", func_00250000__9c2DRenderRC5tARGB);
 
 INCLUDE_RODATA("main/loadmodules", _vt$17cRiderRankingLoad);
 

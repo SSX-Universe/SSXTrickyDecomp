@@ -36,7 +36,7 @@
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include "realmem.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 
 #ifdef SKIP_ASM
@@ -331,7 +331,7 @@ void cOverlayMan::render()
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
     graphics->SetBlendMode(0);
-    gShapeRenderer.Unknown10 = 0.15f;
+    gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(2, 2, 0.08f);
     for (int i = 0; i < 19; i++) {
@@ -1162,7 +1162,7 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
         PanelHeight = height;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    gShapeRenderer.Unknown10 = 0.15f;
+    gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(2, 2, 0.08f);
     graphics->SetBlendMode(3);
@@ -3213,9 +3213,7 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
     int group = rider->Unknown04;
     int first = line;
     int entry = gGameData.findEntry(rider->Unknown00);
-    int index = gGameData.Roster.Entries[entry].Index;
-    tRaceResults* results = &gGameData.Unknown3264;
-    tRiderResult* stats = &results->Records[index];
+    tRiderResult* stats = gGameData.Unknown3264.getRecord(gGameData.Roster.Entries[entry].Index);
     setColumnText(group, line++, appText(0xDE6));
     setColumnText(group, line++, appText(0x1F8));
     setColumnText(group, line++, appText(0x202));
@@ -3252,12 +3250,12 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
 
 INCLUDE_ASM("ui/overlayman", setupFreerideResults__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 96.7%, see doc/problematic_functions.md
 void cRaceResultsOverlay::setupFreerideResults()
 {
     cResultsOverlay::Unknown44 = 0;
     setRowLayout(cBackdropOverlay::getOverlayPicture(0x37)->Height + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
     int i;
+    tRaceRoster* roster = gGameData.getRoster();
     int rows = NumRows;
     for (i = 0; i < rows; i++) {
         gResultsRowColours[i] = kResultsColourNone;
@@ -3274,7 +3272,7 @@ void cRaceResultsOverlay::setupFreerideResults()
     cResultsOverlay::Entries[NumEntries].Set(3, appText(0x18E));
     NumEntries++;
     setTitle(appText(0xE46));
-    if (gGameData.Roster.Count == 1) {
+    if (roster->Count == 1) {
         setColumnX(0, 192.0f);
         NumColumns = 2;
     } else {
@@ -3283,7 +3281,7 @@ void cRaceResultsOverlay::setupFreerideResults()
     }
     gResultsRiders[0].Unknown04 = 0;
     gResultsRiders[1].Unknown04 = 3;
-    if (gGameData.Roster.Count == 1) {
+    if (roster->Count == 1) {
         NumRows = setFreerideStats(&gResultsRiders[0], 1);
         setColumnWidth(0, 160.0f);
         setColumnWidth(1, 90.0f);
@@ -6241,7 +6239,7 @@ void cHelpRaceOverlay::renderFront()
 
 INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$D_003381E8);
 
-INCLUDE_ASM("ui/overlayman", func_001BDA18__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/overlayman", func_001BDA18__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/overlayman", func_001BDA30__23cSelectNextEventOverlayb);
 
@@ -6568,7 +6566,7 @@ INCLUDE_ASM("ui/overlayman", func_001C02C8__FPvi);
 
 INCLUDE_ASM("ui/overlayman", func_001C02E8__FPv);
 
-INCLUDE_ASM("ui/overlayman", func_001C0328__14cUnknown337FE8ffff);
+INCLUDE_ASM("ui/overlayman", func_001C0328__9c2DRenderffff);
 
 // The x of the marker of each place.
 extern const float kPlaceMarkerPositions[6] = {

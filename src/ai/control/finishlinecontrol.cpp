@@ -61,7 +61,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
-            RiderAnim.play(0x2EE, 0, 5);
+            RiderAnim.play(kAID_R_CRUISE2FINISH, 0, 5);
             cFinishLineControlState::Unknown08 = 2;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
@@ -96,7 +96,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             }
-            RiderAnim.play(0x2EF, 0, 5);
+            RiderAnim.play(kAID_FL_FINISHCYCLE, 0, 5);
             RiderAnim.FrameRateFactor = 0.5f;
             playGoodReaction();
             playBadReaction();

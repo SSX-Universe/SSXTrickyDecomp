@@ -122,28 +122,28 @@ INCLUDE_ASM("sound/ssxSpeech", GetTrackBit__Fv);
 int GetTrackBit()
 {
     switch (gGameData.Roster.Course) {
-    case 0:
+    case kVenueGaribaldi:
         return 0x10;
-    case 1:
+    case kVenueSnowdream:
         return 2;
-    case 2:
+    case kVenueElysiumAlps:
         return 8;
-    case 3:
+    case kVenueMesablanca:
         return 4;
-    case 4:
+    case kVenueMerquryCity:
         return 1;
-    case 8:
+    case kVenueTokyoMegaplex:
         return 0x20;
-    case 5:
+    case kVenueAlohaIceJam:
         return 0x40;
-    case 6:
+    case kVenuePipedream:
         return 0x80;
-    case 7:
+    case kVenueUntracked:
         return 0x200;
-    case 11:
+    case kVenueAlaska:
         return 0x100;
-    case 9:
-    case 10:
+    case kVenueBigAirDome:
+    case kVenueTrickTutorial:
     default:
         return 0x10;
     }
@@ -518,67 +518,67 @@ int GetResultBits(cBXAudio* audio, int id)
             int high = 0;
             int first = 0;
             int second = 0;
-            if (roster->Course == 0) {
+            if (roster->Course == kVenueGaribaldi) {
                 low = 30000;
                 high = 90000;
                 first = 5;
                 second = 10;
             }
-            if (roster->Course == 1) {
+            if (roster->Course == kVenueSnowdream) {
                 low = 25000;
                 high = 75000;
                 first = 4;
                 second = 8;
             }
-            if (roster->Course == 3) {
+            if (roster->Course == kVenueMesablanca) {
                 low = 27000;
                 high = 81000;
                 first = 4;
                 second = 9;
             }
-            if (roster->Course == 11) {
+            if (roster->Course == kVenueAlaska) {
                 low = 34500;
                 high = 103500;
                 first = 5;
                 second = 11;
             }
-            if (roster->Course == 6) {
+            if (roster->Course == kVenuePipedream) {
                 low = 7715;
                 high = 23145;
                 first = 1;
                 second = 2;
             }
-            if (roster->Course == 8) {
+            if (roster->Course == kVenueTokyoMegaplex) {
                 low = 32000;
                 high = 96000;
                 first = 5;
                 second = 10;
             }
-            if (roster->Course == 2) {
+            if (roster->Course == kVenueElysiumAlps) {
                 low = 38500;
                 high = 115500;
                 first = 6;
                 second = 12;
             }
-            if (roster->Course == 5) {
+            if (roster->Course == kVenueAlohaIceJam) {
                 low = 21000;
                 high = 63000;
                 first = 3;
                 second = 7;
             }
-            if (roster->Course == 9) {
+            if (roster->Course == kVenueBigAirDome) {
                 low = 7715;
                 high = 23145;
                 first = 1;
                 second = 2;
             }
-            if (roster->Course == 4) {
+            if (roster->Course == kVenueMerquryCity) {
                 low = 32000;
                 high = 96000;
                 first = 5;
                 second = 10;
             }
-            if (roster->Course == 7) {
+            if (roster->Course == kVenueUntracked) {
                 low = 7715;
                 high = 23145;
                 first = 1;
@@ -934,34 +934,34 @@ void cBXAudio::SayUnlocked()
         if (entries[i].Unknown04 < 3) {
             int track = 0;
             switch (entries[i].Unknown08) {
-            case 0:
+            case kVenueGaribaldi:
                 track = 0x10;
                 break;
-            case 1:
+            case kVenueSnowdream:
                 track = 2;
                 break;
-            case 2:
+            case kVenueElysiumAlps:
                 track = 8;
                 break;
-            case 3:
+            case kVenueMesablanca:
                 track = 4;
                 break;
-            case 4:
+            case kVenueMerquryCity:
                 track = 1;
                 break;
-            case 5:
+            case kVenueAlohaIceJam:
                 track = 0x40;
                 break;
-            case 6:
+            case kVenuePipedream:
                 track = 0x80;
                 break;
-            case 7:
+            case kVenueUntracked:
                 track = 0x200;
                 break;
-            case 8:
+            case kVenueTokyoMegaplex:
                 track = 0x20;
                 break;
-            case 11:
+            case kVenueAlaska:
                 track = 0x100;
                 break;
             }
@@ -996,48 +996,48 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                 int lineA = -1;
                 int lineB = -1;
                 switch (trick->takeoff) {
-                case 0:
+                case kTakeoff_None:
                     mask14 = 2;
                     break;
-                case 1:
+                case kTakeoff_Switch:
                     mask14 = 2;
                     break;
-                case 2:
+                case kTakeoff_RailTo:
                     mask14 = 1;
                     break;
-                case 3:
+                case kTakeoff_RailToSwitch:
                     mask14 = 1;
                     break;
                 }
                 if (trick->railSpin || trick->rail || trick->spin || trick->flip ||
                     trick->special || trick->grab) {
                     switch (trick->orient) {
-                    case 0:
+                    case kOrient_None:
                         break;
-                    case 1:
+                    case kOrient_FS:
                         mask24 = 1;
                         break;
-                    case 2:
+                    case kOrient_BS:
                         mask24 = 2;
                         break;
                     }
                     switch (trick->rail) {
-                    case 0:
+                    case kRail_None:
                         mask14 = 2;
                         break;
-                    case 1:
+                    case kRail_5050:
                         mask14 = 4;
                         mask24 |= 4;
                         break;
-                    case 2:
+                    case kRail_Switch5050:
                         mask14 = 1;
                         mask24 |= 4;
                         break;
-                    case 3:
+                    case kRail_BS:
                         mask14 = 1;
                         mask24 |= 4;
                         break;
-                    case 4:
+                    case kRail_FS:
                         mask14 = 1;
                         mask24 |= 4;
                         break;
@@ -1092,464 +1092,464 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                         break;
                     }
                     switch (trick->flip) {
-                    case 0:
+                    case kFlip_None:
                         break;
-                    case 1:
+                    case kFlip_Front:
                         mask18 = 1;
                         break;
-                    case 2:
+                    case kFlip_Back:
                         mask18 = 2;
                         break;
-                    case 3:
+                    case kFlip_Rodeo:
                         mask1C = 1;
                         break;
-                    case 4:
+                    case kFlip_Misty:
                         mask1C = 2;
                         break;
                     }
                     switch (trick->grab) {
-                    case 0:
+                    case kGrab_None:
                         break;
-                    case 101:
+                    case kGrab_Combo:
                         lineA = 0x1E;
                         break;
-                    case 1:
+                    case kGrab_CanadianBacon:
                         lineA = 0xF;
                         break;
-                    case 2:
+                    case kGrab_ChickenSalad:
                         lineA = 0x15;
                         break;
-                    case 3:
+                    case kGrab_Crail:
                         lineA = 0x10;
                         break;
-                    case 4:
+                    case kGrab_Cross:
                         lineA = 0x2C;
                         break;
-                    case 5:
+                    case kGrab_Experimental:
                         lineA = 0x19;
                         break;
-                    case 6:
+                    case kGrab_FlyingSquirrel:
                         lineA = 0x7;
                         break;
-                    case 7:
+                    case kGrab_Iguana:
                         lineA = 0x11;
                         break;
-                    case 8:
+                    case kGrab_Indy:
                         lineA = 0x4;
                         break;
-                    case 9:
+                    case kGrab_Japan:
                         lineA = 0xA;
                         break;
-                    case 10:
+                    case kGrab_Lein:
                         lineA = 0x12;
                         break;
-                    case 11:
+                    case kGrab_Melancholy:
                         lineA = 0x13;
                         break;
-                    case 12:
+                    case kGrab_Method:
                         lineA = 0x5;
                         break;
-                    case 13:
+                    case kGrab_Mute:
                         lineA = 0x3;
                         break;
-                    case 14:
+                    case kGrab_Nosegrab:
                         lineA = 0x1;
                         break;
-                    case 15:
+                    case kGrab_Nuclear:
                         lineA = 0x16;
                         break;
-                    case 16:
+                    case kGrab_RoastBeef:
                         lineA = 0x17;
                         break;
-                    case 17:
+                    case kGrab_Rocket:
                         lineA = 0xB;
                         break;
-                    case 18:
+                    case kGrab_Seatbelt:
                         lineA = 0x9;
                         break;
-                    case 19:
+                    case kGrab_Skunk:
                         lineA = 0x68;
                         break;
-                    case 20:
+                    case kGrab_Slob:
                         lineA = 0xC;
                         break;
-                    case 21:
+                    case kGrab_Spaghetti:
                         lineA = 0x18;
                         break;
-                    case 22:
+                    case kGrab_Stiffy:
                         lineA = 0x8;
                         break;
-                    case 23:
+                    case kGrab_Stalefish:
                         lineA = 0x6;
                         break;
-                    case 24:
+                    case kGrab_Stalemaskey:
                         lineA = 0x14;
                         break;
-                    case 25:
+                    case kGrab_SwissCheese:
                         lineA = 0xE;
                         break;
-                    case 26:
+                    case kGrab_Tailgrab:
                         lineA = 0x2;
                         break;
-                    case 27:
+                    case kGrab_CanadianBackBacon:
                         lineA = 0x6F;
                         break;
-                    case 28:
+                    case kGrab_RubberChickenSalad:
                         lineA = 0x70;
                         break;
-                    case 29:
+                    case kGrab_HolyCrail:
                         lineA = 0x23;
                         break;
-                    case 30:
+                    case kGrab_CrossTheRoad:
                         lineA = 0x71;
                         break;
-                    case 31:
+                    case kGrab_UnethicalExperimental:
                         lineA = 0x72;
                         break;
-                    case 32:
+                    case kGrab_SkinnedFlyingSquirrel:
                         lineA = 0x73;
                         break;
-                    case 33:
+                    case kGrab_IguanaKabob:
                         lineA = 0x74;
                         break;
-                    case 34:
+                    case kGrab_SinfulIndy:
                         lineA = 0x75;
                         break;
-                    case 35:
+                    case kGrab_MadeInJapan:
                         lineA = 0x76;
                         break;
-                    case 36:
+                    case kGrab_MeanLein:
                         lineA = 0x77;
                         break;
-                    case 37:
+                    case kGrab_GleefulMelancholy:
                         lineA = 0x78;
                         break;
-                    case 38:
+                    case kGrab_MethodMadness:
                         lineA = 0x79;
                         break;
-                    case 39:
+                    case kGrab_Mutation:
                         lineA = 0x7A;
                         break;
-                    case 40:
+                    case kGrab_Nosebleed:
                         lineA = 0x7B;
                         break;
-                    case 41:
+                    case kGrab_NuclearReactor:
                         lineA = 0x7C;
                         break;
-                    case 42:
+                    case kGrab_RoastBeefJerky:
                         lineA = 0x7D;
                         break;
-                    case 43:
+                    case kGrab_RocketBooster:
                         lineA = 0x7E;
                         break;
-                    case 44:
+                    case kGrab_BuckledSeatbelt:
                         lineA = 0x7F;
                         break;
-                    case 45:
+                    case kGrab_FunkySkunk:
                         lineA = 0x80;
                         break;
-                    case 46:
+                    case kGrab_TotalSlob:
                         lineA = 0x81;
                         break;
-                    case 47:
+                    case kGrab_MeatballedSpaghetti:
                         lineA = 0x82;
                         break;
-                    case 48:
+                    case kGrab_IffyStiffy:
                         lineA = 0x83;
                         break;
-                    case 49:
+                    case kGrab_FiletOStalefish:
                         lineA = 0x84;
                         break;
-                    case 50:
+                    case kGrab_FreshStalemaskey:
                         lineA = 0x85;
                         break;
-                    case 51:
+                    case kGrab_RipeSwissCheese:
                         lineA = 0x86;
                         break;
-                    case 52:
+                    case kGrab_TailWag:
                         lineA = 0x87;
                         break;
-                    case 53:
+                    case kGrab_CanCan:
                         lineA = 0x88;
                         break;
-                    case 54:
+                    case kGrab_HeelClicker:
                         lineA = 0x89;
                         break;
-                    case 55:
+                    case kGrab_CliffHanger:
                         lineA = 0x8A;
                         break;
-                    case 56:
+                    case kGrab_SuperMan:
                         lineA = 0x8B;
                         break;
-                    case 57:
+                    case kGrab_SadSack:
                         lineA = 0x8C;
                         break;
-                    case 58:
+                    case kGrab_HandInHand:
                         lineA = 0x8D;
                         break;
-                    case 59:
+                    case kGrab_PaddleWheel:
                         lineA = 0x8E;
                         break;
-                    case 60:
+                    case kGrab_Scooter:
                         lineA = 0x8F;
                         break;
-                    case 61:
+                    case kGrab_GutBuster:
                         lineA = 0x90;
                         break;
-                    case 62:
+                    case kGrab_Magician:
                         lineA = 0x91;
                         break;
-                    case 63:
+                    case kGrab_ProperPropeller:
                         lineA = 0x92;
                         break;
-                    case 64:
+                    case kGrab_BodyBoard:
                         lineA = 0x93;
                         break;
-                    case 65:
+                    case kGrab_NacNac:
                         lineA = 0x94;
                         break;
-                    case 66:
+                    case kGrab_Indian:
                         lineA = 0x95;
                         break;
-                    case 67:
+                    case kGrab_BarHop:
                         lineA = 0x96;
                         break;
-                    case 68:
+                    case kGrab_Nothing:
                         lineA = 0x97;
                         break;
-                    case 69:
+                    case kGrab_Blender:
                         lineA = 0x98;
                         break;
-                    case 70:
+                    case kGrab_Judo:
                         lineA = 0x99;
                         break;
-                    case 71:
+                    case kGrab_Footloose:
                         lineA = 0x9A;
                         break;
-                    case 72:
+                    case kGrab_Benihana:
                         lineA = 0x9B;
                         break;
-                    case 73:
+                    case kGrab_TheRake:
                         lineA = 0x9C;
                         break;
-                    case 74:
+                    case kGrab_FrogHop:
                         lineA = 0x9D;
                         break;
-                    case 75:
+                    case kGrab_Torpedo:
                         lineA = 0x9E;
                         break;
-                    case 76:
+                    case kGrab_NearMiss:
                         lineA = 0x9F;
                         break;
-                    case 77:
+                    case kGrab_Cordova:
                         lineA = 0xA0;
                         break;
-                    case 78:
+                    case kGrab_HartAttack:
                         lineA = 0xA1;
                         break;
-                    case 79:
+                    case kGrab_Mulisha:
                         lineA = 0xA2;
                         break;
-                    case 80:
+                    case kGrab_LazyBoy:
                         lineA = 0xA3;
                         break;
-                    case 81:
+                    case kGrab_Madonna:
                         lineA = 0xA4;
                         break;
-                    case 82:
+                    case kGrab_Airwalk:
                         lineA = 0xA5;
                         break;
-                    case 83:
+                    case kGrab_IronCross:
                         lineA = 0xA6;
                         break;
-                    case 84:
+                    case kGrab_Dervish:
                         lineA = 0xA7;
                         break;
-                    case 85:
+                    case kGrab_TripleH:
                         lineA = 0xA8;
                         break;
-                    case 86:
+                    case kGrab_FloorBoard:
                         lineA = 0xA9;
                         break;
-                    case 87:
+                    case kGrab_CoffinRoll:
                         lineA = 0xAA;
                         break;
-                    case 88:
+                    case kGrab_StuntMan:
                         lineA = 0xAB;
                         break;
-                    case 89:
+                    case kGrab_Worm:
                         lineA = 0xAC;
                         break;
-                    case 90:
+                    case kGrab_PirouetteGrind:
                         lineA = 0xAD;
                         break;
-                    case 91:
+                    case kGrab_BroncoBuster:
                         lineA = 0xAE;
                         break;
-                    case 92:
+                    case kGrab_WalkingTheDog:
                         lineA = 0xAF;
                         break;
-                    case 93:
+                    case kGrab_SuperManBarspin:
                         lineA = 0xB0;
                         break;
-                    case 94:
+                    case kGrab_PommelMe:
                         lineA = 0xB1;
                         break;
-                    case 95:
+                    case kGrab_HeadSpin2Poseur:
                         lineA = 0xB2;
                         break;
-                    case 96:
+                    case kGrab_LaLaLaLockStep:
                         lineA = 0xB3;
                         break;
-                    case 97:
+                    case kGrab_Guillotine:
                         lineA = 0xB4;
                         break;
-                    case 98:
+                    case kGrab_SoulGrind:
                         lineA = 0xB5;
                         break;
-                    case 99:
+                    case kGrab_Hang10Backflip:
                         lineA = 0xB6;
                         break;
-                    case 100:
+                    case kGrab_AerialSpock540:
                         lineA = 0xB7;
                         break;
                     }
                     switch (trick->special) {
-                    case 1:
+                    case kSpecial_Crippler:
                         lineB = 0x67;
                         break;
-                    case 2:
+                    case kSpecial_EggFlip:
                         lineB = 0x69;
                         break;
-                    case 3:
+                    case kSpecial_McTwist:
                         lineB = 0x6A;
                         break;
-                    case 4:
+                    case kSpecial_HaakonFlip:
                         lineB = 0x6B;
                         break;
-                    case 5:
+                    case kSpecial_Wetcat:
                         lineB = 0x6C;
                         break;
-                    case 6:
+                    case kSpecial_FullOn:
                         lineB = 0x48;
                         break;
-                    case 7:
+                    case kSpecial_Breakdancer:
                         lineB = 0x44;
                         break;
-                    case 8:
+                    case kSpecial_ScratchArtist:
                         lineB = 0x45;
                         break;
-                    case 9:
+                    case kSpecial_Famous:
                         lineB = 0x3A;
                         break;
-                    case 10:
+                    case kSpecial_DJ:
                         lineB = 0x46;
                         break;
-                    case 11:
+                    case kSpecial_Mindless:
                         lineB = 0x49;
                         break;
-                    case 12:
+                    case kSpecial_Banzai:
                         lineB = 0x24;
                         break;
-                    case 13:
+                    case kSpecial_Shiny:
                         lineB = 0x3B;
                         break;
-                    case 14:
+                    case kSpecial_Torpedo:
                         lineB = 0x25;
                         break;
-                    case 15:
+                    case kSpecial_Twister:
                         lineB = 0x34;
                         break;
-                    case 16:
+                    case kSpecial_NosePicker:
                         lineB = 0x26;
                         break;
-                    case 17:
+                    case kSpecial_Horrifying:
                         lineB = 0x28;
                         break;
-                    case 18:
+                    case kSpecial_Gross:
                         lineB = 0x3C;
                         break;
-                    case 19:
+                    case kSpecial_Backwash:
                         lineB = 0x2F;
                         break;
-                    case 20:
+                    case kSpecial_AmbulanceTrip:
                         lineB = 0x41;
                         break;
-                    case 21:
+                    case kSpecial_Ligament:
                         lineB = 0x35;
                         break;
-                    case 22:
+                    case kSpecial_Cartilage:
                         lineB = 0x36;
                         break;
-                    case 23:
+                    case kSpecial_Hospitalized:
                         lineB = 0x42;
                         break;
-                    case 24:
+                    case kSpecial_LifeInsurance:
                         lineB = 0x40;
                         break;
-                    case 25:
+                    case kSpecial_TrippedOut:
                         lineB = 0x47;
                         break;
-                    case 26:
+                    case kSpecial_PlainBrownWrapper:
                         lineB = 0x4E;
                         break;
-                    case 27:
+                    case kSpecial_BrownBag:
                         lineB = 0x4D;
                         break;
-                    case 28:
+                    case kSpecial_LunchBox:
                         lineB = 0x4C;
                         break;
-                    case 29:
+                    case kSpecial_GrabBag:
                         lineB = 0x4B;
                         break;
-                    case 30:
+                    case kSpecial_CrippledSquirrel:
                         lineB = 0x2A;
                         break;
-                    case 31:
+                    case kSpecial_Montezuma:
                         lineB = 0x27;
                         break;
-                    case 32:
+                    case kSpecial_Homesick:
                         lineB = 0x4F;
                         break;
-                    case 33:
+                    case kSpecial_DoubleJointed:
                         lineB = 0x37;
                         break;
-                    case 34:
+                    case kSpecial_Spider:
                         lineB = 0x38;
                         break;
-                    case 35:
+                    case kSpecial_Chunks:
                         lineB = 0x31;
                         break;
-                    case 36:
+                    case kSpecial_Heimlich:
                         lineB = 0x2E;
                         break;
-                    case 37:
+                    case kSpecial_Gargle:
                         lineB = 0x30;
                         break;
-                    case 38:
+                    case kSpecial_Sick:
                         lineB = 0x3D;
                         break;
-                    case 39:
+                    case kSpecial_ShellCracker:
                         lineB = 0x3F;
                         break;
-                    case 40:
+                    case kSpecial_Deathwish:
                         lineB = 0x3E;
                         break;
-                    case 41:
+                    case kSpecial_IronLung:
                         lineB = 0x4A;
                         break;
-                    case 42:
+                    case kSpecial_MultipleFracture:
                         lineB = 0x43;
                         break;
-                    case 43:
+                    case kSpecial_Roadkill:
                         lineB = 0x29;
                         break;
-                    case 0:
-                    case 44:
+                    case kSpecial_None:
+                    case kSpecial_Unnamed:
                         lineB = -1;
                         break;
                     }
-                    if (trick->special == 44) {
+                    if (trick->special == kSpecial_Unnamed) {
                         lineB = 0x3D;
                     }
                     if (trick->postSpin) {
@@ -1595,445 +1595,445 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                         if (trick->lateGrab) {
                             lineA = -1;
                             switch (trick->lateGrab) {
-                            case 0:
+                            case kGrab_None:
                                 break;
-                            case 101:
+                            case kGrab_Combo:
                                 lineA = 0x1E;
                                 break;
-                            case 1:
+                            case kGrab_CanadianBacon:
                                 lineA = 0xF;
                                 break;
-                            case 2:
+                            case kGrab_ChickenSalad:
                                 lineA = 0x15;
                                 break;
-                            case 3:
+                            case kGrab_Crail:
                                 lineA = 0x10;
                                 break;
-                            case 4:
+                            case kGrab_Cross:
                                 lineA = 0x2C;
                                 break;
-                            case 5:
+                            case kGrab_Experimental:
                                 lineA = 0x19;
                                 break;
-                            case 6:
+                            case kGrab_FlyingSquirrel:
                                 lineA = 0x7;
                                 break;
-                            case 7:
+                            case kGrab_Iguana:
                                 lineA = 0x11;
                                 break;
-                            case 8:
+                            case kGrab_Indy:
                                 lineA = 0x4;
                                 break;
-                            case 9:
+                            case kGrab_Japan:
                                 lineA = 0xA;
                                 break;
-                            case 10:
+                            case kGrab_Lein:
                                 lineA = 0x12;
                                 break;
-                            case 11:
+                            case kGrab_Melancholy:
                                 lineA = 0x13;
                                 break;
-                            case 12:
+                            case kGrab_Method:
                                 lineA = 0x5;
                                 break;
-                            case 13:
+                            case kGrab_Mute:
                                 lineA = 0x3;
                                 break;
-                            case 14:
+                            case kGrab_Nosegrab:
                                 lineA = 0x1;
                                 break;
-                            case 15:
+                            case kGrab_Nuclear:
                                 lineA = 0x16;
                                 break;
-                            case 16:
+                            case kGrab_RoastBeef:
                                 lineA = 0x17;
                                 break;
-                            case 17:
+                            case kGrab_Rocket:
                                 lineA = 0xB;
                                 break;
-                            case 18:
+                            case kGrab_Seatbelt:
                                 lineA = 0x9;
                                 break;
-                            case 19:
+                            case kGrab_Skunk:
                                 lineA = 0x68;
                                 break;
-                            case 20:
+                            case kGrab_Slob:
                                 lineA = 0xC;
                                 break;
-                            case 21:
+                            case kGrab_Spaghetti:
                                 lineA = 0x18;
                                 break;
-                            case 22:
+                            case kGrab_Stiffy:
                                 lineA = 0x8;
                                 break;
-                            case 23:
+                            case kGrab_Stalefish:
                                 lineA = 0x6;
                                 break;
-                            case 24:
+                            case kGrab_Stalemaskey:
                                 lineA = 0x14;
                                 break;
-                            case 25:
+                            case kGrab_SwissCheese:
                                 lineA = 0xE;
                                 break;
-                            case 26:
+                            case kGrab_Tailgrab:
                                 lineA = 0x2;
                                 break;
-                            case 27:
+                            case kGrab_CanadianBackBacon:
                                 lineA = 0x6F;
                                 break;
-                            case 28:
+                            case kGrab_RubberChickenSalad:
                                 lineA = 0x70;
                                 break;
-                            case 29:
+                            case kGrab_HolyCrail:
                                 lineA = 0x23;
                                 break;
-                            case 30:
+                            case kGrab_CrossTheRoad:
                                 lineA = 0x71;
                                 break;
-                            case 31:
+                            case kGrab_UnethicalExperimental:
                                 lineA = 0x72;
                                 break;
-                            case 32:
+                            case kGrab_SkinnedFlyingSquirrel:
                                 lineA = 0x73;
                                 break;
-                            case 33:
+                            case kGrab_IguanaKabob:
                                 lineA = 0x74;
                                 break;
-                            case 34:
+                            case kGrab_SinfulIndy:
                                 lineA = 0x75;
                                 break;
-                            case 35:
+                            case kGrab_MadeInJapan:
                                 lineA = 0x76;
                                 break;
-                            case 36:
+                            case kGrab_MeanLein:
                                 lineA = 0x77;
                                 break;
-                            case 37:
+                            case kGrab_GleefulMelancholy:
                                 lineA = 0x78;
                                 break;
-                            case 38:
+                            case kGrab_MethodMadness:
                                 lineA = 0x79;
                                 break;
-                            case 39:
+                            case kGrab_Mutation:
                                 lineA = 0x7A;
                                 break;
-                            case 40:
+                            case kGrab_Nosebleed:
                                 lineA = 0x7B;
                                 break;
-                            case 41:
+                            case kGrab_NuclearReactor:
                                 lineA = 0x7C;
                                 break;
-                            case 42:
+                            case kGrab_RoastBeefJerky:
                                 lineA = 0x7D;
                                 break;
-                            case 43:
+                            case kGrab_RocketBooster:
                                 lineA = 0x7E;
                                 break;
-                            case 44:
+                            case kGrab_BuckledSeatbelt:
                                 lineA = 0x7F;
                                 break;
-                            case 45:
+                            case kGrab_FunkySkunk:
                                 lineA = 0x80;
                                 break;
-                            case 46:
+                            case kGrab_TotalSlob:
                                 lineA = 0x81;
                                 break;
-                            case 47:
+                            case kGrab_MeatballedSpaghetti:
                                 lineA = 0x82;
                                 break;
-                            case 48:
+                            case kGrab_IffyStiffy:
                                 lineA = 0x83;
                                 break;
-                            case 49:
+                            case kGrab_FiletOStalefish:
                                 lineA = 0x84;
                                 break;
-                            case 50:
+                            case kGrab_FreshStalemaskey:
                                 lineA = 0x85;
                                 break;
-                            case 51:
+                            case kGrab_RipeSwissCheese:
                                 lineA = 0x86;
                                 break;
-                            case 52:
+                            case kGrab_TailWag:
                                 lineA = 0x87;
                                 break;
-                            case 53:
+                            case kGrab_CanCan:
                                 lineA = 0x88;
                                 break;
-                            case 54:
+                            case kGrab_HeelClicker:
                                 lineA = 0x89;
                                 break;
-                            case 55:
+                            case kGrab_CliffHanger:
                                 lineA = 0x8A;
                                 break;
-                            case 56:
+                            case kGrab_SuperMan:
                                 lineA = 0x8B;
                                 break;
-                            case 57:
+                            case kGrab_SadSack:
                                 lineA = 0x8C;
                                 break;
-                            case 58:
+                            case kGrab_HandInHand:
                                 lineA = 0x8D;
                                 break;
-                            case 59:
+                            case kGrab_PaddleWheel:
                                 lineA = 0x8E;
                                 break;
-                            case 60:
+                            case kGrab_Scooter:
                                 lineA = 0x8F;
                                 break;
-                            case 61:
+                            case kGrab_GutBuster:
                                 lineA = 0x90;
                                 break;
-                            case 62:
+                            case kGrab_Magician:
                                 lineA = 0x91;
                                 break;
-                            case 63:
+                            case kGrab_ProperPropeller:
                                 lineA = 0x92;
                                 break;
-                            case 64:
+                            case kGrab_BodyBoard:
                                 lineA = 0x93;
                                 break;
-                            case 65:
+                            case kGrab_NacNac:
                                 lineA = 0x94;
                                 break;
-                            case 66:
+                            case kGrab_Indian:
                                 lineA = 0x95;
                                 break;
-                            case 67:
+                            case kGrab_BarHop:
                                 lineA = 0x96;
                                 break;
-                            case 68:
+                            case kGrab_Nothing:
                                 lineA = 0x97;
                                 break;
-                            case 69:
+                            case kGrab_Blender:
                                 lineA = 0x98;
                                 break;
-                            case 70:
+                            case kGrab_Judo:
                                 lineA = 0x99;
                                 break;
-                            case 71:
+                            case kGrab_Footloose:
                                 lineA = 0x9A;
                                 break;
-                            case 72:
+                            case kGrab_Benihana:
                                 lineA = 0x9B;
                                 break;
-                            case 73:
+                            case kGrab_TheRake:
                                 lineA = 0x9C;
                                 break;
-                            case 74:
+                            case kGrab_FrogHop:
                                 lineA = 0x9D;
                                 break;
-                            case 75:
+                            case kGrab_Torpedo:
                                 lineA = 0x9E;
                                 break;
-                            case 76:
+                            case kGrab_NearMiss:
                                 lineA = 0x9F;
                                 break;
-                            case 77:
+                            case kGrab_Cordova:
                                 lineA = 0xA0;
                                 break;
-                            case 78:
+                            case kGrab_HartAttack:
                                 lineA = 0xA1;
                                 break;
-                            case 79:
+                            case kGrab_Mulisha:
                                 lineA = 0xA2;
                                 break;
-                            case 80:
+                            case kGrab_LazyBoy:
                                 lineA = 0xA3;
                                 break;
-                            case 81:
+                            case kGrab_Madonna:
                                 lineA = 0xA4;
                                 break;
-                            case 82:
+                            case kGrab_Airwalk:
                                 lineA = 0xA5;
                                 break;
-                            case 83:
+                            case kGrab_IronCross:
                                 lineA = 0xA6;
                                 break;
-                            case 84:
+                            case kGrab_Dervish:
                                 lineA = 0xA7;
                                 break;
-                            case 85:
+                            case kGrab_TripleH:
                                 lineA = 0xA8;
                                 break;
-                            case 86:
+                            case kGrab_FloorBoard:
                                 lineA = 0xA9;
                                 break;
-                            case 87:
+                            case kGrab_CoffinRoll:
                                 lineA = 0xAA;
                                 break;
-                            case 88:
+                            case kGrab_StuntMan:
                                 lineA = 0xAB;
                                 break;
-                            case 89:
+                            case kGrab_Worm:
                                 lineA = 0xAC;
                                 break;
-                            case 90:
+                            case kGrab_PirouetteGrind:
                                 lineA = 0xAD;
                                 break;
-                            case 91:
+                            case kGrab_BroncoBuster:
                                 lineA = 0xAE;
                                 break;
-                            case 92:
+                            case kGrab_WalkingTheDog:
                                 lineA = 0xAF;
                                 break;
-                            case 93:
+                            case kGrab_SuperManBarspin:
                                 lineA = 0xB0;
                                 break;
-                            case 94:
+                            case kGrab_PommelMe:
                                 lineA = 0xB1;
                                 break;
-                            case 95:
+                            case kGrab_HeadSpin2Poseur:
                                 lineA = 0xB2;
                                 break;
-                            case 96:
+                            case kGrab_LaLaLaLockStep:
                                 lineA = 0xB3;
                                 break;
-                            case 97:
+                            case kGrab_Guillotine:
                                 lineA = 0xB4;
                                 break;
-                            case 98:
+                            case kGrab_SoulGrind:
                                 lineA = 0xB5;
                                 break;
-                            case 99:
+                            case kGrab_Hang10Backflip:
                                 lineA = 0xB6;
                                 break;
-                            case 100:
+                            case kGrab_AerialSpock540:
                                 lineA = 0xB7;
                                 break;
                             }
                             if (lineA == -1) {
                                 switch (trick->lateGrab) {
-                                case 1:
+                                case kGrab_CanadianBacon:
                                     lineB = 0x67;
                                     break;
-                                case 2:
+                                case kGrab_ChickenSalad:
                                     lineB = 0x69;
                                     break;
-                                case 3:
+                                case kGrab_Crail:
                                     lineB = 0x6A;
                                     break;
-                                case 4:
+                                case kGrab_Cross:
                                     lineB = 0x6B;
                                     break;
-                                case 5:
+                                case kGrab_Experimental:
                                     lineB = 0x6C;
                                     break;
-                                case 6:
+                                case kGrab_FlyingSquirrel:
                                     lineB = 0x48;
                                     break;
-                                case 7:
+                                case kGrab_Iguana:
                                     lineB = 0x44;
                                     break;
-                                case 8:
+                                case kGrab_Indy:
                                     lineB = 0x45;
                                     break;
-                                case 9:
+                                case kGrab_Japan:
                                     lineB = 0x3A;
                                     break;
-                                case 10:
+                                case kGrab_Lein:
                                     lineB = 0x46;
                                     break;
-                                case 11:
+                                case kGrab_Melancholy:
                                     lineB = 0x49;
                                     break;
-                                case 12:
+                                case kGrab_Method:
                                     lineB = 0x24;
                                     break;
-                                case 13:
+                                case kGrab_Mute:
                                     lineB = 0x3B;
                                     break;
-                                case 14:
+                                case kGrab_Nosegrab:
                                     lineB = 0x25;
                                     break;
-                                case 15:
+                                case kGrab_Nuclear:
                                     lineB = 0x34;
                                     break;
-                                case 16:
+                                case kGrab_RoastBeef:
                                     lineB = 0x26;
                                     break;
-                                case 17:
+                                case kGrab_Rocket:
                                     lineB = 0x28;
                                     break;
-                                case 18:
+                                case kGrab_Seatbelt:
                                     lineB = 0x3C;
                                     break;
-                                case 19:
+                                case kGrab_Skunk:
                                     lineB = 0x2F;
                                     break;
-                                case 20:
+                                case kGrab_Slob:
                                     lineB = 0x41;
                                     break;
-                                case 21:
+                                case kGrab_Spaghetti:
                                     lineB = 0x35;
                                     break;
-                                case 22:
+                                case kGrab_Stiffy:
                                     lineB = 0x36;
                                     break;
-                                case 23:
+                                case kGrab_Stalefish:
                                     lineB = 0x42;
                                     break;
-                                case 24:
+                                case kGrab_Stalemaskey:
                                     lineB = 0x40;
                                     break;
-                                case 25:
+                                case kGrab_SwissCheese:
                                     lineB = 0x47;
                                     break;
-                                case 26:
+                                case kGrab_Tailgrab:
                                     lineB = 0x4E;
                                     break;
-                                case 27:
+                                case kGrab_CanadianBackBacon:
                                     lineB = 0x4D;
                                     break;
-                                case 28:
+                                case kGrab_RubberChickenSalad:
                                     lineB = 0x4C;
                                     break;
-                                case 29:
+                                case kGrab_HolyCrail:
                                     lineB = 0x4B;
                                     break;
-                                case 30:
+                                case kGrab_CrossTheRoad:
                                     lineB = 0x2A;
                                     break;
-                                case 31:
+                                case kGrab_UnethicalExperimental:
                                     lineB = 0x27;
                                     break;
-                                case 32:
+                                case kGrab_SkinnedFlyingSquirrel:
                                     lineB = 0x4F;
                                     break;
-                                case 33:
+                                case kGrab_IguanaKabob:
                                     lineB = 0x37;
                                     break;
-                                case 34:
+                                case kGrab_SinfulIndy:
                                     lineB = 0x38;
                                     break;
-                                case 35:
+                                case kGrab_MadeInJapan:
                                     lineB = 0x31;
                                     break;
-                                case 36:
+                                case kGrab_MeanLein:
                                     lineB = 0x2E;
                                     break;
-                                case 37:
+                                case kGrab_GleefulMelancholy:
                                     lineB = 0x30;
                                     break;
-                                case 38:
+                                case kGrab_MethodMadness:
                                     lineB = 0x3D;
                                     break;
-                                case 39:
+                                case kGrab_Mutation:
                                     lineB = 0x3F;
                                     break;
-                                case 40:
+                                case kGrab_Nosebleed:
                                     lineB = 0x3E;
                                     break;
-                                case 41:
+                                case kGrab_NuclearReactor:
                                     lineB = 0x4A;
                                     break;
-                                case 42:
+                                case kGrab_RoastBeefJerky:
                                     lineB = 0x43;
                                     break;
-                                case 43:
+                                case kGrab_RocketBooster:
                                     lineB = 0x29;
                                     break;
-                                case 0:
-                                case 44:
+                                case kGrab_None:
+                                case kGrab_BuckledSeatbelt:
                                     lineB = -1;
                                     break;
                                 }
@@ -2116,7 +2116,7 @@ void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value)
         rider == audio->GetFocusRider(-1) && !audio->ReplayMode() && ShouldSay(audio, 3)) {
         int event = 0;
         switch (kind) {
-        case 12:
+        case kHFX_TrickMultiplier:
             switch (value) {
             case 2:
                 event |= 8;
@@ -2129,25 +2129,25 @@ void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value)
                 break;
             }
             break;
-        case 11:
+        case kHFX_CheckpointTime:
             event |= 4;
             break;
-        case 16:
+        case kHFX_EarnAirTimePoints:
             event |= 1;
             break;
-        case 4:
+        case kHFX_Frag:
             event |= 0x40;
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
+        case kHFX_None:
+        case kHFX_LosePoints:
+        case kHFX_EarnPoints:
+        case kHFX_EarnRepeatPoints:
             break;
         }
         if (event) {
             func_0022F0D8(event);
         }
-        if (kind == 14 || kind == 15) {
+        if (kind == 14 || kind == kHFX_EarnComboPoints) {
             int amount = 0;
             switch (value) {
             case 0:
@@ -2241,38 +2241,38 @@ void SayEventStart(cBXAudio* audio)
         }
         event |= 1;
         switch (gGameData.getRoster()->Course) {
-        case 0:
+        case kVenueGaribaldi:
             track = 0x400;
             break;
-        case 1:
+        case kVenueSnowdream:
             track = 1;
             break;
-        case 2:
+        case kVenueElysiumAlps:
             track = 2;
             break;
-        case 3:
+        case kVenueMesablanca:
             track = 4;
             break;
-        case 4:
+        case kVenueMerquryCity:
             track = 8;
             break;
-        case 8:
+        case kVenueTokyoMegaplex:
             track = 0x10;
             break;
-        case 5:
+        case kVenueAlohaIceJam:
             track = 0x20;
             break;
-        case 6:
+        case kVenuePipedream:
             track = 0x40;
             break;
-        case 7:
+        case kVenueUntracked:
             track = 0x80;
             break;
-        case 11:
+        case kVenueAlaska:
             track = 0x800;
             break;
-        case 9:
-        case 10:
+        case kVenueBigAirDome:
+        case kVenueTrickTutorial:
         default:
             track = 0;
             break;

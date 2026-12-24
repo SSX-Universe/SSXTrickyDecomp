@@ -727,7 +727,7 @@ INCLUDE_ASM("main/gamedata", setupRoster__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupRoster()
 {
-    if (Roster.Course == 10) {
+    if (Roster.Course == kVenueTrickTutorial) {
         Roster.Mode = kGameModeLesson;
     }
     setupEvent();
@@ -1817,7 +1817,7 @@ void cGameData::setupRace()
         while (place < Roster.Count && riders[place] != first) {
             place++;
         }
-        if (Roster.Course == 11 && (place == 2 || place == 3)) {
+        if (Roster.Course == kVenueAlaska && (place == 2 || place == 3)) {
             {
                 slot = slots[1];
                 rider = riders[1];
