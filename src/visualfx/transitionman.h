@@ -6,6 +6,13 @@
 
 // One number of the TV picture's format during a transition (descriptive name).
 struct tTransitionValue {
+    // Descriptive name: sets the value to reach, and how far it is from a start.
+    void set(float target, float start)
+    {
+        Target = target;
+        Delta = target - start;
+    }
+
     /* 0x0 */ float Target;
     /* 0x4 */ float Delta; // from the start to it
 };

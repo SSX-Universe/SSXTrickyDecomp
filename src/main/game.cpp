@@ -341,16 +341,16 @@ bool cGame::isFocusRider(int id)
         }
         return false;
     }
-    int best = 0;
+    int leader = 0;
     int bestRanking = 30000;
     for (int i = 0; i < NumViews; i++) {
         cBoarder* rider = getView(i)->Boarder;
         if (rider->RaceRanking < bestRanking) {
-            best = rider->AIIndex;
+            leader = rider->AIIndex;
             bestRanking = rider->RaceRanking;
         }
     }
-    return id == best;
+    return id == leader;
 }
 #endif
 
@@ -549,20 +549,20 @@ int cGame::getLeader()
 {
     int leader = -1;
     if (gGameData.Roster.Mode == kGameModeCircuitShowoff || gGameData.Roster.Mode == kGameModePracticeShowoff) {
-        float best = 0.0f;
+        float bestScore = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float score = getView(i)->Boarder->RiderMetrix.Totals.TotalPoints;
-            if (best < score || leader == -1) {
-                best = score;
+            if (bestScore < score || leader == -1) {
+                bestScore = score;
                 leader = i;
             }
         }
     } else {
-        float best = 0.0f;
+        float bestTime = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float time = getView(i)->Boarder->FinishTime;
-            if (time < best || leader == -1) {
-                best = time;
+            if (time < bestTime || leader == -1) {
+                bestTime = time;
                 leader = i;
             }
         }

@@ -42,8 +42,8 @@ INCLUDE_ASM("main/gamedatarecords", loadReplay__9cGameData);
 void cGameData::loadReplay()
 {
     if (ReplayFile) {
-        char* data = static_cast<char*>(ReplayFile) + sizeof(Roster);
-        cAppMan::TheAppMan->Game->Replay->load(&data);
+        char* savedReplay = static_cast<char*>(ReplayFile) + sizeof(Roster);
+        cAppMan::TheAppMan->Game->Replay->load(&savedReplay);
         freeReplayFile();
     }
 }
@@ -67,15 +67,14 @@ void tRecordTable::init(int highestIsBest, bool areTimes, int count)
 
 INCLUDE_ASM("main/gamedatarecords", insertRecord__FP12tRecordTableiPC12tRecordEntry);
 #ifdef SKIP_ASM
-// Puts an entry in its place by its value; returns where, or 0 if it isn't good enough.
-// Descriptive name: puts an entry in its place in a table of bests.
-tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry)
+// Descriptive name: puts an entry in its place by its value; returns where, or 0 if it isn't good enough.
+tRecordEntry* insertRecord(tRecordTable* table, int value, const tRecordEntry* entry)
 {
-    for (int i = 0; i < part->Count; i++) {
-        tRecordEntry* place = &part->Entries[i];
-        if (part->HighestIsBest ? place->Value < value : value < place->Value) {
-            for (int j = part->Count - 2; j >= i; j--) {
-                part->Entries[j + 1] = part->Entries[j];
+    for (int i = 0; i < table->Count; i++) {
+        tRecordEntry* place = &table->Entries[i];
+        if (table->HighestIsBest ? place->Value < value : value < place->Value) {
+            for (int j = table->Count - 2; j >= i; j--) {
+                table->Entries[j + 1] = table->Entries[j];
             }
             *place = *entry;
             place->Value = value;

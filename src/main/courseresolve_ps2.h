@@ -209,11 +209,11 @@ int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* model
 // Descriptive name: Resolves the DMA data of a model (prints "RESOLVING MODEL DMA").
 int ResolveModelDMA(cCourseResolve_PS2* resolve, tModelRecord* model);
 // Descriptive name: Resolves the DMA data of a model's mesh hierarchy (prints "RESOLVING MODEL DMA HEIRARCHIES").
-int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags);
+int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int modelFlags);
 // Descriptive name: Resolves the DMA data of each context of a mesh (prints "RESOLVING MESH DMA").
-int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags);
+int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int modelFlags);
 // Descriptive name: Resolves the DMA data of a mesh context (prints "RESOLVING PS2 MESH CONTEXT DMA").
-int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags);
+int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int modelFlags);
 // The debug output of the resolver: empty in the finished game.
 void ResolveDebugPrint(const char* format, ...);
 // Descriptive name: does nothing, like ResolveDebugPrint. No caller found.

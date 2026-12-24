@@ -215,11 +215,11 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         }
         for (int j = 0; j < kStatAttributes[i].Count; j++) {
             int index = kStatAttributes[i].Indices[j];
-            float value = record->Stats[index];
+            float start = record->Stats[index];
             if ((gCheatMaxAttrib || hasFullStats) && gGameData.getRoster()->Mode != kGameModeLesson) {
                 entry->Stats[index] = record->StatScale[i];
             } else {
-                entry->Stats[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);
+                entry->Stats[index] = EA::Math::floatToInt(bonus + (start + amount * (100.0f - start)) * 0.8f);
             }
         }
     }

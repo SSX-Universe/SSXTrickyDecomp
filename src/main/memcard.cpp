@@ -112,9 +112,9 @@ void cMCOverlayManager::readSetFileType(int filetype)
 
 INCLUDE_ASM("main/memcard", readFile__17cMCOverlayManageriPci);
 #ifdef SKIP_ASM
-void cMCOverlayManager::readFile(int file, char* data, int size)
+void cMCOverlayManager::readFile(int slot, char* data, int size)
 {
-    mpMemCard->StartFileSlotRead(file, data, size);
+    mpMemCard->StartFileSlotRead(slot, data, size);
     mLoadedSize = size;
 }
 #endif
