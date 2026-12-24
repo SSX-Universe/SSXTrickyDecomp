@@ -1,4 +1,5 @@
 #include "common.h"
+#ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "intersect/intersect.h"
@@ -8,10 +9,10 @@
 #include "object/objunknown346488.h"
 #include "object/railmannode.h"
 #include "object/scriptnode.h"
+#include "main/memcard.h"
 #include "sound/bxaudio.h"
-#ifdef SKIP_ASM
+#include "main/lessonman.h"
 #include "ui/overlaycolours.h"
-#endif
 
 unsigned int _AIrand(); // a random number
 void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
@@ -19,7 +20,8 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 // Descriptive name: The spins of which a hard bump gives a rider one at random.
-extern const float kBumpSpins[5];
+extern const float kBumpSpins[5] = {0.0f, 3.1415927f, -3.1415927f, 6.2831855f, -6.2831855f};
+#endif
 
 #ifdef SKIP_ASM
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
@@ -281,10 +283,6 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
     setControlState(CS_Bump);
 }
 #endif
-
-INCLUDE_RODATA("ai/boardercollide", D_00368528);
-
-INCLUDE_RODATA("ai/boardercollide", kBumpSpins);
 
 INCLUDE_ASM("ai/boardercollide", checkObjectCollisions__8cBoarder);
 #ifdef SKIP_ASM
@@ -634,7 +632,7 @@ void cBoarder::moveFromCollision(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("ai/boardercollide", _GLOBAL_$I$checkOpponentCollisions__8cBoarder);
+INCLUDE_ASM("ai/boardercollide", _GLOBAL_$I$kBumpSpins);
 
 INCLUDE_ASM("ai/boardercollide", func_00126908);
 

@@ -288,3 +288,8 @@ fe/fe3dstatemcoverlay
 ai/control/spincontrol
 ai/control/cruisecontrol
 camera/camanimation
+ai/boardercollide
+ai/cmpturn
+ai/boardersound
+ai/airpredictor
+camera/camdata

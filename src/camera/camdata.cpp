@@ -1,13 +1,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ui/overlaycolours.h"
-#include "intersect/intersect.h"
-#include "ai/ai.h"
+#include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "intersect/intersect.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "math/matrix3.h"
 #include "object/objunknown346488.h"
+#include "ui/overlaycolours.h"
 
 // Descriptive name: Where the camera shake is in the offsets for x.
 extern int gCameraShakeIndexX;

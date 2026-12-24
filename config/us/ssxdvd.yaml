@@ -695,12 +695,16 @@ segments:
       - [0x265440, .rodata, ai/ai]
       - [0x266050, .rodata, ai/aistate]
       - [0x266770, .rodata, ai/aiworld]
+      - [0x266ec0, .rodata, ai/boardersound]
+      - [0x266fb0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x266fc0, .rodata, ai/boarder]
+      - [0x268f40, .rodata, ai/airpredictor]
       - [0x269528, .rodata, ai/boardercollide]
       - [0x269be0, .rodata, ai/boardercontrol]
       - [0x26a3b0, .rodata, ai/boarderground]
       - [0x26aa40, rodata]  # 16 zero bytes, nothing reads them
       - [0x26aa50, .rodata, ai/boarderrender]
+      - [0x26b2a0, .rodata, ai/cmpturn]
       - [0x26b890, .rodata, ai/computer]
       - [0x26c0a0, .rodata, object/counternode]
       - [0x26c600, .rodata, object/scriptnode]
@@ -725,7 +729,11 @@ segments:
       - [0x280b98, .rodata, camera/offlineobject]
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, camera/camdirector]
-      - [0x281840, rodata]  # two lists of type names, nothing reads them: 0x380840 is camera/camempty4's, 0x380E70 camera/camdata's
+      - [0x281840, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x281850, .rodata, camera/camempty4]
+      - [0x281e70, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x281e80, .rodata, camera/camdata]
+      - [0x2824a0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2824b0, .rodata, camera/campath]
       - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x282b10, .rodata, camera/camregion]
