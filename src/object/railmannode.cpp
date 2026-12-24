@@ -322,7 +322,7 @@ void cRollerNode::startRolling(cBoarder* rider)
         StateUnknown08 = Vel * BodyUnknown50 + AngVel * BodyUnknown60;
         int script = getWScriptHeaderId(&gCourseData, Instance, 1);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         } else {
             func_0013B7C0();
         }
@@ -485,7 +485,7 @@ void cTimerNode::update()
     if (StateUnknown0C <= 0) {
         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         }
         expire(false);
     }
@@ -1834,7 +1834,7 @@ void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
                 }
             }
         } else if (EA::Math::fAbs(force) >= 0.25f) {
-            new ("Fence", 0x40000000) cFenceNode(3, pInst, FenceData, bNext, force);
+            new ("Fence", 0x40000000) cFenceNode(kBucket_Objects, pInst, FenceData, bNext, force);
         }
     }
 }
@@ -2248,7 +2248,7 @@ void cCrackedNode::update()
     if (StateUnknown10 <= 0.0f) {
         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         } else {
             makeThisDead();
         }
@@ -2920,7 +2920,7 @@ void cTrickTriggerNode::update()
                     if (rider->RiderMetrix.Totals.TotalPoints - StateUnknown10 >= StateUnknown0C) {
                         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
                         if (script != -1) {
-                            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+                            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
                             Unknown4C = 0;
                             return;
                         }
@@ -3450,7 +3450,7 @@ INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeii);
 void cRailManNode::addRail(int id, int enable)
 {
     if (ActiveNode == 0) {
-        new ("RailMan", 0x40000000) cRailManNode(3);
+        new ("RailMan", 0x40000000) cRailManNode(kBucket_Objects);
     }
     int slot = -1;
     for (int i = 0; i < 128; i++) {

@@ -144,7 +144,7 @@ void cAnimObjectNode::onCollide(tScriptRider* rider, const tScriptPose* start, c
         int script = getWScriptHeaderId(&gCourseData, Instance, 1);
         Unknown1C = Unknown18;
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
         }
     }
 }

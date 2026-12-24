@@ -123,6 +123,24 @@ public:
     /* 0x08 */ // vtable pointer
 };
 
+// Descriptive names: the buckets of gBucketMan, after the nodes cGame puts there. They are updated and drawn in turn. 4 and 10
+// stay empty in a race.
+enum tBucket {
+    kBucket_Background = 0, // the sky and the terrain
+    kBucket_Models = 1, // the course's models, the lens flares and the fog
+    kBucket_Effects = 2, // particles, falling snow and videos, but also cAIWorld
+    kBucket_Objects = 3, // the nodes that move the course's objects
+    kBucket_PreAI = 5,
+    kBucket_Lesson = 6,
+    kBucket_AI = 7,
+    kBucket_Riders = 8,
+    kBucket_Cameras = 9,
+    kBucket_PostAI = 11,
+    kBucket_Overlays = 12,
+    kBucket_Dead = 13, // the objects that are gone (cDeadNode)
+    kNumBuckets = 14
+};
+
 // Keeps the nodes in buckets (the SSX 3 decomp's cBucketMan). Each bucket has a main list (Head..Tail) and a
 // list of nodes waiting to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0x8.
 class cBucketMan {

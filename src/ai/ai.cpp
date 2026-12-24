@@ -141,13 +141,13 @@ void cAI::InitPlayers()
     for (int i = 0; i < roster->Count; i++) {
         tRosterEntry* entry = &roster->Entries[i];
         if (entry->SlotId < 0) {
-            Computers[NumberOfComputersAllocated] = new ("Computer", 0x80000000) cComputer(8);
+            Computers[NumberOfComputersAllocated] = new ("Computer", 0x80000000) cComputer(kBucket_Riders);
             Computers[NumberOfComputersAllocated]->func_00116A88(0);
             Computers[NumberOfComputersAllocated]->setEntry(NumberOfRidersAllocated, entry);
             Boarders[NumberOfRidersAllocated++] = Computers[NumberOfComputersAllocated++];
         } else {
             Inputs[NumberOfPlayersAllocated]->setDefaults(cAppMan::TheAppMan->Pads->GetPad(entry->SlotId));
-            Players[NumberOfPlayersAllocated] = new ("Player", 0x80000000) cPlayer(8);
+            Players[NumberOfPlayersAllocated] = new ("Player", 0x80000000) cPlayer(kBucket_Riders);
             Players[NumberOfPlayersAllocated]->func_00116A88(0);
             Players[NumberOfPlayersAllocated]->setEntry(NumberOfRidersAllocated, entry);
             Players[NumberOfPlayersAllocated]->setInput(Inputs[NumberOfPlayersAllocated]);
@@ -286,8 +286,8 @@ INCLUDE_ASM("ai/ai", restart__3cAI);
 #ifdef SKIP_ASM
 void cAI::restart()
 {
-    gBucketMan.purgeBucket(3);
-    gBucketMan.purgeBucket(0xD);
+    gBucketMan.purgeBucket(kBucket_Objects);
+    gBucketMan.purgeBucket(kBucket_Dead);
     gBucketMan.purgeBucket(4);
     gGameData.getRoster()->RandomSeed = BXrand();
     UnknownDC = 1;
@@ -300,14 +300,14 @@ INCLUDE_ASM("ai/ai", restartRiders__3cAI);
 #ifdef SKIP_ASM
 void cAI::restartRiders()
 {
-    gBucketMan.purgeBucket(3);
-    gBucketMan.purgeBucket(0xD);
+    gBucketMan.purgeBucket(kBucket_Objects);
+    gBucketMan.purgeBucket(kBucket_Dead);
     gBucketMan.purgeBucket(4);
     gGameData.getRoster()->RandomSeed = BXrand();
     UnknownE0 = 1;
     UnknownDC = 0;
     cBxObjNode* node;
-    while ((node = gBucketMan.first(8)) != 0) {
+    while ((node = gBucketMan.first(kBucket_Riders)) != 0) {
         gBucketMan.remove(node);
     }
     tRaceRoster* roster = gGameData.getRoster();
@@ -322,7 +322,7 @@ void cAI::restartRiders()
             Players[numHuman]->setEntry(i, entry);
             Boarders[i] = Players[numHuman++];
         }
-        gBucketMan.add(Boarders[i]->Unknown5AE0, 8);
+        gBucketMan.add(Boarders[i]->Unknown5AE0, kBucket_Riders);
     }
     func_00111108(1, 1);
 }

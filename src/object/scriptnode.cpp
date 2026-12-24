@@ -113,7 +113,7 @@ void restartScript(const char* name)
     int script = findNamedScript(&gCourseData, name);
     if (script >= 0) {
         stopScript(script);
-        new ("Script", 0x40000000) cScriptNode(3, name, 0, 0, 0);
+        new ("Script", 0x40000000) cScriptNode(kBucket_Objects, name, 0, 0, 0);
     }
 }
 #endif
@@ -135,7 +135,7 @@ void stopScript(int script)
 {
     tScriptData* data = getNamedScript(&gCourseData, script);
     if (data) {
-        cBxObjNode* node = gBucketMan.first(3);
+        cBxObjNode* node = gBucketMan.first(kBucket_Objects);
         while (node) {
             cBxTypeObjNode* typed = static_cast<cBxTypeObjNode*>(node);
             if (isNodeType(typed, ATYPE_SCRIPT)) {
@@ -145,7 +145,7 @@ void stopScript(int script)
                     return;
                 }
             }
-            node = gBucketMan.next(node, 3);
+            node = gBucketMan.next(node, kBucket_Objects);
         }
     }
 }
@@ -189,7 +189,7 @@ void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScript
     if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->func_0013B7D0()) {
         int script = getWScriptHeaderId(&gCourseData, inst, 1);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, inst, rider, start, end);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, inst, rider, start, end);
         }
     } else {
         inst->m_pActiveNode->onCollide(rider, start, end);
@@ -335,7 +335,7 @@ int cScriptNode::runCommand()
         if (other) {
             const tScriptPose* start = Flag0D0 ? &Start : 0;
             const tScriptPose* end = Flag0D4 ? &End : 0;
-            new ("Script", 0x40000000) cScriptNode(3, command->Args[1].Integer, other, Rider, start, end);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, command->Args[1].Integer, other, Rider, start, end);
         }
         break;
     }
@@ -367,7 +367,7 @@ int cScriptNode::runCommand()
         if (command->Args[0].Integer >= 0) {
             const tScriptPose* start = Flag0D0 ? &Start : 0;
             const tScriptPose* end = Flag0D4 ? &End : 0;
-            new ("Script", 0x40000000) cScriptNode(3, command->Args[0].Integer, Rider, start, end);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, command->Args[0].Integer, Rider, start, end);
         }
         return 1;
     case kScript_ShakeCamera:
@@ -389,7 +389,7 @@ int cScriptNode::runCommand()
         break;
     case kScript_RunScriptAlone:
         if (command->Args[0].Integer >= 0) {
-            new ("Script", 0x40000000) cScriptNode(3, command->Args[0].Integer, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, command->Args[0].Integer, 0, 0, 0);
         }
         break;
     }
@@ -428,75 +428,79 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     switch (command->Args[0].Integer) {
     case ATYPE_ROLLER:
         new ("Roller", 0x40000000)
-            cRollerNode(3, Instance, reinterpret_cast<cBoarder*>(Rider), collide, &End,
+            cRollerNode(kBucket_Objects, Instance, reinterpret_cast<cBoarder*>(Rider), collide, &End,
                         reinterpret_cast<tMakeRollerData*>(command));
         break;
     case ATYPE_DEBOUNCE:
-        new ("Debounce", 0x40000000) cDebounceNode(3, Instance, reinterpret_cast<tMakeDebounceData*>(command));
+        new ("Debounce", 0x40000000) cDebounceNode(kBucket_Objects, Instance, reinterpret_cast<tMakeDebounceData*>(command));
         break;
     case ATYPE_ANIMOBJECT:
         new ("AnimObject", 0x40000000)
-            cAnimObjectNode(3, ATYPE_ANIMOBJECT, Instance, reinterpret_cast<tAnimObjectData*>(command),
+            cAnimObjectNode(kBucket_Objects, ATYPE_ANIMOBJECT, Instance, reinterpret_cast<tAnimObjectData*>(command),
                             reinterpret_cast<int>(start), 1);
         break;
     case ATYPE_ANIMDELTA:
         new ("AnimDelta", 0x40000000)
-            cAnimDeltaNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
+            cAnimDeltaNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case ATYPE_ANIMCOMBO:
         new ("AnimCombo", 0x40000000)
-            cAnimComboNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
+            cAnimComboNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case ATYPE_DEAD:
         makeDead(Instance, reinterpret_cast<tMakeDeadData*>(command));
         break;
     case ATYPE_COUNTER:
-        new ("Counter", 0x40000000) cCounterNode(3, Instance, reinterpret_cast<tMakeCounterData*>(command));
+        new ("Counter", 0x40000000) cCounterNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCounterData*>(command));
         break;
     case ATYPE_BOOST:
-        new ("Boost", 0x40000000) cBoostNode(3, ATYPE_BOOST, Instance, reinterpret_cast<tMakeBoostData*>(command));
+        new ("Boost", 0x40000000)
+            cBoostNode(kBucket_Objects, ATYPE_BOOST, Instance, reinterpret_cast<tMakeBoostData*>(command));
         break;
     case ATYPE_TIMER:
-        new ("Timer", 0x40000000) cTimerNode(3, Instance, reinterpret_cast<tMakeTimerData*>(command));
+        new ("Timer", 0x40000000) cTimerNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTimerData*>(command));
         break;
     case ATYPE_RAIL:
-        new ("Rail", 0x40000000) cRailNode(3, Instance, reinterpret_cast<tMakeRailData*>(command));
+        new ("Rail", 0x40000000) cRailNode(kBucket_Objects, Instance, reinterpret_cast<tMakeRailData*>(command));
         break;
     case ATYPE_UVSCROLL:
-        new ("UVScroll", 0x40000000) cUVScrollNode(3, ATYPE_UVSCROLL, Instance, reinterpret_cast<tMakeUVScrollData*>(command));
+        new ("UVScroll", 0x40000000)
+            cUVScrollNode(kBucket_Objects, ATYPE_UVSCROLL, Instance, reinterpret_cast<tMakeUVScrollData*>(command));
         break;
     case ATYPE_TEXFLIP:
-        new ("TexFlip", 0x40000000) cTexFlipNode(3, Instance, reinterpret_cast<tMakeTexFlipData*>(command));
+        new ("TexFlip", 0x40000000) cTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTexFlipData*>(command));
         break;
     case ATYPE_UVSCROLLTEXFLIP:
         new ("UVScrollTexFlip", 0x40000000)
-            cUVScrollTexFlipNode(3, Instance, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
+            cUVScrollTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
         break;
     case ATYPE_FENCE:
-        new ("Fence", 0x40000000) cFenceNode(3, Instance, reinterpret_cast<tMakeFenceData*>(command), collide);
+        new ("Fence", 0x40000000) cFenceNode(kBucket_Objects, Instance, reinterpret_cast<tMakeFenceData*>(command), collide);
         break;
     case ATYPE_FLAG:
-        new ("Flag", 0x40000000) cFlagNode(3, Instance, reinterpret_cast<tMakeFlagData*>(command));
+        new ("Flag", 0x40000000) cFlagNode(kBucket_Objects, Instance, reinterpret_cast<tMakeFlagData*>(command));
         break;
     case ATYPE_CRACKED:
-        new ("Cracked", 0x40000000) cCrackedNode(3, Instance, reinterpret_cast<tMakeCrackedData*>(command), collide);
+        new ("Cracked", 0x40000000)
+            cCrackedNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCrackedData*>(command), collide);
         break;
     case ATYPE_LAPBOOST:
-        new ("LapBoost", 0x40000000) cLapBoostNode(3, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
+        new ("LapBoost", 0x40000000) cLapBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
         break;
     case ATYPE_RANDOMBOOST:
         new ("RandomBoost", 0x40000000)
-            cRandomBoostNode(3, Instance, reinterpret_cast<tMakeRandomBoostData*>(command));
+            cRandomBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeRandomBoostData*>(command));
         break;
     case ATYPE_CROWDBOX:
-        new ("CrowdBox", 0x40000000) cCrowdBoxNode(3, Instance, reinterpret_cast<tMakeCrowdBoxData*>(command));
+        new ("CrowdBox", 0x40000000) cCrowdBoxNode(kBucket_Objects, Instance, reinterpret_cast<tMakeCrowdBoxData*>(command));
         break;
     case ATYPE_ZBOOST:
-        new ("ZBoost", 0x40000000) cZBoostNode(3, Instance, reinterpret_cast<tMakeZBoostData*>(command));
+        new ("ZBoost", 0x40000000) cZBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeZBoostData*>(command));
         break;
     case ATYPE_ANIMTEXFLIP:
         new ("AnimTexFlip", 0x40000000)
-            cAnimTexFlipNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
+            cAnimTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command),
+                reinterpret_cast<int>(start));
         break;
     case ATYPE_MESHANIM:
         new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
@@ -505,19 +509,19 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     case ATYPE_TRICKTRIGGER:
         if (reinterpret_cast<cBoarder*>(Rider)) {
             new ("TrickTrigger", 0x40000000)
-                cTrickTriggerNode(3, Instance, reinterpret_cast<tMakeTrickTriggerData*>(command),
+                cTrickTriggerNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTrickTriggerData*>(command),
                                   reinterpret_cast<cBoarder*>(Rider));
         }
         break;
     case ATYPE_PARTICLE:
-        new ("Particle", 0x40000000) cParticleNode(3, Instance, reinterpret_cast<tMakeParticleData*>(command));
+        new ("Particle", 0x40000000) cParticleNode(kBucket_Objects, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case ATYPE_MOVIE:
-        new ("Movie", 0x40000000) cMovieNode(3, Instance, reinterpret_cast<tMakeNodeData*>(command));
+        new ("Movie", 0x40000000) cMovieNode(kBucket_Objects, Instance, reinterpret_cast<tMakeNodeData*>(command));
         break;
     case ATYPE_TUBEENDBOOST:
         new ("TubeEndBoost", 0x40000000)
-            cTubeEndBoostNode(3, Instance, reinterpret_cast<tMakeTubeEndBoostData*>(command));
+            cTubeEndBoostNode(kBucket_Objects, Instance, reinterpret_cast<tMakeTubeEndBoostData*>(command));
         break;
     }
 }
@@ -527,7 +531,7 @@ INCLUDE_ASM("object/scriptnode", makeCamera__11cScriptNodeP15tMakeCameraData);
 #ifdef SKIP_ASM
 void cScriptNode::makeCamera(tMakeCameraData* data)
 {
-    new ("Camera", 0x40000000) cCameraNode(3, data);
+    new ("Camera", 0x40000000) cCameraNode(kBucket_Objects, data);
 }
 #endif
 
@@ -553,7 +557,8 @@ void cScriptNode::makeEffect(tScriptArgCommand* command)
         break;
     case kScriptEffect_SplinePath:
         if (command->Args[1].Integer != -1) {
-            new ("SplinePath", 0x40000000) cSplinePathNode(3, Instance, reinterpret_cast<tSplinePathData*>(command));
+            new ("SplinePath", 0x40000000)
+                cSplinePathNode(kBucket_Objects, Instance, reinterpret_cast<tSplinePathData*>(command));
         }
         break;
     }
