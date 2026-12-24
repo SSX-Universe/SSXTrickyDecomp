@@ -1,6 +1,7 @@
 #ifndef FE_FE3DSTATES_TITLE_H
 #define FE_FE3DSTATES_TITLE_H
 
+#include "bx/core/hashname.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
@@ -47,7 +48,6 @@ void loadDVDPictures(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
 extern const char D_003A8AF0[10];
 class cGameData;
-int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;
 class cFE3DWList;

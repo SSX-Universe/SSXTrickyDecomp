@@ -6,7 +6,7 @@ main/raceprogress
 util/huffwrite
 camera/camfile
 bx/bxutil
-_Unknown/tu_00179238
+input/inputmap
 render/bxps2ds
 render/fogman
 util/courseresolve
@@ -149,8 +149,8 @@ sound/fileparser
 sound/soundsys
 main/main
 intersect/spheretreebufcache
-_Unknown/tu_0010AFE8
-_Unknown/tu_0016E870
+ai/motion/motionempty
+camera/camempty4
 camera/camempty1
 camera/camempty2
 camera/camempty3
@@ -217,7 +217,6 @@ intersect/aifwddiff
 object/objnodes
 intersect/overlapman
 camera/camcamera
-camera/camfileload
 ai/computer
 path/basepath
 render/ps2bezierman
@@ -239,7 +238,7 @@ main/gamedata
 ai/control/wipeoutcontrol
 ai/control/finishlinecontrol
 ai/motion/airmotion
-_Unknown/unk_0010AFE0
+ai/motion/staticmotion
 ai/motion/wipeoutmotion
 ai/motion/groundmotion
 ai/motion/railslidemotion
@@ -264,6 +263,12 @@ ui/uidef
 fe/fe3dwidget
 fe/fe3dwidgets
 main/loadmodules
+util/surfprop
+render/vu0patch
+intersect/worldconf
+intersect/worldboarder
+main/courseresolve_ps2
+object/spline3d
 fe/fe3dmenu
 fe/fe3dscenelist
 sound/controller
@@ -283,3 +288,6 @@ gamesock/string_
 snd/cmn/smemman
 util/huffread
 fe/fe3dstatemcoverlay
+camera/offlineobject
+ai/aistate
+ai/boardercontrol

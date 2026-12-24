@@ -112,21 +112,18 @@ segments:
       - [0x9110, cpp, ai/control/wipeoutcontrol]
       - [0x9310, cpp, ai/motion/airmotion]
       - [0xa858, cpp, ai/motion/groundmotion]
-      - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
-      - [0xbfe8, cpp, _Unknown/tu_0010AFE8]
+      - [0xbfe0, cpp, ai/motion/staticmotion]
+      - [0xbfe8, cpp, ai/motion/motionempty]  # descriptive
       - [0xc068, cpp, ai/motion/railslidemotion]
       - [0xd198, cpp, ai/motion/wipeoutmotion]
       - [0x118f0, cpp, ai/ai]
-      - [0x16100, cpp, _Unknown/tu_00115100]
-      - [0x16a30, cpp, _Unknown/tu_00115A30]
+      - [0x16100, cpp, ai/aistate]
       - [0x16db8, cpp, ai/aiworld]  # descriptive
       - [0x176f0, cpp, ai/boardersound]  # descriptive
       - [0x17828, cpp, ai/boarder]  # descriptive
       - [0x24a88, cpp, ai/airpredictor]
       - [0x24fc8, cpp, ai/boardercollide]  # descriptive
-      - [0x27948, cpp, _Unknown/tu_00126948]
-      - [0x27fc0, cpp, _Unknown/tu_00126FC0]
-      - [0x28298, cpp, _Unknown/tu_00127298]
+      - [0x27948, cpp, ai/boardercontrol]  # descriptive
       - [0x29470, cpp, ai/boarderground]  # descriptive
       - [0x2d0e8, cpp, ai/boarderrender]  # descriptive
       - [0x381e0, cpp, ai/cmpturn]
@@ -154,10 +151,9 @@ segments:
       - [0x6e990, cpp, camera/camanimation]  # descriptive
       - [0x6ed68, cpp, camera/camcamera]  # descriptive
       - [0x6ef80, cpp, camera/camfile]  # descriptive
-      - [0x6f4c0, cpp, camera/camfileload]  # descriptive
-      - [0x6f518, cpp, camera/offlineobject]  # descriptive
+      - [0x6f4c0, cpp, camera/offlineobject]  # descriptive
       - [0x6f6b0, cpp, camera/camdirector]  # descriptive
-      - [0x6f870, cpp, _Unknown/tu_0016E870]
+      - [0x6f870, cpp, camera/camempty4]  # descriptive
       - [0x6f8f0, cpp, camera/camdata]  # descriptive
       - [0x71470, cpp, camera/campath]  # descriptive
       - [0x724c0, cpp, camera/camregion]  # descriptive
@@ -169,7 +165,7 @@ segments:
       - [0x7a0b8, cpp, camera/camempty1]  # descriptive
       - [0x7a138, cpp, camera/camempty2]  # descriptive
       - [0x7a1b8, cpp, camera/camempty3]  # descriptive
-      - [0x7a238, cpp, _Unknown/tu_00179238]
+      - [0x7a238, cpp, input/inputmap]  # descriptive
       - [0x7a860, cpp, input/input]
       - [0x7b420, cpp, input/padcache]
       - [0x7bc40, cpp, input/ps2pad]
@@ -208,8 +204,7 @@ segments:
       - [0xc1340, cpp, render/bxps2ds]
       - [0xc18a8, cpp, render/bxps2intc]
       - [0xc1cd8, cpp, render/bxps2tex]
-      - [0xc8290, cpp, _Unknown/tu_001C7290]
-      - [0xc8810, cpp, object/objnodes]  # descriptive
+      - [0xc8290, cpp, object/objnodes]  # descriptive
       - [0xc8e90, cpp, render/bxshadow]
       - [0xc9db8, cpp, visualfx/snowfall]
       - [0xcab20, cpp, render/fogman]  # descriptive
@@ -233,14 +228,12 @@ segments:
       - [0xfc4e0, cpp, render/ps2screentint]
       - [0xffcc8, cpp, visualfx/transitionman]
       - [0x1006f0, cpp, video/videostreamman]  # descriptive
-      - [0x101390, cpp, _Unknown/tu_00200390]
-      - [0x1018f8, cpp, _Unknown/tu_002008F8]
+      - [0x101390, cpp, main/gamerender]
       - [0x1020c8, cpp, animation/bdrload]  # descriptive
       - [0x103520, cpp, animation/skelsequence]  # descriptive
       - [0x104e88, cpp, animation/mdfmembank]  # descriptive
       - [0x104e98, cpp, animation/boardermodel]  # descriptive
-      - [0x1096d8, cpp, _Unknown/tu_002086D8]
-      - [0x109950, cpp, sound/asyncsys]
+      - [0x1096d8, cpp, sound/asyncsys]
       - [0x10ac18, cpp, sound/bankmanager]
       - [0x10b888, cpp, sound/bankmonitor]
       - [0x10d560, cpp, sound/banksys]
@@ -286,9 +279,11 @@ segments:
       - [0x152ba0, cpp, intersect/aifwddiff]
       - [0x1531e8, cpp, main/courseresolve_common]  # descriptive
       - [0x1565a8, cpp, main/courseresolve_ps2]  # descriptive
-      - [0x157188, cpp, render/vu0patch]  # descriptive
+      - [0x157188, cpp, util/surfprop]
+      - [0x1585b8, cpp, render/vu0patch]
       - [0x158810, cpp, intersect/worldboarder]  # descriptive
-      - [0x158dc0, cpp, intersect/intersect]  # descriptive
+      - [0x158dc0, cpp, intersect/worldconf]  # descriptive
+      - [0x15a030, cpp, intersect/intersect]
       - [0x15d7c8, cpp, intersect/worldinttypes]
       - [0x15e7f0, cpp, intersect/worldline]
       - [0x15fc60, cpp, world/coursedata]  # descriptive
@@ -546,8 +541,7 @@ segments:
       - [0x22c390, .data, main/gamedatarecords]
       - [0x22fcf0, .data, main/raceopening]
       - [0x232ea8, .data, main/riderstats]
-      - [0x2362c0, data]
-      - [0x2362f0, .data, main/raceprogress]
+      - [0x2362c0, .data, main/raceprogress]
       - [0x236718, .data, camera/camdata]
       - [0x236724, .data, camera/camlook]
       - [0x236730, .data, camera/bxcamera]
@@ -571,7 +565,7 @@ segments:
       - [0x239230, .data, ui/overlayman]
       - [0x23e6c0, .data, render/bxps2ds]
       - [0x23e7b0, .data, render/bxps2intc]
-      - [0x23e7d8, .data, _Unknown/tu_001C7290]
+      - [0x23e7d8, .data, object/objnodes]
       - [0x23e810, .data, render/fogman]
       - [0x23fdf0, .data, visualfx/fxloader]
       - [0x23ffb8, .data, render/lightman]
@@ -603,10 +597,10 @@ segments:
       - [0x246f40, .data, util/bxps2memcard]
       - [0x2473d8, .data, main/loadmodules]
       - [0x247410, .data, bx/math3d]
-      - [0x247480, data, intersect/worldline]
+      - [0x247480, data, render/vu0patch]
       - [0x247488, .data, world/coursedata]
       - [0x248080, .data, fe/fe3dscene]
-      - [0x248208, .data, fe/fe3danim]
+      - [0x248208, data, fe/fe3danim]
       - [0x248e10, .data, fe/fe3dinput]
       - [0x248f20, .data, fe/fe3dstate]
       - [0x249020, .data, fe/fe3dstates_character]
@@ -650,7 +644,7 @@ segments:
       - [0x252b00, .data, snd/ps2/dtsencoder]
       - [0x254180, .data, snd/ps2/snddrv]
       - [0x259c38, .data, snd/cmn/spktplay]
-      - [0x259cb8, data]
+      - [0x259cb8, .data, snd/mix/smixer]
       - [0x259ec0, .data, snd/mix/smixfx]
       - [0x25b700, .data, snd/mix/supxaf]
       - [0x25b710, .data, snd/extern/coda/cmn/mtdecf]
@@ -692,15 +686,15 @@ segments:
       - [0x262fd0, .rodata, ai/control/wipeoutcontrol]
       - [0x2635b8, .rodata, ai/motion/airmotion]
       - [0x263be8, .rodata, ai/motion/groundmotion]
-      - [0x264200, .rodata, _Unknown/unk_0010AFE0]
+      - [0x264200, .rodata, ai/motion/staticmotion]
       - [0x2647a8, .rodata, ai/motion/railslidemotion]
       - [0x264db0, .rodata, ai/motion/wipeoutmotion]
       - [0x265440, .rodata, ai/ai]
-      - [0x266050, .rodata, _Unknown/tu_00115100]
+      - [0x266050, .rodata, ai/aistate]
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]
       - [0x269528, .rodata, ai/boardercollide]
-      - [0x269be0, .rodata, _Unknown/tu_00126FC0]
+      - [0x269be0, .rodata, ai/boardercontrol]
       - [0x26a3b0, .rodata, ai/boarderground]
       - [0x26aa40, rodata]  # 16 zero bytes, nothing reads them
       - [0x26aa50, .rodata, ai/boarderrender]
@@ -719,30 +713,38 @@ segments:
       - [0x27b748, .rodata, main/gamedatarecords]
       - [0x27b7d8, .rodata, main/raceopening]
       - [0x27ed10, .rodata, main/riderstats]
-      - [0x27fd30, .rodata, main/raceprogress]
+      - [0x27fd20, .rodata, main/raceprogress]
       - [0x27fe50, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x27fe60, .rodata, camera/camanimation]
       - [0x280548, .rodata, camera/camcamera]
       - [0x280b88, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x280b98, .rodata, camera/camfileload]
+      - [0x280b98, .rodata, camera/offlineobject]
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, camera/camdirector]
-      - [0x281840, rodata]  # the literals and type names of units behind camera/camdirector, nothing reads them; which units isn't proved
+      - [0x281840, rodata]  # two lists of type names, nothing reads them: 0x380840 is camera/camempty4's, 0x380E70 camera/camdata's
       - [0x2824b0, .rodata, camera/campath]
       - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x282b10, .rodata, camera/camregion]
       - [0x283160, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x283170, .rodata, camera/camscene]
-      - [0x2837b0, rodata]  # the literals and type names of a unit behind camera/camscene, nothing reads them; which unit isn't proved
+      - [0x2837b0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x2837c0, .rodata, camera/camlook]
+      - [0x283de0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x283df0, .rodata, camera/bxcamera]
       - [0x2847f0, rodata]
       - [0x284800, .rodata, camera/camcontrol]
-      - [0x2850a0, rodata]
+      - [0x2850a0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x2850b0, .rodata, camera/camempty1]
+      - [0x285710, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x285720, .rodata, camera/camempty2]
+      - [0x285d80, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x285d90, .rodata, camera/camempty3]
       - [0x2863f0, .rodata, input/input]
       - [0x286790, .rodata, input/padcache]
       - [0x2868e0, .rodata, input/ps2pad]
       - [0x286978, .rodata, main/application]
       - [0x287398, .rodata, bx/appman]
+      - [0x287410, rodata]  # bx/appman.h's four type names, probably util/bxustr's (only their place says so)
       - [0x287450, .rodata, bx/bxobjnode]
       - [0x287700, .rodata, main/game]
       - [0x2881a8, .rodata, main/main]
@@ -759,15 +761,26 @@ segments:
       - [0x28bad0, .rodata, ui/textblock]
       - [0x28bbd8, .rodata, path/aipath]
       - [0x28bc10, .rodata, path/eventpath]
+      - [0x28bc48, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x28bc58, .rodata, path/pathempty1]
+      - [0x28c2b8, rodata]  # bx/appman.h's four type names, probably path/pathempty2's (only its place says so); then 16 zero bytes as above
+      - [0x28c308, .rodata, path/pathempty3]
+      - [0x28c3c8, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x28c3d8, .rodata, path/pathempty4]
+      - [0x28ca90, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x28caa0, .rodata, path/pathempty5]
+      - [0x28d100, .rodata, path/pathempty6]
       - [0x28d1e8, .rodata, path/basepath]
       - [0x28d298, .rodata, path/pathsys]
       - [0x28d330, .rodata, object/animobject]
+      - [0x28d958, .rodata, render/2drender]
+      - [0x28d998, rodata]  # bx/appman.h's four type names, probably render/fontload's (only their place says so)
       - [0x28d9d8, .rodata, render/font]
       - [0x28e020, .rodata, ui/hudoverlay]
       - [0x28f200, .rodata, ui/overlayman]
       - [0x291860, .rodata, render/bxps2ds]
       - [0x291930, .rodata, render/bxps2tex]
-      - [0x291ba8, rodata]  # 16 zero bytes, nothing reads them; a unit's literals begin behind them, their header isn't known
+      - [0x291ba8, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x291bb8, .rodata, object/objnodes]
       - [0x292458, .rodata, render/bxshadow]
       - [0x2925b8, .rodata, visualfx/snowfall]
@@ -778,16 +791,21 @@ segments:
       - [0x292e20, .rodata, render/lightman]
       - [0x292ed0, .rodata, main/memcard]
       - [0x2934c0, .rodata, ui/mockupeditor]
-      - [0x293cf8, .rodata, render/particle]
+      - [0x293cb8, .rodata, render/particle]
       - [0x293d18, .rodata, render/particleman]
+      - [0x293f78, rodata]  # bx/appman.h's four type names, probably render/recordempty's (only their place says so)
       - [0x293fb8, .rodata, render/ps2bezierman]
       - [0x294170, .rodata, render/ps2graphicsman]
       - [0x294ea0, .rodata, visualfx/ps2lensfx]
       - [0x294fd0, .rodata, ui/replayoverlay]
+      - [0x295b08, .rodata, render/valuetimeline]
+      - [0x295b48, rodata]  # bx/appman.h's four type names, probably render/picturecoords' (only their place says so)
       - [0x295b88, .rodata, render/pictureman]
-      - [0x29b6f8, .rodata, object/splinepathnode]
+      - [0x29b6f0, .rodata, object/splinepathnode]
+      - [0x29be10, .rodata, render/ps2screentint]
+      - [0x29be98, .rodata, visualfx/transitionman]
       - [0x29bed8, .rodata, video/videostreamman]
-      - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
+      - [0x29bfb0, .rodata, main/gamerender]
       - [0x29c0e0, .rodata, animation/bdrload]
       - [0x29f468, .rodata, animation/skelsequence]
       - [0x29f4f0, .rodata, animation/boardermodel]
@@ -825,11 +843,15 @@ segments:
       - [0x2a5a30, .rodata, render/dmautil]
       - [0x2a5ad8, .rodata, util/huffread]
       - [0x2a5b20, .rodata, main/loadmodules]
-      - [0x2a6ce0, rodata]  # type names (and one "CircFIFOBuff") of five files whose code isn't assigned yet; each repeats names of the one before
+      - [0x2a6ce0, .rodata, object/spline3d]
+      - [0x2a6d60, rodata]  # the type names of three files that have no code of their own (0x3A5D60, 0x3A5E38, 0x3A6498)
       - [0x2a74e8, .rodata, intersect/aifwddiff]
       - [0x2a7550, .rodata, main/courseresolve_common]
       - [0x2a81a8, .rodata, main/courseresolve_ps2]
+      - [0x2a8788, .rodata, util/surfprop]
+      - [0x2a8798, .rodata, render/vu0patch]
       - [0x2a87d8, .rodata, intersect/worldboarder]
+      - [0x2a88c8, .rodata, intersect/worldconf]
       - [0x2a88d8, .rodata, intersect/intersect]
       - [0x2a89f8, .rodata, intersect/worldinttypes]
       - [0x2a8aa8, .rodata, intersect/worldline]

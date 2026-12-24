@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "bx/core/hashname.h"
 #include "gamevecdelete.h"
 #include "gamedelete.h"
 #include "realthread.h"
@@ -52,7 +53,6 @@ extern float gIntroDuckLevel;
 // unnamed
 tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
-int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
 // Descriptive name: the size of the rider's speed along his slip direction, as a whole number.
 int GetSlipSpeed(cBoarder* rider); // unnamed: defined below
@@ -91,19 +91,21 @@ INCLUDE_RODATA("sound/bxaudio", D_0039E960);
 
 INCLUDE_RODATA("sound/bxaudio", D_0039E970);
 
-INCLUDE_RODATA("sound/bxaudio", D_0039E988);
-
-INCLUDE_RODATA("sound/bxaudio", D_0039E9A0);
-
-INCLUDE_RODATA("sound/bxaudio", D_0039E9B8);
-
-INCLUDE_RODATA("sound/bxaudio", D_0039E9D8);
-
-INCLUDE_RODATA("sound/bxaudio", D_0039E9F0);
-
-INCLUDE_RODATA("sound/bxaudio", D_0039EA08);
-
-INCLUDE_RODATA("sound/bxaudio", D_0039EA20);
+cBXAudio* gpBXAudio = 0;
+float gSFXScaling = 1.0f;
+float gMusicScaling = 1.0f;
+float gCharSpchScaling = 1.0f;
+float gPASpchScaling = 1.0f;
+float gJukeboxScaling = 1.0f;
+float gUberScaling = 1.0f;
+float gIntroDuckLevel = 0.75f;
+const char* kpAudioConfigFilename = "data/config/audio.inf";
+const char* kpSoundBankConfigFilename = "data/config/banks.inf";
+const char* kpTrackAmbienceFilename = "data/config/intromus.inf";
+const char* kpBoardSoundFilename = "data/config/snow.inf";
+const char* kpCrowdConfigFilename = "data/config/crowd.inf";
+const char* kpChantConfigFilename = "data/config/chant.inf";
+const char* kpJukeboxConfigFilename = "data/config/jukebox.inf";
 
 INCLUDE_ASM("sound/bxaudio", interpolateSoundCurve__Fii);
 
@@ -3968,7 +3970,7 @@ void cBXAudio::func_0021E528(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$interpolateSoundCurve__Fii);
+INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$gpBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E640__8cBXAudio);
 
@@ -4015,28 +4017,6 @@ INCLUDE_ASM("sound/bxaudio", func_0021E860__FPv);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sound/bxaudio.h"
 
-extern const char D_0039E988[];
-extern const char D_0039E9A0[];
-extern const char D_0039E9B8[];
-extern const char D_0039E9D8[];
-extern const char D_0039E9F0[];
-extern const char D_0039EA08[];
-extern const char D_0039EA20[];
-cBXAudio* gpBXAudio = 0;
-float gSFXScaling = 1.0f;
-float gMusicScaling = 1.0f;
-float gCharSpchScaling = 1.0f;
-float gPASpchScaling = 1.0f;
-float gJukeboxScaling = 1.0f;
-float gUberScaling = 1.0f;
-float gIntroDuckLevel = 0.75f;
-const char* kpAudioConfigFilename = D_0039E988;
-const char* kpSoundBankConfigFilename = D_0039E9A0;
-const char* kpTrackAmbienceFilename = D_0039E9B8;
-const char* kpBoardSoundFilename = D_0039E9D8;
-const char* kpCrowdConfigFilename = D_0039E9F0;
-const char* kpChantConfigFilename = D_0039EA08;
-const char* kpJukeboxConfigFilename = D_0039EA20;
 int gWindFadesMusic = 0;
 int gWindFadedMusic = 0;
 // The curves of interpolateSoundCurve.

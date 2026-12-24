@@ -103,6 +103,7 @@ struct tAnimKey {
     /* 0x00 */ unsigned short Bank;
     /* 0x02 */ unsigned short Anim;
 };
+extern const tAnimKey kAnimIDInvalid; // in animation/skelsequence
 
 // descriptive name
 class tAnimBankEntry {

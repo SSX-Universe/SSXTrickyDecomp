@@ -170,5 +170,7 @@ public:
     /* 0x2FC4 */ float Unknown2FC4[5]; // alphas: a halo's three rectangles, the sun's rectangle and its rays
     /* 0x2FD8 */ float Intensity; // 0 to 1
 };
+// Descriptive name: makes the object that draws the lens effects, this platform's kind (visualfx/ps2lensfx).
+cLensFXObjNode* createLensFX(int bucket, int flags);
 
 #endif /* OBJECT_LENSFX_H */

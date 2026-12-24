@@ -23,7 +23,7 @@ _Unknown/tu_00169E38	main/riderstats	descriptive	sets up the riders and their st
 _Unknown/tu_0016D990	camera/camanimation	descriptive	CamAnimation
 _Unknown/tu_0016DD68	camera/camcamera	descriptive	CamCamera
 _Unknown/tu_0016DF80	camera/camfile	descriptive	finds the records of the camera files
-_Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads a camera file
+_Unknown/tu_0016E4C0	camera/offlineobject	descriptive	reads a camera file and finds cOfflineObject's records in it; joined
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
@@ -75,6 +75,8 @@ _Unknown/tu_002010C8	animation/bdrload	descriptive	cBdrLoad and cAsyncBdrLoad
 _Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoarderSkeleton
 _Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
 _Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel
+_Unknown/tu_002008F8	main/gamerender	real	SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame
+_Unknown/tu_00179238	input/inputmap	descriptive	cInput's table of controls: setDefaults, the tests and the setters; perhaps part of input/input
 _Unknown/tu_002B9FD8	video/ps2videoplayer	descriptive	cPS2VideoPlayer, with its base class cVideoPlayer at the end
 _Unknown/tu_002B6AE0	gamesock/commdriver	descriptive	CCommDriver, the driver of the debug link; folder of string_, which it uses
 _Unknown/tu_002B71D0	gamesock/deci2copydatacommdriver	descriptive	CDeci2CopydataCommDriver
@@ -116,8 +118,8 @@ _Unknown/tu_002EA570	sce/libmpeg/picture	descriptive	runs the picture decoder
 _Unknown/tu_002EB630	sce/libmpeg/decode	descriptive	macroblock decoding and colour conversion
 _Unknown/unk_002FB528	libc/mlock	descriptive	two empty functions, probably the allocator's lock and unlock
 _Unknown/tu_0022E4E0	sound/speechevents_fe	descriptive	one generated speech event function
-_Unknown/tu_00256188	render/vu0patch	descriptive	cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open
-_Unknown/tu_00257DC0	intersect/intersect	descriptive	the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open
+_Unknown/tu_00256188	render/vu0patch	real	SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188
+_Unknown/tu_00257DC0	intersect/intersect	real	SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0
 _Unknown/tu_002714C0	fe/flagindex	descriptive	getFlagIndex, its only function; may belong to fe/fe3dstate
 _Unknown/tu_002F44E0	libgcc/_eh	descriptive	the core of the exception runtime; its last function is libgcc/_exit
 _Unknown/tu_002F67B0	libgcc/exception	descriptive	C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame
@@ -140,3 +142,14 @@ _Unknown/tu_00106668	ai/control/finishlinecontrol	real	SSX 3 has ai/control/fini
 _Unknown/tu_00106A00	ai/control/finishlinecontrol	real	SSX 3 has ai/control/finishlinecontrol with this class; joined
 _Unknown/tu_00108310	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
 _Unknown/tu_00108378	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
+_Unknown/tu_00200390	main/gamerender	real	SSX 3 main/gamerender; renderModels, there a method of cGame; joined
+_Unknown/tu_002086D8	sound/asyncsys	real	SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined
+_Unknown/tu_001C7290	object/objnodes	descriptive	the draw function of the game, with the nodes for terrain, models and sky; joined
+_Unknown/tu_00115100	ai/aistate	real	SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined
+_Unknown/tu_00115A30	ai/aistate	real	SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined
+_Unknown/tu_00126948	ai/boardercontrol	descriptive	cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined
+_Unknown/tu_00126FC0	ai/boardercontrol	descriptive	cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined
+_Unknown/tu_00127298	ai/boardercontrol	descriptive	cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined
+_Unknown/unk_0010AFE0	ai/motion/staticmotion	real	SSX 3 ai/motion/staticmotion, between groundmotion and railslidemotion as here; cStaticMotion
+_Unknown/tu_0010AFE8	ai/motion/motionempty	descriptive	a file behind ai/motion/staticmotion without code: only the static initialiser of a header's colours is left; perhaps part of ai/motion/staticmotion
+_Unknown/tu_0016E870	camera/camempty4	descriptive	as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own

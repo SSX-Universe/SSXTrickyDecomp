@@ -16,11 +16,7 @@
 #include "ui/overlaycolours.h"
 #include "render/unknown337fe8.h"
 
-unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count); // copies count characters
-void narrowTextPart(char* out, const unsigned short* text, int count); // the same, narrowing them
 
-// Descriptive name: Whether the blinking text cursor shows.
-extern int gTextCursorVisible; // whether the cursor shows
 // Descriptive name: Counts down the frames to the text cursor's next change.
 extern int gTextCursorTimer; // counts down to the cursor's next change
 #endif

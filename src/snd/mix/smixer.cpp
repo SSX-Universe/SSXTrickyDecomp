@@ -331,3 +331,8 @@ void MIX_audioslice(short** poutput, int frames)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "sndmix.h"
+
+SNDMIXSTATE sndmix = { { 0 } };

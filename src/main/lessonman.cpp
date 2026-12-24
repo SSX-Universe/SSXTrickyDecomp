@@ -50,7 +50,6 @@ extern char D_0031DF70[];
 extern float gLessonTextScale;
 // Descriptive name: How much the scale of the chosen text changes each frame.
 extern float gLessonTextScaleStep;
-extern const char D_0036E3E0[];
 struct tARGB;
 void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 
@@ -728,7 +727,7 @@ void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
     overlay->Unknown08->textCentred(0.8f, 320.0f, 165.0f,
                                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
                                       0xEBB));
-    if (libc__strcmp(name, D_0036E3E0)) {
+    if (libc__strcmp(name, "")) {
         drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));

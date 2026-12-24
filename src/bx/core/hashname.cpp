@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/core/hashname.h"
 
 INCLUDE_ASM("bx/core/hashname", bxPjwHash__FPUiPc);
 #ifdef SKIP_ASM

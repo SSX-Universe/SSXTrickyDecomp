@@ -1,9 +1,5 @@
 #include "common.h"
-// The name of a camera mode.
-struct tCamModeName {
-    int Mode;
-    const char* Name;
-};
+#include "bx/core/hashname.h"
 
 #ifdef SKIP_ASM
 // Retail's order: the type names at the end of .rodata and the inline functions at the end of .text stand in the reverse of it.
@@ -27,6 +23,7 @@ struct tCamModeName {
 #include "ai/aiworld.h"
 #include "bx/bxutil.h"
 #include "camera/camcontrol.h"
+#include "camera/camfile.h"
 #include "object/scriptnode.h"
 #include "math/eamath.h"
 #include "replay/replay.h"
@@ -49,8 +46,6 @@ void PlayNarratorLines(cBXAudio* audio, int id);
 int PopPlayedNarratorLines(cBXAudio* audio);
 void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
 int IsNarratorPlaying(cBXAudio* audio);
-
-int bxStringHash(char* name);
 
 float angleDifference(float angle, float centre);
 float hermite(float from, float to, float fromSlope, float toSlope, float amount);

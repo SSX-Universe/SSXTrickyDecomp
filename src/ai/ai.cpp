@@ -1294,7 +1294,7 @@ void cEndRaceHandler::goOn(cAI& ai)
     cAppMan::TheAppMan->Game->getView(0)->Camera->stopScript(1);
     cAppMan::TheAppMan->Game->getView(0)->Camera->startScript("PreLoad", 1);
     gGameData.func_00163AB0();
-    if (gGameData.Unknown3260 == 4) {
+    if (gGameData.Unknown3260 == tUnknown3260_4) {
         restartRace(cAppMan::TheAppMan->Game);
     } else {
         cAppMan::TheAppMan->Game->Unknown54 = 1;
@@ -1475,7 +1475,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         if (!overlay->cBackdropOverlay::Unknown18) {
             cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
             ai.stopScriptSpeech();
-            if (gBeatenRecords[0].Unknown00 >= 0) {
+            if (gBeatenRecords[0].Rider >= 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(2, -1);
             } else {
                 int count = 0;

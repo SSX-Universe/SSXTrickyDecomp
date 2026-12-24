@@ -1,9 +1,8 @@
 #include "common.h"
-#include "main/loadmodules.h"
+#include "bx/appman.h"
 #include "render/graphicsman.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayman_callees.h"
-#include "ui/uidef.h"
 
 INCLUDE_ASM("render/2drender", __14cUnknown337FE8);
 #ifdef SKIP_ASM
@@ -644,4 +643,7 @@ void cUnknown337FE8::drawTriangle(float x1, float y1, float x2, float y2, float 
 INCLUDE_ASM("render/2drender", _GLOBAL_$I$__14cUnknown337FE8);
 #ifdef SKIP_ASM
 cUnknown337FE8 gShapeRenderer;
+int gTextCursorVisible;
 #endif
+
+INCLUDE_RODATA("render/2drender", D_0038C958);

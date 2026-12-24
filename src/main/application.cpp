@@ -168,8 +168,8 @@ cGameModule* cApplication::CreateModule()
         InitOnce();
         return new ("FrontEnd", 0x80000000) cFE3D(1);
     case 2:
-        if (gGameData.Unknown3260 & 0x20) {
-            gGameData.Unknown3260 &= ~0x20;
+        if (gGameData.Unknown3260 & tUnknown3260_20) {
+            gGameData.Unknown3260 = static_cast<tUnknown3260>(gGameData.Unknown3260 & ~tUnknown3260_20);
             return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.Unknown3714, 1);
         }
         if (gGameData.Unknown3260 & 0x3B) {
