@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/stimerem", SNDtimeremaining);
 #ifdef SKIP_ASM
-// The longest time any channel of a sound still has to play, in 100ths of a second, or -7.
+// The longest time any channel of a sound still has to play, in 100ths of a second, or -7 when none can say.
 int SNDtimeremaining(int handle)
 {
     int result = -7;
@@ -22,7 +22,7 @@ int SNDtimeremaining(int handle)
             if (frame >= 0) {
                 int time = static_cast<int>(chan->frames - frame) * 100 / chan->samplerate;
 
-                if (chan->finalpitch > 0x10) {
+                if (chan->finalpitch > 16) {
                     time = ((time << 12) / chan->finalpitch << 12) / chan->timemult;
                 } else {
                     time = 0x7FFFFFFF;

@@ -54,6 +54,9 @@ public:
     // vtable pointer at 0x0
 };
 
+// Descriptive names: the module CreateModule makes next. AfterGame goes back to the front end, plays a video or starts a race.
+enum tNextModule { kModule_StartScreen = 0, kModule_FrontEnd = 1, kModule_AfterGame = 2, kModule_Game = 3 };
+
 // Runs the game's modules (SSX 3 name). Tricky's has its vtable pointer at 0x2C, after its members. Only what
 // decompiled code uses is declared.
 class cAppMan {

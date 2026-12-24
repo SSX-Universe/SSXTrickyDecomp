@@ -29,11 +29,10 @@ public:
         return 0;
     }
 
-    /* 0x4 */ const tFE3DUnknown74* Unknown4; // the message handed to slot 28
+    /* 0x4 */ const tFE3DUnknown74* Unknown4; // the key that is pressed
 };
 
-// Descriptive name: lowers a limit to a smaller value. A min and max pair by reference, inferred: with these two
-// written in cListFE3DGetExtentOp::onListNode it drops to 82.0%.
+// Descriptive name: lowers a limit to a smaller value. Only an inline like this and the next one matches.
 inline void lowerTo(float& limit, float value)
 {
     if (value < limit) {
@@ -49,7 +48,7 @@ inline void raiseTo(float& limit, float value)
     }
 }
 
-// Widens the extent so far by each widget's own.
+// Finds the corners of the box around all the widgets that are visible.
 class cListFE3DGetExtentOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
@@ -73,12 +72,9 @@ public:
     /* 0x8 */ t4Vector* Unknown8; // upper corner
 };
 
-// A widget that holds a list of widgets (the retail class has 40 slots; the overrides are the retail vtable's, at slots 0, 1,
-// 6-8, 10-13, 21, 28, 36 and 39). The first copies are in fe/fe3ddialog. Members end at 0x134, rounded to 0x140 for
-// alignment.
+// A widget that holds a list of widgets. Size 0x140.
 class cFE3DWGroup : public cFE3DWidget {
 public:
-    // Always inlined in retail, like the base's.
     cFE3DWGroup(cFE3DState* state = 0, cFE3DWidget* parent = 0) : cFE3DWidget(state, parent) {}
     virtual ~cFE3DWGroup() { destroyListNode(); }
     // Descriptive name: Adds the node to the end of the group's list.

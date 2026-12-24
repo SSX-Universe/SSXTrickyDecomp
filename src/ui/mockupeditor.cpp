@@ -26,9 +26,11 @@
 #include "render/2drender.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "ui/overlaypictures.h"
+#include "main/textids.h"
 
 // Descriptive name: Counts the frames of the selected mock-up item's blinking, 0 to 40.
-extern int gMockupBlinkTimer; // counts the frames of the selected item's blinking, 0 to 40
+extern int gMockupBlinkTimer;
 
 // What an item shows (descriptive names; Type is an enum because its store doesn't alias the editor's int fields).
 enum eMockupItemType {
@@ -45,26 +47,35 @@ enum eMockupItemAlign {
     MOCKUPALIGN_CENTRE = 2,
 };
 
-// One item of the mockup editor: a string id's text, a text or a texture at a position. Size 0xD4.
+// The field of an item that the pad changes (descriptive names).
+enum eMockupItemField {
+    MOCKUPFIELD_X,
+    MOCKUPFIELD_Y,
+    MOCKUPFIELD_SCALE,
+    MOCKUPFIELD_SCALE_X,
+    MOCKUPFIELD_SCALE_Y,
+    MOCKUPFIELD_BOTH_SCALES,
+};
+
 // Descriptive name: One item of the mockup editor: a text or a texture at a position.
 class cMockupItem {
 public:
     cMockupItem();
     ~cMockupItem();
     // Descriptive name: Empties the item.
-    void clear();                 // clears it
+    void clear();
     // Descriptive name: Draws the item and marks it when it's selected.
-    void render(int selected);     // draws it; the selected item blinks
+    void render(int selected);
     // Descriptive name: Raises the selected field of the item.
-    void increaseField();                 // steps the selected field up
+    void increaseField();
     // Descriptive name: Lowers the selected field of the item.
-    void decreaseField();                 // steps the selected field down
+    void decreaseField();
     // Descriptive name: Selects the next field of the item.
-    void nextField();                 // selects the next field
+    void nextField();
     // Descriptive name: Selects the previous field of the item.
-    void previousField();                 // selects the previous field
+    void previousField();
     // Descriptive name: Selects a field of the item.
-    void setField(int field);        // selects a field
+    void setField(int field);
     void func_001D41C8(float x, float y); // empty
     void func_001D41D0(float x, float y); // empty
 
@@ -78,11 +89,11 @@ public:
     /* 0x2C */ tARGB Colour;
     /* 0x3C */ int TextId;
     /* 0x40 */ char Text[0x80];
-    /* 0xC0 */ int UnknownC0; // passed on to drawPictureScaled
+    /* 0xC0 */ int DrawFlags; // drawPictureScaled's, for a texture
     /* 0xC4 */ int Record;    // the texture's record
     /* 0xC8 */ float ScaleX;
     /* 0xCC */ float ScaleY;
-    /* 0xD0 */ int Field; // the selected field: X, Y, Scale, ScaleX, ScaleY or both scales
+    /* 0xD0 */ int Field; // eMockupItemField
 };
 
 // The mockup editor ("PRESS START TO EXIT MOCKUP EDITOR"): a list of items moved and scaled with the pad. Size 0x10A4.
@@ -91,11 +102,12 @@ public:
     cMockupEditor();
     ~cMockupEditor();
     // Descriptive name: Empties the page.
-    void clear(); // clears it
+    void clear();
     // Descriptive name: Draws the items of the page.
-    void render(); // draws it
+    void render();
     // Descriptive name: Adds a texture item to the page.
-    void addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY, tARGB colour, int arg);
+    void addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY, tARGB colour,
+                    int drawFlags);
     // Descriptive name: Adds an item with a text from the text table to the page.
     void addStringId(const char* name, int textId, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
@@ -103,30 +115,31 @@ public:
     void addText(const char* name, const char* text, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
     // Descriptive name: Selects the next item.
-    void nextItem();                 // the next item
+    void nextItem();
     // Descriptive name: Selects the previous item.
-    void previousItem();                 // the previous item
+    void previousItem();
     // Descriptive name: Handles the input of the editor.
-    void update();                 // reads the pad
+    void update();
     // Descriptive name: sets the editor's position.
-    void setPosition(float x, float y); // sets Unknown109C and Unknown10A0
-    // Descriptive names: inline getters. Retail's hash order in update shows two more pseudos than plain reads.
-    float getX() { return Unknown109C; }
-    float getY() { return Unknown10A0; }
+    void setPosition(float x, float y);
+    // Descriptive names.
+    float getX() { return X; }
+    float getY() { return Y; }
     // Descriptive name: Shows the editor.
-    void show();                 // shows it
+    void show();
     // Descriptive name: Hides the editor.
-    void hide();                 // hides it
-    void func_001D4D08();                 // calls func_001D41C8 of every item
-    void func_001D4D78();                 // calls func_001D41D0 of every item
-    void func_001D4DE8(int page);         // makes the test items
+    void hide();
+    void func_001D4D08(); // calls func_001D41C8 of every item
+    void func_001D4D78(); // calls func_001D41D0 of every item
+    // Descriptive name: adds the test items; only page 0 has any.
+    void makeTestPage(int page);
 
     /* 0x0000 */ int Current;
     /* 0x0004 */ int Count;
     /* 0x0008 */ cMockupItem Items[20];
     /* 0x1098 */ int Visible;
-    /* 0x109C */ float Unknown109C;
-    /* 0x10A0 */ float Unknown10A0;
+    /* 0x109C */ float X; // stays 0; only empty functions get it
+    /* 0x10A0 */ float Y;
 };
 #endif
 
@@ -160,7 +173,7 @@ void cMockupItem::clear()
     Record = -1;
     ScaleX = 0.0f;
     ScaleY = 0.0f;
-    Field = 0;
+    Field = MOCKUPFIELD_X;
 }
 #endif
 
@@ -180,9 +193,9 @@ void cMockupItem::render(int selected)
     gShapeRenderer.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
-            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, 1.0f, 1.0f);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, DrawFlags, 1.0f, 1.0f);
         } else {
-            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, ScaleX, ScaleY);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, DrawFlags, ScaleX, ScaleY);
         }
     } else {
         char text[0x80];
@@ -218,22 +231,22 @@ INCLUDE_ASM("ui/mockupeditor", increaseField__11cMockupItem);
 void cMockupItem::increaseField()
 {
     switch (Field) {
-    case 0:
+    case MOCKUPFIELD_X:
         X += 1.0f;
         break;
-    case 1:
+    case MOCKUPFIELD_Y:
         Y += 1.0f;
         break;
-    case 2:
+    case MOCKUPFIELD_SCALE:
         Scale += 0.01f;
         break;
-    case 3:
+    case MOCKUPFIELD_SCALE_X:
         ScaleX += 0.02f;
         break;
-    case 4:
+    case MOCKUPFIELD_SCALE_Y:
         ScaleY += 0.02f;
         break;
-    case 5:
+    case MOCKUPFIELD_BOTH_SCALES:
         ScaleX += 0.01f;
         ScaleY += 0.01f;
         break;
@@ -248,22 +261,22 @@ INCLUDE_ASM("ui/mockupeditor", decreaseField__11cMockupItem);
 void cMockupItem::decreaseField()
 {
     switch (Field) {
-    case 0:
+    case MOCKUPFIELD_X:
         X -= 1.0f;
         break;
-    case 1:
+    case MOCKUPFIELD_Y:
         Y -= 1.0f;
         break;
-    case 2:
+    case MOCKUPFIELD_SCALE:
         Scale -= 0.01f;
         break;
-    case 3:
+    case MOCKUPFIELD_SCALE_X:
         ScaleX -= 0.02f;
         break;
-    case 4:
+    case MOCKUPFIELD_SCALE_Y:
         ScaleY -= 0.02f;
         break;
-    case 5:
+    case MOCKUPFIELD_BOTH_SCALES:
         ScaleX -= 0.01f;
         ScaleY -= 0.01f;
         break;
@@ -279,32 +292,32 @@ void cMockupItem::nextField()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
-        case 0:
-            setField(1);
+        case MOCKUPFIELD_X:
+            setField(MOCKUPFIELD_Y);
             break;
-        case 1:
-            setField(3);
+        case MOCKUPFIELD_Y:
+            setField(MOCKUPFIELD_SCALE_X);
             break;
-        case 3:
-            setField(4);
+        case MOCKUPFIELD_SCALE_X:
+            setField(MOCKUPFIELD_SCALE_Y);
             break;
-        case 4:
-            setField(5);
+        case MOCKUPFIELD_SCALE_Y:
+            setField(MOCKUPFIELD_BOTH_SCALES);
             break;
-        case 5:
-            setField(0);
+        case MOCKUPFIELD_BOTH_SCALES:
+            setField(MOCKUPFIELD_X);
             break;
         }
     } else {
         switch (Field) {
-        case 0:
-            setField(1);
+        case MOCKUPFIELD_X:
+            setField(MOCKUPFIELD_Y);
             break;
-        case 1:
-            setField(2);
+        case MOCKUPFIELD_Y:
+            setField(MOCKUPFIELD_SCALE);
             break;
-        case 2:
-            setField(0);
+        case MOCKUPFIELD_SCALE:
+            setField(MOCKUPFIELD_X);
             break;
         }
     }
@@ -317,32 +330,32 @@ void cMockupItem::previousField()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
-        case 0:
-            setField(4);
+        case MOCKUPFIELD_X:
+            setField(MOCKUPFIELD_SCALE_Y);
             break;
-        case 1:
-            setField(0);
+        case MOCKUPFIELD_Y:
+            setField(MOCKUPFIELD_X);
             break;
-        case 3:
-            setField(1);
+        case MOCKUPFIELD_SCALE_X:
+            setField(MOCKUPFIELD_Y);
             break;
-        case 4:
-            setField(3);
+        case MOCKUPFIELD_SCALE_Y:
+            setField(MOCKUPFIELD_SCALE_X);
             break;
-        case 5:
-            setField(5);
+        case MOCKUPFIELD_BOTH_SCALES:
+            setField(MOCKUPFIELD_BOTH_SCALES);
             break;
         }
     } else {
         switch (Field) {
-        case 0:
-            setField(2);
+        case MOCKUPFIELD_X:
+            setField(MOCKUPFIELD_SCALE);
             break;
-        case 1:
-            setField(0);
+        case MOCKUPFIELD_Y:
+            setField(MOCKUPFIELD_X);
             break;
-        case 2:
-            setField(1);
+        case MOCKUPFIELD_SCALE:
+            setField(MOCKUPFIELD_Y);
             break;
         }
     }
@@ -421,9 +434,8 @@ void cMockupEditor::render()
 
 INCLUDE_ASM("ui/mockupeditor", addTexture__13cMockupEditorPCciffffG5tARGBi);
 #ifdef SKIP_ASM
-// Adds a texture.
 void cMockupEditor::addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY,
-                                   tARGB colour, int arg)
+                                   tARGB colour, int drawFlags)
 {
     Items[Count].Type = MOCKUPITEM_TEXTURE;
     libc__strcpy_newlib_(Items[Count].Name, name);
@@ -433,14 +445,13 @@ void cMockupEditor::addTexture(const char* name, int record, float x, float y, f
     Items[Count].ScaleX = scaleX;
     Items[Count].ScaleY = scaleY;
     Items[Count].Colour = colour;
-    Items[Count].UnknownC0 = arg;
+    Items[Count].DrawFlags = drawFlags;
     Count++;
 }
 #endif
 
 INCLUDE_ASM("ui/mockupeditor", addStringId__13cMockupEditorPCciP5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
-// Adds a string id's text.
 void cMockupEditor::addStringId(const char* name, int textId, cFont* font, float x, float y, float scale,
                                    tARGB colour,
                                    int align)
@@ -460,7 +471,6 @@ void cMockupEditor::addStringId(const char* name, int textId, cFont* font, float
 
 INCLUDE_ASM("ui/mockupeditor", addText__13cMockupEditorPCcT1P5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
-// Adds a text.
 void cMockupEditor::addText(const char* name, const char* text, cFont* font, float x, float y, float scale,
                                    tARGB colour, int align)
 {
@@ -511,88 +521,88 @@ void cMockupEditor::update()
     int held = pad->Buttons;
     int pressed = held & ~pad->LastButtons;
     if (!Visible) {
-        if (!(held & 0x400) || !(pressed & 0x100)) {
+        if (!(held & PAD_RSHIFT) || !(pressed & PAD_SELECT)) {
             return;
         }
         show();
     }
     int steps = 1;
-    if (held & 0x200) {
+    if (held & PAD_LSHIFT) {
         steps = 3;
     }
-    if (held & 0x1000) {
+    if (held & PAD_LSHIFT2) {
         steps += 8;
     }
-    if (!(held & 0x2400)) {
-        if (pressed & 2) {
-            Items[Current].setField(1);
+    if (!(held & (PAD_RSHIFT | PAD_RSHIFT2))) {
+        if (pressed & PAD_DPAD_DOWN) {
+            Items[Current].setField(MOCKUPFIELD_Y);
             for (int i = 0; i < steps; i++) {
                 Items[Current].increaseField();
             }
         }
-        if (pressed & 1) {
-            Items[Current].setField(1);
+        if (pressed & PAD_DPAD_UP) {
+            Items[Current].setField(MOCKUPFIELD_Y);
             for (int i = 0; i < steps; i++) {
                 Items[Current].decreaseField();
             }
         }
-        if (pressed & 4) {
-            Items[Current].setField(0);
+        if (pressed & PAD_DPAD_RIGHT) {
+            Items[Current].setField(MOCKUPFIELD_X);
             for (int i = 0; i < steps; i++) {
                 Items[Current].increaseField();
             }
         }
-        if (pressed & 8) {
-            Items[Current].setField(0);
-            for (int i = 0; i < steps; i++) {
-                Items[Current].decreaseField();
-            }
-        }
-    }
-    if (held & 0x400) {
-        if (pressed & 2) {
-            Items[Current].setField(4);
-            for (int i = 0; i < steps; i++) {
-                Items[Current].increaseField();
-            }
-        }
-        if (pressed & 1) {
-            Items[Current].setField(4);
-            for (int i = 0; i < steps; i++) {
-                Items[Current].decreaseField();
-            }
-        }
-        if (pressed & 4) {
-            Items[Current].setField(3);
-            for (int i = 0; i < steps; i++) {
-                Items[Current].increaseField();
-            }
-        }
-        if (pressed & 8) {
-            Items[Current].setField(3);
+        if (pressed & PAD_DPAD_LEFT) {
+            Items[Current].setField(MOCKUPFIELD_X);
             for (int i = 0; i < steps; i++) {
                 Items[Current].decreaseField();
             }
         }
     }
-    if (held & 0x2000) {
-        if (pressed & 4) {
+    if (held & PAD_RSHIFT) {
+        if (pressed & PAD_DPAD_DOWN) {
+            Items[Current].setField(MOCKUPFIELD_SCALE_Y);
+            for (int i = 0; i < steps; i++) {
+                Items[Current].increaseField();
+            }
+        }
+        if (pressed & PAD_DPAD_UP) {
+            Items[Current].setField(MOCKUPFIELD_SCALE_Y);
+            for (int i = 0; i < steps; i++) {
+                Items[Current].decreaseField();
+            }
+        }
+        if (pressed & PAD_DPAD_RIGHT) {
+            Items[Current].setField(MOCKUPFIELD_SCALE_X);
+            for (int i = 0; i < steps; i++) {
+                Items[Current].increaseField();
+            }
+        }
+        if (pressed & PAD_DPAD_LEFT) {
+            Items[Current].setField(MOCKUPFIELD_SCALE_X);
+            for (int i = 0; i < steps; i++) {
+                Items[Current].decreaseField();
+            }
+        }
+    }
+    if (held & PAD_RSHIFT2) {
+        if (pressed & PAD_DPAD_RIGHT) {
             nextItem();
         }
-        if (pressed & 8) {
+        if (pressed & PAD_DPAD_LEFT) {
             previousItem();
         }
     }
-    if (pressed & 0x10) {
+    if (pressed & PAD_SQUARE) {
         func_001D4D08();
     }
-    if (pressed & 0x40) {
+    if (pressed & PAD_CIRCLE) {
         Items[Current].func_001D41C8(getX(), getY());
     }
-    if (pressed & 0x20) {
+    if (pressed & PAD_TRIANGLE) {
         func_001D4D78();
     }
-    if (pressed & 0x80) {
+    if (pressed & PAD_START) {
         hide();
     }
 }
@@ -602,8 +612,8 @@ INCLUDE_ASM("ui/mockupeditor", setPosition__13cMockupEditorff);
 #ifdef SKIP_ASM
 void cMockupEditor::setPosition(float x, float y)
 {
-    Unknown109C = x;
-    Unknown10A0 = y;
+    X = x;
+    Y = y;
 }
 #endif
 
@@ -643,18 +653,18 @@ void cMockupEditor::func_001D4D78()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__13cMockupEditori);
+INCLUDE_ASM("ui/mockupeditor", makeTestPage__13cMockupEditori);
 #ifdef SKIP_ASM
-void cMockupEditor::func_001D4DE8(int page)
+void cMockupEditor::makeTestPage(int page)
 {
     if (page == 0) {
         addText("test text", "tuvwxyz", cAppMan::TheAppMan->func_0017C2E8(), 50.0f, 50.0f, 1.0f,
-                tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+                tARGB(1.0f, 1.0f, 1.0f, 1.0f), MOCKUPALIGN_LEFT);
         addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->func_0017C2F0(), 70.0f, 150.0f, 1.3f,
-                      tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
-        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->func_0017C2E8(), 70.0f, 200.0f, 1.0f,
-            tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
-        addTexture("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+                      tARGB(1.0f, 0.953f, 0.729f, 0.106f), MOCKUPALIGN_LEFT);
+        addStringId("string ID", kPauseOptHUDDetail, cAppMan::TheAppMan->func_0017C2E8(), 70.0f, 200.0f, 1.0f,
+            tARGB(1.0f, 1.0f, 1.0f, 1.0f), MOCKUPALIGN_LEFT);
+        addTexture("texture", PICTURE_MULTIPLIER, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
 }
 #endif
@@ -669,6 +679,5 @@ INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5098__9c2DRenderffff);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-int gMockupBlinkTimer = 0; // counts the frames of the selected item's blinking, 0 to 40
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+int gMockupBlinkTimer = 0;

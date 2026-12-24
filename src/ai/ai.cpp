@@ -383,7 +383,7 @@ void cAI::rankRiders(int place)
             }
         }
         for (i = 0; i < NumberOfRidersAllocated; i++) {
-            if (Boarders[i]->Unknown41C == tUnknown41C_1) {
+            if (Boarders[i]->Driver == kDriver_Player) {
                 players[count++] = i;
             }
         }
@@ -1367,7 +1367,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     switch (gGameData.getRoster()->Mode) {
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        if (getShowoffMedal(rider->RiderMetrix.Totals.TotalPoints, gGameData.Roster.Course) == 3) {
+        if (getShowoffMedal(rider->RiderMetrix.Totals.TotalPoints, gGameData.Roster.Course) == kMedalNone) {
             Unknown0C = kRaceLoadMode4;
         } else {
             Unknown0C = kRaceLoadMode3;

@@ -80,7 +80,7 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
     int uid;
     pathREAD_tInt32(&uid, data);
     data += 4;
-    node->Type = tPathEventType_0;
+    node->Type = PE_Null;
     for (int i = 0; i < 0x20; i++) {
         if (kEventTypeToUID[i] == uid) {
             node->Type = static_cast<tPathEventType>(i);
@@ -338,7 +338,7 @@ bool cPath::isForkInPath(float l, float h)
 {
     for (int i = 0; i < NumEvents; i++) {
         if (!(h < Events[i].ParamStart) && !(Events[i].ParamEnd < l)) {
-            if (Events[i].Type == 0x1F) {
+            if (Events[i].Type == PE_Fork) {
                 return true;
             }
         }

@@ -177,17 +177,17 @@ public:
     int isBeatTracking() { return BeatTracking; }
     // Descriptive name: Returns the rider the beat monitor was started for.
     cBoarder* getBeatRider() { return BeatRider; }
-    // Descriptive name: whether the beat's phrase starts again..
+    // Descriptive name: whether the beat's phrase starts again.
     int getBeatRestart() { return BeatRestart; }
-    // Descriptive name: forgets that the beat's phrase was to start again..
+    // Descriptive name: forgets that the beat's phrase was to start again.
     void clearBeatRestart() { BeatRestart = 0; }
-    // Descriptive name: the course's section the beats are picked for..
+    // Descriptive name: the course's section the beats are picked for.
     int getPhraseSection() { return PhraseSection; }
-    // Descriptive name: sets the course's section the beats are picked for..
+    // Descriptive name: sets the course's section the beats are picked for.
     void setPhraseSection(int value) { PhraseSection = value; }
-    // Descriptive name: whether a song is playing (SSX 3's name)..
+    // Descriptive name: whether a song is playing (SSX 3's name).
     int IsSongPlaying() { return mSongPlaying; }
-    // Descriptive name: the part of the front end's song that plays..
+    // Descriptive name: the part of the front end's song that plays.
     int getFrontEndPart() { return FrontEndPart; }
     // Unnamed.
     // Descriptive name: the loop bank file of the song with this index among the marked ones.

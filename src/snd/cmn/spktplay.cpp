@@ -26,7 +26,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
 #ifdef SKIP_ASM
 int SNDPKTPLAYI_overhead(int packets)
 {
-    return packets * 0x20 + 0x7C;
+    return packets * sizeof(SNDPACKETENTRY) + sizeof(SNDPACKETCHAN);
 }
 #endif
 
@@ -40,7 +40,6 @@ int SNDPKTPLAY_overhead(int packets)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_create);
 #ifdef SKIP_ASM
-// 68.7%, see doc/problematic_functions.md
 int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
                       void (*pframesfunc)(int chan, int frames, void* clientdata), void* pclientdata, void* mem,
                       int memsize)
@@ -55,17 +54,17 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
     }
     if (handle == sndgs.sso.set.maxstreams) {
         SNDSYS_leavecritical();
-        return -9;
+        return SNDERR_NONEFREE;
     }
     if (SNDPLATFORM_packetplaycreate(handle, mem) < 0) {
         SNDSYS_leavecritical();
-        return -6;
+        return SNDERR_NOMEMORY;
     }
     void* platformmem = mem;
     mem = static_cast<char*>(mem) + SNDPLATFORM_packetoverhead();
     memsize -= SNDPLATFORM_packetoverhead();
     SNDPACKETCHAN* pc = static_cast<SNDPACKETCHAN*>(mem);
-    pc->maxpackets = static_cast<unsigned int>(memsize - 0x7C) >> 5;
+    pc->maxpackets = (memsize - sizeof(SNDPACKETCHAN)) / sizeof(SNDPACKETENTRY);
     pc->pplatformmem = platformmem;
     pc->preleasefunc = preleasefunc;
     pc->pframesfunc = pframesfunc;
@@ -79,7 +78,6 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_start);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 // Sets a voice up for the channel's packets and starts it, trying each render mode until one plays.
 // Returns the sound's handle, or a negative error.
 int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, SNDPLAYOPTS* options)
@@ -104,7 +102,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
     pc->outstandingframes = 0;
     pc->submitpacket = 0;
     pc->releasepacket = 0;
-    pc->Unknown23 = 1;
+    pc->pending = 1;
     for (i = 0; i < pc->sampleformat.channels; i++) {
         pc->outstandingpackets[i] = 0;
         pc->playpacket[i] = 0;
@@ -118,9 +116,9 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
             break;
         }
         SNDPLATFORM_getvoicerange(rendermode, &first, &end);
-        int voice = SNDVOICEI_alloc(numchan, 0x65, &handle, first, end);
+        int voice = SNDVOICEI_alloc(numchan, PRIORITY_NEVERTAKEN, &handle, first, end);
         if (voice < 0) {
-            pc->shandle = -9;
+            pc->shandle = SNDERR_NONEFREE;
         } else {
             pc->shandle = handle;
             pc->masterpacketchan = SNDPKTPLAYI_gethighchannel(voice, format->channels);
@@ -133,14 +131,14 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
             chan->fadePer100Hz = 0;
             chan->programmedVol = options->vol << 16;
             chan->envduration = 0x7FFFFFFF;
-            chan->envvol = 0x7F0000;
+            chan->envvol = 127 << 16;
             chan->envpertick = 0;
             chan->builtinvol = attr->vol;
             chan->pitchbend = options->bend;
             chan->numenvelopes = 1;
             chan->curenvelope = 0;
             chan->releaseenvelope = 0;
-            chan->Unknown5C[0] = attr->fxlevel0;
+            chan->builtinfxlevel[0] = attr->fxlevel0;
             chan->progfxlevel[0] = options->fxlevel0;
             chan->bendrange = attr->bendrange * 100;
             chan->patchkey = 0;
@@ -180,15 +178,14 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
 #ifdef SKIP_ASM
-// 78.4%, see doc/problematic_functions.md
-// Queues a packet. Returns its handle, or -13 when the queue is full.
+// Queues a packet. Returns its handle, or SNDERR_QUEUEFULL.
 int SNDPKTPLAY_submit(int chan, SNDPACKET* packet)
 {
     SNDPACKETCHAN* pc = sndpps[chan];
     int handle;
 
     if (pc->outstandingpackets[0] >= pc->maxpackets - 1) {
-        handle = -13;
+        handle = SNDERR_QUEUEFULL;
     } else {
         SNDPACKETENTRY* pe = &pc->pe[pc->submitpacket];
         pe->numframes = packet->numframes;
@@ -202,7 +199,7 @@ int SNDPKTPLAY_submit(int chan, SNDPACKET* packet)
         handle = pc->lastpackethandle;
         pc->lastpackethandle++;
         pc->submitpacket++;
-        pc->Unknown23 = 1;
+        pc->pending = 1;
         if (pc->submitpacket >= pc->maxpackets) {
             pc->submitpacket = 0;
         }
@@ -275,7 +272,6 @@ int SNDPKTPLAY_destroy(int chan)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_get__FiiPiT2);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 // Gives the platform channel its next packet: the samples (or -1 when the packet has none), their length and whether
 // they continue the last ones. Returns 0 when nothing is queued. The master channel also releases the packet it
 // has finished with.
@@ -284,7 +280,7 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
     SNDPACKETCHAN* pc = sndpps[chan];
 
     if (pc->outstandingpackets[platchan] == 0) {
-        if (platchan == pc->masterpacketchan && pc->Unknown23 == 0 && pc->playpacket[platchan] != pc->releasepacket) {
+        if (platchan == pc->masterpacketchan && pc->pending == 0 && pc->playpacket[platchan] != pc->releasepacket) {
             SNDPACKETENTRY* old = &pc->pe[pc->releasepacket];
             if (pc->preleasefunc != 0) {
                 pc->preleasefunc(old->psamples[0], pc->pclientdata);
@@ -319,7 +315,7 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
     }
     pc->outstandingpackets[platchan]--;
     if (pc->outstandingpackets[platchan] == 0 && platchan == pc->masterpacketchan) {
-        pc->Unknown23 = 0;
+        pc->pending = 0;
     }
     void* samples = pe->psamples[platchan];
     return samples != 0 ? samples : reinterpret_cast<void*>(0xFFFFFFFF);
@@ -358,8 +354,8 @@ SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
     if (stream == 0) {
         return 0;
     }
-    for (i = 0; i < stream->Unknown16; i++) {
-        request = &stream->Unknown00[i];
+    for (i = 0; i < stream->numrequests; i++) {
+        request = &stream->prequests[i];
         if (request->sndrequesthandle == handle) {
             return request;
         }

@@ -16,57 +16,57 @@
 #include "ui/uilistops.h"
 #include "realmem.h"
 
-// An operator the menu runs over its entries: lays out the entries of a menu from the menu's own members. Size 0x40.
+// Lays out the entries of a menu, one after the other. The member names are descriptive. Size 0x40.
 class cListFE3DWMenuFormatOp : public cListOperator {
 public:
-    cListFE3DWMenuFormatOp(const t4Vector& position, int vertical, int alignment, float gap, const t4Vector& cell)
-        : Unknown10(position),
-          Unknown20(vertical),
-          Unknown24(alignment),
-          Unknown28(gap),
-          Unknown30(cell)
+    cListFE3DWMenuFormatOp(const t4Vector& position, int orientation, int alignment, float spacing, const t4Vector& cellSize)
+        : Position(position),
+          Orientation(orientation),
+          Alignment(alignment),
+          Spacing(spacing),
+          CellSize(cellSize)
     {
     }
     virtual void* onListNode(cListNode* pNode)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
         if (widget->Visible) {
-            t4Vector position = Unknown10;
+            t4Vector position = Position;
             t4Vector size;
             widget->unknownSlot37(&size);
-            if (Unknown20 == 0) {
-                if (Unknown30.Vector.X == 0.0f) {
-                    Unknown10.Vector.X += size.Vector.X + Unknown28;
+            if (Orientation == kMenu_Horizontal) {
+                if (CellSize.Vector.X == 0.0f) {
+                    Position.Vector.X += size.Vector.X + Spacing;
                 } else {
-                    Unknown10.Vector.X += Unknown30.Vector.X + Unknown28;
+                    Position.Vector.X += CellSize.Vector.X + Spacing;
                 }
             } else {
-                if (Unknown30.Vector.Y == 0.0f) {
-                    Unknown10.Vector.Y += size.Vector.Y + Unknown28;
+                if (CellSize.Vector.Y == 0.0f) {
+                    Position.Vector.Y += size.Vector.Y + Spacing;
                 } else {
-                    Unknown10.Vector.Y += Unknown30.Vector.Y + Unknown28;
+                    Position.Vector.Y += CellSize.Vector.Y + Spacing;
                 }
             }
-            if (Unknown24 & 1) {
-                position.Vector.X += Unknown30.Vector.X - size.Vector.X;
-            } else if (!(Unknown24 & 2)) {
-                position.Vector.X += (Unknown30.Vector.X - size.Vector.X) * 0.5f;
+            if (Alignment & kAlignRight) {
+                position.Vector.X += CellSize.Vector.X - size.Vector.X;
+            } else if (!(Alignment & kAlignLeft)) {
+                position.Vector.X += (CellSize.Vector.X - size.Vector.X) * 0.5f;
             }
-            if (Unknown24 & 8) {
-                position.Vector.Y += Unknown30.Vector.Y - size.Vector.Y;
-            } else if (!(Unknown24 & 4)) {
-                position.Vector.Y += (Unknown30.Vector.Y - size.Vector.Y) * 0.5f;
+            if (Alignment & kAlignBottom) {
+                position.Vector.Y += CellSize.Vector.Y - size.Vector.Y;
+            } else if (!(Alignment & kAlignTop)) {
+                position.Vector.Y += (CellSize.Vector.Y - size.Vector.Y) * 0.5f;
             }
             widget->setPosition(position);
         }
         return 0;
     }
 
-    /* 0x10 */ t4Vector Unknown10;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ float Unknown28;
-    /* 0x30 */ t4Vector Unknown30;
+    /* 0x10 */ t4Vector Position;
+    /* 0x20 */ int Orientation;
+    /* 0x24 */ int Alignment;
+    /* 0x28 */ float Spacing;
+    /* 0x30 */ t4Vector CellSize;
 };
 #endif
 
@@ -74,16 +74,16 @@ INCLUDE_RODATA("fe/fe3dmenu", D_003ACD08);
 
 INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
 #ifdef SKIP_ASM
-cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)
+cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int orientation, int alignment, int wrap)
     : cFE3DWidget(state, parent),
       FlipInput(0),
       Selected(0),
       Unknown144(0),
       PreviousArrow(0),
       NextArrow(0),
-      Orientation(unknown150),
-      Alignment(unknown154),
-      Wrap(unknown158),
+      Orientation(orientation),
+      Alignment(alignment),
+      Wrap(wrap),
       Spacing(0.0f),
       Unknown160(1),
       Unknown170(0.0f, 0.0f, 0.0f, 1.0f),
@@ -92,13 +92,13 @@ cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int
     for (int i = 0; i < 7; i++) {
         Sounds[i] = -1;
     }
-    Sounds[0] = 7;
-    Sounds[1] = 4;
-    Sounds[2] = 5;
-    Sounds[3] = 6;
-    Sounds[4] = 5;
-    Sounds[5] = 5;
-    Sounds[6] = 7;
+    Sounds[kMenuSound_Refused] = 7;
+    Sounds[kMenuSound_Move] = 4;
+    Sounds[kMenuSound_Select] = 5;
+    Sounds[kMenuSound_Back] = 6;
+    Sounds[kMenuSound_KeyC] = 5;
+    Sounds[kMenuSound_KeyA] = 5;
+    Sounds[kMenuSound_KeyCRefused] = 7;
 }
 #endif
 
@@ -114,9 +114,9 @@ INCLUDE_ASM("fe/fe3dmenu", format__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::format()
 {
-    if (Selected == 0 || Selected->Static || Selected->Visible == 0) {
+    if (!Selected || Selected->Static || !Selected->Visible) {
         cFE3DWidget* first = static_cast<cFE3DWidget*>(List.first());
-        if (first->Static || first->Visible == 0) {
+        if (first->Static || !first->Visible) {
             first = static_cast<cFE3DWidget*>(getNext(first));
         }
         Selected = first;
@@ -157,7 +157,7 @@ INCLUDE_ASM("fe/fe3dmenu", placeArrows__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::placeArrows()
 {
-    if (PreviousArrow == 0 && NextArrow == 0) {
+    if (!PreviousArrow && !NextArrow) {
         return;
     }
     t4Vector min;
@@ -165,9 +165,9 @@ void cFE3DMenu::placeArrows()
     Selected->getExtent(&min, &max);
     float middle = (min.Vector.Y + max.Vector.Y) * 0.5f;
     float left = min.Vector.X;
-    if (Orientation == 0) {
+    if (Orientation == kMenu_Horizontal) {
         if (PreviousArrow) {
-            if (Wrap == 0 && getSelected() == getPrev(getSelected())) {
+            if (!Wrap && getSelected() == getPrev(getSelected())) {
                 PreviousArrow->setVisible(0);
             } else {
                 PreviousArrow->setVisible(1);
@@ -182,7 +182,7 @@ void cFE3DMenu::placeArrows()
             }
         }
         if (NextArrow) {
-            if (Wrap == 0 && getSelected() == getNext(getSelected())) {
+            if (!Wrap && getSelected() == getNext(getSelected())) {
                 NextArrow->setVisible(0);
             } else {
                 NextArrow->setVisible(1);
@@ -199,7 +199,7 @@ void cFE3DMenu::placeArrows()
     } else {
         float x = left;
         if (PreviousArrow) {
-            if (Wrap == 0 && getSelected() == getPrev(getSelected())) {
+            if (!Wrap && getSelected() == getPrev(getSelected())) {
                 PreviousArrow->setVisible(0);
             } else {
                 PreviousArrow->setVisible(1);
@@ -213,7 +213,7 @@ void cFE3DMenu::placeArrows()
             }
         }
         if (NextArrow) {
-            if (Wrap == 0 && getSelected() == getNext(getSelected())) {
+            if (!Wrap && getSelected() == getNext(getSelected())) {
                 NextArrow->setVisible(0);
             } else {
                 NextArrow->setVisible(1);
@@ -239,7 +239,7 @@ void cFE3DMenu::placeBefore(cFE3DWidget* entry, cFE3DWidget* other)
     other->unknownSlot37(&otherSize);
     t4Vector size;
     entry->unknownSlot37(&size);
-    if (Orientation == 0) {
+    if (Orientation == kMenu_Horizontal) {
         if (Unknown170.Vector.X != 0.0f) {
             position.Vector.X -= Unknown170.Vector.X + (otherSize.Vector.X - size.Vector.X) * 0.5f + Spacing;
         } else {
@@ -271,7 +271,7 @@ void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
     other->unknownSlot37(&otherSize);
     t4Vector size;
     entry->unknownSlot37(&size);
-    if (Orientation == 0) {
+    if (Orientation == kMenu_Horizontal) {
         if (Unknown170.Vector.X != 0.0f) {
             position.Vector.X += Unknown170.Vector.X + (size.Vector.X - otherSize.Vector.X) * 0.5f + Spacing;
         } else {
@@ -298,7 +298,7 @@ INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 int cFE3DMenu::onInput(const tFE3DUnknown74* message)
 {
-    if (message->Unknown00 == 0) {
+    if (!message->Unknown00) {
         return 0;
     }
     if (Active && State) {
@@ -310,7 +310,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (Static) {
         return 0;
     }
-    if (Selected->Enabled && Selected->Static == 0 && Selected->onInput(message)) {
+    if (Selected->Enabled && !Selected->Static && Selected->onInput(message)) {
         return 1;
     }
     if ((isLeftKey(&message->Unknown00) && isHorizontal()) || (isUpKey(&message->Unknown00) && isVertical())) {
@@ -324,13 +324,13 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (isSelectKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Selected->Enabled && Selected->Static == 0) {
-                scene->Sound->playSound(Sounds[2]);
+            if (Selected->Enabled && !Selected->Static) {
+                scene->Sound->playSound(Sounds[kMenuSound_Select]);
             } else {
-                scene->Sound->playSound(Sounds[0]);
+                scene->Sound->playSound(Sounds[kMenuSound_Refused]);
             }
         }
-        if (State && Selected->Enabled && Selected->Static == 0) {
+        if (State && Selected->Enabled && !Selected->Static) {
             State->onSelect(Selected);
         }
         return 1;
@@ -338,11 +338,11 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (isBackKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (State == 0) {
+            if (!State) {
                 return 1;
             }
             if (State->BackAllowed) {
-                scene->Sound->playSound(Sounds[3]);
+                scene->Sound->playSound(Sounds[kMenuSound_Back]);
             }
         }
         if (State) {
@@ -353,25 +353,25 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (isKeyC(&message->Unknown00)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Selected->Enabled && Selected->Static == 0) {
-                scene->Sound->playSound(Sounds[4]);
+            if (Selected->Enabled && !Selected->Static) {
+                scene->Sound->playSound(Sounds[kMenuSound_KeyC]);
             } else {
-                scene->Sound->playSound(Sounds[6]);
+                scene->Sound->playSound(Sounds[kMenuSound_KeyCRefused]);
             }
         }
-        if (State && Selected->Static == 0) {
+        if (State && !Selected->Static) {
             State->onKeyC(Selected);
         }
     } else if (isKeyA(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Selected->Enabled && Selected->Static == 0) {
-                scene->Sound->playSound(Sounds[5]);
+            if (Selected->Enabled && !Selected->Static) {
+                scene->Sound->playSound(Sounds[kMenuSound_KeyA]);
             } else {
-                scene->Sound->playSound(Sounds[0]);
+                scene->Sound->playSound(Sounds[kMenuSound_Refused]);
             }
         }
-        if (State && Selected->Static == 0) {
+        if (State && !Selected->Static) {
             State->onKeyA(Selected);
         }
     }
@@ -384,10 +384,10 @@ INCLUDE_ASM("fe/fe3dmenu", getNext__9cFE3DMenuP9cListNode);
 cListNode* cFE3DMenu::getNext(cListNode* pNode)
 {
     cListNode* node = pNode->Next;
-    while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Visible == 0 ||
-           static_cast<cFE3DWidget*>(node)->Static != 0) {
+    while (node->isSentinel() || !static_cast<cFE3DWidget*>(node)->Visible ||
+           static_cast<cFE3DWidget*>(node)->Static) {
         if (node->isSentinel()) {
-            if (Wrap == 0) {
+            if (!Wrap) {
                 return pNode;
             }
             node = List.first();
@@ -404,10 +404,10 @@ INCLUDE_ASM("fe/fe3dmenu", getPrev__9cFE3DMenuP9cListNode);
 cListNode* cFE3DMenu::getPrev(cListNode* pNode)
 {
     cListNode* node = pNode->Prev;
-    while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Visible == 0 ||
-           static_cast<cFE3DWidget*>(node)->Static != 0) {
+    while (node->isSentinel() || !static_cast<cFE3DWidget*>(node)->Visible ||
+           static_cast<cFE3DWidget*>(node)->Static) {
         if (node->isSentinel()) {
-            if (Wrap == 0) {
+            if (!Wrap) {
                 return pNode;
             }
             node = List.last();
@@ -431,22 +431,22 @@ void cFE3DMenu::selectNext()
     }
     if (node == Selected) {
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kMenuSound_Refused]);
         }
         return;
     }
     if (cAppMan::TheAppMan->FE3D) {
-        cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
+        cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kMenuSound_Move]);
     }
     Selected->setFocus(0);
     if (State) {
         State->onSelectionChange(Selected, static_cast<cFE3DWidget*>(node));
     }
-    cFE3DThing* thing = NextArrow;
+    cFE3DThing* arrow = NextArrow;
     Selected = static_cast<cFE3DWidget*>(node);
-    if (thing) {
-        thing->resetActivity();
-        thing->setActive(1);
+    if (arrow) {
+        arrow->resetActivity();
+        arrow->setActive(1);
     }
     placeArrows();
     Selected->setFocus(1);
@@ -465,22 +465,22 @@ void cFE3DMenu::selectPrevious()
     }
     if (node == Selected) {
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kMenuSound_Refused]);
         }
         return;
     }
     if (cAppMan::TheAppMan->FE3D) {
-        cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
+        cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kMenuSound_Move]);
     }
     Selected->setFocus(0);
     if (State) {
         State->onSelectionChange(Selected, static_cast<cFE3DWidget*>(node));
     }
-    cFE3DThing* thing = PreviousArrow;
+    cFE3DThing* arrow = PreviousArrow;
     Selected = static_cast<cFE3DWidget*>(node);
-    if (thing) {
-        thing->resetActivity();
-        thing->setActive(1);
+    if (arrow) {
+        arrow->resetActivity();
+        arrow->setActive(1);
     }
     placeArrows();
     Selected->setFocus(1);
@@ -639,7 +639,7 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
         if (widget->Visible) {
             t4Vector size;
             widget->unknownSlot37(&size);
-            if (Orientation == 0) {
+            if (Orientation == kMenu_Horizontal) {
                 if (Unknown170.Vector.X != 0.0f) {
                     out->Vector.X += Unknown170.Vector.X + Spacing;
                 } else {
@@ -661,7 +661,7 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
         }
         node = node->Next;
     }
-    if (Orientation == 0) {
+    if (Orientation == kMenu_Horizontal) {
         if (out->Vector.X > 0.0f) {
             out->Vector.X -= Spacing;
         }

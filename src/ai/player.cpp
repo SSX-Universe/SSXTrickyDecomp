@@ -89,7 +89,7 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
         Unknown87C =
             cAppMan::TheAppMan->Game->Replay->addSnapShot(cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated);
     }
-    Unknown41C = tUnknown41C_1;
+    Driver = kDriver_Player;
 }
 #endif
 

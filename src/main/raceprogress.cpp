@@ -113,15 +113,15 @@ int getShowoffMedal(int score, int course)
 {
     if (course == kVenuePipedream) {
         if (score >= 800000) {
-            return 0;
+            return kMedalGold;
         }
         if (score >= 500000) {
-            return 1;
+            return kMedalSilver;
         }
         if (score >= 250000) {
-            return 2;
+            return kMedalBronze;
         }
-        return 3;
+        return kMedalNone;
     }
     int index;
     tCourseOrder* order = findShowoffOrder(course, &index);
@@ -130,7 +130,7 @@ int getShowoffMedal(int score, int course)
             return i;
         }
     }
-    return 3;
+    return kMedalNone;
 }
 #endif
 
@@ -138,8 +138,8 @@ INCLUDE_ASM("main/raceprogress", getRaceMedal__Fi);
 #ifdef SKIP_ASM
 int getRaceMedal(int value)
 {
-    int medal = 3;
-    if (value <= 2) {
+    int medal = kMedalNone;
+    if (value <= kMedalBronze) {
         medal = value;
     }
     return medal;
@@ -409,7 +409,7 @@ INCLUDE_ASM("main/raceprogress", addPrizes__14tAIUnknown320Ciii);
 #ifdef SKIP_ASM
 void tAIUnknown320C::addPrizes(int before, int after, int medal)
 {
-    if (medal != 3) {
+    if (medal != kMedalNone) {
         ADD_PRIZE(Slot->Id, PRIZE_KIND_MEDAL, medal);
     }
     for (int i = 0; i < 4; i++) {
@@ -556,7 +556,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
             gPrize6Given = true;
         }
     }
-    if (medal == 0) {
+    if (medal == kMedalGold) {
         for (int i = 0; i < 12; i++) {
             int index = kFrontEndRiderOrder[i];
             if (!((Options->OpenRiders >> index) & 1)) {

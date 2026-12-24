@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/sgetdata", SNDI_getb__FPvi);
 #ifdef SKIP_ASM
+// Reads a signed big endian value of size bytes.
 int SNDI_getb(void* data, int size)
 {
     unsigned char* p = static_cast<unsigned char*>(data);
