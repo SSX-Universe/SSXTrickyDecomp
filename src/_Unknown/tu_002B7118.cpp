@@ -6,25 +6,25 @@ extern unsigned short kCRC16Table[256];
 
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", pop__14cUnknown2B70C0);
+INCLUDE_ASM("_Unknown/tu_002B7118", pop__10cBoolStack);
 #ifdef SKIP_ASM
-void cUnknown2B70C0::pop()
+void cBoolStack::pop()
 {
     resize(Count - 1);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", _$_14cUnknown2B70C0);
+INCLUDE_ASM("_Unknown/tu_002B7118", _$_10cBoolStack);
 #ifdef SKIP_ASM
-cUnknown2B70C0::~cUnknown2B70C0()
+cBoolStack::~cBoolStack()
 {
     clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", clear__14cUnknown2B70C0);
+INCLUDE_ASM("_Unknown/tu_002B7118", clear__10cBoolStack);
 #ifdef SKIP_ASM
-void cUnknown2B70C0::clear()
+void cBoolStack::clear()
 {
     resize(0);
 }

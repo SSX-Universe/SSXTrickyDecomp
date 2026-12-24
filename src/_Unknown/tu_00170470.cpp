@@ -46,7 +46,7 @@ void CamPath::start(tCamTarget* targets)
         tCamShot shot;
         CamCamera camera(Data->Names[0]);
         camera.getPosition()->placeShot(&shot, targets, 1, 0);
-        Position = shot.Unknown00;
+        Position = shot.Position;
     }
 }
 #endif
@@ -66,30 +66,30 @@ t3Vector CamPath::getPosition(const tCamShot& before, const tCamShot& from, cons
     float toY;
     float toZ;
     if (Index == 0) {
-        fromX = to.Unknown00.Vector.X - from.Unknown00.Vector.X;
-        fromY = to.Unknown00.Vector.Y - from.Unknown00.Vector.Y;
-        fromZ = to.Unknown00.Vector.Z - from.Unknown00.Vector.Z;
+        fromX = to.Position.Vector.X - from.Position.Vector.X;
+        fromY = to.Position.Vector.Y - from.Position.Vector.Y;
+        fromZ = to.Position.Vector.Z - from.Position.Vector.Z;
     } else {
-        float ratio = ~(to.Unknown00 - from.Unknown00) / ~(to.Unknown00 - before.Unknown00);
+        float ratio = ~(to.Position - from.Position) / ~(to.Position - before.Position);
         *first = ratio;
-        fromX = (to.Unknown00.Vector.X - before.Unknown00.Vector.X) * ratio;
-        fromY = (to.Unknown00.Vector.Y - before.Unknown00.Vector.Y) * ratio;
-        fromZ = (to.Unknown00.Vector.Z - before.Unknown00.Vector.Z) * ratio;
+        fromX = (to.Position.Vector.X - before.Position.Vector.X) * ratio;
+        fromY = (to.Position.Vector.Y - before.Position.Vector.Y) * ratio;
+        fromZ = (to.Position.Vector.Z - before.Position.Vector.Z) * ratio;
     }
     if (Index >= Data->Count - 2) {
-        toX = to.Unknown00.Vector.X - from.Unknown00.Vector.X;
-        toY = to.Unknown00.Vector.Y - from.Unknown00.Vector.Y;
-        toZ = to.Unknown00.Vector.Z - from.Unknown00.Vector.Z;
+        toX = to.Position.Vector.X - from.Position.Vector.X;
+        toY = to.Position.Vector.Y - from.Position.Vector.Y;
+        toZ = to.Position.Vector.Z - from.Position.Vector.Z;
     } else {
-        float ratio = ~(to.Unknown00 - from.Unknown00) / ~(after.Unknown00 - from.Unknown00);
+        float ratio = ~(to.Position - from.Position) / ~(after.Position - from.Position);
         *last = ratio;
-        toX = (after.Unknown00.Vector.X - from.Unknown00.Vector.X) * ratio;
-        toY = (after.Unknown00.Vector.Y - from.Unknown00.Vector.Y) * ratio;
-        toZ = (after.Unknown00.Vector.Z - from.Unknown00.Vector.Z) * ratio;
+        toX = (after.Position.Vector.X - from.Position.Vector.X) * ratio;
+        toY = (after.Position.Vector.Y - from.Position.Vector.Y) * ratio;
+        toZ = (after.Position.Vector.Z - from.Position.Vector.Z) * ratio;
     }
-    position.Vector.X = hermite(from.Unknown00.Vector.X, to.Unknown00.Vector.X, fromX, toX, amount);
-    position.Vector.Y = hermite(from.Unknown00.Vector.Y, to.Unknown00.Vector.Y, fromY, toY, amount);
-    position.Vector.Z = hermite(from.Unknown00.Vector.Z, to.Unknown00.Vector.Z, fromZ, toZ, amount);
+    position.Vector.X = hermite(from.Position.Vector.X, to.Position.Vector.X, fromX, toX, amount);
+    position.Vector.Y = hermite(from.Position.Vector.Y, to.Position.Vector.Y, fromY, toY, amount);
+    position.Vector.Z = hermite(from.Position.Vector.Z, to.Position.Vector.Z, fromZ, toZ, amount);
     return position;
 }
 #endif
@@ -103,7 +103,7 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
     tCamShot shot;
     float first;
     float last;
-    shot.Unknown00 = getPosition(before, from, to, after, amount, &first, &last);
+    shot.Position = getPosition(before, from, to, after, amount, &first, &last);
     float from0C;
     float from10;
     float from14;
@@ -113,32 +113,32 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
     float to14;
     float to18;
     if (Index == 0) {
-        from0C = angleDifference(to.Unknown0C, from.Unknown0C);
-        from10 = angleDifference(to.Unknown10, from.Unknown10);
-        from14 = angleDifference(to.Unknown14, from.Unknown14);
+        from0C = angleDifference(to.Yaw, from.Yaw);
+        from10 = angleDifference(to.Pitch, from.Pitch);
+        from14 = angleDifference(to.Roll, from.Roll);
         from18 = to.Unknown18 - from.Unknown18;
     } else {
-        from0C = angleDifference(to.Unknown0C, before.Unknown0C) * first;
-        from10 = angleDifference(to.Unknown10, before.Unknown10) * first;
-        from14 = angleDifference(to.Unknown14, before.Unknown14) * first;
+        from0C = angleDifference(to.Yaw, before.Yaw) * first;
+        from10 = angleDifference(to.Pitch, before.Pitch) * first;
+        from14 = angleDifference(to.Roll, before.Roll) * first;
         from18 = to.Unknown18 - before.Unknown18;
     }
     if (Index >= Data->Count - 2) {
-        to0C = angleDifference(to.Unknown0C, from.Unknown0C);
-        to10 = angleDifference(to.Unknown10, from.Unknown10);
-        to14 = angleDifference(to.Unknown14, from.Unknown14);
+        to0C = angleDifference(to.Yaw, from.Yaw);
+        to10 = angleDifference(to.Pitch, from.Pitch);
+        to14 = angleDifference(to.Roll, from.Roll);
         to18 = to.Unknown18 - from.Unknown18;
     } else {
-        to0C = angleDifference(after.Unknown0C, from.Unknown0C) * last;
-        to10 = angleDifference(after.Unknown10, from.Unknown10) * last;
-        to14 = angleDifference(after.Unknown14, from.Unknown14) * last;
+        to0C = angleDifference(after.Yaw, from.Yaw) * last;
+        to10 = angleDifference(after.Pitch, from.Pitch) * last;
+        to14 = angleDifference(after.Roll, from.Roll) * last;
         to18 = after.Unknown18 - from.Unknown18;
     }
-    shot.Unknown0C = hermite(from.Unknown0C, from.Unknown0C + angleDifference(to.Unknown0C, from.Unknown0C), from0C,
+    shot.Yaw = hermite(from.Yaw, from.Yaw + angleDifference(to.Yaw, from.Yaw), from0C,
                                     to0C, amount);
-    shot.Unknown10 = hermite(from.Unknown10, from.Unknown10 + angleDifference(to.Unknown10, from.Unknown10), from10,
+    shot.Pitch = hermite(from.Pitch, from.Pitch + angleDifference(to.Pitch, from.Pitch), from10,
                                     to10, amount);
-    shot.Unknown14 = hermite(from.Unknown14, from.Unknown14 + angleDifference(to.Unknown14, from.Unknown14), from14,
+    shot.Roll = hermite(from.Roll, from.Roll + angleDifference(to.Roll, from.Roll), from14,
                                     to14, amount);
     shot.Unknown18 = hermite(from.Unknown18, to.Unknown18, from18, to18, amount);
     return shot;

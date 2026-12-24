@@ -30,21 +30,21 @@ void cRaceHandler::func_00115100(cAI& ai)
     if (ai.Tick % 6 != 0) {
         return;
     }
-    if (ai.Unknown88 < 2 || !ai.Unknown7C) {
+    if (ai.NumberOfRidersAllocated < 2 || !ai.NumberOfPlayersAllocated) {
         return;
     }
-    int mode = D_0032B390.Roster.Unknown320;
+    int mode = gGameData.Roster.Mode;
     int i;
-    for (i = 0; i < ai.Unknown88; i++) {
-        const tAIUnknown5894& score = ai.Boarders[i]->Unknown5820.Unknown74;
+    for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
+        const tRiderStats& score = ai.Boarders[i]->RiderMetrix.Totals;
         order[i] = i;
         switch (mode) {
         case 0:
-            keys[i] = score.Unknown48 - score.Unknown4C;
+            keys[i] = score.NumFrags - score.NumDeaths;
             break;
         case 3:
         case 5:
-            keys[i] = score.Unknown7C;
+            keys[i] = score.TotalPoints;
             break;
         case 6:
             keys[i] = i;
@@ -55,29 +55,29 @@ void cRaceHandler::func_00115100(cAI& ai)
         case 7:
         default: {
             cBoarder* rider = ai.Boarders[i];
-            if (rider->Unknown418 >= 0) {
-                keys[i] = 0x7FFFFFFF - rider->Unknown418;
+            if (rider->FinishTime >= 0) {
+                keys[i] = 0x7FFFFFFF - rider->FinishTime;
             } else {
-                keys[i] = -static_cast<int>(rider->getDistanceLeft() + static_cast<float>(rider->Unknown110 * 20));
+                keys[i] = -static_cast<int>(rider->getDistanceLeft() + static_cast<float>(rider->RaceRanking * 20));
             }
             break;
         }
         }
     }
-    SORT_shell(ai.Unknown88, keys, order);
-    for (i = 0; i < ai.Unknown88; i++) {
-        if (ai.Boarders[order[i]]->Unknown110 != i) {
+    SORT_shell(ai.NumberOfRidersAllocated, keys, order);
+    for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
+        if (ai.Boarders[order[i]]->RaceRanking != i) {
             cBoarder* behind = 0;
             cBoarder* ahead = 0;
             if (i > 0) {
                 ahead = ai.Boarders[order[i - 1]];
             }
-            if (i < ai.Unknown88 - 1) {
+            if (i < ai.NumberOfRidersAllocated - 1) {
                 behind = ai.Boarders[order[i + 1]];
             }
-            gpBXAudio->ChangePosition(ai.Boarders[order[i]], behind, ahead, ai.Boarders[order[i]]->Unknown110, i);
+            gpBXAudio->ChangePosition(ai.Boarders[order[i]], behind, ahead, ai.Boarders[order[i]]->RaceRanking, i);
         }
-        ai.Boarders[order[i]]->Unknown110 = i;
+        ai.Boarders[order[i]]->RaceRanking = i;
     }
     float table0[6] = {-800.1697f, -1101.8032f, -1415.9347f, -1809.3298f, -3506.754f, -3911.98f};
     float table1[6] = {6030.3633f, 5509.6865f, 5008.2197f, 5000.6826f, 4017.698f, 1508.1605f};
@@ -85,12 +85,12 @@ void cRaceHandler::func_00115100(cAI& ai)
     float table3[6] = {5014.8394f, 4519.0815f, 4034.013f, 4097.2847f, 3029.9338f, 2022.4232f};
     switch (mode) {
     case 0:
-        for (i = 0; i < ai.Unknown88; i++) {
-            ai.Boarders[i]->Unknown104 = -517.34393f;
-            ai.Boarders[i]->Unknown108 = 517.34393f;
+        for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
+            ai.Boarders[i]->LoCheckOffset = -517.34393f;
+            ai.Boarders[i]->HiCheckOffset = 517.34393f;
         }
         ai.Boarders[order[0]]->Unknown100 = order[1];
-        for (i = 1; i < ai.Unknown88; i++) {
+        for (i = 1; i < ai.NumberOfRidersAllocated; i++) {
             ai.Boarders[order[i]]->Unknown100 = order[i - 1];
         }
         break;
@@ -100,7 +100,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         int players[4];
         int numComputers = 0;
         int numPlayers = 0;
-        for (i = 0; i < ai.Unknown88; i++) {
+        for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
             int index = order[i];
             if (ai.Boarders[index]->Unknown41C == 0) {
                 computers[numComputers++] = index;
@@ -108,7 +108,7 @@ void cRaceHandler::func_00115100(cAI& ai)
                 players[numPlayers++] = index;
             }
         }
-        int group = ai.Unknown88 / ai.Unknown7C;
+        int group = ai.NumberOfRidersAllocated / ai.NumberOfPlayersAllocated;
         int player = 0;
         float length = gPaths.getMainPath()->BaseDistanceLeft;
         if (length <= 0.0f) {
@@ -118,7 +118,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         float gap = 0.0f;
         float finishScale = 1.0f;
         float gapScale = 1.0f;
-        switch (D_0032B390.Roster.Unknown31C) {
+        switch (gGameData.Roster.Course) {
         case 0:
             finish = 140005.72f;
             gap = 1532.3651f;
@@ -156,16 +156,16 @@ void cRaceHandler::func_00115100(cAI& ai)
             gap = 0.0f;
             break;
         }
-        for (i = 0; i < ai.Unknown80; i++) {
+        for (i = 0; i < ai.NumberOfComputersAllocated; i++) {
             cBoarder* rider = ai.Boarders[computers[i]];
             cBoarder* target = ai.Boarders[players[player]];
             float slack = 0.0f;
             rider->Unknown100 = players[player];
             float done = (length - rider->MinDistanceLeft) / length;
-            rider->Unknown108 = length;
-            rider->Unknown104 = -length;
+            rider->HiCheckOffset = length;
+            rider->LoCheckOffset = -length;
             if (mode == 4) {
-                switch (static_cast<unsigned short>(D_0032B390.Roster.Unknown330)) {
+                switch (static_cast<unsigned short>(gGameData.Roster.Unknown330)) {
                 case 0:
                     finishScale = 1.0f;
                     gapScale = 0.60011744f;
@@ -180,7 +180,7 @@ void cRaceHandler::func_00115100(cAI& ai)
                     break;
                 }
             } else {
-                switch (D_0032B390.Roster.Unknown338) {
+                switch (gGameData.Roster.Difficulty) {
                 case 0:
                     finishScale = 1.0f;
                     gapScale = 0.600729f;
@@ -195,16 +195,16 @@ void cRaceHandler::func_00115100(cAI& ai)
                     break;
                 }
             }
-            if (target->Unknown110 > rider->Unknown110) {
+            if (target->RaceRanking > rider->RaceRanking) {
                 float limit = mode == 2 ? table1[computers[i]] : table3[computers[i]];
                 if (limit < 0.0f) {
                     limit = length;
                 } else {
                     limit += gapScale * gap;
                 }
-                rider->Unknown108 = limit + (target->MinDistanceLeft < finish ? target->MinDistanceLeft * (1.0f - finishScale) : slack * done);
+                rider->HiCheckOffset = limit + (target->MinDistanceLeft < finish ? target->MinDistanceLeft * (1.0f - finishScale) : slack * done);
             } else if (target->MinDistanceLeft < finish) {
-                rider->Unknown104 = -length;
+                rider->LoCheckOffset = -length;
             } else {
                 float limit = mode == 2 ? table0[computers[i]] : table2[computers[i]];
                 if (limit > 0.0f) {
@@ -212,7 +212,7 @@ void cRaceHandler::func_00115100(cAI& ai)
                 } else {
                     limit += gapScale * gap;
                 }
-                rider->Unknown104 = limit - slack * done;
+                rider->LoCheckOffset = limit - slack * done;
             }
             if ((i + 1) % group == 0) {
                 player++;
@@ -221,7 +221,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         break;
     }
     default:
-        for (i = 0; i < ai.Unknown88; i++) {
+        for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
             ai.Boarders[i]->Unknown100 = -1;
         }
         break;

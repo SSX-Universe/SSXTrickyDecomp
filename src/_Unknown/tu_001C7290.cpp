@@ -34,39 +34,39 @@ static inline float clamp(float value, float low, float high)
 // Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
 void func_001C72E8(cGame* game)
 {
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
-    if (game->Unknown70 < 0.0f) {
-        game->Unknown70 = 0.0f;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+    if (game->FrameRate < 0.0f) {
+        game->FrameRate = 0.0f;
     }
-    int now = cAppMan::TheAppMan->Unknown10;
+    int now = cAppMan::TheAppMan->TimerTick;
     int last = game->Unknown6C;
     game->Unknown6C = now;
     int ticks = now - last;
     if (ticks > 0) {
-        game->Unknown70 = game->Unknown70 * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
+        game->FrameRate = game->FrameRate * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
     }
     float farZ = 30000.0f;
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 != 0 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback()) {
-        if (!(game->Unknown2C->Unknown60 < farZ)) {
-            farZ = game->Unknown2C->Unknown60;
+    if (cAppMan::TheAppMan->Game->Replay != 0 && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
+        if (!(game->CourseConf->Unknown60 < farZ)) {
+            farZ = game->CourseConf->Unknown60;
         }
-    } else if (cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState == 1) {
-        farZ = game->Unknown2C->Unknown60 < 30000.0f ? 30000.0f : game->Unknown2C->Unknown60;
-    } else if (game->Unknown2C != 0) {
-        if (game->Unknown298 >= 2) {
-            farZ = game->Unknown2C->Unknown64;
+    } else if (cAppMan::TheAppMan->Game->AI->CurrentAIState == 1) {
+        farZ = game->CourseConf->Unknown60 < 30000.0f ? 30000.0f : game->CourseConf->Unknown60;
+    } else if (game->CourseConf != 0) {
+        if (game->NumViews >= 2) {
+            farZ = game->CourseConf->Unknown64;
         } else {
-            farZ = game->Unknown2C->Unknown60;
+            farZ = game->CourseConf->Unknown60;
         }
     }
     graphics->SetTextureClamp(0, 0);
-    if (game->Unknown298 >= 2) {
+    if (game->NumViews >= 2) {
         graphics->Unknown640 = kUnknown640_0;
     } else {
         graphics->Unknown640 = kUnknown640_1;
     }
     float brightness = 0.0f;
-    for (int i = 0; i < game->Unknown298; i++) {
+    for (int i = 0; i < game->NumViews; i++) {
         game->CurrentView = i;
         graphics->SetViewportWindow(reinterpret_cast<const tViewportWindow&>(game->Views[i].Window));
         graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
@@ -80,13 +80,13 @@ void func_001C72E8(cGame* game)
         layer = graphics->GetDrawLayer();
         graphics->SetDrawLayer(2);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
-        graphics->func_001E9038();
+        graphics->drawPatches();
         graphics->SetDrawLayer(layer);
         if (game->Views[game->CurrentView].View.Unknown58 > brightness) {
             brightness = game->Views[game->CurrentView].View.Unknown58;
         }
     }
-    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         graphics->SetScreenBrightness(0.0f);
     } else {
         graphics->SetScreenBrightness(clamp(brightness, 0.0f, 1.0f));

@@ -8,14 +8,14 @@
 // The inline accessors of cAIUnknownRefMan have out-of-line copies in main/courseresolve_common.
 #pragma interface
 
-// An entry of the table at 0x50 of cAIUnknownRefTable (unnamed, 0x54 bytes).
+// An entry of the table at 0x50 of cPatchGroupTable (unnamed, 0x54 bytes).
 struct tAIUnknownRefEntry {
     /* 0x00 */ char Unknown00[0x54];
 };
 
 // The game's table of reference-counted objects (unnamed; the global gCourseData): its first member leads to a
 // block whose pointer at 0x4C is the array objects are looked up in by id.
-class cAIUnknownRefTable {
+class cPatchGroupTable {
 public:
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ float Unknown04; // the origin of a grid of cells the riders are placed in (rider function 0x11D438)
@@ -70,7 +70,7 @@ struct tAIUnknownRef1C0 {
     /* 0x1B8 */ char Unknown1B8[8];
 };
 // A counted list of texture indices (unnamed).
-struct tAIUnknownRefTextures {
+struct tTextureList {
     /* 0x0 */ int Count;
     /* 0x4 */ int Textures[1];
 };
@@ -105,7 +105,7 @@ struct tAIUnknownRef48 {
     /* 0x08 */ char Unknown08[0x3C];
     /* 0x44 */ union {
         int Unknown44; // an offset, resolved to a pointer or 0
-        tAIUnknownRefTextures* Unknown44Textures;
+        tTextureList* Unknown44Textures;
     };
 };
 struct tAIUnknownRef80;
@@ -150,7 +150,7 @@ struct tAIUnknownRef80 {
 };
 
 // A sorted table of hash and value pairs (unnamed).
-struct tAIUnknownRefHash {
+struct tCourseHashEntry {
     /* 0x00 */ unsigned int Key;
     /* 0x04 */ int Value;
 };
@@ -161,32 +161,32 @@ struct tAIUnknownRefHashBlock {
     /* 0x04 */ int Count04;
     /* 0x08 */ union {
         int Offset08; // resolved to a pointer
-        tAIUnknownRefHash* Hashes08;
+        tCourseHashEntry* Hashes08;
     };
     /* 0x0C */ int Count0C;
     /* 0x10 */ union {
         int Offset10; // resolved to a pointer
-        tAIUnknownRefHash* Hashes10;
+        tCourseHashEntry* Hashes10;
     };
     /* 0x14 */ int Count14;
     /* 0x18 */ union {
         int Offset18; // resolved to a pointer
-        tAIUnknownRefHash* Hashes18;
+        tCourseHashEntry* Hashes18;
     };
     /* 0x1C */ int Count1C;
     /* 0x20 */ union {
         int Offset20; // resolved to a pointer
-        tAIUnknownRefHash* Hashes20;
+        tCourseHashEntry* Hashes20;
     };
     /* 0x24 */ int Count24;
     /* 0x28 */ union {
         int Offset28; // resolved to a pointer
-        tAIUnknownRefHash* Hashes28;
+        tCourseHashEntry* Hashes28;
     };
     /* 0x2C */ int Count2C;
     /* 0x30 */ union {
         int Offset30; // resolved to a pointer
-        tAIUnknownRefHash* Hashes30;
+        tCourseHashEntry* Hashes30;
     };
 };
 
@@ -260,27 +260,27 @@ public:
     // Descriptive name: Returns the number of lights in the hash table.
     int getNumLightHashes();
     // Descriptive name: Returns the lights' hashes.
-    tAIUnknownRefHash* getLightHashes();
+    tCourseHashEntry* getLightHashes();
     // Descriptive name: Returns the number of patches in the hash table.
     int getNumPatchHashes();
     // Descriptive name: Returns the patches' hashes.
-    tAIUnknownRefHash* getPatchHashes();
+    tCourseHashEntry* getPatchHashes();
     // Descriptive name: Returns the number of models in the hash table.
     int getNumModelHashes();
     // Descriptive name: Returns the models' hashes.
-    tAIUnknownRefHash* getModelHashes();
+    tCourseHashEntry* getModelHashes();
     // Descriptive name: Returns the number of instances in the hash table.
     int getNumInstanceHashes();
     // Descriptive name: Returns the instances' hashes.
-    tAIUnknownRefHash* getInstanceHashes();
+    tCourseHashEntry* getInstanceHashes();
     // Descriptive name: Returns the number of cameras in the hash table.
     int getNumCameraHashes();
     // Descriptive name: Returns the cameras' hashes.
-    tAIUnknownRefHash* getCameraHashes();
+    tCourseHashEntry* getCameraHashes();
     // Descriptive name: Returns the number of splines in the hash table.
     int getNumSplineHashes();
     // Descriptive name: Returns the splines' hashes.
-    tAIUnknownRefHash* getSplineHashes();
+    tCourseHashEntry* getSplineHashes();
     // Descriptive name: Fills the table of pointers to the material blocks, which differ in size.
     int indexMaterialBlocks();
     // Descriptive name: Fills the table of pointers to the texture flips, which differ in size.
@@ -304,7 +304,7 @@ public:
     // Descriptive name: Stores the course file's header.
     void setHeader(cAIUnknownRefHeader* header) { Header = header; }
     // Descriptive name: Stores the table of patch groups.
-    void setTable(cAIUnknownRefTable* table) { Table = table; }
+    void setTable(cPatchGroupTable* table) { Table = table; }
     // Descriptive name: Returns the texture flip with the index.
     void* getTextureFlip(int index) { return Unknown0C[index]; }
     // Descriptive name: Returns the table of pointers to the texture flips.
@@ -374,9 +374,9 @@ public:
     // Descriptive name: Returns the course file's header.
     cAIUnknownRefHeader* getHeader() { return Header; }
     // Descriptive name: Returns the table of patch groups.
-    cAIUnknownRefTable* getTable() { return Table; }
+    cPatchGroupTable* getTable() { return Table; }
 
-    /* 0x00 */ cAIUnknownRefTable* Table;
+    /* 0x00 */ cPatchGroupTable* Table;
     /* 0x04 */ cAIUnknownRefHeader* Header;
     /* 0x08 */ void** Unknown08; // filled by indexMaterialBlocks from the entries of the header at 0x54
     /* 0x0C */ void** Unknown0C; // filled by indexTextureFlips from the entries of the header at 0x64
@@ -384,6 +384,6 @@ public:
 
 // Binary search of a sorted hash table for a key: its index, or -1 (unnamed).
 // Descriptive name: Finds a key in a sorted hash list by binary search and returns its index, -1 without one.
-int findHash(int low, int high, unsigned int key, tAIUnknownRefHash* table);
+int findHash(int low, int high, unsigned int key, tCourseHashEntry* table);
 
 #endif /* AI_AIREFMAN_H */

@@ -69,9 +69,9 @@ void* cCourseResolve_Common::getModel(int index)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getParticleModel__FP17cObjUnknown346488i);
+INCLUDE_ASM("main/courseresolve_common", getParticleModel__FP11cCourseDatai);
 #ifdef SKIP_ASM
-tPS2ParticleModel* getParticleModel(cObjUnknown346488* data, int index)
+tPS2ParticleModel* getParticleModel(cCourseData* data, int index)
 {
     if (index >= 4000) {
         return 0;
@@ -101,7 +101,7 @@ int cCourseResolve_Common::ResolveData_(tPS2TGroupData* data, tResolveFile* file
     if (file->NumModels > 4000) {
         return 6;
     }
-    RefMan.Table = reinterpret_cast<cAIUnknownRefTable*>(data);
+    RefMan.Table = reinterpret_cast<cPatchGroupTable*>(data);
     RefMan.Header = reinterpret_cast<cAIUnknownRefHeader*>(file);
     RefMan.Unknown08 = models;
     RefMan.Unknown0C = pointers;
@@ -595,7 +595,7 @@ int cCourseResolve_Common::ResolveParticleInstances(int count, tAIUnknownRef70* 
     ResolveDebugPrint("### RESOLVING PARTICLE INSTANCES");
     for (int i = 0; i < count; i++) {
         instances->ParticleModel =
-            getParticleModel(reinterpret_cast<cObjUnknown346488*>(&RefMan), instances->ParticleModelIndex);
+            getParticleModel(reinterpret_cast<cCourseData*>(&RefMan), instances->ParticleModelIndex);
         instances->Unknown64 = 0;
         instances++;
     }
@@ -1217,7 +1217,7 @@ int cAIUnknownRefMan::getNumLightHashes()
 
 INCLUDE_ASM("main/courseresolve_common", getLightHashes__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHash* cAIUnknownRefMan::getLightHashes()
+tCourseHashEntry* cAIUnknownRefMan::getLightHashes()
 {
     if (getHashTable()) {
         return getHashTable()->Hashes20;
@@ -1239,7 +1239,7 @@ int cAIUnknownRefMan::getNumPatchHashes()
 
 INCLUDE_ASM("main/courseresolve_common", getPatchHashes__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHash* cAIUnknownRefMan::getPatchHashes()
+tCourseHashEntry* cAIUnknownRefMan::getPatchHashes()
 {
     if (getHashTable()) {
         return getHashTable()->Hashes08;
@@ -1261,7 +1261,7 @@ int cAIUnknownRefMan::getNumModelHashes()
 
 INCLUDE_ASM("main/courseresolve_common", getModelHashes__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHash* cAIUnknownRefMan::getModelHashes()
+tCourseHashEntry* cAIUnknownRefMan::getModelHashes()
 {
     if (getHashTable()) {
         return getHashTable()->Hashes18;
@@ -1283,7 +1283,7 @@ int cAIUnknownRefMan::getNumInstanceHashes()
 
 INCLUDE_ASM("main/courseresolve_common", getInstanceHashes__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHash* cAIUnknownRefMan::getInstanceHashes()
+tCourseHashEntry* cAIUnknownRefMan::getInstanceHashes()
 {
     if (getHashTable()) {
         return getHashTable()->Hashes10;
@@ -1305,7 +1305,7 @@ int cAIUnknownRefMan::getNumCameraHashes()
 
 INCLUDE_ASM("main/courseresolve_common", getCameraHashes__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHash* cAIUnknownRefMan::getCameraHashes()
+tCourseHashEntry* cAIUnknownRefMan::getCameraHashes()
 {
     if (getHashTable()) {
         return getHashTable()->Hashes30;
@@ -1327,7 +1327,7 @@ int cAIUnknownRefMan::getNumSplineHashes()
 
 INCLUDE_ASM("main/courseresolve_common", getSplineHashes__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHash* cAIUnknownRefMan::getSplineHashes()
+tCourseHashEntry* cAIUnknownRefMan::getSplineHashes()
 {
     if (getHashTable()) {
         return getHashTable()->Hashes28;
@@ -1368,9 +1368,9 @@ int cAIUnknownRefMan::indexTextureFlips()
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findHash__FiiUiP17tAIUnknownRefHash);
+INCLUDE_ASM("main/courseresolve_common", findHash__FiiUiP16tCourseHashEntry);
 #ifdef SKIP_ASM
-int findHash(int low, int high, unsigned int key, tAIUnknownRefHash* table)
+int findHash(int low, int high, unsigned int key, tCourseHashEntry* table)
 {
     if (high - low < 0) {
         return -1;
@@ -1528,7 +1528,7 @@ void ResolveDebugPrint(const char*, ...)
 
 INCLUDE_ASM("main/courseresolve_common", setHeader__16cAIUnknownRefManP19cAIUnknownRefHeader);
 
-INCLUDE_ASM("main/courseresolve_common", setTable__16cAIUnknownRefManP18cAIUnknownRefTable);
+INCLUDE_ASM("main/courseresolve_common", setTable__16cAIUnknownRefManP16cPatchGroupTable);
 
 INCLUDE_ASM("main/courseresolve_common", getTextureFlip__16cAIUnknownRefMani);
 

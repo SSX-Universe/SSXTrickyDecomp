@@ -20,7 +20,7 @@ static tRGB PathBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB PathDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 
 void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
-void func_001CE278(tLightMats* mats);
+void clearLightMats(tLightMats* mats);
 cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the node a controller is part of
 #endif
 
@@ -129,7 +129,7 @@ void cSplinePathNode::update()
             Distance -= Path.getLength();
         }
     } else if ((Instance->m_iFlags & 0x80) && Unknown34 == 3) {
-        func_001FAAD0(&direction);
+        updateSpeed(&direction);
     }
     if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & 0x80)) {
         Instance->m_pActiveNode->setPosition(Poses[0].Position, Poses[0].Rotation);
@@ -179,14 +179,14 @@ void cSplinePathNode::updatePose(int index, t4Vector* direction, float distance)
 }
 #endif
 
-INCLUDE_ASM("object/splinepathnode", func_001FAAD0__15cSplinePathNodeP8t4Vector);
+INCLUDE_ASM("object/splinepathnode", updateSpeed__15cSplinePathNodeP8t4Vector);
 #ifdef SKIP_ASM
-void cSplinePathNode::func_001FAAD0(t4Vector* direction)
+void cSplinePathNode::updateSpeed(t4Vector* direction)
 {
-    cPlayer* last = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
-    for (int i = 1; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumPlayers(); i++) {
-        cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i];
-        if (player->Unknown110 < last->Unknown110) {
+    cPlayer* last = cAppMan::TheAppMan->Game->AI->Players[0];
+    for (int i = 1; i < cAppMan::TheAppMan->Game->AI->getNumPlayers(); i++) {
+        cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[i];
+        if (player->RaceRanking < last->RaceRanking) {
             last = player;
         }
     }
@@ -239,7 +239,7 @@ void cSplinePathNode::render()
     if (Unknown3C) {
         Path.draw(&Unknown54);
     }
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tModelRecord* model = Instance->m_Model;
     for (int i = 0; i < NumPoses; i++) {
         t4Vector min = Unknown80 + Poses[i].Position;
@@ -251,10 +251,10 @@ void cSplinePathNode::render()
             rotateMatrix(transform, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.X);
             transform.Rows[3].Quad = Poses[i].Position.Quad;
             if (Instance->m_pActiveNode && Instance->m_pActiveNode->func_0017DD78()) {
-                func_0017D1C8(*Instance->m_pActiveNode).func_00199320(&transform, 0);
+                func_0017D1C8(*Instance->m_pActiveNode).drawInstance(&transform, 0);
             } else {
                 tLightMats lights;
-                func_001CE278(&lights);
+                clearLightMats(&lights);
                 graphics->RenderModel(model, Instance->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
             }
         }
@@ -289,7 +289,7 @@ INCLUDE_RODATA("object/splinepathnode", _vt$15cSplinePathNode);
 
 INCLUDE_ASM("object/splinepathnode", __tf15cSplinePathNode);
 
-INCLUDE_ASM("object/splinepathnode", _$_14cUnknown2514C0);
+INCLUDE_ASM("object/splinepathnode", _$_13cSplineCursor);
 
 INCLUDE_ASM("object/splinepathnode", func_001FB3E8);
 

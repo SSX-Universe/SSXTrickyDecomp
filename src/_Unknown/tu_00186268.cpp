@@ -9,26 +9,26 @@
 #include "realmem.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", __12cAIUnknown64);
+INCLUDE_ASM("_Unknown/tu_00186268", __14cModelNameList);
 #ifdef SKIP_ASM
-cAIUnknown64::cAIUnknown64()
+cModelNameList::cModelNameList()
 {
     clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", _$_12cAIUnknown64);
+INCLUDE_ASM("_Unknown/tu_00186268", _$_14cModelNameList);
 #ifdef SKIP_ASM
-cAIUnknown64::~cAIUnknown64()
+cModelNameList::~cModelNameList()
 {
     clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", fill__12cAIUnknown64);
+INCLUDE_ASM("_Unknown/tu_00186268", fill__14cModelNameList);
 #ifdef SKIP_ASM
 // Fills the list with the models of the character table, all but the one at index 12.
-int cAIUnknown64::fill()
+int cModelNameList::fill()
 {
     Unknown000 = 0;
     for (int i = 0; i < 13; i++) {
@@ -43,35 +43,35 @@ int cAIUnknown64::fill()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", clear__12cAIUnknown64);
+INCLUDE_ASM("_Unknown/tu_00186268", clear__14cModelNameList);
 #ifdef SKIP_ASM
 // Empties the list.
-void cAIUnknown64::clear()
+void cModelNameList::clear()
 {
     Unknown000 = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", getModelEntryName__FP12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", getModelEntryName__FP14cModelNameListi);
 #ifdef SKIP_ASM
-const char* getModelEntryName(cAIUnknown64* list, int index)
+const char* getModelEntryName(cModelNameList* list, int index)
 {
     return list->Unknown004[index].Name;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", getPath__12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", getPath__14cModelNameListi);
 #ifdef SKIP_ASM
-char* cAIUnknown64::getPath(int index)
+char* cModelNameList::getPath(int index)
 {
     return Unknown004[index].Path;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", findName__12cAIUnknown64PCc);
+INCLUDE_ASM("_Unknown/tu_00186268", findName__14cModelNameListPCc);
 #ifdef SKIP_ASM
 // The index of the entry with this name, or the number of entries when there is none.
-int cAIUnknown64::findName(const char* name)
+int cModelNameList::findName(const char* name)
 {
     int i;
     for (i = 0; i < Unknown000; i++) {
@@ -83,10 +83,10 @@ int cAIUnknown64::findName(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", findId__12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", findId__14cModelNameListi);
 #ifdef SKIP_ASM
 // The index of the entry with this id, or -1.
-int cAIUnknown64::findId(int value)
+int cModelNameList::findId(int value)
 {
     for (int i = 0; i < Unknown000; i++) {
         if (Unknown004[i].Unknown80 == value) {
@@ -97,10 +97,10 @@ int cAIUnknown64::findId(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", getId__12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", getId__14cModelNameListi);
 #ifdef SKIP_ASM
 // The id of an entry, at most 13.
-int cAIUnknown64::getId(int index)
+int cModelNameList::getId(int index)
 {
     int id = Unknown004[index].Unknown80;
     if (id >= 14) {

@@ -365,14 +365,14 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureSized__FPvffffi);
 void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (flags & 1) {
@@ -407,9 +407,9 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
         }
     }
     if (flags & 0x10) {
-        D_00337FE8.func_0019BDF8(drawX, drawY, height, width, top, left, right, bottom);
+        gShapeRenderer.func_0019BDF8(drawX, drawY, height, width, top, left, right, bottom);
     } else {
-        D_00337FE8.drawTexturedRect(drawX, drawY, width, height, top, left, right, bottom);
+        gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, top, left, right, bottom);
     }
 }
 #endif
@@ -422,14 +422,14 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     tVec4F topLeft = colour0;
@@ -480,9 +480,9 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
         }
     }
     if (flags & 0x10) {
-        D_00337FE8.func_0019BF90(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
+        gShapeRenderer.func_0019BF90(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
     } else {
-        D_00337FE8.drawTexturedRect(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
+        gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
     }
 }
 #endif
@@ -494,14 +494,14 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiff);
 void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (tilesX <= 0.0f || tilesY <= 0.0f) {
@@ -540,20 +540,20 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             tileX = drawX;
             if (flags & 0x10) {
                 for (j = 0; j < columns; j++) {
-                    D_00337FE8.func_0019BDF8(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
+                    gShapeRenderer.func_0019BDF8(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                     tileX += tileWidth;
                 }
                 if (columns != tilesX) {
-                    D_00337FE8.func_0019BDF8(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
+                    gShapeRenderer.func_0019BDF8(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
                                              top + (bottom - top) * (tilesX - columns));
                 }
             } else {
                 for (j = 0; j < columns; j++) {
-                    D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
+                    gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                     tileX += tileWidth;
                 }
                 if (columns != tilesX) {
-                    D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
+                    gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
                                              left + (right - left) * (tilesX - columns), bottom);
                 }
             }
@@ -566,22 +566,22 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             left += (right - left) * (1.0f - (tilesY - rows));
             tileHeight = drawY + height - tileY;
             for (j = 0; j < columns; j++) {
-                D_00337FE8.func_0019BDF8(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
+                gShapeRenderer.func_0019BDF8(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                 tileX += tileWidth;
             }
             if (columns != tilesX) {
-                D_00337FE8.func_0019BDF8(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
+                gShapeRenderer.func_0019BDF8(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
                                          top + (bottom - top) * (tilesX - columns));
             }
         } else {
             float lastBottom = top + (bottom - top) * (tilesY - rows);
             tileHeight = drawY + height - tileY;
             for (j = 0; j < columns; j++) {
-                D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, top, left, right, lastBottom);
+                gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, top, left, right, lastBottom);
                 tileX += tileWidth;
             }
             if (columns != tilesX) {
-                D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
+                gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
                                          left + (right - left) * (tilesX - columns), lastBottom);
             }
         }
@@ -597,14 +597,14 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     tVec4F topLeft = colour0;
@@ -690,7 +690,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                         rightTop = rowRight * part + rowLeft * (1.0f - part);
                         rightBottom = nextRight * part + nextLeft * (1.0f - part);
                     }
-                    D_00337FE8.func_0019BF90(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right, bottom);
+                    gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right, bottom);
                     tileX += tileWidth;
                     leftTop = rightTop;
                     leftBottom = rightBottom;
@@ -698,7 +698,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 if (columns != tilesX) {
                     rightTop = rowRight;
                     rightBottom = nextRight;
-                    D_00337FE8.func_0019BF90(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right,
+                    gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right,
                                              top + (bottom - top) * (tilesX - columns));
                 }
             } else {
@@ -713,7 +713,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                         rightTop = rowRight * part + rowLeft * (1.0f - part);
                         rightBottom = nextRight * part + nextLeft * (1.0f - part);
                     }
-                    D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, bottom);
+                    gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, bottom);
                     tileX += tileWidth;
                     leftTop = rightTop;
                     leftBottom = rightBottom;
@@ -721,7 +721,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 if (columns != tilesX) {
                     rightTop = rowRight;
                     rightBottom = nextRight;
-                    D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                    gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
                                              bottom);
                 }
             }
@@ -750,7 +750,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightTop = topRight * part + topLeft * (1.0f - part);
                     rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
                 }
-                D_00337FE8.func_0019BF90(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right, bottom);
+                gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right, bottom);
                 tileX += tileWidth;
                 leftTop = rightTop;
                 leftBottom = rightBottom;
@@ -758,7 +758,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             if (columns != tilesX) {
                 rightTop = topRight;
                 rightBottom = bottomRight;
-                D_00337FE8.func_0019BF90(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right,
+                gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right,
                                          top + (bottom - top) * (tilesX - columns));
             }
         } else {
@@ -773,7 +773,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightTop = topRight * part + topLeft * (1.0f - part);
                     rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
                 }
-                D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, lastBottom);
+                gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, lastBottom);
                 tileX += tileWidth;
                 leftTop = rightTop;
                 leftBottom = rightBottom;
@@ -781,7 +781,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             if (columns != tilesX) {
                 rightTop = topRight;
                 rightBottom = bottomRight;
-                D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
                                          lastBottom);
             }
         }
@@ -796,14 +796,14 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureRotated__FPvfffiff);
 void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (flags & 1) {
@@ -837,7 +837,7 @@ void drawPictureRotated(void* object, float angle, float x, float y, int flags, 
             }
         }
     }
-    D_00337FE8.drawRotatedTexturedRect(angle, drawX, drawY, width, height, top, left, right, bottom);
+    gShapeRenderer.drawRotatedTexturedRect(angle, drawX, drawY, width, height, top, left, right, bottom);
 }
 #endif
 

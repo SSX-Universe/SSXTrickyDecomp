@@ -38,7 +38,8 @@ public:
     void Pause();
     // Descriptive name: Resumes the song.
     void Resume();
-    void func_00224458(int value);
+    // Descriptive name: sends an event to the music path of the stream.
+    void sendEvent(int value);
     void func_00224470(int value);
     void SetControl(int arg);
     void SetLatency(int latency);
@@ -46,7 +47,8 @@ public:
     // unless it's fading out.
     void updateVolume();
     int IsLoopBankBusy(cBankManager* banks);
-    int func_00224768();
+    // Descriptive name: the node of the music path that is playing.
+    int getPlayingNode();
     int func_002246A8(int a, int b);
     void ApplyDelay(cMusicSys* sys); // copies the song's delay settings into the system's play options
 
@@ -144,7 +146,8 @@ public:
         return -1;
     }
     int MUSIC_GetNumSongs() { return mNumSongs; }
-    int func_00225E88() { return Unknown36E4; }
+    // Descriptive name: returns how many songs SetSectionSongs marked.
+    int getNumMarkedSongs() { return Unknown36E4; }
     char* MUSIC_SongName() { return SongNames[CurrentSong]; }
     // Descriptive name: Returns the loop path of the current song.
     char* getCurrentLoopPath() { return mLoopPaths[CurrentSong]; }
@@ -162,10 +165,12 @@ public:
     int func_00225E08() { return Unknown3700; }
     int func_00225E00() { return Unknown3714; }
     // Unnamed.
-    char* func_00225D20(int index); // a played song's loop bank file
+    // Descriptive name: the loop bank file of the song with this index among the marked ones.
+    char* getPlayedSongPath(int index); // a played song's loop bank file
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
-    void func_00224CF8(const char* section); // marks the songs the section of music.inf lists as played
+    // Descriptive name: marks the songs that a section of music.inf lists as the ones to play, and goes to the first.
+    void SetSectionSongs(const char* section); // marks the songs the section of music.inf lists as played
 
     /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
     /* 0x1260 */ char mBasePath[0x80]; // the music directory (SSX 3's name)

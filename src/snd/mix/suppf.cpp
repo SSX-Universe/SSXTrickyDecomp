@@ -40,7 +40,7 @@ int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int
             maxframes = framestoup;
         }
         if (pups->bits16 != 0) {
-            func_002DECAC(pdst, pups->psample + pups->curframe, maxframes * 2);
+            SNDI_memcpy(pdst, pups->psample + pups->curframe, maxframes * 2);
         }
         pdst += maxframes;
         framestoup -= maxframes;

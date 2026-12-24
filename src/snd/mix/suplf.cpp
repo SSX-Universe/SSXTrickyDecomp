@@ -19,7 +19,7 @@ int SFILTER_unpacklf(void* pstate, int framestoup, short* psrc, short* pdst, int
             frames = framestoup;
         }
         if (pups->bits16 != 0) {
-            func_002DECAC(pdst, pups->psample + pups->curframe, frames * 2);
+            SNDI_memcpy(pdst, pups->psample + pups->curframe, frames * 2);
         }
         pdst += frames;
         pups->curframe += frames;

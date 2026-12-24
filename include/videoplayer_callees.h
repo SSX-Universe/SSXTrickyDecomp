@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 // Allocates a named block with an alignment.
-void* func_002CCF50(const char* name, int size, int flags, int d, int e);
+void* _MEM_allocalign(const char* name, int size, int flags, int d, int e);
 
 // SND stream calls (see snd.h).
 int SNDSTRM_overheadtap(int a, int b); // the memory a stream needs

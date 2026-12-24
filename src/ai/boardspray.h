@@ -143,8 +143,8 @@ public:
 // The rider's surface type; retail's stores of it don't alias the ints beside it, so it is an enum.
 enum tAIUnknownSurface { tAIUnknownSurface_0, tAIUnknownSurface_19 = 19 };
 
-struct tAIUnknownTrail {
-    tAIUnknownTrail() {}
+struct tBoardTrailRecord {
+    tBoardTrailRecord() {}
 
     /* 0x00 */ t4Vector Left;
     /* 0x10 */ t4Vector Right;
@@ -159,7 +159,7 @@ struct tAIUnknownTrail {
 };
 
 // The trail: a ring of up to 100 records.
-class cAIUnknown3E0Part8020 {
+class cBoardTrailRing {
 public:
     // Descriptive name: fades the oldest records.
     void fadeEnd(int count)
@@ -179,7 +179,7 @@ public:
             }
         }
     }
-    cAIUnknown3E0Part8020();
+    cBoardTrailRing();
     // Descriptive name: forgets the trail of the board.
     void reset();
     // Descriptive name: how much light the rider gets from a direction.
@@ -191,8 +191,8 @@ public:
     // Descriptive name: draws one side of the trail as strips.
     void renderSide(int side);
 
-    /* 0x0000 */ tAIUnknownTrail Current;
-    /* 0x0040 */ tAIUnknownTrail Records[100];
+    /* 0x0000 */ tBoardTrailRecord Current;
+    /* 0x0040 */ tBoardTrailRecord Records[100];
     // Descriptive name: The next record to write.
     /* 0x1940 */ int NextRecord; // the next record to write
     // Descriptive name: The number of records in use.
@@ -349,7 +349,7 @@ public:
 };
 
 // The effects object at 0x3E0 of cBoarderRender (unnamed; its allocation is called "BoardSpray"). Size 0xC360.
-class cAIUnknown3E0 {
+class cBoardSpray {
 public:
     // Descriptive name: updates all sprays and trails of the rider.
     void update(cBoarder* boarder);
@@ -365,7 +365,7 @@ public:
     /* 0x0000 */ cAIUnknown3E0Part0 Unknown0000;
     /* 0x1C20 */ cAIUnknown3E0Part1C20 Unknown1C20;
     /* 0x4B60 */ cAIUnknown3E0Part4B60 Unknown4B60;
-    /* 0x8020 */ cAIUnknown3E0Part8020 Unknown8020;
+    /* 0x8020 */ cBoardTrailRing Unknown8020;
     /* 0x99B0 */ cAIUnknown3E0Part99B0 Unknown99B0;
     /* 0xB600 */ cAIUnknown3E0PartB600 UnknownB600;
 };

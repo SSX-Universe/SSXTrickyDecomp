@@ -17,8 +17,8 @@ INCLUDE_ASM("ai/cmpturn", calcTilt__9cComputerRC6t4vect);
 float cComputer::calcTilt(const t4vect& target)
 {
     const t4Vector& direction = static_cast<const t4Vector&>(target);
-    t4Vector side = Unknown4AA0.getXAxis();
-    t4Vector up = Unknown4AA0.getYAxis();
+    t4Vector side = RiderMatrix.getXAxis();
+    t4Vector up = RiderMatrix.getYAxis();
     t4Vector planar = direction - (direction * side) * side;
     float slope = !planar * up;
     if (mAccuracy != 1.0f) {
@@ -34,9 +34,9 @@ INCLUDE_ASM("ai/cmpturn", calcTurn__9cComputerRC6t4vect);
 // the up axis, scaled, with a dead zone and a limit.
 float cComputer::calcTurn(const t4vect& target)
 {
-    t4Vector side = Unknown4AA0.getXAxis();
-    t4Vector forward = Unknown4AA0.getYAxis();
-    t4Vector up = Unknown4AA0.getZAxis();
+    t4Vector side = RiderMatrix.getXAxis();
+    t4Vector forward = RiderMatrix.getYAxis();
+    t4Vector up = RiderMatrix.getZAxis();
     t4Vector dir = !(static_cast<const t4Vector&>(target) - static_cast<t4Vector&>(Position));
     dir = !(dir - (dir * up) * up);
     float angle = -EA::Math::fATan2(dir * side, dir * forward);
@@ -93,7 +93,7 @@ void cComputer::followPathCruise(tComputerInput* input)
             }
         }
     } else {
-        float level = cBoarderState::Unknown1C;
+        float level = cBoarderState::BoostPowerBar;
         if (mAccuracy != 1.0f ? level * (mAccuracy / 1.4103198f) >= 1.0f : level >= 1.0f) {
             input->Air.Unknown3 = 1;
         }
@@ -152,7 +152,7 @@ INCLUDE_ASM("ai/cmpturn", attackTargetCruise__9cComputerP14tComputerInput);
 // and slower; otherwise it steers at a point 300 ahead of the target along its velocity.
 void cComputer::attackTargetCruise(tComputerInput* input)
 {
-    cBoarder* target = cAppMan::TheAppMan->Unknown730->getRider(mTargetID);
+    cBoarder* target = cAppMan::TheAppMan->Game->getRider(mTargetID);
     float angle = minradian(Slots[mTargetID].Theta - PathHeading);
     float speed = ~static_cast<t4Vector&>(Velocity);
     float targetSpeed = ~static_cast<t4Vector&>(target->Velocity);
@@ -201,7 +201,7 @@ INCLUDE_ASM("ai/cmpturn", avoidTargetCruise__9cComputerP14tComputerInput);
 // follows the path; otherwise it steers past him, at the path's point turned by the angle that misses him by 150.
 void cComputer::avoidTargetCruise(tComputerInput* input)
 {
-    cBoarder* target = cAppMan::TheAppMan->Unknown730->getRider(mTargetID);
+    cBoarder* target = cAppMan::TheAppMan->Game->getRider(mTargetID);
     float angle = minradian(Slots[mTargetID].Theta - PathHeading);
     float targetSpeed = ~static_cast<t4Vector&>(target->Velocity);
     float speed = ~static_cast<t4Vector&>(Velocity);

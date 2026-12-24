@@ -7,7 +7,7 @@ extern char kTrickDefFilename[]; // data/tutorial/trickdef.dat
 // Descriptive name: Set while the trick definition file is loaded.
 extern int gTrickDefLoaded;    // whether it is loaded
 
-extern tUnknown31E210 gTrickKeys[12][30];
+extern tTrickKey gTrickKeys[12][30];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00154578", func_00154578);
@@ -29,11 +29,11 @@ void unloadTrickDefs()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154578", setTrickDef__FiiRC14tUnknown31E210);
+INCLUDE_ASM("_Unknown/tu_00154578", setTrickDef__FiiRC9tTrickKey);
 #ifdef SKIP_ASM
 // Changes a trick and saves the file.
 // Descriptive name: changes a trick of the tutorial's trick file and saves the file.
-void setTrickDef(int page, int index, const tUnknown31E210& trick)
+void setTrickDef(int page, int index, const tTrickKey& trick)
 {
     gTrickKeys[page][index] = trick;
     FILE_save(kTrickDefFilename, reinterpret_cast<const char*>(gTrickKeys), sizeof(gTrickKeys));
@@ -42,7 +42,7 @@ void setTrickDef(int page, int index, const tUnknown31E210& trick)
 
 INCLUDE_ASM("_Unknown/tu_00154578", getTrickDef__Fii);
 #ifdef SKIP_ASM
-const tUnknown31E210* getTrickDef(int page, int index)
+const tTrickKey* getTrickDef(int page, int index)
 {
     return &gTrickKeys[page][index];
 }
@@ -51,7 +51,7 @@ const tUnknown31E210* getTrickDef(int page, int index)
 INCLUDE_ASM("_Unknown/tu_00154578", getTrickDefToEdit__Fii);
 #ifdef SKIP_ASM
 // Descriptive name: a trick of the tutorial's trick file, to change.
-tUnknown31E210* getTrickDefToEdit(int page, int index)
+tTrickKey* getTrickDefToEdit(int page, int index)
 {
     return &gTrickKeys[page][index];
 }

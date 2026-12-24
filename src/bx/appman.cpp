@@ -21,11 +21,11 @@ cAppMan::cAppMan(cExecutionMan* executionMan)
 {
     cAppMan::TheAppMan = static_cast<cApplication*>(this);
     ExecutionMan = executionMan;
-    Unknown14 = 10;
-    Unknown18 = 1.0f;
+    MaxUpdateSteps = 10;
+    GameRate = 1.0f;
     Pads = 0;
-    Unknown10 = 0;
-    Unknown1C = 0;
+    TimerTick = 0;
+    FracTick = 0;
 }
 #endif
 
@@ -35,7 +35,7 @@ int cAppMan::Run(int argc, char** argv)
 {
     Module = 0;
     LoadState = 0;
-    Unknown20 = false;
+    Quit = false;
     ExecutionMan->init();
     Init(argc, argv);
     cPadCache* newPads = new ("PadCache", 0) cPadCache;
@@ -78,16 +78,16 @@ inline void cAppMan::runOneModule()
     ActiveModule->Init();
     endLoadModule();
     ActiveModule->gainFocus();
-    Pads->func_0017A658();
+    Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
-        if (Unknown20 || (!done && Module && Module->unknownSlot2())) {
+        if (Quit || (!done && Module && Module->unknownSlot2())) {
             done = 1;
         }
         if (done && ActiveModule->unknownSlot2()) {
             delete ActiveModule;
             ActiveModule = 0;
-            if (!Unknown20) {
+            if (!Quit) {
                 ActiveModule = CreateModule();
                 showLoadModule();
             }
@@ -99,8 +99,8 @@ inline void cAppMan::runOneModule()
             if (!D_00337C5C) {
                 ActiveModule->unknownSlot6();
             }
-            if (steps >= Unknown14) {
-                Pads->func_0017A658();
+            if (steps >= MaxUpdateSteps) {
+                Pads->flush();
                 break;
             }
         }
@@ -117,7 +117,7 @@ inline void cAppMan::runOneModule()
 // Runs the modules one after another until Unknown20 is set.
 void cAppMan::RunModule()
 {
-    while (!Unknown20) {
+    while (!Quit) {
         runOneModule();
     }
 }
@@ -152,11 +152,11 @@ INCLUDE_ASM("bx/appman", OnVBlankEnd__7cAppMan);
 // Advances the game time, reads the pads for each frame that passed and steps the loading screen.
 void cAppMan::OnVBlankEnd()
 {
-    Unknown10++;
-    int before = static_cast<int>(Unknown1C);
-    Unknown1C += Unknown18;
-    int frames = static_cast<int>(Unknown1C) - before;
-    Unknown1C = Unknown1C - static_cast<float>(frames);
+    TimerTick++;
+    int before = static_cast<int>(FracTick);
+    FracTick += GameRate;
+    int frames = static_cast<int>(FracTick) - before;
+    FracTick = FracTick - static_cast<float>(frames);
     if (Pads) {
         while (frames--) {
             Pads->ReadPads();

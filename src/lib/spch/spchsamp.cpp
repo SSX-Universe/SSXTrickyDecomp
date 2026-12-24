@@ -70,9 +70,9 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchsamp", func_002BEBB0);
+INCLUDE_ASM("lib/spch/spchsamp", SPCHEXT_gettick);
 #ifdef SKIP_ASM
-unsigned int func_002BEBB0(void)
+unsigned int SPCHEXT_gettick(void)
 {
     unsigned int result = 0;
 

@@ -16,12 +16,12 @@ class cBxReplayFrame;
 class cAIUnknown46C0 {
 public:
     cAIUnknown46C0();
-    void setGraftingMask(unsigned int mask) { Unknown01C = mask; } // descriptive name
-    void setFrameRateFactor(float factor) { Unknown018 = factor; } // SSX 3's name
-    void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
+    void setGraftingMask(unsigned int mask) { GraftingMask = mask; } // descriptive name
+    void setFrameRateFactor(float factor) { FrameRateFactor = factor; } // SSX 3's name
+    void setHeadingOffset(float angle) { HeadingOffset = minradian(angle); } // SSX 3's name
     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
     void setUnknown014(bool value) { Unknown014 = value; }
-    void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
+    void clearGraftingMask() { GraftingMask = 0xFFFFFFFF; } // SSX 3's name
     void setupAnimation();
     void reset();
     void expireAnimation();
@@ -64,12 +64,17 @@ public:
     void updatePlain(cBoarderSequence* sequence, float delta);
     void onUpdateHOLD_LAST(cBoarderSequence* sequence, float delta);
     void onUpdateCYCLE(cBoarderSequence* sequence, float delta);
-    void func_00160680(cBoarderSequence* sequence, float delta);
-    void func_001605A0(cBoarderSequence* sequence, float delta);
+    // Descriptive name: mixes the animations for turning, braking and riding switch.
+    void updateTurn(cBoarderSequence* sequence, float delta);
+    // Descriptive name: mixes the animations for riding forwards and switch.
+    void updateSwitch(cBoarderSequence* sequence, float delta);
     void func_00161300(cBoarderSequence* sequence);
-    void func_00161118(cBoarderSequence* sequence, float delta);
-    void func_00160140(cBoarderSequence* sequence);
-    void func_001601D0(cBoarderSequence* sequence);
+    // Descriptive name: mixes the animations for leaning to a side, forwards and switch.
+    void updateLean(cBoarderSequence* sequence, float delta);
+    // Descriptive name: moves the animation for a switch in the air to where the rider's switch is.
+    void updateAirSwitch(cBoarderSequence* sequence);
+    // Descriptive name: mixes the four air animations by the direction the rider pushes in.
+    void updateAirTurn(cBoarderSequence* sequence);
     void func_00160B20(cBoarderSequence* sequence);
     void onUpdateASYNC_GATEROCK(cBoarderSequence* sequence);
     int func_00161360(cBoarderSequence* sequence);
@@ -85,10 +90,10 @@ public:
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int SequenceIds[3];
     /* 0x014 */ bool Unknown014;
-    /* 0x018 */ float Unknown018;
-    /* 0x01C */ unsigned int Unknown01C; // SSX 3's GraftingMask
-    /* 0x020 */ float Unknown020;
-    /* 0x024 */ cBoarder* Unknown24; // the rider
+    /* 0x018 */ float FrameRateFactor;
+    /* 0x01C */ unsigned int GraftingMask; // SSX 3's GraftingMask
+    /* 0x020 */ float HeadingOffset;
+    /* 0x024 */ cBoarder* Rider; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];
 };
 

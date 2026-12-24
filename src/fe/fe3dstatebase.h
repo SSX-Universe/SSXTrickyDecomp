@@ -31,11 +31,11 @@ public:
     cFE3DState();
     virtual ~cFE3DState();
     // Descriptive name: Returns what the screen is doing: opening, open, closing or done.
-    int getPhase() { return Unknown10; }
+    int getPhase() { return Phase; }
     // Descriptive name: Whether the screen is open (phase 2).
-    int isOpen() { return Unknown10 == 2; }
+    int isOpen() { return Phase == 2; }
     // Descriptive name: Whether the screen has done its closing (phase 5).
-    int isDone() { return Unknown10 == 5; }
+    int isDone() { return Phase == 5; }
     // Descriptive name: Starts moving the panels in.
     virtual void startOpening();
     // Descriptive name: Starts the way back: fades if asked to and moves the panels out.
@@ -43,7 +43,7 @@ public:
     // Descriptive name: Starts the way to the next screen: fades if asked to and moves the panels out.
     virtual void startClosingForward();
     // Descriptive name: Marks the screen as open.
-    virtual void markOpen() { Unknown10 = 2; }
+    virtual void markOpen() { Phase = 2; }
     // Descriptive name: Ends the closing: goes back to the screen before, or creates the next one.
     virtual void finishClosing();
     // Descriptive name: Ends the opening or closing at once.
@@ -53,31 +53,31 @@ public:
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState() { return 0; }
     // Descriptive name: Stores whether key 0x61 opens the options.
-    void setOptionsAllowed(int value) { Unknown18 = value; }
+    void setOptionsAllowed(int value) { OptionsAllowed = value; }
     // Descriptive name: Stores whether the player can go back from the screen.
-    void setBackAllowed(int value) { Unknown1C = value; }
+    void setBackAllowed(int value) { BackAllowed = value; }
     // Descriptive name: Whether the player can go back from the screen.
-    int isBackAllowed() { return Unknown1C; }
+    int isBackAllowed() { return BackAllowed; }
     // Descriptive name: Stores the kind of fade on the way back.
-    void setBackFade(int value) { Unknown20 = value; }
+    void setBackFade(int value) { BackFade = value; }
     // Descriptive name: Stores the kind of fade on the way to the next screen.
-    void setForwardFade(int value) { Unknown24 = value; }
+    void setForwardFade(int value) { ForwardFade = value; }
     // Descriptive name: Stores whether select may rush the camera script.
-    void setCameraSkippable(int value) { Unknown28 = value; }
+    void setCameraSkippable(int value) { CameraSkippable = value; }
     // Descriptive name: Whether select may rush the camera script.
-    int isCameraSkippable() { return Unknown28; }
+    int isCameraSkippable() { return CameraSkippable; }
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen() {}
     // Descriptive name: Stores the number of the pad that selected the character, counted from 1.
-    void setCurrentCtrl(char value) { Unknown2C = value; }
+    void setCurrentCtrl(char value) { CurrentCtrl = value; }
     // Descriptive name: Returns the number of the pad that selected the character, counted from 1.
-    char getCurrentCtrl() { return Unknown2C; }
+    char getCurrentCtrl() { return CurrentCtrl; }
     // Descriptive name: Stores the mask of the pads that the screen listens to, one bit each.
-    void setAllCtrlBits(char value) { Unknown2D = value; }
+    void setAllCtrlBits(char value) { CtrlBits = value; }
     // Descriptive name: Returns the mask of the pads that the screen listens to, one bit each.
-    char getCtrlBitMask() { return Unknown2D; }
+    char getCtrlBitMask() { return CtrlBits; }
     // Descriptive name: Takes all pads out of the mask.
-    void clearAllCtrlBits() { Unknown2D = 0; }
+    void clearAllCtrlBits() { CtrlBits = 0; }
     // Descriptive name: Called when the state is popped; deletes the widgets.
     virtual void onDestroyScreen();
     // Descriptive name: Returns the number of the kind of screen.
@@ -97,27 +97,27 @@ public:
     // Descriptive name: Called when the closing on the way to the next screen has ended.
     virtual void onClosedForward() {}
     // Descriptive name: Stores the player that the screen is for, counted from 0.
-    void setUserNum(char value) { Unknown2E = value; }
+    void setUserNum(char value) { UserNum = value; }
     // Descriptive name: Returns the player that the screen is for, counted from 0.
-    char getUserNum() { return Unknown2E; }
+    char getUserNum() { return UserNum; }
     // Descriptive name: Returns the widget with the focus.
-    cFE3DWidget* getFocusedWidget() { return Unknown30; }
+    cFE3DWidget* getFocusedWidget() { return FocusedWidget; }
     // Descriptive name: Adds a widget to the front of the screen's group.
-    void addWidgetToFront(cFE3DWidget* widget) { Unknown34->addToFront(widget); }
+    void addWidgetToFront(cFE3DWidget* widget) { RootGroup->addToFront(widget); }
     // Descriptive name: Adds a widget to the end of the screen's group.
-    void addWidgetToEnd(cFE3DWidget* widget) { Unknown34->addToEnd(widget); }
+    void addWidgetToEnd(cFE3DWidget* widget) { RootGroup->addToEnd(widget); }
     // Descriptive name: Returns the group that holds all of the screen's widgets.
-    cFE3DGroup* getRootGroup() { return Unknown34; }
+    cFE3DGroup* getRootGroup() { return RootGroup; }
     // Descriptive name: Returns the panel that holds the menu.
-    cFE3DWGroup* getMenuPanel() { return Unknown38; }
+    cFE3DWGroup* getMenuPanel() { return MenuPanel; }
     // Descriptive name: Returns the screen's menu.
-    cFE3DMenu* getMenu() { return Unknown3C; }
+    cFE3DMenu* getMenu() { return Menu; }
     // Descriptive name: Returns the panel with the title.
-    cFE3DWidget* getTitlePanel() { return Unknown40; }
+    cFE3DWidget* getTitlePanel() { return TitlePanel; }
     // Descriptive name: Returns the panel that comes in from the bottom.
-    cFE3DWidget* getBottomPanel() { return Unknown44; }
+    cFE3DWidget* getBottomPanel() { return BottomPanel; }
     // Descriptive name: Returns the widget that shows the help text.
-    cFE3DWidget* getHelpText() { return Unknown4C; }
+    cFE3DWidget* getHelpText() { return HelpText; }
     void func_002763B8(int value) { Unknown50 = value; }
     // Descriptive name: Called when the player goes back from a widget.
     virtual void onBack(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
@@ -133,20 +133,30 @@ public:
     virtual void onSelect(cFE3DWidget* widget);
 
     // Build the screen's title and menu; the mask picks the menu entries that are enabled.
-    void func_00274208(float y, int titleId, int mask);
-    void func_00274278(float y, int titleId, int mask);
-    void func_002742E8();
+    // Descriptive name: makes the screen's frame, dialog and list.
+    void createScreen(float y, int titleId, int mask);
+    // Descriptive name: makes the screen's frame, dialog and menu list.
+    void createMenuScreen(float y, int titleId, int mask);
+    // Descriptive name: formats the list and puts it in its place, when the entries are in.
+    void finishList();
     // Descriptive name: Enables the command buttons whose bits are in the mask.
     void enableButtons(int mask); // enables the menu entries whose ID bits are in the mask
-    void func_002719C0(int mask, cFE3DWidget* parent);
-    void func_002720F8(int titleId, int mask, int duration);
-    void func_00273F18(float y, int duration);
-    void func_00274000(cFE3DWidget* parent);
-    void func_00274108(cFE3DWidget* parent);
-    void func_002755E8(float y);
+    // Descriptive name: makes the row of buttons at the bottom of the screen.
+    void createButtons(int mask, cFE3DWidget* parent);
+    // Descriptive name: makes the screen's frame with its title and buttons.
+    void createFrame(int titleId, int mask, int duration);
+    // Descriptive name: makes the screen's dialog.
+    void createDialog(float y, int duration);
+    // Descriptive name: makes the list of a screen made by createScreen.
+    void createList(cFE3DWidget* parent);
+    // Descriptive name: makes the list of a screen made by createMenuScreen.
+    void createMenuList(cFE3DWidget* parent);
+    // Descriptive name: changes the height of the screen's panel.
+    void resizePanel(float y);
     // Descriptive name: Moves the focus to a widget, or away from the old one for 0.
     void setFocusedWidget(cFE3DWidget* widget);
-    int func_002754D8();
+    // Descriptive name: counts the buttons with different icons.
+    int countButtons();
     // Descriptive name: Sets the text of the title panel and fits the panel to it.
     void setTitle(int id);
     // Descriptive name: Returns the overlay picture with the index.
@@ -160,24 +170,42 @@ public:
     // Descriptive name: SSX 3 (descriptive), ui/uistate.h: takes one pad out of the mask.
     void clearCtrlBits(char bit);
 
-    /* 0x10 */ int Unknown10; // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
-    /* 0x14 */ cFE3DState* Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ int Unknown28;
-    /* 0x2C */ char Unknown2C;
-    /* 0x2D */ char Unknown2D;
-    /* 0x2E */ char Unknown2E;
-    /* 0x30 */ cFE3DWidget* Unknown30;
-    /* 0x34 */ cFE3DGroup* Unknown34;
-    /* 0x38 */ cFE3DWGroup* Unknown38;
-    /* 0x3C */ cFE3DMenu* Unknown3C;
-    /* 0x40 */ cFE3DWidget* Unknown40;
-    /* 0x44 */ cFE3DWidget* Unknown44;
-    /* 0x48 */ cFE3DMenu* Unknown48;
-    /* 0x4C */ cFE3DWidget* Unknown4C;
+    // Descriptive name: What the screen is doing: opening, open, closing or done.
+    /* 0x10 */ int Phase; // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
+    // Descriptive name: The screen that follows this one.
+    /* 0x14 */ cFE3DState* NextState;
+    // Descriptive name: Whether the options screen can be opened from here.
+    /* 0x18 */ int OptionsAllowed;
+    // Descriptive name: Whether the player can go back from here.
+    /* 0x1C */ int BackAllowed;
+    // Descriptive name: How the screen fades when the player goes back.
+    /* 0x20 */ int BackFade;
+    // Descriptive name: How the screen fades when the player goes on.
+    /* 0x24 */ int ForwardFade;
+    // Descriptive name: Whether a button skips the camera's move.
+    /* 0x28 */ int CameraSkippable;
+    // Descriptive name: The pad that controls the screen.
+    /* 0x2C */ char CurrentCtrl;
+    // Descriptive name: The pads that may control the screen, one bit each.
+    /* 0x2D */ char CtrlBits;
+    // Descriptive name: The number of the player the screen belongs to.
+    /* 0x2E */ char UserNum;
+    // Descriptive name: The widget that has the focus.
+    /* 0x30 */ cFE3DWidget* FocusedWidget;
+    // Descriptive name: The group all widgets of the screen are in.
+    /* 0x34 */ cFE3DGroup* RootGroup;
+    // Descriptive name: The panel the menu is in.
+    /* 0x38 */ cFE3DWGroup* MenuPanel;
+    // Descriptive name: The screen's menu.
+    /* 0x3C */ cFE3DMenu* Menu;
+    // Descriptive name: The panel the title is in.
+    /* 0x40 */ cFE3DWidget* TitlePanel;
+    // Descriptive name: The panel at the bottom with the help text and the buttons.
+    /* 0x44 */ cFE3DWidget* BottomPanel;
+    // Descriptive name: The menu of the button hints at the bottom.
+    /* 0x48 */ cFE3DMenu* Buttons;
+    // Descriptive name: The help text at the bottom.
+    /* 0x4C */ cFE3DWidget* HelpText;
     /* 0x50 */ int Unknown50;
 };
 

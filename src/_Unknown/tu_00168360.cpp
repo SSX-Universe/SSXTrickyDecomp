@@ -18,16 +18,16 @@ struct tAIUnknown37CD70 {
 #include "ui/overlaycolours.h"
 #include "realmem.h"
 
-cAIUnknown32ECF0 D_0032ECF0;
-tRaceLoadList D_0032EDC0;
+cRaceOpening gRaceOpening;
+tRaceLoadList gRaceLoadList;
 #endif
 
 #include "_Unknown/tu_00168360_data.inc"
 
-INCLUDE_ASM("_Unknown/tu_00168360", __16cAIUnknown32ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", __12cRaceOpening);
 #ifdef SKIP_ASM
-// Fills the table that finds the variants of a record in D_0032F468, and says which riders play its parts.
-cAIUnknown32ECF0::cAIUnknown32ECF0()
+// Fills the table that finds the variants of a record in kRaceVariantSequences, and says which riders play its parts.
+cRaceOpening::cRaceOpening()
 {
     reset();
     // The record of each variant.
@@ -130,31 +130,31 @@ cAIUnknown32ECF0::cAIUnknown32ECF0()
         }
         if (records[i] != record) {
             record = records[i];
-            D_003CC028[record].First = i;
-            D_003CC028[record].Count = 1;
-            D_003CC028[record].Riders[0] = riders[run][0];
-            D_003CC028[record].Riders[1] = riders[run][1];
-            D_003CC028[record].Riders[2] = riders[run][2];
-            D_003CC028[record].Riders[3] = riders[run][3];
-            D_003CC028[record].Riders[4] = riders[run][4];
-            D_003CC028[record].Riders[5] = riders[run][5];
+            gRaceRecordVariants[record].First = i;
+            gRaceRecordVariants[record].Count = 1;
+            gRaceRecordVariants[record].Riders[0] = riders[run][0];
+            gRaceRecordVariants[record].Riders[1] = riders[run][1];
+            gRaceRecordVariants[record].Riders[2] = riders[run][2];
+            gRaceRecordVariants[record].Riders[3] = riders[run][3];
+            gRaceRecordVariants[record].Riders[4] = riders[run][4];
+            gRaceRecordVariants[record].Riders[5] = riders[run][5];
         } else {
-            D_003CC028[record].Count++;
+            gRaceRecordVariants[record].Count++;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", _$_16cAIUnknown32ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", _$_12cRaceOpening);
 #ifdef SKIP_ASM
-cAIUnknown32ECF0::~cAIUnknown32ECF0()
+cRaceOpening::~cRaceOpening()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", reset__16cAIUnknown32ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", reset__12cRaceOpening);
 #ifdef SKIP_ASM
-void cAIUnknown32ECF0::reset()
+void cRaceOpening::reset()
 {
     for (int i = 0; i < 5; i++) {
         Others.Riders[i] = RIDER_COUNT;
@@ -174,21 +174,21 @@ INCLUDE_RODATA("_Unknown/tu_00168360", D_0037B260);
 
 INCLUDE_RODATA("_Unknown/tu_00168360", D_0037B2D8);
 
-INCLUDE_ASM("_Unknown/tu_00168360", func_00168720__16cAIUnknown32ECF0iiii);
+INCLUDE_ASM("_Unknown/tu_00168360", func_00168720__12cRaceOpeningiiii);
 #ifdef SKIP_ASM
-void cAIUnknown32ECF0::func_00168720(int rider, int course, int mode, int arg)
+void cRaceOpening::func_00168720(int rider, int course, int mode, int arg)
 {
     reset();
     Rider = rider;
-    chooseRecord(0, 9, D_0037B390, rider, course, mode, arg);
-    chooseRecord(1, 133, D_0037B400, rider, course, mode, arg);
-    chooseRecord(2, 159, D_0037BA40, rider, course, mode, arg);
+    chooseRecord(0, 9, kOpeningRules0, rider, course, mode, arg);
+    chooseRecord(1, 133, kOpeningRules1, rider, course, mode, arg);
+    chooseRecord(2, 159, kOpeningRules2, rider, course, mode, arg);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", getScore__16cAIUnknown32ECF0iiiiPC16tAIUnknown37B390);
+INCLUDE_ASM("_Unknown/tu_00168360", getScore__12cRaceOpeningiiiiPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
-int cAIUnknown32ECF0::getScore(int rider, int course, int mode, int arg, const tAIUnknown37B390* rule)
+int cRaceOpening::getScore(int rider, int course, int mode, int arg, const tRaceOpeningRule* rule)
 {
     int score = 0;
     if (rule->Rider != 12 && rule->Rider == rider) {
@@ -223,10 +223,10 @@ int cAIUnknown32ECF0::getScore(int rider, int course, int mode, int arg, const t
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", getScoreWithRivals__16cAIUnknown32ECF0iiiiPCiiPC16tAIUnknown37B390);
+INCLUDE_ASM("_Unknown/tu_00168360", getScoreWithRivals__12cRaceOpeningiiiiPCiiPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
-int cAIUnknown32ECF0::getScoreWithRivals(int rider, int course, int mode, int arg, const int* others, int count,
-                                    const tAIUnknown37B390* rule)
+int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int arg, const int* others, int count,
+                                    const tRaceOpeningRule* rule)
 {
     int score = getScore(rider, course, mode, arg, rule);
     if (score < 0) {
@@ -256,9 +256,9 @@ int cAIUnknown32ECF0::getScoreWithRivals(int rider, int course, int mode, int ar
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", takeRivals__16cAIUnknown32ECF0PC16tAIUnknown37B390);
+INCLUDE_ASM("_Unknown/tu_00168360", takeRivals__12cRaceOpeningPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
-void cAIUnknown32ECF0::takeRivals(const tAIUnknown37B390* rule)
+void cRaceOpening::takeRivals(const tRaceOpeningRule* rule)
 {
     for (int i = 0; i < 5; i++) {
         if (rule->Others[i] != 12) {
@@ -268,10 +268,10 @@ void cAIUnknown32ECF0::takeRivals(const tAIUnknown37B390* rule)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", chooseRecord__16cAIUnknown32ECF0iiPC16tAIUnknown37B390iiii);
+INCLUDE_ASM("_Unknown/tu_00168360", chooseRecord__12cRaceOpeningiiPC16tRaceOpeningRuleiiii);
 #ifdef SKIP_ASM
 // Picks one of the entries that fit the race best for the slot, and takes its other riders.
-void cAIUnknown32ECF0::chooseRecord(int slot, int count, const tAIUnknown37B390* rules, int rider, int course,
+void cRaceOpening::chooseRecord(int slot, int count, const tRaceOpeningRule* rules, int rider, int course,
                                      int mode, int arg)
 {
     int found[20];
@@ -288,7 +288,7 @@ void cAIUnknown32ECF0::chooseRecord(int slot, int count, const tAIUnknown37B390*
         }
     }
     if (foundCount > 0) {
-        const tAIUnknown37B390* rule = &rules[found[BXrand() % foundCount]];
+        const tRaceOpeningRule* rule = &rules[found[BXrand() % foundCount]];
         takeRivals(rule);
         Records[slot] = static_cast<tRaceRecord>(rule->Record);
         Views[slot] = static_cast<tRaceView>(rule->View);
@@ -296,24 +296,24 @@ void cAIUnknown32ECF0::chooseRecord(int slot, int count, const tAIUnknown37B390*
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", getRivals__16cAIUnknown32ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", getRivals__12cRaceOpening);
 #ifdef SKIP_ASM
-tRaceRivals* cAIUnknown32ECF0::getRivals()
+tRaceRivals* cRaceOpening::getRivals()
 {
     return &Others;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster);
+INCLUDE_ASM("_Unknown/tu_00168360", func_00168B88__12cRaceOpeningP11tRaceRoster);
 #ifdef SKIP_ASM
-void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
+void cRaceOpening::func_00168B88(tRaceRoster* roster)
 {
     bool present = true;
     for (int i = 0; i < 5 && present; i++) {
         if (Others.Riders[i] != 12) {
             present = false;
             for (int j = 0; j < roster->Count && !present; j++) {
-                present = roster->Entries[j].Unknown38 == Others.Riders[i];
+                present = roster->Entries[j].Rider == Others.Riders[i];
             }
         }
     }
@@ -329,15 +329,15 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
         if (roster->Entries[i].Unknown80 != 2 && special < 0) {
             special = i;
         }
-        if (roster->Entries[i].Unknown38 == Rider && entry < 0) {
+        if (roster->Entries[i].Rider == Rider && entry < 0) {
             entry = i;
         } else {
-            others[otherCount++] = roster->Entries[i].Unknown38;
+            others[otherCount++] = roster->Entries[i].Rider;
         }
-        if (roster->Entries[i].Unknown65 >= 0) {
+        if (roster->Entries[i].SlotId >= 0) {
             players++;
         }
-        if (roster->Entries[i].Unknown38 == Rider) {
+        if (roster->Entries[i].Rider == Rider) {
             same++;
         }
     }
@@ -347,47 +347,47 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
     int arg = roster->Unknown330 & 0xFFFF;
     if (special < 0 && same < 2) {
         if (!present) {
-            chooseRecordWithRivals(0, 9, D_0037B390, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
-            chooseRecordWithRivals(1, 133, D_0037B400, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(1, 133, kOpeningRules1, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
-            chooseRecordWithRivals(2, 159, D_0037BA40, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(2, 159, kOpeningRules2, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
         }
         if (players < 2) {
-            chooseRecordWithRivals(3, 63, D_0037C1B8, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(3, 63, kOpeningRules3, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
-            chooseRecordWithRivals(4, 52, D_0037C4B0, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(4, 52, kOpeningRules4, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
         }
         if (roster->Count >= 6) {
-            chooseRecordWithRivals(9, 1, D_0037CD60, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[4],
+            chooseRecordWithRivals(9, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg, &others[4],
                           1);
-            chooseRecordWithRivals(14, 133, D_0037C720, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[4],
+            chooseRecordWithRivals(14, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg, &others[4],
                           1);
         }
         if (roster->Count >= 5) {
-            chooseRecordWithRivals(8, 1, D_0037CD60, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[3],
+            chooseRecordWithRivals(8, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg, &others[3],
                           1);
-            chooseRecordWithRivals(13, 133, D_0037C720, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[3],
+            chooseRecordWithRivals(13, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg, &others[3],
                           1);
         }
         if (roster->Count >= 4) {
-            chooseRecordWithRivals(7, 1, D_0037CD60, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[2],
+            chooseRecordWithRivals(7, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg, &others[2],
                           1);
-            chooseRecordWithRivals(12, 133, D_0037C720, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[2],
+            chooseRecordWithRivals(12, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg, &others[2],
                           1);
         }
         if (roster->Count >= 3) {
-            chooseRecordWithRivals(6, 1, D_0037CD60, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[1],
+            chooseRecordWithRivals(6, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg, &others[1],
                           1);
-            chooseRecordWithRivals(11, 133, D_0037C720, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[1],
+            chooseRecordWithRivals(11, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg, &others[1],
                           1);
         }
         if (roster->Count >= 2) {
-            chooseRecordWithRivals(5, 1, D_0037CD60, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[0],
+            chooseRecordWithRivals(5, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg, &others[0],
                           1);
-            chooseRecordWithRivals(10, 133, D_0037C720, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[0],
+            chooseRecordWithRivals(10, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg, &others[0],
                           1);
         }
     } else {
@@ -395,11 +395,11 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
             Records[i] = RACERECORD_NONE;
             Views[i] = RACEVIEW_NONE;
         }
-        chooseRecordWithRivals(0, 9, D_0037B390, 12, roster->Unknown31C, roster->Unknown320, arg, others,
+        chooseRecordWithRivals(0, 9, kOpeningRules0, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
-        chooseRecordWithRivals(1, 133, D_0037B400, 12, roster->Unknown31C, roster->Unknown320, arg, others,
+        chooseRecordWithRivals(1, 133, kOpeningRules1, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
-        chooseRecordWithRivals(2, 159, D_0037BA40, 12, roster->Unknown31C, roster->Unknown320, arg, others,
+        chooseRecordWithRivals(2, 159, kOpeningRules2, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
     }
     roster->Unknown918 = entry;
@@ -408,10 +408,10 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", chooseRecordWithRivals__16cAIUnknown32ECF0iiPC16tAIUnknown37B390iiiiPCii);
+INCLUDE_ASM("_Unknown/tu_00168360", chooseRecordWithRivals__12cRaceOpeningiiPC16tRaceOpeningRuleiiiiPCii);
 #ifdef SKIP_ASM
 // As chooseRecord, with the other riders of the race among the conditions.
-void cAIUnknown32ECF0::chooseRecordWithRivals(int slot, int count, const tAIUnknown37B390* rules, int rider, int course,
+void cRaceOpening::chooseRecordWithRivals(int slot, int count, const tRaceOpeningRule* rules, int rider, int course,
                                      int mode, int arg, const int* others, int otherCount)
 {
     int found[20];
@@ -430,16 +430,16 @@ void cAIUnknown32ECF0::chooseRecordWithRivals(int slot, int count, const tAIUnkn
         }
     }
     if (foundCount > 0) {
-        const tAIUnknown37B390* rule = &rules[found[BXrand() % foundCount]];
+        const tRaceOpeningRule* rule = &rules[found[BXrand() % foundCount]];
         Records[slot] = static_cast<tRaceRecord>(rule->Record);
         Views[slot] = static_cast<tRaceView>(rule->View);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", setupRoster__16cAIUnknown32ECF0P16tAIUnknownRosteri);
+INCLUDE_ASM("_Unknown/tu_00168360", setupRoster__12cRaceOpeningP11tRaceRosteri);
 #ifdef SKIP_ASM
-void cAIUnknown32ECF0::setupRoster(tAIUnknownRoster* roster, int variant)
+void cRaceOpening::setupRoster(tRaceRoster* roster, int variant)
 {
     for (int i = 0; i < 15; i++) {
         roster->Modes[i].View = Views[i];
@@ -453,7 +453,7 @@ void cAIUnknown32ECF0::setupRoster(tAIUnknownRoster* roster, int variant)
                 }
             }
         } else {
-            tAIUnknown3CC028* record = &D_003CC028[Records[i]];
+            tAIUnknown3CC028* record = &gRaceRecordVariants[Records[i]];
             int choice = BXrand() % record->Count;
             int index = record->First + choice;
             if (variant >= 0) {
@@ -463,13 +463,13 @@ void cAIUnknown32ECF0::setupRoster(tAIUnknownRoster* roster, int variant)
             Variants[i] = choice;
             for (int j = 0; j < 6; j++) {
                 roster->Modes[i].Parts[j].Unknown0 = static_cast<tRacePerformer>(record->Riders[j]);
-                tRaceSequence sequence = static_cast<tRaceSequence>(D_0032F468[index][j]);
+                tRaceSequence sequence = static_cast<tRaceSequence>(kRaceVariantSequences[index][j]);
                 roster->Modes[i].Parts[j].Unknown4 = sequence;
                 for (int k = 0; k < 500; k++) {
-                    if (D_0037CD70[k].Id == sequence) {
-                        roster->Modes[i].Parts[j].Unknown8 = static_cast<tRaceAnimation>(D_0037CD70[k].Animation);
+                    if (kRaceSequenceAnims[k].Id == sequence) {
+                        roster->Modes[i].Parts[j].Unknown8 = static_cast<tRaceAnimation>(kRaceSequenceAnims[k].Animation);
                         for (int n = 0; n < 1; n++) {
-                            roster->Modes[i].Parts[j].UnknownC[n] = D_0037CD70[k].Others[n];
+                            roster->Modes[i].Parts[j].UnknownC[n] = kRaceSequenceAnims[k].Others[n];
                         }
                         break;
                     }
@@ -508,10 +508,10 @@ void tRaceLoadList::reset()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", setup__13tRaceLoadListP16tAIUnknownRoster);
+INCLUDE_ASM("_Unknown/tu_00168360", setup__13tRaceLoadListP11tRaceRoster);
 #ifdef SKIP_ASM
 // Takes the parts from the roster and lists the animations they need, each once.
-void tRaceLoadList::setup(tAIUnknownRoster* roster)
+void tRaceLoadList::setup(tRaceRoster* roster)
 {
     for (int i = 0; i < 15; i++) {
         for (int j = 0; j < 6; j++) {
@@ -576,9 +576,9 @@ void tRaceLoadList::setMode(int mode)
     Mode = static_cast<tRaceModeId>(mode);
     for (int i = 0; i < 6; i++) {
         if (Choices[mode][i].Unknown8 >= 0) {
-            cBoarder* rider = cAppMan::TheAppMan->Unknown730->getRider(0);
+            cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);
             animations[count] = Choices[mode][i].Unknown8;
-            lengths[count] = rider->Unknown46C0.getAnimMark(Choices[mode][i].Unknown4);
+            lengths[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Unknown4);
             if (lengths[count] >= 0) {
                 count++;
             }
@@ -621,7 +621,7 @@ INCLUDE_ASM("_Unknown/tu_00168360", getViewName__13tRaceLoadList);
 #ifdef SKIP_ASM
 const char* tRaceLoadList::getViewName()
 {
-    return D_0032F380[Modes[Mode].View];
+    return kRaceViewNames[Modes[Mode].View];
 }
 #endif
 
@@ -632,8 +632,8 @@ INCLUDE_ASM("_Unknown/tu_00168360", playSequence__13tRaceLoadListP8cBoarderi);
 static inline void resetSequences(cAIUnknown46C0* sequences)
 {
     sequences->Unknown014 = 0;
-    sequences->Unknown020 = minradian(0.0f);
-    sequences->Unknown018 = 1.0f;
+    sequences->HeadingOffset = minradian(0.0f);
+    sequences->FrameRateFactor = 1.0f;
 }
 
 // Starts the sequence of the mode's part with this animation on the rider.
@@ -642,18 +642,18 @@ void tRaceLoadList::playSequence(cBoarder* rider, int animation)
     for (int i = 0; i < 6; i++) {
         if (Choices[Mode][i].Unknown0 == animation) {
             if (Choices[Mode][i].Unknown8 >= 0) {
-                rider->Unknown46C0.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
+                rider->RiderAnim.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
             }
-            resetSequences(&rider->Unknown46C0);
-            rider->Unknown46C0.play(Choices[Mode][i].Unknown4, 0, 5);
+            resetSequences(&rider->RiderAnim);
+            rider->RiderAnim.play(Choices[Mode][i].Unknown4, 0, 5);
             break;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", _GLOBAL_$D$D_0032ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", _GLOBAL_$D$gRaceOpening);
 
-INCLUDE_ASM("_Unknown/tu_00168360", _GLOBAL_$I$D_0032ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", _GLOBAL_$I$gRaceOpening);
 
 INCLUDE_ASM("_Unknown/tu_00168360", func_00169DF8__FPv);

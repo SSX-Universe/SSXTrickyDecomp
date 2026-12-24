@@ -57,12 +57,12 @@ INCLUDE_ASM("fe/fe3danim", render__13cFE3DGeometryi);
 // Draws the instance with full ambient light. Unknown70 is added to the draw state's 0x0F meanwhile.
 void cFE3DGeometry::render(int value)
 {
-    if (Unknown0A0 && Unknown14) {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (Unknown0A0 && Visible) {
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(previous + Unknown70);
+        graphics->SetDrawLayer(previous + DrawLayer);
         tLightMats lights;
-        func_001CE278(&lights);
+        clearLightMats(&lights);
         t4Matrix transform = Unknown0A0->m_fmTransform;
         renderInstance(&gCourseData, Unknown0A0, &transform, &lights);
         graphics->SetDrawLayer(previous);
@@ -94,7 +94,7 @@ INCLUDE_ASM("fe/fe3danim", openMovie__18cFE3DMovieGeometryPCc);
 void cFE3DMovieGeometry::openMovie(const char* file)
 {
     if (Unknown0B0 < 0) {
-        cVideoStreamMan* movies = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124);
+        cVideoStreamMan* movies = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams);
         Unknown0B0 = movies->OpenFile(file, 0x80, 0x80, 1, 0xF);
     }
 }
@@ -105,7 +105,7 @@ INCLUDE_ASM("fe/fe3danim", closeMovie__18cFE3DMovieGeometry);
 void cFE3DMovieGeometry::closeMovie()
 {
     if (Unknown0B0 >= 0) {
-        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->releaseStream(Unknown0B0);
+        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Unknown0B0);
         Unknown0B0 = -1;
     }
 }
@@ -116,18 +116,18 @@ INCLUDE_ASM("fe/fe3danim", render__18cFE3DMovieGeometryi);
 // Draws the instance with the movie's current picture as its material; without a movie, as a plain geometry.
 void cFE3DMovieGeometry::render(int value)
 {
-    if (Unknown0A0 && Unknown14) {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (Unknown0A0 && Visible) {
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(previous + Unknown70);
+        graphics->SetDrawLayer(previous + DrawLayer);
         if (Unknown0B0 >= 0) {
-            int material = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->func_002001C8(Unknown0B0);
+            int material = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Unknown0B0);
             graphics->SetBlendMode(3);
             tLightMats lights;
             t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
             t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
             t4Vector colour(0.0f, 0.0f, 0.0f, 0.0f);
-            func_001CE140(&lights, &ambient, &direction, &colour, &direction, &colour, &direction, &colour);
+            setLightMats(&lights, &ambient, &direction, &colour, &direction, &colour, &direction, &colour);
             graphics->RenderModel(Unknown0A0->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
                                   Unknown0A0->m_fmTransform, &lights.Matrix0, 0, 0);
         } else {
@@ -142,7 +142,7 @@ INCLUDE_ASM("fe/fe3danim", updateStep__9cFE3DAnim);
 #ifdef SKIP_ASM
 void cFE3DAnim::updateStep()
 {
-    Unknown0A8 = 1.0f / (Unknown0A4 * 60.0f * 60.0f);
+    Unknown0A8 = 1.0f / (Duration * 60.0f * 60.0f);
 }
 #endif
 
@@ -150,7 +150,7 @@ INCLUDE_ASM("fe/fe3danim", update__9cFE3DAnim);
 #ifdef SKIP_ASM
 void cFE3DAnim::update()
 {
-    Unknown0A0 = Unknown0A0 + Unknown0A8;
+    Progress = Progress + Unknown0A8;
 }
 #endif
 
@@ -208,7 +208,7 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
 
 void cFE3DAnimRotate::render(int value)
 {
-    if (Unknown0AC == 0) {
+    if (Target == 0) {
         t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
         t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
         rotate(copy, axis, Unknown0B0.Vector.X);
@@ -234,12 +234,12 @@ inline t3Vector unknownDelta(const t3Vector& from, const t3Vector& to, float fra
 void cFE3DAnimRotate::update()
 {
     cFE3DAnim::update();
-    t3Vector value = unknownDelta(Unknown0B0, Unknown0BC, Unknown0A0);
+    t3Vector value = unknownDelta(Unknown0B0, Unknown0BC, Progress);
     value += Unknown0B0;
-    if (Unknown0AC) {
-        Unknown0AC->Unknown90 = value;
+    if (Target) {
+        Target->Rotation = value;
     } else {
-        Unknown90 = value;
+        Rotation = value;
     }
 }
 #endif
@@ -248,7 +248,7 @@ INCLUDE_ASM("fe/fe3danim", render__18cFE3DAnimTranslatei);
 #ifdef SKIP_ASM
 void cFE3DAnimTranslate::render(int value)
 {
-    if (Unknown0AC == 0) {
+    if (Target == 0) {
         t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
         copy.translate(Unknown0B0);
         *reinterpret_cast<t4Matrix*>(value) = copy;
@@ -259,19 +259,19 @@ void cFE3DAnimTranslate::render(int value)
 INCLUDE_ASM("fe/fe3danim", __11cFE3DCamera);
 #ifdef SKIP_ASM
 cFE3DCamera::cFE3DCamera()
-    : Unknown0A0(EA::Math::kPi / 4.0f),
-      Unknown0A4(20.0f),
-      Unknown0A8(20000.0f)
+    : FieldOfView(EA::Math::kPi / 4.0f),
+      NearPlane(20.0f),
+      FarPlane(20000.0f)
 {
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC14cAIUnknownView);
+INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC11cRenderView);
 #ifdef SKIP_ASM
-void cFE3DCamera::drawWorld(const cAIUnknownView* view)
+void cFE3DCamera::drawWorld(const cRenderView* view)
 {
-    func_00260278(&gCourseData, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);
-    func_00260458(&gCourseData, view, Unknown0A8);
+    listGroupsNear(&gCourseData, view, static_cast<int>(FarPlane - 1.0f) / 10000 + 1);
+    clipGroups(&gCourseData, view, FarPlane);
 }
 #endif
 
@@ -279,23 +279,23 @@ INCLUDE_ASM("fe/fe3danim", render__11cFE3DCamerai);
 #ifdef SKIP_ASM
 void cFE3DCamera::render(int value)
 {
-    if (Unknown14) {
+    if (Visible) {
         t4Matrix view = t4Matrix::Identity;
         view.Rows[1].Vector.Y = 0.0f;
         view.Rows[2].Vector.Y = 1.0f;
         view.Rows[1].Vector.Z = 1.0f;
         view.Rows[2].Vector.Z = 0.0f;
         t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
-        rotate(view, axis, Unknown90.Vector.X - 3.14159265f / 2.0f);
+        rotate(view, axis, Rotation.Vector.X - 3.14159265f / 2.0f);
         setVector(axis, 0.0f, 0.0f, 1.0f, 0.0f);
-        rotate(view, axis, Unknown90.Vector.Z);
+        rotate(view, axis, Rotation.Vector.Z);
         setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
-        rotate(view, axis, Unknown90.Vector.Y);
-        view.translate(Unknown80);
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-        graphics->SetViewportPerspective(Unknown0A0, Unknown0A4, Unknown0A8);
+        rotate(view, axis, Rotation.Vector.Y);
+        view.translate(Position);
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        graphics->SetViewportPerspective(FieldOfView, NearPlane, FarPlane);
         graphics->SetView(view);
-        drawWorld(reinterpret_cast<cAIUnknownView*>(&Unknown80));
+        drawWorld(reinterpret_cast<cRenderView*>(&Position));
     }
 }
 #endif
@@ -304,8 +304,8 @@ INCLUDE_ASM("fe/fe3danim", __19cFE3DCameraScripted);
 #ifdef SKIP_ASM
 cFE3DCameraScripted::cFE3DCameraScripted()
     : Unknown0B0(0),
-      Unknown0B4(0x9A),
-      Unknown0B8(0)
+      Script(0x9A),
+      Finished(0)
 {
     tCameraNodeData data;
     data.Name = "fecam_modeSelectIntroShape";
@@ -341,7 +341,7 @@ INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraScriptedi);
 // Places the view where the script's current frame has the camera.
 void cFE3DCameraScripted::render(int value)
 {
-    if (Unknown14) {
+    if (Visible) {
         const cCamAnimFrame& frame = Unknown0B0->Frame;
         t4Matrix view = t4Matrix::Identity;
         view.Rows[1].Vector.Y = 0.0f;
@@ -371,13 +371,13 @@ void cFE3DCameraScripted::render(int value)
         setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
         rotate(view, axis, angles.Vector.Y);
         view.translate(position);
-        Unknown90 = angles;
-        Unknown0A0 = fov;
-        Unknown80 = position;
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-        graphics->SetViewportPerspective(fov, Unknown0A4, Unknown0A8);
+        Rotation = angles;
+        FieldOfView = fov;
+        Position = position;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        graphics->SetViewportPerspective(fov, NearPlane, FarPlane);
         graphics->SetView(view);
-        drawWorld(reinterpret_cast<cAIUnknownView*>(&eye));
+        drawWorld(reinterpret_cast<cRenderView*>(&eye));
     }
 }
 #endif
@@ -387,7 +387,7 @@ INCLUDE_ASM("fe/fe3danim", update__19cFE3DCameraScripted);
 void cFE3DCameraScripted::update()
 {
     updateActivity();
-    Unknown0B8 = Unknown0B0->Finished;
+    Finished = Unknown0B0->Finished;
 }
 #endif
 
@@ -399,15 +399,15 @@ void cFE3DCameraScripted::startScript(int index)
     data.Name = kFrontEndCameraScripts[index].Name;
     data.Reverse = kFrontEndCameraScripts[index].Unknown10;
     data.Speed = kFrontEndCameraScripts[index].Unknown0C;
-    if (Unknown0B4 != index) {
+    if (Script != index) {
         data.Start = kFrontEndCameraScripts[index].Unknown04;
         data.End = kFrontEndCameraScripts[index].Unknown08;
         if (Unknown0B0) {
             delete Unknown0B0;
         }
         Unknown0B0 = new ("camnode", 0x40000000) cCameraNode(3, &data);
-        Unknown0B0->func_00148350(&data);
-        Unknown0B4 = index;
+        Unknown0B0->startAnimation(&data);
+        Script = index;
     }
 }
 #endif
@@ -435,7 +435,7 @@ INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::render(int value)
 {
-    if (Unknown14 != 0) {
+    if (Visible != 0) {
         Current->render(value);
     }
 }
@@ -806,9 +806,9 @@ void cFE3DCameraCombined::func_0026B9F0(char index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026BB38__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", moveForBoard__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::func_0026BB38(int flag)
+void cFE3DCameraCombined::moveForBoard(int flag)
 {
     if (flag == 0) {
         switch (Unknown184) {
@@ -892,9 +892,9 @@ void cFE3DCameraCombined::func_0026BB38(int flag)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026BCB8__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", moveForBody__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::func_0026BCB8(int flag)
+void cFE3DCameraCombined::moveForBody(int flag)
 {
     if (flag == 0) {
         switch (Unknown184) {
@@ -978,15 +978,15 @@ void cFE3DCameraCombined::func_0026BCB8(int flag)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026BE38__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", goToPlace__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-int cFE3DCameraCombined::func_0026BE38(int value)
+int cFE3DCameraCombined::goToPlace(int value)
 {
     if (Unknown180 == value) {
         return 0;
     }
     int previous = Unknown180;
-    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int result = 0;
     switch (value) {
     case 1:
@@ -1036,21 +1036,21 @@ int cFE3DCameraCombined::func_0026BE38(int value)
         case 1:
         case 3:
         case 4:
-            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
+            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
                 startScript(0xE);
             } else {
                 startScript(0xB);
             }
             break;
         case 0:
-            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
+            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
                 startScript(0xD);
             } else {
                 startScript(0xA);
             }
             break;
         case 2:
-            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
+            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
                 startScript(0xC);
             } else {
                 startScript(9);

@@ -57,7 +57,7 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
 1. **Check the piece.** `asm/data/<unit>.data.s` has its labels and bytes; a label's address up to the next is its
    size. Compare with the types the `.cpp` and headers declare. A piece moves only as a whole, so give up on it if:
    - it starts or ends inside an object (a label of another unit's array, such as `D_00337FF8`, which is
-     `D_00337FE8.Unknown10`);
+     `gShapeRenderer.Unknown10`);
    - a type in it has a constructor (`t4Vector`, `cRandom`, `cBxCamera`: an initialiser would need code);
    - it holds function-local statics of a function that is still asm.
 2. **Define it** at the end of the file, after the last function. GCC names a file's static initialiser
@@ -74,7 +74,7 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
 5. **Labels inside an object** that asm still uses need the object's size in `config/us/symbol_addrs.txt`
    (`gMemCardIconSys = 0x00346010; // size:0x3C4`), so that splat writes them as `object + offset`. Add only the sizes
    that are needed, and relink: `gRiderSequenceInfo`, which needed none, made another unit's `.rodata` come out 0x18
-   bytes short. If C++ of other units names such labels too (`D_0032DE8C` in `D_0032B390`), list every label at its address
+   bytes short. If C++ of other units names such labels too (`D_0032DE8C` in `gGameData`), list every label at its address
    in `symbol_addrs.txt` instead of the size: with the size the names exist nowhere (`tools/check_callees.py` fails), and
    with only some of them listed splat doesn't write the others as `object + offset` and the link fails.
 6. **Check.** `./configure.py -c && ninja` must end with `out/SLUS_203.26: OK`. If it doesn't, compare where
@@ -106,7 +106,7 @@ Things the second round (2026-12-24) added to the steps:
   unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
   piece is whole. `gTextCursorVisible` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
-  can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
+  can't start an object's `.data` and belongs to the piece of `gShapeRenderer`, which has a constructor.
 - **A label inside an object** must not be a variable in another unit's C++ (`tools/check_callees.py` finds it): name the element.
   `lib/spch/spchsamp` calls `gExtVecs[2]`, which was `D_00348E00`. When the link reports such a label as undefined, the object
   needs its `size:` in `symbol_addrs.txt`.
@@ -139,7 +139,7 @@ Not moved yet, and why:
 values of local arrays and structs, vtables) only exist in `obj/current`. SSX 3 is the same: `INCLUDE_RODATA` supplies
 them until the unit links its compiled object (stage B, `config/linked_cxx.txt`). So a unit whose functions all match
 still keeps them in asm. Several of the biggest `INCLUDE_RODATA` symbols are of this kind: the local arrays of
-`cPrewindControl::playPrewindAnim` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cAIUnknown32ECF0`'s
+`cPrewindControl::playPrewindAnim` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cRaceOpening`'s
 constructor (`D_0037AB50`).
 
 **What can.** A named `const` table, one the C++ declares `extern` and reads. Define it outside `SKIP_ASM`, in place
@@ -283,5 +283,5 @@ data_reloc_check.py does.
 
 - **The remaining pieces** above.
 - **`.sbss`/`.bss`** stay unsplit. Every variable is defined in C++ in the end.
-- **More tables in unnamed `.rodata` pieces** (`D_0037ED20`-`D_0037ED28`, `D_0039E468`): find the owner first.
+- **More tables in unnamed `.rodata` pieces** (`kNumRaceVenues`-`kNumVenues`, `kAnimIDInvalid`): find the owner first.
 - **Data bar.** `tools/matching_report.py` counts the bytes of owned `.data`/`.rodata`/`.sdata` entries.

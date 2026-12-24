@@ -76,10 +76,10 @@ float cInput::readAxis(int index)
         value = -((flags & 0x71C7) ? Pad->Unknown14 : Pad->Unknown18);
     }
     if (value == 0.0f && (flags & 0x3F)) {
-        value = -((flags & 0x71C7) ? Pad->Unknown1C : Pad->Unknown20);
+        value = -((flags & 0x71C7) ? Pad->LeftStickX : Pad->LeftStickY);
     }
     if (value == 0.0f && (flags & 0xFC0)) {
-        value = -((flags & 0x71C7) ? Pad->Unknown24 : Pad->Unknown28);
+        value = -((flags & 0x71C7) ? Pad->RightStickX : Pad->RightStickY);
     }
     if (((flags & 0x12492) && value < 0.0f) || ((flags & 0x24924) && value > 0.0f)
         || 0.38046828f > EA::Math::fAbs(value)) {
@@ -91,9 +91,9 @@ float cInput::readAxis(int index)
 }
 #endif
 
-INCLUDE_ASM("input/input", loadFile__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", loadFile__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::loadFile(int index)
+int cPadConfigParser::loadFile(int index)
 {
     char path[0x50];
     sprintf(path, "data/config/btnmap%d.dat", index);
@@ -104,7 +104,7 @@ int cInputParserUnknown::loadFile(int index)
     if (!text) {
         return 0;
     }
-    int size = func_002CD9B0(text);
+    int size = MEM_size(text);
     Text = text;
     Remaining = size;
     parse();
@@ -113,9 +113,9 @@ int cInputParserUnknown::loadFile(int index)
 }
 #endif
 
-INCLUDE_ASM("input/input", parse__19cInputParserUnknown);
+INCLUDE_ASM("input/input", parse__16cPadConfigParser);
 #ifdef SKIP_ASM
-void cInputParserUnknown::parse()
+void cPadConfigParser::parse()
 {
     char first[0x50];
     char second[0x50];
@@ -126,7 +126,7 @@ void cInputParserUnknown::parse()
     if (findEntry("IS_BOOL")) {
         while (!isAtEnd() && skipSpace()) {
             if (sscanf(Text, format, first, second) == 2) {
-                func_00179FB0(first, second);
+                addBool(first, second);
             }
             if (!nextLine()) {
                 break;
@@ -136,7 +136,7 @@ void cInputParserUnknown::parse()
     if (findEntry("IS_BOOLGRAB")) {
         while (!isAtEnd() && skipSpace()) {
             if (sscanf(Text, format, first, second) == 2) {
-                func_0017A038(first, second);
+                addBoolGrab(first, second);
             }
             if (!nextLine()) {
                 break;
@@ -156,10 +156,10 @@ void cInputParserUnknown::parse()
 }
 #endif
 
-INCLUDE_ASM("input/input", findEntry__19cInputParserUnknownPCc);
+INCLUDE_ASM("input/input", findEntry__16cPadConfigParserPCc);
 #ifdef SKIP_ASM
 // Skips ahead to the entry called name and past its '{'; whether it was found.
-int cInputParserUnknown::findEntry(const char* name)
+int cPadConfigParser::findEntry(const char* name)
 {
     do {
         if (!skipSpace()) {
@@ -181,11 +181,11 @@ int cInputParserUnknown::findEntry(const char* name)
 }
 #endif
 
-INCLUDE_ASM("input/input", parseButtons__19cInputParserUnknownPCc);
+INCLUDE_ASM("input/input", parseButtons__16cPadConfigParserPCc);
 #ifdef SKIP_ASM
 // Turns a list of button names (separated by blanks, tabs or '|') into the mask of those buttons; stops at the
 // first name it doesn't know.
-int cInputParserUnknown::parseButtons(const char* names)
+int cPadConfigParser::parseButtons(const char* names)
 {
     int mask = 0;
     while (*names != 0) {
@@ -212,9 +212,9 @@ int cInputParserUnknown::parseButtons(const char* names)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_00179FB0__19cInputParserUnknownPCcT1);
+INCLUDE_ASM("input/input", addBool__16cPadConfigParserPCcT1);
 #ifdef SKIP_ASM
-void cInputParserUnknown::func_00179FB0(const char* first, const char* second)
+void cPadConfigParser::addBool(const char* first, const char* second)
 {
     A[NumA].First = parseButtons(first);
     A[NumA].Second = parseButtons(second);
@@ -222,25 +222,25 @@ void cInputParserUnknown::func_00179FB0(const char* first, const char* second)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A018__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolFirst__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A018(int index)
+int cPadConfigParser::getBoolFirst(int index)
 {
     return A[index].First;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A028__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolSecond__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A028(int index)
+int cPadConfigParser::getBoolSecond(int index)
 {
     return A[index].Second;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A038__19cInputParserUnknownPCcT1);
+INCLUDE_ASM("input/input", addBoolGrab__16cPadConfigParserPCcT1);
 #ifdef SKIP_ASM
-void cInputParserUnknown::func_0017A038(const char* first, const char* second)
+void cPadConfigParser::addBoolGrab(const char* first, const char* second)
 {
     B[NumB].First = parseButtons(first);
     B[NumB].Second = parseButtons(second);
@@ -248,51 +248,51 @@ void cInputParserUnknown::func_0017A038(const char* first, const char* second)
 }
 #endif
 
-INCLUDE_ASM("input/input", addAnalog__19cInputParserUnknownPCcT1);
+INCLUDE_ASM("input/input", addAnalog__16cPadConfigParserPCcT1);
 #ifdef SKIP_ASM
-void cInputParserUnknown::addAnalog(const char* first, const char* second)
+void cPadConfigParser::addAnalog(const char* first, const char* second)
 {
     C[NumC].First = parseButtons(first);
     C[NumC++].Second = parseButtons(second) != 0;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A108__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getAnalogFirst__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A108(int index)
+int cPadConfigParser::getAnalogFirst(int index)
 {
     return C[index].First;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A118__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getAnalogSecond__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A118(int index)
+int cPadConfigParser::getAnalogSecond(int index)
 {
     return C[index].Second;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A128__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolGrabFirst__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A128(int index)
+int cPadConfigParser::getBoolGrabFirst(int index)
 {
     return B[index].First;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A138__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolGrabSecond__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A138(int index)
+int cPadConfigParser::getBoolGrabSecond(int index)
 {
     return B[index].Second;
 }
 #endif
 
-INCLUDE_ASM("input/input", skipSpace__19cInputParserUnknown);
+INCLUDE_ASM("input/input", skipSpace__16cPadConfigParser);
 #ifdef SKIP_ASM
 // Skips the white space at the read position; whether any text is left.
-int cInputParserUnknown::skipSpace()
+int cPadConfigParser::skipSpace()
 {
     if (Remaining <= 0) {
         return 0;
@@ -399,10 +399,10 @@ INCLUDE_RODATA("input/input", D_00385738);
 
 INCLUDE_RODATA("input/input", D_00385740);
 
-INCLUDE_ASM("input/input", isAtEnd__19cInputParserUnknown);
+INCLUDE_ASM("input/input", isAtEnd__16cPadConfigParser);
 #ifdef SKIP_ASM
 // Whether the text is at the end of an entry ("};") or has run out; moves past the "};".
-int cInputParserUnknown::isAtEnd()
+int cPadConfigParser::isAtEnd()
 {
     if (Remaining <= 0) {
         return 0;
@@ -417,10 +417,10 @@ int cInputParserUnknown::isAtEnd()
 }
 #endif
 
-INCLUDE_ASM("input/input", nextLine__19cInputParserUnknown);
+INCLUDE_ASM("input/input", nextLine__16cPadConfigParser);
 #ifdef SKIP_ASM
 // Moves to the start of the next line; whether any text is left.
-int cInputParserUnknown::nextLine()
+int cPadConfigParser::nextLine()
 {
     if (Remaining <= 0) {
         return 0;

@@ -25,13 +25,16 @@ extern cRandom AIrandom; // SSX 3's AIrandom
 
 void BXsrand(unsigned int seed);
 unsigned int BXrand();
-void func_0023D4C8(unsigned int seed); // seeds the AI stream
-unsigned int func_0023D4D8(); // SSX 3's _AIrand
+// Descriptive name: seeds the AI's random numbers.
+void seedAIRandom(unsigned int seed); // seeds the AI stream
+unsigned int _AIrand(); // SSX 3's _AIrand
 float AIfrand(float lo, float hi);
 float AIrangernd(float c, float r);
 // Save the AI stream's state to a replay frame and restore it.
-void func_0023D5B0(cBxReplayFrame* data);
-void func_0023D5C0(cBxReplayFrame* data);
+// Descriptive name: saves the state of the AI's random numbers to a replay frame.
+void saveAIRandom(cBxReplayFrame* data);
+// Descriptive name: takes the state of the AI's random numbers from a replay frame.
+void restoreAIRandom(cBxReplayFrame* data);
 
 // A random float in [0, range), from the mantissa of a BXrand value (as in SSX 3's bx/bxutil.h).
 inline float frand(float range)

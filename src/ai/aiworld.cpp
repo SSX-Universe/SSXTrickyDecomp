@@ -92,16 +92,16 @@ void cAIWorld::update()
 {
     gCourseData.FwdDiffCache.ageHits();
     int i;
-    for (i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
-        cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->updateGridCell();
+    for (i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
+        cAppMan::TheAppMan->Game->AI->Boarders[i]->updateGridCell();
     }
-    int count = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88;
+    int count = cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated;
     int useCamera = 0;
     for (i = 0; i < count; i++) {
-        if (cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown42C != cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown16C) {
+        if (cAppMan::TheAppMan->Game->AI->Boarders[i]->PrevGridCell != cAppMan::TheAppMan->Game->AI->Boarders[i]->GridCell) {
             break;
         }
-        if (cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState < 2) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState < 2) {
             useCamera = 1;
             break;
         }
@@ -109,10 +109,10 @@ void cAIWorld::update()
     if (i < count) {
         ageEntries();
         for (i = 0; i < count; i++) {
-            func_001160F8(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Position);
+            requestCellsAround(cAppMan::TheAppMan->Game->AI->Boarders[i]->Position);
         }
         if (useCamera) {
-            func_001160F8(t4Vector(cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getSharedShot()->Unknown00, 1.0f));
+            requestCellsAround(t4Vector(cAppMan::TheAppMan->Game->Views[0].Camera->getSharedShot()->Position, 1.0f));
         }
         func_001162F8();
     }
@@ -124,11 +124,11 @@ INCLUDE_ASM("ai/aiworld", resetObjects__FP8cAIWorld);
 void resetObjects(cAIWorld* world)
 {
     int i = 0;
-    if (i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88) {
+    if (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
         do {
-            cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown42C = -1;
+            cAppMan::TheAppMan->Game->AI->Boarders[i]->PrevGridCell = -1;
             i++;
-        } while (i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88);
+        } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
     }
     int count = gCourseData.Resolver.RefMan.Header->Count;
     for (int j = 0; j < count; j++) {
@@ -145,9 +145,9 @@ void resetObjects(cAIWorld* world)
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
+INCLUDE_ASM("ai/aiworld", requestCellsAround__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
-void cAIWorld::func_001160F8(const t4vect& position)
+void cAIWorld::requestCellsAround(const t4vect& position)
 {
     int minX;
     int minY;
@@ -187,10 +187,10 @@ void cAIWorld::func_001162F8()
         n--;
         if (object) {
             if (e->Flag) {
-                func_0025FED0(&gCourseData.Resolver.RefMan, object);
+                activateGroup(&gCourseData.Resolver.RefMan, object);
                 e->Flag = 0;
             } else if (e->Count <= 0) {
-                func_00260108(&gCourseData.Resolver.RefMan, object);
+                deactivateGroup(&gCourseData.Resolver.RefMan, object);
                 e->Object = 0;
                 *slot = -1;
             }
@@ -212,7 +212,7 @@ void cAIWorld::dropAll()
         void* object = e->Object;
         n--;
         if (object) {
-            func_00260108(&gCourseData.Resolver.RefMan, object);
+            deactivateGroup(&gCourseData.Resolver.RefMan, object);
             e->Object = 0;
             *slot = -1;
         }
@@ -276,7 +276,7 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
             void* object = getObject(man, id);
             entry->Object = object;
             entry->Count = 1;
-            func_00260060(&man, object);
+            markGroupActive(&man, object);
             entry->Flag = 0;
         } else {
             entry->Object = 0;

@@ -165,10 +165,10 @@ int cPathSys::getNearTrackPaths(const t4vect& position, cEventPath** paths, int 
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_001982D0__8cPathSysP6t4vectf);
+INCLUDE_ASM("path/pathsys", findTrackPathAt__8cPathSysP6t4vectf);
 #ifdef SKIP_ASM
 // The first event path that reaches a distance from the end of the course, with its position there, or 0.
-cEventPath* cPathSys::func_001982D0(t4vect* position, float distance)
+cEventPath* cPathSys::findTrackPathAt(t4vect* position, float distance)
 {
     float left = Unknown10->BaseDistanceLeft;
     if (distance > left) {

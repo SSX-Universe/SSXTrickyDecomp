@@ -15,35 +15,36 @@ struct tParticleTexture {
     /* 0x0 */ char Name[8];
     /* 0x8 */ eGMTexLockType LockType;
 };
-extern tParticleTexture D_0033EDF0[38];
+// Descriptive name: The names of the particles' textures.
+extern tParticleTexture kParticleTextures[38];
 
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cUnknown1CAEF8);
+INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cEffectsLoader);
 #ifdef SKIP_ASM
-cUnknown1CAEF8::cUnknown1CAEF8()
+cEffectsLoader::cEffectsLoader()
 {
     void* file = REAL__loadfileadr_("data/textures/particle.ssh", 0x10);
     for (int i = 0; i < 38; i++) {
-        const SHAPE* shape = SHAPE_locatez(file, D_0033EDF0[i].Name);
+        const SHAPE* shape = SHAPE_locatez(file, kParticleTextures[i].Name);
         if (shape == 0) {
             Textures[i] = 0;
         } else {
-            Textures[i] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, D_0033EDF0[i].Name, D_0033EDF0[i].LockType);
+            Textures[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, kParticleTextures[i].Name, kParticleTextures[i].LockType);
         }
     }
     REAL__MEM_free(file);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001CAEF8", _GLOBAL_$I$__14cUnknown1CAEF8);
+INCLUDE_ASM("_Unknown/tu_001CAEF8", _GLOBAL_$I$__14cEffectsLoader);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tParticleTexture D_0033EDF0[38] = {
+tParticleTexture kParticleTextures[38] = {
     { "part", GM_TEXTYPE_DYNAMIC },
     { "snfl", GM_TEXTYPE_DYNAMIC },
     { "clod", GM_TEXTYPE_DYNAMIC },

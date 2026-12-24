@@ -123,7 +123,7 @@ void cWorldTriggerInstance::Update()
             int status = -1;
             m_bCrowdTrigger = false;
             if (bank == 6) {
-                cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
+                cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
                 if (rider != gpBXAudio->GetFocusRider(-1)) {
                     Reset();
                     return;
@@ -136,7 +136,7 @@ void cWorldTriggerInstance::Update()
                     Reset();
                     return;
                 }
-                status = gpBXAudio->func_0021A548(m_iSwapBank);
+                status = gpBXAudio->LoadAmbienceBank(m_iSwapBank);
             }
             if (!gWorldTriggerManager->AfterCollisionTrigger(m_eAudioTrigger) ||
                 gWorldTriggerManager->ObjectHit(m_iObjectRef)) {
@@ -264,21 +264,21 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         __builtin_strcpy(path, "|data\\audio\\Truckidle.bnk");
         break;
     case 0x66: {
-        cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
+        cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
         int index;
         if (rider == gpBXAudio->GetFocusRider(-1)) {
-            if (rider->Unknown110 < 2) {
+            if (rider->RaceRanking < 2) {
                 index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
                 if (index < gWorldTriggerManager->NumCharChantBanks) {
-                    libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
+                    libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Entry->Rider][index]);
                 } else {
                     return false;
                 }
-            } else if (rider->Unknown110 < 4) {
+            } else if (rider->RaceRanking < 4) {
                 if (static_cast<int>((gpBXAudio->SndRand() & 0x7FFF) * 101 / 0x7FFF) < 50) {
                     index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
                     if (index < gWorldTriggerManager->NumCharChantBanks) {
-                        libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
+                        libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Entry->Rider][index]);
                     } else {
                         return false;
                     }

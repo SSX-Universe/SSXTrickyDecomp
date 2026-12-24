@@ -77,6 +77,7 @@ public:
     /* 0x10 */ float Unknown10; // the depth it draws at
 };
 
-extern cUnknown337FE8 D_00337FE8;
+// Descriptive name: Draws lines, rectangles and triangles in one colour.
+extern cUnknown337FE8 gShapeRenderer;
 
 #endif /* RENDER_UNKNOWN337FE8_H */

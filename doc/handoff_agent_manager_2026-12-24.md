@@ -19,8 +19,8 @@ and doc/data_sections.md, which stay the reference.
 
 | Area | Who | State |
 |---|---|---|
-| ui/overlayman cRaceResultsOverlay Partials (renderFront, func_001AF950, func_001B0BB8, func_001B0188); fe/fe3dstates_* `onCreateScreen` of CharacterSelect and CustomBoard | decomp worker 12 | Wound down, merged. CharacterSelect 88.4% → 92.5% (block-scoped size vector; `UnknownE8 = rank` before the string id). The rest unchanged. Leads: retail forms the roster address (`D_0032B390+0x27DC`) again at each use where ours keeps it in a saved register; `getRoster()`/`getResults()` everywhere was mixed (+0.2/−0.2/−2.4%), reverted; block-scoped `t4Vector`s may help other widget builders. |
-| `func_00180B58__FP5cGame` (_Unknown/tu_0017E0F8, 98.1%) | decomp worker 13, done | Renaming `gpBXAudio` to `gBXAudio` matches it but drops `restart__5cGame` to 98.4%. Needs both fixed together. |
+| ui/overlayman cRaceResultsOverlay Partials (renderFront, func_001AF950, func_001B0BB8, func_001B0188); fe/fe3dstates_* `onCreateScreen` of CharacterSelect and CustomBoard | decomp worker 12 | Wound down, merged. CharacterSelect 88.4% → 92.5% (block-scoped size vector; `UnknownE8 = rank` before the string id). The rest unchanged. Leads: retail forms the roster address (`gGameData+0x27DC`) again at each use where ours keeps it in a saved register; `getRoster()`/`getResults()` everywhere was mixed (+0.2/−0.2/−2.4%), reverted; block-scoped `t4Vector`s may help other widget builders. |
+| `restartRace__FP5cGame` (_Unknown/tu_0017E0F8, 98.1%) | decomp worker 13, done | Renaming `gpBXAudio` to `gBXAudio` matches it but drops `restart__5cGame` to 98.4%. Needs both fixed together. |
 | `drawTrickMenu` (main/lessonman, 99.9%) | decomp worker 13, done | Needs GCC's GCSE hash table at 355+ buckets (351 now); `cc1plus -dG` shows it. |
 | `cFE3DStateTrickBook::onCreateScreen` | worker 11, done | 99.3%: a float kept in a saved register differs in the five-trick loop. |
 | Stage B | stage B worker, done | See below. Next steps are open for anyone. |

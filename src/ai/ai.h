@@ -52,7 +52,7 @@ class tSequenceAnim;
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
 class cBoarder;
-class tAIUnknownEntry;
+class tRosterEntry;
 #include "replay/replay.h"
 
 class cBxCamera; // camera/bxcamera.h
@@ -70,11 +70,13 @@ class cBoarderHandler;
 void resetHandlerEffects(cBoarderHandler* object);
 // Descriptive name: the camera of a view, 0 if there is no such view.
 cBxCamera* getCamera(int id);
-void func_00180B58(cGame* game);
+// Descriptive name: starts the race again: views, replay, lesson, riders.
+void restartRace(cGame* game);
 
 // Unnamed globals the AI code reads.
 void debug_printf(const char* format, ...); // the game's own printf
-extern tRaceLoadList D_0032EDC0;
+// Descriptive name: What a race has to load: animations, sounds and views.
+extern tRaceLoadList gRaceLoadList;
 extern int D_0032E5EC;
 
 #include "ai/aimanager.h"

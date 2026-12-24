@@ -45,9 +45,9 @@ void cResetWaitControl::loseFocus(int next)
 {
     cBoarder* rider = this;
     rider->Unknown448 = 1.0f;
-    rider->Unknown44C = 0.0f;
-    if (rider->Unknown38 >= 0) {
-        cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0xC, rider->Unknown38);
+    rider->FadeAlpha = 0.0f;
+    if (rider->ViewIndex >= 0) {
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(0xC, rider->ViewIndex);
     }
 }
 #endif
@@ -69,27 +69,27 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     float level = (0.5f - cResetWaitControlState::Unknown08) * 2.0f;
     Unknown448 = bracket(0.0f, level, 1.0f);
     if (cResetWaitControlState::Unknown08 > 0.2f) {
-        if (Unknown38 >= 0) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(0xC, Unknown38);
+        if (ViewIndex >= 0) {
+            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(0xC, ViewIndex);
         }
         float alpha = 1.0f - (0.5f - cResetWaitControlState::Unknown08) / 0.3f;
-        Unknown44C = bracket(0.0f, alpha, 1.0f);
+        FadeAlpha = bracket(0.0f, alpha, 1.0f);
     }
     if (cResetWaitControlState::Unknown08 > 0.8f) {
-        cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
-        if (replay && replay->isPlayback() && D_00337770 == Unknown460) {
+        cReplay* replay = cAppMan::TheAppMan->Game->Replay;
+        if (replay && replay->isPlayback() && D_00337770 == AIIndex) {
             if (D_003368B0.func_00175E50() || D_003368B0.Unknown03C) {
                 D_003368B0.stopScript(1);
             }
-            if (cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->func_00175E50() || cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->Unknown03C) {
-                cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->stopScript(1);
+            if (cAppMan::TheAppMan->Game->Views[0].Camera->func_00175E50() || cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
+                cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }
         func_00118C08(Unknown10);
         putAtPath(Unknown0C, 0);
     }
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->AutoReplay) {
-        Unknown44C = 0.0f;
+    if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->AutoReplay) {
+        FadeAlpha = 0.0f;
     }
 }
 #endif

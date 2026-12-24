@@ -32,7 +32,8 @@ struct tHUDTable {
 };
 // Descriptive name: The places of the HUD's parts, one table for each layout.
 extern tHUDTable gHUDLayouts[];
-extern int D_003381E4; // the layout in use
+// Descriptive name: The layout of the HUD in use.
+extern int gHUDLayout; // the layout in use
 
 // How one number of the HUD is drawn: gHUDNumberScales has 14 of them. Descriptive name.
 struct tHUDScale {
@@ -101,22 +102,25 @@ public:
 
     // Descriptive name: Finds the markers of the track.
     void findTrackMarkers();
-    bool func_001A1E50(float position, int type); // whether a marker of this type is within 500 units
+    // Descriptive name: whether a marker of this type is within 500 units of a position.
+    bool hasMarkerNear(float position, int type); // whether a marker of this type is within 500 units
     void func_001A1EB0();
     // Descriptive name: Draws the pictures of a player's display.
     void drawPictures(int index, float top, float left, float width, float height); // draws one view's shapes
     // Descriptive name: Draws the text of a player's display.
     void drawText(int index, float top, float left, float width, float height); // draws one view's texts
-    void func_001A6860(int index); // picks the layout for one of the views
-    float func_001A68F8(float time, float scale); // a bounce that dies out
+    // Descriptive name: picks the layout for one of the views.
+    void selectLayout(int index); // picks the layout for one of the views
+    // Descriptive name: an offset that swings and dies out.
+    float getBounceOffset(float time, float scale); // a bounce that dies out
 
     // GCC writes the class's inline functions after the unit's static initialiser, the last one declared first.
     // Descriptive name: Returns where a part of the display is drawn.
-    tHUDEntry* getEntry(int index) { return &gHUDLayouts[D_003381E4].Entries[index]; }
+    tHUDEntry* getEntry(int index) { return &gHUDLayouts[gHUDLayout].Entries[index]; }
     // Descriptive name: Returns the layout of the display.
-    int getLayout() { return D_003381E4; }
+    int getLayout() { return gHUDLayout; }
     // Descriptive name: Sets the layout of the display.
-    void setLayout(int index) { D_003381E4 = index; }
+    void setLayout(int index) { gHUDLayout = index; }
 
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];

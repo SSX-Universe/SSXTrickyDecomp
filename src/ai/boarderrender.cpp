@@ -151,8 +151,8 @@ INCLUDE_ASM("ai/boarderrender", addTrail__21cAIUnknown3E0PartA320P8cBoarderRC8t4
 void cAIUnknown3E0PartA320::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a,
                                           const t4Vector& b)
 {
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[boarder->SurfaceType];
-    if (boarder->Unknown2E0 == tUnknown2E0_2 || surface->Unknown58 < 0.02f || b.Vector.Z < 0.3f) {
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+    if (boarder->HitType == tUnknown2E0_2 || surface->Unknown58 < 0.02f || b.Vector.Z < 0.3f) {
         return;
     }
     float distance = ~(position - LastPosition);
@@ -185,8 +185,8 @@ INCLUDE_ASM("ai/boarderrender", addLanding__21cAIUnknown3E0PartA320P8cBoarderf);
 // Throws up a strip from a landing.
 void cAIUnknown3E0PartA320::addLanding(cBoarder* boarder, float amount)
 {
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[boarder->SurfaceType];
-    if (boarder->Unknown2E0 == tUnknown2E0_2 || surface->Unknown58 < 0.02f) {
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+    if (boarder->HitType == tUnknown2E0_2 || surface->Unknown58 < 0.02f) {
         return;
     }
     float speed = amount * -0.28114587f;
@@ -208,7 +208,7 @@ void cAIUnknown3E0PartA320::addLanding(cBoarder* boarder, float amount)
     strip.Unknown3B4 = 25;
     strip.Unknown3B8 = 0.0f;
     strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
-    strip.Unknown320 = boarder->Unknown2D0 + 3.0f * boarder->GroundNormal;
+    strip.Unknown320 = boarder->SurfacePos + 3.0f * boarder->GroundNormal;
     strip.Unknown330 = throwVelocity(flat, boarder->GroundNormal);
     shapeArch(strip, speed, boarder->GroundNormal, up, side, bracket(0.2f, ~flat / ~boarder->Velocity, 0.8f), surface->Unknown58 * 0.8f, 0.4f);
 }
@@ -221,8 +221,8 @@ void cAIUnknown3E0PartA320::update(cBoarder* boarder)
 {
     Unknown0010 *= 0.6666666f;
     float lean = EA::Math::fAbs(boarder->Brake.X); // named: the match needs it
-    if (boarder->Unknown2E0 != tUnknown2E0_2 && lean > 0.7f && boarder->Unknown424 == MS_Ground) {
-        const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[boarder->SurfaceType];
+    if (boarder->HitType != tUnknown2E0_2 && lean > 0.7f && boarder->MotionState == MS_Ground) {
+        const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
         if (NextStripTime <= 0.0f || surface->Unknown58 < 0.02f) {
             float speed = ~boarder->Velocity * 0.5396713f;
             if (speed > 71.93751f) {
@@ -236,7 +236,7 @@ void cAIUnknown3E0PartA320::update(cBoarder* boarder)
                 tBoardSprayStrip& strip = Unknown0020[NewestStrip];
                 const t4Vector& normal = boarder->GroundNormal;
                 t4Vector flat = boarder->Velocity - normal * (boarder->Velocity * normal);
-                t4Vector across = getRow(boarder->Unknown4A60, 0);
+                t4Vector across = getRow(boarder->BoardMatrix, 0);
                 across = !(across - (across * normal) * normal);
                 t4Vector forward = !flat;
                 t4Vector side = forward % normal;
@@ -247,7 +247,7 @@ void cAIUnknown3E0PartA320::update(cBoarder* boarder)
                 strip.Unknown3B4 = 12;
                 strip.Unknown3BC = (speed * (0.8f / kStripMaxSpeed) + 0.2f) * kStripLife;
                 strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
-                strip.Unknown320 = boarder->Unknown2D0;
+                strip.Unknown320 = boarder->SurfacePos;
                 strip.Unknown330 = flat;
                 shapeFan(strip, speed, normal, forward, side, across, 80.0f, surface->Unknown58 * 0.4f, 0.4f);
                 NextStripTime += (1.0f - speed * (0.6f / kStripMaxSpeed)) * 0.25f + frand(0.0f, 0.08f);
@@ -307,12 +307,12 @@ static inline int brightChannel(float value)
 void cAIUnknown3E0PartA320::render()
 {
     if (NumStrips != 0) {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(0, 0, 0.08f);
         graphics->SetBlendMode(3);
         graphics->SetAlphaSort(2, 0);
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[3], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
         graphics->SetTextureClamp(0, 0);
         for (int i = 0; i < NumStrips; i++) {
             tBoardSprayStrip& strip = Unknown0020[(NewestStrip + i) % 5];
@@ -402,7 +402,7 @@ void cAIUnknown3E0Part99B0::addTrail(cBoarder* boarder, const t4Vector& position
                                          const t4Vector& b)
 {
     Unknown0970.addTrail(boarder, position, a, b);
-    if (boarder->Unknown2E0 != tUnknown2E0_2) {
+    if (boarder->HitType != tUnknown2E0_2) {
         if (Unknown0968 < 0.7f) {
             addParticle(boarder->Unknown5AE0->Unknown470, position, b, a, 0.1f);
         }
@@ -423,7 +423,7 @@ static inline int clampInt(int x, int lo, int hi)
 void cAIUnknown3E0Part99B0::addLanding(cBoarder* boarder, float speed)
 {
     Unknown0970.addLanding(boarder, speed);
-    if (boarder->Unknown2E0 == tUnknown2E0_2) {
+    if (boarder->HitType == tUnknown2E0_2) {
         return;
     }
     const tBoarderRenderVector& light = boarder->Unknown5AE0->Unknown470;
@@ -477,14 +477,14 @@ void cAIUnknown3E0Part99B0::update(cBoarder* boarder)
 {
     Unknown0970.update(boarder);
     float speed = ~boarder->Velocity; // the rider's speed; named: the match needs it
-    if (boarder->Unknown2E0 != tUnknown2E0_2 && fabsf(boarder->Brake.X) > 0.7f &&
-        boarder->Unknown424 == MS_Ground && speed > 277.77777f) {
+    if (boarder->HitType != tUnknown2E0_2 && fabsf(boarder->Brake.X) > 0.7f &&
+        boarder->MotionState == MS_Ground && speed > 277.77777f) {
         Unknown096C = minFloat(Unknown096C + 0.05f, 1.0f);
     }
     if (Unknown096C > 0.0f) {
         float amount = Unknown096C * 0.1f; // how much is thrown up
         if (Unknown0968 < amount + 0.5f) {
-            addParticle(boarder->Unknown5AE0->Unknown470, boarder->Unknown2D0, boarder->GroundNormal,
+            addParticle(boarder->Unknown5AE0->Unknown470, boarder->SurfacePos, boarder->GroundNormal,
                           boarder->Velocity, amount * 0.5f);
         }
         Unknown096C -= 1.0f / 60.0f;
@@ -508,14 +508,14 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part99B0);
 void cAIUnknown3E0Part99B0::render()
 {
     Unknown0970.render();
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetBlendMode(5);
     graphics->SetAlphaSort(2, 0);
     for (int i = 0; i < Unknown0960; i++) {
         tBoardSprayParticle99B0& particle = Unknown0000[(Unknown0964 + i) % 30];
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[particle.Unknown44 + 24], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Unknown44 + 24], 0);
         float size;
         if (particle.Unknown40 < 0.2f) {
             particle.Unknown20.Values[0] = particle.Unknown40 * particle.Unknown48 / 0.2f;
@@ -576,11 +576,11 @@ void cAIUnknown3E0Part0::update(cBoarder* boarder)
             break;
         }
     }
-    if (boarder->Unknown2E0 == tUnknown2E0_2 || boarder->Unknown424 != MS_Ground) {
+    if (boarder->HitType == tUnknown2E0_2 || boarder->MotionState != MS_Ground) {
         return;
     }
     int surface = boarder->SurfaceType;
-    t4Vector position = getRow(boarder->Unknown4A60, 3);
+    t4Vector position = getRow(boarder->BoardMatrix, 3);
     bool isPowder = surface == 3 || surface == 4;
     if (!isPowder && !(EA::Math::fAbs(boarder->Lean.X) > 0.2f)) {
         return;
@@ -600,7 +600,7 @@ void cAIUnknown3E0Part0::update(cBoarder* boarder)
         int flipY = BXrand() & 1;
         particle.Unknown00 = 0.0f;
         particle.Unknown20 = position;
-        particle.Unknown30 = boarder->Unknown1A0;
+        particle.Unknown30 = boarder->Up;
         particle.Unknown04[0] = t2Vector(flipX, flipY);
         particle.Unknown04[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
         particle.Unknown40 = BXrand() & 3;
@@ -622,7 +622,7 @@ INCLUDE_ASM("ai/boarderrender", render__18cAIUnknown3E0Part0);
 #ifdef SKIP_ASM
 void cAIUnknown3E0Part0::render()
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetBlendMode(5);
@@ -632,7 +632,7 @@ void cAIUnknown3E0Part0::render()
         if (particle.Unknown00 > particle.Unknown5C) {
             continue;
         }
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[particle.Unknown40 + 24], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Unknown40 + 24], 0);
         float size = particle.getSize();
         if (particle.Unknown00 < particle.Unknown58) {
             particle.Unknown48.Values[0] = particle.Unknown44 * particle.Unknown00 / particle.Unknown58;
@@ -695,15 +695,15 @@ void cAIUnknown3E0PartB600::update(cBoarder* boarder)
     greyOut(Unknown0040, 0.5f);
     Unknown0040.Values[0] = 0.0f;
     clampColour(Unknown0040, 0.0f, 0.7f);
-    if (boarder->Unknown424 == MS_Ground) {
-        Unknown0000 = boarder->Unknown2D0;
+    if (boarder->MotionState == MS_Ground) {
+        Unknown0000 = boarder->SurfacePos;
     } else {
         Unknown0000 = boarder->Position;
     }
     Unknown0010 = !(boarder->Velocity - (boarder->Velocity * boarder->GroundNormal) * boarder->GroundNormal);
     Unknown0020 = Unknown0010 % boarder->GroundNormal;
     Unknown0030 = boarder->GroundNormal;
-    if (boarder->Unknown2E0 == tUnknown2E0_2 || boarder->Unknown424 != MS_Ground ||
+    if (boarder->HitType == tUnknown2E0_2 || boarder->MotionState != MS_Ground ||
         (boarder->SurfaceType != 3 && boarder->SurfaceType != 4)) {
         return;
     }
@@ -739,7 +739,7 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0PartB600);
 #ifdef SKIP_ASM
 void cAIUnknown3E0PartB600::render()
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetBlendMode(5);
@@ -749,7 +749,7 @@ void cAIUnknown3E0PartB600::render()
         if (particle.Unknown00 > particle.Unknown28) {
             continue;
         }
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[particle.Unknown1C + 24], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Unknown1C + 24], 0);
         float size = particle.getSize();
         if (particle.Unknown00 < particle.Unknown24) {
             Unknown0040.Values[0] = particle.Unknown20 * particle.Unknown00 / particle.Unknown24;
@@ -821,24 +821,24 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
     }
     float lean = boarder->Lean.X;
     lean *= 1.0f - EA::Math::fAbs(boarder->Brake.X);
-    if (boarder->Unknown1B4) {
+    if (boarder->IsRidingFakie) {
         lean = -lean;
     }
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[boarder->SurfaceType];
-    const t4Vector& axis = boarder->Unknown4A60.getXAxis();
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+    const t4Vector& axis = boarder->BoardMatrix.getXAxis();
     t4Vector edge = !((axis % boarder->GroundNormal) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->GroundNormal);
-    t4Vector position = boarder->Unknown2D0;
+    t4Vector position = boarder->SurfacePos;
     float push = surface->Unknown60 * ~boarder->Velocity * lean;
     float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f : surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
     if (Unknown0000) {
         if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
             Unknown0000 = false;
-            placeNewest(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Velocity,
+            placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity,
                           Unknown0030 * Unknown0034 + Unknown0034, 0.0f);
         } else {
             Unknown0034 = push * (1.0f / 30.0f) + Unknown0034 * (29.0f / 30.0f);
             Unknown0040 = !(edge * (1.0f / 6.0f) + (5.0f / 6.0f) * Unknown0040);
-            if (boarder->Unknown424 != MS_Ground || boarder->Unknown2E0 == tUnknown2E0_2) {
+            if (boarder->MotionState != MS_Ground || boarder->HitType == tUnknown2E0_2) {
                 amount = 0.0f;
             }
             Unknown0038 = amount * (1.0f / 3.0f) + Unknown0038 * 0.6666666f;
@@ -847,22 +847,22 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
                     addParticle(boarder->Unknown5AE0->Unknown470, false);
                     Unknown0010 = position;
                 }
-                placeNewest(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Velocity, Unknown0034, Unknown0038);
+                placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, Unknown0038);
             } else {
                 Unknown0000 = false;
-                placeNewest(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Velocity, Unknown0034, 0.0f);
+                placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, 0.0f);
             }
         }
-    } else if (boarder->Unknown424 == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->Unknown2E0 != tUnknown2E0_2) {
+    } else if (boarder->MotionState == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->HitType != tUnknown2E0_2) {
         Unknown0040 = edge;
         Unknown0034 = 0.0f;
         Unknown0038 = amount;
         Unknown0004 = 0;
         addParticle(boarder->Unknown5AE0->Unknown470, true);
-        placeNewest(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Velocity, Unknown0034, 0.0f);
+        placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, 0.0f);
         Unknown0010 = position;
         addParticle(boarder->Unknown5AE0->Unknown470, false);
-        placeNewest(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Velocity, Unknown0034, Unknown0038);
+        placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, Unknown0038);
         Unknown0000 = true;
     }
 }
@@ -919,8 +919,8 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part1C20);
 void cAIUnknown3E0Part1C20::render()
 {
     if (Unknown0050 != 0) {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[3], 0);
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
         graphics->SetTextureClamp(0, 0);
         graphics->SetBlendMode(5);
         graphics->SetDepthMask(1);
@@ -1035,7 +1035,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
         Unknown0040[(Unknown0004 + i) % 40].Unknown000.step(1.0f / 60.0f);
     }
 
-    const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
+    const t4Matrix& matrix = boarder->BoardMatrix; // the board's frame
     t4Vector forward = matrix.getYAxis();
     t4Vector up = matrix.getZAxis();
     t4Vector side = matrix.getXAxis();
@@ -1055,7 +1055,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
     float speed = ~boarder->Velocity;
     float rate = 0.0f; // particles a second
 
-    if (boarder->Unknown424 == MS_Ground && boarder->Unknown2E0 != tUnknown2E0_2) {
+    if (boarder->MotionState == MS_Ground && boarder->HitType != tUnknown2E0_2) {
         if (boarder->SurfaceType == 9 || boarder->SurfaceType == 13 || boarder->SurfaceType == 18 ||
             boarder->SurfaceType == 19) {
             throwing = boarder->Velocity;
@@ -1066,7 +1066,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             throwing = boarder->Velocity;
             rate = speed * 0.006f;
             float lean = boarder->Lean.X; // which way and how far the board is leaning
-            if (boarder->Unknown1B4) {
+            if (boarder->IsRidingFakie) {
                 lean = -lean;
             }
             Unknown0008 = 0;
@@ -1087,7 +1087,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             throwing -= (along * 0.5f) * side;
             sideSpeed = along;
             forwardSpeed = 0.0f;
-            const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[boarder->SurfaceType];
+            const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
             rate *= surface->Unknown34;
             minSize = surface->Unknown38 * 0.8f;
             maxSize = surface->Unknown38 * 1.2f;
@@ -1099,7 +1099,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             lighten = surface->Unknown4C;
             blend = static_cast<tBoardSprayBlend>(surface->Unknown54);
         }
-    } else if (boarder->Unknown424 == MS_Air) {
+    } else if (boarder->MotionState == MS_Air) {
         if (Unknown0008 == 0) {
             Unknown000C = 70.0f;
         } else if (Unknown000C > 10.0f) {
@@ -1110,7 +1110,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
         rate = Unknown000C * (share > 1.0f ? 1.0f : share);
         throwing = boarder->Velocity;
         texture = 13;
-    } else if (boarder->Unknown424 == MS_Railslide) {
+    } else if (boarder->MotionState == MS_Railslide) {
         Unknown0008 = 0;
         if (boarder->SurfaceType == 13 || boarder->SurfaceType == 18 || boarder->SurfaceType == 19) {
             rate = 0.0f;
@@ -1131,10 +1131,10 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
         }
         int index = (Unknown0004 + Unknown0000++) % 40;
         t4Vector position;
-        if (boarder->Unknown424 != MS_Ground) {
+        if (boarder->MotionState != MS_Ground) {
             position = matrix.Rows[3];
         } else {
-            position = boarder->Unknown2D0;
+            position = boarder->SurfacePos;
         }
         tBoarderRenderVector colour = boarder->Unknown5AE0->Unknown470;
         greyOut(colour, grey);
@@ -1157,7 +1157,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
         Unknown0040[index].Unknown000.stopMotion();
         Unknown0040[index].Unknown000.setColour(start, end, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 0.0f, 0.0f), maxLife);
         Unknown0040[index].Unknown000.setTime(0.0f);
-        Unknown0040[index].Unknown140 = cAppMan::TheAppMan->Unknown30->Textures[texture];
+        Unknown0040[index].Unknown140 = cAppMan::TheAppMan->EffectsLoader->Textures[texture];
         Unknown0040[index].Unknown144 = blend;
     }
 
@@ -1174,11 +1174,11 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
         boarder->Unknown5AE0->Unknown00C.clear();
     }
 
-    int onRail = boarder->Unknown424 == MS_Railslide; // whether the sparks come off a rail
-    if ((boarder->Unknown424 == MS_Ground || onRail) &&
+    int onRail = boarder->MotionState == MS_Railslide; // whether the sparks come off a rail
+    if ((boarder->MotionState == MS_Ground || onRail) &&
         (boarder->SurfaceType == 13 || boarder->SurfaceType == 18 || boarder->SurfaceType == 19 ||
          boarder->SurfaceType == 9)) {
-        t4Vector position = boarder->Unknown2D0 + 0.02f * boarder->Velocity;
+        t4Vector position = boarder->SurfacePos + 0.02f * boarder->Velocity;
         if (onRail) {
             position += 0.02f * boarder->Velocity;
         }
@@ -1208,20 +1208,20 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             Unknown0040[index].Unknown000.randomize();
             Unknown0040[index].Unknown000.setSize(0.75f, 1.25f);
             Unknown0040[index].Unknown000.setLife(0.1f, sparkLife);
-            if (boarder->Unknown424 == MS_Railslide) {
+            if (boarder->MotionState == MS_Railslide) {
                 Unknown0040[index].Unknown000.setLine(position, Unknown0010);
             } else {
                 Unknown0040[index].Unknown000.setPlane(position, up * 15.0f, side * 90.0f);
             }
-            Unknown0040[index].Unknown000.setVelocity((spread * 0.05f) * boarder->Unknown1A0 + (spread * -0.1f) * boarder->Unknown180,
-                                upSpread * boarder->Unknown190, (spread * 0.2f) * boarder->Unknown180,
-                                (spread * 0.2f) * boarder->Unknown1A0);
+            Unknown0040[index].Unknown000.setVelocity((spread * 0.05f) * boarder->Up + (spread * -0.1f) * boarder->Forward,
+                                upSpread * boarder->Side, (spread * 0.2f) * boarder->Forward,
+                                (spread * 0.2f) * boarder->Up);
             Unknown0040[index].Unknown000.stopMotion();
             Unknown0040[index].Unknown000.setColour(t4Vector(200.0f, 90.0f, 0.0f, 80.0f), t4Vector(200.0f, 90.0f, 90.0f, 0.0f),
                               t4Vector(0.0f, 50.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 50.0f, 0.0f), sparkLife);
             Unknown0040[index].Unknown000.setTime(0.03f);
             Unknown0040[index].Unknown144 = tBoardSprayBlend_5;
-            Unknown0040[index].Unknown140 = cAppMan::TheAppMan->Unknown30->Textures[0];
+            Unknown0040[index].Unknown140 = cAppMan::TheAppMan->EffectsLoader->Textures[0];
         }
         Unknown0010 = position;
     } else {
@@ -1237,7 +1237,7 @@ INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part4B60);
 #ifdef SKIP_ASM
 void cAIUnknown3E0Part4B60::render()
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetAlphaSort(2, 0);
@@ -1256,17 +1256,17 @@ void cAIUnknown3E0Part4B60::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", __21cAIUnknown3E0Part8020);
+INCLUDE_ASM("ai/boarderrender", __15cBoardTrailRing);
 #ifdef SKIP_ASM
-cAIUnknown3E0Part8020::cAIUnknown3E0Part8020()
+cBoardTrailRing::cBoardTrailRing()
 {
     reset();
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", reset__21cAIUnknown3E0Part8020);
+INCLUDE_ASM("ai/boarderrender", reset__15cBoardTrailRing);
 #ifdef SKIP_ASM
-void cAIUnknown3E0Part8020::reset()
+void cBoardTrailRing::reset()
 {
     LightSide = 0.0f;
     NumRecords = 0;
@@ -1284,7 +1284,7 @@ void cAIUnknown3E0Part8020::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", getLight__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector);
+INCLUDE_ASM("ai/boarderrender", getLight__15cBoardTrailRingP15cBoarderHandlerRC8t4Vector);
 #ifdef SKIP_ASM
 // The three below have descriptive names. They are inferred: with the members read in place the loop runs over the
 // directions instead of the colours (83.9%).
@@ -1296,18 +1296,18 @@ static inline float brightness(const tBoarderRenderVector& colour)
 // The colour of one of the rider's three lights,
 static inline const tBoarderRenderVector& lightColour(const cBoarderHandler* handler, int light)
 {
-    return handler->Unknown410[light];
+    return handler->LightColours[light];
 }
 // and where it comes from.
 static inline const t4Vector& lightDirection(const cBoarderHandler* handler, int light)
 {
-    return reinterpret_cast<const t4Vector&>(handler->Unknown440[light]);
+    return reinterpret_cast<const t4Vector&>(handler->LightDirections[light]);
 }
 
 // How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
-float cAIUnknown3E0Part8020::getLight(cBoarderHandler* handler, const t4Vector& direction)
+float cBoardTrailRing::getLight(cBoarderHandler* handler, const t4Vector& direction)
 {
-    float total = brightness(handler->Unknown400);
+    float total = brightness(handler->Ambient);
     for (int i = 0; i < 3; i++) {
         float facing = direction * lightDirection(handler, i);
         if (facing > 0.0f) {
@@ -1320,7 +1320,7 @@ float cAIUnknown3E0Part8020::getLight(cBoarderHandler* handler, const t4Vector& 
 
 #ifdef SKIP_ASM
 // Fills the light matrices from seven vectors (render/lightman).
-void func_001CE140(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
+void setLightMats(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
                    const t4Vector* e, const t4Vector* f, const t4Vector* g);
 
 // Descriptive helper: a vector against the matrix's rows, one component each (in line in render).
@@ -1348,9 +1348,9 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
 static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
 
 // The object at 0x3E4 of cBoarderRender (unnamed; its allocation is called "PlayerIndicator").
-class cAIUnknown3E4 {
+class cPlayerIndicator {
 public:
-    cAIUnknown3E4();
+    cPlayerIndicator();
     // Descriptive name: sets the sizes of the indicator and clears its points.
     void init();
     // Descriptive name: puts the indicator above the rider's head and pulses its middle rows.
@@ -1372,8 +1372,8 @@ public:
     /* 0x254 */ tBoarderValue Unknown254;
 };
 
-struct tAIUnknown3E8Entry {
-    tAIUnknown3E8Entry() {}
+struct tVisualAngerEntry {
+    tVisualAngerEntry() {}
 
     /* 0x00 */ float Unknown00; // from the count below: up to 1 at 60, up to 2 at 81, over 2 above
     /* 0x04 */ char Unknown04[0xC];
@@ -1403,9 +1403,9 @@ static inline t4Vector blend(const t4Vector& a, const t4Vector& b, float amount)
 }
 
 // The object at 0x3E8 of cBoarderRender (unnamed; its allocation is called "VisualAnger").
-class cAIUnknown3E8 {
+class cVisualAnger {
 public:
-    cAIUnknown3E8();
+    cVisualAnger();
     // Descriptive name: works out what the display above another rider shows, for each player.
     void update(cBoarder* boarder);
     // Descriptive name: draws the display above the rider for the player whose view this is.
@@ -1433,7 +1433,7 @@ public:
     /* 0x030 */ t4Vector Unknown030;
     /* 0x040 */ int Unknown040;
     /* 0x044 */ char Unknown044[0xC];
-    /* 0x050 */ tAIUnknown3E8Entry Unknown050[2];
+    /* 0x050 */ tVisualAngerEntry Unknown050[2];
 };
 
 #include "ui/overlaycolours.h"
@@ -1443,9 +1443,9 @@ static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
 
 INCLUDE_RODATA("ai/boarderrender", D_00369A50);
 
-INCLUDE_ASM("ai/boarderrender", update__21cAIUnknown3E0Part8020P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__15cBoardTrailRingP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive names, from update. The match needs along, clamp and cAIUnknown3E0Part8020::fadeEnd in line: retail
+// Descriptive names, from update. The match needs along, clamp and cBoardTrailRing::fadeEnd in line: retail
 // takes the addresses and constants again at each of them, and written in place GCC keeps them in registers.
 // The part of a vector along a unit vector.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
@@ -1464,13 +1464,13 @@ static inline float clamp(float x, float low, float high)
 }
 
 // A place 10 units over the ground under the rider.
-static inline t4Vector above(cBoarder* boarder) { return boarder->Unknown2D0 + 10.0f * boarder->GroundNormal; }
+static inline t4Vector above(cBoarder* boarder) { return boarder->SurfacePos + 10.0f * boarder->GroundNormal; }
 
 // t4vect::operator-() const in the PSP build.
 static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 
 // Makes the trail of the board: a new record when the rider has moved or turned far enough.
-void cAIUnknown3E0Part8020::update(cBoarder* boarder)
+void cBoardTrailRing::update(cBoarder* boarder)
 {
     float textureScale = 0.0f;
     bool isMade;
@@ -1508,10 +1508,10 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
         isMade = false;
         break;
     }
-    if (boarder->Unknown424 != 2 && boarder->Unknown424 != 5 && boarder->Unknown424 != 6) {
+    if (boarder->MotionState != 2 && boarder->MotionState != 5 && boarder->MotionState != 6) {
         isMade = false;
     }
-    if (boarder->Unknown2E0 == 2 || boarder->Unknown2E0 == 3) {
+    if (boarder->HitType == 2 || boarder->HitType == 3) {
         isMade = false;
     }
     if (!isMade) {
@@ -1543,13 +1543,13 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
     t4Vector leftFront;
     t4Vector leftBack;
     t4Vector rightBack;
-    if (boarder->Unknown424 == 2) {
+    if (boarder->MotionState == 2) {
         rightFront = boarder->Unknown5760.Rows[0];
         leftFront = boarder->Unknown5760.Rows[1];
         leftBack = boarder->Unknown5760.Rows[2];
         rightBack = boarder->Unknown5760.Rows[3];
     } else {
-        const t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+        const t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
         rightFront = bones[12].getOffset();
         leftFront = bones[8].getOffset();
         leftBack = boarder->Unknown5760.Rows[0];
@@ -1578,7 +1578,7 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
     }
 
     t4Vector move;
-    move = boarder->Unknown2D0 - LastPosition;
+    move = boarder->SurfacePos - LastPosition;
     float distance = ~move;
     if (distance != 0.0f) {
         move /= distance;
@@ -1596,7 +1596,7 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
         (speed > 138.88889f && (EA::Math::fAbs(width - LastWidth) > 10.0799465f || move * LastDirection < 0.99604887f))) {
         t4Vector offset = half(width, side);
         t4Vector centre = above(boarder);
-        LastPosition = boarder->Unknown2D0;
+        LastPosition = boarder->SurfacePos;
         LastDirection = move;
         LastWidth = width;
         Records[NextRecord].Left = centre + offset;
@@ -1646,7 +1646,7 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
         if (index < 0) {
             index += 100;
         }
-        tAIUnknownTrail& last = Records[index];
+        tBoardTrailRecord& last = Records[index];
         t4Vector step = Current.Left - last.Left;
         if (step * boarder->Velocity < 0.0f) {
             Current.Left = last.Left;
@@ -1660,15 +1660,15 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part8020);
+INCLUDE_ASM("ai/boarderrender", render__15cBoardTrailRing);
 #ifdef SKIP_ASM
-void cAIUnknown3E0Part8020::render()
+void cBoardTrailRing::render()
 {
     if (NumRecords >= 2) {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(2);
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[23], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[23], 0);
         graphics->SetPixelTest(0, 0, 0.08f);
         graphics->SetDepthMask(1);
         graphics->SetAlphaSort(2, 0);
@@ -1687,12 +1687,12 @@ void cAIUnknown3E0Part8020::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", renderSide__21cAIUnknown3E0Part8020i);
+INCLUDE_ASM("ai/boarderrender", renderSide__15cBoardTrailRingi);
 #ifdef SKIP_ASM
 // Draws one side of the trail as strips; the texture's narrow end is at the fainter edge.
-void cAIUnknown3E0Part8020::renderSide(int side)
+void cBoardTrailRing::renderSide(int side)
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector offset = 10.0f * getRow(graphics->GetView(), 2);
     int brightness = side ? 0x80 : -0x40;
     int count = 0;
@@ -1819,17 +1819,17 @@ void cAIUnknown3E0Part8020::renderSide(int side)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", __16cPlayerIndicator);
 #ifdef SKIP_ASM
-cAIUnknown3E4::cAIUnknown3E4()
+cPlayerIndicator::cPlayerIndicator()
 {
     init();
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", init__13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", init__16cPlayerIndicator);
 #ifdef SKIP_ASM
-void cAIUnknown3E4::init()
+void cPlayerIndicator::init()
 {
     for (int i = 0; i < 8; i++) {
         Unknown040[i] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1844,12 +1844,12 @@ void cAIUnknown3E4::init()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", update__13cAIUnknown3E4P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__16cPlayerIndicatorP8cBoarder);
 #ifdef SKIP_ASM
 // Puts the indicator above the rider's head and pulses its two middle rows.
-void cAIUnknown3E4::update(cBoarder* boarder)
+void cPlayerIndicator::update(cBoarder* boarder)
 {
-    t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+    t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
     Unknown010 = bones[4].getOffset() + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
     Unknown000 = Unknown010 + t4Vector(0.0f, 0.0f, -Unknown248, 0.0f);
     Unknown020 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240 * 0.5f, 0.0f);
@@ -1876,7 +1876,7 @@ void cAIUnknown3E4::update(cBoarder* boarder)
     Unknown0C0[6].V = top;
     Unknown0C0[7].U = 1.0f;
     Unknown0C0[7].V = top;
-    if (!boarder->Unknown464->Unknown65) {
+    if (!boarder->Entry->SlotId) {
         for (int i = 0; i < 8; i++) {
             Unknown0C0[i].R = 0x80;
             Unknown0C0[i].G = 0;
@@ -1906,13 +1906,13 @@ void cAIUnknown3E4::update(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", render__16cPlayerIndicator);
 #ifdef SKIP_ASM
 // Draws the indicator: a strip through the four points, as wide on the screen at any distance within a range.
-void cAIUnknown3E4::render()
+void cPlayerIndicator::render()
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[33], 0);
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[33], 0);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetAlphaSort(2, 0);
@@ -1949,9 +1949,9 @@ void cAIUnknown3E4::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
+INCLUDE_ASM("ai/boarderrender", __12cVisualAnger);
 #ifdef SKIP_ASM
-cAIUnknown3E8::cAIUnknown3E8()
+cVisualAnger::cVisualAnger()
 {
     Unknown000 = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
     Unknown010 = t4Vector(0.33327362f, 1.99f, 1.99f, 0.0f);
@@ -1978,32 +1978,32 @@ cAIUnknown3E8::cAIUnknown3E8()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", update__13cAIUnknown3E8P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__12cVisualAngerP8cBoarder);
 #ifdef SKIP_ASM
 // Works out what the display above another rider shows: how much he has against each player.
-void cAIUnknown3E8::update(cBoarder* boarder)
+void cVisualAnger::update(cBoarder* boarder)
 {
-    int mode = D_0032B390.getRoster()->getMode();
+    int mode = gGameData.getRoster()->getMode();
     Unknown050[0].IsShown = 0;
     Unknown050[1].IsShown = 0;
     if (mode != 4 && mode != 2) {
         return;
     }
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback()) {
+    if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
         return;
     }
-    cAI* ai = cAppMan::TheAppMan->Unknown730->Unknown1C;
+    cAI* ai = cAppMan::TheAppMan->Game->AI;
     if (ai->CurrentAIState != 4 || boarder->Unknown41C == 1) {
         return;
     }
     int players[2];
-    if (cAppMan::TheAppMan->Unknown730->Unknown298 >= 2 && ai->Unknown7C >= 2) {
+    if (cAppMan::TheAppMan->Game->NumViews >= 2 && ai->NumberOfPlayersAllocated >= 2) {
         Unknown040 = 2;
-        players[0] = D_0032B390.findEntry(0);
-        players[1] = D_0032B390.findEntry(1);
+        players[0] = gGameData.findEntry(0);
+        players[1] = gGameData.findEntry(1);
     } else {
         Unknown040 = 1;
-        players[0] = D_0032B390.findEntry(0);
+        players[0] = gGameData.findEntry(0);
     }
     for (int i = 0; i < Unknown040; i++) {
         Unknown050[i].IsShown = 1;
@@ -2047,8 +2047,8 @@ void cAIUnknown3E8::update(cBoarder* boarder)
         }
 
         Unknown050[i].Unknown6C = false;
-        if (boarder->Unknown118 && boarder->Unknown120 == players[i]) {
-            int attack = boarder->Unknown124;
+        if (boarder->PissedOff && boarder->PissedAIIndex == players[i]) {
+            int attack = boarder->PissedOffType;
             Unknown050[i].Unknown6C = true;
             Unknown050[i].Unknown70 = attack;
             if (attack != Unknown050[i].Unknown4C) {
@@ -2061,32 +2061,32 @@ void cAIUnknown3E8::update(cBoarder* boarder)
                 }
             }
         }
-        if (!Unknown050[i].Unknown50 && Unknown050[i].Unknown58 < boarder->Slots[players[i]].Unknown13) {
+        if (!Unknown050[i].Unknown50 && Unknown050[i].Unknown58 < boarder->Slots[players[i]].Annoyance) {
             Unknown050[i].Unknown60 = 0.0f;
             Unknown050[i].Unknown5C = 1;
         }
-        Unknown050[i].Unknown58 = boarder->Slots[players[i]].Unknown13;
-        t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
-        Unknown050[i].Position = bones[4].getOffset() + getZAxis(boarder->Unknown4AA0) * 95.90865f;
+        Unknown050[i].Unknown58 = boarder->Slots[players[i]].Annoyance;
+        t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
+        Unknown050[i].Position = bones[4].getOffset() + getZAxis(boarder->RiderMatrix) * 95.90865f;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__13cAIUnknown3E8);
+INCLUDE_ASM("ai/boarderrender", render__12cVisualAnger);
 #ifdef SKIP_ASM
 // Draws the display above the rider for the player whose view this is.
-void cAIUnknown3E8::render()
+void cVisualAnger::render()
 {
-    tGameView* gameView = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView];
-    cBoarder* viewer = gameView->Unknown10->getRider();
+    tGameView* gameView = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
+    cBoarder* viewer = gameView->Camera->getRider();
     int i = 1;
-    if (viewer->Unknown460 == D_0032B390.findEntry(0)) {
+    if (viewer->AIIndex == gGameData.findEntry(0)) {
         i = 0;
     }
     if (!Unknown050[i].IsShown || (!Unknown050[i].Unknown6C && !Unknown050[i].Unknown5C)) {
         return;
     }
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Matrix view = graphics->GetView();
     t4Vector position = view * Unknown050[i].Position;
     if (position.Vector.Z <= 0.0f || position.Vector.Z >= 3700.0784f) {
@@ -2155,7 +2155,7 @@ void cAIUnknown3E8::render()
     graphics->PushDrawState();
     graphics->SetPixelTest(0, 2, 0.01f);
     graphics->SetAlphaSort(2, 0);
-    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[37], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[37], 0);
     if (position.Vector.Z <= 500.0f) {
         Unknown050[i].Size.Vector.Y = Unknown050[i].Size.Vector.X = position.Vector.Z / 500.0f * 33.20431f;
     } else if (position.Vector.Z >= 3000.0f) {
@@ -2174,41 +2174,41 @@ void cAIUnknown3E8::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", update__13cAIUnknown3E0P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__11cBoardSprayP8cBoarder);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::update(cBoarder* boarder)
+void cBoardSpray::update(cBoarder* boarder)
 {
     Unknown0000.update(boarder);
     Unknown1C20.update(boarder);
     Unknown4B60.update(boarder);
     Unknown99B0.update(boarder);
     UnknownB600.update(boarder);
-    cGame* game = cAppMan::TheAppMan->Unknown730;
-    if (game->Unknown298 < 2 || game->Unknown1C->Unknown88 < 3) {
+    cGame* game = cAppMan::TheAppMan->Game;
+    if (game->NumViews < 2 || game->AI->NumberOfRidersAllocated < 3) {
         Unknown8020.update(boarder);
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__13cAIUnknown3E0);
+INCLUDE_ASM("ai/boarderrender", render__11cBoardSpray);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::render()
+void cBoardSpray::render()
 {
     Unknown0000.render();
     Unknown1C20.render();
     Unknown4B60.render();
     Unknown99B0.render();
     UnknownB600.render();
-    cGame* game = cAppMan::TheAppMan->Unknown730;
-    if (game->Unknown298 < 2 || game->Unknown1C->Unknown88 < 3) {
+    cGame* game = cAppMan::TheAppMan->Game;
+    if (game->NumViews < 2 || game->AI->NumberOfRidersAllocated < 3) {
         Unknown8020.render();
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", reset__13cAIUnknown3E0);
+INCLUDE_ASM("ai/boarderrender", reset__11cBoardSpray);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::reset()
+void cBoardSpray::reset()
 {
     Unknown0000.reset();
     Unknown1C20.reset();
@@ -2219,17 +2219,17 @@ void cAIUnknown3E0::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", addTrail__13cAIUnknown3E0P8cBoarderRC8t4VectorT2T2);
+INCLUDE_ASM("ai/boarderrender", addTrail__11cBoardSprayP8cBoarderRC8t4VectorT2T2);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b)
+void cBoardSpray::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
     Unknown99B0.addTrail(boarder, position, a, b);
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", addLanding__13cAIUnknown3E0P8cBoarderf);
+INCLUDE_ASM("ai/boarderrender", addLanding__11cBoardSprayP8cBoarderf);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::addLanding(cBoarder* boarder, float speed)
+void cBoardSpray::addLanding(cBoarder* boarder, float speed)
 {
     Unknown99B0.addLanding(boarder, speed);
 }
@@ -2240,10 +2240,10 @@ INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 cBoarderRender::cBoarderRender()
 {
     Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);
-    Unknown3E0 = new ("BoardSpray", 0) cAIUnknown3E0;
+    Unknown3E0 = new ("BoardSpray", 0) cBoardSpray;
     Unknown008 = new ("BoaderShadow", 0) cPlayerShadow;
-    Unknown3E4 = new ("PlayerIndicator", 0) cAIUnknown3E4;
-    Unknown3E8 = new ("VisualAnger", 0) cAIUnknown3E8;
+    Unknown3E4 = new ("PlayerIndicator", 0) cPlayerIndicator;
+    Unknown3E8 = new ("VisualAnger", 0) cVisualAnger;
     Unknown00C.clear();
     Unknown3EC = 0;
 }
@@ -2270,7 +2270,7 @@ INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 void cBoarderRender::update()
 {
     updateLights();
-    t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+    t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
     Unknown004 = 0;
     if (Unknown13C) {
         if (!Unknown3EC) {
@@ -2293,7 +2293,7 @@ void cBoarderRender::update()
             settings.StartSizeR = 0.0f;
             settings.EndSize = 2.5005205f;
             settings.EndSizeR = 0.0f;
-            settings.TextureId = cAppMan::TheAppMan->Unknown30->Textures[20];
+            settings.TextureId = cAppMan::TheAppMan->EffectsLoader->Textures[20];
 
             t3Vector toe0;
             t3Vector foot0;
@@ -2302,7 +2302,7 @@ void cBoarderRender::update()
             toe0 = asVector3(bones[11].getOffset());
             direction0 = !(foot0 - toe0);
             settings.Position = t4Vector(foot0 + 3.0679526f * direction0, 1.0f);
-            Unknown3F0[0] = cAppMan::TheAppMan->Unknown730->ParticleMan->addSlot(&settings);
+            Unknown3F0[0] = cAppMan::TheAppMan->Game->ParticleMan->addSlot(&settings);
 
             t3Vector toe1;
             t3Vector foot1;
@@ -2311,23 +2311,23 @@ void cBoarderRender::update()
             toe1 = asVector3(bones[7].getOffset());
             direction1 = !(foot1 - toe1);
             settings.Position = t4Vector(foot1 + 3.0679526f * direction1, 1.0f);
-            Unknown3F0[1] = cAppMan::TheAppMan->Unknown730->ParticleMan->addSlot(&settings);
+            Unknown3F0[1] = cAppMan::TheAppMan->Game->ParticleMan->addSlot(&settings);
         }
     } else if (Unknown3EC) {
         Unknown3EC = 0;
         debug_printf("deleting 0 = %d\n", Unknown3F0[0]);
-        cAppMan::TheAppMan->Unknown730->ParticleMan->removeSlot(Unknown3F0[0]);
+        cAppMan::TheAppMan->Game->ParticleMan->removeSlot(Unknown3F0[0]);
         Unknown3F0[0] = -1;
         debug_printf("deleting 1 = %d\n", Unknown3F0[1]);
-        cAppMan::TheAppMan->Unknown730->ParticleMan->removeSlot(Unknown3F0[1]);
+        cAppMan::TheAppMan->Game->ParticleMan->removeSlot(Unknown3F0[1]);
         Unknown3F0[1] = -1;
     }
-    if (!cAppMan::TheAppMan->Unknown730->isPaused()) {
+    if (!cAppMan::TheAppMan->Game->isPaused()) {
         Unknown3E0->update(this);
         updateStreamers();
         if (Unknown3EC) {
             for (int i = 0; i < 2; i++) {
-                cAppMan::TheAppMan->Unknown730->ParticleMan->getSettings(Unknown3F0[i])->Brightness = Unknown00C.X;
+                cAppMan::TheAppMan->Game->ParticleMan->getSettings(Unknown3F0[i])->Brightness = Unknown00C.X;
             }
             t4Vector back0;
             t4Vector front0;
@@ -2335,7 +2335,7 @@ void cBoarderRender::update()
             front0 = bones[12].getOffset();
             back0 = bones[11].getOffset();
             heading0 = !(front0 - back0);
-            cAppMan::TheAppMan->Unknown730->ParticleMan->updateSlot(
+            cAppMan::TheAppMan->Game->ParticleMan->updateSlot(
                 Unknown3F0[0], front0 + 3.0679526f * heading0, Velocity * (1.0f / 60.0f));
 
             t4Vector back1;
@@ -2344,7 +2344,7 @@ void cBoarderRender::update()
             front1 = bones[8].getOffset();
             back1 = bones[7].getOffset();
             heading1 = !(front1 - back1);
-            cAppMan::TheAppMan->Unknown730->ParticleMan->updateSlot(
+            cAppMan::TheAppMan->Game->ParticleMan->updateSlot(
                 Unknown3F0[1], front1 + 3.0679526f * heading1, Velocity * (1.0f / 60.0f));
         }
     }
@@ -2359,7 +2359,7 @@ void cBoarderRender::update()
 
 INCLUDE_ASM("ai/boarderrender", updateLights__14cBoarderRender);
 #ifdef SKIP_ASM
-void func_0025A160(cObjUnknown346488* table, const t4vect* line, tBoarderRenderVector* ambient,
+void getLightsAt(cCourseData* table, const t4vect* line, tBoarderRenderVector* ambient,
     tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 
 // Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
@@ -2367,11 +2367,11 @@ void cBoarderRender::updateLights()
 {
     {
         t4vect line[2];
-        line[0] = line[1] = Unknown4AA0.Rows[3];
-        func_0025A160(&gCourseData, line, &Unknown400, Unknown410, Unknown440);
+        line[0] = line[1] = RiderMatrix.Rows[3];
+        getLightsAt(&gCourseData, line, &Ambient, LightColours, LightDirections);
     }
-    cAIUnknown2C* world = cAppMan::TheAppMan->Unknown730->Unknown2C;
-    t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
+    cCourseConf* world = cAppMan::TheAppMan->Game->CourseConf;
+    t3Vector colour(Ambient.Values[1], Ambient.Values[2], Ambient.Values[3]);
     t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
     float amount = world->Unknown80;
     t3Vector mixed = colour + amount * (target - colour);
@@ -2379,19 +2379,19 @@ void cBoarderRender::updateLights()
     mixed.Vector.X *= brightness;
     mixed.Vector.Y *= brightness;
     mixed.Vector.Z *= brightness;
-    Unknown400.Values[1] = mixed.Vector.X;
-    Unknown400.Values[2] = mixed.Vector.Y;
-    Unknown400.Values[3] = mixed.Vector.Z;
+    Ambient.Values[1] = mixed.Vector.X;
+    Ambient.Values[2] = mixed.Vector.Y;
+    Ambient.Values[3] = mixed.Vector.Z;
     for (int i = 0; i < 3; i++) {
-        Unknown410[i].Values[1] *= brightness;
-        Unknown410[i].Values[2] *= brightness;
-        Unknown410[i].Values[3] *= brightness;
+        LightColours[i].Values[1] *= brightness;
+        LightColours[i].Values[2] *= brightness;
+        LightColours[i].Values[3] *= brightness;
     }
-    Unknown400 += Unknown3E0->Unknown4B60.Unknown0024;
-    Unknown470 = Unknown400;
-    tBoarderRenderVector lights = Unknown410[0];
-    lights += Unknown410[1];
-    lights += Unknown410[2];
+    Ambient += Unknown3E0->Unknown4B60.Unknown0024;
+    Unknown470 = Ambient;
+    tBoarderRenderVector lights = LightColours[0];
+    lights += LightColours[1];
+    lights += LightColours[2];
     Unknown470 += lights;
 }
 #endif
@@ -2400,13 +2400,13 @@ INCLUDE_ASM("ai/boarderrender", updateStreamers__14cBoarderRender);
 #ifdef SKIP_ASM
 void cBoarderRender::updateStreamers()
 {
-    if (cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 3 == 0) {
-        if (Unknown130 > 0.0f || SpeedBoostSec > 0.0f) {
+    if (cAppMan::TheAppMan->Game->AI->Tick % 3 == 0) {
+        if (BoostWarp > 0.0f || SpeedBoostSec > 0.0f) {
             if (SpeedBoostSec > 0.0f) {
                 Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
-            } else if (Unknown130 > 0.66599226f) {
+            } else if (BoostWarp > 0.66599226f) {
                 Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
-            } else if (Unknown130 > 0.333629936f) {
+            } else if (BoostWarp > 0.333629936f) {
                 Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayOrange);
             } else {
                 Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayYellow);
@@ -2417,7 +2417,7 @@ void cBoarderRender::updateStreamers()
             Unknown020.remove();
         }
     }
-    if (Unknown428 == CS_Spin) {
+    if (ControlState == CS_Spin) {
         getBoardPoints(Unknown200.next());
         Unknown200.add();
     } else {
@@ -2433,7 +2433,7 @@ void fSinCos(float angle, float* sine, float* cosine);
 // Picks the rider's two levels of detail from how large he is on the screen.
 void cBoarderRender::updateLOD()
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector position = graphics->GetView() * Position;
     float distance = position.Vector.Z;
     float sine;
@@ -2451,7 +2451,7 @@ void cBoarderRender::updateLOD()
         Unknown3F8 = 2;
         Unknown3FC = 1;
     }
-    int last = Unknown79C.Unknown3F1C - 2;
+    int last = Model.NumModels - 2;
     if (Unknown3F8 > last) {
         Unknown3F8 = last;
     }
@@ -2466,24 +2466,24 @@ INCLUDE_ASM("ai/boarderrender", renderEffects__15cBoarderHandler);
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::renderEffects()
 {
-    if (!Unknown79C.Unknown3F14 || cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState == 6 || Unknown448 == 0.0f) {
+    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == 6 || Unknown448 == 0.0f) {
         return;
     }
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (Unknown020.isDrawable()) {
         tBoarderRenderMatrix newest;
         getHandPoints(&newest);
-        Unknown020.func_001F08D0(&newest);
+        Unknown020.draw(&newest);
     }
-    if (Unknown200.isDrawable() && !Unknown464->Unknown78) {
+    if (Unknown200.isDrawable() && !Entry->Unknown78) {
         tBoarderRenderMatrix newest;
         getBoardPoints(&newest);
-        Unknown200.func_001F08D0(&newest);
+        Unknown200.draw(&newest);
     }
     Unknown3E0->render();
-    if (cAppMan::TheAppMan->Unknown730->Unknown298 >= 2 && cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C >= 2 && getUnknown41C(this) == 1) {
-        tGameView* view = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView];
-        if (view->Unknown10->getRider() != static_cast<cBoarder*>(this)) {
+    if (cAppMan::TheAppMan->Game->NumViews >= 2 && cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated >= 2 && getUnknown41C(this) == 1) {
+        tGameView* view = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
+        if (view->Camera->getRider() != static_cast<cBoarder*>(this)) {
             Unknown3E4->render();
         }
     }
@@ -2491,9 +2491,9 @@ void cBoarderHandler::renderEffects()
         Unknown3E8->render();
     }
 
-    t4Vector position = Unknown4AA0.getOffset();
+    t4Vector position = RiderMatrix.getOffset();
     float radius = 70.0f;
-    if (Unknown418 >= 0) {
+    if (FinishTime >= 0) {
         radius = 100.0f;
     }
     t4Vector min;
@@ -2511,37 +2511,37 @@ void cBoarderHandler::renderEffects()
     }
 
     updateLOD();
-    Unknown79C.copyBones();
-    if (Unknown464->Unknown65 != -1) {
-        cAppMan::TheAppMan->Unknown724->SetShinyBoarder(D_0032B390.func_00167038(Unknown464->Unknown65));
+    Model.copyBones();
+    if (Entry->SlotId != -1) {
+        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.func_00167038(Entry->SlotId));
     } else {
-        cAppMan::TheAppMan->Unknown724->SetShinyBoarder(false);
+        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(false);
     }
     tLightMats lights;
-    func_001CE140(&lights, reinterpret_cast<const t4Vector*>(&Unknown400), reinterpret_cast<const t4Vector*>(&Unknown440[0]), reinterpret_cast<const t4Vector*>(&Unknown410[0]), reinterpret_cast<const t4Vector*>(&Unknown440[1]), reinterpret_cast<const t4Vector*>(&Unknown410[1]), reinterpret_cast<const t4Vector*>(&Unknown440[2]), reinterpret_cast<const t4Vector*>(&Unknown410[2]));
+    setLightMats(&lights, reinterpret_cast<const t4Vector*>(&Ambient), reinterpret_cast<const t4Vector*>(&LightDirections[0]), reinterpret_cast<const t4Vector*>(&LightColours[0]), reinterpret_cast<const t4Vector*>(&LightDirections[1]), reinterpret_cast<const t4Vector*>(&LightColours[1]), reinterpret_cast<const t4Vector*>(&LightDirections[2]), reinterpret_cast<const t4Vector*>(&LightColours[2]));
     graphics->SetViewportZBias(-35.02286f, Position);
     if (Unknown448 < 0.95f) {
         graphics->SetLightMats(lights);
         graphics->SetBlendMode(1);
         graphics->SetAlphaSort(0, 0);
-        Unknown79C.render(Unknown3F8);
+        Model.render(Unknown3F8);
         graphics->SetPixelTest(1, 0, 0.08f);
         graphics->SetBlendMode(3);
         graphics->SetAlphaSort(2, 0);
-        Unknown79C.render(Unknown3F8);
+        Model.render(Unknown3F8);
         graphics->SetAlphaSort(0, 0);
         graphics->SetPixelTest(0, 2, 0.08f);
     } else {
         graphics->SetLightMats(lights);
         graphics->SetBlendMode(3);
-        Unknown79C.render(Unknown3F8);
+        Model.render(Unknown3F8);
     }
     graphics->SetViewportZBias(0.0f, Position);
 
-    if (cAppMan::TheAppMan->Unknown730) {
+    if (cAppMan::TheAppMan->Game) {
         if (!Unknown004) {
             Unknown004 = 1;
-            t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+            t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
             t3Vector middle;
             t3Vector light;
             {
@@ -2553,8 +2553,8 @@ void cBoarderHandler::renderEffects()
             light.Vector.X = 0.0f;
             light.Vector.Y = 0.0f;
             light.Vector.Z = -1.0f;
-            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Unknown1A0), light,
-                                                  Unknown4AE0, Unknown5760.Rows);
+            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Up), light,
+                                                  DefaultBones, Unknown5760.Rows);
             int previous = graphics->GetDrawLayer();
             graphics->SetDrawLayer(1);
             graphics->SetPixelTest(2, 0, 0.08f);
@@ -2563,13 +2563,13 @@ void cBoarderHandler::renderEffects()
             graphics->LockFrameToTexture(Unknown008->GetShadowLockTID());
             graphics->ShadowClearLockTexture(Unknown008->GetShadowLockTID(), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
             float height = 0.0f;
-            if (Unknown424 == 2) {
+            if (MotionState == 2) {
                 height = SnowOffset >= 0.0f ? 0.0f : SnowOffset < -5.0f ? -5.0f : SnowOffset;
             }
             float shade = 0.3f - height / -5.0f * 0.3f;
             tARGB colour(1.0f, shade, shade, shade);
             tARGB colour2(1.0f, 0.3f, 0.3f, 0.3f);
-            Unknown79C.renderShadow(Unknown008, colour, colour2);
+            Model.renderShadow(Unknown008, colour, colour2);
             graphics->RestoreFrameLock();
             graphics->SetPixelTest(0, 2, 0.08f);
             graphics->SetDepthMask(0);
@@ -2586,7 +2586,7 @@ INCLUDE_ASM("ai/boarderrender", getHandPoints__14cBoarderRenderP20tBoarderRender
 // Two points 15 units past bones 8 and 12, on the line from the bone before, and bones 6 and 10.
 void cBoarderRender::getHandPoints(tBoarderRenderMatrix* out)
 {
-    t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+    t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
     {
         t4Vector end = bones[8].getOffset();
         t4Vector start = bones[7].getOffset();
@@ -2643,7 +2643,7 @@ void resetHandlerEffects(cBoarderHandler* object)
 
 INCLUDE_ASM("ai/boarderrender", _GLOBAL_$I$__21cAIUnknown3E0PartA320);
 
-INCLUDE_ASM("ai/boarderrender", _$_13cAIUnknown3E0);
+INCLUDE_ASM("ai/boarderrender", _$_11cBoardSpray);
 
 INCLUDE_ASM("ai/boarderrender", getLightDirection__14cBoarderRenderi);
 

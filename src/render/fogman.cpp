@@ -17,8 +17,10 @@
 #ifdef SKIP_ASM
 // Descriptive name: The fog's 100 particles.
 tFogParticle gFogParticles[100];
-extern tFogSortKey D_0033EAD0[];
-int func_001CAD28(const void* a, const void* b); // orders two sort keys by depth, nearest first
+// Descriptive name: The depth and index of each sphere of a fog volume, for sorting.
+extern tFogSortKey gFogSortKeys[];
+// Descriptive name: sorts the fog entries by depth.
+int compareFogDepth(const void* a, const void* b); // orders two sort keys by depth, nearest first
 
 // The bit pattern of a float (SSX 3's).
 static inline int floatBits(float value)
@@ -121,7 +123,7 @@ INCLUDE_ASM("render/fogman", render__10cFogObjMan);
 #ifdef SKIP_ASM
 // Descriptive name: a group of the course's list. In place, the list's address is made in one step and
 // render drops from a match to 99.2%.
-static inline tPS2TGroup* groupInView(cObjUnknown346488& course, int i)
+static inline tPS2TGroup* groupInView(cCourseData& course, int i)
 {
     return course.Unknown3C.getGroup(i);
 }
@@ -135,8 +137,8 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 // from 12,500.
 void cFogObjMan::render()
 {
-    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    int texture = cAppMan::TheAppMan->Unknown30->Textures[34]; // read before the calls below
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    int texture = cAppMan::TheAppMan->EffectsLoader->Textures[34]; // read before the calls below
     graphics->PushDrawState();
     graphics->SetDrawLayer(4);
     graphics->SetTexture(texture, 0);
@@ -294,21 +296,21 @@ INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolumeRC8t4Matrixif);
 // 100.
 void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alpha)
 {
-    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->ComputeNetMatrix();
     graphics->SetAlphaSort(2, calcSortZ(graphics, transform.getOffset()));
     t4Matrix net = transform * graphics->ScreenNetMatrix;
     int i;
     for (i = 0; i < NumSpheres; i++) {
         ScreenPositions[i] = net * Positions[i];
-        D_0033EAD0[i].mIdx = static_cast<unsigned short>(i);
-        D_0033EAD0[i].miZ = static_cast<int>(ScreenPositions[i].w());
+        gFogSortKeys[i].mIdx = static_cast<unsigned short>(i);
+        gFogSortKeys[i].miZ = static_cast<int>(ScreenPositions[i].w());
     }
-    func_002FB5C8(D_0033EAD0, NumSpheres, sizeof(tFogSortKey), func_001CAD28);
+    func_002FB5C8(gFogSortKeys, NumSpheres, sizeof(tFogSortKey), compareFogDepth);
     int count = 0;
     for (i = 0; i < NumSpheres; i++) {
-        if (static_cast<float>(D_0033EAD0[i].miZ) > 500.0f) {
-            int index = D_0033EAD0[i].mIdx;
+        if (static_cast<float>(gFogSortKeys[i].miZ) > 500.0f) {
+            int index = gFogSortKeys[i].mIdx;
             float inverseW = 1.0f / ScreenPositions[index].w();
             ScreenPositions[index].w() = inverseW;
             ScreenPositions[index].x() *= inverseW;
@@ -326,8 +328,8 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
             gFogParticles[count].Colour.R = Colours[index].R;
             gFogParticles[count].Colour.G = Colours[index].G;
             gFogParticles[count].Colour.B = Colours[index].B;
-            if (static_cast<float>(D_0033EAD0[i].miZ) < 2601.9497f) {
-                float fade = (static_cast<float>(D_0033EAD0[i].miZ) - 500.0f) / 2101.9497f;
+            if (static_cast<float>(gFogSortKeys[i].miZ) < 2601.9497f) {
+                float fade = (static_cast<float>(gFogSortKeys[i].miZ) - 500.0f) / 2101.9497f;
                 gFogParticles[count].Colour.A = Colours[index].A * (fade * fade) * alpha;
             } else {
                 gFogParticles[count].Colour.A = Colours[index].A * alpha;
@@ -389,9 +391,9 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
 }
 #endif
 
-INCLUDE_ASM("render/fogman", func_001CAD28__FPCvT0);
+INCLUDE_ASM("render/fogman", compareFogDepth__FPCvT0);
 #ifdef SKIP_ASM
-int func_001CAD28(const void* a, const void* b)
+int compareFogDepth(const void* a, const void* b)
 {
     return static_cast<const tFogSortKey*>(a)->miZ < static_cast<const tFogSortKey*>(b)->miZ;
 }
@@ -418,4 +420,4 @@ INCLUDE_ASM("render/fogman", func_001CAE78);
 INCLUDE_ASM("render/fogman", func_001CAEB8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-tFogSortKey D_0033EAD0[100] = { { 0 } };
+tFogSortKey gFogSortKeys[100] = { { 0 } };

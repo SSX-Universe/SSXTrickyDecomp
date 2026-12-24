@@ -36,8 +36,8 @@ int CamRegion::isInState(tCamTarget* targets)
 {
     if (Data->Unknown184) {
         cBoarder* boarder = targets[Data->Unknown154].Boarder;
-        if (boarder && boarder->AirPredictor.Unknown08 > 0.33f) {
-            if (distance(asVector3(boarder->AirPredictor.Unknown10), targets[Data->Unknown154].Position) >= Data->Unknown188) {
+        if (boarder && boarder->AirPredictor.AirTimeLeft > 0.33f) {
+            if (distance(asVector3(boarder->AirPredictor.GuessLandPosition), targets[Data->Unknown154].Position) >= Data->Unknown188) {
                 return 1;
             }
         }
@@ -58,7 +58,7 @@ INCLUDE_ASM("_Unknown/tu_001714C0", isInside__9CamRegionP10tCamTarget);
 // Whether the region's target is inside it, and in the state it is for.
 int CamRegion::isInside(tCamTarget* targets)
 {
-    Data->Unknown11C = &Data->Unknown000;
+    Data->Values = &Data->Unknown000;
     t3Vector position;
     position.x() = Data->Unknown000.Unknown03C;
     position.y() = Data->Unknown000.Unknown068;

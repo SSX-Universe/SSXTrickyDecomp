@@ -106,7 +106,7 @@ int SNDSYSI_init(void* heap, int size, int)
     getSndGlobals()->srcchancfg3d[5][3] = 0xA000;
     getSndGlobals()->srcchancfg3d[5][4] = 0x6000;
     getSndGlobals()->srcchancfg3d[5][5] = 0;
-    func_002D6618();
+    SNDI_precalcaztospkrvol();
     return 0;
 }
 #endif

@@ -68,7 +68,7 @@ int func_00222FE8(int index, const char* file)
     }
     if (SNDbankadd(&handle, buffer) == 7) {
         int size = SNDbankheadersize(handle);
-        void* block = func_002CCF98("PATHXbkh", size, 0);
+        void* block = _MEM_allocz("PATHXbkh", size, 0);
         if (block) {
             SNDbankheadercopy(block, handle);
             gPathSlots[index].Buffer = block;
@@ -83,7 +83,7 @@ INCLUDE_ASM("sound/musicsys", LoadPathBank__FPCc);
 void* LoadPathBank(const char* file)
 {
     int size = FILE_size(file);
-    void* buffer = func_002CCF98("PATHXbnk", size, 0);
+    void* buffer = _MEM_allocz("PATHXbnk", size, 0);
     int handle;
     FILESYS_opensync(file, 1, 0, &handle);
     FILESYS_readsync(handle, 0, buffer, size, 0);
@@ -570,9 +570,9 @@ void cMusicStream::Resume()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224458__12cMusicStreami);
+INCLUDE_ASM("sound/musicsys", sendEvent__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224458(int value)
+void cMusicStream::sendEvent(int value)
 {
     PATH_event(mHandle, value, 0);
 }
@@ -666,9 +666,9 @@ int cMusicStream::func_002246A8(int a, int b)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224768__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", getPlayingNode__12cMusicStream);
 #ifdef SKIP_ASM
-int cMusicStream::func_00224768()
+int cMusicStream::getPlayingNode()
 {
     PATHSTATUS info;
     PATH_status(mHandle, &info);
@@ -854,13 +854,14 @@ cMusicSys::~cMusicSys()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224CF8__9cMusicSysPCc);
+INCLUDE_ASM("sound/musicsys", SetSectionSongs__9cMusicSysPCc);
 #ifdef SKIP_ASM
-extern const char* D_0034314C; // data/config/music.inf
+// Descriptive name: The path of the music map's .INF file.
+extern const char* kpMusicMapFilename; // data/config/music.inf
 
-void cMusicSys::func_00224CF8(const char* section)
+void cMusicSys::SetSectionSongs(const char* section)
 {
-    FileParser file(D_0034314C, 0x10);
+    FileParser file(kpMusicMapFilename, 0x10);
     PlayedSongMask = 0;
     Unknown36E4 = 0;
     if (file.FindPartialSection(section)) {
@@ -967,7 +968,7 @@ void cMusicSys::MUSIC_Event(int value)
         return;
     }
     if (mSongInstance) {
-        mSongInstance->func_00224458(value);
+        mSongInstance->sendEvent(value);
     }
     if (value == 10) {
         Unknown3700 = 0;
@@ -1363,10 +1364,10 @@ int cMusicSys::getCurrentSongIndex()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225D20__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", getPlayedSongPath__9cMusicSysi);
 #ifdef SKIP_ASM
 // The loop bank file of the played song with this index among the played ones; -1 gives the first song's.
-char* cMusicSys::func_00225D20(int index)
+char* cMusicSys::getPlayedSongPath(int index)
 {
     int song = 0;
     int played = -1;
@@ -1409,7 +1410,7 @@ INCLUDE_ASM("sound/musicsys", getCurrentLoopPath__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SongName__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E88__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getNumMarkedSongs__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetNumSongs__9cMusicSys);
 
@@ -1437,6 +1438,6 @@ int (*D_0034313C)() = 0;
 void (*gMusic100HzCallback)() = 0;
 void (*gMusicShutdownCallback)() = 0;
 const char* kpMusicConfigFilename = D_0039FF00;
-const char* D_0034314C = D_0039FF18;
+const char* kpMusicMapFilename = D_0039FF18;
 cMusicSys* gMusicSys = 0;
 tPathSlot gPathSlots[24] = { { 0 } };

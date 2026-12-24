@@ -20,7 +20,7 @@ INCLUDE_ASM("_Unknown/tu_0016DD68", getPosition__9CamCamera);
 #ifdef SKIP_ASM
 tCamData* CamCamera::getPosition()
 {
-    Data->Unknown11C = &Data->Unknown000;
+    Data->Values = &Data->Unknown000;
     return Data;
 }
 #endif
@@ -30,7 +30,7 @@ INCLUDE_ASM("_Unknown/tu_0016DD68", getLook__9CamCamera);
 tCamLook* CamCamera::getLook()
 {
     tCamLook* look = &Data->Unknown120;
-    look->Unknown44 = &look->Unknown00;
+    look->Values = &look->Unknown00;
     return look;
 }
 #endif

@@ -21,12 +21,12 @@ int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int 
     pups->curframe = curframe + framestoup;
     if (pups->curframe < pups->totalframes) {
         if (pups->bits16 != 0) {
-            func_002DECAC(pdst, pups->psample + curframe, framestoup * 2);
+            SNDI_memcpy(pdst, pups->psample + curframe, framestoup * 2);
         }
     } else {
         frames = pups->totalframes - curframe;
         if (pups->bits16 != 0) {
-            func_002DECAC(pdst, pups->psample + curframe, frames * 2);
+            SNDI_memcpy(pdst, pups->psample + curframe, frames * 2);
         }
         memset(pdst + frames, 0, (framestoup - frames) * 2);
     }

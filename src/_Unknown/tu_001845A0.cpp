@@ -52,10 +52,10 @@ void cStartScreenSingle::unknownSlot5()
     if (Unknown44) {
         return;
     }
-    Unknown04->Update();
-    if (Unknown04->CardChanged()) {
+    MemCard->Update();
+    if (MemCard->CardChanged()) {
         Unknown14C8 = 1;
-        Unknown04->ClearCardChanged();
+        MemCard->ClearCardChanged();
     }
     int buttons = getPressed();
     if (Unknown14B8 > 0) {
@@ -64,24 +64,24 @@ void cStartScreenSingle::unknownSlot5()
     if (Unknown14C4 > 0) {
         Unknown14C4--;
     }
-    if (Unknown3CC4 == 6 && (!Unknown04->IsBusy() || Unknown14C8)) {
-        Unknown04->SetReadFailed();
+    if (Unknown3CC4 == 6 && (!MemCard->IsBusy() || Unknown14C8)) {
+        MemCard->SetReadFailed();
     }
-    if (!Unknown04->IsBusy()) {
+    if (!MemCard->IsBusy()) {
         if (Unknown14C8) {
             Unknown14C8 = 0;
             setState(1);
             return;
         }
         if (Unknown3CC4 == 9 && Unknown14B8 > 0) {
-            Unknown04->CheckDevice(0);
+            MemCard->CheckDevice(0);
             return;
         }
         if (Unknown3CC4 != 1 && Unknown3CC4 != 0x13 && Unknown3CC4 != 0x15 && Unknown3CC4 != 0x12 && Unknown3CC4 != 0x16
             && Unknown3CC4 != 0x14 && Unknown3CC4 != 0xE && Unknown3CC4 != 0xF && Unknown3CC4 != 0x10
-            && Unknown04->DidErrorOccur()) {
-            if (!Unknown04->IsAvailable()) {
-                if (Unknown04->IsInvalid()) {
+            && MemCard->DidErrorOccur()) {
+            if (!MemCard->IsAvailable()) {
+                if (MemCard->IsInvalid()) {
                     if (Unknown3CC4 != 0x18) {
                         setState(0x18);
                         return;
@@ -90,14 +90,14 @@ void cStartScreenSingle::unknownSlot5()
                     setState(0x17);
                     return;
                 }
-            } else if (Unknown04->IsDamaged()) {
+            } else if (MemCard->IsDamaged()) {
                 setState(0x19);
-            } else if (!Unknown04->IsFormatted()) {
+            } else if (!MemCard->IsFormatted()) {
                 if (Unknown3CC4 != 0xD) {
                     setState(0xD);
                     return;
                 }
-            } else if (!Unknown04->IsEncodingCorrect()) {
+            } else if (!MemCard->IsEncodingCorrect()) {
                 if (Unknown3CC4 != 0x11) {
                     setState(0x11);
                     return;
@@ -113,30 +113,30 @@ void cStartScreenSingle::unknownSlot5()
         setState(1);
         break;
     case 1:
-        if (Unknown04->IsBusy()) {
+        if (MemCard->IsBusy()) {
             break;
         }
         if (Unknown14B8 > 0) {
-            Unknown04->CheckDevice(0);
+            MemCard->CheckDevice(0);
         } else {
             setState(2);
         }
         break;
     case 3:
-        if (Unknown04->IsBusy()) {
+        if (MemCard->IsBusy()) {
             break;
         }
-        Unknown3CB4 = Unknown04->GetNumFiles();
-        Unknown3CBC = Unknown04->SpaceRequired(0x27D4);
+        Unknown3CB4 = MemCard->GetNumFiles();
+        Unknown3CBC = MemCard->SpaceRequired(0x27D4);
         if (Unknown3CB4 <= 0) {
             Unknown14CC = 0;
-            if (Unknown04->GetFreeSpace() < Unknown3CBC) {
+            if (MemCard->GetFreeSpace() < Unknown3CBC) {
                 Unknown14BC = Unknown3CBC;
                 setState(0x13);
             } else {
                 setState(9);
             }
-        } else if (Unknown04->IsFileSlotBroken(0)) {
+        } else if (MemCard->IsFileSlotBroken(0)) {
             Unknown14CC = 0;
             setState(0x12);
         } else {
@@ -145,33 +145,33 @@ void cStartScreenSingle::unknownSlot5()
         }
         break;
     case 5:
-        if (Unknown04->IsReadWaiting() == 1) {
+        if (MemCard->IsReadWaiting() == 1) {
             setState(6);
         }
         break;
     case 6:
-        if (Unknown04->IsReadWaiting() == 1) {
-            Unknown04->SetReadClose();
+        if (MemCard->IsReadWaiting() == 1) {
+            MemCard->SetReadClose();
             if (Options.Unknown169C) {
-                int checksum = Options.Unknown27CC;
-                Options.Unknown27CC = 0;
+                int checksum = Options.Checksum;
+                Options.Checksum = 0;
                 if (func_002CE04C(&Options, sizeof(Options)) != checksum) {
                     setState(0x12);
                     break;
                 }
-                tAIUnknownTable* table = &D_0032B390;
+                cGameData* table = &gGameData;
                 MEM_copy(&table->Options, &Options, sizeof(Options));
-                int mode = Options.Unknown1668;
+                int mode = Options.SoundMode;
                 if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
                     SSXAUDIO_DeInit();
                     SSXAUDIO_Init(mode);
                 }
                 table->applyOptions();
                 Unknown3CB0 = 1;
-                cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
+                cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
                 tRGB scale = graphics->GetRGBScale();
                 float low = 0.0f;
-                float brightness = Options.Unknown16AC + 0.5f;
+                float brightness = Options.Brightness + 0.5f;
                 float high = 2.0f;
                 if (brightness < low) {
                     brightness = low;
@@ -180,15 +180,15 @@ void cStartScreenSingle::unknownSlot5()
                 }
                 graphics->FilterBrightness = brightness;
                 graphics->SetRGBScale(tRGB(scale));
-                cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(Options.Unknown167C));
+                cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(static_cast<GMDisplayFormat>(Options.DisplayFormat));
             } else {
-                D_0032B390.Options.Unknown169C = 0;
+                gGameData.Options.Unknown169C = 0;
             }
             setState(7);
         }
         break;
     case 7:
-        if (!Unknown04->IsBusy()) {
+        if (!MemCard->IsBusy()) {
             setState(8);
         }
         break;
@@ -198,14 +198,14 @@ void cStartScreenSingle::unknownSlot5()
         }
         break;
     case 9: {
-        if (Unknown04->IsBusy() || Unknown14B8 > 0) {
+        if (MemCard->IsBusy() || Unknown14B8 > 0) {
             break;
         }
         bool broken = false;
-        Unknown3CB8 = Unknown04->GetNumFiles();
-        Unknown3CC0 = Unknown04->SpaceRequired(0x80000);
+        Unknown3CB8 = MemCard->GetNumFiles();
+        Unknown3CC0 = MemCard->SpaceRequired(0x80000);
         for (int i = 0; i < Unknown3CB8; i++) {
-            if (Unknown04->IsFileSlotBroken(i)) {
+            if (MemCard->IsFileSlotBroken(i)) {
                 broken = true;
             }
         }
@@ -213,9 +213,9 @@ void cStartScreenSingle::unknownSlot5()
             Unknown14CC = 0;
             setState(0x14);
         } else if (Unknown3CB8 < 4) {
-            Unknown14C0 = Unknown04->GetNumFiles();
+            Unknown14C0 = MemCard->GetNumFiles();
             int required = Unknown3CC0;
-            if (Unknown04->GetFreeSpace() < required) {
+            if (MemCard->GetFreeSpace() < required) {
                 Unknown14BC = required;
                 setState(0x15);
             } else {
@@ -227,7 +227,7 @@ void cStartScreenSingle::unknownSlot5()
         break;
     }
     case 11:
-        if (!Unknown04->IsBusy() && Unknown14B8 <= 0) {
+        if (!MemCard->IsBusy() && Unknown14B8 <= 0) {
             setState(0xC);
         }
         break;
@@ -240,27 +240,27 @@ void cStartScreenSingle::unknownSlot5()
         }
         if (Unknown14B8 <= 0) {
             setState(0x16);
-        } else if (!Unknown04->IsAvailable()) {
-            if (Unknown04->IsInvalid()) {
+        } else if (!MemCard->IsAvailable()) {
+            if (MemCard->IsInvalid()) {
                 setState(0x18);
             } else {
                 setState(0x17);
             }
-        } else if (Unknown04->IsDamaged()) {
+        } else if (MemCard->IsDamaged()) {
             setState(0x19);
         }
         break;
     case 14:
-        if (Unknown04->IsBusy()) {
+        if (MemCard->IsBusy()) {
             break;
         }
         if (Unknown14B8 <= 0) {
-            if (!Unknown04->DidFormatFail()) {
+            if (!MemCard->DidFormatFail()) {
                 setState(0xF);
             } else {
                 setState(0x10);
             }
-        } else if (Unknown04->DidFormatFail()) {
+        } else if (MemCard->DidFormatFail()) {
             setState(0x10);
         }
         break;
@@ -293,7 +293,7 @@ void cStartScreenSingle::unknownSlot5()
         }
         if (Unknown14B8 <= 0) {
             setState(0x16);
-        } else if (Unknown04->IsAvailable()) {
+        } else if (MemCard->IsAvailable()) {
             setState(0xB);
         }
         break;
@@ -321,7 +321,7 @@ void cStartScreenSingle::unknownSlot5()
         }
         break;
     case 22:
-        if (Unknown3CB4 || Unknown3CB8 || Unknown04->GetFreeDirEntries() != 1) {
+        if (Unknown3CB4 || Unknown3CB8 || MemCard->GetFreeDirEntries() != 1) {
             setState(0x1B);
         }
         break;
@@ -346,17 +346,17 @@ void cStartScreenSingle::setState(int state)
         Unknown14C4 = 0xF;
         break;
     case 2:
-        if (Unknown04->IsAvailable()) {
-            if (Unknown04->IsDamaged()) {
+        if (MemCard->IsAvailable()) {
+            if (MemCard->IsDamaged()) {
                 setState(0x19);
-            } else if (Unknown04->IsFormatted()) {
+            } else if (MemCard->IsFormatted()) {
                 setState(3);
-            } else if (!Unknown04->IsEncodingCorrect()) {
+            } else if (!MemCard->IsEncodingCorrect()) {
                 setState(0x11);
             } else {
                 setState(0xD);
             }
-        } else if (Unknown04->IsInvalid()) {
+        } else if (MemCard->IsInvalid()) {
             setState(0x18);
         } else {
             setState(0x17);
@@ -364,35 +364,35 @@ void cStartScreenSingle::setState(int state)
         break;
     case 3:
         getProductCode(settingsProduct, 0x10);
-        func_001D2FC8(type, 8);
+        copySettingsFileName(type, 8);
         sprintf(dir, "%s-%s*", settingsProduct, type);
-        Unknown04->SetDataSize(0x27D4);
-        Unknown04->GetDir(dir);
+        MemCard->SetDataSize(0x27D4);
+        MemCard->GetDir(dir);
         break;
     case 5:
         MEM_fill(&Options, 0, sizeof(Options));
-        Unknown04->StartFileSlotRead(0, reinterpret_cast<char*>(&Options), sizeof(Options));
+        MemCard->StartFileSlotRead(0, reinterpret_cast<char*>(&Options), sizeof(Options));
         break;
     case 8:
         Unknown14C4 = 0x78;
         break;
     case 9:
         getProductCode(replayProduct, 0x10);
-        func_001D2FA0(type, 8);
+        copyReplayFileName(type, 8);
         sprintf(dir, "%s-%s*", replayProduct, type);
-        Unknown04->SetDataSize(0x80000);
-        Unknown04->GetDir(dir);
+        MemCard->SetDataSize(0x80000);
+        MemCard->GetDir(dir);
         Unknown14B8 = 0x4B;
         break;
     case 1:
     case 11:
         Unknown14B8 = 0x4B;
         Unknown14CC = 0;
-        Unknown04->CheckDevice(0);
+        MemCard->CheckDevice(0);
         break;
     case 14:
         Unknown14B8 = 0xB4;
-        Unknown04->Format();
+        MemCard->Format();
         Unknown3CA8 = 1.0f;
         Unknown3CAC = 0.01667f;
         break;
@@ -425,7 +425,7 @@ INCLUDE_ASM("_Unknown/tu_001845A0", unknownSlot7__18cStartScreenSingle);
 #ifdef SKIP_ASM
 void cStartScreenSingle::unknownSlot7()
 {
-    cUnknown195FF0* box = &Text;
+    cTextBlock* box = &Text;
     unsigned short number[0x100];
     unsigned short text[0x100];
     unsigned short message[0x100];
@@ -462,9 +462,9 @@ void cStartScreenSingle::unknownSlot7()
         drawText(getText(0x180), 0, 1);
         break;
     case 16:
-        if (Unknown04->IsDamaged()) {
+        if (MemCard->IsDamaged()) {
             usprintf(text, "%s\\%s", appText(0x166), appText(0xDE3));
-        } else if (!Unknown04->IsAvailable()) {
+        } else if (!MemCard->IsAvailable()) {
             usprintf(text, "%s\\%s", appText(0x166), appText(0x19A));
         } else {
             copyText(text, appText(0x166));
@@ -514,7 +514,7 @@ void cStartScreenSingle::unknownSlot7()
         break;
     case 22:
         if (!Unknown3CB4 && !Unknown3CB8) {
-            Unknown04->GetFreeDirEntries();
+            MemCard->GetFreeDirEntries();
         }
         break;
     case 27:

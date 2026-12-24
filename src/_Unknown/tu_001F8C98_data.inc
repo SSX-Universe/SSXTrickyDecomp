@@ -1,6 +1,7 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
-static tUnknown33F3B8 D_0033F3B8[717] = {
+// Descriptive name: The path and memory flags of each file of pictures.
+static tTextureFile kPictureFiles[717] = {
     { "data/textures/load.ssh", 0 }, { "data/textures/trikcy.ssh", 0 }, { "data/textures/dvd_main.ssh", 0 },
     { "data/textures/dvd_char.ssh", 0 }, { "data/textures/tbc_elis.ssh", 0 }, { "data/textures/tbc_eddi.ssh", 0 },
     { "data/textures/tbc_jp.ssh", 0 }, { "data/textures/tbc_luth.ssh", 0 }, { "data/textures/tbc_kaor.ssh", 0 },
@@ -244,7 +245,8 @@ static tUnknown33F3B8 D_0033F3B8[717] = {
 
 
 
-static tUnknown340A20 D_00340A20[30] = {
+// Descriptive name: The names of the pictures whose textures a loaded file replaces.
+static tPictureShape kReloadedPictures[30] = {
     { 0, "tb00" },
     { 1, "tb01" },
     { 2, "tb02" },

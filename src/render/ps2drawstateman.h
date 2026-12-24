@@ -75,7 +75,8 @@ public:
     void SetScissor(tWindowRect* window);
     // Descriptive name: Sets the two current textures.
     void SetTextures(int a, int b);
-    void func_001C4D68(tPS2DrawState* state);
+    // Descriptive name: makes a state the current one, and notes whether anything changed.
+    void setState(tPS2DrawState* state);
     // Descriptive name: Links a DMA packet to the node of the current textures and draw state.
     void AddDMA(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
     // Descriptive name: Sets the current draw state and its two textures.

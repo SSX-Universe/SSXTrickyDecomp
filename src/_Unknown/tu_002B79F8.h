@@ -19,10 +19,10 @@ extern char* gCommPacketBuffer; // the packet being sent or received
 
 // Sends and receives checked packets over the Deci2 link. Its name isn't known: it has the address of its constructor,
 // and nothing in retail makes one. Size 0x1F4.
-class cUnknown2B7A08 {
+class cDeci2PacketLink {
 public:
-    cUnknown2B7A08(int size);
-    ~cUnknown2B7A08();
+    cDeci2PacketLink(int size);
+    ~cDeci2PacketLink();
     static int func_002B7B10(int, void*, int, void*);
     // Descriptive name: Whether the link is open.
     int isOpen();

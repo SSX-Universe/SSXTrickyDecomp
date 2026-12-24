@@ -133,10 +133,10 @@ void func_002E3BB0(LPFRC* plpf, int frames, short* pdata)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3C00);
+INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_lpfRC);
 #ifdef SKIP_ASM
 // The low-pass filter's process function.
-int func_002E3C00(void* pstate, int frames, short* psrc, short* pdst, int requester)
+int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
     LPFRCSTATE* plps = (LPFRCSTATE*)pstate;
     int result;
@@ -147,16 +147,16 @@ int func_002E3C00(void* pstate, int frames, short* psrc, short* pdst, int reques
             return result;
         }
     }
-    func_002DECAC(pdst, psrc, frames * 2);
+    SNDI_memcpy(pdst, psrc, frames * 2);
     plps->lpf.filter(&plps->lpf, frames, pdst);
     return frames;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3C90);
+INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_modifyLPFRC);
 #ifdef SKIP_ASM
 // Sets the low-pass filter's ratio.
-void func_002E3C90(LPFRCSTATE* plps, float ratio)
+void SFILTER_modifyLPFRC(LPFRCSTATE* plps, float ratio)
 {
     int inverse = (int)(ratio * 32768.0f);
     int leakage = 0x8000 - inverse;
@@ -166,22 +166,22 @@ void func_002E3C90(LPFRCSTATE* plps, float ratio)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3CC0);
+INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_createLPFRC);
 #ifdef SKIP_ASM
 // Sets up a low-pass filter.
-void func_002E3CC0(LPFRCSTATE* plps)
+void SFILTER_createLPFRC(LPFRCSTATE* plps)
 {
-    plps->sfn.filterfn = func_002E3C00;
+    plps->sfn.filterfn = SFILTER_lpfRC;
     plps->lpf.filter = func_002E3BB0;
     plps->lpf.accumulator = 0;
     plps->sfn.restorefn = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3CE8);
+INCLUDE_ASM("_Unknown/tu_002E3A5C", SNDI_fir8);
 #ifdef SKIP_ASM
 // Runs a symmetric 9-tap FIR filter over 16-bit samples, clamping the result.
-void func_002E3CE8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
+void SNDI_fir8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
 {
     int i;
     int sample;
@@ -211,12 +211,12 @@ void func_002E3CE8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3E08);
+INCLUDE_ASM("_Unknown/tu_002E3A5C", SFILTER_createHPFFIR8);
 #ifdef SKIP_ASM
 // Sets up a high-pass filter.
-void func_002E3E08(HPFSTATE* phps)
+void SFILTER_createHPFFIR8(HPFSTATE* phps)
 {
-    phps->sfn.filterfn = func_002E4280;
+    phps->sfn.filterfn = SFILTER_hpfFIR8;
     phps->sfn.restorefn = 0;
     phps->fir.history[0] = 0;
     phps->fir.history[1] = 0;

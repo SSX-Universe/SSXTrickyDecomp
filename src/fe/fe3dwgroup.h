@@ -55,7 +55,7 @@ public:
     virtual void* onListNode(cListNode* pNode)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
-        if (widget->Unknown14) {
+        if (widget->Visible) {
             t4Vector low;
             t4Vector high;
             widget->getExtent(&low, &high);
@@ -90,7 +90,7 @@ public:
         List.traverseFlat(&op);
         t4Vector offset = value;
         offset.Vector.W = 0.0f;
-        Unknown80 += offset;
+        Position += offset;
     }
     virtual void getExtent(t4Vector* min, t4Vector* max)
     {
@@ -113,28 +113,28 @@ public:
     }
     virtual void render(int value)
     {
-        if (Unknown14) {
-            int saved = cAppMan::TheAppMan->Unknown724->GetDrawLayer();
-            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved + Unknown70);
+        if (Visible) {
+            int saved = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer();
+            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(saved + DrawLayer);
             cListFE3DRenderOp op;
             op.Unknown4 = value;
             List.traverseFlat(&op);
-            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved);
+            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(saved);
         }
     }
     virtual void renderText()
     {
-        if (Unknown14) {
-            int saved = cAppMan::TheAppMan->Unknown724->GetDrawLayer();
-            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved + Unknown70);
+        if (Visible) {
+            int saved = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer();
+            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(saved + DrawLayer);
             cListFE3DRenderTextOp op;
             List.traverseFlat(&op);
-            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved);
+            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(saved);
         }
     }
     virtual void update()
     {
-        if (Unknown10) {
+        if (Active) {
             cListFE3DUpdateOp op;
             List.traverseFlat(&op);
             updateActivity();
@@ -142,7 +142,7 @@ public:
     }
     virtual int onInput(const tFE3DUnknown74* message)
     {
-        if (Unknown0A4) {
+        if (Static) {
             return 0;
         }
         cListFE3DOnInputOp op;

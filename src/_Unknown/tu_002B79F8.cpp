@@ -5,9 +5,9 @@
 
 INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B79F8);
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", __14cUnknown2B7A08i);
+INCLUDE_ASM("_Unknown/tu_002B79F8", __16cDeci2PacketLinki);
 #ifdef SKIP_ASM
-cUnknown2B7A08::cUnknown2B7A08(int size)
+cDeci2PacketLink::cDeci2PacketLink(int size)
 {
     BufferSize = size + sizeof(tCommPacket);
     Driver.unknownSlot9(func_002B7B10, 0);
@@ -15,33 +15,33 @@ cUnknown2B7A08::cUnknown2B7A08(int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7B10__14cUnknown2B7A08iPviT2);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7B10__16cDeci2PacketLinkiPviT2);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7B10(int, void*, int, void*)
+int cDeci2PacketLink::func_002B7B10(int, void*, int, void*)
 {
     return 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", _$_14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", _$_16cDeci2PacketLink);
 #ifdef SKIP_ASM
-cUnknown2B7A08::~cUnknown2B7A08()
+cDeci2PacketLink::~cDeci2PacketLink()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", isOpen__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", isOpen__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::isOpen()
+int cDeci2PacketLink::isOpen()
 {
     return Open;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", open__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", open__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 // 98.5%, see doc/problematic_functions.md
-int cUnknown2B7A08::open()
+int cDeci2PacketLink::open()
 {
     Driver.unknownSlot11(func_002B7BE0, this, func_002B7BE8, this, func_002B7BF0, this);
     Driver.unknownSlot1();
@@ -50,25 +50,25 @@ int cUnknown2B7A08::open()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BE0__14cUnknown2B7A08P11CCommDriveriPv);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BE0__16cDeci2PacketLinkP11CCommDriveriPv);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7BE0(CCommDriver*, int, void*)
+int cDeci2PacketLink::func_002B7BE0(CCommDriver*, int, void*)
 {
     return 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BE8__14cUnknown2B7A08P11CCommDriverPv);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BE8__16cDeci2PacketLinkP11CCommDriverPv);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7BE8(CCommDriver*, void*)
+int cDeci2PacketLink::func_002B7BE8(CCommDriver*, void*)
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BF0__14cUnknown2B7A08P11CCommDriverPv);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BF0__16cDeci2PacketLinkP11CCommDriverPv);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7BF0(CCommDriver*, void*)
+int cDeci2PacketLink::func_002B7BF0(CCommDriver*, void*)
 {
     return 1;
 }
@@ -81,33 +81,33 @@ void func_002B7BF8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C00__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C00__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7C00()
+int cDeci2PacketLink::func_002B7C00()
 {
     return 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C08__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C08__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7C08()
+int cDeci2PacketLink::func_002B7C08()
 {
     return Driver.unknownSlot6();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C28__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C28__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7C28()
+int cDeci2PacketLink::func_002B7C28()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", setHandler__14cUnknown2B7A08PFP11tCommPacketPc_vi);
+INCLUDE_ASM("_Unknown/tu_002B79F8", setHandler__16cDeci2PacketLinkPFP11tCommPacketPc_vi);
 #ifdef SKIP_ASM
-void cUnknown2B7A08::setHandler(tCommPacketHandler handler, int kind)
+void cDeci2PacketLink::setHandler(tCommPacketHandler handler, int kind)
 {
     if (kind < 2) {
         Handlers[kind] = handler;
@@ -115,11 +115,11 @@ void cUnknown2B7A08::setHandler(tCommPacketHandler handler, int kind)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", sendPacket__14cUnknown2B7A08P11tCommPacketPCvi);
+INCLUDE_ASM("_Unknown/tu_002B79F8", sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi);
 #ifdef SKIP_ASM
 // 95.4%, see doc/problematic_functions.md
 // Sends a packet, and waits for the answer if it needs one.
-int cUnknown2B7A08::sendPacket(tCommPacket* packet, const void* data, int size)
+int cDeci2PacketLink::sendPacket(tCommPacket* packet, const void* data, int size)
 {
     char* buffer = gCommPacketBuffer;
     packet->Checksum = computeChecksum(data, size);
@@ -137,10 +137,10 @@ int cUnknown2B7A08::sendPacket(tCommPacket* packet, const void* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", receivePacket__14cUnknown2B7A08P11tCommPacketPv);
+INCLUDE_ASM("_Unknown/tu_002B79F8", receivePacket__16cDeci2PacketLinkP11tCommPacketPv);
 #ifdef SKIP_ASM
 // Takes the packet that is waiting, and answers whether its checksum is right if it needs an answer.
-int cUnknown2B7A08::receivePacket(tCommPacket* packet, void* data)
+int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
 {
     if (!Driver.receivePacket(reinterpret_cast<tDeci2Packet*>(gCommPacketBuffer))) {
         return 0;
@@ -161,9 +161,9 @@ int cUnknown2B7A08::receivePacket(tCommPacket* packet, void* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", poll__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", poll__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::poll()
+int cDeci2PacketLink::poll()
 {
     int waiting = isDataWaiting();
     if (waiting) {
@@ -173,10 +173,10 @@ int cUnknown2B7A08::poll()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", handlePacket__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", handlePacket__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 // Takes a packet and calls the handler of its kind.
-int cUnknown2B7A08::handlePacket()
+int cDeci2PacketLink::handlePacket()
 {
     char* data = gCommPacketBuffer + sizeof(tCommPacket);
     receivePacket(reinterpret_cast<tCommPacket*>(gCommPacketBuffer), data);
