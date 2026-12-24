@@ -639,7 +639,7 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
     if (numobj.Count > 0) {
         for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
             // Slot 10 gives the instance a controller node drives.
-            int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
+            int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->getInstance())
                 - gCourseData.Resolver.getInstances();
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }

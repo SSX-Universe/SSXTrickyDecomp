@@ -1,9 +1,10 @@
 // Descriptive file name. The saved states of the rider's motions and controls, apart from ai/boarderhandler.h: in retail's files
-// that have all of them, their type names come from the first declarations, before cBoarderCache's (replay/replay, main/gamedata).
+// that have all of them, their type names come from the first declarations, before cBoarderCache's (replay/replay,
+// main/gamedata).
 #ifndef AI_MOTIONSTATES_H
 #define AI_MOTIONSTATES_H
 
-#include "ai/collideinfo.h"
+#include "intersect/intersectinfo.h"
 #include "math/vector.h"
 #include "replay/recordheader.h"
 

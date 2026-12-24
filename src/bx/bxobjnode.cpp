@@ -465,11 +465,11 @@ INCLUDE_RODATA("bx/bxobjnode", D_00386520);
 
 INCLUDE_ASM("bx/bxobjnode", __tf14cBxSortObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DD78__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", isAnimObject__14cBxTypeObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DD88__14cBxTypeObjNodei);
+INCLUDE_ASM("bx/bxobjnode", isType__14cBxTypeObjNodei);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DD98__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", getInstance__14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", shouldRebound__14cBxTypeObjNode);
 

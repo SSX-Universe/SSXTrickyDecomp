@@ -290,8 +290,7 @@ void cBoarder::checkObjectCollisions()
             hit.Direct = !Velocity;
             hit.Reflect = info.Inorm;
             hit.Vel = speed;
-            onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this), reinterpret_cast<const tScriptPose*>(&hit),
-                          reinterpret_cast<const tScriptPose*>(&info));
+            onInstanceCollide(inst, this, &hit, &info);
             if (inst->m_iFlags & INST_SOLID) {
                 doObjectCollision(inst, hit, info, depth);
             }
@@ -303,13 +302,13 @@ void cBoarder::checkObjectCollisions()
     while (pair) {
         int index = pair->getOtherIndex(&BroadPhaseBox);
         cControllerNode* node = static_cast<cControllerNode*>(pair->Boxes[index]->Owner);
-        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node->func_0017DD98());
+        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node->getInstance());
         switch (node->ObjNodeType) {
         case ATYPE_ROLLER: {
             cRollerNode* roller = static_cast<cRollerNode*>(node);
             t4Vector overlap;
             t4Vector position;
-            if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, overlap, position)) {
+            if (roller->SphTree.IsRiderTreeCollision(&Unknown470, overlap, position)) {
                 tCollideInfo hit;
                 hit.Pos = position;
                 hit.Direct = !Velocity;
@@ -325,7 +324,8 @@ void cBoarder::checkObjectCollisions()
                     float inverse = 1.0f;
                     float impulse = closing /
                                     (hit.Reflect *
-                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Reflect)) % asVector3(r), 0.0f) + roller->getInvM() + inverse / getMass());
+                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Reflect)) % asVector3(r), 0.0f)
+                                         + roller->getInvM() + inverse / getMass());
                     t4Vector force = impulse * hit.Reflect;
                     roller->applyImpulse(r, force);
                     roller->startRolling(this);
@@ -347,9 +347,7 @@ void cBoarder::checkObjectCollisions()
                     hit.Direct = !Velocity;
                     hit.Reflect = info.Inorm;
                     hit.Vel = hit.Reflect * Velocity;
-                    onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this),
-                                  reinterpret_cast<const tScriptPose*>(&hit),
-                                  reinterpret_cast<const tScriptPose*>(&info));
+                    onInstanceCollide(inst, this, &hit, &info);
                     if (inst->m_iFlags & INST_SOLID) {
                         doObjectCollision(inst, hit, info, depth);
                         gpBXAudio->CollisionSound(this, inst);
@@ -395,8 +393,8 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tCollideInfo& hit,
     if (ControlState == CS_ResetWait) {
         return;
     }
-    float mass = inst->UnknownEC->Unknown00;
-    float elastic = inst->UnknownEC->Unknown04;
+    float mass = inst->UnknownEC->Mass;
+    float elastic = inst->UnknownEC->Elasticity;
     if (mass == 0.0f) {
         doBump(info.Inorm, 1);
         return;

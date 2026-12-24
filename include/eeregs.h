@@ -45,9 +45,11 @@
 // blank has started (written to clear it).
 #define DMA_BUSY 0x100
 #define VIF1_BUSY 0x1F000003
+#define VIF1_FROM_GS 0x800000 // the FIFO brings data back from the GS
 #define VIF1_STALLED 0x400 // by an interrupt bit in a VIF code
 #define GS_CSR_FIFO 0xC000
 #define GS_CSR_FIFO_EMPTY 0x4000
+#define GS_CSR_FINISH 0x2 // it has drawn everything up to the FINISH register
 #define GS_CSR_VSINT 8
 
 // An interrupt cause and a DMA channel, for their handlers.
