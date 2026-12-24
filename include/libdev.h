@@ -7,8 +7,8 @@ extern "C" {
 #endif
 
 int sceDevVif0Reset(void);
-void func_002E62C8(void); // sceDevVu0Reset by its place in cPS2GraphicsMan::Init (as in SSX 3)
-void func_002E6778(void); // sceDevVu1Reset, the same
+void sceDevVu0Reset(void);
+void sceDevVu1Reset(void);
 
 #ifdef __cplusplus
 }

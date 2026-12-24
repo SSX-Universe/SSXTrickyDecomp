@@ -150,8 +150,8 @@ void cPS2GraphicsMan::Init()
     mDrawStateDepth = 0;
     CurrentDisplayMode = -1;
     sceDevVif0Reset();
-    func_002E62C8();
-    func_002E6778();
+    sceDevVu0Reset();
+    sceDevVu1Reset();
     sceGsResetPath();
     sceDmaReset(1);
     NetMatrixValid = 0;

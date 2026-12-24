@@ -722,7 +722,6 @@ INCLUDE_RODATA("animation/boardermodel", D_0039E530);
 
 #ifdef SKIP_ASM
 
-int func_002FD398(const char* a, const char* b, int length); // like strncmp
 inline void* operator new(unsigned int, void* where) { return where; }
 
 // The matrix of a position and three angles (radians).
@@ -1421,7 +1420,7 @@ void cMdfArchive::addModelPart(const char* name, tCharModel* model)
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
         const tMdfModelHeader* header = &ModelHeaders[i];
-        if (func_002FD398(header->Name, name, 15) == 0) {
+        if (strncasecmp(header->Name, name, 15) == 0) {
             model->addPart(header, Data + header->DataOffset);
             return;
         }

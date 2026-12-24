@@ -1,13 +1,13 @@
 #include "common.h"
 
-INCLUDE_ASM("sce/libmpeg/defhandler", func_002EB5D0);
+INCLUDE_ASM("sce/libmpeg/defhandler", _sequenceScalableExtension);
 
-INCLUDE_ASM("sce/libmpeg/defhandler", func_002EB5E0);
+INCLUDE_ASM("sce/libmpeg/defhandler", _unknown_extension);
 
-INCLUDE_ASM("sce/libmpeg/defhandler", func_002EB5F0);
+INCLUDE_ASM("sce/libmpeg/defhandler", _pictureSpatialScalableExtension);
 
-INCLUDE_ASM("sce/libmpeg/defhandler", func_002EB600);
+INCLUDE_ASM("sce/libmpeg/defhandler", _pictureTemporalScalableExtension);
 
-INCLUDE_ASM("sce/libmpeg/defhandler", func_002EB610);
+INCLUDE_ASM("sce/libmpeg/defhandler", _sceMpegDefaultStopDMA);
 
-INCLUDE_ASM("sce/libmpeg/defhandler", func_002EB620);
+INCLUDE_ASM("sce/libmpeg/defhandler", _sceMpegDefaultRestartDMA);
