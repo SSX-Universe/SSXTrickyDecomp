@@ -664,7 +664,7 @@ segments:
       - [0x248e60, .data, _Unknown/tu_0026CF60]
       - [0x248f20, .data, fe/fe3dstate]
       - [0x249020, .data, fe/fe3dstates_character]
-      - [0x249028, data]
+      - [0x249028, .data, fe/fe3dstatemcoverlay]
       - [0x249030, .data, fe/fe3dstates_title]
       - [0x2491d0, .data, fe/fe3dstates_options]
       - [0x249468, data]
