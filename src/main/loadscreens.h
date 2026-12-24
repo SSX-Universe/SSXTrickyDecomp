@@ -2,7 +2,6 @@
 #define MAIN_LOADSCREENS_H
 
 #include "main/gamedata.h"
-#include "main/loadmodules.h"
 #include "_Unknown/tu_00196128.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
