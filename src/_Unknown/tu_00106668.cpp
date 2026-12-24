@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "main/lessonman.h"
 #include "ui/overlayman_callees.h"
 

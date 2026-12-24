@@ -3,11 +3,12 @@
 
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
-#include "main/memcard.h"
 #include "fe/fe3dscene.h"
 #include "_Unknown/tu_00196128.h"
 
 #pragma interface
+
+class cMemCard;
 
 // cStartScreenSingle allocates 0x3CC8 bytes. Its base destructor destroys the text and picture.
 class cStartScreen : public cGameModule {
@@ -16,7 +17,7 @@ public:
     virtual void Init();
     virtual int unknownSlot2();
     virtual int unknownSlot3() { return Unknown3CA4; }
-    virtual void func_00182068();
+    virtual void gainFocus();
     virtual int unknownSlot6();
     virtual void unknownSlot7() = 0;
 

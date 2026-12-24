@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_00106DC8", gainFocus__17cRailSlideControli);
 #ifdef SKIP_ASM

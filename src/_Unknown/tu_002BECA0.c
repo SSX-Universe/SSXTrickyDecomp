@@ -807,7 +807,6 @@ void func_002C0AF8(void (*callback)(int project, int node))
 
 INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_addmapfile);
 #ifdef SKIP_ASM
-// Partial (95.7%, SN compiler): the place of the table size's multiplications and of one addition.
 // Gives a path map its project's slot and finds its tables. Returns the project's number, or -1 when its slot is taken
 // or it isn't a path map.
 int PATH_addmapfile(char* pmap)
@@ -827,6 +826,7 @@ int PATH_addmapfile(char* pmap)
         PATHPROJECT* state;
         PathMapHeader* data;
         PATHFINDNODE* last;
+        char* table;
         int size;
         pfstates[project].Map = map;
         PATHI_switchproject(project);
@@ -835,13 +835,17 @@ int PATH_addmapfile(char* pmap)
         data = state->Map;
         state->NodeOffsets = data->NodeOffsets;
         state->Nodes = (PATHFINDNODE*)(state->NodeOffsets + data->NumNodes);
-        last = (PATHFINDNODE*)((int*)data +
-                                                             state->NodeOffsets[data->NumNodes - 1]);
         size = data->NumEvents * data->NumSections * data->NumTracks;
         size = (size + 3) & ~3;
-        state->EventLevels = (unsigned char*)(last->Branches + last->NumBranches);
-        state->Levels = (PathLevel*)(state->EventLevels + size);
-        state->RouteOffsets = (int*)(state->Levels + data->NumLevels);
+        // The other tables follow the last node's branches, one after the other.
+        last = (PATHFINDNODE*)((int*)data + state->NodeOffsets[data->NumNodes - 1]);
+        table = (char*)last->Branches;
+        table += last->NumBranches * sizeof(last->Branches[0]);
+        state->EventLevels = (unsigned char*)table;
+        table += size;
+        state->Levels = (PathLevel*)table;
+        table += data->NumLevels * sizeof(PathLevel);
+        state->RouteOffsets = (int*)table;
         state->TrackOffsets = (int*)data + state->RouteOffsets[data->NumRoutes];
         state->StreamRecords = (PathStreamRecord*)(state->TrackOffsets + data->NumTracks);
         state->ServiceStep = 50;
