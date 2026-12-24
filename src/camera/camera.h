@@ -2,6 +2,7 @@
 #define CAMERA_CAMERA_H
 
 #include "math/vector.h"
+#include "sound/bxaudio.h"
 
 class cBoarder;
 struct tCamDirectorCue;
@@ -287,7 +288,17 @@ struct tCamProgress {
 class cBxCamera {
 public:
     cBxCamera();
-    virtual ~cBxCamera();
+    virtual ~cBxCamera() {}
+    // Descriptive name: the present mode.
+    int getMode() { return Mode; }
+    // Descriptive name: makes the view start anew instead of moving smoothly.
+    void restartView()
+    {
+        Unknown004 = 1;
+        Unknown008 = 1;
+        gpBXAudio->BANKMONITOR_CameraChange();
+    }
+    int func_00177DA8() { return Unknown03C; }
     // Descriptive name: moves the camera on by a frame: its targets, regions, script and view.
     virtual void update();
     // Descriptive name: sets the targets up for a rider: himself, the others and those before and after him.
@@ -311,9 +322,6 @@ public:
     void stopScene();
     // Descriptive name: moves the animations of the scene's riders on.
     void updateScene();
-    int func_00177DA8();
-    // Descriptive name: the present mode.
-    int getMode();
     // Descriptive name: starts a script of the camera.
     void startScript(const char* name, int arg);
     int func_00175E50();
@@ -338,8 +346,6 @@ public:
     void applyView();
     // Descriptive name: the number of a target's rider.
     int getTargetRider(int target);
-    // Descriptive name: makes the view start anew instead of moving smoothly.
-    void restartView();
     // Descriptive name: sets the mode.
     void setMode(int mode);
     void func_001776F0(int value);

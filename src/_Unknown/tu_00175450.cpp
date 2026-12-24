@@ -1041,37 +1041,12 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00177D98);
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177DA0);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177DA8__9cBxCamera);
-#ifdef SKIP_ASM
-int cBxCamera::func_00177DA8()
-{
-    return Unknown03C;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", restartView__9cBxCamera);
-#ifdef SKIP_ASM
-void cBxCamera::restartView()
-{
-    Unknown004 = 1;
-    Unknown008 = 1;
-    gpBXAudio->BANKMONITOR_CameraChange();
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", getMode__9cBxCamera);
-#ifdef SKIP_ASM
-int cBxCamera::getMode()
-{
-    return Mode;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", _$_9cBxCamera);
-#ifdef SKIP_ASM
-cBxCamera::~cBxCamera()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", __tf9cBxCamera);
 
