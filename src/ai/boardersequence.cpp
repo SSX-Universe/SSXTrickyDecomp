@@ -274,23 +274,23 @@ float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
     }
     case kTrack_Bytes: {
         int index = static_cast<int>(time);
-        float part = time - index;
+        float fraction = time - index;
         float base = fetchFloat24(data);
         data += kTrackNumberSize;
         float scale = fetchFloat24(data);
         data += kTrackNumberSize;
         const unsigned char* values = data + index;
         float first = values[0];
-        if (part == 0.0f) {
+        if (fraction == 0.0f) {
             value = first * scale + base;
         } else {
-            value = (first + part * (values[1] - first)) * scale + base;
+            value = (first + fraction * (values[1] - first)) * scale + base;
         }
         break;
     }
     case kTrack_Shorts: {
         int index = static_cast<int>(time);
-        float part = time - index;
+        float fraction = time - index;
         float base = fetchFloat24(data);
         data += kTrackNumberSize;
         float scale = fetchFloat24(data);
@@ -301,23 +301,23 @@ float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
         number.Bytes.Byte1 = data[1];
         float first = number.Value;
         data += 2;
-        if (part == 0.0f) {
+        if (fraction == 0.0f) {
             value = first * scale + base;
         } else {
-            value = (first + part * ((data[0] | (data[1] << 8)) - first)) * scale + base;
+            value = (first + fraction * ((data[0] | (data[1] << 8)) - first)) * scale + base;
         }
         break;
     }
     case kTrack_Floats: {
         int index = static_cast<int>(time);
-        float part = time - index;
+        float fraction = time - index;
         data += index * 4;
         float first = fetchFloat(data);
         data += 4;
-        if (part == 0.0f) {
+        if (fraction == 0.0f) {
             value = first;
         } else {
-            value = first + part * (fetchFloat(data) - first);
+            value = first + fraction * (fetchFloat(data) - first);
         }
         break;
     }
@@ -1023,9 +1023,9 @@ void cBoarderSequence::updateFrames(float delta)
         float low = before < after ? before : after;
         float high = after < before ? before : after;
         for (int j = 0; j < 4; j++) {
-            int value = Animations[i]->Frames->Marks[j];
-            if (value != tSequenceFrames::kNone) {
-                float mark = value;
+            int frame = Animations[i]->Frames->Marks[j];
+            if (frame != tSequenceFrames::kNone) {
+                float mark = frame;
                 if (mark < high) {
                     MarksPassed |= 1 << j;
                     if (mark >= low) {
@@ -1035,12 +1035,12 @@ void cBoarderSequence::updateFrames(float delta)
             }
         }
         for (int j = 0; j < 4; j++) {
-            int value = Animations[i]->Frames->SoundFrames[j];
-            if (value != tSequenceFrames::kNone) {
-                float mark = value;
-                if (mark < high) {
+            int frame = Animations[i]->Frames->SoundFrames[j];
+            if (frame != tSequenceFrames::kNone) {
+                float sound = frame;
+                if (sound < high) {
                     SoundsPassed |= 1 << j;
-                    if (mark >= low) {
+                    if (sound >= low) {
                         SoundsJustPassed |= 1 << j;
                     }
                 }
@@ -1163,10 +1163,10 @@ void tSkelSequenceList::changeHeadingOffset(float delta)
 
 INCLUDE_ASM("ai/boardersequence", setIsFlipped__17tSkelSequenceListb);
 #ifdef SKIP_ASM
-void tSkelSequenceList::setIsFlipped(bool value)
+void tSkelSequenceList::setIsFlipped(bool isFlipped)
 {
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
-        static_cast<cBoarderSequence*>(node)->IsFlipped = value;
+        static_cast<cBoarderSequence*>(node)->IsFlipped = isFlipped;
     }
 }
 #endif

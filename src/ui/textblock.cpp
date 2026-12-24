@@ -36,7 +36,7 @@ void cTextBlock::draw(int count, int cursor)
 {
     int drawn = 0;
     float y = Y;
-    for (int i = FirstLine; i < 0x80 && Lines[i]; i++) {
+    for (int i = FirstLine; i < kMaxLines && Lines[i]; i++) {
         float x = X;
         if (Centred) {
             x += Width * 0.5f - LineWidths[i] * 0.5f;
@@ -88,7 +88,7 @@ INCLUDE_ASM("ui/textblock", draw__10cTextBlock);
 void cTextBlock::draw()
 {
     float y = Y;
-    for (int i = FirstLine; i < 0x80 && Lines[i]; i++) {
+    for (int i = FirstLine; i < kMaxLines && Lines[i]; i++) {
         float x = X;
         if (Centred) {
             x += Width * 0.5f - LineWidths[i] * 0.5f;
@@ -193,7 +193,7 @@ void cTextBlock::init()
     AlphaScale = 1.0f;
     LineIndent = 0.0f;
     ShiftX = 0.0f;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < kMaxLines; i++) {
         Lines[i] = 0;
     }
 }
@@ -206,7 +206,7 @@ void cTextBlock::clearText()
 {
     SplitText[0] = 0;
     Text[0] = 0;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < kMaxLines; i++) {
         Lines[i] = 0;
     }
 }
@@ -272,9 +272,9 @@ int cTextBlock::addText(const char* text)
 INCLUDE_ASM("ui/textblock", setLineHeight__10cTextBlockf);
 #ifdef SKIP_ASM
 // Sets the height of a line.
-void cTextBlock::setLineHeight(float value)
+void cTextBlock::setLineHeight(float height)
 {
-    LineHeight = value;
+    LineHeight = height;
 }
 #endif
 
@@ -294,23 +294,23 @@ INCLUDE_ASM("ui/textblock", wrapText__10cTextBlocki);
 int cTextBlock::wrapText(int remeasureWord)
 {
     FirstLine = 0;
-    for (int j = 0; j < 0x80; j++) {
+    for (int j = 0; j < kMaxLines; j++) {
         Lines[j] = 0;
     }
     copyText(SplitText, Text);
     if (SplitText[0]) {
-        unsigned short* p = SplitText;
-        unsigned short* start = p;
-        unsigned short* space = p;
+        unsigned short* pos = SplitText;
+        unsigned short* start = pos;
+        unsigned short* space = pos;
         bool end = false;
         int width = Width;
-        for (int i = 0; !end && i < 0x80; p++) {
-            end = *p == 0;
-            bool newLine = *p == '\\';
-            bool blank = *p == ' ';
+        for (int i = 0; !end && i < kMaxLines; pos++) {
+            end = *pos == 0;
+            bool newLine = *pos == '\\';
+            bool blank = *pos == ' ';
             if (blank || end || newLine) {
-                unsigned short saved = *p;
-                *p = 0;
+                unsigned short saved = *pos;
+                *pos = 0;
                 LineWidths[i] = Font->textExtent(start, 0, TextScale);
                 float indent = 0.0f;
                 if (i) {
@@ -323,12 +323,12 @@ int cTextBlock::wrapText(int remeasureWord)
                         Lines[i] = start;
                         i++;
                         space++;
-                        *p = saved;
+                        *pos = saved;
                         start = space;
                         if (remeasureWord) {
-                            p = space;
+                            pos = space;
                         }
-                        if (end && i < 0x80) {
+                        if (end && i < kMaxLines) {
                             LineWidths[i] = Font->textExtent(space, 0, TextScale);
                             Lines[i] = space;
                             i++;
@@ -336,15 +336,15 @@ int cTextBlock::wrapText(int remeasureWord)
                     } else {
                         Lines[i] = start;
                         i++;
-                        space = p + 1;
-                        start = p + 1;
+                        space = pos + 1;
+                        start = pos + 1;
                     }
                 } else if (end) {
                     Lines[i] = start;
                     i++;
                 } else {
-                    *p = saved;
-                    space = p;
+                    *pos = saved;
+                    space = pos;
                 }
             }
         }
@@ -358,7 +358,7 @@ INCLUDE_ASM("ui/textblock", getNumLines__10cTextBlock);
 int cTextBlock::getNumLines()
 {
     int i;
-    for (i = 0; i < 0x80 && Lines[i]; i++) {
+    for (i = 0; i < kMaxLines && Lines[i]; i++) {
     }
     return i;
 }
@@ -370,7 +370,7 @@ INCLUDE_ASM("ui/textblock", getWidth__10cTextBlock);
 int cTextBlock::getWidth()
 {
     int longest = 0;
-    for (int i = 0; i < 0x80 && Lines[i]; i++) {
+    for (int i = 0; i < kMaxLines && Lines[i]; i++) {
         if (longest < LineWidths[i]) {
             longest = LineWidths[i];
         }
@@ -398,7 +398,7 @@ INCLUDE_ASM("ui/textblock", scrollUp__10cTextBlock);
 // Drops the first line.
 void cTextBlock::scrollUp()
 {
-    for (int i = 1; i < 0x80; i++) {
+    for (int i = 1; i < kMaxLines; i++) {
         Lines[i - 1] = Lines[i];
     }
 }

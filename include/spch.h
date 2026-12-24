@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 // The speech library's start-up calls (names from SSX 3).
-int SPCH_GetSampleDataRate(int sampleRate, int sampleBits, unsigned int type);
+int SPCH_GetSampleDataRate(int sampleRate, int sampleBits, unsigned int mode);
 int SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
 int SPCH_GetBankPtrMemSize(int numBanks);
 void SPCH_InitBankMem(int numBanks, void* bankMem);

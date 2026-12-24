@@ -51,7 +51,7 @@ void MIXI_fxadd(int frames)
     int i;
     int line;
     int left;
-    int n;
+    int count;
     int* psrc;
     int* pdst;
     SNDFXDELAY* pdelay;
@@ -93,17 +93,17 @@ void MIXI_fxadd(int frames)
                 if (pdelay->readpos <= 0) {
                     pdelay->readpos = pdelay->size;
                 }
-                n = left;
-                if (pdelay->writepos < n) {
-                    n = pdelay->writepos;
+                count = left;
+                if (pdelay->writepos < count) {
+                    count = pdelay->writepos;
                 }
-                if (pdelay->readpos < n) {
-                    n = pdelay->readpos;
+                if (pdelay->readpos < count) {
+                    count = pdelay->readpos;
                 }
-                MIXI_rundelay(pdelay, n, psrc + (frames - left), pdst + (frames - left));
-                left -= n;
-                pdelay->writepos -= n;
-                pdelay->readpos -= n;
+                MIXI_rundelay(pdelay, count, psrc + (frames - left), pdst + (frames - left));
+                left -= count;
+                pdelay->writepos -= count;
+                pdelay->readpos -= count;
             }
         }
     }

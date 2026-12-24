@@ -52,8 +52,8 @@ INCLUDE_ASM("ai/ridermetrix", getCurTrickPower__12cRiderMetrix);
 #ifdef SKIP_ASM
 float cRiderMetrix::getCurTrickPower()
 {
-    float value = CurTrickPower * 0.6786545f;
-    return value < 0.0f ? 0.0f : value;
+    float power = CurTrickPower * 0.6786545f;
+    return power < 0.0f ? 0.0f : power;
 }
 #endif
 
@@ -61,11 +61,11 @@ INCLUDE_ASM("ai/ridermetrix", getCurTrickPointsWithMult__12cRiderMetrix);
 #ifdef SKIP_ASM
 int cRiderMetrix::getCurTrickPointsWithMult()
 {
-    float value = CurTrickPointMult * CurTrickPower * 0.6786545f;
-    if (value < 0.0f) {
+    float power = CurTrickPointMult * CurTrickPower * 0.6786545f;
+    if (power < 0.0f) {
         return 0;
     }
-    int points = EA::Math::floatToInt(value * 10000.0f + 5.0f);
+    int points = EA::Math::floatToInt(power * 10000.0f + 5.0f);
     return points - points % 10;
 }
 #endif
@@ -74,11 +74,11 @@ INCLUDE_ASM("ai/ridermetrix", getCurTrickPoints__12cRiderMetrix);
 #ifdef SKIP_ASM
 int cRiderMetrix::getCurTrickPoints()
 {
-    float value = CurTrickPower * 0.6786545f;
-    if (value < 0.0f) {
+    float power = CurTrickPower * 0.6786545f;
+    if (power < 0.0f) {
         return 0;
     }
-    int points = EA::Math::floatToInt(value * 10000.0f + 5.0f);
+    int points = EA::Math::floatToInt(power * 10000.0f + 5.0f);
     return points - points % 10;
 }
 #endif
@@ -219,12 +219,12 @@ void cRiderMetrix::addTimeBonus(float seconds)
 
 INCLUDE_ASM("ai/ridermetrix", evCheckpoint__12cRiderMetrixif);
 #ifdef SKIP_ASM
-void cRiderMetrix::evCheckpoint(int isShowoff, float value)
+void cRiderMetrix::evCheckpoint(int isShowoff, float timeOrLead)
 {
     if (isShowoff) {
-        addHUDfx(kHFX_CheckpointTime, EA::Math::floatToInt(value), 0, 2.5f);
+        addHUDfx(kHFX_CheckpointTime, EA::Math::floatToInt(timeOrLead), 0, 2.5f);
     } else {
-        addHUDfx(kHFX_CheckpointLead, EA::Math::floatToInt(-value), 0, 5.0f);
+        addHUDfx(kHFX_CheckpointLead, EA::Math::floatToInt(-timeOrLead), 0, 5.0f);
     }
 }
 #endif

@@ -35,7 +35,7 @@ cBoarderSphereTree::cBoarderSphereTree(const cBoarderSphereTree& other)
 
 INCLUDE_ASM("intersect/riderspheretree", init__18cBoarderSphereTreef);
 #ifdef SKIP_ASM
-// Sets the spheres' radii and turns them all on; the bounding sphere's radius is 100 times size.
+// Sets the spheres' radii (Update shows where each one is) and turns them all on; the bounding sphere's radius is 100 times size.
 void cBoarderSphereTree::init(float size)
 {
     sphMask = 0xFFFFFFFF;
@@ -99,17 +99,17 @@ INCLUDE_ASM("intersect/riderspheretree", Update__18cBoarderSphereTree);
 // two feet, along the board.
 void cBoarderSphereTree::Update()
 {
-    Spheres[0].Center = getMatrixPosition(Bones[2]);
-    Spheres[1].Center = getMatrixPosition(Bones[4]);  // the head
-    Spheres[2].Center = getMatrixPosition(Bones[6]);  // the elbows
+    Spheres[0].Center = getMatrixPosition(Bones[2]); // the back
+    Spheres[1].Center = getMatrixPosition(Bones[4]); // the head
+    Spheres[2].Center = getMatrixPosition(Bones[6]); // the elbows
     Spheres[3].Center = getMatrixPosition(Bones[10]);
-    Spheres[4].Center = getMatrixPosition(Bones[7]);  // the wrists
+    Spheres[4].Center = getMatrixPosition(Bones[7]); // the wrists
     Spheres[5].Center = getMatrixPosition(Bones[11]);
-    Spheres[6].Center = getMatrixPosition(Bones[8]);  // the hands
+    Spheres[6].Center = getMatrixPosition(Bones[8]); // the hands
     Spheres[7].Center = getMatrixPosition(Bones[12]);
-    Spheres[8].Center = getMatrixPosition(Bones[13]);
+    Spheres[8].Center = getMatrixPosition(Bones[13]); // the hips
     Spheres[9].Center = getMatrixPosition(Bones[16]);
-    Spheres[10].Center = getMatrixPosition(Bones[14]);
+    Spheres[10].Center = getMatrixPosition(Bones[14]); // the knees
     Spheres[11].Center = getMatrixPosition(Bones[17]);
     Spheres[12].Center = getMatrixPosition(Bones[15]); // the feet
     Spheres[13].Center = getMatrixPosition(Bones[18]);
@@ -194,26 +194,26 @@ void cBoarderSphereTree::GetBoundBox(tBoundBox& box) const
     box.MinPoint = box.MaxPoint = boundCen;
     int count = Count;
     for (int i = 0; i < count; i++) {
-        const tBoarderSphere* s = &Spheres[i];
-        float r = s->Radius;
-        float v;
-        if ((v = s->Center.Vector.X - r) < box.MinPoint.Vector.X) {
-            box.MinPoint.Vector.X = v;
+        const tBoarderSphere* sphere = &Spheres[i];
+        float radius = sphere->Radius;
+        float edge;
+        if ((edge = sphere->Center.Vector.X - radius) < box.MinPoint.Vector.X) {
+            box.MinPoint.Vector.X = edge;
         }
-        if ((v = s->Center.Vector.Y - r) < box.MinPoint.Vector.Y) {
-            box.MinPoint.Vector.Y = v;
+        if ((edge = sphere->Center.Vector.Y - radius) < box.MinPoint.Vector.Y) {
+            box.MinPoint.Vector.Y = edge;
         }
-        if ((v = s->Center.Vector.Z - r) < box.MinPoint.Vector.Z) {
-            box.MinPoint.Vector.Z = v;
+        if ((edge = sphere->Center.Vector.Z - radius) < box.MinPoint.Vector.Z) {
+            box.MinPoint.Vector.Z = edge;
         }
-        if (box.MaxPoint.Vector.X < (v = s->Center.Vector.X + r)) {
-            box.MaxPoint.Vector.X = v;
+        if (box.MaxPoint.Vector.X < (edge = sphere->Center.Vector.X + radius)) {
+            box.MaxPoint.Vector.X = edge;
         }
-        if (box.MaxPoint.Vector.Y < (v = s->Center.Vector.Y + r)) {
-            box.MaxPoint.Vector.Y = v;
+        if (box.MaxPoint.Vector.Y < (edge = sphere->Center.Vector.Y + radius)) {
+            box.MaxPoint.Vector.Y = edge;
         }
-        if (box.MaxPoint.Vector.Z < (v = s->Center.Vector.Z + r)) {
-            box.MaxPoint.Vector.Z = v;
+        if (box.MaxPoint.Vector.Z < (edge = sphere->Center.Vector.Z + radius)) {
+            box.MaxPoint.Vector.Z = edge;
         }
     }
 }
@@ -241,26 +241,26 @@ void cBoarderSphereTree::GetMaskBoundBox(t4Vector& min, t4Vector& max) const
         if (!(sphMask & (1 << i))) {
             continue;
         }
-        t4Vector v(Spheres[i].Radius, Spheres[i].Radius, Spheres[i].Radius, 1.0f);
-        t4Vector lo = Spheres[i].Center - v;
-        if (lo.Vector.X < min.x()) {
-            min.x() = lo.Vector.X;
+        t4Vector extent(Spheres[i].Radius, Spheres[i].Radius, Spheres[i].Radius, 1.0f);
+        t4Vector corner = Spheres[i].Center - extent;
+        if (corner.Vector.X < min.x()) {
+            min.x() = corner.Vector.X;
         }
-        if (lo.Vector.Y < min.y()) {
-            min.y() = lo.Vector.Y;
+        if (corner.Vector.Y < min.y()) {
+            min.y() = corner.Vector.Y;
         }
-        if (lo.Vector.Z < min.z()) {
-            min.z() = lo.Vector.Z;
+        if (corner.Vector.Z < min.z()) {
+            min.z() = corner.Vector.Z;
         }
-        lo = Spheres[i].Center + v;
-        if (lo.Vector.X > max.x()) {
-            max.x() = lo.Vector.X;
+        corner = Spheres[i].Center + extent;
+        if (corner.Vector.X > max.x()) {
+            max.x() = corner.Vector.X;
         }
-        if (lo.Vector.Y > max.y()) {
-            max.y() = lo.Vector.Y;
+        if (corner.Vector.Y > max.y()) {
+            max.y() = corner.Vector.Y;
         }
-        if (lo.Vector.Z > max.z()) {
-            max.z() = lo.Vector.Z;
+        if (corner.Vector.Z > max.z()) {
+            max.z() = corner.Vector.Z;
         }
     }
 }
@@ -269,8 +269,8 @@ void cBoarderSphereTree::GetMaskBoundBox(t4Vector& min, t4Vector& max) const
 INCLUDE_ASM("intersect/riderspheretree", IsRiderCollision__18cBoarderSphereTreeRC18cBoarderSphereTreeR8t4VectorT2);
 #ifdef SKIP_ASM
 // Tests the bounding spheres, then each of this tree's spheres against each of the other's. On the first overlap,
-// direction gets the push out of it and position the contact point.
-bool cBoarderSphereTree::IsRiderCollision(const cBoarderSphereTree& other, t4Vector& direction, t4Vector& position)
+// overlap gets the push out of it and position the contact point.
+bool cBoarderSphereTree::IsRiderCollision(const cBoarderSphereTree& other, t4Vector& overlap, t4Vector& position)
 {
     t4Vector diff;
     float rad = other.boundRad + boundRad;
@@ -287,7 +287,7 @@ bool cBoarderSphereTree::IsRiderCollision(const cBoarderSphereTree& other, t4Vec
                 if (distSq < radSq) {
                     t4Vector normal = !diff;
                     float depth = rad - EA::Math::fSqrt(distSq);
-                    direction = normal * depth;
+                    overlap = normal * depth;
                     position = Spheres[i].Center - normal * (Spheres[i].Radius - depth);
                     return true;
                 }
@@ -300,20 +300,20 @@ bool cBoarderSphereTree::IsRiderCollision(const cBoarderSphereTree& other, t4Vec
 
 INCLUDE_ASM("intersect/riderspheretree", IsTriCollision__18cBoarderSphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
 #ifdef SKIP_ASM
-// Descriptive name: whether the sphere (squared radius radSq) reaches the segment from p along edge: v is the sphere's
-// centre relative to p and vv its squared length.
-static inline bool EdgeHitsSphere(const t4Vector& v, float vv, const t4Vector& edge, float radSq)
+// Descriptive name: whether the sphere (squared radius radSq) reaches the segment from p along edge: offset is the sphere's
+// centre relative to p and distSq its squared length.
+static inline bool EdgeHitsSphere(const t4Vector& offset, float distSq, const t4Vector& edge, float radSq)
 {
     float length = ~edge;
-    float t = (v * edge) / length;
-    if (t < 0.0f) {
+    float along = (offset * edge) / length;
+    if (along < 0.0f) {
         return false;
     }
-    float perpSq = vv - t * t;
+    float perpSq = distSq - along * along;
     if (radSq < perpSq) {
         return false;
     }
-    if (length < t - EA::Math::fSqrt(radSq - perpSq)) {
+    if (length < along - EA::Math::fSqrt(radSq - perpSq)) {
         return false;
     }
     return true;
@@ -328,19 +328,19 @@ static inline int SphereTouchesTri(const t4Vector& centre, float radius, const t
         return 1;
     }
     float radSq = radius * radius;
-    t4Vector v = centre - a;
-    float vv = v * v;
-    if (vv < radSq) {
+    t4Vector fromA = centre - a;
+    float distSqA = fromA * fromA;
+    if (distSqA < radSq) {
         return 1;
     }
-    if (EdgeHitsSphere(v, vv, b - a, radSq)) {
+    if (EdgeHitsSphere(fromA, distSqA, b - a, radSq)) {
         return 1;
     }
-    if (EdgeHitsSphere(v, vv, c - a, radSq)) {
+    if (EdgeHitsSphere(fromA, distSqA, c - a, radSq)) {
         return 1;
     }
-    t4Vector w = centre - b;
-    if (EdgeHitsSphere(w, w * w, c - b, radSq)) {
+    t4Vector fromB = centre - b;
+    if (EdgeHitsSphere(fromB, fromB * fromB, c - b, radSq)) {
         return 1;
     }
     return 0;

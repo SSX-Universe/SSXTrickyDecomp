@@ -537,12 +537,12 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 #ifdef SKIP_ASM
 // Runs atom(priority, data) with the file system's priority limit raised to priority, then restores
 // the limit and starts any operation that can now run.
-int FILESYS_atomic(int (*atom)(int priority, void* data), int unused, int priority, void* data)
+int FILESYS_atomic(int (*atom)(int priority, void* request), int unused, int priority, void* request)
 {
     int oldLimit = gFileDevice.minpriority;
     int result;
     gFileDevice.minpriority = priority;
-    result = atom(priority, data);
+    result = atom(priority, request);
     gFileDevice.minpriority = oldLimit;
     iFILESYS_ExecCommand(0);
     return result;

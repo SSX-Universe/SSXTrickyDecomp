@@ -141,12 +141,7 @@ void cCruiseControl::tauntRider()
             if (isRival) {
                 float angle = minradian(Slots[i].Theta - Heading);
                 if (Slots[i].XYDist < 1000.13214f && EA::Math::fAbs(angle) > deg2rad(60.0f)) {
-                    RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
-                                              boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
-                                              boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                                              boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
-                                              boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
-                                              boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
+                    RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
                     SayToRider(gpBXAudio, this, cAppMan::TheAppMan->Game->getRider(i));
                     if (EA::Math::fAbs(angle) > deg2rad(135.0f)) {
                         RiderAnim.play(kAID_RT_AITAUNT, 0, PLAY_FROM_START);
@@ -166,6 +161,7 @@ void cCruiseControl::tauntRider()
 
 INCLUDE_ASM("ai/control/cruisecontrol", playLeanAnim__14cCruiseControl);
 #ifdef SKIP_ASM
+// Lets the arms bobble now and then in a sharp turn.
 void cCruiseControl::playLeanAnim()
 {
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
@@ -467,11 +463,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__18cLandNormalControli);
 void cLandNormalControl::gainFocus(int previous)
 {
     if (LandCrouch > 0.25f) {
-        RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) | boneMask(kRiderJoint_Shoulder1) |
-                                  boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                                  boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
-                                  boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) | boneMask(kRiderJoint_Spine1) |
-                                  boneMask(kRiderJoint_Spine2));
+        RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
         t4Vector direction = !Velocity;
         direction = !(direction - direction * Up * Up);
         if (EA::Math::fAbs(Forward * direction) > 0.866f) {
@@ -567,6 +559,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__15cPrewindControlRC11tControlCmd
 #ifdef SKIP_ASM
 void cPrewindControl::update(const tControlCmd& cmd)
 {
+    // An aborted jump unwinds first, then goes on riding.
     if (RailslideMode == kRSM_None && (cmd.PrewindCmd.JumpAbort || IsAborted || FinishTime >= 0)) {
         PrewindSpin.RateSlide(0.0f, 2.000505f);
         PrewindFlip.RateSlide(0.0f, 2.000505f);
@@ -577,6 +570,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
             return;
         }
     } else if (!cmd.PrewindCmd.JumpHeld) {
+        // The button is let go: jump, with what has been wound up.
         Crouch.RateSlide(0.0f, 13.333333f);
         LaunchAmount = Crouch.X;
         float spin = EA::Math::fAbs(PrewindSpin.X);
@@ -591,6 +585,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
         }
         if (spin != 0.0f || flip != 0.0f) {
             float angle = EA::Math::fATan2(flip, spin);
+            // Within ten degrees of one of the two only that one counts.
             if (angle > 1.3962256f) {
                 PrewindSpin.clear();
             } else if (angle < 0.17457072f) {
@@ -688,7 +683,7 @@ void cPrewindControl::slidePrewind(float target, int flip, tBoarderValue* value,
         target = -target;
     }
     value->RateSlide(target, rate * EA::Math::fAbs(target - value->X) *
-                                 (Entry->Stats[kAbility_Prewind] * 0.32901537f * (1.0f / 255.0f) + 0.8124317f));
+                                 scaleAbility(Entry->Stats[kAbility_Prewind], 0.32901537f, 0.8124317f));
 }
 #endif
 

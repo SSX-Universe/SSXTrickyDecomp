@@ -22,9 +22,9 @@ static inline unsigned int getLittleEndian(const void* src, int bytes)
 
 INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_getstate);
 #ifdef SKIP_ASM
-int LOCALE_getstate(const void* data, unsigned int state)
+int LOCALE_getstate(const void* file, unsigned int state)
 {
-    const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(data);
+    const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(file);
 
     switch (state) {
     case LOCALESTATE_LANGUAGE:
@@ -33,7 +33,7 @@ int LOCALE_getstate(const void* data, unsigned int state)
         return getLittleEndian(&header->languagecount, 2);
     case LOCALESTATE_STRINGCOUNT: {
         const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
-            static_cast<const char*>(data) + getLittleEndian(&header->LanguageOffsets[header->languageid], 4));
+            static_cast<const char*>(file) + getLittleEndian(&header->LanguageOffsets[header->languageid], 4));
         return getLittleEndian(&language->stringcount, 4);
     }
     case LOCALESTATE_HASINDEX:
@@ -47,14 +47,14 @@ INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_setstate);
 #ifdef SKIP_ASM
 // Sets LOCALE_HEADER::languageid, unless skip is set. The loop writes the same two bytes once more, the low one first, as the
 // file has them.
-void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int value)
+void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int languageid)
 {
     if (!skip) {
-        header->languageid = value;
+        header->languageid = languageid;
         unsigned char* bytes = reinterpret_cast<unsigned char*>(&header->languageid);
         for (int i = 2; i != 0; i--) {
-            *bytes++ = value;
-            value >>= 8;
+            *bytes++ = languageid;
+            languageid >>= 8;
         }
     }
 }
@@ -98,16 +98,16 @@ static inline const unsigned short* getstring(const LOCALE_LANGUAGE* language, i
 
 // The string of an id in the current language, or 0 when it is out of range. A file with an
 // index maps the id through it first.
-const unsigned short* LOCALE_getstr(const void* data, int id)
+const unsigned short* LOCALE_getstr(const void* file, int id)
 {
-    const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(data);
+    const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(file);
 
     if (getLittleEndian(&header->flags, 4) & LOCALEF_INDEX) {
         id = getstringidbyindex(
-            id, reinterpret_cast<const LOCALE_INDEX*>(static_cast<const char*>(data) + getLittleEndian(&header->chunksize, 4)));
+            id, reinterpret_cast<const LOCALE_INDEX*>(static_cast<const char*>(file) + getLittleEndian(&header->chunksize, 4)));
     }
     const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
-        static_cast<const char*>(data) + getLittleEndian(&header->LanguageOffsets[getLittleEndian(&header->languageid, 2)], 4));
+        static_cast<const char*>(file) + getLittleEndian(&header->LanguageOffsets[getLittleEndian(&header->languageid, 2)], 4));
     return getstring(language, id);
 }
 #endif

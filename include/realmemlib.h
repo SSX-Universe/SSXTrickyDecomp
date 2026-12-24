@@ -16,7 +16,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int MEMSYS_validaddress(const void* data, int size, int flags);
+int MEMSYS_validaddress(const void* address, int size, int flags);
 int func_002CD790(void);
 int MEM_tailsize(int type);
 int MEM_size(void* data);

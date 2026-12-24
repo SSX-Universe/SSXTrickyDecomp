@@ -35,8 +35,8 @@ struct tFloat4 {
 // Descriptive name: a picture of a loading screen: a part of a texture and the size it is drawn at.
 struct tSpinnerSlot {
     /* 0x00 */ int Id; // the texture, or -1
-    /* 0x04 */ float ScaleX; // the size in pixels
-    /* 0x08 */ float ScaleY;
+    /* 0x04 */ float Width; // the size it is drawn at, in pixels
+    /* 0x08 */ float Height;
     // Descriptive names: the edges in the texture, from 0 to 1, as in tOverlayPicture.
     /* 0x0C */ float TexTop;
     /* 0x10 */ float TexLeft;
@@ -45,8 +45,8 @@ struct tSpinnerSlot {
     tSpinnerSlot()
     {
         Id = -1;
-        ScaleX = 1.0f;
-        ScaleY = 1.0f;
+        Width = 1.0f;
+        Height = 1.0f;
         TexTop = 0.0f;
         TexLeft = 0.0f;
         TexRight = 1.0f;
@@ -91,12 +91,11 @@ enum tPrizeKind {
     PRIZE_KIND_TRICK_BOOK
 };
 
-// One of the prizes a race gave (0xC bytes); gNumPrizes is their number.
 // Descriptive name: One of the prizes a race gave.
 struct tPrize {
     /* 0x0 */ int Player;
     /* 0x4 */ tPrizeKind Kind;
-    /* 0x8 */ int Index; // its index
+    /* 0x8 */ int Index; // which course, rider, board, outfit, rank or medal; for a trick book prize how many tricks
 };
 // Descriptive name: How many prizes the last race gave.
 extern int gNumPrizes;
@@ -111,12 +110,10 @@ inline int getPrizes(const tPrize*& prizes)
     return gNumPrizes;
 }
 
-// The text ids of the two-player screen (0xE81 to 0xE84, set each time).
-// Descriptive name: The text ids of the two-player loading screen.
+// Descriptive name: the text ids of the four stats on the two-player loading screen, set each time.
 extern int gTwoPlayerLoadTexts[4];
 
-// The path of the picture archive the loading screens open (data/textures/ps2load.big).
-// Descriptive name: The path "data/textures/ps2load.big".
+// Descriptive name: the picture archive that the loading screens open.
 extern char kLoadScreenArchive[];
 
 // Descriptive names: what cFlakeSpinnerLoad::continueLoad waits for.
@@ -140,13 +137,19 @@ enum tSpinnerSlotId {
     kSlot_BarEmpty = 18,
     kSlot_BarEnd = 19,
     kSlot_Tutorial = 20,     // the pad of the trick tutorial
+    kSlot_StickUpDown = 21,  // the left stick on that pad, inferred from the texts beside them
+    kSlot_StickLeftRight = 22,
     kSlot_BackdropLast = 23, // the piece that ends the backdrop on the right
     kSlot_BackdropStep = 24, // the piece at each of its two steps
     kSlot_MirroredBarFilled = 25, // the same for a bar that grows to the left
     kSlot_MirroredBarEmpty = 26,
     kSlot_MirroredBarEnd = 27,
-    kNumSpinnerSlots = 28
+    kNumSpinnerSlots = 28,
+    kNumProgressIcons = 10
 };
+
+// Descriptive name: the step of the next module's load at which the loading screens end their sound.
+enum { kSoundStopStep = 8 };
 
 // The base of the loading screens. Its own load runs first, a step each frame, while the screen is black; then it is
 // shown while the next module loads. Size 0x40C.
@@ -180,11 +183,10 @@ public:
     // Descriptive name: Draws the border of the load screen.
     void drawBorder(tSpinnerSlot* slots);
     // Descriptive name: Draws the spinning snowflake.
-    void drawFlake(float x, float value);
-    // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
-    // Descriptive name: draws a panel of the loading screen: its picture, shadow and text.
-    void drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
-                       float size, int context);
+    void drawFlake(float x, float angle);
+    // Descriptive name: draws a picture with a black shadow and a text on it, or none. Neither slots nor size is used.
+    void drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float alpha,
+                   float size, int layer);
     // Descriptive name: Draws the backdrop of the load screen.
     void drawBackdrop(tSpinnerSlot* slots);
 

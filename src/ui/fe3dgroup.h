@@ -23,7 +23,7 @@ public:
         offset.Vector.W = 0.0f;
         Position += offset;
     }
-    virtual void render(int value);
+    virtual void render(int parentMatrix);
     virtual void renderText();
     virtual void update();
     virtual void skipActivity()

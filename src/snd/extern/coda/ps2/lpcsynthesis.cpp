@@ -10,7 +10,7 @@ INCLUDE_ASM("snd/extern/coda/ps2/lpcsynthesis", lpcsynthesis__3SndiPCfPfT3);
 // MicroTalk's synthesis filter: 12 taps, all poles, in place over blocks of 12 samples, at least one of them. The
 // history has the newest sample first. Retail uses f20 to f23, f30 and f31 without saving them, so they are left out of the
 // clobbers.
-void Snd::lpcsynthesis(int count, const float* lpc, float* history, float* data)
+void Snd::lpcsynthesis(int count, const float* lpc, float* history, float* samples)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
@@ -249,7 +249,7 @@ void Snd::lpcsynthesis(int count, const float* lpc, float* history, float* data)
                      "swc1       $f22, 0x28(%3)\n"
                      "swc1       $f23, 0x2C(%3)\n"
                      ".set pop\n"
-                     : "+r"(count), "+r"(data)
+                     : "+r"(count), "+r"(samples)
                      : "r"(lpc), "r"(history)
                      : "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f6", "$f7", "$f8", "$f9", "$f10", "$f11",
                        "$f12", "$f13", "$f14", "$f15", "$f16", "$f17", "$f18", "$f19", "memory");

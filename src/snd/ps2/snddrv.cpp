@@ -497,10 +497,12 @@ void SNDDRV_initpacketbuffer(void)
     memset(SndDrvPs2.ppacketbuf, 0, PACKETBUFSIZE);
     length = samples = (sndgs.sso.set.outputrate << 9) / 48000;
     SndDrvPs2.packetbufused = 0;
+    // The header, with its size filled in at the end
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf) = PACKET_HEADER;
     SndDrvPs2.packetbufused += 4;
     SndDrvPs2.ppackethdr = reinterpret_cast<unsigned int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     SndDrvPs2.packetbufused += 0xC;
+    // The commands to the SPU's voices, behind the size of the table
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_VOICES;
     SndDrvPs2.packetbufused += 4;
     size = reinterpret_cast<int*>(packetalloc(4));
@@ -511,6 +513,7 @@ void SNDDRV_initpacketbuffer(void)
         SndDrvPs2.packetbufused++;
         (*size)++;
     }
+    // The mix that goes to the IOP's effects
     if (sndgs.sso.set.routemaincpufxtoiopcpu) {
         *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_FXSEND;
         SndDrvPs2.packetbufused += 4;
@@ -518,6 +521,7 @@ void SNDDRV_initpacketbuffer(void)
         MIX_setfxdest(reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused));
         SndDrvPs2.packetbufused += samples * 4;
     }
+    // The mixed output, one channel after the other
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_PCM;
     SndDrvPs2.packetbufused += 4;
     pcmSize = reinterpret_cast<unsigned short*>(packetalloc(0xC));
@@ -542,6 +546,7 @@ void SNDDRV_initpacketbuffer(void)
         SndDrvPs2.pdtsout = SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused;
         SndDrvPs2.packetbufused += DTS_OUTPUTSIZE;
     }
+    // The tail, which holds the same tick as the header
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_TAIL;
     SndDrvPs2.packetbufused += 4;
     SndDrvPs2.ppackettail = reinterpret_cast<unsigned int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
@@ -1689,15 +1694,15 @@ int SNDDRV_transferspace(void)
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmatospr);
 #ifdef SKIP_ASM
 // Copies count quadwords to the scratchpad; the flag SPRDMA_WAIT waits for the end.
-void SNDDRV_dmatospr(int a, int b, int count, int flags)
+void SNDDRV_dmatospr(int source, int dest, int count, int flags)
 {
     int status;
 
     do {
         status = *D9_CHCR;
     } while (status & DMACHCR_START);
-    *D9_MADR = a;
-    *D9_SADR = b;
+    *D9_MADR = source;
+    *D9_SADR = dest;
     *D9_QWC = count;
     *D9_CHCR = DMACHCR_START;
     if (flags & SPRDMA_WAIT) {
@@ -1711,15 +1716,15 @@ void SNDDRV_dmatospr(int a, int b, int count, int flags)
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmafromspr);
 #ifdef SKIP_ASM
 // Copies count quadwords from the scratchpad; the flag SPRDMA_WAIT waits for the end.
-void SNDDRV_dmafromspr(int a, int b, int count, int flags)
+void SNDDRV_dmafromspr(int source, int dest, int count, int flags)
 {
     int status;
 
     do {
         status = *D8_CHCR;
     } while (status & DMACHCR_START);
-    *D8_MADR = b;
-    *D8_SADR = a;
+    *D8_MADR = dest;
+    *D8_SADR = source;
     *D8_QWC = count;
     *D8_CHCR = DMACHCR_START;
     if (flags & SPRDMA_WAIT) {

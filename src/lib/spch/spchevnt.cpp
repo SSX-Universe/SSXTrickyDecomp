@@ -181,8 +181,8 @@ int iSPCH_FindEventSlot(unsigned int level, int channel, int linked)
     now = SPCHEXT_gettick();
     for (i = 0; i < SPCH_MAXEVENTS; i++) {
         if (gVoxEvents.events[i].linked == 0) {
-            unsigned int t = gVoxEvents.events[i].event->timeout;
-            if (t != 0 && t < now - gVoxEvents.events[i].time && skip != i) {
+            unsigned int timeout = gVoxEvents.events[i].event->timeout;
+            if (timeout != 0 && timeout < now - gVoxEvents.events[i].time && skip != i) {
                 iSPCH_ClearEvent(i);
                 result = i;
                 return result;
@@ -192,9 +192,9 @@ int iSPCH_FindEventSlot(unsigned int level, int channel, int linked)
     for (i = 0; i < SPCH_MAXEVENTS; i++) {
         if (gVoxEvents.events[i].linked == 0) {
             unsigned int other;
-            unsigned int lv = gVoxEvents.events[i].event->level;
+            unsigned int eventLevel = gVoxEvents.events[i].event->level;
             other = gVoxEvents.events[i].channel;
-            if (!(level < lv) && other == channel && i != skip) {
+            if (!(level < eventLevel) && other == channel && i != skip) {
                 gVoxEvents.events[i].active = 0;
                 result = i;
                 gVoxEvents.counts[other]--;
@@ -306,16 +306,16 @@ INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
 void SPCH_AddEventV(int first, int count, ...)
 {
     int args[SPCH_MAXPARMS];
-    int* p;
+    int* next;
     va_list ap;
 
     args[0] = first;
     va_start(ap, count);
     if (count > 0) {
-        p = &args[1];
+        next = &args[1];
         do {
             count--;
-            *p++ = va_arg(ap, int);
+            *next++ = va_arg(ap, int);
         } while (count != 0);
     }
     va_end(ap);
@@ -435,15 +435,16 @@ int iSPCH_ChooseEvent(int channel)
             int found = 0;
 
             if ((rec->flags >> VOXEVENT_FOLLOW) & 1) {
-                unsigned char* p = reinterpret_cast<unsigned char*>(rec) + (((rec->numsentences * 2 + 3) & 0xFFFFFFFC) + 0xC);
-                p += (rec->numrules * 3 + 3) & ~3;
+                // The follow list is behind the sentences, the rules and the context data.
+                unsigned char* list = reinterpret_cast<unsigned char*>(rec) + (((rec->numsentences * 2 + 3) & 0xFFFFFFFC) + 0xC);
+                list += (rec->numrules * 3 + 3) & ~3;
 
                 found = 1;
                 if ((rec->flags >> VOXEVENT_CONTEXT) & 1) {
-                    p += (rec->numsentences * 2 + 7) & 0xFFFFFFFC;
+                    list += (rec->numsentences * 2 + 7) & 0xFFFFFFFC;
                 }
-                follow.count = p[0];
-                follow.ids = reinterpret_cast<unsigned short*>(p + 2);
+                follow.count = list[0];
+                follow.ids = reinterpret_cast<unsigned short*>(list + 2);
             }
             listed = found;
         }
@@ -679,10 +680,10 @@ void SPCH_SetFilter(int filter, int channel)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventDatInfo);
 #ifdef SKIP_ASM
-void SPCH_GetEventDatInfo(VoxDat* bank, int* a, int* b)
+void SPCH_GetEventDatInfo(VoxDat* bank, int* unknown08, int* datId)
 {
-    *a = bank->Unknown08;
-    *b = bank->datId;
+    *unknown08 = bank->Unknown08;
+    *datId = bank->datId;
 }
 #endif
 

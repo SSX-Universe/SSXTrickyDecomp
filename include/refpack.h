@@ -33,7 +33,7 @@ int REF_decode(const void* src, void* dest, int unpack);
 int HUFF_decompress(const void* src, void* dest, int tables);
 extern "C" {
 // Descriptive names.
-int S3_decompress(const void* src, void* dest, int unpack);    // DXT images
+int S3_decompress(const void* packed, void* dest, int unpack);    // DXT images
 int BTREE_decompress(const void* src, void* dest, int unpack); // byte pairs
 void BTREE_chase(unsigned char node);
 }
