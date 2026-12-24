@@ -133,15 +133,14 @@ void formatSignedTime(int time, unsigned short* out)
 
 INCLUDE_ASM("ui/overlayman", drawWrappedText__FPCcffffRC5tARGBi);
 #ifdef SKIP_ASM
-// Draws a text in lines of at most width, broken at the spaces and centred on x. Flag 1: a text that fits in one
-// line is centred too; flag 2: y is the bottom of the text.
+// Draws a text in lines of at most width, broken at the spaces and centred on x (tWrappedTextFlags).
 void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags)
 {
     cFont* font = cAppMan::TheAppMan->MenuFont;
     gShapeRenderer.setColour(colour);
     float textWidth = font->textExtent(text, 0, scale);
     if (textWidth <= width) {
-        if (flags & 1) {
+        if (flags & WRAPPED_CENTRE_SHORT) {
             x -= textWidth * 0.5f;
         }
         font->textShadowed(scale, x, y, text);
@@ -156,6 +155,7 @@ void drawWrappedText(const char* text, float x, float y, float width, float scal
     char** end = ends;
     float height = 0.0f;
     float lineHeight = font->MaxCharHeight * scale + 4.0f;
+    // Find the space each line ends at: the last one before the line gets too wide.
     while (true) {
         if (*current == ' ' || *current == 0) {
             int lineWidth;
@@ -174,7 +174,7 @@ void drawWrappedText(const char* text, float x, float y, float width, float scal
             }
             if (*current == 0) {
                 *end = current;
-                if (flags & 2) {
+                if (flags & WRAPPED_UP_TO_Y) {
                     y -= height;
                 }
                 break;
@@ -183,6 +183,7 @@ void drawWrappedText(const char* text, float x, float y, float width, float scal
         }
         current++;
     }
+    // Draw the lines, with the text cut at each end for as long.
     line = buffer;
     end = ends;
     while (true) {
@@ -929,6 +930,7 @@ void cBackdropOverlay::updatePanelMove()
             PanelAlphaStep = 0.0f;
         }
     }
+    // From the sides the panel slows down as it comes in.
     PanelX += PanelStepX;
     PanelStepX += PanelStepChangeX;
     if (PanelFlags & MOVE_FROM_LEFT) {
@@ -963,6 +965,7 @@ void cBackdropOverlay::updatePanelMove()
             PanelStepY = 0.0f;
         }
     }
+    // It grows only after its delay.
     if (PanelDelay > 0.0f) {
         PanelDelay -= 1.0f;
         return;
@@ -1661,10 +1664,12 @@ void cPauseMenuOverlay::onShow(int arg)
     TrickBookPage =
         reinterpret_cast<tTrickBook*>(
             gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->getFirstNotDone();
+    // Past the 30 tricks of the six pages it opens at the last page.
     if (TrickBookPage == -1 || TrickBookPage >= 30) {
         TrickBookPage = getFirstOfPage(5);
     }
     tPauseMenuPage* page = &Pages[kPausePage_Options];
+    // The options show what is set now. A full volume or brightness is 50 on its bar.
     for (int i = 0; i < page->NumLines; i++) {
         tPauseMenuEntry* entry = &page->Entries[i];
         switch (entry->Id) {
@@ -1776,6 +1781,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__17cPauseMenuOverlay);
 void cPauseMenuOverlay::updateOverlay()
 {
     cBackdropOverlay::updateOverlay();
+    // The settings are being saved before the race is left.
     if (SaveState == SAVE_RUNNING) {
         update();
         if (isManagerDone()) {
@@ -1810,6 +1816,7 @@ void cPauseMenuOverlay::updateOverlay()
             START_SAVING_SETTINGS();
             return;
         }
+        // The question was answered with yes: quit or restart.
         if (IsQuitting != 0) {
             gGameData.HasQuit = true;
             gGameData.applyOptions();
@@ -1916,6 +1923,7 @@ void cPauseMenuOverlay::drawMainPage()
         int id = cAppMan::TheAppMan->Game->OverlayMan->ActivePad;
         tTrickBook* info = gGameData.getTrickBook(id);
         int level = info->countCompletePages();
+        // With all six pages done the last one stays open.
         if (level == 6) {
             level = 5;
         }
@@ -1923,6 +1931,7 @@ void cPauseMenuOverlay::drawMainPage()
         drawMenu(233.0f, top + 95.0f, MENU_CENTRED_Y, 0, 0.92f, texts, page->NumLines, page->SelectedLine, -1, 1, 0,
             enabled);
         drawTitle(page->Title, 0x10, top + -8.0f);
+        // The rider, the page and the number of the trick.
         gShapeRenderer.setColour(COLOUR_YELLOW);
         TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Name);
         unsigned short title[16];
@@ -1933,6 +1942,7 @@ void cPauseMenuOverlay::drawMainPage()
         formatText(number, appText(kTT_whichtrick), TrickBookPage + 1);
         TitleFont->textCentred(0.76f, 550.0f, 245.0f, number);
         gShapeRenderer.setColour(COLOUR_WHITE);
+        // The trick's name, a little smaller if it is long, and the buttons for it.
         char name[0x100];
         gGenTrickName(name, &getTrickDef(rider, TrickBookPage)->Name);
         if (static_cast<unsigned int>(libc__strlen(name)) < 50) {
@@ -1985,9 +1995,11 @@ void cPauseMenuOverlay::updateMainPage()
         int level =
             reinterpret_cast<tTrickBook*>(
                 gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->countCompletePages();
+        // With all six pages done the last one stays open.
         if (level == 6) {
             level = 5;
         }
+        // The tricks of the page the rider is at can be looked at.
         if (buttons & PAD_LEFT) {
             if (getFirstOfPage(level) < TrickBookPage) {
                 playMoveSound();
@@ -2195,6 +2207,21 @@ void cPauseMenuOverlay::drawOptionsPage()
 INCLUDE_ASM("ui/overlayman", updateOptionsPage__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 // The options page: moves between its lines and changes the value of the chosen one.
+// Descriptive name: a volume's line of the options page: turns the volume up or down, with a tick when the bar moves, and
+// keeps it in the player's settings. A full volume is 50 on the bar.
+#define CHANGE_VOLUME(control, setting, value, entry, held)                         \
+    if (held & PAD_RIGHT) {                                                         \
+        gpBXAudio->IncCurrVolume(control);                                          \
+    } else {                                                                        \
+        gpBXAudio->DecCurrVolume(control);                                          \
+    }                                                                               \
+    value = static_cast<int>(gpBXAudio->GetCurrSetVolume(control) * 50.0f);         \
+    if (entry->Value != value) {                                                    \
+        gpBXAudio->PlayVolumeTick(control);                                         \
+    }                                                                               \
+    entry->Value = value;                                                           \
+    gGameData.getOptions()->Settings.setting = gpBXAudio->GetCurrSetVolume(control)
+
 void cPauseMenuOverlay::updateOptionsPage()
 {
     tPauseMenuPage* page = &Pages[kPausePage_Options];
@@ -2213,6 +2240,7 @@ void cPauseMenuOverlay::updateOptionsPage()
     } else if (held & (PAD_RIGHT | PAD_LEFT)) {
         tPauseMenuEntry* entry = &page->Entries[page->SelectedLine];
         if (entry->NumValues > 0) {
+            // A choice goes round, a bar stops at its ends.
             if (entry->IsChoice) {
                 if (held & PAD_RIGHT) {
                     if (entry->Value < entry->NumValues - 1) {
@@ -2233,75 +2261,31 @@ void cPauseMenuOverlay::updateOptionsPage()
                 entry->Value--;
             }
         }
+        // What the new value changes takes effect at once.
         switch (entry->Id) {
         case PAUSE_MASTER_VOLUME: {
-            if (held & PAD_RIGHT) {
-                gpBXAudio->IncCurrVolume(keVolumeControl_Master);
-            } else {
-                gpBXAudio->DecCurrVolume(keVolumeControl_Master);
-            }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Master) * 50.0f);
-            if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(keVolumeControl_Master);
-            }
-            entry->Value = value;
-            gGameData.getOptions()->Settings.MasterVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Master);
+            int value;
+            CHANGE_VOLUME(keVolumeControl_Master, MasterVolume, value, entry, held);
             break;
         }
         case PAUSE_MUSIC_VOLUME: {
-            if (held & PAD_RIGHT) {
-                gpBXAudio->IncCurrVolume(keVolumeControl_Music);
-            } else {
-                gpBXAudio->DecCurrVolume(keVolumeControl_Music);
-            }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Music) * 50.0f);
-            if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(keVolumeControl_Music);
-            }
-            entry->Value = value;
-            gGameData.getOptions()->Settings.MusicVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Music);
+            int value;
+            CHANGE_VOLUME(keVolumeControl_Music, MusicVolume, value, entry, held);
             break;
         }
         case PAUSE_SPEECH_VOLUME: {
-            if (held & PAD_RIGHT) {
-                gpBXAudio->IncCurrVolume(keVolumeControl_PA);
-            } else {
-                gpBXAudio->DecCurrVolume(keVolumeControl_PA);
-            }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_PA) * 50.0f);
-            if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(keVolumeControl_PA);
-            }
-            entry->Value = value;
-            gGameData.getOptions()->Settings.PAVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_PA);
+            int value;
+            CHANGE_VOLUME(keVolumeControl_PA, PAVolume, value, entry, held);
             break;
         }
         case PAUSE_SFX_VOLUME: {
-            if (held & PAD_RIGHT) {
-                gpBXAudio->IncCurrVolume(keVolumeControl_SFX);
-            } else {
-                gpBXAudio->DecCurrVolume(keVolumeControl_SFX);
-            }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX) * 50.0f);
-            if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(keVolumeControl_SFX);
-            }
-            entry->Value = value;
-            gGameData.getOptions()->Settings.SFXVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX);
+            int value;
+            CHANGE_VOLUME(keVolumeControl_SFX, SFXVolume, value, entry, held);
             break;
         }
         case PAUSE_CHARACTER_SPEECH: {
-            if (held & PAD_RIGHT) {
-                gpBXAudio->IncCurrVolume(keVolumeControl_Character);
-            } else {
-                gpBXAudio->DecCurrVolume(keVolumeControl_Character);
-            }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Character) * 50.0f);
-            if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(keVolumeControl_Character);
-            }
-            entry->Value = value;
-            gGameData.getOptions()->Settings.CharVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Character);
+            int value;
+            CHANGE_VOLUME(keVolumeControl_Character, CharVolume, value, entry, held);
             break;
         }
         case PAUSE_SONG:
@@ -2488,6 +2472,7 @@ void cPopFinishOverlay::updateOverlay()
     }
     for (int i = 0; i < 2; i++) {
         if (Entries[i].IsWaiting) {
+            // When the wait is over, fill in what this view shows.
             Entries[i].Delay--;
             if (Entries[i].Delay == 0) {
                 Entries[i].IsWaiting = false;
@@ -2499,6 +2484,7 @@ void cPopFinishOverlay::updateOverlay()
                 case kGameModeCircuitShowoff: {
                     cBoarder* boarder =
                         reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(i)->Boarder);
+                    // One player alone gets a medal for the points. The place in the text is that of the medal.
                     int score = boarder->RiderMetrix.Totals.TotalPoints;
                     if (!(static_cast<float>(boarder->FinishTime) <= 0.0f)) {
                         usprintf(Entries[i].ResultText, "%d", score);
@@ -2538,6 +2524,7 @@ void cPopFinishOverlay::updateOverlay()
                 }
                 case kGameModePracticeRace:
                 case kGameModeCircuitRace: {
+                    // The heats before the final show no place.
                     if (gGameData.Roster.Mode == kGameModePracticeRace ||
                         (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final)) {
                         Entries[i].ShowsPlace = true;
@@ -2768,7 +2755,7 @@ void cRaceResultsOverlay::onShow(int arg)
     } else {
         CircuitShowoffsDone = gGameData.hasOpenedPipedream();
     }
-    Medal = 3;
+    Medal = kMedalNone;
     IsShowoff = false;
     ShowsMedalList = 0;
     for (i = 0; i < 16; i++) {
@@ -3227,6 +3214,7 @@ void cRaceResultsOverlay::setupFreerideResults()
     ADD_MENU_LINE(RESULTS_REPLAY, kOvOptionReplay);
     ADD_MENU_LINE(RESULTS_QUIT, kOvOptionQuitToMain);
     setTitle(appText(kOvFreerideResults));
+    // Each player has a column of names and one of numbers; two players have an empty one between them.
     if (roster->Count == 1) {
         setColumnX(0, 192.0f);
         NumColumns = 2;
@@ -3433,6 +3421,7 @@ void cRaceResultsOverlay::renderFront()
     tRaceRoster* roster = gGameData.getRoster();
     gShapeRenderer.setColour(COLOUR_YELLOW);
     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
+    // A showoff: the players' names over their columns, and their best tricks.
     if (IsShowoff) {
         if (roster->Count == 1) {
             TitleFont->textShadowed(0.7f, 226.0f, 122.0f, roster->Entries[gGameData.findEntry(0)].Name);
@@ -3444,6 +3433,7 @@ void cRaceResultsOverlay::renderFront()
             drawBestTrick(&gResultsRiders[1], 303.0f, 273.0f, 165.0f, 90.0f, 0);
         }
     }
+    // A free ride: the names alone.
     if (roster->Mode == kGameModePracticeFreeride) {
         gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
@@ -3454,6 +3444,7 @@ void cRaceResultsOverlay::renderFront()
             TitleFont->textShadowed(0.7f, 330.0f, 122.0f, roster->Entries[gGameData.findEntry(1)].Name);
         }
     }
+    // A race: how angry the race has made each rider of the computer, by a bar for each player.
     if (roster->Mode == kGameModeCircuitRace || roster->Mode == kGameModePracticeRace) {
         gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
@@ -3466,6 +3457,7 @@ void cRaceResultsOverlay::renderFront()
             formatText(text, appText(kOvVersus), roster->Entries[gGameData.findEntry(1)].Name);
             MenuFont->textShadowed(0.6f, gResultsColumnPositions[3], gResultsRowPositions[0] - 23.0f, text);
         }
+        // The arrows beside the bars move to the side and start again.
         gResultsAnimFrame += 1.0f;
         if (gResultsAnimFrame > 30.0f) {
             gResultsAnimFrame = 0.0f;
@@ -3489,6 +3481,7 @@ void cRaceResultsOverlay::renderFront()
         }
     }
     if (roster->Mode == kGameModePracticeTimedRace) {
+        // A timed race: a table of its own, with the difference to the time to beat.
         int i = 0;
         gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
@@ -3519,6 +3512,7 @@ void cRaceResultsOverlay::renderFront()
             formatSignedTime(differences[i], difference);
             MenuFont->textShadowed(0.92f, 430.0f, i * 25.0f + 200.0f, difference);
         }
+        // Whether the record is broken.
         cTextBlock message;
         message.setFont(MenuFont);
         message.init();
@@ -3536,6 +3530,7 @@ void cRaceResultsOverlay::renderFront()
             message.draw(-1, 0);
         }
     }
+    // The text below the table.
     if (Message[0]) {
         cTextBlock message;
         message.setFont(MenuFont);
@@ -3567,6 +3562,7 @@ void cRaceResultsOverlay::updateOverlay()
     } else {
         NumEntries = NumUsableEntries;
     }
+    // The settings are being saved before the race is left.
     if (SaveState == SAVE_RUNNING) {
         update();
         if (isManagerDone()) {
@@ -3597,6 +3593,7 @@ void cRaceResultsOverlay::updateOverlay()
             START_SAVING_SETTINGS();
             return;
         }
+        // The question was answered with yes, or the settings are not to be saved: quit.
         gGameData.applyOptions();
         gGameData.clearAllNew();
         gGameData.NextScreen = NEXT_FRONT_END;
@@ -3611,6 +3608,8 @@ void cRaceResultsOverlay::updateOverlay()
             switch (Entries[SelectedEntry].Id) {
             case RESULTS_CONTINUE:
                 cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayRaceResults, -1);
+                // After a free ride comes the next venue, after all else first the points to give out, if there are any,
+                // and then the next event. A heat before the final goes on to the next heat.
                 if (gGameData.Roster.Mode == kGameModePracticeFreeride) {
                     gGameData.NextMode = kGameModePracticeFreeride;
                     gGameData.NextCount = gGameData.countPlayers();
@@ -3730,13 +3729,13 @@ void cViewHiScoresOverlay::onShow(int arg)
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
         part = gGameData.getRecords(kRecordList_Showoff, gGameData.Roster.Course);
-        formatText(gResultsTitle, gHiScoreTitles[1], part->Count);
+        formatText(gResultsTitle, gHiScoreTitles[kRecordList_Showoff], part->Count);
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
     case kGameModeTest:
         part = gGameData.getRecords(kRecordList_Race, gGameData.Roster.Course);
-        formatText(gResultsTitle, gHiScoreTitles[0], part->Count);
+        formatText(gResultsTitle, gHiScoreTitles[kRecordList_Race], part->Count);
         break;
     }
     NumRows = part->Count;
@@ -3748,6 +3747,7 @@ void cViewHiScoresOverlay::onShow(int arg)
     for (int i = 0; i < 8; i++) {
         gResultsColumnColours[i] = kResultsColourNone;
     }
+    // The table: rank, player, rider, and the time or the points.
     for (int i = 0; i < part->Count; i++) {
         tRecordEntry* entry = &part->Entries[i];
         gResultsRowColours[i] = kResultsColourNone;
@@ -3925,6 +3925,7 @@ void cNextRaceOverlay::setupNextShowoff()
         setTitle(appText(kWCTitleShowOff));
         Goal = appText(kOVWCShowoffDesc);
     }
+    // The points for the three medals. Pipedream needs more than any other course.
     tRaceRoster* roster2 = gGameData.getRoster();
     int course = roster2->Course;
     const unsigned short* format = appText(kOVMedalPoints);
@@ -4493,13 +4494,13 @@ void cHiScoreRecordOverlay::onShow(int arg)
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
         records = gGameData.getRecords(kRecordList_Showoff, gGameData.Roster.Course);
-        formatText(gResultsTitle, gHiScoreTitles[1], records->Count);
+        formatText(gResultsTitle, gHiScoreTitles[kRecordList_Showoff], records->Count);
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
     case kGameModeTest:
         records = gGameData.getRecords(kRecordList_Race, gGameData.Roster.Course);
-        formatText(gResultsTitle, gHiScoreTitles[0], records->Count);
+        formatText(gResultsTitle, gHiScoreTitles[kRecordList_Race], records->Count);
         break;
     case kGameModePracticeTimedRace:
         records = gGameData.getRecords(kRecordList_TimedRace, gGameData.Roster.Course);
@@ -4796,6 +4797,7 @@ bool cHiScoreRecordOverlay::showNextRecord()
     }
     MEM_fill(gResultsText, 0, sizeof(gResultsText));
     cAppMan::TheAppMan->Game->OverlayMan->setPad(record->Rider);
+    // The table the record is in. Its row is white and its name empty, as the player types that. A timed race has no table.
     for (int i = 0; i < record->Part->Count; i++) {
         tRecordEntry* entry = &records->Entries[i];
         setColumnText(0, i, i + 1);
@@ -4833,6 +4835,7 @@ bool cHiScoreRecordOverlay::showNextRecord()
     if (mode == kGameModePracticeTimedRace) {
         setColumnHeader(3, "");
     }
+    // The cursor starts at the last character, which ends the name.
     CursorRow = NAME_ENTRY_ROWS - 1;
     CursorColumn = NAME_ENTRY_COLUMNS - 1;
     NameLength = libc__strlen(Name);
@@ -5093,17 +5096,19 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
     graphics->SetDrawLayer(0x13);
     graphics->SetBlendMode(GM_BLEND_SCALE);
     text.draw(-1, 0);
+    // Which button means yes.
     int yesPicture;
     int noPicture;
     if (flag) {
-        yesPicture = 0x74;
-        noPicture = 0x73;
+        yesPicture = PICTURE_X;
+        noPicture = PICTURE_TRIANGLE;
     } else {
-        yesPicture = 0x73;
-        noPicture = 0x74;
+        yesPicture = PICTURE_TRIANGLE;
+        noPicture = PICTURE_X;
     }
     float y = 295.0f;
     float itemX;
+    // The two answers side by side, or the only one in the middle, each behind its button.
     if (yes && no) {
         float noWidth = font->textExtent(no, 0, 1.0f);
         float right = width * 0.13f;
@@ -5584,6 +5589,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
     cBackdropOverlay::onShow(arg);
     SelectedLine = 0;
     int mode = gGameData.NextMode;
+    // The venues to choose from, then an empty line and the one to quit.
     if (mode == kGameModePracticeFreeride) {
         NumVenues = kNumVenues;
         NumLines = kNumVenues + 2;
@@ -5656,6 +5662,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
     }
     ListLeft = 640.0f;
     ListTop = (480.0f - NumLines * (MenuFont->MaxCharHeight * 0.73f)) * 0.5f;
+    // The original takes half the number of characters off the left edge.
     float width = 0.0f;
     for (int i = 0; i < NumVenues; i++) {
         const tVenueRecord* record = &gVenueRecords[Venues[i]];
@@ -5707,6 +5714,7 @@ void cSelectNextVenueOverlay::updateOverlay()
             if (SelectedLine < 0) {
                 SelectedLine = NumLines - 1;
             }
+            // Skip the empty line before the last one.
             if (SelectedLine == NumLines - 2) {
                 SelectedLine = NumLines - 3;
             }
@@ -5744,6 +5752,7 @@ void cSelectNextVenueOverlay::updateOverlay()
             }
         }
     }
+    // Back to the front end.
     if (leave) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlaySelectNextVenue, -1);
         gGameData.applyOptions();

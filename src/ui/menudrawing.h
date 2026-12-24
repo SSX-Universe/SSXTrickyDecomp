@@ -20,4 +20,10 @@ enum tMenuAlign {
     MENU_CENTRED_Y = 0x8
 };
 
+// Descriptive names: flags of drawWrappedText.
+enum tWrappedTextFlags {
+    WRAPPED_CENTRE_SHORT = 0x1, // a text that fits in one line is centred on x too
+    WRAPPED_UP_TO_Y = 0x2 // y is the bottom of the text
+};
+
 #endif /* UI_MENUDRAWING_H */

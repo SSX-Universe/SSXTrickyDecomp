@@ -930,6 +930,14 @@ void cFE3DCameraCombined::moveForBody(int back)
 
 INCLUDE_ASM("fe/fe3danim", goToPlace__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
+// Descriptive name: starts a camera script that Japanese has another one for.
+#define START_SCRIPT_BY_LANGUAGE(japanese, other)            \
+    if (cAppMan::TheAppMan->Language == kLanguageJapanese) { \
+        startScript(japanese);                               \
+    } else {                                                 \
+        startScript(other);                                  \
+    }
+
 int cFE3DCameraCombined::goToPlace(int value)
 {
     if (Place == value) {
@@ -940,13 +948,14 @@ int cFE3DCameraCombined::goToPlace(int value)
     int result = 0;
     switch (value) {
     case kFECamPlace_Title:
-        result = previous != 0;
+        result = previous != 0; // not at the start
         startScript(kFECam_ModeSelectIntroStart);
         break;
     case kFECamPlace_ModeSelect:
         if (previous == kFECamPlace_Title) {
             startScript(kFECam_ModeSelectIntro);
         } else {
+            // Back from the riders: to the place of the mode chosen before.
             switch (scene->Mode) {
             case kFEMode_Practice:
             case kFEMode_TrickTutorial:
@@ -986,25 +995,13 @@ int cFE3DCameraCombined::goToPlace(int value)
         case kFEMode_Practice:
         case kFEMode_TrickTutorial:
         case kFEMode_FreeRide:
-            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(kFECam_PracticeToCharactersJP);
-            } else {
-                startScript(kFECam_PracticeToCharacters);
-            }
+            START_SCRIPT_BY_LANGUAGE(kFECam_PracticeToCharactersJP, kFECam_PracticeToCharacters);
             break;
         case kFEMode_SingleEvent:
-            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(kFECam_SingleEventToCharactersJP);
-            } else {
-                startScript(kFECam_SingleEventToCharacters);
-            }
+            START_SCRIPT_BY_LANGUAGE(kFECam_SingleEventToCharactersJP, kFECam_SingleEventToCharacters);
             break;
         case kFEMode_WorldCircuit:
-            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(kFECam_WorldCircuitToCharactersJP);
-            } else {
-                startScript(kFECam_WorldCircuitToCharacters);
-            }
+            START_SCRIPT_BY_LANGUAGE(kFECam_WorldCircuitToCharactersJP, kFECam_WorldCircuitToCharacters);
             break;
         }
         break;
