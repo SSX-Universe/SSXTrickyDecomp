@@ -306,8 +306,7 @@ segments:
       - [0x15d7c8, cpp, intersect/worldinttypes]
       - [0x15e7f0, cpp, intersect/worldline]
       - [0x15fc60, cpp, _Unknown/tu_0025EC60]
-      - [0x162120, cpp, _Unknown/tu_00261120]
-      - [0x1621b0, cpp, intersect/worldsphere]
+      - [0x162120, cpp, intersect/worldsphere]
       - [0x162638, cpp, intersect/worldsphtree]
       - [0x162b38, cpp, fe/fe3dscene]  # descriptive
       - [0x166ed8, cpp, fe/fe3dcharacter]  # descriptive
@@ -832,8 +831,7 @@ segments:
       - [0x2a89f8, .rodata, intersect/worldinttypes]
       - [0x2a8aa8, .rodata, intersect/worldline]
       - [0x2a8b50, .rodata, _Unknown/tu_0025EC60]
-      - [0x2a9550, .rodata, _Unknown/tu_00261120]
-      - [0x2a95a8, .rodata, intersect/worldsphere]
+      - [0x2a9550, .rodata, intersect/worldsphere]
       - [0x2a95f8, .rodata, intersect/worldsphtree]
       - [0x2a96b0, .rodata, fe/fe3dscene]
       - [0x2aa9d8, .rodata, fe/fe3dcharacter]

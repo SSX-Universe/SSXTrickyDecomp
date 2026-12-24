@@ -546,6 +546,7 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | `_Unknown/tu_00227B00` (0x227B00-0x227B38) | `sound/speechsys` (its start) | `findSpeechBank` reads `gpSpeechSys` 0x343700 and `gPlayingOutSpeech` 0x343708, which stand in one run with speechsys's other variables and are used by nothing else; `sound/soundsys` before it ends with its copy of `operator delete` |
 | `_Unknown/tu_00228F88` (0x228F88-0x228FB0) | `sound/speechsys` (its end) | the file's copy of the inline `bxLogPrint`: each of the three files that call it has one behind its copies of `operator delete` (0x188990, 0x20C538, 0x228F88) |
 | `_Unknown/tu_0025D7F0` (0x25D7F0-0x25D948) | `intersect/worldline` (its start) | the constructor's vtable 0x3A7AA8 stands directly before the file's type names 0x3A7B00; `intersect/worldinttypes` before it ends with its type info 0x25D7B0, and nothing ends a file in between |
+| `_Unknown/tu_00261120` (0x261120-0x2611B0) | `intersect/worldsphere` (its start) | the constructor's vtable 0x3A8550 stands directly before the file's type names 0x3A85A8, and its functions are in worldsphere; the file before ends with its copy of `operator delete` 0x2610E0 |
 
 ## Units with a file name since 2026-12-24
 
