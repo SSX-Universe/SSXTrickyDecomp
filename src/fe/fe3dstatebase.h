@@ -160,7 +160,7 @@ public:
     void createMenuScreen(float y, int titleId, int mask);
     // Descriptive name: formats the list and puts it in its place, when the entries are in.
     void finishList();
-    // Descriptive name: Enables the command buttons whose bits are in the mask.
+    // Descriptive name: Shows one button for each command in the mask and hides the others.
     void enableButtons(int mask);
     // Descriptive name: makes the column of buttons at the bottom of the screen.
     void createButtons(int mask, cFE3DWidget* parent);
@@ -187,7 +187,7 @@ public:
     // Descriptive name: Whether the state listens to a pad.
     int isCtrlBitSet(char bit);
     // Descriptive name, as in SSX 3: adds one pad to the mask, or all pads for a negative number.
-    void setCtrlBitsByCtrlIndex(char bit);
+    void setCtrlBitsByCtrlIndex(char index);
     // Descriptive name, as in SSX 3: takes one pad out of the mask.
     void clearCtrlBits(char bit);
 

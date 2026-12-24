@@ -60,7 +60,7 @@ void loadDVDPictures(void* pictures, int file, int async);
 // Descriptive name: says the line of the difficulty and starts the event music.
 void enterDifficultySelect(tFE3DStage* stage);
 // Descriptive name: the venue at each place of the front end's lists.
-extern const char kFrontEndVenueOrder[10];
+extern const char kFrontEndVenueOrder[kNumFEVenues];
 class cGameData;
 class cFE3DWList;
 // Descriptive name: the game's texts.
@@ -324,7 +324,7 @@ public:
     void showHelpText(cFE3DWidget* widget);
     ~cFE3DStateVenueSel() {}
 
-    /* 0x54 */ cFE3DWidget* VenueEntries[10]; // the menu's entries
+    /* 0x54 */ cFE3DWidget* VenueEntries[kNumFEVenues]; // the menu's entries
 };
 
 class cFE3DStateUserName : public cFE3DState {

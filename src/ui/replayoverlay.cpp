@@ -68,8 +68,8 @@ cReplayControlOverlay::cReplayControlOverlay()
     TitleHeight = MessageFont->MaxCharHeight;
     ViewStart = 0;
     Player = -1;
-    PanelSize = 1;
-    MaxPanelSize = 1;
+    PanelSize = kReplayPanel_Controls;
+    MaxPanelSize = kReplayPanel_Controls;
     RepeatFrames = 0;
     RepeatButton = 0;
     MarkStartTick = 0;
@@ -170,7 +170,7 @@ void cReplayControlOverlay::updateOverlay()
             PanelSize++;
         }
     } else if (pressed & PAD_DPAD_DOWN) {
-        if (PanelSize > 0) {
+        if (PanelSize > kReplayPanel_Hidden) {
             gpBXAudio->PlayReplayPanelMove();
             PanelMoving = true;
             PanelSize--;
@@ -549,12 +549,12 @@ void cReplayControlOverlay::onShow(int view)
     if (FullControls) {
         ControlsTop = 360.0f;
         FullTop = 105.0f;
-        MaxPanelSize = 2;
-        PanelSize = 1;
+        MaxPanelSize = kReplayPanel_Full;
+        PanelSize = kReplayPanel_Controls;
     } else {
         FullTop = ControlsTop = 360.0f;
-        MaxPanelSize = 1;
-        PanelSize = 0;
+        MaxPanelSize = kReplayPanel_Controls;
+        PanelSize = kReplayPanel_Hidden;
     }
     PanelRight = 640.0f;
     PanelLeft = 0.0f;
@@ -572,9 +572,9 @@ INCLUDE_ASM("ui/replayoverlay", snapPanel__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::snapPanel()
 {
-    if (PanelSize == 2) {
+    if (PanelSize == kReplayPanel_Full) {
         PanelTop = FullTop;
-    } else if (PanelSize == 1) {
+    } else if (PanelSize == kReplayPanel_Controls) {
         PanelTop = ControlsTop;
     } else {
         PanelTop = 480.0f;
@@ -589,9 +589,9 @@ void cReplayControlOverlay::slidePanel()
     float target = PanelTop;
     PanelMoving = false;
     float rest;
-    if (PanelSize == 2) {
+    if (PanelSize == kReplayPanel_Full) {
         rest = FullTop;
-    } else if (PanelSize == 1) {
+    } else if (PanelSize == kReplayPanel_Controls) {
         rest = ControlsTop;
     } else {
         rest = 480.0f;
@@ -655,7 +655,7 @@ void cReplayControlOverlay::renderBack()
             float topEdge = height * 0.26f;
             float half = scale * width;
             float sideEdge = half * 0.455f;
-            graphics->SetDrawLayer(0xA);
+            graphics->SetDrawLayer(10);
             if (IsDimmed) {
                 gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
                 drawPicture(PICTURE_PLAIN, 0.0f, 0.0f, 0, 640.0f, 480.0f);
@@ -667,11 +667,11 @@ void cReplayControlOverlay::renderBack()
                     height - bottomEdge - topEdge);
                 gShapeRenderer.setColour(COLOUR_WHITE);
             }
-            graphics->SetDrawLayer(0xC);
+            graphics->SetDrawLayer(12);
             drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
             drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
         }
-        graphics->SetDrawLayer(0xD);
+        graphics->SetDrawLayer(13);
         // The buttons to open and close the help, left of their text.
         if (!PanelMoving) {
             float width;
@@ -680,10 +680,10 @@ void cReplayControlOverlay::renderBack()
             } else {
                 width = MessageFont->textExtent(appText(kOVHelpOn), 0, 1.0f);
             }
-            graphics->SetDrawLayer(0xE);
+            graphics->SetDrawLayer(14);
             gShapeRenderer.setColour(shadow);
             drawPicture(PICTURE_DPAD, PanelRight - width - 42.0f, PanelTop - 43.0f, PICTURE_CENTRED, 1.0f, 1.0f);
-            graphics->SetDrawLayer(0xF);
+            graphics->SetDrawLayer(15);
             if (PanelSize == MaxPanelSize) {
                 gShapeRenderer.setColour(white);
                 drawPicture(PICTURE_DPAD_DOWN, PanelRight - width - 42.0f, PanelTop - 33.0f, PICTURE_CENTRED, 1.0f,
@@ -693,7 +693,7 @@ void cReplayControlOverlay::renderBack()
                 drawPicture(PICTURE_DPAD_UP, PanelRight - width - 41.0f, PanelTop - 52.0f, PICTURE_CENTRED, 1.0f, 1.0f);
             }
         }
-        graphics->SetDrawLayer(0xD);
+        graphics->SetDrawLayer(13);
         if (FullControls) {
             drawTimeline();
             drawTimelineMarks();
@@ -766,23 +766,23 @@ void cReplayControlOverlay::drawStateText()
             float scale = 0.63f;
             float top = PanelTop + -47.0f;
             gShapeRenderer.setColour(yellow);
-            graphics->SetDrawLayer(0x11);
+            graphics->SetDrawLayer(17);
             if (text == -1) {
                 TitleFont->textShadowed(scale, 20.0f, top, "Artist");
             } else {
                 TitleFont->textShadowed(scale, 20.0f, top, appText(text));
             }
-            float a;
-            float b;
-            float c;
-            float d;
+            float yaw;
+            float pitch;
+            float distance;
+            float fieldOfView;
             int rider = 0;
-            getReplayCamera(&a, &b, &c, &d, &rider);
+            getReplayCamera(&yaw, &pitch, &distance, &fieldOfView, &rider);
             const char* name = gGameData.getRoster()->Entries[rider].Name;
             TitleFont->textExtent(name, 0, scale);
             TitleFont->textCentred(scale, 320.0f, top, name);
         }
-        // That a highlight is being marked.
+        // That yaw highlight is being marked.
         if (Marking) {
             gShapeRenderer.setColour(red);
             float x = PanelLeft + PanelWidth - 71.0f;
@@ -962,6 +962,9 @@ void cReplayControlOverlay::showMessage(int textId)
 }
 #endif
 
+// Descriptive name: the width of the line that stands for the whole replay.
+#define TIMELINE_WIDTH 409.6f
+
 INCLUDE_ASM("ui/replayoverlay", drawTimeline__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::drawTimeline()
@@ -982,12 +985,13 @@ void cReplayControlOverlay::drawTimeline()
         float now = static_cast<int>(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
         float total = SaveInfo.Length;
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        float left = PanelCentre * 0.8f - 204.8f;
+        float left = PanelCentre * 0.8f - TIMELINE_WIDTH * 0.5f;
         float y = PanelTop * (448.0f / 480.0f) + 26.046511f;
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         gShapeRenderer.setColour(white);
-        drawBox(BOX_FILLING, left, y, 409.6f, 9.0f);
+        drawBox(BOX_FILLING, left, y, TIMELINE_WIDTH, 9.0f);
         graphics->SetTexture(-1, 0);
+        // A mark for each cut of the camera.
         if (FullControls) {
             for (int i = 1; i < SaveInfo.CameraTrack->count(); i++) {
                 int tick = SaveInfo.CameraTrack->getTick(i);
@@ -997,7 +1001,7 @@ void cReplayControlOverlay::drawTimeline()
                 } else {
                     gShapeRenderer.setColour(0.8f, 1.0f, 0.0f, 0.0f);
                 }
-                float x = left + tick / total * 409.6f;
+                float x = left + tick / total * TIMELINE_WIDTH;
                 gShapeRenderer.drawLine(x, y - 6.0f, x, y);
                 x += 1.0f;
                 gShapeRenderer.drawLine(x, y - 6.0f, x, y);
@@ -1005,32 +1009,34 @@ void cReplayControlOverlay::drawTimeline()
         }
         float progress = now / total;
         gShapeRenderer.setColour(yellow);
-        bool atSlot = false;
+        bool atHighlight = false;
+        // The highlights, and the one that is being marked.
         for (int i = 0; i < SaveInfo.NumHighlights; i++) {
             float start = SaveInfo.Highlights[i]->Frame->FrameStartTick;
             float length = static_cast<unsigned int>(SaveInfo.Highlights[i]->Length);
-            float offset = start / total * 409.6f;
+            float offset = start / total * TIMELINE_WIDTH;
             if (start + length > SaveInfo.Length) {
                 length = SaveInfo.Length - start;
             }
-            drawBox(BOX_FILLING, left + offset, y, length / total * 409.6f, 9.0f);
+            drawBox(BOX_FILLING, left + offset, y, length / total * TIMELINE_WIDTH, 9.0f);
             if (static_cast<int>(SaveInfo.Highlights[i]->Frame->FrameStartTick) == now) {
-                atSlot = true;
+                atHighlight = true;
             }
         }
         if (FullControls && Marking) {
             gShapeRenderer.setColour(marked);
             int length = cAppMan::TheAppMan->Game->Replay->PlaybackTick - MarkStartTick;
-            drawBox(BOX_FILLING, left + MarkStartTick / total * 409.6f, y, length / total * 409.6f, 9.0f);
+            drawBox(BOX_FILLING, left + MarkStartTick / total * TIMELINE_WIDTH, y, length / total * TIMELINE_WIDTH, 9.0f);
         }
         gShapeRenderer.setColour(white);
-        drawBox(BOX_FRAME, left, y, 409.6f, 9.0f);
-        if (atSlot) {
+        drawBox(BOX_FRAME, left, y, TIMELINE_WIDTH, 9.0f);
+        // Where the playback is.
+        if (atHighlight) {
             gShapeRenderer.setColour(cyan);
         } else {
             gShapeRenderer.setColour(red);
         }
-        float offset = progress * 409.6f;
+        float offset = progress * TIMELINE_WIDTH;
         float scale = 5.0f / getOverlayPicture(PICTURE_BOX_FILLING)->Width;
         drawPicture(PICTURE_BOX_FILLING, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
         endTimelineView();
@@ -1076,7 +1082,7 @@ void cReplayControlOverlay::drawShortHelp()
     float pictureX1 = 381.0f;
     float pictureX2 = 593.0f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(0xE);
+    graphics->SetDrawLayer(14);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(white);
     float shift = MessageFont->MaxCharHeight * 0.5f;
@@ -1103,7 +1109,7 @@ void cReplayControlOverlay::drawShortHelp()
     gShapeRenderer.setColour(white);
     y0 -= shift;
     y1 -= shift;
-    graphics->SetDrawLayer(0xD);
+    graphics->SetDrawLayer(13);
     {
         float x = textX0 - MessageFont->textExtent(appText(kOVReplayButton13), 0, 0.85f);
         MessageFont->textShadowed(0.85f, x, y0, appText(kOVReplayButton13));
@@ -1153,7 +1159,7 @@ void cReplayControlOverlay::drawHelp()
     float centre = 320.0f;
     float scale = 0.9f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(0xD);
+    graphics->SetDrawLayer(13);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(pictureColour);
     float top = PanelTop + 70.0f;
@@ -1165,12 +1171,12 @@ void cReplayControlOverlay::drawHelp()
     // The pad's pictures.
     int i;
     for (i = 0; i < NUM_HELP_PICTURES; i++) {
-        graphics->SetDrawLayer(0xE);
+        graphics->SetDrawLayer(14);
         drawPicture(kReplayHelpPictures[i].Picture, centre + kReplayHelpPictures[i].X, top + kReplayHelpPictures[i].Y,
             PICTURE_CENTRED, 1.0f, 1.0f);
     }
     // What each button does.
-    graphics->SetDrawLayer(0xD);
+    graphics->SetDrawLayer(13);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     for (i = 0; i < NUM_HELP_TEXTS; i++) {
         float offset = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
@@ -1312,7 +1318,7 @@ void cReplayOverlay::onShow(int view)
     ManagerGainState();
     NextOverlay = -1;
     writeSetSize(kReplayFileSize);
-    writeSetFileType(0);
+    writeSetFileType(kMCFileType_Replay);
     PreviousRider = cAppMan::TheAppMan->Game->Views[0].Camera->getRider();
     static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->MinFlipWait = 2;
 }
@@ -1540,9 +1546,9 @@ void cReplayOverlay::drawReplayMenu()
     texts[REPLAY_MENU_SAVE] = appText(kOVMenuSaveReplay);
     texts[REPLAY_MENU_EXIT] = appText(kOVExitReplay);
     texts[REPLAY_MENU_CONTINUE] = appText(kPauseMainContinue);
-    drawBackdrop(165.0f, 0xF);
+    drawBackdrop(165.0f, 15);
     drawMenu(320.0f, 240.0f, MENU_CENTRED_X | MENU_CENTRED_Y, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
-    drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
+    drawTitle(appText(kOVReplayMenu), 17, 155.0f);
 }
 #endif
 
@@ -1560,7 +1566,7 @@ void cReplayOverlay::callbackWriteStart()
     roster->Checksum = 0;
     roster->Checksum = MEM_checksum(roster, sizeof(tRaceRoster));
     getProductCode(product, 0x10);
-    if (mFileType == 0) {
+    if (mFileType == kMCFileType_Replay) {
         copyReplayFileName(type, 8);
         sprintf(name, "%s-%s%04d", product, type, mFileCursor + 1);
     } else {

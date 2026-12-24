@@ -83,27 +83,27 @@ char* kPlatformModelNames[12] = {
     "mdl_Cplatform_011", "mdl_Cplatform_012",
 };
 // Descriptive name: The instance of each venue's video screen on the front end's stage.
-char* kVideoScreenModelNames[10] = {
+char* kVideoScreenModelNames[kNumFEVenues] = {
     "mdl_videoscreen_00", "mdl_videoscreen_09", "mdl_videoscreen_08", "mdl_videoscreen_07", "mdl_videoscreen_06",
     "mdl_videoscreen_05", "mdl_videoscreen_04", "mdl_videoscreen_03", "mdl_videoscreen_02", "mdl_videoscreen_01",
 };
 // Descriptive name: The instance of each venue's medal on the front end's stage.
-char* kMedalModelNames[10] = {
+char* kMedalModelNames[kNumFEVenues] = {
     "mdl_medal_00", "mdl_medal_09", "mdl_medal_08", "mdl_medal_07", "mdl_medal_06", "mdl_medal_05", "mdl_medal_04",
     "mdl_medal_03", "mdl_medal_02", "mdl_medal_01",
 };
 // The order of the venues in the title screen's lists.
-extern const char kFrontEndVenueOrder[10] = {
+extern const char kFrontEndVenueOrder[kNumFEVenues] = {
     kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
     kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
 };
-tFE3DEventName kVenueScriptNames[10] = {
+tFE3DEventName kVenueScriptNames[kNumFEVenues] = {
     { "FEGari1", "FEGari2" }, { "FESnow1", "FESnow2" }, { "FEElys1", "FEElys2" }, { "FEMesa1", "FEMesa2" },
     { "FEMerq1", "FEMerq2" }, { "FEMega1", "FEMega2" }, { "FEAloha1", "FEAloha2" }, { "FEAlas1", "FEAlas2" },
     { "FEUntr1", "FEUntr2" }, { "FEPipe1", "FEPipe2" },
 };
 // Descriptive name: The movie of each venue.
-const char* kVenueMovieFilenames[10] = {
+const char* kVenueMovieFilenames[kNumFEVenues] = {
     "data/video/gari.sss", "data/video/snow.sss", "data/video/elysium.sss", "data/video/mesa.sss",
     "data/video/merquer.sss", "data/video/megaple.sss", "data/video/aloha.sss", "data/video/alaska.sss",
     "data/video/untrack.sss", "data/video/pipe.sss",
@@ -121,41 +121,42 @@ INCLUDE_ASM("fe/fe3dscene", showCharactersAround__FPviii);
 // new one.
 void showCharactersAround(void* scene, int player, int current, int selected)
 {
-    cFE3D* module = static_cast<cFE3D*>(scene);
+    cFE3D* fe = static_cast<cFE3D*>(scene);
     char index = player;
     for (int i = 0; i < RIDER_COUNT; i++) {
-        module->Characters[i]->setVisible(false);
+        fe->Characters[i]->setVisible(false);
     }
-    module->Characters[selected]->setVisible(true);
-    module->Characters[(selected + 1) % RIDER_COUNT]->setVisible(true);
-    module->Characters[(selected + 2) % RIDER_COUNT]->setVisible(true);
-    module->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(true);
-    module->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(true);
-    cFE3DThing* thing = static_cast<cFE3DThing*>(findByHashName(
+    fe->Characters[selected]->setVisible(true);
+    fe->Characters[(selected + 1) % RIDER_COUNT]->setVisible(true);
+    fe->Characters[(selected + 2) % RIDER_COUNT]->setVisible(true);
+    fe->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(true);
+    fe->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(true);
+    // The models of the characters and the platforms have two pictures: plain and lit.
+    cFE3DThing* model = static_cast<cFE3DThing*>(findByHashName(
         &cAppMan::TheAppMan->FE3D->Scene,
-        bxStringHash(kCharacterModelNames[module->PlayerChoices[index].getShown()])));
-    if (thing) {
-        signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
+        bxStringHash(kCharacterModelNames[fe->PlayerChoices[index].getShown()])));
+    if (model) {
+        signalInstance(model, kTexFlipSignal_SetTexture, 0.0f);
     }
-    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
+    model = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[selected])));
-    if (thing) {
-        signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
+    if (model) {
+        signalInstance(model, kTexFlipSignal_SetTexture, 1.0f);
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
-        module->Characters[i]->setBright(0);
-        thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
+        fe->Characters[i]->setBright(0);
+        model = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
             bxStringHash(kPlatformModelNames[i])));
-        if (thing) {
-            signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
+        if (model) {
+            signalInstance(model, kTexFlipSignal_SetTexture, 0.0f);
         }
     }
-    module->Characters[selected]->setBright(1);
-    module->PlayerChoices[index].setShown(selected);
-    thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
+    fe->Characters[selected]->setBright(1);
+    fe->PlayerChoices[index].setShown(selected);
+    model = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kPlatformModelNames[selected])));
-    if (thing) {
-        signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
+    if (model) {
+        signalInstance(model, kTexFlipSignal_SetTexture, 1.0f);
     }
 }
 #endif
@@ -432,7 +433,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262730__FP10tFE3DStage);
 #ifdef SKIP_ASM
 void func_00262730(tFE3DStage* stage)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x2A);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(42);
 }
 #endif
 
@@ -614,7 +615,7 @@ INCLUDE_ASM("fe/fe3dscene", showMedals__10tFE3DStagei);
 #ifdef SKIP_ASM
 void tFE3DStage::showMedals(int show)
 {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         cFE3DThing* thing = static_cast<cFE3DThing*>(
             findByHashName(&cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kMedalModelNames[i])));
         if (thing) {
@@ -672,11 +673,11 @@ INCLUDE_ASM("fe/fe3dscene", showVenueMovie__10tFE3DStageci);
 #ifdef SKIP_ASM
 void tFE3DStage::showVenueMovie(char venue, int play)
 {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         cAppMan::TheAppMan->FE3D->VenueMovies[i]->closeMovie();
         cAppMan::TheAppMan->FE3D->VenueMovies[i]->setVisible(false);
     }
-    if (static_cast<unsigned char>(venue) < 10) {
+    if (static_cast<unsigned char>(venue) < kNumFEVenues) {
         if (play) {
             cAppMan::TheAppMan->FE3D->VenueMovies[venue]->openMovie(kVenueMovieFilenames[venue]);
             cAppMan::TheAppMan->FE3D->VenueMovies[venue]->setVisible(true);
@@ -1008,12 +1009,12 @@ void cFE3D::Init()
     for (int i = 0; i < RIDER_COUNT; i++) {
         ADD_HIDDEN_MODEL(Scene, "f3medal", kPlatformModelNames[i], kTexFlipSignal_SetTexture);
     }
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         VenueMovies[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
         VenueMovies[i]->setInstanceByName(kVideoScreenModelNames[i]);
         Scene.addToEnd(VenueMovies[i]);
     }
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         ADD_HIDDEN_MODEL(Scene, "f3medal", kMedalModelNames[i], kTexFlipSignal_Show);
     }
     markLoadStep("FE FX/Geometry");
@@ -1161,9 +1162,9 @@ INCLUDE_ASM("fe/fe3dscene", getNextAnimVariant__5cFE3D);
 #ifdef SKIP_ASM
 char cFE3D::getNextAnimVariant()
 {
-    char result = gCharacterAnimVariant + gFrontEndSoundSet * 2;
+    char variant = gCharacterAnimVariant + gFrontEndSoundSet * 2;
     gCharacterAnimVariant ^= 1;
-    return result;
+    return variant;
 }
 #endif
 
