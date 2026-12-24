@@ -48,7 +48,7 @@ public:
     void free(int index);
     // Descriptive name: the resolver of a course by its index.
     cCourseResolve* getResolver(int index);
-    void* func_00185D68(int slot);
+    void* getLoadedModel(int slot);
     // Descriptive name: how many resolvers are loaded.
     int getNumLoaded();
     // Descriptive name: sets how many resolvers are loaded.

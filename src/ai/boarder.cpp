@@ -1314,7 +1314,7 @@ cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, ATYPE_BO
 {
     Unknown5AE0 = this;
     BroadPhaseBox.setOwner(this);
-    BroadPhaseBox.func_00123098(Unknown6E0);
+    BroadPhaseBox.setBox(Unknown6E0);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&BroadPhaseBox);
 }
 #endif
@@ -1912,10 +1912,10 @@ float cBoarder::getMass()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC17tAIUnknownWipeOut);
+INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC12tCollideInfo);
 #ifdef SKIP_ASM
 // Starts a wipe-out: the unbanked trick points are lost.
-void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
+void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
 {
     cRiderMetrix* tricks = &RiderMetrix;
     float value = tricks->getCurTrickPower();
@@ -1928,7 +1928,7 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
     beginHighlight(kHighlight_Wipeout);
-    setWipeoutScore(~wipeOut.Velocity);
+    setWipeoutScore(~wipeOut.Reflect);
     tricks->CurTrickAirTicks = -1;
 }
 #endif
@@ -2805,7 +2805,7 @@ INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
 INCLUDE_ASM("ai/boarder", createBanks__13cBoarderModelii);
 
-INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
+INCLUDE_ASM("ai/boarder", setBox__14cBroadPhaseBoxP6t4vect);
 
 INCLUDE_ASM("ai/boarder", _$_12cRiderMetrix);
 

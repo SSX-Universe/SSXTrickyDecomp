@@ -733,7 +733,7 @@ int cGame::unknownSlot6()
     }
     if (!Unknown54) {
         cAppMan::TheAppMan->Unknown72C->renderFade();
-        func_001C72E8(this);
+        renderGame(this);
         gpBXAudio->UpdateAudio(1, Unknown50 / 60.0f);
         gWorldTriggerManager->Update();
         Unknown50 = 0;

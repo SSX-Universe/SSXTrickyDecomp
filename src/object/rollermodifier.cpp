@@ -15,50 +15,50 @@ cRigidBody::cRigidBody()
 
 INCLUDE_ASM("object/rollermodifier", setW__10cRigidBodyRC8t4Vector);
 #ifdef SKIP_ASM
-// Sets the angular velocity and the angular momentum that gives it: L = MOI * W (SSX 3's).
+// Sets the angular velocity and the angular momentum that gives it: L = MOI * W.
 void cRigidBody::setW(const t4Vector& w)
 {
     AngVel = w;
     t3Matrix moi = InvMOI;
     moi.invert();
-    BodyUnknown60 = t4Vector(asVector3(moi * AngVel), 0.0f);
+    AngMomentum = t4Vector(asVector3(moi * AngVel), 0.0f);
 }
 #endif
 
 INCLUDE_ASM("object/rollermodifier", updateImplicit__10cRigidBody);
 #ifdef SKIP_ASM
-// The velocities from the momenta: V = P / M and W = InvMOI * L (SSX 3's). A body spins at 7.5 pi a second at most.
+// The velocities from the momenta: V = P / M and W = InvMOI * L. A body spins at 7.5 pi a second at most.
 void cRigidBody::updateImplicit()
 {
-    Vel = InvM * BodyUnknown50;
-    AngVel = t4Vector(asVector3(InvMOI * BodyUnknown60), 0.0f);
+    Vel = InvM * Momentum;
+    AngVel = t4Vector(asVector3(InvMOI * AngMomentum), 0.0f);
     float spin = ~AngVel;
     if (spin > 7.5f * 3.14159265f) {
         float scale = 7.5f * 3.14159265f / spin;
         AngVel *= scale;
-        BodyUnknown60 *= scale;
+        AngMomentum *= scale;
     }
 }
 #endif
 
 INCLUDE_ASM("object/rollermodifier", stepMotion__10cRigidBodyfRC8t4VectorT2);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
-// Moves the body on by dt: position and rotation by the velocities, the momenta by the force and torque (SSX 3's).
+// Does not match yet, see doc/problematic_functions.md.
+// Moves the body on by dt: position and rotation by the velocities, the momenta by the force and torque.
 void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& torque)
 {
     Pose.P += Vel * dt;
     Pose.Q += Pose.Q.deriv(AngVel) * dt;
     Pose.Q.normalize();
-    BodyUnknown50 += force * dt;
-    BodyUnknown60 += torque * dt;
+    Momentum += force * dt;
+    AngMomentum += torque * dt;
 }
 #endif
 
 INCLUDE_ASM("object/rollermodifier", rigidImpact__10cRigidBodyffRC8t4VectorT3);
 #ifdef SKIP_ASM
 // An impulse against the sliding at the hit point (friction), then one along the normal that turns the approach
-// speed round, scaled by elastic (SSX 3's).
+// speed round, scaled by elastic.
 void cRigidBody::rigidImpact(float elastic, float friction, const t4Vector& hitP, const t4Vector& hitN)
 {
     t4Vector r = hitP - Pose.P;
@@ -90,10 +90,10 @@ INCLUDE_ASM("object/rollermodifier", applyImpulse__10cRigidBodyRC8t4VectorT1);
 // Adds an impulse at pos (relative to the centre of mass) to the momenta and brings the velocities up to date.
 void cRigidBody::applyImpulse(const t4Vector& pos, const t4Vector& impulse)
 {
-    BodyUnknown50 += impulse;
-    BodyUnknown60 += pos % impulse;
-    Vel = InvM * BodyUnknown50;
-    AngVel = t4Vector(asVector3(InvMOI * BodyUnknown60), 0.0f);
+    Momentum += impulse;
+    AngMomentum += pos % impulse;
+    Vel = InvM * Momentum;
+    AngVel = t4Vector(asVector3(InvMOI * AngMomentum), 0.0f);
 }
 #endif
 

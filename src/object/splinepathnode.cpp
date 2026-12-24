@@ -35,49 +35,47 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
 {
     Instance = inst;
     NumPoses = data->NumPoses;
-    Unknown34 = data->Unknown10;
-    Unknown38 = data->Unknown14;
-    Unknown44 = data->Unknown20;
-    Unknown3C = data->Unknown24 != 0;
+    EndMode = data->EndMode;
+    TurnMode = data->TurnMode;
+    HeadingOffset = data->HeadingOffset;
+    ShowsPath = data->ShowPath != 0;
     Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
     Path.init(data->Path);
-    Unknown40 = 0;
+    IsDone = 0;
     Speed = data->Speed * 100.0f / 60.0f;
     Spacing = Path.getLength() / NumPoses;
     Distance = 0.0f;
-    Unknown54 = tUnknown1FA108(data->Unknown28, data->Unknown2C, data->Unknown30, data->Unknown34);
+    PathColour = tARGB(data->PathAlpha, data->PathRed, data->PathGreen, data->PathBlue);
     for (int i = 0; i < NumPoses; i++) {
         Poses[i].Position = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
         Poses[i].Rotation = t3Vector(0.0f, 0.0f, 0.0f);
     }
-    Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) -
-                reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
-    Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) -
-                reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
-    float low = Unknown80.Vector.X;
-    if (Unknown80.Vector.Y < low) {
-        low = Unknown80.Vector.Y;
+    BoxMin = t4Vector(Instance->m_fvMin, 1.0f) - Instance->m_fmTransform.getOffset();
+    BoxMax = t4Vector(Instance->m_fvMax, 1.0f) - Instance->m_fmTransform.getOffset();
+    float low = BoxMin.Vector.X;
+    if (BoxMin.Vector.Y < low) {
+        low = BoxMin.Vector.Y;
     }
-    if (Unknown80.Vector.Z < low) {
-        low = Unknown80.Vector.Z;
+    if (BoxMin.Vector.Z < low) {
+        low = BoxMin.Vector.Z;
     }
-    Unknown80.Vector.X = low;
-    Unknown80.Vector.Y = low;
-    Unknown80.Vector.Z = low;
-    float high = Unknown90.Vector.X;
-    if (high < Unknown90.Vector.Y) {
-        high = Unknown90.Vector.Y;
+    BoxMin.Vector.X = low;
+    BoxMin.Vector.Y = low;
+    BoxMin.Vector.Z = low;
+    float high = BoxMax.Vector.X;
+    if (high < BoxMax.Vector.Y) {
+        high = BoxMax.Vector.Y;
     }
-    if (high < Unknown90.Vector.Z) {
-        high = Unknown90.Vector.Z;
+    if (high < BoxMax.Vector.Z) {
+        high = BoxMax.Vector.Z;
     }
-    Unknown90.Vector.X = high;
-    Unknown90.Vector.Y = high;
-    Unknown90.Vector.Z = high;
-    if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & 0x80)) {
-        Instance->m_pActiveNode->func_0013B760();
+    BoxMax.Vector.X = high;
+    BoxMax.Vector.Y = high;
+    BoxMax.Vector.Z = high;
+    if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & INST_SOLID)) {
+        Instance->m_pActiveNode->makeBounds();
     }
-    Instance->m_iFlags &= ~6u;
+    Instance->m_iFlags &= ~(INST_DRAWN_BY_COURSE | INST_DRAWN_BY_NODE);
 }
 #endif
 
@@ -88,10 +86,8 @@ cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cSplinePathNodeState*>(this)), sizeof(cSplinePathNodeState));
     Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
-    Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) -
-                reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
-    Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) -
-                reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
+    BoxMin = t4Vector(Instance->m_fvMin, 1.0f) - Instance->m_fmTransform.getOffset();
+    BoxMax = t4Vector(Instance->m_fvMax, 1.0f) - Instance->m_fmTransform.getOffset();
     Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
     data->read(reinterpret_cast<char*>(Poses), NumPoses * sizeof(tSplinePathPose));
     Path.readFromReplayFrame(data);
@@ -110,10 +106,10 @@ INCLUDE_ASM("object/splinepathnode", update__15cSplinePathNode);
 #ifdef SKIP_ASM
 void cSplinePathNode::update()
 {
-    if (Unknown40) {
+    if (IsDone) {
         return;
     }
-    if (!Instance->m_pActiveNode || (Instance->m_iFlags & 0x800)) {
+    if (!Instance->m_pActiveNode || (Instance->m_iFlags & INST_STOPPED)) {
         delete this;
         return;
     }
@@ -122,24 +118,24 @@ void cSplinePathNode::update()
     Distance += Speed;
     if (Distance < 0.0f) {
         Distance = 0.0f;
-        if (Unknown34 == 2) {
+        if (EndMode == kSplinePathEnd_TurnBack) {
             Speed = -Speed;
         }
     }
     if (Distance >= Path.getLength()) {
-        if (Unknown34 == 0) {
-            Unknown40 = 1;
-        } else if (Unknown34 == 3) {
+        if (EndMode == kSplinePathEnd_Done) {
+            IsDone = 1;
+        } else if (EndMode == kSplinePathEnd_Stop) {
             Speed = 0.0f;
-        } else if (Unknown34 == 2) {
+        } else if (EndMode == kSplinePathEnd_TurnBack) {
             Speed = -Speed;
         } else {
             Distance -= Path.getLength();
         }
-    } else if ((Instance->m_iFlags & 0x80) && Unknown34 == 3) {
+    } else if ((Instance->m_iFlags & INST_SOLID) && EndMode == kSplinePathEnd_Stop) {
         updateSpeed(&direction);
     }
-    if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & 0x80)) {
+    if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & INST_SOLID)) {
         Instance->m_pActiveNode->setPosition(Poses[0].Position, Poses[0].Rotation);
     }
 }
@@ -166,17 +162,17 @@ INCLUDE_ASM("object/splinepathnode", updatePose__15cSplinePathNodeiP8t4Vectorf);
 void cSplinePathNode::updatePose(int index, t4Vector* direction, float distance)
 {
     float pitch = 0.0f;
-    float roll = 0.0f; // stays 0; retail works the pitch out from this second variable, not from pitch itself
+    float roll = 0.0f; // stays 0; the match needs it in the pitch below
 
     Path.getPos(&Poses[index].Position, direction, distance);
-    float heading = Unknown44 + EA::Math::kPi / 2.0f;
-    if (Unknown34 == 2 && Speed < 0.0f) {
+    float heading = HeadingOffset + EA::Math::kPi / 2.0f;
+    if (EndMode == kSplinePathEnd_TurnBack && Speed < 0.0f) {
         heading += EA::Math::kPi;
     }
-    if (Unknown38 != 2 && Unknown38 != 3) {
+    if (TurnMode != kSplinePathTurn_Pitch && TurnMode != kSplinePathTurn_None) {
         heading -= EA::Math::fATan2(direction->Vector.Y, direction->Vector.X);
     }
-    if (Unknown38 != 1 && Unknown38 != 3) {
+    if (TurnMode != kSplinePathTurn_Heading && TurnMode != kSplinePathTurn_None) {
         if (Speed < 0.0f) {
             pitch = roll + direction->Vector.Z;
         } else {
@@ -205,7 +201,7 @@ void cSplinePathNode::updateSpeed(t4Vector* direction)
 #endif
 
 #ifdef SKIP_ASM
-// Turns matrix by angle about axis (SSX 3's t4Matrix::rotate).
+// Descriptive name: turns a matrix by an angle about an axis.
 static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float angle)
 {
     t4Matrix rotation;
@@ -244,21 +240,21 @@ INCLUDE_ASM("object/splinepathnode", render__15cSplinePathNode);
 // Draws the instance's model at each position that is in view.
 void cSplinePathNode::render()
 {
-    if (Unknown3C) {
-        Path.draw(&Unknown54);
+    if (ShowsPath) {
+        Path.draw(&PathColour);
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tModelRecord* model = Instance->m_Model;
     for (int i = 0; i < NumPoses; i++) {
-        t4Vector min = Unknown80 + Poses[i].Position;
-        t4Vector max = Unknown90 + Poses[i].Position;
+        t4Vector min = BoxMin + Poses[i].Position;
+        t4Vector max = BoxMax + Poses[i].Position;
         if (graphics->ClipBoxToView(min, max) != 1) {
             t4Matrix transform = t4Matrix::Identity;
             rotateMatrix(transform, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Poses[i].Rotation.Vector.Z);
             rotateMatrix(transform, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.Y);
             rotateMatrix(transform, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.X);
             transform.Rows[3].Quad = Poses[i].Position.Quad;
-            if (Instance->m_pActiveNode && Instance->m_pActiveNode->func_0017DD78()) {
+            if (Instance->m_pActiveNode && Instance->m_pActiveNode->isAnimObject()) {
                 func_0017D1C8(*Instance->m_pActiveNode).drawInstance(&transform, 0);
             } else {
                 tLightMats lights;

@@ -74,10 +74,10 @@ void cWipeOutMotion::resolve()
         Velocity -= GroundNormal * (Velocity * GroundNormal);
         if (!findGround() || GroundNormal.Vector.Z < 0.3f || !isSafeSurface(SurfaceType)) {
             RiderAnim.play(kAID_F_FALLINGCYCLE, 0, PLAY_FROM_START);
-            WipeOut.Unknown00 = Position;
-            WipeOut.Unknown10 = GroundNormal;
-            WipeOut.Velocity = GroundNormal;
-            WipeOut.Unknown30 = ~Velocity;
+            WipeOut.Pos = Position;
+            WipeOut.Direct = GroundNormal;
+            WipeOut.Reflect = GroundNormal;
+            WipeOut.Vel = ~Velocity;
             setupBody();
         }
         t4Vector side = GroundNormal % Forward;
@@ -274,10 +274,10 @@ void cWipeOutMotion::setupBody()
     Body.Pose = pose;
     Body.setV(Velocity);
     Body.setW(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
-    WipeOut.Velocity *= -1.0f;
-    LastImpactNormal = WipeOut.Velocity;
-    if (Body.pointVelocity(WipeOut.Unknown00) * WipeOut.Velocity < 0.0f) {
-        Body.rigidImpact(0.15f, 0.0f, WipeOut.Unknown00, WipeOut.Velocity);
+    WipeOut.Reflect *= -1.0f;
+    LastImpactNormal = WipeOut.Reflect;
+    if (Body.pointVelocity(WipeOut.Pos) * WipeOut.Reflect < 0.0f) {
+        Body.rigidImpact(0.15f, 0.0f, WipeOut.Pos, WipeOut.Reflect);
     }
 }
 #endif
@@ -322,7 +322,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
     float depth = terrainIntersect(&gCourseData, &world, &info, 0);
     if (depth > 0.0f) {
         t4Vector push = depth * info.Inorm;
-        Body.func_00110830(push);
+        Body.move(push);
         Unknown470.ApplyOffset(push);
         t4Vector velocity = Body.pointVelocity(info.Ipos);
         if (velocity * info.Inorm < 0.0f) {
@@ -348,7 +348,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
                 info.Inorm = !(info.Inorm - along * normal);
             }
             t4Vector push = depth * info.Inorm;
-            Body.func_00110830(push);
+            Body.move(push);
             Unknown470.ApplyOffset(push);
             t4Vector velocity = Body.pointVelocity(info.Ipos);
             if (velocity * info.Inorm < 0.0f) {
@@ -373,7 +373,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
         tInstanceRecord* inst = info.Inst;
         if (inst->m_iFlags & INST_SOLID) {
             t4Vector push = depth * info.Inorm;
-            Body.func_00110830(push);
+            Body.move(push);
             Unknown470.ApplyOffset(push);
         }
         if (Body.pointVelocity(info.Ipos) * info.Inorm < 0.0f) {
@@ -382,8 +382,8 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             collide.Direct = !Body.Vel;
             collide.Reflect = info.Inorm;
             collide.Vel = ~Body.Vel;
-            onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(static_cast<cBoarder*>(this)),
-                          reinterpret_cast<const tScriptPose*>(&collide), reinterpret_cast<const tScriptPose*>(&info));
+            onInstanceCollide(inst, this,
+                          &collide, &info);
             if (inst->m_iFlags & INST_SOLID) {
                 addNormalDivergence(info.Inorm);
                 Body.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
@@ -425,13 +425,13 @@ void cWipeOutMotion::hitNode(cControllerNode* node)
         float speed = Body.pointVelocity(info.Ipos) * info.Inorm;
         if (speed < 0.0f) {
             Body.rigidImpact(0.9f, 0.0f, info.Ipos, info.Inorm);
-            if (node->func_0013B7D0()) {
+            if (node->isIdle()) {
                 tCollideInfo collide;
                 collide.Pos = info.Ipos;
                 collide.Direct = info.Inorm;
                 collide.Reflect = info.Inorm;
                 collide.Vel = ~Body.Vel;
-                node->func_0013B770(&collide, reinterpret_cast<const tCollideInfo*>(&info));
+                node->bump(&collide, &info);
             }
         }
     }
@@ -445,7 +445,7 @@ void cWipeOutMotion::hitRoller(cRollerNode* roller)
 {
     t4Vector normal;
     t4Vector point;
-    if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, normal, point)) {
+    if (roller->SphTree.IsRiderTreeCollision(&Unknown470, normal, point)) {
         t4Vector direction = !normal;
         t4Vector mine = Body.pointVelocity(point);
         t4Vector its = roller->pointVelocity(point);
@@ -755,7 +755,7 @@ void cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", _GLOBAL_$I$gainFocus__14cWipeOutMotioni);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00110830__10cRigidBodyRC8t4Vector);
+INCLUDE_ASM("ai/motion/wipeoutmotion", move__10cRigidBodyRC8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", isSecond__15cBroadPhasePairP14cBroadPhaseBox);
 
@@ -769,7 +769,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", __8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_001108A0);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_001108D0__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("ai/motion/wipeoutmotion", translate__FR8t4VectorRC8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", __apl__FR8t4VectorRC8t4Vector);
 

@@ -2,13 +2,14 @@
 #define OBJECT_SCRIPTNODE_H
 
 #include "common.h"
+#include "intersect/intersectinfo.h"
 #include "object/counternode.h"
 #include "object/objunknown346488.h"
 #include "object/nodereplay.h"
 #include "realmem.h"
 #include "replay/recordheader.h"
 
-// A script of the script table (unnamed): a run of commands, each starting with its type and its size.
+// Descriptive name: how each command of a script starts.
 struct tScriptCommand {
     /* 0x00 */ int Type;
     /* 0x04 */ int Size;
@@ -31,6 +32,7 @@ enum tScriptCommandType {
     kScript_BoostPowerUp = 15,
     kScript_TimeBonus = 16,
     kScript_SpeedBoost = 17,
+    kScript_TrickBoost = 18,
     kScript_RunScript = 21,
     kScript_ShakeCamera = 23,
     kScript_MoveRider = 24,
@@ -46,7 +48,7 @@ enum tScriptCheck {
     kScriptCheck_IsIdle = 3,
 };
 
-// The effects of kScript_MakeEffect, after the names retail gives their memory.
+// The effects of kScript_MakeEffect.
 enum tScriptEffect {
     kScriptEffect_Emitter = 0,
     kScriptEffect_SplinePath = 1,
@@ -61,6 +63,7 @@ struct tScriptArgCommand : tScriptCommand {
     };
     /* 0x08 */ tArg Args[3];
 };
+// Descriptive name: a script.
 struct tScriptData {
     /* 0x00 */ int NumCommands;
     /* 0x04 */ union {
@@ -73,14 +76,14 @@ struct tNamedScript {
     /* 0x00 */ tScriptData Script;
     /* 0x08 */ char Name[0x10];
 };
-// descriptive name
+// Descriptive name: what the script file says about an instance.
 struct tInstanceScripts {
-    /* 0x00 */ float Unknown00; // a mass; 0 for an instance that can't be pushed
-    /* 0x04 */ float Unknown04; // how much of a hit's speed it gives back
-    /* 0x08 */ int Flags; // the instance's flags; the high half is what it starts with (descriptive name)
+    /* 0x00 */ float Mass; // 0 for an instance that can't be pushed
+    /* 0x04 */ float Elasticity; // how much of a hit's speed it gives back
+    /* 0x08 */ int Flags; // the tInstanceFlags it starts with, in the high half
     /* 0x0C */ int SurfaceType; // -1 for none
-    /* 0x10 */ short Method; // how it is intersected, as in SSX 3: 1 meshes, 2 boxes, 3 sphere trees
-    /* 0x12 */ short Unknown12; // an index into cCourseData's SphereTrees or PolyModelMeshes
+    /* 0x10 */ short Method; // how it is intersected: 1 meshes, 2 boxes, 3 sphere trees
+    /* 0x12 */ short ModelIndex; // an index into cCourseData's SphereTrees or PolyModelMeshes
     /* 0x14 */ short Index;
 };
 
@@ -98,17 +101,25 @@ struct tRailScript {
     /* 0x0 */ unsigned int Flags; // the high half is what it starts with
     /* 0x4 */ int Unknown4;
 };
-// The scripts of an instance, by the index getWScriptHeaderId's callers pass (0 to 4 are used); -1 for none.
-// Descriptive name. Size 0x1C.
+// Descriptive names: when each script of an instance runs.
+enum tInstanceScriptEvent {
+    kInstanceScript_OnFocus = 0, // the instance's part of the course comes into use
+    kInstanceScript_OnCollide = 1, // a rider hits it
+    kInstanceScript_OnLoseFocus = 2, // its part of the course goes out of use
+    kInstanceScript_OnExpire = 3, // its node's time is over
+    kInstanceScript_OnTrigger = 4, // the count, the timer or the points of its node are reached, or the ice breaks
+};
+
+// Descriptive name: the scripts of an instance.
 struct tInstanceScriptRow {
-    /* 0x0 */ int Scripts[7];
+    /* 0x0 */ int Scripts[7]; // one for each tInstanceScriptEvent, -1 for none
 };
 // The course's .ssf file (descriptive name).
 struct tCourseScripts {
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ union {
         unsigned short Version; // 0x1500
-        char Cookie[4];         // SSX 3's name for the same field of its files
+        char Cookie[4];
     };
     /* 0x08 */ char Unknown08[8];
     /* 0x10 */ union {
@@ -155,55 +166,50 @@ struct tCourseScripts {
 int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index);
 tScriptData* getWScriptScript(cCourseData* table, int script);
 
-// What the script table (gCourseData) hands out for a script (unnamed; 0x0025FEB8 and 0x00260E68).
-// Descriptive name: Returns the named script with the index, 0 without scripts or for a negative index.
+// Descriptive name: a named script by its index, 0 without scripts or for a negative index.
 tScriptData* getNamedScript(cCourseData* table, int script);
 
-// The index of the script with this name in the script table, or -1 (unnamed).
-// Descriptive name: Finds a script by its name and returns its index, -1 without one.
+// Descriptive name: the index of the script with a name, -1 without one.
 int findNamedScript(cCourseData* table, const char* name);
-// Deletes the script nodes that play this script (unnamed).
 // Descriptive name: ends the node that plays this script.
 void stopScript(int script);
 
 // Descriptive name: starts an instance's collision script, or tells the node that drives it of the hit.
-void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+void onInstanceCollide(tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
 // Descriptive name: starts the script of this name, ending a node that plays it already.
-void restartScript(const char* name); // fires a script event by name
+void restartScript(const char* name);
 // Descriptive name: ends the node that plays the script of this name.
 void stopScript(const char* name);
 
-// A script node's saved state (RTTI name), written to the replay as one piece. Size 0xB0.
+// What a script node writes to the replay. Size 0xB0.
 class cScriptNodeState : public cReplayRecordHeader {
 public:
     void write(cBxReplayFrame* data);
     void read(cBxReplayFrame* data);
 
-    // StateSize is 0xB0 and StateMarker 0xDEADBF01 when written.
-    /* 0x08 */ int Unknown38;
-    /* 0x0C */ int Unknown3C;
-    /* 0x10 */ float Unknown40;
-    /* 0x20 */ tScriptPose Start; // set if Flag0D0 is
-    /* 0x60 */ tScriptPose End;
-    /* 0xA0 */ int Flag0D0;
-    /* 0xA4 */ int Flag0D4;
+    /* 0x08 */ int CommandIndex; // the command that is next
+    /* 0x0C */ int CommandOffset; // where it is in the script's commands
+    /* 0x10 */ float Delay; // the seconds left of a wait
+    /* 0x20 */ tCollideInfo Start; // the hit that started the script, if HasStart
+    /* 0x60 */ tIntersectInfo End; // what was hit, if HasEnd
+    /* 0xA0 */ int HasStart;
+    /* 0xA4 */ int HasEnd;
 };
 
-// A node that plays a camera/object script (RTTI name; the RTTI also lists cScriptNodeState before the sort node, but
-// the state starts at 0x30 in retail, after the sort node's own members). Only what decompiled code uses is declared.
+// A node that runs a script.
 class cScriptNode : public cBxSortObjNode, public cScriptNodeState {
 public:
-    cScriptNode(const int bucket, const char* name, tScriptRider* rider, const tScriptPose* start,
-                const tScriptPose* end);
-    cScriptNode(const int bucket, const int script, void* unknown, tScriptRider* rider, const tScriptPose* start,
-                const tScriptPose* end);
-    cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start,
-                const tScriptPose* end);
+    cScriptNode(const int bucket, const char* name, cBoarder* rider, const tCollideInfo* start,
+                const tIntersectInfo* end);
+    cScriptNode(const int bucket, const int script, void* instance, cBoarder* rider, const tCollideInfo* start,
+                const tIntersectInfo* end);
+    cScriptNode(const int bucket, const int script, cBoarder* rider, const tCollideInfo* start,
+                const tIntersectInfo* end);
     cScriptNode(const int bucket, cBxReplayFrame* data);
     virtual ~cScriptNode();
     virtual void update();
-    // Descriptive name: keeps the rider and copies of the two poses the script gets.
-    void setRider(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    // Descriptive name: keeps the rider and copies of the hit that started the script.
+    void setRider(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     void writeToReplayFrame(cBxReplayFrame* data);
     // Descriptive name: counts the delay down, then runs commands until one has to wait or the script ends.
     void runCommands();
@@ -216,20 +222,18 @@ public:
     // Descriptive name: makes a camera node from a command.
     void makeCamera(struct tMakeCameraData* data);
     // Descriptive name: the rider the script follows.
-    tScriptRider* getRider() { return Rider; }
-    // Descriptive name: starts a script, without a rider. Retail has one copy, behind object/scriptnode's static initialiser, and
-    // the string at the start of the .rodata of every file that includes the header. In the build made of retail's asm those
-    // strings are in the data already, so the body is left out there.
+    cBoarder* getRider() { return Rider; }
+    // Descriptive name: starts a script on an instance, without a rider. The build from retail's asm has the string already, so
+    // the body is left out there.
 #ifdef SKIP_ASM
-    static void startScript(int script, void* unknown) { new ("Script", 0x40000000) cScriptNode(3, script, unknown, 0, 0, 0); }
+    static void startScript(int script, void* instance) { new ("Script", 0x40000000) cScriptNode(3, script, instance, 0, 0, 0); }
 #else
-    static void startScript(int script, void* unknown);
+    static void startScript(int script, void* instance);
 #endif
 
-    /* 0xE0 */ tScriptData* Script; // from the script table
-    // Descriptive name: The instance the script runs on, 0 for none.
+    /* 0xE0 */ tScriptData* Script;
     /* 0xE4 */ tInstanceRecord* Instance; // the instance the script runs on, 0 for none
-    /* 0xE8 */ tScriptRider* Rider;
+    /* 0xE8 */ cBoarder* Rider;
     /* 0xEC */ int Unknown0EC;
 };
 

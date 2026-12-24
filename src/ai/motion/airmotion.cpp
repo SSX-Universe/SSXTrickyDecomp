@@ -122,11 +122,11 @@ void cAirMotion::resolve()
                     }
                     Velocity -= closing * info.Inorm;
                 } else {
-                    tAIUnknownWipeOut wipeOut;
-                    wipeOut.Unknown00 = info.Ipos;
-                    wipeOut.Unknown10 = !Velocity;
-                    wipeOut.Velocity = info.Inorm;
-                    wipeOut.Unknown30 = closing;
+                    tCollideInfo wipeOut;
+                    wipeOut.Pos = info.Ipos;
+                    wipeOut.Direct = !Velocity;
+                    wipeOut.Reflect = info.Inorm;
+                    wipeOut.Vel = closing;
                     rumbleOnHit(info.Ipos, Velocity, info.Inorm);
                     flagEventWipeout(wipeOut);
                     flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
@@ -177,11 +177,11 @@ void cAirMotion::resolve()
             gpBXAudio->Land(this, points);
         } else {
             LastLandSpeed = -closing;
-            tAIUnknownWipeOut wipeOut;
-            wipeOut.Unknown00 = info.Ipos;
-            wipeOut.Unknown10 = !Velocity;
-            wipeOut.Velocity = info.Inorm;
-            wipeOut.Unknown30 = closing;
+            tCollideInfo wipeOut;
+            wipeOut.Pos = info.Ipos;
+            wipeOut.Direct = !Velocity;
+            wipeOut.Reflect = info.Inorm;
+            wipeOut.Vel = closing;
             rumbleOnHit(info.Ipos, Velocity, info.Inorm);
             flagEventWipeout(wipeOut);
             flagEventBoostPowerUp(RiderMetrix.evWipeout(0));

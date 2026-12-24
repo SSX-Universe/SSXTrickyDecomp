@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "math/eamath.h"
-#include "object/keyframeanim.h" // before the course data's classes, as retail's .rodata shows
+#include "object/keyframeanim.h" // before the course data's classes
 #include "object/objunknown346488.h"
 #include "bx/bxobjnode.h"
 #include "realmem.h"
@@ -49,10 +49,10 @@ INCLUDE_ASM("object/keyframeanim", writeToReplayFrame__14cMeshAnimFrameP14cBxRep
 void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
 {
     StateMarker = 0xDEADBEF2;
-    StateSize = 0x48;
-    data->write(reinterpret_cast<const char*>(this), 0x48);
+    StateSize = ANIM_FRAME_REPLAY_SIZE;
+    data->write(reinterpret_cast<const char*>(this), ANIM_FRAME_REPLAY_SIZE);
     int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->ModelsOffset;
-    data->write(reinterpret_cast<const char*>(&offset), 4);
+    data->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
 }
 #endif
 
@@ -60,9 +60,9 @@ INCLUDE_ASM("object/keyframeanim", readFromReplayFrame__14cMeshAnimFrameP14cBxRe
 #ifdef SKIP_ASM
 void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
 {
-    data->read(reinterpret_cast<char*>(this), 0x48);
+    data->read(reinterpret_cast<char*>(this), ANIM_FRAME_REPLAY_SIZE);
     int offset;
-    data->read(reinterpret_cast<char*>(&offset), 4);
+    data->read(reinterpret_cast<char*>(&offset), sizeof(offset));
     AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->ModelsOffset + offset);
 }
 #endif

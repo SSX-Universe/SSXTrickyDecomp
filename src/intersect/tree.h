@@ -67,7 +67,7 @@ public:
     SphereTree();
     virtual ~SphereTree();
     void TransformRel(const t4Matrix& matrix);
-    void func_00239D60(const t4Matrix& matrix); // SSX 3's TransformAbs
+    void TransformAbs(const t4Matrix& matrix);
     void AddOffset(const t4Vector& offset);
     // Descriptive name: Moves the transformed centre of the tree by the offset.
     void addOffset(const t4Vector& offset); // SSX 3's MoveOffset

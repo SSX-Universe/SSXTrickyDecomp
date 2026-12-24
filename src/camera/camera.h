@@ -209,7 +209,7 @@ public:
     /* 0x0C */ float LastStep; // the last change of the amount
     /* 0x10 */ t3Vector Position; // the position on the path
     /* 0x1C */ float Speed; // the speed, 0 for the path's own
-    /* 0x20 */ int EaseMode; // whether it speeds up at the start and slows down at the end, 0 to 3
+    /* 0x20 */ int EaseMode; // a tCamEase
     /* 0x24 */ tCamPathData* Data;
 };
 // Descriptive name.
