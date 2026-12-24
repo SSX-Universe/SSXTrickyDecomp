@@ -305,17 +305,17 @@ bool cOverlayMan::isGamePaused()
 
 INCLUDE_ASM("ui/overlayman", showOverlay__11cOverlayManii);
 #ifdef SKIP_ASM
-void cOverlayMan::showOverlay(int index, int arg)
+void cOverlayMan::showOverlay(int overlay, int view)
 {
-    Items[index]->show(arg);
+    Items[overlay]->show(view);
 }
 #endif
 
 INCLUDE_ASM("ui/overlayman", hideOverlay__11cOverlayManii);
 #ifdef SKIP_ASM
-void cOverlayMan::hideOverlay(int index, int arg)
+void cOverlayMan::hideOverlay(int overlay, int view)
 {
-    Items[index]->hide(arg);
+    Items[overlay]->hide(view);
 }
 #endif
 
@@ -492,16 +492,16 @@ cScreenOverlay::cScreenOverlay()
 
 INCLUDE_ASM("ui/overlayman", show__14cScreenOverlayi);
 #ifdef SKIP_ASM
-void cScreenOverlay::show(int arg)
+void cScreenOverlay::show(int view)
 {
-    unsigned int bit = arg < 0 ? 0xFFFFFFFF : 1 << arg;
+    unsigned int bit = view < 0 ? 0xFFFFFFFF : 1 << view;
 
     if (isPerView()) {
         if (!(bit & Flags)) {
-            onShow(arg);
+            onShow(view);
         }
     } else if (Flags == 0) {
-        onShow(arg);
+        onShow(view);
     }
     Flags |= bit;
     WasShown = 1;
@@ -510,19 +510,19 @@ void cScreenOverlay::show(int arg)
 
 INCLUDE_ASM("ui/overlayman", hide__14cScreenOverlayi);
 #ifdef SKIP_ASM
-void cScreenOverlay::hide(int arg)
+void cScreenOverlay::hide(int view)
 {
-    unsigned int bit = arg < 0 ? 0xFFFFFFFF : 1 << arg;
+    unsigned int bit = view < 0 ? 0xFFFFFFFF : 1 << view;
 
     if (isPerView()) {
         if (bit & Flags) {
-            onHide(arg);
+            onHide(view);
         }
         Flags &= ~bit;
     } else if (Flags != 0) {
         Flags &= ~bit;
         if (Flags == 0) {
-            onHide(arg);
+            onHide(view);
         }
     }
     WasShown = 0;
@@ -824,13 +824,14 @@ cBackdropOverlay::cBackdropOverlay()
 
 INCLUDE_ASM("ui/overlayman", startPanelMove__16cBackdropOverlayif);
 #ifdef SKIP_ASM
-void cBackdropOverlay::startPanelMove(int bits, float value)
+// Starts the ways in that are asked for. The number is the full alpha with MOVE_FADE and the delay with MOVE_GROW.
+void cBackdropOverlay::startPanelMove(int moves, float alphaOrDelay)
 {
-    PanelFlags = PanelFlags | bits;
+    PanelFlags = PanelFlags | moves;
     if (PanelFlags & MOVE_FADE) {
         PanelAlpha = 0.0f;
         PanelAlphaStep = 0.034f;
-        PanelFullAlpha = value;
+        PanelFullAlpha = alphaOrDelay;
     }
     if (PanelFlags & MOVE_FROM_LEFT) {
         PanelX = -640.0f;
@@ -854,17 +855,17 @@ void cBackdropOverlay::startPanelMove(int bits, float value)
         PanelHeight = 60.0f;
         PanelHeightStep = 13.0f;
         PanelFullHeight = 500.0f;
-        PanelDelay = value;
+        PanelDelay = alphaOrDelay;
     }
 }
 #endif
 
 INCLUDE_ASM("ui/overlayman", startTextMove__16cBackdropOverlayif);
 #ifdef SKIP_ASM
-void cBackdropOverlay::startTextMove(int bits, float value)
+void cBackdropOverlay::startTextMove(int moves, float delay)
 {
-    TextDelay = value;
-    TextFlags = TextFlags | bits;
+    TextDelay = delay;
+    TextFlags = TextFlags | moves;
     if (TextFlags & MOVE_FADE) {
         TextAlpha = 0.0f;
         TextAlphaStep = 0.034f;
@@ -884,9 +885,9 @@ void cBackdropOverlay::startTextMove(int bits, float value)
 
 INCLUDE_ASM("ui/overlayman", startTitleMove__16cBackdropOverlayif);
 #ifdef SKIP_ASM
-void cBackdropOverlay::startTitleMove(int bits, float unknown)
+void cBackdropOverlay::startTitleMove(int moves, float unused)
 {
-    TitleFlags = TitleFlags | bits;
+    TitleFlags = TitleFlags | moves;
     if (TitleFlags & TITLE_MOVE_FROM_LEFT) {
         TitleX = -850.0f;
         TitleStepX = 25.0f;
@@ -1220,17 +1221,17 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
 INCLUDE_ASM("ui/overlayman", drawBox__16cBackdropOverlayiffff);
 #ifdef SKIP_ASM
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
-void cBackdropOverlay::drawBox(int flags, float x, float y, float width, float height)
+void cBackdropOverlay::drawBox(int parts, float x, float y, float width, float height)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(PICTURE_BOX_FILLING));
-    if (flags & BOX_FILLING) {
+    if (parts & BOX_FILLING) {
         float scaleY = (height - 0.5f) / picture->Height;
         float scaleX = width / picture->Width;
         drawPicture(PICTURE_BOX_FILLING, x, y, 0, scaleX, scaleY);
     }
-    if (flags & BOX_FRAME) {
+    if (parts & BOX_FRAME) {
         int layer = graphics->GetDrawLayer();
         graphics->SetDrawLayer(layer + 1);
     }
@@ -1315,20 +1316,20 @@ void cBackdropOverlay::drawPromptMessage()
 }
 #endif
 
-void cBackdropOverlay::onShow(int arg)
+void cBackdropOverlay::onShow(int view)
 {
 }
 
 INCLUDE_ASM("ui/overlayman", drawMenu__16cBackdropOverlayffiPCUsfPPCUsiiiiiPb);
 #ifdef SKIP_ASM
 void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned short* title, float scale,
-                                const unsigned short** texts, int count, int selected, int picture, int arg,
-                                int animate, bool* flags)
+                                const unsigned short** texts, int count, int selected, int picture, int unused,
+                                int animate, bool* enabled)
 {
     float left = x;
     float top = y;
     // The selected text grows and shrinks a little with each frame.
-    if (animate && flags[selected]) {
+    if (animate && enabled[selected]) {
         if (gSelectedTextScale > 1.1f || gSelectedTextScale < 0.99f) {
             gSelectedTextScaleStep = -gSelectedTextScaleStep;
         }
@@ -1387,14 +1388,14 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
             gShapeRenderer.setColour(COLOUR_YELLOW);
             float height = MenuFont->MaxCharHeight * scale;
             float offset = (height * gSelectedTextScale - height) * 0.5f;
-            if (!flags[i]) {
+            if (!enabled[i]) {
                 gShapeRenderer.setColour(tARGB(1.0f, 0.4f, 0.4f, 0.4f));
             }
             gShapeRenderer.scaleAlpha(TextAlpha);
             MenuFont->textShadowed(scale * gSelectedTextScale, left, top - offset, texts[i]);
         } else {
             gShapeRenderer.setColour(COLOUR_WHITE);
-            if (!flags[i]) {
+            if (!enabled[i]) {
                 gShapeRenderer.setColour(tARGB(1.0f, 0.4f, 0.4f, 0.4f));
             }
             gShapeRenderer.scaleAlpha(TextAlpha);
@@ -1652,9 +1653,9 @@ cPauseMenuOverlay::cPauseMenuOverlay()
 
 INCLUDE_ASM("ui/overlayman", onShow__17cPauseMenuOverlayi);
 #ifdef SKIP_ASM
-void cPauseMenuOverlay::onShow(int arg)
+void cPauseMenuOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     pushPage(kPausePage_Main);
     startPanelMove(MOVE_GROW, 0.0f);
     startPanelMove(MOVE_FADE, 0.88f);
@@ -2348,7 +2349,7 @@ void cPauseMenuOverlay::updateOptionsPage()
 
 INCLUDE_ASM("ui/overlayman", onShow__17cCountdownOverlayi);
 #ifdef SKIP_ASM
-void cCountdownOverlay::onShow(int arg)
+void cCountdownOverlay::onShow(int view)
 {
     GoFrames = 90;
     float time = cAppMan::TheAppMan->Game->AI->EventTimer * (1.0f / 60.0f);
@@ -2444,20 +2445,20 @@ void cPopAsyncLoadOverlay::renderFront()
 
 INCLUDE_ASM("ui/overlayman", onShow__17cPopFinishOverlayi);
 #ifdef SKIP_ASM
-void cPopFinishOverlay::onShow(int arg)
+void cPopFinishOverlay::onShow(int view)
 {
-    if (arg < 0) {
-        arg = 0;
+    if (view < 0) {
+        view = 0;
     }
-    Entries[arg].Delay = 8;
-    Entries[arg].IsWaiting = true;
-    Entries[arg].Alpha = 0.0f;
+    Entries[view].Delay = 8;
+    Entries[view].IsWaiting = true;
+    Entries[view].Alpha = 0.0f;
 }
 #endif
 
 INCLUDE_ASM("ui/overlayman", onHide__17cPopFinishOverlayi);
 #ifdef SKIP_ASM
-void cPopFinishOverlay::onHide(int arg)
+void cPopFinishOverlay::onHide(int view)
 {
     gpBXAudio->ClearAndPurge(0);
 }
@@ -2732,9 +2733,9 @@ cRaceResultsOverlay::cRaceResultsOverlay()
 
 INCLUDE_ASM("ui/overlayman", onShow__19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
-void cRaceResultsOverlay::onShow(int arg)
+void cRaceResultsOverlay::onShow(int view)
 {
-    cSaveOverlay::onShow(arg);
+    cSaveOverlay::onShow(view);
     clear();
     MEM_fill(Message, 0, sizeof(Message));
     NumWinners = 0;
@@ -2794,7 +2795,7 @@ void cRaceResultsOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/overlayman", onHide__19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
-void cRaceResultsOverlay::onHide(int arg)
+void cRaceResultsOverlay::onHide(int view)
 {
     gpBXAudio->ClearAndPurge(0);
 }
@@ -3693,9 +3694,9 @@ cViewHiScoresOverlay::cViewHiScoresOverlay()
 
 INCLUDE_ASM("ui/overlayman", onShow__20cViewHiScoresOverlayi);
 #ifdef SKIP_ASM
-void cViewHiScoresOverlay::onShow(int arg)
+void cViewHiScoresOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     clear();
     SelectedEntry = 0;
     NumEntries = 0;
@@ -3769,8 +3770,8 @@ void cViewHiScoresOverlay::renderBack()
 {
     drawHeader(460.0f);
     const unsigned short* text = appText(kPauseBack);
-    bool flag = true;
-    drawMenu(600.0f, 430.0f, MENU_UP_TO_X | MENU_UP_TO_Y, 0, 0.73f, &text, 1, -1, PICTURE_TRIANGLE, 1, 1, &flag);
+    bool enabled = true;
+    drawMenu(600.0f, 430.0f, MENU_UP_TO_X | MENU_UP_TO_Y, 0, 0.73f, &text, 1, -1, PICTURE_TRIANGLE, 1, 1, &enabled);
 }
 #endif
 
@@ -3804,9 +3805,9 @@ cNextRaceOverlay::cNextRaceOverlay()
 
 INCLUDE_ASM("ui/overlayman", onShow__16cNextRaceOverlayi);
 #ifdef SKIP_ASM
-void cNextRaceOverlay::onShow(int arg)
+void cNextRaceOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     clear();
     SelectedEntry = 0;
     NumEntries = 0;
@@ -3838,7 +3839,7 @@ void cNextRaceOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/overlayman", onHide__16cNextRaceOverlayi);
 #ifdef SKIP_ASM
-void cNextRaceOverlay::onHide(int arg)
+void cNextRaceOverlay::onHide(int view)
 {
     gpBXAudio->ClearAndPurge(0);
 }
@@ -4240,7 +4241,7 @@ void cUnlockedOverlay::addUnlockLine(int kind, int slot)
 INCLUDE_ASM("ui/overlayman", onShow__16cUnlockedOverlayi);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md
-void cUnlockedOverlay::onShow(int arg)
+void cUnlockedOverlay::onShow(int view)
 {
     int i;
     clear();
@@ -4339,7 +4340,7 @@ void cUnlockedOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/overlayman", onHide__16cUnlockedOverlayi);
 #ifdef SKIP_ASM
-void cUnlockedOverlay::onHide(int arg)
+void cUnlockedOverlay::onHide(int view)
 {
     gpBXAudio->ClearAndPurge(0);
 }
@@ -4464,9 +4465,9 @@ cHiScoreRecordOverlay::cHiScoreRecordOverlay()
 
 INCLUDE_ASM("ui/overlayman", onShow__21cHiScoreRecordOverlayi);
 #ifdef SKIP_ASM
-void cHiScoreRecordOverlay::onShow(int arg)
+void cHiScoreRecordOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     clear();
     setRowLayout(getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
     setColumnX(0, 131.0f);
@@ -4521,7 +4522,7 @@ void cHiScoreRecordOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/overlayman", onHide__21cHiScoreRecordOverlayi);
 #ifdef SKIP_ASM
-void cHiScoreRecordOverlay::onHide(int arg)
+void cHiScoreRecordOverlay::onHide(int view)
 {
     gpBXAudio->ClearAndPurge(0);
 }
@@ -5065,7 +5066,7 @@ INCLUDE_ASM("ui/overlayman", drawQuestion__12cSaveOverlayPCUsT1T1i);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md
 void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes,
-                                const unsigned short* no, int flag)
+                                const unsigned short* no, int xMeansYes)
 {
     drawBackdrop(300.0f, 0x10);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -5099,7 +5100,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
     // Which button means yes.
     int yesPicture;
     int noPicture;
-    if (flag) {
+    if (xMeansYes) {
         yesPicture = PICTURE_X;
         noPicture = PICTURE_TRIANGLE;
     } else {
@@ -5308,9 +5309,9 @@ void cSaveOverlay::onCancel()
 
 INCLUDE_ASM("ui/overlayman", onShow__25cPointDistributionOverlayi);
 #ifdef SKIP_ASM
-void cPointDistributionOverlay::onShow(int arg)
+void cPointDistributionOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     gStatTitleIds[0] = kCharTitleEdging;
     gStatTitleIds[1] = kCharTitleSpeed;
     gStatTitleIds[2] = kCharTitleStability;
@@ -5331,7 +5332,7 @@ void cPointDistributionOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/overlayman", onHide__25cPointDistributionOverlayi);
 #ifdef SKIP_ASM
-void cPointDistributionOverlay::onHide(int arg)
+void cPointDistributionOverlay::onHide(int view)
 {
     gpBXAudio->ClearAndPurge(0);
 }
@@ -5582,11 +5583,11 @@ void cPointDistributionOverlay::callbackWriteStart()
 INCLUDE_ASM("ui/overlayman", onShow__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md
-void cSelectNextVenueOverlay::onShow(int arg)
+void cSelectNextVenueOverlay::onShow(int view)
 {
     // Descriptive name: the texts of the venue lines.
     static unsigned short texts[13][0x28];
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     SelectedLine = 0;
     int mode = gGameData.NextMode;
     // The venues to choose from, then an empty line and the one to quit.
@@ -5865,9 +5866,9 @@ void cSelectNextVenueOverlay::callbackWriteStart()
 
 INCLUDE_ASM("ui/overlayman", onShow__23cSelectNextEventOverlayi);
 #ifdef SKIP_ASM
-void cSelectNextEventOverlay::onShow(int arg)
+void cSelectNextEventOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     LineTexts[NEXT_EVENT_RACE] = appText(kOvRace);
     LineTexts[NEXT_EVENT_SHOWOFF] = appText(kOvShowoff);
     LineTexts[NEXT_EVENT_TIME_CHALLENGE] = appText(kOvTimeChallenge);
@@ -6091,9 +6092,9 @@ cHelpRaceOverlay::cHelpRaceOverlay()
 
 INCLUDE_ASM("ui/overlayman", onShow__16cHelpRaceOverlayi);
 #ifdef SKIP_ASM
-void cHelpRaceOverlay::onShow(int arg)
+void cHelpRaceOverlay::onShow(int view)
 {
-    cBackdropOverlay::onShow(arg);
+    cBackdropOverlay::onShow(view);
     clear();
     SelectedEntry = 0;
     NumEntries = 0;
@@ -6102,7 +6103,7 @@ void cHelpRaceOverlay::onShow(int arg)
 }
 #endif
 
-void cHelpRaceOverlay::onHide(int arg)
+void cHelpRaceOverlay::onHide(int view)
 {
 }
 

@@ -68,11 +68,11 @@ void cFE3DIcon::renderText()
 
 INCLUDE_ASM("fe/fe3dwidgets", setIcon__9cFE3DIconffi);
 #ifdef SKIP_ASM
-void cFE3DIcon::setIcon(float x, float y, int value)
+void cFE3DIcon::setIcon(float width, float height, int picture)
 {
     setStatic(1);
-    setSize(t4Vector(x, y, 0.0f, 0.0f));
-    Texture = value;
+    setSize(t4Vector(width, height, 0.0f, 0.0f));
+    Texture = picture;
     PictureFlags = 0;
 }
 #endif
@@ -310,20 +310,21 @@ void cFE3DProgressBar::renderText()
     if (!Visible) {
         return;
     }
-    int flags = 0;
+    int pictureFlags = 0;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
+    // The colour goes from that of the empty end to that of the value.
     tARGB corner0;
     tARGB corner1;
     tARGB corner2;
     tARGB corner3;
     float range = Maximum - Minimum;
-    float value = Value - Minimum;
+    float filled = Value - Minimum;
     tARGB colour = StartColour;
-    colour.R += (EndColour.R - StartColour.R) * value / range;
-    colour.G += (EndColour.G - StartColour.G) * value / range;
-    colour.B += (EndColour.B - StartColour.B) * value / range;
+    colour.R += (EndColour.R - StartColour.R) * filled / range;
+    colour.G += (EndColour.G - StartColour.G) * filled / range;
+    colour.B += (EndColour.B - StartColour.B) * filled / range;
     float x;
     float y;
     float width;
@@ -336,10 +337,10 @@ void cFE3DProgressBar::renderText()
         height = Size.Vector.Y;
         x = Position.Vector.X;
         y = Position.Vector.Y;
-        width = value * Size.Vector.X / range;
+        width = filled * Size.Vector.X / range;
         if (Direction == kBar_Left) {
             x += Size.Vector.X;
-            flags = 1;
+            pictureFlags = PICTURE_MIRRORED;
             width = -width;
         }
         break;
@@ -350,10 +351,10 @@ void cFE3DProgressBar::renderText()
         width = Size.Vector.X;
         x = Position.Vector.X;
         y = Position.Vector.Y;
-        height = value * Size.Vector.Y / range;
+        height = filled * Size.Vector.Y / range;
         if (Direction == kBar_Up) {
             y += Size.Vector.Y;
-            flags = 2;
+            pictureFlags = PICTURE_UPSIDE_DOWN;
             height = -height;
         }
         break;
@@ -362,7 +363,8 @@ void cFE3DProgressBar::renderText()
     }
     gShapeRenderer.setColour(EmptyColour);
     drawPictureTiled(getOverlayPicture(this, EmptyPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
-                  Size.Vector.Y, flags, EmptyTileU, EmptyTileV);
+                  Size.Vector.Y, pictureFlags, EmptyTileU, EmptyTileV);
+    // The end of the bar, behind its full side.
     if (EndPicture >= 0) {
         if (Direction == kBar_Right) {
             drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
@@ -379,6 +381,7 @@ void cFE3DProgressBar::renderText()
         }
     }
     graphics->SetDrawLayer(saved + DrawLayer + 1);
+    // The part between the value and the upper limit (-9999: none), in a colour of its own.
     if (Value < UpperLimit && UpperLimit != -9999.0f) {
         float part = (UpperLimit - Minimum) / range;
         gShapeRenderer.setColour(LimitColour);
@@ -404,10 +407,10 @@ void cFE3DProgressBar::renderText()
     }
     if (Direction == kBar_Right || Direction == kBar_Left) {
         drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
-                      value / range * FilledTileU, FilledTileV);
+                      filled / range * FilledTileU, FilledTileV);
     } else {
         drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
-                      FilledTileU, value / range * FilledTileV);
+                      FilledTileU, filled / range * FilledTileV);
     }
     if (Focused) {
         if (DecreaseArrow) {
@@ -897,10 +900,10 @@ char cFE3DWNameEntry::getSelectedChar()
 
 INCLUDE_ASM("fe/fe3dwidgets", selectChar__15cFE3DWNameEntryc);
 #ifdef SKIP_ASM
-void cFE3DWNameEntry::selectChar(char value)
+void cFE3DWNameEntry::selectChar(char character)
 {
     for (int i = 0; i < kNumNameEntryCharacters; i++) {
-        if (kNameEntryCharacters[i] == value) {
+        if (kNameEntryCharacters[i] == character) {
             CurrentCell = i;
         }
     }
@@ -1496,11 +1499,11 @@ void cFE3DScrollingText::format()
 
 INCLUDE_ASM("fe/fe3dwidgets", addLine__18cFE3DScrollingTexti);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::addLine(int value)
+void cFE3DScrollingText::addLine(int textId)
 {
     for (int i = NumLines - 1; i >= 0; i++) {
         if (Lines[i] == -1) {
-            Lines[i] = value;
+            Lines[i] = textId;
             return;
         }
     }
@@ -1576,15 +1579,15 @@ void cFE3DScrollingText::clearLines()
 
 INCLUDE_ASM("fe/fe3dwidgets", setSpeed__18cFE3DScrollingTextf);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::setSpeed(float value)
+void cFE3DScrollingText::setSpeed(float speed)
 {
     float limit = Font->MaxCharHeight * 0.35f;
-    if (value < 0.1f) {
-        value = 0.1f;
-    } else if (limit < value) {
-        value = limit;
+    if (speed < 0.1f) {
+        speed = 0.1f;
+    } else if (limit < speed) {
+        speed = limit;
     }
-    Speed = value;
+    Speed = speed;
 }
 #endif
 

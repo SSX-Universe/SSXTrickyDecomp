@@ -59,7 +59,7 @@ public:
     // Descriptive name: Returns the selected character.
     char getSelectedChar();
     // Descriptive name: Selects a character.
-    void selectChar(char value);
+    void selectChar(char character);
     // Descriptive name: Returns the scale of the characters.
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the characters.
@@ -116,7 +116,7 @@ public:
     virtual void format();
 
     // Descriptive name: puts a string into the bottom line, if that is empty.
-    void addLine(int value);
+    void addLine(int textId);
     // Descriptive name: Moves every line up by one and empties the last.
     void scrollUp();
     // Descriptive name: Moves every line down by one and empties the first.
@@ -128,7 +128,7 @@ public:
     // Descriptive name: Empties every line.
     void clearLines();
     // Descriptive name: Stores the scrolling speed, kept in a range.
-    void setSpeed(float value);
+    void setSpeed(float speed);
     // Descriptive name: Returns the scale of the text.
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the text.

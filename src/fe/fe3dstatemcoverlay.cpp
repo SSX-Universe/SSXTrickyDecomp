@@ -744,15 +744,15 @@ void cFEStateMCOverlay::SetState(int state)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", showDialog__17cFEStateMCOverlayibi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::showDialog(int id, bool visible, int flags)
+void cFEStateMCOverlay::showDialog(int textId, bool visible, int buttons)
 {
-    showDialog(LOCALE_getstr(cAppMan::TheAppMan->TextTable, id), visible, flags);
+    showDialog(LOCALE_getstr(cAppMan::TheAppMan->TextTable, textId), visible, buttons);
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", showDialog__17cFEStateMCOverlayPCUsbi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int flags)
+void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int buttons)
 {
     t4Vector lineSize;
     t4Vector boxSize;
@@ -775,31 +775,31 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
     first->setVisible(false);
     cFE3DWEntry* second = static_cast<cFE3DWEntry*>(Dialog->List.getByID(kMemCard_SecondButton));
     second->setVisible(false);
-    if (flags & kDialogButton_Acknowledge) {
+    if (buttons & kDialogButton_Acknowledge) {
         first->setLeftIcon(kFEPicture_Cross, kOVContinue);
         first->setVisible(true);
     }
-    if (flags & kDialogButton_Retry) {
+    if (buttons & kDialogButton_Retry) {
         first->setLeftIcon(kFEPicture_Cross, kOVRetry);
         first->setVisible(true);
     }
-    if (flags & kDialogButton_Continue) {
+    if (buttons & kDialogButton_Continue) {
         first->setLeftIcon(kFEPicture_Cross, kOVContinue);
         first->setVisible(true);
     }
-    if (flags & kDialogButton_Delete) {
+    if (buttons & kDialogButton_Delete) {
         first->setLeftIcon(kFEPicture_Cross, kOVDelete);
         first->setVisible(true);
     }
-    if (flags & kDialogButton_Format) {
+    if (buttons & kDialogButton_Format) {
         first->setLeftIcon(kFEPicture_Triangle, kOVFormat);
         first->setVisible(true);
     }
-    if (flags & kDialogButton_Yes) {
+    if (buttons & kDialogButton_Yes) {
         first->setLeftIcon(kFEPicture_Cross, kOVYes);
         first->setVisible(true);
     }
-    if (flags & kDialogButton_Cancel) {
+    if (buttons & kDialogButton_Cancel) {
         if (!first->Visible) {
             first->setLeftIcon(kFEPicture_Triangle, kOVCancel);
             first->setVisible(true);
@@ -812,7 +812,7 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
             second->setVisible(true);
         }
     }
-    if (flags & kDialogButton_No) {
+    if (buttons & kDialogButton_No) {
         second->setLeftIcon(kFEPicture_Triangle, kOVNo);
         second->setVisible(true);
     }

@@ -738,9 +738,9 @@ INCLUDE_ASM("fe/fe3dstates_character", onLoseFocus__25cFE3DStateCharacterAcceptP
 void cFE3DStateCharacterAccept::onLoseFocus(cFE3DState* other)
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    char index = UserNum;
-    char* value = gGameData.getSlotIdPointer(index);
-    getChosenCharacter(scene, index)->applyLooks(*value);
+    char player = UserNum;
+    char* slotId = gGameData.getSlotIdPointer(player);
+    getChosenCharacter(scene, player)->applyLooks(*slotId);
     scene->Sound->enableScriptEvents(0);
     cFE3DState::onLoseFocus(other);
 }
@@ -1828,12 +1828,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[5].Value));
         ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest4, bests.MostUberTricks,
             usprintf(gProfileLineTexts[line], "%d", bests.MostUberTricks.Value));
-        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest5, bests.LongestTimes[0],
-            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[0].Value * 100.0f), gProfileLineTexts[line]));
-        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest6, bests.LongestTimes[1],
-            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[1].Value * 100.0f), gProfileLineTexts[line]));
-        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest7, bests.LongestTimes[2],
-            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[2].Value * 100.0f), gProfileLineTexts[line]));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest5, bests.LongestTimes[kLongestTime_Air],
+            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[kLongestTime_Air].Value * 100.0f), gProfileLineTexts[line]));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest6, bests.LongestTimes[kLongestTime_Grab],
+            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[kLongestTime_Grab].Value * 100.0f), gProfileLineTexts[line]));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest7, bests.LongestTimes[kLongestTime_Rail],
+            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[kLongestTime_Rail].Value * 100.0f), gProfileLineTexts[line]));
         cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWSingleLineText* venue =
             new ("f3drdrBstfavvenue", 0) cFE3DWSingleLineText(this, entry, cAppMan::TheAppMan->MenuFont);
@@ -1848,15 +1848,15 @@ void cFE3DStateRiderProfile::createBestsPage()
         venue->setShadow(0);
         venue->setColour(COLOUR_BLACK);
         venue->setTextScale(0.8f);
-        int favourite = 13;
+        int favourite = kNumCourses; // none
         unsigned int most = 0;
-        for (int i = 0; i < 13; i++) {
+        for (int i = 0; i < kNumCourses; i++) {
             if (bests.TimesRidden[i] > most) {
                 most = bests.TimesRidden[i];
                 favourite = i;
             }
         }
-        if (favourite != 13) {
+        if (favourite != kNumCourses) {
             sprintf(gProfileVenueText, "%s (%d)", trackRecord(favourite).Name, most);
             venue->setAsciiString(gProfileVenueText);
         } else {
@@ -2225,9 +2225,9 @@ INCLUDE_ASM("fe/fe3dstates_character", onSelect__21cFE3DStateCustomBoardP11cFE3D
 void cFE3DStateCustomBoard::onSelect(cFE3DWidget* widget)
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    char index = UserNum;
-    char* value = gGameData.getSlotIdPointer(index);
-    getChosenCharacter(scene, index)->applyLooks(*value);
+    char player = UserNum;
+    char* slotId = gGameData.getSlotIdPointer(player);
+    getChosenCharacter(scene, player)->applyLooks(*slotId);
     cFE3DState::onBack(widget);
 }
 #endif
@@ -2369,9 +2369,9 @@ INCLUDE_ASM("fe/fe3dstates_character", onSelect__20cFE3DStateCustomBodyP11cFE3DW
 void cFE3DStateCustomBody::onSelect(cFE3DWidget* widget)
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    char index = UserNum;
-    char* value = gGameData.getSlotIdPointer(index);
-    getChosenCharacter(scene, index)->applyLooks(*value);
+    char player = UserNum;
+    char* slotId = gGameData.getSlotIdPointer(player);
+    getChosenCharacter(scene, player)->applyLooks(*slotId);
     cFE3DState::onBack(widget);
 }
 #endif

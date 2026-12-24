@@ -533,7 +533,7 @@ inline void findPadPlayer(cReplayOverlay* overlay)
 
 INCLUDE_ASM("ui/replayoverlay", onShow__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-void cReplayControlOverlay::onShow(int arg)
+void cReplayControlOverlay::onShow(int view)
 {
     Player = 0;
     FullControls = gGameData.Options.Settings.FullReplayControls == 1;
@@ -618,7 +618,7 @@ void cReplayControlOverlay::slidePanel()
 
 INCLUDE_ASM("ui/replayoverlay", onHide__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-void cReplayControlOverlay::onHide(int arg)
+void cReplayControlOverlay::onHide(int view)
 {
     if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
         startReplayCamera(0, 0);
@@ -954,9 +954,9 @@ void cReplayControlOverlay::drawTimelineMarks()
 
 INCLUDE_ASM("ui/replayoverlay", showMessage__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-void cReplayControlOverlay::showMessage(int value)
+void cReplayControlOverlay::showMessage(int textId)
 {
-    MessageText = value;
+    MessageText = textId;
     MessageAlpha = 1.0f;
     MessageFrames = 60;
 }
@@ -1298,7 +1298,7 @@ void cReplayOverlay::updateOverlay()
 
 INCLUDE_ASM("ui/replayoverlay", onShow__14cReplayOverlayi);
 #ifdef SKIP_ASM
-void cReplayOverlay::onShow(int arg)
+void cReplayOverlay::onShow(int view)
 {
     Player = 0;
     findPadPlayer(this);
@@ -1320,7 +1320,7 @@ void cReplayOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/replayoverlay", onHide__14cReplayOverlayi);
 #ifdef SKIP_ASM
-void cReplayOverlay::onHide(int arg)
+void cReplayOverlay::onHide(int view)
 {
     ManagerLoseState();
     if (!cAppMan::TheAppMan->Game->Replay->EndReplay) {

@@ -144,7 +144,7 @@ void cFE3DWList::update()
 
 INCLUDE_ASM("fe/fe3dwlist", render__10cFE3DWListi);
 #ifdef SKIP_ASM
-void cFE3DWList::render(int value)
+void cFE3DWList::render(int matrix)
 {
     if (Visible) {
         return;
@@ -157,29 +157,29 @@ void cFE3DWList::render(int value)
         break;
     case kListStyle_Single:
         if (Selected) {
-            Selected->render(value);
+            Selected->render(matrix);
         }
         if (Focused) {
             if (PreviousArrow) {
-                PreviousArrow->render(value);
+                PreviousArrow->render(matrix);
             }
             if (NextArrow) {
-                NextArrow->render(value);
+                NextArrow->render(matrix);
             }
         }
         break;
     case kListStyle_Scroll: {
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
-            static_cast<cFE3DThing*>(node)->render(value);
+            static_cast<cFE3DThing*>(node)->render(matrix);
             node = getNext(node);
         }
         if (Focused) {
             if (PreviousArrow) {
-                PreviousArrow->render(value);
+                PreviousArrow->render(matrix);
             }
             if (NextArrow) {
-                NextArrow->render(value);
+                NextArrow->render(matrix);
             }
         }
         break;
@@ -191,7 +191,7 @@ void cFE3DWList::render(int value)
     }
     if (Focused) {
         if (Cursor) {
-            Cursor->render(value);
+            Cursor->render(matrix);
         }
     }
     graphics->SetDrawLayer(saved);

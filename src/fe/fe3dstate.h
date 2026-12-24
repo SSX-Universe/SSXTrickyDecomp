@@ -12,7 +12,7 @@ class cTransitionMan;
 struct tRGB;
 
 // Descriptive name: Starts a fade with a colour and the times to fade in, hold and fade out.
-void startFade(cTransitionMan* obj, const tRGB& colour, float fadeIn, float hold, float fadeOut, int value);
+void startFade(cTransitionMan* transitions, const tRGB& colour, float inTime, float holdTime, float outTime, int blendMode);
 
 // Descriptive names, after the text each command shows (kCommandIcons): the commands at the bottom of a screen, one bit each.
 enum tMenuCommandId {

@@ -139,13 +139,13 @@ void cFE3DDialog::placeAtTop(float height)
 
 INCLUDE_ASM("fe/fe3ddialog", render__11cFE3DDialogi);
 #ifdef SKIP_ASM
-void cFE3DDialog::render(int value)
+void cFE3DDialog::render(int matrix)
 {
     if (Visible) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + 1);
-        cFE3DWGroup::render(value);
+        cFE3DWGroup::render(matrix);
         graphics->SetDrawLayer(saved);
     }
 }

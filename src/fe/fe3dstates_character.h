@@ -23,7 +23,7 @@ void enterCharacterAccept(tFE3DStage* stage);
 // Descriptive name: says the line of the character's menu and starts its music.
 void enterCharacterModify(tFE3DStage* stage);
 // Descriptive name: says the line of a character.
-void sayCharacter(tFE3DStage* stage, int value);
+void sayCharacter(tFE3DStage* stage, int rider);
 // Descriptive name: shows the five characters around the chosen one.
 void showCharactersAround(void* scene, int a, int b, int c);
 // Descriptive name: says the line of the choice of the body.
@@ -64,11 +64,10 @@ inline void setTrickBookSounds(cFE3DMenu* menu)
 
 class cFE3DWTextEntry;
 
-// Descriptive names: how many stats a rider has, how many ranks there are and how many boards each rider has.
+// Descriptive names: how many stats a rider has and how many ranks there are.
 enum {
     kNumStats = 4,
-    kNumRanks = 10,
-    kNumBoards = 12
+    kNumRanks = 10
 };
 
 class cFE3DStateCharacterSelect : public cFE3DState {
@@ -252,9 +251,9 @@ public:
 
     /* 0x54 */ int PicturesLoaded;
     // Descriptive name: The texts of the best times, by track.
-    /* 0x58 */ unsigned short BestTimeTexts[13][30];
+    /* 0x58 */ unsigned short BestTimeTexts[kNumCourses][30];
     // Descriptive name: The texts of the best scores, by track.
-    /* 0x364 */ char BestScoreTexts[13][30];
+    /* 0x364 */ char BestScoreTexts[kNumCourses][30];
     /* 0x4EC */ cFE3DIcon* Portrait;
     // Descriptive name: The widgets of each page.
     /* 0x4F0 */ cFE3DWGroup* PageGroups[kNumProfilePages];

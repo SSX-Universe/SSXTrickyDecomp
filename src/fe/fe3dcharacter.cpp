@@ -181,12 +181,12 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
 
 // Draws the rider unless the box around them is out of view: first with the ambient light's alpha at 0, then with its
 // own. The three lights are turned into view space.
-void cFE3DCharacter::render(int value)
+void cFE3DCharacter::render(int parentMatrix)
 {
     if (Visible && isLoaded()) {
         cFE3D* fe = cAppMan::TheAppMan->FE3D;
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        t4Matrix matrix = *reinterpret_cast<t4Matrix*>(value);
+        t4Matrix matrix = *reinterpret_cast<t4Matrix*>(parentMatrix);
         if (Place >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
             rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);

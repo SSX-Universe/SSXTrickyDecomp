@@ -787,19 +787,19 @@ cFE3D::~cFE3D()
 
 INCLUDE_ASM("fe/fe3dscene", setNumPlayers__5cFE3Dc);
 #ifdef SKIP_ASM
-void cFE3D::setNumPlayers(char value)
+void cFE3D::setNumPlayers(char players)
 {
-    if (value < NumPlayers) {
-        for (int i = value; i < NumPlayers; i++) {
+    if (players < NumPlayers) {
+        for (int i = players; i < NumPlayers; i++) {
             gGameData.clearSlot(i);
         }
-    } else if (NumPlayers < value) {
-        char count = value - static_cast<unsigned char>(NumPlayers);
-        for (int i = 0; i < count; i++) {
+    } else if (NumPlayers < players) {
+        char added = players - static_cast<unsigned char>(NumPlayers);
+        for (int i = 0; i < added; i++) {
             gGameData.setupSlot(NumPlayers + i, NumPlayers + i, 0);
         }
     }
-    NumPlayers = value;
+    NumPlayers = players;
 }
 #endif
 
@@ -884,7 +884,7 @@ extern const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200
 // without strings of its own only the order of the names is known.
 void cFE3D::Init()
 {
-    int flags = mb_default;
+    int previousFlags = mb_default;
     mb_default = MEMF_FROMTOP;
     cAppMan::TheAppMan->FE3D = this;
     static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
@@ -1033,7 +1033,7 @@ void cFE3D::Init()
     }
     gpStartState->onCreateScreen();
     markLoadStep("FE Entry State");
-    mb_default = flags;
+    mb_default = previousFlags;
     cAppMan::TheAppMan->LoadStep = 10;
 }
 #undef ADD_HIDDEN_MODEL

@@ -870,17 +870,17 @@ INCLUDE_ASM("fe/fe3dstates_options", showControllerLabels__17cFE3DStateOptionsP9
 void cFE3DStateOptions::showControllerLabels(cListNode* selection)
 {
     cFE3DWEntry* item = 0;
-    int value = selection->ID;
+    int option = selection->ID;
     cFE3DMenu* menu = Pages[kOptionsPage_Controller].Menu;
-    if (value == kOptionDone) {
+    if (option == kOptionDone) {
         return;
     }
-    if (value <= kControllerOption_Pro) {
-        if (value >= kControllerOption_VibrationOff) {
-            value = menu->Selected->ID;
+    if (option <= kControllerOption_Pro) {
+        if (option >= kControllerOption_VibrationOff) {
+            option = menu->Selected->ID;
         }
     }
-    switch (value) {
+    switch (option) {
     case kControllerOption_Vibration1P:
     case kControllerOption_Controller1P:
         item = static_cast<cFE3DWEntry*>(menu->List.getByID(kControllerOption_Controller1P));
