@@ -3,6 +3,7 @@
 #ifndef AI_MOTIONSTATES_H
 #define AI_MOTIONSTATES_H
 
+#include "ai/collideinfo.h"
 #include "math/vector.h"
 #include "replay/recordheader.h"
 
@@ -23,15 +24,6 @@ public:
     /* 0x0C */ float Unknown0C; // the time on the rail in seconds (SSX 3's RailTime)
 };
 
-// How a wipe-out starts (unnamed).
-// It is SSX 3's tCollideInfo (position, direction, reflection and speed of a hit).
-struct tAIUnknownWipeOut {
-    /* 0x00 */ t4Vector Unknown00;
-    /* 0x10 */ t4Vector Unknown10;
-    /* 0x20 */ t4Vector Velocity;
-    /* 0x30 */ float Unknown30;
-};
-
 class cWipeoutMotionState : public cReplayRecordHeader {
 public:
     /* 0x08 */ float Unknown08; // over 0.1 the slide sound is silent
@@ -39,7 +31,7 @@ public:
     /* 0x10 */ float Unknown10;
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
-    /* 0x20 */ tAIUnknownWipeOut WipeOut;
+    /* 0x20 */ tCollideInfo WipeOut;
 };
 
 class cWipeOutRecoverMotionState : public cReplayRecordHeader {

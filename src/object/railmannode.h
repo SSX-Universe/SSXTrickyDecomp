@@ -3,6 +3,7 @@
 
 // The classes stand in the order of retail's type-info functions (0x149218-0x14AA10, written last class first).
 
+#include "ai/collideinfo.h"
 #include "replay/recordheader.h"
 #include "math/vector2.h"
 #include "render/particle.h"
@@ -61,14 +62,6 @@ extern tMaterialRecord gCrowdMaterials[16];
 extern int gCrowdTexturesLoaded;
 // Descriptive name: forgets the textures of the crowd's materials.
 void clearCrowdTextures();
-
-// What hits a node (SSX 3's, with the PSP names).
-struct tCollideInfo {
-    /* 0x00 */ t4Vector Pos;
-    /* 0x10 */ t4Vector Direct;
-    /* 0x20 */ t4Vector Reflect;
-    /* 0x30 */ float Vel;
-};
 
 inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; } // SSX 3's
 
