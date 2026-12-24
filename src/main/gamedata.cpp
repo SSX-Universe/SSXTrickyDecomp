@@ -1473,20 +1473,6 @@ void cGameData::setupComputers()
 
 INCLUDE_ASM("main/gamedata", setupRace__9cGameData);
 #ifdef SKIP_ASM
-// Descriptive name: swaps two starting places, each with its rider and the player's slot (-1 for the computer).
-// A macro: as an inline function it loses the match.
-#define SWAP_PLACES(a, b)                \
-    {                                    \
-        slot = slots[a];                 \
-        rider = riders[a];               \
-        int otherSlot = slots[b];        \
-        tRiderId otherRider = riders[b]; \
-        slots[a] = otherSlot;            \
-        riders[a] = otherRider;          \
-        slots[b] = slot;                 \
-        riders[b] = rider;               \
-    }
-
 // Fills the roster for a race: the players' riders, then their rivals, then others at random, in a random order.
 void cGameData::setupRace()
 {
@@ -1552,14 +1538,30 @@ void cGameData::setupRace()
         int slot;
         for (int i = 0; i < Roster.Count; i++) {
             int j = BXrand() % Roster.Count;
-            SWAP_PLACES(j, i);
+            // Swaps this place with one at random.
+            slot = slots[j];
+            rider = riders[j];
+            int otherSlot = slots[i];
+            tRiderId otherRider = riders[i];
+            slots[j] = otherSlot;
+            riders[j] = otherRider;
+            slots[i] = slot;
+            riders[i] = rider;
         }
         int place = 0;
         while (place < Roster.Count && riders[place] != first) {
             place++;
         }
         if (Roster.Course == kVenueAlaska && (place == 2 || place == 3)) {
-            SWAP_PLACES(1, place);
+            // On Alaska the first player starts second instead of third or fourth.
+            slot = slots[1];
+            rider = riders[1];
+            int otherSlot = slots[place];
+            tRiderId otherRider = riders[place];
+            slots[1] = otherSlot;
+            riders[1] = otherRider;
+            slots[place] = slot;
+            riders[place] = rider;
             place = 1;
         }
         if (rivals->Riders[0] != RIDER_COUNT) {
@@ -1574,10 +1576,26 @@ void cGameData::setupRace()
                     if (other == 1) {
                         other = 0;
                     }
-                    SWAP_PLACES(0, 1);
+                    // Swaps the first two places, so that the rival fits in front of the player.
+                    slot = slots[0];
+                    rider = riders[0];
+                    int otherSlot = slots[1];
+                    tRiderId otherRider = riders[1];
+                    slots[0] = otherSlot;
+                    riders[0] = otherRider;
+                    slots[1] = slot;
+                    riders[1] = rider;
                     place = 1;
                 }
-                SWAP_PLACES(place - 1, other);
+                // Puts the first rival right in front of the player.
+                slot = slots[place - 1];
+                rider = riders[place - 1];
+                int otherSlot = slots[other];
+                tRiderId otherRider = riders[other];
+                slots[place - 1] = otherSlot;
+                riders[place - 1] = otherRider;
+                slots[other] = slot;
+                riders[other] = rider;
             }
         }
         if (rivals->Riders[1] != RIDER_COUNT) {
@@ -1592,10 +1610,26 @@ void cGameData::setupRace()
                     if (other == Roster.Count - 2) {
                         other = place;
                     }
-                    SWAP_PLACES(place, Roster.Count - 2);
+                    // Swaps the last two places, so that the rival fits behind the player.
+                    slot = slots[place];
+                    rider = riders[place];
+                    int otherSlot = slots[Roster.Count - 2];
+                    tRiderId otherRider = riders[Roster.Count - 2];
+                    slots[place] = otherSlot;
+                    riders[place] = otherRider;
+                    slots[Roster.Count - 2] = slot;
+                    riders[Roster.Count - 2] = rider;
                     place = Roster.Count - 2;
                 }
-                SWAP_PLACES(place + 1, other);
+                // Puts the second rival right behind the player.
+                slot = slots[place + 1];
+                rider = riders[place + 1];
+                int otherSlot = slots[other];
+                tRiderId otherRider = riders[other];
+                slots[place + 1] = otherSlot;
+                riders[place + 1] = otherRider;
+                slots[other] = slot;
+                riders[other] = rider;
             }
         }
     }
