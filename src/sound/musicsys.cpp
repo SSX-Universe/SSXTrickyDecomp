@@ -17,6 +17,7 @@
 #include "stdio.h"
 #include "string.h"
 #include "sound/controller.h"
+#include "sound/bxaudio.h"
 #include "sound/soundsys.h"
 #include "math/vector.h"
 
@@ -30,7 +31,6 @@ extern int (*gpSndUpdateHook)();
 extern void (*gMusic100HzCallback)(); // the callback the library calls at 100 Hz
 // Descriptive name: Called once when the music system shuts down.
 extern void (*gMusicShutdownCallback)(); // called at shutdown
-extern float gMusicScaling; // the music volume scale
 extern cMusicSys* gMusicSys;
 
 INCLUDE_ASM("sound/musicsys", PathDebugPrint__FPce);
@@ -263,8 +263,6 @@ int GetPathTimeRemaining(int index)
 
 INCLUDE_ASM("sound/musicsys", pathxSND_create);
 #ifdef SKIP_ASM
-extern const char* REALabortfilename; // the PATH library's source file name and line (its assert information)
-extern int REALabortlinenum;
 typedef void (*tPathHook)();
 // Descriptive name: the PATH library's abort message function.
 extern tPathHook gpSndAbortHook;

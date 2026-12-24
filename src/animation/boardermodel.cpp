@@ -20,6 +20,7 @@
 #include "realmem.h"
 #include "realstream.h"
 #include "string.h"
+#include "bx/math3d.h"
 
 int func_002FD478(const char* a, const char* b, int length);
 
@@ -716,9 +717,6 @@ INCLUDE_RODATA("animation/boardermodel", D_0039E530);
 
 int func_002FD398(const char* a, const char* b, int length); // like strncmp
 inline void* operator new(unsigned int, void* where) { return where; }
-void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
-
-t4Vector operator*(float scale, const t4Vector& vector);
 
 // The matrix of a position and three angles (radians).
 static inline void setFrameMatrix(t4Matrix& matrix, const t3Vector& position, const t3Vector& angles)
