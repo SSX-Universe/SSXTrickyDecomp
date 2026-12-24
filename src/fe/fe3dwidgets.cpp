@@ -48,6 +48,8 @@ extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling
 // The characters a name can hold, in the order the name entry cycles through them.
 extern const char D_003B7F58[];
 
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B6780);
+
 INCLUDE_ASM("fe/fe3dwidgets", renderText__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::renderText()
