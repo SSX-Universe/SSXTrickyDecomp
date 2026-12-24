@@ -19,4 +19,8 @@ public:
     void update(); // updates them
 };
 
+// Finds a thing by the hash of its name.
+// Descriptive name: Finds a thing in a list by the hash of its name.
+cListNode* findByHashName(cList* list, unsigned int hash);
+
 #endif /* FE_FE3DSCENELIST_H */

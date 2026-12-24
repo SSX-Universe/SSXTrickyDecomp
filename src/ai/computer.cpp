@@ -14,8 +14,8 @@
 #include "math/eamath.h"
 #include "replay/frame.h"
 #include "ui/overlaycolours.h"
+#include "bx/bxutil.h"
 
-unsigned int _AIrand(); // a random number
 
 // Descriptive name: whether a roll of 0 to 99, less 16, comes out below a rider's skill.
 static inline bool rollSkill(int skill)

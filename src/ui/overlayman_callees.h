@@ -27,8 +27,6 @@ float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y
 void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 class cFont;
 class t4Vector;
-float fSin(float angle); // a sine or cosine (range reduction by 1/pi)
-float fCos(float angle);
 
 const unsigned short* LOCALE_getstr(cUnknownTextTable* table, int id); // the text of a string id
 // Descriptive name: copies a 16-bit text.

@@ -35,10 +35,6 @@ extern tHUDScale gHUDNumberScales[14];
 // Descriptive name: The HUD's six letters: their entry of the layout and their two pictures.
 extern tHUDLetter kHUDLetters[6];
 
-void formatRaceTime(int time, unsigned short* out);
-void formatSignedTime(int time, unsigned short* out);
-char* narrowText(char* dest, const unsigned short* src); // narrows a string
-
 // Descriptive name: the title font.
 inline cFont* getFont()
 {

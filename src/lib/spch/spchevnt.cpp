@@ -6,8 +6,6 @@
 
 extern int gAddEventStatus;
 extern int gSPCHPlayStatus;
-extern unsigned int gLastTick;
-extern unsigned short gLastSubTick;
 
 struct UnkIdList {
     int count;

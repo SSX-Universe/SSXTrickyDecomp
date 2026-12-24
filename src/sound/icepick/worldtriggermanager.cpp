@@ -13,10 +13,8 @@
 #include "sound/fileparser.h"
 #include "sound/sndplayopts.h"
 #include "object/objunknown346488.h"
+#include "sound/icepick/worldtrigger.h"
 
-// The world sound object's lookup of an instance's four volume triggers (SSX 3's cWorldSound::GetAudioVolumeTriggers;
-// the class isn't known here), unnamed. The object is gCourseData.WorldSound.
-void GetAudioVolumeTriggers(void* worldSound, int pInst, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
 #include "sound/icepick/worldtriggermanager.h"
 
 #ifdef SKIP_ASM

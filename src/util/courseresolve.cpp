@@ -10,9 +10,8 @@
 #include "object/objunknown346488.h"
 #include "stdio.h"
 #include "realmem.h"
+#include "world/coursedata.h"
 
-extern const char D_003A7B58[]; // ".pbd"
-int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
 
 // The sky models' file names, by file id.
 const char* kCourseFileNames[12] = {

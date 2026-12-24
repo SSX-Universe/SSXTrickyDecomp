@@ -23,8 +23,6 @@ static unsigned int* gPostHeapStart;
 // Descriptive name: The end of the marked memory after the heap.
 static unsigned int* gPostHeapEnd;
 
-void debug_printf(const char* format, ...);
-
 INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
 #ifdef SKIP_ASM
 // One FPU register to or from an operand, through $2, and the operands for eight of them.

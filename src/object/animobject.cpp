@@ -13,6 +13,7 @@
 #include "render/graphicsman.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
+#include "intersect/intersect.h"
 #include "ui/overlaycolours.h"
 
 // Here because the constructors have it in line.

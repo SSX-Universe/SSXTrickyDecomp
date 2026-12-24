@@ -5,10 +5,6 @@
 #endif
 #include "intersect/worldsphere.h"
 
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
-bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
-                     t4Vector& inorm, float& param);
-
 INCLUDE_ASM("intersect/worldsphere", __12cWorldSphereRC8t4Vectorf);
 #ifdef SKIP_ASM
 // The box is the sphere's bounds (SSX 3's body).
