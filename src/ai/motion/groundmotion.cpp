@@ -123,9 +123,9 @@ float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, flo
         slow *= scale;
         brake *= scale;
     }
-    float c = grip * surface->Unknown0C * fast;
-    float b = grip * surface->Unknown08;
-    float a = grip * surface->Unknown04 * slow;
+    float c = grip * surface->SlipFrictionSpeed2 * fast;
+    float b = grip * surface->SlipFrictionSpeed;
+    float a = grip * surface->SlipFriction * slow;
     float braking = (BoostWarp * 1.2153687f + 1.0f) * 1.7513076f * Brake.X * Brake.X * brake;
     float crouch = (1.0f - Crouch.X) * 0.10572864f;
     float powder = 1.0f;

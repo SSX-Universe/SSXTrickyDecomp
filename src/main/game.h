@@ -80,7 +80,6 @@ class cGameState : public cReplayRecordHeader {
 };
 
 // The running game (RTTI cGame: cGameState at 0, cGameModule at 8). Size 0x2B0.
-// Two of its objects (unnamed): "SnowCache" at 0x24 and "WorldConf" at 0x28.
 class cCamControl;
 class cDebugMenu;
 
@@ -208,7 +207,7 @@ public:
     /* 0x18 */ cPreAI* PreAI; // descriptive name
     /* 0x1C */ cAI* AI; // the AI manager
     /* 0x20 */ cPostAI* PostAI; // descriptive name
-    /* 0x24 */ cAIUnknown24* SnowCache;
+    /* 0x24 */ cSurfPropCache* SnowCache;
     /* 0x28 */ cWorldConf* WorldConf;
     // Descriptive name: The entry of WorldConf for the course being ridden.
     /* 0x2C */ cCourseConf* CourseConf;

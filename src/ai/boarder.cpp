@@ -291,7 +291,7 @@ void cBoarder::update()
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float target = 0.0f;
         if (MotionState == MS_Ground) {
-            target = surface->Unknown28;
+            target = surface->RideHeight;
         }
         Unknown308 = rateslide(Unknown308, target, 100.0f / 60.0f);
         float angle = 0.0f;

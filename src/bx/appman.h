@@ -140,7 +140,7 @@ public:
     // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse order.
     // Descriptive name: the name of a model by its index.
     const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
-    int func_0017C3A0() { return Unknown64.Unknown000; }
+    int func_0017C3A0() { return Unknown64.NumEntries; }
     int func_0017C380(int value) { return Unknown64.findId(value); }
     int func_0017C360(int index) { return Unknown64.getId(index); }
     // Descriptive name: sets the front end.

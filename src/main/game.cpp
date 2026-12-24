@@ -134,8 +134,8 @@ void cGame::Init()
     } else {
         Replay = 0;
     }
-    SnowCache = new ("SnowCache", 0x80000000) cAIUnknown24;
-    SnowCache->initSurfaces();
+    SnowCache = new ("SnowCache", 0x80000000) cSurfPropCache;
+    SnowCache->init();
     OverlapMan = new ("OverlapMan", 0x80000000) cOverlapMan;
     CourseIndex = cAppMan::TheAppMan->Unknown64.findId(roster->Course);
     cAppMan::TheAppMan->LoadStep = 3;
@@ -238,7 +238,7 @@ cGame::~cGame()
     delete AI;
     deleteViews();
     delete VideoStreamMan;
-    SnowCache->func_002575B0();
+    SnowCache->purge();
     delete SnowCache;
     CourseConf = 0;
     WorldConf->func_00259028();

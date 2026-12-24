@@ -5,485 +5,161 @@
 #include "util/surfprop.h"
 #endif
 
-INCLUDE_ASM("util/surfprop", initSurfaces__12cAIUnknown24);
+INCLUDE_ASM("util/surfprop", init__14cSurfPropCache);
 #ifdef SKIP_ASM
-void cAIUnknown24::initSurfaces()
+// Descriptive names: one surface's values, in the order of tSurfData.
+#define setRiding(surface, gravity, slipFriction, slipFrictionSpeed, slipFrictionSpeed2, dig, maxLeanAngle, airHeight) \
+    SurfData[surface].Gravity = gravity; \
+    SurfData[surface].SlipFriction = slipFriction; \
+    SurfData[surface].SlipFrictionSpeed = slipFrictionSpeed; \
+    SurfData[surface].SlipFrictionSpeed2 = slipFrictionSpeed2; \
+    SurfData[surface].Dig = dig; \
+    SurfData[surface].MaxLeanAngle = maxLeanAngle; \
+    SurfData[surface].AirHeight = airHeight
+#define setPowder(surface, powderDepth1G, powderDepth3G, powderDamping, rideHeight, autoBoostSpeed, autoBoostFactor) \
+    SurfData[surface].PowderDepth1G = powderDepth1G; \
+    SurfData[surface].PowderDepth3G = powderDepth3G; \
+    SurfData[surface].PowderDamping = powderDamping; \
+    SurfData[surface].RideHeight = rideHeight; \
+    SurfData[surface].AutoBoostSpeed = autoBoostSpeed; \
+    SurfData[surface].AutoBoostFactor = autoBoostFactor
+#define setSpray(surface, sprayRate, spraySize, sprayMinLife, sprayMaxLife, sprayTexture, sprayGrey, sprayLighten, \
+    sprayOpacity, sprayBlend) \
+    SurfData[surface].SprayRate = sprayRate; \
+    SurfData[surface].SpraySize = spraySize; \
+    SurfData[surface].SprayMinLife = sprayMinLife; \
+    SurfData[surface].SprayMaxLife = sprayMaxLife; \
+    SurfData[surface].SprayTexture = sprayTexture; \
+    SurfData[surface].SprayGrey = sprayGrey; \
+    SurfData[surface].SprayLighten = sprayLighten; \
+    SurfData[surface].SprayOpacity = sprayOpacity; \
+    SurfData[surface].SprayBlend = sprayBlend
+#define setStrips(surface, stripOpacity, stripTilt, stripPush) \
+    SurfData[surface].StripOpacity = stripOpacity; \
+    SurfData[surface].StripTilt = stripTilt; \
+    SurfData[surface].StripPush = stripPush
+
+// The values every surface starts with, and then those of the surfaces the courses use.
+void cSurfPropCache::init()
 {
     for (int i = 0; i < eST_Num; i++) {
         SurfData[i].Gravity = 980.0f;
-        SurfData[i].Unknown04 = 0.01f;
-        SurfData[i].Unknown08 = 0.0f;
-        SurfData[i].Unknown0C = 0.025f;
+        SurfData[i].SlipFriction = 0.01f;
+        SurfData[i].SlipFrictionSpeed = 0.0f;
+        SurfData[i].SlipFrictionSpeed2 = 0.025f;
         SurfData[i].Dig = 1.0f;
         SurfData[i].MaxLeanAngle = 58.3f;
         SurfData[i].AirHeight = 20.0f;
         SurfData[i].PowderDepth1G = 10.0f;
         SurfData[i].PowderDepth3G = 20.0f;
         SurfData[i].PowderDamping = 30.0f;
-        SurfData[i].Unknown28 = 10.0f;
+        SurfData[i].RideHeight = 10.0f;
         SurfData[i].AutoBoostSpeed = 52.5f;
         SurfData[i].AutoBoostFactor = 2.2f;
-        SurfData[i].Unknown34 = 1.0f;
-        SurfData[i].Unknown38 = 2.0f;
+        SurfData[i].SprayRate = 1.0f;
+        SurfData[i].SpraySize = 2.0f;
         SurfData[i].SprayMinLife = 0.4f;
         SurfData[i].SprayMaxLife = 0.6f;
         SurfData[i].SprayTexture = 13;
-        SurfData[i].Unknown48 = 0.7f;
-        SurfData[i].Unknown4C = 0.1f;
+        SurfData[i].SprayGrey = 0.7f;
+        SurfData[i].SprayLighten = 0.1f;
         SurfData[i].SprayOpacity = 0.2f;
-        SurfData[i].Unknown54 = 3;
-        SurfData[i].Unknown58 = 0.6f;
-        SurfData[i].Unknown5C = 0.4f;
-        SurfData[i].Unknown60 = 2.0f;
+        SurfData[i].SprayBlend = 3;
+        SurfData[i].StripOpacity = 0.6f;
+        SurfData[i].StripTilt = 0.4f;
+        SurfData[i].StripPush = 2.0f;
     }
 
-    SurfData[eST_Snow_Packed].Gravity = 1300.8503f;
-    SurfData[eST_Snow_Packed].Unknown04 = 0.00203523f;
-    SurfData[eST_Snow_Packed].Unknown08 = 0.001959f;
-    SurfData[eST_Snow_Packed].Unknown0C = 0.0075094f;
-    SurfData[eST_Snow_Packed].Dig = 1.2017012f;
-    SurfData[eST_Snow_Packed].MaxLeanAngle = 58.3f;
-    SurfData[eST_Snow_Packed].AirHeight = 2.742038f;
-    SurfData[eST_Snow_Packed].PowderDepth1G = 0.5f;
-    SurfData[eST_Snow_Packed].PowderDepth3G = 2.504172f;
-    SurfData[eST_Snow_Packed].PowderDamping = 5.0087566f;
-    SurfData[eST_Snow_Packed].Unknown28 = 1.7400384f;
-    SurfData[eST_Snow_Packed].AutoBoostSpeed = 51.85011f;
-    SurfData[eST_Snow_Packed].AutoBoostFactor = 2.0011878f;
-    SurfData[eST_Snow_Packed].Unknown34 = 0.07522967f;
-    SurfData[eST_Snow_Packed].Unknown38 = 3.0081785f;
-    SurfData[eST_Snow_Packed].SprayMinLife = 0.13618115f;
-    SurfData[eST_Snow_Packed].SprayMaxLife = 0.24252035f;
-    SurfData[eST_Snow_Packed].SprayTexture = 16;
-    SurfData[eST_Snow_Packed].Unknown48 = 0.5372592f;
-    SurfData[eST_Snow_Packed].Unknown4C = 0.13669607f;
-    SurfData[eST_Snow_Packed].SprayOpacity = 0.40091908f;
-    SurfData[eST_Snow_Packed].Unknown54 = 3;
-    SurfData[eST_Snow_Packed].Unknown58 = 0.25141403f;
-    SurfData[eST_Snow_Packed].Unknown5C = 0.46660984f;
-    SurfData[eST_Snow_Packed].Unknown60 = 1.6606796f;
+    setRiding(eST_Snow_Packed, 1300.8503f, 0.00203523f, 0.001959f, 0.0075094f, 1.2017012f, 58.3f, 2.742038f);
+    setPowder(eST_Snow_Packed, 0.5f, 2.504172f, 5.0087566f, 1.7400384f, 51.85011f, 2.0011878f);
+    setSpray(eST_Snow_Packed, 0.07522967f, 3.0081785f, 0.13618115f, 0.24252035f, 16, 0.5372592f, 0.13669607f, 0.40091908f, 3);
+    setStrips(eST_Snow_Packed, 0.25141403f, 0.46660984f, 1.6606796f);
 
-    SurfData[eST_Snow_Powder].Gravity = 1151.3117f;
-    SurfData[eST_Snow_Powder].Unknown04 = 0.04995973f;
-    SurfData[eST_Snow_Powder].Unknown08 = 0.00505f;
-    SurfData[eST_Snow_Powder].Unknown0C = 0.00507512f;
-    SurfData[eST_Snow_Powder].Dig = 3.0013316f;
-    SurfData[eST_Snow_Powder].MaxLeanAngle = 58.3f;
-    SurfData[eST_Snow_Powder].AirHeight = 15.041249f;
-    SurfData[eST_Snow_Powder].PowderDepth1G = 15.0913315f;
-    SurfData[eST_Snow_Powder].PowderDepth3G = 29.781736f;
-    SurfData[eST_Snow_Powder].PowderDamping = 2.8421545f;
-    SurfData[eST_Snow_Powder].Unknown28 = 0.00481652f;
-    SurfData[eST_Snow_Powder].AutoBoostSpeed = 40.514927f;
-    SurfData[eST_Snow_Powder].AutoBoostFactor = 3.0869503f;
-    SurfData[eST_Snow_Powder].Unknown34 = 0.50515896f;
-    SurfData[eST_Snow_Powder].Unknown38 = 7.852363f;
-    SurfData[eST_Snow_Powder].SprayMinLife = 0.35565394f;
-    SurfData[eST_Snow_Powder].SprayMaxLife = 0.5816029f;
-    SurfData[eST_Snow_Powder].SprayTexture = 20;
-    SurfData[eST_Snow_Powder].Unknown48 = 0.3811944f;
-    SurfData[eST_Snow_Powder].Unknown4C = 0.16391587f;
-    SurfData[eST_Snow_Powder].SprayOpacity = 0.23103179f;
-    SurfData[eST_Snow_Powder].Unknown54 = 3;
-    SurfData[eST_Snow_Powder].Unknown58 = 0.2586234f;
-    SurfData[eST_Snow_Powder].Unknown5C = 1.1425539f;
-    SurfData[eST_Snow_Powder].Unknown60 = 3.0034678f;
+    setRiding(eST_Snow_Powder, 1151.3117f, 0.04995973f, 0.00505f, 0.00507512f, 3.0013316f, 58.3f, 15.041249f);
+    setPowder(eST_Snow_Powder, 15.0913315f, 29.781736f, 2.8421545f, 0.00481652f, 40.514927f, 3.0869503f);
+    setSpray(eST_Snow_Powder, 0.50515896f, 7.852363f, 0.35565394f, 0.5816029f, 20, 0.3811944f, 0.16391587f, 0.23103179f, 3);
+    setStrips(eST_Snow_Powder, 0.2586234f, 1.1425539f, 3.0034678f);
 
-    SurfData[eST_Snow_Loose].Gravity = 1200.45f;
-    SurfData[eST_Snow_Loose].Unknown04 = 0.00606137f;
-    SurfData[eST_Snow_Loose].Unknown08 = 0.00609999f;
-    SurfData[eST_Snow_Loose].Unknown0C = 0.00883502f;
-    SurfData[eST_Snow_Loose].Dig = 1.5090827f;
-    SurfData[eST_Snow_Loose].MaxLeanAngle = 58.3f;
-    SurfData[eST_Snow_Loose].AirHeight = 2.8492591f;
-    SurfData[eST_Snow_Loose].PowderDepth1G = 0.5f;
-    SurfData[eST_Snow_Loose].PowderDepth3G = 3.0887682f;
-    SurfData[eST_Snow_Loose].PowderDamping = 5.529695f;
-    SurfData[eST_Snow_Loose].Unknown28 = 1.001848f;
-    SurfData[eST_Snow_Loose].AutoBoostSpeed = 45.677147f;
-    SurfData[eST_Snow_Loose].AutoBoostFactor = 1.8106651f;
-    SurfData[eST_Snow_Loose].Unknown34 = 0.1590879f;
-    SurfData[eST_Snow_Loose].Unknown38 = 4.323114f;
-    SurfData[eST_Snow_Loose].SprayMinLife = 0.3022099f;
-    SurfData[eST_Snow_Loose].SprayMaxLife = 0.45175603f;
-    SurfData[eST_Snow_Loose].SprayTexture = 13;
-    SurfData[eST_Snow_Loose].Unknown48 = 0.6305909f;
-    SurfData[eST_Snow_Loose].Unknown4C = 0.1466347f;
-    SurfData[eST_Snow_Loose].SprayOpacity = 0.40657505f;
-    SurfData[eST_Snow_Loose].Unknown54 = 3;
-    SurfData[eST_Snow_Loose].Unknown58 = 0.6f;
-    SurfData[eST_Snow_Loose].Unknown5C = 0.4f;
-    SurfData[eST_Snow_Loose].Unknown60 = 2.0f;
+    setRiding(eST_Snow_Loose, 1200.45f, 0.00606137f, 0.00609999f, 0.00883502f, 1.5090827f, 58.3f, 2.8492591f);
+    setPowder(eST_Snow_Loose, 0.5f, 3.0887682f, 5.529695f, 1.001848f, 45.677147f, 1.8106651f);
+    setSpray(eST_Snow_Loose, 0.1590879f, 4.323114f, 0.3022099f, 0.45175603f, 13, 0.6305909f, 0.1466347f, 0.40657505f, 3);
+    setStrips(eST_Snow_Loose, 0.6f, 0.4f, 2.0f);
 
-    SurfData[eST_Ice_Surface].Gravity = 1350.9349f;
-    SurfData[eST_Ice_Surface].Unknown04 = 0.0f;
-    SurfData[eST_Ice_Surface].Unknown08 = 0.0f;
-    SurfData[eST_Ice_Surface].Unknown0C = 0.00254113f;
-    SurfData[eST_Ice_Surface].Dig = 0.0025f;
-    SurfData[eST_Ice_Surface].MaxLeanAngle = 45.00043f;
-    SurfData[eST_Ice_Surface].AirHeight = 2.7754137f;
-    SurfData[eST_Ice_Surface].PowderDepth1G = 0.5f;
-    SurfData[eST_Ice_Surface].PowderDepth3G = 2.2502747f;
-    SurfData[eST_Ice_Surface].PowderDamping = 4.0524116f;
-    SurfData[eST_Ice_Surface].Unknown28 = 2.037331f;
-    SurfData[eST_Ice_Surface].AutoBoostSpeed = 64.037346f;
-    SurfData[eST_Ice_Surface].AutoBoostFactor = 3.0031888f;
-    SurfData[eST_Ice_Surface].Unknown34 = 0.19994426f;
-    SurfData[eST_Ice_Surface].Unknown38 = 1.2138767f;
-    SurfData[eST_Ice_Surface].SprayMinLife = 0.1f;
-    SurfData[eST_Ice_Surface].SprayMaxLife = 0.26947728f;
-    SurfData[eST_Ice_Surface].SprayTexture = 15;
-    SurfData[eST_Ice_Surface].Unknown48 = 0.6424046f;
-    SurfData[eST_Ice_Surface].Unknown4C = 0.17402635f;
-    SurfData[eST_Ice_Surface].SprayOpacity = 0.5079935f;
-    SurfData[eST_Ice_Surface].Unknown54 = 3;
-    SurfData[eST_Ice_Surface].Unknown58 = 0.00078f;
-    SurfData[eST_Ice_Surface].Unknown5C = 0.40619814f;
-    SurfData[eST_Ice_Surface].Unknown60 = 2.0f;
+    setRiding(eST_Ice_Surface, 1350.9349f, 0.0f, 0.0f, 0.00254113f, 0.0025f, 45.00043f, 2.7754137f);
+    setPowder(eST_Ice_Surface, 0.5f, 2.2502747f, 4.0524116f, 2.037331f, 64.037346f, 3.0031888f);
+    setSpray(eST_Ice_Surface, 0.19994426f, 1.2138767f, 0.1f, 0.26947728f, 15, 0.6424046f, 0.17402635f, 0.5079935f, 3);
+    setStrips(eST_Ice_Surface, 0.00078f, 0.40619814f, 2.0f);
 
-    SurfData[11].Gravity = 980.0f;
-    SurfData[11].Unknown04 = 0.01095642f;
-    SurfData[11].Unknown08 = 0.00249097f;
-    SurfData[11].Unknown0C = 0.025f;
-    SurfData[11].Dig = 0.0f;
-    SurfData[11].MaxLeanAngle = 58.3f;
-    SurfData[11].AirHeight = 0.6998554f;
-    SurfData[11].PowderDepth1G = 0.5f;
-    SurfData[11].PowderDepth3G = 1.0f;
-    SurfData[11].PowderDamping = 17.929438f;
-    SurfData[11].Unknown28 = 1.3515263f;
-    SurfData[11].AutoBoostSpeed = 26.319613f;
-    SurfData[11].AutoBoostFactor = 1.4668111f;
-    SurfData[11].Unknown34 = 0.0f;
-    SurfData[11].Unknown38 = 2.0f;
-    SurfData[11].SprayMinLife = 0.4f;
-    SurfData[11].SprayMaxLife = 0.6f;
-    SurfData[11].SprayTexture = 13;
-    SurfData[11].Unknown48 = 0.7f;
-    SurfData[11].Unknown4C = 0.1f;
-    SurfData[11].SprayOpacity = 0.2f;
-    SurfData[11].Unknown54 = 3;
-    SurfData[11].Unknown58 = 0.0f;
-    SurfData[11].Unknown5C = 0.4f;
-    SurfData[11].Unknown60 = 2.0f;
+    setRiding(11, 980.0f, 0.01095642f, 0.00249097f, 0.025f, 0.0f, 58.3f, 0.6998554f);
+    setPowder(11, 0.5f, 1.0f, 17.929438f, 1.3515263f, 26.319613f, 1.4668111f);
+    setSpray(11, 0.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(11, 0.0f, 0.4f, 2.0f);
 
-    SurfData[eST_Snow_DeepPowder].Gravity = 999.1353f;
-    SurfData[eST_Snow_DeepPowder].Unknown04 = 0.14174813f;
-    SurfData[eST_Snow_DeepPowder].Unknown08 = 0.01857482f;
-    SurfData[eST_Snow_DeepPowder].Unknown0C = 0.00794504f;
-    SurfData[eST_Snow_DeepPowder].Dig = 3.5026047f;
-    SurfData[eST_Snow_DeepPowder].MaxLeanAngle = 58.3f;
-    SurfData[eST_Snow_DeepPowder].AirHeight = 30.032816f;
-    SurfData[eST_Snow_DeepPowder].PowderDepth1G = 25.204f;
-    SurfData[eST_Snow_DeepPowder].PowderDepth3G = 35.626766f;
-    SurfData[eST_Snow_DeepPowder].PowderDamping = 2.975872f;
-    SurfData[eST_Snow_DeepPowder].Unknown28 = 0.21829268f;
-    SurfData[eST_Snow_DeepPowder].AutoBoostSpeed = 36.103905f;
-    SurfData[eST_Snow_DeepPowder].AutoBoostFactor = 2.0198593f;
-    SurfData[eST_Snow_DeepPowder].Unknown34 = 0.0f;
-    SurfData[eST_Snow_DeepPowder].Unknown38 = 2.0f;
-    SurfData[eST_Snow_DeepPowder].SprayMinLife = 0.4f;
-    SurfData[eST_Snow_DeepPowder].SprayMaxLife = 0.6f;
-    SurfData[eST_Snow_DeepPowder].SprayTexture = 13;
-    SurfData[eST_Snow_DeepPowder].Unknown48 = 0.7f;
-    SurfData[eST_Snow_DeepPowder].Unknown4C = 0.1f;
-    SurfData[eST_Snow_DeepPowder].SprayOpacity = 0.2f;
-    SurfData[eST_Snow_DeepPowder].Unknown54 = 3;
-    SurfData[eST_Snow_DeepPowder].Unknown58 = 1.0787573f;
-    SurfData[eST_Snow_DeepPowder].Unknown5C = 0.86519486f;
-    SurfData[eST_Snow_DeepPowder].Unknown60 = 3.9505334f;
+    setRiding(eST_Snow_DeepPowder, 999.1353f, 0.14174813f, 0.01857482f, 0.00794504f, 3.5026047f, 58.3f, 30.032816f);
+    setPowder(eST_Snow_DeepPowder, 25.204f, 35.626766f, 2.975872f, 0.21829268f, 36.103905f, 2.0198593f);
+    setSpray(eST_Snow_DeepPowder, 0.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(eST_Snow_DeepPowder, 1.0787573f, 0.86519486f, 3.9505334f);
 
-    SurfData[eST_Wood_Surface].Gravity = 980.0f;
-    SurfData[eST_Wood_Surface].Unknown04 = 0.01f;
-    SurfData[eST_Wood_Surface].Unknown08 = 0.00257639f;
-    SurfData[eST_Wood_Surface].Unknown0C = 0.0f;
-    SurfData[eST_Wood_Surface].Dig = 0.892281f;
-    SurfData[eST_Wood_Surface].MaxLeanAngle = 58.3f;
-    SurfData[eST_Wood_Surface].AirHeight = 3.9501655f;
-    SurfData[eST_Wood_Surface].PowderDepth1G = 0.5f;
-    SurfData[eST_Wood_Surface].PowderDepth3G = 6.320505f;
-    SurfData[eST_Wood_Surface].PowderDamping = 30.0f;
-    SurfData[eST_Wood_Surface].Unknown28 = 2.0202375f;
-    SurfData[eST_Wood_Surface].AutoBoostSpeed = 54.39259f;
-    SurfData[eST_Wood_Surface].AutoBoostFactor = 2.2119992f;
-    SurfData[eST_Wood_Surface].Unknown34 = 0.0f;
-    SurfData[eST_Wood_Surface].Unknown38 = 2.0f;
-    SurfData[eST_Wood_Surface].SprayMinLife = 0.33486733f;
-    SurfData[eST_Wood_Surface].SprayMaxLife = 0.5972109f;
-    SurfData[eST_Wood_Surface].SprayTexture = 7;
-    SurfData[eST_Wood_Surface].Unknown48 = 0.6823921f;
-    SurfData[eST_Wood_Surface].Unknown4C = 0.1f;
-    SurfData[eST_Wood_Surface].SprayOpacity = 0.2f;
-    SurfData[eST_Wood_Surface].Unknown54 = 3;
-    SurfData[eST_Wood_Surface].Unknown58 = 0.0f;
-    SurfData[eST_Wood_Surface].Unknown5C = 0.4f;
-    SurfData[eST_Wood_Surface].Unknown60 = 2.0f;
+    setRiding(eST_Wood_Surface, 980.0f, 0.01f, 0.00257639f, 0.0f, 0.892281f, 58.3f, 3.9501655f);
+    setPowder(eST_Wood_Surface, 0.5f, 6.320505f, 30.0f, 2.0202375f, 54.39259f, 2.2119992f);
+    setSpray(eST_Wood_Surface, 0.0f, 2.0f, 0.33486733f, 0.5972109f, 7, 0.6823921f, 0.1f, 0.2f, 3);
+    setStrips(eST_Wood_Surface, 0.0f, 0.4f, 2.0f);
 
-    SurfData[eST_Metal_Surface].Gravity = 980.0f;
-    SurfData[eST_Metal_Surface].Unknown04 = 0.03970734f;
-    SurfData[eST_Metal_Surface].Unknown08 = 0.14873023f;
-    SurfData[eST_Metal_Surface].Unknown0C = 0.04454613f;
-    SurfData[eST_Metal_Surface].Dig = 0.09999993f;
-    SurfData[eST_Metal_Surface].MaxLeanAngle = 58.3f;
-    SurfData[eST_Metal_Surface].AirHeight = 2.6432114f;
-    SurfData[eST_Metal_Surface].PowderDepth1G = 0.5f;
-    SurfData[eST_Metal_Surface].PowderDepth3G = 1.512699f;
-    SurfData[eST_Metal_Surface].PowderDamping = 0.0f;
-    SurfData[eST_Metal_Surface].Unknown28 = 3.8466616f;
-    SurfData[eST_Metal_Surface].AutoBoostSpeed = 60.911278f;
-    SurfData[eST_Metal_Surface].AutoBoostFactor = 1.4278634f;
-    SurfData[eST_Metal_Surface].Unknown34 = 0.0f;
-    SurfData[eST_Metal_Surface].Unknown38 = 2.0f;
-    SurfData[eST_Metal_Surface].SprayMinLife = 0.4f;
-    SurfData[eST_Metal_Surface].SprayMaxLife = 0.6f;
-    SurfData[eST_Metal_Surface].SprayTexture = 13;
-    SurfData[eST_Metal_Surface].Unknown48 = 0.7f;
-    SurfData[eST_Metal_Surface].Unknown4C = 0.1f;
-    SurfData[eST_Metal_Surface].SprayOpacity = 0.2f;
-    SurfData[eST_Metal_Surface].Unknown54 = 3;
-    SurfData[eST_Metal_Surface].Unknown58 = 0.0f;
-    SurfData[eST_Metal_Surface].Unknown5C = 0.4f;
-    SurfData[eST_Metal_Surface].Unknown60 = 2.0f;
+    setRiding(eST_Metal_Surface, 980.0f, 0.03970734f, 0.14873023f, 0.04454613f, 0.09999993f, 58.3f, 2.6432114f);
+    setPowder(eST_Metal_Surface, 0.5f, 1.512699f, 0.0f, 3.8466616f, 60.911278f, 1.4278634f);
+    setSpray(eST_Metal_Surface, 0.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(eST_Metal_Surface, 0.0f, 0.4f, 2.0f);
 
-    SurfData[eST_Glass_Surface].Gravity = 980.0f;
-    SurfData[eST_Glass_Surface].Unknown04 = 0.00443646f;
-    SurfData[eST_Glass_Surface].Unknown08 = 0.00195f;
-    SurfData[eST_Glass_Surface].Unknown0C = 0.00576084f;
-    SurfData[eST_Glass_Surface].Dig = 0.02999999f;
-    SurfData[eST_Glass_Surface].MaxLeanAngle = 58.3f;
-    SurfData[eST_Glass_Surface].AirHeight = 1.5632793f;
-    SurfData[eST_Glass_Surface].PowderDepth1G = 0.5f;
-    SurfData[eST_Glass_Surface].PowderDepth3G = 5.137617f;
-    SurfData[eST_Glass_Surface].PowderDamping = 30.0f;
-    SurfData[eST_Glass_Surface].Unknown28 = 2.1839056f;
-    SurfData[eST_Glass_Surface].AutoBoostSpeed = 65.33835f;
-    SurfData[eST_Glass_Surface].AutoBoostFactor = 2.2f;
-    SurfData[eST_Glass_Surface].Unknown34 = 0.0f;
-    SurfData[eST_Glass_Surface].Unknown38 = 2.0f;
-    SurfData[eST_Glass_Surface].SprayMinLife = 0.4f;
-    SurfData[eST_Glass_Surface].SprayMaxLife = 0.6f;
-    SurfData[eST_Glass_Surface].SprayTexture = 13;
-    SurfData[eST_Glass_Surface].Unknown48 = 0.7f;
-    SurfData[eST_Glass_Surface].Unknown4C = 0.1f;
-    SurfData[eST_Glass_Surface].SprayOpacity = 0.2f;
-    SurfData[eST_Glass_Surface].Unknown54 = 3;
-    SurfData[eST_Glass_Surface].Unknown58 = 0.0f;
-    SurfData[eST_Glass_Surface].Unknown5C = 0.4f;
-    SurfData[eST_Glass_Surface].Unknown60 = 2.0f;
+    setRiding(eST_Glass_Surface, 980.0f, 0.00443646f, 0.00195f, 0.00576084f, 0.02999999f, 58.3f, 1.5632793f);
+    setPowder(eST_Glass_Surface, 0.5f, 5.137617f, 30.0f, 2.1839056f, 65.33835f, 2.2f);
+    setSpray(eST_Glass_Surface, 0.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(eST_Glass_Surface, 0.0f, 0.4f, 2.0f);
 
-    SurfData[7].Gravity = 980.0f;
-    SurfData[7].Unknown04 = 0.02913325f;
-    SurfData[7].Unknown08 = 0.01152707f;
-    SurfData[7].Unknown0C = 0.0f;
-    SurfData[7].Dig = 0.19626781f;
-    SurfData[7].MaxLeanAngle = 58.3f;
-    SurfData[7].AirHeight = 21.372303f;
-    SurfData[7].PowderDepth1G = 13.820543f;
-    SurfData[7].PowderDepth3G = 30.27123f;
-    SurfData[7].PowderDamping = 45.211155f;
-    SurfData[7].Unknown28 = 9.692286f;
-    SurfData[7].AutoBoostSpeed = 40.78469f;
-    SurfData[7].AutoBoostFactor = 2.3915796f;
-    SurfData[7].Unknown34 = 0.0f;
-    SurfData[7].Unknown38 = 6.1382065f;
-    SurfData[7].SprayMinLife = 0.1f;
-    SurfData[7].SprayMaxLife = 1.0751205f;
-    SurfData[7].SprayTexture = 17;
-    SurfData[7].Unknown48 = 0.51357f;
-    SurfData[7].Unknown4C = 0.01591003f;
-    SurfData[7].SprayOpacity = 0.11535232f;
-    SurfData[7].Unknown54 = 3;
-    SurfData[7].Unknown58 = 0.6f;
-    SurfData[7].Unknown5C = 0.4f;
-    SurfData[7].Unknown60 = 2.0f;
+    setRiding(7, 980.0f, 0.02913325f, 0.01152707f, 0.0f, 0.19626781f, 58.3f, 21.372303f);
+    setPowder(7, 13.820543f, 30.27123f, 45.211155f, 9.692286f, 40.78469f, 2.3915796f);
+    setSpray(7, 0.0f, 6.1382065f, 0.1f, 1.0751205f, 17, 0.51357f, 0.01591003f, 0.11535232f, 3);
+    setStrips(7, 0.6f, 0.4f, 2.0f);
 
-    SurfData[8].Gravity = 980.0f;
-    SurfData[8].Unknown04 = 0.00860677f;
-    SurfData[8].Unknown08 = 0.00784895f;
-    SurfData[8].Unknown0C = 0.00770932f;
-    SurfData[8].Dig = 1.5798668f;
-    SurfData[8].MaxLeanAngle = 58.3f;
-    SurfData[8].AirHeight = 20.0f;
-    SurfData[8].PowderDepth1G = 14.350908f;
-    SurfData[8].PowderDepth3G = 23.522516f;
-    SurfData[8].PowderDamping = 39.40167f;
-    SurfData[8].Unknown28 = 10.0f;
-    SurfData[8].AutoBoostSpeed = 43.2219f;
-    SurfData[8].AutoBoostFactor = 2.0080044f;
-    SurfData[8].Unknown34 = 0.0f;
-    SurfData[8].Unknown38 = 7.583787f;
-    SurfData[8].SprayMinLife = 0.17031771f;
-    SurfData[8].SprayMaxLife = 0.39384925f;
-    SurfData[8].SprayTexture = 10;
-    SurfData[8].Unknown48 = 0.8192032f;
-    SurfData[8].Unknown4C = 1.0f;
-    SurfData[8].SprayOpacity = 0.10827239f;
-    SurfData[8].Unknown54 = 3;
-    SurfData[8].Unknown58 = 0.6f;
-    SurfData[8].Unknown5C = 0.4f;
-    SurfData[8].Unknown60 = 2.0f;
+    setRiding(8, 980.0f, 0.00860677f, 0.00784895f, 0.00770932f, 1.5798668f, 58.3f, 20.0f);
+    setPowder(8, 14.350908f, 23.522516f, 39.40167f, 10.0f, 43.2219f, 2.0080044f);
+    setSpray(8, 0.0f, 7.583787f, 0.17031771f, 0.39384925f, 10, 0.8192032f, 1.0f, 0.10827239f, 3);
+    setStrips(8, 0.6f, 0.4f, 2.0f);
 
-    SurfData[15].Gravity = 980.0f;
-    SurfData[15].Unknown04 = 0.00217328f;
-    SurfData[15].Unknown08 = 0.00223177f;
-    SurfData[15].Unknown0C = 0.00768053f;
-    SurfData[15].Dig = 1.0f;
-    SurfData[15].MaxLeanAngle = 58.3f;
-    SurfData[15].AirHeight = 20.0f;
-    SurfData[15].PowderDepth1G = 10.0f;
-    SurfData[15].PowderDepth3G = 20.0f;
-    SurfData[15].PowderDamping = 30.0f;
-    SurfData[15].Unknown28 = 10.0f;
-    SurfData[15].AutoBoostSpeed = 52.5f;
-    SurfData[15].AutoBoostFactor = 2.2f;
-    SurfData[15].Unknown34 = 0.0f;
-    SurfData[15].Unknown38 = 2.0f;
-    SurfData[15].SprayMinLife = 0.4f;
-    SurfData[15].SprayMaxLife = 0.6f;
-    SurfData[15].SprayTexture = 13;
-    SurfData[15].Unknown48 = 0.7f;
-    SurfData[15].Unknown4C = 0.1f;
-    SurfData[15].SprayOpacity = 0.2f;
-    SurfData[15].Unknown54 = 3;
-    SurfData[15].Unknown58 = 0.6f;
-    SurfData[15].Unknown5C = 0.4f;
-    SurfData[15].Unknown60 = 2.0f;
+    setRiding(15, 980.0f, 0.00217328f, 0.00223177f, 0.00768053f, 1.0f, 58.3f, 20.0f);
+    setPowder(15, 10.0f, 20.0f, 30.0f, 10.0f, 52.5f, 2.2f);
+    setSpray(15, 0.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(15, 0.6f, 0.4f, 2.0f);
 
-    SurfData[0].Gravity = 989.8258f;
-    SurfData[0].Unknown04 = 1.0f;
-    SurfData[0].Unknown08 = 1.0f;
-    SurfData[0].Unknown0C = 1.0f;
-    SurfData[0].Dig = 1.0f;
-    SurfData[0].MaxLeanAngle = 58.3f;
-    SurfData[0].AirHeight = 7.3472257f;
-    SurfData[0].PowderDepth1G = 100.0f;
-    SurfData[0].PowderDepth3G = 117.843895f;
-    SurfData[0].PowderDamping = 11.613437f;
-    SurfData[0].Unknown28 = 1.3268946f;
-    SurfData[0].AutoBoostSpeed = 0.0f;
-    SurfData[0].AutoBoostFactor = 0.0f;
-    SurfData[0].Unknown34 = 0.0f;
-    SurfData[0].Unknown38 = 2.0f;
-    SurfData[0].SprayMinLife = 0.4f;
-    SurfData[0].SprayMaxLife = 0.6f;
-    SurfData[0].SprayTexture = 13;
-    SurfData[0].Unknown48 = 0.7f;
-    SurfData[0].Unknown4C = 0.1f;
-    SurfData[0].SprayOpacity = 0.2f;
-    SurfData[0].Unknown54 = 3;
-    SurfData[0].Unknown58 = 0.6f;
-    SurfData[0].Unknown5C = 0.4f;
-    SurfData[0].Unknown60 = 2.0f;
+    setRiding(0, 989.8258f, 1.0f, 1.0f, 1.0f, 1.0f, 58.3f, 7.3472257f);
+    setPowder(0, 100.0f, 117.843895f, 11.613437f, 1.3268946f, 0.0f, 0.0f);
+    setSpray(0, 0.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(0, 0.6f, 0.4f, 2.0f);
 
-    SurfData[16].Gravity = 980.0f;
-    SurfData[16].Unknown04 = 0.01f;
-    SurfData[16].Unknown08 = 0.0f;
-    SurfData[16].Unknown0C = 0.025f;
-    SurfData[16].Dig = 1.0f;
-    SurfData[16].MaxLeanAngle = 58.3f;
-    SurfData[16].AirHeight = 20.0f;
-    SurfData[16].PowderDepth1G = 10.0f;
-    SurfData[16].PowderDepth3G = 20.0f;
-    SurfData[16].PowderDamping = 30.0f;
-    SurfData[16].Unknown28 = 10.0f;
-    SurfData[16].AutoBoostSpeed = 52.5f;
-    SurfData[16].AutoBoostFactor = 2.2f;
-    SurfData[16].Unknown34 = 0.0f;
-    SurfData[16].Unknown38 = 2.0f;
-    SurfData[16].SprayMinLife = 0.4f;
-    SurfData[16].SprayMaxLife = 0.6f;
-    SurfData[16].SprayTexture = 8;
-    SurfData[16].Unknown48 = 0.7f;
-    SurfData[16].Unknown4C = 0.1f;
-    SurfData[16].SprayOpacity = 0.2f;
-    SurfData[16].Unknown54 = 3;
-    SurfData[16].Unknown58 = 0.0f;
-    SurfData[16].Unknown5C = 0.4f;
-    SurfData[16].Unknown60 = 2.0f;
+    setRiding(16, 980.0f, 0.01f, 0.0f, 0.025f, 1.0f, 58.3f, 20.0f);
+    setPowder(16, 10.0f, 20.0f, 30.0f, 10.0f, 52.5f, 2.2f);
+    setSpray(16, 0.0f, 2.0f, 0.4f, 0.6f, 8, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(16, 0.0f, 0.4f, 2.0f);
 
-    SurfData[19].Gravity = 980.0f;
-    SurfData[19].Unknown04 = 0.01f;
-    SurfData[19].Unknown08 = 0.0f;
-    SurfData[19].Unknown0C = 0.025f;
-    SurfData[19].Dig = 1.0f;
-    SurfData[19].MaxLeanAngle = 58.3f;
-    SurfData[19].AirHeight = 20.0f;
-    SurfData[19].PowderDepth1G = 10.0f;
-    SurfData[19].PowderDepth3G = 20.0f;
-    SurfData[19].PowderDamping = 30.0f;
-    SurfData[19].Unknown28 = 10.0f;
-    SurfData[19].AutoBoostSpeed = 52.5f;
-    SurfData[19].AutoBoostFactor = 2.2f;
-    SurfData[19].Unknown34 = 1.0f;
-    SurfData[19].Unknown38 = 2.0f;
-    SurfData[19].SprayMinLife = 0.4f;
-    SurfData[19].SprayMaxLife = 0.6f;
-    SurfData[19].SprayTexture = 13;
-    SurfData[19].Unknown48 = 0.7f;
-    SurfData[19].Unknown4C = 0.1f;
-    SurfData[19].SprayOpacity = 0.2f;
-    SurfData[19].Unknown54 = 3;
-    SurfData[19].Unknown58 = 0.6f;
-    SurfData[19].Unknown5C = 0.4f;
-    SurfData[19].Unknown60 = 2.0f;
+    setRiding(19, 980.0f, 0.01f, 0.0f, 0.025f, 1.0f, 58.3f, 20.0f);
+    setPowder(19, 10.0f, 20.0f, 30.0f, 10.0f, 52.5f, 2.2f);
+    setSpray(19, 1.0f, 2.0f, 0.4f, 0.6f, 13, 0.7f, 0.1f, 0.2f, 3);
+    setStrips(19, 0.6f, 0.4f, 2.0f);
 
-    SurfData[18].Gravity = 1350.8608f;
-    SurfData[18].Unknown04 = 0.0f;
-    SurfData[18].Unknown08 = 0.0f;
-    SurfData[18].Unknown0C = 0.0026f;
-    SurfData[18].Dig = 1.2091496f;
-    SurfData[18].MaxLeanAngle = 58.3f;
-    SurfData[18].AirHeight = 2.5846832f;
-    SurfData[18].PowderDepth1G = 0.5015271f;
-    SurfData[18].PowderDepth3G = 5.0519357f;
-    SurfData[18].PowderDamping = 40.007523f;
-    SurfData[18].Unknown28 = 1.0809666f;
-    SurfData[18].AutoBoostSpeed = 60.043636f;
-    SurfData[18].AutoBoostFactor = 3.004783f;
-    SurfData[18].Unknown34 = 1.8540928f;
-    SurfData[18].Unknown38 = 2.5569308f;
-    SurfData[18].SprayMinLife = 0.1010619f;
-    SurfData[18].SprayMaxLife = 0.2674004f;
-    SurfData[18].SprayTexture = 15;
-    SurfData[18].Unknown48 = 0.6841774f;
-    SurfData[18].Unknown4C = 0.41006058f;
-    SurfData[18].SprayOpacity = 0.2f;
-    SurfData[18].Unknown54 = 0;
-    SurfData[18].Unknown58 = 0.0f;
-    SurfData[18].Unknown5C = 0.0f;
-    SurfData[18].Unknown60 = 0.0f;
+    setRiding(18, 1350.8608f, 0.0f, 0.0f, 0.0026f, 1.2091496f, 58.3f, 2.5846832f);
+    setPowder(18, 0.5015271f, 5.0519357f, 40.007523f, 1.0809666f, 60.043636f, 3.004783f);
+    setSpray(18, 1.8540928f, 2.5569308f, 0.1010619f, 0.2674004f, 15, 0.6841774f, 0.41006058f, 0.2f, 0);
+    setStrips(18, 0.0f, 0.0f, 0.0f);
 
-    SurfData[9].Gravity = 980.0f;
-    SurfData[9].Unknown04 = 0.05450137f;
-    SurfData[9].Unknown08 = 0.00501111f;
-    SurfData[9].Unknown0C = 0.0052217f;
-    SurfData[9].Dig = 0.892281f;
-    SurfData[9].MaxLeanAngle = 21.339895f;
-    SurfData[9].AirHeight = 2.0203078f;
-    SurfData[9].PowderDepth1G = 0.5f;
-    SurfData[9].PowderDepth3G = 1.5355873f;
-    SurfData[9].PowderDamping = 30.0f;
-    SurfData[9].Unknown28 = 2.0202375f;
-    SurfData[9].AutoBoostSpeed = 19.584848f;
-    SurfData[9].AutoBoostFactor = 1.677919f;
-    SurfData[9].Unknown34 = 0.03189112f;
-    SurfData[9].Unknown38 = 2.0f;
-    SurfData[9].SprayMinLife = 0.33486733f;
-    SurfData[9].SprayMaxLife = 0.5972109f;
-    SurfData[9].SprayTexture = 13;
-    SurfData[9].Unknown48 = 0.6823921f;
-    SurfData[9].Unknown4C = 0.1f;
-    SurfData[9].SprayOpacity = 0.2f;
-    SurfData[9].Unknown54 = 2;
-    SurfData[9].Unknown58 = 0.0f;
-    SurfData[9].Unknown5C = 0.4f;
-    SurfData[9].Unknown60 = 2.0f;
+    setRiding(9, 980.0f, 0.05450137f, 0.00501111f, 0.0052217f, 0.892281f, 21.339895f, 2.0203078f);
+    setPowder(9, 0.5f, 1.5355873f, 30.0f, 2.0202375f, 19.584848f, 1.677919f);
+    setSpray(9, 0.03189112f, 2.0f, 0.33486733f, 0.5972109f, 13, 0.6823921f, 0.1f, 0.2f, 2);
+    setStrips(9, 0.0f, 0.4f, 2.0f);
 }
 #endif
 
-INCLUDE_ASM("util/surfprop", func_002575B0__12cAIUnknown24);
+INCLUDE_ASM("util/surfprop", purge__14cSurfPropCache);
 #ifdef SKIP_ASM
-void cAIUnknown24::func_002575B0()
+void cSurfPropCache::purge()
 {
 }
 #endif
