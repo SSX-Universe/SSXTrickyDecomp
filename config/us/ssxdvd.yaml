@@ -728,6 +728,7 @@ segments:
       - [0x280b98, .rodata, _Unknown/tu_0016E4C0]
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, _Unknown/tu_0016E6B0]
+      - [0x281840, rodata]  # the literals and type names of units behind _Unknown/tu_0016E6B0, nothing reads them; which units isn't proved
       - [0x2824b0, .rodata, _Unknown/tu_00170470]
       - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x282b10, .rodata, _Unknown/tu_001714C0]
