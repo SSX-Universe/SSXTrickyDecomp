@@ -12,7 +12,7 @@ INCLUDE_ASM("ai/control/gatecontrol", update__18cSitAndWaitControlRC11tControlCm
 void cSitAndWaitControl::update(const tControlCmd& cmd)
 {
     cGame* game = cAppMan::TheAppMan->Game;
-    if (game->AI->CurrentAIState == 4) {
+    if (game->AI->CurrentAIState == AIS_Race) {
         if (ViewIndex >= 0) {
             (game->Views + ViewIndex)->Camera->startScript("RaceStarted2", 0);
         }

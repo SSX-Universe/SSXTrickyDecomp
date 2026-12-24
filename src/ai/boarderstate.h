@@ -17,12 +17,12 @@ struct tPathIntersectInfo {
     /* 0x18 */ char Unknown18[8];
 };
 
-// Who steers a rider: the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
-// inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
 // How the rider slides on a rail: straight on, straight on backwards, or across it on the front or back side (SSX 3's names).
 enum eRailslideMode { kRSM_None, kRSM_Riding, kRSM_Fakie, kRSM_FS, kRSM_BS };
 
-enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
+// Who steers a rider (descriptive names): cComputer sets 0 and cPlayer sets 1. That it's an enum is inferred from
+// cComputer::Init, whose stores come in another order with an int (96.3%).
+enum tRiderDriver { kDriver_Computer, kDriver_Player };
 
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
 // Size 0x20.

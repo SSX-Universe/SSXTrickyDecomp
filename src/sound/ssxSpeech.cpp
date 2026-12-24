@@ -2348,7 +2348,7 @@ void cBXAudio::SayRiderAngry(cBoarder* rider, cBoarder* opponent)
         !ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, REMARK_RIDER_ANGRY) &&
-        opponent->Unknown41C == 1) {
+        opponent->Driver == kDriver_Player) {
         addRiderAngryEvent();
     }
 }
@@ -2608,7 +2608,7 @@ void cBXAudio::SayCheckpoint(cBoarder* rider)
 {
     if (rider->FinishTime < 0 && !ReplayMode()) {
         tRaceRoster* roster = gGameData.getRoster();
-        if (roster->Mode != kGameModeLesson && rider->Unknown41C == 1) {
+        if (roster->Mode != kGameModeLesson && rider->Driver == kDriver_Player) {
             NumCheckpoints[rider->ViewIndex]++;
             if (rider == GetFocusRider(-1) && ShouldSay(this, REMARK_CHECKPOINT) &&
                 roster->Mode >= kGameModePracticeRace &&
@@ -2649,7 +2649,7 @@ INCLUDE_ASM("sound/ssxSpeech", PlaySpeedBoost__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider)
 {
-    if (!audio->ReplayMode() && rider->Unknown41C == 1) {
+    if (!audio->ReplayMode() && rider->Driver == kDriver_Player) {
         audio->SFX_Begin(SOUND_BANK_MAIN, 0x73);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         audio->SFX_End();
@@ -2662,7 +2662,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_00234308__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void func_00234308(cBXAudio* audio, cBoarder* rider)
 {
-    if (!audio->ReplayMode() && rider->Unknown41C == 1) {
+    if (!audio->ReplayMode() && rider->Driver == kDriver_Player) {
         audio->SFX_Begin(SOUND_BANK_MAIN, 0x72);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         audio->SFX_End();
@@ -2677,7 +2677,7 @@ void cBXAudio::func_00234558(cBoarder* rider, int which)
 {
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
-        rider->Unknown41C == 1 &&
+        rider->Driver == kDriver_Player &&
         gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, REMARK_PATH_EVENT_19)) {
         int parameter = 0;
@@ -2701,7 +2701,7 @@ void cBXAudio::func_00234610(cBoarder* rider, int)
 {
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
-        rider->Unknown41C == 1 &&
+        rider->Driver == kDriver_Player &&
         gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, REMARK_PATH_EVENT_21)) {
         func_0022F238();
@@ -2793,20 +2793,20 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
         return;
     }
     cBoarder* focus = GetFocusRider(-1);
-    if ((rider->Unknown41C == 1 || opponent->Unknown41C == 1 || rider == focus || opponent == focus) &&
+    if ((rider->Driver == kDriver_Player || opponent->Driver == kDriver_Player || rider == focus || opponent == focus) &&
         SPEECH_IsReady(SPEECH_CHARACTER)) {
         int view = CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
         if (view >= 0 && view == CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
             int riderTalks = 0;
             int opponentTalks = 0;
-            if (rider->Unknown41C == 1 || rider == focus) {
+            if (rider->Driver == kDriver_Player || rider == focus) {
                 riderTalks = 1;
             } else if (gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider) == 1 ||
                        (rider->Slots[opponent->AIIndex].Unknown10 > 60.0f &&
                         rider->Slots[opponent->AIIndex].Unknown1C > 0)) {
                 riderTalks = 1;
             }
-            if (opponent->Unknown41C == 1 || opponent == focus) {
+            if (opponent->Driver == kDriver_Player || opponent == focus) {
                 opponentTalks = 1;
             } else if (gpAggressionManager->getRelation(opponent->Entry->Rider, rider->Entry->Rider) == 1 ||
                        opponent->Slots[rider->AIIndex].Unknown10 > 60.0f) {
@@ -2923,7 +2923,7 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
         opponentTalks = 0; // already 0; retail has the move too (0x234DD4 and 0x234DE8)
     }
     cBoarder* focus = audio->GetFocusRider(-1);
-    if (rider->Unknown41C != 1 && opponent->Unknown41C != 1 && rider != focus && opponent != focus) {
+    if (rider->Driver != kDriver_Player && opponent->Driver != kDriver_Player && rider != focus && opponent != focus) {
         if (opponentTalks) {
             audio->SayHurt(opponent);
         } else {
@@ -2977,7 +2977,7 @@ void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     if (rider->FinishTime < 0 && opponent->FinishTime < 0 && audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         cBoarder* focus = audio->GetFocusRider(-1);
-        if (rider->Unknown41C == 1 || opponent->Unknown41C == 1 || rider == focus || opponent == focus) {
+        if (rider->Driver == kDriver_Player || opponent->Driver == kDriver_Player || rider == focus || opponent == focus) {
             int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
             if (view >= 0 &&
                 view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
@@ -3016,7 +3016,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayJumpRemark__8cBXAudioP8cBoarderi);
 void cBXAudio::SayJumpRemark(cBoarder* rider, int which)
 {
     if (rider->FinishTime < 0 && !(rider->AirPredictor.getUnknown44() < 3.0f) &&
-        (rider->Unknown41C == 1 || GetFocusRider(-1) == rider) && rider->FinishTime < 0 &&
+        (rider->Driver == kDriver_Player || GetFocusRider(-1) == rider) && rider->FinishTime < 0 &&
         SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
@@ -3039,7 +3039,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayGoodReaction__FP8cBXAudioP8cBoarderf);
 // Descriptive name: the rider's remark for a good reaction, stronger from 0.65 up.
 void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float amount)
 {
-    if (rider->FinishTime < 0 && (rider->Unknown41C == 1 || audio->GetFocusRider(-1) == rider) &&
+    if (rider->FinishTime < 0 && (rider->Driver == kDriver_Player || audio->GetFocusRider(-1) == rider) &&
         audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
@@ -3078,7 +3078,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayBadReaction__FP8cBXAudioP8cBoarder);
 // Descriptive name: the rider's remark for a bad reaction.
 void SayBadReaction(cBXAudio* audio, cBoarder* rider)
 {
-    if (rider->FinishTime < 0 && (rider->Unknown41C == 1 || audio->GetFocusRider(-1) == rider) &&
+    if (rider->FinishTime < 0 && (rider->Driver == kDriver_Player || audio->GetFocusRider(-1) == rider) &&
         audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {

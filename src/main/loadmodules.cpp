@@ -336,7 +336,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = gGameData.Options.Settings.Language == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
             gShapeRenderer.Colour.A = 0.38f;

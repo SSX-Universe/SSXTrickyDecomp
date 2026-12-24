@@ -2437,11 +2437,11 @@ void cCrowdBoxNode::update()
 {
     if (cAppMan::TheAppMan->Game->AI->Tick % 5 == 0) {
         StateUnknown10 = 7;
-        if (cAppMan::TheAppMan->Game->AI->CurrentAIState != 1) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState != AIS_PreRace) {
             StateUnknown10 = 0;
             for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
                 cBoarder* rider = cAppMan::TheAppMan->Game->AI->Boarders[i];
-                if (rider->Unknown41C == 1) {
+                if (rider->Driver == kDriver_Player) {
                     if (~(static_cast<t4Vector&>(rider->Position) - getMatrixPosition(Instance->m_fmTransform)) <= 20000.0f) {
                         StateUnknown10 = (gpBXAudio->GetInstanceIntensity(rider->ViewIndex) + 4) & 7;
                     }
@@ -3236,7 +3236,7 @@ INCLUDE_ASM("object/railmannode", canAddEmitter__FP8cBoarder);
 #ifdef SKIP_ASM
 bool canAddEmitter(cBoarder* rider)
 {
-    if (rider->Unknown41C != 1) {
+    if (rider->Driver != kDriver_Player) {
         return gNumCollideEmitters[rider->AIIndex] < 1;
     }
     return gNumCollideEmitters[rider->AIIndex] < 3;

@@ -383,7 +383,7 @@ void cAI::rankRiders(int place)
             }
         }
         for (i = 0; i < NumberOfRidersAllocated; i++) {
-            if (Boarders[i]->Unknown41C == tUnknown41C_1) {
+            if (Boarders[i]->Driver == kDriver_Player) {
                 players[count++] = i;
             }
         }

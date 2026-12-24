@@ -191,7 +191,7 @@ public:
     /* 0x3E4 */ t3Matrix Unknown3F4;
     // Descriptive name: The race time at the finish in hundredths of a second, negative until he has finished.
     /* 0x408 */ int FinishTime;
-    /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
+    /* 0x40C */ tRiderDriver Driver; // who steers the rider
     // Descriptive name: The kind of board he rides, taken from his roster entry.
     /* 0x410 */ tBoardKind BoardKind;
     // Descriptive name. Needed for the match of cBoarderAnim::onUpdateASYNC_RAIL.
@@ -235,7 +235,7 @@ public:
     // Descriptive name: forgets the grid cell he was in on the tick before.
     void clearPrevGridCell() { PrevGridCell = -1; }
     virtual void getControlCmd(tComputerInput*) {}
-    int func_00122E48() { return Unknown41C; }
+    int func_00122E48() { return Driver; }
     int func_00122E40() { return BoardKind; }
     int getMotionState() { return MotionState; }
     eControlState getControlState() { return ControlState; }

@@ -71,7 +71,7 @@ void func_001C72E8(cGame* game)
         if (!(game->CourseConf->Unknown60 < farZ)) {
             farZ = game->CourseConf->Unknown60;
         }
-    } else if (cAppMan::TheAppMan->Game->AI->CurrentAIState == 1) {
+    } else if (cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_PreRace) {
         farZ = game->CourseConf->Unknown60 < 30000.0f ? 30000.0f : game->CourseConf->Unknown60;
     } else if (game->CourseConf != 0) {
         if (game->NumViews >= 2) {

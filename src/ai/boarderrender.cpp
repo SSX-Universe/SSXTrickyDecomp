@@ -1346,7 +1346,7 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
 }
 
 // Descriptive name: func_00122E48 in line.
-static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
+static inline int getDriver(const cBoarder* boarder) { return boarder->Driver; }
 
 // The object at 0x3E4 of cBoarderRender (its allocation is called "PlayerIndicator").
 class cPlayerIndicator {
@@ -1995,7 +1995,7 @@ void cVisualAnger::update(cBoarder* boarder)
         return;
     }
     cAI* ai = cAppMan::TheAppMan->Game->AI;
-    if (ai->CurrentAIState != 4 || boarder->Unknown41C == 1) {
+    if (ai->CurrentAIState != AIS_Race || boarder->Driver == kDriver_Player) {
         return;
     }
     int players[2];
@@ -2350,10 +2350,10 @@ void cBoarderRender::update()
                 Unknown3F0[1], front1 + 3.0679526f * heading1, Velocity * (1.0f / 60.0f));
         }
     }
-    if (getUnknown41C(this) == 1) {
+    if (getDriver(this) == 1) {
         Unknown3E4->update(this);
     }
-    if (getUnknown41C(this) != 1) {
+    if (getDriver(this) != 1) {
         Unknown3E8->update(this);
     }
 }
@@ -2463,7 +2463,7 @@ INCLUDE_ASM("ai/boarderrender", renderEffects__15cBoarderHandler);
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::renderEffects()
 {
-    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == 6 || Unknown448 == 0.0f) {
+    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_LoadLesson || Unknown448 == 0.0f) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -2479,13 +2479,13 @@ void cBoarderHandler::renderEffects()
     }
     Unknown3E0->render();
     if (cAppMan::TheAppMan->Game->NumViews >= 2 && cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated >= 2 &&
-        getUnknown41C(this) == 1) {
+        getDriver(this) == 1) {
         tGameView* view = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
         if (view->Camera->getRider() != static_cast<cBoarder*>(this)) {
             Unknown3E4->render();
         }
     }
-    if (getUnknown41C(this) != 1) {
+    if (getDriver(this) != 1) {
         Unknown3E8->render();
     }
 

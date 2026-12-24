@@ -2523,15 +2523,15 @@ void cPopFinishOverlay::updateOverlay()
                     }
                     break;
                 }
-                case 9: {
+                case kGameModeTest: {
                     cBoarder* boarder =
                         reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(i)->Boarder);
                     Entries[i].Unknown00 = true;
                     formatRaceTime(boarder->estimateFinishTime(), Entries[i].Unknown16);
                     break;
                 }
-                case 2:
-                case 4: {
+                case kGameModePracticeRace:
+                case kGameModeCircuitRace: {
                     if (gGameData.Roster.Mode == kGameModePracticeRace ||
                         (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 2)) {
                         Entries[i].Unknown00 = true;
@@ -2558,7 +2558,7 @@ void cPopFinishOverlay::updateOverlay()
                     formatRaceTime(boarder->estimateFinishTime(), Entries[i].Unknown16);
                     break;
                 }
-                case 7:
+                case kGameModePracticeTimedRace:
                     Entries[i].Unknown00 = false;
                     Entries[i].Unknown0C = true;
                     break;
@@ -2596,7 +2596,7 @@ void cPopFinishOverlay::renderBack()
         gShapeRenderer.scaleAlpha(Entries[view].Unknown38);
         if (Entries[view].Unknown10 != -1) {
             float y = 217.0f;
-            if (gGameData.Options.Settings.Language == 3) {
+            if (gGameData.Options.Settings.Language == kLanguageFrench) {
                 y = 211.0f;
             }
             drawPicture(Entries[view].Unknown10, 72.0f, y, 0, 1.3f, 1.3f);
@@ -2677,7 +2677,7 @@ void cPopFinishOverlay::renderFront()
         }
         usprintf(text, "%c%s %s", Entries[view].Unknown14[0], appText(suffix), appText(kOvPlace));
         float scale = 2.0f;
-        if (gGameData.Options.Settings.Language == 3) {
+        if (gGameData.Options.Settings.Language == kLanguageFrench) {
             scale = 1.76f;
         }
         TitleFont->textShadowed(scale, 175.0f, 225.0f, text);
@@ -3972,7 +3972,7 @@ void cNextRaceOverlay::setupNextShowoff()
     tRaceRoster* roster2 = gGameData.getRoster();
     int course = roster2->Course;
     const unsigned short* format = appText(kOVMedalPoints);
-    if (roster2->Mode == kGameModePracticeShowoff && roster2->Course == 6) {
+    if (roster2->Mode == kGameModePracticeShowoff && roster2->Course == kVenuePipedream) {
         sprintf(text, "%d", 800000);
         formatText(Unknown118[0], format, text);
         sprintf(text, "%d", 500000);

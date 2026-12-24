@@ -592,8 +592,8 @@ void cHUDOverlay::findTrackMarkers()
         tPathEventNode* event = path->Events;
         for (int j = 0; j < path->NumEvents; j++, event++) {
             switch (event->Type) {
-            case 12:
-                if (gGameData.Roster.Course == 8) {
+            case PE_Checkpoint:
+                if (gGameData.Roster.Course == kVenueTokyoMegaplex) {
                     float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 0; lap < 3; lap++) {
                         float position = length - event->ParamStart + lap * lapLength;
@@ -612,8 +612,8 @@ void cHUDOverlay::findTrackMarkers()
                     }
                 }
                 break;
-            case 13:
-                if (gGameData.Roster.Course == 8) {
+            case PE_Lap:
+                if (gGameData.Roster.Course == kVenueTokyoMegaplex) {
                     float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 1; lap < 3; lap++) {
                         float position = length - event->ParamStart + lap * lapLength;
@@ -802,7 +802,7 @@ void cHUDOverlay::updateOverlay()
             rider->Unknown088 = 0.0f;
             for (int j = 0; j < 12; j++) {
                 const tRiderScoreEvent& event = score.Events[j];
-                if (event.getType() == 2 || event.getType() == 3) {
+                if (event.getType() == kHFX_EarnPoints || event.getType() == kHFX_EarnRepeatPoints) {
                     rider->Unknown084 = getBounceOffset(event.Time / event.Duration, 1.4f) + 1.0f;
                     rider->Unknown088 = event.Time / event.Duration;
                 }
@@ -1221,7 +1221,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     if (Unknown104 & 0x4000000) {
         for (int i = 0; i < 12; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
-            if (event.Type == 15) {
+            if (event.Type == kHFX_EarnComboPoints) {
                 char name[32];
                 char points[32];
                 float textX = width * 0.5f;
@@ -1257,7 +1257,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     if (Unknown104 & 0x8000000) {
         for (int i = 0; i < 12; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
-            if (event.Type == 16) {
+            if (event.Type == kHFX_EarnAirTimePoints) {
                 char name[32];
                 char points[32];
                 float textX = width * 0.5f;
@@ -1288,7 +1288,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         if (!shown || !shownSecond) {
             for (int i = 0; i < 12; i++) {
                 const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
-                if (event.Type == 4) {
+                if (event.Type == kHFX_Frag) {
                     float textX = width * 0.5f;
                     float textY = 210.0f;
                     if (shown || shownSecond) {
@@ -1309,7 +1309,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     if (Unknown104 & 0x40000000) {
         const tHUDEntry& entry = *getEntry(52);
         for (int i = 0; i < 12; i++) {
-            if (boarder->RiderMetrix.getEvent(i).Type == 17) {
+            if (boarder->RiderMetrix.getEvent(i).Type == kHFX_TrickGoal) {
                 float x = entry.X;
                 float y = entry.Y;
                 float scale = entry.ScaleX;
@@ -1378,7 +1378,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         if (boarder->FinishTime < 0) {
             for (int i = 0; i < 12; i++) {
                 const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
-                if (event.getType() == 2 || event.getType() == 3) {
+                if (event.getType() == kHFX_EarnPoints || event.getType() == kHFX_EarnRepeatPoints) {
                     float time = event.Time / event.Duration;
                     const tHUDEntry& target = *getEntry(4);
                     float path = time * time + time;
@@ -1387,7 +1387,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     scale *= rider->Unknown084 * entry.ScaleY * entry.ScaleX;
                     float y = top + entry.Y + (target.Y - entry.Y) * path;
                     float fade = (1.0f - time) * alpha;
-                    if (event.getType() == 3) {
+                    if (event.getType() == kHFX_EarnRepeatPoints) {
                         gShapeRenderer.setColour(fade, 1.0f, 0.5f, 0.5f);
                     } else {
                         gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
@@ -1410,7 +1410,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         drawPictureSized(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
                         drawPictureSized(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
                     }
-                } else if (event.getType() == 1) {
+                } else if (event.getType() == kHFX_LosePoints) {
                     float time = event.Time / event.Duration;
                     gShapeRenderer.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
                     drawNumber(this, event.getValue(), entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX, time);
@@ -1430,7 +1430,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         for (int i = 0; i < 12; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
             const tHUDEntry& entry = *getEntry(13);
-            if (event.Type == 11) {
+            if (event.Type == kHFX_CheckpointTime) {
                 float time = event.Time / event.Duration * 2.0f;
                 float x = left + entry.X;
                 float y = top + entry.Y;
@@ -1438,7 +1438,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     gShapeRenderer.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 1.0f);
                     getFont()->textCentred(entry.ScaleX, x, y, appText(kOvTimeBonus));
                 }
-            } else if (event.Type == 10) {
+            } else if (event.Type == kHFX_CheckpointLead) {
                 float time = event.Time / event.Duration * 2.0f;
                 float x = left + entry.X;
                 float y = top + entry.Y;
@@ -1504,7 +1504,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         font->textShadowed(suffix.ScaleX, x, y, appText(suffixes[place - 1]));
     }
     if (Unknown104 & 1) {
-        if (cAppMan::TheAppMan->Game->AI->CurrentAIState != 3) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState != AIS_Countdown) {
             const tHUDEntry& entry = *getEntry(5);
             if (entry.ScaleX > 0.0f) {
                 float fade = alpha;
@@ -1626,7 +1626,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         for (int i = 0; i < 12; i++) {
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
-            if (event.Type == 13) {
+            if (event.Type == kHFX_LapsLeft) {
                 const tHUDEntry& entry = *getEntry(35);
                 float time = event.Time / event.Duration;
                 float scale = entry.ScaleY + entry.ScaleX * time;
@@ -1664,7 +1664,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         for (int i = 0; i < 12; i++) {
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
-            if (event.Type == 12) {
+            if (event.Type == kHFX_TrickMultiplier) {
                 const tHUDEntry& entry = *getEntry(31);
                 if (event.getValue() == 2) {
                     gShapeRenderer.setColour(alpha, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
@@ -1727,7 +1727,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             unsigned short text[32];
-            if (event.Type == 11) {
+            if (event.Type == kHFX_CheckpointTime) {
                 const tHUDEntry& entry = *getEntry(13);
                 float time = event.Time / event.Duration * 2.0f;
                 if (time > 1.0f) {
@@ -1740,7 +1740,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     font->textShadowed(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
                 }
                 break;
-            } else if (event.Type == 10) {
+            } else if (event.Type == kHFX_CheckpointLead) {
                 const tHUDEntry& entry = *getEntry(13);
                 float time = event.Time / event.Duration * 2.0f;
                 if (time > 1.0f) {

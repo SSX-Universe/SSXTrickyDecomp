@@ -762,7 +762,7 @@ int cBXAudio::GetClosestCamera(const cBoarder* rider)
     if (cAppMan::TheAppMan->Game == 0) {
         return 0;
     }
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         return rider->ViewIndex;
     }
     if (GetNumViews() == 1) {
@@ -776,7 +776,7 @@ INCLUDE_ASM("sound/bxaudio", BeginChatter__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BeginChatter(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, 0);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -795,7 +795,7 @@ INCLUDE_ASM("sound/bxaudio", BeginGlide__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::BeginGlide(cBoarder* rider, int surface)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 4);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -824,7 +824,7 @@ INCLUDE_ASM("sound/bxaudio", BeginCarve__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::BeginCarve(cBoarder* rider, int surface)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 3);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -1102,7 +1102,7 @@ void cBXAudio::InGameInit()
     SpeechAmountLimit = 10;
     for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         cBoarder* rider = cAppMan::TheAppMan->Game->getRider(i);
-        if (rider->Unknown41C == 1) {
+        if (rider->Driver == kDriver_Player) {
             int value = rider->Entry->Rank;
             if (value < SpeechAmountLimit) {
                 SpeechAmountLimit = 10 - value;
@@ -2140,7 +2140,7 @@ INCLUDE_ASM("sound/bxaudio", Punch__8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 void cBXAudio::Punch(cBoarder* puncher, cBoarder* victim)
 {
-    if (puncher->Unknown41C == 1 || victim->Unknown41C == 1) {
+    if (puncher->Driver == kDriver_Player || victim->Driver == kDriver_Player) {
         int now = cAppMan::TheAppMan->TimerTick;
         if (now - gLastPunchSoundTick > 30) {
             int patch = (SndRand() & 0x7FFF) * 2 / 0x7FFF + 0x5A;
@@ -2188,7 +2188,7 @@ INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
 // The surface's sound for the player's landing (unnamed), louder the harder the board digs in.
 void cBXAudio::func_00216D58(cBoarder* rider)
 {
-    if (rider->Unknown41C != 1) {
+    if (rider->Driver != kDriver_Player) {
         return;
     }
     int vol = BXAUDIO_CLAMP(BXAUDIO_SCALE(GetSlipSpeed(rider), 1000), 64, 127);
@@ -2214,7 +2214,7 @@ void cBXAudio::Lift(cBoarder* rider, int a2)
     int view = -1;
     if (ReplayMode()) {
         view = 0;
-    } else if (rider->Unknown41C == 1) {
+    } else if (rider->Driver == kDriver_Player) {
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) != rider) {
@@ -2243,7 +2243,7 @@ void cBXAudio::Land(cBoarder* rider, float speed)
     int view = -1;
     if (ReplayMode()) {
         view = 0;
-    } else if (rider->Unknown41C == 1) {
+    } else if (rider->Driver == kDriver_Player) {
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider) {
@@ -2257,11 +2257,11 @@ void cBXAudio::Land(cBoarder* rider, float speed)
             CROWD_PlayTrick(2, view);
         }
     }
-    if (rider->Unknown41C != 1 && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
+    if (rider->Driver != kDriver_Player && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
         return;
     }
     int curve = 0;
-    if (rider->Unknown41C != 1) {
+    if (rider->Driver != kDriver_Player) {
         curve = 1;
     }
     int vol = interpolateSoundCurve(curve, static_cast<int>(rider->LastLandSpeed));
@@ -2272,7 +2272,7 @@ void cBXAudio::Land(cBoarder* rider, float speed)
         vol = 0;
     }
     int patch;
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         patch = Surface(rider) * 8 + 1;
     } else {
         patch = Surface(rider) * 8 + 5;
@@ -2293,7 +2293,7 @@ void cBXAudio::Wipeout(cBoarder* rider, float boost)
     int view = -1;
     if (ReplayMode()) {
         view = 0;
-    } else if (rider->Unknown41C == 1) {
+    } else if (rider->Driver == kDriver_Player) {
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider) {
@@ -2324,7 +2324,7 @@ INCLUDE_ASM("sound/bxaudio", WipeoutHit__8cBXAudioP8cBoarder);
 void cBXAudio::WipeoutHit(cBoarder* rider)
 {
     SayHurt(rider);
-    if (rider->Unknown41C != 1 && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
+    if (rider->Driver != kDriver_Player && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
         return;
     }
     int vol = interpolateSoundCurve(7, static_cast<int>(rider->LastLandSpeed));
@@ -2356,7 +2356,7 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
     if (wipeout->mWipeoutSlideHandle >= 0) {
         return;
     }
-    if (wipeout->Unknown41C != 1 &&
+    if (wipeout->Driver != kDriver_Player &&
         CameraInRange(*static_cast<const t4Vector*>(&wipeout->Position), 40.0f) < 0) {
         return;
     }
@@ -2419,7 +2419,7 @@ INCLUDE_ASM("sound/bxaudio", Tweak__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::Tweak(cBoarder* rider)
 {
-    if (GetArcadeSFX() && rider->Unknown41C == 1) {
+    if (GetArcadeSFX() && rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_MAIN, 0x77);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
@@ -2486,7 +2486,7 @@ void cBXAudio::StartTurboUseCheck(cBoarder* rider)
     if (ReplayMode()) {
         return;
     }
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
         if (mTurboRef == 0) {
             MONITOR_Create(3000, reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck), rider, 0, 0, 0, 0);
@@ -2511,7 +2511,7 @@ INCLUDE_ASM("sound/bxaudio", TurboOn__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::TurboOn(cBoarder* rider, int flag)
 {
-    if (!ReplayMode() && rider->Unknown41C == 1) {
+    if (!ReplayMode() && rider->Driver == kDriver_Player) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
         int patch = 0x7A;
         if (rider->BoostPowerBar > 0.66599226f) {
@@ -2538,7 +2538,7 @@ INCLUDE_ASM("sound/bxaudio", TurboOff__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::TurboOff(cBoarder* rider)
 {
-    if (!ReplayMode() && rider->Unknown41C == 1) {
+    if (!ReplayMode() && rider->Driver == kDriver_Player) {
         if (--mTurboRef <= 0) {
             if (mTurboRef == 0) {
                 BANKMONITOR_StopHandle(mTurboHandle, 0.0f, MONITOR_BANK);
@@ -2553,7 +2553,7 @@ INCLUDE_ASM("sound/bxaudio", TurboDeny__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::TurboDeny(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
         SFX_Begin(SOUND_BANK_MAIN, 0x6C);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -2567,7 +2567,7 @@ INCLUDE_ASM("sound/bxaudio", ChangePosition__8cBXAudioP8cBoarderT1T1ii);
 #ifdef SKIP_ASM
 void cBXAudio::ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to)
 {
-    if (rider1->Unknown41C != 1 && GetFocusRider(-1) != rider1) {
+    if (rider1->Driver != kDriver_Player && GetFocusRider(-1) != rider1) {
         return;
     }
     if (to == 0 && !PlayHistoryExists(0)) {
@@ -3303,7 +3303,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
         if (rider == GetFocusRider(-1)) {
             MusicSectionRider = rider;
             switch (*event) {
-            case 2:
+            case PE_MusicSection1:
                 SectionEntered = 1;
                 if (MusicSection == 0) {
                     MusicSection = 1;
@@ -3311,13 +3311,13 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                     MUSIC_Event(1);
                 }
                 break;
-            case 3:
+            case PE_MusicInnerSection1:
                 InnerSectionEntered = 1;
                 if (MusicSection == 1) {
                     MusicInnerSection = 1;
                 }
                 break;
-            case 4:
+            case PE_MusicSection2:
                 SectionEntered = 2;
                 if (MusicSection == 0) {
                     MusicSection = 2;
@@ -3325,13 +3325,13 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                     MUSIC_Event(3);
                 }
                 break;
-            case 5:
+            case PE_MusicInnerSection2:
                 InnerSectionEntered = 2;
                 if (MusicSection == 2) {
                     MusicInnerSection = 2;
                 }
                 break;
-            case 6:
+            case PE_MusicSection3:
                 SectionEntered = 3;
                 if (MusicSection == 0) {
                     MusicSection = 3;
@@ -3339,7 +3339,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                     MUSIC_Event(5);
                 }
                 break;
-            case 7:
+            case PE_MusicInnerSection3:
                 InnerSectionEntered = 3;
                 if (MusicSection == 3) {
                     MusicInnerSection = 3;
@@ -3349,37 +3349,37 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
         }
     } else if (rider == MusicSectionRider) {
         switch (*event) {
-        case 2:
+        case PE_MusicSection1:
             if (MusicSection == 1) {
                 SectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 3:
+        case PE_MusicInnerSection1:
             if (MusicInnerSection == 1) {
                 InnerSectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 4:
+        case PE_MusicSection2:
             if (MusicSection == 2) {
                 SectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 5:
+        case PE_MusicInnerSection2:
             if (MusicInnerSection == 2) {
                 InnerSectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 6:
+        case PE_MusicSection3:
             if (MusicSection == 3) {
                 SectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 7:
+        case PE_MusicInnerSection3:
             if (MusicInnerSection == 3) {
                 InnerSectionEntered = 0;
                 DelayMusicEvent(event);
@@ -3846,7 +3846,7 @@ INCLUDE_ASM("sound/bxaudio", BindingsOff__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BindingsOff(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, 0x51);
         OPTS_Vol(127);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -3861,7 +3861,7 @@ INCLUDE_ASM("sound/bxaudio", BindingsOn__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BindingsOn(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, 0x50);
         OPTS_Vol(127);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));

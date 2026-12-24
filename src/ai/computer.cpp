@@ -52,7 +52,7 @@ void cComputer::Init()
     mIsSpinTrick = 0;
     Unknown880 = 0;
     mIsNaturalAir = 0;
-    Unknown41C = tUnknown41C_0;
+    Driver = kDriver_Computer;
     mSpinAxis = 0.0f;
     mFlipAxis = 0.0f;
     mGrabID = 26;
@@ -180,8 +180,8 @@ void cComputer::getPrewindCmd(tComputerInput* input)
     int mask = 0;
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 50.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 25) {
-            if (mask & 0x2000000) {
+        if (events[i]->Type == PE_Jump) {
+            if (mask & (1 << PE_Jump)) {
                 if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 138.88889f) {
                     input->Air.Unknown3 = 1;
                 }
@@ -341,7 +341,7 @@ int cComputer::checkForRail()
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 0.0f,
                                                      &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 27) {
+        if (events[i]->Type == PE_Railslide) {
             return 1;
         }
     }
@@ -357,7 +357,7 @@ bool cComputer::checkForJumpEvent(float* angle, int* passed, int* left, int* rig
     int mask = 0;
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 300.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 25) {
+        if (events[i]->Type == PE_Jump) {
             int arg = events[i]->Arg;
             *angle = (arg >> 2) * 27.777777f;
             *left = (arg >> 1) & 1;
@@ -378,7 +378,7 @@ bool cComputer::checkForSpeedZone(float* angle, int* passed)
     int mask = 0;
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 600.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 26) {
+        if (events[i]->Type == PE_SpeedZone) {
             *angle = events[i]->Arg * 27.777777f;
             *passed = PathParam >= events[i]->ParamStart;
             return true;

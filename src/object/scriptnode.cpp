@@ -290,7 +290,7 @@ int cScriptNode::runCommand()
     case 5:
         switch (command->Args[0].Integer) {
         case 2:
-            if (reinterpret_cast<cBoarder*>(Rider)->Unknown41C == 0) {
+            if (reinterpret_cast<cBoarder*>(Rider)->Driver == kDriver_Computer) {
                 return -1;
             }
             break;
