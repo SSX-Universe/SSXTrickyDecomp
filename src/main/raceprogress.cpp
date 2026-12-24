@@ -337,7 +337,7 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
                         slots[gGameData.findSlot(id)].Progress->Values[rider].Unknown04;
                 }
             } else {
-                entry->Opinions[j].Unknown0 = gpAggressionManager->func_00167DA0(rider, other);
+                entry->Opinions[j].Unknown0 = gpAggressionManager->getBaseOpinion(rider, other);
             }
             entries[i].Opinions[j].Unknown1 = gpAggressionManager->func_00167DE0(rider, other);
             entries[i].Opinions[j].Unknown2 = gpAggressionManager->func_00167DC0(rider, other);

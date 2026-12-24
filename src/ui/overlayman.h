@@ -167,14 +167,16 @@ public:
 
     // Descriptive name: Plays the menu's select sound.
     void playSelectSound();
-    void func_001A8638();
+    // Descriptive name: the sound of a point that is moved.
+    void playPointSound();
     // Descriptive name: Plays the menu's move sound.
     void playMoveSound();
     // Descriptive name: Plays the menu's back sound.
     void playBackSound();
     // Descriptive name: plays the menu's select sound.
     void playConfirmSound();
-    void func_001A8678();
+    // Descriptive name: the sound of a point that can't be moved.
+    void playRefusedSound();
     // Descriptive name: Returns the buttons that were just pressed on a pad.
     int getPressed(int pad);
     // Descriptive name: Returns the buttons that were just pressed on a pad, repeated while held.

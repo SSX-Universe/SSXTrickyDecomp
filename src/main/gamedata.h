@@ -609,8 +609,8 @@ public:
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tRaceRoster* getRoster() { return &Roster; }
-    // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay:
-    // 96.9% when it is written in place).
+    // Descriptive name: the results. Retail forms this address first and indexes from it (setShowoffStats of
+    // cRaceResultsOverlay: 96.9% when it is written in place).
     tRaceResults* getResults() { return &Unknown3264; }
     // Descriptive name: names the four players by number, in the game's language.
     void resetPlayerNames();

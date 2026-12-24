@@ -769,7 +769,7 @@ void cHUDOverlay::updateOverlay()
                 rider->Unknown008 = score.getCurTrickPoints();
                 if (Unknown104 & 0x10000) {
                     if (rider->Unknown004 % 100 < EA::Math::floatToInt(previous) % 100) {
-                        gpBXAudio->func_0021A210();
+                        gpBXAudio->PlayPointsCount();
                     }
                 }
             } else {
@@ -1717,7 +1717,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 titleFont->textCentred(entry.ScaleX, left + entry.X, top + titleY, appText(0xDF2));
             }
             cPauseMenuOverlay* overlay = cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay();
-            cGameTrickInfo* info = overlay->func_001BE848();
+            cGameTrickInfo* info = overlay->getTrickInfo();
             info->setTrick(player->Input, boarder->Entry->Rider, trick);
             gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
             info->draw(player->Input, left + width * 0.5f, top + trickY);

@@ -15,7 +15,8 @@
 
 unsigned int _AIrand(); // a random number
 void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-void func_00233CB8(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: says the line for a rider who is hit by another.
+void SayPunch(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 
@@ -147,7 +148,7 @@ void cBoarder::checkOpponentCollisions()
                         other->recordWipeout();
                     }
                     gpBXAudio->Punch(this, other);
-                    func_00233CB8(gpBXAudio, other);
+                    SayPunch(gpBXAudio, other);
                     mine->NumKnockdowns++;
                     theirs->PunchTick = getTick();
                     mine->PunchTick = getTick();

@@ -267,18 +267,18 @@ void AddNarratorLine(cBXAudio* audio, int line)
     if (line >= 1000) {
         const int language = GetSpeechLanguageMask(audio);
         if (line < 2000) {
-            func_0022FDA8(line - 1000, language);
+            addNarratorLine1000Event(line - 1000, language);
         } else if (line < 3000) {
-            func_0022FE68(line - 2000, language);
+            addNarratorLine2000Event(line - 2000, language);
         } else if (line < 4000) {
-            func_0022FE08(line - 3000, language);
+            addNarratorLine3000Event(line - 3000, language);
         } else if (line < 5000) {
-            func_0022FEC8(line - 4000, language);
+            addNarratorLine4000Event(line - 4000, language);
         } else if (line < 6000) {
             int which = 1 << (line - 5001);
             func_00230610(which);
         } else if (line < 7000) {
-            func_00230660(line - 6000, language);
+            addNarratorLine6000Event(line - 6000, language);
         }
         audio->SPEECH_SetRequest(0, 0, StoreNarratorHandle, 1, 0.0f);
     }
@@ -360,7 +360,7 @@ void SayRelations(cBXAudio* audio, cBoarder* rider, int kind)
             }
             break;
         }
-        func_0022FF28(track, others, speaker, language);
+        addRelationsEvent(track, others, speaker, language);
         audio->SPEECH_SetRequest(0, 0, 0, 1, 0.0f);
     }
 }
@@ -454,7 +454,7 @@ void cBXAudio::SayLessonLine(int value)
             event |= 0x40;
             break;
         }
-        func_00230388(event, GetSpeechLanguageMask(this), 1);
+        addLessonLineEvent(event, GetSpeechLanguageMask(this), 1);
         SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     }
 }
@@ -465,7 +465,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayPointDistribution__8cBXAudioi);
 void cBXAudio::SayPointDistribution(int index)
 {
     int which = kPointDistributionBits[index];
-    func_00230400(which, GetSpeechLanguageMask(this));
+    addPointDistributionEvent(which, GetSpeechLanguageMask(this));
     SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
 }
 #endif
@@ -667,7 +667,7 @@ int SayRaceResult(cBXAudio* audio)
     known |= 4;
     const int language = GetSpeechLanguageMask(audio);
     const int record = GetResultBits(audio, id);
-    func_0022FFB0(position, known, language, record, 1);
+    addRaceResultEvent(position, known, language, record, 1);
     if (gGameData.Roster.Mode == 4 && gGameData.getHeat() == 2) {
         int medal = 0;
         switch (place) {
@@ -684,7 +684,7 @@ int SayRaceResult(cBXAudio* audio)
             medal = 1;
             break;
         }
-        func_002300C8(medal, 2, language, record, 1);
+        addRaceMedalEvent(medal, 2, language, record, 1);
     }
     audio->SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     audio->Unknown7DCC |= 1;
@@ -727,7 +727,7 @@ int SayShowoffResult(cBXAudio* audio)
     const int language = GetSpeechLanguageMask(audio);
     int record = GetResultBits(audio, id) & 0x3C0;
     audio->ClearAndPurge(0);
-    func_00230500(medal, 3, language, record, 0x11, 1);
+    addShowoffResultEvent(medal, 3, language, record, 0x11, 1);
     audio->SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     audio->Unknown7DCC |= 1;
     return 1;
@@ -874,7 +874,7 @@ void cBXAudio::SayNextRace()
         } else if (enemies == 0) {
             mood |= 8;
         }
-        func_002306C0(mood, language);
+        addOpponentMoodEvent(mood, language);
         SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     }
 }
@@ -908,7 +908,7 @@ void cBXAudio::SayNewRecord(int seconds)
         case 7:
             break;
         }
-        func_002301C8(event, which, language);
+        addNewRecordEvent(event, which, language);
         SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     }
 }
@@ -963,7 +963,7 @@ void cBXAudio::SayUnlocked()
                 track = 0x100;
                 break;
             }
-            func_002302C8(track, language);
+            addTrackUnlockedEvent(track, language);
         }
     }
     SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
@@ -1587,7 +1587,7 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                             break;
                         }
                     }
-                    Unknown6E04 = func_0022E6A8(mask10, mask14, mask18, mask1C, mask20, lineA, lineB, mask24);
+                    Unknown6E04 = addTrickNameEvent(mask10, mask14, mask18, mask1C, mask20, lineA, lineB, mask24);
                     if (Unknown6E04) {
                         Unknown6E00++;
                         if (trick->lateGrab) {
@@ -2036,7 +2036,7 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                                     break;
                                 }
                             }
-                            func_0022E778(lineA);
+                            addLateGrabEvent(lineA);
                         }
                     }
                 }
@@ -2180,15 +2180,15 @@ void func_002333E0(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233448__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayUberTrick__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void func_00233448(cBXAudio* audio, cBoarder* rider)
+void SayUberTrick(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(audio, 0x17) &&
         gGameData.Roster.Mode != 6 &&
         !audio->ReplayMode()) {
-        func_0022F0A0();
+        addUberTrickEvent();
     }
 }
 #endif
@@ -2275,11 +2275,11 @@ void SayEventStart(cBXAudio* audio)
         }
         SetRoundBits(&round, gGameData.getHeat(), gGameData.getRoster()->Course,
                       gGameData.getRoster()->Mode);
-        func_0022EFA0(event, track, kind);
+        addEventIntroEvent(event, track, kind);
         if (round & 2) {
             func_0022EA30(event, track, kind);
         } else {
-            func_0022E9B8(event, kind, round);
+            addRoundEvent(event, kind, round);
         }
     }
 }
@@ -2294,7 +2294,7 @@ void cBXAudio::SayRiderAngry(cBoarder* rider, cBoarder* opponent)
         gGameData.Roster.Mode != 6 &&
         ShouldSay(this, 0x11) &&
         opponent->Unknown41C == 1) {
-        func_0022F128();
+        addRiderAngryEvent();
     }
 }
 #endif
@@ -2313,16 +2313,16 @@ void cBXAudio::func_00233740(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002337C8__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayUberStart__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayEvent4C. The return value it passes on is why retail doesn't end with a tail call (82.5% with
+// Descriptive name: sayUberStartEvent. The return value it passes on is why retail doesn't end with a tail call (82.5% with
 // the call in place).
-static inline int sayEvent4C()
+static inline int sayUberStartEvent()
 {
-    return func_0022F068();
+    return addUberStartEvent();
 }
 
-void cBXAudio::func_002337C8(cBoarder* rider)
+void cBXAudio::SayUberStart(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
@@ -2330,7 +2330,7 @@ void cBXAudio::func_002337C8(cBoarder* rider)
         ShouldSay(this, 0x13) &&
         rider == GetFocusRider(-1) &&
         rider->RiderMetrix.Totals.NumUberTricks < 6) {
-        sayEvent4C();
+        sayUberStartEvent();
     }
 }
 #endif
@@ -2358,7 +2358,7 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
             mood = 4;
             break;
         }
-        func_0022F160(mood);
+        addRiderCollisionEvent(mood);
     }
 }
 #endif
@@ -2373,7 +2373,7 @@ void cBXAudio::SayBigJump(cBoarder* rider, int which)
         ShouldSay(this, 0x15) &&
         !(rider->Velocity.Vector.Z < 30.0f * 44.704f) &&
         rider == GetFocusRider(-1)) {
-        func_0022EC40(which == 1 ? 2 : 1);
+        addBigJumpEvent(which == 1 ? 2 : 1);
     }
 }
 #endif
@@ -2388,28 +2388,28 @@ void cBXAudio::SayFinishLine(cBoarder* rider)
         rider == GetFocusRider(-1) &&
         Unknown6E50 &&
         ShouldSay(this, 0x16)) {
-        func_0022F200();
+        addFinishLineEvent();
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233AB0__FPiii);
+INCLUDE_ASM("sound/ssxSpeech", SetRankingBits__FPiii);
 #ifdef SKIP_ASM
-// The bit mask for the count + 1'th trick of kind `kind`.
-void func_00233AB0(int* mask, int count, int kind)
+// Descriptive name: sets the bits for a change from the ranking previous to current.
+void SetRankingBits(int* mask, int previous, int current)
 {
-    count++;
-    switch (kind) {
+    previous++;
+    switch (current) {
     case 0:
         *mask = 1;
-        if (count == 6) {
+        if (previous == 6) {
             *mask = 0x101;
         }
         *mask |= 0x400000;
         break;
     case 1:
         *mask = 2;
-        if (count == 1) {
+        if (previous == 1) {
             *mask = 0x22;
         }
         *mask |= 0x400000;
@@ -2425,7 +2425,7 @@ void func_00233AB0(int* mask, int count, int kind)
         break;
     case 5:
         *mask = 0x4010;
-        if (count == 1) {
+        if (previous == 1) {
             *mask = 0x4090;
         }
         break;
@@ -2436,9 +2436,10 @@ void func_00233AB0(int* mask, int count, int kind)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233B70__FP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", GetRankSpeechParm__FP8cBoarder);
 #ifdef SKIP_ASM
-int func_00233B70(cBoarder* rider)
+// Descriptive name: the speech parameter for a rider's rank.
+int GetRankSpeechParm(cBoarder* rider)
 {
     int size;
     if (rider->Entry->Rank >= 5) {
@@ -2452,15 +2453,15 @@ int func_00233B70(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233BA0__8cBXAudioP8cBoarderii);
+INCLUDE_ASM("sound/ssxSpeech", SayRankingChange__8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
-// Descriptive name: sayTrickEvent, like sayEvent4C (96.3% with the call in place).
-static inline int sayTrickEvent(const int& player, const int& trick, const int& size)
+// Descriptive name: sayRankingEvent, like sayUberStartEvent (96.3% with the call in place).
+static inline int sayRankingEvent(const int& player, const int& ranking, const int& size)
 {
-    return func_0022EF28(player, trick, size);
+    return addRankingEvent(player, ranking, size);
 }
 
-void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
+void cBXAudio::SayRankingChange(cBoarder* rider, int previous, int current)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(this, 6) &&
@@ -2474,29 +2475,29 @@ void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
         } else if (reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(1)->Boarder) == rider) {
             player = 2;
         }
-        int trick;
-        func_00233AB0(&trick, count, kind);
-        sayTrickEvent(player, trick, func_00233B70(rider));
+        int ranking;
+        SetRankingBits(&ranking, previous, current);
+        sayRankingEvent(player, ranking, GetRankSpeechParm(rider));
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233CB8__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayPunch__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayEvent2C, like sayEvent4C (80.1% with the call in place).
-static inline int sayEvent2C()
+// Descriptive name: sayPunchEvent, like sayUberStartEvent (80.1% with the call in place).
+static inline int sayPunchEvent()
 {
-    return func_0022EB30();
+    return addPunchEvent();
 }
 
-void func_00233CB8(cBXAudio* audio, cBoarder* rider)
+void SayPunch(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(audio, 7) &&
         gGameData.Roster.Mode != 6 &&
         !audio->ReplayMode() &&
         rider == audio->GetFocusRider(-1)) {
-        sayEvent2C();
+        sayPunchEvent();
     }
 }
 #endif
@@ -2509,7 +2510,7 @@ void cBXAudio::SayWipeout(cBoarder* rider)
         tRaceRoster* roster = gGameData.getRoster();
         if (roster->Mode != 6 && rider == GetFocusRider(-1)) {
             if (ShouldSay(this, 8)) {
-                func_0022EBB8(func_00233B70(rider));
+                addWipeoutEvent(GetRankSpeechParm(rider));
             }
             if (ShouldSay(this, 0x10) && (roster->Mode == 5 || roster->Mode == 3)) {
                 func_0022F270(2);
@@ -2527,27 +2528,27 @@ void cBXAudio::SayTurboUse(cBoarder* rider)
         ShouldSay(this, 9) &&
         gGameData.Roster.Mode != 6 &&
         !ReplayMode()) {
-        func_0022EE38(1);
+        addTurboUseEvent(1);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233E78__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayTurboDeny__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_00233E78(cBoarder* rider)
+void cBXAudio::SayTurboDeny(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(this, 0xA) &&
         gGameData.Roster.Mode != 6 &&
         !ReplayMode()) {
-        func_0022ECE0(2);
+        addTurboDenyEvent(2);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00233EE0__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayCheckpoint__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_00233EE0(cBoarder* rider)
+void cBXAudio::SayCheckpoint(cBoarder* rider)
 {
     if (rider->FinishTime < 0 && !ReplayMode()) {
         tRaceRoster* roster = gGameData.getRoster();
@@ -2555,7 +2556,7 @@ void cBXAudio::func_00233EE0(cBoarder* rider)
             Unknown6E6C[rider->ViewIndex]++;
             if (rider == GetFocusRider(-1) && ShouldSay(this, 0xB) && roster->Mode >= 2 &&
                 roster->Mode < 6) {
-                func_0022ED30(1, (1 << (Unknown6E6C[rider->ViewIndex] + 1)) | 1);
+                addCheckpointEvent(1, (1 << (Unknown6E6C[rider->ViewIndex] + 1)) | 1);
             }
         }
     }
@@ -2570,7 +2571,7 @@ void SayTenSecondsLeft(cBXAudio* audio, cBoarder* rider)
         ShouldSay(audio, 0xC) &&
         gGameData.Roster.Mode != 6 &&
         !audio->ReplayMode()) {
-        func_0022EDC8();
+        addTenSecondsLeftEvent();
     }
 }
 #endif
@@ -2582,7 +2583,7 @@ void cBXAudio::SayTimeUp()
     if (ShouldSay(this, 0xD) &&
         gGameData.Roster.Mode != 6 &&
         !ReplayMode()) {
-        func_0022EE00();
+        addTimeUpEvent();
     }
 }
 #endif
@@ -2772,9 +2773,9 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                         int speaker = GetRiderSpeakerBit(rider);
                         int listener = GetRiderSubjectBit(opponent);
                         if (close) {
-                            func_0022F390(speaker, listener);
+                            addAngryPassingEvent(speaker, listener);
                         } else {
-                            func_0022F3F0(speaker, listener);
+                            addPassingEvent(speaker, listener);
                         }
                         SPEECH_SetRequest(1, &rider->Position, 0, rider->Entry->Speaker, 0.0f);
                     } else {
@@ -2782,9 +2783,9 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                         int speaker = GetRiderSpeakerBit(opponent);
                         int listener = GetRiderSubjectBit(rider);
                         if (close) {
-                            func_0022F450(speaker, listener);
+                            addAngryPassedEvent(speaker, listener);
                         } else {
-                            func_0022F4B0(speaker, listener);
+                            addPassedEvent(speaker, listener);
                         }
                         SPEECH_SetRequest(1, &opponent->Position, 0, opponent->Entry->Speaker, 0.0f);
                     }
@@ -2907,7 +2908,7 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
             line |= 8;
         }
     }
-    func_0022FA30(speaker, line);
+    addBumpEvent(speaker, line);
     audio->SPEECH_SetRequest(1, position, 0, channel, 0.0f);
 }
 #endif
@@ -2922,7 +2923,7 @@ void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         if (rider->Unknown41C == 1 || opponent->Unknown41C == 1 || rider == focus || opponent == focus) {
             int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
             if (view >= 0 && view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
-                func_0022F330(GetRiderSpeakerBit(rider), GetRiderSubjectBit(opponent));
+                addRiderToRiderEvent(GetRiderSpeakerBit(rider), GetRiderSubjectBit(opponent));
                 audio->SPEECH_SetRequest(1, &rider->Position, 0, rider->Entry->Speaker, 0.0f);
             }
         }
@@ -2983,9 +2984,9 @@ void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float amount)
         int speaker = GetRiderSpeakerBit(rider);
         if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
             if (amount >= 0.65f) {
-                func_0022F7D0(speaker);
+                addGreatReactionEvent(speaker);
             } else {
-                func_0022F780(speaker);
+                addGoodReactionEvent(speaker);
             }
             audio->SPEECH_SetRequest(1, &rider->Position, 0, rider->Entry->Speaker, 0.0f);
         }
@@ -3020,7 +3021,7 @@ void SayBadReaction(cBXAudio* audio, cBoarder* rider)
         audio->SPEECH_IsReady(1)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
-            func_0022F820(speaker);
+            addBadReactionEvent(speaker);
             audio->SPEECH_SetRequest(1, &rider->Position, 0, rider->Entry->Speaker, 0.0f);
         }
     }
@@ -3160,7 +3161,7 @@ void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue)
     if (line < 1000) {
         return;
     }
-    func_0022FD00(line);
+    addScriptLineEvent(line);
     t4vect* position = 0;
     if (rider) {
         position = &rider->Position;

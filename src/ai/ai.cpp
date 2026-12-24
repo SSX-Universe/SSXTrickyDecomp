@@ -1195,12 +1195,12 @@ void cRaceHandler::OnUpdate(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00113A88__3cAI);
+INCLUDE_ASM("ai/ai", updateEyesView__3cAI);
 #ifdef SKIP_ASM
 #include "main/lessonman.h"
 #include "replay/replay.h"
 
-void cAI::func_00113A88()
+void cAI::updateEyesView()
 {
     cGame* game = cAppMan::TheAppMan->Game;
     if (game->AI->CurrentAIState != AIS_Race || (game->Replay && game->Replay->isPlayback())) {
@@ -1558,7 +1558,7 @@ void cPostAI::update()
             i++;
         } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
     }
-    cAppMan::TheAppMan->Game->AI->func_00113A88();
+    cAppMan::TheAppMan->Game->AI->updateEyesView();
 }
 #endif
 

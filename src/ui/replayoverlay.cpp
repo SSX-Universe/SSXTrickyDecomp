@@ -139,13 +139,13 @@ void cReplayControlOverlay::updateOverlay()
     RepeatButton = 0;
     if (pressed & 1) {
         if (Unknown488 < Unknown48C) {
-            gpBXAudio->func_00214428();
+            gpBXAudio->PlayReplayPanelMove();
             PanelMoving = true;
             Unknown488++;
         }
     } else if (pressed & 2) {
         if (Unknown488 > 0) {
-            gpBXAudio->func_00214428();
+            gpBXAudio->PlayReplayPanelMove();
             PanelMoving = true;
             Unknown488--;
         }
@@ -336,7 +336,7 @@ void cReplayControlOverlay::updateOverlay()
                 // nothing
             } else if (pressed & 0x100) {
                 playMoveSound();
-                gpBXAudio->func_00214650();
+                gpBXAudio->PlayReplayCameraChange();
                 nextReplayCamera(1);
                 if (!Unknown4A8 && getReplayCameraMode() == 8) {
                     nextReplayCamera(1);

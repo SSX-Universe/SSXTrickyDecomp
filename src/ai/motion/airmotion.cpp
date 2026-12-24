@@ -35,7 +35,8 @@ void cAirMotion::loseFocus(int next)
 #endif
 
 #ifdef SKIP_ASM
-void func_00233448(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: says the line for an uber trick that is landed.
+void SayUberTrick(cBXAudio* audio, cBoarder* rider);
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);
@@ -170,7 +171,7 @@ void cAirMotion::resolve()
                 func_00122D88(2.0f);
                 scheduleGoodReaction(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
-                    func_00233448(gpBXAudio, this);
+                    SayUberTrick(gpBXAudio, this);
                 }
                 Unknown28 = (Unknown28 + 1) % 4;
             } else if (points > levels[Entry->Rank]) {

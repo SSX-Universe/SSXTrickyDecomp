@@ -1070,13 +1070,13 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             LapsLeft--;
         }
         if (event->Type == 0xC && FinishTime < 0) {
-            gpBXAudio->func_00233EE0(this);
+            gpBXAudio->SayCheckpoint(this);
             flagEventPathCheckpoint(event->Arg);
         }
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
             if (event->Type == 0xC) {
-                gpBXAudio->func_00233EE0(this);
-                gpBXAudio->func_00233BA0(this, PrevRanking, RaceRanking);
+                gpBXAudio->SayCheckpoint(this);
+                gpBXAudio->SayRankingChange(this, PrevRanking, RaceRanking);
                 PrevRanking = RaceRanking;
             }
             if (cAppMan::TheAppMan->Game->isFocusRider(AIIndex)) {
@@ -1122,21 +1122,21 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     }
     if (event->Type == 0xE) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(0);
+            gpBXAudio->RequestTunnelAmbience(0);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x17) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(1);
+            gpBXAudio->RequestTunnelAmbience(1);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x18) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(2);
+            gpBXAudio->RequestTunnelAmbience(2);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
@@ -1278,7 +1278,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
         }
         gpBXAudio->MaxPowerEvent(this);
         if (previous <= 0.0f) {
-            gpBXAudio->func_0021C610(this);
+            gpBXAudio->StartUberBeat(this);
         }
     }
 }
@@ -2095,7 +2095,7 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         int points = getLead();
         RiderMetrix.func_00155C60(0, points);
     }
-    gpBXAudio->func_00233EE0(this);
+    gpBXAudio->SayCheckpoint(this);
 }
 #endif
 

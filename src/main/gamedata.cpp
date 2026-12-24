@@ -2048,7 +2048,7 @@ void cGameData::resetProgress(int index)
     }
     for (int i = 0; i < 12; i++) {
         extra->Values[i].Unknown00 = 0;
-        extra->Values[i].Unknown04 = gpAggressionManager->func_00167DA0(i, index);
+        extra->Values[i].Unknown04 = gpAggressionManager->getBaseOpinion(i, index);
     }
     HasUnsavedChanges = 1;
 }

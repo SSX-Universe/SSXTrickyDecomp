@@ -52,7 +52,8 @@ public:
     virtual ~cPauseMenuOverlay() {}
     // Descriptive name: Returns the overlay itself if it's the pause menu, else 0.
     virtual cPauseMenuOverlay* getPauseMenuOverlay() { return this; }
-    cGameTrickInfo* func_001BE848() { return &Unknown7F8; }
+    // Descriptive name: the trick info of the menu.
+    cGameTrickInfo* getTrickInfo() { return &Unknown7F8; }
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
     virtual void callbackWriteStart() { SettingsWriteStart(); }
     virtual int callbackWriteUpdate(int remaining) { return 0; }

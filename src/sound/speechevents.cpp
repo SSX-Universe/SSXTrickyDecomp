@@ -7,9 +7,9 @@
 // functions differ only in the event's key (the bank in the upper half, the event's number, counting up from function
 // to function, in the lower) and in the number of parameters.
 
-INCLUDE_ASM("sound/speechevents", func_0022E6A8__FRCiT0T0T0T0iiT0);
+INCLUDE_ASM("sound/speechevents", addTrickNameEvent__FRCiT0T0T0T0iiT0);
 #ifdef SKIP_ASM
-int func_0022E6A8(const int& a, const int& b, const int& c, const int& d, const int& e, int f, int g, const int& h)
+int addTrickNameEvent(const int& a, const int& b, const int& c, const int& d, const int& e, int f, int g, const int& h)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -26,9 +26,9 @@ int func_0022E6A8(const int& a, const int& b, const int& c, const int& d, const 
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022E778__Fi);
+INCLUDE_ASM("sound/speechevents", addLateGrabEvent__Fi);
 #ifdef SKIP_ASM
-int func_0022E778(int a)
+int addLateGrabEvent(int a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -104,9 +104,9 @@ int func_0022E980()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022E9B8__FRCiT0T0);
+INCLUDE_ASM("sound/speechevents", addRoundEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_0022E9B8(const int& a, const int& b, const int& c)
+int addRoundEvent(const int& a, const int& b, const int& c)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -155,9 +155,9 @@ int func_0022EAE0(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EB30__Fv);
+INCLUDE_ASM("sound/speechevents", addPunchEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022EB30()
+int addPunchEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -178,9 +178,9 @@ int func_0022EB68(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EBB8__FRCi);
+INCLUDE_ASM("sound/speechevents", addWipeoutEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022EBB8(const int& a)
+int addWipeoutEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -201,9 +201,9 @@ int func_0022EC08()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EC40__FRCi);
+INCLUDE_ASM("sound/speechevents", addBigJumpEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022EC40(const int& a)
+int addBigJumpEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -225,9 +225,9 @@ int func_0022EC90(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022ECE0__FRCi);
+INCLUDE_ASM("sound/speechevents", addTurboDenyEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022ECE0(const int& a)
+int addTurboDenyEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -237,9 +237,9 @@ int func_0022ECE0(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022ED30__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addCheckpointEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022ED30(const int& a, const int& b)
+int addCheckpointEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -261,9 +261,9 @@ int func_0022ED90()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EDC8__Fv);
+INCLUDE_ASM("sound/speechevents", addTenSecondsLeftEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022EDC8()
+int addTenSecondsLeftEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -272,9 +272,9 @@ int func_0022EDC8()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EE00__Fv);
+INCLUDE_ASM("sound/speechevents", addTimeUpEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022EE00()
+int addTimeUpEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -283,9 +283,9 @@ int func_0022EE00()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EE38__FRCi);
+INCLUDE_ASM("sound/speechevents", addTurboUseEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022EE38(const int& a)
+int addTurboUseEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -319,9 +319,9 @@ int func_0022EED8(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EF28__FRCiT0T0);
+INCLUDE_ASM("sound/speechevents", addRankingEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_0022EF28(const int& a, const int& b, const int& c)
+int addRankingEvent(const int& a, const int& b, const int& c)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -333,9 +333,9 @@ int func_0022EF28(const int& a, const int& b, const int& c)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EFA0__FRCiT0T0);
+INCLUDE_ASM("sound/speechevents", addEventIntroEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_0022EFA0(const int& a, const int& b, const int& c)
+int addEventIntroEvent(const int& a, const int& b, const int& c)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -359,9 +359,9 @@ int func_0022F018(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F068__Fv);
+INCLUDE_ASM("sound/speechevents", addUberStartEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022F068()
+int addUberStartEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -370,9 +370,9 @@ int func_0022F068()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F0A0__Fv);
+INCLUDE_ASM("sound/speechevents", addUberTrickEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022F0A0()
+int addUberTrickEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -393,9 +393,9 @@ int func_0022F0D8(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F128__Fv);
+INCLUDE_ASM("sound/speechevents", addRiderAngryEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022F128()
+int addRiderAngryEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -404,9 +404,9 @@ int func_0022F128()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F160__FRCi);
+INCLUDE_ASM("sound/speechevents", addRiderCollisionEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F160(const int& a)
+int addRiderCollisionEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -428,9 +428,9 @@ int func_0022F1B0(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F200__Fv);
+INCLUDE_ASM("sound/speechevents", addFinishLineEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022F200()
+int addFinishLineEvent()
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -484,9 +484,9 @@ int func_0022F2F8()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F330__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addRiderToRiderEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F330(const int& a, const int& b)
+int addRiderToRiderEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -497,9 +497,9 @@ int func_0022F330(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F390__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addAngryPassingEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F390(const int& a, const int& b)
+int addAngryPassingEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -510,9 +510,9 @@ int func_0022F390(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F3F0__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addPassingEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F3F0(const int& a, const int& b)
+int addPassingEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -523,9 +523,9 @@ int func_0022F3F0(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F450__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addAngryPassedEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F450(const int& a, const int& b)
+int addAngryPassedEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -536,9 +536,9 @@ int func_0022F450(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F4B0__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addPassedEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F4B0(const int& a, const int& b)
+int addPassedEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -637,9 +637,9 @@ int func_0022F730(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F780__FRCi);
+INCLUDE_ASM("sound/speechevents", addGoodReactionEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F780(const int& a)
+int addGoodReactionEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -649,9 +649,9 @@ int func_0022F780(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F7D0__FRCi);
+INCLUDE_ASM("sound/speechevents", addGreatReactionEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F7D0(const int& a)
+int addGreatReactionEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -661,9 +661,9 @@ int func_0022F7D0(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F820__FRCi);
+INCLUDE_ASM("sound/speechevents", addBadReactionEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F820(const int& a)
+int addBadReactionEvent(const int& a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -736,9 +736,9 @@ int func_0022F9E0(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FA30__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addBumpEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022FA30(const int& a, const int& b)
+int addBumpEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -850,9 +850,9 @@ int func_0022FCA8(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FD00__Fi);
+INCLUDE_ASM("sound/speechevents", addScriptLineEvent__Fi);
 #ifdef SKIP_ASM
-int func_0022FD00(int a)
+int addScriptLineEvent(int a)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -875,9 +875,9 @@ int func_0022FD48(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FDA8__FiRCi);
+INCLUDE_ASM("sound/speechevents", addNarratorLine1000Event__FiRCi);
 #ifdef SKIP_ASM
-int func_0022FDA8(int a, const int& b)
+int addNarratorLine1000Event(int a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -888,9 +888,9 @@ int func_0022FDA8(int a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FE08__FiRCi);
+INCLUDE_ASM("sound/speechevents", addNarratorLine3000Event__FiRCi);
 #ifdef SKIP_ASM
-int func_0022FE08(int a, const int& b)
+int addNarratorLine3000Event(int a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -901,9 +901,9 @@ int func_0022FE08(int a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FE68__FiRCi);
+INCLUDE_ASM("sound/speechevents", addNarratorLine2000Event__FiRCi);
 #ifdef SKIP_ASM
-int func_0022FE68(int a, const int& b)
+int addNarratorLine2000Event(int a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -914,9 +914,9 @@ int func_0022FE68(int a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FEC8__FiRCi);
+INCLUDE_ASM("sound/speechevents", addNarratorLine4000Event__FiRCi);
 #ifdef SKIP_ASM
-int func_0022FEC8(int a, const int& b)
+int addNarratorLine4000Event(int a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -927,9 +927,9 @@ int func_0022FEC8(int a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FF28__FRCiT0T0T0);
+INCLUDE_ASM("sound/speechevents", addRelationsEvent__FRCiT0T0T0);
 #ifdef SKIP_ASM
-int func_0022FF28(const int& a, const int& b, const int& c, const int& d)
+int addRelationsEvent(const int& a, const int& b, const int& c, const int& d)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -942,9 +942,9 @@ int func_0022FF28(const int& a, const int& b, const int& c, const int& d)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022FFB0__FRCiT0T0T0T0);
+INCLUDE_ASM("sound/speechevents", addRaceResultEvent__FRCiT0T0T0T0);
 #ifdef SKIP_ASM
-int func_0022FFB0(const int& a, const int& b, const int& c, const int& d, const int& e)
+int addRaceResultEvent(const int& a, const int& b, const int& c, const int& d, const int& e)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -972,9 +972,9 @@ int func_00230050(const int& a, const int& b, const int& c)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_002300C8__FRCiT0T0T0T0);
+INCLUDE_ASM("sound/speechevents", addRaceMedalEvent__FRCiT0T0T0T0);
 #ifdef SKIP_ASM
-int func_002300C8(const int& a, const int& b, const int& c, const int& d, const int& e)
+int addRaceMedalEvent(const int& a, const int& b, const int& c, const int& d, const int& e)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1001,9 +1001,9 @@ int func_00230168(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_002301C8__FRCiT0T0);
+INCLUDE_ASM("sound/speechevents", addNewRecordEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_002301C8(const int& a, const int& b, const int& c)
+int addNewRecordEvent(const int& a, const int& b, const int& c)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1030,9 +1030,9 @@ int func_00230240(const int& a, const int& b, const int& c, const int& d)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_002302C8__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addTrackUnlockedEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_002302C8(const int& a, const int& b)
+int addTrackUnlockedEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1056,9 +1056,9 @@ int func_00230328(const int& a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_00230388__FRCiT0T0);
+INCLUDE_ASM("sound/speechevents", addLessonLineEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_00230388(const int& a, const int& b, const int& c)
+int addLessonLineEvent(const int& a, const int& b, const int& c)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1070,9 +1070,9 @@ int func_00230388(const int& a, const int& b, const int& c)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_00230400__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addPointDistributionEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_00230400(const int& a, const int& b)
+int addPointDistributionEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1107,9 +1107,9 @@ int func_002304B0(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_00230500__FRCiT0T0T0T0T0);
+INCLUDE_ASM("sound/speechevents", addShowoffResultEvent__FRCiT0T0T0T0T0);
 #ifdef SKIP_ASM
-int func_00230500(const int& a, const int& b, const int& c, const int& d, const int& e, const int& f)
+int addShowoffResultEvent(const int& a, const int& b, const int& c, const int& d, const int& e, const int& f)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1149,9 +1149,9 @@ int func_00230610(const int& a)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_00230660__FiRCi);
+INCLUDE_ASM("sound/speechevents", addNarratorLine6000Event__FiRCi);
 #ifdef SKIP_ASM
-int func_00230660(int a, const int& b)
+int addNarratorLine6000Event(int a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
@@ -1162,9 +1162,9 @@ int func_00230660(int a, const int& b)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_002306C0__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addOpponentMoodEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_002306C0(const int& a, const int& b)
+int addOpponentMoodEvent(const int& a, const int& b)
 {
     int event[20];
     memset(event, 0, sizeof(event));
