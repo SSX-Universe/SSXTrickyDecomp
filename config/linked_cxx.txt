@@ -227,3 +227,4 @@ _Unknown/tu_001714C0
 _Unknown/tu_001845A0
 _Unknown/tu_002010C8
 ai/computer
+path/basepath

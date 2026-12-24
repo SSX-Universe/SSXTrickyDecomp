@@ -394,6 +394,13 @@ object/objnodes =__ti15cAIStateHandler 0x003BBB38
 object/objnodes =__ti15cTerrainObjNode 0x0040B9E8
 path/aipath .bss 0x003CDF38
 path/aipath =__ti7cAIPath 0x0040B778
+path/basepath .bss 0x003CE1F8
+path/basepath =__ti10cErrorMenu 0x0040AC88
+path/basepath =__ti11cGameModule 0x003BBB58
+path/basepath =__ti11cLoadModule 0x003BBB60
+path/basepath =__ti14cCourseResolve 0x0040ADA8
+path/basepath =__ti18SphereTreeBufCache 0x003BBB48
+path/basepath =__ti5cPath 0x003BBC08
 path/pathsys .bss 0x003CE238
 render/fogman =__ti10cFogObjMan 0x0040BA18
 render/fogman =__ti10cFogVolume 0x003BBC20
