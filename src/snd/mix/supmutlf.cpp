@@ -29,7 +29,7 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
             pups->curframe = 0;
             if (psample == 0) {
                 if (pups->prevframesunpacked != 0) {
-                    memset(pdst, 0, framestoup * 2);
+                    memset(pdst, 0, framestoup * sizeof(short));
                 }
                 pups->totalframes = 0;
                 return pups->prevframesunpacked;
@@ -45,7 +45,7 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
         }
         if (pups->bufframes == 0) {
             Snd::decodemut(&pups->mutstate);
-            pups->bufframes = 432;
+            pups->bufframes = MICROTALK_FRAMES;
         }
         frames = pups->totalframes - pups->curframe;
         if (framestoup < frames) {
@@ -55,7 +55,7 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
             frames = pups->bufframes;
         }
         pups->ft16s.sfn.filterfn(&pups->ft16s, frames,
-                                 reinterpret_cast<short*>(&pups->mutstate.data[432 - pups->bufframes]), pdst, 0);
+                                 reinterpret_cast<short*>(&pups->mutstate.data[MICROTALK_FRAMES - pups->bufframes]), pdst, 0);
         framestoup -= frames;
         pdst += frames;
         pups->curframe += frames;

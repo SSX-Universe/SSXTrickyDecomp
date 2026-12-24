@@ -25,7 +25,7 @@ extern int kMaxAttribCode[12];
 // Descriptive name: The buttons of the Mallora cheat.
 extern int kMalloraCode[12];
 // Descriptive name: The buttons of each character's cheat.
-extern int kCharacterCodes[1][12]; // one code for each character that has one
+extern int kCharacterCodes[1][12];
 
 // The one cFE3DWidget::sendInput sends keys through.
 tFE3DUnknown74 gKeyMessage(0);
@@ -43,7 +43,7 @@ INCLUDE_ASM("fe/fe3dinput", isEnterKey__FPCi);
 #ifdef SKIP_ASM
 int isEnterKey(const int* key)
 {
-    return *key == 0xD;
+    return *key == '\r';
 }
 #endif
 
@@ -59,7 +59,7 @@ INCLUDE_ASM("fe/fe3dinput", isSelectKey__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 int isSelectKey(const tFE3DUnknown74* record)
 {
-    return record->Unknown00 == 0x64 || record->Unknown00 == 0xD;
+    return record->Unknown00 == 'd' || record->Unknown00 == '\r';
 }
 #endif
 
@@ -67,7 +67,7 @@ INCLUDE_ASM("fe/fe3dinput", isBackKey__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 int isBackKey(const tFE3DUnknown74* record)
 {
-    return record->Unknown00 == 0x62 || record->Unknown00 == 0x1B;
+    return record->Unknown00 == 'b' || record->Unknown00 == 0x1B;
 }
 #endif
 
@@ -75,7 +75,7 @@ INCLUDE_ASM("fe/fe3dinput", isKeyA__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 int isKeyA(const tFE3DUnknown74* record)
 {
-    return record->Unknown00 == 0x61;
+    return record->Unknown00 == 'a';
 }
 #endif
 
@@ -121,7 +121,7 @@ int isRightKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isLowerRKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 0x72.
+// Descriptive name: Whether the key is 'r'.
 int isLowerRKey(const int* key)
 {
     return *key == 'r';
@@ -130,7 +130,7 @@ int isLowerRKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isUpperRKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 0x52.
+// Descriptive name: Whether the key is 'R'.
 int isUpperRKey(const int* key)
 {
     return *key == 'R';
@@ -139,7 +139,7 @@ int isUpperRKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isLowerLKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 0x6C.
+// Descriptive name: Whether the key is 'l'.
 int isLowerLKey(const int* key)
 {
     return *key == 'l';
@@ -148,7 +148,7 @@ int isLowerLKey(const int* key)
 
 INCLUDE_ASM("fe/fe3dinput", isUpperLKey__FPCi);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the key is 0x4C.
+// Descriptive name: Whether the key is 'L'.
 int isUpperLKey(const int* key)
 {
     return *key == 'L';
@@ -173,21 +173,22 @@ void func_0026CF28(tFE3DUnknown74* record, int value)
 
 INCLUDE_ASM("fe/fe3dinput", readPad__FP14tFE3DUnknown74);
 #ifdef SKIP_ASM
-// Reads a pad for the front end, and collects the cheat codes typed with two buttons held.
-// Descriptive name: Reads the key that is pressed on the pad, if it is connected.
+// Descriptive name: Reads the key that is pressed on a pad. While L1 and R1 are held the buttons are collected instead, and
+// tried as a cheat once twelve have been pressed and L1 and R1 are let go.
 void readPad(tFE3DUnknown74* record)
 {
-    if (isPadConnected(record) == 0) {
+    if (!isPadConnected(record)) {
         return;
     }
     record->Unknown00 = cAppMan::TheAppMan->Pads->GetPad(record->Index)->Key;
     if (record->Unknown00) {
         record->func_0026D1C8();
     }
-    if (record->Unknown38 == 0) {
+    if (!record->Unknown38) {
         return;
     }
-    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Buttons & (PAD_LSHIFT | PAD_RSHIFT)) == (PAD_LSHIFT | PAD_RSHIFT)) {
+    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Buttons & (PAD_LSHIFT | PAD_RSHIFT))
+        == (PAD_LSHIFT | PAD_RSHIFT)) {
         cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(record->Index);
         unsigned int buttons = pad->Buttons & ~pad->LastButtons;
         buttons &= ~PAD_LSHIFT;
@@ -264,7 +265,30 @@ INCLUDE_ASM("fe/fe3dinput", func_0026D358);
 INCLUDE_ASM("fe/fe3dinput", func_0026D378);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int kUnlockAllCode[12] = { 2048, 32, 4, 64, 16, 2, 32, 16, 8, 64, 2048, 1 };
-int kMaxAttribCode[12] = { 32, 32, 4, 32, 32, 2, 2048, 2048, 8, 2048, 2048, 1 };
-int kMalloraCode[12] = { 2048, 2048, 4, 64, 64, 2, 32, 32, 8, 16, 16, 1 };
-int kCharacterCodes[1][12] = { { 2048, 2048, 4, 2048, 2048, 2, 2048, 2048, 8, 2048, 2048, 1 } };
+#include "input/padcache.h" // again, for the build that leaves out the includes above
+int kUnlockAllCode[12] = {
+    PAD_X, PAD_TRIANGLE, PAD_DPAD_RIGHT,
+    PAD_CIRCLE, PAD_SQUARE, PAD_DPAD_DOWN,
+    PAD_TRIANGLE, PAD_SQUARE, PAD_DPAD_LEFT,
+    PAD_CIRCLE, PAD_X, PAD_DPAD_UP,
+};
+int kMaxAttribCode[12] = {
+    PAD_TRIANGLE, PAD_TRIANGLE, PAD_DPAD_RIGHT,
+    PAD_TRIANGLE, PAD_TRIANGLE, PAD_DPAD_DOWN,
+    PAD_X, PAD_X, PAD_DPAD_LEFT,
+    PAD_X, PAD_X, PAD_DPAD_UP,
+};
+int kMalloraCode[12] = {
+    PAD_X, PAD_X, PAD_DPAD_RIGHT,
+    PAD_CIRCLE, PAD_CIRCLE, PAD_DPAD_DOWN,
+    PAD_TRIANGLE, PAD_TRIANGLE, PAD_DPAD_LEFT,
+    PAD_SQUARE, PAD_SQUARE, PAD_DPAD_UP,
+};
+int kCharacterCodes[1][12] = {
+    {
+        PAD_X, PAD_X, PAD_DPAD_RIGHT,
+        PAD_X, PAD_X, PAD_DPAD_DOWN,
+        PAD_X, PAD_X, PAD_DPAD_LEFT,
+        PAD_X, PAD_X, PAD_DPAD_UP,
+    },
+};

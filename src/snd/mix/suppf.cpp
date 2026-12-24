@@ -28,7 +28,7 @@ int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int
                 SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &totalframes, &continuation));
             if (pups->psample == 0) {
                 if (pups->prevframesunpacked != 0) {
-                    memset(pdst, 0, framestoup * 2);
+                    memset(pdst, 0, framestoup * sizeof(short));
                 }
                 return pups->prevframesunpacked;
             }
@@ -40,7 +40,7 @@ int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int
             maxframes = framestoup;
         }
         if (pups->bits16 != 0) {
-            SNDI_memcpy(pdst, pups->psample + pups->curframe, maxframes * 2);
+            SNDI_memcpy(pdst, pups->psample + pups->curframe, maxframes * sizeof(short));
         }
         pdst += maxframes;
         framestoup -= maxframes;

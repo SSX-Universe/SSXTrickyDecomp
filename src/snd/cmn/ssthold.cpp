@@ -10,7 +10,7 @@ INCLUDE_ASM("snd/cmn/ssthold", SNDSTRM_modifyhold);
 int SNDSTRM_modifyhold(int handle, int holdtime)
 {
     SNDSTREAMREQUEST* request;
-    int result = -8;
+    int result = SNDERR_BADPARAM;
 
     SNDSYS_entercritical();
     request = SNDSTRMI_getrequestptr(handle);

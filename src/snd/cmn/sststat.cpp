@@ -19,11 +19,11 @@ int SNDSTRM_status(int handle, SNDSTREAMSTATUS* status)
     status->outstandingrequests = 0;
     stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
-    status->outstandingrequests = stream->Unknown16;
-    if (stream->Unknown16 != 0) {
-        status->currentrequest = stream->Unknown00->sndrequesthandle;
+    status->outstandingrequests = stream->numrequests;
+    if (stream->numrequests != 0) {
+        status->currentrequest = stream->prequests->sndrequesthandle;
         if (stream->cursf.samplerate == 0) {
             return 0;
         }
@@ -36,8 +36,8 @@ int SNDSTRM_status(int handle, SNDSTREAMSTATUS* status)
                 return 0;
             }
             bytes = STREAM_gettable(stream->streamhandle);
-            if (bytes > 4000000) {
-                bytes = 4000000;
+            if (bytes > STREAM_MAXTIMEDBYTES) {
+                bytes = STREAM_MAXTIMEDBYTES;
             }
             status->timebuffered = bytes * 1000 / request->avgdatarate;
         }

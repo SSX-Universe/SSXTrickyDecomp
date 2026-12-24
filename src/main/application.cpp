@@ -151,7 +151,7 @@ void cApplication::Init(int, char**)
     WORLDTRIGGERMANAGER_Init();
     gGameData.takeSoundOptions();
     gGameData.applyOptions();
-    NextModule = 0;
+    NextModule = kModule_StartScreen;
 }
 #endif
 
@@ -160,20 +160,20 @@ INCLUDE_ASM("main/application", CreateModule__12cApplication);
 cGameModule* cApplication::CreateModule()
 {
     switch (NextModule) {
-    case 0:
-        NextModule = 1;
+    case kModule_StartScreen:
+        NextModule = kModule_FrontEnd;
         return createStartScreen();
-    case 1:
-        NextModule = 3;
+    case kModule_FrontEnd:
+        NextModule = kModule_Game;
         InitOnce();
         return new ("FrontEnd", 0x80000000) cFE3D(1);
-    case 2:
+    case kModule_AfterGame:
         if (gGameData.NextScreen & NEXT_VIDEO) {
             gGameData.NextScreen = static_cast<tNextScreen>(gGameData.NextScreen & ~NEXT_VIDEO);
             return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.VideoPath, 1);
         }
         if (gGameData.NextScreen & 0x3B) {
-            NextModule = 3;
+            NextModule = kModule_Game;
             return new ("FrontEnd", 0x80000000) cFE3D(0);
         }
         gGameData.Roster.Course = gGameData.NextCourse;
@@ -186,8 +186,8 @@ cGameModule* cApplication::CreateModule()
         }
         gGameData.setupRoster();
         return new ("Game", 0x80000000) cGame;
-    case 3:
-        NextModule = 2;
+    case kModule_Game:
+        NextModule = kModule_AfterGame;
         return new ("Game", 0x80000000) cGame;
     }
     return 0;

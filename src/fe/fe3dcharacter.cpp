@@ -21,19 +21,23 @@
 
 INCLUDE_ASM("fe/fe3dcharacter", __14cFE3DCharacteri);
 #ifdef SKIP_ASM
-cFE3DCharacter::cFE3DCharacter(int value)
-    : Unknown0A0(3), Unknown0A1(3), Unknown0A4(1), Rider(static_cast<tFE3DCharacterRider>(value)), Unknown0B4(-1),
-        Unknown0B8(-1)
+cFE3DCharacter::cFE3DCharacter(int rider)
+    : Anim(kCharacterAnim_None),
+      NextAnim(kCharacterAnim_None),
+      ShowBoard(1),
+      Rider(static_cast<tFE3DCharacterRider>(rider)),
+      LoadHandle(-1),
+      Place(-1)
 {
-    Unknown15C = 0;
-    Unknown160 = 0;
+    BoardChanged = 0;
+    BodyChanged = 0;
     Boarder = new ("cBoarder", 0) cBoarder;
     Boarder->func_00116A88(1);
     Entry = new ("gamechar", 0) tRosterEntry;
     cBdrLoad loader;
     loader.createTextures(Boarder, 0);
-    Unknown154 = 0;
-    Unknown150 = 1.0f;
+    Bright = 0;
+    LightBlend = 1.0f;
     updateLights();
 }
 #endif
@@ -55,33 +59,32 @@ cFE3DCharacter::~cFE3DCharacter()
 
 INCLUDE_ASM("fe/fe3dcharacter", applyLooks__14cFE3DCharacteri);
 #ifdef SKIP_ASM
-void cFE3DCharacter::applyLooks(int value)
+void cFE3DCharacter::applyLooks(int player)
 {
-    gGameData.setBoard(value, Board);
-    gGameData.setOutfit(value, Body);
+    gGameData.setBoard(player, Board);
+    gGameData.setOutfit(player, Body);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002661E8__14cFE3DCharacterc);
+INCLUDE_ASM("fe/fe3dcharacter", setAnim__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_002661E8(char value)
+void cFE3DCharacter::setAnim(char anim)
 {
-    Unknown0A1 = value;
+    NextAnim = anim;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002661F0__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", resetAnim__14cFE3DCharacter);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_002661F0()
+void cFE3DCharacter::resetAnim()
 {
-    Unknown0A1 = 3;
+    NextAnim = kCharacterAnim_None;
     Boarder->RiderAnim.reset();
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", fillEntry__14cFE3DCharacter);
 #ifdef SKIP_ASM
-// Fills in what the boarder is loaded with from the rider and the looks.
 void cFE3DCharacter::fillEntry()
 {
     const tBoardInfo* board = &gBoardInfo[Rider][Board];
@@ -108,10 +111,10 @@ void cFE3DCharacter::startLoad()
     tBoarderLoadFlags flags;
     flags.setForFrontEnd();
     Boarder->setEntry(Rider, Entry);
-    Unknown0B4 = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
-    Unknown0A0 = 3;
-    Unknown160 = 0;
-    Unknown15C = 0;
+    LoadHandle = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
+    Anim = kCharacterAnim_None;
+    BodyChanged = 0;
+    BoardChanged = 0;
 }
 #endif
 
@@ -120,16 +123,16 @@ INCLUDE_ASM("fe/fe3dcharacter", cancelLoad__14cFE3DCharacter);
 void cFE3DCharacter::cancelLoad()
 {
     Boarder->func_00116A18(1);
-    if (Unknown0B4 >= 0) {
-        cAppMan::TheAppMan->FE3D->Unknown18->cancel(Unknown0B4);
-        Unknown0B4 = -1;
+    if (LoadHandle >= 0) {
+        cAppMan::TheAppMan->FE3D->Unknown18->cancel(LoadHandle);
+        LoadHandle = -1;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002663E8__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", isLoaded__14cFE3DCharacter);
 #ifdef SKIP_ASM
-int cFE3DCharacter::func_002663E8()
+int cFE3DCharacter::isLoaded()
 {
     return Boarder->Model.Loaded;
 }
@@ -176,37 +179,38 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-// Draws the rider unless the box around him is out of view: first with the ambient light's alpha at 0, then with its
+// Draws the rider unless the box around them is out of view: first with the ambient light's alpha at 0, then with its
 // own. The three lights are turned into view space.
 void cFE3DCharacter::render(int value)
 {
-    if (Visible && func_002663E8()) {
-        cFE3D* fe = cAppMan::TheAppMan->FE3D; // read before the calls
+    if (Visible && isLoaded()) {
+        cFE3D* fe = cAppMan::TheAppMan->FE3D;
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         t4Matrix matrix = *reinterpret_cast<t4Matrix*>(value);
-        if (Unknown0B8 >= 0) {
+        if (Place >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
-            rotate(matrix, axis, Unknown0B8 * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
+            rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
             axis = fe->Unknown60;
             matrix.translate(axis);
         }
-        t4Matrix copy = matrix;
-        Boarder->Model.poseBody(&copy);
-        t4Matrix shadow = copy;
-        if (Unknown0A4 == 0) {
-            shadow.translate(t4Vector(0.0f, 1000.0f, 0.0f, 1.0f));
-            rotate(shadow, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
-            rotate(shadow, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), 1.5707964f);
+        t4Matrix body = matrix;
+        Boarder->Model.poseBody(&body);
+        t4Matrix board = body;
+        if (ShowBoard == 0) {
+            board.translate(t4Vector(0.0f, 1000.0f, 0.0f, 1.0f));
+            rotate(board, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
+            rotate(board, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), 1.5707964f);
             Boarder->Model.getSkeleton(Boarder->Model.PartSkeletons[1])->clearJointAngles();
         }
-        Boarder->Model.poseBoard(&shadow);
+        Boarder->Model.poseBoard(&board);
         Boarder->Model.copyBones();
         {
-            t4Vector position = copy.Rows[3];
+            t4Vector position = body.Rows[3];
             t4Vector min = position;
             t4Vector max;
             min.x() = position.Vector.X - 70.0f;
             min.y() = position.Vector.Y - 70.0f;
+            // Only the added negative number matches.
             min.z() = position.Vector.Z + -50.0f;
             min.w() = 1.0f;
             max.x() = position.Vector.X + 70.0f;
@@ -265,40 +269,40 @@ INCLUDE_ASM("fe/fe3dcharacter", update__14cFE3DCharacter);
 #ifdef SKIP_ASM
 void cFE3DCharacter::update()
 {
-    if (Unknown160 || Unknown15C) {
-        if (Unknown0B4 >= 0) {
-            cAppMan::TheAppMan->FE3D->Unknown18->cancel(Unknown0B4);
-            Unknown0B4 = -1;
+    if (BodyChanged || BoardChanged) {
+        if (LoadHandle >= 0) {
+            cAppMan::TheAppMan->FE3D->Unknown18->cancel(LoadHandle);
+            LoadHandle = -1;
         } else {
             tBoarderLoadFlags flags;
             flags.func_00201AD8();
-            flags.Unknown10 = Unknown15C;
-            flags.Unknown11 = Unknown160;
+            flags.Unknown10 = BoardChanged;
+            flags.Unknown11 = BodyChanged;
             fillEntry();
             Boarder->setEntry(Rider, Entry);
-            Unknown0B4 = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
-            Unknown15C = 0;
-            Unknown160 = 0;
+            LoadHandle = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
+            BoardChanged = 0;
+            BodyChanged = 0;
         }
     }
-    if (Unknown0B4 >= 0) {
+    if (LoadHandle >= 0) {
         cAsyncBdrLoad* loader = cAppMan::TheAppMan->FE3D->Unknown18;
-        if (loader->isLoaded(Unknown0B4)) {
-            loader->finishLoad(Unknown0B4);
-            loader->cancel(Unknown0B4);
-            Unknown0B4 = -1;
+        if (loader->isLoaded(LoadHandle)) {
+            loader->finishLoad(LoadHandle);
+            loader->cancel(LoadHandle);
+            LoadHandle = -1;
         }
     }
     if (Boarder->Model.Loaded) {
-        if (Boarder->RiderAnim.isCurrentAnimEndFlag(kSEQR_Body) && Unknown0A0 == 1) {
-            Unknown0A1 = 2;
+        if (Boarder->RiderAnim.isCurrentAnimEndFlag(kSEQR_Body) && Anim == kCharacterAnim_Transition) {
+            NextAnim = kCharacterAnim_Cycle;
         }
-        if (Unknown0A1 != Unknown0A0) {
-            switch (Unknown0A1) {
-            case 0:
+        if (NextAnim != Anim) {
+            switch (NextAnim) {
+            case kCharacterAnim_Init:
                 Boarder->RiderAnim.play(kAID_FEINIT, 0, PLAY_FROM_START);
                 break;
-            case 1:
+            case kCharacterAnim_Transition:
                 switch (cAppMan::TheAppMan->FE3D->getNextAnimVariant()) {
                 case 0:
                     Boarder->RiderAnim.play(kAID_FE_TRANS1, 0, PLAY_FROM_START);
@@ -314,11 +318,11 @@ void cFE3DCharacter::update()
                     break;
                 }
                 break;
-            case 2:
+            case kCharacterAnim_Cycle:
                 Boarder->RiderAnim.play(kAID_FE_CYCLE, 0, PLAY_FROM_START);
                 break;
             }
-            Unknown0A0 = Unknown0A1;
+            Anim = NextAnim;
         }
         Boarder->RiderAnim.updateAnimation(1.0f);
         Boarder->RiderAnim.expireAnimation();
@@ -338,15 +342,15 @@ void cFE3DCharacter::createTextures()
 
 INCLUDE_ASM("fe/fe3dcharacter", setBright__14cFE3DCharacteri);
 #ifdef SKIP_ASM
-void cFE3DCharacter::setBright(int value)
+void cFE3DCharacter::setBright(int bright)
 {
-    Unknown154 = value;
+    Bright = bright;
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", updateLights__14cFE3DCharacter);
 #ifdef SKIP_ASM
-// Descriptive name: the helper is inlined at both of its calls below.
+// Descriptive name.
 inline float clampBlend(float value, float low, float high)
 {
     if (value < low) {
@@ -358,32 +362,32 @@ inline float clampBlend(float value, float low, float high)
     return value;
 }
 
-// Moves the blend between the two light rigs and works out the lights' directions when it has changed.
+// Fades between the plain and the bright lights and works out their directions while that goes on.
 void cFE3DCharacter::updateLights()
 {
     tFE3DCharacterLights bright;
     tFE3DCharacterLights plain;
     int changed = 0;
-    if (Unknown154) {
-        if (Unknown150 < 1.0f) {
-            Unknown150 += 1.0f / 15.0f;
-            Unknown150 = clampBlend(Unknown150, 0.0f, 1.0f);
+    if (Bright) {
+        if (LightBlend < 1.0f) {
+            LightBlend += 1.0f / 15.0f;
+            LightBlend = clampBlend(LightBlend, 0.0f, 1.0f);
             changed = 1;
         }
-    } else if (Unknown150 > 0.0f) {
-        Unknown150 -= 1.0f / 15.0f;
-        Unknown150 = clampBlend(Unknown150, 0.0f, 1.0f);
+    } else if (LightBlend > 0.0f) {
+        LightBlend -= 1.0f / 15.0f;
+        LightBlend = clampBlend(LightBlend, 0.0f, 1.0f);
         changed = 1;
     }
     if (changed) {
-        if (Unknown150 == 0.0f) {
+        if (LightBlend == 0.0f) {
             getPlainLights(&Lights);
-        } else if (Unknown150 == 1.0f) {
+        } else if (LightBlend == 1.0f) {
             getBrightLights(&Lights);
         } else {
             getBrightLights(&bright);
             getPlainLights(&plain);
-            blendLights(&Lights, &bright, &plain, Unknown150);
+            blendLights(&Lights, &bright, &plain, LightBlend);
         }
         for (int i = 0; i < 3; i++) {
             float pitch = Lights.Pitch[i] * 0.017453292f;
@@ -436,7 +440,7 @@ void cFE3DCharacter::getBrightLights(tFE3DCharacterLights* lights)
 
 INCLUDE_ASM("fe/fe3dcharacter", blendLights__14cFE3DCharacterP20tFE3DCharacterLightsPC20tFE3DCharacterLightsT2f);
 #ifdef SKIP_ASM
-// Blends two rigs: amount of a and the rest of b.
+// Mixes two sets of lights: amount of a, the rest of b.
 void cFE3DCharacter::blendLights(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b,
                                  float amount)
 {
@@ -457,10 +461,10 @@ void cFE3DCharacter::blendLights(tFE3DCharacterLights* out, const tFE3DCharacter
 
 INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-int cFE3DCharacter::isBodyBlocked(char first, char id, char bit)
+int cFE3DCharacter::isBodyBlocked(char slot, char otherSlot, char body)
 {
     int result = 0;
-    if ((bit == gGameData.getOutfit(id) && Rider == gGameData.getRiderId(id)) || !gGameData.hasOutfit(first, bit)) {
+    if ((body == gGameData.getOutfit(otherSlot) && Rider == gGameData.getRiderId(otherSlot)) || !gGameData.hasOutfit(slot, body)) {
         result = 1;
     }
     return result;
@@ -469,11 +473,11 @@ int cFE3DCharacter::isBodyBlocked(char first, char id, char bit)
 
 INCLUDE_ASM("fe/fe3dcharacter", isSameBody__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-int cFE3DCharacter::isSameBody(char first, char id, char bit)
+int cFE3DCharacter::isSameBody(char slot, char otherSlot, char body)
 {
     int result = 0;
-    if (bit == gGameData.getOutfit(id)) {
-        result = Rider == gGameData.getRiderId(id);
+    if (body == gGameData.getOutfit(otherSlot)) {
+        result = Rider == gGameData.getRiderId(otherSlot);
     }
     return result;
 }
@@ -481,27 +485,27 @@ int cFE3DCharacter::isSameBody(char first, char id, char bit)
 
 INCLUDE_ASM("fe/fe3dcharacter", findFreeBody__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-char cFE3DCharacter::findFreeBody(char player, char bit, char step)
+char cFE3DCharacter::findFreeBody(char player, char body, char step)
 {
-    char result = bit;
-    char first = *gGameData.getSlotIdPointer(player);
+    char result = body;
+    char slot = *gGameData.getSlotIdPointer(player);
     if (player > 0) {
-        int taken = 0;
+        int sameRider = 0;
         for (char i = 0; i < player; i++) {
             if (Rider == gGameData.getRiderId(*gGameData.getSlotIdPointer(i))) {
-                taken = 1;
+                sameRider = 1;
             }
         }
-        if (taken) {
+        if (sameRider) {
             result = 0;
-            for (char j = 0; j < player; j++) {
-                if (isSameBody(first, *gGameData.getSlotIdPointer(j), 0)) {
+            for (char i = 0; i < player; i++) {
+                if (isSameBody(slot, *gGameData.getSlotIdPointer(i), 0)) {
                     result = (step + 7) % 7;
                     break;
                 }
             }
         }
-    } else if (!gGameData.hasOutfit(first, bit)) {
+    } else if (!gGameData.hasOutfit(slot, body)) {
         result = 0;
     }
     return result;
@@ -510,67 +514,67 @@ char cFE3DCharacter::findFreeBody(char player, char bit, char step)
 
 INCLUDE_ASM("fe/fe3dcharacter", takeLooks__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::takeLooks(char value)
+void cFE3DCharacter::takeLooks(char player)
 {
-    char id = *gGameData.getSlotIdPointer(value);
-    char first = 0;
-    char second = 0;
-    if (Rider == gGameData.getRiderId(id)) {
-        first = gGameData.getBoard(id);
-        second = gGameData.getOutfit(id);
+    char slot = *gGameData.getSlotIdPointer(player);
+    char board = 0;
+    char body = 0;
+    if (Rider == gGameData.getRiderId(slot)) {
+        board = gGameData.getBoard(slot);
+        body = gGameData.getOutfit(slot);
     }
-    if (!gGameData.hasBoard(id, first)) {
-        first = 0;
+    if (!gGameData.hasBoard(slot, board)) {
+        board = 0;
     }
-    second = findFreeBody(value, gGameData.hasOutfit(id, second) ? second : 0, 1);
-    setBoard(first);
-    setOutfit(second);
+    body = findFreeBody(player, gGameData.hasOutfit(slot, body) ? body : 0, 1);
+    setBoard(board);
+    setOutfit(body);
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", setBoard__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::setBoard(char value)
+void cFE3DCharacter::setBoard(char board)
 {
-    if (Board != value) {
-        Board = value;
-        Unknown15C = 1;
+    if (Board != board) {
+        Board = board;
+        BoardChanged = 1;
     }
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", setOutfit__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::setOutfit(char value)
+void cFE3DCharacter::setOutfit(char body)
 {
-    if (Body != value) {
-        Body = value;
-        Unknown160 = 1;
+    if (Body != body) {
+        Body = body;
+        BodyChanged = 1;
     }
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", hasBoard__14cFE3DCharacteric);
 #ifdef SKIP_ASM
-int cFE3DCharacter::hasBoard(int player, char bit)
+int cFE3DCharacter::hasBoard(int player, char board)
 {
-    return gGameData.hasBoard(*gGameData.getSlotIdPointer(player), bit);
+    return gGameData.hasBoard(*gGameData.getSlotIdPointer(player), board);
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", canUseBody__14cFE3DCharacteric);
 #ifdef SKIP_ASM
-int cFE3DCharacter::canUseBody(int player, char bit)
+int cFE3DCharacter::canUseBody(int player, char body)
 {
-    char first = *gGameData.getSlotIdPointer(player);
+    char slot = *gGameData.getSlotIdPointer(player);
     if (player > 0) {
         for (char i = 0; i < player; i++) {
-            if (isBodyBlocked(first, *gGameData.getSlotIdPointer(i), bit)) {
+            if (isBodyBlocked(slot, *gGameData.getSlotIdPointer(i), body)) {
                 return 0;
             }
         }
     }
-    return gGameData.hasOutfit(first, bit);
+    return gGameData.hasOutfit(slot, body);
 }
 #endif
 
@@ -580,7 +584,7 @@ INCLUDE_ASM("fe/fe3dcharacter", getOutfit__14cFE3DCharacter);
 
 INCLUDE_ASM("fe/fe3dcharacter", getBoard__14cFE3DCharacter);
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267E40__14cFE3DCharacteri);
+INCLUDE_ASM("fe/fe3dcharacter", setPlace__14cFE3DCharacteri);
 
 INCLUDE_ASM("fe/fe3dcharacter", getRider__14cFE3DCharacter);
 

@@ -1,14 +1,80 @@
 #ifndef SOUND_SPEECHEVENTS_H
 #define SOUND_SPEECHEVENTS_H
 
+// Descriptive names: the bits an event's parameter picks its lines with. The rider who speaks or is spoken of.
+enum tSpeechRider {
+    kSpeechRider_Mac = 0x1,
+    kSpeechRider_Elise = 0x2,
+    kSpeechRider_Zoe = 0x4,
+    kSpeechRider_Seeiah = 0x8,
+    kSpeechRider_Eddie = 0x10,
+    kSpeechRider_JP = 0x20,
+    kSpeechRider_Luther = 0x40,
+    kSpeechRider_Brodi = 0x80,
+    kSpeechRider_Kaori = 0x100,
+    kSpeechRider_Marisol = 0x200,
+    kSpeechRider_Psymon = 0x400,
+    kSpeechRider_Moby = 0x800,
+    kSpeechRider_None = 0x2000,
+};
+
+// The course.
+enum tSpeechTrack {
+    kSpeechTrack_MerquryCity = 0x1,
+    kSpeechTrack_Snowdream = 0x2,
+    kSpeechTrack_Mesablanca = 0x4,
+    kSpeechTrack_ElysiumAlps = 0x8,
+    kSpeechTrack_Garibaldi = 0x10,
+    kSpeechTrack_TokyoMegaplex = 0x20,
+    kSpeechTrack_AlohaIceJam = 0x40,
+    kSpeechTrack_Pipedream = 0x80,
+    kSpeechTrack_Alaska = 0x100,
+    kSpeechTrack_Untracked = 0x200,
+};
+
+// The language of the line.
+enum tSpeechLanguage {
+    kSpeechLanguage_English = 0x1,
+    kSpeechLanguage_German = 0x2,
+    kSpeechLanguage_Japanese = 0x4,
+    kSpeechLanguage_French = 0x8,
+};
+
+// The medal that was won.
+enum tSpeechMedal {
+    kSpeechMedal_None = 0x1,
+    kSpeechMedal_Bronze = 0x2,
+    kSpeechMedal_Silver = 0x4,
+    kSpeechMedal_Gold = 0x8,
+};
+
+// How the others feel about the player: many means two or more of them, divided that both are many.
+enum tSpeechMood {
+    kSpeechMood_ManyCalm = 0x1,
+    kSpeechMood_NoneAngry = 0x2,
+    kSpeechMood_ManyAngry = 0x4,
+    kSpeechMood_NoneCalm = 0x8,
+    kSpeechMood_Divided = 0x10,
+};
+
+// Where the player finished.
+enum tSpeechPlace {
+    kSpeechPlace_First = 0x1,
+    kSpeechPlace_Second = 0x2,
+    kSpeechPlace_Third = 0x4,
+    kSpeechPlace_Fourth = 0x8,
+    kSpeechPlace_Fifth = 0x10,
+    kSpeechPlace_Last = 0x20,
+};
+
 // The generated sentence functions: each fills in an event from its parameters, bit masks of the choices for a word,
 // and returns what the speech library makes of it.
 // Descriptive name: Sends the speech event 0.
 // The one in sound/speechevents_fe.
 int AddSpeechEvent0(const int& choice1, const int& choice2, const int& language);
 // Descriptive name: queues the name of a trick, by its parts.
-int addTrickNameEvent(const int& choice1, const int& choice2, const int& choice3, const int& choice4,
-    const int& choice5, int choice6, int choice7, const int& choice8);
+int addTrickNameEvent(const int& spin, const int& rail, const int& flip, const int& offAxisFlip,
+    const int& flipCount, int grabLine, int specialLine, const int& side);
 // Descriptive name: queues the late grab of a trick.
 int addLateGrabEvent(int line);
 int func_0022E7C0(const int& choice1, const int& choice2, const int& choice3);
