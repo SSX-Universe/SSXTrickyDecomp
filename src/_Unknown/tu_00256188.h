@@ -11,7 +11,7 @@
 class cPatchTessellator {
 public:
     cPatchTessellator() : Channel(0) {}
-    ~cPatchTessellator();
+    ~cPatchTessellator() {}
     // Descriptive name: looks up the channel the patches are sent through. Inlined in retail: written in place in
     // cApplication::Init, the only caller, that function drops to 93%.
     void open() { Channel = sceDmaGetChan(0); }

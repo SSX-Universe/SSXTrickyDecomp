@@ -200,10 +200,11 @@ class Object:
     def _relocations(self, target, off, size):
         """offset -> (type, section, offset in it) of the relocations to something defined in this object"""
         out, high = {}, {}
+        gp = next((struct.unpack_from("<i", self.data, h[4] + 20)[0] for h in self.headers if h[1] == 0x70000006), 0)   # SHT_MIPS_REGINFO
         for p in range(off, off + size, 8):
             offset, info = struct.unpack_from("<II", self.data, p)
             kind, symbol = info & 0xFF, info >> 8
-            name, value, _, _, section = self.symbols[symbol]
+            name, value, _, local, section = self.symbols[symbol]
             if kind == R_MIPS_32:
                 self.pointers.setdefault(target, {})[offset] = name, self.word(target, offset)
             if section == 0 or section >= 0xFF00:
@@ -213,8 +214,8 @@ class Object:
                 high[symbol] = (addend & 0xFFFF) << 16
             elif kind == R_MIPS_LO16:
                 out[offset] = kind, section, value + high.get(symbol, 0) + signed(addend & 0xFFFF)
-            elif kind in (R_MIPS_GPREL16, R_MIPS_LITERAL):
-                out[offset] = kind, section, value + signed(addend & 0xFFFF)
+            elif kind in (R_MIPS_GPREL16, R_MIPS_LITERAL):          # to a section (type 3): the assembler took off its own $gp
+                out[offset] = kind, section, value + signed(addend & 0xFFFF) + (gp if local == 3 else 0)
             elif kind == R_MIPS_32:
                 out[offset] = kind, section, value + addend
         return out

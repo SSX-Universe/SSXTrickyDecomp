@@ -604,10 +604,5 @@ INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$initSurfaces__12cAIUnknown24);
 INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$initSurfaces__12cAIUnknown24);
 
 INCLUDE_ASM("_Unknown/tu_00256188", _$_17cPatchTessellator);
-#ifdef SKIP_ASM
-cPatchTessellator::~cPatchTessellator()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00256188", func_002577D0__FPv);

@@ -14,9 +14,9 @@ struct SYNCTASK {
 };
 
 extern SYNCTASK systemtasksubs[16]; // the task table (SSX 3's systemtasksubs)
-extern int D_003BBA3C;          // set once the table is cleared
-extern int reentry;          // how many SYNCTASK_add calls are in progress (reentry)
-extern int lastsystemtask;          // the tick of the last SYNCTASK_run (lastsystemtask)
+int D_003BBA3C = 0;          // set once the table is cleared
+int reentry = 0;          // how many SYNCTASK_add calls are in progress (reentry)
+int lastsystemtask = 0;          // the tick of the last SYNCTASK_run (lastsystemtask)
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);

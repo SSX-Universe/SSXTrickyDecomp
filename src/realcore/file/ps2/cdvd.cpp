@@ -8,6 +8,8 @@
 
 int func_002FD478(const char* a, const char* b, int length);     // strncmp
 extern char D_003BA521[]; // the C library's character classes, from character 0; 2: lower case
+
+tCdOptions cdoptions = { "", 0x100, 0 };
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readsector);

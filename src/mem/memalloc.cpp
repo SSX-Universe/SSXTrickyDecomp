@@ -7,7 +7,7 @@
 
 
 // Called when no free block is large enough; returns 1 to try again (SSX 3's MEM_allocfailcallback).
-extern int (*MEM_allocfailcallback)(const char* name, int size, int flags);
+int (*MEM_allocfailcallback)(const char* name, int size, int flags) = 0;
 #endif
 
 INCLUDE_ASM("mem/memalloc", func_002CC9A0);
