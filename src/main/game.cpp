@@ -53,9 +53,6 @@ extern int kPausedUpdateBuckets[3];
 // Descriptive name: The buckets the game merges.
 extern int kMergeBuckets[1];
 
-void loadTrickDefs();
-void unloadTrickDefs();
-
 // The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
 class cParticleMan : public cBxObjNode {
 public:
@@ -850,7 +847,7 @@ void cGame::update()
         if (found || (cAppMan::TheAppMan->Pads->findKey(&pad) == 0xD && AI->isPadInUse(pad))) {
             if (cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->Flags) {
                 if (!found || (cAppMan::TheAppMan->Pads->findKey(&pad) == 0xD && AI->isPadInUse(pad))) {
-                    cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->func_001EFDB0(pad);
+                    cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->openMenu(pad);
                 }
             } else {
                 gMenuSystem.setActivePad(pad);

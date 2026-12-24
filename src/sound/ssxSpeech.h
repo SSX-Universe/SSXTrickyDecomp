@@ -58,6 +58,12 @@ inline float Dot(const t3vect& a, const t4vect& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 
+// The narrator's lines.
+void PlayNarratorLines(cBXAudio* audio, int id);
+int PopPlayedNarratorLines(cBXAudio* audio);
+int IsNarratorPlaying(cBXAudio* audio);
+void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
+
 // Descriptive name: one rider talks to another, if the player is close to both.
 void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 
@@ -74,7 +80,7 @@ extern const char* kpNarratorScriptFilename; // the narrator's script file
 int ShouldSay(cBXAudio* audio, int kind);
 
 // Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
-// Descriptive name: the sound and the line for a speed boost..
+// Descriptive name: the sound and the line for a speed boost.
 void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider);
 void func_00234308(cBXAudio* audio, cBoarder* rider);
 // Descriptive name: Adds the sample handle of a character script's speech to its queue.
@@ -82,10 +88,10 @@ void StoreScriptHandle(int handle); // called when a line ends
 // Descriptive name: Requests a character script's speech line, at the rider if there is one.
 void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue);
 
-// Descriptive name: the announcer's line for a multiplier, a time or other points..
+// Descriptive name: the announcer's line for a multiplier, a time or other points.
 void SayScoreEvent(cBXAudio* audio, cBoarder* rider, int type, int value);
 
-// Descriptive name: the announcer's line for a trick done before..
+// Descriptive name: the announcer's line for a trick done before.
 void SayRepeatedTrick(cBXAudio* audio, cBoarder* rider);
 
 // Descriptive name: says the line for an uber trick that is landed.
@@ -114,7 +120,7 @@ void SayPunch(cBXAudio* audio, cBoarder* rider);
 // Descriptive name: Lets one of two riders speak after one hits the other.
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 
-// Descriptive name: a rider's words when bumped..
+// Descriptive name: a rider's words when bumped.
 void SayBumped(cBXAudio* audio, cBoarder* rider, int which);
 
 #endif /* SOUND_SSXSPEECH_H */

@@ -323,8 +323,8 @@ void cPS2VideoPlayer::unknownSlot2()
     int count = 0;
     while (cAppMan::TheAppMan->Pads->GetInputs()) {
         if (CanSkip) {
-            if (cAppMan::TheAppMan->Pads->GetPad(0)->Unknown2C == 13 || cAppMan::TheAppMan->Pads->GetPad(0)->Unknown2C == 100
-                || cAppMan::TheAppMan->Pads->GetPad(1)->Unknown2C == 13 || cAppMan::TheAppMan->Pads->GetPad(1)->Unknown2C == 100) {
+            if (cAppMan::TheAppMan->Pads->GetPad(0)->Key == 13 || cAppMan::TheAppMan->Pads->GetPad(0)->Key == 100
+                || cAppMan::TheAppMan->Pads->GetPad(1)->Key == 13 || cAppMan::TheAppMan->Pads->GetPad(1)->Key == 100) {
                 Skipped = 1;
             }
         }

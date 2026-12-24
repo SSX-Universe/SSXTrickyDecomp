@@ -10,77 +10,73 @@
 #include "stdio.h"
 #include "string.h"
 
-// The pad button names a config file can use, with their masks.
+// Descriptive name: a word that a button map file can use, with its value.
 struct tPadButtonName {
     const char* Name;
     int Mask;
 };
-extern tPadButtonName kPadButtonNames[47];
+enum { NUM_PAD_BUTTON_NAMES = 47 };
+extern tPadButtonName kPadButtonNames[NUM_PAD_BUTTON_NAMES];
 
-// C string functions (unnamed).
+// Compares the first characters of two texts.
 int libc__strncmp(const char* a, const char* b, int length);
 
 INCLUDE_ASM("input/input", checkExact__6cInputi);
 #ifdef SKIP_ASM
-// Whether the buttons held match the entry exactly.
 bool cInput::checkExact(int index)
 {
-    return (Pad->Unknown10 & Masks[index]) == Values[index];
+    return (Pad->Buttons & Masks[index]) == Buttons[index];
 }
 #endif
 
 INCLUDE_ASM("input/input", checkAny__6cInputi);
 #ifdef SKIP_ASM
-// Whether any of the entry's buttons is held.
 bool cInput::checkAny(int index)
 {
-    if (Values[index] == -1) {
+    if (Buttons[index] == PAD_NONE) {
         return 0;
     }
-    return (Pad->Unknown10 & Values[index]) != 0;
+    return (Pad->Buttons & Buttons[index]) != 0;
 }
 #endif
 
 INCLUDE_ASM("input/input", checkExactPressed__6cInputi);
 #ifdef SKIP_ASM
-// Like checkExact, for the buttons that went down since last time.
 bool cInput::checkExactPressed(int index)
 {
-    return (Pad->Unknown10 & ~Pad->Unknown0C & Masks[index]) == Values[index];
+    return (Pad->Buttons & ~Pad->LastButtons & Masks[index]) == Buttons[index];
 }
 #endif
 
 INCLUDE_ASM("input/input", checkAnyPressed__6cInputi);
 #ifdef SKIP_ASM
-// Like checkAny, for the buttons that went down since last time.
 bool cInput::checkAnyPressed(int index)
 {
-    if (Values[index] == -1) {
+    if (Buttons[index] == PAD_NONE) {
         return 0;
     }
-    return (Pad->Unknown10 & ~Pad->Unknown0C & Values[index]) != 0;
+    return (Pad->Buttons & ~Pad->LastButtons & Buttons[index]) != 0;
 }
 #endif
 
 INCLUDE_ASM("input/input", readAxis__6cInputi);
 #ifdef SKIP_ASM
-// The value of an axis entry: the first of its pad inputs that is not zero, negated, zeroed when it points the
-// wrong way for the entry or is inside the dead zone.
+// The d-pad comes first, then the left and the right stick: the first that is not in the middle counts.
 float cInput::readAxis(int index)
 {
-    unsigned int flags = Axes[index].Flags;
+    unsigned int inputs = Axes[index].Inputs;
     float value = 0.0f;
 
-    if (flags & 0x3F000) {
-        value = -((flags & 0x71C7) ? Pad->Unknown14 : Pad->Unknown18);
+    if (inputs & ANALOG_PAD_ALL) {
+        value = -((inputs & ANALOG_ALL_X) ? Pad->DirectionX : Pad->DirectionY);
     }
-    if (value == 0.0f && (flags & 0x3F)) {
-        value = -((flags & 0x71C7) ? Pad->LeftStickX : Pad->LeftStickY);
+    if (value == 0.0f && (inputs & ANALOG_JOY_L_ALL)) {
+        value = -((inputs & ANALOG_ALL_X) ? Pad->LeftStickX : Pad->LeftStickY);
     }
-    if (value == 0.0f && (flags & 0xFC0)) {
-        value = -((flags & 0x71C7) ? Pad->RightStickX : Pad->RightStickY);
+    if (value == 0.0f && (inputs & ANALOG_JOY_R_ALL)) {
+        value = -((inputs & ANALOG_ALL_X) ? Pad->RightStickX : Pad->RightStickY);
     }
-    if (((flags & 0x12492) && value < 0.0f) || ((flags & 0x24924) && value > 0.0f)
+    if (((inputs & ANALOG_ALL_POS) && value < 0.0f) || ((inputs & ANALOG_ALL_NEG) && value > 0.0f)
         || 0.38046828f > EA::Math::fAbs(value)) {
         value = 0.0f;
     } else if (Axes[index].Inverted) {
@@ -119,9 +115,9 @@ void cPadConfigParser::parse()
     char first[0x50];
     char second[0x50];
     char format[] = "{%*[ \t]%*[a-zA-Z],%*[ \t](%[0-9a-zA-Z_| \t]),%*[ \t](%[0-9a-zA-Z_| \t])";
-    NumA = 0;
-    NumB = 0;
-    NumC = 0;
+    NumBools = 0;
+    NumBoolGrabs = 0;
+    NumAnalogs = 0;
     if (findEntry("IS_BOOL")) {
         while (!isAtEnd() && skipSpace()) {
             if (sscanf(Text, format, first, second) == 2) {
@@ -157,7 +153,7 @@ void cPadConfigParser::parse()
 
 INCLUDE_ASM("input/input", findEntry__16cPadConfigParserPCc);
 #ifdef SKIP_ASM
-// Skips ahead to the entry called name and past its '{'; whether it was found.
+// The list's name stands on a line of its own, its '{' on the next.
 int cPadConfigParser::findEntry(const char* name)
 {
     do {
@@ -182,14 +178,13 @@ int cPadConfigParser::findEntry(const char* name)
 
 INCLUDE_ASM("input/input", parseButtons__16cPadConfigParserPCc);
 #ifdef SKIP_ASM
-// Turns a list of button names (separated by blanks, tabs or '|') into the mask of those buttons; stops at the
-// first name it doesn't know.
+// The names are separated by blanks, tabs or '|'. The first one that isn't known ends the list.
 int cPadConfigParser::parseButtons(const char* names)
 {
     int mask = 0;
     while (*names != 0) {
         int i = 0;
-        for (; i < 47; i++) {
+        for (; i < NUM_PAD_BUTTON_NAMES; i++) {
             int length = func_002FD260(kPadButtonNames[i].Name);
             int available = func_002FD260(names);
             const char* end = names + (length < available ? length : available);
@@ -200,7 +195,7 @@ int cPadConfigParser::parseButtons(const char* names)
                 break;
             }
         }
-        if (i >= 47) {
+        if (i >= NUM_PAD_BUTTON_NAMES) {
             return mask;
         }
         while (*names != 0 && (*names == ' ' || *names == '|' || *names == '\t')) {
@@ -213,84 +208,83 @@ int cPadConfigParser::parseButtons(const char* names)
 
 INCLUDE_ASM("input/input", addBool__16cPadConfigParserPCcT1);
 #ifdef SKIP_ASM
-void cPadConfigParser::addBool(const char* first, const char* second)
+void cPadConfigParser::addBool(const char* buttons, const char* others)
 {
-    A[NumA].First = parseButtons(first);
-    A[NumA].Second = parseButtons(second);
-    NumA++;
+    Bools[NumBools].Buttons = parseButtons(buttons);
+    Bools[NumBools].Others = parseButtons(others);
+    NumBools++;
 }
 #endif
 
-INCLUDE_ASM("input/input", getBoolFirst__16cPadConfigParseri);
+INCLUDE_ASM("input/input", getBoolButtons__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cPadConfigParser::getBoolFirst(int index)
+int cPadConfigParser::getBoolButtons(int index)
 {
-    return A[index].First;
+    return Bools[index].Buttons;
 }
 #endif
 
-INCLUDE_ASM("input/input", getBoolSecond__16cPadConfigParseri);
+INCLUDE_ASM("input/input", getBoolOthers__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cPadConfigParser::getBoolSecond(int index)
+int cPadConfigParser::getBoolOthers(int index)
 {
-    return A[index].Second;
+    return Bools[index].Others;
 }
 #endif
 
 INCLUDE_ASM("input/input", addBoolGrab__16cPadConfigParserPCcT1);
 #ifdef SKIP_ASM
-void cPadConfigParser::addBoolGrab(const char* first, const char* second)
+void cPadConfigParser::addBoolGrab(const char* buttons, const char* others)
 {
-    B[NumB].First = parseButtons(first);
-    B[NumB].Second = parseButtons(second);
-    NumB++;
+    BoolGrabs[NumBoolGrabs].Buttons = parseButtons(buttons);
+    BoolGrabs[NumBoolGrabs].Others = parseButtons(others);
+    NumBoolGrabs++;
 }
 #endif
 
 INCLUDE_ASM("input/input", addAnalog__16cPadConfigParserPCcT1);
 #ifdef SKIP_ASM
-void cPadConfigParser::addAnalog(const char* first, const char* second)
+void cPadConfigParser::addAnalog(const char* inputs, const char* inverted)
 {
-    C[NumC].First = parseButtons(first);
-    C[NumC++].Second = parseButtons(second) != 0;
+    Analogs[NumAnalogs].Inputs = parseButtons(inputs);
+    Analogs[NumAnalogs++].Inverted = parseButtons(inverted) != 0;
 }
 #endif
 
-INCLUDE_ASM("input/input", getAnalogFirst__16cPadConfigParseri);
+INCLUDE_ASM("input/input", getAnalogInputs__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cPadConfigParser::getAnalogFirst(int index)
+int cPadConfigParser::getAnalogInputs(int index)
 {
-    return C[index].First;
+    return Analogs[index].Inputs;
 }
 #endif
 
-INCLUDE_ASM("input/input", getAnalogSecond__16cPadConfigParseri);
+INCLUDE_ASM("input/input", getAnalogInverted__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cPadConfigParser::getAnalogSecond(int index)
+int cPadConfigParser::getAnalogInverted(int index)
 {
-    return C[index].Second;
+    return Analogs[index].Inverted;
 }
 #endif
 
-INCLUDE_ASM("input/input", getBoolGrabFirst__16cPadConfigParseri);
+INCLUDE_ASM("input/input", getBoolGrabButtons__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cPadConfigParser::getBoolGrabFirst(int index)
+int cPadConfigParser::getBoolGrabButtons(int index)
 {
-    return B[index].First;
+    return BoolGrabs[index].Buttons;
 }
 #endif
 
-INCLUDE_ASM("input/input", getBoolGrabSecond__16cPadConfigParseri);
+INCLUDE_ASM("input/input", getBoolGrabOthers__16cPadConfigParseri);
 #ifdef SKIP_ASM
-int cPadConfigParser::getBoolGrabSecond(int index)
+int cPadConfigParser::getBoolGrabOthers(int index)
 {
-    return B[index].Second;
+    return BoolGrabs[index].Others;
 }
 #endif
 
 INCLUDE_ASM("input/input", skipSpace__16cPadConfigParser);
 #ifdef SKIP_ASM
-// Skips the white space at the read position; whether any text is left.
 int cPadConfigParser::skipSpace()
 {
     if (Remaining <= 0) {
@@ -304,9 +298,8 @@ int cPadConfigParser::skipSpace()
 }
 #endif
 
-// The button names the controller settings file uses.
-tPadButtonName kPadButtonNames[47] = {
-    { "NONE", 0xFFFFFFFF }, { "ALL", 0x0 },
+tPadButtonName kPadButtonNames[NUM_PAD_BUTTON_NAMES] = {
+    { "NONE", PAD_NONE }, { "ALL", 0 },
     { "DPAD_UP", PAD_DPAD_UP }, { "DPAD_DOWN", PAD_DPAD_DOWN },
     { "DPAD_RIGHT", PAD_DPAD_RIGHT }, { "DPAD_LEFT", PAD_DPAD_LEFT },
     { "LJOY_UP", PAD_LJOY_UP }, { "LJOY_DOWN", PAD_LJOY_DOWN },
@@ -319,22 +312,22 @@ tPadButtonName kPadButtonNames[47] = {
     { "START", PAD_START }, { "SELECT", PAD_SELECT },
     { "LSHIFT2", PAD_LSHIFT2 }, { "RSHIFT2", PAD_RSHIFT2 },
     { "LSHIFT", PAD_LSHIFT }, { "RSHIFT", PAD_RSHIFT },
-    { "ANALOG_NULL", 0x0 }, { "ANALOG_JOY_L_X", 0x1 },
-    { "ANALOG_JOY_L_POS_X", 0x2 }, { "ANALOG_JOY_L_NEG_X", 0x4 },
-    { "ANALOG_JOY_L_Y", 0x8 }, { "ANALOG_JOY_L_POS_Y", 0x10 },
-    { "ANALOG_JOY_L_NEG_Y", 0x20 }, { "ANALOG_JOY_R_X", 0x40 },
-    { "ANALOG_JOY_R_POS_X", 0x80 }, { "ANALOG_JOY_R_NEG_X", 0x100 },
-    { "ANALOG_JOY_R_Y", 0x200 }, { "ANALOG_JOY_R_POS_Y", 0x400 },
-    { "ANALOG_JOY_R_NEG_Y", 0x800 }, { "ANALOG_PAD_X", 0x1000 },
-    { "ANALOG_PAD_POS_X", 0x2000 }, { "ANALOG_PAD_NEG_X", 0x4000 },
-    { "ANALOG_PAD_Y", 0x8000 }, { "ANALOG_PAD_POS_Y", 0x10000 },
-    { "ANALOG_PAD_NEG_Y", 0x20000 }, { "true", 0x1 },
-    { "false", 0x0 }
+    { "ANALOG_NULL", ANALOG_NULL }, { "ANALOG_JOY_L_X", ANALOG_JOY_L_X },
+    { "ANALOG_JOY_L_POS_X", ANALOG_JOY_L_POS_X }, { "ANALOG_JOY_L_NEG_X", ANALOG_JOY_L_NEG_X },
+    { "ANALOG_JOY_L_Y", ANALOG_JOY_L_Y }, { "ANALOG_JOY_L_POS_Y", ANALOG_JOY_L_POS_Y },
+    { "ANALOG_JOY_L_NEG_Y", ANALOG_JOY_L_NEG_Y }, { "ANALOG_JOY_R_X", ANALOG_JOY_R_X },
+    { "ANALOG_JOY_R_POS_X", ANALOG_JOY_R_POS_X }, { "ANALOG_JOY_R_NEG_X", ANALOG_JOY_R_NEG_X },
+    { "ANALOG_JOY_R_Y", ANALOG_JOY_R_Y }, { "ANALOG_JOY_R_POS_Y", ANALOG_JOY_R_POS_Y },
+    { "ANALOG_JOY_R_NEG_Y", ANALOG_JOY_R_NEG_Y }, { "ANALOG_PAD_X", ANALOG_PAD_X },
+    { "ANALOG_PAD_POS_X", ANALOG_PAD_POS_X }, { "ANALOG_PAD_NEG_X", ANALOG_PAD_NEG_X },
+    { "ANALOG_PAD_Y", ANALOG_PAD_Y }, { "ANALOG_PAD_POS_Y", ANALOG_PAD_POS_Y },
+    { "ANALOG_PAD_NEG_Y", ANALOG_PAD_NEG_Y }, { "true", true },
+    { "false", false }
 };
 
 INCLUDE_ASM("input/input", isAtEnd__16cPadConfigParser);
 #ifdef SKIP_ASM
-// Whether the text is at the end of an entry ("};") or has run out; moves past the "};".
+// Goes past the "};" that ends a list. Text that ran out before counts as not at the end: skipSpace() stops the reader then.
 int cPadConfigParser::isAtEnd()
 {
     if (Remaining <= 0) {
@@ -352,7 +345,6 @@ int cPadConfigParser::isAtEnd()
 
 INCLUDE_ASM("input/input", nextLine__16cPadConfigParser);
 #ifdef SKIP_ASM
-// Moves to the start of the next line; whether any text is left.
 int cPadConfigParser::nextLine()
 {
     if (Remaining <= 0) {
@@ -372,9 +364,9 @@ int cPadConfigParser::nextLine()
 
 INCLUDE_ASM("input/input", getMap__6cInputPUiPiPQ26cInput5tAxis);
 #ifdef SKIP_ASM
-void cInput::getMap(unsigned int* values, int* masks, tAxis* axes)
+void cInput::getMap(unsigned int* buttons, int* masks, tAxis* axes)
 {
-    MEM_copy(values, Values, sizeof(Values));
+    MEM_copy(buttons, Buttons, sizeof(Buttons));
     MEM_copy(masks, Masks, sizeof(Masks));
     MEM_copy(axes, Axes, sizeof(Axes));
 }
@@ -382,19 +374,19 @@ void cInput::getMap(unsigned int* values, int* masks, tAxis* axes)
 
 INCLUDE_ASM("input/input", setMap__6cInputPUiPiPQ26cInput5tAxis);
 #ifdef SKIP_ASM
-void cInput::setMap(unsigned int* values, int* masks, tAxis* axes)
+void cInput::setMap(unsigned int* buttons, int* masks, tAxis* axes)
 {
-    MEM_copy(Values, values, sizeof(Values));
+    MEM_copy(Buttons, buttons, sizeof(Buttons));
     MEM_copy(Masks, masks, sizeof(Masks));
     MEM_copy(Axes, axes, sizeof(Axes));
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A358__6cInputi);
+INCLUDE_ASM("input/input", getShownButtons__6cInputi);
 #ifdef SKIP_ASM
-int cInput::func_0017A358(int index)
+int cInput::getShownButtons(int index)
 {
-    return Unknown1CC[index];
+    return ShownButtons[index];
 }
 #endif
 
@@ -402,7 +394,7 @@ INCLUDE_ASM("input/input", getButtons__6cInputi);
 #ifdef SKIP_ASM
 unsigned int cInput::getButtons(int index)
 {
-    return Values[index];
+    return Buttons[index];
 }
 #endif
 
@@ -418,7 +410,7 @@ INCLUDE_ASM("input/input", clearKey__6cInput);
 #ifdef SKIP_ASM
 void cInput::clearKey()
 {
-    Pad->Unknown2C = 0;
+    Pad->Key = 0;
 }
 #endif
 
@@ -426,7 +418,7 @@ INCLUDE_ASM("input/input", getKey__6cInput);
 #ifdef SKIP_ASM
 int cInput::getKey()
 {
-    return Pad->Unknown2C;
+    return Pad->Key;
 }
 #endif
 

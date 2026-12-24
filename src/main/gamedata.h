@@ -397,6 +397,13 @@ enum tGameMode {
     kGameModeTest = 9
 };
 
+// Descriptive names, after EA's texts for the three entries (kFEHelp_Easy and on).
+enum tDifficulty {
+    kDifficultyEasy = 0,
+    kDifficultyMedium = 1,
+    kDifficultyHard = 2,
+};
+
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.
 // Descriptive name: The race's riders, course and mode.
@@ -424,7 +431,7 @@ public:
     // Descriptive name: The checksum of the roster, taken with this word zero.
     /* 0x334 */ int Checksum; // the checksum of the 0x920 bytes, taken with this word zero
     // Descriptive name: The difficulty chosen for a race, 0 to 2.
-    /* 0x338 */ int Difficulty;
+    /* 0x338 */ int Difficulty; // a tDifficulty
     /* 0x33C */ tRaceLoadMode Modes[15];
     /* 0x918 */ int Unknown918; // an index into Entries, -1 for none
     /* 0x91C */ int Unknown91C;

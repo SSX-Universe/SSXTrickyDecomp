@@ -1283,7 +1283,7 @@ float cRiderMetrix::evLand(int rail, int arg2, int arg3)
             addHUDfx(kHFX_EarnPoints, points, getCurTrickPoints(), 2.5f);
         }
         Totals.TotalPoints += points;
-        int level = func_0019E7A0(points, 0);
+        int level = getScoreColour(points, 0);
         if (level >= 0) {
             Totals.TricksAtLevel[level]++;
         }

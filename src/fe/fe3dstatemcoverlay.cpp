@@ -184,7 +184,7 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C78->addToEnd(widget);
     Unknown2C78->DrawLayer = 6;
     Unknown2C78->setVisible(0);
-    static_cast<cFE3DDialog*>(Unknown2C78)->func_002686C0(225.0f);
+    static_cast<cFE3DDialog*>(Unknown2C78)->placeInMiddle(225.0f);
     position = Unknown2C78->Position;
 
     cFE3DIconText* icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->MenuFont);
@@ -426,7 +426,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         Unknown49C = 1;
         break;
     }
-    case 0: {
+    case kMCFileType_Replay: {
         char* data = static_cast<char*>(gGameData.Unknown36FC);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
@@ -698,7 +698,7 @@ void cFEStateMCOverlay::SetState(int state)
         showDeviceInfo();
         break;
     }
-    case 1:
+    case kMCOverlay_Done:
         startClosingBack();
         finishClosing();
         if (Unknown498) {

@@ -453,3 +453,36 @@ through with a note when the build environment is missing).
 - A node class with two state bases that share member names (`StateSize`, `StateMarker`) needs a `cXState* state = this;`
   local in `writeToReplayFrame`; qualified or direct member writes give a different register layout. A state that holds a
   `t4Vector` is 16-aligned, so it starts at 0x30 after `cControllerNode`.
+
+## Notes on src/ui
+
+What the comments in `src/ui` leave to this file. "First" and "last" are in the order of addresses in retail.
+
+- **Order of the includes** (`ui/overlayman.cpp`, `ui/hudoverlay.cpp`): the type names at the end of retail's `.rodata` are in the
+  reverse order of the classes' declarations, and the includes follow that.
+- **Order of classes and inline functions** (the overlays' headers, `ui/hudoverlay.h`, `ui/replayoverlay.h`): GCC writes the
+  out-of-line copies after the unit's static initialiser, the last one declared first. In `ui/overlayman` retail has them at
+  0x1C0018 to 0x1C01E8. The classes have no interface pragma: with it the destructors and the members that end in a call come at
+  the start of the unit.
+- **Variables**: those with values follow the functions, because GCC names the static initialiser after the first global that a
+  file defines, and retail's is named after a function. Those without values come out in the order of their first declarations.
+  For `ui/overlayman` that is `ui/saveoverlay.h`, `ui/resultsoverlay.h`, `ui/hudoverlay.h`, `ui/popoverlays.h` (0x00338228 to
+  0x0033CA40), which is why it defines `gHUDLayouts`.
+- **`ui/overlaycolours.h` and `ui/overlaydefaults.h`**: 114 of the 137 entries of retail's table of static initialisers
+  (0x0034869C) build the three colours from the same constants, and those of 0xA4 bytes build the record as well. Some files build
+  the record first (0x0017C1D8), some the colours (0x00181908), some only the colours (0x00221428), some only the record
+  (0x001843A8), so the two are separate headers. Include them only in files whose initialiser stores these constants. With
+  `OverlayRed(...)` in place of `= tRGB(...)` the zeros go through a register, unlike retail.
+- **Enums in place of int** (`tResultsAlign`, `tResultsColour`, `eMockupItemType`): retail moves the stores past those of int
+  members around them (`onShow__21cHiScoreRecordOverlayi`, `onShow__20cViewHiScoresOverlayi`).
+- **`formatText` and `usprintf`** return nothing: only then does `cHUDOverlay::drawText` match.
+- **`drawOptionsPage`**: the column is a variable, as retail loads it again for two calls in one block where it shares 135.0f and
+  0.55f. 95.7% with 305.0f in every call.
+- **`drawSaveScreen`**: y, step and x are set again for the second part. Retail keeps both values of each in one register (f24, f26,
+  f25). With a variable for each value: 99.5% (step), 99.6% (y), 96.8% (x).
+- **`ui/replayoverlay`**: `numPlayers` and `findPadPlayer` written in place give 94.5% and 93.1% in the two `onShow`; the rider's
+  variable in `setState` is needed too (98.1% without it).
+- **`cTextBlock`**: `setLineFlags`, `setAlign`, `setCentred` and `setShadow` are in line in retail, which stores through the address
+  of the object. `setCentred` stores `RightAligned` first (`unknownSlot7__18cStartScreenSingle` is 94.4% through `setLineFlags`).
+- **`setColumnText`** with a number: retail has the strings once for every file that includes `ui/resultsoverlay.h`. In the build
+  made of retail's asm they are in the data already, so the bodies are only there with `SKIP_ASM`.

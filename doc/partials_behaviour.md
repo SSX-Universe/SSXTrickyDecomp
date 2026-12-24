@@ -1,7 +1,7 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: b790d822, 102 partials.
+all the same. The PC port runs these versions. State: 99fffdc9, 102 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.

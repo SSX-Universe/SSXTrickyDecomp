@@ -17,37 +17,37 @@ INCLUDE_ASM("sce/libpad/libpad", ps2sdk__scePadGetDmaStr);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E75D8);
 
-INCLUDE_ASM("sce/libpad/libpad", ps2sdk__scePadRead);
+INCLUDE_ASM("sce/libpad/libpad", scePadRead);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E76A8);
+INCLUDE_ASM("sce/libpad/libpad", scePadGetState);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E7720);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E7758);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E77C0);
+INCLUDE_ASM("sce/libpad/libpad", scePadGetReqState);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E7810);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7848);
+INCLUDE_ASM("sce/libpad/libpad", scePadInfoAct);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E7968);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7A88);
+INCLUDE_ASM("sce/libpad/libpad", scePadInfoMode);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7BC0);
+INCLUDE_ASM("sce/libpad/libpad", scePadSetMainMode);
 
-INCLUDE_ASM("sce/libpad/libpad", ps2sdk__sceDoSomething);
+INCLUDE_ASM("sce/libpad/libpad", scePadSetActDirect);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7D30);
+INCLUDE_ASM("sce/libpad/libpad", scePadSetActAlign);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E7E08);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E7EC0);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7F70);
+INCLUDE_ASM("sce/libpad/libpad", scePadInfoPressMode);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7FD0);
+INCLUDE_ASM("sce/libpad/libpad", scePadEnterPressMode);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E8028);
 

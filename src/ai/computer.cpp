@@ -52,7 +52,7 @@ void cComputer::Init()
     mIsSpinTrick = 0;
     Unknown880 = 0;
     mIsNaturalAir = 0;
-    Unknown41C = tUnknown41C_0;
+    Driver = kDriver_Computer;
     mSpinAxis = 0.0f;
     mFlipAxis = 0.0f;
     mGrabID = 26;
@@ -80,7 +80,7 @@ INCLUDE_ASM("ai/computer", getSkill__9cComputer);
 #ifdef SKIP_ASM
 float cComputer::getSkill()
 {
-    if (!gGameData.Roster.Difficulty) {
+    if (gGameData.Roster.Difficulty == kDifficultyEasy) {
         return 0.0f;
     }
     if (mAccuracy != 1.0f) {
@@ -180,8 +180,8 @@ void cComputer::getPrewindCmd(tComputerInput* input)
     int mask = 0;
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 50.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 25) {
-            if (mask & 0x2000000) {
+        if (events[i]->Type == PE_Jump) {
+            if (mask & (1 << PE_Jump)) {
                 if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 138.88889f) {
                     input->Air.Unknown3 = 1;
                 }
@@ -341,7 +341,7 @@ int cComputer::checkForRail()
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 0.0f,
                                                      &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 27) {
+        if (events[i]->Type == PE_Railslide) {
             return 1;
         }
     }
@@ -357,7 +357,7 @@ bool cComputer::checkForJumpEvent(float* angle, int* passed, int* left, int* rig
     int mask = 0;
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 300.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 25) {
+        if (events[i]->Type == PE_Jump) {
             int arg = events[i]->Arg;
             *angle = (arg >> 2) * 27.777777f;
             *left = (arg >> 1) & 1;
@@ -378,7 +378,7 @@ bool cComputer::checkForSpeedZone(float* angle, int* passed)
     int mask = 0;
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 600.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
-        if (events[i]->Type == 26) {
+        if (events[i]->Type == PE_SpeedZone) {
             *angle = events[i]->Arg * 27.777777f;
             *passed = PathParam >= events[i]->ParamStart;
             return true;
@@ -409,12 +409,12 @@ bool cComputer::checkForPunching(int* value)
                 if (PissedOff && PissedAIIndex == i) {
                     // Retail has the empty case 0: without it the test for values below 1 is gone.
                     switch (PissedOffType) {
-                    case 0:
+                    case kAnger_Low:
                         break;
-                    case 1:
+                    case kAnger_Medium:
                         busy = true;
                         break;
-                    case 2:
+                    case kAnger_High:
                         busy = true;
                         break;
                     }
@@ -476,14 +476,14 @@ bool cComputer::checkForAttack(int index)
     bool ret = false;
     if (PissedOff && PissedAIIndex == index) {
         switch (PissedOffType) {
-        case 0:
+        case kAnger_Low:
             break;
-        case 1:
+        case kAnger_Medium:
             if (Unknown128 == 0) {
                 ret = true;
             }
             break;
-        case 2:
+        case kAnger_High:
             ret = true;
             break;
         }
@@ -735,10 +735,10 @@ void cComputer::initSkill()
         Unknown874 *= scale;
         BaseAccuracy *= scale;
     } else if (roster->Mode == kGameModePracticeRace) {
-        if (roster->Difficulty == 0) {
+        if (roster->Difficulty == kDifficultyEasy) {
             Unknown874 = 0.27413622f;
             BaseAccuracy = 0.6069216f;
-        } else if (roster->Difficulty == 1) {
+        } else if (roster->Difficulty == kDifficultyMedium) {
             Unknown874 = 0.65664715f;
             BaseAccuracy = 0.87232536f;
         } else {

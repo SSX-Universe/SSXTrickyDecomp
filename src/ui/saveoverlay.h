@@ -18,6 +18,13 @@
 #include "render/bxps2tex.h"
 #include "ai/trickinfo.h"
 
+// Descriptive names: how far saving from an overlay is (cSaveOverlay::SaveState).
+enum tSaveState {
+    SAVE_NONE,
+    SAVE_ASKED,  // the question whether to save is on screen
+    SAVE_RUNNING // the memory card manager runs
+};
+
 // Size 0x438 without the backdrop. Overrides of cMCOverlayManager slots 2, 13, 15, 16, 17, 23, 26 and 47-53.
 class cSaveOverlay : public cMCOverlayManager, public virtual cBackdropOverlay {
 public:
@@ -26,17 +33,18 @@ public:
     // Descriptive name: sets the title's text.
     void setTitleText(int value) { TitleText = value; }
     // Descriptive name: Tells whether the memory card manager is running for the overlay.
-    bool isManagerActive() { return Unknown430 == 2; }
+    bool isManagerActive() { return SaveState == SAVE_RUNNING; }
     // The buttons pressed on the last pad that was read; clears its Unknown2C.
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput()
     {
-        int pressed = gOverlayInputPad->Unknown10 & ~gOverlayInputPad->Unknown0C;
-        gOverlayInputPad->Unknown2C = 0;
+        int pressed = gOverlayInputPad->Buttons & ~gOverlayInputPad->LastButtons;
+        gOverlayInputPad->Key = 0;
         return pressed;
     }
-    // Descriptive name: Draws the text in a box with a yes and a no.
-    virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag);
+    // Descriptive name: draws a question in a box with its two answers.
+    virtual void drawQuestion(const unsigned short* title, const unsigned short* yes, const unsigned short* no,
+                              int flag);
     // Descriptive name: Draws the text in a box.
     virtual void drawMessage(const unsigned short* text);
     // Descriptive name: Draws the save screen.
@@ -58,12 +66,13 @@ public:
     // Descriptive name: called when the player gives up; the save overlay plays the back sound.
     virtual void onCancel();
     // Descriptive name: Draws a filled rectangle.
-    void drawRect(const tARGB& colour, float x, float y, float width, float height); // draws a rectangle
+    void drawRect(const tARGB& colour, float x, float y, float width, float height);
 
     /* 0x42C */ // pointer to the virtual base cBackdropOverlay
-    /* 0x430 */ int Unknown430; // 1 when the dialogue asks to save, 2 while the memory card screen runs
+    // Descriptive name: a tSaveState.
+    /* 0x430 */ int SaveState;
     // Descriptive name: The text id of the title.
-    /* 0x434 */ int TitleText; // 0x1C2 after construction
+    /* 0x434 */ int TitleText;
 };
 
 // Descriptive name: Four texts of the pause menu's options page.

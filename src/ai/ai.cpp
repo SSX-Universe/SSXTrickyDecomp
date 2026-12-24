@@ -104,17 +104,17 @@ int cAI::checkSkip()
     for (int i = 0; i < cAppMan::TheAppMan->Pads->NumPads; i++) {
         if (isPadInUse(i) && cAppMan::TheAppMan->Pads->getKey(i)) {
             cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(i);
-            int buttons = pad->Unknown10 & ~pad->Unknown0C;
-            pad->Unknown2C = 0;
+            int buttons = pad->Buttons & ~pad->LastButtons;
+            pad->Key = 0;
             if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
                 if (buttons & (PAD_CIRCLE | PAD_START)) {
                     pressed = 1;
-                    pad->Unknown0C |= pad->Unknown10 & (PAD_CIRCLE | PAD_START);
+                    pad->LastButtons |= pad->Buttons & (PAD_CIRCLE | PAD_START);
                 }
             } else {
                 if (buttons & (PAD_START | PAD_X)) {
                     pressed = 1;
-                    pad->Unknown0C |= pad->Unknown10 & (PAD_START | PAD_X);
+                    pad->LastButtons |= pad->Buttons & (PAD_START | PAD_X);
                 }
             }
             break;
@@ -383,7 +383,7 @@ void cAI::rankRiders(int place)
             }
         }
         for (i = 0; i < NumberOfRidersAllocated; i++) {
-            if (Boarders[i]->Unknown41C == tUnknown41C_1) {
+            if (Boarders[i]->Driver == kDriver_Player) {
                 players[count++] = i;
             }
         }
@@ -1202,10 +1202,10 @@ void cAI::updateEyesView()
     }
     for (int i = 0; i < NumberOfPlayersAllocated; i++) {
         cPlayer* player = Players[i];
-        if (UnknownE4[i] && player->Input->isExact(31)) {
+        if (UnknownE4[i] && player->Input->isExact(kIS_CameraReverse)) {
             player->getViewCamera()->setEyesView(1);
         } else {
-            UnknownE4[i] = player->Input->isExactPressed(31);
+            UnknownE4[i] = player->Input->isExactPressed(kIS_CameraReverse);
             player->getViewCamera()->setEyesView(0);
         }
     }
@@ -1367,7 +1367,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     switch (gGameData.getRoster()->Mode) {
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        if (getShowoffMedal(rider->RiderMetrix.Totals.TotalPoints, gGameData.Roster.Course) == 3) {
+        if (getShowoffMedal(rider->RiderMetrix.Totals.TotalPoints, gGameData.Roster.Course) == kMedalNone) {
             Unknown0C = kRaceLoadMode4;
         } else {
             Unknown0C = kRaceLoadMode3;

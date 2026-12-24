@@ -8,8 +8,7 @@
 struct tPatchCacheRef;
 class cPS2GraphicsMan;
 
-// A patch of the course (SSX 3's name; the member names with a prefix are SSX 3's too). ai/airefman.h's tAIUnknownRef1C0
-// is the same record. Size 0x1C0.
+// A patch of the course. ai/airefman.h's tAIUnknownRef1C0 is the same record.
 struct tPatchRecord {
     /* 0x000 */ float m_fMapScale[4]; // its part of the light map: the start (0, 1) and the size (2)
     /* 0x010 */ char Unknown010[0x140]; // the VIF data the patch programs run on starts at 0
@@ -22,7 +21,7 @@ struct tPatchRecord {
     /* 0x1B8 */ char Unknown1B8[8];
 };
 
-// The patch manager's interface (SSX 3 name). Only a vtable pointer; every virtual is pure.
+// The patch manager's interface.
 class cBezierMan {
 public:
     virtual ~cBezierMan() {}
@@ -46,13 +45,13 @@ public:
                                int index) = 0;
 };
 
-// What AddPatch reads from its third argument: a cache index and a second one that is negative when unused.
+// The textures AddPatch draws a patch with.
 struct tPatchCacheRef {
-    /* 0x0 */ int Index;
-    /* 0x4 */ int Second;
+    /* 0x0 */ int Texture;
+    /* 0x4 */ int LightMap; // -1 for none
 };
 
-// An entry of the queue at 0x30 (QueueProjectiveTexture's arguments).
+// What QueueProjectiveTexture was given.
 struct tQueuedEntry {
     /* 0x00 */ t4Vector Vector;
     /* 0x10 */ t4Matrix First;
@@ -72,10 +71,10 @@ enum ePatchList {
 // One 0x18-byte entry of the patch pool; the lists run through Next.
 struct tPatchEntry {
     /* 0x00 */ ePatchList Type;
-    /* 0x04 */ int Flag; // 3 if AddPatch's flag was set
+    /* 0x04 */ int FirstProgram; // 3 if AddPatch's flag was set, else 0: which programs draw it
     /* 0x08 */ unsigned char Lod[4];
-    /* 0x0C */ short Cache;
-    /* 0x0E */ short Cache2;
+    /* 0x0C */ short Texture;
+    /* 0x0E */ short LightMap; // its texture, or -1
     /* 0x10 */ tPatchRecord* Patch;
     /* 0x14 */ tPatchEntry* Next;
 };
@@ -84,7 +83,7 @@ struct tPatchEntry {
 struct tPatchList {
     /* 0x0 */ int NumPatches;
     /* 0x4 */ tPatchEntry* Patches;
-    /* 0x8 */ int Command; // the draw state manager's: it calls one of the constants chains
+    /* 0x8 */ int Shader; // eVu1Shader
     /* 0xC */ const unsigned int* Programs; // the VU1 addresses its passes start
 };
 
@@ -92,10 +91,10 @@ struct tPatchList {
 class cPS2BezierMan : public cBezierMan {
 public:
     // The programs' constants for each kind of patch.
-    unsigned int func_001DB8B0() { return Unknown534[0]; }
-    unsigned int func_001DB8A8() { return Unknown534[1]; }
-    unsigned int func_001DB8A0() { return Unknown534[2]; }
-    unsigned int func_001DB898() { return Unknown534[3]; }
+    unsigned int get4x4Table() { return Tables[0]; } // the addresses of the programs' constants, one for each ePatchList
+    unsigned int get6x6Table() { return Tables[1]; }
+    unsigned int get8x8Table() { return Tables[2]; }
+    unsigned int getMixedTable() { return Tables[3]; }
 
     cPS2BezierMan();
     virtual ~cPS2BezierMan();
@@ -140,11 +139,11 @@ public:
     /* 0x01C */ bool mLightMapsEnabled;
     /* 0x020 */ bool mShadowsEnabled;
     /* 0x024 */ int mLmapStart;
-    /* 0x028 */ float Unknown28;
+    /* 0x028 */ float LightMapSize; // how many texels of a light map a patch has on each side
     /* 0x02C */ int mNumQueued; // the entries at 0x30, 0xA0 bytes each
     /* 0x030 */ tQueuedEntry mQueued[8];
-    /* 0x530 */ void* Unknown530;
-    /* 0x534 */ unsigned int Unknown534[4]; // the constants chains the draw state manager calls (EE addresses)
+    /* 0x530 */ void* TableMemory; // holds the tables
+    /* 0x534 */ unsigned int Tables[4]; // the constants chains the draw state manager calls (EE addresses)
     /* 0x544 */ tPatchEntry* mPatchPool; // 0xC000 bytes
     /* 0x548 */ int mNumPatches;
     /* 0x54C */ int mNum4x4Patches;

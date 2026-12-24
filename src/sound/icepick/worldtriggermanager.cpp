@@ -1197,20 +1197,20 @@ void cWorldTriggerManager::LoadChantBanks(const char* path)
                 sprintf(key, "MAC%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
-                    sprintf(ChantBank[3][i], "%s", value);
+                    sprintf(ChantBank[RIDER_MAC][i], "%s", value);
                     break;
                 }
-                READ_CHANT_BANK("MOBY%d", 4);
-                READ_CHANT_BANK("ELISE%d", 7);
-                READ_CHANT_BANK("KAORI%d", 1);
-                READ_CHANT_BANK("JP%d", 6);
-                READ_CHANT_BANK("ZOE%d", 5);
-                READ_CHANT_BANK("LUTHER%d", 2);
-                READ_CHANT_BANK("EDDIE%d", 0);
-                READ_CHANT_BANK("BRODI%d", 10);
-                READ_CHANT_BANK("PSYMON%d", 8);
-                READ_CHANT_BANK("MARISOL%d", 11);
-                READ_CHANT_BANK("SEEIAH%d", 9);
+                READ_CHANT_BANK("MOBY%d", RIDER_MOBY);
+                READ_CHANT_BANK("ELISE%d", RIDER_ELISE);
+                READ_CHANT_BANK("KAORI%d", RIDER_KAORI);
+                READ_CHANT_BANK("JP%d", RIDER_JP);
+                READ_CHANT_BANK("ZOE%d", RIDER_ZOE);
+                READ_CHANT_BANK("LUTHER%d", RIDER_LUTHER);
+                READ_CHANT_BANK("EDDIE%d", RIDER_EDDIE);
+                READ_CHANT_BANK("BRODI%d", RIDER_BRODI);
+                READ_CHANT_BANK("PSYMON%d", RIDER_PSYMON);
+                READ_CHANT_BANK("MARISOL%d", RIDER_MARISOL);
+                READ_CHANT_BANK("SEEIAH%d", RIDER_SEEIAH);
                 READ_CHANT_BANK("GENERAL%d", GENERAL_CHANTS);
             }
         }

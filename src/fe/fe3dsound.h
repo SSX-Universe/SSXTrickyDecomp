@@ -3,6 +3,97 @@
 
 #include "sound/bxaudio.h"
 
+// Descriptive names, after the screen or the entry that says each one: the announcer's lines in the menus, in kFrontEndLines'
+// order. The numbers left out have no known meaning.
+enum tFrontEndLineId {
+    kFELine_None = -1,
+    kFELine_Title = 0,
+    kFELine_StartGame = 1,
+    kFELine_DVDContent = 2,
+    kFELine_SelectMode = 3,
+    kFELine_SingleEvent = 4,
+    kFELine_WorldCircuit = 5,
+    kFELine_Practice = 6,
+    kFELine_SelectEvent = 7,
+    kFELine_Race = 8,
+    kFELine_ShowOff = 9,
+    kFELine_FreeRide = 10,
+    kFELine_TrickTutorial = 11,
+    kFELine_TimeChallenge = 12,
+    kFELine_SelectNumPlayers = 13,
+    kFELine_OnePlayer = 14,
+    kFELine_TwoPlayers = 15,
+    kFELine_SelectCharacter = 16,
+    kFELine_Mac = 17,
+    kFELine_Moby = 18,
+    kFELine_Kaori = 19,
+    kFELine_Luther = 20,
+    kFELine_Eddie = 21,
+    kFELine_JP = 22,
+    kFELine_Marisol = 23,
+    kFELine_Elise = 24,
+    kFELine_Zoe = 25,
+    kFELine_Psymon = 26,
+    kFELine_Seeiah = 27,
+    kFELine_Brodi = 28,
+    kFELine_ModifyCharacter = 29,
+    kFELine_Outfit = 30,
+    kFELine_Board = 31,
+    kFELine_RiderProfile = 32,
+    kFELine_TrickBook = 34,
+    kFELine_UserName = 35,
+    kFELine_Options = 36,
+    kFELine_GameOptions = 37,
+    kFELine_SoundOptions = 38,
+    kFELine_ControllerOptions = 39,
+    kFELine_Credits = 41,
+    kFELine_SelectDifficulty = 43,
+    kFELine_Easy = 44,
+    kFELine_Medium = 45,
+    kFELine_Hard = 46,
+    kFELine_SelectVenue = 47,
+    kFELine_Garibaldi = 48,
+    kFELine_Snowdream = 49,
+    kFELine_ElysiumAlps = 50,
+    kFELine_Mesablanca = 51,
+    kFELine_MerquryCity = 52,
+    kFELine_TokyoMegaplex = 53,
+    kFELine_AlohaIceJam = 54,
+    kFELine_Alaska = 55,
+    kFELine_Untracked = 56,
+    kFELine_Pipedream = 57,
+    kFELine_DVDSSX = 58,
+    kFELine_DVDTracks = 59,
+    kFELine_DVDTricks = 60,
+    kFELine_DVDCharacters = 61,
+    kFELine_DVDVoices = 62,
+    kFELine_DVDMusic = 63,
+    kFELine_DVDAudio = 64,
+    kFELine_DVDJukebox = 65,
+    kFELine_DVDDemos = 66,
+    kFELine_VoiceMac = 67,
+    kFELine_VoiceMoby = 68,
+    kFELine_VoiceLuther = 70,
+    kFELine_VoiceEddie = 71,
+    kFELine_VoiceMarisol = 73,
+    kFELine_VoiceElise = 74,
+    kFELine_VoiceZoe = 75,
+    kFELine_VoicePsymon = 76,
+    kFELine_VoiceSeeiah = 77,
+    kFELine_VoiceBrodi = 78,
+};
+
+// Descriptive names: the sounds the options screen plays for its entries. 0 to 15 are the widgets' own (Sounds).
+enum tFrontEndSound {
+    kFESound_SpeakerMode = 16,
+    kFESound_SoundPreset = 17,
+    kFESound_MasterVolume = 18,
+    kFESound_MCSpeechVolume = 19,
+    kFESound_CharacterSpeechVolume = 21,
+    kFESound_SFXVolume = 22,
+    kFESound_ArcadeSFX = 23,
+};
+
 // RTTI at 0x2711E8 and 0x271260. Both vtables have 55 slots.
 class cFE3DSoundBase {
 public:
@@ -28,14 +119,14 @@ public:
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech() {} // slot 11
     virtual void func_00271460(int value) {} // slot 12
-    // Descriptive name: the sound of leaving the title screen..
+    // Descriptive name: the sound of leaving the title screen.
     virtual void playTitleTransition(int value) {} // slot 13
-    // Descriptive name: the sound of moving to the character screens..
+    // Descriptive name: the sound of moving to the character screens.
     virtual void playCharacterTransition(int value) {} // slot 14
     virtual void func_00271448(int value) {} // slot 15
-    // Descriptive name: the sound of moving to the DVD content..
+    // Descriptive name: the sound of moving to the DVD content.
     virtual void playDVDContentTransition() {} // slot 16
-    // Descriptive name: fades out the sound of a move through the front end..
+    // Descriptive name: fades out the sound of a move through the front end.
     virtual void stopTransitionSound() {} // slot 17
     // Descriptive name: resumes the music with the title screen's part.
     virtual void playTitleMusic() {} // slot 18
@@ -106,9 +197,9 @@ public:
     virtual float getSFXVolume() { return 0.0f; } // slot 51
     // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
     virtual void setSFXVolume(float value) {} // slot 52
-    // Descriptive name: whether the arcade sounds are on..
+    // Descriptive name: whether the arcade sounds are on.
     virtual int getArcadeSFX() { return 0; } // slot 53
-    // Descriptive name: turns the arcade sounds on or off..
+    // Descriptive name: turns the arcade sounds on or off.
     virtual void setArcadeSFX(int value) {} // slot 54
 };
 
@@ -137,14 +228,14 @@ public:
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech(); // slot 11
     virtual void func_00271460(int value); // slot 12
-    // Descriptive name: the sound of leaving the title screen..
+    // Descriptive name: the sound of leaving the title screen.
     virtual void playTitleTransition(int value); // slot 13
-    // Descriptive name: the sound of moving to the character screens..
+    // Descriptive name: the sound of moving to the character screens.
     virtual void playCharacterTransition(int value); // slot 14
     virtual void func_00271448(int value); // slot 15
-    // Descriptive name: the sound of moving to the DVD content..
+    // Descriptive name: the sound of moving to the DVD content.
     virtual void playDVDContentTransition(); // slot 16
-    // Descriptive name: fades out the sound of a move through the front end..
+    // Descriptive name: fades out the sound of a move through the front end.
     virtual void stopTransitionSound(); // slot 17
     // Descriptive name: resumes the music with the title screen's part.
     virtual void playTitleMusic(); // slot 18
@@ -215,9 +306,9 @@ public:
     virtual float getSFXVolume(); // slot 51
     // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
     virtual void setSFXVolume(float value); // slot 52
-    // Descriptive name: whether the arcade sounds are on..
+    // Descriptive name: whether the arcade sounds are on.
     virtual int getArcadeSFX(); // slot 53
-    // Descriptive name: turns the arcade sounds on or off..
+    // Descriptive name: turns the arcade sounds on or off.
     virtual void setArcadeSFX(int value); // slot 54
 
     /* 0x04 */ int Unknown04;

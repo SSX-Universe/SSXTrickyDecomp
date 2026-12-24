@@ -1,12 +1,9 @@
 #ifndef UI_RESULTSOVERLAY_H
 #define UI_RESULTSOVERLAY_H
 
-// The results screen of the unit `ui/overlayman` (RTTI name cResultsOverlay: the string "15cResultsOverlay" in the
-// type-info function at 0x1BFD70, which follows its destructor at 0x1BFC70; the destructor has an in-charge flag, so
-// cBackdropOverlay is a virtual base). Its inline members format and read the text and number
-// tables the results screens fill in (gResultsText and gResultsHeadings are 16-bit text, 0x80 bytes per entry, the first in
-// groups of 16; gResultsTitle is one more text; the others are number tables). Retail has out-of-line copies of them in
-// the unit, in the reverse of the declaration order.
+// The base of the results screens, with the tables of texts, places and colours that they fill in and that renderFront
+// draws: gResultsText by column and row, gResultsHeadings by column, and gResultsTitle.
+// Keep the order of the variables and of the inline functions (doc/decomp_workflow.md).
 
 #include "main/memcard.h"
 #include "main/gamedata.h"
@@ -17,8 +14,7 @@
 // The classes derived from cResultsOverlay keep their data first (the virtual base cBackdropOverlay follows it, so
 // the object starts with the pointer to it) and have no vtable of their own: they override slots of cScreenOverlay.
 
-// The results screens' variables, which ui/overlayman.cpp defines. GCC writes those without a value in the order of their
-// first declarations, so this is retail's order (0x00338240 to 0x0033CA40).
+// The results screens' variables, which ui/overlayman.cpp defines.
 // Descriptive name: The text for several things unlocked, for each kind.
 extern const unsigned short* gUnlockedTextsPlural[10];
 // Descriptive name: The text for one thing unlocked, for each kind.
@@ -31,9 +27,12 @@ enum { NAME_ENTRY_ROWS = 3, NAME_ENTRY_COLUMNS = 14 };
 extern char gNameEntryCharacters[NAME_ENTRY_ROWS][NAME_ENTRY_COLUMNS];
 // Descriptive name: a rider's line of the results. Size 0x78.
 struct tResultsRider {
-    /* 0x00 */ int Unknown00; // the player slot
-    /* 0x04 */ int Unknown04; // the first text group (column)
-    /* 0x08 */ char Unknown08[0x6E]; // a trick's name, from gGenTrickName
+    // Descriptive name: the player's slot.
+    /* 0x00 */ int Slot;
+    // Descriptive name: the first column with the rider's figures.
+    /* 0x04 */ int Column;
+    // Descriptive name: the name of the rider's best trick.
+    /* 0x08 */ char TrickName[0x6E];
 };
 // Descriptive name: The four riders the results screens show.
 extern tResultsRider gResultsRiders[4];
@@ -41,8 +40,7 @@ extern tResultsRider gResultsRiders[4];
 extern const unsigned short* gRaceResultsTitles[3];
 // Descriptive name: The formats of the titles of the lists of records.
 extern const unsigned short* gHiScoreTitles[3];
-// Descriptive names: where a column of the results puts its text (renderFront of cResultsOverlay). An enum and not an
-// int: retail moves the stores of these past the ones around them, which onShow__21cHiScoreRecordOverlayi shows.
+// Descriptive names: where a column of the results puts its text (renderFront of cResultsOverlay).
 enum tResultsAlign {
     kResultsAlignLeft = 0,
     kResultsAlignCentre = 1,
@@ -50,8 +48,8 @@ enum tResultsAlign {
 };
 // Descriptive name: The alignment of each results column.
 extern tResultsAlign gResultsColumnAlign[8];
-// Descriptive names, from the colours renderFront of cResultsOverlay draws them in. The higher of a cell's row and column
-// counts. An enum and not an int: in onShow__20cViewHiScoresOverlayi the stores don't stop a load of an int.
+// Descriptive names, from the colours renderFront of cResultsOverlay draws them in. The higher of a
+// cell's row and column counts.
 enum tResultsColour {
     kResultsColourNone = -1, // white, like kResultsColourWhite
     kResultsColourYellow = 0,
@@ -75,9 +73,19 @@ extern unsigned short gResultsHeadings[8][64];
 // Descriptive name: The title of the results screen.
 extern unsigned short gResultsTitle[64];
 
+// Descriptive names: the lines of the menu below the results (tResultsEntry::Id).
+enum tResultsOption {
+    RESULTS_CONTINUE,
+    RESULTS_REPLAY,
+    RESULTS_RESTART,
+    RESULTS_QUIT,
+    RESULTS_HI_SCORES,
+    RESULTS_RESTART_NOW // no menu has this line
+};
+
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
-    // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
+    // Descriptive name: fills in the line.
     void Set(int value, const unsigned short* text)
     {
         Id = value;
@@ -128,7 +136,6 @@ public:
     /* 0x4C */ int FirstHeadingRight;
     // Descriptive name: whether the third heading is drawn smaller.
     /* 0x50 */ bool SmallThirdHeading;
-    // Inline members, declared in the reverse of their retail address order.
     // Descriptive name: returns the height of a row of the results.
     float getRowHeight(int index) const { return gResultsRowPositions[index + 1] - gResultsRowPositions[index]; }
     // Descriptive name: sets the height of a row of the results, by the place of the next one.
@@ -138,9 +145,15 @@ public:
     // Descriptive name: Sets the x position of a column.
     void setColumnX(int index, float value) { gResultsColumnPositions[index] = value; }
     // Descriptive name: Returns the distance from a column to the next one.
-    float getColumnWidth(int index) const { return gResultsColumnPositions[index + 1] - gResultsColumnPositions[index]; }
+    float getColumnWidth(int index) const
+    {
+        return gResultsColumnPositions[index + 1] - gResultsColumnPositions[index];
+    }
     // Descriptive name: Sets the width of a column by placing the next one.
-    void setColumnWidth(int index, float delta) { gResultsColumnPositions[index + 1] = gResultsColumnPositions[index] + delta; }
+    void setColumnWidth(int index, float delta)
+    {
+        gResultsColumnPositions[index + 1] = gResultsColumnPositions[index] + delta;
+    }
     // Descriptive name: Returns the alignment of a column.
     tResultsAlign getColumnAlign(int index) const { return gResultsColumnAlign[index]; }
     // Descriptive name: Sets the alignment of a column.
@@ -172,9 +185,7 @@ public:
     {
         copyText(gResultsText[group][index], text);
     }
-    // These four format a number into a text of the table. Retail has their strings once for every file that includes the
-    // header (ui/hudoverlay and sound/ssxSpeech too). In the build made of retail's asm those copies are in the data
-    // already, so the bodies are left out there.
+    // These four format a number into a text of the table.
 #ifdef SKIP_ASM
     // Descriptive name: Writes a number into a cell of the results table.
     void setColumnText(int group, int index, int value)
@@ -247,7 +258,8 @@ public:
     int setShowoffStats(tResultsRider* rider);
     // Descriptive name: writes a rider's figures in a freeride, returns the number of columns.
     int setFreerideStats(tResultsRider* rider, int line);
-    void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
+    // Descriptive name: writes the title and the name of a rider's best trick; align is 0 for left, 2 for right.
+    void drawBestTrick(tResultsRider* rider, float x, float y, float width, float height, int align);
     // Descriptive name: the results page of a freeride.
     void setupFreerideResults();
     // Descriptive name: the results page of a lesson.
@@ -256,20 +268,29 @@ public:
     void setMedalText();
 
     /* 0x00 */ // pointers to the virtual bases cResultsOverlay and cSaveOverlay
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10; // the number of lines the menu has once it can be used
+    // Descriptive name: whether the last race of the world circuit is done.
+    /* 0x08 */ int CircuitRacesDone;
+    // Descriptive name: whether the last showoff of the world circuit is done.
+    /* 0x0C */ int CircuitShowoffsDone;
+    // Descriptive name: the number of lines the menu has once it can be used.
+    /* 0x10 */ int NumUsableEntries;
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ unsigned short Unknown20[0x50];
+    // Descriptive name: the medal won, 0 for gold to 2 for bronze, 3 for none.
+    /* 0x1C */ int Medal;
+    // Descriptive name: the text below the table.
+    /* 0x20 */ unsigned short Message[0x50];
     /* 0xC0 */ int UnknownC0;
-    /* 0xC4 */ int UnknownC4;
-    /* 0xC8 */ bool UnknownC8;
+    // Descriptive name: whether the first three rows have a medal beside them.
+    /* 0xC4 */ int ShowsMedalList;
+    // Descriptive name: whether the results are a showoff's.
+    /* 0xC8 */ bool IsShowoff;
     /* 0xCC */ int UnknownCC;
-    /* 0xD0 */ int UnknownD0[4];
+    // Descriptive name: the slots of the players with the most points.
+    /* 0xD0 */ int Winners[4];
     /* 0xE0 */ char UnknownE0[8];
-    /* 0xE8 */ int UnknownE8; // the number of entries of UnknownD0
+    // Descriptive name: how many players have the most points, 0 if all of them do.
+    /* 0xE8 */ int NumWinners;
     /* 0xEC */ char UnknownEC[0x20];
 };
 
@@ -359,14 +380,22 @@ public:
     // Descriptive name: the page before a timed race.
     void setupNextTimedRace();
 
-    /* 0x054 */ unsigned short Unknown054[0x60];
-    /* 0x114 */ const unsigned short* Unknown114;
-    /* 0x118 */ unsigned short Unknown118[3][32];
-    /* 0x1D8 */ bool Unknown1D8;
-    /* 0x1DC */ float Unknown1DC;
-    /* 0x1E0 */ unsigned short Unknown1E0[20];
-    /* 0x208 */ unsigned short Unknown208[20];
-    /* 0x230 */ unsigned short Unknown230[20];
+    // Descriptive name: the text with the most points on the course so far.
+    /* 0x054 */ unsigned short PointsToBeat[0x60];
+    // Descriptive name: the text that says what to do in the race.
+    /* 0x114 */ const unsigned short* Goal;
+    // Descriptive name: the texts with the points for each medal.
+    /* 0x118 */ unsigned short MedalPoints[3][32];
+    // Descriptive name: whether the medals and their points are shown.
+    /* 0x1D8 */ bool ShowsMedals;
+    // Descriptive name: the x of the three pictures that explain the multipliers.
+    /* 0x1DC */ float LegendX;
+    // Descriptive name: the best time on the course as text.
+    /* 0x1E0 */ unsigned short TimeToBeat[20];
+    // Descriptive name: the name of the player with the best time.
+    /* 0x208 */ unsigned short RecordPlayer[20];
+    // Descriptive name: the name of the rider the best time was made with.
+    /* 0x230 */ unsigned short RecordRider[20];
 };
 
 // Size 0x39C.

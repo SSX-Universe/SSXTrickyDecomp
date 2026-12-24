@@ -28,8 +28,6 @@ struct tOverlayRecord {
 // Descriptive name: Draws an overlay picture at a size.
 void drawPictureSized(void* record, float x, float y, float width, float height, int flags);
 
-// Draws a record at a place, scaled. Retail has a copy in every file that calls it: GCC doesn't inline a function that ends in
-// a call.
 // Descriptive name: draws a picture record at a place, scaled.
 inline void drawPictureScaled(void* record, float a, float b, int arg, float c, float d)
 {

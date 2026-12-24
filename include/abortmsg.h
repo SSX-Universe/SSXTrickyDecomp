@@ -12,6 +12,8 @@ void resetAbortHandler();
 // Descriptive name: sets the message to report instead of the caller's.
 void setAbortMessage(const char* message);
 extern void (*REALabortmessage)(const char* format, ...); // the abort message handler (systemvars.cpp)
+extern const char* REALabortfilename; // the source file to report, or 0
+extern int REALabortlinenum;          // and its line
 }
 
 #endif /* ABORTMSG_H */

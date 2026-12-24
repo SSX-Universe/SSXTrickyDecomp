@@ -2,8 +2,7 @@
 
 INCLUDE_ASM("fe/flagindex", getFlagIndex__Fi);
 #ifdef SKIP_ASM
-// The number of a flag: 0 for no flag, then one more than its bit.
-// Descriptive name: Turns a value with one flag set into the flag's number, counted from 1.
+// Descriptive name: Turns a value with one flag set into the flag's number, counted from 1. No flag gives 0.
 int getFlagIndex(int flag)
 {
     if (flag == 0) {

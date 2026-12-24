@@ -44,23 +44,15 @@
 #include "video/videostreamman.h"
 #include "render/2drender.h"
 #include "object/lensfx.h"
+#include "render/lightman.h"
+#include "world/coursedata.h"
+#include "fe/fe3dscenelist.h"
+#include "fe/fe3dinput.h"
 #include "util/loadstep.h"
-
-
-void clearLightMats(tLightMats* mats);
-
-void readPad(tFE3DUnknown74* record);
-void func_0026CF28(tFE3DUnknown74* record, int value);
-void loadCourse(cCourseData* object, int course);
-void freeCourse(cCourseData* object, int flag);
 #endif
 
 
 void showCharactersAround(void* module, int a, int b, int c);
-void signalInstance(cFE3DThing* thing, int index, float value);
-cListNode* findByHashName(cList* list, unsigned int hash);
-int isPadConnected(tFE3DUnknown74* record);
-void restartScript(const char* name);
 
 INCLUDE_RODATA("fe/fe3dscene", D_003A86B0);
 
@@ -192,7 +184,7 @@ INCLUDE_ASM("fe/fe3dscene", sayCustomBodyLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayCustomBodyLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x1E);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Outfit);
 }
 #endif
 
@@ -200,7 +192,7 @@ INCLUDE_ASM("fe/fe3dscene", sayCustomBoardLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayCustomBoardLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x1F);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Board);
 }
 #endif
 
@@ -208,7 +200,7 @@ INCLUDE_ASM("fe/fe3dscene", sayRiderProfileLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayRiderProfileLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x20);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_RiderProfile);
 }
 #endif
 
@@ -216,7 +208,7 @@ INCLUDE_ASM("fe/fe3dscene", sayTrickBookLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayTrickBookLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x22);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_TrickBook);
 }
 #endif
 
@@ -224,7 +216,7 @@ INCLUDE_ASM("fe/fe3dscene", sayUserNameLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayUserNameLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x23);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_UserName);
 }
 #endif
 
@@ -232,7 +224,7 @@ INCLUDE_ASM("fe/fe3dscene", sayRaceLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayRaceLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(8);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Race);
 }
 #endif
 
@@ -240,7 +232,7 @@ INCLUDE_ASM("fe/fe3dscene", sayShowoffLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayShowoffLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(9);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_ShowOff);
 }
 #endif
 
@@ -248,7 +240,7 @@ INCLUDE_ASM("fe/fe3dscene", sayFreerideLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayFreerideLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0xA);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_FreeRide);
 }
 #endif
 
@@ -256,7 +248,7 @@ INCLUDE_ASM("fe/fe3dscene", sayLessonLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayLessonLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0xB);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_TrickTutorial);
 }
 #endif
 
@@ -264,7 +256,7 @@ INCLUDE_ASM("fe/fe3dscene", sayTimedRaceLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayTimedRaceLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0xC);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_TimeChallenge);
 }
 #endif
 
@@ -272,7 +264,7 @@ INCLUDE_ASM("fe/fe3dscene", enterCharacterSelect__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterCharacterSelect(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x10);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SelectCharacter);
     cAppMan::TheAppMan->FE3D->Sound->stopSpeech();
     cAppMan::TheAppMan->FE3D->Sound->playCharacterMusic();
 }
@@ -290,7 +282,7 @@ INCLUDE_ASM("fe/fe3dscene", enterCharacterModify__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterCharacterModify(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x1D);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_ModifyCharacter);
     cAppMan::TheAppMan->FE3D->Sound->playCharacterMusic();
 }
 #endif
@@ -315,7 +307,7 @@ INCLUDE_ASM("fe/fe3dscene", enterDifficultySelect__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterDifficultySelect(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x2B);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SelectDifficulty);
     manager->playEventMusic();
 }
 #endif
@@ -324,7 +316,7 @@ INCLUDE_ASM("fe/fe3dscene", enterEventSelect__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterEventSelect(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(7);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SelectEvent);
     manager->playEventMusic();
 }
 #endif
@@ -342,7 +334,7 @@ INCLUDE_ASM("fe/fe3dscene", enterNumPlayers__FP14tFE3DUnknown70);
 void enterNumPlayers(tFE3DUnknown70* manager)
 {
     manager->stopTitle();
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0xD);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SelectNumPlayers);
 }
 #endif
 
@@ -359,7 +351,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262478__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262478(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Title);
 }
 #endif
 
@@ -367,7 +359,7 @@ INCLUDE_ASM("fe/fe3dscene", enterVenueSelect__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterVenueSelect(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x2F);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SelectVenue);
     manager->playEventMusic();
 }
 #endif
@@ -376,7 +368,7 @@ INCLUDE_ASM("fe/fe3dscene", enterDVDContent__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterDVDContent(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(2);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDContent);
 }
 #endif
 
@@ -384,7 +376,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262548__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262548(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3E);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDVoices);
 }
 #endif
 
@@ -392,7 +384,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262588__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262588(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x41);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDJukebox);
 }
 #endif
 
@@ -400,7 +392,7 @@ INCLUDE_ASM("fe/fe3dscene", func_002625C8__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002625C8(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x42);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDDemos);
 }
 #endif
 
@@ -408,7 +400,7 @@ INCLUDE_ASM("fe/fe3dscene", enterOptions__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void enterOptions(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x24);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Options);
     cAppMan::TheAppMan->FE3D->Sound->playOptionsMusic();
 }
 #endif
@@ -417,7 +409,7 @@ INCLUDE_ASM("fe/fe3dscene", sayControllerOptionsLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayControllerOptionsLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x27);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_ControllerOptions);
 }
 #endif
 
@@ -425,7 +417,7 @@ INCLUDE_ASM("fe/fe3dscene", sayCreditsLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayCreditsLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x29);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Credits);
 }
 #endif
 
@@ -433,7 +425,7 @@ INCLUDE_ASM("fe/fe3dscene", sayGameOptionsLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayGameOptionsLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x25);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_GameOptions);
 }
 #endif
 
@@ -449,7 +441,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262770__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262770(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
 }
 #endif
 
@@ -457,7 +449,7 @@ INCLUDE_ASM("fe/fe3dscene", saySoundOptionsLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void saySoundOptionsLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x26);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SoundOptions);
 }
 #endif
 
@@ -465,7 +457,7 @@ INCLUDE_ASM("fe/fe3dscene", showPracticeMode__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void showPracticeMode(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(6);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Practice);
     manager->showMode(0);
 }
 #endif
@@ -474,7 +466,7 @@ INCLUDE_ASM("fe/fe3dscene", showSingleEventMode__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void showSingleEventMode(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(4);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SingleEvent);
     manager->showMode(1);
 }
 #endif
@@ -483,7 +475,7 @@ INCLUDE_ASM("fe/fe3dscene", showWorldCircuitMode__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void showWorldCircuitMode(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(5);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_WorldCircuit);
     manager->showMode(2);
 }
 #endif
@@ -492,7 +484,7 @@ INCLUDE_ASM("fe/fe3dscene", sayOnePlayerLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayOnePlayerLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0xE);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_OnePlayer);
 }
 #endif
 
@@ -500,7 +492,7 @@ INCLUDE_ASM("fe/fe3dscene", sayTwoPlayersLine__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void sayTwoPlayersLine(tFE3DUnknown70* manager)
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0xF);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_TwoPlayers);
 }
 #endif
 
@@ -607,7 +599,7 @@ void tFE3DUnknown70::stopTitle()
 {
     restartScript("onTitleStop");
     cAppMan::TheAppMan->FE3D->Sound->playModeSelectMusic();
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(3);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_SelectMode);
 }
 #endif
 
@@ -629,15 +621,15 @@ void tFE3DUnknown70::showMedals(int flag)
         if (thing) {
             if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit && flag) {
                 switch (gGameData.getMedal(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i])) {
-                case 0:
+                case kMedalGold:
                     signalInstance(thing, 2, 2.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
-                case 1:
+                case kMedalSilver:
                     signalInstance(thing, 2, 1.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
-                case 2:
+                case kMedalBronze:
                     signalInstance(thing, 2, 0.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
@@ -665,7 +657,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262F80__Fv);
 #ifdef SKIP_ASM
 void func_00262F80()
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(1);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_StartGame);
 }
 #endif
 
@@ -673,7 +665,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262FC0__Fv);
 #ifdef SKIP_ASM
 void func_00262FC0()
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(2);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDContent);
 }
 #endif
 
@@ -709,7 +701,7 @@ INCLUDE_ASM("fe/fe3dscene", sayEasyLine__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::sayEasyLine()
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x2C);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Easy);
 }
 #endif
 
@@ -717,7 +709,7 @@ INCLUDE_ASM("fe/fe3dscene", sayMediumLine__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::sayMediumLine()
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x2D);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Medium);
 }
 #endif
 
@@ -725,7 +717,7 @@ INCLUDE_ASM("fe/fe3dscene", sayHardLine__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::sayHardLine()
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0x2E);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Hard);
 }
 #endif
 
@@ -842,11 +834,11 @@ void cFE3D::gainFocus()
     graphics->UploadTextures();
     for (int i = 0; i < 12; i++) {
         Characters[i]->startLoad();
-        while (!Characters[i]->func_002663E8()) {
+        while (!Characters[i]->isLoaded()) {
             SYNCTASK_run(0);
             Characters[i]->update();
         }
-        Characters[i]->func_002661E8(0);
+        Characters[i]->setAnim(kCharacterAnim_Init);
     }
     Unknown0C->func_0023BEA0();
     delete Unknown0C;
@@ -857,12 +849,12 @@ void cFE3D::gainFocus()
     if (gGameData.Unknown3260 == tUnknown3260_1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
-        intro->func_002ABB50(gpStartState);
+        intro->setNextScreen(gpStartState);
         intro->onCreateScreen();
         Video = new ("f3dstvid", 0x10) cFE3DStateVideo;
         static_cast<cFE3DStateVideo*>(Video)->setFileName("data/video/eabig.mpc");
-        static_cast<cFE3DStateVideo*>(Video)->func_002ABA70(0);
-        static_cast<cFE3DStateVideo*>(Video)->func_002ABB50(intro);
+        static_cast<cFE3DStateVideo*>(Video)->setCanSkip(0);
+        static_cast<cFE3DStateVideo*>(Video)->setNextScreen(intro);
         Video->onCreateScreen();
         StateStack.push(Video);
         gGameData.Unknown3260 = tUnknown3260_2;
@@ -985,7 +977,7 @@ void cFE3D::Init()
         position.Vector.W = 1.0f;
         position.Vector.Y = 0.0f;
         Unknown60 = position;
-        Characters[i]->Unknown0B8 = i;
+        Characters[i]->Place = i;
         group->addToEnd(Characters[i]);
     }
     markLoadStep("FE Group");
@@ -1102,7 +1094,7 @@ int cFE3D::unknownSlot6()
         graphics->PopView();
     } else {
         if (Video != 0) {
-            static_cast<cFE3DStateVideo*>(Video)->unknownSlot27();
+            static_cast<cFE3DStateVideo*>(Video)->showPicture();
         }
         graphics->DrawFrame();
     }
