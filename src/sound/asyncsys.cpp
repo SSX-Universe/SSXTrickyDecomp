@@ -8,6 +8,7 @@
 #include "snd2.h"
 #include "string.h"
 #include "sound/asyncsys.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 #ifdef SKIP_ASM
@@ -33,8 +34,8 @@ void cAsyncSys::DoCancel(bool bAll)
     mMainMemFlags.Pop();
     if (mBusy) {
         switch (memType) {
-        case 0:
-        case 2: {
+        case keSoundMemLocation_Dynamic:
+        case keSoundMemLocation_Sound: {
             int result = ASYNCFILE_cancel(mHandle);
             ASYNCFILE_release(mHandle, 0, 0);
             ASYNCSYS_OnEndAsyncLoad(userHandle, -1,
@@ -127,11 +128,11 @@ void cAsyncSys::ASYNCSYS_StartLoad()
     mBusy = 1;
     ASYNCSYS_OnBeginAsyncLoad(mUserHandle.Peek());
     switch (mMemType.Peek()) {
-    case 0:
-    case 2:
+    case keSoundMemLocation_Dynamic:
+    case keSoundMemLocation_Sound:
         mHandle = ASYNCFILE_loadat(mFilename[mFilenameIndex.Peek()], mpBuffer, 0);
         break;
-    case 1: {
+    case keSoundMemLocation_Main: {
         char* pFilename = mFilename[mFilenameIndex.Peek()];
         void* pBuffer = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), -1, mMainMemFlags.Peek());
         if (pBuffer) {
@@ -207,8 +208,8 @@ void cAsyncSys::ASYNCSYS_Update()
         return;
     }
     switch (mMemType.Peek()) {
-    case 0:
-    case 2:
+    case keSoundMemLocation_Dynamic:
+    case keSoundMemLocation_Sound:
         switch (ASYNCFILE_getstatus(mHandle)) {
         case 0:
             break;
@@ -252,7 +253,7 @@ void cAsyncSys::ASYNCSYS_Update()
             break;
         }
         break;
-    case 1:
+    case keSoundMemLocation_Main:
         switch (ASYNCFILE_getstatus(mHandle)) {
         case 0:
             break;
