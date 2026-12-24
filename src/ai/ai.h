@@ -30,6 +30,7 @@ struct tCharModel;
 #include "_Unknown/tu_001FECC8.h"
 #include "ai/boarderstate.h"
 #include "ai/trickname.h"
+#include "ai/aistate.h"
 #include "ai/aistatehandler.h"
 #include "ai/riderscore.h"
 #include "_Unknown/tu_00168720.h"
@@ -48,22 +49,6 @@ class cInput;
 union tComputerInput; // defined in ai/boarderstate.h or ai/computer.cpp
 class cUnknownTextTable;
 class tSequenceAnim;
-
-// The names of Tricky's AI states, taken from the strings forceAIState stores.
-enum tAIState {
-    AIS_Null = 0,
-    AIS_PreRace = 1,
-    AIS_StartRace = 2,
-    AIS_Countdown = 3,
-    AIS_Race = 4,
-    AIS_EndRace = 5,
-    AIS_LoadLesson = 6,
-    AIS_PreLesson = 7,
-    AIS_RestartLesson = 8,
-    AIS_SelectLesson = 9,
-    AIS_EndLesson = 10,
-    AIS_ReplayEndRace = 11
-};
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
 class cBoarder;
@@ -108,17 +93,6 @@ public:
 };
 // Descriptive name: One record per venue, indexed by tVenue.
 extern tAIUnknownRecord gVenueRecords[];
-
-// The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI (size 0x18 and
-// marker 0xDEADBEF1 when written).
-class cAIState : public cReplayRecordHeader {
-public:
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ int Tick;
-    /* 0x10 */ tAIState CurrentAIState;
-    /* 0x14 */ tAIState PreviousAIState; // the state whose handler was last entered
-};
-
 
 #include "ai/aimanager.h"
 
