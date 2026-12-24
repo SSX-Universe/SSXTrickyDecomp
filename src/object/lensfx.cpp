@@ -181,9 +181,9 @@ void cLensFXObjNode::placeHalos()
         }
 
         // The depth is taken at a point a little nearer to the camera.
-        t3Vector toCamera(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
-                          Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
-        t4Vector front = position - t4Vector(toCamera * depth, 0.0f);
+        t3Vector forward(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
+                         Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
+        t4Vector front = position - t4Vector(forward * depth, 0.0f);
         t4Vector screenFront = graphics->GetScreenCoord(front);
         halo->Depth = screenFront.z();
 

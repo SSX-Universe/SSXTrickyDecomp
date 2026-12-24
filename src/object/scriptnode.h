@@ -34,11 +34,11 @@ enum tScriptCommandType {
     kScript_TimeBonus = 16,
     kScript_SpeedBoost = 17,
     kScript_TrickBoost = 18,
-    kScript_RunScript = 21,
+    kScript_RunScript = 21, // for the same rider and hit
     kScript_ShakeCamera = 23,
     kScript_MoveRider = 24,
     kScript_AddRail = 25,
-    kScript_RunScriptAlone = 26,
+    kScript_RunScriptAlone = 26, // without them
 };
 
 // Descriptive names: what kScript_Check asks; the script ends if it isn't so.
@@ -46,7 +46,7 @@ enum tScriptCheck {
     kScriptCheck_Speed = 0,
     kScriptCheck_Random = 1,
     kScriptCheck_IsPlayer = 2,
-    kScriptCheck_IsIdle = 3,
+    kScriptCheck_HasNoNode = 3, // no node drives the instance
 };
 
 // Descriptive names: how kScript_Check compares a speed or a random number with the command's limit.
@@ -232,13 +232,13 @@ public:
     void makeEffect(tScriptArgCommand* command);
     // Descriptive name: makes a camera node from a command.
     void makeCamera(struct tMakeCameraData* data);
-    // Descriptive name: the rider the script follows.
+    // Descriptive name: the rider who set the script off.
     cBoarder* getRider() { return Rider; }
     // Descriptive name: starts a script on an instance, without a rider. The build from retail's asm has the string already, so
     // the body is left out there.
 #ifdef SKIP_ASM
     static void startScript(int script, void* instance) { new ("Script", MEMF_POOL)
-        cScriptNode(3, script, instance, 0, 0, 0); }
+        cScriptNode(kBucket_Objects, script, instance, 0, 0, 0); }
 #else
     static void startScript(int script, void* instance);
 #endif

@@ -15,7 +15,7 @@ enum tAnimObjectType {
     kAnimObject_BackAndForth = 2,
 };
 
-// Descriptive name: the only direction that the nodes ask for.
+// Descriptive name: the value of tAnimObjectData::Dir for playing backwards; with any other the animation plays forwards.
 enum { kAnimDir_Backwards = 4 };
 
 // What a script asks for to animate an object.
@@ -26,8 +26,8 @@ struct tAnimObjectData : tMakeNodeData {
     /* 0x18 */ float Speed;
     /* 0x1C */ float SpeedRange;
     /* 0x20 */ float ScriptInterval; // the seconds between two runs of the instance's script
-    /* 0x24 */ int RandomStart;
-    /* 0x28 */ int Dir;
+    /* 0x24 */ int RandomStart; // whether it starts at a random time
+    /* 0x28 */ int Dir; // kAnimDir_Backwards or anything else
 };
 
 // The same for a combo node.
@@ -35,7 +35,8 @@ struct tAnimComboData : tAnimObjectData {
     /* 0x2C */ float StartTime;
     /* 0x30 */ float EndTime;
     /* 0x34 */ float ComboSpeed;
-    /* 0x38 */ int StopAtEnd; // below zero to keep the last frame
+    // 0 to go on with the first animation, below zero to stay at the last frame, above it to stop where the first one was.
+    /* 0x38 */ int StopAtEnd;
 };
 
 // The same for a texture flip node.
@@ -69,8 +70,10 @@ struct tAnimObjectBounds {
     /* 0xC8 */ t3Vector Rotation;
 };
 
+// Plays the animation of an instance's meshes.
 class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
 public:
+    // start isn't 0 when a hit made the node: then its script waits before it runs again.
     cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
                     int cacheNow);
     cAnimObjectNode(int bucket, cBxReplayFrame* frame);
@@ -94,7 +97,7 @@ public:
     void setBoundsPose(const t4Vector& center, const t3Vector& rotation);
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual tAnimObjectBounds* getBounds();
-    virtual int hasBounds() { return Bounds != 0; } // whether it has bounds
+    virtual int hasBounds() { return Bounds != 0; }
     // Descriptive name: takes the place and rotation a spline path gives its instance.
     virtual void setPosition(const t4Vector& center, const t3Vector& rotation)
     {
@@ -105,14 +108,15 @@ public:
     // Descriptive name: whether the instance is in view.
     bool isInView();
     // Descriptive name: makes the frames of the meshes that have an animation.
-    void createFrames(); // makes the frames of the meshes that have an animation
-    virtual void makeBounds(); // makes the bounds
+    void createFrames();
+    virtual void makeBounds();
 
     /* 0x5C */ int FrameCount;
     /* 0x60 */ cMeshAnimFrame* Frames;
     /* 0x64 */ tAnimObjectBounds* Bounds;
 };
 
+// Plays an animation only as far as the signals ask for (kAnimSignal_Advance).
 class cAnimDeltaNode : public cAnimObjectNode {
 public:
     cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
@@ -122,9 +126,10 @@ public:
     virtual void signal(int signal, float arg);
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
-    /* 0x68 */ float Delta;
+    /* 0x68 */ float Delta; // the seconds of the animation it has yet to play
 };
 
+// What a combo node writes to the replay: the second animation.
 class cAnimComboNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ float AnimSpeed2;
@@ -137,6 +142,7 @@ public:
     /* 0x1B */ char StopInPlace;
 };
 
+// Plays an animation, and a second one from there when a signal asks for it (kAnimSignal_Combo).
 class cAnimComboNode : private cAnimComboNodeState, public cAnimObjectNode {
 public:
     cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
@@ -148,9 +154,10 @@ public:
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
-    /* 0x84 */ t4Matrix* ComboXform;
+    /* 0x84 */ t4Matrix* ComboXform; // where the first animation left each mesh
 };
 
+// What an animated texture flip node writes to the replay.
 class cAnimTexFlipNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ float FlipTime; // flips at 1
@@ -159,6 +166,7 @@ public:
     /* 0x14 */ int RandomTexture;
 };
 
+// Plays an animation and flips through the instance's textures.
 class cAnimTexFlipNode : private cAnimTexFlipNodeState, public cAnimObjectNode {
 public:
     cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
