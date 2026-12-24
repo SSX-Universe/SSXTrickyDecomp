@@ -93,7 +93,7 @@ public:
     // Descriptive name: called when a write failed; the replay overlay frees its buffers.
     virtual void callbackWriteFailed() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
     // Descriptive name: Draws the overlay's front layer.

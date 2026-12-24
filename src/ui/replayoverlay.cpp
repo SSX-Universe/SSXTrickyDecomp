@@ -1,6 +1,11 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/textids.h"
+#include "ui/menudrawing.h"
+
+// Descriptive names: how many pictures and texts the help has.
+enum { NUM_HELP_PICTURES = 13, NUM_HELP_TEXTS = 18 };
+
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -39,9 +44,9 @@
 #include "ui/overlaypictures.h"
 
 // Descriptive name: The pictures of the replay's help and where they go.
-extern tButtonListPicture kReplayHelpPictures[13];
+extern tButtonListPicture kReplayHelpPictures[NUM_HELP_PICTURES];
 // Descriptive name: The texts of the replay's help and where they go.
-extern tButtonListText kReplayHelpTexts[18];
+extern tButtonListText kReplayHelpTexts[NUM_HELP_TEXTS];
 #endif
 
 #ifdef SKIP_ASM
@@ -528,7 +533,7 @@ inline void findPadPlayer(cReplayOverlay* overlay)
 
 INCLUDE_ASM("ui/replayoverlay", onShow__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-void cReplayControlOverlay::onShow(int arg)
+void cReplayControlOverlay::onShow(int view)
 {
     Player = 0;
     FullControls = gGameData.Options.Settings.FullReplayControls == 1;
@@ -613,7 +618,7 @@ void cReplayControlOverlay::slidePanel()
 
 INCLUDE_ASM("ui/replayoverlay", onHide__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-void cReplayControlOverlay::onHide(int arg)
+void cReplayControlOverlay::onHide(int view)
 {
     if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
         startReplayCamera(0, 0);
@@ -640,6 +645,7 @@ void cReplayControlOverlay::renderBack()
             red = tARGB(1.0f, 0.4f, 0.0f, 0.0f);
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
         }
+        // The panel; if dimmed the whole screen is dark.
         if (PanelMoving || PanelSize) {
             float width = getOverlayPicture(PICTURE_PANEL_CORNER)->Width;
             float height = getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
@@ -659,13 +665,14 @@ void cReplayControlOverlay::renderBack()
                 drawPicture(PICTURE_PLAIN, PanelLeft, PanelTop, 0, PanelWidth, 480.0f - PanelTop);
                 drawPicture(PICTURE_PLAIN, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f,
                     height - bottomEdge - topEdge);
-                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.setColour(COLOUR_WHITE);
             }
             graphics->SetDrawLayer(0xC);
             drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
             drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
         }
         graphics->SetDrawLayer(0xD);
+        // The buttons to open and close the help, left of their text.
         if (!PanelMoving) {
             float width;
             if (PanelSize == MaxPanelSize) {
@@ -723,6 +730,7 @@ void cReplayControlOverlay::drawStateText()
         } else {
             drawTitle(Title, 6, 18.0f);
         }
+        // The camera's kind and the rider it follows.
         if (PanelMoving || PanelSize) {
             int text;
             switch (getReplayCameraMode()) {
@@ -774,6 +782,7 @@ void cReplayControlOverlay::drawStateText()
             TitleFont->textExtent(name, 0, scale);
             TitleFont->textCentred(scale, 320.0f, top, name);
         }
+        // That a highlight is being marked.
         if (Marking) {
             gShapeRenderer.setColour(red);
             float x = PanelLeft + PanelWidth - 71.0f;
@@ -781,6 +790,7 @@ void cReplayControlOverlay::drawStateText()
             cFont* font = cAppMan::TheAppMan->MenuFont;
             font->textShadowed(0.9f, x, y, appText(kReplayRecord));
         }
+        // The message, as long as it fades.
         if (MessageAlpha > 0.0f) {
             gShapeRenderer.setColour(MessageAlpha, 1.0f, 1.0f, 1.0f);
             float width = MessageFont->textExtent(appText(MessageText), 0, 1.0f);
@@ -788,6 +798,7 @@ void cReplayControlOverlay::drawStateText()
             float y = PanelTop + -2.0f;
             MessageFont->textShadowed(1.0f, x, y, appText(MessageText));
         }
+        // What up and down on the pad do: show or hide the help.
         if (!PanelMoving) {
             gShapeRenderer.setColour(yellow);
             if (PanelSize == MaxPanelSize) {
@@ -827,6 +838,7 @@ void cReplayControlOverlay::drawTimelineMarks()
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
+        // Keep the tick that is played in view.
         if (ViewStart + ViewTicks < now) {
             ScrollOffset = 1 - ScrollTicks;
             ViewStart = now - (ViewTicks - ScrollTicks);
@@ -845,7 +857,9 @@ void cReplayControlOverlay::drawTimelineMarks()
         }
         int first = ViewStart + ScrollOffset;
         int i;
-        bool atSlot = false;
+        bool atHighlight = false;
+        // The timeline is a box of 358.4 with 15 to spare at each end, in a view of 512 x 448 (the overlay counts in
+        // 640 x 480).
         float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.85f;
         float y = PanelTop * (448.0f / 480.0f) + 68.92308f;
         float half = height * 0.5f - 1.0f;
@@ -854,6 +868,7 @@ void cReplayControlOverlay::drawTimelineMarks()
         drawBox(BOX_FILLING, PanelCentre * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(yellow);
+        // The highlights as yellow bars.
         for (i = 0; i < SaveInfo.NumHighlights; i++) {
             int start = SaveInfo.Highlights[i]->Frame->FrameStartTick;
             int end = start + SaveInfo.Highlights[i]->Length;
@@ -867,9 +882,10 @@ void cReplayControlOverlay::drawTimelineMarks()
                     static_cast<float>(to - from) / ViewTicks * 328.4f, height);
             }
             if (SaveInfo.Highlights[i]->Frame->FrameStartTick == now) {
-                atSlot = true;
+                atHighlight = true;
             }
         }
+        // The highlight being marked, up to now.
         if (FullControls && Marking) {
             gShapeRenderer.setColour(marked);
             int from = first < MarkStartTick ? MarkStartTick : first;
@@ -882,6 +898,7 @@ void cReplayControlOverlay::drawTimelineMarks()
                 static_cast<float>(to - from) / ViewTicks * 328.4f, height);
         }
         if (FullControls) {
+            // The camera's cuts as pins above the box; the one at this tick can be changed.
             graphics->SetTexture(-1, 0);
             for (i = 0; i < SaveInfo.CameraTrack->count(); i++) {
                 int tick = SaveInfo.CameraTrack->getTick(i);
@@ -902,6 +919,7 @@ void cReplayControlOverlay::drawTimelineMarks()
                 }
             }
         }
+        // The recorded frames as grey lines.
         gShapeRenderer.setColour(grey);
         for (i = 0; i < SaveInfo.FrameCount; i++) {
             int tick = SaveInfo.FrameTicks[i];
@@ -916,9 +934,10 @@ void cReplayControlOverlay::drawTimelineMarks()
         }
         gShapeRenderer.setColour(white);
         drawBox(BOX_FRAME, PanelCentre * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
+        // The place that is played, in another colour at the start of a highlight.
         if (now >= first && now <= first + ViewTicks) {
             float x = left + (static_cast<float>(now) - static_cast<float>(first)) / ViewTicks * 328.4f;
-            if (atSlot) {
+            if (atHighlight) {
                 gShapeRenderer.setColour(cyan);
             } else {
                 gShapeRenderer.setColour(red);
@@ -935,9 +954,9 @@ void cReplayControlOverlay::drawTimelineMarks()
 
 INCLUDE_ASM("ui/replayoverlay", showMessage__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-void cReplayControlOverlay::showMessage(int value)
+void cReplayControlOverlay::showMessage(int textId)
 {
-    MessageText = value;
+    MessageText = textId;
     MessageAlpha = 1.0f;
     MessageFrames = 60;
 }
@@ -1069,6 +1088,7 @@ void cReplayControlOverlay::drawShortHelp()
         pictureX1 = 375.0f;
         pictureX2 = 570.0f;
     }
+    // Three columns of two rows, each a button with its text on the left.
     float y0 = PanelTop + 35.0f;
     float y1 = PanelTop + 83.0f;
     drawPicture(PICTURE_X, pictureX0, y0, PICTURE_CENTRED, 1.0f, 1.0f);
@@ -1142,15 +1162,17 @@ void cReplayControlOverlay::drawHelp()
     } else if (cAppMan::TheAppMan->Language == kLanguageFrench) {
         scale = 0.7605f;
     }
+    // The pad's pictures.
     int i;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < NUM_HELP_PICTURES; i++) {
         graphics->SetDrawLayer(0xE);
         drawPicture(kReplayHelpPictures[i].Picture, centre + kReplayHelpPictures[i].X, top + kReplayHelpPictures[i].Y,
             PICTURE_CENTRED, 1.0f, 1.0f);
     }
+    // What each button does.
     graphics->SetDrawLayer(0xD);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < NUM_HELP_TEXTS; i++) {
         float offset = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
         if (kReplayHelpTexts[i].Align == BUTTON_TEXT_CENTRED) {
             offset *= 0.5f;
@@ -1163,8 +1185,9 @@ void cReplayControlOverlay::drawHelp()
         MessageFont->textShadowed(scale, x, y, appText(kReplayHelpTexts[i].Text));
     }
     graphics->SetBlendMode(GM_BLEND_ALPHA);
+    // The lines from the texts to the pad: down from a centred text, else to the side and then up or down.
     gShapeRenderer.setColour(lineColour);
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < NUM_HELP_TEXTS; i++) {
         if (kReplayHelpTexts[i].Length > 0.0f) {
             float x;
             float y;
@@ -1275,7 +1298,7 @@ void cReplayOverlay::updateOverlay()
 
 INCLUDE_ASM("ui/replayoverlay", onShow__14cReplayOverlayi);
 #ifdef SKIP_ASM
-void cReplayOverlay::onShow(int arg)
+void cReplayOverlay::onShow(int view)
 {
     Player = 0;
     findPadPlayer(this);
@@ -1297,7 +1320,7 @@ void cReplayOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/replayoverlay", onHide__14cReplayOverlayi);
 #ifdef SKIP_ASM
-void cReplayOverlay::onHide(int arg)
+void cReplayOverlay::onHide(int view)
 {
     ManagerLoseState();
     if (!cAppMan::TheAppMan->Game->Replay->EndReplay) {
@@ -1324,6 +1347,7 @@ void cReplayOverlay::setState(int state)
             state = REPLAY_OVERLAY_PLAYING;
             break;
         case REPLAY_OVERLAY_PLAYING: {
+            // The first view shows the replay of the chosen player's rider.
             mSave = true;
             setBlocking(false, false);
             startReplayCamera(1, Player);
@@ -1345,8 +1369,8 @@ void cReplayOverlay::setState(int state)
                 cAppMan::TheAppMan->Game->useOneView();
             }
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayReplayControl, -1);
-            gpBXAudio->STREAM_Purge(2);
-            gpBXAudio->STREAM_Purge(0);
+            gpBXAudio->STREAM_Purge(SOUND_STREAM_AMBIENCE);
+            gpBXAudio->STREAM_Purge(SOUND_STREAM_NARRATOR);
             gpBXAudio->BANKMONITOR_DestroyAll();
             gpBXAudio->StartEvent();
             gpBXAudio->PauseAudio();
@@ -1377,10 +1401,11 @@ void cReplayOverlay::setState(int state)
             }
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayReplay, -1);
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayReplayControl, -1);
+            // On to the overlay that asked for the replay, or out of the race.
             if (NextOverlay != -1) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(NextOverlay, -1);
-                gpBXAudio->STREAM_Purge(2);
-                gpBXAudio->STREAM_Purge(0);
+                gpBXAudio->STREAM_Purge(SOUND_STREAM_AMBIENCE);
+                gpBXAudio->STREAM_Purge(SOUND_STREAM_NARRATOR);
                 gpBXAudio->BANKMONITOR_DestroyAll();
                 gpBXAudio->ResumeAudio();
                 gpBXAudio->MUSIC_Stop();
@@ -1516,7 +1541,7 @@ void cReplayOverlay::drawReplayMenu()
     texts[REPLAY_MENU_EXIT] = appText(kOVExitReplay);
     texts[REPLAY_MENU_CONTINUE] = appText(kPauseMainContinue);
     drawBackdrop(165.0f, 0xF);
-    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
+    drawMenu(320.0f, 240.0f, MENU_CENTRED_X | MENU_CENTRED_Y, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
     drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
 }
 #endif
@@ -1628,7 +1653,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001F08B8);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "ui/replayoverlay.h"
 
-tButtonListPicture kReplayHelpPictures[13] = {
+tButtonListPicture kReplayHelpPictures[NUM_HELP_PICTURES] = {
     { 18.0f, 155.0f, PICTURE_START },
     { -18.0f, 155.0f, PICTURE_SELECT },
     { 28.0f, 185.0f, PICTURE_STICK },
@@ -1643,7 +1668,7 @@ tButtonListPicture kReplayHelpPictures[13] = {
     { 75.0f, 42.0f, PICTURE_RSHIFT2 },
     { 75.0f, 72.0f, PICTURE_RSHIFT },
 };
-tButtonListText kReplayHelpTexts[18] = {
+tButtonListText kReplayHelpTexts[NUM_HELP_TEXTS] = {
     { -108.0f, 64.0f, kOVReplayButton1, BUTTON_TEXT_UP_TO_X, 20.0f, 0.0f, -1, 0 },
     { 118.0f, 64.0f, kOVReplayButton2, BUTTON_TEXT_FROM_X, 21.0f, 0.0f, -1, 0 },
     { -108.0f, 36.0f, kOVReplayButton3, BUTTON_TEXT_UP_TO_X, 20.0f, 0.0f, -1, 0 },

@@ -135,19 +135,19 @@ void showCharactersAround(void* scene, int player, int current, int selected)
         &cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[module->PlayerChoices[index].getShown()])));
     if (thing) {
-        signalInstance(thing, 2, 0.0f);
+        signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
     }
     thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[selected])));
     if (thing) {
-        signalInstance(thing, 2, 1.0f);
+        signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
         module->Characters[i]->setBright(0);
         thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
             bxStringHash(kPlatformModelNames[i])));
         if (thing) {
-            signalInstance(thing, 2, 0.0f);
+            signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
         }
     }
     module->Characters[selected]->setBright(1);
@@ -155,7 +155,7 @@ void showCharactersAround(void* scene, int player, int current, int selected)
     thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kPlatformModelNames[selected])));
     if (thing) {
-        signalInstance(thing, 2, 1.0f);
+        signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
     }
 }
 #endif
@@ -621,23 +621,23 @@ void tFE3DStage::showMedals(int show)
             if (cAppMan::TheAppMan->FE3D->Mode == kFEMode_WorldCircuit && show) {
                 switch (gGameData.getMedal(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i])) {
                 case kMedalGold:
-                    signalInstance(thing, 2, 2.0f);
-                    signalInstance(thing, 4, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_SetTexture, 2.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 1.0f);
                     break;
                 case kMedalSilver:
-                    signalInstance(thing, 2, 1.0f);
-                    signalInstance(thing, 4, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 1.0f);
                     break;
                 case kMedalBronze:
-                    signalInstance(thing, 2, 0.0f);
-                    signalInstance(thing, 4, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 1.0f);
                     break;
                 default:
-                    signalInstance(thing, 4, 0.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 0.0f);
                     break;
                 }
             } else {
-                signalInstance(thing, 4, 0.0f);
+                signalInstance(thing, kTexFlipSignal_Show, 0.0f);
             }
         }
     }
@@ -787,19 +787,19 @@ cFE3D::~cFE3D()
 
 INCLUDE_ASM("fe/fe3dscene", setNumPlayers__5cFE3Dc);
 #ifdef SKIP_ASM
-void cFE3D::setNumPlayers(char value)
+void cFE3D::setNumPlayers(char players)
 {
-    if (value < NumPlayers) {
-        for (int i = value; i < NumPlayers; i++) {
+    if (players < NumPlayers) {
+        for (int i = players; i < NumPlayers; i++) {
             gGameData.clearSlot(i);
         }
-    } else if (NumPlayers < value) {
-        char count = value - static_cast<unsigned char>(NumPlayers);
-        for (int i = 0; i < count; i++) {
+    } else if (NumPlayers < players) {
+        char added = players - static_cast<unsigned char>(NumPlayers);
+        for (int i = 0; i < added; i++) {
             gGameData.setupSlot(NumPlayers + i, NumPlayers + i, 0);
         }
     }
-    NumPlayers = value;
+    NumPlayers = players;
 }
 #endif
 
@@ -884,7 +884,7 @@ extern const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200
 // without strings of its own only the order of the names is known.
 void cFE3D::Init()
 {
-    int flags = mb_default;
+    int previousFlags = mb_default;
     mb_default = MEMF_FROMTOP;
     cAppMan::TheAppMan->FE3D = this;
     static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
@@ -942,6 +942,7 @@ void cFE3D::Init()
     ModelFiles->open("data/char/mdlps2.big", MEMF_FROMTOP);
     markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
+    // Give the pads back to the players who are already set up, and show the riders they had chosen.
     for (int i = 0; i < gGameData.countPlayers(); i++) {
         char* slot = gGameData.getSlotIdPointer(i);
         if (slot && *slot >= 0) {
@@ -949,6 +950,7 @@ void cFE3D::Init()
             PlayerChoices[i].setShown(findCharacterPlace(gGameData.getRiderId(*slot)));
         }
     }
+    // Nobody yet: one player, with Eddie.
     if (gGameData.countPlayers() == 0) {
         gGameData.setupSlot(0, 0, cAppMan::TheAppMan->getFE3D()->getCharacterAt(kCharacterPlace_Eddie));
         setNumPlayers(1);
@@ -962,6 +964,7 @@ void cFE3D::Init()
     Camera = new ("f3caman", 0) cFE3DCameraCombined;
     Scene.addToEnd(Camera);
     markLoadStep("FE Cameras");
+    // The riders stand around an axis, each at the place of a platform. The group turns with the rotation.
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
     characters->HashName = bxStringHash("char grp");
     characters->setActive(1);
@@ -992,17 +995,18 @@ void cFE3D::Init()
     }
     markLoadStep("FE Group");
     cAppMan::TheAppMan->LoadStep = 8;
+    // The models of the stage that are shown and hidden by their names.
     for (char i = 0; i < RIDER_COUNT; i++) {
-        ADD_HIDDEN_MODEL(Scene, "f3MacMartyScrn", kCharacterModelNames[i], 2);
+        ADD_HIDDEN_MODEL(Scene, "f3MacMartyScrn", kCharacterModelNames[i], kTexFlipSignal_SetTexture);
     }
     {
         cFE3DGeometry geometry;
-        geometry.setInstanceByName(kCharacterModelNames[12]);
-        signalInstance(&geometry, 4, 0.0f);
+        geometry.setInstanceByName(kCharacterModelNames[RIDER_COUNT]); // the one of Marty, hidden
+        signalInstance(&geometry, kTexFlipSignal_Show, 0.0f);
         geometry.Visible = 0;
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
-        ADD_HIDDEN_MODEL(Scene, "f3medal", kPlatformModelNames[i], 2);
+        ADD_HIDDEN_MODEL(Scene, "f3medal", kPlatformModelNames[i], kTexFlipSignal_SetTexture);
     }
     for (int i = 0; i < 10; i++) {
         VenueMovies[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
@@ -1010,7 +1014,7 @@ void cFE3D::Init()
         Scene.addToEnd(VenueMovies[i]);
     }
     for (int i = 0; i < 10; i++) {
-        ADD_HIDDEN_MODEL(Scene, "f3medal", kMedalModelNames[i], 4);
+        ADD_HIDDEN_MODEL(Scene, "f3medal", kMedalModelNames[i], kTexFlipSignal_Show);
     }
     markLoadStep("FE FX/Geometry");
     if (!Sound) {
@@ -1022,7 +1026,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->LoadStep = 9;
     switch (gGameData.NextScreen) {
     case NEXT_RIDER_SETUP:
-        startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, GM_BLEND_ALPHA);
         // falls through
     case NEXT_INTRO:
     case NEXT_FRONT_END:
@@ -1033,7 +1037,7 @@ void cFE3D::Init()
     }
     gpStartState->onCreateScreen();
     markLoadStep("FE Entry State");
-    mb_default = flags;
+    mb_default = previousFlags;
     cAppMan::TheAppMan->LoadStep = 10;
 }
 #undef ADD_HIDDEN_MODEL
@@ -1041,6 +1045,7 @@ void cFE3D::Init()
 
 INCLUDE_ASM("fe/fe3dscene", render__5cFE3D);
 #ifdef SKIP_ASM
+// Draws a frame: the stage and then the texts over it, or only the film while one is shown.
 int cFE3D::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1065,6 +1070,7 @@ int cFE3D::render()
         graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
         if (gCourseData.Resolver.RefMan.Table != 0) {
+            // The stage: the models of the scene, then the course around them.
             tLightMats mats;
             clearLightMats(&mats);
             graphics->SetLightMats(mats);
@@ -1076,6 +1082,7 @@ int cFE3D::render()
             gBucketMan.renderBucket(3);
             gBucketMan.renderBucket(4);
         }
+        // The texts and pictures, in the 640 x 480 of the screen.
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetBlendMode(GM_BLEND_ALPHA);

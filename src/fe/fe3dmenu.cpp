@@ -304,6 +304,7 @@ INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC10cFE3DInput);
         scene->Sound->playSound(Sounds[refusedSound]);      \
     }
 
+// Gives the key to the selected entry first. What the entry leaves moves the selection or goes to the screen.
 int cFE3DMenu::onInput(const cFE3DInput* message)
 {
     if (!message->Key) {
@@ -620,6 +621,7 @@ void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
 
 INCLUDE_ASM("fe/fe3dmenu", getSize__9cFE3DMenuP8t4Vector);
 #ifdef SKIP_ASM
+// The entries one behind the other, or a cell of CellSize for each if that is set; the widest entry gives the other side.
 void cFE3DMenu::getSize(t4Vector* out)
 {
     if (ManualLayout) {
