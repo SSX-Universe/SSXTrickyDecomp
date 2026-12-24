@@ -209,7 +209,8 @@ segments:
       - [0x98da0, cpp, path/pathsys]
       - [0x99810, cpp, _Unknown/tu_00198810]
       - [0x9c0d0, cpp, _Unknown/tu_0019B0D0]
-      - [0x9d788, cpp, render/font]
+      - [0x9d788, cpp, _Unknown/tu_0019C788]
+      - [0x9d910, cpp, render/font]
       - [0x9f7a0, cpp, ui/hudoverlay]  # descriptive
       - [0xa7ba0, cpp, ui/overlayman]  # descriptive
       - [0xc1340, cpp, render/bxps2ds]
