@@ -22,7 +22,7 @@ public:
     void CountReset(int count);
     void Enable();
     void Disable();
-    // Whether callback is the one this slot calls. Descriptive name; written in place it does not match.
+    // Descriptive name: whether callback is the one this slot calls. Written in place it doesn't match.
     int Calls(tMonitorCallback callback) { return callback == mCallback; }
     // Counts the slot down and runs its callback on controller when it reaches zero (SSX 3's name and signature).
     void Update(cController* ControlPtr);

@@ -772,10 +772,10 @@ void c1PTrackLoad::startLoad()
     screen->Slots[index].ScaleX = scaleX; \
     screen->Slots[index].ScaleY = scaleY
 
-// Descriptive name: sets the 28 pictures every loading screen draws. Each screen class has its own Slots, at an offset
-// of its own. The template form is an inference from the seven functions that call it: retail addresses the pictures
-// from the screen, and a function that takes the slots keeps a pointer to them (96.8%). A picture's corners are in
-// 512ths of its texture.
+// Descriptive name: sets the 28 pictures every loading screen draws. Each screen class has its own Slots, at an offset of its
+// own.
+// That it is a template is inferred: with the slots as an argument it doesn't match. A picture's corners are in 512ths of its
+// texture.
 template <class tScreen>
 static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
@@ -2210,7 +2210,7 @@ void cRiderRankingLoad::setupTexts()
     rider = gGameData.getRiderId(gGameData.getSlotId(0));
     const tPrize* prizes;
     int count = getPrizes(prizes);
-    // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
+    // The loop tests this as well, but without the test here it doesn't match.
     if (count > 0) {
         for (int i = 0; i < count; i++) {
             if (prizes[i].Kind == PRIZE_KIND_BOARD) {

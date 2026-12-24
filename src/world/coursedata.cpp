@@ -157,7 +157,7 @@ void loadCourse(cCourseData* obj, int course)
     char lightmapFile[0x80];
     char lightmapName[0x80];
 
-    // The names of the steps 8 and 13 aren't among retail's strings.
+    // The names of the steps 8 and 13 aren't in the game.
     markLoadStep("InitMap0");
     obj->clearGroups();
     obj->UnknownAC8 = 0;

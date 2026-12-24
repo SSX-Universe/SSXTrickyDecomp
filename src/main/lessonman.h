@@ -109,7 +109,7 @@ public:
     virtual void OnUpdate(cLessonMan& man) = 0;
 };
 
-// Behind the handler: retail declares cLessonStateHandler before bx/appman.h's classes, which this header brings.
+// Behind the handler, for the match: this header brings bx/appman.h's classes, which come later.
 #include "ui/overlayman_callees.h"
 
 class cLessonInitHandler : public cLessonStateHandler {

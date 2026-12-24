@@ -12,7 +12,7 @@
 
 INCLUDE_ASM("intersect/worldinttypes", IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint);
 #ifdef SKIP_ASM
-// Descriptive names (the bodies are inlined several times in each other).
+// Descriptive names.
 inline float minOf(float a, float b) { return a < b ? a : b; }
 inline float maxOf(float a, float b) { return a > b ? a : b; }
 

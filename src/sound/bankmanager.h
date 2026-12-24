@@ -37,7 +37,7 @@ public:
     void OnBeginAsyncLoad();
     void SyncLoad(char* Filename, int mainMemFlag);
     void OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int dataSize);
-    // SSX 3's PSP names; inline.
+    // SSX 3's PSP names.
     int GetStatus() { return mBankStatus; }
     int Handle() { return mBankHandle; }
 
@@ -68,11 +68,10 @@ public:
     void BANK_SyncLoad(int Bank, char* Filename, int mainMemFlag);
     void BANK_DeallocMem(int Bank);
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
-    int BANK_Status(int Bank) { return mBank[Bank].mBankStatus; } // SSX 3's PSP name; inline
-    int BANK_Used(int Bank) { return mBank[Bank].GetStatus() == USED; } // SSX 3's PSP name; inline
-    int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; } // SSX 3's PSP name; inline
-    // Whether a sound of the loaded bank is still playing (SSX 3's PSP name; inline). It comes before BANK_Handle, as
-    // in SSX 3: retail calls BANK_Handle from it instead of inlining it.
+    int BANK_Status(int Bank) { return mBank[Bank].mBankStatus; } // SSX 3's PSP name
+    int BANK_Used(int Bank) { return mBank[Bank].GetStatus() == USED; } // SSX 3's PSP name
+    int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; } // SSX 3's PSP name
+    // Whether a sound of the loaded bank is still playing (SSX 3's PSP name). In front of BANK_Handle, for the match.
     int BANK_InUse(int Bank)
     {
         SNDSYS_entercritical();
@@ -83,7 +82,7 @@ public:
         SNDSYS_leavecritical();
         return inUse;
     }
-    // The bank's handle, or -1 while it isn't loaded (inline: retail's copy follows sound/bankmanager).
+    // The bank's handle, or -1 while it isn't loaded.
     int BANK_Handle(int Bank)
     {
         if (BANK_Used(Bank)) {

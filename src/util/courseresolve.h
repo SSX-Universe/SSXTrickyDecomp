@@ -8,8 +8,7 @@ class cCourseResolve : public cCourseResolve_PS2 {
 public:
     cCourseResolve() {}
 
-    // Retail calls these two virtuals through the vtable on a resolver that is a member (cCourseData), where
-    // the compiler would call a member object's virtual directly: they go through inline functions (names unknown).
+    // Names unknown. Written in place, the calls on a member (cCourseData) don't match.
     void unknownInit() { InitCopy_(); }
     void unknownPurge() { InitCopy2_(); }
 };

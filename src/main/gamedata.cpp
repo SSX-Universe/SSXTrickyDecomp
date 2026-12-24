@@ -847,7 +847,7 @@ int cGameData::raiseStat(int id, int stat)
         CurrentStats[index][stat]++;
         Slots[index].Progress->Stats[stat]++;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum; the match needs the name.
+        // The points left and then the stat, as parts of their maximum. Doesn't match without the name.
         float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
@@ -868,7 +868,7 @@ int cGameData::lowerStat(int id, int stat)
         CurrentStats[index][stat]--;
         Slots[index].Progress->Stats[stat]--;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum; the match needs the name.
+        // The points left and then the stat, as parts of their maximum. Doesn't match without the name.
         float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];

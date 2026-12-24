@@ -112,7 +112,7 @@ int cWorldSound::CreateAudioGrid()
     CellSize = gCourseData.Resolver.RefMan.Table->TGroupSize;
     int i;
     int j;
-    // As in retail, a cell's X comes from its row and its Y from its column.
+    // A cell's X comes from its row and its Y from its column, in the original too.
     for (i = 0; i < Width; i++) {
         for (j = 0; j < Height; j++) {
             int cell = j * Width + i;

@@ -127,7 +127,7 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
         ResolveSplines(file->NumSplines, file->Splines, file->SplineSegments);
         ResolveSplineSegments(file->NumSplineSegments, file->Splines, file->SplineSegments);
     }
-    // Retail adds the address a second time.
+    // The original adds the address a second time.
     if (file->TextureFlips != 0) {
         file->TextureFlips = addOffset(file->TextureFlips, file);
     }

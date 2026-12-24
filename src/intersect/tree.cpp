@@ -395,7 +395,7 @@ void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& node
 INCLUDE_ASM("intersect/tree", checkTriCollision__10SphereTreeRC8t4VectorT1T1T1T1iiR8t4VectorT8);
 #ifdef SKIP_ASM
 // Does the ray from the sphere's offset v (squared length vv) along dir pass within sqrt(rr) of the sphere's centre,
-// inside the segment's length? An out-of-line function in the PSP build; inlined here.
+// inside the segment's length?
 static inline bool tree_raySphereIntersect(const t4Vector& v, float vv, const t4Vector& dir, float rr)
 {
     float length = ~dir;
@@ -442,7 +442,7 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
         float radiusSq = radius * radius;
         float distSqA = fromA * fromA;
         if (radiusSq < distSqA) {
-            // The match needs the names of the first two edges.
+            // Doesn't match without the names of the first two edges.
             t4Vector edgeAB = b - a;
             bool miss = !tree_raySphereIntersect(fromA, distSqA, edgeAB, radiusSq);
             if (miss) {

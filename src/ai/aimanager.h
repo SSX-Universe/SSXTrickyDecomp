@@ -83,9 +83,10 @@ public:
     const char* getAIStateName() { return AIStateName; }
     int getAITick() { return Tick; }
     float getEventTimer() { return EventTimer; }
-    int func_00114BC8() { return NumberOfRidersAllocated - (NumberOfComputersAllocated + Unknown84); }
-    int func_00114BB8() { return NumberOfRidersAllocated - Unknown84; }
-    int func_00114BA8() { return NumberOfPlayersAllocated + Unknown84; }
+    // Descriptive names, for the next three: the riders with a pad, those without the extra players, and all players.
+    int getNumPadPlayers() { return NumberOfRidersAllocated - (NumberOfComputersAllocated + NumberOfExtraPlayers); }
+    int getNumRidersWithoutExtra() { return NumberOfRidersAllocated - NumberOfExtraPlayers; }
+    int getNumAllPlayers() { return NumberOfPlayersAllocated + NumberOfExtraPlayers; }
 
     /* 0x24 */ cPreRaceHandler PreRaceHandler;
     /* 0x2C */ cStartRaceHandler StartRaceHandler;
@@ -105,7 +106,7 @@ public:
     /* 0x6C */ cInput* Inputs[4];
     /* 0x7C */ int NumberOfPlayersAllocated;
     /* 0x80 */ int NumberOfComputersAllocated;
-    /* 0x84 */ int Unknown84; // counts more riders in Players, behind the players (startReplayCamera); never above 0 here
+    /* 0x84 */ int NumberOfExtraPlayers; // descriptive name: more riders in Players, behind those with a pad; never set above 0
     /* 0x88 */ int NumberOfRidersAllocated; // all of them, as many as the roster has entries
     /* 0x8C */ cPlayer* Players[4];
     /* 0x9C */ cComputer* Computers[6];

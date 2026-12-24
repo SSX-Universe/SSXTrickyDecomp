@@ -94,7 +94,7 @@ enum tBoardSound {
 enum { kLoadingSound_TextTyping = 16 }; // descriptive name
 
 #ifdef SKIP_ASM
-// The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
+// The colours come first, for the match.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "sound/ssxSpeech.h"
@@ -144,8 +144,7 @@ int GetSlipSpeed(cBoarder* rider);
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
 void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch);
 
-// Two inline functions that are no members: the unit would have a copy of an inline member, and retail has none.
-// Descriptive name: frees the sound programs of the boards.
+// Descriptive name: frees the sound programs of the boards. This and the next are no members, for the match.
 static inline void freeBoardPrograms(cBXAudio* audio)
 {
     for (int i = 0; i < 10; i++) {
@@ -354,7 +353,7 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
         while (beat < 0) {
             beat += beats;
         }
-        float scale = 1.0f; // retail multiplies by it, and a literal 1.0f would be folded away
+        float scale = 1.0f; // doesn't match with 1.0f written in place
         SFX_Begin(bank, phraseStart + beat);
         if (BeatTracking) {
             OPTS_Vol(UberBeatVolume);
@@ -1044,7 +1043,7 @@ void cBXAudio::InGameLoad()
     markLoadStep("InGameLoadStart");
     FileParser levels(kpAudioConfigFilename, MEMF_FROMTOP);
     ReadVolumeScaling(&levels, "IGLEVELSCALING", track);
-    i = 5; // retail sets it before these calls
+    i = 5; // set before these calls, as in the original
     MenuSoundHandle = -1;
     ClearBankUse();
     markLoadStep("InGameLoadA");
@@ -2110,7 +2109,7 @@ INCLUDE_ASM("sound/bxaudio", PlayHistoryTimeout__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::PlayHistoryTimeout(int instance)
 {
-    int count = mPlayHistory.Used(); // as retail: not divided by the 4 words of an entry
+    int count = mPlayHistory.Used(); // counts words, not entries of 4 words, as in the original
     for (int i = 0; i < count; i++) {
         int entryInstance = mPlayHistory.Pop();
         int handle = mPlayHistory.Pop();
@@ -2504,7 +2503,7 @@ void cBXAudio::Tweak(cBoarder* rider)
 }
 #endif
 
-void cBXAudio::func_00218E20(cBoarder* rider)
+void cBXAudio::OnGrabHeld(cBoarder* rider)
 {
 }
 

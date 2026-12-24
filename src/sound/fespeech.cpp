@@ -1,5 +1,5 @@
 #include "common.h"
-// The order is retail's: its type names (0x3A1FC8-0x3A25C0) come in the reverse order of the declarations.
+// The order of the headers matters for the match.
 #include "ai/motionstates.h"
 #include "sound/bxaudio.h"
 #include "ai/boarderhandler.h"
@@ -41,8 +41,7 @@ extern tFrontEndLine kFrontEndLines[];
 
 INCLUDE_ASM("sound/fespeech", SayFrontEndLine__8cBXAudioi);
 #ifdef SKIP_ASM
-// Descriptive name: sayLine. Retail copies the three values to the stack before the call, as parameters by value do
-// (60.8% with the call written in place).
+// Descriptive name: says one of a sentence's lines. With the call written in place the callers don't match.
 static inline void sayLine(int sentence, int choice, int language)
 {
     AddSpeechEvent0(sentence, choice, language);
@@ -53,7 +52,7 @@ void cBXAudio::SayFrontEndLine(int line)
 {
     ClearAndPurge(0);
     if (line != -1) {
-        // Pointer arithmetic for retail's address order (93.0% with an index).
+        // kFrontEndLines[line] doesn't match.
         sayLine((kFrontEndLines + line)->Sentence, (kFrontEndLines + line)->Choice, GetSpeechLanguageMask());
         SPEECH_Update();
     }
@@ -61,8 +60,7 @@ void cBXAudio::SayFrontEndLine(int line)
 #endif
 
 INCLUDE_ASM("sound/fespeech", _GLOBAL_$I$GetSpeechLanguageMask__Fv);
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// After the functions, for the match: the static initialiser is named after the first global of the file.
 tFrontEndLine kFrontEndLines[81] = {
     { 0x1, 0x20000000 }, { 0x1, 0x1 }, { 0x1, 0x2 }, { 0x2, 0x20000000 },
     { 0x2, 0x1 }, { 0x2, 0x2 }, { 0x2, 0x4 }, { 0x4, 0x20000000 },

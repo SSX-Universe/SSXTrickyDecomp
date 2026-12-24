@@ -8,8 +8,7 @@
 #include "realmem.h"
 #include "main/riderstats.h"
 
-// Descriptive name: a board's number among all boards (12 for each rider). A type of its own: retail keeps the stores
-// of the three kinds of value below apart.
+// Descriptive name: a board's number among all boards (12 for each rider). A type of its own, for the match.
 enum tBoardNumber { BOARDNUMBER_NONE = -1, BOARDNUMBER_COUNT = 144 };
 
 // Descriptive name: the numbers of an outfit's files.

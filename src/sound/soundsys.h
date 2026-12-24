@@ -18,11 +18,7 @@ enum eSOUNDMANAGER_SETMODE {
     keSOUNDMANAGER_SETMODE_SUCCESS = 2,
 };
 
-// The platform's sound memory manager (cPS2SoundManager on the PS2). Virtual order follows the retail calls
-// (SetMode +0x10, Shutdown +0x18, AllocSoundMem +0x20, DeallocSoundMem +0x28, SetSoundMemLoadLimits +0x30,
-// RestoreSoundMemLoadLimits +0x38) and the SSX 3 decomp; the slots no decompiled code calls are placeholders.
-// They are pure: retail has the class's type name in every file that includes this header, and no function of the class
-// but Construct.
+// The platform's sound memory manager (cPS2SoundManager on the PS2). The slots that no decompiled code calls are placeholders.
 class cSoundManager {
 public:
     virtual void Init(eSOUNDDEF_MODE mode) = 0;
@@ -43,7 +39,7 @@ public:
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual void Unknown_2() = 0;
     virtual unsigned int SndRand() = 0;
-    cSoundManager* GetSoundManager(); // SSX 3's name (inline there)
+    cSoundManager* GetSoundManager(); // SSX 3's name
 
     /* 0x0 */ cSoundManager* pManager;
     /* 0x4 */ // vtable pointer

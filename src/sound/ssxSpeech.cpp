@@ -863,7 +863,7 @@ void cBXAudio::SayResultsScreen()
             }
         }
     } else if (roster->Mode == kGameModeCircuitShowoff) {
-        // The match needs the named result (98.3% with the call in the test).
+        // Doesn't match with the call in the test.
         bool medal = getShowoffMedal(results->Records[0].TotalPoints, roster->Course) != kMedalNone;
         if (medal) {
             addNextLevelEvent(0x11, 4, language, kind);
@@ -2368,8 +2368,7 @@ void cBXAudio::SayPathBigJump(cBoarder* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", SayUberStart__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayUberStartEvent. The return value it passes on is why retail doesn't end with a tail call (82.5%
-// with the call in place).
+// Descriptive name. Written in place it doesn't match.
 static inline int sayUberStartEvent()
 {
     return addUberStartEvent();
@@ -2508,7 +2507,7 @@ int GetRankSpeechParm(cBoarder* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", SayRankingChange__8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
-// Descriptive name: sayRankingEvent, like sayUberStartEvent (96.3% with the call in place).
+// Descriptive name. Written in place it doesn't match.
 static inline int sayRankingEvent(const int& player, const int& ranking, const int& size)
 {
     return addRankingEvent(player, ranking, size);
@@ -2537,7 +2536,7 @@ void cBXAudio::SayRankingChange(cBoarder* rider, int previous, int current)
 
 INCLUDE_ASM("sound/ssxSpeech", SayPunch__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayPunchEvent, like sayUberStartEvent (80.1% with the call in place).
+// Descriptive name. Written in place it doesn't match.
 static inline int sayPunchEvent()
 {
     return addPunchEvent();
@@ -2920,7 +2919,7 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     if (opponentHeard && riderHeard) {
         opponentTalks = BXrand() & 1;
     } else if (riderHeard) {
-        opponentTalks = 0; // already 0; retail has the move too (0x234DD4 and 0x234DE8)
+        opponentTalks = 0; // already 0, set again in the original too
     }
     cBoarder* focus = audio->GetFocusRider(-1);
     if (rider->Driver != kDriver_Player && opponent->Driver != kDriver_Player && rider != focus && opponent != focus) {

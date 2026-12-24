@@ -69,7 +69,7 @@ INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 extern int gRenderAfterUpdates;
 
 // Descriptive name: runs one module: starts it, steps it while it runs, then deletes it and makes the next one.
-// The match needs an inline function: it leaves the inner loop from its middle with a return, not with a break.
+// Written in place it doesn't match.
 inline void cAppMan::runOneModule()
 {
     int steps = 0;
@@ -201,7 +201,7 @@ INCLUDE_ASM("bx/appman", func_0017CBC8);
 
 INCLUDE_ASM("bx/appman", func_0017CC08);
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// After the functions, for the match: the static initialiser is named after the first global of the file.
 class cApplication;
 cApplication* cAppMan::TheAppMan = 0;
 int gRenderAfterUpdates = 1;

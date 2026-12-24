@@ -1,9 +1,7 @@
 #ifndef MAIN_GAME_H
 #define MAIN_GAME_H
 
-// No #pragma interface here (SSX 3's main/game.h has one): with it GCC would write restoreViews and useOneView, which
-// end in a call and so aren't taken in line, in front of main/game's code. Retail has them among cGame's other inline
-// members.
+// No #pragma interface here, for the match: it would move the copies of the inline members in front of main/game's code.
 
 #include "bx/appman.h"
 #include "bx/bxobjnode.h"
@@ -48,7 +46,7 @@ struct tGameView {
     /* 0x20 */ cRenderView View;
 
     tGameView() {}
-    // Written out: retail copies a view field by field, down to the members of View (resetViews, showLeaderFirst).
+    // Written out, for the match: resetViews and showLeaderFirst copy a view field by field.
     tGameView(const tGameView& v) : Window(v.Window)
     {
         Camera = v.Camera;
@@ -121,9 +119,8 @@ public:
         NumViews = UsualNumViews;
         divideScreen(this);
     }
-    // A view by its index and the view being drawn. Most of retail's uses add the index to the object before the
-    // array's offset, which this gives and Views[index] written in place doesn't; the game's own createViews and
-    // resetViews only match with Views[index].
+    // A view by its index and the view being drawn. createViews and resetViews only match with Views[index], most others with
+    // these.
     // Descriptive name: returns a view by its index.
     tGameView* getView(int index) { return &Views[index]; }
     // Descriptive name: returns the view being drawn.

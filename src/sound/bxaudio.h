@@ -84,8 +84,7 @@ struct tSoundVolume {
     /* 0x8 */ float appliedVolume;
 };
 
-// Descriptive name: the option for arcade sounds. An enum, as retail's constructor reads mPlayHistory's size before it
-// stores this, which it wouldn't for an int.
+// Descriptive name: the option for arcade sounds. An enum: the constructor doesn't match with an int.
 enum tArcadeSFX {
     kArcadeSFXOff,
     kArcadeSFXOn
@@ -121,14 +120,12 @@ struct tBoardProg {
     /* 0x4C */ int Value;
 };
 
-// The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred
-// from cBoarder::checkRailBoardCollisions, which loads and stores ints around its store (99.9% with an int).
+// Descriptive name: the raw surface code of the rail a rider is on. An enum: checkRailBoardCollisions doesn't match with an int.
 enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
 
-// The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
-// ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp): both sit on cController and drive the sound system for the game. Tricky's
-// class is the earlier one and its layout differs from SSX 3's, so the members keep offset names until they are
-// settled. Only what decompiled code uses is declared. Size 0x7DE0 as far as known.
+// The game's audio front end (RTTI: cBXAudio : cController), the earlier form of SSX 3's cSSXAudio (src/sound/ssxAudio.cpp,
+// ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp) with another layout. Only what decompiled code uses is declared. Size 0x7DE0 as far as
+// known.
 class cBXAudio : public cController {
 public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
@@ -239,7 +236,8 @@ public:
     void LoadAmbienceNames(const char* path);
     // Descriptive name: Plays a song in the jukebox.
     void PlayJukeboxSong(int index);
-    void func_00218E20(cBoarder* rider);
+    // Descriptive name: called for every tick that a grab is held; empty in the finished game.
+    void OnGrabHeld(cBoarder* rider);
     // Descriptive name: fades out the sound kept for the rider.
     void FadeRiderSound(cBoarder* rider);
     // Descriptive name: Writes the names of the sound banks.

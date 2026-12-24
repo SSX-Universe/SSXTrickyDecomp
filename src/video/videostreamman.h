@@ -24,7 +24,7 @@ enum tStreamShapeFormat {
 // Descriptive name: the most films a cVideoStreamMan has.
 enum { kMaxVideoStreams = 3 };
 
-// A film decoded into a texture (retail's symbol name). Size 0x118.
+// A film decoded into a texture. Size 0x118.
 class cVideoStream {
 public:
     cVideoStream(int width, int height);

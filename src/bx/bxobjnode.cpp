@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The match needs this order: .rodata has the type names of these headers' classes, the last declared first.
+// The order of the headers matters for the match.
 #include "gamedelete.h"
 #include "gamevecdelete.h"
 #include "bx/bxobjnode.h"

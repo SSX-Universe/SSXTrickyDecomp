@@ -93,7 +93,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
     tIntersectInfo info;
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
-    // How far along the line the nearest hit is, negative without one. The match needs it.
+    // How far along the line the nearest hit is, negative without one.
     float hitParam = terrainIntersect(table, &line, &info, 0);
     int found = 0;
     if (hitParam >= 0.0f) {
@@ -110,7 +110,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
 
 INCLUDE_ASM("intersect/intersect", splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo);
 #ifdef SKIP_ASM
-// Descriptive names (each is inlined several times below).
+// Descriptive names.
 inline bool isNear(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& position, float radius)
 {
     bool near = false;
@@ -291,7 +291,7 @@ void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector*
 INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2);
 #ifdef SKIP_ASM
 
-// Descriptive names (each is inlined twice or more below).
+// Descriptive names.
 // How much of a light is left at a distance: from 100 on it falls with the distance, its square or its cube.
 inline float lightFalloff(int decayRate, float distance)
 {

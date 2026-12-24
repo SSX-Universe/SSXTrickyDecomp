@@ -135,8 +135,8 @@ static inline float clampLevel(float level, float low, float high)
     return result;
 }
 
-// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. Retail keeps
-// this step's temporaries apart from those of the caller, which an inline does and the same line in place doesn't.
+// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. Written in place it
+// doesn't match.
 static inline t4Vector viewPosition(const t4Matrix& view)
 {
     return -1.0f * view.getOffset();
