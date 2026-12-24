@@ -41,9 +41,9 @@ static inline float dot(const t3vect& a, const t3vect& b)
 INCLUDE_ASM("camera/camlook", aimShot__8tCamLookP8tCamShotP10tCamTargetiPfiif);
 #ifdef SKIP_ASM
 // Descriptive name: The x of the last direction to the camera's target.
-float gLastTargetX; // the last direction to the target in the ground plane
+extern float gLastTargetX; // the last direction to the target in the ground plane
 // Descriptive name: The y of the last direction to the camera's target.
-float gLastTargetY;
+extern float gLastTargetY;
 
 // Turns the shot to what the camera looks at.
 void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6)
