@@ -767,6 +767,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E870` | `src/camera/camempty4` | descriptive | as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own |
 | `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188 |
 | `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0 |
+| `tu_00196B18` | `src/path/patheditor1` | descriptive | probably the path editor, which the release leaves out; which of its files isn't known (fits and doubts: "The path editor's files" in doc/name_sources.md); only the static initialiser of a header's colours is left |
 
 ## How the riders get on: `cAggressionManager`, `tOpinion`, `tRiderId`, `tRelation` (2026-12-24)
 

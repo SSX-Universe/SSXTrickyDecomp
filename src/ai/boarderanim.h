@@ -253,10 +253,10 @@ public:
     void expireRule(cBoarderSequence* sequence);
     // Descriptive name: where the current animation of a layer starts, scaled to the rider.
     t4Vector getCurrentAnimPosition(int layer);
-    // Descriptive name: the first mark of an animation, -1 if it has none.
-    int getAnimMark(int id);
-    // Descriptive name: sets the first mark an animation has; -1 clears them all.
-    void setAnimMark(int id, int mark);
+    // Descriptive name: the frame at which an animation's first sound starts, -1 if it has none.
+    int getAnimSoundFrame(int id);
+    // Descriptive name: changes an animation's first sound; -1 takes all its sounds out.
+    void setAnimSound(int id, int sound);
     // Starts an animation; start is a tAnimStart, to which offset adds frames. Returns the id that now plays.
     int play(int id, int offset, int start);
     int getCurrentAnimID(int layer);

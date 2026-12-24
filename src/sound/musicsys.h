@@ -116,7 +116,7 @@ public:
     // Descriptive name: Remembers the rider and starts the beat monitor, unless it's running already.
     void startBeatTracking(cBoarder* rider); // starts the beat monitor (unnamed)
     // Descriptive name: Counts the active songs before CurrentSong, which is its place in the active list.
-    int getCurrentSongIndex(); // how many songs have been played (the set bits of PlayedSongMask, unnamed)
+    int getCurrentSongIndex();
     void MUSIC_Play(const char* name, int bank, float* volControl); // plays a song by name (SSX 3's name)
     void MUSIC_Start(const char* name, int bank); // (SSX 3's name)
     // Descriptive name: Stops the beat monitor if it was started for a rider.
@@ -134,7 +134,7 @@ public:
     void MUSIC_Event(int value);
     // Descriptive name: sends an event with priority 1 to the song.
     void sendUrgentEvent(int value);
-    // Descriptive name: Counts the songs set in PlayedSongMask.
+    // Descriptive name: Counts the songs set in ActiveSongMask.
     int getNumActiveSongs();
     // Descriptive name: Goes back to the active song before this one.
     void MUSIC_PrevSong();
@@ -165,8 +165,8 @@ public:
         return -1;
     }
     int MUSIC_GetNumSongs() { return mNumSongs; }
-    // Descriptive name: returns how many songs SetSectionSongs marked.
-    int getNumMarkedSongs() { return NumMarkedSongs; }
+    // Descriptive name: how many songs SetSectionSongs made active, without counting the bits.
+    int getActiveSongCount() { return NumActiveSongs; }
     char* MUSIC_SongName() { return SongNames[CurrentSong]; }
     // Descriptive name: Returns the loop path of the current song.
     char* getCurrentLoopPath() { return mLoopPaths[CurrentSong]; }
@@ -189,22 +189,21 @@ public:
     int IsSongPlaying() { return mSongPlaying; }
     // Descriptive name: the part of the front end's song that plays.
     int getFrontEndPart() { return FrontEndPart; }
-    // Unnamed.
-    // Descriptive name: the loop bank file of the song with this index among the marked ones.
-    char* getPlayedSongPath(int index); // a played song's loop bank file
+    // Descriptive name: the loop bank file of the song with this index among the active ones.
+    char* getActiveSongPath(int index);
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
-    // Descriptive name: marks the songs that a section of music.inf lists as the ones to play, and goes to the first.
-    void SetSectionSongs(const char* section); // marks the songs the section of music.inf lists as played
+    // Descriptive name: makes the songs that a section of music.inf lists the active ones, and goes to the first.
+    void SetSectionSongs(const char* section);
 
     /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
     /* 0x1260 */ char mBasePath[0x80]; // the music directory (SSX 3's name)
     /* 0x12E0 */ char SongNames[32][0x20];
     /* 0x16E0 */ char mLoopPaths[32][0x100]; // each song's loop bank file
     /* 0x36E0 */ int mNumSongs;
-    /* 0x36E4 */ int NumMarkedSongs;
+    /* 0x36E4 */ int NumActiveSongs;
     /* 0x36E8 */ int CurrentSong;
-    /* 0x36EC */ int PlayedSongMask; // one bit per song
+    /* 0x36EC */ int ActiveSongMask; // the songs that may play, one bit per song
     /* 0x36F0 */ cMusicStream* mSongInstance;
     /* 0x36F4 */ float mFadeStep; // volume fade: step per callback
     /* 0x36F8 */ float mFadeVolume; // the volume reached

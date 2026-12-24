@@ -7,28 +7,29 @@
 #include "ai/airefman.h"
 #include "object/objunknown346488.h"
 
-// Descriptive name: marks a group's instances as active without starting anything.
-void markGroupActive(cCourseRefMan* man, void* object);
-// Descriptive name: marks a group's instances as active and starts their scripts.
-void activateGroup(cCourseRefMan* man, void* object);
-// Descriptive name: marks a group's instances as inactive and runs their end scripts.
-void deactivateGroup(cCourseRefMan* man, void* object);
-
+struct tPS2TGroup;
 class cAIWorld;
 
-// Clears the entries, then calls resetObjects; restartWorld forwards to it.
-// Descriptive name: forgets every loaded part of the course and puts its objects back as they were.
+// Descriptive name: forgets the active groups and puts the course's objects back as they were.
 void resetWorld(cAIWorld* world);
 
-// A slot of cAIWorld's table: the object, how many updates it has left, and a flag.
+// Descriptive names, in all of this file but cAIWorld. The course is a grid of groups of instances (tPS2TGroup). Only the groups
+// near a rider are active: their scripts run, and the riders can touch their instances.
+// Marks a group's instances as active without starting anything.
+void markGroupActive(cCourseRefMan* man, void* object);
+// Marks a group's instances as active and starts their scripts.
+void activateGroup(cCourseRefMan* man, void* object);
+// Marks a group's instances as inactive and runs their end scripts.
+void deactivateGroup(cCourseRefMan* man, void* object);
+
+// An active group.
 struct tAIWorldEntry {
-    /* 0x0 */ void* Object;
-    /* 0x4 */ short Count;
-    /* 0x6 */ short Flag;
+    /* 0x0 */ tPS2TGroup* Group; // 0 for a free entry
+    /* 0x4 */ short Count; // set to 1 when a rider needs the group and counted down at each update; it goes at 0
+    /* 0x6 */ short IsNew; // whether its scripts have still to be started
 };
 
-// RTTI name; the node that keeps the objects the AI cars react to alive. Slot 1 is its update. Only what
-// decompiled code uses is declared.
+// The node that keeps the groups near the riders active (RTTI name).
 class cAIWorld : public cBxObjNode {
 public:
     cAIWorld(int bucket) : cBxObjNode(bucket) {}
@@ -37,30 +38,31 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
 
-    // Descriptive name: forgets every loaded part of the course.
-    void clear(); // clears both arrays
-    // Descriptive name: asks for the cells of the AI world around a position.
-    void requestCellsAround(const t4vect& position);
-    // Descriptive name: counts every loaded part of the course down.
+    // Forgets every active group.
+    void clear();
+    // Asks for the groups around a position.
+    void requestGroupsAround(const t4vect& position);
+    // Counts every active group down.
     void ageEntries();
-    void func_001162F8();
-    // Descriptive name: drops every loaded part of the course.
+    // Starts the groups that are new and stops those that nobody has asked for.
+    void updateGroups();
+    // Stops every active group.
     void dropAll();
-    // Descriptive name: asks for a part of the course by its number.
+    // Asks for a group by its number.
     void request(int id);
-    // Descriptive name: forgets every loaded part of the course and puts its objects back as they were. A member: retail has it
-    // out
-    // of line only in ai/aiworld, although main/game calls it.
+    // A member, unlike the function it calls: it is out of line only in ai/aiworld, although main/game calls it.
     void restartWorld() { resetWorld(this); }
 
-    /* 0x00C */ tAIWorldEntry Entries[0x6C];
-    /* 0x36C */ int Slots[0x6C]; // the id of each entry's object (-1 for none)
+    enum { kMaxGroups = 108 };
+
+    /* 0x00C */ tAIWorldEntry Entries[kMaxGroups];
+    /* 0x36C */ int GroupIds[kMaxGroups]; // the number of each entry's group, -1 for none; the replay keeps these
 };
 
-void func_00115DB8(cAIWorld* world); // the same as clear
-// Called with a cAIWorld, which it doesn't use.
-// Descriptive name: puts the course's objects back as they were, and frees what was made for them.
+// Called when a course is loaded and when it is left.
+void initWorld(cAIWorld* world);
+void shutdownWorld(cAIWorld* world);
+// Puts the course's objects back as they were, and frees what was made for them. It doesn't use world.
 void resetObjects(cAIWorld* world);
-void func_00115DE8(cAIWorld* world);
 
 #endif /* AI_AIWORLD_H */

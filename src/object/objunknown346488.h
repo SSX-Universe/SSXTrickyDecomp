@@ -40,7 +40,10 @@ struct tPolyModelMeshList {
     /* 0x4 */ int Count;
 };
 
-// A list of up to 0xA2 terrain groups (the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
+// Descriptive name: the most terrain groups a course can have.
+enum { kMaxTerrainGroups = 162 };
+
+// A list of up to 162 terrain groups (the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
 // Descriptive name: A list of the terrain's patch groups.
 class cPatchGroupList {
 public:
@@ -53,7 +56,7 @@ public:
     // Descriptive name: Adds a patch group to the list.
     void addGroup(tPS2TGroup* group); // adds one
 
-    /* 0x000 */ tPS2TGroup* Groups[0xA2];
+    /* 0x000 */ tPS2TGroup* Groups[kMaxTerrainGroups];
     /* 0x288 */ int Count;
 };
 
@@ -112,7 +115,7 @@ public:
 // Descriptive name: The loaded course's shared data that the world nodes read.
 extern cCourseData gCourseData;
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestCellsAround and three
+// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestGroupsAround and three
 // functions of intersect/intersect have them in line.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {

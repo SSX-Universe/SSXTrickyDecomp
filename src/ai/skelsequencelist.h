@@ -1,43 +1,43 @@
 #ifndef AI_SKELSEQUENCELIST_H
 #define AI_SKELSEQUENCELIST_H
 
-// Descriptive file name. Not in ai/skelsequence.h: that header's inline functions are all written in
-// animation/skelsequence (#pragma interface), and retail has cSkelSequence's constructor there but not the list's.
+// Descriptive file name. Not in ai/skelsequence.h: that header's inline functions are all written in animation/skelsequence
+// (#pragma interface), and the list's constructor isn't there.
 
 #include "ai/skelsequence.h"
 
-// The two sentinel nodes are 0x38 bytes apart. The list type name is unknown.
 class cBoarderSequence;
-// descriptive name
+
+// The animation sequences of one layer of a rider. Descriptive names, but for remove, expire and clearExpireRules.
 class tSkelSequenceList {
 public:
     tSkelSequenceList() { init(); }
-    // Descriptive name: makes every sequence of the list fade out.
+    // Makes every sequence of the list fade out.
     void fadeOutAll(int frames);
-    // Descriptive name: turns every sequence of the list by an angle.
+    // Turns every sequence of the list by an angle.
     void changeHeadingOffset(float delta);
-    // Descriptive name: sets the mirror flag of every sequence of the list.
+    // Sets the mirror flag of every sequence of the list.
     void setIsFlipped(bool value);
-    // Descriptive name: the list's sequence with this id.
+    // The list's sequence with this id.
     cBoarderSequence* getSequence(int id);
-    // Descriptive name: makes a sequence.
+    // Makes a sequence.
     cBoarderSequence* newSequence();
     void clearExpireRules();
-    // Descriptive name: writes every sequence of the list to the replay.
+    // Writes every sequence of the list to the replay.
     void writeToReplayFrame(cBxReplayFrame* data);
-    // Descriptive name: reads the sequences of the list from the replay.
+    // Reads the sequences of the list from the replay.
     void readFromReplayFrame(cBxReplayFrame* data);
-    // Descriptive name: Adds the sequence at the front of the list.
+    // Adds the sequence at the front of the list.
     void addHead(cSkelSequence* node);
     void remove(cSkelSequence* node);
-    // Descriptive name: Empties the list.
+    // Empties the list.
     void init();
-    // Descriptive name: Returns the sequence with this index.
+    // Returns the sequence with this index.
     cSkelSequence* get(int index);
-    // Descriptive name: Returns the number of sequences in the list.
+    // Returns the number of sequences in the list.
     int getCount();
     void expire(cSkelSequence* node);
-    // Descriptive name: Removes every sequence from the list.
+    // Removes every sequence from the list.
     void clear();
 
     /* 0x00 */ cSkelSequence Head;

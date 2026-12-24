@@ -38,8 +38,9 @@ void PATH_fade(int tracks, int volume, int milliseconds);
 int PATH_numtracks(unsigned int projects);
 int PATH_shutdown(void);
 
-void func_002C0AF8(void (*callback)(int project, int node)); // sets the callback for control nodes
-int func_002C1500(int projects, unsigned int* time); // the first pending event's number, or -1
+// Descriptive names: sets what is told each control node that a track passes; the first pending event's number, or -1.
+void PATH_setnodecallback(void (*callback)(int project, int node));
+int PATH_nextevent(int projects, unsigned int* time);
 
 #ifdef __cplusplus
 }
