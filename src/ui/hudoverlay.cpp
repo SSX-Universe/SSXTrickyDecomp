@@ -20,6 +20,7 @@
 #include "ui/replayoverlay.h"
 #include "ui/resultsoverlay.h"
 #include "ui/saveoverlay.h"
+#include "render/unknown337fe8.h"
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.
 extern tHUDScale gHUDNumberScales[14];
