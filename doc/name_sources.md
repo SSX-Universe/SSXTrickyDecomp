@@ -441,6 +441,12 @@ They can't pair in objdiff as they are: with no public symbol, GCC names the ini
 `tu_0010AFE8` with `ui/overlaycolours.h` already compiles to retail's instructions (apart from the unlinked `.bss`
 addends and the alignment nop). Counting them needs a tool that pairs a unit's only initialiser, not a split change.
 
+### Split pass 11 (2026-12-24)
+
+| Old unit or range | New file | Evidence |
+|---|---|---|
+| `_Unknown/tu_0018E850` | `replay/replay` | both hold `cReplay`, and nothing ends a file at 0x18F020. `cReplay`'s constructor, destructor and `reset` (0x18E850-0x18F020) use `cUnknown195440::clear`, `func_001956C8` and the destructors of `cUnknown193A78` and `cReplayFrame`. A file of their own would have its copies of these inline functions at its end; retail has one set, after `replay/replay`'s static initialiser (0x195690-0x195730). Compiled as one file, they come out there in retail's order. The static initialiser is now named after the file's first function (`_GLOBAL_$I$__7cReplayiii`) |
+
 ### Split pass check: `object/railmannode` stays one unit (2026-12-19)
 
 The unit holds about 20 node classes that SSX 3 keeps in separate files (`debouncenode`, `boostnode`, `fencenode`,

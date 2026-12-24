@@ -30,6 +30,11 @@ intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
 path/aipath .bss 0x003CDF38
 path/aipath =__ti7cAIPath 0x0040B778
 path/pathsys .bss 0x003CE238
+render/fogman =__ti10cFogObjMan 0x0040BA18
+render/fogman =__ti10cFogVolume 0x003BBC20
+render/fogman =__ti11cGameModule 0x003BBB58
+render/fogman =__ti11cLoadModule 0x003BBB60
+render/fogman =__ti13cPS2FogVolume 0x0040BA28
 sound/bankmanager =__ti12cBankManager 0x0040BB68
 sound/bankmanager =__ti13cSoundManager 0x003BBB50
 sound/bankmonitor =__ti12cBankMonitor 0x0040BB78
