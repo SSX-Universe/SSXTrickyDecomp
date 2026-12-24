@@ -3518,24 +3518,9 @@ INCLUDE_RODATA("object/railmannode", D_0036DDC0);
 
 INCLUDE_ASM("object/railmannode", __tf8cTexFlip);
 
-INCLUDE_ASM("object/railmannode", clearUVScrollDrawn__Fv);
-#ifdef SKIP_ASM
-// Descriptive name: marks every scrolled model as not yet drawn this frame.
-void clearUVScrollDrawn()
-{
-    for (int i = 0; i < 128; i++) {
-        gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
-    }
-}
-#endif
+INCLUDE_ASM("object/railmannode", clearUVScrollDrawn__13cUVScrollNode);
 
-INCLUDE_ASM("object/railmannode", clearUVScrollModels__Fv);
-#ifdef SKIP_ASM
-void clearUVScrollModels()
-{
-    MEM_fill(gUVScrollModelUses, 0, sizeof(gUVScrollModelUses));
-}
-#endif
+INCLUDE_ASM("object/railmannode", clearUVScrollModels__13cUVScrollNode);
 
 INCLUDE_ASM("object/railmannode", __tf13cUVScrollNode);
 

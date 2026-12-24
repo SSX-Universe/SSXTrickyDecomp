@@ -242,7 +242,7 @@ void loadCourse(cObjUnknown346488* obj, int course)
             }
         }
     }
-    clearUVScrollModels();
+    cUVScrollNode::clearUVScrollModels();
 }
 #endif
 

@@ -17,6 +17,7 @@
 #include "math/vector2.h"
 #include "object/materialrecord.h"
 #include "object/rigidbody.h"
+#include "string.h"
 #include "video/videostreamman.h"
 
 class cBoarder;
@@ -514,6 +515,16 @@ public:
     void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
+    // The next two are static members by their place in retail, before this class's type info.
+    // Descriptive name: empties the table of the scrolled models.
+    static void clearUVScrollModels() { MEM_fill(gUVScrollModelUses, 0, sizeof(gUVScrollModelUses)); }
+    // Descriptive name: marks every scrolled model as not yet drawn this frame.
+    static void clearUVScrollDrawn()
+    {
+        for (int i = 0; i < 128; i++) {
+            gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
+        }
+    }
 
     /* 0x50 */ tMakeUVScrollData* Unknown50;
     /* 0x54 */ t2Vector UVScroll; // SSX 3's name; from the script data, then set by signals 1 and 2
