@@ -858,7 +858,7 @@ INCLUDE_ASM("main/gamedata", func_00163AB0__9cGameData);
 void cGameData::func_00163AB0()
 {
     if (Roster.Mode == 4 || Roster.Mode == 5) {
-        Unknown3260 = static_cast<tUnknown3260>(Unknown320C.nextRace());
+        Unknown3260 = Unknown320C.nextRace();
     } else {
         if (Roster.Mode == 6) {
             Roster.Mode = kGameMode4;

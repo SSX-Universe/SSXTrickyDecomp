@@ -183,19 +183,19 @@ void tAIUnknown320C::saveRelations()
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", nextRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
-int tAIUnknown320C::nextRace()
+tUnknown3260 tAIUnknown320C::nextRace()
 {
     if (Roster->Mode == 4) {
         if (checkQualified()) {
             Unknown14 = static_cast<tRivalRace>(Unknown14 + 1);
             setupRace();
-            return 4;
+            return tUnknown3260_4;
         }
     } else {
         func_0016D0A8();
     }
     Unknown14 = RIVAL_RACE_FIRST;
-    return 2;
+    return tUnknown3260_2;
 }
 #endif
 
