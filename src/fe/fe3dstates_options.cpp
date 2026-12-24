@@ -414,7 +414,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -428,7 +428,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -442,7 +442,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -456,7 +456,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -470,7 +470,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -484,7 +484,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -498,7 +498,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -513,7 +513,7 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* item = new ("f3wlstArcadeSFX", 0)
             cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));

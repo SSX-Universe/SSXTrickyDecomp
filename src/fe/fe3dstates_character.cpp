@@ -1152,7 +1152,7 @@ void cFE3DStateTrickBook::onUpdate()
     }
     if (Loading == kTrickBookLoad_Portrait) {
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-            Portrait->Texture = 0x86;
+            Portrait->Texture = kFEPicture_TrickBookPortrait;
             Portrait->setActive(0);
             Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             Loading = kTrickBookLoad_None;
@@ -1171,7 +1171,7 @@ void cFE3DStateTrickBook::onUpdate()
                 } else {
                     entry->setEnabled(0);
                 }
-                entry->Texture = i + 0x7C;
+                entry->Texture = kFEPicture_FirstTrick + i;
             }
             TrickList->setSelectedByIndex(0);
             float gap = TrickList->Spacing;
@@ -1400,7 +1400,7 @@ void cFE3DStateRiderProfile::createPages()
     portrait->setSize(180.0f, 364.0f, 0.0f, 0.0f);
     portrait->setPosition(0.0f, 58.0f, 0.0f, 1.0f);
     portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    portrait->Texture = 0x7C;
+    portrait->Texture = kFEPicture_ProfileBiography;
     portrait->DrawLayer = 2;
     addWidgetToEnd(portrait);
     Portrait = portrait;
@@ -2202,35 +2202,35 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
     case kProfilePage_Biography:
         setTextByID(HelpText, kFEHelp_RiderBio);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7C;
+        Portrait->Texture = kFEPicture_ProfileBiography;
         PageGroups[kProfilePage_Biography]->setVisible(true);
         PageGroups[kProfilePage_Biography]->setActive(1);
         break;
     case kProfilePage_Status:
         setTextByID(HelpText, kFEHelp_RiderWCStatus);
         Portrait->setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
-        Portrait->Texture = 0x7D;
+        Portrait->Texture = kFEPicture_ProfileStatus;
         PageGroups[kProfilePage_Status]->setVisible(true);
         PageGroups[kProfilePage_Status]->setActive(1);
         break;
     case kProfilePage_Interview:
         setTextByID(HelpText, kFEHelp_RiderInterview);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7F;
+        Portrait->Texture = kFEPicture_ProfileInterview;
         PageGroups[kProfilePage_Interview]->setVisible(true);
         PageGroups[kProfilePage_Interview]->setActive(1);
         break;
     case kProfilePage_Backstory:
         setTextByID(HelpText, kFEHelp_RiderBackstory);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7D;
+        Portrait->Texture = kFEPicture_ProfileStatus;
         PageGroups[kProfilePage_Backstory]->setVisible(true);
         PageGroups[kProfilePage_Backstory]->setActive(1);
         break;
     case kProfilePage_Bests:
         setTextByID(HelpText, kFEHelp_RiderBest);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7E;
+        Portrait->Texture = kFEPicture_ProfileBests;
         PageGroups[kProfilePage_Bests]->setVisible(true);
         PageGroups[kProfilePage_Bests]->setActive(1);
         break;

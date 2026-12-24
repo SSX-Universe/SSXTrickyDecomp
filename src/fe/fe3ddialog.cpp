@@ -85,15 +85,18 @@ void cFE3DDialog::drawBox()
             drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_TopLeft]), x, y, width, height, 0);
             x = Position.Vector.X + Size.Vector.X;
             y = Position.Vector.Y;
-            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_TopRight]), x, y, width, height, 8);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_TopRight]), x, y, width, height,
+                PICTURE_FROM_RIGHT);
         }
         if (hasBottomEdge()) {
             x = Position.Vector.X + Size.Vector.X;
             y = Position.Vector.Y + Size.Vector.Y;
-            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_BottomRight]), x, y, width, height, 0xC);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_BottomRight]), x, y, width, height,
+                PICTURE_FROM_BOTTOM | PICTURE_FROM_RIGHT);
             x = Position.Vector.X;
             y = Position.Vector.Y + Size.Vector.Y;
-            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_BottomLeft]), x, y, width, height, 4);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_BottomLeft]), x, y, width, height,
+                PICTURE_FROM_BOTTOM);
         }
         graphics->SetDrawLayer(saved);
     }

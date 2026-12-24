@@ -27,6 +27,8 @@ enum tFrontEndPicture {
     kFEPicture_DialogBottomRight = 0x16,
     kFEPicture_DialogTopLeft = 0x17,
     kFEPicture_DialogTopRight = 0x18,
+    kFEPicture_OptionBarEmpty = 0x19,
+    kFEPicture_OptionBarFilled = 0x1A,
     kFEPicture_RankReached = 0x1B,
     kFEPicture_Rank = 0x1C, // one the rider still has to reach
     kFEPicture_BarFilled = 0x1D,
@@ -75,6 +77,13 @@ enum tFrontEndPicture {
     kFEPicture_DVDBrodi = 0x79,
     kFEPicture_DVDMarisol = 0x7A,
     kFEPicture_TrickVideo = 0x7B, // the picture that the trick book's movies are drawn into
+    // These are loaded again for each rider: the pictures of the profile's pages, and those of the trick book in the same places.
+    kFEPicture_ProfileBiography = 0x7C,
+    kFEPicture_ProfileStatus = 0x7D, // the backstory's too
+    kFEPicture_ProfileBests = 0x7E,
+    kFEPicture_ProfileInterview = 0x7F,
+    kFEPicture_FirstTrick = 0x7C,
+    kFEPicture_TrickBookPortrait = 0x86,
 };
 
 // A widget that draws a text that is broken into lines. Size at least 0x159C.

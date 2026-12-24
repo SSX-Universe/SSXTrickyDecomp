@@ -969,7 +969,7 @@ void cFE3DWNameEntry::renderText()
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;
             float iconY = y + height - static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_DeleteKey))->Height;
-            drawPictureScaled(getOverlayPicture(this, kFEPicture_DeleteKey), x, iconY, 0x20, 1.0f, 1.0f);
+            drawPictureScaled(getOverlayPicture(this, kFEPicture_DeleteKey), x, iconY, PICTURE_CENTRED_X, 1.0f, 1.0f);
         } else {
             cAppMan::TheAppMan->MenuFont->textCentred(TextScale, x, y, text);
         }
