@@ -11,12 +11,4 @@ public:
     ~cUnknown270218();
 };
 
-// Size 0x8. The implicit destructor matches the tail call to the base destructor.
-class cListFE3DFindHashNameOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-
-    /* 0x04 */ int Hash;
-};
-
 #endif /* UNKNOWN_TU_00270038_H */

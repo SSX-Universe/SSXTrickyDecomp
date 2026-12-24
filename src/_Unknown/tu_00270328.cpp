@@ -1,6 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "fe/fe3dsound.h"
 #include "sound/bxaudio.h"
 #include "fe/fe3dscene.h"
@@ -677,3 +678,119 @@ INCLUDE_ASM("_Unknown/tu_00270328", _GLOBAL_$I$__10cFE3DSoundi);
 INCLUDE_RODATA("_Unknown/tu_00270328", _vt$10cFE3DSound);
 
 INCLUDE_ASM("_Unknown/tu_00270328", __tf10cFE3DSound);
+
+INCLUDE_ASM("_Unknown/tu_00270328", _$_14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", __tf14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002712A0);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002712E0__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002712E8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002712F0__14cFE3DSoundBasef);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002712F8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271308__14cFE3DSoundBasef);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271310__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271320__14cFE3DSoundBasef);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271328__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271338__14cFE3DSoundBasef);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271340__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271350__14cFE3DSoundBasef);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271358__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271368__14cFE3DSoundBasef);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271370__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", setPreset__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", getPreset__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271390__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271398__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713A0__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713A8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713B0__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713B8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713C0__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713C8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713D0__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713D8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713E0__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713E8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713F0__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002713F8__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271400__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271408__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271410__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271418__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271420__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271428__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271430__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271438__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271440__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271448__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271450__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271458__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271460__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271468__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271470__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271478__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271480__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271488__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271490__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271498__14cFE3DSoundBase);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002714A0__14cFE3DSoundBaseSc);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002714A8__14cFE3DSoundBasei);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002714B0__14cFE3DSoundBaseSc);
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_002714B8__14cFE3DSoundBasei);
+
+INCLUDE_RODATA("_Unknown/tu_00270328", _vt$14cFE3DSoundBase);

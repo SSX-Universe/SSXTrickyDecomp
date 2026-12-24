@@ -1,4 +1,7 @@
 // Descriptive file name (the real one isn't known).
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "common.h"
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
@@ -2833,62 +2836,15 @@ INCLUDE_ASM("ai/boarder", _$_13cAirPredictor);
 
 INCLUDE_ASM("ai/boarder", setValue__13tBoarderValuef);
 
-INCLUDE_ASM("ai/boarder", func_001230F0__FRC5tquatT0);
-#ifdef SKIP_ASM
-tquat func_001230F0(const tquat& a, const tquat& b)
-{
-    tquat result;
-    result.W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z;
-    result.X = a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y;
-    result.Y = a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z;
-    result.Z = a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X;
-    return result;
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_001230F0);
 
-INCLUDE_ASM("ai/boarder", func_001231C0__5tquatffff);
-#ifdef SKIP_ASM
-tquat& tquat::func_001231C0(float w, float x, float y, float z)
-{
-    W = w;
-    X = x;
-    Y = y;
-    Z = z;
-    return *this;
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_001231C0);
 
-INCLUDE_ASM("ai/boarder", func_001231D8__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-// Nothing calls it.
-t4Vector func_001231D8(const t4Vector& vector, float scale)
-{
-    return vector * scale;
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_001231D8);
 
-INCLUDE_ASM("ai/boarder", func_00123208__FRC6t3vectf);
-#ifdef SKIP_ASM
-t3Vector func_00123208(const t3vect& v, float scale)
-{
-    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_00123208);
 
-INCLUDE_ASM("ai/boarder", func_00123238__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_00123238(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = offset > 0 && offset < gBlockMan.Size;
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_00123238);
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderState);
 

@@ -6,7 +6,23 @@
 // Descriptive file name. No #pragma interface here: retail has the out-of-line copies of these functions in every object
 // file that uses the classes, not in one alone. The classes stand in the reverse of the copies' order (0x002AB1E0 to
 // 0x002AB820 in fe/fe3dstates_options is a complete set), because GCC writes the copies from the last class to the first.
-// The operators for widgets follow in fe/fe3dwgroup.h.
+// The operators for widgets follow in fe/fe3dstatebase.h and fe/fe3dwgroup.h. In retail every file with cListOperator's type
+// name has those of all the operators here, in this order.
+
+// Finds the thing with a hashed name. Size 0x8.
+class cListFE3DFindHashNameOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode)
+    {
+        return static_cast<cFE3DThing*>(pNode)->Unknown74 == Hash ? pNode : 0;
+    }
+
+    /* 0x04 */ int Hash;
+};
+
+// Only its type name is in retail: nothing makes one, so its function and members are unknown.
+class cListFE3DDestroyOp : public cListOperator {
+};
 
 // The operators the front end runs over its things. Each calls one virtual slot of cFE3DThing on every node.
 class cListFE3DRenderOp : public cListOperator {
@@ -36,6 +52,10 @@ public:
         static_cast<cFE3DThing*>(pNode)->update();
         return 0;
     }
+};
+
+// Only its type name is in retail, like cListFE3DDestroyOp's.
+class cListFE3DVisibleOp : public cListOperator {
 };
 
 class cListFE3DOffsetOp : public cListOperator {

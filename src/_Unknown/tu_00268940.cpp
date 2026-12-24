@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "_Unknown/tu_00268940.h"
 #include "fe/fe3dstate.h"
 #include "bx/appman.h"
@@ -174,12 +175,6 @@ void cFE3DDialog::update()
 INCLUDE_ASM("_Unknown/tu_00268940", _GLOBAL_$I$__11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_00268CE0(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", isDialog__11cFE3DDialog);
 
@@ -296,34 +291,8 @@ INCLUDE_ASM("_Unknown/tu_00268940", _$_13cListOperator);
 INCLUDE_ASM("_Unknown/tu_00268940", __tf13cListOperator);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_002695C8__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_002695C8(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00269608__FP8t4Vectorffff);
-#ifdef SKIP_ASM
-// Sets the four components.
-void func_00269608(t4Vector* v, float x, float y, float z, float w)
-{
-    v->Vector.X = x;
-    v->Vector.Y = y;
-    v->Vector.Z = z;
-    v->Vector.W = w;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", onListNode__20cListFE3DGetExtentOpP9cListNode);
 

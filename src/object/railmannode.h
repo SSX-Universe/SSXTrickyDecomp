@@ -130,7 +130,6 @@ struct tRailResource {
 };
 tRailResource* func_002609B0(cAIUnknownRefMan* man, int id);
 
-void func_00149198();
 // Descriptive name: loads the crowd's pictures and gives every crowd instance random ones.
 void loadCrowdTextures(); // loads the crowd's pictures and gives every crowd instance a random one
 
@@ -148,8 +147,6 @@ struct tCollideInfo {
     /* 0x20 */ t4Vector Reflect;
     /* 0x30 */ float Vel;
 };
-
-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // a += b, out of line
 
 inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; } // SSX 3's
 
