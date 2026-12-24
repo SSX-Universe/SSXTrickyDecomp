@@ -65,7 +65,7 @@ INCLUDE_ASM("main/application", func_0017B848__12cApplicationi);
 void cApplication::func_0017B848(int index)
 {
     char* path = Unknown64.getPath(index);
-    if (func_002FD260(path)) {
+    if (libc__strlen(path)) {
         Unknown698.open(path, 0x10);
     }
 }

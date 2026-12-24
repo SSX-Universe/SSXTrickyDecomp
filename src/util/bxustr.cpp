@@ -133,7 +133,7 @@ void usprintf(unsigned short* dest, const char* format, ...)
     unsigned short wideFormat[1024];
     unsigned short* out = wideFormat;
     const char* text = format;
-    int length = func_002FD260(text);
+    int length = libc__strlen(text);
     for (int i = 0; i < length; i++) {
         *out++ = *text++;
     }

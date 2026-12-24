@@ -141,7 +141,7 @@ int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int pr
     }
     char path[0x100];
     libc__strcpy_newlib_(path, name);
-    char* base = path + func_002FD260(path);
+    char* base = path + libc__strlen(path);
     while (base > path && *base != '\\' && *base != '/' && *base != ':') {
         if (*base == '.') {
             *base = 0;
@@ -841,7 +841,7 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
             if (stricmp_(mParser.GetName(), "LOOPDATA") == 0) {
                 libc__strcpy_newlib_(mLoopPaths[mNumSongs], mBasePath);
                 char* path = mLoopPaths[mNumSongs];
-                mParser.AssignString("LOOPDATA", path + func_002FD260(path));
+                mParser.AssignString("LOOPDATA", path + libc__strlen(path));
                 break;
             }
         }
@@ -878,7 +878,7 @@ void cMusicSys::SetSectionSongs(const char* section)
                 char song[0x40];
                 file.AssignString("SONG", song);
                 for (int i = 0; i < mNumSongs; i++) {
-                    if (func_002FD7F0(SongNames[i], song)) {
+                    if (libc__strstr(SongNames[i], song)) {
                         PlayedSongMask |= 1 << i;
                         NumMarkedSongs++;
                         break;

@@ -143,7 +143,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                     directory[0] = 0;
                     sprintf(path, "%seventdat\\events.evt", mBasePath);
                     char* entry = path;
-                    int length = func_002FD260(path);
+                    int length = libc__strlen(path);
                     for (int i = 0; i < length; i++) {
                         if (path[i] == '|') {
                             strncpy(directory, path, i + 1);
@@ -168,7 +168,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                         char* data = static_cast<char*>(mSlotData[mNumSlots]) + offset;
                         if (data != mSlots[mNumSlots].mData) {
                             sprintf(bankPath, "%s%s", directory, name);
-                            bankPath[func_002FD260(bankPath) - 4] = 0;
+                            bankPath[libc__strlen(bankPath) - 4] = 0;
                             AddBank(bankPath, data);
                         }
                     }

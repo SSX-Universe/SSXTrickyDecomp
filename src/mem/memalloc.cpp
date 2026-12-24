@@ -16,7 +16,7 @@ int MEM_infosize(const char* name, int flags)
     MEMCLASS* mem = memclass[flags & MEMF_CLASS];
     int length = 0;
     if (name && (mem->flags & MEMF_NAME)) {
-        length = func_002FD260(name) + 1;
+        length = libc__strlen(name) + 1;
     }
     return mem->infosize + length;
 }

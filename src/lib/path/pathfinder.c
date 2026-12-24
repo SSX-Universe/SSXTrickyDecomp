@@ -918,7 +918,7 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
             self->Event = -1;
             self->LoopNode = -1;
             libc__strcpy_newlib_(self->Path, path);
-            for (c = (unsigned char*)path + func_002FD260(path);
+            for (c = (unsigned char*)path + libc__strlen(path);
                  c >= (unsigned char*)path; c--) {
                 if (*c == '\\' || *c == '/' || *c == ':') {
                     break;
