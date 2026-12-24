@@ -87,7 +87,8 @@ void cAIUnknown3E0PartA320::reset()
 INCLUDE_ASM("ai/boarderrender", shapeArch__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3fff);
 #ifdef SKIP_ASM
 // Shapes a strip as an arch of a jittered radius, leaning along the velocity.
-void cAIUnknown3E0PartA320::shapeArch(tBoardSprayStrip& strip, float size, const t4Vector& velocity, const t4Vector& side, const t4Vector& up, float jitter, float alpha, float along)
+void cAIUnknown3E0PartA320::shapeArch(tBoardSprayStrip& strip, float size, const t4Vector& velocity, const t4Vector& side,
+                                      const t4Vector& up, float jitter, float alpha, float along)
 {
     float scale = 1.0f; // the random share of the radius
     for (int i = 0; i < strip.Unknown3B4 - 1; i++) {
@@ -830,7 +831,8 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
     t4Vector edge = !((axis % boarder->GroundNormal) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->GroundNormal);
     t4Vector position = boarder->SurfacePos;
     float push = surface->Unknown60 * ~boarder->Velocity * lean;
-    float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f : surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
+    float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f :
+                   surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
     if (Unknown0000) {
         if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
             Unknown0000 = false;
@@ -2369,12 +2371,12 @@ void cBoarderRender::updateLights()
         line[0] = line[1] = RiderMatrix.Rows[3];
         getLightsAt(&gCourseData, line, &Ambient, LightColours, LightDirections);
     }
-    cCourseConf* world = cAppMan::TheAppMan->Game->CourseConf;
+    cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
     t3Vector colour(Ambient.Values[1], Ambient.Values[2], Ambient.Values[3]);
-    t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
-    float amount = world->Unknown80;
+    t3Vector target(course->RiderTint.R, course->RiderTint.G, course->RiderTint.B);
+    float amount = course->RiderTintAmount;
     t3Vector mixed = colour + amount * (target - colour);
-    float brightness = world->Unknown90;
+    float brightness = course->RiderBrightness;
     mixed.Vector.X *= brightness;
     mixed.Vector.Y *= brightness;
     mixed.Vector.Z *= brightness;

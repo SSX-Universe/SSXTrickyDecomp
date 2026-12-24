@@ -2117,7 +2117,7 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
     }
     const tModelMesh* mesh = model->m_Meshes;
     for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        const tMeshQuadRecord* data = mesh->Data;
+        const tPS2Mesh* data = mesh->MeshLodHi;
         if (!data || !data->NumContexts) {
             continue;
         }
@@ -2125,8 +2125,8 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
             matrix = meshMats[i].scale(scale) * transform;
         }
         for (int j = 0; j < data->NumContexts; j++) {
-            const tMeshQuadContext* context = data->Contexts[j];
-            const tMaterialRecord* material = materialList[context->Material].m_pMaterial;
+            const tPS2MeshContext* context = data->Contexts[j];
+            const tMaterialRecord* material = materialList[context->MaterialIndex].m_pMaterial;
             SetTexture(material->Textures[0], 0);
             if (material->Flags & MATERIAL_SORTED) {
                 if (ModelSort) {
@@ -2184,10 +2184,10 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC15tMeshQuadRecordP8t3VectorT2P8t2Vector);
+INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC8tPS2MeshP8t3VectorT2P8t2Vector);
 #ifdef SKIP_ASM
 // Unpacks the four corners of a mesh's first context: vertices, normals and UVs (4.12 fixed point).
-void cPS2GraphicsMan::GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs)
+void cPS2GraphicsMan::GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs)
 {
     const char* data = mesh->Contexts[0]->Data;
     const short* packedUvs = reinterpret_cast<const short*>(data + 0x90);

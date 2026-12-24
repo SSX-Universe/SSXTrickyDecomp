@@ -38,7 +38,7 @@ void renderModels(cCourseData* obj)
             continue;
         }
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* inode = &group->Unknown38INodes[j];
+            tPS2INode* inode = &group->Nodes[j];
             int count;
             if (gGameData.getRoster()->Mode == kGameModePracticeShowoff ||
                 gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
@@ -56,7 +56,7 @@ void renderModels(cCourseData* obj)
                         if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
                             continue;
                         }
-                        graphics->RenderModel(model, model->UnknownC, inst->m_fmTransform, &inst->Unknown40, 0, 0);
+                        graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform, &inst->Unknown40, 0, 0);
                     }
                 }
             }
@@ -76,7 +76,7 @@ void renderInstance(cCourseData* obj, tInstanceRecord* inst, const t4Matrix* tra
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool hidden = !(inst->m_iFlags & 1);
     if (!hidden) {
-        graphics->RenderModel(model, model->UnknownC, *transform, &lights->Matrix0, 0, 0);
+        graphics->RenderModel(model, model->m_MaterialBlock, *transform, &lights->Matrix0, 0, 0);
     }
 }
 #endif
@@ -88,7 +88,7 @@ INCLUDE_ASM("main/gamerender", addHalos__FP11cCourseDataP14cLensFXObjNode);
 void addHalos(cCourseData* obj, cLensFXObjNode* node)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
+    const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
     for (int i = 0; i < 0xA2; i++) {
         tPS2TGroup* group = obj->Unknown3C.getGroup(i);
         if (!group) {
@@ -98,16 +98,16 @@ void addHalos(cCourseData* obj, cLensFXObjNode* node)
             continue;
         }
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* inode = &group->Unknown38INodes[j];
+            tPS2INode* inode = &group->Nodes[j];
             if (group->NodesInView >> j & 1) {
                 int count = inode->NumLightsInside;
                 for (int k = 0; k < count; k++) {
-                    tLightRecord* light = reinterpret_cast<tLightRecord**>(inode->LightsInsideOffset)[k];
-                    if (light->Unknown04 & 0x70) {
+                    tLightRecord* light = inode->LightsInside[k].Pointer;
+                    if (light->m_iFlags & LIGHT_ANY_HALO) {
                         t4Vector pos(light->m_fvWorldPos, 1.0f);
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
-                            if (viewPos.Vector.Z < settings->HaloDistance) {
+                            if (viewPos.Vector.Z < course->HaloDistance) {
                                 node->func_001CC088(light, viewPos.Vector.Z);
                             }
                         }
@@ -183,7 +183,7 @@ void renderPatches(cCourseData* obj)
             continue;
         }
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* node = &group->Unknown38INodes[j];
+            tPS2INode* node = &group->Nodes[j];
             if (node->NumPatchesInside == 0) {
                 continue;
             }

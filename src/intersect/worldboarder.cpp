@@ -19,16 +19,16 @@ cWorldBoarder::cWorldBoarder(cBoarderSphereTree* tree, bool isLow)
     Precision = isLow ? kIntPrecision_Low : kIntPrecision_Med;
     tree->GetMaskBoundBox(boxMin, boxMax);
     boxCenter = 0.5f * (boxMin + boxMax);
-    Unknown2D0 = 0;
-    Unknown2F0 = 0;
+    HasIgnoredNormal = false;
+    FrontOnly = false;
 }
 #endif
 
-INCLUDE_ASM("intersect/worldboarder", func_0025D7A8__13cWorldBoarderRC8t4Vectorf);
+INCLUDE_ASM("intersect/worldboarder", IsIgnored__13cWorldBoarderRC8t4Vectorf);
 #ifdef SKIP_ASM
-bool cWorldBoarder::func_0025D7A8(const t4Vector& normal, float t)
+bool cWorldBoarder::IsIgnored(const t4Vector& normal, float t)
 {
-    return Unknown2D0 != 0 && normal * Unknown2E0 > 0.8f;
+    return HasIgnoredNormal != 0 && normal * IgnoredNormal > 0.8f;
 }
 #endif
 
@@ -59,8 +59,8 @@ bool cWorldBoarder::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vec
 {
     t4Vector offset;
     bool hit;
-    if (Unknown2F0) {
-        hit = st->func_00237480(p0, p1, p2, normal, offset, point);
+    if (FrontOnly) {
+        hit = st->IsTriFrontCollision(p0, p1, p2, normal, offset, point);
     } else {
         hit = st->IsTriCollision(p0, p1, p2, normal, offset, point);
     }
@@ -124,9 +124,9 @@ float cWorldBoarder::GetIdealParam() const
 }
 #endif
 
-INCLUDE_ASM("intersect/worldboarder", setUnknown2F0__13cWorldBoarderi);
+INCLUDE_ASM("intersect/worldboarder", setFrontOnly__13cWorldBoarderi);
 
-INCLUDE_ASM("intersect/worldboarder", setUnknown2E0__13cWorldBoarderRC8t4Vector);
+INCLUDE_ASM("intersect/worldboarder", setIgnoredNormal__13cWorldBoarderRC8t4Vector);
 
 INCLUDE_ASM("intersect/worldboarder", _$_13cWorldBoarder);
 

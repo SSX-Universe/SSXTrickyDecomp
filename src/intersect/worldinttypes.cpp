@@ -199,7 +199,7 @@ INCLUDE_ASM("intersect/worldinttypes", func_0025D700__C19cWorldIntersectTypeRC8t
 
 INCLUDE_ASM("intersect/worldinttypes", IntersectSubPatch__C19cWorldIntersectTypePC12tPatchRecordffR8t4VectorT4Rf);
 
-INCLUDE_ASM("intersect/worldinttypes", func_0025D7A8__19cWorldIntersectTypeRC8t4Vectorf);
+INCLUDE_ASM("intersect/worldinttypes", IsIgnored__19cWorldIntersectTypeRC8t4Vectorf);
 
 INCLUDE_RODATA("intersect/worldinttypes", D_003A79F8);
 

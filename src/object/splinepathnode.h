@@ -27,7 +27,7 @@ struct tUnknown1FA108 {
 
 // A position on one of the course's spline paths (unnamed; its functions are at 0x2514C0). The first three members are
 // what is written to the replay.
-struct tAIUnknownRef80;
+class cSplineSegment;
 // Descriptive name: A place on a spline that can be moved along it.
 class cSplineCursor {
 public:
@@ -35,9 +35,9 @@ public:
     ~cSplineCursor() {}
     void init(int index);
     // Descriptive name: Goes forward to the segment that holds the distance.
-    tAIUnknownRef80* findSegmentForward(float distance);
+    cSplineSegment* findSegmentForward(float distance);
     // Descriptive name: Goes back to the segment that holds the distance.
-    tAIUnknownRef80* findSegmentBackward(float distance);
+    cSplineSegment* findSegmentBackward(float distance);
     void getPos(t4vect* position, t4vect* direction, float distance);
     int isVisible(); // is its box in view?
     void draw(const tUnknown1FA108* colour); // draws the path
@@ -50,7 +50,7 @@ public:
     /* 0x00 */ int StateSize; // 0xC when written
     /* 0x04 */ int StateMarker; // 0xDEADBF1A when written
     /* 0x08 */ int Index;
-    /* 0x0C */ tAIUnknownRef80* Segment; // the one last used
+    /* 0x0C */ cSplineSegment* Segment; // the one last used
     /* 0x10 */ float Length;
 };
 
@@ -119,6 +119,6 @@ public:
     /* 0x90 */ t4Vector Unknown90;
 };
 
-cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data); // reads a reference back
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data); // reads a reference back
 
 #endif /* OBJECT_SPLINEPATHNODE_H */

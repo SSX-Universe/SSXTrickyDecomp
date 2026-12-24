@@ -635,7 +635,8 @@ void cBoarderModelPart::load(const tMdfModelHeader* header, const void* data)
             Materials[i].Tracks[j].Keys = reinterpret_cast<tMdfKey*>(
                 base + reinterpret_cast<int>(Materials[i].Tracks[j].Keys));
             for (int k = 0; k < Materials[i].Tracks[j].NumKeys; k++) {
-                Materials[i].Tracks[j].Keys[k].Packet = reinterpret_cast<unsigned int>(base) + Materials[i].Tracks[j].Keys[k].Packet;
+                Materials[i].Tracks[j].Keys[k].Packet = reinterpret_cast<unsigned int>(base) +
+                                                        Materials[i].Tracks[j].Keys[k].Packet;
                 Materials[i].Tracks[j].Keys[k].MorphPacket += Materials[i].Tracks[j].Keys[k].Packet;
             }
         }

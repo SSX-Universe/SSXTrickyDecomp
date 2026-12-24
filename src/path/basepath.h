@@ -43,10 +43,10 @@ struct tPathEventNode {
     /* 0xC */ float ParamEnd;
 };
 
-// A path through the track. Only the members used by decompiled code are declared. Size 0x38 with the vtable
-// pointer (it sits after the members, GCC 2.x layout).
 struct tPathIntersectInfo;
 
+// A path through the track: a start point and segments that follow each other, with events along it. Size 0x38 with the
+// vtable pointer.
 class cPath {
 public:
     // One segment of the path: its direction and length. Size 0x10.
@@ -90,10 +90,9 @@ public:
     float intersectPath(const t4vect& position, t4vect* nearest, float* distance);
     float intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last);
     t4Vector getPathHeading(float distance); // the direction there
-    // Descriptive name: Returns the path's event of a type with an argument.
-    tPathEventNode* findEvent(int type, int arg); // its first event of a type with an argument
-    // Descriptive name: Returns the path's first event of a type.
-    tPathEventNode* findEvent(int type); // its first event of a type
+    // Descriptive names: the path's first event of a type, with an argument or with any; 0 for none.
+    tPathEventNode* findEvent(int type, int arg);
+    tPathEventNode* findEvent(int type);
     // How far position is from the path's bounds along the worst axis, 0 inside them (SSX 3 name).
     float getProximity(const t4vect& position) const;
     // The sum of the segments' lengths.

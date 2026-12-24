@@ -4,482 +4,187 @@
 // Retail's file has the menus' header: the one type name in its .rodata is cErrorMenu's.
 #include "util/menu.h"
 #include "intersect/worldconf.h"
+#include "main/gamedata.h"
 #endif
 
 INCLUDE_ASM("intersect/worldconf", initConfigs__10cWorldConf);
 #ifdef SKIP_ASM
+// Descriptive names: they set a course's settings, in the order of cCourseConf's members.
+#define SET_SUN_RAYS(course, sunEnabled, red, green, blue, alpha) \
+    Configs[course].SunEnabled = sunEnabled;                      \
+    Configs[course].RayRed = red;                                 \
+    Configs[course].RayGreen = green;                             \
+    Configs[course].RayBlue = blue;                               \
+    Configs[course].RayAlpha = alpha
+
+#define SET_SUN(course, size, red, green, blue, alpha, heading, pitch, distance) \
+    Configs[course].SunSize = size;                                              \
+    Configs[course].SunRed = red;                                                \
+    Configs[course].SunGreen = green;                                            \
+    Configs[course].SunBlue = blue;                                              \
+    Configs[course].SunAlpha = alpha;                                            \
+    Configs[course].SunHeading = heading;                                        \
+    Configs[course].SunPitch = pitch;                                            \
+    Configs[course].SunDistance = distance
+
+#define SET_HALOS(course, size, turnedSize, alpha0, alpha1, turnedAlpha) \
+    Configs[course].HaloSize = size;                                     \
+    Configs[course].TurnedHaloSize = turnedSize;                         \
+    Configs[course].HaloAlphas[0] = alpha0;                              \
+    Configs[course].HaloAlphas[1] = alpha1;                              \
+    Configs[course].HaloAlphas[2] = turnedAlpha
+
+#define SET_SCREEN(course, red, green, blue, snowChance) \
+    Configs[course].ScreenColour[0] = red;               \
+    Configs[course].ScreenColour[1] = green;             \
+    Configs[course].ScreenColour[2] = blue;              \
+    Configs[course].SnowChance = snowChance
+
+#define SET_DISTANCES(course, unknown58, halo, farClip, splitFarClip) \
+    Configs[course].Unknown58 = unknown58;                            \
+    Configs[course].HaloDistance = halo;                              \
+    Configs[course].FarClip = farClip;                                \
+    Configs[course].SplitFarClip = splitFarClip
+
+#define SET_MIP_LEVELS(course, enabled, distance, shift, splitDistance, splitShift) \
+    Configs[course].HasMipSettings = enabled;                                       \
+    Configs[course].MipDistance = distance;                                         \
+    Configs[course].MipShift = shift;                                               \
+    Configs[course].SplitMipDistance = splitDistance;                               \
+    Configs[course].SplitMipShift = splitShift
+
+#define SET_RIDER_LIGHT(course, tintAmount, red, green, blue, brightness) \
+    Configs[course].RiderTintAmount = tintAmount;                         \
+    tint.R = red;                                                         \
+    tint.G = green;                                                       \
+    tint.B = blue;                                                        \
+    Configs[course].RiderTint = tint;                                     \
+    Configs[course].RiderBrightness = brightness
+
+// Every course starts with the same settings, then each gets its own. The big air dome and the menus keep the first ones.
 void cWorldConf::initConfigs()
 {
-    tRGB colour;
-    for (int i = 0; i < 13; i++) {
-        Configs[i].Unknown00 = 0;
-        Configs[i].Unknown04 = 248;
-        Configs[i].Unknown08 = 125;
-        Configs[i].Unknown0C = 23;
-        Configs[i].Unknown10 = 0.37f;
-        Configs[i].Unknown14 = 10000.0f;
-        Configs[i].Unknown18 = 248;
-        Configs[i].Unknown1C = 103;
-        Configs[i].Unknown20 = 28;
-        Configs[i].Unknown24 = 0.45f;
-        Configs[i].Unknown28 = 153.0f;
-        Configs[i].Unknown2C = 0.0f;
-        Configs[i].Unknown30 = 33000.0f;
-        Configs[i].Unknown34 = 1.739f;
-        Configs[i].Unknown38 = 1.137f;
-        Configs[i].Unknown3C = 0.151f;
-        Configs[i].Unknown40 = 0.296f;
-        Configs[i].Unknown44 = 0.525f;
-        Configs[i].ScreenColour[0] = 0;
-        Configs[i].ScreenColour[1] = 0;
-        Configs[i].ScreenColour[2] = 0;
-        Configs[i].SnowChance = 0.0f;
-        Configs[i].Unknown58 = 10.0f;
-        Configs[i].Unknown5C = 10000.0f;
-        Configs[i].Unknown60 = 30000.0f;
-        Configs[i].Unknown64 = 20000.0f;
-        Configs[i].Unknown68 = 1;
-        Configs[i].Unknown6C = 28000.0f;
-        Configs[i].Unknown70 = 3;
-        Configs[i].Unknown74 = 17000.0f;
-        Configs[i].Unknown78 = 2;
+    tRGB tint;
+    for (int i = 0; i < kNumConfigs; i++) {
+        SET_SUN_RAYS(i, false, 248, 125, 23, 0.37f);
+        SET_SUN(i, 10000.0f, 248, 103, 28, 0.45f, 153.0f, 0.0f, 33000.0f);
+        SET_HALOS(i, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+        SET_SCREEN(i, 0, 0, 0, 0.0f);
+        SET_DISTANCES(i, 10.0f, 10000.0f, 30000.0f, 20000.0f);
+        SET_MIP_LEVELS(i, true, 28000.0f, 3, 17000.0f, 2);
         Configs[i].Unknown7C = 0;
-        Configs[i].Unknown80 = 0.0f;
-        colour.R = 1.0f;
-        colour.G = 1.0f;
-        colour.B = 1.0f;
-        Configs[i].Unknown84 = colour;
-        Configs[i].Unknown90 = 1.991f;
+        SET_RIDER_LIGHT(i, 0.0f, 1.0f, 1.0f, 1.0f, 1.991f);
     }
 
-    Configs[1].Unknown00 = 0;
-    Configs[1].Unknown04 = 56;
-    Configs[1].Unknown08 = 48;
-    Configs[1].Unknown0C = 255;
-    Configs[1].Unknown10 = 0.14392857f;
-    Configs[1].Unknown14 = 11440.393f;
-    Configs[1].Unknown18 = 65;
-    Configs[1].Unknown1C = 78;
-    Configs[1].Unknown20 = 254;
-    Configs[1].Unknown24 = 0.46683717f;
-    Configs[1].Unknown28 = 63.46582f;
-    Configs[1].Unknown2C = 13.016213f;
-    Configs[1].Unknown30 = 40134.617f;
-    Configs[1].Unknown34 = 3.009728f;
-    Configs[1].Unknown38 = 0.5672372f;
-    Configs[1].Unknown3C = 0.04598931f;
-    Configs[1].Unknown40 = 0.25927883f;
-    Configs[1].Unknown44 = 0.818806f;
-    Configs[1].ScreenColour[0] = 7;
-    Configs[1].ScreenColour[1] = 0;
-    Configs[1].ScreenColour[2] = 38;
-    Configs[1].SnowChance = 1.0f;
-    Configs[1].Unknown58 = 10.012498f;
-    Configs[1].Unknown5C = 20000.0f;
-    Configs[1].Unknown60 = 29001.135f;
-    Configs[1].Unknown64 = 18006.082f;
-    Configs[1].Unknown68 = 1;
-    Configs[1].Unknown6C = 26000.428f;
-    Configs[1].Unknown70 = 3;
-    Configs[1].Unknown74 = 15003.548f;
-    Configs[1].Unknown78 = 3;
-    Configs[1].Unknown7C = 0;
-    Configs[1].Unknown80 = 0.42827866f;
-    colour.R = 0.0f;
-    colour.G = 0.0f;
-    colour.B = 0.3449f;
-    Configs[1].Unknown84 = colour;
-    Configs[1].Unknown90 = 1.7048194f;
+    // Snowdream
+    SET_SUN_RAYS(kVenueSnowdream, false, 56, 48, 255, 0.14392857f);
+    SET_SUN(kVenueSnowdream, 11440.393f, 65, 78, 254, 0.46683717f, 63.46582f, 13.016213f, 40134.617f);
+    SET_HALOS(kVenueSnowdream, 3.009728f, 0.5672372f, 0.04598931f, 0.25927883f, 0.818806f);
+    SET_SCREEN(kVenueSnowdream, 7, 0, 38, 1.0f);
+    SET_DISTANCES(kVenueSnowdream, 10.012498f, 20000.0f, 29001.135f, 18006.082f);
+    SET_MIP_LEVELS(kVenueSnowdream, true, 26000.428f, 3, 15003.548f, 3);
+    Configs[kVenueSnowdream].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueSnowdream, 0.42827866f, 0.0f, 0.0f, 0.3449f, 1.7048194f);
 
-    Configs[3].Unknown00 = 1;
-    Configs[3].Unknown04 = 248;
-    Configs[3].Unknown08 = 125;
-    Configs[3].Unknown0C = 23;
-    Configs[3].Unknown10 = 0.7054503f;
-    Configs[3].Unknown14 = 9022.335f;
-    Configs[3].Unknown18 = 153;
-    Configs[3].Unknown1C = 110;
-    Configs[3].Unknown20 = 10;
-    Configs[3].Unknown24 = 0.72134733f;
-    Configs[3].Unknown28 = 25.077047f;
-    Configs[3].Unknown2C = 2.4873397f;
-    Configs[3].Unknown30 = 31363.266f;
-    Configs[3].Unknown34 = 1.739f;
-    Configs[3].Unknown38 = 1.137f;
-    Configs[3].Unknown3C = 0.151f;
-    Configs[3].Unknown40 = 0.296f;
-    Configs[3].Unknown44 = 0.525f;
-    Configs[3].ScreenColour[0] = 47;
-    Configs[3].ScreenColour[1] = 39;
-    Configs[3].ScreenColour[2] = 126;
-    Configs[3].SnowChance = 0.0f;
-    Configs[3].Unknown58 = 10.0f;
-    Configs[3].Unknown5C = 10000.0f;
-    Configs[3].Unknown60 = 26030.574f;
-    Configs[3].Unknown64 = 18043.135f;
-    Configs[3].Unknown68 = 1;
-    Configs[3].Unknown6C = 23013.662f;
-    Configs[3].Unknown70 = 3;
-    Configs[3].Unknown74 = 15054.596f;
-    Configs[3].Unknown78 = 3;
-    Configs[3].Unknown7C = 0;
-    Configs[3].Unknown80 = 1.0f;
-    colour.R = 0.4605f;
-    colour.G = 0.3207f;
-    colour.B = 0.2789f;
-    Configs[3].Unknown84 = colour;
-    Configs[3].Unknown90 = 1.991f;
+    // Mesablanca
+    SET_SUN_RAYS(kVenueMesablanca, true, 248, 125, 23, 0.7054503f);
+    SET_SUN(kVenueMesablanca, 9022.335f, 153, 110, 10, 0.72134733f, 25.077047f, 2.4873397f, 31363.266f);
+    SET_HALOS(kVenueMesablanca, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueMesablanca, 47, 39, 126, 0.0f);
+    SET_DISTANCES(kVenueMesablanca, 10.0f, 10000.0f, 26030.574f, 18043.135f);
+    SET_MIP_LEVELS(kVenueMesablanca, true, 23013.662f, 3, 15054.596f, 3);
+    Configs[kVenueMesablanca].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueMesablanca, 1.0f, 0.4605f, 0.3207f, 0.2789f, 1.991f);
 
-    Configs[6].Unknown00 = 1;
-    Configs[6].Unknown04 = 130;
-    Configs[6].Unknown08 = 155;
-    Configs[6].Unknown0C = 23;
-    Configs[6].Unknown10 = 0.37f;
-    Configs[6].Unknown14 = 10000.0f;
-    Configs[6].Unknown18 = 225;
-    Configs[6].Unknown1C = 110;
-    Configs[6].Unknown20 = 28;
-    Configs[6].Unknown24 = 0.5511907f;
-    Configs[6].Unknown28 = 110.16252f;
-    Configs[6].Unknown2C = 0.045f;
-    Configs[6].Unknown30 = 23167.068f;
-    Configs[6].Unknown34 = 1.739f;
-    Configs[6].Unknown38 = 1.137f;
-    Configs[6].Unknown3C = 0.151f;
-    Configs[6].Unknown40 = 0.296f;
-    Configs[6].Unknown44 = 0.525f;
-    Configs[6].ScreenColour[0] = 0;
-    Configs[6].ScreenColour[1] = 0;
-    Configs[6].ScreenColour[2] = 0;
-    Configs[6].SnowChance = 0.0f;
-    Configs[6].Unknown58 = 10.0f;
-    Configs[6].Unknown5C = 10000.0f;
-    Configs[6].Unknown60 = 49548.52f;
-    Configs[6].Unknown64 = 20001.838f;
-    Configs[6].Unknown68 = 1;
-    Configs[6].Unknown6C = 44086.223f;
-    Configs[6].Unknown70 = 3;
-    Configs[6].Unknown74 = 17000.0f;
-    Configs[6].Unknown78 = 3;
-    Configs[6].Unknown7C = 1;
-    Configs[6].Unknown80 = 1.0f;
-    colour.R = 0.2066f;
-    colour.G = 0.2055f;
-    colour.B = 0.3488f;
-    Configs[6].Unknown84 = colour;
-    Configs[6].Unknown90 = 1.991f;
+    // Pipedream
+    SET_SUN_RAYS(kVenuePipedream, true, 130, 155, 23, 0.37f);
+    SET_SUN(kVenuePipedream, 10000.0f, 225, 110, 28, 0.5511907f, 110.16252f, 0.045f, 23167.068f);
+    SET_HALOS(kVenuePipedream, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenuePipedream, 0, 0, 0, 0.0f);
+    SET_DISTANCES(kVenuePipedream, 10.0f, 10000.0f, 49548.52f, 20001.838f);
+    SET_MIP_LEVELS(kVenuePipedream, true, 44086.223f, 3, 17000.0f, 3);
+    Configs[kVenuePipedream].Unknown7C = 1;
+    SET_RIDER_LIGHT(kVenuePipedream, 1.0f, 0.2066f, 0.2055f, 0.3488f, 1.991f);
 
-    Configs[8].Unknown00 = 0;
-    Configs[8].Unknown04 = 0;
-    Configs[8].Unknown08 = 13;
-    Configs[8].Unknown0C = 53;
-    Configs[8].Unknown10 = 0.37f;
-    Configs[8].Unknown14 = 15514.3115f;
-    Configs[8].Unknown18 = 21;
-    Configs[8].Unknown1C = 33;
-    Configs[8].Unknown20 = 59;
-    Configs[8].Unknown24 = 0.34002018f;
-    Configs[8].Unknown28 = 269.4479f;
-    Configs[8].Unknown2C = 0.0f;
-    Configs[8].Unknown30 = 12528.352f;
-    Configs[8].Unknown34 = 1.739f;
-    Configs[8].Unknown38 = 1.137f;
-    Configs[8].Unknown3C = 0.151f;
-    Configs[8].Unknown40 = 0.296f;
-    Configs[8].Unknown44 = 0.525f;
-    Configs[8].ScreenColour[0] = 6;
-    Configs[8].ScreenColour[1] = 22;
-    Configs[8].ScreenColour[2] = 98;
-    Configs[8].SnowChance = 0.0f;
-    Configs[8].Unknown58 = 10.0f;
-    Configs[8].Unknown5C = 10000.0f;
-    Configs[8].Unknown60 = 30000.0f;
-    Configs[8].Unknown64 = 20005.87f;
-    Configs[8].Unknown68 = 1;
-    Configs[8].Unknown6C = 27027.951f;
-    Configs[8].Unknown70 = 3;
-    Configs[8].Unknown74 = 17000.0f;
-    Configs[8].Unknown78 = 3;
-    Configs[8].Unknown7C = 0;
-    Configs[8].Unknown80 = 0.0f;
-    colour.R = 1.0f;
-    colour.G = 1.0f;
-    colour.B = 1.0f;
-    Configs[8].Unknown84 = colour;
-    Configs[8].Unknown90 = 1.991f;
+    // Tokyo Megaplex
+    SET_SUN_RAYS(kVenueTokyoMegaplex, false, 0, 13, 53, 0.37f);
+    SET_SUN(kVenueTokyoMegaplex, 15514.3115f, 21, 33, 59, 0.34002018f, 269.4479f, 0.0f, 12528.352f);
+    SET_HALOS(kVenueTokyoMegaplex, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueTokyoMegaplex, 6, 22, 98, 0.0f);
+    SET_DISTANCES(kVenueTokyoMegaplex, 10.0f, 10000.0f, 30000.0f, 20005.87f);
+    SET_MIP_LEVELS(kVenueTokyoMegaplex, true, 27027.951f, 3, 17000.0f, 3);
+    Configs[kVenueTokyoMegaplex].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueTokyoMegaplex, 0.0f, 1.0f, 1.0f, 1.0f, 1.991f);
 
-    Configs[2].Unknown00 = 1;
-    Configs[2].Unknown04 = 235;
-    Configs[2].Unknown08 = 97;
-    Configs[2].Unknown0C = 255;
-    Configs[2].Unknown10 = 0.17093688f;
-    Configs[2].Unknown14 = 3390.8699f;
-    Configs[2].Unknown18 = 116;
-    Configs[2].Unknown1C = 83;
-    Configs[2].Unknown20 = 255;
-    Configs[2].Unknown24 = 0.3665579f;
-    Configs[2].Unknown28 = 100.26078f;
-    Configs[2].Unknown2C = 8.122804f;
-    Configs[2].Unknown30 = 27121.607f;
-    Configs[2].Unknown34 = 1.739f;
-    Configs[2].Unknown38 = 1.137f;
-    Configs[2].Unknown3C = 0.151f;
-    Configs[2].Unknown40 = 0.296f;
-    Configs[2].Unknown44 = 0.525f;
-    Configs[2].ScreenColour[0] = 48;
-    Configs[2].ScreenColour[1] = 38;
-    Configs[2].ScreenColour[2] = 130;
-    Configs[2].SnowChance = 0.0f;
-    Configs[2].Unknown58 = 10.0f;
-    Configs[2].Unknown5C = 10000.0f;
-    Configs[2].Unknown60 = 30000.0f;
-    Configs[2].Unknown64 = 20003.055f;
-    Configs[2].Unknown68 = 1;
-    Configs[2].Unknown6C = 27001.23f;
-    Configs[2].Unknown70 = 3;
-    Configs[2].Unknown74 = 17000.0f;
-    Configs[2].Unknown78 = 3;
-    Configs[2].Unknown7C = 0;
-    Configs[2].Unknown80 = 1.0f;
-    colour.R = 0.3836f;
-    colour.G = 0.2395f;
-    colour.B = 0.3828f;
-    Configs[2].Unknown84 = colour;
-    Configs[2].Unknown90 = 1.991f;
+    // Elysium Alps
+    SET_SUN_RAYS(kVenueElysiumAlps, true, 235, 97, 255, 0.17093688f);
+    SET_SUN(kVenueElysiumAlps, 3390.8699f, 116, 83, 255, 0.3665579f, 100.26078f, 8.122804f, 27121.607f);
+    SET_HALOS(kVenueElysiumAlps, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueElysiumAlps, 48, 38, 130, 0.0f);
+    SET_DISTANCES(kVenueElysiumAlps, 10.0f, 10000.0f, 30000.0f, 20003.055f);
+    SET_MIP_LEVELS(kVenueElysiumAlps, true, 27001.23f, 3, 17000.0f, 3);
+    Configs[kVenueElysiumAlps].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueElysiumAlps, 1.0f, 0.3836f, 0.2395f, 0.3828f, 1.991f);
 
-    Configs[5].Unknown00 = 1;
-    Configs[5].Unknown04 = 255;
-    Configs[5].Unknown08 = 0;
-    Configs[5].Unknown0C = 0;
-    Configs[5].Unknown10 = 0.23361324f;
-    Configs[5].Unknown14 = 6739.653f;
-    Configs[5].Unknown18 = 140;
-    Configs[5].Unknown1C = 155;
-    Configs[5].Unknown20 = 170;
-    Configs[5].Unknown24 = 0.4564187f;
-    Configs[5].Unknown28 = 83.74996f;
-    Configs[5].Unknown2C = 12.63254f;
-    Configs[5].Unknown30 = 31717.89f;
-    Configs[5].Unknown34 = 1.739f;
-    Configs[5].Unknown38 = 1.1424421f;
-    Configs[5].Unknown3C = 0.18520367f;
-    Configs[5].Unknown40 = 0.13057883f;
-    Configs[5].Unknown44 = 0.4271878f;
-    Configs[5].ScreenColour[0] = 3;
-    Configs[5].ScreenColour[1] = 8;
-    Configs[5].ScreenColour[2] = 188;
-    Configs[5].SnowChance = 0.0f;
-    Configs[5].Unknown58 = 10.0f;
-    Configs[5].Unknown5C = 10000.0f;
-    Configs[5].Unknown60 = 17437.762f;
-    Configs[5].Unknown64 = 15000.585f;
-    Configs[5].Unknown68 = 1;
-    Configs[5].Unknown6C = 14542.3545f;
-    Configs[5].Unknown70 = 3;
-    Configs[5].Unknown74 = 12000.3f;
-    Configs[5].Unknown78 = 3;
-    Configs[5].Unknown7C = 0;
-    Configs[5].Unknown80 = 0.6724496f;
-    colour.R = 0.1254f;
-    colour.G = 0.2184f;
-    colour.B = 0.2895f;
-    Configs[5].Unknown84 = colour;
-    Configs[5].Unknown90 = 1.991f;
+    // Aloha Ice Jam
+    SET_SUN_RAYS(kVenueAlohaIceJam, true, 255, 0, 0, 0.23361324f);
+    SET_SUN(kVenueAlohaIceJam, 6739.653f, 140, 155, 170, 0.4564187f, 83.74996f, 12.63254f, 31717.89f);
+    SET_HALOS(kVenueAlohaIceJam, 1.739f, 1.1424421f, 0.18520367f, 0.13057883f, 0.4271878f);
+    SET_SCREEN(kVenueAlohaIceJam, 3, 8, 188, 0.0f);
+    SET_DISTANCES(kVenueAlohaIceJam, 10.0f, 10000.0f, 17437.762f, 15000.585f);
+    SET_MIP_LEVELS(kVenueAlohaIceJam, true, 14542.3545f, 3, 12000.3f, 3);
+    Configs[kVenueAlohaIceJam].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueAlohaIceJam, 0.6724496f, 0.1254f, 0.2184f, 0.2895f, 1.991f);
 
-    Configs[10].Unknown00 = 0;
-    Configs[10].Unknown04 = 248;
-    Configs[10].Unknown08 = 125;
-    Configs[10].Unknown0C = 23;
-    Configs[10].Unknown10 = 0.37f;
-    Configs[10].Unknown14 = 10000.0f;
-    Configs[10].Unknown18 = 248;
-    Configs[10].Unknown1C = 103;
-    Configs[10].Unknown20 = 28;
-    Configs[10].Unknown24 = 0.45f;
-    Configs[10].Unknown28 = 153.0f;
-    Configs[10].Unknown2C = 0.0f;
-    Configs[10].Unknown30 = 33000.0f;
-    Configs[10].Unknown34 = 1.739f;
-    Configs[10].Unknown38 = 1.137f;
-    Configs[10].Unknown3C = 0.151f;
-    Configs[10].Unknown40 = 0.296f;
-    Configs[10].Unknown44 = 0.525f;
-    Configs[10].ScreenColour[0] = 0;
-    Configs[10].ScreenColour[1] = 0;
-    Configs[10].ScreenColour[2] = 16;
-    Configs[10].SnowChance = 0.0f;
-    Configs[10].Unknown58 = 10.0f;
-    Configs[10].Unknown5C = 10000.0f;
-    Configs[10].Unknown60 = 40000.0f;
-    Configs[10].Unknown64 = 30000.0f;
-    Configs[10].Unknown68 = 1;
-    Configs[10].Unknown6C = 37001.957f;
-    Configs[10].Unknown70 = 3;
-    Configs[10].Unknown74 = 26978.516f;
-    Configs[10].Unknown78 = 3;
-    Configs[10].Unknown7C = 0;
-    Configs[10].Unknown80 = 1.0f;
-    colour.R = 0.1762f;
-    colour.G = 0.3148f;
-    colour.B = 0.3637f;
-    Configs[10].Unknown84 = colour;
-    Configs[10].Unknown90 = 1.991f;
+    // The trick tutorial
+    SET_SUN_RAYS(kVenueTrickTutorial, false, 248, 125, 23, 0.37f);
+    SET_SUN(kVenueTrickTutorial, 10000.0f, 248, 103, 28, 0.45f, 153.0f, 0.0f, 33000.0f);
+    SET_HALOS(kVenueTrickTutorial, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueTrickTutorial, 0, 0, 16, 0.0f);
+    SET_DISTANCES(kVenueTrickTutorial, 10.0f, 10000.0f, 40000.0f, 30000.0f);
+    SET_MIP_LEVELS(kVenueTrickTutorial, true, 37001.957f, 3, 26978.516f, 3);
+    Configs[kVenueTrickTutorial].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueTrickTutorial, 1.0f, 0.1762f, 0.3148f, 0.3637f, 1.991f);
 
-    Configs[7].Unknown00 = 0;
-    Configs[7].Unknown04 = 193;
-    Configs[7].Unknown08 = 123;
-    Configs[7].Unknown0C = 23;
-    Configs[7].Unknown10 = 0.97190344f;
-    Configs[7].Unknown14 = 26330.871f;
-    Configs[7].Unknown18 = 98;
-    Configs[7].Unknown1C = 103;
-    Configs[7].Unknown20 = 51;
-    Configs[7].Unknown24 = 1.4146053f;
-    Configs[7].Unknown28 = 0.0f;
-    Configs[7].Unknown2C = 86.55655f;
-    Configs[7].Unknown30 = 40197.19f;
-    Configs[7].Unknown34 = 1.739f;
-    Configs[7].Unknown38 = 1.137f;
-    Configs[7].Unknown3C = 0.151f;
-    Configs[7].Unknown40 = 0.296f;
-    Configs[7].Unknown44 = 0.525f;
-    Configs[7].ScreenColour[0] = 54;
-    Configs[7].ScreenColour[1] = 119;
-    Configs[7].ScreenColour[2] = 196;
-    Configs[7].SnowChance = 0.0f;
-    Configs[7].Unknown58 = 10.0f;
-    Configs[7].Unknown5C = 10000.0f;
-    Configs[7].Unknown60 = 40000.0f;
-    Configs[7].Unknown64 = 21002.453f;
-    Configs[7].Unknown68 = 1;
-    Configs[7].Unknown6C = 36054.254f;
-    Configs[7].Unknown70 = 3;
-    Configs[7].Unknown74 = 18097.068f;
-    Configs[7].Unknown78 = 3;
-    Configs[7].Unknown7C = 0;
-    Configs[7].Unknown80 = 1.0f;
-    colour.R = 0.4973f;
-    colour.G = 0.4133f;
-    colour.B = 0.3934f;
-    Configs[7].Unknown84 = colour;
-    Configs[7].Unknown90 = 1.991f;
+    // Untracked
+    SET_SUN_RAYS(kVenueUntracked, false, 193, 123, 23, 0.97190344f);
+    SET_SUN(kVenueUntracked, 26330.871f, 98, 103, 51, 1.4146053f, 0.0f, 86.55655f, 40197.19f);
+    SET_HALOS(kVenueUntracked, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueUntracked, 54, 119, 196, 0.0f);
+    SET_DISTANCES(kVenueUntracked, 10.0f, 10000.0f, 40000.0f, 21002.453f);
+    SET_MIP_LEVELS(kVenueUntracked, true, 36054.254f, 3, 18097.068f, 3);
+    Configs[kVenueUntracked].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueUntracked, 1.0f, 0.4973f, 0.4133f, 0.3934f, 1.991f);
 
-    Configs[0].Unknown00 = 0;
-    Configs[0].Unknown04 = 248;
-    Configs[0].Unknown08 = 125;
-    Configs[0].Unknown0C = 23;
-    Configs[0].Unknown10 = 0.37f;
-    Configs[0].Unknown14 = 10000.0f;
-    Configs[0].Unknown18 = 248;
-    Configs[0].Unknown1C = 103;
-    Configs[0].Unknown20 = 28;
-    Configs[0].Unknown24 = 0.45f;
-    Configs[0].Unknown28 = 153.0f;
-    Configs[0].Unknown2C = 0.0f;
-    Configs[0].Unknown30 = 33000.0f;
-    Configs[0].Unknown34 = 1.739f;
-    Configs[0].Unknown38 = 1.137f;
-    Configs[0].Unknown3C = 0.151f;
-    Configs[0].Unknown40 = 0.296f;
-    Configs[0].Unknown44 = 0.525f;
-    Configs[0].ScreenColour[0] = 52;
-    Configs[0].ScreenColour[1] = 115;
-    Configs[0].ScreenColour[2] = 195;
-    Configs[0].SnowChance = 0.0f;
-    Configs[0].Unknown58 = 10.0f;
-    Configs[0].Unknown5C = 10000.0f;
-    Configs[0].Unknown60 = 30000.0f;
-    Configs[0].Unknown64 = 20000.0f;
-    Configs[0].Unknown68 = 1;
-    Configs[0].Unknown6C = 27570.648f;
-    Configs[0].Unknown70 = 3;
-    Configs[0].Unknown74 = 17000.0f;
-    Configs[0].Unknown78 = 2;
-    Configs[0].Unknown7C = 0;
-    Configs[0].Unknown80 = 0.4071505f;
-    colour.R = 0.0f;
-    colour.G = 0.0f;
-    colour.B = 0.0f;
-    Configs[0].Unknown84 = colour;
-    Configs[0].Unknown90 = 1.991f;
+    // Garibaldi
+    SET_SUN_RAYS(kVenueGaribaldi, false, 248, 125, 23, 0.37f);
+    SET_SUN(kVenueGaribaldi, 10000.0f, 248, 103, 28, 0.45f, 153.0f, 0.0f, 33000.0f);
+    SET_HALOS(kVenueGaribaldi, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueGaribaldi, 52, 115, 195, 0.0f);
+    SET_DISTANCES(kVenueGaribaldi, 10.0f, 10000.0f, 30000.0f, 20000.0f);
+    SET_MIP_LEVELS(kVenueGaribaldi, true, 27570.648f, 3, 17000.0f, 2);
+    Configs[kVenueGaribaldi].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueGaribaldi, 0.4071505f, 0.0f, 0.0f, 0.0f, 1.991f);
 
-    Configs[11].Unknown00 = 0;
-    Configs[11].Unknown04 = 0;
-    Configs[11].Unknown08 = 13;
-    Configs[11].Unknown0C = 53;
-    Configs[11].Unknown10 = 0.37f;
-    Configs[11].Unknown14 = 15514.3115f;
-    Configs[11].Unknown18 = 21;
-    Configs[11].Unknown1C = 33;
-    Configs[11].Unknown20 = 59;
-    Configs[11].Unknown24 = 0.34002018f;
-    Configs[11].Unknown28 = 269.4479f;
-    Configs[11].Unknown2C = 0.0f;
-    Configs[11].Unknown30 = 12528.352f;
-    Configs[11].Unknown34 = 1.739f;
-    Configs[11].Unknown38 = 1.137f;
-    Configs[11].Unknown3C = 0.151f;
-    Configs[11].Unknown40 = 0.296f;
-    Configs[11].Unknown44 = 0.525f;
-    Configs[11].ScreenColour[0] = 165;
-    Configs[11].ScreenColour[1] = 201;
-    Configs[11].ScreenColour[2] = 236;
-    Configs[11].SnowChance = 0.0f;
-    Configs[11].Unknown58 = 10.0f;
-    Configs[11].Unknown5C = 10000.0f;
-    Configs[11].Unknown60 = 30000.0f;
-    Configs[11].Unknown64 = 20005.87f;
-    Configs[11].Unknown68 = 1;
-    Configs[11].Unknown6C = 27027.951f;
-    Configs[11].Unknown70 = 3;
-    Configs[11].Unknown74 = 17000.0f;
-    Configs[11].Unknown78 = 3;
-    Configs[11].Unknown7C = 0;
-    Configs[11].Unknown80 = 0.81631136f;
-    colour.R = 0.4145f;
-    colour.G = 0.384f;
-    colour.B = 0.3395f;
-    Configs[11].Unknown84 = colour;
-    Configs[11].Unknown90 = 1.991f;
+    // Alaska
+    SET_SUN_RAYS(kVenueAlaska, false, 0, 13, 53, 0.37f);
+    SET_SUN(kVenueAlaska, 15514.3115f, 21, 33, 59, 0.34002018f, 269.4479f, 0.0f, 12528.352f);
+    SET_HALOS(kVenueAlaska, 1.739f, 1.137f, 0.151f, 0.296f, 0.525f);
+    SET_SCREEN(kVenueAlaska, 165, 201, 236, 0.0f);
+    SET_DISTANCES(kVenueAlaska, 10.0f, 10000.0f, 30000.0f, 20005.87f);
+    SET_MIP_LEVELS(kVenueAlaska, true, 27027.951f, 3, 17000.0f, 3);
+    Configs[kVenueAlaska].Unknown7C = 0;
+    SET_RIDER_LIGHT(kVenueAlaska, 0.81631136f, 0.4145f, 0.384f, 0.3395f, 1.991f);
 
-    Configs[4].Unknown00 = 0;
-    Configs[4].Unknown04 = 49;
-    Configs[4].Unknown08 = 56;
-    Configs[4].Unknown0C = 106;
-    Configs[4].Unknown10 = 0.37f;
-    Configs[4].Unknown14 = 10000.0f;
-    Configs[4].Unknown18 = 248;
-    Configs[4].Unknown1C = 103;
-    Configs[4].Unknown20 = 28;
-    Configs[4].Unknown24 = 0.45f;
-    Configs[4].Unknown28 = 153.0f;
-    Configs[4].Unknown2C = 0.0f;
-    Configs[4].Unknown30 = 33000.0f;
-    Configs[4].Unknown34 = 1.8837168f;
-    Configs[4].Unknown38 = 0.40442967f;
-    Configs[4].Unknown3C = 0.01296179f;
-    Configs[4].Unknown40 = 0.21340518f;
-    Configs[4].Unknown44 = 0.3202489f;
-    Configs[4].ScreenColour[0] = 49;
-    Configs[4].ScreenColour[1] = 56;
-    Configs[4].ScreenColour[2] = 106;
-    Configs[4].SnowChance = 0.2500495f;
-    Configs[4].Unknown58 = 10.0f;
-    Configs[4].Unknown5C = 10000.0f;
-    Configs[4].Unknown60 = 28506.406f;
-    Configs[4].Unknown64 = 17012.078f;
-    Configs[4].Unknown68 = 1;
-    Configs[4].Unknown6C = 24518.7f;
-    Configs[4].Unknown70 = 3;
-    Configs[4].Unknown74 = 11502.665f;
-    Configs[4].Unknown78 = 3;
-    Configs[4].Unknown7C = 1;
-    Configs[4].Unknown80 = 1.0f;
-    colour.R = 0.2742f;
-    colour.G = 0.3457f;
-    colour.B = 0.3828f;
-    Configs[4].Unknown84 = colour;
-    Configs[4].Unknown90 = 1.991f;
+    // Merqury City
+    SET_SUN_RAYS(kVenueMerquryCity, false, 49, 56, 106, 0.37f);
+    SET_SUN(kVenueMerquryCity, 10000.0f, 248, 103, 28, 0.45f, 153.0f, 0.0f, 33000.0f);
+    SET_HALOS(kVenueMerquryCity, 1.8837168f, 0.40442967f, 0.01296179f, 0.21340518f, 0.3202489f);
+    SET_SCREEN(kVenueMerquryCity, 49, 56, 106, 0.2500495f);
+    SET_DISTANCES(kVenueMerquryCity, 10.0f, 10000.0f, 28506.406f, 17012.078f);
+    SET_MIP_LEVELS(kVenueMerquryCity, true, 24518.7f, 3, 11502.665f, 3);
+    Configs[kVenueMerquryCity].Unknown7C = 1;
+    SET_RIDER_LIGHT(kVenueMerquryCity, 1.0f, 0.2742f, 0.3457f, 0.3828f, 1.991f);
 }
 #endif
 
