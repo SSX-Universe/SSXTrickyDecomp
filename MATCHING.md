@@ -28,7 +28,7 @@ Code matched: 1,778,964 of 1,987,832 bytes (89.49%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 287 functions (61,200 bytes) of Sony's SDK and 138 functions (16,768 bytes) of the compiler's runtime and the C library, in 35 files (listed at the end), and 485 more functions (94,496 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out.
 
-**File names:** 200 of 428 source files have a real name, 34 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 194 are placeholders under `src/_Unknown/` (2,285 of the 8,281 functions, awaiting proper splits).
+**File names:** 200 of 427 source files have a real name, 34 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 193 are placeholders under `src/_Unknown/` (2,276 of the 8,281 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -43,7 +43,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/bxaudio` | descriptive | 204 | 3 | 1 | 208 |
 | `render/ps2graphicsman` |  | 201 | 4 | 0 | 205 |
 | `util/menu` |  | 203 | 1 | 1 | 205 |
-| `replay/replay` |  | 168 | 0 | 0 | 168 |
+| `replay/replay` |  | 176 | 1 | 0 | 177 |
 | `fe/fe3dstates_title` | descriptive | 154 | 3 | 0 | 157 |
 | `fe/fe3dstates_character` | descriptive | 147 | 4 | 0 | 151 |
 | `fe/fe3dstate` | descriptive | 137 | 1 | 0 | 138 |
@@ -214,7 +214,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0016DD68` | placeholder | 9 | 0 | 1 | 10 |
 | `_Unknown/tu_001714C0` | placeholder | 9 | 0 | 4 | 13 |
 | `_Unknown/tu_00179238` | placeholder | 9 | 0 | 0 | 9 |
-| `_Unknown/tu_0018E850` | placeholder | 8 | 1 | 0 | 9 |
 | `_Unknown/tu_001C08A8` | placeholder | 9 | 0 | 0 | 9 |
 | `intersect/bxtree` |  | 9 | 0 | 1 | 10 |
 | `intersect/worldinttypes` |  | 8 | 1 | 0 | 9 |
@@ -2068,22 +2067,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cResolutionMenu::onGainFocus(cMenuSys *)` | Matching | 100.00% | 216 |
 | `cDebugMenu::onLoseFocus` | Matching | 100.00% | 152 |
 | `cSoundVolumeMenu::setupSongs` | Matching | 100.00% | 264 |
-
-### `_Unknown/tu_0018E850` (placeholder)
-
-8 matching, 1 partial, 0 not started (9 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cReplay::~cReplay(void)` | Matching | 100.00% | 224 |
-| `cReplay::allocReplayFrame` | Matching | 100.00% | 88 |
-| `cReplay::frameSync` | Matching | 100.00% | 8 |
-| `cReplay::freeOneReplayFrame` | Matching | 100.00% | 128 |
-| `cReplay::freeReplayFrame(cReplayFrame *)` | Matching | 100.00% | 128 |
-| `cReplay::func_0018EEC0(cReplayFrame *)` | Matching | 100.00% | 96 |
-| `cReplay::init` | Matching | 100.00% | 256 |
-| `cReplay::reset` | Matching | 100.00% | 664 |
-| `cReplay::cReplay(int, int, int)` | Partial | 97.06% | 408 |
 
 ### `_Unknown/tu_00196128` (placeholder)
 
@@ -8611,7 +8594,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `replay/replay`
 
-168 matching, 0 partial, 0 not started (168 total)
+176 matching, 1 partial, 0 not started (177 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8619,7 +8602,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplayFrame::~cReplayFrame(void)` | Matching | 100.00% | 32 |
 | `cUnknown193118::~cUnknown193118(void)` | Matching | 100.00% | 80 |
 | `cUnknown193A78::~cUnknown193A78(void)` | Matching | 100.00% | 32 |
-| `global constructors keyed to cReplay::isPauseAI(void) const` | Matching | 100.00% | 168 |
+| `cReplay::~cReplay(void)` | Matching | 100.00% | 224 |
+| `global constructors keyed to cReplay::cReplay(int, int, int)` | Matching | 100.00% | 168 |
 | `cReplayCache::cReplayCache(void)` | Matching | 100.00% | 40 |
 | `cBxReplayFrame::cBxReplayFrame(void)` | Matching | 100.00% | 24 |
 | `cUnknown193118::cUnknown193118(int)` | Matching | 100.00% | 48 |
@@ -8629,6 +8613,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cUnknown194D18::addCut(unsigned int)` | Matching | 100.00% | 832 |
 | `cReplay::addSnapShot(int)` | Matching | 100.00% | 168 |
 | `cUnknown194D18::advance(unsigned int)` | Matching | 100.00% | 96 |
+| `cReplay::allocReplayFrame` | Matching | 100.00% | 88 |
 | `cReplayFrame::clearFrame` | Matching | 100.00% | 32 |
 | `cUnknown193A78::clearFrame` | Matching | 100.00% | 8 |
 | `cUnknown194D18::clear` | Matching | 100.00% | 80 |
@@ -8639,7 +8624,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplay::findHighlight(int, unsigned int)` | Matching | 100.00% | 104 |
 | `cReplay::findNextFrame(unsigned int)` | Matching | 100.00% | 112 |
 | `cReplay::findPrevFrame(unsigned int)` | Matching | 100.00% | 112 |
+| `cReplay::frameSync` | Matching | 100.00% | 8 |
 | `cReplay::freeIfIdle(cReplayFrame *)` | Matching | 100.00% | 80 |
+| `cReplay::freeOneReplayFrame` | Matching | 100.00% | 128 |
+| `cReplay::freeReplayFrame(cReplayFrame *)` | Matching | 100.00% | 128 |
+| `cReplay::func_0018EEC0(cReplayFrame *)` | Matching | 100.00% | 96 |
 | `cReplay::func_00190C28` | Matching | 100.00% | 24 |
 | `cReplay::func_00190C40(unsigned int)` | Matching | 100.00% | 48 |
 | `cReplay::func_00190C70(unsigned int)` | Matching | 100.00% | 24 |
@@ -8721,6 +8710,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxReplayFrame::initBlock(int)` | Matching | 100.00% | 112 |
 | `cReplay::initSave` | Matching | 100.00% | 224 |
 | `cUnknown194D18::init(int)` | Matching | 100.00% | 96 |
+| `cReplay::init` | Matching | 100.00% | 256 |
 | `cReplay::isCameraTarget(cBoarder *)` | Matching | 100.00% | 80 |
 | `cReplay::isPauseAI(void) const` | Matching | 100.00% | 184 |
 | `cReplay::lastFrame` | Matching | 100.00% | 160 |
@@ -8746,6 +8736,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplay::removeCache(cReplayCache *)` | Matching | 100.00% | 88 |
 | `cReplay::removeSnapShot(cUnknown193118 *)` | Matching | 100.00% | 88 |
 | `cReplayCache::reset` | Matching | 100.00% | 24 |
+| `cReplay::reset` | Matching | 100.00% | 664 |
 | `cReplay::restoreBucket(cBxReplayFrame *, int)` | Matching | 100.00% | 168 |
 | `cReplay::restoreDeadBucket(cBxReplayFrame *)` | Matching | 100.00% | 248 |
 | `cReplay::restoreFrame(cReplayFrame *)` | Matching | 100.00% | 8 |
@@ -8783,6 +8774,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxReplayFrame::writeRewind` | Matching | 100.00% | 16 |
 | `cReplay::writeSetup(char *, int)` | Matching | 100.00% | 96 |
 | `cBxReplayFrame::write(char const *, int)` | Matching | 100.00% | 144 |
+| `cReplay::cReplay(int, int, int)` | Partial | 97.06% | 408 |
 
 ### `shape/cmn/cluttype`
 
@@ -11017,7 +11009,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cRaceResultsOverlay::func_001B0BB8` | Partial | 96.04% | 1728 |
 | `cRaceResultsOverlay::func_001AF950` | Partial | 95.43% | 2104 |
 | `cHiScoreRecordOverlay::cHiScoreRecordOverlay(int)` | Partial | 93.46% | 464 |
-| `cSelectNextVenueOverlay::onShow(int)` | Partial | 92.94% | 1208 |
+| `cSelectNextVenueOverlay::onShow(int)` | Partial | 91.43% | 1208 |
 | `cRaceResultsOverlay::func_001B1278(tResultsRider *, int)` | Partial | 84.87% | 1144 |
 
 ### `ui/replayoverlay` (descriptive)
