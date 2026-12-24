@@ -207,7 +207,7 @@ void cPS2GraphicsMan::Init()
     ThreadParam thread;
     memset(&thread, 0, sizeof(thread));
     thread.status = 0x10;
-    thread.entry = RenderThreadEntry;
+    thread.entry = reinterpret_cast<void (*)(void*)>(RenderThreadEntry);
     thread.stack = ThreadStack;
     thread.stackSize = 0x1000;
     thread.initPriority = 5;
@@ -2592,16 +2592,15 @@ bool cPS2GraphicsMan::func_001E40F0()
 
 INCLUDE_ASM("render/ps2graphicsman", RenderThreadEntry__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
-// 17.5%, see doc/problematic_functions.md
-void cPS2GraphicsMan::RenderThreadEntry(void* arg)
+int cPS2GraphicsMan::RenderThreadEntry(void* arg)
 {
-    static_cast<cPS2GraphicsMan*>(arg)->RunDmaKickThread();
+    return static_cast<cPS2GraphicsMan*>(arg)->RunDmaKickThread();
 }
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::RunDmaKickThread()
+int cPS2GraphicsMan::RunDmaKickThread()
 {
     for (;;) {
         WaitSema(SemaId);

@@ -589,12 +589,12 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiffRC6tVec4FT8T8T8);
+INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiRC6tVec4FT6T6T6ff);
 #ifdef SKIP_ASM
 // The same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
 // Descriptive name: Draws an overlay picture as tiles with a colour for each corner.
-void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY,
-                   const tVec4F& colour0, const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
+void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tVec4F& colour0,
+                   const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
