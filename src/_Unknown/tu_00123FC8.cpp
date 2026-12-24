@@ -14,7 +14,7 @@
 #endif
 
 unsigned int func_0023D4D8(); // a random number
-void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
+void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
@@ -103,13 +103,13 @@ void cBoarder::checkOpponentCollisions()
                         mine->Unknown1A++;
                         if (Unknown424 != 5 && Unknown424 != 6) {
                             awardKnockdown();
-                            other->func_0011E988();
+                            other->recordWipeout();
                         }
                     } else if (fell && !otherFell) {
                         theirs->Unknown1A++;
                         if (other->Unknown424 != 5 && other->Unknown424 != 6) {
                             other->awardKnockdown();
-                            func_0011E988();
+                            recordWipeout();
                         }
                     } else if (otherFell && fell) {
                         other->flagEventBoostPowerUp(other->Unknown5820.evWipeout(0));
@@ -155,7 +155,7 @@ void cBoarder::checkOpponentCollisions()
                     float strength = lerpByte(0.54663557f, 1.2865676f, Unknown464->Unknown0E[4]);
                     if (other->doOpponentCollision(this, theirs, normal, impulse * strength)) {
                         awardKnockdown();
-                        other->func_0011E988();
+                        other->recordWipeout();
                     }
                     gpBXAudio->Punch(this, other);
                     func_00233CB8(gpBXAudio, other);
@@ -217,7 +217,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const 
         flagEventWipeout(hit);
         flagEventKnockdown(other);
         PlayBumpSpeech(gpBXAudio, other, this, other->Unknown46C0.getCurrentAnimCategory(1) != 0x15, 1);
-        func_00233858(gpBXAudio, this, other);
+        SayRiderCollision(gpBXAudio, this, other);
         return true;
     }
     if (hardness > 167.31738f) {

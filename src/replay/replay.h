@@ -42,7 +42,7 @@ public:
     /* 0x74 */ cUnknown194D18* Unknown74;
 };
 
-// The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
+// The thing the replay follows through the frames, set with setPlaylist (unnamed; no name evidence).
 class cUnknown195440 {
 public:
     cUnknown195440() { clear(); }
@@ -50,7 +50,8 @@ public:
     unsigned int getStartTick();
     // Descriptive name: Returns the end tick of the current highlight.
     unsigned int getEndTick();
-    cReplayFrame* func_001955A0();
+    // Descriptive name: returns the frame at which the playlist's current highlight starts.
+    cReplayFrame* getCurrentFrame();
     // Descriptive name: Empties the playlist.
     void clear()
     {
@@ -58,7 +59,8 @@ public:
         Current = 0;
         MEM_fill(Slots, 0, sizeof(Slots));
     }
-    void func_001955B8(cUnknown193A78* slot); // adds a slot
+    // Descriptive name: adds a highlight to the playlist.
+    void add(cUnknown193A78* slot); // adds a slot
     // Descriptive name: Returns the current highlight of the playlist.
     cUnknown193A78* getCurrent(); // the current slot
     // Descriptive name: Goes to the next highlight.
@@ -67,7 +69,8 @@ public:
     int seekNext(unsigned int tick); // moves to the first slot after the tick, or returns 0
     // Descriptive name: Goes to the last highlight before a tick.
     int seekPrev(unsigned int tick); // moves to the last slot before the tick, or returns 0
-    void func_001955E0(int index); // makes a slot the current one
+    // Descriptive name: makes a highlight of the playlist the current one.
+    void setCurrent(int index); // makes a slot the current one
     // Descriptive name: the number of slots. Written in place, cReplayControlOverlay::updateOverlay is 99.7%.
     int count() const { return Count; }
 
@@ -91,7 +94,8 @@ struct tUnknown194D18Entry {
 class cUnknown194D18 {
 public:
     cUnknown194D18() { clear(); }
-    unsigned int func_00194C88();
+    // Descriptive name: the tick of the camera track's last entry, or 0.
+    unsigned int getLastTick();
     // Descriptive name: Empties the camera track.
     void clear(); // empties the record
     void func_00194D10();
@@ -101,18 +105,21 @@ public:
     int addCut(unsigned int tick);
     // Descriptive name: Stores the current camera in the entry that covers a tick.
     void updateCut(unsigned int tick);
-    unsigned int func_001953A0(int index); // an entry's tick
+    // Descriptive name: returns an entry's tick.
+    unsigned int getTick(int index); // an entry's tick
     // Descriptive name: Tells whether the track has room for another entry.
     int hasRoom();
-    int func_001951F8(unsigned int tick);
+    // Descriptive name: removes the first entry at the tick or after it, except the one at the start.
+    int removeCut(unsigned int tick);
     // Descriptive name: the number of entries. Written in place, cReplayControlOverlay::drawTimeline is 99.2%.
     int count() const { return Count; }
     // Descriptive name: Goes to the next entry when its tick has come, and tells if it did.
     int advance(unsigned int tick);
-    void func_001953C8();
+    // Descriptive name: gives the current entry's settings to the replay camera.
+    void applyCamera();
     // Descriptive name: Moves the track's position to a tick.
     void seek(unsigned int tick);
-    // Descriptive name: the record as the bytes a save writes. Written in place, cReplay::func_00194268 is 76.7%.
+    // Descriptive name: the record as the bytes a save writes. Written in place, cReplay::writeCameras is 76.7%.
     char* getSaveData() { return reinterpret_cast<char*>(this); }
 
     /* 0x000 */ int Count;
@@ -165,9 +172,13 @@ public:
     cUnknown193118* addSnapShot(int player);
     // Descriptive name: notes the ticks of the frames and the marks of the player for saving.
     void fillSaveInfo(cUnknown1956B0* info);
-    int func_001921E0();
-    int func_001922A8();
-    int func_001925F8();
+    // Descriptive name: whether the current tick can go into a highlight: -1 at the end, 1 inside one, else whether
+    // there is room.
+    int canAddHighlight();
+    // Descriptive name: starts recording a highlight at the current tick, or goes on with the one that covers it.
+    int beginHighlight();
+    // Descriptive name: gives up the highlight that covers the current tick.
+    int removeHighlight();
     // Descriptive name: Tells whether a replay camera follows the boarder.
     bool isCameraTarget(cBoarder* rider);
     // Fills the write block with the next part of the saved replay; false once all of it has been given (SSX 3
@@ -176,23 +187,28 @@ public:
     // The stages of a save, one for each value of WriteState.
     void writeHeaderStart();
     void writeHeader();
-    void func_00194230();
-    void func_00194268();
+    // Descriptive name: gets ready to save the players' camera tracks.
+    void writeCamerasStart();
+    // Descriptive name: saves the next player's camera track.
+    void writeCameras();
     void writeFramesStart();
     void writeFrames();
     void func_00194400();
-    void func_00194418();
+    // Descriptive name: saves the highlights of every player.
+    void writeHighlights();
     void writeInputStart();
     void writeInput();
     void func_001946B8();
-    void func_001946D0();
+    // Descriptive name: saves the players' highlight recorders.
+    void writeSnapShots();
     void writePadStart();
     void writePad();
     void writeCheckSumStart();
     void writeCheckSum();
     ~cReplay();
     void reset();
-    void func_00194870();
+    // Descriptive name: frees the save buffers.
+    void freeSaveBuffers();
     void func_001948C0();
     // Descriptive name: the frame with this number, counted from the first.
     cReplayFrame* getFrame(int index);
@@ -201,36 +217,48 @@ public:
     // Descriptive name: how many frames there are.
     int getNumFrames();
     int func_00191038(cReplayFrame* frame);
-    int func_00191078();
+    // Descriptive name: counts the frames, without the one that keeps the game's own state.
+    int countFrames();
     // Descriptive name: the number of the last frame.
     int getLastFrameIndex();
     // Descriptive name: the frame before the last one, or the last if it's alone.
     cReplayFrame* getFrameBeforeLast();
-    void func_00192458();
-    void func_00191BE0();
-    void func_00190C28();
-    int func_00190C40(unsigned int tick);
-    void func_00190C70(unsigned int tick);
-    int func_00190C88();
-    int func_00190CB8(int arg);
-    void func_00190D40();
+    // Descriptive name: gives up the highlight that each player's recorder has begun.
+    void cancelSnapShots();
+    void stopReplay();
+    // Descriptive name: gives the current entry of the focused player's camera track to the replay camera.
+    void applyCamera();
+    // Descriptive name: adds the current camera to the focused player's track at a tick.
+    int addCameraCut(unsigned int tick);
+    // Descriptive name: stores the current camera in the entry of the focused player's track that covers a tick.
+    void updateCameraCut(unsigned int tick);
+    // Descriptive name: whether the focused player's camera track has room for another entry.
+    int hasCameraRoom();
+    // Descriptive name: removes a cut from the focused player's camera track, and applies the camera that now covers
+    // the tick.
+    int removeCameraCut(int arg);
+    // Descriptive name: starts the four players' camera tracks anew.
+    void initCameras();
     void freeReplayFrame(cReplayFrame* frame);
     cReplayFrame* func_0018EEC0(cReplayFrame* frame);
     void freeOneReplayFrame();
     bool load(char** data);
     // Descriptive name: frees a frame that nothing holds, but not the first or the last two.
     void freeIfIdle(cReplayFrame* frame);
-    cUnknown193A78* func_00191EB0(unsigned int tick, int player);
-    void func_00192058(int player, cUnknown193A78* slot);
+    // Descriptive name: takes a free highlight for the player and puts it in tick order.
+    cUnknown193A78* allocHighlight(unsigned int tick, int player);
+    // Descriptive name: gives a player's highlight back to the free ones.
+    void freeHighlight(int player, cUnknown193A78* slot);
     // Descriptive name: deletes the record of a player and frees its place.
     void removeSnapShot(cUnknown193118* player);
     // Gives the first free input cache a new cache, or 0 when all four are taken (SSX 3's addCache).
     cReplayCache* addCache();
     // Deletes the cache (SSX 3's removeCache).
     void removeCache(cReplayCache* cache);
-    void func_001924A0();
+    // Descriptive name: ends the highlight being recorded, and takes in the ones that start inside it.
+    void endHighlight();
     cReplayFrame* saveReplayFrame(int ticks, int arg);
-    void func_00191B60(cUnknown195440* arg);
+    void startReplay(cUnknown195440* arg);
     void func_00193D30();
     // Adds the block to the running count and checksum of what is saved, and makes it the next to write.
     // Restores the objects saved in a bucket from the frame (SSX 3's restoreBucket takes its arguments the other
@@ -252,7 +280,8 @@ public:
     void writeSetup(char* data, int size);
     // Copies as much of the data queued with writeSetup into the write block as still fits.
     void writeBuffered();
-    void func_00191B18(cUnknown195440* arg);
+    // Descriptive name: sets the highlights that the replay plays, and rewinds.
+    void setPlaylist(cUnknown195440* arg);
     void nextFrame();
     void prevFrame();
     void rewind();
@@ -262,7 +291,8 @@ public:
     cReplayFrame* findNextFrame(unsigned int ticks);
     cReplayFrame* findPrevFrame(unsigned int ticks);
     void rewindFrame();
-    int func_00190F58(int player, cReplayFrame* frame);
+    // Descriptive name: whether one of the player's highlights starts at the frame.
+    int isHighlightFrame(int player, cReplayFrame* frame);
     // Descriptive name: Finds the player's highlight that starts at a tick.
     cUnknown193A78* findHighlight(int player, unsigned int ticks);
     // Starts playing the auto replay (the one after a race), unless one is running.

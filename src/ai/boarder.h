@@ -150,8 +150,10 @@ public:
     // surface.
     bool checkLanding(const t4Vector& normal, float& angle, float& turn);
     void func_0012BEE0();
-    void func_0011A7B0();
-    void func_0011A7D0(int flag);
+    // Descriptive name: lets a rider who waits at the gate start.
+    void launchFromGate();
+    // Descriptive name: puts the rider in the state that waits for the start.
+    void waitAtGate(int flag);
     void setControlState(eControlState state);
     // Descriptive name: gives the rider his number and his roster entry.
     void setEntry(int count, tAIUnknownEntry* entry);
@@ -159,7 +161,8 @@ public:
     bool func_0011F430();
     void func_0011F440(int value);
     int func_0011F468();
-    void func_0011E910(float value);
+    // Descriptive name: shortens the rider's speed boost to a time, if it is longer.
+    void limitSpeedBoost(float value);
     void func_0011E930(float value);
     // Descriptive name: sets the event path and the AI path he follows and forgets the place on them.
     void setPaths(cEventPath* first, cAIPath* second);
@@ -169,7 +172,7 @@ public:
     void flagEventPathCheckpoint(int amount);
     // Descriptive name: works out which cell of the course's grid he is in.
     void updateGridCell();
-    void func_0011D038(bool first, bool second);
+    void setupBoostWarp(bool first, bool second);
     // Descriptive name: how many ticks the rider is ahead of the next one, or behind the first.
     int getLead();
     // Descriptive name: whether the rider's time is good enough for the course's table of bests.
@@ -180,11 +183,14 @@ public:
     void resetEffects();
     void setMotionState(int arg);
     void func_00116A88(int flag);
-    void func_0011E988();
+    // Descriptive name: counts a wipeout for the rider's score.
+    void recordWipeout();
     // Descriptive name: counts a rider he knocked down and fills his boost bar.
     void awardKnockdown();
-    void func_0011AFA8();
-    void func_0011AFE8();
+    // Descriptive name: stops the rider's animation and takes him out of the race at its end.
+    void stopRider();
+    // Descriptive name: puts the rider back at the gate to wait for the lesson.
+    void putAtLessonGate();
     void func_0011E958(float value);
     void flagEventAddPoints(int points);
     // Descriptive name: the camera of his view, or none without a view.
@@ -227,7 +233,9 @@ public:
     // Descriptive name: picks now and then how the rider leans, from his speed and direction.
     void updateLeanAnim();
     void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);
-    int func_0011F2A0();
+    // Descriptive name: the rider's finish time, or before the finish an estimate from the distance he has done (near
+    // estimateFinishTick of SSX 3).
+    int estimateFinishTime();
     void func_00116A18(int flag);
     // Descriptive name: starts to put the rider back at a distance of the course.
     void startReset(float first, float second);

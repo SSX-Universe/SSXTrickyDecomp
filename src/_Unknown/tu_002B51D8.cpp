@@ -87,13 +87,13 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
             first = getNext(FirstShown);
             last = getNext(LastShown);
             if (last != LastShown) {
-                func_0026DF58(static_cast<cFE3DWidget*>(LastShown), static_cast<cFE3DWidget*>(last));
+                placeAfter(static_cast<cFE3DWidget*>(LastShown), static_cast<cFE3DWidget*>(last));
             }
         } else {
             first = getPrev(FirstShown);
             last = getPrev(LastShown);
             if (first != FirstShown) {
-                func_0026DD60(static_cast<cFE3DWidget*>(FirstShown), static_cast<cFE3DWidget*>(first));
+                placeBefore(static_cast<cFE3DWidget*>(FirstShown), static_cast<cFE3DWidget*>(first));
             }
         }
         FirstShown = first;

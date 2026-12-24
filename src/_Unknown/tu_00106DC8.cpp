@@ -109,7 +109,7 @@ INCLUDE_ASM("_Unknown/tu_00106DC8", update__17cRailSlideControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cRailSlideControl::update(const tControlCmd& cmd)
 {
-    func_0011D038(cmd.CruiseCmd.Unknown4, false);
+    setupBoostWarp(cmd.CruiseCmd.Unknown4, false);
     float turn = cmd.CruiseCmd.getUnknown5();
     if (Unknown10) {
         Unknown10 = cmd.CruiseCmd.Unknown1 || cmd.CruiseCmd.Unknown2;
@@ -146,7 +146,7 @@ INCLUDE_ASM("_Unknown/tu_00106DC8", loseFocus__17cRailSlideControli);
 #ifdef SKIP_ASM
 void cRailSlideControl::loseFocus(int next)
 {
-    func_0011D038(false, false);
+    setupBoostWarp(false, false);
     updateTurn();
 }
 #endif

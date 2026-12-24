@@ -191,7 +191,7 @@ void cGame::Init()
     for (int i = 0; name[i]; i++) {
         name[i] = upperCase(name[i]);
     }
-    gpBXAudio->func_00224CF8(name);
+    gpBXAudio->SetSectionSongs(name);
     loadTrickDefs();
     cAppMan::TheAppMan->Unknown08 = 8;
     Unknown38 = new ("OverlayNode", 0) cOverlayMan(12);
@@ -209,12 +209,12 @@ void cGame::Init()
     func_0017F168(func_0017F158(this));
     cApplication* app = cAppMan::TheAppMan;
     app->setBrightness(app->func_0017B970());
-    func_0017F1A0(func_0017F190());
+    setSplitMode(getSplitMode());
     cAppMan::TheAppMan->Unknown08 = 9;
     cAppMan::TheAppMan->func_0017C2E0();
     DebugMenu = new ("DebugMenu", 0x80000000) cDebugMenu;
     func_00180C70();
-    gpBXAudio->func_00211098();
+    gpBXAudio->InGameLoad();
     cAppMan::TheAppMan->Unknown08 = 10;
 }
 #endif
@@ -227,8 +227,8 @@ cGame::~cGame()
     while (!cAppMan::TheAppMan->Unknown724->IsRenderIdle()) {
     }
     gWorldTriggerManager->Reset();
-    gpBXAudio->func_00211960();
-    gpBXAudio->func_00211B18();
+    gpBXAudio->InGameDeInit();
+    gpBXAudio->InGamePurge();
     delete Unknown40;
     Unknown3C = 0;
     delete Unknown38;
@@ -278,19 +278,19 @@ INCLUDE_ASM("main/game", isPaused__5cGame);
 bool cGame::isPaused()
 {
     bool paused = false;
-    if (Unknown48 || gMenuSystem.isActive() || (Unknown40 && Unknown40->isPauseAI()) || Unknown38->func_001A77F8()) {
+    if (Unknown48 || gMenuSystem.isActive() || (Unknown40 && Unknown40->isPauseAI()) || Unknown38->isGamePaused()) {
         paused = true;
     }
     return paused;
 }
 #endif
 
-INCLUDE_ASM("main/game", func_0017F0F8__5cGame);
+INCLUDE_ASM("main/game", isPausedOrInMenu__5cGame);
 #ifdef SKIP_ASM
-bool cGame::func_0017F0F8()
+bool cGame::isPausedOrInMenu()
 {
     bool paused = false;
-    if (Unknown48 || gMenuSystem.isActive() || Unknown38->func_001A77F8()) {
+    if (Unknown48 || gMenuSystem.isActive() || Unknown38->isGamePaused()) {
         paused = true;
     }
     return paused;
@@ -316,17 +316,17 @@ void cGame::func_0017F168(int value)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_0017F190__5cGame);
+INCLUDE_ASM("main/game", getSplitMode__5cGame);
 #ifdef SKIP_ASM
-bool cGame::func_0017F190()
+bool cGame::getSplitMode()
 {
     return D_0032B390.getOptions()->Unknown1680 != 0;
 }
 #endif
 
-INCLUDE_ASM("main/game", func_0017F1A0__5cGameb);
+INCLUDE_ASM("main/game", setSplitMode__5cGameb);
 #ifdef SKIP_ASM
-void cGame::func_0017F1A0(bool value)
+void cGame::setSplitMode(bool value)
 {
     Unknown29C = !value;
     divideScreen(this);
@@ -337,9 +337,9 @@ void cGame::func_0017F1A0(bool value)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_0017F1F0__5cGamei);
+INCLUDE_ASM("main/game", isFocusRider__5cGamei);
 #ifdef SKIP_ASM
-bool cGame::func_0017F1F0(int id)
+bool cGame::isFocusRider(int id)
 {
     cGame* game = cAppMan::TheAppMan->Unknown730;
     if (game->Unknown40 && game->Unknown40->isPlayback()) {
@@ -354,7 +354,7 @@ bool cGame::func_0017F1F0(int id)
     int best = 0;
     int bestValue = 30000;
     for (int i = 0; i < Unknown298; i++) {
-        cBoarder* rider = func_00181D40(i)->Unknown14;
+        cBoarder* rider = getView(i)->Unknown14;
         if (rider->Unknown110 < bestValue) {
             best = rider->Unknown460;
             bestValue = rider->Unknown110;
@@ -369,7 +369,7 @@ INCLUDE_ASM("main/game", restartCameras__5cGame);
 void cGame::restartCameras()
 {
     for (int i = 0; i < Unknown298; i++) {
-        func_00181D40(i)->Unknown10->restartView();
+        getView(i)->Unknown10->restartView();
     }
 }
 #endif
@@ -499,7 +499,7 @@ INCLUDE_ASM("main/game", deleteViews__5cGame);
 void cGame::deleteViews()
 {
     for (int i = 0; i < Unknown298; i++) {
-        delete func_00181D40(i)->Unknown10;
+        delete getView(i)->Unknown10;
     }
     delete CamControl;
 }
@@ -514,15 +514,15 @@ void divideScreen(cGame* game)
     int height = cAppMan::TheAppMan->Unknown724->GetScreenHeight();
     switch (game->Unknown298) {
         case 1:
-            game->func_00181D40(0)->Window = tRect(0, 0, width, height);
+            game->getView(0)->Window = tRect(0, 0, width, height);
             break;
         case 2:
             if (game->Unknown29C) {
-                game->func_00181D40(0)->Window = tRect(0, 0, width / 2 - 2, height);
-                game->func_00181D40(1)->Window = tRect(width / 2 + 2, 0, width / 2 - 2, height);
+                game->getView(0)->Window = tRect(0, 0, width / 2 - 2, height);
+                game->getView(1)->Window = tRect(width / 2 + 2, 0, width / 2 - 2, height);
             } else {
-                game->func_00181D40(0)->Window = tRect(0, 0, width, height / 2 - 2);
-                game->func_00181D40(1)->Window = tRect(0, height / 2 + 2, width, height / 2 - 2);
+                game->getView(0)->Window = tRect(0, 0, width, height / 2 - 2);
+                game->getView(1)->Window = tRect(0, height / 2 + 2, width, height / 2 - 2);
             }
             break;
     }
@@ -560,7 +560,7 @@ int cGame::getLeader()
     if (D_0032B390.Roster.Unknown320 == 5 || D_0032B390.Roster.Unknown320 == 3) {
         float best = 0.0f;
         for (int i = 0; i < Unknown298; i++) {
-            float score = func_00181D40(i)->Unknown14->Unknown5820.Unknown74.Unknown7C;
+            float score = getView(i)->Unknown14->Unknown5820.Unknown74.Unknown7C;
             if (best < score || leader == -1) {
                 best = score;
                 leader = i;
@@ -569,7 +569,7 @@ int cGame::getLeader()
     } else {
         float best = 0.0f;
         for (int i = 0; i < Unknown298; i++) {
-            float value = func_00181D40(i)->Unknown14->Unknown418;
+            float value = getView(i)->Unknown14->Unknown418;
             if (value < best || leader == -1) {
                 best = value;
                 leader = i;
@@ -603,9 +603,9 @@ void cGame::restart()
 {
     resetViews();
     for (int i = 0; i < Unknown294; i++) {
-        func_00181D40(i)->Unknown10->reset();
+        getView(i)->Unknown10->reset();
     }
-    func_00181D40(0)->Unknown10->stopScript(1);
+    getView(0)->Unknown10->stopScript(1);
     startBlack();
     if (Unknown40) {
         Unknown40->reset();
@@ -613,7 +613,7 @@ void cGame::restart()
     Unknown1C->restart();
     Unknown14->restartWorld();
     gWorldTriggerManager->Reset();
-    gpBXAudio->func_00211B58();
+    gpBXAudio->RestartEvent();
     cAppMan::TheAppMan->Pads->func_0017A658();
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
@@ -623,16 +623,16 @@ void cGame::restart()
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00180B58__FP5cGame);
+INCLUDE_ASM("main/game", restartRace__FP5cGame);
 #ifdef SKIP_ASM
 // 98.1%, see doc/problematic_functions.md
-void func_00180B58(cGame* game)
+void restartRace(cGame* game)
 {
     game->resetViews();
     for (int i = 0; i < game->Unknown294; i++) {
-        game->func_00181D40(i)->Unknown10->reset();
+        game->getView(i)->Unknown10->reset();
     }
-    game->func_00181D40(0)->Unknown10->stopScript(1);
+    game->getView(0)->Unknown10->stopScript(1);
     startBlack();
     if (game->Unknown40) {
         game->Unknown40->reset();
@@ -640,10 +640,10 @@ void func_00180B58(cGame* game)
     if (game->LessonMan) {
         game->LessonMan->reset();
     }
-    game->Unknown1C->func_00111560();
+    game->Unknown1C->restartRiders();
     game->Unknown14->restartWorld();
     gWorldTriggerManager->Reset();
-    gpBXAudio->func_00211B58();
+    gpBXAudio->RestartEvent();
     cAppMan::TheAppMan->Pads->func_0017A658();
 }
 #endif
@@ -671,7 +671,7 @@ void cGame::gainFocus()
     cAppMan::TheAppMan->Unknown724->SetScreenClearColour(Unknown5C);
     cAppMan::TheAppMan->Unknown724->func_001E1090();
     gWorldTriggerManager->Reset();
-    gpBXAudio->func_002116D8();
+    gpBXAudio->InGameInit();
     if (Unknown40 && Unknown40->Loaded) {
         Unknown38->setPad(D_0032B390.Unknown325C);
         Unknown38->showOverlay(9, -1);
@@ -774,7 +774,7 @@ cBxCamera* getCamera(int id)
 {
     cGame* game = cAppMan::TheAppMan->Unknown730;
     if (id < game->Unknown294) {
-        return game->func_00181D40(id)->Unknown10;
+        return game->getView(id)->Unknown10;
     }
     return 0;
 }
@@ -812,7 +812,7 @@ INCLUDE_ASM("main/game", canPause__5cGame);
 #ifdef SKIP_ASM
 bool cGame::canPause()
 {
-    if (Unknown38->func_001A77A8()) {
+    if (Unknown38->isInputBlocked()) {
         return false;
     }
     tAIState state = Unknown1C->CurrentAIState;
@@ -974,9 +974,9 @@ INCLUDE_ASM("main/game", getViewRider__5cGamei);
 
 INCLUDE_ASM("main/game", getViewRider__5cGame);
 
-INCLUDE_ASM("main/game", func_00181D28__5cGame);
+INCLUDE_ASM("main/game", getCurrentView__5cGame);
 
-INCLUDE_ASM("main/game", func_00181D40__5cGamei);
+INCLUDE_ASM("main/game", getView__5cGamei);
 
 INCLUDE_ASM("main/game", restoreViews__5cGame);
 #ifdef SKIP_ASM
@@ -1014,7 +1014,7 @@ INCLUDE_ASM("main/game", func_00181DC0__5cGame);
 
 INCLUDE_ASM("main/game", func_00181DC8__5cGame);
 
-INCLUDE_ASM("main/game", func_00181DD0__5cGameb);
+INCLUDE_ASM("main/game", setPaused__5cGameb);
 
 INCLUDE_ASM("main/game", func_00181DD8__5cGame);
 

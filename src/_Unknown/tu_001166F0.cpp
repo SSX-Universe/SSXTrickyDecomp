@@ -20,7 +20,7 @@ void cBoarder::updateWorldSounds()
     for (int i = 0; i < count; i++) {
         t4Vector position;
         reinterpret_cast<t3Vector&>(position) =
-            reinterpret_cast<const t3Vector&>(cAppMan::TheAppMan->Unknown730->func_00181D40(i)->View.Position);
+            reinterpret_cast<const t3Vector&>(cAppMan::TheAppMan->Unknown730->getView(i)->View.Position);
         sound->TriggerWorldAudio(position, i);
     }
 }

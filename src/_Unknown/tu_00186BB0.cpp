@@ -296,7 +296,7 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
         D_0032B390.applyOptions();
         D_0032B390.Unknown3260 = 2;
         cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
-        D_0032B390.func_00161840();
+        D_0032B390.clearAllNew();
         return MIR_PopMenu;
     case 1:
         cAppMan::TheAppMan->Unknown730->restart();

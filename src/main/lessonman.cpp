@@ -52,7 +52,7 @@ extern float gLessonTextScale;
 extern float gLessonTextScaleStep;
 extern const char D_0036E3E0[];
 struct tARGB;
-void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
+void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 
 // The parts of an overlay the lesson states draw.
 void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay);
@@ -61,7 +61,8 @@ void func_0014C2C8(cLessonMan* man, cScreenOverlay* overlay);
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay);
 // Descriptive name: draws the end of the preview: the trick's number and name.
 void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay);
-void func_0014D138(cLessonMan* man, cScreenOverlay* overlay);
+// Descriptive name: draws the screen at the end of a practice.
+void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay);
 // Descriptive name: draws the end of a lesson: the trick and whether it was passed.
 void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay);
 #endif
@@ -258,9 +259,9 @@ void cLessonMan::showPose()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014B8A8__10cLessonManP14tComputerInput);
+INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP14tComputerInput);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014B8A8(tComputerInput* input)
+void cLessonMan::stepTrickInput(tComputerInput* input)
 {
     if (isPreviewing()) {
         if (TrickList->Current < TrickList->Total) {
@@ -402,7 +403,7 @@ void cLessonMan::render()
     graphics->SetDepthMask(0);
     graphics->SetPixelTest(2, 2, 0.08f);
     if (State == kLessonStatePreview || State == kLessonStatePerform) {
-        func_0014BD98();
+        drawController();
     }
     graphics->PopViewport();
     graphics->SetPixelTest(1, 2, 0.08f);
@@ -411,9 +412,9 @@ void cLessonMan::render()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014BD98__10cLessonMan);
+INCLUDE_ASM("main/lessonman", drawController__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014BD98()
+void cLessonMan::drawController()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(8);
@@ -496,7 +497,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         break;
     case kLessonStatePreview:
     case kLessonStatePerform:
-        func_0014BD98();
+        drawController();
         break;
     case kLessonStateEnd:
         drawLessonEnd(this, overlay);
@@ -505,13 +506,13 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         drawPreviewEnd(this, overlay);
         break;
     case kLessonStatePracticeEnd:
-        func_0014D138(this, overlay);
+        drawPracticeEnd(this, overlay);
         break;
     case kLessonStatePractice:
     case kLessonStateBase:
         break;
     }
-    if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->hasMessage()) {
+    if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())->hasMessage()) {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetDrawLayer(8);
         graphics->SetBlendMode(3);
@@ -522,7 +523,8 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         D_00337FE8.Colour.B = 0.1f;
         D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetDrawLayer(9);
-        static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->drawPromptMessage();
+        static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())
+            ->drawPromptMessage();
     }
 }
 #endif
@@ -708,24 +710,24 @@ void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(1.0f, 320.0f, 155.0f, title);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    func_001A6D38(name, 320.0f, 200.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+    drawWrappedText(name, 320.0f, 200.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     man->drawMenu(1);
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
+INCLUDE_ASM("main/lessonman", drawPracticeEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
+void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
-    cAIUnknown5820* score = &cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown14->Unknown5820;
+    cAIUnknown5820* score = &cAppMan::TheAppMan->Unknown730->getView(0)->Unknown14->Unknown5820;
     char name[0x100];
     libc__strcpy_newlib_(name, score->getTrickName());
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(0.8f, 320.0f, 165.0f,
                                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xEBB));
     if (libc__strcmp(name, D_0036E3E0)) {
-        func_001A6D38(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+        drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         const unsigned short* text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), man->UnknownAC);
@@ -762,7 +764,7 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(1.0f, 320.0f, 135.0f, title);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    func_001A6D38(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+    drawWrappedText(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     text.wrapText(0);
     text.draw(-1, 0);
     man->drawMenu(1);
@@ -774,12 +776,12 @@ INCLUDE_ASM("main/lessonman", drawMenu__10cLessonMani);
 // Draws the menu under the overlay, unless the overlay asks a question of its own.
 void cLessonMan::drawMenu(int arg)
 {
-    if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->Unknown328[0]) {
+    if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())->Unknown328[0]) {
         return;
     }
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x10);
     float y = (Unknown53C + 480.0f) * 0.5f - 40.0f;
-    static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->drawMenu(
+    static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())->drawMenu(
         600.0f, y, 3, 0, 0.73f, Choices, NumChoices, Selected, 0x74, 1, arg, Unknown84);
 }
 #endif
@@ -795,12 +797,12 @@ int cLessonMan::updateMenu()
     if (state == 2) {
         if (pressed & 0x20001) {
             if (Selected > 0) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
                 Selected--;
             }
         } else if (pressed & 0x40002) {
             if (Selected < NumChoices - 1) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
                 Selected++;
             }
         }
@@ -817,11 +819,11 @@ void cLessonMan::clearWorld()
     gBucketMan.purgeBucket(13);
     gBucketMan.purgeBucket(4);
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(12, 0);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->reset();
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->reset();
     resetHandlerEffects(cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0]->Unknown5AE0);
     resetWorld(cAppMan::TheAppMan->Unknown730->Unknown14);
     cAppMan::TheAppMan->Unknown730->LessonMan->resetPlayer();
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->restartView();
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->restartView();
     startBlack();
 }
 #endif
@@ -835,7 +837,7 @@ void cLessonMan::resetPlayer()
     cAIPath* second = gPaths.getStartPath(0);
     player->setPaths(first, second);
     player->initAlways();
-    player->func_0011AFE8();
+    player->putAtLessonGate();
 }
 #endif
 
@@ -853,9 +855,9 @@ void cLessonMan::func_0014D930()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014D948__10cLessonMan);
+INCLUDE_ASM("main/lessonman", setupPreviewEndMenu__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014D948()
+void cLessonMan::setupPreviewEndMenu()
 {
     Selected = 0;
     NumChoices = 4;
@@ -867,9 +869,9 @@ void cLessonMan::func_0014D948()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014D9C8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", setupPracticeEndMenu__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014D9C8()
+void cLessonMan::setupPracticeEndMenu()
 {
     Selected = 0;
     NumChoices = 3;
@@ -880,9 +882,9 @@ void cLessonMan::func_0014D9C8()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014DA38__10cLessonMan);
+INCLUDE_ASM("main/lessonman", setupLessonEndMenu__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014DA38()
+void cLessonMan::setupLessonEndMenu()
 {
     Selected = 0;
     NumChoices = 3;
@@ -893,9 +895,9 @@ void cLessonMan::func_0014DA38()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014DAA8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", setupWaitMenu__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014DAA8()
+void cLessonMan::setupWaitMenu()
 {
     switch (UnknownB0) {
     case 0:
@@ -940,7 +942,7 @@ void cLessonIntroHandler::OnGainState(cLessonMan& man)
 {
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(0);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("RaceInBlocks2", 0);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("RaceInBlocks2", 0);
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(10, -1);
 }
 #endif
@@ -964,7 +966,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__19cLessonStartHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonStartHandler::OnUpdate(cLessonMan& man)
 {
-    if (!cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->func_00175E50()) {
+    if (!cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->func_00175E50()) {
         man.setNextState(kLessonStateWait);
     }
 }
@@ -974,7 +976,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__18cLessonWaitHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonWaitHandler::OnGainState(cLessonMan& man)
 {
-    man.func_0014DAA8();
+    man.setupWaitMenu();
     man.Unknown53C = 435.0f;
 }
 #endif
@@ -984,8 +986,9 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonWaitHandlerR10cLessonMan);
 // Moves through the lesson menu: the page, the trick on it, then what to do with the trick.
 void cLessonWaitHandler::OnUpdate(cLessonMan& man)
 {
-    if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->Unknown328[0]) {
-        if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->getMessageAnswer(-1) == 1) {
+    if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())->Unknown328[0]) {
+        if (static_cast<cBackdropOverlay*>(
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())->getMessageAnswer(-1) == 1) {
             cAppMan::TheAppMan->Unknown730->LessonMan->setNextState(kLessonStateBase);
         }
         return;
@@ -995,7 +998,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
     case 0:
         if (pressed & 0x100008) {
             if (man.Unknown50C > 0) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
                 man.Unknown50C--;
                 int first = getFirstOfPage(man.Unknown50C);
                 man.UnknownB4 = 0;
@@ -1004,7 +1007,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
             }
         } else if (pressed & 0x80004) {
             if (man.Unknown50C < 5) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
                 man.Unknown50C++;
                 int first = getFirstOfPage(man.Unknown50C);
                 man.UnknownB4 = 0;
@@ -1012,15 +1015,15 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                 man.UnknownB8 = first;
             }
         } else if (pressed & 0x800) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
             man.UnknownB0 = 1;
-            man.func_0014DAA8();
+            man.setupWaitMenu();
         }
         break;
     case 1:
         if (pressed & 0x100008) {
             if (getFirstOfPage(man.Unknown50C) < man.Unknown4E8) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
                 man.Unknown4E8--;
                 if (man.UnknownB4 > 0) {
                     man.UnknownB4--;
@@ -1030,7 +1033,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
             }
         } else if (pressed & 0x80004) {
             if (man.Unknown4E8 < getFirstOfPage(man.Unknown50C + 1) - 1) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
                 man.Unknown4E8++;
                 if (man.UnknownB4 < 4) {
                     man.UnknownB4++;
@@ -1039,35 +1042,39 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                 }
             }
         } else if (pressed & 0x800) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playMoveSound();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playMoveSound();
             man.UnknownB0 = 2;
-            man.func_0014DAA8();
+            man.setupWaitMenu();
         } else if (pressed & 0x20) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playBackSound();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playBackSound();
             man.UnknownB0 = 0;
-            man.func_0014DAA8();
+            man.setupWaitMenu();
         }
         break;
     case 2:
         if (pressed & 0x20) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->playBackSound();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playBackSound();
             man.UnknownB0 = 1;
-            man.func_0014DAA8();
+            man.setupWaitMenu();
         } else if (pressed & 0x800) {
             if (man.Selected == 0) {
                 char path[0x100];
                 sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePreview);
             } else if (man.Selected == 1) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePerform);
             } else if (man.Selected == 2) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePractice);
             } else if (man.Selected == 3) {
-                cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
-                static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->setMessage(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x146), 0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1D6), 0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x188));
+                cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
+                static_cast<cBackdropOverlay*>(
+                    cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay())->setMessage(
+                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x146), 0,
+                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1D6), 0,
+                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x188));
             }
             man.Unknown60 = man.Selected;
         }
@@ -1086,7 +1093,7 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     man.resetRider();
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(1);
-    cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+    cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
     sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
@@ -1128,7 +1135,7 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
     cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
     player->Unknown870->Pad->Unknown2C = 0;
     player->doFinishEvent();
-    man.func_0014D948();
+    man.setupPreviewEndMenu();
     man.Unknown53C = 240.0f;
 }
 #endif
@@ -1139,12 +1146,12 @@ void cLessonPreviewEndHandler::OnUpdate(cLessonMan& man)
 {
     if (man.updateMenu() & 0x800) {
         if (man.Selected == 0) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
             man.UnknownB0 = 1;
             cAppMan::TheAppMan->Unknown730->Unknown1C->setAIState(AIS_RestartLesson);
         } else if (man.Selected == 1) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
             man.TrickList->Current = 0;
             cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(10, -1);
@@ -1152,10 +1159,10 @@ void cLessonPreviewEndHandler::OnUpdate(cLessonMan& man)
             cAppMan::TheAppMan->Unknown730->Unknown1C->setAIState(AIS_Countdown);
             cAppMan::TheAppMan->Unknown730->LessonMan->setNextState(kLessonStatePerform);
         } else if (man.Selected == 2) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.restart();
         } else if (man.Selected == 3) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             cAppMan::TheAppMan->Unknown730->LessonMan->setNextState(kLessonStateBase);
         }
     }
@@ -1168,7 +1175,7 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
 {
     char path[256];
     man.resetRider();
-    cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+    cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(2);
     sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
@@ -1213,7 +1220,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     man.resetRider();
     int choices[] = {0x241, 0x243, 0x132};
     man.UnknownAC = choices[BXrand() % 3];
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.LastTrickName[0] = 0;
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown14->Unknown5820.LastTrickName[0] = 0;
     gpBXAudio->ClearAndPurge(0);
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(10, -1);
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(14, -1);
@@ -1229,7 +1236,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.setNextState(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.getTrickName())) {
+    if (func_002FD260(cAppMan::TheAppMan->Unknown730->getView(0)->Unknown14->Unknown5820.getTrickName())) {
         man.Unknown64 = 1;
     }
 }
@@ -1252,7 +1259,7 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
     cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
     player->Unknown870->Pad->Unknown2C = 0;
     player->doFinishEvent();
-    man.func_0014D9C8();
+    man.setupPracticeEndMenu();
     man.Unknown53C = 240.0f;
     cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
     if (replay) {
@@ -1267,15 +1274,15 @@ void cLessonPracticeEndHandler::OnUpdate(cLessonMan& man)
 {
     if (man.updateMenu() & 0x800) {
         if (man.Selected == 0) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
             man.UnknownB0 = 1;
             cAppMan::TheAppMan->Unknown730->Unknown1C->setAIState(AIS_RestartLesson);
         } else if (man.Selected == 1) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.restart();
         } else if (man.Selected == 2) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             cAppMan::TheAppMan->Unknown730->LessonMan->setNextState(kLessonStateBase);
         }
     }
@@ -1292,7 +1299,7 @@ void cLessonEndHandler::OnGainState(cLessonMan& man)
     cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
     player->Unknown870->Pad->Unknown2C = 0;
     player->doFinishEvent();
-    man.func_0014DA38();
+    man.setupLessonEndMenu();
     man.Unknown53C = 330.0f;
 }
 #endif
@@ -1303,15 +1310,15 @@ void cLessonEndHandler::OnUpdate(cLessonMan& man)
 {
     if (man.updateMenu() & 0x800) {
         if (man.Selected == 0) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
             man.UnknownB0 = 1;
             cAppMan::TheAppMan->Unknown730->Unknown1C->setAIState(AIS_RestartLesson);
         } else if (man.Selected == 1) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             man.restart();
         } else if (man.Selected == 2) {
-            cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            cAppMan::TheAppMan->Unknown730->Unknown38->getLessonOverlay()->playConfirmSound();
             cAppMan::TheAppMan->Unknown730->LessonMan->setNextState(kLessonStateBase);
         }
     }

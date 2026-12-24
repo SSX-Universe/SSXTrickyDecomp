@@ -361,7 +361,7 @@ void cStartScreenSingle::setState(int state)
         break;
     case 3:
         getProductCode(settingsProduct, 0x10);
-        func_001D2FC8(type, 8);
+        copySettingsFileName(type, 8);
         sprintf(dir, "%s-%s*", settingsProduct, type);
         Unknown04->SetDataSize(0x27D4);
         Unknown04->GetDir(dir);
@@ -375,7 +375,7 @@ void cStartScreenSingle::setState(int state)
         break;
     case 9:
         getProductCode(replayProduct, 0x10);
-        func_001D2FA0(type, 8);
+        copyReplayFileName(type, 8);
         sprintf(dir, "%s-%s*", replayProduct, type);
         Unknown04->SetDataSize(0x80000);
         Unknown04->GetDir(dir);

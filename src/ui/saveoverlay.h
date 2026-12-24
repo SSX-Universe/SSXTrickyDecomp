@@ -23,7 +23,8 @@ class cSaveOverlay : public cMCOverlayManager, public virtual cBackdropOverlay {
 public:
     cSaveOverlay();
     virtual ~cSaveOverlay() {}
-    void func_001BFDF8(int value) { TitleText = value; }
+    // Descriptive name: sets the title's text.
+    void setTitleText(int value) { TitleText = value; }
     // Descriptive name: Tells whether the memory card manager is running for the overlay.
     bool isManagerActive() { return Unknown430 == 2; }
     // The buttons pressed on the last pad that was read; clears its Unknown2C.
@@ -44,14 +45,18 @@ public:
     virtual void drawSaving();
     // Descriptive name: Draws the screen that lists the memory card slots.
     virtual void drawDeviceSelect();
-    virtual void func_001D3A88();
+    // Descriptive name: draws the warning not to remove the card while it is in use.
+    virtual void drawCardWarning();
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
-    virtual void func_001D3A58();
+    // Descriptive name: called when the player has chosen a memory card slot.
+    virtual void onDeviceSelected();
     virtual void OnHighlightNextFile();
     virtual void OnHighlightPrevFile();
-    virtual void func_001D3A50();
-    virtual void func_001D3A48();
+    // Descriptive name: called when the player goes on; the save overlay plays the select sound.
+    virtual void onAccept();
+    // Descriptive name: called when the player gives up; the save overlay plays the back sound.
+    virtual void onCancel();
     // Descriptive name: Draws a filled rectangle.
     void drawRect(const tARGB& colour, float x, float y, float width, float height); // draws a rectangle
 

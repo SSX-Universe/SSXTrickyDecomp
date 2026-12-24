@@ -351,7 +351,7 @@ int cScriptNode::runCommand()
         reinterpret_cast<cBoarder*>(Rider)->flagEventTimeBonus(command->Args[0].Real);
         break;
     case 17:
-        reinterpret_cast<cBoarder*>(Rider)->func_0011E910(command->Args[0].Real);
+        reinterpret_cast<cBoarder*>(Rider)->limitSpeedBoost(command->Args[0].Real);
         func_002340B8(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case 18:

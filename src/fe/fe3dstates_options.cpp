@@ -50,9 +50,9 @@ cFE3DStateOptions::cFE3DStateOptions()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029E988__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", keepSoundSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029E988()
+void cFE3DStateOptions::keepSoundSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[0].Unknown4->List;
@@ -67,9 +67,9 @@ void cFE3DStateOptions::func_0029E988()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029EA90__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", restoreSoundSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029EA90()
+void cFE3DStateOptions::restoreSoundSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[0].Unknown4->List;
@@ -84,9 +84,9 @@ void cFE3DStateOptions::func_0029EA90()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029EBC0__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", keepControllerSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029EBC0()
+void cFE3DStateOptions::keepControllerSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[1].Unknown4->List;
@@ -97,9 +97,9 @@ void cFE3DStateOptions::func_0029EBC0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029EC70__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", restoreControllerSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029EC70()
+void cFE3DStateOptions::restoreControllerSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[1].Unknown4->List;
@@ -110,9 +110,9 @@ void cFE3DStateOptions::func_0029EC70()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029ED50__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", keepGameSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029ED50()
+void cFE3DStateOptions::keepGameSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[2].Unknown4->List;
@@ -125,10 +125,10 @@ void cFE3DStateOptions::func_0029ED50()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029EE30__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", restoreGameSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 // 96.4%, see doc/problematic_functions.md
-void cFE3DStateOptions::func_0029EE30()
+void cFE3DStateOptions::restoreGameSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[2].Unknown4->List;
@@ -141,19 +141,25 @@ void cFE3DStateOptions::func_0029EE30()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029EF50__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", showSoundOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029EF50()
+void cFE3DStateOptions::showSoundOptions()
 {
     cList* items = &Unknown7C[0].Unknown4->List;
     cFE3DSoundBase* object = cAppMan::TheAppMan->Unknown734->UnknownA4;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->setSelectedByIndex(object->func_00271398());
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->setSelectedByIndex(
+        object->getAudioMode());
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->setSelectedByIndex(object->getPreset());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->setValue(object->func_00271370());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->setValue(object->func_00271340());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->setValue(object->func_00271310());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->setValue(object->func_00271358());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->setValue(object->func_002712F8());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->setValue(
+        object->getMasterVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->setValue(
+        object->getAnnouncerVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->setValue(
+        object->getCharSpeechVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->setValue(
+        object->getMusicVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->setValue(
+        object->getSFXVolume());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114);
     if (object->func_002712E8()) {
         menu->setSelectedByIndex(0);
@@ -163,9 +169,9 @@ void cFE3DStateOptions::func_0029EF50()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029F178__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", applySoundOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029F178()
+void cFE3DStateOptions::applySoundOptions()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[0].Unknown4->List;
@@ -174,37 +180,37 @@ void cFE3DStateOptions::func_0029F178()
     switch (menu->Unknown140->ID) {
     case 8:
         options->Unknown1668 = 0;
-        object->func_00271390(0);
+        object->setAudioMode(0);
         break;
     case 9:
         options->Unknown1668 = 1;
-        object->func_00271390(1);
+        object->setAudioMode(1);
         break;
     case 10:
         options->Unknown1668 = 2;
-        object->func_00271390(2);
+        object->setAudioMode(2);
         break;
     case 11:
         options->Unknown1668 = 3;
-        object->func_00271390(3);
+        object->setAudioMode(3);
         break;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 1));
     object->setPreset(menu->Unknown140->getIndex());
     cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(getItem(items, 2));
-    object->func_00271368(bar->Unknown160);
+    object->setMasterVolume(bar->Unknown160);
     options->Unknown1650 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 3));
-    object->func_00271338(bar->Unknown160);
+    object->setAnnouncerVolume(bar->Unknown160);
     options->Unknown1658 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 4));
-    object->func_00271308(bar->Unknown160);
+    object->setCharSpeechVolume(bar->Unknown160);
     options->Unknown1660 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 5));
-    object->func_00271350(bar->Unknown160);
+    object->setMusicVolume(bar->Unknown160);
     options->Unknown1654 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 6));
-    object->func_002712F0(bar->Unknown160);
+    object->setSFXVolume(bar->Unknown160);
     options->Unknown1664 = bar->Unknown160;
     menu = static_cast<cFE3DMenu*>(getItem(items, 7));
     if (menu->Unknown140->ID == 0x12) {
@@ -217,9 +223,9 @@ void cFE3DStateOptions::func_0029F178()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029F430__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", showControllerOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029F430()
+void cFE3DStateOptions::showControllerOptions()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[1].Unknown4->List;
@@ -230,9 +236,9 @@ void cFE3DStateOptions::func_0029F430()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029F508__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", applyControllerOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029F508()
+void cFE3DStateOptions::applyControllerOptions()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[1].Unknown4->List;
@@ -264,10 +270,10 @@ void cFE3DStateOptions::func_0029F508()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029F5F0__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", showGameOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 // 94.4%, see doc/problematic_functions.md
-void cFE3DStateOptions::func_0029F5F0()
+void cFE3DStateOptions::showGameOptions()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[2].Unknown4->List;
@@ -284,9 +290,9 @@ INCLUDE_RODATA("fe/fe3dstates_options", D_003B3F70);
 
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B3F80);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", applyGameOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029F720()
+void cFE3DStateOptions::applyGameOptions()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[2].Unknown4->List;
@@ -356,21 +362,21 @@ void cFE3DStateOptions::func_0029F720()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029FB40__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", showOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029FB40()
+void cFE3DStateOptions::showOptions()
 {
-    func_0029EF50();
-    func_0029F430();
-    func_0029F5F0();
+    showSoundOptions();
+    showControllerOptions();
+    showGameOptions();
 }
 #endif
 
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B3FD8);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029FB70__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", createSoundPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_0029FB70()
+void cFE3DStateOptions::createSoundPage()
 {
     cFE3DMenu* menu = Unknown7C[0].Unknown4;
     {
@@ -560,7 +566,7 @@ void cFE3DStateOptions::func_0029FB70()
             bar->setSize(150.0f, 15.0f, 0.0f, 0.0f);
         }
     }
-    func_0029EF50();
+    showSoundOptions();
     menu->format();
 }
 #endif
@@ -569,9 +575,9 @@ INCLUDE_RODATA("fe/fe3dstates_options", D_003B4070);
 
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B4080);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", createControllerPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A36E8()
+void cFE3DStateOptions::createControllerPage()
 {
     cFE3DWGroup* page = Unknown7C[1].Unknown8;
     cFE3DMenu* menu = Unknown7C[1].Unknown4;
@@ -716,9 +722,9 @@ void cFE3DStateOptions::func_002A36E8()
 
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B40C0);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", createGamePage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A53D0()
+void cFE3DStateOptions::createGamePage()
 {
     cFE3DMenu* menu = Unknown7C[2].Unknown4;
     {
@@ -939,9 +945,9 @@ void cFE3DStateOptions::func_002A7FD8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A8380__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", createCreditsPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A8380()
+void cFE3DStateOptions::createCreditsPage()
 {
     cFE3DMenu* menu = Unknown7C[4].Unknown4;
     cFE3DScrollingText* text = new ("f3crdts", 0)
@@ -983,7 +989,7 @@ INCLUDE_ASM("fe/fe3dstates_options", onCreateScreen__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::onCreateScreen()
 {
-    func_00274278(450.0f, 0xDA5, 0xA);
+    createMenuScreen(450.0f, 0xDA5, 0xA);
     getMenuPanel()->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     func_002A8520();
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getMenu());
@@ -1028,11 +1034,11 @@ void cFE3DStateOptions::onCreateScreen()
         group->setActive(1);
         static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(group);
     }
-    func_0029FB70();
-    func_002A36E8();
-    func_002A53D0();
+    createSoundPage();
+    createControllerPage();
+    createGamePage();
     func_002A7FD8();
-    func_002A8380();
+    createCreditsPage();
     for (int i = 0; i < 5; i++) {
         t4Vector low;
         t4Vector high;
@@ -1062,7 +1068,7 @@ void cFE3DStateOptions::onCreateScreen()
         }
         Unknown7C[i].Unknown8->setVisible(0);
     }
-    func_002742E8();
+    finishList();
     Unknown20 = 0;
 }
 #endif
@@ -1088,7 +1094,7 @@ void cFE3DStateOptions::onGainFocus(cFE3DState* other)
         if (Unknown78 != -1) {
             Unknown7C[Unknown78].Unknown8->setVisible(1);
         }
-        func_0029FB40();
+        showOptions();
         if (other->getStateType() == 0xD) {
             skipTransition();
         } else {
@@ -1196,8 +1202,8 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case 9:
     case 10:
     case 11:
-        object->func_00271390(next->getIndex());
-        object->func_00271478(0x10);
+        object->setAudioMode(next->getIndex());
+        object->playSound(0x10);
         break;
     case 12:
     case 13:
@@ -1206,13 +1212,13 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case 16:
     case 17:
         object->setPreset(next->getIndex());
-        func_0029EF50();
-        object->func_00271478(0x11);
+        showSoundOptions();
+        object->playSound(0x11);
         break;
     case 18:
     case 19:
         object->func_002712E0(next->ID == 0x12);
-        object->func_00271478(0x17);
+        object->playSound(0x17);
         break;
     }
 }
@@ -1421,23 +1427,23 @@ void cFE3DStateOptions::onValueChange(const int* message)
         cFE3DSoundBase* object = cAppMan::TheAppMan->Unknown734->UnknownA4;
         switch (message[0]) {
         case 2:
-            object->func_00271368(getMessageFloat(message));
-            object->func_00271478(0x12);
+            object->setMasterVolume(getMessageFloat(message));
+            object->playSound(0x12);
             break;
         case 3:
-            object->func_00271338(getMessageFloat(message));
-            object->func_00271478(0x13);
+            object->setAnnouncerVolume(getMessageFloat(message));
+            object->playSound(0x13);
             break;
         case 4:
-            object->func_00271308(getMessageFloat(message));
-            object->func_00271478(0x15);
+            object->setCharSpeechVolume(getMessageFloat(message));
+            object->playSound(0x15);
             break;
         case 6:
-            object->func_002712F0(getMessageFloat(message));
-            object->func_00271478(0x16);
+            object->setSFXVolume(getMessageFloat(message));
+            object->playSound(0x16);
             break;
         case 5:
-            object->func_00271350(getMessageFloat(message));
+            object->setMusicVolume(getMessageFloat(message));
             break;
         }
         break;
@@ -1462,11 +1468,11 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
         switch (Unknown78) {
         case 0:
             func_002627B0(&cAppMan::TheAppMan->Unknown734->Unknown70);
-            func_0029E988();
+            keepSoundSettings();
             break;
         case 1: {
             func_00262670(&cAppMan::TheAppMan->Unknown734->Unknown70);
-            func_0029EBC0();
+            keepControllerSettings();
             cListNode* selection = menu->Unknown140;
             if (selection->ID == 0xABCD1234) {
                 selection = menu->List.getByID(2);
@@ -1476,7 +1482,7 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
         }
         case 2:
             func_002626F0(&cAppMan::TheAppMan->Unknown734->Unknown70);
-            func_0029ED50();
+            keepGameSettings();
             break;
         case 4:
             Unknown7C[4].Unknown8->setActive(1);
@@ -1495,13 +1501,13 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
     } else if (widget->ID == 0xABCD1234) {
         switch (Unknown78) {
         case 0:
-            func_0029F178();
+            applySoundOptions();
             break;
         case 1:
-            func_0029F508();
+            applyControllerOptions();
             break;
         case 2:
-            func_0029F720();
+            applyGameOptions();
             break;
         case 4:
             return;
@@ -1540,16 +1546,16 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
         cFE3DState::onBack(widget);
         return;
     case 0:
-        func_0029EA90();
-        func_0029F178();
+        restoreSoundSettings();
+        applySoundOptions();
         break;
     case 1:
-        func_0029EC70();
-        func_0029F508();
+        restoreControllerSettings();
+        applyControllerOptions();
         break;
     case 2:
-        func_0029EE30();
-        func_0029F720();
+        restoreGameSettings();
+        applyGameOptions();
         break;
     case 4:
         Unknown7C[4].Unknown8->setActive(0);
@@ -1576,7 +1582,7 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
     if (Unknown78 != -1) {
         getMenu()->setVisible(1);
         Unknown7C[Unknown78].Unknown8->setVisible(0);
-        cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x24);
+        cAppMan::TheAppMan->Unknown734->UnknownA4->sayLine(0x24);
     }
     Unknown78 = -1;
     setFocusedWidget(getMenu());

@@ -99,7 +99,8 @@ public:
     void previousItem();                 // the previous item
     // Descriptive name: Handles the input of the editor.
     void update();                 // reads the pad
-    void func_001D4CE0(float x, float y); // sets Unknown109C and Unknown10A0
+    // Descriptive name: sets the editor's position.
+    void setPosition(float x, float y); // sets Unknown109C and Unknown10A0
     // Descriptive names: inline getters. Retail's hash order in update shows two more pseudos than plain reads.
     float getX() { return Unknown109C; }
     float getY() { return Unknown10A0; }
@@ -363,7 +364,7 @@ INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D42F0);
 #ifdef SKIP_ASM
 cUnknown1D42F0::cUnknown1D42F0()
 {
-    func_001D4CE0(0.0f, 0.0f);
+    setPosition(0.0f, 0.0f);
     hide();
     clear();
 }
@@ -586,9 +587,9 @@ void cUnknown1D42F0::update()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4CE0__14cUnknown1D42F0ff);
+INCLUDE_ASM("ui/mockupeditor", setPosition__14cUnknown1D42F0ff);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4CE0(float x, float y)
+void cUnknown1D42F0::setPosition(float x, float y)
 {
     Unknown109C = x;
     Unknown10A0 = y;

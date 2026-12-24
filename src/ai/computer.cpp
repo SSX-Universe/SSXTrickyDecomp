@@ -56,7 +56,7 @@ void cComputer::Init()
     mDesiredSpeed = 0.0f;
     mWanderTime = 0;
     mBadHeadingTime = 0;
-    func_0013A2B0();
+    initSkill();
     mTargetID = -1;
     mAccuracy = BaseAccuracy;
     CurrentHandler = D_0031D318[1];
@@ -681,10 +681,10 @@ void cComputer::updateSkill()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0013A2B0__9cComputer);
+INCLUDE_ASM("ai/computer", initSkill__9cComputer);
 #ifdef SKIP_ASM
 // The rider's two skill factors for the mode, the round and the difficulty.
-void cComputer::func_0013A2B0()
+void cComputer::initSkill()
 {
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 4) {

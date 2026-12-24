@@ -36,7 +36,8 @@ public:
 
     // Descriptive name: forgets every loaded part of the course.
     void clear(); // clears both arrays
-    void func_001160F8(const t4vect& position);
+    // Descriptive name: asks for the cells of the AI world around a position.
+    void requestCellsAround(const t4vect& position);
     // Descriptive name: counts every loaded part of the course down.
     void ageEntries();
     void func_001162F8();

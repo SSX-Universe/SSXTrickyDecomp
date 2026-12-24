@@ -79,13 +79,13 @@ void readPad(tFE3DUnknown74* record)
                 if (CheatMatchHelper(record->Unknown04, kCharacterCodes[i])) {
                     debug_printf("Cheat:  character %d\n", i);
                     found = 1;
-                    D_0032B390.func_0016A998(i);
+                    D_0032B390.toggleCharacterCheat(i);
                     break;
                 }
             }
         }
         if (found) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(3);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(3);
         }
     }
     record->Unknown34 = 0;

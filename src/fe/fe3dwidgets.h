@@ -33,7 +33,8 @@ public:
         Unknown114 = value;
         Unknown12C.HasShadow = value;
     }
-    int func_002B4EA0() { return Unknown118; }
+    // Descriptive name: returns how the lines are aligned.
+    int getAlign() { return Unknown118; }
 
     // Descriptive name: Clears the text box, sets the text, marks it as Unicode and clears the string ID.
     void setUnicodeString(const unsigned short* text);
@@ -43,7 +44,8 @@ public:
     void setUnicodeStringByID(int id);
     // Descriptive name: Sets the 8-bit text, clears the Unicode flag and the string ID.
     void setAsciiString(const char* text);
-    void func_002B4E60(int value)
+    // Descriptive name: sets how the lines are aligned.
+    void setAlign(int value)
     {
         if (value == 0) {
             Unknown12C.setLineFlags(1, 0);
@@ -79,9 +81,11 @@ public:
         Unknown80 += offset;
         Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
     }
-    int func_002B4CD8() { return Unknown12C.Text[0] == 0; }
+    // Descriptive name: whether there is no text.
+    int isEmpty() { return Unknown12C.Text[0] == 0; }
     void func_002B4CC8(float value) { Unknown12C.setScale(value, Unknown12C.getLineHeight()); }
-    void func_002B4CC0(float value) { Unknown12C.setLineHeight(value); }
+    // Descriptive name: sets the height of the text's lines.
+    void setLineHeight(float value) { Unknown12C.setLineHeight(value); }
     // Descriptive name: Whether this is a text box; only cFE3DWText returns 1.
     virtual int isText() { return 1; }
 
@@ -197,11 +201,12 @@ public:
     virtual void unknownSlot37(t4Vector* out);
     void func_002B4858(tVec4F value) { Unknown130 = value; }
 
-    void func_002B1A68();
+    // Descriptive name: finds the first space in the text.
+    void findFirstSpace();
     virtual void format()
     {
         cFE3DWSingleLineText::format();
-        func_002B1A68();
+        findFirstSpace();
     }
     // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.
     virtual int isColouredText() { return 1; }
@@ -228,7 +233,8 @@ public:
 
     // Descriptive name: Sets the icon's picture and size and makes it static.
     void setIcon(float x, float y, int value);
-    void func_002ADE40(int a, int b, float x, float y);
+    // Descriptive name: shows an icon at a size and starts its colour pulsing.
+    void showPulsing(int a, int b, float x, float y);
     void func_002ADF18();
     void func_002ADF30();
     void func_002ADF48();
@@ -419,7 +425,7 @@ public:
 // fe/fe3dwidgets) are placeholders: two flag words, at 0x11C and 0x130, are tested bit by bit.
 class cFE3DWEntry : public cFE3DWidget {
 public:
-    // Nothing in retail calls the copies of the two setters below: cFE3DState::func_002719C0 has them in line.
+    // Nothing in retail calls the copies of the two setters below: cFE3DState::createButtons has them in line.
     cFE3DWEntry() {}
     cFE3DWEntry(cFE3DState* state, cFE3DWidget* parent, int unknown11C, int unknown130)
         : cFE3DWidget(state, parent),
@@ -469,8 +475,10 @@ public:
     virtual void format();
 
     // Set up an entry with an icon and a line of text: the icon on the left (AE098) or on the right (AE230).
-    void func_002AE098(int icon, int text);
-    void func_002AE230(int icon, int text);
+    // Descriptive name: sets an entry up with a line of text and an icon on its left.
+    void setLeftIcon(int icon, int text);
+    // Descriptive name: sets an entry up with a line of text and an icon on its right.
+    void setRightIcon(int icon, int text);
     // Descriptive name: Returns the pair's second widget.
     cFE3DWidget* getWidget() { return Unknown114; }
     // Descriptive name: Deletes the pair's old second widget and stores the new one.

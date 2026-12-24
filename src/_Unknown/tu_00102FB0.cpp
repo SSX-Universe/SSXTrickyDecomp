@@ -27,7 +27,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
         setControlState(CS_FinishLine);
         return;
     }
-    func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
+    setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     float crouch = cmd.CruiseCmd.getUnknown11();
     if (Unknown420 == 2 && Unknown46C0.getCurrentAnimCategory(1) != 8) {
         crouch = crouch < 0.5f ? crouch : 0.5f;
@@ -77,7 +77,7 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", loseFocus__14cCruiseControli);
 #ifdef SKIP_ASM
 void cCruiseControl::loseFocus(int next)
 {
-    func_0011D038(false, false);
+    setupBoostWarp(false, false);
 }
 #endif
 
@@ -144,7 +144,7 @@ void cCruiseControl::func_00103660()
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 7) |
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 1) |
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 2));
-                    func_00234F68(gpBXAudio, this, cAppMan::TheAppMan->Unknown730->getRider(i));
+                    SayToRider(gpBXAudio, this, cAppMan::TheAppMan->Unknown730->getRider(i));
                     if (EA::Math::fAbs(angle) > 2.3561945f) {
                         Unknown46C0.play(0x211, 0, 5);
                     } else if ((angle < 0.0f) == Unknown1B4) {
@@ -601,7 +601,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
         setControlState(CS_Jump);
         return;
     } else {
-        func_0011D038(cmd.CruiseCmd.Unknown3, false);
+        setupBoostWarp(cmd.CruiseCmd.Unknown3, false);
         moveCrouch(1.0f);
         float turn = cmd.CruiseCmd.getUnknown17();
         if (cmd.CruiseCmd.Unknown4) {
@@ -629,7 +629,7 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", loseFocus__15cPrewindControli);
 #ifdef SKIP_ASM
 void cPrewindControl::loseFocus(int next)
 {
-    func_0011D038(false, false);
+    setupBoostWarp(false, false);
     cBoarder* rider = this;
     rider->Brake.clear();
 }

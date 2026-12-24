@@ -86,7 +86,7 @@ void func_001C72E8(cGame* game)
             brightness = game->Views[game->CurrentView].View.Unknown58;
         }
     }
-    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown38->isGamePaused()) {
         graphics->SetScreenBrightness(0.0f);
     } else {
         graphics->SetScreenBrightness(clamp(brightness, 0.0f, 1.0f));

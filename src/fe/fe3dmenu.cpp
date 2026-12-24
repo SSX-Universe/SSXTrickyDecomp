@@ -224,9 +224,9 @@ void cFE3DMenu::placeArrows()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026DD60__9cFE3DMenuP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dmenu", placeBefore__9cFE3DMenuP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
+void cFE3DMenu::placeBefore(cFE3DWidget* entry, cFE3DWidget* other)
 {
     t4Vector position = entry->Unknown80;
     t4Vector otherSize;
@@ -256,9 +256,9 @@ void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026DF58__9cFE3DMenuP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dmenu", placeAfter__9cFE3DMenuP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
+void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
 {
     t4Vector position = entry->Unknown80;
     t4Vector otherSize;
@@ -319,9 +319,9 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->func_00271478(Unknown110[2]);
+                scene->UnknownA4->playSound(Unknown110[2]);
             } else {
-                scene->UnknownA4->func_00271478(Unknown110[0]);
+                scene->UnknownA4->playSound(Unknown110[0]);
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
@@ -336,7 +336,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
                 return 1;
             }
             if (Unknown0EC->Unknown1C) {
-                scene->UnknownA4->func_00271478(Unknown110[3]);
+                scene->UnknownA4->playSound(Unknown110[3]);
             }
         }
         if (Unknown0EC) {
@@ -348,9 +348,9 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->func_00271478(Unknown110[4]);
+                scene->UnknownA4->playSound(Unknown110[4]);
             } else {
-                scene->UnknownA4->func_00271478(Unknown110[6]);
+                scene->UnknownA4->playSound(Unknown110[6]);
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
@@ -360,9 +360,9 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->func_00271478(Unknown110[5]);
+                scene->UnknownA4->playSound(Unknown110[5]);
             } else {
-                scene->UnknownA4->func_00271478(Unknown110[0]);
+                scene->UnknownA4->playSound(Unknown110[0]);
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
@@ -425,12 +425,12 @@ void cFE3DMenu::selectNext()
     }
     if (node == Unknown140) {
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[0]);
         }
         return;
     }
     if (cAppMan::TheAppMan->Unknown734) {
-        cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
+        cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[1]);
     }
     Unknown140->setFocus(0);
     if (Unknown0EC) {
@@ -459,12 +459,12 @@ void cFE3DMenu::selectPrevious()
     }
     if (node == Unknown140) {
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[0]);
         }
         return;
     }
     if (cAppMan::TheAppMan->Unknown734) {
-        cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
+        cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[1]);
     }
     Unknown140->setFocus(0);
     if (Unknown0EC) {

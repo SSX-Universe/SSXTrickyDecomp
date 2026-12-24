@@ -72,10 +72,12 @@ public:
     }
     void func_00193A78();
     void func_001956C0() { func_00193A78(); }
-    float func_00193AA0(int which);
+    // Descriptive name: the highlight's score of a type.
+    float getScore(int which);
     // Descriptive name: Clears the highlight's frame pointer.
     void clearFrame();
-    void func_00193AD8(int frames);
+    // Descriptive name: sets the highlight's length, from its start to a second after now.
+    void setLength(int frames);
     void func_00193B00(char** data);
     bool func_00193BD0(char** data);
 
@@ -94,22 +96,36 @@ class cUnknown193118 {
 public:
     cUnknown193118(int player);
     ~cUnknown193118();
-    void func_00193198();
-    void func_001931D0();
-    void func_001932E8();
-    void func_001932F0();
+    // Descriptive name: empties the recorder.
+    void clear();
+    // Descriptive name: gives the recorder's highlights back to the replay.
+    void freeHighlights();
+    // Descriptive name: gives the recorder's highlights back to the replay.
+    void reset();
+    // Descriptive name: gives up the highlight that has begun.
+    void cancel();
     void func_001932F8();
-    void func_00193370(int value);
-    void func_00193448();
-    int func_001935D8(cUnknown193A78* slot);
-    void func_001937D0();
-    int func_001934F0(int which);
-    void func_001938C8(char** data);
-    bool func_001939A0(char** data);
-    int func_00193250(int which);
-    int func_001932A8(int type);
+    // Descriptive name: begins a highlight of a type at the last frame.
+    void begin(int value);
+    // Descriptive name: ends the highlight that has begun, and keeps it if it is good enough.
+    void end();
+    // Descriptive name: which of the held highlights a new one should replace, or -1 for none.
+    int findSlotFor(cUnknown193A78* slot);
+    // Descriptive name: keeps the highlight that has begun if there is a place for it, else gives it up.
+    void keepHighlight();
+    // Descriptive name: the index of the held highlight with the lowest score of a type, or -1.
+    int findWorst(int which);
+    // Descriptive name: writes the recorder: a header, then each highlight.
+    void save(char** data);
+    // Descriptive name: reads what save wrote.
+    bool load(char** data);
+    // Descriptive name: how many highlights of a type a player may hold.
+    int getLimit(int which);
+    // Descriptive name: how many of the held highlights are of a type.
+    int countType(int type);
     // Forgets a frame.
-    void func_001938A0(cUnknown193A78* slot);
+    // Descriptive name: drops a highlight from the recorder.
+    void forgetHighlight(cUnknown193A78* slot);
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ cUnknown193A78* Unknown04;

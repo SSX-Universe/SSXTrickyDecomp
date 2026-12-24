@@ -18,7 +18,8 @@ class cPlayer;
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
 class cAI : public cBxObjNode, public cAIState {
 public:
-    void func_001128B8();
+    // Descriptive name: resets the effects of every rider.
+    void resetAllEffects();
     cAI(int bucket) : cBxObjNode(bucket) {}
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -32,7 +33,8 @@ public:
     virtual void func_00111108(int arg1, int arg2);
     // Descriptive name: empties the buckets of effects and starts the race again.
     virtual void restart();
-    virtual void func_00111560();
+    // Descriptive name: gives every rider his roster entry again for a new run, and sets the race up anew.
+    virtual void restartRiders();
     // Descriptive name: ranks the riders at the end of a race and keeps what each did for the results.
     virtual void rankRiders(int arg);
     // Descriptive name: starts the race by going to the state AIS_StartRace.
@@ -42,16 +44,19 @@ public:
     // Descriptive name: loads the riders' models one after the other.
     void updateModelLoad();
     void forceAIState(tAIState state);
-    int func_00112848();
+    // Descriptive name: whether the mode starts with a countdown.
+    int hasCountdown();
     void func_00113A88();
-    void func_00113BB0();
+    // Descriptive name: has the handler for the end of the race go on to what comes next.
+    void endRaceGoOn();
     void func_00113BC0();
     // Descriptive name: leaves the results and starts the event again.
     void endRestart();
     void func_00113BE0();
     // Descriptive name: the player who uses the pad, or the first one.
     cPlayer* getPlayerByPad(int arg);
-    void func_00110980();
+    // Descriptive name: stops the riders' speech and drops the speech lines of a scene.
+    void stopScriptSpeech();
     // Descriptive name: gives the sound system the sounds of the mode's parts.
     int loadRaceSounds();
     // Descriptive name: starts the camera script of the mode's view.
@@ -66,9 +71,10 @@ public:
     bool isLessonMode();
 
     // The declaration order is the reverse of the copies' order in retail (0x114BA8-0x114BF8).
-    tAIState func_00114BF8() { return CurrentAIState; }
-    const char* func_00114BF0() { return AIStateName; }
-    int func_00114BE8() { return Tick; }
+    tAIState getAIState() { return CurrentAIState; }
+    // Descriptive name: returns the name of the current state.
+    const char* getAIStateName() { return AIStateName; }
+    int getAITick() { return Tick; }
     float func_00114BE0() { return Unknown08; }
     int func_00114BC8() { return Unknown88 - (Unknown80 + Unknown84); }
     int func_00114BB8() { return Unknown88 - Unknown84; }

@@ -112,26 +112,43 @@ public:
     // Descriptive name: Called with the progress bar whose value the player changed.
     virtual void onValueChange(const int* message);
 
-    void func_0029E988();
-    void func_0029EA90();
-    void func_0029EBC0();
-    void func_0029EC70();
-    void func_0029ED50();
-    void func_0029EE30();
+    // Descriptive name: keeps the settings of the sound page, to go back to them.
+    void keepSoundSettings();
+    // Descriptive name: goes back to the kept settings of the sound page.
+    void restoreSoundSettings();
+    // Descriptive name: keeps the settings of the controller page, to go back to them.
+    void keepControllerSettings();
+    // Descriptive name: goes back to the kept settings of the controller page.
+    void restoreControllerSettings();
+    // Descriptive name: keeps the settings of the third page, to go back to them.
+    void keepGameSettings();
+    // Descriptive name: goes back to the kept settings of the third page.
+    void restoreGameSettings();
     // Descriptive name: Shows the help text of the entry.
     void showHelpText(cListNode* widget);
-    void func_0029FB40();
-    void func_0029EF50();
-    void func_0029F178();
-    void func_0029F430();
-    void func_0029F508();
-    void func_0029F5F0();
-    void func_0029F720();
-    void func_0029FB70();
-    void func_002A36E8();
-    void func_002A53D0();
+    // Descriptive name: sets the items of the three pages to the current options.
+    void showOptions();
+    // Descriptive name: sets the sound page's items to the current options.
+    void showSoundOptions();
+    // Descriptive name: takes the sound page's items as the options.
+    void applySoundOptions();
+    // Descriptive name: sets the controller page's items to the current options.
+    void showControllerOptions();
+    // Descriptive name: takes the controller page's items as the options.
+    void applyControllerOptions();
+    // Descriptive name: sets the third page's items to the current options.
+    void showGameOptions();
+    // Descriptive name: takes the third page's items as the options.
+    void applyGameOptions();
+    // Descriptive name: makes the page with the sound options.
+    void createSoundPage();
+    // Descriptive name: makes the page with the controller options.
+    void createControllerPage();
+    // Descriptive name: makes the third page of options.
+    void createGamePage();
     void func_002A7FD8();
-    void func_002A8380();
+    // Descriptive name: makes the page with the credits.
+    void createCreditsPage();
     void func_002A8520();
     void func_002A9720(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002A9848(cFE3DWidget* previous, cFE3DWidget* next);

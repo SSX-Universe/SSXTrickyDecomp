@@ -207,7 +207,7 @@ INCLUDE_ASM("_Unknown/tu_00166840", func_00167038__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 bool tAIUnknownTable::func_00167038(int id)
 {
-    return func_00164DC0(id) == 6;
+    return getBody(id) == 6;
 }
 #endif
 

@@ -60,9 +60,9 @@ cFE3DState* cFE3DStateCharacterSelect::createNextState()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_00276D78__25cFE3DStateCharacterSelect);
+INCLUDE_ASM("fe/fe3dstates_character", updateLocks__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-void cFE3DStateCharacterSelect::func_00276D78()
+void cFE3DStateCharacterSelect::updateLocks()
 {
     for (int i = 0; i < 12; i++) {
         int character = cAppMan::TheAppMan->Unknown734->getCharacterAt(i);
@@ -78,7 +78,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSele
 // 98.7%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
-    func_00274208(105.0f, Unknown2E == 0 ? 0xDA7 : 0xDA8, 0x200A);
+    createScreen(105.0f, Unknown2E == 0 ? 0xDA7 : 0xDA8, 0x200A);
     Unknown3C->setSound(1, 0);
     Unknown3C->setSound(0, 3);
     Unknown3C->setSound(6, 3);
@@ -99,7 +99,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         menu->addEntry(item);
         RiderRecords[i] = &riderRecord(character);
     }
-    func_00276D78();
+    updateLocks();
     Unknown120 = new ("f3CHARattribGroup", 0) cFE3DWGroup(this, Unknown44);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown120);
     for (int i = 0; i < 4; i++) {
@@ -200,7 +200,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     Unknown11C->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
     Unknown11C->setAsciiString(D_003AF5C8);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown11C);
-    func_002742E8();
+    finishList();
 }
 #endif
 
@@ -208,19 +208,19 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterSelectP
 #ifdef SKIP_ASM
 void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
 {
-    func_00276D78();
+    updateLocks();
     Unknown28 = 0;
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int selected;
     if (scene->func_00265AF8()) {
-        selected = scene->findCharacterPlace(D_0032B390.getRiderId(*D_0032B390.func_00164318(player)));
+        selected = scene->findCharacterPlace(D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(player)));
     } else {
         selected = (scene->Unknown7C + player)->Unknown1;
     }
     Unknown3C->setSelectedByIndex(selected);
     func_00261B38(scene, player, scene->Unknown04, selected);
-    func_00278840(Unknown3C->Unknown140);
+    showStats(Unknown3C->Unknown140);
     cFE3DCameraCombined* camera = scene->Unknown50;
     cListNode* entry = Unknown3C->Unknown140;
     if (cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
@@ -230,7 +230,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     }
     if (other->getStateType() == 6 && other->Unknown2E < Unknown2E) {
         for (int i = 0; i < 12; i++) {
-            scene->Unknown20[i]->func_00267B18(Unknown2E);
+            scene->Unknown20[i]->takeLooks(Unknown2E);
         }
         getChosenCharacter(scene, player);
     }
@@ -241,7 +241,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
             scene->Unknown20[i]->func_002661E8(0);
         }
     }
-    scene->UnknownA4->func_00271470(1);
+    scene->UnknownA4->enableScriptEvents(1);
     if (!cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
         func_002621A0(&scene->Unknown70);
     }
@@ -257,21 +257,21 @@ INCLUDE_ASM("fe/fe3dstates_character", formatWidgets__25cFE3DStateCharacterSelec
 void cFE3DStateCharacterSelect::formatWidgets()
 {
     cFE3DState::formatWidgets();
-    func_00278840(Unknown3C->Unknown140);
+    showStats(Unknown3C->Unknown140);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_00278840__25cFE3DStateCharacterSelectP9cListNode);
+INCLUDE_ASM("fe/fe3dstates_character", showStats__25cFE3DStateCharacterSelectP9cListNode);
 #ifdef SKIP_ASM
 // Shows the stats of the character under the cursor.
-void cFE3DStateCharacterSelect::func_00278840(cListNode* cursor)
+void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int character = scene->getCharacterAt(cursor->ID);
     if (static_cast<cFE3DWidget*>(cursor)->Unknown0A8) {
         int player = Unknown2E;
         D_0032B390.setupSlot(player, -1, character);
-        int id = *D_0032B390.func_00164318(player);
+        int id = *D_0032B390.getSlotIdPointer(player);
         tRiderStat stats[4];
         D_0032B390.getStatsWithBoard(id, getChosenCharacter(scene, player)->getBoard(), stats);
         for (int i = 0; i < 4; i++) {
@@ -419,7 +419,7 @@ void cFE3DStateCharacterSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWi
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         tFE3DUnknown70* manager = &scene->Unknown70;
         func_00261B38(scene, Unknown2E, scene->Unknown04, id);
-        func_00278840(next);
+        showStats(next);
         func_00261EE0(manager, cAppMan::TheAppMan->Unknown734->getCharacterAt(next->ID));
         scene->Unknown50->func_0026B4E8(id);
     }
@@ -438,7 +438,7 @@ void cFE3DStateCharacterSelect::onSelect(cFE3DWidget* widget)
             setCtrlBitsByCtrlIndex(i);
         }
     }
-    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(-1);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->sayLine(-1);
     Unknown28 = 1;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int player = Unknown2E;
@@ -485,15 +485,15 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
             if (scene->UnknownF0 == 4) {
                 next = new ("f3stvenuesel", 0) cFE3DStateVenueSel;
             } else if (scene->UnknownF0 == 3) {
-                scene->UnknownA4->func_00271468();
-                cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(-1);
+                scene->UnknownA4->stopSpeech();
+                cAppMan::TheAppMan->Unknown734->UnknownA4->sayLine(-1);
                 scene->func_002657A8();
             } else {
                 next = new ("f3steventsel", 0) cFE3DStateEventSel;
             }
         } else {
             char player = getUserNum() + 1;
-            next = scene->func_00265970(this);
+            next = scene->createCharacterSelect(this);
             next->Unknown2E = player;
             char pad = Unknown2D;
             if (pad == 1) {
@@ -508,7 +508,7 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
     } else {
         switch (id) {
         case 5:
-            scene->UnknownA4->func_002714B8(0x23);
+            scene->UnknownA4->sayLine(0x23);
             next = new ("f3stusrname", 0) cFE3DStateUserName;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setCurrentCtrl(getCurrentCtrl());
@@ -516,28 +516,28 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
             static_cast<cFE3DStateUserName*>(next)->Unknown6C = 0;
             break;
         case 4:
-            scene->UnknownA4->func_002714B8(0x22);
+            scene->UnknownA4->sayLine(0x22);
             next = new ("f3sttkbk", 0) cFE3DStateTrickBook;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
             next->setCurrentCtrl(getCurrentCtrl());
             break;
         case 3:
-            scene->UnknownA4->func_002714B8(0x20);
+            scene->UnknownA4->sayLine(0x20);
             next = new ("f3stprofile", 0) cFE3DStateRiderProfile;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
             next->setCurrentCtrl(getCurrentCtrl());
             break;
         case 2:
-            scene->UnknownA4->func_002714B8(0x1F);
+            scene->UnknownA4->sayLine(0x1F);
             next = new ("f3stboard", 0) cFE3DStateCustomBoard;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
             next->setCurrentCtrl(getCurrentCtrl());
             break;
         case 1:
-            scene->UnknownA4->func_002714B8(0x1E);
+            scene->UnknownA4->sayLine(0x1E);
             next = new ("f3stoutfit", 0) cFE3DStateCustomBody;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
@@ -555,7 +555,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterModi
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onCreateScreen()
 {
-    func_00274278(314.0f, Unknown2E == 0 ? 0xDAE : 0xDAF, 0x200A);
+    createMenuScreen(314.0f, Unknown2E == 0 ? 0xDAE : 0xDAF, 0x200A);
     static const int ids[] = { 0xE01, 0xE13, 0xDFA, 0xE16, 0xE1A, 0xE1C };
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -567,7 +567,7 @@ void cFE3DStateCharacterModify::onCreateScreen()
         item->ID = i;
         menu->addEntry(item);
     }
-    func_002742E8();
+    finishList();
     Unknown20 = 0;
 }
 #endif
@@ -591,7 +591,7 @@ void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
         if (other->Unknown2E != player) {
             if (other->getStateType() == 4) {
                 for (int i = 0; i < 12; i++) {
-                    scene->Unknown20[i]->func_00267B18(player);
+                    scene->Unknown20[i]->takeLooks(player);
                 }
             }
             scene->Unknown20[character]->func_002661E8(2);
@@ -609,7 +609,7 @@ void cFE3DStateCharacterModify::onClosedForward()
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (Unknown2E + 1 == scene->Unknown04) {
             if (scene->UnknownF0 != 3) {
-                scene->UnknownA4->func_00271470(0);
+                scene->UnknownA4->enableScriptEvents(0);
                 cAppMan::TheAppMan->Unknown734->Unknown70.func_00262B78();
             }
         }
@@ -658,7 +658,7 @@ void cFE3DStateCharacterModify::onSelectionChange(cFE3DWidget* previous, cFE3DWi
         func_00262020(&cAppMan::TheAppMan->Unknown734->Unknown70);
         break;
     case 0:
-        cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(-1);
+        cAppMan::TheAppMan->Unknown734->UnknownA4->sayLine(-1);
         setTextByID(Unknown4C, 0xCA8);
         break;
     }
@@ -692,7 +692,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterAcce
 #ifdef SKIP_ASM
 void cFE3DStateCharacterAccept::onCreateScreen()
 {
-    func_00274208(105.0f, Unknown2E == 0 ? 0xDAE : 0xDAF, 0x200A);
+    createScreen(105.0f, Unknown2E == 0 ? 0xDAE : 0xDAF, 0x200A);
     static const int ids[] = { 0xE01 };
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -703,7 +703,7 @@ void cFE3DStateCharacterAccept::onCreateScreen()
         item->ID = i;
         menu->addEntry(item);
     }
-    func_002742E8();
+    finishList();
     Unknown20 = 1;
 }
 #endif
@@ -714,7 +714,7 @@ void cFE3DStateCharacterAccept::onGainFocus(cFE3DState* other)
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     func_00262228(&scene->Unknown70);
-    scene->UnknownA4->func_00271470(1);
+    scene->UnknownA4->enableScriptEvents(1);
     showHelpText(Unknown3C->Unknown140);
     cFE3DState::onGainFocus(other);
     if (D_0032B390.Unknown3260 == 0x10) {
@@ -729,9 +729,9 @@ void cFE3DStateCharacterAccept::onLoseFocus(cFE3DState* other)
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     char index = Unknown2E;
-    char* value = D_0032B390.func_00164318(index);
-    getChosenCharacter(scene, index)->func_00266190(*value);
-    scene->UnknownA4->func_00271470(0);
+    char* value = D_0032B390.getSlotIdPointer(index);
+    getChosenCharacter(scene, index)->applyLooks(*value);
+    scene->UnknownA4->enableScriptEvents(0);
     cFE3DState::onLoseFocus(other);
 }
 #endif
@@ -751,7 +751,7 @@ void cFE3DStateCharacterAccept::onSelect(cFE3DWidget* widget)
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int player = Unknown2E;
-    D_0032B390.func_00164318(player);
+    D_0032B390.getSlotIdPointer(player);
     getChosenCharacter(scene, player);
     if (Unknown2E == scene->Unknown04 - 1) {
         D_0032B390.saveRecords();
@@ -783,7 +783,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
     Unknown60 = index;
     if (index >= 0 && index < 6) {
         int file;
-        switch (D_0032B390.getRiderId(*D_0032B390.func_00164318(Unknown2E))) {
+        switch (D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(Unknown2E))) {
         case 0:
             file = 0x60;
             break;
@@ -839,16 +839,17 @@ void cFE3DStateTrickBook::func_0027A288(int index)
         tVec4F colour;
         func_0019E840(index, &colour);
         Unknown100->unknownSlot9(colour);
-        func_0027A4A8(index);
+        showPageTotal(index);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0027A4A8__19cFE3DStateTrickBooki);
+INCLUDE_ASM("fe/fe3dstates_character", showPageTotal__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
-void cFE3DStateTrickBook::func_0027A4A8(int count)
+void cFE3DStateTrickBook::showPageTotal(int count)
 {
-    tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(*D_0032B390.func_00164318(Unknown2E)));
+    tAIUnknownSlotInfo* slot =
+        reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(*D_0032B390.getSlotIdPointer(Unknown2E)));
     int total = slot->countDoneOnPage(count);
     t4Vector size;
     unsigned short text[56];
@@ -866,11 +867,11 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__19cFE3DStateTrickBook);
 void cFE3DStateTrickBook::onCreateScreen()
 {
     static const int titles[6] = { 0xDFB, 0xDFC, 0xDFD, 0xDFE, 0xDFF, 0xE00 }; // string ids of the menu's entries
-    func_00274208(105.0f, 0xDB0, 0x800E);
+    createScreen(105.0f, 0xDB0, 0x800E);
     setTrickBookKeys(Unknown3C);
     enableButtons(0x800A);
     Unknown18 = 0;
-    int character = *D_0032B390.func_00164318(Unknown2E); // the rider's character number
+    int character = *D_0032B390.getSlotIdPointer(Unknown2E); // the rider's character number
     cFE3DMenu* menu = Unknown3C; // the state's menu
     for (int i = 0; i < 6; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
@@ -1114,7 +1115,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     group->setPosition(0.0f, 305.0f, 0.0f, 1.0f);
     addWidgetToEnd(group);
     Unknown60 = -1;
-    func_002742E8();
+    finishList();
     // the slider starts 5 up and left of the list's first entry
     {
         t4Vector position = static_cast<cFE3DWidget*>(Unknown104->getByIndex(0))->Unknown80;
@@ -1130,7 +1131,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onUpdate__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::onUpdate()
 {
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     if (Unknown64 >= 0
         && static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->getStreamStatus(Unknown64)) {
         static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->releaseStream(Unknown64);
@@ -1190,7 +1191,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271420();
     UnknownF4 = 0;
     loadTrickDefs();
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     int rider = D_0032B390.getRiderId(character);
     if (Unknown110->Unknown110 == -5) {
         int file;
@@ -1288,7 +1289,7 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
     if (Unknown54) {
         return;
     }
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     if (getID(widget) < 6 && getID(widget) >= 0) {
         if (Unknown60 != getID(widget)) {
             func_0027A288(getID(widget));
@@ -1327,9 +1328,9 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
         static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->releaseStream(Unknown64);
         Unknown64 = -1;
     }
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     if (getID(next) >= 0 && getID(next) < 6) {
-        func_0027A4A8(next->ID);
+        showPageTotal(next->ID);
         enableButtons(0x800A);
         if (Unknown110->Unknown110 != -5 && Unknown54 == 0) {
             func_0027A288(next->ID);
@@ -1363,7 +1364,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onKeyC__19cFE3DStateTrickBookP11cFE3DWidg
 void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
 {
     if (Unknown2E == 1) {
-        char index = *D_0032B390.func_00164318(1);
+        char index = *D_0032B390.getSlotIdPointer(1);
         int entry = D_0032B390.getRiderId(index);
         D_0032B390.clearSlot(0);
         D_0032B390.clearSlot(1);
@@ -1372,16 +1373,16 @@ void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
         D_0032B390.clearSlot(1);
     }
     D_0032B390.Roster.Unknown320 = kGameMode6;
-    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(-1);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->sayLine(-1);
     cAppMan::TheAppMan->Unknown734->UnknownF0 = 3;
     startClosingBack();
     skipTransition();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0027E918__22cFE3DStateRiderProfile);
+INCLUDE_ASM("fe/fe3dstates_character", createPages__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-void cFE3DStateRiderProfile::func_0027E918()
+void cFE3DStateRiderProfile::createPages()
 {
     cFE3DIcon* back = new ("f3drdrprflback", 0) cFE3DIcon(this, 0);
     back->unknownSlot9(tVec4F(1.0f, 0.6235f, 0.8392f, 0.8274f));
@@ -1428,7 +1429,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0027F600__22cFE3DStateRiderProfile);
 void cFE3DStateRiderProfile::func_0027F600()
 {
     cFE3DWGroup* group = PageGroups[0];
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     cFE3DMenu* menu = new ("f3rdrBioMnu", 0) cFE3DMenu(this, group, 1, 2, 0);
     float scale = 0.8f;
     int first = 0;
@@ -1721,13 +1722,13 @@ void cFE3DStateRiderProfile::func_0027F600()
 
 INCLUDE_RODATA("fe/fe3dstates_character", D_003AF8D0);
 
-INCLUDE_ASM("fe/fe3dstates_character", func_00282D30__22cFE3DStateRiderProfile);
+INCLUDE_ASM("fe/fe3dstates_character", createRecordsPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 // Fills the third page: the best times and scores on each track, and the list of ranks.
-void cFE3DStateRiderProfile::func_00282D30()
+void cFE3DStateRiderProfile::createRecordsPage()
 {
     cFE3DWGroup* group = PageGroups[2];
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     int tracks[10] = { 0, 1, 2, 3, 4, 8, 5, 11, 7, 6 };
     cFE3DMenu* times = new ("f3rdrraceMnu", 0) cFE3DMenu(this, group, 1, 2, 0);
     cFE3DMenu* scores = new ("f3rdrShowoffMnu", 0) cFE3DMenu(this, group, 1, 2, 0);
@@ -1737,7 +1738,7 @@ void cFE3DStateRiderProfile::func_00282D30()
         cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, times, cAppMan::TheAppMan->Unknown60);
         cFE3DTextIcon* time = new ("f3drdrBstRCVal", 0) cFE3DTextIcon(this, times, cAppMan::TheAppMan->Unknown60);
         cFE3DWSingleLineText* name = new ("f3buftxt", 0) cFE3DWSingleLineText(this, times, cAppMan::TheAppMan->Unknown60);
-        name->setUnicodeStringByID(D_0032B390.func_0016B650(track));
+        name->setUnicodeStringByID(D_0032B390.getTrackNameId(track));
         name->setTextScale(0.8f);
         name->setShadow(0);
         name->setUnfocusedColour(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1761,21 +1762,21 @@ void cFE3DStateRiderProfile::func_00282D30()
             } else {
                 time->setText("---");
             }
-            time->func_0028E020(0x38, 20.0f, 15.0f);
+            time->setIcon(0x38, 20.0f, 15.0f);
             time->Unknown114->setVisible(0);
         } else {
             switch (D_0032B390.getMedal(4, track)) {
             case 0:
-                time->func_0028E020(0x3A, 20.0f, 15.0f);
+                time->setIcon(0x3A, 20.0f, 15.0f);
                 break;
             case 1:
-                time->func_0028E020(0x39, 20.0f, 15.0f);
+                time->setIcon(0x39, 20.0f, 15.0f);
                 break;
             case 2:
-                time->func_0028E020(0x38, 20.0f, 15.0f);
+                time->setIcon(0x38, 20.0f, 15.0f);
                 break;
             default:
-                time->func_0028E020(0x38, 20.0f, 15.0f);
+                time->setIcon(0x38, 20.0f, 15.0f);
                 time->Unknown114->setVisible(0);
                 break;
             }
@@ -1793,16 +1794,16 @@ void cFE3DStateRiderProfile::func_00282D30()
             cFE3DTextIcon* score = new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->Unknown60);
             switch (D_0032B390.getMedal(5, track)) {
             case 0:
-                score->func_0028E020(0x3A, 20.0f, 15.0f);
+                score->setIcon(0x3A, 20.0f, 15.0f);
                 break;
             case 1:
-                score->func_0028E020(0x39, 20.0f, 15.0f);
+                score->setIcon(0x39, 20.0f, 15.0f);
                 break;
             case 2:
-                score->func_0028E020(0x38, 20.0f, 15.0f);
+                score->setIcon(0x38, 20.0f, 15.0f);
                 break;
             default:
-                score->func_0028E020(0x3A, 20.0f, 15.0f);
+                score->setIcon(0x3A, 20.0f, 15.0f);
                 score->Unknown114->setVisible(0);
                 break;
             }
@@ -1940,13 +1941,13 @@ void cFE3DStateRiderProfile::func_00282D30()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_00284C70__22cFE3DStateRiderProfile);
+INCLUDE_ASM("fe/fe3dstates_character", createBiographyPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 // Fills the first page with the rider's biography: the strings of a range of IDs.
-void cFE3DStateRiderProfile::func_00284C70()
+void cFE3DStateRiderProfile::createBiographyPage()
 {
     cFE3DWGroup* group = PageGroups[4];
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     cFE3DScrollingText* text = new ("f3rdrbiotxt", 0)
             cFE3DScrollingText(this, group, cAppMan::TheAppMan->Unknown60);
     int index = D_0032B390.getRiderId(character);
@@ -2004,7 +2005,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00284F60__22cFE3DStateRiderProfile);
 void cFE3DStateRiderProfile::func_00284F60()
 {
     cFE3DWGroup* group = PageGroups[1];
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     cFE3DScrollingText* text = new ("f3rdrbiotxt", 0)
             cFE3DScrollingText(this, group, cAppMan::TheAppMan->Unknown60);
     int index = D_0032B390.getRiderId(character);
@@ -2085,12 +2086,12 @@ inline const tAIUnknownRecord& trackRecord(int track)
     return gVenueRecords[track];
 }
 
-INCLUDE_ASM("fe/fe3dstates_character", func_00285230__22cFE3DStateRiderProfile);
+INCLUDE_ASM("fe/fe3dstates_character", createBestsPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 // Fills the fourth page: the rider's bests with the track of each, and the favourite track.
-void cFE3DStateRiderProfile::func_00285230()
+void cFE3DStateRiderProfile::createBestsPage()
 {
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     cFE3DWGroup* group = PageGroups[3];
     tRiderBests bests = D_0032B390.getRiderBests(D_0032B390.getRiderId(character));
     {
@@ -2571,10 +2572,10 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__22cFE3DStateRiderProfile)
 #ifdef SKIP_ASM
 void cFE3DStateRiderProfile::onCreateScreen()
 {
-    func_00274208(105.0f, 0xDA6, 0xC);
+    createScreen(105.0f, 0xDA6, 0xC);
     enableButtons(0xC);
     Unknown18 = 0;
-    func_0027E918();
+    createPages();
     static const int ids[] = { 0xE14, 0xE7C, 0xE17, 0xE86, 0xE15 };
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < 5; i++) {
@@ -2590,9 +2591,9 @@ void cFE3DStateRiderProfile::onCreateScreen()
     }
     func_0027F600();
     func_00284F60();
-    func_00282D30();
-    func_00285230();
-    func_00284C70();
+    createRecordsPage();
+    createBestsPage();
+    createBiographyPage();
     for (int i = 0; i < 5; i++) {
         PageGroups[i]->format();
         PageGroups[i]->setVisible(0);
@@ -2602,7 +2603,7 @@ void cFE3DStateRiderProfile::onCreateScreen()
     Unknown40->Unknown70 = 8;
     Unknown44->Unknown70 = 8;
     Unknown4C->setSize(420.0f, 40.0f, 0.0f, 0.0f);
-    func_002742E8();
+    finishList();
 }
 #endif
 
@@ -2625,7 +2626,7 @@ cFE3DState* cFE3DStateRiderProfile::createNextState()
 {
     getButton(4);
     cFE3DStateVideo* next = new ("f3rdrRNKVideo", 0) cFE3DStateVideo;
-    int rider = D_0032B390.getRiderId(*D_0032B390.func_00164318(Unknown2E));
+    int rider = D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(Unknown2E));
     char path[0x100];
     sprintf(path, "data/video/rr_%s.mpc", riderRecord(rider).Prefix);
     next->setFileName(path);
@@ -2638,7 +2639,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__22cFE3DStateRiderProfileP10c
 void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
 {
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271420();
-    char character = *D_0032B390.func_00164318(Unknown2E);
+    char character = *D_0032B390.getSlotIdPointer(Unknown2E);
     if (Unknown54 == 0) {
         int file;
         switch (D_0032B390.getRiderId(character)) {
@@ -2779,7 +2780,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__18cFE3DStateHintBook);
 #ifdef SKIP_ASM
 void cFE3DStateHintBook::onCreateScreen()
 {
-    func_00274208(105.0f, 0xE19, 0x200A);
+    createScreen(105.0f, 0xE19, 0x200A);
     static const int ids[] = { 0xE02 };
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -2790,7 +2791,7 @@ void cFE3DStateHintBook::onCreateScreen()
         item->ID = i;
         menu->addEntry(item);
     }
-    func_002742E8();
+    finishList();
 }
 #endif
 
@@ -2829,9 +2830,9 @@ void cFE3DStateCustomBoard::onCreateScreen()
 {
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    D_0032B390.func_00164318(player);
+    D_0032B390.getSlotIdPointer(player);
     cFE3DCharacter* character = getChosenCharacter(scene, player);
-    func_00274208(105.0f, 0xB5, 0x200A);
+    createScreen(105.0f, 0xB5, 0x200A);
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < 12; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
@@ -2840,7 +2841,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
         item->setTextScale(kMenuTextScale);
         menu->addEntry(item);
         item->setAsciiString(riderBoard(character->getRider(), i).Unknown00);
-        item->setEnabled(character->func_00267C70(player, i));
+        item->setEnabled(character->hasBoard(player, i));
     }
     Unknown8C = new ("f3BoardattribGrp", 0) cFE3DWGroup(this, Unknown44);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown8C);
@@ -2882,7 +2883,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
         group->addToEnd(entry);
         group->addToEnd(value);
     }
-    func_002755E8(D_00348024);
+    resizePanel(D_00348024);
     Unknown88 = new ("f3boadType", 0) cFE3DWSingleLineText(this, Unknown44, cAppMan::TheAppMan->Unknown60);
     Unknown88->setTextScale(kBoardTypeTextScale);
     Unknown88->Unknown70 = 8;
@@ -2890,12 +2891,12 @@ void cFE3DStateCustomBoard::onCreateScreen()
     Unknown88->setShadow(1);
     Unknown88->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown88);
-    func_002742E8();
+    finishList();
     setBackFade(0);
     char current = character->getBoard();
     Unknown54 = current;
     Unknown3C->setSelectedByIndex(current);
-    func_0028D668(Unknown3C->Unknown140);
+    showBoard(Unknown3C->Unknown140);
 }
 #endif
 
@@ -2903,7 +2904,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__21cFE3DStateCustomBoardP10cF
 #ifdef SKIP_ASM
 void cFE3DStateCustomBoard::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BB38(0);
+    cAppMan::TheAppMan->Unknown734->Unknown50->moveForBoard(0);
     func_002622C8(&cAppMan::TheAppMan->Unknown734->Unknown70);
     cFE3DState::onGainFocus(other);
 }
@@ -2913,7 +2914,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onStartClosingBack__21cFE3DStateCustomBoa
 #ifdef SKIP_ASM
 void cFE3DStateCustomBoard::onStartClosingBack()
 {
-    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BB38(1);
+    cAppMan::TheAppMan->Unknown734->Unknown50->moveForBoard(1);
 }
 #endif
 
@@ -2923,7 +2924,7 @@ void cFE3DStateCustomBoard::onBack(cFE3DWidget* widget)
 {
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    D_0032B390.func_00164318(player);
+    D_0032B390.getSlotIdPointer(player);
     getChosenCharacter(scene, player)->setBoard(Unknown54);
     cFE3DState::onBack(widget);
 }
@@ -2935,7 +2936,7 @@ void cFE3DStateCustomBoard::onSelectionChange(cFE3DWidget* previous, cFE3DWidget
 {
     cFE3DState::onSelectionChange(previous, next);
     if (previous) {
-        func_0028D668(next);
+        showBoard(next);
     }
 }
 #endif
@@ -2946,19 +2947,19 @@ void cFE3DStateCustomBoard::onSelect(cFE3DWidget* widget)
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     char index = Unknown2E;
-    char* value = D_0032B390.func_00164318(index);
-    getChosenCharacter(scene, index)->func_00266190(*value);
+    char* value = D_0032B390.getSlotIdPointer(index);
+    getChosenCharacter(scene, index)->applyLooks(*value);
     cFE3DState::onBack(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0028D668__21cFE3DStateCustomBoardP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_character", showBoard__21cFE3DStateCustomBoardP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateCustomBoard::func_0028D668(cFE3DWidget* widget)
+void cFE3DStateCustomBoard::showBoard(cFE3DWidget* widget)
 {
     int player = Unknown2E;
     int board = widget->ID;
-    int character = *D_0032B390.func_00164318(player);
+    int character = *D_0032B390.getSlotIdPointer(player);
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     getChosenCharacter(scene, player)->setBoard(board);
     if (widget->Unknown0A8) {
@@ -3007,9 +3008,9 @@ void cFE3DStateCustomBody::onCreateScreen()
 {
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    D_0032B390.func_00164318(player);
+    D_0032B390.getSlotIdPointer(player);
     cFE3DCharacter* character = getChosenCharacter(scene, player);
-    func_00274208(105.0f, 0xB6, 0x200A);
+    createScreen(105.0f, 0xB6, 0x200A);
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < 7; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
@@ -3018,9 +3019,9 @@ void cFE3DStateCustomBody::onCreateScreen()
         item->ID = i;
         menu->addEntry(item);
         item->setAsciiString(characterOutfit(character->getRider(), i).Name);
-        item->setEnabled(character->func_00267CC0(player, i));
+        item->setEnabled(character->canUseBody(player, i));
     }
-    func_002742E8();
+    finishList();
     Unknown20 = 0;
     char current = character->Unknown159;
     Unknown54 = current;
@@ -3034,11 +3035,11 @@ void cFE3DStateCustomBody::onGainFocus(cFE3DState* other)
 {
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    D_0032B390.func_00164318(player);
+    D_0032B390.getSlotIdPointer(player);
     cFE3DCharacter* character = getChosenCharacter(scene, player);
     Unknown3C->setSelectedByIndex(character->getBody());
-    func_0028DE90(Unknown3C->Unknown140);
-    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BCB8(0);
+    showBodyText(Unknown3C->Unknown140);
+    cAppMan::TheAppMan->Unknown734->Unknown50->moveForBody(0);
     func_00262300(&cAppMan::TheAppMan->Unknown734->Unknown70);
     cFE3DState::onGainFocus(other);
 }
@@ -3048,7 +3049,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onStartClosingBack__20cFE3DStateCustomBod
 #ifdef SKIP_ASM
 void cFE3DStateCustomBody::onStartClosingBack()
 {
-    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BCB8(1);
+    cAppMan::TheAppMan->Unknown734->Unknown50->moveForBody(1);
 }
 #endif
 
@@ -3058,7 +3059,7 @@ void cFE3DStateCustomBody::onBack(cFE3DWidget* widget)
 {
     int player = Unknown2E;
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    D_0032B390.func_00164318(player);
+    D_0032B390.getSlotIdPointer(player);
     getChosenCharacter(scene, player)->setBody(Unknown54);
     cFE3DState::onBack(widget);
 }
@@ -3072,10 +3073,10 @@ void cFE3DStateCustomBody::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (previous) {
         int player = Unknown2E;
         cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-        D_0032B390.func_00164318(player);
+        D_0032B390.getSlotIdPointer(player);
         getChosenCharacter(scene, player)->setBody(next->ID);
     }
-    func_0028DE90(next);
+    showBodyText(next);
 }
 #endif
 
@@ -3085,15 +3086,15 @@ void cFE3DStateCustomBody::onSelect(cFE3DWidget* widget)
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     char index = Unknown2E;
-    char* value = D_0032B390.func_00164318(index);
-    getChosenCharacter(scene, index)->func_00266190(*value);
+    char* value = D_0032B390.getSlotIdPointer(index);
+    getChosenCharacter(scene, index)->applyLooks(*value);
     cFE3DState::onBack(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0028DE90__20cFE3DStateCustomBodyP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_character", showBodyText__20cFE3DStateCustomBodyP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateCustomBody::func_0028DE90(cFE3DWidget* widget)
+void cFE3DStateCustomBody::showBodyText(cFE3DWidget* widget)
 {
     if (widget->Unknown0A8) {
         setTextByID(Unknown4C, 0xCAB);
@@ -3120,7 +3121,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028E010);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E018);
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0028E020__13cFE3DTextIconiff);
+INCLUDE_ASM("fe/fe3dstates_character", setIcon__13cFE3DTextIconiff);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E028);
 

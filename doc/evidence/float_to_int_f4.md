@@ -30,7 +30,7 @@ Not found: no $f4 site has 0.5/-0.5 and a compare before it. What does precede i
 
 ## 4. Functions with `cvt.w.s $f4`
 
-Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__14cAIUnknown5820f and evCollectMultiplier__14cAIUnknown5820f match; func_001160F8__8cAIWorldRC6t4vect got lower.
+Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__14cAIUnknown5820f and evCollectMultiplier__14cAIUnknown5820f match; requestCellsAround__8cAIWorldRC6t4vect got lower.
 
 Partials (20):
 
@@ -42,7 +42,7 @@ Partials (20):
 | _Unknown/tu_001551C0 | `func_00155C60__14cAIUnknown5820if` | 2 | 48.8% |
 | _Unknown/tu_001551C0 | `evCollectMultiplier__14cAIUnknown5820f` | 4 | 69.5% |
 | ai/ai | `OnUpdate__17cCountdownHandlerR3cAI` | 1 | 91.9% |
-| ai/aiworld | `func_001160F8__8cAIWorldRC6t4vect` | 2 | 57.1% |
+| ai/aiworld | `requestCellsAround__8cAIWorldRC6t4vect` | 2 | 57.1% |
 | ai/boarder | `updateGridCell__8cBoarder` | 2 | 35.9% |
 | object/railmannode | `__10cBoostNodeiiP15tInstanceRecordP14tMakeBoostData` | 1 | 35.6% |
 | object/railmannode | `__12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData` | 2 | 61.2% |
@@ -54,8 +54,8 @@ Partials (20):
 | object/railmannode | `signal__12cTexFlipNodeif` | 1 | 75.8% |
 | object/railmannode | `signal__20cUVScrollTexFlipNodeif` | 1 | 68.4% |
 | render/bxps2tex | `AddClearPacket__10cPS2TexManiRC5tARGBRPUl` | 4 | 25.8% |
-| sound/bxaudio | `func_0021A6F0__FP8cBoarder` | 1 | 98.8% |
-| sound/bxaudio | `func_0021A710__FP8cBoarder` | 1 | 85.8% |
+| sound/bxaudio | `GetDigForce__FP8cBoarder` | 1 | 98.8% |
+| sound/bxaudio | `GetLeanAmount__FP8cBoarder` | 1 | 85.8% |
 
 No C++ body yet (53):
 
@@ -80,9 +80,9 @@ No C++ body yet (53):
 | bx/text_00259030 | `func_0025A160` | 2 |
 | bx/text_00259030 | `terrainIntersect` | 2 |
 | bx/text_00259030 | `staticObjectIntersect` | 2 |
-| fe/fe3dstates_character | `func_00285230` | 3 |
-| main/loadmodules | `func_0024A188` | 3 |
-| main/loadmodules | `func_0024BBD0` | 6 |
+| fe/fe3dstates_character | `createBestsPage` | 3 |
+| main/loadmodules | `setupTexts` | 3 |
+| main/loadmodules | `setupTexts` | 6 |
 | object/railmannode | `func_0013FDD0` | 2 |
 | object/railmannode | `func_001400D8` | 1 |
 | object/railmannode | `func_001430B8` | 1 |
@@ -107,9 +107,9 @@ No C++ body yet (53):
 | sound/bxaudio | `func_0020E730` | 1 |
 | sound/bxaudio | `func_0020EE58__8cBXAudioif` | 1 |
 | sound/bxaudio | `func_00216D58` | 16 |
-| sound/bxaudio | `func_002174F8` | 16 |
-| sound/bxaudio | `func_0021A6A8__FP8cBoarder` | 1 |
-| sound/bxaudio | `func_0021AE90__FP15tAudioUnknown50P8cBoarderPiT2` | 4 |
+| sound/bxaudio | `Lift` | 16 |
+| sound/bxaudio | `GetSlipSpeed__FP8cBoarder` | 1 |
+| sound/bxaudio | `RunBoardProgram__FP15tAudioUnknown50P8cBoarderPiT2` | 4 |
 | ui/hudoverlay | `drawPictures` | 1 |
 | ui/hudoverlay | `updateOverlay__11cHUDOverlay` | 4 |
 | ui/overlayman | `func_001B0998` | 1 |

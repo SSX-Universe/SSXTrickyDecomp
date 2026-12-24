@@ -145,8 +145,8 @@ struct tRiderBestTime {
     /* 0x04 */ tCourseId Track;
 };
 
-// Descriptive name: the bests of a rider, as the rider profile's fourth page shows them (cFE3DStateRiderProfile::func_00285230
-// copies all 0x9C bytes). The comments are the ids of the labels there.
+// Descriptive name: the bests of a rider, as the rider profile's fourth page shows them
+// (cFE3DStateRiderProfile::createBestsPage copies all 0x9C bytes). The comments are the ids of the labels there.
 struct tRiderBests {
     /* 0x00 */ tRiderBest Unknown00[4]; // 0xC60, 0xC61, 0xC62, 0xC63
     /* 0x20 */ tRiderBestTime Unknown20[3]; // 0xC64, 0xC65, 0xC66
@@ -487,7 +487,8 @@ class tAIUnknownTable : public cUnknown169E38 {
 public:
     tAIUnknownTable();
     ~tAIUnknownTable();
-    void func_00161840();
+    // Descriptive name: forgets which things are new for every player.
+    void clearAllNew();
     // Descriptive name: copies the sound's volumes and speaker mode into the options.
     int takeSoundOptions();
     // Descriptive name: makes the roster for the race, and keeps the players' slots as they are now.
@@ -527,7 +528,8 @@ public:
     void func_00166FA0(int id, int course, int value);
     void func_00166FE0(int id, int course, int value);
     void func_00163AA8();
-    char* func_00164318(int index);
+    // Descriptive name: returns the address of a slot's id.
+    char* getSlotIdPointer(int index);
     // Descriptive name: sets which player is in a slot.
     void setSlotId(int index, int id);
     // Descriptive name: the player's rider.
@@ -547,7 +549,8 @@ public:
     int isSingleEvent();
     // Descriptive name: whether the player's rider has a board.
     int hasBoard(int id, int bit);
-    int func_00163D98(int id, int bit);
+    // Descriptive name: whether a player has an outfit, as hasBoard tells for a board.
+    int hasBody(int id, int bit);
     // Descriptive name: whether the present course can be chosen in a race or a showoff.
     int isThisCourseOpen(int which);
     int func_00163B38(int bit);
@@ -582,12 +585,14 @@ public:
     int getPoints(int id);
     // Descriptive name: the player's name.
     char* getPlayerName(int id); // the name in the slot of id
-    int func_00164DC0(int id);
+    // Descriptive name: returns a player's outfit, as getBoard does his board.
+    int getBody(int id);
     // Descriptive name: the player's board.
     int getBoard(int id);
     int func_00164EC0(int id);
     bool func_00164F40(int id);
-    void func_00164DF8(int id, int value);
+    // Descriptive name: sets a player's outfit, as setBoard does his board.
+    void setBody(int id, int value);
     // Descriptive name: sets the player's board.
     void setBoard(int id, int value);
     void func_00164EF8(int id, int value);
@@ -606,12 +611,14 @@ public:
     const unsigned short* func_0016B3F8(int course);
     const unsigned short* func_0016B4C0(int course);
     const unsigned short* func_0016B588(int course);
-    int func_0016B650(int track); // the text id of a track
+    // Descriptive name: the text id of a track's name.
+    int getTrackNameId(int track); // the text id of a track
     float func_0016B6D8(int course);
     float func_0016B7B0(int course);
     int func_0016B860(int course);
     int func_0016B8E0(int course);
-    void func_0016A998(int index);
+    // Descriptive name: flips one character cheat and clears the others.
+    void toggleCharacterCheat(int index);
     // Descriptive name: which player is in a slot.
     char getSlotId(int index);
     // Descriptive name: spends a point on a stat, if there is one and the stat can go up.
@@ -651,15 +658,16 @@ public:
     void setupEvent();
     // Descriptive name: fills the roster with the first player alone, with middling stats and the first board.
     void setupPractice();
-    void func_00165A40();
+    // Descriptive name: fills the roster with six riders in random order.
+    void setupRandomRoster();
     // Descriptive name: fills the roster with as many riders of the computer as the options ask for.
     void setupComputers();
     // Descriptive name: gives each pad's rider his points, his stats and what these can be raised to.
     void setupStatPoints();
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
-    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (func_00285230 of
-    // cFE3DStateRiderProfile), as a method that returns them by value does.
+    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage
+    // of cFE3DStateRiderProfile), as a method that returns them by value does.
     tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
 
     // Descriptive name: keeps how each rider feels about the player at the end of a race.

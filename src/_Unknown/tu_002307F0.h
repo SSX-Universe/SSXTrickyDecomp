@@ -57,7 +57,8 @@ inline float Dot(const t3vect& a, const t4vect& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 
-void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
+// Descriptive name: one rider talks to another, if the player is close to both.
+void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void fSinCos(float angle, float* sine, float* cosine);
 
 // Descriptive name: How near a camera must be for a rider's speech to be heard.

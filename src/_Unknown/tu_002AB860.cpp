@@ -43,7 +43,7 @@ void cFE3DStateVideo::onDestroyScreen()
     delete Unknown154;
     Unknown154 = 0;
     if (ended) {
-        fe->UnknownA4->func_00271478(6);
+        fe->UnknownA4->playSound(6);
     }
     fe->UnknownA8.removeTop();
     if (Unknown15C) {
@@ -57,7 +57,7 @@ INCLUDE_ASM("_Unknown/tu_002AB860", onGainFocus__15cFE3DStateVideoP10cFE3DState)
 #ifdef SKIP_ASM
 void cFE3DStateVideo::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713C0();
+    cAppMan::TheAppMan->Unknown734->UnknownA4->pauseSound();
 }
 #endif
 
@@ -68,7 +68,7 @@ void cFE3DStateVideo::onLoseFocus(cFE3DState* other)
     cFE3D* fe = cAppMan::TheAppMan->Unknown734;
     cFE3DSoundBase* scene = fe->UnknownA4;
     fe->UnknownF4 = 0;
-    scene->func_002713B8();
+    scene->resumeSound();
 }
 #endif
 

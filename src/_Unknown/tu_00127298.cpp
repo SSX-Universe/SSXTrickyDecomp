@@ -7,8 +7,8 @@
 #include "ui/overlaycolours.h"
 #endif
 
-void func_00235298(cBXAudio* audio, cBoarder* rider, float value);
-void func_00235468(cBXAudio* audio, cBoarder* rider);
+void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
+void SayBadReaction(cBXAudio* audio, cBoarder* rider);
 
 INCLUDE_ASM("_Unknown/tu_00127298", playJumpAnim__8cBoarder);
 #ifdef SKIP_ASM
@@ -205,7 +205,7 @@ void cBoarder::playBadReaction()
                 Unknown46C0.clearGraftingMask();
             }
             if (Unknown428 != CS_FinishLine) {
-                func_00235468(gpBXAudio, this);
+                SayBadReaction(gpBXAudio, this);
             }
             Unknown30 = -1;
         }
@@ -227,7 +227,7 @@ void cBoarder::playGoodReaction()
                                         Unknown79C.getMask(index, 8) | Unknown79C.getMask(index, 2));
                 Unknown46C0.play(0x214, 0, 5);
                 Unknown46C0.clearGraftingMask();
-                func_00235298(gpBXAudio, this, Unknown34);
+                SayGoodReaction(gpBXAudio, this, Unknown34);
             }
             Unknown2C = -1;
         }

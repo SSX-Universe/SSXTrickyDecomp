@@ -133,20 +133,30 @@ public:
     virtual void onSelect(cFE3DWidget* widget);
 
     // Build the screen's title and menu; the mask picks the menu entries that are enabled.
-    void func_00274208(float y, int titleId, int mask);
-    void func_00274278(float y, int titleId, int mask);
-    void func_002742E8();
+    // Descriptive name: makes the screen's frame, dialog and list.
+    void createScreen(float y, int titleId, int mask);
+    // Descriptive name: makes the screen's frame, dialog and menu list.
+    void createMenuScreen(float y, int titleId, int mask);
+    // Descriptive name: formats the list and puts it in its place, when the entries are in.
+    void finishList();
     // Descriptive name: Enables the command buttons whose bits are in the mask.
     void enableButtons(int mask); // enables the menu entries whose ID bits are in the mask
-    void func_002719C0(int mask, cFE3DWidget* parent);
-    void func_002720F8(int titleId, int mask, int duration);
-    void func_00273F18(float y, int duration);
-    void func_00274000(cFE3DWidget* parent);
-    void func_00274108(cFE3DWidget* parent);
-    void func_002755E8(float y);
+    // Descriptive name: makes the row of buttons at the bottom of the screen.
+    void createButtons(int mask, cFE3DWidget* parent);
+    // Descriptive name: makes the screen's frame with its title and buttons.
+    void createFrame(int titleId, int mask, int duration);
+    // Descriptive name: makes the screen's dialog.
+    void createDialog(float y, int duration);
+    // Descriptive name: makes the list of a screen made by createScreen.
+    void createList(cFE3DWidget* parent);
+    // Descriptive name: makes the list of a screen made by createMenuScreen.
+    void createMenuList(cFE3DWidget* parent);
+    // Descriptive name: changes the height of the screen's panel.
+    void resizePanel(float y);
     // Descriptive name: Moves the focus to a widget, or away from the old one for 0.
     void setFocusedWidget(cFE3DWidget* widget);
-    int func_002754D8();
+    // Descriptive name: counts the buttons with different icons.
+    int countButtons();
     // Descriptive name: Sets the text of the title panel and fits the panel to it.
     void setTitle(int id);
     // Descriptive name: Returns the overlay picture with the index.

@@ -15,7 +15,7 @@ The last row, with 991111's `as`, is what `configure.py` uses. No function match
 
 When the build switched, at 46e1206c (with `-frtti` on both sides), 65 of 6,034 compiled functions changed: 35 partials became
 matches (5,566 to 5,601), no match was lost, and 3 partials got lower: `getSegmentValue__10tAnimTrackPCUcf` (99.11% to 99.07%),
-`FlipDisplayBuffers__15cPS2GraphicsManbb` (90.04% to 90.03%) and `func_0024F520__17cRiderRankingLoad` (85.46% to 85.44%). The
+`FlipDisplayBuffers__15cPS2GraphicsManbb` (90.04% to 90.03%) and `setupTexts__17cRiderRankingLoad` (85.46% to 85.44%). The
 212 type-info functions are the same with both: 174 match and 38 don't. So are the 10 further copies that count as matches.
 
 ## `div.s`
@@ -46,7 +46,7 @@ and stack slot choice. In 7 of the 14, retail has 991111b's code at every site w
 
 The other 7 are partials whose source isn't settled, so they decide nothing. Four of them score 0.01 to 0.11 points lower with
 991111b than with 991111-01: `getSegmentValue__10tAnimTrackPCUcf`, `setupSlot__15tAIUnknownTableiii`,
-`Update__12cPS2GridMeshP8t3VectorT1P8t2Vector` and `func_0024F520__17cRiderRankingLoad`. `setupSlot` was the only
+`Update__12cPS2GridMeshP8t3VectorT1P8t2Vector` and `setupTexts__17cRiderRankingLoad`. `setupSlot` was the only
 one that leaned the other way (3 of 12 sites). Its source has improved since, and at 101ec03f and 46e1206c both compilers give the same
 code for it.
 

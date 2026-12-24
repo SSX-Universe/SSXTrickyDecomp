@@ -165,11 +165,15 @@ public:
     void onKeyC(cFE3DWidget* widget);
     // Descriptive name: Called when the player presses key 0x61 on a menu entry.
     void onKeyA(cFE3DWidget* widget);
-    void func_00296870(int id);
-    void func_00297178();
-    void func_00297FA0();
+    // Descriptive name: fills the list with what the DVD tells about one rider.
+    void createRiderExtras(int id);
+    // Descriptive name: makes the jukebox: two columns of tracks, and the title and artist of the one that plays.
+    void createJukebox();
+    // Descriptive name: makes the list of the riders that the DVD tells about.
+    void createRiderList();
     void func_00298368();
-    void func_00299338(cFE3DWidget* widget);
+    // Descriptive name: plays the jukebox song of an entry, and shows its title and artist.
+    void playSong(cFE3DWidget* widget);
     void func_002994C8(int id);
     void func_002995A8(const char* text);
     void func_00299688();

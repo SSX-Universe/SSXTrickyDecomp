@@ -21,9 +21,9 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ai/aistate` | `func_00114BB8__3cAI` | 0x10 |
 | `ai/aistate` | `func_00114BC8__3cAI` | 0x18 |
 | `ai/aistate` | `func_00114BE0__3cAI` | 0x8 |
-| `ai/aistate` | `func_00114BE8__3cAI` | 0x8 |
-| `ai/aistate` | `func_00114BF0__3cAI` | 0x8 |
-| `ai/aistate` | `func_00114BF8__3cAI` | 0x8 |
+| `ai/aistate` | `getAITick__3cAI` | 0x8 |
+| `ai/aistate` | `getAIStateName__3cAI` | 0x8 |
+| `ai/aistate` | `getAIState__3cAI` | 0x8 |
 | `ai/aiworld` | `_$_8cAIWorld` | 0x14 |
 | `ai/boarder` | `_$_13cAirPredictor` | 0x1c |
 | `ai/boarder` | `_$_14cAIUnknown5820` | 0x1c |
@@ -208,7 +208,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstates_character` | `func_0028E008` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E010` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E018` | 0x8 |
-| `fe/fe3dstates_character` | `func_0028E020__13cFE3DTextIconiff` | 0x8 |
+| `fe/fe3dstates_character` | `setIcon__13cFE3DTextIconiff` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E028` | 0x14 |
 | `fe/fe3dstates_character` | `func_0028E090` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E098` | 0x8 |
@@ -369,12 +369,12 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dwidgets` | `hasShadow__20cFE3DWSingleLineText` | 0x8 |
 | `fe/fe3dwidgets` | `setFont__20cFE3DWSingleLineTextP5cFont` | 0x8 |
 | `fe/fe3dwidgets` | `getFont__20cFE3DWSingleLineText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4CC0__10cFE3DWTextf` | 0x8 |
+| `fe/fe3dwidgets` | `setLineHeight__10cFE3DWTextf` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4CC8__10cFE3DWTextf` | 0xc |
-| `fe/fe3dwidgets` | `func_002B4CD8__10cFE3DWText` | 0xc |
+| `fe/fe3dwidgets` | `isEmpty__10cFE3DWText` | 0xc |
 | `fe/fe3dwidgets` | `func_002B4DE0__10cFE3DWTextb` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4DE8__10cFE3DWText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4EA0__10cFE3DWText` | 0x8 |
+| `fe/fe3dwidgets` | `getAlign__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `setShadow__10cFE3DWTextb` | 0xc |
 | `fe/fe3dwidgets` | `hasShadow__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `setFont__10cFE3DWTextP5cFont` | 0x8 |
@@ -587,15 +587,15 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/overlayman` | `getColumnWidth__C15cResultsOverlayi` | 0x2c |
 | `ui/overlayman` | `setColumnX__15cResultsOverlayif` | 0x18 |
 | `ui/overlayman` | `getColumnX__C15cResultsOverlayi` | 0x18 |
-| `ui/overlayman` | `func_001BFC10__15cResultsOverlayif` | 0x2c |
-| `ui/overlayman` | `func_001BFC40__C15cResultsOverlayi` | 0x2c |
+| `ui/overlayman` | `setRowHeight__15cResultsOverlayif` | 0x2c |
+| `ui/overlayman` | `getRowHeight__C15cResultsOverlayi` | 0x2c |
 | `ui/overlayman` | `isManagerActive__12cSaveOverlay` | 0x10 |
-| `ui/overlayman` | `func_001BFDF8__12cSaveOverlayi` | 0x8 |
+| `ui/overlayman` | `setTitleText__12cSaveOverlayi` | 0x8 |
 | `ui/overlayman` | `hasMessage__C16cBackdropOverlay` | 0xc |
 | `ui/overlayman` | `func_001C0018__C14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `getOverlayPicture__14cScreenOverlayi` | 0x1c |
-| `ui/overlayman` | `func_001C0040__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C0040__17cPopFinishOverlay` | 0x8 |
+| `ui/overlayman` | `isPerView__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `isPerView__17cPopFinishOverlay` | 0x8 |
 | `ui/overlayman` | `onHide__14cScreenOverlayi` | 0x8 |
 | `ui/overlayman` | `onShow__14cScreenOverlayi` | 0x8 |
 | `ui/overlayman` | `onShow__20cPopAsyncLoadOverlayi` | 0x8 |
@@ -603,10 +603,10 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/overlayman` | `renderFront__20cPopAsyncLoadOverlay` | 0x8 |
 | `ui/overlayman` | `renderBack__14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `isShown__C14cScreenOverlay` | 0xc |
-| `ui/overlayman` | `func_001C00E8__C14cScreenOverlay` | 0x1c |
-| `ui/overlayman` | `func_001C0108__C14cScreenOverlay` | 0x1c |
-| `ui/overlayman` | `func_001C0128__14cScreenOverlaybb` | 0xc |
-| `ui/overlayman` | `func_001C0138__14cScreenOverlayP10cPadDevice` | 0xc |
+| `ui/overlayman` | `pausesGame__C14cScreenOverlay` | 0x1c |
+| `ui/overlayman` | `blocksInput__C14cScreenOverlay` | 0x1c |
+| `ui/overlayman` | `setBlocking__14cScreenOverlaybb` | 0xc |
+| `ui/overlayman` | `setInputPad__14cScreenOverlayP10cPadDevice` | 0xc |
 | `ui/overlayman` | `restoreFlags__14cScreenOverlay` | 0xc |
 | `ui/overlayman` | `saveFlags__14cScreenOverlay` | 0xc |
 | `ui/overlayman` | `getHelpRaceOverlay__14cScreenOverlay` | 0x8 |
@@ -626,8 +626,8 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/overlayman` | `getPauseMenuOverlay__14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `getPauseMenuOverlay__17cPauseMenuOverlay` | 0x8 |
 | `ui/overlayman` | `getReplayOverlay__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001D3AE0__17cPauseMenuOverlay` | 0x8 |
-| `ui/overlayman` | `func_001D3AE0__19cRaceResultsOverlay` | 0x8 |
+| `ui/overlayman` | `callbackWriteFailed__17cPauseMenuOverlay` | 0x8 |
+| `ui/overlayman` | `callbackWriteFailed__19cRaceResultsOverlay` | 0x8 |
 | `ui/overlayman` | `callbackWriteStart__17cPauseMenuOverlay` | 0x8 |
 | `ui/overlayman` | `callbackWriteStart__19cRaceResultsOverlay` | 0x8 |
 | `ui/overlayman` | `getInput__12cSaveOverlay` | 0x20 |
@@ -636,11 +636,11 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/replayoverlay` | `func_001F0578__14cReplayOverlay` | 0x8 |
 | `ui/replayoverlay` | `func_001F0580__14cReplayOverlay` | 0x8 |
 | `ui/replayoverlay` | `func_001F0588__14cReplayOverlay` | 0x8 |
-| `ui/replayoverlay` | `func_001F0590__14cReplayOverlayi` | 0x8 |
+| `ui/replayoverlay` | `setNextOverlay__14cReplayOverlayi` | 0x8 |
 | `ui/replayoverlay` | `func_001F07D8__21cReplayControlOverlay` | 0x8 |
-| `ui/replayoverlay` | `func_001F07E0__21cReplayControlOverlay` | 0x8 |
+| `ui/replayoverlay` | `undim__21cReplayControlOverlay` | 0x8 |
 | `ui/replayoverlay` | `func_001F07E8__21cReplayControlOverlay` | 0xc |
-| `ui/replayoverlay` | `func_001F07F8__21cReplayControlOverlay` | 0xc |
+| `ui/replayoverlay` | `dim__21cReplayControlOverlay` | 0xc |
 | `ui/replayoverlay` | `func_001F0858` | 0x1c |
 | `ui/replayoverlay` | `func_001F08B8` | 0x14 |
 | `ui/uidef` | `__9cListNode` | 0x24 |
@@ -738,7 +738,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_0019B0D0` | `cUnknown337FE8::drawRotatedTexturedRect(float, float, float, float, float, float, float, float, float)` | 99.9% |
 | `_Unknown/tu_0019B0D0` | `cUnknown337FE8::drawRotatedRect(float, float, float, float, float)` | 99.9% |
 | `_Unknown/tu_0025EDF0` | `loadCourseScripts(cObjUnknown346488*, const char*)` | 99.9% |
-| `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00297178` | 99.9% |
+| `fe/fe3dstates_title` | `cFE3DStateDVDContent::createJukebox` | 99.9% |
 | `_Unknown/tu_001000B8` | `cSpinControl::update(tControlCmd const &)` | 99.9% |
 | `_Unknown/tu_0023B520` | `cAsyncBigFile::requestFile(char const *, int, int, int)` | 99.9% |
 | `render/ps2bezierman` | `cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan *)` | 99.9% |
@@ -752,9 +752,9 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `fe/fe3dstates_title` | `cFE3DStateUserName::onCreateScreen` | 99.8% |
 | `main/lessonman` | `cLessonMan::cLessonMan(cAsyncBdrLoad *, int)` | 99.7% |
 | `object/railmannode` | `cMeshAnimNode::render` | 99.7% |
-| `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00296870(int)` | 99.7% |
+| `fe/fe3dstates_title` | `cFE3DStateDVDContent::createRiderExtras(int)` | 99.7% |
 | `_Unknown/tu_00125088` | `cBoarder::checkRailBoardCollisions` | 99.7% |
-| `fe/fe3dstate` | `cFE3DState::func_00274000(cFE3DWidget *)` | 99.7% |
+| `fe/fe3dstate` | `cFE3DState::createList(cFE3DWidget *)` | 99.7% |
 | `main/memcard` | `cMCOverlayManager::ManagerLoadSaveUpdate` | 99.7% |
 | `fe/fe3dmenu` | `cFE3DMenu::unknownSlot36(t4Vector *, t4Vector *)` | 99.7% |
 | `_Unknown/tu_00102FB0` | `cPrewindControl::update(tControlCmd const &)` | 99.6% |
@@ -765,7 +765,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `render/fogman` | `cPS2FogVolume::unknownSlot3(t4Matrix const &, int, float)` | 99.5% |
 | `ui/hudoverlay` | `cHUDOverlay::updateOverlay` | 99.5% |
 | `_Unknown/tu_00115100` | `cRaceHandler::func_00115100(cAI &)` | 99.5% |
-| `main/loadmodules` | `c2PFELoad::func_0024BBD0` | 99.5% |
+| `main/loadmodules` | `c2PFELoad::setupTexts` | 99.5% |
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::onCreateScreen` | 99.5% |
 | `lib/spch/spchevnt` | `SPCH_Choose` | 99.5% |
 | `_Unknown/tu_002B71D0` | `CDeci2CopydataCommDriver::receivePacket(tDeci2Packet *)` | 99.5% |
@@ -775,7 +775,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_001537D0` | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | 99.3% |
 | `_Unknown/tu_002C2088` | `func_002C2088` | 99.3% |
 | `object/scriptnode` | `cScriptNode::runCommands` | 99.3% |
-| `sound/bxaudio` | `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | 99.3% |
+| `sound/bxaudio` | `RunBoardProgram(tAudioUnknown50 *, cBoarder *, int *, int *)` | 99.3% |
 | `_Unknown/tu_001FB4E0` | `drawPictureTiled(void *, float, float, float, float, int, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &)` | 99.3% |
 | `snd/cmn/spktplay` | `SNDPKTPLAYI_get(int, int, int *, int *)` | 99.3% |
 | `ai/boarder` | `cBoarder::resetToPath(float)` | 99.3% |
@@ -786,7 +786,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | 99.1% |
 | `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
-| `fe/fe3dstates_options` | `cFE3DStateOptions::func_002A36E8` | 99.1% |
+| `fe/fe3dstates_options` | `cFE3DStateOptions::createControllerPage` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |
 | `replay/replay` | `cReplay::load(char **)` | 99.0% |
 | `ai/boarderrender` | `cBoarderHandler::renderEffects` | 99.0% |
@@ -794,7 +794,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `object/railmannode` | `cTexFlipNode::cTexFlipNode(int, tInstanceRecord *, tMakeTexFlipData *)` | 99.0% |
 | `main/gamedata` | `tAIUnknownTable::resetOptions` | 98.9% |
 | `_Unknown/tu_0017E0F8` | `cGame::update` | 98.9% |
-| `fe/fe3dstates_character` | `cFE3DStateRiderProfile::func_00285230` | 98.9% |
+| `fe/fe3dstates_character` | `cFE3DStateRiderProfile::createBestsPage` | 98.9% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_00160B20(cBoarderSequence *)` | 98.9% |
 | `ui/overlayman` | `cSaveOverlay::drawQuestion(unsigned short const *, unsigned short const *, unsigned short const *, int)` | 98.9% |
 | `fe/fe3dwidgets` | `cFE3DWEntry::unknownSlot36(t4Vector *, t4Vector *)` | 98.8% |
@@ -814,23 +814,23 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_001F8C98` | `cUnknown1F8C98::func_001F9F38` | 98.5% |
 | `_Unknown/tu_002B79F8` | `cUnknown2B7A08::open` | 98.5% |
 | `_Unknown/tu_002307F0` | `cBXAudio::SayTrick(cBoarder *, tTrickNameDef const *, int)` | 98.4% |
-| `main/loadmodules` | `c1PFELoad::func_0024A188` | 98.4% |
+| `main/loadmodules` | `c1PFELoad::setupTexts` | 98.4% |
 | `_Unknown/tu_002BECA0` | `PATHI_calcwaitbeat(PATHFINDNODE *, PATHFINDNODE *, int *)` | 98.4% |
 | `ai/boarder` | `cBoarder::putAtPath(float, int)` | 98.4% |
-| `fe/fe3dstate` | `cFE3DState::func_002755E8(float)` | 98.4% |
+| `fe/fe3dstate` | `cFE3DState::resizePanel(float)` | 98.4% |
 | `_Unknown/tu_00168720` | `cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster *)` | 98.4% |
 | `ui/overlayman` | `cUnlockedOverlay::onShow(int)` | 98.4% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_init()` | 98.3% |
 | `ui/overlayman` | `cSelectNextVenueOverlay::renderFront` | 98.2% |
-| `_Unknown/tu_0017E0F8` | `func_00180B58(cGame*)` | 98.1% |
+| `_Unknown/tu_0017E0F8` | `restartRace(cGame*)` | 98.1% |
 | `main/gamedata` | `tAIUnknownTable::setupRace` | 98.1% |
-| `sound/bxaudio` | `cBXAudio::func_0021B828` | 98.1% |
+| `sound/bxaudio` | `cBXAudio::UpdateJumpFade` | 98.1% |
 | `fe/fe3dwidgets` | `cFE3DWNameEntry::unknownSlot28(tFE3DUnknown74 const *)` | 98.1% |
 | `_Unknown/tu_0025EDF0` | `loadCourse(cObjUnknown346488*, int)` | 98.0% |
 | `path/pathsys` | `cPath::func_00197478(t4vect const &, t4vect *, float *, tAIUnknown390 *)` | 98.0% |
 | `realcore/file/ps2/cdvd` | `CDVD_readstep` | 98.0% |
 | `ai/aiworld` | `cAIWorld::readFromReplayFrame(cBxReplayFrame *)` | 97.9% |
-| `sound/bxaudio` | `cBXAudio::func_00211098` | 97.9% |
+| `sound/bxaudio` | `cBXAudio::InGameLoad` | 97.9% |
 | `_Unknown/tu_001731F8` | `tCamTarget::update(int)` | 97.9% |
 | `_Unknown/tu_0013D6C0` | `cRollerNode::cRollerNode(int, tInstanceRecord *, cBoarder *, tCollideInfo const *, tScriptPose const *, tMakeRollerData *)` | 97.8% |
 | `snd/cmn/sst` | `SNDSTRMI_framescallback` | 97.8% |
@@ -875,9 +875,9 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `lib/spch/spchbank` | `iSPCHBank_GetSampleTimeInQueue` | 96.6% |
 | `_Unknown/tu_002C3730` | `HUFF_decompress(const void*, void*, int)` | 96.4% |
 | `snd/ps2/dtsencoder` | `DTSENC_window4` | 96.4% |
-| `fe/fe3dstates_options` | `cFE3DStateOptions::func_0029EE30` | 96.4% |
+| `fe/fe3dstates_options` | `cFE3DStateOptions::restoreGameSettings` | 96.4% |
 | `main/loadscreens` | `cStartScreen::drawButtons(int, int)` | 96.3% |
-| `fe/fe3dstate` | `cFE3DState::func_002720F8(int, int, int)` | 96.3% |
+| `fe/fe3dstate` | `cFE3DState::createFrame(int, int, int)` | 96.3% |
 | `util/menu` | `cStringMenuItem::input` | 96.2% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_00161118(cBoarderSequence *, float)` | 96.2% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |

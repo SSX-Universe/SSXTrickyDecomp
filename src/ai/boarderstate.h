@@ -204,7 +204,7 @@ public:
     // Descriptive name: The rider's position.
     /* 0x130 */ t4Vector Position; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
     /* 0x140 */ t4Vector Velocity;
-    /* 0x150 */ float DigForce; // read by the audio (func_0021A6F0)
+    /* 0x150 */ float DigForce; // read by the audio (GetDigForce)
     /* 0x154 */ float Unknown164;
     /* 0x158 */ float Unknown168;
     /* 0x15C */ int Unknown16C;
@@ -234,7 +234,7 @@ public:
     /* 0x1E0 */ tBoarderValue Unknown1F0;
     /* 0x1EC */ tBoarderValue Brake;
     /* 0x1F8 */ tBoarderValue Unknown208;
-    /* 0x204 */ tBoarderValue Lean; // X is scaled by 127 for audio (func_0021A710)
+    /* 0x204 */ tBoarderValue Lean; // X is scaled by 127 for audio (GetLeanAmount)
     /* 0x210 */ tBoarderValue Unknown220;
     /* 0x21C */ tBoarderValue Unknown22C;
     /* 0x228 */ tBoarderValue Unknown238;
@@ -265,7 +265,7 @@ public:
     /* 0x2FC */ float Unknown30C;
     /* 0x300 */ int Unknown310;
     /* 0x304 */ char Unknown314[0xC];
-    /* 0x310 */ t4Vector SlipDir; // dotted with Unknown150 by the audio (func_0021A6A8)
+    /* 0x310 */ t4Vector SlipDir; // dotted with Unknown150 by the audio (GetSlipSpeed)
     /* 0x320 */ t4Vector DigDir;
     /* 0x330 */ float Unknown340;
     /* 0x334 */ float PathParam;

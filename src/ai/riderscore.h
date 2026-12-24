@@ -29,7 +29,7 @@ public:
     float getUnknown08() const { return Unknown08; }
     int getUnknown40() const { return Unknown40; }
     // Descriptive name. Every read of it from outside the class uses this: the audio's three (func_00215370,
-    // func_002174F8 and func_0021B828, which needs it), func_00235170 and the rider's update. SSX 3's class has such
+    // Lift and UpdateJumpFade, which needs it), SayJumpRemark and the rider's update. SSX 3's class has such
     // getters for its air times (getCurrentAirTime, a PSP name).
     float getUnknown44() const { return Unknown44; }
     void reset();
@@ -45,9 +45,9 @@ public:
     /* 0x20 */ t4Vector Unknown20; // his velocity then; compared with where he faces
     /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (getAirTurn)
     /* 0x40 */ int Unknown40;      // a type
-    /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
+    /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (Lift)
     /* 0x48 */ float Unknown48;
-    /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (func_0021B828)
+    /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (UpdateJumpFade)
     /* 0x50 */ float Unknown50;
     /* 0x54 */ char Unknown54[0xC];
     /* 0x60 */ cBoarder* Unknown60; // the rider

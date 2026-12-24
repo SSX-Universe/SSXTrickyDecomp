@@ -75,10 +75,10 @@ void cFE3DIcon::setIcon(float x, float y, int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADE40__9cFE3DIconiiff);
+INCLUDE_ASM("fe/fe3dwidgets", showPulsing__9cFE3DIconiiff);
 #ifdef SKIP_ASM
 // Shows an icon at a size and starts its colour pulsing.
-void cFE3DIcon::func_002ADE40(int icon, int duration, float x, float y)
+void cFE3DIcon::showPulsing(int icon, int duration, float x, float y)
 {
     unknownSlot38(t4Vector(x, y, 0, 0));
     Unknown110 = icon;
@@ -94,7 +94,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF18__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF18()
 {
-    func_002ADE40(3, 0xF, 18.0f, 18.0f);
+    showPulsing(3, 0xF, 18.0f, 18.0f);
 }
 #endif
 
@@ -102,7 +102,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF30__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF30()
 {
-    func_002ADE40(4, 0xF, 18.0f, 18.0f);
+    showPulsing(4, 0xF, 18.0f, 18.0f);
 }
 #endif
 
@@ -110,7 +110,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF48__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF48()
 {
-    func_002ADE40(3, 0xF, 18.0f, 18.0f);
+    showPulsing(3, 0xF, 18.0f, 18.0f);
     Unknown114 = 0x11;
 }
 #endif
@@ -119,7 +119,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF88__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF88()
 {
-    func_002ADE40(3, 0xF, 18.0f, 18.0f);
+    showPulsing(3, 0xF, 18.0f, 18.0f);
     Unknown114 = 0x10;
 }
 #endif
@@ -141,9 +141,9 @@ void cFE3DTiledIcon::renderText()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE098__11cFE3DWEntryii);
+INCLUDE_ASM("fe/fe3dwidgets", setLeftIcon__11cFE3DWEntryii);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002AE098(int icon, int text)
+void cFE3DWEntry::setLeftIcon(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown110);
     float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
@@ -171,9 +171,9 @@ void cFE3DWEntry::func_002AE098(int icon, int text)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE230__11cFE3DWEntryii);
+INCLUDE_ASM("fe/fe3dwidgets", setRightIcon__11cFE3DWEntryii);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002AE230(int icon, int text)
+void cFE3DWEntry::setRightIcon(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown114);
     float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
@@ -1006,7 +1006,7 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
             }
         }
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown120[0]);
         }
         return 1;
     }
@@ -1025,7 +1025,7 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
             }
         }
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown120[0]);
         }
         return 1;
     }
@@ -1046,7 +1046,7 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
             }
         }
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown120[0]);
         }
         return 1;
     }
@@ -1063,21 +1063,21 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
             }
         }
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown120[0]);
         }
         return 1;
     }
     if (isSelectKey(message)) {
         Unknown0EC->onSelect(this);
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[1]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown120[1]);
         }
         return 1;
     }
     if (isBackKey(message)) {
         Unknown0EC->onBack(this);
         if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[2]);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown120[2]);
         }
         return 1;
     }
@@ -1096,7 +1096,7 @@ cFE3DWText::cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
 {
     Unknown12C.setFont(Unknown110);
     cFE3DWText::unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
-    func_002B4E60(1);
+    setAlign(1);
     Unknown11C = false;
 }
 #endif
@@ -1439,10 +1439,10 @@ void cFE3DWColouredText::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1A68__18cFE3DWColouredText);
+INCLUDE_ASM("fe/fe3dwidgets", findFirstSpace__18cFE3DWColouredText);
 #ifdef SKIP_ASM
 // Sets Unknown140 to the index of the first space in the text, or -1.
-void cFE3DWColouredText::func_002B1A68()
+void cFE3DWColouredText::findFirstSpace()
 {
     Unknown140 = -1;
     if (isEmpty()) {
@@ -2068,11 +2068,11 @@ INCLUDE_ASM("fe/fe3dwidgets", __tf20cFE3DWSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", isText__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC0__10cFE3DWTextf);
+INCLUDE_ASM("fe/fe3dwidgets", setLineHeight__10cFE3DWTextf);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC8__10cFE3DWTextf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4CD8__10cFE3DWText);
+INCLUDE_ASM("fe/fe3dwidgets", isEmpty__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__10cFE3DWTextRC8t4Vector);
 
@@ -2086,9 +2086,9 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC6tVec4F);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4E60__10cFE3DWTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setAlign__10cFE3DWTexti);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4EA0__10cFE3DWText);
+INCLUDE_ASM("fe/fe3dwidgets", getAlign__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", setShadow__10cFE3DWTextb);
 

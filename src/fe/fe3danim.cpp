@@ -806,9 +806,9 @@ void cFE3DCameraCombined::func_0026B9F0(char index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026BB38__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", moveForBoard__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::func_0026BB38(int flag)
+void cFE3DCameraCombined::moveForBoard(int flag)
 {
     if (flag == 0) {
         switch (Unknown184) {
@@ -892,9 +892,9 @@ void cFE3DCameraCombined::func_0026BB38(int flag)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026BCB8__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", moveForBody__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::func_0026BCB8(int flag)
+void cFE3DCameraCombined::moveForBody(int flag)
 {
     if (flag == 0) {
         switch (Unknown184) {
@@ -978,9 +978,9 @@ void cFE3DCameraCombined::func_0026BCB8(int flag)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026BE38__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", goToPlace__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-int cFE3DCameraCombined::func_0026BE38(int value)
+int cFE3DCameraCombined::goToPlace(int value)
 {
     if (Unknown180 == value) {
         return 0;

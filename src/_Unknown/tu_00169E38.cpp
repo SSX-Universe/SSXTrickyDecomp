@@ -547,10 +547,10 @@ cUnknown169E38::~cUnknown169E38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016A998__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", toggleCharacterCheat__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 // Flips the flag at index and clears the others.
-void tAIUnknownTable::func_0016A998(int index)
+void tAIUnknownTable::toggleCharacterCheat(int index)
 {
     gCheatCharacters[index] ^= 1;
     for (int i = 0; i < 1; i++) {
@@ -901,10 +901,10 @@ const unsigned short* tAIUnknownTable::func_0016B588(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B650__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", getTrackNameId__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 // Three text ids and two factors of a course (unnamed).
-int tAIUnknownTable::func_0016B650(int course)
+int tAIUnknownTable::getTrackNameId(int course)
 {
     switch (course) {
     case 0:

@@ -33,7 +33,7 @@ cFE3DCharacter::cFE3DCharacter(int value)
     loader.createTextures(Unknown0AC, 0);
     Unknown154 = 0;
     Unknown150 = 1.0f;
-    func_002670E8();
+    updateLights();
 }
 #endif
 
@@ -52,12 +52,12 @@ cFE3DCharacter::~cFE3DCharacter()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00266190__14cFE3DCharacteri);
+INCLUDE_ASM("fe/fe3dcharacter", applyLooks__14cFE3DCharacteri);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_00266190(int value)
+void cFE3DCharacter::applyLooks(int value)
 {
     D_0032B390.setBoard(value, Unknown158);
-    D_0032B390.func_00164DF8(value, Unknown159);
+    D_0032B390.setBody(value, Unknown159);
 }
 #endif
 
@@ -78,10 +78,10 @@ void cFE3DCharacter::func_002661F0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00266208__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", fillEntry__14cFE3DCharacter);
 #ifdef SKIP_ASM
 // Fills in what the boarder is loaded with from the rider and the looks.
-void cFE3DCharacter::func_00266208()
+void cFE3DCharacter::fillEntry()
 {
     const tBoardInfo* board = &gBoardInfo[Unknown0B0][Unknown158];
     Unknown0A8->Unknown40 = static_cast<tEntryValue>(0);
@@ -99,11 +99,11 @@ void cFE3DCharacter::func_00266208()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00266320__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", startLoad__14cFE3DCharacter);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_00266320()
+void cFE3DCharacter::startLoad()
 {
-    func_00266208();
+    fillEntry();
     tUnknown201A98 flags;
     flags.func_00201A38();
     Unknown0AC->setEntry(Unknown0B0, Unknown0A8);
@@ -114,9 +114,9 @@ void cFE3DCharacter::func_00266320()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00266390__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", cancelLoad__14cFE3DCharacter);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_00266390()
+void cFE3DCharacter::cancelLoad()
 {
     Unknown0AC->func_00116A18(1);
     if (Unknown0B4 >= 0) {
@@ -275,7 +275,7 @@ void cFE3DCharacter::update()
             flags.func_00201AD8();
             flags.Unknown10 = Unknown15C;
             flags.Unknown11 = Unknown160;
-            func_00266208();
+            fillEntry();
             Unknown0AC->setEntry(Unknown0B0, Unknown0A8);
             Unknown0B4 = cAppMan::TheAppMan->Unknown734->Unknown18->startLoad(Unknown0AC, 1, flags);
             Unknown15C = 0;
@@ -324,28 +324,28 @@ void cFE3DCharacter::update()
         Unknown0AC->Unknown46C0.updateAnimation(1.0f);
         Unknown0AC->Unknown46C0.expireAnimation();
     }
-    func_002670E8();
+    updateLights();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002670A0__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", createTextures__14cFE3DCharacter);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_002670A0()
+void cFE3DCharacter::createTextures()
 {
     cBdrLoad loader;
     loader.createTextures(Unknown0AC, 0);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002670E0__14cFE3DCharacteri);
+INCLUDE_ASM("fe/fe3dcharacter", setBright__14cFE3DCharacteri);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_002670E0(int value)
+void cFE3DCharacter::setBright(int value)
 {
     Unknown154 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002670E8__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", updateLights__14cFE3DCharacter);
 #ifdef SKIP_ASM
 // Descriptive name: the helper is inlined at both of its calls below.
 inline float clampBlend(float value, float low, float high)
@@ -360,7 +360,7 @@ inline float clampBlend(float value, float low, float high)
 }
 
 // Moves the blend between the two light rigs and works out the lights' directions when it has changed.
-void cFE3DCharacter::func_002670E8()
+void cFE3DCharacter::updateLights()
 {
     tFE3DCharacterLights bright;
     tFE3DCharacterLights plain;
@@ -378,12 +378,12 @@ void cFE3DCharacter::func_002670E8()
     }
     if (changed) {
         if (Unknown150 == 0.0f) {
-            func_002673F8(&Lights);
+            getPlainLights(&Lights);
         } else if (Unknown150 == 1.0f) {
-            func_00267508(&Lights);
+            getBrightLights(&Lights);
         } else {
-            func_00267508(&bright);
-            func_002673F8(&plain);
+            getBrightLights(&bright);
+            getPlainLights(&plain);
             blendLights(&Lights, &bright, &plain, Unknown150);
         }
         for (int i = 0; i < 3; i++) {
@@ -401,9 +401,9 @@ void cFE3DCharacter::func_002670E8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002673F8__14cFE3DCharacterP20tFE3DCharacterLights);
+INCLUDE_ASM("fe/fe3dcharacter", getPlainLights__14cFE3DCharacterP20tFE3DCharacterLights);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_002673F8(tFE3DCharacterLights* lights)
+void cFE3DCharacter::getPlainLights(tFE3DCharacterLights* lights)
 {
     lights->Ambient = tVec4F(1.0f, 0.25f, 0.25f, 0.25f);
     lights->Colors[0] = tVec4F(0.0f, 1.25f, 1.25f, 1.25f);
@@ -418,9 +418,9 @@ void cFE3DCharacter::func_002673F8(tFE3DCharacterLights* lights)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267508__14cFE3DCharacterP20tFE3DCharacterLights);
+INCLUDE_ASM("fe/fe3dcharacter", getBrightLights__14cFE3DCharacterP20tFE3DCharacterLights);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_00267508(tFE3DCharacterLights* lights)
+void cFE3DCharacter::getBrightLights(tFE3DCharacterLights* lights)
 {
     lights->Ambient = tVec4F(1.0f, 0.1f, 0.1f, 0.1f);
     lights->Colors[0] = tVec4F(0.0f, 10.0f, 10.0f, 10.0f);
@@ -455,74 +455,74 @@ void cFE3DCharacter::blendLights(tFE3DCharacterLights* out, const tFE3DCharacter
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267858__14cFE3DCharacterccc);
+INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-int cFE3DCharacter::func_00267858(char first, char id, char bit)
+int cFE3DCharacter::isBodyBlocked(char first, char id, char bit)
 {
     int result = 0;
-    if ((bit == D_0032B390.func_00164DC0(id) && Unknown0B0 == D_0032B390.getRiderId(id)) || !D_0032B390.func_00163D98(first, bit)) {
+    if ((bit == D_0032B390.getBody(id) && Unknown0B0 == D_0032B390.getRiderId(id)) || !D_0032B390.hasBody(first, bit)) {
         result = 1;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267910__14cFE3DCharacterccc);
+INCLUDE_ASM("fe/fe3dcharacter", isSameBody__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-int cFE3DCharacter::func_00267910(char first, char id, char bit)
+int cFE3DCharacter::isSameBody(char first, char id, char bit)
 {
     int result = 0;
-    if (bit == D_0032B390.func_00164DC0(id)) {
+    if (bit == D_0032B390.getBody(id)) {
         result = Unknown0B0 == D_0032B390.getRiderId(id);
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_002679A0__14cFE3DCharacterccc);
+INCLUDE_ASM("fe/fe3dcharacter", findFreeBody__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-char cFE3DCharacter::func_002679A0(char player, char bit, char step)
+char cFE3DCharacter::findFreeBody(char player, char bit, char step)
 {
     char result = bit;
-    char first = *D_0032B390.func_00164318(player);
+    char first = *D_0032B390.getSlotIdPointer(player);
     if (player > 0) {
         int taken = 0;
         for (char i = 0; i < player; i++) {
-            if (Unknown0B0 == D_0032B390.getRiderId(*D_0032B390.func_00164318(i))) {
+            if (Unknown0B0 == D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(i))) {
                 taken = 1;
             }
         }
         if (taken) {
             result = 0;
             for (char j = 0; j < player; j++) {
-                if (func_00267910(first, *D_0032B390.func_00164318(j), 0)) {
+                if (isSameBody(first, *D_0032B390.getSlotIdPointer(j), 0)) {
                     result = (step + 7) % 7;
                     break;
                 }
             }
         }
-    } else if (!D_0032B390.func_00163D98(first, bit)) {
+    } else if (!D_0032B390.hasBody(first, bit)) {
         result = 0;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267B18__14cFE3DCharacterc);
+INCLUDE_ASM("fe/fe3dcharacter", takeLooks__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::func_00267B18(char value)
+void cFE3DCharacter::takeLooks(char value)
 {
-    char id = *D_0032B390.func_00164318(value);
+    char id = *D_0032B390.getSlotIdPointer(value);
     char first = 0;
     char second = 0;
     if (Unknown0B0 == D_0032B390.getRiderId(id)) {
         first = D_0032B390.getBoard(id);
-        second = D_0032B390.func_00164DC0(id);
+        second = D_0032B390.getBody(id);
     }
     if (!D_0032B390.hasBoard(id, first)) {
         first = 0;
     }
-    second = func_002679A0(value, D_0032B390.func_00163D98(id, second) ? second : 0, 1);
+    second = findFreeBody(value, D_0032B390.hasBody(id, second) ? second : 0, 1);
     setBoard(first);
     setBody(second);
 }
@@ -550,27 +550,27 @@ void cFE3DCharacter::setBody(char value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267C70__14cFE3DCharacteric);
+INCLUDE_ASM("fe/fe3dcharacter", hasBoard__14cFE3DCharacteric);
 #ifdef SKIP_ASM
-int cFE3DCharacter::func_00267C70(int player, char bit)
+int cFE3DCharacter::hasBoard(int player, char bit)
 {
-    return D_0032B390.hasBoard(*D_0032B390.func_00164318(player), bit);
+    return D_0032B390.hasBoard(*D_0032B390.getSlotIdPointer(player), bit);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267CC0__14cFE3DCharacteric);
+INCLUDE_ASM("fe/fe3dcharacter", canUseBody__14cFE3DCharacteric);
 #ifdef SKIP_ASM
-int cFE3DCharacter::func_00267CC0(int player, char bit)
+int cFE3DCharacter::canUseBody(int player, char bit)
 {
-    char first = *D_0032B390.func_00164318(player);
+    char first = *D_0032B390.getSlotIdPointer(player);
     if (player > 0) {
         for (char i = 0; i < player; i++) {
-            if (func_00267858(first, *D_0032B390.func_00164318(i), bit)) {
+            if (isBodyBlocked(first, *D_0032B390.getSlotIdPointer(i), bit)) {
                 return 0;
             }
         }
     }
-    return D_0032B390.func_00163D98(first, bit);
+    return D_0032B390.hasBody(first, bit);
 }
 #endif
 

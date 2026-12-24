@@ -33,7 +33,7 @@ public:
     virtual void func_00122D90(int value)
     {
         if (Unknown87C) {
-            Unknown87C->func_00193370(value);
+            Unknown87C->begin(value);
         }
     }
     virtual void func_00122D88(float value)
@@ -57,13 +57,13 @@ public:
     virtual void func_00122D70()
     {
         if (Unknown87C) {
-            Unknown87C->func_00193448();
+            Unknown87C->end();
         }
     }
     virtual void func_00122D68()
     {
         if (Unknown87C) {
-            Unknown87C->func_001932E8();
+            Unknown87C->reset();
         }
     }
     bool func_00153558(int index)

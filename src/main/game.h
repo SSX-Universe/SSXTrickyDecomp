@@ -178,7 +178,8 @@ public:
     virtual int unknownSlot2();
     virtual int unknownSlot3() { return Unknown0C; }
     int func_00181DD8() { return Unknown10; }
-    void func_00181DD0(bool value) { Unknown48 = value; }
+    // Descriptive name: sets the flag that isPaused tests first.
+    void setPaused(bool value) { Unknown48 = value; }
     int func_00181DC8() { return Unknown74; }
     float func_00181DC0() { return Unknown78; }
     int func_00181DB8() { return Unknown68; }
@@ -196,36 +197,38 @@ public:
     // A view by its index and the view being drawn. Most of retail's uses add the index to the object before the array's
     // offset, which this gives and Views[index] written in place doesn't; the game's own createViews and resetViews
     // only match with Views[index].
-    tGameView* func_00181D40(int index) { return &Views[index]; }
-    tGameView* func_00181D28() { return &Views[CurrentView]; }
+    // Descriptive name: returns a view by its index.
+    tGameView* getView(int index) { return &Views[index]; }
+    // Descriptive name: returns the view being drawn.
+    tGameView* getCurrentView() { return &Views[CurrentView]; }
     // Descriptive name: the rider of the view being drawn.
-    cBoarder* getViewRider() { return func_00181D28()->Unknown14; }
+    cBoarder* getViewRider() { return getCurrentView()->Unknown14; }
     // Descriptive name: the rider of a view.
-    cBoarder* getViewRider(int index) { return func_00181D40(index)->Unknown14; }
+    cBoarder* getViewRider(int index) { return getView(index)->Unknown14; }
     int getCurrentRenderViewNum() { return CurrentView; }
     void func_00181CF0(bool value) { Unknown29C = value; }
-    cAIUnknownView* func_00181CE0(int index) { return &func_00181D40(index)->View; }
-    cAIUnknownView* func_00181CC8() { return &func_00181D28()->View; }
-    float func_00181CB0() { return func_00181D28()->View.Unknown54; }
-    float func_00181C98() { return func_00181D28()->View.Unknown58; }
-    void func_00181C80(float value) { func_00181D28()->View.Unknown58 = value; }
-    float func_00181C70(int index) { return func_00181D40(index)->View.Unknown50; }
-    float func_00181C58() { return func_00181D28()->View.Unknown50; }
+    cAIUnknownView* func_00181CE0(int index) { return &getView(index)->View; }
+    cAIUnknownView* func_00181CC8() { return &getCurrentView()->View; }
+    float func_00181CB0() { return getCurrentView()->View.Unknown54; }
+    float func_00181C98() { return getCurrentView()->View.Unknown58; }
+    void func_00181C80(float value) { getCurrentView()->View.Unknown58 = value; }
+    float func_00181C70(int index) { return getView(index)->View.Unknown50; }
+    float func_00181C58() { return getCurrentView()->View.Unknown50; }
     // Descriptive name: the camera of a view.
-    cBxCamera* getViewCamera(int index) { return func_00181D40(index)->Unknown10; }
+    cBxCamera* getViewCamera(int index) { return getView(index)->Unknown10; }
     // Descriptive name: the camera of the view being drawn.
-    cBxCamera* getViewCamera() { return func_00181D28()->Unknown10; }
-    t4Matrix* func_00181C20(int index) { return &func_00181D40(index)->View.Matrix; }
+    cBxCamera* getViewCamera() { return getCurrentView()->Unknown10; }
+    t4Matrix* func_00181C20(int index) { return &getView(index)->View.Matrix; }
     // Descriptive name: the matrix of the view being drawn.
-    t4Matrix* getViewMatrix() { return &func_00181D28()->View.Matrix; }
+    t4Matrix* getViewMatrix() { return &getCurrentView()->View.Matrix; }
     // Descriptive name: a point through the matrix of a view.
     t3Vector toView(const t3Vector& point, int index)
     {
-        t4Vector result = func_00181D40(index)->View.Matrix * t4Vector(point, 1.0f);
+        t4Vector result = getView(index)->View.Matrix * t4Vector(point, 1.0f);
         return reinterpret_cast<t3Vector&>(result);
     }
     // Descriptive name: the matrix of a view.
-    t4Matrix* getViewMatrix(int index) { return &func_00181D40(index)->View.Matrix; }
+    t4Matrix* getViewMatrix(int index) { return &getView(index)->View.Matrix; }
     // Descriptive name: the camera control of the game.
     cCamControl* getCamControl() { return CamControl; }
     virtual void gainFocus();
@@ -233,7 +236,8 @@ public:
     virtual int unknownSlot6();
     // Descriptive name: starts the race again.
     void restart();
-    bool func_0017F1F0(int id); // whether the rider with this id is the one to follow
+    // Descriptive name: whether the rider with this id is the one to follow.
+    bool isFocusRider(int id); // whether the rider with this id is the one to follow
     // Descriptive name: makes the views with their cameras, one for each player of up to two.
     void createViews(); // makes the cameras
     // Descriptive name: deletes the views' cameras.
@@ -250,10 +254,13 @@ public:
     // Descriptive name: whether the game stands still: paused, in the debug menu, in a replay that stops the riders or
     // by an overlay.
     bool isPaused();
-    bool func_0017F0F8();
+    // Descriptive name: whether the game is paused or a menu is open.
+    bool isPausedOrInMenu();
     void func_0017F168(int value);
-    void func_0017F1A0(bool value);
-    bool func_0017F190();
+    // Descriptive name: sets how the screen is divided for two players.
+    void setSplitMode(bool value);
+    // Descriptive name: returns how the screen is divided for two players.
+    bool getSplitMode();
     // Descriptive name: makes the camera of every view start anew instead of moving smoothly.
     void restartCameras();
     // Descriptive name: fills in each view's place, matrix and field of view from its camera.

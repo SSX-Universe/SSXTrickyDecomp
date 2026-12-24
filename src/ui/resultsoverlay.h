@@ -93,7 +93,8 @@ public:
     void setRowLayout(float x, float spacing);
     // Descriptive name: Draws the backdrop and the header of the results table.
     void drawHeader(float x);
-    void func_001AB028();
+    // Descriptive name: draws the line between the two columns of the results.
+    void drawColumnDivider();
     // Descriptive name: Draws the overlay's front layer.
     virtual void renderFront();
     // Descriptive name: Empties the results table.
@@ -114,8 +115,10 @@ public:
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ bool Unknown50;
     // Inline members, declared in the reverse of their retail address order.
-    float func_001BFC40(int index) const { return gResultsRowPositions[index + 1] - gResultsRowPositions[index]; }
-    void func_001BFC10(int index, float delta) { gResultsRowPositions[index + 1] = gResultsRowPositions[index] + delta; }
+    // Descriptive name: returns the height of a row of the results.
+    float getRowHeight(int index) const { return gResultsRowPositions[index + 1] - gResultsRowPositions[index]; }
+    // Descriptive name: sets the height of a row of the results, by the place of the next one.
+    void setRowHeight(int index, float delta) { gResultsRowPositions[index + 1] = gResultsRowPositions[index] + delta; }
     // Descriptive name: Returns the x position of a column.
     float getColumnX(int index) const { return gResultsColumnPositions[index]; }
     // Descriptive name: Sets the x position of a column.
@@ -206,7 +209,8 @@ public:
     virtual void callbackWriteStart() { SettingsWriteStart(); }
     virtual int callbackWriteUpdate(int remaining) { return 0; }
     virtual void callbackWriteEnd() {}
-    virtual void func_001D3AE0() {}
+    // Descriptive name: called when a write failed; the replay overlay frees its buffers.
+    virtual void callbackWriteFailed() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
     virtual void onShow(int arg);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
@@ -226,7 +230,8 @@ public:
     void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
     void func_001B16F0();
     void func_001B1AA8();
-    void func_001B1BA8();
+    // Descriptive name: sets the text for the medal the rider has now against the one before the race.
+    void setMedalText();
 
     /* 0x00 */ // pointers to the virtual bases cResultsOverlay and cSaveOverlay
     /* 0x08 */ int Unknown08;
@@ -270,7 +275,7 @@ struct tHiScoreRecord {
 extern tHiScoreRecord gBeatenRecords[];
 
 // Descriptive name: The frame of the results screen's animation, 0 to 30.
-extern float gResultsAnimFrame; // a counter from 0 to 30 for the animation of func_001A91C8
+extern float gResultsAnimFrame; // a counter from 0 to 30 for the animation of drawChangeBar
 // Descriptive name: The width of a character's cell in the name entry.
 extern float kNameEntryCellWidth; // the width of a character's cell
 // Descriptive name: The height of a character's cell in the name entry.
@@ -293,7 +298,8 @@ public:
     virtual void renderFront();
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
-    int func_001B81B8();
+    // Descriptive name: shows the next of the new records.
+    int showNextRecord();
 
     /* 0x054 */ float Unknown054;
     // Descriptive name: The row of the selected character.
@@ -380,7 +386,8 @@ public:
     virtual void renderFront();
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
-    void func_001B5BF8(int kind, int slot); // adds a line for what the player of the slot unlocked
+    // Descriptive name: adds a line for what a player has unlocked.
+    void addUnlockLine(int kind, int slot); // adds a line for what the player of the slot unlocked
 
     // Descriptive name: How many of each kind each player slot unlocked.
     /* 0x054 */ int UnlockCounts[4][10]; // per player slot: how many of each kind were unlocked

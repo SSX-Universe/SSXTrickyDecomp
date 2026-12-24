@@ -29,7 +29,7 @@ enum eAudioUnknown3844 {
     AUDIO_UNKNOWN3844_1
 };
 
-// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by func_0021AE90, which sets
+// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by RunBoardProgram, which sets
 // a rider's sound volume and pitch from it.
 struct tAudioUnknown50 {
     tAudioUnknown50() : Unknown00(0), Unknown44(0), Unknown48(0) {}
@@ -37,7 +37,7 @@ struct tAudioUnknown50 {
     void Free() { delete Unknown00; Unknown00 = 0; }
 
     /* 0x00 */ unsigned char* Unknown00; // the program's bytes ("BoardProg" is the allocation tag)
-    /* 0x04 */ int Unknown04[16]; // the stack of func_0021AE90, which runs it
+    /* 0x04 */ int Unknown04[16]; // the stack of RunBoardProgram, which runs it
     /* 0x44 */ int Unknown44; // the place in the program: its length once compiled
     /* 0x48 */ int Unknown48; // the stack's depth
     /* 0x4C */ int Unknown4C; // the value being worked on
@@ -55,7 +55,8 @@ class cBXAudio : public cController {
 public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
     ~cBXAudio();
-    void func_0021E6E0(int value) { Unknown7DD0 = value; }
+    // Descriptive name: sets the flag without which PlayScriptEvent does nothing.
+    void EnableScriptEvents(int value) { Unknown7DD0 = value; }
     // Slot 1 of cSoundSys, kept in the primary vtable: sets the mode, remembers it when it was applied.
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual unsigned int SndRand() { return BXrand(); }
@@ -86,7 +87,8 @@ public:
     // Steps the duck level towards its target and applies it to the ducked controls (SSX 3's name).
     void UpdateDuck();
     // Sounds a rider causes (the rider is the one the sound is for).
-    void func_002336B8(cBoarder* rider, cBoarder* opponent);
+    // Descriptive name: has the announcer say that a rider got angry at the player.
+    void SayRiderAngry(cBoarder* rider, cBoarder* opponent);
     // Descriptive name: Sends the announcer's speech event for a player using the turbo.
     void SayTurboUse(cBoarder* rider);
     // Each picks one of three sounds by how big the value is (the first by 3 and 5, the second by 5 and 10).
@@ -96,7 +98,8 @@ public:
     // Its callback (SSX 3's name): turns the world triggers on.
     int HandleDelayMonitorTriggers(cMonitorInstance* Inst);
     // Plays a sound three times, at 250, 500 and 750 ms.
-    void func_002190F0();
+    // Descriptive name: plays a sound three times, at 250, 500 and 750 ms, when a trick goal is done.
+    void PlayTrickGoalSound();
     void func_0021C610(cBoarder* rider);
     void func_002337C8(cBoarder* rider);
     virtual void Unknown_2(); // empty
@@ -105,9 +108,11 @@ public:
     void func_0021C0A0(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
     void func_0021C348(int* event); // starts func_0021C370 after a second for the event whose number event holds
     void func_0021E528(cBoarder* rider);
-    void func_0021D610(int mode, float value);
-    void func_00219D70(float value);
-    void func_00219FC0(float value);
+    void DuckToStream(int mode, float value);
+    // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
+    void PlayMultiplierSound(float value);
+    // Descriptive name: plays the sound for a time bonus, higher for 5 and for 10 seconds.
+    void PlayTimeBonusSound(float value);
     // Monitor callbacks (SSX 3's names, in the order StopAllRiderSounds passes them).
     void HandleChatter(cBankMonitorInstance* Inst, float Time);
     void HandleGlide(cBankMonitorInstance* Inst, float Time);
@@ -135,11 +140,12 @@ public:
     void func_0021DFE8();
     void func_0021E248();
     void func_0021DCE0(cBoarder* rider);
-    void func_00211960();
+    void InGameDeInit();
     void func_0020EE58(int a, float b); // unnamed
     // Descriptive name: Loads the song names of the jukebox.
     void LoadJukeboxNames(const char* path);
-    void func_0021C510(const char* path);
+    // Descriptive name: reads the names of the banks that LoadAmbienceBank loads.
+    void LoadAmbienceNames(const char* path);
     // Descriptive name: Plays a song in the jukebox.
     void PlayJukeboxSong(int index);
     void func_00218E20(cBoarder* rider);
@@ -149,27 +155,35 @@ public:
     // Descriptive name: Returns the sound bank with this name.
     int FindBank(char* name);
     // Loads the name'd bank 6 in the background: 1 once it is there, else -1.
-    int func_0021A548(int index);
+    // Descriptive name: loads the bank with this index in the background: 1 once it is there, else -1.
+    int LoadAmbienceBank(int index);
     // Descriptive name: Starts the jukebox.
     void StartJukebox();
     void func_0021C9A8();
-    void func_0021E4F0();
-    void func_00211B18();
-    void func_002151C8();
+    // Descriptive name: drops the music stream's requests and pauses the sound.
+    void PauseMusicAndSounds();
+    void InGamePurge();
+    // Descriptive name: closes the ambience stream and frees its buffer.
+    void StopAmbience();
     // Descriptive name: Stops the tunnel ambience.
     void StopTunnelAmbience();
     void func_0021C808();
-    void func_00212210(float value);
-    void func_002122C8();
-    void func_002122E0();
+    // Descriptive name: sets, from 0 to 1, the value that ShouldSay weighs the announcer's lines with.
+    void SetSpeechAmount(float value);
+    // Descriptive name: raises the amount of announcer speech by an eleventh, as IncCurrVolume does a volume.
+    void IncSpeechAmount();
+    // Descriptive name: lowers the amount of announcer speech by an eleventh, as DecCurrVolume does a volume.
+    void DecSpeechAmount();
     // The rider the sounds follow: in a replay or for viewport -1 the first local one, else the viewport's (SSX 3's
     // GetFocusRider(int viewport), Tricky's version).
     cBoarder* GetFocusRider(int viewport);
     // Descriptive name: Stops the music and the speech.
     void StopMusicAndSpeech();
-    int func_0020F510();
+    // Descriptive name: whether the music stream has no more requests.
+    int isMusicDone();
     int GetPreset() { return mPreset; }
-    float func_0021E6B0() { return Unknown383C; }
+    // Descriptive name: returns the amount of announcer speech.
+    float GetSpeechAmount() { return Unknown383C; }
     int func_0021E690() { return func_0021E688(); }
     int func_0021E688() { return Unknown3844; }
     int GetAudioMode() { return Unknown3838; }
@@ -203,7 +217,7 @@ public:
     void func_002129F8(int value);
     void func_00214DD0();
     void func_00215458();
-    void func_00216930();
+    void CountdownBeep();
     void func_0021A210();
     void func_0021C930();
     void func_0021C868();
@@ -212,7 +226,8 @@ public:
     void func_00212300();
     // Descriptive name: Clears the table of used sound banks.
     void ClearBankUse();
-    void func_0020F500();
+    // Descriptive name: fades the music out over a second.
+    void fadeOutMusic();
     void func_002191B8();
     void func_0021C928();
     // Descriptive name: Stops the current speech and plays a character's front end line.
@@ -223,23 +238,26 @@ public:
     void LoadLoadingScreenBank();
     // Descriptive name: Tells whether the sound bank of the load screen is loaded.
     int IsLoadingScreenBankLoaded();
-    void func_00214910(int flag);
-    void func_00214D10(int flag);
+    // Descriptive name: starts the loop of the loading screen's bank (bank 13), one of two by the flag.
+    void StartLoadingSound(int flag);
+    // Descriptive name: fades out the loop that StartLoadingSound started.
+    void StopLoadingSound(int flag);
     // Descriptive name: Unloads the sound bank of the load screen.
     void UnloadLoadingScreenBank();
     void func_00214E08();
     // Descriptive name: Plays the music of the replay.
     void PlayReplayMusic();
-    void func_00215288();
-    void func_0020F160(int value);
-    void func_00211098(); // the same for a course
+    void StartEvent();
+    void FrontEndLoad(int value);
+    void InGameLoad(); // the same for a course
     // Descriptive name: Starts the menu music.
     void StartMenuMusic();
-    void func_0020F578();
+    void FrontEndPurge();
     void func_00215370(int viewport);
     // Which of four levels the focus rider's trick value gives (0-2), or 3.
     virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume); // leaves the pitch and the volume alone
-    void func_002191C0(cBoarder* rider); // starts the turbo check after 3 s
+    // Descriptive name: starts the check that reminds the player to use the turbo, after three seconds.
+    void StartTurboUseCheck(cBoarder* rider); // starts the turbo check after 3 s
     void BeginAllRiderSound();
     void StopAllRiderSounds();
     void PrevPreset();
@@ -279,7 +297,7 @@ public:
     void PlayScriptEvent(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).
     void TurboOn(cBoarder* rider, int flag);
-    void func_002197D8(cBoarder* rider);
+    void TurboDeny(cBoarder* rider);
     void func_00233EE0(cBoarder* rider);
     // The announcer (in _Unknown/tu_002307F0).
     // Descriptive name: Plays the narrator's line for the point distribution screen.
@@ -311,12 +329,15 @@ public:
     // Descriptive name: Plays the menu's back sound.
     void PlayMenuBack();
     void func_002141D0();
-    void func_00211B58();
-    void func_002116D8();
-    void func_00214E60(int flag);
+    void RestartEvent();
+    void InGameInit();
+    // Descriptive name: opens the stream of the ambience file listed for the current track, and queues its first
+    // pieces.
+    void StartAmbience(int flag);
     // Descriptive name: Loads the sound programs of the boards.
     void LoadBoardPrograms();
-    void func_0021B828();
+    // Descriptive name: fades the music out, and the wind in, while the focused rider is on a long jump.
+    void UpdateJumpFade();
     // Descriptive name: Starts the ambience sound of the tunnel or river.
     void StartTunnelAmbience();
     // The history of sounds that shouldn't repeat yet, four values per entry in mPlayHistory (SSX 3's names).
@@ -325,21 +346,24 @@ public:
     void PlayHistoryAdd(int instance, int handle, int time, int stop);
     void PlayHistoryTimeout(int instance);
     // Sounds of riders (SSX 3's names).
-    void func_00215F18(cBoarder* rider, cBoarder* other);
+    void RiderCollision(cBoarder* rider, cBoarder* other);
     void func_002162F0(cBoarder* rider);
     void CollisionSound(cBoarder* rider, tInstanceRecord* inst); // a rider hits an instance with a collision sound
     void Punch(cBoarder* puncher, cBoarder* victim);
     void Wipeout(cBoarder* rider, float boost);
     void WipeoutHit(cBoarder* rider);
     void WipeoutSlideStart(cWipeOutMotion* wipeout);
-    void func_0021D680(cBoarder* rider);
-    void func_0021D9B0(cBoarder* rider);
+    void BindingsOff(cBoarder* rider);
+    void BindingsOn(cBoarder* rider);
     // Sounds of a world instance (WorldSound is SSX 3's name).
     void WorldSound(tInstanceRecord* inst, int sound);
     void func_002168F8(tInstanceRecord* inst);
-    void func_0021CA20(FileParser* parser, const char* section, const char* name); // unnamed
+    // Descriptive name: reads the volume scale factors from a section, then from the named one within it, and applies
+    // them.
+    void ReadVolumeScaling(FileParser* parser, const char* section, const char* name); // unnamed
     void Land(cBoarder* rider, float speed);
-    void func_00235090(cBoarder* rider);
+    // Descriptive name: the rider cries out when he is hit.
+    void SayHurt(cBoarder* rider);
     void Tweak(cBoarder* rider);
     void ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to);
     // Descriptive name: Sends the announcer's speech events for the focused player's wipeout.
@@ -350,11 +374,14 @@ public:
     void PlayFinishLine(cBoarder* rider);
     // Descriptive name: Sends the announcer's speech event for the focused player crossing the finish line.
     void SayFinishLine(cBoarder* rider);
-    void func_00233950(cBoarder* rider, int a2);
-    void func_00235170(cBoarder* rider, int a2);
-    void func_00212E98(int which);
+    // Descriptive name: has the announcer comment a fast take-off for a long jump.
+    void SayBigJump(cBoarder* rider, int a2);
+    // Descriptive name: the rider's own remark on a long jump.
+    void SayJumpRemark(cBoarder* rider, int a2);
+    // Descriptive name: plays the menu's tick at the volume setting being changed.
+    void PlayVolumeTick(int which);
     void func_00216D58(cBoarder* rider);
-    void func_002174F8(cBoarder* rider, int a2);
+    void Lift(cBoarder* rider, int a2);
     void func_00233E78(cBoarder* rider);
 
     /* 0x3830 */ bool Unknown3830;
@@ -373,7 +400,7 @@ public:
     /* 0x38CC */ float mDuckStep;
     /* 0x38D0 */ float mDuckFinalValue;
     /* 0x38D4 */ float mDuckCurValue;
-    /* 0x38D8 */ void* Unknown38D8; // freed by func_002151C8
+    /* 0x38D8 */ void* Unknown38D8; // freed by StopAmbience
     /* 0x38DC */ int Unknown38DC; // how many names Unknown38E0 holds
     /* 0x38E0 */ char Unknown38E0[200][0x40];
     /* 0x6AE0 */ int Unknown6AE0[200];

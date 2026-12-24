@@ -23,7 +23,8 @@ class cBXAudio;
 int func_0017F158(cGame* game);
 // Descriptive name: Draws a number with the digit pictures.
 float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
-void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
+// Descriptive name: draws a text in lines of at most a width, broken at the spaces and centred on x.
+void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 class cFont;
 class t4Vector;
 float fSin(float angle); // a sine or cosine (range reduction by 1/pi)

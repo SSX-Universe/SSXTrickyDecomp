@@ -9,7 +9,7 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__17cGate2BaseControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cGate2BaseControl::update(const tControlCmd& cmd)
 {
-    func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
+    setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     setupLean(cmd.CruiseCmd.getUnknown5());
     func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {

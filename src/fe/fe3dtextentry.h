@@ -48,7 +48,8 @@ class cFE3DTextIcon : public cFE3DWTextEntry {
 public:
     cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DTextIcon() {}
-    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->setIcon(x, y, icon); }
+    // Descriptive name: sets the icon and its size.
+    void setIcon(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->setIcon(x, y, icon); }
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
     virtual int isIcon() { return 1; }
     virtual int func_00275DC0() { return 1; }
@@ -65,8 +66,8 @@ inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, 
     setEntry(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
 }
 
-// Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::func_00282D30: with the call written in
-// place, the sum for the text's address has its operands the other way round.
+// Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::createRecordsPage: with the
+// call written in place, the sum for the text's address has its operands the other way round.
 inline void cFE3DWTextEntry::setText(const unsigned short* text)
 {
     static_cast<cFE3DWSingleLineText*>(Unknown110)->setUnicodeString(text);

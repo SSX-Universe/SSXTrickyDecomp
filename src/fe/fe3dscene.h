@@ -59,7 +59,8 @@ struct tFE3DUnknown70 {
     ~tFE3DUnknown70() {}
     // Descriptive name: Fires the closing event of the entry that openEntry opened.
     void closeEntry();
-    void func_00262960(char value);
+    // Descriptive name: plays the scripts that close the last game mode's scene and open the new one's.
+    void showMode(char value);
     void func_00262A68();
     void func_00262AD0();
     void func_00262B78();
@@ -68,9 +69,11 @@ struct tFE3DUnknown70 {
     void func_00262C60();
     void func_00262CD8();
     void func_00262D48();
-    void func_00262D80(int flag);
+    // Descriptive name: shows the medals that the player has on each venue, or hides them.
+    void showMedals(int flag);
     void func_00262F48();
-    void func_00263000(char value, int flag);
+    // Descriptive name: plays the movie of a venue and stops the others.
+    void showVenueMovie(char value, int flag);
     // Descriptive name: Fires the opening event of an entry and remembers it.
     void openEntry(char value);
     void func_002631B0();
@@ -143,8 +146,10 @@ public:
     int getCharacterAt(char index);
     // Descriptive name: Returns the place of a character in the selection screen.
     int findCharacterPlace(char value);
-    cFE3DState* func_00265970(cFE3DState* caller);
-    cFE3DState* func_00265A58(cFE3DState* caller);
+    // Descriptive name: makes the screen to choose a character.
+    cFE3DState* createCharacterSelect(cFE3DState* caller);
+    // Descriptive name: makes the screen for the number of players, or with one pad the character select.
+    cFE3DState* createNumPlayers(cFE3DState* caller);
     // Descriptive name: Returns the pad that gave the last input, counted from 1.
     char getActivePad() { return Unknown05; }
     // Descriptive name: Stores the pad that gave the last input, counted from 1.

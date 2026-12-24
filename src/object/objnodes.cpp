@@ -16,7 +16,7 @@ INCLUDE_ASM("object/objnodes", render__15cTerrainObjNode);
 void cTerrainObjNode::render()
 {
     cGame* game = cAppMan::TheAppMan->Unknown730;
-    const cAIUnknownView* view = &game->func_00181D28()->View;
+    const cAIUnknownView* view = &game->getCurrentView()->View;
     float value = 30000.0f;
     if (game != 0 || game->Unknown2C != 0) {
         if (game->Unknown298 >= 2) {
@@ -82,7 +82,7 @@ void cSkyBoxObjNode::render()
     }
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     t4Matrix transform = t4Matrix::Identity;
-    transform.Rows[3].Quad = cAppMan::TheAppMan->Unknown730->func_00181D28()->View.Position.Quad;
+    transform.Rows[3].Quad = cAppMan::TheAppMan->Unknown730->getCurrentView()->View.Position.Quad;
     tLightMats lights;
     t4Vector direction0(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector direction1(0.0f, 0.0f, 0.0f, 0.0f);

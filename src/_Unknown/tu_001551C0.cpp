@@ -1705,7 +1705,7 @@ void cAIUnknown5820::checkTrickGoals(const tTrickNameDef* trick)
     }
     if (found) {
         addHUDfx(17, 0, 0, 1.2f);
-        gpBXAudio->func_002190F0();
+        gpBXAudio->PlayTrickGoalSound();
     }
 }
 #endif
@@ -1727,7 +1727,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00157C50__14cAIUnknown5820);
 #ifdef SKIP_ASM
 int cAIUnknown5820::func_00157C50()
 {
-    return cAppMan::TheAppMan->Unknown730->func_0017F1F0(Rider->Unknown460) && Rider->Unknown418 < 0;
+    return cAppMan::TheAppMan->Unknown730->isFocusRider(Rider->Unknown460) && Rider->Unknown418 < 0;
 }
 #endif
 

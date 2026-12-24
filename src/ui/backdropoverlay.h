@@ -29,12 +29,15 @@ public:
     bool hasMessage() const { return Unknown328[0] != 0; }
 
     void func_001A8FA0(float x, float y, float time, float unknown);
-    void func_001A91C8(float x, float y, float a, float b, float time);
+    // Descriptive name: draws a percentage bar for a change from one value to another, with the new value and a word
+    // for it.
+    void drawChangeBar(float x, float y, float a, float b, float time);
     // Descriptive name: Draws the title of the screen.
     void drawTitle(const unsigned short* text, int value, float y);
     // Descriptive name: Draws the backdrop with the given height on a draw layer.
     void drawBackdrop(float value, int bits);
-    void func_001A9F80(int flags, float x, float y, float width, float height);
+    // Descriptive name: draws a box: its filling (bit 0) and its frame (bit 1).
+    void drawBox(int flags, float x, float y, float width, float height);
     // Descriptive name: Sets the message with its two lines and its prompts.
     void setMessage(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
                        const unsigned short* prompt1, const unsigned short* prompt2);

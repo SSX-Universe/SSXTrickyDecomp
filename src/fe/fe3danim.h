@@ -187,9 +187,12 @@ public:
     void func_0026B760(char index);
     void func_0026B8A8(char index);
     void func_0026B9F0(char index);
-    void func_0026BB38(int flag);
-    void func_0026BCB8(int flag);
-    int func_0026BE38(int value);
+    // Descriptive name: moves the camera for the choice of a board, or back.
+    void moveForBoard(int flag);
+    // Descriptive name: moves the camera for the choice of an outfit, or back.
+    void moveForBody(int flag);
+    // Descriptive name: moves the camera to one of the front end's places.
+    int goToPlace(int value);
     void func_0026C090(char index);
     void func_0026C1A8(char index);
     void func_0026C2C0(char index); // doesn't read it, but its caller passes one

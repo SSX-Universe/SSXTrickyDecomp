@@ -65,10 +65,11 @@ inline int getMode(const tAIUnknownRoster* roster)
 
 INCLUDE_RODATA("main/loadmodules", D_003A4B30);
 
-INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
+INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
 #ifdef SKIP_ASM
 // Writes a time in hundredths of a second as text, as formatRaceTime (ui/overlayman) does.
-void func_00243B88(int time, unsigned short* out)
+// Descriptive name: writes a time in hundredths of a second as text, as formatRaceTime does.
+void formatLoadTime(int time, unsigned short* out)
 {
     if (time == 50000) {
         formatText(out, LOCALE_getstr(getTexts(), 0x15D));
@@ -232,9 +233,9 @@ int cFlakeSpinnerLoad::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00244290__17cFlakeSpinnerLoadP12tLoadPicturei);
+INCLUDE_ASM("main/loadmodules", openPictures__17cFlakeSpinnerLoadP12tLoadPicturei);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
+void cFlakeSpinnerLoad::openPictures(tLoadPicture* pictures, int count)
 {
     Unknown0D4.open(kLoadScreenArchive, 0x10);
     Unknown170 = pictures;
@@ -252,9 +253,9 @@ void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00244330__17cFlakeSpinnerLoad);
+INCLUDE_ASM("main/loadmodules", closePictures__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_00244330()
+void cFlakeSpinnerLoad::closePictures()
 {
     if (Unknown164) {
         void* data = 0;
@@ -345,9 +346,10 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_002447A8__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
+INCLUDE_ASM("main/loadmodules", drawPanel__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
+void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text,
+    float shade,
                                       float size, int context)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -598,7 +600,7 @@ c1PTrackLoad::c1PTrackLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_00246700();
+    setupTexts();
 }
 #endif
 
@@ -760,7 +762,7 @@ void c1PTrackLoad::unknownSlot9()
             break;
         }
     }
-    func_00244290(Pictures, 3);
+    openPictures(Pictures, 3);
 }
 #endif
 
@@ -984,9 +986,9 @@ int c1PTrackLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00246700__12c1PTrackLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__12c1PTrackLoad);
 #ifdef SKIP_ASM
-void c1PTrackLoad::func_00246700()
+void c1PTrackLoad::setupTexts()
 {
     int mode = D_0032B390.Roster.Unknown320;
     if (D_0032B390.Unknown3708 == 1) {
@@ -1028,7 +1030,7 @@ void c1PTrackLoad::func_00246700()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.func_0016B650(getLoadTrack())));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.getTrackNameId(getLoadTrack())));
     int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x11D));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x11F));
@@ -1088,7 +1090,7 @@ INCLUDE_ASM("main/loadmodules", onShow__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::onShow()
 {
-    gpBXAudio->func_00214910(1);
+    gpBXAudio->StartLoadingSound(1);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1100,7 +1102,7 @@ int c1PTrackLoad::unknownSlot3()
     if (cFlakeSpinnerLoad::unknownSlot3()) {
         return 1;
     }
-    func_00244330();
+    closePictures();
     return 0;
 }
 #endif
@@ -1112,7 +1114,7 @@ void c1PTrackLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(1);
+        gpBXAudio->StopLoadingSound(1);
     }
 }
 #endif
@@ -1135,13 +1137,13 @@ void c1PTrackLoad::unknownSlot7()
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, Texts[1], Unknown40C.getValue(4), 208.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, Texts[1], Unknown40C.getValue(4), 208.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 199.0f, 0, Unknown40C.getValue(8), 162.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 199.0f, 0, Unknown40C.getValue(8), 162.0f, 7);
                     break;
                 case 2:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 300.0f, 0, Unknown40C.getValue(13), 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 300.0f, 0, Unknown40C.getValue(13), 192.0f, 7);
                     break;
                 }
             }
@@ -1240,7 +1242,7 @@ c2PTrackLoad::c2PTrackLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_002485F8();
+    setupTexts();
 }
 #endif
 
@@ -1274,7 +1276,7 @@ void c2PTrackLoad::unknownSlot9()
             break;
         }
     }
-    func_00244290(Pictures, 2);
+    openPictures(Pictures, 2);
 }
 #endif
 
@@ -1301,9 +1303,9 @@ INCLUDE_RODATA("main/loadmodules", D_003A4F78);
 
 INCLUDE_RODATA("main/loadmodules", D_003A4F80);
 
-INCLUDE_ASM("main/loadmodules", func_002485F8__12c2PTrackLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__12c2PTrackLoad);
 #ifdef SKIP_ASM
-void c2PTrackLoad::func_002485F8()
+void c2PTrackLoad::setupTexts()
 {
     int mode = D_0032B390.Roster.Unknown320;
     if (D_0032B390.Unknown3708 == 1) {
@@ -1380,7 +1382,7 @@ INCLUDE_ASM("main/loadmodules", onShow__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::onShow()
 {
-    gpBXAudio->func_00214910(1);
+    gpBXAudio->StartLoadingSound(1);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1392,7 +1394,7 @@ int c2PTrackLoad::unknownSlot3()
     if (cFlakeSpinnerLoad::unknownSlot3()) {
         return 1;
     }
-    func_00244330();
+    closePictures();
     return 0;
 }
 #endif
@@ -1403,7 +1405,7 @@ void c2PTrackLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(1);
+        gpBXAudio->StopLoadingSound(1);
     }
 }
 #endif
@@ -1456,10 +1458,10 @@ void c2PTrackLoad::unknownSlot7()
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 }
             }
@@ -1469,9 +1471,9 @@ void c2PTrackLoad::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00249250__12c2PTrackLoadffff);
+INCLUDE_ASM("main/loadmodules", drawFadingLine__12c2PTrackLoadffff);
 #ifdef SKIP_ASM
-void c2PTrackLoad::func_00249250(float x, float y, float w, float h)
+void c2PTrackLoad::drawFadingLine(float x, float y, float w, float h)
 {
     cAppMan::TheAppMan->Unknown724->SetTexture(-1, 0);
     w *= 0.5f;
@@ -1500,16 +1502,16 @@ void c2PTrackLoad::unknownSlot8()
         Font1.text(30.0f, 30.0f, Texts[0], 1.2f);
         Font1.textExtent(Texts[0], 0, 1.2f);
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        func_00249250(320.0f, 197.0f, 600.0f, 2.0f);
+        drawFadingLine(320.0f, 197.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 205.0f, Texts[2], 0.7f);
-        func_00249250(320.0f, 227.0f, 600.0f, 2.0f);
+        drawFadingLine(320.0f, 227.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 235.0f, Texts[3], 0.7f);
         Font1.centertext(320.0f, 255.0f, Texts[4], 0.7f);
         Font1.centertext(320.0f, 275.0f, Texts[5], 0.7f);
         Font1.centertext(320.0f, 295.0f, Texts[6], 0.7f);
-        func_00249250(320.0f, 317.0f, 600.0f, 2.0f);
+        drawFadingLine(320.0f, 317.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 325.0f, Texts[7], 0.7f);
-        func_00249250(320.0f, 347.0f, 600.0f, 2.0f);
+        drawFadingLine(320.0f, 347.0f, 600.0f, 2.0f);
         D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
         Font0.centertext(140.0f, 205.0f, Texts[10], 1.0f);
         Font0.centertext(140.0f, 325.0f, Texts[12], 1.0f);
@@ -1529,7 +1531,7 @@ c1PFELoad::c1PFELoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024A188();
+    setupTexts();
 }
 #endif
 
@@ -1545,7 +1547,7 @@ INCLUDE_ASM("main/loadmodules", onShow__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1574,10 +1576,10 @@ int c1PFELoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__9c1PFELoad);
 #ifdef SKIP_ASM
 // 98.8%, see doc/problematic_functions.md
-void c1PFELoad::func_0024A188()
+void c1PFELoad::setupTexts()
 {
     int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
     tAIUnknown3294* record = getRecord(0);
@@ -1614,7 +1616,7 @@ void c1PFELoad::func_0024A188()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.getTrackNameId(D_0032B390.Roster.Unknown31C)));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
@@ -1637,9 +1639,9 @@ void c1PFELoad::func_0024A188()
     usprintf(Texts[17], "%d", record->Unknown1C);
     usprintf(Texts[18], "%d", record->Unknown10);
     usprintf(Texts[19], "%d", record->Unknown14);
-    func_00243B88(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
-    func_00243B88(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
-    func_00243B88(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
+    formatLoadTime(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
+    formatLoadTime(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
+    formatLoadTime(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
     Unknown40C.addRecord(1, 1, 1, 0, 0, textLength(Texts[0]));
     Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(Texts[1]));
     Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(Texts[2]));
@@ -1664,7 +1666,7 @@ void c1PFELoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(0);
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -1756,7 +1758,7 @@ c2PFELoad::c2PFELoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024BBD0();
+    setupTexts();
 }
 #endif
 
@@ -1790,7 +1792,7 @@ void c2PFELoad::unknownSlot9()
             break;
         }
     }
-    func_00244290(Pictures, 2);
+    openPictures(Pictures, 2);
 }
 #endif
 
@@ -1811,7 +1813,7 @@ INCLUDE_ASM("main/loadmodules", onShow__9c2PFELoad);
 #ifdef SKIP_ASM
 void c2PFELoad::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1823,15 +1825,15 @@ int c2PFELoad::unknownSlot3()
     if (cFlakeSpinnerLoad::unknownSlot3()) {
         return 1;
     }
-    func_00244330();
+    closePictures();
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024BBD0__9c2PFELoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__9c2PFELoad);
 #ifdef SKIP_ASM
 // 99.5%, see doc/problematic_functions.md
-void c2PFELoad::func_0024BBD0()
+void c2PFELoad::setupTexts()
 {
     int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
     int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
@@ -1866,7 +1868,7 @@ void c2PFELoad::func_0024BBD0()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.getTrackNameId(D_0032B390.Roster.Unknown31C)));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
@@ -1889,9 +1891,9 @@ void c2PFELoad::func_0024BBD0()
     usprintf(Texts[17], "%d", record0->Unknown1C);
     usprintf(Texts[18], "%d", record0->Unknown10);
     usprintf(Texts[19], "%d", record0->Unknown14);
-    func_00243B88(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
-    func_00243B88(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
-    func_00243B88(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
+    formatLoadTime(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
+    formatLoadTime(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
+    formatLoadTime(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
     widenText(Texts[23], getRiderName(rider1));
     copyText(Texts[24], D_0032B390.getRankText(D_0032B390.getSlotId(1)));
     int level1 = getLevel(1);
@@ -1904,9 +1906,9 @@ void c2PFELoad::func_0024BBD0()
     usprintf(Texts[27], "%d", record1->Unknown1C);
     usprintf(Texts[28], "%d", record1->Unknown10);
     usprintf(Texts[29], "%d", record1->Unknown14);
-    func_00243B88(EA::Math::floatToInt(record1->Unknown5C * 100.0f), Texts[30]);
-    func_00243B88(EA::Math::floatToInt(record1->Unknown60 * 100.0f), Texts[31]);
-    func_00243B88(EA::Math::floatToInt(record1->Unknown64 * 100.0f), Texts[32]);
+    formatLoadTime(EA::Math::floatToInt(record1->Unknown5C * 100.0f), Texts[30]);
+    formatLoadTime(EA::Math::floatToInt(record1->Unknown60 * 100.0f), Texts[31]);
+    formatLoadTime(EA::Math::floatToInt(record1->Unknown64 * 100.0f), Texts[32]);
 }
 #endif
 
@@ -1917,7 +1919,7 @@ void c2PFELoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(0);
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -1940,10 +1942,10 @@ void c2PFELoad::unknownSlot7()
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 }
             }
@@ -2010,7 +2012,7 @@ cFELoadFromQuit::cFELoadFromQuit(int value)
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024D1A0();
+    setupTexts();
 }
 #endif
 
@@ -2050,14 +2052,14 @@ INCLUDE_ASM("main/loadmodules", onShow__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024D1A0__15cFELoadFromQuit);
+INCLUDE_ASM("main/loadmodules", setupTexts__15cFELoadFromQuit);
 #ifdef SKIP_ASM
-void cFELoadFromQuit::func_0024D1A0()
+void cFELoadFromQuit::setupTexts()
 {
     copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE30));
     if (Unknown1E64) {
@@ -2089,7 +2091,7 @@ void cFELoadFromQuit::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(0);
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -2163,7 +2165,7 @@ cTrickTutorialLoad::cTrickTutorialLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024E228();
+    setupTexts();
 }
 #endif
 
@@ -2203,14 +2205,14 @@ INCLUDE_ASM("main/loadmodules", onShow__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::onShow()
 {
-    gpBXAudio->func_00214910(1);
+    gpBXAudio->StartLoadingSound(1);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024E228__18cTrickTutorialLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
-void cTrickTutorialLoad::func_0024E228()
+void cTrickTutorialLoad::setupTexts()
 {
     copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE80));
 }
@@ -2223,7 +2225,7 @@ void cTrickTutorialLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(1);
+        gpBXAudio->StopLoadingSound(1);
     }
 }
 #endif
@@ -2304,7 +2306,7 @@ cRiderRankingLoad::cRiderRankingLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024F520();
+    setupTexts();
 }
 #endif
 
@@ -2334,7 +2336,7 @@ void cRiderRankingLoad::unknownSlot9()
             break;
         }
     }
-    func_00244290(Pictures, 1);
+    openPictures(Pictures, 1);
 }
 #endif
 
@@ -2355,14 +2357,14 @@ INCLUDE_ASM("main/loadmodules", onShow__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-void cRiderRankingLoad::func_0024F520()
+void cRiderRankingLoad::setupTexts()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
     int rider;
@@ -2409,7 +2411,7 @@ void cRiderRankingLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 == 9) {
-        gpBXAudio->func_00214D10(0);
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -2432,7 +2434,7 @@ void cRiderRankingLoad::unknownSlot7()
         func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->Unknown00 == 1) {
-            func_002447A8(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);
+            drawPanel(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);
         }
         drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
     }
@@ -2486,7 +2488,7 @@ void cRiderRankingLoad::unknownSlot8()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$func_00243B88__FiPUs);
+INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$formatLoadTime__FiPUs);
 
 INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
 

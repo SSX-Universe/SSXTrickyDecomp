@@ -915,7 +915,7 @@ void cBoarder::putAtPath(float height, int avoid)
     }
     putAt(PathPos, direction, 0, heading, height);
     if (Unknown38 >= 0) {
-        cAppMan::TheAppMan->Unknown730->func_00181D40(Unknown38)->Unknown10->func_00173A60();
+        cAppMan::TheAppMan->Unknown730->getView(Unknown38)->Unknown10->func_00173A60();
     }
 }
 #endif
@@ -1077,7 +1077,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                 gpBXAudio->func_00233BA0(this, Unknown10C, Unknown110);
                 Unknown10C = Unknown110;
             }
-            if (cAppMan::TheAppMan->Unknown730->func_0017F1F0(Unknown460)) {
+            if (cAppMan::TheAppMan->Unknown730->isFocusRider(Unknown460)) {
                 switch (event->Type) {
                 case 1:
                     gpBXAudio->MUSIC_Event(0);
@@ -1165,9 +1165,9 @@ void cBoarder::resetEffects()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011A7B0__8cBoarder);
+INCLUDE_ASM("ai/boarder", launchFromGate__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_0011A7B0()
+void cBoarder::launchFromGate()
 {
     if (Unknown428 == CS_GateAnticipate) {
         setControlState(CS_GateLaunch);
@@ -1175,9 +1175,9 @@ void cBoarder::func_0011A7B0()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011A7D0__8cBoarderi);
+INCLUDE_ASM("ai/boarder", waitAtGate__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::func_0011A7D0(int flag)
+void cBoarder::waitAtGate(int flag)
 {
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(0, -1);
     if (flag) {
@@ -1238,9 +1238,9 @@ void cBoarder::putAtGate(int countdown)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011AFA8__8cBoarder);
+INCLUDE_ASM("ai/boarder", stopRider__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_0011AFA8()
+void cBoarder::stopRider()
 {
     Unknown46C0.reset();
     setControlState(CS_Void);
@@ -1248,9 +1248,9 @@ void cBoarder::func_0011AFA8()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011AFE8__8cBoarder);
+INCLUDE_ASM("ai/boarder", putAtLessonGate__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_0011AFE8()
+void cBoarder::putAtLessonGate()
 {
     setControlState(CS_LessonWait);
     putAtGate(0);
@@ -1264,7 +1264,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
     float amount = value * (Unknown464->Unknown0E[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
     func_00122D88(amount);
     if (Unknown1C < 0.85f && Unknown1C + amount >= 1.0f) {
-        gpBXAudio->func_002191C0(this);
+        gpBXAudio->StartTurboUseCheck(this);
     }
     Unknown1C += amount;
     Unknown1C = bracket(0.0f, Unknown1C, 1.0f);
@@ -1752,9 +1752,9 @@ void cBoarder::updateTimeWarp(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D038__8cBoarderbb);
+INCLUDE_ASM("ai/boarder", setupBoostWarp__8cBoarderbb);
 #ifdef SKIP_ASM
-void cBoarder::func_0011D038(bool first, bool second)
+void cBoarder::setupBoostWarp(bool first, bool second)
 {
     float limit;
     if (first && Unknown1C > 0.0f) {
@@ -1793,7 +1793,7 @@ void cBoarder::func_0011D038(bool first, bool second)
         cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (!replay || !replay->isPlayback()) {
             if (first && second) {
-                gpBXAudio->func_002197D8(this);
+                gpBXAudio->TurboDeny(this);
             }
             if (Unknown130 > 0.0f) {
                 gpBXAudio->TurboOff(this);
@@ -1830,7 +1830,7 @@ static inline int clamp(int x, int low, int high)
 }
 
 // Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
-// cAIWorld::func_001160F8 has the first in line too.
+// cAIWorld::requestCellsAround has the first in line too.
 static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
 {
     x = clamp(x, 0, man.Table->Unknown2C - 1);
@@ -2063,7 +2063,7 @@ void cBoarder::flagEventTrickMultiplier(float value)
         }
     }
     if (Unknown41C == 1) {
-        gpBXAudio->func_00219D70(value);
+        gpBXAudio->PlayMultiplierSound(value);
     }
 }
 #endif
@@ -2103,13 +2103,13 @@ void cBoarder::flagEventTimeBonus(float value)
         Unknown5820.addTimeBonus(value);
         cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown08 += value;
     }
-    gpBXAudio->func_00219FC0(value);
+    gpBXAudio->PlayTimeBonusSound(value);
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011E910__8cBoarderf);
+INCLUDE_ASM("ai/boarder", limitSpeedBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::func_0011E910(float value)
+void cBoarder::limitSpeedBoost(float value)
 {
     SpeedBoostSec = value < SpeedBoostSec ? SpeedBoostSec : value;
 }
@@ -2134,9 +2134,9 @@ void cBoarder::func_0011E958(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011E988__8cBoarder);
+INCLUDE_ASM("ai/boarder", recordWipeout__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_0011E988()
+void cBoarder::recordWipeout()
 {
     Unknown5820.evWipeout(D_0032B390.Roster.Unknown320 == 0);
 }
@@ -2282,7 +2282,7 @@ void cBoarder::startAnger(cBoarder* other)
     }
     if (Slots[Unknown120].Unknown10 >= 80.98926f) {
         Unknown124 = kContactHard;
-        gpBXAudio->func_002336B8(this, other);
+        gpBXAudio->SayRiderAngry(this, other);
         Slots[Unknown120].Unknown1C += 3;
     } else if (Slots[Unknown120].Unknown10 >= 60.0f) {
         Unknown124 = kContactMedium;
@@ -2391,9 +2391,9 @@ int cBoarder::getLead()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F2A0__8cBoarder);
+INCLUDE_ASM("ai/boarder", estimateFinishTime__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011F2A0()
+int cBoarder::estimateFinishTime()
 {
     if (Unknown418 >= 0) {
         return getRaceTime();
@@ -2412,7 +2412,7 @@ INCLUDE_ASM("ai/boarder", isRecord__8cBoarder);
 bool cBoarder::isRecord()
 {
     tAIUnknownCoursePart* part = D_0032B390.getRecords(0, D_0032B390.Roster.Unknown31C);
-    return func_0011F2A0() < part->Entries[part->Count - 1].Unknown10;
+    return estimateFinishTime() < part->Entries[part->Count - 1].Unknown10;
 }
 #endif
 
@@ -2713,7 +2713,7 @@ INCLUDE_ASM("ai/boarder", __tf10cAirMotion);
 
 INCLUDE_ASM("ai/boarder", _$_10cAirMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122C38__FPvPC16tAIUnknownMotionP16tAIUnknownMotion);
+INCLUDE_ASM("ai/boarder", getFallChange__FPvPC16tAIUnknownMotionP16tAIUnknownMotion);
 #ifdef SKIP_ASM
 // A position and a velocity, or how they change.
 struct tAIUnknownMotion {
@@ -2722,7 +2722,7 @@ struct tAIUnknownMotion {
 };
 
 // Descriptive name: the acceleration of the fall, weaker on the way up. An inline function, like getDrag: with either written
-// in place func_00122C38 drops from 100% to 57.8%.
+// in place getFallChange drops from 100% to 57.8%.
 static inline t4Vector getGravity(const t4Vector& velocity)
 {
     return t4Vector(0.0f, 0.0f, velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f, 0.0f);
@@ -2735,7 +2735,8 @@ static inline t4Vector getDrag(const t4Vector& velocity)
 }
 
 // How a falling rider's position and velocity change: gravity and drag. Nothing calls it.
-void func_00122C38(void*, const tAIUnknownMotion* state, tAIUnknownMotion* change)
+// Descriptive name: how a falling rider's position and velocity change: gravity and drag.
+void getFallChange(void*, const tAIUnknownMotion* state, tAIUnknownMotion* change)
 {
     t4Vector gravity = getGravity(state->Velocity);
     t4Vector drag = getDrag(state->Velocity);

@@ -9,7 +9,7 @@ struct tCharModel;
 
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
 struct tUnknown201A98 {
-    void func_00201A38(); // the preset cFE3DCharacter::func_00266320 loads with
+    void func_00201A38(); // the preset cFE3DCharacter::startLoad loads with
     void func_00201A58(); // this one and the next three are the same: everything but Unknown13
     void func_00201A78();
     void func_00201A98();

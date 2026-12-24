@@ -76,14 +76,14 @@ void cFEStateMCOverlay::onCreateScreen()
     t4Vector position;
     int i;
     cFE3DWidget* widget;
-    func_00273F18(450.0f, kFrontEndTweenFrames);
+    createDialog(450.0f, kFrontEndTweenFrames);
     if (mSave == 1) {
-        func_002720F8(0xDD5, 0x1F40, kFrontEndTweenFrames);
+        createFrame(0xDD5, 0x1F40, kFrontEndTweenFrames);
     } else {
         if (mFileType == 0) {
-            func_002720F8(0xDD7, 0x1F40, kFrontEndTweenFrames);
+            createFrame(0xDD7, 0x1F40, kFrontEndTweenFrames);
         } else {
-            func_002720F8(0xDD6, 0x1F40, kFrontEndTweenFrames);
+            createFrame(0xDD6, 0x1F40, kFrontEndTweenFrames);
         }
         static_cast<cFE3DWidget*>(getButton(0x800))->setVisible(0);
     }
@@ -212,7 +212,7 @@ void cFEStateMCOverlay::onCreateScreen()
     prompt->setPosition(t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
     Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C80);
-    func_002742E8();
+    finishList();
     if (mAction != 1) {
         update();
     }
@@ -335,9 +335,9 @@ void cFEStateMCOverlay::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AD8__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackLoadStart__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D3AD8()
+void cFEStateMCOverlay::callbackLoadStart()
 {
     if (!mFileType) {
         D_0032B390.allocReplayFile();
@@ -345,9 +345,9 @@ void cFEStateMCOverlay::func_001D3AD8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AD0__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadStart__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D3AD0()
+void cFEStateMCOverlay::callbackReadStart()
 {
     switch (mFileType) {
     case 1:
@@ -408,7 +408,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         tAIUnknownTable* table = &D_0032B390;
         tAIUnknownOptions* options = &table->Options;
         MEM_copy(options, &Unknown4A4, sizeof(Unknown4A4));
-        cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271390(options->Unknown1668);
+        cAppMan::TheAppMan->Unknown734->UnknownA4->setAudioMode(options->Unknown1668);
         table->applyOptions();
         Unknown49C = 1;
         break;
@@ -470,9 +470,9 @@ int cFEStateMCOverlay::callbackWriteUpdate(int)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AE0__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackWriteFailed__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D3AE0()
+void cFEStateMCOverlay::callbackWriteFailed()
 {
 }
 #endif
@@ -491,9 +491,9 @@ void cFEStateMCOverlay::callbackWriteEnd()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A70__17cFEStateMCOverlayi);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", updateDeviceDisplay__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D3A70(int device)
+void cFEStateMCOverlay::updateDeviceDisplay(int device)
 {
     unsigned short text[0x80];
     MEM_fill(text, 0, sizeof(text));
@@ -523,7 +523,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightNextDevice__17cFEStateMCOverlay)
 void cFEStateMCOverlay::OnHighlightNextDevice()
 {
     cMCOverlayManager::OnHighlightNextDevice();
-    func_001D3A70(mSelectedDevice);
+    updateDeviceDisplay(mSelectedDevice);
 }
 #endif
 
@@ -532,13 +532,13 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightPrevDevice__17cFEStateMCOverlay)
 void cFEStateMCOverlay::OnHighlightPrevDevice()
 {
     cMCOverlayManager::OnHighlightPrevDevice();
-    func_001D3A70(mSelectedDevice);
+    updateDeviceDisplay(mSelectedDevice);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A58__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", onDeviceSelected__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D3A58()
+void cFEStateMCOverlay::onDeviceSelected()
 {
     cFE3DWidget* widget = getWidget(this, 0);
     widget->setVisible(0);
@@ -567,7 +567,7 @@ void cFEStateMCOverlay::SetState(int state)
         case 2:
         case 3:
             GetMessage(text, 0x200);
-            func_00292810(text);
+            showMessage(text);
             break;
         case 1:
             startClosingBack();
@@ -576,25 +576,25 @@ void cFEStateMCOverlay::SetState(int state)
         }
         return;
     }
-    func_002923B8();
-    func_002928C0();
-    func_002927A8();
+    hideDialog();
+    hideMessage();
+    hideWarning();
     cMCOverlayManager::SetState(state);
     switch (mState) {
     case 2:
     case 3:
-        func_00292E70();
+        showDeviceInfo();
         widget = getWidget(this, 0x16);
         widget->setVisible(0);
         GetMessage(text, 0x200);
-        func_00292810(text);
+        showMessage(text);
         break;
     case 6:
         widget = getWidget(this, 0x16);
         widget->setVisible(0);
-        func_00292D80();
+        clearFileList();
         GetMessage(text, 0x200);
-        func_00292810(text);
+        showMessage(text);
         break;
     case 13:
     case 14:
@@ -607,56 +607,56 @@ void cFEStateMCOverlay::SetState(int state)
     case 31:
     case 32:
         GetMessage(text, 0x200);
-        func_00292810(text);
-        func_00292638();
+        showMessage(text);
+        showWarning();
         setFocusedWidget(0);
         break;
     case 11:
     case 24:
     case 25:
         GetMessage(text, 0x200);
-        func_00292810(text);
-        func_00292638();
+        showMessage(text);
+        showWarning();
         break;
     case 4:
     case 5:
     case 22:
         GetMessage(text, 0x200);
-        func_00291E00(text, 0, 3);
+        showDialog(text, 0, 3);
         break;
     case 9:
         GetMessage(text, 0x200);
-        func_00291E00(text, 0, 0xC0);
+        showDialog(text, 0, 0xC0);
         break;
     case 21:
         GetMessage(text, 0x200);
-        func_00291E00(text, 0, 4);
+        showDialog(text, 0, 4);
         break;
     case 19:
-        func_00291DA8(0x1BF, 0, 4);
+        showDialog(0x1BF, 0, 4);
         break;
     case 33:
         if (mFileType) {
-            func_00291DA8(0x173, 0, 0x10);
+            showDialog(0x173, 0, 0x10);
         }
         break;
     case 10:
         GetMessage(text, 0x200);
-        func_00291E00(text, 0, 0x22);
+        showDialog(text, 0, 0x22);
         break;
     case 23:
         GetMessage(text, 0x200);
-        func_00291E00(text, 0, 0xA);
+        showDialog(text, 0, 0xA);
         break;
     case 12:
     case 20:
     case 27:
     case 34:
         GetMessage(text, 0x200);
-        func_00291E00(text, 0, 0x10);
+        showDialog(text, 0, 0x10);
         break;
     case 26:
-        func_00291DA8(0x158, 0, 0x10);
+        showDialog(0x158, 0, 0x10);
         break;
     case 7:
     case 28: {
@@ -678,10 +678,10 @@ void cFEStateMCOverlay::SetState(int state)
             }
         }
         menu->format();
-        func_00292968();
+        updateFileButtons();
         menu->setSelectedByIndex(mFileCursor);
         setFocusedWidget(menu);
-        func_00292E70();
+        showDeviceInfo();
         break;
     }
     case 1:
@@ -712,17 +712,17 @@ void cFEStateMCOverlay::SetState(int state)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291DA8__17cFEStateMCOverlayibi);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showDialog__17cFEStateMCOverlayibi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00291DA8(int id, bool visible, int flags)
+void cFEStateMCOverlay::showDialog(int id, bool visible, int flags)
 {
-    func_00291E00(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id), visible, flags);
+    showDialog(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id), visible, flags);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291E00__17cFEStateMCOverlayPCUsbi);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showDialog__17cFEStateMCOverlayPCUsbi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00291E00(const unsigned short* text, bool visible, int flags)
+void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int flags)
 {
     t4Vector lineSize;
     t4Vector boxSize;
@@ -731,8 +731,8 @@ void cFEStateMCOverlay::func_00291E00(const unsigned short* text, bool visible, 
     t4Vector secondSize;
     cFE3DWText* line = static_cast<cFE3DWText*>(Unknown2C78->List.getByIndex(0));
     line->setUnicodeString(text);
-    line->func_002B4E60(0);
-    line->func_002B4CC0(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
+    line->setAlign(0);
+    line->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
     line->unknownSlot37(&lineSize);
     Unknown2C78->unknownSlot37(&boxSize);
     boxPosition = Unknown2C78->Unknown80;
@@ -746,44 +746,44 @@ void cFEStateMCOverlay::func_00291E00(const unsigned short* text, bool visible, 
     cFE3DWEntry* second = static_cast<cFE3DWEntry*>(Unknown2C78->List.getByID(0x14));
     second->setVisible(0);
     if (flags & 0x10) {
-        first->func_002AE098(0x51, 0x155);
+        first->setLeftIcon(0x51, 0x155);
         first->setVisible(1);
     }
     if (flags & 1) {
-        first->func_002AE098(0x51, 0x1BA);
+        first->setLeftIcon(0x51, 0x1BA);
         first->setVisible(1);
     }
     if (flags & 4) {
-        first->func_002AE098(0x51, 0x155);
+        first->setLeftIcon(0x51, 0x155);
         first->setVisible(1);
     }
     if (flags & 8) {
-        first->func_002AE098(0x51, 0x157);
+        first->setLeftIcon(0x51, 0x157);
         first->setVisible(1);
     }
     if (flags & 0x20) {
-        first->func_002AE098(0x50, 0x162);
+        first->setLeftIcon(0x50, 0x162);
         first->setVisible(1);
     }
     if (flags & 0x40) {
-        first->func_002AE098(0x51, 0x1D6);
+        first->setLeftIcon(0x51, 0x1D6);
         first->setVisible(1);
     }
     if (flags & 2) {
         if (!first->Unknown14) {
-            first->func_002AE098(0x50, 0x154);
+            first->setLeftIcon(0x50, 0x154);
             first->setVisible(1);
         } else {
             if (mState == 10) {
-                second->func_002AE098(0x51, 0x154);
+                second->setLeftIcon(0x51, 0x154);
             } else {
-                second->func_002AE098(0x50, 0x154);
+                second->setLeftIcon(0x50, 0x154);
             }
             second->setVisible(1);
         }
     }
     if (flags & 0x80) {
-        second->func_002AE098(0x50, 0x188);
+        second->setLeftIcon(0x50, 0x188);
         second->setVisible(1);
     }
     first->unknownSlot37(&firstSize);
@@ -797,26 +797,26 @@ void cFEStateMCOverlay::func_00291E00(const unsigned short* text, bool visible, 
         first->setColour(1.0f, 1.0f, 1.0f, 1.0f);
         first->setPosition(320.0f - firstSize.Vector.X * 0.5f, boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     }
-    func_002924D0(0);
-    func_00292428(visible);
+    enableFileButtons(0);
+    showFileWidgets(visible);
     setFocusedWidget(Unknown2C78);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002923B8__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", hideDialog__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_002923B8()
+void cFEStateMCOverlay::hideDialog()
 {
     Unknown2C78->setVisible(0);
     Unknown2C78->setFocus(0);
-    func_00292428(1);
-    func_002924D0(1);
+    showFileWidgets(1);
+    enableFileButtons(1);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292428__17cFEStateMCOverlayb);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showFileWidgets__17cFEStateMCOverlayb);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00292428(bool visible)
+void cFEStateMCOverlay::showFileWidgets(bool visible)
 {
     getWidget(this, 0xB)->setVisible(visible);
     getWidget(this, 0x15)->setVisible(visible);
@@ -824,9 +824,9 @@ void cFEStateMCOverlay::func_00292428(bool visible)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002924D0__17cFEStateMCOverlayi);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", enableFileButtons__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_002924D0(int visible)
+void cFEStateMCOverlay::enableFileButtons(int visible)
 {
     cFE3DWidget* widget;
     if (visible) {
@@ -857,9 +857,9 @@ void cFEStateMCOverlay::func_002924D0(int visible)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292638__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showWarning__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00292638()
+void cFEStateMCOverlay::showWarning()
 {
     if (mpMemCard->IsRemovable()) {
         setTextByID(Unknown2C80, 0x15E);
@@ -873,7 +873,7 @@ void cFEStateMCOverlay::func_00292638()
     t4Vector position(Unknown2C80->Unknown80);
     t4Vector size;
     Unknown2C80->unknownSlot37(&size);
-    Unknown2C80->func_002B4CC0(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
+    Unknown2C80->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
     position.Vector.X = 320.0f - size.Vector.X * 0.5f;
     position.Vector.Y = textPosition.Vector.Y + height + 5.0f;
     cFE3DWText* prompt = Unknown2C80;
@@ -884,45 +884,45 @@ void cFEStateMCOverlay::func_00292638()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927A8__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", hideWarning__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_002927A8()
+void cFEStateMCOverlay::hideWarning()
 {
     Unknown2C80->setVisible(0);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927D8__17cFEStateMCOverlayi);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showMessage__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_002927D8(int id)
+void cFEStateMCOverlay::showMessage(int id)
 {
-    func_00292810(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id));
+    showMessage(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id));
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292810__17cFEStateMCOverlayPCUs);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showMessage__17cFEStateMCOverlayPCUs);
 #ifdef SKIP_ASM
 // 88.4%, see doc/problematic_functions.md
-void cFEStateMCOverlay::func_00292810(const unsigned short* text)
+void cFEStateMCOverlay::showMessage(const unsigned short* text)
 {
     Unknown2C7C->setUnicodeString(text);
-    Unknown2C7C->func_002B4E60(0);
+    Unknown2C7C->setAlign(0);
     Unknown2C7C->format();
     Unknown2C7C->setVisible(1);
-    Unknown2C7C->func_002B4CC0(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
+    Unknown2C7C->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
     if (mAction == 0) {
-        func_002924D0(0);
+        enableFileButtons(0);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002928C0__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", hideMessage__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_002928C0()
+void cFEStateMCOverlay::hideMessage()
 {
     Unknown2C7C->setVisible(0);
     if (mAction == 0) {
-        func_002924D0(1);
+        enableFileButtons(1);
     }
 }
 #endif
@@ -932,7 +932,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightNextFile__17cFEStateMCOverlay);
 void cFEStateMCOverlay::OnHighlightNextFile()
 {
     cMCOverlayManager::OnHighlightNextFile();
-    func_00292968();
+    updateFileButtons();
 }
 #endif
 
@@ -941,13 +941,13 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightPrevFile__17cFEStateMCOverlay);
 void cFEStateMCOverlay::OnHighlightPrevFile()
 {
     cMCOverlayManager::OnHighlightPrevFile();
-    func_00292968();
+    updateFileButtons();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292968__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", updateFileButtons__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00292968()
+void cFEStateMCOverlay::updateFileButtons()
 {
     unsigned short title[0x28];
     cFE3DWidget* second = 0;
@@ -999,14 +999,14 @@ void cFEStateMCOverlay::func_00292968()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D0EC8__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", startDeviceSelect__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D0EC8()
+void cFEStateMCOverlay::startDeviceSelect()
 {
-    cMCOverlayManager::func_001D0EC8();
-    func_002923B8();
-    func_002928C0();
-    func_002930A8();
+    cMCOverlayManager::startDeviceSelect();
+    hideDialog();
+    hideMessage();
+    hideDeviceInfo();
     cFE3DWidget* widget = getWidget(this, 0);
     widget->setVisible(1);
     setFocusedWidget(widget);
@@ -1030,14 +1030,14 @@ void cFEStateMCOverlay::SetAction(int action)
 {
     cMCOverlayManager::SetAction(action);
     if (!mAction) {
-        func_00292D80();
+        clearFileList();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292D80__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", clearFileList__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00292D80()
+void cFEStateMCOverlay::clearFileList()
 {
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, 0xB));
     int i = 0;
@@ -1054,9 +1054,9 @@ void cFEStateMCOverlay::func_00292D80()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292E70__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", showDeviceInfo__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00292E70()
+void cFEStateMCOverlay::showDeviceInfo()
 {
     t4Vector size;
     t4Vector position;
@@ -1081,9 +1081,9 @@ void cFEStateMCOverlay::func_00292E70()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002930A8__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", hideDeviceInfo__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_002930A8()
+void cFEStateMCOverlay::hideDeviceInfo()
 {
     getWidget(this, 0x15)->setVisible(0);
     getWidget(this, 0x16)->setVisible(0);
@@ -1110,7 +1110,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", _GLOBAL_$I$__17cFEStateMCOverlayii);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", drawDeviceSelect__17cFEStateMCOverlay);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A88__17cFEStateMCOverlay);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", drawCardWarning__17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293220__17cFEStateMCOverlay);
 

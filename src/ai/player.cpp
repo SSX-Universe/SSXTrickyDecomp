@@ -128,7 +128,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
         MEM_fill(record, 0, sizeof(tBoarderInputRecord));
         record->Unknown0 = Unknown428;
         record->Unknown4 = Unknown424;
-    } else if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77A8() &&
+    } else if (cAppMan::TheAppMan->Unknown730->Unknown38->isInputBlocked() &&
                (!cAppMan::TheAppMan->Unknown730->Unknown40 || !cAppMan::TheAppMan->Unknown730->Unknown40->AutoReplay)) {
         if (Unknown428 == CS_Spin) {
             input->Spin.Unknown0 = 0x1A;
@@ -422,7 +422,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
         break;
     }
     if (cAppMan::TheAppMan->Unknown730->LessonMan) {
-        cAppMan::TheAppMan->Unknown730->LessonMan->func_0014B8A8(input);
+        cAppMan::TheAppMan->Unknown730->LessonMan->stepTrickInput(input);
         cAppMan::TheAppMan->Unknown730->LessonMan->restorePad();
     }
     if (ReplayCache && !ReplayCache->updateControlCmd(*reinterpret_cast<tControlCmd*>(input))) {

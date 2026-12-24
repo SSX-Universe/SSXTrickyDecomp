@@ -175,14 +175,16 @@ public:
     void clearWorld();
     // Descriptive name: puts the player back on the start of his path.
     void resetPlayer();
-    void func_0014DAA8();
+    // Descriptive name: sets the choices for the menu before a lesson.
+    void setupWaitMenu();
     // Descriptive name: starts the lesson's present step again.
     void restart();
     // Descriptive name: clears the lesson's flags and gives the rider the boost the lesson needs.
     void resetRider();
     // Descriptive name: gives the pad the pose of the current trick and keeps the player's own state.
     void showPose();
-    void func_0014B8A8(tComputerInput* input);
+    // Descriptive name: goes to the next step of the trick's input while the game shows or performs it.
+    void stepTrickInput(tComputerInput* input);
     // Descriptive name: gives the pad the player's own state back.
     void restorePad();
     // Descriptive name: asks for a state at the next update.
@@ -191,7 +193,8 @@ public:
     void drawTrick(float arg0, float arg1);
     // Descriptive name: goes to a state now, with its handler.
     void changeState(int state);
-    void func_0014BD98();
+    // Descriptive name: draws the controller and the input of the trick.
+    void drawController();
     // A member, as it reads State, which is in a private base.
     // Descriptive name: draws the lesson's part of an overlay.
     void drawOverlay(cScreenOverlay* overlay);
@@ -199,9 +202,12 @@ public:
     void func_0014C2B8();
     void func_0014D928(int arg); // empty
     void func_0014D930();
-    void func_0014D948();
-    void func_0014D9C8();
-    void func_0014DA38();
+    // Descriptive name: sets the choices for the end of the preview.
+    void setupPreviewEndMenu();
+    // Descriptive name: sets the choices for the end of the practice.
+    void setupPracticeEndMenu();
+    // Descriptive name: sets the choices for the end of the lesson.
+    void setupLessonEndMenu();
     // Descriptive name: the text with a number, in the game's language.
     const unsigned short* getText(int id);
 

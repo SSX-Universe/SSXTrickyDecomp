@@ -567,9 +567,9 @@ void cMusicStream::Resume()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224458__12cMusicStreami);
+INCLUDE_ASM("sound/musicsys", sendEvent__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224458(int value)
+void cMusicStream::sendEvent(int value)
 {
     PATH_event(mHandle, value, 0);
 }
@@ -663,9 +663,9 @@ int cMusicStream::func_002246A8(int a, int b)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224768__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", getPlayingNode__12cMusicStream);
 #ifdef SKIP_ASM
-int cMusicStream::func_00224768()
+int cMusicStream::getPlayingNode()
 {
     PATHSTATUS info;
     PATH_status(mHandle, &info);
@@ -851,12 +851,12 @@ cMusicSys::~cMusicSys()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224CF8__9cMusicSysPCc);
+INCLUDE_ASM("sound/musicsys", SetSectionSongs__9cMusicSysPCc);
 #ifdef SKIP_ASM
 // Descriptive name: The path of the music map's .INF file.
 extern const char* kpMusicMapFilename; // data/config/music.inf
 
-void cMusicSys::func_00224CF8(const char* section)
+void cMusicSys::SetSectionSongs(const char* section)
 {
     FileParser file(kpMusicMapFilename, 0x10);
     PlayedSongMask = 0;
@@ -965,7 +965,7 @@ void cMusicSys::MUSIC_Event(int value)
         return;
     }
     if (mSongInstance) {
-        mSongInstance->func_00224458(value);
+        mSongInstance->sendEvent(value);
     }
     if (value == 10) {
         Unknown3700 = 0;
@@ -1361,10 +1361,10 @@ int cMusicSys::getCurrentSongIndex()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225D20__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", getPlayedSongPath__9cMusicSysi);
 #ifdef SKIP_ASM
 // The loop bank file of the played song with this index among the played ones; -1 gives the first song's.
-char* cMusicSys::func_00225D20(int index)
+char* cMusicSys::getPlayedSongPath(int index)
 {
     int song = 0;
     int played = -1;
@@ -1407,7 +1407,7 @@ INCLUDE_ASM("sound/musicsys", getCurrentLoopPath__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SongName__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E88__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getNumMarkedSongs__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetNumSongs__9cMusicSys);
 

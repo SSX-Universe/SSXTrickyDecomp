@@ -98,10 +98,11 @@ INCLUDE_RODATA("ui/overlayman", D_0038E280);
 
 INCLUDE_RODATA("ui/overlayman", D_0038E290);
 
-INCLUDE_ASM("ui/overlayman", func_001A6C90__FiPUs);
+INCLUDE_ASM("ui/overlayman", formatSignedTime__FiPUs);
 #ifdef SKIP_ASM
 // Writes a time in hundredths of a second as text, with a minus sign for a negative one.
-void func_001A6C90(int time, unsigned short* out)
+// Descriptive name: writes a time in hundredths of a second as text, with a minus sign for a negative one.
+void formatSignedTime(int time, unsigned short* out)
 {
     if (time > 359999) {
         widenText(out, "59:59.99");
@@ -122,11 +123,11 @@ void func_001A6C90(int time, unsigned short* out)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A6D38__FPCcffffRC5tARGBi);
+INCLUDE_ASM("ui/overlayman", drawWrappedText__FPCcffffRC5tARGBi);
 #ifdef SKIP_ASM
 // Draws a text in lines of at most width, broken at the spaces and centred on x. Flag 1: a text that fits in one
 // line is centred too; flag 2: y is the bottom of the text.
-void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags)
+void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags)
 {
     cFont* font = cAppMan::TheAppMan->Unknown60;
     D_00337FE8.setColour(colour);
@@ -198,43 +199,43 @@ cOverlayMan::cOverlayMan(int bucket)
     : cBxObjNode(bucket)
 {
     Items[0] = new ("Overlays", 0) cHUDOverlay;
-    Items[0]->func_001C0128(false, false);
+    Items[0]->setBlocking(false, false);
     Items[1] = new ("Overlays", 0) cRaceResultsOverlay;
-    Items[1]->func_001C0128(true, false);
+    Items[1]->setBlocking(true, false);
     Items[2] = new ("Overlays", 0) cHiScoreRecordOverlay;
-    Items[2]->func_001C0128(true, false);
+    Items[2]->setBlocking(true, false);
     Items[3] = new ("Overlays", 0) cNextRaceOverlay;
-    Items[3]->func_001C0128(false, false);
+    Items[3]->setBlocking(false, false);
     Items[4] = new ("Overlays", 0) cCountdownOverlay;
-    Items[4]->func_001C0128(false, false);
+    Items[4]->setBlocking(false, false);
     Items[5] = new ("Overlays", 0) cReplayControlOverlay;
-    Items[5]->func_001C0128(false, false);
+    Items[5]->setBlocking(false, false);
     Items[6] = new ("Overlays", 0) cPauseMenuOverlay;
-    Items[6]->func_001C0128(true, true);
+    Items[6]->setBlocking(true, true);
     Items[7] = new ("Overlays", 0) cPopFinishOverlay;
-    Items[7]->func_001C0128(false, false);
+    Items[7]->setBlocking(false, false);
     Items[8] = new ("Overlays", 0) cPopAsyncLoadOverlay;
-    Items[8]->func_001C0128(false, false);
+    Items[8]->setBlocking(false, false);
     Items[9] = new ("Overlays", 0) cReplayOverlay;
-    Items[9]->func_001C0128(false, true);
+    Items[9]->setBlocking(false, true);
     Items[10] = new ("Overlays", 0) cLessonOverlay;
-    Items[10]->func_001C0128(true, false);
+    Items[10]->setBlocking(true, false);
     Items[11] = new ("Overlays", 0) cViewHiScoresOverlay;
-    Items[11]->func_001C0128(true, false);
+    Items[11]->setBlocking(true, false);
     Items[12] = new ("Overlays", 0) cBlackFadeOverlay;
-    Items[12]->func_001C0128(false, false);
+    Items[12]->setBlocking(false, false);
     Items[13] = new ("Overlays", 0) cUnlockedOverlay;
-    Items[13]->func_001C0128(true, false);
+    Items[13]->setBlocking(true, false);
     Items[14] = new ("Overlays", 0) cLessonControllerOverlay;
-    Items[14]->func_001C0128(false, false);
+    Items[14]->setBlocking(false, false);
     Items[15] = new ("Overlays", 0) cPointDistributionOverlay;
-    Items[15]->func_001C0128(true, false);
+    Items[15]->setBlocking(true, false);
     Items[16] = new ("Overlays", 0) cSelectNextVenueOverlay;
-    Items[16]->func_001C0128(true, false);
+    Items[16]->setBlocking(true, false);
     Items[17] = new ("Overlays", 0) cSelectNextEventOverlay;
-    Items[17]->func_001C0128(true, false);
+    Items[17]->setBlocking(true, false);
     Items[18] = new ("Overlays", 0) cHelpRaceOverlay;
-    Items[18]->func_001C0128(false, false);
+    Items[18]->setBlocking(false, false);
     cAppMan::TheAppMan->Unknown728->func_001F4440();
     if (D_0032B390.Roster.Unknown320 == 6) {
         cAppMan::TheAppMan->Unknown728->func_001F99F8(0x2CA, 0);
@@ -267,12 +268,12 @@ void cOverlayMan::hideAll()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A77A8__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", isInputBlocked__11cOverlayMan);
 #ifdef SKIP_ASM
-bool cOverlayMan::func_001A77A8()
+bool cOverlayMan::isInputBlocked()
 {
     for (int i = 0; i < 19; i++) {
-        if (Items[i]->func_001C0108()) {
+        if (Items[i]->blocksInput()) {
             return true;
         }
     }
@@ -280,12 +281,12 @@ bool cOverlayMan::func_001A77A8()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A77F8__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", isGamePaused__11cOverlayMan);
 #ifdef SKIP_ASM
-bool cOverlayMan::func_001A77F8()
+bool cOverlayMan::isGamePaused()
 {
     for (int i = 0; i < 19; i++) {
-        if (Items[i]->func_001C00E8()) {
+        if (Items[i]->pausesGame()) {
             return true;
         }
     }
@@ -335,11 +336,11 @@ void cOverlayMan::render()
     graphics->SetPixelTest(2, 2, 0.08f);
     for (int i = 0; i < 19; i++) {
         graphics->SetDrawLayer(4);
-        Items[i]->func_001A7F40();
+        Items[i]->renderBackForView();
     }
     for (int i = 0; i < 19; i++) {
         graphics->SetDrawLayer(9);
-        Items[i]->func_001A8110();
+        Items[i]->renderFrontForView();
     }
     graphics->PopViewport();
     graphics->SetPixelTest(1, 2, 0.08f);
@@ -360,9 +361,9 @@ void cOverlayMan::update()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A7B30__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", saveAllFlags__11cOverlayMan);
 #ifdef SKIP_ASM
-void cOverlayMan::func_001A7B30()
+void cOverlayMan::saveAllFlags()
 {
     for (int i = 0; i < 19; i++) {
         Items[i]->saveFlags();
@@ -370,9 +371,9 @@ void cOverlayMan::func_001A7B30()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A7B88__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", restoreAllFlags__11cOverlayMan);
 #ifdef SKIP_ASM
-void cOverlayMan::func_001A7B88()
+void cOverlayMan::restoreAllFlags()
 {
     for (int i = 0; i < 19; i++) {
         Items[i]->restoreFlags();
@@ -396,25 +397,25 @@ cPopFinishOverlay* cOverlayMan::getPopFinishOverlay()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A7C40__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", getReplayControlOverlay__11cOverlayMan);
 #ifdef SKIP_ASM
-cScreenOverlay* cOverlayMan::func_001A7C40()
+cScreenOverlay* cOverlayMan::getReplayControlOverlay()
 {
     return Items[5];
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A7C48__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", getLessonOverlay__11cOverlayMan);
 #ifdef SKIP_ASM
-cScreenOverlay* cOverlayMan::func_001A7C48()
+cScreenOverlay* cOverlayMan::getLessonOverlay()
 {
     return Items[10];
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A7C50__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", getLessonControllerOverlay__11cOverlayMan);
 #ifdef SKIP_ASM
-cScreenOverlay* cOverlayMan::func_001A7C50()
+cScreenOverlay* cOverlayMan::getLessonControllerOverlay()
 {
     return Items[14];
 }
@@ -486,7 +487,7 @@ void cScreenOverlay::show(int arg)
 {
     unsigned int bit = arg < 0 ? 0xFFFFFFFF : 1 << arg;
 
-    if (func_001C0040()) {
+    if (isPerView()) {
         if (!(bit & Flags)) {
             onShow(arg);
         }
@@ -504,7 +505,7 @@ void cScreenOverlay::hide(int arg)
 {
     unsigned int bit = arg < 0 ? 0xFFFFFFFF : 1 << arg;
 
-    if (func_001C0040()) {
+    if (isPerView()) {
         if (bit & Flags) {
             onHide(arg);
         }
@@ -519,9 +520,9 @@ void cScreenOverlay::hide(int arg)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A7F40__14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", renderBackForView__14cScreenOverlay);
 #ifdef SKIP_ASM
-void cScreenOverlay::func_001A7F40()
+void cScreenOverlay::renderBackForView()
 {
     if (Flags != 0) {
         cGame* game = cAppMan::TheAppMan->Unknown730;
@@ -542,9 +543,9 @@ void cScreenOverlay::func_001A7F40()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A8110__14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", renderFrontForView__14cScreenOverlay);
 #ifdef SKIP_ASM
-void cScreenOverlay::func_001A8110()
+void cScreenOverlay::renderFrontForView()
 {
     if (Flags != 0) {
         cGame* game = cAppMan::TheAppMan->Unknown730;
@@ -675,9 +676,9 @@ void cScreenOverlay::playBackSound()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A8668__14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", playConfirmSound__14cScreenOverlay);
 #ifdef SKIP_ASM
-void cScreenOverlay::func_001A8668()
+void cScreenOverlay::playConfirmSound()
 {
     gpBXAudio->PlayMenuSelect();
 }
@@ -1044,10 +1045,10 @@ void cBackdropOverlay::func_001A8FA0(float x, float y, float time, float unknown
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A91C8__16cBackdropOverlayfffff);
+INCLUDE_ASM("ui/overlayman", drawChangeBar__16cBackdropOverlayfffff);
 #ifdef SKIP_ASM
 // Draws a percentage bar for a change from one value to another, with the new value and a word for it.
-void cBackdropOverlay::func_001A91C8(float x, float y, float from, float to, float time)
+void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, float time)
 {
     float difference = to - from;
     tARGB base(1.0f, 0.0f, 0.0f, 0.8f);
@@ -1197,10 +1198,10 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayiffff);
+INCLUDE_ASM("ui/overlayman", drawBox__16cBackdropOverlayiffff);
 #ifdef SKIP_ASM
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
-void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, float height)
+void cBackdropOverlay::drawBox(int flags, float x, float y, float width, float height)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
@@ -1403,7 +1404,7 @@ int cBackdropOverlay::getMessageAnswer(int pad)
         return 2;
     }
     if (Unknown330 != 0 && (buttons & 0x800)) {
-        func_001A8668();
+        playConfirmSound();
         Unknown328[0] = 0;
         return 1;
     }
@@ -1465,13 +1466,14 @@ void cResultsOverlay::drawHeader(float y)
     top += 7.0f;
     cUnknownTextTable* texts = static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50);
     cScreenOverlay::Unknown08->textShadowed(0.78f, 116.0f, top,
-                                             LOCALE_getstr(texts, D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+                                             LOCALE_getstr(texts,
+                                             D_0032B390.getTrackNameId(D_0032B390.Roster.Unknown31C)));
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001AB028__15cResultsOverlay);
+INCLUDE_ASM("ui/overlayman", drawColumnDivider__15cResultsOverlay);
 #ifdef SKIP_ASM
-void cResultsOverlay::func_001AB028()
+void cResultsOverlay::drawColumnDivider()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(5);
@@ -1677,7 +1679,7 @@ void cPauseMenuOverlay::onShow(int arg)
             entry->Unknown08 = func_0017F158(cAppMan::TheAppMan->Unknown730);
             break;
         case 10:
-            entry->Unknown08 = cAppMan::TheAppMan->Unknown730->func_0017F190();
+            entry->Unknown08 = cAppMan::TheAppMan->Unknown730->getSplitMode();
             break;
         case 11:
             entry->Unknown08 = getCamera(0)->getViewNumber();
@@ -1736,7 +1738,7 @@ void cPauseMenuOverlay::renderFront()
 {
     if (Unknown328[0] == 0) {
         if (Unknown430 == 2) {
-            func_001CF628();
+            drawManager();
         } else {
             tPauseMenuPage* page = Unknown7E0[PageDepth];
             if (page->Unknown120) {
@@ -1758,7 +1760,7 @@ void cPauseMenuOverlay::updateOverlay()
             if (isManagerSaved()) {
                 D_0032B390.Unknown3704 = true;
                 D_0032B390.applyOptions();
-                D_0032B390.func_00161840();
+                D_0032B390.clearAllNew();
                 D_0032B390.Unknown3260 = 2;
                 cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
             }
@@ -1793,7 +1795,7 @@ void cPauseMenuOverlay::updateOverlay()
         if (Unknown7EC != 0) {
             D_0032B390.Unknown3704 = true;
             D_0032B390.applyOptions();
-            D_0032B390.func_00161840();
+            D_0032B390.clearAllNew();
             D_0032B390.Unknown3260 = 2;
             cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
         } else {
@@ -1988,7 +1990,7 @@ void cPauseMenuOverlay::updateMainPage()
             page->Unknown014 = 0;
         }
     } else if (buttons & 0x800) {
-        func_001A8668();
+        playConfirmSound();
         switch (page->Entries[page->Unknown014].Unknown00) {
         case 1:
             popPage();
@@ -2216,7 +2218,7 @@ void cPauseMenuOverlay::updateOptionsPage()
             }
             int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(0) * 50.0f);
             if (entry->Unknown08 != value) {
-                gpBXAudio->func_00212E98(0);
+                gpBXAudio->PlayVolumeTick(0);
             }
             entry->Unknown08 = value;
             D_0032B390.getOptions()->Unknown1650 = gpBXAudio->GetCurrSetVolume(0);
@@ -2230,7 +2232,7 @@ void cPauseMenuOverlay::updateOptionsPage()
             }
             int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(1) * 50.0f);
             if (entry->Unknown08 != value) {
-                gpBXAudio->func_00212E98(1);
+                gpBXAudio->PlayVolumeTick(1);
             }
             entry->Unknown08 = value;
             D_0032B390.getOptions()->Unknown1654 = gpBXAudio->GetCurrSetVolume(1);
@@ -2244,7 +2246,7 @@ void cPauseMenuOverlay::updateOptionsPage()
             }
             int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(2) * 50.0f);
             if (entry->Unknown08 != value) {
-                gpBXAudio->func_00212E98(2);
+                gpBXAudio->PlayVolumeTick(2);
             }
             entry->Unknown08 = value;
             D_0032B390.getOptions()->Unknown1658 = gpBXAudio->GetCurrSetVolume(2);
@@ -2258,7 +2260,7 @@ void cPauseMenuOverlay::updateOptionsPage()
             }
             int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(4) * 50.0f);
             if (entry->Unknown08 != value) {
-                gpBXAudio->func_00212E98(4);
+                gpBXAudio->PlayVolumeTick(4);
             }
             entry->Unknown08 = value;
             D_0032B390.getOptions()->Unknown1664 = gpBXAudio->GetCurrSetVolume(4);
@@ -2272,7 +2274,7 @@ void cPauseMenuOverlay::updateOptionsPage()
             }
             int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(3) * 50.0f);
             if (entry->Unknown08 != value) {
-                gpBXAudio->func_00212E98(3);
+                gpBXAudio->PlayVolumeTick(3);
             }
             entry->Unknown08 = value;
             D_0032B390.getOptions()->Unknown1660 = gpBXAudio->GetCurrSetVolume(3);
@@ -2289,15 +2291,15 @@ void cPauseMenuOverlay::updateOptionsPage()
             break;
         case 8:
             cAppMan::TheAppMan->setBrightness(entry->Unknown08 / 50.0f);
-            func_001A8668();
+            playConfirmSound();
             break;
         case 9:
             cAppMan::TheAppMan->Unknown730->func_0017F168(entry->Unknown08);
-            func_001A8668();
+            playConfirmSound();
             break;
         case 10:
-            cAppMan::TheAppMan->Unknown730->func_0017F1A0(entry->Unknown08 != 0);
-            func_001A8668();
+            cAppMan::TheAppMan->Unknown730->setSplitMode(entry->Unknown08 != 0);
+            playConfirmSound();
             break;
         case 11:
         case 12: {
@@ -2313,11 +2315,11 @@ void cPauseMenuOverlay::updateOptionsPage()
             } else if (entry->Unknown00 == 12) {
                 D_0032B390.Options.Unknown16A0[1] = entry->Unknown08;
             }
-            func_001A8668();
+            playConfirmSound();
             break;
         }
         default:
-            func_001A8668();
+            playConfirmSound();
             break;
         }
     } else if (pressed & 0x20001) {
@@ -2352,7 +2354,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__17cCountdownOverlay);
 #ifdef SKIP_ASM
 void cCountdownOverlay::updateOverlay()
 {
-    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown38->isGamePaused()) {
         return;
     }
     cAI* ai = cAppMan::TheAppMan->Unknown730->Unknown1C;
@@ -2377,7 +2379,7 @@ INCLUDE_ASM("ui/overlayman", renderBack__17cCountdownOverlay);
 #ifdef SKIP_ASM
 void cCountdownOverlay::renderBack()
 {
-    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown38->isGamePaused()) {
         return;
     }
     if (func_0017F158(cAppMan::TheAppMan->Unknown730) == 2) {
@@ -2468,7 +2470,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__17cPopFinishOverlay);
 #ifdef SKIP_ASM
 void cPopFinishOverlay::updateOverlay()
 {
-    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown38->isGamePaused()) {
         return;
     }
     for (int i = 0; i < 2; i++) {
@@ -2482,7 +2484,8 @@ void cPopFinishOverlay::updateOverlay()
                 switch (D_0032B390.Roster.Unknown320) {
                 case 3:
                 case 5: {
-                    cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(i)->Unknown14);
+                    cBoarder* boarder =
+                        reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->getView(i)->Unknown14);
                     int score = boarder->Unknown5820.Unknown74.Unknown7C;
                     if (!(static_cast<float>(boarder->Unknown418) <= 0.0f)) {
                         usprintf(Entries[i].Unknown16, "%d", score);
@@ -2514,9 +2517,10 @@ void cPopFinishOverlay::updateOverlay()
                     break;
                 }
                 case 9: {
-                    cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(i)->Unknown14);
+                    cBoarder* boarder =
+                        reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->getView(i)->Unknown14);
                     Entries[i].Unknown00 = true;
-                    formatRaceTime(boarder->func_0011F2A0(), Entries[i].Unknown16);
+                    formatRaceTime(boarder->estimateFinishTime(), Entries[i].Unknown16);
                     break;
                 }
                 case 2:
@@ -2524,7 +2528,8 @@ void cPopFinishOverlay::updateOverlay()
                     if (D_0032B390.Roster.Unknown320 == 2 || (D_0032B390.Roster.Unknown320 == 4 && D_0032B390.getHeat() == 2)) {
                         Entries[i].Unknown00 = true;
                     }
-                    cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(i)->Unknown14);
+                    cBoarder* boarder =
+                        reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->getView(i)->Unknown14);
                     int place = boarder->Unknown110;
                     int medal = getRaceMedal(place);
                     Entries[i].Unknown14[0] = place + '1';
@@ -2542,7 +2547,7 @@ void cPopFinishOverlay::updateOverlay()
                         Entries[i].Unknown10 = -1;
                         break;
                     }
-                    formatRaceTime(boarder->func_0011F2A0(), Entries[i].Unknown16);
+                    formatRaceTime(boarder->estimateFinishTime(), Entries[i].Unknown16);
                     break;
                 }
                 case 7:
@@ -2560,7 +2565,7 @@ INCLUDE_ASM("ui/overlayman", renderBack__17cPopFinishOverlay);
 #ifdef SKIP_ASM
 void cPopFinishOverlay::renderBack()
 {
-    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown38->isGamePaused()) {
         return;
     }
     if (cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->Flags) {
@@ -2610,16 +2615,17 @@ void cPopFinishOverlay::renderFront()
             cAppMan::TheAppMan->Unknown724->SetDrawLayer(7);
         }
         Unknown08->textCentred(2.1f, 320.0f, 158.0f, appText(0xE43));
-        times[view] = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(view)->Unknown14)->getRaceTime();
+        times[view] =
+            reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->getView(view)->Unknown14)->getRaceTime();
         unsigned short score[24];
-        func_001A6C90(times[view], score);
+        formatSignedTime(times[view], score);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.scaleAlpha(Entries[view].Unknown38);
         Unknown08->textRight(1.05f, 305.0f, 220.0f, score);
         D_0032B390.getRecords(2, roster->Unknown31C);
         int difference = times[view] - roster->Unknown32C;
         unsigned short text[24];
-        func_001A6C90(difference, text);
+        formatSignedTime(difference, text);
         if (difference >= 0) {
             D_00337FE8.setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
             unsigned short plus[24];
@@ -2636,7 +2642,7 @@ void cPopFinishOverlay::renderFront()
     if (!Entries[view].Unknown00) {
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.scaleAlpha(Entries[view].Unknown38);
-        cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D28()->Unknown14);
+        cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->getCurrentView()->Unknown14);
         if (boarder->Unknown418 <= 0) {
             Unknown08->textCentred(2.1f, 320.0f, 225.0f, appText(0xE5B));
         } else {
@@ -2831,12 +2837,12 @@ void cRaceResultsOverlay::func_001AF950()
             cResultsOverlay::Unknown34++;
         }
         UnknownC4 = 1;
-        func_001BFC10(0, 37.0f);
-        func_001BFC10(1, 37.0f);
-        func_001BFC10(2, 37.0f);
-        func_001BFC10(3, 37.0f);
-        func_001BFC10(4, 37.0f);
-        func_001BFC10(5, 37.0f);
+        setRowHeight(0, 37.0f);
+        setRowHeight(1, 37.0f);
+        setRowHeight(2, 37.0f);
+        setRowHeight(3, 37.0f);
+        setRowHeight(4, 37.0f);
+        setRowHeight(5, 37.0f);
     } else {
         int lost = 1;
         for (i = 0; i < roster->Count / 2; i++) {
@@ -2911,7 +2917,7 @@ void cRaceResultsOverlay::func_001AF950()
         }
         if (UnknownC4 && roster->Entries[entry].Unknown65 >= 0) {
             Unknown1C = getRaceMedal(i);
-            func_001B1BA8();
+            setMedalText();
         }
     }
 }
@@ -3010,7 +3016,7 @@ void cRaceResultsOverlay::func_001B0188()
         }
         if (UnknownC4 && roster->Entries[entry].Unknown65 >= 0) {
             Unknown1C = getRaceMedal(i);
-            func_001B1BA8();
+            setMedalText();
         }
     }
 }
@@ -3120,7 +3126,7 @@ void cRaceResultsOverlay::func_001B0BB8()
     if (roster->Count == 1) {
         Unknown1C = getShowoffMedal(D_0032B390.Unknown3264.getRecord(0)->Unknown7C, roster->Unknown31C);
         if (roster->Unknown320 == 5) {
-            func_001B1BA8();
+            setMedalText();
         }
         setRowLayout(140.0f, 3.0f);
         setColumnX(0, 191.0f);
@@ -3311,10 +3317,10 @@ void cRaceResultsOverlay::func_001B1AA8()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001B1BA8__19cRaceResultsOverlay);
+INCLUDE_ASM("ui/overlayman", setMedalText__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
 // Sets the text for the medal the rider has now against the one before the race (Unknown1C).
-void cRaceResultsOverlay::func_001B1BA8()
+void cRaceResultsOverlay::setMedalText()
 {
     const unsigned short* better = appText(0x248);
     const unsigned short* worse = appText(0x246);
@@ -3343,7 +3349,7 @@ void cRaceResultsOverlay::renderBack()
         return;
     }
     if (Unknown430 == 2) {
-        func_001CF628();
+        drawManager();
         return;
     }
     if (D_0032B390.Roster.Unknown320 == 2) {
@@ -3360,7 +3366,7 @@ void cRaceResultsOverlay::renderBack()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (UnknownC8) {
         if (D_0032B390.Roster.Count == 2) {
-            func_001AB028();
+            drawColumnDivider();
             if (UnknownE8) {
                 graphics->SetDrawLayer(7);
                 D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -3399,7 +3405,7 @@ void cRaceResultsOverlay::renderBack()
             y += 37.0f;
         }
     } else if (D_0032B390.Roster.Unknown320 == 1 && D_0032B390.Roster.Count == 2) {
-        func_001AB028();
+        drawColumnDivider();
     }
 }
 #endif
@@ -3453,7 +3459,7 @@ void cRaceResultsOverlay::renderFront()
         return;
     }
     if (Unknown430 == 2) {
-        func_001CF628();
+        drawManager();
         return;
     }
     cResultsOverlay::renderFront();
@@ -3508,9 +3514,11 @@ void cRaceResultsOverlay::renderFront()
         for (int i = 0; i < cResultsOverlay::Unknown04; i++) {
             int entry = results->Unknown00[i];
             if (roster->Entries[entry].Unknown65 == -1) {
-                func_001A91C8(gResultsColumnPositions[2], gResultsRowPositions[i] + 3.0f, results->Unknown30[entry].UnknownA4[0], results->Unknown30[entry].UnknownAC[0], time);
+                drawChangeBar(gResultsColumnPositions[2], gResultsRowPositions[i] + 3.0f,
+                    results->Unknown30[entry].UnknownA4[0], results->Unknown30[entry].UnknownAC[0], time);
                 if (D_0032B390.countPlayers() == 2) {
-                    func_001A91C8(gResultsColumnPositions[3], gResultsRowPositions[i] + 3.0f, results->Unknown30[entry].UnknownA4[1], results->Unknown30[entry].UnknownAC[1], time);
+                    drawChangeBar(gResultsColumnPositions[3], gResultsRowPositions[i] + 3.0f,
+                        results->Unknown30[entry].UnknownA4[1], results->Unknown30[entry].UnknownAC[1], time);
                 }
                 D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                 D_00337FE8.scaleAlpha(cBackdropOverlay::Unknown70);
@@ -3539,7 +3547,7 @@ void cRaceResultsOverlay::renderFront()
                                                      (gRiderRecords + roster->Entries[entry].Unknown38)->Unknown04);
             unsigned short text[24];
             int time = D_0032B390.Unknown3264.Unknown18[entry];
-            func_001A6C90(time, text);
+            formatSignedTime(time, text);
             cScreenOverlay::Unknown04->textShadowed(0.92f, 320.0f, y, text);
             differences[i] = time - D_0032B390.Roster.Unknown32C;
             if (differences[i] < 0) {
@@ -3549,7 +3557,7 @@ void cRaceResultsOverlay::renderFront()
             }
             D_00337FE8.scaleAlpha(cBackdropOverlay::Unknown70);
             unsigned short difference[16];
-            func_001A6C90(differences[i], difference);
+            formatSignedTime(differences[i], difference);
             cScreenOverlay::Unknown04->textShadowed(0.92f, 430.0f, i * 25.0f + 200.0f, difference);
         }
         cUnknown195FF0 message;
@@ -3605,7 +3613,7 @@ void cRaceResultsOverlay::updateOverlay()
         if (isManagerDone()) {
             if (isManagerSaved()) {
                 D_0032B390.applyOptions();
-                D_0032B390.func_00161840();
+                D_0032B390.clearAllNew();
                 D_0032B390.Unknown3260 = 2;
                 cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
             } else {
@@ -3635,7 +3643,7 @@ void cRaceResultsOverlay::updateOverlay()
             return;
         }
         D_0032B390.applyOptions();
-        D_0032B390.func_00161840();
+        D_0032B390.clearAllNew();
         D_0032B390.Unknown3260 = 2;
         cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
     } else {
@@ -3644,7 +3652,7 @@ void cRaceResultsOverlay::updateOverlay()
             return;
         }
         if (buttons & 0x800) {
-            func_001A8668();
+            playConfirmSound();
             switch (Entries[cResultsOverlay::Unknown38].Unknown00) {
             case 0:
                 cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(1, -1);
@@ -3675,7 +3683,7 @@ void cRaceResultsOverlay::updateOverlay()
                             cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(0x11, -1);
                         }
                     } else {
-                        cAppMan::TheAppMan->Unknown730->Unknown1C->func_00113BB0();
+                        cAppMan::TheAppMan->Unknown730->Unknown1C->endRaceGoOn();
                     }
                 } else {
                     cAppMan::TheAppMan->Unknown730->Unknown38->getSelectNextEventOverlay()->func_001BDA30(true);
@@ -3817,7 +3825,7 @@ void cViewHiScoresOverlay::updateOverlay()
     cResultsOverlay::updateOverlay();
     int buttons = getPressed(-1);
     if (buttons != 0 && (buttons & 0x20) != 0) {
-        func_001A8668();
+        playConfirmSound();
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0xB, -1);
         cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(1, -1);
     }
@@ -4232,16 +4240,16 @@ cUnlockedOverlay::cUnlockedOverlay()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001B5BF8__16cUnlockedOverlayii);
+INCLUDE_ASM("ui/overlayman", addUnlockLine__16cUnlockedOverlayii);
 #ifdef SKIP_ASM
 // Descriptive name: textTable. The application's text table. Retail reads the table before the call that gives the id; with
-// the member read in place, or appText(), it is read after it (func_001B5BF8 falls to about 90%).
+// the member read in place, or appText(), it is read after it (addUnlockLine falls to about 90%).
 inline cUnknownTextTable* textTable()
 {
     return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50);
 }
 
-void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
+void cUnlockedOverlay::addUnlockLine(int kind, int slot)
 {
     int count = UnlockCounts[slot][kind];
     if (count >= 2) {
@@ -4257,18 +4265,18 @@ void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
         } else if (kind == 2) {
             if (LastUnlocks[slot][kind] == 6) {
                 formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind],
-                    LOCALE_getstr(textTable(), D_0032B390.func_0016B650(6)));
+                    LOCALE_getstr(textTable(), D_0032B390.getTrackNameId(6)));
                 LinePictures[NumLines] = 0x58;
                 NumLines++;
             } else if (LastUnlocks[slot][kind] == 7) {
                 formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind],
-                    LOCALE_getstr(textTable(), D_0032B390.func_0016B650(7)));
+                    LOCALE_getstr(textTable(), D_0032B390.getTrackNameId(7)));
                 LinePictures[NumLines] = -1;
                 NumLines++;
             }
         } else if (kind == 0 || kind == 1) {
             formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind],
-                LOCALE_getstr(textTable(), D_0032B390.func_0016B650(LastUnlocks[slot][kind])));
+                LOCALE_getstr(textTable(), D_0032B390.getTrackNameId(LastUnlocks[slot][kind])));
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
         } else if (kind == 5) {
@@ -4341,15 +4349,15 @@ void cUnlockedOverlay::onShow(int arg)
     NumLines = 0;
     for (int slot = 0; slot < 4; slot++) {
         if (HasUnlocks[slot]) {
-            func_001B5BF8(5, slot);
-            func_001B5BF8(9, slot);
-            func_001B5BF8(8, slot);
-            func_001B5BF8(4, slot);
-            func_001B5BF8(3, slot);
-            func_001B5BF8(2, slot);
-            func_001B5BF8(1, slot);
-            func_001B5BF8(0, slot);
-            func_001B5BF8(6, slot);
+            addUnlockLine(5, slot);
+            addUnlockLine(9, slot);
+            addUnlockLine(8, slot);
+            addUnlockLine(4, slot);
+            addUnlockLine(3, slot);
+            addUnlockLine(2, slot);
+            addUnlockLine(1, slot);
+            addUnlockLine(0, slot);
+            addUnlockLine(6, slot);
             Unknown1B0[slot] = D_0032B390.getPlayerName(D_0032B390.getSlotId(slot));
             if (UnlockCounts[slot][5] > 0 || UnlockCounts[slot][4] > 0) {
                 Unknown1C0[slot] = (gRiderRecords + D_0032B390.getRiderId(D_0032B390.getSlotId(slot)))->Unknown04;
@@ -4489,7 +4497,7 @@ void cUnlockedOverlay::updateOverlay()
     }
     int buttons = getPressed(-1);
     if (buttons != 0 && (buttons & 0x800) != 0) {
-        func_001A8668();
+        playConfirmSound();
         if (Entries[Unknown38].Unknown00 == 0) {
             cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0xD, -1);
             cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(1, -1);
@@ -4568,7 +4576,7 @@ void cHiScoreRecordOverlay::onShow(int arg)
         setColumnHeader(3, appText(0xE5E));
     }
     Unknown110 = 0;
-    func_001B81B8();
+    showNextRecord();
 }
 #endif
 
@@ -4689,7 +4697,7 @@ void cHiScoreRecordOverlay::renderFront()
         formatRaceTime(roster->Unknown32C, best);
         cScreenOverlay::Unknown04->textRight(0.9f, 400.0f, 210.0f, best);
         unsigned short difference[24];
-        func_001A6C90(part->Entries[0].Unknown10 - roster->Unknown32C, difference);
+        formatSignedTime(part->Entries[0].Unknown10 - roster->Unknown32C, difference);
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
         D_00337FE8.Colour.A = Unknown70;
         cScreenOverlay::Unknown04->textRight(0.9f, 400.0f, 230.0f, difference);
@@ -4776,7 +4784,7 @@ void cHiScoreRecordOverlay::updateOverlay()
     }
     if (buttons & 0x800) {
         char character = gNameEntryCharacters[CursorRow][CursorColumn];
-        func_001A8668();
+        playConfirmSound();
         if (character == 0x64) {
             playBackSound();
             if (ReplaceName) {
@@ -4788,7 +4796,7 @@ void cHiScoreRecordOverlay::updateOverlay()
             }
         } else if (character == 0x65) {
             ReplaceName = true;
-            if (func_001B81B8() == 0) {
+            if (showNextRecord() == 0) {
                 int unlocked = 0;
                 int count = gNumPrizes;
                 const tAIUnknown335400* entries = gPrizes;
@@ -4821,10 +4829,10 @@ void cHiScoreRecordOverlay::updateOverlay()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001B81B8__21cHiScoreRecordOverlay);
+INCLUDE_ASM("ui/overlayman", showNextRecord__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
 // 96.5%, see doc/problematic_functions.md
-int cHiScoreRecordOverlay::func_001B81B8()
+int cHiScoreRecordOverlay::showNextRecord()
 {
     tHiScoreRecord* record = &gBeatenRecords[Unknown110];
     tAIUnknownCoursePart* part = record->Unknown08;
@@ -4941,7 +4949,7 @@ void cSaveOverlay::drawSaving()
     float bottom = top + height;
     float left = 104.0f;
     float step = 412.0f / 15.0f;
-    func_001A9F80(1, left, top, 412.0f, height);
+    drawBox(1, left, top, 412.0f, height);
     graphics->SetDrawLayer(0x10);
     graphics->SetTexture(-1, 0);
     D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
@@ -4953,14 +4961,14 @@ void cSaveOverlay::drawSaving()
     if (mProgress > 0.0f) {
         float filled = step * 14.0f * mProgress + step; // named: the match needs it
         D_00337FE8.setColour(0.8f, 0.0f, 0.9f, 0.0f);
-        func_001A9F80(1, left - 1.0f, top, filled, height);
+        drawBox(1, left - 1.0f, top, filled, height);
     }
     graphics->SetDrawLayer(0x12);
     D_00337FE8.Colour.A = 1.0f;
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
-    func_001A9F80(2, 104.0f, top - 0.5f, 412.0f, height);
+    drawBox(2, 104.0f, top - 0.5f, 412.0f, height);
     cFont* font = cAppMan::TheAppMan->Unknown60;
     unsigned short message[0x100];
     cUnknown195FF0 text;
@@ -4986,13 +4994,13 @@ void cSaveOverlay::drawSaving()
     text.addText(message);
     text.setAlign(1);
     text.draw(-1, 0);
-    func_001D3A88();
+    drawCardWarning();
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001D3A88__12cSaveOverlay);
+INCLUDE_ASM("ui/overlayman", drawCardWarning__12cSaveOverlay);
 #ifdef SKIP_ASM
-void cSaveOverlay::func_001D3A88()
+void cSaveOverlay::drawCardWarning()
 {
     const unsigned short* message;
     if (mpMemCard->IsRemovable()) {
@@ -5322,11 +5330,11 @@ void cSaveOverlay::OnHighlightPrevDevice()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001D3A58__12cSaveOverlay);
+INCLUDE_ASM("ui/overlayman", onDeviceSelected__12cSaveOverlay);
 #ifdef SKIP_ASM
-void cSaveOverlay::func_001D3A58()
+void cSaveOverlay::onDeviceSelected()
 {
-    func_001A8668();
+    playConfirmSound();
 }
 #endif
 
@@ -5352,17 +5360,17 @@ void cSaveOverlay::OnHighlightPrevFile()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001D3A50__12cSaveOverlay);
+INCLUDE_ASM("ui/overlayman", onAccept__12cSaveOverlay);
 #ifdef SKIP_ASM
-void cSaveOverlay::func_001D3A50()
+void cSaveOverlay::onAccept()
 {
-    func_001A8668();
+    playConfirmSound();
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001D3A48__12cSaveOverlay);
+INCLUDE_ASM("ui/overlayman", onCancel__12cSaveOverlay);
 #ifdef SKIP_ASM
-void cSaveOverlay::func_001D3A48()
+void cSaveOverlay::onCancel()
 {
     playBackSound();
 }
@@ -5499,7 +5507,7 @@ void cPointDistributionOverlay::updateOverlay()
         if (D_0032B390.Unknown370C == 1) {
             D_0032B390.getRank(D_0032B390.getSlotId(0));
             tAIUnknown331EA8* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
-            cAppMan::TheAppMan->Unknown730->Unknown1C->func_00113BB0();
+            cAppMan::TheAppMan->Unknown730->Unknown1C->endRaceGoOn();
             D_0032B390.Unknown3260 = 0x30;
             cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
             char path[64];
@@ -5522,7 +5530,7 @@ void cPointDistributionOverlay::renderFront()
         return;
     }
     if (Unknown430 == 2) {
-        func_001CF628();
+        drawManager();
         return;
     }
     if (Unknown444) {
@@ -5816,7 +5824,7 @@ void cSelectNextVenueOverlay::updateOverlay()
     if (leave) {
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0x10, -1);
         D_0032B390.applyOptions();
-        cAppMan::TheAppMan->Unknown730->Unknown1C->func_00113BB0();
+        cAppMan::TheAppMan->Unknown730->Unknown1C->endRaceGoOn();
         D_0032B390.Unknown3260 = 2;
     }
 }
@@ -5831,7 +5839,7 @@ void cSelectNextVenueOverlay::renderFront()
         return;
     }
     if (Unknown430 == 2) {
-        func_001CF628();
+        drawManager();
         return;
     }
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x10);
@@ -6009,7 +6017,7 @@ void cSelectNextEventOverlay::updateOverlay()
             } else if (buttons & 0x800) {
                 switch (SelectedLine) {
                 case 0:
-                    func_001A8668();
+                    playConfirmSound();
                     if (D_0032B390.getRoster()->Unknown320 == 4 || D_0032B390.getRoster()->Unknown320 == 5) {
                         D_0032B390.Unknown3818 = kGameMode4;
                         D_0032B390.Unknown381C = D_0032B390.Options.Unknown16B0;
@@ -6020,7 +6028,7 @@ void cSelectNextEventOverlay::updateOverlay()
                     leave = 1;
                     break;
                 case 1:
-                    func_001A8668();
+                    playConfirmSound();
                     if (D_0032B390.getRoster()->Unknown320 == 4 || D_0032B390.getRoster()->Unknown320 == 5) {
                         D_0032B390.Unknown3818 = kGameMode5;
                         D_0032B390.Unknown381C = D_0032B390.countPlayers();
@@ -6032,18 +6040,18 @@ void cSelectNextEventOverlay::updateOverlay()
                     break;
                 case 2:
                     if (LineEnabled[2]) {
-                        func_001A8668();
+                        playConfirmSound();
                         leave = 1;
                         D_0032B390.Unknown3818 = kGameMode7;
                         D_0032B390.Unknown381C = D_0032B390.countPlayers();
                     }
                     break;
                 case 3:
-                    func_001A8668();
+                    playConfirmSound();
                     setMessage(appText(0x169), 0, appText(0x1D6), 0, appText(0x188));
                     break;
                 case 4:
-                    func_001A8668();
+                    playConfirmSound();
                     if (D_0032B390.takeSoundOptions()) {
                         Unknown430 = 1;
                         setMessage(appText(0x1BC), 0, appText(0x1D6), appText(0x188), appText(0x154));
@@ -6065,11 +6073,11 @@ void cSelectNextEventOverlay::updateOverlay()
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0x11, -1);
         if (SelectedLine == 3) {
             D_0032B390.applyOptions();
-            cAppMan::TheAppMan->Unknown730->Unknown1C->func_00113BB0();
+            cAppMan::TheAppMan->Unknown730->Unknown1C->endRaceGoOn();
             D_0032B390.Unknown3260 = 0x10;
         } else if (SelectedLine == 4) {
             D_0032B390.applyOptions();
-            cAppMan::TheAppMan->Unknown730->Unknown1C->func_00113BB0();
+            cAppMan::TheAppMan->Unknown730->Unknown1C->endRaceGoOn();
             D_0032B390.Unknown3260 = 2;
         } else {
             cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(0x10, -1);
@@ -6087,7 +6095,7 @@ void cSelectNextEventOverlay::renderFront()
         return;
     }
     if (Unknown430 == 2) {
-        func_001CF628();
+        drawManager();
         return;
     }
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x10);
@@ -6335,7 +6343,7 @@ INCLUDE_ASM("ui/overlayman", __20cPopAsyncLoadOverlay);
 
 INCLUDE_ASM("ui/overlayman", __tf20cPopAsyncLoadOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0040__17cPopFinishOverlay);
+INCLUDE_ASM("ui/overlayman", isPerView__17cPopFinishOverlay);
 
 INCLUDE_ASM("ui/overlayman", getPopFinishOverlay__17cPopFinishOverlay);
 
@@ -6351,7 +6359,7 @@ INCLUDE_ASM("ui/overlayman", __17cCountdownOverlay);
 
 INCLUDE_ASM("ui/overlayman", __tf17cCountdownOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001D3AE0__17cPauseMenuOverlay);
+INCLUDE_ASM("ui/overlayman", callbackWriteFailed__17cPauseMenuOverlay);
 
 INCLUDE_ASM("ui/overlayman", callbackWriteEnd__17cPauseMenuOverlay);
 
@@ -6393,7 +6401,7 @@ INCLUDE_ASM("ui/overlayman", _$_20cViewHiScoresOverlay);
 
 INCLUDE_ASM("ui/overlayman", __tf20cViewHiScoresOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001D3AE0__19cRaceResultsOverlay);
+INCLUDE_ASM("ui/overlayman", callbackWriteFailed__19cRaceResultsOverlay);
 
 INCLUDE_ASM("ui/overlayman", callbackWriteEnd__19cRaceResultsOverlay);
 
@@ -6451,9 +6459,9 @@ INCLUDE_ASM("ui/overlayman", setColumnX__15cResultsOverlayif);
 
 INCLUDE_ASM("ui/overlayman", getColumnX__C15cResultsOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001BFC10__15cResultsOverlayif);
+INCLUDE_ASM("ui/overlayman", setRowHeight__15cResultsOverlayif);
 
-INCLUDE_ASM("ui/overlayman", func_001BFC40__C15cResultsOverlayi);
+INCLUDE_ASM("ui/overlayman", getRowHeight__C15cResultsOverlayi);
 
 INCLUDE_ASM("ui/overlayman", _$_15cResultsOverlay);
 
@@ -6465,7 +6473,7 @@ INCLUDE_ASM("ui/overlayman", getInput__12cSaveOverlay);
 
 INCLUDE_ASM("ui/overlayman", isManagerActive__12cSaveOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BFDF8__12cSaveOverlayi);
+INCLUDE_ASM("ui/overlayman", setTitleText__12cSaveOverlayi);
 
 INCLUDE_ASM("ui/overlayman", _$_12cSaveOverlay);
 // Defined inline in saveoverlay.h.
@@ -6486,7 +6494,7 @@ INCLUDE_ASM("ui/overlayman", func_001C0018__C14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", getOverlayPicture__14cScreenOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001C0040__14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", isPerView__14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", onHide__14cScreenOverlayi);
 
@@ -6500,15 +6508,15 @@ INCLUDE_ASM("ui/overlayman", drawPicture__14cScreenOverlayiffiff);
 
 INCLUDE_ASM("ui/overlayman", isShown__C14cScreenOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C00E8__C14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", pausesGame__C14cScreenOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0108__C14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", blocksInput__C14cScreenOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0128__14cScreenOverlaybb);
+INCLUDE_ASM("ui/overlayman", setBlocking__14cScreenOverlaybb);
 
-INCLUDE_ASM("ui/overlayman", func_001C0138__14cScreenOverlayP10cPadDevice);
+INCLUDE_ASM("ui/overlayman", setInputPad__14cScreenOverlayP10cPadDevice);
 
-INCLUDE_ASM("ui/overlayman", func_001C0148__14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", updateIfShown__14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", restoreFlags__14cScreenOverlay);
 

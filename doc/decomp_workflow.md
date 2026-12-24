@@ -309,7 +309,7 @@ More levers that matched partials here:
   `tRGB` (SSX 3's name), not the four-float `tARGB` in render/bxps2tex.h.
 - Many leftover `func_` members are vtable overrides: check the class's rows in doc/evidence/vtables_ntsc.tsv first.
 - A method defined inline in a `#pragma interface` header class wasn't inlined into another class's code in the same
-  unit (`cUnknown195FF0::setScale`); open lead for `func_002B4CC8` and `func_002B4E60`.
+  unit (`cUnknown195FF0::setScale`); open lead for `func_002B4CC8` and `setAlign`.
 - Read a jump table's case order from its `jtbl_*` in rodata (label addresses), not from the case values.
 - `lb` against retail's `lbu` in the FE factory functions: retail inlines the base accessors
   `getUserNum`/`00276440`/`00276450`, which are out of line in fe3dstate.cpp here; making them header inlines is

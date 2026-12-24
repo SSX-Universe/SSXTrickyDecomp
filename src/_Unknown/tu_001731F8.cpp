@@ -47,7 +47,7 @@ extern float D_00336600;
 
 void PlayNarratorLines(cBXAudio* audio, int id);
 int PopPlayedNarratorLines(cBXAudio* audio);
-void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind);
+void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
 int IsNarratorPlaying(cBXAudio* audio);
 
 int bxStringHash(char* name);
@@ -1045,13 +1045,13 @@ void cBxCamera::updateScript()
                 Unknown044 = true;
                 break;
             case 0x29:
-                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 0);
+                SayRelations(gpBXAudio, Unknown4E8[0].Boarder, 0);
                 break;
             case 0x2A:
-                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 2);
+                SayRelations(gpBXAudio, Unknown4E8[0].Boarder, 2);
                 break;
             case 0x2B:
-                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 1);
+                SayRelations(gpBXAudio, Unknown4E8[0].Boarder, 1);
                 break;
             case 0x25: {
                 char name[32];

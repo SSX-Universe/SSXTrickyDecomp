@@ -55,7 +55,8 @@ public:
     virtual void onShow(int arg);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
     virtual void onHide(int arg);
-    virtual bool func_001C0040() { return true; }
+    // Descriptive name: whether the overlay is shown and hidden for each view by itself.
+    virtual bool isPerView() { return true; }
 
     /* 0x2C */ tPopFinishEntry Entries[2];
 };

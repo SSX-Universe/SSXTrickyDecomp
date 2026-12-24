@@ -46,9 +46,9 @@ void cAI::init()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110980__3cAI);
+INCLUDE_ASM("ai/ai", stopScriptSpeech__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_00110980()
+void cAI::stopScriptSpeech()
 {
     gpBXAudio->StopAISpeech();
     gpBXAudio->PurgeScriptSpeech();
@@ -78,8 +78,8 @@ INCLUDE_ASM("ai/ai", startRaceView__3cAI);
 void cAI::startRaceView()
 {
     const char* list = gRaceLoadList.getViewName();
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript(list, 1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript(list, 1);
     startSqueeze(cAppMan::TheAppMan->Unknown72C, 1.0f);
 }
 #endif
@@ -109,8 +109,8 @@ int cAI::checkSkip()
         }
     }
     if (pressed) {
-        func_00110980();
-        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
+        stopScriptSpeech();
+        cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
     }
     return pressed;
 }
@@ -269,7 +269,7 @@ void cAI::func_00111108(int load, int restart)
         }
         setAIState(AIS_PreRace);
     }
-    func_001128B8();
+    resetAllEffects();
 }
 #endif
 
@@ -287,9 +287,9 @@ void cAI::restart()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00111560__3cAI);
+INCLUDE_ASM("ai/ai", restartRiders__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_00111560()
+void cAI::restartRiders()
 {
     gBucketMan.purgeBucket(3);
     gBucketMan.purgeBucket(0xD);
@@ -511,7 +511,7 @@ void cAI::rankRiders(int place)
                 score = times[place];
             }
         } else if (rider->Unknown418 >= 0 || rider->Unknown464->Unknown65 < 0) {
-            score = rider->func_0011F2A0();
+            score = rider->estimateFinishTime();
         } else {
             rider->Unknown418 = 0;
         }
@@ -743,9 +743,9 @@ void cAI::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00112848__3cAI);
+INCLUDE_ASM("ai/ai", hasCountdown__3cAI);
 #ifdef SKIP_ASM
-int cAI::func_00112848()
+int cAI::hasCountdown()
 {
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown31C == 7) {
@@ -756,9 +756,9 @@ int cAI::func_00112848()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_001128B8__3cAI);
+INCLUDE_ASM("ai/ai", resetAllEffects__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_001128B8()
+void cAI::resetAllEffects()
 {
     for (int i = 0; i < Unknown88; i++) {
         Boarders[i]->resetEffects();
@@ -846,14 +846,14 @@ void cPreRaceHandler::OnGainState(cAI& ai)
     } else {
         State = 2;
         for (int i = 0; i < D_0032B390.countPlayers(); i++) {
-            tAIUnknownTableSlot* slot = reinterpret_cast<tAIUnknownTableSlot*>(D_0032B390.func_00164318(i));
+            tAIUnknownTableSlot* slot = reinterpret_cast<tAIUnknownTableSlot*>(D_0032B390.getSlotIdPointer(i));
             D_0032B390.func_00167010(slot->Unknown1C.Unknown00, D_0032B390.Roster.Unknown31C);
         }
         gWorldTriggerManager->MonitorTriggers(false, false);
     }
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
-    if (!ai.func_00112848()) {
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
+    if (!ai.hasCountdown()) {
         restartScript("NoCountdown");
     }
     ai.startModeScripts();
@@ -866,8 +866,8 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
 {
     ai.updateModelLoad();
     if (State == 0) {
-        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+        cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+        cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
         State = 1;
     }
     if (State == 1 && !ai.Unknown4F8) {
@@ -894,7 +894,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 5;
     }
     if (State == 5) {
-        if (!cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->func_00175E50() || ai.checkSkip()) {
+        if (!cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->func_00175E50() || ai.checkSkip()) {
             State = 6;
         }
     }
@@ -919,7 +919,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 9;
     }
     if (State == 9) {
-        if (!cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->func_00175E50()) {
+        if (!cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->func_00175E50()) {
             State = 0xA;
         } else if (ai.checkSkip()) {
             State = 0xE;
@@ -948,13 +948,13 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 13;
     }
     if (State == 13) {
-        if (!cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->func_00175E50() || ai.checkSkip()) {
+        if (!cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->func_00175E50() || ai.checkSkip()) {
             State = 14;
         }
     }
     if (State == 0xE) {
         cAppMan::TheAppMan->Unknown72C->func_001FF4C8(1.0f);
-        int countdown = ai.func_00112848();
+        int countdown = ai.hasCountdown();
         for (int i = 0; i < ai.Unknown88; i++) {
             ai.Boarders[i]->putAtGate(countdown);
         }
@@ -1008,9 +1008,9 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 0x14;
     }
     if (State == 0x14) {
-        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-        ai.func_00110980();
-        int countdown = ai.func_00112848();
+        cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+        ai.stopScriptSpeech();
+        int countdown = ai.hasCountdown();
         for (int i = 0; i < ai.Unknown88; i++) {
             ai.Boarders[i]->putAtGate(countdown);
         }
@@ -1051,7 +1051,7 @@ INCLUDE_ASM("ai/ai", OnLoseState__17cStartRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cStartRaceHandler::OnLoseState(cAI& ai)
 {
-    if (!ai.func_00112848()) {
+    if (!ai.hasCountdown()) {
         restartScript("NoCountdown");
         ai.startModeScripts();
     }
@@ -1066,7 +1066,7 @@ INCLUDE_ASM("ai/ai", OnGainState__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
 void cCountdownHandler::OnGainState(cAI& ai)
 {
-    int skip = ai.func_00112848();
+    int skip = ai.hasCountdown();
     if (skip) {
         restartScript("StartCountdown");
         ai.startModeScripts();
@@ -1076,7 +1076,7 @@ void cCountdownHandler::OnGainState(cAI& ai)
         }
     }
     for (int i = 0; i < ai.Unknown88; i++) {
-        ai.Boarders[i]->func_0011A7D0(skip);
+        ai.Boarders[i]->waitAtGate(skip);
     }
 }
 #endif
@@ -1088,19 +1088,19 @@ void cCountdownHandler::OnUpdate(cAI& ai)
     ai.Unknown08 = ai.Unknown08 + 2.0f;
     if (ai.Unknown08 >= 0.0f) {
         ai.setAIState(AIS_Race);
-        if (ai.func_00112848()) {
+        if (ai.hasCountdown()) {
             restartScript("EndCountdown");
             ai.startModeScripts();
         }
         cReplay* net = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (!net || !net->isPlayback()) {
-            gpBXAudio->func_00215288();
+            gpBXAudio->StartEvent();
         }
     } else {
         cReplay* net = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (!net || !net->isPlayback()) {
             if (EA::Math::floatToInt(ai.Unknown08) % 60 == 0) {
-                gpBXAudio->func_00216930();
+                gpBXAudio->CountdownBeep();
             }
         }
     }
@@ -1129,7 +1129,7 @@ void cRaceHandler::OnGainState(cAI& ai)
         ai.Unknown08 = 0.0f;
     }
     for (i = 0; i < ai.Unknown88; i++) {
-        ai.Boarders[i]->func_0011A7B0();
+        ai.Boarders[i]->launchFromGate();
     }
 }
 #endif
@@ -1175,7 +1175,7 @@ void cRaceHandler::OnUpdate(cAI& ai)
             }
         }
         if (finished) {
-            gpBXAudio->func_0021D610(0, 0.65f);
+            gpBXAudio->DuckToStream(0, 0.65f);
             ai.finishRace(-1);
         }
     }
@@ -1205,9 +1205,9 @@ void cAI::func_00113A88()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00113BB0__3cAI);
+INCLUDE_ASM("ai/ai", endRaceGoOn__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_00113BB0()
+void cAI::endRaceGoOn()
 {
     EndRaceHandler.goOn(*this);
 }
@@ -1243,8 +1243,8 @@ void cEndRaceHandler::func_00113BF0(cAI& ai)
 {
     cAppMan::TheAppMan->Unknown730->Unknown40->stopAutoReplay();
     Unknown04 = kEndRaceStep11;
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
 }
 #endif
 
@@ -1253,11 +1253,11 @@ INCLUDE_ASM("ai/ai", restart__15cEndRaceHandlerR3cAI);
 void cEndRaceHandler::restart(cAI& ai)
 {
     cAppMan::TheAppMan->Unknown730->Unknown40->stopAutoReplay();
-    D_0032B390.func_00161840();
+    D_0032B390.clearAllNew();
     D_0032B390.setupRoster();
-    func_00180B58(cAppMan::TheAppMan->Unknown730);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+    restartRace(cAppMan::TheAppMan->Unknown730);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
 }
 #endif
 
@@ -1267,8 +1267,8 @@ void cEndRaceHandler::func_00113CE8(cAI& ai)
 {
     cAppMan::TheAppMan->Unknown730->Unknown40->stopAutoReplay();
     Unknown04 = kEndRaceStep12;
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
 }
 #endif
 
@@ -1278,11 +1278,11 @@ void cEndRaceHandler::goOn(cAI& ai)
 {
     Unknown04 = kEndRaceStep14;
     cAppMan::TheAppMan->Unknown730->Unknown40->stopAutoReplay();
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
     D_0032B390.func_00163AB0();
     if (D_0032B390.Unknown3260 == 4) {
-        func_00180B58(cAppMan::TheAppMan->Unknown730);
+        restartRace(cAppMan::TheAppMan->Unknown730);
     } else {
         cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
     }
@@ -1394,10 +1394,10 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     }
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0, -1);
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(7, -1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
     for (int i = 0; i < D_0032B390.Roster.Count; i++) {
-        ai.Boarders[i]->func_0011AFA8();
+        ai.Boarders[i]->stopRider();
     }
 }
 #endif
@@ -1428,7 +1428,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         Unknown04 = kEndRaceStep3;
     }
     if (Unknown04 == kEndRaceStep3) {
-        if (!cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->func_00175E50()) {
+        if (!cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->func_00175E50()) {
             Unknown04 = kEndRaceStep4;
         } else if (ai.checkSkip()) {
             Unknown04 = kEndRaceStep8;
@@ -1454,7 +1454,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         Unknown04 = kEndRaceStep7;
     }
     if (Unknown04 == kEndRaceStep7) {
-        if (!cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->func_00175E50() || ai.checkSkip()) {
+        if (!cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->func_00175E50() || ai.checkSkip()) {
             Unknown04 = kEndRaceStep8;
         }
     }
@@ -1463,7 +1463,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
             = reinterpret_cast<cReplayOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay());
         if (!overlay->cBackdropOverlay::Unknown18) {
             cAppMan::TheAppMan->Unknown72C->func_001FF4C8(1.0f);
-            ai.func_00110980();
+            ai.stopScriptSpeech();
             if (gBeatenRecords >= 0) {
                 cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(2, -1);
             } else {
@@ -1480,8 +1480,8 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
                     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(1, -1);
                 }
             }
-            cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
-            cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
+            cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
+            cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->startScript("PreLoad", 1);
             if (ai.Unknown4F8) {
                 Unknown04 = kEndRaceStep9;
             } else {
@@ -1501,7 +1501,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         overlays->showOverlay(9, -1);
         reinterpret_cast<cReplayOverlay*>(overlays->getReplayOverlay())->NextOverlay = 1;
         reinterpret_cast<cReplayOverlay*>(overlays->getReplayOverlay())->setState(1);
-        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
+        cAppMan::TheAppMan->Unknown730->getView(0)->Unknown10->stopScript(1);
         Unknown04 = kEndRaceStep10;
     }
     if (Unknown04 == kEndRaceStep11) {
@@ -1645,11 +1645,11 @@ INCLUDE_ASM("ai/ai", func_00114BC8__3cAI);
 
 INCLUDE_ASM("ai/ai", func_00114BE0__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BE8__3cAI);
+INCLUDE_ASM("ai/ai", getAITick__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BF0__3cAI);
+INCLUDE_ASM("ai/ai", getAIStateName__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00114BF8__3cAI);
+INCLUDE_ASM("ai/ai", getAIState__3cAI);
 
 INCLUDE_ASM("ai/ai", __3cAIi);
 

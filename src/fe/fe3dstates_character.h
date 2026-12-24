@@ -81,8 +81,10 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_00278840(cListNode* cursor);
-    void func_00276D78();
+    // Descriptive name: shows the stats of the character under the cursor.
+    void showStats(cListNode* cursor);
+    // Descriptive name: enables the characters that the player has unlocked.
+    void updateLocks();
 
     /* 0x54 */ char Unknown54[0x30]; // unknown
     // Descriptive name: The rider's record for each character.
@@ -183,7 +185,8 @@ public:
 
     int func_0028E358() { return UnknownF4; }
     void func_0027A288(int index);
-    void func_0027A4A8(int count);
+    // Descriptive name: shows how many tricks of a page are done.
+    void showPageTotal(int count);
 
     /* 0x54 */ int Unknown54;
     /* 0x58 */ int Unknown58;
@@ -225,12 +228,16 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0027E918();
+    // Descriptive name: makes the background, the portrait and the pages of the profile.
+    void createPages();
     void func_0027F600();
-    void func_00282D30();
-    void func_00284C70();
+    // Descriptive name: makes the page with the best times and scores on each track, and the ranks.
+    void createRecordsPage();
+    // Descriptive name: makes the page with the rider's biography.
+    void createBiographyPage();
     void func_00284F60();
-    void func_00285230();
+    // Descriptive name: makes the page with the rider's bests and his favourite track.
+    void createBestsPage();
 
     /* 0x54 */ int Unknown54;
     // Descriptive name: The texts of the best times, by track.
@@ -273,7 +280,8 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0028D668(cFE3DWidget* widget);
+    // Descriptive name: puts a board on the character and shows the stats with it.
+    void showBoard(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
     /* 0x58 */ int Unknown58[4]; // the string id of each stat's name
@@ -300,7 +308,8 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0028DE90(cFE3DWidget* widget);
+    // Descriptive name: shows the text for an outfit, or how to get it.
+    void showBodyText(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
 };
@@ -309,7 +318,7 @@ public:
 // first is the scene's object or the game data record).
 void func_002622C8(void* object);
 
-// The text of func_00285230's lines, one row each.
+// The text of createBestsPage's lines, one row each.
 // Descriptive name: The numbers of the rider profile's lines as text.
 extern unsigned short gProfileLineTexts[20][20];
 // Descriptive name: The favourite venue of the rider profile as text.

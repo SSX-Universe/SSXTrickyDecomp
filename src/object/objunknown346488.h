@@ -109,8 +109,8 @@ public:
 // Descriptive name: The loaded course's shared data that the world nodes read.
 extern cObjUnknown346488 gCourseData;
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::func_001160F8 and three functions of
-// _Unknown/tu_00257DC0 have them in line.
+// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestCellsAround and three
+// functions of _Unknown/tu_00257DC0 have them in line.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {
     minX = 0x7FFFFFFF;

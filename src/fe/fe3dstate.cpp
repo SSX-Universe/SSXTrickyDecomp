@@ -165,9 +165,9 @@ void cFE3DState::enableButtons(int mask)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstate", createButtons__10cFE3DStateiP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
+void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
 {
     if (commands) {
         Unknown48 = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, 2, 0);
@@ -175,7 +175,7 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
         for (int i = 0; i < 17; i++) {
             if (kCommandIcons[i].ID && (kCommandIcons[i].ID & commands)) {
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Unknown48, cAppMan::TheAppMan->Unknown60);
-                entry->func_002AE230(kCommandIcons[i].Unknown4, kCommandIcons[i].Unknown8);
+                entry->setRightIcon(kCommandIcons[i].Unknown4, kCommandIcons[i].Unknown8);
                 entry->ID = kCommandIcons[i].ID;
                 entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
                 static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->Unknown114 = 1;
@@ -192,10 +192,10 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
+INCLUDE_ASM("fe/fe3dstate", createFrame__10cFE3DStateiii);
 #ifdef SKIP_ASM
 // 96.3%, see doc/problematic_functions.md
-void cFE3DState::func_002720F8(int titleId, int commands, int duration)
+void cFE3DState::createFrame(int titleId, int commands, int duration)
 {
     float barHeight = getOverlay(9)->ScaleY;
     float cornerHeight = getOverlay(5)->ScaleY;
@@ -283,7 +283,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     if (commands) {
-        func_002719C0(commands, panel);
+        createButtons(commands, panel);
         Unknown48->Unknown70 = 3;
         panel->addToEnd(Unknown48);
     }
@@ -296,7 +296,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     Unknown4C->setSize(480.0f, 40.0f, 0.0f, 0.0f);
     setText(Unknown4C, D_003AE5C8);
     static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC8(0.8f);
-    static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC0(cAppMan::TheAppMan->Unknown60->MaxCharHeight);
+    static_cast<cFE3DWText*>(Unknown4C)->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight);
     static_cast<cFE3DWGroup*>(Unknown44)->addToEnd(Unknown4C);
     Unknown40->Unknown70 = 6;
     Unknown44->Unknown70 = 6;
@@ -307,9 +307,9 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE5C8);
 
-INCLUDE_ASM("fe/fe3dstate", func_00273F18__10cFE3DStatefi);
+INCLUDE_ASM("fe/fe3dstate", createDialog__10cFE3DStatefi);
 #ifdef SKIP_ASM
-void cFE3DState::func_00273F18(float y, int duration)
+void cFE3DState::createDialog(float y, int duration)
 {
     cFE3DDialog* dialog = new ("f3dlg", 0) cFE3DDialog(this, 0);
     dialog->func_00268808(y);
@@ -321,9 +321,9 @@ void cFE3DState::func_00273F18(float y, int duration)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_00274000__10cFE3DStateP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstate", createList__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DState::func_00274000(cFE3DWidget* parent)
+void cFE3DState::createList(cFE3DWidget* parent)
 {
     cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Unknown3C = list;
@@ -335,9 +335,9 @@ void cFE3DState::func_00274000(cFE3DWidget* parent)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_00274108__10cFE3DStateP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstate", createMenuList__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DState::func_00274108(cFE3DWidget* parent)
+void cFE3DState::createMenuList(cFE3DWidget* parent)
 {
     cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Unknown3C = list;
@@ -352,33 +352,33 @@ void cFE3DState::func_00274108(cFE3DWidget* parent)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_00274208__10cFE3DStatefii);
+INCLUDE_ASM("fe/fe3dstate", createScreen__10cFE3DStatefii);
 #ifdef SKIP_ASM
-void cFE3DState::func_00274208(float y, int titleId, int mask)
+void cFE3DState::createScreen(float y, int titleId, int mask)
 {
-    func_002720F8(titleId, mask, 30);
-    func_00273F18(y, 30);
-    func_00274000(Unknown38);
+    createFrame(titleId, mask, 30);
+    createDialog(y, 30);
+    createList(Unknown38);
     Unknown38->addToEnd(Unknown3C);
     enableButtons(mask);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_00274278__10cFE3DStatefii);
+INCLUDE_ASM("fe/fe3dstate", createMenuScreen__10cFE3DStatefii);
 #ifdef SKIP_ASM
-void cFE3DState::func_00274278(float y, int titleId, int mask)
+void cFE3DState::createMenuScreen(float y, int titleId, int mask)
 {
-    func_002720F8(titleId, mask, 30);
-    func_00273F18(y, 30);
-    func_00274108(Unknown38);
+    createFrame(titleId, mask, 30);
+    createDialog(y, 30);
+    createMenuList(Unknown38);
     Unknown38->addToEnd(Unknown3C);
     enableButtons(mask);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002742E8__10cFE3DState);
+INCLUDE_ASM("fe/fe3dstate", finishList__10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DState::func_002742E8()
+void cFE3DState::finishList()
 {
     if (Unknown3C) {
         Unknown3C->format();
@@ -424,7 +424,7 @@ void cFE3DState::func_002742E8()
         Unknown40->setActive(0);
     }
     if (Unknown44) {
-        func_002755E8(getOverlay(7)->ScaleY + 40.0f + 35.0f);
+        resizePanel(getOverlay(7)->ScaleY + 40.0f + 35.0f);
         Unknown44->setPosition(0.0f, 480.0f, 0.0f, 1.0f);
         t4Vector min;
         t4Vector max;
@@ -748,9 +748,9 @@ void cFE3DState::setFocusedWidget(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002754D8__10cFE3DState);
+INCLUDE_ASM("fe/fe3dstate", countButtons__10cFE3DState);
 #ifdef SKIP_ASM
-int cFE3DState::func_002754D8()
+int cFE3DState::countButtons()
 {
     if (!Unknown48) {
         return 0;
@@ -773,9 +773,9 @@ int cFE3DState::func_002754D8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002755E8__10cFE3DStatef);
+INCLUDE_ASM("fe/fe3dstate", resizePanel__10cFE3DStatef);
 #ifdef SKIP_ASM
-void cFE3DState::func_002755E8(float y)
+void cFE3DState::resizePanel(float y)
 {
     t4Vector size;
     static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(3))->unknownSlot37(&size);

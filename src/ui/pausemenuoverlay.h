@@ -53,7 +53,8 @@ public:
     virtual void callbackWriteStart() { SettingsWriteStart(); }
     virtual int callbackWriteUpdate(int remaining) { return 0; }
     virtual void callbackWriteEnd() {}
-    virtual void func_001D3AE0() {}
+    // Descriptive name: called when a write failed; the replay overlay frees its buffers.
+    virtual void callbackWriteFailed() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
     virtual void onShow(int arg);
     // Descriptive name: Draws the overlay's back layer.

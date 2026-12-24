@@ -109,10 +109,11 @@ void cAIWorld::update()
     if (i < count) {
         ageEntries();
         for (i = 0; i < count; i++) {
-            func_001160F8(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Position);
+            requestCellsAround(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Position);
         }
         if (useCamera) {
-            func_001160F8(t4Vector(cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getSharedShot()->Unknown00, 1.0f));
+            requestCellsAround(t4Vector(cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getSharedShot()->Unknown00,
+                1.0f));
         }
         func_001162F8();
     }
@@ -145,9 +146,9 @@ void resetObjects(cAIWorld* world)
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
+INCLUDE_ASM("ai/aiworld", requestCellsAround__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
-void cAIWorld::func_001160F8(const t4vect& position)
+void cAIWorld::requestCellsAround(const t4vect& position)
 {
     int minX;
     int minY;

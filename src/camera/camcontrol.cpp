@@ -185,7 +185,7 @@ INCLUDE_ASM("camera/camcontrol", update__11cCamControl);
 void cCamControl::update()
 {
     func_001782D0();
-    if (gMenuSystem.isActive() || cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (gMenuSystem.isActive() || cAppMan::TheAppMan->Unknown730->Unknown38->isGamePaused()) {
         return;
     }
     if (D_00337774) {

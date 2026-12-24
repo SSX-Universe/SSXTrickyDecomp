@@ -112,7 +112,8 @@ public:
     void setupRecklessCrouch(tComputerInput* input);
     // Descriptive name: every second, picks the lower or higher skill factor by whether the rival is ahead.
     void updateSkill();
-    void func_0013A2B0();
+    // Descriptive name: sets the rider's two skill factors for the mode, the round and the difficulty.
+    void initSkill();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void setCruiseLogic(int index);

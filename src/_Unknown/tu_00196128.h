@@ -10,7 +10,7 @@
 class cUnknown195FF0 {
 public:
     cUnknown195FF0();
-    // Descriptive name: no symbol is known for it. cFE3DWText::func_002B4E60 has it inlined three times: retail stores
+    // Descriptive name: no symbol is known for it. cFE3DWText::setAlign has it inlined three times: retail stores
     // both members through this+0x12C, the embedded object's address, instead of offsets from the widget.
     void setLineFlags(int first, int second)
     {
@@ -109,7 +109,7 @@ public:
     /* 0x270 */ unsigned short SplitText[0x400]; // the string, split into lines
     // Descriptive name: The text as it was given.
     /* 0xA70 */ unsigned short Text[0x400]; // the string
-    // Size 0x1470: draw reads a word per line here, and in func_001D3A88__12cSaveOverlay the next local
+    // Size 0x1470: draw reads a word per line here, and in drawCardWarning__12cSaveOverlay the next local
     // after an object at sp+0 is at sp+0x1470.
     // Descriptive name: The width of each line.
     /* 0x1270 */ int LineWidths[0x80]; // the width of each line

@@ -156,7 +156,7 @@ extern int gNumPrizes;
 extern tAIUnknown335400 gPrizes[];
 
 // The prizes of the race: returns how many there are, and sets prizes to the first one.
-// Descriptive name: getPrizes. Two functions show it in retail: func_0024F520 (main/loadmodules) and onShow of
+// Descriptive name: getPrizes. Two functions show it in retail: setupTexts (main/loadmodules) and onShow of
 // cUnlockedOverlay (ui/overlayman) both read the two symbols and end in a plain call, where the reads written in place
 // give a tail call (93.7% and 98.4%). There is no stack slot for the pointer. The other two functions with both reads
 // before a loop (updateOverlay in ui/overlayman, SayUnlocked in _Unknown/tu_002307F0) match either way.
@@ -200,8 +200,10 @@ public:
     virtual void unknownSlot9() = 0;
     virtual int unknownSlot10() = 0;
 
-    void func_00244290(tLoadPicture* pictures, int count); // opens the archive to load the pictures
-    void func_00244330();
+    // Descriptive name: opens the archive with the loading screen's pictures and gets the buffer to load them.
+    void openPictures(tLoadPicture* pictures, int count); // opens the archive to load the pictures
+    // Descriptive name: gives up the picture that is loading and frees the buffer.
+    void closePictures();
     // Descriptive name: Returns the track that is loaded.
     int getLoadTrack(); // the track that is loading
     // Descriptive name: Draws the icons that show the progress of the load.
@@ -211,7 +213,8 @@ public:
     // Descriptive name: Draws the spinning snowflake.
     void drawFlake(float x, float value);
     // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
-    void func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
+    // Descriptive name: draws a panel of the loading screen: its picture, shadow and text.
+    void drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
                        float size, int context);
     // Descriptive name: Draws the backdrop of the load screen.
     void drawBackdrop(tSpinnerSlot* slots); // draws the background
@@ -272,7 +275,8 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_00246700(); // writes the texts and sets their timings
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[19][0x1E];
@@ -295,8 +299,10 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_00249250(float x, float y, float w, float h); // a line that fades out to both sides
-    void func_002485F8(); // writes the texts and sets their timings
+    // Descriptive name: draws a line that fades out to both sides.
+    void drawFadingLine(float x, float y, float w, float h); // a line that fades out to both sides
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ bool Unknown40C; // whether the textures of the pictures are there
     /* 0x410 */ cUnknown1F10C0 Unknown410;
@@ -318,7 +324,8 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_0024A188(); // writes the texts and sets their timings
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[23][0x1E];
@@ -340,7 +347,8 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_0024BBD0(); // writes the texts and sets their timings
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[33][0x1E];
@@ -362,7 +370,8 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_0024D1A0(); // writes the texts and sets their timings
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
@@ -386,7 +395,8 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_0024E228(); // writes the texts and sets their timings
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
@@ -407,7 +417,8 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    void func_0024F520(); // writes the texts and sets their timings
+    // Descriptive name: writes the texts of the loading screen and sets their timings.
+    void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Text0[20];

@@ -47,9 +47,9 @@ void tAIUnknownTable::resetRivalRace()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00161840__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", clearAllNew__15tAIUnknownTable);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00161840()
+void tAIUnknownTable::clearAllNew()
 {
     Unknown320C.func_0016BCA8();
     for (int i = 0; i < 4; i++) {
@@ -148,7 +148,7 @@ void tAIUnknownTable::applyOptions()
         gpBXAudio->SetCurrVolume(2, Options.Unknown1658);
         gpBXAudio->SetCurrVolume(3, Options.Unknown1660);
         gpBXAudio->SetCurrVolume(4, Options.Unknown1664);
-        gpBXAudio->func_00212210(Options.Unknown165C);
+        gpBXAudio->SetSpeechAmount(Options.Unknown165C);
         gpBXAudio->func_00212270(Options.Unknown166C);
         Unknown3258 = 0;
     }
@@ -943,9 +943,9 @@ int tAIUnknownTable::hasBoard(int id, int bit)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163D98__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", hasBody__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_00163D98(int id, int bit)
+int tAIUnknownTable::hasBody(int id, int bit)
 {
     if (gCheatUnlockAll) {
         return 1;
@@ -1178,9 +1178,9 @@ int tAIUnknownTable::countPlayers()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164318__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", getSlotIdPointer__15tAIUnknownTablei);
 #ifdef SKIP_ASM
-char* tAIUnknownTable::func_00164318(int index)
+char* tAIUnknownTable::getSlotIdPointer(int index)
 {
     return &Slots[index].Id;
 }
@@ -1495,17 +1495,17 @@ int tAIUnknownTable::func_00164D70(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164DC0__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", getBody__15tAIUnknownTablei);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_00164DC0(int id)
+int tAIUnknownTable::getBody(int id)
 {
     return Slots[findSlot(id)].Unknown14->Unknown0C;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164DF8__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", setBody__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00164DF8(int id, int value)
+void tAIUnknownTable::setBody(int id, int value)
 {
     Slots[findSlot(id)].Unknown14->Unknown0C = value;
 }
@@ -1712,7 +1712,7 @@ void tAIUnknownTable::setupEvent()
         setupPractice();
         break;
     case 8:
-        func_00165A40();
+        setupRandomRoster();
         break;
     case 9:
         setupComputers();
@@ -1791,10 +1791,10 @@ void tAIUnknownTable::setupPractice()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00165A40__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", setupRandomRoster__15tAIUnknownTable);
 #ifdef SKIP_ASM
 // Fills the roster with six riders in random order.
-void tAIUnknownTable::func_00165A40()
+void tAIUnknownTable::setupRandomRoster()
 {
     int riders[12];
     int keys[12];

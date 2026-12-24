@@ -40,8 +40,10 @@ public:
 
     // Descriptive name: Puts the menu's two arrows beside the selected entry and hides one at the end of the list.
     void placeArrows(); // places the two arrows beside the selected entry
-    void func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other); // puts other before entry (above or left of it)
-    void func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other); // puts other after entry
+    // Descriptive name: puts a widget before an entry, above or left of it.
+    void placeBefore(cFE3DWidget* entry, cFE3DWidget* other); // puts other before entry (above or left of it)
+    // Descriptive name: puts a widget after an entry, below or right of it.
+    void placeAfter(cFE3DWidget* entry, cFE3DWidget* other); // puts other after entry
     // Descriptive name: Walks forward over the sentinel and entries that are hidden or static, and stays put at the end
     // without wrapping.
     cListNode* getNext(cListNode* pNode);
