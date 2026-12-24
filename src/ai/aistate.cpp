@@ -862,9 +862,7 @@ INCLUDE_RODATA("ai/aistate", D_003649B0);
 
 INCLUDE_ASM("ai/aistate", __tf15cPreRaceHandler);
 
-void cAIStateHandler::OnLoseState(cAI& ai)
-{
-}
+INCLUDE_ASM("ai/aistate", OnLoseState__15cAIStateHandlerR3cAI);
 
 INCLUDE_ASM("ai/aistate", __tf15cAIStateHandler);
 

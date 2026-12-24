@@ -9,9 +9,10 @@ class cAI;
 // handlers; they live inside the cAI.
 class cAIStateHandler {
 public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
+    // Retail has a body for OnLoseState only, among the copies of inline functions in ai/aistate.
+    virtual void OnGainState(cAI& ai) = 0;
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai) = 0;
 };
 
 class cPreRaceHandler : public cAIStateHandler {

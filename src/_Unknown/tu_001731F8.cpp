@@ -20,16 +20,6 @@ extern float D_00336600;
 int pushOffGround(t3Vector* position, const t3Vector* target, float size);
 float hermite(float from, float to, float fromSlope, float toSlope, float amount);
 
-// The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
-static inline t3vect operator!(const t3vect& v)
-{
-    float length = ~v;
-    if (length != 0.0f) {
-        return v / length;
-    }
-    return v;
-}
-
 // Descriptive name: t3Vector's operator/, which retail has in line here (and copies of from other files, 0x173160).
 static inline t3Vector divided(const t3Vector& v, float scale)
 {

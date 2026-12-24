@@ -25,16 +25,6 @@ static inline bool operator==(const t3Vector& a, const t3Vector& b)
     return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z;
 }
 
-// The unit vector, or the vector itself when its length is 0.
-static inline t3vect operator!(const t3vect& v)
-{
-    float length = ~v;
-    if (length != 0.0f) {
-        return v / length;
-    }
-    return v;
-}
-
 // Descriptive name: the dot product, which retail has in line here on a temporary. In place, the one function that uses
 // it drops from a match to 98.2%.
 static inline float dot(const t3Vector& a, const t3Vector& b)

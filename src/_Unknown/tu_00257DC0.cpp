@@ -528,27 +528,6 @@ inline bool isInside(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
            boxMin.Vector.Y <= position.Vector.Y && position.Vector.Y <= boxMax.Vector.Y;
 }
 
-t4Vector func_00178078(const t4Matrix& m, const t4Vector& v); // the product, out of line
-
-// Turns a matrix of a rotation and a translation into its inverse. Descriptive name.
-inline void invertRigid(t4Matrix& m)
-{
-    float swapped = m.Rows[0].Vector.Y;
-    m.Rows[0].Vector.Y = m.Rows[1].Vector.X;
-    m.Rows[1].Vector.X = swapped;
-    swapped = m.Rows[0].Vector.Z;
-    m.Rows[0].Vector.Z = m.Rows[2].Vector.X;
-    m.Rows[2].Vector.X = swapped;
-    swapped = m.Rows[1].Vector.Z;
-    m.Rows[1].Vector.Z = m.Rows[2].Vector.Y;
-    m.Rows[2].Vector.Y = swapped;
-    t4Vector position = -1.0f * getMatrixPosition(m);
-    position.Vector.W = 0.0f;
-    position = func_00178078(m, position);
-    position.Vector.W = 1.0f;
-    m.Rows[3] = position;
-}
-
 // Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
 inline bxSphereTree* getMeshTree(cObjUnknown346488* table, const tInstanceRecord* inst, int mesh)
 {
@@ -1206,7 +1185,7 @@ float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIn
         }
         t4Matrix world = matrices[i] * *root;
         t4Matrix inverse = world;
-        invertRigid(inverse);
+        inverse.transposeInverse();
         if (i != 0) {
             test->UnTransform();
         }

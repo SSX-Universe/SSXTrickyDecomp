@@ -320,13 +320,6 @@ INCLUDE_ASM("sound/icepick/worldsound", _GLOBAL_$I$__11cWorldSoundb);
 #endif
 
 INCLUDE_ASM("sound/icepick/worldsound", func_0022B2C0__FRC8t3VectorT0);
-#ifdef SKIP_ASM
-// A copy of t3Vector's dot product (its operator*).
-float func_0022B2C0(const t3Vector& a, const t3Vector& b)
-{
-    return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
-}
-#endif
 
 INCLUDE_ASM("sound/icepick/worldsound", func_0022B2F0__FPv);
 

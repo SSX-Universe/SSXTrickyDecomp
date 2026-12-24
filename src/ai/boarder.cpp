@@ -3023,7 +3023,7 @@ INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
 #ifdef SKIP_ASM
 void cBroadPhaseBox::func_00123098(t4vect* box)
 {
-    func_001507E8(this, box, box + 1);
+    setBounds(box, box + 1);
 }
 #endif
 

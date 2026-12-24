@@ -8,6 +8,7 @@
 #include "math/eamath.h"
 
 // The components of a t3Vector. Size 0xC.
+struct t3Vector;
 struct t3vect {
     union {
         /* 0x0 */ struct {
@@ -28,9 +29,11 @@ struct t3vect {
     const float& y() const { return Vector.Y; }
     const float& z() const { return Vector.Z; }
 
-    float operator*(const t3vect& v) const; // the dot product, a real call in retail (0x00137140)
-    t3vect operator/(float scale) const;    // also a real call (0x00137108)
-    inline float operator~() const;         // the length (t3vect::operator~ in the PSP build)
+    // The dot product, the quotient, the length and the unit vector (PSP names).
+    inline float operator*(const t3vect& v) const;
+    inline t3Vector operator/(float scale) const;
+    inline float operator~() const;
+    inline t3Vector operator!() const;
 };
 
 struct t4Vector;
@@ -105,6 +108,26 @@ struct t3Vector : t3vect {
 };
 
 inline float t3vect::operator~() const { return EA::Math::fSqrt(*this * *this); }
+// The vector itself when its length is 0.
+inline t3Vector t3vect::operator!() const
+{
+    float length = ~*this;
+    if (length != 0.0f) {
+        return *this / length;
+    }
+    return static_cast<const t3Vector&>(*this);
+}
+// These two are defined after the operators that use them, so that GCC keeps real calls there, as retail has (the first
+// copies are 0x137140 and 0x137108).
+inline float t3vect::operator*(const t3vect& v) const
+{
+    return Vector.X * v.Vector.X + Vector.Y * v.Vector.Y + Vector.Z * v.Vector.Z;
+}
+inline t3Vector t3vect::operator/(float scale) const
+{
+    float inverse = 1.0f / scale;
+    return t3Vector(Vector.X * inverse, Vector.Y * inverse, Vector.Z * inverse);
+}
 
 // A 128-bit EE quadword (lq/sq).
 typedef int tQuadWord __attribute__((mode(TI)));
@@ -187,7 +210,7 @@ struct tquat {
         Z = z;
     }
     // Descriptive name: sets the four parts of the rotation.
-    tquat& set(float w, float x, float y, float z); // sets the four, out of line
+    inline tquat& set(float w, float x, float y, float z);
     tquat& func_001231C0(float w, float x, float y, float z); // the same (ai/boarder)
     tquat& operator=(const tquat& q)
     {

@@ -13,17 +13,6 @@
 float fSin(float angle); // the sine of an angle
 float fCos(float angle); // the cosine of an angle
 
-// Descriptive name: the vector with a length of 1, or the vector itself when it has none (SSX 3 writes it as
-// operator!). One use: written in place, func_001CC190 is at 98.9% instead of matching.
-inline t3vect normalised(const t3vect& v)
-{
-    float length = ~v;
-    if (length != 0.0f) {
-        return v / length;
-    }
-    return v;
-}
-
 // Descriptive name: transform with the vector first. func_001CC190 computes the vector before it reads the matrix's
 // address; with the matrix first it is at 98.8%.
 inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
@@ -238,7 +227,7 @@ void cLensFXObjNode::func_001CC190()
         halo->UW = static_cast<int>(TextureWidth * 0.5f);
         halo->VH = static_cast<int>(TextureHeight * 0.5f);
 
-        t3vect colour = normalised(halo->Light->Colour * halo->Light->Unknown08);
+        t3Vector colour = !(halo->Light->Colour * halo->Light->Unknown08);
         halo->Red = colour.Vector.X;
         halo->Green = colour.Vector.Y;
         halo->Blue = colour.Vector.Z;
