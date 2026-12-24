@@ -2,11 +2,10 @@
 
 #ifdef SKIP_ASM
 #include "memfill.h"
+#include "memvars.h"
 #include "realmemlib.h"
 #include "string.h"
 
-extern int mb_default;         // the default memory flags
-extern const char* D_003BB98C; // the default block name
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/memfill", MEM_fill);

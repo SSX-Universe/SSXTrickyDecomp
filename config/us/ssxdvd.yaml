@@ -374,6 +374,7 @@ segments:
       - [0x1ccc88, cpp, realcore/file/cmn/locatbig]
       - [0x1cd2c0, cpp, realcore/file/ps2/filedev]
       - [0x1cd808, cpp, realcore/system/cmn/memfill]
+      - [0x1cd9a0, cpp, mem/memvars] # data only
       - [0x1cd9a0, cpp, mem/memalloc]
       - [0x1cdfc0, cpp, mem/memfree]
       - [0x1ce168, cpp, mem/memblock]
@@ -389,6 +390,8 @@ segments:
       - [0x1cfa98, cpp, realcore/system/cmn/mutex2]
       - [0x1cfbb8, cpp, realcore/system/cmn/systask]
       - [0x1cfe88, cpp, realcore/system/ps2/threads]
+      - [0x1d0550, cpp, realcore/file/cmn/filevars] # data only
+      - [0x1d0550, cpp, realcore/system/cmn/systemvars] # data only
       - [0x1d0550, cpp, realcore/system/ps2/inittmr]
       - [0x1d0ac0, cpp, realcore/system/cmn/timer]
       - [0x1d0c00, cpp, realcore/system/cmn/ssort]
@@ -871,7 +874,7 @@ segments:
       - [0x2ba0c8, .rodata, realcore/system/cmn/abortmsg]
       - [0x2ba0f0, .rodata, realcore/system/cmn/printstr]
       - [0x2ba110, .rodata, realcore/system/ps2/threads]
-      - [0x2ba120, rodata]
+      - [0x2ba120, .rodata, realcore/system/cmn/ssort]
       - [0x2ba130, .rodata, snd/ps2/snddrv]
       - [0x2ba1e8, .rodata, sce/libdma/libdma]
       - [0x2ba200, .rodata, _Unknown/tu_002E62B0]
@@ -909,7 +912,7 @@ segments:
       - [0x2bc948, sdata, realcore/file/ps2/filesys]
       - [0x2bc960, sdata, realcore/file/cmn/locatbig]
       - [0x2bc968, sdata, realcore/file/ps2/filedev]
-      - [0x2bc978, sdata]
+      - [0x2bc978, sdata, mem/memvars] # data only
       - [0x2bc990, sdata, mem/memalloc]
       - [0x2bc998, sdata, mem/memclass]
       - [0x2bc9a8, sdata, _Unknown/tu_002CD798]
@@ -918,11 +921,13 @@ segments:
       - [0x2bc9c8, sdata, realcore/system/cmn/printstr]
       - [0x2bca3c, sdata, realcore/system/cmn/systask]
       - [0x2bca48, sdata, realcore/system/ps2/threads]
-      - [0x2bca50, sdata]
-      - [0x2bca90, sdata]
+      - [0x2bca50, sdata, realcore/file/cmn/filevars] # data only
+      - [0x2bca68, sdata]
+      - [0x2bca8c, sdata, realcore/system/cmn/systemvars] # data only
       - [0x2bcab4, sdata, realcore/system/ps2/inittmr]
       - [0x2bcabc, sdata, realcore/system/cmn/timer]
-      - [0x2bcac8, sdata]
+      - [0x2bcac8, sdata, realcore/system/cmn/ssort]
+      - [0x2bcad0, sdata] # the padding behind the section, which ends at 0x3bbac9
 
 
       # -- SBSS (TODO!!! SPLIT!!!)

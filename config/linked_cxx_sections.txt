@@ -639,3 +639,10 @@ visualfx/snowfall =__ti11cLoadModule 0x003BBB60
 visualfx/snowfall =__ti12cSnowFallMan 0x0040BA08
 visualfx/snowfall =__ti14cCourseResolve 0x0040ADA8
 visualfx/snowfall =__ti18SphereTreeBufCache 0x003BBB48
+_Unknown/tu_002C34D8 .sbss 0x003BBB00
+realcore/file/cmn/hlafile .bss 0x004039D8
+realcore/file/cmn/hlafile .sbss 0x003BBB18
+realcore/file/cmn/stream .sbss 0x003BBB2C
+realcore/file/ps2/filedev .bss 0x004039E8
+realcore/system/cmn/systask .bss 0x00403A00
+realcore/system/ps2/threads .sbss 0x003BBB30

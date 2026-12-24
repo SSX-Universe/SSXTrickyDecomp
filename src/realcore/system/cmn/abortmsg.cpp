@@ -14,7 +14,6 @@ int REALabortlinenum = 0;               // and its line
 int (*gAbortFilter)(char* message) = 0; // sees the message first; returns 0 to go on running
 // Descriptive name: Set while an abort message is being reported.
 int gReportingAbort = 0;               // set while a message is being reported
-extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/abortmsg", SYSTEM_abortmessage);
