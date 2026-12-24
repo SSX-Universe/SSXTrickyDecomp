@@ -1084,7 +1084,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                 case 18:
                     if (LapsLeft == 0) {
                         gpBXAudio->MUSIC_Event(10);
-                        gpBXAudio->func_0021E528(this);
+                        gpBXAudio->CheerFinish(this);
                     }
                     break;
                 case 19:
