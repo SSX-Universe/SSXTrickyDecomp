@@ -232,4 +232,5 @@ render/ps2bezierman
 visualfx/snowfall
 render/lightman
 main/memcard
+bx/ps2main
 sound/banksys
