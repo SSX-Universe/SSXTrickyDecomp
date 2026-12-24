@@ -6,7 +6,7 @@
 #include "bx/asyncbigfile.h"
 #include "math/vector.h"
 #include "math/vu0micro.h"
-class cAsyncBigFile;
+
 // Descriptive names: how far a request is.
 enum tBigFileStatus {
     kBigFile_Free = 0, // the place in the list isn't used
@@ -14,6 +14,9 @@ enum tBigFileStatus {
     kBigFile_Loading = 2,
     kBigFile_Loaded = 3
 };
+
+// Descriptive name: how many files can be asked for at a time.
+enum { MAX_BIG_FILE_REQUESTS = 100 };
 
 // Descriptive name: a file that a cAsyncBigFile loads.
 struct tBigFileRequest {
@@ -35,7 +38,7 @@ extern int gBigFileMutex;
 // Descriptive name: how many cAsyncBigFiles share the lock.
 extern int gBigFileUsers;
 // Descriptive name: the requests of all archives.
-extern tBigFileRequest gBigFileRequests[100];
+extern tBigFileRequest gBigFileRequests[MAX_BIG_FILE_REQUESTS];
 
 #ifdef SKIP_ASM
 #include "asyncfile.h"
@@ -47,7 +50,7 @@ extern tBigFileRequest gBigFileRequests[100];
 
 void onFileLoaded(int handle);
 // Descriptive name: marks the request with this handle as loaded, stores its data and calls its callback.
-void finishBigFileRequest(int handle, void* data, int result);
+void finishBigFileRequest(int handle, void* data, int size);
 #endif
 
 INCLUDE_ASM("bx/asyncbigfile", __8cBigFile);
@@ -172,7 +175,7 @@ void cAsyncBigFile::close()
 {
 }
 
-void cAsyncBigFile::func_0023BEA8()
+void cAsyncBigFile::closeAsync()
 {
 }
 
@@ -191,11 +194,10 @@ void onFileLoaded(int handle)
 
 INCLUDE_ASM("bx/asyncbigfile", finishBigFileRequest__FiPvi);
 #ifdef SKIP_ASM
-// Finishes the request that was loading through handle.
-// Retail clears Handle twice too, before and after the other members.
+// The match needs Handle cleared twice.
 void finishBigFileRequest(int handle, void* data, int size)
 {
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < MAX_BIG_FILE_REQUESTS; i++) {
         if (gBigFileRequests[i].Status == kBigFile_Loading && gBigFileRequests[i].Handle == handle) {
             gBigFileRequests[i].Handle = 0;
             gBigFileRequests[i].Status = kBigFile_Loaded;
@@ -245,7 +247,7 @@ void cAsyncBigFile::startPendingLoads()
     if (!IsOpen) {
         return;
     }
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < MAX_BIG_FILE_REQUESTS; i++) {
         if (gBigFileRequests[i].Status == kBigFile_Waiting && gBigFileRequests[i].Owner == this) {
             gBigFileRequests[i].Handle = 0;
             gBigFileRequests[i].Status = kBigFile_Loading;
@@ -280,7 +282,7 @@ INCLUDE_ASM("bx/asyncbigfile", getNumPending__13cAsyncBigFile);
 int cAsyncBigFile::getNumPending()
 {
     int count = 0;
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < MAX_BIG_FILE_REQUESTS; i++) {
         if (gBigFileRequests[i].Status != kBigFile_Free && gBigFileRequests[i].Status != kBigFile_Loaded) {
             count++;
         }
@@ -296,14 +298,14 @@ int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int ca
 {
     char name[0x80];
     getArchivePath(name, path);
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < MAX_BIG_FILE_REQUESTS; i++) {
         if (gBigFileRequests[i].Status != kBigFile_Free && libc__strcmp(name, gBigFileRequests[i].Path) == 0) {
             gBigFileRequests[i].RefCount++;
             return i;
         }
     }
     int index = -1;
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < MAX_BIG_FILE_REQUESTS; i++) {
         if (gBigFileRequests[i].Status == kBigFile_Free) {
             index = i;
             gBigFileRequests[i].Callback = reinterpret_cast<void (*)(int, void*)>(callback);
@@ -586,8 +588,7 @@ INCLUDE_ASM("bx/asyncbigfile", func_0023D0C8__FPv);
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D108__FPv);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs these after the functions: the static initialiser is named after the first global that a file defines.
 int gBigFileMutex = 0;
 int gBigFileUsers = 0;
-tBigFileRequest gBigFileRequests[100] = { { 0 } };
+tBigFileRequest gBigFileRequests[MAX_BIG_FILE_REQUESTS] = { { 0 } };

@@ -41,7 +41,7 @@ INCLUDE_ASM("replay/replay", __7cReplayiii);
 // record.
 cReplay::cReplay(int players, int count, int minutes)
 {
-    FrameBlockSize = players * 0xC00 + 0x8000;
+    FrameBlockSize = players * 3 * 1024 + 32 * 1024;
     MaxFrames = kReplayMemory / FrameBlockSize;
     if (MaxFrames > kMaxReplayFrames) {
         MaxFrames = kMaxReplayFrames;
@@ -298,15 +298,15 @@ bool cReplay::isPauseAI() const
         if (!NextFrame) {
             ret = true;
         }
-        if (!(PlaybackTick < EndRecordTick)) {
+        if (PlaybackTick >= EndRecordTick) {
             ret = true;
         }
-        if (Playlist && !(PlaybackTick < Playlist->getEndTick())) {
+        if (Playlist && PlaybackTick >= Playlist->getEndTick()) {
             return true;
         }
         break;
     case kPlaybackStep:
-        if (!(PlaybackTick < EndRecordTick)) {
+        if (PlaybackTick >= EndRecordTick) {
             ret = true;
         }
         break;
@@ -445,10 +445,10 @@ void cReplay::saveFrame(cReplayFrame* frame, int tick, int purge)
         }
     }
     if (purge) {
-        gBucketMan.purgeBucket(3);
+        gBucketMan.purgeBucket(kBucket_Objects);
         gBucketMan.purgeBucket(4);
     }
-    saveBucket(frame, 3);
+    saveBucket(frame, kBucket_Objects);
     saveBucket(frame, 4);
     saveDeadBucket(frame);
     if (!FrameOverflow) {
@@ -491,8 +491,8 @@ INCLUDE_ASM("replay/replay", restoreFrame__7cReplayP14cBxReplayFrame);
 void cReplay::restoreFrame(cBxReplayFrame* data)
 {
     data->getFrameBlock(true);
-    gBucketMan.purgeBucket(3);
-    gBucketMan.purgeBucket(0xD);
+    gBucketMan.purgeBucket(kBucket_Objects);
+    gBucketMan.purgeBucket(kBucket_Dead);
     gBucketMan.purgeBucket(4);
     data->readRewind();
     restoreAIRandom(data);
@@ -502,7 +502,7 @@ void cReplay::restoreFrame(cBxReplayFrame* data)
             node->readFromReplayFrame(data);
         }
     }
-    restoreBucket(data, 3);
+    restoreBucket(data, kBucket_Objects);
     restoreBucket(data, 4);
     restoreDeadBucket(data);
 }
@@ -630,13 +630,13 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
 {
     tNumObj numobj;
     numobj.clear();
-    cBxObjNode* node = gBucketMan.first(0xD);
-    for (; node; node = gBucketMan.next(node, 0xD)) {
+    cBxObjNode* node = gBucketMan.first(kBucket_Dead);
+    for (; node; node = gBucketMan.next(node, kBucket_Dead)) {
         numobj.Count++;
     }
     data->write(reinterpret_cast<const char*>(&numobj), sizeof(numobj));
     if (numobj.Count > 0) {
-        for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
+        for (node = gBucketMan.first(kBucket_Dead); node; node = gBucketMan.next(node, kBucket_Dead)) {
             // The instance that the controller node drives.
             int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->getInstance())
                 - gCourseData.Resolver.getInstances();
@@ -700,7 +700,7 @@ void cReplay::stepFrame(int restore)
         cAppMan::TheAppMan->Game->PostAI->poseRiders();
         return;
     }
-    if (!(PlaybackTick < EndRecordTick)) {
+    if (PlaybackTick >= EndRecordTick) {
         if (AutoReplay) {
             Playlist = 0;
             PlaybackTick = 0;
@@ -712,7 +712,7 @@ void cReplay::stepFrame(int restore)
         }
         return;
     }
-    if (Playlist && !(PlaybackTick < Playlist->getEndTick())) {
+    if (Playlist && PlaybackTick >= Playlist->getEndTick()) {
         if (!Playlist->next()) {
             if (AutoReplay) {
                 Player = cAppMan::TheAppMan->Game->LeaderView;
@@ -1050,8 +1050,8 @@ void cReplay::update()
     }
     switch (State) {
     case kStartRace:
-        gBucketMan.purgeBucket(3);
-        gBucketMan.purgeBucket(0xD);
+        gBucketMan.purgeBucket(kBucket_Objects);
+        gBucketMan.purgeBucket(kBucket_Dead);
         gBucketMan.purgeBucket(4);
         cAppMan::TheAppMan->Game->AIWorld->clear();
         resetObjects(cAppMan::TheAppMan->Game->AIWorld);
@@ -1767,7 +1767,7 @@ bool cReplayCache::addControlCmd(const tControlCmd& cmd)
         int last = RecordCursor - 1;
         if (cmd != Commands[last]) {
             addCmdFrame(cmd);
-        } else if (Counts[last] < 0xFF) {
+        } else if (Counts[last] < 255) {
             Counts[last]++;
         } else {
             addCmdFrame(cmd);

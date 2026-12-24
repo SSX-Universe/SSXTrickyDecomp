@@ -1,4 +1,4 @@
-// Descriptive file name. A header of its own: retail has the inline members of this class only in path/aipath.
+// Descriptive file name. A header of its own, so that one file only writes the inline functions.
 #ifndef PATH_AIPATH_H
 #define PATH_AIPATH_H
 

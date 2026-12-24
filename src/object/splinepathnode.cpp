@@ -255,7 +255,7 @@ void cSplinePathNode::render()
             rotateMatrix(transform, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.X);
             transform.Rows[3].Quad = Poses[i].Position.Quad;
             if (Instance->m_pActiveNode && Instance->m_pActiveNode->isAnimObject()) {
-                func_0017D1C8(*Instance->m_pActiveNode).drawInstance(&transform, 0);
+                getAnimObjectNode(*Instance->m_pActiveNode).drawInstance(&transform, 0);
             } else {
                 tLightMats lights;
                 clearLightMats(&lights);

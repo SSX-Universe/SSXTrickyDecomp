@@ -33,7 +33,7 @@ void cRailSlideMotion::loseFocus(int next)
 
 INCLUDE_ASM("ai/motion/railslidemotion", resolve__16cRailSlideMotion);
 #ifdef SKIP_ASM
-// Moves the rider one frame along the rail, or away from it when he's too far off.
+// Moves the rider one frame along the rail, or away from it when they're too far off.
 void cRailSlideMotion::resolve()
 {
     bool onRail = false;
@@ -52,7 +52,7 @@ void cRailSlideMotion::resolve()
         }
         float relSpeed;
         float speed = ~Velocity;
-        if (speed < 555.55554f) { // 20 km/h
+        if (speed < kph2cps(20.0f)) {
             relSpeed = 0.5f;
         } else {
             relSpeed = speed * 0.00090000004f;
@@ -126,9 +126,9 @@ void cRailSlideMotion::resolve()
             // Lean with the distance from the rail.
             float lean;
             if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
-                lean = sideOffset * 0.6981317f * 0.0125f;
+                lean = sideOffset * deg2rad(40.0f) * 0.0125f;
             } else {
-                lean = sideOffset * 0.34906584f * (1.0f / 30.0f);
+                lean = sideOffset * deg2rad(20.0f) * (1.0f / 30.0f);
             }
             if (Up.Vector.Z < 0.0f) {
                 lean = -lean;
@@ -168,7 +168,7 @@ void cRailSlideMotion::resolve()
                 t4Vector heading = !Velocity;
                 push = !(push - heading * (push * heading));
             }
-            Velocity -= scaled(push, 277.77777f);
+            Velocity -= scaled(push, kph2cps(10.0f));
         }
     }
     if (!onRail) {

@@ -300,7 +300,7 @@ void cBoarder::update()
         if (BoardKind != kBoard_Alpine && MotionState != MS_Static) {
             angle = EA::Math::fATan2(getZAxis(BoardMatrix) * Side, getZAxis(BoardMatrix) * Forward);
         }
-        WalkTurn = rateslide(WalkTurn, angle, 0.05235988f);
+        WalkTurn = rateslide(WalkTurn, angle, deg2rad(3));
         PowderDepth1G = rateslide(PowderDepth1G, surface->PowderDepth1G, 100.0f / 60.0f);
         PowderDepth3G = rateslide(PowderDepth3G, surface->PowderDepth3G, 100.0f / 60.0f);
         target = 0.0f;
@@ -366,18 +366,18 @@ void cBoarder::update()
         NormalDivergence *= 0.95603746f;
         if (NormalDivergence > 4.492007f) {
             IsResetFree = 1;
-            resetToPath(101.46069f);
+            resetToPath(kResetHeight);
             NormalDivergence = 0.0f;
         }
         AirBounceyFactor *= 0.9782825f;
         if (AirBounceyFactor > 12.002146f) {
             IsResetFree = 1;
-            resetToPath(101.46069f);
+            resetToPath(kResetHeight);
             AirBounceyFactor = 0.0f;
         }
         if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->BBoxMin[2] - 10000.0f) {
             IsResetFree = 1;
-            resetToPath(101.46069f);
+            resetToPath(kResetHeight);
         }
         RiderMetrix.update();
         if (ControlState != CS_ResetWait) {
@@ -404,7 +404,7 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
     data->write(reinterpret_cast<const char*>(&state), kStateSize);
     int version[2];
     version[0] = 1;
-    data->write(reinterpret_cast<const char*>(version), 8);
+    data->write(reinterpret_cast<const char*>(version), sizeof(version));
     RiderAnim.writeToReplayFrame(data);
     AirPredictor.writeToReplayFrame(data);
     RiderMetrix.writeToReplayFrame(data);
@@ -426,7 +426,7 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
     short index[2];
     index[0] = gPaths.getTrackPathIndex(TrackPath);
     index[1] = gPaths.getAIPathIndex(AIPath);
-    data->write(reinterpret_cast<const char*>(index), 4);
+    data->write(reinterpret_cast<const char*>(index), sizeof(index));
 }
 #endif
 
@@ -437,7 +437,7 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     cBoarderState& state = *this;
     data->read(reinterpret_cast<char*>(&state), kStateSize);
     int version[2];
-    data->read(reinterpret_cast<char*>(version), 8);
+    data->read(reinterpret_cast<char*>(version), sizeof(version));
     RiderAnim.readFromReplayFrame(data);
     AirPredictor.readFromReplayFrame(data);
     RiderMetrix.readFromReplayFrame(data);
@@ -459,7 +459,7 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     cSpinControl::readFromReplayFrame(data);
     cResetWaitControl::readFromReplayFrame(data);
     short index[2];
-    data->read(reinterpret_cast<char*>(index), 4);
+    data->read(reinterpret_cast<char*>(index), sizeof(index));
     TrackPath = &gPaths.TrackPaths[index[0]];
     AIPath = &gPaths.AIPaths[index[1]];
 }
@@ -481,11 +481,14 @@ void cBoarder::setPaths(cEventPath* first, cAIPath* second)
 
 INCLUDE_ASM("ai/boarder", updateAIPath__8cBoarder);
 #ifdef SKIP_ASM
+// Descriptive name: how far ahead on the path the rider looks for the way to go.
+static const float kPathLookAhead = 800.0f;
+
 void cBoarder::updateAIPath()
 {
     PrevPathParam = PathParam;
     PathParam = AIPath->intersectPath(Position, &PathPos, &PathDistXY, &AIPathIntersect);
-    IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+    IntersectPos = AIPath->getPathPos(PathParam + kPathLookAhead, 0);
     if (FinishTime < 0) {
         if (PathDistXY > 500.0f && cAppMan::TheAppMan->Game->AI->Tick % 60 == 0) {
             checkAIPathSwitch(0);
@@ -563,7 +566,7 @@ INCLUDE_ASM("ai/boarder", checkTrackPathSwitch__8cBoarderi);
 // Picks the event path that fits where the rider is and heads for. With leave set, they must change paths.
 void cBoarder::checkTrackPathSwitch(int leave)
 {
-    t4Vector position = getAhead(800.0f);
+    t4Vector position = getAhead(kPathLookAhead);
     cEventPath* paths[3];
     t4Vector nearest;
     float distance;
@@ -578,7 +581,7 @@ void cBoarder::checkTrackPathSwitch(int leave)
         if (paths[i] == TrackPath && fabsf(paths[i]->BaseDistanceLeft - DistanceLeft - along) > 1600.0f) {
             TrackPathIntersect.NodeID = -1;
         }
-        t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
+        t4Vector ahead = position - paths[i]->getPathPos(along + kPathLookAhead, 0);
         t4Vector away = Position - nearest;
         float total = away * away + ahead * ahead;
         if (total < best) {
@@ -596,7 +599,7 @@ INCLUDE_ASM("ai/boarder", checkAIPathSwitch__8cBoarderi);
 // looks at the paths' attributes and wants 0, 50 or 100, by the race and how it goes.
 void cBoarder::checkAIPathSwitch(int leave)
 {
-    t4Vector position = getAhead(800.0f);
+    t4Vector position = getAhead(kPathLookAhead);
     cAIPath* paths[6];
     t4Vector nearest;
     float distance;
@@ -638,7 +641,7 @@ void cBoarder::checkAIPathSwitch(int leave)
         if (along > paths[i]->getLength() - 200.0f) {
             continue;
         }
-        t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
+        t4Vector ahead = position - paths[i]->getPathPos(along + kPathLookAhead, 0);
         t4Vector away = Position - nearest;
         float total = away * away + ahead * ahead;
         if (Driver == kDriver_Computer) {
@@ -660,7 +663,7 @@ void cBoarder::checkAIPathSwitch(int leave)
         AIPath = found;
         AIPathIntersect.NodeID = -1;
         PathParam = found->intersectPath(Position, &PathPos, &PathDistXY, &AIPathIntersect);
-        IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+        IntersectPos = AIPath->getPathPos(PathParam + kPathLookAhead, 0);
         PrevPathParam = PathParam;
     }
 }
@@ -691,7 +694,7 @@ void cBoarder::chooseResetPath(float ahead)
         if (paths[i]->getLength() - 200.0f < along) {
             continue;
         }
-        t4Vector onward = position - paths[i]->getPathPos(along + 800.0f, 0);
+        t4Vector onward = position - paths[i]->getPathPos(along + kPathLookAhead, 0);
         t4Vector away = position - nearest;
         float total = away * away + onward * onward;
         if (total < best) {
@@ -707,7 +710,7 @@ void cBoarder::chooseResetPath(float ahead)
         AIPathIntersect.NodeID = -1;
     }
     PathParam = AIPath->intersectPath(position, &PathPos, &PathDistXY, &AIPathIntersect);
-    IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+    IntersectPos = AIPath->getPathPos(PathParam + kPathLookAhead, 0);
     PrevPathParam = PathParam;
 }
 #endif
@@ -902,8 +905,8 @@ void cBoarder::putAtPath(float height, int avoid)
             }
         }
     }
-    direction.Vector.X *= 833.33331f;
-    direction.Vector.Y *= 833.33331f;
+    direction.Vector.X *= kph2cps(30);
+    direction.Vector.Y *= kph2cps(30);
     direction.Vector.Z = 0.0f;
     if (!hasAllUberTricks()) {
         UberStateSec = 0.0f;
@@ -969,7 +972,7 @@ void cBoarder::putAtDistance(float first, float second, int third)
             AIPathIntersect.NodeID = -1;
         }
     }
-    IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+    IntersectPos = AIPath->getPathPos(PathParam + kPathLookAhead, 0);
     PathHeading = EA::Math::fATan2(IntersectPos.Vector.Y - PathPos.Vector.Y, IntersectPos.Vector.X - PathPos.Vector.X);
     TrackPathIntersect.NodeID = -1;
     AIPathIntersect.NodeID = -1;
@@ -1048,7 +1051,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
 {
     if (((EventMask & ~PrevEventMask) >> event->Type) & 1) {
         if (cAppMan::TheAppMan->Game->LessonMan) {
-            if (event->Type == 0x10) {
+            if (event->Type == PE_LessonEvent) {
                 cAppMan::TheAppMan->Game->LessonMan->onEvent(event->Arg);
             }
             if (event->Type == PE_FinishLine) {
@@ -1087,16 +1090,16 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                         gpBXAudio->CheerFinish(this);
                     }
                     break;
-                case 19:
+                case PE_ShortcutStart1:
                     gpBXAudio->SayShortcutStart(this, 0);
                     break;
-                case 20:
+                case PE_ShortcutStart2:
                     gpBXAudio->SayShortcutStart(this, 1);
                     break;
-                case 21:
+                case PE_ShortcutComplete:
                     gpBXAudio->SayShortcutComplete(this, 0);
                     break;
-                case 22:
+                case PE_BigJump:
                     gpBXAudio->SayPathBigJump(this);
                     break;
                 case PE_FinishLine:
@@ -1204,8 +1207,7 @@ void cBoarder::putAtGate(int countdown)
     initAlways();
     RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
     RiderAnim.updateAnimation(1.0f);
-    t4Matrix matrix;
-    matrix = t4Matrix::Identity;
+    t4Matrix matrix = t4Matrix::Identity;
     Model.poseBoard(&matrix);
     Model.poseBody(&matrix);
     t4Matrix* bones = getMatrices(Model.Parts[0]);
@@ -1863,7 +1865,7 @@ void cBoarder::updateHairAnim()
         return;
     }
     int id;
-    if (speed < 138.88889f) {
+    if (speed < kph2cps(5)) {
         id = kAID_CYCLESTILL;
         if (Entry->AnimRider == RIDER_LUTHER || Entry->AnimRider == RIDER_MARISOL) {
             int current = RiderAnim.getCurrentAnimID(kSEQR_Body);
@@ -1874,16 +1876,16 @@ void cBoarder::updateHairAnim()
         }
     } else {
         float forward = Velocity * RiderMatrix.getYAxis();
-        if (speed < 833.3333f) {
+        if (speed < kph2cps(30)) {
             id = forward < 0.0f ? kAID_CYCLEBWD : kAID_CYCLEFWD;
         } else {
             float side = Velocity * RiderMatrix.getXAxis();
             float up = Velocity * RiderMatrix.getZAxis();
             float sideSize = EA::Math::fAbs(side);
             float upSize = EA::Math::fAbs(up);
-            if (sideSize < upSize && upSize > 611.1111f) {
+            if (sideSize < upSize && upSize > kph2cps(22)) {
                 id = up < 0.0f ? kAID_CYCLEUP : kAID_CYCLEDOWN;
-            } else if (sideSize > 416.66666f) {
+            } else if (sideSize > kph2cps(15)) {
                 id = side < 0.0f ? kAID_CYCLELEFT : kAID_CYCLERIGHT;
             } else {
                 id = forward < 0.0f ? kAID_CYCLEBWDFAST : kAID_CYCLEFWDFAST;
@@ -2347,16 +2349,16 @@ INCLUDE_ASM("ai/boarder", updateRelation__8cBoarderP8cBoarder);
 void cBoarder::updateRelation(cBoarder* other)
 {
     int index = other->AIIndex;
-    float first = Slots[index].NumBumps;
-    float second = Slots[index].NumHardBumps;
-    float third = Slots[index].NumKnockdowns;
-    float low = Slots[index].StartAnger;
-    float high = Slots[index].Anger;
-    float total = first + second + third;
+    float bumps = Slots[index].NumBumps;
+    float hardBumps = Slots[index].NumHardBumps;
+    float knockdowns = Slots[index].NumKnockdowns;
+    float startAnger = Slots[index].StartAnger;
+    float anger = Slots[index].Anger;
+    float total = bumps + hardBumps + knockdowns;
     if (total != 0.0f) {
-        Slots[index].Anger = low + (first + (second + second) + third * 3.0f) / (total * 3.0f) * (high - low);
+        Slots[index].Anger = startAnger + (bumps + hardBumps * 2.0f + knockdowns * 3.0f) / (total * 3.0f) * (anger - startAnger);
     } else {
-        Slots[index].Anger = low;
+        Slots[index].Anger = startAnger;
     }
 }
 #endif

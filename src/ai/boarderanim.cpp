@@ -1049,7 +1049,7 @@ void cBoarderAnim::blendOutAll()
 #endif
 
 #ifdef SKIP_ASM
-// The animations that are mixed by what the rider does, for each kind of board. They stand further down, in retail's order.
+// The animations that are mixed by what the rider does, for each kind of board. They stand further down.
 // The names of the tables and of their columns are descriptive; the columns are named after the animations in them.
 // The way the rider pushes in the air.
 enum tAirDirection {
@@ -1689,32 +1689,32 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
     // the rider doesn't wind up, so the crouch weighs them too.
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
     float rest = 0.0f; // needed for the match
-    if (angle >= 2.3561945f) {
-        rest = angle - 2.3561945f;
+    if (angle >= deg2rad(135)) {
+        rest = angle - deg2rad(135);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_MISTY_FS][mode]);
     } else if (angle >= EA::Math::kPi / 2.0f) {
         rest = angle - EA::Math::kPi / 2.0f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_MISTY_FS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_FWD][mode]);
-    } else if (angle >= 0.7853982f) {
-        rest = angle - 0.7853982f;
+    } else if (angle >= deg2rad(45)) {
+        rest = angle - deg2rad(45);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_FWD][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_MISTY_BS][mode]);
     } else if (angle >= 0.0f) {
         rest = angle - 0.0f;
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_MISTY_BS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_RIGHT][mode]);
-    } else if (angle <= -2.3561945f) {
-        rest = angle - -2.3561945f;
+    } else if (angle <= deg2rad(-135)) {
+        rest = angle - deg2rad(-135);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_RODEO_FS][mode]);
     } else if (angle <= -EA::Math::kPi / 2.0f) {
         rest = angle - (-EA::Math::kPi / 2.0f);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_RODEO_FS][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_BWD][mode]);
-    } else if (angle <= -0.7853982f) {
-        rest = angle - -0.7853982f;
+    } else if (angle <= deg2rad(-45)) {
+        rest = angle - deg2rad(-45);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_BWD][mode]);
         sequence->setAnimID(1, kPrewindAnims[board][PREWIND_RODEO_BS][mode]);
     } else {
@@ -2044,6 +2044,5 @@ INCLUDE_ASM("ai/boarderanim", _GLOBAL_$I$mapAIDToGAD__FiP8cBoarder);
 
 INCLUDE_RODATA("ai/boarderanim", D_00379768);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The data stands after the functions, so that the file's start function is named after a function.
 #include "ai/boarderanim_data.inc"

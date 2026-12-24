@@ -416,15 +416,15 @@ void cLessonMan::render()
     graphics->PushViewport();
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(0);
-    graphics->SetPixelTest(2, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
     if (State == kLessonStatePreview || State == kLessonStatePerform) {
         drawController();
     }
     graphics->PopViewport();
-    graphics->SetPixelTest(1, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetDrawLayer(saved);
 }
@@ -436,20 +436,14 @@ void cLessonMan::drawController()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(8);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, 0x60), ControllerX, ControllerY, 0, 1.0f, 1.0f);
     if (Recording->Current <= 120) { // nothing is shown in the first two seconds
         return;
     }
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     graphics->SetDrawLayer(9);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     tLessonFrame frame = Recording->Frames[Recording->Current - 1];
     int buttons = 0;
     int i;
@@ -532,12 +526,9 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->hasMessage()) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetDrawLayer(8);
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
-        gShapeRenderer.Colour.A = 0.8f;
-        gShapeRenderer.Colour.R = 0.1f;
-        gShapeRenderer.Colour.G = 0.1f;
-        gShapeRenderer.Colour.B = 0.1f;
+        gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetDrawLayer(9);
         static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())

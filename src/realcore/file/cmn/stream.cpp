@@ -196,7 +196,7 @@ int parsechunks(STREAMHEADERtag* stream)
     int tapnum;
     int cancelled;
 
-    while (stream->dataend - stream->datatail >= 8
+    while (stream->dataend - stream->datatail >= static_cast<int>(sizeof(STREAMCHUNKHDR))
            && ((size = (chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail))->size) & 0xFF000000) == 0
            && stream->datatail + size <= stream->dataend) {
         if (chunk->type == req->endtype) {
@@ -440,7 +440,7 @@ void restartstream(STREAMHEADERtag* stream, int priority)
             MEM_copy(stream->bufferstart, stream->datatail, partial);
             chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
             chunk->type = STREAMCHUNK_WRAP;
-            chunk->size = 8;
+            chunk->size = sizeof(STREAMCHUNKHDR);
             stream->datatail = stream->bufferstart;
             stream->dataend = stream->datatail + partial;
             space = stream->datastart - stream->dataend - 1;
@@ -951,7 +951,8 @@ void STREAM_release(int handle, void* chunk)
     if (validatehandle(handle, &stream, &tap) != 0) {
         return;
     }
-    if (reinterpret_cast<char*>(hdr) < stream->bufferstart || stream->bufferend - 8 < reinterpret_cast<char*>(hdr)) {
+    if (reinterpret_cast<char*>(hdr) < stream->bufferstart
+        || stream->bufferend - sizeof(STREAMCHUNKHDR) < reinterpret_cast<char*>(hdr)) {
         return;
     }
     if (hdr->type == STREAMCHUNK_FREE) {

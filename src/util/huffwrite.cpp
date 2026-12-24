@@ -362,7 +362,7 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
     i3 = 0;
     while (bptr1<EC->bufptr) {
         i = (unsigned int) *bptr1++;
-        i3 = i3 + i;
+        i3 += i;
         if (i == i1) {
             i2 = 0;
             bptr2 = bptr1+30000;
@@ -373,7 +373,7 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
             while ((i == i1) && (bptr1 < bptr2)) {
                 ++i2;
                 i = (unsigned int) *bptr1++;
-                i3 = i3 + i;
+                i3 += i;
             }
 
             if (i2 < 255) {

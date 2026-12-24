@@ -1,8 +1,7 @@
 #ifndef INTERSECT_INTHINT_H
 #define INTERSECT_INTHINT_H
 
-// A header of its own, with a descriptive file name: intersect/worldinttypes writes the inline functions of worldinttypes.h
-// (#pragma implementation), but retail has no copy of Clear there.
+// Descriptive file name. A header of its own, so that intersect/worldinttypes doesn't write a copy of Clear.
 
 struct tPatchRecord;
 

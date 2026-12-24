@@ -63,8 +63,8 @@ void cBoarder::applyJumpPop(float minimum)
     if (MotionState == MS_Railslide) {
         Velocity += Up * pop;
     } else {
-        float cosMin = fCos(0.87266463f);
-        float cosMax = fCos(1.2217305f);
+        float cosMin = fCos(deg2rad(50));
+        float cosMax = fCos(deg2rad(70));
         float steep = (GroundNormal.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
         if (SlipDir.Vector.Z < 0.0f || steep < 0.0f || Velocity.Vector.Z < 0.0f) {
             t4Vector normal = !(GroundNormal + SlipDir * 0.2f);
@@ -73,7 +73,7 @@ void cBoarder::applyJumpPop(float minimum)
             t4Vector across = !t4Vector(GroundNormal.Vector.X, GroundNormal.Vector.Y, 0.0f, 0.0f);
             t4Vector slip = !(SlipDir - (SlipDir * across) * across);
             float sinMin = fSin(0.0f);
-            float sinMax = fSin(0.34906584f);
+            float sinMax = fSin(deg2rad(20));
             float blend = steep * (slip.Vector.Z - sinMin) * (1.0f / (sinMax - sinMin));
             blend = bracket(0.0f, blend, 0.9f);
             isPipe = true;
@@ -307,11 +307,11 @@ void cBoarder::updateSkeleton()
     setRotation(RiderMatrix, reinterpret_cast<const tquat&>(Rotation));
     if (Lean.X != 0.0f && MotionState != MS_Railslide) {
         if (BoardKind == kBoard_Alpine) {
-            rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 1.13446403f);
+            rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * deg2rad(65));
         } else if (BoardKind == kBoard_BX) {
-            rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
+            rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * deg2rad(50));
         } else {
-            rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
+            rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * deg2rad(50));
         }
     }
     RiderMatrix.setOffset(Position + RideHeight * DampGroundNormal + Entry->Scale * LeanOffset.X * DigDir);
