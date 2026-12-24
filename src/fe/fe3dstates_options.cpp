@@ -218,19 +218,19 @@ void cFE3DStateOptions::applySoundOptions()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     switch (menu->Selected->ID) {
     case 8:
-        options->SoundMode = 0;
+        options->Settings.SoundMode = 0;
         object->setAudioMode(0);
         break;
     case 9:
-        options->SoundMode = 1;
+        options->Settings.SoundMode = 1;
         object->setAudioMode(1);
         break;
     case 10:
-        options->SoundMode = 2;
+        options->Settings.SoundMode = 2;
         object->setAudioMode(2);
         break;
     case 11:
-        options->SoundMode = 3;
+        options->Settings.SoundMode = 3;
         object->setAudioMode(3);
         break;
     }
@@ -238,26 +238,26 @@ void cFE3DStateOptions::applySoundOptions()
     object->setPreset(menu->Selected->getIndex());
     cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(getItem(items, 2));
     object->setMasterVolume(bar->Value);
-    options->MasterVolume = bar->Value;
+    options->Settings.MasterVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 3));
     object->setAnnouncerVolume(bar->Value);
-    options->PAVolume = bar->Value;
+    options->Settings.PAVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 4));
     object->setCharSpeechVolume(bar->Value);
-    options->SpeechVolume = bar->Value;
+    options->Settings.CharVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 5));
     object->setMusicVolume(bar->Value);
-    options->MusicVolume = bar->Value;
+    options->Settings.MusicVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 6));
     object->setSFXVolume(bar->Value);
-    options->SFXVolume = bar->Value;
+    options->Settings.SFXVolume = bar->Value;
     menu = static_cast<cFE3DMenu*>(getItem(items, 7));
     if (menu->Selected->ID == 0x12) {
         object->func_002712E0(1);
-        options->Unknown166C = 1;
+        options->Settings.Unknown166C = 1;
     } else {
         object->func_002712E0(0);
-        options->Unknown166C = 0;
+        options->Settings.Unknown166C = 0;
     }
 }
 #endif
@@ -268,10 +268,10 @@ void cFE3DStateOptions::showControllerOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[1].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Player1Vibration);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Player2Vibration);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->PadConfigs[0]);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->PadConfigs[1]);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.Player1Vibration);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.Player2Vibration);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.PadConfigs[0]);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.PadConfigs[1]);
 }
 #endif
 
@@ -284,27 +284,27 @@ void cFE3DStateOptions::applyControllerOptions()
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     if (menu->Selected->ID == 5) {
-        options->Player1Vibration = 1;
+        options->Settings.Player1Vibration = 1;
     } else {
-        options->Player1Vibration = 0;
+        options->Settings.Player1Vibration = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 1));
     if (menu->Selected->ID == 5) {
-        options->Player2Vibration = 1;
+        options->Settings.Player2Vibration = 1;
     } else {
-        options->Player2Vibration = 0;
+        options->Settings.Player2Vibration = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 2));
     if (menu->Selected->ID == 7) {
-        options->PadConfigs[0] = 1;
+        options->Settings.PadConfigs[0] = 1;
     } else {
-        options->PadConfigs[0] = 0;
+        options->Settings.PadConfigs[0] = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 3));
     if (menu->Selected->ID == 7) {
-        options->PadConfigs[1] = 1;
+        options->Settings.PadConfigs[1] = 1;
     } else {
-        options->PadConfigs[1] = 0;
+        options->Settings.PadConfigs[1] = 0;
     }
 }
 #endif
@@ -316,11 +316,11 @@ void cFE3DStateOptions::showGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[2].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->UseMph);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->DisplayFormat);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Unknown169C == 0);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->FullReplayControls);
-    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Unknown16B0 - 2);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.UseMph);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.DisplayFormat);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.Unknown169C == 0);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.FullReplayControls);
+    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Settings.Unknown16B0 - 2);
     static_cast<cFE3DProgressBar*>(getItem(items, 5))->setValue(cAppMan::TheAppMan->func_0017B970());
 }
 #endif
@@ -339,62 +339,62 @@ void cFE3DStateOptions::applyGameOptions()
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     if (menu->Selected->ID == 8) {
-        options->UseMph = 1;
+        options->Settings.UseMph = 1;
     } else {
-        options->UseMph = 0;
+        options->Settings.UseMph = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 1));
     switch (menu->Selected->ID) {
     case 9:
-        options->DisplayFormat = 0;
+        options->Settings.DisplayFormat = 0;
         setDisplayFormat(&gGameData, 0);
-        options->Unknown1680 = 0;
+        options->Settings.Unknown1680 = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     case 10:
-        options->DisplayFormat = 1;
+        options->Settings.DisplayFormat = 1;
         setDisplayFormat(&gGameData, 1);
-        options->Unknown1680 = 0;
+        options->Settings.Unknown1680 = 0;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     case 11:
-        options->DisplayFormat = 1;
+        options->Settings.DisplayFormat = 1;
         setDisplayFormat(&gGameData, 2);
-        options->Unknown1680 = 0;
+        options->Settings.Unknown1680 = 0;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 2));
     if (menu->Selected->ID == 0xC) {
-        options->Unknown169C = 1;
+        options->Settings.Unknown169C = 1;
     } else {
-        options->Unknown169C = 0;
+        options->Settings.Unknown169C = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 3));
     if (menu->Selected->ID == 0xF) {
-        options->FullReplayControls = 1;
+        options->Settings.FullReplayControls = 1;
     } else {
-        options->FullReplayControls = 0;
+        options->Settings.FullReplayControls = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 4));
     switch (menu->Selected->ID) {
     case 16:
-        options->Unknown16B0 = 2;
+        options->Settings.Unknown16B0 = 2;
         break;
     case 17:
-        options->Unknown16B0 = 3;
+        options->Settings.Unknown16B0 = 3;
         break;
     case 18:
-        options->Unknown16B0 = 4;
+        options->Settings.Unknown16B0 = 4;
         break;
     case 19:
-        options->Unknown16B0 = 5;
+        options->Settings.Unknown16B0 = 5;
         break;
     case 20:
-        options->Unknown16B0 = 6;
+        options->Settings.Unknown16B0 = 6;
         break;
     }
     cAppMan::TheAppMan->setBrightness(static_cast<cFE3DProgressBar*>(getItem(items, 5))->Value);
@@ -1314,50 +1314,50 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
     case 6:
         break;
     case 7:
-        gGameData.Options.UseMph = 1;
+        gGameData.Options.Settings.UseMph = 1;
         break;
     case 8:
-        gGameData.Options.UseMph = 0;
+        gGameData.Options.Settings.UseMph = 0;
         break;
     case 9: {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        gGameData.Options.DisplayFormat = 0;
+        gGameData.Options.Settings.DisplayFormat = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 10: {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        gGameData.Options.DisplayFormat = 1;
+        gGameData.Options.Settings.DisplayFormat = 1;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 11: {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        gGameData.Options.DisplayFormat = 2;
+        gGameData.Options.Settings.DisplayFormat = 2;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 12:
-        gGameData.Options.Unknown169C = 1;
+        gGameData.Options.Settings.Unknown169C = 1;
         break;
     case 13:
-        gGameData.Options.Unknown169C = 0;
+        gGameData.Options.Settings.Unknown169C = 0;
         break;
     case 14:
-        gGameData.Options.FullReplayControls = 0;
+        gGameData.Options.Settings.FullReplayControls = 0;
         break;
     case 15:
-        gGameData.Options.FullReplayControls = 1;
+        gGameData.Options.Settings.FullReplayControls = 1;
         break;
     case 16:
     case 17:
     case 18:
     case 19:
     case 20:
-        gGameData.Options.Unknown16B0 = next->ID - 14;
+        gGameData.Options.Settings.Unknown16B0 = next->ID - 14;
         break;
     }
 }

@@ -1,7 +1,24 @@
 #include "common.h"
-#include "ai/ai.h"
+#include "ai/boarder.h"
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
+#include "main/gamedata.h"
 #include "bx/bxutil.h"
 #include "main/loadmodules.h"
+#ifdef SKIP_ASM
+#include "main/raceprogress.h"
+#include "ai/aggressionmanager.h"
+#include "render/graphicsman.h"
+#include "ui/overlaycolours.h"
+
+// Both tables are the file's own: retail has them behind the type names, where GCC writes constants no other file sees.
+// Descriptive name: The venue of each index.
+const tVenue kVenues[10] = {
+    kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
+    kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
+};
+#endif
 
 // How the player's rivals are chosen between races: one per rider (descriptive name).
 enum tRivalState { RIVAL_NO, RIVAL_TAKEN, RIVAL_FREE }; // descriptive
@@ -11,19 +28,12 @@ struct tRivalChoice {
 };
 
 #ifdef SKIP_ASM
-#include "ai/aggressionmanager.h"
-#include "_Unknown/tu_0016B9A0.h"
-#include "render/graphicsman.h"
-#include "ui/overlaycolours.h"
-
 // Descriptive name: Which riders can still be chosen as rivals.
 extern tRivalChoice gRivalChoices[12];
 
-// Descriptive name: The points of each medal.
-extern const int kMedalPoints[4]; // the points for each medal, and none
+// Descriptive name: The points of each medal, and of none.
+const int kMedalPoints[4] = { 15, 10, 5, 0 };
 extern int kFrontEndRiderOrder[12];
-
-int getRaceMedal(int place);
 
 // Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments are
 // constants.
@@ -34,7 +44,198 @@ int getRaceMedal(int place);
     gNumPrizes++
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016BCB0__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", getRaceVenue__Fi);
+#ifdef SKIP_ASM
+tVenue getRaceVenue(int index)
+{
+    if (index < 0 || index >= 8) {
+        return kVenueNone;
+    }
+    return kCourseOrder[index].Course;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", getShowoffVenue__Fi);
+#ifdef SKIP_ASM
+tVenue getShowoffVenue(int index)
+{
+    if (index < 0 || index >= 8) {
+        return kVenueNone;
+    }
+    return kShowoffCourseOrder[index].Course;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", getVenue__Fi);
+#ifdef SKIP_ASM
+tVenue getVenue(int index)
+{
+    if (index < 0 || index >= 10) {
+        return kVenueNone;
+    }
+    return kVenues[index];
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", findRaceOrder__FiPi);
+#ifdef SKIP_ASM
+tCourseOrder* findRaceOrder(int course, int* index)
+{
+    for (*index = 0; *index < 8; (*index)++) {
+        if (kCourseOrder[*index].Course == course) {
+            return &kCourseOrder[*index];
+        }
+    }
+    return &kCourseOrder[7];
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", findShowoffOrder__FiPi);
+#ifdef SKIP_ASM
+tCourseOrder* findShowoffOrder(int course, int* index)
+{
+    for (*index = 0; *index < 8; (*index)++) {
+        if (kShowoffCourseOrder[*index].Course == course) {
+            return &kShowoffCourseOrder[*index];
+        }
+    }
+    return &kShowoffCourseOrder[7];
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", getShowoffMedal__Fii);
+#ifdef SKIP_ASM
+int getShowoffMedal(int score, int course)
+{
+    if (course == 6) {
+        if (score >= 800000) {
+            return 0;
+        }
+        if (score >= 500000) {
+            return 1;
+        }
+        if (score >= 250000) {
+            return 2;
+        }
+        return 3;
+    }
+    int index;
+    tCourseOrder* order = findShowoffOrder(course, &index);
+    for (int i = 0; i < 3; i++) {
+        if (score >= order->Values[i]) {
+            return i;
+        }
+    }
+    return 3;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", getRaceMedal__Fi);
+#ifdef SKIP_ASM
+int getRaceMedal(int value)
+{
+    int medal = 3;
+    if (value <= 2) {
+        medal = value;
+    }
+    return medal;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", __14tAIUnknown320C);
+#ifdef SKIP_ASM
+tAIUnknown320C::tAIUnknown320C()
+{
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", _$_14tAIUnknown320C);
+#ifdef SKIP_ASM
+tAIUnknown320C::~tAIUnknown320C()
+{
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", init__14tAIUnknown320CP11tPlayerSlot);
+#ifdef SKIP_ASM
+void tAIUnknown320C::init(tPlayerSlot* slot)
+{
+    Slot = slot;
+    Unknown14 = RIVAL_RACE_FIRST;
+    Options = gGameData.getOptions();
+    Roster = &gGameData.Roster;
+    Results = &gGameData.Unknown3264;
+    Unknown18 = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", isLastCourse__14tAIUnknown320C);
+#ifdef SKIP_ASM
+// Whether the course is the last one of its kind of race.
+bool tAIUnknown320C::isLastCourse()
+{
+    int index;
+    if (Roster->Mode == 4) {
+        findRaceOrder(Roster->Course, &index);
+        return index == 7;
+    }
+    if (Roster->Mode == 5) {
+        findShowoffOrder(Roster->Course, &index);
+        return index == 7;
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", func_0016BC30__14tAIUnknown320C);
+#ifdef SKIP_ASM
+bool tAIUnknown320C::func_0016BC30()
+{
+    return gPrize7Given;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", func_0016BC40__14tAIUnknown320C);
+#ifdef SKIP_ASM
+bool tAIUnknown320C::func_0016BC40()
+{
+    return gPrize6Given;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", setup__14tAIUnknown320C);
+#ifdef SKIP_ASM
+void tAIUnknown320C::setup()
+{
+    for (int i = 0; i < 12; i++) {
+        Values[i] = -1;
+    }
+    Unknown18 = 0.0f;
+    if (Roster->Mode == 4) {
+        setupRace();
+    } else {
+        setupShowoff();
+    }
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", resetRivalRace__14tAIUnknown320C);
+#ifdef SKIP_ASM
+void tAIUnknown320C::resetRivalRace()
+{
+    Unknown14 = RIVAL_RACE_FIRST;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", func_0016BCA8__14tAIUnknown320C);
+#ifdef SKIP_ASM
+void tAIUnknown320C::func_0016BCA8()
+{
+    Unknown14 = RIVAL_RACE_FIRST;
+}
+#endif
+
+INCLUDE_ASM("main/raceprogress", func_0016BCB0__14tAIUnknown320C);
 #ifdef SKIP_ASM
 // Descriptive name: gives the prizes and notes whether there were any. An inline: retail's two calls of addPrizes end
 // in one shared tail, which our compiler only makes if both have the test after them.
@@ -114,7 +315,7 @@ void tAIUnknown320C::func_0016BCB0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", setupRelations__14tAIUnknown320CiP12tRosterEntryP11tPlayerSlot);
+INCLUDE_ASM("main/raceprogress", setupRelations__14tAIUnknown320CiP12tRosterEntryP11tPlayerSlot);
 #ifdef SKIP_ASM
 void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots)
 {
@@ -147,7 +348,7 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", keepRelations__FP14tAIUnknown320CiP12tRosterEntry);
+INCLUDE_ASM("main/raceprogress", keepRelations__FP14tAIUnknown320CiP12tRosterEntry);
 #ifdef SKIP_ASM
 void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries)
 {
@@ -168,7 +369,7 @@ void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", saveRelations__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", saveRelations__14tAIUnknown320C);
 #ifdef SKIP_ASM
 void tAIUnknown320C::saveRelations()
 {
@@ -181,7 +382,7 @@ void tAIUnknown320C::saveRelations()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", nextRace__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", nextRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
 int tAIUnknown320C::nextRace()
 {
@@ -199,7 +400,7 @@ int tAIUnknown320C::nextRace()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", addPrizes__14tAIUnknown320Ciii);
+INCLUDE_ASM("main/raceprogress", addPrizes__14tAIUnknown320Ciii);
 #ifdef SKIP_ASM
 void tAIUnknown320C::addPrizes(int before, int after, int medal)
 {
@@ -409,14 +610,14 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", setupEntry__14tAIUnknown320Cii);
+INCLUDE_ASM("main/raceprogress", setupEntry__14tAIUnknown320Cii);
 #ifdef SKIP_ASM
 void tAIUnknown320C::setupEntry(int index, int rider)
 {
     if (Slot->Info->Rider != rider) {
         setupComputer(&gRiderRecords[rider], &Slot->Progress->Values[rider], &Roster->Entries[index]);
     } else {
-        Slot->PadConfig = Options->PadConfigs[Slot->Id];
+        Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
         setupPlayer(Slot, &Roster->Entries[index]);
         Roster->Entries[index].StartBoost = Unknown18;
     }
@@ -427,7 +628,7 @@ void tAIUnknown320C::func_0016D0A8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", checkQualified__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", checkQualified__14tAIUnknown320C);
 #ifdef SKIP_ASM
 bool tAIUnknown320C::checkQualified()
 {
@@ -456,7 +657,7 @@ bool tAIUnknown320C::checkQualified()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D1F8__14tAIUnknown320Ci);
+INCLUDE_ASM("main/raceprogress", func_0016D1F8__14tAIUnknown320Ci);
 #ifdef SKIP_ASM
 void tAIUnknown320C::func_0016D1F8(int amount)
 {
@@ -467,12 +668,12 @@ void tAIUnknown320C::func_0016D1F8(int amount)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", setupShowoff__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", setupShowoff__14tAIUnknown320C);
 #ifdef SKIP_ASM
 void tAIUnknown320C::setupShowoff()
 {
     Roster->Count = 1;
-    Slot->PadConfig = Options->PadConfigs[Slot->Id];
+    Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
     setupPlayer(Slot, &Roster->Entries[0]);
     Unknown14 = RIVAL_RACE_LAST;
     int index;
@@ -484,7 +685,7 @@ void tAIUnknown320C::setupShowoff()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", setupRace__14tAIUnknown320C);
+INCLUDE_ASM("main/raceprogress", setupRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
 void tAIUnknown320C::setupRace()
 {
@@ -601,17 +802,31 @@ void tAIUnknown320C::setupRace()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", _GLOBAL_$I$func_0016BCB0__14tAIUnknown320C);
-
-// The points for each medal, and none; the rest of the piece is zero padding.
-extern const int kMedalPoints[4] = {
-    0xF, 0xA, 5, 0,
-};
-
-INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE50);
+INCLUDE_ASM("main/raceprogress", _GLOBAL_$I$getRaceVenue__Fi);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#include "main/loadmodules.h"
+#include "main/raceprogress.h"
+
+tCourseOrder kCourseOrder[8] = {
+    { (tVenue)0, { 1, 2, 3 } },
+    { (tVenue)1, { 1, 2, 3 } },
+    { (tVenue)2, { 1, 2, 3 } },
+    { (tVenue)3, { 1, 2, 3 } },
+    { (tVenue)4, { 1, 2, 3 } },
+    { (tVenue)8, { 1, 2, 3 } },
+    { (tVenue)5, { 1, 2, 3 } },
+    { (tVenue)11, { 1, 2, 3 } },
+};
+tCourseOrder kShowoffCourseOrder[8] = {
+    { (tVenue)0, { 55000, 40000, 25000 } },
+    { (tVenue)1, { 95000, 65000, 35000 } },
+    { (tVenue)2, { 225000, 150000, 75000 } },
+    { (tVenue)3, { 225000, 150000, 75000 } },
+    { (tVenue)4, { 275000, 175000, 125000 } },
+    { (tVenue)8, { 350000, 225000, 100000 } },
+    { (tVenue)5, { 175000, 115000, 75000 } },
+    { (tVenue)11, { 500000, 300000, 150000 } },
+};
 
 bool gPrize6Given = false;
 bool gPrize7Given = false;

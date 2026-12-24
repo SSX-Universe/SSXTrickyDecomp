@@ -1596,7 +1596,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         char speedText[16];
         char unit[16];
         float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
-        if (gGameData.Options.UseMph) {
+        if (gGameData.Options.Settings.UseMph) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
             sprintf(unit, " mph");
         } else {

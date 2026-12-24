@@ -414,7 +414,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         cGameData* table = &gGameData;
         tGameOptions* options = &table->Options;
         MEM_copy(options, &Unknown4A4, sizeof(Unknown4A4));
-        cAppMan::TheAppMan->FE3D->Sound->setAudioMode(options->SoundMode);
+        cAppMan::TheAppMan->FE3D->Sound->setAudioMode(options->Settings.SoundMode);
         table->applyOptions();
         Unknown49C = 1;
         break;
@@ -700,7 +700,7 @@ void cFEStateMCOverlay::SetState(int state)
         } else if (Unknown49C) {
             cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
             tRGB scale = graphics->GetRGBScale();
-            float brightness = gGameData.Options.Brightness + 0.5f;
+            float brightness = gGameData.Options.Settings.Brightness + 0.5f;
             // cPS2GraphicsMan::SetFilterBrightness, inlined in retail
             float low = 0.0f;
             float high = 2.0f;
@@ -712,7 +712,7 @@ void cFEStateMCOverlay::SetState(int state)
             graphics->FilterBrightness = brightness;
             graphics->SetRGBScale(tRGB(scale.R, scale.G, scale.B));
             cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
-                static_cast<GMDisplayFormat>(gGameData.Options.DisplayFormat));
+                static_cast<GMDisplayFormat>(gGameData.Options.Settings.DisplayFormat));
             cAppMan::TheAppMan->FE3D->StateStack.formatStates();
         }
         break;

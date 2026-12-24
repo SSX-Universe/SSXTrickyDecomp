@@ -518,7 +518,7 @@ INCLUDE_ASM("ui/replayoverlay", onShow__21cReplayControlOverlayi);
 void cReplayControlOverlay::onShow(int arg)
 {
     Player = 0;
-    Unknown4A8 = gGameData.Options.FullReplayControls == 1;
+    Unknown4A8 = gGameData.Options.Settings.FullReplayControls == 1;
     findPadPlayer(this);
     int player = Player;
     if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
@@ -1314,7 +1314,7 @@ void cReplayOverlay::setState(int state)
             startReplayCamera(1, Player);
             cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             if (cAppMan::TheAppMan->Game->Replay->Loaded) {
-                if (!gGameData.Options.FullReplayControls) {
+                if (!gGameData.Options.Settings.FullReplayControls) {
                     cAppMan::TheAppMan->Game->Replay->updateCameraCut(0);
                 }
                 cAppMan::TheAppMan->Game->Replay->applyCamera();

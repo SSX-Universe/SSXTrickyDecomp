@@ -43,12 +43,12 @@ mem/memclass MEM_totalunused
 mem/memclass func_002CD620
 mem/memclass func_002CD6B0
 camera/camcontrol loadCameraFiles__Fv
+main/loadscreens drawButtons__12cStartScreenii
 camera/bxcamera getSharedShot__9cBxCamera
 camera/bxcamera startScene__9cBxCameraP15tCamDirectorCue
 camera/bxcamera stopScene__9cBxCamera
 visualfx/ps2lensfx drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 visualfx/ps2lensfx drawSun__17cPS2LensFXObjNodeP8tLensSun
-main/loadscreens drawButtons__12cStartScreenii
 main/loadmodules setupTexts__9c1PFELoad
 main/loadmodules setupTexts__9c2PFELoad
 gamesock/string_ GetLine__7CStringR7CStringb

@@ -335,7 +335,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = gGameData.Options.Language == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Settings.Language == 3; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
             gShapeRenderer.Colour.A = 0.38f;
@@ -2269,12 +2269,12 @@ void cTrickTutorialLoad::unknownSlot8()
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        if (gGameData.Options.PadConfigs[0] == 0) {
+        if (gGameData.Options.Settings.PadConfigs[0] == 0) {
             Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD28), 1.0f);
         } else {
             Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD29), 1.0f);
         }
-        if (gGameData.Options.PadConfigs[0] == 0) {
+        if (gGameData.Options.Settings.PadConfigs[0] == 0) {
             Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), 0xC7C), 1.0f);
             Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), 0xC7D), 1.0f);
             Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), 0xC7E), 1.0f);
