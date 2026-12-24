@@ -2284,7 +2284,8 @@ void cFE3DStateUserName::onCreateScreen()
     Letters->setSound(2, 13);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Letters);
-        icon->setSize(getOverlay(kFEPicture_LetterCursor)->ScaleX * 1.1f, getOverlay(kFEPicture_LetterCursor)->ScaleY * 1.1f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(kFEPicture_LetterCursor)->ScaleX * 1.1f,
+            getOverlay(kFEPicture_LetterCursor)->ScaleY * 1.1f, 0.0f, 0.0f);
         tARGB colour(0.88f, 0.1f, 0.1f, 0.1f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
         colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
