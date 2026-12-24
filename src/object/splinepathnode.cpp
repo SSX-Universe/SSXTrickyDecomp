@@ -280,20 +280,8 @@ void cSplinePathNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/splinepathnode", _GLOBAL_$I$__15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);
 
 INCLUDE_ASM("object/splinepathnode", setColour__15cSplinePathNodeRC4tRGB);
-#ifdef SKIP_ASM
-void cSplinePathNode::setColour(const tRGB& colour)
-{
-    Unknown54 = tUnknown1FA108(1.0f, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("object/splinepathnode", setSpeed__15cSplinePathNodef);
-#ifdef SKIP_ASM
-void cSplinePathNode::setSpeed(float speed)
-{
-    Speed = speed / 60.0f;
-}
-#endif
 
 INCLUDE_RODATA("object/splinepathnode", D_0039A6F8);
 
@@ -302,11 +290,6 @@ INCLUDE_RODATA("object/splinepathnode", _vt$15cSplinePathNode);
 INCLUDE_ASM("object/splinepathnode", __tf15cSplinePathNode);
 
 INCLUDE_ASM("object/splinepathnode", _$_14cUnknown2514C0);
-#ifdef SKIP_ASM
-cUnknown2514C0::~cUnknown2514C0()
-{
-}
-#endif
 
 INCLUDE_ASM("object/splinepathnode", func_001FB3E8);
 

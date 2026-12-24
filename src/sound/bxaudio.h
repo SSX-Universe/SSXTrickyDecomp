@@ -2,6 +2,7 @@
 #define SOUND_BXAUDIO_H
 
 #include "ai/trickname.h"
+#include "bx/bxutil.h"
 #include "common.h"
 #include "sound/controller.h"
 #include "sound/bankmonitor.h"
@@ -31,7 +32,7 @@ enum eAudioUnknown3844 {
 // a rider's sound volume and pitch from it.
 struct tAudioUnknown50 {
     tAudioUnknown50() : Unknown00(0), Unknown44(0), Unknown48(0) {}
-    ~tAudioUnknown50(); // 0x0021E738
+    ~tAudioUnknown50() { delete Unknown00; }
     void Free() { delete Unknown00; Unknown00 = 0; }
 
     /* 0x00 */ unsigned char* Unknown00; // the program's bytes ("BoardProg" is the allocation tag)
@@ -53,9 +54,10 @@ class cBXAudio : public cController {
 public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
     ~cBXAudio();
+    void func_0021E6E0(int value) { Unknown7DD0 = value; }
     // Slot 1 of cSoundSys, kept in the primary vtable: sets the mode, remembers it when it was applied.
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
-    virtual unsigned int SndRand();
+    virtual unsigned int SndRand() { return BXrand(); }
     virtual int SFX_Play2D(int Bank, int Patch); // slot 12: plays it under volume control 4
     virtual int MusicBeatCallback(cMonitorInstance* cue); // slot 13
     virtual int PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
@@ -80,8 +82,6 @@ public:
     int GetClosestCamera(const cBoarder* rider);
     // Starts easing the duck level to finalLevel over time seconds (SSX 3 also applies it at once when time is 0).
     void DuckVolume(unsigned int duck, float finalLevel, float time);
-    // Sets one control's duck level and applies it (SSX 3's name, an inline).
-    void ApplyDuck(int control, float level);
     // Steps the duck level towards its target and applies it to the ducked controls (SSX 3's name).
     void UpdateDuck();
     // Sounds a rider causes (the rider is the one the sound is for).
@@ -167,16 +167,25 @@ public:
     // Descriptive name: Stops the music and the speech.
     void StopMusicAndSpeech();
     int func_0020F510();
-    int func_0021E640();
-    void func_0021E648(int value);
-    void SetRailSurface(int value);
-    int GetAudioUpdateState();
-    int GetAudioMode();
-    int func_0021E688();
-    int func_0021E690();
-    float func_0021E6B0();
-    int GetPreset();
-    void func_0021E6E0(int value);
+    int GetPreset() { return mPreset; }
+    float func_0021E6B0() { return Unknown383C; }
+    int func_0021E690() { return func_0021E688(); }
+    int func_0021E688() { return Unknown3844; }
+    int GetAudioMode() { return Unknown3838; }
+    int GetAudioUpdateState() { return Unknown6E34; }
+    void SetRailSurface(int value) { Unknown6E40 = static_cast<tRailSurface>(value); }
+    void func_0021E660()
+    {
+        Unknown6E00 = 0;
+        Unknown6E04 = 1;
+    }
+    void func_0021E650(int value)
+    {
+        Unknown6E50 = value;
+        Unknown3704 = value;
+    }
+    void func_0021E648(int value) { Unknown6E54 = value; }
+    int func_0021E640() { return Unknown6E50; }
     void func_00212270(int value);
     void func_00212278(int value);
     void func_00214E00();
@@ -242,8 +251,6 @@ public:
     // Descriptive name: Tells whether the song of the jukebox has ended.
     int IsJukeboxSongDone();
     void func_0021D0B0(int value);
-    void func_0021E650(int value);
-    void func_0021E660();
     int func_0021C5F0(int a, int b, int c);
     void func_0021C960();
     void func_00212680();
@@ -311,7 +318,6 @@ public:
     void func_0021B828();
     // Descriptive name: Starts the ambience sound of the tunnel or river.
     void StartTunnelAmbience();
-    void FreeBoardPrograms(); // an inline, as in retail (descriptive name)
     // The history of sounds that shouldn't repeat yet, four values per entry in mPlayHistory (SSX 3's names).
     int PlayHistoryExists(int instance);
     void PlayHistoryUpdate();
@@ -440,20 +446,5 @@ extern cBXAudio* gpBXAudio; // the audio system object
 void SSXAUDIO_Init(int mode);
 // Deletes the audio system object (SSX 3's name).
 void SSXAUDIO_DeInit();
-
-inline void cBXAudio::FreeBoardPrograms()
-{
-    for (int i = 0; i < 10; i++) {
-        Unknown745C[i].Free();
-        Unknown777C[i].Free();
-        Unknown7A9C[i].Free();
-    }
-}
-
-inline void cBXAudio::ApplyDuck(int control, float level)
-{
-    mDuckLevel[control] = level;
-    mSoundVolume[control].appliedVolume = mSoundVolume[control].curVolume * level;
-}
 
 #endif /* SOUND_BXAUDIO_H */
