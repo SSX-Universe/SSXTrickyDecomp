@@ -343,7 +343,6 @@ segments:
       - [0x16ab08, cpp, fe/fe3danim]  # descriptive
       - [0x16ddc8, cpp, _Unknown/tu_0026CDC8]
       - [0x16df60, cpp, _Unknown/tu_0026CF60]
-      - [0x16e1c0, cpp, _Unknown/tu_0026D1C0]
       - [0x16e3b8, cpp, fe/fe3dmenu]  # descriptive
       - [0x170e50, cpp, _Unknown/tu_0026FE50]
       - [0x1712e0, cpp, _Unknown/tu_00270328]
