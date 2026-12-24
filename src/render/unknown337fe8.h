@@ -10,11 +10,28 @@ struct tVec4F;
 class cUnknown337FE8 {
 public:
     cUnknown337FE8(); // white
-    // Descriptive name: sets the colour, with an alpha of 1.
-    void setColour(float r, float g, float b); // the colour, with an alpha of 1
+    // Retail has copies of the next five in the files that call them: GCC doesn't inline a function that ends in a call, so it
+    // writes that one out, and the one it calls too.
+    // Descriptive name: sets the colour things are drawn with.
+    void setColour(const tARGB& colour) { func_0014F5F0(colour.A, colour.R, colour.G, colour.B); }
     // Descriptive name: sets the colour from red, green and blue.
     void setColour(const tRGB& colour) { setColour(colour.R, colour.G, colour.B); }
-    void func_0014F5F0(float a, float r, float g, float b);
+    void func_0018DF60(float alpha, tRGB colour) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
+    // Descriptive name: sets the colour, with an alpha of 1.
+    void setColour(float r, float g, float b)
+    {
+        Colour.A = 1.0f;
+        Colour.R = r;
+        Colour.G = g;
+        Colour.B = b;
+    }
+    void func_0014F5F0(float a, float r, float g, float b)
+    {
+        Colour.A = a;
+        Colour.R = r;
+        Colour.G = g;
+        Colour.B = b;
+    }
     // Descriptive name: sets the colour from its channels. Retail stores a 0.0f channel from a float register
     // (drawSaving__12cSaveOverlay); a plain assignment of 0.0f stores $zero.
     void setColour(float a, float r, float g, float b)
@@ -27,27 +44,6 @@ public:
     // Descriptive name: fades the colour. Retail reads the factor before the alpha it multiplies
     // (drawMenu__16cBackdropOverlayffiPCUsfPPCUsiiiiiPb).
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
-    void func_0018DF60(float alpha, tRGB colour) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
-    void func_001966E8(float a, float r, float g, float b); // a copy of func_0014F5F0
-    // Copies of the two above and of setColour that other files hold; nothing calls them.
-    void func_0018E818(float a, float r, float g, float b);
-    void func_001C0328(float a, float r, float g, float b);
-    void func_001D5098(float a, float r, float g, float b);
-    void func_0018E830(float r, float g, float b);
-    void func_00184528(const tRGB& colour);
-    // The copies of the two functions above that _Unknown/tu_001FF6A0 holds; nothing calls them.
-    void func_001FF6C8(tRGB colour, float alpha);
-    void func_001FF6D8(float a, float r, float g, float b);
-    // Descriptive name: sets the colour things are drawn with.
-    void setColour(const tARGB& colour); // sets the colour
-    // The copies of setColour that seven other files hold; nothing calls them.
-    void func_00196690(const tARGB& colour);
-    void func_001A6AB8(const tARGB& colour);
-    void func_001BDA18(const tARGB& colour);
-    void func_001F0560(const tARGB& colour);
-    void func_00268CE0(const tARGB& colour);
-    void func_001D5028(const tARGB& colour);
-    void func_00250000(const tARGB& colour);
     // Descriptive name: Draws a line.
     void drawLine(float x1, float y1, float x2, float y2); // a line
     // Descriptive name: Draws a line with a colour for each end.

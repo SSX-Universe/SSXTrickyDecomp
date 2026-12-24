@@ -28,7 +28,6 @@ _Unknown/tu_002714C0
 _Unknown/unk_00106DC0
 _Unknown/unk_001790B0
 _Unknown/unk_00186BA8
-_Unknown/unk_00250420
 _Unknown/unk_00265ED0
 bx/core/logprint
 sound/ps2soundman
