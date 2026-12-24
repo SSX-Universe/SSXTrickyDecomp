@@ -343,7 +343,7 @@ public:
     /* 0x0D58 */ char Unknown0D58[8];
 };
 
-// The effects object at 0x3E0 of cBoarderRender (its allocation is called "BoardSpray"). Size 0xC360.
+// What a board throws up as it rides, all kinds together (the game allocates it as "BoardSpray"). Size 0xC360.
 class cBoardSpray {
 public:
     // Updates all sprays and trails of the rider.

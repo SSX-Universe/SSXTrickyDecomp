@@ -315,7 +315,7 @@ void cSnowStrips::render()
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_SPRY], 0);
         graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
         for (int i = 0; i < NumStrips; i++) {
             tSnowStrip& strip = Strips[(NewestStrip + i) % kMaxStrips];
@@ -324,7 +324,7 @@ void cSnowStrips::render()
             }
             t4Vector min = strip.Position - t4Vector(1000.0f, 1000.0f, 1000.0f, 0.0f);
             t4Vector max = strip.Position + t4Vector(1000.0f, 1000.0f, 1000.0f, 0.0f);
-            if (graphics->ClipBoxToView(min, max) == 1) {
+            if (graphics->ClipBoxToView(min, max) == GM_CLIPCODE_OUTSIDE) {
                 continue;
             }
             tBoarderRenderVector colour = strip.Colour;
@@ -518,7 +518,7 @@ void cSnowBursts::render()
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
     for (int i = 0; i < NumBursts; i++) {
         tSnowBurst& particle = Bursts[(OldestBurst + i) % kMaxBursts];
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Texture + 24], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + particle.Texture], 0);
         float size;
         if (particle.Age < 0.2f) {
             particle.Colour.Values[0] = particle.Age * particle.MaxAlpha / 0.2f;
@@ -635,7 +635,7 @@ void cSnowPuffs::render()
         if (particle.Age > particle.Life) {
             continue;
         }
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Texture + 24], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + particle.Texture], 0);
         float size = particle.getSize();
         if (particle.Age < particle.FadeInTime) {
             particle.Colour.Values[0] = particle.MaxAlpha * particle.Age / particle.FadeInTime;
@@ -752,7 +752,7 @@ void cPowderPuffs::render()
         if (particle.Age > particle.Life) {
             continue;
         }
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[particle.Texture + 24], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + particle.Texture], 0);
         float size = particle.getSize();
         if (particle.Age < particle.FadeInTime) {
             Colour.Values[0] = particle.MaxAlpha * particle.Age / particle.FadeInTime;
@@ -928,7 +928,7 @@ void cCarveSpray::render()
 {
     if (NumPoints != 0) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[3], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_SPRY], 0);
         graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
         graphics->SetBlendMode(GM_BLEND_ADD);
         graphics->SetDepthMask(1);
@@ -1067,7 +1067,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         if (boarder->SurfaceType == 9 || boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 ||
             boarder->SurfaceType == 19) {
             throwing = boarder->Velocity;
-            texture = 13;
+            texture = FXTEX_SWP2;
             rate = 0.0f;
             IsInAir = 0;
         } else {
@@ -1117,7 +1117,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         float share = speed / 277.77777f;
         rate = AirRate * (share > 1.0f ? 1.0f : share);
         throwing = boarder->Velocity;
-        texture = 13;
+        texture = FXTEX_SWP2;
     } else if (boarder->MotionState == MS_Railslide) {
         IsInAir = 0;
         if (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19) {
@@ -1125,7 +1125,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         } else {
             rate = 30.0f;
         }
-        texture = 13;
+        texture = FXTEX_SWP2;
         throwing = boarder->Velocity;
     } else {
         IsInAir = 0;
@@ -1222,16 +1222,15 @@ void cBoardEmitters::update(cBoarder* boarder)
             } else {
                 Emitters[index].Emitter.setPlane(position, up * 15.0f, side * 90.0f);
             }
-            Emitters[index].Emitter.setVelocity((spread * 0.05f) * boarder->Up
-                + (spread * -0.1f) * boarder->Forward,
-                                upSpread * boarder->Side, (spread * 0.2f) * boarder->Forward,
-                                (spread * 0.2f) * boarder->Up);
+            Emitters[index].Emitter.setVelocity((spread * 0.05f) * boarder->Up + (spread * -0.1f) * boarder->Forward,
+                                                upSpread * boarder->Side, (spread * 0.2f) * boarder->Forward,
+                                                (spread * 0.2f) * boarder->Up);
             Emitters[index].Emitter.stopMotion();
             Emitters[index].Emitter.setColour(t4Vector(200.0f, 90.0f, 0.0f, 80.0f), t4Vector(200.0f, 90.0f, 90.0f, 0.0f),
                               t4Vector(0.0f, 50.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 50.0f, 0.0f), sparkLife);
             Emitters[index].Emitter.setTime(0.03f);
             Emitters[index].Blend = GM_BLEND_ADD;
-            Emitters[index].Texture = cAppMan::TheAppMan->EffectsLoader->Textures[0];
+            Emitters[index].Texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_PART];
         }
         LastSparkPosition = position;
     } else {
@@ -1349,7 +1348,7 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
     return axis;
 }
 
-// The object at 0x3E4 of cBoarderRender (its allocation is called "PlayerIndicator").
+// The beam of light over a player's rider (the game allocates it as "PlayerIndicator").
 class cPlayerIndicator {
 public:
     cPlayerIndicator();
@@ -1405,7 +1404,7 @@ static inline t4Vector blend(const t4Vector& a, const t4Vector& b, float amount)
     return a + amount * (b - a);
 }
 
-// The object at 0x3E8 of cBoarderRender (its allocation is called "VisualAnger").
+// The sign over another rider that shows how angry they are (the game allocates it as "VisualAnger").
 class cVisualAnger {
 public:
     cVisualAnger();
@@ -1670,7 +1669,7 @@ void cBoardTrailRing::render()
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(2);
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[23], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_TRAL], 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDepthMask(1);
         graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
@@ -1696,7 +1695,7 @@ void cBoardTrailRing::renderSide(int side)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector offset = 10.0f * getRow(graphics->GetView(), 2);
-    int brightness = side ? 0x80 : -0x40;
+    int brightness = side ? 128 : -64;
     int count = 0;
     int odd = 0;
     tBxVertex vertices[202];
@@ -1725,20 +1724,20 @@ void cBoardTrailRing::renderSide(int side)
             wide = 1;
         }
         vertices[count].Position = Current.Left - offset;
-        vertices[count].R = 0x80;
-        vertices[count].G = 0x80;
+        vertices[count].R = 128;
+        vertices[count].G = 128;
         vertices[count].A = left;
-        vertices[count].B = 0x80;
+        vertices[count].B = 128;
         vertices[count].Q = 1.0f;
         vertices[count].U = leftU;
         vertices[count].V = 0.0f;
         last[0] = &vertices[count];
         count++;
         vertices[count].Position = Current.Right - offset;
-        vertices[count].R = 0x80;
-        vertices[count].G = 0x80;
+        vertices[count].R = 128;
+        vertices[count].G = 128;
         vertices[count].A = right;
-        vertices[count].B = 0x80;
+        vertices[count].B = 128;
         vertices[count].Q = 1.0f;
         vertices[count].U = rightU;
         vertices[count].V = 0.0f;
@@ -1787,20 +1786,20 @@ void cBoardTrailRing::renderSide(int side)
             }
         }
         vertices[count].Position = Records[index].Left - offset;
-        vertices[count].R = 0x80;
-        vertices[count].G = 0x80;
+        vertices[count].R = 128;
+        vertices[count].G = 128;
         vertices[count].A = left;
-        vertices[count].B = 0x80;
+        vertices[count].B = 128;
         vertices[count].Q = 1.0f;
         vertices[count].U = leftU;
         vertices[count].V = odd ? 1.0f : 0.0f;
         last[0] = &vertices[count];
         count++;
         vertices[count].Position = Records[index].Right - offset;
-        vertices[count].R = 0x80;
-        vertices[count].G = 0x80;
+        vertices[count].R = 128;
+        vertices[count].G = 128;
         vertices[count].A = right;
-        vertices[count].B = 0x80;
+        vertices[count].B = 128;
         vertices[count].Q = 1.0f;
         vertices[count].U = rightU;
         vertices[count].V = odd ? 1.0f : 0.0f;
@@ -1880,14 +1879,14 @@ void cPlayerIndicator::update(cBoarder* boarder)
     Vertices[7].V = top;
     if (!boarder->Entry->SlotId) {
         for (int i = 0; i < 8; i++) {
-            Vertices[i].R = 0x80;
+            Vertices[i].R = 128;
             Vertices[i].G = 0;
             Vertices[i].B = 0;
         }
     } else {
         for (int i = 0; i < 8; i++) {
-            Vertices[i].R = 0x80;
-            Vertices[i].G = 0x6E;
+            Vertices[i].R = 128;
+            Vertices[i].G = 110;
             Vertices[i].B = 0;
         }
     }
@@ -1914,7 +1913,7 @@ INCLUDE_ASM("ai/boarderrender", render__16cPlayerIndicator);
 void cPlayerIndicator::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[33], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_BEAM], 0);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
     graphics->SetDepthMask(1);
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
@@ -2157,7 +2156,7 @@ void cVisualAnger::render()
     graphics->PushDrawState();
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
-    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[37], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EXLM], 0);
     if (position.Vector.Z <= 500.0f) {
         Entries[i].Size.Vector.Y = Entries[i].Size.Vector.X = position.Vector.Z / 500.0f * 33.20431f;
     } else if (position.Vector.Z >= 3000.0f) {
@@ -2295,7 +2294,7 @@ void cBoarderRender::update()
             settings.StartSizeR = 0.0f;
             settings.EndSize = 2.5005205f;
             settings.EndSizeR = 0.0f;
-            settings.TextureId = cAppMan::TheAppMan->EffectsLoader->Textures[20];
+            settings.TextureId = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_STR3];
 
             t3Vector wrist0;
             t3Vector hand0;
@@ -2504,7 +2503,7 @@ void cBoarderHandler::renderEffects()
     max.y() = position.y() + radius;
     max.z() = position.z() + 150.0f;
     max.w() = 1.0f;
-    if (graphics->ClipBoxToView(min, max) == 1) {
+    if (graphics->ClipBoxToView(min, max) == GM_CLIPCODE_OUTSIDE) {
         return;
     }
 
