@@ -233,14 +233,14 @@ void loadCourse(cCourseData* obj, int course)
     int specular;
     SHAPE* shape = SHAPE_locatez(maps, kSpecularMaps[map * 2].Name);
     if (!shape) {
-        specular = cAppMan::TheAppMan->EffectsLoader->Textures[35];
+        specular = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_SPEC];
     } else {
         specular = graphicsMan->AddTexture(shape, kSpecularMaps[map * 2].Name, kSpecularMaps[map * 2].LockType);
     }
     int environment;
     shape = SHAPE_locatez(maps, kSpecularMaps[map * 2 + 1].Name);
     if (!shape) {
-        environment = cAppMan::TheAppMan->EffectsLoader->Textures[36];
+        environment = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_ENVR];
     } else {
         environment = graphicsMan->AddTexture(shape, kSpecularMaps[map * 2 + 1].Name,
                                               kSpecularMaps[map * 2 + 1].LockType);
