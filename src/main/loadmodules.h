@@ -107,8 +107,6 @@ struct tSpinnerSlot {
     }
 };
 
-int func_001F9D28(void* application); // whether the textures are loaded
-
 // A picture a loading screen takes from the picture archive.
 struct tLoadPicture {
     /* 0x00 */ int Unknown00;

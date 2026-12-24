@@ -1319,10 +1319,6 @@ float cAIUnknown3E0Part8020::getLight(cBoarderHandler* handler, const t4Vector& 
 #endif
 
 #ifdef SKIP_ASM
-// Fills the light matrices from seven vectors (render/lightman).
-void func_001CE140(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
-                   const t4Vector* e, const t4Vector* f, const t4Vector* g);
-
 // Descriptive helper: a vector against the matrix's rows, one component each (in line in render).
 inline t4Vector operator*(const t4Vector& v, const t4Matrix& m)
 {

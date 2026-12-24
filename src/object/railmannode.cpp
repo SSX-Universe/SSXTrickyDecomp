@@ -18,6 +18,7 @@
 #include "object/objunknown346488.h"
 #include "math/matrix.h"
 #include "math/vector.h"
+#include "render/lightman.h"
 #include "render/ps2graphicsman.h"
 #include "object/scriptnode.h"
 #include "_Unknown/tu_00198810.h"
@@ -36,9 +37,6 @@ void renderInstance(cObjUnknown346488* table, tInstanceRecord* inst, const t4Mat
 void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 // render/lightman's functions for a model's lights, as in _Unknown/tu_00198810.h.
-void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
-                   const t4Vector* colour2);
 void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 

@@ -51,4 +51,7 @@ public:
     /* 0x1610 */ tOverlayRecord* Unknown1610;
 };
 
+// Finishes a load that was only started: 1 when nothing is left to load.
+int func_001F9D28(void* pictures);
+
 #endif /* UNKNOWN_TU_001F8C98_H */

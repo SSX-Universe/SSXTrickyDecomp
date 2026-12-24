@@ -29,7 +29,6 @@ struct tUnknown340A20 {
 static tOverlayRecord D_003D2060; // the picture a negative index gives
 
 void func_001F9CA0(void* pictures, int file, int async);
-int func_001F9D28(void* pictures);
 #endif
 
 #include "_Unknown/tu_001F8C98_data.inc"

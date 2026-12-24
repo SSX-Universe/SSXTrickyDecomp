@@ -306,7 +306,6 @@ public:
 // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
 // first is the scene's object or the game data record).
 void func_002622C8(void* object);
-int func_001F9D28(void* application);
 
 // The text of func_00285230's lines, one row each.
 extern unsigned short D_003D3098[20][20];

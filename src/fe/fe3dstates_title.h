@@ -7,6 +7,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
 #include "main/gamedata.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "string.h"
 
 // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a
@@ -44,7 +45,6 @@ void func_001F9CA0(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
 extern const char D_003A8AF0[10];
 extern int D_0032DEA4;
-int func_001F9D28(void* application);
 class tAIUnknownTable;
 int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
