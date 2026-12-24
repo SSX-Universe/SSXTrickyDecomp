@@ -236,8 +236,8 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     }
     SetCurrVolume(keVolumeControl_Master, 0.90909094f);
     mAudioMode = audioMode;
-    mPreset = 0;
-    SetPreset(0);
+    mPreset = kSoundPreset_TastyMix;
+    SetPreset(kSoundPreset_TastyMix);
     LoadJukeboxNames(kpJukeboxConfigFilename);
     SetCurrVolume(keVolumeControl_Jukebox, 1.0f);
     SetCurrVolume(keVolumeControl_Uber, 1.0f);
@@ -1251,33 +1251,33 @@ void cBXAudio::SetCurrVolume(int control, float volume)
     volume = SNDOPTS_MIN(volume, 1.0f) < 0.0f ? 0.0f : SNDOPTS_MIN(volume, 1.0f);
     tSoundVolume& pCurrVolume = mSoundVolume[control];
     switch (control) {
-    case 0:
+    case keVolumeControl_Master:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume;
         SNDmastervol(static_cast<char>(pCurrVolume.appliedVolume * 127.0f));
         break;
-    case 1:
+    case keVolumeControl_Music:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gMusicScaling;
         updateVolume();
         break;
-    case 2:
+    case keVolumeControl_PA:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gPASpchScaling;
         break;
-    case 3:
+    case keVolumeControl_Character:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gCharSpchScaling;
         break;
-    case 4:
+    case keVolumeControl_SFX:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gSFXScaling;
         break;
-    case 5:
+    case keVolumeControl_Jukebox:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gJukeboxScaling;
         break;
-    case 6:
+    case keVolumeControl_Uber:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gUberScaling;
         break;
@@ -1575,21 +1575,21 @@ void cBXAudio::PlayVolumeSample(int value)
 {
     switch (value) {
     case -1:
-    case 0:
-        PlayVolumeSample(4);
-        PlayVolumeSample(1);
+    case keVolumeControl_Master:
+        PlayVolumeSample(keVolumeControl_SFX);
+        PlayVolumeSample(keVolumeControl_Music);
         break;
-    case 2:
+    case keVolumeControl_PA:
         SFX_Begin(SOUND_BANK_MAIN, 0x40);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_PA));
         SFX_End();
         break;
-    case 3:
+    case keVolumeControl_Character:
         SFX_Begin(SOUND_BANK_MAIN, 0x40);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character));
         SFX_End();
         break;
-    case 4:
+    case keVolumeControl_SFX:
         func_00212680();
         break;
     }
@@ -1603,26 +1603,26 @@ void cBXAudio::PlayVolumeTick(int which)
 {
     switch (which) {
     case -1:
-    case 0:
+    case keVolumeControl_Master:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         SFX_End();
         break;
-    case 2:
+    case keVolumeControl_PA:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_PA));
         SFX_End();
         break;
-    case 3:
+    case keVolumeControl_Character:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_Character));
         SFX_End();
         break;
-    case 4:
+    case keVolumeControl_SFX:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_SFX));
         SFX_End();
         break;
-    case 1:
+    case keVolumeControl_Music:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_Music));
         SFX_End();
@@ -3177,8 +3177,8 @@ INCLUDE_ASM("sound/bxaudio", PrevPreset__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PrevPreset()
 {
-    if (mPreset == 0) {
-        mPreset = 5;
+    if (mPreset == kSoundPreset_TastyMix) {
+        mPreset = kSoundPreset_NoSound;
     } else {
         mPreset--;
     }
@@ -3191,8 +3191,8 @@ INCLUDE_ASM("sound/bxaudio", NextPreset__8cBXAudio);
 void cBXAudio::NextPreset()
 {
     mPreset++;
-    if (mPreset == 6) {
-        mPreset = 0;
+    if (mPreset == kSoundPreset_Count) {
+        mPreset = kSoundPreset_TastyMix;
     }
     SetPreset(mPreset);
 }
@@ -3205,7 +3205,7 @@ void cBXAudio::SetPreset(int Preset)
     const float kLevel = 10.0f / 11.0f;
     mPreset = Preset;
     switch (Preset) {
-    case 0:
+    case kSoundPreset_TastyMix:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, kLevel);
@@ -3213,7 +3213,7 @@ void cBXAudio::SetPreset(int Preset)
         SetArcadeSFX(1);
         SetSpeechAmount(kLevel);
         break;
-    case 1:
+    case kSoundPreset_NoSpeech:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3221,7 +3221,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
-    case 2:
+    case kSoundPreset_NoMusic:
         SetCurrVolume(keVolumeControl_Music, 0.0f);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, kLevel);
@@ -3229,7 +3229,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(kLevel);
         SetArcadeSFX(1);
         break;
-    case 3:
+    case kSoundPreset_SFXOnly:
         SetCurrVolume(keVolumeControl_Music, 0.0f);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3237,7 +3237,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
-    case 4:
+    case kSoundPreset_MusicOnly:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, 0.0f);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3245,7 +3245,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
-    case 5:
+    case kSoundPreset_NoSound:
         SetCurrVolume(keVolumeControl_Music, 0.0f);
         SetCurrVolume(keVolumeControl_SFX, 0.0f);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3404,14 +3404,14 @@ INCLUDE_ASM("sound/bxaudio", MusicEventCallback__8cBXAudioP16cMonitorInstance);
 int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
 {
     switch (Inst->mData1) {
-    case 2:
+    case PE_MusicSection1:
         if (SectionEntered != 1 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
             MUSIC_Event(2);
         }
         break;
-    case 3:
+    case PE_MusicInnerSection1:
         if (InnerSectionEntered != 1) {
             MusicSection = 0;
             PhraseSection = 0;
@@ -3419,14 +3419,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MUSIC_Event(2);
         }
         break;
-    case 4:
+    case PE_MusicSection2:
         if (SectionEntered != 2 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
             MUSIC_Event(4);
         }
         break;
-    case 5:
+    case PE_MusicInnerSection2:
         if (InnerSectionEntered != 2) {
             MusicSection = 0;
             PhraseSection = 0;
@@ -3434,14 +3434,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MUSIC_Event(4);
         }
         break;
-    case 6:
+    case PE_MusicSection3:
         if (SectionEntered != 3 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
             MUSIC_Event(6);
         }
         break;
-    case 7:
+    case PE_MusicInnerSection3:
         if (InnerSectionEntered != 3) {
             MusicSection = 0;
             PhraseSection = 0;
