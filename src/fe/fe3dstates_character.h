@@ -117,6 +117,16 @@ public:
     /* 0x124 */ cFE3DWSingleLineText* CharacterItems[12]; // one per character
 };
 
+// Descriptive names, after EA's texts for them: the entries of a chosen rider's menu.
+enum tModifyEntry {
+    kModifyEntry_Continue = 0,
+    kModifyEntry_Outfit = 1,
+    kModifyEntry_Board = 2,
+    kModifyEntry_RiderProfile = 3,
+    kModifyEntry_TrickBook = 4,
+    kModifyEntry_UserName = 5,
+};
+
 class cFE3DStateCharacterModify : public cFE3DState {
 public:
     // Descriptive name: Returns the number of the kind of screen.

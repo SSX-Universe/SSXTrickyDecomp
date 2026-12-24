@@ -80,7 +80,7 @@ INCLUDE_ASM("ai/computer", getSkill__9cComputer);
 #ifdef SKIP_ASM
 float cComputer::getSkill()
 {
-    if (!gGameData.Roster.Difficulty) {
+    if (gGameData.Roster.Difficulty == kDifficultyEasy) {
         return 0.0f;
     }
     if (mAccuracy != 1.0f) {
@@ -735,10 +735,10 @@ void cComputer::initSkill()
         Unknown874 *= scale;
         BaseAccuracy *= scale;
     } else if (roster->Mode == kGameModePracticeRace) {
-        if (roster->Difficulty == 0) {
+        if (roster->Difficulty == kDifficultyEasy) {
             Unknown874 = 0.27413622f;
             BaseAccuracy = 0.6069216f;
-        } else if (roster->Difficulty == 1) {
+        } else if (roster->Difficulty == kDifficultyMedium) {
             Unknown874 = 0.65664715f;
             BaseAccuracy = 0.87232536f;
         } else {

@@ -1250,7 +1250,7 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case kSoundOption_Surround:
     case kSoundOption_DTS:
         object->setAudioMode(next->getIndex());
-        object->playSound(0x10);
+        object->playSound(kFESound_SpeakerMode);
         break;
     case kSoundOption_TastyMix:
     case kSoundOption_NoSpeech:
@@ -1260,12 +1260,12 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case kSoundOption_NoSound:
         object->setPreset(next->getIndex());
         showSoundOptions();
-        object->playSound(0x11);
+        object->playSound(kFESound_SoundPreset);
         break;
     case kSoundOption_ArcadeSFXOn:
     case kSoundOption_ArcadeSFXOff:
         object->setArcadeSFX(next->ID == kSoundOption_ArcadeSFXOn);
-        object->playSound(0x17);
+        object->playSound(kFESound_ArcadeSFX);
         break;
     }
 }
@@ -1477,19 +1477,19 @@ void cFE3DStateOptions::onValueChange(const int* message)
         switch (message[0]) {
         case kSoundOption_Master:
             object->setMasterVolume(getMessageFloat(message));
-            object->playSound(0x12);
+            object->playSound(kFESound_MasterVolume);
             break;
         case kSoundOption_MCSpeech:
             object->setAnnouncerVolume(getMessageFloat(message));
-            object->playSound(0x13);
+            object->playSound(kFESound_MCSpeechVolume);
             break;
         case kSoundOption_CharacterSpeech:
             object->setCharSpeechVolume(getMessageFloat(message));
-            object->playSound(0x15);
+            object->playSound(kFESound_CharacterSpeechVolume);
             break;
         case kSoundOption_SFX:
             object->setSFXVolume(getMessageFloat(message));
-            object->playSound(0x16);
+            object->playSound(kFESound_SFXVolume);
             break;
         case kSoundOption_Music:
             object->setMusicVolume(getMessageFloat(message));
@@ -1633,7 +1633,7 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
     if (Page != kOptionsPage_None) {
         getMenu()->setVisible(1);
         Pages[Page].Group->setVisible(0);
-        cAppMan::TheAppMan->FE3D->Sound->sayLine(0x24);
+        cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Options);
     }
     Page = kOptionsPage_None;
     setFocusedWidget(getMenu());
