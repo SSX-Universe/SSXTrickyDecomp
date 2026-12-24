@@ -21,8 +21,7 @@ from splat's empty functions and are no evidence of a file.
 | Range | Unit | Sign for its start | Open towards |
 |---|---|---|---|
 | 1000B8-102FB0 | `_Unknown/tu_001000B8` | crt0's own object ends: entry, _exit and _root are Sony's; from here on the code works on cBxReplayFrame and the riders' AI classes | - |
-| 102FB0-1055F0 | `_Unknown/tu_00102FB0` | static initialiser 0x102E00; per-file inline copy 0x102F80 end the file before it | `_Unknown/tu_001055F0` |
-| 105A60-105BC0 | `_Unknown/tu_00105A60` | none: it starts where the unit before ends | `_Unknown/tu_001055F0` |
+| 102FB0-105BC0 | `_Unknown/tu_00102FB0` | static initialiser 0x102E00; per-file inline copy 0x102F80 end the file before it | - |
 | 105DC0-106500 | `_Unknown/tu_00105DC0` | none: it starts where the unit before ends | `_Unknown/tu_00105BC0` |
 | 106500-1065C8 | `_Unknown/tu_00106500` | static initialiser 0x106480 ends the file before it | - |
 | 1065C8-106668 | `_Unknown/tu_001065C8` | static initialiser 0x106548 ends the file before it | `_Unknown/tu_00106668` |
@@ -409,6 +408,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | Range | Unit | Joined from | Sign | Its end |
 |---|---|---|---|---|
 | 1000B8-102FB0 | `_Unknown/tu_001000B8` | `_Unknown/tu_001000B8`, `_Unknown/tu_00102800`, `_Unknown/tu_001029D0` | cSpinControl::update (0x100908, first unit) calls t4Vector's product with a float, which GCC writes into every object that needs it (34 copies in retail). The first unit has no copy; the next one is 0x102F50, at the end of the third unit, whose own code doesn't call it. cSpinControl's functions stand in all three, and the only static initialiser is 0x102E00 | the copies 0x102E80, 0x102F50 and 0x102F80 behind the static initialiser end the file |
+| 102FB0-105BC0 | `_Unknown/tu_00102FB0` | `_Unknown/tu_00102FB0`, `_Unknown/tu_001055F0`, `_Unknown/tu_00105A60` | cLandNormalControl::gainFocus (0x1049F8, first unit) calls t4Vector's product with a float (34 copies in retail) and the first unit has no copy; the next one is 0x105B90, at the end of the third unit, whose own code doesn't call it. cPrewindControl's functions stand in all three, and the only static initialiser is 0x105B10 | the copy 0x105B90 behind the static initialiser ends the file |
 
 ## Small units kept
 

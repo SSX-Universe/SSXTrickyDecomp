@@ -105,8 +105,6 @@ segments:
       - { type: asm, start: 0x001000, vram: 0x100000, name: lib/sdk/sce/crt0 }
       - [0x10b8, cpp, _Unknown/tu_001000B8]
       - [0x3fb0, cpp, _Unknown/tu_00102FB0]
-      - [0x65f0, cpp, _Unknown/tu_001055F0]
-      - [0x6a60, cpp, _Unknown/tu_00105A60]
       - [0x6bc0, cpp, _Unknown/tu_00105BC0]
       - [0x6dc0, cpp, _Unknown/tu_00105DC0]
       - [0x7500, cpp, _Unknown/tu_00106500]
@@ -726,7 +724,7 @@ segments:
 
       # --- .rodata
       - [0x260700, .rodata, _Unknown/tu_001000B8]
-      - [0x260ec0, .rodata, _Unknown/tu_001055F0]
+      - [0x260ec0, .rodata, _Unknown/tu_00102FB0]
       - [0x261610, .rodata, _Unknown/tu_00105BC0]
       - [0x262350, .rodata, _Unknown/tu_00106668]
       - [0x262a10, .rodata, _Unknown/tu_00107628]
