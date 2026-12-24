@@ -49,7 +49,7 @@ struct tFontFile {
 // application's title font and menu font are two of them. Size 0x3C.
 class cFont {
 public:
-    cFont(int memFlags);
+    cFont(int memFlags = 0);
     cFont(const char* fileName, int memFlags);
     ~cFont();
     void loadFont(const char* fileName, int memFlags);

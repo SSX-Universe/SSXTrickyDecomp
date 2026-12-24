@@ -415,5 +415,4 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
-| `_Unknown/unk_00250420` | 250420 | a border sign at its start |
 | `_Unknown/unk_00265ED0` | 265ED0 | a border sign at its start |

@@ -304,7 +304,6 @@ segments:
       - [0x141ef8, cpp, util/huffread]
       - [0x142e48, cpp, util/huffwrite]
       - [0x144b88, cpp, main/loadmodules]  # descriptive
-      - [0x151420, cpp, _Unknown/unk_00250420]
       - [0x151428, cpp, _Unknown/tu_00250428]
       - [0x152390, cpp, _Unknown/tu_00251390]
       - [0x152ba0, cpp, intersect/aifwddiff]
