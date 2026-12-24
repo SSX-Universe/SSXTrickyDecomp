@@ -1,7 +1,7 @@
 #ifndef MAIN_GAMEDATA_H
 #define MAIN_GAMEDATA_H
 
-#include "_Unknown/tu_00168720.h"
+#include "_Unknown/tu_00168360.h"
 #include "ai/trickname.h"
 
 // The game-data table at D_0032B390 (unnamed; the code that works on it is `main/gamedata`): the riders
@@ -692,5 +692,22 @@ public:
     /* 0x38D0 */ int MinStats[4][4];
 };
 extern tAIUnknownTable D_0032B390;
+
+// Descriptive names. The three record lists of a course (tAIUnknownRecord150). An enum: with an int here the stores into the
+// list below come in another order than retail's.
+enum tRecordList {
+    kRecordList_A,
+    kRecordList_B,
+    kRecordList_C
+};
+
+// Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
+// negative rider. ui/resultsoverlay.h has the same struct as tHiScoreRecord. Size 0x10.
+struct tAIUnknown32ECA0 {
+    /* 0x0 */ int Rider;
+    /* 0x4 */ tRecordList Kind; // the list it is in
+    /* 0x8 */ tAIUnknownCoursePart* Part;
+    /* 0xC */ tAIUnknownCourseEntry* Entry;
+};
 
 #endif /* MAIN_GAMEDATA_H */

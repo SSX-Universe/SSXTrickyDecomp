@@ -51,9 +51,9 @@ int cVideoModule::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_00182068__12cVideoModule);
+INCLUDE_ASM("_Unknown/tu_001864F8", gainFocus__12cVideoModule);
 #ifdef SKIP_ASM
-void cVideoModule::func_00182068()
+void cVideoModule::gainFocus()
 {
     Player->unknownSlot1(Unknown0C, Unknown10C);
     Unknown04 = 1;

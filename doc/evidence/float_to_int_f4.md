@@ -8,7 +8,7 @@ Source: every `cvt.w.s` in `asm/` (781 sites). Only the 511 followed by `mfc1` w
 - Other registers: 338 sites (`mfc1` next at 333), in 142 functions: $f0 108, $f1 145, $f2 46, $f3 11, $f5 6, $f6 5, $f7 6, $f8 4, $f9 3, $f10 1, $f11 1, $f15 2.
 - 17 more `cvt.w.s $f4` sites store with `swc1` and are not this form.
 
-**Units with $f4 only**: _Unknown/tu_001551C0 12, _Unknown/tu_00168720 4, _Unknown/tu_00198810 4, _Unknown/tu_002008F8 4, _Unknown/tu_0025EC60 2, ai/ai 1, ai/aiworld 2, bx/text_00194138 4, fe/fe3dstates_character 3, main/loadmodules 9, object/railmannode 20, render/ps2bezierman 12
+**Units with $f4 only**: _Unknown/tu_001551C0 12, _Unknown/tu_00168360 4, _Unknown/tu_00198810 4, _Unknown/tu_002008F8 4, _Unknown/tu_0025EC60 2, ai/ai 1, ai/aiworld 2, bx/text_00194138 4, fe/fe3dstates_character 3, main/loadmodules 9, object/railmannode 20, render/ps2bezierman 12
 
 **Units with other registers only**: _Unknown/tu_00115100 1, ai/computer 10, ai/player 16, _Unknown/tu_00157DA0 5, _Unknown/tu_0017AD10 1, _Unknown/tu_0019C910 8, render/particleman 2, _Unknown/tu_00235D58 1, _Unknown/tu_002E1D80 2, _Unknown/tu_002E3A5C 7, ai/boarderrender 5, bx/appman 2, bx/text_001370C8 4, bx/text_0014FA00 2, bx/text_00156900 1, bx/text_00166840 2, bx/text_001961E8 2, bx/text_0019B0D0 32, bx/text_001F0858 2, bx/text_001FB230 4, bx/text_0020A6B0 8, bx/text_00226DD8 1, bx/text_002391D0 1, bx/text_00250428 3, bx/text_00260B18 4, fe/fe3danim 1, fe/fe3dstates_title 1, lib/sdk/sce/crt0 2, main/gamedata 4, object/objnodes 1, render/fogman 10, render/lightman 2, sce/libm/libm 6, sound/banksys 1, sound/crowdsys 1, sound/icepick/worldtrigger 7, sound/icepick/worldtriggermanager 1, sound/midisys 1, sound/musicsys 10, sound/speechsys 4, sound/streamsys 2, ui/replayoverlay 1, util/menu 3
 
@@ -61,8 +61,8 @@ No C++ body yet (53):
 
 | unit | function | sites |
 |---|---|---|
-| _Unknown/tu_00168720 | `setupPlayer` | 2 |
-| _Unknown/tu_00168720 | `setupComputer` | 2 |
+| _Unknown/tu_00168360 | `setupPlayer` | 2 |
+| _Unknown/tu_00168360 | `setupComputer` | 2 |
 | _Unknown/tu_00198810 | `__15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii` | 1 |
 | _Unknown/tu_00198810 | `func_0019A5A8` | 1 |
 | _Unknown/tu_00198810 | `func_0019A778` | 1 |

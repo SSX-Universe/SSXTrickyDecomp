@@ -63,7 +63,7 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 001616A0 | 0016171C | `func_001616A0` | `bx/text_00161528` | gap | yes |
 | 00167180 | 00167204 | `func_00167180` | `bx/text_00166840` | gap | yes |
 | 001682E0 | 0016835C | `func_001682E0` | `bx/text_001682E0` | gap | yes |
-| 00169D58 | 00169DF8 | `func_00169D58` | `_Unknown/tu_00168720` | open (21) | yes |
+| 00169D58 | 00169DF8 | `func_00169D58` | `_Unknown/tu_00168360` | open (21) | yes |
 | 0016D910 | 0016D98C | `func_0016D910` | `_Unknown/tu_0016BCB0` | two | yes |
 | 0016DBE8 | 0016DC64 | `func_0016DBE8` | `_Unknown/tu_0016BCB0` | two | yes |
 | 0016DE00 | 0016DE7C | `func_0016DE00` | `bx/text_0016DCC0` | gap | yes |

@@ -33,9 +33,9 @@ void cStartScreen::Init()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00182068__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", gainFocus__12cStartScreen);
 #ifdef SKIP_ASM
-void cStartScreen::func_00182068()
+void cStartScreen::gainFocus()
 {
     cAppMan::TheAppMan->Unknown724->func_001E1090();
     Unknown04 = cMemCard::CreateInstance();

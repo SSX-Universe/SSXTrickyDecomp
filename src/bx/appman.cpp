@@ -89,7 +89,7 @@ inline void cAppMan::runOneModule()
     int done = 0;
     ActiveModule->Init();
     endLoadModule();
-    ActiveModule->func_00182068();
+    ActiveModule->gainFocus();
     Pads->func_0017A658();
     for (;;) {
         SYNCTASK_run(0);
@@ -154,7 +154,7 @@ INCLUDE_ASM("bx/appman", showLoadModule__7cAppMan);
 #ifdef SKIP_ASM
 void cAppMan::showLoadModule()
 {
-    Module->func_00182060();
+    Module->onShow();
     LoadState = 2;
 }
 #endif
@@ -178,7 +178,7 @@ void cAppMan::OnVBlankEnd()
     case 0:
         break;
     case 1:
-        Module->func_00182060();
+        Module->onShow();
         LoadState = 2;
         updateLoadModule();
         break;
