@@ -3384,7 +3384,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                 if (MusicSection == 0) {
                     MusicSection = 1;
                     PhraseSection = 1;
-                    MUSIC_Event(1);
+                    MUSIC_Event(RACE_MUSIC_SECTION1_START);
                 }
                 break;
             case PE_MusicInnerSection1:
@@ -3398,7 +3398,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                 if (MusicSection == 0) {
                     MusicSection = 2;
                     PhraseSection = 2;
-                    MUSIC_Event(3);
+                    MUSIC_Event(RACE_MUSIC_SECTION2_START);
                 }
                 break;
             case PE_MusicInnerSection2:
@@ -3412,7 +3412,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                 if (MusicSection == 0) {
                     MusicSection = 3;
                     PhraseSection = 3;
-                    MUSIC_Event(5);
+                    MUSIC_Event(RACE_MUSIC_SECTION3_START);
                 }
                 break;
             case PE_MusicInnerSection3:
@@ -3485,7 +3485,7 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
         if (SectionEntered != 1 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
-            MUSIC_Event(2);
+            MUSIC_Event(RACE_MUSIC_SECTION1_END);
         }
         break;
     case PE_MusicInnerSection1:
@@ -3493,14 +3493,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MusicSection = 0;
             PhraseSection = 0;
             MusicInnerSection = 0;
-            MUSIC_Event(2);
+            MUSIC_Event(RACE_MUSIC_SECTION1_END);
         }
         break;
     case PE_MusicSection2:
         if (SectionEntered != 2 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
-            MUSIC_Event(4);
+            MUSIC_Event(RACE_MUSIC_SECTION2_END);
         }
         break;
     case PE_MusicInnerSection2:
@@ -3508,14 +3508,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MusicSection = 0;
             PhraseSection = 0;
             MusicInnerSection = 0;
-            MUSIC_Event(4);
+            MUSIC_Event(RACE_MUSIC_SECTION2_END);
         }
         break;
     case PE_MusicSection3:
         if (SectionEntered != 3 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
-            MUSIC_Event(6);
+            MUSIC_Event(RACE_MUSIC_SECTION3_END);
         }
         break;
     case PE_MusicInnerSection3:
@@ -3523,7 +3523,7 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MusicSection = 0;
             PhraseSection = 0;
             MusicInnerSection = 0;
-            MUSIC_Event(6);
+            MUSIC_Event(RACE_MUSIC_SECTION3_END);
         }
         break;
     }
@@ -3536,7 +3536,7 @@ INCLUDE_ASM("sound/bxaudio", EndMusicEvent__8cBXAudio);
 void cBXAudio::EndMusicEvent()
 {
     if (MusicSection > 0) {
-        MUSIC_Event(MusicSection * 2);
+        MUSIC_Event(MusicSection * 2); // RACE_MUSIC_SECTION1_END and the other two
         MusicSection = 0;
         PhraseSection = 0;
         MusicInnerSection = 0;
