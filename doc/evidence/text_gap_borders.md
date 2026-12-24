@@ -76,7 +76,7 @@ from splat's empty functions and are no evidence of a file.
 | 179238-179860 | `_Unknown/tu_00179238` | static initialiser 0x1791B8 ends the file before it | `input/input` |
 | 17CC48-17CF50 | `_Unknown/tu_0017CC48` | type info 0x17CBC8; per-file copy of __builtin_delete 0x17CC08 end the file before it | - |
 | 1859C0-185B18 | `_Unknown/tu_001859C0` | none: it starts where the unit before ends | `_Unknown/tu_001845A0;`; `util/courseresolve` |
-| 18E850-18F020 | `_Unknown/tu_0018E850` | static initialiser 0x18DE60; type info 0x18E798 (19); per-file copy of __builtin_delete 0x18E7D8 end the file before it | `replay/replay` (0x18E9E8 shares class cReplay with it) |
+| 18E850-18F020 | `replay/replay` (start; `_Unknown/tu_0018E850` until split pass 11) | static initialiser 0x18DE60; type info 0x18E798 (19); per-file copy of __builtin_delete 0x18E7D8 end the file before it | - |
 | 196B18-196BE8 | `_Unknown/tu_00196B18` | static initialiser 0x196A58; type info 0x196AC8 end the file before it | - |
 | 196BE8-196C50 | `_Unknown/tu_00196BE8` | static initialiser 0x196B18 ends the file before it | - |
 | 196C50-196CB8 | `_Unknown/tu_00196C50` | static initialiser 0x196BE8 ends the file before it | - |
@@ -339,7 +339,7 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_001730D8` | 1730D8 | `_Unknown/tu_001722E8` |
 | `_Unknown/unk_00181A58` | 181A58 | `_Unknown/tu_0017E0F8` |
 | `_Unknown/unk_00184578` | 184578 | `main/loadscreens` |
-| `_Unknown/unk_0018EBC8` | 18EBC8 | `_Unknown/tu_0018E850` |
+| `_Unknown/unk_0018EBC8` | 18EBC8 | `replay/replay` |
 | `_Unknown/unk_001C09C8` | 1C09C8 | `_Unknown/tu_001C08A8` |
 | `_Unknown/tu_001EA318` | 1EA318 | `render/ps2graphicsman` |
 | `_Unknown/unk_001FF698` | 1FF698 | `_Unknown/tu_001FECC8` |
