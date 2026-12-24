@@ -23,6 +23,7 @@
 #include "replay/frame.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "math/eamath.h"
 
 // The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
 #endif
@@ -601,7 +602,7 @@ void cPlayer::updateSpeedScale()
     float scale = 1.0f;
     if (Unknown100 >= 0) {
         tOpponentInfo& slot = Slots[Unknown100];
-        float amount = slot.XYDist * fCos(slot.Theta - PathHeading + 3.1415927f);
+        float amount = slot.XYDist * fCos(slot.Theta - PathHeading + EA::Math::kPi);
         if (amount < LoCheckOffset) {
             scale += (amount - LoCheckOffset) / LoCheckOffset;
             scale *= 1.0940528f;

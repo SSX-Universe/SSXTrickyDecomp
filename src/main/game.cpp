@@ -406,7 +406,7 @@ void cGame::updateViews()
         const tCamShot* shot = Views[i].Camera->getSharedShot();
         t3Vector forward(0.0f, -1.0f, 0.0f);
         t3Matrix rotation = t3Matrix::Identity;
-        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Yaw - 1.5707964f);
+        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Yaw - EA::Math::kPi / 2.0f);
         rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), shot->Pitch);
         forward = rotation * forward;
 

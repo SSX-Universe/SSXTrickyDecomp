@@ -14,9 +14,10 @@
 #include "main/lessonman.h"
 #include "ui/overlaycolours.h"
 #include "sound/ssxSpeech.h"
+#include "math/eamath.h"
 
 // Descriptive name: The spins of which a hard bump gives a rider one at random.
-extern const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.14159265f, -2.0f * 3.14159265f };
+extern const float kBumpSpins[5] = { 0.0f, EA::Math::kPi, -EA::Math::kPi, 2.0f * EA::Math::kPi, -2.0f * EA::Math::kPi };
 #endif
 
 #ifdef SKIP_ASM

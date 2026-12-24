@@ -79,6 +79,9 @@ enum eHUDFXID {
     kHFX_TrickGoal = 17,
 };
 
+// Descriptive name: how many events the HUD shows of a rider's score at a time.
+enum { kNumScoreEvents = 12 };
+
 // descriptive name
 struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = kHFX_None; }
@@ -243,7 +246,7 @@ public:
     /* 0x130 */ tTrickNameDef RecentTricks[5]; // the last tricks
     // Descriptive name: Which of the recent tricks is replaced next.
     /* 0x158 */ int NextRecentTrick; // the next of them to replace
-    /* 0x15C */ tRiderScoreEvent Events[12];
+    /* 0x15C */ tRiderScoreEvent Events[kNumScoreEvents];
     // Descriptive name: The rider whose score it keeps.
     /* 0x24C */ cBoarder* Rider; // the rider
     // Descriptive name: The name of the last trick.

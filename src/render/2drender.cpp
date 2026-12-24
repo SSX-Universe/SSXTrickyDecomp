@@ -2,6 +2,7 @@
 #include "bx/appman.h"
 #include "render/graphicsman.h"
 #include "render/2drender.h"
+#include "math/eamath.h"
 
 // The vertices of a rectangle go to the graphics manager in strip order: top left, top right, bottom left, bottom right.
 
@@ -97,7 +98,7 @@ INCLUDE_ASM("render/2drender", drawRotatedRect__9c2DRenderfffff);
 void c2DRender::drawRotatedRect(float angle, float x, float y, float w, float h)
 {
     tBxVertex verts[4];
-    float radians = angle * 0.017453292f; // pi / 180
+    float radians = angle * (EA::Math::kPi / 180.0f);
     float sine = fSin(radians);
     float cosine = fCos(radians);
     // Turn each corner about the middle.
@@ -135,7 +136,7 @@ void c2DRender::drawRotatedTexturedRect(float angle, float x, float y, float w, 
                                         float bottom)
 {
     tBxVertex verts[4];
-    float radians = angle * 0.017453292f; // pi / 180
+    float radians = angle * (EA::Math::kPi / 180.0f);
     float sine = fSin(radians);
     float cosine = fCos(radians);
     // Turn each corner about the middle.

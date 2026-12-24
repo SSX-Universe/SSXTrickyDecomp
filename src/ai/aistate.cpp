@@ -9,6 +9,7 @@
 #include "ai/computer.h"
 #include "ssort.h"
 #include "ui/overlaycolours.h"
+#include "math/eamath.h"
 #endif
 
 INCLUDE_ASM("ai/aistate", func_00115100__12cRaceHandlerR3cAI);
@@ -258,7 +259,7 @@ void cRaceHandler::func_00115A80(cAI& ai)
             rider->Slots[j].XYDist = distance;
             other->Slots[i].XYDist = distance;
             float angle = EA::Math::fATan2(between.Vector.Y, between.Vector.X);
-            rider->Slots[j].Theta = minradian(angle + 3.1415927f);
+            rider->Slots[j].Theta = minradian(angle + EA::Math::kPi);
             other->Slots[i].Theta = angle;
         }
     }

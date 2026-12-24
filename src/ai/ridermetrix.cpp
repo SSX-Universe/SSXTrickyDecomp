@@ -88,7 +88,7 @@ char* cRiderMetrix::getShownTrickName(int* flag)
 {
     *flag = 0;
     tRiderScoreEvent* event = Events;
-    for (int i = 0; i < 12; i++, event++) {
+    for (int i = 0; i < kNumScoreEvents; i++, event++) {
         int type = event->Type;
         *flag = type == kHFX_RepeatTrickName;
         if (*flag || type == kHFX_TrickName) {
@@ -267,7 +267,7 @@ void cRiderMetrix::reset()
     MEM_fill(&Totals, 0, sizeof(Totals));
     Totals.BestTrickPoints = -1;
     tRiderScoreEvent* event = Events;
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < kNumScoreEvents; i++) {
         event->Type = kHFX_None;
         event++;
     }
@@ -1353,7 +1353,7 @@ void cRiderMetrix::update()
     if (Unknown40 > 0) {
         Unknown40++;
     }
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < kNumScoreEvents; i++) {
         tRiderScoreEvent* event = &Events[i];
         if (event->Type != kHFX_None && event->Duration > 0.0f) {
             event->Time += 1.0f / 60.0f;
@@ -1480,7 +1480,7 @@ INCLUDE_ASM("ai/ridermetrix", removeHUDfx__12cRiderMetrixi);
 // Ends the events of a type.
 void cRiderMetrix::removeHUDfx(int type)
 {
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < kNumScoreEvents; i++) {
         tRiderScoreEvent* event = &Events[i];
         if (event->Type == type) {
             event->Type = kHFX_None;
@@ -1497,7 +1497,7 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
     int index = -1;
     float best = 1.0f;
     if (type == kHFX_TrickName || type == kHFX_RepeatTrickName) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < kNumScoreEvents; i++) {
             if (Events[i].getType() == kHFX_TrickName || Events[i].getType() == kHFX_RepeatTrickName) {
                 index = i;
                 break;
@@ -1505,7 +1505,7 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
         }
     }
     if (type == kHFX_TrickMultiplier) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < kNumScoreEvents; i++) {
             if (Events[i].Type == kHFX_TrickMultiplier) {
                 index = i;
                 break;
@@ -1513,7 +1513,7 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
         }
     }
     if (index < 0) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < kNumScoreEvents; i++) {
             if (Events[i].Type == kHFX_None) {
                 index = i;
                 break;

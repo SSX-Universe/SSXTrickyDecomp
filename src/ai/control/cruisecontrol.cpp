@@ -9,6 +9,7 @@
 #include "sound/ssxSpeech.h"
 #include "bx/bxutil.h"
 #include "ui/overlaycolours.h"
+#include "math/eamath.h"
 #endif
 
 INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__14cCruiseControli);
@@ -217,11 +218,11 @@ INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__19cChangeFakieControli);
 void cChangeFakieControl::gainFocus(int previous)
 {
     IsRidingFakie = !IsRidingFakie;
-    rotateOrientation(Up, 3.1415927f);
-    RiderAnim.changeHeadingOffset(3.1415927f);
+    rotateOrientation(Up, EA::Math::kPi);
+    RiderAnim.changeHeadingOffset(EA::Math::kPi);
     cBoarder* rider = this;
     bool isFakie = rider->IsRidingFakie;
-    float heading = isFakie ? 3.1415927f : 0.0f;
+    float heading = isFakie ? EA::Math::kPi : 0.0f;
     cBoarderAnim* animation = &rider->RiderAnim;
     animation->setHeadingOffset(heading);
     rider->Lean.X = -rider->Lean.X;
@@ -349,7 +350,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
         }
         if (EA::Math::fAbs(turn) > 0.5f || Forward * Velocity < 0.0f) {
             IsRidingFakie = !IsRidingFakie;
-            RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
+            RiderAnim.setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
             RiderAnim.setIsFlipped(IsRidingFakie);
             if (Entry->IsGoofy) {
                 turn = -turn;
@@ -359,7 +360,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
             } else if (turn < -0.5f) {
                 RiderAnim.play(kAID_R_SWITCH180TS, 0, PLAY_FROM_START);
             } else {
-                rotateOrientation(Up, 3.1415927f);
+                rotateOrientation(Up, EA::Math::kPi);
                 RiderAnim.play(kAID_R_UNSWITCH, 0, PLAY_FROM_START);
             }
         }

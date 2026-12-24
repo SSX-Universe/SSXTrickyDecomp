@@ -279,26 +279,26 @@ void cComputer::getSpinCmd(tComputerInput* input)
     float time = AirPredictor.AirTimeLeft;
     if (mIsSpinTrick) {
         if (mFlipAxis != 0.0f) {
-            int angle = static_cast<int>(FlipAngle * 57.295776f);
+            int angle = static_cast<int>(FlipAngle * (180.0f / EA::Math::kPi));
             if (angle < 0) {
                 angle = -angle;
             }
             angle %= 360;
             if (angle < 5 || angle > 340) {
-                if (time < 6.2831855f / __builtin_fabsf(Unknown5AE0->Unknown770)) {
+                if (time < 2.0f * EA::Math::kPi / __builtin_fabsf(Unknown5AE0->Unknown770)) {
                     mFlipAxis = 0.0f;
                 }
             }
         }
         if (mSpinAxis != 0.0f) {
             int half = BoardKind == kBoard_Alpine ? 360 : 180;
-            int angle = static_cast<int>(SpinAngle * 57.295776f);
+            int angle = static_cast<int>(SpinAngle * (180.0f / EA::Math::kPi));
             if (angle < 0) {
                 angle = -angle;
             }
             angle %= half;
             if (angle > half - 20 || angle < 5) {
-                if (time < half * 0.017453292f / EA::Math::fAbs(Unknown5AE0->Unknown76C)) {
+                if (time < half * (EA::Math::kPi / 180.0f) / EA::Math::fAbs(Unknown5AE0->Unknown76C)) {
                     mSpinAxis = 0.0f;
                 }
             }
@@ -499,7 +499,7 @@ int cComputer::isFarBehind()
     int index = Unknown100;
     if (index >= 0) {
         tOpponentInfo* slot = &Slots[index];
-        if (slot->XYDist * fCos(slot->Theta - PathHeading + 3.1415927f) < LoCheckOffset) {
+        if (slot->XYDist * fCos(slot->Theta - PathHeading + EA::Math::kPi) < LoCheckOffset) {
             return 1;
         }
     }
@@ -514,7 +514,7 @@ int cComputer::isFarAhead()
     int index = Unknown100;
     if (index >= 0) {
         tOpponentInfo* slot = &Slots[index];
-        if (slot->XYDist * fCos(slot->Theta - PathHeading + 3.1415927f) > HiCheckOffset) {
+        if (slot->XYDist * fCos(slot->Theta - PathHeading + EA::Math::kPi) > HiCheckOffset) {
             return 1;
         }
     }

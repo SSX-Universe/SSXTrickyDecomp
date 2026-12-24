@@ -84,7 +84,7 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
         } else {
             distance = EA::Math::fSqrt(gLastTargetX * gLastTargetX + gLastTargetY * gLastTargetY);
         }
-        shot->Yaw = 3.1415927f / 2.0f - EA::Math::fATan2(gLastTargetX, gLastTargetY);
+        shot->Yaw = EA::Math::kPi / 2.0f - EA::Math::fATan2(gLastTargetX, gLastTargetY);
         shot->Yaw += Values->Yaw;
 
         if (targets[Values->Target].Boarder) {
@@ -164,7 +164,7 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
     }
 
     if (Values->LooksBack) {
-        shot->Yaw += 3.1415927f;
+        shot->Yaw += EA::Math::kPi;
         shot->Pitch = -shot->Pitch;
     }
     if (Values->LooksAtTarget && Values->ZoomsWithDistance) {

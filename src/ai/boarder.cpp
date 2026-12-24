@@ -1223,7 +1223,7 @@ void cBoarder::putAtGate(int countdown)
     Unknown3F4 = rotation * as3Matrix(bones[18]);
     RiderAnim.reset();
     IsRidingFakie = Entry->IsGoofy;
-    setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? 3.1415927f : 0.0f);
+    setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? EA::Math::kPi : 0.0f);
     if (countdown) {
         RiderAnim.play(kAID_G_GATESTART, 0, PLAY_FROM_START);
         GateRock.clear();
@@ -1707,7 +1707,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         RiderAnim.reset();
     }
     IsRidingFakie = Entry->IsGoofy;
-    RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
+    RiderAnim.setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
     RiderAnim.setIsFlipped(IsRidingFakie);
     if (flag) {
         setMotionState(MS_Static);
@@ -2017,13 +2017,13 @@ void cBoarder::getAirTurn(t4Vector& axis, float& angle)
             sine = 0.99999f;
         }
         if (forward * direction < 0.0f) {
-            between = 3.1415927f - EA::Math::fASin(sine);
+            between = EA::Math::kPi - EA::Math::fASin(sine);
         } else {
             between = EA::Math::fASin(sine);
         }
         rotation.prerotate(turn, between);
     } else if (forward * direction < 0.0f) {
-        rotation.prerotate(up, 3.1415927f);
+        rotation.prerotate(up, EA::Math::kPi);
     }
     rotation = multiply(Rotation.invert(), rotation);
     rotation.getAngleAxis(angle, axis);
@@ -2031,10 +2031,10 @@ void cBoarder::getAirTurn(t4Vector& axis, float& angle)
         float otherAngle;
         t4Vector otherAxis;
         if (sine > 0.0001f) {
-            between -= 3.1415927f;
+            between -= EA::Math::kPi;
             other.prerotate(turn, between);
         } else if (forward * direction > 0.0f) {
-            other.prerotate(up, 3.1415927f);
+            other.prerotate(up, EA::Math::kPi);
         }
         other = multiply(Rotation.invert(), other);
         other.getAngleAxis(otherAngle, otherAxis);
