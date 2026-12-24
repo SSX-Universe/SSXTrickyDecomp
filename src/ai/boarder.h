@@ -119,7 +119,7 @@ public:
     // Descriptive name: adds how far a hit's normal turned from the last one, and keeps it.
     void addNormalDivergence(const t4Vector& vector);
     // Descriptive name: flies a place and a velocity on for a time, as a rider in the air.
-    void predictFlight(t4Vector& position, t4Vector& velocity, float time, int fine);
+    void predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine);
     void moveFromCollision(const t4Vector& offset);
     // Descriptive name: finds the surface under the board, with its type and normal.
     bool updateGround(); // whether there is ground under the board

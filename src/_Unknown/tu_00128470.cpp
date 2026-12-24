@@ -428,7 +428,7 @@ void cBoarder::func_0012AE18(float)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", predictFlight__8cBoarderR8t4VectorT1fi);
+INCLUDE_ASM("_Unknown/tu_00128470", predictFlight__8cBoarderfR8t4VectorT2i);
 #ifdef SKIP_ASM
 // Descriptive names: a place and a velocity, or how fast the two change.
 struct tFlight {
@@ -458,7 +458,7 @@ static inline void getChange(const tFlight& flight, tFlight& change)
 
 // Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
 // step, as retail does.
-void cBoarder::predictFlight(t4Vector& position, t4Vector& velocity, float time, int fine)
+void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine)
 {
     Unknown1C4 = 3347.22217f;
     float step = time;
