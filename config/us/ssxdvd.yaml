@@ -654,7 +654,7 @@ segments:
       - [0x246e88, .data, util/bxmemcard]
       - [0x246f40, .data, util/bxps2memcard]
       - [0x2473d8, .data, main/loadmodules]
-      - [0x247410, data]
+      - [0x247410, .data, _Unknown/tu_00250428]
       - [0x247480, data, intersect/worldline]
       - [0x247488, data]
       - [0x247f60, .data, _Unknown/tu_0025EDF0]
@@ -939,6 +939,7 @@ segments:
 
       # -- SDATA
       - [0x2bc900, sdata, _Unknown/tu_00250428]
+      - [0x2bc910, sdata]
       - [0x2bc918, sdata, _Unknown/tu_002C2088]
       - [0x2bc928, sdata, realcore/codec/cmn/unpack]
       - [0x2bc930, sdata, realcore/file/cmn/hlsfile]

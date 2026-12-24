@@ -205,4 +205,14 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
     }
 }
 
+// Retail has a copy of it in several units, and calls it from the members above: it was inline, defined after them.
+inline tquat multiplyQuats(const tquat& a, const tquat& b)
+{
+    tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
+                 a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+                 a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
+                 a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
+    return result;
+}
+
 #endif /* MATH_QUAT_H */

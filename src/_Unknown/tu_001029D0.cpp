@@ -48,17 +48,8 @@ void cSpinControl::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("_Unknown/tu_001029D0", _GLOBAL_$I$loseFocus__12cSpinControli);
 
+// Retail's copy of multiplyQuats (math/quat.h).
 INCLUDE_ASM("_Unknown/tu_001029D0", multiplyQuats__FRC5tquatT0);
-#ifdef SKIP_ASM
-tquat multiplyQuats(const tquat& a, const tquat& b)
-{
-    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
-            a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
-            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
-            a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
-    return q;
-}
-#endif
 
 // A copy of the inline operator (math/vector.h).
 INCLUDE_ASM("_Unknown/tu_001029D0", __ml__FRC8t4Vectorf);
