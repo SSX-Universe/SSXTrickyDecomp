@@ -186,3 +186,8 @@ int func_002CD790(void)
     return 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "memclass.h"
+
+MEMCLASS* memclass[16] = { 0 };
