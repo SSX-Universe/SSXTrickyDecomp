@@ -62,6 +62,8 @@ cListNode* findByHashName(cList* list, unsigned int hash);
 int isPadConnected(tFE3DUnknown74* record);
 void restartScript(const char* name);
 
+INCLUDE_RODATA("fe/fe3dscene", D_003A86B0);
+
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
 

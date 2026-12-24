@@ -833,7 +833,7 @@ segments:
       - [0x2a9550, .rodata, _Unknown/tu_00261120]
       - [0x2a95a8, .rodata, intersect/worldsphere]
       - [0x2a95f8, .rodata, intersect/worldsphtree]
-      - [0x2a9708, .rodata, fe/fe3dscene]
+      - [0x2a96b0, .rodata, fe/fe3dscene]
       - [0x2aa9d8, .rodata, fe/fe3dcharacter]
       - [0x2aad00, .rodata, _Unknown/tu_00268940]
       - [0x2ab900, .rodata, fe/fe3danim]
