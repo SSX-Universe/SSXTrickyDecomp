@@ -2,17 +2,6 @@ unit	function	address	kind	reason
 _Unknown/tu_001731F8	update__9cBxCamera	0x00336688	layout	D_00336688, 8 nearer in retail: our C++ build has the two guards of blendCameras's statics twice, once from the compiler at the start of .data and once as D_00336648 and D_0033664C, which the matching build needs there
 _Unknown/tu_001731F8	update__9cBxCamera	0x00336690	layout	D_00336690, see 0x00336688
 _Unknown/tu_001731F8	update__9cBxCamera	0x00336698	layout	D_00336698, see 0x00336688
-camera/camcontrol	_GLOBAL_$D$D_003366A0	0x003366A0	layout	D_003366A0, 0x200 bytes. Retail has D_003368A0, an int, between it and D_003368B0, which is aligned to 16; the C++ declares it extern. The two variables are the only ones, so both are listed
-camera/camcontrol	_GLOBAL_$I$D_003366A0	0x003366A0	layout	D_003366A0, 0x200 bytes. Retail has D_003368A0, an int, between it and D_003368B0, which is aligned to 16; the C++ declares it extern. The two variables are the only ones, so both are listed
-camera/camcontrol	_GLOBAL_$D$D_003366A0	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	_GLOBAL_$I$D_003366A0	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	__11cCamControli	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	getReplayView__Fv	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	moveReplayCamera__Fif	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	setReplayCameraMode__Fi	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	setReplayCamera__Fffffii	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	startReplayCamera__Fii	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
-camera/camcontrol	update__11cCamControl	0x003368B0	layout	D_003368B0, see 0x003366A0: 0x10 bytes nearer to it, because D_003368A0 is extern in the C++
 main/memcard	SetState__17cMCOverlayManageri	0x0033EFBC	layout	mSaveInProgress. Retail has cLightMan::TheLightMan (0x0033EFB8) before it. The C++ build defines mSaveInProgress at the top, since the static initialiser is named after it, and TheLightMan at the end of the file, so the two have changed places
 main/memcard	SettingsWriteStart__17cMCOverlayManager	0x0033EFBC	layout	mSaveInProgress. Retail has cLightMan::TheLightMan (0x0033EFB8) before it. The C++ build defines mSaveInProgress at the top, since the static initialiser is named after it, and TheLightMan at the end of the file, so the two have changed places
 main/memcard	WriteData__17cMCOverlayManagerPci	0x0033EFBC	layout	mSaveInProgress. Retail has cLightMan::TheLightMan (0x0033EFB8) before it. The C++ build defines mSaveInProgress at the top, since the static initialiser is named after it, and TheLightMan at the end of the file, so the two have changed places
