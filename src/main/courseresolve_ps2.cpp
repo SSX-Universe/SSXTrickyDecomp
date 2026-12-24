@@ -270,12 +270,9 @@ INCLUDE_ASM("main/courseresolve_ps2", ResolveModelsDMA__FP18cCourseResolve_PS2iP
 int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* models)
 {
     ResolveDebugPrint("### RESOLVING MODELS DMA");
-    if (count > 0) {
-        do {
-            ResolveModelDMA(resolve, models);
-            count--;
-            models = reinterpret_cast<tModelRecord*>(reinterpret_cast<char*>(models) + models->Length);
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        ResolveModelDMA(resolve, models);
+        models = reinterpret_cast<tModelRecord*>(reinterpret_cast<char*>(models) + models->Length);
     }
     return 1;
 }
@@ -296,24 +293,19 @@ INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMAHierarchies__FP18cCourseRes
 int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHIES");
-    int i = 0;
     tModelMesh* hierarchy = hierarchies;
-    if (i < count) {
-        do {
-            ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
-            if (hierarchy->MeshLodHi != 0) {
-                ResolveMeshDMA(resolve, hierarchy->MeshLodHi, flags);
-            }
-            if (hierarchy->MeshLodMed != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodMed) {
-                ResolveMeshDMA(resolve, hierarchy->MeshLodMed, flags);
-            }
-            if (hierarchy->MeshLodLo != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodLo
-                && hierarchy->MeshLodMed != hierarchy->MeshLodLo) {
-                ResolveMeshDMA(resolve, hierarchy->MeshLodLo, flags);
-            }
-            i++;
-            hierarchy++;
-        } while (i < count);
+    for (int i = 0; i < count; i++, hierarchy++) {
+        ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
+        if (hierarchy->MeshLodHi != 0) {
+            ResolveMeshDMA(resolve, hierarchy->MeshLodHi, flags);
+        }
+        if (hierarchy->MeshLodMed != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodMed) {
+            ResolveMeshDMA(resolve, hierarchy->MeshLodMed, flags);
+        }
+        if (hierarchy->MeshLodLo != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodLo
+            && hierarchy->MeshLodMed != hierarchy->MeshLodLo) {
+            ResolveMeshDMA(resolve, hierarchy->MeshLodLo, flags);
+        }
     }
     return 1;
 }

@@ -730,7 +730,7 @@ void cHUDOverlay::updateOverlay()
         int last = EA::Math::floatToInt(LastTime);
         int time = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->EventTimer);
         if (time >= 1 && time <= 10 && time == last - 1) {
-            int i = 0;
+            int i = 0; // a for loop here doesn't match
             do {
                 cBoarder* boarder = (&cAppMan::TheAppMan->Game->Views[i])->Boarder;
                 if (boarder && boarder->FinishTime < 0) {

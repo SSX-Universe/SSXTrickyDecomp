@@ -206,11 +206,9 @@ void cLessonMan::reset()
     SavedChoice = 0;
     TrickDone = 0;
     MEM_fill(Choices, 0, sizeof(Choices));
-    int i = 6;
-    do {
+    for (int i = 0; i < 7; i++) {
         ChoiceAllowed[i] = 1;
-        i--;
-    } while (i >= 0);
+    }
     setNextState(kLessonStateInit);
 }
 #endif
