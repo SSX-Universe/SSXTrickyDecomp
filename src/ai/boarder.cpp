@@ -98,7 +98,6 @@ void cBoarder::createModelBanks(int flag)
 
 INCLUDE_ASM("ai/boarder", initAlways__8cBoarder);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
 // Puts the rider at the start of their path and resets them.
 void cBoarder::initAlways()
 {
@@ -155,12 +154,12 @@ void cBoarder::initAlways()
         Slots[i].AttackPoints = 0;
     }
 
-    const tSurfData* part = &cAppMan::TheAppMan->Game->SnowCache->SurfData[1];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[eST_Snow_Packed];
     SurfaceType = eST_Snow_Packed;
     ChatterMag = 0;
     PissedOff = false;
-    PowderDepth1G = part->PowderDepth1G;
-    PowderDepth3G = part->PowderDepth3G;
+    PowderDepth1G = surface->PowderDepth1G;
+    PowderDepth3G = surface->PowderDepth3G;
     SurfacePos = Position;
     IsRidingFakie = Entry->IsGoofy;
     GridCell = -1;
@@ -221,14 +220,14 @@ float cBoarder::getDistanceLeft()
     if (LapsLeft == 0) {
         return DistanceLeft;
     }
-    float step = gPaths.getMainPath()->BaseDistanceLeft;
-    if (step <= 0.0f) {
-        step = 1.0f;
+    float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
+    if (lapLength <= 0.0f) {
+        lapLength = 1.0f;
     }
     if (DistanceLeft < LapDistanceLeft) {
-        return LapsLeft * step + DistanceLeft;
+        return LapsLeft * lapLength + DistanceLeft;
     }
-    return (LapsLeft - 1) * step + DistanceLeft;
+    return (LapsLeft - 1) * lapLength + DistanceLeft;
 }
 #endif
 
@@ -276,6 +275,7 @@ void cBoarder::update()
     }
     if (!cAppMan::TheAppMan->Game->isPaused()) {
         ForwardDistance += Velocity * Forward * (TimeWarp / 60.0f);
+        // Everything that moves towards a target goes on by one frame.
         AirCycle.update();
         Brake.update();
         Crouch.update();
@@ -319,6 +319,7 @@ void cBoarder::update()
         }
         Handler->resolveMotion();
 
+        // The top speed depends on the boost. After a boost it goes back by 3.47 a frame; in the air there is none.
         float speed = ~Velocity;
         float allowed = speed;
         if (MotionState != MS_Air) {
@@ -326,9 +327,9 @@ void cBoarder::update()
             if (SpeedBoostSec > 0.0f) {
                 limit = 3347.2222f;
             } else if (BoostWarp > 0.0f) {
-                if (BoostPowerBar > 0.66599226f) {
+                if (BoostPowerBar > kBoostLevelHigh) {
                     limit = 3347.2222f;
-                } else if (BoostPowerBar > 0.33362994f) {
+                } else if (BoostPowerBar > kBoostLevelMedium) {
                     limit = 3072.1418f;
                 } else if (BoostPowerBar > 0.0f) {
                     limit = 2932.43f;
@@ -362,6 +363,7 @@ void cBoarder::update()
         tControlCmd cmd;
         getControlCmd(&cmd);
         Handler->updateControl(cmd);
+        // A rider who is stuck, thrown about between surfaces or fallen out of the course goes back to the path.
         LastImpactNormal *= 0.98f;
         NormalDivergence *= 0.95603746f;
         if (NormalDivergence > 4.492007f) {
@@ -383,8 +385,8 @@ void cBoarder::update()
         if (ControlState != CS_ResetWait) {
             updateHairAnim();
         }
-        int state = cAppMan::TheAppMan->Game->AI->CurrentAIState;
-        if (state >= 3 && state != 5) {
+        int aiState = cAppMan::TheAppMan->Game->AI->CurrentAIState;
+        if (aiState >= AIS_Countdown && aiState != AIS_EndRace) {
             checkOpponentCollisions();
         }
         updateAnger();
@@ -510,12 +512,14 @@ void cBoarder::updateTrackPath()
     float distance;
     float along = TrackPath->intersectPath(Position, &nearest, &distance, &TrackPathIntersect);
     DistanceLeft = TrackPath->BaseDistanceLeft - along;
+    // The smallest distance left so far starts again when the rider begins a new lap.
     if (LapsLeft > 0) {
         cEventPath* path = gPaths.getMainPath();
         if (DistanceLeft - MinDistanceLeft > path->BaseDistanceLeft * 0.5f) {
             MinDistanceLeft = DistanceLeft;
         }
     }
+    // The events the rider has passed since the last frame.
     tPathEventNode** events;
     int count;
     if (DistanceLeft < MinDistanceLeft) {
@@ -524,6 +528,7 @@ void cBoarder::updateTrackPath()
     } else {
         count = TrackPath->getEventsInRange(MinDistanceLeft, MinDistanceLeft, &events, &EventMask, 0);
     }
+    // Is another path nearer? Checked once a second far away from this one, and at its end and its forks.
     if (FinishTime < 0) {
         cEventPath* previous = TrackPath;
         if (distance > 500.0f && cAppMan::TheAppMan->Game->AI->Tick % 60 == 0) {
@@ -544,6 +549,7 @@ void cBoarder::updateTrackPath()
             }
         }
     }
+    // Tell the rider about those events, and about the ones that have ended.
     int found = 0;
     int i;
     for (i = 0; i < count; i++) {
@@ -717,7 +723,6 @@ void cBoarder::chooseResetPath(float ahead)
 
 INCLUDE_ASM("ai/boarder", resetToPath__8cBoarderf);
 #ifdef SKIP_ASM
-// 99.28%, see doc/problematic_functions.md
 // Puts the rider back on their path, near the others when far behind.
 void cBoarder::resetToPath(float height)
 {
@@ -729,6 +734,7 @@ void cBoarder::resetToPath(float height)
     }
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModePracticeKnockdown) {
+        // As far ahead as the others have left to go on average.
         if (gGameData.Roster.Count >= 2) {
             float sum = -DistanceLeft;
             for (int i = 0; i < roster->Count; i++) {
@@ -740,6 +746,7 @@ void cBoarder::resetToPath(float height)
     } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != kVenueTokyoMegaplex &&
                (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModePracticeTimedRace ||
                 roster->Mode == kGameModeCircuitRace)) {
+        // The faster the rider next in the ranking goes, the further ahead a player is put.
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
         for (int i = 0; i < roster->getCount(); i++) {
@@ -820,6 +827,7 @@ void cBoarder::putAtPath(float height, int avoid)
             t4Vector offset(0.0f, 0.0f, 0.0f, 0.0f);
             int isMoved = 0;
             int last = -1;
+            // Each time round moves the place away from the nearest way it is too close to, to one side of it.
             while (true) {
                 float nearest = 200.0f;
                 int index = -1;
@@ -836,6 +844,7 @@ void cBoarder::putAtPath(float height, int avoid)
                 if (index < 0) {
                     break;
                 }
+                // To the nearer side, or to the other one (-1) when that would lead back towards a rider passed before.
                 int away = 1;
                 for (int i = 0; i < count; i++) {
                     if (riders[i].IsPassed) {
@@ -881,6 +890,7 @@ void cBoarder::putAtPath(float height, int avoid)
                 offset += amount * riders[last].Side;
                 riders[last].IsPassed = 1;
             }
+            // Take the new place, unless it's too far away or behind a wall: then further back on the path.
             if (isMoved) {
                 bool isBlocked = false;
                 if (~offset > 800.0f) {
@@ -894,7 +904,7 @@ void cBoarder::putAtPath(float height, int avoid)
                 }
                 if (!isBlocked) {
                     t4Vector way = !riders[last].Rider->Velocity;
-                    if (way * direction > 0.866f) {
+                    if (way * direction > 0.866f /* 30 degrees */) {
                         direction = way;
                         heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
                     }
@@ -1079,14 +1089,14 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             if (cAppMan::TheAppMan->Game->isFocusRider(AIIndex)) {
                 switch (event->Type) {
                 case 1:
-                    gpBXAudio->MUSIC_Event(0);
+                    gpBXAudio->MUSIC_Event(RACE_MUSIC_START);
                     break;
                 case 9:
                     gpBXAudio->MUSIC_Event(9);
                     break;
                 case PE_FinishCheer:
                     if (LapsLeft == 0) {
-                        gpBXAudio->MUSIC_Event(10);
+                        gpBXAudio->MUSIC_Event(RACE_MUSIC_FINISH);
                         gpBXAudio->CheerFinish(this);
                     }
                     break;
@@ -1104,7 +1114,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                     break;
                 case PE_FinishLine:
                     if (LapsLeft == 0) {
-                        gpBXAudio->MUSIC_Event(10);
+                        gpBXAudio->MUSIC_Event(RACE_MUSIC_FINISH);
                     }
                     break;
                 }
@@ -1131,7 +1141,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             gpBXAudio->StopTunnelAmbience();
         }
     }
-    if (event->Type == 0x18) {
+    if (event->Type == PE_TrackAmbience) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->RequestTunnelAmbience(2);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
@@ -1638,8 +1648,9 @@ bool cBoarder::func_0011CAC0()
 
 INCLUDE_ASM("ai/boarder", putAt__8cBoarderRC8t4VectorT1iff);
 #ifdef SKIP_ASM
-// Puts the rider at a place, with a velocity, a heading and a height above the ground.
-void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int flag, float heading, float height)
+// Puts the rider at a place, with a velocity, a heading and a height above the ground. With isStill set they only stand there,
+// as the cameras' scenes need it: off the path, without control and with their animation going on.
+void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int isStill, float heading, float height)
 {
     Position = position;
     Velocity = velocity;
@@ -1667,7 +1678,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     AirAdjTargetFB = 0.0f;
     AirAdjRotLR = 0.0f;
     AirAdjRotFB = 0.0f;
-    if (flag) {
+    if (isStill) {
         DistanceLeft = MinDistanceLeft = -1.0f;
         TrackPathIntersect.NodeID = -1;
         LapsLeft = 0;
@@ -1698,13 +1709,13 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     DampGroundNormal = GroundNormal;
     Position.Vector.Z += height;
     AirPredictor.reset();
-    if (!flag) {
+    if (!isStill) {
         RiderAnim.reset();
     }
     IsRidingFakie = Entry->IsGoofy;
     RiderAnim.setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
     RiderAnim.setIsFlipped(IsRidingFakie);
-    if (flag) {
+    if (isStill) {
         setMotionState(MS_Static);
         setControlState(CS_Void);
     } else if (height > 0.0f) {
@@ -1729,7 +1740,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Handler->setAborted(false);
     Handler->cBoarderRender::BoardStreamer.clear();
     endHighlight();
-    if (flag && Model.Loaded) {
+    if (isStill && Model.Loaded) {
         updateSkeleton();
     }
 }
@@ -1751,36 +1762,37 @@ void cBoarder::updateTimeWarp(float value)
 
 INCLUDE_ASM("ai/boarder", setupBoostWarp__8cBoarderbb);
 #ifdef SKIP_ASM
-void cBoarder::setupBoostWarp(bool first, bool second)
+void cBoarder::setupBoostWarp(bool isHeld, bool isPressed)
 {
-    float limit;
-    if (first && BoostPowerBar > 0.0f) {
+    float strength;
+    if (isHeld && BoostPowerBar > 0.0f) {
         if (BoostWarp == 0.0f) {
             cReplay* replay = cAppMan::TheAppMan->Game->Replay;
             if (!replay || !replay->isPlayback()) {
-                gpBXAudio->TurboOn(this, second);
+                gpBXAudio->TurboOn(this, isPressed);
             }
-            if (second) {
-                limit = BoostPowerBar > 0.66599226f ? 0.7499248f
-                    : (BoostPowerBar > 0.33362994f ? 0.55031186f : 0.6500709f);
-                BoostPulse.RateSlide(limit, 2.1442268f);
+            if (isPressed) {
+                strength = BoostPowerBar > kBoostLevelHigh ? 0.7499248f
+                    : (BoostPowerBar > kBoostLevelMedium ? 0.55031186f : 0.6500709f);
+                BoostPulse.RateSlide(strength, 2.1442268f);
                 BoostPulseHold.set(1.0f);
             }
         }
-        if (BoostPowerBar > 0.66599226f) {
+        if (BoostPowerBar > kBoostLevelHigh) {
             BoostWarp = 1.0f;
-            limit = 0.7499248f;
-        } else if (BoostPowerBar > 0.33362994f) {
+            strength = 0.7499248f;
+        } else if (BoostPowerBar > kBoostLevelMedium) {
             BoostWarp = 0.6013535f;
-            limit = 0.55031186f;
+            strength = 0.55031186f;
         } else {
             BoostWarp = 0.2500284f;
-            limit = 0.6500709f;
+            strength = 0.6500709f;
         }
         if (!hasAllUberTricks()) {
             BoostPowerBar -= 0.0007501507f;
         }
-        if (limit <= BoostPulse.X) {
+        // The pulse holds its full strength for a moment, then it dies away.
+        if (strength <= BoostPulse.X) {
             if (BoostPulseHold.X == 1.0f) {
                 BoostPulseHold.TimeSlide(0.0f, 0.06430332f);
             } else if (BoostPulseHold.X <= 0.0f) {
@@ -1790,7 +1802,7 @@ void cBoarder::setupBoostWarp(bool first, bool second)
     } else {
         cReplay* replay = cAppMan::TheAppMan->Game->Replay;
         if (!replay || !replay->isPlayback()) {
-            if (first && second) {
+            if (isHeld && isPressed) {
                 gpBXAudio->TurboDeny(this);
             }
             if (BoostWarp > 0.0f) {
@@ -1915,7 +1927,7 @@ void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
     cRiderMetrix* tricks = &RiderMetrix;
     float value = tricks->getCurTrickPower();
     if (value > 0.0f && UberStateSec > 0.0f && !hasAllUberTricks()) {
-        BoostPowerBar = BoostPowerBar < 0.66599226f ? BoostPowerBar : 0.66599226f;
+        BoostPowerBar = BoostPowerBar < kBoostLevelHigh ? BoostPowerBar : kBoostLevelHigh;
         UberStateSec = 0.0f;
     }
     gpBXAudio->Wipeout(this, value);
@@ -2003,6 +2015,7 @@ void cBoarder::getAirTurn(t4Vector& axis, float& angle)
     other = rotation;
     t4Vector direction = !(Forward - along(Forward, up));
     t4Vector turn = forward % direction;
+    // First upright on the landing, then turned about its normal until the rider looks where they do now.
     float sine = ~turn;
     float between;
     if (sine > 0.0001f) {
@@ -2021,6 +2034,7 @@ void cBoarder::getAirTurn(t4Vector& axis, float& angle)
     }
     rotation = multiply(Rotation.invert(), rotation);
     rotation.getAngleAxis(angle, axis);
+    // The same, but landing with the other end of the board in front. An alpine board can't ride backwards.
     if (BoardKind != kBoard_Alpine) {
         float otherAngle;
         t4Vector otherAxis;

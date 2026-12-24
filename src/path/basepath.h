@@ -32,6 +32,7 @@ enum tPathEventType {
     PE_ShortcutComplete = 21,
     PE_BigJump = 22,
     PE_SmallRiver = 23,
+    PE_TrackAmbience = 24, // descriptive name: plays the ambience in the track's own sound bank
     PE_Jump = 25,
     PE_SpeedZone = 26,
     PE_Railslide = 27,
