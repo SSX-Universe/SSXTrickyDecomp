@@ -1247,7 +1247,7 @@ INCLUDE_ASM("main/game", func_00181FB0);
 
 INCLUDE_RODATA("main/game", D_00386F40);
 
-INCLUDE_RODATA("main/game", D_00386F80);
+INCLUDE_RODATA("main/game", _vt$11cGameModule);
 
 INCLUDE_ASM("main/game", __tf10cGameState);
 
