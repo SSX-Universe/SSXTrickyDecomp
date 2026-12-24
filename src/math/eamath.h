@@ -140,4 +140,8 @@ inline int rateslide(int cur, int target, int rate)
     return target;
 }
 
+// Degrees to radians (SSX 3's name, from its PSP build). SSX 3's factor is 3.141593 / 180, one bit more: the
+// constants for 80, 40 and 140 degrees only come out with this one, and not with degrees * kPi / 180 either.
+inline float deg2rad(float degrees) { return degrees * (EA::Math::kPi / 180.0f); }
+
 #endif /* MATH_EAMATH_H */

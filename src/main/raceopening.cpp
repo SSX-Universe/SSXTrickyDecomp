@@ -182,9 +182,9 @@ void cRaceOpening::chooseForRace(int rider, int course, int mode, int heat)
 {
     reset();
     Rider = rider;
-    chooseRecord(0, 9, kOpeningRules0, rider, course, mode, heat);
-    chooseRecord(1, 133, kOpeningRules1, rider, course, mode, heat);
-    chooseRecord(2, 159, kOpeningRules2, rider, course, mode, heat);
+    chooseRecord(kRaceLoadMode_Loaded, 9, kLoadedOpeningRules, rider, course, mode, heat);
+    chooseRecord(kRaceLoadMode_Course, 133, kCourseOpeningRules, rider, course, mode, heat);
+    chooseRecord(kRaceLoadMode_Gate, 159, kGateOpeningRules, rider, course, mode, heat);
 }
 #endif
 
@@ -349,55 +349,60 @@ void cRaceOpening::chooseForRoster(tRaceRoster* roster)
     int heat = roster->HeatAndCourse & 0xFFFF;
     if (cheatEntry < 0 && sameRiders < 2) {
         if (!allPresent) {
-            chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Course, roster->Mode, heat,
-                                   others, roster->Count - 1);
-            chooseRecordWithRivals(1, 133, kOpeningRules1, Rider, roster->Course, roster->Mode, heat,
-                                   others, roster->Count - 1);
-            chooseRecordWithRivals(2, 159, kOpeningRules2, Rider, roster->Course, roster->Mode, heat,
-                                   others, roster->Count - 1);
+            chooseRecordWithRivals(kRaceLoadMode_Loaded, 9, kLoadedOpeningRules, Rider, roster->Course, roster->Mode,
+                                   heat, others, roster->Count - 1);
+            chooseRecordWithRivals(kRaceLoadMode_Course, 133, kCourseOpeningRules, Rider, roster->Course, roster->Mode,
+                                   heat, others, roster->Count - 1);
+            chooseRecordWithRivals(kRaceLoadMode_Gate, 159, kGateOpeningRules, Rider, roster->Course, roster->Mode,
+                                   heat, others, roster->Count - 1);
         }
         if (players < 2) {
-            chooseRecordWithRivals(3, 63, kOpeningRules3, Rider, roster->Course, roster->Mode, heat,
+            chooseRecordWithRivals(kRaceLoadMode_Win, 63, kWinOpeningRules, Rider, roster->Course, roster->Mode, heat,
                                    others, roster->Count - 1);
-            chooseRecordWithRivals(4, 52, kOpeningRules4, Rider, roster->Course, roster->Mode, heat,
+            chooseRecordWithRivals(kRaceLoadMode_Lose, 52, kLoseOpeningRules, Rider, roster->Course, roster->Mode, heat,
                                    others, roster->Count - 1);
         }
         if (roster->Count >= 6) {
-            chooseRecordWithRivals(9, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[4], 1);
-            chooseRecordWithRivals(14, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
-                                   &others[4], 1);
+            chooseRecordWithRivals(kRaceLoadMode_PlayerVsRival4, 1, kPlayerVsRivalOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[4], 1);
+            chooseRecordWithRivals(kRaceLoadMode_RivalVsPlayer4, 133, kRivalVsPlayerOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[4], 1);
         }
         if (roster->Count >= 5) {
-            chooseRecordWithRivals(8, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[3], 1);
-            chooseRecordWithRivals(13, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
-                                   &others[3], 1);
+            chooseRecordWithRivals(kRaceLoadMode_PlayerVsRival3, 1, kPlayerVsRivalOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[3], 1);
+            chooseRecordWithRivals(kRaceLoadMode_RivalVsPlayer3, 133, kRivalVsPlayerOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[3], 1);
         }
         if (roster->Count >= 4) {
-            chooseRecordWithRivals(7, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[2], 1);
-            chooseRecordWithRivals(12, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
-                                   &others[2], 1);
+            chooseRecordWithRivals(kRaceLoadMode_PlayerVsRival2, 1, kPlayerVsRivalOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[2], 1);
+            chooseRecordWithRivals(kRaceLoadMode_RivalVsPlayer2, 133, kRivalVsPlayerOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[2], 1);
         }
         if (roster->Count >= 3) {
-            chooseRecordWithRivals(6, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[1], 1);
-            chooseRecordWithRivals(11, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
-                                   &others[1], 1);
+            chooseRecordWithRivals(kRaceLoadMode_PlayerVsRival1, 1, kPlayerVsRivalOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[1], 1);
+            chooseRecordWithRivals(kRaceLoadMode_RivalVsPlayer1, 133, kRivalVsPlayerOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[1], 1);
         }
         if (roster->Count >= 2) {
-            chooseRecordWithRivals(5, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, heat, &others[0], 1);
-            chooseRecordWithRivals(10, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, heat,
-                                   &others[0], 1);
+            chooseRecordWithRivals(kRaceLoadMode_PlayerVsRival0, 1, kPlayerVsRivalOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[0], 1);
+            chooseRecordWithRivals(kRaceLoadMode_RivalVsPlayer0, 133, kRivalVsPlayerOpeningRules, Rider, roster->Course,
+                                   roster->Mode, heat, &others[0], 1);
         }
     } else {
         for (int i = 0; i < 15; i++) {
             Records[i] = RACERECORD_NONE;
             Views[i] = RACEVIEW_NONE;
         }
-        chooseRecordWithRivals(0, 9, kOpeningRules0, RIDER_COUNT, roster->Course, roster->Mode, heat,
-                               others, roster->Count - 1);
-        chooseRecordWithRivals(1, 133, kOpeningRules1, RIDER_COUNT, roster->Course, roster->Mode, heat,
-                               others, roster->Count - 1);
-        chooseRecordWithRivals(2, 159, kOpeningRules2, RIDER_COUNT, roster->Course, roster->Mode, heat,
-                               others, roster->Count - 1);
+        chooseRecordWithRivals(kRaceLoadMode_Loaded, 9, kLoadedOpeningRules, RIDER_COUNT, roster->Course, roster->Mode,
+                               heat, others, roster->Count - 1);
+        chooseRecordWithRivals(kRaceLoadMode_Course, 133, kCourseOpeningRules, RIDER_COUNT, roster->Course,
+                               roster->Mode, heat, others, roster->Count - 1);
+        chooseRecordWithRivals(kRaceLoadMode_Gate, 159, kGateOpeningRules, RIDER_COUNT, roster->Course, roster->Mode,
+                               heat, others, roster->Count - 1);
     }
     roster->OpeningEntry = entry;
     roster->Unknown91C = 0;
@@ -502,7 +507,7 @@ INCLUDE_ASM("main/raceopening", reset__13tRaceLoadList);
 void tRaceLoadList::reset()
 {
     Modes = 0;
-    Mode = RACEMODE_NONE;
+    Mode = kRaceLoadMode_None;
 }
 #endif
 
@@ -571,7 +576,7 @@ void tRaceLoadList::setMode(int mode)
     int sounds[6];
     int frames[6];
     int count = 0;
-    Mode = static_cast<tRaceModeId>(mode);
+    Mode = static_cast<tRaceLoadModeId>(mode);
     for (int i = 0; i < 6; i++) {
         if (Choices[mode][i].Sound >= 0) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);

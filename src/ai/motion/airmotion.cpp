@@ -5,11 +5,13 @@
 #include "bx/appman.h"
 #include "main/game.h"
 #include "object/objunknown346488.h"
+#include "input/input.h"
 #include "intersect/worldboarder.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
 #include "sound/ssxSpeech.h"
+#include "input/input.h"
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotioni);
@@ -18,9 +20,9 @@ void cAirMotion::gainFocus(int previous)
 {
     AirPredictor.startLaunchIntoAir();
     cBoarder* rider = this;
-    rider->Unknown1E4 = 0x1A;
-    rider->Unknown1E8 = 0;
-    rider->Unknown1EC = 0;
+    rider->CurGrab = kIS_NoGrab;
+    rider->TweakState = 0;
+    rider->GrabHoldTicks = 0;
     gpBXAudio->Lift(rider, rider->ControlState == CS_NaturalAir);
 }
 #endif
@@ -30,8 +32,8 @@ INCLUDE_ASM("ai/motion/airmotion", loseFocus__10cAirMotioni);
 void cAirMotion::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown13C = 0;
-    rider->Unknown138 = 0.0f;
+    rider->HasTrickBoost = 0;
+    rider->TrickBoostSec = 0.0f;
 }
 #endif
 
@@ -45,9 +47,9 @@ void cAirMotion::resolve()
     if (AirPredictor.GuessLandSurface != eST_Undefined) {
         if (SurfaceType != AirPredictor.GuessLandSurface) {
             SurfaceType = AirPredictor.GuessLandSurface;
-            Unknown29C = 0x80000001;
-        } else if (Unknown29C >= 0) {
-            Unknown29C = 0;
+            SurfaceChanged = 0x80000001;
+        } else if (SurfaceChanged >= 0) {
+            SurfaceChanged = 0;
         }
     }
     tIntersectInfo info;
@@ -59,7 +61,7 @@ void cAirMotion::resolve()
     t4Vector start = base + -100.0f * up;
     t4Vector end = base + 200.0f * up;
     cWorldLine line(start, end, 0.5f, kIntPrecision_Med);
-    float depth = terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430));
+    float depth = terrainIntersect(&gCourseData, &line, &info, &GroundHint);
     if (depth >= 0.0f) {
         GroundNormal = info.Inorm;
         closing = GroundNormal * Velocity;
@@ -93,8 +95,8 @@ void cAirMotion::resolve()
     if (inAir) {
         checkRailBoardCollisions();
         checkObjectCollisions();
-        Unknown470.setSphMask(0xCF);
-        cWorldBoarder test(&Unknown470, false);
+        SphereTree.setSphMask(0xCF);
+        cWorldBoarder test(&SphereTree, false);
         float hit = terrainIntersect(&gCourseData, &test, &info, 0);
         if (hit > 0.0f) {
             t4Vector push = 1.1f * info.Inorm * hit;
@@ -133,31 +135,30 @@ void cAirMotion::resolve()
                 }
             }
         }
-        Unknown470.sphMask = 0xFFFFFFFF;
+        SphereTree.sphMask = 0xFFFFFFFF;
     } else {
         AirPredictor.land();
-        Unknown5AE0->cLandNormalControl::func_001049A0(closing);
-        // The factor is 0xBA3CBE63, one step from -0.00072 (-1 over 50 km/h in cm/s), which gives 0xBA3CBE62.
-        rumble(closing * -0.00072000007f);
+        Handler->setLandCrouch(closing);
+        rumble(closing * -0.00072000007f); // 1 at 50 km/h
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_LandBobble) {
             RiderAnim.blendOutAll();
         }
-        float first;
-        float second;
-        if (checkLanding(GroundNormal, first, second)) {
+        float turn;
+        float lean;
+        if (checkLanding(GroundNormal, turn, lean)) {
             LastLandSpeed = -closing;
             bool fakie = IsRidingFakie != Entry->IsGoofy;
-            if (EA::Math::fAbs(first) > 1.57079637f) {
+            if (EA::Math::fAbs(turn) > 1.57079637f) {
                 fakie = !fakie;
             }
-            playLandAnim(first, second, closing);
-            second = bracket(0.261799395f, EA::Math::fAbs(second), 0.87266463f);
-            if (second > 0.261799395f) {
-                Velocity *= second * -0.245418459f + 1.06425035f;
+            playLandAnim(turn, lean, closing);
+            lean = bracket(0.261799395f, EA::Math::fAbs(lean), 0.87266463f);
+            if (lean > 0.261799395f) {
+                Velocity *= lean * -0.245418459f + 1.06425035f;
             }
-            first = bracket(0.436332315f, EA::Math::fAbs(first), 1.39626336f);
-            if (first > 0.436332315f) {
-                Velocity *= first * -0.260324538f + 1.11358798f;
+            turn = bracket(0.436332315f, EA::Math::fAbs(turn), 1.39626336f);
+            if (turn > 0.436332315f) {
+                Velocity *= turn * -0.260324538f + 1.11358798f;
             }
             int tricks = RiderMetrix.Totals.NumUberTricks;
             float points = RiderMetrix.evLand(0, fakie, GroundNormal.Vector.Z < 0.7f);
@@ -166,14 +167,14 @@ void cAirMotion::resolve()
             if (RiderMetrix.Totals.NumUberTricks > tricks) {
                 setTrickScore(2.0f);
                 scheduleGoodReaction(1, 100.0f);
-                if (func_0011F430() && tricks < 6) {
+                if (hasAllUberTricks() && tricks < 6) {
                     SayUberTrick(gpBXAudio, this);
                 }
-                Unknown28 = (Unknown28 + 1) % 4;
+                NextUberTrick = (NextUberTrick + 1) % 4;
             } else if (points > levels[Entry->Rank]) {
                 scheduleGoodReaction(1, points);
             }
-            Unknown5AE0->addLanding(closing);
+            Handler->addLanding(closing);
             gpBXAudio->Land(this, points);
         } else {
             LastLandSpeed = -closing;
@@ -192,7 +193,7 @@ void cAirMotion::resolve()
 #endif
 
 #ifdef SKIP_ASM
-// As in ai/boarderrender.cpp: with the product written in place, playLandAnim keeps -1 in a saved register (96.1%).
+// As in ai/boarderrender.cpp. Needed for the match of playLandAnim.
 static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 #endif
 
@@ -203,7 +204,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
 {
     bool backwards = EA::Math::kPi / 2.0f < EA::Math::fAbs(turn);
     bool leaning = lean < -0.7853982f;
-    bool hard = fall < -2777.1052f;
+    bool hard = fall < -2777.1052f; // 100 km/h
     setMotionState(MS_Ground);
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
         cBoarder* rider = this;

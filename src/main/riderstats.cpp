@@ -286,7 +286,7 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
             }
         }
     }
-    for (int k = 0; k < 16; k++) {
+    for (int k = 0; k < kNumAbilities; k++) {
         entry->Stats[k] = EA::Math::floatToInt(entry->Stats[k]) * 255 / 100;
     }
 }
@@ -349,7 +349,7 @@ void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, t
             }
         }
     }
-    for (int k = 0; k < 16; k++) {
+    for (int k = 0; k < kNumAbilities; k++) {
         entry->Stats[k] = EA::Math::floatToInt(entry->Stats[k]) * 255 / 100;
     }
 }

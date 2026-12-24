@@ -24,6 +24,27 @@ enum tBoardKind {
     kBoard_Alpine = 2,
 };
 
+// The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX 3's words
+// (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and 14.
+// kStatAttributes makes the four stats the player sees of them.
+enum tRiderAbility {
+    kAbility_Acceleration = 0, // the pull to a surface's own speed, and less friction
+    kAbility_AirAdjust = 2, // how fast the rider shifts in the air
+    kAbility_Braking = 3, // the friction of the brake
+    kAbility_Collision = 4, // the mass and the force of a punch
+    kAbility_Edging = 5, // how hard an edge digs in
+    kAbility_GrabSpeed = 6, // how fast the hand gets to the board
+    kAbility_GateStart = 7, // the rocking in the gate and the start from it
+    kAbility_Landing = 8, // how steep a landing may be
+    kAbility_JumpPop = 9, // how high a jump goes
+    kAbility_Prewind = 10, // how fast the prewind goes
+    kAbility_Speed = 11, // less friction at high speed
+    kAbility_Spin = 12, // how fast spins and flips are
+    kAbility_BoostKeep = 13, // how slowly the boost runs out
+    kAbility_Trick = 15, // the boost a trick earns; how often a computer rider does one
+    kNumAbilities = 16
+};
+
 // An entry of the roster: 0x84 bytes at 0x27E0.
 // Descriptive name: One rider of the race as they were set up.
 class tRosterEntry {
@@ -36,7 +57,7 @@ public:
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
     // Descriptive name: the rider's sixteen abilities, 0 to 255.
-    /* 0x0E */ unsigned char Stats[0x10];
+    /* 0x0E */ unsigned char Stats[kNumAbilities];
     // Descriptive name: The rider's weight, from which getMass works out the mass.
     /* 0x1E */ unsigned char Weight;
     /* 0x1F */ char Unknown1F;
@@ -85,7 +106,7 @@ public:
     /* 0x00 */ tRiderId Rider;
     /* 0x04 */ const char* Name; // the rider's name
     /* 0x08 */ const char* Prefix;
-    /* 0x0C */ unsigned char Stats[0x10]; // averaged into the four stats (averageStats)
+    /* 0x0C */ unsigned char Stats[kNumAbilities]; // averaged into the four stats (averageStats)
     /* 0x1C */ unsigned char StatScale[4];
     /* 0x20 */ unsigned char Weight;
     /* 0x21 */ char Unknown21[3];
@@ -885,7 +906,7 @@ public:
     /* 0x00 */ int Venue; // the id cModelNameList finds the model by
     /* 0x04 */ const char* Name; // the name the venue screen shows
     /* 0x08 */ const char* CapitalName;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ int ShowoffTime; // descriptive name: the time a showoff starts with, in hundredths of a second
     /* 0x10 */ const char* ShortName; // a string read by setTitleString
     /* 0x14 */ const char* ModelFile; // the model's file name
     /* 0x18 */ int Unknown18;

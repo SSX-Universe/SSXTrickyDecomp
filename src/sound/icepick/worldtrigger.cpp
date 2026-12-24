@@ -9,7 +9,6 @@
 #include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"
 #ifdef SKIP_ASM
-// The static initialiser at the end of the file is for the header's colours.
 #include "ui/overlaycolours.h"
 #include "sound/icepick/worldtrigger.h"
 #endif
@@ -87,26 +86,23 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
                 side = zAxis % dir;
                 side = side * (1.0f / ~side);
                 up = dir % side;
-                float along =
-                    dir.Vector.X * delta.Vector.X + dir.Vector.Y * delta.Vector.Y +
-                    dir.Vector.Z * delta.Vector.Z;
-                float across =
-                    side.Vector.X * delta.Vector.X + side.Vector.Y * delta.Vector.Y +
-                    side.Vector.Z * delta.Vector.Z;
-                float above =
-                    up.Vector.X * delta.Vector.X + up.Vector.Y * delta.Vector.Y +
-                    up.Vector.Z * delta.Vector.Z;
+                float along = dir.Vector.X * delta.Vector.X + dir.Vector.Y * delta.Vector.Y +
+                              dir.Vector.Z * delta.Vector.Z;
+                float across = side.Vector.X * delta.Vector.X + side.Vector.Y * delta.Vector.Y +
+                               side.Vector.Z * delta.Vector.Z;
+                float above = up.Vector.X * delta.Vector.X + up.Vector.Y * delta.Vector.Y +
+                              up.Vector.Z * delta.Vector.Z;
                 float alongTerm =
                     ellipse->m_f3radius[0] != 0.0f
-                        ? (along * along) / (ellipse->m_f3radius[0] * ellipse->m_f3radius[0])
+                        ? along * along / (ellipse->m_f3radius[0] * ellipse->m_f3radius[0])
                         : 0.0f;
                 float acrossTerm =
                     ellipse->m_f3radius[1] != 0.0f
-                        ? (across * across) / (ellipse->m_f3radius[1] * ellipse->m_f3radius[1])
+                        ? across * across / (ellipse->m_f3radius[1] * ellipse->m_f3radius[1])
                         : 0.0f;
                 float aboveTerm =
                     ellipse->m_f3radius[2] != 0.0f
-                        ? (above * above) / (ellipse->m_f3radius[2] * ellipse->m_f3radius[2])
+                        ? above * above / (ellipse->m_f3radius[2] * ellipse->m_f3radius[2])
                         : 0.0f;
                 distance = alongTerm + acrossTerm + aboveTerm;
                 if (distance < 1.0f) {
@@ -120,21 +116,20 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
                 tAudioVolumeCone* cone = static_cast<tAudioVolumeCone*>(volumes[i]);
                 pos = instancePos + t3Vector(cone->m_f3pos[0], cone->m_f3pos[1], cone->m_f3pos[2]);
                 t3Vector dir = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
-                                               position.Vector.Z - pos.Vector.Z);
-                distance = __builtin_fabsf(~dir);
+                                        position.Vector.Z - pos.Vector.Z);
+                distance = EA::Math::fAbs(~dir);
                 if (distance < cone->m_fRadius) {
                     dir *= 1.0f / distance;
                     t3Vector axis(cone->m_f3dir[0], cone->m_f3dir[1], cone->m_f3dir[2]);
-                    float cosAngle =
-                        dir.Vector.X * axis.Vector.X + dir.Vector.Y * axis.Vector.Y +
-                        dir.Vector.Z * axis.Vector.Z;
+                    float cosAngle = dir.Vector.X * axis.Vector.X + dir.Vector.Y * axis.Vector.Y +
+                                     dir.Vector.Z * axis.Vector.Z;
                     if (cosAngle > cone->m_fcoscone) {
                         float volume = CalculateVolume(cone->m_fDecayRate, distance / cone->m_fRadius);
                         float coneAngle = EA::Math::fACos(cone->m_fcoscone);
                         float angle = EA::Math::fACos(cosAngle);
                         volume *= CalculateVolume(cone->m_fDropOff, angle / coneAngle);
                         gWorldTriggerManager->HandleTrigger(reinterpret_cast<int>(audio->Instance), i, view,
-                                                        cone->m_eTrigger, volume, true, pos);
+                                                            cone->m_eTrigger, volume, true, pos);
                     }
                 }
                 break;
@@ -143,8 +138,8 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
                 tAudioVolumeAmbient* ambient = static_cast<tAudioVolumeAmbient*>(volumes[i]);
                 pos = instancePos + t3Vector(ambient->m_f3pos[0], ambient->m_f3pos[1], ambient->m_f3pos[2]);
                 t3Vector toView = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
-                                               position.Vector.Z - pos.Vector.Z);
-                distance = __builtin_fabsf(~toView);
+                                           position.Vector.Z - pos.Vector.Z);
+                distance = EA::Math::fAbs(~toView);
                 if (distance < ambient->m_fRadius) {
                     gWorldTriggerManager->HandleTrigger(reinterpret_cast<int>(audio->Instance), i, view,
                                                         ambient->m_eTrigger, 1.0f, false, pos);

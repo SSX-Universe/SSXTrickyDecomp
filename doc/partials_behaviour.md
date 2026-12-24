@@ -40,13 +40,13 @@ places and percentages over.
 | Unit | Function | Retail | Match | Result | Checked | Remark |
 |---|---|---|---|---|---|---|
 | ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
-| ai/boarderground | `func_0012AE18__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
-| ai/boarderrender | `shapeFan__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
-| ai/boarderrender | `addParticle__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
-| ai/boarderrender | `render__18cAIUnknown3E0Part0` | 0x0012F178 | 99.28% | same | script |  |
-| ai/boarderrender | `render__21cAIUnknown3E0PartB600` | 0x0012FB40 | 99.89% | same | script |  |
-| ai/boarderrender | `update__21cAIUnknown3E0Part4B60P8cBoarder` | 0x001311B0 | 99.97% | same | script |  |
-| ai/boarderrender | `render__21cAIUnknown3E0Part4B60` | 0x00132308 | 99.80% | same | script |  |
+| ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
+| ai/boarderrender | `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
+| ai/boarderrender | `addParticle__11cSnowBurstsRC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
+| ai/boarderrender | `render__10cSnowPuffs` | 0x0012F178 | 99.28% | same | script |  |
+| ai/boarderrender | `render__12cPowderPuffs` | 0x0012FB40 | 99.89% | same | script |  |
+| ai/boarderrender | `update__14cBoardEmittersP8cBoarder` | 0x001311B0 | 99.97% | same | script |  |
+| ai/boarderrender | `render__14cBoardEmitters` | 0x00132308 | 99.80% | same | script |  |
 | object/railmannode | `render__13cMeshAnimNode` | 0x00147518 | 99.74% | same | by hand | 0x001477D4 / +2BC: which of two frame addresses stays in a register and which goes to the stack is swapped, also where they are read again; left-over registers at a virtual call (0x00147738 / +220) |
 | main/lessonman | `drawTrickMenu__FP10cLessonManP14cScreenOverlay` | 0x0014C2D0 | 99.94% | same | script | locals at other places in the frame (0x284 in ours is 0x290, 0x28C in ours is 0x284 in retail) |
 | object/rollermodifier | `stepMotion__10cRigidBodyfRC8t4VectorT2` | 0x00153C50 | 99.34% | same | script |  |
@@ -148,7 +148,7 @@ Retail's addresses, each with the kinds of difference reported there (`r8?` is a
 above say why they don't matter. The order here has no meaning: a function isn't changed because the script names another place first.
 
 <!-- written by tools/partials_check.py --list=write -->
-- `shapeFan__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff`: 0012C5A8 stores before this point differed already; 0012C754 argument f12; 0012C7D4 stores before this point differed already
+- `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff`: 0012C5A8 stores before this point differed already; 0012C754 argument f12; 0012C7D4 stores before this point differed already
 - `render__13cMeshAnimNode`: 00147738 f12?, f13?; 001477D4 stores differ; 001477FC stores differ; 00147820 argument r11, argument r8
 - `startScene__9cBxCameraP15tCamDirectorCue`: 00176978 condition; 00176A9C condition; 00176AF0 condition; 00176B20 condition
 - `drawPictures__11cHUDOverlayiffff`: 001A2E30 r5?, r8?; 001A2EC0 r8?, stores differ; 001A2F50 argument f12, argument f13, argument f14, argument r5, stores before this point differed already; 001A37B4 r5?, r8?; 001A3AF0 r8?; 001A3D84 f13?, r8?; 001A3EA0 f14?; 001A4444 r6?, r7?, r8?; 001A4534 r8?; 001A4890 argument r8

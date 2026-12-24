@@ -16,7 +16,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", isFinishWaitOver__18cFinishLineContr
 #ifdef SKIP_ASM
 int cFinishLineControl::isFinishWaitOver()
 {
-    return FinishStep > kFinishStep_Stop && Unknown0C > 240;
+    return FinishState > kFINISH_IntoStance && FinishFrames > 240;
 }
 #endif
 
@@ -24,7 +24,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", isReactionDone__18cFinishLineControl
 #ifdef SKIP_ASM
 int cFinishLineControl::isReactionDone()
 {
-    return FinishStep == kFinishStep_Done;
+    return FinishState == kFINISH_Done;
 }
 #endif
 
@@ -32,12 +32,12 @@ INCLUDE_ASM("ai/control/finishlinecontrol", gainFocus__18cFinishLineControli);
 #ifdef SKIP_ASM
 void cFinishLineControl::gainFocus(int previous)
 {
-    if (~Velocity > 277.77777f) {
-        FinishStep = kFinishStep_Brake;
+    if (~Velocity > 277.77777f) { // 10 km/h
+        FinishState = kFINISH_Brake;
     } else {
-        FinishStep = kFinishStep_Stop;
+        FinishState = kFINISH_IntoStance;
     }
-    Unknown0C = 0;
+    FinishFrames = 0;
 }
 #endif
 
@@ -45,28 +45,28 @@ INCLUDE_ASM("ai/control/finishlinecontrol", update__18cFinishLineControlRC11tCon
 #ifdef SKIP_ASM
 void cFinishLineControl::update(const tControlCmd& cmd)
 {
-    Unknown0C++;
-    bool isLate = Unknown0C > 300;
-    switch (FinishStep) {
-    case kFinishStep_Brake:
+    FinishFrames++;
+    bool isLate = FinishFrames > 300;
+    switch (FinishState) {
+    case kFINISH_Brake:
         setupCrouchBrake(0.0f, 1.0f);
-        if (isLate || EA::Math::fAbs(Brake.X) == 1.0f || ~Velocity < 277.77777f) {
+        if (isLate || EA::Math::fAbs(Brake.X) == 1.0f || ~Velocity < 277.77777f) { // 10 km/h
             setupLean(0.0f);
-            FinishStep = kFinishStep_Stop;
+            FinishState = kFINISH_IntoStance;
         }
         break;
-    case kFinishStep_Stop:
+    case kFINISH_IntoStance:
         moveCrouch(0.0f);
         setupLean(0.0f);
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
             RiderAnim.play(kAID_R_CRUISE2FINISH, 0, PLAY_FROM_START);
-            FinishStep = kFinishStep_Stand;
+            FinishState = kFINISH_Stand;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
-    case kFinishStep_Stand:
+    case kFINISH_Stand:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         if (isLate || RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
             cGameData& data = gGameData;
@@ -102,15 +102,15 @@ void cFinishLineControl::update(const tControlCmd& cmd)
             playBadReaction();
             RiderAnim.FrameRateFactor = 1.0f;
             setMotionState(MS_Static);
-            FinishStep = kFinishStep_React;
+            FinishState = kFINISH_Reaction;
         }
         break;
-    case kFinishStep_React:
+    case kFINISH_Reaction:
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
-            FinishStep = kFinishStep_Done;
+            FinishState = kFINISH_Done;
         }
         break;
-    case kFinishStep_Done:
+    case kFINISH_Done:
         break;
     }
 }
@@ -153,7 +153,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", loseFocus__17cResetWaitControli);
 void cResetWaitControl::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown448 = 1.0f;
+    rider->Opacity = 1.0f;
     rider->FadeAlpha = 0.0f;
     if (rider->ViewIndex >= 0) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, rider->ViewIndex);
@@ -165,7 +165,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", gainFocus__17cResetWaitControli);
 #ifdef SKIP_ASM
 void cResetWaitControl::gainFocus(int previous)
 {
-    cResetWaitControlState::Unknown08 = 0.0f;
+    WaitSec = 0.0f;
 }
 #endif
 
@@ -174,17 +174,17 @@ INCLUDE_ASM("ai/control/finishlinecontrol", update__17cResetWaitControlRC11tCont
 // Fades the picture out and in again around the reset.
 void cResetWaitControl::update(const tControlCmd& cmd)
 {
-    cResetWaitControlState::Unknown08 += 1.0f / 60.0f;
-    float level = (0.5f - cResetWaitControlState::Unknown08) * 2.0f;
-    Unknown448 = bracket(0.0f, level, 1.0f);
-    if (cResetWaitControlState::Unknown08 > 0.2f) {
+    WaitSec += 1.0f / 60.0f;
+    float level = (0.5f - WaitSec) * 2.0f;
+    Opacity = bracket(0.0f, level, 1.0f);
+    if (WaitSec > 0.2f) {
         if (ViewIndex >= 0) {
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayBlackFade, ViewIndex);
         }
-        float alpha = 1.0f - (0.5f - cResetWaitControlState::Unknown08) / 0.3f;
+        float alpha = 1.0f - (0.5f - WaitSec) / 0.3f;
         FadeAlpha = bracket(0.0f, alpha, 1.0f);
     }
-    if (cResetWaitControlState::Unknown08 > 0.8f) {
+    if (WaitSec > 0.8f) {
         cReplay* replay = cAppMan::TheAppMan->Game->Replay;
         if (replay && replay->isPlayback() && gReplayCameraRider == AIIndex) {
             if (gReplayCamera.isScriptPlaying() || gReplayCamera.IsWaiting) {
@@ -195,8 +195,8 @@ void cResetWaitControl::update(const tControlCmd& cmd)
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }
-        func_00118C08(Unknown10);
-        putAtPath(Unknown0C, 0);
+        chooseResetPath(ResetAhead);
+        putAtPath(ResetHeight, 0);
     }
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->AutoReplay) {
         FadeAlpha = 0.0f;

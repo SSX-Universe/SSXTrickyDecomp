@@ -423,8 +423,8 @@ public:
     // Descriptive name: counts the rider's checkpoints and says the line for one.
     void SayCheckpoint(cBoarder* rider);
     // The announcer (in sound/ssxSpeech).
-    // Descriptive name: Plays the narrator's line for the point distribution screen.
-    void SayPointDistribution(int index);
+    // Descriptive name: has the narrator say the player's rank.
+    void SayPlayerRank(int rank);
     // Descriptive name: Plays the narrator's lines for the race results screen once.
     void SayResultsScreen();
     // Descriptive name: Plays the narrator's lines for the next race screen.
@@ -435,13 +435,16 @@ public:
     void SayUnlocked();
     // Descriptive name: Sends the announcer's speech events for a player's trick, by its points and parts.
     void SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points);
-    void func_00233740(cBoarder* rider);
+    // Descriptive name: has the announcer comment a big jump of the path, path event 22.
+    void SayPathBigJump(cBoarder* rider);
     // Descriptive name: says the player's change of the ranking.
     void SayRankingChange(cBoarder* rider, int previous, int current);
     // Descriptive name: Sends the announcer's speech event for the time running out in a showoff.
     void SayTimeUp();
-    void func_00234558(cBoarder* rider, int value);
-    void func_00234610(cBoarder* rider, int value);
+    // Descriptive name: has the announcer comment the start of a shortcut, path event 19 (0) or 20 (1).
+    void SayShortcutStart(cBoarder* rider, int value);
+    // Descriptive name: has the announcer comment a shortcut that is done, path event 21.
+    void SayShortcutComplete(cBoarder* rider, int value);
     // Called by the in-game overlays with the sound system object.
     // Descriptive name: Plays the menu's select sound.
     void PlayMenuSelect();
@@ -498,19 +501,19 @@ public:
     void SayWipeout(cBoarder* rider);
     // Descriptive name: Lets one of two riders speak when one passes the other.
     void PositionChangeSpeech(cBoarder* rider, cBoarder* other);
-    // Descriptive name: Plays the sounds for the finish line.
-    void PlayFinishLine(cBoarder* rider);
-    // Descriptive name: Sends the announcer's speech event for the focused player crossing the finish line.
-    void SayFinishLine(cBoarder* rider);
+    // Descriptive name: the sound and the line for a player who is put back on the path.
+    void PlayReset(cBoarder* rider);
+    // Descriptive name: has the announcer comment that the rider is put back on the path.
+    void SayReset(cBoarder* rider);
     // Descriptive name: has the announcer comment a fast take-off for a long jump.
-    void SayBigJump(cBoarder* rider, int a2);
+    void SayBigJump(cBoarder* rider, int isNaturalAir);
     // Descriptive name: the rider's own remark on a long jump.
-    void SayJumpRemark(cBoarder* rider, int a2);
+    void SayJumpRemark(cBoarder* rider, int isNaturalAir);
     // Descriptive name: plays the menu's tick at the volume setting being changed.
     void PlayVolumeTick(int which);
-    // Descriptive name: the surface's sound for the player's landing.
-    void PlayLandingSurface(cBoarder* rider);
-    void Lift(cBoarder* rider, int a2);
+    // Descriptive name: the surface's sound of the player's take-off, as at the end of Lift.
+    void PlayLiftSound(cBoarder* rider);
+    void Lift(cBoarder* rider, int isNaturalAir);
     // Descriptive name: says the line for a boost that is refused.
     void SayTurboDeny(cBoarder* rider);
 

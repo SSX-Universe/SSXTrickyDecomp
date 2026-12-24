@@ -152,13 +152,13 @@ public:
     void InitLocale();
 
     // Descriptive name: the name of a model by its index.
-    const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
+    const char* getModelName(int index) { return getModelEntryName(&ModelNames, index); }
     // Descriptive name: how many models the list has.
-    int getNumModels() { return Unknown64.NumEntries; }
+    int getNumModels() { return ModelNames.NumEntries; }
     // Descriptive name: the index of the model with an id.
-    int findModel(int value) { return Unknown64.findId(value); }
+    int findModel(int value) { return ModelNames.findId(value); }
     // Descriptive name: the id of a model by its index.
-    int getModelId(int index) { return Unknown64.getId(index); }
+    int getModelId(int index) { return ModelNames.getId(index); }
     // Descriptive name: sets the front end.
     void setFE3D(cFE3D* value) { FE3D = value; }
     // Descriptive name: sets the race game.
@@ -204,7 +204,7 @@ public:
     /* 0x058 */ tLanguage Language;
     /* 0x05C */ cFont* TitleFont; // data/fonts/title.sfn
     /* 0x060 */ cFont* MenuFont; // data/fonts/menu.sfn
-    /* 0x064 */ cModelNameList Unknown64;
+    /* 0x064 */ cModelNameList ModelNames; // descriptive name
     /* 0x698 */ cBigFile CourseArchive; // open while the course loads
     /* 0x724 */ cGraphicsMan* GraphicsMan;
     /* 0x728 */ cPictureMan* Pictures; // of the menus and the race display

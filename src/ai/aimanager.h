@@ -30,17 +30,20 @@ public:
     // Descriptive name: starts the scripts of the present kind of event: freeride, race or showoff.
     virtual void startModeScripts();
     virtual void shutdown();
-    virtual void func_00111108(int arg1, int arg2);
+    // Descriptive name: puts the riders and the states back for a race. load gives the riders their models anew, and async loads
+    // them in the background.
+    virtual void resetRace(int load, int async);
     // Descriptive name: empties the buckets of effects and starts the race again.
     virtual void restart();
-    // Descriptive name: gives every rider his roster entry again for a new run, and sets the race up anew.
+    // Descriptive name: gives every rider their roster entry again for a new run, and sets the race up anew.
     virtual void restartRiders();
-    // Descriptive name: ranks the riders at the end of a race and keeps what each did for the results.
-    virtual void rankRiders(int arg);
+    // Descriptive name: ranks the riders at the end of a race and keeps what each did for the results. place is the
+    // place the player is to have (the debug menu gives it), or below 0 for the real one.
+    virtual void rankRiders(int place);
     // Descriptive name: starts the race by going to the state AIS_StartRace.
     virtual void startRace();
-    // Descriptive name: ends the race or the replay of one, and ranks the riders.
-    virtual void finishRace(int arg);
+    // Descriptive name: ends the race or the replay of one, and ranks the riders (place as in rankRiders).
+    virtual void finishRace(int place);
     // Descriptive name: loads the riders' models one after the other.
     void updateModelLoad();
     void forceAIState(tAIState state);
@@ -50,12 +53,14 @@ public:
     void updateEyesView();
     // Descriptive name: has the handler for the end of the race go on to what comes next.
     void endRaceGoOn();
-    void func_00113BC0();
+    // Descriptive name: leaves the results and rides the same race again.
+    void endRestartSameRace();
     // Descriptive name: leaves the results and starts the event again.
     void endRestart();
-    void func_00113BE0();
+    // Descriptive name: leaves the results for the replay.
+    void endWatchReplay();
     // Descriptive name: the player who uses the pad, or the first one.
-    cPlayer* getPlayerByPad(int arg);
+    cPlayer* getPlayerByPad(int pad);
     // Descriptive name: stops the riders' speech and drops the speech lines of a scene.
     void stopScriptSpeech();
     // Descriptive name: gives the sound system the sounds of the mode's parts.
@@ -65,18 +70,19 @@ public:
     // Descriptive name: whether a player has pressed the button to skip the scene.
     int checkSkip();
     // Descriptive name: whether a rider is steered with the pad, or in a replay whether it is the pad that controls it.
-    int isPadInUse(int arg);
+    int isPadInUse(int pad);
     // Descriptive name: ends the lesson by going to the state AIS_EndLesson.
     void endLesson();
-    // Descriptive name: whether the game mode is the lesson mode (6).
+    // Descriptive name: whether the game mode is the lesson mode.
     bool isLessonMode();
 
+    // Descriptive name (getEventTimer).
     // The declaration order is the reverse of the copies' order in retail (0x114BA8-0x114BF8).
     tAIState getAIState() { return CurrentAIState; }
     // Descriptive name: returns the name of the current state.
     const char* getAIStateName() { return AIStateName; }
     int getAITick() { return Tick; }
-    float func_00114BE0() { return Unknown08; }
+    float getEventTimer() { return EventTimer; }
     int func_00114BC8() { return NumberOfRidersAllocated - (NumberOfComputersAllocated + Unknown84); }
     int func_00114BB8() { return NumberOfRidersAllocated - Unknown84; }
     int func_00114BA8() { return NumberOfPlayersAllocated + Unknown84; }
@@ -97,24 +103,24 @@ public:
     /* 0x68 */ const char* AIStateName;
     // Descriptive name: The players' inputs, one for each player.
     /* 0x6C */ cInput* Inputs[4];
-    /* 0x7C */ int NumberOfPlayersAllocated; // a count (of Players)
-    /* 0x80 */ int NumberOfComputersAllocated; // the number of computer riders (UpdateRankingPlacement)
-    /* 0x84 */ int Unknown84; // a count too: Players holds NumberOfPlayersAllocated + Unknown84 (startReplayCamera)
-    // a count (the array at 0xC4 and the table gGameData have this many entries)
-    /* 0x88 */ int NumberOfRidersAllocated;
+    /* 0x7C */ int NumberOfPlayersAllocated;
+    /* 0x80 */ int NumberOfComputersAllocated;
+    /* 0x84 */ int Unknown84; // counts more riders in Players, behind the players (startReplayCamera); never above 0 here
+    /* 0x88 */ int NumberOfRidersAllocated; // all of them, as many as the roster has entries
     /* 0x8C */ cPlayer* Players[4];
     /* 0x9C */ cComputer* Computers[6];
-    /* 0xB4 */ void* UnknownB4[4]; // only cleared in what is decompiled
-    /* 0xC4 */ cBoarder* Boarders[6]; // the riders, NumberOfRidersAllocated of them
-    /* 0xDC */ bool UnknownDC;
-    /* 0xE0 */ bool UnknownE0;
-    /* 0xE4 */ bool UnknownE4[6];
-    /* 0xFC */ cAsyncBigFile AsyncFile0;
-    /* 0x110 */ cAsyncBigFile AsyncFile1;
-    /* 0x124 */ cAsyncBdrLoad Unknown124;
-    /* 0x4F8 */ int Unknown4F8;
-    /* 0x4FC */ int Unknown4FC;
-    /* 0x500 */ int Unknown500;
+    /* 0xB4 */ void* UnknownB4[4]; // only cleared
+    /* 0xC4 */ cBoarder* Boarders[6]; // players and computer riders, in the order of the roster
+    // Descriptive names from here on.
+    /* 0xDC */ bool IsRestart; // the same riders ride the race again (restart)
+    /* 0xE0 */ bool HasNewEntries; // the riders have new roster entries (restartRiders)
+    /* 0xE4 */ bool IsEyesViewHeld[6]; // the button for the view through the rider's eyes has been pressed
+    /* 0xFC */ cAsyncBigFile ModelArchive;
+    /* 0x110 */ cAsyncBigFile TextureArchive;
+    /* 0x124 */ cAsyncBdrLoad BoarderLoad;
+    /* 0x4F8 */ int IsLoading;
+    /* 0x4FC */ int LoadingRider; // the rider whose model loads, -1 for none, -2 to begin with the first
+    /* 0x500 */ int LoadingSlot; // the slot of BoarderLoad it uses, -1 for none
 };
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
