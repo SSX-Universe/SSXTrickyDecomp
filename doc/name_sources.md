@@ -547,6 +547,9 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | `_Unknown/tu_00228F88` (0x228F88-0x228FB0) | `sound/speechsys` (its end) | the file's copy of the inline `bxLogPrint`: each of the three files that call it has one behind its copies of `operator delete` (0x188990, 0x20C538, 0x228F88) |
 | `_Unknown/tu_0025D7F0` (0x25D7F0-0x25D948) | `intersect/worldline` (its start) | the constructor's vtable 0x3A7AA8 stands directly before the file's type names 0x3A7B00; `intersect/worldinttypes` before it ends with its type info 0x25D7B0, and nothing ends a file in between |
 | `_Unknown/tu_00261120` (0x261120-0x2611B0) | `intersect/worldsphere` (its start) | the constructor's vtable 0x3A8550 stands directly before the file's type names 0x3A85A8, and its functions are in worldsphere; the file before ends with its copy of `operator delete` 0x2610E0 |
+| 0x2B7118-0x2B7180 of `_Unknown/tu_002B7118` | `gamesock/commdriver` (its end) | copies of `cBoolStack`'s inline `pop`, destructor and `clear`. `resize` and `pop` stand a second time at 0x2B79A0 and 0x2B79F8, so they close two files. Compiled from inline functions, our object writes the four copies at retail's distances from the file's start (0x5E0, 0x638, 0x648, 0x698) |
+| 0x2B79F8-0x2B7A08 of `_Unknown/tu_002B79F8` | `gamesock/deci2copydatacommdriver` (its end) | its copy of `pop`, behind its type info 0x2B7950 and its copy of `resize` 0x2B79A0 |
+| 0x2B7180-0x2B71D0 of `_Unknown/tu_002B7118` | `gamesock/checksum` | ordinary code directly behind commdriver's last copy, so a file starts here; only it reads its table 0x348470. Its end is the older border: it may be the start of `deci2copydatacommdriver` |
 
 ## Units with a file name since 2026-12-24
 
@@ -584,3 +587,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
 | `tu_002B9FD8` | `src/video/ps2videoplayer` | descriptive | cPS2VideoPlayer, with its base class cVideoPlayer at the end |
+| `tu_002B6AE0` | `src/gamesock/commdriver` | descriptive | CCommDriver, the driver of the debug link; folder of string_, which it uses |
+| `tu_002B71D0` | `src/gamesock/deci2copydatacommdriver` | descriptive | CDeci2CopydataCommDriver |
+| `tu_002B79F8` | `src/gamesock/deci2packetlink` | descriptive | cDeci2PacketLink |
+| `tu_002B7118` | `src/gamesock/checksum` | descriptive | computeChecksum and its table, for cDeci2PacketLink |

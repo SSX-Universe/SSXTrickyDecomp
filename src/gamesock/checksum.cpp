@@ -1,36 +1,12 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_002B6AE0.h"
+#include "gamesock/deci2packetlink.h"
 // Descriptive name: SSX 3 (descriptive): kCRC16Table at 0x00441D38.
 extern unsigned short kCRC16Table[256];
 
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", pop__10cBoolStack);
-#ifdef SKIP_ASM
-void cBoolStack::pop()
-{
-    resize(Count - 1);
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_002B7118", _$_10cBoolStack);
-#ifdef SKIP_ASM
-cBoolStack::~cBoolStack()
-{
-    clear();
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_002B7118", clear__10cBoolStack);
-#ifdef SKIP_ASM
-void cBoolStack::clear()
-{
-    resize(0);
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_002B7118", computeChecksum__FPCvi);
+INCLUDE_ASM("gamesock/checksum", computeChecksum__FPCvi);
 #ifdef SKIP_ASM
 // The checksum of a packet (a 16-bit CRC by table).
 unsigned int computeChecksum(const void* data, int size)

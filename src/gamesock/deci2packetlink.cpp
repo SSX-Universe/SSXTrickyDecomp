@@ -1,11 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_002B79F8.h"
+#include "gamesock/deci2packetlink.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B79F8);
-
-INCLUDE_ASM("_Unknown/tu_002B79F8", __16cDeci2PacketLinki);
+INCLUDE_ASM("gamesock/deci2packetlink", __16cDeci2PacketLinki);
 #ifdef SKIP_ASM
 cDeci2PacketLink::cDeci2PacketLink(int size)
 {
@@ -15,7 +13,7 @@ cDeci2PacketLink::cDeci2PacketLink(int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7B10__16cDeci2PacketLinkiPviT2);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7B10__16cDeci2PacketLinkiPviT2);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7B10(int, void*, int, void*)
 {
@@ -23,14 +21,14 @@ int cDeci2PacketLink::func_002B7B10(int, void*, int, void*)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", _$_16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", _$_16cDeci2PacketLink);
 #ifdef SKIP_ASM
 cDeci2PacketLink::~cDeci2PacketLink()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", isOpen__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", isOpen__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::isOpen()
 {
@@ -38,7 +36,7 @@ int cDeci2PacketLink::isOpen()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", open__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", open__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 // 98.5%, see doc/problematic_functions.md
 int cDeci2PacketLink::open()
@@ -50,7 +48,7 @@ int cDeci2PacketLink::open()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BE0__16cDeci2PacketLinkP11CCommDriveriPv);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BE0__16cDeci2PacketLinkP11CCommDriveriPv);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7BE0(CCommDriver*, int, void*)
 {
@@ -58,7 +56,7 @@ int cDeci2PacketLink::func_002B7BE0(CCommDriver*, int, void*)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BE8__16cDeci2PacketLinkP11CCommDriverPv);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BE8__16cDeci2PacketLinkP11CCommDriverPv);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7BE8(CCommDriver*, void*)
 {
@@ -66,7 +64,7 @@ int cDeci2PacketLink::func_002B7BE8(CCommDriver*, void*)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BF0__16cDeci2PacketLinkP11CCommDriverPv);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BF0__16cDeci2PacketLinkP11CCommDriverPv);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7BF0(CCommDriver*, void*)
 {
@@ -74,14 +72,14 @@ int cDeci2PacketLink::func_002B7BF0(CCommDriver*, void*)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7BF8__Fv);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BF8__Fv);
 #ifdef SKIP_ASM
 void func_002B7BF8()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C00__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7C00__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7C00()
 {
@@ -89,7 +87,7 @@ int cDeci2PacketLink::func_002B7C00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C08__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7C08__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7C08()
 {
@@ -97,7 +95,7 @@ int cDeci2PacketLink::func_002B7C08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C28__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", func_002B7C28__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::func_002B7C28()
 {
@@ -105,7 +103,7 @@ int cDeci2PacketLink::func_002B7C28()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", setHandler__16cDeci2PacketLinkPFP11tCommPacketPc_vi);
+INCLUDE_ASM("gamesock/deci2packetlink", setHandler__16cDeci2PacketLinkPFP11tCommPacketPc_vi);
 #ifdef SKIP_ASM
 void cDeci2PacketLink::setHandler(tCommPacketHandler handler, int kind)
 {
@@ -115,7 +113,7 @@ void cDeci2PacketLink::setHandler(tCommPacketHandler handler, int kind)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi);
+INCLUDE_ASM("gamesock/deci2packetlink", sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi);
 #ifdef SKIP_ASM
 // 95.4%, see doc/problematic_functions.md
 // Sends a packet, and waits for the answer if it needs one.
@@ -137,7 +135,7 @@ int cDeci2PacketLink::sendPacket(tCommPacket* packet, const void* data, int size
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", receivePacket__16cDeci2PacketLinkP11tCommPacketPv);
+INCLUDE_ASM("gamesock/deci2packetlink", receivePacket__16cDeci2PacketLinkP11tCommPacketPv);
 #ifdef SKIP_ASM
 // Takes the packet that is waiting, and answers whether its checksum is right if it needs an answer.
 int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
@@ -161,7 +159,7 @@ int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", poll__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", poll__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 int cDeci2PacketLink::poll()
 {
@@ -173,7 +171,7 @@ int cDeci2PacketLink::poll()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", handlePacket__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", handlePacket__16cDeci2PacketLink);
 #ifdef SKIP_ASM
 // Takes a packet and calls the handler of its kind.
 int cDeci2PacketLink::handlePacket()

@@ -28,3 +28,7 @@ _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
 _Unknown/tu_002B9FD8	video/ps2videoplayer	descriptive	cPS2VideoPlayer, with its base class cVideoPlayer at the end
+_Unknown/tu_002B6AE0	gamesock/commdriver	descriptive	CCommDriver, the driver of the debug link; folder of string_, which it uses
+_Unknown/tu_002B71D0	gamesock/deci2copydatacommdriver	descriptive	CDeci2CopydataCommDriver
+_Unknown/tu_002B79F8	gamesock/deci2packetlink	descriptive	cDeci2PacketLink
+_Unknown/tu_002B7118	gamesock/checksum	descriptive	computeChecksum and its table, for cDeci2PacketLink

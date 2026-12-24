@@ -44,7 +44,7 @@ realcore/std/cmn/locale
 realcore/system/cmn/mutex2
 realcore/system/cmn/systask
 shape/cmn/unpackf
-_Unknown/tu_002B7118
+gamesock/checksum
 _Unknown/tu_002E3FE0
 realcore/file/cmn/loadpack
 realcore/system/cmn/realexit

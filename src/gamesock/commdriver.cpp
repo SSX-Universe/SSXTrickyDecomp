@@ -1,10 +1,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_002B6AE0.h"
-#include "_Unknown/tu_002B6AE0.h"
+#pragma implementation "commdriver.h"
+#include "gamesock/commdriver.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot4__11CCommDriverPii);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot4__11CCommDriverPii);
 #ifdef SKIP_ASM
 // Takes an answer for the newest slot 6 call.
 void CCommDriver::unknownSlot4(int* value, int size)
@@ -18,7 +18,7 @@ void CCommDriver::unknownSlot4(int* value, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot6__11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot6__11CCommDriver);
 #ifdef SKIP_ASM
 // Waits for an answer. Retail goes on waiting only while the time since the start (slot 7 is the clock) is over the limit
 // (slot 8), which looks like a reversed test.
@@ -36,7 +36,7 @@ bool CCommDriver::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot3__11CCommDriverPii);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot3__11CCommDriverPii);
 #ifdef SKIP_ASM
 int CCommDriver::unknownSlot3(int* data, int size)
 {
@@ -44,7 +44,7 @@ int CCommDriver::unknownSlot3(int* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot14__11CCommDriverRC7CStringT1);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot14__11CCommDriverRC7CStringT1);
 #ifdef SKIP_ASM
 // Sets a named value, in the first free place if the name is new.
 void CCommDriver::unknownSlot14(const CString& name, const CString& value)
@@ -66,7 +66,7 @@ void CCommDriver::unknownSlot14(const CString& name, const CString& value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot15__11CCommDriverRC7CString);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot15__11CCommDriverRC7CString);
 #ifdef SKIP_ASM
 // Looks like a search for the value of a name, but retail ignores the comparisons and returns the first value.
 CString* CCommDriver::unknownSlot15(const CString& name)
@@ -78,7 +78,7 @@ CString* CCommDriver::unknownSlot15(const CString& name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot13__11CCommDriveri);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot13__11CCommDriveri);
 #ifdef SKIP_ASM
 int CCommDriver::unknownSlot13(int value)
 {
@@ -97,7 +97,7 @@ int CCommDriver::unknownSlot13(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", getAnswers__11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", getAnswers__11CCommDriver);
 #ifdef SKIP_ASM
 cBoolStack* CCommDriver::getAnswers()
 {
@@ -105,7 +105,7 @@ cBoolStack* CCommDriver::getAnswers()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", getAnswered__11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", getAnswered__11CCommDriver);
 #ifdef SKIP_ASM
 cBoolStack* CCommDriver::getAnswered()
 {
@@ -113,7 +113,7 @@ cBoolStack* CCommDriver::getAnswered()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot12__11CCommDriverPi);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot12__11CCommDriverPi);
 #ifdef SKIP_ASM
 int CCommDriver::unknownSlot12(int* result)
 {
@@ -122,9 +122,9 @@ int CCommDriver::unknownSlot12(int* result)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot11__11CCommDriverPFP11CCommDriveriPv_iPvPFP11CCommDriverPv_iT2T3T2);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot11__11CCommDriverPFP11CCommDriveriPv_iPvPFP11CCommDriverPv_iT2T3T2);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot10__11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot10__11CCommDriver);
 #ifdef SKIP_ASM
 tCommHandler CCommDriver::unknownSlot10()
 {
@@ -132,9 +132,9 @@ tCommHandler CCommDriver::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot9__11CCommDriverPFiPviPv_iPv);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot9__11CCommDriverPFiPviPv_iPv);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot8__11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot8__11CCommDriver);
 #ifdef SKIP_ASM
 int CCommDriver::unknownSlot8()
 {
@@ -142,27 +142,25 @@ int CCommDriver::unknownSlot8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot1__11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", unknownSlot1__11CCommDriver);
 #ifdef SKIP_ASM
 void CCommDriver::unknownSlot1()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", _$_11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", _$_11CCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", __11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", __11CCommDriver);
 
-INCLUDE_RODATA("_Unknown/tu_002B6AE0", D_003B89A0);
+INCLUDE_RODATA("gamesock/commdriver", D_003B89A0);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", __tf11CCommDriver);
+INCLUDE_ASM("gamesock/commdriver", __tf11CCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", resize__10cBoolStacki);
-#ifdef SKIP_ASM
-void cBoolStack::resize(int count)
-{
-    Data = static_cast<bool*>(libc__realloc(Data, count * sizeof(bool)));
-    Count = count;
-    Last = Data + count - 1;
-}
-#endif
+INCLUDE_ASM("gamesock/commdriver", resize__10cBoolStacki);
+
+INCLUDE_ASM("gamesock/commdriver", pop__10cBoolStack);
+
+INCLUDE_ASM("gamesock/commdriver", _$_10cBoolStack);
+
+INCLUDE_ASM("gamesock/commdriver", clear__10cBoolStack);

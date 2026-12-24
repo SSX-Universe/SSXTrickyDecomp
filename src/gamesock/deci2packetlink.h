@@ -1,7 +1,7 @@
-#ifndef UNKNOWN_TU_002B79F8_H
-#define UNKNOWN_TU_002B79F8_H
+#ifndef GAMESOCK_DECI2PACKETLINK_H
+#define GAMESOCK_DECI2PACKETLINK_H
 
-#include "_Unknown/tu_002B71D0.h"
+#include "gamesock/deci2copydatacommdriver.h"
 
 // Descriptive name: the head of a packet; its data follows it.
 struct tCommPacket {
@@ -57,4 +57,4 @@ public:
 // Descriptive name: Works out the checksum of a packet's data from a table.
 unsigned int computeChecksum(const void* data, int size);
 
-#endif /* UNKNOWN_TU_002B79F8_H */
+#endif /* GAMESOCK_DECI2PACKETLINK_H */

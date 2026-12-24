@@ -1,10 +1,10 @@
-#ifndef UNKNOWN_TU_002B71D0_H
-#define UNKNOWN_TU_002B71D0_H
+#ifndef GAMESOCK_DECI2COPYDATACOMMDRIVER_H
+#define GAMESOCK_DECI2COPYDATACOMMDRIVER_H
 
-// Inline functions have out-of-line copies in _Unknown/tu_002B71D0 (#pragma implementation in the .cpp).
+// Inline functions have out-of-line copies in gamesock/deci2copydatacommdriver (#pragma implementation in the .cpp).
 #pragma interface
 
-#include "_Unknown/tu_002B6AE0.h"
+#include "gamesock/commdriver.h"
 
 struct tDeci2Header;
 
@@ -46,4 +46,4 @@ public:
 // Descriptive name: Whether received data is waiting.
 int isDataWaiting(); // whether a packet is waiting
 
-#endif /* UNKNOWN_TU_002B71D0_H */
+#endif /* GAMESOCK_DECI2COPYDATACOMMDRIVER_H */

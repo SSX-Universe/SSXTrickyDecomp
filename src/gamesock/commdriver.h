@@ -1,40 +1,12 @@
-#ifndef UNKNOWN_TU_002B6AE0_H
-#define UNKNOWN_TU_002B6AE0_H
+#ifndef GAMESOCK_COMMDRIVER_H
+#define GAMESOCK_COMMDRIVER_H
 
-// Inline functions have out-of-line copies in _Unknown/tu_002B6AE0 (#pragma implementation in the .cpp).
+// Inline functions have out-of-line copies in gamesock/commdriver (#pragma implementation in the .cpp).
 #pragma interface
 
 #include "gamesock_libc.h"
+#include "gamesock/boolstack.h"
 #include "gamesock/string_.h"
-
-// A stack of truth values that is resized for every value. Its name isn't known: it has that of its first function.
-// Descriptive name: A stack of truth values.
-class cBoolStack {
-public:
-    cBoolStack()
-        : Count(0),
-          Data(0)
-    {
-    }
-    ~cBoolStack();
-    // Descriptive name: Changes the number of values on the stack.
-    void resize(int count); // resizes the stack
-    // Descriptive name: Removes the last value.
-    void pop(); // removes the last value
-    // Descriptive name: Removes every value.
-    void clear(); // removes every value
-    // Descriptive names: the comm drivers have these two in line at every place that reads or adds a value.
-    bool top() { return *Last; }
-    void push(bool value)
-    {
-        resize(Count + 1);
-        *Last = value;
-    }
-
-    /* 0x0 */ int Count;
-    /* 0x4 */ bool* Data; // 4 bytes each
-    /* 0x8 */ bool* Last;
-};
 
 class CCommDriver;
 // descriptive names
@@ -98,4 +70,4 @@ public:
     /* 0x100 */ CString Unknown100[10]; // their values
 };
 
-#endif /* UNKNOWN_TU_002B6AE0_H */
+#endif /* GAMESOCK_COMMDRIVER_H */

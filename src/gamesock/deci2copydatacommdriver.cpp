@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_002B71D0.h"
-#include "_Unknown/tu_002B71D0.h"
+#pragma implementation "deci2copydatacommdriver.h"
+#include "gamesock/deci2copydatacommdriver.h"
 #include "deci2_callees.h"
 #include "snd2.h"
 #include "string.h"
@@ -55,7 +55,7 @@ template <class T> inline T* uncached(T* address)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot1__24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", unknownSlot1__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 // Opens the link.
 void CDeci2CopydataCommDriver::unknownSlot1()
@@ -72,7 +72,7 @@ void CDeci2CopydataCommDriver::unknownSlot1()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot2__24CDeci2CopydataCommDriverPCvi);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", unknownSlot2__24CDeci2CopydataCommDriverPCvi);
 #ifdef SKIP_ASM
 // Sends a data packet and waits for the answer.
 bool CDeci2CopydataCommDriver::unknownSlot2(const void* data, int size)
@@ -98,7 +98,7 @@ bool CDeci2CopydataCommDriver::unknownSlot2(const void* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot5__24CDeci2CopydataCommDriveri);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", unknownSlot5__24CDeci2CopydataCommDriveri);
 #ifdef SKIP_ASM
 // Sends a status packet.
 void CDeci2CopydataCommDriver::unknownSlot5(int value)
@@ -124,7 +124,7 @@ void CDeci2CopydataCommDriver::unknownSlot5(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot6__24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", unknownSlot6__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 // Waits for an answer, reading packets meanwhile.
 bool CDeci2CopydataCommDriver::unknownSlot6()
@@ -141,7 +141,7 @@ bool CDeci2CopydataCommDriver::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot7__24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", unknownSlot7__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 int CDeci2CopydataCommDriver::unknownSlot7()
 {
@@ -149,7 +149,7 @@ int CDeci2CopydataCommDriver::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", fillHeader__24CDeci2CopydataCommDriverP12tDeci2Headeriiiii);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", fillHeader__24CDeci2CopydataCommDriverP12tDeci2Headeriiiii);
 #ifdef SKIP_ASM
 void CDeci2CopydataCommDriver::fillHeader(tDeci2Header* header, int size, int protocol, int source, int dest, int value)
 {
@@ -162,7 +162,7 @@ void CDeci2CopydataCommDriver::fillHeader(tDeci2Header* header, int size, int pr
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet);
 #ifdef SKIP_ASM
 // See doc/problematic_functions.md: retail also reserves room for a packet on the stack.
 // Reads one packet of a fixed size into the caller's buffer. receivePacket calls it.
@@ -172,7 +172,7 @@ int CDeci2CopydataCommDriver::receivePacket(tDeci2Packet* packet)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", readPacket__24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", readPacket__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 // Reads one packet.
 int CDeci2CopydataCommDriver::readPacket()
@@ -182,7 +182,7 @@ int CDeci2CopydataCommDriver::readPacket()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", CDeci2CopyDataDriver__DeciHandler);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", CDeci2CopyDataDriver__DeciHandler);
 #ifdef SKIP_ASM
 // 90.3%, see doc/problematic_functions.md
 // Sony's Deci2 code calls this for every event of the link.
@@ -237,7 +237,7 @@ void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", isDataWaiting__Fv);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", isDataWaiting__Fv);
 #ifdef SKIP_ASM
 int isDataWaiting()
 {
@@ -245,7 +245,7 @@ int isDataWaiting()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", readData__FPvi);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", readData__FPvi);
 #ifdef SKIP_ASM
 // Takes the packet that is waiting, if any, and hands it to the driver. Returns its size.
 int readData(void* buffer, int size)
@@ -275,7 +275,7 @@ int readData(void* buffer, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7848__Fv);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", func_002B7848__Fv);
 #ifdef SKIP_ASM
 int func_002B7848()
 {
@@ -283,7 +283,7 @@ int func_002B7848()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot8__24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", unknownSlot8__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 int CDeci2CopydataCommDriver::unknownSlot8()
 {
@@ -291,17 +291,19 @@ int CDeci2CopydataCommDriver::unknownSlot8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", _$_24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", _$_24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 CDeci2CopydataCommDriver::~CDeci2CopydataCommDriver()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", __24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", __24CDeci2CopydataCommDriver);
 
-INCLUDE_RODATA("_Unknown/tu_002B71D0", _vt$24CDeci2CopydataCommDriver);
+INCLUDE_RODATA("gamesock/deci2copydatacommdriver", _vt$24CDeci2CopydataCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", __tf24CDeci2CopydataCommDriver);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", __tf24CDeci2CopydataCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B79A0);
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", func_002B79A0);
+
+INCLUDE_ASM("gamesock/deci2copydatacommdriver", func_002B79F8);
