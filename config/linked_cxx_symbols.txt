@@ -21,3 +21,4 @@ D_003A8548 = 0x003A8548;
 __ti9cSoundSys = 0x003BBC48;
 __ti13cSkelSequence = 0x0040BB48;
 __ti11cFE3DWidget = 0x0040BFA8;
+__ti9cFE3DMenu = 0x0040BE18;
