@@ -358,7 +358,7 @@ void cGroundMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cGroundMotionState* state = this;
     state->StateSize = sizeof(cGroundMotionState);
-    state->StateMarker = 0xDEADBF09;
+    state->StateMarker = kStateMarker_GroundMotion;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cGroundMotionState));
 }
 #endif

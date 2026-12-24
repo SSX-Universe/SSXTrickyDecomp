@@ -211,9 +211,9 @@ void cLensFXObjNode::placeHalos()
         halo->Quads[1].VH = static_cast<int>(TextureHeight * 0.5f);
 
         // The third rectangle turns by up to a quarter to each side.
-        float angle = -(x * 3.1415927f * 0.5f);
+        float angle = -(x * EA::Math::kPi * 0.5f);
         right = transformed(t4Vector(fCos(angle), fSin(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
-        angle += 3.1415927f / 2.0f;
+        angle += EA::Math::kPi / 2.0f;
         above = transformed(t4Vector(-fCos(angle), -fSin(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         float turnedSize = radius * (course->TurnedHaloSize + nearness * 1.2522545f);
         rightEdge = position + right * turnedSize;
@@ -292,8 +292,8 @@ void cLensFXObjNode::placeSun()
     }
 
     float sinHeading, cosHeading, sinPitch, cosPitch;
-    fSinCos(course->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
-    fSinCos(course->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);
+    fSinCos(deg2rad(course->SunHeading), &sinHeading, &cosHeading);
+    fSinCos(deg2rad(course->SunPitch), &sinPitch, &cosPitch);
     t4Vector position;
     t4Vector sunPosition;
     position = -1.0f * Views[Buffer][View].mViewMat.getOffset();
@@ -374,14 +374,14 @@ void cLensFXObjNode::placeSun()
         if (0.0f < cosine) {
             angle = EA::Math::fATan(sine / cosine);
         } else if (cosine < 0.0f) {
-            angle = EA::Math::fATan(sine / cosine) + 3.1415927f;
+            angle = EA::Math::fATan(sine / cosine) + EA::Math::kPi;
         } else if (0.0f < sine) {
-            angle = 3.1415927f / 2.0f;
+            angle = EA::Math::kPi / 2.0f;
         } else {
-            angle = -(3.1415927f / 2.0f);
+            angle = -(EA::Math::kPi / 2.0f);
         }
         if (angle < 0.0f) {
-            angle += 6.2831855f;
+            angle += 2.0f * EA::Math::kPi;
         }
         angles[i] = angle;
     }

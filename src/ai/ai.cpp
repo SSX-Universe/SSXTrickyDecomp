@@ -669,7 +669,7 @@ void cAI::writeToReplayFrame(cBxReplayFrame* data)
 {
     cAIState* state = this;
     state->StateSize = sizeof(cAIState);
-    state->StateMarker = 0xDEADBEF1;
+    state->StateMarker = kStateMarker_AI;
     data->write(reinterpret_cast<const char*>(state), sizeof(cAIState));
     data->writeSortIndices();
 }

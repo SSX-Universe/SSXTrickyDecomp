@@ -37,7 +37,7 @@ struct tSpinnerSlot {
     /* 0x00 */ int Id; // the texture, or -1
     /* 0x04 */ float ScaleX; // the size in pixels
     /* 0x08 */ float ScaleY;
-    // Descriptive names: the edges in the texture, from 0 to 1, as in tOverlayRecord.
+    // Descriptive names: the edges in the texture, from 0 to 1, as in tOverlayPicture.
     /* 0x0C */ float TexTop;
     /* 0x10 */ float TexLeft;
     /* 0x14 */ float TexRight;

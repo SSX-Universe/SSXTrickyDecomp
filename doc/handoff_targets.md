@@ -473,7 +473,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `render/ps2graphicsman` | `__12cLineBuilderRPUl` | 0x14 |
 | `render/ps2graphicsman` | `getCurrentFrameCount__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2E0__12cGraphicsMan` | 0x8 |
-| `render/ps2graphicsman` | `func_001EA2E8__12cGraphicsManP17cBoarderModelPartPf` | 0x8 |
+| `render/ps2graphicsman` | `SetMorphWeights__12cGraphicsManP17cBoarderModelPartPf` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2F8__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA300__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA358` | 0x2c |

@@ -517,7 +517,7 @@ public:
 enum tTexFlipType {
     kTexFlip_Even = 0, // after the same time each
     kTexFlip_Wait = 1, // after a random time; goes on as a flicker
-    kTexFlip_Flicker = 2, // after a sixth of a second; goes on as a wait
+    kTexFlip_Flicker = 2, // after six frames; goes on as a wait
 };
 
 // What a script asks for to make a texture flip node.
@@ -910,7 +910,7 @@ public:
     cCameraNode(const int bucket, const tCameraNodeData* params);
     virtual ~cCameraNode();
     virtual void update();
-    // Four empty functions that nothing calls.
+    // Four empty functions; no caller found.
     void func_001493E0() {}
     void func_001493D8() {}
     void func_001493D0() {}

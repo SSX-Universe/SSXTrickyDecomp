@@ -903,22 +903,22 @@ void cBxCamera::updateScript()
             case 0x1C:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
                                      current.Time,
-                                     director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 0, 0);
+                                     director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 0, 0);
                 break;
             case kCue_BlendValues:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
                                      current.Time,
-                                     director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 1, 0);
+                                     director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 1, 0);
                 break;
             case kCue_BlendValuesLongWay:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
                                      current.Time,
-                                     director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 1, 1);
+                                     director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 1, 1);
                 break;
             case kCue_Path:
                 if (moved || (index == 0 && time == 0.0f)) {
-                    startPath(director.Data->Cues[index].Name, director.Data->Cues[index].Unknown18,
-                                  director.Data->Cues[index].Unknown14);
+                    startPath(director.Data->Cues[index].Name, director.Data->Cues[index].Speed,
+                                  director.Data->Cues[index].EaseMode);
                     return;
                 }
                 break;
@@ -929,7 +929,7 @@ void cBxCamera::updateScript()
                 setMode(kCameraMode_ChaseFar);
                 break;
             case kCue_RandomScript:
-                if (BXrand() % 100 < fabsf(director.Data->Cues[index].Unknown1C)) {
+                if (BXrand() % 100 < fabsf(director.Data->Cues[index].Chance)) {
                     setScript(director.Data->Cues[index].Name);
                     updateScript();
                     return;
@@ -1003,7 +1003,7 @@ void cBxCamera::updateScript()
                 gpBXAudio->StartPreraceAmbience();
                 break;
             case 0x16:
-                Unknown424 = director.Data->Cues[index].Unknown1C;
+                Unknown424 = director.Data->Cues[index].Chance;
                 Unknown420 = true;
                 break;
             case kCue_Fade:
@@ -1013,7 +1013,7 @@ void cBxCamera::updateScript()
                 break;
             case kCue_Narrate:
                 if (!IsNarratorPlaying(gpBXAudio)) {
-                    PlayNarratorLines(gpBXAudio, director.Data->Cues[index].Unknown28);
+                    PlayNarratorLines(gpBXAudio, director.Data->Cues[index].Number);
                 }
                 break;
             case kCue_StopNarrator:
@@ -1033,7 +1033,7 @@ void cBxCamera::updateScript()
                 break;
             case kCue_ScriptByNumber: {
                 char name[32];
-                sprintf(name, "CameraScript_%d", director.Data->Cues[index].Unknown28);
+                sprintf(name, "CameraScript_%d", director.Data->Cues[index].Number);
                 restartScript(name);
                 break;
             }

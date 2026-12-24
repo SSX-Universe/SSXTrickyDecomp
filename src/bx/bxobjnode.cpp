@@ -109,7 +109,7 @@ void cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxTypeObjNodeState* state = this;
     state->StateSize = sizeof(cBxTypeObjNodeState);
-    state->StateMarker = 0xDEADBEFC;
+    state->StateMarker = kStateMarker_BxTypeObjNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBxTypeObjNodeState));
 }
 #endif
@@ -121,7 +121,7 @@ void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
     cBxTypeObjNode::writeToReplayFrame(data);
     cBxSortObjNodeState* state = this;
     state->StateSize = sizeof(cBxSortObjNodeState);
-    state->StateMarker = 0xDEADBEFB;
+    state->StateMarker = kStateMarker_BxSortObjNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBxSortObjNodeState));
 }
 #endif

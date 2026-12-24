@@ -87,7 +87,7 @@ INCLUDE_ASM("ai/control/spincontrol", writeToReplayFrame__18cNaturalAirControlP1
 void cNaturalAirControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cNaturalAirControlState& state = *this;
-    state.StateMarker = 0xDEADBF0F;
+    state.StateMarker = kStateMarker_NaturalAirControl;
     state.StateSize = sizeof(cNaturalAirControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cNaturalAirControlState));
 }
@@ -573,7 +573,7 @@ INCLUDE_ASM("ai/control/spincontrol", writeToReplayFrame__12cSpinControlP14cBxRe
 void cSpinControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cSpinControlState& state = *this;
-    state.StateMarker = 0xDEADBF19;
+    state.StateMarker = kStateMarker_SpinControl;
     state.StateSize = sizeof(cSpinControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cSpinControlState));
 }

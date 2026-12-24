@@ -664,7 +664,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", writeToReplayFrame__14cWipeOutMotionP14cB
 void cWipeOutMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cWipeoutMotionState& state = *this;
-    state.StateMarker = 0xDEADBF24;
+    state.StateMarker = kStateMarker_WipeOutMotion;
     state.StateSize = sizeof(cWipeoutMotionState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cWipeoutMotionState));
     Body.writeToReplayFrame(frame);
@@ -738,7 +738,7 @@ void cWipeOutRecoverMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cWipeOutRecoverMotionState* state = this;
     state->StateSize = sizeof(cWipeOutRecoverMotionState);
-    state->StateMarker = 0xDEADBF25;
+    state->StateMarker = kStateMarker_WipeOutRecoverMotion;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cWipeOutRecoverMotionState));
 }
 #endif

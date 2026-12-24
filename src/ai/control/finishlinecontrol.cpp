@@ -126,7 +126,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", writeToReplayFrame__18cFinishLineCon
 void cFinishLineControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cFinishLineControlState& state = *this;
-    state.StateMarker = 0xDEADBF0A;
+    state.StateMarker = kStateMarker_FinishLineControl;
     state.StateSize = sizeof(cFinishLineControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cFinishLineControlState));
 }
@@ -209,7 +209,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", writeToReplayFrame__17cResetWaitCont
 void cResetWaitControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cResetWaitControlState& state = *this;
-    state.StateMarker = 0xDEADBF0B;
+    state.StateMarker = kStateMarker_ResetWaitControl;
     state.StateSize = sizeof(cResetWaitControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cResetWaitControlState));
 }

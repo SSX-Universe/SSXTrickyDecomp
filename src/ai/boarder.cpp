@@ -400,7 +400,7 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *this;
     state.StateSize = kStateSize;
-    state.StateMarker = 0xDEADBEF8;
+    state.StateMarker = kStateMarker_Boarder;
     data->write(reinterpret_cast<const char*>(&state), kStateSize);
     int version[2];
     version[0] = 1;

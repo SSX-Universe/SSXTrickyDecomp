@@ -1105,7 +1105,7 @@ void cBoarderSequence::writeToReplayFrame(cBxReplayFrame* data)
     cSkelSequence::writeToReplayFrame(data);
     cBoarderSequenceState* state = this;
     state->StateSize = sizeof(cBoarderSequenceState);
-    state->StateMarker = 0xDEADBEF7;
+    state->StateMarker = kStateMarker_BoarderSequence;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBoarderSequenceState));
     for (; i < Count; i++) {
         anim = Animations[i]->AnimIndex;

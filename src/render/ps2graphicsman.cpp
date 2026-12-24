@@ -2271,6 +2271,17 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
 
 INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC9tBxVertexi);
 #ifdef SKIP_ASM
+// Descriptive name: the line from the vertex before vertex to vertex itself, for ClipLineSegment.
+#define SET_LINE_SEGMENT(ends, points, codes, previous, previousCode, vertex, point, code) \
+    { \
+        points[0] = previous; \
+        ends[0] = (vertex)[-1]; \
+        codes[0] = previousCode; \
+        points[1] = point; \
+        ends[1] = *(vertex); \
+        codes[1] = code; \
+    }
+
 // Draws a line strip through the vertices' positions, clipped to the bounds ScreenMin to ScreenMax: a segment inside
 // continues the open strip, one entering or leaving is clipped, and one crossing the bounds with both ends outside is
 // drawn as a strip of its own.
@@ -2293,12 +2304,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertices
                 tBxVertex ends[2];
                 t4Vector points[2];
                 int codes[2];
-                points[0] = previous;
-                ends[0] = vertices[-1];
-                codes[0] = previousCode;
-                points[1] = point;
-                ends[1] = *vertices;
-                codes[1] = code;
+                SET_LINE_SEGMENT(ends, points, codes, previous, previousCode, vertices, point, code);
                 ClipLineSegment(ends, points, codes);
                 builder.BeginStrip(ends[0], points[0]);
                 builder.AddVertex(*vertices, point);
@@ -2309,24 +2315,14 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertices
             tBxVertex ends[2];
             t4Vector points[2];
             int codes[2];
-            points[0] = previous;
-            ends[0] = vertices[-1];
-            codes[0] = previousCode;
-            points[1] = point;
-            ends[1] = *vertices;
-            codes[1] = code;
+            SET_LINE_SEGMENT(ends, points, codes, previous, previousCode, vertices, point, code);
             ClipLineSegment(ends, points, codes);
             builder.AddVertex(ends[1], points[1]);
         } else if ((previousCode & code) == 0) {
             tBxVertex ends[2];
             t4Vector points[2];
             int codes[2];
-            points[0] = previous;
-            ends[0] = vertices[-1];
-            codes[0] = previousCode;
-            points[1] = point;
-            ends[1] = *vertices;
-            codes[1] = code;
+            SET_LINE_SEGMENT(ends, points, codes, previous, previousCode, vertices, point, code);
             if (ClipLineSegment(ends, points, codes)) {
                 builder.BeginStrip(ends[0], points[0]);
                 builder.AddVertex(ends[1], points[1]);
@@ -4409,7 +4405,7 @@ INCLUDE_ASM("render/ps2graphicsman", getCurrentFrameCount__12cGraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA2E0__12cGraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2E8__12cGraphicsManP17cBoarderModelPartPf);
+INCLUDE_ASM("render/ps2graphicsman", SetMorphWeights__12cGraphicsManP17cBoarderModelPartPf);
 
 INCLUDE_ASM("render/ps2graphicsman", SetShinyBoarder__12cGraphicsManb);
 

@@ -61,12 +61,12 @@ enum tCamActorKind {
 struct tCamDirectorCue {
     /* 0x00 */ char Name[16];
     /* 0x10 */ int Type;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
+    /* 0x14 */ int EaseMode; // a tCamEase
+    /* 0x18 */ float Speed;  // along the path of a kCue_Path
+    /* 0x1C */ float Chance; // of a kCue_RandomScript, in percent
     /* 0x20 */ float Start; // in seconds from the start of the script
     /* 0x24 */ float End;
-    /* 0x28 */ int Unknown28;
+    /* 0x28 */ int Number;  // of the lines to say or of the script
 };
 
 // A camera script (descriptive name).
