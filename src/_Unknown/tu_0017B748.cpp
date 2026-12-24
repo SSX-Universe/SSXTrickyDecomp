@@ -10,7 +10,7 @@
 #include "sound/bxaudio.h"
 #include "_Unknown/tu_00201B50.h"
 #include "camera/camera.h"
-#include "render/lightman.h"
+#include "render/lightmangeneric.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
 #include "render/ps2drawstate_inline.h"

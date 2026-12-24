@@ -10,6 +10,7 @@
 #include "math/matrix.h"
 #include "object/objunknown346488.h"
 #include "render/ps2bezierman.h"
+#include "render/lightmangeneric.h"
 #include "render/ps2graphicsman.h"
 #include "main/gamedata.h"
 

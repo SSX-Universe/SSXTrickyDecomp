@@ -5,7 +5,7 @@
 #include "stricmp.h"
 #ifdef SKIP_ASM
 #include "object/counternode.h"
-#include "render/lightman.h"
+#include "render/ps2lightman.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
