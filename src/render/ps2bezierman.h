@@ -117,10 +117,10 @@ public:
     // Descriptive name: Adds a projective texture to the queue for the patches.
     virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index);
-    // Unnamed: allocates the patch pool and clears the lists (Init).
+    // Descriptive name: allocates the patch pool and clears the lists (Init).
     // Descriptive name: Allocates the patch pool and clears the patch lists.
     void InitPatchPool();
-    // Unnamed: frees the patch pool.
+    // Descriptive name: frees the patch pool.
     // Descriptive name: Frees the patch pool.
     void PurgePatchPool();
     // Descriptive name: Allocates and fills the bezier tables.

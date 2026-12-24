@@ -1,69 +1,70 @@
 #include "common.h"
 #include "eekernel.h"
 #include "render/ps2intc.h"
+#include "eeregs.h"
 #ifdef SKIP_ASM
 #include "eeasm.h"
 
-#define VIF1_STAT (*reinterpret_cast<int*>(0x10003C00))
-#define VIF1_FBRST (*reinterpret_cast<volatile int*>(0x10003C10))
+// VIF1_STAT, read as a plain value: with the volatile one of eeregs.h it doesn't match.
+#define VIF1_STATUS (*reinterpret_cast<int*>(0x10003C00))
 
 // One register of the save and the restore below, through $2.
 #define SAVE_FPR(n, offset) "mfc1 $2, $f" #n "\nnop\nsd $2, " #offset "(%0)\n"
 #define LOAD_FPR(n, offset) "ld $2, " #offset "(%0)\nmtc1 $2, $f" #n "\n"
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_001C08A8__8cPS2IntC);
+INCLUDE_ASM("render/bxps2intc", addHandlers__8cPS2IntC);
 #ifdef SKIP_ASM
 // Installs the VIF1 interrupt handler.
-void cPS2IntC::func_001C08A8()
+void cPS2IntC::addHandlers()
 {
-    DisableIntc(5);
-    IntcHandlerId = AddIntcHandler(5, vif1IntcHandler, 0);
-    EnableIntc(5);
+    DisableIntc(INTC_VIF1);
+    IntcHandlerId = AddIntcHandler(INTC_VIF1, vif1IntcHandler, 0);
+    EnableIntc(INTC_VIF1);
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_001C08F0__8cPS2IntC);
+INCLUDE_ASM("render/bxps2intc", removeHandlers__8cPS2IntC);
 #ifdef SKIP_ASM
 // Removes it.
-void cPS2IntC::func_001C08F0()
+void cPS2IntC::removeHandlers()
 {
-    DisableIntc(5);
-    RemoveIntcHandler(5, IntcHandlerId);
+    DisableIntc(INTC_VIF1);
+    RemoveIntcHandler(INTC_VIF1, IntcHandlerId);
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_001C0920__8cPS2IntC);
+INCLUDE_ASM("render/bxps2intc", init__8cPS2IntC);
 #ifdef SKIP_ASM
-void cPS2IntC::func_001C0920()
+void cPS2IntC::init()
 {
     IntcHandlerId = -1;
     Unknown08 = -1;
     Unknown04 = -1;
-    func_001C08A8();
-    func_001C0990();
+    addHandlers();
+    resetCounters();
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_001C0958__8cPS2IntC);
+INCLUDE_ASM("render/bxps2intc", purge__8cPS2IntC);
 #ifdef SKIP_ASM
-void cPS2IntC::func_001C0958()
+void cPS2IntC::purge()
 {
-    func_001C08F0();
+    removeHandlers();
     Unknown04 = -1;
     IntcHandlerId = -1;
     Unknown08 = -1;
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_001C0990__8cPS2IntC);
+INCLUDE_ASM("render/bxps2intc", resetCounters__8cPS2IntC);
 #ifdef SKIP_ASM
 // Clears the counters.
-void cPS2IntC::func_001C0990()
+void cPS2IntC::resetCounters()
 {
     for (int i = 0; i < 3; i++) {
-        Unknown0C[i].Unknown0 = 0;
-        Unknown0C[i].Unknown4 = 0;
+        Counters[i].Unknown0 = 0;
+        Counters[i].Unknown4 = 0;
     }
 }
 #endif
@@ -179,10 +180,10 @@ int vif1IntcHandler(int cause)
     unsigned long fpRegisters[32];
     saveRegisters(fpRegisters);
     cPS2IntC* intc = &gPS2IntC;
-    if (VIF1_STAT & 0x400) {
-        VIF1_FBRST = 8;
+    if (VIF1_STATUS & VIF1_STALLED) {
+        *VIF1_FBRST = 8; // go on
     }
-    intc->Unknown0C[0].Unknown0++;
+    intc->Counters[0].Unknown0++;
     restoreRegisters(fpRegisters);
     EE_SYNC();
     EE_EI();

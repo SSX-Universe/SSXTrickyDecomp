@@ -10,21 +10,20 @@
 #include "math/vector.h"
 #include "render/bxshadow.h"
 
+// Descriptive name.
+#define FLOAT_MAX 3.40282347e+38f
 
-// The bones and the corners of the board that the shadow has to cover.
 // Descriptive name: The bones a player's shadow has to cover.
 static const int kShadowBones[6] = { 4, 8, 12, 15, 18, 0 };
 // Descriptive name: The corners of the board a player's shadow has to cover.
 static const int kShadowBoardCorners[4] = { 0, 1, 2, 3 };
 
-// The operators below are SSX 3's (t3vect's in the PSP build); retail has them in line here.
 static inline bool operator==(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z;
 }
 
-// Descriptive name: the dot product, which retail has in line here on a temporary. In place, the one function that uses
-// it drops from a match to 98.2%.
+// Descriptive name.
 static inline float dot(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
@@ -40,7 +39,7 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
 {
     mObjUp = !up;
     mProjNorm = !lightDir;
-    // The plane is moved along the normal by a distance that is always 0 (as in the PSP build of SSX 3).
+    // The plane is moved along the normal by a distance that is always 0.
     mProjPos = pos - mProjNorm * 0.0f;
     mProjD = dot(-mProjNorm, mProjPos);
     if (mObjUp == mProjNorm || mObjUp == -mProjNorm) {
@@ -72,12 +71,12 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mProjMat.Rows[1].w() = -trans.y();
     mProjMat.Rows[2].w() = -trans.z();
 
-    float minX = 3.40282347e+38f;
-    float minY = 3.40282347e+38f;
-    float minZ = 3.40282347e+38f;
-    float maxX = -3.40282347e+38f;
-    float maxY = -3.40282347e+38f;
-    float maxZ = -3.40282347e+38f;
+    float minX = FLOAT_MAX;
+    float minY = FLOAT_MAX;
+    float minZ = FLOAT_MAX;
+    float maxX = -FLOAT_MAX;
+    float maxY = -FLOAT_MAX;
+    float maxZ = -FLOAT_MAX;
     t4Vector p;
     int i;
     for (i = 0; i < 6; i++) {
@@ -212,11 +211,11 @@ cPlayerShadow::cPlayerShadow()
 {
     mLockTexture = -1;
     if (gGameData.Roster.Count == 1) {
-        mShadowTexWidth = 0x100;
-        mShadowTexHeight = 0x100;
+        mShadowTexWidth = 256;
+        mShadowTexHeight = 256;
     } else {
-        mShadowTexWidth = 0x80;
-        mShadowTexHeight = 0x80;
+        mShadowTexWidth = 128;
+        mShadowTexHeight = 128;
     }
 }
 #endif

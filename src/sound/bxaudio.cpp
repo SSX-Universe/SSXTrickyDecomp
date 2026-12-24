@@ -30,6 +30,7 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "sound/ssxSpeech.h"
+#include "util/loadstep.h"
 #endif
 
 // The volume controls' scale factors (unnamed).
@@ -970,11 +971,13 @@ void cBXAudio::InGameLoad()
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
     }
+    markLoadStep("InGameLoadStart");
     FileParser levels(kpAudioConfigFilename, 0x10);
     ReadVolumeScaling(&levels, "IGLEVELSCALING", track);
     i = 5; // retail sets it before these calls
     MenuSoundHandle = -1;
     ClearBankUse();
+    markLoadStep("InGameLoadA");
     while (i >= 0) {
         RiderSoundHandles[i] = -1;
         i--;
@@ -984,8 +987,10 @@ void cBXAudio::InGameLoad()
                          GetCurrAppliedVolumePtr(keVolumeControl_Character), -1);
     SPEECH_LoadConfig(SPEECH_CHARACTER, "ANIM");
     ASYNCSYS_Init(0, 0);
+    markLoadStep("InGameLoadB");
     SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "NARR",
                          GetCurrAppliedVolumePtr(keVolumeControl_PA), 2);
+    markLoadStep("InGameLoadC");
     switch (gGameData.Roster.Course) {
     case kVenueGaribaldi:
     case kVenueSnowdream:
@@ -1004,9 +1009,12 @@ void cBXAudio::InGameLoad()
         break;
     }
     LoadBoardPrograms();
+    markLoadStep("InGameLoadD");
     SetSectionSongs(track);
+    markLoadStep("InGameLoadE");
     cAppMan::TheAppMan->Game->DebugMenu->SoundMenu.setupSongs();
 
+    markLoadStep("InGameLoadF");
     char path[0x80];
     NumBankNames = 0;
     FileParser banks(kpSoundBankConfigFilename, 0x10);
@@ -1068,6 +1076,7 @@ void cBXAudio::InGameLoad()
     CROWD_Init(kpCrowdConfigFilename, track, GetNumViews(), 3);
     LoadAmbienceNames(kpChantConfigFilename);
     LoadNarratorBreakpoints(track);
+    markLoadStep("InGameLoadG");
 }
 #endif
 
