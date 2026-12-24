@@ -179,11 +179,6 @@ cCourseResolveUnknown D_00337CE8;
 INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$loadCourse__21cCourseResolveUnknowni);
 
 INCLUDE_ASM("util/courseresolve", _$_21cCourseResolveUnknown);
-#ifdef SKIP_ASM
-cCourseResolveUnknown::~cCourseResolveUnknown()
-{
-}
-#endif
 
 INCLUDE_RODATA("util/courseresolve", D_00388350);
 

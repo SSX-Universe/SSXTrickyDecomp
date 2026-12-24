@@ -37,7 +37,7 @@ public:
             Slots[i] = -1;
         }
     }
-    ~cCourseResolveUnknown();
+    ~cCourseResolveUnknown() {}
     // Descriptive name: empties every resolver and forgets the loaded models.
     void init();
     // Descriptive name: frees every loaded model, the last one first.

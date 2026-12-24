@@ -112,19 +112,19 @@ public:
 class cLoadLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
+    virtual void OnLoseState(cAI& ai) {}
     virtual void OnUpdate(cAI& ai);
 };
 class cPreLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
+    virtual void OnLoseState(cAI& ai) {}
     virtual void OnUpdate(cAI& ai);
 };
 class cRestartLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
+    virtual void OnLoseState(cAI& ai) {}
     virtual void OnUpdate(cAI& ai);
 };
 class cSelectLessonHandler : public cAIStateHandler {
