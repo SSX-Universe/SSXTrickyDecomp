@@ -6,9 +6,8 @@
 #include "camera/camera.h"
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
+#include "object/objunknown346488.h"
 #include "object/railmannode.h"
-
-extern cBxCache D_003464B0;
 
 // Descriptive name.
 static inline int getMin(const int& a, const int& b)
@@ -91,7 +90,7 @@ INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 #ifdef SKIP_ASM
 void cAIWorld::update()
 {
-    D_003464B0.ageHits();
+    gCourseData.FwdDiffCache.ageHits();
     int i;
     for (i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
         cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->updateGridCell();
