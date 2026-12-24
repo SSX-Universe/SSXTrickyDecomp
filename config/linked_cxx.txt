@@ -161,7 +161,6 @@ path/pathempty4
 path/pathempty5
 path/pathempty6
 render/recordempty
-sound/icepick/icepick_init
 intersect/rider_init
 ai/aggressionmanager
 path/aipath
@@ -315,3 +314,5 @@ util/bxps2memcard
 fe/fe3danim
 fe/fe3dstatevideo
 intersect/intersect
+sound/ssxSpeech
+sound/streamsys

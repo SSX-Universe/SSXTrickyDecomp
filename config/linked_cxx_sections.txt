@@ -1112,7 +1112,6 @@ sound/fespeech =__ti23cLessonWaitControlState 0x0040AC28
 sound/fespeech =__ti23cNaturalAirControlState 0x0040AC48
 sound/fespeech =__ti26cWipeOutRecoverMotionState 0x0040AC08
 sound/fespeech =__ti27cGateAnticipateControlState 0x0040AB68
-sound/icepick/icepick_init .bss 0x003D2AF8
 sound/icepick/worldsound .bss 0x003D2B48
 sound/icepick/worldsound =__ti11cGameModule 0x003BBB58
 sound/icepick/worldsound =__ti11cLoadModule 0x003BBB60
@@ -1146,6 +1145,15 @@ sound/speechsys =__ti13cBoarderCache 0x003BBB70
 sound/speechsys =__ti13cSoundManager 0x003BBB50
 sound/speechsys =__ti14cCourseResolve 0x0040ADA8
 sound/speechsys =__ti18SphereTreeBufCache 0x003BBB48
+sound/ssxSpeech .bss 0x003D2C08
+sound/ssxSpeech =__ti11cGameModule 0x003BBB58
+sound/ssxSpeech =__ti11cLoadModule 0x003BBB60
+sound/ssxSpeech =__ti13cSoundManager 0x003BBB50
+sound/ssxSpeech =__ti15cAIStateHandler 0x003BBB38
+sound/streamsys =__ti10cStreamSys 0x0040BC28
+sound/streamsys =__ti11cGameModule 0x003BBB58
+sound/streamsys =__ti11cLoadModule 0x003BBB60
+sound/streamsys =__ti13cSoundManager 0x003BBB50
 ui/uidef .bss 0x003D3650
 ui/uidef =__ti10cFE3DGroup 0x0040BF98
 ui/uidef =__ti10cFE3DThing 0x0040BF88

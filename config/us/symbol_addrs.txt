@@ -8326,6 +8326,7 @@ func_00235398__FP8cBXAudioP8cBoarderi = 0x00235398; //type:func
 SayBadReaction__FP8cBXAudioP8cBoarder = 0x00235468; //type:func descriptive
 _vt$10cStreamSys = 0x003A0598;
 kPointDistributionBits = 0x003A2750; // descriptive
+jtbl_003A2CB0 = 0x003A2CB0;
 kLineChances = 0x003A3528; // descriptive
 kTrickRemarkPoints = 0x003A38E8; // descriptive
 kBoarderSphereMasses = 0x003A3F68; // descriptive
