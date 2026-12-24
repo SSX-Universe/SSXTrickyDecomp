@@ -18,9 +18,9 @@ extern tSleeper gSleepers[256];
 
 // Descriptive name: The main thread's id.
 extern int gMainThreadId;   // the main thread's id
-extern int D_003BBA48;   // the lock of gSleepers
+int D_003BBA48 = 0;   // the lock of gSleepers
 // Descriptive name: The stack of the last thread that ended, until it is freed.
-extern void* gEndedThreadStack; // the stack of the last thread that ended, until func_002CEE88 frees it
+void* gEndedThreadStack = 0; // the stack of the last thread that ended, until func_002CEE88 frees it
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
