@@ -1,12 +1,20 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "stdio.h"
+// In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations.
+#include "bx/appman.h"
+#ifdef SKIP_ASM
+#include "object/objunknown346488.h"
+#include "main/memcard.h"
+#endif
 #include "render/bxps2tex.h"
 #include "ui/hudoverlay.h"
 
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/player.h"
+#include "camera/camera.h"
+#include "sound/bxaudio.h"
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "math/eamath.h"
@@ -14,7 +22,6 @@
 #include "render/font.h"
 #include "render/ps2graphicsman.h"
 #include "replay/replay.h"
-#include "sound/bxaudio.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlayrecord.h"
 #include "ui/replayoverlay.h"
