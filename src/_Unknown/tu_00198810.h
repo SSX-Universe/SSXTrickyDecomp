@@ -37,10 +37,8 @@ struct tAnimTexFlipData : tAnimObjectData {
 
 // render/lightman's functions for a model's lights. Column i of the first matrix is light i's direction, and the last
 // row of the second, which has their colours, is the ambient colour.
-void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
-                   const t4Vector* colour2);
-void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
+// Descriptive name: turns the lights' directions into a model's space.
+void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 
 // Animating course objects. The state precedes the controller in each replay constructor.
 class cAnimObjectNodeState : public cReplayRecordHeader {
@@ -77,12 +75,15 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void signal(int signal, float arg);
     virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
-    void func_00198FC0();
+    // Descriptive name: moves the bounds to where the object is.
+    void updateBounds();
     void func_00199030();
     virtual void loseFocus();
     virtual void cacheFrame();
-    virtual void func_00199320(const t4Matrix* transform, int flag);
-    t4Matrix* func_001998D0(int index);
+    // Descriptive name: draws the instance with the matrices of its animated meshes.
+    virtual void drawInstance(const t4Matrix* transform, int flag);
+    // Descriptive name: returns the matrix of an animated mesh.
+    t4Matrix* getFrameMatrix(int index);
     void func_00199CC8(const t4Vector& center, const t3Vector& value);
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual tAnimObjectBounds* getBounds();
@@ -95,8 +96,10 @@ public:
     // Descriptive name: Returns the number of frames.
     virtual int getFrameCount() { return FrameCount; }
     // Whether the instance is in view.
-    bool func_0019AA18();
-    void func_0019AAB0(); // makes the frames of the meshes that have an animation
+    // Descriptive name: whether the instance is in view.
+    bool isInView();
+    // Descriptive name: makes the frames of the meshes that have an animation.
+    void createFrames(); // makes the frames of the meshes that have an animation
     virtual void func_0013B760(); // makes the bounds
 
     /* 0x5C */ int FrameCount;
@@ -157,7 +160,8 @@ public:
     virtual ~cAnimTexFlipNode() {}
     virtual void update();
     virtual void render();
-    virtual void func_00199320(const t4Matrix* transform, int flag);
+    // Descriptive name: draws the instance with the matrices of its animated meshes.
+    virtual void drawInstance(const t4Matrix* transform, int flag);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x80 */ cTexFlip Flip;

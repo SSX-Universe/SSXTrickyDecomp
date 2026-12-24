@@ -4,10 +4,12 @@
 
 #ifdef SKIP_ASM
 #include "snd_internal.h"
-extern unsigned int D_0035A710[9];           // the bit masks by count (SSX 3's bitmask)
-extern float D_0035A738[64];                 // the reflection coefficient values (coeff_table)
-extern unsigned char D_0035A838[2][256];     // the code for the next 8 bits, by table (index_table)
-extern DECODETABLEENTRY D_0035AA38[29];      // the codes (decode_table)
+namespace Snd {
+extern unsigned int bitmask[9];           // the bit masks by count
+extern float coeff_table[64];             // the reflection coefficient values
+extern unsigned char index_table[2][256]; // the code for the next 8 bits, by table
+extern DECODETABLEENTRY decode_table[29]; // the codes
+}
 
 #endif
 
@@ -16,7 +18,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", getbits__3SndPQ23Snd15UTALKSTATE_CODAi
 // Reads count bits.
 unsigned int Snd::getbits(UTALKSTATE_CODA* state, int count)
 {
-    unsigned int result = state->shiftreg & D_0035A710[count];
+    unsigned int result = state->shiftreg & bitmask[count];
 
     state->shiftreg >>= count;
     state->bitcount -= count;
@@ -59,11 +61,11 @@ void Snd::readsamples(UTALKSTATE_CODA* state, int voiced, float* sample)
         decode_state = 0;
         index = 0;
         do {
-            code = D_0035A838[decode_state][state->shiftreg & 0xFF];
-            decode_state = D_0035AA38[code].next;
-            discardbits(state, D_0035AA38[code].bits);
+            code = index_table[decode_state][state->shiftreg & 0xFF];
+            decode_state = decode_table[code].next;
+            discardbits(state, decode_table[code].bits);
             if (code >= 4) {
-                sample[index] = D_0035AA38[code].value;
+                sample[index] = decode_table[code].value;
                 index += 2;
             } else if (code >= 2) {
                 run = getbits(state, 6) + 7;
@@ -213,13 +215,13 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
     int base;
 
     lar = getbits(state, 6);
-    delta[0] = (D_0035A738[lar] - state->coeff[0]) * 0.25f;
+    delta[0] = (coeff_table[lar] - state->coeff[0]) * 0.25f;
     voiced = lar < state->voicing_threshold;
     for (j = 1; j < 4; j++) {
-        delta[j] = (D_0035A738[getbits(state, 6)] - state->coeff[j]) * 0.25f;
+        delta[j] = (coeff_table[getbits(state, 6)] - state->coeff[j]) * 0.25f;
     }
     for (j = 4; j < 12; j++) {
-        delta[j] = (D_0035A738[getbits(state, 5) + 16] - state->coeff[j]) * 0.25f;
+        delta[j] = (coeff_table[getbits(state, 5) + 16] - state->coeff[j]) * 0.25f;
     }
     for (i = 0; i < 4; i++) {
         offset = (i + 2) * 108 - getbits(state, 8);
@@ -248,7 +250,7 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
         }
     }
 
-    func_002DECAC(state->history, &state->data[108], sizeof(state->history));
+    SNDI_memcpy(state->history, &state->data[108], sizeof(state->history));
 
     for (j = 0; j < 12; j++) {
         state->coeff[j] += delta[j];
@@ -272,9 +274,10 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The bit masks by count (SSX 3's bitmask).
-unsigned int D_0035A710[9] = { 0x0, 0x1, 0x3, 0x7, 0xF, 0x1F, 0x3F, 0x7F, 0xFF };
+namespace Snd {
+unsigned int bitmask[9] = { 0x0, 0x1, 0x3, 0x7, 0xF, 0x1F, 0x3F, 0x7F, 0xFF };
 // The reflection coefficient values (SSX 3's coeff_table).
-float D_0035A738[64] = {
+float coeff_table[64] = {
     0.0f, -0.996776f, -0.990327f, -0.983879f,
     -0.977431f, -0.970982f, -0.964534f, -0.958085f,
     -0.951637f, -0.930754f, -0.90496f, -0.879167f,
@@ -293,7 +296,7 @@ float D_0035A738[64] = {
     0.977431f, 0.983879f, 0.990327f, 0.996776f
 };
 // The code for the next 8 bits, by table (SSX 3's index_table).
-unsigned char D_0035A838[2][256] = {
+unsigned char index_table[2][256] = {
     {
         4, 6, 5, 9, 4, 6, 5, 13, 4, 6, 5, 10, 4, 6, 5, 17,
         4, 6, 5, 9, 4, 6, 5, 14, 4, 6, 5, 10, 4, 6, 5, 21,
@@ -332,7 +335,7 @@ unsigned char D_0035A838[2][256] = {
     }
 };
 // The codes (SSX 3's decode_table).
-DECODETABLEENTRY D_0035AA38[29] = {
+DECODETABLEENTRY decode_table[29] = {
     { 1, 8, 0.0f },
     { 1, 7, 0.0f },
     { 0, 8, 0.0f },
@@ -363,3 +366,4 @@ DECODETABLEENTRY D_0035AA38[29] = {
     { 1, 7, -6.0f },
     { 1, 7, 6.0f }
 };
+}

@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-struct tAIUnknownEntry;
-struct tAIUnknownTableSlot;
+struct tRosterEntry;
+struct tPlayerSlot;
 
 // How one rider gets on with another. Size 0x10.
 struct tAggressionRelation {
@@ -27,9 +27,9 @@ public:
     int func_00167E20(int rider);
     int func_00167E60(int rider);
     // Descriptive name: fills in how each rider of the roster gets on with the others.
-    void setupRoster(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots);
-    void func_00168028(int count, tAIUnknownEntry* entries);
-    void func_00168180(int count, tAIUnknownEntry* entries);
+    void setupRoster(int count, tRosterEntry* entries, tPlayerSlot* slots);
+    void func_00168028(int count, tRosterEntry* entries);
+    void func_00168180(int count, tRosterEntry* entries);
 
     /* 0x000 */ tAggressionRelation Relations[12][12]; // by rider, then by the other rider (descriptive name)
 };

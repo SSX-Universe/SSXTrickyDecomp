@@ -5,7 +5,7 @@
 #include "ui/uidef.h"
 #include "math/vector.h"
 
-class cAIUnknownView;
+class cRenderView;
 class cCameraNode;
 struct tInstanceRecord;
 
@@ -49,10 +49,10 @@ public:
 class cFE3DAnim : public cFE3DThing {
 public:
     cFE3DAnim()
-        : Unknown0A0(0.0f),
-          Unknown0A4(0.0f),
+        : Progress(0.0f),
+          Duration(0.0f),
           Unknown0A8(0.0f),
-          Unknown0AC(0)
+          Target(0)
     {
     }
     virtual ~cFE3DAnim() {}
@@ -61,18 +61,21 @@ public:
     // Descriptive name: Works out the progress per frame from the duration.
     void updateStep();
     // Descriptive name: Stores the animation's duration.
-    void setDuration(float value) { Unknown0A4 = value; }
+    void setDuration(float value) { Duration = value; }
     // Descriptive name: Returns how far the animation is.
-    float getProgress() { return Unknown0A0; }
+    float getProgress() { return Progress; }
     // Descriptive name: Stores how far the animation is.
-    void setProgress(float value) { Unknown0A0 = value; }
+    void setProgress(float value) { Progress = value; }
     // Descriptive name: Stores the thing that the animation moves.
-    void setTarget(cFE3DThing* value) { Unknown0AC = value; }
+    void setTarget(cFE3DThing* value) { Target = value; }
 
-    /* 0xA0 */ float Unknown0A0;
-    /* 0xA4 */ float Unknown0A4;
+    // Descriptive name: How far the animation has got.
+    /* 0xA0 */ float Progress;
+    // Descriptive name: How long the animation takes.
+    /* 0xA4 */ float Duration;
     /* 0xA8 */ float Unknown0A8;
-    /* 0xAC */ cFE3DThing* Unknown0AC; // the thing the animation moves; the animation itself when 0
+    // Descriptive name: The thing the animation moves.
+    /* 0xAC */ cFE3DThing* Target; // the thing the animation moves; the animation itself when 0
 };
 
 // Turns its target between two rotations. Size 0xD0.
@@ -128,26 +131,29 @@ public:
     virtual ~cFE3DCamera() { destroyListNode(); }
     virtual void render(int value);
     // Descriptive name: Returns the field of view.
-    float getFieldOfView() { return Unknown0A0; }
+    float getFieldOfView() { return FieldOfView; }
 
     // Descriptive name: Collects the course's patch groups in view and draws them.
-    void drawWorld(const cAIUnknownView* view);
+    void drawWorld(const cRenderView* view);
     // Descriptive name: Sets the field of view.
-    void setFieldOfView(float value) { Unknown0A0 = value; }
+    void setFieldOfView(float value) { FieldOfView = value; }
     // Descriptive name: Returns the distance of the near plane.
-    float getNearPlane() { return Unknown0A4; }
+    float getNearPlane() { return NearPlane; }
     // Descriptive name: Sets the distance of the near plane.
-    void setNearPlane(float value) { Unknown0A4 = value; }
+    void setNearPlane(float value) { NearPlane = value; }
     // Descriptive name: Returns the distance of the far plane.
-    float getFarPlane() { return Unknown0A8; }
+    float getFarPlane() { return FarPlane; }
     // Descriptive name: Sets the distance of the far plane.
-    void setFarPlane(float value) { Unknown0A8 = value; }
+    void setFarPlane(float value) { FarPlane = value; }
     // Descriptive name: Whether the camera has finished moving; the plain camera always has.
     virtual int isFinished() { return 1; }
 
-    /* 0xA0 */ float Unknown0A0; // field of view (a quarter of pi at first)
-    /* 0xA4 */ float Unknown0A4; // near plane (20.0)
-    /* 0xA8 */ float Unknown0A8; // far plane (20000.0)
+    // Descriptive name: The field of view, in radians.
+    /* 0xA0 */ float FieldOfView; // field of view (a quarter of pi at first)
+    // Descriptive name: The distance of the near plane.
+    /* 0xA4 */ float NearPlane; // near plane (20.0)
+    // Descriptive name: The distance of the far plane.
+    /* 0xA8 */ float FarPlane; // far plane (20000.0)
 };
 
 // A camera that plays a script. Size 0xC0.
@@ -159,18 +165,20 @@ public:
     virtual void render(int value);
     virtual void update();
     // Descriptive name: Returns the index of the current camera script.
-    int getScript() { return Unknown0B4; }
+    int getScript() { return Script; }
 
     // Descriptive name: Makes the camera script run 100 times faster, so it ends at once.
     void rushScript();
     // Descriptive name: Starts the camera script with the index, unless it is the current one.
     void startScript(int index);
     // Descriptive name: Whether the camera has finished moving; the plain camera always has.
-    virtual int isFinished() { return Unknown0B8; }
+    virtual int isFinished() { return Finished; }
 
     /* 0xB0 */ cCameraNode* Unknown0B0;
-    /* 0xB4 */ int Unknown0B4;
-    /* 0xB8 */ int Unknown0B8;
+    // Descriptive name: The number of the camera script.
+    /* 0xB4 */ int Script;
+    // Descriptive name: Whether the script has ended.
+    /* 0xB8 */ int Finished;
 };
 
 // A camera that holds a scripted camera (at 0xC0) and forwards to the one it is using. Size 0x190.
@@ -187,9 +195,12 @@ public:
     void func_0026B760(char index);
     void func_0026B8A8(char index);
     void func_0026B9F0(char index);
-    void func_0026BB38(int flag);
-    void func_0026BCB8(int flag);
-    int func_0026BE38(int value);
+    // Descriptive name: moves the camera for the choice of a board, or back.
+    void moveForBoard(int flag);
+    // Descriptive name: moves the camera for the choice of an outfit, or back.
+    void moveForBody(int flag);
+    // Descriptive name: moves the camera to one of the front end's places.
+    int goToPlace(int value);
     void func_0026C090(char index);
     void func_0026C1A8(char index);
     void func_0026C2C0(char index); // doesn't read it, but its caller passes one

@@ -68,7 +68,7 @@ void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args)
     if (gCallbacks.setRule == 0) {
         return;
     }
-    func_002BB750(key, &dat);
+    iSPCH_GetDatID(key, &dat);
     n = rec->extra;
     sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[which] * 4);
     rules = eventRules(rec);
@@ -109,7 +109,7 @@ int iSPCH_GetRuleSettings(EventKey* key, UnkEventRec* rec, int* args, unsigned c
     int n;
     RuleEntry* rules;
 
-    func_002BB750(key, &dat);
+    iSPCH_GetDatID(key, &dat);
     n = rec->extra;
     rules = eventRules(rec);
     for (parm = 1; parm < 21; parm++) {

@@ -8,14 +8,15 @@
 #include "gamesock/string_.h"
 
 // A stack of truth values that is resized for every value. Its name isn't known: it has that of its first function.
-class cUnknown2B70C0 {
+// Descriptive name: A stack of truth values.
+class cBoolStack {
 public:
-    cUnknown2B70C0()
+    cBoolStack()
         : Count(0),
           Data(0)
     {
     }
-    ~cUnknown2B70C0();
+    ~cBoolStack();
     // Descriptive name: Changes the number of values on the stack.
     void resize(int count); // resizes the stack
     // Descriptive name: Removes the last value.
@@ -79,12 +80,12 @@ public:
     virtual void unknownSlot14(const CString& name, const CString& value);
     virtual CString* unknownSlot15(const CString& name);
     // Descriptive name: Returns the stack of answers.
-    cUnknown2B70C0* getAnswers();
+    cBoolStack* getAnswers();
     // Descriptive name: Returns the stack that tells which answers have come.
-    cUnknown2B70C0* getAnswered();
+    cBoolStack* getAnswered();
 
-    /* 0x00 */ cUnknown2B70C0 Unknown00; // whether the answer has come, for each slot 6 call under way
-    /* 0x0C */ cUnknown2B70C0 Unknown0C; // the answers
+    /* 0x00 */ cBoolStack Unknown00; // whether the answer has come, for each slot 6 call under way
+    /* 0x0C */ cBoolStack Unknown0C; // the answers
     /* 0x18 */ tCommHandler Unknown18;
     /* 0x1C */ void* Unknown1C;
     /* 0x20 */ tCommStart Unknown20;

@@ -95,7 +95,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     case 8:
         if (mAllocLocation == keSoundMemLocation_Dynamic) {
             mpMainMemData = data;
-            mMainMemDataSize = func_002CD9B0(data);
+            mMainMemDataSize = MEM_size(data);
         }
         mBankStatus = USED;
         break;

@@ -17,7 +17,8 @@ struct tSjisTrailRange {
 extern tSjisRange kSjisAsciiRanges[];     // digits, upper case, lower case (kSjisAsciiRanges in SSX 3)
 // Descriptive name: SSX 3 (descriptive): kSjisPunctuation at 0x00445950.
 extern unsigned short kSjisPunctuation[]; // the punctuation, in ASCII order from the space (kSjisPunctuation)
-extern tSjisTrailRange D_00345EE0[]; // digits, upper case, lower case
+// Descriptive name: SSX 3 (descriptive): kSjisTrailRanges at 0x004A3890.
+extern tSjisTrailRange kSjisTrailRanges[]; // digits, upper case, lower case
 // Descriptive name: SSX 3 (descriptive): kSJISPunctuationToAscii at 0x00445998.
 extern unsigned char kSJISPunctuationToAscii[];  // the full-width punctuation, from trail byte 0x40 (kSJISPunctuationToAscii)
 
@@ -125,7 +126,7 @@ unsigned char shiftJISToAscii(int character)
         } else if ((unsigned char)(trail + 0x7F) < 26) {
             i = 2;
         }
-        return D_00345EE0[i].ascii + (trail - D_00345EE0[i].first);
+        return kSjisTrailRanges[i].ascii + (trail - kSjisTrailRanges[i].first);
     }
     return 0;
 }
@@ -149,7 +150,7 @@ unsigned short kSjisPunctuation[36] = {
     0x8150, 0x0000, 0x0000, 0x0000
 };
 // The same the other way round (SSX 3's trail ranges).
-tSjisTrailRange D_00345EE0[4] = { { 0x4F, 0x30 }, { 0x60, 0x41 }, { 0x81, 0x61 }, { 0x00, 0x00 } };
+tSjisTrailRange kSjisTrailRanges[4] = { { 0x4F, 0x30 }, { 0x60, 0x41 }, { 0x81, 0x61 }, { 0x00, 0x00 } };
 // The full-width punctuation, from trail byte 0x40 (kSJISPunctuationToAscii).
 unsigned char kSJISPunctuationToAscii[88] = {
     0x20, 0x00, 0x00, 0x2C, 0x2E, 0x00, 0x3A, 0x3B, 0x3F, 0x21, 0x00, 0x00,

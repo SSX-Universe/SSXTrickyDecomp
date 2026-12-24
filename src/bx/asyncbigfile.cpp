@@ -338,7 +338,7 @@ char* cAsyncBigFile::getFile(int index, int flags)
             data = new ("ABigFileUnpack", flags) char[size];
             REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
         } else {
-            size = func_002CD9B0(gBigFileRequests[index].Data);
+            size = MEM_size(gBigFileRequests[index].Data);
             data = new ("ABigFileUnpack", flags) char[size];
             MEM_copy(data, gBigFileRequests[index].Data, size);
         }
@@ -361,7 +361,7 @@ char* cAsyncBigFile::takeFile(int index, int flags, const char* name)
         data = new (name, flags) char[size];
         REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
     } else {
-        size = func_002CD9B0(gBigFileRequests[index].Data);
+        size = MEM_size(gBigFileRequests[index].Data);
         data = new (name, flags) char[size];
         MEM_copy(data, gBigFileRequests[index].Data, size);
     }
@@ -378,7 +378,7 @@ int cAsyncBigFile::getFileSize(int index)
 {
     int size = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
     if (size == 0) {
-        size = func_002CD9B0(gBigFileRequests[index].Data);
+        size = MEM_size(gBigFileRequests[index].Data);
     }
     return size;
 }
@@ -392,7 +392,7 @@ void cAsyncBigFile::readFile(int index, void* dest)
     if (REAL__unpacksize_wrapper_(gBigFileRequests[index].Data)) {
         REAL__unpack_wrapper_(gBigFileRequests[index].Data, dest);
     } else {
-        MEM_copy(dest, gBigFileRequests[index].Data, func_002CD9B0(gBigFileRequests[index].Data));
+        MEM_copy(dest, gBigFileRequests[index].Data, MEM_size(gBigFileRequests[index].Data));
     }
     REAL__MEM_free(gBigFileRequests[index].Data);
     gBigFileRequests[index].Data = 0;

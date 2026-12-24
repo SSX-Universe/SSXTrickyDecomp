@@ -7,34 +7,35 @@
 
 // A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
 // its first function; no name for it is known. Its functions are out of line in the asm of bx/.
-class cUnknown195FF0 {
+// Descriptive name: A text broken into lines for its box.
+class cTextBlock {
 public:
-    cUnknown195FF0();
-    // Descriptive name: no symbol is known for it. cFE3DWText::func_002B4E60 has it inlined three times: retail stores
+    cTextBlock();
+    // Descriptive name: no symbol is known for it. cFE3DWText::setAlign has it inlined three times: retail stores
     // both members through this+0x12C, the embedded object's address, instead of offsets from the widget.
     void setLineFlags(int first, int second)
     {
-        Unknown20 = first;
-        Unknown24 = second;
+        Centred = first;
+        RightAligned = second;
     }
-    ~cUnknown195FF0() {}
+    ~cTextBlock() {}
     // Descriptive name: sets the two flags setAlign sets. Every caller passes true. Written in place, or through
-    // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores Unknown24 first.
+    // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores RightAligned first.
     void setCentred(bool centred)
     {
-        Unknown24 = !centred;
-        Unknown20 = centred;
+        RightAligned = !centred;
+        Centred = centred;
     }
-    // Descriptive name. draw centres each line if Unknown20 is set and aligns it right if Unknown24 is.
-    // Retail stores 0 and then 1 to Unknown20 (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
+    // Descriptive name. draw centres each line if Centred is set and aligns it right if RightAligned is.
+    // Retail stores 0 and then 1 to Centred (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
     void setAlign(int align)
     {
-        Unknown20 = 0;
-        Unknown24 = 0;
+        Centred = 0;
+        RightAligned = 0;
         if (align == 1) {
-            Unknown20 = 1;
+            Centred = 1;
         } else if (align == 2) {
-            Unknown24 = 1;
+            RightAligned = 1;
         }
     }
     // Descriptive name. Inlined where the overlays set it (renderFront of cHiScoreRecordOverlay and of
@@ -68,7 +69,7 @@ public:
     void setLineHeight(float value);
     // Descriptive name: returns the height of a line. Inlined in cFE3DWText::func_002B4CC8: retail reads the member through the
     // object's address.
-    float getLineHeight() { return Unknown14; }
+    float getLineHeight() { return LineHeight; }
     // Descriptive name: Sets the scale of the text.
     void setScale(float scale, float height);
     // Descriptive name: Splits the text into lines that fit the rectangle.
@@ -78,16 +79,26 @@ public:
     // Descriptive name: Returns the height of all lines.
     int getHeight();
 
-    /* 0x00 */ cFont* Unknown00;
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ float Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ bool Unknown20;
-    /* 0x24 */ bool Unknown24;
+    // Descriptive name: The font of the text.
+    /* 0x00 */ cFont* Font;
+    // Descriptive name: The left edge of the box.
+    /* 0x04 */ float X;
+    // Descriptive name: The top edge of the box.
+    /* 0x08 */ float Y;
+    // Descriptive name: The width of the box.
+    /* 0x0C */ float Width;
+    // Descriptive name: The height of the box.
+    /* 0x10 */ float Height;
+    // Descriptive name: The height of a line.
+    /* 0x14 */ float LineHeight;
+    // Descriptive name: The scale of the text.
+    /* 0x18 */ float TextScale;
+    // Descriptive name: The first line that is drawn.
+    /* 0x1C */ int FirstLine;
+    // Descriptive name: Whether the lines are centred.
+    /* 0x20 */ bool Centred;
+    // Descriptive name: Whether the lines end at the right edge.
+    /* 0x24 */ bool RightAligned;
     // Descriptive name: How far every line but the first starts to the right.
     /* 0x28 */ float LineIndent; // how far every line but the first starts to the right
     // Descriptive name: Where the first line was drawn.
@@ -109,7 +120,7 @@ public:
     /* 0x270 */ unsigned short SplitText[0x400]; // the string, split into lines
     // Descriptive name: The text as it was given.
     /* 0xA70 */ unsigned short Text[0x400]; // the string
-    // Size 0x1470: draw reads a word per line here, and in func_001D3A88__12cSaveOverlay the next local
+    // Size 0x1470: draw reads a word per line here, and in drawCardWarning__12cSaveOverlay the next local
     // after an object at sp+0 is at sp+0x1470.
     // Descriptive name: The width of each line.
     /* 0x1270 */ int LineWidths[0x80]; // the width of each line

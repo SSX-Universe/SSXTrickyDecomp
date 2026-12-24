@@ -130,7 +130,8 @@ public:
     void PurgeTables();
     // Descriptive name: Fills a table with t cubed, t squared, t and 1 for each step.
     void FillBasisTable(float*& table);
-    void func_001DA5C8(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
+    // Descriptive name: draws a second pass over the patches that the queued boxes fall on.
+    void drawQueued(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
 
     /* 0x004 */ char Unknown04[0xC];
     /* 0x010 */ float mNearLODcm;

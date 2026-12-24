@@ -35,14 +35,14 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP11cCourseData);
 #ifdef SKIP_ASM
 // Adds the patches of the terrain groups in view to the patch manager, each edge with a level of detail that falls
 // with the distance of its two corners from the camera.
-void renderPatches(cObjUnknown346488* obj)
+void renderPatches(cCourseData* obj)
 {
     unsigned char levels[4] = {4, 4, 6, 8};
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool skip = false;
     float nearLevel = 3.0f;
     float farLevel = 1.0f;
@@ -66,9 +66,9 @@ void renderPatches(cObjUnknown346488* obj)
                           camera.Vector.Z * view.Rows[3].Vector.Z + camera.Vector.W * view.Rows[3].Vector.W);
     camera.Vector.W = farLevel;
 
-    graphics->func_001E9068();
-    if (D_0032DE8C != 3) {
-        skip = D_0032DE8C != 5;
+    graphics->clearPatches();
+    if (gGameData.Roster.Mode != 3) {
+        skip = gGameData.Roster.Mode != 5;
     }
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
@@ -141,14 +141,14 @@ void renderPatches(cObjUnknown346488* obj)
                 tPatchCacheRef cache;
                 cache.Index = patch->m_sTextures[0];
                 cache.Second = patch->m_sTextures[1];
-                graphics->func_001E9008(patch, lod, &cache, clipped);
+                graphics->addPatch(patch, lod, &cache, clipped);
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP11cCourseData);
 
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
 

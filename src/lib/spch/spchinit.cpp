@@ -69,9 +69,9 @@ void func_002BAED0(void)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BAEE8);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_InitReparmCallback);
 #ifdef SKIP_ASM
-void func_002BAEE8(int callback)
+void SPCH_InitReparmCallback(int callback)
 {
     if (gSPCH_Initialized == SN114LIB_INIT_MAGIC) {
         gCallbacks.reparm = reinterpret_cast<int (*)(int, int*)>(callback);
@@ -79,9 +79,9 @@ void func_002BAEE8(int callback)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BAF10);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_InitEventRuleCallback);
 #ifdef SKIP_ASM
-void func_002BAF10(int callback)
+void SPCH_InitEventRuleCallback(int callback)
 {
     if (gSPCH_Initialized == SN114LIB_INIT_MAGIC) {
         gCallbacks.eventRule = reinterpret_cast<int (*)(int)>(callback);
@@ -99,15 +99,15 @@ int SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
     gGameNum = gameSeed;
     gDataRate = sampleDataRate;
     gSPCH_AddEvent = SPCH_AddEventV;
-    func_002BE8C8(gameSeed);
+    iSPCH_InitRandom(gameSeed);
     iSPCH_InitSentenceChoice();
-    func_002BE208(0);
+    SPCH_SetPreLoadTicks(0);
     for (int i = 7; i >= 0; i--) {
         gFilterSetting[i] = 0;
     }
     iSPCH_InitEventDat();
     iSPCH_InitInGame();
-    func_002BB060();
+    iSPCH_InitBanks();
     iSPCH_InitEventQueue();
     gSPCH_Initialized = SN114LIB_INIT_MAGIC;
     return 1;
@@ -121,7 +121,7 @@ void SPCH_Deinit(void)
     if (gSPCH_Initialized == SN114LIB_INIT_MAGIC) {
         gSPCH_Initialized = 0;
         func_002BAED0();
-        func_002BB078();
+        iSPCH_DisposeBanks();
         iSPCH_InitEventDat();
     }
 }

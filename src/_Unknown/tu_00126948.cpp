@@ -7,13 +7,13 @@ INCLUDE_ASM("_Unknown/tu_00126948", setupLean__8cBoarderf);
 // SSX 3's cRider::setupLean: leans towards value, less below full speed and slower in deep snow.
 void cBoarder::setupLean(float value)
 {
-    if (Unknown130 == 0.0f) {
+    if (BoostWarp == 0.0f) {
         value = bracket(-0.90518558f, value, 0.90518558f);
     }
     float fullSpeed = 1138.2727f;
-    if (Unknown420 != 2) {
+    if (BoardKind != 2) {
         fullSpeed = 1119.0095f;
-        if (Unknown420 == 0) {
+        if (BoardKind == 0) {
             fullSpeed = 1134.9739f;
         }
     }
@@ -45,8 +45,8 @@ void cBoarder::setupCrouchBrake(float first, float second)
 {
     if (first > 0.0f && Brake.X != 0.0f) {
         Brake.RateSlide(0.0f, 5.0353317f);
-    } else if (second != 0.0f && Unknown208.X > 0.0f) {
-        Unknown208.RateSlide(0.0f, 5.0024881f);
+    } else if (second != 0.0f && Crouch.X > 0.0f) {
+        Crouch.RateSlide(0.0f, 5.0024881f);
     } else {
         moveCrouch(first);
         moveBrake(second);
@@ -61,9 +61,9 @@ void cBoarder::moveCrouch(float value)
     if (value > 0.0f && Brake.X != 0.0f) {
         value = 0.0f;
     }
-    float distance = EA::Math::fAbs(value - Unknown208.X);
+    float distance = EA::Math::fAbs(value - Crouch.X);
     float rate = distance < 0.1f ? 0.1f : distance;
-    Unknown208.RateSlide(value, rate * 5.0024881f);
+    Crouch.RateSlide(value, rate * 5.0024881f);
 }
 #endif
 
@@ -71,13 +71,13 @@ INCLUDE_ASM("_Unknown/tu_00126948", moveBrake__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::moveBrake(float value)
 {
-    if (Unknown130 == 0.0f && Unknown428 != CS_FinishLine) {
+    if (BoostWarp == 0.0f && ControlState != CS_FinishLine) {
         value = bracket(-1.0f, value, 1.0f);
     }
     float target = value;
     float lean = Lean.X;
     float leanTarget = Lean.Z;
-    if (target != 0.0f && Unknown208.X > 0.0f) {
+    if (target != 0.0f && Crouch.X > 0.0f) {
         target = 0.0f;
     }
     if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
@@ -101,9 +101,9 @@ INCLUDE_ASM("_Unknown/tu_00126948", leavePrewind__8cBoarder);
 void cBoarder::leavePrewind()
 {
     func_0012BEE0();
-    switch (Unknown46C0.getCurrentAnimID(0)) {
+    switch (RiderAnim.getCurrentAnimID(0)) {
     case 0x218:
-        Unknown1F0.set(1.0f - Unknown208.X);
+        Unknown1F0.set(1.0f - Crouch.X);
         // fall through
     case 0x260:
     case 0x261: {
@@ -116,13 +116,13 @@ void cBoarder::leavePrewind()
         break;
     }
     default: {
-        float amount = (Unknown464->Unknown0E[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
+        float amount = (Entry->Stats[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
         float turn = amount * Unknown220.X;
         float flip = amount * (2.0f / 3.0f) * Unknown22C.X;
-        if (Unknown420 == 2) {
+        if (BoardKind == 2) {
             turn *= 2.0f / 3.0f;
         }
-        if (Unknown1B4 != 0) {
+        if (IsRidingFakie != 0) {
             flip = -flip;
         }
         cSpinControlState& spin = *Unknown5AE0;

@@ -50,23 +50,30 @@ public:
     void func_001C0250(int value) { Unknown0C = value; }
     // Descriptive name: Hides every overlay.
     void hideAll();
-    bool func_001A77A8();
-    bool func_001A77F8();
+    // Descriptive name: whether a shown overlay keeps the pad from the riders.
+    bool isInputBlocked();
+    // Descriptive name: whether a shown overlay pauses the game.
+    bool isGamePaused();
     // Descriptive name: Shows the overlay with this index for a player.
     void showOverlay(int index, int arg);
     // Descriptive name: Hides the overlay with this index for a player.
     void hideOverlay(int index, int arg);
     // Descriptive name: Gives the overlays the pad to read.
     void setPad(int pad);
-    void func_001A7B30();
-    void func_001A7B88();
+    // Descriptive name: saves the flags of every overlay.
+    void saveAllFlags();
+    // Descriptive name: gives every overlay its saved flags back.
+    void restoreAllFlags();
     // Descriptive name: Returns the replay overlay.
     cReplayOverlay* getReplayOverlay();
     // Descriptive name: Returns the finish overlay.
     cPopFinishOverlay* getPopFinishOverlay();
-    cScreenOverlay* func_001A7C40();
-    cScreenOverlay* func_001A7C48();
-    cScreenOverlay* func_001A7C50();
+    // Descriptive name: returns the overlay with the replay's controls.
+    cScreenOverlay* getReplayControlOverlay();
+    // Descriptive name: returns the lesson's overlay.
+    cScreenOverlay* getLessonOverlay();
+    // Descriptive name: returns the overlay with the lesson's controller.
+    cScreenOverlay* getLessonControllerOverlay();
     // Descriptive name: Returns the pause menu.
     cPauseMenuOverlay* getPauseMenuOverlay();
     // Descriptive name: Returns the race results overlay.
@@ -111,30 +118,36 @@ public:
     // Descriptive name: Returns the overlay itself if it's the race help overlay, else 0.
     virtual cHelpRaceOverlay* getHelpRaceOverlay() { return 0; }
     // Descriptive name: Remembers the overlay's flags.
-    virtual void saveFlags() { Unknown24 = Flags; }
+    virtual void saveFlags() { SavedFlags = Flags; }
     // Descriptive name: Sets the overlay's flags back to the remembered ones.
-    virtual void restoreFlags() { Flags = Unknown24; }
-    void func_001C0148() // calls the update of an overlay with Flags set
+    virtual void restoreFlags() { Flags = SavedFlags; }
+    // Descriptive name: updates the overlay if it is shown.
+    void updateIfShown() // calls the update of an overlay with Flags set
     {
         if (Flags) {
             updateOverlay();
         }
     }
-    void func_001C0138(cPadDevice* pad) { gOverlayInputPad = pad; }
-    void func_001C0128(bool a, bool b)
+    // Descriptive name: sets the pad that the overlays listen to.
+    void setInputPad(cPadDevice* pad) { gOverlayInputPad = pad; }
+    // Descriptive name: sets whether the overlay keeps the pad from the riders, and whether it pauses the game, while
+    // it is shown.
+    void setBlocking(bool a, bool b)
     {
         Unknown10 = a;
         Unknown14 = b;
     }
-    bool func_001C0108() const { return Flags && Unknown10; }
-    bool func_001C00E8() const { return Flags && Unknown14; }
+    // Descriptive name: whether the overlay is shown and keeps the pad from the riders.
+    bool blocksInput() const { return Flags && Unknown10; }
+    // Descriptive name: whether the overlay is shown and pauses the game.
+    bool pausesGame() const { return Flags && Unknown14; }
     // Descriptive name: Tells whether the overlay is shown.
     bool isShown() const { return Flags != 0; }
-    // Runs func_0014EED0 on a record of the application's 0x728 member.
+    // Runs drawPictureScaled on a record of the application's 0x728 member.
     // Descriptive name: Draws the overlay picture with this index at a position and scale.
     void drawPicture(int index, float a, float b, int arg, float c, float d)
     {
-        func_0014EED0(getOverlayPicture(index), a, b, arg, c, d);
+        drawPictureScaled(getOverlayPicture(index), a, b, arg, c, d);
     }
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack() {}
@@ -146,9 +159,10 @@ public:
     virtual void onShow(int arg) {}
     // Descriptive name: Cleans up when the overlay is hidden for a player.
     virtual void onHide(int arg) {}
-    virtual bool func_001C0040() { return false; }
+    // Descriptive name: whether the overlay is shown and hidden for each view by itself.
+    virtual bool isPerView() { return false; }
     // Descriptive name: Returns the overlay picture with this index.
-    void* getOverlayPicture(int index) { return getPicture(Unknown00, index); }
+    void* getOverlayPicture(int index) { return getPicture(Pictures, index); }
     int func_001C0018() const { return Unknown18; }
 
     // Descriptive name: Plays the menu's select sound.
@@ -158,7 +172,8 @@ public:
     void playMoveSound();
     // Descriptive name: Plays the menu's back sound.
     void playBackSound();
-    void func_001A8668();
+    // Descriptive name: plays the menu's select sound.
+    void playConfirmSound();
     void func_001A8678();
     // Descriptive name: Returns the buttons that were just pressed on a pad.
     int getPressed(int pad);
@@ -168,10 +183,13 @@ public:
     void show(int arg);
     // Descriptive name: Hides the overlay for a player.
     void hide(int arg);
-    void func_001A7F40(); // draws the overlay (slot 12) for the current view
-    void func_001A8110(); // the same for slot 13
+    // Descriptive name: draws the back of the overlay if it is shown in the current view.
+    void renderBackForView(); // draws the overlay (slot 12) for the current view
+    // Descriptive name: draws the front of the overlay if it is shown in the current view.
+    void renderFrontForView(); // the same for slot 13
 
-    /* 0x00 */ void* Unknown00; // the application's 0x728
+    // Descriptive name: The application's pictures.
+    /* 0x00 */ void* Pictures; // the application's 0x728
     /* 0x04 */ cFont* Unknown04; // the application's menu font
     /* 0x08 */ cFont* Unknown08; // the application's title font
     /* 0x0C */ int Flags;
@@ -180,7 +198,8 @@ public:
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24; // Flags saved by saveFlags
+    // Descriptive name: The flags saveFlags kept for restoreFlags.
+    /* 0x24 */ int SavedFlags; // Flags saved by saveFlags
     /* 0x28 */ // vtable pointer
 };
 

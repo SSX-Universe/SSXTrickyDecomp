@@ -105,14 +105,18 @@ public:
 };
 
 // What draws a line of text with a font, all of it or its first count characters (named after its first function).
-class cUnknown19DEC0 {
+// Descriptive name: What draws a line of text with a font.
+class cTextPrinter {
 public:
-    cUnknown19DEC0();
-    ~cUnknown19DEC0();
-    void func_0019DEF0(int align, const char* text, float scale, float x, float y, int count, int shadow);
-    void func_0019DF90(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
+    cTextPrinter();
+    ~cTextPrinter();
+    // Descriptive name: draws the first characters of a text, the next one at half the alpha.
+    void drawTyped(int align, const char* text, float scale, float x, float y, int count, int shadow);
+    // Descriptive name: draws the first characters of a text, the next one at half the alpha.
+    void drawTyped(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
                        int unknown);
-    void func_0019E380(cFont* font);
+    // Descriptive name: sets the font to draw with.
+    void setFont(cFont* font);
     // Descriptive name: whether the characters typed play a sound. renderFront__16cUnlockedOverlay has it inlined:
     // it writes the member through a kept address of the object, where a direct write uses the stack pointer.
     void setSound(int value) { Unknown04 = value; }
@@ -122,12 +126,17 @@ public:
 };
 
 // The same with a blinking cursor after the text (named after its first function).
-class cUnknown19E388 : public cUnknown19DEC0 {
+// Descriptive name: What draws a line of text with a blinking cursor after it.
+class cCursorTextPrinter : public cTextPrinter {
 public:
-    cUnknown19E388();
-    ~cUnknown19E388();
-    void func_0019E3B8(int align, const char* text, float scale, float x, float y, int count, int shadow, int cursor);
-    void func_0019E460(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
+    cCursorTextPrinter();
+    ~cCursorTextPrinter();
+    // Descriptive name: draws the first characters of a text and a blinking cursor after them.
+    void drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count, int shadow,
+        int cursor);
+    // Descriptive name: draws the first characters of a text and a blinking cursor after them.
+    void drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text, int count,
+        int shadow,
                        int cursor);
 };
 

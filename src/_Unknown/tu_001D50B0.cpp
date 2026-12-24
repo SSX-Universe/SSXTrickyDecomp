@@ -13,7 +13,8 @@
 #include "bx/appman.h"
 #include "render/bxps2tex.h"
 
-extern const int D_00392CF8[]; // blend modes
+// Descriptive name: The graphics blend mode of each blend mode of a particle effect.
+extern const int kParticleBlendModes[]; // blend modes
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001D50B0", init__16tParticleEmitteriiffRC8t4Vectorf);
@@ -417,17 +418,17 @@ INCLUDE_ASM("_Unknown/tu_001D50B0", render__11tNodeEffect);
 // Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
 void tNodeEffect::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
     // Looked up before the calls below, as in retail, which works the index out before it forms the table's address
     // (written as an index: 87.6%).
-    int blendMode = *(D_00392CF8 + bracket(0, BlendMode, 10));
+    int blendMode = *(kParticleBlendModes + bracket(0, BlendMode, 10));
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetBlendMode(blendMode);
-    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[TextureId], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[TextureId], 0);
     graphics->RenderParticleEmitter(Emitter);
     graphics->SetPixelTest(0, 2, 0.08f);
     graphics->SetDepthMask(0);
@@ -461,6 +462,6 @@ INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8DC0);
 INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8DF0__FPv);
 
 // Blend modes.
-extern const int D_00392CF8[8] = {
+extern const int kParticleBlendModes[8] = {
     5, 3, 2, 1, 4, 0, 6, 7,
 };

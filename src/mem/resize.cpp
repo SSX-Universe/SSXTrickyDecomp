@@ -14,9 +14,9 @@ int MEM_tailsize(int type)
 }
 #endif
 
-INCLUDE_ASM("mem/resize", func_002CD9B0);
+INCLUDE_ASM("mem/resize", MEM_size);
 #ifdef SKIP_ASM
-int func_002CD9B0(void* data)
+int MEM_size(void* data)
 {
     return (static_cast<MEMBLOCK*>(data) - 1)->size;
 }

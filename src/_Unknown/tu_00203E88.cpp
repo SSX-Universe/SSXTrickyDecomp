@@ -2,7 +2,7 @@
 
 #include "_Unknown/tu_00203E98.h"
 
-INCLUDE_ASM("_Unknown/tu_00203E88", __18cAIUnknown79CTimer);
+INCLUDE_ASM("_Unknown/tu_00203E88", __11cMdfMemBank);
 #ifdef SKIP_ASM
-cAIUnknown79CTimer::cAIUnknown79CTimer() : Block(0) {}
+cMdfMemBank::cMdfMemBank() : Block(0) {}
 #endif

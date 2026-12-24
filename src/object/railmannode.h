@@ -128,7 +128,8 @@ struct tRailResource {
     /* 0x1C */ char Unknown1C[8];
     /* 0x24 */ int Unknown24; // from the script file
 };
-tRailResource* func_002609B0(cAIUnknownRefMan* man, int id);
+// Descriptive name: returns a rail by its index.
+tRailResource* getRail(cAIUnknownRefMan* man, int id);
 
 // Descriptive name: loads the crowd's pictures and gives every crowd instance random ones.
 void loadCrowdTextures(); // loads the crowd's pictures and gives every crowd instance a random one
@@ -136,7 +137,8 @@ void loadCrowdTextures(); // loads the crowd's pictures and gives every crowd in
 // The crowd's 16 materials, one per picture of data/textures/crowd.ssh.
 // Descriptive name: The crowd's 16 materials, one per picture of data/textures/crowd.ssh.
 extern tMaterialRecord gCrowdMaterials[16];
-extern int D_0031D370;
+// Descriptive name: Set while the crowd's textures are loaded.
+extern int gCrowdTexturesLoaded;
 // Descriptive name: forgets the textures of the crowd's materials.
 void clearCrowdTextures();
 
@@ -208,7 +210,8 @@ public:
     virtual void func_0013B7C8() { StateUnknown80 = 1; }
     virtual void func_0013B7C0() { StateUnknown80 = 0; }
     // Sends it off with a velocity (nothing in SSX 3 is like it).
-    void func_0013DBE8(t4Vector& velocity);
+    // Descriptive name: sends the object off with a velocity, spinning.
+    void launch(t4Vector& velocity);
     // SSX 3's name: the hit of a rider that sets it off.
     void Collision(const tCollideInfo* info, const tScriptPose* intersect);
     tPose getBodyPose();                      // where the instance is
@@ -391,7 +394,8 @@ public:
 };
 
 // Written to the replay after the node's own state: 0x18 bytes of an unnamed global.
-extern int D_0031D338[6];
+// Descriptive name: Which end of the tube each rider is boosted from.
+extern int gTubeEnds[6];
 
 // A tube-end boost node's saved state. Size 0xC0.
 class cTubeEndBoostNodeState : public cReplayRecordHeader {
@@ -413,7 +417,7 @@ class cTubeEndBoostNode : public cBoostNode, private cTubeEndBoostNodeState {
 public:
     virtual ~cTubeEndBoostNode() {}
     // Its place in retail, before the destructor, makes it a member; no code calls it.
-    static void func_00149B60(int index, int value) { D_0031D338[index] = value; }
+    static void func_00149B60(int index, int value) { gTubeEnds[index] = value; }
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
     virtual void boostStart();
@@ -538,7 +542,8 @@ class cTexFlip {
 public:
     cTexFlip();
     virtual ~cTexFlip() {}
-    void func_00142AF0(tInstanceRecord* inst, int texIndex);
+    // Descriptive name: makes the instance's own materials, whose textures can be flipped.
+    void init(tInstanceRecord* inst, int texIndex);
     void setupMaterialRecords();
     int getNumTextures() const { return NumTexFlipMaterials; } // SSX 3's name
     // Descriptive name: picks the texture to show, a random one for a negative index.
@@ -989,7 +994,8 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data) {}
     // Descriptive name: works out the camera's frame at the present time.
     virtual void updateFrame(); // updates the frame to Time
-    void func_00148350(const tCameraNodeData* params); // starts the animation
+    // Descriptive name: starts a camera animation, found by its name.
+    void startAnimation(const tCameraNodeData* params); // starts the animation
 
     /* 0xC4 */ tCameraAnimation* Animation;
 };

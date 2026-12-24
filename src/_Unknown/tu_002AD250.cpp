@@ -11,12 +11,12 @@ INCLUDE_ASM("_Unknown/tu_002AD250", setActiveDefaultStartData__11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DWidget::setActiveDefaultStartData()
 {
-    switch (Unknown20) {
+    switch (TweenKind) {
     case 3:
     case 4: {
         t4Vector size;
         unknownSlot37(&size);
-        setTweenStart(Unknown20, size);
+        setTweenStart(TweenKind, size);
         break;
     }
     default:
@@ -31,13 +31,13 @@ INCLUDE_ASM("_Unknown/tu_002AD250", resetActivity__11cFE3DWidget);
 // Starts a tween: a relative one (kinds 2 and 4) becomes the absolute one, its target worked out from the start.
 void cFE3DWidget::resetActivity()
 {
-    switch (Unknown20) {
+    switch (TweenKind) {
     case 2:
-        Unknown20 = 1;
+        TweenKind = 1;
         Unknown50 += Unknown40;
         break;
     case 4:
-        Unknown20 = 3;
+        TweenKind = 3;
         Unknown50.Vector.X *= Unknown40.Vector.X;
         Unknown50.Vector.Y *= Unknown40.Vector.Y;
         Unknown50.Vector.Z *= Unknown40.Vector.Z;
@@ -51,8 +51,8 @@ void cFE3DWidget::resetActivity()
         return;
     }
     Unknown18 = 1;
-    Unknown24 = 0;
-    Unknown30 = 0;
+    TweenTime = 0;
+    TweenReversed = 0;
     updateActivity();
 }
 #endif
@@ -73,7 +73,7 @@ static inline void clampColour(tVec4F& colour, float low, float high)
 // Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
 void cFE3DWidget::updateActivity()
 {
-    if (!Unknown10 || !Unknown20) {
+    if (!Active || !TweenKind) {
         return;
     }
     if (!Unknown1C) {
@@ -82,20 +82,20 @@ void cFE3DWidget::updateActivity()
     } else if (!Unknown18) {
         resetActivity();
     }
-    float t = static_cast<float>(Unknown24) / static_cast<float>(Unknown28);
+    float t = static_cast<float>(TweenTime) / static_cast<float>(TweenDuration);
     const t4Vector* from;
     const t4Vector* to;
-    if (Unknown30 == 0) {
+    if (TweenReversed == 0) {
         to = &Unknown50;
         from = &Unknown40;
     } else {
         to = &Unknown40;
         from = &Unknown50;
     }
-    switch (Unknown20) {
+    switch (TweenKind) {
     case 1: {
         t4Vector position = (1.0f - t) * *from + t * *to;
-        t4Vector offset = position - Unknown80;
+        t4Vector offset = position - Position;
         offset.Vector.W = 1.0f;
         unknownSlot13(offset);
         break;
@@ -120,13 +120,13 @@ void cFE3DWidget::updateActivity()
     default:
         return;
     }
-    Unknown24++;
-    if (Unknown24 > Unknown28) {
-        Unknown24 = 0;
+    TweenTime++;
+    if (TweenTime > TweenDuration) {
+        TweenTime = 0;
         if (Unknown2C == 0) {
             setActive(0);
         } else if (Unknown2C == 2) {
-            Unknown30 = !Unknown30;
+            TweenReversed = !TweenReversed;
         }
     }
 }

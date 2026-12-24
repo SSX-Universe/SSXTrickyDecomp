@@ -59,7 +59,8 @@ struct tFE3DUnknown70 {
     ~tFE3DUnknown70() {}
     // Descriptive name: Fires the closing event of the entry that openEntry opened.
     void closeEntry();
-    void func_00262960(char value);
+    // Descriptive name: plays the scripts that close the last game mode's scene and open the new one's.
+    void showMode(char value);
     void func_00262A68();
     void func_00262AD0();
     void func_00262B78();
@@ -68,9 +69,11 @@ struct tFE3DUnknown70 {
     void func_00262C60();
     void func_00262CD8();
     void func_00262D48();
-    void func_00262D80(int flag);
+    // Descriptive name: shows the medals that the player has on each venue, or hides them.
+    void showMedals(int flag);
     void func_00262F48();
-    void func_00263000(char value, int flag);
+    // Descriptive name: plays the movie of a venue and stops the others.
+    void showVenueMovie(char value, int flag);
     // Descriptive name: Fires the opening event of an entry and remembers it.
     void openEntry(char value);
     void func_002631B0();
@@ -86,7 +89,8 @@ struct tFE3DEventName {
     /* 0x0 */ const char* Name;
     /* 0x4 */ const char* Unknown4; // the event that ends it
 };
-extern tFE3DEventName D_00347180[];
+// Descriptive name: The two scripts of each venue on the front end's stage.
+extern tFE3DEventName kVenueScriptNames[];
 
 // The front end's 3D module. Allocated by cApplication::CreateModule (func_00263280 is its constructor, with a
 // flag). Size 0x128 or more.
@@ -96,11 +100,12 @@ class cUnknown23BB70;
 class cVideoStreamMan;
 class cFE3DStateVideo;
 
-// The stack of open screens (unnamed; cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
+// The stack of open screens (cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
 // update destroys it. Size 0x48.
-class cFE3DUnknown2759F0 {
+// Descriptive name: The stack of the open screens.
+class cFE3DStateStack {
 public:
-    ~cFE3DUnknown2759F0();
+    ~cFE3DStateStack();
     // Descriptive name: Lays out the widgets of every open screen.
     void formatStates();
     // Descriptive name: Updates the top state, then destroys the closed ones.
@@ -126,7 +131,7 @@ public:
     virtual void Init();
     virtual int unknownSlot2();
     // Descriptive name: Returns the number of players in the front end.
-    char getNumPlayers() { return Unknown04; }
+    char getNumPlayers() { return NumPlayers; }
     virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
@@ -142,12 +147,14 @@ public:
     int getCharacterAt(char index);
     // Descriptive name: Returns the place of a character in the selection screen.
     int findCharacterPlace(char value);
-    cFE3DState* func_00265970(cFE3DState* caller);
-    cFE3DState* func_00265A58(cFE3DState* caller);
+    // Descriptive name: makes the screen to choose a character.
+    cFE3DState* createCharacterSelect(cFE3DState* caller);
+    // Descriptive name: makes the screen for the number of players, or with one pad the character select.
+    cFE3DState* createNumPlayers(cFE3DState* caller);
     // Descriptive name: Returns the pad that gave the last input, counted from 1.
-    char getActivePad() { return Unknown05; }
+    char getActivePad() { return ActivePad; }
     // Descriptive name: Stores the pad that gave the last input, counted from 1.
-    void setActivePad(char value) { Unknown05 = value; }
+    void setActivePad(char value) { ActivePad = value; }
     void func_00265C78() { Unknown06 = 1; }
     char func_00265C70() { return Unknown06; }
     virtual int unknownSlot3() { return Unknown08; }
@@ -166,8 +173,10 @@ public:
     int func_00265BF0() { return UnknownF0; }
     void func_00265BE8() { UnknownF4 = 0; }
 
-    /* 0x04 */ char Unknown04;
-    /* 0x05 */ char Unknown05;
+    // Descriptive name: The number of players.
+    /* 0x04 */ char NumPlayers;
+    // Descriptive name: The pad that controls the front end.
+    /* 0x05 */ char ActivePad;
     /* 0x06 */ char Unknown06;
     /* 0x08 */ int Unknown08; // the module's state, slot 3 returns it
     /* 0x0C */ cAsyncBigFile* Unknown0C; // the characters' files (a cMemoryBigFile)
@@ -175,21 +184,29 @@ public:
     /* 0x14 */ cAsyncBigFile* Unknown14; // the boards'
     /* 0x18 */ cAsyncBdrLoad* Unknown18;
     /* 0x1C */ cUnknown23BB70* Unknown1C;
-    /* 0x20 */ cFE3DCharacter* Unknown20[12];
-    /* 0x50 */ cFE3DCameraCombined* Unknown50;
+    // Descriptive name: The twelve riders shown in the front end.
+    /* 0x20 */ cFE3DCharacter* Characters[12];
+    // Descriptive name: The front end's camera.
+    /* 0x50 */ cFE3DCameraCombined* Camera;
     /* 0x54 */ char Unknown54[0xC];
     /* 0x60 */ t4Vector Unknown60;
     /* 0x70 */ tFE3DUnknown70 Unknown70;
-    /* 0x74 */ tFE3DUnknown74* Unknown74[2];
+    // Descriptive name: What each player's pad does in the front end.
+    /* 0x74 */ tFE3DUnknown74* Inputs[2];
     /* 0x7C */ tFE3DSceneEntry Unknown7C[2];
     /* 0x80 */ cFE3DScene Scene;
-    /* 0xA4 */ cFE3DSoundBase* UnknownA4;
-    /* 0xA8 */ cFE3DUnknown2759F0 UnknownA8; // the open screens
+    // Descriptive name: The sounds of the front end.
+    /* 0xA4 */ cFE3DSoundBase* Sound;
+    // Descriptive name: The stack of the open screens.
+    /* 0xA8 */ cFE3DStateStack StateStack; // the open screens
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
-    /* 0xF8 */ cFE3DState* UnknownF8; // the movie, drawn instead of the scene
-    /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
-    /* 0x124 */ cVideoStreamMan* Unknown124;
+    // Descriptive name: The screen that plays a movie instead of the scene, 0 for none.
+    /* 0xF8 */ cFE3DState* Video; // the movie, drawn instead of the scene
+    // Descriptive name: The surfaces the venues' movies are played on.
+    /* 0xFC */ cFE3DMovieGeometry* VenueMovies[10];
+    // Descriptive name: The manager of the movies' streams.
+    /* 0x124 */ cVideoStreamMan* VideoStreams;
 };
 
 // Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
@@ -197,7 +214,7 @@ public:
 // member: fe/fe3dscene has a copy of every inline member of cFE3D and none of this.
 inline cFE3DCharacter* getChosenCharacter(cFE3D* scene, int player)
 {
-    return scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12];
+    return scene->Characters[(scene->Unknown7C + player)->Unknown1 % 12];
 }
 
 #endif /* FE_FE3DSCENE_H */

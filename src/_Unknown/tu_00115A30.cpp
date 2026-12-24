@@ -13,8 +13,8 @@ INCLUDE_ASM("_Unknown/tu_00115A30", clearTargets__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::clearTargets(cAI& ai)
 {
-    for (int i = 0; i < ai.Unknown80; i++) {
-        ai.Unknown9C[i]->Unknown100 = -1;
+    for (int i = 0; i < ai.NumberOfComputersAllocated; i++) {
+        ai.Computers[i]->Unknown100 = -1;
     }
 }
 #endif
@@ -24,10 +24,10 @@ INCLUDE_ASM("_Unknown/tu_00115A30", func_00115A80__12cRaceHandlerR3cAI);
 // Works out how far apart the riders are, and in which direction.
 void cRaceHandler::func_00115A80(cAI& ai)
 {
-    for (int i = 0; i < ai.Unknown88; i++) {
+    for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
         cBoarder* rider = ai.Boarders[i];
         t4Vector position = rider->Unknown470.boundCen;
-        for (int j = i + 1; j < ai.Unknown88; j++) {
+        for (int j = i + 1; j < ai.NumberOfRidersAllocated; j++) {
             cBoarder* other = ai.Boarders[j];
             t4Vector otherPosition = other->Unknown470.boundCen;
             t4Vector between;

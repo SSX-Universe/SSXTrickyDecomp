@@ -55,7 +55,8 @@ public:
     virtual void onShow(int arg);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
     virtual void onHide(int arg);
-    virtual bool func_001C0040() { return true; }
+    // Descriptive name: whether the overlay is shown and hidden for each view by itself.
+    virtual bool isPerView() { return true; }
 
     /* 0x2C */ tPopFinishEntry Entries[2];
 };
@@ -133,10 +134,14 @@ public:
     /* 0x448 */ float TimeLeft; // the time left once Unknown444 is set
 };
 
-extern int D_0037ED20; // the numbers of entries of the tables getRaceVenue, getShowoffVenue and getVenue read
-extern int D_0037ED24;
-extern int D_0037ED28;
-extern int D_0033D6B0[4]; // pictures
+// Descriptive name: How many venues getRaceVenue can give.
+extern int kNumRaceVenues; // the numbers of entries of the tables getRaceVenue, getShowoffVenue and getVenue read
+// Descriptive name: How many venues getShowoffVenue can give.
+extern int kNumShowoffVenues;
+// Descriptive name: How many venues getVenue can give.
+extern int kNumVenues;
+// Descriptive name: The text ids of the four stats' titles.
+extern int gStatTitleIds[4]; // pictures
 
 // The screen that offers the next venue (RTTI name: the string "23cSelectNextVenueOverlay" in the type-info
 // function at 0x1BE088, which calls cSaveOverlay's). The backdrop is at 0x570.

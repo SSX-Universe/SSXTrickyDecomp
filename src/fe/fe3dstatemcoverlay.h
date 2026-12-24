@@ -17,17 +17,20 @@ class cFEStateMCOverlay : public cMCOverlayManager, public cFE3DState {
 public:
     cFEStateMCOverlay(int fileType, int save);
     virtual ~cFEStateMCOverlay();
-    virtual void func_001D0EC8();
+    // Descriptive name: goes back to the choice of a memory card slot.
+    virtual void startDeviceSelect();
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput();
-    virtual void func_001D3AE0();
-    virtual void func_001D3AD0();
+    // Descriptive name: called when a write failed; the replay overlay frees its buffers.
+    virtual void callbackWriteFailed();
+    virtual void callbackReadStart();
     // Descriptive name: Returns the number of the kind of screen.
     virtual int getStateType() { return 13; }
     int func_00293220() { return Unknown480; }
     virtual int callbackReadUpdate(int remaining);
     virtual int callbackReadEnd();
-    virtual void func_001D3A58();
+    // Descriptive name: called when the player has chosen a memory card slot.
+    virtual void onDeviceSelected();
     virtual void SetState(int state);
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
@@ -40,36 +43,52 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
     int func_00290FC8();
-    void func_002923B8();
-    void func_00292428(bool visible);
-    void func_002924D0(int visible);
-    void func_00292638();
-    void func_002927A8();
-    void func_002927D8(int id);
-    void func_00292810(const unsigned short* text);
-    void func_002928C0();
-    void func_00292E70();
-    void func_002930A8();
+    // Descriptive name: hides the box that showDialog shows.
+    void hideDialog();
+    // Descriptive name: shows or hides the list of files and the card's details.
+    void showFileWidgets(bool visible);
+    // Descriptive name: enables or disables the buttons for the files.
+    void enableFileButtons(int visible);
+    // Descriptive name: shows the warning not to remove the card.
+    void showWarning();
+    // Descriptive name: hides the warning not to remove the card.
+    void hideWarning();
+    // Descriptive name: shows a text by its id.
+    void showMessage(int id);
+    // Descriptive name: shows a text.
+    void showMessage(const unsigned short* text);
+    // Descriptive name: hides the text that showMessage shows.
+    void hideMessage();
+    // Descriptive name: shows the name and the details of the chosen memory card slot.
+    void showDeviceInfo();
+    // Descriptive name: hides what showDeviceInfo shows.
+    void hideDeviceInfo();
     virtual void UpdateLoadDone();
-    virtual void func_001D3AD8();
+    virtual void callbackLoadStart();
     virtual void callbackReadFailed();
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
     virtual void callbackWriteStart();
     virtual int callbackWriteUpdate(int);
     virtual void callbackWriteEnd();
-    virtual void func_001D3A70(int device);
+    // Descriptive name: shows a memory card slot's name and whether it can be chosen.
+    virtual void updateDeviceDisplay(int device);
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
-    void func_00291DA8(int id, bool visible, int flags);
-    void func_00291E00(const unsigned short* text, bool visible, int flags);
+    // Descriptive name: shows a text, by its id, in the box with a yes and a no.
+    void showDialog(int id, bool visible, int flags);
+    // Descriptive name: shows a text in the box with a yes and a no.
+    void showDialog(const unsigned short* text, bool visible, int flags);
     virtual void OnHighlightNextFile();
     virtual void OnHighlightPrevFile();
-    void func_00292968();
+    // Descriptive name: enables the buttons that can be used for the file under the cursor.
+    void updateFileButtons();
     virtual void SetAction(int action);
-    void func_00292D80();
+    // Descriptive name: puts the text for an empty file in every line of the list.
+    void clearFileList();
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
-    virtual void func_001D3A88() {}
+    // Descriptive name: draws the warning not to remove the card while it is in use.
+    virtual void drawCardWarning() {}
     // Descriptive name: Draws the screen that lists the memory card slots.
     virtual void drawDeviceSelect() {}
 
@@ -82,7 +101,7 @@ public:
     /* 0x498 */ int Unknown498;
     /* 0x49C */ int Unknown49C;
     /* 0x4A0 */ char* Unknown4A0; // the address where the next bytes read go
-    /* 0x4A4 */ tAIUnknownOptions Unknown4A4; // the settings block the screen reads
+    /* 0x4A4 */ tGameOptions Unknown4A4; // the settings block the screen reads
     /* 0x2C78 */ cFE3DWGroup* Unknown2C78;
     /* 0x2C7C */ cFE3DWText* Unknown2C7C;
     /* 0x2C80 */ cFE3DWText* Unknown2C80;
@@ -91,10 +110,9 @@ public:
 // Descriptive name: the widget with this id in the screen's group at 0x38.
 inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 {
-    return static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(state->Unknown38)->List.getByID(id));
+    return static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(state->MenuPanel)->List.getByID(id));
 }
 
 extern int D_00348028;
-extern const int D_003AE51C;
 
 #endif

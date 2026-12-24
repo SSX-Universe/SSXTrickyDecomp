@@ -36,16 +36,17 @@ void clearAsyncBigFileRequests();
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
-cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), Unknown34(0), Unknown38(0), Unknown3C(0), Unknown40(0), Unknown44(0), Unknown48(0),
-      Unknown4C(0)
+cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), AnimBigFile(0), CharModelBigFile(0),
+    BoardModelBigFile(0), CharTextureBigFile(0), mAudioBigFile(0), mMusicBigFile(0),
+      mSpeechBigFile(0)
 {
-    Unknown50 = 0;
+    TextTable = 0;
     Unknown54 = 0;
     Unknown7C8 = 0;
     Unknown7C0 = true;
     Unknown7C4 = true;
-    Unknown5C = new ("Title Font", 0) cFont(0);
-    Unknown60 = new ("Menu Font", 0) cFont(0);
+    TitleFont = new ("Title Font", 0) cFont(0);
+    MenuFont = new ("Menu Font", 0) cFont(0);
 }
 #endif
 
@@ -64,9 +65,9 @@ INCLUDE_ASM("_Unknown/tu_0017B748", loadEffects__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::loadEffects()
 {
-    Unknown30 = new ("EffectsLoader", 0) cUnknown1CAEF8;
-    cPS2TexMan* texMan = Unknown724->mTexMan;
-    cUnknown1CAEF8* effects = cAppMan::TheAppMan->Unknown30;
+    EffectsLoader = new ("EffectsLoader", 0) cEffectsLoader;
+    cPS2TexMan* texMan = GraphicsMan->mTexMan;
+    cEffectsLoader* effects = cAppMan::TheAppMan->EffectsLoader;
     texMan->Unknown44 = effects->Textures[30];
     texMan->Unknown48 = effects->Textures[31];
     texMan->Unknown4C = effects->Textures[32];
@@ -77,18 +78,17 @@ INCLUDE_ASM("_Unknown/tu_0017B748", freeEffects__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::freeEffects()
 {
-    delete Unknown30;
-    Unknown30 = 0;
+    delete EffectsLoader;
+    EffectsLoader = 0;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B970__12cApplication);
 #ifdef SKIP_ASM
-extern float D_0032CA44;
 
 float cApplication::func_0017B970()
 {
-    return D_0032CA44;
+    return gGameData.Options.Brightness;
 }
 #endif
 
@@ -97,7 +97,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", setBrightness__12cApplicationf);
 // Sets the brightness and marks the options as changed.
 void cApplication::setBrightness(float value)
 {
-    cPS2GraphicsMan* graphics = Unknown724;
+    cPS2GraphicsMan* graphics = GraphicsMan;
     tRGB scale = graphics->GetRGBScale();
     float low = 0.0f;
     float brightness = value + 0.5f;
@@ -109,11 +109,11 @@ void cApplication::setBrightness(float value)
     }
     graphics->FilterBrightness = brightness;
     graphics->SetRGBScale(tRGB(scale));
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownOptions* options = &table->Options;
-    if (value != options->Unknown16AC) {
-        options->Unknown16AC = value;
-        table->Unknown3258 = 1;
+    cGameData* table = &gGameData;
+    tGameOptions* options = &table->Options;
+    if (value != options->Brightness) {
+        options->Brightness = value;
+        table->HasUnsavedChanges = 1;
     }
 }
 #endif
@@ -124,24 +124,24 @@ INCLUDE_ASM("_Unknown/tu_0017B748", Init__12cApplicationiPPc);
 void cApplication::Init(int, char**)
 {
     func_0017BDF0();
-    D_00346480.open();
-    D_00346480.UploadProgramChainA();
-    Unknown724 = cGraphicsMan::construct();
-    Unknown724->Init();
-    Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
+    gPatchTessellator.open();
+    gPatchTessellator.UploadProgramChainA();
+    GraphicsMan = cGraphicsMan::construct();
+    GraphicsMan->Init();
+    Unknown72C = new ("Transition Man", 0) cTransitionMan;
     cLightMan::construct();
-    Unknown728 = new ("shpMngr", 0) cUnknown1F8C98;
+    Pictures = new ("shpMngr", 0) cPictureMan;
     debug_printf("Renderer initialised\n");
     SYNCTASK_run(0);
     InitLocale();
     Unknown738 = 0;
     AlsoInitLocale_(0);
-    D_0032B390.init();
-    SSXAUDIO_Init(D_0032B390.Options.Unknown1668);
+    gGameData.init();
+    SSXAUDIO_Init(gGameData.Options.SoundMode);
     WORLDTRIGGERMANAGER_Init();
-    D_0032B390.takeSoundOptions();
-    D_0032B390.applyOptions();
-    Unknown73C = 0;
+    gGameData.takeSoundOptions();
+    gGameData.applyOptions();
+    NextModule = 0;
 }
 #endif
 
@@ -149,35 +149,35 @@ INCLUDE_ASM("_Unknown/tu_0017B748", CreateModule__12cApplication);
 #ifdef SKIP_ASM
 cGameModule* cApplication::CreateModule()
 {
-    switch (Unknown73C) {
+    switch (NextModule) {
     case 0:
-        Unknown73C = 1;
+        NextModule = 1;
         return createStartScreen();
     case 1:
-        Unknown73C = 3;
+        NextModule = 3;
         InitOnce();
         return new ("FrontEnd", 0x80000000) cFE3D(1);
     case 2:
-        if (D_0032B390.Unknown3260 & 0x20) {
-            D_0032B390.Unknown3260 &= ~0x20;
-            return new ("VideoPlayer Module", 0x80000000) cVideoModule(D_0032B390.Unknown3714, 1);
+        if (gGameData.Unknown3260 & 0x20) {
+            gGameData.Unknown3260 &= ~0x20;
+            return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.Unknown3714, 1);
         }
-        if (D_0032B390.Unknown3260 & 0x3B) {
-            Unknown73C = 3;
+        if (gGameData.Unknown3260 & 0x3B) {
+            NextModule = 3;
             return new ("FrontEnd", 0x80000000) cFE3D(0);
         }
-        D_0032B390.Roster.Unknown31C = D_0032B390.Unknown3814;
-        D_0032B390.Roster.Unknown320 = static_cast<tGameMode>(D_0032B390.Unknown3818);
-        D_0032B390.Roster.Count = D_0032B390.Unknown381C;
-        if (D_0032B390.Roster.Unknown320 == 7) {
-            D_0032B390.Roster.Unknown32C = D_0032B390.getRecords(2, D_0032B390.Roster.Unknown31C)->Entries[0].Unknown10;
+        gGameData.Roster.Course = gGameData.Unknown3814;
+        gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.Unknown3818);
+        gGameData.Roster.Count = gGameData.Unknown381C;
+        if (gGameData.Roster.Mode == 7) {
+            gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.Roster.Course)->Entries[0].Value;
         } else {
-            D_0032B390.Roster.Unknown32C = 0;
+            gGameData.Roster.TimeToBeat = 0;
         }
-        D_0032B390.setupRoster();
+        gGameData.setupRoster();
         return new ("Game", 0x80000000) cGame;
     case 3:
-        Unknown73C = 2;
+        NextModule = 2;
         return new ("Game", 0x80000000) cGame;
     }
     return 0;
@@ -199,22 +199,22 @@ void cApplication::InitOnce()
     int memClass = mb_default;
     mb_default = 0;
     if (FILE_exists("data/audio/speech.big")) {
-        FILESYS_addbigsync("data/audio/speech.big", 0, 100, &Unknown4C);
+        FILESYS_addbigsync("data/audio/speech.big", 0, 100, &mSpeechBigFile);
     }
     if (FILE_exists("data/audio/audio.big")) {
-        FILESYS_addbigsync("data/audio/audio.big", 0, 100, &Unknown44);
+        FILESYS_addbigsync("data/audio/audio.big", 0, 100, &mAudioBigFile);
     }
-    FILESYS_addbigsync("data/char/mdlps2.big", 0, 100, &Unknown38);
-    FILESYS_addbigsync("data/char/brdps2.big", 0, 100, &Unknown3C);
-    FILESYS_addbigsync(D_00321190, 0, 100, &Unknown34);
-    FILESYS_addbigsync("data/char/texps2.big", 0, 100, &Unknown40);
+    FILESYS_addbigsync("data/char/mdlps2.big", 0, 100, &CharModelBigFile);
+    FILESYS_addbigsync("data/char/brdps2.big", 0, 100, &BoardModelBigFile);
+    FILESYS_addbigsync(kAnimArchiveFilename, 0, 100, &AnimBigFile);
+    FILESYS_addbigsync("data/char/texps2.big", 0, 100, &CharTextureBigFile);
     if (FILE_exists("data/audio/music.big")) {
-        FILESYS_addbigsync("data/audio/music.big", 0, 100, &Unknown48);
+        FILESYS_addbigsync("data/audio/music.big", 0, 100, &mMusicBigFile);
     }
-    Unknown730 = 0;
+    Game = 0;
     mb_default = memClass;
     Unknown64.fill();
-    sprintf(Unknown740, "ALPHA CDROM %s %s", "Oct  8 2001", "16:14:24");
+    sprintf(BuildDate, "ALPHA CDROM %s %s", "Oct  8 2001", "16:14:24");
 }
 #endif
 
@@ -223,28 +223,28 @@ INCLUDE_ASM("_Unknown/tu_0017B748", Purge__12cApplication);
 void cApplication::Purge()
 {
     debug_printf("cApplication::Purge\n");
-    delete Unknown60;
-    delete Unknown5C;
-    FILESYS_delbigsync(Unknown34, 100);
-    FILESYS_delbigsync(Unknown38, 100);
-    FILESYS_delbigsync(Unknown3C, 100);
-    FILESYS_delbigsync(Unknown40, 100);
-    if (Unknown4C) {
-        FILESYS_delbigsync(Unknown4C, 100);
+    delete MenuFont;
+    delete TitleFont;
+    FILESYS_delbigsync(AnimBigFile, 100);
+    FILESYS_delbigsync(CharModelBigFile, 100);
+    FILESYS_delbigsync(BoardModelBigFile, 100);
+    FILESYS_delbigsync(CharTextureBigFile, 100);
+    if (mSpeechBigFile) {
+        FILESYS_delbigsync(mSpeechBigFile, 100);
     }
-    if (Unknown48) {
-        FILESYS_delbigsync(Unknown48, 100);
+    if (mMusicBigFile) {
+        FILESYS_delbigsync(mMusicBigFile, 100);
     }
-    if (Unknown44) {
-        FILESYS_delbigsync(Unknown44, 100);
+    if (mAudioBigFile) {
+        FILESYS_delbigsync(mAudioBigFile, 100);
     }
     freeTextTable();
-    D_003211A8.reset();
-    D_003211A8.purge();
-    delete Unknown728;
+    gAnimBankMan.reset();
+    gAnimBankMan.purge();
+    delete Pictures;
     delete Unknown72C;
-    Unknown724->Purge();
-    delete Unknown724;
+    GraphicsMan->Purge();
+    delete GraphicsMan;
     delete cLightMan::TheLightMan;
 }
 #endif
@@ -253,14 +253,14 @@ INCLUDE_ASM("_Unknown/tu_0017B748", InitLocale__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::InitLocale()
 {
-    if (Unknown50) {
-        REAL__MEM_free(Unknown50);
+    if (TextTable) {
+        REAL__MEM_free(TextTable);
     }
     Unknown54 = 0;
     int size = FILE_size("data/lang/american.loc");
     int length = Unknown54 < size ? size : Unknown54;
     Unknown54 = length;
-    Unknown50 = REAL__MEM_alloc("locale2", length, 0);
+    TextTable = REAL__MEM_alloc("locale2", length, 0);
 }
 #endif
 
@@ -268,9 +268,9 @@ INCLUDE_ASM("_Unknown/tu_0017B748", freeTextTable__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::freeTextTable()
 {
-    if (Unknown50) {
-        REAL__MEM_free(Unknown50);
-        Unknown50 = 0;
+    if (TextTable) {
+        REAL__MEM_free(TextTable);
+        TextTable = 0;
     }
 }
 #endif
@@ -289,17 +289,17 @@ INCLUDE_ASM("_Unknown/tu_0017B748", AlsoInitLocale___12cApplicationi);
 void cApplication::AlsoInitLocale_(int language)
 {
     InitLocale();
-    Unknown58 = static_cast<tLanguage>(language);
+    Language = static_cast<tLanguage>(language);
     switch (language) {
     case 1:
-        FILE_loadat("data/lang/british.loc", Unknown50, Unknown54);
+        FILE_loadat("data/lang/british.loc", TextTable, Unknown54);
         break;
     case 0:
-        FILE_loadat("data/lang/american.loc", Unknown50, Unknown54);
+        FILE_loadat("data/lang/american.loc", TextTable, Unknown54);
         break;
     }
-    func_0017C1D0(Unknown50);
-    D_0032B390.Options.Unknown16B8 = language;
+    func_0017C1D0(TextTable);
+    gGameData.Options.Language = language;
 }
 #endif
 
@@ -309,7 +309,7 @@ void func_0017C1D0(void*)
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _GLOBAL_$I$__12cApplicationP13cExecutionMan);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_0017B748", _$_11cPictureMan);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2A0__12cApplication);
 
@@ -363,7 +363,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", __tf12cApplication);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1CAEF8);
+INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cEffectsLoader);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_7cAppMan);
 

@@ -25,16 +25,16 @@ inline void setVertex(tBxVertex& vertex, const tBoarderRenderVector& colour, con
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F08D0__20tBoarderRenderRecordP20tBoarderRenderMatrix);
+INCLUDE_ASM("_Unknown/tu_001F08D0", draw__20tBoarderRenderRecordP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
 // Draws the trail as two strips, each from the newest matrix back through the ring.
-void tBoarderRenderRecord::func_001F08D0(tBoarderRenderMatrix* newest)
+void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
     tBoarderRenderVector colour = Unknown1C8;
     tBxVertex vertices[16];
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    if (cAppMan::TheAppMan->Unknown30) {
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[29], 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    if (cAppMan::TheAppMan->EffectsLoader) {
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[29], 0);
     } else {
         graphics->SetTexture(-1, 0);
     }
@@ -83,23 +83,23 @@ void tBoarderRenderRecord::func_001F08D0(tBoarderRenderMatrix* newest)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", __14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", __14cValueTimeline);
 #ifdef SKIP_ASM
-cUnknown1F0E58::cUnknown1F0E58()
+cValueTimeline::cValueTimeline()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", _$_14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", _$_14cValueTimeline);
 #ifdef SKIP_ASM
-cUnknown1F0E58::~cUnknown1F0E58()
+cValueTimeline::~cValueTimeline()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cValueTimeline);
 #ifdef SKIP_ASM
-bool cUnknown1F0E58::update()
+bool cValueTimeline::update()
 {
     int count = 0;
     Frames++;
@@ -118,9 +118,9 @@ bool cUnknown1F0E58::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", getValue__14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", getValue__14cValueTimeline);
 #ifdef SKIP_ASM
-float cUnknown1F0E58::getValue()
+float cValueTimeline::getValue()
 {
     switch (Type) {
     case RECORDTYPE_UP:
@@ -179,7 +179,7 @@ void cUnknown1F10C0::addRecord(int id, int start, int rate, int type, int base, 
     Records[NumRecords].Base = base;
     Records[NumRecords].End = end;
     Records[NumRecords].Rate = static_cast<float>(rate);
-    Records[NumRecords].Type = static_cast<eUnknown1F0E58Type>(type);
+    Records[NumRecords].Type = static_cast<eValueTimelineType>(type);
     if (LastStep < Records[NumRecords].Start) {
         LastStep = Records[NumRecords].Start;
     }
@@ -207,9 +207,9 @@ void cUnknown1F10C0::reset()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F12D0__14cUnknown1F10C0);
+INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cUnknown1F10C0);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::func_001F12D0()
+void cUnknown1F10C0::update()
 {
     for (int i = 0; i < NumRecords; i++) {
         if (Records[i].Type == RECORDTYPE_WAVE) {
@@ -226,13 +226,13 @@ void cUnknown1F10C0::func_001F12D0()
             }
         }
     }
-    func_001F13B0();
+    advanceStep();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F13B0__14cUnknown1F10C0);
+INCLUDE_ASM("_Unknown/tu_001F08D0", advanceStep__14cUnknown1F10C0);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::func_001F13B0()
+void cUnknown1F10C0::advanceStep()
 {
     if (NumActive == 0 && !Finished) {
         Step++;

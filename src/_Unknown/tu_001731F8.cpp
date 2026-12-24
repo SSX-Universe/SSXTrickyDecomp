@@ -47,7 +47,7 @@ extern float D_00336600;
 
 void PlayNarratorLines(cBXAudio* audio, int id);
 int PopPlayedNarratorLines(cBXAudio* audio);
-void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind);
+void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
 int IsNarratorPlaying(cBXAudio* audio);
 
 int bxStringHash(char* name);
@@ -69,7 +69,7 @@ static inline t3Vector divided(const t3Vector& v, float scale)
 }
 
 // Descriptive name. An inline function, as update reads the member again for its second comparison.
-static inline eControlState riderUnknown428(const cBoarder* boarder) { return boarder->Unknown428; }
+static inline eControlState riderUnknown428(const cBoarder* boarder) { return boarder->ControlState; }
 
 // Descriptive name: the point that is amount of the way from a to b. An inline function: with the sum written in place
 // in moveView, GCC keeps its result in registers, where retail reads it back.
@@ -91,8 +91,8 @@ INCLUDE_ASM("_Unknown/tu_001731F8", updatePosition__10tCamTarget);
 void tCamTarget::updatePosition()
 {
     if (Boarder) {
-        Position = getRow(Boarder->Unknown4AA0, 3);
-        Speed = Boarder->Unknown1B0;
+        Position = getRow(Boarder->RiderMatrix, 3);
+        Speed = Boarder->Heading;
         Direction = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     }
 }
@@ -122,24 +122,24 @@ void tCamTarget::update(int restart)
                 Direction = Boarder->Velocity;
             }
         } else {
-            Speed = Boarder->Unknown1B0;
+            Speed = Boarder->Heading;
             if (restart) {
                 if (~Boarder->Velocity < 10.0f) {
-                    Direction = Boarder->Unknown180;
+                    Direction = Boarder->Forward;
                 } else {
                     Direction = Boarder->Velocity;
                 }
             } else {
                 if (~Boarder->Velocity < 10.0f) {
                     Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) +
-                                asVector3(0.05f * Boarder->Unknown180);
+                                asVector3(0.05f * Boarder->Forward);
                 } else {
                     Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) +
                                 asVector3(0.05f * !Boarder->Velocity);
                 }
             }
         }
-        Position = getRow(Boarder->Unknown4AA0, 3);
+        Position = getRow(Boarder->RiderMatrix, 3);
     }
     Direction = static_cast<const t3Vector&>(!Direction);
 }
@@ -162,7 +162,7 @@ INCLUDE_ASM("_Unknown/tu_001731F8", setAtStart__9cBxCamera);
 // Puts the view at the start of the course's first path.
 void cBxCamera::setAtStart()
 {
-    Unknown42C.Unknown00 = t4Vector(gPaths.getMainPath()->Start, 1.0f);
+    Shot.Position = t4Vector(gPaths.getMainPath()->Start, 1.0f);
 }
 #endif
 
@@ -211,17 +211,17 @@ void cBxCamera::reset()
     UnknownEB4 = 0;
     Unknown048 = 0;
     UnknownEAC = false;
-    Unknown42C.Unknown00.Vector.X = 0.0f;
-    Unknown42C.Unknown00.Vector.Y = 0.0f;
-    Unknown42C.Unknown00.Vector.Z = 0.0f;
-    Unknown42C.Unknown0C = 0.0f;
-    Unknown42C.Unknown14 = 0.0f;
-    Unknown42C.Unknown10 = 0.0f;
-    Unknown42C.Unknown18 = 1.5f;
-    Unknown42C.Unknown4C = 0.0f;
-    Unknown42C.Unknown50 = 0.0f;
-    Unknown484 = Unknown42C;
-    Unknown4DC = Unknown42C.Unknown00;
+    Shot.Position.Vector.X = 0.0f;
+    Shot.Position.Vector.Y = 0.0f;
+    Shot.Position.Vector.Z = 0.0f;
+    Shot.Yaw = 0.0f;
+    Shot.Roll = 0.0f;
+    Shot.Pitch = 0.0f;
+    Shot.Unknown18 = 1.5f;
+    Shot.Unknown4C = 0.0f;
+    Shot.Unknown50 = 0.0f;
+    WantedShot = Shot;
+    Unknown4DC = Shot.Position;
 }
 #endif
 
@@ -233,13 +233,13 @@ const tCamShot* cBxCamera::getSharedShot()
     if (D_00337774 && this != &D_003368B0) {
         return D_003368B0.getSharedShot();
     }
-    return &Unknown42C;
+    return &Shot;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001731F8", getShot__9cBxCamera);
 #ifdef SKIP_ASM
-const tCamShot* cBxCamera::getShot() { return &Unknown42C; }
+const tCamShot* cBxCamera::getShot() { return &Shot; }
 #endif
 
 #ifdef SKIP_ASM
@@ -248,8 +248,8 @@ const tCamShot* cBxCamera::getShot() { return &Unknown42C; }
 static inline void setCharacterTarget(cBxCamera* camera, int index)
 {
     for (int i = 14; i < 26; i++) {
-        if (cAppMan::TheAppMan->Unknown730->getRider(index)->Unknown464->Unknown38 == i - 14) {
-            camera->Unknown4E8[i].Boarder = cAppMan::TheAppMan->Unknown730->getRider(index);
+        if (cAppMan::TheAppMan->Game->getRider(index)->Entry->Rider == i - 14) {
+            camera->Targets[i].Boarder = cAppMan::TheAppMan->Game->getRider(index);
             return;
         }
     }
@@ -265,22 +265,22 @@ void cBxCamera::setRider(cBoarder* rider)
     if (this != &D_003368B0) {
         D_003368B0.setRider(rider);
     }
-    Unknown4E8[0].Boarder = rider;
+    Targets[0].Boarder = rider;
     for (int j = 14; j < 26; j++) {
-        Unknown4E8[j].Boarder = 0;
+        Targets[j].Boarder = 0;
     }
-    Unknown4E8[11].Boarder = 0;
-    Unknown4E8[12].Boarder = 0;
+    Targets[11].Boarder = 0;
+    Targets[12].Boarder = 0;
     int next = 1;
-    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (cAppMan::TheAppMan->Unknown730->getRider(i) != Unknown4E8[0].Boarder) {
-            Unknown4E8[next++].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i);
+    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        if (cAppMan::TheAppMan->Game->getRider(i) != Targets[0].Boarder) {
+            Targets[next++].Boarder = cAppMan::TheAppMan->Game->getRider(i);
         } else {
             if (i > 0) {
-                Unknown4E8[11].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i - 1);
+                Targets[11].Boarder = cAppMan::TheAppMan->Game->getRider(i - 1);
             }
-            if (i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders() - 1) {
-                Unknown4E8[12].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i + 1);
+            if (i < cAppMan::TheAppMan->Game->AI->getNumRiders() - 1) {
+                Targets[12].Boarder = cAppMan::TheAppMan->Game->getRider(i + 1);
             }
         }
         setCharacterTarget(this, i);
@@ -375,9 +375,9 @@ INCLUDE_ASM("_Unknown/tu_001731F8", getTargetRider__9cBxCamerai);
 // The index of a target's rider.
 int cBxCamera::getTargetRider(int target)
 {
-    const tCamTarget& entry = Unknown4E8[target]; // looked up once, before the search: the match needs it
-    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (entry.Boarder == cAppMan::TheAppMan->Unknown730->getRider(i)) {
+    const tCamTarget& entry = Targets[target]; // looked up once, before the search: the match needs it
+    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        if (entry.Boarder == cAppMan::TheAppMan->Game->getRider(i)) {
             return i;
         }
     }
@@ -387,7 +387,7 @@ int cBxCamera::getTargetRider(int target)
 
 INCLUDE_ASM("_Unknown/tu_001731F8", getRider__9cBxCamera);
 #ifdef SKIP_ASM
-cBoarder* cBxCamera::getRider() { return Unknown4E8[0].Boarder; }
+cBoarder* cBxCamera::getRider() { return Targets[0].Boarder; }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001731F8", updateTargets__9cBxCamera);
@@ -396,22 +396,22 @@ void cBxCamera::updateTargets()
 {
     int i;
     for (i = 0; i < 26; i++) {
-        Unknown828[i] = Unknown4E8[i];
+        Unknown828[i] = Targets[i];
     }
     UnknownEA8 = 1;
-    for (i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
-        Unknown4E8[i].update(Unknown004);
+    for (i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        Targets[i].update(Unknown004);
     }
-    if (Unknown4E8[0].Boarder) {
-        Unknown4E8[8].Boarder = Unknown4E8[0].Boarder;
-        Unknown4E8[8].Position = Unknown4E8[0].Boarder->AirPredictor.getUnknown10();
+    if (Targets[0].Boarder) {
+        Targets[8].Boarder = Targets[0].Boarder;
+        Targets[8].Position = Targets[0].Boarder->AirPredictor.getUnknown10();
     }
     for (i = 0; i < 16; i++) {
-        Unknown4E8[10 + i].updatePosition();
+        Targets[10 + i].updatePosition();
     }
     if (Unknown00C < 3) {
         for (i = 0; i < 26; i++) {
-            UnknownB68[i] = Unknown4E8[i];
+            UnknownB68[i] = Targets[i];
         }
     }
 }
@@ -426,62 +426,62 @@ float angleDifference(float angle, float centre) { return minradian(angle - cent
 
 INCLUDE_ASM("_Unknown/tu_001731F8", moveView__9cBxCamera);
 #ifdef SKIP_ASM
-// Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
+// Moves the view (Shot) towards where the camera wants it (WantedShot), or puts it there.
 void cBxCamera::moveView()
 {
     Unknown01C = 1;
-    t3Vector target = Unknown484.Unknown00;
+    t3Vector target = WantedShot.Position;
     if (Unknown00C < 3) {
-        Unknown42C.Unknown34 = CAMSHOTVALUE_0;
+        Shot.Unknown34 = CAMSHOTVALUE_0;
     }
-    if (!Unknown004 && !Unknown484.Unknown54) {
-        if (!Unknown018 || (Unknown484.Unknown38 && Unknown484.Unknown3C > 0)) {
-            Unknown4DC = mixed(Unknown4DC, Unknown484.Unknown00, 0.2f);
+    if (!Unknown004 && !WantedShot.Unknown54) {
+        if (!Unknown018 || (WantedShot.Unknown38 && WantedShot.Unknown3C > 0)) {
+            Unknown4DC = mixed(Unknown4DC, WantedShot.Position, 0.2f);
             target = Unknown4DC;
         } else {
-            Unknown4DC = Unknown484.Unknown00;
+            Unknown4DC = WantedShot.Position;
         }
         // How long the position takes, as `frames` is for the angles. A local because retail divides 1.0 by it at run time
         // (div.s at 0x001743E4); the compiler folds a literal.
         float positionFrames = 1.0f;
-        float frames = Unknown484.Unknown48;
+        float frames = WantedShot.Unknown48;
         if (frames < 50.0f && Unknown020 > 0.0f) {
             frames = Unknown020 * 20.0f + 10.0f;
         }
         if (Unknown00C < 3) {
-            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, positionFrames);
+            Shot.Position += divided(target - Shot.Position, positionFrames);
         }
-        if (Unknown484.Unknown30) {
+        if (WantedShot.Unknown30) {
             if (Unknown020 > 0.0f) {
-                pushOffGround(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
+                pushOffGround(&Shot.Position, &WantedShot.Unknown24, 50.0f);
             }
-            if (angleDifference(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
-                Unknown484.Unknown0C = angleDifference(Unknown484.Unknown0C + 3.1415927f, 0.0f);
-                Unknown484.Unknown10 = angleDifference(3.1415927f, Unknown484.Unknown10);
+            if (angleDifference(WantedShot.Yaw, WantedShot.Unknown4C) < 0.0f) {
+                WantedShot.Yaw = angleDifference(WantedShot.Yaw + 3.1415927f, 0.0f);
+                WantedShot.Pitch = angleDifference(3.1415927f, WantedShot.Pitch);
             }
         }
         if (Unknown00C == 3) {
-            Unknown484 = Unknown42C;
+            WantedShot = Shot;
         }
-        Unknown42C.Unknown0C += angleDifference(Unknown484.Unknown0C, Unknown42C.Unknown0C) / frames;
-        Unknown42C.Unknown10 += angleDifference(Unknown484.Unknown10, Unknown42C.Unknown10) / frames;
-        Unknown42C.Unknown14 += angleDifference(Unknown484.Unknown14, Unknown42C.Unknown14) / 25.0f;
-        Unknown42C.Unknown18 += (Unknown484.Unknown18 - Unknown42C.Unknown18) / frames;
+        Shot.Yaw += angleDifference(WantedShot.Yaw, Shot.Yaw) / frames;
+        Shot.Pitch += angleDifference(WantedShot.Pitch, Shot.Pitch) / frames;
+        Shot.Roll += angleDifference(WantedShot.Roll, Shot.Roll) / 25.0f;
+        Shot.Unknown18 += (WantedShot.Unknown18 - Shot.Unknown18) / frames;
     } else {
-        Unknown484.Unknown54 = CAMSHOTVALUE_0;
-        if (Unknown484.Unknown30) {
-            if (angleDifference(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
-                Unknown484.Unknown0C = angleDifference(Unknown484.Unknown0C + 3.1415927f, 0.0f);
-                Unknown484.Unknown10 = angleDifference(3.1415927f, Unknown484.Unknown10);
+        WantedShot.Unknown54 = CAMSHOTVALUE_0;
+        if (WantedShot.Unknown30) {
+            if (angleDifference(WantedShot.Yaw, WantedShot.Unknown4C) < 0.0f) {
+                WantedShot.Yaw = angleDifference(WantedShot.Yaw + 3.1415927f, 0.0f);
+                WantedShot.Pitch = angleDifference(3.1415927f, WantedShot.Pitch);
             }
         }
         if (Unknown00C == 3) {
-            Unknown484 = Unknown42C;
+            WantedShot = Shot;
         }
-        Unknown42C = Unknown484;
-        Unknown4DC = Unknown484.Unknown00;
-        if (Unknown484.Unknown30 && Unknown020 > 0.0f) {
-            pushOffGround(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
+        Shot = WantedShot;
+        Unknown4DC = WantedShot.Position;
+        if (WantedShot.Unknown30 && Unknown020 > 0.0f) {
+            pushOffGround(&Shot.Position, &WantedShot.Unknown24, 50.0f);
         }
         Unknown010 = 500.0f;
     }
@@ -503,11 +503,11 @@ void cBxCamera::updateCamera(const char* name)
         if (Unknown01C) {
             return;
         }
-        tCamShot before = Unknown484;
-        UnknownEB4 = camera.getPosition()->placeShot(&Unknown484, UnknownB68, Unknown004, 0);
-        Unknown484.Unknown00 = before.Unknown00 + (Unknown484.Unknown00 - before.Unknown00) * (1.0f - Unknown020);
+        tCamShot before = WantedShot;
+        UnknownEB4 = camera.getPosition()->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
+        WantedShot.Position = before.Position + (WantedShot.Position - before.Position) * (1.0f - Unknown020);
     } else {
-        camera.getPosition()->placeShot(&Unknown484, UnknownB68, Unknown004, 0);
+        camera.getPosition()->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
     }
     switch (Mode) {
     case 2:
@@ -517,15 +517,15 @@ void cBxCamera::updateCamera(const char* name)
     case 6:
         // Retail reads Unknown210 here and does the same either way.
         if (Unknown210) {
-            camera.getLook()->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
+            camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
                                                   0.0f);
         } else {
-            camera.getLook()->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
+            camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
                                                   0.0f);
         }
         break;
     default:
-        camera.getLook()->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
+        camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
         break;
     }
     moveView();
@@ -537,20 +537,20 @@ INCLUDE_ASM("_Unknown/tu_001731F8", updateFade__9cBxCamera);
 void cBxCamera::updateFade()
 {
     if (D_003365F8) {
-        Unknown42C.Unknown20 = hermite(0.7f, 0.0f, 1.6f, 0.0f, D_003365FC / 0.6f);
-        if (Unknown42C.Unknown20 > 0.99f) {
-            Unknown42C.Unknown20 = 0.99f;
+        Shot.Brightness = hermite(0.7f, 0.0f, 1.6f, 0.0f, D_003365FC / 0.6f);
+        if (Shot.Brightness > 0.99f) {
+            Shot.Brightness = 0.99f;
         }
         D_003365FC += 1.0f / 60.0f;
         if (D_003365FC >= 0.6f) {
             D_003365F8 = false;
         }
     } else {
-        Unknown42C.Unknown20 = 0.0f;
+        Shot.Brightness = 0.0f;
     }
     if (D_003365F4 > 0) {
         D_003365F4--;
-        Unknown42C.Unknown20 = 1.0f;
+        Shot.Brightness = 1.0f;
     }
 }
 #endif
@@ -573,7 +573,7 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C58__9cBxCameraR9CamCamera);
 #ifdef SKIP_ASM
 void cBxCamera::func_00174C58(CamCamera& camera)
 {
-    Unknown42C.Unknown1C = camera.Data->Unknown168;
+    Shot.NearPlane = camera.Data->Unknown168;
     updateFade();
 }
 #endif
@@ -633,12 +633,12 @@ INCLUDE_ASM("_Unknown/tu_001731F8", blendCameras__9cBxCameraPCcT1f);
 // Moves the view from one camera to another; amount goes from 0 to 1. Returns whether it is there.
 int cBxCamera::blendCameras(const char* from, const char* to, float amount)
 {
-    static tCamShot first = Unknown484;
-    static tCamShot second = Unknown484;
+    static tCamShot first = WantedShot;
+    static tCamShot second = WantedShot;
     int restart = 0;
     if (amount <= 0.0f) {
-        first = Unknown484;
-        second = Unknown484;
+        first = WantedShot;
+        second = WantedShot;
         restart = 1;
     }
     float time = 0.0f;
@@ -649,19 +649,19 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
     secondCamera.getPosition()->placeShot(&second, UnknownB68, restart, &time);
     secondCamera.getLook()->aimShot(&second, UnknownB68, restart, &Unknown010, UnknownEAC, 0, time);
     if (amount >= 1.0f) {
-        Unknown484 = second;
-        Unknown484.Unknown30 = CAMSHOTVALUE_0;
+        WantedShot = second;
+        WantedShot.Unknown30 = CAMSHOTVALUE_0;
         moveView();
         func_00174C58(secondCamera);
         Unknown018 = 1;
         return 1;
     }
-    Unknown484.Unknown00 = (second.Unknown00 - first.Unknown00) * amount + first.Unknown00;
-    Unknown484.Unknown0C = first.Unknown0C + angleDifference(second.Unknown0C, first.Unknown0C) * amount;
-    Unknown484.Unknown10 = first.Unknown10 + angleDifference(second.Unknown10, first.Unknown10) * amount;
-    Unknown484.Unknown14 = first.Unknown14 + angleDifference(second.Unknown14, first.Unknown14) * amount;
-    Unknown484.Unknown18 = first.Unknown18 + (second.Unknown18 - first.Unknown18) * amount;
-    Unknown484.Unknown30 = CAMSHOTVALUE_0;
+    WantedShot.Position = (second.Position - first.Position) * amount + first.Position;
+    WantedShot.Yaw = first.Yaw + angleDifference(second.Yaw, first.Yaw) * amount;
+    WantedShot.Pitch = first.Pitch + angleDifference(second.Pitch, first.Pitch) * amount;
+    WantedShot.Roll = first.Roll + angleDifference(second.Roll, first.Roll) * amount;
+    WantedShot.Unknown18 = first.Unknown18 + (second.Unknown18 - first.Unknown18) * amount;
+    WantedShot.Unknown30 = CAMSHOTVALUE_0;
     moveView();
     func_00174C58(firstCamera);
     return 0;
@@ -680,10 +680,10 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
     tCamData* data = blend.getPosition();
     tCamLook* look = blend.getLook();
 
-    *data->Unknown11C = *firstData->Unknown11C;
-    *look->Unknown44 = *first.getLook()->Unknown44;
+    *data->Values = *firstData->Values;
+    *look->Values = *first.getLook()->Values;
 
-    float turn = angleDifference(secondData->Unknown11C->Unknown0DC, firstData->Unknown11C->Unknown0DC);
+    float turn = angleDifference(secondData->Values->Yaw, firstData->Values->Yaw);
     if (arg) {
         if (turn < 0.0f) {
             turn += 6.2831855f;
@@ -691,23 +691,23 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
             turn += -6.2831855f;
         }
     }
-    turn = firstData->Unknown11C->Unknown0DC + turn * amount;
-    data->Unknown11C->Unknown0DC = turn;
-    float angle = firstData->Unknown11C->Unknown100;
-    data->Unknown11C->Unknown100 = angle + angleDifference(secondData->Unknown11C->Unknown100, angle) * amount;
-    data->Unknown11C->Unknown0CC =
-        firstData->Unknown11C->Unknown0CC +
-        (secondData->Unknown11C->Unknown0CC - firstData->Unknown11C->Unknown0CC) * amount;
+    turn = firstData->Values->Yaw + turn * amount;
+    data->Values->Yaw = turn;
+    float angle = firstData->Values->Pitch;
+    data->Values->Pitch = angle + angleDifference(secondData->Values->Pitch, angle) * amount;
+    data->Values->Distance =
+        firstData->Values->Distance +
+        (secondData->Values->Distance - firstData->Values->Distance) * amount;
 
     tCamShot shot;
-    data->placeShot(&Unknown484, UnknownB68, Unknown004, 0);
-    look->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
-    shot = Unknown484;
+    data->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
+    look->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
+    shot = WantedShot;
     second.getLook()->aimShot(&shot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
-    Unknown484.Unknown0C += angleDifference(shot.Unknown0C, Unknown484.Unknown0C) * amount;
-    Unknown484.Unknown10 += angleDifference(shot.Unknown10, Unknown484.Unknown10) * amount;
-    Unknown484.Unknown14 += angleDifference(shot.Unknown14, Unknown484.Unknown14) * amount;
-    Unknown484.Unknown18 += (shot.Unknown18 - Unknown484.Unknown18) * amount;
+    WantedShot.Yaw += angleDifference(shot.Yaw, WantedShot.Yaw) * amount;
+    WantedShot.Pitch += angleDifference(shot.Pitch, WantedShot.Pitch) * amount;
+    WantedShot.Roll += angleDifference(shot.Roll, WantedShot.Roll) * amount;
+    WantedShot.Unknown18 += (shot.Unknown18 - WantedShot.Unknown18) * amount;
     moveView();
     func_00174C58(first);
     if (amount >= 1.0f) {
@@ -768,7 +768,7 @@ void cBxCamera::startPath(const char* name, float value, int arg)
     CamPath path(name);
     Unknown1E8 = path;
     CamPath& current = Unknown1E8;
-    current.start(Unknown4E8);
+    current.start(Targets);
     current.Speed = value;
     current.EaseMode = arg;
 }
@@ -792,7 +792,7 @@ void cBxCamera::updatePath()
     if (Unknown1E4 == 1) {
         bool ended = false;
         Unknown004 = 1;
-        Unknown484 = Unknown1E8.update(Unknown4E8, &ended);
+        WantedShot = Unknown1E8.update(Targets, &ended);
         moveView();
         updateFade();
         if (ended) {
@@ -1013,7 +1013,7 @@ void cBxCamera::updateScript()
                 }
                 break;
             case 0x1B:
-                if (Unknown4E8[0].Boarder && !Unknown4E8[0].Boarder->Unknown114) {
+                if (Targets[0].Boarder && !Targets[0].Boarder->LapsLeft) {
                     stopScript(1);
                     return;
                 }
@@ -1045,13 +1045,13 @@ void cBxCamera::updateScript()
                 Unknown044 = true;
                 break;
             case 0x29:
-                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 0);
+                SayRelations(gpBXAudio, Targets[0].Boarder, 0);
                 break;
             case 0x2A:
-                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 2);
+                SayRelations(gpBXAudio, Targets[0].Boarder, 2);
                 break;
             case 0x2B:
-                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 1);
+                SayRelations(gpBXAudio, Targets[0].Boarder, 1);
                 break;
             case 0x25: {
                 char name[32];
@@ -1060,10 +1060,10 @@ void cBxCamera::updateScript()
                 break;
             }
             case 0x26:
-                cAppMan::TheAppMan->Unknown730->Unknown4C = true;
+                cAppMan::TheAppMan->Game->Unknown4C = true;
                 break;
             case 0x27:
-                cAppMan::TheAppMan->Unknown730->Unknown4C = false;
+                cAppMan::TheAppMan->Game->Unknown4C = false;
                 break;
             case 0x10:
             case 0x13:
@@ -1117,18 +1117,18 @@ void findLeaders(int* first, int* second, int* before, int* after)
     *second = -1;
     *before = -1;
     *after = -1;
-    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown38 == 0) {
+    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        if (cAppMan::TheAppMan->Game->getRider(i)->ViewIndex == 0) {
             *first = i;
         }
-        if (cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown38 == 1) {
+        if (cAppMan::TheAppMan->Game->getRider(i)->ViewIndex == 1) {
             *second = i;
         }
     }
     if (*first > 0) {
         *before = *first - 1;
     }
-    if (*first < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders() - 1) {
+    if (*first < cAppMan::TheAppMan->Game->AI->getNumRiders() - 1) {
         *after = *first + 1;
     }
 }
@@ -1138,8 +1138,8 @@ void findLeaders(int* first, int* second, int* before, int* after)
 // Descriptive name: the index of the rider who is this character, or -1.
 static inline int riderOfCharacter(int character)
 {
-    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown464->Unknown38 == character) {
+    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        if (cAppMan::TheAppMan->Game->getRider(i)->Entry->Rider == character) {
             return i;
         }
     }
@@ -1220,7 +1220,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
         }
     }
     int count = 0;
-    cAI* ai = cAppMan::TheAppMan->Unknown730->Unknown1C;
+    cAI* ai = cAppMan::TheAppMan->Game->AI;
     for (int i = 0; i < ai->getNumRiders(); i++) {
         if (!used[i]) {
             others[count++] = i;
@@ -1275,7 +1275,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
             }
             if (rider != -1) {
                 const char* suffix =
-                    kRiderAnimSuffix[cAppMan::TheAppMan->Unknown730->getRider(rider)->Unknown464->Unknown38];
+                    kRiderAnimSuffix[cAppMan::TheAppMan->Game->getRider(rider)->Entry->Rider];
                 if (suffix) {
                     Resources[i] = CamAnimation(scene.Data->Actors[i].Name, suffix);
                 } else {
@@ -1298,7 +1298,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                 }
                 if (scene.Data->Actors[i].Unknown18) {
                     t4Vector still(0.0f, 0.0f, 0.0f, 0.0f);
-                    cAppMan::TheAppMan->Unknown730->getRider(rider)->putAt(position, still, 1, angle, 0.0f);
+                    cAppMan::TheAppMan->Game->getRider(rider)->putAt(position, still, 1, angle, 0.0f);
                 }
                 Resources[i].start(rider, scene.Data->Actors[i].Unknown18 != 0, position, angle);
             } else {
@@ -1319,8 +1319,8 @@ void cBxCamera::stopScene()
     if (Unknown210) {
         for (int i = 0; i < 8; i++) {
             if ((Resources + i)->Unknown10) {
-                for (int j = 0; j < D_0032B390.getRoster()->Count; j++) {
-                    cAppMan::TheAppMan->Unknown730->getRider(j)->Unknown46C0.reset();
+                for (int j = 0; j < gGameData.getRoster()->Count; j++) {
+                    cAppMan::TheAppMan->Game->getRider(j)->RiderAnim.reset();
                 }
                 (Resources + i)->Unknown10 = 0;
             }
@@ -1348,11 +1348,11 @@ void cBxCamera::updateScene()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", update__9cBxCamera);
 #ifdef SKIP_ASM
-// Descriptive name: whether the rider has finished (Unknown418 is -1 until then). Inlined in retail: with the test
+// Descriptive name: whether the rider has finished (FinishTime is -1 until then). Inlined in retail: with the test
 // written in place, update drops to 98%.
 static inline bool hasFinished(cBoarder* boarder)
 {
-    return boarder->Unknown418 >= 0;
+    return boarder->FinishTime >= 0;
 }
 
 // Descriptive name: whether the replay neither runs from the pad's input nor stands at its end. Inlined in retail:
@@ -1387,12 +1387,12 @@ void cBxCamera::update()
                 if ((!single && region.isUnknown164() == true) ||
                     (single == 1 && Mode == 7 && region.isUnknown168() == true)) {
                     int skip = 0;
-                    cBoarder* boarder = Unknown4E8[region.Data->Unknown154].Boarder;
+                    cBoarder* boarder = Targets[region.Data->Unknown154].Boarder;
                     if (boarder) {
                         if (region.isUnknown16C() == true && !hasFinished(boarder)) {
                             skip = 1;
                         }
-                        if (region.Data->Unknown170 && !boarder->Unknown114) {
+                        if (region.Data->Unknown170 && !boarder->LapsLeft) {
                             skip = 1;
                         }
                         if (region.Data->Unknown172 && !boarder->func_0011F488()) {
@@ -1400,16 +1400,16 @@ void cBxCamera::update()
                         }
                     }
                     if (!skip) {
-                        if (region.Data->Unknown15C && region.check(Unknown4E8, Unknown828, 0)) {
+                        if (region.Data->Unknown15C && region.check(Targets, Unknown828, 0)) {
                             startScript(region.Data->Unknown120, 1);
                             break;
                         }
-                        if (region.Data->Unknown158 && region.check(Unknown4E8, Unknown828, 1)) {
+                        if (region.Data->Unknown158 && region.check(Targets, Unknown828, 1)) {
                             startScript(region.Data->Unknown12F, 1);
                             break;
                         }
                         if (region.Data->Unknown160 && !func_00175E50() &&
-                            region.check(Unknown4E8, Unknown828, 2)) {
+                            region.check(Targets, Unknown828, 2)) {
                             if (!Unknown034 || libc__strcmp(region.Data->Unknown13E, Unknown04C.Name)) {
                                 startScript(region.Data->Unknown13E, 1);
                             }
@@ -1424,7 +1424,7 @@ void cBxCamera::update()
 
     Unknown010 += 1.0f / 60.0f;
     int running = Unknown034;
-    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     Unknown01C = 0;
     if (!replay || isReplayIdle(replay) || Unknown004) {
         updateScript();
@@ -1438,9 +1438,9 @@ void cBxCamera::update()
     }
 
     int mode = Mode;
-    if (mode != 1 && !D_00337774 && Unknown4E8[0].Boarder && Unknown4E8[0].Boarder->Unknown428 != CS_GetupFromSit) {
-        if (!UnknownEB4 && (Unknown4E8[0].Boarder->getUnknown424() == 5 ||
-                            Unknown4E8[0].Boarder->getUnknown424() == 6)) {
+    if (mode != 1 && !D_00337774 && Targets[0].Boarder && Targets[0].Boarder->ControlState != CS_GetupFromSit) {
+        if (!UnknownEB4 && (Targets[0].Boarder->getUnknown424() == 5 ||
+                            Targets[0].Boarder->getUnknown424() == 6)) {
             Unknown020 += 0.029166667f;
             if (Unknown020 > 0.98f) {
                 Unknown020 = 0.98f;
@@ -1452,7 +1452,7 @@ void cBxCamera::update()
             }
         }
     }
-    if (Unknown4E8[0].Boarder->getUnknown424() != 5 && Unknown4E8[0].Boarder->getUnknown424() != 6) {
+    if (Targets[0].Boarder->getUnknown424() != 5 && Targets[0].Boarder->getUnknown424() != 6) {
         UnknownEB4 = 0;
     }
 
@@ -1479,7 +1479,7 @@ void cBxCamera::update()
         CamCamera camera("manual target");
         tCamData* data = camera.getPosition();
         tCamLook* look = camera.getLook();
-        data->setPosition(shot->Unknown00.Vector.X, shot->Unknown00.Vector.Y, shot->Unknown00.Vector.Z);
+        data->setPosition(shot->Position.Vector.X, shot->Position.Vector.Y, shot->Position.Vector.Z);
         look->func_001730C0(0.0f, 0.0f, 0.0f, shot->Unknown18);
         }
         useCameraIfFree("manual target");
@@ -1557,7 +1557,7 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00177758__9cBxCameraff);
 void cBxCamera::func_00177758(float first, float second)
 {
     CamCamera camera(Name);
-    camera.getPosition()->func_0016E8F0(first, second * camera.getPosition()->Unknown11C->Unknown0CC);
+    camera.getPosition()->func_0016E8F0(first, second * camera.getPosition()->Values->Distance);
 }
 #endif
 

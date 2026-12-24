@@ -42,19 +42,26 @@ public:
     void clearKey();
     // Descriptive name: the present key.
     int getKey();
-    float func_0017AAE0();
-    float func_0017AAE8();
-    float func_0017AAF0();
-    float func_0017AAF8();
-    float func_0017AB00();
-    float func_0017AB08();
+    // Descriptive name: returns the right stick's vertical position, from -1 to 1.
+    float getRightStickY();
+    // Descriptive name: returns the right stick's horizontal position, from -1 to 1.
+    float getRightStickX();
+    // Descriptive name: returns the left stick's vertical position, from -1 to 1.
+    float getLeftStickY();
+    // Descriptive name: returns the left stick's horizontal position, from -1 to 1.
+    float getLeftStickX();
+    // Descriptive name: returns the vertical direction of the direction buttons, -1, 0 or 1.
+    float getDirectionY();
+    // Descriptive name: returns the horizontal direction of the direction buttons, -1, 0 or 1.
+    float getDirectionX();
     // Descriptive name: the buttons that just went up.
     int getReleased();
     // Descriptive name: the buttons that just went down.
     int getPressed();
     // Descriptive name: the buttons held.
     int getHeld();
-    int func_0017AB48();
+    // Descriptive name: whether the pad was connected when it was last read.
+    int isConnected();
     int func_0017AB50();
 
     /* 0x00 */ int Unknown00;
@@ -64,10 +71,14 @@ public:
     /* 0x10 */ int Unknown10;
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ float Unknown24;
-    /* 0x28 */ float Unknown28;
+    // Descriptive name: The left stick sideways, -1 to 1.
+    /* 0x1C */ float LeftStickX;
+    // Descriptive name: The left stick up and down, -1 to 1.
+    /* 0x20 */ float LeftStickY;
+    // Descriptive name: The right stick sideways, -1 to 1.
+    /* 0x24 */ float RightStickX;
+    // Descriptive name: The right stick up and down, -1 to 1.
+    /* 0x28 */ float RightStickY;
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ int Unknown30; // -1 after construction
     /* 0x34 */ int Unknown34;
@@ -154,7 +165,8 @@ class cPadCache {
 public:
     void init(); // SSX 3 name
     void purge();
-    void func_0017A658();
+    // Descriptive name: throws away the input that hasn't been read yet.
+    void flush();
     void ReadPads();
     int GetInputs();
     cPadDevice* GetPad(int pad);

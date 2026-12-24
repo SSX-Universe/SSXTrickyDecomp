@@ -71,8 +71,8 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNod
     } else {
         SortIndex = nextSortIndex();
     }
-    if (cAppMan::TheAppMan->Unknown730 != 0) {
-        SectionId = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick;
+    if (cAppMan::TheAppMan->Game != 0) {
+        SectionId = cAppMan::TheAppMan->Game->AI->Tick;
     } else {
         SectionId = 0;
     }

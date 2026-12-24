@@ -13,7 +13,7 @@
 #include "ui/overlaycolours.h"
 
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
-tquat func_00250A48(const tquat& from, const tquat& to, float amount);
+tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", gainFocus__14cWipeOutMotioni);
@@ -21,23 +21,23 @@ INCLUDE_ASM("_Unknown/tu_0010C198", gainFocus__14cWipeOutMotioni);
 void cWipeOutMotion::gainFocus(int previous)
 {
     setupBody();
-    Unknown1B4 = Unknown464->Unknown40 && Unknown420 == 2;
-    float heading = Unknown1B4 ? 3.1415927f : 0.0f;
-    Unknown46C0.setHeadingOffset(heading);
-    Unknown46C0.setUnknown014(Unknown1B4);
-    Unknown46C0.func_0015F050();
+    IsRidingFakie = Entry->IsGoofy && BoardKind == 2;
+    float heading = IsRidingFakie ? 3.1415927f : 0.0f;
+    RiderAnim.setHeadingOffset(heading);
+    RiderAnim.setUnknown014(IsRidingFakie);
+    RiderAnim.func_0015F050();
     cWipeoutMotionState::Unknown08 = 0.0f;
     cWipeoutMotionState::Unknown0C = 0.0f;
     cWipeoutMotionState::Unknown10 = 0.0f;
     Unknown310 = SurfaceType;
     SurfaceType = 10;
-    Unknown1DC = tUnknown1DC_0;
+    RailslideMode = tUnknown1DC_0;
     playFallAnim();
     cBoarder* rider = this;
-    rider->Unknown208.RateSlide(0.0f, 2.0f);
+    rider->Crouch.RateSlide(0.0f, 2.0f);
     rider->Brake.RateSlide(0.0f, 2.0f);
     rider->Lean.RateSlide(0.0f, 2.0f);
-    rider->Unknown268.RateSlide(0.0f, 2.0f);
+    rider->AnimLean.RateSlide(0.0f, 2.0f);
     rider->Unknown244.RateSlide(0.0f, 2.0f);
     rider->Unknown1F0.RateSlide(0.0f, 2.0f);
     gpBXAudio->func_00218318(rider);
@@ -55,12 +55,12 @@ static inline bool isSafeSurface(int type) { return type != 6 && type != 10; }
 // Lets the rider fall, or slide on his back or belly, until he can get up.
 void cWipeOutMotion::resolve()
 {
-    float time = Unknown12C * (1.0f / 60.0f);
+    float time = TimeWarp * (1.0f / 60.0f);
     Unknown0C += time;
-    int animation = Unknown46C0.getCurrentAnimID(0);
+    int animation = RiderAnim.getCurrentAnimID(0);
     if (animation == 0x2DC || animation == 0x2DD) {
         Unknown10 += time;
-        const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[SurfaceType];
+        const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float along = GroundNormal.Vector.Z * surface->Gravity;
         t4Vector accel(GroundNormal.Vector.X * along, GroundNormal.Vector.Y * along, along - surface->Gravity, 0.0f);
         Position += Velocity * (1.0f / 60.0f);
@@ -71,14 +71,14 @@ void cWipeOutMotion::resolve()
         SnowOffset -= offset;
         Velocity -= GroundNormal * (Velocity * GroundNormal);
         if (!findGround() || GroundNormal.Vector.Z < 0.3f || !isSafeSurface(SurfaceType)) {
-            Unknown46C0.play(0x2DE, 0, 5);
+            RiderAnim.play(0x2DE, 0, 5);
             WipeOut.Unknown00 = Position;
             WipeOut.Unknown10 = GroundNormal;
             WipeOut.Velocity = GroundNormal;
             WipeOut.Unknown30 = ~Velocity;
             setupBody();
         }
-        t4Vector side = GroundNormal % Unknown180;
+        t4Vector side = GroundNormal % Forward;
         if (animation == 0x2DD) {
             side = -1.0f * side;
         }
@@ -93,7 +93,7 @@ void cWipeOutMotion::resolve()
         }
         float slow = Unknown10 * 694.4444f + 833.3333f;
         slow = slow > 2222.2222f ? 2222.2222f : slow;
-        if (sine < 0.1f && ~Velocity < slow && EA::Math::fAbs(Unknown180 * GroundNormal) > 0.9f && updateGround()) {
+        if (sine < 0.1f && ~Velocity < slow && EA::Math::fAbs(Forward * GroundNormal) > 0.9f && updateGround()) {
             playGetUpAnim();
         } else {
             Unknown470.sphMask = kGetUpSphereMask;
@@ -118,7 +118,7 @@ void cWipeOutMotion::resolve()
         moveFromCollision(-1.0f * push);
     }
     bool grounded = findGround();
-    Unknown2E0 = info.HitType;
+    HitType = info.HitType;
     if (info.HitType != tUnknown2E0_3) {
         if (!grounded || info.Inorm.Vector.Z > GroundNormal.Vector.Z) {
             GroundNormal = info.Inorm;
@@ -137,30 +137,30 @@ void cWipeOutMotion::resolve()
     } else {
         if (Unknown08 > 0.1f) {
             if (animation == 0x2DF) {
-                Unknown46C0.play(0x2E0, 0, 5);
+                RiderAnim.play(0x2E0, 0, 5);
                 AirPredictor.func_00123B10();
             } else {
                 AirPredictor.updateTimes();
             }
             if (AirPredictor.getUnknown08() > 0.1f && isSafeSurface(AirPredictor.getUnknown40())) {
-                const t4Vector& landing = AirPredictor.Unknown20;
-                const t4Vector& normal = AirPredictor.Unknown30;
-                float facing = Unknown1A0 * normal;
+                const t4Vector& landing = AirPredictor.GuessLandVelocity;
+                const t4Vector& normal = AirPredictor.GuessLandNormal;
+                float facing = Up * normal;
                 if (EA::Math::fAbs(Unknown14) < 0.5f && EA::Math::fAbs(cWipeoutMotionState::Unknown18) < 0.5f) {
                     t4Vector ahead = !(landing - landing * normal * normal);
-                    float turn = Unknown180 * ahead;
-                    t4Vector torque = time * 250951.34f * Unknown70.getM() * (Unknown1A0 % normal);
+                    float turn = Forward * ahead;
+                    t4Vector torque = time * 250951.34f * Body.getM() * (Up % normal);
                     if (turn > 0.0f) {
-                        torque += time * 125475.67f * Unknown70.getM() * (Unknown180 % ahead);
+                        torque += time * 125475.67f * Body.getM() * (Forward % ahead);
                     } else {
-                        torque += time * -125475.67f * Unknown70.getM() * (Unknown180 % ahead);
+                        torque += time * -125475.67f * Body.getM() * (Forward % ahead);
                     }
-                    Unknown70.setL((1.0f - time * 3.3475056f) * Unknown70.getL() + torque);
+                    Body.setL((1.0f - time * 3.3475056f) * Body.getL() + torque);
                     damped = false;
-                    float spin = ~Unknown70.getW();
+                    float spin = ~Body.getW();
                     if (facing > 0.9f && spin < 4.0f) {
                         Unknown1F0.clear();
-                        Unknown46C0.play(0x224, 0, 5);
+                        RiderAnim.play(0x224, 0, 5);
                         setMotionState(1);
                         setControlState(CS_NaturalAir);
                         return;
@@ -171,58 +171,58 @@ void cWipeOutMotion::resolve()
         } else if (!grounded) {
             Unknown10 = 0.0f;
         } else {
-            Unknown2E0 = tUnknown2E0_0;
+            HitType = tUnknown2E0_0;
             Unknown10 += time;
         }
         Unknown08 += time;
     }
     if (grounded && Unknown10 > 0.25f && isSafeSurface(SurfaceType)) {
-        float up = Unknown180 * GroundNormal;
+        float up = Forward * GroundNormal;
         gpBXAudio->WipeoutSlideStart(this);
         if (GroundNormal.Vector.Z > 0.34906584f) {
             if (up > 0.75f) {
-                Unknown46C0.play(0x2DC, 0, 5);
+                RiderAnim.play(0x2DC, 0, 5);
             } else if (up < -0.75f) {
-                Unknown46C0.play(0x2DD, 0, 5);
+                RiderAnim.play(0x2DD, 0, 5);
             } else {
-                t4Vector torque = Unknown180 % GroundNormal;
-                torque *= time * (up < 0.0f ? -400000.0f : 400000.0f) * Unknown70.getM();
-                Unknown70.setL(Unknown70.getL() + torque);
+                t4Vector torque = Forward % GroundNormal;
+                torque *= time * (up < 0.0f ? -400000.0f : 400000.0f) * Body.getM();
+                Body.setL(Body.getL() + torque);
             }
         }
     }
-    if (Unknown0C > 0.5f && Unknown10 > 0.1f && isSafeSurface(SurfaceType) && ~Unknown70.getW() < 7.0f
+    if (Unknown0C > 0.5f && Unknown10 > 0.1f && isSafeSurface(SurfaceType) && ~Body.getW() < 7.0f
         && GroundNormal.Vector.Z > 0.34906584f) {
         t4Vector toPath = !(IntersectPos - Position);
-        if (EA::Math::fAbs(toPath * Unknown180) > 0.8f && Unknown1A0 * GroundNormal > 0.85f && updateGround()
+        if (EA::Math::fAbs(toPath * Forward) > 0.8f && Up * GroundNormal > 0.85f && updateGround()
             && isSafeSurface(SurfaceType)) {
-            if (Unknown46C0.getCurrentAnimCategory(0) == 0x11) {
-                Unknown46C0.play(0x250, 0, 5);
+            if (RiderAnim.getCurrentAnimCategory(0) == 0x11) {
+                RiderAnim.play(0x250, 0, 5);
             } else {
-                Unknown46C0.play(0x251, 0, 5);
+                RiderAnim.play(0x251, 0, 5);
             }
             setMotionState(2);
             setControlState(CS_Cruise);
             return;
         }
     }
-    t4Vector torque = time * 75285.4f * Unknown70.getM() * Unknown14 * Unknown190;
-    torque += time * -125475.67f * Unknown70.getM() * cWipeoutMotionState::Unknown18 * Unknown180;
+    t4Vector torque = time * 75285.4f * Body.getM() * Unknown14 * Side;
+    torque += time * -125475.67f * Body.getM() * cWipeoutMotionState::Unknown18 * Forward;
     if (damped) {
-        Unknown70.setL((1.0f - time * 3.3475056f) * Unknown70.getL() + torque);
+        Body.setL((1.0f - time * 3.3475056f) * Body.getL() + torque);
     } else {
-        Unknown70.setL(Unknown70.getL() + torque);
+        Body.setL(Body.getL() + torque);
     }
     if (Unknown10 >= 3.0f || Unknown0C > 7.0f) {
-        if (Unknown418 >= 0) {
-            if (Unknown180 * GroundNormal > 0.0f) {
-                Unknown46C0.play(0x2DC, 0, 5);
+        if (FinishTime >= 0) {
+            if (Forward * GroundNormal > 0.0f) {
+                RiderAnim.play(0x2DC, 0, 5);
             } else {
-                Unknown46C0.play(0x2DD, 0, 5);
+                RiderAnim.play(0x2DD, 0, 5);
             }
             playGetUpAnim();
         } else {
-            Unknown2E4 = 1000000.0f;
+            NormalDivergence = 1000000.0f;
         }
     }
 }
@@ -242,20 +242,20 @@ void cWipeOutMotion::loseFocus(int next)
 
 INCLUDE_ASM("_Unknown/tu_0010C198", setupMass__14cWipeOutMotion);
 #ifdef SKIP_ASM
-void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia);
+void getMassProperties(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia);
 
 t4Vector cWipeOutMotion::setupMass()
 {
     t4Vector centre;
     t3Matrix moi;
     float mass;
-    func_00236530(&Unknown470, mass, centre, moi.Array.M);
+    getMassProperties(&Unknown470, mass, centre, moi.Array.M);
     moi *= 1.2f;
     t3Matrix inverse = moi;
     inverse.invert();
-    Unknown70.setM(mass);
-    Unknown70.setInvMOI(inverse * 0.8f);
-    Unknown70.updateImplicit();
+    Body.setM(mass);
+    Body.setInvMOI(inverse * 0.8f);
+    Body.updateImplicit();
     return centre;
 }
 #endif
@@ -267,15 +267,15 @@ void cWipeOutMotion::setupBody()
     tPose pose;
     // The centre has a name of its own, as in stepBody; with the call in place the function drops to 88.6%.
     t4Vector centre = setupMass();
-    pose.Q = Unknown170;
+    pose.Q = Rotation;
     pose.P = centre;
-    Unknown70.Pose = pose;
-    Unknown70.setV(Velocity);
-    Unknown70.setW(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+    Body.Pose = pose;
+    Body.setV(Velocity);
+    Body.setW(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
     WipeOut.Velocity *= -1.0f;
-    Unknown2F0 = WipeOut.Velocity;
-    if (Unknown70.pointVelocity(WipeOut.Unknown00) * WipeOut.Velocity < 0.0f) {
-        Unknown70.rigidImpact(0.15f, 0.0f, WipeOut.Unknown00, WipeOut.Velocity);
+    LastImpactNormal = WipeOut.Velocity;
+    if (Body.pointVelocity(WipeOut.Unknown00) * WipeOut.Velocity < 0.0f) {
+        Body.rigidImpact(0.15f, 0.0f, WipeOut.Unknown00, WipeOut.Velocity);
     }
 }
 #endif
@@ -286,21 +286,21 @@ void cWipeOutMotion::stepBody(float time, tIntersectInfo* info)
 {
     t4Vector centre = setupMass();
     float damping = 0.5f;
-    t4Vector force = t4Vector(0.0f, 0.0f, -1900.8359f / Unknown70.getInvM(), 0.0f) - damping * Unknown70.getP();
-    t4Vector torque = t4Vector(0.0f, 0.0f, 0.0f, 0.0f) - damping * Unknown70.getL();
+    t4Vector force = t4Vector(0.0f, 0.0f, -1900.8359f / Body.getInvM(), 0.0f) - damping * Body.getP();
+    t4Vector torque = t4Vector(0.0f, 0.0f, 0.0f, 0.0f) - damping * Body.getL();
     if (Unknown08 < 0.15f) {
         t4Vector toPath = PathPos - centre;
         toPath = !(toPath - GroundNormal * (toPath * GroundNormal));
-        force += 600.0f / Unknown70.getInvM() * toPath;
+        force += 600.0f / Body.getInvM() * toPath;
     }
-    Unknown70.stepMotion(time, force, torque);
-    Unknown70.updateImplicit();
+    Body.stepMotion(time, force, torque);
+    Body.updateImplicit();
     resolveBody(time, info);
     t4Vector offset =
-        Unknown170.invxform(t4Vector(centre.Vector.X, centre.Vector.Y, centre.Vector.Z, 1.0f) - Position);
-    Unknown170 = Unknown70.Pose.Q;
-    Position = Unknown70.Pose.P - Unknown170.xform(offset);
-    Velocity = Unknown70.Vel;
+        Rotation.invxform(t4Vector(centre.Vector.X, centre.Vector.Y, centre.Vector.Z, 1.0f) - Position);
+    Rotation = Body.Pose.Q;
+    Position = Body.Pose.P - Rotation.xform(offset);
+    Velocity = Body.Vel;
     updateOrientationImplicit();
 }
 #endif
@@ -320,21 +320,21 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
     float depth = terrainIntersect(&gCourseData, &world, &info, 0);
     if (depth > 0.0f) {
         t4Vector push = depth * info.Inorm;
-        Unknown70.func_00110830(push);
+        Body.func_00110830(push);
         Unknown470.ApplyOffset(push);
-        t4Vector velocity = Unknown70.pointVelocity(info.Ipos);
+        t4Vector velocity = Body.pointVelocity(info.Ipos);
         if (velocity * info.Inorm < 0.0f) {
             addNormalDivergence(info.Inorm);
-            rumbleOnHit(info.Ipos, Unknown70.Vel, info.Inorm);
+            rumbleOnHit(info.Ipos, Body.Vel, info.Inorm);
             float steep = EA::Math::fAbs(info.Inorm.Vector.Z);
             float elastic = 0.8f - steep * 0.7f;
             float friction = steep * 0.15f;
-            if (~Unknown70.Vel < 100.0f) {
+            if (~Body.Vel < 100.0f) {
                 elastic = friction = 0.0f;
             }
-            Unknown70.rigidImpact(elastic, friction, info.Ipos, info.Inorm);
-            Unknown70.setP(0.95f * Unknown70.getP());
-            Unknown70.setL(0.95f * Unknown70.getL());
+            Body.rigidImpact(elastic, friction, info.Ipos, info.Inorm);
+            Body.setP(0.95f * Body.getP());
+            Body.setL(0.95f * Body.getL());
             *result = info;
         }
         t4Vector normal = info.Inorm;
@@ -346,20 +346,20 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
                 info.Inorm = !(info.Inorm - along * normal);
             }
             t4Vector push = depth * info.Inorm;
-            Unknown70.func_00110830(push);
+            Body.func_00110830(push);
             Unknown470.ApplyOffset(push);
-            t4Vector velocity = Unknown70.pointVelocity(info.Ipos);
+            t4Vector velocity = Body.pointVelocity(info.Ipos);
             if (velocity * info.Inorm < 0.0f) {
                 addNormalDivergence(info.Inorm);
                 float steep = EA::Math::fAbs(info.Inorm.Vector.Z);
                 float elastic = 0.8f - steep * 0.7f;
                 float friction = steep * 0.15f;
-                if (~Unknown70.Vel < 100.0f) {
+                if (~Body.Vel < 100.0f) {
                     elastic = friction = 0.0f;
                 }
-                Unknown70.rigidImpact(elastic, friction, info.Ipos, info.Inorm);
-                Unknown70.setP(0.95f * Unknown70.getP());
-                Unknown70.setL(0.95f * Unknown70.getL());
+                Body.rigidImpact(elastic, friction, info.Ipos, info.Inorm);
+                Body.setP(0.95f * Body.getP());
+                Body.setL(0.95f * Body.getL());
                 *result = info;
             }
         }
@@ -371,26 +371,26 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
         tInstanceRecord* inst = info.Inst;
         if (inst->m_iFlags & 0x80) {
             t4Vector push = depth * info.Inorm;
-            Unknown70.func_00110830(push);
+            Body.func_00110830(push);
             Unknown470.ApplyOffset(push);
         }
-        if (Unknown70.pointVelocity(info.Ipos) * info.Inorm < 0.0f) {
+        if (Body.pointVelocity(info.Ipos) * info.Inorm < 0.0f) {
             tCollideInfo collide;
             collide.Pos = info.Ipos;
-            collide.Direct = !Unknown70.Vel;
+            collide.Direct = !Body.Vel;
             collide.Reflect = info.Inorm;
-            collide.Vel = ~Unknown70.Vel;
+            collide.Vel = ~Body.Vel;
             onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(static_cast<cBoarder*>(this)),
                           reinterpret_cast<const tScriptPose*>(&collide), reinterpret_cast<const tScriptPose*>(&info));
             if (inst->m_iFlags & 0x80) {
                 addNormalDivergence(info.Inorm);
-                Unknown70.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
+                Body.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
             }
             gpBXAudio->CollisionSound(this, inst);
         }
     }
-    for (cBroadPhasePair* pair = Unknown700.Pairs; pair; pair = pair->getNext(&Unknown700)) {
-        int other = pair->getOtherIndex(&Unknown700);
+    for (cBroadPhasePair* pair = BroadPhaseBox.Pairs; pair; pair = pair->getNext(&BroadPhaseBox)) {
+        int other = pair->getOtherIndex(&BroadPhaseBox);
         cBxSortObjNode* node = pair->Boxes[other]->Owner;
         switch (node->ObjNodeType) {
         case 0:
@@ -420,15 +420,15 @@ void cWipeOutMotion::hitNode(cControllerNode* node)
     tIntersectInfo info;
     cWorldBoarder world(&Unknown470, true);
     if (node->intersectInstance(&world, &info) > 0.0f) {
-        float speed = Unknown70.pointVelocity(info.Ipos) * info.Inorm;
+        float speed = Body.pointVelocity(info.Ipos) * info.Inorm;
         if (speed < 0.0f) {
-            Unknown70.rigidImpact(0.9f, 0.0f, info.Ipos, info.Inorm);
+            Body.rigidImpact(0.9f, 0.0f, info.Ipos, info.Inorm);
             if (node->func_0013B7D0()) {
                 tCollideInfo collide;
                 collide.Pos = info.Ipos;
                 collide.Direct = info.Inorm;
                 collide.Reflect = info.Inorm;
-                collide.Vel = ~Unknown70.Vel;
+                collide.Vel = ~Body.Vel;
                 node->func_0013B770(&collide, reinterpret_cast<const tCollideInfo*>(&info));
             }
         }
@@ -445,16 +445,16 @@ void cWipeOutMotion::hitRoller(cRollerNode* roller)
     t4Vector point;
     if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, normal, point)) {
         t4Vector direction = !normal;
-        t4Vector mine = Unknown70.pointVelocity(point);
+        t4Vector mine = Body.pointVelocity(point);
         t4Vector its = roller->pointVelocity(point);
         float speed = (mine - its) * direction;
         if (speed < 0.0f) {
-            t4Vector r1 = point - Unknown70.Pose.P;
+            t4Vector r1 = point - Body.Pose.P;
             t4Vector r2 = point - roller->Pose.P;
-            float mine2 = direction * ((Unknown70.getInvMOI() * (r1 % direction)) % r1);
+            float mine2 = direction * ((Body.getInvMOI() * (r1 % direction)) % r1);
             float its2 = direction * ((roller->getInvMOI() * (r2 % direction)) % r2);
-            t4Vector impulse = speed * -1.5f / (Unknown70.getInvM() + roller->getInvM() + mine2 + its2) * direction;
-            Unknown70.applyImpulse(r1, impulse);
+            t4Vector impulse = speed * -1.5f / (Body.getInvM() + roller->getInvM() + mine2 + its2) * direction;
+            Body.applyImpulse(r1, impulse);
             roller->applyImpulse(r2, -1.0f * impulse);
             roller->startRolling(0);
         }
@@ -469,76 +469,76 @@ INCLUDE_ASM("_Unknown/tu_0010C198", playGetUpAnim__14cWipeOutMotion);
 void cWipeOutMotion::playGetUpAnim()
 {
     const float limit = 0.70710677f;
-    t4Vector pivot(Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108(), 0.0f);
-    t4Vector before = Unknown170.xform(pivot);
+    t4Vector pivot(Model.Skeletons[Model.PartSkeletons[0]].getUnknown108(), 0.0f);
+    t4Vector before = Rotation.xform(pivot);
     t4Vector ahead = !(IntersectPos - Position);
-    float side = Unknown1A0 * ahead;
-    float front = Unknown190 * ahead;
-    if (Unknown46C0.getCurrentAnimID(0) == 0x2DD) {
-        rotateOrientation(Unknown190, 1.5707964f);
+    float side = Up * ahead;
+    float front = Side * ahead;
+    if (RiderAnim.getCurrentAnimID(0) == 0x2DD) {
+        rotateOrientation(Side, 1.5707964f);
         if (side > limit) {
-            Unknown46C0.play(0x24E, 0, 5);
+            RiderAnim.play(0x24E, 0, 5);
         } else if (front > limit) {
-            if (Unknown464->Unknown40 && Unknown420 == 2) {
-                rotateOrientation(Unknown1A0, 1.5707964f);
-                Unknown46C0.setHeadingOffset(0.0f);
-                Unknown1B4 = 0;
+            if (Entry->IsGoofy && BoardKind == 2) {
+                rotateOrientation(Up, 1.5707964f);
+                RiderAnim.setHeadingOffset(0.0f);
+                IsRidingFakie = 0;
             } else {
-                rotateOrientation(Unknown1A0, -1.5707964f);
-                Unknown46C0.setHeadingOffset(3.1415927f);
-                Unknown1B4 = 1;
+                rotateOrientation(Up, -1.5707964f);
+                RiderAnim.setHeadingOffset(3.1415927f);
+                IsRidingFakie = 1;
             }
-            if (Unknown420 == 2) {
-                Unknown46C0.play(0x253, 0, 5);
+            if (BoardKind == 2) {
+                RiderAnim.play(0x253, 0, 5);
             } else {
-                Unknown46C0.setUnknown014(1);
-                Unknown46C0.play(0x24F, 0, 5);
+                RiderAnim.setUnknown014(1);
+                RiderAnim.play(0x24F, 0, 5);
             }
         } else if (side < -limit) {
-            rotateOrientation(Unknown1A0, 3.1415927f);
-            Unknown46C0.play(0x24D, 0, 5);
+            rotateOrientation(Up, 3.1415927f);
+            RiderAnim.play(0x24D, 0, 5);
         } else {
-            if (Unknown464->Unknown40 && Unknown420 == 2) {
-                rotateOrientation(Unknown1A0, -1.5707964f);
+            if (Entry->IsGoofy && BoardKind == 2) {
+                rotateOrientation(Up, -1.5707964f);
             } else {
-                rotateOrientation(Unknown1A0, 1.5707964f);
+                rotateOrientation(Up, 1.5707964f);
             }
-            Unknown46C0.play(0x24F, 0, 5);
+            RiderAnim.play(0x24F, 0, 5);
         }
     } else {
-        rotateOrientation(Unknown190, -1.5707964f);
+        rotateOrientation(Side, -1.5707964f);
         if (side > limit) {
-            rotateOrientation(Unknown1A0, 3.1415927f);
-            Unknown46C0.play(0x24A, 0, 5);
+            rotateOrientation(Up, 3.1415927f);
+            RiderAnim.play(0x24A, 0, 5);
         } else if (front > limit) {
-            if (Unknown464->Unknown40 && Unknown420 == 2) {
-                rotateOrientation(Unknown1A0, 1.5707964f);
-                Unknown46C0.setHeadingOffset(0.0f);
-                Unknown1B4 = 0;
+            if (Entry->IsGoofy && BoardKind == 2) {
+                rotateOrientation(Up, 1.5707964f);
+                RiderAnim.setHeadingOffset(0.0f);
+                IsRidingFakie = 0;
             } else {
-                rotateOrientation(Unknown1A0, -1.5707964f);
-                Unknown46C0.setHeadingOffset(3.1415927f);
-                Unknown1B4 = 1;
+                rotateOrientation(Up, -1.5707964f);
+                RiderAnim.setHeadingOffset(3.1415927f);
+                IsRidingFakie = 1;
             }
-            if (Unknown420 == 2) {
-                Unknown46C0.play(0x252, 0, 5);
+            if (BoardKind == 2) {
+                RiderAnim.play(0x252, 0, 5);
             } else {
-                Unknown46C0.setUnknown014(1);
-                Unknown46C0.play(0x24C, 0, 5);
+                RiderAnim.setUnknown014(1);
+                RiderAnim.play(0x24C, 0, 5);
             }
         } else if (side < -limit) {
-            Unknown46C0.play(0x24B, 0, 5);
+            RiderAnim.play(0x24B, 0, 5);
         } else {
-            if (Unknown464->Unknown40 && Unknown420 == 2) {
-                rotateOrientation(Unknown1A0, -1.5707964f);
+            if (Entry->IsGoofy && BoardKind == 2) {
+                rotateOrientation(Up, -1.5707964f);
             } else {
-                rotateOrientation(Unknown1A0, 1.5707964f);
+                rotateOrientation(Up, 1.5707964f);
             }
-            Unknown46C0.play(0x24C, 0, 5);
+            RiderAnim.play(0x24C, 0, 5);
         }
     }
-    t4Vector moved = Unknown46C0.getCurrentAnimPosition(0);
-    t4Vector after = Unknown170.xform(moved);
+    t4Vector moved = RiderAnim.getCurrentAnimPosition(0);
+    t4Vector after = Rotation.xform(moved);
     Position += before - after;
     setMotionState(6);
     setControlState(CS_WipeoutRecover);
@@ -549,69 +549,68 @@ INCLUDE_ASM("_Unknown/tu_0010C198", playFallAnim__14cWipeOutMotion);
 #ifdef SKIP_ASM
 void cWipeOutMotion::playFallAnim()
 {
-    int lying = Unknown46C0.getCurrentAnimCategory(0) == 0x11;
-    float along = Unknown1A0 * GroundNormal;
+    int lying = RiderAnim.getCurrentAnimCategory(0) == 0x11;
+    float along = Up * GroundNormal;
     gpBXAudio->WipeoutHit(this);
     if (along < -0.7f) {
         if (lying) {
-            Unknown46C0.play(0x2E4, 0, 5);
+            RiderAnim.play(0x2E4, 0, 5);
         } else {
-            Unknown46C0.play(0x2EB, 0, 5);
+            RiderAnim.play(0x2EB, 0, 5);
         }
         return;
     }
     if (along > 0.7f) {
         if (lying) {
-            Unknown46C0.play(0x2E3, 0, 5);
+            RiderAnim.play(0x2E3, 0, 5);
         } else {
-            Unknown46C0.play(0x2EA, 0, 5);
+            RiderAnim.play(0x2EA, 0, 5);
         }
         return;
     }
-    along = Unknown190 * GroundNormal;
+    along = Side * GroundNormal;
     if (along > 0.7f) {
         if (lying) {
-            Unknown46C0.play(0x2E5, 0, 5);
+            RiderAnim.play(0x2E5, 0, 5);
         } else {
-            Unknown46C0.play(0x2EC, 0, 5);
+            RiderAnim.play(0x2EC, 0, 5);
         }
         return;
     }
     if (along < -0.7f) {
         if (lying) {
-            Unknown46C0.play(0x2E6, 0, 5);
+            RiderAnim.play(0x2E6, 0, 5);
         } else {
-            Unknown46C0.play(0x2ED, 0, 5);
+            RiderAnim.play(0x2ED, 0, 5);
         }
         return;
     }
-    along = Unknown180 * GroundNormal;
+    along = Forward * GroundNormal;
     if (along > 0.0f) {
         if (lying) {
-            Unknown46C0.play(0x2E1, 0, 5);
+            RiderAnim.play(0x2E1, 0, 5);
         } else {
-            Unknown46C0.play(0x2E8, 0, 5);
+            RiderAnim.play(0x2E8, 0, 5);
         }
     } else {
         if (lying) {
-            Unknown46C0.play(0x2E2, 0, 5);
+            RiderAnim.play(0x2E2, 0, 5);
         } else {
-            Unknown46C0.play(0x2E9, 0, 5);
+            RiderAnim.play(0x2E9, 0, 5);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0010C198", getSnowForce__14cWipeOutMotionPC12tAIUnknown24ff);
+INCLUDE_ASM("_Unknown/tu_0010C198", getSnowForce__14cWipeOutMotionPC9tSurfDataff);
 #ifdef SKIP_ASM
-extern float D_0031D304;
 
 // The snow's push on the body at a depth, like cGroundMotion::getSnowForce.
-float cWipeOutMotion::getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed)
+float cWipeOutMotion::getSnowForce(const tSurfData* surface, float depth, float depthSpeed)
 {
     float force;
     if (depth > 0.0f) {
-        force = -(surface->Gravity / D_0031D304) * depth;
+        force = -(surface->Gravity / kSnowForceDivisor) * depth;
         if (depthSpeed > 0.0f) {
             force += -surface->PowderDamping * depthSpeed;
         }
@@ -637,23 +636,23 @@ bool cWipeOutMotion::findGround()
 {
     tIntersectInfo info;
     t4Vector reach = 400.0f * GroundNormal;
-    t4Vector offset = Unknown170.xform(t4Vector(Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108(), 0.0f));
+    t4Vector offset = Rotation.xform(t4Vector(Model.Skeletons[Model.PartSkeletons[0]].getUnknown108(), 0.0f));
     t4Vector centre = Position + offset - offset * GroundNormal * GroundNormal;
     cWorldLine line(centre - reach, centre + reach, 0.5f, kIntPrecision_Med);
     if (terrainIntersect(&gCourseData, &line, &info, 0) < 0.0f) {
         GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
-        SlipDir = !(Unknown1A0 - Unknown1A0 * GroundNormal * GroundNormal);
-        Unknown2B0 = Unknown1A0;
-        Unknown2E0 = tUnknown2E0_3;
+        SlipDir = !(Up - Up * GroundNormal * GroundNormal);
+        Unknown2B0 = Up;
+        HitType = tUnknown2E0_3;
         return false;
     } else {
         SurfaceType = info.Stype;
-        Unknown2E0 = info.HitType;
+        HitType = info.HitType;
         GroundNormal = info.Inorm;
-        SlipDir = !(Unknown1A0 - Unknown1A0 * GroundNormal * GroundNormal);
+        SlipDir = !(Up - Up * GroundNormal * GroundNormal);
         SnowOffset = (Position - info.Ipos) * GroundNormal;
-        Unknown2B0 = func_00128A18(GroundNormal, Unknown1A0);
-        Unknown2D0 = info.Ipos;
+        Unknown2B0 = func_00128A18(GroundNormal, Up);
+        SurfacePos = info.Ipos;
         return true;
     }
 }
@@ -667,7 +666,7 @@ void cWipeOutMotion::writeToReplayFrame(cBxReplayFrame* frame)
     state.StateMarker = 0xDEADBF24;
     state.StateSize = sizeof(cWipeoutMotionState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cWipeoutMotionState));
-    Unknown70.writeToReplayFrame(frame);
+    Body.writeToReplayFrame(frame);
 }
 #endif
 
@@ -677,7 +676,7 @@ void cWipeOutMotion::readFromReplayFrame(cBxReplayFrame* frame)
 {
     cWipeoutMotionState& state = *this;
     frame->read(reinterpret_cast<char*>(&state), sizeof(cWipeoutMotionState));
-    Unknown70.readFromReplayFrame(frame);
+    Body.readFromReplayFrame(frame);
 }
 #endif
 
@@ -705,7 +704,7 @@ INCLUDE_ASM("_Unknown/tu_0010C198", resolve__21cWipeOutRecoverMotion);
 // Lets the rider slide on the ground while he gets up, and turns him to face down the course.
 void cWipeOutRecoverMotion::resolve()
 {
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[SurfaceType];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
     float along = GroundNormal.Vector.Z * surface->Gravity;
     t4Vector accel(GroundNormal.Vector.X * along, GroundNormal.Vector.Y * along, along - surface->Gravity, 0.0f);
     Position += Velocity * (1.0f / 60.0f);
@@ -723,7 +722,7 @@ void cWipeOutRecoverMotion::resolve()
     t4Vector facing = IntersectPos - Position;
     facing = !(facing - GroundNormal * (facing * GroundNormal));
     rotation.prerotateto(rotation.xform(ahead), facing);
-    Unknown170 = func_00250A48(Unknown170, rotation, 1.0f / 12.0f);
+    Rotation = slerp(Rotation, rotation, 1.0f / 12.0f);
     updateOrientationImplicit();
     Unknown470.sphMask = kGetUpSphereMask;
     checkObjectCollisions();

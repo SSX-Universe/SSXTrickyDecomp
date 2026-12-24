@@ -47,9 +47,9 @@ public:
     virtual void SetTVDisplayFormat(GMDisplayFormat format);   // slot 35
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 36
     virtual const tTVDisplayFormat& GetTVDisplayFormat();      // slot 37
-    virtual void func_001E1088(int value); // slot 38 (loading screens call it with 0x10)
-    virtual void func_001E1090(); // slot 39 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E10B0(); // slot 40 (signature unknown, declared to keep the vtable order)
+    virtual void InitTextures(int value); // slot 38 (loading screens call it with 0x10)
+    virtual void UploadTextures(); // slot 39 (signature unknown, declared to keep the vtable order)
+    virtual void PurgeTextures(); // slot 40 (signature unknown, declared to keep the vtable order)
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType); // slot 41
     virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
                            unsigned int mipLevels, int texelFormat, int clutFormat, const char* clut,
@@ -106,27 +106,38 @@ public:
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset);
-    virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs); // slot 85: unpacks a mesh quad
+    // slot 85: unpacks a mesh quad
+    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
     virtual void SetShinyBoarder(bool shiny);                  // slot 86
-    virtual void func_001E9068(); // slot 87: clears the patch manager's patches
-    virtual void func_001E9038(); // slot 88: draws the patch manager's patches
-    virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
+    // Descriptive name: has the patch manager forget its patches.
+    virtual void clearPatches(); // slot 87: clears the patch manager's patches
+    // Descriptive name: has the patch manager draw its patches.
+    virtual void drawPatches(); // slot 88: draws the patch manager's patches
+    // Descriptive name: passes a patch on to the patch manager.
+    // slot 89: adds a patch to the patch manager
+    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
     virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
-    virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices); // slot 91: draws a rider's model (matrices isn't used)
+    // slot 91: draws a rider's model (matrices isn't used)
+    virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices);
     // slot 92 is the base class's
-    virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
+        const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
     // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
-    virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour);
+    virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour);
     // slot 95 is the base class's
     virtual void* getCurrentFrameCount();                             // slot 96
     // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
                                          int count, t4Matrix* out);
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data); // slot 98
-    virtual void func_001DEE80(int numMatrices, const unsigned long* const* matrices); // slot 99: sends the light matrices and the matrices to VU1
-    virtual void func_001DF2D8(int numMatrices, const unsigned long* const* matrices); // slot 100: sends the matrices alone
-    virtual void func_001DF120(float scale); // slot 101: divides LightMatrix0 by scale and sends the light matrices
+    // Descriptive name: sends the light matrices and a block of matrices to VU1.
+    // slot 99: sends the light matrices and the matrices to VU1
+    virtual void sendLightsAndMatrices(int numMatrices, const unsigned long* const* matrices);
+    // Descriptive name: sends a block of matrices to VU1.
+    // slot 100: sends the matrices alone
+    virtual void sendMatrices(int numMatrices, const unsigned long* const* matrices);
+    virtual void InitCharMatrices(float scale); // slot 101: divides LightMatrix0 by scale and sends the light matrices
     void ComputeNetMatrix(); // SSX 3's name
     // Descriptive name: Sets the VU1 program and its packet in the current draw state.
     void SetVu1Program(int value, int value2);
@@ -272,7 +283,7 @@ public:
     /* 0x70C */ char Unknown70C[0x4];
     /* 0x710 */ char ThreadStack[0x1000]; // the render thread's stack (SSX 3's name)
     /* 0x1710 */ int ZBufferPage; // the page the z buffer starts at (SSX 3's name)
-    /* 0x1714 */ int Unknown1714; // four values the texture manager is set up with (func_001E1090)
+    /* 0x1714 */ int Unknown1714; // four values the texture manager is set up with (UploadTextures)
     /* 0x1718 */ int Unknown1718;
     /* 0x171C */ int Unknown171C;
     /* 0x1720 */ int Unknown1720;

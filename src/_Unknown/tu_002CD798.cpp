@@ -5,17 +5,17 @@
 #include "memclass.h"
 #include "realthread.h"
 
-// The memory of class 0 (or the first given to func_002CD798).
+// The memory of class 0 (or the first given to MEM_initadr).
 // Descriptive name: The memory block that the default heap was made from.
 extern void* gDefaultHeap;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002CD798", func_002CD798);
+INCLUDE_ASM("_Unknown/tu_002CD798", MEM_initadr);
 #ifdef SKIP_ASM
 // Makes the memory class 0, which class 1 shares.
-int func_002CD798(void* memory, int size)
+int MEM_initadr(void* memory, int size)
 {
-    int result = func_002CD278(0, "RAM", memory, size, 0x40, 0x80, 0, 0, 0, 0, 1, func_002CD790);
+    int result = MEMCLASS_create(0, "RAM", memory, size, 0x40, 0x80, 0, 0, 0, 0, 1, func_002CD790);
     memclass[1] = memclass[0];
     if (!gDefaultHeap) {
         gDefaultHeap = memory;
@@ -33,7 +33,7 @@ int func_002CD820(int size)
     REAL_addexit(func_002CD8B0);
     gDefaultHeap = libc__malloc(size);
     if (gDefaultHeap) {
-        result = func_002CD798(gDefaultHeap, size);
+        result = MEM_initadr(gDefaultHeap, size);
         memclass[0]->freeadr = gDefaultHeap;
     }
     return result;

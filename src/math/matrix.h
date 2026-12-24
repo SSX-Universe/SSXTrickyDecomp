@@ -153,7 +153,7 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
-    // SSX 3's rotations. In line in func_00202B00 (setRotation, rotate) and solveTwoBoneIK (setRotation, preRotate).
+    // SSX 3's rotations. In line in mixJoints (setRotation, rotate) and solveTwoBoneIK (setRotation, preRotate).
     void setRotation(const t4Vector& axis, float angle);
     void rotate(const t4Vector& axis, float angle);
     void preRotate(const t4Vector& axis, float angle); // keeps the translation
@@ -402,7 +402,7 @@ inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
 }
 
 // Descriptive name: a transform's position. An inline of the original, inferred: by value through a local, which is why
-// func_00199320 and cBoarderSphereTree::Update store the copy twice (Update is at 91% with the row copied directly).
+// drawInstance and cBoarderSphereTree::Update store the copy twice (Update is at 91% with the row copied directly).
 inline t4Vector getMatrixPosition(const t4Matrix& m)
 {
     t4Vector position = m.Rows[3];

@@ -53,7 +53,7 @@ cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScr
     : cBxSortObjNode(bucket, 0x3E9)
 {
     setRider(rider, start, end);
-    Unknown0E4 = static_cast<tInstanceRecord*>(unknown);
+    Instance = static_cast<tInstanceRecord*>(unknown);
     Script = getWScriptScript(&gCourseData, script);
     Unknown3C = 0;
     Unknown40 = 0.0f;
@@ -152,7 +152,7 @@ cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider
     : cBxSortObjNode(bucket, 0x3E9)
 {
     setRider(rider, start, end);
-    Unknown0E4 = 0;
+    Instance = 0;
     Script = getNamedScript(&gCourseData, script);
     Unknown3C = 0;
     Unknown40 = 0.0f;
@@ -248,20 +248,20 @@ int cScriptNode::runCommand()
         makeEffect(command);
         break;
     case 3:
-        if (Unknown0E4 == 0) {
+        if (Instance == 0) {
             break;
         }
         // falls through
     case 9: {
-        cControllerNode* node = Unknown0E4->m_pActiveNode;
+        cControllerNode* node = Instance->m_pActiveNode;
         if (node) {
             node->signal(command->Args[0].Integer, command->Args[1].Real);
         }
         break;
     }
     case 10:
-        if (Unknown0E4) {
-            cControllerNode* node = Unknown0E4->m_pActiveNode;
+        if (Instance) {
+            cControllerNode* node = Instance->m_pActiveNode;
             if (node) {
                 if (command->Args[0].Integer == 0) {
                     node->expire(false);
@@ -272,8 +272,8 @@ int cScriptNode::runCommand()
         }
         return 1;
     case 11:
-        if (Unknown0E4) {
-            cControllerNode* node = Unknown0E4->m_pActiveNode;
+        if (Instance) {
+            cControllerNode* node = Instance->m_pActiveNode;
             if (node && command->Args[0].Integer == 0) {
                 node->loseFocus();
             }
@@ -290,7 +290,7 @@ int cScriptNode::runCommand()
             }
             break;
         case 3:
-            if (Unknown0E4->m_pActiveNode) {
+            if (Instance->m_pActiveNode) {
                 return -1;
             }
             break;
@@ -335,7 +335,7 @@ int cScriptNode::runCommand()
         break;
     }
     case 8:
-        gpBXAudio->WorldSound(Unknown0E4, command->Args[0].Integer);
+        gpBXAudio->WorldSound(Instance, command->Args[0].Integer);
         break;
     case 13:
         reinterpret_cast<cBoarder*>(Rider)->Unknown304 = 1;
@@ -351,7 +351,7 @@ int cScriptNode::runCommand()
         reinterpret_cast<cBoarder*>(Rider)->flagEventTimeBonus(command->Args[0].Real);
         break;
     case 17:
-        reinterpret_cast<cBoarder*>(Rider)->func_0011E910(command->Args[0].Real);
+        reinterpret_cast<cBoarder*>(Rider)->limitSpeedBoost(command->Args[0].Real);
         func_002340B8(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case 18:
@@ -397,7 +397,7 @@ INCLUDE_ASM("object/scriptnode", makeNode__11cScriptNodeP17tScriptArgCommand);
 // Makes the node a command asks for on the script's instance, in place of the one that drives it now.
 void cScriptNode::makeNode(tScriptArgCommand* command)
 {
-    cControllerNode* node = Unknown0E4->m_pActiveNode;
+    cControllerNode* node = Instance->m_pActiveNode;
     const tCollideInfo* collide = reinterpret_cast<const tCollideInfo*>(&Start);
     const tCollideInfo* start = Flag0D0 ? collide : 0;
     if (node) {
@@ -414,7 +414,7 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
         }
         if (command->Args[0].Integer == 20) {
             new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
-                cMeshAnimNode(3, Unknown0E4, reinterpret_cast<tMakeMeshAnimData*>(command), start, node);
+                cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, node);
             delete node;
             return;
         }
@@ -423,96 +423,96 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     switch (command->Args[0].Integer) {
     case 0:
         new ("Roller", 0x40000000)
-            cRollerNode(3, Unknown0E4, reinterpret_cast<cBoarder*>(Rider), collide, &End,
+            cRollerNode(3, Instance, reinterpret_cast<cBoarder*>(Rider), collide, &End,
                         reinterpret_cast<tMakeRollerData*>(command));
         break;
     case 2:
-        new ("Debounce", 0x40000000) cDebounceNode(3, Unknown0E4, reinterpret_cast<tMakeDebounceData*>(command));
+        new ("Debounce", 0x40000000) cDebounceNode(3, Instance, reinterpret_cast<tMakeDebounceData*>(command));
         break;
     case 0x100:
         new ("AnimObject", 0x40000000)
-            cAnimObjectNode(3, 0x100, Unknown0E4, reinterpret_cast<tAnimObjectData*>(command),
+            cAnimObjectNode(3, 0x100, Instance, reinterpret_cast<tAnimObjectData*>(command),
                             reinterpret_cast<int>(start), 1);
         break;
     case 0x101:
         new ("AnimDelta", 0x40000000)
-            cAnimDeltaNode(3, Unknown0E4, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
+            cAnimDeltaNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case 0x102:
         new ("AnimCombo", 0x40000000)
-            cAnimComboNode(3, Unknown0E4, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
+            cAnimComboNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case 5:
-        makeDead(Unknown0E4, reinterpret_cast<tMakeDeadData*>(command));
+        makeDead(Instance, reinterpret_cast<tMakeDeadData*>(command));
         break;
     case 6:
-        new ("Counter", 0x40000000) cCounterNode(3, Unknown0E4, reinterpret_cast<tMakeCounterData*>(command));
+        new ("Counter", 0x40000000) cCounterNode(3, Instance, reinterpret_cast<tMakeCounterData*>(command));
         break;
     case 7:
-        new ("Boost", 0x40000000) cBoostNode(3, 7, Unknown0E4, reinterpret_cast<tMakeBoostData*>(command));
+        new ("Boost", 0x40000000) cBoostNode(3, 7, Instance, reinterpret_cast<tMakeBoostData*>(command));
         break;
     case 8:
-        new ("Timer", 0x40000000) cTimerNode(3, Unknown0E4, reinterpret_cast<tMakeTimerData*>(command));
+        new ("Timer", 0x40000000) cTimerNode(3, Instance, reinterpret_cast<tMakeTimerData*>(command));
         break;
     case 9:
-        new ("Rail", 0x40000000) cRailNode(3, Unknown0E4, reinterpret_cast<tMakeRailData*>(command));
+        new ("Rail", 0x40000000) cRailNode(3, Instance, reinterpret_cast<tMakeRailData*>(command));
         break;
     case 10:
-        new ("UVScroll", 0x40000000) cUVScrollNode(3, 10, Unknown0E4, reinterpret_cast<tMakeUVScrollData*>(command));
+        new ("UVScroll", 0x40000000) cUVScrollNode(3, 10, Instance, reinterpret_cast<tMakeUVScrollData*>(command));
         break;
     case 11:
-        new ("TexFlip", 0x40000000) cTexFlipNode(3, Unknown0E4, reinterpret_cast<tMakeTexFlipData*>(command));
+        new ("TexFlip", 0x40000000) cTexFlipNode(3, Instance, reinterpret_cast<tMakeTexFlipData*>(command));
         break;
     case 19:
         new ("UVScrollTexFlip", 0x40000000)
-            cUVScrollTexFlipNode(3, Unknown0E4, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
+            cUVScrollTexFlipNode(3, Instance, reinterpret_cast<tMakeUVScrollTexFlipData*>(command));
         break;
     case 12:
-        new ("Fence", 0x40000000) cFenceNode(3, Unknown0E4, reinterpret_cast<tMakeFenceData*>(command), collide);
+        new ("Fence", 0x40000000) cFenceNode(3, Instance, reinterpret_cast<tMakeFenceData*>(command), collide);
         break;
     case 13:
-        new ("Flag", 0x40000000) cFlagNode(3, Unknown0E4, reinterpret_cast<tMakeFlagData*>(command));
+        new ("Flag", 0x40000000) cFlagNode(3, Instance, reinterpret_cast<tMakeFlagData*>(command));
         break;
     case 14:
-        new ("Cracked", 0x40000000) cCrackedNode(3, Unknown0E4, reinterpret_cast<tMakeCrackedData*>(command), collide);
+        new ("Cracked", 0x40000000) cCrackedNode(3, Instance, reinterpret_cast<tMakeCrackedData*>(command), collide);
         break;
     case 15:
-        new ("LapBoost", 0x40000000) cLapBoostNode(3, Unknown0E4, reinterpret_cast<tMakeLapBoostData*>(command));
+        new ("LapBoost", 0x40000000) cLapBoostNode(3, Instance, reinterpret_cast<tMakeLapBoostData*>(command));
         break;
     case 16:
         new ("RandomBoost", 0x40000000)
-            cRandomBoostNode(3, Unknown0E4, reinterpret_cast<tMakeRandomBoostData*>(command));
+            cRandomBoostNode(3, Instance, reinterpret_cast<tMakeRandomBoostData*>(command));
         break;
     case 17:
-        new ("CrowdBox", 0x40000000) cCrowdBoxNode(3, Unknown0E4, reinterpret_cast<tMakeCrowdBoxData*>(command));
+        new ("CrowdBox", 0x40000000) cCrowdBoxNode(3, Instance, reinterpret_cast<tMakeCrowdBoxData*>(command));
         break;
     case 18:
-        new ("ZBoost", 0x40000000) cZBoostNode(3, Unknown0E4, reinterpret_cast<tMakeZBoostData*>(command));
+        new ("ZBoost", 0x40000000) cZBoostNode(3, Instance, reinterpret_cast<tMakeZBoostData*>(command));
         break;
     case 0x103:
         new ("AnimTexFlip", 0x40000000)
-            cAnimTexFlipNode(3, Unknown0E4, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
+            cAnimTexFlipNode(3, Instance, reinterpret_cast<tAnimObjectData*>(command), reinterpret_cast<int>(start));
         break;
     case 20:
         new (new ("cMeshAnim", 0x60000000) char[sizeof(cMeshAnimNode)])
-            cMeshAnimNode(3, Unknown0E4, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
+            cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
         break;
     case 21:
         if (reinterpret_cast<cBoarder*>(Rider)) {
             new ("TrickTrigger", 0x40000000)
-                cTrickTriggerNode(3, Unknown0E4, reinterpret_cast<tMakeTrickTriggerData*>(command),
+                cTrickTriggerNode(3, Instance, reinterpret_cast<tMakeTrickTriggerData*>(command),
                                   reinterpret_cast<cBoarder*>(Rider));
         }
         break;
     case 22:
-        new ("Particle", 0x40000000) cParticleNode(3, Unknown0E4, reinterpret_cast<tMakeParticleData*>(command));
+        new ("Particle", 0x40000000) cParticleNode(3, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case 23:
-        new ("Movie", 0x40000000) cMovieNode(3, Unknown0E4, reinterpret_cast<tMakeNodeData*>(command));
+        new ("Movie", 0x40000000) cMovieNode(3, Instance, reinterpret_cast<tMakeNodeData*>(command));
         break;
     case 24:
         new ("TubeEndBoost", 0x40000000)
-            cTubeEndBoostNode(3, Unknown0E4, reinterpret_cast<tMakeTubeEndBoostData*>(command));
+            cTubeEndBoostNode(3, Instance, reinterpret_cast<tMakeTubeEndBoostData*>(command));
         break;
     }
 }
@@ -531,24 +531,24 @@ INCLUDE_ASM("object/scriptnode", makeEffect__11cScriptNodeP17tScriptArgCommand);
 // Makes the emitter or the spline path a command asks for.
 void cScriptNode::makeEffect(tScriptArgCommand* command)
 {
-    if (Unknown0E4 && Unknown0E4->m_pActiveNode && Unknown0E4->m_pActiveNode->ObjNodeType == 5) {
+    if (Instance && Instance->m_pActiveNode && Instance->m_pActiveNode->ObjNodeType == 5) {
         return;
     }
     switch (command->Args[0].Integer) {
     case 0:
         new (new ("Emitter", 0x60000000) char[sizeof(cEmitterNode)])
-            cEmitterNode(4, Unknown0E4, reinterpret_cast<tMakeParticleData*>(command));
+            cEmitterNode(4, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case 2:
         if (canAddEmitter(reinterpret_cast<cBoarder*>(Rider))) {
             new (new ("CollideEmitter", 0x60000000) char[sizeof(cCollideEmitterNode)]) cCollideEmitterNode(
-                4, Unknown0E4, reinterpret_cast<cBoarder*>(Rider), &Start,
+                4, Instance, reinterpret_cast<cBoarder*>(Rider), &Start,
                 reinterpret_cast<tMakeParticleData*>(command));
         }
         break;
     case 1:
         if (command->Args[1].Integer != -1) {
-            new ("SplinePath", 0x40000000) cSplinePathNode(3, Unknown0E4, reinterpret_cast<tSplinePathData*>(command));
+            new ("SplinePath", 0x40000000) cSplinePathNode(3, Instance, reinterpret_cast<tSplinePathData*>(command));
         }
         break;
     }
@@ -566,9 +566,9 @@ cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNod
     if (saved[0] == -1) {
         Rider = 0;
     } else {
-        Rider = reinterpret_cast<tScriptRider*>(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[saved[0]]);
+        Rider = reinterpret_cast<tScriptRider*>(cAppMan::TheAppMan->Game->AI->Boarders[saved[0]]);
     }
-    Unknown0E4 = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
 }
 #endif
 
@@ -588,7 +588,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
         saved[0] = -1;
     }
     data->write(reinterpret_cast<const char*>(saved), 8);
-    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown0E4), data);
+    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
 }
 #endif
 

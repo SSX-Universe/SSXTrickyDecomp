@@ -11,7 +11,8 @@ struct tCourseOrder {
 };
 // Descriptive name: The courses in the order the results go through them (8 entries).
 extern tCourseOrder kCourseOrder[8];
-extern tCourseOrder D_00335370[8]; // the same for the other kind of race: the values are its scores
+// Descriptive name: The order of the courses in showoff, with the scores for the medals.
+extern tCourseOrder kShowoffCourseOrder[8]; // the same for the other kind of race: the values are its scores
 
 // The place of a course in one of the two; the last one's entry if it isn't in there.
 // Descriptive name: the race order's entry for a venue, and its place.
@@ -29,5 +30,10 @@ tVenue getRaceVenue(int index); // entries of three tables, -1 when out of range
 tVenue getShowoffVenue(int index);
 // Descriptive name: the venue at a place in the list of all venues.
 tVenue getVenue(int index);
+
+// Descriptive name: Set when prize 6 was given.
+extern bool gPrize6Given;
+// Descriptive name: Set when prize 7 was given.
+extern bool gPrize7Given;
 
 #endif /* UNKNOWN_TU_0016B9A0_H */

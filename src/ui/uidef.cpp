@@ -56,10 +56,10 @@ INCLUDE_ASM("ui/uidef", render__10cFE3DGroupi);
 #ifdef SKIP_ASM
 void cFE3DGroup::render(int value)
 {
-    if (Unknown14) {
-        cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
+    if (Visible) {
+        cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->GraphicsMan;
         int saved = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(saved + Unknown70);
+        graphics->SetDrawLayer(saved + DrawLayer);
         cUnknown270218 matrix;
         static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
         copyMatrix(&matrix, reinterpret_cast<const t4Matrix*>(value));
@@ -75,10 +75,10 @@ INCLUDE_ASM("ui/uidef", renderText__10cFE3DGroup);
 #ifdef SKIP_ASM
 void cFE3DGroup::renderText()
 {
-    if (Unknown14) {
-        cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
+    if (Visible) {
+        cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->GraphicsMan;
         int saved = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(saved + Unknown70);
+        graphics->SetDrawLayer(saved + DrawLayer);
         cListFE3DRenderTextOp op;
         List.traverseFlat(&op);
         graphics->SetDrawLayer(saved);
@@ -90,7 +90,7 @@ INCLUDE_ASM("ui/uidef", update__10cFE3DGroup);
 #ifdef SKIP_ASM
 void cFE3DGroup::update()
 {
-    if (Unknown10) {
+    if (Active) {
         cListFE3DUpdateOp op;
         List.traverseFlat(&op);
         updateActivity();
@@ -307,20 +307,20 @@ INCLUDE_ASM("ui/uidef", setActiveDefaultStartData__10cFE3DThing);
 void cFE3DThing::setActiveDefaultStartData()
 {
     if (Unknown1C == 0) {
-        switch (Unknown20) {
+        switch (TweenKind) {
         case 1:
         case 2:
-            setTweenStart(Unknown20, Unknown80);
+            setTweenStart(TweenKind, Position);
             break;
         case 3:
         case 6:
-            setTweenStart(Unknown20, t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+            setTweenStart(TweenKind, t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
             break;
         case 4:
-            setTweenStart(Unknown20, t4Vector(1.0f, 1.0f, 1.0f, 0.0f));
+            setTweenStart(TweenKind, t4Vector(1.0f, 1.0f, 1.0f, 0.0f));
             break;
         case 5:
-            setTweenStart(Unknown20, reinterpret_cast<const t4Vector&>(Unknown60));
+            setTweenStart(TweenKind, reinterpret_cast<const t4Vector&>(Colour));
             break;
         case 0:
             break;
@@ -369,11 +369,11 @@ void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int lo
     default:
         return;
     }
-    Unknown20 = kind;
-    Unknown28 = duration;
+    TweenKind = kind;
+    TweenDuration = duration;
     Unknown2C = loop;
-    Unknown24 = 0;
-    Unknown30 = 0;
+    TweenTime = 0;
+    TweenReversed = 0;
     Unknown18 = 0;
 }
 #endif
@@ -382,8 +382,8 @@ INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DThing::skipActivity()
 {
-    if (Unknown10 != 0 && Unknown2C == 0) {
-        Unknown24 = Unknown28;
+    if (Active != 0 && Unknown2C == 0) {
+        TweenTime = TweenDuration;
         updateActivity();
     }
 }
@@ -394,7 +394,7 @@ INCLUDE_ASM("ui/uidef", resetActivity__10cFE3DThing);
 void cFE3DThing::resetActivity()
 {
     Unknown18 = 1;
-    Unknown24 = 0;
+    TweenTime = 0;
     updateActivity();
 }
 #endif
@@ -405,7 +405,7 @@ INCLUDE_ASM("ui/uidef", getOverlay__FPvi);
 // Descriptive name: Returns the overlay picture with the index.
 void* getOverlay(void* object, int index)
 {
-    return getPicture(static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown728, index);
+    return getPicture(static_cast<cApplication*>(cAppMan::TheAppMan)->Pictures, index);
 }
 #endif
 

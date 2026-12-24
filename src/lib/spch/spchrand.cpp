@@ -107,9 +107,9 @@ void func_002BE880(unsigned short value, unsigned short tag)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchrand", func_002BE8C8);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_InitRandom);
 #ifdef SKIP_ASM
-void func_002BE8C8(unsigned int seed)
+void iSPCH_InitRandom(unsigned int seed)
 {
     for (int i = 0; i < 32; i++) {
         gRandArray[i][0] = 0xFFFF;
@@ -120,9 +120,9 @@ void func_002BE8C8(unsigned int seed)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchrand", func_002BE908);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_Rand);
 #ifdef SKIP_ASM
-int func_002BE908(int range, int tag)
+int iSPCH_Rand(int range, int tag)
 {
     int lim = range / 2;
     int tries = 0;

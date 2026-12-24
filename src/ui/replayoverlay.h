@@ -11,14 +11,16 @@ class cBoarder;
 class cFont;
 
 // A picture of the full button list, from the list's middle. Size 0xC.
-struct tUnknown33F0B0 {
+// Descriptive name: A picture of the full button list.
+struct tButtonListPicture {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;
     /* 0x8 */ int Picture;
 };
 
 // A text of the full button list, with the lines from it to its button. Size 0x20.
-struct tUnknown33F150 {
+// Descriptive name: A text of the full button list with the lines to its button.
+struct tButtonListText {
     /* 0x00 */ float X;
     /* 0x04 */ float Y;
     /* 0x08 */ int Text;
@@ -50,24 +52,31 @@ public:
     void slidePanel();
     // Descriptive name: Draws the text of the replay's state.
     void drawStateText(); // the panel's texts
-    void func_001EDED0(int value);
-    void func_001EE660();
-    void func_001EE6E8();
+    // Descriptive name: shows a message over the replay for a while.
+    void showMessage(int value);
+    // Descriptive name: sets the view up in which the timeline is drawn.
+    void beginTimelineView();
+    // Descriptive name: ends the view that beginTimelineView set up.
+    void endTimelineView();
     // Descriptive name: Draws the marks on the replay timeline.
     void drawTimelineMarks();
     // Descriptive name: Draws the replay timeline.
     void drawTimeline();
-    void func_001EE720(); // the short list of the buttons, without the replay controls
+    // Descriptive name: draws the short list of the buttons, without the replay controls.
+    void drawShortHelp(); // the short list of the buttons, without the replay controls
     // Descriptive name: Draws the help for the replay controls.
     void drawHelp(); // the full list of the buttons
 
     // Declared in the reverse of the order retail keeps their copies in.
-    void func_001F07F8() { Unknown49C = true; }
+    // Descriptive name: draws the help in faint colours.
+    void dim() { Unknown49C = true; }
     void func_001F07E8() { Unknown498 = true; }
-    void func_001F07E0() { Unknown49C = false; }
+    // Descriptive name: draws the help in full colours again.
+    void undim() { Unknown49C = false; }
     void func_001F07D8() { Unknown498 = false; }
 
-    /* 0x348 */ cFont* Unknown348;
+    // Descriptive name: The font of the overlay's texts, the application's menu font.
+    /* 0x348 */ cFont* MessageFont;
     /* 0x34C */ cFont* Unknown34C;
     // Descriptive name: The top of the sliding panel.
     /* 0x350 */ float PanelTop; // the top of the panel, which slides to one of the next two
@@ -81,9 +90,10 @@ public:
     /* 0x36C */ float Unknown36C;
     /* 0x370 */ int Unknown370; // the width of the title
     /* 0x374 */ int Unknown374; // the height of the title's font
-    /* 0x378 */ cUnknown1956B0 Unknown378; // what the replay holds
+    // Descriptive name: What the replay holds, filled by fillSaveInfo.
+    /* 0x378 */ cReplaySaveInfo SaveInfo; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
-    /* 0x430 */ cUnknown195440 Unknown430; // the slots the replay is told to follow
+    /* 0x430 */ cHighlightPlaylist Unknown430; // the slots the replay is told to follow
     // Descriptive name: How many ticks the view covers.
     /* 0x460 */ int ViewTicks; // how many ticks the close view covers
     // Descriptive name: The first tick of the view.
@@ -123,14 +133,16 @@ public:
     virtual ~cReplayOverlay() {}
     // Descriptive name: Returns the overlay itself if it's the replay overlay, else 0.
     virtual cReplayOverlay* getReplayOverlay() { return this; }
-    void func_001F0590(int value) { NextOverlay = value; }
-    void func_001F0588() { func_001A8668(); }
+    // Descriptive name: sets the overlay to show after this one.
+    void setNextOverlay(int value) { NextOverlay = value; }
+    void func_001F0588() { playConfirmSound(); }
     void func_001F0580() { playBackSound(); }
     void func_001F0578() { playMoveSound(); }
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput();
     virtual void callbackWriteEnd();
-    virtual void func_001D3AE0();
+    // Descriptive name: called when a write failed; the replay overlay frees its buffers.
+    virtual void callbackWriteFailed();
     virtual int callbackWriteUpdate(int remaining);
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
     virtual void callbackWriteStart();

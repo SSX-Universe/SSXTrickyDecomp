@@ -17,10 +17,10 @@ void MIX_sethighpass(int voice, int cutoff)
             psmv->phps = (HPFSTATE*)SNDMEMI_allocz(sizeof(HPFSTATE));
             psmv->phps->sfn.restorefn = 0;
             psmv->phps->sfn.priority = 0x50;
-            func_002E3E08(psmv->phps);
+            SFILTER_createHPFFIR8(psmv->phps);
             SFILTER_add(&psmv->filterhead, &psmv->phps->sfn);
         }
-        func_002E4238(psmv->phps, cutoff, sndgs.sso.set.outputrate);
+        SFILTER_modifyHPFFIR8(psmv->phps, cutoff, sndgs.sso.set.outputrate);
     } else if (psmv->phps != 0) {
         SFILTER_remove(&psmv->filterhead, &psmv->phps->sfn);
         SNDMEMI_free(psmv->phps);

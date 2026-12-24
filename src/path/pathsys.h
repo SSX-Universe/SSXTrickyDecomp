@@ -9,7 +9,8 @@ class cPathSys {
 public:
     void loadPaths(const char* fileName); // SSX 3 names
     void purgePaths();
-    cEventPath* func_001982D0(t4vect* position, float distance);
+    // Descriptive name: the first path that reaches a distance from the end of the course, with the position there.
+    cEventPath* findTrackPathAt(t4vect* position, float distance);
     int getNearResetPaths(const t4vect& position, cAIPath** paths, int count);
     int getNearAIPaths(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly);
     int getNearTrackPaths(const t4vect& position, cEventPath** paths, int maxPaths);

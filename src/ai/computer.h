@@ -91,7 +91,7 @@ public:
     void getWipeoutCmd(tComputerInput* input);
     void getRailslideCmd(tComputerInput* input);
     void getSpinCmd(tComputerInput* input);
-    // The handlers of D_0031D318 (SSX 3 names), in ai/cmpturn.
+    // The handlers of mCruiseLogic (SSX 3 names), in ai/cmpturn.
     void followPathCruise(tComputerInput* input);
     void jumpSetupCruise(tComputerInput* input);
     void attackTargetCruise(tComputerInput* input);
@@ -112,20 +112,21 @@ public:
     void setupRecklessCrouch(tComputerInput* input);
     // Descriptive name: every second, picks the lower or higher skill factor by whether the rival is ahead.
     void updateSkill();
-    void func_0013A2B0();
+    // Descriptive name: sets the rider's two skill factors for the mode, the round and the difficulty.
+    void initSkill();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void setCruiseLogic(int index);
 
+    static Handler mCruiseLogic[];
+
     /* 0x8A0 */ Handler CurrentHandler;
 };
-
-extern cComputer::Handler D_0031D318[];
 
 // Inlined into readFromReplayFrame; the compiler also emits the out-of-line copy at 0x13A5A0.
 inline void cComputer::setCruiseLogic(int index)
 {
-    CurrentHandler = D_0031D318[index];
+    CurrentHandler = mCruiseLogic[index];
     HandlerIndex = index;
 }
 

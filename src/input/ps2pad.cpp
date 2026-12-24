@@ -12,7 +12,8 @@ struct tPadKey {
     int ShiftKey;
 };
 
-extern const tPadKey D_003857C0[14];
+// Descriptive name: The key each pad button types, alone and with a shoulder button.
+extern const tPadKey kPadKeys[14];
 
 // Frees a block from the memory pool (unnamed).
 
@@ -51,9 +52,9 @@ void cPadCache::purge()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017A658__9cPadCache);
+INCLUDE_ASM("input/ps2pad", flush__9cPadCache);
 #ifdef SKIP_ASM
-void cPadCache::func_0017A658()
+void cPadCache::flush()
 {
     CacheReadPos = CacheWritePos;
 }
@@ -146,8 +147,8 @@ void cPadDevice::updateKey()
 
     int i = 0;
     do {
-        if (buttons & D_003857C0[i].Mask) {
-            key = (buttons & 0x3600) ? D_003857C0[i].ShiftKey : D_003857C0[i].Key;
+        if (buttons & kPadKeys[i].Mask) {
+            key = (buttons & 0x3600) ? kPadKeys[i].ShiftKey : kPadKeys[i].Key;
             break;
         }
         i++;
@@ -180,10 +181,10 @@ cPadDevice::cPadDevice()
     Unknown18 = 0.0f;
     Unknown2C = 0;
     Unknown34 = 0;
-    Unknown1C = 0.0f;
-    Unknown20 = 0.0f;
-    Unknown24 = 0.0f;
-    Unknown28 = 0.0f;
+    LeftStickX = 0.0f;
+    LeftStickY = 0.0f;
+    RightStickX = 0.0f;
+    RightStickY = 0.0f;
 }
 #endif
 
@@ -279,49 +280,49 @@ int cPadDevice::getKey()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAE0__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getRightStickY__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAE0()
+float cPadDevice::getRightStickY()
 {
-    return Unknown28;
+    return RightStickY;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAE8__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getRightStickX__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAE8()
+float cPadDevice::getRightStickX()
 {
-    return Unknown24;
+    return RightStickX;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAF0__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getLeftStickY__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAF0()
+float cPadDevice::getLeftStickY()
 {
-    return Unknown20;
+    return LeftStickY;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAF8__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getLeftStickX__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAF8()
+float cPadDevice::getLeftStickX()
 {
-    return Unknown1C;
+    return LeftStickX;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB00__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getDirectionY__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AB00()
+float cPadDevice::getDirectionY()
 {
     return Unknown18;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB08__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getDirectionX__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AB08()
+float cPadDevice::getDirectionX()
 {
     return Unknown14;
 }
@@ -351,9 +352,9 @@ int cPadDevice::getHeld()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB48__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", isConnected__10cPadDevice);
 #ifdef SKIP_ASM
-int cPadDevice::func_0017AB48()
+int cPadDevice::isConnected()
 {
     return Unknown04;
 }
@@ -376,7 +377,7 @@ cPadDevice::~cPadDevice()
 
 
 // Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
-extern const tPadKey D_003857C0[14] = {
+extern const tPadKey kPadKeys[14] = {
     { 0x100, 0x1B, 0x1B },
     { 0x80, 0x0D, 0x0D },
     { 0x10, 0x61, 0x41 },

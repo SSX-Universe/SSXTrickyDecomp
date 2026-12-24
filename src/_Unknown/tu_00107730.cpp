@@ -9,100 +9,100 @@ INCLUDE_ASM("_Unknown/tu_00107730", turnOnRail__17cRailSlideControli);
 #ifdef SKIP_ASM
 void cRailSlideControl::turnOnRail(int arg)
 {
-    if (Unknown420 == 2 && Unknown464->Unknown40) {
+    if (BoardKind == 2 && Entry->IsGoofy) {
         arg ^= 1;
     }
     if (arg) {
-        Unknown46C0.changeHeadingOffset(-1.5707964f);
+        RiderAnim.changeHeadingOffset(-1.5707964f);
         Unknown0C -= 90;
-        Unknown5820.evSpin(Unknown0C);
+        RiderMetrix.evSpin(Unknown0C);
         func_00106DC0(this);
-        switch (Unknown1DC) {
+        switch (RailslideMode) {
         case 1:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown46C0.setHeadingOffset(1.5707964f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                RiderAnim.setHeadingOffset(1.5707964f);
             } else {
-                Unknown46C0.setHeadingOffset(-1.5707964f);
+                RiderAnim.setHeadingOffset(-1.5707964f);
             }
-            Unknown46C0.play(0x258, 0, 5);
+            RiderAnim.play(0x258, 0, 5);
             cRailSlideControlState::Unknown08 = 2;
             break;
         case 2:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown1B4 = 1;
-                Unknown46C0.setHeadingOffset(-1.5707964f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                IsRidingFakie = 1;
+                RiderAnim.setHeadingOffset(-1.5707964f);
             } else {
-                Unknown1B4 = 0;
-                Unknown46C0.setUnknown014(0);
-                Unknown46C0.changeIsFlipped(0);
-                Unknown46C0.setHeadingOffset(1.5707964f);
+                IsRidingFakie = 0;
+                RiderAnim.setUnknown014(0);
+                RiderAnim.changeIsFlipped(0);
+                RiderAnim.setHeadingOffset(1.5707964f);
             }
-            Unknown46C0.play(0x25B, 0, 5);
+            RiderAnim.play(0x25B, 0, 5);
             cRailSlideControlState::Unknown08 = 1;
             break;
         case 3:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown46C0.setHeadingOffset(0.0f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                RiderAnim.setHeadingOffset(0.0f);
             } else {
-                Unknown46C0.setHeadingOffset(3.1415927f);
+                RiderAnim.setHeadingOffset(3.1415927f);
             }
-            Unknown46C0.play(0x25D, 0, 5);
+            RiderAnim.play(0x25D, 0, 5);
             cRailSlideControlState::Unknown08 = 4;
             break;
         case 4:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown46C0.setHeadingOffset(3.1415927f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                RiderAnim.setHeadingOffset(3.1415927f);
             } else {
-                Unknown46C0.setHeadingOffset(0.0f);
+                RiderAnim.setHeadingOffset(0.0f);
             }
-            Unknown46C0.play(0x25E, 0, 5);
+            RiderAnim.play(0x25E, 0, 5);
             cRailSlideControlState::Unknown08 = 3;
             break;
         }
     } else {
-        Unknown46C0.changeHeadingOffset(1.5707964f);
+        RiderAnim.changeHeadingOffset(1.5707964f);
         Unknown0C += 90;
-        Unknown5820.evSpin(Unknown0C);
+        RiderMetrix.evSpin(Unknown0C);
         func_00106DC0(this);
-        switch (Unknown1DC) {
+        switch (RailslideMode) {
         case 1:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown46C0.setHeadingOffset(-1.5707964f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                RiderAnim.setHeadingOffset(-1.5707964f);
             } else {
-                Unknown46C0.setHeadingOffset(1.5707964f);
+                RiderAnim.setHeadingOffset(1.5707964f);
             }
-            Unknown46C0.play(0x25A, 0, 5);
+            RiderAnim.play(0x25A, 0, 5);
             cRailSlideControlState::Unknown08 = 1;
             break;
         case 2:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown1B4 = 1;
-                Unknown46C0.setHeadingOffset(1.5707964f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                IsRidingFakie = 1;
+                RiderAnim.setHeadingOffset(1.5707964f);
             } else {
-                Unknown1B4 = 0;
-                Unknown46C0.setUnknown014(0);
-                Unknown46C0.changeIsFlipped(0);
-                Unknown46C0.setHeadingOffset(-1.5707964f);
+                IsRidingFakie = 0;
+                RiderAnim.setUnknown014(0);
+                RiderAnim.changeIsFlipped(0);
+                RiderAnim.setHeadingOffset(-1.5707964f);
             }
-            Unknown46C0.play(0x259, 0, 5);
+            RiderAnim.play(0x259, 0, 5);
             cRailSlideControlState::Unknown08 = 2;
             break;
         case 3:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown46C0.setHeadingOffset(3.1415927f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                RiderAnim.setHeadingOffset(3.1415927f);
             } else {
-                Unknown46C0.setHeadingOffset(0.0f);
+                RiderAnim.setHeadingOffset(0.0f);
             }
-            Unknown46C0.play(0x25C, 0, 5);
+            RiderAnim.play(0x25C, 0, 5);
             cRailSlideControlState::Unknown08 = 3;
             break;
         case 4:
-            if (Unknown420 == 2 && Unknown464->Unknown40) {
-                Unknown46C0.setHeadingOffset(0.0f);
+            if (BoardKind == 2 && Entry->IsGoofy) {
+                RiderAnim.setHeadingOffset(0.0f);
             } else {
-                Unknown46C0.setHeadingOffset(3.1415927f);
+                RiderAnim.setHeadingOffset(3.1415927f);
             }
-            Unknown46C0.play(0x25F, 0, 5);
+            RiderAnim.play(0x25F, 0, 5);
             cRailSlideControlState::Unknown08 = 4;
             break;
         }
@@ -114,11 +114,11 @@ INCLUDE_ASM("_Unknown/tu_00107730", changeFakie__17cRailSlideControl);
 #ifdef SKIP_ASM
 void cRailSlideControl::changeFakie()
 {
-    Unknown1B4 = !Unknown1B4;
-    rotateOrientation(Unknown1A0, 3.1415927f);
+    IsRidingFakie = !IsRidingFakie;
+    rotateOrientation(Up, 3.1415927f);
     cBoarder* rider = this;
     rider->Lean.X = -rider->Lean.X;
-    rider->Unknown46C0.Unknown014 = rider->Unknown1B4;
+    rider->RiderAnim.Unknown014 = rider->IsRidingFakie;
     rider->Unknown244.X = -rider->Unknown244.X;
     rider->Unknown280 = -rider->Unknown280;
     rider->Unknown27C = -rider->Unknown27C;

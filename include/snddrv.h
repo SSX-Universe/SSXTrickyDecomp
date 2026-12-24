@@ -189,7 +189,8 @@ extern struct SemaParam snddrvsemaparam;  // its semaphore's parameters
 extern SNDDRVINITCMD snddrvinitcmd;
 // Descriptive name: The SIF command handler table.
 extern char snddrvsifhandlers[];            // the SIF command handler table
-extern char D_00403C10[];            // the data passed to our handler
+// Descriptive name: The data given to the sound driver's SIF command handler.
+extern char snddrvsifdata[];            // the data passed to our handler
 extern char D_003B9138[];            // the IOP modules' names, for the module path and for the host
 extern char D_003B9148[];
 extern char D_003B9178[];
@@ -206,13 +207,16 @@ extern unsigned char snddrvdefaultfx[24]; // the settings (a SNDFXCONFIG with fo
 extern int sndreverbmemsize[10];           // the memory each reverb mode takes
 // Descriptive name: Counts the effect changes.
 extern int snddrvfxchanges;               // counts the effect changes
-extern SNDDRVSOURCE D_00358BC8[6];   // the usual layout
+// Descriptive name: SSX 3 (descriptive): sndspkrlayout0 at 0x0044E1C8.
+extern SNDDRVSOURCE sndspkrlayout0[6];   // the usual layout
 // Descriptive name: SSX 3 (descriptive): sndspkrlayout3 at 0x0044E210.
 extern SNDDRVSOURCE sndspkrlayout3[6];   // six channels on two speakers
-extern SNDDRVSOURCE D_00358BF8[6];   // the same with render mode bit 0x40
+// Descriptive name: The six channel speaker layout with the two rear channels swapped.
+extern SNDDRVSOURCE sndspkrlayout3swapped[6];   // the same with render mode bit 0x40
 // Descriptive name: SSX 3 (descriptive): sndspkrlayout5 at 0x0044E240.
 extern SNDDRVSOURCE sndspkrlayout5[4];   // four channels on two speakers
-extern SNDDRVSOURCE D_00358C20[4];   // the same with render mode bit 0x40
+// Descriptive name: The four channel speaker layout with the two rear channels swapped.
+extern SNDDRVSOURCE sndspkrlayout5swapped[4];   // the same with render mode bit 0x40
 // Descriptive name: SSX 3 (descriptive): snddrvlastdma at 0x0044E178.
 extern int snddrvlastdma;               // the last SIF transfer
 extern char* sndlibauthor;             // the library's author string (SSX 3's sndlibauthor)

@@ -6,7 +6,8 @@
 #include "ai/boarderstate.h"
 #include "math/eamath.h"
 
-extern tPathEventNode* D_00337EF0[];
+// Descriptive name: The events getEventsInRange found.
+extern tPathEventNode* gEventsInRange[];
 extern int kEventTypeToUID[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
@@ -89,10 +90,10 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_00197250__5cPathRC6t4vectP6t4vectPf);
+INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPf);
 #ifdef SKIP_ASM
 // SSX 3's intersectPath, always measured in x and y only.
-float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* distance)
+float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance)
 {
     t4Vector cur(Start, 1.0f);
     float bestDistSq = 1e37f;
@@ -122,25 +123,25 @@ float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
+INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPfP18tPathIntersectInfo);
 #ifdef SKIP_ASM
-// As func_00197250, but resumes from the last result when it holds a segment, and stores the segment the nearest
+// As intersectPath, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
 // it is more than 3000 units past where it started.
-float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last)
+float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last)
 {
     float bestDistSq = 1e37f;
     float param = 0.0f;
     float distSq = 0.0f;
-    bool resume = last->Unknown14 >= 0;
+    bool resume = last->NodeID >= 0;
     t4Vector cur;
     float total;
     float limit;
     int i;
     if (resume) {
-        total = last->Unknown10;
-        i = last->Unknown14;
-        cur = static_cast<const t4Vector&>(last->Unknown00);
+        total = last->Param;
+        i = last->NodeID;
+        cur = static_cast<const t4Vector&>(last->Pos);
         limit = total + 3000.0f;
     } else {
         i = 0;
@@ -162,9 +163,9 @@ float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* dista
             distSq = sq;
             param = total + t;
             *nearest = point;
-            last->Unknown00 = cur;
-            last->Unknown10 = total;
-            last->Unknown14 = i;
+            last->Pos = cur;
+            last->Param = total;
+            last->NodeID = i;
             if (resume && t == along) {
                 break;
             }
@@ -180,10 +181,10 @@ float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_00197738__5cPathf);
+INCLUDE_ASM("path/basepath", getPathHeading__5cPathf);
 #ifdef SKIP_ASM
 // The direction of the segment that holds the distance (SSX 3's getPathHeading).
-t4Vector cPath::func_00197738(float distance)
+t4Vector cPath::getPathHeading(float distance)
 {
     for (int i = 0;; i++) {
         tPathNode* node = &Nodes[i];
@@ -268,7 +269,7 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
     if (h < l) {
         return 0;
     }
-    *list = &D_00337EF0[index];
+    *list = &gEventsInRange[index];
     int n = 0;
     for (int i = 0; i < NumEvents; i++) {
         if (h < Events[i].ParamStart || Events[i].ParamEnd < l) {
@@ -279,7 +280,7 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
         }
         (*list)[n++] = &Events[i];
     }
-    *list = D_00337EF0;
+    *list = gEventsInRange;
     return n;
 }
 #endif
@@ -396,4 +397,4 @@ int kEventTypeToUID[0x20] = {
     15, 16, 17, 18, 19, 20, 21, 22,
     23, 100, 101, 102, 103, 104, 105, 300
 };
-tPathEventNode* D_00337EF0[50] = { 0 };
+tPathEventNode* gEventsInRange[50] = { 0 };

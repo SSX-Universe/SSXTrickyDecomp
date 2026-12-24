@@ -13,7 +13,7 @@
 class cUnknownTextTable;
 
 class cScreenOverlay;
-class tAIUnknownTable;
+class cGameData;
 class cLessonMan;
 class cGame;
 class cBXAudio;
@@ -23,7 +23,8 @@ class cBXAudio;
 int func_0017F158(cGame* game);
 // Descriptive name: Draws a number with the digit pictures.
 float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
-void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
+// Descriptive name: draws a text in lines of at most a width, broken at the spaces and centred on x.
+void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 class cFont;
 class t4Vector;
 float fSin(float angle); // a sine or cosine (range reduction by 1/pi)
@@ -34,7 +35,7 @@ unsigned short* copyText(unsigned short* dest, const unsigned short* src); // co
 // Descriptive name: appText. The text of a string id from the application's table.
 inline const unsigned short* appText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id);
+    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
 }
 // These two return nothing: only then does cHUDOverlay::drawText match, and nobody uses a result.
 // Descriptive name: fills a 16-bit text in from a 16-bit format.

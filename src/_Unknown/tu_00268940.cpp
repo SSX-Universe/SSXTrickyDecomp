@@ -23,15 +23,15 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
         EdgeRecords[i] = -1;
     }
     setSize(100.0f, 30.0f, 0.0f, 0.0f);
-    Unknown0AC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
-    Unknown0BC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
-    Unknown0CC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
-    Unknown0DC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    FocusedColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    UnfocusedColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    DisabledColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    DisabledFocusedColour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
     EdgeRecords[4] = 0x11;
     EdgeRecords[3] = 0x12;
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
     EdgeColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    Unknown60 = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    Colour = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
 }
 #endif
 
@@ -40,16 +40,16 @@ INCLUDE_ASM("_Unknown/tu_00268940", drawBox__11cFE3DDialog);
 // Draws the box: its middle and the inner strips along the edges in the dialog's colour, then the edges over them.
 void cFE3DDialog::drawBox()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
-    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
+    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
     float half = EdgeHeight * 0.5f;
     float overlap = EdgeHeight * 0.16667f;
-    float inset = Unknown100.Vector.X * 0.5f * 0.35938f;
-    float x = Unknown80.Vector.X;
-    float y = Unknown80.Vector.Y;
-    float width = Unknown100.Vector.X;
-    float height = Unknown100.Vector.Y;
+    float inset = Size.Vector.X * 0.5f * 0.35938f;
+    float x = Position.Vector.X;
+    float y = Position.Vector.Y;
+    float width = Size.Vector.X;
+    float height = Size.Vector.Y;
     if (func_00268DB0()) {
         y += EdgeHeight - overlap;
         height -= EdgeHeight - overlap;
@@ -59,35 +59,35 @@ void cFE3DDialog::drawBox()
     }
     drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
     if (EdgeHeight != 0.0f) {
-        x = Unknown80.Vector.X + inset;
-        y = Unknown80.Vector.Y + EdgeHeight - half;
-        width = Unknown100.Vector.X - (inset + inset);
+        x = Position.Vector.X + inset;
+        y = Position.Vector.Y + EdgeHeight - half;
+        width = Size.Vector.X - (inset + inset);
         height = half - overlap;
         if (func_00268DB0()) {
             drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
         }
         if (func_00268D90()) {
-            y = Unknown80.Vector.Y + Unknown100.Vector.Y - EdgeHeight + overlap;
+            y = Position.Vector.Y + Size.Vector.Y - EdgeHeight + overlap;
             drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
         }
         graphics->SetDrawLayer(saved + 1);
-        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(EdgeColour));
-        width = Unknown100.Vector.X * 0.5f;
+        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(EdgeColour));
+        width = Size.Vector.X * 0.5f;
         height = EdgeHeight;
         if (func_00268DB0()) {
-            x = Unknown80.Vector.X;
-            y = Unknown80.Vector.Y;
+            x = Position.Vector.X;
+            y = Position.Vector.Y;
             drawPictureSized(getOverlay(this, EdgeRecords[1]), x, y, width, height, 0);
-            x = Unknown80.Vector.X + Unknown100.Vector.X;
-            y = Unknown80.Vector.Y;
+            x = Position.Vector.X + Size.Vector.X;
+            y = Position.Vector.Y;
             drawPictureSized(getOverlay(this, EdgeRecords[2]), x, y, width, height, 8);
         }
         if (func_00268D90()) {
-            x = Unknown80.Vector.X + Unknown100.Vector.X;
-            y = Unknown80.Vector.Y + Unknown100.Vector.Y;
+            x = Position.Vector.X + Size.Vector.X;
+            y = Position.Vector.Y + Size.Vector.Y;
             drawPictureSized(getOverlay(this, EdgeRecords[3]), x, y, width, height, 0xC);
-            x = Unknown80.Vector.X;
-            y = Unknown80.Vector.Y + Unknown100.Vector.Y;
+            x = Position.Vector.X;
+            y = Position.Vector.Y + Size.Vector.Y;
             drawPictureSized(getOverlay(this, EdgeRecords[4]), x, y, width, height, 4);
         }
         graphics->SetDrawLayer(saved);
@@ -134,8 +134,8 @@ INCLUDE_ASM("_Unknown/tu_00268940", render__11cFE3DDialogi);
 #ifdef SKIP_ASM
 void cFE3DDialog::render(int value)
 {
-    if (Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (Visible) {
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + 1);
         cFE3DWGroup::render(value);
@@ -148,10 +148,10 @@ INCLUDE_ASM("_Unknown/tu_00268940", renderText__11cFE3DDialog);
 #ifdef SKIP_ASM
 void cFE3DDialog::renderText()
 {
-    if (Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (Visible) {
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(saved + Unknown70);
+        graphics->SetDrawLayer(saved + DrawLayer);
         drawBox();
         graphics->SetDrawLayer(saved + 1);
         cFE3DWGroup::renderText();
@@ -166,7 +166,7 @@ void cFE3DDialog::update()
 {
     cListFE3DUpdateOp op;
     List.traverseFlat(&op);
-    if (Unknown10) {
+    if (Active) {
         updateActivity();
     }
 }

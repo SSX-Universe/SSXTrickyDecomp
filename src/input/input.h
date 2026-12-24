@@ -71,27 +71,36 @@ struct tInputPair {
     int Second;
 };
 
-// Reads the pad config text: entries of button names turned into masks (unnamed). Only the members used by
+// Reads the pad config text: entries of button names turned into masks. Only the members used by
 // decompiled code are declared.
-class cInputParserUnknown {
+// Descriptive name: Reads the text that sets up a pad's buttons.
+class cPadConfigParser {
 public:
-    cInputParserUnknown() : NumA(0), NumB(0), NumC(0) {}
-    ~cInputParserUnknown() {}
+    cPadConfigParser() : NumA(0), NumB(0), NumC(0) {}
+    ~cPadConfigParser() {}
 
     // Descriptive name: loads a button map file, data/config/btnmap%d.dat.
     int loadFile(int index); // reads a button map file
     // Descriptive name: turns a list of button names into their mask.
     int parseButtons(const char* names);
-    void func_00179FB0(const char* first, const char* second);
-    int func_0017A018(int index);
-    int func_0017A028(int index);
-    void func_0017A038(const char* first, const char* second);
+    // Descriptive name: adds an entry to the list IS_BOOL.
+    void addBool(const char* first, const char* second);
+    // Descriptive name: returns the first button mask of an entry of IS_BOOL.
+    int getBoolFirst(int index);
+    // Descriptive name: returns the second button mask of an entry of IS_BOOL.
+    int getBoolSecond(int index);
+    // Descriptive name: adds an entry to the list IS_BOOLGRAB.
+    void addBoolGrab(const char* first, const char* second);
     // Descriptive name: adds an entry to the list IS_ANALOG.
     void addAnalog(const char* first, const char* second);
-    int func_0017A108(int index);
-    int func_0017A118(int index);
-    int func_0017A128(int index);
-    int func_0017A138(int index);
+    // Descriptive name: returns the first button mask of an entry of IS_ANALOG.
+    int getAnalogFirst(int index);
+    // Descriptive name: returns the second button mask of an entry of IS_ANALOG.
+    int getAnalogSecond(int index);
+    // Descriptive name: returns the first button mask of an entry of IS_BOOLGRAB.
+    int getBoolGrabFirst(int index);
+    // Descriptive name: returns the second button mask of an entry of IS_BOOLGRAB.
+    int getBoolGrabSecond(int index);
     // Descriptive name: skips the white space at the read position.
     int skipSpace();
     // Descriptive name: skips to a list by its name and past its opening bracket.
