@@ -1,5 +1,4 @@
-// Descriptive file name. The animation sequences of a rider, apart from ai/ai.h because ai/boarder.h needs them: retail has files
-// that see the rider but not the AI manager (main/gamedatarecords, by the type names in its .rodata).
+// Descriptive file name. The animation sequences of a rider, apart from ai/ai.h because ai/boarder.h needs them.
 #ifndef AI_BOARDERANIM_H
 #define AI_BOARDERANIM_H
 
@@ -316,8 +315,7 @@ public:
     /* 0x028 */ tSkelSequenceList Layers[kSEQR_Num];
 };
 
-// Which table of boarderanim.cpp has a sequence's animation. Descriptive names. An enum, as the order of the stores in
-// initAnimMap needs a type of its own (99.2% with an int).
+// Which table of boarderanim.cpp has a sequence's animation. Descriptive names.
 enum tRiderSequenceKind {
     KIND_BOARD = 0,  // gBoardSequenceAnims
     KIND_RIDER = 1,  // gRiderSequenceAnims

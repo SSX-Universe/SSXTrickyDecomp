@@ -195,7 +195,7 @@ INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t3Vecto
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t4VectorT1);
 
-INCLUDE_ASM("intersect/worldinttypes", func_0025D700__C19cWorldIntersectTypeRC8t4VectorT1);
+INCLUDE_ASM("intersect/worldinttypes", overlapsBox__C19cWorldIntersectTypeRC8t4VectorT1);
 
 INCLUDE_ASM("intersect/worldinttypes", IntersectSubPatch__C19cWorldIntersectTypePC12tPatchRecordffR8t4VectorT4Rf);
 

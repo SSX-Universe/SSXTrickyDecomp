@@ -128,7 +128,7 @@ void cBoarder::checkOpponentCollisions()
                 continue;
             }
             float angle = -EA::Math::fATan2(toOther * RiderMatrix.getXAxis(), toOther * RiderMatrix.getYAxis());
-            if (EA::Math::fAbs(minradian(angle - PunchAngle)) < 0.9599311f) {
+            if (EA::Math::fAbs(minradian(angle - PunchAngle)) < deg2rad(55)) {
                 impulse = 108.58082f;
                 mass = getMass();
                 otherMass = other->getMass();
@@ -169,7 +169,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         impulse = impulse < 500.0f ? impulse : 500.0f;
     }
     float up = direction * GroundNormal * impulse;
-    if (hardness > 1000.0f && MotionState == MS_Ground && EA::Math::fAbs(angle) < 0.7853982f && up > 0.0f) {
+    if (hardness > 1000.0f && MotionState == MS_Ground && EA::Math::fAbs(angle) < deg2rad(45) && up > 0.0f) {
         LaunchAmount = 1.0f;
         applyJumpPop(0.0f);
         setMotionState(MS_Air);
@@ -243,7 +243,7 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
     } else {
         float speed = normal * Velocity;
         float side = Side * normal;
-        if (speed < 1111.1111f && ~Velocity > 1388.8888f) {
+        if (speed < kph2cps(40) && ~Velocity > kph2cps(50)) {
             spun = 1;
         }
         if (IsRidingFakie) {
@@ -373,9 +373,9 @@ void cBoarder::turnFromCollision(const t4Vector& normal)
     float angle = EA::Math::fATan2(y, x);
     float turn;
     if (angle > 0.0f) {
-        turn = bracket(0.0f, 1.9198622f - angle, 0.34906584f);
+        turn = bracket(0.0f, deg2rad(110) - angle, deg2rad(20));
     } else {
-        turn = bracket(-0.34906584f, -1.9198622f - angle, 0.0f);
+        turn = bracket(deg2rad(-20), deg2rad(-110) - angle, 0.0f);
     }
     if (turn != 0.0f) {
         rotateOrientation(Up, -turn);
@@ -407,8 +407,8 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tCollideInfo& hit,
         Position += offset;
         moveFromCollision(offset);
         impulse = elastic * speed + speed;
-        if (impulse < speed + 55.555553f) {
-            impulse = speed + 55.555553f;
+        if (impulse < speed + kph2cps(2)) {
+            impulse = speed + kph2cps(2);
         }
         if (MotionState == MS_Ground) {
             turnFromCollision(info.Inorm);
@@ -491,18 +491,18 @@ void cBoarder::checkRailBoardCollisions()
     float maxZ = amount * 50.0f + (1.0f - amount) * 30.0f;
     if (EA::Math::fAbs(x) < maxX * 0.9f && EA::Math::fAbs(y) < maxY * 0.9f && EA::Math::fAbs(z) < maxZ * 0.9f) {
         float along = Velocity * info.Inorm;
-        float speed = most(555.55554f, along);
+        float speed = most(kph2cps(20), along);
         speed = least(speed, ~Velocity);
         Velocity = speed * info.Inorm;
         Velocity.Vector.Z *= 0.1f;
         float across = side * info.Inorm;
         float height = up * info.Inorm;
         float angle = EA::Math::fATan2(height, across);
-        if (EA::Math::fAbs(angle) > 2.6179938f) {
+        if (EA::Math::fAbs(angle) > deg2rad(150)) {
             RailslideMode = kRSM_Fakie;
-        } else if (angle < -0.5235988f) {
+        } else if (angle < deg2rad(-30)) {
             RailslideMode = kRSM_BS;
-        } else if (angle > 0.5235988f) {
+        } else if (angle > deg2rad(30)) {
             RailslideMode = kRSM_FS;
         } else {
             RailslideMode = kRSM_Riding;
@@ -537,8 +537,8 @@ bool cBoarder::checkTerrainCollision()
         float speed = -1.0f * info.Inorm * Velocity;
         if (!(speed < 0.0f)) {
             float bounce = speed * 0.5f;
-            if (bounce < 55.555553f) {
-                bounce = 55.555553f;
+            if (bounce < kph2cps(2)) {
+                bounce = kph2cps(2);
             }
             Velocity += (speed + bounce) * info.Inorm;
             if (MotionState == MS_Ground) {
@@ -568,14 +568,14 @@ void cBoarder::reactToCollision(const tCollideInfo& hit, const t4Vector& normal,
 {
     t4Vector up = getRow(RiderMatrix, 2);
     float facing = up * normal;
-    float limit = facing * 833.3333f;
-    if (MotionState == MS_Air && ~Velocity < 833.3333f) {
+    float limit = facing * kph2cps(30);
+    if (MotionState == MS_Air && ~Velocity < kph2cps(30)) {
         AirBounceyFactor += (2.5f - facing) * (normal.Vector.Z < 0.2f ? 0.2f : normal.Vector.Z);
     }
     if (MotionState == MS_Wipeout) {
         return;
     }
-    if (limit + 1944.4443f < speed) {
+    if (limit + kph2cps(70) < speed) {
         flagEventWipeout(hit);
         flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
     } else if (!(facing > 0.0f && MotionState == MS_Air)) {

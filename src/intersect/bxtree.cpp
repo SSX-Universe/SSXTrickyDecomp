@@ -14,10 +14,10 @@
 #include "render/graphicsman.h"
 #endif
 
-INCLUDE_ASM("intersect/bxtree", func_002391C8__Fb);
+INCLUDE_ASM("intersect/bxtree", assertTrue__Fb);
 #ifdef SKIP_ASM
-// An assertion's function in a release build: callers pass the condition.
-void func_002391C8(bool)
+// Descriptive name: an assertion, empty in the finished game.
+void assertTrue(bool)
 {
 }
 #endif

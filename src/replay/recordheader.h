@@ -1,8 +1,7 @@
 #ifndef REPLAY_RECORDHEADER_H
 #define REPLAY_RECORDHEADER_H
 
-// What every state that a replay frame saves starts with: the base of the *State classes (RTTI name, type-info function
-// 0x15AD18). It has no virtual functions. Size 0x8.
+// What every state that a replay frame saves starts with: the base of the *State classes. Size 0x8.
 class cReplayRecordHeader {
 public:
     /* 0x0 */ int StateSize;   // the size of the whole state when written

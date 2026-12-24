@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// Retail's file has the menus' header: the one type name in its .rodata is cErrorMenu's.
+// For the type name of cErrorMenu in .rodata.
 #include "util/menu.h"
 #include "intersect/worldconf.h"
 #include "main/gamedata.h"

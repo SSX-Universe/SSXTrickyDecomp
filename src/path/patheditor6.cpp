@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers is the one that retail's .rodata shows.
+// The order of the headers sets the order of their type names in .rodata.
 #include "bx/appman.h"
 #include "animation/bdrload.h"
 #include "ai/aistatehandler.h"

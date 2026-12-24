@@ -4,8 +4,7 @@
 #include "intersect/tree.h"
 #include "intersect/worldinttypes.h"
 
-// A sphere tree used as a world object's intersection shape (SSX 3 name; Tricky keeps a copy of the tree inline at
-// 0x60, SSX 3 a pointer). Only what decompiled code uses is declared.
+// A sphere tree used as a world object's intersection shape (SSX 3's name; it keeps a copy of the tree).
 class cWorldSphTree : public cWorldIntersectType {
 public:
     cWorldSphTree(bxSphereTree* tree, bool); // the second parameter is not used
