@@ -220,7 +220,9 @@ def write_markdown(rows, apart, kept, date, desc, output, unbuilt):
     L += [f"**Not counted:** code that EA didn't write and that stays assembly: {parts[0]} and {parts[1]}, in "
           f"{len({r[0] for r in apart})} files (listed at the end), and {len(kept):,} more functions ({kb:,} bytes) of both kinds in "
           "asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` "
-          "the evidence. The data, name and file figures leave the same code out.", ""]
+          "the evidence. The data, name and file figures leave the same code out. The data figure also leaves out "
+          f"{sum(hi - lo for lo, hi in not_counted.LINKER)} bytes that the linker writes: its lists of the functions that "
+          "run at startup and at exit.", ""]
     n_ph = sum(1 for u in by_unit if u.startswith(PLACEHOLDER_DIR))
     n_desc = sum(1 for u in by_unit if u in desc)
     ph_rows = [r for r in rows if r[0].startswith(PLACEHOLDER_DIR)]
@@ -279,7 +281,8 @@ C_DATA_TYPES = {"c", "cpp", ".data", ".rodata", ".sdata", ".lit4", ".lit8"}
 
 def data_progress():
     """(initialised data bytes owned by C/C++ segments, total initialised data bytes), as SSX 3's report counts it,
-    but without the data of Sony's SDK, the compiler's runtime and the C library (tools/not_counted.py).
+    but without the data of Sony's SDK, the compiler's runtime and the C library, and without the linker's own lists
+    (tools/not_counted.py).
 
     Counts .data, .rodata and .sdata from the yaml: a byte is done when the segment that holds it is a C/C++ unit
     or a data subsegment linked to one. An undotted `data`/`rodata`/`sdata` entry of a unit in config/linked_cxx.txt
@@ -303,11 +306,9 @@ def data_progress():
         entries.append((int(m.group(1), 16), m.group(2)))
     entries.sort(key=lambda e: e[0])  # stable: a subsegment at its section's start offset wins over the section line
     end = max(start + size for start, size in DATA_FIGURE_SECTIONS)
-    ranges = []                       # the sections without the libraries' blocks, which lie at a section's end
-    for start, size in DATA_FIGURE_SECTIONS:
-        cut = [lo - not_counted.FILE_TO_ADDRESS for lo, _ in not_counted.DATA
-               if start < lo - not_counted.FILE_TO_ADDRESS < start + size]
-        ranges.append((start, cut[0] if cut else start + size))
+    base = not_counted.FILE_TO_ADDRESS
+    ranges = [(lo - base, hi - base) for start, size in DATA_FIGURE_SECTIONS
+              for lo, hi in not_counted.data_ranges(start + base, start + size + base)]
     done = 0
     for (off, typ), (next_off, _) in zip(entries, entries[1:] + [(end, None)]):
         if typ not in C_DATA_TYPES:

@@ -36,7 +36,7 @@ public:
         Colour.B = b;
     }
     // Descriptive name: fades the colour. Retail reads the factor before the alpha it multiplies
-    // (drawMenu__16cBackdropOverlayiffPCUsfPPCUsiiiiiPb).
+    // (drawMenu__16cBackdropOverlayffiPCUsfPPCUsiiiiiPb).
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
     // Copies of setColour that util/menu and main/loadscreens hold; nothing calls them.
     void func_0018E830(float r, float g, float b);

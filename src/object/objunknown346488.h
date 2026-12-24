@@ -27,20 +27,6 @@ struct tModelTrees {
     /* 0x4 */ int Count;
 };
 
-// An entry of the table at 0x18 (unnamed): an array of sphere trees.
-class bxSphereTree;
-struct tSphereTreeList {
-    tSphereTreeList()
-    {
-        Count = 0;
-        Trees = 0;
-    }
-    ~tSphereTreeList();
-
-    /* 0x0 */ bxSphereTree* Trees;
-    /* 0x4 */ int Count;
-};
-
 // An entry of the table at 0x20 (unnamed): an array of collision meshes.
 struct tPolyModelMesh;
 struct tPolyModelMeshList {
@@ -58,7 +44,7 @@ struct tPolyModelMeshList {
 class cUnknown25EC60 {
 public:
     cUnknown25EC60();
-    ~cUnknown25EC60();
+    ~cUnknown25EC60() {}
     // Descriptive name: Empties the list of patch groups.
     void clear(); // empties it
     // Descriptive name: Returns the patch group with the index.
@@ -68,6 +54,20 @@ public:
 
     /* 0x000 */ tPS2TGroup* Groups[0xA2];
     /* 0x288 */ int Count;
+};
+
+// An entry of the table at 0x18 (unnamed): an array of sphere trees.
+class bxSphereTree;
+struct tSphereTreeList {
+    tSphereTreeList()
+    {
+        Count = 0;
+        Trees = 0;
+    }
+    ~tSphereTreeList() {}
+
+    /* 0x0 */ bxSphereTree* Trees;
+    /* 0x4 */ int Count;
 };
 
 class cWorldSound;

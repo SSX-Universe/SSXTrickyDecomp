@@ -1463,7 +1463,7 @@ void cReplayOverlay::drawReplayMenu()
     texts[1] = appText(0x161);
     texts[2] = appText(0x1DB);
     drawBackdrop(165.0f, 0xF);
-    drawMenu(0xC, 320.0f, 240.0f, 0, 0.92f, texts, 3, SelectedLine, 0x74, 1, 1, flags);
+    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, 0x74, 1, 1, flags);
     drawTitle(appText(0xE53), 0x11, 155.0f);
 }
 #endif

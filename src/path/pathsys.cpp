@@ -304,3 +304,5 @@ static const t3Vector D_003CE238 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/pathsys", func_001987D0__FPv);
+
+cPathSys gPaths;

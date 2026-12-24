@@ -214,7 +214,7 @@ public:
     void func_001B0BB8();
     int func_001B0998(tResultsRider* rider);
     int func_001B1278(tResultsRider* rider, int line);
-    void func_001B2158(tResultsRider* rider, int align, float x, float y, float width, float height);
+    void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
     void func_001B16F0();
     void func_001B1AA8();
     void func_001B1BA8();
