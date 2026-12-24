@@ -350,7 +350,7 @@ void cFE3DThing::setTweenStart(int index, const t4Vector& value)
         Unknown40 = value;
         break;
     case 5:
-        reinterpret_cast<tVec4F&>(Unknown40) = reinterpret_cast<const tVec4F&>(value);
+        reinterpret_cast<tARGB&>(Unknown40) = reinterpret_cast<const tARGB&>(value);
         break;
     default:
         return;
@@ -372,7 +372,7 @@ void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int lo
         Unknown50 = target;
         break;
     case 5:
-        reinterpret_cast<tVec4F&>(Unknown50) = reinterpret_cast<const tVec4F&>(target);
+        reinterpret_cast<tARGB&>(Unknown50) = reinterpret_cast<const tARGB&>(target);
         break;
     default:
         return;
@@ -531,13 +531,13 @@ INCLUDE_ASM("ui/uidef", setDrawLayer__10cFE3DThingi);
 
 INCLUDE_ASM("ui/uidef", getDrawLayer__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", getColour__10cFE3DThingP6tVec4F);
+INCLUDE_ASM("ui/uidef", getColour__10cFE3DThingP5tARGB);
 
 INCLUDE_ASM("ui/uidef", getColour__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", setColour__10cFE3DThingffff);
 
-INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC6tVec4F);
+INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC5tARGB);
 
 INCLUDE_ASM("ui/uidef", updateActivity__10cFE3DThing);
 

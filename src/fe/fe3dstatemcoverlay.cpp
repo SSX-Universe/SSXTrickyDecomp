@@ -106,8 +106,8 @@ void cFEStateMCOverlay::onCreateScreen()
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = id++;
-        widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        widget->setDisabledFocusedColour(tVec4F(0.7f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setDisabledFocusedColour(tARGB(0.7f, 0.953f, 0.729f, 0.106f));
         devices->addEntry(widget);
     }
     devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
@@ -131,13 +131,13 @@ void cFEStateMCOverlay::onCreateScreen()
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         sprintf(text, "%d", i + 1);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
-        widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setEntry(widget);
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = i + 12;
-        widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setWidget(widget);
         files->addEntry(entry);
         if (mFileType != 0) {
@@ -186,14 +186,14 @@ void cFEStateMCOverlay::onCreateScreen()
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic1");
     icon->ID = 19;
     icon->DrawLayer = 1;
-    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown2C78->addToEnd(icon);
     icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(370.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic2");
     icon->ID = 20;
     icon->DrawLayer = 1;
-    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown2C78->addToEnd(icon);
 
     Unknown2C7C = new ("cFE3DWText", 0x10)
@@ -318,8 +318,8 @@ void cFEStateMCOverlay::onUpdate()
     cFE3DState::onUpdate();
     cMCOverlayManager::update();
     if (Unknown2C80->Visible) {
-        tVec4F colour = Unknown2C80->Colour;
-        colour.X = mFlash;
+        tARGB colour = Unknown2C80->Colour;
+        colour.A = mFlash;
         Unknown2C80->unknownSlot9(colour);
     }
     if (mAction == 0 && mState < 4 && mState >= 2) {

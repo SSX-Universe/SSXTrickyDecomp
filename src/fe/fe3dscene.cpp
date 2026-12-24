@@ -536,7 +536,7 @@ void tFE3DUnknown70::leaveTitle()
 {
     cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
     restartScript("onTitleOpen");
-    cAppMan::TheAppMan->FE3D->Sound->func_00271458(1);
+    cAppMan::TheAppMan->FE3D->Sound->playTitleTransition(1);
 }
 #endif
 
@@ -549,7 +549,7 @@ void tFE3DUnknown70::openCharacterSelect()
     }
     showCharactersAround(cAppMan::TheAppMan->FE3D, 0, 1, 4);
     cAppMan::TheAppMan->FE3D->Camera->goToPlace(6);
-    cAppMan::TheAppMan->FE3D->Sound->func_00271450(1);
+    cAppMan::TheAppMan->FE3D->Sound->playCharacterTransition(1);
 }
 #endif
 
@@ -575,7 +575,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262C20__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262C20()
 {
-    cAppMan::TheAppMan->FE3D->Sound->func_00271458(0);
+    cAppMan::TheAppMan->FE3D->Sound->playTitleTransition(0);
 }
 #endif
 
@@ -583,7 +583,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262C60__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262C60()
 {
-    cAppMan::TheAppMan->FE3D->Sound->func_00271450(0);
+    cAppMan::TheAppMan->FE3D->Sound->playCharacterTransition(0);
 }
 #endif
 
@@ -810,7 +810,7 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot2__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::unknownSlot2()
 {
-    if (!Sound->isMusicDone()) {
+    if (!Sound->isNarratorDone()) {
         return 0;
     }
     Unknown08 = 0;
@@ -1123,8 +1123,8 @@ void cFE3D::unknownSlot5()
             }
             Unknown06 = 2;
         }
-        gpBXAudio->func_0020EE58(0, 0.02f);
-        gpBXAudio->func_0020EE58(0, 0.02f);
+        gpBXAudio->UpdateAudio(0, 0.02f);
+        gpBXAudio->UpdateAudio(0, 0.02f);
         return;
     }
     for (int i = 0; i < 2; i++) {
@@ -1151,7 +1151,7 @@ void cFE3D::unknownSlot5()
         }
     }
     StateStack.update();
-    gpBXAudio->func_0020EE58(0, 0.02f);
+    gpBXAudio->UpdateAudio(0, 0.02f);
 }
 #endif
 

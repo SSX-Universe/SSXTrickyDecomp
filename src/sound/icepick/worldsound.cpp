@@ -16,7 +16,7 @@ INCLUDE_ASM("sound/icepick/worldsound", __11cWorldSoundb);
 cWorldSound::cWorldSound(bool)
 {
     File = 0;
-    Unknown04 = 0;
+    FileSize = 0;
     NumInstances = 0;
     Instances = 0;
     Width = 0;
@@ -43,7 +43,7 @@ INCLUDE_ASM("sound/icepick/worldsound", InitWorldAudioFile__11cWorldSoundPCc);
 int cWorldSound::InitWorldAudioFile(const char* name)
 {
     if (FILE_exists(name)) {
-        Unknown04 = FILE_size(name);
+        FileSize = FILE_size(name);
         File = static_cast<char*>(FILE_loadpack(name, 0));
         ResolveAudioFile();
     }
@@ -77,11 +77,11 @@ INCLUDE_ASM("sound/icepick/worldsound", ResolveAudioFile__11cWorldSound);
 int cWorldSound::ResolveAudioFile()
 {
     char* file = File;
-    if (!file || !Unknown04) {
+    if (!file || !FileSize) {
         return 0;
     }
     tWorldAudioFile* header = reinterpret_cast<tWorldAudioFile*>(file);
-    if (header->Unknown00 || header->Version != 1.0f) {
+    if (header->m_cEndian || header->Version != 1.0f) {
         return 0;
     }
     NumInstances = header->NumInstances;

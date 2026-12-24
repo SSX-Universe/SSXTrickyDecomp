@@ -186,7 +186,7 @@ void cFE3DStateOptions::showSoundOptions()
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(6))->Widget)->setValue(
         object->getSFXVolume());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(7))->Widget);
-    if (object->func_002712E8()) {
+    if (object->getArcadeSFX()) {
         menu->setSelectedByIndex(0);
     } else {
         menu->setSelectedByIndex(1);
@@ -239,11 +239,11 @@ void cFE3DStateOptions::applySoundOptions()
     options->Settings.SFXVolume = bar->Value;
     menu = static_cast<cFE3DMenu*>(getItem(items, 7));
     if (menu->Selected->ID == 0x12) {
-        object->func_002712E0(1);
-        options->Settings.Unknown166C = 1;
+        object->setArcadeSFX(1);
+        options->Settings.UseArcadeSFX = 1;
     } else {
-        object->func_002712E0(0);
-        options->Settings.Unknown166C = 0;
+        object->setArcadeSFX(0);
+        options->Settings.UseArcadeSFX = 0;
     }
 }
 #endif
@@ -409,9 +409,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFESpeaker);
         entry->ID = 0;
         entry->setWidget(item);
@@ -423,9 +423,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEPreset);
         entry->ID = 1;
         entry->setWidget(item);
@@ -437,9 +437,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEMaster);
         entry->ID = 2;
         entry->setWidget(item);
@@ -451,9 +451,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEMCSpeech);
         entry->ID = 3;
         entry->setWidget(item);
@@ -465,9 +465,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFECharacterSpeech);
         entry->ID = 4;
         entry->setWidget(item);
@@ -479,9 +479,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEMusic);
         entry->ID = 5;
         entry->setWidget(item);
@@ -493,9 +493,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFESFX);
         entry->ID = 6;
         entry->setWidget(item);
@@ -507,9 +507,9 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEArcadeSFX);
         entry->ID = 7;
         entry->setWidget(item);
@@ -518,9 +518,9 @@ void cFE3DStateOptions::createSoundPage()
     }
     cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
     static_cast<cFE3DWSingleLineText*>(done->Entry)->setUnicodeStringByID(kFEOptionsDone);
-    done->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    done->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    done->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    done->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    done->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    done->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     done->EntryAlignment = 5;
     done->ID = 0xABCD1234;
     menu->addEntry(done);
@@ -682,9 +682,9 @@ void cFE3DStateOptions::createControllerPage()
         list->setSound(2, -1);
         list->Alignment = 2;
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEVibration1P);
         entry->ID = 0;
         entry->setWidget(list);
@@ -699,9 +699,9 @@ void cFE3DStateOptions::createControllerPage()
         list->setSound(2, -1);
         list->Alignment = 2;
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEVibration2P);
         entry->ID = 1;
         entry->setWidget(list);
@@ -716,9 +716,9 @@ void cFE3DStateOptions::createControllerPage()
         list->setSound(2, -1);
         list->Alignment = 2;
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEController1P);
         entry->ID = 2;
         entry->setWidget(list);
@@ -733,9 +733,9 @@ void cFE3DStateOptions::createControllerPage()
         list->setSound(2, -1);
         list->Alignment = 2;
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEController2P);
         entry->ID = 3;
         entry->setWidget(list);
@@ -745,9 +745,9 @@ void cFE3DStateOptions::createControllerPage()
     {
         cFE3DWTextEntry* entry = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEOptionsDone);
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->EntryAlignment = 5;
         entry->ID = 0xABCD1234;
         menu->addEntry(entry);
@@ -776,9 +776,9 @@ void cFE3DStateOptions::createGamePage()
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFESpeedUnits);
         entry->ID = 0;
         entry->setWidget(item);
@@ -790,9 +790,9 @@ void cFE3DStateOptions::createGamePage()
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEWideScreen);
         entry->ID = 1;
         entry->setWidget(item);
@@ -804,9 +804,9 @@ void cFE3DStateOptions::createGamePage()
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEAutoLoadOptions);
         entry->ID = 2;
         entry->setWidget(item);
@@ -818,9 +818,9 @@ void cFE3DStateOptions::createGamePage()
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEReplayMode);
         entry->ID = 3;
         entry->setWidget(item);
@@ -832,9 +832,9 @@ void cFE3DStateOptions::createGamePage()
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEMaxBoarders);
         entry->ID = 4;
         entry->setWidget(item);
@@ -846,9 +846,9 @@ void cFE3DStateOptions::createGamePage()
         cFE3DProgressBar* item = new ("f3pbar", 0) cFE3DProgressBar(this, menu);
         setItemKeys(item);
         entry->EntryAlignment = 5;
-        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBrightness);
         entry->ID = 5;
         entry->setWidget(item);
@@ -857,9 +857,9 @@ void cFE3DStateOptions::createGamePage()
     }
     cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
     static_cast<cFE3DWSingleLineText*>(done->Entry)->setUnicodeStringByID(kFEOptionsDone);
-    done->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    done->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    done->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    done->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    done->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    done->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     done->EntryAlignment = 5;
     done->ID = 0xABCD1234;
     menu->addEntry(done);
@@ -967,23 +967,23 @@ void cFE3DStateOptions::func_002A7FD8()
     cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);
     item->ID = 0;
     item->setUnicodeStringByID(kFESaveGameOptions);
-    item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    item->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     menu->addEntry(item);
     item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);
     item->ID = 1;
     item->setUnicodeStringByID(kFELoadGameOptions);
-    item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    item->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     menu->addEntry(item);
     item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);
     item->ID = 2;
     item->setUnicodeStringByID(kFELoadReplay);
-    item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    item->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     menu->addEntry(item);
     menu->format();
 }
@@ -998,8 +998,8 @@ void cFE3DStateOptions::createCreditsPage()
         cFE3DScrollingText(this, menu, cAppMan::TheAppMan->MenuFont);
     text->setFirstString(kCreditsLineFirst);
     text->setLastString(kCreditsLineLast);
-    text->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    text->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    text->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    text->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     text->unknownSlot38(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
     menu->addEntry(text);
     menu->format();
@@ -1034,7 +1034,7 @@ INCLUDE_ASM("fe/fe3dstates_options", onCreateScreen__17cFE3DStateOptions);
 void cFE3DStateOptions::onCreateScreen()
 {
     createMenuScreen(450.0f, kFETitleOptions, 0xA);
-    getMenuPanel()->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
+    getMenuPanel()->unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     func_002A8520();
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getMenu());
     Pages[0].Unknown0 = kFESound;
@@ -1049,9 +1049,9 @@ void cFE3DStateOptions::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(Pages[i].Unknown0);
-        item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = i;
         menu->addEntry(item);
 
@@ -1261,7 +1261,7 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
         break;
     case 18:
     case 19:
-        object->func_002712E0(next->ID == 0x12);
+        object->setArcadeSFX(next->ID == 0x12);
         object->playSound(0x17);
         break;
     }
