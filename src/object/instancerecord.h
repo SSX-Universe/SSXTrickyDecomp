@@ -99,7 +99,7 @@ struct tInstanceRecord {
     /* 0xD8 */ t3Vector m_fvMax;
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
     /* 0xE8 */ int m_iFlags;
-    /* 0xEC */ struct tInstanceScripts* UnknownEC;
+    /* 0xEC */ struct tInstanceScripts* Scripts; // descriptive name: what the course's script file says about it
     union {
         /* 0xF0 */ int m_iMaterialBlock; // the block's number until the course is resolved
         /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;

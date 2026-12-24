@@ -148,7 +148,7 @@ void cAirMotion::resolve()
         if (checkLanding(GroundNormal, turn, lean)) {
             LastLandSpeed = -closing;
             bool fakie = IsRidingFakie != Entry->IsGoofy;
-            if (EA::Math::fAbs(turn) > deg2rad(90.0f)) {
+            if (EA::Math::fAbs(turn) > EA::Math::kPi / 2.0f) {
                 fakie = !fakie;
             }
             playLandAnim(turn, lean, closing);

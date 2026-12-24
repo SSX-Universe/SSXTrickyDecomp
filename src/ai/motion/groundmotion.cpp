@@ -301,7 +301,7 @@ void cGroundMotion::resolve()
         leaveGround();
         return;
     }
-    bool safe = SurfaceType != 6 && SurfaceType != 10;
+    bool safe = SurfaceType != 6 && SurfaceType != eST_Rock_WipeOut;
     if (!safe) {
         tCollideInfo wipeOut;
         wipeOut.Pos = Position;
