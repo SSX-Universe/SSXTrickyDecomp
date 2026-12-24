@@ -406,7 +406,8 @@ segments:
       - [0x1d3b08, cpp, snd/cmn/sststat]
       - [0x1d3c10, cpp, snd/cmn/sstrstat]
       - [0x1d3d50, cpp, snd/cmn/ssthold]
-      - [0x1d3db0, cpp, _Unknown/tu_002D2DB0]
+      - [0x1d3db0, cpp, snd/cmn/sstqreqi]  # border based on SSX 3's file layout
+      - [0x1d3dd8, cpp, snd/cmn/sstcrtap]  # border based on SSX 3's file layout
       - [0x1d3e10, cpp, snd/cmn/sstvol]
       - [0x1d3e50, cpp, snd/cmn/sstautov]
       - [0x1d3eb8, cpp, snd/cmn/sst3dpos]

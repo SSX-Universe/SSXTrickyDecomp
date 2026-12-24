@@ -43,7 +43,6 @@ COMMON_CFLAGS = "-O2 -G0 -fomit-frame-pointer"
 LIBRARY_CFLAGS = "-fno-edge-lcm"
 LIBRARY_PREFIXES = ("lib/", "realcore/", "mem/", "shape/", "snd/", "sce/", "libgcc/")
 LIBRARY_UNKNOWN_UNITS = {
-    "_Unknown/tu_002D2DB0",
     "_Unknown/tu_002E13F8",
     "_Unknown/tu_002E1D80",
     "_Unknown/tu_002E39D0",
