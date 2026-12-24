@@ -1,7 +1,6 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
-#include "intersect/tree.h"
 #include "math/vector.h"
 #include "math/vu0micro.h"
 

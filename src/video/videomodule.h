@@ -13,7 +13,7 @@ public:
     virtual void Init();
     virtual int unknownSlot2();
     virtual int unknownSlot3() { return Unknown04; }
-    virtual void func_00182068();
+    virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
 

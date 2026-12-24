@@ -194,7 +194,8 @@ public:
     virtual void unknownSlot1();
     virtual int unknownSlot2();
     virtual int unknownSlot3();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown: clears the screen and starts its flakes.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot6();
     virtual void unknownSlot7() = 0;
@@ -266,7 +267,8 @@ public:
     c1PTrackLoad();
     virtual ~c1PTrackLoad();
     virtual int unknownSlot3();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown: a sound call, then cFlakeSpinnerLoad's.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
@@ -288,7 +290,8 @@ public:
     c2PTrackLoad();
     virtual ~c2PTrackLoad();
     virtual int unknownSlot3();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
@@ -310,7 +313,8 @@ class c1PFELoad : public cFlakeSpinnerLoad {
 public:
     c1PFELoad();
     virtual ~c1PFELoad();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
@@ -331,7 +335,8 @@ public:
     c2PFELoad();
     virtual ~c2PFELoad();
     virtual int unknownSlot3();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
@@ -352,7 +357,8 @@ class cFELoadFromQuit : public cFlakeSpinnerLoad {
 public:
     cFELoadFromQuit(int value);
     virtual ~cFELoadFromQuit();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
@@ -375,7 +381,8 @@ class cTrickTutorialLoad : public cFlakeSpinnerLoad {
 public:
     cTrickTutorialLoad();
     virtual ~cTrickTutorialLoad();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
@@ -395,7 +402,8 @@ class cRiderRankingLoad : public cFlakeSpinnerLoad {
 public:
     cRiderRankingLoad();
     virtual ~cRiderRankingLoad();
-    virtual void func_00182060();
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
     virtual void unknownSlot8();

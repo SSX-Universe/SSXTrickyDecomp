@@ -1,7 +1,7 @@
 #ifndef UNKNOWN_TU_00196128_H
 #define UNKNOWN_TU_00196128_H
 
-#include "ui/uidef.h"
+#include "math/vector.h"
 #include "render/bxps2tex.h"
 #include "render/font.h"
 

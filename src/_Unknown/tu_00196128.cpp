@@ -14,6 +14,8 @@
 void appendText(unsigned short* dest, const unsigned short* src);
 extern unsigned short D_00337E58[];
 
+INCLUDE_RODATA("_Unknown/tu_00196128", D_0038AAD0);
+
 INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"

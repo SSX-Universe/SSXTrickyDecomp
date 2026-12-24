@@ -3,6 +3,7 @@
 
 #include "_Unknown/tu_00150670.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "replay/frame.h"
 #include "replay/recordheader.h"
 

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "_Unknown/tu_002307F0.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "bx/bxutil.h"
 #ifdef SKIP_ASM
-#include "ai/ai.h"
 #include "ui/overlaycolours.h"
 #endif
 

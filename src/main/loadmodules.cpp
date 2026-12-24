@@ -273,9 +273,9 @@ void cFlakeSpinnerLoad::func_00244330()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__17cFlakeSpinnerLoad);
+INCLUDE_ASM("main/loadmodules", onShow__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_00182060()
+void cFlakeSpinnerLoad::onShow()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->func_001E1090();
@@ -1084,12 +1084,12 @@ void c1PTrackLoad::func_00246700()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__12c1PTrackLoad);
+INCLUDE_ASM("main/loadmodules", onShow__12c1PTrackLoad);
 #ifdef SKIP_ASM
-void c1PTrackLoad::func_00182060()
+void c1PTrackLoad::onShow()
 {
     gpBXAudio->func_00214910(1);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 
@@ -1376,12 +1376,12 @@ void c2PTrackLoad::func_002485F8()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__12c2PTrackLoad);
+INCLUDE_ASM("main/loadmodules", onShow__12c2PTrackLoad);
 #ifdef SKIP_ASM
-void c2PTrackLoad::func_00182060()
+void c2PTrackLoad::onShow()
 {
     gpBXAudio->func_00214910(1);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 
@@ -1541,12 +1541,12 @@ c1PFELoad::~c1PFELoad()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__9c1PFELoad);
+INCLUDE_ASM("main/loadmodules", onShow__9c1PFELoad);
 #ifdef SKIP_ASM
-void c1PFELoad::func_00182060()
+void c1PFELoad::onShow()
 {
     gpBXAudio->func_00214910(0);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 
@@ -1807,12 +1807,12 @@ int c2PFELoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__9c2PFELoad);
+INCLUDE_ASM("main/loadmodules", onShow__9c2PFELoad);
 #ifdef SKIP_ASM
-void c2PFELoad::func_00182060()
+void c2PFELoad::onShow()
 {
     gpBXAudio->func_00214910(0);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 
@@ -2046,12 +2046,12 @@ int cFELoadFromQuit::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__15cFELoadFromQuit);
+INCLUDE_ASM("main/loadmodules", onShow__15cFELoadFromQuit);
 #ifdef SKIP_ASM
-void cFELoadFromQuit::func_00182060()
+void cFELoadFromQuit::onShow()
 {
     gpBXAudio->func_00214910(0);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 
@@ -2199,12 +2199,12 @@ int cTrickTutorialLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__18cTrickTutorialLoad);
+INCLUDE_ASM("main/loadmodules", onShow__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
-void cTrickTutorialLoad::func_00182060()
+void cTrickTutorialLoad::onShow()
 {
     gpBXAudio->func_00214910(1);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 
@@ -2351,12 +2351,12 @@ int cRiderRankingLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00182060__17cRiderRankingLoad);
+INCLUDE_ASM("main/loadmodules", onShow__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-void cRiderRankingLoad::func_00182060()
+void cRiderRankingLoad::onShow()
 {
     gpBXAudio->func_00214910(0);
-    cFlakeSpinnerLoad::func_00182060();
+    cFlakeSpinnerLoad::onShow();
 }
 #endif
 

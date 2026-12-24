@@ -1561,23 +1561,7 @@ void tAIUnknownTable::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// Descriptive names. The three record lists of a course (tAIUnknownRecord150). An enum: with an int here the stores into the
-// list below come in another order than retail's.
-enum tRecordList {
-    kRecordList_A,
-    kRecordList_B,
-    kRecordList_C
-};
-
-// Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
-// negative rider. Size 0x10.
-struct tAIUnknown32ECA0 {
-    /* 0x0 */ int Rider;
-    /* 0x4 */ tRecordList Kind; // the list it is in
-    /* 0x8 */ tAIUnknownCoursePart* Part;
-    /* 0xC */ tAIUnknownCourseEntry* Entry;
-};
-extern tAIUnknown32ECA0 D_0032ECA0[5];
+extern tAIUnknown32ECA0 D_0032ECA0[5]; // in _Unknown/tu_00166840
 
 // Puts an entry in the list where its value belongs; 0 when it isn't good enough.
 tAIUnknownCourseEntry* insertRecord(tAIUnknownCoursePart* part, int value, const tAIUnknownCourseEntry* entry);

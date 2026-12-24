@@ -7,8 +7,8 @@
 #ifdef SKIP_ASM
 #include "ui/replayoverlay.h"
 #include "camera/camcontrol.h"
+#include "input/input.h"
 #include "input/padcache.h"
-#include "main/lessonman.h"
 #include "math/eamath.h"
 #include "main/gamedata.h"
 #include "sound/bxaudio.h"
