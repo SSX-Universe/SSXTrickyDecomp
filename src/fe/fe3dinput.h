@@ -1,6 +1,9 @@
 #ifndef FE_FE3DINPUT_H
 #define FE_FE3DINPUT_H
 
+// Descriptive name: how many buttons a cheat code has.
+#define NUM_CHEAT_BUTTONS 12
+
 // What a pad does in the front end; cFE3D has one for each of the two pads. The name is in the front end's load steps.
 class cFE3DInput {
 public:
@@ -24,7 +27,7 @@ public:
     void vibrate();
 
     /* 0x00 */ int Key; // the key that is pressed, 0 for none
-    /* 0x04 */ int CheatButtons[12]; // the buttons pressed while L1 and R1 are held, for the cheat codes
+    /* 0x04 */ int CheatButtons[NUM_CHEAT_BUTTONS]; // the buttons pressed while L1 and R1 are held, for the cheat codes
     /* 0x34 */ char NumCheatButtons; // how many of them there are
     /* 0x38 */ int CheatsAllowed; // whether cheat codes are collected
     /* 0x3C */ int InputAllowed; // whether the open screen listens to the pad

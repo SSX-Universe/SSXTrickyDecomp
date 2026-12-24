@@ -1668,6 +1668,8 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A88);
 
 INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
+// Sets the game mode of the chosen event. The venues come next, but for the free ride (how many players), a single race
+// (how hard) and the tutorial (which rider).
 cFE3DState* cFE3DStateEventSel::createNextState()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
@@ -2115,6 +2117,7 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2B28);
 
 INCLUDE_ASM("fe/fe3dstates_title", showHelpText__18cFE3DStateVenueSelP11cFE3DWidget);
 #ifdef SKIP_ASM
+// Says what the venue is like, or for a locked one what opens it.
 void cFE3DStateVenueSel::showHelpText(cFE3DWidget* widget)
 {
     int track = kFrontEndVenueOrder[widget->ID];
@@ -2175,7 +2178,7 @@ void cFE3DStateVenueSel::onSelect(cFE3DWidget* widget)
 {
     cAppMan::TheAppMan->FE3D->Camera->showChosenVenue(widget->ID);
     cAppMan::TheAppMan->FE3D->Stage.openVenue(widget->ID);
-    startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
+    startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, GM_BLEND_ALPHA);
     cFE3DState::onSelect(widget);
 }
 #endif
@@ -2210,16 +2213,16 @@ void cFE3DStateUserName::onCreateScreen()
     Letters = new ("f3namEntry", 0) cFE3DWNameEntry(this, 0, 14);
     Letters->setFocusedColour(COLOUR_WHITE);
     Letters->setUnfocusedColour(COLOUR_WHITE);
-    Letters->selectChar('e');
+    Letters->selectChar('e'); // the key that ends the name
     {
         t4Vector size;
         Letters->getSize(&size);
         Letters->setPosition((640.0f - size.Vector.X) * 0.5f, 300.0f - size.Vector.Y - 73.0f, 0.0f, 1.0f);
     }
     Letters->DrawLayer = 2;
-    Letters->setSound(0, kFESound_LetterMove);
-    Letters->setSound(1, kFESound_LetterChosen);
-    Letters->setSound(2, kFESound_LetterChosen);
+    Letters->setSound(kNameEntrySound_Move, kFESound_LetterMove);
+    Letters->setSound(kNameEntrySound_Select, kFESound_LetterChosen);
+    Letters->setSound(kNameEntrySound_Back, kFESound_LetterChosen);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Letters);
         icon->setSize(getOverlayPicture(kFEPicture_LetterCursor)->Width * 1.1f,
@@ -2234,6 +2237,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon->DrawLayer = -1;
         Letters->setCursor(icon);
     }
+    // The name typed so far, on a bar with an end on each side.
     cFE3DWGroup* group = MenuPanel;
     NameText = new ("f3usrName", 0)
         cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->TitleFont);

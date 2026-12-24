@@ -5058,7 +5058,7 @@ INCLUDE_ASM("ui/overlayman", drawQuestion__12cSaveOverlayPCUsT1T1i);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md
 void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes,
-                                const unsigned short* no, int xMeansYes)
+                                const unsigned short* no, int crossIsYes)
 {
     drawBackdrop(300.0f, 0x10);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -5092,7 +5092,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
     // Which button means yes.
     int yesPicture;
     int noPicture;
-    if (xMeansYes) {
+    if (crossIsYes) {
         yesPicture = PICTURE_X;
         noPicture = PICTURE_TRIANGLE;
     } else {

@@ -942,6 +942,7 @@ void cFE3D::Init()
     ModelFiles->open("data/char/mdlps2.big", MEMF_FROMTOP);
     markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
+    // Give the pads back to the players who are already set up, and show the riders they had chosen.
     for (int i = 0; i < gGameData.countPlayers(); i++) {
         char* slot = gGameData.getSlotIdPointer(i);
         if (slot && *slot >= 0) {
@@ -949,6 +950,7 @@ void cFE3D::Init()
             PlayerChoices[i].setShown(findCharacterPlace(gGameData.getRiderId(*slot)));
         }
     }
+    // Nobody yet: one player, with Eddie.
     if (gGameData.countPlayers() == 0) {
         gGameData.setupSlot(0, 0, cAppMan::TheAppMan->getFE3D()->getCharacterAt(kCharacterPlace_Eddie));
         setNumPlayers(1);
@@ -962,6 +964,7 @@ void cFE3D::Init()
     Camera = new ("f3caman", 0) cFE3DCameraCombined;
     Scene.addToEnd(Camera);
     markLoadStep("FE Cameras");
+    // The riders stand around an axis, each at the place of a platform. The group turns with the rotation.
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
     characters->HashName = bxStringHash("char grp");
     characters->setActive(1);
@@ -992,12 +995,13 @@ void cFE3D::Init()
     }
     markLoadStep("FE Group");
     cAppMan::TheAppMan->LoadStep = 8;
+    // The models of the stage that are shown and hidden by their names.
     for (char i = 0; i < RIDER_COUNT; i++) {
         ADD_HIDDEN_MODEL(Scene, "f3MacMartyScrn", kCharacterModelNames[i], kTexFlipSignal_SetTexture);
     }
     {
         cFE3DGeometry geometry;
-        geometry.setInstanceByName(kCharacterModelNames[12]);
+        geometry.setInstanceByName(kCharacterModelNames[RIDER_COUNT]); // the one of Marty, hidden
         signalInstance(&geometry, kTexFlipSignal_Show, 0.0f);
         geometry.Visible = 0;
     }
@@ -1022,7 +1026,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->LoadStep = 9;
     switch (gGameData.NextScreen) {
     case NEXT_RIDER_SETUP:
-        startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, GM_BLEND_ALPHA);
         // falls through
     case NEXT_INTRO:
     case NEXT_FRONT_END:
@@ -1041,6 +1045,7 @@ void cFE3D::Init()
 
 INCLUDE_ASM("fe/fe3dscene", render__5cFE3D);
 #ifdef SKIP_ASM
+// Draws a frame: the stage and then the texts over it, or only the film while one is shown.
 int cFE3D::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1065,6 +1070,7 @@ int cFE3D::render()
         graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
         if (gCourseData.Resolver.RefMan.Table != 0) {
+            // The stage: the models of the scene, then the course around them.
             tLightMats mats;
             clearLightMats(&mats);
             graphics->SetLightMats(mats);
@@ -1076,6 +1082,7 @@ int cFE3D::render()
             gBucketMan.renderBucket(3);
             gBucketMan.renderBucket(4);
         }
+        // The texts and pictures, in the 640 x 480 of the screen.
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetBlendMode(GM_BLEND_ALPHA);

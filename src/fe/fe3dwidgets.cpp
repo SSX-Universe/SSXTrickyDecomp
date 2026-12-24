@@ -935,8 +935,8 @@ void cFE3DWNameEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", renderText__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
-// Draws the grid of 42 characters, with the cursor widget at the selected one. An 'e' stands for the text of string 0x112
-// and a 'd' for an icon.
+// Draws the grid of 42 characters, with the cursor widget at the selected one. An 'e' stands for the word "End" and a
+// 'd' for the picture of the delete key.
 void cFE3DWNameEntry::renderText()
 {
     if (!Visible) {
@@ -1005,7 +1005,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
@@ -1024,7 +1024,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
@@ -1045,7 +1045,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
@@ -1062,21 +1062,21 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Move]);
         }
         return 1;
     }
     if (isSelectKey(message)) {
         State->onSelect(this);
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Select]);
         }
         return 1;
     }
     if (isBackKey(message)) {
         State->onBack(this);
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[2]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[kNameEntrySound_Back]);
         }
         return 1;
     }
@@ -1632,6 +1632,7 @@ void cFE3DScrollingText::renderText()
             if (Direction == kScroll_Down) {
                 alpha = 1.0f - alpha;
             }
+            // A line that starts with the mark is a heading; the mark itself is not drawn.
             int heading =
                 *LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                     Lines[i]) == kHeadingMark[0];
@@ -1642,9 +1643,9 @@ void cFE3DScrollingText::renderText()
                 text++;
             }
             float x = Position.Vector.X;
-            if (Alignment == 2) {
+            if (Alignment == 2) { // in the middle
                 x += (Size.Vector.X - font->textExtent(text, 0, TextScale)) * 0.5f;
-            } else if (Alignment == 1) {
+            } else if (Alignment == 1) { // on the right
                 x += Size.Vector.X - font->textExtent(text, 0, TextScale);
             }
             if (heading) {

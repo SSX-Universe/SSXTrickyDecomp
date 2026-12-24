@@ -367,6 +367,7 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
 
 INCLUDE_ASM("fe/fe3dstates_character", onUpdate__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
+// Shows in turn how good the rider is at everything and which rank they have.
 void cFE3DStateCharacterSelect::onUpdate()
 {
     if (StatGroup->Visible) {
@@ -374,27 +375,27 @@ void cFE3DStateCharacterSelect::onUpdate()
             if (RankName->Visible) {
                 RankName->setVisible(false);
                 RankLabel->setVisible(false);
-                for (int i = 0; i < 10; i++) {
+                for (int i = 0; i < kNumRanks; i++) {
                     RankIcons[i]->setVisible(false);
                     RankMarker->setVisible(false);
                 }
-                for (int i = 0; i < 4; i++) {
+                for (int i = 0; i < kNumStats; i++) {
                     StatBars[i]->Parent->setVisible(true);
                     StatTexts[i]->setVisible(true);
                 }
-                SwapCountdown = 270;
+                SwapCountdown = 270; // frames
             } else {
                 RankName->setVisible(true);
                 RankLabel->setVisible(true);
-                for (int i = 0; i < 10; i++) {
+                for (int i = 0; i < kNumRanks; i++) {
                     RankIcons[i]->setVisible(true);
                     RankMarker->setVisible(true);
                 }
-                for (int i = 0; i < 4; i++) {
+                for (int i = 0; i < kNumStats; i++) {
                     StatBars[i]->Parent->setVisible(false);
                     StatTexts[i]->setVisible(false);
                 }
-                SwapCountdown = 120;
+                SwapCountdown = 120; // frames
             }
         }
         SwapCountdown--;

@@ -146,7 +146,7 @@ INCLUDE_ASM("fe/fe3dwlist", render__10cFE3DWListi);
 #ifdef SKIP_ASM
 void cFE3DWList::render(int matrix)
 {
-    if (Visible) {
+    if (Visible) { // as in retail: a visible list draws only in renderText
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -200,6 +200,7 @@ void cFE3DWList::render(int matrix)
 
 INCLUDE_ASM("fe/fe3dwlist", renderText__10cFE3DWList);
 #ifdef SKIP_ASM
+// Draws the selected entry, or the part of a scrolling list that is shown, then the arrows and the cursor.
 void cFE3DWList::renderText()
 {
     if (!Visible) {

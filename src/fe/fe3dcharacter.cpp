@@ -196,6 +196,7 @@ void cFE3DCharacter::render(int parentMatrix)
         t4Matrix body = matrix;
         Boarder->Model.poseBody(&body);
         t4Matrix board = body;
+        // A hidden board is moved far away instead of being left out.
         if (ShowBoard == 0) {
             board.translate(t4Vector(0.0f, 1000.0f, 0.0f, 1.0f));
             rotate(board, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
@@ -221,7 +222,7 @@ void cFE3DCharacter::render(int parentMatrix)
                 return;
             }
         }
-        if (Body == 6) {
+        if (Body == kNumOutfits - 1) { // the last outfit shines
             graphics->SetShinyBoarder(true);
         }
         graphics->PushDrawState();
@@ -267,9 +268,11 @@ void cFE3DCharacter::render(int parentMatrix)
 
 INCLUDE_ASM("fe/fe3dcharacter", update__14cFE3DCharacter);
 #ifdef SKIP_ASM
+// Loads the outfit and the board that were changed, and starts the next animation.
 void cFE3DCharacter::update()
 {
     if (BodyChanged || BoardChanged) {
+        // A load that still runs is for the old choice.
         if (LoadHandle >= 0) {
             cAppMan::TheAppMan->FE3D->BoarderLoader->cancel(LoadHandle);
             LoadHandle = -1;
@@ -294,6 +297,7 @@ void cFE3DCharacter::update()
         }
     }
     if (Boarder->Model.Loaded) {
+        // After the pose for a new choice the rider stands and waits.
         if (Boarder->RiderAnim.isCurrentAnimEndFlag(kSEQR_Body) && Anim == kCharacterAnim_Transition) {
             NextAnim = kCharacterAnim_Cycle;
         }

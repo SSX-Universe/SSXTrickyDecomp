@@ -263,6 +263,8 @@ void cFEStateMCOverlay::onDestroyScreen()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", getInput__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
+// Returns the button that was pressed on either pad. Where a question is asked, enter and escape on a keyboard count for
+// nothing.
 int cFEStateMCOverlay::getInput()
 {
     cFE3DInput* first = cAppMan::TheAppMan->FE3D->Inputs[0];
@@ -977,55 +979,57 @@ void cFEStateMCOverlay::OnHighlightPrevFile()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", updateFileButtons__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
+// Enables what can be done with the file under the cursor: save or load it, delete it.
 void cFEStateMCOverlay::updateFileButtons()
 {
     unsigned short title[0x28];
-    cFE3DWidget* second = 0;
-    cFE3DWidget* first;
+    cFE3DWidget* deleteButton = 0;
+    cFE3DWidget* mainButton;
     mpMemCard->GetTitleString(mFileCursor, title);
     if (mSave) {
-        first = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
-        second = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
+        mainButton = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
+        deleteButton = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
         if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged()) {
-            first->setEnabled(1);
-            second->setEnabled(0);
+            mainButton->setEnabled(1);
+            deleteButton->setEnabled(0);
             return;
         }
         if (!mpMemCard->IsAvailable()) {
-            first->setEnabled(0);
-            second->setEnabled(0);
+            mainButton->setEnabled(0);
+            deleteButton->setEnabled(0);
             return;
         }
     } else {
-        first = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
+        mainButton = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
         if (!mpMemCard->IsAvailable()) {
-            first->setEnabled(0);
+            mainButton->setEnabled(0);
             return;
         }
     }
+    // An empty place can only be saved to, a damaged file only deleted.
     if (memcmp(title, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty),
                textLength(LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty)) * 2) ==
                0
         || !mpMemCard->HasFileName(mFileCursor)) {
         if (mSave) {
-            first->setEnabled(1);
+            mainButton->setEnabled(1);
         } else {
-            first->setEnabled(0);
+            mainButton->setEnabled(0);
         }
-        if (second) {
-            second->setEnabled(0);
+        if (deleteButton) {
+            deleteButton->setEnabled(0);
         }
     } else if (memcmp(title, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVBrokenData),
                       textLength(LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                       kOVBrokenData)) * 2) == 0) {
-        first->setEnabled(0);
-        if (second) {
-            second->setEnabled(1);
+        mainButton->setEnabled(0);
+        if (deleteButton) {
+            deleteButton->setEnabled(1);
         }
     } else {
-        first->setEnabled(1);
-        if (second) {
-            second->setEnabled(1);
+        mainButton->setEnabled(1);
+        if (deleteButton) {
+            deleteButton->setEnabled(1);
         }
     }
 }

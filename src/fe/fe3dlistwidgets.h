@@ -34,6 +34,13 @@ public:
     /* 0x114 */ cList List;
 };
 
+// Descriptive names: the actions that cFE3DWNameEntry has a sound for.
+enum tNameEntrySound {
+    kNameEntrySound_Move = 0,
+    kNameEntrySound_Select = 1,
+    kNameEntrySound_Back = 2
+};
+
 // The table of letters a name is entered with. Size at least 0x123.
 class cFE3DWNameEntry : public cFE3DWidget {
 public:
