@@ -19,20 +19,19 @@
 
 INCLUDE_RODATA("fe/fe3dwlist", D_003B7F88);
 
-INCLUDE_ASM("fe/fe3dwlist", unknownSlot44__10cFE3DWList);
+INCLUDE_ASM("fe/fe3dwlist", showSingleEntry__10cFE3DWList);
 #ifdef SKIP_ASM
-// Makes the two arrow icons.
-void cFE3DWList::unknownSlot44()
+void cFE3DWList::showSingleEntry()
 {
-    ListKind = 2;
+    Style = kListStyle_Single;
     FlipInput = 0;
     Spacing = 15.0f;
     cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(State, this);
-    icon->func_002ADF18();
+    icon->showPreviousArrow();
     icon->DrawLayer = 1;
     PreviousArrow = icon;
     icon = new ("f3icon", 0) cFE3DIcon(State, this);
-    icon->func_002ADF30();
+    icon->showNextArrow();
     icon->DrawLayer = 1;
     NextArrow = icon;
     Alignment = kAlignCentre;
@@ -41,53 +40,51 @@ void cFE3DWList::unknownSlot44()
 
 INCLUDE_ASM("fe/fe3dwlist", moveToSelection__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM
-// Descriptive name: whether Unknown150 is 1. In line: retail's code has the form of cFE3DMenu's method at 0x0026F790 (the
-// same test of its own member at 0x150) where that one is in line in func_0026E150.
-static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == 1; }
+// Descriptive name: whether the list runs down. Only an inline matches where the list tests this.
+static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == kMenu_Vertical; }
 
-// Moves the list to a new selection.
 void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
-    switch (ListKind) {
-    case 2: {
+    switch (Style) {
+    case kListStyle_Single: {
         t4Vector position = Position;
         t4Vector size;
-        current->unknownSlot37(&size);
-        if (Unknown170.Vector.X != 0) {
-            if (Orientation == 0) {
-                if (Alignment & 1) {
-                    position.Vector.X += Unknown170.Vector.X - size.Vector.X;
-                } else if (!(Alignment & 3)) {
-                    position.Vector.X += (Unknown170.Vector.X - size.Vector.X) * 0.5f;
+        current->getSize(&size);
+        if (CellSize.Vector.X != 0) {
+            if (Orientation == kMenu_Horizontal) {
+                if (Alignment & kAlignRight) {
+                    position.Vector.X += CellSize.Vector.X - size.Vector.X;
+                } else if (!(Alignment & (kAlignLeft | kAlignRight))) {
+                    position.Vector.X += (CellSize.Vector.X - size.Vector.X) * 0.5f;
                 }
             } else {
-                position.Vector.X += (Unknown170.Vector.X - size.Vector.X) * 0.5f;
+                position.Vector.X += (CellSize.Vector.X - size.Vector.X) * 0.5f;
             }
         }
-        if (Unknown170.Vector.Y != 0) {
+        if (CellSize.Vector.Y != 0) {
             if (isColumn(*this)) {
                 if ((Alignment >> 3) & 1) {
-                    position.Vector.Y += Unknown170.Vector.Y - size.Vector.Y;
-                } else if (!(Alignment & 0xC)) {
-                    position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
+                    position.Vector.Y += CellSize.Vector.Y - size.Vector.Y;
+                } else if (!(Alignment & (kAlignTop | kAlignBottom))) {
+                    position.Vector.Y += (CellSize.Vector.Y - size.Vector.Y) * 0.5f;
                 }
             } else {
-                position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
+                position.Vector.Y += (CellSize.Vector.Y - size.Vector.Y) * 0.5f;
             }
         }
         t4Vector offset = position - current->Position;
         offset.Vector.W = 1.0f;
-        current->unknownSlot13(offset);
+        current->moveBy(offset);
         break;
     }
-    case 1:
+    case kListStyle_Plain:
         break;
-    case 3: {
+    case kListStyle_Cursor: {
         t4Vector offset = getCursorOffset();
-        Unknown194->unknownSlot13(offset);
+        Cursor->moveBy(offset);
         break;
     }
-    case 4: {
+    case kListStyle_Scroll: {
         cListNode* first;
         cListNode* last;
         if ((direction == 1 && !FlipInput) || (direction == -1 && FlipInput)) {
@@ -120,17 +117,16 @@ void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, in
 
 INCLUDE_ASM("fe/fe3dwlist", getCursorOffset__10cFE3DWList);
 #ifdef SKIP_ASM
-// How far the widget at Unknown194 is from being centred on the selected entry.
 t4Vector cFE3DWList::getCursorOffset()
 {
     cFE3DWidget* widget = Selected;
     t4Vector size;
     t4Vector other;
-    Unknown194->unknownSlot37(&size);
-    widget->unknownSlot37(&other);
+    Cursor->getSize(&size);
+    widget->getSize(&other);
     size -= other;
     size *= 0.5f;
-    t4Vector result = widget->Position - Unknown194->Position - size;
+    t4Vector result = widget->Position - Cursor->Position - size;
     return result;
 }
 #endif
@@ -140,8 +136,8 @@ INCLUDE_ASM("fe/fe3dwlist", update__10cFE3DWList);
 void cFE3DWList::update()
 {
     cFE3DMenu::update();
-    if (Unknown194) {
-        Unknown194->update();
+    if (Cursor) {
+        Cursor->update();
     }
 }
 #endif
@@ -156,10 +152,10 @@ void cFE3DWList::render(int value)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    switch (ListKind) {
-    case 1:
+    switch (Style) {
+    case kListStyle_Plain:
         break;
-    case 2:
+    case kListStyle_Single:
         if (Selected) {
             Selected->render(value);
         }
@@ -172,7 +168,7 @@ void cFE3DWList::render(int value)
             }
         }
         break;
-    case 4: {
+    case kListStyle_Scroll: {
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
             static_cast<cFE3DThing*>(node)->render(value);
@@ -194,8 +190,8 @@ void cFE3DWList::render(int value)
         break;
     }
     if (Focused) {
-        if (Unknown194) {
-            Unknown194->render(value);
+        if (Cursor) {
+            Cursor->render(value);
         }
     }
     graphics->SetDrawLayer(saved);
@@ -212,7 +208,7 @@ void cFE3DWList::renderText()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    if (ListKind == 2) {
+    if (Style == kListStyle_Single) {
         if (Selected) {
             Selected->renderText();
         }
@@ -224,7 +220,7 @@ void cFE3DWList::renderText()
                 NextArrow->renderText();
             }
         }
-    } else if (ListKind == 4) {
+    } else if (Style == kListStyle_Scroll) {
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
             static_cast<cFE3DThing*>(node)->renderText();
@@ -243,8 +239,8 @@ void cFE3DWList::renderText()
         cFE3DMenu::renderText();
     }
     if (Focused) {
-        if (Unknown194) {
-            Unknown194->renderText();
+        if (Cursor) {
+            Cursor->renderText();
         }
     }
     graphics->SetDrawLayer(saved);
@@ -277,11 +273,11 @@ void cFE3DWList::selectPrevious()
 
 INCLUDE_ASM("fe/fe3dwlist", format__10cFE3DWList);
 #ifdef SKIP_ASM
-// Lays the entries out; a type 4 list first turns so that its selection sits in the middle.
+// Lays the entries out. A scrolling list is turned for this, so that the selected entry gets to the middle.
 void cFE3DWList::format()
 {
-    switch (ListKind) {
-    case 4: {
+    switch (Style) {
+    case kListStyle_Scroll: {
         if (NumShown <= 0) {
             NumShown = List.size();
         }
@@ -307,7 +303,7 @@ void cFE3DWList::format()
         placeArrows();
         break;
     }
-    case 2: {
+    case kListStyle_Single: {
         cFE3DWidget* widget = Selected;
         cFE3DMenu::format();
         if (widget) {
@@ -319,8 +315,8 @@ void cFE3DWList::format()
         cFE3DMenu::format();
         break;
     }
-    if (Unknown194 && Selected) {
-        Unknown194->unknownSlot13(getCursorOffset());
+    if (Cursor && Selected) {
+        Cursor->moveBy(getCursorOffset());
     }
 }
 #endif
@@ -330,10 +326,10 @@ INCLUDE_ASM("fe/fe3dwlist", getExtent__10cFE3DWListP8t4VectorT1);
 void cFE3DWList::getExtent(t4Vector* min, t4Vector* max)
 {
     cFE3DMenu::getExtent(min, max);
-    if (Unknown194) {
+    if (Cursor) {
         t4Vector otherMin;
         t4Vector otherMax;
-        Unknown194->getExtent(&otherMin, &otherMax);
+        Cursor->getExtent(&otherMin, &otherMax);
         min->Vector.X = otherMin.Vector.X < min->Vector.X ? otherMin.Vector.X : min->Vector.X;
         min->Vector.Y = otherMin.Vector.Y < min->Vector.Y ? otherMin.Vector.Y : min->Vector.Y;
         min->Vector.Z = otherMin.Vector.Z < min->Vector.Z ? otherMin.Vector.Z : min->Vector.Z;
@@ -344,25 +340,25 @@ void cFE3DWList::getExtent(t4Vector* min, t4Vector* max)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwlist", unknownSlot37__10cFE3DWListP8t4Vector);
+INCLUDE_ASM("fe/fe3dwlist", getSize__10cFE3DWListP8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot37(t4Vector* out)
+void cFE3DWList::getSize(t4Vector* out)
 {
     out->x() = 0;
     out->y() = 0;
     out->z() = 0;
-    switch (ListKind) {
-    case 2: {
+    switch (Style) {
+    case kListStyle_Single: {
         cFE3DWidget* widget = Selected;
         t4Vector size(0, 0, 0, 0);
         if (!widget) {
             widget = static_cast<cFE3DWidget*>(List.first());
         }
         if (!widget) {
-            size = Unknown170;
+            size = CellSize;
         } else {
-            widget->unknownSlot37(&size);
-            const t4Vector& limit = Unknown170;
+            widget->getSize(&size);
+            const t4Vector& limit = CellSize;
             if (limit.Vector.X < size.Vector.X) {
                 size.Vector.X = limit.Vector.X;
             }
@@ -373,25 +369,25 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
         *out = size;
         break;
     }
-    case 1:
-    case 3:
-        cFE3DMenu::unknownSlot37(out);
+    case kListStyle_Plain:
+    case kListStyle_Cursor:
+        cFE3DMenu::getSize(out);
         break;
-    case 4: {
-        if (Orientation == 0) {
-            out->y() = Unknown170.Vector.Y;
+    case kListStyle_Scroll: {
+        if (Orientation == kMenu_Horizontal) {
+            out->y() = CellSize.Vector.Y;
         } else {
-            out->x() = Unknown170.Vector.X;
+            out->x() = CellSize.Vector.X;
         }
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
             cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
             if (widget->Visible) {
                 t4Vector size;
-                widget->unknownSlot37(&size);
-                if (Orientation == 0) {
-                    if (Unknown170.Vector.X != 0) {
-                        out->x() += Unknown170.Vector.X + Spacing;
+                widget->getSize(&size);
+                if (Orientation == kMenu_Horizontal) {
+                    if (CellSize.Vector.X != 0) {
+                        out->x() += CellSize.Vector.X + Spacing;
                     } else {
                         out->x() += size.Vector.X + Spacing;
                     }
@@ -402,7 +398,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
                     if (size.Vector.X > out->x()) {
                         out->x() = size.Vector.X;
                     }
-                    const t4Vector& limit = Unknown170;
+                    const t4Vector& limit = CellSize;
                     if (limit.Vector.Y != 0) {
                         out->y() += limit.Vector.Y + Spacing;
                     } else {
@@ -417,7 +413,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
                 break;
             }
         }
-        if (Orientation == 0) {
+        if (Orientation == kMenu_Horizontal) {
             out->x() -= Spacing;
         } else {
             out->y() -= Spacing;
@@ -428,7 +424,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwlist", _GLOBAL_$I$unknownSlot44__10cFE3DWList);
+INCLUDE_ASM("fe/fe3dwlist", _GLOBAL_$I$showSingleEntry__10cFE3DWList);
 
 INCLUDE_ASM("fe/fe3dwlist", isList__10cFE3DWList);
 
@@ -438,7 +434,7 @@ INCLUDE_ASM("fe/fe3dwlist", destroyListNode__10cFE3DWList);
 
 INCLUDE_ASM("fe/fe3dwlist", setActiveDefaultStartData__10cFE3DWList);
 
-INCLUDE_ASM("fe/fe3dwlist", unknownSlot13__10cFE3DWListRC8t4Vector);
+INCLUDE_ASM("fe/fe3dwlist", moveBy__10cFE3DWListRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwlist", getNumShown__10cFE3DWList);
 

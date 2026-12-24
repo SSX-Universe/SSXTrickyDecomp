@@ -54,6 +54,9 @@ public:
     // vtable pointer at 0x0
 };
 
+// Descriptive names: the module CreateModule makes next. AfterGame goes back to the front end, plays a video or starts a race.
+enum tNextModule { kModule_StartScreen = 0, kModule_FrontEnd = 1, kModule_AfterGame = 2, kModule_Game = 3 };
+
 // Runs the game's modules (SSX 3 name). Tricky's has its vtable pointer at 0x2C, after its members. Only what
 // decompiled code uses is declared.
 class cAppMan {
@@ -140,7 +143,7 @@ public:
     // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse order.
     // Descriptive name: the name of a model by its index.
     const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
-    int func_0017C3A0() { return Unknown64.Unknown000; }
+    int func_0017C3A0() { return Unknown64.NumEntries; }
     int func_0017C380(int value) { return Unknown64.findId(value); }
     int func_0017C360(int index) { return Unknown64.getId(index); }
     // Descriptive name: sets the front end.

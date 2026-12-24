@@ -50,12 +50,12 @@ _Unknown/tu_001864F8	video/videomodule	descriptive	cVideoModule
 _Unknown/tu_00186BB0	util/debugmenu	descriptive	cDebugMenu and the menus it opens
 _Unknown/tu_00196128	ui/textblock	descriptive	cTextBlock
 _Unknown/tu_00196990	path/eventpath	descriptive	cEventPath
-_Unknown/tu_00196B18	path/pathempty1	descriptive	a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left
-_Unknown/tu_00196BE8	path/pathempty2	descriptive	as path/pathempty1
-_Unknown/tu_00196C50	path/pathempty3	descriptive	as path/pathempty1
-_Unknown/tu_00196CB8	path/pathempty4	descriptive	as path/pathempty1
-_Unknown/tu_00196D88	path/pathempty5	descriptive	as path/pathempty1
-_Unknown/tu_00196E58	path/pathempty6	descriptive	as path/pathempty1
+_Unknown/tu_00196B18	path/patheditor1	descriptive	probably the path editor, which the release leaves out; which of its files isn't known (fits and doubts: "The path editor's files" in doc/name_sources.md); only the static initialiser of a header's colours is left
+_Unknown/tu_00196BE8	path/patheditor2	descriptive	as path/patheditor1
+_Unknown/tu_00196C50	path/patheditor3	descriptive	as path/patheditor1
+_Unknown/tu_00196CB8	path/patheditor4	descriptive	as path/patheditor1
+_Unknown/tu_00196D88	path/patheditor5	descriptive	as path/patheditor1
+_Unknown/tu_00196E58	path/patheditor6	descriptive	as path/patheditor1
 _Unknown/tu_00198810	object/animobject	real	SSX 3 object/animobject; cAnimObjectNode
 _Unknown/tu_0019B0D0	render/2drender	real	SSX 3 render/2drender: c2DRender has the same drawing functions
 _Unknown/tu_0019C788	render/fontload	descriptive	constructs, loads and frees a cFont; perhaps part of render/font
@@ -126,7 +126,7 @@ _Unknown/tu_002F67B0	libgcc/exception	descriptive	C++ exception support, to 0x2F
 _Unknown/tu_002F81E0	libgcc/frame	descriptive	the lookup of exception-frame tables, from 0x2F7AE8; the end is libgcc/new
 _Unknown/tu_002F8D68	libgcc/tinfo	descriptive	type info of classes
 _Unknown/tu_002F9AF0	libgcc/tinfo2	descriptive	type info of the built-in and pointer types, from 0x2F9438
-_Unknown/tu_002E39D0	snd/mix/sfft16	real	SSX 3 (SFILTER_ft16, SFILTER_ft16init); the two hand-written functions behind them, func_002E3A5C and func_002E3B2C, start at 4 modulo 8, where no object with compiled code can begin: SFILTER_ft16 calls the first and SSX 3 has that conversion inside its own SFILTER_ft16; the second's place follows only from lying between it and sflpf
+_Unknown/tu_002E39D0	snd/mix/sfft16	real	SSX 3 (SFILTER_ft16, SFILTER_ft16init); the two hand-written functions behind them, MIXI_convertfloatto16 and MIXI_convertmixto16, start at 4 modulo 8, where no object with compiled code can begin: SFILTER_ft16 calls the first and SSX 3 has that conversion inside its own SFILTER_ft16; the second's place follows only from lying between it and sflpf
 _Unknown/tu_002E1D80	snd/mix/supxaf	descriptive	SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders
 _Unknown/tu_002E3A5C	snd/mix/sflpf	descriptive	SSX 3's name for a part; holds what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders
 _Unknown/tu_002E4510	snd/mix/sfrsf	descriptive	SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show

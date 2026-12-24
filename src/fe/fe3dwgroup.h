@@ -23,17 +23,16 @@ public:
     virtual void* onListNode(cListNode* pNode)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
-        if (widget->onInput(Unknown4)) {
+        if (widget->onInput(Input)) {
             return widget;
         }
         return 0;
     }
 
-    /* 0x4 */ const tFE3DUnknown74* Unknown4; // the message handed to slot 28
+    /* 0x4 */ const cFE3DInput* Input;
 };
 
-// Descriptive name: lowers a limit to a smaller value. A min and max pair by reference, inferred: with these two
-// written in cListFE3DGetExtentOp::onListNode it drops to 82.0%.
+// Descriptive name: lowers a limit to a smaller value. Only an inline like this and the next one matches.
 inline void lowerTo(float& limit, float value)
 {
     if (value < limit) {
@@ -49,7 +48,7 @@ inline void raiseTo(float& limit, float value)
     }
 }
 
-// Widens the extent so far by each widget's own.
+// Finds the corners of the box around all the widgets that are visible.
 class cListFE3DGetExtentOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
@@ -59,31 +58,28 @@ public:
             t4Vector low;
             t4Vector high;
             widget->getExtent(&low, &high);
-            lowerTo(Unknown4->Vector.X, low.Vector.X);
-            lowerTo(Unknown4->Vector.Y, low.Vector.Y);
-            lowerTo(Unknown4->Vector.Z, low.Vector.Z);
-            raiseTo(Unknown8->Vector.X, high.Vector.X);
-            raiseTo(Unknown8->Vector.Y, high.Vector.Y);
-            raiseTo(Unknown8->Vector.Z, high.Vector.Z);
+            lowerTo(Min->Vector.X, low.Vector.X);
+            lowerTo(Min->Vector.Y, low.Vector.Y);
+            lowerTo(Min->Vector.Z, low.Vector.Z);
+            raiseTo(Max->Vector.X, high.Vector.X);
+            raiseTo(Max->Vector.Y, high.Vector.Y);
+            raiseTo(Max->Vector.Z, high.Vector.Z);
         }
         return 0;
     }
 
-    /* 0x4 */ t4Vector* Unknown4; // lower corner of the extent so far
-    /* 0x8 */ t4Vector* Unknown8; // upper corner
+    /* 0x4 */ t4Vector* Min; // the corners of the box so far
+    /* 0x8 */ t4Vector* Max;
 };
 
-// A widget that holds a list of widgets (the retail class has 40 slots; the overrides are the retail vtable's, at slots 0, 1,
-// 6-8, 10-13, 21, 28, 36 and 39). The first copies are in fe/fe3ddialog. Members end at 0x134, rounded to 0x140 for
-// alignment.
+// A widget that holds a list of widgets.
 class cFE3DWGroup : public cFE3DWidget {
 public:
-    // Always inlined in retail, like the base's.
     cFE3DWGroup(cFE3DState* state = 0, cFE3DWidget* parent = 0) : cFE3DWidget(state, parent) {}
     virtual ~cFE3DWGroup() { destroyListNode(); }
     // Descriptive name: Adds the node to the end of the group's list.
     void addToEnd(cListNode* node) { List.addToEnd(node); }
-    virtual void unknownSlot13(const t4Vector& value)
+    virtual void moveBy(const t4Vector& value)
     {
         cListFE3DOffsetOp op;
         op.Offset = value;
@@ -97,8 +93,8 @@ public:
         min->Vector.X = min->Vector.Y = min->Vector.Z = 9999.0f;
         max->Vector.X = max->Vector.Y = max->Vector.Z = -9999.0f;
         cListFE3DGetExtentOp op;
-        op.Unknown4 = min;
-        op.Unknown8 = max;
+        op.Min = min;
+        op.Max = max;
         List.traverseFlat(&op);
     }
     virtual void destroyListNode()
@@ -111,13 +107,13 @@ public:
         cListFE3DFormatOp op;
         List.traverseFlat(&op);
     }
-    virtual void render(int value)
+    virtual void render(int matrix)
     {
         if (Visible) {
             int saved = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer();
             cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(saved + DrawLayer);
             cListFE3DRenderOp op;
-            op.Unknown4 = value;
+            op.Matrix = matrix;
             List.traverseFlat(&op);
             cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(saved);
         }
@@ -140,13 +136,13 @@ public:
             updateActivity();
         }
     }
-    virtual int onInput(const tFE3DUnknown74* message)
+    virtual int onInput(const cFE3DInput* message)
     {
         if (Static) {
             return 0;
         }
         cListFE3DOnInputOp op;
-        op.Unknown4 = message;
+        op.Input = message;
         if (List.traverseFlat(&op)) {
             return 1;
         }

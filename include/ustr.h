@@ -22,7 +22,7 @@ unsigned short* format_double(unsigned short* end, double value, int decimals);
 void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);
 void USTR_sprintf(unsigned short* dest, const unsigned short* format, ...);
 // The C library's number to digits call: returns value's digits and stores where the decimal point goes and the sign.
-char* func_002FA330(double value, int decimals, int* point, int* sign);
+char* libc__fcvt(double value, int decimals, int* point, int* sign);
 }
 
 #endif

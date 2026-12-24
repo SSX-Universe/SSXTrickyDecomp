@@ -138,7 +138,7 @@ void cGSPacket::setZBuffer(unsigned int page, unsigned int format, int mask, int
         reg = SCE_GS_ZBUF_2;
         break;
     }
-    unsigned long zbuf = (unsigned long)page | ((unsigned long)(format - 0x30) << 24);
+    unsigned long zbuf = SCE_GS_SET_ZBUF(page, format - 0x30, 0);
     *Next++ = mask == 1 ? zbuf | (1UL << 32) : zbuf;
     *Next++ = reg;
     NumEntries++;

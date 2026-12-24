@@ -9,9 +9,9 @@ extern "C" {
 int REAL__inittimer(int hz);
 void TIMER_restore(void);
 int tmrint(int cause);
-// Save and load the FPU registers (32 doublewords), around the handler's client calls.
-void func_002CF7E0(unsigned long* registers);
-void func_002CF8E8(unsigned long* registers);
+// Save and load the FPU registers (32 doublewords), around the handler's client calls. Descriptive names.
+void savefloatregs(unsigned long* registers);
+void loadfloatregs(unsigned long* registers);
 
 // The tick count the timer interrupt advances.
 int TIMER_gettick(void);
@@ -19,8 +19,7 @@ int TIMER_gettick(void);
 int TIMER_elapsedticks(void);
 // Waits the given number of ticks, running the synchronous tasks meanwhile.
 void TIMER_waitticks(int ticks);
-// Descriptive names: TIMER_reset, TIMER_settimeout, TIMER_waittimeout, TIMER_testtimeout (SSX 3 leaves them unnamed).
-// Clears the tick count, the last-call tick and the timeout.
+// Clears the tick count, the last-call tick and the timeout. This name and the next three are descriptive.
 void TIMER_reset(void);
 // A timeout: start it, wait for it (running the synchronous tasks), test whether it has ended.
 void TIMER_settimeout(int ticks);
@@ -31,7 +30,7 @@ int TIMER_testtimeout(void);
 // the asm of TIMER_reset and SYNCTASK_run reads them again straight after an earlier access.
 extern volatile int ticks;
 extern volatile int libticks;
-extern int TIMERhz; // the tick rate (TIMERhz)
+extern int TIMERhz; // the tick rate
 #ifdef __cplusplus
 }
 #endif

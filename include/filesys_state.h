@@ -35,7 +35,23 @@ union OP_def {
 
 struct HANDLE_def;
 
-// A queued file system operation (SSX 3's name and layout). Size 0x30.
+// FILEOPERATION_def::status, and what FILESYS_opstatus and FILESYS_waitop return. Descriptive names.
+#define FOPSTATUS_PENDING 0
+#define FOPSTATUS_DONE 1
+#define FOPSTATUS_CANCELLED -1
+#define FOPSTATUS_FAILED -2
+#define FOPSTATUS_INVALID -3 // only returned: not an operation, or one that has been completed
+
+// FILEOPERATION_def::error. Descriptive names.
+#define FOPERROR_BIGFILE 1      // FILESYS_delbig: not a big file, or a file in it is open
+#define FOPERROR_NOHANDLES 2    // too many open files
+#define FOPERROR_CLOSEBIG 3     // FILESYS_close: a big file's own handle
+#define FOPERROR_BIGNOTFOUND 4  // FILESYS_addbig: the open failed
+#define FOPERROR_NOHANDLE 6     // a null handle
+
+#define FILE_MAXNAME 0x100 // descriptive name
+
+// A queued file system operation. Size 0x30.
 // status is volatile, as in SSX 3: iFILESYS_CommandCompleteCallback sets it, on the disc reader thread for a disc read,
 // and the asm reads it again after storing it there and after FILESYS_waitop's loop.
 struct FILEOPERATION_def {
@@ -71,10 +87,10 @@ struct HANDLE_def {
     } info;
     /* 0x004 */ int length;
     /* 0x008 */ int bigoffset; // 0 for a file on the device
-    /* 0x00C */ char name[0x100];
+    /* 0x00C */ char name[FILE_MAXNAME];
 };
 
-// The file system's state (SSX 3's gFileDevice). Size 0x34.
+// The file system's state. Size 0x34.
 // waitlevel is volatile, as in SSX 3: iFILESYS_CommandCompleteCallback changes it on the disc reader thread, and its asm
 // reads it again straight after storing it. exec points to a volatile operation in the PSP debug info.
 struct FILE_FILEDEVICE {

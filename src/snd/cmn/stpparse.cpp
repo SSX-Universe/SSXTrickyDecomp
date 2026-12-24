@@ -12,7 +12,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 {
     int val[38];     // the values of the common tags
     void* ptr[38];   // and where their data is
-    int platval[40]; // the same for the platform tags, from 0x80
+    int platval[40]; // the same for the platform tags, from SNDTAG_PLATFORM
     void* platptr[40];
     int azimuth[6];
     SNDTAGINFO info;
@@ -27,127 +27,127 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
         platptr[i] = 0;
     }
     int more = 0;
-    val[1] = 0;
-    val[2] = 127;
-    val[3] = 0;
-    val[4] = 127;
-    val[6] = 0;
-    val[7] = 60;
-    val[8] = -1;
-    val[9] = 1;
-    val[10] = 0;
-    val[12] = 64;
-    val[13] = 0;
-    val[14] = 127;
-    val[15] = 0;
-    val[16] = 0;
-    val[17] = 0;
-    val[18] = 0;
-    val[19] = 0;
+    val[SNDTAG_VELMIN] = 0;
+    val[SNDTAG_VELMAX] = 127;
+    val[SNDTAG_KEYMIN] = 0;
+    val[SNDTAG_KEYMAX] = 127;
+    val[SNDTAG_PRIORITY] = 0;
+    val[SNDTAG_BASEKEY] = 60;
+    val[SNDTAG_RELEASEENVELOPE] = -1;
+    val[SNDTAG_NUMENVELOPES] = 1;
+    val[SNDTAG_BENDRANGE] = 0;
+    val[SNDTAG_PAN] = 64;
+    val[SNDTAG_RANDPAN] = 0;
+    val[SNDTAG_VOL] = 127;
+    val[SNDTAG_RANDVOL] = 0;
+    val[SNDTAG_DETUNE] = 0;
+    val[SNDTAG_RANDDETUNE] = 0;
+    val[SNDTAG_VOLTABLE] = 0;
+    val[SNDTAG_FXLEVEL] = 0;
     patch->numuserdata = 0;
-    val[23] = 0;
-    val[25] = reinterpret_cast<int>(snddefaultenvelope);
-    val[28] = 127;
-    val[29] = 0;
-    val[30] = 0;
-    val[31] = 0;
-    val[32] = 0;
-    val[33] = 0;
-    val[34] = 0;
-    val[35] = 0;
-    val[36] = 0;
-    val[37] = 1;
-    platval[0] = 0;
-    platval[2] = 1;
-    platval[4] = 22050;
-    platval[5] = 0;
-    platval[6] = -1;
-    platval[7] = -1;
-    platval[32] = 5;
-    platval[12] = 8;
-    platval[33] = 1;
-    platval[8] = 0;
-    platval[28] = 0;
-    platval[9] = 0;
-    platval[29] = 0;
-    platval[20] = 0;
-    platval[30] = 0;
-    platval[21] = 0;
-    platval[31] = 0;
-    platval[34] = 0;
-    platval[38] = 0;
-    platval[35] = 0;
-    platval[39] = 0;
+    val[SNDTAG_BENDTABLE] = 0;
+    val[SNDTAG_ENVELOPE] = reinterpret_cast<int>(snddefaultenvelope);
+    val[SNDTAG_INITIALENVVOL] = 127;
+    val[SNDTAG_LFOVOL] = 0;
+    val[SNDTAG_LFOVOLLENGTH] = 0;
+    val[SNDTAG_LFOVOLRAND] = 0;
+    val[SNDTAG_LFOPITCH] = 0;
+    val[SNDTAG_LFOPITCHLENGTH] = 0;
+    val[SNDTAG_LFOPITCHDEPTH] = 0;
+    val[SNDTAG_LFOPITCHRAND] = 0;
+    val[SNDTAG_MASTERRANDDETUNE] = 0;
+    val[SNDTAG_PANMULT] = 1;
+    platval[SNDTAG_PLATFORMVER - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_CHANNELS - SNDTAG_PLATFORM] = 1;
+    platval[SNDTAG_SAMPLERATE - SNDTAG_PLATFORM] = 22050;
+    platval[SNDTAG_TOTALFRAMES - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_SUSTAINSTART - SNDTAG_PLATFORM] = -1;
+    platval[SNDTAG_SUSTAINEND - SNDTAG_PLATFORM] = -1;
+    platval[SNDTAG_SAMPLEREP - SNDTAG_PLATFORM] = SAMPLEREP_VAG;
+    platval[SNDTAG_RENDERMODE - SNDTAG_PLATFORM] = RENDERMODE_SPU;
+    platval[SNDTAG_OLDRENDERMODES - SNDTAG_PLATFORM] = OLDRENDERMODE_SPU;
+    platval[SNDTAG_SAMPLE0 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_AZIMUTH0 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_SAMPLE1 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_AZIMUTH1 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_SAMPLE2 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_AZIMUTH2 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_SAMPLE3 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_AZIMUTH3 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_SAMPLE4 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_AZIMUTH4 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_SAMPLE5 - SNDTAG_PLATFORM] = 0;
+    platval[SNDTAG_AZIMUTH5 - SNDTAG_PLATFORM] = 0;
 
     while (SNDI_gettag(&info)) {
         if (info.tagtype < 38) {
             val[info.tagtype] = info.tagval;
             ptr[info.tagtype] = info.tagptr;
-            if (info.tagtype == 20) {
+            if (info.tagtype == SNDTAG_USERDATA) {
                 patch->puserdata[patch->numuserdata] = info.tagptr;
                 patch->userdatasize[patch->numuserdata] = info.tagsize;
                 patch->numuserdata++;
             }
-        } else if (static_cast<unsigned int>(info.tagtype - 0x80) < 40) {
-            platval[info.tagtype - 0x80] = info.tagval;
-            platptr[info.tagtype - 0x80] = info.tagptr;
-        } else if (info.tagtype == 0xFE) {
+        } else if (static_cast<unsigned int>(info.tagtype - SNDTAG_PLATFORM) < 40) {
+            platval[info.tagtype - SNDTAG_PLATFORM] = info.tagval;
+            platptr[info.tagtype - SNDTAG_PLATFORM] = info.tagptr;
+        } else if (info.tagtype == SNDTAG_NEXTTIMBRE) {
             more = 1;
             break;
         }
     }
 
-    patch->velmin = val[1];
-    patch->velmax = val[2];
-    patch->keymin = val[3];
-    patch->keymax = val[4];
-    patch->priority = val[6];
-    patch->basekey = val[7];
-    patch->releaseenvelope = val[8];
-    patch->numenvelopes = val[9];
-    patch->bendrange = val[10];
-    patch->pan = val[12];
-    patch->randpan = val[13];
-    patch->vol = val[14];
-    patch->randvol = val[15];
-    patch->detune = val[16];
-    patch->randdetune = val[17];
-    patch->pvoltable = static_cast<signed char*>(ptr[18]) + val[18];
-    patch->fxlevel0 = val[19];
-    patch->pbendtable = static_cast<signed char*>(ptr[23]) + val[23];
-    patch->penvelope = reinterpret_cast<ENVELOPE*>(static_cast<char*>(ptr[25]) + val[25]);
-    patch->initialenvvol = val[28];
-    patch->plfovol = static_cast<signed char*>(ptr[29]) + val[29];
-    patch->lfovollength = val[30];
-    patch->lfovolrand = val[31];
-    patch->plfopitch = static_cast<signed char*>(ptr[32]) + val[32];
-    patch->lfopitchlength = val[33];
-    patch->lfopitchdepth = val[34];
-    patch->lfopitchrand = val[35];
-    patch->masterranddetune = val[36];
-    patch->panmult = val[37];
-    patch->platformver = platval[0];
-    patch->numchan = platval[2];
-    patch->samplerep = platval[32];
-    patch->samplerate = platval[4];
-    patch->totalframes = platval[5];
-    patch->sustainstart = platval[6];
-    patch->sustainend = platval[7];
-    patch->rendermode = platval[12];
-    patch->paudioramaddr = static_cast<int*>(platptr[10]);
-    int modes = platval[33]; // the render modes as an older bank version gives them
-    patch->sampleoffset[0] = platval[8];
-    azimuth[0] = platval[28];
-    patch->sampleoffset[1] = platval[9];
-    azimuth[1] = platval[29];
-    patch->sampleoffset[2] = platval[20];
-    azimuth[2] = platval[30];
-    patch->sampleoffset[3] = platval[21];
-    azimuth[3] = platval[31];
-    patch->sampleoffset[4] = platval[34];
-    azimuth[4] = platval[38];
-    patch->sampleoffset[5] = platval[35];
-    azimuth[5] = platval[39];
+    patch->velmin = val[SNDTAG_VELMIN];
+    patch->velmax = val[SNDTAG_VELMAX];
+    patch->keymin = val[SNDTAG_KEYMIN];
+    patch->keymax = val[SNDTAG_KEYMAX];
+    patch->priority = val[SNDTAG_PRIORITY];
+    patch->basekey = val[SNDTAG_BASEKEY];
+    patch->releaseenvelope = val[SNDTAG_RELEASEENVELOPE];
+    patch->numenvelopes = val[SNDTAG_NUMENVELOPES];
+    patch->bendrange = val[SNDTAG_BENDRANGE];
+    patch->pan = val[SNDTAG_PAN];
+    patch->randpan = val[SNDTAG_RANDPAN];
+    patch->vol = val[SNDTAG_VOL];
+    patch->randvol = val[SNDTAG_RANDVOL];
+    patch->detune = val[SNDTAG_DETUNE];
+    patch->randdetune = val[SNDTAG_RANDDETUNE];
+    patch->pvoltable = static_cast<signed char*>(ptr[SNDTAG_VOLTABLE]) + val[SNDTAG_VOLTABLE];
+    patch->fxlevel0 = val[SNDTAG_FXLEVEL];
+    patch->pbendtable = static_cast<signed char*>(ptr[SNDTAG_BENDTABLE]) + val[SNDTAG_BENDTABLE];
+    patch->penvelope = reinterpret_cast<ENVELOPE*>(static_cast<char*>(ptr[SNDTAG_ENVELOPE]) + val[SNDTAG_ENVELOPE]);
+    patch->initialenvvol = val[SNDTAG_INITIALENVVOL];
+    patch->plfovol = static_cast<signed char*>(ptr[SNDTAG_LFOVOL]) + val[SNDTAG_LFOVOL];
+    patch->lfovollength = val[SNDTAG_LFOVOLLENGTH];
+    patch->lfovolrand = val[SNDTAG_LFOVOLRAND];
+    patch->plfopitch = static_cast<signed char*>(ptr[SNDTAG_LFOPITCH]) + val[SNDTAG_LFOPITCH];
+    patch->lfopitchlength = val[SNDTAG_LFOPITCHLENGTH];
+    patch->lfopitchdepth = val[SNDTAG_LFOPITCHDEPTH];
+    patch->lfopitchrand = val[SNDTAG_LFOPITCHRAND];
+    patch->masterranddetune = val[SNDTAG_MASTERRANDDETUNE];
+    patch->panmult = val[SNDTAG_PANMULT];
+    patch->platformver = platval[SNDTAG_PLATFORMVER - SNDTAG_PLATFORM];
+    patch->numchan = platval[SNDTAG_CHANNELS - SNDTAG_PLATFORM];
+    patch->samplerep = platval[SNDTAG_SAMPLEREP - SNDTAG_PLATFORM];
+    patch->samplerate = platval[SNDTAG_SAMPLERATE - SNDTAG_PLATFORM];
+    patch->totalframes = platval[SNDTAG_TOTALFRAMES - SNDTAG_PLATFORM];
+    patch->sustainstart = platval[SNDTAG_SUSTAINSTART - SNDTAG_PLATFORM];
+    patch->sustainend = platval[SNDTAG_SUSTAINEND - SNDTAG_PLATFORM];
+    patch->rendermode = platval[SNDTAG_RENDERMODE - SNDTAG_PLATFORM];
+    patch->paudioramaddr = static_cast<int*>(platptr[SNDTAG_AUDIORAMADDR - SNDTAG_PLATFORM]);
+    int modes = platval[SNDTAG_OLDRENDERMODES - SNDTAG_PLATFORM]; // the render modes as an older bank version gives them
+    patch->sampleoffset[0] = platval[SNDTAG_SAMPLE0 - SNDTAG_PLATFORM];
+    azimuth[0] = platval[SNDTAG_AZIMUTH0 - SNDTAG_PLATFORM];
+    patch->sampleoffset[1] = platval[SNDTAG_SAMPLE1 - SNDTAG_PLATFORM];
+    azimuth[1] = platval[SNDTAG_AZIMUTH1 - SNDTAG_PLATFORM];
+    patch->sampleoffset[2] = platval[SNDTAG_SAMPLE2 - SNDTAG_PLATFORM];
+    azimuth[2] = platval[SNDTAG_AZIMUTH2 - SNDTAG_PLATFORM];
+    patch->sampleoffset[3] = platval[SNDTAG_SAMPLE3 - SNDTAG_PLATFORM];
+    azimuth[3] = platval[SNDTAG_AZIMUTH3 - SNDTAG_PLATFORM];
+    patch->sampleoffset[4] = platval[SNDTAG_SAMPLE4 - SNDTAG_PLATFORM];
+    azimuth[4] = platval[SNDTAG_AZIMUTH4 - SNDTAG_PLATFORM];
+    patch->sampleoffset[5] = platval[SNDTAG_SAMPLE5 - SNDTAG_PLATFORM];
+    azimuth[5] = platval[SNDTAG_AZIMUTH5 - SNDTAG_PLATFORM];
 
     for (i = 0; i < patch->numchan; i++) {
         if (sndgs.sso.set.outputchannels == 2 && patch->numchan == 2) {
@@ -155,19 +155,19 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
         }
         patch->azimuth[i] = sndgs.srcchancfg3d[patch->numchan - 1][i] + azimuth[i];
     }
-    if (modes != 1 && patch->rendermode == 8) {
+    if (modes != OLDRENDERMODE_SPU && patch->rendermode == RENDERMODE_SPU) {
         patch->rendermode = 0;
-        if (modes & 1) {
-            patch->rendermode = 8;
+        if (modes & OLDRENDERMODE_SPU) {
+            patch->rendermode = RENDERMODE_SPU;
         }
-        if (modes & 2) {
-            patch->rendermode |= 4;
+        if (modes & OLDRENDERMODE_MAINCPU) {
+            patch->rendermode |= RENDERMODE_MAINCPU;
         }
-        if (modes & 0x80) {
-            patch->rendermode |= 0x20;
+        if (modes & OLDRENDERMODE_PAN) {
+            patch->rendermode |= RENDERMODE_PAN;
         }
-        if (modes & 0x40) {
-            patch->rendermode |= 0x40;
+        if (modes & OLDRENDERMODE_SURROUND) {
+            patch->rendermode |= RENDERMODE_SURROUND;
         }
     }
     *cursor = info.ptag;

@@ -30,7 +30,7 @@ struct tAIFwdDiff {
 // One slot of a cBxCache (the cache's bookkeeping; the data it describes is in the cache's buffer). Size 0x8.
 struct tBxCacheSlot {
     /* 0x0 */ int Hits; // the string tag of its allocation is "CacheHits"
-    /* 0x4 */ int Unknown4;
+    /* 0x4 */ int LastHits; // descriptive name: the hits of the period before, less one
 };
 
 // A cache of fixed-size entries (the base of the AI's forward-difference cache). Size 0x14.

@@ -11,35 +11,35 @@ INCLUDE_ASM("mem/memfree", REAL__MEM_free);
 int REAL__MEM_free(void* ptr)
 {
     if (ptr) {
-        MEMCLASS* mem = memclass[static_cast<MEMBLOCK*>(ptr)[-1].type & 0xF];
+        MEMCLASS* mem = memclass[static_cast<MEMBLOCK*>(ptr)[-1].type & MEMF_CLASS];
         if (mem->mutex) {
             takeThreadLock(mem->mutex);
         }
         MEMBLOCK* block = static_cast<MEMBLOCK*>(ptr) - 1;
         MEMBLOCK* prev = block->prev;
         MEMBLOCK* next = block->next;
-        if (prev->type & 0x4000) {
+        if (prev->type & MEMTYPE_FREE) {
             FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(prev);
             FREEBLOCK* before = free->prevfree;
             FREEBLOCK* after = free->nextfree;
             before->nextfree = after;
             after->prevfree = before;
-            prev->signature = 0x424F;
-            prev->type &= ~0x4000;
+            prev->signature = MEMSIG_USED;
+            prev->type &= ~MEMTYPE_FREE;
             block = prev;
             prev = block->prev;
             block->next = next;
             prev->next = block;
             next->prev = block;
         }
-        if (next->type & 0x4000) {
+        if (next->type & MEMTYPE_FREE) {
             FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(next);
             FREEBLOCK* before = free->prevfree;
             FREEBLOCK* after = free->nextfree;
             before->nextfree = after;
             after->prevfree = before;
-            next->signature = 0x424F;
-            next->type &= ~0x4000;
+            next->signature = MEMSIG_USED;
+            next->type &= ~MEMTYPE_FREE;
             next = next->next;
             block->prev = prev;
             block->next = next;

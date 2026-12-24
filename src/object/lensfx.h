@@ -94,30 +94,6 @@ struct tLensRay {
     /* 0x4 */ float Alpha;
 };
 
-// The course's lens effect settings, at 0x2C of the game (descriptive name). The colours are 0 to 255.
-struct tLensSettings {
-    /* 0x00 */ int SunEnabled;
-    /* 0x04 */ int RayRed;
-    /* 0x08 */ int RayGreen;
-    /* 0x0C */ int RayBlue;
-    /* 0x10 */ float Unknown10; // the rays' alpha
-    /* 0x14 */ float SunSize;
-    /* 0x18 */ int SunRed;
-    /* 0x1C */ int SunGreen;
-    /* 0x20 */ int SunBlue;
-    /* 0x24 */ float Unknown24; // the sun's alpha
-    /* 0x28 */ float SunHeading; // in degrees, as the pitch
-    /* 0x2C */ float SunPitch;
-    /* 0x30 */ float SunDistance;
-    /* 0x34 */ float Unknown34; // the least sizes of a halo's second and turned rectangles, as factors of its radius
-    /* 0x38 */ float Unknown38;
-    /* 0x3C */ float Unknown3C; // the alphas of a halo's three rectangles
-    /* 0x40 */ float Unknown40;
-    /* 0x44 */ float Unknown44;
-    /* 0x48 */ char Unknown48[0x14];
-    /* 0x5C */ float HaloDistance; // a halo fades out from half of it
-};
-
 // The camera a view's halos are projected with (SSX 3's name and members). Size 0x60.
 struct tViewInfo {
     /* 0x00 */ tViewportWindow mViewRect;

@@ -11,7 +11,7 @@ int SNDSTRM_vol(int handle, int volume)
     SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     stream->po.vol = volume;
     SNDvol(stream->shandle, volume);

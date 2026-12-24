@@ -37,20 +37,20 @@ static inline int clamp(int value, int low, int high)
 }
 
 // Descriptive name: the object with an id of the table, 0 for the id 0xFFFF.
-static inline void* getObject(const cAIUnknownRefMan& man, int id)
+static inline void* getObject(const cCourseRefMan& man, int id)
 {
     if (id == 0xFFFF) {
         return 0;
     }
-    return man.Table->Objects[id];
+    return man.Table->TGroups[id].Group;
 }
 
 // Descriptive name: the number of the grid cell at a column and row, both kept inside the grid.
-static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
+static inline int getCell(const cCourseRefMan& man, int x, int y)
 {
-    x = clamp(x, 0, man.Table->Unknown2C - 1);
-    y = clamp(y, 0, man.Table->Unknown30 - 1);
-    return y * man.Table->Unknown2C + x;
+    x = clamp(x, 0, man.Table->TGroupWidth - 1);
+    y = clamp(y, 0, man.Table->TGroupHeigth - 1);
+    return y * man.Table->TGroupWidth + x;
 }
 
 INCLUDE_ASM("ai/aiworld", func_00115DB8__FP8cAIWorld);
@@ -111,7 +111,7 @@ void cAIWorld::update()
             cAppMan::TheAppMan->Game->AI->Boarders[i]->GridCell) {
             break;
         }
-        if (cAppMan::TheAppMan->Game->AI->CurrentAIState < 2) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState < AIS_StartRace) {
             useCamera = 1;
             break;
         }
@@ -141,15 +141,15 @@ void resetObjects(cAIWorld* world)
             i++;
         } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
     }
-    int count = gCourseData.Resolver.RefMan.Header->Count;
+    int count = gCourseData.Resolver.RefMan.Header->NumInstances;
     for (int j = 0; j < count; j++) {
-        cAIUnknownRefItem* item = gCourseData.Resolver.RefMan.getInstance(j);
-        int flags = item->UnknownE8 & 0xFFFF0000;
+        tInstanceRecord* item = gCourseData.Resolver.RefMan.getInstance(j);
+        int flags = item->m_iFlags & 0xFFFF0000;
         flags |= flags >> 16;
-        item->UnknownE8 = flags | 2;
-        if (item->UnknownE4) {
-            delete item->UnknownE4;
-            item->UnknownE4 = 0;
+        item->m_iFlags = flags | 2;
+        if (item->m_pActiveNode) {
+            delete item->m_pActiveNode;
+            item->m_pActiveNode = 0;
         }
     }
     cUVScrollNode::clearUVScrollModels();
@@ -283,7 +283,7 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
     for (int i = 0; i < 0x6C; i++, entry++) {
         int id = *slot++;
         if (id != -1) {
-            cAIUnknownRefMan& man = gCourseData.Resolver.RefMan;
+            cCourseRefMan& man = gCourseData.Resolver.RefMan;
             void* object = getObject(man, id);
             entry->Object = object;
             entry->Count = 1;

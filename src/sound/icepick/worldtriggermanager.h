@@ -121,7 +121,7 @@ public:
     void Stop();
     int TriggerToPatch(int trigger, int& bank, int& patch, int viewport);
     bool CrowdTrigger(int trigger);
-    // Descriptive name: finds the bank a swap trigger plays, by its file's name..
+    // Descriptive name: finds the bank a swap trigger plays, by its file's name.
     bool FindSwapBank(int trigger, int& swapBank); // starts loading a swap trigger's bank
     void Reset();
     bool InUse() const { return m_bInUse; }
@@ -175,7 +175,7 @@ public:
     void Reset();
     void ResetStates();
     bool SwapTrigger(int trigger);
-    // Descriptive name: whether a trigger is the crowd's chant..
+    // Descriptive name: whether a trigger is the crowd's chant.
     bool ChantTrigger(int trigger);
     // Turns trigger monitoring on or off; turning it on can be delayed (SSX 3's name).
     void MonitorTriggers(bool monitor, bool delayed);

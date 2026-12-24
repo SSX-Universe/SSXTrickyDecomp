@@ -29,7 +29,7 @@ void cStartScreen::Init()
     font->loadFont("data/fonts/menu.sfn", 0);
     font->ScaleX = 1.8f;
     font->ScaleY = 1.4f;
-    cAppMan::TheAppMan->Pictures->func_001F1580();
+    cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
     Unknown3CAC = 1.0f;
@@ -45,7 +45,7 @@ void cStartScreen::gainFocus()
     MemCard = cMemCard::CreateInstance();
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
-    graphics->SetScreenBrightness(0.0f);
+    graphics->SetLastPictureWeight(0.0f);
     Unknown14B8 = 0;
     Unknown14C8 = 0;
     Unknown14CC = 0;

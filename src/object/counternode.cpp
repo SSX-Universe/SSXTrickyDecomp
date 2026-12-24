@@ -202,7 +202,7 @@ INCLUDE_ASM("object/counternode", writeToReplayFrame__15cControllerNodeP14cBxRep
 void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxSortObjNode::writeToReplayFrame(data);
-    writeReplayInstance(data, this, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
+    writeReplayInstance(data, this, Instance, data);
 }
 #endif
 

@@ -3,10 +3,10 @@
 
 #include "fe/fe3dwidgets.h"
 
-// Descriptive file name. The widgets with lists, whose code is in fe/fe3dwidgets.cpp too. In retail their type names stand behind those of
-// the text entries (fe/fe3dtextentry.h), so they are declared after them.
+// Descriptive file name. The widgets with lists; their code is in fe/fe3dwidgets.cpp too. In retail their type names stand
+// behind those of the text entries (fe/fe3dtextentry.h), so they are declared after them.
 
-// A widget that holds one child widget at 0x110 and a list at 0x114 (the list is destroyed with it). Size 0x138.
+// A box that shows the one entry of its list that is chosen. Size 0x138.
 class cFE3DWListBox : public cFE3DWidget {
 public:
     cFE3DWListBox() {}
@@ -18,8 +18,8 @@ public:
     virtual ~cFE3DWListBox() { destroyListNode(); }
     virtual void destroyListNode();
     virtual void renderText();
-    virtual int onInput(const tFE3DUnknown74* message);
-    virtual void unknownSlot37(t4Vector* out);
+    virtual int onInput(const cFE3DInput* message);
+    virtual void getSize(t4Vector* out);
 
     // Descriptive name: Adds an entry to the list box and selects the first one.
     void addEntry(cListNode* node);
@@ -30,19 +30,20 @@ public:
 
     // Descriptive name: The widget of the list that is chosen.
     /* 0x110 */ cFE3DWidget* Selected;
-    /* 0x114 */ cList Unknown114;
+    // Descriptive name: The entries.
+    /* 0x114 */ cList List;
 };
 
-// A widget with an owned child widget at 0x11C and a name buffer at 0x120. Size at least 0x123.
+// The table of letters a name is entered with. Size at least 0x123.
 class cFE3DWNameEntry : public cFE3DWidget {
 public:
     cFE3DWNameEntry();
-    cFE3DWNameEntry(cFE3DState* state, cFE3DWidget* parent, int b)
+    cFE3DWNameEntry(cFE3DState* state, cFE3DWidget* parent, int numColumns)
         : cFE3DWidget(state, parent),
           CurrentCell(0),
-          NumColumns(b),
+          NumColumns(numColumns),
           TextScale(1.0f),
-          Unknown11C(0)
+          Cursor(0)
     {
     }
     virtual ~cFE3DWNameEntry() { destroyListNode(); }
@@ -52,8 +53,8 @@ public:
     int getNumColumns() { return NumColumns; }
     // Descriptive name: Stores the number of columns of characters.
     void setNumColumns(int value) { NumColumns = value; }
-    virtual int onInput(const tFE3DUnknown74* message);
-    virtual void unknownSlot37(t4Vector* out);
+    virtual int onInput(const cFE3DInput* message);
+    virtual void getSize(t4Vector* out);
 
     // Descriptive name: Returns the selected character.
     char getSelectedChar();
@@ -63,22 +64,24 @@ public:
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the characters.
     void setTextScale(float value) { TextScale = value; }
-    void func_002B2A08(cFE3DWidget* value) { Unknown11C = value; }
+    // Descriptive name: sets the widget that stands on the chosen letter.
+    void setCursor(cFE3DWidget* value) { Cursor = value; }
     virtual void update()
     {
         if (Active) {
             updateActivity();
         }
         if (Focused) {
-            if (Unknown11C) {
-                Unknown11C->update();
+            if (Cursor) {
+                Cursor->update();
             }
         }
     }
     // Descriptive name: Whether this is the name entry; only cFE3DWNameEntry returns 1.
     virtual int isNameEntry() { return 1; }
-    char func_002B2980(int index) { return Unknown120[index]; }
-    void func_002B2970(int index, char value) { Unknown120[index] = value; }
+    // Descriptive names: the sounds of moving, choosing and going back.
+    char getSound(int index) { return Sounds[index]; }
+    void setSound(int index, char value) { Sounds[index] = value; }
 
     // Descriptive name: The cell of the letter table that is chosen.
     /* 0x110 */ int CurrentCell;
@@ -86,12 +89,19 @@ public:
     /* 0x114 */ int NumColumns;
     // Descriptive name: The scale of the letters.
     /* 0x118 */ float TextScale;
-    /* 0x11C */ cFE3DWidget* Unknown11C;
-    /* 0x120 */ char Unknown120[3];
+    // Descriptive name: What is drawn at the chosen cell.
+    /* 0x11C */ cFE3DWidget* Cursor;
+    // Descriptive name: The sounds of moving, of the button that selects and of the one that goes back, -1 for none.
+    /* 0x120 */ char Sounds[3];
 };
 
-// A widget that scrolls a line of text (what the list shows). A list of slot numbers sits at 0x110 and the
-// number of slots in use at 0x1B0. Size at least 0x1BC.
+// Descriptive name: the way a scrolling text moves.
+enum tScrollDirection {
+    kScroll_Up = 0,
+    kScroll_Down = 1
+};
+
+// A text of many strings, one to a line, that scrolls through its box. Size at least 0x1BC.
 class cFE3DScrollingText : public cFE3DWidget {
 public:
     cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
@@ -99,13 +109,14 @@ public:
     virtual ~cFE3DScrollingText() {}
     virtual void renderText();
     virtual void update();
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     // Descriptive name: Returns the text's font.
     cFont* getFont() { return Font; }
-    virtual void unknownSlot38(const t4Vector& value);
+    virtual void setSize(const t4Vector& value);
     virtual void format();
 
-    void func_002B1DA0(int value);
+    // Descriptive name: puts a string into the bottom line, if that is empty.
+    void addLine(int value);
     // Descriptive name: Moves every line up by one and empties the last.
     void scrollUp();
     // Descriptive name: Moves every line down by one and empties the first.
@@ -122,8 +133,9 @@ public:
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the text.
     void setTextScale(float value) { TextScale = value; }
-    int func_002B2730() { return Unknown190; }
-    void func_002B2728(int value) { Unknown190 = value; }
+    // Descriptive names: how the lines are placed, 0 left, 1 right, 2 in the middle.
+    int getAlign() { return Alignment; }
+    void setAlign(int value) { Alignment = value; }
     // Descriptive name: Returns the string ID to show next.
     int getNextString() { return NextString; }
     // Descriptive name: Returns the first string ID to show.
@@ -134,9 +146,9 @@ public:
     int getLastString() { return LastString; }
     // Descriptive name: Stores the last string ID to show.
     void setLastString(int value) { LastString = value; }
-    // Descriptive name: Returns the scrolling direction, 0 for up.
+    // Descriptive name: Returns the way the text scrolls, a tScrollDirection.
     int getDirection() { return Direction; }
-    // Descriptive name: Stores the scrolling direction, 0 for up.
+    // Descriptive name: Stores the way the text scrolls, a tScrollDirection.
     void setDirection(int value) { Direction = value; }
     // Descriptive name: Returns the scrolling speed.
     float getSpeed() { return Speed; }
@@ -144,34 +156,40 @@ public:
     float getLineSpacing() { return LineSpacing; }
     // Descriptive name: Stores the space between the lines.
     void setLineSpacing(float value) { LineSpacing = value; }
-    virtual void unknownSlot37(t4Vector* out) { *out = Size; }
-    int func_002B26C0() { return Unknown1B4; }
-    void func_002B26B8(int value) { Unknown1B4 = value; }
+    virtual void getSize(t4Vector* out) { *out = Size; }
+    // Descriptive names: whether the lines, or the headings, have a shadow.
+    int getTextShadow() { return TextShadow; }
+    void setTextShadow(int value) { TextShadow = value; }
 
-    void func_002B26B0(int value) { Unknown1B8 = value; }
+    void setHeadingShadow(int value) { HeadingShadow = value; }
 
-    /* 0x110 */ int Unknown110[30];
+    // Descriptive name: The ID of the string in each line, -1 for none.
+    /* 0x110 */ int Lines[30];
     // Descriptive name: The font of the text.
     /* 0x188 */ cFont* Font;
     // Descriptive name: The scale of the text.
     /* 0x18C */ float TextScale;
-    /* 0x190 */ int Unknown190;
+    /* 0x190 */ int Alignment; // how the lines are placed: 0 left, 1 right, 2 in the middle
     // Descriptive name: The number of the string that comes in next.
     /* 0x194 */ int NextString;
     // Descriptive name: The number of the first string.
     /* 0x198 */ int FirstString;
     // Descriptive name: The number of the last string.
     /* 0x19C */ int LastString;
-    // Descriptive name: The way the text scrolls.
+    // Descriptive name: The way the text scrolls, a tScrollDirection.
     /* 0x1A0 */ int Direction;
-    /* 0x1A4 */ float Unknown1A4;
+    // Descriptive name: How far the lines are off their places.
+    /* 0x1A4 */ float Offset;
     // Descriptive name: How far the text scrolls each frame.
     /* 0x1A8 */ float Speed;
     // Descriptive name: The space between the lines.
     /* 0x1AC */ float LineSpacing;
-    /* 0x1B0 */ int Unknown1B0;
-    /* 0x1B4 */ int Unknown1B4;
-    /* 0x1B8 */ int Unknown1B8;
+    // Descriptive name: How many lines fit in the box.
+    /* 0x1B0 */ int NumLines;
+    // Descriptive name: Whether the text has a shadow.
+    /* 0x1B4 */ int TextShadow;
+    // Descriptive name: Whether the headings have a shadow.
+    /* 0x1B8 */ int HeadingShadow;
 };
 
 #endif /* FE_FE3DLISTWIDGETS_H */

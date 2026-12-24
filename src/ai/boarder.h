@@ -89,7 +89,7 @@ public:
     // Descriptive name: The tick his anger at another rider last started or was renewed.
     /* 0x10C */ int AngerStartTick;
     /* 0x110 */ int PissedAIIndex; // the slot in use
-    /* 0x114 */ tContactStrength PissedOffType;
+    /* 0x114 */ tAngerLevel PissedOffType;
     /* 0x118 */ bool Unknown128;
     /* 0x11C */ float TimeWarp;
     /* 0x120 */ float BoostWarp;
@@ -189,12 +189,12 @@ public:
     /* 0x3A0 */ tPathIntersectInfo TrackPathIntersect; // on the event path
     /* 0x3C0 */ t3Matrix Unknown3D0; // two bones of the rider relative to the first one of 0x4498
     /* 0x3E4 */ t3Matrix Unknown3F4;
-    // Descriptive name: The race time at the finish in hundredths of a second, negative until he has finished.
+    // Descriptive name: The race time at the finish in hundredths of a second, negative until the rider has finished.
     /* 0x408 */ int FinishTime;
-    /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
-    // Descriptive name: The kind of board he rides, taken from his roster entry.
+    /* 0x40C */ tRiderDriver Driver; // who steers the rider
+    // Descriptive name: The kind of board the rider has, from the roster entry.
     /* 0x410 */ tBoardKind BoardKind;
-    // Descriptive name. Needed for the match of cBoarderAnim::onUpdateASYNC_RAIL.
+    // Descriptive name: a getter because cBoarderAnim::onUpdateASYNC_RAIL doesn't match with the member itself.
     tBoardKind getBoardKind() const { return BoardKind; }
     /* 0x414 */ eMotionState MotionState; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
     /* 0x418 */ eControlState ControlState;
@@ -235,7 +235,7 @@ public:
     // Descriptive name: forgets the grid cell he was in on the tick before.
     void clearPrevGridCell() { PrevGridCell = -1; }
     virtual void getControlCmd(tComputerInput*) {}
-    int func_00122E48() { return Unknown41C; }
+    int func_00122E48() { return Driver; }
     int func_00122E40() { return BoardKind; }
     int getMotionState() { return MotionState; }
     eControlState getControlState() { return ControlState; }
@@ -416,8 +416,8 @@ public:
     void flagEventKnockdown(cBoarder* other);
     // Descriptive name: makes the rider go after another one, from a player who has bumped him too often.
     void startAnger(cBoarder* other);
-    // Descriptive name: lowers the anger at the rider he goes after, by what has happened.
-    void coolAnger(int which);
+    // Descriptive name: lowers the anger at the rider he goes after, by what has happened (a tAngerCooling).
+    void coolAnger(int reason);
     // Descriptive name: ends going after another rider when it has lasted six seconds without contact.
     void updateAnger();
     float getDistanceLeft();

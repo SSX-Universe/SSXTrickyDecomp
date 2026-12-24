@@ -16,9 +16,8 @@
 #include "ui/overlaycolours.h"
 #include "render/2drender.h"
 
-
-// Descriptive name: Counts down the frames to the text cursor's next change.
-extern int gTextCursorTimer; // counts down to the cursor's next change
+// Descriptive name: the frames until the text cursor appears or disappears.
+extern int gTextCursorTimer;
 #endif
 
 INCLUDE_RODATA("render/font", D_0038C9D8);
@@ -30,7 +29,7 @@ void cFont::linkFont(const char* data, int advance, int offsetY)
 {
     const tFontFile* file = reinterpret_cast<const tFontFile*>(data);
     const char* table = data + file->GlyphTableOffset;
-    int packed = file->Unknown08 < 200;
+    int packed = file->Version < 200;
 
     OffsetX = file->OffsetX;
     OffsetY = file->OffsetY + offsetY;
@@ -113,7 +112,6 @@ INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 // Uploads the font's 4-bit image to a square texture, with a white palette whose alpha ramps from clear to solid.
 void cFont::downloadTexture(const SHAPE* shape)
 {
-
     int size = 1;
     do {
         size <<= 1;
@@ -121,9 +119,9 @@ void cFont::downloadTexture(const SHAPE* shape)
     TextureHeight = TextureWidth = shape->width < size ? size : shape->width;
 
     char* pixels = new ("FontTemp", MemFlags ? 0 : 0x10) char[TextureWidth * TextureHeight];
-    char* palette = new ("FontPalTemp", MemFlags ? 0 : 0x10) char[0x400];
+    char* palette = new ("FontPalTemp", MemFlags ? 0 : 0x10) char[1024];
     MEM_fill(pixels, 0, TextureWidth * TextureHeight);
-    MEM_fill(pixels, 0, 0x400); // the palette was probably meant
+    MEM_fill(pixels, 0, 1024); // the palette was probably meant
 
     const unsigned char* src = reinterpret_cast<const unsigned char*>(shape + 1);
     char* dest = pixels;
@@ -139,14 +137,15 @@ void cFont::downloadTexture(const SHAPE* shape)
     }
 
     for (int i = 0; i < 16; i++) {
-        palette[i * 4 + 1] = 0x80;
-        palette[i * 4 + 2] = 0x80;
-        palette[i * 4 + 0] = 0x80;
-        palette[i * 4 + 3] = (i << 7) / 15;
+        palette[i * 4 + 1] = 128;
+        palette[i * 4 + 2] = 128;
+        palette[i * 4 + 0] = 128;
+        palette[i * 4 + 3] = i * 128 / 15;
     }
 
     TextureID =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
@@ -161,12 +160,12 @@ void cFont::text(float x, float y, const char* str, float scale)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(TextureID, 0);
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
-    graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
+    graphics->DrawString3D(*this, x + ShiftX, y + ShiftY, str, scaleX, scaleY, 1.0f / TextureWidth,
                            1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Depth);
 }
 #endif
@@ -178,12 +177,12 @@ void cFont::text(float x, float y, const unsigned short* str, float scale)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(TextureID, 0);
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
-    graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
+    graphics->DrawString3D(*this, x + ShiftX, y + ShiftY, str, scaleX, scaleY, 1.0f / TextureWidth,
                            1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Depth);
 }
 #endif
@@ -231,7 +230,7 @@ INCLUDE_ASM("render/font", textShadowed__5cFontfffPCce);
 // Draws the formatted text over a black copy of itself two units down and to the right, one draw layer below.
 void cFont::textShadowed(float scale, float x, float y, const char* format, ...)
 {
-    char buffer[0x800];
+    char buffer[2048];
     va_list args;
     va_start(args, format);
     vsprintf(buffer, format, args);
@@ -258,7 +257,7 @@ INCLUDE_ASM("render/font", textShadowed__5cFontfffPCUse);
 #ifdef SKIP_ASM
 void cFont::textShadowed(float scale, float x, float y, const unsigned short* format, ...)
 {
-    unsigned short buffer[0x800];
+    unsigned short buffer[2048];
     va_list args;
     va_start(args, format);
     USTR_vsprintf(buffer, format, args);
@@ -323,7 +322,7 @@ INCLUDE_ASM("render/font", textf__5cFontfffPCce);
 #ifdef SKIP_ASM
 void cFont::textf(float scale, float x, float y, const char* format, ...)
 {
-    char buffer[0x800];
+    char buffer[2048];
     va_list args;
     va_start(args, format);
     vsprintf(buffer, format, args);
@@ -335,7 +334,7 @@ INCLUDE_ASM("render/font", textf__5cFontfffPCUse);
 #ifdef SKIP_ASM
 void cFont::textf(float scale, float x, float y, const unsigned short* format, ...)
 {
-    unsigned short buffer[0x800];
+    unsigned short buffer[2048];
     va_list args;
     va_start(args, format);
     USTR_vsprintf(buffer, format, args);
@@ -444,7 +443,7 @@ INCLUDE_ASM("render/font", __12cTextPrinter);
 #ifdef SKIP_ASM
 cTextPrinter::cTextPrinter()
 {
-    Unknown04 = 0;
+    TypingSound = 0;
 }
 #endif
 
@@ -469,30 +468,30 @@ INCLUDE_ASM("render/font", drawTyped__12cTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
 // Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
 void cTextPrinter::drawTyped(int align, float scale, float x, float y, const unsigned short* text, int count,
-                                   int shadow, int unknown)
+                             int shadow, int)
 {
     float alpha = gShapeRenderer.Colour.A;
     if (count == -1) {
         switch (align) {
-        case 0:
+        case TEXT_LEFT:
             if (shadow) {
-                Unknown00->textShadowed(scale, x, y, text);
+                Font->textShadowed(scale, x, y, text);
             } else {
-                Unknown00->text(x, y, text, scale);
+                Font->text(x, y, text, scale);
             }
             break;
-        case 1:
+        case TEXT_CENTRE:
             if (shadow) {
-                Unknown00->textCentred(scale, x, y, text);
+                Font->textCentred(scale, x, y, text);
             } else {
-                Unknown00->text(x, y, text, scale);
+                Font->text(x, y, text, scale);
             }
             break;
-        case 2:
+        case TEXT_RIGHT:
             if (shadow) {
-                Unknown00->textRight(scale, x, y, text);
+                Font->textRight(scale, x, y, text);
             } else {
-                Unknown00->righttext(x, y, text, scale);
+                Font->righttext(x, y, text, scale);
             }
             break;
         }
@@ -508,58 +507,58 @@ void cTextPrinter::drawTyped(int align, float scale, float x, float y, const uns
         next[0] = text[count];
     }
     switch (align) {
-    case 0:
+    case TEXT_LEFT:
         if (shadow) {
-            Unknown00->textShadowed(scale, x, y, typed);
+            Font->textShadowed(scale, x, y, typed);
         } else {
-            Unknown00->text(x, y, typed, scale);
+            Font->text(x, y, typed, scale);
         }
         break;
-    case 1:
+    case TEXT_CENTRE:
         if (shadow) {
-            Unknown00->textCentred(scale, x, y, typed);
+            Font->textCentred(scale, x, y, typed);
         } else {
-            Unknown00->text(x, y, typed, scale);
+            Font->text(x, y, typed, scale);
         }
         break;
-    case 2:
+    case TEXT_RIGHT:
         if (shadow) {
-            Unknown00->textRight(scale, x, y, typed);
+            Font->textRight(scale, x, y, typed);
         } else {
-            Unknown00->righttext(x, y, typed, scale);
+            Font->righttext(x, y, typed, scale);
         }
         break;
     }
-    float width = Unknown00->textExtent(typed, 0, scale);
+    float width = Font->textExtent(typed, 0, scale);
     if (count > 0 && typed[count - 1] == ' ') {
         width += scale * 6.0f;
     }
     gShapeRenderer.Colour.A *= 0.5f;
     text = next;
     switch (align) {
-    case 0:
+    case TEXT_LEFT:
         if (shadow) {
-            Unknown00->textShadowed(scale, x + width, y, text);
+            Font->textShadowed(scale, x + width, y, text);
         } else {
-            Unknown00->text(x + width, y, text, scale);
+            Font->text(x + width, y, text, scale);
         }
         break;
-    case 1:
+    case TEXT_CENTRE:
         if (shadow) {
-            Unknown00->textCentred(scale, x + width, y, text);
+            Font->textCentred(scale, x + width, y, text);
         } else {
-            Unknown00->text(x + width, y, text, scale);
+            Font->text(x + width, y, text, scale);
         }
         break;
-    case 2:
+    case TEXT_RIGHT:
         if (shadow) {
-            Unknown00->textRight(scale, x + width, y, text);
+            Font->textRight(scale, x + width, y, text);
         } else {
-            Unknown00->righttext(x + width, y, text, scale);
+            Font->righttext(x + width, y, text, scale);
         }
         break;
     }
-    Unknown00->textExtent(text, 0, scale);
+    Font->textExtent(text, 0, scale);
     gShapeRenderer.Colour.A = alpha;
 }
 #endif
@@ -568,7 +567,7 @@ INCLUDE_ASM("render/font", setFont__12cTextPrinterP5cFont);
 #ifdef SKIP_ASM
 void cTextPrinter::setFont(cFont* font)
 {
-    Unknown00 = font;
+    Font = font;
 }
 #endif
 
@@ -589,7 +588,7 @@ cCursorTextPrinter::~cCursorTextPrinter()
 INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinteriPCcfffiii);
 #ifdef SKIP_ASM
 void cCursorTextPrinter::drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count,
-                                   int shadow, int cursor)
+                                             int shadow, int cursor)
 {
     unsigned short buffer[176];
     widenText(buffer, text);
@@ -600,14 +599,13 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, const char* text, float 
 INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
 void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text,
-    int count,
-                                   int shadow, int cursor)
+                                             int count, int shadow, int cursor)
 {
     if (count == -1) {
         if (shadow) {
-            Unknown00->textShadowed(scale, x, y, text);
+            Font->textShadowed(scale, x, y, text);
         } else {
-            Unknown00->text(x, y, text, scale);
+            Font->text(x, y, text, scale);
         }
         return;
     }
@@ -620,16 +618,16 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, fl
         gTextCursorTimer = 70;
         gTextCursorVisible ^= 1;
     }
-    float width = Unknown00->textExtent(typed, 0, scale);
+    float width = Font->textExtent(typed, 0, scale);
     if (count > 0 && count < length && typed[count - 1] == ' ') {
         width += scale * 6.0f;
     }
-    float height = Unknown00->MaxCharHeight * scale;
+    float height = Font->MaxCharHeight * scale;
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     if (gTextCursorVisible && cursor) {
         gShapeRenderer.drawRect(x + width + 3.0f, y, 10.0f, height);
     }
-    if (count > 0 && length >= count && Unknown04) {
+    if (count > 0 && length >= count && TypingSound) {
         gpBXAudio->PlayTextTyping();
     }
 }

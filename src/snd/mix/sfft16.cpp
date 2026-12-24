@@ -18,7 +18,7 @@ int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int request
             return framesIn;
         }
     }
-    func_002E3A5C(frames, reinterpret_cast<float*>(psrc), pdst);
+    MIXI_convertfloatto16(frames, reinterpret_cast<float*>(psrc), pdst);
     return frames;
 }
 #endif
@@ -33,10 +33,10 @@ void SFILTER_ft16init(FT16STATE* ps)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("snd/mix/sfft16", func_002E3A5C);
+INCLUDE_ASM("snd/mix/sfft16", MIXI_convertfloatto16);
 #ifdef SKIP_ASM
 // Clamps floats to 16 bits and converts them: one at a time for a count that isn't a multiple of 4, then four a pass.
-void func_002E3A5C(int frames, float* psrc, short* pdst)
+void MIXI_convertfloatto16(int frames, float* psrc, short* pdst)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
@@ -100,10 +100,10 @@ void func_002E3A5C(int frames, float* psrc, short* pdst)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("snd/mix/sfft16", func_002E3B2C);
+INCLUDE_ASM("snd/mix/sfft16", MIXI_convertmixto16);
 #ifdef SKIP_ASM
 // Turns the mix buffer into 16-bit samples: shifts out the 7 fraction bits and clamps, 16 frames a pass.
-void func_002E3B2C(int frames, int* psrc, short* pdst)
+void MIXI_convertmixto16(int frames, int* psrc, short* pdst)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"

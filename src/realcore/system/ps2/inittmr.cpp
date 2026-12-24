@@ -1,20 +1,31 @@
 #include "common.h"
 
+#define MAXTIMERSUBS 8 // descriptive name
+
 #ifdef SKIP_ASM
 #include "eeasm.h"
 #include "eekernel.h"
 #include "realthread.h"
 #include "realtimer.h"
 
-extern void (*tmrsub[8])(void);
+extern void (*tmrsub[MAXTIMERSUBS])(void);
 
-// EE timer 1.
+// EE timer 1. Its mode register: the clock, and bits to count (CUE), to interrupt when the count is T1_COMP (CMPE), and
+// that say it did (EQUF).
 #define T1_COUNT (*reinterpret_cast<volatile int*>(0x10000800))
 #define T1_MODE (*reinterpret_cast<volatile int*>(0x10000810))
 #define T1_COMP (*reinterpret_cast<volatile int*>(0x10000820))
+#define TIMER_BUSCLOCK 0
+#define TIMER_BUSCLOCK16 1  // a 16th of it
+#define TIMER_BUSCLOCK256 2 // a 256th
+#define TIMER_CUE 0x80
+#define TIMER_CMPE 0x100
+#define TIMER_EQUF 0x400
+#define BUSCLOCK 147456000 // Hz
+#define INTC_TIMER1 10
 
-int hTimerId = 0;            // AddIntcHandler's id (SSX 3's hTimerId)
-unsigned short uSecTime = 0; // timer 1's compare step (uSecTime)
+int hTimerId = 0;            // AddIntcHandler's id
+unsigned short uSecTime = 0; // timer 1's compare step
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", releaseThreadLock);
@@ -34,12 +45,12 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", addTimerCallback);
 void addTimerCallback(void (*callback)(void))
 {
     int i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < MAXTIMERSUBS; i++) {
         if (tmrsub[i] == callback) {
             return;
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < MAXTIMERSUBS; i++) {
         if (!tmrsub[i]) {
             tmrsub[i] = callback;
             return;
@@ -52,7 +63,7 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", removeTimerCallback);
 #ifdef SKIP_ASM
 void removeTimerCallback(void (*callback)(void))
 {
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < MAXTIMERSUBS; i++) {
         if (tmrsub[i] == callback) {
             tmrsub[i] = 0;
             return;
@@ -63,7 +74,8 @@ void removeTimerCallback(void (*callback)(void))
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", REAL__inittimer);
 #ifdef SKIP_ASM
-// Starts timer 1 interrupting hz times a second (0 means 100) and returns the rate it got.
+// Starts timer 1 interrupting hz times a second (0 means 100) and returns the rate it got. The count has 16 bits, so a
+// low rate needs a slower clock.
 int REAL__inittimer(int hz)
 {
     int clock;
@@ -76,24 +88,24 @@ int REAL__inittimer(int hz)
     }
     if (hz < 3150) {
         if (hz < 196) {
-            uSecTime = (0x8CA00 + hz / 2) / hz;
-            TIMERhz = 0x8CA00 / uSecTime;
-            clock = 2;
+            uSecTime = (BUSCLOCK / 256 + hz / 2) / hz;
+            TIMERhz = BUSCLOCK / 256 / uSecTime;
+            clock = TIMER_BUSCLOCK256;
         } else {
-            uSecTime = (0x8CA000 + hz / 2) / hz;
-            TIMERhz = 0x8CA000 / uSecTime;
-            clock = 1;
+            uSecTime = (BUSCLOCK / 16 + hz / 2) / hz;
+            TIMERhz = BUSCLOCK / 16 / uSecTime;
+            clock = TIMER_BUSCLOCK16;
         }
     } else {
-        uSecTime = (0x8CA0000 + hz / 2) / hz;
-        TIMERhz = 0x8CA0000 / uSecTime;
-        clock = 0;
+        uSecTime = (BUSCLOCK + hz / 2) / hz;
+        TIMERhz = BUSCLOCK / uSecTime;
+        clock = TIMER_BUSCLOCK;
     }
     T1_COUNT = 0;
     T1_COMP = uSecTime;
-    T1_MODE = clock | 0x180;
-    hTimerId = AddIntcHandler(10, tmrint, 0);
-    EnableIntc(10);
+    T1_MODE = clock | TIMER_CMPE | TIMER_CUE;
+    hTimerId = AddIntcHandler(INTC_TIMER1, tmrint, 0);
+    EnableIntc(INTC_TIMER1);
     REAL_addexit(TIMER_restore);
     return TIMERhz;
 }
@@ -105,18 +117,18 @@ void TIMER_restore(void)
 {
     if (hTimerId != 0) {
         T1_MODE = 0;
-        DisableIntc(10);
-        RemoveIntcHandler(10, hTimerId);
+        DisableIntc(INTC_TIMER1);
+        RemoveIntcHandler(INTC_TIMER1, hTimerId);
         hTimerId = 0;
     }
 }
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF7E0);
+INCLUDE_ASM("realcore/system/ps2/inittmr", savefloatregs);
 #ifdef SKIP_ASM
 // Saves the 32 float registers, 8 bytes each. For the timer interrupt, which may use them.
-void func_002CF7E0(unsigned long* registers)
+void savefloatregs(unsigned long* registers)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
@@ -192,10 +204,10 @@ void func_002CF7E0(unsigned long* registers)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF8E8);
+INCLUDE_ASM("realcore/system/ps2/inittmr", loadfloatregs);
 #ifdef SKIP_ASM
-// Loads the float registers func_002CF7E0 saved. They are not listed as clobbers: GCC would save them around the asm.
-void func_002CF8E8(unsigned long* registers)
+// Loads the float registers savefloatregs saved. They are not listed as clobbers: GCC would save them around the asm.
+void loadfloatregs(unsigned long* registers)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
@@ -278,18 +290,18 @@ int tmrint(int cause)
 {
     unsigned long registers[32];
     int i;
-    func_002CF7E0(registers);
+    savefloatregs(registers);
     T1_COMP = uSecTime + T1_COMP - T1_COUNT;
     T1_COUNT = 0;
-    T1_MODE |= 0x400;
+    T1_MODE |= TIMER_EQUF;
     ticks++;
     libticks++;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < MAXTIMERSUBS; i++) {
         if (tmrsub[i] != 0) {
             tmrsub[i]();
         }
     }
-    func_002CF8E8(registers);
+    loadfloatregs(registers);
     EE_SYNC();
     EE_EI();
     return 0;
@@ -297,6 +309,6 @@ int tmrint(int cause)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-void (*tmrsub[8])(void) = { 0 };
+void (*tmrsub[MAXTIMERSUBS])(void) = { 0 };
 // Nothing refers to these.
 int D_003506A8[8] = { 0 };

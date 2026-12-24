@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "camera/camfile.h"
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "camera/camregion.h"
@@ -16,32 +17,30 @@ INCLUDE_ASM("camera/camregion", __9CamRegionPCc);
 #ifdef SKIP_ASM
 CamRegion::CamRegion(const char* name)
 {
-    Data = static_cast<tCamRegionData*>(find(name, 4));
+    Data = static_cast<tCamRegionData*>(find(name, kCamFile_Region));
 }
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name. An inline function: with the length written in place in isInState, GCC makes a 0 or 1 of the
-// comparison first, where retail branches on it.
+// Descriptive name. The match needs it.
 static inline float distance(const t3Vector& a, const t3Vector& b) { return ~(a - b); }
 #endif
 
 INCLUDE_ASM("camera/camregion", isInState__9CamRegionP10tCamTarget);
 #ifdef SKIP_ASM
-// Whether the region's target is in the state the region is for.
 int CamRegion::isInState(tCamTarget* targets)
 {
-    if (Data->Unknown184) {
-        cBoarder* boarder = targets[Data->Unknown154].Boarder;
+    if (Data->IsForJump) {
+        cBoarder* boarder = targets[Data->Target].Boarder;
         if (boarder && boarder->AirPredictor.AirTimeLeft > 0.33f) {
             if (distance(asVector3(boarder->AirPredictor.GuessLandPosition),
-                targets[Data->Unknown154].Position) >= Data->Unknown188) {
+                targets[Data->Target].Position) >= Data->LandDistance) {
                 return 1;
             }
         }
-    } else if (Data->Unknown18C) {
-        cBoarder* boarder = targets[Data->Unknown154].Boarder;
-        if (boarder && (boarder->getUnknown424() == 5 || boarder->getUnknown424() == 6)) {
+    } else if (Data->IsForWipeout) {
+        cBoarder* boarder = targets[Data->Target].Boarder;
+        if (boarder && (boarder->getUnknown424() == MS_Wipeout || boarder->getUnknown424() == MS_WipeoutRecover)) {
             return 1;
         }
     } else {
@@ -53,39 +52,38 @@ int CamRegion::isInState(tCamTarget* targets)
 
 INCLUDE_ASM("camera/camregion", isInside__9CamRegionP10tCamTarget);
 #ifdef SKIP_ASM
-// Whether the region's target is inside it, and in the state it is for.
 int CamRegion::isInside(tCamTarget* targets)
 {
-    Data->Values = &Data->Unknown000;
+    Data->Values = &Data->OwnValues;
     t3Vector position;
-    position.x() = Data->Unknown000.Unknown03C;
-    position.y() = Data->Unknown000.Unknown068;
-    position.z() = Data->Unknown000.Unknown094;
+    position.x() = Data->OwnValues.X;
+    position.y() = Data->OwnValues.Y;
+    position.z() = Data->OwnValues.Z;
     float turn = 0.0f;
-    if (Data->Unknown190) {
+    if (Data->StageArea) {
         t4Vector moved(position.Vector.X, position.Vector.Y, position.Vector.Z, 0.0f);
-        if (stageAreaToWorld(Data->Unknown190, &moved, &turn)) {
+        if (stageAreaToWorld(Data->StageArea, &moved, &turn)) {
             position = asVector3(moved);
         }
     }
-    if (Data->Unknown174) {
-        t3Vector offset = position - targets[Data->Unknown154].Position;
-        float half = Data->Unknown178 * 0.5f;
+    if (Data->IsCylinder) {
+        t3Vector offset = position - targets[Data->Target].Position;
+        float half = Data->Length * 0.5f;
         float limit = half;
-        if (limit < Data->Unknown150) {
-            limit = Data->Unknown150;
+        if (limit < Data->Radius) {
+            limit = Data->Radius;
         }
         if (!(EA::Math::fAbs(offset.x()) <= limit) || !(EA::Math::fAbs(offset.y()) <= limit) ||
             !(EA::Math::fAbs(offset.z()) <= limit)) {
             return 0;
         }
-        float angle = Data->Unknown17C;
-        if (Data->Unknown190) {
+        float angle = Data->Yaw;
+        if (Data->StageArea) {
             angle = angleDifference(angle + turn, 0.0f);
         }
         t3Matrix rotation = t3Matrix::Identity;
         rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), angle);
-        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), Data->Unknown180);
+        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), Data->Pitch);
         t3Vector axis = rotation * t3Vector(half, 0.0f, 0.0f);
         float amount =
             (offset.Vector.X * axis.Vector.X + offset.Vector.Y * axis.Vector.Y + offset.Vector.Z * axis.Vector.Z) /
@@ -94,16 +92,16 @@ int CamRegion::isInside(tCamTarget* targets)
             return 0;
         }
         offset = offset - amount * axis;
-        if (~offset < Data->Unknown150) {
+        if (~offset < Data->Radius) {
             return isInState(targets);
         }
     } else {
-        t3Vector offset = position - targets[Data->Unknown154].Position;
-        if (!(EA::Math::fAbs(offset.x()) <= Data->Unknown150) || !(EA::Math::fAbs(offset.y()) <= Data->Unknown150) ||
-            !(EA::Math::fAbs(offset.z()) <= Data->Unknown150)) {
+        t3Vector offset = position - targets[Data->Target].Position;
+        if (!(EA::Math::fAbs(offset.x()) <= Data->Radius) || !(EA::Math::fAbs(offset.y()) <= Data->Radius) ||
+            !(EA::Math::fAbs(offset.z()) <= Data->Radius)) {
             return 0;
         }
-        if (~offset < Data->Unknown150) {
+        if (~offset < Data->Radius) {
             return isInState(targets);
         }
     }
@@ -113,19 +111,18 @@ int CamRegion::isInside(tCamTarget* targets)
 
 INCLUDE_ASM("camera/camregion", check__9CamRegionP10tCamTargetT1i);
 #ifdef SKIP_ASM
-// By kind: 0 when the target has come into the region, 1 when it has left it and 2 while it is inside. others are the
-// targets a frame ago.
+// kind is a tCamRegionCheck; others are the targets a frame ago.
 int CamRegion::check(tCamTarget* targets, tCamTarget* others, int kind)
 {
-    if (kind == 0) {
+    if (kind == kCamRegion_Entered) {
         if (isInside(targets) && !isInside(others)) {
             return 1;
         }
-    } else if (kind == 1) {
+    } else if (kind == kCamRegion_Left) {
         if (isInside(others) && !isInside(targets)) {
             return 1;
         }
-    } else if (kind == 2) {
+    } else if (kind == kCamRegion_Inside) {
         return isInside(targets);
     }
     return 0;

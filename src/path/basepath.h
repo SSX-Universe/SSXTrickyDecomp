@@ -9,8 +9,31 @@
 #include "common.h"
 #include "math/vector.h"
 
-// What happens at a point along a path (SSX 3 name; its values aren't Tricky's: the fork type is 0x1F here).
-enum tPathEventType { tPathEventType_0, tPathEventType_31 = 31 };
+// What happens at a point along a path. The type's name and most names are SSX 3's, matched by what the same functions do
+// with them; the values are Tricky's own. The music sections, Checkpoint, FinishCheer and SmallRiver are descriptive names.
+// The numbers left out have no known meaning.
+enum tPathEventType {
+    PE_Null = 0,
+    PE_MusicSection1 = 2,
+    PE_MusicInnerSection1 = 3,
+    PE_MusicSection2 = 4,
+    PE_MusicInnerSection2 = 5,
+    PE_MusicSection3 = 6,
+    PE_MusicInnerSection3 = 7,
+    PE_FinishLine = 10,
+    PE_Checkpoint = 12,
+    PE_Lap = 13,
+    PE_Tunnel = 14,
+    PE_FinishCheer = 18,
+    PE_SmallRiver = 23,
+    PE_Jump = 25,
+    PE_SpeedZone = 26,
+    PE_Railslide = 27,
+    PE_ResetZoneStart = 28,
+    PE_DisableReset = 29,
+    PE_ResetZoneEnd = 30,
+    PE_Fork = 31,
+};
 
 // An event on a path. Size 0x10.
 struct tPathEventNode {
@@ -20,10 +43,10 @@ struct tPathEventNode {
     /* 0xC */ float ParamEnd;
 };
 
-// A path through the track. Only the members used by decompiled code are declared. Size 0x38 with the vtable
-// pointer (it sits after the members, GCC 2.x layout).
 struct tPathIntersectInfo;
 
+// A path through the track: a start point and segments that follow each other, with events along it. Size 0x38 with the
+// vtable pointer.
 class cPath {
 public:
     // One segment of the path: its direction and length. Size 0x10.
@@ -67,10 +90,9 @@ public:
     float intersectPath(const t4vect& position, t4vect* nearest, float* distance);
     float intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last);
     t4Vector getPathHeading(float distance); // the direction there
-    // Descriptive name: Returns the path's event of a type with an argument.
-    tPathEventNode* findEvent(int type, int arg); // its first event of a type with an argument
-    // Descriptive name: Returns the path's first event of a type.
-    tPathEventNode* findEvent(int type); // its first event of a type
+    // Descriptive names: the path's first event of a type, with an argument or with any; 0 for none.
+    tPathEventNode* findEvent(int type, int arg);
+    tPathEventNode* findEvent(int type);
     // How far position is from the path's bounds along the worst axis, 0 inside them (SSX 3 name).
     float getProximity(const t4vect& position) const;
     // The sum of the segments' lengths.

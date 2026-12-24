@@ -43,14 +43,14 @@ inline cUnknownTextTable* getTexts()
 inline const char* getRiderName(int rider)
 {
     const tRiderRecord* entry = &gRiderRecords[rider];
-    return entry->Unknown04;
+    return entry->Name;
 }
 
 // The level of the rider on a pad.
 // Descriptive name: getLevel.
 inline int getLevel(int pad)
 {
-    return reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(gGameData.getSlotId(pad)))->countCompletePages();
+    return gGameData.getTrickBook(gGameData.getSlotId(pad))->countCompletePages();
 }
 
 // What a rider did in the race.
@@ -336,7 +336,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = gGameData.Options.Settings.Language == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
             gShapeRenderer.Colour.A = 0.38f;
@@ -419,7 +419,7 @@ void cFlakeSpinnerLoad::unknownSlot6()
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetDrawLayer(4);
-        static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->SetScreenBrightness(0.0f);
+        static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->SetLastPictureWeight(0.0f);
         unknownSlot7();
         unknownSlot8();
         graphics->SetDrawLayer(9);
@@ -524,8 +524,8 @@ INCLUDE_ASM("main/loadmodules", getLoadTrack__17cFlakeSpinnerLoad);
 int cFlakeSpinnerLoad::getLoadTrack()
 {
     int track = gGameData.Roster.Course;
-    if (gGameData.Unknown3708 == 1) {
-        track = gGameData.Unknown3814;
+    if (gGameData.HasNextEvent == 1) {
+        track = gGameData.NextCourse;
     }
     return track;
 }
@@ -747,7 +747,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownE24 = false;
     for (int i = 0; i < 3; i++) {
@@ -755,8 +755,8 @@ void c1PTrackLoad::unknownSlot9()
         picture->init();
         switch (i) {
         case 0:
-            if (gGameData.Unknown3708 == 1) {
-                getModePictureName(gGameData.Unknown3818, picture->File);
+            if (gGameData.HasNextEvent == 1) {
+                getModePictureName(gGameData.NextMode, picture->File);
             } else {
                 getModePictureName(getMode(&gGameData.Roster), picture->File);
             }
@@ -1001,8 +1001,8 @@ INCLUDE_ASM("main/loadmodules", setupTexts__12c1PTrackLoad);
 void c1PTrackLoad::setupTexts()
 {
     int mode = gGameData.Roster.Mode;
-    if (gGameData.Unknown3708 == 1) {
-        mode = gGameData.Unknown3818;
+    if (gGameData.HasNextEvent == 1) {
+        mode = gGameData.NextMode;
     }
     switch (mode) {
     case kGameModePracticeFreeride:
@@ -1050,10 +1050,10 @@ void c1PTrackLoad::setupTexts()
     copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_ranking));
     copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
     copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_currentmedal));
-    copyText(Texts[11], gGameData.func_0016B330(getLoadTrack()));
-    copyText(Texts[12], gGameData.func_0016B3F8(getLoadTrack()));
-    copyText(Texts[13], gGameData.func_0016B4C0(getLoadTrack()));
-    copyText(Texts[14], gGameData.func_0016B588(getLoadTrack()));
+    copyText(Texts[11], gGameData.getDifficultyText(getLoadTrack()));
+    copyText(Texts[12], gGameData.getLocationText(getLoadTrack()));
+    copyText(Texts[13], gGameData.getVerticalDropText(getLoadTrack()));
+    copyText(Texts[14], gGameData.getLengthText(getLoadTrack()));
     widenText(Texts[15], getRiderName(rider));
     copyText(Texts[16], gGameData.getRankText(gGameData.getSlotId(0)));
     int level = getLevel(0);
@@ -1063,13 +1063,13 @@ void c1PTrackLoad::setupTexts()
         usprintf(Texts[17], "%d", level + 1);
     }
     switch (gGameData.getMedal(mode, getLoadTrack())) {
-    case 0:
+    case kMedalGold:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_gold_camelcaps));
         break;
-    case 1:
+    case kMedalSilver:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_silver_camelcaps));
         break;
-    case 2:
+    case kMedalBronze:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_bronze_camelcaps));
         break;
     default:
@@ -1134,8 +1134,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot7()
 {
     int mode = gGameData.Roster.Mode;
-    if (gGameData.Unknown3708 == 1) {
-        mode = gGameData.Unknown3818;
+    if (gGameData.HasNextEvent == 1) {
+        mode = gGameData.NextMode;
     }
     float scale = 80.0f / Slots[1].ScaleY;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1168,8 +1168,8 @@ void c1PTrackLoad::unknownSlot7()
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Unknown40C.getValue(7);
         if (getLoadTrack() != kVenueUntracked) {
-            drawPictureScaled(&Slots[2], width * gGameData.func_0016B6D8(getLoadTrack()) + 320.0f,
-                          height * gGameData.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
+            drawPictureScaled(&Slots[2], width * gGameData.getMapX(getLoadTrack()) + 320.0f,
+                          height * gGameData.getMapY(getLoadTrack()) + 0.0f, 0x60, size, size);
         }
         graphics->SetDrawLayer(8);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1187,8 +1187,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot8()
 {
     int mode = gGameData.Roster.Mode;
-    if (gGameData.Unknown3708 == 1) {
-        mode = gGameData.Unknown3818;
+    if (gGameData.HasNextEvent == 1) {
+        mode = gGameData.NextMode;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(10);
     cTextPrinter title;
@@ -1269,7 +1269,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c2PTrackLoad);
 void c2PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown40C = false;
     for (int i = 0; i < 2; i++) {
@@ -1318,8 +1318,8 @@ INCLUDE_ASM("main/loadmodules", setupTexts__12c2PTrackLoad);
 void c2PTrackLoad::setupTexts()
 {
     int mode = gGameData.Roster.Mode;
-    if (gGameData.Unknown3708 == 1) {
-        mode = gGameData.Unknown3818;
+    if (gGameData.HasNextEvent == 1) {
+        mode = gGameData.NextMode;
     }
     gTwoPlayerLoadTexts[0] = kLOAD_attribedging;
     gTwoPlayerLoadTexts[1] = kLOAD_attribspeed;
@@ -1430,35 +1430,35 @@ void c2PTrackLoad::unknownSlot7()
         cFE3DProgressBar bar(0, 0);
         bar.setStartColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         bar.setEndColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
-        bar.func_002B38A8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+        bar.setLimitColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
         tRiderStat stats[2][4];
         gGameData.getStats(gGameData.getSlotId(0), stats[0]);
         gGameData.getStats(gGameData.getSlotId(1), stats[1]);
         bar.setHeight(10.0f);
         float y = 237.0f;
         for (int i = 0; i < 4; i++) {
-            bar.func_002B3818(0xC3);
-            bar.func_002B3808(0xC4);
-            bar.func_002B3810(0xC2);
+            bar.setEmptyPicture(0xC3);
+            bar.setFilledPicture(0xC4);
+            bar.setEndPicture(0xC2);
             bar.setDirection(1);
             float width = stats[0][i].Total * 3.75f;
             bar.setWidth(width);
             bar.Maximum = stats[0][i].Total;
-            bar.setValue(stats[0][i].Unknown04);
-            bar.UpperLimit = static_cast<float>(stats[0][i].Unknown04) + stats[0][i].BoardBonus;
-            bar.func_002B37E8(stats[0][i].Total, 1.0f);
+            bar.setValue(stats[0][i].Current);
+            bar.UpperLimit = static_cast<float>(stats[0][i].Current) + stats[0][i].BoardBonus;
+            bar.setFilledTileUV(stats[0][i].Total, 1.0f);
             bar.setPosition(215.0f - width, y, 0.0f, 1.0f);
             bar.renderText();
 
-            bar.func_002B3818(0xC6);
-            bar.func_002B3808(0xC7);
-            bar.func_002B3810(0xC5);
+            bar.setEmptyPicture(0xC6);
+            bar.setFilledPicture(0xC7);
+            bar.setEndPicture(0xC5);
             bar.setDirection(0);
             bar.setWidth(stats[1][i].Total * 3.75f);
             bar.Maximum = stats[1][i].Total;
-            bar.setValue(stats[1][i].Unknown04);
-            bar.UpperLimit = static_cast<float>(stats[1][i].Unknown04) + stats[1][i].BoardBonus;
-            bar.func_002B37E8(stats[1][i].Total, 1.0f);
+            bar.setValue(stats[1][i].Current);
+            bar.UpperLimit = static_cast<float>(stats[1][i].Current) + stats[1][i].BoardBonus;
+            bar.setFilledTileUV(stats[1][i].Total, 1.0f);
             bar.setPosition(425.0f, y, 0.0f, 1.0f);
             bar.renderText();
             y += getWidgetSize(bar).Vector.Y + 10.0f;
@@ -1499,8 +1499,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__12c2PTrackLoad);
 void c2PTrackLoad::unknownSlot8()
 {
     int mode = gGameData.Roster.Mode;
-    if (gGameData.Unknown3708 == 1) {
-        mode = gGameData.Unknown3818;
+    if (gGameData.HasNextEvent == 1) {
+        mode = gGameData.NextMode;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(6);
     switch (mode) {
@@ -1567,7 +1567,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c1PFELoad);
 void c1PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownF14 = false;
 }
@@ -1645,13 +1645,13 @@ void c1PFELoad::setupTexts()
     } else {
         usprintf(Texts[15], "%d", level0 + 1);
     }
-    usprintf(Texts[16], "%d", record->Unknown48);
-    usprintf(Texts[17], "%d", record->Unknown1C);
-    usprintf(Texts[18], "%d", record->Unknown10);
-    usprintf(Texts[19], "%d", record->Unknown14);
-    formatLoadTime(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
-    formatLoadTime(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
-    formatLoadTime(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
+    usprintf(Texts[16], "%d", record->NumFrags);
+    usprintf(Texts[17], "%d", record->NumWipeouts);
+    usprintf(Texts[18], "%d", record->NumTricksLanded);
+    usprintf(Texts[19], "%d", record->NumUberTricks);
+    formatLoadTime(EA::Math::floatToInt(record->BiggestAirTime * 100.0f), Texts[20]);
+    formatLoadTime(EA::Math::floatToInt(record->BiggestGrabTime * 100.0f), Texts[21]);
+    formatLoadTime(EA::Math::floatToInt(record->BiggestRailTime * 100.0f), Texts[22]);
     Unknown40C.addRecord(1, 1, 1, 0, 0, textLength(Texts[0]));
     Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(Texts[1]));
     Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(Texts[2]));
@@ -1785,7 +1785,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c2PFELoad);
 void c2PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown116C = false;
     for (int i = 0; i < 2; i++) {
@@ -1897,13 +1897,13 @@ void c2PFELoad::setupTexts()
     } else {
         usprintf(Texts[15], "%d", level0 + 1);
     }
-    usprintf(Texts[16], "%d", record0->Unknown48);
-    usprintf(Texts[17], "%d", record0->Unknown1C);
-    usprintf(Texts[18], "%d", record0->Unknown10);
-    usprintf(Texts[19], "%d", record0->Unknown14);
-    formatLoadTime(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
-    formatLoadTime(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
-    formatLoadTime(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
+    usprintf(Texts[16], "%d", record0->NumFrags);
+    usprintf(Texts[17], "%d", record0->NumWipeouts);
+    usprintf(Texts[18], "%d", record0->NumTricksLanded);
+    usprintf(Texts[19], "%d", record0->NumUberTricks);
+    formatLoadTime(EA::Math::floatToInt(record0->BiggestAirTime * 100.0f), Texts[20]);
+    formatLoadTime(EA::Math::floatToInt(record0->BiggestGrabTime * 100.0f), Texts[21]);
+    formatLoadTime(EA::Math::floatToInt(record0->BiggestRailTime * 100.0f), Texts[22]);
     widenText(Texts[23], getRiderName(rider1));
     copyText(Texts[24], gGameData.getRankText(gGameData.getSlotId(1)));
     int level1 = getLevel(1);
@@ -1912,13 +1912,13 @@ void c2PFELoad::setupTexts()
     } else {
         usprintf(Texts[25], "%d", level1 + 1);
     }
-    usprintf(Texts[26], "%d", record1->Unknown48);
-    usprintf(Texts[27], "%d", record1->Unknown1C);
-    usprintf(Texts[28], "%d", record1->Unknown10);
-    usprintf(Texts[29], "%d", record1->Unknown14);
-    formatLoadTime(EA::Math::floatToInt(record1->Unknown5C * 100.0f), Texts[30]);
-    formatLoadTime(EA::Math::floatToInt(record1->Unknown60 * 100.0f), Texts[31]);
-    formatLoadTime(EA::Math::floatToInt(record1->Unknown64 * 100.0f), Texts[32]);
+    usprintf(Texts[26], "%d", record1->NumFrags);
+    usprintf(Texts[27], "%d", record1->NumWipeouts);
+    usprintf(Texts[28], "%d", record1->NumTricksLanded);
+    usprintf(Texts[29], "%d", record1->NumUberTricks);
+    formatLoadTime(EA::Math::floatToInt(record1->BiggestAirTime * 100.0f), Texts[30]);
+    formatLoadTime(EA::Math::floatToInt(record1->BiggestGrabTime * 100.0f), Texts[31]);
+    formatLoadTime(EA::Math::floatToInt(record1->BiggestRailTime * 100.0f), Texts[32]);
 }
 #endif
 
@@ -2039,7 +2039,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__15cFELoadFromQuit);
 void cFELoadFromQuit::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown1E60 = false;
 }
@@ -2192,7 +2192,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__18cTrickTutorialLoad);
 void cTrickTutorialLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown9EC = false;
 }
@@ -2333,7 +2333,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__17cRiderRankingLoad);
 void cRiderRankingLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownD70 = false;
     for (int i = 0; i < 1; i++) {
@@ -2385,8 +2385,8 @@ void cRiderRankingLoad::setupTexts()
     // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
     if (count > 0) {
         for (int i = 0; i < count; i++) {
-            if (prizes[i].Unknown04 == 4) {
-                board = prizes[i].Unknown08;
+            if (prizes[i].Kind == 4) {
+                board = prizes[i].Index;
                 break;
             }
         }
@@ -2397,13 +2397,13 @@ void cRiderRankingLoad::setupTexts()
     copyText(Text3, gGameData.getRankText(gGameData.getSlotId(0)));
     copyText(Text4, LOCALE_getstr(getTexts(), kLoadBoard_titleboard));
     const tBoardInfo* info = &gBoardInfo[rider][board];
-    widenText(Text5, info->Unknown00);
+    widenText(Text5, info->Name);
     copyText(Text6, LOCALE_getstr(getTexts(), kLoadBoard_titleboardtype));
-    if (info->Unknown08 == kBoard_BX) {
+    if (info->Kind == kBoard_BX) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEBX));
-    } else if (info->Unknown08 == kBoard_Freestyle) {
+    } else if (info->Kind == kBoard_Freestyle) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEFreestyle));
-    } else if (info->Unknown08 == kBoard_Alpine) {
+    } else if (info->Kind == kBoard_Alpine) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEAlpine));
     }
     Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Text0));

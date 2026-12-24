@@ -17,12 +17,12 @@ struct tPathIntersectInfo {
     /* 0x18 */ char Unknown18[8];
 };
 
-// Who steers a rider: the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
-// inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
 // How the rider slides on a rail: straight on, straight on backwards, or across it on the front or back side (SSX 3's names).
 enum eRailslideMode { kRSM_None, kRSM_Riding, kRSM_Fakie, kRSM_FS, kRSM_BS };
 
-enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
+// Who steers a rider (descriptive names): cComputer sets 0 and cPlayer sets 1. That it's an enum is inferred from
+// cComputer::Init, whose stores come in another order with an int (96.3%).
+enum tRiderDriver { kDriver_Computer, kDriver_Player };
 
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
 // Size 0x20.
@@ -80,12 +80,16 @@ public:
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
 // X goes towards Z by Y in a second.
-// How hard the rider's last contact with another was (descriptive names). An enum: retail reads ints past its stores.
-enum tContactStrength {
-    kContactLight = 0,
-    kContactMedium = 1,
-    kContactHard = 2
+// How angry he is (descriptive names; SSX 3 has five levels there): low never attacks, high always, medium until his anger
+// has cooled once. An enum: retail reads ints past its stores.
+enum tAngerLevel {
+    kAnger_Low = 0,
+    kAnger_Medium = 1,
+    kAnger_High = 2
 };
+
+// Descriptive names: why the anger goes down: time ran out or he has a new target, or he got back at the other rider.
+enum tAngerCooling { kAngerCooling_GaveUp, kAngerCooling_HardBump, kAngerCooling_Knockdown };
 
 struct tBoarderValue {
     // Descriptive name. In line eleven times in update__8cBoarder.

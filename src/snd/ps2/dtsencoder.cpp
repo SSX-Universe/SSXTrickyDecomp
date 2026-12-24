@@ -3,10 +3,19 @@
 #include "eeregs.h"
 
 #ifdef SKIP_ASM
-// Descriptive name: SSX 3 (descriptive): snddtsbitpos at 0x0050AC68.
+// Descriptive names, as in SSX 3.
 static tDtsState* snddtsbitpos;
-// Descriptive name: SSX 3 (descriptive): snddtsstate at 0x0050AC6C.
 static tDtsWork* snddtsstate;
+
+#define DMACHCR_START 0x100
+#define SPRDMA_WAIT 0x10000 // for DTSENC_dmatospr and DTSENC_dmafromspr: returns when the transfer is done
+#define SCRATCHPAD 0x70000000
+
+// A frame has 16 samples of each band in two halves of 8. The second half is one such block for every channel further on.
+#define CHANBYTES_4_0 220
+#define CHANBYTES_5_1 172
+#define NEXT8_4_0 (4 * CHANBYTES_4_0)
+#define NEXT8_5_1 (5 * CHANBYTES_5_1)
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", SNDSYS_linkdtsencoder);
@@ -21,34 +30,36 @@ void SNDSYS_linkdtsencoder()
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_dmatospr);
 #ifdef SKIP_ASM
-void DTSENC_dmatospr(void* a, void* b, int count, int flags)
+// Copies count quadwords to the scratchpad.
+void DTSENC_dmatospr(void* source, void* dest, int count, int flags)
 {
     do {
-    } while (*D9_CHCR & 0x100);
-    *D9_MADR = reinterpret_cast<int>(a);
-    *D9_SADR = reinterpret_cast<int>(b);
+    } while (*D9_CHCR & DMACHCR_START);
+    *D9_MADR = reinterpret_cast<int>(source);
+    *D9_SADR = reinterpret_cast<int>(dest);
     *D9_QWC = count;
-    *D9_CHCR = 0x100;
-    if (flags & 0x10000) {
+    *D9_CHCR = DMACHCR_START;
+    if (flags & SPRDMA_WAIT) {
         do {
-        } while (*D9_CHCR & 0x100);
+        } while (*D9_CHCR & DMACHCR_START);
     }
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_dmafromspr);
 #ifdef SKIP_ASM
-void DTSENC_dmafromspr(void* a, void* b, int count, int flags)
+// Copies count quadwords from the scratchpad.
+void DTSENC_dmafromspr(void* source, void* dest, int count, int flags)
 {
     do {
-    } while (*D8_CHCR & 0x100);
-    *D8_MADR = reinterpret_cast<int>(b);
-    *D8_SADR = reinterpret_cast<int>(a);
+    } while (*D8_CHCR & DMACHCR_START);
+    *D8_MADR = reinterpret_cast<int>(dest);
+    *D8_SADR = reinterpret_cast<int>(source);
     *D8_QWC = count;
-    *D8_CHCR = 0x100;
-    if (flags & 0x10000) {
+    *D8_CHCR = DMACHCR_START;
+    if (flags & SPRDMA_WAIT) {
         do {
-        } while (*D8_CHCR & 0x100);
+        } while (*D8_CHCR & DMACHCR_START);
     }
 }
 #endif
@@ -59,75 +70,80 @@ INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_putbits);
 // the index XOR 1 (the frame is stored as byte-swapped 16-bit words) and each one is cleared when first written.
 void DTSENC_putbits(int value, int n)
 {
-    unsigned int fieldBits = value << (0x20 - n);
+    unsigned int bits = value << (32 - n);
     int byte;
     int room;
     int take;
     int rem;
-    fieldBits = fieldBits >> (0x20 - n);
+    bits = bits >> (32 - n);
     while (n > 0) {
-        byte = snddtsbitpos->Unknown06 >> 3;
+        byte = snddtsbitpos->bitpos >> 3;
         if (byte & 1) {
             byte = byte - 1;
         } else {
             byte = byte + 1;
         }
-        room = 8 - (snddtsbitpos->Unknown06 & 7);
+        room = 8 - (snddtsbitpos->bitpos & 7);
         if (room == 8) {
-            snddtsbitpos->Unknown08[byte] = 0;
+            snddtsbitpos->frame[byte] = 0;
         }
         take = (room >= n) ? n : room;
         rem = n - take;
-        snddtsbitpos->Unknown08[byte] |= (fieldBits >> rem) << (room - take);
+        snddtsbitpos->frame[byte] |= (bits >> rem) << (room - take);
         n = rem;
-        snddtsbitpos->Unknown06 += take;
+        snddtsbitpos->bitpos += take;
     }
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_writeheader);
 #ifdef SKIP_ASM
-// Writes the fixed header and side information of a frame.
+// Writes what is the same in every frame: the S/PDIF preamble, the DTS frame header and the side information. The scale
+// factors, the subwoofer and the samples go in between later.
 void DTSENC_writeheader(void)
 {
     int i;
     int j;
 
-    snddtsbitpos->Unknown06 = 0;
-    DTSENC_putbits(0xF8724E1F, 0x20);
-    DTSENC_putbits(0xB3EE8, 0x20);
-    DTSENC_putbits(0x7FFE8001, 0x20);
-    DTSENC_putbits(0x0FC3C7DC, 0x1C);
-    if (snddtsbitpos->Unknown00 == 1) {
+    snddtsbitpos->bitpos = 0;
+    DTSENC_putbits(0xF8724E1F, 32); // the preamble's sync words
+    DTSENC_putbits(0x000B3EE8, 32); // DTS with 512 samples a frame; the frame's size in bits, 2013 * 8
+    DTSENC_putbits(0x7FFE8001, 32); // the frame's sync word
+    DTSENC_putbits(0x0FC3C7DC, 28); // a normal frame, 16 blocks of 32 samples, 2013 bytes
+    // the speakers
+    if (snddtsbitpos->mode == DTS_4_0) {
         DTSENC_putbits(8, 6);
     } else {
         DTSENC_putbits(9, 6);
     }
-    DTSENC_putbits(0x6E000, 19);
-    DTSENC_putbits((snddtsbitpos->Unknown01 - 1) | 0x021C0000, 26);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(22, 5);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(23, 5);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(0, 3);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(3, 2);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(6, 3);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(6, 3);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(1, 1);
+    DTSENC_putbits(0x6E000, 19); // 48 kHz, 1536 kbit/s
+    DTSENC_putbits((snddtsbitpos->numchan - 1) | 0x021C0000, 26); // with a subwoofer channel; the number of channels
+
+    // For each channel: 24 bands, none of them vector coded or joined, and the code books of the values below
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(22, 5);
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(23, 5);
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(0, 3);
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(3, 2);
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(6, 3);
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(6, 3);
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(1, 1);
     for (j = 0; j < 4; j++) {
-        for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(3, 2);
+        for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(3, 2);
     }
     for (j = 6; j < 11; j++) {
-        for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(7, 3);
+        for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(7, 3);
     }
-    DTSENC_putbits(8, 5);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) DTSENC_putbits(0, 0x18);
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
+    DTSENC_putbits(8, 5); // two halves of 8 samples
+    for (i = 0; i < snddtsbitpos->numchan; i++) DTSENC_putbits(0, 24);
+    // The quantizer of each band: 13 has 10-bit codes, 11 has 8-bit and 8 has 5-bit ones
+    for (i = 0; i < snddtsbitpos->numchan; i++) {
         j = 0;
-        switch (snddtsbitpos->Unknown00) {
-        case 1:
+        switch (snddtsbitpos->mode) {
+        case DTS_4_0:
             for (; j < 14; j++) DTSENC_putbits(13, 5);
             for (; j < 24; j++) DTSENC_putbits(11, 5);
             break;
-        case 2:
+        case DTS_5_1:
         default:
             for (; j < 5; j++) DTSENC_putbits(13, 5);
             for (; j < 14; j++) DTSENC_putbits(11, 5);
@@ -135,28 +151,29 @@ void DTSENC_writeheader(void)
             break;
         }
     }
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
-        DTSENC_putbits(0, 0x18);
-        DTSENC_putbits(0, 0x18);
+    for (i = 0; i < snddtsbitpos->numchan; i++) {
+        DTSENC_putbits(0, 24);
+        DTSENC_putbits(0, 24);
     }
-    if (snddtsbitpos->Unknown00 == 1) {
-        snddtsbitpos->Unknown08[0xE8] = 0;
-        snddtsbitpos->Unknown08[0x7CB] = 0xFF;
-        snddtsbitpos->Unknown08[0x7CA] = 0xFF;
+    // The sync word after the last sample
+    if (snddtsbitpos->mode == DTS_4_0) {
+        snddtsbitpos->frame[232] = 0;
+        snddtsbitpos->frame[1995] = 0xFF;
+        snddtsbitpos->frame[1994] = 0xFF;
     } else {
-        snddtsbitpos->Unknown08[0x7D5] |= 7;
-        snddtsbitpos->Unknown08[0x7D4] = 0xFF;
-        snddtsbitpos->Unknown08[0x7D7] = 0xF8;
+        snddtsbitpos->frame[2005] |= 7;
+        snddtsbitpos->frame[2004] = 0xFF;
+        snddtsbitpos->frame[2007] = 0xF8;
     }
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_encodelfe);
 #ifdef SKIP_ASM
-// Encodes a frame of the LFE channel: 8 decimated samples
-// as 8-bit codes plus their scale-factor index. The peak magnitude picks the scale index, through the small table below
-// 4, otherwise from a log2 estimate taken from the float bits corrected against the scale-factor table.
-void DTSENC_encodelfe(char* lfeInput, signed char* out, signed char* out8)
+// Encodes a frame of the subwoofer: 8 samples as 8-bit codes, and the index of their scale factor. The largest sample picks
+// that index, through the small table below 4, otherwise from its logarithm: the float's bits as an integer are nearly
+// proportional to it, and a look at the table corrects the estimate.
+void DTSENC_encodelfe(char* input, signed char* scaleindex, signed char* codes)
 {
     float buf[8];
     float max;
@@ -168,7 +185,7 @@ void DTSENC_encodelfe(char* lfeInput, signed char* out, signed char* out8)
 
     max = 0.0f;
     min = 0.0f;
-    DTSENC_decimatelfe(reinterpret_cast<short*>(lfeInput), buf, snddtsbitpos->Unknown6C, snddtslfefilter);
+    DTSENC_decimatelfe(reinterpret_cast<short*>(input), buf, snddtsbitpos->lfehistory, snddtslfefilter);
     for (i = 0; i < 8; i++) {
         if (max < buf[i]) {
             max = buf[i];
@@ -189,86 +206,88 @@ void DTSENC_encodelfe(char* lfeInput, signed char* out, signed char* out8)
             idx = n;
         }
     }
-    *out = idx;
-    scale = 1.0f / (float)snddtsscalefactors[idx] * 28.571428298950195f;
+    *scaleindex = idx;
+    scale = 1.0f / (float)snddtsscalefactors[idx] * 28.571428298950195f; // the format's step is 0.035
     for (i = 0; i < 8; i++) {
-        out8[i] = (int)(buf[i] * scale);
+        codes[i] = (int)(buf[i] * scale);
     }
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_filterblock);
 #ifdef SKIP_ASM
-// Runs the four parts of a block through the transform passes, using scratchpad DMA when both buffers are in main
-// memory.
-void DTSENC_filterblock(char* source, char* output, char* line)
+// Splits a channel's 512 samples into bands: 16 times 32 samples, four of these a pass. history is the end of the channel's
+// last frame. Uses DMA when the work area is in the scratchpad and both buffers are in main memory.
+void DTSENC_filterblock(char* source, char* output, char* history)
 {
     int useDma;
     int i;
 
-    if (snddtsstate->UnknownA3C) {
-        useDma = (reinterpret_cast<unsigned int>(source) & 0x70000000) != 0x70000000 &&
-                 (reinterpret_cast<unsigned int>(line) & 0x70000000) != 0x70000000;
+    if (snddtsstate->inspr) {
+        useDma = (reinterpret_cast<unsigned int>(source) & SCRATCHPAD) != SCRATCHPAD &&
+                 (reinterpret_cast<unsigned int>(history) & SCRATCHPAD) != SCRATCHPAD;
     } else {
         useDma = 0;
     }
     if (useDma) {
-        DTSENC_dmatospr(line, snddtsstate->UnknownA20, snddtsbitpos->Unknown04 >> 2, 0);
-        DTSENC_s16tofloat(source, snddtsstate->UnknownA20 + snddtsbitpos->Unknown04, 0x200);
+        DTSENC_dmatospr(history, snddtsstate->pinput, snddtsbitpos->historysize >> 2, 0);
+        DTSENC_s16tofloat(source, snddtsstate->pinput + snddtsbitpos->historysize, 512);
         do {
-        } while (*D9_CHCR & 0x100);
+        } while (*D9_CHCR & DMACHCR_START);
     } else {
-        DTSENC_copyblock(line, snddtsstate->UnknownA20, snddtsbitpos->Unknown04);
+        DTSENC_copyblock(history, snddtsstate->pinput, snddtsbitpos->historysize);
     }
 
     for (i = 0; i < 4; i++) {
         if (useDma) {
-            if (snddtsbitpos->Unknown04 == 0xE0) {
-                DTSENC_window4(snddtsstate->UnknownA20 + i * 0x80, snddtsstate->UnknownA24,
-                              snddtsstate->Unknown600);
-            } else if (snddtsbitpos->Unknown04 == 0x160) {
-                DTSENC_window6(snddtsstate->UnknownA20 + i * 0x80, snddtsstate->UnknownA24,
-                              snddtsstate->Unknown600);
+            if (snddtsbitpos->historysize == DTS_HISTORY_4TAP) {
+                DTSENC_window4(snddtsstate->pinput + i * 128, snddtsstate->pwindow,
+                              snddtsstate->work0);
+            } else if (snddtsbitpos->historysize == DTS_HISTORY_6TAP) {
+                DTSENC_window6(snddtsstate->pinput + i * 128, snddtsstate->pwindow,
+                              snddtsstate->work0);
             } else {
-                DTSENC_window8(snddtsstate->UnknownA20 + i * 0x80, snddtsstate->UnknownA24,
-                              snddtsstate->Unknown600);
+                DTSENC_window8(snddtsstate->pinput + i * 128, snddtsstate->pwindow,
+                              snddtsstate->work0);
             }
         } else {
-            DTSENC_s16tofloat(source, snddtsstate->UnknownA20 + snddtsbitpos->Unknown04, 0x80);
-            if (snddtsbitpos->Unknown04 == 0xE0) {
-                DTSENC_window4(snddtsstate->UnknownA20, snddtsstate->UnknownA24, snddtsstate->Unknown600);
-            } else if (snddtsbitpos->Unknown04 == 0x160) {
-                DTSENC_window6(snddtsstate->UnknownA20, snddtsstate->UnknownA24, snddtsstate->Unknown600);
+            DTSENC_s16tofloat(source, snddtsstate->pinput + snddtsbitpos->historysize, 128);
+            if (snddtsbitpos->historysize == DTS_HISTORY_4TAP) {
+                DTSENC_window4(snddtsstate->pinput, snddtsstate->pwindow, snddtsstate->work0);
+            } else if (snddtsbitpos->historysize == DTS_HISTORY_6TAP) {
+                DTSENC_window6(snddtsstate->pinput, snddtsstate->pwindow, snddtsstate->work0);
             } else {
-                DTSENC_window8(snddtsstate->UnknownA20, snddtsstate->UnknownA24, snddtsstate->Unknown600);
+                DTSENC_window8(snddtsstate->pinput, snddtsstate->pwindow, snddtsstate->work0);
             }
-            DTSENC_copyblock(snddtsstate->UnknownA20 + 0x80, snddtsstate->UnknownA20, snddtsbitpos->Unknown04);
+            DTSENC_copyblock(snddtsstate->pinput + 128, snddtsstate->pinput, snddtsbitpos->historysize);
         }
-        source += 0x100;
-        DTSENC_transform1(snddtsstate->Unknown600);
-        DTSENC_transform2(snddtsstate->Unknown600, snddtsstate->Unknown800);
-        DTSENC_transform3(snddtsstate->Unknown800, snddtsstate->Unknown600);
-        DTSENC_transform4(snddtsstate->Unknown600, snddtsstate->Unknown800);
-        DTSENC_transform5(snddtsstate->Unknown800, snddtsstate->Unknown600);
-        DTSENC_transform6(snddtsstate->Unknown600, snddtsstate->UnknownA28);
-        DTSENC_transform7(snddtsstate->Unknown600, snddtsstate->UnknownA2C, snddtsstate->Unknown800);
-        DTSENC_transform8(snddtsstate->Unknown800, snddtsstate->UnknownA30, snddtsstate->Unknown600);
-        DTSENC_transform9(snddtsstate->Unknown600, snddtsstate->UnknownA34, snddtsstate->Unknown800);
-        DTSENC_transform10(snddtsstate->Unknown800, snddtsstate->UnknownA38, output, 0x40);
+        source += 128 * sizeof(short);
+        DTSENC_transform1(snddtsstate->work0);
+        DTSENC_transform2(snddtsstate->work0, snddtsstate->work1);
+        DTSENC_transform3(snddtsstate->work1, snddtsstate->work0);
+        DTSENC_transform4(snddtsstate->work0, snddtsstate->work1);
+        DTSENC_transform5(snddtsstate->work1, snddtsstate->work0);
+        DTSENC_transform6(snddtsstate->work0, snddtsstate->pcos4);
+        DTSENC_transform7(snddtsstate->work0, snddtsstate->pcos8, snddtsstate->work1);
+        DTSENC_transform8(snddtsstate->work1, snddtsstate->pcos16, snddtsstate->work0);
+        DTSENC_transform9(snddtsstate->work0, snddtsstate->pcos32, snddtsstate->work1);
+        DTSENC_transform10(snddtsstate->work1, snddtsstate->pbandlevels, output, 64);
         output += 0x10;
     }
 
     if (useDma) {
-        DTSENC_dmafromspr(snddtsstate->UnknownA20 + 0x200, line, snddtsbitpos->Unknown04 >> 2, 0x10000);
+        DTSENC_dmafromspr(snddtsstate->pinput + 512, history, snddtsbitpos->historysize >> 2, SPRDMA_WAIT);
     } else {
-        DTSENC_copyblock(snddtsstate->UnknownA20, line, snddtsbitpos->Unknown04);
+        DTSENC_copyblock(snddtsstate->pinput, history, snddtsbitpos->historysize);
     }
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize40);
 #ifdef SKIP_ASM
-// Quantizes and packs one channel's subband samples into the frame: bands 0-13 as 10-bit codes, the rest as 8-bit.
+// Quantizes one channel's 24 bands and packs them into the frame: a scale factor per band from its peak (as in
+// DTSENC_encodelfe), then 10-bit codes for bands 0-13 and 8-bit codes for the rest. The bytes of each 16-bit word are
+// swapped, so out[1] comes before out[0].
 void DTSENC_quantize40(int ch)
 {
     tChannel* blk;
@@ -281,11 +300,11 @@ void DTSENC_quantize40(int ch)
     int n;
     int idx;
 
-    blk = snddtsbitpos->Unknown84[ch];
-    DTSENC_bandpeaks(snddtsstate, snddtsstate->UnknownA20);
-    sf = blk->Unknown04;
+    blk = snddtsbitpos->chan[ch];
+    DTSENC_bandpeaks(snddtsstate, snddtsstate->pinput);
+    sf = blk->scaleindex;
     for (i = 0; i < 24; i++) {
-        x = snddtsstate->UnknownA20[i] * snddtsbitpos->Unknown0C[i];
+        x = snddtsstate->pinput[i] * snddtsbitpos->peakscale[i];
         if (x < 4.0f) {
             idx = snddtslfescale[(int)x];
         } else {
@@ -295,12 +314,12 @@ void DTSENC_quantize40(int ch)
                 idx = n;
             }
         }
-        blk->Unknown04[i] = idx;
+        blk->scaleindex[i] = idx;
     }
-    out = snddtsbitpos->Unknown08 + (ch * 220 + 234);
-    quantized = snddtsstate->UnknownA00;
+    out = snddtsbitpos->frame + (ch * CHANBYTES_4_0 + 234);
+    quantized = snddtsstate->codes;
     for (i = 0; i < 14; i++) {
-        DTSENC_quantize10bit(snddtsstate->Unknown000[i], quantized, 1.0f / (float)snddtsscalefactors[sf[i]]);
+        DTSENC_quantize10bit(snddtsstate->samples[i], quantized, 1.0f / (float)snddtsscalefactors[sf[i]]);
         out[1] = quantized[0] >> 2;
         out[0] = (quantized[0] << 6) | (quantized[1] >> 4);
         out[3] = (quantized[1] << 4) | (quantized[2] >> 6);
@@ -311,20 +330,20 @@ void DTSENC_quantize40(int ch)
         out[6] = (quantized[5] << 4) | (quantized[6] >> 6);
         out[9] = (quantized[6] << 2) | (quantized[7] >> 8);
         out[8] = quantized[7];
-        out[0x371] = quantized[8] >> 2;
-        out[0x370] = (quantized[8] << 6) | (quantized[9] >> 4);
-        out[0x373] = (quantized[9] << 4) | (quantized[10] >> 6);
-        out[0x372] = (quantized[10] << 2) | (quantized[11] >> 8);
-        out[0x375] = quantized[11];
-        out[0x374] = quantized[12] >> 2;
-        out[0x377] = (quantized[12] << 6) | (quantized[13] >> 4);
-        out[0x376] = (quantized[13] << 4) | (quantized[14] >> 6);
-        out[0x379] = (quantized[14] << 2) | (quantized[15] >> 8);
-        out[0x378] = quantized[15];
+        out[NEXT8_4_0 + 1] = quantized[8] >> 2;
+        out[NEXT8_4_0 + 0] = (quantized[8] << 6) | (quantized[9] >> 4);
+        out[NEXT8_4_0 + 3] = (quantized[9] << 4) | (quantized[10] >> 6);
+        out[NEXT8_4_0 + 2] = (quantized[10] << 2) | (quantized[11] >> 8);
+        out[NEXT8_4_0 + 5] = quantized[11];
+        out[NEXT8_4_0 + 4] = quantized[12] >> 2;
+        out[NEXT8_4_0 + 7] = (quantized[12] << 6) | (quantized[13] >> 4);
+        out[NEXT8_4_0 + 6] = (quantized[13] << 4) | (quantized[14] >> 6);
+        out[NEXT8_4_0 + 9] = (quantized[14] << 2) | (quantized[15] >> 8);
+        out[NEXT8_4_0 + 8] = quantized[15];
         out += 10;
     }
     for (; i < 24; i++) {
-        DTSENC_quantize8bit(snddtsstate->Unknown000[i], reinterpret_cast<unsigned char*>(quantized),
+        DTSENC_quantize8bit(snddtsstate->samples[i], reinterpret_cast<unsigned char*>(quantized),
                             1.0f / (float)snddtsscalefactors[sf[i]]);
         codeBytes = reinterpret_cast<unsigned char*>(quantized);
         out[1] = codeBytes[0];
@@ -335,14 +354,14 @@ void DTSENC_quantize40(int ch)
         out[4] = codeBytes[5];
         out[7] = codeBytes[6];
         out[6] = codeBytes[7];
-        out[0x371] = codeBytes[8];
-        out[0x370] = codeBytes[9];
-        out[0x373] = codeBytes[10];
-        out[0x372] = codeBytes[11];
-        out[0x375] = codeBytes[12];
-        out[0x374] = codeBytes[13];
-        out[0x377] = codeBytes[14];
-        out[0x376] = codeBytes[15];
+        out[NEXT8_4_0 + 1] = codeBytes[8];
+        out[NEXT8_4_0 + 0] = codeBytes[9];
+        out[NEXT8_4_0 + 3] = codeBytes[10];
+        out[NEXT8_4_0 + 2] = codeBytes[11];
+        out[NEXT8_4_0 + 5] = codeBytes[12];
+        out[NEXT8_4_0 + 4] = codeBytes[13];
+        out[NEXT8_4_0 + 7] = codeBytes[14];
+        out[NEXT8_4_0 + 6] = codeBytes[15];
         out += 8;
     }
 }
@@ -350,16 +369,16 @@ void DTSENC_quantize40(int ch)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales40);
 #ifdef SKIP_ASM
-// Packs every channel's scale factor indices into the frame, two channels (42 bytes of swapped 16-bit words) at a time.
+// Packs every channel's 24 scale factor indices of 7 bits into the frame, two channels (42 bytes) at a time.
 void DTSENC_packscales40(void)
 {
     unsigned char* out;
     unsigned char* s;
     int i;
 
-    out = snddtsbitpos->Unknown08 + 141;
-    for (i = 0; i < snddtsbitpos->Unknown01; i += 2) {
-        s = snddtsbitpos->Unknown84[i]->Unknown04;
+    out = snddtsbitpos->frame + 141;
+    for (i = 0; i < snddtsbitpos->numchan; i += 2) {
+        s = snddtsbitpos->chan[i]->scaleindex;
         out[-1] = (s[0] * 2) | (s[1] >> 6);
         out[2] = (s[1] * 4) | (s[2] >> 5);
         out[1] = (s[2] * 8) | (s[3] >> 4);
@@ -381,7 +400,7 @@ void DTSENC_packscales40(void)
         out[17] = (s[20] << 5) | (s[21] >> 2);
         out[20] = (s[21] << 6) | (s[22] >> 1);
         out[19] = s[23] | (s[22] << 7);
-        s = snddtsbitpos->Unknown84[i + 1]->Unknown04;
+        s = snddtsbitpos->chan[i + 1]->scaleindex;
         out[22] = (s[0] * 2) | (s[1] >> 6);
         out[21] = (s[1] * 4) | (s[2] >> 5);
         out[24] = (s[2] * 8) | (s[3] >> 4);
@@ -410,9 +429,8 @@ void DTSENC_packscales40(void)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize51);
 #ifdef SKIP_ASM
-// Quantizes one channel's 24 bands and packs them into the output frame at ch * 172 + 284: a scale factor per band
-// from its peak and weight, then 10-bit codes for bands 0-4, 8-bit codes for bands 5-13 and 5-bit codes for bands
-// 14-23 (two bands per pass). The second 8 samples of each band go 0x35C bytes further on.
+// DTSENC_quantize40 for five channels: 10-bit codes for bands 0-4, 8-bit codes for bands 5-13 and 5-bit codes for bands
+// 14-23, two bands per pass. The channels don't start on a byte, so the first and last ones keep their neighbour's bits.
 void DTSENC_quantize51(int ch)
 {
     tChannel* block;
@@ -425,11 +443,11 @@ void DTSENC_quantize51(int ch)
     int n;
     int index;
 
-    block = snddtsbitpos->Unknown84[ch];
-    DTSENC_bandpeaks(snddtsstate, snddtsstate->UnknownA20);
-    scale = block->Unknown04;
+    block = snddtsbitpos->chan[ch];
+    DTSENC_bandpeaks(snddtsstate, snddtsstate->pinput);
+    scale = block->scaleindex;
     for (i = 0; i < 24; i++) {
-        x = snddtsstate->UnknownA20[i] * snddtsbitpos->Unknown0C[i];
+        x = snddtsstate->pinput[i] * snddtsbitpos->peakscale[i];
         if (x < 4.0f) {
             index = snddtslfescale[(int)x];
         } else {
@@ -440,13 +458,13 @@ void DTSENC_quantize51(int ch)
                 index = n;
             }
         }
-        block->Unknown04[i] = index;
+        block->scaleindex[i] = index;
     }
-    out = snddtsbitpos->Unknown08 + (ch * 172 + 284);
-    quantized = snddtsstate->UnknownA00;
+    out = snddtsbitpos->frame + (ch * CHANBYTES_5_1 + 284);
+    quantized = snddtsstate->codes;
     bytes = reinterpret_cast<unsigned char*>(quantized);
     for (i = 0; i < 5; i++) {
-        DTSENC_quantize10bit(snddtsstate->Unknown000[i], quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
+        DTSENC_quantize10bit(snddtsstate->samples[i], quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (quantized[0] >> 7);
         out[0] = (quantized[0] << 1) | (quantized[1] >> 9);
         out[3] = quantized[1] >> 1;
@@ -457,22 +475,22 @@ void DTSENC_quantize51(int ch)
         out[6] = quantized[5] >> 1;
         out[9] = (quantized[5] << 7) | (quantized[6] >> 3);
         out[8] = (quantized[6] << 5) | (quantized[7] >> 5);
-        out[0xB] = (out[0xB] & 7) | (quantized[7] << 3);
-        out[0x35D] = (out[0x35D] & 0xF8) | (quantized[8] >> 7);
-        out[0x35C] = (quantized[8] << 1) | (quantized[9] >> 9);
-        out[0x35F] = quantized[9] >> 1;
-        out[0x35E] = (quantized[9] << 7) | (quantized[10] >> 3);
-        out[0x361] = (quantized[10] << 5) | (quantized[11] >> 5);
-        out[0x360] = (quantized[11] << 3) | (quantized[12] >> 7);
-        out[0x363] = (quantized[12] << 1) | (quantized[13] >> 9);
-        out[0x362] = quantized[13] >> 1;
-        out[0x365] = (quantized[13] << 7) | (quantized[14] >> 3);
-        out[0x364] = (quantized[14] << 5) | (quantized[15] >> 5);
-        out[0x367] = (out[0x367] & 7) | (quantized[15] << 3);
+        out[11] = (out[11] & 7) | (quantized[7] << 3);
+        out[NEXT8_5_1 + 1] = (out[NEXT8_5_1 + 1] & 0xF8) | (quantized[8] >> 7);
+        out[NEXT8_5_1 + 0] = (quantized[8] << 1) | (quantized[9] >> 9);
+        out[NEXT8_5_1 + 3] = quantized[9] >> 1;
+        out[NEXT8_5_1 + 2] = (quantized[9] << 7) | (quantized[10] >> 3);
+        out[NEXT8_5_1 + 5] = (quantized[10] << 5) | (quantized[11] >> 5);
+        out[NEXT8_5_1 + 4] = (quantized[11] << 3) | (quantized[12] >> 7);
+        out[NEXT8_5_1 + 7] = (quantized[12] << 1) | (quantized[13] >> 9);
+        out[NEXT8_5_1 + 6] = quantized[13] >> 1;
+        out[NEXT8_5_1 + 9] = (quantized[13] << 7) | (quantized[14] >> 3);
+        out[NEXT8_5_1 + 8] = (quantized[14] << 5) | (quantized[15] >> 5);
+        out[NEXT8_5_1 + 11] = (out[NEXT8_5_1 + 11] & 7) | (quantized[15] << 3);
         out += 10;
     }
     for (; i < 14; i++) {
-        DTSENC_quantize8bit(snddtsstate->Unknown000[i], reinterpret_cast<unsigned char*>(quantized),
+        DTSENC_quantize8bit(snddtsstate->samples[i], reinterpret_cast<unsigned char*>(quantized),
                             1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 5);
         out[0] = (bytes[0] << 3) | (bytes[1] >> 5);
@@ -483,19 +501,19 @@ void DTSENC_quantize51(int ch)
         out[7] = (bytes[5] << 3) | (bytes[6] >> 5);
         out[6] = (bytes[6] << 3) | (bytes[7] >> 5);
         out[9] = (out[9] & 7) | (bytes[7] << 3);
-        out[0x35D] = (out[0x35D] & 0xF8) | (bytes[8] >> 5);
-        out[0x35C] = (bytes[8] << 3) | (bytes[9] >> 5);
-        out[0x35F] = (bytes[9] << 3) | (bytes[10] >> 5);
-        out[0x35E] = (bytes[10] << 3) | (bytes[11] >> 5);
-        out[0x361] = (bytes[11] << 3) | (bytes[12] >> 5);
-        out[0x360] = (bytes[12] << 3) | (bytes[13] >> 5);
-        out[0x363] = (bytes[13] << 3) | (bytes[14] >> 5);
-        out[0x362] = (bytes[14] << 3) | (bytes[15] >> 5);
-        out[0x365] = (out[0x365] & 7) | (bytes[15] << 3);
+        out[NEXT8_5_1 + 1] = (out[NEXT8_5_1 + 1] & 0xF8) | (bytes[8] >> 5);
+        out[NEXT8_5_1 + 0] = (bytes[8] << 3) | (bytes[9] >> 5);
+        out[NEXT8_5_1 + 3] = (bytes[9] << 3) | (bytes[10] >> 5);
+        out[NEXT8_5_1 + 2] = (bytes[10] << 3) | (bytes[11] >> 5);
+        out[NEXT8_5_1 + 5] = (bytes[11] << 3) | (bytes[12] >> 5);
+        out[NEXT8_5_1 + 4] = (bytes[12] << 3) | (bytes[13] >> 5);
+        out[NEXT8_5_1 + 7] = (bytes[13] << 3) | (bytes[14] >> 5);
+        out[NEXT8_5_1 + 6] = (bytes[14] << 3) | (bytes[15] >> 5);
+        out[NEXT8_5_1 + 9] = (out[NEXT8_5_1 + 9] & 7) | (bytes[15] << 3);
         out += 8;
     }
     for (; i < 24; i += 2) {
-        DTSENC_quantize5bit(snddtsstate->Unknown000[i], reinterpret_cast<unsigned char*>(quantized),
+        DTSENC_quantize5bit(snddtsstate->samples[i], reinterpret_cast<unsigned char*>(quantized),
                             1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 2);
         out[0] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
@@ -503,26 +521,26 @@ void DTSENC_quantize51(int ch)
         out[2] = (bytes[3] << 7) | (bytes[4] << 2) | (bytes[5] >> 3);
         out[5] = bytes[6] | (bytes[5] << 5);
         out[4] = (out[4] & 7) | (bytes[7] << 3);
-        out[0x35D] = (out[0x35D] & 0xF8) | (bytes[8] >> 2);
-        out[0x35C] = (bytes[8] << 6) | (bytes[9] << 1) | (bytes[10] >> 4);
-        out[0x35F] = (bytes[10] << 4) | (bytes[11] >> 1);
-        out[0x35E] = (bytes[11] << 7) | (bytes[12] << 2) | (bytes[13] >> 3);
-        out[0x361] = bytes[14] | (bytes[13] << 5);
-        out[0x360] = (out[0x360] & 7) | (bytes[15] << 3);
-        DTSENC_quantize5bit(snddtsstate->Unknown000[i + 1], reinterpret_cast<unsigned char*>(quantized),
+        out[NEXT8_5_1 + 1] = (out[NEXT8_5_1 + 1] & 0xF8) | (bytes[8] >> 2);
+        out[NEXT8_5_1 + 0] = (bytes[8] << 6) | (bytes[9] << 1) | (bytes[10] >> 4);
+        out[NEXT8_5_1 + 3] = (bytes[10] << 4) | (bytes[11] >> 1);
+        out[NEXT8_5_1 + 2] = (bytes[11] << 7) | (bytes[12] << 2) | (bytes[13] >> 3);
+        out[NEXT8_5_1 + 5] = bytes[14] | (bytes[13] << 5);
+        out[NEXT8_5_1 + 4] = (out[NEXT8_5_1 + 4] & 7) | (bytes[15] << 3);
+        DTSENC_quantize5bit(snddtsstate->samples[i + 1], reinterpret_cast<unsigned char*>(quantized),
                             1.0f / (float)snddtsscalefactors[scale[i + 1]]);
         out[4] = (out[4] & 0xF8) | (bytes[0] >> 2);
         out[7] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[6] = (bytes[2] << 4) | (bytes[3] >> 1);
         out[9] = (bytes[3] << 7) | (bytes[4] << 2) | (bytes[5] >> 3);
         out[8] = bytes[6] | (bytes[5] << 5);
-        out[0xB] = (out[0xB] & 7) | (bytes[7] << 3);
-        out[0x360] = (out[0x360] & 0xF8) | (bytes[8] >> 2);
-        out[0x363] = (bytes[8] << 6) | (bytes[9] << 1) | (bytes[10] >> 4);
-        out[0x362] = (bytes[10] << 4) | (bytes[11] >> 1);
-        out[0x365] = (bytes[11] << 7) | (bytes[12] << 2) | (bytes[13] >> 3);
-        out[0x364] = bytes[14] | (bytes[13] << 5);
-        out[0x367] = (out[0x367] & 7) | (bytes[15] << 3);
+        out[11] = (out[11] & 7) | (bytes[7] << 3);
+        out[NEXT8_5_1 + 4] = (out[NEXT8_5_1 + 4] & 0xF8) | (bytes[8] >> 2);
+        out[NEXT8_5_1 + 7] = (bytes[8] << 6) | (bytes[9] << 1) | (bytes[10] >> 4);
+        out[NEXT8_5_1 + 6] = (bytes[10] << 4) | (bytes[11] >> 1);
+        out[NEXT8_5_1 + 9] = (bytes[11] << 7) | (bytes[12] << 2) | (bytes[13] >> 3);
+        out[NEXT8_5_1 + 8] = bytes[14] | (bytes[13] << 5);
+        out[NEXT8_5_1 + 11] = (out[NEXT8_5_1 + 11] & 7) | (bytes[15] << 3);
         out += 10;
     }
 }
@@ -530,111 +548,115 @@ void DTSENC_quantize51(int ch)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales51);
 #ifdef SKIP_ASM
-// Packs every channel's scale factor indices and then the low-frequency channel into the frame.
+// Packs every channel's scale factor indices and then the subwoofer into the frame. A channel takes 21 bytes, so every
+// other one starts in the second byte of a word.
 void DTSENC_packscales51(char** inputs)
 {
     signed char values[8];
     signed char index;
-    unsigned char *outCursor;
+    unsigned char *out;
     unsigned char *sf;
     tChannel* blk;
     int i;
 
-    outCursor = snddtsbitpos->Unknown08 + 0xAA;
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
-        blk = snddtsbitpos->Unknown84[i];
-        sf = blk->Unknown04;
+    out = snddtsbitpos->frame + 170;
+    for (i = 0; i < snddtsbitpos->numchan; i++) {
+        blk = snddtsbitpos->chan[i];
+        sf = blk->scaleindex;
         if (i & 1) {
-            outCursor[-1] = (outCursor[-1] & 0xF8) | (sf[0] >> 4);
-            outCursor[2] = (sf[0] << 4) | (sf[1] >> 3);
-            outCursor[1] = (sf[1] << 5) | (sf[2] >> 2);
-            outCursor[4] = (sf[2] << 6) | (sf[3] >> 1);
-            outCursor[3] = (sf[3] << 7) | sf[4];
-            outCursor[6] = (sf[5] << 1) | (sf[6] >> 6);
-            outCursor[5] = (sf[6] << 2) | (sf[7] >> 5);
-            outCursor[8] = (sf[7] << 3) | (sf[8] >> 4);
-            outCursor[7] = (sf[8] << 4) | (sf[9] >> 3);
-            outCursor[10] = (sf[9] << 5) | (sf[10] >> 2);
-            outCursor[9] = (sf[10] << 6) | (sf[11] >> 1);
-            outCursor[12] = (sf[11] << 7) | sf[12];
-            outCursor[11] = (sf[13] << 1) | (sf[14] >> 6);
-            outCursor[14] = (sf[14] << 2) | (sf[15] >> 5);
-            outCursor[13] = (sf[15] << 3) | (sf[16] >> 4);
-            outCursor[16] = (sf[16] << 4) | (sf[17] >> 3);
-            outCursor[15] = (sf[17] << 5) | (sf[18] >> 2);
-            outCursor[18] = (sf[18] << 6) | (sf[19] >> 1);
-            outCursor[17] = (sf[19] << 7) | sf[20];
-            outCursor[20] = (sf[21] << 1) | (sf[22] >> 6);
-            outCursor[19] = (sf[22] << 2) | (sf[23] >> 5);
-            outCursor[21] = (outCursor[21] & 7) | (sf[23] << 3);
+            out[-1] = (out[-1] & 0xF8) | (sf[0] >> 4);
+            out[2] = (sf[0] << 4) | (sf[1] >> 3);
+            out[1] = (sf[1] << 5) | (sf[2] >> 2);
+            out[4] = (sf[2] << 6) | (sf[3] >> 1);
+            out[3] = (sf[3] << 7) | sf[4];
+            out[6] = (sf[5] << 1) | (sf[6] >> 6);
+            out[5] = (sf[6] << 2) | (sf[7] >> 5);
+            out[8] = (sf[7] << 3) | (sf[8] >> 4);
+            out[7] = (sf[8] << 4) | (sf[9] >> 3);
+            out[10] = (sf[9] << 5) | (sf[10] >> 2);
+            out[9] = (sf[10] << 6) | (sf[11] >> 1);
+            out[12] = (sf[11] << 7) | sf[12];
+            out[11] = (sf[13] << 1) | (sf[14] >> 6);
+            out[14] = (sf[14] << 2) | (sf[15] >> 5);
+            out[13] = (sf[15] << 3) | (sf[16] >> 4);
+            out[16] = (sf[16] << 4) | (sf[17] >> 3);
+            out[15] = (sf[17] << 5) | (sf[18] >> 2);
+            out[18] = (sf[18] << 6) | (sf[19] >> 1);
+            out[17] = (sf[19] << 7) | sf[20];
+            out[20] = (sf[21] << 1) | (sf[22] >> 6);
+            out[19] = (sf[22] << 2) | (sf[23] >> 5);
+            out[21] = (out[21] & 7) | (sf[23] << 3);
         } else {
-            outCursor[1] = (outCursor[1] & 0xF8) | (sf[0] >> 4);
-            outCursor[0] = (sf[0] << 4) | (sf[1] >> 3);
-            outCursor[3] = (sf[1] << 5) | (sf[2] >> 2);
-            outCursor[2] = (sf[2] << 6) | (sf[3] >> 1);
-            outCursor[5] = (sf[3] << 7) | sf[4];
-            outCursor[4] = (sf[5] << 1) | (sf[6] >> 6);
-            outCursor[7] = (sf[6] << 2) | (sf[7] >> 5);
-            outCursor[6] = (sf[7] << 3) | (sf[8] >> 4);
-            outCursor[9] = (sf[8] << 4) | (sf[9] >> 3);
-            outCursor[8] = (sf[9] << 5) | (sf[10] >> 2);
-            outCursor[11] = (sf[10] << 6) | (sf[11] >> 1);
-            outCursor[10] = (sf[11] << 7) | sf[12];
-            outCursor[13] = (sf[13] << 1) | (sf[14] >> 6);
-            outCursor[12] = (sf[14] << 2) | (sf[15] >> 5);
-            outCursor[15] = (sf[15] << 3) | (sf[16] >> 4);
-            outCursor[14] = (sf[16] << 4) | (sf[17] >> 3);
-            outCursor[17] = (sf[17] << 5) | (sf[18] >> 2);
-            outCursor[16] = (sf[18] << 6) | (sf[19] >> 1);
-            outCursor[19] = (sf[19] << 7) | sf[20];
-            outCursor[18] = (sf[21] << 1) | (sf[22] >> 6);
-            outCursor[21] = (sf[22] << 2) | (sf[23] >> 5);
-            outCursor[20] = (outCursor[20] & 7) | (sf[23] << 3);
+            out[1] = (out[1] & 0xF8) | (sf[0] >> 4);
+            out[0] = (sf[0] << 4) | (sf[1] >> 3);
+            out[3] = (sf[1] << 5) | (sf[2] >> 2);
+            out[2] = (sf[2] << 6) | (sf[3] >> 1);
+            out[5] = (sf[3] << 7) | sf[4];
+            out[4] = (sf[5] << 1) | (sf[6] >> 6);
+            out[7] = (sf[6] << 2) | (sf[7] >> 5);
+            out[6] = (sf[7] << 3) | (sf[8] >> 4);
+            out[9] = (sf[8] << 4) | (sf[9] >> 3);
+            out[8] = (sf[9] << 5) | (sf[10] >> 2);
+            out[11] = (sf[10] << 6) | (sf[11] >> 1);
+            out[10] = (sf[11] << 7) | sf[12];
+            out[13] = (sf[13] << 1) | (sf[14] >> 6);
+            out[12] = (sf[14] << 2) | (sf[15] >> 5);
+            out[15] = (sf[15] << 3) | (sf[16] >> 4);
+            out[14] = (sf[16] << 4) | (sf[17] >> 3);
+            out[17] = (sf[17] << 5) | (sf[18] >> 2);
+            out[16] = (sf[18] << 6) | (sf[19] >> 1);
+            out[19] = (sf[19] << 7) | sf[20];
+            out[18] = (sf[21] << 1) | (sf[22] >> 6);
+            out[21] = (sf[22] << 2) | (sf[23] >> 5);
+            out[20] = (out[20] & 7) | (sf[23] << 3);
         }
-        outCursor += 21;
+        out += 21;
     }
-    outCursor = snddtsbitpos->Unknown08 + 0x113;
+    out = snddtsbitpos->frame + 275;
     DTSENC_encodelfe(inputs[5], &index, values);
-    outCursor[-1] = (outCursor[-1] & 0xF8) | (values[0] >> 5);
-    outCursor[2] = (values[0] << 5) | (values[1] >> 5);
-    outCursor[1] = (values[1] << 5) | (values[2] >> 5);
-    outCursor[4] = (values[2] << 5) | (values[3] >> 5);
-    outCursor[3] = (values[3] << 5) | (values[4] >> 5);
-    outCursor[6] = (values[4] << 5) | (values[5] >> 5);
-    outCursor[5] = (values[5] << 5) | (values[6] >> 5);
-    outCursor[8] = (values[6] << 5) | (values[7] >> 5);
-    outCursor[7] = (values[7] << 5) | ((unsigned char)index >> 5);
-    outCursor[10] = (outCursor[10] & 7) | (index << 5);
+    out[-1] = (out[-1] & 0xF8) | (values[0] >> 5);
+    out[2] = (values[0] << 5) | (values[1] >> 5);
+    out[1] = (values[1] << 5) | (values[2] >> 5);
+    out[4] = (values[2] << 5) | (values[3] >> 5);
+    out[3] = (values[3] << 5) | (values[4] >> 5);
+    out[6] = (values[4] << 5) | (values[5] >> 5);
+    out[5] = (values[5] << 5) | (values[6] >> 5);
+    out[8] = (values[6] << 5) | (values[7] >> 5);
+    out[7] = (values[7] << 5) | ((unsigned char)index >> 5);
+    out[10] = (out[10] & 7) | (index << 5);
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_getbuffersize);
 #ifdef SKIP_ASM
-int DTSENC_getbuffersize(int type, int rate, int* size0, int* size1)
+// The sizes of the two buffers for a mode and a quality from 0 to 100: the encoder's state and its work area. Returns
+// -1 for a bad mode and -2 for a bad quality.
+int DTSENC_getbuffersize(int mode, int quality, int* statesize, int* worksize)
 {
-    int samples;
-    int count;
-    if (rate < 0) {
+    int history;
+    int numchan;
+    if (quality < 0) {
         return -2;
     }
-    if (rate < 0x22) {
-        samples = 0xE0;
-    } else if (rate < 0x43) {
-        samples = 0x160;
-    } else if (rate < 0x65) {
-        samples = 0x1E0;
+    if (quality < 34) {
+        history = DTS_HISTORY_4TAP;
+    } else if (quality < 67) {
+        history = DTS_HISTORY_6TAP;
+    } else if (quality < 101) {
+        history = DTS_HISTORY_8TAP;
     } else {
         return -2;
     }
-    if (type == 1) {
-        count = 4;
-    } else if (type == 2) {
-        count = 5;
+    if (mode == DTS_4_0) {
+        numchan = 4;
+    } else if (mode == DTS_5_1) {
+        numchan = 5;
     } else {
         return -1;
     }
-    *size0 = (samples * 4 + 0x3C) * count + 0xA8;
-    *size1 = (samples + (samples + 0x200)) * 4 + 0xC00;
+    // Each block may need up to 16 bytes more to be aligned.
+    *statesize = (history * 4 + sizeof(tChannel) + 32) * numchan + sizeof(tDtsState) + 16;
+    *worksize = (history + (history + 512)) * 4 + 0xC00;
     return 0;
 }
 #endif
@@ -642,74 +664,74 @@ int DTSENC_getbuffersize(int type, int rate, int* size0, int* size1)
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_init);
 #ifdef SKIP_ASM
 // Sets up the encoder state in a buffer for a mode and quality; returns -1 for a bad mode and -2 for a bad quality.
-int DTSENC_init(int mode, int rate, char* buf)
+int DTSENC_init(int mode, int quality, char* buf)
 {
     int i;
     int j;
 
     buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) - 1) | 0xF) + 1);
     snddtsbitpos = reinterpret_cast<tDtsState*>(buf);
-    buf += 0x98;
-    if (rate < 0) {
+    buf += sizeof(tDtsState);
+    if (quality < 0) {
         return -2;
     }
-    if (rate < 34) {
-        snddtsbitpos->Unknown04 = 0xE0;
-    } else if (rate < 67) {
-        snddtsbitpos->Unknown04 = 352;
-    } else if (rate < 101) {
-        snddtsbitpos->Unknown04 = 0x1E0;
+    if (quality < 34) {
+        snddtsbitpos->historysize = DTS_HISTORY_4TAP;
+    } else if (quality < 67) {
+        snddtsbitpos->historysize = DTS_HISTORY_6TAP;
+    } else if (quality < 101) {
+        snddtsbitpos->historysize = DTS_HISTORY_8TAP;
     } else {
         return -2;
     }
-    if (mode == 1) {
-        snddtsbitpos->Unknown01 = 4;
-    } else if (mode == 2) {
-        snddtsbitpos->Unknown01 = 5;
+    if (mode == DTS_4_0) {
+        snddtsbitpos->numchan = 4;
+    } else if (mode == DTS_5_1) {
+        snddtsbitpos->numchan = 5;
     } else {
         return -1;
     }
-    snddtsbitpos->Unknown08 = 0;
-    snddtsbitpos->Unknown00 = mode;
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
+    snddtsbitpos->frame = 0;
+    snddtsbitpos->mode = mode;
+    for (i = 0; i < snddtsbitpos->numchan; i++) {
         tChannel* blk;
         buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) - 1) | 0xF) + 1);
         blk = reinterpret_cast<tChannel*>(buf);
-        snddtsbitpos->Unknown84[i] = blk;
-        buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) + 0x1C - 1) | 0xF) + 1);
-        blk->Unknown00 = reinterpret_cast<tDtsHistory*>(buf);
-        buf += snddtsbitpos->Unknown04 * 4;
-        for (j = 0; j < snddtsbitpos->Unknown04; j++) {
-            snddtsbitpos->Unknown84[i]->Unknown00[j].Unknown0 = 0.0f;
+        snddtsbitpos->chan[i] = blk;
+        buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) + sizeof(tChannel) - 1) | 0xF) + 1);
+        blk->history = reinterpret_cast<tDtsHistory*>(buf);
+        buf += snddtsbitpos->historysize * sizeof(tDtsHistory);
+        for (j = 0; j < snddtsbitpos->historysize; j++) {
+            snddtsbitpos->chan[i]->history[j].value = 0.0f;
         }
     }
     for (i = 0; i < 6; i++) {
-        snddtsbitpos->Unknown6C[i] = 0.0f;
+        snddtsbitpos->lfehistory[i] = 0.0f;
     }
     i = 0;
     switch (mode) {
-    case 1:
+    case DTS_4_0:
         for (; i < 14; i++) {
-            snddtsbitpos->Unknown0C[i] = 0.00195694715f;
+            snddtsbitpos->peakscale[i] = 1.0f / 511.0f;
             snddtsbandlevels[i] = snddtsbandcos[i] / 0.010999918f;
         }
         for (; i < 24; i++) {
-            snddtsbitpos->Unknown0C[i] = 0.00787401572f;
+            snddtsbitpos->peakscale[i] = 1.0f / 127.0f;
             snddtsbandlevels[i] = snddtsbandcos[i] / 0.0350000858f;
         }
         break;
-    case 2:
+    case DTS_5_1:
     default:
         for (; i < 5; i++) {
-            snddtsbitpos->Unknown0C[i] = 0.00195694715f;
+            snddtsbitpos->peakscale[i] = 1.0f / 511.0f;
             snddtsbandlevels[i] = snddtsbandcos[i] / 0.010999918f;
         }
         for (; i < 14; i++) {
-            snddtsbitpos->Unknown0C[i] = 0.00787401572f;
+            snddtsbitpos->peakscale[i] = 1.0f / 127.0f;
             snddtsbandlevels[i] = snddtsbandcos[i] / 0.0350000858f;
         }
         for (; i < 24; i++) {
-            snddtsbitpos->Unknown0C[i] = 0.0666666701f;
+            snddtsbitpos->peakscale[i] = 1.0f / 15.0f;
             snddtsbandlevels[i] = snddtsbandcos[i] / 0.190000057f;
         }
         break;
@@ -730,61 +752,61 @@ int DTSENC_encodeframe(char** data, int output, char* buf)
     }
     buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) - 1) | 0xF) + 1);
     snddtsstate = reinterpret_cast<tDtsWork*>(buf);
-    snddtsstate->UnknownA3C = (reinterpret_cast<int>(buf) & 0x70000000) == 0x70000000;
-    if (snddtsstate->UnknownA3C) {
-        buf += 0xA40;
-        snddtsstate->UnknownA24 = reinterpret_cast<float*>(buf);
-        if (snddtsbitpos->Unknown04 == 0xE0) {
-            DTSENC_dmatospr(snddtsqmfwindow0, buf, 0x40, 0);
-            buf += 0x400;
-        } else if (snddtsbitpos->Unknown04 == 352) {
-            DTSENC_dmatospr(snddtsqmfwindow1, buf, 0x60, 0);
-            buf += 0x600;
+    snddtsstate->inspr = (reinterpret_cast<int>(buf) & SCRATCHPAD) == SCRATCHPAD;
+    if (snddtsstate->inspr) {
+        buf += sizeof(tDtsWork);
+        snddtsstate->pwindow = reinterpret_cast<float*>(buf);
+        if (snddtsbitpos->historysize == DTS_HISTORY_4TAP) {
+            DTSENC_dmatospr(snddtsqmfwindow0, buf, sizeof(snddtsqmfwindow0) / 16, 0);
+            buf += sizeof(snddtsqmfwindow0);
+        } else if (snddtsbitpos->historysize == DTS_HISTORY_6TAP) {
+            DTSENC_dmatospr(snddtsqmfwindow1, buf, sizeof(snddtsqmfwindow1) / 16, 0);
+            buf += sizeof(snddtsqmfwindow1);
         } else {
-            DTSENC_dmatospr(snddtsqmfwindow2, buf, 0x80, 0);
-            buf += 0x800;
+            DTSENC_dmatospr(snddtsqmfwindow2, buf, sizeof(snddtsqmfwindow2) / 16, 0);
+            buf += sizeof(snddtsqmfwindow2);
         }
-        snddtsstate->UnknownA20 = reinterpret_cast<float*>(buf);
-        buf += (snddtsbitpos->Unknown04 + 0x200) * 4;
-        snddtsstate->UnknownA28 = reinterpret_cast<float*>(buf);
-        snddtsstate->UnknownA2C = reinterpret_cast<float*>(buf + 0x10);
-        snddtsstate->UnknownA30 = reinterpret_cast<float*>(buf + 0x30);
-        snddtsstate->UnknownA34 = reinterpret_cast<float*>(buf + 0x60);
-        snddtsstate->UnknownA38 = reinterpret_cast<float*>(buf + 0xC0);
-        DTSENC_dmatospr(snddtscos4, buf, 18, 0x10000);
+        snddtsstate->pinput = reinterpret_cast<float*>(buf);
+        buf += (snddtsbitpos->historysize + 512) * 4;
+        snddtsstate->pcos4 = reinterpret_cast<float*>(buf);
+        snddtsstate->pcos8 = reinterpret_cast<float*>(buf + 0x10);
+        snddtsstate->pcos16 = reinterpret_cast<float*>(buf + 0x30);
+        snddtsstate->pcos32 = reinterpret_cast<float*>(buf + 0x60);
+        snddtsstate->pbandlevels = reinterpret_cast<float*>(buf + 0xC0);
+        DTSENC_dmatospr(snddtscos4, buf, 18, SPRDMA_WAIT); // the five tables follow each other in memory
     } else {
-        snddtsstate->UnknownA20 = reinterpret_cast<float*>(buf + sizeof(tDtsWork));
-        if (snddtsbitpos->Unknown04 == 0xE0) {
-            snddtsstate->UnknownA24 = snddtsqmfwindow0;
-        } else if (snddtsbitpos->Unknown04 == 352) {
-            snddtsstate->UnknownA24 = snddtsqmfwindow1;
-        } else if (snddtsbitpos->Unknown04 == 0x1E0) {
-            snddtsstate->UnknownA24 = snddtsqmfwindow2;
+        snddtsstate->pinput = reinterpret_cast<float*>(buf + sizeof(tDtsWork));
+        if (snddtsbitpos->historysize == DTS_HISTORY_4TAP) {
+            snddtsstate->pwindow = snddtsqmfwindow0;
+        } else if (snddtsbitpos->historysize == DTS_HISTORY_6TAP) {
+            snddtsstate->pwindow = snddtsqmfwindow1;
+        } else if (snddtsbitpos->historysize == DTS_HISTORY_8TAP) {
+            snddtsstate->pwindow = snddtsqmfwindow2;
         }
-        snddtsstate->UnknownA28 = snddtscos4;
-        snddtsstate->UnknownA2C = snddtscos8;
-        snddtsstate->UnknownA30 = snddtscos16;
-        snddtsstate->UnknownA34 = snddtscos32;
-        snddtsstate->UnknownA38 = snddtsbandlevels;
+        snddtsstate->pcos4 = snddtscos4;
+        snddtsstate->pcos8 = snddtscos8;
+        snddtsstate->pcos16 = snddtscos16;
+        snddtsstate->pcos32 = snddtscos32;
+        snddtsstate->pbandlevels = snddtsbandlevels;
     }
-    if (snddtsbitpos->Unknown08 != reinterpret_cast<unsigned char*>(output)) {
-        snddtsbitpos->Unknown08 = reinterpret_cast<unsigned char*>(output);
-        snddtsbitpos->Unknown06 = 0;
+    if (snddtsbitpos->frame != reinterpret_cast<unsigned char*>(output)) {
+        snddtsbitpos->frame = reinterpret_cast<unsigned char*>(output);
+        snddtsbitpos->bitpos = 0;
         DTSENC_writeheader();
     }
-    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
+    for (i = 0; i < snddtsbitpos->numchan; i++) {
         if (reinterpret_cast<int>(data[i]) & 0xF) {
             return -3;
         }
         DTSENC_filterblock(data[i], reinterpret_cast<char*>(snddtsstate),
-                           reinterpret_cast<char*>(snddtsbitpos->Unknown84[i]->Unknown00));
-        if (snddtsbitpos->Unknown00 == 1) {
+                           reinterpret_cast<char*>(snddtsbitpos->chan[i]->history));
+        if (snddtsbitpos->mode == 1) {
             DTSENC_quantize40(i);
         } else {
             DTSENC_quantize51(i);
         }
     }
-    if (snddtsbitpos->Unknown00 == 1) {
+    if (snddtsbitpos->mode == 1) {
         DTSENC_packscales40();
     } else {
         DTSENC_packscales51(data);
@@ -1750,7 +1772,6 @@ static inline void vu0AddSubRows1to4Loop(void)
         "vsub.xyzw  $vf12, $vf1, $vf3\n");
 }
 
-// 94.4%, see doc/problematic_functions.md
 // Sums and differences of rows, scaled by two rows of the table, over four blocks of eight.
 void DTSENC_transform7(char* src, void* table, char* dst)
 {

@@ -14,12 +14,12 @@ void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream)
     unsigned int i;
 
     stream->shandle = SNDPKTPLAY_start(stream->packetinstancehandle, &stream->cursf, &stream->cursa, &stream->po);
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < sizeof(stream->filter) / sizeof(stream->filter[0]); i++) {
         if (stream->filter[i].filter != 0) {
             SNDCTRL_filteradd(stream->shandle, &stream->filter[i]);
         }
     }
-    stream->state = 1;
+    stream->state = STREAMSTATE_PLAYING;
 }
 #endif
 
@@ -34,17 +34,17 @@ int SNDSTRMI_calcdatarate(SNDSAMPLEFORMAT* format)
     int rate = format->samplerate;
 
     rate *= channels;
-    if (codec == 5) {
-        bytes = 0x92;
-    } else if (codec == 0xA) {
-        bytes = 0x88;
-    } else if (codec == 4) {
-        bytes = 0x33;
-    } else if (codec == 8) {
-        bytes = 0x200;
-    } else if (codec == 0xE) {
+    if (codec == SAMPLEREP_VAG) {
+        bytes = 146;
+    } else if (codec == SAMPLEREP_XA) {
+        bytes = 136;
+    } else if (codec == SAMPLEREP_MICROTALK) {
+        bytes = 51;
+    } else if (codec == SAMPLEREP_16BIT) {
+        bytes = 512;
+    } else if (codec == 14) {
         return channels * 12;
-    } else if (codec == 0xF) {
+    } else if (codec == SAMPLEREP_MPEG) {
         return channels * 8;
     }
     return (rate * bytes) >> 8;
@@ -84,19 +84,19 @@ void SNDSTRMI_removerequest(int request)
     int kept = 0;
     int i;
 
-    for (i = 0; i < stream->Unknown16; i++) {
-        SNDSTREAMREQUEST* candidate = &stream->Unknown00[i];
+    for (i = 0; i < stream->numrequests; i++) {
+        SNDSTREAMREQUEST* candidate = &stream->prequests[i];
 
         if (candidate->sndrequesthandle != request) {
-            if (stream->Unknown17 == i) {
-                stream->Unknown17 = kept;
+            if (stream->parsingrequest == i) {
+                stream->parsingrequest = kept;
             }
-            stream->Unknown00[kept++] = *candidate;
+            stream->prequests[kept++] = *candidate;
         }
     }
-    stream->Unknown16--;
-    if (stream->Unknown17 > stream->Unknown16) {
-        stream->Unknown17--;
+    stream->numrequests--;
+    if (stream->parsingrequest > stream->numrequests) {
+        stream->parsingrequest--;
     }
 }
 #endif
@@ -115,7 +115,6 @@ void SNDSTRMI_releasecallback(void* frames, void* clientdata)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_framescallback);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
 // The packet player's callback for frames it has played: counts them off the requests, and removes those that are done.
 void SNDSTRMI_framescallback(int chan, int frames, void* clientdata)
 {
@@ -126,8 +125,8 @@ void SNDSTRMI_framescallback(int chan, int frames, void* clientdata)
 
     for (;;) {
         count++;
-        SNDSTREAMREQUEST* request = stream->Unknown00;
-        if (count > 200) {
+        SNDSTREAMREQUEST* request = stream->prequests;
+        if (count > 200) { // something is wrong: gives up
             SNDSTRMI_removerequest(request->sndrequesthandle);
             return;
         }
@@ -156,7 +155,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseheader);
 int SNDSTRMI_parseheader(int handle, void* chunk)
 {
     SNDSTREAMCHANNEL* stream = sndss[handle];
-    SNDSTREAMREQUEST* request = &stream->Unknown00[stream->Unknown17];
+    SNDSTREAMREQUEST* request = &stream->prequests[stream->parsingrequest];
     SNDSAMPLEDESC desc;
     SNDUSERDATACBINFO info;
     int i = 0;
@@ -167,7 +166,7 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
     request->totalframes = desc.totalframes;
     request->continuation = 0;
     while (stream->newsa.puserdata[i] != 0) {
-        info.type = 3;
+        info.type = USERDATA_STREAM;
         info.pdata = stream->newsa.puserdata[i];
         info.size = stream->newsa.userdatasize[i];
         info.sndstrmrequest = request->sndrequesthandle;
@@ -182,33 +181,33 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
     if (memcmp(&stream->cursf, &stream->newsf, sizeof(SNDSAMPLEFORMAT)) != 0 ||
         memcmp(&stream->cursa, &stream->newsa, sizeof(SNDSAMPLEATTR)) != 0 || stream->newsa.ptsdata[0] != 0) {
         if (stream->cursf.samplerate != 0) {
-            stream->state = 2;
+            stream->state = STREAMSTATE_RESTART;
             return 0;
         }
         stream->cursf = stream->newsf;
         stream->cursa = stream->newsa;
         stream->newsa.ptsdata[0] = 0;
     }
-    if (stream->state != 1) {
+    if (stream->state != STREAMSTATE_PLAYING) {
         SNDSTRMI_startstream(stream);
-        stream->state = 1;
+        stream->state = STREAMSTATE_PLAYING;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/sst", func_002D1E30);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsecount);
 #ifdef SKIP_ASM
-void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk)
+// The count chunk: how many data chunks the request has.
+void SNDSTRMI_parsecount(SNDSTREAMCHANNEL* stream, void* chunk)
 {
     STREAM_release(stream->streamhandle, chunk);
-    stream->Unknown00[stream->Unknown17].Unknown24 = static_cast<int*>(chunk)[2];
+    stream->prequests[stream->parsingrequest].totalchunks = static_cast<int*>(chunk)[2];
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 89.4%, see doc/problematic_functions.md
 // Submits a data chunk to the packet player. The chunk has its length in frames, each channel's offset, then the
 // samples.
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
@@ -228,37 +227,38 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     for (i = 0; i < channels; i++) {
         packet.psamples[i] = samples + *offsets++;
     }
-    request = &stream->Unknown00[stream->Unknown17];
+    request = &stream->prequests[stream->parsingrequest];
     if (static_cast<int>(packet.numframes) == 0) {
-        request->Unknown20++;
+        request->numchunks++;
         STREAM_release(stream->streamhandle, chunk);
         return;
     }
     // For SNDSTRMI_releasecallback: the word before the samples points at the chunk, and the chunk has the handle.
     static_cast<void**>(packet.psamples[0])[-1] = chunk;
     words[0] = request->sndrequesthandle;
-    if (request->continuation == 0 && stream->cursf.samplerep == 0xF &&
+    if (request->continuation == 0 && stream->cursf.samplerep == SAMPLEREP_MPEG &&
         static_cast<int>(packet.numframes) % 1152 == 0) {
-        packet.numframes -= 481;
+        packet.numframes -= 481; // whole MPEG frames at a request's start: the decoder's delay goes off
         request->totalframes -= 481;
     }
     request->outstandingframes += packet.numframes;
-    request->Unknown20++;
+    request->numchunks++;
     packet.continuation = request->continuation;
-    request->Unknown0C = SNDPKTPLAY_submit(stream->packetinstancehandle, &packet);
+    request->lastpacket = SNDPKTPLAY_submit(stream->packetinstancehandle, &packet);
     request->continuation = 1;
-    if (request->Unknown08 < 0) {
-        request->Unknown08 = request->Unknown0C;
+    if (request->firstpacket < 0) {
+        request->firstpacket = request->lastpacket;
     }
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/sst", func_002D2090);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseend);
 #ifdef SKIP_ASM
-void func_002D2090(SNDSTREAMCHANNEL* stream, void* chunk)
+// The end chunk: the next chunk is the next request's.
+void SNDSTRMI_parseend(SNDSTREAMCHANNEL* stream, void* chunk)
 {
     STREAM_release(stream->streamhandle, chunk);
-    stream->Unknown17++;
+    stream->parsingrequest++;
 }
 #endif
 
@@ -270,15 +270,15 @@ int SNDSTRMI_parsechunk(int handle, void* chunk)
     SNDSTREAMCHANNEL* stream = sndss[handle];
     int type = *static_cast<int*>(chunk);
 
-    if (type == 0x6C444353) { // "SCDl", data
+    if (type == CHUNK_DATA) {
         SNDSTRMI_parsedata(stream, chunk);
-    } else if (type == 0x6C484353) { // "SCHl", a header
+    } else if (type == CHUNK_HEADER) {
         SNDSTRMI_parseheader(handle, chunk);
         return 0;
-    } else if (type == 0x6C454353) { // "SCEl", the end
-        func_002D2090(stream, chunk);
-    } else if (type == 0x6C434353) { // "SCCl"
-        func_002D1E30(stream, chunk);
+    } else if (type == CHUNK_END) {
+        SNDSTRMI_parseend(stream, chunk);
+    } else if (type == CHUNK_COUNT) {
+        SNDSTRMI_parsecount(stream, chunk);
     } else {
         STREAM_release(stream->streamhandle, chunk);
     }
@@ -288,17 +288,16 @@ int SNDSTRMI_parsechunk(int handle, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_isheld);
 #ifdef SKIP_ASM
-// 81.3%, see doc/problematic_functions.md
 // Whether the request being parsed has to wait: until its hold time is buffered, or the file stream has nothing to add.
 int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
 {
     SNDSTREAMREQUEST* request;
     unsigned int bytes;
 
-    if (stream->Unknown17 >= stream->Unknown15) {
+    if (stream->parsingrequest >= stream->maxrequests) {
         return 0;
     }
-    request = &stream->Unknown00[stream->Unknown17];
+    request = &stream->prequests[stream->parsingrequest];
     if (request->avgdatarate == 0) {
         return 0;
     }
@@ -309,14 +308,14 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
         return 0;
     }
     bytes = STREAM_gettable(stream->streamhandle);
-    if (bytes > 4000000) {
-        bytes = 4000000;
+    if (bytes > STREAM_MAXTIMEDBYTES) {
+        bytes = STREAM_MAXTIMEDBYTES;
     }
     if (bytes * 1000 / request->avgdatarate >= static_cast<unsigned int>(request->holdtime)) {
         request->holdtime = 0;
         return 0;
     }
-    if (STREAM_state(stream->streamhandle) == 2) {
+    if (STREAM_state(stream->streamhandle) == STREAM_FULL) {
         request->holdtime = 0;
         return 0;
     }
@@ -338,10 +337,10 @@ void SNDSTRMI_service(void)
         int space;
         int more;
 
-        if (stream == 0 || stream->Unknown16 == 0) {
+        if (stream == 0 || stream->numrequests == 0) {
             continue;
         }
-        if (stream->state == 2) {
+        if (stream->state == STREAMSTATE_RESTART) {
             if (SNDPKTPLAY_framesoutstanding(stream->packetinstancehandle) > 0) {
                 continue;
             }
@@ -354,7 +353,7 @@ void SNDSTRMI_service(void)
         if (SNDSTRMI_isheld(stream)) {
             continue;
         }
-        if (stream->state == 1) {
+        if (stream->state == STREAMSTATE_PLAYING) {
             space = SNDPKTPLAY_submitspace(stream->packetinstancehandle);
             if (space == 0) {
                 continue;
@@ -394,7 +393,6 @@ int SNDSTRMI_numcreated(void)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 #ifdef SKIP_ASM
-// 83.4%, see doc/problematic_functions.md
 // Creates a stream in a buffer that holds the stream, its requests, the packet player and, unless it reads from a file
 // stream's tap, a file stream of its own. Returns its handle; negative when that fails.
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size, int tap, int fromtap)
@@ -410,13 +408,13 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
         }
     }
     if (i >= sndgs.sso.set.maxstreams) {
-        return -9;
+        return SNDERR_NONEFREE;
     }
     stream = static_cast<SNDSTREAMCHANNEL*>(buffer);
     memset(stream, 0, sizeof(SNDSTREAMCHANNEL));
     buffer = stream + 1;
     size -= sizeof(SNDSTREAMCHANNEL);
-    stream->Unknown00 = static_cast<SNDSTREAMREQUEST*>(buffer);
+    stream->prequests = static_cast<SNDSTREAMREQUEST*>(buffer);
     buffer = static_cast<char*>(buffer) + requests * sizeof(SNDSTREAMREQUEST);
     size -= requests * sizeof(SNDSTREAMREQUEST);
     packetsize = SNDPKTPLAY_overhead(packets);
@@ -434,12 +432,12 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
     } else {
         stream->streamhandle = STREAM_create(requests + 2, 1, 1, buffer, size);
         stream->fromtap = 0;
-        // Retail passes the file stream's handle here, not the sound stream's as SSX 3 does.
+        // EA's mistake: this takes the sound stream's handle, i, not the file stream's.
         SNDSTRM_setgreedylevel(stream->streamhandle, STREAM_buffersize(stream->streamhandle) / 3);
     }
     stream->lastsndrequesthandle = 0;
     stream->shandle = -1;
-    stream->Unknown15 = requests;
+    stream->maxrequests = requests;
     stream->po = *opts;
     if (SNDSTRMI_numcreated() == 0) {
         iSNDserveraddclient(SNDSTRMI_service);
@@ -454,7 +452,7 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_queue);
 #ifdef SKIP_ASM
-// Queues a file (type 0), a block of memory (1) or a file stream's request (2, its id in offset) on a stream. Returns
+// Queues a file, a block of memory or a file stream's request (its id is in offset) on a stream. Returns
 // the request's handle; negative when that fails.
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type)
 {
@@ -462,21 +460,21 @@ int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int t
     SNDSTREAMREQUEST* request;
 
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
-    if (stream->Unknown16 >= stream->Unknown15) {
-        return -13;
+    if (stream->numrequests >= stream->maxrequests) {
+        return SNDERR_QUEUEFULL;
     }
-    if (type == 0) {
-        offset = STREAM_queuefile(stream->streamhandle, name, offset, 0x6C454353); // up to the "SCEl" chunk
-    } else if (type == 1) {
-        offset = STREAM_queuemem(stream->streamhandle, const_cast<char*>(name), 0, 0x6C454353);
+    if (type == STREAMSOURCE_FILE) {
+        offset = STREAM_queuefile(stream->streamhandle, name, offset, CHUNK_END);
+    } else if (type == STREAMSOURCE_MEM) {
+        offset = STREAM_queuemem(stream->streamhandle, const_cast<char*>(name), 0, CHUNK_END);
     }
     if (offset == 0) {
         return -1;
     }
     SNDSYS_entercritical();
-    request = &stream->Unknown00[stream->Unknown16];
+    request = &stream->prequests[stream->numrequests];
     request->streamrequestid = offset;
     stream->lastsndrequesthandle += 0x100;
     if (stream->lastsndrequesthandle < 0) {
@@ -484,14 +482,14 @@ int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int t
     }
     request->sndrequesthandle = stream->lastsndrequesthandle | handle;
     request->holdtime = holdtime;
-    stream->Unknown16++;
+    stream->numrequests++;
     request->avgdatarate = 0;
-    request->Unknown08 = -1;
-    request->Unknown0C = -1;
+    request->firstpacket = -1;
+    request->lastpacket = -1;
     request->currentframe = 0;
     request->outstandingframes = 0;
-    request->Unknown20 = 0;
-    request->Unknown24 = 0;
+    request->numchunks = 0;
+    request->totalchunks = 0;
     SNDSYS_leavecritical();
     return request->sndrequesthandle;
 }
@@ -514,7 +512,7 @@ int SNDSTRM_destroy(int handle)
     int fromtap;
 
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     SNDSTRM_purge(handle);
     if (SNDSTRMI_numcreated() == 1) {
@@ -536,7 +534,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRM_queuefile);
 #ifdef SKIP_ASM
 int SNDSTRM_queuefile(int handle, int holdtime, const char* name, int offset)
 {
-    return SNDSTRMI_queue(handle, holdtime, name, offset, 0);
+    return SNDSTRMI_queue(handle, holdtime, name, offset, STREAMSOURCE_FILE);
 }
 #endif
 
@@ -552,7 +550,7 @@ int SNDSTRM_purge(int handle)
     stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         SNDSYS_leavecritical();
-        return -8;
+        return SNDERR_BADPARAM;
     }
     if (stream->shandle >= 0) {
         SNDPKTPLAY_stop(stream->packetinstancehandle);
@@ -566,9 +564,9 @@ int SNDSTRM_purge(int handle)
             SNDMEMI_free(stream->newsa.ptsdata[i]);
         }
     }
-    stream->Unknown16 = 0;
-    stream->Unknown17 = 0;
-    stream->state = 0;
+    stream->numrequests = 0;
+    stream->parsingrequest = 0;
+    stream->state = STREAMSTATE_IDLE;
     *reinterpret_cast<int*>(&stream->cursf) = 0;
     *reinterpret_cast<int*>(&stream->newsf) = 0;
     memset(&stream->cursa, 0, sizeof(SNDSAMPLEATTR));

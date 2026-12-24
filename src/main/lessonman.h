@@ -1,9 +1,7 @@
 #ifndef MAIN_LESSONMAN_H
 #define MAIN_LESSONMAN_H
 
-// The trick lesson system (RTTI names): cLessonMan, which runs a state machine, and its state handlers. This
-// is the header of the unit `main/lessonman` (the file's real name is unknown; SSX 3 has no lessons).
-// Inline functions have out-of-line copies in that unit (#pragma implementation in the .cpp).
+// The trick lessons (RTTI names): cLessonMan, which runs a state machine, and its state handlers. SSX 3 has no lessons.
 #include "ai/trickname.h"
 #include "bx/bxobjnode.h"
 #include "input/input.h"
@@ -23,34 +21,71 @@ struct tLessonControls {
 
 union tComputerInput;
 
-// Descriptive name: the tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
-struct tLessonTrick {
+// Descriptive name: one frame of a recorded trick.
+struct tLessonFrame {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04; // a bit for each entry of the last 14 of cInput::Buttons
-    /* 0x08 */ int Unknown08; // a bit for each entry of the first 26 of cInput::Buttons
+    /* 0x04 */ int Actions; // a bit for each control from kIS_Antic on
+    /* 0x08 */ int Grabs; // a bit for each grab, from kIS_CanadianBacon on
     /* 0x0C */ tPadDeviceState Pose;
 };
 
-class cLessonTrickList {
+// Descriptive name: how a trick is done, frame by frame: the lesson plays it back to show the trick.
+class cLessonRecording {
 public:
-    /* 0x00 */ int Current;
+    /* 0x00 */ int Current; // the present frame
     /* 0x04 */ int Total;
     /* 0x08 */ char Unknown08[0x10];
-    /* 0x18 */ tLessonTrick Tricks[7200]; // Total of them are used
+    /* 0x18 */ tLessonFrame Frames[7200]; // Total of them are used
 };
 
-// A picture of the pad drawing: where it goes and the buttons it stands for (table kPadPictures, 14 entries).
-// Descriptive name: A picture of the pad drawing and the buttons it stands for.
+// Descriptive name: a picture of a button on the drawing of the controller, shown while the button is held.
 struct tPadPicture {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;
     /* 0x8 */ int Picture; // descriptive name
     /* 0xC */ int Buttons;
 };
-// Descriptive name: The pictures of the pad drawing and the buttons they stand for.
-extern tPadPicture kPadPictures[14];
+enum { NUM_PAD_PICTURES = 14 };
+// Descriptive name.
+extern tPadPicture kPadPictures[NUM_PAD_PICTURES];
 
-// The lesson states (cLessonManState::State), numbered after the handler each one selects (changeState).
+// Descriptive names: the trick book's size.
+enum {
+    kNumLessonPages = 6,
+    kPicturesPerPage = 5, // shown at once
+};
+
+// Descriptive names: what the menu before a lesson asks for (cLessonMan::MenuLevel).
+enum {
+    kLessonMenu_Page = 0,
+    kLessonMenu_Trick = 1,
+    kLessonMenu_Action = 2,
+};
+
+// Descriptive names: the choices of the lesson's menus: what to do with a trick, after it was shown, and after the
+// player tried it.
+enum {
+    kWaitChoice_Preview = 0,
+    kWaitChoice_Perform = 1,
+    kWaitChoice_Practice = 2,
+    kWaitChoice_Quit = 3,
+    kWaitChoice_Num = 4,
+};
+enum {
+    kPreviewChoice_NewTrick = 0,
+    kPreviewChoice_Perform = 1,
+    kPreviewChoice_Again = 2,
+    kPreviewChoice_Quit = 3,
+    kPreviewChoice_Num = 4,
+};
+enum {
+    kEndChoice_NewTrick = 0,
+    kEndChoice_Again = 1,
+    kEndChoice_Quit = 2,
+    kEndChoice_Num = 3,
+};
+
+// The lesson states (cLessonManState::State), named after the handler each one selects.
 enum tLessonState {
     kLessonStateNull = 0,
     kLessonStateInit = 1,
@@ -63,11 +98,10 @@ enum tLessonState {
     kLessonStatePractice = 8,
     kLessonStatePracticeEnd = 9,
     kLessonStateEnd = 10,
-    kLessonStateBase = 11 // selects ExitHandler
+    kLessonStateExit = 11
 };
 
-// The base of the lesson state handlers: the same three-slot interface as the AI's cAIStateHandler, called
-// with the lesson manager. Slot 1's default is an empty function (0x14F348).
+// What the lesson does when it comes into a state, in each frame and when it leaves the state.
 class cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man) = 0;
@@ -150,8 +184,7 @@ public:
     virtual void OnUpdate(cLessonMan& man);
 };
 
-// The state of the lesson manager (RTTI base of cLessonMan; 0xC into it). The handlers are cLessonMan's own: its
-// constructor sets its vtable pointer before theirs. Whether PreviousState belongs here isn't known.
+// The state of the lesson manager. Whether PreviousState belongs here isn't known.
 class cLessonManState {
 public:
     /* 0x0C */ int State; // a tLessonState
@@ -159,8 +192,7 @@ public:
     /* 0x14 */ int PreviousState;
 };
 
-// The lesson manager: a node that runs the lesson's state handlers. The vtable pointer is at 8 (cBxObjNode's);
-// it adds four virtuals to cBxObjNode's nine. Size 0x540 or more.
+// The lesson manager: a node that runs the lesson's state handlers.
 class cLessonMan : public cBxObjNode, private cLessonManState {
 public:
     cLessonMan(cAsyncBdrLoad* loader, int bucket);
@@ -173,7 +205,7 @@ public:
     // Descriptive name: moves the menu's choice by the buttons pressed, and returns them.
     int updateMenu();
     // Descriptive name: draws the menu under the overlay, unless the overlay asks a question of its own.
-    void drawMenu(int arg);
+    void drawMenu(int animate);
     // Descriptive name: clears the course's scripts and effects and puts the rider back.
     void clearWorld();
     // Descriptive name: puts the player back on the start of his path.
@@ -193,19 +225,19 @@ public:
     // Descriptive name: asks for a state at the next update.
     void setNextState(int state);
     // Descriptive name: draws the keys of the trick at a place.
-    void drawTrick(float arg0, float arg1);
+    void drawTrick(float x, float y);
     // Descriptive name: goes to a state now, with its handler.
     void changeState(int state);
     // Descriptive name: draws the controller and the input of the trick.
     void drawController();
-    // A member, as it reads State, which is in a private base.
     // Descriptive name: draws the lesson's part of an overlay.
     void drawOverlay(cScreenOverlay* overlay);
     // Descriptive name: notes that the lesson's trick was done.
     void markTrickDone();
     // Descriptive name: called when another trick than the lesson's was done; does nothing.
     void onWrongTrick();
-    void func_0014D928(int arg); // empty
+    // Descriptive name: called at the path events of type 0x10; does nothing.
+    void onEvent(int arg);
     // Descriptive name: notes that the rider crossed the finish line.
     void onFinishLine();
     // Descriptive name: sets the choices for the end of the preview.
@@ -217,12 +249,12 @@ public:
     // Descriptive name: the text with a number, in the game's language.
     const unsigned short* getText(int id);
 
-    // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68, the last one first.
     // Descriptive name: whether the lesson's trick was done.
-    int isTrickDone() { return Unknown64; }
+    int isTrickDone() { return TrickDone; }
     // Descriptive name: the number of the lesson's trick.
-    int getSelectedTrick() { return Unknown4E8; }
-    bool func_0014EF38()
+    int getSelectedTrick() { return Trick; }
+    // Descriptive name: whether the player is not on the course: neither previewing, performing nor practising.
+    bool isOffCourse()
     {
         return State != kLessonStatePreview && State != kLessonStatePerform && State != kLessonStatePractice;
     }
@@ -232,8 +264,9 @@ public:
     bool isPerforming() { return State == kLessonStatePerform; }
     int func_0014EF10() { return 0; }
     // Descriptive name: whether the trick book shows its last page.
-    bool isOnLastPage() { return Unknown50C == 5; }
+    bool isOnLastPage() { return Page == kNumLessonPages - 1; }
 
+    // Descriptive names.
     /* 0x018 */ cLessonInitHandler InitHandler;
     /* 0x01C */ cLessonIntroHandler IntroHandler;
     /* 0x024 */ cLessonStartHandler StartHandler;
@@ -248,37 +281,36 @@ public:
     /* 0x048 */ cLessonStateHandler* CurrentHandler;
     /* 0x04C */ cLessonStateHandler* PreviousHandler;
     /* 0x050 */ int Ticks; // updates since the last state change
-    /* 0x054 */ int Unknown54; // a flag
+    /* 0x054 */ int Finished; // the finish line was crossed, or the recording is over
     /* 0x058 */ int Selected; // the menu choice (index into Choices)
     /* 0x05C */ int NumChoices;
-    /* 0x060 */ int Unknown60;
-    /* 0x064 */ int Unknown64; // a flag
+    /* 0x060 */ int SavedChoice; // the last choice on the level kLessonMenu_Action
+    /* 0x064 */ int TrickDone; // the lesson's trick, or in practice any
     /* 0x068 */ const unsigned short* Choices[7]; // strings of the menu
-    /* 0x084 */ bool Unknown84[7];
-    /* 0x0A0 */ float UnknownA0;
-    /* 0x0A4 */ float UnknownA4;
-    /* 0x0A8 */ cUnknown23BB70* UnknownA8;
-    /* 0x0AC */ int UnknownAC;
-    /* 0x0B0 */ int UnknownB0;
-    /* 0x0B4 */ int UnknownB4;
-    /* 0x0B8 */ int UnknownB8;
+    /* 0x084 */ bool ChoiceAllowed[7]; // a choice that isn't is grey
+    /* 0x0A0 */ float ControllerX; // where the controller is drawn
+    /* 0x0A4 */ float ControllerY;
+    /* 0x0A8 */ cUnknown23BB70* InputFile; // the archive with the recordings
+    /* 0x0AC */ int NoTrickText; // the text for a practice without a trick
+    /* 0x0B0 */ int MenuLevel; // kLessonMenu_Page to kLessonMenu_Action
+    /* 0x0B4 */ int ChosenPicture; // 0 to 4, among those shown
+    /* 0x0B8 */ int FirstPicture; // the first trick whose picture is shown
     /* 0x0BC */ tPadDeviceState Pose;
     /* 0x0DC */ tLessonControls Controls;
     /* 0x2A4 */ tLessonControls PreviewControls;
-    /* 0x46C */ cLessonTrickList* TrickList;
-    /* 0x470 */ int Unknown470[30]; // the textures of the trick pictures
-    /* 0x4E8 */ int Unknown4E8;
+    /* 0x46C */ cLessonRecording* Recording;
+    /* 0x470 */ int TrickTextures[kNumLessonPages * kPicturesPerPage];
+    /* 0x4E8 */ int Trick; // the chosen trick
     /* 0x4EC */ char Unknown4EC[0xC];
     /* 0x4F8 */ int Unknown4F8;
     /* 0x4FC */ char Unknown4FC[0x10];
-    /* 0x50C */ int Unknown50C;
-    /* 0x510 */ tRiderId Unknown510; // the rider the lesson is for
+    /* 0x50C */ int Page; // the chosen page of the trick book
+    /* 0x510 */ tRiderId Rider; // the rider the lesson is for
     /* 0x514 */ cGameTrickInfo TrickInfo;
-    /* 0x53C */ float Unknown53C;
+    /* 0x53C */ float BackdropHeight;
 };
 
-// Unnamed functions of the game's own code the lesson system calls.
-// Descriptive name: keeps the view dark for ten frames.
-void startBlack();
+// Descriptive name: keeps the last picture on the screen for ten frames.
+void holdPicture();
 
 #endif /* MAIN_LESSONMAN_H */

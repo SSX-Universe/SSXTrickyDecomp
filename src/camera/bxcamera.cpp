@@ -2,7 +2,7 @@
 #include "bx/core/hashname.h"
 
 #ifdef SKIP_ASM
-// Retail's order: the type names at the end of .rodata and the inline functions at the end of .text stand in the reverse of it.
+// The order of the headers matters, see doc/data_sections.md.
 #include "math/matrix.h"
 #include "camera/camera.h"
 #include "util/courseresolve.h"
@@ -35,31 +35,29 @@
 #include "ui/overlaycolours.h"
 
 // Descriptive name: For each rider, the suffix of its own animations' names, or none.
-extern const char* kRiderAnimSuffix[]; // for each rider number, the suffix of the names of its own animations, or none
-// The jolt updateFade adds to the view (descriptive names in the comments).
-// Descriptive name: how many frames the view stays black.
-extern int gBlackFrames;
+extern const char* kRiderAnimSuffix[];
+// Descriptive name: how many frames the last picture stays on the screen.
+extern int gHoldFrames;
 // Descriptive name: whether the view's fade runs.
 extern bool gFadeRunning;
 // Descriptive name: how long the view's fade has run.
 extern float gFadeTime;
 extern float D_00336600;
 
-// Descriptive name: finds the riders in the first two places, and those before and after the first in the list.
-void findLeaders(int* first, int* second, int* before, int* after);
+// Descriptive name: finds the riders of the two players, and those before and after player 1 in the list.
+void findSceneRiders(int* player1, int* player2, int* beforePlayer1, int* afterPlayer1);
 
-// Descriptive name: t3Vector's operator/, which retail has in line here (and copies of from other files, 0x173160).
+// Descriptive name: t3Vector's operator/, in line.
 static inline t3Vector divided(const t3Vector& v, float scale)
 {
     float inverse = 1.0f / scale;
     return t3Vector(v.Vector.X * inverse, v.Vector.Y * inverse, v.Vector.Z * inverse);
 }
 
-// Descriptive name. An inline function, as update reads the member again for its second comparison.
-static inline eControlState riderUnknown428(const cBoarder* boarder) { return boarder->ControlState; }
+// Descriptive name. The match needs it.
+static inline eControlState getControlState(const cBoarder* boarder) { return boarder->ControlState; }
 
-// Descriptive name: the point that is amount of the way from a to b. An inline function: with the sum written in place
-// in moveView, GCC keeps its result in registers, where retail reads it back.
+// Descriptive name: the point that is amount of the way from a to b. The match needs it.
 static inline t3Vector mixed(const t3Vector& a, const t3Vector& b, float amount)
 {
     return (1.0f - amount) * a + amount * b;
@@ -75,12 +73,11 @@ cBxCamera gManualCamera;
 
 INCLUDE_ASM("camera/bxcamera", updatePosition__10tCamTarget);
 #ifdef SKIP_ASM
-// Takes the rider's position and speed; the target doesn't move by itself.
 void tCamTarget::updatePosition()
 {
     if (Boarder) {
         Position = getRow(Boarder->RiderMatrix, 3);
-        Speed = Boarder->Heading;
+        Heading = Boarder->Heading;
         Direction = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     }
 }
@@ -88,21 +85,21 @@ void tCamTarget::updatePosition()
 
 INCLUDE_ASM("camera/bxcamera", update__10tCamTargeti);
 #ifdef SKIP_ASM
-// Follows the rider: his position and speed, and the direction he goes in, smoothed unless restart is set.
+// The direction is smoothed unless restart is set.
 void tCamTarget::update(int restart)
 {
     if (Boarder) {
         if ((Direction.x() == 0.0f && Direction.y() == 0.0f) || ~Direction < 0.5f) {
             restart = 1;
         }
-        if (riderUnknown428(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == 5) {
+        if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == MS_Wipeout) {
             if (!restart) {
                 Direction = (0.99f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
                             asVector3(0.01f * Boarder->Velocity);
             } else {
                 Direction = Boarder->Velocity;
             }
-        } else if (riderUnknown428(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == 6) {
+        } else if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == MS_WipeoutRecover) {
             if (!restart) {
                 Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
                             asVector3(0.05f * Boarder->Velocity);
@@ -110,7 +107,7 @@ void tCamTarget::update(int restart)
                 Direction = Boarder->Velocity;
             }
         } else {
-            Speed = Boarder->Heading;
+            Heading = Boarder->Heading;
             if (restart) {
                 if (~Boarder->Velocity < 10.0f) {
                     Direction = Boarder->Forward;
@@ -137,7 +134,7 @@ INCLUDE_ASM("camera/bxcamera", __9cBxCamera);
 #ifdef SKIP_ASM
 cBxCamera::cBxCamera()
 {
-    gBlackFrames = 0;
+    gHoldFrames = 0;
     gFadeRunning = false;
     gFadeTime = 0.0f;
     D_00336600 = 0.0f;
@@ -147,7 +144,6 @@ cBxCamera::cBxCamera()
 
 INCLUDE_ASM("camera/bxcamera", setAtStart__9cBxCamera);
 #ifdef SKIP_ASM
-// Puts the view at the start of the course's first path.
 void cBxCamera::setAtStart()
 {
     Shot.Position = t4Vector(gPaths.getMainPath()->Start, 1.0f);
@@ -170,7 +166,7 @@ INCLUDE_ASM("camera/bxcamera", resetToDefault__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::resetToDefault()
 {
-    Unknown000 = 1;
+    View = 1;
     reset();
 }
 #endif
@@ -180,36 +176,36 @@ INCLUDE_ASM("camera/bxcamera", reset__9cBxCamera);
 void cBxCamera::reset()
 {
     applyView();
-    Unknown020 = 0.0f;
-    Unknown004 = 1;
-    Unknown008 = 1;
+    WipeoutAmount = 0.0f;
+    Restart = 1;
+    RestartTwice = 1;
     PreviousMode = 4;
-    Unknown00C = 0;
-    UnknownEA8 = 0;
-    UnknownEB0 = false;
-    Unknown018 = 0;
-    Unknown01C = 0;
-    Unknown034 = 0;
+    StillFrames = 0;
+    HasTargets = 0;
+    IgnoresRegions = false;
+    HasBlended = 0;
+    HasMoved = 0;
+    IsScripted = 0;
     Unknown038 = false;
-    Unknown03C = 0;
-    Unknown1E4 = 0;
-    Unknown210 = 0;
+    IsWaiting = 0;
+    IsOnPath = 0;
+    HasScene = 0;
     Unknown420 = false;
-    Unknown044 = false;
-    UnknownEB4 = 0;
-    Unknown048 = 0;
-    UnknownEAC = false;
+    WaitsForNarrator = false;
+    IsBlocked = 0;
+    NumCallers = 0;
+    LeansFully = false;
     Shot.Position.Vector.X = 0.0f;
     Shot.Position.Vector.Y = 0.0f;
     Shot.Position.Vector.Z = 0.0f;
     Shot.Yaw = 0.0f;
     Shot.Roll = 0.0f;
     Shot.Pitch = 0.0f;
-    Shot.Unknown18 = 1.5f;
-    Shot.Unknown4C = 0.0f;
-    Shot.Unknown50 = 0.0f;
+    Shot.FieldOfView = 1.5f;
+    Shot.PlaceYaw = 0.0f;
+    Shot.PlacePitch = 0.0f;
     WantedShot = Shot;
-    Unknown4DC = Shot.Position;
+    SmoothPosition = Shot.Position;
 }
 #endif
 
@@ -231,12 +227,11 @@ const tCamShot* cBxCamera::getShot() { return &Shot; }
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the target of a rider's character, from 14 on, is that rider. Inlined in retail: with the loop written
-// in place in setRider and a break, the function falls to 67.8%.
+// Descriptive name: the target of a rider's character, from 14 on, is that rider. The match needs it.
 static inline void setCharacterTarget(cBxCamera* camera, int index)
 {
-    for (int i = 14; i < 26; i++) {
-        if (cAppMan::TheAppMan->Game->getRider(index)->Entry->Rider == i - 14) {
+    for (int i = kCamActor_FirstCharacter; i < NUM_CAMERA_TARGETS; i++) {
+        if (cAppMan::TheAppMan->Game->getRider(index)->Entry->Rider == i - kCamActor_FirstCharacter) {
             camera->Targets[i].Boarder = cAppMan::TheAppMan->Game->getRider(index);
             return;
         }
@@ -246,7 +241,7 @@ static inline void setCharacterTarget(cBxCamera* camera, int index)
 
 INCLUDE_ASM("camera/bxcamera", setRider__9cBxCameraP8cBoarder);
 #ifdef SKIP_ASM
-// Sets the targets up for a rider: himself first, the others after him, then the ones before and after him in the
+// Sets the targets up for a rider: themselves first, the others after them, then the ones before and after them in the
 // list of riders, and at 14 the place of each rider's character.
 void cBxCamera::setRider(cBoarder* rider)
 {
@@ -254,21 +249,21 @@ void cBxCamera::setRider(cBoarder* rider)
         gReplayCamera.setRider(rider);
     }
     Targets[0].Boarder = rider;
-    for (int j = 14; j < 26; j++) {
+    for (int j = kCamActor_FirstCharacter; j < NUM_CAMERA_TARGETS; j++) {
         Targets[j].Boarder = 0;
     }
-    Targets[11].Boarder = 0;
-    Targets[12].Boarder = 0;
+    Targets[kCamActor_BeforePlayer1].Boarder = 0;
+    Targets[kCamActor_AfterPlayer1].Boarder = 0;
     int next = 1;
     for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (cAppMan::TheAppMan->Game->getRider(i) != Targets[0].Boarder) {
             Targets[next++].Boarder = cAppMan::TheAppMan->Game->getRider(i);
         } else {
             if (i > 0) {
-                Targets[11].Boarder = cAppMan::TheAppMan->Game->getRider(i - 1);
+                Targets[kCamActor_BeforePlayer1].Boarder = cAppMan::TheAppMan->Game->getRider(i - 1);
             }
             if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1) {
-                Targets[12].Boarder = cAppMan::TheAppMan->Game->getRider(i + 1);
+                Targets[kCamActor_AfterPlayer1].Boarder = cAppMan::TheAppMan->Game->getRider(i + 1);
             }
         }
         setCharacterTarget(this, i);
@@ -304,14 +299,14 @@ INCLUDE_ASM("camera/bxcamera", changeView__9cBxCamerai);
 void cBxCamera::changeView(int back)
 {
     if (back) {
-        Unknown000--;
-        if (Unknown000 < 0) {
-            Unknown000 = 3;
+        View--;
+        if (View < 0) {
+            View = 3;
         }
     } else {
-        Unknown000++;
-        if (Unknown000 >= 4) {
-            Unknown000 = 0;
+        View++;
+        if (View >= 4) {
+            View = 0;
         }
     }
     applyView();
@@ -322,17 +317,16 @@ INCLUDE_ASM("camera/bxcamera", setView__9cBxCamerai);
 #ifdef SKIP_ASM
 void cBxCamera::setView(int value)
 {
-    Unknown000 = value;
+    View = value;
     applyView();
 }
 #endif
 
 INCLUDE_ASM("camera/bxcamera", applyView__9cBxCamera);
 #ifdef SKIP_ASM
-// Goes to the mode the player chose.
 void cBxCamera::applyView()
 {
-    switch (Unknown000) {
+    switch (View) {
     case kCameraView_Board:
         Mode = kCameraMode_Board;
         stopScript(1);
@@ -354,13 +348,12 @@ void cBxCamera::applyView()
         stopScript(1);
         break;
     }
-    Unknown004 = 1;
+    Restart = 1;
 }
 #endif
 
 INCLUDE_ASM("camera/bxcamera", getTargetRider__9cBxCamerai);
 #ifdef SKIP_ASM
-// The index of a target's rider.
 int cBxCamera::getTargetRider(int target)
 {
     const tCamTarget& entry = Targets[target]; // looked up once, before the search: the match needs it
@@ -383,12 +376,12 @@ INCLUDE_ASM("camera/bxcamera", updateTargets__9cBxCamera);
 void cBxCamera::updateTargets()
 {
     int i;
-    for (i = 0; i < 26; i++) {
-        Unknown828[i] = Targets[i];
+    for (i = 0; i < NUM_CAMERA_TARGETS; i++) {
+        LastTargets[i] = Targets[i];
     }
-    UnknownEA8 = 1;
+    HasTargets = 1;
     for (i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
-        Targets[i].update(Unknown004);
+        Targets[i].update(Restart);
     }
     if (Targets[0].Boarder) {
         Targets[8].Boarder = Targets[0].Boarder;
@@ -397,9 +390,9 @@ void cBxCamera::updateTargets()
     for (i = 0; i < 16; i++) {
         Targets[10 + i].updatePosition();
     }
-    if (Unknown00C < 3) {
-        for (i = 0; i < 26; i++) {
-            UnknownB68[i] = Targets[i];
+    if (StillFrames < 3) {
+        for (i = 0; i < NUM_CAMERA_TARGETS; i++) {
+            ViewTargets[i] = Targets[i];
         }
     }
 }
@@ -407,7 +400,6 @@ void cBxCamera::updateTargets()
 
 INCLUDE_ASM("camera/bxcamera", angleDifference__Fff);
 #ifdef SKIP_ASM
-// The difference of two angles, in [-pi, pi).
 // Descriptive name: the difference of two angles, within half a turn.
 float angleDifference(float angle, float centre) { return minradian(angle - centre); }
 #endif
@@ -417,85 +409,83 @@ INCLUDE_ASM("camera/bxcamera", moveView__9cBxCamera);
 // Moves the view (Shot) towards where the camera wants it (WantedShot), or puts it there.
 void cBxCamera::moveView()
 {
-    Unknown01C = 1;
+    HasMoved = 1;
     t3Vector target = WantedShot.Position;
-    if (Unknown00C < 3) {
-        Shot.Unknown34 = CAMSHOTVALUE_0;
+    if (StillFrames < 3) {
+        Shot.Unknown34 = CAMSHOT_UNSET;
     }
-    if (!Unknown004 && !WantedShot.Unknown54) {
-        if (!Unknown018 || (WantedShot.Unknown38 && WantedShot.Unknown3C > 0)) {
-            Unknown4DC = mixed(Unknown4DC, WantedShot.Position, 0.2f);
-            target = Unknown4DC;
+    if (!Restart && !WantedShot.Restart) {
+        if (!HasBlended || (WantedShot.Unknown38 && WantedShot.Unknown3C > 0)) {
+            SmoothPosition = mixed(SmoothPosition, WantedShot.Position, 0.2f);
+            target = SmoothPosition;
         } else {
-            Unknown4DC = WantedShot.Position;
+            SmoothPosition = WantedShot.Position;
         }
-        // How long the position takes, as `frames` is for the angles. A local because retail divides 1.0 by it at run time
-        // (div.s at 0x001743E4); the compiler folds a literal.
+        // How long the position takes, as frames is for the angles. The match needs the name.
         float positionFrames = 1.0f;
-        float frames = WantedShot.Unknown48;
-        if (frames < 50.0f && Unknown020 > 0.0f) {
-            frames = Unknown020 * 20.0f + 10.0f;
+        float frames = WantedShot.TurnFrames;
+        if (frames < 50.0f && WipeoutAmount > 0.0f) {
+            frames = WipeoutAmount * 20.0f + 10.0f;
         }
-        if (Unknown00C < 3) {
+        if (StillFrames < 3) {
             Shot.Position += divided(target - Shot.Position, positionFrames);
         }
-        if (WantedShot.Unknown30) {
-            if (Unknown020 > 0.0f) {
-                pushOffGround(&Shot.Position, &WantedShot.Unknown24, 50.0f);
+        if (WantedShot.HasTargetDirection) {
+            if (WipeoutAmount > 0.0f) {
+                pushOffGround(&Shot.Position, &WantedShot.TargetDirection, 50.0f);
             }
-            if (angleDifference(WantedShot.Yaw, WantedShot.Unknown4C) < 0.0f) {
+            if (angleDifference(WantedShot.Yaw, WantedShot.PlaceYaw) < 0.0f) {
                 WantedShot.Yaw = angleDifference(WantedShot.Yaw + 3.1415927f, 0.0f);
                 WantedShot.Pitch = angleDifference(3.1415927f, WantedShot.Pitch);
             }
         }
-        if (Unknown00C == 3) {
+        if (StillFrames == 3) {
             WantedShot = Shot;
         }
         Shot.Yaw += angleDifference(WantedShot.Yaw, Shot.Yaw) / frames;
         Shot.Pitch += angleDifference(WantedShot.Pitch, Shot.Pitch) / frames;
         Shot.Roll += angleDifference(WantedShot.Roll, Shot.Roll) / 25.0f;
-        Shot.Unknown18 += (WantedShot.Unknown18 - Shot.Unknown18) / frames;
+        Shot.FieldOfView += (WantedShot.FieldOfView - Shot.FieldOfView) / frames;
     } else {
-        WantedShot.Unknown54 = CAMSHOTVALUE_0;
-        if (WantedShot.Unknown30) {
-            if (angleDifference(WantedShot.Yaw, WantedShot.Unknown4C) < 0.0f) {
+        WantedShot.Restart = CAMSHOT_UNSET;
+        if (WantedShot.HasTargetDirection) {
+            if (angleDifference(WantedShot.Yaw, WantedShot.PlaceYaw) < 0.0f) {
                 WantedShot.Yaw = angleDifference(WantedShot.Yaw + 3.1415927f, 0.0f);
                 WantedShot.Pitch = angleDifference(3.1415927f, WantedShot.Pitch);
             }
         }
-        if (Unknown00C == 3) {
+        if (StillFrames == 3) {
             WantedShot = Shot;
         }
         Shot = WantedShot;
-        Unknown4DC = WantedShot.Position;
-        if (WantedShot.Unknown30 && Unknown020 > 0.0f) {
-            pushOffGround(&Shot.Position, &WantedShot.Unknown24, 50.0f);
+        SmoothPosition = WantedShot.Position;
+        if (WantedShot.HasTargetDirection && WipeoutAmount > 0.0f) {
+            pushOffGround(&Shot.Position, &WantedShot.TargetDirection, 50.0f);
         }
-        Unknown010 = 500.0f;
+        SinceLanding = 500.0f;
     }
-    if (!Unknown008) {
-        Unknown004 = 0;
+    if (!RestartTwice) {
+        Restart = 0;
     }
-    Unknown008 = 0;
-    Unknown018 = 0;
+    RestartTwice = 0;
+    HasBlended = 0;
 }
 #endif
 
 INCLUDE_ASM("camera/bxcamera", updateCamera__9cBxCameraPCc);
 #ifdef SKIP_ASM
-// Works out where a camera wants the view and moves the view.
 void cBxCamera::updateCamera(const char* name)
 {
     CamCamera camera(name);
-    if (!Unknown004) {
-        if (Unknown01C) {
+    if (!Restart) {
+        if (HasMoved) {
             return;
         }
         tCamShot before = WantedShot;
-        UnknownEB4 = camera.getPosition()->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
-        WantedShot.Position = before.Position + (WantedShot.Position - before.Position) * (1.0f - Unknown020);
+        IsBlocked = camera.getPosition()->placeShot(&WantedShot, ViewTargets, Restart, 0);
+        WantedShot.Position = before.Position + (WantedShot.Position - before.Position) * (1.0f - WipeoutAmount);
     } else {
-        camera.getPosition()->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
+        camera.getPosition()->placeShot(&WantedShot, ViewTargets, Restart, 0);
     }
     switch (Mode) {
     case kCameraMode_Board:
@@ -503,17 +493,17 @@ void cBxCamera::updateCamera(const char* name)
     case kCameraMode_ChaseNear:
     case kCameraMode_ChaseFar:
     case kCameraMode_ChaseOverHead:
-        // Retail reads Unknown210 here and does the same either way.
-        if (Unknown210) {
-            camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
+        // The same either way, as in the original.
+        if (HasScene) {
+            camera.getLook()->aimShot(&WantedShot, ViewTargets, Restart, &SinceLanding, LeansFully, 1,
                                                   0.0f);
         } else {
-            camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
+            camera.getLook()->aimShot(&WantedShot, ViewTargets, Restart, &SinceLanding, LeansFully, 1,
                                                   0.0f);
         }
         break;
     default:
-        camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
+        camera.getLook()->aimShot(&WantedShot, ViewTargets, Restart, &SinceLanding, LeansFully, 0, 0.0f);
         break;
     }
     moveView();
@@ -525,20 +515,20 @@ INCLUDE_ASM("camera/bxcamera", updateFade__9cBxCamera);
 void cBxCamera::updateFade()
 {
     if (gFadeRunning) {
-        Shot.Brightness = hermite(0.7f, 0.0f, 1.6f, 0.0f, gFadeTime / 0.6f);
-        if (Shot.Brightness > 0.99f) {
-            Shot.Brightness = 0.99f;
+        Shot.LastPicture = hermite(0.7f, 0.0f, 1.6f, 0.0f, gFadeTime / 0.6f);
+        if (Shot.LastPicture > 0.99f) {
+            Shot.LastPicture = 0.99f;
         }
         gFadeTime += 1.0f / 60.0f;
         if (gFadeTime >= 0.6f) {
             gFadeRunning = false;
         }
     } else {
-        Shot.Brightness = 0.0f;
+        Shot.LastPicture = 0.0f;
     }
-    if (gBlackFrames > 0) {
-        gBlackFrames--;
-        Shot.Brightness = 1.0f;
+    if (gHoldFrames > 0) {
+        gHoldFrames--;
+        Shot.LastPicture = 1.0f;
     }
 }
 #endif
@@ -552,16 +542,16 @@ void startFade()
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", startBlack__Fv);
+INCLUDE_ASM("camera/bxcamera", holdPicture__Fv);
 #ifdef SKIP_ASM
-void startBlack() { gBlackFrames = 10; }
+void holdPicture() { gHoldFrames = 10; }
 #endif
 
 INCLUDE_ASM("camera/bxcamera", finishShot__9cBxCameraR9CamCamera);
 #ifdef SKIP_ASM
 void cBxCamera::finishShot(CamCamera& camera)
 {
-    Shot.NearPlane = camera.Data->Unknown168;
+    Shot.NearPlane = camera.Data->NearPlane;
     updateFade();
 }
 #endif
@@ -570,7 +560,7 @@ INCLUDE_ASM("camera/bxcamera", useCameraIfFree__9cBxCameraPCc);
 #ifdef SKIP_ASM
 void cBxCamera::useCameraIfFree(const char* name)
 {
-    if (!Unknown034 && !Unknown1E4) {
+    if (!IsScripted && !IsOnPath) {
         useCamera(name);
     }
 }
@@ -582,26 +572,25 @@ void cBxCamera::useCamera(const char* name)
 {
     libc__strcpy_newlib_(Name, name);
     CamCamera camera(name);
-    if (camera.Data->Unknown170) {
-        Unknown00C++;
-        if (Unknown00C > 3) {
-            Unknown00C = 3;
+    if (camera.Data->StandsStill) {
+        StillFrames++;
+        if (StillFrames > 3) {
+            StillFrames = 3;
         }
     } else {
-        Unknown00C = 0;
+        StillFrames = 0;
     }
     updateCamera(name);
     finishShot(camera);
 }
 #endif
 
-// In retail's .data these come before the guards of blendCameras' statics.
 #include "camera/bxcamera.h"
 
 extern cBxCamera gManualCamera;
 // Descriptive name: points at gManualCamera.
 cBxCamera* gpManualCamera = &gManualCamera;
-int gBlackFrames = 0;
+int gHoldFrames = 0;
 bool gFadeRunning = false;
 float gFadeTime = 0.0f;
 float D_00336600 = 0.0f;
@@ -632,25 +621,25 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
     }
     float time = 0.0f;
     CamCamera firstCamera(from);
-    firstCamera.getPosition()->placeShot(&first, UnknownB68, Unknown004, &time);
-    firstCamera.getLook()->aimShot(&first, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, time);
+    firstCamera.getPosition()->placeShot(&first, ViewTargets, Restart, &time);
+    firstCamera.getLook()->aimShot(&first, ViewTargets, Restart, &SinceLanding, LeansFully, 0, time);
     CamCamera secondCamera(to);
-    secondCamera.getPosition()->placeShot(&second, UnknownB68, restart, &time);
-    secondCamera.getLook()->aimShot(&second, UnknownB68, restart, &Unknown010, UnknownEAC, 0, time);
+    secondCamera.getPosition()->placeShot(&second, ViewTargets, restart, &time);
+    secondCamera.getLook()->aimShot(&second, ViewTargets, restart, &SinceLanding, LeansFully, 0, time);
     if (amount >= 1.0f) {
         WantedShot = second;
-        WantedShot.Unknown30 = CAMSHOTVALUE_0;
+        WantedShot.HasTargetDirection = CAMSHOT_UNSET;
         moveView();
         finishShot(secondCamera);
-        Unknown018 = 1;
+        HasBlended = 1;
         return 1;
     }
     WantedShot.Position = (second.Position - first.Position) * amount + first.Position;
     WantedShot.Yaw = first.Yaw + angleDifference(second.Yaw, first.Yaw) * amount;
     WantedShot.Pitch = first.Pitch + angleDifference(second.Pitch, first.Pitch) * amount;
     WantedShot.Roll = first.Roll + angleDifference(second.Roll, first.Roll) * amount;
-    WantedShot.Unknown18 = first.Unknown18 + (second.Unknown18 - first.Unknown18) * amount;
-    WantedShot.Unknown30 = CAMSHOTVALUE_0;
+    WantedShot.FieldOfView = first.FieldOfView + (second.FieldOfView - first.FieldOfView) * amount;
+    WantedShot.HasTargetDirection = CAMSHOT_UNSET;
     moveView();
     finishShot(firstCamera);
     return 0;
@@ -689,18 +678,18 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
         (secondData->Values->Distance - firstData->Values->Distance) * amount;
 
     tCamShot shot;
-    data->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
-    look->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
+    data->placeShot(&WantedShot, ViewTargets, Restart, 0);
+    look->aimShot(&WantedShot, ViewTargets, Restart, &SinceLanding, LeansFully, 0, 0.0f);
     shot = WantedShot;
-    second.getLook()->aimShot(&shot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
+    second.getLook()->aimShot(&shot, ViewTargets, Restart, &SinceLanding, LeansFully, 0, 0.0f);
     WantedShot.Yaw += angleDifference(shot.Yaw, WantedShot.Yaw) * amount;
     WantedShot.Pitch += angleDifference(shot.Pitch, WantedShot.Pitch) * amount;
     WantedShot.Roll += angleDifference(shot.Roll, WantedShot.Roll) * amount;
-    WantedShot.Unknown18 += (shot.Unknown18 - WantedShot.Unknown18) * amount;
+    WantedShot.FieldOfView += (shot.FieldOfView - WantedShot.FieldOfView) * amount;
     moveView();
     finishShot(first);
     if (amount >= 1.0f) {
-        Unknown018 = 1;
+        HasBlended = 1;
         return 1;
     }
     return 0;
@@ -753,10 +742,10 @@ INCLUDE_ASM("camera/bxcamera", startPath__9cBxCameraPCcfi);
 #ifdef SKIP_ASM
 void cBxCamera::startPath(const char* name, float value, int arg)
 {
-    Unknown1E4 = 1;
+    IsOnPath = 1;
     CamPath path(name);
-    Unknown1E8 = path;
-    CamPath& current = Unknown1E8;
+    Path = path;
+    CamPath& current = Path;
     current.start(Targets);
     current.Speed = value;
     current.EaseMode = arg;
@@ -767,10 +756,10 @@ INCLUDE_ASM("camera/bxcamera", stopPath__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::stopPath()
 {
-    if (Unknown1E4 == 1) {
+    if (IsOnPath == 1) {
         restartView();
     }
-    Unknown1E4 = 0;
+    IsOnPath = 0;
 }
 #endif
 
@@ -778,10 +767,10 @@ INCLUDE_ASM("camera/bxcamera", updatePath__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::updatePath()
 {
-    if (Unknown1E4 == 1) {
+    if (IsOnPath == 1) {
         bool ended = false;
-        Unknown004 = 1;
-        WantedShot = Unknown1E8.update(Targets, &ended);
+        Restart = 1;
+        WantedShot = Path.update(Targets, &ended);
         moveView();
         updateFade();
         if (ended) {
@@ -798,14 +787,14 @@ void cBxCamera::startScript(const char* name, int arg)
     if (arg) {
         stopPath();
         stopScene();
-        Unknown00C = 0;
-        Unknown020 = 0.0f;
+        StillFrames = 0;
+        WipeoutAmount = 0.0f;
         Unknown038 = false;
         Unknown420 = false;
-        Unknown044 = false;
-        Unknown034 = 1;
+        WaitsForNarrator = false;
+        IsScripted = 1;
         setScript(name);
-        Unknown048 = 0;
+        NumCallers = 0;
     }
 }
 #endif
@@ -814,10 +803,10 @@ INCLUDE_ASM("camera/bxcamera", isScriptPlaying__9cBxCamera);
 #ifdef SKIP_ASM
 int cBxCamera::isScriptPlaying()
 {
-    if (Unknown034 == 1 && Unknown03C == 1 && Unknown040 == 1) {
+    if (IsScripted == 1 && IsWaiting == 1 && IsHolding == 1) {
         return 0;
     }
-    return Unknown034;
+    return IsScripted;
 }
 #endif
 
@@ -825,9 +814,9 @@ INCLUDE_ASM("camera/bxcamera", setScript__9cBxCameraPCc);
 #ifdef SKIP_ASM
 void cBxCamera::setScript(const char* name)
 {
-    Unknown04C.Time = 0.0f;
-    libc__strcpy_newlib_(Unknown04C.Name, name);
-    Unknown04C.Index = 0;
+    Script.Time = 0.0f;
+    libc__strcpy_newlib_(Script.Name, name);
+    Script.Index = 0;
 }
 #endif
 
@@ -835,7 +824,7 @@ INCLUDE_ASM("camera/bxcamera", stopScript__9cBxCamerai);
 #ifdef SKIP_ASM
 void cBxCamera::stopScript(int arg)
 {
-    if (Unknown034 == 1) {
+    if (IsScripted == 1) {
         if (arg) {
             gpBXAudio->StopNarrator();
         }
@@ -845,12 +834,12 @@ void cBxCamera::stopScript(int arg)
     }
     stopScene();
     stopPath();
-    UnknownEB0 = false;
-    Unknown034 = 0;
+    IgnoresRegions = false;
+    IsScripted = 0;
     Unknown038 = false;
-    Unknown03C = 0;
+    IsWaiting = 0;
     Unknown420 = false;
-    Unknown044 = false;
+    WaitsForNarrator = false;
 }
 #endif
 
@@ -878,15 +867,15 @@ INCLUDE_ASM("camera/bxcamera", updateScript__9cBxCamera);
 // called it.
 void cBxCamera::updateScript()
 {
-    float time = Unknown04C.Time;
-    int& index = Unknown04C.Index;
-    tCamProgress& current = Unknown04C;
-    Unknown03C = 0;
-    if (Unknown034 != 1 || Unknown1E4) {
+    float time = Script.Time;
+    int& index = Script.Index;
+    tCamProgress& current = Script;
+    IsWaiting = 0;
+    if (IsScripted != 1 || IsOnPath) {
         return;
     }
     current.Time = time + 1.0f / 60.0f;
-    CamDirector director(Unknown04C.Name);
+    CamDirector director(Script.Name);
     if (!director.Data) {
         stopScript(1);
         return;
@@ -894,10 +883,10 @@ void cBxCamera::updateScript()
     bool moved = false;
     while (director.Data->Cues[index].Start < current.Time) {
         int done = 0;
-        if (Unknown044) {
+        if (WaitsForNarrator) {
             done = PopPlayedNarratorLines(gpBXAudio) != 0;
             if (done) {
-                Unknown044 = false;
+                WaitsForNarrator = false;
             }
         }
         if (!done) {
@@ -947,17 +936,17 @@ void cBxCamera::updateScript()
                 }
                 break;
             case kCue_CallScript:
-                if (Unknown048 < 16) {
-                    Unknown064[Unknown048++] = Unknown04C;
+                if (NumCallers < 16) {
+                    Callers[NumCallers++] = Script;
                     setScript(director.Data->Cues[index].Name);
                     updateScript();
                     return;
                 }
                 stopScript(1);
                 return;
-            case 7:
-                Unknown03C = 1;
-                Unknown040 = 1;
+            case kCue_Hold:
+                IsWaiting = 1;
+                IsHolding = 1;
                 useCamera(Name);
                 return;
             case 8:
@@ -980,23 +969,23 @@ void cBxCamera::updateScript()
                     useCamera(Name);
                 }
                 break;
-            case 0x18:
-                UnknownEAC = true;
+            case kCue_LeanFully:
+                LeansFully = true;
                 break;
-            case 0x19:
-                UnknownEAC = false;
+            case kCue_LeanNormally:
+                LeansFully = false;
                 break;
             case kCue_Stop:
-                Unknown034 = 0;
+                IsScripted = 0;
                 stopScript(1);
                 return;
-            case 0x1E:
-                UnknownEB0 = true;
+            case kCue_IgnoreRegions:
+                IgnoresRegions = true;
                 break;
-            case 0x1F:
-                if (!Resources[0].isDone()) {
-                    Unknown040 = 0;
-                    Unknown03C = 1;
+            case kCue_WaitForAnimation:
+                if (!ActorAnimations[0].isDone()) {
+                    IsHolding = 0;
+                    IsWaiting = 1;
                     useCamera(Name);
                     return;
                 }
@@ -1007,10 +996,10 @@ void cBxCamera::updateScript()
                     return;
                 }
                 break;
-            case 0x11:
+            case kCue_EndPreraceAmbience:
                 gpBXAudio->EndPreraceAmbience();
                 break;
-            case 0x12:
+            case kCue_StartPreraceAmbience:
                 gpBXAudio->StartPreraceAmbience();
                 break;
             case 0x16:
@@ -1031,16 +1020,16 @@ void cBxCamera::updateScript()
                 gpBXAudio->StopNarrator();
                 break;
             case kCue_WaitForNarrator:
-                Unknown044 = true;
+                WaitsForNarrator = true;
                 break;
-            case 0x29:
-                SayRelations(gpBXAudio, Targets[0].Boarder, 0);
+            case kCue_SayNoRelations:
+                SayRelations(gpBXAudio, Targets[0].Boarder, kSayRelations_None);
                 break;
-            case 0x2A:
-                SayRelations(gpBXAudio, Targets[0].Boarder, 2);
+            case kCue_SayFriends:
+                SayRelations(gpBXAudio, Targets[0].Boarder, kSayRelations_Friends);
                 break;
-            case 0x2B:
-                SayRelations(gpBXAudio, Targets[0].Boarder, 1);
+            case kCue_SayRivals:
+                SayRelations(gpBXAudio, Targets[0].Boarder, kSayRelations_Rivals);
                 break;
             case kCue_ScriptByNumber: {
                 char name[32];
@@ -1072,21 +1061,21 @@ void cBxCamera::updateScript()
         if (!done) {
             break;
         }
-        if (Unknown00C == 3) {
-            Unknown00C = 0;
+        if (StillFrames == 3) {
+            StillFrames = 0;
         }
         moved = true;
         if (index < director.Data->Count - 1) {
             index++;
         } else {
             for (;;) {
-                if (Unknown048 == 0) {
+                if (NumCallers == 0) {
                     stopScript(0);
                     return;
                 }
-                Unknown04C = Unknown064[Unknown048 - 1];
-                Unknown048--;
-                CamDirector caller(Unknown04C.Name);
+                Script = Callers[NumCallers - 1];
+                NumCallers--;
+                CamDirector caller(Script.Name);
                 int last = index++;
                 if (last < caller.Data->Count - 1) {
                     updateScript();
@@ -1098,27 +1087,27 @@ void cBxCamera::updateScript()
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", findLeaders__FPiT0T0T0);
+INCLUDE_ASM("camera/bxcamera", findSceneRiders__FPiT0T0T0);
 #ifdef SKIP_ASM
-void findLeaders(int* first, int* second, int* before, int* after)
+void findSceneRiders(int* player1, int* player2, int* beforePlayer1, int* afterPlayer1)
 {
-    *first = -1;
-    *second = -1;
-    *before = -1;
-    *after = -1;
+    *player1 = -1;
+    *player2 = -1;
+    *beforePlayer1 = -1;
+    *afterPlayer1 = -1;
     for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (cAppMan::TheAppMan->Game->getRider(i)->ViewIndex == 0) {
-            *first = i;
+            *player1 = i;
         }
         if (cAppMan::TheAppMan->Game->getRider(i)->ViewIndex == 1) {
-            *second = i;
+            *player2 = i;
         }
     }
-    if (*first > 0) {
-        *before = *first - 1;
+    if (*player1 > 0) {
+        *beforePlayer1 = *player1 - 1;
     }
-    if (*first < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1) {
-        *after = *first + 1;
+    if (*player1 < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1) {
+        *afterPlayer1 = *player1 + 1;
     }
 }
 #endif
@@ -1166,40 +1155,40 @@ const char* kRiderAnimSuffix[14] = {
 
 INCLUDE_ASM("camera/bxcamera", startScene__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
-// 79.7%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md.
 // Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
 void cBxCamera::startScene(tCamDirectorCue* cue)
 {
     stopScene();
-    Unknown210 = 1;
-    Unknown214 = CamScene(cue->Name);
-    CamScene& scene = Unknown214;
+    HasScene = 1;
+    Scene = CamScene(cue->Name);
+    CamScene& scene = Scene;
 
-    int first = -1;
-    int second = -1;
-    int before = -1;
-    int after = -1;
-    findLeaders(&first, &second, &before, &after);
+    int player1 = -1;
+    int player2 = -1;
+    int beforePlayer1 = -1;
+    int afterPlayer1 = -1;
+    findSceneRiders(&player1, &player2, &beforePlayer1, &afterPlayer1);
 
-    int others[8];
-    int used[8];
-    for (int i = 0; i < 8; i++) {
+    int others[MAX_CAMERA_ACTORS];
+    int used[MAX_CAMERA_ACTORS];
+    for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
         others[i] = -1;
         used[i] = 0;
     }
-    for (int i = 0; i < 8; i++) {
-        if (scene.Data->Actors[i].Unknown10) {
+    for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
+        if (scene.Data->Actors[i].IsUsed) {
             int who = scene.Data->Actors[i].Who;
-            if (who == 0) {
-                used[first] = 1;
-            } else if (who == 10 && second != -1) {
-                used[second] = 1;
-            } else if (who == 11 && before != -1) {
-                used[before] = 1;
-            } else if (who == 12 && after != -1) {
-                used[after] = 1;
+            if (who == kCamActor_Player1) {
+                used[player1] = 1;
+            } else if (who == kCamActor_Player2 && player2 != -1) {
+                used[player2] = 1;
+            } else if (who == kCamActor_BeforePlayer1 && beforePlayer1 != -1) {
+                used[beforePlayer1] = 1;
+            } else if (who == kCamActor_AfterPlayer1 && afterPlayer1 != -1) {
+                used[afterPlayer1] = 1;
             } else if (who < 26) {
-                if (who >= 14) {
+                if (who >= kCamActor_FirstCharacter) {
                     int found = riderOfCharacter(who - kCamActor_FirstCharacter);
                     if (found != -1) {
                         used[found] = 1;
@@ -1217,29 +1206,29 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
     }
 
     int next = 0;
-    for (int i = 0; i < 8; i++) {
-        if (scene.Data->Actors[i].Unknown10) {
+    for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
+        if (scene.Data->Actors[i].IsUsed) {
             int rider = -1;
             int who = scene.Data->Actors[i].Who;
             switch (who) {
             case kCamActor_Player1:
-                if (first != -1) {
-                    rider = first;
+                if (player1 != -1) {
+                    rider = player1;
                 }
                 break;
             case kCamActor_Player2:
-                if (second != -1) {
-                    rider = second;
+                if (player2 != -1) {
+                    rider = player2;
                 }
                 break;
             case kCamActor_BeforePlayer1:
-                if (before != -1) {
-                    rider = before;
+                if (beforePlayer1 != -1) {
+                    rider = beforePlayer1;
                 }
                 break;
             case kCamActor_AfterPlayer1:
-                if (after != -1) {
-                    rider = after;
+                if (afterPlayer1 != -1) {
+                    rider = afterPlayer1;
                 }
                 break;
             case kCamActor_OtherRider:
@@ -1248,17 +1237,17 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                 }
                 break;
             case kCamActor_FirstCharacter:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
+            case kCamActor_FirstCharacter + RIDER_KAORI:
+            case kCamActor_FirstCharacter + RIDER_LUTHER:
+            case kCamActor_FirstCharacter + RIDER_MAC:
+            case kCamActor_FirstCharacter + RIDER_MOBY:
+            case kCamActor_FirstCharacter + RIDER_ZOE:
+            case kCamActor_FirstCharacter + RIDER_JP:
+            case kCamActor_FirstCharacter + RIDER_ELISE:
+            case kCamActor_FirstCharacter + RIDER_PSYMON:
+            case kCamActor_FirstCharacter + RIDER_SEEIAH:
+            case kCamActor_FirstCharacter + RIDER_BRODI:
+            case kCamActor_FirstCharacter + RIDER_MARISOL:
                 rider = riderOfCharacter(who - kCamActor_FirstCharacter);
                 break;
             }
@@ -1266,13 +1255,13 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                 const char* suffix =
                     kRiderAnimSuffix[cAppMan::TheAppMan->Game->getRider(rider)->Entry->Rider];
                 if (suffix) {
-                    Resources[i] = CamAnimation(scene.Data->Actors[i].Name, suffix);
+                    ActorAnimations[i] = CamAnimation(scene.Data->Actors[i].Name, suffix);
                 } else {
-                    Resources[i] = CamAnimation(scene.Data->Actors[i].Name);
+                    ActorAnimations[i] = CamAnimation(scene.Data->Actors[i].Name);
                 }
                 t4Vector position;
                 float angle = scene.Data->Actors[i].Angle;
-                if (scene.Data->Actors[i].Unknown1C == 0) {
+                if (scene.Data->Actors[i].StageArea == 0) {
                     position = t4Vector(t3Vector(scene.Data->Actors[i].Position.Vector.X,
                                                  scene.Data->Actors[i].Position.Vector.Y,
                                                  scene.Data->Actors[i].Position.Vector.Z), 1.0f);
@@ -1285,16 +1274,16 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                     }
                     angle = angleDifference(angle + turn, 0.0f);
                 }
-                if (scene.Data->Actors[i].Unknown18) {
+                if (scene.Data->Actors[i].IsPlaced) {
                     t4Vector still(0.0f, 0.0f, 0.0f, 0.0f);
                     cAppMan::TheAppMan->Game->getRider(rider)->putAt(position, still, 1, angle, 0.0f);
                 }
-                Resources[i].start(rider, scene.Data->Actors[i].Unknown18 != 0, position, angle);
+                ActorAnimations[i].start(rider, scene.Data->Actors[i].IsPlaced != 0, position, angle);
             } else {
-                Resources[i].Unknown10 = 0;
+                ActorAnimations[i].IsPlaying = 0;
             }
         } else {
-            Resources[i].Unknown10 = 0;
+            ActorAnimations[i].IsPlaying = 0;
         }
     }
 }
@@ -1304,18 +1293,18 @@ INCLUDE_ASM("camera/bxcamera", stopScene__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::stopScene()
 {
-    if (Unknown210) {
+    if (HasScene) {
         for (int i = 0; i < 8; i++) {
-            if ((Resources + i)->Unknown10) {
-                // Set before the loop: retail keeps the roster's address in a register of its own.
+            if ((ActorAnimations + i)->IsPlaying) {
+                // Set before the loop: the match needs it.
                 tRaceRoster* roster = gGameData.getRoster();
                 for (int j = 0; j < roster->Count; j++) {
                     cAppMan::TheAppMan->Game->getRider(j)->RiderAnim.reset();
                 }
-                (Resources + i)->Unknown10 = 0;
+                (ActorAnimations + i)->IsPlaying = 0;
             }
         }
-        Unknown210 = 0;
+        HasScene = 0;
     }
 }
 #endif
@@ -1324,10 +1313,10 @@ INCLUDE_ASM("camera/bxcamera", updateScene__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::updateScene()
 {
-    if (Unknown210) {
-        CamAnimation* resource = Resources;
+    if (HasScene) {
+        CamAnimation* resource = ActorAnimations;
         for (int i = 0; i < 8; i++) {
-            if (resource->Unknown10) {
+            if (resource->IsPlaying) {
                 resource->update();
             }
             resource++;
@@ -1338,16 +1327,14 @@ void cBxCamera::updateScene()
 
 INCLUDE_ASM("camera/bxcamera", update__9cBxCamera);
 #ifdef SKIP_ASM
-// Descriptive name: whether the rider has finished (FinishTime is -1 until then). Inlined in retail: with the test
-// written in place, update drops to 98%.
+// Descriptive name: whether the rider has finished (FinishTime is -1 until then). The match needs it.
 static inline bool hasFinished(cBoarder* boarder)
 {
     return boarder->FinishTime >= 0;
 }
 
-// Descriptive name: whether the replay neither runs from the pad's input nor stands at its end. Inlined in retail:
-// written in place, update drops to 99%.
-static inline bool isReplayIdle(cReplay* replay)
+// Descriptive name: whether the replay neither stands still nor is at its end. The match needs it.
+static inline bool isReplayRunning(cReplay* replay)
 {
     return replay->State != kPlaybackInput && !replay->isEndOfPlayback();
 }
@@ -1356,7 +1343,7 @@ void cBxCamera::update()
 {
     int i = 0;
     updateTargets();
-    if (UnknownEA8 == 1 && !UnknownEB0) {
+    if (HasTargets == 1 && !IgnoresRegions) {
         int single = gReplayCameraOn;
         while (i < 3) {
             void** file;
@@ -1368,18 +1355,18 @@ void cBxCamera::update()
                 file = &gpCameraScriptsFile;
             }
             i++;
-            tCamRegionData* data = static_cast<tCamRegionData*>(getFirstRecord(file, 4));
+            tCamRegionData* data = static_cast<tCamRegionData*>(getFirstRecord(file, kCamFile_Region));
             while (data) {
                 CamRegion region(data);
-                if ((!single && region.isUnknown164() == true) ||
-                    (single == 1 && Mode == kCameraMode_Demo && region.isUnknown168() == true)) {
+                if ((!single && region.isForRiding() == true) ||
+                    (single == 1 && Mode == kCameraMode_Demo && region.isForDemo() == true)) {
                     int skip = 0;
-                    cBoarder* boarder = Targets[region.Data->Unknown154].Boarder;
+                    cBoarder* boarder = Targets[region.Data->Target].Boarder;
                     if (boarder) {
-                        if (region.isUnknown16C() == true && !hasFinished(boarder)) {
+                        if (region.isAfterFinish() == true && !hasFinished(boarder)) {
                             skip = 1;
                         }
-                        if (region.Data->Unknown170 && !boarder->LapsLeft) {
+                        if (region.Data->NeedsLapsLeft && !boarder->LapsLeft) {
                             skip = 1;
                         }
                         if (region.Data->Unknown172 && !boarder->func_0011F488()) {
@@ -1387,61 +1374,61 @@ void cBxCamera::update()
                         }
                     }
                     if (!skip) {
-                        if (region.Data->Unknown15C && region.check(Targets, Unknown828, 0)) {
-                            startScript(region.Data->Unknown120, 1);
+                        if (region.Data->HasEnterScript && region.check(Targets, LastTargets, kCamRegion_Entered)) {
+                            startScript(region.Data->EnterScript, 1);
                             break;
                         }
-                        if (region.Data->Unknown158 && region.check(Targets, Unknown828, 1)) {
-                            startScript(region.Data->Unknown12F, 1);
+                        if (region.Data->HasLeaveScript && region.check(Targets, LastTargets, kCamRegion_Left)) {
+                            startScript(region.Data->LeaveScript, 1);
                             break;
                         }
-                        if (region.Data->Unknown160 && !isScriptPlaying() &&
-                            region.check(Targets, Unknown828, 2)) {
-                            if (!Unknown034 || libc__strcmp(region.Data->Unknown13E, Unknown04C.Name)) {
-                                startScript(region.Data->Unknown13E, 1);
+                        if (region.Data->HasInsideScript && !isScriptPlaying() &&
+                            region.check(Targets, LastTargets, kCamRegion_Inside)) {
+                            if (!IsScripted || libc__strcmp(region.Data->InsideScript, Script.Name)) {
+                                startScript(region.Data->InsideScript, 1);
                             }
                             break;
                         }
                     }
                 }
-                data = static_cast<tCamRegionData*>(getNextRecord(file, data, 4));
+                data = static_cast<tCamRegionData*>(getNextRecord(file, data, kCamFile_Region));
             }
         }
     }
 
-    Unknown010 += 1.0f / 60.0f;
-    int running = Unknown034;
+    SinceLanding += 1.0f / 60.0f;
+    int running = IsScripted;
     cReplay* replay = cAppMan::TheAppMan->Game->Replay;
-    Unknown01C = 0;
-    if (!replay || isReplayIdle(replay) || Unknown004) {
+    HasMoved = 0;
+    if (!replay || isReplayRunning(replay) || Restart) {
         updateScript();
         updatePath();
         updateScene();
     } else {
         updateFade();
     }
-    if (running && Unknown01C) {
+    if (running && HasMoved) {
         return;
     }
 
     int mode = Mode;
     if (mode != kCameraMode_Reverse && !gReplayCameraOn && Targets[0].Boarder &&
         Targets[0].Boarder->ControlState != CS_GetupFromSit) {
-        if (!UnknownEB4 && (Targets[0].Boarder->getUnknown424() == 5 ||
-                            Targets[0].Boarder->getUnknown424() == 6)) {
-            Unknown020 += 0.029166667f;
-            if (Unknown020 > 0.98f) {
-                Unknown020 = 0.98f;
+        if (!IsBlocked && (Targets[0].Boarder->getUnknown424() == MS_Wipeout ||
+                            Targets[0].Boarder->getUnknown424() == MS_WipeoutRecover)) {
+            WipeoutAmount += 0.029166667f;
+            if (WipeoutAmount > 0.98f) {
+                WipeoutAmount = 0.98f;
             }
-        } else if (Unknown020 > 0.0f) {
-            Unknown020 -= 0.003f;
-            if (Unknown020 < 0.0f) {
-                Unknown020 = 0.0f;
+        } else if (WipeoutAmount > 0.0f) {
+            WipeoutAmount -= 0.003f;
+            if (WipeoutAmount < 0.0f) {
+                WipeoutAmount = 0.0f;
             }
         }
     }
-    if (Targets[0].Boarder->getUnknown424() != 5 && Targets[0].Boarder->getUnknown424() != 6) {
-        UnknownEB4 = 0;
+    if (Targets[0].Boarder->getUnknown424() != MS_Wipeout && Targets[0].Boarder->getUnknown424() != MS_WipeoutRecover) {
+        IsBlocked = 0;
     }
 
     const char* name = "replay cam";
@@ -1468,7 +1455,7 @@ void cBxCamera::update()
         tCamData* data = camera.getPosition();
         tCamLook* look = camera.getLook();
         data->setPosition(shot->Position.Vector.X, shot->Position.Vector.Y, shot->Position.Vector.Z);
-        look->func_001730C0(0.0f, 0.0f, 0.0f, shot->Unknown18);
+        look->setAngles(0.0f, 0.0f, 0.0f, shot->FieldOfView);
         }
         useCameraIfFree("manual target");
         break;
@@ -1489,7 +1476,7 @@ INCLUDE_ASM("camera/bxcamera", changeMode__9cBxCamerai);
 #ifdef SKIP_ASM
 void cBxCamera::changeMode(int back)
 {
-    if (!Unknown034 && Mode != kCameraMode_Reverse) {
+    if (!IsScripted && Mode != kCameraMode_Reverse) {
         if (back) {
             Mode--;
             if (Mode == kCameraMode_ChaseEyes) {
@@ -1507,7 +1494,7 @@ void cBxCamera::changeMode(int back)
                 Mode = kCameraMode_Board;
             }
         }
-        Unknown004 = 1;
+        Restart = 1;
     }
 }
 #endif
@@ -1517,8 +1504,8 @@ INCLUDE_ASM("camera/bxcamera", setMode__9cBxCamerai);
 void cBxCamera::setMode(int mode)
 {
     if (mode != Mode) {
-        Unknown004 = 1;
-        Unknown008 = 1;
+        Restart = 1;
+        RestartTwice = 1;
     }
     Mode = mode;
 }
@@ -1528,10 +1515,10 @@ INCLUDE_ASM("camera/bxcamera", setEyesView__9cBxCamerai);
 #ifdef SKIP_ASM
 void cBxCamera::setEyesView(int value)
 {
-    if (!Unknown034 && !gReplayCameraOn) {
+    if (!IsScripted && !gReplayCameraOn) {
         if (value == 1 && Mode != kCameraMode_ChaseEyes) {
             PreviousMode = Mode;
-            Unknown020 = 0.0f;
+            WipeoutAmount = 0.0f;
             setMode(kCameraMode_ChaseEyes);
         } else if (value == 0 && Mode == kCameraMode_ChaseEyes) {
             setMode(PreviousMode);
@@ -1542,31 +1529,30 @@ void cBxCamera::setEyesView(int value)
 
 INCLUDE_ASM("camera/bxcamera", startShake__9cBxCameraff);
 #ifdef SKIP_ASM
-void cBxCamera::startShake(float first, float second)
+void cBxCamera::startShake(float time, float strength)
 {
     CamCamera camera(Name);
-    camera.getPosition()->setShake(first, second * camera.getPosition()->Values->Distance);
+    camera.getPosition()->setShake(time, strength * camera.getPosition()->Values->Distance);
 }
 #endif
 
 INCLUDE_ASM("camera/bxcamera", stageAreaToWorld__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// Descriptive name: the hash of the name of the start area's model (which: 1) or the finish area's (2).
+// Descriptive name: the hash of the name of the start area's model or the finish area's.
 static inline unsigned int getStageAreaModel(int which)
 {
     switch (which) {
-    case 0:
+    case kCamStageArea_None:
         return 0;
-    case 1:
+    case kCamStageArea_Start:
         return bxStringHash("Mdl_StageArea_Start_0");
-    case 2:
+    case kCamStageArea_Finish:
         return bxStringHash("Mdl_StageArea_Finish_0");
     }
 }
 
-// Takes a position from the frame of the start area's model (which: 1) or the finish area's (2) to the course's, and
+// Descriptive name: takes a position from the frame of the start area's model or the finish area's to the course's, and
 // gives the direction the model faces. Whether there is such a model.
-// Descriptive name: takes a position from the start or finish area's frame to the course's.
 int stageAreaToWorld(int which, t4Vector* position, float* angle)
 {
     unsigned int hash = getStageAreaModel(which);
@@ -1586,7 +1572,6 @@ int stageAreaToWorld(int which, t4Vector* position, float* angle)
 
 INCLUDE_ASM("camera/bxcamera", worldToStageArea__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// The other way round: takes a position from the course's frame to the model's.
 // Descriptive name: takes a position from the course's frame to the start or finish area's.
 int worldToStageArea(int which, t4Vector* position, float* angle)
 {
@@ -1623,7 +1608,7 @@ INCLUDE_ASM("camera/bxcamera", func_00177D98);
 
 INCLUDE_ASM("camera/bxcamera", func_00177DA0);
 
-INCLUDE_ASM("camera/bxcamera", func_00177DA8__9cBxCamera);
+INCLUDE_ASM("camera/bxcamera", isWaiting__9cBxCamera);
 
 INCLUDE_ASM("camera/bxcamera", restartView__9cBxCamera);
 

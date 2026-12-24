@@ -21,20 +21,20 @@ cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
 {
     ActiveSlots = 0;
     int i;
-    for (i = 11; i >= 0; i--) {
+    for (i = MAX_PARTICLE_SLOTS - 1; i >= 0; i--) {
         Slots[i].Active = 0;
     }
-    tDynamicParticle* pool = new ("dynamic particles", 0) tDynamicParticle[250];
+    tDynamicParticle* pool = new ("dynamic particles", 0) tDynamicParticle[MAX_DYNAMIC_PARTICLES];
     Pool = pool;
-    FreeCount = 250;
+    FreeCount = MAX_DYNAMIC_PARTICLES;
     FreeList = pool;
     UsedCount = 0;
     pool[0].Prev = 0;
-    for (i = 0; i < 249; i++) {
+    for (i = 0; i < MAX_DYNAMIC_PARTICLES - 1; i++) {
         pool[i].Next = &pool[i + 1];
         pool[i + 1].Prev = &pool[i];
     }
-    pool[249].Next = 0;
+    pool[MAX_DYNAMIC_PARTICLES - 1].Next = 0;
 }
 #endif
 
@@ -45,7 +45,7 @@ cParticleMan::~cParticleMan()
     tDynamicParticle* pool = Pool;
     ActiveSlots = 0;
     int i;
-    for (i = 11; i >= 0; i--) {
+    for (i = MAX_PARTICLE_SLOTS - 1; i >= 0; i--) {
         Slots[i].Active = 0;
     }
     if (pool) {
@@ -96,13 +96,13 @@ INCLUDE_ASM("render/particleman", addSlot__12cParticleManPC17tParticleSettings);
 #ifdef SKIP_ASM
 int cParticleMan::addSlot(const tParticleSettings* settings)
 {
-    if (ActiveSlots >= 12) {
+    if (ActiveSlots >= MAX_PARTICLE_SLOTS) {
         return -1;
     }
     ActiveSlots++;
     int index = -1;
     int i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < MAX_PARTICLE_SLOTS; i++) {
         if (!Slots[i].Active) {
             index = i;
             break;
@@ -121,8 +121,8 @@ INCLUDE_ASM("render/particleman", getSettings__12cParticleMani);
 #ifdef SKIP_ASM
 tParticleSettings* cParticleMan::getSettings(int index)
 {
-    // Retail accepts 12 here, although addSlot only allocates indices 0 through 11.
-    if (index < 0 || index > 12 || !Slots[index].Active) {
+    // It should be >=: there is no slot with this index.
+    if (index < 0 || index > MAX_PARTICLE_SLOTS || !Slots[index].Active) {
         return 0;
     }
     return &Slots[index].Settings;
@@ -251,10 +251,11 @@ int cParticleMan::renderSlot(int index)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[28], 0);
     graphics->DrawSprite(slot->Settings.Position, t2Vector(18.871937f, 18.871937f), t2Vector(0.0f, 0.0f), t2Vector(0.5f, 0.5f),
-                         tARGB(slot->Settings.Brightness * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
+                         tARGB(slot->Settings.Alpha * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
     graphics->SetTexture(slot->Settings.TextureId, 0);
     while (particle) {
-        graphics->DrawSprite(particle->Position, t2Vector(particle->Size, particle->Size), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f),
+        graphics->DrawSprite(particle->Position, t2Vector(particle->Size, particle->Size), t2Vector(0.0f, 0.0f),
+                             t2Vector(1.0f, 1.0f),
                              tARGB(particle->Colour.Vector.X, particle->Colour.Vector.Y, particle->Colour.Vector.Z,
                                    particle->Colour.Vector.W));
         particle = particle->Next;
@@ -276,19 +277,19 @@ void cParticleMan::render()
 {
     if (ActiveSlots) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetBlendMode(3);
-        graphics->SetAlphaSort(2, 0);
-        graphics->SetPixelTest(0, 0, 0.08f);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
+        graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
+        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDepthMask(1);
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < MAX_PARTICLE_SLOTS; i++) {
             if (Slots[i].Active) {
                 renderSlot(i);
             }
         }
-        graphics->SetBlendMode(3);
-        graphics->SetPixelTest(0, 2, 0.08f);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
+        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
         graphics->SetDepthMask(0);
-        graphics->SetAlphaSort(0, 0);
+        graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
     }
 }
 #endif

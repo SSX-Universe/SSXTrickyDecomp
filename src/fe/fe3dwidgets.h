@@ -6,12 +6,9 @@
 #include "render/font.h"
 #include "render/bxps2tex.h"
 
-// The front end's widget classes. The class names, bases and 40-slot vtables come from the RTTI; none of the
-// widgets' own members is named anywhere, so the members and the accessors are placeholders named after their
-// offsets or addresses. Every virtual a widget overrides takes the base slot's name (cFE3DWidget's).
+// The front end's widgets. The class names come from the RTTI, the other names are descriptive.
 
-// A widget that draws text through an embedded layout object at 0x12C. Slots 9, 13, 24, 38 and 39 are its own.
-// Size at least 0x159C.
+// A widget that draws a text that is broken into lines. Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:
     cFE3DWText() {}
@@ -25,16 +22,15 @@ public:
     void setFont(cFont* value) { Font = value; }
     // Descriptive name: Returns the shadow flag.
     int hasShadow() { return Shadow; }
-    virtual void unknownSlot37(t4Vector* out);
-    // Descriptive name: Stores the flag that makes render draw a black copy 2 pixels off first (cFont 0x19D3F0,
-    // 0x19D568).
+    virtual void getSize(t4Vector* out);
+    // Descriptive name: Stores the flag that makes render draw a black copy 2 pixels off first.
     void setShadow(bool value)
     {
         Shadow = value;
         TextLayout.HasShadow = value;
     }
     // Descriptive name: returns how the lines are aligned.
-    int getAlign() { return Unknown118; }
+    int getAlign() { return Alignment; }
 
     // Descriptive name: Clears the text box, sets the text, marks it as Unicode and clears the string ID.
     void setUnicodeString(const unsigned short* text);
@@ -44,7 +40,7 @@ public:
     void setUnicodeStringByID(int id);
     // Descriptive name: Sets the 8-bit text, clears the Unicode flag and the string ID.
     void setAsciiString(const char* text);
-    // Descriptive name: sets how the lines are aligned.
+    // Descriptive name: sets how the lines are aligned: 0 in the middle, 1 left, 2 right.
     void setAlign(int value)
     {
         if (value == 0) {
@@ -54,9 +50,9 @@ public:
         } else {
             TextLayout.setLineFlags(0, 1);
         }
-        Unknown118 = value;
+        Alignment = value;
     }
-    virtual void unknownSlot9(const tARGB& value)
+    virtual void setColour(const tARGB& value)
     {
         Colour = value;
         TextLayout.TextColour = tARGB(Colour);
@@ -68,13 +64,13 @@ public:
         TextLayout.setRect(Position.Vector.X, Position.Vector.Y, Size.Vector.X, Size.Vector.Y);
         TextLayout.wrapText(Unknown11C);
     }
-    virtual void unknownSlot38(const t4Vector& value)
+    virtual void setSize(const t4Vector& value)
     {
         Size = value;
         TextLayout.setRect(Position.Vector.X, Position.Vector.Y, Size.Vector.X, Size.Vector.Y);
         TextLayout.wrapText(Unknown11C);
     }
-    virtual void unknownSlot13(const t4Vector& value)
+    virtual void moveBy(const t4Vector& value)
     {
         t4Vector offset = value;
         offset.Vector.W = 0;
@@ -83,7 +79,8 @@ public:
     }
     // Descriptive name: whether there is no text.
     int isEmpty() { return TextLayout.Text[0] == 0; }
-    void func_002B4CC8(float value) { TextLayout.setScale(value, TextLayout.getLineHeight()); }
+    // Descriptive name: sets the scale of the text.
+    void setTextScale(float value) { TextLayout.setScale(value, TextLayout.getLineHeight()); }
     // Descriptive name: sets the height of the text's lines.
     void setLineHeight(float value) { TextLayout.setLineHeight(value); }
     // Descriptive name: Whether this is a text box; only cFE3DWText returns 1.
@@ -93,18 +90,16 @@ public:
     /* 0x110 */ cFont* Font;
     // Descriptive name: Whether the text has a shadow.
     /* 0x114 */ int Shadow;
-    /* 0x118 */ int Unknown118;
+    /* 0x118 */ int Alignment;
     /* 0x11C */ bool Unknown11C;
-    /* 0x120 */ int Unknown120;
-    /* 0x124 */ int Unknown124;
+    /* 0x120 */ int IsUnicode;
+    /* 0x124 */ int TextID;
     /* 0x128 */ int Unknown128;
     // Descriptive name: The text broken into lines for its box.
     /* 0x12C */ cTextBlock TextLayout;
 };
 
-// A widget that draws one line of text through the font code. The text is either 8-bit or 16-bit characters (the flag
-// at 0x11C), and can be set by pointer or by a string id. Slots 40-43 are its own. Size 0x130 (padded for the
-// 16-byte alignment of the base).
+// A widget that draws one line of text, of 8-bit or 16-bit characters. It doesn't copy the text. Size 0x130.
 class cFE3DWSingleLineText : public cFE3DWidget {
 public:
     cFE3DWSingleLineText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
@@ -112,7 +107,7 @@ public:
     virtual ~cFE3DWSingleLineText();
     virtual void renderText();
     virtual void update();
-    virtual void unknownSlot37(t4Vector* out);
+    virtual void getSize(t4Vector* out);
     virtual void format();
     // Descriptive name: Stores the text, marks it as Unicode and clears the string ID.
     virtual void setUnicodeString(const unsigned short* text);
@@ -126,8 +121,7 @@ public:
     void setFont(cFont* value) { Font = value; }
     // Descriptive name: Returns the shadow flag.
     bool hasShadow() { return Shadow; }
-    // Descriptive name: Stores the flag that makes render draw a black copy 2 pixels off first (cFont 0x19D3F0,
-    // 0x19D568).
+    // Descriptive name: Stores the flag that makes render draw a black copy 2 pixels off first.
     void setShadow(bool value) { Shadow = value; }
     // Descriptive name: Returns the scale of the text.
     float getTextScale() { return TextScale; }
@@ -160,15 +154,14 @@ public:
     // Descriptive name: The scale of the text.
     /* 0x118 */ float TextScale;
     // Descriptive name: Whether the text has 16-bit characters.
-    /* 0x11C */ int IsWideText; // the text is 16-bit characters
-    // Descriptive name: The string id, or -1.
-    /* 0x120 */ int TextID; // the string id, or -1
+    /* 0x11C */ int IsWideText;
+    // Descriptive name: The ID of the string, -1 if the text was given directly.
+    /* 0x120 */ int TextID;
     // Descriptive name: The text.
-    /* 0x124 */ const void* Text; // the text
+    /* 0x124 */ const void* Text;
 };
 
-// A line of text that keeps its own copy of the string, at 0x130. Slots 40-42 copy the text before setting it. Size at
-// least 0x132.
+// A line of text that keeps its own copy of the text. Size 0x330.
 class cFE3DWBufferedSingleLineText : public cFE3DWSingleLineText {
 public:
     cFE3DWBufferedSingleLineText()
@@ -178,7 +171,7 @@ public:
     cFE3DWBufferedSingleLineText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
         : cFE3DWSingleLineText(state, parent, font)
     {
-        Unknown130[0] = 0;
+        Buffer[0] = 0;
     }
     virtual ~cFE3DWBufferedSingleLineText() {}
     // Descriptive name: Stores the text, marks it as Unicode and clears the string ID.
@@ -189,10 +182,11 @@ public:
     virtual void setAsciiString(const char* text);
     virtual int func_002B4940() { return 1; }
 
-    /* 0x130 */ unsigned short Unknown130[0x100];
+    // Descriptive name: The copy of the text.
+    /* 0x130 */ unsigned short Buffer[256];
 };
 
-// A line of text with a colour at 0x130 and a length limit at 0x140. Size at least 0x144.
+// A line of text whose first word has a colour of its own. Size at least 0x144.
 class cFE3DWColouredText : public cFE3DWSingleLineText {
 public:
     cFE3DWColouredText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
@@ -203,9 +197,11 @@ public:
     virtual ~cFE3DWColouredText();
     virtual void renderText();
     virtual void update();
-    tARGB* func_002B48A8() { return &Unknown130; }
-    virtual void unknownSlot37(t4Vector* out);
-    void func_002B4858(tARGB value) { Unknown130 = value; }
+    // Descriptive name: returns the first word's colour.
+    tARGB* getFirstWordColour() { return &FirstWordColour; }
+    virtual void getSize(t4Vector* out);
+    // Descriptive name: sets the first word's colour.
+    void setFirstWordColour(tARGB value) { FirstWordColour = value; }
 
     // Descriptive name: finds the first space in the text.
     void findFirstSpace();
@@ -217,18 +213,20 @@ public:
     // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.
     virtual int isColouredText() { return 1; }
 
-    /* 0x130 */ tARGB Unknown130;
-    /* 0x140 */ int Unknown140;
+    // Descriptive name: The colour of the first word.
+    /* 0x130 */ tARGB FirstWordColour;
+    // Descriptive name: How many characters the first word has, -1 if there is no space.
+    /* 0x140 */ int FirstWordLength;
 };
 
-// A widget that draws one icon. Size 0x118, padded to 0x120 by the 16-byte alignment of the base.
+// A widget that draws one icon. Size 0x120.
 class cFE3DIcon : public cFE3DWidget {
 public:
     cFE3DIcon() {}
     cFE3DIcon(cFE3DState* state, cFE3DWidget* parent)
         : cFE3DWidget(state, parent),
           Texture(-1),
-          Unknown114(0)
+          PictureFlags(0)
     {
         setSize(10.0f, 10.0f, 0.0f, 0.0f);
     }
@@ -240,23 +238,25 @@ public:
     // Descriptive name: Sets the icon's picture and size and makes it static.
     void setIcon(float x, float y, int value);
     // Descriptive name: shows an icon at a size and starts its colour pulsing.
-    void showPulsing(int a, int b, float x, float y);
-    void func_002ADF18();
-    void func_002ADF30();
+    void showPulsing(int icon, int duration, float x, float y);
+    // Descriptive names: makes the icon an arrow that says there is an entry before or after this one.
+    void showPreviousArrow();
+    void showNextArrow();
     void func_002ADF48();
     void func_002ADF88();
     // Descriptive name: Stores the number of the picture that render draws.
     void setTexture(int value) { Texture = value; }
-    void func_002B43F0(int value) { Unknown114 = value; }
+    // Descriptive name: sets the flags that the picture is drawn with.
+    void setPictureFlags(int value) { PictureFlags = value; }
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
     virtual int isIcon() { return 1; }
 
     // Descriptive name: The number of the picture the icon shows, -1 for none.
     /* 0x110 */ int Texture;
-    /* 0x114 */ int Unknown114;
+    /* 0x114 */ int PictureFlags;
 };
 
-// An icon repeated over an area; the two floats at 0x120 are the tile size. Size at least 0x128.
+// An icon that is repeated over its area. Size at least 0x128.
 class cFE3DTiledIcon : public cFE3DIcon {
 public:
     cFE3DTiledIcon()
@@ -291,8 +291,15 @@ public:
     /* 0x124 */ float TileV;
 };
 
-// A widget that draws a bar; four colours sit at 0x110-0x14F and the rest is a run of placeholder settings. Size at
-// least 0x190.
+// Descriptive name: the way a progress bar grows.
+enum tBarDirection {
+    kBar_Right = 0,
+    kBar_Left = 1,
+    kBar_Up = 2,
+    kBar_Down = 3
+};
+
+// A bar that shows a value and lets the player change it. A limit of -9999 is none. Size 0x190.
 class cFE3DProgressBar : public cFE3DWidget {
 public:
     // Descriptive name: Returns the arrow that is activated when the value goes down.
@@ -305,27 +312,27 @@ public:
     void setIncreaseArrow(cFE3DWidget* value) { IncreaseArrow = value; }
     virtual void renderText();
     cFE3DProgressBar() {}
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     cFE3DProgressBar(cFE3DState* state, cFE3DWidget* parent)
         : cFE3DWidget(state, parent),
           StartColour(1.0f, 1.0f, 1.0f, 0.0f),
           EndColour(1.0f, 1.0f, 1.0f, 0.0f),
-          Unknown130(1.0f, 0.2f, 0.2f, 0.2f),
-          Unknown140(1.0f, 1.0f, 0.0f, 0.0f),
+          EmptyColour(1.0f, 0.2f, 0.2f, 0.2f),
+          LimitColour(1.0f, 1.0f, 0.0f, 0.0f),
           Maximum(100.0f),
           Minimum(0.0f),
           UpperLimit(-9999.0f),
           LowerLimit(-9999.0f),
           Value(0.0f),
           Step(1.0f),
-          Direction(0),
-          Unknown16C(-1),
-          Unknown170(-1),
-          Unknown174(-1),
-          Unknown178(1.0f),
-          Unknown17C(1.0f),
-          Unknown180(1.0f),
-          Unknown184(1.0f),
+          Direction(kBar_Right),
+          EmptyPicture(-1),
+          EndPicture(-1),
+          FilledPicture(-1),
+          EmptyTileU(1.0f),
+          EmptyTileV(1.0f),
+          FilledTileU(1.0f),
+          FilledTileV(1.0f),
           DecreaseArrow(0),
           IncreaseArrow(0)
     {
@@ -354,15 +361,16 @@ public:
     float getValue() { return Value; }
     // Descriptive name: Returns how much a key press changes the value.
     float getStep() { return Step; }
-    // Descriptive name: Returns the direction the bar grows in: right, left, up or down.
+    // Descriptive name: Returns the way the bar grows, a tBarDirection.
     int getDirection() { return Direction; }
     // Descriptive name: Returns the bar's width.
     float getWidth() { return Size.Vector.X; }
     // Descriptive name: Returns the bar's height.
     float getHeight() { return Size.Vector.Y; }
-    int func_002B3988() { return Unknown16C; }
-    int func_002B3980() { return Unknown170; }
-    int func_002B3978() { return Unknown174; }
+    // Descriptive names: the pictures of the empty bar, of its end and of the filled part.
+    int getEmptyPicture() { return EmptyPicture; }
+    int getEndPicture() { return EndPicture; }
+    int getFilledPicture() { return FilledPicture; }
     // Descriptive name: Stores the value of a full bar.
     void setMaximum(float value) { Maximum = value; }
     // Descriptive name: Stores the value of an empty bar.
@@ -383,26 +391,30 @@ public:
     void setStartColour(const tARGB& value) { StartColour = value; }
     // Descriptive name: Stores the colour that the bar has at its maximum.
     void setEndColour(const tARGB& value) { EndColour = value; }
-    void func_002B38D0(const tARGB& value) { Unknown130 = value; }
-    void func_002B38A8(const tARGB& value) { Unknown140 = value; }
-    // Descriptive name: Stores the direction the bar grows in: right, left, up or down.
+    // Descriptive name: sets the colour of the empty bar.
+    void setEmptyColour(const tARGB& value) { EmptyColour = value; }
+    // Descriptive name: sets the colour of the part up to the upper limit.
+    void setLimitColour(const tARGB& value) { LimitColour = value; }
+    // Descriptive name: Stores the way the bar grows, a tBarDirection.
     void setDirection(int value) { Direction = value; }
     // Descriptive name: Sets the bar's width.
     void setWidth(float x) { setSize(x, Size.Vector.Y, 0.0f, 0.0f); }
     // Descriptive name: Sets the bar's height.
     void setHeight(float y) { setSize(Size.Vector.X, y, 0.0f, 0.0f); }
-    void func_002B3818(int value) { Unknown16C = value; }
-    void func_002B3810(int value) { Unknown170 = value; }
-    void func_002B3808(int value) { Unknown174 = value; }
-    void func_002B37F8(float x, float y)
+    // Descriptive names: set those pictures.
+    void setEmptyPicture(int value) { EmptyPicture = value; }
+    void setEndPicture(int value) { EndPicture = value; }
+    void setFilledPicture(int value) { FilledPicture = value; }
+    // Descriptive names: how often the pictures repeat across and down.
+    void setEmptyTileUV(float x, float y)
     {
-        Unknown178 = x;
-        Unknown17C = y;
+        EmptyTileU = x;
+        EmptyTileV = y;
     }
-    void func_002B37E8(float x, float y)
+    void setFilledTileUV(float x, float y)
     {
-        Unknown180 = x;
-        Unknown184 = y;
+        FilledTileU = x;
+        FilledTileV = y;
     }
     virtual void format() { placeArrows(); }
     // Descriptive name: Whether this is a progress bar; only cFE3DProgressBar returns 1.
@@ -412,8 +424,8 @@ public:
     /* 0x110 */ tARGB StartColour;
     // Descriptive name: The colour of the bar's end.
     /* 0x120 */ tARGB EndColour;
-    /* 0x130 */ tARGB Unknown130;
-    /* 0x140 */ tARGB Unknown140;
+    /* 0x130 */ tARGB EmptyColour; // the empty bar's colour
+    /* 0x140 */ tARGB LimitColour; // the colour of the part up to the upper limit
     // Descriptive name: The largest value the bar shows.
     /* 0x150 */ float Maximum;
     // Descriptive name: The smallest value the bar shows.
@@ -426,35 +438,33 @@ public:
     /* 0x160 */ float Value;
     // Descriptive name: How much one press changes the value.
     /* 0x164 */ float Step;
-    // Descriptive name: The way the bar grows.
+    // Descriptive name: The way the bar grows, a tBarDirection.
     /* 0x168 */ int Direction;
-    /* 0x16C */ int Unknown16C;
-    /* 0x170 */ int Unknown170;
-    /* 0x174 */ int Unknown174;
-    /* 0x178 */ float Unknown178;
-    /* 0x17C */ float Unknown17C;
-    /* 0x180 */ float Unknown180;
-    /* 0x184 */ float Unknown184;
+    /* 0x16C */ int EmptyPicture; // the empty bar's picture
+    /* 0x170 */ int EndPicture; // the picture at the end of the bar, -1 for none
+    /* 0x174 */ int FilledPicture; // the filled part's picture
+    /* 0x178 */ float EmptyTileU; // how often the empty bar's picture repeats across
+    /* 0x17C */ float EmptyTileV; // and down
+    /* 0x180 */ float FilledTileU; // how often the filled part's picture repeats across
+    /* 0x184 */ float FilledTileV; // and down
     // Descriptive name: The arrow at the end that lowers the value.
     /* 0x188 */ cFE3DWidget* DecreaseArrow;
     // Descriptive name: The arrow at the end that raises the value.
     /* 0x18C */ cFE3DWidget* IncreaseArrow;
 };
 
-// A widget that holds one entry of a menu (40 slots). The members and the accessors (defined in
-// fe/fe3dwidgets) are placeholders: two flag words, at 0x11C and 0x130, are tested bit by bit.
+// An entry of a menu: a widget and, beside it, a second one if there is one.
 class cFE3DWEntry : public cFE3DWidget {
 public:
-    // Nothing in retail calls the copies of the two setters below: cFE3DState::createButtons has them in line.
     cFE3DWEntry() {}
-    cFE3DWEntry(cFE3DState* state, cFE3DWidget* parent, int unknown11C, int unknown130)
+    cFE3DWEntry(cFE3DState* state, cFE3DWidget* parent, int entryAlignment, int widgetAlignment)
         : cFE3DWidget(state, parent),
           Entry(0),
           Widget(0),
           Spacing(15.0f),
-          EntryAlignment(unknown11C),
+          EntryAlignment(entryAlignment),
           EntryBox(0.0f, 0.0f, 0.0f, 1.0f),
-          WidgetAlignment(unknown130),
+          WidgetAlignment(widgetAlignment),
           WidgetBox(0.0f, 0.0f, 0.0f, 1.0f)
     {
     }
@@ -464,11 +474,11 @@ public:
     virtual void setActive(int value);
     // Descriptive name: Stores the visible flag that isVisible returns.
     virtual void setVisible(bool value);
-    virtual void unknownSlot9(const tARGB& value);
+    virtual void setColour(const tARGB& value);
     virtual void renderText();
     // Descriptive name: Returns the pair's first widget.
     cFE3DWidget* getEntry() { return Entry; }
-    virtual void unknownSlot13(const t4Vector& value);
+    virtual void moveBy(const t4Vector& value);
     // Descriptive name: Deletes the pair's old first widget and stores the new one.
     void setEntry(cFE3DWidget* value)
     {
@@ -477,7 +487,7 @@ public:
         }
         Entry = value;
     }
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     // Descriptive name: Stores the focus flag and updates the colour.
     virtual void setFocus(int value);
     // Descriptive name: Stores the enabled flag and updates the colour.
@@ -491,10 +501,9 @@ public:
     // Descriptive name: Sets the colour used while the widget is disabled and focused.
     virtual void setDisabledFocusedColour(const tARGB& value);
     virtual void getExtent(t4Vector* min, t4Vector* max);
-    virtual void unknownSlot37(t4Vector* out);
+    virtual void getSize(t4Vector* out);
     virtual void format();
 
-    // Set up an entry with an icon and a line of text: the icon on the left (AE098) or on the right (AE230).
     // Descriptive name: sets an entry up with a line of text and an icon on its left.
     void setLeftIcon(int icon, int text);
     // Descriptive name: sets an entry up with a line of text and an icon on its right.
@@ -588,14 +597,12 @@ public:
     /* 0x140 */ t4Vector WidgetBox;
 };
 
-// Set the text of a text widget, from a string id and from a string (the empty string is a single zero word in .rodata).
 // Descriptive name: Replaces a text box's text with the string that has the ID.
 void setTextByID(cFE3DWidget* widget, int id);
 // Descriptive name: Replaces a text box's text with an 8-bit string.
 void setText(cFE3DWidget* widget, const char* string);
 
-// The width and the height of a cell of the name entry. fe/fe3dstates_options defines it.
-// Descriptive name: The size of a cell in the front end's name entry.
+// Descriptive name: The size of a cell in the front end's name entry. fe/fe3dstates_options defines it.
 extern float kNameEntryCellSize;
 
 #endif /* FE_FE3DWIDGETS_H */

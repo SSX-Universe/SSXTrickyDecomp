@@ -16,14 +16,14 @@ INCLUDE_ASM("fe/fe3dstatevideo", onUpdate__15cFE3DStateVideo);
 #ifdef SKIP_ASM
 void cFE3DStateVideo::onUpdate()
 {
-    if (!Unknown154) {
+    if (!Player) {
         cFE3D* fe = cAppMan::TheAppMan->FE3D;
-        Unknown154 = createVideoPlayer();
-        Unknown154->unknownSlot1(Unknown54, Unknown158);
+        Player = createVideoPlayer();
+        Player->unknownSlot1(FileName, CanSkip);
         fe->Video = this;
     } else {
-        Unknown154->unknownSlot2();
-        if (Unknown154->unknownSlot4()) {
+        Player->unknownSlot2();
+        if (Player->unknownSlot4()) {
             onDestroyScreen();
         }
     }
@@ -42,16 +42,16 @@ INCLUDE_ASM("fe/fe3dstatevideo", onDestroyScreen__15cFE3DStateVideo);
 void cFE3DStateVideo::onDestroyScreen()
 {
     cFE3D* fe = cAppMan::TheAppMan->FE3D;
-    bool ended = Unknown154->unknownSlot5() != 0;
+    bool skipped = Player->unknownSlot5() != 0;
     fe->Video = 0;
-    delete Unknown154;
-    Unknown154 = 0;
-    if (ended) {
+    delete Player;
+    Player = 0;
+    if (skipped) {
         fe->Sound->playSound(6);
     }
     fe->StateStack.removeTop();
-    if (Unknown15C) {
-        fe->StateStack.push(reinterpret_cast<cFE3DState*>(Unknown15C));
+    if (NextScreen) {
+        fe->StateStack.push(NextScreen);
     }
     delete this;
 }
@@ -70,25 +70,25 @@ INCLUDE_ASM("fe/fe3dstatevideo", onLoseFocus__15cFE3DStateVideoP10cFE3DState);
 void cFE3DStateVideo::onLoseFocus(cFE3DState* other)
 {
     cFE3D* fe = cAppMan::TheAppMan->FE3D;
-    cFE3DSoundBase* scene = fe->Sound;
-    fe->UnknownF4 = 0;
-    scene->resumeSound();
+    cFE3DSoundBase* sound = fe->Sound;
+    fe->IdleFrames = 0;
+    sound->resumeSound();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatevideo", func_002ABA70__15cFE3DStateVideoi);
+INCLUDE_ASM("fe/fe3dstatevideo", setCanSkip__15cFE3DStateVideoi);
 #ifdef SKIP_ASM
-void cFE3DStateVideo::func_002ABA70(int value)
+void cFE3DStateVideo::setCanSkip(int canSkip)
 {
-    Unknown158 = value;
+    CanSkip = canSkip;
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dstatevideo", _GLOBAL_$I$onUpdate__15cFE3DStateVideo);
 
-INCLUDE_ASM("fe/fe3dstatevideo", unknownSlot27__15cFE3DStateVideo);
+INCLUDE_ASM("fe/fe3dstatevideo", showPicture__15cFE3DStateVideo);
 
-INCLUDE_ASM("fe/fe3dstatevideo", func_002ABB50__15cFE3DStateVideoP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstatevideo", setNextScreen__15cFE3DStateVideoP10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstatevideo", setFileName__15cFE3DStateVideoPCc);
 

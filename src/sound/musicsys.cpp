@@ -35,7 +35,7 @@ extern cMusicSys* gMusicSys;
 INCLUDE_ASM("sound/musicsys", PathDebugPrint__FPce);
 #ifdef SKIP_ASM
 // A print that is compiled out.
-// Descriptive name: a debug print, switched off..
+// Descriptive name: a debug print, switched off.
 void PathDebugPrint(char* format, ...)
 {
 }

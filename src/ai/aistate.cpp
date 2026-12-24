@@ -95,7 +95,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         int numPlayers = 0;
         for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
             int index = order[i];
-            if (ai.Boarders[index]->Unknown41C == 0) {
+            if (ai.Boarders[index]->Driver == kDriver_Computer) {
                 computers[numComputers++] = index;
             } else {
                 players[numPlayers++] = index;
@@ -158,7 +158,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             rider->HiCheckOffset = length;
             rider->LoCheckOffset = -length;
             if (mode == kGameModeCircuitRace) {
-                switch (static_cast<unsigned short>(gGameData.Roster.Unknown330)) {
+                switch (static_cast<unsigned short>(gGameData.Roster.HeatAndCourse)) {
                 case 0:
                     finishScale = 1.0f;
                     gapScale = 0.60011744f;

@@ -3,4 +3,4 @@
 #include "ui/basiccolours.h"
 #endif
 
-INCLUDE_ASM("path/pathempty2", func_00196BE8);
+INCLUDE_ASM("path/patheditor2", func_00196BE8);

@@ -1,21 +1,48 @@
 #ifndef UI_BACKDROPOVERLAY_H
 #define UI_BACKDROPOVERLAY_H
 
-// The base of most overlays of the unit `ui/overlayman` (RTTI name cBackdropOverlay: the string
-// "16cBackdropOverlay" in the type-info function at 0x1BFFC8, the one the vtable at 0x38FB78 points to; the
-// type-info functions of the two lesson overlays call it). Split from ui/overlayman.h because the base embeds an
-// object of the loading screens' header. As there, the inline functions have out-of-line copies in the unit.
+// The base of most overlays: a panel, a title and a text that slide and fade in, and a message with its prompts.
 
 #include "ui/overlayman.h"
 #include "main/loadmodules.h"
 
-// An overlay that slides and fades a picture in and out: the floats step by their speed each frame while the
-// flags of the matching bit are set. It also holds the texts of a small dialogue: two lines and three button prompts.
-// Size 0x348 (the overlays that have it as a virtual base allocate that much for it).
 // Descriptive name: The pulsing scale of a list's selected text.
 extern float gSelectedTextScale;
 // Descriptive name: How much the selected text's scale changes per draw.
 extern float gSelectedTextScaleStep;
+
+// Descriptive names: how the panel and the text come in (PanelFlags, TextFlags). The text only fades or comes from the
+// sides.
+enum tOverlayMove {
+    MOVE_NONE = 0x1,
+    MOVE_FADE = 0x2,
+    MOVE_FROM_RIGHT = 0x4,
+    MOVE_FROM_LEFT = 0x8,
+    MOVE_FROM_TOP = 0x10,
+    MOVE_FROM_BOTTOM = 0x20,
+    MOVE_GROW = 0x40
+};
+
+// Descriptive names: how the title comes in (TitleFlags).
+enum tTitleMove {
+    TITLE_MOVE_NONE = 0x1,
+    TITLE_MOVE_FROM_LEFT = 0x2,
+    TITLE_MOVE_FROM_TOP = 0x4
+};
+
+// Descriptive names: the parts that drawBox draws.
+enum tBoxPart {
+    BOX_FILLING = 0x1,
+    BOX_FRAME = 0x2 // draws no frame, only raises the draw layer
+};
+
+// Descriptive names: the prompts of a message, as getMessageAnswer gives them.
+enum tMessageAnswer {
+    ANSWER_NONE,
+    ANSWER_ACCEPT,
+    ANSWER_CANCEL,
+    ANSWER_REFUSE
+};
 
 class cBackdropOverlay : public cScreenOverlay {
 public:
@@ -28,7 +55,8 @@ public:
     // Descriptive name: Tells whether a message is up.
     bool hasMessage() const { return MessageLines[0] != 0; }
 
-    void func_001A8FA0(float x, float y, float time, float unknown);
+    // Descriptive name: writes how angry a rider is with a player as a coloured word; limit is not used.
+    void drawAnger(float x, float y, float anger, float limit);
     // Descriptive name: draws a percentage bar for a change from one value to another, with the new value and a word
     // for it.
     void drawChangeBar(float x, float y, float a, float b, float time);
@@ -36,7 +64,7 @@ public:
     void drawTitle(const unsigned short* text, int value, float y);
     // Descriptive name: Draws the backdrop with the given height on a draw layer.
     void drawBackdrop(float value, int bits);
-    // Descriptive name: draws a box: its filling (bit 0) and its frame (bit 1).
+    // Descriptive name: draws the parts of a box (tBoxPart). Of the frame nothing is left but its layer.
     void drawBox(int flags, float x, float y, float width, float height);
     // Descriptive name: Sets the message with its two lines and its prompts.
     void setMessage(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
@@ -118,17 +146,21 @@ public:
     // Descriptive name: Which ways the title comes in: bits for sliding sideways and down.
     /* 0x90 */ int TitleFlags;
     // Descriptive name: the steps in which the lines and numbers appear.
-    /* 0x94 */ cUnknown1F10C0 Timeline;
+    /* 0x94 */ cValueSequence Timeline;
     // Descriptive name: The two lines of the message that is shown, 0 for none.
     /* 0x328 */ const unsigned short* MessageLines[2];
-    /* 0x330 */ const unsigned short* Unknown330;
-    /* 0x334 */ const unsigned short* Unknown334;
-    /* 0x338 */ const unsigned short* Unknown338;
+    // Descriptive name: the text beside the X button, 0 for none.
+    /* 0x330 */ const unsigned short* AcceptPrompt;
+    // Descriptive name: the text beside the triangle, which SELECT stands for too; 0 for none.
+    /* 0x334 */ const unsigned short* CancelPrompt;
+    // Descriptive name: the text beside the circle, 0 for none.
+    /* 0x338 */ const unsigned short* RefusePrompt;
     // Descriptive name: The width of the message's widest line.
     /* 0x33C */ float MessageWidth;
     // Descriptive name: The height of the message's box.
     /* 0x340 */ float MessageHeight;
-    /* 0x344 */ float Unknown344;
+    // Descriptive name: where the prompts start, from the message's left edge.
+    /* 0x344 */ float PromptsLeft;
 };
 
 #endif /* UI_BACKDROPOVERLAY_H */

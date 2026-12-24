@@ -6,23 +6,23 @@
 
 INCLUDE_ASM("snd/cmn/smidplay", SNDMIDI_play);
 #ifdef SKIP_ASM
-// Starts a MIDI sequence in a free slot; returns its handle, or -9 when every slot is busy. The data may
+// Starts a MIDI sequence in a free slot; returns its handle, or SNDERR_NONEFREE when every slot is busy. The data may
 // start with an 8-byte "MD" header or a 4-byte "MIDx" one.
 int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
 {
-    int result = -9;
+    int result = SNDERR_NONEFREE;
     int i;
 
-    if (*reinterpret_cast<const short*>(data) == 0x444D) {
+    if (*reinterpret_cast<const short*>(data) == 0x444D) { // "MD"
         data += 8;
-    } else if (*reinterpret_cast<const int*>(data) == 0x7844494D) {
+    } else if (*reinterpret_cast<const int*>(data) == 0x7844494D) { // "MIDx"
         data += 4;
     }
-    sndms.lasthandle += 0x20;
+    sndms.lasthandle += 32; // the low 5 bits are the slot
     if (sndms.lasthandle < 0) {
         sndms.lasthandle = 0;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < MIDI_NUMSEQS; i++) {
         SNDSEQINSTANCE* seq = &sndms.ssi[i];
         if (seq->seqhandle < 0) {
             seq->miditick = 0;
@@ -32,15 +32,15 @@ int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
             seq->psongpos = reinterpret_cast<unsigned char*>(const_cast<char*>(data));
             seq->bhandle = bank;
             seq->drumbhandle = drumbank;
-            seq->numrepeats = 0xFF;
+            seq->numrepeats = 255;
             seq->nextevent = 1;
             seq->fadepertick = 0;
             seq->prepeatpos = 0;
             seq->progvol = opts->vol << 16;
-            seq->status = 3;
+            seq->status = SEQSTATUS_PLAYING;
             seq->azimuth = opts->azimuth;
             seq->pitchmult = opts->pitchmult;
-            for (int j = 0; j < 16; j++) {
+            for (int j = 0; j < MIDI_NUMSEQS; j++) {
                 SNDMIDICHAN* smc = &seq->smc[j];
                 smc->azimuth10 = 0;
                 smc->vol = 127;

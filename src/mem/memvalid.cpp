@@ -4,52 +4,56 @@
 #include "memclass.h"
 #include "realthread.h"
 
-// Why the last check failed: 1 bad free link, 2 an end block or free block without its type bit, 3 no end mark,
-// 4 unknown signature, 5 a neighbour doesn't link back, 6 a broken free list (SSX 3's gMemValidError).
-// Descriptive name: SSX 3 (descriptive): gMemValidError at 0x004A2E74.
+// Why the last check failed. Descriptive names.
+#define MEMERR_FREELINK 1 // a free list link doesn't lead to a free block
+#define MEMERR_TYPE 2 // a sentinel without its type bit
+#define MEMERR_ENDMARK 3 // no end mark: something wrote past the end
+#define MEMERR_SIGNATURE 4 // not a block at all
+#define MEMERR_NEIGHBOUR 5 // a neighbour doesn't link back
+#define MEMERR_FREELIST 6 // the free list doesn't lead back to its head
 int gMemValidError = 0;
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_00252248);
+INCLUDE_ASM("mem/memvalid", checkfreelink);
 #ifdef SKIP_ASM
 // Whether a free list link points at a block header.
-int func_00252248(MEMBLOCK* block)
+int checkfreelink(MEMBLOCK* block)
 {
     int valid = 0;
 
     if (MEMSYS_validaddress(block, sizeof(FREEBLOCK), 0) &&
-        (block->signature == 0x4246 || block->signature == 0x4253)) {
+        (block->signature == MEMSIG_FREE || block->signature == MEMSIG_SENTINEL)) {
         valid = 1;
     } else {
-        gMemValidError = 1;
+        gMemValidError = MEMERR_FREELINK;
     }
     return valid;
 }
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_002CDCC8);
+INCLUDE_ASM("mem/memvalid", checksentinel);
 #ifdef SKIP_ASM
 // Checks a block's signature, free links and end mark. Returns 2 for a block that has no end mark to check.
-int func_002CDCC8(MEMBLOCK* block)
+int checksentinel(MEMBLOCK* block)
 {
     int valid = 0;
 
-    if (block->signature == 0x4253) {
-        if (block->type & 0x8000) {
+    if (block->signature == MEMSIG_SENTINEL) {
+        if (block->type & MEMTYPE_SENTINEL) {
             valid = 2;
         } else {
-            gMemValidError = 2;
+            gMemValidError = MEMERR_TYPE;
         }
-    } else if (block->signature == 0x4246) {
-        if (block->type & 0x4000) {
+    } else if (block->signature == MEMSIG_FREE) {
+        if (block->type & MEMTYPE_FREE) {
             FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
-            valid = func_00252248(reinterpret_cast<MEMBLOCK*>(free->nextfree));
+            valid = checkfreelink(reinterpret_cast<MEMBLOCK*>(free->nextfree));
             if (valid) {
-                valid = func_00252248(reinterpret_cast<MEMBLOCK*>(free->prevfree));
+                valid = checkfreelink(reinterpret_cast<MEMBLOCK*>(free->prevfree));
             }
         }
-    } else if (block->signature == 0x424D) {
-        if (block->type & 0x200) {
+    } else if (block->signature == MEMSIG_BLOCK) {
+        if (block->type & MEMF_ENDMARK) {
             unsigned char* mark =
                 reinterpret_cast<unsigned char*>(block->size + reinterpret_cast<int>(block) + sizeof(MEMBLOCK));
             unsigned int value = 0;
@@ -60,81 +64,81 @@ int func_002CDCC8(MEMBLOCK* block)
             if (value == 0x42454E44) { // "BEND"
                 valid = 1;
             } else {
-                gMemValidError = 3;
+                gMemValidError = MEMERR_ENDMARK;
             }
         } else {
             valid = 2;
         }
     } else {
-        gMemValidError = 4;
+        gMemValidError = MEMERR_SIGNATURE;
     }
     return valid;
 }
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_002CDDC0);
+INCLUDE_ASM("mem/memvalid", checklinks);
 #ifdef SKIP_ASM
 // Whether a block's neighbours (a free block's list neighbours) link back to it.
-int func_002CDDC0(MEMBLOCK* block)
+int checklinks(MEMBLOCK* block)
 {
     int valid = 0;
 
-    if (block->signature == 0x4253) {
-        if (block->type & 0x8000) {
+    if (block->signature == MEMSIG_SENTINEL) {
+        if (block->type & MEMTYPE_SENTINEL) {
             valid = 2;
         } else {
-            gMemValidError = 2;
+            gMemValidError = MEMERR_TYPE;
         }
-    } else if (block->signature == 0x4246) {
-        if (block->type & 0x4000) {
+    } else if (block->signature == MEMSIG_FREE) {
+        if (block->type & MEMTYPE_FREE) {
             FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
             valid = free->nextfree->prevfree == free && free->prevfree->nextfree == free;
             if (!valid) {
-                gMemValidError = 5;
+                gMemValidError = MEMERR_NEIGHBOUR;
             }
         }
-    } else if (block->signature == 0x424D) {
+    } else if (block->signature == MEMSIG_BLOCK) {
         valid = block->next->prev == block && block->prev->next == block;
         if (!valid) {
-            gMemValidError = 5;
+            gMemValidError = MEMERR_NEIGHBOUR;
         }
     } else {
-        gMemValidError = 4;
+        gMemValidError = MEMERR_SIGNATURE;
     }
     return valid;
 }
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_002CDE70);
+INCLUDE_ASM("mem/memvalid", checkfreelist);
 #ifdef SKIP_ASM
 // Whether the free list leads back to its head in both directions.
-int func_002CDE70(FREEBLOCK* block)
+int checkfreelist(FREEBLOCK* block)
 {
     int valid = 0;
     FREEBLOCK* head = block;
 
     do {
         block = block->nextfree;
-    } while (block->signature == 0x4246 && (block->type & 0x4000));
-    if (block->signature == 0x4253) {
+    } while (block->signature == MEMSIG_FREE && (block->type & MEMTYPE_FREE));
+    if (block->signature == MEMSIG_SENTINEL) {
         do {
             block = block->prevfree;
-        } while (block->signature == 0x4246 && (block->type & 0x4000));
+        } while (block->signature == MEMSIG_FREE && (block->type & MEMTYPE_FREE));
         valid = block == head;
     }
     if (!valid) {
-        gMemValidError = 6;
+        gMemValidError = MEMERR_FREELIST;
     }
     return valid;
 }
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_002CDF08);
+INCLUDE_ASM("mem/memvalid", checkclass);
 #ifdef SKIP_ASM
 // Checks every block of a class and its free list.
-int func_002CDF08(int classID)
+int checkclass(int classID)
 {
-    MEMCLASS* mem = memclass[classID & 0xF];
+    MEMCLASS* mem = memclass[classID & MEMF_CLASS];
     int valid;
 
     if (mem->mutex) {
@@ -143,7 +147,7 @@ int func_002CDF08(int classID)
     MEMBLOCK* block = mem->bottomblock;
     do {
         valid = 0;
-        if (func_002CDCC8(block) && func_002CDDC0(block)) {
+        if (checksentinel(block) && checklinks(block)) {
             valid = 1;
         }
         if (valid) {
@@ -151,7 +155,7 @@ int func_002CDF08(int classID)
         }
     } while (block && valid);
     if (valid) {
-        valid = func_002CDE70(&mem->freehead);
+        valid = checkfreelist(&mem->freehead);
     }
     if (mem->mutex) {
         releaseThreadLock(mem->mutex);
@@ -166,9 +170,9 @@ INCLUDE_ASM("mem/memvalid", checkAllClasses__Fv);
 int checkAllClasses(void)
 {
     int valid = 1;
-    for (int i = 0; i < 16 && valid; i++) {
+    for (int i = 0; i < NUMMEMCLASSES && valid; i++) {
         if (memclass[i]) {
-            valid = func_002CDF08(i);
+            valid = checkclass(i);
         }
     }
     return valid;
@@ -178,15 +182,15 @@ int checkAllClasses(void)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv). Its last step is in the delay slot of its own return:
 // as C with inline asm GCC gives the two halves of the result each other's register, so it is defined here as top-level
 // assembly.
-INCLUDE_ASM("mem/memvalid", func_002CE04C__FPCvi);
+INCLUDE_ASM("mem/memvalid", MEM_checksum__FPCvi);
 #ifdef SKIP_ASM
-// int func_002CE04C(const void* data, int size), a 16-bit checksum of a block: two running bytes go through the two tables
+// int MEM_checksum(const void* data, int size), a 16-bit checksum of a block: two running bytes go through the two tables
 // in kMemCRCTable, four bytes a pass and then one at a time.
 __asm__(".text\n"
         ".align 2\n"
-        ".globl func_002CE04C__FPCvi\n"
-        ".ent func_002CE04C__FPCvi\n"
-        "func_002CE04C__FPCvi:\n"
+        ".globl MEM_checksum__FPCvi\n"
+        ".ent MEM_checksum__FPCvi\n"
+        "MEM_checksum__FPCvi:\n"
         ".set push\n"
         ".set noreorder\n"
         ".set noat\n"
@@ -245,13 +249,12 @@ __asm__(".text\n"
         "jr $31\n"
         "or $2, $2, $3\n"
         ".set pop\n"
-        ".end func_002CE04C__FPCvi\n");
+        ".end MEM_checksum__FPCvi\n");
 #endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// The table func_002CAD58 computes its CRC with.
-// Descriptive name: The CRC table that the memory check uses.
+// The table of MEM_checksum: the CRC-16 of every byte, all the low halves and then the high ones. Descriptive name.
 unsigned char kMemCRCTable[512] = {
     0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x01, 0xC0, 0x80, 0x41,
     0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x00, 0xC1, 0x81, 0x40,

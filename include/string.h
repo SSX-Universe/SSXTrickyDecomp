@@ -11,6 +11,8 @@ char* func_002FD7F0(const char* haystack, const char* needle); // strstr
 // strlen (0x002FD260). The placeholder name stays: GCC treats a function called strlen as a builtin, which could change callers.
 int func_002FD260(const char* text);
 int libc__strcmp(const char* a, const char* b);
+int libc__strncmp(const char* a, const char* b, int length);
+char* libc__strchr(const char* text, int ch);
 char* libc__strcat(char* dest, const char* src);
 char* libc__strcpy_newlib_(char* dest, const char* src);
 void MEM_copy(void* dest, const void* src, unsigned int size); // EA realcore (memcopy), used as memcpy

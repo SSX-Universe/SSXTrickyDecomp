@@ -16,7 +16,7 @@ Result: 102 same, 0 different, 0 not sure.
 `tools/partials_check.py` runs retail's code and ours side by side with symbols in place of values and compares conditions, calls with
 their arguments, loads, stores (address, width, value, and their order where two could touch the same place), constants, jump tables
 and results. Its docstring says what it takes for granted; what one function needed of that is in the remarks. It clears
-73 of the 102. The other 29 were read side by side by hand; their remark gives the place that stopped the script (retail's
+72 of the 102. The other 30 were read side by side by hand; their remark gives the place that stopped the script (retail's
 address / offset in our function) and why it doesn't matter. "Left-over register" is an argument register that the called function
 doesn't take and that holds something else from earlier code.
 
@@ -84,7 +84,7 @@ places and percentages over.
 | sound/ssxSpeech | `SayNextRace__8cBXAudio` | 0x00231FF8 | 97.25% | same | by hand | 0x00232174 / +17C: the member's offset 0x24 is added to the pointer before the loop instead of at the load; same address |
 | sound/ssxSpeech | `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi` | 0x00232498 | 98.51% | same | by hand | 0x00232540 / +CC: 1 or 2 is chosen with movn instead of a branch, from the same test (points below 4000); two constants are kept in registers whose old values aren't used any more |
 | bx/asyncbigfile | `requestFile__13cAsyncBigFilePCciii` | 0x0023C210 | 99.86% | same | script |  |
-| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.88% | same | script, by hand |  |
+| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
 | util/huffread | `HUFF_decompress__FPUcT0` | 0x00240EF8 | 98.60% | same | script, by hand | the output and the tables on the stack are taken for different places; also read by hand; locals at other places in the frame (0x4CC in ours is 0x4D4, 0x4D0 in ours is 0x4CC in retail) |
 | main/loadmodules | `setupTexts__9c1PFELoad` | 0x0024A188 | 98.93% | same | script |  |
 | main/loadmodules | `setupTexts__9c2PFELoad` | 0x0024BBD0 | 99.59% | same | script |  |
@@ -117,7 +117,7 @@ places and percentages over.
 | lib/spch/spchpick | `iSPCH_SentenceMakeChoice` | 0x002BD6A8 | 97.13% | same | script |  |
 | lib/spch/spchpick | `iSPCH_ChooseSentence` | 0x002BDE40 | 95.04% | same | by hand | 0x002BDEAC / +6C, 0x002BE084 / +240: the filter word is kept in a register instead of a stack slot, the other slots move by 4; same values; 0x002BE010 / +1D0: the sentence's number is read from the list at the start of the frame, which the store of the filter word (0x160) can't touch |
 | lib/path/pathfinder | `PATH_destroy` | 0x002C1A38 | 97.19% | same | script |  |
-| shape/cmn/unpackstream | `func_002C2088` | 0x002C2088 | 99.30% | same | script | locals at other places in the frame (0x20 in ours is 0x24, 0x24 in ours is 0x20 in retail) |
+| shape/cmn/unpackstream | `unpackMipmaps` | 0x002C2088 | 99.30% | same | script | locals at other places in the frame (0x20 in ours is 0x24, 0x24 in ours is 0x20 in retail) |
 | realcore/codec/cmn/huffdecode | `HUFF_decompress__FPCvPvi` | 0x002C3730 | 96.44% | same | script |  |
 | realcore/std/cmn/ustrspf | `output_number__FPPUsdiiiiPCUs` | 0x002C45E0 | 97.73% | same | script |  |
 | realcore/file/ps2/cdvd | `CDVD_readstep` | 0x002C9E20 | 98.01% | same | script |  |

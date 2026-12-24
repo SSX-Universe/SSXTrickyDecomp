@@ -32,7 +32,7 @@ struct tMdfBlendedMatrix;
 class cBoarderModelPart;
 struct tInstanceRecord;
 struct tModelRecord;
-struct tMeshQuadRecord;
+struct tPS2Mesh;
 
 // How cPS2GraphicsMan::RenderModel sorts models with alpha (our names): by their distance only when there is one view.
 enum eModelSort {
@@ -45,6 +45,19 @@ enum GMDisplayFormat {
     GM_FULLSCREEN = 0,
     GM_WIDESCREEN = 1,
     GM_ANIMORPHIC = 2,
+};
+
+// The format of a texture's pixels (SSX 3's names). SSX 3 has more of them, and there INDEX8 is 9.
+enum eGMTexelFormat {
+    GM_TEXEL_ARGB8888 = 0,
+    GM_TEXEL_ARGB1555 = 2,
+    GM_TEXEL_INDEX8 = 4, // 8 bit with a palette
+};
+
+// The format of a palette's colours (SSX 3's names).
+enum eGMClutFormat {
+    GM_CLUT_NONE = 0,
+    GM_CLUT_ARGB8888 = 1,
 };
 
 // How a texture added to the graphics manager is held.
@@ -120,24 +133,6 @@ enum eVu1Shader {
     SHADER_SNOW = 7,
     SHADER_CHARACTER = 8,
     SHADER_CHARACTER_SHADOW = 9,
-};
-
-// What GetMeshQuad reads a quad's packed corners through.
-struct tMeshQuadContext {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Material; // its index in the model's material block
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ char* Data; // its DMA packet: UVs at 0x90, normals at 0xD0, vertices at 0x100
-    /* 0x10 */ unsigned long* UVOffsetPacket; // descriptive name: RenderModel writes the UV offset here
-};
-struct tMeshQuadRecord {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ t3Vector BBoxMin; // this name and the next two are the course resolver's (tPS2Mesh)
-    /* 0x10 */ t3Vector BBoxMax;
-    /* 0x1C */ int Flags; // bit 0: its triangles have two sides
-    /* 0x20 */ int NumContexts;
-    /* 0x24 */ char Unknown24[4];
-    /* 0x28 */ tMeshQuadContext** Contexts;
 };
 
 // One display mode.
@@ -385,7 +380,7 @@ public:
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset) = 0;
-    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
+    virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
     virtual void SetShinyBoarder(bool) {}
     virtual void clearPatches() = 0;
     virtual void drawPatches() = 0;

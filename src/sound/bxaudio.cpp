@@ -30,6 +30,7 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "sound/ssxSpeech.h"
+#include "util/loadstep.h"
 #endif
 
 // The volume controls' scale factors (unnamed).
@@ -236,8 +237,8 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     }
     SetCurrVolume(keVolumeControl_Master, 0.90909094f);
     mAudioMode = audioMode;
-    mPreset = 0;
-    SetPreset(0);
+    mPreset = kSoundPreset_TastyMix;
+    SetPreset(kSoundPreset_TastyMix);
     LoadJukeboxNames(kpJukeboxConfigFilename);
     SetCurrVolume(keVolumeControl_Jukebox, 1.0f);
     SetCurrVolume(keVolumeControl_Uber, 1.0f);
@@ -655,29 +656,29 @@ int cBXAudio::Surface(cBoarder* rider)
     }
     switch (surface) {
     case 0:
-    case 3:
-    case 4:
+    case eST_Snow_Powder:
+    case eST_Snow_DeepPowder:
         return SOUND_SURFACE_POWDER;
-    case -1:
-    case 1:
+    case eST_Undefined:
+    case eST_Snow_Packed:
     case 7:
     case 8:
     case 20:
         return SOUND_SURFACE_PACK;
-    case 2:
+    case eST_Snow_Loose:
         return SOUND_SURFACE_LOOSE;
-    case 5:
+    case eST_Ice_Surface:
     case 6:
         return SOUND_SURFACE_ICE;
     case 9:
     case 10:
     case 11:
         return SOUND_SURFACE_ROCK;
-    case 12:
+    case eST_Wood_Surface:
         return SOUND_SURFACE_WOOD;
-    case 13:
+    case eST_Metal_Surface:
         return SOUND_SURFACE_METAL;
-    case 14:
+    case eST_Glass_Surface:
         return SOUND_SURFACE_GLASS;
     case 18:
     case 19:
@@ -761,7 +762,7 @@ int cBXAudio::GetClosestCamera(const cBoarder* rider)
     if (cAppMan::TheAppMan->Game == 0) {
         return 0;
     }
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         return rider->ViewIndex;
     }
     if (GetNumViews() == 1) {
@@ -775,7 +776,7 @@ INCLUDE_ASM("sound/bxaudio", BeginChatter__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BeginChatter(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, 0);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -794,7 +795,7 @@ INCLUDE_ASM("sound/bxaudio", BeginGlide__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::BeginGlide(cBoarder* rider, int surface)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 4);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -823,7 +824,7 @@ INCLUDE_ASM("sound/bxaudio", BeginCarve__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::BeginCarve(cBoarder* rider, int surface)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 3);
         OPTS_Vol(0);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -970,11 +971,13 @@ void cBXAudio::InGameLoad()
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
     }
+    markLoadStep("InGameLoadStart");
     FileParser levels(kpAudioConfigFilename, 0x10);
     ReadVolumeScaling(&levels, "IGLEVELSCALING", track);
     i = 5; // retail sets it before these calls
     MenuSoundHandle = -1;
     ClearBankUse();
+    markLoadStep("InGameLoadA");
     while (i >= 0) {
         RiderSoundHandles[i] = -1;
         i--;
@@ -984,8 +987,10 @@ void cBXAudio::InGameLoad()
                          GetCurrAppliedVolumePtr(keVolumeControl_Character), -1);
     SPEECH_LoadConfig(SPEECH_CHARACTER, "ANIM");
     ASYNCSYS_Init(0, 0);
+    markLoadStep("InGameLoadB");
     SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "NARR",
                          GetCurrAppliedVolumePtr(keVolumeControl_PA), 2);
+    markLoadStep("InGameLoadC");
     switch (gGameData.Roster.Course) {
     case kVenueGaribaldi:
     case kVenueSnowdream:
@@ -1004,9 +1009,12 @@ void cBXAudio::InGameLoad()
         break;
     }
     LoadBoardPrograms();
+    markLoadStep("InGameLoadD");
     SetSectionSongs(track);
+    markLoadStep("InGameLoadE");
     cAppMan::TheAppMan->Game->DebugMenu->SoundMenu.setupSongs();
 
+    markLoadStep("InGameLoadF");
     char path[0x80];
     NumBankNames = 0;
     FileParser banks(kpSoundBankConfigFilename, 0x10);
@@ -1068,6 +1076,7 @@ void cBXAudio::InGameLoad()
     CROWD_Init(kpCrowdConfigFilename, track, GetNumViews(), 3);
     LoadAmbienceNames(kpChantConfigFilename);
     LoadNarratorBreakpoints(track);
+    markLoadStep("InGameLoadG");
 }
 #endif
 
@@ -1101,7 +1110,7 @@ void cBXAudio::InGameInit()
     SpeechAmountLimit = 10;
     for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         cBoarder* rider = cAppMan::TheAppMan->Game->getRider(i);
-        if (rider->Unknown41C == 1) {
+        if (rider->Driver == kDriver_Player) {
             int value = rider->Entry->Rank;
             if (value < SpeechAmountLimit) {
                 SpeechAmountLimit = 10 - value;
@@ -1251,33 +1260,33 @@ void cBXAudio::SetCurrVolume(int control, float volume)
     volume = SNDOPTS_MIN(volume, 1.0f) < 0.0f ? 0.0f : SNDOPTS_MIN(volume, 1.0f);
     tSoundVolume& pCurrVolume = mSoundVolume[control];
     switch (control) {
-    case 0:
+    case keVolumeControl_Master:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume;
         SNDmastervol(static_cast<char>(pCurrVolume.appliedVolume * 127.0f));
         break;
-    case 1:
+    case keVolumeControl_Music:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gMusicScaling;
         updateVolume();
         break;
-    case 2:
+    case keVolumeControl_PA:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gPASpchScaling;
         break;
-    case 3:
+    case keVolumeControl_Character:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gCharSpchScaling;
         break;
-    case 4:
+    case keVolumeControl_SFX:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gSFXScaling;
         break;
-    case 5:
+    case keVolumeControl_Jukebox:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gJukeboxScaling;
         break;
-    case 6:
+    case keVolumeControl_Uber:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume * gUberScaling;
         break;
@@ -1575,21 +1584,21 @@ void cBXAudio::PlayVolumeSample(int value)
 {
     switch (value) {
     case -1:
-    case 0:
-        PlayVolumeSample(4);
-        PlayVolumeSample(1);
+    case keVolumeControl_Master:
+        PlayVolumeSample(keVolumeControl_SFX);
+        PlayVolumeSample(keVolumeControl_Music);
         break;
-    case 2:
+    case keVolumeControl_PA:
         SFX_Begin(SOUND_BANK_MAIN, 0x40);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_PA));
         SFX_End();
         break;
-    case 3:
+    case keVolumeControl_Character:
         SFX_Begin(SOUND_BANK_MAIN, 0x40);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character));
         SFX_End();
         break;
-    case 4:
+    case keVolumeControl_SFX:
         func_00212680();
         break;
     }
@@ -1603,26 +1612,26 @@ void cBXAudio::PlayVolumeTick(int which)
 {
     switch (which) {
     case -1:
-    case 0:
+    case keVolumeControl_Master:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         SFX_End();
         break;
-    case 2:
+    case keVolumeControl_PA:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_PA));
         SFX_End();
         break;
-    case 3:
+    case keVolumeControl_Character:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_Character));
         SFX_End();
         break;
-    case 4:
+    case keVolumeControl_SFX:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_SFX));
         SFX_End();
         break;
-    case 1:
+    case keVolumeControl_Music:
         SFX_Begin(SOUND_BANK_MAIN, 0x70);
         OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_Music));
         SFX_End();
@@ -2139,7 +2148,7 @@ INCLUDE_ASM("sound/bxaudio", Punch__8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 void cBXAudio::Punch(cBoarder* puncher, cBoarder* victim)
 {
-    if (puncher->Unknown41C == 1 || victim->Unknown41C == 1) {
+    if (puncher->Driver == kDriver_Player || victim->Driver == kDriver_Player) {
         int now = cAppMan::TheAppMan->TimerTick;
         if (now - gLastPunchSoundTick > 30) {
             int patch = (SndRand() & 0x7FFF) * 2 / 0x7FFF + 0x5A;
@@ -2187,7 +2196,7 @@ INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
 // The surface's sound for the player's landing (unnamed), louder the harder the board digs in.
 void cBXAudio::func_00216D58(cBoarder* rider)
 {
-    if (rider->Unknown41C != 1) {
+    if (rider->Driver != kDriver_Player) {
         return;
     }
     int vol = BXAUDIO_CLAMP(BXAUDIO_SCALE(GetSlipSpeed(rider), 1000), 64, 127);
@@ -2213,7 +2222,7 @@ void cBXAudio::Lift(cBoarder* rider, int a2)
     int view = -1;
     if (ReplayMode()) {
         view = 0;
-    } else if (rider->Unknown41C == 1) {
+    } else if (rider->Driver == kDriver_Player) {
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) != rider) {
@@ -2242,7 +2251,7 @@ void cBXAudio::Land(cBoarder* rider, float speed)
     int view = -1;
     if (ReplayMode()) {
         view = 0;
-    } else if (rider->Unknown41C == 1) {
+    } else if (rider->Driver == kDriver_Player) {
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider) {
@@ -2256,11 +2265,11 @@ void cBXAudio::Land(cBoarder* rider, float speed)
             CROWD_PlayTrick(2, view);
         }
     }
-    if (rider->Unknown41C != 1 && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
+    if (rider->Driver != kDriver_Player && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
         return;
     }
     int curve = 0;
-    if (rider->Unknown41C != 1) {
+    if (rider->Driver != kDriver_Player) {
         curve = 1;
     }
     int vol = interpolateSoundCurve(curve, static_cast<int>(rider->LastLandSpeed));
@@ -2271,7 +2280,7 @@ void cBXAudio::Land(cBoarder* rider, float speed)
         vol = 0;
     }
     int patch;
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         patch = Surface(rider) * 8 + 1;
     } else {
         patch = Surface(rider) * 8 + 5;
@@ -2292,7 +2301,7 @@ void cBXAudio::Wipeout(cBoarder* rider, float boost)
     int view = -1;
     if (ReplayMode()) {
         view = 0;
-    } else if (rider->Unknown41C == 1) {
+    } else if (rider->Driver == kDriver_Player) {
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider) {
@@ -2323,7 +2332,7 @@ INCLUDE_ASM("sound/bxaudio", WipeoutHit__8cBXAudioP8cBoarder);
 void cBXAudio::WipeoutHit(cBoarder* rider)
 {
     SayHurt(rider);
-    if (rider->Unknown41C != 1 && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
+    if (rider->Driver != kDriver_Player && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
         return;
     }
     int vol = interpolateSoundCurve(7, static_cast<int>(rider->LastLandSpeed));
@@ -2355,7 +2364,7 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
     if (wipeout->mWipeoutSlideHandle >= 0) {
         return;
     }
-    if (wipeout->Unknown41C != 1 &&
+    if (wipeout->Driver != kDriver_Player &&
         CameraInRange(*static_cast<const t4Vector*>(&wipeout->Position), 40.0f) < 0) {
         return;
     }
@@ -2418,7 +2427,7 @@ INCLUDE_ASM("sound/bxaudio", Tweak__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::Tweak(cBoarder* rider)
 {
-    if (GetArcadeSFX() && rider->Unknown41C == 1) {
+    if (GetArcadeSFX() && rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_MAIN, 0x77);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
@@ -2485,7 +2494,7 @@ void cBXAudio::StartTurboUseCheck(cBoarder* rider)
     if (ReplayMode()) {
         return;
     }
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
         if (mTurboRef == 0) {
             MONITOR_Create(3000, reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck), rider, 0, 0, 0, 0);
@@ -2510,7 +2519,7 @@ INCLUDE_ASM("sound/bxaudio", TurboOn__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::TurboOn(cBoarder* rider, int flag)
 {
-    if (!ReplayMode() && rider->Unknown41C == 1) {
+    if (!ReplayMode() && rider->Driver == kDriver_Player) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
         int patch = 0x7A;
         if (rider->BoostPowerBar > 0.66599226f) {
@@ -2537,7 +2546,7 @@ INCLUDE_ASM("sound/bxaudio", TurboOff__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::TurboOff(cBoarder* rider)
 {
-    if (!ReplayMode() && rider->Unknown41C == 1) {
+    if (!ReplayMode() && rider->Driver == kDriver_Player) {
         if (--mTurboRef <= 0) {
             if (mTurboRef == 0) {
                 BANKMONITOR_StopHandle(mTurboHandle, 0.0f, MONITOR_BANK);
@@ -2552,7 +2561,7 @@ INCLUDE_ASM("sound/bxaudio", TurboDeny__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::TurboDeny(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
         SFX_Begin(SOUND_BANK_MAIN, 0x6C);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -2566,7 +2575,7 @@ INCLUDE_ASM("sound/bxaudio", ChangePosition__8cBXAudioP8cBoarderT1T1ii);
 #ifdef SKIP_ASM
 void cBXAudio::ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to)
 {
-    if (rider1->Unknown41C != 1 && GetFocusRider(-1) != rider1) {
+    if (rider1->Driver != kDriver_Player && GetFocusRider(-1) != rider1) {
         return;
     }
     if (to == 0 && !PlayHistoryExists(0)) {
@@ -3177,8 +3186,8 @@ INCLUDE_ASM("sound/bxaudio", PrevPreset__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PrevPreset()
 {
-    if (mPreset == 0) {
-        mPreset = 5;
+    if (mPreset == kSoundPreset_TastyMix) {
+        mPreset = kSoundPreset_NoSound;
     } else {
         mPreset--;
     }
@@ -3191,8 +3200,8 @@ INCLUDE_ASM("sound/bxaudio", NextPreset__8cBXAudio);
 void cBXAudio::NextPreset()
 {
     mPreset++;
-    if (mPreset == 6) {
-        mPreset = 0;
+    if (mPreset == kSoundPreset_Count) {
+        mPreset = kSoundPreset_TastyMix;
     }
     SetPreset(mPreset);
 }
@@ -3205,7 +3214,7 @@ void cBXAudio::SetPreset(int Preset)
     const float kLevel = 10.0f / 11.0f;
     mPreset = Preset;
     switch (Preset) {
-    case 0:
+    case kSoundPreset_TastyMix:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, kLevel);
@@ -3213,7 +3222,7 @@ void cBXAudio::SetPreset(int Preset)
         SetArcadeSFX(1);
         SetSpeechAmount(kLevel);
         break;
-    case 1:
+    case kSoundPreset_NoSpeech:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3221,7 +3230,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
-    case 2:
+    case kSoundPreset_NoMusic:
         SetCurrVolume(keVolumeControl_Music, 0.0f);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, kLevel);
@@ -3229,7 +3238,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(kLevel);
         SetArcadeSFX(1);
         break;
-    case 3:
+    case kSoundPreset_SFXOnly:
         SetCurrVolume(keVolumeControl_Music, 0.0f);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3237,7 +3246,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
-    case 4:
+    case kSoundPreset_MusicOnly:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, 0.0f);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3245,7 +3254,7 @@ void cBXAudio::SetPreset(int Preset)
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
-    case 5:
+    case kSoundPreset_NoSound:
         SetCurrVolume(keVolumeControl_Music, 0.0f);
         SetCurrVolume(keVolumeControl_SFX, 0.0f);
         SetCurrVolume(keVolumeControl_PA, 0.0f);
@@ -3302,7 +3311,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
         if (rider == GetFocusRider(-1)) {
             MusicSectionRider = rider;
             switch (*event) {
-            case 2:
+            case PE_MusicSection1:
                 SectionEntered = 1;
                 if (MusicSection == 0) {
                     MusicSection = 1;
@@ -3310,13 +3319,13 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                     MUSIC_Event(1);
                 }
                 break;
-            case 3:
+            case PE_MusicInnerSection1:
                 InnerSectionEntered = 1;
                 if (MusicSection == 1) {
                     MusicInnerSection = 1;
                 }
                 break;
-            case 4:
+            case PE_MusicSection2:
                 SectionEntered = 2;
                 if (MusicSection == 0) {
                     MusicSection = 2;
@@ -3324,13 +3333,13 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                     MUSIC_Event(3);
                 }
                 break;
-            case 5:
+            case PE_MusicInnerSection2:
                 InnerSectionEntered = 2;
                 if (MusicSection == 2) {
                     MusicInnerSection = 2;
                 }
                 break;
-            case 6:
+            case PE_MusicSection3:
                 SectionEntered = 3;
                 if (MusicSection == 0) {
                     MusicSection = 3;
@@ -3338,7 +3347,7 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
                     MUSIC_Event(5);
                 }
                 break;
-            case 7:
+            case PE_MusicInnerSection3:
                 InnerSectionEntered = 3;
                 if (MusicSection == 3) {
                     MusicInnerSection = 3;
@@ -3348,37 +3357,37 @@ void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
         }
     } else if (rider == MusicSectionRider) {
         switch (*event) {
-        case 2:
+        case PE_MusicSection1:
             if (MusicSection == 1) {
                 SectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 3:
+        case PE_MusicInnerSection1:
             if (MusicInnerSection == 1) {
                 InnerSectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 4:
+        case PE_MusicSection2:
             if (MusicSection == 2) {
                 SectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 5:
+        case PE_MusicInnerSection2:
             if (MusicInnerSection == 2) {
                 InnerSectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 6:
+        case PE_MusicSection3:
             if (MusicSection == 3) {
                 SectionEntered = 0;
                 DelayMusicEvent(event);
             }
             break;
-        case 7:
+        case PE_MusicInnerSection3:
             if (MusicInnerSection == 3) {
                 InnerSectionEntered = 0;
                 DelayMusicEvent(event);
@@ -3404,14 +3413,14 @@ INCLUDE_ASM("sound/bxaudio", MusicEventCallback__8cBXAudioP16cMonitorInstance);
 int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
 {
     switch (Inst->mData1) {
-    case 2:
+    case PE_MusicSection1:
         if (SectionEntered != 1 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
             MUSIC_Event(2);
         }
         break;
-    case 3:
+    case PE_MusicInnerSection1:
         if (InnerSectionEntered != 1) {
             MusicSection = 0;
             PhraseSection = 0;
@@ -3419,14 +3428,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MUSIC_Event(2);
         }
         break;
-    case 4:
+    case PE_MusicSection2:
         if (SectionEntered != 2 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
             MUSIC_Event(4);
         }
         break;
-    case 5:
+    case PE_MusicInnerSection2:
         if (InnerSectionEntered != 2) {
             MusicSection = 0;
             PhraseSection = 0;
@@ -3434,14 +3443,14 @@ int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
             MUSIC_Event(4);
         }
         break;
-    case 6:
+    case PE_MusicSection3:
         if (SectionEntered != 3 && MusicInnerSection == 0) {
             MusicSection = 0;
             PhraseSection = 0;
             MUSIC_Event(6);
         }
         break;
-    case 7:
+    case PE_MusicInnerSection3:
         if (InnerSectionEntered != 3) {
             MusicSection = 0;
             PhraseSection = 0;
@@ -3845,7 +3854,7 @@ INCLUDE_ASM("sound/bxaudio", BindingsOff__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BindingsOff(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, 0x51);
         OPTS_Vol(127);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
@@ -3860,7 +3869,7 @@ INCLUDE_ASM("sound/bxaudio", BindingsOn__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::BindingsOn(cBoarder* rider)
 {
-    if (rider->Unknown41C == 1) {
+    if (rider->Driver == kDriver_Player) {
         SFX_Begin(SOUND_BANK_BOARD, 0x50);
         OPTS_Vol(127);
         OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));

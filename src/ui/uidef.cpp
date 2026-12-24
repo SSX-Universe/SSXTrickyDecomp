@@ -65,14 +65,14 @@ INCLUDE_ASM("ui/uidef", render__10cFE3DGroupi);
 void cFE3DGroup::render(int value)
 {
     if (Visible) {
-        cGraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + DrawLayer);
         cUnknown270218 matrix;
         static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
         copyMatrix(&matrix, reinterpret_cast<const t4Matrix*>(value));
         cListFE3DRenderOp op;
-        op.Unknown4 = reinterpret_cast<int>(&matrix);
+        op.Matrix = reinterpret_cast<int>(&matrix);
         List.traverseFlat(&op);
         graphics->SetDrawLayer(saved);
     }
@@ -84,7 +84,7 @@ INCLUDE_ASM("ui/uidef", renderText__10cFE3DGroup);
 void cFE3DGroup::renderText()
 {
     if (Visible) {
-        cGraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + DrawLayer);
         cListFE3DRenderTextOp op;
@@ -314,23 +314,23 @@ INCLUDE_ASM("ui/uidef", setActiveDefaultStartData__10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DThing::setActiveDefaultStartData()
 {
-    if (Unknown1C == 0) {
+    if (HasTweenStart == 0) {
         switch (TweenKind) {
-        case 1:
-        case 2:
+        case kTween_Position:
+        case kTween_Offset:
             setTweenStart(TweenKind, Position);
             break;
-        case 3:
+        case kTween_Size:
         case 6:
             setTweenStart(TweenKind, t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
             break;
-        case 4:
+        case kTween_Scale:
             setTweenStart(TweenKind, t4Vector(1.0f, 1.0f, 1.0f, 0.0f));
             break;
-        case 5:
+        case kTween_Colour:
             setTweenStart(TweenKind, reinterpret_cast<const t4Vector&>(Colour));
             break;
-        case 0:
+        case kTween_None:
             break;
         }
     }
@@ -339,50 +339,50 @@ void cFE3DThing::setActiveDefaultStartData()
 
 INCLUDE_ASM("ui/uidef", setTweenStart__10cFE3DThingiRC8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DThing::setTweenStart(int index, const t4Vector& value)
+void cFE3DThing::setTweenStart(int kind, const t4Vector& value)
 {
-    switch (index) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    switch (kind) {
+    case kTween_Position:
+    case kTween_Offset:
+    case kTween_Size:
+    case kTween_Scale:
     case 6:
-        Unknown40 = value;
+        TweenStart = value;
         break;
-    case 5:
-        reinterpret_cast<tARGB&>(Unknown40) = reinterpret_cast<const tARGB&>(value);
+    case kTween_Colour:
+        reinterpret_cast<tARGB&>(TweenStart) = reinterpret_cast<const tARGB&>(value);
         break;
     default:
         return;
     }
-    Unknown1C = 1;
+    HasTweenStart = 1;
 }
 #endif
 
 INCLUDE_ASM("ui/uidef", setTween__10cFE3DThingiRC8t4Vectorii);
 #ifdef SKIP_ASM
-void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int loop)
+void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int repeat)
 {
     switch (kind) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case kTween_Position:
+    case kTween_Offset:
+    case kTween_Size:
+    case kTween_Scale:
     case 6:
-        Unknown50 = target;
+        TweenTarget = target;
         break;
-    case 5:
-        reinterpret_cast<tARGB&>(Unknown50) = reinterpret_cast<const tARGB&>(target);
+    case kTween_Colour:
+        reinterpret_cast<tARGB&>(TweenTarget) = reinterpret_cast<const tARGB&>(target);
         break;
     default:
         return;
     }
     TweenKind = kind;
     TweenDuration = duration;
-    Unknown2C = loop;
+    TweenRepeat = repeat;
     TweenTime = 0;
     TweenReversed = 0;
-    Unknown18 = 0;
+    TweenStarted = 0;
 }
 #endif
 
@@ -390,7 +390,7 @@ INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DThing::skipActivity()
 {
-    if (Active != 0 && Unknown2C == 0) {
+    if (Active && TweenRepeat == kTweenRepeat_Once) {
         TweenTime = TweenDuration;
         updateActivity();
     }
@@ -401,7 +401,7 @@ INCLUDE_ASM("ui/uidef", resetActivity__10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DThing::resetActivity()
 {
-    Unknown18 = 1;
+    TweenStarted = 1;
     TweenTime = 0;
     updateActivity();
 }
@@ -409,11 +409,10 @@ void cFE3DThing::resetActivity()
 
 INCLUDE_ASM("ui/uidef", getOverlay__FPvi);
 #ifdef SKIP_ASM
-// A member of an object the callers pass in a0 (not used here); the record index is the second argument.
-// Descriptive name: Returns the overlay picture with the index.
+// Descriptive name: Returns the overlay picture with the index. The first argument is not used.
 void* getOverlay(void* object, int index)
 {
-    return getPicture(static_cast<cApplication*>(cAppMan::TheAppMan)->Pictures, index);
+    return getPicture(cAppMan::TheAppMan->Pictures, index);
 }
 #endif
 
@@ -423,7 +422,7 @@ INCLUDE_ASM("ui/uidef", resetActivity__10cFE3DGroup);
 
 INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DGroup);
 
-INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DGroupRC8t4Vector);
+INCLUDE_ASM("ui/uidef", moveBy__10cFE3DGroupRC8t4Vector);
 
 INCLUDE_ASM("ui/uidef", first__10cFE3DGroup);
 
@@ -507,7 +506,7 @@ INCLUDE_ASM("ui/uidef", getRotation__10cFE3DThingP8t3Vector);
 
 INCLUDE_ASM("ui/uidef", getRotationPtr__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DThingRC8t4Vector);
+INCLUDE_ASM("ui/uidef", moveBy__10cFE3DThingRC8t4Vector);
 
 INCLUDE_ASM("ui/uidef", setPosition__10cFE3DThingRC8t4Vector);
 
@@ -523,9 +522,9 @@ INCLUDE_ASM("ui/uidef", renderText__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", render__10cFE3DThingi);
 
-INCLUDE_ASM("ui/uidef", func_002ACBF0__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", getHashName__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", func_002ACBF8__10cFE3DThingi);
+INCLUDE_ASM("ui/uidef", setHashName__10cFE3DThingi);
 
 INCLUDE_ASM("ui/uidef", setDrawLayer__10cFE3DThingi);
 
@@ -537,7 +536,7 @@ INCLUDE_ASM("ui/uidef", getColour__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", setColour__10cFE3DThingffff);
 
-INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC5tARGB);
+INCLUDE_ASM("ui/uidef", setColour__10cFE3DThingRC5tARGB);
 
 INCLUDE_ASM("ui/uidef", updateActivity__10cFE3DThing);
 
@@ -585,7 +584,7 @@ INCLUDE_ASM("ui/uidef", setPrev__9cListNodeP9cListNode);
 
 INCLUDE_ASM("ui/uidef", setID__9cListNodei);
 
-INCLUDE_ASM("ui/uidef", getTrickID__9cListNode);
+INCLUDE_ASM("ui/uidef", getID__9cListNode);
 
 INCLUDE_ASM("ui/uidef", next__9cListNode);
 

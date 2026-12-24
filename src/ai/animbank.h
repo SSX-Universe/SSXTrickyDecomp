@@ -151,6 +151,9 @@ public:
     /* 0x14 */ int Request;
 };
 
+// Descriptive names: the sets of animation banks cAnimBankMan::loadMode loads.
+enum tAnimBankMode { kAnimBanks_FrontEnd = 0, kAnimBanks_Race = 1, kAnimBanks_Lesson = 2, kAnimBanks_None = 4 };
+
 // The animation manager at gAnimBankMan. Each entry points back to the shared bank.
 // Descriptive name: The manager of the animation banks.
 class cAnimBankMan {
@@ -187,7 +190,7 @@ public:
     void InitAnimationNameHash();
 
     /* 0x000 */ tAnimMemBank Bank;
-    /* 0x010 */ int Unknown010;
+    /* 0x010 */ int Mode;
     /* 0x014 */ int Unknown014;
     /* 0x018 */ int Pending[0x1BE];
     /* 0x710 */ cAsyncBigFile File;

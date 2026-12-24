@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/sseqpaus", SNDseqpause);
 #ifdef SKIP_ASM
+// Pauses a playing sequence and stops its notes. Returns its status.
 int SNDseqpause(int handle)
 {
     int result;
@@ -21,10 +22,9 @@ int SNDseqpause(int handle)
         return index;
     }
     seq = &sndms.ssi[index];
-    // 3 is playing, 5 is paused (SNDseqresume undoes this).
-    if (seq->status == 3) {
-        seq->status = 5;
-        for (i = 0; i < 24; i++) {
+    if (seq->status == SEQSTATUS_PLAYING) {
+        seq->status = SEQSTATUS_PAUSED;
+        for (i = 0; i < MIDI_NUMPARTIALS; i++) {
             partial = &sndms.smp[i];
             if (partial->seqindex == index && partial->shandle >= 0) {
                 SNDstop(partial->shandle);

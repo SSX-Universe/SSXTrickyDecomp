@@ -277,7 +277,7 @@ void cBoarder::checkObjectCollisions()
     {
         tIntersectInfo info;
         cWorldBoarder test(&Unknown470, true);
-        test.setUnknown2F0(1);
+        test.setFrontOnly(true);
         float depth = staticObjectIntersect(&gCourseData, &test, &info);
         if (depth >= 0.0f) {
             if (MotionState == MS_Ground) {
@@ -292,7 +292,7 @@ void cBoarder::checkObjectCollisions()
             hit.Unknown30 = speed;
             onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this), reinterpret_cast<const tScriptPose*>(&hit),
                           reinterpret_cast<const tScriptPose*>(&info));
-            if (inst->m_iFlags & 0x80) {
+            if (inst->m_iFlags & INST_SOLID) {
                 doObjectCollision(inst, hit, info, depth);
             }
             gpBXAudio->CollisionSound(this, inst);
@@ -350,7 +350,7 @@ void cBoarder::checkObjectCollisions()
                     onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this),
                                   reinterpret_cast<const tScriptPose*>(&hit),
                                   reinterpret_cast<const tScriptPose*>(&info));
-                    if (inst->m_iFlags & 0x80) {
+                    if (inst->m_iFlags & INST_SOLID) {
                         doObjectCollision(inst, hit, info, depth);
                         gpBXAudio->CollisionSound(this, inst);
                     }
@@ -526,7 +526,7 @@ bool cBoarder::checkTerrainCollision()
 {
     tIntersectInfo info;
     cWorldBoarder test(&Unknown470, true);
-    test.setUnknown2E0(GroundNormal);
+    test.setIgnoredNormal(GroundNormal);
     float depth = terrainIntersect(&gCourseData, &test, &info, 0);
     if (depth > 0.0f) {
         float along = GroundNormal * info.Inorm;

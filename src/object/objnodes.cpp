@@ -68,32 +68,32 @@ void func_001C72E8(cGame* game)
     }
     float farZ = 30000.0f;
     if (cAppMan::TheAppMan->Game->Replay != 0 && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
-        if (!(game->CourseConf->Unknown60 < farZ)) {
-            farZ = game->CourseConf->Unknown60;
+        if (!(game->CourseConf->FarClip < farZ)) {
+            farZ = game->CourseConf->FarClip;
         }
-    } else if (cAppMan::TheAppMan->Game->AI->CurrentAIState == 1) {
-        farZ = game->CourseConf->Unknown60 < 30000.0f ? 30000.0f : game->CourseConf->Unknown60;
+    } else if (cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_PreRace) {
+        farZ = game->CourseConf->FarClip < 30000.0f ? 30000.0f : game->CourseConf->FarClip;
     } else if (game->CourseConf != 0) {
         if (game->NumViews >= 2) {
-            farZ = game->CourseConf->Unknown64;
+            farZ = game->CourseConf->SplitFarClip;
         } else {
-            farZ = game->CourseConf->Unknown60;
+            farZ = game->CourseConf->FarClip;
         }
     }
-    graphics->SetTextureClamp(0, 0);
+    graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     if (game->NumViews >= 2) {
         graphics->ModelSort = MODELSORT_NONE;
     } else {
         graphics->ModelSort = MODELSORT_DEPTH;
     }
-    float brightness = 0.0f;
+    float lastPicture = 0.0f;
     for (int i = 0; i < game->NumViews; i++) {
         game->CurrentView = i;
         graphics->SetViewportWindow(reinterpret_cast<const tViewportWindow&>(game->Views[i].Window));
         graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
                                          (game->Views + game->CurrentView)->View.Unknown54, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
-        graphics->SetBlendMode(0);
+        graphics->SetBlendMode(GM_BLEND_OPAQUE);
         int layer = graphics->GetDrawLayer();
         graphics->SetDrawLayer(3);
         renderBuckets(game);
@@ -103,14 +103,14 @@ void func_001C72E8(cGame* game)
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->drawPatches();
         graphics->SetDrawLayer(layer);
-        if (game->Views[game->CurrentView].View.Unknown58 > brightness) {
-            brightness = game->Views[game->CurrentView].View.Unknown58;
+        if (game->Views[game->CurrentView].View.Unknown58 > lastPicture) {
+            lastPicture = game->Views[game->CurrentView].View.Unknown58;
         }
     }
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
-        graphics->SetScreenBrightness(0.0f);
+        graphics->SetLastPictureWeight(0.0f);
     } else {
-        graphics->SetScreenBrightness(clamp(brightness, 0.0f, 1.0f));
+        graphics->SetLastPictureWeight(clamp(lastPicture, 0.0f, 1.0f));
     }
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
@@ -134,9 +134,9 @@ void cTerrainObjNode::render()
     float value = 30000.0f;
     if (game != 0 || game->CourseConf != 0) {
         if (game->NumViews >= 2) {
-            value = game->CourseConf->Unknown64;
+            value = game->CourseConf->SplitFarClip;
         } else {
-            value = game->CourseConf->Unknown60;
+            value = game->CourseConf->FarClip;
         }
     }
     listGroupsNear(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
@@ -208,13 +208,13 @@ void cSkyBoxObjNode::render()
     setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
-    graphics->SetPixelTest(2, 0, 0.08f);
-    graphics->RenderModel(Data, Data->UnknownC, transform, &lights.Matrix0, 0, 0);
-    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
+    graphics->RenderModel(Data, Data->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
-    graphics->SetTextureClamp(0, 0);
+    graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     graphics->SetDrawLayer(previous);
 }
 #endif

@@ -36,9 +36,8 @@ inline const unsigned short* appText(int id)
 {
     return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
 }
-// These two return nothing: only then does cHUDOverlay::drawText match, and nobody uses a result.
-// Descriptive name: fills a 16-bit text in from a 16-bit format.
-void formatText(unsigned short* out, const unsigned short* format, ...); // vsprintf into a 16-bit buffer
+// Descriptive name: sprintf with a 16-bit text and a 16-bit format.
+void formatText(unsigned short* out, const unsigned short* format, ...);
 void usprintf(unsigned short* out, const char* format, ...); // the same with a plain-char format
 
 #endif /* UI_OVERLAYMAN_CALLEES_H */

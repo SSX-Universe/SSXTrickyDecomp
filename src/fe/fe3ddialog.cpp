@@ -24,16 +24,16 @@ INCLUDE_ASM("fe/fe3ddialog", __11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
 cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(state, parent)
 {
-    for (int i = 0; i < 5; i++) {
-        EdgeRecords[i] = -1;
+    for (int i = 0; i < kDialogPicture_Count; i++) {
+        Pictures[i] = -1;
     }
     setSize(100.0f, 30.0f, 0.0f, 0.0f);
     FocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
     UnfocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
     DisabledColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
     DisabledFocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
-    EdgeRecords[4] = 0x11;
-    EdgeRecords[3] = 0x12;
+    Pictures[kDialogPicture_BottomLeft] = 0x11;
+    Pictures[kDialogPicture_BottomRight] = 0x12;
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     Colour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
@@ -55,81 +55,79 @@ void cFE3DDialog::drawBox()
     float y = Position.Vector.Y;
     float width = Size.Vector.X;
     float height = Size.Vector.Y;
-    if (func_00268DB0()) {
+    if (hasTopEdge()) {
         y += EdgeHeight - overlap;
         height -= EdgeHeight - overlap;
     }
-    if (func_00268D90()) {
+    if (hasBottomEdge()) {
         height -= EdgeHeight - overlap;
     }
-    drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
+    drawPictureSized(getOverlay(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
     if (EdgeHeight != 0.0f) {
         x = Position.Vector.X + inset;
         y = Position.Vector.Y + EdgeHeight - half;
         width = Size.Vector.X - (inset + inset);
         height = half - overlap;
-        if (func_00268DB0()) {
-            drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
+        if (hasTopEdge()) {
+            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
         }
-        if (func_00268D90()) {
+        if (hasBottomEdge()) {
             y = Position.Vector.Y + Size.Vector.Y - EdgeHeight + overlap;
-            drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
+            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
         }
         graphics->SetDrawLayer(saved + 1);
         gShapeRenderer.setColour(EdgeColour);
         width = Size.Vector.X * 0.5f;
         height = EdgeHeight;
-        if (func_00268DB0()) {
+        if (hasTopEdge()) {
             x = Position.Vector.X;
             y = Position.Vector.Y;
-            drawPictureSized(getOverlay(this, EdgeRecords[1]), x, y, width, height, 0);
+            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_TopLeft]), x, y, width, height, 0);
             x = Position.Vector.X + Size.Vector.X;
             y = Position.Vector.Y;
-            drawPictureSized(getOverlay(this, EdgeRecords[2]), x, y, width, height, 8);
+            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_TopRight]), x, y, width, height, 8);
         }
-        if (func_00268D90()) {
+        if (hasBottomEdge()) {
             x = Position.Vector.X + Size.Vector.X;
             y = Position.Vector.Y + Size.Vector.Y;
-            drawPictureSized(getOverlay(this, EdgeRecords[3]), x, y, width, height, 0xC);
+            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_BottomRight]), x, y, width, height, 0xC);
             x = Position.Vector.X;
             y = Position.Vector.Y + Size.Vector.Y;
-            drawPictureSized(getOverlay(this, EdgeRecords[4]), x, y, width, height, 4);
+            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_BottomLeft]), x, y, width, height, 4);
         }
         graphics->SetDrawLayer(saved);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3ddialog", func_002686C0__11cFE3DDialogf);
+INCLUDE_ASM("fe/fe3ddialog", placeInMiddle__11cFE3DDialogf);
 #ifdef SKIP_ASM
-// A box across the screen in the middle, y high, with edges above and below.
-void cFE3DDialog::func_002686C0(float y)
+void cFE3DDialog::placeInMiddle(float height)
 {
-    EdgeRecords[1] = 0x17;
-    EdgeRecords[2] = 0x18;
-    EdgeRecords[4] = 0x15;
-    EdgeRecords[3] = 0x16;
-    unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    Pictures[kDialogPicture_TopLeft] = 0x17;
+    Pictures[kDialogPicture_TopRight] = 0x18;
+    Pictures[kDialogPicture_BottomLeft] = 0x15;
+    Pictures[kDialogPicture_BottomRight] = 0x16;
+    setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
-    setPosition(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f);
-    EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, EdgeRecords[4]))->ScaleY;
+    setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
+    setPosition(0.0f, (480.0f - height) * 0.5f, 0.0f, 1.0f);
+    EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, Pictures[kDialogPicture_BottomLeft]))->ScaleY;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268808__11cFE3DDialogf);
+INCLUDE_ASM("fe/fe3ddialog", placeAtTop__11cFE3DDialogf);
 #ifdef SKIP_ASM
-// A box across the screen from the top, y high, with an edge below only.
-void cFE3DDialog::func_00268808(float y)
+void cFE3DDialog::placeAtTop(float height)
 {
-    EdgeRecords[1] = -1;
-    EdgeRecords[2] = -1;
-    EdgeRecords[4] = 0x11;
-    EdgeRecords[3] = 0x12;
+    Pictures[kDialogPicture_TopLeft] = -1;
+    Pictures[kDialogPicture_TopRight] = -1;
+    Pictures[kDialogPicture_BottomLeft] = 0x11;
+    Pictures[kDialogPicture_BottomRight] = 0x12;
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
-    unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
+    setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
 }
@@ -183,25 +181,25 @@ INCLUDE_ASM("fe/fe3ddialog", func_00268CE0__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("fe/fe3ddialog", isDialog__11cFE3DDialog);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D00__11cFE3DDialogf);
+INCLUDE_ASM("fe/fe3ddialog", setEdgeHeight__11cFE3DDialogf);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D08__11cFE3DDialog);
+INCLUDE_ASM("fe/fe3ddialog", getEdgeHeight__11cFE3DDialog);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D10__11cFE3DDialogRC5tARGB);
+INCLUDE_ASM("fe/fe3ddialog", setEdgeColour__11cFE3DDialogRC5tARGB);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D38__11cFE3DDialog);
+INCLUDE_ASM("fe/fe3ddialog", getEdgeColour__11cFE3DDialog);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D60__11cFE3DDialogii);
+INCLUDE_ASM("fe/fe3ddialog", setPicture__11cFE3DDialogii);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D70__11cFE3DDialogi);
+INCLUDE_ASM("fe/fe3ddialog", getPicture__11cFE3DDialogi);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D80__11cFE3DDialogi);
+INCLUDE_ASM("fe/fe3ddialog", setMiddlePicture__11cFE3DDialogi);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D88__11cFE3DDialog);
+INCLUDE_ASM("fe/fe3ddialog", getMiddlePicture__11cFE3DDialog);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268D90__11cFE3DDialog);
+INCLUDE_ASM("fe/fe3ddialog", hasBottomEdge__11cFE3DDialog);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268DB0__11cFE3DDialog);
+INCLUDE_ASM("fe/fe3ddialog", hasTopEdge__11cFE3DDialog);
 
 INCLUDE_ASM("fe/fe3ddialog", _$_11cFE3DDialog);
 
@@ -225,7 +223,7 @@ INCLUDE_ASM("fe/fe3ddialog", resetActivity__11cFE3DWGroup);
 
 INCLUDE_ASM("fe/fe3ddialog", skipActivity__11cFE3DWGroup);
 
-INCLUDE_ASM("fe/fe3ddialog", onInput__11cFE3DWGroupPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3ddialog", onInput__11cFE3DWGroupPC10cFE3DInput);
 
 INCLUDE_ASM("fe/fe3ddialog", update__11cFE3DWGroup);
 
@@ -239,7 +237,7 @@ INCLUDE_ASM("fe/fe3ddialog", destroyListNode__11cFE3DWGroup);
 
 INCLUDE_ASM("fe/fe3ddialog", getExtent__11cFE3DWGroupP8t4VectorT1);
 
-INCLUDE_ASM("fe/fe3ddialog", unknownSlot13__11cFE3DWGroupRC8t4Vector);
+INCLUDE_ASM("fe/fe3ddialog", moveBy__11cFE3DWGroupRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3ddialog", _$_11cFE3DWGroup);
 

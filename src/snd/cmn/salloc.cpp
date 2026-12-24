@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_isreserved__Fii);
 #ifdef SKIP_ASM
+// Whether the voice is among the first count that SNDVOICEI_alloc has picked.
 int SNDVOICEI_isreserved(int voice, int count)
 {
     for (int i = 0; i < count; i++) {
@@ -20,12 +21,12 @@ int SNDVOICEI_isreserved(int voice, int count)
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_alloc__FiiPiii);
 #ifdef SKIP_ASM
 // Takes numchan channels out of [first, end): free ones first, longest free first, then the lowest priority
-// ones. Returns the first channel and its new handle, or -9.
+// ones. Returns the first channel, with its new handle in *handle, or SNDERR_NONEFREE.
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
 {
     int i;
     int found = 0;
-    int result = -9;
+    int result = SNDERR_NONEFREE;
     CHANPUB* chan;
     int voice;
     int best;
@@ -34,7 +35,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
     for (i = 0; i < numchan; i++) {
         sndvoicereserved[i] = -1;
     }
-    lasthandle += 0x100;
+    lasthandle += 0x100; // the low byte is the channel
     if (lasthandle < 0) {
         lasthandle = 0;
     }
@@ -43,7 +44,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
         oldest = 0xFFFFFFFF;
         for (voice = first; voice < end; voice++) {
             chan = &sndgs.chan[voice];
-            if (chan->status == 0 && !SNDVOICEI_isreserved(voice, found)) {
+            if (chan->status == CHANSTATUS_FREE && !SNDVOICEI_isreserved(voice, found)) {
                 if (chan->timestamp < oldest) {
                     oldest = chan->timestamp;
                     best = voice;
@@ -55,13 +56,13 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
         }
     }
     for (i = found; i < numchan; i++) {
-        int lowest = 0x66;
+        int lowest = PRIORITY_NEVERTAKEN + 1;
         best = -1;
         oldest = 0xFFFFFFFF;
         for (voice = first; voice < end; voice++) {
             if (!SNDVOICEI_isreserved(voice, found)) {
                 chan = &sndgs.chan[voice];
-                if (chan->priority <= 100) {
+                if (chan->priority < PRIORITY_NEVERTAKEN) {
                     if (chan->priority < lowest) {
                         lowest = chan->priority;
                         oldest = chan->timestamp;
@@ -98,13 +99,13 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
         for (i = 0; i < found; i++) {
             chan = &sndgs.chan[sndvoicereserved[i]];
             int old = chan->handle;
-            if (chan->status != 0) {
+            if (chan->status != CHANSTATUS_FREE) {
                 if (old < 0) {
                     old = sndgs.chan[chan->masterchan].handle;
                 }
                 SNDstop(old);
             }
-            chan->status = 1;
+            chan->status = CHANSTATUS_PLAYING;
             chan->timestamp = sndgs.audiotick;
             chan->priority = priority;
         }
@@ -123,17 +124,17 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_free__Fi);
 #ifdef SKIP_ASM
-// SSX 3's helper.
+// SSX 3's helper: marks a channel free.
 static inline void freechannel(CHANPUB* chan)
 {
-    chan->status = 0;
+    chan->status = CHANSTATUS_FREE;
     chan->patchkey = 0;
     chan->ismaster = 0;
     chan->timestamp = sndgs.audiotick;
 }
 
-// Frees a channel. The channels of a multi-key patch share a patchkey: the master one is kept (status 2)
-// until the others have gone.
+// Frees a channel. The channels of a multi-key patch share a patchkey: the master one is kept,
+// as CHANSTATUS_ENDED, until the others have gone.
 void SNDVOICEI_free(int voice)
 {
     CHANPUB* chan = &sndgs.chan[voice];
@@ -144,24 +145,24 @@ void SNDVOICEI_free(int voice)
     if (patchkey != 0) {
         for (int i = 0; i < sndgs.voicestotal; i++) {
             CHANPUB* other = &sndgs.chan[i];
-            if (other->patchkey == patchkey && other->handle >= 0 && other->status != 0) {
+            if (other->patchkey == patchkey && other->handle >= 0 && other->status != CHANSTATUS_FREE) {
                 count++;
                 if (other->ismaster) {
                     master = i;
                 }
             }
         }
-        chan = &sndgs.chan[voice]; // retail works the pointer out again here (0x2D4FE0)
+        chan = &sndgs.chan[voice];
         if (count == 1) {
             freechannel(chan);
-        } else if (sndgs.chan[master].status == 2 && voice != master && count == 2) {
+        } else if (sndgs.chan[master].status == CHANSTATUS_ENDED && voice != master && count == 2) {
             freechannel(chan);
-            sndgs.chan[master].status = 0;
+            sndgs.chan[master].status = CHANSTATUS_FREE;
             sndgs.chan[master].patchkey = 0;
             sndgs.chan[master].ismaster = 0;
             sndgs.chan[master].timestamp = sndgs.audiotick;
-        } else if (sndgs.chan[master].status == 1 && voice == master) {
-            sndgs.chan[master].status = 2;
+        } else if (sndgs.chan[master].status == CHANSTATUS_PLAYING && voice == master) {
+            sndgs.chan[master].status = CHANSTATUS_ENDED;
         } else {
             freechannel(chan);
         }
@@ -173,16 +174,17 @@ void SNDVOICEI_free(int voice)
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_get__Fi);
 #ifdef SKIP_ASM
+// The channel that plays a sound, the low byte of its handle; negative once the sound is over.
 int SNDVOICEI_get(int handle)
 {
     int voice;
 
     if (handle < 0 || (voice = handle & 0xFF) >= sndgs.voicestotal) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     CHANPUB* chan = &sndgs.chan[voice];
-    if (chan->status == 0 || chan->handle != handle) {
-        voice = -8;
+    if (chan->status == CHANSTATUS_FREE || chan->handle != handle) {
+        voice = SNDERR_BADPARAM;
     }
     return voice;
 }
