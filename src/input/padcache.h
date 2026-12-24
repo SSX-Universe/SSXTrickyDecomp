@@ -153,7 +153,10 @@ public:
     /* 0x78 */ unsigned char SmallMotor; // descriptive name
     /* 0x79 */ unsigned char LargeMotor; // descriptive name
     /* 0x7A */ char Unknown7A[6];
-    /* 0x80 */ int MotorsChanged; // descriptive name: the motor bytes need sending to the pad
+    // volatile: the main thread sets it (setSmallMotor, setLargeMotor and setMotorsOn), while PadReadImpl tests and
+    // clears it in the timer thread (see cPadCache::CacheWritePos: ReadPads calls Read, which calls PadReadImpl).
+    // Retail shows it there: the load isn't moved into the delay slot of the branch before it.
+    /* 0x80 */ volatile int MotorsChanged; // descriptive name: the motor bytes need sending to the pad
     /* 0x84 */ int SmallMotorFrames; // descriptive name: frames the small motor runs for (-1 forever)
     /* 0x88 */ int LargeMotorFrames; // descriptive name
     /* 0x8C */ char Unknown8C[0xC0 - 0x8C];

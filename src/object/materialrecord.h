@@ -18,8 +18,8 @@ struct tTextureFlipRecord {
 
 // A material. Size 0x48.
 struct tMaterialRecord {
-    /* 0x00 */ short Texture;
-    /* 0x02 */ short Unknown02[3];
+    // The first is the one drawn, the others are -1. One array: cTexFlip::init clears them with a loop from 1 to 3.
+    /* 0x00 */ short Textures[4];
     /* 0x08 */ char Unknown08[0x38];
     /* 0x40 */ int Unknown40;
     union { // SSX 3's tTextureFlipID

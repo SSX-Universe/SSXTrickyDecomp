@@ -142,17 +142,15 @@ segments:
       - [0x3c8c0, cpp, object/scriptnode]  # descriptive
       - [0x3e6c0, cpp, object/railmannode]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
-      - [0x50608, cpp, _Unknown/tu_0014F608]
-      - [0x50a00, cpp, _Unknown/tu_0014FA00]
-      - [0x51670, cpp, _Unknown/tu_00150670]
-      - [0x51e38, cpp, ai/player]
+      - [0x50608, cpp, intersect/overlapman]  # descriptive
+      - [0x51670, cpp, object/broadphasebox]  # descriptive
+      - [0x51a70, cpp, ai/player]
       - [0x547d0, cpp, object/rollermodifier]
       - [0x55578, cpp, ai/trickdefs]  # descriptive
       - [0x55688, cpp, ai/trickinfo]  # descriptive
       - [0x561c0, cpp, ai/ridermetrix]
       - [0x58d58, cpp, ai/boardersequence]  # descriptive
-      - [0x5bda8, cpp, _Unknown/tu_0015ADA8]
-      - [0x60060, cpp, _Unknown/tu_0015F060]
+      - [0x5bda8, cpp, ai/boarderanim]  # descriptive
       - [0x62720, cpp, _Unknown/tu_00161720]
       - [0x627a0, cpp, main/gamedata]  # descriptive
       - [0x67840, cpp, _Unknown/tu_00166840]
@@ -548,7 +546,7 @@ segments:
       - [0x21f090, .data, ai/trickinfo]
       - [0x221970, .data, ai/ridermetrix]
       - [0x222190, .data, ai/boardersequence]
-      - [0x226fa8, .data, _Unknown/tu_0015ADA8]
+      - [0x226fa8, .data, ai/boarderanim]
       - [0x22c390, .data, _Unknown/tu_00166840]
       - [0x22fcf0, .data, main/raceopening]
       - [0x232ea8, .data, main/riderstats]
@@ -706,12 +704,12 @@ segments:
       - [0x26c600, .rodata, object/scriptnode]
       - [0x26d390, .rodata, object/railmannode]
       - [0x26f3e0, .rodata, main/lessonman]
-      - [0x270028, .rodata, _Unknown/tu_0014F608]
+      - [0x270028, .rodata, intersect/overlapman]
       - [0x2700a0, .rodata, ai/player]
       - [0x270a50, .rodata, ai/trickinfo]
       - [0x271180, .rodata, ai/ridermetrix]
       - [0x272790, .rodata, ai/boardersequence]
-      - [0x27a100, .rodata, _Unknown/tu_0015F060]
+      - [0x27a100, .rodata, ai/boarderanim]
       - [0x27ad20, .rodata, main/gamedata]
       - [0x27b748, .rodata, _Unknown/tu_00166840]
       - [0x27b7d8, .rodata, main/raceopening]

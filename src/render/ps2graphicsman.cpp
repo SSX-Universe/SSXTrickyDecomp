@@ -2146,7 +2146,7 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
         for (int j = 0; j < data->Unknown20; j++) {
             const tMeshQuadContext* context = data->Contexts[j];
             const tMaterialRecord* material = materialList[context->Material].m_pMaterial;
-            SetTexture(material->Texture, 0);
+            SetTexture(material->Textures[0], 0);
             if (material->Unknown40 & 0x40000) {
                 if (Unknown640) {
                     SetAlphaSort(2, CalcSortZ(transform.getOffset()));
@@ -3306,7 +3306,7 @@ INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMater
 #ifdef SKIP_ASM
 void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix)
 {
-    Render(instanceMatrix, materials->Materials[0].m_pMaterial->Texture, textureMatrix);
+    Render(instanceMatrix, materials->Materials[0].m_pMaterial->Textures[0], textureMatrix);
 }
 #endif
 

@@ -16,17 +16,17 @@
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · without Sony's SDK and the compiler's libraries · updated 2026-12-24</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">91.72%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">91.95%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="86" width="543.0" height="18" rx="4" class="done"/>
-  <rect x="567.0" y="86" width="48.7" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">1,823,172 of 1,987,832 bytes of code matched (functions in split source files)</text>
+  <rect x="24" y="86" width="544.3" height="18" rx="4" class="done"/>
+  <rect x="568.3" y="86" width="47.3" height="18" class="partial"/>
+  <text x="24" y="118" class="detail">1,827,820 of 1,987,832 bytes of code matched (functions in split source files)</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">98.18%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">98.29%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="581.2" height="18" rx="4" class="done"/>
-  <rect x="605.2" y="146" width="9.2" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">8,130 of 8,281 functions matched · 128 partial</text>
+  <rect x="24" y="146" width="581.8" height="18" rx="4" class="done"/>
+  <rect x="605.8" y="146" width="8.7" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">8,139 of 8,281 functions matched · 121 partial</text>
   <text x="24" y="196" class="label">Data</text>
   <text x="616" y="196" class="pct" text-anchor="end">98.09%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
@@ -39,7 +39,7 @@
   <rect x="24" y="302" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="302" width="287.0" height="18" rx="4" class="done"/>
   <rect x="311.0" y="302" width="192.2" height="18" class="created"/>
-  <text x="24" y="334" class="detail">6,703 of 8,281 functions named · 4,014 original (green) · 2,689 created (blue)</text>
+  <text x="24" y="334" class="detail">6,703 of 8,281 functions named · 4,015 original (green) · 2,688 created (blue)</text>
   <text x="24" y="352" class="label">Variable names</text>
   <text x="616" y="352" class="pct" text-anchor="end">45.70%</text>
   <rect x="24" y="362" width="592" height="18" rx="4" class="track"/>
@@ -47,9 +47,9 @@
   <rect x="164.1" y="362" width="130.5" height="18" class="created"/>
   <text x="24" y="394" class="detail">819 of 1,792 variables named · 424 original (green) · 395 created (blue)</text>
   <text x="24" y="412" class="label">Files</text>
-  <text x="616" y="412" class="pct" text-anchor="end">67.44%</text>
+  <text x="616" y="412" class="pct" text-anchor="end">68.56%</text>
   <rect x="24" y="422" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="422" width="318.8" height="18" rx="4" class="done"/>
-  <rect x="342.8" y="422" width="80.5" height="18" class="created"/>
-  <text x="24" y="454" class="detail">390 source files · 210 real names (green) · 53 descriptive (blue) · 127 placeholders</text>
+  <rect x="24" y="422" width="320.4" height="18" rx="4" class="done"/>
+  <rect x="344.4" y="422" width="85.4" height="18" class="created"/>
+  <text x="24" y="454" class="detail">388 source files · 210 real names (green) · 56 descriptive (blue) · 122 placeholders</text>
 </svg>
