@@ -9,6 +9,7 @@
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
 #include "fe/fe3dwidgets.h"
+#include "fe/fe3dtextentry.h"
 #endif
 #include "fe/fe3dstate.h"
 #include "_Unknown/tu_0026CDC8.h"
@@ -46,6 +47,8 @@ extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling
 
 // The characters a name can hold, in the order the name entry cycles through them.
 extern const char D_003B7F58[];
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B6780);
 
 INCLUDE_ASM("fe/fe3dwidgets", renderText__9cFE3DIcon);
 #ifdef SKIP_ASM
@@ -2117,8 +2120,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);
 
 // The characters of the on-screen keyboard.
 extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
-
-INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F88);
 
 float kNameEntryRowHeight = 25.0f; // the height of a row of the name entry
 float kNameEntryLastCellScale = 0.8f;

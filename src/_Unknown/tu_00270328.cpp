@@ -22,6 +22,8 @@ static inline void updateScene()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00270328", D_003AD900);
+
 INCLUDE_ASM("_Unknown/tu_00270328", __10cFE3DSoundi);
 #ifdef SKIP_ASM
 cFE3DSound::cFE3DSound(int value)

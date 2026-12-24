@@ -19,6 +19,8 @@
 void* getOverlay(void* object, int index); // the overlay record of an icon
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003A9D00);
+
 INCLUDE_ASM("_Unknown/tu_00268940", __11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
 cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(state, parent)

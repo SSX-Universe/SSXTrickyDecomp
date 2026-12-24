@@ -5,6 +5,7 @@
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
 #include "ai/boarder.h"
+#include "ui/resultsoverlay.h"
 #include "main/memcard.h"
 #endif
 #include "fe/fe3dstatebase.h"
@@ -14,6 +15,8 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #endif
+
+INCLUDE_RODATA("ui/uidef", D_003B5890);
 
 INCLUDE_ASM("ui/uidef", copyMatrix__FP8t4MatrixPC8t4Matrix);
 #ifdef SKIP_ASM

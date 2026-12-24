@@ -2,8 +2,19 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "object/objunknown346488.h"
+#include "object/scriptnode.h"
+#include "video/videoplayer.h"
 #include "fe/fe3dscene.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dtextentry.h"
+#endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dstates_character.h"
 #include "fe/fe3dstates_title.h"
@@ -18,7 +29,6 @@
 #include "bx/blockman.h"
 #include "math/eamath.h"
 #include "render/fogman.h"
-#include "fe/fe3dsound.h"
 #include "bx/asyncbigfile.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "bx/bxobjnode.h"
@@ -26,7 +36,6 @@
 #include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "object/objnodes.h"
-#include "object/scriptnode.h"
 #include "synctask.h"
 #include "render/graphicsman.h"
 #include "sound/bxaudio.h"
@@ -52,6 +61,8 @@ int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash);
 int isPadConnected(tFE3DUnknown74* record);
 void restartScript(const char* name);
+
+INCLUDE_RODATA("fe/fe3dscene", D_003A86B0);
 
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
