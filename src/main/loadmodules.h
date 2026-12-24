@@ -37,20 +37,20 @@ struct tSpinnerSlot {
     /* 0x00 */ int Id; // the texture, or -1
     /* 0x04 */ float ScaleX; // the size in pixels
     /* 0x08 */ float ScaleY;
-    // The corners in the texture, from 0 to 1. W and H are the second corner's place across and down.
-    /* 0x0C */ float X;
-    /* 0x10 */ float Y;
-    /* 0x14 */ float W;
-    /* 0x18 */ float H;
+    // Descriptive names: the edges in the texture, from 0 to 1, as in tOverlayRecord.
+    /* 0x0C */ float TexTop;
+    /* 0x10 */ float TexLeft;
+    /* 0x14 */ float TexRight;
+    /* 0x18 */ float TexBottom;
     tSpinnerSlot()
     {
         Id = -1;
         ScaleX = 1.0f;
         ScaleY = 1.0f;
-        X = 0.0f;
-        Y = 0.0f;
-        W = 1.0f;
-        H = 1.0f;
+        TexTop = 0.0f;
+        TexLeft = 0.0f;
+        TexRight = 1.0f;
+        TexBottom = 1.0f;
     }
 };
 

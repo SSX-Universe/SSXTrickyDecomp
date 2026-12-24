@@ -2770,13 +2770,11 @@ INCLUDE_ASM("sound/bxaudio", FindBank__8cBXAudioPc);
 #ifdef SKIP_ASM
 int cBXAudio::FindBank(char* name)
 {
-    int i = 0;
-    do {
+    for (int i = 0; i < 200; i++) {
         if (libc__strcmp(name, BankNames[i]) == 0) {
             return i;
         }
-        i++;
-    } while (i < 200);
+    }
     return -1;
 }
 #endif

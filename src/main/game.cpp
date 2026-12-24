@@ -743,10 +743,10 @@ int cGame::render()
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDrawLayer(6);
         gShapeRenderer.Depth = 0.01f;
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
         gShapeRenderer.drawRect(0.0f, 0.0f, 1.0f, 1.0f);

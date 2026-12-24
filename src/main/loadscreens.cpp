@@ -69,10 +69,10 @@ int cStartScreen::loseFocus()
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDrawLayer(6);
         gShapeRenderer.Depth = 0.01f;
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
@@ -107,10 +107,10 @@ int cStartScreen::render()
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
-    graphics->SetPixelTest(2, 0, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
     graphics->SetDrawLayer(6);
     gShapeRenderer.Depth = 0.01f;
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
     gShapeRenderer.drawTexturedRect(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -147,7 +147,7 @@ void cStartScreen::drawText(const unsigned short* text, int buttons, int centred
     box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
     box->getNumLines();
-    cAppMan::TheAppMan->GraphicsMan->SetBlendMode(3);
+    cAppMan::TheAppMan->GraphicsMan->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(tRGB(1.0f, 1.0f, 1.0f));
     box->draw(-1, 0);
     if (buttons) {
@@ -166,7 +166,7 @@ void cStartScreen::drawCardWarning()
     box->addText(appText(kOVDontRemoveCard));
     box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
-    cAppMan::TheAppMan->GraphicsMan->SetBlendMode(3);
+    cAppMan::TheAppMan->GraphicsMan->SetBlendMode(GM_BLEND_ALPHA);
     box->TextColour = tARGB(WarningAlpha, 1.0f, 1.0f, 1.0f);
     box->draw(-1, 0);
 }
