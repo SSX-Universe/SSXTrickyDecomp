@@ -26,6 +26,7 @@ struct tLightRecord {
 class cLightMan {
 public:
     static cLightMan* construct(); // makes the platform's light manager (SSX 3's name)
+    static cLightMan* getTheLightMan() { return TheLightMan; } // before slot 8: retail writes it behind the inline slots
     cLightMan();
     virtual ~cLightMan();
     virtual cLightInst* GetLightObj(int index) = 0;                                           // slot 1
@@ -45,8 +46,6 @@ public:
     virtual void LoadLight(int light, int channel) {}                                         // slot 12
     virtual void SetChannel(int light, int channel) {}                                        // slot 13
     virtual void ClearChannel(int channel) {}                                                 // slot 14
-
-    static cLightMan* getTheLightMan();
 
     static cLightMan* TheLightMan; // set by the constructor
 };
