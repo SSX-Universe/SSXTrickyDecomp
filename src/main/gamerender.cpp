@@ -15,6 +15,7 @@
 #include "render/graphicsman.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
+#include "main/gamerender.h"
 #endif
 
 INCLUDE_ASM("main/gamerender", renderModels__FP11cCourseData);

@@ -137,8 +137,6 @@ int cFE3DCharacter::func_002663E8()
 
 INCLUDE_ASM("fe/fe3dcharacter", render__14cFE3DCharacteri);
 #ifdef SKIP_ASM
-void fSinCos(float angle, float* sine, float* cosine);
-
 // Turns the matrix into the rotation by the angle about the axis (SSX 3's t4Matrix::setRotation).
 inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {

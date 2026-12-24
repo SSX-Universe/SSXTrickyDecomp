@@ -11,8 +11,8 @@
 #include "object/scriptnode.h"
 #include "realmem.h"
 #include "ui/overlaycolours.h"
+#include "replay/replay.h"
 
-cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
 #endif
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiiP15tInstanceRecord);

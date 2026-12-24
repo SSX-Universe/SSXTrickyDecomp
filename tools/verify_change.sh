@@ -4,6 +4,8 @@
 # usage: tools/verify_change.sh [base]      (repo root; base = the commit you started from, default HEAD)
 # JOBS=<n> sets how many compiles run at once (default 2: other worktrees build too)
 #
+# 0. stops at once if a declaration differs from the definition of the same thing (tools/declarations.py: file, line and the
+#    header it belongs in), or if that tool misses one of the wrong declarations its self-test plants. Two seconds;
 # 1. builds the per-function objects and regenerates MATCHING.md;
 # 2. compares it with the base commit's MATCHING.md (tools/funcs_lost.py): DROP = a file has fewer Matching
 #    functions, not counting those that match in another file now (by address), LOST-MATCH = a function was Matching
@@ -24,7 +26,8 @@
 # Where game code can't be compiled (no Wine or 991111b) or lib/spch can't (no 990721), it fails at once. The matching
 # build needs none of them: `./configure.py -c && ninja` must still end with "out/SLUS_203.26: OK".
 # Exit status 0 only when there is no DROP, no LOST-MATCH, no LOST-COPY, no unknown callee, no wrong jump table,
-# data value, address or vtable slot, no inline asm without evidence, no wrong copy accepted, and the link is OK.
+# data value, address or vtable slot, no declaration that differs from its definition, no inline asm without evidence, no wrong
+# copy accepted, and the link is OK.
 BASE="${1:-HEAD}"
 cd "$(dirname "$0")/.." && . .venv/bin/activate || exit 1
 T=$(mktemp -d)
@@ -32,6 +35,13 @@ trap 'rm -rf "$T"' EXIT
 STATUS=0
 NOTE=
 git show "$BASE:MATCHING.md" > "$T/base.md" && git show "$BASE:config/us/symbol_addrs.txt" > "$T/base_symbols.txt" || exit 1
+python3 tools/declarations.py --selftest || { echo "FAIL: tools/declarations.py misses a wrong declaration, or could not run"; exit 1; }
+python3 tools/declarations.py || {
+    echo "FAIL: the declarations above differ from the definition. There is one declaration for each thing, in the header of the"
+    echo "      file that defines it: take yours out and include that header. A case that has to stay needs a row with its reason in"
+    echo "      doc/evidence/declarations_known.tsv"
+    exit 1
+}
 configure() { ./configure.py -c "$@" >"$T/configure.log" 2>&1 || { tail -5 "$T/configure.log"; echo "FAIL: configure.py stopped"; exit 1; }; }
 configure --objects
 if grep -q "^warning: ee-gcc 2.9-991111b" "$T/configure.log"; then

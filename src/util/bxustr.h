@@ -10,4 +10,11 @@ unsigned short* widenText(unsigned short* out, const char* text); // widens a st
 unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count);
 char* narrowTextPart(char* out, const unsigned short* text, int count);
 
+// Descriptive name: copies a 16-bit text into 8-bit characters.
+char* narrowText(char* dest, const unsigned short* src);
+
+// Appends a 16-bit string. void: our compiler makes the last call a jump only if there is no result.
+// Descriptive name: adds a 16-bit text to the end of another.
+void appendText(unsigned short* dest, const unsigned short* src);
+
 #endif /* UTIL_BXUSTR_H */

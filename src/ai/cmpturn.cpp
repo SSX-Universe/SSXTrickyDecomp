@@ -7,8 +7,6 @@
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
 
-void fSinCos(float angle, float* sine, float* cosine);
-
 static const float SpeedTolerance = 138.88889f; // 5 km/h in cm/s (descriptive name)
 #endif
 

@@ -13,12 +13,8 @@
 #include "sound/bxaudio.h"
 #include "main/lessonman.h"
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 
-unsigned int _AIrand(); // a random number
-void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-void func_00233CB8(cBXAudio* audio, cBoarder* rider);
-void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
-void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 // Descriptive name: The spins of which a hard bump gives a rider one at random.
 extern const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.14159265f, -2.0f * 3.14159265f };
 #endif

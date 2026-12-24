@@ -7,7 +7,6 @@
 #include "render/valuetimeline.h"
 #include "render/graphicsman.h"
 
-float fSin(float angle); // a sine or cosine
 // Descriptive name: How opaque the trail is, from its newest end.
 extern float kTrailFade[8]; // how opaque the trail is, from its newest end
 

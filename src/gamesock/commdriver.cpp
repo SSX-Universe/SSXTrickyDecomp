@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "commdriver.h"
 #include "gamesock/commdriver.h"
 #endif
 
@@ -98,56 +97,20 @@ int CCommDriver::unknownSlot13(int value)
 #endif
 
 INCLUDE_ASM("gamesock/commdriver", getAnswers__11CCommDriver);
-#ifdef SKIP_ASM
-cBoolStack* CCommDriver::getAnswers()
-{
-    return &Unknown0C;
-}
-#endif
 
 INCLUDE_ASM("gamesock/commdriver", getAnswered__11CCommDriver);
-#ifdef SKIP_ASM
-cBoolStack* CCommDriver::getAnswered()
-{
-    return &Unknown00;
-}
-#endif
 
 INCLUDE_ASM("gamesock/commdriver", unknownSlot12__11CCommDriverPi);
-#ifdef SKIP_ASM
-int CCommDriver::unknownSlot12(int* result)
-{
-    *result = 1;
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("gamesock/commdriver", unknownSlot11__11CCommDriverPFP11CCommDriveriPv_iPvPFP11CCommDriverPv_iT2T3T2);
 
 INCLUDE_ASM("gamesock/commdriver", unknownSlot10__11CCommDriver);
-#ifdef SKIP_ASM
-tCommHandler CCommDriver::unknownSlot10()
-{
-    return Unknown18;
-}
-#endif
 
 INCLUDE_ASM("gamesock/commdriver", unknownSlot9__11CCommDriverPFiPviPv_iPv);
 
 INCLUDE_ASM("gamesock/commdriver", unknownSlot8__11CCommDriver);
-#ifdef SKIP_ASM
-int CCommDriver::unknownSlot8()
-{
-    return 5;
-}
-#endif
 
 INCLUDE_ASM("gamesock/commdriver", unknownSlot1__11CCommDriver);
-#ifdef SKIP_ASM
-void CCommDriver::unknownSlot1()
-{
-}
-#endif
 
 INCLUDE_ASM("gamesock/commdriver", _$_11CCommDriver);
 

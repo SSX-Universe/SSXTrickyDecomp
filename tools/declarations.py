@@ -355,6 +355,14 @@ def right_one(entries):
     return next((e for e in entries if e.defined), None) or next((e for e in entries if e.file.endswith(".h")), entries[0])
 
 
+def home(entries, right):
+    """Where the one declaration belongs: the header that has it already, or the one of the file with the definition."""
+    good = [e.file for e in entries if e.file.endswith(".h") and e.type == right.type and e.c == right.c]
+    own = re.sub(r"(_data)?\.\w+$", ".h", right.file)
+    header = own if own in good or not good else good[0]
+    return "; include %s instead" % header if header in good else "; it belongs in %s" % header
+
+
 def findings(root):
     functions, variables, keys, uses = scan(root)
     out = []
@@ -363,22 +371,22 @@ def findings(root):
         for e in entries:
             what = "defined" if right.defined else "declared"
             if e.type != right.type:
-                out.append(("return", name, e.file, e.line, "`%s`, %s `%s` in %s" % (e.shown, what, right.shown, right.place())))
+                out.append(("return", name, e.file, e.line, "`%s`, %s `%s` in %s" % (e.shown, what, right.shown, right.place()) + home(entries, right)))
             if e.c != right.c and not right.file.endswith(".h"):
                 out.append(("linkage", name, e.file, e.line, "%s linkage, %s with %s linkage in %s" %
-                            ("C" if e.c else "C++", what, "C" if right.c else "C++", right.place())))
+                            ("C" if e.c else "C++", what, "C" if right.c else "C++", right.place()) + home(entries, right)))
     for name, entries in sorted(variables.items()):
         right = right_one(entries)
         for e in entries:
             if not same_type(e.type, right.type):
                 out.append(("type", name, e.file, e.line, "`%s`, %s `%s` in %s" %
-                            (e.shown, "defined" if right.defined else "declared", right.shown, right.place())))
+                            (e.shown, "defined" if right.defined else "declared", right.shown, right.place()) + home(entries, right)))
     for name, kinds in sorted(keys.items()):
         if len(kinds) == 1:
             kind = next(iter(kinds))
             for key, file, at in uses[name]:
                 if key != kind:
-                    out.append(("key", name, file, at, "named as %s, defined as %s" % (key, kind)))
+                    out.append(("key", name, file, at, "named as %s, defined as %s: write %s %s" % (key, kind, kind, name)))
     return out
 
 
@@ -388,12 +396,14 @@ def repeated(root):
     out = []
     for table in (functions, variables):
         for key, entries in table.items():
+            # A _data.inc is part of the file of that name.
             owner = next((e for e in entries if e.defined), None)
             if owner:
                 name = key[0] if table is functions else key
                 header = next((e.file for e in entries if e.file.endswith(".h")), None)
                 out += [(e.place(), name, owner.file, header) for e in entries
-                        if not e.defined and e.file.endswith(".cpp") and e.file != owner.file]
+                        if not e.defined and e.file.endswith(".cpp") and
+                        e.file not in (owner.file, owner.file.replace("_data.inc", ".cpp"))]
     return sorted(out)
 
 
