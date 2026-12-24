@@ -9,13 +9,13 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__17cGate2BaseControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cGate2BaseControl::update(const tControlCmd& cmd)
 {
-    func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
+    setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     setupLean(cmd.CruiseCmd.getUnknown5());
     func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
-    } else if (Unknown46C0.getCurrentAnimID(0) != 0x1FD) {
+    } else if (RiderAnim.getCurrentAnimID(0) != 0x1FD) {
         setMotionState(2);
         setControlState(CS_Cruise);
     }
@@ -38,7 +38,7 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__22cGateAnticipateControlRC11tControl
 void cGateAnticipateControl::update(const tControlCmd& cmd)
 {
     float previous = Unknown238.X;
-    float highest = Unknown46C0.getCurrentAnimMarkTime(1, 0);
+    float highest = RiderAnim.getCurrentAnimMarkTime(1, 0);
     float target;
     if (cmd.GateCmd.getUnknown0() > 0.0f) {
         target = highest;
@@ -47,9 +47,9 @@ void cGateAnticipateControl::update(const tControlCmd& cmd)
     } else {
         target = highest * 0.5f;
     }
-    Unknown1C0 = getStartGateKneeOffset();
+    KneeOffset = getStartGateKneeOffset();
     cBoarder* rider = this;
-    float rate = (rider->Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f;
+    float rate = (rider->Entry->Stats[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f;
     float difference = EA::Math::fAbs(target - rider->Unknown238.X);
     rider->Unknown238.RateSlide(target, rate * (difference < 0.2146618f ? 0.2146618f : difference));
     rider->Unknown238.update();
@@ -107,7 +107,7 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", gainFocus__18cGateLaunchControli);
 #ifdef SKIP_ASM
 void cGateLaunchControl::gainFocus(int previous)
 {
-    Unknown238.RateSlide(1.0f, (Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f * 0.2146618f);
+    Unknown238.RateSlide(1.0f, (Entry->Stats[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f * 0.2146618f);
 }
 #endif
 
@@ -117,19 +117,19 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
 {
     Unknown238.update();
     if (~Velocity == 0.0f) {
-        if (Unknown238.X >= Unknown46C0.getCurrentAnimMarkTime(2, 0)) {
-            Velocity = Unknown180 * ((Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
+        if (Unknown238.X >= RiderAnim.getCurrentAnimMarkTime(2, 0)) {
+            Velocity = Forward * ((Entry->Stats[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
             setMotionState(2);
         }
     }
     if (Unknown238.X == 1.0f) {
-        if (Unknown424 != 2) {
+        if (MotionState != 2) {
             setMotionState(2);
         }
-        Unknown46C0.play(0x1FD, 0, 5);
+        RiderAnim.play(0x1FD, 0, 5);
         setControlState(CS_Gate2Base);
     }
-    Unknown1C0 = getStartGateKneeOffset();
+    KneeOffset = getStartGateKneeOffset();
 }
 #endif
 

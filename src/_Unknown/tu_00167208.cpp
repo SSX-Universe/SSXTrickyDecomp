@@ -666,80 +666,80 @@ int cAggressionManager::func_00167E60(int rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", setupRoster__18cAggressionManageriP15tAIUnknownEntryP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_00167208", setupRoster__18cAggressionManageriP12tRosterEntryP11tPlayerSlot);
 #ifdef SKIP_ASM
 // Fills in how each entry's rider gets on with the others.
-void cAggressionManager::setupRoster(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
+void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            int first = entries[i].Unknown38;
-            int second = entries[j].Unknown38;
-            if (entries[j].Unknown65 >= 0) {
-                entries[i].Unknown20[j].Unknown0 = slots[D_0032B390.findSlot(entries[j].Unknown65)].Unknown18->Values[first].Unknown04;
+            int first = entries[i].Rider;
+            int second = entries[j].Rider;
+            if (entries[j].SlotId >= 0) {
+                entries[i].Opinions[j].Unknown0 = slots[gGameData.findSlot(entries[j].SlotId)].Progress->Values[first].Unknown04;
             } else {
-                entries[i].Unknown20[j].Unknown0 = func_00167DA0(first, second);
+                entries[i].Opinions[j].Unknown0 = func_00167DA0(first, second);
             }
-            entries[i].Unknown20[j].Unknown1 = func_00167DE0(first, second);
-            entries[i].Unknown20[j].Unknown2 = func_00167DC0(first, second);
-            entries[i].Unknown20[j].Unknown3 = getRelation(first, second);
+            entries[i].Opinions[j].Unknown1 = func_00167DE0(first, second);
+            entries[i].Opinions[j].Unknown2 = func_00167DC0(first, second);
+            entries[i].Opinions[j].Unknown3 = getRelation(first, second);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP12tRosterEntry);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
+void cAggressionManager::func_00168028(int count, tRosterEntry* entries)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            switch (entries[i].Unknown20[j].Unknown3) {
+            switch (entries[i].Opinions[j].Unknown3) {
             case 1:
-                entries[i].Unknown20[j].Unknown0 -= 3;
+                entries[i].Opinions[j].Unknown0 -= 3;
                 break;
             case 2:
-                entries[i].Unknown20[j].Unknown0--;
+                entries[i].Opinions[j].Unknown0--;
                 break;
             case 0:
-                entries[i].Unknown20[j].Unknown0 -= 2;
+                entries[i].Opinions[j].Unknown0 -= 2;
                 break;
             }
-            if (entries[i].Unknown20[j].Unknown0 < 0) {
-                entries[i].Unknown20[j].Unknown0 = 0;
+            if (entries[i].Opinions[j].Unknown0 < 0) {
+                entries[i].Opinions[j].Unknown0 = 0;
             }
             int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
-            if (entries[i].Unknown20[j].Unknown0 < start) {
-                entries[i].Unknown20[j].Unknown0 = start;
+            if (entries[i].Opinions[j].Unknown0 < start) {
+                entries[i].Opinions[j].Unknown0 = start;
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP12tRosterEntry);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
+void cAggressionManager::func_00168180(int count, tRosterEntry* entries)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            switch (entries[i].Unknown20[j].Unknown3) {
+            switch (entries[i].Opinions[j].Unknown3) {
             case 1:
-                entries[i].Unknown20[j].Unknown0 -= 3;
+                entries[i].Opinions[j].Unknown0 -= 3;
                 break;
             case 2:
-                entries[i].Unknown20[j].Unknown0--;
+                entries[i].Opinions[j].Unknown0--;
                 break;
             case 0:
-                entries[i].Unknown20[j].Unknown0 -= 2;
+                entries[i].Opinions[j].Unknown0 -= 2;
                 break;
             }
-            if (entries[i].Unknown20[j].Unknown0 < 0) {
-                entries[i].Unknown20[j].Unknown0 = 0;
+            if (entries[i].Opinions[j].Unknown0 < 0) {
+                entries[i].Opinions[j].Unknown0 = 0;
             }
             int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
-            if (entries[i].Unknown20[j].Unknown0 < start) {
-                entries[i].Unknown20[j].Unknown0 = start;
+            if (entries[i].Opinions[j].Unknown0 < start) {
+                entries[i].Opinions[j].Unknown0 = start;
             }
         }
     }

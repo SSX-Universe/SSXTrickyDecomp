@@ -5,12 +5,12 @@
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("_Unknown/tu_002DECAC", func_002DECAC);
+INCLUDE_ASM("_Unknown/tu_002DECAC", SNDI_memcpy);
 #ifdef SKIP_ASM
 // Copies memory: 128 bytes a pass through quadwords once both sides are 16-byte aligned, then doublewords and bytes.
 // Copies under 18 bytes, and those whose source stays unaligned, go byte by byte. The first return is inside the asm. The
 // two named labels are for tools/ee_as_hazards.py, which keeps the assembler from padding short loops.
-void func_002DECAC(void* dest, const void* src, int size)
+void SNDI_memcpy(void* dest, const void* src, int size)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"

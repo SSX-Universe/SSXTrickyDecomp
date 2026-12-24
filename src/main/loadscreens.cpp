@@ -21,13 +21,13 @@ INCLUDE_ASM("main/loadscreens", Init__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::Init()
 {
-    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
     cFont* font = &Picture;
     font->loadFont("data/fonts/menu.sfn", 0);
     font->ScaleX = 1.8f;
     font->ScaleY = 1.4f;
-    cAppMan::TheAppMan->Unknown728->func_001F1580();
-    cAppMan::TheAppMan->Unknown728->func_001F9970(0x2C9, 0);
+    cAppMan::TheAppMan->Pictures->func_001F1580();
+    cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
     Unknown3CAC = 1.0f;
     Unknown3CB0 = 0;
@@ -38,9 +38,9 @@ INCLUDE_ASM("main/loadscreens", gainFocus__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::gainFocus()
 {
-    cAppMan::TheAppMan->Unknown724->func_001E1090();
-    Unknown04 = cMemCard::CreateInstance();
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cAppMan::TheAppMan->GraphicsMan->UploadTextures();
+    MemCard = cMemCard::CreateInstance();
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     graphics->SetScreenBrightness(0.0f);
     Unknown14B8 = 0;
@@ -59,7 +59,7 @@ INCLUDE_ASM("main/loadscreens", unknownSlot2__12cStartScreen);
 int cStartScreen::unknownSlot2()
 {
     if (Unknown44) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         while (!graphics->IsRenderReady()) {
         }
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
@@ -67,24 +67,24 @@ int cStartScreen::unknownSlot2()
         graphics->IdentityView();
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetDrawLayer(6);
-        D_00337FE8.Unknown10 = 0.01f;
+        gShapeRenderer.Unknown10 = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.setColour(tRGB(0.0f, 0.0f, 0.0f));
-        D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+        gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
+        gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->DrawFrame();
         while (!graphics->IsRenderIdle()) {
         }
-        Unknown04->CleanUp();
-        cMemCard::DeleteInstance(Unknown04);
-        Unknown04 = 0;
+        MemCard->CleanUp();
+        cMemCard::DeleteInstance(MemCard);
+        MemCard = 0;
         cAppMan::TheAppMan->AlsoInitLocale_(0);
         if (!Unknown3CB0) {
-            D_0032B390.resetPlayerNames();
+            gGameData.resetPlayerNames();
         }
         func_001843A0();
         Picture.purge();
-        graphics->func_001E10B0();
+        graphics->PurgeTextures();
         Unknown3CA4 = 0;
         return 1;
     }
@@ -96,7 +96,7 @@ INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
 #ifdef SKIP_ASM
 int cStartScreen::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (!graphics->IsRenderReady()) {
         return 0;
     }
@@ -105,13 +105,13 @@ int cStartScreen::unknownSlot6()
     graphics->IdentityView();
     graphics->SetPixelTest(2, 0, 0.08f);
     graphics->SetDrawLayer(6);
-    D_00337FE8.Unknown10 = 0.01f;
+    gShapeRenderer.Unknown10 = 0.01f;
     graphics->SetBlendMode(3);
     graphics->SetTexture(-1, 0);
-    D_00337FE8.setColour(tRGB(0.0f, 0.0f, 0.0f));
-    D_00337FE8.drawTexturedRect(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    D_00337FE8.setColour(tRGB(0.0f, 0.0f, 0.0f));
-    drawPictureSized(getPicture(cAppMan::TheAppMan->Unknown728, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
+    gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
+    gShapeRenderer.drawTexturedRect(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
+    drawPictureSized(getPicture(cAppMan::TheAppMan->Pictures, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
     if (!Unknown44) {
         unknownSlot7();
     }
@@ -137,14 +137,14 @@ INCLUDE_ASM("main/loadscreens", drawText__12cStartScreenPCUsii);
 #ifdef SKIP_ASM
 void cStartScreen::drawText(const unsigned short* text, int buttons, int centred)
 {
-    cUnknown195FF0* box = &Text;
+    cTextBlock* box = &Text;
     box->setRect(112.0f, 96.0f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->addText(text);
-    box->setLineHeight(box->Unknown14 + 4.0f);
+    box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
     box->getNumLines();
-    cAppMan::TheAppMan->Unknown724->SetBlendMode(3);
-    D_00337FE8.setColour(tRGB(1.0f, 1.0f, 1.0f));
+    cAppMan::TheAppMan->GraphicsMan->SetBlendMode(3);
+    gShapeRenderer.setColour(tRGB(1.0f, 1.0f, 1.0f));
     box->draw(-1, 0);
     if (buttons) {
         drawButtons(buttons, centred);
@@ -156,13 +156,13 @@ INCLUDE_ASM("main/loadscreens", func_00183660__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::func_00183660()
 {
-    cUnknown195FF0* box = &Text;
+    cTextBlock* box = &Text;
     box->setRect(112.0f, 230.4f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->clearText();
     box->addText(appText(0x15E));
-    box->setLineHeight(box->Unknown14 + 4.0f);
+    box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
-    cAppMan::TheAppMan->Unknown724->SetBlendMode(3);
+    cAppMan::TheAppMan->GraphicsMan->SetBlendMode(3);
     box->TextColour = tVec4F(Unknown3CA8, 1.0f, 1.0f, 1.0f);
     box->draw(-1, 0);
 }
@@ -246,8 +246,8 @@ float cStartScreen::drawButton(float x, float y, int button, const unsigned shor
         icon = 0x52;
         break;
     }
-    func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
-    D_00337FE8.setColour(tRGB(1.0f, 1.0f, 1.0f));
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, icon), x, y, 0, 1.0f, 1.0f);
+    gShapeRenderer.setColour(tRGB(1.0f, 1.0f, 1.0f));
     Picture.text(x + 35.0f, y, text, 1.0f);
     return Picture.textExtent(text, 0, 1.0f) + 60.0f;
 }

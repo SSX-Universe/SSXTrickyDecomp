@@ -7,14 +7,14 @@
 #include "render/mdfblendedmatrix.h"
 
 struct SHAPE;
-class cAIUnknown7C0;
+class cBoarderSkeleton;
 
 // A block of memory handed out from the front in 128-byte pieces ("MdfMemBank" is the name of its allocation; the
 // class itself is unnamed). The rider keeps a pair of them at 0x79C.
-class cAIUnknown79CTimer {
+class cMdfMemBank {
 public:
-    cAIUnknown79CTimer();
-    ~cAIUnknown79CTimer();
+    cMdfMemBank();
+    ~cMdfMemBank();
     // Descriptive name: Allocates the memory bank.
     void create(int size);
     // Descriptive name: Hands out the next bytes of the memory bank.
@@ -30,10 +30,10 @@ public:
 
 // What a rider keeps at 0x4838 (unnamed, 0x228 bytes up to the matrix at 0x4A60): the four-letter names of its
 // textures and the ids the graphics manager gave them.
-class cAIUnknown4838 {
+class cBoarderTextures {
 public:
-    cAIUnknown4838();
-    ~cAIUnknown4838();
+    cBoarderTextures();
+    ~cBoarderTextures();
     // Descriptive name: Clears the texture table.
     void reset();
     // Descriptive name: Creates the textures of the table.
@@ -61,31 +61,31 @@ public:
 
 // A DMA tag of a model's packet (its low 16 bits are the quadwords that follow, bits 28-30 the kind, 6 ending the
 // packet, and the high 32 an address) in the quadword it fills. Unnamed.
-struct tUnknown204638 {
+struct tDmaTag {
     /* 0x0 */ unsigned long Tag;
     /* 0x8 */ unsigned long Unknown8;
 };
 // A run of vertices of a packet (unnamed).
-struct tUnknown204638Run {
+struct tVertexRun {
     /* 0x0 */ int NumVertices;
     /* 0x4 */ int Unknown4; // the vertices func_00204B80 and func_00204E00 scale
     /* 0x8 */ int Unknown8; // the vertices func_00204B80 steps over
     /* 0xC */ int UnknownC;
 };
 // The runs at the start of a packet's data (unnamed).
-struct tUnknown204638Runs {
+struct tVertexRuns {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ int NumRuns;
     /* 0x24 */ char Unknown24[0xC];
-    /* 0x30 */ tUnknown204638Run Runs[1]; // NumRuns of them
+    /* 0x30 */ tVertexRun Runs[1]; // NumRuns of them
 };
 // These walk a packet's tags, scale its vertices and return the tag after it (unnamed).
-tUnknown204638* func_00204638(tUnknown204638* packet, float scale);
-tUnknown204638* func_00204810(tUnknown204638* tag, float scale);
-tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count);
-tUnknown204638* func_00204B80(tUnknown204638* packet, float scale);
-tUnknown204638* func_00204CB8(tUnknown204638* packet, float scale);
-tUnknown204638* func_00204E00(tUnknown204638* packet, float scale);
+tDmaTag* func_00204638(tDmaTag* packet, float scale);
+tDmaTag* func_00204810(tDmaTag* tag, float scale);
+tDmaTag* func_002049B0(tDmaTag* tag, float scale, int count);
+tDmaTag* func_00204B80(tDmaTag* packet, float scale);
+tDmaTag* func_00204CB8(tDmaTag* packet, float scale);
+tDmaTag* func_00204E00(tDmaTag* packet, float scale);
 
 // Where one piece of a track's mesh data is.
 struct tMdfKey {
@@ -117,7 +117,7 @@ struct tMpfMatrixBlock {
 };
 
 // The texture names of a material (unnamed).
-struct tUnknown205080Names {
+struct tMaterialTextures {
     /* 0x00 */ char Names[5][4];
     /* 0x14 */ float Unknown14;
     /* 0x18 */ char Unknown18[8];
@@ -154,13 +154,13 @@ struct tMdfModelHeader {
     /* 0x4B */ char Unknown4B[5];
 };
 // A model of a rider (unnamed).
-class cUnknown205018 {
+class cBoarderModelPart {
 public:
-    cUnknown205018(cAIUnknown79CTimer* first, cAIUnknown79CTimer* second)
-        : Unknown00(0), Unknown04(0), Header(0), IsScaled(0), Unknown40(first), Unknown44(second)
+    cBoarderModelPart(cMdfMemBank* first, cMdfMemBank* second)
+        : Skeleton(0), Matrices(0), Header(0), IsScaled(0), Unknown40(first), Unknown44(second)
     {
     }
-    ~cUnknown205018();
+    ~cBoarderModelPart();
     // Descriptive name: Drops the model header and sets the scale to 1.
     void clear();
     // Descriptive name: Loads the model part from its header and data.
@@ -169,26 +169,30 @@ public:
     // Descriptive name: Scales the model part.
     void setScale(float scale);
     // Descriptive name: Adds the names of the part's textures to the texture list.
-    void addTextureNames(cAIUnknown4838* textures);
+    void addTextureNames(cBoarderTextures* textures);
     // Descriptive name: Replaces the materials' name indices with texture ids, and marks the boots.
-    void resolveTextures(cAIUnknown4838* textures);
+    void resolveTextures(cBoarderTextures* textures);
     // Descriptive name: Works out the matrices of the child bones.
     void poseChildren(int parent, t4Matrix* matrix);
-    t4Vector func_002059F8(int index, t4Matrix* matrices);
+    // Descriptive name: turns one of the part's hot spots by the matrix of its bone.
+    t4Vector transformHotSpot(int index, t4Matrix* matrices);
     // Descriptive name: Poses the bones from the matrix, with the two legs or arms solved to reach two points.
     void poseWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
     // Descriptive name: Bends a two-bone chain so that its end reaches a target.
     void solveTwoBoneIK(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices);
     // Descriptive name: Takes the bone matrices of the parts that this part hangs on.
-    void copyBones(cUnknown205018** parts);
+    void copyBones(cBoarderModelPart** parts);
 
-    /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with
-    /* 0x04 */ t4Matrix* Unknown04;      // the joints' matrices
+    // Descriptive name: The skeleton the part is posed with.
+    /* 0x00 */ cBoarderSkeleton* Skeleton; // the skeleton it is posed with
+    // Descriptive name: The matrices of the part's joints.
+    /* 0x04 */ t4Matrix* Matrices;      // the joints' matrices
     /* 0x08 */ t4Matrix* Unknown08;
     /* 0x0C */ tMdfModelHeader* Header;
     /* 0x10 */ char* Data;
-    /* 0x14 */ tUnknown205080Names* Names; // at the start of Data
-    /* 0x18 */ tAnimJoint* Unknown18;
+    /* 0x14 */ tMaterialTextures* Names; // at the start of Data
+    // Descriptive name: The part's joints.
+    /* 0x18 */ tAnimJoint* Joints;
     /* 0x1C */ tUnknown205080Unknown1C* Unknown1C;
     /* 0x20 */ tUnknown205080Unknown20* Unknown20;
     /* 0x24 */ char Unknown24[8];
@@ -197,8 +201,8 @@ public:
     /* 0x34 */ tMdfMaterial* Materials;
     /* 0x38 */ float Scale;
     /* 0x3C */ int IsScaled;
-    /* 0x40 */ cAIUnknown79CTimer* Unknown40;
-    /* 0x44 */ cAIUnknown79CTimer* Unknown44;
+    /* 0x40 */ cMdfMemBank* Unknown40;
+    /* 0x44 */ cMdfMemBank* Unknown44;
 };
 
 #endif /* _UNKNOWN_TU_00203E98_H */

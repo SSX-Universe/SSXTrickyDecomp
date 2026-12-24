@@ -8,12 +8,18 @@
 #include "_Unknown/tu_0015ADA8.h"
 
 // The animations of a rider's ride style: what each number is for is unknown.
-extern const int D_00379190[][5];
-extern const int D_003791E8[][10];
-extern const int D_00379260[][10][5];
-extern const int D_003794B8[][6][5];
-extern const int D_00379180[];
-extern const int D_003791D0[][2];
+// Descriptive name: The animations of the four directions in the air, for each kind of board.
+extern const int kAirDirectionAnims[][5];
+// Descriptive name: The animations of turning and crouching, for each kind of board.
+extern const int kTurnAnims[][10];
+// Descriptive name: The animations of winding up for a jump, for each kind of board and way on a rail.
+extern const int kPrewindAnims[][10][5];
+// Descriptive name: The animations of leaning, for each kind of board and way on a rail.
+extern const int kRailTurnAnims[][6][5];
+// Descriptive name: The animation of the turn to switch in the air, for each kind of board.
+extern const int kAirToSwitchAnims[];
+// Descriptive name: The animations of riding switch, upright and crouched.
+extern const int kSwitchAnims[][2];
 
 // Descriptive name: used by the two functions that blend by the direction of a pair of rider values. bracket of
 // math/eamath.h has other branches: with it both get worse.
@@ -34,7 +40,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", startSequence__14cAIUnknown46C0P16cBoarderSe
 #ifdef SKIP_ASM
 int cAIUnknown46C0::startSequence(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start)
 {
-    int animation = mapAIDToGAD(id, Unknown24);
+    int animation = mapAIDToGAD(id, Rider);
     if (animation == 0x585) {
         sequence->unknownSlot0();
         return 0x300;
@@ -45,29 +51,29 @@ int cAIUnknown46C0::startSequence(cBoarderSequence* sequence, tSkelSequenceList*
     sequence->Unknown28 = 1;
     sequence->setAnimID(0, animation);
     sequence->Unknown64 = Unknown014;
-    sequence->Unknown14 = Unknown020;
+    sequence->Unknown14 = HeadingOffset;
     sequence->Count = 1;
-    sequence->Unknown18 = Unknown01C;
+    sequence->Unknown18 = GraftingMask;
     int frame = 0;
     switch (start) {
     case 1:
-        if (sequence->func_0015AB80(0) != 0xFFFF) {
-            frame = sequence->func_0015AB80(0);
+        if (sequence->getMark(0) != 0xFFFF) {
+            frame = sequence->getMark(0);
         }
         break;
     case 2:
-        if (sequence->func_0015AB80(1) != 0xFFFF) {
-            frame = sequence->func_0015AB80(1);
+        if (sequence->getMark(1) != 0xFFFF) {
+            frame = sequence->getMark(1);
         }
         break;
     case 3:
-        if (sequence->func_0015AB80(2) != 0xFFFF) {
-            frame = sequence->func_0015AB80(2);
+        if (sequence->getMark(2) != 0xFFFF) {
+            frame = sequence->getMark(2);
         }
         break;
     case 4:
-        if (sequence->func_0015AB80(3) != 0xFFFF) {
-            frame = sequence->func_0015AB80(3);
+        if (sequence->getMark(3) != 0xFFFF) {
+            frame = sequence->getMark(3);
         }
         break;
     case 6:
@@ -79,7 +85,7 @@ int cAIUnknown46C0::startSequence(cBoarderSequence* sequence, tSkelSequenceList*
     frame += offset;
     float time = frame;
     sequence->Frames[0] = time < 0.0f ? 0.0f : time;
-    sequence->Unknown10 = Unknown018;
+    sequence->Unknown10 = FrameRateFactor;
     switch (info->UpdateType) {
     case 1:
         sequence->Unknown60 = sequence->Animations[0]->Frames->Marks[1];
@@ -114,7 +120,7 @@ void cAIUnknown46C0::checkForSoundEvents(cBoarderSequence* sequence)
 {
     for (int i = 0; i < 4; i++) {
         if ((sequence->SoundFlags >> i) & 1) {
-            gpBXAudio->PlayScriptEvent(Unknown24, sequence->Animations[0]->Frames->Unknown1C[i]);
+            gpBXAudio->PlayScriptEvent(Rider, sequence->Animations[0]->Frames->Unknown1C[i]);
         }
     }
 }
@@ -152,22 +158,22 @@ void cAIUnknown46C0::updateRule(cBoarderSequence* sequence, float delta)
         onUpdateCYCLE(sequence, delta);
         break;
     case 4:
-        func_00160680(sequence, delta);
+        updateTurn(sequence, delta);
         break;
     case 5:
-        func_001605A0(sequence, delta);
+        updateSwitch(sequence, delta);
         break;
     case 6:
         func_00161300(sequence);
         break;
     case 7:
-        func_00161118(sequence, delta);
+        updateLean(sequence, delta);
         break;
     case 8:
-        func_00160140(sequence);
+        updateAirSwitch(sequence);
         break;
     case 9:
-        func_001601D0(sequence);
+        updateAirTurn(sequence);
         break;
     case 10:
         func_00160B20(sequence);
@@ -256,8 +262,8 @@ void cAIUnknown46C0::setupAnimation()
             }
         }
     }
-    for (int i = 0; i < Unknown24->Unknown79C.getNumSkeletons(); i++) {
-        cAIUnknown7C0* skeleton = Unknown24->Unknown79C.getSkeleton(i);
+    for (int i = 0; i < Rider->Model.getNumSkeletons(); i++) {
+        cBoarderSkeleton* skeleton = Rider->Model.getSkeleton(i);
         int id = skeleton->Unknown384;
         skeleton->reset();
         for (int j = 0; j < count; j++) {
@@ -275,7 +281,7 @@ void cAIUnknown46C0::setupAnimation()
                 }
             }
         }
-        skeleton->func_00202990();
+        skeleton->mixAnimations();
     }
 }
 #endif
@@ -284,11 +290,11 @@ INCLUDE_ASM("_Unknown/tu_0015F060", getCurrentAnimPosition__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
 t4Vector cAIUnknown46C0::getCurrentAnimPosition(int layer)
 {
-    int sequence = mapAIDToGAD(SequenceIds[layer], Unknown24);
-    tAnimKey key = D_003211A8.getKey(sequence);
+    int sequence = mapAIDToGAD(SequenceIds[layer], Rider);
+    tAnimKey key = gAnimBankMan.getKey(sequence);
     t4Vector position;
-    D_003211A8.getPosition(key, position);
-    position *= Unknown24->Unknown464->Unknown60;
+    gAnimBankMan.getPosition(key, position);
+    position *= Rider->Entry->Scale;
     return position;
 }
 #endif
@@ -297,10 +303,10 @@ INCLUDE_ASM("_Unknown/tu_0015F060", getAnimMark__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
 int cAIUnknown46C0::getAnimMark(int id)
 {
-    int sequence = mapAIDToGAD(id, Unknown24);
-    tAnimKey key = D_003211A8.getKey(sequence);
+    int sequence = mapAIDToGAD(id, Rider);
+    tAnimKey key = gAnimBankMan.getKey(sequence);
     for (int i = 0; i < 4; i++) {
-        int mark = D_003211A8.getMark(key, i);
+        int mark = gAnimBankMan.getMark(key, i);
         if (mark >= 0) {
             return mark;
         }
@@ -314,17 +320,17 @@ INCLUDE_ASM("_Unknown/tu_0015F060", setAnimMark__14cAIUnknown46C0ii);
 // Sets the first mark an animation has; -1 clears them all.
 void cAIUnknown46C0::setAnimMark(int id, int mark)
 {
-    int sequence = mapAIDToGAD(id, Unknown24);
-    tAnimKey key = D_003211A8.getKey(sequence);
+    int sequence = mapAIDToGAD(id, Rider);
+    tAnimKey key = gAnimBankMan.getKey(sequence);
     for (int i = 0; i < 4; i++) {
-        if (D_003211A8.getMark(key, i) >= 0) {
-            D_003211A8.setMark(key, i, mark);
+        if (gAnimBankMan.getMark(key, i) >= 0) {
+            gAnimBankMan.setMark(key, i, mark);
             break;
         }
     }
     if (mark == -1) {
         for (int i = 0; i < 4; i++) {
-            D_003211A8.setMark(key, i, -1);
+            gAnimBankMan.setMark(key, i, -1);
         }
     }
 }
@@ -354,9 +360,9 @@ INCLUDE_ASM("_Unknown/tu_0015F060", getCurrentAnimMarkTime__14cAIUnknown46C0ii);
 #ifdef SKIP_ASM
 float cAIUnknown46C0::getCurrentAnimMarkTime(int mark, int layer)
 {
-    int sequence = mapAIDToGAD(SequenceIds[layer], Unknown24);
-    tAnimKey key = D_003211A8.getKey(sequence);
-    return D_003211A8.getMarkTime(key, mark - 1);
+    int sequence = mapAIDToGAD(SequenceIds[layer], Rider);
+    tAnimKey key = gAnimBankMan.getKey(sequence);
+    return gAnimBankMan.getMarkTime(key, mark - 1);
 }
 #endif
 
@@ -439,51 +445,51 @@ void cAIUnknown46C0::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00160140__14cAIUnknown46C0P16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateAirSwitch__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
+void cAIUnknown46C0::updateAirSwitch(cBoarderSequence* sequence)
 {
-    float progress = Unknown24->Unknown1F0.X;
-    sequence->setAnimID(0, D_00379180[Unknown24->Unknown420]);
+    float progress = Rider->Unknown1F0.X;
+    sequence->setAnimID(0, kAirToSwitchAnims[Rider->BoardKind]);
     sequence->Weights[0] = 1.0f;
     sequence->Count = 1;
     sequence->Frames[0] = progress * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateAirTurn__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
 // 98.8%, see doc/problematic_functions.md
-void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
+void cAIUnknown46C0::updateAirTurn(cBoarderSequence* sequence)
 {
-    float x = Unknown24->Unknown27C;
-    int style = Unknown24->Unknown420;
-    float y = Unknown24->Unknown280;
+    float x = Rider->Unknown27C;
+    int style = Rider->BoardKind;
+    float y = Rider->Unknown280;
     if (x == 0.0f && y == 0.0f) {
-        sequence->setAnimID(0, D_00379190[style][4]);
+        sequence->setAnimID(0, kAirDirectionAnims[style][4]);
         sequence->Frames[0] = 0.0f;
         sequence->Weights[0] = 1.0f;
         sequence->Count = 1;
         return;
     }
-    float angle = Unknown24->Unknown1B4 ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
+    float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
     float rest;
     if (angle >= 1.5707964f) {
         rest = angle - 1.5707964f;
-        sequence->setAnimID(0, D_00379190[style][0]);
-        sequence->setAnimID(1, D_00379190[style][2]);
+        sequence->setAnimID(0, kAirDirectionAnims[style][0]);
+        sequence->setAnimID(1, kAirDirectionAnims[style][2]);
     } else if (angle >= 0.0f) {
         rest = angle - 0.0f;
-        sequence->setAnimID(0, D_00379190[style][2]);
-        sequence->setAnimID(1, D_00379190[style][1]);
+        sequence->setAnimID(0, kAirDirectionAnims[style][2]);
+        sequence->setAnimID(1, kAirDirectionAnims[style][1]);
     } else if (angle <= -1.5707964f) {
         rest = angle - -1.5707964f;
-        sequence->setAnimID(0, D_00379190[style][0]);
-        sequence->setAnimID(1, D_00379190[style][3]);
+        sequence->setAnimID(0, kAirDirectionAnims[style][0]);
+        sequence->setAnimID(1, kAirDirectionAnims[style][3]);
     } else {
         rest = angle - 0.0f;
-        sequence->setAnimID(0, D_00379190[style][3]);
-        sequence->setAnimID(1, D_00379190[style][1]);
+        sequence->setAnimID(0, kAirDirectionAnims[style][3]);
+        sequence->setAnimID(1, kAirDirectionAnims[style][1]);
     }
     float length = EA::Math::fSqrt(y * y + x * x);
     length = clamp(length, 0.0f, 1.0f);
@@ -496,17 +502,17 @@ void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_001605A0__14cAIUnknown46C0P16cBoarderSequencef);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateSwitch__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
+void cAIUnknown46C0::updateSwitch(cBoarderSequence* sequence, float delta)
 {
-    int index = Unknown24->Unknown420;
-    float weight = Unknown24->Unknown208.X;
-    sequence->setAnimID(0, D_003791D0[index][0]);
+    int index = Rider->BoardKind;
+    float weight = Rider->Crouch.X;
+    sequence->setAnimID(0, kSwitchAnims[index][0]);
     sequence->Count = 1;
     sequence->Weights[0] = 1.0f - weight;
     sequence->updateFrames(delta);
-    sequence->setAnimID(1, D_003791D0[index][1]);
+    sequence->setAnimID(1, kSwitchAnims[index][1]);
     sequence->Weights[1] = weight;
     float progress = sequence->getProgress();
     sequence->Count = 2;
@@ -514,17 +520,17 @@ void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00160680__14cAIUnknown46C0P16cBoarderSequencef);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateTurn__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
+void cAIUnknown46C0::updateTurn(cBoarderSequence* sequence, float delta)
 {
-    float x = Unknown24->Unknown268.X;
+    float x = Rider->AnimLean.X;
     float lengthX = EA::Math::fAbs(x);
-    float y = Unknown24->Brake.X;
+    float y = Rider->Brake.X;
     float lengthY = EA::Math::fAbs(y);
-    float blend = Unknown24->Unknown208.X;
-    int style = Unknown24->Unknown420;
-    if (Unknown24->Unknown1B4) {
+    float blend = Rider->Crouch.X;
+    int style = Rider->BoardKind;
+    if (Rider->IsRidingFakie) {
         y = -y;
         x = -x;
     }
@@ -532,8 +538,8 @@ void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
         sequence->Count = 2;
         sequence->Weights[0] = 1.0f - blend;
         sequence->Weights[1] = blend;
-        sequence->setAnimID(0, D_003791E8[style][4]);
-        sequence->setAnimID(1, D_003791E8[style][5]);
+        sequence->setAnimID(0, kTurnAnims[style][4]);
+        sequence->setAnimID(1, kTurnAnims[style][5]);
         sequence->Unknown20 = 1;
         sequence->updateFrames(delta);
         return;
@@ -545,32 +551,32 @@ void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
                 sequence->Weights[0] = 1.0f - twice;
                 sequence->Weights[1] = twice;
                 if (x > 0.0f) {
-                    sequence->setAnimID(0, D_003791E8[2][1]);
-                    sequence->setAnimID(1, D_003791E8[2][9]);
+                    sequence->setAnimID(0, kTurnAnims[2][1]);
+                    sequence->setAnimID(1, kTurnAnims[2][9]);
                 } else {
-                    sequence->setAnimID(0, D_003791E8[2][0]);
-                    sequence->setAnimID(1, D_003791E8[2][8]);
+                    sequence->setAnimID(0, kTurnAnims[2][0]);
+                    sequence->setAnimID(1, kTurnAnims[2][8]);
                 }
             } else {
                 sequence->Weights[0] = 2.0f - twice;
                 sequence->Weights[1] = twice - 1.0f;
                 if (x > 0.0f) {
-                    sequence->setAnimID(0, D_003791E8[2][9]);
-                    sequence->setAnimID(1, D_003791E8[2][3]);
+                    sequence->setAnimID(0, kTurnAnims[2][9]);
+                    sequence->setAnimID(1, kTurnAnims[2][3]);
                 } else {
-                    sequence->setAnimID(0, D_003791E8[2][8]);
-                    sequence->setAnimID(1, D_003791E8[2][2]);
+                    sequence->setAnimID(0, kTurnAnims[2][8]);
+                    sequence->setAnimID(1, kTurnAnims[2][2]);
                 }
             }
         } else {
             sequence->Weights[0] = 1.0f - blend;
             sequence->Weights[1] = blend;
             if (x > 0.0f) {
-                sequence->setAnimID(0, D_003791E8[style][1]);
-                sequence->setAnimID(1, D_003791E8[style][3]);
+                sequence->setAnimID(0, kTurnAnims[style][1]);
+                sequence->setAnimID(1, kTurnAnims[style][3]);
             } else {
-                sequence->setAnimID(0, D_003791E8[style][0]);
-                sequence->setAnimID(1, D_003791E8[style][2]);
+                sequence->setAnimID(0, kTurnAnims[style][0]);
+                sequence->setAnimID(1, kTurnAnims[style][2]);
             }
         }
         sequence->Count = 2;
@@ -581,14 +587,14 @@ void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
         sequence->Weights[0] = 1.0f - lengthY;
         sequence->Weights[1] = lengthY;
         if (x > 0.0f) {
-            sequence->setAnimID(0, D_003791E8[style][1]);
+            sequence->setAnimID(0, kTurnAnims[style][1]);
         } else {
-            sequence->setAnimID(0, D_003791E8[style][0]);
+            sequence->setAnimID(0, kTurnAnims[style][0]);
         }
         if (y > 0.0f) {
-            sequence->setAnimID(1, D_003791E8[style][6]);
+            sequence->setAnimID(1, kTurnAnims[style][6]);
         } else {
-            sequence->setAnimID(1, D_003791E8[style][7]);
+            sequence->setAnimID(1, kTurnAnims[style][7]);
         }
         sequence->Frames[0] = lengthX * (sequence->Animations[0]->Frames->Count - 1);
         sequence->Frames[1] = lengthY * (sequence->Animations[1]->Frames->Count - 1);
@@ -600,7 +606,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", onUpdateASYNC_GATEROCK__14cAIUnknown46C0P16c
 #ifdef SKIP_ASM
 void cAIUnknown46C0::onUpdateASYNC_GATEROCK(cBoarderSequence* sequence)
 {
-    sequence->Frames[0] = Unknown24->Unknown238.X * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = Rider->Unknown238.X * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
@@ -609,55 +615,55 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSe
 // 98.9%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 {
-    float x = Unknown24->Unknown220.X;
-    int index = Unknown24->Unknown1DC;
-    float blend = Unknown24->Unknown208.X;
-    float y = Unknown24->Unknown22C.X;
-    int style = Unknown24->Unknown420;
+    float x = Rider->Unknown220.X;
+    int index = Rider->RailslideMode;
+    float blend = Rider->Crouch.X;
+    float y = Rider->Unknown22C.X;
+    int style = Rider->BoardKind;
     if (x == 0.0f && y == 0.0f) {
-        sequence->setAnimID(0, D_00379260[style][0][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][0][index]);
         sequence->Frames[0] = 0.0f;
         sequence->Weights[0] = 1.0f - blend;
-        sequence->setAnimID(1, D_00379260[style][1][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][1][index]);
         sequence->Count = 2;
         sequence->Weights[1] = blend;
         sequence->Frames[1] = blend * (sequence->Animations[1]->Frames->Count - 1);
         return;
     }
-    float angle = Unknown24->Unknown1B4 ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
+    float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
     float rest;
     if (angle >= 2.3561945f) {
         rest = angle - 2.3561945f;
-        sequence->setAnimID(0, D_00379260[style][2][index]);
-        sequence->setAnimID(1, D_00379260[style][3][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][2][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][3][index]);
     } else if (angle >= 1.5707964f) {
         rest = angle - 1.5707964f;
-        sequence->setAnimID(0, D_00379260[style][3][index]);
-        sequence->setAnimID(1, D_00379260[style][4][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][3][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][4][index]);
     } else if (angle >= 0.7853982f) {
         rest = angle - 0.7853982f;
-        sequence->setAnimID(0, D_00379260[style][4][index]);
-        sequence->setAnimID(1, D_00379260[style][5][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][4][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][5][index]);
     } else if (angle >= 0.0f) {
         rest = angle - 0.0f;
-        sequence->setAnimID(0, D_00379260[style][5][index]);
-        sequence->setAnimID(1, D_00379260[style][6][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][5][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][6][index]);
     } else if (angle <= -2.3561945f) {
         rest = angle - -2.3561945f;
-        sequence->setAnimID(0, D_00379260[style][2][index]);
-        sequence->setAnimID(1, D_00379260[style][9][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][2][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][9][index]);
     } else if (angle <= -1.5707964f) {
         rest = angle - -1.5707964f;
-        sequence->setAnimID(0, D_00379260[style][9][index]);
-        sequence->setAnimID(1, D_00379260[style][8][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][9][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][8][index]);
     } else if (angle <= -0.7853982f) {
         rest = angle - -0.7853982f;
-        sequence->setAnimID(0, D_00379260[style][8][index]);
-        sequence->setAnimID(1, D_00379260[style][7][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][8][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][7][index]);
     } else {
         rest = angle - 0.0f;
-        sequence->setAnimID(0, D_00379260[style][7][index]);
-        sequence->setAnimID(1, D_00379260[style][6][index]);
+        sequence->setAnimID(0, kPrewindAnims[style][7][index]);
+        sequence->setAnimID(1, kPrewindAnims[style][6][index]);
     }
     float length = EA::Math::fSqrt(y * y + x * x);
     length = clamp(length, 0.0f, 1.0f);
@@ -666,38 +672,38 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
     sequence->Weights[0] = blend * weight;
     sequence->Frames[1] = length * (sequence->Animations[1]->Frames->Count - 1);
     sequence->Weights[1] = blend * (1.0f - weight);
-    sequence->setAnimID(2, D_00379260[style][0][index]);
+    sequence->setAnimID(2, kPrewindAnims[style][0][index]);
     sequence->Count = 3;
     sequence->Frames[2] = 0.0f;
     sequence->Weights[2] = 1.0f - blend;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateLean__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
+void cAIUnknown46C0::updateLean(cBoarderSequence* sequence, float delta)
 {
-    float weight = Unknown24->Unknown208.X;
-    float speed = Unknown24->Lean.X;
+    float weight = Rider->Crouch.X;
+    float speed = Rider->Lean.X;
     float amount = EA::Math::fAbs(speed);
-    int kind = Unknown24->Unknown1DC;
-    int style = Unknown24->getUnknown420();
+    int kind = Rider->RailslideMode;
+    int style = Rider->getUnknown420();
     sequence->Count = 2;
     sequence->Weights[0] = 1.0f - weight;
     sequence->Weights[1] = weight;
     if (amount == 0.0f || kind == 1 || kind == 2) {
-        sequence->setAnimID(0, D_003794B8[style][4][kind]);
-        sequence->setAnimID(1, D_003794B8[style][5][kind]);
+        sequence->setAnimID(0, kRailTurnAnims[style][4][kind]);
+        sequence->setAnimID(1, kRailTurnAnims[style][5][kind]);
         sequence->Unknown20 = 1;
         sequence->updateFrames(delta);
         return;
     }
     if (speed > 0.0f) {
-        sequence->setAnimID(0, D_003794B8[style][0][kind]);
-        sequence->setAnimID(1, D_003794B8[style][1][kind]);
+        sequence->setAnimID(0, kRailTurnAnims[style][0][kind]);
+        sequence->setAnimID(1, kRailTurnAnims[style][1][kind]);
     } else {
-        sequence->setAnimID(0, D_003794B8[style][2][kind]);
-        sequence->setAnimID(1, D_003794B8[style][3][kind]);
+        sequence->setAnimID(0, kRailTurnAnims[style][2][kind]);
+        sequence->setAnimID(1, kRailTurnAnims[style][3][kind]);
     }
     sequence->Frames[0] = amount * (sequence->Animations[0]->Frames->Count - 1);
     sequence->Frames[1] = amount * (sequence->Animations[1]->Frames->Count - 1);
@@ -708,7 +714,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00161300__14cAIUnknown46C0P16cBoarderSe
 #ifdef SKIP_ASM
 void cAIUnknown46C0::func_00161300(cBoarderSequence* sequence)
 {
-    sequence->Frames[0] = (1.0f - Unknown24->Unknown208.X) * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = (1.0f - Rider->Crouch.X) * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
@@ -758,41 +764,41 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_001613A0__14cAIUnknown46C0P16cBoarderSe
 int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    cBoarder* rider = Unknown24;
+    cBoarder* rider = Rider;
     rider->Brake.clear();
-    rider->Unknown208.clear();
+    rider->Crouch.clear();
     return play(0x1FF, 0, 5);
 }
 #endif
 
 // Animations, picked by trick or style (see above).
-extern const int D_00379180[4] = {
+extern const int kAirToSwitchAnims[4] = {
     0x51, 0x159, 0x261, 0,
 };
 
 // Animations by style (see above).
-extern const int D_00379190[3][5] = {
+extern const int kAirDirectionAnims[3][5] = {
     { 0x1D, 0x1E, 0x1C, 0x1B, 0x51 },
     { 0x124, 0x125, 0x123, 0x122, 0x159 },
     { 0x22B, 0x22C, 0x22A, 0x229, 0x261 },
 };
 
 // Animations by style (see above).
-extern const int D_003791D0[3][2] = {
+extern const int kSwitchAnims[3][2] = {
     { 0x70, 0x88 },
     { 0x178, 0x190 },
     { 0x285, 0x285 },
 };
 
 // Animations by style (see above).
-extern const int D_003791E8[3][10] = {
+extern const int kTurnAnims[3][10] = {
     { 0x85, 0x84, 0x87, 0x86, 0x72, 0x73, 0x6F, 0x6E, 0x585, 0x585 },
     { 0x18D, 0x18C, 0x18F, 0x18E, 0x17A, 0x17B, 0x177, 0x176, 0x585, 0x585 },
     { 0x29A, 0x299, 0x29C, 0x29B, 0x287, 0x288, 0x284, 0x283, 0x27E, 0x27F },
 };
 
 // Animations by style (see above).
-extern const int D_00379260[3][10][5] = {
+extern const int kPrewindAnims[3][10][5] = {
     {
         { 0x85, 0x85, 0x85, 0x8C, 0x89 },
         { 0x71, 0x71, 0x71, 0x8C, 0x89 },
@@ -832,7 +838,7 @@ extern const int D_00379260[3][10][5] = {
 };
 
 // Animations by style (see above).
-extern const int D_003794B8[3][6][5] = {
+extern const int kRailTurnAnims[3][6][5] = {
     {
         { 0x84, 0x8F, 0x8F, 0x8E, 0x8B },
         { 0x86, 0x96, 0x96, 0x95, 0x93 },
@@ -947,7 +953,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_001615E8__14cAIUnknown46C0P16cBoarderSe
 int cAIUnknown46C0::func_001615E8(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    if (Unknown24->Unknown420 == 2) {
+    if (Rider->BoardKind == 2) {
         return play(0x202, 0, 5);
     }
     return play(0x1FF, 0, 5);

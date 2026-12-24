@@ -99,7 +99,7 @@ int CCommDriver::unknownSlot13(int value)
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", getAnswers__11CCommDriver);
 #ifdef SKIP_ASM
-cUnknown2B70C0* CCommDriver::getAnswers()
+cBoolStack* CCommDriver::getAnswers()
 {
     return &Unknown0C;
 }
@@ -107,7 +107,7 @@ cUnknown2B70C0* CCommDriver::getAnswers()
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", getAnswered__11CCommDriver);
 #ifdef SKIP_ASM
-cUnknown2B70C0* CCommDriver::getAnswered()
+cBoolStack* CCommDriver::getAnswered()
 {
     return &Unknown00;
 }
@@ -157,9 +157,9 @@ INCLUDE_RODATA("_Unknown/tu_002B6AE0", D_003B89A0);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", __tf11CCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", resize__14cUnknown2B70C0i);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", resize__10cBoolStacki);
 #ifdef SKIP_ASM
-void cUnknown2B70C0::resize(int count)
+void cBoolStack::resize(int count)
 {
     Data = static_cast<bool*>(libc__realloc(Data, count * sizeof(bool)));
     Count = count;

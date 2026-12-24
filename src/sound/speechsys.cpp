@@ -136,7 +136,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                         mSlotData[mNumSlots] = 0;
                         break;
                     }
-                    func_002BAD70(static_cast<VoxDat*>(events), index);
+                    SPCH_AddEventDB(static_cast<VoxDat*>(events), index);
                     int count = BIG_count(mSlotData[mNumSlots]);
                     for (int entryIndex = 0; entryIndex < count; entryIndex++) {
                         int offset;
@@ -157,7 +157,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                         break;
                     }
                     mSlots[mNumSlots].mLoaded = true;
-                    func_002BAD70(static_cast<VoxDat*>(events), index);
+                    SPCH_AddEventDB(static_cast<VoxDat*>(events), index);
                     mNumSlots++;
                 }
             }

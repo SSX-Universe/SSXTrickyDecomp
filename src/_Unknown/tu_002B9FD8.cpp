@@ -25,7 +25,8 @@ public:
 
     // Descriptive name: Throws away what a stream still holds.
     void drainStream(int stream);
-    void func_002BA290(tMpeg* mpeg, unsigned char* picture);
+    // Descriptive name: draws a decoded picture in columns of 16 pixels.
+    void drawPicture(tMpeg* mpeg, unsigned char* picture);
     // Descriptive name: Gives the decoder the next chunk of the stream.
     int supplyData(tMpeg* mpeg, void* data);
     // Descriptive name: Destroys the streams and the decoder and frees the buffers.
@@ -89,13 +90,13 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", __15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 cPS2VideoPlayer::cPS2VideoPlayer()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = false;
     Unknown04 = graphics->GetDisplayMode();
     ScreenWidth = 512;
     ScreenHeight = 448;
-    CopyBuffer = static_cast<unsigned char*>(func_002CCF50("Copy Buffer", 0x5400, 0x80, 0, 0));
+    CopyBuffer = static_cast<unsigned char*>(_MEM_allocalign("Copy Buffer", 0x5400, 0x80, 0, 0));
     int mode = graphics->GetDisplayMode(ScreenWidth, ScreenHeight, 24, 24);
     graphics->SetDisplayMode(mode);
     graphics->MinFlipWait = 1;
@@ -107,7 +108,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", _$_15cPS2VideoPlayer);
 cPS2VideoPlayer::~cPS2VideoPlayer()
 {
     REAL__MEM_free(CopyBuffer);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = true;
     graphics->SetDisplayMode(Unknown04);
@@ -128,13 +129,13 @@ void cPS2VideoPlayer::drainStream(int stream)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA290__15cPS2VideoPlayerP5tMpegPUc);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", drawPicture__15cPS2VideoPlayerP5tMpegPUc);
 #ifdef SKIP_ASM
 // 85.1%, see doc/problematic_functions.md
 // Draws a decoded picture in columns of 16 pixels, leaving out the fourth byte of each pixel.
-void cPS2VideoPlayer::func_002BA290(tMpeg* mpeg, unsigned char* picture)
+void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int width = mpeg->Width;
     int height = mpeg->Height;
     int pictureWidth = width;
@@ -289,11 +290,11 @@ void cPS2VideoPlayer::unknownSlot3(int value)
     if (AudioRequest < 0) {
         drainStream(AudioTap);
     }
-    func_002BA290(&Unknown68, PictureBuffer);
+    drawPicture(&Unknown68, PictureBuffer);
     while (*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0x2000) { // GS_CSR's field bit
         SYNCTASK_run(0);
     }
-    cAppMan::TheAppMan->Unknown724->PageFlip(true);
+    cAppMan::TheAppMan->GraphicsMan->PageFlip(true);
 }
 #endif
 
@@ -328,7 +329,7 @@ void cPS2VideoPlayer::unknownSlot2()
         }
         count++;
         if (count >= 10) {
-            cAppMan::TheAppMan->Pads->func_0017A658();
+            cAppMan::TheAppMan->Pads->flush();
             break;
         }
     }

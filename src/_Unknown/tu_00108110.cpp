@@ -35,7 +35,7 @@ INCLUDE_ASM("_Unknown/tu_00108110", update__22cWipeOutRecoverControlRC11tControl
 #ifdef SKIP_ASM
 void cWipeOutRecoverControl::update(const tControlCmd& cmd)
 {
-    int id = Unknown46C0.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(0);
     if (id == 0x1FF || id == 0x221) {
         setControlState(CS_Cruise);
         setMotionState(2);

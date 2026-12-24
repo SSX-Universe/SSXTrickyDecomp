@@ -17,10 +17,10 @@ void MIX_setlowpass(int voice, float ratio)
             psmv->plps = (LPFRCSTATE*)SNDMEMI_allocz(sizeof(LPFRCSTATE));
             psmv->plps->sfn.restorefn = 0;
             psmv->plps->sfn.priority = 0x28;
-            func_002E3CC0(psmv->plps);
+            SFILTER_createLPFRC(psmv->plps);
             SFILTER_add(&psmv->filterhead, &psmv->plps->sfn);
         }
-        func_002E3C90(psmv->plps, ratio);
+        SFILTER_modifyLPFRC(psmv->plps, ratio);
     } else if (psmv->plps != 0) {
         SFILTER_remove(&psmv->filterhead, &psmv->plps->sfn);
         SNDMEMI_free(psmv->plps);

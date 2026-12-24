@@ -4,18 +4,18 @@
 #include "spch_internal.h"
 #endif
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB060);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_InitBanks);
 #ifdef SKIP_ASM
-void func_002BB060(void)
+void iSPCH_InitBanks(void)
 {
     gVoxBanks = 0;
     gNumBanks = 0;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB078);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_DisposeBanks);
 #ifdef SKIP_ASM
-void func_002BB078(void)
+void iSPCH_DisposeBanks(void)
 {
     gVoxBanks = 0;
     gNumBanks = 0;

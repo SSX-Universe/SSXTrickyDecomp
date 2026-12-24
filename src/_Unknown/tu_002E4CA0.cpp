@@ -6,10 +6,10 @@
 #include "string.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4CA0);
+INCLUDE_ASM("_Unknown/tu_002E4CA0", MIX_initreverb);
 #ifdef SKIP_ASM
 // Sets the effect up from its settings: works out each delay line's gains and allocates its buffer.
-void func_002E4CA0(int rate, SNDFXCONFIG* config)
+void MIX_initreverb(int rate, SNDFXCONFIG* config)
 {
     SNDFXDELAYCONFIG* pconfig = config->delay;
     int stage;
@@ -17,7 +17,7 @@ void func_002E4CA0(int rate, SNDFXCONFIG* config)
     int line;
     int size;
 
-    func_002E4EC0();
+    MIX_restorereverb();
     line = 0;
     for (stage = 0; stage < 3; stage++) {
         sndfxnumdelays[stage] = config->numdelays[stage];
@@ -42,10 +42,10 @@ void func_002E4CA0(int rate, SNDFXCONFIG* config)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4EC0);
+INCLUDE_ASM("_Unknown/tu_002E4CA0", MIX_restorereverb);
 #ifdef SKIP_ASM
 // Frees the delay lines' buffers.
-void func_002E4EC0(void)
+void MIX_restorereverb(void)
 {
     int i;
 

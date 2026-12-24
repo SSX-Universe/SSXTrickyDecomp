@@ -27,7 +27,7 @@ int sceFsReset();
 int func_002F10C8();         // starts the memory card library
 int func_002E7078(int mode); // starts the pad library
 void* EndOfHeap();
-int func_002CD798(void* start, int size); // gives the library its heap
+int MEM_initadr(void* start, int size); // gives the library its heap
 }
 
 // Mark the space before the heap and below the stack, and report how much of it was used.

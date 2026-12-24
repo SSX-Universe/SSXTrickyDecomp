@@ -15,18 +15,18 @@ INCLUDE_ASM("object/objnodes", render__15cTerrainObjNode);
 #ifdef SKIP_ASM
 void cTerrainObjNode::render()
 {
-    cGame* game = cAppMan::TheAppMan->Unknown730;
-    const cAIUnknownView* view = &game->func_00181D28()->View;
+    cGame* game = cAppMan::TheAppMan->Game;
+    const cRenderView* view = &game->getCurrentView()->View;
     float value = 30000.0f;
-    if (game != 0 || game->Unknown2C != 0) {
-        if (game->Unknown298 >= 2) {
-            value = game->Unknown2C->Unknown64;
+    if (game != 0 || game->CourseConf != 0) {
+        if (game->NumViews >= 2) {
+            value = game->CourseConf->Unknown64;
         } else {
-            value = game->Unknown2C->Unknown60;
+            value = game->CourseConf->Unknown60;
         }
     }
-    func_00260278(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
-    func_00260458(&gCourseData, view, value);
+    listGroupsNear(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
+    clipGroups(&gCourseData, view, value);
     renderPatches(&gCourseData);
 }
 #endif
@@ -48,7 +48,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
     int index;
     int i = 0;
 
-    sprintf(name, "%s_sky", getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
+    sprintf(name, "%s_sky", getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
     char* key = name;
     for (;;) {
         if (stricmp_(key, kCourseFileNames[i]) == 0) {
@@ -61,7 +61,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<tModelRecord*>(D_00337CE8.func_00185D68(index));
+    Data = static_cast<tModelRecord*>(gCourseResolver.func_00185D68(index));
 }
 #endif
 
@@ -80,9 +80,9 @@ void cSkyBoxObjNode::render()
     if (Data == 0) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Matrix transform = t4Matrix::Identity;
-    transform.Rows[3].Quad = cAppMan::TheAppMan->Unknown730->func_00181D28()->View.Position.Quad;
+    transform.Rows[3].Quad = cAppMan::TheAppMan->Game->getCurrentView()->View.Position.Quad;
     tLightMats lights;
     t4Vector direction0(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector direction1(0.0f, 0.0f, 0.0f, 0.0f);
@@ -91,7 +91,7 @@ void cSkyBoxObjNode::render()
     t4Vector colour1(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector colour2(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector ambient(1.0f, 1.992f, 1.992f, 1.992f);
-    func_001CE140(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
+    setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0);
     graphics->SetTextureClamp(1, 0);

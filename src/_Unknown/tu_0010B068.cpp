@@ -8,7 +8,7 @@
 #include "object/objunknown346488.h"
 #include "ui/overlaycolours.h"
 
-tquat func_00250A48(const tquat& from, const tquat& to, float amount);
+tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010B068", gainFocus__16cRailSlideMotioni);
@@ -37,16 +37,16 @@ INCLUDE_ASM("_Unknown/tu_0010B068", resolve__16cRailSlideMotion);
 void cRailSlideMotion::resolve()
 {
     bool onRail = false;
-    float time = Unknown12C * (1.0f / 60.0f);
+    float time = TimeWarp * (1.0f / 60.0f);
     tIntersectInfo info;
     t4Vector direction = !Velocity;
-    const t4Vector& boardPos = Unknown4A60.getOffset();
-    const t4Vector& side = Unknown4A60.getXAxis();
-    const t4Vector& front = Unknown4A60.getYAxis();
-    const t4Vector& up = Unknown4A60.getZAxis();
+    const t4Vector& boardPos = BoardMatrix.getOffset();
+    const t4Vector& side = BoardMatrix.getXAxis();
+    const t4Vector& front = BoardMatrix.getYAxis();
+    const t4Vector& up = BoardMatrix.getZAxis();
     if (splineIntersect(&gCourseData, boardPos, direction, &info)) {
         SurfaceType = info.Stype;
-        Unknown2D0 = info.Ipos;
+        SurfacePos = info.Ipos;
         if (direction * info.Inorm < 0.0f) {
             info.Inorm *= -1.0f;
         }
@@ -74,13 +74,13 @@ void cRailSlideMotion::resolve()
         float maxUp = scale * 50.0f + (1.0f - scale) * 30.0f;
         if (EA::Math::fAbs(sideDistance) < maxSide && EA::Math::fAbs(frontDistance) < maxFront &&
             EA::Math::fAbs(upDistance) < maxUp) {
-            float sideOffset = Unknown190 * offset;
+            float sideOffset = Side * offset;
             onRail = true;
             Unknown0C += time;
 
             // Snap the height toward the rail and turn the velocity onto it.
-            float upOffset = bracket(-8.333333f, offset * Unknown1A0, 8.333333f);
-            Position += scaled(Unknown1A0, upOffset);
+            float upOffset = bracket(-8.333333f, offset * Up, 8.333333f);
+            Position += scaled(Up, upOffset);
             float along = Velocity * info.Inorm;
             t4Vector railVelocity = scaled(info.Inorm, along);
             float blend = time * 30.0f;
@@ -88,8 +88,8 @@ void cRailSlideMotion::resolve()
 
             static t4Vector gravity(0.0f, 0.0f, -980.0f, 0.0f);
             t4Vector accel = info.Inorm * (gravity * info.Inorm) - scaled(railVelocity, 0.0f);
-            if (Unknown130 > 0.0f) {
-                accel += scaled(info.Inorm, Unknown130 * (along > 0.0f ? 2450.8232f : -2450.8232f));
+            if (BoostWarp > 0.0f) {
+                accel += scaled(info.Inorm, BoostWarp * (along > 0.0f ? 2450.8232f : -2450.8232f));
             }
             Velocity += accel * time;
             Position += Velocity * time;
@@ -97,7 +97,7 @@ void cRailSlideMotion::resolve()
             // Slide sideways by the lean, with a drift that pulls back to the rail early on or on steep rails and
             // otherwise pushes outward.
             float turnRate = bracket(0.5f, relSpeed, 2.0f) * 145.07674f;
-            float slide = (Unknown1A0.Vector.Z < 0.0f ? Lean.X : -Lean.X) * turnRate;
+            float slide = (Up.Vector.Z < 0.0f ? Lean.X : -Lean.X) * turnRate;
             bool steep = EA::Math::fAbs(info.Inorm.Vector.Z) > 0.92f;
             float drift;
             if (Unknown0C < 0.6f || steep) {
@@ -114,23 +114,23 @@ void cRailSlideMotion::resolve()
                 driftOffset = bracket(-20.0f, sideOffset, 20.0f);
             }
             slide -= driftOffset * pull;
-            if (Unknown1A0.Vector.Z < 0.0f && EA::Math::fAbs(sideOffset) < 20.0f) {
+            if (Up.Vector.Z < 0.0f && EA::Math::fAbs(sideOffset) < 20.0f) {
                 if (sideOffset > 0.0f) {
                     slide = -290.15347f < slide ? -290.15347f : slide;
                 } else {
                     slide = slide < 290.15347f ? 290.15347f : slide;
                 }
             }
-            Position += scaled(Unknown190, slide * time);
+            Position += scaled(Side, slide * time);
 
             // Lean with the distance from the rail.
             float lean;
-            if (Unknown1DC == 3 || Unknown1DC == 4) {
+            if (RailslideMode == 3 || RailslideMode == 4) {
                 lean = sideOffset * 0.6981317f * 0.0125f;
             } else {
                 lean = sideOffset * 0.34906584f * (1.0f / 30.0f);
             }
-            if (Unknown1A0.Vector.Z < 0.0f) {
+            if (Up.Vector.Z < 0.0f) {
                 lean = -lean;
             }
             Unknown08 = rateslide(Unknown08, lean, 5.0f);
@@ -140,11 +140,11 @@ void cRailSlideMotion::resolve()
             t4Vector upNormal;
             if (!steep) {
                 upNormal = !(t4Vector(0.0f, 0.0f, 1.0f, 0.0f) - info.Inorm * info.Inorm.Vector.Z);
-                if (upNormal * Unknown1A0 < 0.0f) {
+                if (upNormal * Up < 0.0f) {
                     upNormal *= -1.0f;
                 }
             } else {
-                t4Vector sideways = !(Unknown1A0 % info.Inorm);
+                t4Vector sideways = !(Up % info.Inorm);
                 t4Vector upward = info.Inorm % sideways;
                 upNormal = scaled(upward, cosine) - scaled(sideways, sine);
             }
@@ -156,7 +156,7 @@ void cRailSlideMotion::resolve()
             rotation.prerotateto(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), leanUp);
             t4Vector ahead(0.0f, 1.0f, 0.0f, 0.0f);
             rotation.prerotateto(rotation.xform(ahead), info.Inorm);
-            Unknown170 = func_00250A48(Unknown170, rotation, 1.0f / 12.0f);
+            Rotation = slerp(Rotation, rotation, 1.0f / 12.0f);
             updateOrientationImplicit();
         } else {
             // Push the rider off the rail, away from it.
@@ -173,7 +173,7 @@ void cRailSlideMotion::resolve()
     }
     if (!onRail) {
         Lean.clear();
-        flagEventBoostPowerUp(Unknown5820.evTakeoff(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, 0, 0));
+        flagEventBoostPowerUp(RiderMetrix.evTakeoff(IsRidingFakie != Entry->IsGoofy, RailslideMode, 0, 0));
         func_0012BEE0();
         playJumpAnim();
         setMotionState(1);

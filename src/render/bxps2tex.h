@@ -102,9 +102,12 @@ public:
     void AddFrameTargetPacket(int textureId, unsigned long*& packet); // makes the texture the render target
     void AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet);
     void SetNewTextureData(const char* data, const char* clut, int textureId);
-    void func_001C3480(int flags);
-    void func_001C3560();
-    void func_001C1F50(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
+    // Descriptive name: starts a new list of textures to load.
+    void beginLoad(int flags);
+    // Descriptive name: gives up all textures and the memory laid out for them.
+    void freeTextures();
+    // Descriptive name: divides the GS memory up among the textures and uploads the locked ones.
+    void layOutMemory(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
     // Descriptive name: Returns a free texture block of this size, or frees the least used one.
     int EvictBlock(int size, int skip); // finds a block for a texture of this size, throwing out the least wanted one
     // Descriptive name: Returns a free palette slot, or frees the least used one.
@@ -226,7 +229,8 @@ public:
     void SetScissor(tWindowRect* window);
     // Descriptive name: Sets the two current textures.
     void SetTextures(int a, int b);
-    void func_001C4D68(tPS2DrawState* state);
+    // Descriptive name: makes a state the current one, and notes whether anything changed.
+    void setState(tPS2DrawState* state);
     // Descriptive name: Links a DMA packet to the node of the current textures and draw state.
     void AddDMA(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
     // Descriptive name: Sets the current draw state and its two textures.

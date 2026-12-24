@@ -7,15 +7,17 @@
 #include "util/courseresolve.h"
 
 // The object the terrain node draws through (unnamed; a global at 0x346488).
-class cAIUnknownView;
+class cRenderView;
 // Descriptive name: Renders the models of the world.
-void renderModels(cObjUnknown346488* obj);
+void renderModels(cCourseData* obj);
 // Descriptive name: Renders the terrain patches.
-void renderPatches(cObjUnknown346488* obj);
-void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count);
-void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float value);
+void renderPatches(cCourseData* obj);
+// Descriptive name: lists the groups around the view.
+void listGroupsNear(cCourseData* obj, const cRenderView* view, int count);
+// Descriptive name: works out which of the listed groups and their nodes are in view.
+void clipGroups(cCourseData* obj, const cRenderView* view, float value);
 
-class cAIUnknown64;
+class cModelNameList;
 
 struct tModelRecord;
 

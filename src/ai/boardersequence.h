@@ -37,7 +37,8 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     // Descriptive name: forgets the sequence's animations.
     void reset();
-    void func_00159BA8(int index, tSequenceAnim* anim);
+    // Descriptive name: puts an animation in a slot.
+    void setAnim(int index, tSequenceAnim* anim);
     // Descriptive name: puts an animation in a slot, unless it is there already.
     void setAnimID(int index, int animation);
     // Descriptive name: makes the sequence fade out in a number of frames, or in those it has left.
@@ -50,15 +51,23 @@ public:
     void updateFrames(float delta);
     // Descriptive name: sets where before its end the sequence starts to fade out.
     void setFadeOutFrame(int frames);
-    tSequenceAnim* func_0015ABD8(int index) const { return Animations[index]; }
-    tSequenceAnim* func_0015ABC8(int index) { return Animations[index]; }
-    int func_0015ABC0() const { return Count; }
-    float func_0015ABB0(int index) const { return Frames[index]; }
-    float func_0015ABA0(int index) const { return Weights[index]; }
-    int func_0015AB98() const { return Id; }
-    unsigned short func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
+    // Descriptive name: returns the animation in a slot.
+    tSequenceAnim* getAnim(int index) const { return Animations[index]; }
+    // Descriptive name: returns the animation in a slot.
+    tSequenceAnim* getAnim(int index) { return Animations[index]; }
+    // Descriptive name: returns how many animations are mixed.
+    int getCount() const { return Count; }
+    // Descriptive name: returns the frame an animation is at.
+    float getFrame(int index) const { return Frames[index]; }
+    // Descriptive name: returns the weight of an animation.
+    float getWeight(int index) const { return Weights[index]; }
+    // Descriptive name: returns the sequence's id.
+    int getId() const { return Id; }
+    // Descriptive name: returns the frame of one of the first animation's marks.
+    unsigned short getMark(int index) const { return Animations[0]->Frames->Marks[index]; }
     int func_0015AB68(int index) const { return Animations[0]->Frames->Unknown1C[index]; }
-    int func_0015AB58() const { return Animations[0]->Frames->Count; }
+    // Descriptive name: returns the number of frames of the first animation.
+    int getNumFrames() const { return Animations[0]->Frames->Count; }
     int func_0015AB50() const { return Unknown68; }
     int func_0015AB48() const { return Unknown64; }
     // Descriptive name: inlined by updateFrames and in the rider's sequences (tu_0015F060).
@@ -69,12 +78,17 @@ public:
     int isEventJustSet(int index) const { return (Flags75 >> index) & 1; }
     int func_0015AAD8(int index) const { return (Flags76 >> index) & 1; }
     int func_0015AAC8(int index) const { return (SoundFlags >> index) & 1; }
-    void func_0015AAC0(int count) { Count = count; }
-    void func_0015AA90(int index, float frame) { Frames[index] = frame < 0.0f ? 0.0f : frame; }
+    // Descriptive name: sets how many animations are mixed.
+    void setCount(int count) { Count = count; }
+    // Descriptive name: moves an animation to a frame, not before the first.
+    void setFrame(int index, float frame) { Frames[index] = frame < 0.0f ? 0.0f : frame; }
     // Goes to a part of the animation from 0 to 1.
-    void func_0015AA58(int index, float part) { Frames[index] = part * (Animations[index]->Frames->Count - 1); }
-    void func_0015AA48(int index, float weight) { Weights[index] = weight; }
-    void func_0015AA40(int id) { Id = id; }
+    // Descriptive name: moves an animation to a part of its length, from 0 to 1.
+    void setProgress(int index, float part) { Frames[index] = part * (Animations[index]->Frames->Count - 1); }
+    // Descriptive name: sets the weight of an animation.
+    void setWeight(int index, float weight) { Weights[index] = weight; }
+    // Descriptive name: sets the sequence's id.
+    void setId(int id) { Id = id; }
     void func_0015AA38(int value) { Unknown68 = value; }
     void func_0015AA30(bool value) { Unknown64 = value; }
     void func_0015AA28(int value) { Unknown60 = value; }

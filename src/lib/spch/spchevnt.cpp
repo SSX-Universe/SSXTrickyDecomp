@@ -4,8 +4,8 @@
 #include "spch_internal.h"
 #include <stdarg.h>
 
-extern int D_003488FC;
-extern int D_00348900;
+extern int gAddEventStatus;
+extern int gSPCHPlayStatus;
 extern unsigned int gLastTick;
 extern unsigned short gLastSubTick;
 
@@ -14,8 +14,10 @@ struct UnkIdList {
     unsigned short* ids;
 };
 
-extern int D_00348DC0;
-extern int D_00348DC4;
+// Descriptive name: The speech parameter whose mask was noted.
+extern int gSpchNotedParm;
+// Descriptive name: The mask of the noted speech parameter.
+extern int gSpchNotedMask;
 
 #endif
 
@@ -88,9 +90,9 @@ int func_002BB700(EventKey* key, int* out)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB750);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetDatID);
 #ifdef SKIP_ASM
-int func_002BB750(EventKey* key, int* out)
+int iSPCH_GetDatID(EventKey* key, int* out)
 {
     EventDat* entry;
     int found = 0;
@@ -116,9 +118,9 @@ void iSPCH_InitEventDat(void)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB7D0);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetFilterLength);
 #ifdef SKIP_ASM
-int func_002BB7D0(EventKey* key)
+int iSPCH_GetFilterLength(EventKey* key)
 {
     EventDat* entry;
     int result = 0;
@@ -177,7 +179,7 @@ int iSPCH_FindEventSlot(unsigned int level, int slot, int flag)
     if (flag) {
         skip = gVoxEvents.b[slot];
     }
-    now = func_002BEBB0();
+    now = SPCHEXT_gettick();
     for (i = 0; i < 16; i++) {
         if (gVoxEvents.voices[i].busy == 0) {
             unsigned int t = gVoxEvents.voices[i].sound->timeout;
@@ -229,10 +231,10 @@ int iSPCH_AddEvent(int* data)
     int prev = -1;
     int last = -1;
 
-    if (D_003488FC == 0) {
+    if (gAddEventStatus == 0) {
         UnkEventRec* rec;
 
-        D_003488FC = 1;
+        gAddEventStatus = 1;
         key = *reinterpret_cast<EventKey*>(data);
         rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
         if (rec != 0 && func_002BB700(&key, &slot)) {
@@ -244,15 +246,15 @@ int iSPCH_AddEvent(int* data)
 
             if (linked) {
                 if (!iSPCH_CheckLastEventIndex(slot)) {
-                    D_003488FC = 0;
+                    gAddEventStatus = 0;
                     return ok;
                 }
                 last = gVoxEvents.b[slot];
                 prev = gVoxEvents.a[slot];
                 level = gVoxEvents.voices[last].sound->level;
             } else {
-                if (rec->priority < func_002BE908(100, -1)) {
-                    D_003488FC = 0;
+                if (rec->priority < iSPCH_Rand(100, -1)) {
+                    gAddEventStatus = 0;
                     return ok;
                 }
                 level = rec->level;
@@ -262,10 +264,10 @@ int iSPCH_AddEvent(int* data)
                 if (linked) {
                     iSPCH_ClearEvent(last);
                 }
-                D_003488FC = 0;
+                gAddEventStatus = 0;
                 return ok;
             }
-            now = func_002BEBB0();
+            now = SPCHEXT_gettick();
             if (now == gLastTick) {
                 gLastSubTick++;
             } else {
@@ -295,7 +297,7 @@ int iSPCH_AddEvent(int* data)
             ok = 1;
         }
     }
-    D_003488FC = 0;
+    gAddEventStatus = 0;
     return ok;
 }
 #endif
@@ -322,9 +324,9 @@ void SPCH_AddEventV(int first, int count, ...)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BBD68);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitFollowData);
 #ifdef SKIP_ASM
-void func_002BBD68(UnkIdList* list)
+void iSPCH_InitFollowData(UnkIdList* list)
 {
     list->count = 0;
     list->ids = 0;
@@ -364,7 +366,7 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
     bestLevel = 0;
     bestSub = 0;
 
-    now = func_002BEBB0() + gPreLoadTicks;
+    now = SPCHEXT_gettick() + gPreLoadTicks;
     for (i = 0; i < 16; i++) {
         if (gVoxEvents.voices[i].active != 0 && gVoxEvents.voices[i].slot == slot && gVoxEvents.voices[i].busy == 0) {
             UnkEventRec* rec = gVoxEvents.voices[i].sound;
@@ -424,7 +426,7 @@ int iSPCH_ChooseEvent(int slot)
     int listed = 0;
     int event;
 
-    func_002BBD68(&follow);
+    iSPCH_InitFollowData(&follow);
     if (gVoxInGame[slot].id != 0xFFFF) {
         UnkEventRec* rec =
             reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(reinterpret_cast<EventKey*>(&gVoxInGame[slot])));
@@ -458,9 +460,9 @@ int iSPCH_ChooseEvent(int slot)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC170);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_ClearEventQueue);
 #ifdef SKIP_ASM
-void func_002BC170(void)
+void SPCH_ClearEventQueue(void)
 {
     int i;
     for (i = 0; i < 16; i++) {
@@ -478,9 +480,9 @@ void func_002BC170(void)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC1E8);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventCount);
 #ifdef SKIP_ASM
-int func_002BC1E8(int index)
+int SPCH_GetEventCount(int index)
 {
     return gVoxEvents.counts[index];
 }
@@ -565,9 +567,9 @@ void iSPCH_ClearOldEvents(int index)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC490);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_Callback_EventRule);
 #ifdef SKIP_ASM
-int func_002BC490(int a)
+int iSPCH_Callback_EventRule(int a)
 {
     int result = 1;
 
@@ -578,9 +580,9 @@ int func_002BC490(int a)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC4C0);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_PlayLastEvent);
 #ifdef SKIP_ASM
-void func_002BC4C0(int index)
+void SPCH_PlayLastEvent(int index)
 {
     if (iSPCH_CheckLastEventIndex(index)) {
         int last = gVoxEvents.b[index];
@@ -600,22 +602,22 @@ int SPCH_Play(int key)
 {
     int result = 0;
 
-    if (!D_00348900) {
-        D_00348900 = 1;
+    if (!gSPCHPlayStatus) {
+        gSPCHPlayStatus = 1;
         if (iSPCH_OneChosen(key)) {
             result = iSPCH_PlayChosen(key);
         } else if (SPCH_Choose(key)) {
             result = iSPCH_PlayChosen(key);
         }
     }
-    D_00348900 = 0;
+    gSPCHPlayStatus = 0;
     return result;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC5D8);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_PlaySpeech);
 #ifdef SKIP_ASM
-void func_002BC5D8(void)
+void SPCH_PlaySpeech(void)
 {
     SPCH_Play(0);
 }
@@ -641,7 +643,7 @@ int SPCH_Choose(int slot)
                 return result;
             }
             key = *reinterpret_cast<EventKey*>(gVoxEvents.voices[event].data);
-            if (func_002BC490(reinterpret_cast<int>(&key)) == 1) {
+            if (iSPCH_Callback_EventRule(reinterpret_cast<int>(&key)) == 1) {
                 done = 1;
             } else {
                 iSPCH_ClearEvent(event);
@@ -660,25 +662,25 @@ int SPCH_Choose(int slot)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC700);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_ChooseSpeech);
 #ifdef SKIP_ASM
-int func_002BC700(void)
+int SPCH_ChooseSpeech(void)
 {
     return SPCH_Choose(0);
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC720);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_SetFilter);
 #ifdef SKIP_ASM
-void func_002BC720(int value, int index)
+void SPCH_SetFilter(int value, int index)
 {
     gFilterSetting[index] = value;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC738);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventDatInfo);
 #ifdef SKIP_ASM
-void func_002BC738(VoxDat* bank, int* a, int* b)
+void SPCH_GetEventDatInfo(VoxDat* bank, int* a, int* b)
 {
     *a = bank->b8;
     *b = bank->b9;
@@ -689,8 +691,8 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC750);
 #ifdef SKIP_ASM
 void func_002BC750(int key, int value)
 {
-    D_00348DC0 = key;
-    D_00348DC4 = value;
+    gSpchNotedParm = key;
+    gSpchNotedMask = value;
 }
 #endif
 
@@ -700,8 +702,8 @@ int func_002BC768(int key)
 {
     int result = 0;
 
-    if (D_00348DC0 == key) {
-        result = D_00348DC4;
+    if (gSpchNotedParm == key) {
+        result = gSpchNotedMask;
     }
     return result;
 }
@@ -711,11 +713,11 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC788);
 #ifdef SKIP_ASM
 void func_002BC788(void)
 {
-    D_00348DC0 = -1;
-    D_00348DC4 = 0;
+    gSpchNotedParm = -1;
+    gSpchNotedMask = 0;
 }
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_003488FC = 0; // iSPCH_AddEvent is running
-int D_00348900 = 0; // SPCH_Play is running
+int gAddEventStatus = 0; // iSPCH_AddEvent is running
+int gSPCHPlayStatus = 0; // SPCH_Play is running

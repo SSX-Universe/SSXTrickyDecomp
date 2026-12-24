@@ -10,8 +10,10 @@
 // GetLastSavedFile, the IsDeviceChanged group, IsUsable, SetBrokenFile, IsWrongDevice or FileExistsError.
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
-void func_001D2FA0(char* dest, int size); // copies "REP" (the replay file name part)
-void func_001D2FC8(char* dest, int size); // copies "SET" (the settings file name part)
+// Descriptive name: copies "REP", the replays' part of a file name.
+void copyReplayFileName(char* dest, int size); // copies "REP" (the replay file name part)
+// Descriptive name: copies "SET", the settings' part of a file name.
+void copySettingsFileName(char* dest, int size); // copies "SET" (the settings file name part)
 
 class cMemCard {
 public:
@@ -97,48 +99,70 @@ struct sdevice {
     /* 0x10 */ int iFreeSpace;
     /* 0x14 */ unsigned short szName[33];
 };
-extern int D_0033F008;
-extern int D_0033EFF4;
-extern int D_0033EFF8;
-extern int D_0033EFFC;
-extern int D_0033EFC8;
-extern int D_0033EFCC;
-extern int D_0033F000;
-extern int D_0033F004;
-extern int D_0033F00C;
-extern int D_0033EFD0;
-extern int D_0033EFF0;
-extern int D_0033EFE0;
-extern int D_0033EFE4;
-extern int D_0033EFE8;
-extern int D_0033EFEC;
-extern int D_0033EFDC;
-extern int D_0033EFC0;
-extern int D_0033EFC4;
-extern int D_0033EFD4;
+// Descriptive name: Set when the message that deleting failed was left.
+extern int gDeleteFailedPressed;
+// Descriptive name: Set when a file to load was chosen.
+extern int gLoadPressed;
+// Descriptive name: Set when a file was to be deleted on the load screen.
+extern int gLoadDeletePressed;
+// Descriptive name: Set when back was pressed on the load screen.
+extern int gLoadBackPressed;
+// Descriptive name: Set when back was pressed on an invalid card.
+extern int gCardInvalidBackPressed;
+// Descriptive name: Set when a new try was asked for on an invalid card.
+extern int gCardInvalidRetryPressed;
+// Descriptive name: Set when the deletion was confirmed.
+extern int gDeleteConfirmed;
+// Descriptive name: Set when the deletion was cancelled.
+extern int gDeleteCancelled;
+// Descriptive name: Set when the overwriting was confirmed.
+extern int gOverwriteConfirmed;
+// Descriptive name: Set when the format was confirmed.
+extern int gFormatConfirmed;
+// Descriptive name: Set when the message that loading failed was left.
+extern int gLoadFailedPressed;
+// Descriptive name: Set when a new try was asked for on a full card.
+extern int gNoBlocksRetryPressed;
+// Descriptive name: Set when a place to save to was chosen.
+extern int gSavePressed;
+// Descriptive name: Set when a file was to be deleted on the save screen.
+extern int gSaveDeletePressed;
+// Descriptive name: Set when back was pressed on the save screen.
+extern int gSaveBackPressed;
+// Descriptive name: Set when back was pressed on a full card.
+extern int gNoBlocksBackPressed;
+// Descriptive name: Set when back was pressed while no card was found.
+extern int gNoCardsBackPressed;
+// Descriptive name: Set when a new try was asked for while no card was found.
+extern int gNoCardsRetryPressed;
+// Descriptive name: Set when the message that saving failed was left.
+extern int gSaveFailedPressed;
 extern int D_0033EFD8;
 
 class cMCOverlayManager {
 public:
     cMCOverlayManager();
     virtual ~cMCOverlayManager();
-    virtual void func_001D0EC8();
+    // Descriptive name: goes back to the choice of a memory card slot.
+    virtual void startDeviceSelect();
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput() { return 0; }
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
     virtual void callbackWriteStart() {}
     virtual int callbackWriteUpdate(int remaining) { return 0; }
     virtual void callbackWriteEnd() {}
-    virtual void func_001D3AE0() {}
-    virtual void func_001D3AD8() {}
-    virtual void func_001D3AD0() {}
+    // Descriptive name: called when a write failed; the replay overlay frees its buffers.
+    virtual void callbackWriteFailed() {}
+    virtual void callbackLoadStart() {}
+    virtual void callbackReadStart() {}
     virtual int callbackReadUpdate(int remaining) { return 0; }
     virtual int callbackReadEnd() { return 0; }
     virtual void callbackReadFailed() {}
     virtual void UpdateLoadDone();
     // Descriptive name: Draws the text in a box with a yes and a no.
     virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag) {}
-    virtual void func_001D2CF0();
+    // Descriptive name: draws the message for the wait before the list of memory card slots.
+    virtual void drawDeviceWait();
     // Descriptive name: Draws the text in a box.
     virtual void drawMessage(const unsigned short* text) {}
     // Descriptive name: Draws the save screen.
@@ -161,7 +185,8 @@ public:
     virtual void drawLoadDone();
     // Descriptive name: Draws the message for a failed load.
     virtual void drawLoadFailed();
-    virtual void func_001D3A88() {}
+    // Descriptive name: draws the warning not to remove the card while it is in use.
+    virtual void drawCardWarning() {}
     // Descriptive name: Draws the message for the state that checks the cards.
     virtual void drawCheckCards();
     // Descriptive name: Draws the message for the state that waits for the card check.
@@ -194,16 +219,20 @@ public:
     virtual void drawDeleteFailed();
     virtual void func_001D3A80() {}
     virtual void func_001D3A78() {}
-    virtual void func_001D3A70(int device) {}
+    // Descriptive name: shows a memory card slot's name and whether it can be chosen.
+    virtual void updateDeviceDisplay(int device) {}
     virtual void func_001D3A68() {}
     virtual void func_001D3A60() {}
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
-    virtual void func_001D3A58() {}
+    // Descriptive name: called when the player has chosen a memory card slot.
+    virtual void onDeviceSelected() {}
     virtual void OnHighlightNextFile();
     virtual void OnHighlightPrevFile();
-    virtual void func_001D3A50() {}
-    virtual void func_001D3A48() {}
+    // Descriptive name: called when the player goes on; the save overlay plays the select sound.
+    virtual void onAccept() {}
+    // Descriptive name: called when the player gives up; the save overlay plays the back sound.
+    virtual void onCancel() {}
     virtual void SetState(int state);
     virtual void SetAction(int action);
 
@@ -255,22 +284,25 @@ public:
     void UpdateCreateFile();
     void UpdatePreSaveFile();
     void UpdateSaveDone();
-    void func_001D0358();
-    void func_001D0420();
+    void UpdateSaveFailed();
+    void UpdateSaveTooBig();
     void UpdateFormatProgress();
     void UpdateSaveFile();
     void UpdateCheckCardsWait();
-    void func_001CF628();
-    void func_001CF648();
-    void func_001CF698();
+    // Descriptive name: draws what belongs to the manager's state, unless the player is still choosing a device.
+    void drawManager();
+    // Descriptive name: draws the list of memory card slots, or the message for the wait before it.
+    void drawDeviceScreen();
+    // Descriptive name: draws the save screen or the load screen.
+    void drawFileScreen();
     // Descriptive name: Draws the message or screen that belongs to the manager's state.
     void drawManagerState();
     void ManagerStart();
     void WriteFailed();
     void UpdateLoadStart();
     void UpdateDeleteProgress();
-    void func_001D1A10();
-    void func_001D02E8();
+    void UpdateDeleteFailed();
+    void UpdateFormatFailed();
     void UpdateDeleteDone();
     void ManagerLoadSaveUpdate();
     void managerDeviceSelectUpdate();

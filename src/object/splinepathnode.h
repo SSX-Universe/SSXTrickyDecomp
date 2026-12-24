@@ -28,10 +28,10 @@ struct tUnknown1FA108 {
 // A position on one of the course's spline paths (unnamed; its functions are at 0x2514C0). The first three members are
 // what is written to the replay.
 struct tAIUnknownRef80;
-class cUnknown2514C0 {
+class cSplineCursor {
 public:
-    cUnknown2514C0() { Segment = 0; }
-    ~cUnknown2514C0() {}
+    cSplineCursor() { Segment = 0; }
+    ~cSplineCursor() {}
     void init(int index);
     // Descriptive name: Goes forward to the segment that holds the distance.
     tAIUnknownRef80* findSegmentForward(float distance);
@@ -104,13 +104,14 @@ public:
     void updatePoses(t4Vector* direction);
     // Descriptive name: Updates the pose with this index.
     void updatePose(int index, t4Vector* direction, float distance);
-    void func_001FAAD0(t4Vector* direction);
+    // Descriptive name: sets the speed by how far ahead of the last player the object is.
+    void updateSpeed(t4Vector* direction);
     // Descriptive name: Sets the speed along the path.
     void setSpeed(float speed) { Speed = speed / 60.0f; } // in units a second
     // Descriptive name: Sets the colour the path is drawn in.
     void setColour(const tRGB& colour) { Unknown54 = tUnknown1FA108(1.0f, colour.R, colour.G, colour.B); }
 
-    /* 0x64 */ cUnknown2514C0 Path;
+    /* 0x64 */ cSplineCursor Path;
     /* 0x78 */ tInstanceRecord* Instance;
     /* 0x7C */ tSplinePathPose* Poses; // NumPoses of them
     /* 0x80 */ t4Vector Unknown80; // the box's corners from the instance's position, as cubes

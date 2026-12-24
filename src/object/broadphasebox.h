@@ -11,7 +11,7 @@
 class cBxSortObjNode;
 
 // Descriptive names (the real ones aren't known; the SSX 3 decomp has no equivalent, it keeps its objects in a nash
-// octree instead). The object at 0x30 of the game (cAIUnknown30) is a sweep and prune broad phase for the nodes of
+// octree instead). The object at 0x30 of the game (cOverlapMan) is a sweep and prune broad phase for the nodes of
 // object/railmannode and the riders: it keeps the edges of all boxes sorted along each axis. Two edges that pass each
 // other flip the axis's bit of their pair of boxes; boxes that overlap on all three axes get a pair in both boxes'
 // lists.
@@ -109,10 +109,10 @@ struct tBoxOverlap {
 };
 
 // What the game keeps at 0x30 (unnamed): the broad phase of up to 256 boxes.
-class cAIUnknown30 {
+class cOverlapMan {
 public:
-    cAIUnknown30();
-    ~cAIUnknown30();
+    cOverlapMan();
+    ~cOverlapMan();
     // Descriptive name: adds a box: gives it a number, enters its edges and finds what it overlaps.
     int addBox(cBroadPhaseBox* box);    // adds a node's box to the list (returns its index)
     // Descriptive name: takes out a box, with its edges and its pairs.

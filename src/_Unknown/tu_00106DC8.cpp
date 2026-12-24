@@ -8,98 +8,98 @@ void cRailSlideControl::gainFocus(int previous)
 {
     cRailSlideControlState::Unknown08 = 0;
     Unknown0C = 0;
-    Unknown5820.evSpin(0);
+    RiderMetrix.evSpin(0);
     moveBrake(0.0f);
     Unknown10 = 0;
     Unknown1F0.RateSlide(0.0f, 3.3333333f);
-    Unknown46C0.func_0015F050();
-    if (Unknown420 == 2 && Unknown464->Unknown40) {
-        if (Unknown1DC == 2) {
-            Unknown1DC = tUnknown1DC_1;
-        } else if (Unknown1DC == 1) {
-            Unknown1DC = tUnknown1DC_2;
+    RiderAnim.func_0015F050();
+    if (BoardKind == 2 && Entry->IsGoofy) {
+        if (RailslideMode == 2) {
+            RailslideMode = tUnknown1DC_1;
+        } else if (RailslideMode == 1) {
+            RailslideMode = tUnknown1DC_2;
         }
     }
-    if (Unknown1DC == 4) {
-        if (Unknown420 == 2 && Unknown464->Unknown40) {
-            if (!Unknown1B4) {
+    if (RailslideMode == 4) {
+        if (BoardKind == 2 && Entry->IsGoofy) {
+            if (!IsRidingFakie) {
                 changeFakie();
-                Unknown46C0.changeHeadingOffset(3.1415927f);
+                RiderAnim.changeHeadingOffset(3.1415927f);
             }
-            rotateOrientation(Unknown1A0, -1.5707964f);
-            Unknown46C0.changeHeadingOffset(1.5707964f);
-            Unknown46C0.setHeadingOffset(-1.5707964f);
+            rotateOrientation(Up, -1.5707964f);
+            RiderAnim.changeHeadingOffset(1.5707964f);
+            RiderAnim.setHeadingOffset(-1.5707964f);
         } else {
-            if (Unknown420 == 2) {
-                if (Unknown1B4) {
+            if (BoardKind == 2) {
+                if (IsRidingFakie) {
                     changeFakie();
-                    Unknown46C0.changeHeadingOffset(3.1415927f);
+                    RiderAnim.changeHeadingOffset(3.1415927f);
                 }
-            } else if (Unknown1B4) {
+            } else if (IsRidingFakie) {
                 changeFakie();
             }
-            rotateOrientation(Unknown1A0, 1.5707964f);
-            Unknown46C0.changeHeadingOffset(1.5707964f);
-            Unknown46C0.setHeadingOffset(1.5707964f);
+            rotateOrientation(Up, 1.5707964f);
+            RiderAnim.changeHeadingOffset(1.5707964f);
+            RiderAnim.setHeadingOffset(1.5707964f);
         }
-        Unknown46C0.play(0x257, 0, 5);
-    } else if (Unknown1DC == 3) {
-        if (Unknown420 == 2 && Unknown464->Unknown40) {
-            if (!Unknown1B4) {
+        RiderAnim.play(0x257, 0, 5);
+    } else if (RailslideMode == 3) {
+        if (BoardKind == 2 && Entry->IsGoofy) {
+            if (!IsRidingFakie) {
                 changeFakie();
-                Unknown46C0.changeHeadingOffset(3.1415927f);
+                RiderAnim.changeHeadingOffset(3.1415927f);
             }
-            rotateOrientation(Unknown1A0, 1.5707964f);
-            Unknown46C0.changeHeadingOffset(-1.5707964f);
-            Unknown46C0.setHeadingOffset(1.5707964f);
+            rotateOrientation(Up, 1.5707964f);
+            RiderAnim.changeHeadingOffset(-1.5707964f);
+            RiderAnim.setHeadingOffset(1.5707964f);
         } else {
-            if (Unknown420 == 2) {
-                if (Unknown1B4) {
+            if (BoardKind == 2) {
+                if (IsRidingFakie) {
                     changeFakie();
-                    Unknown46C0.changeHeadingOffset(3.1415927f);
+                    RiderAnim.changeHeadingOffset(3.1415927f);
                 }
-            } else if (Unknown1B4) {
+            } else if (IsRidingFakie) {
                 changeFakie();
             }
-            rotateOrientation(Unknown1A0, -1.5707964f);
-            Unknown46C0.changeHeadingOffset(-1.5707964f);
-            Unknown46C0.setHeadingOffset(-1.5707964f);
+            rotateOrientation(Up, -1.5707964f);
+            RiderAnim.changeHeadingOffset(-1.5707964f);
+            RiderAnim.setHeadingOffset(-1.5707964f);
         }
-        Unknown46C0.play(0x256, 0, 5);
-    } else if (Unknown1DC == 2) {
-        if (Unknown420 == 2) {
-            if (Unknown464->Unknown40) {
-                if (Unknown1B4) {
+        RiderAnim.play(0x256, 0, 5);
+    } else if (RailslideMode == 2) {
+        if (BoardKind == 2) {
+            if (Entry->IsGoofy) {
+                if (IsRidingFakie) {
                     changeFakie();
-                    Unknown46C0.setUnknown014(1);
-                    Unknown46C0.changeHeadingOffset(3.1415927f);
-                    Unknown46C0.setHeadingOffset(0.0f);
+                    RiderAnim.setUnknown014(1);
+                    RiderAnim.changeHeadingOffset(3.1415927f);
+                    RiderAnim.setHeadingOffset(0.0f);
                 }
-            } else if (!Unknown1B4) {
+            } else if (!IsRidingFakie) {
                 changeFakie();
-                Unknown46C0.setUnknown014(0);
-                Unknown46C0.changeHeadingOffset(3.1415927f);
-                Unknown46C0.setHeadingOffset(3.1415927f);
+                RiderAnim.setUnknown014(0);
+                RiderAnim.changeHeadingOffset(3.1415927f);
+                RiderAnim.setHeadingOffset(3.1415927f);
             }
-        } else if (!Unknown1B4) {
+        } else if (!IsRidingFakie) {
             changeFakie();
-            Unknown46C0.changeHeadingOffset(3.1415927f);
-            Unknown46C0.setHeadingOffset(3.1415927f);
+            RiderAnim.changeHeadingOffset(3.1415927f);
+            RiderAnim.setHeadingOffset(3.1415927f);
         }
-        Unknown46C0.play(0x255, 0, 5);
+        RiderAnim.play(0x255, 0, 5);
     } else {
-        if (Unknown420 == 2 && Unknown464->Unknown40) {
-            if (!Unknown1B4) {
+        if (BoardKind == 2 && Entry->IsGoofy) {
+            if (!IsRidingFakie) {
                 changeFakie();
-                Unknown46C0.changeHeadingOffset(3.1415927f);
-                Unknown46C0.setHeadingOffset(3.1415927f);
+                RiderAnim.changeHeadingOffset(3.1415927f);
+                RiderAnim.setHeadingOffset(3.1415927f);
             }
-        } else if (Unknown1B4) {
+        } else if (IsRidingFakie) {
             changeFakie();
-            Unknown46C0.changeHeadingOffset(3.1415927f);
-            Unknown46C0.setHeadingOffset(0.0f);
+            RiderAnim.changeHeadingOffset(3.1415927f);
+            RiderAnim.setHeadingOffset(0.0f);
         }
-        Unknown46C0.play(0x254, 0, 5);
+        RiderAnim.play(0x254, 0, 5);
     }
     func_00106DC0(this);
 }
@@ -109,7 +109,7 @@ INCLUDE_ASM("_Unknown/tu_00106DC8", update__17cRailSlideControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cRailSlideControl::update(const tControlCmd& cmd)
 {
-    func_0011D038(cmd.CruiseCmd.Unknown4, false);
+    setupBoostWarp(cmd.CruiseCmd.Unknown4, false);
     float turn = cmd.CruiseCmd.getUnknown5();
     if (Unknown10) {
         Unknown10 = cmd.CruiseCmd.Unknown1 || cmd.CruiseCmd.Unknown2;
@@ -123,7 +123,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
                 turn = value;
             }
             moveCrouch(0.0f);
-            if (Unknown208.X == 0.0f && turn != 0.0f) {
+            if (Crouch.X == 0.0f && turn != 0.0f) {
                 turnOnRail(turn > 0.0f);
             }
         } else {
@@ -133,7 +133,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
                 setControlState(CS_Prewind);
             }
         }
-    } else if (Unknown46C0.isCurrentAnimEndFlag(0)) {
+    } else if (RiderAnim.isCurrentAnimEndFlag(0)) {
         updateTurn();
     }
     if (cmd.CruiseCmd.Reset) {
@@ -146,7 +146,7 @@ INCLUDE_ASM("_Unknown/tu_00106DC8", loseFocus__17cRailSlideControli);
 #ifdef SKIP_ASM
 void cRailSlideControl::loseFocus(int next)
 {
-    func_0011D038(false, false);
+    setupBoostWarp(false, false);
     updateTurn();
 }
 #endif

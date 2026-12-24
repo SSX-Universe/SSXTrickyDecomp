@@ -186,7 +186,7 @@ INCLUDE_ASM("camera/camcontrol", update__11cCamControl);
 void cCamControl::update()
 {
     func_001782D0();
-    if (gMenuSystem.isActive() || cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
+    if (gMenuSystem.isActive() || cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         return;
     }
     if (D_00337774) {
@@ -208,11 +208,11 @@ void startReplayCamera(int on, int player)
     D_003368B0.resetToDefault();
     D_00337770 = 0;
     if (on) {
-        cAI* ai = cAppMan::TheAppMan->Unknown730->Unknown1C;
+        cAI* ai = cAppMan::TheAppMan->Game->AI;
         if (player >= ai->getNumPlayers() + ai->Unknown84) {
             player = 0;
         }
-        setReplayCamera(0.0f, 0.0f, 10.0f, 1.0f, ai->Unknown8C[player]->Unknown460, 0);
+        setReplayCamera(0.0f, 0.0f, 10.0f, 1.0f, ai->Players[player]->AIIndex, 0);
         setReplayCameraMode(7);
     }
 }
@@ -272,10 +272,10 @@ void getReplayCamera(float* a, float* b, float* c, float* d, int* rider)
     CamCamera camera("replay cam");
     tCamData* data = camera.getPosition();
     tCamLook* look = camera.getLook();
-    *a = data->Unknown11C->Unknown0DC;
-    *b = data->Unknown11C->Unknown100;
-    *c = data->Unknown11C->Unknown0CC;
-    *d = look->Unknown44->Unknown20;
+    *a = data->Values->Yaw;
+    *b = data->Values->Pitch;
+    *c = data->Values->Distance;
+    *d = look->Values->Unknown20;
     *rider = D_00337770;
 }
 #endif
@@ -305,11 +305,11 @@ void setReplayCamera(float a, float b, float c, float d, int rider, int update)
     } else if (d > 1.9f) {
         d = 1.9f;
     }
-    data->Unknown11C->Unknown0DC = a;
-    data->Unknown11C->Unknown100 = b;
-    data->Unknown11C->Unknown0CC = c;
-    look->Unknown44->Unknown20 = d;
-    D_003368B0.setRider(cAppMan::TheAppMan->Unknown730->getRider(rider));
+    data->Values->Yaw = a;
+    data->Values->Pitch = b;
+    data->Values->Distance = c;
+    look->Values->Unknown20 = d;
+    D_003368B0.setRider(cAppMan::TheAppMan->Game->getRider(rider));
     D_00337770 = rider;
     if (update) {
         D_003368B0.restartView();
@@ -359,7 +359,7 @@ void moveReplayCamera(int command, float scale)
         break;
     case 4:
         rider++;
-        if (rider >= cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88) {
+        if (rider >= cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
             rider = 0;
         }
         D_003368B0.restartView();
@@ -368,7 +368,7 @@ void moveReplayCamera(int command, float scale)
     case 5:
         rider--;
         if (rider < 0) {
-            rider = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88 - 1;
+            rider = cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated - 1;
         }
         D_003368B0.restartView();
         D_00337788[0]->restartView();

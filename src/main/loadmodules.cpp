@@ -30,14 +30,14 @@
 // Descriptive name: getTexts.
 inline cUnknownTextTable* getTexts()
 {
-    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50);
+    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
 }
 
 // A rider's name.
 // Descriptive name: getRiderName.
 inline const char* getRiderName(int rider)
 {
-    const tAIUnknown331EA8* entry = &gRiderRecords[rider];
+    const tRiderRecord* entry = &gRiderRecords[rider];
     return entry->Unknown04;
 }
 
@@ -45,30 +45,31 @@ inline const char* getRiderName(int rider)
 // Descriptive name: getLevel.
 inline int getLevel(int pad)
 {
-    return reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(D_0032B390.getSlotId(pad)))->countCompletePages();
+    return reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(gGameData.getSlotId(pad)))->countCompletePages();
 }
 
 // What a rider did in the race.
 // Descriptive name: getRecord.
-inline tAIUnknown3294* getRecord(int pad)
+inline tRiderResult* getRecord(int pad)
 {
-    return D_0032B390.getResults()->getRecord(D_0032B390.findEntry(pad));
+    return gGameData.getResults()->getRecord(gGameData.findEntry(pad));
 }
 
 // The roster's mode.
 // Descriptive name: getMode.
-inline int getMode(const tAIUnknownRoster* roster)
+inline int getMode(const tRaceRoster* roster)
 {
-    return roster->Unknown320;
+    return roster->Mode;
 }
 #endif
 
 INCLUDE_RODATA("main/loadmodules", D_003A4B30);
 
-INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
+INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
 #ifdef SKIP_ASM
 // Writes a time in hundredths of a second as text, as formatRaceTime (ui/overlayman) does.
-void func_00243B88(int time, unsigned short* out)
+// Descriptive name: writes a time in hundredths of a second as text, as formatRaceTime does.
+void formatLoadTime(int time, unsigned short* out)
 {
     if (time == 50000) {
         formatText(out, LOCALE_getstr(getTexts(), 0x15D));
@@ -93,7 +94,7 @@ cFlakeSpinnerLoad::cFlakeSpinnerLoad()
       Unknown160(1)
 {
     FadingIn = 0;
-    Unknown04 = cAppMan::TheAppMan->Unknown728;
+    Unknown04 = cAppMan::TheAppMan->Pictures;
     Slot.Id = -1;
     FadeAlpha = 1.0f;
     Slot.X = 365.0f / 512.0f;
@@ -112,7 +113,7 @@ cFlakeSpinnerLoad::~cFlakeSpinnerLoad()
 {
     Font0.purge();
     Font1.purge();
-    cAppMan::TheAppMan->Unknown724->func_001E10B0();
+    cAppMan::TheAppMan->GraphicsMan->PurgeTextures();
 }
 #endif
 
@@ -122,7 +123,7 @@ void cFlakeSpinnerLoad::unknownSlot1()
 {
     Unknown08 = ASYNCFILE_load("data/textures/hud.ssh", 0);
     UnknownB4 = 0;
-    cAppMan::TheAppMan->Unknown724->func_001E1088(0x10);
+    cAppMan::TheAppMan->GraphicsMan->InitTextures(0x10);
 }
 #endif
 
@@ -137,7 +138,7 @@ int cFlakeSpinnerLoad::unknownSlot2()
         }
         void* data;
         ASYNCFILE_release(Unknown08, &data, 0);
-        Slot.Id = cAppMan::TheAppMan->Unknown724->AddTexture(SHAPE_locate(data, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
+        Slot.Id = cAppMan::TheAppMan->GraphicsMan->AddTexture(SHAPE_locate(data, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(data);
         Unknown08 = ASYNCFILE_load("data/fonts/title.sfn", 0);
         UnknownB4 = 1;
@@ -190,7 +191,7 @@ int cFlakeSpinnerLoad::unknownSlot2()
                     data = Unknown16C;
                 }
                 LoadingPicture->Texture =
-                    cAppMan::TheAppMan->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), LoadingPicture->Name, GM_TEXTYPE_DYNAMIC);
+                    cAppMan::TheAppMan->GraphicsMan->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), LoadingPicture->Name, GM_TEXTYPE_DYNAMIC);
                 LoadingPicture->Unknown00 = 1;
                 if (owned) {
                     REAL__MEM_free(data);
@@ -232,9 +233,9 @@ int cFlakeSpinnerLoad::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00244290__17cFlakeSpinnerLoadP12tLoadPicturei);
+INCLUDE_ASM("main/loadmodules", openPictures__17cFlakeSpinnerLoadP12tLoadPicturei);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
+void cFlakeSpinnerLoad::openPictures(tLoadPicture* pictures, int count)
 {
     Unknown0D4.open(kLoadScreenArchive, 0x10);
     Unknown170 = pictures;
@@ -252,9 +253,9 @@ void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00244330__17cFlakeSpinnerLoad);
+INCLUDE_ASM("main/loadmodules", closePictures__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_00244330()
+void cFlakeSpinnerLoad::closePictures()
 {
     if (Unknown164) {
         void* data = 0;
@@ -277,8 +278,8 @@ INCLUDE_ASM("main/loadmodules", onShow__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::onShow()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->func_001E1090();
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->UploadTextures();
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     Unknown178.addRecord(1, 1, 100, 2, 5000, 70000);
     Unknown178.addRecord(2, 1, 250, 2, 5000, 70000);
@@ -314,7 +315,7 @@ void cFlakeSpinnerLoad::unknownSlot5()
             FadeAlpha = 0.0f;
         }
     }
-    Unknown178.func_001F12D0();
+    Unknown178.update();
 }
 #endif
 
@@ -330,40 +331,40 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     for (int i = D_0032CA50 == 3; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
-            D_00337FE8.Colour.A = 0.38f;
-            D_00337FE8.Colour.R = 1.0f;
-            D_00337FE8.Colour.G = 1.0f;
-            D_00337FE8.Colour.B = 1.0f;
+            gShapeRenderer.Colour.A = 0.38f;
+            gShapeRenderer.Colour.R = 1.0f;
+            gShapeRenderer.Colour.G = 1.0f;
+            gShapeRenderer.Colour.B = 1.0f;
         } else {
-            D_00337FE8.Colour.A = 1.0f;
-            D_00337FE8.Colour.R = 243.0f / 255.0f;
-            D_00337FE8.Colour.G = 216.0f / 255.0f;
-            D_00337FE8.Colour.B = 142.0f / 255.0f;
+            gShapeRenderer.Colour.A = 1.0f;
+            gShapeRenderer.Colour.R = 243.0f / 255.0f;
+            gShapeRenderer.Colour.G = 216.0f / 255.0f;
+            gShapeRenderer.Colour.B = 142.0f / 255.0f;
         }
-        func_0014EED0(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
+        drawPictureScaled(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
     }
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_002447A8__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
+INCLUDE_ASM("main/loadmodules", drawPanel__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
+void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
                                       float size, int context)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFont& font = Font1;
-    D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    D_00337FE8.Colour.A *= shade;
+    gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    gShapeRenderer.Colour.A *= shade;
     graphics->SetDrawLayer(context);
     graphics->SetTexture(texture, 0);
-    D_00337FE8.drawRect(x + 3.0f, y + 3.0f, 254.0f, 79.0f);
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    D_00337FE8.Colour.A *= shade;
+    gShapeRenderer.drawRect(x + 3.0f, y + 3.0f, 254.0f, 79.0f);
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.Colour.A *= shade;
     graphics->SetDrawLayer(context + 1);
-    D_00337FE8.drawRect(x, y, 254.0f, 79.0f);
+    gShapeRenderer.drawRect(x, y, 254.0f, 79.0f);
     graphics->SetDrawLayer(context + 3);
-    D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    D_00337FE8.Colour.A *= shade;
+    gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    gShapeRenderer.Colour.A *= shade;
     float scaleX = font.ScaleX;
     float scaleY = font.ScaleY;
     font.ScaleX = 1.27f;
@@ -380,13 +381,13 @@ INCLUDE_ASM("main/loadmodules", drawBorder__17cFlakeSpinnerLoadP12tSpinnerSlot);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tARGB white;
     white.A = 1.0f;
     white.R = 1.0f;
     white.G = 1.0f;
     white.B = 1.0f;
-    D_00337FE8.setColour(white);
+    gShapeRenderer.setColour(white);
     graphics->SetDrawLayer(5);
     float height = slots[3].ScaleY;
     drawPictureTiled(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
@@ -398,7 +399,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot6__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (graphics->IsRenderReady()) {
         graphics->PushDrawState();
         graphics->PushViewport();
@@ -409,11 +410,11 @@ void cFlakeSpinnerLoad::unknownSlot6()
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetDrawLayer(4);
-        cAppMan::TheAppMan->Unknown724->SetScreenBrightness(0.0f);
+        cAppMan::TheAppMan->GraphicsMan->SetScreenBrightness(0.0f);
         unknownSlot7();
         unknownSlot8();
         graphics->SetDrawLayer(9);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         if (UnknownB4 == 4) {
             Font0.textShadowed(1.0f, 28.0f, 430.0f, LOCALE_getstr(getTexts(), 0x175));
         }
@@ -421,8 +422,8 @@ void cFlakeSpinnerLoad::unknownSlot6()
             graphics->SetDrawLayer(19);
             graphics->SetTexture(-1, 0);
             const tFloat4& colour = FadingIn ? UnknownA4 : Unknown94;
-            D_00337FE8.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
-            D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+            gShapeRenderer.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
+            gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         }
         graphics->PopView();
         graphics->PopViewport();
@@ -436,15 +437,15 @@ INCLUDE_ASM("main/loadmodules", drawFlake__17cFlakeSpinnerLoadff);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawFlake(float x, float value)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float width = fCos(value) * 45.0f;
     x -= 30.0f;
     x -= width * 0.5f;
     graphics->SetDrawLayer(10);
-    D_00337FE8.Colour.A = 1.0f;
-    D_00337FE8.Colour.R = 1.0f;
-    D_00337FE8.Colour.G = 1.0f;
-    D_00337FE8.Colour.B = 1.0f;
+    gShapeRenderer.Colour.A = 1.0f;
+    gShapeRenderer.Colour.R = 1.0f;
+    gShapeRenderer.Colour.G = 1.0f;
+    gShapeRenderer.Colour.B = 1.0f;
     drawPictureSized(&Slot, x, 420.5f, width, 45.0f, 0);
 }
 #endif
@@ -453,57 +454,57 @@ INCLUDE_ASM("main/loadmodules", drawBackdrop__17cFlakeSpinnerLoadP12tSpinnerSlot
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float width = slots[24].ScaleX;
     float height = slots[24].ScaleY;
     float right = 640.0f - width;
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(4);
-    D_00337FE8.setColour(tARGB(1.0f, 1.519f, 1.162f, 0.169f));
-    D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+    gShapeRenderer.setColour(tARGB(1.0f, 1.519f, 1.162f, 0.169f));
+    gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
     graphics->SetDrawLayer(6);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float x = 0.0f;
     float y = 0.0f;
     for (int i = 0; i < 2; i++) {
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x, y, 640.0f, 80.0f - height);
-        D_00337FE8.drawRect(x, y + 80.0f - height, 120.0f, height);
-        func_0014EED0(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        gShapeRenderer.drawRect(x, y, 640.0f, 80.0f - height);
+        gShapeRenderer.drawRect(x, y + 80.0f - height, 120.0f, height);
+        drawPictureScaled(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
-        func_0014EED0(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        gShapeRenderer.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
+        drawPictureScaled(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
-        func_0014EED0(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
+        gShapeRenderer.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
+        drawPictureScaled(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
         x += 8.0f;
         y += 8.0f;
-        D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
+        gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
     }
     x = 0.0f;
     y = 0.0f;
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < 2; i++) {
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x, y + 400.0f, 120.0f, height);
-        func_0014EED0(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        gShapeRenderer.drawRect(x, y + 400.0f, 120.0f, height);
+        drawPictureScaled(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
-        func_0014EED0(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        gShapeRenderer.drawRect(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
+        drawPictureScaled(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
-        func_0014EED0(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
+        gShapeRenderer.drawRect(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
+        drawPictureScaled(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x, y + 400.0f + height, 640.0f, 80.0f - height);
+        gShapeRenderer.drawRect(x, y + 400.0f + height, 640.0f, 80.0f - height);
         x += 8.0f;
         y -= 8.0f;
-        D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
+        gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
     }
-    D_00337FE8.setColour(0.3f, 1.0f, 1.0f, 1.0f);
+    gShapeRenderer.setColour(0.3f, 1.0f, 1.0f, 1.0f);
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(7);
     for (int i = 1; i < 4; i++) {
-        D_00337FE8.drawRect(0.0f, Unknown178.getValue(i), 640.0f, 1.0f);
+        gShapeRenderer.drawRect(0.0f, Unknown178.getValue(i), 640.0f, 1.0f);
     }
 }
 #endif
@@ -513,9 +514,9 @@ INCLUDE_ASM("main/loadmodules", getLoadTrack__17cFlakeSpinnerLoad);
 // The track that is loading.
 int cFlakeSpinnerLoad::getLoadTrack()
 {
-    int track = D_0032B390.Roster.Unknown31C;
-    if (D_0032B390.Unknown3708 == 1) {
-        track = D_0032B390.Unknown3814;
+    int track = gGameData.Roster.Course;
+    if (gGameData.Unknown3708 == 1) {
+        track = gGameData.Unknown3814;
     }
     return track;
 }
@@ -557,7 +558,7 @@ int cFirstLoad::unknownSlot10()
     if (ASYNCFILE_getstatus(Unknown08) == 1) {
         void* data;
         ASYNCFILE_release(Unknown08, &data, 0);
-        Unknown40C = cAppMan::TheAppMan->Unknown724->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
+        Unknown40C = cAppMan::TheAppMan->GraphicsMan->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(data);
         return 1;
     }
@@ -570,16 +571,16 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__10cFirstLoad);
 void cFirstLoad::unknownSlot7()
 {
     if (Unknown40C >= 0) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetTexture(Unknown40C, 0);
         tARGB white;
         white.A = 1.0f;
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         graphics->SetTextureClamp(1, 0);
-        D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+        gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetTextureClamp(0, 0);
     }
 }
@@ -598,7 +599,7 @@ c1PTrackLoad::c1PTrackLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_00246700();
+    setupTexts();
 }
 #endif
 
@@ -736,17 +737,17 @@ void c1PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownE24 = false;
     for (int i = 0; i < 3; i++) {
         tLoadPicture* picture = &Pictures[i];
         picture->init();
         switch (i) {
         case 0:
-            if (D_0032B390.Unknown3708 == 1) {
-                getModePictureName(D_0032B390.Unknown3818, picture->File);
+            if (gGameData.Unknown3708 == 1) {
+                getModePictureName(gGameData.Unknown3818, picture->File);
             } else {
-                getModePictureName(getMode(&D_0032B390.Roster), picture->File);
+                getModePictureName(getMode(&gGameData.Roster), picture->File);
             }
             strcpy(picture->Name, "ldmo");
             break;
@@ -755,12 +756,12 @@ void c1PTrackLoad::unknownSlot9()
             strcpy(picture->Name, "ldtr");
             break;
         case 2:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldri");
             break;
         }
     }
-    func_00244290(Pictures, 3);
+    openPictures(Pictures, 3);
 }
 #endif
 
@@ -770,198 +771,198 @@ void c1PTrackLoad::unknownSlot9()
 // screen, and a function that takes the slots keeps a pointer to them (96.8%). A picture's corners are in 512ths of its
 // texture.
 template <class tScreen>
-static inline void setSpinnerSlots(tScreen* screen, const cUnknown1F8C98* textures)
+static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
-    screen->Slots[0].Id = textures->Unknown15E8[0];
+    screen->Slots[0].Id = textures->TextureIds[0];
     screen->Slots[0].X = 1.0f / 512.0f;
     screen->Slots[0].H = 227.0f / 512.0f;
     screen->Slots[0].Y = 1.0f / 512.0f;
     screen->Slots[0].W = 355.0f / 512.0f;
     screen->Slots[0].ScaleX = 178.0f;
     screen->Slots[0].ScaleY = 114.0f;
-    screen->Slots[1].Id = textures->Unknown15E8[0];
+    screen->Slots[1].Id = textures->TextureIds[0];
     screen->Slots[1].X = 387.0f / 512.0f;
     screen->Slots[1].H = 511.0f / 512.0f;
     screen->Slots[1].Y = 133.0f / 512.0f;
     screen->Slots[1].W = 449.0f / 512.0f;
     screen->Slots[1].ScaleX = 159.0f;
     screen->Slots[1].ScaleY = 63.0f;
-    screen->Slots[2].Id = textures->Unknown15E8[0];
+    screen->Slots[2].Id = textures->TextureIds[0];
     screen->Slots[2].X = 11.0f / 512.0f;
     screen->Slots[2].H = 71.0f / 512.0f;
     screen->Slots[2].Y = 441.0f / 512.0f;
     screen->Slots[2].W = 505.0f / 512.0f;
     screen->Slots[2].ScaleX = 33.0f;
     screen->Slots[2].ScaleY = 31.0f;
-    screen->Slots[3].Id = textures->Unknown15E8[0];
+    screen->Slots[3].Id = textures->TextureIds[0];
     screen->Slots[3].X = 299.0f / 512.0f;
     screen->Slots[3].H = 511.0f / 512.0f;
     screen->Slots[3].Y = 1.0f / 512.0f;
     screen->Slots[3].W = 129.0f / 512.0f;
     screen->Slots[3].ScaleX = 65.0f;
     screen->Slots[3].ScaleY = 107.0f;
-    screen->Slots[4].Id = textures->Unknown15E8[0];
+    screen->Slots[4].Id = textures->TextureIds[0];
     screen->Slots[4].X = 309.0f / 512.0f;
     screen->Slots[4].H = 347.0f / 512.0f;
     screen->Slots[4].Y = 245.0f / 512.0f;
     screen->Slots[4].W = 281.0f / 512.0f;
     screen->Slots[4].ScaleX = 19.0f;
     screen->Slots[4].ScaleY = 20.0f;
-    screen->Slots[5].Id = textures->Unknown15E8[0];
+    screen->Slots[5].Id = textures->TextureIds[0];
     screen->Slots[5].X = 307.0f / 512.0f;
     screen->Slots[5].H = 355.0f / 512.0f;
     screen->Slots[5].Y = 155.0f / 512.0f;
     screen->Slots[5].W = 199.0f / 512.0f;
     screen->Slots[5].ScaleX = 23.0f;
     screen->Slots[5].ScaleY = 25.0f;
-    screen->Slots[6].Id = textures->Unknown15E8[1];
+    screen->Slots[6].Id = textures->TextureIds[1];
     screen->Slots[6].X = 323.0f / 512.0f;
     screen->Slots[6].H = 375.0f / 512.0f;
     screen->Slots[6].Y = 13.0f / 512.0f;
     screen->Slots[6].W = 89.0f / 512.0f;
     screen->Slots[6].ScaleX = 39.0f;
     screen->Slots[6].ScaleY = 27.0f;
-    screen->Slots[7].Id = textures->Unknown15E8[1];
+    screen->Slots[7].Id = textures->TextureIds[1];
     screen->Slots[7].X = 317.0f / 512.0f;
     screen->Slots[7].H = 371.0f / 512.0f;
     screen->Slots[7].Y = 113.0f / 512.0f;
     screen->Slots[7].W = 173.0f / 512.0f;
     screen->Slots[7].ScaleX = 31.0f;
     screen->Slots[7].ScaleY = 28.0f;
-    screen->Slots[8].Id = textures->Unknown15E8[1];
+    screen->Slots[8].Id = textures->TextureIds[1];
     screen->Slots[8].X = 323.0f / 512.0f;
     screen->Slots[8].H = 377.0f / 512.0f;
     screen->Slots[8].Y = 197.0f / 512.0f;
     screen->Slots[8].W = 277.0f / 512.0f;
     screen->Slots[8].ScaleX = 41.0f;
     screen->Slots[8].ScaleY = 28.0f;
-    screen->Slots[9].Id = textures->Unknown15E8[1];
+    screen->Slots[9].Id = textures->TextureIds[1];
     screen->Slots[9].X = 325.0f / 512.0f;
     screen->Slots[9].H = 373.0f / 512.0f;
     screen->Slots[9].Y = 309.0f / 512.0f;
     screen->Slots[9].W = 395.0f / 512.0f;
     screen->Slots[9].ScaleX = 44.0f;
     screen->Slots[9].ScaleY = 25.0f;
-    screen->Slots[10].Id = textures->Unknown15E8[1];
+    screen->Slots[10].Id = textures->TextureIds[1];
     screen->Slots[10].X = 307.0f / 512.0f;
     screen->Slots[10].H = 395.0f / 512.0f;
     screen->Slots[10].Y = 419.0f / 512.0f;
     screen->Slots[10].W = 483.0f / 512.0f;
     screen->Slots[10].ScaleX = 33.0f;
     screen->Slots[10].ScaleY = 45.0f;
-    screen->Slots[11].Id = textures->Unknown15E8[1];
+    screen->Slots[11].Id = textures->TextureIds[1];
     screen->Slots[11].X = 385.0f / 512.0f;
     screen->Slots[11].H = 461.0f / 512.0f;
     screen->Slots[11].Y = 23.0f / 512.0f;
     screen->Slots[11].W = 73.0f / 512.0f;
     screen->Slots[11].ScaleX = 26.0f;
     screen->Slots[11].ScaleY = 39.0f;
-    screen->Slots[12].Id = textures->Unknown15E8[1];
+    screen->Slots[12].Id = textures->TextureIds[1];
     screen->Slots[12].X = 389.0f / 512.0f;
     screen->Slots[12].H = 483.0f / 512.0f;
     screen->Slots[12].Y = 109.0f / 512.0f;
     screen->Slots[12].W = 185.0f / 512.0f;
     screen->Slots[12].ScaleX = 39.0f;
     screen->Slots[12].ScaleY = 48.0f;
-    screen->Slots[13].Id = textures->Unknown15E8[1];
+    screen->Slots[13].Id = textures->TextureIds[1];
     screen->Slots[13].X = 391.0f / 512.0f;
     screen->Slots[13].H = 489.0f / 512.0f;
     screen->Slots[13].Y = 213.0f / 512.0f;
     screen->Slots[13].W = 291.0f / 512.0f;
     screen->Slots[13].ScaleX = 40.0f;
     screen->Slots[13].ScaleY = 50.0f;
-    screen->Slots[14].Id = textures->Unknown15E8[1];
+    screen->Slots[14].Id = textures->TextureIds[1];
     screen->Slots[14].X = 407.0f / 512.0f;
     screen->Slots[14].H = 503.0f / 512.0f;
     screen->Slots[14].Y = 305.0f / 512.0f;
     screen->Slots[14].W = 397.0f / 512.0f;
     screen->Slots[14].ScaleX = 47.0f;
     screen->Slots[14].ScaleY = 49.0f;
-    screen->Slots[15].Id = textures->Unknown15E8[1];
+    screen->Slots[15].Id = textures->TextureIds[1];
     screen->Slots[15].X = 411.0f / 512.0f;
     screen->Slots[15].H = 497.0f / 512.0f;
     screen->Slots[15].Y = 419.0f / 512.0f;
     screen->Slots[15].W = 485.0f / 512.0f;
     screen->Slots[15].ScaleX = 34.0f;
     screen->Slots[15].ScaleY = 44.0f;
-    screen->Slots[16].Id = textures->Unknown15E8[1];
+    screen->Slots[16].Id = textures->TextureIds[1];
     screen->Slots[16].X = 5.0f / 512.0f;
     screen->Slots[16].H = 311.0f / 512.0f;
     screen->Slots[16].Y = 3.0f / 512.0f;
     screen->Slots[16].W = 513.0f / 512.0f;
     screen->Slots[16].ScaleX = 256.0f;
     screen->Slots[16].ScaleY = 154.0f;
-    screen->Slots[17].Id = textures->Unknown15E8[0];
+    screen->Slots[17].Id = textures->TextureIds[0];
     screen->Slots[17].X = 305.0f / 512.0f;
     screen->Slots[17].H = 325.0f / 512.0f;
     screen->Slots[17].Y = 479.0f / 512.0f;
     screen->Slots[17].W = 495.0f / 512.0f;
     screen->Slots[17].ScaleX = 9.0f;
     screen->Slots[17].ScaleY = 11.0f;
-    screen->Slots[18].Id = textures->Unknown15E8[0];
+    screen->Slots[18].Id = textures->TextureIds[0];
     screen->Slots[18].X = 305.0f / 512.0f;
     screen->Slots[18].H = 325.0f / 512.0f;
     screen->Slots[18].Y = 497.0f / 512.0f;
     screen->Slots[18].W = 497.0f / 512.0f;
     screen->Slots[18].ScaleX = 1.0f;
     screen->Slots[18].ScaleY = 11.0f;
-    screen->Slots[19].Id = textures->Unknown15E8[0];
+    screen->Slots[19].Id = textures->TextureIds[0];
     screen->Slots[19].X = 305.0f / 512.0f;
     screen->Slots[19].H = 325.0f / 512.0f;
     screen->Slots[19].Y = 499.0f / 512.0f;
     screen->Slots[19].W = 511.0f / 512.0f;
     screen->Slots[19].ScaleX = 7.0f;
     screen->Slots[19].ScaleY = 11.0f;
-    screen->Slots[20].Id = textures->Unknown15E8[2];
+    screen->Slots[20].Id = textures->TextureIds[2];
     screen->Slots[20].X = 1.0f / 512.0f;
     screen->Slots[20].H = 371.0f / 512.0f;
     screen->Slots[20].Y = 1.0f / 512.0f;
     screen->Slots[20].W = 511.0f / 512.0f;
     screen->Slots[20].ScaleX = 256.0f;
     screen->Slots[20].ScaleY = 186.0f;
-    screen->Slots[21].Id = textures->Unknown15E8[0];
+    screen->Slots[21].Id = textures->TextureIds[0];
     screen->Slots[21].X = 273.0f / 512.0f;
     screen->Slots[21].H = 367.0f / 512.0f;
     screen->Slots[21].Y = 295.0f / 512.0f;
     screen->Slots[21].W = 369.0f / 512.0f;
     screen->Slots[21].ScaleX = 38.0f;
     screen->Slots[21].ScaleY = 48.0f;
-    screen->Slots[22].Id = textures->Unknown15E8[0];
+    screen->Slots[22].Id = textures->TextureIds[0];
     screen->Slots[22].X = 285.0f / 512.0f;
     screen->Slots[22].H = 359.0f / 512.0f;
     screen->Slots[22].Y = 371.0f / 512.0f;
     screen->Slots[22].W = 465.0f / 512.0f;
     screen->Slots[22].ScaleX = 48.0f;
     screen->Slots[22].ScaleY = 38.0f;
-    screen->Slots[23].Id = textures->Unknown15E8[0];
+    screen->Slots[23].Id = textures->TextureIds[0];
     screen->Slots[23].X = 229.0f / 512.0f;
     screen->Slots[23].H = 275.0f / 512.0f;
     screen->Slots[23].Y = 451.0f / 512.0f;
     screen->Slots[23].W = 497.0f / 512.0f;
     screen->Slots[23].ScaleX = 24.0f;
     screen->Slots[23].ScaleY = 24.0f;
-    screen->Slots[24].Id = textures->Unknown15E8[0];
+    screen->Slots[24].Id = textures->TextureIds[0];
     screen->Slots[24].X = 229.0f / 512.0f;
     screen->Slots[24].H = 275.0f / 512.0f;
     screen->Slots[24].Y = 397.0f / 512.0f;
     screen->Slots[24].W = 443.0f / 512.0f;
     screen->Slots[24].ScaleX = 24.0f;
     screen->Slots[24].ScaleY = 24.0f;
-    screen->Slots[25].Id = textures->Unknown15E8[0];
+    screen->Slots[25].Id = textures->TextureIds[0];
     screen->Slots[25].X = 305.0f / 512.0f;
     screen->Slots[25].H = 325.0f / 512.0f;
     screen->Slots[25].Y = 495.0f / 512.0f;
     screen->Slots[25].W = 479.0f / 512.0f;
     screen->Slots[25].ScaleX = 9.0f;
     screen->Slots[25].ScaleY = 11.0f;
-    screen->Slots[26].Id = textures->Unknown15E8[0];
+    screen->Slots[26].Id = textures->TextureIds[0];
     screen->Slots[26].X = 305.0f / 512.0f;
     screen->Slots[26].H = 325.0f / 512.0f;
     screen->Slots[26].Y = 497.0f / 512.0f;
     screen->Slots[26].W = 497.0f / 512.0f;
     screen->Slots[26].ScaleX = 1.0f;
     screen->Slots[26].ScaleY = 11.0f;
-    screen->Slots[27].Id = textures->Unknown15E8[0];
+    screen->Slots[27].Id = textures->TextureIds[0];
     screen->Slots[27].X = 305.0f / 512.0f;
     screen->Slots[27].H = 325.0f / 512.0f;
     screen->Slots[27].Y = 511.0f / 512.0f;
@@ -975,7 +976,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__12c1PTrackLoad);
 #ifdef SKIP_ASM
 int c1PTrackLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         UnknownE24 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -984,13 +985,13 @@ int c1PTrackLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00246700__12c1PTrackLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__12c1PTrackLoad);
 #ifdef SKIP_ASM
-void c1PTrackLoad::func_00246700()
+void c1PTrackLoad::setupTexts()
 {
-    int mode = D_0032B390.Roster.Unknown320;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     switch (mode) {
     case 1:
@@ -1028,8 +1029,8 @@ void c1PTrackLoad::func_00246700()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.func_0016B650(getLoadTrack())));
-    int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(getLoadTrack())));
+    int rider = gGameData.getRiderId(gGameData.getSlotId(0));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x11D));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x11F));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x124));
@@ -1038,19 +1039,19 @@ void c1PTrackLoad::func_00246700()
     copyText(Texts[8], LOCALE_getstr(getTexts(), 0x120));
     copyText(Texts[9], LOCALE_getstr(getTexts(), 0x123));
     copyText(Texts[10], LOCALE_getstr(getTexts(), 0x11C));
-    copyText(Texts[11], D_0032B390.func_0016B330(getLoadTrack()));
-    copyText(Texts[12], D_0032B390.func_0016B3F8(getLoadTrack()));
-    copyText(Texts[13], D_0032B390.func_0016B4C0(getLoadTrack()));
-    copyText(Texts[14], D_0032B390.func_0016B588(getLoadTrack()));
+    copyText(Texts[11], gGameData.func_0016B330(getLoadTrack()));
+    copyText(Texts[12], gGameData.func_0016B3F8(getLoadTrack()));
+    copyText(Texts[13], gGameData.func_0016B4C0(getLoadTrack()));
+    copyText(Texts[14], gGameData.func_0016B588(getLoadTrack()));
     widenText(Texts[15], getRiderName(rider));
-    copyText(Texts[16], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Texts[16], gGameData.getRankText(gGameData.getSlotId(0)));
     int level = getLevel(0);
     if (level == 6) {
         formatText(Texts[17], LOCALE_getstr(getTexts(), 0xC9E));
     } else {
         usprintf(Texts[17], "%d", level + 1);
     }
-    switch (D_0032B390.getMedal(mode, getLoadTrack())) {
+    switch (gGameData.getMedal(mode, getLoadTrack())) {
     case 0:
         copyText(Texts[18], LOCALE_getstr(getTexts(), 0x12F));
         break;
@@ -1088,7 +1089,7 @@ INCLUDE_ASM("main/loadmodules", onShow__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::onShow()
 {
-    gpBXAudio->func_00214910(1);
+    gpBXAudio->StartLoadingSound(1);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1100,7 +1101,7 @@ int c1PTrackLoad::unknownSlot3()
     if (cFlakeSpinnerLoad::unknownSlot3()) {
         return 1;
     }
-    func_00244330();
+    closePictures();
     return 0;
 }
 #endif
@@ -1110,9 +1111,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
-    if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(1);
+    Unknown40C.update();
+    if (cAppMan::TheAppMan->LoadStep >= 8) {
+        gpBXAudio->StopLoadingSound(1);
     }
 }
 #endif
@@ -1121,12 +1122,12 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::unknownSlot7()
 {
-    int mode = D_0032B390.Roster.Unknown320;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     float scale = 80.0f / Slots[1].ScaleY;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (UnknownE24) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -1135,37 +1136,37 @@ void c1PTrackLoad::unknownSlot7()
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, Texts[1], Unknown40C.getValue(4), 208.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, Texts[1], Unknown40C.getValue(4), 208.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 199.0f, 0, Unknown40C.getValue(8), 162.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 199.0f, 0, Unknown40C.getValue(8), 162.0f, 7);
                     break;
                 case 2:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 300.0f, 0, Unknown40C.getValue(13), 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 300.0f, 0, Unknown40C.getValue(13), 192.0f, 7);
                     break;
                 }
             }
         }
         graphics->SetDrawLayer(8);
-        D_00337FE8.setColour(1.0f, 0.45f, 0.45f, 0.45f);
-        D_00337FE8.Colour.A *= Unknown40C.getValue(6);
-        func_0014EED0(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
+        gShapeRenderer.setColour(1.0f, 0.45f, 0.45f, 0.45f);
+        gShapeRenderer.Colour.A *= Unknown40C.getValue(6);
+        drawPictureScaled(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
         float width = Slots[1].ScaleX * 1.8f;
         float height = Slots[1].ScaleY * scale;
         graphics->SetDrawLayer(9);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Unknown40C.getValue(7);
         if (getLoadTrack() != 7) {
-            func_0014EED0(&Slots[2], width * D_0032B390.func_0016B6D8(getLoadTrack()) + 320.0f,
-                          height * D_0032B390.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
+            drawPictureScaled(&Slots[2], width * gGameData.func_0016B6D8(getLoadTrack()) + 320.0f,
+                          height * gGameData.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
         }
         graphics->SetDrawLayer(8);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        D_00337FE8.Colour.A *= Unknown40C.getValue(2);
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.Colour.A *= Unknown40C.getValue(2);
         if (mode == 4 || mode == 5) {
-            func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+            drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         }
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
@@ -1174,28 +1175,28 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::unknownSlot8()
 {
-    int mode = D_0032B390.Roster.Unknown320;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(10);
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
-    title.func_0019E380(&Font1);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(10);
+    cTextPrinter title;
+    cCursorTextPrinter line;
+    title.setFont(&Font1);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     line.setSound(1);
     if (mode == 4 || mode == 5) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
     } else {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        title.func_0019DF90(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
     }
-    D_00337FE8.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
-    title.func_0019DF90(0, 0.8f, 395.0f, 30.0f, Texts[2], Unknown40C.getCount(5), 0, 1);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
+    title.drawTyped(0, 0.8f, 395.0f, 30.0f, Texts[2], Unknown40C.getCount(5), 0, 1);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 186.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
     y += 26.0f;
@@ -1212,22 +1213,22 @@ void c1PTrackLoad::unknownSlot8()
     Font0.righttext(460.0f, y, Texts[9], 1.16f);
     if (mode == 4 || mode == 5) {
         Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
-        line.func_0019E460(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.getCount(17), 0, Unknown40C.Step == 1);
+        line.drawTypedWithCursor(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.getCount(17), 0, Unknown40C.Step == 1);
     }
     y = 186.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[11], Unknown40C.getCount(9), 0, Unknown40C.Step == 3);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[11], Unknown40C.getCount(9), 0, Unknown40C.Step == 3);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[12], Unknown40C.getCount(10), 0, Unknown40C.Step == 4);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[12], Unknown40C.getCount(10), 0, Unknown40C.Step == 4);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(11), 0, Unknown40C.Step == 5);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(11), 0, Unknown40C.Step == 5);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(12), 0, Unknown40C.Step == 6);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(12), 0, Unknown40C.Step == 6);
     y += 39.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(14), 0, Unknown40C.Step == 7);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(14), 0, Unknown40C.Step == 7);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(15), 0, Unknown40C.Step == 8);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(15), 0, Unknown40C.Step == 8);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(16), 0, Unknown40C.Step == 9);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(16), 0, Unknown40C.Step == 9);
 }
 #endif
 
@@ -1240,7 +1241,7 @@ c2PTrackLoad::c2PTrackLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_002485F8();
+    setupTexts();
 }
 #endif
 
@@ -1258,23 +1259,23 @@ void c2PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown40C = false;
     for (int i = 0; i < 2; i++) {
         tLoadPicture* picture = &Pictures[i];
         picture->init();
         switch (i) {
         case 0:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldr1");
             break;
         case 1:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(1)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(1)), picture->File);
             strcpy(picture->Name, "ldr2");
             break;
         }
     }
-    func_00244290(Pictures, 2);
+    openPictures(Pictures, 2);
 }
 #endif
 
@@ -1282,7 +1283,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__12c2PTrackLoad);
 #ifdef SKIP_ASM
 int c2PTrackLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown40C = true;
         setSpinnerSlots(this, Unknown04);
         Unknown04->copyPicture(0xC7, 0x11);
@@ -1301,13 +1302,13 @@ INCLUDE_RODATA("main/loadmodules", D_003A4F78);
 
 INCLUDE_RODATA("main/loadmodules", D_003A4F80);
 
-INCLUDE_ASM("main/loadmodules", func_002485F8__12c2PTrackLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__12c2PTrackLoad);
 #ifdef SKIP_ASM
-void c2PTrackLoad::func_002485F8()
+void c2PTrackLoad::setupTexts()
 {
-    int mode = D_0032B390.Roster.Unknown320;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     gTwoPlayerLoadTexts[0] = 0xE81;
     gTwoPlayerLoadTexts[1] = 0xE82;
@@ -1349,8 +1350,8 @@ void c2PTrackLoad::func_002485F8()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
+    int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
+    int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
     widenText(Texts[8], getRiderName(rider0));
     widenText(Texts[9], getRiderName(rider1));
     copyText(Texts[2], LOCALE_getstr(getTexts(), 0x120));
@@ -1359,8 +1360,8 @@ void c2PTrackLoad::func_002485F8()
     copyText(Texts[4], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[1]));
     copyText(Texts[5], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[2]));
     copyText(Texts[6], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[3]));
-    copyText(Texts[10], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
-    copyText(Texts[11], D_0032B390.getRankText(D_0032B390.getSlotId(1)));
+    copyText(Texts[10], gGameData.getRankText(gGameData.getSlotId(0)));
+    copyText(Texts[11], gGameData.getRankText(gGameData.getSlotId(1)));
     int level0 = getLevel(0);
     int level1 = getLevel(1);
     if (level0 == 6) {
@@ -1380,7 +1381,7 @@ INCLUDE_ASM("main/loadmodules", onShow__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::onShow()
 {
-    gpBXAudio->func_00214910(1);
+    gpBXAudio->StartLoadingSound(1);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1392,7 +1393,7 @@ int c2PTrackLoad::unknownSlot3()
     if (cFlakeSpinnerLoad::unknownSlot3()) {
         return 1;
     }
-    func_00244330();
+    closePictures();
     return 0;
 }
 #endif
@@ -1402,8 +1403,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__12c2PTrackLoad);
 void c2PTrackLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(1);
+    if (cAppMan::TheAppMan->LoadStep >= 8) {
+        gpBXAudio->StopLoadingSound(1);
     }
 }
 #endif
@@ -1420,8 +1421,8 @@ void c2PTrackLoad::unknownSlot7()
         bar.setEndColour(tVec4F(1.0f, 1.0f, 0.471f, 0.039f));
         bar.func_002B38A8(tVec4F(1.0f, 1.0f, 0.0f, 0.0f));
         tRiderStat stats[2][4];
-        D_0032B390.getStats(D_0032B390.getSlotId(0), stats[0]);
-        D_0032B390.getStats(D_0032B390.getSlotId(1), stats[1]);
+        gGameData.getStats(gGameData.getSlotId(0), stats[0]);
+        gGameData.getStats(gGameData.getSlotId(1), stats[1]);
         bar.setHeight(10.0f);
         float y = 237.0f;
         for (int i = 0; i < 4; i++) {
@@ -1431,9 +1432,9 @@ void c2PTrackLoad::unknownSlot7()
             bar.setDirection(1);
             float width = stats[0][i].Total * 3.75f;
             bar.setWidth(width);
-            bar.Unknown150 = stats[0][i].Total;
+            bar.Maximum = stats[0][i].Total;
             bar.setValue(stats[0][i].Unknown04);
-            bar.Unknown158 = static_cast<float>(stats[0][i].Unknown04) + stats[0][i].BoardBonus;
+            bar.UpperLimit = static_cast<float>(stats[0][i].Unknown04) + stats[0][i].BoardBonus;
             bar.func_002B37E8(stats[0][i].Total, 1.0f);
             bar.setPosition(215.0f - width, y, 0.0f, 1.0f);
             bar.renderText();
@@ -1443,9 +1444,9 @@ void c2PTrackLoad::unknownSlot7()
             bar.func_002B3810(0xC5);
             bar.setDirection(0);
             bar.setWidth(stats[1][i].Total * 3.75f);
-            bar.Unknown150 = stats[1][i].Total;
+            bar.Maximum = stats[1][i].Total;
             bar.setValue(stats[1][i].Unknown04);
-            bar.Unknown158 = static_cast<float>(stats[1][i].Unknown04) + stats[1][i].BoardBonus;
+            bar.UpperLimit = static_cast<float>(stats[1][i].Unknown04) + stats[1][i].BoardBonus;
             bar.func_002B37E8(stats[1][i].Total, 1.0f);
             bar.setPosition(425.0f, y, 0.0f, 1.0f);
             bar.renderText();
@@ -1456,28 +1457,28 @@ void c2PTrackLoad::unknownSlot7()
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 }
             }
         }
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00249250__12c2PTrackLoadffff);
+INCLUDE_ASM("main/loadmodules", drawFadingLine__12c2PTrackLoadffff);
 #ifdef SKIP_ASM
-void c2PTrackLoad::func_00249250(float x, float y, float w, float h)
+void c2PTrackLoad::drawFadingLine(float x, float y, float w, float h)
 {
-    cAppMan::TheAppMan->Unknown724->SetTexture(-1, 0);
+    cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     w *= 0.5f;
-    D_00337FE8.drawRect(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
+    gShapeRenderer.drawRect(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
                              tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    D_00337FE8.drawRect(x, y, w, h, tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f),
+    gShapeRenderer.drawRect(x, y, w, h, tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f),
                              tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
 }
 #endif
@@ -1486,31 +1487,31 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::unknownSlot8()
 {
-    int mode = D_0032B390.Roster.Unknown320;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(6);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(6);
     switch (mode) {
     case 8:
     case 9:
         break;
     default:
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.text(30.0f, 30.0f, Texts[0], 1.2f);
         Font1.textExtent(Texts[0], 0, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        func_00249250(320.0f, 197.0f, 600.0f, 2.0f);
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        drawFadingLine(320.0f, 197.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 205.0f, Texts[2], 0.7f);
-        func_00249250(320.0f, 227.0f, 600.0f, 2.0f);
+        drawFadingLine(320.0f, 227.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 235.0f, Texts[3], 0.7f);
         Font1.centertext(320.0f, 255.0f, Texts[4], 0.7f);
         Font1.centertext(320.0f, 275.0f, Texts[5], 0.7f);
         Font1.centertext(320.0f, 295.0f, Texts[6], 0.7f);
-        func_00249250(320.0f, 317.0f, 600.0f, 2.0f);
+        drawFadingLine(320.0f, 317.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 325.0f, Texts[7], 0.7f);
-        func_00249250(320.0f, 347.0f, 600.0f, 2.0f);
-        D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+        drawFadingLine(320.0f, 347.0f, 600.0f, 2.0f);
+        gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
         Font0.centertext(140.0f, 205.0f, Texts[10], 1.0f);
         Font0.centertext(140.0f, 325.0f, Texts[12], 1.0f);
         Font0.centertext(490.0f, 205.0f, Texts[11], 1.0f);
@@ -1529,7 +1530,7 @@ c1PFELoad::c1PFELoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024A188();
+    setupTexts();
 }
 #endif
 
@@ -1545,7 +1546,7 @@ INCLUDE_ASM("main/loadmodules", onShow__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1556,7 +1557,7 @@ void c1PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownF14 = false;
 }
 #endif
@@ -1565,7 +1566,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__9c1PFELoad);
 #ifdef SKIP_ASM
 int c1PFELoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         UnknownF14 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1574,14 +1575,14 @@ int c1PFELoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__9c1PFELoad);
 #ifdef SKIP_ASM
 // 98.8%, see doc/problematic_functions.md
-void c1PFELoad::func_0024A188()
+void c1PFELoad::setupTexts()
 {
-    int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    tAIUnknown3294* record = getRecord(0);
-    switch (getMode(&D_0032B390.Roster)) {
+    int rider = gGameData.getRiderId(gGameData.getSlotId(0));
+    tRiderResult* record = getRecord(0);
+    switch (getMode(&gGameData.Roster)) {
     case 1:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
         break;
@@ -1595,7 +1596,7 @@ void c1PFELoad::func_0024A188()
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7F));
         break;
     }
-    switch (D_0032B390.Roster.Unknown320) {
+    switch (gGameData.Roster.Mode) {
     case 6:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
@@ -1614,7 +1615,7 @@ void c1PFELoad::func_0024A188()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
@@ -1626,7 +1627,7 @@ void c1PFELoad::func_0024A188()
     copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
     copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
     widenText(Texts[13], getRiderName(rider));
-    copyText(Texts[14], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
         formatText(Texts[15], LOCALE_getstr(getTexts(), 0xC9E));
@@ -1637,9 +1638,9 @@ void c1PFELoad::func_0024A188()
     usprintf(Texts[17], "%d", record->Unknown1C);
     usprintf(Texts[18], "%d", record->Unknown10);
     usprintf(Texts[19], "%d", record->Unknown14);
-    func_00243B88(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
-    func_00243B88(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
-    func_00243B88(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
+    formatLoadTime(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
+    formatLoadTime(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
+    formatLoadTime(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
     Unknown40C.addRecord(1, 1, 1, 0, 0, textLength(Texts[0]));
     Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(Texts[1]));
     Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(Texts[2]));
@@ -1662,9 +1663,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__9c1PFELoad);
 void c1PFELoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
-    if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(0);
+    Unknown40C.update();
+    if (cAppMan::TheAppMan->LoadStep >= 8) {
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -1673,7 +1674,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (UnknownF14) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -1683,9 +1684,9 @@ void c1PFELoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        gShapeRenderer.setColour(white);
+        drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
@@ -1694,16 +1695,16 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::unknownSlot8()
 {
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(12);
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
-    title.func_0019E380(&Font1);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
+    cTextPrinter title;
+    cCursorTextPrinter line;
+    title.setFont(&Font1);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     line.setSound(1);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    title.func_0019DF90(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 98.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
     y += 26.0f;
@@ -1725,25 +1726,25 @@ void c1PFELoad::unknownSlot8()
     y += 26.0f;
     Font0.righttext(460.0f, y, Texts[12], 1.16f);
     y = 98.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(5), 0, Unknown40C.Step == 4);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(5), 0, Unknown40C.Step == 4);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(6), 0, Unknown40C.Step == 5);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(6), 0, Unknown40C.Step == 5);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(7), 0, Unknown40C.Step == 6);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(7), 0, Unknown40C.Step == 6);
     y += 40.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(8), 0, Unknown40C.Step == 7);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(8), 0, Unknown40C.Step == 7);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(9), 0, Unknown40C.Step == 8);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(9), 0, Unknown40C.Step == 8);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[18], Unknown40C.getCount(10), 0, Unknown40C.Step == 9);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[18], Unknown40C.getCount(10), 0, Unknown40C.Step == 9);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[19], Unknown40C.getCount(11), 0, Unknown40C.Step == 10);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[19], Unknown40C.getCount(11), 0, Unknown40C.Step == 10);
     y += 40.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[20], Unknown40C.getCount(12), 0, Unknown40C.Step == 11);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[20], Unknown40C.getCount(12), 0, Unknown40C.Step == 11);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[21], Unknown40C.getCount(13), 0, Unknown40C.Step == 12);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[21], Unknown40C.getCount(13), 0, Unknown40C.Step == 12);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[22], Unknown40C.getCount(14), 0, Unknown40C.Step == 13);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[22], Unknown40C.getCount(14), 0, Unknown40C.Step == 13);
 }
 #endif
 
@@ -1756,7 +1757,7 @@ c2PFELoad::c2PFELoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024BBD0();
+    setupTexts();
 }
 #endif
 
@@ -1774,23 +1775,23 @@ void c2PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown116C = false;
     for (int i = 0; i < 2; i++) {
         tLoadPicture* picture = &Pictures[i];
         picture->init();
         switch (i) {
         case 0:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldr1");
             break;
         case 1:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(1)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(1)), picture->File);
             strcpy(picture->Name, "ldr2");
             break;
         }
     }
-    func_00244290(Pictures, 2);
+    openPictures(Pictures, 2);
 }
 #endif
 
@@ -1798,7 +1799,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__9c2PFELoad);
 #ifdef SKIP_ASM
 int c2PFELoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown116C = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1811,7 +1812,7 @@ INCLUDE_ASM("main/loadmodules", onShow__9c2PFELoad);
 #ifdef SKIP_ASM
 void c2PFELoad::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
@@ -1823,21 +1824,21 @@ int c2PFELoad::unknownSlot3()
     if (cFlakeSpinnerLoad::unknownSlot3()) {
         return 1;
     }
-    func_00244330();
+    closePictures();
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024BBD0__9c2PFELoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__9c2PFELoad);
 #ifdef SKIP_ASM
 // 99.5%, see doc/problematic_functions.md
-void c2PFELoad::func_0024BBD0()
+void c2PFELoad::setupTexts()
 {
-    int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
-    tAIUnknown3294* record0 = getRecord(0);
-    tAIUnknown3294* record1 = getRecord(1);
-    switch (getMode(&D_0032B390.Roster)) {
+    int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
+    int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
+    tRiderResult* record0 = getRecord(0);
+    tRiderResult* record1 = getRecord(1);
+    switch (getMode(&gGameData.Roster)) {
     case 1:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
         break;
@@ -1847,7 +1848,7 @@ void c2PFELoad::func_0024BBD0()
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7E));
         break;
     }
-    switch (D_0032B390.Roster.Unknown320) {
+    switch (gGameData.Roster.Mode) {
     case 6:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
@@ -1866,7 +1867,7 @@ void c2PFELoad::func_0024BBD0()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
@@ -1878,7 +1879,7 @@ void c2PFELoad::func_0024BBD0()
     copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
     copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
     widenText(Texts[13], getRiderName(rider0));
-    copyText(Texts[14], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
         formatText(Texts[15], LOCALE_getstr(getTexts(), 0xC9E));
@@ -1889,11 +1890,11 @@ void c2PFELoad::func_0024BBD0()
     usprintf(Texts[17], "%d", record0->Unknown1C);
     usprintf(Texts[18], "%d", record0->Unknown10);
     usprintf(Texts[19], "%d", record0->Unknown14);
-    func_00243B88(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
-    func_00243B88(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
-    func_00243B88(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
+    formatLoadTime(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
+    formatLoadTime(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
+    formatLoadTime(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
     widenText(Texts[23], getRiderName(rider1));
-    copyText(Texts[24], D_0032B390.getRankText(D_0032B390.getSlotId(1)));
+    copyText(Texts[24], gGameData.getRankText(gGameData.getSlotId(1)));
     int level1 = getLevel(1);
     if (level1 == 6) {
         formatText(Texts[25], LOCALE_getstr(getTexts(), 0xC9E));
@@ -1904,9 +1905,9 @@ void c2PFELoad::func_0024BBD0()
     usprintf(Texts[27], "%d", record1->Unknown1C);
     usprintf(Texts[28], "%d", record1->Unknown10);
     usprintf(Texts[29], "%d", record1->Unknown14);
-    func_00243B88(EA::Math::floatToInt(record1->Unknown5C * 100.0f), Texts[30]);
-    func_00243B88(EA::Math::floatToInt(record1->Unknown60 * 100.0f), Texts[31]);
-    func_00243B88(EA::Math::floatToInt(record1->Unknown64 * 100.0f), Texts[32]);
+    formatLoadTime(EA::Math::floatToInt(record1->Unknown5C * 100.0f), Texts[30]);
+    formatLoadTime(EA::Math::floatToInt(record1->Unknown60 * 100.0f), Texts[31]);
+    formatLoadTime(EA::Math::floatToInt(record1->Unknown64 * 100.0f), Texts[32]);
 }
 #endif
 
@@ -1915,9 +1916,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__9c2PFELoad);
 void c2PFELoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
-    if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(0);
+    Unknown40C.update();
+    if (cAppMan::TheAppMan->LoadStep >= 8) {
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -1934,21 +1935,21 @@ void c2PFELoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         for (int i = 0; i < 2; i++) {
             tLoadPicture* picture = &Pictures[i];
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 }
             }
         }
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
@@ -1957,10 +1958,10 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__9c2PFELoad);
 #ifdef SKIP_ASM
 void c2PFELoad::unknownSlot8()
 {
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(12);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     Font1.textCentred(1.2f, 320.0f, 30.0f, Texts[0]);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 202.0f;
     Font0.centertext(320.0f, y, Texts[4], 1.16f);
     y += 26.0f;
@@ -2010,7 +2011,7 @@ cFELoadFromQuit::cFELoadFromQuit(int value)
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024D1A0();
+    setupTexts();
 }
 #endif
 
@@ -2028,7 +2029,7 @@ void cFELoadFromQuit::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown1E60 = false;
 }
 #endif
@@ -2037,7 +2038,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 int cFELoadFromQuit::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown1E60 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2050,14 +2051,14 @@ INCLUDE_ASM("main/loadmodules", onShow__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024D1A0__15cFELoadFromQuit);
+INCLUDE_ASM("main/loadmodules", setupTexts__15cFELoadFromQuit);
 #ifdef SKIP_ASM
-void cFELoadFromQuit::func_0024D1A0()
+void cFELoadFromQuit::setupTexts()
 {
     copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE30));
     if (Unknown1E64) {
@@ -2065,7 +2066,7 @@ void cFELoadFromQuit::func_0024D1A0()
             Unknown1B4C = BXrand() % 19;
         } while (Unknown1B4C == 17);
     } else {
-        int track = D_0032B390.getRankTextId(D_0032B390.getSlotId(0));
+        int track = gGameData.getRankTextId(gGameData.getSlotId(0));
         if (track == 31 || track == 32) {
             do {
                 Unknown1B4C = BXrand() % 19;
@@ -2087,9 +2088,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__15cFELoadFromQuit);
 void cFELoadFromQuit::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
-    if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(0);
+    Unknown40C.update();
+    if (cAppMan::TheAppMan->LoadStep >= 8) {
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -2098,7 +2099,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (Unknown1E60) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2108,9 +2109,9 @@ void cFELoadFromQuit::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        gShapeRenderer.setColour(white);
+        drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
@@ -2119,26 +2120,26 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::unknownSlot8()
 {
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(12);
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
-    title.func_0019E380(&Font1);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
+    cTextPrinter title;
+    cCursorTextPrinter line;
+    title.setFont(&Font1);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     if (Unknown40C.Finished != 1) {
         line.setSound(1);
     }
     if (UnknownB4 == 4) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.2f, 30.0f, 27.0f, Texts[0]);
         float x = 320.0f;
         float left = 620.0f - Font0.textExtent(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 0, 1.2f);
         if (left < 320.0f) {
             x = left;
         }
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.text(x, 127.0f, LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 1.2f);
-        cUnknown195FF0& message = Unknown6DC;
+        cTextBlock& message = Unknown6DC;
         message.setFont(&Font0);
         message.init();
         message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
@@ -2148,7 +2149,7 @@ void cFELoadFromQuit::unknownSlot8()
         message.addText(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00));
         message.wrapText(0);
         message.HasShadow = 0;
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         message.draw(-1, 0);
     }
 }
@@ -2163,7 +2164,7 @@ cTrickTutorialLoad::cTrickTutorialLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024E228();
+    setupTexts();
 }
 #endif
 
@@ -2181,7 +2182,7 @@ void cTrickTutorialLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown9EC = false;
 }
 #endif
@@ -2190,7 +2191,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 int cTrickTutorialLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown9EC = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2203,14 +2204,14 @@ INCLUDE_ASM("main/loadmodules", onShow__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::onShow()
 {
-    gpBXAudio->func_00214910(1);
+    gpBXAudio->StartLoadingSound(1);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024E228__18cTrickTutorialLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
-void cTrickTutorialLoad::func_0024E228()
+void cTrickTutorialLoad::setupTexts()
 {
     copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE80));
 }
@@ -2221,9 +2222,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__18cTrickTutorialLoad);
 void cTrickTutorialLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
-    if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        gpBXAudio->func_00214D10(1);
+    Unknown40C.update();
+    if (cAppMan::TheAppMan->LoadStep >= 8) {
+        gpBXAudio->StopLoadingSound(1);
     }
 }
 #endif
@@ -2232,7 +2233,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (Unknown9EC) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2242,9 +2243,9 @@ void cTrickTutorialLoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        gShapeRenderer.setColour(white);
+        drawPictureScaled(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
@@ -2253,17 +2254,17 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::unknownSlot8()
 {
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(12);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     if (Unknown9EC) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        if (D_0032B390.Options.Unknown1684[0] == 0) {
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        if (gGameData.Options.PadConfigs[0] == 0) {
             Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD28), 1.0f);
         } else {
             Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD29), 1.0f);
         }
-        if (D_0032B390.Options.Unknown1684[0] == 0) {
+        if (gGameData.Options.PadConfigs[0] == 0) {
             Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), 0xC7C), 1.0f);
             Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), 0xC7D), 1.0f);
             Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), 0xC7E), 1.0f);
@@ -2282,8 +2283,8 @@ void cTrickTutorialLoad::unknownSlot8()
             Font0.righttext(130.0f, 309.0f, LOCALE_getstr(getTexts(), 0xC83), 1.0f);
             Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), 0xC8E), 1.0f);
         }
-        func_0014EED0(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
-        func_0014EED0(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
+        drawPictureScaled(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
+        drawPictureScaled(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
         Font0.text(190.0f, 125.0f, LOCALE_getstr(getTexts(), 0xC8D), 1.0f);
         Font0.text(360.0f, 125.0f, LOCALE_getstr(getTexts(), 0xC8D), 1.0f);
         Font0.righttext(310.0f, 320.0f, LOCALE_getstr(getTexts(), 0xC8B), 1.0f);
@@ -2304,7 +2305,7 @@ cRiderRankingLoad::cRiderRankingLoad()
     for (int i = 0; i < 28; i++) {
         Slots[i].Id = -1;
     }
-    func_0024F520();
+    setupTexts();
 }
 #endif
 
@@ -2322,19 +2323,19 @@ void cRiderRankingLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownD70 = false;
     for (int i = 0; i < 1; i++) {
         tLoadPicture* picture = &Pictures[i];
         picture->init();
         switch (i) {
         case 0:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldr1");
             break;
         }
     }
-    func_00244290(Pictures, 1);
+    openPictures(Pictures, 1);
 }
 #endif
 
@@ -2342,7 +2343,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 int cRiderRankingLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         UnknownD70 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2355,20 +2356,20 @@ INCLUDE_ASM("main/loadmodules", onShow__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::onShow()
 {
-    gpBXAudio->func_00214910(0);
+    gpBXAudio->StartLoadingSound(0);
     cFlakeSpinnerLoad::onShow();
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
+INCLUDE_ASM("main/loadmodules", setupTexts__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-void cRiderRankingLoad::func_0024F520()
+void cRiderRankingLoad::setupTexts()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
     int rider;
     int board = 0;
-    rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    const tAIUnknown335400* prizes;
+    rider = gGameData.getRiderId(gGameData.getSlotId(0));
+    const tPrize* prizes;
     int count = getPrizes(prizes);
     // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
     if (count > 0) {
@@ -2382,7 +2383,7 @@ void cRiderRankingLoad::func_0024F520()
     copyText(Text0, LOCALE_getstr(getTexts(), 0xD2A));
     copyText(Text1, LOCALE_getstr(getTexts(), 0xD2B));
     copyText(Text2, LOCALE_getstr(getTexts(), 0xD2C));
-    copyText(Text3, D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Text3, gGameData.getRankText(gGameData.getSlotId(0)));
     copyText(Text4, LOCALE_getstr(getTexts(), 0xD2D));
     const tBoardInfo* info = &gBoardInfo[rider][board];
     widenText(Text5, info->Unknown00);
@@ -2407,9 +2408,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__17cRiderRankingLoad);
 void cRiderRankingLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
-    if (cAppMan::TheAppMan->Unknown08 == 9) {
-        gpBXAudio->func_00214D10(0);
+    Unknown40C.update();
+    if (cAppMan::TheAppMan->LoadStep == 9) {
+        gpBXAudio->StopLoadingSound(0);
     }
 }
 #endif
@@ -2418,7 +2419,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (UnknownD70) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2428,13 +2429,13 @@ void cRiderRankingLoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+        gShapeRenderer.setColour(white);
+        drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->Unknown00 == 1) {
-            func_002447A8(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);
+            drawPanel(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);
         }
-        drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
+        drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
 #endif
@@ -2443,50 +2444,50 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::unknownSlot8()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
-    title.func_0019E380(&Font0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cTextPrinter title;
+    cCursorTextPrinter line;
+    title.setFont(&Font0);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     line.setSound(1);
     if (UnknownB4 == 4) {
         graphics->SetDrawLayer(10);
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        title.func_0019DF90(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
-        cUnknown195FF0 message;
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        title.drawTyped(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
+        cTextBlock message;
         message.setFont(&Font0);
         message.init();
         message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
         message.HasShadow = 0;
-        message.Unknown24 = 0;
-        message.Unknown20 = 0;
+        message.RightAligned = 0;
+        message.Centred = 0;
         message.setScale(1.06f, 1.06f);
         message.setRect(320.0f, 152.0f, 270.0f, 120.0f);
         message.addText(Text1);
         message.wrapText(0);
         message.HasShadow = 0;
         message.draw(Unknown40C.getCount(2), 0);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 290.0f, Text2, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, 1.2f, 410.0f, 290.0f, Text3, Unknown40C.getCount(3), 1, 1);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title.drawTyped(0, 1.2f, 410.0f, 290.0f, Text3, Unknown40C.getCount(3), 1, 1);
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 323.0f, Text4, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, 1.2f, 410.0f, 323.0f, Text5, Unknown40C.getCount(4), 1, 1);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title.drawTyped(0, 1.2f, 410.0f, 323.0f, Text5, Unknown40C.getCount(4), 1, 1);
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 356.0f, Text6, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, 1.2f, 410.0f, 356.0f, Text7, Unknown40C.getCount(5), 1, 1);
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title.drawTyped(0, 1.2f, 410.0f, 356.0f, Text7, Unknown40C.getCount(5), 1, 1);
     }
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$func_00243B88__FiPUs);
+INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$formatLoadTime__FiPUs);
 
 INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
 

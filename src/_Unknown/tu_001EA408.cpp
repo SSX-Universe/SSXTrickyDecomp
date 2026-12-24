@@ -34,9 +34,10 @@ static inline unsigned long packRGBAQ(int red, int green, int blue, int alpha, f
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001EA408", func_001EA408__Fii);
+INCLUDE_ASM("_Unknown/tu_001EA408", createLensFX__Fii);
 #ifdef SKIP_ASM
-cLensFXObjNode* func_001EA408(int bucket, int flags)
+// Descriptive name: makes the object that draws the lens effects.
+cLensFXObjNode* createLensFX(int bucket, int flags)
 {
     return new ("LensFX", flags) cPS2LensFXObjNode(bucket);
 }
@@ -63,7 +64,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", sampleZBuffer__17cPS2LensFXObjNodeR9tLensRec
 // that share is above a half (0 at worst).
 float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tDisplayMode* mode = &graphics->DisplayModes[graphics->CurrentDisplayMode];
     Unknown2FE0[0] = 0x1000000000008001;
     Unknown2FE0[1] = 0xE;
@@ -140,11 +141,11 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001EA408", func_001EA990__17cPS2LensFXObjNode);
+INCLUDE_ASM("_Unknown/tu_001EA408", beginPacket__17cPS2LensFXObjNode);
 #ifdef SKIP_ASM
-void cPS2LensFXObjNode::func_001EA990()
+void cPS2LensFXObjNode::beginPacket()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     PacketSize = 0;
     Packet = graphics->ActiveVifHead;
     Packet[0] = 0x10000005;
@@ -164,9 +165,9 @@ void cPS2LensFXObjNode::func_001EA990()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001EA408", func_001EAA40__17cPS2LensFXObjNode);
+INCLUDE_ASM("_Unknown/tu_001EA408", endPacket__17cPS2LensFXObjNode);
 #ifdef SKIP_ASM
-void cPS2LensFXObjNode::func_001EAA40()
+void cPS2LensFXObjNode::endPacket()
 {
     Packet[PacketSize] = 0x70000000;
     Packet[PacketSize + 1] = 0;
@@ -174,9 +175,9 @@ void cPS2LensFXObjNode::func_001EAA40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001EA408", func_001EAA68__17cPS2LensFXObjNodeP9tViewInfo);
+INCLUDE_ASM("_Unknown/tu_001EA408", setView__17cPS2LensFXObjNodeP9tViewInfo);
 #ifdef SKIP_ASM
-void cPS2LensFXObjNode::func_001EAA68(tViewInfo* viewInfo)
+void cPS2LensFXObjNode::setView(tViewInfo* viewInfo)
 {
     ViewInfo = *viewInfo;
     Packet[PacketSize] = 0x10000003;
@@ -201,13 +202,13 @@ void cPS2LensFXObjNode::func_001EAB88()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001EA408", func_001EAB90__17cPS2LensFXObjNodeP9tLensHalo);
+INCLUDE_ASM("_Unknown/tu_001EA408", drawHalo__17cPS2LensFXObjNodeP9tLensHalo);
 #ifdef SKIP_ASM
 // 48.38%, see doc/problematic_functions.md
-void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
+void cPS2LensFXObjNode::drawHalo(tLensHalo* halo)
 {
     if (halo->Active) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
         float level = halo->Unknown48 * halo->Visibility;
@@ -283,13 +284,13 @@ void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001EA408", func_001EB0A8__17cPS2LensFXObjNodeP8tLensSun);
+INCLUDE_ASM("_Unknown/tu_001EA408", drawSun__17cPS2LensFXObjNodeP8tLensSun);
 #ifdef SKIP_ASM
 // 68.32%, see doc/problematic_functions.md
-void cPS2LensFXObjNode::func_001EB0A8(tLensSun* sun)
+void cPS2LensFXObjNode::drawSun(tLensSun* sun)
 {
     if (sun->Active) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
         int red = static_cast<int>(sun->Red * 128.0f);

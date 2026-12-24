@@ -146,7 +146,7 @@ void cFont::downloadTexture(const SHAPE* shape)
         palette[i * 4 + 3] = (i << 7) / 15;
     }
 
-    TextureID = cAppMan::TheAppMan->Unknown724->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
+    TextureID = cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
@@ -158,7 +158,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCcf);
 // Draws str at (x, y).
 void cFont::text(float x, float y, const char* str, float scale)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
     graphics->SetBlendMode(3);
@@ -167,7 +167,7 @@ void cFont::text(float x, float y, const char* str, float scale)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
-                           1.0f / TextureHeight, D_00337FE8.Colour, D_00337FE8.Unknown10);
+                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Unknown10);
 }
 #endif
 
@@ -175,7 +175,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCUsf);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, const unsigned short* str, float scale)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
     graphics->SetBlendMode(3);
@@ -184,7 +184,7 @@ void cFont::text(float x, float y, const unsigned short* str, float scale)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
-                           1.0f / TextureHeight, D_00337FE8.Colour, D_00337FE8.Unknown10);
+                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Unknown10);
 }
 #endif
 
@@ -236,20 +236,20 @@ void cFont::textShadowed(float scale, float x, float y, const char* format, ...)
     va_start(args, format);
     vsprintf(buffer, format, args);
 
-    int layer = cAppMan::TheAppMan->Unknown724->GetDrawLayer() - 1;
-    tARGB colour = D_00337FE8.Colour;
-    D_00337FE8.Colour.R = 0.0f;
-    D_00337FE8.Colour.G = 0.0f;
-    D_00337FE8.Colour.B = 0.0f;
+    int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1;
+    tARGB colour = gShapeRenderer.Colour;
+    gShapeRenderer.Colour.R = 0.0f;
+    gShapeRenderer.Colour.G = 0.0f;
+    gShapeRenderer.Colour.B = 0.0f;
     if (layer < 0) {
         layer = 0;
     }
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
-    D_00337FE8.Colour.R = colour.R;
-    D_00337FE8.Colour.G = colour.G;
-    D_00337FE8.Colour.B = colour.B;
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer + 1);
+    gShapeRenderer.Colour.R = colour.R;
+    gShapeRenderer.Colour.G = colour.G;
+    gShapeRenderer.Colour.B = colour.B;
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
 #endif
@@ -263,20 +263,20 @@ void cFont::textShadowed(float scale, float x, float y, const unsigned short* fo
     va_start(args, format);
     USTR_vsprintf(buffer, format, args);
 
-    int layer = cAppMan::TheAppMan->Unknown724->GetDrawLayer() - 1;
-    tARGB colour = D_00337FE8.Colour;
-    D_00337FE8.Colour.R = 0.0f;
-    D_00337FE8.Colour.G = 0.0f;
-    D_00337FE8.Colour.B = 0.0f;
+    int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1;
+    tARGB colour = gShapeRenderer.Colour;
+    gShapeRenderer.Colour.R = 0.0f;
+    gShapeRenderer.Colour.G = 0.0f;
+    gShapeRenderer.Colour.B = 0.0f;
     if (layer < 0) {
         layer = 0;
     }
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
-    D_00337FE8.Colour.R = colour.R;
-    D_00337FE8.Colour.G = colour.G;
-    D_00337FE8.Colour.B = colour.B;
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer + 1);
+    gShapeRenderer.Colour.R = colour.R;
+    gShapeRenderer.Colour.G = colour.G;
+    gShapeRenderer.Colour.B = colour.B;
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
 #endif
@@ -440,38 +440,38 @@ int cFont::textExtent(const unsigned short* str, tRect* rect, float scale) const
 }
 #endif
 
-INCLUDE_ASM("render/font", __14cUnknown19DEC0);
+INCLUDE_ASM("render/font", __12cTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19DEC0::cUnknown19DEC0()
+cTextPrinter::cTextPrinter()
 {
     Unknown04 = 0;
 }
 #endif
 
-INCLUDE_ASM("render/font", _$_14cUnknown19DEC0);
+INCLUDE_ASM("render/font", _$_12cTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19DEC0::~cUnknown19DEC0()
+cTextPrinter::~cTextPrinter()
 {
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019DEF0__14cUnknown19DEC0iPCcfffii);
+INCLUDE_ASM("render/font", drawTyped__12cTextPrinteriPCcfffii);
 #ifdef SKIP_ASM
-void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, float x, float y, int count, int shadow)
+void cTextPrinter::drawTyped(int align, const char* text, float scale, float x, float y, int count, int shadow)
 {
     unsigned short buffer[176];
     widenText(buffer, text);
-    func_0019DF90(align, scale, x, y, buffer, count, shadow, 1);
+    drawTyped(align, scale, x, y, buffer, count, shadow, 1);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019DF90__14cUnknown19DEC0ifffPCUsiii);
+INCLUDE_ASM("render/font", drawTyped__12cTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
 // Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
-void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, const unsigned short* text, int count,
+void cTextPrinter::drawTyped(int align, float scale, float x, float y, const unsigned short* text, int count,
                                    int shadow, int unknown)
 {
-    float alpha = D_00337FE8.Colour.A;
+    float alpha = gShapeRenderer.Colour.A;
     if (count == -1) {
         switch (align) {
         case 0:
@@ -534,7 +534,7 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
     if (count > 0 && typed[count - 1] == ' ') {
         width += scale * 6.0f;
     }
-    D_00337FE8.Colour.A *= 0.5f;
+    gShapeRenderer.Colour.A *= 0.5f;
     text = next;
     switch (align) {
     case 0:
@@ -560,46 +560,46 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
         break;
     }
     Unknown00->textExtent(text, 0, scale);
-    D_00337FE8.Colour.A = alpha;
+    gShapeRenderer.Colour.A = alpha;
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019E380__14cUnknown19DEC0P5cFont);
+INCLUDE_ASM("render/font", setFont__12cTextPrinterP5cFont);
 #ifdef SKIP_ASM
-void cUnknown19DEC0::func_0019E380(cFont* font)
+void cTextPrinter::setFont(cFont* font)
 {
     Unknown00 = font;
 }
 #endif
 
-INCLUDE_ASM("render/font", __14cUnknown19E388);
+INCLUDE_ASM("render/font", __18cCursorTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19E388::cUnknown19E388()
+cCursorTextPrinter::cCursorTextPrinter()
 {
 }
 #endif
 
-INCLUDE_ASM("render/font", _$_14cUnknown19E388);
+INCLUDE_ASM("render/font", _$_18cCursorTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19E388::~cUnknown19E388()
+cCursorTextPrinter::~cCursorTextPrinter()
 {
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019E3B8__14cUnknown19E388iPCcfffiii);
+INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinteriPCcfffiii);
 #ifdef SKIP_ASM
-void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, float x, float y, int count,
+void cCursorTextPrinter::drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count,
                                    int shadow, int cursor)
 {
     unsigned short buffer[176];
     widenText(buffer, text);
-    func_0019E460(align, scale, x, y, buffer, count, shadow, cursor);
+    drawTypedWithCursor(align, scale, x, y, buffer, count, shadow, cursor);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019E460__14cUnknown19E388ifffPCUsiii);
+INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
-void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, const unsigned short* text, int count,
+void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text, int count,
                                    int shadow, int cursor)
 {
     if (count == -1) {
@@ -614,7 +614,7 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
     char typed[176];
     strcpy(typed, "");
     narrowTextPart(typed, text, count);
-    func_0019DF90(align, scale, x, y, text, count, shadow, 0);
+    drawTyped(align, scale, x, y, text, count, shadow, 0);
     if (--gTextCursorTimer < 0) {
         gTextCursorTimer = 70;
         gTextCursorVisible ^= 1;
@@ -624,9 +624,9 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
         width += scale * 6.0f;
     }
     float height = Unknown00->MaxCharHeight * scale;
-    cAppMan::TheAppMan->Unknown724->SetTexture(-1, 0);
+    cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     if (gTextCursorVisible && cursor) {
-        D_00337FE8.drawRect(x + width + 3.0f, y, 10.0f, height);
+        gShapeRenderer.drawRect(x + width + 3.0f, y, 10.0f, height);
     }
     if (count > 0 && length >= count && Unknown04) {
         gpBXAudio->func_00214DD0();

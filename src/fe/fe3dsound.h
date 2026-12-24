@@ -7,17 +7,24 @@
 class cFE3DSoundBase {
 public:
     virtual ~cFE3DSoundBase() {}
-    virtual void func_002714B8(int value) {} // slot 1
+    // Descriptive name: says a front end line (SayFrontEndLine).
+    virtual void sayLine(int value) {} // slot 1
     virtual void func_002714B0(signed char value) {} // slot 2
     virtual void func_002714A8(int value) {} // slot 3
     virtual void func_002714A0(signed char value) {} // slot 4
-    virtual void func_00271498() {} // slot 5
-    virtual void func_00271490() {} // slot 6
-    virtual void func_00271488() {} // slot 7
+    // Descriptive name: fades the music out over a second.
+    virtual void fadeOutMusic() {} // slot 5
+    // Descriptive name: goes to the next song.
+    virtual void nextSong() {} // slot 6
+    // Descriptive name: goes to the previous song.
+    virtual void prevSong() {} // slot 7
     virtual void func_00271480() {} // slot 8
-    virtual void func_00271478(int value) {} // slot 9
-    virtual void func_00271470(int value) {} // slot 10
-    virtual void func_00271468() {} // slot 11
+    // Descriptive name: plays the menu sound with this number.
+    virtual void playSound(int value) {} // slot 9
+    // Descriptive name: sets whether the animations' sound events play.
+    virtual void enableScriptEvents(int value) {} // slot 10
+    // Descriptive name: stops the characters' speech.
+    virtual void stopSpeech() {} // slot 11
     virtual void func_00271460(int value) {} // slot 12
     virtual void func_00271458(int value) {} // slot 13
     virtual void func_00271450(int value) {} // slot 14
@@ -33,34 +40,58 @@ public:
     virtual void func_00271400() {} // slot 24
     virtual void func_002713F8() {} // slot 25
     virtual void func_002713F0() {} // slot 26
-    virtual void func_002713E8() {} // slot 27
-    virtual void func_002713E0(int value) {} // slot 28
-    virtual void func_002713D8() {} // slot 29
-    virtual int func_002713D0() { return 0; } // slot 30
-    virtual void func_002713C8() {} // slot 31
-    virtual void func_002713C0() {} // slot 32
-    virtual void func_002713B8() {} // slot 33
-    virtual void func_002713B0() {} // slot 34
-    virtual void func_002713A8() {} // slot 35
-    virtual int func_002713A0() { return 1; } // slot 36
-    virtual int func_00271398() { return 0; } // slot 37
-    virtual void func_00271390(int mode) {} // slot 38
+    // Descriptive name: starts the jukebox.
+    virtual void startJukebox() {} // slot 27
+    // Descriptive name: plays a song of the jukebox.
+    virtual void playJukeboxSong(int value) {} // slot 28
+    // Descriptive name: stops the jukebox's song.
+    virtual void stopJukeboxSong() {} // slot 29
+    // Descriptive name: whether the jukebox's song is over.
+    virtual int isJukeboxSongDone() { return 0; } // slot 30
+    // Descriptive name: ends the jukebox.
+    virtual void endJukebox() {} // slot 31
+    // Descriptive name: drops the music stream's requests and pauses the sound.
+    virtual void pauseSound() {} // slot 32
+    // Descriptive name: resumes the paused sound.
+    virtual void resumeSound() {} // slot 33
+    // Descriptive name: applies the player's sound options and starts the menu music.
+    virtual void startMenuMusic() {} // slot 34
+    // Descriptive name: stops the music and the speech.
+    virtual void stopMusicAndSpeech() {} // slot 35
+    // Descriptive name: whether the music stream has no more requests.
+    virtual int isMusicDone() { return 1; } // slot 36
+    // Descriptive name: returns the audio mode, as GetAudioMode does.
+    virtual int getAudioMode() { return 0; } // slot 37
+    // Descriptive name: sets the audio mode, and restarts the sound system if the mode needs it.
+    virtual void setAudioMode(int mode) {} // slot 38
     // Descriptive name: Returns the sound manager's preset.
     virtual int getPreset() { return 0; } // slot 39
     // Descriptive name: Sets the sound manager's preset.
     virtual void setPreset(int value) {} // slot 40
-    virtual float func_00271370() { return 0.0f; } // slot 41
-    virtual void func_00271368(float value) {} // slot 42
-    virtual float func_00271358() { return 0.0f; } // slot 43
-    virtual void func_00271350(float value) {} // slot 44
-    virtual float func_00271340() { return 0.0f; } // slot 45
-    virtual void func_00271338(float value) {} // slot 46
-    virtual float func_00271328() { return 0.0f; } // slot 47
-    virtual void func_00271320(float value) {} // slot 48
-    virtual float func_00271310() { return 0.0f; } // slot 49
-    virtual void func_00271308(float value) {} // slot 50
-    virtual float func_002712F8() { return 0.0f; } // slot 51
-    virtual void func_002712F0(float value) {} // slot 52
+    // Descriptive name: returns the master volume (volume 0, the one given to SNDmastervol).
+    virtual float getMasterVolume() { return 0.0f; } // slot 41
+    // Descriptive name: sets the master volume (volume 0, the one given to SNDmastervol).
+    virtual void setMasterVolume(float value) {} // slot 42
+    // Descriptive name: returns the music volume (volume 1, scaled by gMusicScaling).
+    virtual float getMusicVolume() { return 0.0f; } // slot 43
+    // Descriptive name: sets the music volume (volume 1, scaled by gMusicScaling).
+    virtual void setMusicVolume(float value) {} // slot 44
+    // Descriptive name: returns the announcer's volume (volume 2, scaled by gPASpchScaling).
+    virtual float getAnnouncerVolume() { return 0.0f; } // slot 45
+    // Descriptive name: sets the announcer's volume (volume 2, scaled by gPASpchScaling).
+    virtual void setAnnouncerVolume(float value) {} // slot 46
+    // Descriptive name: returns how much the announcer says.
+    virtual float getSpeechAmount() { return 0.0f; } // slot 47
+    // Descriptive name: sets how much the announcer says.
+    virtual void setSpeechAmount(float value) {} // slot 48
+    // Descriptive name: returns the characters' speech volume (volume 3, scaled by gCharSpchScaling).
+    virtual float getCharSpeechVolume() { return 0.0f; } // slot 49
+    // Descriptive name: sets the characters' speech volume (volume 3, scaled by gCharSpchScaling).
+    virtual void setCharSpeechVolume(float value) {} // slot 50
+    // Descriptive name: returns the volume of the sound effects (volume 4, scaled by gSFXScaling).
+    virtual float getSFXVolume() { return 0.0f; } // slot 51
+    // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
+    virtual void setSFXVolume(float value) {} // slot 52
     virtual int func_002712E8() { return 0; } // slot 53
     virtual void func_002712E0(int value) {} // slot 54
 };
@@ -69,17 +100,24 @@ class cFE3DSound : public cFE3DSoundBase {
 public:
     cFE3DSound(int value);
     virtual ~cFE3DSound();
-    virtual void func_002714B8(int value); // slot 1
+    // Descriptive name: says a front end line (SayFrontEndLine).
+    virtual void sayLine(int value); // slot 1
     virtual void func_002714B0(signed char value); // slot 2
     virtual void func_002714A8(int value); // slot 3
     virtual void func_002714A0(signed char value); // slot 4
-    virtual void func_00271498(); // slot 5
-    virtual void func_00271490(); // slot 6
-    virtual void func_00271488(); // slot 7
+    // Descriptive name: fades the music out over a second.
+    virtual void fadeOutMusic(); // slot 5
+    // Descriptive name: goes to the next song.
+    virtual void nextSong(); // slot 6
+    // Descriptive name: goes to the previous song.
+    virtual void prevSong(); // slot 7
     virtual void func_00271480(); // slot 8
-    virtual void func_00271478(int value); // slot 9
-    virtual void func_00271470(int value); // slot 10
-    virtual void func_00271468(); // slot 11
+    // Descriptive name: plays the menu sound with this number.
+    virtual void playSound(int value); // slot 9
+    // Descriptive name: sets whether the animations' sound events play.
+    virtual void enableScriptEvents(int value); // slot 10
+    // Descriptive name: stops the characters' speech.
+    virtual void stopSpeech(); // slot 11
     virtual void func_00271460(int value); // slot 12
     virtual void func_00271458(int value); // slot 13
     virtual void func_00271450(int value); // slot 14
@@ -95,34 +133,58 @@ public:
     virtual void func_00271400(); // slot 24
     virtual void func_002713F8(); // slot 25
     virtual void func_002713F0(); // slot 26
-    virtual void func_002713E8(); // slot 27
-    virtual void func_002713E0(int value); // slot 28
-    virtual void func_002713D8(); // slot 29
-    virtual int func_002713D0(); // slot 30
-    virtual void func_002713C8(); // slot 31
-    virtual void func_002713C0(); // slot 32
-    virtual void func_002713B8(); // slot 33
-    virtual void func_002713B0(); // slot 34
-    virtual void func_002713A8(); // slot 35
-    virtual int func_002713A0(); // slot 36
-    virtual int func_00271398(); // slot 37
-    virtual void func_00271390(int mode); // slot 38
+    // Descriptive name: starts the jukebox.
+    virtual void startJukebox(); // slot 27
+    // Descriptive name: plays a song of the jukebox.
+    virtual void playJukeboxSong(int value); // slot 28
+    // Descriptive name: stops the jukebox's song.
+    virtual void stopJukeboxSong(); // slot 29
+    // Descriptive name: whether the jukebox's song is over.
+    virtual int isJukeboxSongDone(); // slot 30
+    // Descriptive name: ends the jukebox.
+    virtual void endJukebox(); // slot 31
+    // Descriptive name: drops the music stream's requests and pauses the sound.
+    virtual void pauseSound(); // slot 32
+    // Descriptive name: resumes the paused sound.
+    virtual void resumeSound(); // slot 33
+    // Descriptive name: applies the player's sound options and starts the menu music.
+    virtual void startMenuMusic(); // slot 34
+    // Descriptive name: stops the music and the speech.
+    virtual void stopMusicAndSpeech(); // slot 35
+    // Descriptive name: whether the music stream has no more requests.
+    virtual int isMusicDone(); // slot 36
+    // Descriptive name: returns the audio mode, as GetAudioMode does.
+    virtual int getAudioMode(); // slot 37
+    // Descriptive name: sets the audio mode, and restarts the sound system if the mode needs it.
+    virtual void setAudioMode(int mode); // slot 38
     // Descriptive name: Returns the sound manager's preset.
     virtual int getPreset(); // slot 39
     // Descriptive name: Sets the sound manager's preset.
     virtual void setPreset(int value); // slot 40
-    virtual float func_00271370(); // slot 41
-    virtual void func_00271368(float value); // slot 42
-    virtual float func_00271358(); // slot 43
-    virtual void func_00271350(float value); // slot 44
-    virtual float func_00271340(); // slot 45
-    virtual void func_00271338(float value); // slot 46
-    virtual float func_00271328(); // slot 47
-    virtual void func_00271320(float value); // slot 48
-    virtual float func_00271310(); // slot 49
-    virtual void func_00271308(float value); // slot 50
-    virtual float func_002712F8(); // slot 51
-    virtual void func_002712F0(float value); // slot 52
+    // Descriptive name: returns the master volume (volume 0, the one given to SNDmastervol).
+    virtual float getMasterVolume(); // slot 41
+    // Descriptive name: sets the master volume (volume 0, the one given to SNDmastervol).
+    virtual void setMasterVolume(float value); // slot 42
+    // Descriptive name: returns the music volume (volume 1, scaled by gMusicScaling).
+    virtual float getMusicVolume(); // slot 43
+    // Descriptive name: sets the music volume (volume 1, scaled by gMusicScaling).
+    virtual void setMusicVolume(float value); // slot 44
+    // Descriptive name: returns the announcer's volume (volume 2, scaled by gPASpchScaling).
+    virtual float getAnnouncerVolume(); // slot 45
+    // Descriptive name: sets the announcer's volume (volume 2, scaled by gPASpchScaling).
+    virtual void setAnnouncerVolume(float value); // slot 46
+    // Descriptive name: returns how much the announcer says.
+    virtual float getSpeechAmount(); // slot 47
+    // Descriptive name: sets how much the announcer says.
+    virtual void setSpeechAmount(float value); // slot 48
+    // Descriptive name: returns the characters' speech volume (volume 3, scaled by gCharSpchScaling).
+    virtual float getCharSpeechVolume(); // slot 49
+    // Descriptive name: sets the characters' speech volume (volume 3, scaled by gCharSpchScaling).
+    virtual void setCharSpeechVolume(float value); // slot 50
+    // Descriptive name: returns the volume of the sound effects (volume 4, scaled by gSFXScaling).
+    virtual float getSFXVolume(); // slot 51
+    // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
+    virtual void setSFXVolume(float value); // slot 52
     virtual int func_002712E8(); // slot 53
     virtual void func_002712E0(int value); // slot 54
 

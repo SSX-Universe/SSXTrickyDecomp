@@ -16,14 +16,18 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 
-extern int D_003352B0;
-extern int D_00347E60[12];
-extern int D_00347E90[12];
-extern int D_00347EC0[12];
-extern int D_00347EF0[1][12]; // one code for each character that has one
+extern int gCheatMallora;
+// Descriptive name: The buttons of the cheat that unlocks everything.
+extern int kUnlockAllCode[12];
+// Descriptive name: The buttons of the cheat that gives full attributes.
+extern int kMaxAttribCode[12];
+// Descriptive name: The buttons of the Mallora cheat.
+extern int kMalloraCode[12];
+// Descriptive name: The buttons of each character's cheat.
+extern int kCharacterCodes[1][12]; // one code for each character that has one
 
 // The one cFE3DWidget::sendInput sends keys through.
-tFE3DUnknown74 D_00347E10(0);
+tFE3DUnknown74 gKeyMessage(0);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0026CF60", readPad__FP14tFE3DUnknown74);
@@ -58,30 +62,30 @@ void readPad(tFE3DUnknown74* record)
     }
     if (record->Unknown34 == 12) {
         int found = 0;
-        if (CheatMatchHelper(record->Unknown04, D_00347E60)) {
+        if (CheatMatchHelper(record->Unknown04, kUnlockAllCode)) {
             found = 1;
             debug_printf("Cheat:  Unlock everything\n");
-            D_003352A0 ^= 1;
-        } else if (CheatMatchHelper(record->Unknown04, D_00347E90)) {
+            gCheatUnlockAll ^= 1;
+        } else if (CheatMatchHelper(record->Unknown04, kMaxAttribCode)) {
             found = 1;
             debug_printf("Cheat:  Max attrib\n");
-            D_003352AC ^= 1;
-        } else if (CheatMatchHelper(record->Unknown04, D_00347EC0)) {
+            gCheatMaxAttrib ^= 1;
+        } else if (CheatMatchHelper(record->Unknown04, kMalloraCode)) {
             found = 1;
             debug_printf("Cheat:  Mallora\n");
-            D_003352B0 ^= 1;
+            gCheatMallora ^= 1;
         } else {
             for (int i = 0; i < 1; i++) {
-                if (CheatMatchHelper(record->Unknown04, D_00347EF0[i])) {
+                if (CheatMatchHelper(record->Unknown04, kCharacterCodes[i])) {
                     debug_printf("Cheat:  character %d\n", i);
                     found = 1;
-                    D_0032B390.func_0016A998(i);
+                    gGameData.toggleCharacterCheat(i);
                     break;
                 }
             }
         }
         if (found) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(3);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(3);
         }
     }
     record->Unknown34 = 0;
@@ -107,9 +111,9 @@ void tFE3DUnknown74::func_0026D1C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026CF60", _GLOBAL_$D$D_00347E10);
+INCLUDE_ASM("_Unknown/tu_0026CF60", _GLOBAL_$D$gKeyMessage);
 
-INCLUDE_ASM("_Unknown/tu_0026CF60", _GLOBAL_$I$D_00347E10);
+INCLUDE_ASM("_Unknown/tu_0026CF60", _GLOBAL_$I$gKeyMessage);
 
 // The compiler writes the last three: func_00265BB8, the destructor and operator delete.
 INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026D348__14tFE3DUnknown74);
@@ -119,7 +123,7 @@ INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026D358);
 INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026D378);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_00347E60[12] = { 2048, 32, 4, 64, 16, 2, 32, 16, 8, 64, 2048, 1 };
-int D_00347E90[12] = { 32, 32, 4, 32, 32, 2, 2048, 2048, 8, 2048, 2048, 1 };
-int D_00347EC0[12] = { 2048, 2048, 4, 64, 64, 2, 32, 32, 8, 16, 16, 1 };
-int D_00347EF0[1][12] = { { 2048, 2048, 4, 2048, 2048, 2, 2048, 2048, 8, 2048, 2048, 1 } };
+int kUnlockAllCode[12] = { 2048, 32, 4, 64, 16, 2, 32, 16, 8, 64, 2048, 1 };
+int kMaxAttribCode[12] = { 32, 32, 4, 32, 32, 2, 2048, 2048, 8, 2048, 2048, 1 };
+int kMalloraCode[12] = { 2048, 2048, 4, 64, 64, 2, 32, 32, 8, 16, 16, 1 };
+int kCharacterCodes[1][12] = { { 2048, 2048, 4, 2048, 2048, 2, 2048, 2048, 8, 2048, 2048, 1 } };

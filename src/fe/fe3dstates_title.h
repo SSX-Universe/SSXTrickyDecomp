@@ -15,7 +15,7 @@
 
 inline cFE3DMenu* getUnknown3C(cFE3DState* state)
 {
-    return state->Unknown3C;
+    return state->Menu;
 }
 
 // Functions of other units that the screens call.
@@ -40,55 +40,68 @@ void func_00262160(tFE3DUnknown70* manager);
 void func_002627F0(tFE3DUnknown70* manager);
 void func_00262840(tFE3DUnknown70* manager);
 void func_00262890(tFE3DUnknown70* manager);
-void func_001F9CA0(void* application, int a, int b);
+// Descriptive name: loads the file for setDVDPictures, at once or in the background.
+void loadDVDPictures(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
 extern const char D_003A8AF0[10];
 extern int D_0032DEA4;
-int func_001F9D28(void* application);
-class tAIUnknownTable;
+int finishPictureLoad(void* application);
+class cGameData;
 int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;
 class cFE3DWList;
 inline cUnknownTextTable* getTextTable()
 {
-    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50);
+    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
 }
 // Descriptive name: sets one entry of a menu's key table.
 inline void setMenuKey(cFE3DMenu* menu, int index, char value)
 {
-    menu->Unknown110[index] = value;
+    menu->Sounds[index] = value;
 }
 // Descriptive name: moves a thing's running tween to its last frame.
 inline void skipTween(cFE3DThing* thing)
 {
-    if (thing->Unknown14) {
-        thing->Unknown30 = 1;
-        if (thing->Unknown24 >= thing->Unknown28 - 1) {
-            thing->Unknown24 = thing->Unknown28 - 2;
+    if (thing->Visible) {
+        thing->TweenReversed = 1;
+        if (thing->TweenTime >= thing->TweenDuration - 1) {
+            thing->TweenTime = thing->TweenDuration - 2;
         }
     }
 }
-extern const float D_003AE520; // the scale of the menu text
+extern const float kMenuTextScale; // the scale of the menu text
 
 // The texts of the DVD content screen's entries (12 bytes each).
 struct tFE3DStateDVDText {
-    /* 0x0 */ const char* Unknown0;
-    /* 0x4 */ const char* Unknown4;
-    /* 0x8 */ const char* Unknown8;
+    // Descriptive name: The title of the song.
+    /* 0x0 */ const char* Title;
+    // Descriptive name: The artist of the song.
+    /* 0x4 */ const char* Artist;
+    // Descriptive name: The length of the song, as text.
+    /* 0x8 */ const char* Length;
 };
-extern tFE3DStateDVDText D_003480C8[];
-extern const char* D_00348098[]; // the texts of the riders' entries, or 0
+// Descriptive name: The title, artist and length of each song on the DVD content screen.
+extern tFE3DStateDVDText kDVDSongs[];
+// Descriptive name: The full name of each rider on the DVD content screen.
+extern const char* kDVDRiderNames[]; // the texts of the riders' entries, or 0
 // Descriptive name: The line spacing of the front end's lists.
 extern float kFrontEndListSpacing; // the line spacing of the lists
-extern const int D_003AE51C; // a duration in frames
-extern const float D_003AE524; // the scale of the title
-extern float D_003481C4;
-extern float D_003481C8;
-extern float D_003481CC;
-extern const char* D_00348038[]; // their real names, or 0
-extern unsigned short D_00337E48[]; // a tilde: what a question starts with
-extern const char* D_00348068[]; // the riders' names on the DVD content screen
+extern const int kFrontEndTweenFrames; // a duration in frames
+// Descriptive name: The scale of a screen title's text.
+extern const float kTitleTextScale; // the scale of the title
+// Descriptive name: The scale of the songs' text on the DVD content screen.
+extern float kDVDSongTextScale;
+// Descriptive name: The scale of the riders' text on the DVD content screen.
+extern float kDVDRiderTextScale;
+// Descriptive name: The scale of the demos' text on the DVD content screen.
+extern float kDVDDemoTextScale;
+// Descriptive name: The actor of each rider, as the headings of the DVD content show it.
+extern const char* kDVDActorCreditNames[]; // their real names, or 0
+// Descriptive name: The character that starts a heading in the scrolling text.
+extern unsigned short kHeadingMark[]; // a tilde: what a question starts with
+// Descriptive name: The actor of each rider on the DVD content screen.
+extern const char* kDVDActorNames[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
 class cFE3DStateTitle : public cFE3DState {
@@ -159,11 +172,15 @@ public:
     void onKeyC(cFE3DWidget* widget);
     // Descriptive name: Called when the player presses key 0x61 on a menu entry.
     void onKeyA(cFE3DWidget* widget);
-    void func_00296870(int id);
-    void func_00297178();
-    void func_00297FA0();
+    // Descriptive name: fills the list with what the DVD tells about one rider.
+    void createRiderExtras(int id);
+    // Descriptive name: makes the jukebox: two columns of tracks, and the title and artist of the one that plays.
+    void createJukebox();
+    // Descriptive name: makes the list of the riders that the DVD tells about.
+    void createRiderList();
     void func_00298368();
-    void func_00299338(cFE3DWidget* widget);
+    // Descriptive name: plays the jukebox song of an entry, and shows its title and artist.
+    void playSong(cFE3DWidget* widget);
     void func_002994C8(int id);
     void func_002995A8(const char* text);
     void func_00299688();

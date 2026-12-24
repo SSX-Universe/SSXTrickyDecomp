@@ -32,10 +32,12 @@ public:
     ~cVideoStream();
     void Init();
     void DecompressStreamChunk(unsigned char* data);
-    void func_001FF988(); // frees what Init allocated
+    // Descriptive name: frees the shape that holds the current frame.
+    void freeFrameShape(); // frees what Init allocated
     void OpenFile(const char* path, int loop, int framesPerSecond);
     void Stop();
-    void func_001FFA38(); // stops the movie and makes the stream anew
+    // Descriptive name: stops the film and makes the stream anew.
+    void recreateStream(); // stops the movie and makes the stream anew
     void Update();
     void UploadShape();
     SHAPE* AllocStreamShape(int width, int height, int format);
@@ -88,14 +90,16 @@ public:
     // Descriptive name: Releases a video stream.
     int releaseStream(int slot);
     // The same, but makes the slot's stream anew (unnamed).
-    int func_002000F0(int slot);
-    // func_002000F0 for every slot (unnamed).
+    // Descriptive name: releases a video stream, and makes it anew when nothing else holds it.
+    int resetStream(int slot);
+    // resetStream for every slot (unnamed).
     // Descriptive name: Releases all video streams.
     void resetAll();
     // The texture of a slot's movie, or -1 when the slot is not in use.
     int GetGsMemoryHandle(int slot);
     // The material block a slot's movie is drawn with (unnamed; 0 when the slot is not in use).
-    int func_002001C8(int slot);
+    // Descriptive name: returns the material block that a stream's film is drawn with.
+    int getMaterial(int slot);
     // Whether a slot's movie is over (unnamed).
     // Descriptive name: Returns the status of a video stream.
     int getStreamStatus(int slot);

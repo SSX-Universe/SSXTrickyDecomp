@@ -73,7 +73,7 @@ struct tPS2INode {
         tParticleInstanceRef* ParticleModels;
     };
 
-    // Descriptive name: inlined in retail's func_00260458; written in place, that function drops from a match to 91.0%.
+    // Descriptive name: inlined in retail's clipGroups; written in place, that function drops from a match to 91.0%.
     bool isEmpty() const
     {
         return !NumPatchesInside && !NumModelsInside && !NumModelsAndGemsInside && !NumSplinesInside && !NumLightsInside &&
@@ -93,7 +93,7 @@ struct tPS2TGroup {
     /* 0x2C */ short NumLightsCrossing;
     /* 0x2E */ short NumParticleInstances;
     /* 0x30 */ char Unknown30[2];
-    /* 0x32 */ short NodesWhollyInView; // a bit for each node, set by func_00260458 (descriptive name)
+    /* 0x32 */ short NodesWhollyInView; // a bit for each node, set by clipGroups (descriptive name)
     /* 0x34 */ short NumElements;
     /* 0x36 */ short NodesInView; // the same, with the nodes partly in view (descriptive name)
     /* 0x38 */ union {

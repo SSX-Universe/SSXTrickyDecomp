@@ -52,7 +52,7 @@ class tSequenceAnim;
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
 class cBoarder;
-class tAIUnknownEntry;
+class tRosterEntry;
 #include "replay/replay.h"
 
 class cBxCamera; // camera/bxcamera.h
@@ -70,16 +70,18 @@ class cBoarderHandler;
 void resetHandlerEffects(cBoarderHandler* object);
 // Descriptive name: the camera of a view, 0 if there is no such view.
 cBxCamera* getCamera(int id);
-void func_00180B58(cGame* game);
+// Descriptive name: starts the race again: views, replay, lesson, riders.
+void restartRace(cGame* game);
 
 // Unnamed globals the AI code reads.
 void debug_printf(const char* format, ...); // the game's own printf
-extern tRaceLoadList D_0032EDC0;
+// Descriptive name: What a race has to load: animations, sounds and views.
+extern tRaceLoadList gRaceLoadList;
 extern int D_0032E5EC;
 // A record of the table at 0x332F28 (0x1C bytes).
-class tAIUnknownRecord {
+class tVenueRecord {
 public:
-    /* 0x00 */ int Unknown00; // the id cAIUnknown64 finds the model by
+    /* 0x00 */ int Unknown00; // the id cModelNameList finds the model by
     /* 0x04 */ const char* Unknown04; // the name the venue screen shows
     /* 0x08 */ const char* Unknown08;
     /* 0x0C */ int Unknown0C;
@@ -88,7 +90,7 @@ public:
     /* 0x18 */ int Unknown18;
 };
 // Descriptive name: One record per venue, indexed by tVenue.
-extern tAIUnknownRecord gVenueRecords[];
+extern tVenueRecord gVenueRecords[];
 
 #include "ai/aimanager.h"
 

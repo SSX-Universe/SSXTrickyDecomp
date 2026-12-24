@@ -14,15 +14,16 @@ const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f
 
 // The coefficients of the arc sine's polynomial, for fASin and fATan (SSX 3 has the same values). They are in small data:
 // retail reads them relative to $gp, which the game's -G0 only does for a variable placed there.
-float D_003BB900[4] __attribute__((section(".sdata"))) = { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
+// Descriptive name: The coefficients of the arc tangent's polynomial.
+float kArcTanCoefficients[4] __attribute__((section(".sdata"))) = { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250428__C5tPose);
+INCLUDE_ASM("_Unknown/tu_00250428", toMatrix__C5tPose);
 #ifdef SKIP_ASM
 // The rotation as a matrix, moved to the position. It uses g++'s named return value (`return m` in the header): retail
 // fills the returned matrix in place. A local returned by value is copied, and the sixteen-element constructor orders
 // the code differently (33.7%).
-t4Matrix tPose::func_00250428() const return m
+t4Matrix tPose::toMatrix() const return m
 {
     float x2 = Q.X + Q.X;
     float y2 = Q.Y + Q.Y;
@@ -145,11 +146,11 @@ void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250A48__FRC5tquatT0f);
+INCLUDE_ASM("_Unknown/tu_00250428", slerp__FRC5tquatT0f);
 #ifdef SKIP_ASM
 // Spherical interpolation from one quaternion (t = 0) to another (t = 1) along the shorter arc; nearly parallel ones
 // fall back to a linear blend. SSX 3's tquat::slerp.
-tquat func_00250A48(const tquat& from, const tquat& to, float t)
+tquat slerp(const tquat& from, const tquat& to, float t)
 {
     float dot = from.X * to.X + from.Y * to.Y + from.Z * to.Z
         + from.W * to.W;
@@ -320,27 +321,27 @@ INCLUDE_ASM("_Unknown/tu_00250428", fASin__Q22EA4Mathf);
 float EA::Math::fASin(float x)
 {
     if (x < -0.70710677f) {
-        float c0 = D_003BB900[0];
-        float c1 = D_003BB900[1];
-        float c2 = D_003BB900[2];
-        float c3 = D_003BB900[3];
+        float c0 = kArcTanCoefficients[0];
+        float c1 = kArcTanCoefficients[1];
+        float c2 = kArcTanCoefficients[2];
+        float c3 = kArcTanCoefficients[3];
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 0.70710677f) {
-        float c0 = D_003BB900[0];
-        float c1 = D_003BB900[1];
-        float c2 = D_003BB900[2];
-        float c3 = D_003BB900[3];
+        float c0 = kArcTanCoefficients[0];
+        float c1 = kArcTanCoefficients[1];
+        float c2 = kArcTanCoefficients[2];
+        float c3 = kArcTanCoefficients[3];
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = D_003BB900[0];
-    float c1 = D_003BB900[1];
-    float c2 = D_003BB900[2];
-    float c3 = D_003BB900[3];
+    float c0 = kArcTanCoefficients[0];
+    float c1 = kArcTanCoefficients[1];
+    float c2 = kArcTanCoefficients[2];
+    float c3 = kArcTanCoefficients[3];
     float t = x * x;
     return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
 }
@@ -353,27 +354,27 @@ INCLUDE_ASM("_Unknown/tu_00250428", fATan__Q22EA4Mathf);
 float EA::Math::fATan(float x)
 {
     if (x < -1.0f) {
-        float c0 = D_003BB900[0];
-        float c1 = D_003BB900[1];
-        float c2 = D_003BB900[2];
-        float c3 = D_003BB900[3];
+        float c0 = kArcTanCoefficients[0];
+        float c1 = kArcTanCoefficients[1];
+        float c2 = kArcTanCoefficients[2];
+        float c3 = kArcTanCoefficients[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 1.0f) {
-        float c0 = D_003BB900[0];
-        float c1 = D_003BB900[1];
-        float c2 = D_003BB900[2];
-        float c3 = D_003BB900[3];
+        float c0 = kArcTanCoefficients[0];
+        float c1 = kArcTanCoefficients[1];
+        float c2 = kArcTanCoefficients[2];
+        float c3 = kArcTanCoefficients[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = D_003BB900[0];
-    float c1 = D_003BB900[1];
-    float c2 = D_003BB900[2];
-    float c3 = D_003BB900[3];
+    float c0 = kArcTanCoefficients[0];
+    float c1 = kArcTanCoefficients[1];
+    float c2 = kArcTanCoefficients[2];
+    float c3 = kArcTanCoefficients[3];
     float x2 = x * x;
     float t = x2 / (x2 + 1.0f);
     float root = fSqrt(t);

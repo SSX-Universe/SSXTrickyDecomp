@@ -39,10 +39,13 @@ void func_0019E840(int index, tVec4F* colour);
 // Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
 void loadTrickDefs();
 
-extern const float D_003AE520; // the scale of a menu entry's text
-extern const float D_003AE538;
-extern const float D_003AE540;
-extern int D_00348020; // the frames of the trick book's tweens
+extern const float kMenuTextScale; // the scale of a menu entry's text
+// Descriptive name: The x of the text with the board's type.
+extern const float kBoardTypeLeft;
+// Descriptive name: The scale of the text with the board's type.
+extern const float kBoardTypeTextScale;
+// Descriptive name: How many frames the trick book's tweens take.
+extern int kTrickBookTweenFrames; // the frames of the trick book's tweens
 extern float D_00348024;
 
 // Descriptive name: the keys of the trick book's two menus. Retail reads the menu once for the three stores; this order
@@ -79,12 +82,14 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_00278840(cListNode* cursor);
-    void func_00276D78();
+    // Descriptive name: shows the stats of the character under the cursor.
+    void showStats(cListNode* cursor);
+    // Descriptive name: enables the characters that the player has unlocked.
+    void updateLocks();
 
     /* 0x54 */ char Unknown54[0x30]; // unknown
     // Descriptive name: The rider's record for each character.
-    /* 0x84 */ const tAIUnknown331EA8* RiderRecords[12]; // the rider's table entry for each character
+    /* 0x84 */ const tRiderRecord* RiderRecords[12]; // the rider's table entry for each character
     /* 0xB4 */ int UnknownB4[4];     // set by the constructor
     // Descriptive name: Counts down the frames until the two sets of widgets swap.
     /* 0xC4 */ int SwapCountdown; // counts down each frame; at 0 the two sets of widgets below swap
@@ -181,7 +186,8 @@ public:
 
     int func_0028E358() { return UnknownF4; }
     void func_0027A288(int index);
-    void func_0027A4A8(int count);
+    // Descriptive name: shows how many tricks of a page are done.
+    void showPageTotal(int count);
 
     /* 0x54 */ int Unknown54;
     /* 0x58 */ int Unknown58;
@@ -223,12 +229,16 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0027E918();
+    // Descriptive name: makes the background, the portrait and the pages of the profile.
+    void createPages();
     void func_0027F600();
-    void func_00282D30();
-    void func_00284C70();
+    // Descriptive name: makes the page with the best times and scores on each track, and the ranks.
+    void createRecordsPage();
+    // Descriptive name: makes the page with the rider's biography.
+    void createBiographyPage();
     void func_00284F60();
-    void func_00285230();
+    // Descriptive name: makes the page with the rider's bests and his favourite track.
+    void createBestsPage();
 
     /* 0x54 */ int Unknown54;
     // Descriptive name: The texts of the best times, by track.
@@ -271,7 +281,8 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0028D668(cFE3DWidget* widget);
+    // Descriptive name: puts a board on the character and shows the stats with it.
+    void showBoard(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
     /* 0x58 */ int Unknown58[4]; // the string id of each stat's name
@@ -298,7 +309,8 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0028DE90(cFE3DWidget* widget);
+    // Descriptive name: shows the text for an outfit, or how to get it.
+    void showBodyText(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
 };
@@ -306,10 +318,12 @@ public:
 // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
 // first is the scene's object or the game data record).
 void func_002622C8(void* object);
-int func_001F9D28(void* application);
+int finishPictureLoad(void* application);
 
-// The text of func_00285230's lines, one row each.
-extern unsigned short D_003D3098[20][20];
-extern char D_003D33B8[0x100];
+// The text of createBestsPage's lines, one row each.
+// Descriptive name: The numbers of the rider profile's lines as text.
+extern unsigned short gProfileLineTexts[20][20];
+// Descriptive name: The favourite venue of the rider profile as text.
+extern char gProfileVenueText[0x100];
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */

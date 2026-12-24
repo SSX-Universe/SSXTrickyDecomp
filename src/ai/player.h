@@ -29,17 +29,17 @@ public:
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float amount);
-    cInput* getInput() { return Unknown870; }
+    cInput* getInput() { return Input; }
     virtual void func_00122D90(int value)
     {
         if (Unknown87C) {
-            Unknown87C->func_00193370(value);
+            Unknown87C->begin(value);
         }
     }
     virtual void func_00122D88(float value)
     {
         if (Unknown87C) {
-            cUnknown193A78* slot = Unknown87C->Unknown04;
+            cHighlight* slot = Unknown87C->Current;
             if (slot && value != 0.0f) {
                 slot->Unknown0C = value;
             }
@@ -48,7 +48,7 @@ public:
     virtual void func_00122D80(float value)
     {
         if (Unknown87C) {
-            cUnknown193A78* slot = Unknown87C->Unknown04;
+            cHighlight* slot = Unknown87C->Current;
             if (slot && value != 0.0f) {
                 slot->Unknown10 = value;
             }
@@ -57,27 +57,27 @@ public:
     virtual void func_00122D70()
     {
         if (Unknown87C) {
-            Unknown87C->func_00193448();
+            Unknown87C->end();
         }
     }
     virtual void func_00122D68()
     {
         if (Unknown87C) {
-            Unknown87C->func_001932E8();
+            Unknown87C->reset();
         }
     }
     bool func_00153558(int index)
     {
         if (Unknown87C) {
-            cUnknown193A78* slot = Unknown87C->Unknown08[index];
-            return slot && slot->Unknown00;
+            cHighlight* slot = Unknown87C->Highlights[index];
+            return slot && slot->Frame;
         }
         return false;
     }
-    cUnknown193A78* func_00153538(int index)
+    cHighlight* func_00153538(int index)
     {
         if (Unknown87C) {
-            return Unknown87C->Unknown08[index];
+            return Unknown87C->Highlights[index];
         }
         return 0;
     }
@@ -90,10 +90,11 @@ public:
     // Descriptive name: speeds the player up a little by how far behind the rider he is tied to he is.
     void updateSpeedScale();
 
-    /* 0x870 */ cInput* Unknown870;
-    /* 0x874 */ cUnknown150A70* Unknown874;
+    /* 0x870 */ cInput* Input;
+    // Descriptive name: The pad rumble of the player, allocated as "Vibration".
+    /* 0x874 */ cPadRumble* Vibration;
     /* 0x878 */ cReplayCache* ReplayCache; // SSX 3 name
-    /* 0x87C */ cUnknown193118* Unknown87C;
+    /* 0x87C */ cHighlightRecorder* Unknown87C;
 };
 
 #endif /* AI_PLAYER_H */

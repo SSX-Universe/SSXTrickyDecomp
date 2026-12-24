@@ -26,11 +26,11 @@ class cGridMesh;
 struct tBxVertex;
 struct tParticleEmitter;
 struct tCharModel;
-class cAIUnknown79C;
+class cBoarderModel;
 struct tSnowBoxData;
 struct tARGB;
 struct tMdfBlendedMatrix;
-class cUnknown205018;
+class cBoarderModelPart;
 struct tInstanceRecord;
 struct tModelRecord;
 struct tMeshQuadRecord;
@@ -57,7 +57,7 @@ enum eGMTexLockType {
     GM_TEXTYPE_VRAM = 4,
 };
 
-// What func_001E2948 reads a quad's packed corners through (unnamed).
+// What GetMeshQuad reads a quad's packed corners through (unnamed).
 struct tMeshQuadContext {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Material; // its index in the model's material block
@@ -268,9 +268,9 @@ public:
     virtual void SetTVDisplayFormat(GMDisplayFormat format) = 0;
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format) = 0;
     virtual const tTVDisplayFormat& GetTVDisplayFormat() = 0;
-    virtual void func_001E1088(int value) = 0;
-    virtual void func_001E1090() = 0;
-    virtual void func_001E10B0() = 0;
+    virtual void InitTextures(int value) = 0;
+    virtual void UploadTextures() = 0;
+    virtual void PurgeTextures() = 0;
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType) = 0;
     virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height, unsigned int
                            mipLevels, int texelFormat, int clutFormat, const char* clut, eGMTexLockType lockType) =
@@ -322,19 +322,19 @@ public:
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset) = 0;
-    virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
+    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
     virtual void SetShinyBoarder(bool) {}
-    virtual void func_001E9068() = 0;
-    virtual void func_001E9038() = 0;
-    virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool
+    virtual void clearPatches() = 0;
+    virtual void drawPatches() = 0;
+    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool
                                flag) = 0;
     virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
-    virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices) = 0;
-    virtual void func_001EA2E8(cUnknown205018* part, float* weights) {}
-    virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+    virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
+    virtual void func_001EA2E8(cBoarderModelPart* part, float* weights) {}
+    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2) = 0;
-    virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour) = 0;
+    virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour) = 0;
     virtual void func_001EA2E0() {}
     virtual void* getCurrentFrameCount() { return 0; }
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
