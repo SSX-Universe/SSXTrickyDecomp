@@ -231,3 +231,4 @@ path/basepath
 render/ps2bezierman
 visualfx/snowfall
 render/lightman
+main/memcard

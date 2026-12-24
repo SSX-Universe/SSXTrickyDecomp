@@ -379,6 +379,13 @@ intersect/aifwddiff =__ti8cBxCache 0x003BBC58
 intersect/riderspheretree =__ti11cGameModule 0x003BBB58
 intersect/riderspheretree =__ti11cLoadModule 0x003BBB60
 intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
+main/memcard .bss 0x003D0E20
+main/memcard =__ti10cErrorMenu 0x0040AC88
+main/memcard =__ti11cGameModule 0x003BBB58
+main/memcard =__ti11cLoadModule 0x003BBB60
+main/memcard =__ti14cCourseResolve 0x0040ADA8
+main/memcard =__ti17cMCOverlayManager 0x003BBC30
+main/memcard =__ti18SphereTreeBufCache 0x003BBB48
 object/keyframeanim =__ti10cAnimFrame 0x0040BA68
 object/keyframeanim =__ti13cCamAnimFrame 0x0040BA38
 object/keyframeanim =__ti14cMeshAnimFrame 0x0040BA48
