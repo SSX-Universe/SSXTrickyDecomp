@@ -21,8 +21,8 @@ cSnowFallMan::cSnowFallMan(int bucket) : cBxObjNode(bucket)
     Density = 0.5f;
     Alpha = 0.1875f;
     CellSize = 350.0f;
-    Unknown4BC = 2.0f;
-    Unknown4C0 = 3.0f;
+    RangeFirst = 2.0f;
+    RangeSecond = 3.0f;
     initCells();
 }
 #endif
@@ -33,10 +33,10 @@ void cSnowFallMan::initCells()
 {
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
     tSnowBoxData* cell = &Cells[0][0][0];
-    for (int i = 0; i < 8; i++, cell++) {
+    for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
         cell->Count = count;
-        cell->Unknown04 = Unknown4BC + Unknown4BC - Unknown4C0;
-        cell->Unknown08 = Unknown4C0 - Unknown4BC;
+        cell->Unknown04 = RangeFirst + RangeFirst - RangeSecond;
+        cell->Unknown08 = RangeSecond - RangeFirst;
         cell->Seed.Vector.X = frand(1.0f, 2.0f);
         cell->Seed.Vector.Z = frand(1.0f, 2.0f);
         cell->Seed.Vector.W = frand(1.0f, 2.0f);
@@ -66,7 +66,7 @@ void cSnowFallMan::setDensity(float density)
     Density = density;
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
     tSnowBoxData* cell = &Cells[0][0][0];
-    for (int i = 0; i < 8; i++, cell++) {
+    for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
         cell->Count = count;
     }
 }
@@ -78,7 +78,7 @@ void cSnowFallMan::setCellSize(float size)
 {
     CellSize = size;
     tSnowBoxData* cell = &Cells[0][0][0];
-    for (int i = 0; i < 8; i++, cell++) {
+    for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
         cell->AxisX = t4Vector(CellSize, 0.0f, 0.0f, 0.0f);
         cell->AxisY = t4Vector(0.0f, CellSize, 0.0f, 0.0f);
         cell->AxisZ = t4Vector(0.0f, 0.0f, CellSize, 0.0f);
@@ -91,12 +91,12 @@ INCLUDE_ASM("visualfx/snowfall", setRange__12cSnowFallManff);
 #ifdef SKIP_ASM
 void cSnowFallMan::setRange(float first, float second)
 {
-    Unknown4BC = first;
-    Unknown4C0 = second;
+    RangeFirst = first;
+    RangeSecond = second;
     tSnowBoxData* cell = &Cells[0][0][0];
-    for (int i = 0; i < 8; i++, cell++) {
-        cell->Unknown04 = Unknown4BC + Unknown4BC - Unknown4C0;
-        cell->Unknown08 = Unknown4C0 - Unknown4BC;
+    for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
+        cell->Unknown04 = RangeFirst + RangeFirst - RangeSecond;
+        cell->Unknown08 = RangeSecond - RangeFirst;
     }
 }
 #endif
@@ -243,7 +243,7 @@ void cSnowFallMan::render()
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
     graphics->SetBlendMode(GM_BLEND_ADD);
-    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[19], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_STR2], 0);
     t4Vector centre = Offset + CellSize * t4Vector(x, y, z, 0.0f);
     drawBoxes(centre, x, y, z, 0, 0);
     graphics->SetBlendMode(GM_BLEND_ALPHA);

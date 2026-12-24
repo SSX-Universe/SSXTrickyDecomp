@@ -87,10 +87,10 @@ void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int a
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_0023D420);
+INCLUDE_ASM("bx/blockman", MemPool_Free);
 #ifdef SKIP_ASM
 // Puts a block back on the free list of its group.
-void func_0023D420(tMemPool* pool, void* data)
+void MemPool_Free(tMemPool* pool, void* data)
 {
     tMemBlock* block = static_cast<tMemBlock*>(data) - 1;
     tBlockGroup* group = &static_cast<cBlockMan*>(pool)->Groups[block->Group];

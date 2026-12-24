@@ -28,7 +28,7 @@ public:
     // Descriptive name: Stores the screen that follows.
     void setNextScreen(cFE3DState* screen) { NextScreen = screen; }
     // Descriptive name: Shows the video's next picture.
-    virtual void showPicture() { Player->unknownSlot3(-1); }
+    virtual void showPicture() { Player->showNextPicture(-1); }
 
     // Descriptive name: The video's file.
     /* 0x54 */ char FileName[256];

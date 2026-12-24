@@ -1,7 +1,7 @@
 #ifndef MATH_VECTOR2_H
 #define MATH_VECTOR2_H
 
-// EA's two-float vector (SSX 3's t2Vector; the PSP names). Only what decompiled code uses is declared.
+// EA's two-float vector (SSX 3's name). Only what decompiled code uses is declared.
 struct t2Vector {
     t2Vector() {}
     t2Vector(float ix, float iy)
@@ -23,7 +23,7 @@ struct t2Vector {
 
     float& x() { return Vector.X; }
     float& y() { return Vector.Y; }
-    // As t4Vector's in vector.h. In line in cVisualAnger::render.
+    // As t4Vector's in vector.h.
     float& operator[](int index) { return Array.M[index]; }
 
     union {

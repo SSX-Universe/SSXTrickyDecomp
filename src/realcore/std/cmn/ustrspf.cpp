@@ -56,7 +56,7 @@ unsigned short* format_double(unsigned short* end, double value, int decimals)
     int i = 0;
     int used = 0;
     char* digits = libc__fcvt(value, decimals, &point, &sign);
-    int length = func_002FD260(digits);
+    int length = libc__strlen(digits);
     int total = point + decimals;
     for (; i != total + 1; i++) {
         if (i == decimals) {

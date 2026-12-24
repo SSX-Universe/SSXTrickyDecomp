@@ -1309,7 +1309,7 @@ tMIR cStringMenuItem::input()
         }
         break;
     case kMenuKeyRight: {
-        int length = func_002FD260(Text);
+        int length = libc__strlen(Text);
         if (Cursor < length - 1) {
             Cursor++;
         } else if (length < Size - 1) {
@@ -1329,7 +1329,7 @@ tMIR cStringMenuItem::input()
         Menu->onChange(this);
         break;
     case 'a': { // square
-        int length = func_002FD260(Text);
+        int length = libc__strlen(Text);
         if (length < Size - 1) {
             Text[length + 1] = 0;
             while (Cursor < length--) {

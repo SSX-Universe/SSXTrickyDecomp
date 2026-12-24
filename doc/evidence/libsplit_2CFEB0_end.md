@@ -736,7 +736,7 @@ EA SND names: the rule is an EA-game symbol AND the same job. The SND names belo
 - 2FCE78 strchr (bsim)
 - 2FD008 strcmp (bsim)  [Tricky now: libc__strcmp]
 - 2FD14C strcpy (bsim)  [Tricky now: libc__strcpy_newlib_]
-- 2FD260 strlen (bsim)  [Tricky now: func_002FD260__FPCc]
+- 2FD260 strlen (bsim)  [Tricky now: libc__strlen__FPCc]
 - 2FD478 strncmp (bsim)  [Tricky now: libc__strncmp]
 - 2FD630 strncpy (bsim)  [Tricky now: libc__newlib_memset_]
 - 2FD7F0 strstr (bsim)
