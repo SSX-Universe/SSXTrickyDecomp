@@ -27,7 +27,7 @@ int sceFsReset();
 int sceMcInit();
 int scePadInit(int mode);
 void* EndOfHeap();
-int MEM_initadr(void* start, int size); // gives the library its heap
+int MEM_initadr(void* memory, int size); // gives the library its heap
 }
 
 // Descriptive name: fills the unused space before the heap and below the stack with a marker.
@@ -42,7 +42,7 @@ cExecutionMan* bxInitExecution();
 // The interrupt handler that calls the function it was installed with, with the FPU registers saved.
 int callWithFpuSaved(int cause, void* function, void* addr);
 
-// The PS2 execution manager. It runs a timer thread, signalled from an interrupt handler on every vblank.  Size 0x4030.
+// The PS2 execution manager. It runs a timer thread, signalled from an interrupt handler on every vblank. Size 0x4030.
 class cPS2ExecutionMan : public cExecutionMan {
 public:
     virtual ~cPS2ExecutionMan();

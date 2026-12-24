@@ -31,7 +31,7 @@ cBxObjNode::cBxObjNode(const int bucket)
 
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cBxObjNode::cBxObjNode(const int bucket, cBxReplayFrame* data)
+cBxObjNode::cBxObjNode(const int bucket, cBxReplayFrame* frame)
 {
     gBucketMan.add(this, bucket);
 }
@@ -55,9 +55,9 @@ cBxTypeObjNode::cBxTypeObjNode(const int bucket, const int type) : cBxObjNode(bu
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cBxTypeObjNode::cBxTypeObjNode(const int bucket, cBxReplayFrame* data) : cBxObjNode(bucket, data)
+cBxTypeObjNode::cBxTypeObjNode(const int bucket, cBxReplayFrame* frame) : cBxObjNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cBxTypeObjNodeState*>(this)), sizeof(cBxTypeObjNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cBxTypeObjNodeState*>(this)), sizeof(cBxTypeObjNodeState));
 }
 #endif
 
@@ -80,9 +80,9 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNod
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxSortObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
+cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* frame) : cBxTypeObjNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cBxSortObjNodeState*>(this)), sizeof(cBxSortObjNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cBxSortObjNodeState*>(this)), sizeof(cBxSortObjNodeState));
 }
 #endif
 
@@ -105,24 +105,24 @@ void* func_0017D1D0(void* node)
 
 INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__14cBxTypeObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
+void cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cBxTypeObjNodeState* state = this;
     state->StateSize = sizeof(cBxTypeObjNodeState);
     state->StateMarker = kStateMarker_BxTypeObjNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cBxTypeObjNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cBxTypeObjNodeState));
 }
 #endif
 
 INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__14cBxSortObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
+void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxTypeObjNode::writeToReplayFrame(data);
+    cBxTypeObjNode::writeToReplayFrame(frame);
     cBxSortObjNodeState* state = this;
     state->StateSize = sizeof(cBxSortObjNodeState);
     state->StateMarker = kStateMarker_BxSortObjNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cBxSortObjNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cBxSortObjNodeState));
 }
 #endif
 
@@ -162,16 +162,16 @@ void cBucketMan::init(int numBuckets)
     Buckets = new ("Buckets", 0) tBucketHeader[numBuckets];
     NumBuckets = numBuckets;
     for (int i = 0; i < NumBuckets; i++) {
-        tBucketHeader* b = &Buckets[i];
-        b->Head.Next = &b->Tail;
-        b->Head.Prev = 0;
-        b->Tail.Next = 0;
-        b->Tail.Prev = &b->Head;
-        b->AddHead.Next = &b->AddTail;
-        b->AddHead.Prev = 0;
-        b->AddTail.Next = 0;
-        b->AddTail.Prev = &b->AddHead;
-        b->Flags = 0;
+        tBucketHeader* bucket = &Buckets[i];
+        bucket->Head.Next = &bucket->Tail;
+        bucket->Head.Prev = 0;
+        bucket->Tail.Next = 0;
+        bucket->Tail.Prev = &bucket->Head;
+        bucket->AddHead.Next = &bucket->AddTail;
+        bucket->AddHead.Prev = 0;
+        bucket->AddTail.Next = 0;
+        bucket->AddTail.Prev = &bucket->AddHead;
+        bucket->Flags = 0;
     }
 }
 #endif
@@ -218,10 +218,12 @@ void cBucketMan::mergeBucket(int bucket)
         cBxObjNode* waiting = addnext(node, bucket);
         node->Prev->Next = node->Next;
         node->Next->Prev = node->Prev;
+        // From the end back to the first node that it belongs behind.
         cBxObjNode* other;
         for (other = last(bucket); other != 0; other = prev(other, bucket)) {
             if (node->compare(other)) {
                 if (node->equal(other)) {
+                    // Takes the other's place.
                     node->Next = other->Next;
                     other->Next->Prev = node;
                     node->Prev = other->Prev;
@@ -230,6 +232,7 @@ void cBucketMan::mergeBucket(int bucket)
                     other->Prev = 0;
                     delete other;
                 } else {
+                    // Goes behind it.
                     node->Next = other->Next;
                     other->Next->Prev = node;
                     node->Prev = other;
@@ -238,6 +241,7 @@ void cBucketMan::mergeBucket(int bucket)
                 break;
             }
         }
+        // It belongs before all of them.
         if (other == 0) {
             node->Next = Buckets[bucket].Head.Next;
             Buckets[bucket].Head.Next->Prev = node;
@@ -417,7 +421,7 @@ void cBucketMan::limitBucket(int bucket, int limit)
             numNodes++;
             unsigned int id = node->getSectionId();
             unsigned int lowestId = lowest->getSectionId();
-            if (!(lowestId < id)) {
+            if (id <= lowestId) {
                 lowest = node;
             }
         }

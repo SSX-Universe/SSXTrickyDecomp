@@ -81,7 +81,7 @@ void cBigFile::reset()
 
 INCLUDE_ASM("bx/asyncbigfile", open__8cBigFilePCci);
 #ifdef SKIP_ASM
-// Mounts the archive if it exists, with the file library's memory memFlags set for the call.
+// Mounts the archive if it exists, with the file library's memory flags set for the call.
 bool cBigFile::open(const char* path, int memFlags)
 {
     libc__strcpy_newlib_(Name, path);

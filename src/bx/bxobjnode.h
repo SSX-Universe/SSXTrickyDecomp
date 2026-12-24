@@ -102,7 +102,7 @@ public:
         Prev = 0;
     }
     cBxObjNode(const int bucket);
-    cBxObjNode(const int bucket, cBxReplayFrame* data);
+    cBxObjNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cBxObjNode();
     virtual void update() {}
     virtual void render() {}
@@ -111,8 +111,8 @@ public:
     virtual bool equal(cBxObjNode* node) const { return false; }
     virtual unsigned int getSortIndex() const { return 0; }
     virtual unsigned int getSectionId() { return 0; }
-    virtual void writeToReplayFrame(cBxReplayFrame* data) {}
-    virtual void readFromReplayFrame(cBxReplayFrame* data) {}
+    virtual void writeToReplayFrame(cBxReplayFrame* frame) {}
+    virtual void readFromReplayFrame(cBxReplayFrame* frame) {}
 
     /* 0x00 */ cBxObjNode* Next;
     /* 0x04 */ cBxObjNode* Prev;
@@ -190,11 +190,11 @@ class cBxTypeObjNode : public cBxObjNode, public cBxTypeObjNodeState {
 public:
     cBxTypeObjNode() {}
     cBxTypeObjNode(const int bucket, const int type);
-    cBxTypeObjNode(const int bucket, cBxReplayFrame* data);
+    cBxTypeObjNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cBxTypeObjNode() {}
     virtual void update() {}
     virtual void render() {}
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual int shouldRebound() { return ObjNodeType != 0; }
     virtual int getInstance() { return 0; } // the tInstanceRecord* that it moves, if any
 
@@ -207,7 +207,7 @@ public:
 class cBxSortObjNode : public cBxTypeObjNode, public cBxSortObjNodeState {
 public:
     cBxSortObjNode(const int bucket, const int type);
-    cBxSortObjNode(const int bucket, cBxReplayFrame* data);
+    cBxSortObjNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cBxSortObjNode() {}
     virtual void update() {}
     virtual void render() {}
@@ -215,7 +215,7 @@ public:
     virtual bool equal(cBxObjNode* node) const { return SortIndex == node->getSortIndex(); }
     virtual unsigned int getSortIndex() const { return SortIndex; }
     virtual unsigned int getSectionId() { return SectionId; }
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     static void init()
     {

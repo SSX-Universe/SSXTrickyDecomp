@@ -96,10 +96,12 @@ void cPS2ExecutionMan::init()
     HaltSema = CreateSema(&haltParam);
     Waiting = 0;
 
-    SemaParam sema;
-    memset(&sema, 0, sizeof(sema));
-    sema.maxCount = 1024;
-    TimerSema = CreateSema(&sema);
+    SemaParam timerParam;
+    memset(&timerParam, 0, sizeof(timerParam));
+    timerParam.maxCount = 1024;
+    TimerSema = CreateSema(&timerParam);
+
+    // The timer thread has the better priority, so that it interrupts the main thread.
     ThreadParam thread;
     memset(&thread, 0, sizeof(thread));
     thread.status = 0x10;
@@ -186,11 +188,12 @@ void markFreeMemory(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsign
     gPreHeapStart = preHeapStart;
     gPostHeapStart = stackBase;
     gPostHeapEnd = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned int>(here) | 0xFFFF);
-    for (unsigned int* p = preHeapStart; p < preHeapEnd; p++) {
-        *p = MARK_UNUSED;
+    for (unsigned int* word = preHeapStart; word < preHeapEnd; word++) {
+        *word = MARK_UNUSED;
     }
-    for (unsigned int* q = stackBase; q < here - 0x100; q++) {
-        *q = MARK_UNUSED;
+    // Up to a little below the stack as it is now.
+    for (unsigned int* word = stackBase; word < here - 0x100; word++) {
+        *word = MARK_UNUSED;
     }
 }
 #endif
@@ -224,6 +227,8 @@ void bxInit()
     sceSifInitRpc(0);
     sceCdInit(0);
     sceCdMmode(CD_MEDIA_DVD);
+
+    // Restart the I/O processor with the game's own system image. That ends the connections, so they are made again.
     debug_printf("Rebooting IOP: IOPRP224.IMG\n");
     while (!ps2sdk__sceSifRebootIop("cdrom0:\\DATA\\MODULES\\IOPRP224.IMG;1")) {
     }
@@ -234,6 +239,8 @@ void bxInit()
     sceCdInit(0);
     sceCdMmode(CD_MEDIA_DVD);
     sceFsReset();
+
+    // The drivers of the pads, the sound and the memory cards.
     debug_printf("Loading SIO2MAN.IRX\n");
     while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\SIO2MAN.IRX;1", 0, 0) < 0) {
     }
@@ -255,6 +262,8 @@ void bxInit()
     sceMcInit();
     scePadInit(0);
 
+
+    // The time seeds the random numbers.
     sceCdCLOCK clock;
     sceCdReadClock(&clock);
     BXsrand(reinterpret_cast<unsigned int*>(&clock)[0] ^ (reinterpret_cast<unsigned int*>(&clock)[1] << 3));
@@ -266,22 +275,22 @@ void bxInit()
                  (clock.hour & 0xF) + (clock.hour >> 4) * 10,
                  (clock.minute & 0xF) + (clock.minute >> 4) * 10,
                  (clock.second & 0xF) + (clock.second >> 4) * 10);
+
     THREAD_init(0);
 
     // The heap starts 0x800 bytes above where malloc's own begins.
     void* mallocHeap = libc__malloc(0x400);
     libc__free(mallocHeap);
-    int heapStart = ((reinterpret_cast<int>(mallocHeap) + 63) & -64) + 0x800;
-    int heapSize = reinterpret_cast<int>(EndOfHeap()) - heapStart;
-    int heapEnd = heapStart + heapSize;
+    unsigned int* heapStart = reinterpret_cast<unsigned int*>(((reinterpret_cast<int>(mallocHeap) + 63) & -64) + 0x800);
+    int heapSize = reinterpret_cast<int>(EndOfHeap()) - reinterpret_cast<int>(heapStart);
+    unsigned int* heapEnd = reinterpret_cast<unsigned int*>(reinterpret_cast<int>(heapStart) + heapSize);
     debug_printf("Memory start/size: %p/%d\n", heapStart, heapSize);
-    for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd);
-         p++) {
-        *p = MARK_HEAP;
+    for (unsigned int* word = heapStart; word < heapEnd; word++) {
+        *word = MARK_HEAP;
     }
-    MEM_initadr(reinterpret_cast<void*>(heapStart), heapSize);
-    markFreeMemory(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
-                  reinterpret_cast<unsigned int*>(heapEnd));
+    MEM_initadr(heapStart, heapSize);
+    markFreeMemory(heapStart, static_cast<unsigned int*>(mallocHeap), heapEnd);
+
     REAL__inittimer(60);
     cdoptions.MediaMode = CD_MEDIA_DVD;
     FILESYS_init(48, 500, 32);
