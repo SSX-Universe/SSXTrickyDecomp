@@ -188,7 +188,7 @@ public:
     /* 0x0A4 */ tFloat4 FadeInColour;
     /* 0x0B4 */ int LoadStage; // a tFlakeLoadStage
     /* 0x0B8 */ tSpinnerSlot Flake;
-    /* 0x0D4 */ cUnknown23BB70 PictureArchive; // data/textures/ps2load.big
+    /* 0x0D4 */ cBigFile PictureArchive; // data/textures/ps2load.big
     /* 0x160 */ int ArePicturesLoaded; // whether all of PictureList are
     /* 0x164 */ int PictureHandle; // the file of LoadingPicture, or 0
     /* 0x168 */ tLoadPicture* LoadingPicture; // the picture that is loading, or 0

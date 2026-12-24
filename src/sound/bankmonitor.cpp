@@ -117,7 +117,7 @@ int ExpScale(int Vol, float Dist, float Vanish)
     int result = 0;
     if (Dist < Vanish && 0.0f < Vanish) {
         float scale = (Vanish - Dist) / Vanish;
-        result = (int)(scale * scale * Vol);
+        result = static_cast<int>(scale * scale * Vol);
     }
     return result;
 }

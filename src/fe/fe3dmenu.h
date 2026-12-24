@@ -18,9 +18,9 @@ enum tMenuSound {
     kMenuSound_Move = 1,
     kMenuSound_Select = 2,
     kMenuSound_Back = 3,
-    kMenuSound_KeyC = 4,
-    kMenuSound_KeyA = 5,
-    kMenuSound_KeyCRefused = 6
+    kMenuSound_Circle = 4, // the button, on an entry
+    kMenuSound_Square = 5,
+    kMenuSound_CircleRefused = 6
 };
 
 // A widget that holds a list of entries, one of them selected (RTTI name).

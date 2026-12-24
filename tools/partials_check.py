@@ -1744,6 +1744,8 @@ def main():
 
     wanted = [f for f in partials(chosen)
               if not (f[2] and "--all" not in sys.argv and len(args) < 2 or len(args) > 1 and f[1] != args[1])]
+    if known and not wanted:
+        sys.exit("no partials in obj/current: run ./configure.py -c --objects && ninja")
     for (unit, name, _, percent), (printed, problems, notes) in zip(wanted, processes.results(compared, wanted)):
         print(printed, end="")
         total += 1

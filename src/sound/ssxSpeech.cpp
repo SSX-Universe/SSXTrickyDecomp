@@ -264,7 +264,7 @@ void cBXAudio::LoadNarratorBreakpoints(const char* name)
                 sscanf(id, "%d", &line->Id);
                 char value[0x400];
                 parser.AssignString(id, value);
-                int length = func_002FD260(value) + 1;
+                int length = libc__strlen(value) + 1;
                 char token[0x40];
                 int used = 0;
                 for (int i = 0; i < length; i++) {

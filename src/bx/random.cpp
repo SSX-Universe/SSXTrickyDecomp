@@ -8,7 +8,7 @@
 #include "util/menu.h" // retail has cErrorMenu's type name at the end of .rodata (0x3A4A18)
 #endif
 
-// SSX 3's InitSeed.
+// What the state starts with (SSX 3's name).
 extern const unsigned int InitSeed[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x0702C49C, 0x9E353F7D, 0x6FDF3B64 };
 
 // VU1 microprogram entry points.
@@ -23,17 +23,17 @@ void cRandom::init()
 }
 #endif
 
-INCLUDE_ASM("bx/random", func_002401B0__7cRandomP14cBxReplayFrame);
+INCLUDE_ASM("bx/random", writeToReplayFrame__7cRandomP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRandom::func_002401B0(cBxReplayFrame* data)
+void cRandom::writeToReplayFrame(cBxReplayFrame* data)
 {
     data->write(reinterpret_cast<const char*>(Seed), sizeof(Seed));
 }
 #endif
 
-INCLUDE_ASM("bx/random", func_002401C8__7cRandomP14cBxReplayFrame);
+INCLUDE_ASM("bx/random", readFromReplayFrame__7cRandomP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRandom::func_002401C8(cBxReplayFrame* data)
+void cRandom::readFromReplayFrame(cBxReplayFrame* data)
 {
     data->read(reinterpret_cast<char*>(Seed), sizeof(Seed));
 }

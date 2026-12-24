@@ -19,11 +19,11 @@ void cFE3DStateVideo::onUpdate()
     if (!Player) {
         cFE3D* fe = cAppMan::TheAppMan->FE3D;
         Player = createVideoPlayer();
-        Player->unknownSlot1(FileName, CanSkip);
+        Player->play(FileName, CanSkip);
         fe->Video = this;
     } else {
-        Player->unknownSlot2();
-        if (Player->unknownSlot4()) {
+        Player->readInput();
+        if (Player->isFinished()) {
             onDestroyScreen();
         }
     }
@@ -42,12 +42,12 @@ INCLUDE_ASM("fe/fe3dstatevideo", onDestroyScreen__15cFE3DStateVideo);
 void cFE3DStateVideo::onDestroyScreen()
 {
     cFE3D* fe = cAppMan::TheAppMan->FE3D;
-    bool skipped = Player->unknownSlot5() != 0;
+    bool skipped = Player->wasSkipped() != 0;
     fe->Video = 0;
     delete Player;
     Player = 0;
     if (skipped) {
-        fe->Sound->playSound(6);
+        fe->Sound->playSound(kFESound_Back);
     }
     fe->StateStack.removeTop();
     if (NextScreen) {

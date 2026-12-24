@@ -6,23 +6,23 @@
 
 class cVideoPlayer;
 
-// The module that plays a video before a loading screen (RTTI name).  Size 0x114.
+// The module that plays a video before a loading screen (RTTI name). Size 0x114. The members' names are descriptive.
 class cVideoModule : public cGameModule {
 public:
-    cVideoModule(const char* name, int value);
+    cVideoModule(const char* path, int canSkip);
     virtual ~cVideoModule();
     virtual void Init();
     virtual int loseFocus();
-    virtual int isRunning() { return Unknown04; }
+    virtual int isRunning() { return Running; }
     virtual void gainFocus();
     virtual void update();
     virtual int render();
 
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Running; // from gainFocus to loseFocus
     /* 0x08 */ cVideoPlayer* Player;
-    /* 0x0C */ char Unknown0C[0x100];
-    /* 0x10C */ int Unknown10C;
-    /* 0x110 */ int Unknown110; // set once the next loading screen is up
+    /* 0x0C */ char Path[256];
+    /* 0x10C */ int CanSkip; // whether a button ends the video
+    /* 0x110 */ int LoadStarted; // the next module's loading screen has been started
 };
 
 // The loading module of a video (RTTI name): it is done at once.

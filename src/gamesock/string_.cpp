@@ -43,7 +43,7 @@ CString::CString(const char* text)
     Data = 0;
     Size = 0;
     Capacity = 0;
-    unsigned int size = func_002FD260(text);
+    unsigned int size = libc__strlen(text);
     Resize(size);
     for (unsigned int i = 0; i < size; i++) {
         Data[i] = text[i];
@@ -142,7 +142,7 @@ CString& CString::operator=(const char* text)
     if (!text) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 160, "psz != NULL");
     }
-    unsigned int size = func_002FD260(text);
+    unsigned int size = libc__strlen(text);
     Resize(size);
     for (unsigned int i = 0; i < size; i++) {
         Data[i] = text[i];
@@ -234,7 +234,7 @@ INCLUDE_ASM("gamesock/string_", Append__7CStringPCc);
 CString& CString::Append(const char* text)
 {
     unsigned int length = Length();
-    unsigned int added = func_002FD260(text);
+    unsigned int added = libc__strlen(text);
     if (added) {
         Resize(length + added);
         for (unsigned int i = 0; i < added; i++) {
@@ -263,7 +263,7 @@ bool CString::operator==(const char* text) const
     if (!text) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 287, "psz != NULL");
     }
-    unsigned int length = func_002FD260(text);
+    unsigned int length = libc__strlen(text);
     if (length != Length()) {
         return false;
     }
@@ -626,7 +626,7 @@ INCLUDE_ASM("gamesock/string_", ToFloat__C7CString);
 float CString::ToFloat() const
 {
     C8bitBuffer buffer(*this);
-    return func_002FA210(buffer.GetText());
+    return libc__atof(buffer.GetText());
 }
 #endif
 

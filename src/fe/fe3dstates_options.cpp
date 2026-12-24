@@ -37,7 +37,7 @@ cFE3DStateOptions::cFE3DStateOptions()
     : Page(kOptionsPage_None)
 {
     OptionsAllowed = 0;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < kNumOptionsPages; i++) {
         Pages[i].Menu = 0;
         Pages[i].Group = 0;
     }
@@ -48,23 +48,23 @@ INCLUDE_ASM("fe/fe3dstates_options", keepSoundSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::keepSoundSettings()
 {
-    tFE3DStateOptionsSettings* settings = &Unknown54;
+    tFE3DStateOptionsSettings* settings = &KeptSettings;
     cList* items = &Pages[kOptionsPage_Sound].Menu->List;
-    settings->Unknown18 =
+    settings->Sound.Speaker =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Speaker))->Widget)->Selected->getIndex();
-    settings->Unknown1C =
+    settings->Sound.Preset =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Preset))->Widget)->Selected->getIndex();
-    settings->Levels[0] =
+    settings->Sound.Master =
         static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Master))->Widget)->Value;
-    settings->Levels[1] =
+    settings->Sound.MCSpeech =
         static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_MCSpeech))->Widget)->Value;
-    settings->Levels[2] =
+    settings->Sound.CharacterSpeech =
         static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_CharacterSpeech))->Widget)->Value;
-    settings->Levels[3] =
+    settings->Sound.Music =
         static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Music))->Widget)->Value;
-    settings->Levels[4] =
+    settings->Sound.SFX =
         static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_SFX))->Widget)->Value;
-    settings->Unknown14 =
+    settings->Sound.ArcadeSFX =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_ArcadeSFX))->Widget)->Selected->getIndex();
 }
 #endif
@@ -73,24 +73,24 @@ INCLUDE_ASM("fe/fe3dstates_options", restoreSoundSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::restoreSoundSettings()
 {
-    tFE3DStateOptionsSettings* settings = &Unknown54;
+    tFE3DStateOptionsSettings* settings = &KeptSettings;
     cList* items = &Pages[kOptionsPage_Sound].Menu->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Speaker))->Widget)->setSelectedByIndex(
-        settings->Unknown18);
+        settings->Sound.Speaker);
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Preset))->Widget)->setSelectedByIndex(
-        settings->Unknown1C);
+        settings->Sound.Preset);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Master))->Widget)->setValue(
-        settings->Levels[0]);
+        settings->Sound.Master);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_MCSpeech))->Widget)->setValue(
-        settings->Levels[1]);
+        settings->Sound.MCSpeech);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_CharacterSpeech))->Widget)->setValue(
-        settings->Levels[2]);
+        settings->Sound.CharacterSpeech);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Music))->Widget)->setValue(
-        settings->Levels[3]);
+        settings->Sound.Music);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_SFX))->Widget)->setValue(
-        settings->Levels[4]);
+        settings->Sound.SFX);
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_ArcadeSFX))->Widget)->setSelectedByIndex(
-        settings->Unknown14);
+        settings->Sound.ArcadeSFX);
 }
 #endif
 
@@ -98,18 +98,18 @@ INCLUDE_ASM("fe/fe3dstates_options", keepControllerSettings__17cFE3DStateOptions
 #ifdef SKIP_ASM
 void cFE3DStateOptions::keepControllerSettings()
 {
-    tFE3DStateOptionsSettings* settings = &Unknown54;
+    tFE3DStateOptionsSettings* settings = &KeptSettings;
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
-    settings->Values[0] =
+    settings->Controller.Vibration[0] =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Vibration1P))->Widget)
             ->Selected->getIndex();
-    settings->Values[2] =
+    settings->Controller.Controls[0] =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Controller1P))->Widget)
             ->Selected->getIndex();
-    settings->Values[1] =
+    settings->Controller.Vibration[1] =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Vibration2P))->Widget)
             ->Selected->getIndex();
-    settings->Values[3] =
+    settings->Controller.Controls[1] =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Controller2P))->Widget)
             ->Selected->getIndex();
 }
@@ -119,16 +119,16 @@ INCLUDE_ASM("fe/fe3dstates_options", restoreControllerSettings__17cFE3DStateOpti
 #ifdef SKIP_ASM
 void cFE3DStateOptions::restoreControllerSettings()
 {
-    tFE3DStateOptionsSettings* settings = &Unknown54;
+    tFE3DStateOptionsSettings* settings = &KeptSettings;
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Vibration1P))->Widget)->setSelectedByIndex(
-        settings->Values[0]);
+        settings->Controller.Vibration[0]);
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Controller1P))->Widget)
-        ->setSelectedByIndex(settings->Values[2]);
+        ->setSelectedByIndex(settings->Controller.Controls[0]);
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Vibration2P))->Widget)->setSelectedByIndex(
-        settings->Values[1]);
+        settings->Controller.Vibration[1]);
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kControllerOption_Controller2P))->Widget)
-        ->setSelectedByIndex(settings->Values[3]);
+        ->setSelectedByIndex(settings->Controller.Controls[1]);
 }
 #endif
 
@@ -136,19 +136,19 @@ INCLUDE_ASM("fe/fe3dstates_options", keepGameSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::keepGameSettings()
 {
-    tFE3DStateOptionsSettings* settings = &Unknown54;
+    tFE3DStateOptionsSettings* settings = &KeptSettings;
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
-    settings->Values[1] =
+    settings->Game.SpeedUnits =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kGameOption_SpeedUnits))->Widget)->Selected->getIndex();
-    settings->Values[2] =
+    settings->Game.WideScreen =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kGameOption_WideScreen))->Widget)->Selected->getIndex();
-    settings->Values[3] =
+    settings->Game.AutoLoad =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kGameOption_AutoLoad))->Widget)->Selected->getIndex();
-    settings->Values[4] =
+    settings->Game.ReplayMode =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kGameOption_ReplayMode))->Widget)->Selected->getIndex();
-    settings->Unknown14 =
+    settings->Game.MaxBoarders =
         static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kGameOption_MaxBoarders))->Widget)->Selected->getIndex();
-    settings->Levels[0] =
+    settings->Game.Brightness =
         static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kGameOption_Brightness))->Widget)->Value;
 }
 #endif
@@ -158,14 +158,14 @@ INCLUDE_ASM("fe/fe3dstates_options", restoreGameSettings__17cFE3DStateOptions);
 // 96.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::restoreGameSettings()
 {
-    tFE3DStateOptionsSettings* settings = &Unknown54;
+    tFE3DStateOptionsSettings* settings = &KeptSettings;
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits))->setSelectedByIndex(settings->Values[1]);
-    static_cast<cFE3DMenu*>(getItem(items, kGameOption_WideScreen))->setSelectedByIndex(settings->Values[2]);
-    static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad))->setSelectedByIndex(settings->Values[3]);
-    static_cast<cFE3DMenu*>(getItem(items, kGameOption_ReplayMode))->setSelectedByIndex(settings->Values[4]);
-    static_cast<cFE3DMenu*>(getItem(items, kGameOption_MaxBoarders))->setSelectedByIndex(settings->Unknown14);
-    static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->setValue(settings->Levels[0]);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits))->setSelectedByIndex(settings->Game.SpeedUnits);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_WideScreen))->setSelectedByIndex(settings->Game.WideScreen);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad))->setSelectedByIndex(settings->Game.AutoLoad);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_ReplayMode))->setSelectedByIndex(settings->Game.ReplayMode);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_MaxBoarders))->setSelectedByIndex(settings->Game.MaxBoarders);
+    static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->setValue(settings->Game.Brightness);
 }
 #endif
 
@@ -415,8 +415,8 @@ void cFE3DStateOptions::createSoundPage()
     cFE3DMenu* menu = Pages[kOptionsPage_Sound].Menu;
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setSideItemKeys(item);
+        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -429,8 +429,8 @@ void cFE3DStateOptions::createSoundPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setSideItemKeys(item);
+        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -444,7 +444,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -458,7 +458,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -472,7 +472,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -486,7 +486,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -500,7 +500,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -513,8 +513,9 @@ void cFE3DStateOptions::createSoundPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setSideItemKeys(item);
+        cFE3DWList* item = new ("f3wlstArcadeSFX", 0)
+            cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -589,14 +590,14 @@ void cFE3DStateOptions::createSoundPage()
     text->ID = kSoundOption_ArcadeSFXOff;
     text->setUnicodeStringByID(kFEOff);
     list->addEntry(text);
-    for (int i = 2; i < 7; i++) {
+    for (int i = kSoundOption_Master; i <= kSoundOption_SFX; i++) {
         cFE3DWidget* item = getItem(&menu->List, i);
         if (item->isProgressBar()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
             bar->Maximum = 1.0f;
             bar->Step = 1.0f / 11.0f;
             bar->setStatic(0);
-            bar->setVisible(1);
+            bar->setVisible(true);
             bar->setSize(150.0f, 15.0f, 0.0f, 0.0f);
         }
     }
@@ -635,12 +636,12 @@ void cFE3DStateOptions::createControllerPage()
     cFE3DWGroup* page = Pages[kOptionsPage_Controller].Group;
     cFE3DMenu* menu = Pages[kOptionsPage_Controller].Menu;
     if (!gControllerPagePlaced) {
-        gControllerPageLeft = (640.0f - getOverlay(0x3D)->ScaleX * 0.8f) * 0.5f;
+        gControllerPageLeft = (640.0f - getOverlay(kFEPicture_Controller)->ScaleX * 0.8f) * 0.5f;
         gControllerPagePlaced = 1;
     }
     for (int i = 0; i < 3; i++) {
         cFE3DIcon* icon = new ("f3CtrlIcon", 0) cFE3DIcon(this, 0);
-        int picture = kControllerPagePictures[i].Unknown0C;
+        int picture = kControllerPagePictures[i].ID;
         float width = getOverlay(picture)->ScaleX * 0.8f;
         float height = getOverlay(picture)->ScaleY * 0.8f;
         icon->Texture = picture;
@@ -654,41 +655,41 @@ void cFE3DStateOptions::createControllerPage()
         int count;
         // Retail tests for the second group twice and sets the same values both times.
         if (group == 1) {
-            table = kControllerLabels1;
+            table = kProControllerLabels;
             count = 9;
         }
         if (group == 0) {
-            table = kControllerLabels0;
+            table = kDefaultControllerLabels;
             count = 7;
         } else if (group == 1) {
-            table = kControllerLabels1;
+            table = kProControllerLabels;
             count = 9;
         } else if (group == 2) {
-            table = kControllerLabels2;
+            table = kCommonControllerLabels;
             count = 7;
         }
-        UnknownC0[group] = new ("f3ctrlcfggrp", 0) cFE3DWGroup(this, page);
+        LabelGroups[group] = new ("f3ctrlcfggrp", 0) cFE3DWGroup(this, page);
         for (int i = 0; i < count; i++) {
             cFE3DWSingleLineText* text = new ("f3ctrlcfgtxt", 0)
-                cFE3DWSingleLineText(this, UnknownC0[group], cAppMan::TheAppMan->MenuFont);
+                cFE3DWSingleLineText(this, LabelGroups[group], cAppMan::TheAppMan->MenuFont);
             text->DrawLayer = 0;
-            text->setUnicodeStringByID(table[i].Unknown0C);
+            text->setUnicodeStringByID(table[i].ID);
             text->setPosition(table[i].X, table[i].Y, 0.0f, 1.0f);
             text->setTextScale(0.8f);
-            UnknownC0[group]->addToEnd(text);
+            LabelGroups[group]->addToEnd(text);
         }
-        UnknownC0[group]->setVisible(0);
-        UnknownC0[group]->setPosition(gControllerPageLeft, kControllerPageTop, 0.0f, 1.0f);
-        page->addToEnd(UnknownC0[group]);
+        LabelGroups[group]->setVisible(false);
+        LabelGroups[group]->setPosition(gControllerPageLeft, kControllerPageTop, 0.0f, 1.0f);
+        page->addToEnd(LabelGroups[group]);
     }
-    UnknownC0[2]->setVisible(1);
-    func_002A9488();
+    LabelGroups[2]->setVisible(true);
+    placeControllerLabels();
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -702,10 +703,10 @@ void cFE3DStateOptions::createControllerPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -719,10 +720,10 @@ void cFE3DStateOptions::createControllerPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -736,10 +737,10 @@ void cFE3DStateOptions::createControllerPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, kFESound_None);
+        list->setSound(kMenuSound_Square, kFESound_None);
+        list->setSound(kMenuSound_Select, kFESound_None);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -782,8 +783,8 @@ void cFE3DStateOptions::createGamePage()
     cFE3DMenu* menu = Pages[kOptionsPage_Game].Menu;
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -796,8 +797,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -810,8 +811,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -824,8 +825,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -838,8 +839,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -853,7 +854,7 @@ void cFE3DStateOptions::createGamePage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbar", 0) cFE3DProgressBar(this, menu);
-        setItemKeys(item);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -966,10 +967,10 @@ void cFE3DStateOptions::createGamePage()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A7FD8__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", createMemoryCardPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 // 92.1%, see doc/problematic_functions.md
-void cFE3DStateOptions::func_002A7FD8()
+void cFE3DStateOptions::createMemoryCardPage()
 {
     cFE3DMenu* menu = Pages[kOptionsPage_MemoryCard].Menu;
     menu->Alignment = kAlignCentre;
@@ -1012,27 +1013,27 @@ void cFE3DStateOptions::createCreditsPage()
     text->setSize(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
     menu->addEntry(text);
     menu->format();
-    menu->Sounds[2] = -1;
+    menu->Sounds[kMenuSound_Select] = kFESound_None;
     Pages[kOptionsPage_Credits].Group->setActive(0);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A8520__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", createArrows__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A8520()
+void cFE3DStateOptions::createArrows()
 {
     cFE3DIcon* icon = new ("f3stopsmlar", 0) cFE3DIcon(this, 0);
     icon->showPreviousArrow();
     icon->setSize(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
     icon->DrawLayer = 1;
-    icon->setVisible(0);
+    icon->setVisible(false);
     LeftArrow = icon;
     addWidgetToEnd(icon);
     icon = new ("f3stopsmlar", 0) cFE3DIcon(this, 0);
     icon->showNextArrow();
     icon->setSize(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
     icon->DrawLayer = 1;
-    icon->setVisible(0);
+    icon->setVisible(false);
     RightArrow = icon;
     addWidgetToEnd(icon);
 }
@@ -1044,20 +1045,20 @@ void cFE3DStateOptions::onCreateScreen()
 {
     createMenuScreen(450.0f, kFETitleOptions, kCommand_Select | kCommand_Previous);
     getMenuPanel()->setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
-    func_002A8520();
+    createArrows();
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getMenu());
-    Pages[kOptionsPage_Sound].Unknown0 = kFESound;
-    Pages[kOptionsPage_Controller].Unknown0 = kFEConfigureController;
-    Pages[kOptionsPage_Game].Unknown0 = kFEGameOptions;
-    Pages[kOptionsPage_MemoryCard].Unknown0 = kFEMemoryCard;
-    Pages[kOptionsPage_Credits].Unknown0 = kFECredits;
-    menu->Sounds[4] = -1;
-    menu->Sounds[5] = -1;
-    for (int i = 0; i < 5; i++) {
+    Pages[kOptionsPage_Sound].TitleID = kFESound;
+    Pages[kOptionsPage_Controller].TitleID = kFEConfigureController;
+    Pages[kOptionsPage_Game].TitleID = kFEGameOptions;
+    Pages[kOptionsPage_MemoryCard].TitleID = kFEMemoryCard;
+    Pages[kOptionsPage_Credits].TitleID = kFECredits;
+    menu->Sounds[kMenuSound_Circle] = kFESound_None;
+    menu->Sounds[kMenuSound_Square] = kFESound_None;
+    for (int i = 0; i < kNumOptionsPages; i++) {
         cFE3DWSingleLineText* item = new ("f3stopname", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
-        item->setUnicodeStringByID(Pages[i].Unknown0);
+        item->setUnicodeStringByID(Pages[i].TitleID);
         item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1067,7 +1068,7 @@ void cFE3DStateOptions::onCreateScreen()
         cFE3DWGroup* group = new ("f3stopwgrp", 0) cFE3DWGroup(this, 0);
         cFE3DWSingleLineText* title = new ("controller options title", 0x10)
             cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->TitleFont);
-        title->setUnicodeStringByID(Pages[i].Unknown0);
+        title->setUnicodeStringByID(Pages[i].TitleID);
         t4Vector size;
         title->getSize(&size);
         title->setPosition(320.0f - size.Vector.X * 0.5f, 60.0f, 0.0f, 1.0f);
@@ -1075,10 +1076,10 @@ void cFE3DStateOptions::onCreateScreen()
         group->DrawLayer = 1;
         group->ID = i;
         Pages[i].Group = group;
-        group->setVisible(0);
-        Pages[i].Menu = new ("f3stopmnu", 0) cFE3DMenu(this, group, 1, kAlignLeft, 0);
-        Pages[i].Menu->Sounds[4] = -1;
-        Pages[i].Menu->Sounds[5] = -1;
+        group->setVisible(false);
+        Pages[i].Menu = new ("f3stopmnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
+        Pages[i].Menu->Sounds[kMenuSound_Circle] = kFESound_None;
+        Pages[i].Menu->Sounds[kMenuSound_Square] = kFESound_None;
         if (i == kOptionsPage_MemoryCard) {
             Pages[kOptionsPage_MemoryCard].Menu->Alignment = kAlignCentre;
         }
@@ -1090,9 +1091,9 @@ void cFE3DStateOptions::onCreateScreen()
     createSoundPage();
     createControllerPage();
     createGamePage();
-    func_002A7FD8();
+    createMemoryCardPage();
     createCreditsPage();
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < kNumOptionsPages; i++) {
         t4Vector low;
         t4Vector high;
         t4Vector size;
@@ -1119,10 +1120,10 @@ void cFE3DStateOptions::onCreateScreen()
             Pages[i].Menu->moveBy(t4Vector(x, y, 0.0f, 0.0f));
             Pages[i].Menu->format();
         }
-        Pages[i].Group->setVisible(0);
+        Pages[i].Group->setVisible(false);
     }
     finishList();
-    BackFade = 0;
+    BackFade = kFade_None;
 }
 #endif
 
@@ -1131,7 +1132,7 @@ INCLUDE_ASM("fe/fe3dstates_options", onDestroyScreen__17cFE3DStateOptions);
 void cFE3DStateOptions::onDestroyScreen()
 {
     cFE3DState::onDestroyScreen();
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < kNumOptionsPages; i++) {
         Pages[i].Menu = 0;
         Pages[i].Group = 0;
     }
@@ -1145,22 +1146,22 @@ void cFE3DStateOptions::onGainFocus(cFE3DState* other)
     if (cAppMan::TheAppMan->FE3D->Leaving == 0) {
         cFE3DState::onGainFocus(other);
         if (Page != kOptionsPage_None) {
-            Pages[Page].Group->setVisible(1);
+            Pages[Page].Group->setVisible(true);
         }
         showOptions();
-        if (other->getStateType() == 0xD) {
+        if (other->getStateType() == kScreen_MemoryCard) {
             skipTransition();
         } else {
             enterOptions(&cAppMan::TheAppMan->FE3D->Stage);
         }
-        func_002A9350(Pages[kOptionsPage_Controller].Menu->Selected);
+        showControllerLabels(Pages[kOptionsPage_Controller].Menu->Selected);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9350__17cFE3DStateOptionsP9cListNode);
+INCLUDE_ASM("fe/fe3dstates_options", showControllerLabels__17cFE3DStateOptionsP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A9350(cListNode* selection)
+void cFE3DStateOptions::showControllerLabels(cListNode* selection)
 {
     cFE3DWEntry* item = 0;
     int value = selection->ID;
@@ -1168,8 +1169,8 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
     if (value == kOptionDone) {
         return;
     }
-    if (value < 8) {
-        if (value >= 4) {
+    if (value <= kControllerOption_Pro) {
+        if (value >= kControllerOption_VibrationOff) {
             value = menu->Selected->ID;
         }
     }
@@ -1184,50 +1185,50 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
         break;
     }
     if (static_cast<cFE3DMenu*>(item->Widget)->Selected->ID == kControllerOption_Default) {
-        UnknownC0[0]->setVisible(1);
-        UnknownC0[1]->setVisible(0);
+        LabelGroups[0]->setVisible(true);
+        LabelGroups[1]->setVisible(false);
     } else {
-        UnknownC0[0]->setVisible(0);
-        UnknownC0[1]->setVisible(1);
+        LabelGroups[0]->setVisible(false);
+        LabelGroups[1]->setVisible(true);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9488__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", placeControllerLabels__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A9488()
+void cFE3DStateOptions::placeControllerLabels()
 {
     for (int group = 0; group < 3; group++) {
         int count;
         tFE3DStateOptionsLayout* table;
         if (group == 0) {
             count = 7;
-            table = kControllerLabels0;
+            table = kDefaultControllerLabels;
         } else if (group == 1) {
             count = 9;
-            table = kControllerLabels1;
+            table = kProControllerLabels;
         } else if (group == 2) {
             count = 7;
-            table = kControllerLabels2;
+            table = kCommonControllerLabels;
         }
-        float baseX = UnknownC0[group]->Position.Vector.X;
-        float baseY = UnknownC0[group]->Position.Vector.Y;
+        float baseX = LabelGroups[group]->Position.Vector.X;
+        float baseY = LabelGroups[group]->Position.Vector.Y;
         for (int i = 0; i < count; i++) {
-            cFE3DWidget* node = static_cast<cFE3DWidget*>(UnknownC0[group]->List.getByIndex(i));
+            cFE3DWidget* node = static_cast<cFE3DWidget*>(LabelGroups[group]->List.getByIndex(i));
             node->format();
             node->setPosition(baseX + table[i].X, baseY + table[i].Y, 0.0f, 1.0f);
             int flags = table[i].Flags;
-            if (flags & 0x68) {
+            if (flags & (PICTURE_FROM_RIGHT | PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
                 t4Vector size;
                 node->getSize(&size);
-                if (flags & 8) {
+                if (flags & PICTURE_FROM_RIGHT) {
                     node->moveBy(t4Vector(-size.Vector.X, 0.0f, 0.0f, 0.0f));
-                } else if (flags & 0x20) {
+                } else if (flags & PICTURE_CENTRED_X) {
                     node->moveBy(t4Vector(-size.Vector.X * 0.5f, 0.0f, 0.0f, 0.0f));
                 }
-                if (flags & 4) {
+                if (flags & PICTURE_FROM_BOTTOM) {
                     node->moveBy(t4Vector(0.0f, -size.Vector.Y, 0.0f, 0.0f));
-                } else if (flags & 0x40) {
+                } else if (flags & PICTURE_CENTRED_Y) {
                     node->moveBy(t4Vector(0.0f, -size.Vector.Y * 0.5f, 0.0f, 0.0f));
                 }
             }
@@ -1236,9 +1237,9 @@ void cFE3DStateOptions::func_002A9488()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9720__17cFE3DStateOptionsP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_options", onSoundChange__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateOptions::onSoundChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
     switch (next->ID) {
@@ -1277,9 +1278,9 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9848__17cFE3DStateOptionsP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_options", onControllerChange__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateOptions::onControllerChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     switch (next->ID) {
     case kControllerOption_Vibration1P:
@@ -1300,20 +1301,20 @@ void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
         }
         break;
     case kControllerOption_Default:
-        UnknownC0[0]->setVisible(1);
-        UnknownC0[1]->setVisible(0);
+        LabelGroups[0]->setVisible(true);
+        LabelGroups[1]->setVisible(false);
         break;
     case kControllerOption_Pro:
-        UnknownC0[0]->setVisible(0);
-        UnknownC0[1]->setVisible(1);
+        LabelGroups[0]->setVisible(false);
+        LabelGroups[1]->setVisible(true);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A99A0__17cFE3DStateOptionsP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_options", onGameChange__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateOptions::onGameChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     switch (next->ID) {
     case kGameOption_SpeedUnits:
@@ -1375,9 +1376,9 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9C50__17cFE3DStateOptionsP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_options", onMemoryCardChange__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::func_002A9C50(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateOptions::onMemoryCardChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
 }
 #endif
@@ -1414,14 +1415,14 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
         if (static_cast<cFE3DWEntry*>(previous)->Widget->isList()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(previous)->Widget);
             setMenuArrows(menu, 0, 0);
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         } else if (static_cast<cFE3DWEntry*>(previous)->Widget->isProgressBar()) {
             cFE3DProgressBar* bar =
                 static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(previous)->Widget);
             setBarArrows(bar, 0, 0);
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         }
     }
     if (next && next->isEntry() && static_cast<cFE3DWEntry*>(next)->Widget) {
@@ -1449,22 +1450,22 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
         }
         if (!previous || next->isEntry()) {
             if (Page == kOptionsPage_Controller) {
-                func_002A9350(next);
+                showControllerLabels(next);
             }
             return;
         }
         switch (Page) {
         case kOptionsPage_Sound:
-            func_002A9720(previous, next);
+            onSoundChange(previous, next);
             break;
         case kOptionsPage_Controller:
-            func_002A9848(previous, next);
+            onControllerChange(previous, next);
             break;
         case kOptionsPage_Game:
-            func_002A99A0(previous, next);
+            onGameChange(previous, next);
             break;
         case kOptionsPage_MemoryCard:
-            func_002A9C50(previous, next);
+            onMemoryCardChange(previous, next);
             break;
         case kOptionsPage_Credits:
             break;
@@ -1475,37 +1476,37 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
 
 INCLUDE_ASM("fe/fe3dstates_options", onValueChange__17cFE3DStateOptionsPCi);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::onValueChange(const int* message)
+void cFE3DStateOptions::onValueChange(const int* bar)
 {
     switch (Page) {
     case kOptionsPage_Sound: {
         cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
-        switch (message[0]) {
+        switch (bar[0]) {
         case kSoundOption_Master:
-            object->setMasterVolume(getMessageFloat(message));
+            object->setMasterVolume(getBarValue(bar));
             object->playSound(kFESound_MasterVolume);
             break;
         case kSoundOption_MCSpeech:
-            object->setAnnouncerVolume(getMessageFloat(message));
+            object->setAnnouncerVolume(getBarValue(bar));
             object->playSound(kFESound_MCSpeechVolume);
             break;
         case kSoundOption_CharacterSpeech:
-            object->setCharSpeechVolume(getMessageFloat(message));
+            object->setCharSpeechVolume(getBarValue(bar));
             object->playSound(kFESound_CharacterSpeechVolume);
             break;
         case kSoundOption_SFX:
-            object->setSFXVolume(getMessageFloat(message));
+            object->setSFXVolume(getBarValue(bar));
             object->playSound(kFESound_SFXVolume);
             break;
         case kSoundOption_Music:
-            object->setMusicVolume(getMessageFloat(message));
+            object->setMusicVolume(getBarValue(bar));
             break;
         }
         break;
     }
     case kOptionsPage_Game:
-        if (message[0] == kGameOption_Brightness) {
-            cAppMan::TheAppMan->setBrightness(getMessageFloat(message));
+        if (bar[0] == kGameOption_Brightness) {
+            cAppMan::TheAppMan->setBrightness(getBarValue(bar));
         }
         break;
     }
@@ -1532,7 +1533,7 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             if (selection->ID == kOptionDone) {
                 selection = menu->List.getByID(kControllerOption_Controller1P);
             }
-            func_002A9350(selection);
+            showControllerLabels(selection);
             break;
         }
         case kOptionsPage_Game:
@@ -1548,8 +1549,8 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             stopLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         }
-        Menu->setVisible(0);
-        Pages[Page].Group->setVisible(1);
+        Menu->setVisible(false);
+        Pages[Page].Group->setVisible(true);
     } else if (Page == kOptionsPage_MemoryCard) {
         startClosingForward();
         skipTransition();
@@ -1572,19 +1573,19 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
                 cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Parent);
                 menu->PreviousArrow = 0;
                 menu->NextArrow = 0;
-                LeftArrow->setVisible(0);
-                RightArrow->setVisible(0);
+                LeftArrow->setVisible(false);
+                RightArrow->setVisible(false);
             } else if (widget->isEntry() && static_cast<cFE3DWEntry*>(widget)->Entry->isProgressBar()) {
                 cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(widget)->Entry);
                 bar->DecreaseArrow = 0;
                 bar->IncreaseArrow = 0;
-                LeftArrow->setVisible(0);
-                RightArrow->setVisible(0);
+                LeftArrow->setVisible(false);
+                RightArrow->setVisible(false);
             }
         }
         if (Page != kOptionsPage_None) {
-            getMenu()->setVisible(1);
-            Pages[Page].Group->setVisible(0);
+            getMenu()->setVisible(true);
+            Pages[Page].Group->setVisible(false);
         }
         Page = kOptionsPage_None;
         setFocusedWidget(getMenu());
@@ -1624,21 +1625,21 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Parent);
             menu->PreviousArrow = 0;
             menu->NextArrow = 0;
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         } else if (widget->isEntry() && static_cast<cFE3DWEntry*>(widget)->Widget &&
             static_cast<cFE3DWEntry*>(widget)->Widget->isProgressBar()) {
             cFE3DProgressBar* bar =
                 static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(widget)->Widget);
             bar->DecreaseArrow = 0;
             bar->IncreaseArrow = 0;
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         }
     }
     if (Page != kOptionsPage_None) {
-        getMenu()->setVisible(1);
-        Pages[Page].Group->setVisible(0);
+        getMenu()->setVisible(true);
+        Pages[Page].Group->setVisible(false);
         cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Options);
     }
     Page = kOptionsPage_None;
@@ -1651,13 +1652,13 @@ INCLUDE_ASM("fe/fe3dstates_options", formatWidgets__17cFE3DStateOptions);
 void cFE3DStateOptions::formatWidgets()
 {
     cFE3DState::formatWidgets();
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < kNumOptionsPages; i++) {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(Pages[i].Group->List.getByIndex(0));
         t4Vector size;
         widget->getSize(&size);
         widget->setPosition((640.0f - size.Vector.X) * 0.5f, widget->Position.Vector.Y, 0.0f, 1.0f);
     }
-    func_002A9488();
+    placeControllerLabels();
     cFE3DMenu* menu = Pages[kOptionsPage_MemoryCard].Menu;
     t4Vector low;
     t4Vector high;
@@ -1682,16 +1683,16 @@ void cFE3DStateOptions::showHelpText(cListNode* widget)
             setTextByID(HelpText, kOptionsHelpTexts[id]);
             break;
         case kOptionsPage_Sound:
-            setTextByID(HelpText, kOptionsPage0HelpTexts[id]);
+            setTextByID(HelpText, kSoundHelpTexts[id]);
             break;
         case kOptionsPage_Controller:
-            setTextByID(HelpText, kOptionsPage1HelpTexts[id]);
+            setTextByID(HelpText, kControllerHelpTexts[id]);
             break;
         case kOptionsPage_Game:
-            setTextByID(HelpText, kOptionsPage2HelpTexts[id]);
+            setTextByID(HelpText, kGameHelpTexts[id]);
             break;
         case kOptionsPage_MemoryCard:
-            setTextByID(HelpText, kOptionsPage3HelpTexts[id]);
+            setTextByID(HelpText, kMemoryCardHelpTexts[id]);
             break;
         case kOptionsPage_Credits:
             setText(HelpText, "");
@@ -1814,63 +1815,62 @@ INCLUDE_ASM("fe/fe3dstates_options", func_002AB7D0);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002AB820);
 
-// The unit's .data, at the end of the file (doc/data_sections.md).
 int kOptionsHelpTexts[5] = {
     kFEHelp_OptionSound, kFEHelp_OptionController, kFEHelp_OptionGame, kFEHelp_OptionMemoryCard,
     kFEHelp_OptionCredits,
 };
-int kOptionsPage0HelpTexts[20] = {
+int kSoundHelpTexts[20] = {
     kFEHelp_SoundSpeaker, kFEHelp_SoundPreset, kFEHelp_SoundMaster, kFEHelp_SoundMCSpeech,
     kFEHelp_SoundCharacterSpeech, kFEHelp_SoundMusic, kFEHelp_SoundSFX, kFEHelp_SoundArcadeSFX, kFEHelp_SoundSpeaker,
     kFEHelp_SoundSpeaker, kFEHelp_SoundSpeaker, kFEHelp_SoundSpeaker, kFEHelp_SoundPreset, kFEHelp_SoundPreset,
     kFEHelp_SoundPreset, kFEHelp_SoundPreset, kFEHelp_SoundPreset, kFEHelp_SoundPreset, kFEHelp_SoundArcadeSFX,
     kFEHelp_SoundArcadeSFX,
 };
-int kOptionsPage1HelpTexts[8] = {
+int kControllerHelpTexts[8] = {
     kFEHelp_Vibration1, kFEHelp_Vibration2, kFEHelp_Controller1, kFEHelp_Controller2, kFEHelp_Vibration1,
     kFEHelp_Vibration1, kFEHelp_Controller1, kFEHelp_Controller1,
 };
-tFE3DStateOptionsLayout kControllerLabels2[7] = {
+tFE3DStateOptionsLayout kCommonControllerLabels[7] = {
     { 118.0f, 125.0f, 0, kLD_DC_start },
-    { 75.0f, 145.0f, 32, kLD_DC_select },
-    { 40.0f, -20.0f, 8, kLD_DC_trigger },
+    { 75.0f, 145.0f, PICTURE_CENTRED_X, kLD_DC_select },
+    { 40.0f, -20.0f, PICTURE_FROM_RIGHT, kLD_DC_trigger },
     { 160.0f, -20.0f, 0, kLD_DC_trigger },
     { 210.0f, 64.0f, 0, kLD_PS2DC_buttoncross },
     { 210.0f, 88.0f, 0, kLD_PS2DC_buttonsquare },
     { 210.0f, 107.0f, 0, kLD_DC_ra },
 };
-tFE3DStateOptionsLayout kControllerLabels0[7] = {
+tFE3DStateOptionsLayout kDefaultControllerLabels[7] = {
     { 210.0f, 24.0f, 0, kLD_PS2DC_buttonnofunction },
-    { -10.0f, 10.0f, 8, kLD_DC_ud1 },
-    { -10.0f, 26.0f, 8, kLD_DC_ud2 },
-    { -10.0f, 48.0f, 8, kLD_DC_lr1 },
-    { -10.0f, 64.0f, 8, kLD_DC_lr2 },
-    { -45.0f, 91.0f, 8, kLD_PRO_la_ud1 },
-    { -36.0f, 127.0f, 8, kLD_PRO_la_lr1 },
+    { -10.0f, 10.0f, PICTURE_FROM_RIGHT, kLD_DC_ud1 },
+    { -10.0f, 26.0f, PICTURE_FROM_RIGHT, kLD_DC_ud2 },
+    { -10.0f, 48.0f, PICTURE_FROM_RIGHT, kLD_DC_lr1 },
+    { -10.0f, 64.0f, PICTURE_FROM_RIGHT, kLD_DC_lr2 },
+    { -45.0f, 91.0f, PICTURE_FROM_RIGHT, kLD_PRO_la_ud1 },
+    { -36.0f, 127.0f, PICTURE_FROM_RIGHT, kLD_PRO_la_lr1 },
 };
-tFE3DStateOptionsLayout kControllerLabels1[9] = {
+tFE3DStateOptionsLayout kProControllerLabels[9] = {
     { 210.0f, 24.0f, 0, kLD_PS2DC_buttontri },
-    { -10.0f, 10.0f, 8, kLD_DC_ud1 },
-    { -10.0f, 26.0f, 8, kLD_DC_ud2 },
-    { -10.0f, 48.0f, 8, kLD_DC_lr1 },
-    { -10.0f, 64.0f, 8, kLD_DC_lr2 },
-    { -45.0f, 85.0f, 8, kLD_DC_la_ud1 },
-    { -45.0f, 101.0f, 8, kLD_DC_la_ud2 },
-    { -36.0f, 120.0f, 8, kLD_DC_la_lr1 },
-    { -36.0f, 136.0f, 8, kLD_DC_la_lr2 },
+    { -10.0f, 10.0f, PICTURE_FROM_RIGHT, kLD_DC_ud1 },
+    { -10.0f, 26.0f, PICTURE_FROM_RIGHT, kLD_DC_ud2 },
+    { -10.0f, 48.0f, PICTURE_FROM_RIGHT, kLD_DC_lr1 },
+    { -10.0f, 64.0f, PICTURE_FROM_RIGHT, kLD_DC_lr2 },
+    { -45.0f, 85.0f, PICTURE_FROM_RIGHT, kLD_DC_la_ud1 },
+    { -45.0f, 101.0f, PICTURE_FROM_RIGHT, kLD_DC_la_ud2 },
+    { -36.0f, 120.0f, PICTURE_FROM_RIGHT, kLD_DC_la_lr1 },
+    { -36.0f, 136.0f, PICTURE_FROM_RIGHT, kLD_DC_la_lr2 },
 };
 tFE3DStateOptionsLayout kControllerPagePictures[3] = {
-    { 0.0f, 0.0f, 0, 61 },
+    { 0.0f, 0.0f, 0, kFEPicture_Controller },
     { -25.0f, 122.0f, 0, 38 },
     { -35.0f, 80.0f, 0, 39 },
 };
-int kOptionsPage2HelpTexts[22] = {
+int kGameHelpTexts[22] = {
     kFEHelp_Speed, kFEHelp_WideScreen, kFEHelp_AutoLoad, kFEHelp_ReplayMode, kFEHelp_MaxBoarders, kFEHelp_Brightness,
     kFEHelp_Language, kFEHelp_Speed, kFEHelp_Speed, kFEHelp_WideScreen, kFEHelp_WideScreen, kFEHelp_WideScreen,
     kFEHelp_AutoLoad, kFEHelp_AutoLoad, kFEHelp_ReplayMode, kFEHelp_ReplayMode, kFEHelp_MaxBoarders,
     kFEHelp_MaxBoarders, kFEHelp_MaxBoarders, kFEHelp_MaxBoarders, kFEHelp_MaxBoarders,
 };
-int kOptionsPage3HelpTexts[3] = { kFEHelp_SaveOptions, kFEHelp_LoadOptions, kFEHelp_LoadReplay };
+int kMemoryCardHelpTexts[3] = { kFEHelp_SaveOptions, kFEHelp_LoadOptions, kFEHelp_LoadReplay };
 float kControllerPageTop = 115.0f;
 int gControllerPagePlaced = 0;
 float kNameEntryCellSize = 30.0f;

@@ -50,7 +50,7 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_hashname);
 unsigned int CDVD_hashname(const char* name)
 {
     unsigned int hash = 0;
-    const char* p = name + func_002FD260(name);
+    const char* p = name + libc__strlen(name);
     while (p != name) {
         unsigned int high;
         hash = (hash << 4) + *p--;
