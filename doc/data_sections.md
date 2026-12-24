@@ -227,6 +227,16 @@ library units can both use it.
 - one of them keeps functions as asm: `_Unknown/tu_00167208` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
+The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x33D810), `util/courseresolve` (0x337CE8),
+`_Unknown/tu_0025EC60` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
+- The type names at the end of `.rodata` stand in the reverse order of the classes' declarations, and the inline copies at the end of
+  `.text` in the reverse order of the functions' definitions. So both show the file's include order.
+- A small function behind the static initialiser that other files have in line is an inline member of the class whose vtable the unit has.
+- An object that comes from C++ must be named by its members elsewhere: `tools/check_callees.py` finds the `D_` names that are left.
+- Many files start with 16 zero bytes in front of "CircFIFOBuff" (camera/camcontrol's are 0x3837F0), from a header that isn't known.
+  They are plain `rodata` rows.
+- 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `_Unknown/tu_0016E8F0` reads it, whose own `.data` is at
+  0x335718, and five units can own it by its place (camera/camcontrol to `_Unknown/tu_001791B8`).
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
 tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
 
