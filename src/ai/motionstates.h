@@ -139,7 +139,6 @@ public:
     /* 0x2C */ float SpinSpeed;
     /* 0x30 */ float FlipSpeed;
     /* 0x34 */ float LandTurnAngle; // what is left of the turn that lays the board along the slope (getAirTurn)
-    /* 0x38 */ char Unknown38[8];
     /* 0x40 */ t4Vector LandTurnAxis;
     // The most that a frame may still correct the spin and the flip by, out of a spin.
     /* 0x50 */ float SpinStepLimit;
@@ -148,7 +147,6 @@ public:
     /* 0x5C */ int IsAirAdjusting; // whether the stick moves the rider's body in the air
     /* 0x60 */ int IsAirAdjFlipped; // whether forward and back are the other way round for that
     /* 0x64 */ int HasChangedFakie; // whether the rider was turned round in the air, to land fakie or not
-    /* 0x68 */ char Unknown68[8];
 };
 
 #endif /* AI_MOTIONSTATES_H */

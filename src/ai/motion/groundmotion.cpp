@@ -123,16 +123,16 @@ float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, flo
         slow *= scale;
         brake *= scale;
     }
-    float c = grip * surface->SlipFrictionSpeed2 * fast;
-    float b = grip * surface->SlipFrictionSpeed;
-    float a = grip * surface->SlipFriction * slow;
+    float squared = grip * surface->SlipFrictionSpeed2 * fast;
+    float linear = grip * surface->SlipFrictionSpeed;
+    float constant = grip * surface->SlipFriction * slow;
     float braking = (BoostWarp * 1.2153687f + 1.0f) * 1.7513076f * Brake.X * Brake.X * brake;
     float crouch = (1.0f - Crouch.X) * 0.10572864f;
     float powder = 1.0f;
     if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder) {
         powder = 0.5f - SnowOffset / PowderDepth3G;
     }
-    return -slipSpeed * powder * (a + crouch + braking + speed * (b + speed * c));
+    return -slipSpeed * powder * (constant + crouch + braking + speed * (linear + speed * squared));
 }
 #endif
 

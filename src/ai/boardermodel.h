@@ -83,8 +83,8 @@ public:
     void renderShadow(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
     void poseBoard(t4Matrix* matrix);
     void poseBody(t4Matrix* matrix);
-    // Poses the body with two limbs bent to reach two points.
-    void poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
+    // Poses the body with the legs bent so that the feet reach two points.
+    void poseBodyWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0);
     // The position of a hot spot of a part, moved by the part's matrix.
     t4Vector transformHotSpot(int part, int index, t4Matrix* matrices);
     // Blends the bones' matrices of a model and draws it.
@@ -107,10 +107,10 @@ public:
     }
     int isLoaded() const { return Loaded; }
     // Gives each part its skeleton and matrices.
-    void setupParts(t4Matrix* matrices, float value);
+    void setupParts(t4Matrix* matrices, float modelScale);
     void allocModels(int count);
     // Sets the scale of the skeletons and of every model.
-    void setScale(float value);
+    void setScale(float scale);
     // Adds the texture names of every model to the texture list.
     void addTextureNames(cBoarderTextures* textures);
     // Finds the texture ids of every model.
@@ -120,16 +120,16 @@ public:
     t4Matrix* getBoneMatrices() { return BoneMatrices; }
     cBoarderSkeleton* getSkeletons() { return Skeletons; }
     // Takes the memory of the two banks, sizes in bytes.
-    void createBanks(int first, int second)
+    void createBanks(int modelSize, int boardSize)
     {
-        First.create(first);
-        Second.create(second);
+        ModelBank.create(modelSize);
+        BoardBank.create(boardSize);
     }
 
     enum { kMaxParts = NUM_MODEL_PARTS };
 
-    /* 0x0000 */ cMdfMemBank First;
-    /* 0x0010 */ cMdfMemBank Second;
+    /* 0x0000 */ cMdfMemBank ModelBank; // descriptive names
+    /* 0x0010 */ cMdfMemBank BoardBank; // for the board, which can be changed alone
     /* 0x0020 */ int NumSkeletons;
     /* 0x0024 */ cBoarderSkeleton Skeletons[kMaxParts];
     /* 0x3CF8 */ cBoarderModelPart* Parts[kMaxParts]; // by their id, 0 for one the rider doesn't have

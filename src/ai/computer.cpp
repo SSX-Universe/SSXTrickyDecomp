@@ -358,10 +358,10 @@ bool cComputer::checkForJumpEvent(float* speed, int* reached, int* spin, int* fl
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 300.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == PE_Jump) {
-            int arg = events[i]->Arg;
-            *speed = (arg >> 2) * 27.777777f; // km/h in cm/s
-            *spin = (arg >> 1) & 1;
-            *flip = arg & 1;
+            int jump = events[i]->Arg; // the speed over a bit for a spin and one for a flip
+            *speed = (jump >> 2) * 27.777777f; // km/h in cm/s
+            *spin = (jump >> 1) & 1;
+            *flip = jump & 1;
             *reached = events[i]->ParamStart <= PathParam;
             return true;
         }

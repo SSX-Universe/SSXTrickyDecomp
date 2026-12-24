@@ -44,7 +44,6 @@ public:
     /* 0x50 */ float ApexTimeLeft; // descriptive name; negative after the highest point
     /* 0x54 */ char Unknown54[0xC];
     /* 0x60 */ cBoarder* Rider; // descriptive name
-    /* 0x64 */ char Unknown64[0xC];
 };
 
 // What a rider's score events show on the HUD. The type's name and the prefix are SSX 3's, as are LosePoints, EarnPoints,
@@ -167,7 +166,7 @@ public:
     void readFromReplayFrame(cBxReplayFrame* frame);
     void evCollectMultiplier(float multiplier);
     // Shows the seconds a checkpoint gives in showoff, or in a race how far ahead the rider is.
-    void evCheckpoint(int isShowoff, float value);
+    void evCheckpoint(int isShowoff, float timeOrLead);
     // Descriptive name: shows how many laps are left when it is at least two.
     void showLapsLeft(int laps);
     // Descriptive name: adds this tick's speed to what the average is made from.

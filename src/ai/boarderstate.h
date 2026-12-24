@@ -14,7 +14,6 @@ struct tPathIntersectInfo {
     /* 0x00 */ t4vect Pos;
     /* 0x10 */ float Param;
     /* 0x14 */ int NodeID; // the segment, -1 to search the whole path
-    /* 0x18 */ char Unknown18[8];
 };
 
 // How the rider slides on a rail: straight on, straight on backwards, or across it on the front or back side (SSX 3's names).

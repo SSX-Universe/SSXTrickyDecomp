@@ -1108,7 +1108,7 @@ void cRaceHandler::OnUpdate(cAI& ai)
             }
         }
         if (finished) {
-            gpBXAudio->DuckToStream(0, 0.65f);
+            gpBXAudio->DuckToStream(SOUND_STREAM_NARRATOR, 0.65f);
             ai.finishRace(-1);
         }
     }

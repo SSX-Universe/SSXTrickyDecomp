@@ -340,8 +340,8 @@ void cBoarder::updateSkeleton()
             place += DampGroundNormal * KneeOffset * Entry->Scale;
         }
         // Pose the body so that its feet are on the board, or on the ground for a rider who walks.
-        t4Vector first;
-        t4Vector second;
+        t4Vector foot1;
+        t4Vector foot0;
         if (Entry->WalksWithoutBoard) {
             if (MotionState == MS_Ground || MotionState == MS_Railslide) {
                 // Both feet have made their step after 800 units: they go back and forth and up in turns.
@@ -353,27 +353,27 @@ void cBoarder::updateSkeleton()
                 float width = Entry->Scale * 15.0f;
                 float reach = Entry->Scale * 60.0f;
                 float lift = Entry->Scale * 25.0f;
-                first = base + width * Side + reach * bracket(-0.8f, cosine, 0.8f) * Forward +
+                foot1 = base + width * Side + reach * bracket(-0.8f, cosine, 0.8f) * Forward +
                         lift * (sine < 0.1f ? 0.1f : sine) * Up;
-                second = base - width * Side - reach * bracket(-0.8f, cosine, 0.8f) * Forward -
+                foot0 = base - width * Side - reach * bracket(-0.8f, cosine, 0.8f) * Forward -
                          lift * (0.1f < sine ? 0.1f : sine) * Up;
                 RiderMatrix.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-                Model.poseBodyWithIK(&RiderMatrix, &first, &second);
+                Model.poseBodyWithIK(&RiderMatrix, &foot1, &foot0);
             } else {
                 RiderMatrix.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
                 Model.poseBody(&RiderMatrix);
             }
-            t4Matrix* bones = getMatrices(Model.Parts[0]);
+            t4Matrix* bones = getMatrices(Model.Parts[kModelPart_Body]);
             rotate(bones[kRiderJoint_Head], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), WalkTurn);
-            t4Matrix* board = getMatrices(Model.Parts[1]);
+            t4Matrix* board = getMatrices(Model.Parts[kModelPart_Board]);
             board->setOffset(board->getOffset() - 15.0f * board->getYAxis() + 30.0f * board->getXAxis());
         } else {
             RiderMatrix.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-            first = Model.transformHotSpot(1, 1, &BoardMatrix);
-            second = Model.transformHotSpot(1, 0, &BoardMatrix);
-            Model.poseBodyWithIK(&RiderMatrix, &first, &second);
-            t4Matrix* bones = getMatrices(Model.Parts[0]);
-            t4Matrix* board = getMatrices(Model.Parts[1]);
+            foot1 = Model.transformHotSpot(kModelPart_Board, 1, &BoardMatrix);
+            foot0 = Model.transformHotSpot(kModelPart_Board, 0, &BoardMatrix);
+            Model.poseBodyWithIK(&RiderMatrix, &foot1, &foot0);
+            t4Matrix* bones = getMatrices(Model.Parts[kModelPart_Body]);
+            t4Matrix* board = getMatrices(Model.Parts[kModelPart_Board]);
             set3Matrix(bones[kRiderJoint_Foot0], as3Matrix(*board) * FootRotation0);
             set3Matrix(bones[kRiderJoint_Foot1], as3Matrix(*board) * FootRotation1);
         }
@@ -422,7 +422,7 @@ INCLUDE_ASM("ai/boarderground", poseBoard__8cBoarderf);
 void cBoarder::poseBoard(float)
 {
     Model.poseBoard(&RiderMatrix);
-    t4Matrix* board = getMatrices(Model.Parts[1]);
+    t4Matrix* board = getMatrices(Model.Parts[kModelPart_Board]);
     if (MotionState == MS_Ground) {
         t4Vector side;
         side = board->Rows[0];
