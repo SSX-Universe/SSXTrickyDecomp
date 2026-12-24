@@ -611,7 +611,7 @@ void cGame::restart()
     cGameData* table = &gGameData;
     tRaceRoster* roster = &table->Roster;
     if (roster->Mode == kGameModePracticeTimedRace) {
-        table->Roster.TimeToBeat = table->getRecords(2, roster->Course)->Entries[0].Value;
+        table->Roster.TimeToBeat = table->getRecords(kRecordList_TimedRace, roster->Course)->Entries[0].Value;
     }
 }
 #endif
@@ -667,7 +667,7 @@ void cGame::gainFocus()
     gpBXAudio->InGameInit();
     if (Replay && Replay->Loaded) {
         OverlayMan->setPad(gGameData.ReplayPad);
-        OverlayMan->showOverlay(9, -1);
+        OverlayMan->showOverlay(kOverlayReplay, -1);
         OverlayMan->getReplayOverlay()->setState(1);
     }
     divideScreen(this);
@@ -859,7 +859,7 @@ void cGame::update()
                 if (gMenuSystem.MenuDepth) {
                     gMenuSystem.activate(1);
                 } else {
-                    OverlayMan->showOverlay(6, -1);
+                    OverlayMan->showOverlay(kOverlayPauseMenu, -1);
                 }
             }
         }

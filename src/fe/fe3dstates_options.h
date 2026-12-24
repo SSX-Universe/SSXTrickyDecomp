@@ -213,7 +213,7 @@ inline void setSideItemKeys(cFE3DWidget* item)
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
-        menu->Alignment = 2;
+        menu->Alignment = kAlignLeft;
         menu->setSound(4, -1);
         menu->setSound(5, -1);
         menu->setSound(2, -1);

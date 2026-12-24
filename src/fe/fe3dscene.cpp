@@ -1166,7 +1166,8 @@ void cFE3D::startRace()
         gGameData.Roster.Course = kVenueTrickTutorial;
         break;
     case kGameModePracticeTimedRace:
-        gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.getRoster()->Course)->Entries[0].Value;
+        gGameData.Roster.TimeToBeat =
+            gGameData.getRecords(kRecordList_TimedRace, gGameData.getRoster()->Course)->Entries[0].Value;
         gGameData.Roster.Count = NumPlayers;
         break;
     default:

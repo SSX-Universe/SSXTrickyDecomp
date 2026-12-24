@@ -176,7 +176,7 @@ void cRailSlideMotion::resolve()
         flagEventBoostPowerUp(RiderMetrix.evTakeoff(IsRidingFakie != Entry->IsGoofy, RailslideMode, 0, 0));
         func_0012BEE0();
         playJumpAnim();
-        setMotionState(1);
+        setMotionState(MS_Air);
         cSpinControlState& spin = *Unknown5AE0;
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;

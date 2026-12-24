@@ -87,13 +87,13 @@ void cBoarder::checkOpponentCollisions()
                     bool otherFell = other->doOpponentCollision(this, theirs, normal, -mass * impulse);
                     if (otherFell && !fell) {
                         mine->NumKnockdowns++;
-                        if (MotionState != 5 && MotionState != 6) {
+                        if (MotionState != MS_Wipeout && MotionState != MS_WipeoutRecover) {
                             awardKnockdown();
                             other->recordWipeout();
                         }
                     } else if (fell && !otherFell) {
                         theirs->NumKnockdowns++;
-                        if (other->MotionState != 5 && other->MotionState != 6) {
+                        if (other->MotionState != MS_Wipeout && other->MotionState != MS_WipeoutRecover) {
                             other->awardKnockdown();
                             recordWipeout();
                         }
@@ -169,33 +169,33 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         impulse = impulse < 500.0f ? impulse : 500.0f;
     }
     float up = direction * GroundNormal * impulse;
-    if (hardness > 1000.0f && MotionState == 2 && EA::Math::fAbs(angle) < 0.7853982f && up > 0.0f) {
+    if (hardness > 1000.0f && MotionState == MS_Ground && EA::Math::fAbs(angle) < 0.7853982f && up > 0.0f) {
         Unknown1C8 = 1.0f;
         applyJumpPop(0.0f);
-        setMotionState(1);
+        setMotionState(MS_Air);
         setControlState(CS_NaturalAir);
         return false;
     }
 
     t4Vector change;
-    if (MotionState == 1) {
+    if (MotionState == MS_Air) {
         change = impulse * direction;
     } else {
         change = impulse * !(direction - GroundNormal * (direction * GroundNormal));
     }
     Velocity += change;
     rumble(impulse * 0.0012f);
-    if (MotionState == 5 || MotionState == 6) {
+    if (MotionState == MS_Wipeout || MotionState == MS_WipeoutRecover) {
         return false;
     }
-    if (MotionState == 1 && up > 0.0f) {
+    if (MotionState == MS_Air && up > 0.0f) {
         hardness = 0.0f;
     }
     float limit = 733.9661f;
     if (!gGameData.Roster.Mode) {
         limit = 530.50287f;
     }
-    if (limit < hardness || MotionState == 3) {
+    if (limit < hardness || MotionState == MS_Railslide) {
         tAIUnknownWipeOut hit;
         hit.Unknown00 = Position + direction * slot->XYDist;
         hit.Unknown10 = !Velocity;
@@ -280,7 +280,7 @@ void cBoarder::checkObjectCollisions()
         test.setUnknown2F0(1);
         float depth = staticObjectIntersect(&gCourseData, &test, &info);
         if (depth >= 0.0f) {
-            if (MotionState == 2) {
+            if (MotionState == MS_Ground) {
                 info.Inorm = !(info.Inorm - info.Inorm * GroundNormal * GroundNormal);
             }
             float speed = -1.0f * info.Inorm * Velocity;
@@ -335,7 +335,7 @@ void cBoarder::checkObjectCollisions()
         case 0x101:
         case 0x102:
         case 0x103:
-            if (inst->UnknownEC->SurfaceType == -1) {
+            if (inst->UnknownEC->SurfaceType == eST_Undefined) {
                 tIntersectInfo info;
                 cWorldBoarder test(&Unknown470, true);
                 float depth = node->intersectInstance(&test, &info);
@@ -410,7 +410,7 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tAIUnknownWipeOut&
         if (impulse < speed + 55.555553f) {
             impulse = speed + 55.555553f;
         }
-        if (MotionState == 2) {
+        if (MotionState == MS_Ground) {
             turnFromCollision(info.Inorm);
         }
     } else {
@@ -510,7 +510,7 @@ void cBoarder::checkRailBoardCollisions()
         gpBXAudio->RailSurface = static_cast<tRailSurface>(info.Stype);
         SurfaceType = info.Stype;
         flagEventBoostPowerUp(RiderMetrix.evLand(RailslideMode, IsRidingFakie, 0));
-        setMotionState(3);
+        setMotionState(MS_Railslide);
         setControlState(CS_Railslide);
     }
 }
@@ -541,7 +541,7 @@ bool cBoarder::checkTerrainCollision()
                 bounce = 55.555553f;
             }
             Velocity += (speed + bounce) * info.Inorm;
-            if (MotionState == 2) {
+            if (MotionState == MS_Ground) {
                 turnFromCollision(info.Inorm);
             }
             tAIUnknownWipeOut hit;
@@ -569,16 +569,16 @@ void cBoarder::func_00126540(const tAIUnknownWipeOut& hit, const t4Vector& norma
     t4Vector up = getRow(RiderMatrix, 2);
     float facing = up * normal;
     float limit = facing * 833.3333f;
-    if (MotionState == 1 && ~Velocity < 833.3333f) {
+    if (MotionState == MS_Air && ~Velocity < 833.3333f) {
         AirBounceyFactor += (2.5f - facing) * (normal.Vector.Z < 0.2f ? 0.2f : normal.Vector.Z);
     }
-    if (MotionState == 5) {
+    if (MotionState == MS_Wipeout) {
         return;
     }
     if (limit + 1944.4443f < speed) {
         flagEventWipeout(hit);
         flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
-    } else if (!(facing > 0.0f && MotionState == 1)) {
+    } else if (!(facing > 0.0f && MotionState == MS_Air)) {
         if (limit < speed) {
             t4Vector flat = !(normal - (normal * up) * up);
             doBump(flat, 0);
@@ -603,7 +603,7 @@ INCLUDE_ASM("ai/boardercollide", moveFromCollision__8cBoarderRC8t4Vector);
 void cBoarder::moveFromCollision(const t4Vector& offset)
 {
     t4Vector move = offset; // retail works this out too and then moves by offset
-    if (MotionState == 2) {
+    if (MotionState == MS_Ground) {
         float depth = offset * GroundNormal;
         if (depth < 0.0f) {
             move = offset + depth * GroundNormal;

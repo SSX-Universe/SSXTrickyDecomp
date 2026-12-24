@@ -33,7 +33,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
     }
     setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     float crouch = cmd.CruiseCmd.getUnknown11();
-    if (BoardKind == 2 && RiderAnim.getCurrentAnimCategory(1) != 8) {
+    if (BoardKind == kBoard_Alpine && RiderAnim.getCurrentAnimCategory(1) != 8) {
         crouch = crouch < 0.5f ? crouch : 0.5f;
     }
     setupLean(cmd.CruiseCmd.getUnknown5());
@@ -227,7 +227,7 @@ void cChangeFakieControl::gainFocus(int previous)
     rider->Lean.X = -rider->Lean.X;
     rider->Unknown244.X = -rider->Unknown244.X;
     rider->AnimLean.RateSlide(0.0f, 2.0f);
-    if (rider->BoardKind == 2) {
+    if (rider->BoardKind == kBoard_Alpine) {
         if (isFakie != rider->Entry->IsGoofy) {
             animation->play(kAID_R_SWITCH, 0, 5);
         } else {
@@ -389,7 +389,7 @@ void cJumpControl::update(const tControlCmd& cmd)
 {
     if (Crouch.X == 0.0f) {
         applyJumpPop(630.8786f);
-        setMotionState(1);
+        setMotionState(MS_Air);
         leavePrewind();
     } else {
         setupLean(0.0f);

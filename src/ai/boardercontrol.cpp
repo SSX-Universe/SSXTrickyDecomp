@@ -19,9 +19,9 @@ void cBoarder::setupLean(float value)
         value = bracket(-0.90518558f, value, 0.90518558f);
     }
     float fullSpeed = 1138.2727f;
-    if (BoardKind != 2) {
+    if (BoardKind != kBoard_Alpine) {
         fullSpeed = 1119.0095f;
-        if (BoardKind == 0) {
+        if (BoardKind == kBoard_BX) {
             fullSpeed = 1134.9739f;
         }
     }
@@ -30,7 +30,7 @@ void cBoarder::setupLean(float value)
         value *= speedScale;
     }
     float rate = bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f);
-    if (SurfaceType == 3 || SurfaceType == 4) {
+    if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder) {
         rate *= 0.59997261f;
     }
     Lean.RateSlide(value, rate);
@@ -127,7 +127,7 @@ void cBoarder::leavePrewind()
         float amount = (Entry->Stats[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
         float turn = amount * Unknown220.X;
         float flip = amount * (2.0f / 3.0f) * Unknown22C.X;
-        if (BoardKind == 2) {
+        if (BoardKind == kBoard_Alpine) {
             turn *= 2.0f / 3.0f;
         }
         if (IsRidingFakie != 0) {

@@ -684,8 +684,8 @@ void cReplay::stepFrame(int arg)
             }
         }
         restoreFrame(PlaybackFrame);
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(7, -1);
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(4, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPopFinish, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayCountdown, -1);
         cAppMan::TheAppMan->Game->AI->resetAllEffects();
         if (AutoReplay && Playlist) {
             int index = Unknown38EC.getCurrent()->Player;

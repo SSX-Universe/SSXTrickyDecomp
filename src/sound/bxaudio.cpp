@@ -649,7 +649,7 @@ INCLUDE_ASM("sound/bxaudio", Surface__8cBXAudioP8cBoarder);
 int cBXAudio::Surface(cBoarder* rider)
 {
     int surface;
-    if (rider->MotionState == 3) {
+    if (rider->MotionState == MS_Railslide) {
         surface = RailSurface;
     } else {
         surface = rider->SurfaceType;
@@ -1925,7 +1925,7 @@ void cBXAudio::UpdateCrowdAnticipation(int viewport)
 {
     CROWD_StopAnticipate(viewport);
     cBoarder* rider = GetFocusRider(viewport);
-    if (rider->MotionState == 1 && rider->AirPredictor.getUnknown44() > 2.0f) {
+    if (rider->MotionState == MS_Air && rider->AirPredictor.getUnknown44() > 2.0f) {
         CROWD_StartAnticipate(viewport);
     }
 }
@@ -2998,7 +2998,7 @@ void cBXAudio::HandleChatter(cBankMonitorInstance* Inst, float Time)
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int vol = 0;
     int pitch = 0x40;
-    if (rider->MotionState == 2) {
+    if (rider->MotionState == MS_Ground) {
         int speed = GetSlipSpeed(rider);
         vol = interpolateSoundCurve(5, speed);
         pitch = interpolateSoundCurve(6, speed);
@@ -3087,7 +3087,7 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int vol = 0;
     int pitch = 0x40;
-    if (rider->MotionState != 1) {
+    if (rider->MotionState != MS_Air) {
         int surface = Surface(rider);
         if (surface != rider->Unknown794) {
             rider->Unknown794 = surface;
@@ -3119,7 +3119,7 @@ extern int gWindFadedMusic; // gWindFadesMusic as it was in the last update
 void cBXAudio::UpdateJumpFade()
 {
     cBoarder* rider = GetFocusRider(-1);
-    float airTime = rider->MotionState == 1 ? rider->AirPredictor.getUnknown44() : 0.0f;
+    float airTime = rider->MotionState == MS_Air ? rider->AirPredictor.getUnknown44() : 0.0f;
     if (!BeatTracking) {
         BeatVolume = 0.0f;
     } else {

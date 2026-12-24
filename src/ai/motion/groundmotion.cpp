@@ -90,7 +90,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
     float accel = surface->AutoBoostSpeed * 27.777777f - ~Velocity;
     accel = least(accel, 1111.1111f);
     if (accel > 0.0f) {
-        float attribute = BoardKind == 2 ? Entry->Stats[0] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
+        float attribute = BoardKind == kBoard_Alpine ? Entry->Stats[0] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
                                           : Entry->Stats[0] * 0.27690744f * (1.0f / 255.0f) + 0.7380923f;
         float along = 0.0f;
         float start = 0.0f;
@@ -115,10 +115,10 @@ float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, flo
     float speed = EA::Math::fAbs(slipSpeed) * 0.001f;
     float fast = Entry->Stats[11] * -0.29035342f * (1.0f / 255.0f) + 1.2848105f;
     float brake = Entry->Stats[3] * 0.9181778f * (1.0f / 255.0f) + 0.6150995f;
-    float slow = BoardKind == 2 ? Entry->Stats[0] * -0.30197912f * (1.0f / 255.0f) + 0.70764244f
+    float slow = BoardKind == kBoard_Alpine ? Entry->Stats[0] * -0.30197912f * (1.0f / 255.0f) + 0.70764244f
                                  : Entry->Stats[0] * -0.30845523f * (1.0f / 255.0f) + 1.0649822f;
-    if (IsRidingFakie != Entry->IsGoofy && BoardKind != 1) {
-        float scale = BoardKind == 0 ? 0.84998363f : 0.69987833f;
+    if (IsRidingFakie != Entry->IsGoofy && BoardKind != kBoard_Freestyle) {
+        float scale = BoardKind == kBoard_BX ? 0.84998363f : 0.69987833f;
         fast *= scale;
         slow *= scale;
         brake *= scale;
@@ -129,7 +129,7 @@ float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, flo
     float braking = (BoostWarp * 1.2153687f + 1.0f) * 1.7513076f * Brake.X * Brake.X * brake;
     float crouch = (1.0f - Crouch.X) * 0.10572864f;
     float powder = 1.0f;
-    if (SurfaceType == 3 || SurfaceType == 4) {
+    if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder) {
         powder = 0.5f - SnowOffset / PowderDepth3G;
     }
     return -slipSpeed * powder * (a + crouch + braking + speed * (b + speed * c));
@@ -153,8 +153,8 @@ float cGroundMotion::getDigForce(const tSurfData* surface, float speed, float sl
     speed *= edge < 1.0f ? 1.0f : edge;
     float attribute = Entry->Stats[5] * 1.1412175f * (1.0f / 255.0f) + 0.001f;
     speed *= -surface->Dig;
-    if (IsRidingFakie != Entry->IsGoofy && BoardKind != 1) {
-        attribute *= BoardKind == 0 ? 0.84998363f : 0.69987833f;
+    if (IsRidingFakie != Entry->IsGoofy && BoardKind != kBoard_Freestyle) {
+        attribute *= BoardKind == kBoard_BX ? 0.84998363f : 0.69987833f;
     }
     speed *= attribute;
     if (BoostWarp > 0.0f) {
@@ -225,7 +225,7 @@ void cGroundMotion::resolve()
     KneeOffset = (KneeOffset + change) * (1.0f - time * 4.6840196f);
     float low;
     float high;
-    if (BoardKind == 2) {
+    if (BoardKind == kBoard_Alpine) {
         low = -10.0f * (1.0f - Crouch.X);
         high = 15.0f * Crouch.X;
     } else {
@@ -246,10 +246,10 @@ void cGroundMotion::resolve()
         float angle = -EA::Math::fASin(side);
         float flare;
         float kickAngle;
-        if (BoardKind == 2) {
+        if (BoardKind == kBoard_Alpine) {
             flare = 0.20833896f;
             kickAngle = 0.2622103f;
-        } else if (BoardKind == 0) {
+        } else if (BoardKind == kBoard_BX) {
             flare = 0.3001892f;
             kickAngle = 0.34918553f;
         } else {
@@ -288,7 +288,7 @@ void cGroundMotion::resolve()
     int onGround = updateGround();
 
     // Hard surfaces take some of the speed into the ground away, keeping the speed.
-    if (SurfaceType != 3 && SurfaceType != 4) {
+    if (SurfaceType != eST_Snow_Powder && SurfaceType != eST_Snow_DeepPowder) {
         float into = Velocity * GroundNormal;
         float oldSpeed = ~Velocity;
         Velocity -= scaled(GroundNormal, into * 0.4f);

@@ -871,11 +871,11 @@ void cLapBoostNode::update()
             }
             gTubeEnds[rider->AIIndex] = type;
         }
-        if (rider->MotionState == 6) {
+        if (rider->MotionState == MS_WipeoutRecover) {
             static_cast<t4Vector&>(rider->Velocity) *= 0.95f;
             continue;
         }
-        if (rider->MotionState == 5) {
+        if (rider->MotionState == MS_Wipeout) {
             rider->Velocity.Vector.X *= 0.95f;
             rider->Velocity.Vector.Y *= 0.95f;
             // The rider's body while he wipes out.
@@ -1180,7 +1180,7 @@ void cZBoostNode::update()
                 if (StateUnknown2C - height < StateUnknown30) {
                     rider->Position.Vector.Z = StateUnknown2C;
                 } else {
-                    if (rider->MotionState == 5) {
+                    if (rider->MotionState == MS_Wipeout) {
                         rider->putAt(t4Vector(rider->Position), t4Vector(rider->Velocity), 0,
                                              rider->Heading, 0.0f);
                     }
@@ -2913,7 +2913,7 @@ void cTrickTriggerNode::update()
             if (owner->ObjNodeType == 0x3EF) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
                 if (rider == Unknown4C) {
-                    if (rider->MotionState == 1) {
+                    if (rider->MotionState == MS_Air) {
                         return;
                     }
                     if (rider->RiderMetrix.Totals.TotalPoints - StateUnknown10 >= StateUnknown0C) {

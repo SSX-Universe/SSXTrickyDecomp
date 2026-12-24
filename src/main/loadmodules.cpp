@@ -2399,11 +2399,11 @@ void cRiderRankingLoad::setupTexts()
     const tBoardInfo* info = &gBoardInfo[rider][board];
     widenText(Text5, info->Unknown00);
     copyText(Text6, LOCALE_getstr(getTexts(), kLoadBoard_titleboardtype));
-    if (info->Unknown08 == 0) {
+    if (info->Unknown08 == kBoard_BX) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEBX));
-    } else if (info->Unknown08 == 1) {
+    } else if (info->Unknown08 == kBoard_Freestyle) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEFreestyle));
-    } else if (info->Unknown08 == 2) {
+    } else if (info->Unknown08 == kBoard_Alpine) {
         copyText(Text7, LOCALE_getstr(getTexts(), kFEAlpine));
     }
     Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Text0));

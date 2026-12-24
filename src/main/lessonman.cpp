@@ -206,8 +206,8 @@ void cLessonMan::restart()
 {
     clearWorld();
     TrickList->Current = 0;
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
     switch (State) {
     case kLessonStatePracticeEnd:
@@ -324,7 +324,7 @@ void cLessonMan::setNextState(int state)
 {
     if (state == kLessonStateBase) {
         startBlack();
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     }
     NextState = state;
 }
@@ -802,12 +802,12 @@ int cLessonMan::updateMenu()
     int pressed = pad->Unknown10 & ~pad->Unknown0C;
     pad->Unknown0C |= pad->Unknown10 & pressed;
     if (state == 2) {
-        if (pressed & 0x20001) {
+        if (pressed & PAD_UP) {
             if (Selected > 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
                 Selected--;
             }
-        } else if (pressed & 0x40002) {
+        } else if (pressed & PAD_DOWN) {
             if (Selected < NumChoices - 1) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
                 Selected++;
@@ -825,7 +825,7 @@ void cLessonMan::clearWorld()
     gBucketMan.purgeBucket(3);
     gBucketMan.purgeBucket(13);
     gBucketMan.purgeBucket(4);
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(12, 0);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, 0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->reset();
     resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Unknown5AE0);
     resetWorld(cAppMan::TheAppMan->Game->AIWorld);
@@ -950,7 +950,7 @@ void cLessonIntroHandler::OnGainState(cLessonMan& man)
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->startScript("RaceInBlocks2", 0);
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(10, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLesson, -1);
 }
 #endif
 
@@ -1003,7 +1003,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
     int pressed = man.updateMenu();
     switch (man.UnknownB0) {
     case 0:
-        if (pressed & 0x100008) {
+        if (pressed & PAD_LEFT) {
             if (man.Unknown50C > 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
                 man.Unknown50C--;
@@ -1012,7 +1012,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                 man.Unknown4E8 = first;
                 man.UnknownB8 = first;
             }
-        } else if (pressed & 0x80004) {
+        } else if (pressed & PAD_RIGHT) {
             if (man.Unknown50C < 5) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
                 man.Unknown50C++;
@@ -1021,14 +1021,14 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                 man.Unknown4E8 = first;
                 man.UnknownB8 = first;
             }
-        } else if (pressed & 0x800) {
+        } else if (pressed & PAD_X) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
             man.UnknownB0 = 1;
             man.setupWaitMenu();
         }
         break;
     case 1:
-        if (pressed & 0x100008) {
+        if (pressed & PAD_LEFT) {
             if (getFirstOfPage(man.Unknown50C) < man.Unknown4E8) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
                 man.Unknown4E8--;
@@ -1038,7 +1038,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                     man.UnknownB8--;
                 }
             }
-        } else if (pressed & 0x80004) {
+        } else if (pressed & PAD_RIGHT) {
             if (man.Unknown4E8 < getFirstOfPage(man.Unknown50C + 1) - 1) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
                 man.Unknown4E8++;
@@ -1048,22 +1048,22 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                     man.UnknownB8++;
                 }
             }
-        } else if (pressed & 0x800) {
+        } else if (pressed & PAD_X) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
             man.UnknownB0 = 2;
             man.setupWaitMenu();
-        } else if (pressed & 0x20) {
+        } else if (pressed & PAD_TRIANGLE) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playBackSound();
             man.UnknownB0 = 0;
             man.setupWaitMenu();
         }
         break;
     case 2:
-        if (pressed & 0x20) {
+        if (pressed & PAD_TRIANGLE) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playBackSound();
             man.UnknownB0 = 1;
             man.setupWaitMenu();
-        } else if (pressed & 0x800) {
+        } else if (pressed & PAD_X) {
             if (man.Selected == 0) {
                 char path[0x100];
                 sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
@@ -1104,8 +1104,8 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
 }
 #endif
@@ -1136,8 +1136,8 @@ INCLUDE_ASM("main/lessonman", OnGainState__24cLessonPreviewEndHandlerR10cLessonM
 #ifdef SKIP_ASM
 void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
 {
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->endLesson();
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     player->Input->Pad->Unknown2C = 0;
@@ -1161,8 +1161,8 @@ void cLessonPreviewEndHandler::OnUpdate(cLessonMan& man)
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
             man.TrickList->Current = 0;
-            cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
-            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(14, -1);
+            cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
+            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
             cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
             cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStatePerform);
         } else if (man.Selected == 2) {
@@ -1188,8 +1188,8 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
     cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     if (replay) {
@@ -1229,8 +1229,8 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     man.UnknownAC = choices[BXrand() % 3];
     cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.LastTrickName[0] = 0;
     gpBXAudio->ClearAndPurge(0);
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
 }
 #endif
@@ -1260,8 +1260,8 @@ INCLUDE_ASM("main/lessonman", OnGainState__25cLessonPracticeEndHandlerR10cLesson
 #ifdef SKIP_ASM
 void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
 {
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->endLesson();
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     player->Input->Pad->Unknown2C = 0;
@@ -1300,8 +1300,8 @@ INCLUDE_ASM("main/lessonman", OnGainState__17cLessonEndHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonEndHandler::OnGainState(cLessonMan& man)
 {
-    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->endLesson();
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     player->Input->Pad->Unknown2C = 0;
@@ -1344,8 +1344,8 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonExitHandlerR10cLessonMan);
 void cLessonExitHandler::OnUpdate(cLessonMan& man)
 {
     cAppMan::TheAppMan->Game->Unknown54 = 1;
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
-    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(14, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
+    cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
 }
 #endif
 

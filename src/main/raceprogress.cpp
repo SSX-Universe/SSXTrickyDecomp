@@ -410,7 +410,7 @@ INCLUDE_ASM("main/raceprogress", addPrizes__14tAIUnknown320Ciii);
 void tAIUnknown320C::addPrizes(int before, int after, int medal)
 {
     if (medal != 3) {
-        ADD_PRIZE(Slot->Id, PRIZE_KIND_7, medal);
+        ADD_PRIZE(Slot->Id, PRIZE_KIND_MEDAL, medal);
     }
     for (int i = 0; i < 4; i++) {
         if (gGameData.isSlotUsed(i)) {
@@ -420,42 +420,42 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
             if (progress->isPageComplete(0)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x2)) {
-                    ADD_PRIZE(i, PRIZE_KIND_5, 1);
+                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 1);
                 }
             }
             if (progress->isPageComplete(1)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x4)) {
-                    ADD_PRIZE(i, PRIZE_KIND_5, 2);
+                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 2);
                 }
             }
             if (progress->isPageComplete(2)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x8)) {
-                    ADD_PRIZE(i, PRIZE_KIND_5, 3);
+                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 3);
                 }
             }
             if (progress->isPageComplete(3)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x10)) {
-                    ADD_PRIZE(i, PRIZE_KIND_5, 4);
+                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 4);
                 }
             }
             if (progress->isPageComplete(4)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x20)) {
-                    ADD_PRIZE(i, PRIZE_KIND_5, 5);
+                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 5);
                 }
             }
             if (progress->isPageComplete(5)) {
                 complete++;
                 if (complete == 6 && !extra->Unknown20) {
-                    ADD_PRIZE(i, PRIZE_KIND_8, gGameData.getRiderId(gGameData.getSlotId(i)));
+                    ADD_PRIZE(i, PRIZE_KIND_TRICK_BOOK_COMPLETED, gGameData.getRiderId(gGameData.getSlotId(i)));
                 }
             }
             int count = gGameData.countNew(gGameData.getSlotId(i));
             if (count > 0) {
-                ADD_PRIZE(i, PRIZE_KIND_9, count);
+                ADD_PRIZE(i, PRIZE_KIND_TRICK_BOOK, count);
             }
         }
     }
@@ -517,11 +517,11 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
             course = kCourseOrder[index + 1].Course;
             if (!((Options->OpenCourses >> course) & 1)) {
                 Options->OpenCourses |= 1 << course;
-                ADD_PRIZE(Slot->Id, PRIZE_KIND_2, course);
+                ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, course);
             }
             if (!Slot->Progress->Unknown24[course].C) {
                 Slot->Progress->Unknown24[course].C = 1;
-                ADD_PRIZE(Slot->Id, PRIZE_KIND_1, course);
+                ADD_PRIZE(Slot->Id, PRIZE_KIND_SSX_COURSE, course);
             }
         }
     } else {
@@ -531,28 +531,28 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
             course = kShowoffCourseOrder[index + 1].Course;
             if (!((Options->OpenCourses >> course) & 1)) {
                 Options->OpenCourses |= 1 << course;
-                ADD_PRIZE(Slot->Id, PRIZE_KIND_2, course);
+                ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, course);
             }
             if (!Slot->Progress->Unknown24[course].D) {
                 Slot->Progress->Unknown24[course].D = 1;
-                ADD_PRIZE(Slot->Id, PRIZE_KIND_0, course);
+                ADD_PRIZE(Slot->Id, PRIZE_KIND_SHOWOFF_COURSE, course);
             }
         }
     }
     int last = kCourseOrder[7].Course;
     if (Slot->Progress->Unknown24[last].B < 3) {
-        int opened = 7;
+        int opened = kVenueUntracked;
         if (!((Options->OpenCourses >> opened) & 1)) {
             Options->OpenCourses |= 1 << opened;
-            ADD_PRIZE(Slot->Id, PRIZE_KIND_2, opened);
+            ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, opened);
             gPrize7Given = true;
         }
     }
     if (Slot->Progress->Unknown24[last].A < 3) {
-        int opened = 6;
+        int opened = kVenuePipedream;
         if (!((Options->OpenCourses >> opened) & 1)) {
             Options->OpenCourses |= 1 << opened;
-            ADD_PRIZE(Slot->Id, PRIZE_KIND_2, opened);
+            ADD_PRIZE(Slot->Id, PRIZE_KIND_COURSE, opened);
             gPrize6Given = true;
         }
     }
@@ -561,7 +561,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
             int index = kFrontEndRiderOrder[i];
             if (!((Options->OpenRiders >> index) & 1)) {
                 Options->OpenRiders |= 1 << index;
-                ADD_PRIZE(Slot->Id, PRIZE_KIND_3, index);
+                ADD_PRIZE(Slot->Id, PRIZE_KIND_CHARACTER, index);
                 break;
             }
         }
@@ -606,7 +606,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
         level = 9;
     }
     if (level >= 0) {
-        ADD_PRIZE(Slot->Id, PRIZE_KIND_6, level);
+        ADD_PRIZE(Slot->Id, PRIZE_KIND_STATUS_LEVEL, level);
         gGameData.Unknown370C = true;
         if (level == 0) {
             Slot->Progress->Unknown5C |= 0x40;

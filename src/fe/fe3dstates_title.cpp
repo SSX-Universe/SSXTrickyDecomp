@@ -64,7 +64,7 @@ void cFE3DStateTitle::onCreateScreen()
 {
     createMenuList(0);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
-    menu->Alignment = 2;
+    menu->Alignment = kAlignLeft;
     addWidgetToEnd(menu);
     int ids[] = { kFEStartGame, kFEDVDContent };
     for (int i = 0; i < 2; i++) {
@@ -305,11 +305,11 @@ void cFE3DStateDVDContent::onCreateScreen()
     static_cast<cFE3DWSingleLineText*>(Unknown58->Entry)->setTextScale(kTitleTextScale);
     Unknown58->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(Unknown58->Entry)->setShadow(0);
-    Unknown58->EntryAlignment = 5;
+    Unknown58->EntryAlignment = kAlignTop | kAlignRight;
     static_cast<cFE3DWSingleLineText*>(Unknown5C->Entry)->setUnicodeStringByID(kFEDVDJukebox);
     static_cast<cFE3DWSingleLineText*>(Unknown5C->Entry)->setTextScale(kTitleTextScale);
     Unknown5C->unknownSlot9(tARGB(0.2f, 1.0f, 1.0f, 1.0f));
-    Unknown5C->EntryAlignment = 5;
+    Unknown5C->EntryAlignment = kAlignTop | kAlignRight;
     static_cast<cFE3DWSingleLineText*>(Unknown5C->Entry)->setShadow(0);
     {
         t4Vector target(-640.0f, 0.0f, 0.0f, 0.0f);
@@ -380,7 +380,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         list->DrawLayer = 2;
         list->ListKind = 1;
         list->FlipInput = 0;
-        list->Alignment = 2;
+        list->Alignment = kAlignLeft;
         list->setPosition(-640.0f, 132.0f, 0.0f, 1.0f);
         setMenuKey(list, 2, -1);
         setMenuKey(list, 4, -1);
@@ -482,8 +482,8 @@ void cFE3DStateDVDContent::onCreateScreen()
         voice->setUnfocusedColour(tARGB(1.0f, 1.0f, 0.5333f, 0.0f));
         voice->unknownSlot9(tARGB(1.0f, 1.0f, 0.5333f, 0.0f));
         voice->setWidget(text);
-        voice->EntryAlignment = 2;
-        voice->WidgetAlignment = 2;
+        voice->EntryAlignment = kAlignLeft;
+        voice->WidgetAlignment = kAlignLeft;
         voice->setPosition(-620.0f, 440.0f, 0.0f, 1.0f);
         voice->setTween(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 40, 0);
         voice->setActive(0);
@@ -651,7 +651,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
     icon->setPosition(100.0f, 400.0f, 0.0f, 1.0f);
     icon->ID = id;
     list->addEntry(icon);
-    list->Alignment = 6;
+    list->Alignment = kAlignTop | kAlignLeft;
     list->ListKind = 1;
     list->Orientation = 1;
     list->Unknown180 = 1;
@@ -740,17 +740,17 @@ void cFE3DStateDVDContent::createJukebox()
     }
     left->setPosition(-600.0f, 0.0f, 0.0f, 1.0f);
     right->setPosition(1020.0f, 0.0f, 0.0f, 1.0f);
-    left->Alignment = 6;
+    left->Alignment = kAlignTop | kAlignLeft;
     left->ListKind = 1;
     left->Orientation = 1;
     left->FlipInput = 0;
     left->Wrap = 1;
-    right->Alignment = 6;
+    right->Alignment = kAlignTop | kAlignLeft;
     right->ListKind = 1;
     right->Orientation = 1;
     right->FlipInput = 0;
     right->Wrap = 1;
-    columns->Alignment = 6;
+    columns->Alignment = kAlignTop | kAlignLeft;
     columns->ListKind = 1;
     columns->FlipInput = 0;
     columns->Orientation = 0;
@@ -777,10 +777,10 @@ void cFE3DStateDVDContent::createJukebox()
     UnknownA4 = new ("f3DVDcurPlayArtist", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->MenuFont);
     static_cast<cFE3DWSingleLineText*>(UnknownA0->Entry)->setUnicodeStringByID(kDVDCurrentPlaying);
     static_cast<cFE3DWSingleLineText*>(UnknownA4->Entry)->setUnicodeStringByID(kDVDArtist);
-    UnknownA0->EntryAlignment = 9;
-    UnknownA4->EntryAlignment = 9;
-    UnknownA0->WidgetAlignment = 10;
-    UnknownA4->WidgetAlignment = 10;
+    UnknownA0->EntryAlignment = kAlignBottom | kAlignRight;
+    UnknownA4->EntryAlignment = kAlignBottom | kAlignRight;
+    UnknownA0->WidgetAlignment = kAlignBottom | kAlignLeft;
+    UnknownA4->WidgetAlignment = kAlignBottom | kAlignLeft;
     UnknownA0->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     UnknownA4->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     static_cast<cFE3DWSingleLineText*>(UnknownA0->Entry)->setShadow(0);
@@ -845,7 +845,7 @@ void cFE3DStateDVDContent::createRiderList()
     list->Orientation = 1;
     list->ListKind = 1;
     list->DrawLayer = 2;
-    list->Alignment = 2;
+    list->Alignment = kAlignLeft;
     list->FlipInput = 0;
     list->setPosition(-640.0f, 132.0f, 0.0f, 1.0f);
     setMenuKey(list, 4, -1);
@@ -897,7 +897,7 @@ void cFE3DStateDVDContent::func_00298368()
     list->Orientation = 1;
     list->ListKind = 1;
     list->DrawLayer = 2;
-    list->Alignment = 2;
+    list->Alignment = kAlignLeft;
     list->FlipInput = 0;
     list->setPosition(-640.0f, 200.0f, 0.0f, 1.0f);
     setMenuKey(list, 4, -1);
