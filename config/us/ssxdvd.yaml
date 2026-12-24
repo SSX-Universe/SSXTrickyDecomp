@@ -118,7 +118,6 @@ segments:
       - [0x9110, cpp, _Unknown/tu_00108110]
       - [0x9310, cpp, _Unknown/tu_00108310]
       - [0x9378, cpp, _Unknown/tu_00108378]
-      - [0xa308, cpp, _Unknown/tu_00109308]
       - [0xa858, cpp, _Unknown/tu_00109858]
       - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
       - [0xbfe8, cpp, _Unknown/tu_0010AFE8]

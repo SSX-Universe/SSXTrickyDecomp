@@ -30,7 +30,6 @@ from splat's empty functions and are no evidence of a file.
 | 107730-108110 | `_Unknown/tu_00107730` | none: it starts where the unit before ends | `_Unknown/tu_00107628` |
 | 108110-108310 | `_Unknown/tu_00108110` | static initialiser 0x108090 ends the file before it | - |
 | 108310-108378 | `_Unknown/tu_00108310` | static initialiser 0x108290 ends the file before it | `_Unknown/tu_00108378` |
-| 109308-109858 | `_Unknown/tu_00109308` | none: it starts where the unit before ends | `_Unknown/tu_00108378` |
 | 109858-10AFE0 | `_Unknown/tu_00109858` | static initialiser 0x1096A8; per-file inline copy 0x109828 end the file before it | - |
 | 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
 | 10B068-10C198 | `_Unknown/tu_0010B068` | static initialiser 0x10AFE8 ends the file before it | - |
@@ -409,6 +408,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 |---|---|---|---|---|
 | 1000B8-102FB0 | `_Unknown/tu_001000B8` | `_Unknown/tu_001000B8`, `_Unknown/tu_00102800`, `_Unknown/tu_001029D0` | cSpinControl::update (0x100908, first unit) calls t4Vector's product with a float, which GCC writes into every object that needs it (34 copies in retail). The first unit has no copy; the next one is 0x102F50, at the end of the third unit, whose own code doesn't call it. cSpinControl's functions stand in all three, and the only static initialiser is 0x102E00 | the copies 0x102E80, 0x102F50 and 0x102F80 behind the static initialiser end the file |
 | 102FB0-105BC0 | `_Unknown/tu_00102FB0` | `_Unknown/tu_00102FB0`, `_Unknown/tu_001055F0`, `_Unknown/tu_00105A60` | cLandNormalControl::gainFocus (0x1049F8, first unit) calls t4Vector's product with a float (34 copies in retail) and the first unit has no copy; the next one is 0x105B90, at the end of the third unit, whose own code doesn't call it. cPrewindControl's functions stand in all three, and the only static initialiser is 0x105B10 | the copy 0x105B90 behind the static initialiser ends the file |
+| 108378-109858 | `_Unknown/tu_00108378` | `_Unknown/tu_00108378`, `_Unknown/tu_00109308` | cAirMotion::resolve (0x108378, first unit) calls the product of two quaternions (5 copies in retail) and t3Vector's scaling (13 copies) and the first unit has no copy; the next ones are 0x109728 and 0x109828, at the end of the second unit, whose own code calls neither. Both units hold only cAirMotion's functions, and the only static initialiser is 0x1096A8 | the copies 0x109728 to 0x109828 behind the static initialiser end the file |
 
 ## Small units kept
 
