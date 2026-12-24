@@ -73,17 +73,17 @@ extern int gRenderAfterUpdates;
 inline void cAppMan::runOneModule()
 {
     int steps = 0;
-    int done = 0;
+    int isEnding = 0;
     ActiveModule->Init();
     endLoadModule();
     ActiveModule->gainFocus();
     Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
-        if (Quit || (!done && Module && Module->continueLoad())) {
-            done = 1;
+        if (Quit || (!isEnding && Module && Module->continueLoad())) {
+            isEnding = 1;
         }
-        if (done && ActiveModule->loseFocus()) {
+        if (isEnding && ActiveModule->loseFocus()) {
             delete ActiveModule;
             ActiveModule = 0;
             if (!Quit) {

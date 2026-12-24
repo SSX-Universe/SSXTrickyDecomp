@@ -26,7 +26,8 @@ enum tBoardKind {
 
 // The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX
 // 3's words (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and
-// 14. kStatAttributes makes the four stats the player sees of them.
+// 14. kStatAttributes makes the four stats the player sees of them. Each is 0 to 255, and the code that uses one turns
+// it into a factor: ability * range / 255 + the least.
 enum tRiderAbility {
     kAbility_Acceleration = 0, // the pull to a surface's own speed, and less friction
     kAbility_AirAdjust = 2, // how fast the rider shifts in the air
