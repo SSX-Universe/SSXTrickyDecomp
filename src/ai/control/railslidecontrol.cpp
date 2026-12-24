@@ -119,16 +119,16 @@ INCLUDE_ASM("ai/control/railslidecontrol", update__17cRailSlideControlRC11tContr
 #ifdef SKIP_ASM
 void cRailSlideControl::update(const tControlCmd& cmd)
 {
-    setupBoostWarp(cmd.CruiseCmd.Unknown4, false);
-    float turn = cmd.CruiseCmd.getUnknown5();
+    setupBoostWarp(cmd.RailslideCmd.BoostHeld, false);
+    float turn = cmd.RailslideCmd.getRailBalance();
     if (Unknown10) {
-        Unknown10 = cmd.CruiseCmd.Unknown1 || cmd.CruiseCmd.Unknown2;
-    } else if (cmd.CruiseCmd.Unknown1) {
+        Unknown10 = cmd.RailslideCmd.JumpPressed || cmd.RailslideCmd.JumpHeld;
+    } else if (cmd.RailslideCmd.JumpPressed) {
         Unknown10 = 1;
     }
     if (cRailSlideControlState::Unknown08 == 0) {
-        if (cmd.CruiseCmd.Unknown3 || cmd.CruiseCmd.getUnknown17() != 0.0f) {
-            float value = cmd.CruiseCmd.getUnknown17();
+        if (cmd.RailslideCmd.SpinMode || cmd.RailslideCmd.getRailSpin() != 0.0f) {
+            float value = cmd.RailslideCmd.getRailSpin();
             if (value != 0.0f) {
                 turn = value;
             }
@@ -138,7 +138,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
             }
         } else {
             setupRailBalance(turn);
-            moveCrouch(cmd.CruiseCmd.getUnknown11());
+            moveCrouch(cmd.RailslideCmd.getCruiseCrouch());
             if (Unknown10) {
                 setControlState(CS_Prewind);
             }
@@ -146,7 +146,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
     } else if (RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
         updateTurn();
     }
-    if (cmd.CruiseCmd.Reset) {
+    if (cmd.RailslideCmd.Reset) {
         resetToPath(101.46069f);
     }
 }

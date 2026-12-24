@@ -27,17 +27,17 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
         cBoarder* rider = this;
         rider->Crouch.set(1.0f);
     } else {
-        moveCrouch(cmd.NaturalAirCmd.getUnknown2());
+        moveCrouch(cmd.NaturalAirCmd.getCruiseCrouch());
     }
-    func_00127918(cmd.NaturalAirCmd.getUnknown26(), cmd.NaturalAirCmd.getUnknown28());
+    func_00127918(cmd.NaturalAirCmd.getShoveSide(), cmd.NaturalAirCmd.getShoveFwd());
     func_00127D08();
-    int isPressed = cmd.NaturalAirCmd.Unknown0;
+    int isPressed = cmd.NaturalAirCmd.GrabPressed;
     if (id == kAID_A_FALLRECOVER) {
         cBoarder* rider = this;
         rider->Unknown1F0.clear();
     } else if (Brake.X == 0.0f && Lean.X == 0.0f && AnimLean.X == 0.0f &&
                PrewindSpin.X == 0.0f && PrewindFlip.X == 0.0f) {
-        if (cmd.NaturalAirCmd.getUnknown8() != 0.0f || Crouch.X < 0.5f || isPressed) {
+        if (cmd.NaturalAirCmd.getCruiseTurn() != 0.0f || Crouch.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Crouch.X);
             if (AirPredictor.getUnknown44() > 0.35f) {
                 playJumpAnim();
@@ -56,14 +56,14 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
     } else if (Lean.Z == 0.0f) {
         Lean.RateSlide(0.0f, 4.0f);
         AnimLean.RateSlide(0.0f, 4.0f);
-        if (PrewindSpin.X != 0.0f && cmd.NaturalAirCmd.getUnknown14() == 0.0f) {
+        if (PrewindSpin.X != 0.0f && cmd.NaturalAirCmd.getPrewindSpin() == 0.0f) {
             PrewindSpin.RateSlide(0.0f, 4.0f);
         }
-        if (PrewindFlip.X != 0.0f && cmd.NaturalAirCmd.getUnknown20() == 0.0f) {
+        if (PrewindFlip.X != 0.0f && cmd.NaturalAirCmd.getPrewindFlip() == 0.0f) {
             PrewindFlip.RateSlide(0.0f, 4.0f);
         }
     } else {
-        setupLean(cmd.NaturalAirCmd.getUnknown8());
+        setupLean(cmd.NaturalAirCmd.getCruiseTurn());
         if (EA::Math::fAbs(cNaturalAirControlState::Unknown08) <= EA::Math::fAbs(Lean.X)) {
             Lean.X = cNaturalAirControlState::Unknown08;
         } else {
@@ -207,11 +207,11 @@ void cSpinControl::update(const tControlCmd& cmd)
     RiderMetrix.evSpin(static_cast<int>(Entry->IsGoofy ? -SpinAngle * 57.295776f : SpinAngle * 57.295776f));
     RiderMetrix.evFlip(static_cast<int>(FlipAngle * 57.295776f));
 
-    float spin = cmd.SpinCmd.getUnknown12();
-    float flip = cmd.SpinCmd.getUnknown14();
-    if (Unknown58 && !cmd.SpinCmd.Unknown10) {
-        spin = cmd.SpinCmd.getUnknown16();
-        flip = cmd.SpinCmd.getUnknown18();
+    float spin = cmd.SpinCmd.getSpin();
+    float flip = cmd.SpinCmd.getFlip();
+    if (Unknown58 && !cmd.SpinCmd.LateSpinMode) {
+        spin = cmd.SpinCmd.getLateSpin();
+        flip = cmd.SpinCmd.getLateFlip();
     }
     if ((spin == 0.0f && flip == 0.0f) || cSpinControlState::Unknown08 == 2) {
         if (cSpinControlState::Unknown08 != 2) {
@@ -316,20 +316,20 @@ void cSpinControl::update(const tControlCmd& cmd)
 
     switch (cSpinControlState::Unknown08) {
     case 0:
-        if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0) ||
+        if (updateTweak(cmd.SpinCmd.Tweak, cmd.SpinCmd.GrabID) ||
             RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_SpinCycle) {
             cSpinControlState::Unknown08 = 1;
         } else {
-            func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
+            func_00127918(cmd.SpinCmd.getShoveSide(), cmd.SpinCmd.getShoveFwd());
         }
         break;
     case 2: {
-        if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0)) {
+        if (updateTweak(cmd.SpinCmd.Tweak, cmd.SpinCmd.GrabID)) {
             Unknown5C = 0;
             Unknown1F0.RateSlide(0.0f, 3.3333333f);
             break;
         }
-        func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
+        func_00127918(cmd.SpinCmd.getShoveSide(), cmd.SpinCmd.getShoveFwd());
         int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
         if (id == kAID_A_OUTOFSPINBS || id == kAID_A_OUTOFSPINFS || id == kAID_A_FAKIETOAIR) {
             break;
@@ -394,8 +394,8 @@ void cSpinControl::update(const tControlCmd& cmd)
                 }
             }
         }
-        float adjustSpin = cmd.SpinCmd.getUnknown20();
-        float adjustFlip = cmd.SpinCmd.getUnknown22();
+        float adjustSpin = cmd.SpinCmd.getAirTurn();
+        float adjustFlip = cmd.SpinCmd.getAirTilt();
         if (Unknown5C) {
             float step = (Entry->Stats[2] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) * 1.3750083f * time;
             if (adjustSpin != 0.0f) {
@@ -428,12 +428,12 @@ void cSpinControl::update(const tControlCmd& cmd)
         break;
     }
     case 1:
-        if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0)) {
+        if (updateTweak(cmd.SpinCmd.Tweak, cmd.SpinCmd.GrabID)) {
             Unknown1F0.RateSlide(0.0f, 3.3333333f);
             AirAdjTargetLR = 0.0f;
             AirAdjTargetFB = 0.0f;
         } else {
-            func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
+            func_00127918(cmd.SpinCmd.getShoveSide(), cmd.SpinCmd.getShoveFwd());
         }
         break;
     }
@@ -450,12 +450,12 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
 {
     float spin = 0.0f;
     float flip = 0.0f;
-    if (cmd.SpinCmd.Unknown10) {
-        spin = cmd.SpinCmd.getUnknown12();
-        flip = -cmd.SpinCmd.getUnknown14();
+    if (cmd.SpinCmd.LateSpinMode) {
+        spin = cmd.SpinCmd.getSpin();
+        flip = -cmd.SpinCmd.getFlip();
     } else {
-        spin = cmd.SpinCmd.getUnknown16();
-        flip = -cmd.SpinCmd.getUnknown18();
+        spin = cmd.SpinCmd.getLateSpin();
+        flip = -cmd.SpinCmd.getLateFlip();
     }
     if (spin != 0.0f || flip != 0.0f) {
         float slope = EA::Math::fATan2(EA::Math::fAbs(flip), EA::Math::fAbs(spin));

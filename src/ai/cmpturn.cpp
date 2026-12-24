@@ -70,34 +70,34 @@ static inline float scaleSetting(float setting, float value)
 }
 #endif
 
-INCLUDE_ASM("ai/cmpturn", followPathCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", followPathCruise__9cComputerP11tControlCmd);
 #ifdef SKIP_ASM
 // Follows the path: steers along it, keeps to a speed zone's speed and boosts when it can. A jump event ahead
 // switches to the jump setup; a rider near by switches to attacking or avoiding him.
-void cComputer::followPathCruise(tComputerInput* input)
+void cComputer::followPathCruise(tControlCmd* cmd)
 {
-    input->Air.Unknown5 = static_cast<int>(calcTurn(IntersectPos) * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(calcTurn(IntersectPos) * 31.0f);
 
     int inZone;
     if (checkForSpeedZone(&mDesiredSpeed, &inZone)) {
         float speed = ~static_cast<t4Vector&>(Velocity);
         if (mDesiredSpeed + SpeedTolerance < speed) {
             if (inZone) {
-                input->Air.Unknown17 = 31;
+                cmd->CruiseCmd.CruiseBrake = 31;
             }
         } else if (speed < scaleSetting(mAccuracy, mDesiredSpeed - SpeedTolerance)) {
             if (inZone) {
-                setupRecklessCrouch(input);
+                setupRecklessCrouch(cmd);
             } else {
-                setupCrouch(input);
+                setupCrouch(cmd);
             }
         }
     } else {
         float level = cBoarderState::BoostPowerBar;
         if (mAccuracy != 1.0f ? level * (mAccuracy / 1.4103198f) >= 1.0f : level >= 1.0f) {
-            input->Air.Unknown3 = 1;
+            cmd->CruiseCmd.BoostHeld = true;
         }
-        setupCrouch(input);
+        setupCrouch(cmd);
     }
 
     int passed;
@@ -117,40 +117,40 @@ void cComputer::followPathCruise(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("ai/cmpturn", jumpSetupCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", jumpSetupCruise__9cComputerP11tControlCmd);
 #ifdef SKIP_ASM
 // Heads for the jump: with no jump event ahead it goes back to following the path. When the jump is close and
 // straight ahead it prewinds; otherwise it crouches or brakes to reach the jump's speed.
-void cComputer::jumpSetupCruise(tComputerInput* input)
+void cComputer::jumpSetupCruise(tControlCmd* cmd)
 {
     int passed;
     int left;
     int right;
     if (!checkForJumpEvent(&mDesiredSpeed, &passed, &left, &right)) {
         setCruiseLogic(1);
-        followPathCruise(input);
+        followPathCruise(cmd);
         return;
     }
 
     float turn = calcTurn(IntersectPos);
-    input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * 31.0f);
     float speed = ~static_cast<t4Vector&>(Velocity);
     if (passed && PathDistXY < 153.10213f && EA::Math::fAbs(turn) < 0.53616524f) {
         setupPrewindState(left, right);
-        input->Air.Unknown1 = 1;
+        cmd->CruiseCmd.JumpPressed = true;
     } else if (speed < mDesiredSpeed - SpeedTolerance) {
-        setupRecklessCrouch(input);
+        setupRecklessCrouch(cmd);
     } else if (mDesiredSpeed + SpeedTolerance < speed) {
-        input->Air.Unknown17 = 31;
+        cmd->CruiseCmd.CruiseBrake = 31;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/cmpturn", attackTargetCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", attackTargetCruise__9cComputerP11tControlCmd);
 #ifdef SKIP_ASM
 // Chases the target rider. More than 90 degrees off, it follows the path and brakes when the target is over 200 away
 // and slower; otherwise it steers at a point 300 ahead of the target along its velocity.
-void cComputer::attackTargetCruise(tComputerInput* input)
+void cComputer::attackTargetCruise(tControlCmd* cmd)
 {
     cBoarder* target = cAppMan::TheAppMan->Game->getRider(mTargetID);
     float angle = minradian(Slots[mTargetID].Theta - PathHeading);
@@ -160,25 +160,25 @@ void cComputer::attackTargetCruise(tComputerInput* input)
     if (EA::Math::fAbs(angle) > 3.1415927f / 2.0f) {
         turn = calcTurn(IntersectPos);
         if (Slots[mTargetID].XYDist > 200.0f && targetSpeed + 0.0f < speed) {
-            input->Air.Unknown17 = 31;
+            cmd->CruiseCmd.CruiseBrake = 31;
         }
     } else {
         t4Vector dir = !static_cast<t4Vector&>(target->Velocity);
         t4Vector aim = static_cast<t4Vector&>(target->Position) + 300.0f * dir;
         if (EA::Math::fAbs(angle) < 0.87266463f) {
             if (EA::Math::fAbs(angle) < 0.2617994f) {
-                setupRecklessCrouch(input);
+                setupRecklessCrouch(cmd);
             } else {
-                setupCrouch(input);
+                setupCrouch(cmd);
             }
         } else if (speed < targetSpeed - 0.0f) {
-            setupCrouch(input);
+            setupCrouch(cmd);
         } else if (targetSpeed + 0.0f < speed) {
-            input->Air.Unknown17 = 31;
+            cmd->CruiseCmd.CruiseBrake = 31;
         }
         turn = calcTurn(aim);
     }
-    input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * 31.0f);
 
     int passed;
     int left;
@@ -195,11 +195,11 @@ void cComputer::attackTargetCruise(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("ai/cmpturn", avoidTargetCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", avoidTargetCruise__9cComputerP11tControlCmd);
 #ifdef SKIP_ASM
 // Keeps out of the target rider's way. More than 90 degrees off, or when the target isn't in the way or is faster, it
 // follows the path; otherwise it steers past him, at the path's point turned by the angle that misses him by 150.
-void cComputer::avoidTargetCruise(tComputerInput* input)
+void cComputer::avoidTargetCruise(tControlCmd* cmd)
 {
     cBoarder* target = cAppMan::TheAppMan->Game->getRider(mTargetID);
     float angle = minradian(Slots[mTargetID].Theta - PathHeading);
@@ -209,15 +209,15 @@ void cComputer::avoidTargetCruise(tComputerInput* input)
     if (EA::Math::fAbs(angle) > 3.1415927f / 2.0f) {
         turn = calcTurn(IntersectPos);
         if (speed < targetSpeed) {
-            setupRecklessCrouch(input);
+            setupRecklessCrouch(cmd);
         } else {
-            setupCrouch(input);
+            setupCrouch(cmd);
         }
     } else {
         float miss = EA::Math::fATan2(150.0f, Slots[mTargetID].XYDist);
         if (miss < EA::Math::fAbs(angle) || speed <= targetSpeed) {
             turn = calcTurn(IntersectPos);
-            setupCrouch(input);
+            setupCrouch(cmd);
         } else {
             miss = angle > 0.0f ? angle - miss : miss - angle;
             float sine;
@@ -231,10 +231,10 @@ void cComputer::avoidTargetCruise(tComputerInput* input)
             aim.Vector.Z = IntersectPos.Vector.Z;
             aim.Vector.W = 1.0f;
             turn = calcTurn(aim);
-            setupRecklessCrouch(input);
+            setupRecklessCrouch(cmd);
         }
     }
-    input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * 31.0f);
 
     int passed;
     int left;

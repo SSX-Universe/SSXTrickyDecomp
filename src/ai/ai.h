@@ -14,7 +14,7 @@ class cDebugMenu;
 class cPlayerShadow;
 struct tARGB;
 class cGraphicsMan;
-union tComputerInput;
+union tControlCmd;
 struct tAIUnknownWipeOut;
 struct tCharModel;
 
@@ -46,7 +46,6 @@ class cAIWorld;
 class cComputer;
 class cPlayer;
 class cInput;
-union tComputerInput; // defined in ai/boarderstate.h or ai/computer.cpp
 class cUnknownTextTable;
 class tSequenceAnim;
 

@@ -10,7 +10,7 @@ class cBxReplayFrame;
 class cInput;
 class cPadDevice;
 class cReplayCache;
-union tComputerInput;
+union tControlCmd;
 
 // The pad rumble of a player (SSX 3 keeps its two levels in cPlayer itself).
 // Descriptive name: The pad rumble of a player.
@@ -39,7 +39,7 @@ public:
     virtual ~cPlayer();
     // These override the rider's virtuals of the same address (cPlayer's vtable of the rider is at 0x36F168).
     virtual void update();
-    virtual void getControlCmd(tComputerInput* input);
+    virtual void getControlCmd(tControlCmd* cmd);
     // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     // Descriptive name: shakes the player's pad by an amount.

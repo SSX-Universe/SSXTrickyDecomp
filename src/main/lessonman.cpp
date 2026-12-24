@@ -279,9 +279,9 @@ void cLessonMan::showPose()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP14tComputerInput);
+INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP11tControlCmd);
 #ifdef SKIP_ASM
-void cLessonMan::stepTrickInput(tComputerInput* input)
+void cLessonMan::stepTrickInput(tControlCmd* cmd)
 {
     if (isPreviewing()) {
         if (Recording->Current < Recording->Total) {

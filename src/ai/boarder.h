@@ -16,7 +16,7 @@
 
 class cBoarderHandler;
 class cBxCamera;
-union tComputerInput;
+union tControlCmd;
 struct tAIUnknownWipeOut;
 
 // A matrix of the rider at 0x5760, unnamed: his constructor runs one for each of its rows. Size 0x40.
@@ -234,7 +234,7 @@ public:
     void savePrevGridCell() { PrevGridCell = GridCell; }
     // Descriptive name: forgets the grid cell he was in on the tick before.
     void clearPrevGridCell() { PrevGridCell = -1; }
-    virtual void getControlCmd(tComputerInput*) {}
+    virtual void getControlCmd(tControlCmd*) {}
     int func_00122E48() { return Driver; }
     int func_00122E40() { return BoardKind; }
     int getMotionState() { return MotionState; }

@@ -59,9 +59,9 @@ INCLUDE_ASM("ai/control/gatecontrol", update__17cGate2BaseControlRC11tControlCmd
 #ifdef SKIP_ASM
 void cGate2BaseControl::update(const tControlCmd& cmd)
 {
-    setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
-    setupLean(cmd.CruiseCmd.getUnknown5());
-    func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
+    setupBoostWarp(cmd.CruiseCmd.BoostHeld, cmd.CruiseCmd.BoostPressed);
+    setupLean(cmd.CruiseCmd.getCruiseTurn());
+    func_00127918(cmd.CruiseCmd.getShoveSide(), cmd.CruiseCmd.getShoveFwd());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
@@ -90,9 +90,9 @@ void cGateAnticipateControl::update(const tControlCmd& cmd)
     float previous = GateRock.X;
     float highest = RiderAnim.getCurrentAnimMarkTime(1, kSEQR_Body);
     float target;
-    if (cmd.GateCmd.getUnknown0() > 0.0f) {
+    if (cmd.GateCmd.getAnticipate() > 0.0f) {
         target = highest;
-    } else if (cmd.GateCmd.getUnknown0() < 0.0f) {
+    } else if (cmd.GateCmd.getAnticipate() < 0.0f) {
         target = 0.0f;
     } else {
         target = highest * 0.5f;

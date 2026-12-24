@@ -33,10 +33,6 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "world/coursedata.h"
 #endif
 
-union tComputerInput {
-    unsigned int Word;
-};
-
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM
 cBoarder::cBoarder()
@@ -363,9 +359,9 @@ void cBoarder::update()
         }
         SnowDensity = rateslide(SnowDensity, time, 1.0f / 120.0f);
 
-        tComputerInput input;
-        getControlCmd(&input);
-        Unknown5AE0->updateControl(reinterpret_cast<const tControlCmd&>(input));
+        tControlCmd cmd;
+        getControlCmd(&cmd);
+        Unknown5AE0->updateControl(cmd);
         LastImpactNormal *= 0.98f;
         NormalDivergence *= 0.95603746f;
         if (NormalDivergence > 4.492007f) {
@@ -2765,7 +2761,7 @@ INCLUDE_ASM("ai/boarder", func_00122E40__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122E48__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP14tComputerInput);
+INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP11tControlCmd);
 
 INCLUDE_ASM("ai/boarder", clearPrevGridCell__8cBoarder);
 
