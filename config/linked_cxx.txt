@@ -291,3 +291,16 @@ fe/fe3dstatemcoverlay
 camera/offlineobject
 ai/aistate
 ai/boardercontrol
+fe/fe3dstate
+util/bxmemcard
+intersect/worldline
+intersect/worldsphere
+gamesock/commdriver
+gamesock/deci2copydatacommdriver
+gamesock/deci2packetlink
+video/ps2videoplayer
+intersect/tree
+intersect/bxtree
+intersect/worldinttypes
+sound/icepick/worldtrigger
+render/pictureman

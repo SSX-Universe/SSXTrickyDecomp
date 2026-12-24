@@ -6,6 +6,7 @@
 
 struct tARGB;
 struct tLightMats; // render/ps2graphicsman.h
+struct t4Matrix;
 class cLightInst;
 
 // A light of the course data (SSX 3's name). Only the members decompiled code uses are named. Size 0x5C.
@@ -56,5 +57,10 @@ void setLightMats(tLightMats* mats, const t4Vector* ambient, const t4Vector* dir
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2, const t4Vector* colour2);
 // Descriptive name: fills in light matrices without lights and with full ambient light.
 void clearLightMats(tLightMats* mats); // no lights, full ambient
+
+// Turns the lights' directions into a model's space, by its matrix without the position. Column i of the first matrix is
+// light i's direction, and the last row of the second, which has their colours, is the ambient colour.
+// Descriptive name: turns the lights' directions into a model's space.
+void turnLightMats(tLightMats* lights, const t4Matrix* transform);
 
 #endif /* RENDER_LIGHTMAN_H */

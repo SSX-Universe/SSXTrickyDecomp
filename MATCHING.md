@@ -18,11 +18,11 @@ Snapshot as of 2026-12-24.
 
 Of the matching functions, 485 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 106 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 485 of the matching functions (23,720 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 486 of the matching functions (23,768 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,173 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,172 matching functions written as C++ by hand.
 
 Code matched: 1,849,004 of 1,987,712 bytes (93.02%).
 
@@ -9274,7 +9274,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0021E860(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `interpolateSoundCurve(int, int)` | Matching | 100.00% | 200 |
 | `cBXAudio::isMusicDone` | Matching | 100.00% | 32 |
-| `RunBoardProgram(tBoardProg *, cBoarder *, int *, int *)` | Partial | 99.30% | 1448 |
+| `RunBoardProgram(tBoardProg *, cBoarder *, int *, int *)` | Partial | 99.32% | 1448 |
 | `cBXAudio::InGameLoad` | Partial | 98.70% | 1600 |
 
 ### `sound/controller`
@@ -9420,7 +9420,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `GetAudioVolumeTriggers(void *, int, int &, int &, int &, int &)` | Matching | 100.00% | 328 |
 | `cWorldSound::TriggerWorldAudio(t4Vector const &, int)` | Matching | 100.00% | 1928 |
 | `global constructors keyed to cWorldSound::TriggerWorldAudio(t4Vector const &, int)` | Matching | 100.00% | 128 |
-| `func_0022BDE8(t3Vector const &, t3Vector const &)` | Matching | 100.00% | 48 |
+| `func_0022BDE8(t3Vector const &, t3Vector const &)` | Matching (inline copy) | 100.00% | 48 |
 
 ### `sound/icepick/worldtriggermanager`
 

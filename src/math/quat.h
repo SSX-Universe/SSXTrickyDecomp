@@ -2,12 +2,10 @@
 #ifndef MATH_QUAT_H
 #define MATH_QUAT_H
 
+#include "bx/math3d.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
 #include "math/vector.h"
-
-float fSin(float angle); // the sine
-void fSinCos(float angle, float* sine, float* cosine);
 
 // tquat itself is in math/vector.h, before the empty constructors; see there.
 

@@ -11,6 +11,7 @@
 #ifdef SKIP_ASM
 // The static initialiser at the end of the file is for the header's colours.
 #include "ui/overlaycolours.h"
+#include "sound/icepick/worldtrigger.h"
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
@@ -266,13 +267,6 @@ float cWorldSound::CalculateVolume(float type, float distance)
 
 INCLUDE_ASM("sound/icepick/worldtrigger", _GLOBAL_$I$TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
 INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BDE8__FRC8t3VectorT0);
-#ifdef SKIP_ASM
-// The dot product.
-float func_0022BDE8(const t3Vector& a, const t3Vector& b)
-{
-    return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
-}
-#endif
 
 INCLUDE_RODATA("sound/icepick/worldtrigger", D_003A0968);
 

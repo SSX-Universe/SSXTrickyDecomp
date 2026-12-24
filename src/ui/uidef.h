@@ -242,4 +242,8 @@ struct t4Matrix;
 // Descriptive name: Copies a matrix.
 void copyMatrix(t4Matrix* out, const t4Matrix* in);
 
+// A member of an object the callers pass in a0 (not used here); the record index is the second argument.
+// Descriptive name: Returns the overlay picture with the index.
+void* getOverlay(void* object, int index);
+
 #endif /* UI_UIDEF_H */

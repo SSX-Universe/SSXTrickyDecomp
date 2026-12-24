@@ -9,8 +9,6 @@
 #include "ui/overlaycolours.h"
 #endif
 
-void fSinCos(float angle, float* sine, float* cosine);
-float fCos(float angle); // the cosine (fCos in SSX 3)
 #ifdef SKIP_ASM
 // Descriptive name: The rider's collision spheres tested while on the ground.
 unsigned int kGroundSphereMask = 3;

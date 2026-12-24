@@ -6,6 +6,8 @@
 #include "math/vector.h"
 #include "render/mdfblendedmatrix.h"
 
+class cBoarderModel;
+
 struct SHAPE;
 class cBoarderSkeleton;
 
@@ -210,5 +212,9 @@ public:
     /* 0x40 */ cMdfMemBank* Unknown40;
     /* 0x44 */ cMdfMemBank* Unknown44;
 };
+
+// Drops what the parts with ID 1 loaded, and all that is in the second block.
+// Descriptive name: Drops the board parts of every model and empties the second pool.
+void resetBoards(cBoarderModel* model);
 
 #endif /* ANIMATION_BOARDERMODEL_H */

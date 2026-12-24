@@ -88,7 +88,9 @@ INCLUDE_ASM("intersect/bxtree", IsRiderTreeCollision__12bxSphereTreePC18cBoarder
 #ifdef SKIP_ASM
 bool bxSphereTree::IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm)
 {
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     if (!isSphereCollision(rider->boundCen, rider->boundRad, transCenter, 0, 0, hitPos, hitNorm)) {
         return false;
     }
@@ -126,7 +128,9 @@ INCLUDE_ASM("intersect/bxtree", Draw__12bxSphereTree);
 // Draws the tree's leaf spheres (debug).
 void bxSphereTree::Draw()
 {
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     drawLeaves(treeInfo->depth, transCenter, 0, 0);
 }
 #endif
