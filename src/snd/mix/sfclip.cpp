@@ -10,7 +10,7 @@ INCLUDE_ASM("snd/mix/sfclip", SFILTER_clip);
 // each sample is clamped to the node's range and multiplied by the gain >> 7, four at a time.
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
-    CLIPSTATE* clipper = (CLIPSTATE*)pstate;
+    CLIPSTATE* clipper = static_cast<CLIPSTATE*>(pstate);
     int i;
     short* sp;
     short* dp;

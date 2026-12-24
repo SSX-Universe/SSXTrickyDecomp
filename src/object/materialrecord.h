@@ -23,11 +23,17 @@ struct tTextureList {
 };
 
 // A material. Size 0x48.
+// Bits of tMaterialRecord::Flags (our names).
+enum eMaterialFlags {
+    MATERIAL_BLENDED = 0x20000, // drawn after what isn't blended
+    MATERIAL_SORTED = 0x40000, // blended, and sorted by its distance
+};
+
 struct tMaterialRecord {
     // The first is the one drawn, the others are -1. One array: cTexFlip::init clears them with a loop from 1 to 3.
     /* 0x00 */ short Textures[4];
     /* 0x08 */ char Unknown08[0x38];
-    /* 0x40 */ int Unknown40;
+    /* 0x40 */ int Flags;
     union { // SSX 3's tTextureFlipID
         /* 0x44 */ int m_iTextureFlip; // an index or -1 until the course is resolved
         /* 0x44 */ tTextureFlipRecord* TextureFlip; // 0 for a still material

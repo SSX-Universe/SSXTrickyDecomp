@@ -163,6 +163,30 @@ struct tReplayManSaveHeader {
     /* 0x2C */ int Player;
     /* 0x30 */ char Unknown30[0x14];
 };
+
+// The stages of writing a replay, one after the other (WriteState), named after the functions that write them; HighlightsStart,
+// SnapShotsStart, End and Done are descriptive.
+enum tReplayWriteState {
+    kWrite_HeaderStart,
+    kWrite_Header,
+    kWrite_CamerasStart,
+    kWrite_Cameras,
+    kWrite_FramesStart,
+    kWrite_Frames,
+    kWrite_HighlightsStart,
+    kWrite_Highlights,
+    kWrite_InputStart,
+    kWrite_Input,
+    kWrite_SnapShotsStart,
+    kWrite_SnapShots,
+    kWrite_PadStart,
+    kWrite_Pad,
+    kWrite_CheckSumStart,
+    kWrite_CheckSum,
+    kWrite_End,
+    kWrite_Done,
+};
+
 class cReplay {
 public:
     cReplay(int players, int count, int minutes);

@@ -621,37 +621,37 @@ int cCourseResolve_Common::ResolveModelPointers(int count, int* pointers, int of
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveModels__21cCourseResolve_CommoniP12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_common", ResolveModels__21cCourseResolve_CommoniP12tModelRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveModels(int count, tPS2ModelDMA* models)
+int cCourseResolve_Common::ResolveModels(int count, tModelRecord* models)
 {
     ResolveDebugPrint("### RESOLVING MODELS");
     for (int i = 0; i < count; i++) {
         ResolveModel(models);
-        models = reinterpret_cast<tPS2ModelDMA*>(reinterpret_cast<char*>(models) + models->Length);
+        models = reinterpret_cast<tModelRecord*>(reinterpret_cast<char*>(models) + models->Length);
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveModel__21cCourseResolve_CommonP12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_common", ResolveModel__21cCourseResolve_CommonP12tModelRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
+int cCourseResolve_Common::ResolveModel(tModelRecord* model)
 {
     ResolveDebugPrint("### RESOLVING MODEL");
     ResolveDebugPrint("%-24s  %-6d", "Model Length", model->Length);
-    ResolveDebugPrint("%-24s  %-6d", "Num Meshes", model->NumHierarchies);
-    ResolveDebugPrint("%-24s  %-6d", "Heirarchy Offset", model->HierarchyOffset);
-    ResolveDebugPrint("%-24s  %-6d", "Material Block Offset", model->MaterialBlockOffset);
+    ResolveDebugPrint("%-24s  %-6d", "Num Meshes", model->m_iNumMeshes);
+    ResolveDebugPrint("%-24s  %-6d", "Heirarchy Offset", model->m_iMeshes);
+    ResolveDebugPrint("%-24s  %-6d", "Material Block Offset", model->m_iMaterialBlock);
     ResolveDebugPrint("%-24s  %-5.2f", "AnimTime", static_cast<double>(model->AnimTime));
-    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "Vertex Scale", static_cast<double>(model->VertexScale[0]),
-                      static_cast<double>(model->VertexScale[1]), static_cast<double>(model->VertexScale[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "Vertex Scale", static_cast<double>(model->Scale.Vector.X),
+                      static_cast<double>(model->Scale.Vector.Y), static_cast<double>(model->Scale.Vector.Z));
     ResolveDebugPrint("%-24s  %-6d", "Num Contexts", model->NumContexts);
     ResolveDebugPrint("%-24s  %-6d", "Num Strips", model->NumStrips);
     ResolveDebugPrint("%-24s  %-6d", "Num Strip Verts", model->NumStripVerts);
-    model->HierarchyOffset += reinterpret_cast<int>(model);
-    model->MaterialBlock = RefMan.MaterialBlocks[model->MaterialBlockOffset];
-    ResolveModelHierarchies(model->NumHierarchies, model->Hierarchies);
+    model->m_iMeshes += reinterpret_cast<int>(model);
+    model->m_MaterialBlock = static_cast<tMaterialBlockRecord*>(RefMan.MaterialBlocks[model->m_iMaterialBlock]);
+    ResolveModelHierarchies(model->m_iNumMeshes, model->m_Meshes);
     return 1;
 }
 #endif
@@ -674,14 +674,14 @@ INCLUDE_RODATA("main/courseresolve_common", D_003A6C80);
 
 INCLUDE_RODATA("main/courseresolve_common", D_003A6C90);
 
-INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
+INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResolve_CommoniP10tModelMesh);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
+int cCourseResolve_Common::ResolveModelHierarchies(int count, tModelMesh* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING MODEL HEIRARCHIES");
     for (int i = 0; i < count; i++) {
         ResolveDebugPrint("### RESOLVING MODEL HEIRARCHY");
-        ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
+        ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->Parent);
         ResolveDebugPrint("%-24s  %-6d", "Mesh LOD HI Offset", hierarchies->MeshLodHiOffset);
         ResolveDebugPrint("%-24s  %-6d", "Mesh LOD MED Offset", hierarchies->MeshLodMedOffset);
         ResolveDebugPrint("%-24s  %-6d", "Mesh LOD LO Offset", hierarchies->MeshLodLoOffset);
@@ -734,17 +734,17 @@ int cCourseResolve_Common::ResolveMesh(tPS2Mesh* mesh)
 {
     ResolveDebugPrint("### RESOLVING MESH");
     ResolveDebugPrint("%-24s  %-6d", "Length", mesh->Length);
-    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Min", static_cast<double>(mesh->BBoxMin[0]),
-                      static_cast<double>(mesh->BBoxMin[1]), static_cast<double>(mesh->BBoxMin[2]));
-    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Max", static_cast<double>(mesh->BBoxMax[0]),
-                      static_cast<double>(mesh->BBoxMax[1]), static_cast<double>(mesh->BBoxMax[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Min", static_cast<double>(mesh->BBoxMin.Vector.X),
+                      static_cast<double>(mesh->BBoxMin.Vector.Y), static_cast<double>(mesh->BBoxMin.Vector.Z));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Max", static_cast<double>(mesh->BBoxMax.Vector.X),
+                      static_cast<double>(mesh->BBoxMax.Vector.Y), static_cast<double>(mesh->BBoxMax.Vector.Z));
     ResolveDebugPrint("%-24s  %-6d", "Flags", mesh->Flags);
     ResolveDebugPrint("%-24s  %-6d", "Num Contexts", mesh->NumContexts);
     ResolveDebugPrint("%-24s  %-6d", "Num Faces", mesh->NumFaces);
-    mesh->Contexts = reinterpret_cast<tPS2MeshContext**>(reinterpret_cast<int>(mesh->Contexts) + reinterpret_cast<int>(mesh));
+    mesh->Contexts = addOffset(mesh->Contexts, mesh);
     tPS2MeshContext** context = mesh->Contexts;
     for (int i = 0; i < mesh->NumContexts; i++) {
-        *context = reinterpret_cast<tPS2MeshContext*>(reinterpret_cast<int>(*context) + reinterpret_cast<int>(context));
+        *context = addOffset(*context, context);
         ResolveMeshContext(*context);
         context++;
     }
@@ -871,28 +871,28 @@ int cCourseResolve_Common::ResolveMaterialBlocks(int count, int* blocks)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveAnimation__21cCourseResolve_CommonP13tPS2Animation);
+INCLUDE_ASM("main/courseresolve_common", ResolveAnimation__21cCourseResolve_CommonP11tAnimRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveAnimation(tPS2Animation* animation)
+int cCourseResolve_Common::ResolveAnimation(tAnimRecord* animation)
 {
     ResolveDebugPrint("### RESOLVING ANIMATION");
-    animation->ChannelsOffset += reinterpret_cast<int>(animation);
-    tPS2ChannelRef* channel = animation->Channels;
-    for (int i = 0; i < animation->NumChannels; i++) {
+    animation->m_pChannels = addOffset(animation->m_pChannels, animation);
+    tChannelRef* channel = animation->m_pChannels;
+    for (int i = 0; i < animation->m_NumChannels; i++) {
         channel->Offset += reinterpret_cast<int>(animation);
-        ResolveChannel(channel->Channel);
+        ResolveChannel(channel->Pointer);
         channel++;
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveChannel__21cCourseResolve_CommonP11tPS2Channel);
+INCLUDE_ASM("main/courseresolve_common", ResolveChannel__21cCourseResolve_CommonP14tChannelRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveChannel(tPS2Channel* channel)
+int cCourseResolve_Common::ResolveChannel(tChannelRecord* channel)
 {
     ResolveDebugPrint("### RESOLVING CHANNEL");
-    channel->Offset += (int)channel;
+    channel->m_pSegment = addOffset(channel->m_pSegment, channel);
     return 1;
 }
 #endif

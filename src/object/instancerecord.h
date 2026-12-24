@@ -5,34 +5,59 @@
 
 #include "math/matrix.h"
 #include "math/vector.h"
+#include "object/animrecord.h"
 #include "object/materialrecord.h"
+#include "object/meshrecord.h"
 
 class cBxObjNode;
 class cControllerNode;
-struct tMeshQuadRecord;
 
-// One mesh of a model. Size 0x18.
+// One mesh of a model, in up to three levels of detail (the resolver's "Mesh LOD HI", "MED" and "LO"). Size 0x18. The offsets are
+// from the record itself, and are resolved to pointers.
 struct tModelMesh {
-    /* 0x00 */ int Unknown00; // the parent mesh, -1 for none
-    /* 0x04 */ tMeshQuadRecord* Data; // 0 for none
-    /* 0x08 */ char Unknown08[8];
-    /* 0x10 */ struct tAnimRecord* Unknown10; // its animation, 0 for none
-    /* 0x14 */ const t4Matrix* Unknown14; // its place when it has no animation, 0 for none
+    /* 0x00 */ int Parent; // the parent mesh, -1 for none
+    union {
+        /* 0x04 */ int MeshLodHiOffset;
+        /* 0x04 */ tPS2Mesh* MeshLodHi; // 0 for none
+    };
+    union {
+        /* 0x08 */ int MeshLodMedOffset;
+        /* 0x08 */ tPS2Mesh* MeshLodMed;
+    };
+    union {
+        /* 0x0C */ int MeshLodLoOffset;
+        /* 0x0C */ tPS2Mesh* MeshLodLo;
+    };
+    union {
+        /* 0x10 */ int AnimationOffset;
+        /* 0x10 */ tAnimRecord* Animation; // 0 for none
+    };
+    union {
+        /* 0x14 */ unsigned int MatrixOffset; // -1 for the identity matrix
+        /* 0x14 */ const t4Matrix* Matrix; // its place when it has no animation
+    };
 };
 
-// A model, as far as the controller nodes use it (the SSX 3 decomp's tModelRecord has a resource ID, then the
-// mesh count, then the mesh table).
+// A model (the SSX 3 decomp's tModelRecord has a resource ID, then the mesh count, then the mesh table). The models follow each
+// other, each starting with its length. The names without an m are the resolver's debug strings.
 struct tModelRecord {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int m_iNumMeshes;
+    /* 0x00 */ int Length;
+    /* 0x04 */ int m_iNumMeshes;
     union {
-        /* 0x8 */ int m_iMeshes; // an offset until the course is resolved
-        /* 0x8 */ tModelMesh* m_Meshes;
+        /* 0x08 */ int m_iMeshes; // an offset from the model until the course is resolved
+        /* 0x08 */ tModelMesh* m_Meshes;
     };
-    /* 0xC */ tMaterialBlockRecord* UnknownC; // the material block its instances are drawn with (renderModels)
-    /* 0x10 */ int Unknown10; // flags; bit 0: a crowd
-    /* 0x14 */ float Unknown14; // the length of its animation in 30ths of a second
-    /* 0x18 */ t3Vector Unknown18; // the scale of the packed vertices
+    union { // the block that its instances are drawn with
+        /* 0x0C */ int m_iMaterialBlock; // the block's number until the course is resolved
+        /* 0x0C */ tMaterialBlockRecord* m_MaterialBlock;
+    };
+    /* 0x10 */ int Flags; // bit 0: a crowd
+    /* 0x14 */ float AnimTime; // the length of its animation in 30ths of a second
+    /* 0x18 */ t3Vector Scale; // of the packed vertices
+    /* 0x24 */ int NumContexts;
+    /* 0x28 */ char Unknown28[4];
+    /* 0x2C */ int NumStrips;
+    /* 0x30 */ int NumStripVerts;
 };
 
 // Descriptive names: bits of tInstanceRecord::m_iFlags. The low half is the state while the course is played.

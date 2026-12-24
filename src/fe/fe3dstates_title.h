@@ -219,10 +219,54 @@ public:
     /* 0x9C */ cFE3DIcon* Unknown9C;
     /* 0xA0 */ cFE3DWEntry* UnknownA0;
     /* 0xA4 */ cFE3DWEntry* UnknownA4;
-    /* 0xA8 */ int UnknownA8;
+    /* 0xA8 */ int UnknownA8; // a tDVDMenuStep
     /* 0xAC */ int UnknownAC;
     /* 0xB0 */ int UnknownB0;
     /* 0xB4 */ int UnknownB4;
+};
+
+// Descriptive names, after EA's texts for them (kFEDVDSSX and on): the entries of the DVD menu.
+enum tDVDMenuEntry {
+    kDVDEntry_SSX = 0,
+    kDVDEntry_Tricks = 1,
+    kDVDEntry_Tracks = 2,
+    kDVDEntry_Characters = 3,
+    kDVDEntry_Voices = 4,
+    kDVDEntry_Music = 5,
+    kDVDEntry_Audio = 6,
+    kDVDEntry_Jukebox = 7,
+    kDVDEntry_Demos = 8,
+};
+
+// Descriptive names: what the DVD menu is doing between two of its lists; none while the player can choose.
+enum tDVDMenuStep {
+    kDVDStep_None = 0,
+    kDVDStep_ShowMenu = 1,
+    kDVDStep_LeaveMenu = 2,
+    kDVDStep_ShowRiders = 3,
+    kDVDStep_LeaveRiders = 4,
+    kDVDStep_RidersToMenu = 5,
+    kDVDStep_ShowVideos = 6,
+    kDVDStep_LeaveVideos = 7,
+    kDVDStep_ShowJukebox = 8,
+    kDVDStep_LeaveJukebox = 9,
+    kDVDStep_ShowDemos = 10,
+    kDVDStep_LeaveDemos = 11,
+};
+
+// The entries of the first menu, and the events of the next one (their ID); named after EA's texts for them.
+enum tFEModeSelectEntry {
+    kModeSelect_Practice,
+    kModeSelect_SingleEvent,
+    kModeSelect_WorldCircuit,
+};
+
+enum tFEEvent {
+    kFEEvent_TimeChallenge,
+    kFEEvent_FreeRide,
+    kFEEvent_Race,
+    kFEEvent_ShowOff,
+    kFEEvent_TrickTutorial,
 };
 
 class cFE3DStateModeSelect : public cFE3DState {

@@ -688,21 +688,21 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
     int frame = 0;
     int collideMesh = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10 && animated) {
-            int parentMesh = mesh->Unknown00;
+        if (mesh->Animation && animated) {
+            int parentMesh = mesh->Parent;
             if (parentMesh != -1) {
                 matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++) * matrices[parentMesh];
             } else {
                 matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++);
             }
         } else {
-            if (mesh->Unknown14) {
-                matrices[i] = *mesh->Unknown14;
+            if (mesh->Matrix) {
+                matrices[i] = *mesh->Matrix;
             } else {
                 matrices[i] = t4Matrix::Identity;
             }
-            if (mesh->Unknown00 != -1) {
-                matrices[i] = matrices[i] * matrices[mesh->Unknown00];
+            if (mesh->Parent != -1) {
+                matrices[i] = matrices[i] * matrices[mesh->Parent];
             }
         }
         t4Matrix world = matrices[i] * *root;
@@ -712,26 +712,26 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
             test->UnTransform();
         }
         test->Transform(inverse);
-        if (mesh->Data) {
+        if (mesh->MeshLodHi) {
             t4Vector point;
             t4Vector normal;
             float t;
             bool hit;
             bxSphereTree* tree = 0;
             if (method == 2) {
-                hit = test->IsBoxInt(mesh->Data->BBoxMin, mesh->Data->BBoxMax, &point, &normal, &t);
+                hit = test->IsBoxInt(mesh->MeshLodHi->BBoxMin, mesh->MeshLodHi->BBoxMax, &point, &normal, &t);
             } else if (method == 3) {
                 tree = getMeshTree(table, inst, collideMesh++);
                 hit = test->IsSphTreeInt(tree, &point, &normal, &t);
             } else {
                 const tPolyModelMesh* polyMesh = getMeshPolyModel(table, inst, collideMesh++);
-                hit = test->IsMeshInt(polyMesh, mesh->Data->Flags & 1, &point, &normal, &t);
+                hit = test->IsMeshInt(polyMesh, mesh->MeshLodHi->Flags & 1, &point, &normal, &t);
             }
             if (hit && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal)) {
                 info->Ipos = world * point;
                 info->Inorm = world * normal;
                 if (inst->UnknownEC->SurfaceType != eST_Undefined) {
-                    if (mesh->Unknown10) {
+                    if (mesh->Animation) {
                         info->HitType = kHit_AnimatedSurface;
                     } else {
                         info->HitType = kHit_Surface;

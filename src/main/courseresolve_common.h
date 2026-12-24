@@ -11,12 +11,12 @@ struct tPS2TGroup;
 struct tPS2TGroupData;
 struct tResolveFile;
 struct tPS2INode;
-struct tPS2ModelDMA;
-struct tPS2Hierarchy;
+struct tModelRecord;
+struct tModelMesh;
 struct tPS2Mesh;
 struct tPS2MeshContext;
-struct tPS2Animation;
-struct tPS2Channel;
+struct tAnimRecord;
+struct tChannelRecord;
 struct tPS2ParticleModel;
 struct tPS2ParticleHierarchy;
 struct tPS2ParticleMesh;
@@ -46,14 +46,14 @@ public:
     virtual int ResolveDataHeader(tResolveFile* file); // slot 10
     virtual int ResolveInstances(int count, tInstanceRecord* instances); // slot 11
     virtual int ResolveModelPointers(int count, int* pointers, int offset); // slot 12
-    virtual int ResolveModels(int count, tPS2ModelDMA* models); // slot 13
-    virtual int ResolveModel(tPS2ModelDMA* model); // slot 14
-    virtual int ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies); // slot 15
+    virtual int ResolveModels(int count, tModelRecord* models); // slot 13
+    virtual int ResolveModel(tModelRecord* model); // slot 14
+    virtual int ResolveModelHierarchies(int count, tModelMesh* hierarchies); // slot 15
     virtual int ResolveMesh(tPS2Mesh* mesh); // slot 16
     virtual int ResolveMeshContext(tPS2MeshContext* context); // slot 17
     virtual int ResolveMaterialBlocks(int count, int* blocks); // slot 18
-    virtual int ResolveAnimation(tPS2Animation* animation); // slot 19
-    virtual int ResolveChannel(tPS2Channel* channel); // slot 20
+    virtual int ResolveAnimation(tAnimRecord* animation); // slot 19
+    virtual int ResolveChannel(tChannelRecord* channel); // slot 20
     virtual int ResolveParticleInstances(int count, tParticleInstanceRecord* instances); // slot 21
     virtual int ResolveParticleModelPointers(int count, int* pointers, int offset); // slot 22
     virtual int ResolveParticleModels(int count, tPS2ParticleModel* models); // slot 23

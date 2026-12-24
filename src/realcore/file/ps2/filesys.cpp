@@ -84,7 +84,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opstatus);
 #ifdef SKIP_ASM
 int FILESYS_opstatus(int op)
 {
-    OP_def* id = (OP_def*)&op;
+    OP_def* id = reinterpret_cast<OP_def*>(&op);
     if (id->sep.count != gFileDevice.oplist[id->sep.index].op.sep.count) {
         return -3;
     }
@@ -96,7 +96,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_operror);
 #ifdef SKIP_ASM
 int FILESYS_operror(int op)
 {
-    return gFileDevice.oplist[((OP_def*)&op)->sep.index].error;
+    return gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].error;
 }
 #endif
 
@@ -104,7 +104,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opuserdata);
 #ifdef SKIP_ASM
 void* FILESYS_opuserdata(int op)
 {
-    return gFileDevice.oplist[((OP_def*)&op)->sep.index].userdata;
+    return gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].userdata;
 }
 #endif
 
@@ -113,7 +113,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 // Sets the function called when an operation finishes; calls it at once if the operation has already finished.
 void FILESYS_callbackop(int op, void (*callback)(int, int, void*))
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     fop->callback = callback;
     if (fop->status != 0) {
         callback(op, fop->status, fop->userdata);
@@ -127,7 +127,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 // (kept in priority order, lowest value first).
 void FILESYS_priorityop(int op, int priority)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     FILEOPERATION_def* prev;
     FILEOPERATION_def* cur;
     int old;
@@ -168,12 +168,12 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
 void FILESYS_cancelop(int op)
 {
     if (OPVALID(op)) {
-        switch (((OP_def*)&op)->sep.type) {
+        switch (reinterpret_cast<OP_def*>(&op)->sep.type) {
         case FOPTYPE_close:
         case FOPTYPE_delbig:
             break;
         default:
-            gFileDevice.oplist[((OP_def*)&op)->sep.index].cancelled = 1;
+            gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].cancelled = 1;
             break;
         }
     }
@@ -186,7 +186,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 // Returns its status, or -3 if op is not (or stops being) a live operation.
 int FILESYS_waitop(int op)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     if (!OPVALID(op)) {
         return -3;
     }
@@ -209,7 +209,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 // addbig frees its handle.
 int FILESYS_completeop(int op)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     int result = 0;
     switch (fop->status) {
     case 0:
@@ -403,7 +403,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 // file joins the list and the addbig operation runs.
 void iFILE_addbigreadcallback(int op, int result, void* userdata)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
     int priority = fop->priority;
     int size;
@@ -434,7 +434,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 void iFILE_addbigopencallback(int op, int result, void* userdata)
 {
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
-    int priority = gFileDevice.oplist[((OP_def*)&op)->sep.index].priority;
+    int priority = gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].priority;
     int handle = FILESYS_completeop(op);
 
     if (result != 1) {
@@ -481,7 +481,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_delbigclosecallback);
 void iFILE_delbigclosecallback(int op, int result, void* userdata)
 {
     FILESYS_completeop(op);
-    iFILESYS_ExecCommand((struct FILEOPERATION_def*)userdata);
+    iFILESYS_ExecCommand(static_cast<FILEOPERATION_def*>(userdata));
 }
 #endif
 

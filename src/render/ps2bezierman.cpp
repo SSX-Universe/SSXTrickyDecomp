@@ -6,11 +6,12 @@
 #endif
 #include "render/ps2bezierman.h"
 #include "realmem.h"
+#include "render/gsregs.h"
 #include "math/eamath.h"
 
 #ifdef SKIP_ASM
 // Descriptive names: the entry points of the four patch microprograms, by their byte address in VU1 memory. Each program
-// has its own labels: retail loads the address again for every table, where it is the same.
+// has its own names, though the addresses are the same.
 extern int Patch4x4_0[], Patch4x4_28[], Patch4x4_50[], Patch4x4_68[], Patch4x4_80[], Patch4x4_E0[];
 extern int Patch6x6_0[], Patch6x6_28[], Patch6x6_50[], Patch6x6_68[], Patch6x6_80[], Patch6x6_E0[];
 extern int Patch8x8_0[], Patch8x8_28[], Patch8x8_50[], Patch8x8_68[], Patch8x8_80[], Patch8x8_E0[];
@@ -38,42 +39,43 @@ static unsigned int kPatchMixedPrograms[6] = {
     VU1_ADDRESS(PatchMixed_68), VU1_ADDRESS(PatchMixed_28), VU1_ADDRESS(PatchMixed_180)
 };
 
-// Descriptive name: SetVu1Program with no packet, in line. Sets the command the draw state manager runs next.
-// Written in place, DrawPatches drops from a match to 96.6% and drawQueued to 98.0%.
-static inline void setCommand(cPS2GraphicsMan* graphics, int command)
+// Descriptive name: no texture has this number; the first patch sets its own.
+const unsigned short kNoTexture = 0xFFFF;
+
+// Descriptive name: SetVu1Program with no packet, in line. The match needs it.
+static inline void setShader(cPS2GraphicsMan* graphics, int shader)
 {
     tDrawState* state = graphics->mCurrentDrawState;
-    if (state->Unknown10 != command || state->Unknown00 != 0) {
-        state->Unknown10 = command;
-        state->Unknown00 = 0;
+    if (state->Shader != shader || state->ShaderPacket != 0) {
+        state->Shader = shader;
+        state->ShaderPacket = 0;
         graphics->mDrawStateDirty = true;
     }
 }
 
 // Descriptive name: the packet that starts a patch's program: a reference to the patch's data (0x15 quads), the light
-// map's CLAMP_2 and the MSCAL. Three places write it; in place nothing changes.
+// map's CLAMP_2 and the program's start.
 static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* entry, const tPatchList* list, int program)
 {
-    packet[at] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(entry->Patch)) << 32 | 0x30000015;
+    packet[at] = DMA_TAG(DMA_REF(21), entry->Patch);
     packet[at + 1] = 0;
-    packet[at + 2] = 0x10000004;
+    packet[at + 2] = DMA_CNT(4);
     packet[at + 3] = 0;
-    packet[at + 4] = 0x1000000000000000;
-    packet[at + 5] = 0x5000000200000000;
-    packet[at + 6] = 0x1000000000008001;
-    packet[at + 7] = 0xE;
+    packet[at + 4] = VIF_CODES(0, VIF_FLUSHE);
+    packet[at + 5] = VIF_CODES(0, VIF_DIRECT(2));
+    packet[at + 6] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+    packet[at + 7] = GIF_ADDRESS_DATA;
     // The light map's part of the texture, which its coordinates are kept inside.
     int u = EA::Math::floatToInt(entry->Patch->m_fMapScale[0] * 128.0f);
     int v = EA::Math::floatToInt(entry->Patch->m_fMapScale[1] * 128.0f);
     int size = EA::Math::floatToInt(entry->Patch->m_fMapScale[2] * 128.0f);
-    packet[at + 8] = 0xA | static_cast<unsigned long>(u) << 4 | static_cast<unsigned long>(u + size - 1) << 14 |
-                     static_cast<unsigned long>(v) << 24 | static_cast<unsigned long>(v + size - 1) << 34;
-    packet[at + 9] = 9;
+    packet[at + 8] = SCE_GS_SET_CLAMP(2, 2, u, u + size - 1, v, v + size - 1);
+    packet[at + 9] = SCE_GS_CLAMP_2;
     packet[at + 10] = 0;
-    packet[at + 11] = static_cast<unsigned long>(list->Programs[program] | 0x14000000) << 32;
+    packet[at + 11] = VIF_CODES(0, VIF_MSCAL(list->Programs[program]));
 }
 
-// Descriptive name: a queued entry's second matrix. Two places write it; in place nothing changes.
+// Descriptive name: a queued entry's second matrix.
 static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueuedEntry* queued)
 {
     packet[at] = reinterpret_cast<const unsigned long*>(&queued->Second)[0];
@@ -86,7 +88,7 @@ static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueue
     packet[at + 7] = reinterpret_cast<const unsigned long*>(&queued->Second)[7];
 }
 
-// Descriptive name: the four levels of detail, a word each. Three places write them; in place nothing changes.
+// Descriptive name: the four levels of detail, a word each.
 static inline void writeLods(unsigned long* packet, int at, const tPatchEntry* entry)
 {
     int* words = reinterpret_cast<int*>(packet);
@@ -121,11 +123,11 @@ void cPS2BezierMan::Init()
     mWireModeEnabled = true;
     mLightMapsEnabled = true;
     mShadowsEnabled = true;
-    Unknown28 = 8.0f;
+    LightMapSize = 8.0f;
     mNearLODcm = 3000.0f;
     mFarLODcm = 15000.0f;
     InitPatchPool();
-    Unknown530 = 0;
+    TableMemory = 0;
     InitTables();
 }
 #endif
@@ -162,22 +164,22 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 {
     tPatchEntry* entry = &mPatchPool[mNumPatches++];
     if (flag) {
-        entry->Flag = 3;
+        entry->FirstProgram = 3;
     } else {
-        entry->Flag = 0;
+        entry->FirstProgram = 0;
     }
     entry->Patch = patch;
     entry->Lod[0] = lod[0];
     entry->Lod[1] = lod[1];
     entry->Lod[2] = lod[2];
     entry->Lod[3] = lod[3];
-    entry->Cache = cache->Index;
-    if (cache->Second < 0) {
-        entry->Cache2 = -1;
+    entry->Texture = cache->Texture;
+    if (cache->LightMap < 0) {
+        entry->LightMap = -1;
     } else if (mLightMapsEnabled) {
-        entry->Cache2 = (unsigned short)cache->Second;
+        entry->LightMap = (unsigned short)cache->LightMap;
     } else {
-        entry->Cache2 = -1;
+        entry->LightMap = -1;
     }
     if (lod[0] == lod[1] && lod[2] == lod[3] && lod[0] == lod[2]) {
         switch (lod[0]) {
@@ -229,77 +231,77 @@ INCLUDE_ASM("render/ps2bezierman", DrawPatches__13cPS2BezierManP15cPS2GraphicsMa
 void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
 {
     unsigned long*& vifPtr = gfxMan->VifPtr;
-    mLists[0].NumPatches = mNum4x4Patches;
-    mLists[0].Patches = m4x4Patches;
-    mLists[0].Command = 3;
-    mLists[0].Programs = kPatch4x4Programs;
-    mLists[1].NumPatches = mNum6x6Patches;
-    mLists[1].Patches = m6x6Patches;
-    mLists[1].Command = 2;
-    mLists[1].Programs = kPatch6x6Programs;
-    mLists[2].NumPatches = mNum8x8Patches;
-    mLists[2].Patches = m8x8Patches;
-    mLists[2].Command = 1;
-    mLists[2].Programs = kPatch8x8Programs;
-    mLists[3].NumPatches = mNumMixedPatches;
-    mLists[3].Patches = mMixedPatches;
-    mLists[3].Command = 4;
-    mLists[3].Programs = kPatchMixedPrograms;
+    mLists[PATCHLIST_4X4].NumPatches = mNum4x4Patches;
+    mLists[PATCHLIST_4X4].Patches = m4x4Patches;
+    mLists[PATCHLIST_4X4].Shader = SHADER_PATCH_4X4;
+    mLists[PATCHLIST_4X4].Programs = kPatch4x4Programs;
+    mLists[PATCHLIST_6X6].NumPatches = mNum6x6Patches;
+    mLists[PATCHLIST_6X6].Patches = m6x6Patches;
+    mLists[PATCHLIST_6X6].Shader = SHADER_PATCH_6X6;
+    mLists[PATCHLIST_6X6].Programs = kPatch6x6Programs;
+    mLists[PATCHLIST_8X8].NumPatches = mNum8x8Patches;
+    mLists[PATCHLIST_8X8].Patches = m8x8Patches;
+    mLists[PATCHLIST_8X8].Shader = SHADER_PATCH_8X8;
+    mLists[PATCHLIST_8X8].Programs = kPatch8x8Programs;
+    mLists[PATCHLIST_MIXED].NumPatches = mNumMixedPatches;
+    mLists[PATCHLIST_MIXED].Patches = mMixedPatches;
+    mLists[PATCHLIST_MIXED].Shader = SHADER_PATCH_MIXED;
+    mLists[PATCHLIST_MIXED].Programs = kPatchMixedPrograms;
     gfxMan->ComputeNetMatrix();
     if (mShadowsEnabled) {
         drawQueued(gfxMan);
     }
     int program;
     unsigned long* packet;
-    unsigned short texture = 0xFFFF;
-    unsigned short lightMap = 0xFFFF;
-    gfxMan->SetPixelTest(1, 0, 0.08f);
-    gfxMan->func_001E91E8(1, 1);
-    gfxMan->SetTextureClamp(0, 0);
-    gfxMan->SetTextureClamp(2, 1);
-    for (int i = 0; i < 3; i++) {
+    unsigned short texture = kNoTexture;
+    unsigned short lightMap = kNoTexture;
+    gfxMan->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
+    gfxMan->SetSecondTextureMode(1, 1);
+    gfxMan->SetTextureClamp(GM_CLAMP_REPEAT, 0);
+    gfxMan->SetTextureClamp(GM_CLAMP_NONE, 1);
+    for (int i = 0; i < PATCHLIST_MIXED; i++) {
         tPatchList* list = &mLists[i];
         if (list->NumPatches) {
-            setCommand(gfxMan, list->Command);
+            setShader(gfxMan, list->Shader);
             for (tPatchEntry* entry = list->Patches; entry; entry = entry->Next) {
-                program = entry->Flag + 1;
-                if (entry->Cache != texture) {
-                    gfxMan->SetTexture(entry->Cache, 0);
-                    texture = entry->Cache;
+                program = entry->FirstProgram + 1;
+                if (entry->Texture != texture) {
+                    gfxMan->SetTexture(entry->Texture, 0);
+                    texture = entry->Texture;
                 }
-                if (entry->Cache2 != lightMap) {
-                    gfxMan->SetTexture(entry->Cache2, 1);
-                    lightMap = entry->Cache2;
+                if (entry->LightMap != lightMap) {
+                    gfxMan->SetTexture(entry->LightMap, 1);
+                    lightMap = entry->LightMap;
                 }
                 packet = vifPtr;
-                packet[0] = 0x10000001;
+                packet[0] = DMA_CNT(1);
                 packet[1] = 0;
                 packet[2] = 0;
-                packet[3] = 0x6C15800000000000;
+                packet[3] = VIF_CODES(0, VIF_UNPACK(21, VIF_TOPS));
                 writePatch(packet, 4, entry, list, program);
                 vifPtr = packet + 18;
                 gfxMan->AddDMAToWorld(packet, packet + 16, false);
             }
         }
     }
-    tPatchList* list = &mLists[3];
+    tPatchList* list = &mLists[PATCHLIST_MIXED];
     if (list->NumPatches) {
-        setCommand(gfxMan, list->Command);
+        setShader(gfxMan, list->Shader);
         for (tPatchEntry* entry = list->Patches; entry; entry = entry->Next) {
-            program = entry->Flag + 1;
-            if (entry->Cache != texture) {
-                gfxMan->SetTexture(entry->Cache, 0);
-                texture = entry->Cache;
+            program = entry->FirstProgram + 1;
+            if (entry->Texture != texture) {
+                gfxMan->SetTexture(entry->Texture, 0);
+                texture = entry->Texture;
             }
-            if (entry->Cache2 != lightMap) {
-                gfxMan->SetTexture(entry->Cache2, 1);
-                lightMap = entry->Cache2;
+            if (entry->LightMap != lightMap) {
+                gfxMan->SetTexture(entry->LightMap, 1);
+                lightMap = entry->LightMap;
             }
             packet = vifPtr;
-            packet[0] = 0x10000002;
+            packet[0] = DMA_CNT(2);
             packet[1] = 0;
             packet[2] = 0;
-            packet[3] = 0x6C16800000000000;
+            packet[3] = VIF_CODES(0, VIF_UNPACK(22, VIF_TOPS));
             vifPtr = packet + 4;
             writeLods(packet, 4, entry);
             writePatch(packet, 6, entry, list, program);
@@ -309,9 +311,9 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
     }
     gfxMan->SetTexture(-1, 0);
     gfxMan->SetTexture(-1, 1);
-    gfxMan->SetPixelTest(0, 2, 0.08f);
-    gfxMan->SetTextureClamp(0, 1);
-    setCommand(gfxMan, 0);
+    gfxMan->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+    gfxMan->SetTextureClamp(GM_CLAMP_REPEAT, 1);
+    setShader(gfxMan, SHADER_NONE);
 }
 #endif
 
@@ -338,15 +340,15 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
     if (mNumQueued == 0) {
         return;
     }
-    texture = 0xFFFF;
-    lightMap = 0xFFFF;
-    gfxMan->SetTextureClamp(0, 0);
-    gfxMan->SetTextureClamp(2, 1);
+    texture = kNoTexture;
+    lightMap = kNoTexture;
+    gfxMan->SetTextureClamp(GM_CLAMP_REPEAT, 0);
+    gfxMan->SetTextureClamp(GM_CLAMP_NONE, 1);
     gfxMan->ComputeNetMatrix();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PATCHLIST_MIXED; i++) {
         tPatchList* list = &mLists[i];
         if (list->NumPatches) {
-            setCommand(gfxMan, list->Command);
+            setShader(gfxMan, list->Shader);
             previous = 0;
             for (entry = list->Patches; entry; entry = entry->Next) {
                 numHits = 0;
@@ -357,42 +359,42 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                     }
                 }
                 if (numHits > 0) {
-                    program = entry->Flag + 1;
-                    if (entry->Cache != texture) {
-                        gfxMan->SetTexture(entry->Cache, 0);
-                        texture = entry->Cache;
+                    program = entry->FirstProgram + 1;
+                    if (entry->Texture != texture) {
+                        gfxMan->SetTexture(entry->Texture, 0);
+                        texture = entry->Texture;
                     }
-                    if (entry->Cache2 != lightMap) {
-                        gfxMan->SetTexture(entry->Cache2, 1);
-                        lightMap = entry->Cache2;
+                    if (entry->LightMap != lightMap) {
+                        gfxMan->SetTexture(entry->LightMap, 1);
+                        lightMap = entry->LightMap;
                     }
                     packet = vifPtr;
-                    packet[0] = 0x10000001;
+                    packet[0] = DMA_CNT(1);
                     packet[1] = 0;
                     packet[2] = 0;
-                    packet[3] = 0x6C15800000000000;
+                    packet[3] = VIF_CODES(0, VIF_UNPACK(21, VIF_TOPS));
                     writePatch(packet, 4, entry, list, program);
                     vifPtr = packet + 18;
                     end = packet + 16;
-                    gfxMan->func_001E91E8(1, 1);
+                    gfxMan->SetSecondTextureMode(1, 1);
                     gfxMan->AddDMAToWorld(packet, end, false);
-                    gfxMan->func_001E91E8(2, 1);
-                    second = entry->Flag + 2;
+                    gfxMan->SetSecondTextureMode(2, 1);
+                    second = entry->FirstProgram + 2;
                     for (j = 0; j < numHits; j++) {
                         packet = vifPtr;
-                        packet[0] = 0x10000009;
+                        packet[0] = DMA_CNT(9);
                         packet[1] = 0;
                         packet[2] = 0;
-                        packet[3] = 0x6C04800000000000;
+                        packet[3] = VIF_CODES(0, VIF_UNPACK(4, VIF_TOPS));
                         const tQueuedEntry* queued = &mQueued[hits[j]];
                         writeQueuedMatrix(packet, 4, queued);
-                        packet[12] = 0x1000000000000000;
-                        packet[13] = 0x5000000200000000;
-                        packet[14] = 0x1000000000008001;
-                        packet[15] = 0xE;
-                        packet[16] = 5;
-                        packet[17] = 9;
-                        packet[18] = static_cast<unsigned long>(list->Programs[second] | 0x15000000) << 32;
+                        packet[12] = VIF_CODES(0, VIF_FLUSHE);
+                        packet[13] = VIF_CODES(0, VIF_DIRECT(2));
+                        packet[14] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+                        packet[15] = GIF_ADDRESS_DATA;
+                        packet[16] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+                        packet[17] = SCE_GS_CLAMP_2;
+                        packet[18] = VIF_CODES(0, VIF_MSCALF(list->Programs[second]));
                         packet[19] = 0;
                         vifPtr = packet + 22;
                         end = packet + 20;
@@ -414,9 +416,9 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
             }
         }
     }
-    tPatchList* list = &mLists[3];
+    tPatchList* list = &mLists[PATCHLIST_MIXED];
     if (list->NumPatches) {
-        setCommand(gfxMan, list->Command);
+        setShader(gfxMan, list->Shader);
         previous = 0;
         for (entry = list->Patches; entry; entry = entry->Next) {
             numHits = 0;
@@ -427,47 +429,47 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                 }
             }
             if (numHits > 0) {
-                program = entry->Flag + 1;
-                if (entry->Cache != texture) {
-                    gfxMan->SetTexture(entry->Cache, 0);
-                    texture = entry->Cache;
+                program = entry->FirstProgram + 1;
+                if (entry->Texture != texture) {
+                    gfxMan->SetTexture(entry->Texture, 0);
+                    texture = entry->Texture;
                 }
-                if (entry->Cache2 != lightMap) {
-                    gfxMan->SetTexture(entry->Cache2, 1);
-                    lightMap = entry->Cache2;
+                if (entry->LightMap != lightMap) {
+                    gfxMan->SetTexture(entry->LightMap, 1);
+                    lightMap = entry->LightMap;
                 }
                 packet = vifPtr;
-                packet[0] = 0x10000002;
+                packet[0] = DMA_CNT(2);
                 packet[1] = 0;
                 packet[2] = 0;
-                packet[3] = 0x6C16800000000000;
+                packet[3] = VIF_CODES(0, VIF_UNPACK(22, VIF_TOPS));
                 vifPtr = packet + 4;
                 writeLods(packet, 4, entry);
                 writePatch(packet, 6, entry, list, program);
                 vifPtr = packet + 20;
                 end = packet + 18;
-                gfxMan->func_001E91E8(1, 1);
+                gfxMan->SetSecondTextureMode(1, 1);
                 gfxMan->AddDMAToWorld(packet, end, false);
-                gfxMan->func_001E91E8(2, 1);
-                second = entry->Flag + 2;
+                gfxMan->SetSecondTextureMode(2, 1);
+                second = entry->FirstProgram + 2;
                 for (j = 0; j < numHits; j++) {
                     packet = vifPtr;
-                    packet[0] = 0x1000000A;
+                    packet[0] = DMA_CNT(10);
                     packet[1] = 0;
                     packet[2] = 0;
-                    packet[3] = 0x6C05800000000000;
+                    packet[3] = VIF_CODES(0, VIF_UNPACK(5, VIF_TOPS));
                     vifPtr = packet + 4;
                     writeLods(packet, 4, entry);
                     const tQueuedEntry* queued = &mQueued[hits[j]];
                     writeQueuedMatrix(packet, 6, queued);
-                    packet[14] = 0x1000000000000000;
-                    packet[15] = 0x5000000200000000;
-                    packet[16] = 0x1000000000008001;
-                    packet[17] = 0xE;
-                    packet[18] = 5;
-                    packet[19] = 9;
-                    packet[20] = static_cast<unsigned long>(list->Programs[second] | 0x15000000) << 32;
-                    packet[21] = 0x1000000000000000;
+                    packet[14] = VIF_CODES(0, VIF_FLUSHE);
+                    packet[15] = VIF_CODES(0, VIF_DIRECT(2));
+                    packet[16] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+                    packet[17] = GIF_ADDRESS_DATA;
+                    packet[18] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+                    packet[19] = SCE_GS_CLAMP_2;
+                    packet[20] = VIF_CODES(0, VIF_MSCALF(list->Programs[second]));
+                    packet[21] = VIF_CODES(0, VIF_FLUSHE);
                     vifPtr = packet + 24;
                     unsigned long* passEnd = packet + 22;
                     if (mQueued[hits[j]].Index != lightMap) {
@@ -489,9 +491,9 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
     }
     gfxMan->SetTexture(-1, 0);
     gfxMan->SetTexture(-1, 1);
-    gfxMan->SetPixelTest(0, 2, 0.08f);
-    gfxMan->SetTextureClamp(0, 1);
-    setCommand(gfxMan, 0);
+    gfxMan->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
+    gfxMan->SetTextureClamp(GM_CLAMP_REPEAT, 1);
+    setShader(gfxMan, SHADER_NONE);
 }
 #endif
 
@@ -520,27 +522,27 @@ INCLUDE_ASM("render/ps2bezierman", InitTables__13cPS2BezierMan);
 // the parameter (FillBasisTable), then the lightmap coordinates of the grid's points.
 void cPS2BezierMan::InitTables()
 {
-    if (Unknown530) {
-        delete[] Unknown530;
-        Unknown530 = 0;
+    if (TableMemory) {
+        delete[] TableMemory;
+        TableMemory = 0;
     }
     char* block = new ("BEZIER TABLES", 0) char[0xE00];
-    Unknown530 = block;
+    TableMemory = block;
     float* table = reinterpret_cast<float*>(block);
-    Unknown534[0] = reinterpret_cast<unsigned int>(block);
-    block += 0x220;
-    Unknown534[1] = reinterpret_cast<unsigned int>(block);
-    block += 0x360;
-    Unknown534[2] = reinterpret_cast<unsigned int>(block);
-    block += 0x520;
-    Unknown534[3] = reinterpret_cast<unsigned int>(block);
+    Tables[PATCHLIST_4X4] = reinterpret_cast<unsigned int>(block);
+    block += (8 + 6 + 4 + 4 * 4) * sizeof(t4Vector);
+    Tables[PATCHLIST_6X6] = reinterpret_cast<unsigned int>(block);
+    block += (8 + 6 + 4 + 6 * 6) * sizeof(t4Vector);
+    Tables[PATCHLIST_8X8] = reinterpret_cast<unsigned int>(block);
+    block += (8 + 6 + 4 + 8 * 8) * sizeof(t4Vector);
+    Tables[PATCHLIST_MIXED] = reinterpret_cast<unsigned int>(block);
     float* p;
     float step;
     float s;
     int i;
     FillBasisTable(table);
     p = table;
-    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 3.0f);
+    step = LightMapSize * (1.0f / 128.0f) * (1.0f / 3.0f);
     s = 0.0f;
     for (i = 0; i < 4; i++) {
         float t = 0.0f;
@@ -553,10 +555,10 @@ void cPS2BezierMan::InitTables()
         }
         s += step;
     }
-    table = reinterpret_cast<float*>(Unknown534[1]);
+    table = reinterpret_cast<float*>(Tables[PATCHLIST_6X6]);
     FillBasisTable(table);
     p = table;
-    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 5.0f);
+    step = LightMapSize * (1.0f / 128.0f) * (1.0f / 5.0f);
     s = 0.0f;
     for (i = 0; i < 6; i++) {
         float t = 0.0f;
@@ -569,10 +571,10 @@ void cPS2BezierMan::InitTables()
         }
         s += step;
     }
-    table = reinterpret_cast<float*>(Unknown534[2]);
+    table = reinterpret_cast<float*>(Tables[PATCHLIST_8X8]);
     FillBasisTable(table);
     p = table;
-    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 7.0f);
+    step = LightMapSize * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = 0.0f;
     for (i = 0; i < 8; i++) {
         float t = 0.0f;
@@ -585,10 +587,10 @@ void cPS2BezierMan::InitTables()
         }
         s += step;
     }
-    table = reinterpret_cast<float*>(Unknown534[3]);
+    table = reinterpret_cast<float*>(Tables[PATCHLIST_MIXED]);
     FillBasisTable(table);
     p = table;
-    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 7.0f);
+    step = LightMapSize * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = step;
     for (i = 0; i < 6; i++) {
         float t = step;
@@ -608,9 +610,9 @@ INCLUDE_ASM("render/ps2bezierman", PurgeTables__13cPS2BezierMan);
 #ifdef SKIP_ASM
 void cPS2BezierMan::PurgeTables()
 {
-    if (Unknown530) {
-        delete[] Unknown530;
-        Unknown530 = 0;
+    if (TableMemory) {
+        delete[] TableMemory;
+        TableMemory = 0;
     }
 }
 #endif
@@ -651,7 +653,7 @@ void cPS2BezierMan::FillBasisTable(float*& table)
         *p++ = 1.0f;
         t += step;
     }
-    table += 0x48;
+    table += (8 + 6 + 4) * 4;
 }
 #endif
 
@@ -679,13 +681,13 @@ INCLUDE_ASM("render/ps2bezierman", SetFarLOD__13cPS2BezierManf);
 
 INCLUDE_ASM("render/ps2bezierman", SetNearLOD__13cPS2BezierManf);
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB898__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", getMixedTable__13cPS2BezierMan);
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB8A0__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", get8x8Table__13cPS2BezierMan);
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB8A8__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", get6x6Table__13cPS2BezierMan);
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB8B0__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", get4x4Table__13cPS2BezierMan);
 
 INCLUDE_RODATA("render/ps2bezierman", _vt$13cPS2BezierMan);
 

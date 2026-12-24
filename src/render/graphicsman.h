@@ -1,8 +1,7 @@
 #ifndef RENDER_GRAPHICSMAN_H
 #define RENDER_GRAPHICSMAN_H
 
-// Descriptive file name. The graphics manager's base class and what goes with it, apart from the PS2's own classes: retail has the
-// functions of cPS2LightMan between those of cGridMesh and tPS2DrawState, so the light manager's header stood between these two.
+// Descriptive file name. The graphics manager's base class and what goes with it, apart from the PS2's own classes.
 
 #include "common.h"
 #include "object/materialrecord.h"
@@ -20,7 +19,7 @@ struct tPatchRecord;
 struct tPatchCacheRef;
 class cPS2GraphicsMan;
 class tPS2DrawState;
-typedef tPS2DrawState tDrawState; // the draw state the manager keeps in a stack (0x1C bytes; SSX 3's is 0x14)
+typedef tPS2DrawState tDrawState;
 class cFont;
 class cGridMesh;
 struct tBxVertex;
@@ -33,22 +32,22 @@ struct tMdfBlendedMatrix;
 class cBoarderModelPart;
 struct tInstanceRecord;
 struct tModelRecord;
-struct tMeshQuadRecord;
+struct tPS2Mesh;
 
-// What cPS2GraphicsMan::Unknown640 holds (unnamed): 1 with one view, 0 with two or more.
-enum tUnknown640 {
-    kUnknown640_0 = 0,
-    kUnknown640_1 = 1,
+// How cPS2GraphicsMan::RenderModel sorts models with alpha (our names): by their distance only when there is one view.
+enum eModelSort {
+    MODELSORT_NONE = 0,
+    MODELSORT_DEPTH = 1,
 };
 
-// How the picture is fitted to the TV (SSX 3's, from the PSP names).
+// How the picture is fitted to the TV.
 enum GMDisplayFormat {
     GM_FULLSCREEN = 0,
     GM_WIDESCREEN = 1,
     GM_ANIMORPHIC = 2,
 };
 
-// How a texture added to the graphics manager is held (SSX 3's, from the PSP names).
+// How a texture added to the graphics manager is held.
 enum eGMTexLockType {
     GM_TEXTYPE_DYNAMIC = 0,
     GM_TEXTYPE_LOCKED = 1,
@@ -57,33 +56,80 @@ enum eGMTexLockType {
     GM_TEXTYPE_VRAM = 4,
 };
 
-// What GetMeshQuad reads a quad's packed corners through (unnamed).
-struct tMeshQuadContext {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Material; // its index in the model's material block
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ char* Data; // its DMA packet: UVs at 0x90, normals at 0xD0, vertices at 0x100
-    /* 0x10 */ unsigned long* UVOffsetPacket; // descriptive name: RenderModel writes the UV offset here
-};
-struct tMeshQuadRecord {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ t3Vector BBoxMin; // this name and the next two are the course resolver's (tPS2Mesh)
-    /* 0x10 */ t3Vector BBoxMax;
-    /* 0x1C */ int Flags; // bit 0: its triangles have two sides
-    /* 0x20 */ int Unknown20; // how many contexts it has, summed over a model's meshes by cUVScrollNode
-    /* 0x24 */ char Unknown24[4];
-    /* 0x28 */ tMeshQuadContext** Contexts;
+// How what is drawn is blended with the picture (our names; the values from cGSPacket::setAlpha). S is the new colour, A its
+// alpha, D the picture and F the value given to SetFixAlpha.
+enum eGMBlendMode {
+    GM_BLEND_OPAQUE = 0, // S
+    GM_BLEND_KEEP = 1, // D: only the depth and the alpha are drawn
+    GM_BLEND_SCALE = 2, // D * A
+    GM_BLEND_ALPHA = 3, // S * A + D * (1 - A)
+    GM_BLEND_DARKEN = 4, // D * (1 - A)
+    GM_BLEND_ADD = 5, // S * A + D
+    GM_BLEND_INVERT = 6, // (D - S) * A
+    GM_BLEND_SUBTRACT = 7, // D - S * A
+    GM_BLEND_BRIGHTEN = 8, // D * (1 + A)
+    GM_BLEND_ALPHA_FIXED = 9, // S * F + D * (1 - F)
+    GM_BLEND_ADD_FIXED = 10, // S * F + D
 };
 
-// One display mode (stride 0x94 in Tricky; SSX 3's is 0xA4). The name comes first; GetScreenWidth and
-// GetScreenHeight read the frame size.
+// How a second texture is put on what the first one drew (our names).
+enum eGMSecondTexture {
+    GM_SECOND_ALPHA = 0, // blended by its alpha; the first one replaces the picture
+    GM_SECOND_INVERT = 1,
+    GM_SECOND_SUBTRACT = 2,
+    GM_SECOND_KEEP = 3,
+    GM_SECOND_ALPHA_FIXED = 4, // these two take SetFixAlpha's value
+    GM_SECOND_ADD_FIXED = 5,
+};
+
+// SetPixelTest's two tests: what a pixel's depth and alpha must be to be drawn (our names).
+enum eGMDepthTest {
+    GM_DEPTHTEST_GREATER = 0, // nearer than what is there
+    GM_DEPTHTEST_GEQUAL = 1,
+    GM_DEPTHTEST_ALWAYS = 2,
+};
+enum eGMAlphaTest {
+    GM_ALPHATEST_NONE = 0,
+    GM_ALPHATEST_LESS = 1,
+    GM_ALPHATEST_GREATER = 2,
+};
+
+// What SetTextureClamp does with texture coordinates outside the texture (our names).
+enum eGMTextureClamp {
+    GM_CLAMP_REPEAT = 0,
+    GM_CLAMP_EDGE = 1,
+    GM_CLAMP_NONE = 2, // left as it is: the patches set their own
+};
+
+// When a call is drawn within its layer (our names).
+enum eGMAlphaSort {
+    GM_ALPHASORT_FIRST = 0,
+    GM_ALPHASORT_SECOND = 1,
+    GM_ALPHASORT_KEY = 2, // after those two, by SetAlphaSort's second value
+};
+
+// The programs that VU1 draws with, a value of tPS2DrawState::Shader (our names).
+enum eVu1Shader {
+    SHADER_NONE = 0,
+    SHADER_PATCH_8X8 = 1,
+    SHADER_PATCH_6X6 = 2,
+    SHADER_PATCH_4X4 = 3,
+    SHADER_PATCH_MIXED = 4,
+    SHADER_MODEL = 5,
+    SHADER_PARTICLES = 6,
+    SHADER_SNOW = 7,
+    SHADER_CHARACTER = 8,
+    SHADER_CHARACTER_SHADOW = 9,
+};
+
+// One display mode.
 struct tDisplayMode {
     /* 0x00 */ char Name[0x80];
     /* 0x80 */ unsigned int FrameWidth;
     /* 0x84 */ unsigned int FrameHeight;
-    /* 0x88 */ int FramePSM; // 0 is a 32 bit frame buffer, 1 is 24 bit
-    /* 0x8C */ int ZPSM; // 0x31 is a 24 bit z buffer
-    /* 0x90 */ int Unknown90;
+    /* 0x88 */ int FramePSM; // the frame buffer's pixel format, SCE_GS_PSM...
+    /* 0x8C */ int ZPSM; // the z buffer's
+    /* 0x90 */ int Interlace;
 };
 
 // The window of the current viewport in whole pixels.
@@ -102,23 +148,23 @@ struct tViewportWindow {
     /* 0x0C */ int H;
 };
 
-// What SetDrawState applies to the draw state through the setters of slots 55-62 (no names yet).
+// What SetDrawState applies to the draw state all at once.
 struct tDrawStateSettings {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ int Unknown28;
-    /* 0x2C */ int Unknown2C;
+    /* 0x00 */ int DepthMask;
+    /* 0x04 */ int DepthTest;
+    /* 0x08 */ int AlphaTest;
+    /* 0x0C */ float AlphaReference;
+    /* 0x10 */ int DrawLayer;
+    /* 0x14 */ int BlendMode;
+    /* 0x18 */ int AlphaSort;
+    /* 0x1C */ int AlphaSortKey;
+    /* 0x20 */ int Texture0;
+    /* 0x24 */ int Texture1;
+    /* 0x28 */ int TextureClamp0;
+    /* 0x2C */ int TextureClamp1;
 };
 
-// The list a graphics node is on (descriptive names; an enum because its store doesn't alias the lists' counts).
+// The list a graphics node is on (our names).
 enum eGraphicsList {
     GRAPHICSLIST_FREE = 0,
     GRAPHICSLIST_USED = 1,
@@ -126,16 +172,16 @@ enum eGraphicsList {
     GRAPHICSLIST_NONE = 3
 };
 
-// One node of the manager's four-list pool (0x14 bytes). List 3 is the unlinked state.
+// One node of the manager's object lists.
 struct tGraphicsNode {
     /* 0x00 */ tGraphicsNode* Next;
     /* 0x04 */ tGraphicsNode* Prev;
     /* 0x08 */ cGridMesh* Object; // deleted through its virtual destructor
     /* 0x0C */ eGraphicsList ListIndex;
-    /* 0x10 */ unsigned int Unknown10;
+    /* 0x10 */ unsigned int LastFrame; // the frame that last drew the object
 };
 
-// One strip of a grid mesh's packed vertex data (SSX 3's, unnamed there). Size 0x10.
+// One strip of a grid mesh's packed vertex data.
 struct tGridStrip {
     /* 0x0 */ int cnt;
     /* 0x4 */ short* Verts; // 16-bit fixed point
@@ -143,7 +189,7 @@ struct tGridStrip {
     /* 0xC */ short* Colours;
 };
 
-// The GS DIMX register: a 4x4 dither matrix of 3-bit entries, each followed by a reserved bit (as in SSX 3).
+// The GS DIMX register: a 4x4 dither matrix of 3-bit entries, each followed by an unused bit.
 struct tGS_DIMX {
     unsigned long DM00 : 3;
     unsigned long DM00Reserved : 1;
@@ -179,7 +225,7 @@ struct tGS_DIMX {
     unsigned long DM33Reserved : 1;
 };
 
-// descriptive name: a window rectangle in whole pixels, kept in the draw state manager's cache (8 bytes).
+// descriptive name: a window rectangle in whole pixels, kept in the draw state manager's cache.
 struct tWindowRect {
     /* 0x0 */ unsigned short X;
     /* 0x2 */ unsigned short Y;
@@ -187,19 +233,19 @@ struct tWindowRect {
     /* 0x6 */ unsigned short H;
 };
 
-// The two lighting matrices SetLightMats takes (SSX 3's name; no other member known).
+// The two lighting matrices SetLightMats takes.
 struct tLightMats {
     /* 0x00 */ t4Matrix Matrix0;
     /* 0x40 */ t4Matrix Matrix1;
 };
 
-// A viewport's projection (descriptive names; an enum because its store doesn't alias the graphics manager's ints).
+// A viewport's projection (our names).
 enum eProjection {
     PROJECTION_PERSPECTIVE = 0,
     PROJECTION_ORTHOGRAPHIC = 1
 };
 
-// One entry of the viewport stack (0x34 bytes; the PS2 build of SSX 3 has a larger one).
+// One entry of the viewport stack.
 struct tViewportEntry {
     /* 0x00 */ eProjection Projection;
     /* 0x04 */ float WindowX;
@@ -209,14 +255,14 @@ struct tViewportEntry {
     /* 0x14 */ float NearZ;
     /* 0x18 */ float FarZ;
     /* 0x1C */ float FOV;
-    /* 0x20 */ float ZBias; // SSX 3's name
+    /* 0x20 */ float ZBias; // added to the depth, to draw something in front of what it lies on
     /* 0x24 */ float Left; // the orthographic bounds
     /* 0x28 */ float Top;
     /* 0x2C */ float Right;
     /* 0x30 */ float Bottom;
 };
 
-// The state of a packet buffer (descriptive names; an enum because DrawFrame's store doesn't alias the manager's ints).
+// The state of a packet buffer (our names).
 enum eVifBufState {
     VIFBUF_FREE = 0,
     VIFBUF_FILLING = 1,
@@ -224,8 +270,7 @@ enum eVifBufState {
     VIFBUF_SENDING = 3 // its DMA is running
 };
 
-// The graphics manager's interface, abstract but for a few functions (slots 1 to 98; the derived class describes them).
-// Tricky's has only 0x14 bytes before the derived class's members, the vtable pointer sits at 0x10.
+// The graphics manager's interface. cPS2GraphicsMan has the functions and describes them.
 class cGraphicsMan {
 public:
     /* 0x00 */ char Unknown00[0x10];
@@ -295,7 +340,7 @@ public:
     virtual void SetAlphaSort(int value, int value2) = 0;
     virtual void SetTexture(int textureId, unsigned int context) = 0;
     virtual void SetTextureClamp(int value, int selector) = 0;
-    virtual void func_001E91E8(int mode, int selector) = 0;
+    virtual void SetSecondTextureMode(int mode, int selector) = 0;
     virtual unsigned char GetBlendMode() = 0;
     virtual unsigned char GetAlphaSort() = 0;
     virtual void SetLightMats(const tLightMats& mats) = 0;
@@ -322,7 +367,7 @@ public:
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset) = 0;
-    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
+    virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
     virtual void SetShinyBoarder(bool) {}
     virtual void clearPatches() = 0;
     virtual void drawPatches() = 0;
@@ -345,20 +390,21 @@ public:
     static cPS2GraphicsMan* construct(); // makes the PS2 graphics manager
 };
 
-// The grid mesh base class (vtable pointer at 0). SSX 3's names and slots; pure in retail's vtable.
+// A grid mesh's interface; cPS2GridMesh has the functions.
 class cGridMesh {
 public:
     virtual ~cGridMesh();
-    virtual bool IsOk() = 0; // slot 1
-    virtual void Update(t3Vector* verts) = 0; // slot 2
-    virtual void Update(t2Vector* uvs) = 0; // slot 3
-    virtual void Update(t3Vector* verts, t3Vector* colours) = 0; // slot 4
-    virtual void Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs) = 0; // slot 5
-    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix) = 0; // slot 6
-    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix) = 0; // slot 7
+    virtual bool IsOk() = 0;
+    virtual void Update(t3Vector* verts) = 0;
+    virtual void Update(t2Vector* uvs) = 0;
+    virtual void Update(t3Vector* verts, t3Vector* colours) = 0;
+    virtual void Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs) = 0;
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials,
+                        t4Matrix* textureMatrix) = 0;
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix) = 0;
 };
 
-// A vertex of a line strip (SSX 3's name and layout; size 0x30).
+// A vertex of a line strip.
 struct tBxVertex {
     /* 0x00 */ float U;
     /* 0x04 */ float V;

@@ -868,16 +868,6 @@ struct tMakeCameraHeader {
 struct tMakeCameraData : tMakeCameraHeader, tCameraNodeData {
 };
 
-// Descriptive name: the animation a camera node plays, as the course data keeps it.
-struct tCameraAnimation {
-    /* 0x00 */ char Unknown00[0x50];
-    /* 0x50 */ float Length; // frames
-    /* 0x54 */ union {
-        int RecordOffset; // resolved to a pointer (ResolveCamera; tPS2Camera::AnimationOffset)
-        tAnimRecord* Record;
-    };
-};
-
 // A camera node's state (RTTI name). Size 0xAC.
 class cCameraNodeState : public cReplayRecordHeader {
 public:
@@ -917,7 +907,7 @@ public:
     // Descriptive name: starts a camera animation, found by its name.
     void startAnimation(const tCameraNodeData* params); // starts the animation
 
-    /* 0xC4 */ tCameraAnimation* Animation;
+    /* 0xC4 */ tPS2Camera* Camera; // descriptive name: the camera whose animation it plays
 };
 
 // A collide emitter node's saved state. Size 0x40.

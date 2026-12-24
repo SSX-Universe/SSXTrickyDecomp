@@ -29,7 +29,7 @@ inline void cAnimObjectNode::createFrames()
     int i;
     FrameCount = 0;
     for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10) {
+        if (mesh->Animation) {
             FrameCount++;
         }
     }
@@ -41,8 +41,8 @@ inline void cAnimObjectNode::createFrames()
     mesh = model->m_Meshes;
     int frame = 0;
     for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10) {
-            Frames[frame++].setAnimRecord(mesh->Unknown10, CurrTime);
+        if (mesh->Animation) {
+            Frames[frame++].setAnimRecord(mesh->Animation, CurrTime);
         }
     }
 }
@@ -65,7 +65,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     Bounds = 0;
     AnimType = data->Type;
     FromTime = data->FromTime < 0.0f ? 0.0f : data->FromTime;
-    ToTime = data->ToTime < 0.0f ? model->Unknown14 : data->ToTime;
+    ToTime = data->ToTime < 0.0f ? model->AnimTime : data->ToTime;
     Unknown18 = EA::Math::floatToInt(data->Unknown20 * 60.0f);
     FromTime /= 30.0f;
     ToTime /= 30.0f;
@@ -268,24 +268,24 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
     t4Matrix matrices[24];
     int frame = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10) {
-            int parent = mesh->Unknown00;
+        if (mesh->Animation) {
+            int parent = mesh->Parent;
             if (parent != -1) {
                 matrices[i] = *getFrameMatrix(frame++) * matrices[parent];
             } else {
                 matrices[i] = *getFrameMatrix(frame++);
             }
         } else {
-            int parent = mesh->Unknown00;
+            int parent = mesh->Parent;
             if (parent != -1) {
-                matrices[i] = *mesh->Unknown14 * matrices[parent];
+                matrices[i] = *mesh->Matrix * matrices[parent];
             } else {
-                matrices[i] = *mesh->Unknown14;
+                matrices[i] = *mesh->Matrix;
             }
         }
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (func_0013B7B0() || (model->Unknown10 & 2)) {
+    if (func_0013B7B0() || (model->Flags & 2)) {
         graphics->SetPixelTest(0, 2, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
         graphics->SetPixelTest(0, 2, 0.08f);
@@ -422,7 +422,7 @@ tAnimObjectBounds* cAnimObjectNode::getBounds()
 INCLUDE_ASM("object/animobject", __14cAnimDeltaNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
 cAnimDeltaNode::cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
-    : cAnimObjectNode(bucket, 0x101, instance, data, start, 1)
+    : cAnimObjectNode(bucket, ATYPE_ANIMDELTA, instance, data, start, 1)
 {
     Delta = 0.0f;
     AnimActive = 0;
@@ -494,12 +494,12 @@ void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/animobject", __14cAnimComboNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
 cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
-    : cAnimObjectNode(bucket, 0x102, instance, data, start, 0)
+    : cAnimObjectNode(bucket, ATYPE_ANIMCOMBO, instance, data, start, 0)
 {
     tModelRecord* model = instance->m_Model;
     tAnimComboData* combo = static_cast<tAnimComboData*>(data);
     FromTime2 = combo->StartTime < 0.0f ? data->ToTime : combo->StartTime;
-    ToTime2 = combo->EndTime < 0.0f ? model->Unknown14 : combo->EndTime;
+    ToTime2 = combo->EndTime < 0.0f ? model->AnimTime : combo->EndTime;
     FromTime2 /= 30.0f;
     ToTime2 /= 30.0f;
     AnimSpeed2 = combo->ComboSpeed / 30.0f * (1.0f / 60.0f);
@@ -569,7 +569,7 @@ void cAnimComboNode::signal(int signal, float arg)
                 tModelRecord* model = Instance->m_Model;
                 tModelMesh* mesh = model->m_Meshes;
                 for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-                    if (mesh->Unknown10) {
+                    if (mesh->Animation) {
                         ComboXform[frame] = Frames[frame].getFrameMatrix();
                         frame++;
                     }
@@ -627,7 +627,7 @@ void cAnimComboNode::cacheFrame()
         tModelMesh* mesh = model->m_Meshes;
         i = 0;
         for (int j = 0; j < model->m_iNumMeshes; j++, mesh++) {
-            if (mesh->Unknown10) {
+            if (mesh->Animation) {
                 Frames[i].transform(ComboXform[i]);
                 i++;
             }
@@ -641,7 +641,7 @@ void cAnimComboNode::cacheFrame()
 INCLUDE_ASM("object/animobject", __16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
 cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
-    : cAnimObjectNode(bucket, 0x103, instance, data, start, 1)
+    : cAnimObjectNode(bucket, ATYPE_ANIMTEXFLIP, instance, data, start, 1)
 {
     tAnimTexFlipData* flipData = static_cast<tAnimTexFlipData*>(data);
     FlipStep = flipData->FlipSpeed * (1.0f / 60.0f);

@@ -265,4 +265,15 @@ public:
     /* 0x8 */ tCamSceneData* Data;
 };
 
+// Functions of the camera files that others of them call. They stand here and not in camera/bxcamera.h because the files that use
+// them don't have cBxCamera's type name.
+// Descriptive name: how far one angle is from another, less than half a turn (camera/bxcamera).
+float angleDifference(float angle, float centre);
+// Descriptive name: the position and the angle of one of the course's stage areas in the world (camera/bxcamera).
+int stageAreaToWorld(int which, t4Vector* position, float* angle);
+// Descriptive name: moves a camera off the ground or wall it is too near to (camera/camdata).
+int pushOffGround(t3Vector* position, const t3Vector* target, float size);
+// Descriptive name: the value between two others with a slope at each end (camera/campath).
+float hermite(float from, float to, float fromSlope, float toSlope, float amount);
+
 #endif /* CAMERA_CAMERA_H */

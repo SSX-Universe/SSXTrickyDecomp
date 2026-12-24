@@ -11,9 +11,9 @@ struct tInstanceRecord; // object/instancerecord.h
 struct tLightRecord;    // render/lightrecord.h
 struct tMaterialRecord; // object/materialrecord.h
 struct tPatchRecord;    // intersect/patchrecord.h
-struct tPS2Camera;      // from here on main/courseresolve_ps2.h
-struct tPS2ModelDMA;
-struct tPS2ParticleModel;
+struct tModelRecord;    // object/instancerecord.h
+struct tPS2Camera;      // object/animrecord.h
+struct tPS2ParticleModel; // main/courseresolve_ps2.h
 
 // Where a rider can start; nothing reads its members. Size 0xC.
 struct tPlayerStartRecord {
@@ -213,7 +213,7 @@ struct tResolveFile {
     /* 0x68 */ void** ModelPointers; // an offset until resolved, as the entries
     /* 0x6C */ union {
         int ModelsOffset; // resolved to a pointer
-        tPS2ModelDMA* Models;
+        tModelRecord* Models;
     };
     /* 0x70 */ void** ParticleModelPointers; // the same
     /* 0x74 */ union {

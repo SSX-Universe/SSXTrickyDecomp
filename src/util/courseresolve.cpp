@@ -127,7 +127,7 @@ int cCourseResolvers::load(const char* name)
     }
     void* file = FILE_loadpack(path, 0);
     if (!resolveModel(this, resolve, file, shapes, index)) {
-        func_00255DF0(resolve, static_cast<tPS2CourseData*>(file));
+        ResolveDataDMA(resolve, static_cast<tResolveFile*>(file));
     }
     return index;
 }

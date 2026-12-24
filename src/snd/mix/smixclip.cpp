@@ -15,7 +15,7 @@ void MIX_setclip(int voice, int level)
 
     if (level > 0) {
         if (psmv->Unknown58 == 0) {
-            psmv->Unknown58 = (CLIPSTATE*)SNDMEMI_allocz(sizeof(CLIPSTATE));
+            psmv->Unknown58 = static_cast<CLIPSTATE*>(SNDMEMI_allocz(sizeof(CLIPSTATE)));
             psmv->Unknown58->sfn.restorefn = 0;
             psmv->Unknown58->sfn.priority = 0x78;
             SFILTER_clipinit(psmv->Unknown58);

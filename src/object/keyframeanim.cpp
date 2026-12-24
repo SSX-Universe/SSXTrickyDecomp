@@ -23,12 +23,12 @@ INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecordf);
 void cAnimFrame::setAnimRecord(const tAnimRecord* record, float time)
 {
     AnimRecord = record;
-    Vals[0] = record->Unknown00[0];
-    Vals[1] = record->Unknown00[1];
-    Vals[2] = record->Unknown00[2];
-    Vals[3] = record->Unknown00[3] * (EA::Math::kPi / 180.0f);
-    Vals[4] = record->Unknown00[4] * (EA::Math::kPi / 180.0f);
-    Vals[5] = record->Unknown00[5] * (EA::Math::kPi / 180.0f);
+    Vals[0] = record->StartValues[0];
+    Vals[1] = record->StartValues[1];
+    Vals[2] = record->StartValues[2];
+    Vals[3] = record->StartValues[3] * (EA::Math::kPi / 180.0f);
+    Vals[4] = record->StartValues[4] * (EA::Math::kPi / 180.0f);
+    Vals[5] = record->StartValues[5] * (EA::Math::kPi / 180.0f);
     update(time);
 }
 #endif

@@ -4,28 +4,8 @@
 #include "common.h"
 #include "math/matrix.h"
 #include "math/vector.h"
+#include "object/animrecord.h"
 #include "replay/recordheader.h"
-
-// The animation data in a loaded chunk (PSP names). Size 0x18.
-struct tSegmentRecord {
-    /* 0x00 */ float m_fvInv[4]; // the cubic's coefficients
-    /* 0x10 */ float m_fStart;
-    /* 0x14 */ float m_fEnd;
-};
-
-// One channel: its segments. Size 0x8.
-struct tChannelRecord {
-    /* 0x0 */ int m_NumSegments;
-    /* 0x4 */ tSegmentRecord* m_pSegment;
-};
-
-// An animation. Only the members used by decompiled code are declared.
-struct tAnimRecord {
-    /* 0x00 */ float Unknown00[6]; // the first values of channels 0-5, the angles in degrees
-    /* 0x18 */ int m_ChannelMask;
-    /* 0x1C */ int m_NumChannels;
-    /* 0x20 */ tChannelRecord** m_pChannels;
-};
 
 // Small methods over the segment and channel records (no data of their own).
 class cAnimSegment : public tSegmentRecord {

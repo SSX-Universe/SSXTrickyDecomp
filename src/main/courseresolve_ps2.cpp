@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "object/instancerecord.h"
 #include "util/courseresolve.h"
 #endif
 #include "render/dmautil.h"
@@ -247,68 +248,68 @@ int cCourseResolve_PS2::ResolveParticleMesh(tPS2ParticleMesh* mesh)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00255DF0__FP18cCourseResolve_PS2PC14tPS2CourseData);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveDataDMA__FP18cCourseResolve_PS2PC12tResolveFile);
 #ifdef SKIP_ASM
-int func_00255DF0(cCourseResolve_PS2* resolve, const tPS2CourseData* data)
+int ResolveDataDMA(cCourseResolve_PS2* resolve, const tResolveFile* file)
 {
-    if (data == 0) {
+    if (file == 0) {
         return 4;
     }
-    if (data->NumModels > 4000) {
+    if (file->NumModels > 4000) {
         return 6;
     }
-    if (data->Models != 0 && func_00255E48(resolve, data->NumModels, data->Models) != 0) {
+    if (file->Models != 0 && ResolveModelsDMA(resolve, file->NumModels, file->Models) != 0) {
         return 0;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00255E48__FP18cCourseResolve_PS2iP12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveModelsDMA__FP18cCourseResolve_PS2iP12tModelRecord);
 #ifdef SKIP_ASM
-int func_00255E48(cCourseResolve_PS2* resolve, int count, tPS2ModelDMA* models)
+int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* models)
 {
     ResolveDebugPrint("### RESOLVING MODELS DMA");
     if (count > 0) {
         do {
             ResolveModelDMA(resolve, models);
             count--;
-            models = reinterpret_cast<tPS2ModelDMA*>(reinterpret_cast<char*>(models) + models->Length);
+            models = reinterpret_cast<tModelRecord*>(reinterpret_cast<char*>(models) + models->Length);
         } while (count != 0);
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMA__FP18cCourseResolve_PS2P12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMA__FP18cCourseResolve_PS2P12tModelRecord);
 #ifdef SKIP_ASM
-int ResolveModelDMA(cCourseResolve_PS2* resolve, tPS2ModelDMA* model)
+int ResolveModelDMA(cCourseResolve_PS2* resolve, tModelRecord* model)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA");
-    ResolveModelDMAHierarchies(resolve, model->NumHierarchies, model->HierarchiesDMA, model->Flags);
+    ResolveModelDMAHierarchies(resolve, model->m_iNumMeshes, model->m_Meshes, model->Flags);
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMAHierarchies__FP18cCourseResolve_PS2iP16tPS2HierarchyDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMAHierarchies__FP18cCourseResolve_PS2iP10tModelMeshi);
 #ifdef SKIP_ASM
-int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hierarchies, int flags)
+int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHIES");
     int i = 0;
-    tPS2HierarchyDMA* hierarchy = hierarchies;
+    tModelMesh* hierarchy = hierarchies;
     if (i < count) {
         do {
             ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
-            if (hierarchy->First != 0) {
-                ResolveMeshDMA(resolve, hierarchy->First, flags);
+            if (hierarchy->MeshLodHi != 0) {
+                ResolveMeshDMA(resolve, hierarchy->MeshLodHi, flags);
             }
-            if (hierarchy->Second != 0 && hierarchy->First != hierarchy->Second) {
-                ResolveMeshDMA(resolve, hierarchy->Second, flags);
+            if (hierarchy->MeshLodMed != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodMed) {
+                ResolveMeshDMA(resolve, hierarchy->MeshLodMed, flags);
             }
-            if (hierarchy->Third != 0 && hierarchy->First != hierarchy->Third
-                && hierarchy->Second != hierarchy->Third) {
-                ResolveMeshDMA(resolve, hierarchy->Third, flags);
+            if (hierarchy->MeshLodLo != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodLo
+                && hierarchy->MeshLodMed != hierarchy->MeshLodLo) {
+                ResolveMeshDMA(resolve, hierarchy->MeshLodLo, flags);
             }
             i++;
             hierarchy++;
@@ -318,31 +319,31 @@ int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tPS2Hiera
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshDMA__FP18cCourseResolve_PS2P15tPS2MeshListDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshDMA__FP18cCourseResolve_PS2P8tPS2Meshi);
 #ifdef SKIP_ASM
-int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2MeshListDMA* list, int flags)
+int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags)
 {
     ResolveDebugPrint("### RESOLVING MESH DMA ");
-    tPS2MeshDMA** mesh = list->Meshes;
-    for (int i = 0; i < list->NumMeshes; i++) {
-        ResolveMeshContextDMA(resolve, *mesh, flags);
-        mesh++;
+    tPS2MeshContext** context = mesh->Contexts;
+    for (int i = 0; i < mesh->NumContexts; i++) {
+        ResolveMeshContextDMA(resolve, *context, flags);
+        context++;
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshContextDMA__FP18cCourseResolve_PS2P11tPS2MeshDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshContextDMA__FP18cCourseResolve_PS2P15tPS2MeshContexti);
 #ifdef SKIP_ASM
-int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int flags)
+int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags)
 {
     ResolveDebugPrint("### RESOLVING PS2 MESH CONTEXT DMA ");
     if (flags & 0x10) {
-        PackChainCntBlocks(mesh->Unknown0C, mesh->Unknown14, mesh->Unknown18, mesh->Unknown10);
+        PackChainCntBlocks(context->VifOffset, context->FirstProgramRef, context->SecondProgramRef, context->UVOffsetRef);
     } else {
-        FlattenChain(mesh->Unknown0C, mesh->Unknown14, mesh->Unknown18, mesh->Unknown10);
+        FlattenChain(context->VifOffset, context->FirstProgramRef, context->SecondProgramRef, context->UVOffsetRef);
     }
-    mesh->Unknown10 = mesh->Unknown0C + mesh->Unknown10;
+    context->UVOffsetRef = context->VifOffset + context->UVOffsetRef;
     return 1;
 }
 #endif

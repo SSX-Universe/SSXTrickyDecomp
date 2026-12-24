@@ -56,7 +56,7 @@ void renderModels(cCourseData* obj)
                         if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
                             continue;
                         }
-                        graphics->RenderModel(model, model->UnknownC, inst->m_fmTransform, &inst->Unknown40, 0, 0);
+                        graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform, &inst->Unknown40, 0, 0);
                     }
                 }
             }
@@ -76,7 +76,7 @@ void renderInstance(cCourseData* obj, tInstanceRecord* inst, const t4Matrix* tra
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool hidden = !(inst->m_iFlags & 1);
     if (!hidden) {
-        graphics->RenderModel(model, model->UnknownC, *transform, &lights->Matrix0, 0, 0);
+        graphics->RenderModel(model, model->m_MaterialBlock, *transform, &lights->Matrix0, 0, 0);
     }
 }
 #endif
@@ -246,8 +246,8 @@ void renderPatches(cCourseData* obj)
                 lod[2] = levels[index2];
                 lod[3] = levels[index3];
                 tPatchCacheRef cache;
-                cache.Index = patch->m_sTextures[0];
-                cache.Second = patch->m_sTextures[1];
+                cache.Texture = patch->m_sTextures[0];
+                cache.LightMap = patch->m_sTextures[1];
                 graphics->addPatch(patch, lod, &cache, clipped);
             }
         }
