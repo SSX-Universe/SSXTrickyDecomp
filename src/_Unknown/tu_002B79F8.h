@@ -27,7 +27,7 @@ public:
     // Descriptive name: Whether the link is open.
     int isOpen();
     // Descriptive name: Sets the driver's callbacks and starts it.
-    int open();
+    int open(int value);
     static int func_002B7BE0(CCommDriver*, int, void*);
     static int func_002B7BE8(CCommDriver*, void*);
     static int func_002B7BF0(CCommDriver*, void*);
