@@ -2,10 +2,20 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "main/memcard.h"
+#include "ui/replayoverlay.h"
+#include "ai/aimanager.h"
+#include "ai/boarderhandler.h"
+#include "camera/camera.h"
+#include "sound/soundsys.h"
+#include "main/game.h"
+#include "render/ps2graphicsman.h"
 #endif
 
 #ifdef SKIP_ASM
-#include "ui/replayoverlay.h"
 #include "camera/camcontrol.h"
 #include "input/input.h"
 #include "input/padcache.h"
@@ -15,12 +25,10 @@
 #include "sound/icepick/worldtriggermanager.h"
 #include "stdio.h"
 #include "ui/overlayman_callees.h"
-#include "ai/ai.h"
 #include "ai/player.h"
 #include "camera/bxcamera.h"
 #include "replay/replay.h"
 #include "_Unknown/tu_00196128.h"
-#include "render/ps2graphicsman.h"
 #include "render/font.h"
 #include "render/unknown337fe8.h"
 // The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.

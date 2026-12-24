@@ -11,14 +11,6 @@
 // fe/fe3dstates_options. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
 // members are named by offset; every virtual the screen overrides takes the base slot's name (cFE3DState's).
 
-// An entry of the menu above: a widget that holds a menu at 0x114.
-class cFE3DStateOptionsItem : public cFE3DWidget {
-public:
-    /* 0x110 */ cFE3DWidget* Unknown110;
-    // Descriptive name: The list or slider that sets the option.
-    /* 0x114 */ cFE3DWidget* Control; // a cFE3DMenu (lists) or a cFE3DProgressBar (sliders)
-};
-
 // A row of the tables that lay out the entries of the three groups (16 bytes): a position, a bit set of alignments
 // (8 and 0x20: shift left by the width or half of it; 4 and 0x40: shift up by the height or half of it).
 struct tFE3DStateOptionsLayout {
@@ -227,7 +219,7 @@ inline void setSideItemKeys(cFE3DWidget* item)
 // Descriptive name: the widget of the entry with this id.
 inline cFE3DWidget* getItem(cList* items, int id)
 {
-    return static_cast<cFE3DStateOptionsItem*>(items->getByID(id))->Control;
+    return static_cast<cFE3DWEntry*>(items->getByID(id))->Widget;
 }
 
 #endif /* FE_FE3DSTATES_OPTIONS_H */

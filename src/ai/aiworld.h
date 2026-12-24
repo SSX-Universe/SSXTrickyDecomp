@@ -3,7 +3,6 @@
 
 // The inline members have out-of-line copies in ai/aiworld: it defines cAIWorld::update, the first virtual function that is not inline.
 
-#include "ai/ai.h"
 #include "ai/airefman.h"
 #include "object/objunknown346488.h"
 

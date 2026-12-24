@@ -3,7 +3,6 @@
 #define AI_COMPUTER_H
 
 #include "ai/boarderhandler.h"
-#include "ai/ai.h"
 #include "replay/recordheader.h"
 
 // The input word a computer rider makes each frame, in place of the pad's. Each handler fills it in its own way.
