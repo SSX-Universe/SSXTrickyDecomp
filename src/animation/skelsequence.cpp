@@ -359,20 +359,20 @@ void cBoarderSkeleton::mixJoints()
 }
 #endif
 
-INCLUDE_ASM("animation/skelsequence", unknownSlot2__13cSkelSequence);
+INCLUDE_ASM("animation/skelsequence", update__13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::unknownSlot2()
+void cSkelSequence::update()
 {
-    Unknown08 += Unknown0C;
-    if (Unknown08 >= 1.0f) {
-        Unknown08 = 1.0f;
-        Unknown0C = 0.0f;
+    Weight += FadeSpeed;
+    if (Weight >= 1.0f) {
+        Weight = 1.0f;
+        FadeSpeed = 0.0f;
         return;
     }
-    if (Unknown08 <= 0.0f) {
-        Unknown0C = 0.0f;
-        Unknown24 = 1;
-        Unknown08 = 0.0f;
+    if (Weight <= 0.0f) {
+        FadeSpeed = 0.0f;
+        HasExpired = 1;
+        Weight = 0.0f;
     }
 }
 #endif
@@ -406,15 +406,15 @@ void tSkelSequenceList::addHead(cSkelSequence* node)
 }
 #endif
 
-INCLUDE_ASM("animation/skelsequence", func_00203B00__17tSkelSequenceListP13cSkelSequence);
+INCLUDE_ASM("animation/skelsequence", remove__17tSkelSequenceListP13cSkelSequence);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_00203B00(cSkelSequence* node)
+void tSkelSequenceList::remove(cSkelSequence* node)
 {
     node->Previous->Next = node->Next;
     node->Next->Previous = node->Previous;
     node->Next = 0;
     node->Previous = 0;
-    node->unknownSlot1();
+    node->clear();
 }
 #endif
 
@@ -457,15 +457,15 @@ int tSkelSequenceList::getCount()
 }
 #endif
 
-INCLUDE_ASM("animation/skelsequence", func_00203BD8__17tSkelSequenceListP13cSkelSequence);
+INCLUDE_ASM("animation/skelsequence", expire__17tSkelSequenceListP13cSkelSequence);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_00203BD8(cSkelSequence* node)
+void tSkelSequenceList::expire(cSkelSequence* node)
 {
     node->Previous->Next = node->Next;
     node->Next->Previous = node->Previous;
     node->Next = 0;
     node->Previous = 0;
-    node->unknownSlot0();
+    node->destroy();
 }
 #endif
 
@@ -477,7 +477,7 @@ void tSkelSequenceList::clear()
     cSkelSequence* node = Head.Next;
     while (node != tail) {
         cSkelSequence* next = node->Next;
-        node->unknownSlot0();
+        node->destroy();
         node = next;
     }
     init();
@@ -538,27 +538,27 @@ void cSkelSequence::insertAfter(cSkelSequence* node)
 }
 #endif
 
-INCLUDE_ASM("animation/skelsequence", unknownSlot1__13cSkelSequence);
+INCLUDE_ASM("animation/skelsequence", clear__13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::unknownSlot1()
+void cSkelSequence::clear()
 {
-    Unknown18 = 0xFFFFFFFF;
-    Unknown24 = 0;
+    GraftingMask = 0xFFFFFFFF;
+    HasExpired = 0;
     Unknown28 = 0;
-    Unknown0C = 0.0f;
-    Unknown14 = 0;
+    FadeSpeed = 0.0f;
+    HeadingOffset = 0;
     Unknown1C = 0;
-    Unknown08 = 1.0f;
+    Weight = 1.0f;
     Previous = 0;
     Next = 0;
-    Unknown10 = 1.0f;
-    Unknown20 = 0;
+    FrameRateFactor = 1.0f;
+    IsLooping = 0;
 }
 #endif
 
-INCLUDE_ASM("animation/skelsequence", unknownSlot0__13cSkelSequence);
+INCLUDE_ASM("animation/skelsequence", destroy__13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::unknownSlot0()
+void cSkelSequence::destroy()
 {
 }
 #endif

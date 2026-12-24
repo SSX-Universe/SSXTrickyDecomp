@@ -26,6 +26,7 @@
 #include "realmem.h"
 #include "shape.h"
 #include "intersect/worldinttypes.h"
+#include "util/loadstep.h"
 #include "ai/aiworld.h"
 #include "path/pathsys.h"
 #include "sound/icepick/worldsound.h"
@@ -140,12 +141,6 @@ static const char kScriptExtension[] = ".ssf";
 static const char kPathExtension[] = ".aip";
 static const char kShowoffPathExtension[] = ".sop";
 static const char kAudioExtension[] = ".adl";
-
-// Descriptive name: names a step of loading a course. Retail's does nothing, but the steps' names are in its strings; the steps
-// 8 and 13 aren't.
-inline void markLoadStep(const char*)
-{
-}
 #endif
 
 INCLUDE_ASM("world/coursedata", loadCourse__FP11cCourseDatai);
@@ -164,6 +159,7 @@ void loadCourse(cCourseData* obj, int course)
     char lightmapFile[0x80];
     char lightmapName[0x80];
 
+    // The names of the steps 8 and 13 aren't among retail's strings.
     markLoadStep("InitMap0");
     obj->clearGroups();
     obj->UnknownAC8 = 0;
@@ -402,7 +398,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     gDefaultInstanceScripts.Flags &= 0xFFFFFFFB;
     gDefaultInstanceScripts.Flags |= 2;
     gDefaultInstanceScripts.Flags <<= 16;
-    gDefaultInstanceScripts.SurfaceType = -1;
+    gDefaultInstanceScripts.SurfaceType = eST_Undefined;
 
     int i;
     tInstanceRecord* inst;

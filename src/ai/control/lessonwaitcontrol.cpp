@@ -12,7 +12,7 @@ INCLUDE_ASM("ai/control/lessonwaitcontrol", gainFocus__18cLessonWaitControli);
 #include "ui/overlaycolours.h"
 void cLessonWaitControl::gainFocus(int previous)
 {
-    RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
+    RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
     cLessonWaitControlState::Unknown08 = 0;
 }
 #endif

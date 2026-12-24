@@ -290,32 +290,32 @@ void cFE3DCharacter::update()
         }
     }
     if (Boarder->Model.Loaded) {
-        if (Boarder->RiderAnim.isCurrentAnimEndFlag(0) && Unknown0A0 == 1) {
+        if (Boarder->RiderAnim.isCurrentAnimEndFlag(kSEQR_Body) && Unknown0A0 == 1) {
             Unknown0A1 = 2;
         }
         if (Unknown0A1 != Unknown0A0) {
             switch (Unknown0A1) {
             case 0:
-                Boarder->RiderAnim.play(0x2F9, 0, 5);
+                Boarder->RiderAnim.play(kAID_FEINIT, 0, PLAY_FROM_START);
                 break;
             case 1:
                 switch (cAppMan::TheAppMan->FE3D->getNextAnimVariant()) {
                 case 0:
-                    Boarder->RiderAnim.play(0x2FA, 0, 5);
+                    Boarder->RiderAnim.play(kAID_FE_TRANS1, 0, PLAY_FROM_START);
                     break;
                 case 1:
-                    Boarder->RiderAnim.play(0x2FB, 0, 5);
+                    Boarder->RiderAnim.play(kAID_FE_TRANS2, 0, PLAY_FROM_START);
                     break;
                 case 2:
-                    Boarder->RiderAnim.play(0x2FC, 0, 5);
+                    Boarder->RiderAnim.play(kAID_FE_TRANS3, 0, PLAY_FROM_START);
                     break;
                 default:
-                    Boarder->RiderAnim.play(0x2FD, 0, 5);
+                    Boarder->RiderAnim.play(kAID_FE_TRANS4, 0, PLAY_FROM_START);
                     break;
                 }
                 break;
             case 2:
-                Boarder->RiderAnim.play(0x2FE, 0, 5);
+                Boarder->RiderAnim.play(kAID_FE_CYCLE, 0, PLAY_FROM_START);
                 break;
             }
             Unknown0A0 = Unknown0A1;
@@ -437,7 +437,8 @@ void cFE3DCharacter::getBrightLights(tFE3DCharacterLights* lights)
 INCLUDE_ASM("fe/fe3dcharacter", blendLights__14cFE3DCharacterP20tFE3DCharacterLightsPC20tFE3DCharacterLightsT2f);
 #ifdef SKIP_ASM
 // Blends two rigs: amount of a and the rest of b.
-void cFE3DCharacter::blendLights(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b, float amount)
+void cFE3DCharacter::blendLights(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b,
+                                 float amount)
 {
     out->Ambient.A = a->Ambient.A * amount + b->Ambient.A * (1.0f - amount);
     out->Ambient.R = a->Ambient.R * amount + b->Ambient.R * (1.0f - amount);

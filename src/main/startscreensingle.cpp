@@ -237,7 +237,7 @@ void cStartScreenSingle::unknownSlot5()
         setState(2);
         break;
     case 13:
-        if (buttons & 0x880) {
+        if (buttons & (PAD_START | PAD_X)) {
             Unknown14B8 = 0;
         }
         if (Unknown14B8 <= 0) {
@@ -267,9 +267,9 @@ void cStartScreenSingle::unknownSlot5()
         }
         break;
     case 16:
-        if (buttons & 0x880) {
+        if (buttons & (PAD_START | PAD_X)) {
             setState(0x1B);
-        } else if (buttons & 0x40) {
+        } else if (buttons & PAD_CIRCLE) {
             setState(1);
         }
         break;
@@ -279,18 +279,18 @@ void cStartScreenSingle::unknownSlot5()
         }
         break;
     case 17:
-        if (buttons & 0x880) {
+        if (buttons & (PAD_START | PAD_X)) {
             setState(0x1B);
-        } else if (buttons & 0x40) {
+        } else if (buttons & PAD_CIRCLE) {
             setState(1);
-        } else if (buttons & 0x10) {
+        } else if (buttons & PAD_SQUARE) {
             setState(0xE);
         }
         break;
     case 23:
     case 24:
     case 25:
-        if (buttons & 0x880) {
+        if (buttons & (PAD_START | PAD_X)) {
             Unknown14B8 = 0;
         }
         if (Unknown14B8 <= 0) {
@@ -301,24 +301,24 @@ void cStartScreenSingle::unknownSlot5()
         break;
     case 18:
     case 19:
-        if (buttons & 0x120) {
+        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
             setState(0xB);
-        } else if (buttons & 0x880) {
+        } else if (buttons & (PAD_START | PAD_X)) {
             setState(9);
         }
         break;
     case 20:
     case 21:
-        if (buttons & 0x120) {
+        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
             setState(0xB);
-        } else if (buttons & 0x880) {
+        } else if (buttons & (PAD_START | PAD_X)) {
             setState(0x16);
         }
         break;
     case 26:
-        if (buttons & 0x120) {
+        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
             setState(0xB);
-        } else if (buttons & 0x880) {
+        } else if (buttons & (PAD_START | PAD_X)) {
             setState(0x16);
         }
         break;

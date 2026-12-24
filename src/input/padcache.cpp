@@ -148,7 +148,7 @@ void cPadDevice::updateKey()
     int i = 0;
     do {
         if (buttons & kPadKeys[i].Mask) {
-            key = (buttons & 0x3600) ? kPadKeys[i].ShiftKey : kPadKeys[i].Key;
+            key = (buttons & PAD_SHOULDERS) ? kPadKeys[i].ShiftKey : kPadKeys[i].Key;
             break;
         }
         i++;
@@ -353,45 +353,28 @@ int cPadDevice::getHeld()
 #endif
 
 INCLUDE_ASM("input/padcache", isConnected__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::isConnected()
-{
-    return Unknown04;
-}
-#endif
 
 INCLUDE_ASM("input/padcache", func_0017AB50__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::func_0017AB50()
-{
-    return Unknown00;
-}
-#endif
 
 INCLUDE_ASM("input/padcache", _$_10cPadDevice);
-#ifdef SKIP_ASM
-cPadDevice::~cPadDevice()
-{
-}
-#endif
 
 
 // Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
 extern const tPadKey kPadKeys[14] = {
-    { 0x100, 0x1B, 0x1B },
-    { 0x80, 0x0D, 0x0D },
-    { 0x10, 0x61, 0x41 },
-    { 0x20, 0x62, 0x42 },
-    { 0x40, 0x63, 0x43 },
-    { 0x800, 0x64, 0x44 },
-    { 0x100008, 0x4B00, 0x4700 },
-    { 0x80004, 0x4D00, 0x4F00 },
-    { 0x40002, 0x5000, 0x5100 },
-    { 0x20001, 0x4800, 0x4900 },
-    { 0x400, 0x72, 0x72 },
-    { 0x2000, 0x52, 0x52 },
-    { 0x200, 0x6C, 0x6C },
-    { 0x1000, 0x4C, 0x4C },
+    { PAD_SELECT, 0x1B, 0x1B },
+    { PAD_START, 0x0D, 0x0D },
+    { PAD_SQUARE, 'a', 'A' },
+    { PAD_TRIANGLE, 'b', 'B' },
+    { PAD_CIRCLE, 'c', 'C' },
+    { PAD_X, 'd', 'D' },
+    { PAD_LEFT, 0x4B00, 0x4700 },
+    { PAD_RIGHT, 0x4D00, 0x4F00 },
+    { PAD_DOWN, 0x5000, 0x5100 },
+    { PAD_UP, 0x4800, 0x4900 },
+    { PAD_RSHIFT, 'r', 'r' },
+    { PAD_RSHIFT2, 'R', 'R' },
+    { PAD_LSHIFT, 'l', 'l' },
+    { PAD_LSHIFT2, 'L', 'L' },
 };
 
 INCLUDE_RODATA("input/padcache", _vt$10cPadDevice);

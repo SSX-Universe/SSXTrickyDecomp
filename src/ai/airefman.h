@@ -5,9 +5,6 @@
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
 
-// The inline accessors of cAIUnknownRefMan have out-of-line copies in main/courseresolve_common.
-#pragma interface
-
 // An entry of the table at 0x50 of cPatchGroupTable (unnamed, 0x54 bytes).
 struct tAIUnknownRefEntry {
     /* 0x00 */ char Unknown00[0x54];
@@ -303,81 +300,6 @@ public:
     // Descriptive name: Looks a hash up in the patches, instances, lights, splines and cameras, and returns the object
     // and its kind.
     int findObjectByHash(unsigned int key, int* type);
-
-    // Descriptive name: Stores the course file's header.
-    void setHeader(cAIUnknownRefHeader* header) { Header = header; }
-    // Descriptive name: Stores the table of patch groups.
-    void setTable(cPatchGroupTable* table) { Table = table; }
-    // Descriptive name: Returns the texture flip with the index.
-    void* getTextureFlip(int index) { return Unknown0C[index]; }
-    // Descriptive name: Returns the table of pointers to the texture flips.
-    void** getTextureFlips() { return Unknown0C; }
-    // Descriptive name: Stores the table of pointers to the texture flips.
-    void setTextureFlips(void** ptrs) { Unknown0C = ptrs; }
-    // Descriptive name: Returns the material block with the index.
-    void* getMaterialBlock(int index) { return Unknown08[index]; }
-    // Descriptive name: Returns the table of pointers to the material blocks.
-    void** getMaterialBlocks() { return Unknown08; }
-    // Descriptive name: Stores the table of pointers to the material blocks.
-    void setMaterialBlocks(void** ptrs) { Unknown08 = ptrs; }
-    // Descriptive name: Returns the header's number of cameras.
-    int getNumCameras() { return Header->Unknown38; }
-    // Descriptive name: Returns where the header's cameras start.
-    int getCameraData() { return Header->Unknown7C; }
-    // Descriptive name: Returns the header's number of spline segments.
-    int getNumSplineSegments() { return Header->Unknown24; }
-    // Descriptive name: Returns the header's spline segments.
-    tAIUnknownRef80* getSplineSegments() { return Header->Unknown60; }
-    // Descriptive name: Returns the header's number of splines.
-    int getNumSplines() { return Header->Unknown20; }
-    // Descriptive name: Returns the header's splines.
-    tAIUnknownRef28* getSplines() { return Header->Unknown5C; }
-    // Descriptive name: Returns the header's number of material blocks.
-    int getNumMaterialBlocks() { return Header->Unknown18; }
-    // Descriptive name: Returns where the header's texture flips start.
-    int* getTextureFlipData() { return Header->Unknown64; }
-    // Descriptive name: Returns where the header's material blocks start.
-    int* getMaterialBlockData() { return Header->Unknown54; }
-    // Descriptive name: Returns the header's number of materials.
-    int getNumMaterials() { return Header->Unknown14; }
-    // Descriptive name: Returns the header's materials.
-    tAIUnknownRef48* getMaterials() { return Header->Unknown50; }
-    int func_00255448() { return Header->Unknown1C; }
-    int func_00255458() { return Header->Unknown1C; }
-    // Descriptive name: Returns the header's lights.
-    tAIUnknownRef5C* getLights() { return Header->Unknown58; }
-    // Descriptive name: Returns the header's number of particle instances.
-    int getNumParticleInstances() { return Header->Unknown10; }
-    // Descriptive name: Returns the header's particle instances.
-    tAIUnknownRef70* getParticleInstances() { return Header->Unknown4C; }
-    // Descriptive name: Returns the header's number of particle models.
-    int getNumParticleModels() { return Header->NumFogVolumes; }
-    // Descriptive name: Returns where the header's particle models start.
-    int getParticleModelData() { return Header->Unknown74; }
-    // Descriptive name: Returns the header's number of instances.
-    int getNumInstances() { return Header->Count; }
-    // Descriptive name: Returns the header's instances.
-    cAIUnknownRefItem* getInstances() { return Header->Items; }
-    // Descriptive name: Returns the header's number of models.
-    int getNumModels() { return Header->Unknown2C; }
-    // Descriptive name: Returns where the header's models start.
-    int getModelData() { return Header->Unknown6C; }
-    // Descriptive name: Returns the header's number of patches.
-    int getNumPatches() { return Header->Unknown08; }
-    // Descriptive name: Returns the header's patches.
-    tAIUnknownRef1C0* getPatches() { return Header->Unknown44; }
-    // Descriptive name: Returns the header's number of player starts.
-    int getNumPlayerStarts() { return Header->Unknown04; }
-    // Descriptive name: Returns the header's player starts.
-    tAIUnknownRef0C* getPlayerStarts() { return Header->Unknown40; }
-    // Descriptive name: Returns the table's patch groups.
-    void** getGroups() { return Table->Objects; }
-    // Descriptive name: Returns the table's entries.
-    tAIUnknownRefEntry* getEntries() { return Table->Entries; }
-    // Descriptive name: Returns the course file's header.
-    cAIUnknownRefHeader* getHeader() { return Header; }
-    // Descriptive name: Returns the table of patch groups.
-    cPatchGroupTable* getTable() { return Table; }
 
     /* 0x00 */ cPatchGroupTable* Table;
     /* 0x04 */ cAIUnknownRefHeader* Header;

@@ -187,11 +187,11 @@ void readPad(tFE3DUnknown74* record)
     if (record->Unknown38 == 0) {
         return;
     }
-    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown10 & 0x600) == 0x600) {
+    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown10 & (PAD_LSHIFT | PAD_RSHIFT)) == (PAD_LSHIFT | PAD_RSHIFT)) {
         cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(record->Index);
         unsigned int buttons = pad->Unknown10 & ~pad->Unknown0C;
-        buttons &= ~0x200;
-        buttons &= ~0x400;
+        buttons &= ~PAD_LSHIFT;
+        buttons &= ~PAD_RSHIFT;
         if (buttons) {
             if (record->Unknown34 == 12) {
                 record->Unknown34 = 0;

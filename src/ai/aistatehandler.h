@@ -26,6 +26,37 @@ public:
     /* 0x4 */ int State; // the step of the sequence
 };
 
+// The lesson handlers are defined in main/lessonman.
+class cLoadLessonHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai);
+};
+class cPreLessonHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai);
+};
+class cRestartLessonHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai);
+};
+class cSelectLessonHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai) {}
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai) {}
+};
+class cEndLessonHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
+};
+
 class cCountdownHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
@@ -108,36 +139,6 @@ public:
     /* 0xC */ tRaceLoadModeId Unknown0C;
 };
 
-// The lesson handlers and the replay one are defined in other files.
-class cLoadLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai) {}
-    virtual void OnUpdate(cAI& ai);
-};
-class cPreLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai) {}
-    virtual void OnUpdate(cAI& ai);
-};
-class cRestartLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai) {}
-    virtual void OnUpdate(cAI& ai);
-};
-class cSelectLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai) {}
-    virtual void OnLoseState(cAI& ai) {}
-    virtual void OnUpdate(cAI& ai) {}
-};
-class cEndLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
 class cReplayEndRaceHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai) {}

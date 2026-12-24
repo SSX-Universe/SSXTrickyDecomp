@@ -179,7 +179,7 @@ INCLUDE_ASM("fe/fe3dstate", createButtons__10cFE3DStateiP11cFE3DWidget);
 void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
 {
     if (commands) {
-        Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, 2, 0);
+        Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, kAlignLeft, 0);
         Buttons->setStatic(1);
         for (int i = 0; i < 17; i++) {
             if (kCommandIcons[i].ID && (kCommandIcons[i].ID & commands)) {
@@ -355,7 +355,7 @@ void cFE3DState::createMenuList(cFE3DWidget* parent)
     list->Wrap = 1;
     list->Spacing = 4.0f;
     list->FlipInput = 0;
-    list->Alignment = 0;
+    list->Alignment = kAlignCentre;
     list->setPosition(320.0f, 93.0f, 0.0f, 1.0f);
     Menu->DrawLayer = 1;
 }

@@ -280,39 +280,39 @@ void cPS2Device::ConvertToBxFormat(void* buffer)
             LeftStickY = (input->LeftY - 127.5f) / 127.5f;
             RightStickX = (input->RightX - 127.5f) / 127.5f;
             RightStickY = (input->RightY - 127.5f) / 127.5f;
-            Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
-            Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
+            Unknown14 = (Unknown10 & PAD_DPAD_LEFT) ? -1.0f : (Unknown10 & PAD_DPAD_RIGHT) ? 1.0f : 0.0f;
+            Unknown18 = (Unknown10 & PAD_DPAD_UP) ? -1.0f : (Unknown10 & PAD_DPAD_DOWN) ? 1.0f : 0.0f;
             if (LeftStickX < -0.5f) {
-                Unknown10 |= 0x100000;
+                Unknown10 |= PAD_LJOY_LEFT;
             }
             if (LeftStickX > 0.5f) {
-                Unknown10 |= 0x80000;
+                Unknown10 |= PAD_LJOY_RIGHT;
             }
             if (LeftStickY < -0.5f) {
-                Unknown10 |= 0x20000;
+                Unknown10 |= PAD_LJOY_UP;
             }
             if (LeftStickY > 0.5f) {
-                Unknown10 |= 0x40000;
+                Unknown10 |= PAD_LJOY_DOWN;
             }
             if (RightStickX < -0.5f) {
-                Unknown10 |= 0x1000000;
+                Unknown10 |= PAD_RJOY_LEFT;
             }
             if (RightStickX > 0.5f) {
-                Unknown10 |= 0x800000;
+                Unknown10 |= PAD_RJOY_RIGHT;
             }
             if (RightStickY < -0.5f) {
-                Unknown10 |= 0x200000;
+                Unknown10 |= PAD_RJOY_UP;
             }
             if (RightStickY > 0.5f) {
-                Unknown10 |= 0x400000;
+                Unknown10 |= PAD_RJOY_DOWN;
             }
         } else {
             LeftStickX = 0.0f;
             LeftStickY = 0.0f;
             RightStickX = 0.0f;
             RightStickY = 0.0f;
-            Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
-            Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
+            Unknown14 = (Unknown10 & PAD_DPAD_LEFT) ? -1.0f : (Unknown10 & PAD_DPAD_RIGHT) ? 1.0f : 0.0f;
+            Unknown18 = (Unknown10 & PAD_DPAD_UP) ? -1.0f : (Unknown10 & PAD_DPAD_DOWN) ? 1.0f : 0.0f;
         }
         updateKey();
     }
