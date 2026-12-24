@@ -30,7 +30,7 @@ public:
     // Descriptive name: Stores the name of the video's file.
     void setFileName(const char* value) { libc__strcpy_newlib_(Unknown54, value); }
     void func_002ABA70(int value);
-    // Sets the screen that follows. Retail's copy is among the unit's inline functions, and cFE3D::func_00182068 has it in
+    // Sets the screen that follows. Retail's copy is among the unit's inline functions, and cFE3D::gainFocus has it in
     // line.
     void func_002ABB50(cFE3DState* value) { Unknown15C = value; }
     virtual void unknownSlot27() { Unknown154->unknownSlot3(-1); }

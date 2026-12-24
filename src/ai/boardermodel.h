@@ -1,5 +1,5 @@
 // Descriptive file name. The rider's skeletons and models, apart from ai/ai.h: retail has files that use these but have no type
-// name of the rider's states or of the AI manager (_Unknown/tu_002057A0).
+// name of the rider's states or of the AI manager (_Unknown/tu_00203E98).
 #ifndef AI_BOARDERMODEL_H
 #define AI_BOARDERMODEL_H
 
