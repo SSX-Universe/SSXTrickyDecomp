@@ -46,9 +46,9 @@ public:
     /* 0x38 */ tRiderId Rider;
     /* 0x3C */ tRiderId AnimRider;
     // Descriptive name: Whether the rider stands goofy.
-    /* 0x40 */ bool IsGoofy; // the rider's Unknown1B4 at the start
+    /* 0x40 */ bool IsGoofy; // rides with the right foot in front, so starts with IsRidingFakie set
     // Descriptive name: The kind of the rider's board.
-    /* 0x44 */ tBoardKind BoardKind; // the rider's Unknown420
+    /* 0x44 */ tBoardKind BoardKind;
     /* 0x48 */ tEntryValue BoardTexture; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue SuitTexture;
     /* 0x50 */ tEntryValue BodyModel; // the character's
