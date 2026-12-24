@@ -514,7 +514,16 @@ public:
     /* 0x5AF4 */ char Unknown5AF4[0xC];
 };
 
+// Descriptive name: a value by one of the rider's abilities (0 to 255): least at 0, and range more at 255.
+inline float scaleAbility(int ability, float range, float least) { return ability * range * (1.0f / 255.0f) + least; }
+
 // Descriptive name: the mask of one of the rider's bones (tRiderJoint), for an animation that moves only some of them.
 #define boneMask(bone) Model.getMask(Model.PartSkeletons[0], bone)
+// Descriptive name: the joints above the belly: the chest, the head and both arms.
+#define upperBodyMask()                                                                              \
+    (boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) | boneMask(kRiderJoint_Shoulder1) |   \
+     boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |     \
+     boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) | boneMask(kRiderJoint_Wrist0) | \
+     boneMask(kRiderJoint_Hand0))
 
 #endif /* AI_BOARDER_H */

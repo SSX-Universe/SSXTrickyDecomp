@@ -124,7 +124,7 @@ void cBoarder::leavePrewind()
         break;
     }
     default: {
-        float amount = (Entry->Stats[kAbility_Spin] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
+        float amount = scaleAbility(Entry->Stats[kAbility_Spin], 0.67417812f, 0.54491389f) * 11.5171995f;
         float turn = amount * PrewindSpin.X;
         float flip = amount * (2.0f / 3.0f) * PrewindFlip.X;
         if (BoardKind == kBoard_Alpine) {
@@ -251,7 +251,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             RiderAnim.blendOutAll();
         } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab &&
                    RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
-            RiderAnim.setFrameRateFactor(Entry->Stats[kAbility_GrabSpeed] * 0.805783391f * (1.0f / 255.0f) + 0.782120347f);
+            RiderAnim.setFrameRateFactor(scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.805783391f, 0.782120347f));
             int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < kNumTrickRows; i++) {
                 if (row[i][kTrickCol_Grab] == RiderAnim.getCurrentAnimID(kSEQR_Body)) {
@@ -283,7 +283,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             ready = RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body);
         }
         if (ready) {
-            RiderAnim.setFrameRateFactor(Entry->Stats[kAbility_GrabSpeed] * 0.805783391f * (1.0f / 255.0f) + 0.782120347f);
+            RiderAnim.setFrameRateFactor(scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.805783391f, 0.782120347f));
             RiderAnim.blendOutAll();
             int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < kNumTrickRows; i++) {
@@ -329,10 +329,7 @@ void cBoarder::playPunchAnim(float x, float y)
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return;
     }
-    RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) | boneMask(kRiderJoint_Shoulder1) |
-                              boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                              boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) | boneMask(kRiderJoint_Wrist0) |
-                              boneMask(kRiderJoint_Hand0) | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
+    RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
     float angle = EA::Math::fATan2(x, y);
     PunchAngle = angle;
     float size = EA::Math::fAbs(angle);
@@ -372,12 +369,7 @@ void cBoarder::playBadReaction()
             (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_RL_BASECYCLEFAST ||
              RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_FL_FINISHCYCLE)) {
             if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 6 * 60) {
-                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
-                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
-                                          boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                                          boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
-                                          boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
-                                          boneMask(kRiderJoint_Spine2));
+                RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine2));
                 RiderAnim.play(kAID_RR_NEG, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
             }
@@ -397,12 +389,7 @@ void cBoarder::playGoodReaction()
     if (GoodReactionTick >= 0) {
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 6 * 60) {
-                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
-                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
-                                          boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                                          boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
-                                          boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
-                                          boneMask(kRiderJoint_Spine2));
+                RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine2));
                 RiderAnim.play(kAID_RR_POS, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
                 SayGoodReaction(gpBXAudio, this, GoodReactionAmount);
