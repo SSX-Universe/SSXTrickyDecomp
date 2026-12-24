@@ -16,7 +16,7 @@ INCLUDE_ASM("ai/control/railslidecontrol", gainFocus__17cRailSlideControli);
 #ifdef SKIP_ASM
 void cRailSlideControl::gainFocus(int previous)
 {
-    TurnState = kRTurn_None;
+    RailTurn = kRailTurn_None;
     TurnedAngle = 0;
     RiderMetrix.evSpin(0);
     moveBrake(0.0f);
@@ -126,7 +126,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
     } else if (cmd.RailslideCmd.JumpPressed) {
         IsJumpHeld = 1;
     }
-    if (TurnState == kRTurn_None) {
+    if (RailTurn == kRailTurn_None) {
         if (cmd.RailslideCmd.SpinMode || cmd.RailslideCmd.getRailSpin() != 0.0f) {
             float value = cmd.RailslideCmd.getRailSpin();
             if (value != 0.0f) {
@@ -165,14 +165,14 @@ INCLUDE_ASM("ai/control/railslidecontrol", updateTurn__17cRailSlideControl);
 #ifdef SKIP_ASM
 void cRailSlideControl::updateTurn()
 {
-    switch (TurnState) {
-    case kRTurn_None:
+    switch (RailTurn) {
+    case kRailTurn_None:
         break;
-    case kRTurn_ToRiding:
+    case kRailTurn_ToRiding:
         RailslideMode = kRSM_Riding;
         RiderAnim.play(kAID_RS_CYCLEBASE, 0, PLAY_FROM_START);
         break;
-    case kRTurn_ToFakie:
+    case kRailTurn_ToFakie:
         if (BoardKind == kBoard_Alpine) {
             if (Entry->IsGoofy) {
                 IsRidingFakie = 0;
@@ -186,17 +186,17 @@ void cRailSlideControl::updateTurn()
         RailslideMode = kRSM_Fakie;
         RiderAnim.play(kAID_RS_FAKIE, 0, PLAY_FROM_START);
         break;
-    case kRTurn_ToFS:
+    case kRailTurn_ToFS:
         RailslideMode = kRSM_FS;
         RiderAnim.play(kAID_RS_FSANTIC, 0, PLAY_FROM_START);
         break;
-    case kRTurn_ToBS:
+    case kRailTurn_ToBS:
         RailslideMode = kRSM_BS;
         RiderAnim.play(kAID_RS_BSANTIC, 0, PLAY_FROM_START);
         break;
     }
     func_00106DC0(this);
-    TurnState = kRTurn_None;
+    RailTurn = kRailTurn_None;
 }
 #endif
 
@@ -220,7 +220,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(-1.5707964f);
             }
             RiderAnim.play(kAID_RSR_REG2FS, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToFS;
+            RailTurn = kRailTurn_ToFS;
             break;
         case kRSM_Fakie:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -233,7 +233,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(1.5707964f);
             }
             RiderAnim.play(kAID_RSR_FAKIE2BS, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToBS;
+            RailTurn = kRailTurn_ToBS;
             break;
         case kRSM_FS:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -242,7 +242,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(3.1415927f);
             }
             RiderAnim.play(kAID_RSR_FS2FAKIE, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToFakie;
+            RailTurn = kRailTurn_ToFakie;
             break;
         case kRSM_BS:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -251,7 +251,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(0.0f);
             }
             RiderAnim.play(kAID_RSR_BS2REG, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToRiding;
+            RailTurn = kRailTurn_ToRiding;
             break;
         }
     } else {
@@ -267,7 +267,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(1.5707964f);
             }
             RiderAnim.play(kAID_RSR_REG2BS, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToBS;
+            RailTurn = kRailTurn_ToBS;
             break;
         case kRSM_Fakie:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -280,7 +280,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(-1.5707964f);
             }
             RiderAnim.play(kAID_RSR_FAKIE2FS, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToFS;
+            RailTurn = kRailTurn_ToFS;
             break;
         case kRSM_FS:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -289,7 +289,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(0.0f);
             }
             RiderAnim.play(kAID_RSR_FS2REG, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToRiding;
+            RailTurn = kRailTurn_ToRiding;
             break;
         case kRSM_BS:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -298,7 +298,7 @@ void cRailSlideControl::turnOnRail(int side)
                 RiderAnim.setHeadingOffset(3.1415927f);
             }
             RiderAnim.play(kAID_RSR_BS2FAKIE, 0, PLAY_FROM_START);
-            TurnState = kRTurn_ToFakie;
+            RailTurn = kRailTurn_ToFakie;
             break;
         }
     }

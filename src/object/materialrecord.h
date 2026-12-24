@@ -16,6 +16,12 @@ struct tTextureFlipRecord {
     /* 0x4 */ tTextureFlipEntry Textures[1]; // NumTextures of them
 };
 
+// Descriptive name: a texture flip as the course loader reads it, with whole numbers.
+struct tTextureList {
+    /* 0x0 */ int Count;
+    /* 0x4 */ int Textures[1];
+};
+
 // A material. Size 0x48.
 // Bits of tMaterialRecord::Flags (our names).
 enum eMaterialFlags {
@@ -29,8 +35,9 @@ struct tMaterialRecord {
     /* 0x08 */ char Unknown08[0x38];
     /* 0x40 */ int Flags;
     union { // SSX 3's tTextureFlipID
-        /* 0x44 */ int m_iTextureFlip; // an offset until the course is resolved
+        /* 0x44 */ int m_iTextureFlip; // an index or -1 until the course is resolved
         /* 0x44 */ tTextureFlipRecord* TextureFlip; // 0 for a still material
+        /* 0x44 */ tTextureList* TextureFlipList;
     };
 };
 

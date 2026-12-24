@@ -425,7 +425,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         }
         break;
     }
-    case 1:
+    case kSS_Cycle:
         if (updateTweak(cmd.SpinCmd.Tweak, cmd.SpinCmd.GrabID)) {
             Unknown1F0.RateSlide(0.0f, 3.3333333f);
             AirAdjTargetLR = 0.0f;

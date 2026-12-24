@@ -22,7 +22,7 @@
 #include "string.h"
 #include "bx/math3d.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 static inline t3vect& operator*=(t3vect& v, float scale)
 {
@@ -110,15 +110,20 @@ void cBoarderTextures::createTextures()
 
     char* data = new ("dummy", 0x10) char[0x10000];
     TextureIds[0] =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     TextureIds[1] =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     TextureIds[2] =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     TextureIds[3] =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 256, 256, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 256, 256, 3, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     TextureIds[4] =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;
 }
 #endif
@@ -181,7 +186,7 @@ int cBoarderTextures::addName(const char* name)
         return -1;
     }
     for (int i = 0; i < NumTextures; i++) {
-        if (func_002FD478(Names[i], name, 4) == 0) {
+        if (libc__strncmp(Names[i], name, 4) == 0) {
             return i;
         }
     }
@@ -207,7 +212,7 @@ int cBoarderTextures::findTextureId(const char* name)
         return -1;
     }
     for (int i = 0; i < NumTextures; i++) {
-        if (func_002FD478(Names[i], name, 4) == 0) {
+        if (libc__strncmp(Names[i], name, 4) == 0) {
             return TextureIds[i];
         }
     }
@@ -630,7 +635,8 @@ void cBoarderModelPart::load(const tMdfModelHeader* header, const void* data)
             Materials[i].Tracks[j].Keys = reinterpret_cast<tMdfKey*>(
                 base + reinterpret_cast<int>(Materials[i].Tracks[j].Keys));
             for (int k = 0; k < Materials[i].Tracks[j].NumKeys; k++) {
-                Materials[i].Tracks[j].Keys[k].Packet = reinterpret_cast<unsigned int>(base) + Materials[i].Tracks[j].Keys[k].Packet;
+                Materials[i].Tracks[j].Keys[k].Packet = reinterpret_cast<unsigned int>(base) +
+                                                        Materials[i].Tracks[j].Keys[k].Packet;
                 Materials[i].Tracks[j].Keys[k].MorphPacket += Materials[i].Tracks[j].Keys[k].Packet;
             }
         }
@@ -684,7 +690,7 @@ void cBoarderModelPart::resolveTextures(cBoarderTextures* textures)
         tMdfMaterial* materials = Materials;
 
         for (int i = 0; i < Header->mNumMaterialGroups; i++) {
-            if (func_002FD478(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
+            if (libc__strncmp(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
                 materials[i].Flags |= 0x8000;
             }
             const tMaterialTextures* names = &Names[materials[i].TextureId];

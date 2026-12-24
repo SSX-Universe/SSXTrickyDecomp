@@ -55,12 +55,12 @@ public:
 
 class cFinishLineControlState : public cReplayRecordHeader {
 public:
-    // SSX 3's names, but for the wait, which it doesn't have.
+    // SSX 3's names, but for kFINISH_Stand (descriptive), which it doesn't have.
     enum eFinishState {
         kFINISH_Brake = 0,
-        kFINISH_IntoStance = 1,
-        kFINISH_Reaction = 2,
-        kFINISH_ReactionWait = 3, // descriptive name
+        kFINISH_IntoStance = 1, // comes to rest
+        kFINISH_Stand = 2, // stands up from the ride
+        kFINISH_Reaction = 3, // is glad or angry about the result
         kFINISH_Done = 4,
     };
 
@@ -104,18 +104,12 @@ public:
     /* 0x08 */ int IsAborted; // whether the jump was called off and the rider unwinds
 };
 
+// Descriptive names: the slide a turn on a rail ends in (eRailslideMode has the same in another order).
+enum tRailTurn { kRailTurn_None, kRailTurn_ToBS, kRailTurn_ToFS, kRailTurn_ToRiding, kRailTurn_ToFakie };
+
 class cRailSlideControlState : public cReplayRecordHeader {
 public:
-    // Descriptive names: what the rider on the rail is turning to.
-    enum eTurnState {
-        kRTurn_None = 0,
-        kRTurn_ToBS = 1,
-        kRTurn_ToFS = 2,
-        kRTurn_ToRiding = 3,
-        kRTurn_ToFakie = 4,
-    };
-
-    /* 0x08 */ int TurnState; // eTurnState
+    /* 0x08 */ int RailTurn; // tRailTurn
     /* 0x0C */ int TurnedAngle; // how far the rider has turned on this rail, in degrees
     /* 0x10 */ int IsJumpHeld; // whether a jump was started here and is still held
 };

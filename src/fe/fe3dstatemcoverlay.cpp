@@ -116,8 +116,8 @@ void cFEStateMCOverlay::onCreateScreen()
         widget->setDisabledFocusedColour(tARGB(0.7f, 0.953f, 0.729f, 0.106f));
         devices->addEntry(widget);
     }
-    devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
-    devices->Unknown160 = 0;
+    devices->CellSize = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
+    devices->CellSizeMeasured = 0;
     devices->setPosition(0.0f, 140.0f, 0.0f, 1.0f);
     devices->Alignment = kAlignTop;
     devices->format();
@@ -150,8 +150,8 @@ void cFEStateMCOverlay::onCreateScreen()
             break;
         }
     }
-    files->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
-    files->Unknown160 = 0;
+    files->CellSize = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
+    files->CellSizeMeasured = 0;
     files->setPosition(185.0f, 190.0f, 0.0f, 1.0f);
     files->Alignment = kAlignTop | kAlignLeft;
     files->format();
@@ -179,7 +179,7 @@ void cFEStateMCOverlay::onCreateScreen()
     widget->ID = 16;
     widget->DrawLayer = 1;
     widget->setPosition(t4Vector(0.0f, 50.0f, 0.0f, 0.0f));
-    widget->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
+    widget->setSize(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     setText(widget, "  ");
     Unknown2C78->addToEnd(widget);
     Unknown2C78->DrawLayer = 6;
@@ -192,14 +192,14 @@ void cFEStateMCOverlay::onCreateScreen()
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic1");
     icon->ID = 19;
     icon->DrawLayer = 1;
-    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown2C78->addToEnd(icon);
     icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(370.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic2");
     icon->ID = 20;
     icon->DrawLayer = 1;
-    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown2C78->addToEnd(icon);
 
     Unknown2C7C = new ("cFE3DWText", 0x10)
@@ -214,7 +214,7 @@ void cFEStateMCOverlay::onCreateScreen()
     } else {
         status->setPosition(t4Vector(20.0f, 280.0f, 0.0f, 0.0f));
     }
-    Unknown2C7C->unknownSlot38(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
+    Unknown2C7C->setSize(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C7C);
     Unknown2C80 = new ("cFE3DWText", 0x10)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
@@ -223,7 +223,7 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C80->DrawLayer = 1;
     cFE3DWText* prompt = Unknown2C80;
     prompt->setPosition(t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
-    Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
+    Unknown2C80->setSize(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C80);
     finishList();
     if (mAction != kMCOVAction_DeviceSelect) {
@@ -253,31 +253,31 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", getInput__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 int cFEStateMCOverlay::getInput()
 {
-    tFE3DUnknown74* first = cAppMan::TheAppMan->FE3D->Inputs[0];
-    tFE3DUnknown74* second = cAppMan::TheAppMan->FE3D->Inputs[1];
+    cFE3DInput* first = cAppMan::TheAppMan->FE3D->Inputs[0];
+    cFE3DInput* second = cAppMan::TheAppMan->FE3D->Inputs[1];
     if (mAction == kMCOVAction_LoadSave) {
         switch (mState) {
         case kMCOverlay_OverwriteConfirm:
-            if (isEnterKey(&first->Unknown00) || isEnterKey(&second->Unknown00)) {
+            if (isEnterKey(&first->Key) || isEnterKey(&second->Key)) {
                 return 0;
             }
             break;
         case kMCOverlay_Save:
         case kMCOverlay_DeleteConfirm:
         case kMCOverlay_Load:
-            if (isKeyC(&first->Unknown00) || isKeyC(&second->Unknown00)) {
+            if (isCircleKey(&first->Key) || isCircleKey(&second->Key)) {
                 return 0x40;
             }
             break;
         case kMCOverlay_FormatConfirm:
             if (isBackKey(first) || isBackKey(second)) {
-                if (isEscapeKey(&first->Unknown00) || isEscapeKey(&second->Unknown00)) {
+                if (isEscapeKey(&first->Key) || isEscapeKey(&second->Key)) {
                     return 0;
                 }
                 return 0x20;
             }
             if (isSelectKey(first) || isSelectKey(second)) {
-                if (isEnterKey(&first->Unknown00) || isEnterKey(&second->Unknown00)) {
+                if (isEnterKey(&first->Key) || isEnterKey(&second->Key)) {
                     return 0;
                 }
                 return 0x800;
@@ -291,10 +291,10 @@ int cFEStateMCOverlay::getInput()
     if (isBackKey(first) || isBackKey(second)) {
         return 0x20;
     }
-    if (isUpKey(&first->Unknown00) || isUpKey(&second->Unknown00)) {
+    if (isUpKey(&first->Key) || isUpKey(&second->Key)) {
         return PAD_UP;
     }
-    if (isDownKey(&first->Unknown00) || isDownKey(&second->Unknown00)) {
+    if (isDownKey(&first->Key) || isDownKey(&second->Key)) {
         return PAD_DOWN;
     }
     return 0;
@@ -326,7 +326,7 @@ void cFEStateMCOverlay::onUpdate()
     if (Unknown2C80->Visible) {
         tARGB colour = Unknown2C80->Colour;
         colour.A = mFlash;
-        Unknown2C80->unknownSlot9(colour);
+        Unknown2C80->setColour(colour);
     }
     if (mAction == kMCOVAction_LoadSave && mState < kMCOverlay_NoCardsError && mState >= kMCOverlay_CheckCardsWait) {
         if (!isOpen()) {
@@ -368,7 +368,7 @@ void cFEStateMCOverlay::callbackReadStart()
         readFile(mFileCursor, reinterpret_cast<char*>(&Unknown4A4), sizeof(Unknown4A4));
         break;
     case kMCFileType_Replay: {
-        void* block = gGameData.Unknown36FC;
+        void* block = gGameData.ReplayFile;
         Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
         readFile(mFileCursor, static_cast<char*>(block), sizeof(tRaceRoster));
@@ -427,7 +427,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         break;
     }
     case kMCFileType_Replay: {
-        char* data = static_cast<char*>(gGameData.Unknown36FC);
+        char* data = static_cast<char*>(gGameData.ReplayFile);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
         int size = checkSum->Size;
@@ -703,7 +703,7 @@ void cFEStateMCOverlay::SetState(int state)
         finishClosing();
         if (Unknown498) {
             gGameData.setSinglePad(cAppMan::TheAppMan->FE3D->ActivePad - 1);
-            cAppMan::TheAppMan->FE3D->Unknown06 = 1;
+            cAppMan::TheAppMan->FE3D->Leaving = 1;
         } else if (Unknown49C) {
             cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
             tRGB scale = graphics->GetRGBScale();
@@ -748,8 +748,8 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
     line->setUnicodeString(text);
     line->setAlign(0);
     line->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
-    line->unknownSlot37(&lineSize);
-    Unknown2C78->unknownSlot37(&boxSize);
+    line->getSize(&lineSize);
+    Unknown2C78->getSize(&boxSize);
     boxPosition = Unknown2C78->Position;
     line->setPosition(0.0f, boxPosition.Vector.Y + boxSize.Vector.Y * 0.5f - lineSize.Vector.Y * 0.5f, 0.0f, 1.0f);
     line->format();
@@ -801,15 +801,15 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
         second->setLeftIcon(0x50, 0x188);
         second->setVisible(1);
     }
-    first->unknownSlot37(&firstSize);
+    first->getSize(&firstSize);
     if (second->Visible) {
         first->setPosition(320.0f - (firstSize.Vector.X + 50.0f), boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
-        first->setColour(1.0f, 1.0f, 1.0f, 1.0f);
-        second->setColour(1.0f, 1.0f, 1.0f, 1.0f);
-        second->unknownSlot37(&secondSize);
+        first->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        second->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        second->getSize(&secondSize);
         second->setPosition(370.0f, boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     } else {
-        first->setColour(1.0f, 1.0f, 1.0f, 1.0f);
+        first->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         first->setPosition(320.0f - firstSize.Vector.X * 0.5f, boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     }
     enableFileButtons(0);
@@ -882,19 +882,19 @@ void cFEStateMCOverlay::showWarning()
         setTextByID(Unknown2C80, kOVDontTurnOffPower);
     }
     t4Vector textSize;
-    Unknown2C7C->unknownSlot37(&textSize);
+    Unknown2C7C->getSize(&textSize);
     float height = textSize.Vector.Y;
     t4Vector textPosition(Unknown2C7C->Position);
     t4Vector position(Unknown2C80->Position);
     t4Vector size;
-    Unknown2C80->unknownSlot37(&size);
+    Unknown2C80->getSize(&size);
     Unknown2C80->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
     position.Vector.X = 320.0f - size.Vector.X * 0.5f;
     position.Vector.Y = textPosition.Vector.Y + height + 5.0f;
     cFE3DWText* prompt = Unknown2C80;
     t4Vector offset(position - prompt->Position);
     offset.Vector.W = 1.0f;
-    prompt->unknownSlot13(offset);
+    prompt->moveBy(offset);
     Unknown2C80->setVisible(1);
 }
 #endif
@@ -1081,7 +1081,7 @@ void cFEStateMCOverlay::showDeviceInfo()
     cFE3DWidget* widget = getWidget(this, 0x15);
     mpMemCard->GetDeviceName(mSelectedDevice, text, 0x80);
     static_cast<cFE3DWSingleLineText*>(widget)->setUnicodeString(text);
-    widget->unknownSlot37(&size);
+    widget->getSize(&size);
     float height = size.y();
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Position.y() + 60.0f;
@@ -1090,7 +1090,7 @@ void cFEStateMCOverlay::showDeviceInfo()
     widget = getWidget(this, 0x16);
     mpMemCard->GetStatus(text);
     static_cast<cFE3DWText*>(widget)->setUnicodeString(text);
-    widget->unknownSlot37(&size);
+    widget->getSize(&size);
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Position.y() + 60.0f + height + 7.0f;
     widget->setPosition(position);

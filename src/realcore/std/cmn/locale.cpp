@@ -28,17 +28,17 @@ int LOCALE_getstate(const void* data, unsigned int state)
     const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(data);
 
     switch (state) {
-    case 0:
+    case LOCALESTATE_LANGUAGE:
         return getLittleEndian(&header->languageid, 2);
-    case 1:
+    case LOCALESTATE_LANGUAGECOUNT:
         return getLittleEndian(&header->languagecount, 2);
-    case 2: {
+    case LOCALESTATE_STRINGCOUNT: {
         const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
             static_cast<const char*>(data) + getLittleEndian(&header->LanguageOffsets[header->languageid], 4));
         return getLittleEndian(&language->stringcount, 4);
     }
-    case 3:
-        return getLittleEndian(&header->flags, 4) & 1;
+    case LOCALESTATE_HASINDEX:
+        return getLittleEndian(&header->flags, 4) & LOCALEF_INDEX;
     }
     return 0;
 }
@@ -46,6 +46,7 @@ int LOCALE_getstate(const void* data, unsigned int state)
 
 INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_setstate);
 #ifdef SKIP_ASM
+// Sets LOCALE_HEADER::languageid, unless skip is set.
 void LOCALE_setstate(unsigned short* dest, int skip, unsigned int value)
 {
     if (!skip) {
@@ -59,10 +60,10 @@ void LOCALE_setstate(unsigned short* dest, int skip, unsigned int value)
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/locale", func_002C5070);
+INCLUDE_ASM("realcore/std/cmn/locale", compare);
 #ifdef SKIP_ASM
 // bsearch's comparator for the index: the 16-bit key minus the entry's id.
-int func_002C5070(const unsigned short* key, const unsigned char* bytes)
+int compare(const unsigned short* key, const unsigned char* bytes)
 {
     return *key - static_cast<unsigned short>(getLittleEndian(bytes, 2));
 }
@@ -74,8 +75,8 @@ INCLUDE_ASM("realcore/std/cmn/locale", getstringidbyindex);
 // entry's second halfword (the string number), or -1 when the id isn't there.
 int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index)
 {
-    const void* found = func_002FA258(&key, index + 1, getLittleEndian(&index->stringcount, 4), 4,
-                                      reinterpret_cast<tCdCompare>(func_002C5070));
+    const void* found = libc__bsearch(&key, index + 1, getLittleEndian(&index->stringcount, 4), 4,
+                                      reinterpret_cast<tCdCompare>(compare));
     if (found) {
         return getLittleEndian(static_cast<const unsigned char*>(found) + 2, 2);
     }
@@ -85,8 +86,7 @@ int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index)
 
 INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_getstr__FP17cUnknownTextTablei);
 #ifdef SKIP_ASM
-// Descriptive name: a language's string by its number, 0 if it has no such string. Written in place in the function
-// below, the registers of id and language change places (96.1%).
+// Descriptive name: a language's string by its number, 0 if it has no such string.
 static inline const unsigned short* getstring(const LOCALE_LANGUAGE* language, int id)
 {
     if (id >= 0 && static_cast<unsigned int>(id) < getLittleEndian(&language->stringcount, 4)) {
@@ -96,14 +96,14 @@ static inline const unsigned short* getstring(const LOCALE_LANGUAGE* language, i
     return 0;
 }
 
-// The string of an id in the current language, or 0 when it is out of range (SSX 3's LOCALE_getstr). A file with an
+// The string of an id in the current language, or 0 when it is out of range. A file with an
 // index maps the id through it first.
 const unsigned short* LOCALE_getstr(cUnknownTextTable* table, int id)
 {
     const char* data = reinterpret_cast<const char*>(table);
     const LOCALE_HEADER* header = reinterpret_cast<const LOCALE_HEADER*>(table);
 
-    if (getLittleEndian(&header->flags, 4) & 1) {
+    if (getLittleEndian(&header->flags, 4) & LOCALEF_INDEX) {
         id = getstringidbyindex(
             id, reinterpret_cast<const LOCALE_INDEX*>(data + getLittleEndian(&header->chunksize, 4)));
     }

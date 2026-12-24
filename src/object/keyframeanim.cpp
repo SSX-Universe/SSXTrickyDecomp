@@ -23,12 +23,12 @@ INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecordf);
 void cAnimFrame::setAnimRecord(const tAnimRecord* record, float time)
 {
     AnimRecord = record;
-    Vals[0] = record->Unknown00[0];
-    Vals[1] = record->Unknown00[1];
-    Vals[2] = record->Unknown00[2];
-    Vals[3] = record->Unknown00[3] * (EA::Math::kPi / 180.0f);
-    Vals[4] = record->Unknown00[4] * (EA::Math::kPi / 180.0f);
-    Vals[5] = record->Unknown00[5] * (EA::Math::kPi / 180.0f);
+    Vals[0] = record->StartValues[0];
+    Vals[1] = record->StartValues[1];
+    Vals[2] = record->StartValues[2];
+    Vals[3] = record->StartValues[3] * (EA::Math::kPi / 180.0f);
+    Vals[4] = record->StartValues[4] * (EA::Math::kPi / 180.0f);
+    Vals[5] = record->StartValues[5] * (EA::Math::kPi / 180.0f);
     update(time);
 }
 #endif
@@ -51,7 +51,7 @@ void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
     StateMarker = 0xDEADBEF2;
     StateSize = 0x48;
     data->write(reinterpret_cast<const char*>(this), 0x48);
-    int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->Unknown6C;
+    int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->ModelsOffset;
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -63,7 +63,7 @@ void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(this), 0x48);
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->Unknown6C + offset);
+    AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->ModelsOffset + offset);
 }
 #endif
 

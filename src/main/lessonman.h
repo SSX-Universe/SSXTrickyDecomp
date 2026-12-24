@@ -310,7 +310,7 @@ public:
     /* 0x53C */ float BackdropHeight;
 };
 
-// Descriptive name: keeps the view dark for ten frames.
-void startBlack();
+// Descriptive name: keeps the last picture on the screen for ten frames.
+void holdPicture();
 
 #endif /* MAIN_LESSONMAN_H */

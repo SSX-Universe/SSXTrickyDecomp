@@ -3,10 +3,10 @@
 #include "string.h"
 
 #ifdef SKIP_ASM
-extern void* (*gFileAlloc)(const char* name, int size, int flags); // the file library's allocator
-extern int (*gFileFree)(void* block);                              // and its free
+#include "filesys_state.h"
+#include "memclass.h"
 
-// Writes back and invalidates the whole data cache: 64 sets of two 0x40-byte lines (cache operation 0x14).
+// Writes back and invalidates the whole data cache: 64 sets of two 64-byte lines (cache operation 0x14).
 // Descriptive name: both loaders below have this loop, which is hand-written in retail; see
 // doc/evidence/handwritten_asm.tsv.
 static inline void flushDataCache()
@@ -46,7 +46,8 @@ void* FILE_loadpackz(const char* name, int memFlags)
     if (size == 0 || unpackedSize == 0) {
         return file;
     }
-    packed = gFileAlloc(name, size, memFlags ^ 0x10);
+    // At the other end of the memory, so that the result can take the place of the file.
+    packed = gFileAlloc(name, size, memFlags ^ MEMF_FROMTOP);
     if (packed == 0) {
         gFileFree(file);
         return 0;
@@ -79,7 +80,7 @@ INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackatz);
 int FILE_loadpackatz(const char* name, void* buffer, int size)
 {
     int fileSize;
-    void* file = FILE_loadsizez(name, &fileSize, 0x10);
+    void* file = FILE_loadsizez(name, &fileSize, MEMF_FROMTOP);
     int unpackedSize;
     void* unpacked;
     if (file == 0) {
@@ -87,7 +88,7 @@ int FILE_loadpackatz(const char* name, void* buffer, int size)
     }
     unpackedSize = REAL__unpacksize(file);
     if (fileSize > 0 && unpackedSize > 0) {
-        unpacked = gFileAlloc(name, unpackedSize, 0x10);
+        unpacked = gFileAlloc(name, unpackedSize, MEMF_FROMTOP);
         if (unpacked != 0 && REAL__unpack(file, unpacked) == 0) {
             gFileFree(unpacked);
             unpacked = 0;
@@ -111,7 +112,6 @@ int FILE_loadpackatz(const char* name, void* buffer, int size)
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackat);
 #ifdef SKIP_ASM
-// SSX 3's FILE_loadpackat.
 int FILE_loadpackat(const char* path, void* dest, int size)
 {
     return FILE_loadpackatz(path, dest, size);

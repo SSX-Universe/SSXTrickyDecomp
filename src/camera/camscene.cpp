@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "camera/camfile.h"
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
@@ -12,7 +13,7 @@ INCLUDE_ASM("camera/camscene", __8CamScenePCc);
 #ifdef SKIP_ASM
 CamScene::CamScene(const char* name)
 {
-    Data = static_cast<tCamSceneData*>(find(name, 5));
+    Data = static_cast<tCamSceneData*>(find(name, kCamFile_Scene));
 }
 #endif
 
@@ -25,7 +26,7 @@ int CamScene::getActorPosition(int index, t4Vector* position, float* angle)
     position->y() = Data->Actors[index].Position.Vector.Y;
     position->z() = Data->Actors[index].Position.Vector.Z;
     position->w() = 1.0f;
-    return stageAreaToWorld(Data->Actors[index].Unknown1C, position, angle);
+    return stageAreaToWorld(Data->Actors[index].StageArea, position, angle);
 }
 #endif
 

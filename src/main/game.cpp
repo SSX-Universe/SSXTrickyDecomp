@@ -69,7 +69,7 @@ INCLUDE_ASM("main/game", __5cGame);
 cGame::cGame()
 {
     Unknown0C = false;
-    gGameData.Unknown3708 = 0;
+    gGameData.HasNextEvent = 0;
 }
 #endif
 
@@ -107,7 +107,7 @@ void cGame::Init()
     LeaderView = 0;
     Unknown48 = false;
     FrameRate = -1.0f;
-    seedAIRandom(roster->Unknown328);
+    seedAIRandom(roster->AIRandomSeed);
     Unknown54 = false;
     cAppMan::TheAppMan->LoadStep = 2;
     Unknown58 = false;
@@ -291,7 +291,7 @@ INCLUDE_ASM("main/game", func_0017F158__FP5cGame);
 #ifdef SKIP_ASM
 int func_0017F158(cGame* game)
 {
-    return gGameData.getOptions()->Settings.Unknown16A8;
+    return gGameData.getOptions()->Settings.HUDDetail;
 }
 #endif
 
@@ -299,8 +299,8 @@ INCLUDE_ASM("main/game", func_0017F168__5cGamei);
 #ifdef SKIP_ASM
 void cGame::func_0017F168(int value)
 {
-    if (value != gGameData.getOptions()->Settings.Unknown16A8) {
-        gGameData.getOptions()->Settings.Unknown16A8 = value;
+    if (value != gGameData.getOptions()->Settings.HUDDetail) {
+        gGameData.getOptions()->Settings.HUDDetail = value;
         gGameData.HasUnsavedChanges = 1;
     }
 }
@@ -310,7 +310,7 @@ INCLUDE_ASM("main/game", getSplitMode__5cGame);
 #ifdef SKIP_ASM
 bool cGame::getSplitMode()
 {
-    return gGameData.getOptions()->Settings.Unknown1680 != 0;
+    return gGameData.getOptions()->Settings.SplitMode != 0;
 }
 #endif
 
@@ -320,8 +320,8 @@ void cGame::setSplitMode(bool value)
 {
     Unknown29C = !value;
     divideScreen(this);
-    if (value != gGameData.getOptions()->Settings.Unknown1680) {
-        gGameData.getOptions()->Settings.Unknown1680 = value;
+    if (value != gGameData.getOptions()->Settings.SplitMode) {
+        gGameData.getOptions()->Settings.SplitMode = value;
         gGameData.HasUnsavedChanges = 1;
     }
 }
@@ -429,10 +429,10 @@ void cGame::updateViews()
         t4Matrix& matrix = view; // retail reads three of the rows back through this address, not from the stack
         matrix.transpose();
         Views[i].View.Matrix = matrix;
-        Views[i].View.Unknown50 = bracket(0.054831136f, shot->Unknown18 * 0.5f, 1.3962634f);
+        Views[i].View.Unknown50 = bracket(0.054831136f, shot->FieldOfView * 0.5f, 1.3962634f);
         Views[i].View.Position = t4Vector(shot->Position, 1.0f);
         Views[i].View.Unknown54 = shot->NearPlane < 1.0f ? 1.0f : shot->NearPlane;
-        Views[i].View.Unknown58 = shot->Brightness;
+        Views[i].View.Unknown58 = shot->LastPicture;
     }
 }
 #endif
@@ -595,7 +595,7 @@ void cGame::restart()
         getView(i)->Camera->reset();
     }
     getView(0)->Camera->stopScript(1);
-    startBlack();
+    holdPicture();
     if (Replay) {
         Replay->reset();
     }
@@ -622,7 +622,7 @@ void restartRace(cGame* game)
         game->getView(i)->Camera->reset();
     }
     game->getView(0)->Camera->stopScript(1);
-    startBlack();
+    holdPicture();
     if (game->Replay) {
         game->Replay->reset();
     }
@@ -690,16 +690,16 @@ void cGame::unknownSlot5()
             return;
         }
         cGameData* table = &gGameData;
-        if (reinterpret_cast<tRiderSetup*>(table)->func_00163F08()) {
-            table->Unknown0004 = 0;
+        if (table->hasVideo()) {
+            table->HasVideo = 0;
             cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", 0x10) cVideoLoadModule);
-        } else if (table->Unknown3710 == 1) {
+        } else if (table->IsReplayLoaded == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(1));
-        } else if (table->Unknown3704 == 1 || table->Roster.Mode == kGameModeLesson) {
+        } else if (table->HasQuit == 1 || table->Roster.Mode == kGameModeLesson) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
-        } else if (table->Unknown370C == 1) {
+        } else if (table->HasNewRank == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
-        } else if (table->Unknown3708 == 1) {
+        } else if (table->HasNextEvent == 1) {
             if (table->countPlayers() == 1) {
                 cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PTrackLoad);
             } else {

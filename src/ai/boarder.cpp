@@ -375,7 +375,7 @@ void cBoarder::update()
             resetToPath(101.46069f);
             AirBounceyFactor = 0.0f;
         }
-        if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->Unknown0C - 10000.0f) {
+        if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->BBoxMin[2] - 10000.0f) {
             Unknown304 = 1;
             resetToPath(101.46069f);
         }
@@ -1228,7 +1228,7 @@ void cBoarder::putAtGate(int countdown)
         RiderAnim.play(kAID_SG_FREERIDEAMBIENT, 0, PLAY_FROM_START);
         KneeOffset = 0.0f;
     }
-    if (Entry->Unknown3C == RIDER_LUTHER || Entry->Unknown3C == RIDER_MARISOL) {
+    if (Entry->AnimRider == RIDER_LUTHER || Entry->AnimRider == RIDER_MARISOL) {
         RiderAnim.play(kAID_CYCLEFWD, 0, PLAY_FROM_START);
     } else {
         RiderAnim.play(kAID_CYCLESTILL, 0, PLAY_FROM_START);
@@ -1333,23 +1333,23 @@ INCLUDE_ASM("ai/boarder", loseMotionState__15cBoarderHandleri);
 void cBoarderHandler::loseMotionState(int next)
 {
     switch (MotionState) {
-    case 0:
+    case MS_None:
         break;
-    case 1:
+    case MS_Air:
         cAirMotion::loseFocus(next);
         break;
-    case 2:
+    case MS_Ground:
         cGroundMotion::loseFocus(next);
         break;
-    case 3:
+    case MS_Railslide:
         cRailSlideMotion::loseFocus(next);
         break;
-    case 4:
+    case MS_Static:
         break;
-    case 5:
+    case MS_Wipeout:
         cWipeOutMotion::loseFocus(next);
         break;
-    case 6:
+    case MS_WipeoutRecover:
         cWipeOutRecoverMotion::loseFocus(next);
         break;
     }
@@ -1361,23 +1361,23 @@ INCLUDE_ASM("ai/boarder", gainMotionState__15cBoarderHandleri);
 void cBoarderHandler::gainMotionState(int previous)
 {
     switch (MotionState) {
-    case 0:
+    case MS_None:
         break;
-    case 1:
+    case MS_Air:
         cAirMotion::gainFocus(previous);
         break;
-    case 2:
+    case MS_Ground:
         cGroundMotion::gainFocus(previous);
         break;
-    case 3:
+    case MS_Railslide:
         cRailSlideMotion::gainFocus(previous);
         break;
-    case 4:
+    case MS_Static:
         break;
-    case 5:
+    case MS_Wipeout:
         cWipeOutMotion::gainFocus(previous);
         break;
-    case 6:
+    case MS_WipeoutRecover:
         cWipeOutRecoverMotion::gainFocus(previous);
         break;
     }
@@ -1389,24 +1389,24 @@ INCLUDE_ASM("ai/boarder", resolveMotion__15cBoarderHandler);
 void cBoarderHandler::resolveMotion()
 {
     switch (MotionState) {
-    case 0:
+    case MS_None:
         break;
-    case 1:
+    case MS_Air:
         cAirMotion::resolve();
         break;
-    case 2:
+    case MS_Ground:
         cGroundMotion::resolve();
         break;
-    case 3:
+    case MS_Railslide:
         cRailSlideMotion::resolve();
         break;
-    case 4:
+    case MS_Static:
         cStaticMotion::resolve();
         break;
-    case 5:
+    case MS_Wipeout:
         cWipeOutMotion::resolve();
         break;
-    case 6:
+    case MS_WipeoutRecover:
         cWipeOutRecoverMotion::resolve();
         break;
     }
@@ -1830,18 +1830,18 @@ static inline int clamp(int x, int low, int high)
 
 // Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
 // cAIWorld::requestCellsAround has the first in line too.
-static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
+static inline int getCell(const cCourseRefMan& man, int x, int y)
 {
-    x = clamp(x, 0, man.Table->Unknown2C - 1);
-    y = clamp(y, 0, man.Table->Unknown30 - 1);
-    return y * man.Table->Unknown2C + x;
+    x = clamp(x, 0, man.Table->TGroupWidth - 1);
+    y = clamp(y, 0, man.Table->TGroupHeigth - 1);
+    return y * man.Table->TGroupWidth + x;
 }
 
-static inline int getCellAt(const cAIUnknownRefMan& man, float x, float y)
+static inline int getCellAt(const cCourseRefMan& man, float x, float y)
 {
-    cPatchGroupTable* table = man.Table;
-    return getCell(man, EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1,
-        EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1);
+    tPS2TGroupData* table = man.Table;
+    return getCell(man, EA::Math::floatToInt((x - table->BBoxMin[0] + table->TGroupSize) / table->TGroupSize) - 1,
+        EA::Math::floatToInt((y - table->BBoxMin[1] + table->TGroupSize) / table->TGroupSize) - 1);
 }
 
 INCLUDE_ASM("ai/boarder", updateGridCell__8cBoarder);
@@ -1868,7 +1868,7 @@ void cBoarder::updateHairAnim()
     int id;
     if (speed < 138.88889f) {
         id = kAID_CYCLESTILL;
-        if (Entry->Unknown3C == RIDER_LUTHER || Entry->Unknown3C == RIDER_MARISOL) {
+        if (Entry->AnimRider == RIDER_LUTHER || Entry->AnimRider == RIDER_MARISOL) {
             int current = RiderAnim.getCurrentAnimID(kSEQR_Body);
             if (current == kAID_SG_FREERIDEAMBIENT || current == kAID_SG_FREERIDEGU || current == kAID_G_GATE2BASE ||
                 current == kAID_G_GATESTART) {
@@ -2220,7 +2220,7 @@ void cBoarder::flagEventHardBump(cBoarder* other)
     Slots[index].NumHardBumps++;
     if (entry->SlotId >= 0) {
         if (Entry->SlotId < 0) {
-            Slots[index].Annoyance += 0xF;
+            Slots[index].Annoyance += 15;
             if (Slots[index].Annoyance >= Slots[index].AngerLimit) {
                 Slots[index].Annoyance = Slots[index].AngerLimit;
             }
@@ -2230,7 +2230,7 @@ void cBoarder::flagEventHardBump(cBoarder* other)
         }
     } else if (Entry->SlotId >= 0) {
         if (other->PissedOff && other->PissedAIIndex == AIIndex) {
-            other->coolAnger(1);
+            other->coolAnger(kAngerCooling_HardBump);
         }
         other->Slots[AIIndex].Unknown1C += 1;
     }
@@ -2246,7 +2246,7 @@ void cBoarder::flagEventKnockdown(cBoarder* other)
     Slots[index].NumKnockdowns++;
     if (entry->SlotId >= 0) {
         if (Entry->SlotId < 0) {
-            Slots[index].Annoyance += 0x1E;
+            Slots[index].Annoyance += 30;
             if (Slots[index].Annoyance >= Slots[index].AngerLimit) {
                 Slots[index].Annoyance = Slots[index].AngerLimit;
             }
@@ -2256,7 +2256,7 @@ void cBoarder::flagEventKnockdown(cBoarder* other)
         }
     } else if (Entry->SlotId >= 0) {
         if (other->PissedOff && other->PissedAIIndex == AIIndex) {
-            other->coolAnger(2);
+            other->coolAnger(kAngerCooling_Knockdown);
         }
         other->Slots[AIIndex].Unknown1C += 2;
     }
@@ -2276,7 +2276,7 @@ void cBoarder::startAnger(cBoarder* other)
         AngerStartTick = cAppMan::TheAppMan->Game->AI->Tick;
         Unknown128 = false;
     } else {
-        coolAnger(0);
+        coolAnger(kAngerCooling_GaveUp);
         PissedOff = true;
         Unknown128 = false;
         AngerStartTick = cAppMan::TheAppMan->Game->AI->Tick;
@@ -2296,7 +2296,7 @@ void cBoarder::startAnger(cBoarder* other)
     if (Slots[PissedAIIndex].Relation == RELATION_FRIEND) {
         PissedOffType = kAnger_Low;
     }
-    Slots[PissedAIIndex].Unknown10 += 0xF;
+    Slots[PissedAIIndex].Unknown10 += 15;
     if (Slots[PissedAIIndex].Unknown10 > Slots[PissedAIIndex].Unknown11) {
         Slots[PissedAIIndex].Unknown10 = Slots[PissedAIIndex].Unknown11;
     }
@@ -2306,22 +2306,22 @@ void cBoarder::startAnger(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", coolAnger__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::coolAnger(int which)
+void cBoarder::coolAnger(int reason)
 {
     if (PissedOff) {
-        switch (which) {
-        case 0:
+        switch (reason) {
+        case kAngerCooling_GaveUp:
             Unknown128 = true;
-            Slots[PissedAIIndex].Annoyance -= 0xF;
+            Slots[PissedAIIndex].Annoyance -= 15;
             break;
-        case 1:
-            Slots[PissedAIIndex].Annoyance -= 0x2D;
+        case kAngerCooling_HardBump:
+            Slots[PissedAIIndex].Annoyance -= 45;
             break;
-        case 2: {
+        case kAngerCooling_Knockdown: {
             int value = Slots[PissedAIIndex].Annoyance;
             int half = value / 2;
-            int lower = value - 0x2D;
-            if (half > 0x2D) {
+            int lower = value - 45;
+            if (half > 45) {
                 lower = value - half;
             }
             Slots[PissedAIIndex].Annoyance = lower;
@@ -2341,7 +2341,7 @@ void cBoarder::updateAnger()
 {
     if (PissedOff && PissedOffType == kAnger_Medium && !Unknown128
         && AngerStartTick + 360.44952f < cAppMan::TheAppMan->Game->AI->Tick) {
-        coolAnger(0);
+        coolAnger(kAngerCooling_GaveUp);
     }
 }
 #endif

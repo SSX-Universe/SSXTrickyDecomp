@@ -3,12 +3,14 @@
 
 #include "synctask.h"
 
-// The file library's own view of its calls (plain C). filesys.h has the few the game uses. Names from SSX 3; the
-// functions other units already call by address keep their func_ names here.
+// The file library's own view of its calls (plain C). filesys.h has the few the game uses. Names from SSX 3.
 
 #include "filesys.h"
 
 extern "C" {
+// The most that is read with one operation; a longer read is cut up. Descriptive name.
+#define FILEBLOCKSIZE 0x8000
+
 // Queues an open; returns the operation's handle (0 on failure). userdata goes to the operation's callback.
 int FILESYS_open(const char* name, int mode, int priority, void* userdata);
 // Queue a read or write of size bytes at offset; return the operation's handle.
@@ -18,7 +20,7 @@ int FILESYS_close(int handle, int priority, void* userdata);
 int FILESYS_size(int handle, int priority, void* userdata);
 int FILESYS_exists(const char* name, int priority, void* userdata);
 int FILESYS_null(int handle, int priority, void* userdata);
-int FILESYS_addbig(const char* name, int arg1, int arg2, void* userdata);
+int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata);
 int FILESYS_delbig(int handle, int priority, void* userdata);
 // Waits for an operation to finish.
 int FILESYS_waitop(int op);
@@ -37,7 +39,7 @@ int FILESYS_writesync(int handle, int offset, void* data, int size, int priority
 int FILESYS_closesync(int handle, int priority);
 int FILESYS_sizesync(int handle, int priority);
 int func_002C8EF8(int arg0, int arg1, int arg2);
-int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle);
+int FILESYS_addbigsync(const char* name, int memFlags, int priority, int* handle);
 int FILESYS_delbigsync(int handle, int priority);
 int FILESYS_existssync(const char* name, int priority);
 int func_002C9070(int arg0, int arg1);
@@ -49,7 +51,8 @@ int FILESYS_init(int handles, int names, int ops);
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length);
 // Sets the priority limit of the operations that may start.
 void FILESYS_setminpriority(int priority);
-void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block));
+// Sets the file library's allocator and its free. Descriptive name.
+void FILESYS_setmemcallbacks(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block));
 void FILESYS_setcurrentpath(const char* path);
 void FILESYS_getcurrentpath(char* dest);
 // Finishes the running operation with this success flag and starts the next.
@@ -99,17 +102,26 @@ void BIG_locatemany(const void* data, char* names, void** addresses);
 int BIG_count(const void* data);
 char* BIG_name(const void* data, int index, char* buffer);
 
-void func_002CC328(const char* path);
-void func_002CC348(char* dest);
+// Descriptive names: the same as FILESYS_setcurrentpath and FILESYS_getcurrentpath.
+void FILEDEV_setcurrentpath(const char* path);
+void FILEDEV_getcurrentpath(char* dest);
 int CDVD_findfile(const char* name, unsigned int mode, int* index);
 int CDVD_getentry(int index, char* name, int* first);
 int CDVD_readstep(int fd, void* data, int offset, int size);
 
-char* func_002FCE78(const char* text, int ch); // strchr
+// sceOpen's flags and sceLseek's whence.
+#define SCE_RDONLY 0x1
+#define SCE_WRONLY 0x2
+#define SCE_RDWR 0x3
+#define SCE_APPEND 0x100
+#define SCE_CREAT 0x200
+#define SCE_TRUNC 0x400
+#define SCE_SEEK_SET 0
+#define SCE_SEEK_END 2
 int sceOpen(const char* name, int flags, ...);
 int sceLseek(int fd, int offset, int whence);
 int sceClose(int fd);
-int func_0030AE30(int fd, void* data, int size); // sceRead
+int sceRead(int fd, void* data, int size);
 int sceWrite(int fd, const void* data, int size);
 }
 

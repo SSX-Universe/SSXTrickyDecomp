@@ -1,11 +1,22 @@
 #ifndef CAMERA_CAMFILE_H
 #define CAMERA_CAMFILE_H
 
+// The kinds of records in a camera file, in EA's words for them.
+enum tCamFileKind {
+    kCamFile_Camera = 0,
+    kCamFile_AnimationScript = 1,
+    kCamFile_DirectorScript = 2,
+    kCamFile_Path = 3,
+    kCamFile_Region = 4,
+    kCamFile_Scene = 5,
+    kCamFile_NumKinds = 6,
+};
+
 // The camera files (.cml): records of several kinds, found by their names. The places in a file are offsets from its start,
 // -1 for none. Descriptive names, the types and their members.
 struct tCamFileHeader {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int First[6]; // the first record of each kind
+    /* 0x04 */ int First[kCamFile_NumKinds]; // the first record of each kind
     /* 0x1C */ int Root;     // of the tree of suffixes
 };
 
@@ -31,32 +42,31 @@ struct tCamFileNode {
 
 // Descriptive name: loads a camera file (.cml) if there is one.
 void loadCameraFile(void** file, const char* path);
-// Descriptive name: gives a camera file's memory back. Retail's one copy (0x179068, camera/camcontrol) stands behind the
-// copies of camera/camera.h's classes. GCC writes copies in the reverse of the definitions, so this came before the classes.
+// Descriptive name: gives a camera file's memory back.
 inline void freeCameraFile(void** file)
 {
     operator delete(*file);
 }
 // Descriptive name: the hash of a name in a camera file.
-int getHash(const char* name, int length); // the hash of a name; length 0: all of it
+int getHash(const char* name, int length); // length 0: all of it
 // Descriptive name: the address of an offset in a camera file.
 void* getAddress(void** file, int offset);
 // Descriptive name: finds a node of a camera file's tree by its second hash.
-int findNodeByOtherHash(void** file, int offset, const char* name, int hash); // the node with this other hash
+int findNodeByOtherHash(void** file, int offset, const char* name, int hash);
 // Descriptive name: finds a node of a camera file's tree by its name.
-int findNode(void** file, int offset, const char* name, int hash); // the node with this name
+int findNode(void** file, int offset, const char* name, int hash);
 // Descriptive name: looks a name up in a camera file's tree by its second hash.
 int findByOtherHash(void** file, const char* name);
 // Descriptive name: looks a name up in a camera file's tree.
 int findByName(void** file, const char* name);
 // Descriptive name: finds a record of a camera file by its kind and name.
-void* findRecord(void** file, const char* name, int kind); // the data of a record
+void* findRecord(void** file, const char* name, int kind);
 // Descriptive name: finds a record of a camera file by its name among those of one node.
-void* findRecordOfNode(void** file, const char* name, const char* suffix, int kind); // the same with a suffix
+void* findRecordOfNode(void** file, const char* name, const char* suffix, int kind);
 // Descriptive name: the first record of a kind in a camera file.
-void* getFirstRecord(void** file, int kind); // the data of the kind's first record
+void* getFirstRecord(void** file, int kind);
 // Descriptive name: the record after this one of the same kind in a camera file.
-void* getNextRecord(void** file, void* data, int kind); // the data after it
+void* getNextRecord(void** file, void* data, int kind);
 
 // The camera data files cCamControl loads (each global holds a loaded file).
 // Descriptive name: the camera data of the current track.

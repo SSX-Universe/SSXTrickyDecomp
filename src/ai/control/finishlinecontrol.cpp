@@ -62,11 +62,11 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
             RiderAnim.play(kAID_R_CRUISE2FINISH, 0, PLAY_FROM_START);
-            FinishState = kFINISH_Reaction;
+            FinishState = kFINISH_Stand;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
-    case kFINISH_Reaction:
+    case kFINISH_Stand:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         if (isLate || RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
             cGameData& data = gGameData;
@@ -102,10 +102,10 @@ void cFinishLineControl::update(const tControlCmd& cmd)
             playBadReaction();
             RiderAnim.FrameRateFactor = 1.0f;
             setMotionState(MS_Static);
-            FinishState = kFINISH_ReactionWait;
+            FinishState = kFINISH_Reaction;
         }
         break;
-    case kFINISH_ReactionWait:
+    case kFINISH_Reaction:
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             FinishState = kFINISH_Done;
         }
@@ -187,11 +187,11 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     if (WaitSec > 0.8f) {
         cReplay* replay = cAppMan::TheAppMan->Game->Replay;
         if (replay && replay->isPlayback() && gReplayCameraRider == AIIndex) {
-            if (gReplayCamera.isScriptPlaying() || gReplayCamera.Unknown03C) {
+            if (gReplayCamera.isScriptPlaying() || gReplayCamera.IsWaiting) {
                 gReplayCamera.stopScript(1);
             }
             if (cAppMan::TheAppMan->Game->Views[0].Camera->isScriptPlaying() ||
-                cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
+                cAppMan::TheAppMan->Game->Views[0].Camera->IsWaiting) {
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }

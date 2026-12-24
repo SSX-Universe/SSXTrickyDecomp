@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "camera/camfile.h"
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "camera/camdirector.h"
@@ -15,7 +16,7 @@ INCLUDE_ASM("camera/campath", __7CamPathPCc);
 #ifdef SKIP_ASM
 CamPath::CamPath(const char* name)
 {
-    Data = static_cast<tCamPathData*>(find(name, 3));
+    Data = static_cast<tCamPathData*>(find(name, kCamFile_Path));
 }
 #endif
 
@@ -114,23 +115,23 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
         from0C = angleDifference(to.Yaw, from.Yaw);
         from10 = angleDifference(to.Pitch, from.Pitch);
         from14 = angleDifference(to.Roll, from.Roll);
-        from18 = to.Unknown18 - from.Unknown18;
+        from18 = to.FieldOfView - from.FieldOfView;
     } else {
         from0C = angleDifference(to.Yaw, before.Yaw) * first;
         from10 = angleDifference(to.Pitch, before.Pitch) * first;
         from14 = angleDifference(to.Roll, before.Roll) * first;
-        from18 = to.Unknown18 - before.Unknown18;
+        from18 = to.FieldOfView - before.FieldOfView;
     }
     if (Index >= Data->Count - 2) {
         to0C = angleDifference(to.Yaw, from.Yaw);
         to10 = angleDifference(to.Pitch, from.Pitch);
         to14 = angleDifference(to.Roll, from.Roll);
-        to18 = to.Unknown18 - from.Unknown18;
+        to18 = to.FieldOfView - from.FieldOfView;
     } else {
         to0C = angleDifference(after.Yaw, from.Yaw) * last;
         to10 = angleDifference(after.Pitch, from.Pitch) * last;
         to14 = angleDifference(after.Roll, from.Roll) * last;
-        to18 = after.Unknown18 - from.Unknown18;
+        to18 = after.FieldOfView - from.FieldOfView;
     }
     shot.Yaw = hermite(from.Yaw, from.Yaw + angleDifference(to.Yaw, from.Yaw), from0C,
                                     to0C, amount);
@@ -138,7 +139,7 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
                                     to10, amount);
     shot.Roll = hermite(from.Roll, from.Roll + angleDifference(to.Roll, from.Roll), from14,
                                     to14, amount);
-    shot.Unknown18 = hermite(from.Unknown18, to.Unknown18, from18, to18, amount);
+    shot.FieldOfView = hermite(from.FieldOfView, to.FieldOfView, from18, to18, amount);
     return shot;
 }
 #endif
@@ -193,7 +194,7 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
             position = getPosition(shots[0], shots[1], shots[2], shots[3], amount, &ratio, &ratio);
             float speed = Speed;
             if (speed == 0.0f) {
-                speed = Data->Unknown130;
+                speed = Data->Speed;
             }
             float excess = ~(position - Position) - speed / 60.0f;
             if (!(EA::Math::fAbs(excess) > speed / 60.0f / 10.0f)) {

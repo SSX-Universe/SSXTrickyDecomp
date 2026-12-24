@@ -62,7 +62,7 @@ INCLUDE_ASM("fe/fe3dcharacter", applyLooks__14cFE3DCharacteri);
 void cFE3DCharacter::applyLooks(int player)
 {
     gGameData.setBoard(player, Board);
-    gGameData.setBody(player, Body);
+    gGameData.setOutfit(player, Body);
 }
 #endif
 
@@ -89,17 +89,17 @@ void cFE3DCharacter::fillEntry()
 {
     const tBoardInfo* board = &gBoardInfo[Rider][Board];
     Entry->IsGoofy = static_cast<tEntryValue>(0);
-    Entry->BoardKind = board->Unknown08;
-    Entry->Unknown48 = gGameData.getBoardTextureId(Rider, Board);
-    Entry->Unknown50 = gGameData.getBodyModelId(Rider, 0);
-    Entry->Unknown4C = gGameData.getSuitTextureId(Rider, Body);
-    Entry->Unknown58 = gGameData.getHeadModelId(Rider, 0);
-    Entry->Unknown54 = gGameData.getHeadTextureId(Rider, 0);
+    Entry->BoardKind = board->Kind;
+    Entry->BoardTexture = gGameData.getBoardTextureId(Rider, Board);
+    Entry->BodyModel = gGameData.getBodyModelId(Rider, 0);
+    Entry->SuitTexture = gGameData.getSuitTextureId(Rider, Body);
+    Entry->HeadModel = gGameData.getHeadModelId(Rider, 0);
+    Entry->HeadTexture = gGameData.getHeadTextureId(Rider, 0);
     const tRiderRecord* rider = &gRiderRecords[Rider];
-    Entry->Rider = rider->Unknown00;
-    Entry->Scale = rider->Unknown24;
-    Entry->Unknown3C = rider->Unknown00;
-    Entry->Speaker = rider->Unknown34;
+    Entry->Rider = rider->Rider;
+    Entry->Scale = rider->Scale;
+    Entry->AnimRider = rider->Rider;
+    Entry->Speaker = rider->Speaker;
 }
 #endif
 
@@ -111,7 +111,7 @@ void cFE3DCharacter::startLoad()
     tBoarderLoadFlags flags;
     flags.setForFrontEnd();
     Boarder->setEntry(Rider, Entry);
-    LoadHandle = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
+    LoadHandle = cAppMan::TheAppMan->FE3D->BoarderLoader->startLoad(Boarder, 1, flags);
     Anim = kCharacterAnim_None;
     BodyChanged = 0;
     BoardChanged = 0;
@@ -124,7 +124,7 @@ void cFE3DCharacter::cancelLoad()
 {
     Boarder->func_00116A18(1);
     if (LoadHandle >= 0) {
-        cAppMan::TheAppMan->FE3D->Unknown18->cancel(LoadHandle);
+        cAppMan::TheAppMan->FE3D->BoarderLoader->cancel(LoadHandle);
         LoadHandle = -1;
     }
 }
@@ -190,7 +190,7 @@ void cFE3DCharacter::render(int value)
         if (Place >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
             rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
-            axis = fe->Unknown60;
+            axis = fe->CharacterOffset;
             matrix.translate(axis);
         }
         t4Matrix body = matrix;
@@ -271,7 +271,7 @@ void cFE3DCharacter::update()
 {
     if (BodyChanged || BoardChanged) {
         if (LoadHandle >= 0) {
-            cAppMan::TheAppMan->FE3D->Unknown18->cancel(LoadHandle);
+            cAppMan::TheAppMan->FE3D->BoarderLoader->cancel(LoadHandle);
             LoadHandle = -1;
         } else {
             tBoarderLoadFlags flags;
@@ -280,13 +280,13 @@ void cFE3DCharacter::update()
             flags.Unknown11 = BodyChanged;
             fillEntry();
             Boarder->setEntry(Rider, Entry);
-            LoadHandle = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
+            LoadHandle = cAppMan::TheAppMan->FE3D->BoarderLoader->startLoad(Boarder, 1, flags);
             BoardChanged = 0;
             BodyChanged = 0;
         }
     }
     if (LoadHandle >= 0) {
-        cAsyncBdrLoad* loader = cAppMan::TheAppMan->FE3D->Unknown18;
+        cAsyncBdrLoad* loader = cAppMan::TheAppMan->FE3D->BoarderLoader;
         if (loader->isLoaded(LoadHandle)) {
             loader->finishLoad(LoadHandle);
             loader->cancel(LoadHandle);
@@ -464,7 +464,7 @@ INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 int cFE3DCharacter::isBodyBlocked(char slot, char otherSlot, char body)
 {
     int result = 0;
-    if ((body == gGameData.getBody(otherSlot) && Rider == gGameData.getRiderId(otherSlot)) || !gGameData.hasBody(slot, body)) {
+    if ((body == gGameData.getOutfit(otherSlot) && Rider == gGameData.getRiderId(otherSlot)) || !gGameData.hasOutfit(slot, body)) {
         result = 1;
     }
     return result;
@@ -476,7 +476,7 @@ INCLUDE_ASM("fe/fe3dcharacter", isSameBody__14cFE3DCharacterccc);
 int cFE3DCharacter::isSameBody(char slot, char otherSlot, char body)
 {
     int result = 0;
-    if (body == gGameData.getBody(otherSlot)) {
+    if (body == gGameData.getOutfit(otherSlot)) {
         result = Rider == gGameData.getRiderId(otherSlot);
     }
     return result;
@@ -505,7 +505,7 @@ char cFE3DCharacter::findFreeBody(char player, char body, char step)
                 }
             }
         }
-    } else if (!gGameData.hasBody(slot, body)) {
+    } else if (!gGameData.hasOutfit(slot, body)) {
         result = 0;
     }
     return result;
@@ -521,14 +521,14 @@ void cFE3DCharacter::takeLooks(char player)
     char body = 0;
     if (Rider == gGameData.getRiderId(slot)) {
         board = gGameData.getBoard(slot);
-        body = gGameData.getBody(slot);
+        body = gGameData.getOutfit(slot);
     }
     if (!gGameData.hasBoard(slot, board)) {
         board = 0;
     }
-    body = findFreeBody(player, gGameData.hasBody(slot, body) ? body : 0, 1);
+    body = findFreeBody(player, gGameData.hasOutfit(slot, body) ? body : 0, 1);
     setBoard(board);
-    setBody(body);
+    setOutfit(body);
 }
 #endif
 
@@ -543,9 +543,9 @@ void cFE3DCharacter::setBoard(char board)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", setBody__14cFE3DCharacterc);
+INCLUDE_ASM("fe/fe3dcharacter", setOutfit__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::setBody(char body)
+void cFE3DCharacter::setOutfit(char body)
 {
     if (Body != body) {
         Body = body;
@@ -574,13 +574,13 @@ int cFE3DCharacter::canUseBody(int player, char body)
             }
         }
     }
-    return gGameData.hasBody(slot, body);
+    return gGameData.hasOutfit(slot, body);
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", _GLOBAL_$I$__14cFE3DCharacteri);
 
-INCLUDE_ASM("fe/fe3dcharacter", getBody__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", getOutfit__14cFE3DCharacter);
 
 INCLUDE_ASM("fe/fe3dcharacter", getBoard__14cFE3DCharacter);
 

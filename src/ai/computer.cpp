@@ -692,8 +692,8 @@ void cComputer::initSkill()
 {
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModeCircuitRace) {
-        int round = roster->Unknown330 & 0xFFFF;
-        unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;
+        int round = roster->HeatAndCourse & 0xFFFF;
+        unsigned int heat = static_cast<unsigned int>(roster->HeatAndCourse) >> 16;
         if (round == 0) {
             Unknown874 = 0.40481392f;
             BaseAccuracy = 0.75485283f;
