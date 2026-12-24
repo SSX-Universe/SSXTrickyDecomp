@@ -4,8 +4,6 @@
 // The trick lesson system (RTTI names): cLessonMan, which runs a state machine, and its state handlers. This
 // is the header of the unit `main/lessonman` (the file's real name is unknown; SSX 3 has no lessons).
 // Inline functions have out-of-line copies in that unit (#pragma implementation in the .cpp).
-#pragma interface
-
 #include "ai/aiworld.h"
 #include "ai/trickname.h"
 #include "bx/bxobjnode.h"
@@ -65,16 +63,16 @@ enum tLessonState {
     kLessonStatePractice = 8,
     kLessonStatePracticeEnd = 9,
     kLessonStateEnd = 10,
-    kLessonStateBase = 11 // the plain cLessonStateHandler
+    kLessonStateBase = 11 // selects ExitHandler
 };
 
 // The base of the lesson state handlers: the same three-slot interface as the AI's cAIStateHandler, called
 // with the lesson manager. Slot 1's default is an empty function (0x14F348).
 class cLessonStateHandler {
 public:
-    virtual void OnGainState(cLessonMan& man);
+    virtual void OnGainState(cLessonMan& man) = 0;
     virtual void OnLoseState(cLessonMan& man) {}
-    virtual void OnUpdate(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man) = 0;
 };
 
 class cLessonInitHandler : public cLessonStateHandler {

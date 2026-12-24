@@ -1,7 +1,7 @@
 #ifndef MAIN_GAME_H
 #define MAIN_GAME_H
 
-// The inline functions of the game's class have out-of-line copies in _Unknown/tu_00181AD0 (SSX 3's main/game.h is
+// The inline functions of the game's class have out-of-line copies in main/game (SSX 3's main/game.h is
 // an interface header too).
 #pragma interface
 
@@ -172,7 +172,7 @@ public:
     virtual void Init(); // from the name cGame__Init
     virtual int unknownSlot2();
     virtual int unknownSlot3();
-    virtual void func_00182068();
+    virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
     // Descriptive name: starts the race again.

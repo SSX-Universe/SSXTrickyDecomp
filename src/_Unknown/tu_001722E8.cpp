@@ -5,13 +5,11 @@
 #include "camera/camera.h"
 #include "math/eamath.h"
 
-t3Vector scaled(const t3Vector& v, float scale); // v times scale
-
 // The component of v along the unit vector onto (after SSX 3's t4Vector::projectedOnto).
 static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 {
-    return scaled(static_cast<const t3Vector&>(onto),
-                         v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
+    return (v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z) *
+           static_cast<const t3Vector&>(onto);
 }
 
 // Descriptive name.

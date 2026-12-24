@@ -23,9 +23,9 @@ rom:0x64414 reloc:MIPS_LO16 symbol:D_00379F60 addend:0x20
 rom:0x693A4 reloc:MIPS_HI16 symbol:D_0037B2D8
 // blendCameras (unsplit)
 rom:0x75D94 reloc:MIPS_HI16 symbol:D_0033664C
-// update__9cBxCamera (_Unknown/tu_00175450)
+// update__9cBxCamera (_Unknown/tu_001731F8)
 rom:0x785F4 reloc:MIPS_LO16 symbol:D_00382E78
-// cGame__Init (_Unknown/tu_0017E0F8)
+// cGame__Init (main/game)
 rom:0x7F43C reloc:MIPS_HI16 symbol:D_003867D0
 rom:0x7F440 reloc:MIPS_HI16 symbol:D_003867E0
 rom:0x7F444 reloc:MIPS_HI16 symbol:D_003867F0
@@ -105,9 +105,9 @@ rom:0x110048 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 // LoadConfig__15cSpeechInstanceiPCc (sound/speechsys)
 rom:0x128FC0 reloc:MIPS_HI16 symbol:D_003A0410
 // func_00238DD0 (unsplit)
-rom:0x139E14 reloc:MIPS_HI16 symbol:D_003439A4
-rom:0x139E18 reloc:MIPS_HI16 symbol:D_003439B0
-rom:0x139E1C reloc:MIPS_HI16 symbol:D_003439B4
+rom:0x139E14 reloc:MIPS_HI16 symbol:_18SphereTreeBufCache$bufID
+rom:0x139E18 reloc:MIPS_HI16 symbol:_18SphereTreeBufCache$bigBuffers
+rom:0x139E1C reloc:MIPS_HI16 symbol:_18SphereTreeBufCache$bigBufID
 // func_002485F8__12c2PTrackLoad (main/loadmodules)
 rom:0x149768 reloc:MIPS_LO16 symbol:D_0032B390
 // func_0024A188__9c1PFELoad (main/loadmodules)

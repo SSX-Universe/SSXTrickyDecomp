@@ -3,7 +3,17 @@
 # `<unit> =<symbol> <address>`: the symbol is assigned outright (COMMON symbols such as the type info objects).
 # tools/unit_link_place.py --write <unit> finds them; only lines of linked units take effect.
 _Unknown/tu_0010AFE8 .bss 0x003BBED0
+_Unknown/tu_00157DA0 .bss 0x003BC500
+_Unknown/tu_00157DA0 =__ti16cBoarderSequence 0x0040B428
+_Unknown/tu_00157DA0 =__ti19cReplayRecordHeader 0x003BBB78
+_Unknown/tu_00157DA0 =__ti21cBoarderSequenceState 0x0040B418
+_Unknown/tu_00166840 .bss 0x003CBF98
+_Unknown/tu_00166840 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00166840 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_00167208 .bss 0x003CBFC8
+_Unknown/tu_00168360 .bss 0x003CBFF8
+_Unknown/tu_00168360 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00168360 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_0016E870 .bss 0x003CD950
 _Unknown/tu_001790B8 .bss 0x003CDBE8
 _Unknown/tu_00179138 .bss 0x003CDC18
@@ -19,6 +29,9 @@ _Unknown/tu_00196CB8 .bss 0x003CE0A8
 _Unknown/tu_00196D88 .bss 0x003CE118
 _Unknown/tu_00196E58 .bss 0x003CE188
 _Unknown/tu_001D9BA8 .bss 0x003D0EF0
+_Unknown/tu_00203E98 .bss 0x003D2958
+_Unknown/tu_00203E98 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00203E98 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_0022A3C8 .bss 0x003D2AF8
 _Unknown/tu_00235F48 .bss 0x003D2C58
 _Unknown/tu_0025EC60 .bss 0x003D2D88

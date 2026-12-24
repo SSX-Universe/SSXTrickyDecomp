@@ -42,14 +42,13 @@ from splat's empty functions and are no evidence of a file.
 | 126948-126FC0 | `_Unknown/tu_00126948` | static initialiser 0x126888; per-file inline copy 0x126918 end the file before it | `_Unknown/tu_00126FC0` |
 | 127298-128470 | `_Unknown/tu_00127298` | none: it starts where the unit before ends | `_Unknown/tu_00126FC0` |
 | 128470-12C0E8 | `_Unknown/tu_00128470` | static initialiser 0x1283F0 ends the file before it | - |
-| 12C0E8-132648 | `_Unknown/tu_0012C0E8` | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | `ai/boarderrender` (0x1324C8 shares class cAIUnknown3E0Part8020 with it) |
+| 12C0E8-132648 | `ai/boarderrender` (start; `_Unknown/tu_0012C0E8` until the join of 2026-12-24) | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | - |
 | 1371E0-138210 | `ai/cmpturn` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
 | 13D6C0-13E0B8 | `_Unknown/tu_0013D6C0` | type info 0x13D680 (3) ends the file before it | `object/railmannode` |
 | 14FA00-150670 | `_Unknown/tu_0014FA00` | none: it starts where the unit before ends | `_Unknown/tu_0014F608` |
 | 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `ai/player` |
 | 1537D0-154578 | `_Unknown/tu_001537D0` | type info 0x153758 (2); per-file copy of __builtin_delete 0x153718 end the file before it | - |
 | 154578-154688 | `_Unknown/tu_00154578` | static initialiser 0x1544C0; per-file inline copy 0x154548 end the file before it | `_Unknown/tu_00154688` |
-| 15A760-15ADA8 | `_Unknown/tu_0015A760` | none: it starts where the unit before ends | `_Unknown/tu_00157DA0` |
 | 15ADA8-15F060 | `_Unknown/tu_0015ADA8` | type info 0x15AD68 (3); per-file copy of __builtin_delete 0x15ACD8 end the file before it | `_Unknown/tu_0015F060` (0x15EE30 shares class cAIUnknown46C0 with it) |
 | 161720-1617A0 | `_Unknown/tu_00161720` | static initialiser 0x1616A0 ends the file before it | `main/gamedata` |
 | 166840-167208 | `_Unknown/tu_00166840` | none: it starts where the unit before ends | `main/gamedata` |
@@ -65,7 +64,7 @@ from splat's empty functions and are no evidence of a file.
 | 1714C0-1720C0 | `_Unknown/tu_001714C0` | static initialiser 0x171308; type info 0x171410 (2); per-file copy of __builtin_delete 0x171480 end the file before it | - |
 | 1720C0-1722E8 | `_Unknown/tu_001720C0` | static initialiser 0x171EE0; type info 0x171FE0 (2); per-file copy of __builtin_delete 0x172080 end the file before it | - |
 | 1722E8-1731F8 | `_Unknown/tu_001722E8` | static initialiser 0x172168; type info 0x172268 (2); per-file copy of __builtin_delete 0x1722A8 end the file before it | - |
-| 1731F8-175450 | `_Unknown/tu_001731F8` | static initialiser 0x1730E0; per-file inline copy 0x1731C8 end the file before it | `_Unknown/tu_00175450` (0x173820 shares class cBxCamera with it) |
+| 1731F8-1781C0 | `_Unknown/tu_001731F8` | static initialiser 0x1730E0; per-file inline copy 0x1731C8 end the file before it | - |
 | 1790B0-179138 | `_Unknown/tu_001790B8` | static initialiser 0x178E40; type info 0x179028 (3); per-file copy of __builtin_delete 0x179070 end the file before it | - |
 | 179138-1791B8 | `_Unknown/tu_00179138` | static initialiser 0x1790B8 ends the file before it | - |
 | 1791B8-179238 | `_Unknown/tu_001791B8` | static initialiser 0x179138 ends the file before it | - |
@@ -95,7 +94,7 @@ from splat's empty functions and are no evidence of a file.
 | 2010C8-201B50 | `_Unknown/tu_002010C8` | static initialiser 0x201018; per-file inline copy 0x201098 end the file before it | `_Unknown/tu_00201B50` |
 | 202520-203E88 | `_Unknown/tu_00202520` | static initialiser 0x2023A8; type info 0x2024A0 (2); per-file copy of __builtin_delete 0x2024E0 end the file before it | - |
 | 203E88-203E98 | `_Unknown/tu_00203E88` | none: it starts where the unit before ends | `_Unknown/tu_00202520;`; `_Unknown/tu_00203E98` |
-| 2057A0-2086D8 | `_Unknown/tu_002057A0` | none: it starts where the unit before ends | `_Unknown/tu_00203E98` |
+| 2057A0-2086D8 | `_Unknown/tu_00203E98` (end; `_Unknown/tu_002057A0` until the join of 2026-12-24) | end of file | the static initialiser 0x208540 and the copies 0x2085E8 to 0x208698 end the file | - |
 | 2086D8-208950 | `_Unknown/tu_002086D8` | static initialiser 0x208540; per-file copy of __builtin_delete 0x208698 end the file before it | `sound/asyncsys` |
 | 20C538-20C560 | `_Unknown/tu_0020C538` | type info 0x20C468; per-file copy of __builtin_delete 0x20C4F8 end the file before it | `sound/banksys` |
 | 20D928-20DA50 | `_Unknown/tu_0020D928` | type info 0x20D898; per-file copy of __builtin_delete 0x20D8E8 end the file before it | `sound/bxaudio` |
@@ -109,7 +108,7 @@ from splat's empty functions and are no evidence of a file.
 | 22E4E0-22E550 | `_Unknown/tu_0022E4E0` | static initialiser 0x22E420; per-file copy of __builtin_delete 0x22E4A0 end the file before it | `_Unknown/tu_0022E550` |
 | 22E5A8-22E6A8 | `_Unknown/tu_0022E5A8` | none: it starts where the unit before ends | `_Unknown/tu_0022E550` |
 | 22E6A8-2307F0 | `_Unknown/tu_0022E6A8` | static initialiser 0x22E628 ends the file before it | `_Unknown/tu_002307F0` |
-| 2356A0-235D58 | `_Unknown/tu_002356A0` | none: it starts where the unit before ends | `_Unknown/tu_002307F0;`; `_Unknown/tu_00235D58` |
+| 2356A0-235D58 | `_Unknown/tu_002307F0` (`_Unknown/tu_002356A0` until split pass 11) | none: it starts where the unit before ends | - |
 | 235F48-235FC8 | `_Unknown/tu_00235F48` | static initialiser 0x235DC8; per-file copy of __builtin_delete 0x235F08 end the file before it | - |
 | 235FC8-236530 | `_Unknown/tu_00235FC8` | static initialiser 0x235F48 ends the file before it | `_Unknown/tu_00236530` |
 | 236758-238AF0 | `_Unknown/tu_00236758` | none: it starts where the unit before ends | `_Unknown/tu_00236530` |
@@ -125,7 +124,7 @@ from splat's empty functions and are no evidence of a file.
 | 261B38-262960 | `_Unknown/tu_00261B38` | type info 0x261AA8; per-file copy of __builtin_delete 0x261AF8 end the file before it | `fe/fe3dscene` |
 | 269A70-269B08 | `_Unknown/tu_00269A70` | static initialiser 0x268C38; type info 0x269A20 (13); per-file copy of __builtin_delete 0x2695C8 end the file before it | `fe/fe3danim` |
 | 26CDC8-26CF60 | `_Unknown/tu_0026CDC8` | type info 0x26CD48; per-file inline copy 0x26CD98 end the file before it | `_Unknown/tu_0026CF60` |
-| 26D1C0-26D3B8 | `_Unknown/tu_0026D1C0` | none: it starts where the unit before ends | `_Unknown/tu_0026CF60` |
+| 26D1C0-26D3B8 | `_Unknown/tu_0026CF60` (end; `_Unknown/tu_0026D1C0` until the join of 2026-12-24) | end of file | the static initialiser 0x26D260 and the copies 0x26D348, 0x26D358 and 0x26D378 end the file | - |
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
 | 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
@@ -161,11 +160,11 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cAIUnknown5820`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
 | 157D58-157DA0 | `_Unknown/tu_00157DA0` (start) | class or vtable | `tAnimMemBank`'s functions (0x157D58 here) lie on both sides and nowhere else | the initialiser at 0x157CB0 ends the file before it |
 | 161528-161720 | `_Unknown/tu_0015F060` (end) | class or vtable | `cAIUnknown46C0`'s functions (0x161640 here) lie on both sides and nowhere else | - |
-| 168688-168720 | `_Unknown/tu_00168360` (end) | class or vtable | `cAIUnknown32ECF0`'s functions (0x1686A8 here) lie on both sides and nowhere else | - |
-| 16B960-16B9A0 | `_Unknown/tu_00168720` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 168688-169E38 | `_Unknown/tu_00168360` (end) | one file, joined 2026-12-24 | `cAIUnknown32ECF0`'s functions lie on both sides of 0x168720; the type names that code after it needs (cBoarderCache, cAppMan) stand once, at 0x37B300, before that code's const tables; its objects (0x32ECF0) come before the first part's tables (0x32F380) in .data; compiled as one file, .text, .data and .rodata have retail's bytes and sizes | - |
+| 16B960-16B9A0 | `_Unknown/tu_00168360` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 16DCC0-16DD68 | `_Unknown/tu_0016D990` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
-| 177EC0-177F00 | `_Unknown/tu_00175450` (end) | class or vtable | `cBxCamera`'s functions (0x177EC0 here) lie on both sides and nowhere else | - |
-| 178078-1781C0 | `_Unknown/tu_00175450` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 177EC0-177F00 | `_Unknown/tu_001731F8` (end) | class or vtable | `cBxCamera`'s functions (0x177EC0 here) lie on both sides and nowhere else | - |
+| 178078-1781C0 | `_Unknown/tu_001731F8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
 | 1781C0-178240 | `camera/camcontrol` (start) | class or vtable | `cCamControl`'s functions (0x1781C0 here) lie on both sides and nowhere else | type info 0x178038 (5); per-file copy of __builtin_delete 0x178180 end the file before it |
 | 178DC8-178FA0 | `camera/camcontrol` (end) | class or vtable | `cCamControl`'s functions (0x178F50 here) lie on both sides and nowhere else | - |
 | 179068-1790B0 | `_Unknown/tu_00178FA0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
@@ -174,8 +173,8 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 17AC40-17AD10 | `_Unknown/tu_0017AD10` (start) | class or vtable | `cPS2Device`'s functions (0x17AC40 here) lie on both sides and nowhere else | type info 0x17AB80; per-file copy of __builtin_delete 0x17AC00 end the file before it |
 | 17CC08-17CC48 | `bx/appman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 17CF50-17CFE0 | `bx/bxobjnode` (start) | class or vtable | cBxObjNode's constructors; rodata chunk 402 is the unit's | SSX 3's util/bxustr has the string functions 0x17CC48-0x17CF18 in this order (strlen, strcpy, strncpy, ..., strtolower); cBxObjNode's constructors follow |
-| 1819F8-181AD0 | `_Unknown/tu_0017E0F8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
-| 181F18-1820B0 | `_Unknown/tu_00181AD0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 1819F8-181AD0 | `main/game` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 181F18-1820B0 | `main/game` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 182170-182418 | `bx/ps2main` (start) | SSX 3 order | callWithFpuSaved, in SSX 3's bx/ps2main | - |
 | 182CC8-182D08 | `bx/ps2main` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 184508-1845A0 | `main/loadscreens` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
@@ -247,7 +246,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 229AE8-22A3C8 | `sound/streamsys` (end) | class or vtable | `cStreamSys`'s functions (0x22A2F8 here) lie on both sides and nowhere else | - |
 | 22BD68-22BE18 | `sound/icepick/worldtrigger` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser | - |
 | 22E4A0-22E4E0 | `sound/icepick/worldtriggermanager` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
-| 235DC8-235F48 | `_Unknown/tu_00235D58` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
+| 235DC8-235F48 | `_Unknown/tu_002307F0` (end; `_Unknown/tu_00235D58` until split pass 11) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
 | 23D088-23D148 | `_Unknown/tu_0023B520` (end) | class or vtable | `cAsyncBigFile`'s functions (0x23D088 here) lie on both sides and nowhere else | - |
 | 23D148-23D160 | `bx/blockman` (start) | class; per-file copies | `cBlockMan`'s constructor stands right before its `init`; the type info of `cAsyncBigFile` (0x23D088) and two per-file copies of operator delete (0x23D0C8, 0x23D108) end the file before it | - |
 | 23D738-23D908 | `util/bxmemcard` (end) | SSX 3 order | SSX 3's util/bxmemcard order: DeleteInstance, asciiToShiftJIS, shiftJISToAscii | - |
@@ -292,15 +291,6 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 2B9F90-2B9FD8 | `gamesock/string_` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
 | 2BAB08-2BAB58 | `_Unknown/tu_002B9FD8` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
 
-## Parts still separate
-
-An existing small unit lies between these and the rest of the range they belong to above. Their borders are not file
-borders. They become one unit only when it is certain which file the small unit belongs to.
-
-| Placeholder | Range | Belongs to the range |
-|---|---|---|
-| `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
-
 ## Small units folded in
 
 An existing unit of splat's empty functions was folded in only where one unit's code lies on both sides of it and no
@@ -330,13 +320,13 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_001703B8` | 1703B8 | `_Unknown/tu_0016E8F0` |
 | `_Unknown/unk_00171300` | 171300 | `_Unknown/tu_00170470` |
 | `_Unknown/unk_001730D8` | 1730D8 | `_Unknown/tu_001722E8` |
-| `_Unknown/unk_00181A58` | 181A58 | `_Unknown/tu_0017E0F8` |
+| `_Unknown/unk_00181A58` | 181A58 | `main/game` |
 | `_Unknown/unk_00184578` | 184578 | `main/loadscreens` |
 | `_Unknown/unk_0018EBC8` | 18EBC8 | `replay/replay` |
 | `_Unknown/unk_001C09C8` | 1C09C8 | `_Unknown/tu_001C08A8` |
 | `_Unknown/tu_001EA318` | 1EA318 | `render/ps2graphicsman` |
 | `_Unknown/unk_001FF698` | 1FF698 | `_Unknown/tu_001FECC8` |
-| `_Unknown/unk_00235778` | 235778 | `_Unknown/tu_002356A0` |
+| `_Unknown/unk_00235778` | 235778 | `_Unknown/tu_002307F0` |
 | `_Unknown/unk_002575B0` | 2575B0 | `_Unknown/tu_00256188` |
 | `_Unknown/unk_00259028` | 259028 | `_Unknown/tu_00257DC0` |
 | `_Unknown/unk_002B7BF8` | 2B7BF8 | `_Unknown/tu_002B79F8` |
@@ -377,8 +367,9 @@ only what GCC writes at the end of a file.
 | 13B880-13B8C0 | `object/counternode` | the name string of its type info (cReplayRecordHeader, 0x36B5E0) follows cCounterNodeState's (0x36B5C8, used by 0x13B830 of the unit) directly | cScriptNode's constructor 0x13B8C0 starts the next file |
 | 13D680-13D6C0 | `object/scriptnode` | the name string of its type info (cReplayRecordHeader, 0x36C1B0) follows cScriptNodeState's (0x36C198, used by 0x13D630 of the unit) directly | the file's last type info; ordinary functions follow from 0x13D6C0 |
 | 14F508-14F608 | `main/lessonman` | the name strings of its type info (cAIStateHandler 0x36EDD0, cLessonManState 0x36F010) stand in one run with cLoadLessonHandler's (0x36EDB8, used by 0x14F4B8 of the unit), 25 strings without a repeat or other data | type info 0x14F5B0 and the copies 0x14F570 (operator delete) and 0x14F5F0 end the file |
-| 15AD18-15ADA8 | `_Unknown/tu_0015A760` | the name strings of its type info (cBoarderSequenceState 0x3790C8, cReplayRecordHeader 0x3790E0) follow cBoarderSequence's (0x3790A0, used by 0x15ABE8 of the unit) with only that class's base table (0x3790B8) between | type info 0x15AD68 ends the file, after the copies of operator delete 0x15AC98 and 0x15ACD8 |
-| 182060-1820B0 | `_Unknown/tu_00181AD0` | the name string of its type info (cReplayRecordHeader, 0x386FD0) follows cGameState's (0x386FC0, used by 0x181FF0 of the unit) directly; the vtable of cLoadModule at 0x386F40 holds 0x182060 | type info 0x182070 ends the file; ordinary functions follow from 0x1820B0 |
+| 182060-1820B0 | `main/game` | the name string of its type info (cReplayRecordHeader, 0x386FD0) follows cGameState's (0x386FC0, used by 0x181FF0 of the unit) directly; the vtable of cLoadModule at 0x386F40 holds 0x182060 | type info 0x182070 ends the file; ordinary functions follow from 0x1820B0 |
+| 15AD18-15ADA8 | `_Unknown/tu_00157DA0` | the name strings of its type info (cBoarderSequenceState 0x3790C8, cReplayRecordHeader 0x3790E0) follow cBoarderSequence's (0x3790A0, used by 0x15ABE8 of the unit) with only that class's base table (0x3790B8) between | type info 0x15AD68 ends the file, after the copies of operator delete 0x15AC98 and 0x15ACD8 |
+| 15A760-15ADA8 | `_Unknown/tu_00157DA0` (end) | joined 2026-12-24: the copy of operator delete[] 0x15AC98 has no user after 0x15A760, only `delete[] Buffer` in tAnimMemBank before it, and a file writes a copy only for its own use; D_003211A8 (0x3211A8), which the initialiser 0x15A990 builds, comes before the first part's tables (0x3242A0) in .data; the type names stand once; compiled as one file, .data and .rodata have retail's bytes | type info 0x15AD68 ends the file |
 | 19B090-19B0D0 | `_Unknown/tu_00198810` | the name string of its type info (cReplayRecordHeader, 0x38C910) follows cAnimObjectNodeState's (0x38C8F8, used by 0x19AF10 of the unit) directly, and the unit's own 0x19AF60 and 0x19AFD8 use the same string | the file's last type info; ordinary functions follow from 0x19B0D0 |
 | 1CBB38-1CBBC8 | `object/keyframeanim` | the name strings of its type info (cAnimFrameState 0x391BA8, cReplayRecordHeader 0x391BC0) follow cAnimFrame's (0x391B90, used by 0x1CBAA0 of the unit) with only that class's base table between | type info 0x1CBB88 ends the file, after the copy of operator delete 0x1CBAF8 |
 | 250328-250420 | `main/loadmodules` | the name string of its type info (cLoadModule, 0x3A5A98) follows cFlakeSpinnerLoad's (0x3A5A70, used by 0x250298 of the unit) in one run; after it come only inline copies | the copies of operator delete 0x250388 and 0x2503C8 end the file |
@@ -388,7 +379,7 @@ only what GCC writes at the end of a file.
 | 171410-1714C0 | `_Unknown/tu_00170470` | the name string of its type info (cOfflineObject, 0x381900) stands in one run with CamPath's (0x3818D0, used by 0x171388 of the unit), 4 strings with nothing between | the copy of operator delete 0x171480 ends the file |
 | 171FE0-1720C0 | `_Unknown/tu_001714C0` | the name string of its type info (cOfflineObject, 0x381F60) stands in one run with CamRegion's (0x381B30, used by 0x171F60 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x172080 ends the file |
 | 172268-1722E8 | `_Unknown/tu_001720C0` | the name string of its type info (cOfflineObject, 0x3825B0) stands in one run with CamScene's (0x382570, used by 0x1721E8 of the unit), 5 strings with nothing between | the copy of operator delete 0x1722A8 ends the file |
-| 177F00-1781C0 | `_Unknown/tu_00175450` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
+| 177F00-1781C0 | `_Unknown/tu_001731F8` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
 | 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
 | 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 | 186AB0-186BA8 | `_Unknown/tu_001864F8` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
@@ -408,6 +399,12 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | 108378-109858 | `_Unknown/tu_00108378` | `_Unknown/tu_00108378`, `_Unknown/tu_00109308` | cAirMotion::resolve (0x108378, first unit) calls the product of two quaternions (5 copies in retail) and t3Vector's scaling (13 copies) and the first unit has no copy; the next ones are 0x109728 and 0x109828, at the end of the second unit, whose own code calls neither. Both units hold only cAirMotion's functions, and the only static initialiser is 0x1096A8 | the copies 0x109728 to 0x109828 behind the static initialiser end the file |
 | 1CBBC8-1CE490 | `render/lightman` | `_Unknown/tu_001CBDB8`, `render/lightman` | cLensFXObjNode::func_001CC190 (first unit) calls t3Vector's division by a float (6 copies in retail) and product by parts (10 copies) and the first unit has no copy; the next ones are 0x1CE088 and 0x1CE0C0 in the second unit, whose own code calls neither. cLensFXObjNode's functions stand in both, its type info 0x1CE008 in the second | the copy of operator delete 0x1CE450 ends the file; cMemCard's code follows from 0x1CE490 |
 | 202520-203E88 | `_Unknown/tu_00202520` | `_Unknown/tu_00202520`, `_Unknown/tu_00203A40` | func_00202758 and func_00202B00 (first unit) call t3Vector's scaling (13 copies in retail) and the first unit has no copy; the next one is 0x203DC8 in the second unit, whose own code doesn't call it. No static initialiser and nothing else that GCC writes at the end of a file stands between | type info 0x203DF8 and the copies up to 0x203E88 end the file |
+| 12C0E8-1371E0 | `ai/boarderrender` | `_Unknown/tu_0012C0E8`, `ai/boarderrender` | 14 functions of the first unit call t4Vector's product with a float (34 copies in retail) and it has no copy; the next one is 0x1370D8 in the second unit. .rodata has no list of type names for the first unit | the copy of operator delete 0x1371A0 ends the file |
+| 203E98-2086D8 | `_Unknown/tu_00203E98` | `_Unknown/tu_00203E98`, `_Unknown/tu_002057A0` | Both read cAppMan::TheAppMan, so two files would have two lists of type names; there is one, 0x39E538-0x39E610, behind the first unit's strings. The copy of operator delete[] 0x208658 at the end of the second unit has a user only in the first. Compiled as one, .rodata (0x39E4F0-0x39E610) and .data (0x341FC0-0x342C40) are retail's | the copy of operator delete 0x208698 ends the file |
+| 26CF60-26D3B8 | `_Unknown/tu_0026CF60` | `_Unknown/tu_0026CF60`, `_Unknown/tu_0026D1C0` | .data: D_00347E10 of the second unit stands in front of the first unit's 0x347E60. Both read cAppMan::TheAppMan, so two files would have two lists of type names; there is one (0x3AC5A0-0x3ACD08). tFE3DUnknown74's functions stand in both, and the only static initialiser is 0x26D260 | the copy of operator delete 0x26D378 ends the file |
+| 16E6B0-16E870 | `_Unknown/tu_0016E6B0` | `_Unknown/tu_0016E6B0`, `_Unknown/tu_0016E7F0`, `_Unknown/tu_0016E830` | CamDirector's destructor (0x16E7C0, first unit) calls operator delete, which GCC writes into every object that needs it, and the first unit has no copy; the next one is 0x16E830, the whole third unit. The second unit is the type info of cOfflineObject, CamDirector's base, and its name string (0x380640) stands in one run with CamDirector's (0x380210, used by 0x16E770): 39 strings and their base tables without a repeat | the copy of operator delete 0x16E830 ends the file; tCamData's code follows from 0x16E870 |
+| 1731F8-1781C0 | `_Unknown/tu_001731F8` | `_Unknown/tu_001731F8`, `_Unknown/tu_00175450` | tCamTarget::update (first unit) calls t3Vector's division by a float (6 copies in retail), product by parts (10) and scaling (13), and the first unit has no copy; the next ones are 0x1780E8, 0x178120 and 0x178150 at the end of the second unit, whose own code calls none of them. cBxCamera's functions stand in both. In .data the guards of the two statics of blendCameras (first unit) are 0x336648 and 0x33664C, between the mode names and the riders' suffixes that only the second unit uses | the copy of operator delete 0x178180 ends the file |
+| 17E0F8-1820B0 | `main/game` | `_Unknown/tu_0017E0F8`, `_Unknown/unk_00181AB8`, `_Unknown/tu_00181AD0` | cGame's functions stand in both units, with three empty functions between them. The first unit calls cGameModule's destructor and cLoadModule's type info, which GCC writes into every object that needs them, and has no copy; the next ones are 0x181EB0 and 0x181E70 in the last unit. The name string of cReplayEndRaceHandler (0x386E90, used by 0x181A68, first unit) and that of cSelectLessonHandler (0x386EA8, used by 0x181AD0, last unit) adjoin in one run of 10 strings without a repeat. The only static initialiser is 0x181908 (first unit), the only copy of operator delete 0x181FB0 (last unit) | type info 0x182070 ends the file; main (0x1820B0) is an ordinary function of the next one |
 | 25EC60-261120 | `_Unknown/tu_0025EC60` | `_Unknown/tu_0025EC60`, `_Unknown/tu_0025EDF0`, `_Unknown/tu_00260B18`, `_Unknown/tu_00260FE0`, `_Unknown/tu_00261030` | One list of type names runs through the three old .rodata rows (0x3A7D58-0x3A8528); the strings behind it (0x3A8528-0x3A8550) are read only by loadCourse, the first function of the second unit. The initialiser 0x260EA8 builds gCourseData, whose .data (0x346488) lies before loadCourse's table (0x346F60). func_00260FE0 is a copy of cCourseResolve's type info function and reads a name out of the middle of the list. Compiled as one file, .rodata has retail's size and order and every function but the three partials retail's bytes. |
 
 ## Small units kept
@@ -416,9 +413,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
-| `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
 | `_Unknown/unk_00250420` | 250420 | a border sign at its start |
 | `_Unknown/unk_00265ED0` | 265ED0 | a border sign at its start |

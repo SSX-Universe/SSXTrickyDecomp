@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_001065C8", func_001065C8__18cFinishLineControl);
 #ifdef SKIP_ASM

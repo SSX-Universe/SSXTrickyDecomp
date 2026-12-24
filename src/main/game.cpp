@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "game.h"
+#include "gamedelete.h"
+#include "main/game.h" // first: retail's name strings have cGameState before the rider's classes
 #include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "ai/player.h"
@@ -52,7 +55,6 @@ void loadCrowdTextures();
 int checkAllClasses();
 void loadCourse(cObjUnknown346488* obj, int course);
 void clearCrowdTextures();
-t3Vector scaled(const t3Vector& v, float scale);
 void func_001C72E8(cGame* game);
 void freeCourse(cObjUnknown346488* obj, int arg);
 
@@ -62,7 +64,8 @@ public:
     virtual void unknownSlot1() {}
     virtual int unknownSlot2() { return 1; }
     virtual int unknownSlot3() { return 1; }
-    virtual void func_00182060() {}
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow() {}
     virtual void unknownSlot5() {}
     virtual void unknownSlot6() {}
 };
@@ -78,7 +81,7 @@ public:
 };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", __5cGame);
+INCLUDE_ASM("main/game", __5cGame);
 #ifdef SKIP_ASM
 cGame::cGame()
 {
@@ -87,7 +90,7 @@ cGame::cGame()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", Init__5cGame);
+INCLUDE_ASM("main/game", Init__5cGame);
 #ifdef SKIP_ASM
 // The blocks of the fixed-size allocator for the game's memory.
 static const tBlockPoolDesc blockPools[12] = {
@@ -221,7 +224,7 @@ void cGame::Init()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_5cGame);
+INCLUDE_ASM("main/game", _$_5cGame);
 #ifdef SKIP_ASM
 cGame::~cGame()
 {
@@ -275,7 +278,7 @@ cGame::~cGame()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", isPaused__5cGame);
+INCLUDE_ASM("main/game", isPaused__5cGame);
 #ifdef SKIP_ASM
 bool cGame::isPaused()
 {
@@ -287,7 +290,7 @@ bool cGame::isPaused()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F0F8__5cGame);
+INCLUDE_ASM("main/game", func_0017F0F8__5cGame);
 #ifdef SKIP_ASM
 bool cGame::func_0017F0F8()
 {
@@ -299,7 +302,7 @@ bool cGame::func_0017F0F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F158__FP5cGame);
+INCLUDE_ASM("main/game", func_0017F158__FP5cGame);
 #ifdef SKIP_ASM
 int func_0017F158(cGame* game)
 {
@@ -307,7 +310,7 @@ int func_0017F158(cGame* game)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F168__5cGamei);
+INCLUDE_ASM("main/game", func_0017F168__5cGamei);
 #ifdef SKIP_ASM
 void cGame::func_0017F168(int value)
 {
@@ -318,7 +321,7 @@ void cGame::func_0017F168(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F190__5cGame);
+INCLUDE_ASM("main/game", func_0017F190__5cGame);
 #ifdef SKIP_ASM
 bool cGame::func_0017F190()
 {
@@ -326,7 +329,7 @@ bool cGame::func_0017F190()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__5cGameb);
+INCLUDE_ASM("main/game", func_0017F1A0__5cGameb);
 #ifdef SKIP_ASM
 void cGame::func_0017F1A0(bool value)
 {
@@ -339,7 +342,7 @@ void cGame::func_0017F1A0(bool value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1F0__5cGamei);
+INCLUDE_ASM("main/game", func_0017F1F0__5cGamei);
 #ifdef SKIP_ASM
 bool cGame::func_0017F1F0(int id)
 {
@@ -366,7 +369,7 @@ bool cGame::func_0017F1F0(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", restartCameras__5cGame);
+INCLUDE_ASM("main/game", restartCameras__5cGame);
 #ifdef SKIP_ASM
 void cGame::restartCameras()
 {
@@ -381,7 +384,7 @@ void cGame::restartCameras()
 // length). Written in place it changes the stack layout: 781 of the 808 instructions then differ.
 static inline t3Vector projectedOnto(const t3Vector& v, const t3Vector& onto)
 {
-    return scaled(onto, v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
+    return (v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z) * onto;
 }
 
 // SSX 3's t4Matrix constructor: the arguments fill the matrix a column at a time.
@@ -408,7 +411,7 @@ static inline void setMatrix(t4Matrix& m, float m00, float m10, float m20, float
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", updateViews__5cGame);
+INCLUDE_ASM("main/game", updateViews__5cGame);
 #ifdef SKIP_ASM
 // Fills in what each view draws with from its camera's shot: the place, the matrix into the camera's space and the
 // field of view.
@@ -449,7 +452,7 @@ void cGame::updateViews()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", createViews__5cGame);
+INCLUDE_ASM("main/game", createViews__5cGame);
 #ifdef SKIP_ASM
 void cGame::createViews()
 {
@@ -496,7 +499,7 @@ void cGame::createViews()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", deleteViews__5cGame);
+INCLUDE_ASM("main/game", deleteViews__5cGame);
 #ifdef SKIP_ASM
 void cGame::deleteViews()
 {
@@ -507,7 +510,7 @@ void cGame::deleteViews()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", divideScreen__FP5cGame);
+INCLUDE_ASM("main/game", divideScreen__FP5cGame);
 #ifdef SKIP_ASM
 // Divides the screen between the views.
 void divideScreen(cGame* game)
@@ -531,7 +534,7 @@ void divideScreen(cGame* game)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", resetViews__5cGame);
+INCLUDE_ASM("main/game", resetViews__5cGame);
 #ifdef SKIP_ASM
 void cGame::resetViews()
 {
@@ -554,7 +557,7 @@ void cGame::resetViews()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", getLeader__5cGame);
+INCLUDE_ASM("main/game", getLeader__5cGame);
 #ifdef SKIP_ASM
 int cGame::getLeader()
 {
@@ -582,7 +585,7 @@ int cGame::getLeader()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", showLeaderFirst__5cGame);
+INCLUDE_ASM("main/game", showLeaderFirst__5cGame);
 #ifdef SKIP_ASM
 void cGame::showLeaderFirst()
 {
@@ -599,7 +602,7 @@ void cGame::showLeaderFirst()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", restart__5cGame);
+INCLUDE_ASM("main/game", restart__5cGame);
 #ifdef SKIP_ASM
 void cGame::restart()
 {
@@ -625,7 +628,7 @@ void cGame::restart()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP5cGame);
+INCLUDE_ASM("main/game", func_00180B58__FP5cGame);
 #ifdef SKIP_ASM
 // 98.1%, see doc/problematic_functions.md
 void func_00180B58(cGame* game)
@@ -650,7 +653,7 @@ void func_00180B58(cGame* game)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180C70__5cGame);
+INCLUDE_ASM("main/game", func_00180C70__5cGame);
 #ifdef SKIP_ASM
 void cGame::func_00180C70()
 {
@@ -666,9 +669,9 @@ void cGame::func_00180C70()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182068__5cGame);
+INCLUDE_ASM("main/game", gainFocus__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00182068()
+void cGame::gainFocus()
 {
     cAppMan::TheAppMan->Unknown724->SetScreenClearColour(Unknown5C);
     cAppMan::TheAppMan->Unknown724->func_001E1090();
@@ -685,7 +688,7 @@ void cGame::func_00182068()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot2__5cGame);
+INCLUDE_ASM("main/game", unknownSlot2__5cGame);
 #ifdef SKIP_ASM
 int cGame::unknownSlot2()
 {
@@ -694,7 +697,7 @@ int cGame::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot5__5cGame);
+INCLUDE_ASM("main/game", unknownSlot5__5cGame);
 #ifdef SKIP_ASM
 void cGame::unknownSlot5()
 {
@@ -737,7 +740,7 @@ void cGame::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__5cGame);
+INCLUDE_ASM("main/game", unknownSlot6__5cGame);
 #ifdef SKIP_ASM
 int cGame::unknownSlot6()
 {
@@ -770,7 +773,7 @@ int cGame::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", getCamera__Fi);
+INCLUDE_ASM("main/game", getCamera__Fi);
 #ifdef SKIP_ASM
 cBxCamera* getCamera(int id)
 {
@@ -782,7 +785,7 @@ cBxCamera* getCamera(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", getRider__5cGamei);
+INCLUDE_ASM("main/game", getRider__5cGamei);
 #ifdef SKIP_ASM
 cBoarder* cGame::getRider(int index)
 {
@@ -790,7 +793,7 @@ cBoarder* cGame::getRider(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", updateBuckets__5cGame);
+INCLUDE_ASM("main/game", updateBuckets__5cGame);
 #ifdef SKIP_ASM
 void cGame::updateBuckets()
 {
@@ -810,7 +813,7 @@ void cGame::updateBuckets()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", canPause__5cGame);
+INCLUDE_ASM("main/game", canPause__5cGame);
 #ifdef SKIP_ASM
 bool cGame::canPause()
 {
@@ -834,7 +837,7 @@ bool cGame::canPause()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", update__5cGame);
+INCLUDE_ASM("main/game", update__5cGame);
 #ifdef SKIP_ASM
 // 98.9%, see doc/problematic_functions.md
 void cGame::update()
@@ -879,7 +882,7 @@ void cGame::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", updateCameras__5cGame);
+INCLUDE_ASM("main/game", updateCameras__5cGame);
 #ifdef SKIP_ASM
 void cGame::updateCameras()
 {
@@ -889,7 +892,7 @@ void cGame::updateCameras()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001818C0__Fv);
+INCLUDE_ASM("main/game", func_001818C0__Fv);
 #ifdef SKIP_ASM
 void func_001818C0()
 {
@@ -898,45 +901,373 @@ void func_001818C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$__5cGame);
+INCLUDE_ASM("main/game", _GLOBAL_$I$__5cGame);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__16cVideoLoadModule);
+INCLUDE_ASM("main/game", unknownSlot6__16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot5__16cVideoLoadModule);
+INCLUDE_ASM("main/game", unknownSlot5__16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182060__16cVideoLoadModule);
+INCLUDE_ASM("main/game", onShow__16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot3__16cVideoLoadModule);
+INCLUDE_ASM("main/game", unknownSlot3__16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot2__16cVideoLoadModule);
+INCLUDE_ASM("main/game", unknownSlot2__16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot1__16cVideoLoadModule);
+INCLUDE_ASM("main/game", unknownSlot1__16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_16cVideoLoadModule);
+INCLUDE_ASM("main/game", _$_16cVideoLoadModule);
 
-INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$16cVideoLoadModule);
+INCLUDE_RODATA("main/game", _vt$16cVideoLoadModule);
 
-INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$5cGame);
+INCLUDE_RODATA("main/game", _vt$5cGame);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf16cVideoLoadModule);
+INCLUDE_ASM("main/game", __tf16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", setColour__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/game", setColour__14cUnknown337FE8RC4tRGB);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A58__Fv);
+INCLUDE_ASM("main/game", func_00181A58__Fv);
 #ifdef SKIP_ASM
 void func_00181A58()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A60__Fv);
+INCLUDE_ASM("main/game", func_00181A60__Fv);
 #ifdef SKIP_ASM
 void func_00181A60()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf21cReplayEndRaceHandler);
+INCLUDE_ASM("main/game", __tf21cReplayEndRaceHandler);
+
+void func_00181AB8()
+{
+}
+
+void func_00181AC0()
+{
+}
+
+void func_00181AC8()
+{
+}
+
+INCLUDE_ASM("main/game", func_00181AD0);
+
+void func_00181B20()
+{
+}
+
+INCLUDE_ASM("main/game", func_00181B28);
+
+INCLUDE_ASM("main/game", getCamControl__5cGame);
+#ifdef SKIP_ASM
+cCamControl* cGame::getCamControl()
+{
+    return CamControl;
+}
+#endif
+
+INCLUDE_ASM("main/game", getViewMatrix__5cGamei);
+#ifdef SKIP_ASM
+t4Matrix* cGame::getViewMatrix(int index)
+{
+    return &func_00181D40(index)->View.Matrix;
+}
+#endif
+
+INCLUDE_ASM("main/game", toView__5cGameRC8t3Vectori);
+#ifdef SKIP_ASM
+// A point through the view's matrix.
+t3Vector cGame::toView(const t3Vector& point, int index)
+{
+    t4Vector result = func_00181D40(index)->View.Matrix * t4Vector(point, 1.0f);
+    return reinterpret_cast<t3Vector&>(result);
+}
+#endif
+
+INCLUDE_ASM("main/game", getViewMatrix__5cGame);
+#ifdef SKIP_ASM
+t4Matrix* cGame::getViewMatrix()
+{
+    return &func_00181D28()->View.Matrix;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181C20__5cGamei);
+#ifdef SKIP_ASM
+t4Matrix* cGame::func_00181C20(int index)
+{
+    return &func_00181D40(index)->View.Matrix;
+}
+#endif
+
+INCLUDE_ASM("main/game", getViewCamera__5cGame);
+#ifdef SKIP_ASM
+cBxCamera* cGame::getViewCamera()
+{
+    return func_00181D28()->Unknown10;
+}
+#endif
+
+INCLUDE_ASM("main/game", getViewCamera__5cGamei);
+#ifdef SKIP_ASM
+cBxCamera* cGame::getViewCamera(int index)
+{
+    return func_00181D40(index)->Unknown10;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181C58__5cGame);
+#ifdef SKIP_ASM
+float cGame::func_00181C58()
+{
+    return func_00181D28()->View.Unknown50;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181C70__5cGamei);
+#ifdef SKIP_ASM
+float cGame::func_00181C70(int index)
+{
+    return func_00181D40(index)->View.Unknown50;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181C80__5cGamef);
+#ifdef SKIP_ASM
+void cGame::func_00181C80(float value)
+{
+    func_00181D28()->View.Unknown58 = value;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181C98__5cGame);
+#ifdef SKIP_ASM
+float cGame::func_00181C98()
+{
+    return func_00181D28()->View.Unknown58;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181CB0__5cGame);
+#ifdef SKIP_ASM
+float cGame::func_00181CB0()
+{
+    return func_00181D28()->View.Unknown54;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181CC8__5cGame);
+#ifdef SKIP_ASM
+cAIUnknownView* cGame::func_00181CC8()
+{
+    return &func_00181D28()->View;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181CE0__5cGamei);
+#ifdef SKIP_ASM
+cAIUnknownView* cGame::func_00181CE0(int index)
+{
+    return &func_00181D40(index)->View;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181CF0__5cGameb);
+#ifdef SKIP_ASM
+void cGame::func_00181CF0(bool value)
+{
+    Unknown29C = value;
+}
+#endif
+
+INCLUDE_ASM("main/game", getCurrentRenderViewNum__5cGame);
+#ifdef SKIP_ASM
+int cGame::getCurrentRenderViewNum()
+{
+    return CurrentView;
+}
+#endif
+
+INCLUDE_ASM("main/game", getViewRider__5cGamei);
+#ifdef SKIP_ASM
+cBoarder* cGame::getViewRider(int index)
+{
+    return func_00181D40(index)->Unknown14;
+}
+#endif
+
+INCLUDE_ASM("main/game", getViewRider__5cGame);
+#ifdef SKIP_ASM
+cBoarder* cGame::getViewRider()
+{
+    return func_00181D28()->Unknown14;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181D28__5cGame);
+
+INCLUDE_ASM("main/game", func_00181D40__5cGamei);
+
+INCLUDE_ASM("main/game", restoreViews__FP5cGame);
+#ifdef SKIP_ASM
+void restoreViews(cGame* game)
+{
+    game->Unknown298 = game->Unknown294;
+    divideScreen(game);
+}
+#endif
+
+INCLUDE_ASM("main/game", useOneView__5cGame);
+#ifdef SKIP_ASM
+void cGame::useOneView()
+{
+    Unknown298 = 1;
+    divideScreen(this);
+}
+#endif
+
+INCLUDE_ASM("main/game", getUsualNumViews__5cGame);
+#ifdef SKIP_ASM
+int cGame::getUsualNumViews()
+{
+    return Unknown294;
+}
+#endif
+
+INCLUDE_ASM("main/game", getNumGameView__5cGame);
+#ifdef SKIP_ASM
+int cGame::getNumGameView()
+{
+    return Unknown298;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181D80__5cGame);
+#ifdef SKIP_ASM
+cFont* cGame::func_00181D80()
+{
+    return cAppMan::TheAppMan->Unknown60;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181D90__5cGame);
+#ifdef SKIP_ASM
+cFont* cGame::func_00181D90()
+{
+    return cAppMan::TheAppMan->Unknown5C;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DA0__5cGame);
+#ifdef SKIP_ASM
+void cGame::func_00181DA0()
+{
+    Unknown4C = 0;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DA8__5cGame);
+#ifdef SKIP_ASM
+void cGame::func_00181DA8()
+{
+    Unknown4C = 1;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DB8__5cGame);
+#ifdef SKIP_ASM
+int cGame::func_00181DB8()
+{
+    return Unknown68;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DC0__5cGame);
+#ifdef SKIP_ASM
+float cGame::func_00181DC0()
+{
+    return Unknown78;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DC8__5cGame);
+#ifdef SKIP_ASM
+int cGame::func_00181DC8()
+{
+    return Unknown74;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DD0__5cGameb);
+#ifdef SKIP_ASM
+void cGame::func_00181DD0(bool value)
+{
+    Unknown48 = value;
+}
+#endif
+
+INCLUDE_ASM("main/game", func_00181DD8__5cGame);
+#ifdef SKIP_ASM
+int cGame::func_00181DD8()
+{
+    return Unknown10;
+}
+#endif
+
+INCLUDE_ASM("main/game", unknownSlot3__5cGame);
+#ifdef SKIP_ASM
+int cGame::unknownSlot3()
+{
+    return Unknown0C;
+}
+#endif
+
+INCLUDE_ASM("main/game", __tf5cGame);
+
+INCLUDE_ASM("main/game", _$_11cLoadModule);
+
+INCLUDE_RODATA("main/game", D_00386EF0);
+
+INCLUDE_ASM("main/game", __tf11cLoadModule);
+
+INCLUDE_ASM("main/game", _$_11cGameModule);
+
+INCLUDE_ASM("main/game", __tf11cGameModule);
+
+INCLUDE_ASM("main/game", func_00181F18);
+
+INCLUDE_ASM("main/game", func_00181F50);
+
+INCLUDE_ASM("main/game", func_00181F80);
+
+INCLUDE_ASM("main/game", func_00181FB0);
+
+INCLUDE_RODATA("main/game", D_00386F40);
+
+INCLUDE_RODATA("main/game", D_00386F80);
+
+INCLUDE_ASM("main/game", __tf10cGameState);
+
+INCLUDE_ASM("main/game", setColour__14cUnknown337FE8fff);
+#ifdef SKIP_ASM
+// Sets the colour, with an alpha of 1.
+void cUnknown337FE8::setColour(float r, float g, float b)
+{
+    Colour.A = 1.0f;
+    Colour.R = r;
+    Colour.G = g;
+    Colour.B = b;
+}
+#endif
+
+INCLUDE_ASM("main/game", onShow__11cLoadModule);
+
+INCLUDE_ASM("main/game", gainFocus__11cGameModule);
+
+INCLUDE_ASM("main/game", func_00182070);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

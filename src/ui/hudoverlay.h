@@ -16,7 +16,11 @@ struct tHUDEntry {
 // A colour of the scores and the points it starts at. Descriptive names.
 struct tScoreColour {
     /* 0x00 */ float Points;
-    /* 0x04 */ tARGB Colour;
+    // The channels, alpha first. Not a tARGB: that has a constructor, and retail stores the values in .data.
+    /* 0x04 */ float A;
+    /* 0x08 */ float R;
+    /* 0x0C */ float G;
+    /* 0x10 */ float B;
 };
 // Descriptive name: The colour of a score, by the points it reaches (6 entries).
 extern tScoreColour kScoreColours[6];

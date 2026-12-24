@@ -365,7 +365,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_00235FC8`, `tu_00236530`, `tu_00236758` | `intersect/riderspheretree` | `cBoarderSphereTree`'s methods are SSX 3 `cRiderSphereTree`'s in `intersect/riderspheretree.cpp`; no static initialiser or `operator delete` copy between them |
 | `tu_00239960` and the front of `tu_0023B520` (to 0x23BB70) | `intersect/tree` | RTTI `SphereTree` methods in the order of SSX 3 `intersect/tree.cpp`; the static initialiser 0x23BAB0 builds `gSphTreeAlignAxis`, which `SphereTree`'s constructor uses |
 | `tu_0023B520` from 0x23BB70 | `bx/asyncbigfile` (descriptive) | `cAsyncBigFile` (RTTI) and `cMemoryBigFile`, with the archive class its callers open; `operator delete` copies at the end |
-| `tu_00168720` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `tAIUnknownTable`), jump tables 0x37EB30 and data 0x335258 |
+| `tu_00168360` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `tAIUnknownTable`), jump tables 0x37EB30 and data 0x335258 |
 | `tu_00222998` | `sound/monitor` | `cMonitorInstance`, `MONITOR_Callback`, the `cMonitor` constructor, then the rest of `cMonitor`, the order of SSX 3 `sound/monitor.cpp` |
 | `tu_00225A90` | `sound/musicsys` | more `cMusicSys` methods; the file's one static initialiser, `__tf9cMusicSys` and `operator delete` copies are only at its end |
 
@@ -430,7 +430,7 @@ of its own, with no function but the initialiser.
 | `tu_0016E870` | `CamDirector`'s file has its initialiser 0x16E6F0, then only copies (0x16E770-0x16E870) | the `tCamData` file has its own (0x1703C0) |
 | `tu_001790B8`, `tu_00179138` | follows `camera/camcontrol`'s initialiser 0x178E40 and copies (to 0x1790B0), or another of these | another initialiser follows at once |
 | `tu_001791B8` | follows an initialiser | `cInput`'s code follows, and an initialiser comes before a file's copies, not before its functions |
-| `tu_00235F48` | `tu_00235D58` has its initialiser 0x235DC8, then copies | `intersect/riderspheretree`'s functions follow |
+| `tu_00235F48` | `tu_002307F0` has its initialiser 0x235DC8, then copies | `intersect/riderspheretree`'s functions follow |
 | `tu_0022A3C8` | `sound/streamsys` ends with `__tf10cStreamSys` and copies, which would come after an initialiser of its own | `sound/icepick/worldsound` has its own (0x22B240) |
 | `tu_0010AFE8` | `cGroundMotion`'s file has its initialiser 0x10AF18, then a `vector * float` copy | the `cRailSlideMotion` file has its own (0x10C0A0) |
 
@@ -447,6 +447,7 @@ addends and the alignment nop). Counting them needs a tool that pairs a unit's o
 | Old unit or range | New file | Evidence |
 |---|---|---|
 | `_Unknown/tu_0018E850` | `replay/replay` | both hold `cReplay`, and nothing ends a file at 0x18F020. `cReplay`'s constructor, destructor and `reset` (0x18E850-0x18F020) use `cUnknown195440::clear`, `func_001956C8` and the destructors of `cUnknown193A78` and `cReplayFrame`. A file of their own would have its copies of these inline functions at its end; retail has one set, after `replay/replay`'s static initialiser (0x195690-0x195730). Compiled as one file, they come out there in retail's order. The static initialiser is now named after the file's first function (`_GLOBAL_$I$__7cReplayiii`) |
+| `_Unknown/tu_002356A0`, `_Unknown/tu_00235D58` | `_Unknown/tu_002307F0` | one file, 0x2307F0-0x235F48. **.rodata**: `ShouldSay` (0x235D58) alone reads the table 0x3A3528, `SayNextRace` (0x231FF8) alone reads the points at 0x3A38E8; both stand together behind the type-name list that ends with `17cSpinControlState` (0x3A3510). GCC writes only a file's own unexported tables there: compiled as one file with both tables `static`, they come out at the same distances (0x18 behind the last name, then 0x3C0). `tu_002356A0`'s code lies between the two functions. **Copies**: retail's one set of `~cCircBuffer`, `operator delete[]` and `operator delete` (0x235E70-0x235F48) is behind `ShouldSay`, which uses none of them; `StoreNarratorHandle` and `PurgeScriptSpeech` in the other two units do. The joined file writes the three there in retail's order. **Initialiser**: one for all (0x235DC8), now named after the file's first function. The .rodata from 0x3A38F8 on starts another list with the same names, so it is not this file's; its owner isn't proved |
 
 ### Split pass check: `object/railmannode` stays one unit (2026-12-19)
 
