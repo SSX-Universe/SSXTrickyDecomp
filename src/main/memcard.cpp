@@ -909,7 +909,7 @@ INCLUDE_ASM("main/memcard", UpdateFormatFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateFormatFailed()
 {
-    if (getInput() & 0x880) {
+    if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         SetState(kMCOverlay_CheckCardsWait);
     }
@@ -924,7 +924,7 @@ void cMCOverlayManager::UpdateSaveFailed()
         gSaveFailedPressed = 0;
         mpMemCard->CleanUp();
         SetState(kMCOverlay_ReadingCard);
-    } else if (getInput() & 0x880) {
+    } else if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gSaveFailedPressed = 1;
     }
@@ -940,7 +940,7 @@ void cMCOverlayManager::UpdateSaveTooBig()
         mpMemCard->CleanUp();
         SetState(kMCOverlay_Save);
     }
-    if (getInput() & 0x880) {
+    if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gSaveTooBigPressed = 1;
     }
@@ -1180,7 +1180,7 @@ void cMCOverlayManager::UpdateLoadFailed()
         gLoadFailedPressed = 0;
         mpMemCard->CleanUp();
         SetState(kMCOverlay_ReadingCard);
-    } else if (getInput() & 0x880) {
+    } else if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gLoadFailedPressed = 1;
     }
@@ -1393,7 +1393,7 @@ void cMCOverlayManager::UpdateDeleteFailed()
     if (!mpMemCard->IsBusy() && gDeleteFailedPressed) {
         gDeleteFailedPressed = 0;
         SetState(kMCOverlay_ReadingCard);
-    } else if (getInput() & 0x880) {
+    } else if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         gDeleteFailedPressed = 1;
     }
@@ -1427,7 +1427,7 @@ INCLUDE_ASM("main/memcard", UpdateDeleteDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateDeleteDone()
 {
-    if (getInput() & 0x880) {
+    if (getInput() & (PAD_X | PAD_START)) {
         onAccept();
         SetState(kMCOverlay_ReadingCard);
     }
