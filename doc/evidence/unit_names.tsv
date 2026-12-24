@@ -23,7 +23,7 @@ _Unknown/tu_00169E38	main/riderstats	descriptive	sets up the riders and their st
 _Unknown/tu_0016D990	camera/camanimation	descriptive	CamAnimation
 _Unknown/tu_0016DD68	camera/camcamera	descriptive	CamCamera
 _Unknown/tu_0016DF80	camera/camfile	descriptive	finds the records of the camera files
-_Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads a camera file
+_Unknown/tu_0016E4C0	camera/offlineobject	descriptive	reads a camera file and finds cOfflineObject's records in it; joined
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
@@ -145,3 +145,11 @@ _Unknown/tu_00108378	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with
 _Unknown/tu_00200390	main/gamerender	real	SSX 3 main/gamerender; renderModels, there a method of cGame; joined
 _Unknown/tu_002086D8	sound/asyncsys	real	SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined
 _Unknown/tu_001C7290	object/objnodes	descriptive	the draw function of the game, with the nodes for terrain, models and sky; joined
+_Unknown/tu_00115100	ai/aistate	real	SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined
+_Unknown/tu_00115A30	ai/aistate	real	SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined
+_Unknown/tu_00126948	ai/boardercontrol	descriptive	cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined
+_Unknown/tu_00126FC0	ai/boardercontrol	descriptive	cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined
+_Unknown/tu_00127298	ai/boardercontrol	descriptive	cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined
+_Unknown/unk_0010AFE0	ai/motion/staticmotion	real	SSX 3 ai/motion/staticmotion, between groundmotion and railslidemotion as here; cStaticMotion
+_Unknown/tu_0010AFE8	ai/motion/motionempty	descriptive	a file behind ai/motion/staticmotion without code: only the static initialiser of a header's colours is left; perhaps part of ai/motion/staticmotion
+_Unknown/tu_0016E870	camera/camempty4	descriptive	as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own

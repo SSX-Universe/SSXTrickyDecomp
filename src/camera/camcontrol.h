@@ -26,10 +26,6 @@ public:
     static int getReplayCameraRider() { return D_00337770; }
 };
 
-// The camera data files cCamControl loads (the three globals D_00336688/90/98 each hold a loaded file).
-extern void* D_00336688;
-extern void* D_00336690;
-extern void* D_00336698;
 // The four values and the rider of the replay camera (unnamed): read them, set them, and step one of them.
 // Descriptive name: goes on to the next mode of the replay camera.
 void nextReplayCamera(int); // the argument is not read; both calls (in func_001EB6D0) pass 1
