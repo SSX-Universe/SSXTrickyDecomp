@@ -81,7 +81,7 @@ INCLUDE_ASM("world/coursedata", clear__15cPatchGroupList);
 #ifdef SKIP_ASM
 void cPatchGroupList::clear()
 {
-    for (int i = 0; i < 0xA2; i++) {
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW; i++) {
         Groups[i] = 0;
     }
     Count = 0;
@@ -390,10 +390,10 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     // Descriptive name: What an instance has when the course has no script file.
     static tInstanceScripts gDefaultInstanceScripts;
     MEM_fill(&gDefaultInstanceScripts, 0, sizeof(tInstanceScripts));
-    gDefaultInstanceScripts.Unknown00 = 1000.0f;
-    gDefaultInstanceScripts.Unknown04 = 0.5f;
+    gDefaultInstanceScripts.Mass = 1000.0f;
+    gDefaultInstanceScripts.Elasticity = 0.5f;
     gDefaultInstanceScripts.Index = -1;
-    gDefaultInstanceScripts.Unknown12 = -1;
+    gDefaultInstanceScripts.ModelIndex = -1;
     gDefaultInstanceScripts.Flags |= 1;
     gDefaultInstanceScripts.Flags &= 0xFFFFFFFB;
     gDefaultInstanceScripts.Flags |= 2;
@@ -604,7 +604,7 @@ void activateGroup(cCourseRefMan* man, void* object)
                         inst->m_pActiveNode->func_0013B7C0();
                     }
                 } else {
-                    int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, 0);
+                    int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, kInstanceScript_OnFocus);
                     if (script != -1) {
                         cScriptNode::startScript(script, inst);
                     }
@@ -659,7 +659,7 @@ void deactivateGroup(cCourseRefMan* man, void* object)
                 if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                     continue;
                 }
-                int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, 2);
+                int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, kInstanceScript_OnLoseFocus);
                 if (script != -1) {
                     cScriptNode::startScript(script, inst);
                 } else if (inst->m_pActiveNode) {
@@ -725,7 +725,7 @@ void clipGroups(cCourseData* obj, const cRenderView* view, float value)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tPS2TGroup* group;
-    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW && (group = obj->GroupsInView.getGroup(i)) != 0; i++) {
         t4Vector min;
         t4Vector max;
         min = t4Vector(group->BBoxMin[0], group->BBoxMin[1], group->BBoxMin[2], 1.0f);
@@ -911,7 +911,7 @@ INCLUDE_ASM("world/coursedata", getSphereTreeInfo__11cCourseDataPC15tInstanceRec
 #ifdef SKIP_ASM
 tSphereTreeList* cCourseData::getSphereTreeInfo(const tInstanceRecord* inst)
 {
-    return &SphereTrees[inst->UnknownEC->Unknown12];
+    return &SphereTrees[inst->UnknownEC->ModelIndex];
 }
 #endif
 
@@ -989,12 +989,12 @@ INCLUDE_ASM("world/coursedata", addGroup__11cCourseDataP10tPS2TGroup);
 // Inline, and defined after their callers: the compiler writes them behind the static initialiser, the last one first.
 inline void cCourseData::addGroup(tPS2TGroup* group)
 {
-    Unknown3C.addGroup(group);
+    GroupsInView.addGroup(group);
 }
 
 inline void cCourseData::clearGroups()
 {
-    Unknown3C.clear();
+    GroupsInView.clear();
 }
 #endif
 

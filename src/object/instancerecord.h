@@ -38,8 +38,7 @@ struct tModelMesh {
     };
 };
 
-// A model (the SSX 3 decomp's tModelRecord has a resource ID, then the mesh count, then the mesh table). The models follow each
-// other, each starting with its length. The names without an m are the resolver's debug strings.
+// A model. The models follow each other, each starting with its length. The names without an m are the resolver's debug strings.
 struct tModelRecord {
     /* 0x00 */ int Length;
     /* 0x04 */ int m_iNumMeshes;
@@ -60,19 +59,26 @@ struct tModelRecord {
     /* 0x30 */ int NumStripVerts;
 };
 
-// Descriptive names: bits of tInstanceRecord::m_iFlags. The low half is the state while the course is played.
+// Descriptive names: bits of tInstanceRecord::m_iFlags. The low half is the state while the course is
+// played, the high half the one it starts with.
 enum tInstanceFlags {
-    INST_CAN_BE_HIT = 0x20, // the intersection tests skip an instance without it
-    INST_SOLID = 0x80,      // it pushes back a rider who hits it
+    INST_VISIBLE = 0x1,
+    INST_DRAWN_BY_COURSE = 0x2, // drawn with the other models of its group
+    INST_DRAWN_BY_NODE = 0x4,   // drawn by the node that drives it
+    INST_CAN_BE_HIT = 0x20,     // the intersection tests skip an instance without it
+    INST_HIT_BY_NODE = 0x40,    // set in place of it when the node looks for the hits; never read
+    INST_SOLID = 0x80,          // it pushes back a rider who hits it
+    INST_GROUP_ACTIVE = 0x100,  // its group is near a rider
+    INST_STOPPED = 0x800,       // its emitters give nothing, and its spline path ends
+    INST_START_FLAGS = 0xFFFF0000, // the high half
 };
 
-// A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
-// larger and laid out differently).
+// An object of the course.
 struct tInstanceRecord {
     /* 0x00 */ t4Matrix m_fmTransform;
     /* 0x40 */ t4Matrix Unknown40; // passed to the graphics manager as the model's animation matrices
     /* 0x80 */ char Unknown80[0x40];
-    // An ID or offset in the file, a pointer once the course is resolved (a union in SSX 3 too: m_ModelID, m_pModel).
+    // An ID or offset in the file, a pointer once the course is resolved.
     union {
         /* 0xC0 */ int m_iModel;
         /* 0xC0 */ tModelRecord* m_Model;

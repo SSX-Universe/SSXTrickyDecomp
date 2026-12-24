@@ -21,7 +21,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
-// The STL's: throw() gives retail's null test.
+// The STL's construct. The match needs the throw().
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
 // Descriptive names, for the next two: the replay keeps the sphere tree as its place in the course's table.
@@ -54,16 +54,16 @@ inline void cScriptNodeState::read(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, cBoarder* rider,
+cScriptNode::cScriptNode(const int bucket, const int script, void* instance, cBoarder* rider,
                          const tCollideInfo* start, const tIntersectInfo* end)
     : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
-    Instance = static_cast<tInstanceRecord*>(unknown);
+    Instance = static_cast<tInstanceRecord*>(instance);
     Script = getWScriptScript(&gCourseData, script);
-    Unknown3C = 0;
-    Unknown40 = 0.0f;
-    Unknown38 = 0;
+    CommandOffset = 0;
+    Delay = 0.0f;
+    CommandIndex = 0;
     runCommands();
 }
 #endif
@@ -76,30 +76,30 @@ cScriptNode::cScriptNode(const int bucket, const char* name, cBoarder* rider, co
 {
     setRider(rider, start, end);
     Script = getNamedScript(&gCourseData, findNamedScript(&gCourseData, name));
-    Unknown3C = 0;
-    Unknown40 = 0.0f;
-    Unknown38 = 0;
+    CommandOffset = 0;
+    Delay = 0.0f;
+    CommandIndex = 0;
     runCommands();
 }
 #endif
 
 INCLUDE_ASM("object/scriptnode", setRider__11cScriptNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-// Keeps the rider and copies of the poses the script starts from and ends at; a missing pose is cleared.
+// Keeps the rider and a copy of the hit that started the script; a missing part is cleared.
 void cScriptNode::setRider(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     Rider = rider;
-    Flag0D0 = 0;
-    Flag0D4 = 0;
+    HasStart = 0;
+    HasEnd = 0;
     if (start) {
         MEM_copy(&Start, start, sizeof(Start));
-        Flag0D0 = 1;
+        HasStart = 1;
     } else {
         MEM_fill(&Start, 0, sizeof(Start));
     }
     if (end) {
         MEM_copy(&End, end, sizeof(End));
-        Flag0D4 = 1;
+        HasEnd = 1;
     } else {
         MEM_fill(&End, 0, sizeof(End));
     }
@@ -161,9 +161,9 @@ cScriptNode::cScriptNode(const int bucket, const int script, cBoarder* rider, co
     setRider(rider, start, end);
     Instance = 0;
     Script = getNamedScript(&gCourseData, script);
-    Unknown3C = 0;
-    Unknown40 = 0.0f;
-    Unknown38 = 0;
+    CommandOffset = 0;
+    Delay = 0.0f;
+    CommandIndex = 0;
     runCommands();
 }
 #endif
@@ -189,7 +189,7 @@ INCLUDE_ASM("object/scriptnode", onInstanceCollide__FP15tInstanceRecordP8cBoarde
 void onInstanceCollide(tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
     if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->func_0013B7D0()) {
-        int script = getWScriptHeaderId(&gCourseData, inst, 1);
+        int script = getWScriptHeaderId(&gCourseData, inst, kInstanceScript_OnCollide);
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(3, script, inst, rider, start, end);
         }
@@ -204,32 +204,32 @@ INCLUDE_ASM("object/scriptnode", runCommands__11cScriptNode);
 // Counts the delay down, then runs the script's commands until one has to wait or the script ends; then deletes the node.
 void cScriptNode::runCommands()
 {
-    if (Unknown40 > 0.0f) {
-        Unknown40 = Unknown40 - 1.0f / 60.0f;
-        if (Unknown40 >= 0.0f) {
+    if (Delay > 0.0f) {
+        Delay -= 1.0f / 60.0f;
+        if (Delay >= 0.0f) {
             return;
         }
-        Unknown40 = 0.0f;
+        Delay = 0.0f;
     }
-    if (Script == 0 || !(Unknown38 < Script->NumCommands)) {
+    if (Script == 0 || !(CommandIndex < Script->NumCommands)) {
         delete this;
         return;
     }
-    while (Unknown38 < Script->NumCommands) {
+    while (CommandIndex < Script->NumCommands) {
         int result = runCommand();
         if (result == 0) {
-            Unknown3C += reinterpret_cast<tScriptCommand*>(Script->Commands + Unknown3C)->Size;
-            Unknown38++;
+            CommandOffset += reinterpret_cast<tScriptCommand*>(Script->Commands + CommandOffset)->Size;
+            CommandIndex++;
             break;
         }
         if (result == -1) {
             delete this;
             return;
         }
-        Unknown3C += reinterpret_cast<tScriptCommand*>(Script->Commands + Unknown3C)->Size;
-        Unknown38++;
+        CommandOffset += reinterpret_cast<tScriptCommand*>(Script->Commands + CommandOffset)->Size;
+        CommandIndex++;
     }
-    if (Unknown38 < Script->NumCommands) {
+    if (CommandIndex < Script->NumCommands) {
         return;
     }
     delete this;
@@ -243,7 +243,7 @@ INCLUDE_ASM("object/scriptnode", runCommand__11cScriptNode);
 // Runs the current command. Returns 1 to go on with the next one, 0 to wait and -1 to end the script.
 int cScriptNode::runCommand()
 {
-    tScriptArgCommand* command = reinterpret_cast<tScriptArgCommand*>(Script->Commands + Unknown3C);
+    tScriptArgCommand* command = reinterpret_cast<tScriptArgCommand*>(Script->Commands + CommandOffset);
     switch (command->Type) {
     case kScript_MakeNode:
         makeNode(command);
@@ -287,7 +287,7 @@ int cScriptNode::runCommand()
         }
         break;
     case kScript_Wait:
-        Unknown40 = command->Args[0].Real;
+        Delay = command->Args[0].Real;
         return 0;
     case kScript_Check:
         switch (command->Args[0].Integer) {
@@ -335,8 +335,8 @@ int cScriptNode::runCommand()
     case kScript_RunScriptOnOther: {
         tInstanceRecord* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
-            const tCollideInfo* start = Flag0D0 ? &Start : 0;
-            const tIntersectInfo* end = Flag0D4 ? &End : 0;
+            const tCollideInfo* start = HasStart ? &Start : 0;
+            const tIntersectInfo* end = HasEnd ? &End : 0;
             new ("Script", 0x40000000) cScriptNode(3, command->Args[1].Integer, other, Rider, start, end);
         }
         break;
@@ -367,8 +367,8 @@ int cScriptNode::runCommand()
         break;
     case kScript_RunScript:
         if (command->Args[0].Integer >= 0) {
-            const tCollideInfo* start = Flag0D0 ? &Start : 0;
-            const tIntersectInfo* end = Flag0D4 ? &End : 0;
+            const tCollideInfo* start = HasStart ? &Start : 0;
+            const tIntersectInfo* end = HasEnd ? &End : 0;
             new ("Script", 0x40000000) cScriptNode(3, command->Args[0].Integer, Rider, start, end);
         }
         return 1;
@@ -404,7 +404,7 @@ INCLUDE_ASM("object/scriptnode", makeNode__11cScriptNodeP17tScriptArgCommand);
 void cScriptNode::makeNode(tScriptArgCommand* command)
 {
     cControllerNode* node = Instance->m_pActiveNode;
-    const tCollideInfo* start = Flag0D0 ? &Start : 0;
+    const tCollideInfo* start = HasStart ? &Start : 0;
     if (node) {
         if (node->ObjNodeType == ATYPE_DEAD) {
             return;
@@ -579,8 +579,7 @@ cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNod
 
 INCLUDE_ASM("object/scriptnode", writeToReplayFrame__11cScriptNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// Writes the state block, with the script and pose pointers made relative to their tables, then the rider's index,
-// the script's offset and whatever writeReplayInstance saves for the node.
+// Writes the state block, then the rider's index, the script's place in the table and the instance.
 void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxSortObjNode::writeToReplayFrame(data);

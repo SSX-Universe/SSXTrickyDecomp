@@ -8,11 +8,10 @@
 
 class cGame;
 
-// The object the terrain node draws through (unnamed; a global at 0x346488).
 class cRenderView;
-// Descriptive name: Renders the models of the world.
+// Descriptive name: draws the models of the world.
 void renderModels(cCourseData* obj);
-// Descriptive name: Renders the terrain patches.
+// Descriptive name: draws the terrain patches.
 void renderPatches(cCourseData* obj);
 // Descriptive name: lists the groups around the view.
 void listGroupsNear(cCourseData* obj, const cRenderView* view, int count);
@@ -23,11 +22,9 @@ class cModelNameList;
 
 struct tModelRecord;
 
-// The names of the sky boxes the course data can ask for.
-
 // The classes stand in the order that puts their destructors and type info in retail's order.
 
-// A world node for the terrain (RTTI name).
+// A world node for the terrain.
 class cTerrainObjNode : public cBxObjNode {
 public:
     cTerrainObjNode(int bucket) : cBxObjNode(bucket) {}
@@ -35,7 +32,7 @@ public:
     virtual void render();
 };
 
-// A world node for the course's models (RTTI name).
+// A world node for the course's models.
 class cModelsObjNode : public cBxObjNode {
 public:
     cModelsObjNode(int bucket) : cBxObjNode(bucket) {}
@@ -43,8 +40,7 @@ public:
     virtual void render();
 };
 
-// A world node that draws the sky box. The node header of cBxObjNode is 0xC bytes (vtable pointer at 8). Only what
-// decompiled code uses is declared.
+// The node that draws the sky box.
 class cSkyBoxObjNode : public cBxObjNode {
 public:
     cSkyBoxObjNode(int bucket);
@@ -54,7 +50,7 @@ public:
     /* 0x0C */ tModelRecord* Data;
 };
 
-// Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
-void func_001C72E8(cGame* game);
+// Descriptive name: draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
+void renderGame(cGame* game);
 
 #endif /* OBJECT_OBJNODES_H */

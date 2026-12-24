@@ -114,9 +114,8 @@ inline t3Vector t3vect::operator!() const
     return static_cast<const t3Vector&>(*this);
 }
 inline t4Vector& operator+=(t4Vector& a, const t4Vector& b);
-// a += b. Defined before the operator, so that GCC keeps a real call there, as retail's copies have (the first is 0x1108D0).
-// It stands before scaled, because its copies stand behind scaled's (0x1108A0, 0x14A008).
-inline void func_001108D0(t4Vector& a, const t4Vector& b) { a += b; }
+// Descriptive name: a += b. The match needs it here, before the operator and before scaled.
+inline void translate(t4Vector& a, const t4Vector& b) { a += b; }
 
 // Descriptive name: v times scale. Defined after the operator that uses it, as t4Vector's below, so GCC keeps real calls to it;
 // retail has a copy at the end of the files that call it (the first at 0x102F80).

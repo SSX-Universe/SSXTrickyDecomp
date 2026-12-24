@@ -62,7 +62,7 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
     InvBodyMOI = Unknown150.GetInvMomentOfInertia();
     InvBodyMOI *= 0.075f;
     tPose pose(Instance->m_fmTransform);
-    func_001108D0(pose.P, pose.Q.xform(StateUnknown70));
+    translate(pose.P, pose.Q.xform(StateUnknown70));
     setPose(pose);
     updateMOI();
     updateImplicit();
@@ -84,7 +84,7 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
         Collision(collide, end);
     }
     Unknown2C0.setOwner(this);
-    Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
+    Unknown2C0.setBox(reinterpret_cast<t4vect*>(&Unknown2A0));
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&Unknown2C0);
 }
 #endif
@@ -135,7 +135,7 @@ cRollerNode::cRollerNode(const int bucket, cBxReplayFrame* data) : cControllerNo
     Unknown2B0 = Unknown150.transCenter
                  + t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
     Unknown2C0.setOwner(this);
-    Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
+    Unknown2C0.setBox(reinterpret_cast<t4vect*>(&Unknown2A0));
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&Unknown2C0);
 }
 #endif
@@ -171,7 +171,7 @@ INCLUDE_ASM("object/railmannode", getBodyPose__11cRollerNode);
 tPose cRollerNode::getBodyPose()
 {
     tPose pose = Pose;
-    func_001108D0(pose.P, -Pose.Q.xform(StateUnknown70));
+    translate(pose.P, -Pose.Q.xform(StateUnknown70));
     return pose;
 }
 #endif
@@ -208,8 +208,8 @@ void cRollerNode::update()
     HitFrequency *= 5.0f / 6.0f;
     float hits = bracket(0.0f, HitFrequency * 10.0f, 2.0f);
     float drag = Life * 2.0f * hits + hits;
-    t4Vector force = t4Vector(0.0f, 0.0f, -980.0f / getInvM(), 0.0f) - drag * BodyUnknown50;
-    t4Vector torque = t4Vector(0.0f, 0.0f, 0.0f, 0.0f) - drag * BodyUnknown60;
+    t4Vector force = t4Vector(0.0f, 0.0f, -980.0f / getInvM(), 0.0f) - drag * Momentum;
+    t4Vector torque = t4Vector(0.0f, 0.0f, 0.0f, 0.0f) - drag * AngMomentum;
     stepMotion(1.0f / 60.0f, force, torque);
     updateMOI();
     updateImplicit();
@@ -227,7 +227,7 @@ INCLUDE_ASM("object/railmannode", translateMe__11cRollerNodeRC8t4Vector);
 #ifdef SKIP_ASM
 void cRollerNode::translateMe(const t4Vector& offset)
 {
-    func_00110830(offset);
+    move(offset);
     Unknown150.addOffset(offset);
     Unknown2A0 += offset;
     Unknown2B0 += offset;
@@ -319,8 +319,8 @@ void cRollerNode::startRolling(cBoarder* rider)
     if (func_0013B7D0()) {
         Life = 0.0f;
         HitFrequency = 0.0f;
-        StateUnknown08 = Vel * BodyUnknown50 + AngVel * BodyUnknown60;
-        int script = getWScriptHeaderId(&gCourseData, Instance, 1);
+        StateUnknown08 = Vel * Momentum + AngVel * AngMomentum;
+        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
         } else {
@@ -483,7 +483,7 @@ void cTimerNode::update()
 {
     StateUnknown0C--;
     if (StateUnknown0C <= 0) {
-        int script = getWScriptHeaderId(&gCourseData, Instance, 4);
+        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
         }
@@ -2245,7 +2245,7 @@ void cCrackedNode::update()
         }
     }
     if (StateUnknown10 <= 0.0f) {
-        int script = getWScriptHeaderId(&gCourseData, Instance, 4);
+        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
         } else {
@@ -2918,7 +2918,7 @@ void cTrickTriggerNode::update()
                         return;
                     }
                     if (rider->RiderMetrix.Totals.TotalPoints - StateUnknown10 >= StateUnknown0C) {
-                        int script = getWScriptHeaderId(&gCourseData, Instance, 4);
+                        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
                         if (script != -1) {
                             new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
                             Unknown4C = 0;

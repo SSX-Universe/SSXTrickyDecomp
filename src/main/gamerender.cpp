@@ -29,8 +29,8 @@ void renderModels(cCourseData* obj)
     for (int i = 0; i < 128; i++) {
         gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
     }
-    for (int i = 0; i < 0xA2; i++) {
-        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW; i++) {
+        tPS2TGroup* group = obj->GroupsInView.getGroup(i);
         if (!group) {
             break;
         }
@@ -89,8 +89,8 @@ void addHalos(cCourseData* obj, cLensFXObjNode* node)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
-    for (int i = 0; i < 0xA2; i++) {
-        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW; i++) {
+        tPS2TGroup* group = obj->GroupsInView.getGroup(i);
         if (!group) {
             break;
         }
@@ -108,7 +108,7 @@ void addHalos(cCourseData* obj, cLensFXObjNode* node)
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
                             if (viewPos.Vector.Z < course->HaloDistance) {
-                                node->func_001CC088(light, viewPos.Vector.Z);
+                                node->addHalo(light, viewPos.Vector.Z);
                             }
                         }
                     }
@@ -178,7 +178,7 @@ void renderPatches(cCourseData* obj)
         skip = gGameData.Roster.Mode != kGameModeCircuitShowoff;
     }
     tPS2TGroup* group;
-    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW && (group = obj->GroupsInView.getGroup(i)) != 0; i++) {
         if (group->NodesInView == 0) {
             continue;
         }

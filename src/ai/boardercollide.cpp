@@ -395,8 +395,8 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tCollideInfo& hit,
     if (ControlState == CS_ResetWait) {
         return;
     }
-    float mass = inst->UnknownEC->Unknown00;
-    float elastic = inst->UnknownEC->Unknown04;
+    float mass = inst->UnknownEC->Mass;
+    float elastic = inst->UnknownEC->Elasticity;
     if (mass == 0.0f) {
         doBump(info.Inorm, 1);
         return;

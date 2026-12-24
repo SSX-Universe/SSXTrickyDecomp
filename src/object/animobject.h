@@ -8,20 +8,38 @@
 #include "object/railmannode.h"
 #include "render/graphicsman.h"
 
-// What a script asks for to animate an object. The first part's names are from SSX 3's tMakeAnimObjectData.
+// Descriptive names: what an animated object does when its animation ends.
+enum tAnimObjectType {
+    kAnimObject_Once = 0,
+    kAnimObject_Again = 1,
+    kAnimObject_BackAndForth = 2,
+};
+
+// Descriptive names: the signals that the animated nodes know.
+enum tAnimSignal {
+    kAnimSignal_Delay = 1,   // wait for some seconds
+    kAnimSignal_Advance = 2, // play some more frames (cAnimDeltaNode)
+    kAnimSignal_Combo = 3,   // go over to the second animation (cAnimComboNode)
+    kAnimSignal_SetTime = 4, // go to a frame
+};
+
+// Descriptive name: the only direction that the nodes ask for.
+enum { kAnimDir_Backwards = 4 };
+
+// What a script asks for to animate an object.
 struct tAnimObjectData {
     /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ int Type;
+    /* 0x0C */ int Type; // a tAnimObjectType
     /* 0x10 */ float FromTime; // times are in 30ths of a second, below zero for the animation's own
     /* 0x14 */ float ToTime;
     /* 0x18 */ float Speed;
     /* 0x1C */ float SpeedRange;
-    /* 0x20 */ float Unknown20; // seconds between two runs of the instance's script
+    /* 0x20 */ float ScriptInterval; // the seconds between two runs of the instance's script
     /* 0x24 */ int RandomStart;
-    /* 0x28 */ int Dir; // 4 plays backwards
+    /* 0x28 */ int Dir;
 };
 
-// The same for a combo node (descriptive member names).
+// The same for a combo node.
 struct tAnimComboData : tAnimObjectData {
     /* 0x2C */ float StartTime;
     /* 0x30 */ float EndTime;
@@ -29,35 +47,35 @@ struct tAnimComboData : tAnimObjectData {
     /* 0x38 */ int StopAtEnd; // below zero to keep the last frame
 };
 
-// The same for a texture flip node (descriptive member names).
+// The same for a texture flip node.
 struct tAnimTexFlipData : tAnimObjectData {
     /* 0x2C */ int StartTexture; // below zero for a random one, -2 for a random one at each flip
     /* 0x30 */ float FlipSpeed;  // flips a second
 };
 
-// Animating course objects. The state precedes the controller in each replay constructor.
+// What an animated object writes to the replay.
 class cAnimObjectNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ short AnimType; // SSX 3's names from here on: 2 plays back and forth, 1 starts again, 0 plays once
+    /* 0x08 */ short AnimType; // a tAnimObjectType
     /* 0x0C */ int AnimActive;
     /* 0x10 */ int AnimComplete;
     /* 0x14 */ int Delay; // ticks
-    /* 0x18 */ int Unknown18; // ticks between two runs of the instance's script, below zero for no limit
-    /* 0x1C */ int Unknown1C; // ticks left of them
+    /* 0x18 */ int ScriptInterval; // the ticks between two runs of the instance's script, below zero for no limit
+    /* 0x1C */ int ScriptDelay; // the ticks left of them
     /* 0x20 */ float AnimSpeed;
     /* 0x24 */ float CurrTime;
     /* 0x28 */ float FromTime;
     /* 0x2C */ float ToTime;
 };
 
-// descriptive name
+// Descriptive name: the box that an animated object is hit in.
 struct tAnimObjectBounds {
     /* 0x00 */ t4Vector Center;
     /* 0x10 */ t4Vector Extent;
     /* 0x20 */ t4Vector Min;
     /* 0x30 */ t4Vector Max;
     /* 0x40 */ cBroadPhaseBox Box;
-    /* 0xC8 */ t3Vector UnknownC8;
+    /* 0xC8 */ t3Vector Rotation;
 };
 
 class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
@@ -72,25 +90,26 @@ public:
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     // Descriptive name: moves the bounds to where the object is.
     void updateBounds();
-    void func_00199030();
+    // Descriptive name: counts the time down until the instance's script may run again.
+    void countScriptDelay();
     virtual void loseFocus();
     virtual void cacheFrame();
     // Descriptive name: draws the instance with the matrices of its animated meshes.
     virtual void drawInstance(const t4Matrix* transform, int flag);
     // Descriptive name: returns the matrix of an animated mesh.
     t4Matrix* getFrameMatrix(int index);
-    void func_00199CC8(const t4Vector& center, const t3Vector& value);
+    // Descriptive name: moves and turns the bounds.
+    void setBoundsPose(const t4Vector& center, const t3Vector& rotation);
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual tAnimObjectBounds* getBounds();
     virtual int func_0013B7B0() { return Bounds != 0; } // whether it has bounds
     // Descriptive name: takes the place and rotation a spline path gives its instance.
-    virtual void setPosition(const t4Vector& center, const t3Vector& value)
+    virtual void setPosition(const t4Vector& center, const t3Vector& rotation)
     {
-        func_00199CC8(center, value);
+        setBoundsPose(center, rotation);
     }
-    // Descriptive name: Returns the number of frames.
+    // Descriptive name: how many of its meshes are animated.
     virtual int getFrameCount() { return FrameCount; }
-    // Whether the instance is in view.
     // Descriptive name: whether the instance is in view.
     bool isInView();
     // Descriptive name: makes the frames of the meshes that have an animation.

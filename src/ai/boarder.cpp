@@ -1314,7 +1314,7 @@ cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, ATYPE_BO
 {
     Unknown5AE0 = this;
     BroadPhaseBox.setOwner(this);
-    BroadPhaseBox.func_00123098(Unknown6E0);
+    BroadPhaseBox.setBox(Unknown6E0);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&BroadPhaseBox);
 }
 #endif
@@ -2805,7 +2805,7 @@ INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
 INCLUDE_ASM("ai/boarder", func_00123060__13cBoarderModelii);
 
-INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
+INCLUDE_ASM("ai/boarder", setBox__14cBroadPhaseBoxP6t4vect);
 
 INCLUDE_ASM("ai/boarder", _$_12cRiderMetrix);
 

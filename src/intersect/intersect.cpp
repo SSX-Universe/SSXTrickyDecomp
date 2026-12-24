@@ -53,11 +53,11 @@ inline bool isInside(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
 // Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
 inline bxSphereTree* getMeshTree(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
-    return &table->SphereTrees[inst->UnknownEC->Unknown12].Trees[mesh];
+    return &table->SphereTrees[inst->UnknownEC->ModelIndex].Trees[mesh];
 }
 inline const tPolyModelMesh* getMeshPolyModel(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
-    return &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[mesh];
+    return &table->PolyModelMeshes[inst->UnknownEC->ModelIndex].Meshes[mesh];
 }
 
 #endif
@@ -765,7 +765,7 @@ bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* in
         return true;
     }
     if (staticObjectIntersect(&gCourseData, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & INST_SOLID) &&
-        info->Inst->UnknownEC->Unknown00 != 0.0f) {
+        info->Inst->UnknownEC->Mass != 0.0f) {
         return true;
     }
     return false;

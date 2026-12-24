@@ -322,7 +322,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
     float depth = terrainIntersect(&gCourseData, &world, &info, 0);
     if (depth > 0.0f) {
         t4Vector push = depth * info.Inorm;
-        Body.func_00110830(push);
+        Body.move(push);
         Unknown470.ApplyOffset(push);
         t4Vector velocity = Body.pointVelocity(info.Ipos);
         if (velocity * info.Inorm < 0.0f) {
@@ -348,7 +348,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
                 info.Inorm = !(info.Inorm - along * normal);
             }
             t4Vector push = depth * info.Inorm;
-            Body.func_00110830(push);
+            Body.move(push);
             Unknown470.ApplyOffset(push);
             t4Vector velocity = Body.pointVelocity(info.Ipos);
             if (velocity * info.Inorm < 0.0f) {
@@ -373,7 +373,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
         tInstanceRecord* inst = info.Inst;
         if (inst->m_iFlags & INST_SOLID) {
             t4Vector push = depth * info.Inorm;
-            Body.func_00110830(push);
+            Body.move(push);
             Unknown470.ApplyOffset(push);
         }
         if (Body.pointVelocity(info.Ipos) * info.Inorm < 0.0f) {
@@ -755,7 +755,7 @@ void cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", _GLOBAL_$I$gainFocus__14cWipeOutMotioni);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00110830__10cRigidBodyRC8t4Vector);
+INCLUDE_ASM("ai/motion/wipeoutmotion", move__10cRigidBodyRC8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", isSecond__15cBroadPhasePairP14cBroadPhaseBox);
 
@@ -769,7 +769,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", __8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_001108A0);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_001108D0__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("ai/motion/wipeoutmotion", translate__FR8t4VectorRC8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", __apl__FR8t4VectorRC8t4Vector);
 

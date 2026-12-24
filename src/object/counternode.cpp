@@ -73,7 +73,7 @@ INCLUDE_ASM("object/counternode", runExpireScript__15cControllerNode);
 #ifdef SKIP_ASM
 bool cControllerNode::runExpireScript()
 {
-    int script = getWScriptHeaderId(&gCourseData, Instance, 3);
+    int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnExpire);
     if (script >= 0) {
         cScriptNode::startScript(script, Instance);
         return true;
@@ -128,7 +128,7 @@ INCLUDE_ASM("object/counternode", runCollideScript__15cControllerNodeP8cBoarderP
 #ifdef SKIP_ASM
 void cControllerNode::runCollideScript(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
-    int script = getWScriptHeaderId(&gCourseData, Instance, 1);
+    int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
     if (script != -1) {
         new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
     }
@@ -284,7 +284,7 @@ INCLUDE_ASM("object/counternode", update__12cCounterNode);
 void cCounterNode::update()
 {
     if (Count <= 0) {
-        int script = getWScriptHeaderId(&gCourseData, Instance, 4);
+        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
         if (script >= 0) {
             cScriptNode::startScript(script, Instance);
         }

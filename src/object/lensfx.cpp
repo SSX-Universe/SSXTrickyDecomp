@@ -19,15 +19,13 @@
 #include "main/gamerender.h"
 
 #ifdef SKIP_ASM
-// Descriptive name: transform with the vector first. placeHalos computes the vector before it reads the matrix's
-// address; with the matrix first it is at 98.8%.
+// Descriptive name: transform with the vector first. The match of placeHalos needs that order.
 inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
 {
     return transform(m, v);
 }
 
-// Descriptive name: a corner's x and y from a vector. placeHalos sets four corners with it;
-// written in place, it is at 92.9%.
+// Descriptive name: a corner's x and y from a vector.
 inline void setPoint(t2Vector& point, const t4Vector& v)
 {
     point.Vector.X = v.Vector.X;
@@ -40,12 +38,12 @@ INCLUDE_ASM("object/lensfx", __14cLensFXObjNodei);
 cLensFXObjNode::cLensFXObjNode(const int bucket) : cBxObjNode(bucket)
 {
     ReadyBuffer = Buffer = -1;
-    for (int buffer = 0; buffer < 2; buffer++) {
-        for (int view = 0; view < 2; view++) {
+    for (int buffer = 0; buffer < NUM_LENS_BUFFERS; buffer++) {
+        for (int view = 0; view < MAX_LENS_VIEWS; view++) {
             NumHalos[buffer][view] = 0;
         }
     }
-    for (int buffer = 0; buffer < 2; buffer++) {
+    for (int buffer = 0; buffer < NUM_LENS_BUFFERS; buffer++) {
         NumViews[buffer] = 0;
     }
     cAppMan::TheAppMan->GraphicsMan->SetLensFXCallBack(_drawFrameCallBack, this);
@@ -78,11 +76,11 @@ void cLensFXObjNode::render()
     graphics->GetViewportPerspective(Views[Buffer][View].mFOV, Views[Buffer][View].mZNear, Views[Buffer][View].mZFar);
     NumHalos[Buffer][View] = 0;
     const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
-    Unknown2FC4[0] = Intensity * course->HaloAlphas[0];
-    Unknown2FC4[1] = Intensity * course->HaloAlphas[1];
-    Unknown2FC4[2] = Intensity * course->HaloAlphas[2];
-    Unknown2FC4[3] = Intensity * course->SunAlpha;
-    Unknown2FC4[4] = Intensity * course->RayAlpha;
+    HaloAlphas[0] = Intensity * course->HaloAlphas[0];
+    HaloAlphas[1] = Intensity * course->HaloAlphas[1];
+    HaloAlphas[2] = Intensity * course->HaloAlphas[2];
+    SunAlpha = Intensity * course->SunAlpha;
+    RayAlpha = Intensity * course->RayAlpha;
     TextureWidth = graphics->GetTextureWidth(Texture);
     TextureHeight = graphics->GetTextureHeight(Texture);
     addHalos(&gCourseData, this);
@@ -94,13 +92,13 @@ void cLensFXObjNode::render()
 }
 #endif
 
-INCLUDE_ASM("object/lensfx", func_001CC088__14cLensFXObjNodeP12tLightRecordf);
+INCLUDE_ASM("object/lensfx", addHalo__14cLensFXObjNodeP12tLightRecordf);
 #ifdef SKIP_ASM
-void cLensFXObjNode::func_001CC088(tLightRecord* light, float distance)
+void cLensFXObjNode::addHalo(tLightRecord* light, float distance)
 {
     int numHalos = NumHalos[Buffer][View];
     tLensHalo* halo;
-    if (numHalos >= 10) {
+    if (numHalos >= MAX_LENS_HALOS) {
         float farthest = 0.0f;
         int index = -1;
         for (int i = 0; i < numHalos; i++) {
@@ -135,14 +133,14 @@ void cLensFXObjNode::placeHalos()
         tLensHalo* halo = &Halos[Buffer][View][i];
         t4Vector position(halo->Light->m_fvWorldPos, 1.0f);
         halo->Centre = graphics->GetScreenCoord(position);
-        halo->Unknown24.W = 16;
-        halo->Unknown24.H = 8;
-        halo->Unknown24.X = static_cast<int>(halo->Centre.x() - 8.0f);
-        halo->Unknown24.Y = static_cast<int>(halo->Centre.y() - 4.0f);
-        halo->Unknown34 = halo->Unknown24;
-        halo->Unknown34.X = bracket(0, halo->Unknown34.X, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
-        // The limit of y is taken from the rectangle's X, as in retail.
-        halo->Unknown34.Y = bracket(0, halo->Unknown34.Y, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 8);
+        halo->TestBox.W = 16;
+        halo->TestBox.H = 8;
+        halo->TestBox.X = static_cast<int>(halo->Centre.x() - 8.0f);
+        halo->TestBox.Y = static_cast<int>(halo->Centre.y() - 4.0f);
+        halo->SampleRect = halo->TestBox;
+        halo->SampleRect.X = bracket(0, halo->SampleRect.X, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
+        // The limit of y is taken from the rectangle's X. It should be Y: a mistake of the game.
+        halo->SampleRect.Y = bracket(0, halo->SampleRect.Y, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 8);
 
         // All three kinds have one of these flags (addHalos adds no others).
         float radius;
@@ -167,7 +165,7 @@ void cLensFXObjNode::placeHalos()
                           Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
         t4Vector front = position - t4Vector(toCamera * depth, 0.0f);
         t4Vector screenFront = graphics->GetScreenCoord(front);
-        halo->Unknown20 = screenFront.z();
+        halo->Depth = screenFront.z();
 
         t4Vector right = transformed(t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         t4Vector above = transformed(t4Vector(0.0f, -1.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
@@ -235,12 +233,12 @@ void cLensFXObjNode::placeHalos()
         halo->Red = colour.Vector.X;
         halo->Green = colour.Vector.Y;
         halo->Blue = colour.Vector.Z;
-        halo->Unknown48 = 1.0f;
+        halo->Fade = 1.0f;
         float half = course->HaloDistance * 0.5f;
         if (half < halo->Distance) {
-            halo->Unknown48 = (half - (halo->Distance - half)) / half;
+            halo->Fade = (half - (halo->Distance - half)) / half;
         } else {
-            halo->Unknown48 = 1.0f;
+            halo->Fade = 1.0f;
         }
     }
 }
@@ -249,8 +247,8 @@ void cLensFXObjNode::placeHalos()
 INCLUDE_RODATA("object/lensfx", _vt$14cLensFXObjNode);
 
 #ifdef SKIP_ASM
-// Descriptive name: The angle and alpha of the sun's rays.
-static const tLensRay kSunRays[37] = {
+// Descriptive name: the angles and alphas of the sun's rays.
+static const tLensRay kSunRays[NUM_SUN_RAYS] = {
     { 0.0f, 0.285714f }, { 0.261799f, 0.47619f }, { 0.453786f, 0.761905f }, { 0.541052f, 0.571429f },
     { 0.698132f, 0.285714f }, { 0.959931f, 0.428571f }, { 1.169371f, 0.523809f }, { 1.343903f, 0.809524f },
     { 1.413717f, 0.714286f }, { 1.518436f, 0.380952f }, { 1.745329f, 0.809524f }, { 1.815142f, 0.666667f },
@@ -310,14 +308,14 @@ void cLensFXObjNode::placeSun()
 
     sun->Active = 1;
     sun->Centre = graphics->GetScreenCoord(sunPosition);
-    sun->Unknown24.H = sun->Unknown24.W = 16;
-    sun->Unknown24.X = static_cast<int>(sun->Centre.x() - 8.0f);
-    sun->Unknown24.Y = static_cast<int>(sun->Centre.y() - 8.0f);
-    sun->Unknown34 = sun->Unknown24;
-    sun->Unknown34.X = bracket(0, sun->Unknown34.X, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
-    // The limit of y is taken from the rectangle's X, as in retail.
-    sun->Unknown34.Y = bracket(0, sun->Unknown34.Y, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 16);
-    sun->Unknown20 = sun->Centre.z();
+    sun->TestBox.H = sun->TestBox.W = 16;
+    sun->TestBox.X = static_cast<int>(sun->Centre.x() - 8.0f);
+    sun->TestBox.Y = static_cast<int>(sun->Centre.y() - 8.0f);
+    sun->SampleRect = sun->TestBox;
+    sun->SampleRect.X = bracket(0, sun->SampleRect.X, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
+    // The limit of y is taken from the rectangle's X. It should be Y: a mistake of the game.
+    sun->SampleRect.Y = bracket(0, sun->SampleRect.Y, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 16);
+    sun->Depth = sun->Centre.z();
 
     // The size on the screen, from a point to the right of the sun and one above it.
     int buffer = Buffer;
@@ -338,11 +336,11 @@ void cLensFXObjNode::placeSun()
     sun->Quad.V = static_cast<int>(TextureHeight * 0.0f);
     sun->Quad.UW = static_cast<int>(TextureWidth * 0.5f);
     sun->Quad.VH = static_cast<int>(TextureHeight * 0.5f);
-    sun->Unknown68 = 1.0f;
+    sun->Alpha = 1.0f;
     sun->Red = course->SunRed / 255.0f;
     sun->Green = course->SunGreen / 255.0f;
     sun->Blue = course->SunBlue / 255.0f;
-    sun->Unknown78 = 1.0f;
+    sun->RayAlpha = 1.0f;
     sun->RayRed = course->RayRed / 255.0f;
     sun->RayGreen = course->RayGreen / 255.0f;
     sun->RayBlue = course->RayBlue / 255.0f;
@@ -388,7 +386,7 @@ void cLensFXObjNode::placeSun()
 
     int numPoints = 0;
     int corner = 0;
-    for (int i = 0; i < 37; i++) {
+    for (int i = 0; i < NUM_SUN_RAYS; i++) {
         float angle;
         float alpha;
         if (corner < 4 && angles[corner] < kSunRays[i].Angle) {
@@ -466,7 +464,7 @@ void cLensFXObjNode::drawReadyBuffer()
         for (int view = 0; view < NumViews[buffer]; view++) {
             tLensSun* sun = &Suns[buffer][view];
             if (sun->Active) {
-                sun->Visibility = sampleZBuffer(sun->Unknown34, sun->Unknown24, sun->Unknown20);
+                sun->Visibility = sampleZBuffer(sun->SampleRect, sun->TestBox, sun->Depth);
                 if (sun->Visibility != 0.0f) {
                     visible = true;
                 }
@@ -474,7 +472,7 @@ void cLensFXObjNode::drawReadyBuffer()
             for (int i = 0; i < NumHalos[buffer][view]; i++) {
                 tLensHalo* halo = &Halos[buffer][view][i];
                 if (halo->Active) {
-                    halo->Visibility = sampleZBuffer(halo->Unknown34, halo->Unknown24, halo->Unknown20);
+                    halo->Visibility = sampleZBuffer(halo->SampleRect, halo->TestBox, halo->Depth);
                     if (halo->Visibility != 0.0f) {
                         visible = true;
                     }
@@ -492,7 +490,7 @@ void cLensFXObjNode::drawReadyBuffer()
                 for (int i = 0; i < NumHalos[buffer][view]; i++) {
                     drawHalo(&Halos[buffer][view][i]);
                 }
-                func_001EAB88();
+                endView();
             }
             endPacket();
         }
