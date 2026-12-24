@@ -3,7 +3,6 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00270038.h"
 #include "fe/fe3dscene.h"
 // This one adds the static initialiser retail has.
 #include "ui/overlaydefaults.h"

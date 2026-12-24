@@ -20,10 +20,6 @@
 #include <huff.h>
 #include <string.h>
 
-// The base the replay saves pointers into the game's table of references against (unnamed).
-// Descriptive name: The base that the replay stores pointers as offsets from.
-extern char* gReplayPointerBase;
-
 // How a reference to a table entry is saved in a replay frame: its index, and what the entry holds.
 struct tReplayRefRecord {
     int Id;
@@ -2006,7 +2002,7 @@ char* func_00192EC0(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    return gReplayPointerBase + offset;
+    return reinterpret_cast<char*>(gCourseData.Scripts) + offset;
 }
 #endif
 
@@ -2016,7 +2012,7 @@ char* func_00192EF8(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    return gReplayPointerBase + offset;
+    return reinterpret_cast<char*>(gCourseData.Scripts) + offset;
 }
 #endif
 
@@ -2054,7 +2050,7 @@ INCLUDE_ASM("replay/replay", func_00192FE8__FP14cBxReplayFramePcT0);
 #ifdef SKIP_ASM
 void func_00192FE8(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 {
-    int offset = pointer - gReplayPointerBase;
+    int offset = pointer - reinterpret_cast<char*>(gCourseData.Scripts);
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -2063,7 +2059,7 @@ INCLUDE_ASM("replay/replay", func_00193020__FP14cBxReplayFramePcT0);
 #ifdef SKIP_ASM
 void func_00193020(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 {
-    int offset = pointer - gReplayPointerBase;
+    int offset = pointer - reinterpret_cast<char*>(gCourseData.Scripts);
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif

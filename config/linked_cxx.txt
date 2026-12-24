@@ -13,6 +13,7 @@ render/bxps2ds
 render/fogman
 util/courseresolve
 _Unknown/tu_0025EC60
+camera/camcontrol
 _Unknown/tu_002401A0
 _Unknown/tu_00250428
 _Unknown/tu_001F1520
