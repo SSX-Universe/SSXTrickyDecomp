@@ -99,14 +99,6 @@ public:
     }
     void populateSortAxis(const t4Vector& direction);
 
-    // Compressed trees are unpacked into a cache buffer before use.
-    void decompressTree()
-    {
-        if (treeInfo->isCompressed) {
-            treeInfo->bitTree = AllocBuf(treeInfo);
-        }
-    }
-
     /* 0x10 */ t4Vector axis[8];
     /* 0x90 */ t4Vector transCenter;
     /* 0xA0 */ tSphTreeInfo* treeInfo;
