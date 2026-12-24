@@ -29,7 +29,7 @@ inline void cAnimObjectNode::createFrames()
     int i;
     FrameCount = 0;
     for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10) {
+        if (mesh->Animation) {
             FrameCount++;
         }
     }
@@ -41,8 +41,8 @@ inline void cAnimObjectNode::createFrames()
     mesh = model->m_Meshes;
     int frame = 0;
     for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10) {
-            Frames[frame++].setAnimRecord(mesh->Unknown10, CurrTime);
+        if (mesh->Animation) {
+            Frames[frame++].setAnimRecord(mesh->Animation, CurrTime);
         }
     }
 }
@@ -268,19 +268,19 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
     t4Matrix matrices[24];
     int frame = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        if (mesh->Unknown10) {
-            int parent = mesh->Unknown00;
+        if (mesh->Animation) {
+            int parent = mesh->Parent;
             if (parent != -1) {
                 matrices[i] = *getFrameMatrix(frame++) * matrices[parent];
             } else {
                 matrices[i] = *getFrameMatrix(frame++);
             }
         } else {
-            int parent = mesh->Unknown00;
+            int parent = mesh->Parent;
             if (parent != -1) {
-                matrices[i] = *mesh->Unknown14 * matrices[parent];
+                matrices[i] = *mesh->Matrix * matrices[parent];
             } else {
-                matrices[i] = *mesh->Unknown14;
+                matrices[i] = *mesh->Matrix;
             }
         }
     }
@@ -569,7 +569,7 @@ void cAnimComboNode::signal(int signal, float arg)
                 tModelRecord* model = Instance->m_Model;
                 tModelMesh* mesh = model->m_Meshes;
                 for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-                    if (mesh->Unknown10) {
+                    if (mesh->Animation) {
                         ComboXform[frame] = Frames[frame].getFrameMatrix();
                         frame++;
                     }
@@ -627,7 +627,7 @@ void cAnimComboNode::cacheFrame()
         tModelMesh* mesh = model->m_Meshes;
         i = 0;
         for (int j = 0; j < model->m_iNumMeshes; j++, mesh++) {
-            if (mesh->Unknown10) {
+            if (mesh->Animation) {
                 Frames[i].transform(ComboXform[i]);
                 i++;
             }

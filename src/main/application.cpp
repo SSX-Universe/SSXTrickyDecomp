@@ -78,9 +78,9 @@ void cApplication::loadEffects()
     EffectsLoader = new ("EffectsLoader", 0) cEffectsLoader;
     cPS2TexMan* texMan = static_cast<cPS2GraphicsMan*>(GraphicsMan)->mTexMan;
     cEffectsLoader* effects = cAppMan::TheAppMan->EffectsLoader;
-    texMan->Unknown44 = effects->Textures[30];
-    texMan->Unknown48 = effects->Textures[31];
-    texMan->Unknown4C = effects->Textures[32];
+    texMan->MipTextureHigh8 = effects->Textures[30];
+    texMan->MipTexture8Bit = effects->Textures[31];
+    texMan->MipTexture32Bit = effects->Textures[32];
 }
 #endif
 

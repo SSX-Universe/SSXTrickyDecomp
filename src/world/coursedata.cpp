@@ -252,8 +252,8 @@ void loadCourse(cCourseData* obj, int course)
                                               kSpecularMaps[map * 2 + 1].LockType);
     }
     REAL__MEM_free(maps);
-    graphicsMan->Unknown648 = environment;
-    graphicsMan->Unknown644 = specular;
+    graphicsMan->EnvMapTexture2 = environment;
+    graphicsMan->EnvMapTexture = specular;
 
     const char* name = "ssxfe";
     if (course != -1) {
