@@ -68,6 +68,22 @@ def symbol_address(retail, name):
     return a
 
 
+def own_symbol(retail, obj, sec, off, kind):
+    """Retail's address of a place in one of our object's sections, from the global that the unit defines there: the assembler
+    writes a reference to a function or variable of the same file as section plus offset, without its name. kind: 1 = data,
+    2 = function (only its first instruction). None if no such global has an address."""
+    for s in obj.sh:
+        if s[1] != 2:
+            continue
+        for at in range(s[4], s[4] + s[5], 16):
+            n, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj.data, at)
+            if shndx == sec and info >> 4 == 1 and info & 15 == kind and (off == value if kind == 2 else value <= off < value + size):
+                known = symbol_address(retail, obj._str(obj.sh[s[6]], n))
+                if known is not None:
+                    return known + off - value
+    return None
+
+
 def problems(retail, addr, size, obj, copy):
     """Why the compiled function isn't retail's one at addr (size bytes): [] when it's proved to be the same."""
     own, start = copy.size, copy.value
@@ -86,6 +102,8 @@ def problems(retail, addr, size, obj, copy):
         elif kind == R_MIPS_26:
             dest, addend = (a & 0x3FFFFFF) << 2, (b & 0x3FFFFFF) << 2
             if target[3] == 3:                                                               # a jump inside a section
+                if target[4] == copy.sec and own_symbol(retail, obj, target[4], target[1] + addend, 2) == dest:
+                    continue
                 if target[4] != copy.sec or not start <= target[1] + addend < start + own or \
                         addr + target[1] + addend - start != dest:
                     out.append(f"+0x{o:X}: jumps to 0x{dest:08X}")
@@ -99,7 +117,11 @@ def problems(retail, addr, size, obj, copy):
             ra, rb, _ = his[b >> 21 & 31]
             value, addend = (ra << 16) + s16(a & 0xFFFF), (rb << 16) + s16(b & 0xFFFF)
             known = symbol_address(retail, target[0]) if target[3] != 3 else None
-            if known is not None:
+            own_address = own_symbol(retail, obj, target[4], target[1] + addend, 1) if target[3] == 3 else None
+            if own_address is not None:
+                if own_address != value:
+                    out.append(f"+0x{o:X}: operand 0x{value:08X}, ours 0x{own_address:08X}")
+            elif known is not None:
                 if known + addend != value:
                     out.append(f"+0x{o:X}: operand 0x{value:08X}, ours {target[0]}+0x{addend:X}")
             elif 0 < target[4] < len(obj.sh) and obj.sh[target[4]][1] == 1:                  # our own data, by value
