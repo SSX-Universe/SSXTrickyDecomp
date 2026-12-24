@@ -7,15 +7,15 @@
 struct tInstanceRecord;
 class bxSphereTree;
 
-// A hit of something that moves: where, which way and how fast it went, and the direction it is pushed back in.
+// A hit: a rider, a roller or a rider's falling body meets another one, the ground or an instance.
 struct tCollideInfo {
     /* 0x00 */ t4Vector Pos;
-    /* 0x10 */ t4Vector Direct;
-    /* 0x20 */ t4Vector Reflect;
-    /* 0x30 */ float Vel;
+    /* 0x10 */ t4Vector Direct; // the way it was moving; the normal again for cControllerNode::bump and a fall on the ground
+    /* 0x20 */ t4Vector Reflect; // the normal of what was hit; between two riders, the direction to the other one
+    /* 0x30 */ float Vel; // the speed: all of it or the part along the normal, which can be negative
 };
 
-// What a line hit. The names are SSX 3's, but for ANIMATED, which is descriptive (SSX 3 has no such value).
+// What a line hit. Descriptive name: ANIMATED.
 enum eHitType {
     kHITTYPE_TERRAIN = 0, // the terrain, or an instance with a surface type
     kHITTYPE_MODEL = 1, // an instance without a surface type
@@ -23,7 +23,7 @@ enum eHitType {
     kHITTYPE_NONE = 3
 };
 
-// What an intersection hit (SSX 3 name; Tricky's is smaller). Size 0x40.
+// What an intersection hit.
 struct tIntersectInfo {
     /* 0x00 */ eHitType HitType;
     /* 0x10 */ t4Vector Ipos;
