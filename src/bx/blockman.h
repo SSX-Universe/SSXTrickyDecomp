@@ -15,9 +15,9 @@ struct tMemBlock {
         /* 0x4 */ tMemBlock* Next;
         /* 0x4 */ const char* Name;
     };
-    // MemPool_Alloc's last two arguments, always 0 (a file and a line in SSX 3's PSP version).
-    /* 0x8 */ int Unknown08;
-    /* 0xC */ int Unknown0C;
+    // Where the block was allocated: always 0 here, and named after SSX 3's PSP version.
+    /* 0x8 */ const char* File;
+    /* 0xC */ int Line;
 };
 
 // One group of fixed-size blocks (SSX 3's names, in Tricky's older order). Size 0x10.

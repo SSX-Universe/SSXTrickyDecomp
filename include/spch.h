@@ -19,7 +19,7 @@ int SPCH_AddBank(void* header);
 void SPCH_FreeBank(int bank);
 
 // Takes a speech channel index or sample handle.
-int SPCH_Play(int value);
+int SPCH_Play(int channel);
 
 // Shuts the speech library down.
 void SPCH_Deinit(void);

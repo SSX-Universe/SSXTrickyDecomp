@@ -26,7 +26,7 @@ union tControlCmd;
 
 // Descriptive name: one frame of a recorded trick.
 struct tLessonFrame {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Unknown00; // bits, by the recordings on the disc; nothing reads them
     /* 0x04 */ int Actions; // a bit for each control from kIS_Antic on
     /* 0x08 */ int Grabs; // a bit for each grab, from kIS_CanadianBacon on
     /* 0x0C */ tPadDeviceState Pose;
@@ -37,7 +37,7 @@ class cLessonRecording {
 public:
     /* 0x00 */ int Current; // the present frame
     /* 0x04 */ int Total;
-    /* 0x08 */ char Unknown08[0x10];
+    /* 0x08 */ char Unknown08[0x10]; // 0 in the recordings on the disc
     /* 0x18 */ tLessonFrame Frames[7200]; // Total of them are used
 };
 
