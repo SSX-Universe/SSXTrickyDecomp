@@ -246,3 +246,7 @@ fe/fe3dsound
 fe/fe3ddialog
 fe/fe3dwlist
 object/broadphasebox
+ui/uidef
+fe/fe3dwidget
+fe/fe3dwidgets
+main/loadmodules

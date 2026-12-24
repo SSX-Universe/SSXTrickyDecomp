@@ -4,6 +4,7 @@
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwidgets.h"
+#include "fe/fe3dlistwidgets.h"
 #include "fe/fe3dstate.h"
 #include "main/gamedata.h"
 

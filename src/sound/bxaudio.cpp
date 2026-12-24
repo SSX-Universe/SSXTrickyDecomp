@@ -1,5 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "gamevecdelete.h"
+#include "gamedelete.h"
 #include "realthread.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
@@ -4007,40 +4009,8 @@ INCLUDE_ASM("sound/bxaudio", func_0021E788);
 INCLUDE_ASM("sound/bxaudio", SetPitchBend__20cBankMonitorInstancei);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E820__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0021E820(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E860__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0021E860(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sound/bxaudio.h"

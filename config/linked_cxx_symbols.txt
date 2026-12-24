@@ -25,4 +25,5 @@ __ti9cFE3DMenu = 0x0040BE18;
 __ti15cBoarderHandler = 0x0040AF68;
 __ti12cStartScreen = 0x0040B5E8;
 __ti14cLensFXObjNode = 0x0040BA78;
+__ti10cFE3DThing = 0x0040BF88;
 __ti9cMusicSys = 0x0040BBE8;

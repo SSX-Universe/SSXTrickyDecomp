@@ -4,9 +4,11 @@
 #include "gamevecdelete.h"
 #endif
 #include "main/loadmodules.h"
-#include "fe/fe3dwidgets.h"
 #include "sound/bxaudio.h"
 #include "ui/resultsoverlay.h"
+#include "fe/fe3dwidgets.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
 #include "fe/fe3dtextentry.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
