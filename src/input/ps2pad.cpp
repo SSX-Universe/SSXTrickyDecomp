@@ -8,6 +8,10 @@ extern int kPadButtonMasks[16];
 // Descriptive name: which motor each byte sent to the pad is for: the small one, the large one, none.
 extern unsigned char kPadMotorOrder[6];
 
+// Descriptive names: what scePadInfoMode tells and the kinds of pad it knows.
+enum { kPadInfo_Kind = 1, kPadInfo_AnalogKind = 2 };
+enum { kPadKind_Digital = 4, kPadKind_DualShock = 7 };
+
 INCLUDE_ASM("input/ps2pad", __10cPS2Deviceiiii);
 #ifdef SKIP_ASM
 cPS2Device::cPS2Device(int port, int slot, int wantAnalog, int lockMode)
@@ -79,18 +83,18 @@ void cPS2Device::PadReadImpl(void* buffer)
             HasPressure = false;
             IsDualShock2 = false;
             MotorsReady = 0;
-            int id = scePadInfoMode(Port, Slot, 1, 0);
+            int id = scePadInfoMode(Port, Slot, kPadInfo_Kind, 0);
             if (id != 0) {
-                switch (scePadInfoMode(Port, Slot, 2, 0)) {
+                switch (scePadInfoMode(Port, Slot, kPadInfo_AnalogKind, 0)) {
                 case 0:
-                    if (id == 4) { // a digital pad
+                    if (id == kPadKind_Digital) {
                         State = kPadSetup_Ready;
                     }
                     break;
-                case 4: // digital
+                case kPadKind_Digital:
                     State = kPadSetup_SetMode;
                     break;
-                case 7: // analog
+                case kPadKind_DualShock:
                     IsDualShock2 = true;
                     State = kPadSetup_SetMode;
                     break;
@@ -361,11 +365,11 @@ INCLUDE_ASM("input/ps2pad", hasPressure__10cPS2Devicei);
 // match.
 int cPS2Device::hasPressure(int button)
 {
-    int ok = 0;
+    int has = 0;
     if (HasPressure && static_cast<unsigned int>(button) < 14 && button != 7) {
-        ok = button != 8;
+        has = button != 8;
     }
-    return ok;
+    return has;
 }
 #endif
 

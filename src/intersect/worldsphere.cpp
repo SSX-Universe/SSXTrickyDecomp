@@ -92,11 +92,11 @@ INCLUDE_ASM("intersect/worldsphere", IsSphTreeInt__C12cWorldSphereP12bxSphereTre
 #ifdef SKIP_ASM
 bool cWorldSphere::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
 {
-    t4Vector offset;
-    bool hit = tree->IsSphereCollision(cen, rad, offset, *point);
+    t4Vector overlap;
+    bool hit = tree->IsSphereCollision(cen, rad, overlap, *point);
     if (hit) {
-        *param = ~offset;
-        *hitNormal = offset / *param;
+        *param = ~overlap;
+        *hitNormal = overlap / *param;
     }
     return hit;
 }

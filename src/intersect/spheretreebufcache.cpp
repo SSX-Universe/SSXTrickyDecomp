@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "intersect/tree.h"
 #ifdef SKIP_ASM
 #include "realmem.h"
@@ -127,23 +130,7 @@ unsigned char* SphereTreeBufCache::AllocBuf(tSphTreeInfo* info)
 }
 #endif
 
-INCLUDE_ASM("intersect/spheretreebufcache", freeTreeBlock__FPv);
-#ifdef SKIP_ASM
-// Descriptive name: frees a block, with the same code as operator delete. Nothing calls it.
-void freeTreeBlock(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        MemPool_Free(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
+INCLUDE_ASM("intersect/spheretreebufcache", func_00239188__FPv);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 unsigned char** SphereTreeBufCache::buffers = 0;

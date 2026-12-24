@@ -18,11 +18,11 @@ Snapshot as of 2026-12-25.
 
 Of the matching functions, 485 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 106 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 492 of the matching functions (24,120 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 493 of the matching functions (24,184 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,170 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,169 matching functions written as C++ by hand.
 
 Code matched: 1,853,684 of 1,987,712 bytes (93.26%).
 
@@ -4315,7 +4315,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SphereTreeBufCache::AllocBuf(tSphTreeInfo *)` | Matching | 100.00% | 568 |
-| `freeTreeBlock(void*)` | Matching | 100.00% | 64 |
+| `func_00239188(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `SphereTreeBufCache::initCache(int, int, int, int)` | Matching | 100.00% | 736 |
 | `SphereTreeBufCache::purgeCache` | Matching | 100.00% | 384 |
 

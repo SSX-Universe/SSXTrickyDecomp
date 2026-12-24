@@ -241,7 +241,7 @@ public:
     int getTexture() { return Texture; }
 
     // Descriptive name: Sets the icon's picture and size and makes it static.
-    void setIcon(float x, float y, int value);
+    void setIcon(float width, float height, int picture);
     // Descriptive name: shows an icon at a size and starts its colour pulsing.
     void showPulsing(int icon, int duration, float x, float y);
     // Descriptive names: makes the icon an arrow that says there is an entry before or after this one.

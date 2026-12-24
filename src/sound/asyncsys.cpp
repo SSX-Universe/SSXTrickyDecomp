@@ -21,11 +21,11 @@ void cAsyncSys::DoCancel(bool bAll)
     {
         cCircBuffer* queue = &mUserHandle;
         if (queue->Head != queue->Tail) {
-            int value = queue->Array[queue->Tail];
+            int oldest = queue->Array[queue->Tail];
             if (++queue->Tail >= queue->ArraySize) {
                 queue->Tail = 0;
             }
-            userHandle = value;
+            userHandle = oldest;
         }
     }
     int filenameIndex = mFilenameIndex.Pop();

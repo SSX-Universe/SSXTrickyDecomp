@@ -9,6 +9,7 @@
 #include "video/videoplayer.h"
 #include "video/videostreamman.h"
 #include "render/ps2graphicsman.h"
+#include "sound/soundsys.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
@@ -26,6 +27,7 @@
 #include "fe/fe3dwlist.h"
 #include "render/pictureman.h"
 #include "main/gamedata.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -200,53 +202,54 @@ void cFE3DStateOptions::showSoundOptions()
 
 INCLUDE_ASM("fe/fe3dstates_options", applySoundOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// Reads the entries of the page into the settings and lets them be heard at once.
 void cFE3DStateOptions::applySoundOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Sound].Menu->List;
-    cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
+    cFE3DSoundBase* sound = cAppMan::TheAppMan->FE3D->Sound;
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kSoundOption_Speaker));
     switch (menu->Selected->ID) {
     case kSoundOption_Mono:
-        options->Settings.SoundMode = 0;
-        object->setAudioMode(0);
+        options->Settings.SoundMode = keSOUNDDEF_MODE_MONO;
+        sound->setAudioMode(keSOUNDDEF_MODE_MONO);
         break;
     case kSoundOption_Stereo:
-        options->Settings.SoundMode = 1;
-        object->setAudioMode(1);
+        options->Settings.SoundMode = keSOUNDDEF_MODE_STEREO;
+        sound->setAudioMode(keSOUNDDEF_MODE_STEREO);
         break;
     case kSoundOption_Surround:
-        options->Settings.SoundMode = 2;
-        object->setAudioMode(2);
+        options->Settings.SoundMode = keSOUNDDEF_MODE_DOLBYSURROUND;
+        sound->setAudioMode(keSOUNDDEF_MODE_DOLBYSURROUND);
         break;
     case kSoundOption_DTS:
-        options->Settings.SoundMode = 3;
-        object->setAudioMode(3);
+        options->Settings.SoundMode = keSOUNDDEF_MODE_DTS;
+        sound->setAudioMode(keSOUNDDEF_MODE_DTS);
         break;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, kSoundOption_Preset));
-    object->setPreset(menu->Selected->getIndex());
+    sound->setPreset(menu->Selected->getIndex());
     cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_Master));
-    object->setMasterVolume(bar->Value);
+    sound->setMasterVolume(bar->Value);
     options->Settings.MasterVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_MCSpeech));
-    object->setAnnouncerVolume(bar->Value);
+    sound->setAnnouncerVolume(bar->Value);
     options->Settings.PAVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_CharacterSpeech));
-    object->setCharSpeechVolume(bar->Value);
+    sound->setCharSpeechVolume(bar->Value);
     options->Settings.CharVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_Music));
-    object->setMusicVolume(bar->Value);
+    sound->setMusicVolume(bar->Value);
     options->Settings.MusicVolume = bar->Value;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_SFX));
-    object->setSFXVolume(bar->Value);
+    sound->setSFXVolume(bar->Value);
     options->Settings.SFXVolume = bar->Value;
     menu = static_cast<cFE3DMenu*>(getItem(items, kSoundOption_ArcadeSFX));
     if (menu->Selected->ID == kSoundOption_ArcadeSFXOn) {
-        object->setArcadeSFX(1);
+        sound->setArcadeSFX(1);
         options->Settings.UseArcadeSFX = 1;
     } else {
-        object->setArcadeSFX(0);
+        sound->setArcadeSFX(0);
         options->Settings.UseArcadeSFX = 0;
     }
 }
@@ -333,6 +336,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applyGameOptions__17cFE3DStateOptions);
     graphics->SetTVDisplayFormat(tvFormat);                                   \
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight())
 
+// Reads the entries of the page into the settings.
 void cFE3DStateOptions::applyGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
@@ -413,9 +417,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createSoundPage__17cFE3DStateOptions);
         itemType* item = newItem;                                                                                    \
         setLook(item);                                                                                               \
         entry->EntryAlignment = kAlignTop | kAlignRight;                                                             \
-        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                    \
-        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                \
-        entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                             \
+        entry->setUnfocusedColour(COLOUR_WHITE);                                                                     \
+        entry->setFocusedColour(COLOUR_YELLOW);                                                                      \
+        entry->setColour(COLOUR_WHITE);                                                                              \
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(textId);                              \
         entry->ID = optionId;                                                                                        \
         entry->setWidget(item);                                                                                      \
@@ -437,9 +441,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createSoundPage__17cFE3DStateOptions);
     {                                                                                                                \
         cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);      \
         static_cast<cFE3DWSingleLineText*>(done->Entry)->setUnicodeStringByID(kFEOptionsDone);                       \
-        done->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                     \
-        done->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                 \
-        done->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                              \
+        done->setUnfocusedColour(COLOUR_WHITE);                                                                      \
+        done->setFocusedColour(COLOUR_YELLOW);                                                                       \
+        done->setColour(COLOUR_WHITE);                                                                               \
         done->EntryAlignment = kAlignTop | kAlignRight;                                                              \
         done->ID = kOptionDone;                                                                                      \
         menu->addEntry(done);                                                                                        \
@@ -454,6 +458,7 @@ INCLUDE_ASM("fe/fe3dstates_options", createSoundPage__17cFE3DStateOptions);
         list->addEntry(text);                                                                                        \
     }
 
+// The speaker, the presets, a bar for each volume and the arcade sounds.
 void cFE3DStateOptions::createSoundPage()
 {
     cFE3DMenu* menu = Pages[kOptionsPage_Sound].Menu;
@@ -489,7 +494,7 @@ void cFE3DStateOptions::createSoundPage()
         if (item->isProgressBar()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
             bar->Maximum = 1.0f;
-            bar->Step = 1.0f / 11.0f;
+            bar->Step = 1.0f / 11.0f; // from silent to full in eleven presses
             bar->setStatic(0);
             bar->setVisible(true);
             bar->setSize(150.0f, 15.0f, 0.0f, 0.0f);
@@ -533,9 +538,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createControllerPage__17cFE3DStateOptions);
         list->setSound(kMenuSound_Select, kFESound_None);                                                            \
         list->Alignment = kAlignLeft;                                                                                \
         entry->EntryAlignment = kAlignTop | kAlignRight;                                                             \
-        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                    \
-        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                \
-        entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                             \
+        entry->setUnfocusedColour(COLOUR_WHITE);                                                                     \
+        entry->setFocusedColour(COLOUR_YELLOW);                                                                      \
+        entry->setColour(COLOUR_WHITE);                                                                              \
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(textId);                              \
         entry->ID = optionId;                                                                                        \
         entry->setWidget(list);                                                                                      \
@@ -685,9 +690,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createMemoryCardPage__17cFE3DStateOptions);
     item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);                     \
     item->ID = optionId;                                                                                             \
     item->setUnicodeStringByID(textId);                                                                              \
-    item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                         \
-    item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                     \
-    item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                                  \
+    item->setUnfocusedColour(COLOUR_WHITE);                                                                          \
+    item->setFocusedColour(COLOUR_YELLOW);                                                                           \
+    item->setColour(COLOUR_WHITE);                                                                                   \
     menu->addEntry(item)
 
 // Does not match yet, see doc/problematic_functions.md
@@ -713,8 +718,8 @@ void cFE3DStateOptions::createCreditsPage()
         cFE3DScrollingText(this, menu, cAppMan::TheAppMan->MenuFont);
     text->setFirstString(kCreditsLineFirst);
     text->setLastString(kCreditsLineLast);
-    text->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    text->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    text->setFocusedColour(COLOUR_YELLOW);
+    text->setUnfocusedColour(COLOUR_WHITE);
     text->setSize(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
     menu->addEntry(text);
     menu->format();
@@ -746,6 +751,7 @@ void cFE3DStateOptions::createArrows()
 
 INCLUDE_ASM("fe/fe3dstates_options", onCreateScreen__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// Builds the list of the pages and every page, hidden, with its title and its own menu.
 void cFE3DStateOptions::onCreateScreen()
 {
     createMenuScreen(450.0f, kFETitleOptions, kCommand_Select | kCommand_Previous);
@@ -764,9 +770,9 @@ void cFE3DStateOptions::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(Pages[i].TitleID);
-        item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(COLOUR_YELLOW);
+        item->setUnfocusedColour(COLOUR_WHITE);
+        item->setColour(COLOUR_WHITE);
         item->ID = i;
         menu->addEntry(item);
 
@@ -805,6 +811,7 @@ void cFE3DStateOptions::onCreateScreen()
         t4Vector boxSize;
         Pages[i].Menu->getSize(&size);
         getTitlePanel()->getExtent(&low, &high);
+        // Centre the menu of the page between the title and the edge below; three pages have places of their own.
         float y = high.Vector.Y;
         y -= low.Vector.Y;
         getMenuPanel()->getSize(&boxSize);
@@ -869,17 +876,17 @@ INCLUDE_ASM("fe/fe3dstates_options", showControllerLabels__17cFE3DStateOptionsP9
 void cFE3DStateOptions::showControllerLabels(cListNode* selection)
 {
     cFE3DWEntry* item = 0;
-    int value = selection->ID;
+    int option = selection->ID;
     cFE3DMenu* menu = Pages[kOptionsPage_Controller].Menu;
-    if (value == kOptionDone) {
+    if (option == kOptionDone) {
         return;
     }
-    if (value <= kControllerOption_Pro) {
-        if (value >= kControllerOption_VibrationOff) {
-            value = menu->Selected->ID;
+    if (option <= kControllerOption_Pro) {
+        if (option >= kControllerOption_VibrationOff) {
+            option = menu->Selected->ID;
         }
     }
-    switch (value) {
+    switch (option) {
     case kControllerOption_Vibration1P:
     case kControllerOption_Controller1P:
         item = static_cast<cFE3DWEntry*>(menu->List.getByID(kControllerOption_Controller1P));
@@ -1112,6 +1119,7 @@ cFE3DState* cFE3DStateOptions::createNextState()
 
 INCLUDE_ASM("fe/fe3dstates_options", onSelectionChange__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
+// Moves the two arrows to the new entry, if that is a list or a bar, and lets a change of the entry itself take effect.
 void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::onSelectionChange(previous, next);
@@ -1219,6 +1227,8 @@ void cFE3DStateOptions::onValueChange(const int* bar)
 
 INCLUDE_ASM("fe/fe3dstates_options", onSelect__17cFE3DStateOptionsP11cFE3DWidget);
 #ifdef SKIP_ASM
+// On the list a page is opened. An entry of the memory card page opens the card's screen; on the others only the last line,
+// Done, does something: it keeps the settings and goes back.
 void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
 {
     if (Page == kOptionsPage_None) {
@@ -1299,6 +1309,7 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_options", onBack__17cFE3DStateOptionsP11cFE3DWidget);
 #ifdef SKIP_ASM
+// Goes back from a page to the list, with the settings as they were when the page was opened.
 void cFE3DStateOptions::onBack(cFE3DWidget* widget)
 {
     switch (Page) {

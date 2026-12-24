@@ -29,6 +29,9 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
+// Descriptive name: the loudest step of a volume.
+enum { kMaxVolume = 11 };
+
 // Descriptive name: the caption of the debug menu's second line.
 extern char gDebugMenuCaption[];
 
@@ -309,7 +312,7 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
     case kDebugItem_Replay:
         gMenuSystem.activate(0);
         cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayReplay, -1);
-        cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->setState(1);
+        cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->setState(REPLAY_OVERLAY_PLAYING);
         return MIR_Null;
     }
     return MIR_Null;
@@ -398,13 +401,13 @@ const tCFMEnumTag PresetNames[] = { // descriptive name
 };
 
 cSoundVolumeMenu::cSoundVolumeMenu()
-    : MusicVolumeItem(kSoundItem_MusicVolume, &MusicVolume, 0, 11, "Music Volume"),
-      SFXVolumeItem(kSoundItem_SFXVolume, &SFXVolume, 0, 11, "SFX Volume"),
-      PAVolumeItem(kSoundItem_PAVolume, &PAVolume, 0, 11, "PA Volume"),
-      SpeechVolumeItem(kSoundItem_SpeechVolume, &SpeechVolume, 0, 11, "Character Speech Volume"),
-      DSPVolumeItem(kSoundItem_DSPVolume, &DSPVolume, 0, 11, "DSP Volume"),
-      BassVolumeItem(kSoundItem_BassVolume, &BassVolume, 0, 11, "Bass Volume"),
-      MasterVolumeItem(kSoundItem_MasterVolume, &MasterVolume, 0, 11, "Master Volume"),
+    : MusicVolumeItem(kSoundItem_MusicVolume, &MusicVolume, 0, kMaxVolume, "Music Volume"),
+      SFXVolumeItem(kSoundItem_SFXVolume, &SFXVolume, 0, kMaxVolume, "SFX Volume"),
+      PAVolumeItem(kSoundItem_PAVolume, &PAVolume, 0, kMaxVolume, "PA Volume"),
+      SpeechVolumeItem(kSoundItem_SpeechVolume, &SpeechVolume, 0, kMaxVolume, "Character Speech Volume"),
+      DSPVolumeItem(kSoundItem_DSPVolume, &DSPVolume, 0, kMaxVolume, "DSP Volume"),
+      BassVolumeItem(kSoundItem_BassVolume, &BassVolume, 0, kMaxVolume, "Bass Volume"),
+      MasterVolumeItem(kSoundItem_MasterVolume, &MasterVolume, 0, kMaxVolume, "Master Volume"),
       StereoModeItem(kSoundItem_StereoMode, &StereoMode, "Stereo Mode", 3, StereoModeNames),
       PresetItem(kSoundItem_Preset, &Preset, "Presets", kSoundPreset_Count, PresetNames),
       LanguageItem(kSoundItem_Language, &Language, "Language", 5, LanguageNames),
@@ -458,16 +461,16 @@ void cSoundVolumeMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case kSoundItem_MasterVolume:
-        gpBXAudio->SetCurrVolume(keVolumeControl_Master, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(keVolumeControl_Master, bracket(0.0f, MasterVolume * (1.0f / kMaxVolume), 1.0f));
         break;
     case kSoundItem_MusicVolume:
-        gpBXAudio->SetCurrVolume(keVolumeControl_Music, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(keVolumeControl_Music, bracket(0.0f, MusicVolume * (1.0f / kMaxVolume), 1.0f));
         break;
     case kSoundItem_SFXVolume:
-        gpBXAudio->SetCurrVolume(keVolumeControl_SFX, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(keVolumeControl_SFX, bracket(0.0f, SFXVolume * (1.0f / kMaxVolume), 1.0f));
         break;
     case kSoundItem_PAVolume:
-        gpBXAudio->SetCurrVolume(keVolumeControl_PA, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(keVolumeControl_PA, bracket(0.0f, PAVolume * (1.0f / kMaxVolume), 1.0f));
         break;
     case kSoundItem_Preset:
         gpBXAudio->SetPreset(Preset);

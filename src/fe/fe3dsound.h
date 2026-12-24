@@ -92,7 +92,7 @@ public:
     // Descriptive name: says the line of a character.
     virtual void sayCharacterName(signed char rider) {}
     // Descriptive name: ends the music when the player has chosen a venue. The argument isn't used.
-    virtual void playVenueChosen(int value) {}
+    virtual void playVenueChosen(int unused) {}
     // Descriptive name: says the line of a venue.
     virtual void sayVenueName(signed char venue) {}
     // Descriptive name: fades the music out over a second.
@@ -200,11 +200,11 @@ public:
 // The front end's sound (RTTI name): it hands everything on to the audio manager. The functions are described above.
 class cFE3DSound : public cFE3DSoundBase {
 public:
-    cFE3DSound(int value);
+    cFE3DSound(int soundSet);
     virtual ~cFE3DSound();
     virtual void sayLine(int line);
     virtual void sayCharacterName(signed char rider);
-    virtual void playVenueChosen(int value);
+    virtual void playVenueChosen(int unused);
     virtual void sayVenueName(signed char venue);
     virtual void fadeOutMusic();
     virtual void nextSong();

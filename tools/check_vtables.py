@@ -50,7 +50,6 @@ from check_jumptables import Object
 from check_strings import DATA, ELF, ROOT
 
 KNOWN = os.path.join("doc", "evidence", "vtables_known.tsv")
-ALIAS = {"__pure_virtual": "cxxabi____pure_virtual"}
 Table = collections.namedtuple("Table", "unit name start slots")     # start: (delta, class); slots: [(delta, index, name)]
 
 
@@ -154,7 +153,7 @@ def compare(table, address, retail):
     if table.start[1].startswith("__tf") and cls != table.start[1][4:]:
         wrong[f"type:{table.start[1][4:]}"] = f"type info of {table.start[1][4:]}, retail's of {cls}"
     for i, (ours, retails) in enumerate(zip(table.slots, theirs)):
-        name, function = ALIAS.get(ours[2], ours[2]), retails[2]
+        name, function = ours[2], retails[2]
         shown = retail.names.get(function)
         a = retail.syms.get(name) or match_rules._call_address(name)      # an override can have its base's func_ name
         key = f"{i}:{a:08X}" if a else f"{i}:{name}"

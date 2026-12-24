@@ -69,9 +69,9 @@ public:
     // Descriptive name: whether a shown overlay pauses the game.
     bool isGamePaused();
     // Descriptive name: Shows the overlay with this index for a player.
-    void showOverlay(int index, int arg);
+    void showOverlay(int overlay, int view);
     // Descriptive name: Hides the overlay with this index for a player.
-    void hideOverlay(int index, int arg);
+    void hideOverlay(int overlay, int view);
     // Descriptive name: Gives the overlays the pad to read.
     void setPad(int pad);
     // Descriptive name: saves the flags of every overlay.
@@ -170,9 +170,9 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg) {}
+    virtual void onShow(int view) {}
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg) {}
+    virtual void onHide(int view) {}
     // Descriptive name: whether the overlay is shown and hidden for each view by itself.
     virtual bool isPerView() { return false; }
     // Descriptive name: Returns the overlay picture with this index.
@@ -197,9 +197,9 @@ public:
     // Descriptive name: Returns the buttons that were just pressed on a pad, repeated while held.
     int getPressedRepeat(int pad);
     // Descriptive name: Shows the overlay for a player.
-    void show(int arg);
+    void show(int view);
     // Descriptive name: Hides the overlay for a player.
-    void hide(int arg);
+    void hide(int view);
     // Descriptive name: draws the back of the overlay if it is shown in the current view.
     void renderBackForView();
     // Descriptive name: draws the front of the overlay if it is shown in the current view.

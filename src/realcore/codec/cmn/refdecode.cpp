@@ -8,7 +8,7 @@ INCLUDE_ASM("realcore/codec/cmn/refdecode", REF_decode__FPCvPvi);
 #ifdef SKIP_ASM
 // Unpacks RefPack data (EA's LZ77 format) into dest and returns the unpacked size. The header is a
 // 2-byte type (bit 0x8000: 4-byte sizes, bit 0x100: a packed size comes first) and the unpacked size; then each command
-// copies 0-3 (or up to 112) literal bytes and a match.
+// copies 0-3 (or up to 112) literal bytes and a match. The loop that copies a match runs once more than its count.
 int REF_decode(const void* src, void* dest, int)
 {
     const unsigned char* s = static_cast<const unsigned char*>(src);

@@ -9,7 +9,7 @@
 struct tPatchCacheRef;
 class cPS2GraphicsMan;
 
-// The patch manager's interface (SSX 3 name). Only a vtable pointer; every virtual is pure.
+// The patch manager's interface; cPS2BezierMan has the functions.
 class cBezierMan {
 public:
     virtual ~cBezierMan() {}
@@ -28,9 +28,9 @@ public:
     virtual bool IsShadowsEnabled() = 0;
     virtual void ClearPatches() = 0;
     virtual void DrawPatches(cPS2GraphicsMan* gfxMan) = 0;
-    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag) = 0;
-    virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
-                               int index) = 0;
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool clipped) = 0;
+    virtual void QueueProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
+                                        float unusedValue, int texture) = 0;
 };
 
 // The textures AddPatch draws a patch with.
@@ -41,11 +41,11 @@ struct tPatchCacheRef {
 
 // What QueueProjectiveTexture was given.
 struct tQueuedEntry {
-    /* 0x00 */ t4Vector Vector;
-    /* 0x10 */ t4Matrix First;
-    /* 0x50 */ t4Matrix Second;
-    /* 0x90 */ float Value;
-    /* 0x94 */ int Index;
+    /* 0x00 */ t4Vector Position; // nothing reads it
+    /* 0x10 */ t4Matrix ClipMatrix; // from the world to the box the texture falls on
+    /* 0x50 */ t4Matrix UVMatrix; // from the world to the texture
+    /* 0x90 */ float UnusedValue;
+    /* 0x94 */ int Texture;
 };
 
 // Which list an entry is on (descriptive names; an enum because its store doesn't alias the lists' counts).
@@ -59,7 +59,7 @@ enum ePatchList {
 // One 0x18-byte entry of the patch pool; the lists run through Next.
 struct tPatchEntry {
     /* 0x00 */ ePatchList Type;
-    /* 0x04 */ int FirstProgram; // 3 if AddPatch's flag was set, else 0: which programs draw it
+    /* 0x04 */ int FirstProgram; // 3 for a clipped patch, else 0: which programs draw it
     /* 0x08 */ unsigned char Lod[4];
     /* 0x0C */ short Texture;
     /* 0x0E */ short LightMap; // its texture, or -1
@@ -101,10 +101,10 @@ public:
     virtual bool IsShadowsEnabled() { return mShadowsEnabled; }
     virtual void ClearPatches();
     virtual void DrawPatches(cPS2GraphicsMan* gfxMan);
-    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool clipped);
     // Descriptive name: Adds a projective texture to the queue for the patches.
-    virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
-                               int index);
+    virtual void QueueProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
+                                        float unusedValue, int texture);
     // Descriptive name: allocates the patch pool and clears the lists (Init).
     // Descriptive name: Allocates the patch pool and clears the patch lists.
     void InitPatchPool();

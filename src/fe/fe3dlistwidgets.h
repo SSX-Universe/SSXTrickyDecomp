@@ -34,6 +34,13 @@ public:
     /* 0x114 */ cList List;
 };
 
+// Descriptive names: the actions that cFE3DWNameEntry has a sound for.
+enum tNameEntrySound {
+    kNameEntrySound_Move = 0,
+    kNameEntrySound_Select = 1,
+    kNameEntrySound_Back = 2
+};
+
 // The table of letters a name is entered with. Size at least 0x123.
 class cFE3DWNameEntry : public cFE3DWidget {
 public:
@@ -59,7 +66,7 @@ public:
     // Descriptive name: Returns the selected character.
     char getSelectedChar();
     // Descriptive name: Selects a character.
-    void selectChar(char value);
+    void selectChar(char character);
     // Descriptive name: Returns the scale of the characters.
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the characters.
@@ -81,7 +88,7 @@ public:
     virtual int isNameEntry() { return 1; }
     // Descriptive names: the sounds of moving, choosing and going back.
     char getSound(int index) { return Sounds[index]; }
-    void setSound(int index, char value) { Sounds[index] = value; }
+    void setSound(int action, char sound) { Sounds[action] = sound; }
 
     // Descriptive name: The cell of the letter table that is chosen.
     /* 0x110 */ int CurrentCell;
@@ -116,7 +123,7 @@ public:
     virtual void format();
 
     // Descriptive name: puts a string into the bottom line, if that is empty.
-    void addLine(int value);
+    void addLine(int textId);
     // Descriptive name: Moves every line up by one and empties the last.
     void scrollUp();
     // Descriptive name: Moves every line down by one and empties the first.
@@ -128,7 +135,7 @@ public:
     // Descriptive name: Empties every line.
     void clearLines();
     // Descriptive name: Stores the scrolling speed, kept in a range.
-    void setSpeed(float value);
+    void setSpeed(float speed);
     // Descriptive name: Returns the scale of the text.
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the text.

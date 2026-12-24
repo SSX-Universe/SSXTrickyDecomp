@@ -1,5 +1,8 @@
+// Descriptive names: the columns of kRiderModelParts and kHeadModelParts.
+enum { kRiderPart_Body, kRiderPart_Pack, kRiderPart_Unused, NUM_RIDER_PARTS };
+enum { kHeadPart_Goggles, kHeadPart_Hair, kHeadPart_Head, kHeadPart_Face, kHeadPart_Eyes, NUM_HEAD_PARTS };
 // Descriptive name: the parts of each body model, for each tModelLod.
-static const char* kRiderModelParts[13][4][3] = {
+static const char* kRiderModelParts[13][4][NUM_RIDER_PARTS] = {
     {
         { "Body3000", 0, 0 }, { "Body1500", 0, 0 }, { "Body750", 0, 0 },
         { "BodyShdw750", 0, 0 }
@@ -54,7 +57,7 @@ static const char* kRiderModelParts[13][4][3] = {
     }
 };
 // Descriptive name: the parts of each head model, for each tModelLod.
-static const char* kHeadModelParts[13][4][5] = {
+static const char* kHeadModelParts[13][4][NUM_HEAD_PARTS] = {
     {
         { "Goggles3000", "EddieHair3000", "Head3000", "Face3000", "Eyes3000" },
         { 0, "EddieHair1500", "Head1500", 0, 0 }, { 0, "EddieHair750", "Head750", 0, 0 },

@@ -10,31 +10,31 @@ struct tLightMats; // render/ps2graphicsman.h
 struct t4Matrix;
 class cLightInst;
 
-// The interface of the light manager. Here every function is empty; their names and arguments are those of SSX 3, and nothing
-// in this game proves them.
+// The interface of the light manager. Every function is empty, so nothing in the game shows what they are for: the names and
+// arguments are SSX 3's.
 class cLightMan {
 public:
     static cLightMan* construct(); // makes the platform's light manager
     static cLightMan* getTheLightMan() { return TheLightMan; }
     cLightMan();
     virtual ~cLightMan();
-    virtual cLightInst* GetLightObj(int index) = 0;                                           // slot 1
-    virtual void Init(int numLights) = 0;                                                     // slot 2
-    virtual void Purge() = 0;                                                                 // slot 3
-    virtual void CreateLights(tLightRecord* lights, int count, int first) = 0;                // slot 4
-    virtual void ResetDynamicLights() = 0;                                                    // slot 5
-    virtual int GetDynamicLight() = 0;                                                        // slot 6
-    virtual void SetAmbient(const tARGB& colour) = 0;                                         // slot 7
-    virtual void CreateAmbient(int index, const tARGB& colour, float intensity) {}            // slot 8
-    virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, // slot 9
+    virtual cLightInst* GetLightObj(int index) = 0;
+    virtual void Init(int numLights) = 0;
+    virtual void Purge() = 0;
+    virtual void CreateLights(tLightRecord* lights, int count, int first) = 0;
+    virtual void ResetDynamicLights() = 0;
+    virtual int GetDynamicLight() = 0;
+    virtual void SetAmbient(const tARGB& colour) = 0;
+    virtual void CreateAmbient(int index, const tARGB& colour, float intensity) {}
+    virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction,
                                    float intensity) = 0;
-    virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position,        // slot 10
+    virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position,
                              float radius, int flags) = 0;
-    virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position,         // slot 11
+    virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position,
                             const t3Vector& direction, float innerAngle, float outerAngle, int flags, float radius) = 0;
-    virtual void LoadLight(int light, int channel) {}                                         // slot 12
-    virtual void SetChannel(int light, int channel) {}                                        // slot 13
-    virtual void ClearChannel(int channel) {}                                                 // slot 14
+    virtual void LoadLight(int light, int channel) {}
+    virtual void SetChannel(int light, int channel) {}
+    virtual void ClearChannel(int channel) {}
 
     static cLightMan* TheLightMan; // set by the constructor
 };

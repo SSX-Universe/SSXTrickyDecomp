@@ -19,7 +19,7 @@ class cFE3DGeometry : public cFE3DThing {
 public:
     cFE3DGeometry() : Instance(0) {}
     virtual ~cFE3DGeometry() {}
-    virtual void render(int value);
+    virtual void render(int matrix);
 
     // Descriptive name: Looks up the course instance to draw by its name.
     void setInstanceByName(char* name); // finds the instance of that name
@@ -34,7 +34,7 @@ class cFE3DMovieGeometry : public cFE3DGeometry {
 public:
     cFE3DMovieGeometry() : Stream(-1) {}
     virtual ~cFE3DMovieGeometry();
-    virtual void render(int value);
+    virtual void render(int matrix);
 
     // Descriptive name: Opens the movie file that is played on the instance.
     void openMovie(const char* file);
@@ -82,7 +82,7 @@ class cFE3DAnimRotate : public cFE3DAnim {
 public:
     cFE3DAnimRotate() {}
     virtual ~cFE3DAnimRotate() {}
-    virtual void render(int value);
+    virtual void render(int matrix);
     virtual void update();
 
     // Descriptive name: Stores the rotations that the animation moves between.
@@ -101,7 +101,7 @@ class cFE3DAnimTranslate : public cFE3DAnim {
 public:
     cFE3DAnimTranslate() {}
     virtual ~cFE3DAnimTranslate() {}
-    virtual void render(int value);
+    virtual void render(int matrix);
 
     // Descriptive name: Stores the positions that the animation moves between.
     void setRange(const t4Vector& from, const t4Vector& to)
@@ -209,7 +209,7 @@ class cFE3DCamera : public cFE3DThing {
 public:
     cFE3DCamera();
     virtual ~cFE3DCamera() { destroyListNode(); }
-    virtual void render(int value);
+    virtual void render(int matrix);
     // Descriptive name: Returns the field of view.
     float getFieldOfView() { return FieldOfView; }
 
@@ -242,7 +242,7 @@ public:
     cFE3DCameraScripted();
     virtual ~cFE3DCameraScripted() { destroyListNode(); }
     virtual void destroyListNode();
-    virtual void render(int value);
+    virtual void render(int matrix);
     virtual void update();
     // Descriptive name: Returns the index of the current camera script.
     int getScript() { return Script; }
@@ -266,7 +266,7 @@ class cFE3DCameraCombined : public cFE3DCamera {
 public:
     cFE3DCameraCombined();
     virtual ~cFE3DCameraCombined() { destroyListNode(); }
-    virtual void render(int value);
+    virtual void render(int matrix);
     virtual void update();
     // Descriptive name: Whether the camera has finished moving; the plain camera always has.
     virtual int isFinished();
@@ -284,7 +284,7 @@ public:
     // Descriptive name: moves the camera for the choice of an outfit, or back.
     void moveForBody(int back);
     // Descriptive name: moves the camera to one of the front end's places.
-    int goToPlace(int value); // tFE3DCameraPlace
+    int goToPlace(int place); // tFE3DCameraPlace
     // Descriptive name: moves the camera left to the venue.
     void moveToPreviousVenue(char index);
     // Descriptive name: moves the camera right to the venue.

@@ -45,9 +45,9 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
 
     // Descriptive name: Puts the replay panel at the resting place for its state.
     void snapPanel();
@@ -56,7 +56,7 @@ public:
     // Descriptive name: Draws the text of the replay's state.
     void drawStateText();
     // Descriptive name: shows a message over the replay for a while.
-    void showMessage(int value);
+    void showMessage(int textId);
     // Descriptive name: sets the view up in which the timeline is drawn.
     void beginTimelineView();
     // Descriptive name: ends the view that beginTimelineView set up.
@@ -191,9 +191,9 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
 

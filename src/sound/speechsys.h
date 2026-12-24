@@ -21,8 +21,9 @@ public:
 // The speech library's callback for a sample request: the bank holding it, or -1.
 int findSpeechBank(int request);
 
-// Loads a speech bank, or returns 0.
-cSpeechBank* LoadSpeechBank(const char* name, void* data);
+// Makes a speech bank from its header, which is loaded from the bank's .hdr file when none is given. Returns 0 if there
+// is no such file.
+cSpeechBank* LoadSpeechBank(const char* name, void* header);
 
 class cSpeechInstance;
 
@@ -96,7 +97,7 @@ public:
     int FindBank(tSpeechSample* sample);
     // Descriptive name: Plays the channel's next speech when it is ready.
     void Update(int channel);
-    void AddBank(const char* name, void* data);
+    void AddBank(const char* name, void* header);
     void Purge();
     int IsPlaying();
     // Descriptive name: turns the timing against the other stream on or off.
@@ -104,15 +105,15 @@ public:
     // Descriptive name: -1 holds the samples until they are released.
     void SetHold(int hold);
     // Descriptive name. That the original had this function is a guess.
-    void SetPosition(t4vect* position, void* ptr)
+    void SetPosition(t4vect* position, void* speaker)
     {
         mPosition = position;
-        mPtr = ptr;
+        mPtr = speaker;
     }
 
     /* 0x000 */ int mStream;
     /* 0x004 */ int mSyncStream; // descriptive name: the stream this one's samples are timed against, or -1
-    /* 0x008 */ char Unknown008[0x60];
+    /* 0x008 */ char Unknown008[0x60]; // a text that only the constructor touches: it empties it
     /* 0x068 */ char mBasePath[0x60]; // SSX 3's name
     /* 0x0C8 */ struct {
         void* mData;
@@ -124,7 +125,7 @@ public:
     /* 0x348 */ int mSync; // descriptive name: whether they are
     /* 0x34C */ int mHold; // descriptive name: -1 holds the samples until they are released
     /* 0x350 */ t4vect* mPosition;
-    /* 0x354 */ void* mPtr;
+    /* 0x354 */ void* mPtr; // who speaks (a tSpeaker), or NARRATOR_CAN_STOP; the sound keeps it as its user pointer
     /* 0x358 */ void* mSlotData[4]; // freed with REAL__MEM_free
     /* 0x368 */ float mRadius; // size 0x36C
 };

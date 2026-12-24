@@ -3,6 +3,13 @@
 
 #include "render/graphicsman.h"
 
+// How a list of registers gets to the GS (descriptive names).
+enum tGSListType {
+    kGSList_Call = 0, // the chain calls it as a subroutine
+    kGSList_Direct = 1, // it stands in the chain
+    kGSList_Unpack = 2, // it goes to the VU1's memory first, for a program to send on
+};
+
 // Descriptive name: a list of GS register writes being built. Each entry is a 64-bit value followed by its register number.
 // The code is in render/bxps2ds.
 struct cGSPacket {
@@ -129,7 +136,7 @@ public:
     void AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet);
     void SetNewTextureData(const char* data, const char* clut, int textureId);
     // Descriptive name: starts a new list of textures to load.
-    void beginLoad(int flags);
+    void beginLoad(int memFlags);
     // Descriptive name: gives up all textures and the memory laid out for them.
     void freeTextures();
     // Descriptive name: divides the GS memory up among the textures and uploads the locked ones.
@@ -152,7 +159,7 @@ public:
     int Swizzle4Tile(int width, int height, unsigned char* src, unsigned char* dst);
     int Swizzle8Tile(int width, int height, unsigned char* src, unsigned char* dst);
     int Swizzle4(int width, int height, unsigned char* src, unsigned char* dst);
-    int Swizzle8(int width, int height, char* buffer, char* data);
+    int Swizzle8(int width, int height, char* source, char* dest);
 
     // Adds a texture to the list being loaded. Returns its id.
     int AddTexture(const char* data, unsigned int width, unsigned int height, unsigned int mipLevels, int texelFormat,

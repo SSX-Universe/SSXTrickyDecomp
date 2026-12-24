@@ -1,6 +1,7 @@
 #ifndef FE_FE3DSTATES_TITLE_H
 #define FE_FE3DSTATES_TITLE_H
 
+#include "object/nodesignals.h"
 #include "bx/core/hashname.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dscene.h"
@@ -17,7 +18,7 @@
 // Functions of other units that the screens call. The first word of a stage function's name says whether it moves the camera
 // and starts music too (enter), opens a mode's scene (show), or only says a line (say).
 // Descriptive name: Sends a signal to the instance's node, if there is one.
-// The front end's models take a tTexFlipSignal (object/railmannode.h): 2 sets the texture, 4 shows or hides the model.
+// The front end's models take a tTexFlipSignal .
 void signalInstance(cFE3DThing* thing, int signal, float arg);
 // Descriptive name: says the line of two players.
 void sayTwoPlayersLine(tFE3DStage* stage);

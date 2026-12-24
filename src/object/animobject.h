@@ -73,11 +73,11 @@ class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
 public:
     cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
                     int cacheNow);
-    cAnimObjectNode(int bucket, cBxReplayFrame* data);
+    cAnimObjectNode(int bucket, cBxReplayFrame* frame);
     virtual ~cAnimObjectNode();
     virtual void update();
     virtual void render();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void signal(int signal, float arg);
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     // Descriptive name: moves the bounds to where the object is.
@@ -116,11 +116,11 @@ public:
 class cAnimDeltaNode : public cAnimObjectNode {
 public:
     cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
-    cAnimDeltaNode(int bucket, cBxReplayFrame* data);
+    cAnimDeltaNode(int bucket, cBxReplayFrame* frame);
     virtual ~cAnimDeltaNode() {}
     virtual void update();
     virtual void signal(int signal, float arg);
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x68 */ float Delta;
 };
@@ -140,13 +140,13 @@ public:
 class cAnimComboNode : private cAnimComboNodeState, public cAnimObjectNode {
 public:
     cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
-    cAnimComboNode(int bucket, cBxReplayFrame* data);
+    cAnimComboNode(int bucket, cBxReplayFrame* frame);
     virtual ~cAnimComboNode();
     virtual void cacheFrame();
     virtual void signal(int signal, float arg);
     virtual void loseFocus();
     virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x84 */ t4Matrix* ComboXform;
 };
@@ -162,13 +162,13 @@ public:
 class cAnimTexFlipNode : private cAnimTexFlipNodeState, public cAnimObjectNode {
 public:
     cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
-    cAnimTexFlipNode(int bucket, cBxReplayFrame* data);
+    cAnimTexFlipNode(int bucket, cBxReplayFrame* frame);
     virtual ~cAnimTexFlipNode() {}
     virtual void update();
     virtual void render();
     // Descriptive name: draws the instance with the matrices of its animated meshes.
     virtual void drawInstance(const t4Matrix* transform, int clip);
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x80 */ cTexFlip Flip;
 };
