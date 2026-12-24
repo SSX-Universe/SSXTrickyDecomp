@@ -1551,6 +1551,7 @@ gStrTrickNameGrab = 0x00320B58;
 gKickerSpecial = 0x00320CF0;
 gWallSpecial = 0x00320F40;
 gRiderSequenceInfo = 0x00325FA8; // descriptive
+D_0032B390 = 0x0032B390; // size:0x3910
 gPrizes = 0x00335400; // size:0x258 descriptive
 D_00335658 = 0x00335658; // size:0xC0
 kRiderAnimSuffix = 0x00336650; // descriptive

@@ -3,6 +3,9 @@
 # `<unit> =<symbol> <address>`: the symbol is assigned outright (COMMON symbols such as the type info objects).
 # tools/unit_link_place.py --write <unit> finds them; only lines of linked units take effect.
 _Unknown/tu_0010AFE8 .bss 0x003BBED0
+_Unknown/tu_00166840 .bss 0x003CBF98
+_Unknown/tu_00166840 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00166840 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_00167208 .bss 0x003CBFC8
 _Unknown/tu_0016E870 .bss 0x003CD950
 _Unknown/tu_001790B8 .bss 0x003CDBE8
