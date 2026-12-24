@@ -233,7 +233,7 @@ public:
     eControlState getControlState() { return ControlState; }
     virtual void flagEventPathEvent(tPathEventNode* event);
     // Descriptive name: shakes the player's pad when the rider hits a surface, by the speed into it.
-    virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    virtual void rumbleOnHit(const t4Vector& position, const t4Vector& velocity, const t4Vector& normal);
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float value);
     // Descriptive name: how skilled the rider is, 1 being the most.
@@ -310,9 +310,9 @@ public:
     bool updateGround(); // whether there is ground under the board
     void setupLean(float value);
     // Descriptive name: updates how far the grab is tweaked.
-    bool updateTweak(bool start, int tweak);
+    bool updateTweak(bool isTweaking, int grab);
     void setupRailBalance(float value);
-    void setupCrouchBrake(float first, float second);
+    void setupCrouchBrake(float crouch, float brake);
     // Descriptive name: moves the crouch towards a value, unless the rider brakes.
     void moveCrouch(float value);
     // Descriptive name: moves the brake towards a value, unless the rider crouches; mirrors it when the lean changes
@@ -503,5 +503,8 @@ public:
     /* 0x5AF0 */ int BoardSoundSteps; // while the board sounds come back
     /* 0x5AF4 */ char Unknown5AF4[0xC];
 };
+
+// Descriptive name: the mask of one of the rider's bones (tRiderJoint), for an animation that moves only some of them.
+#define boneMask(bone) Model.getMask(Model.PartSkeletons[0], bone)
 
 #endif /* AI_BOARDER_H */
