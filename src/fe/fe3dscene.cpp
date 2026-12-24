@@ -811,7 +811,7 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot2__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::unknownSlot2()
 {
-    if (!Sound->isMusicDone()) {
+    if (!Sound->isNarratorDone()) {
         return 0;
     }
     Unknown08 = 0;

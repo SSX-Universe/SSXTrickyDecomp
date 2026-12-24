@@ -15,6 +15,54 @@ struct tSpokenSequence;
 struct tInstanceRecord;
 class cWipeOutMotion; // the rider's wipeout motion (RTTI name, ai/boarderhandler.h)
 
+// SSX 3's enum with Tricky's controls; Jukebox and Uber are named after data/config/audio.inf.
+enum eVolumeControl {
+    keVolumeControl_Master = 0,
+    keVolumeControl_Music = 1,
+    keVolumeControl_PA = 2,
+    keVolumeControl_Character = 3,
+    keVolumeControl_SFX = 4,
+    keVolumeControl_Jukebox = 5,
+    keVolumeControl_Uber = 6,
+    keVolumeControl_Num = 7
+};
+
+// Descriptive name: the sound banks. Up to TRICKY they have the words of data/config/banks.inf (TRACK is its "BANK").
+enum tSoundBank {
+    SOUND_BANK_MAIN = 0,
+    SOUND_BANK_BOARD = 1,
+    SOUND_BANK_TRACK = 2,
+    SOUND_BANK_CROWD = 3,
+    SOUND_BANK_AUX = 4,
+    SOUND_BANK_TRICKY = 5,
+    SOUND_BANK_SWAP = 6,
+    SOUND_BANK_CHARACTER = 7,
+    SOUND_BANK_MUSIC = 8,       // the beats of the event's first song; 9 to 11, the other songs', share its memory
+    SOUND_BANK_MENU_MUSIC = 12,
+    SOUND_BANK_LOADING = 13
+};
+
+// Descriptive name: the streams, and the two speech channels that play on them.
+enum tSoundStream {
+    SOUND_STREAM_NARRATOR = 0,
+    SOUND_STREAM_AMBIENCE = 2, // the jukebox's as well
+    SOUND_STREAM_CHARACTER = 3,
+    SOUND_STREAM_NONE = 4
+};
+enum tSpeechChannel {
+    SPEECH_NARRATOR = 0,
+    SPEECH_CHARACTER = 1
+};
+
+// Descriptive name: the bits of cBXAudio::LinesSaid.
+enum tLineSaid {
+    LINE_SAID_RESULT = 0x1,
+    LINE_SAID_LESSON_0 = 0x2,
+    LINE_SAID_LESSON_1 = 0x4,
+    LINE_SAID_LESSON_2 = 0x8,
+    LINE_SAID_RESULTS_SCREEN = 0x10
+};
+
 // One volume control's levels. Tricky's layout, not SSX 3's (tSoundVolume has no ducked level here). Size 0xC.
 struct tSoundVolume {
     /* 0x0 */ float setVolume;
@@ -208,8 +256,8 @@ public:
     cBoarder* GetFocusRider(int viewport);
     // Descriptive name: Stops the music and the speech.
     void StopMusicAndSpeech();
-    // Descriptive name: whether the music stream has no more requests.
-    int isMusicDone();
+    // Descriptive name: whether the narrator has nothing left to say.
+    int isNarratorDone();
     int GetPreset() { return mPreset; }
     // Descriptive name: returns the amount of announcer speech.
     float GetSpeechAmount() { return SpeechAmount; }
@@ -448,11 +496,11 @@ public:
     /* 0x383C */ float SpeechAmount; // how much the announcer talks, 0 to 1 (the option "MC verbosity")
     /* 0x3840 */ bool Unknown3840;
     /* 0x3844 */ tArcadeSFX mArcadeSFX; // the option for arcade sounds (SSX 3's name)
-    /* 0x3848 */ tSoundVolume mSoundVolume[7];
+    /* 0x3848 */ tSoundVolume mSoundVolume[keVolumeControl_Num];
     /* 0x389C */ float BeatVolume; // the volume control of the music's beats
     /* 0x38A0 */ float mWindVolume; // zeroed by EndWind
     /* 0x38A4 */ bool mWindPlaying;
-    /* 0x38A8 */ float mDuckLevel[7];
+    /* 0x38A8 */ float mDuckLevel[keVolumeControl_Num];
     /* 0x38C4 */ bool mDucking; // SSX 3's names
     /* 0x38C8 */ unsigned int mCurDuck;
     /* 0x38CC */ float mDuckStep;

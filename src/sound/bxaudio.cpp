@@ -218,7 +218,7 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
       Unknown7430(0),
       Unknown7434(0),
       PanelSoundHandle(0),
-      mDuckStream(4),
+      mDuckStream(SOUND_STREAM_NONE),
       mDuckScale(1.0f),
       mStreamIsDucked(0),
       AmbiencePlaying(0),
@@ -235,13 +235,13 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     for (int i = 0; i < 7; i++) {
         mDuckLevel[i] = 1.0f;
     }
-    SetCurrVolume(0, 0.90909094f);
+    SetCurrVolume(keVolumeControl_Master, 0.90909094f);
     mAudioMode = audioMode;
     mPreset = 0;
     SetPreset(0);
     LoadJukeboxNames(kpJukeboxConfigFilename);
-    SetCurrVolume(5, 1.0f);
-    SetCurrVolume(6, 1.0f);
+    SetCurrVolume(keVolumeControl_Jukebox, 1.0f);
+    SetCurrVolume(keVolumeControl_Uber, 1.0f);
     for (int i = 0; i < 4; i++) {
         NumCheckpoints[i] = 0;
     }
@@ -384,7 +384,7 @@ INCLUDE_ASM("sound/bxaudio", SFX_Play2D__8cBXAudioii);
 int cBXAudio::SFX_Play2D(int Bank, int Patch)
 {
     SFX_Begin(Bank, Patch);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     return SFX_End();
 }
 #endif
@@ -441,14 +441,14 @@ void cBXAudio::func_0020EE58(int a, float b)
     StartTunnelAmbience();
     switch (mAudioUpdateState) {
     case MUSIC_UPDATE:
-        DuckToStream(0, gIntroDuckLevel);
-        if (STREAM_Requests(2) < 4) {
+        DuckToStream(SOUND_STREAM_NARRATOR, gIntroDuckLevel);
+        if (STREAM_Requests(SOUND_STREAM_AMBIENCE) < 4) {
             SetAudioUpdateState(PREGAME_UPDATE);
         }
         break;
     case PREGAME_UPDATE:
     case PRERACE_UPDATE:
-        if (STREAM_Requests(2) < 2) {
+        if (STREAM_Requests(SOUND_STREAM_AMBIENCE) < 2) {
             int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
             if (gGameData.Roster.Course == 7 || gGameData.Roster.Course == 3 ||
                 gGameData.Roster.Course == 8 || gGameData.Roster.Course == 0xB) {
@@ -457,7 +457,7 @@ void cBXAudio::func_0020EE58(int a, float b)
                     NextAmbiencePiece = 8;
                 }
             }
-            STREAM_Queue(2, 0, track, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 0, track, 0);
         }
         break;
     case PRECOUNT_UPDATE:
@@ -492,7 +492,7 @@ void cBXAudio::FrontEndLoad(int character)
     FileParser levels(kpAudioConfigFilename, 0x10);
     ReadVolumeScaling(&levels, "FELEVELSCALING", "FE");
     Unknown6E4C = -1;
-    BeatVolume = *GetCurrAppliedVolumePtr(1);
+    BeatVolume = *GetCurrAppliedVolumePtr(keVolumeControl_Music);
     SetAudioUpdateState(FE_UPDATE);
 
     FileParser banks(kpSoundBankConfigFilename, 0x10);
@@ -518,16 +518,16 @@ void cBXAudio::FrontEndLoad(int character)
             if (!stricmp_(id, "MAIN")) {
                 banks.AssignString("MAIN", name);
                 sprintf(file, "%s%s", base, name);
-                BANK_SyncLoad(0, file, 0);
+                BANK_SyncLoad(SOUND_BANK_MAIN, file, 0);
             } else if (!stricmp_(id, key)) {
                 banks.AssignString(key, name);
                 sprintf(file, "%s%s", base, name);
-                BANK_SyncLoad(7, file, 0);
+                BANK_SyncLoad(SOUND_BANK_CHARACTER, file, 0);
             }
         }
     }
     SPEECH_Init();
-    SPEECH_CreateChannel(0, 0, "FE", GetCurrAppliedVolumePtr(2), -1);
+    SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "FE", GetCurrAppliedVolumePtr(keVolumeControl_PA), -1);
     func_00228B88(0, 0);
     ASYNCSYS_Init(0, 0);
 }
@@ -549,12 +549,12 @@ void cBXAudio::StartMenuMusic()
 {
     LinesSaid = 0;
     ScriptEventsOn = 0;
-    DuckToStream(4, 1.0f);
+    DuckToStream(SOUND_STREAM_NONE, 1.0f);
     ResumeAudio();
     if (mAudioMode == 3) {
-        MUSIC_Play("QUADMENU", 0xC, GetCurrAppliedVolumePtr(1));
+        MUSIC_Play("QUADMENU", SOUND_BANK_MENU_MUSIC, GetCurrAppliedVolumePtr(keVolumeControl_Music));
     } else {
-        MUSIC_Play("MENU", 0xC, GetCurrAppliedVolumePtr(1));
+        MUSIC_Play("MENU", SOUND_BANK_MENU_MUSIC, GetCurrAppliedVolumePtr(keVolumeControl_Music));
     }
     sendUrgentEvent(0);
     MUSIC_Pause();
@@ -571,11 +571,11 @@ void cBXAudio::fadeOutMusic()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", isMusicDone__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", isNarratorDone__8cBXAudio);
 #ifdef SKIP_ASM
-int cBXAudio::isMusicDone()
+int cBXAudio::isNarratorDone()
 {
-    return STREAM_Requests(0) == 0;
+    return STREAM_Requests(SOUND_STREAM_NARRATOR) == 0;
 }
 #endif
 
@@ -585,7 +585,7 @@ void cBXAudio::StopMusicAndSpeech()
 {
     MUSIC_Pause();
     ASYNCSYS_CancelAll();
-    ClearAndPurge(0);
+    ClearAndPurge(SPEECH_NARRATOR);
     LinesSaid = 0;
     ScriptEventsOn = 1;
 }
@@ -621,7 +621,7 @@ INCLUDE_ASM("sound/bxaudio", BeginWind__8cBXAudio);
 void cBXAudio::BeginWind()
 {
     if (!mWindPlaying) {
-        SFX_Begin(0, 0x20);
+        SFX_Begin(SOUND_BANK_MAIN, 0x20);
         OPTS_VolControl(&mWindVolume);
         OPTS_CloseOnEnd(false);
         OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleWind));
@@ -777,9 +777,9 @@ INCLUDE_ASM("sound/bxaudio", BeginChatter__8cBXAudioP8cBoarder);
 void cBXAudio::BeginChatter(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
-        SFX_Begin(1, 0);
+        SFX_Begin(SOUND_BANK_BOARD, 0);
         OPTS_Vol(0);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleChatter));
         OPTS_Ptr(rider);
@@ -796,9 +796,9 @@ INCLUDE_ASM("sound/bxaudio", BeginGlide__8cBXAudioP8cBoarderi);
 void cBXAudio::BeginGlide(cBoarder* rider, int surface)
 {
     if (rider->Unknown41C == 1) {
-        SFX_Begin(1, surface * 8 + 4);
+        SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 4);
         OPTS_Vol(0);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleGlide));
         OPTS_Ptr(rider);
@@ -807,9 +807,9 @@ void cBXAudio::BeginGlide(cBoarder* rider, int surface)
         OPTS_Radius(40.0f, -1.0f);
         SFX_End();
     } else {
-        SFX_Begin(1, surface * 8 + 6);
+        SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 6);
         OPTS_Vol(0);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleAIGlide));
         OPTS_CloseOnEnd(false);
@@ -825,9 +825,9 @@ INCLUDE_ASM("sound/bxaudio", BeginCarve__8cBXAudioP8cBoarderi);
 void cBXAudio::BeginCarve(cBoarder* rider, int surface)
 {
     if (rider->Unknown41C == 1) {
-        SFX_Begin(1, surface * 8 + 3);
+        SFX_Begin(SOUND_BANK_BOARD, surface * 8 + 3);
         OPTS_Vol(0);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleCarve));
         OPTS_CloseOnEnd(false);
@@ -981,10 +981,10 @@ void cBXAudio::InGameLoad()
         i--;
     }
     SPEECH_Init();
-    SPEECH_CreateChannel(1, 3, "CHARSPCH", GetCurrAppliedVolumePtr(3), -1);
-    SPEECH_LoadConfig(1, "ANIM");
+    SPEECH_CreateChannel(SPEECH_CHARACTER, SOUND_STREAM_CHARACTER, "CHARSPCH", GetCurrAppliedVolumePtr(keVolumeControl_Character), -1);
+    SPEECH_LoadConfig(SPEECH_CHARACTER, "ANIM");
     ASYNCSYS_Init(0, 0);
-    SPEECH_CreateChannel(0, 0, "NARR", GetCurrAppliedVolumePtr(2), 2);
+    SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "NARR", GetCurrAppliedVolumePtr(keVolumeControl_PA), 2);
     switch (gGameData.Roster.Course) {
     case 0:
     case 1:
@@ -997,7 +997,7 @@ void cBXAudio::InGameLoad()
     case 9:
     case 10:
     case 11:
-        SPEECH_LoadConfig(0, "MC");
+        SPEECH_LoadConfig(SPEECH_NARRATOR, "MC");
         break;
     case 7:
         break;
@@ -1030,27 +1030,27 @@ void cBXAudio::InGameLoad()
                 if (!stricmp_(id, "MAIN")) {
                     banks.AssignString("MAIN", name);
                     sprintf(file, "%s%s", base, name);
-                    BANK_SyncLoad(0, file, 0);
+                    BANK_SyncLoad(SOUND_BANK_MAIN, file, 0);
                 } else if (!stricmp_(id, "BOARD")) {
                     banks.AssignString("BOARD", name);
                     sprintf(file, "%s%s", base, name);
-                    BANK_SyncLoad(1, file, 0);
+                    BANK_SyncLoad(SOUND_BANK_BOARD, file, 0);
                 } else if (!stricmp_(id, "BANK")) {
                     banks.AssignString("BANK", name);
                     sprintf(file, "%s%s", base, name);
-                    BANK_SyncLoad(2, file, 0);
+                    BANK_SyncLoad(SOUND_BANK_TRACK, file, 0);
                 } else if (!stricmp_(id, "CROWD")) {
                     banks.AssignString("CROWD", name);
                     sprintf(file, "%s%s", base, name);
-                    BANK_SyncLoad(3, file, 0);
+                    BANK_SyncLoad(SOUND_BANK_CROWD, file, 0);
                 } else if (!stricmp_(id, "AUX")) {
                     banks.AssignString("AUX", name);
                     sprintf(file, "%s%s", base, name);
-                    BANK_SyncLoad(4, file, 0);
+                    BANK_SyncLoad(SOUND_BANK_AUX, file, 0);
                 } else if (!stricmp_(id, "TRICKY")) {
                     banks.AssignString("TRICKY", name);
                     sprintf(file, "%s%s", base, name);
-                    BANK_SyncLoad(5, file, 0);
+                    BANK_SyncLoad(SOUND_BANK_TRICKY, file, 0);
                 } else if (!stricmp_(id, "SWAP")) {
                     banks.AssignString("SWAP", name);
                     sprintf(file, "%s%s", base, name);
@@ -1059,11 +1059,11 @@ void cBXAudio::InGameLoad()
             }
         }
     }
-    BANK_AllocMem(6, 0x19000, 0, 0);
-    BANK_AllocMem(8, 0x89800, 0, 0);
-    BANK_ShareBank(9, 8);
-    BANK_ShareBank(10, 8);
-    BANK_ShareBank(11, 8);
+    BANK_AllocMem(SOUND_BANK_SWAP, 0x19000, 0, 0);
+    BANK_AllocMem(SOUND_BANK_MUSIC, 0x89800, 0, 0);
+    BANK_ShareBank(9, SOUND_BANK_MUSIC);
+    BANK_ShareBank(10, SOUND_BANK_MUSIC);
+    BANK_ShareBank(11, SOUND_BANK_MUSIC);
     CROWD_Init(kpCrowdConfigFilename, track, GetNumViews(), 3);
     LoadAmbienceNames(kpChantConfigFilename);
     LoadNarratorBreakpoints(track);
@@ -1075,7 +1075,7 @@ INCLUDE_ASM("sound/bxaudio", InGameInit__8cBXAudio);
 void cBXAudio::InGameInit()
 {
     ScriptEventsOn = 1;
-    DuckToStream(4, 1.0f);
+    DuckToStream(SOUND_STREAM_NONE, 1.0f);
     ResumeAudio();
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
         SetAudioUpdateState(INGAME_UPDATE);
@@ -1127,7 +1127,7 @@ void cBXAudio::InGameDeInit()
     StopAllRiderSounds();
     MONITOR_DestroyAll();
     BANKMONITOR_DestroyAll();
-    STREAM_Destroy(2);
+    STREAM_Destroy(SOUND_STREAM_AMBIENCE);
     ASYNCSYS_CancelAll();
     if (mBusy != 0) {
         TIMER_waitticks(2);
@@ -1146,14 +1146,14 @@ void cBXAudio::InGameDeInit()
         }
         bank++;
     } while (bank < 14);
-    BANK_DeallocMem(6);
+    BANK_DeallocMem(SOUND_BANK_SWAP);
     bank = 1;
     do {
         BANK_UnshareBank(bank + 8);
         bank++;
     } while (bank < 4);
-    BANK_DeallocMem(8);
-    BANK_UnLoad(0);
+    BANK_DeallocMem(SOUND_BANK_MUSIC);
+    BANK_UnLoad(SOUND_BANK_MAIN);
     ASYNCSYS_DeInit();
     SPEECH_Deinit();
     ResumeAudio();
@@ -1181,18 +1181,18 @@ INCLUDE_ASM("sound/bxaudio", RestartEvent__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::RestartEvent()
 {
-    DuckToStream(4, 1.0f);
+    DuckToStream(SOUND_STREAM_NONE, 1.0f);
     SetAudioUpdateState(PRECOUNT_UPDATE);
     StopAllRiderSounds();
     MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cBankSys::Play2DCallback));
     BANKMONITOR_DestroyAll();
     StopAmbience();
-    gpBXAudio->STREAM_Purge(2);
-    gpBXAudio->ClearAndPurge(0);
-    gpBXAudio->ClearAndPurge(1);
-    gpBXAudio->STREAM_SetBaseVolume(2, 0x7F);
-    gpBXAudio->STREAM_SetBaseVolume(0, 0x7F);
-    gpBXAudio->STREAM_SetBaseVolume(3, 0x7F);
+    gpBXAudio->STREAM_Purge(SOUND_STREAM_AMBIENCE);
+    gpBXAudio->ClearAndPurge(SPEECH_NARRATOR);
+    gpBXAudio->ClearAndPurge(SPEECH_CHARACTER);
+    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_AMBIENCE, 0x7F);
+    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_NARRATOR, 0x7F);
+    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_CHARACTER, 0x7F);
     EndMusicEvent();
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
@@ -1219,7 +1219,7 @@ void cBXAudio::RestartEvent()
     mTurboRef = 0;
     PlayHistoryTimeout(1);
     PlayHistoryAdd(1, 0, mCounter + 3000, 0);
-    LinesSaid &= ~0x11;
+    LinesSaid &= ~(LINE_SAID_RESULT | LINE_SAID_RESULTS_SCREEN);
     for (int i = 0; i < 4; i++) {
         NumCheckpoints[i] = 0;
     }
@@ -1450,7 +1450,7 @@ INCLUDE_ASM("sound/bxaudio", func_00212300__8cBXAudio);
 void cBXAudio::func_00212300()
 {
     if (FrontEndPart >= MUSIC_DVD_CONTENT) {
-        SFX_Play2D(0, 0x32);
+        SFX_Play2D(SOUND_BANK_MAIN, 0x32);
     }
 }
 #endif
@@ -1459,7 +1459,7 @@ INCLUDE_ASM("sound/bxaudio", func_00212348__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212348()
 {
-    SFX_Play2D(0, 0x30);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x30);
 }
 #endif
 
@@ -1475,7 +1475,7 @@ INCLUDE_ASM("sound/bxaudio", func_00212388__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212388()
 {
-    SFX_Play2D(0, 0x31);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x31);
 }
 #endif
 
@@ -1491,7 +1491,7 @@ INCLUDE_ASM("sound/bxaudio", func_002123C8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002123C8()
 {
-    SFX_Play2D(0, 0x12);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x12);
 }
 #endif
 
@@ -1499,7 +1499,7 @@ INCLUDE_ASM("sound/bxaudio", func_002123F8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002123F8()
 {
-    SFX_Play2D(0, 0x32);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x32);
 }
 #endif
 
@@ -1513,8 +1513,8 @@ void cBXAudio::func_00212428()
     if (!over) {
         BANKMONITOR_StopHandle(Unknown7430, 0.0f, MONITOR_BANK);
     }
-    SFX_Begin(0, 0x10);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x10);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     Unknown7430 = SFX_End();
 }
 #endif
@@ -1529,8 +1529,8 @@ void cBXAudio::func_00212680()
     if (!over) {
         BANKMONITOR_StopHandle(Unknown7434, 0.0f, MONITOR_BANK);
     }
-    SFX_Begin(0, 0x11);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x11);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     Unknown7434 = SFX_End();
 }
 #endif
@@ -1546,7 +1546,7 @@ void cBXAudio::PlayPanelClose()
         if (!over) {
             BANKMONITOR_StopHandle(PanelSoundHandle, 0.0f, MONITOR_BANK);
         }
-        SFX_Play2D(0, 0x20);
+        SFX_Play2D(SOUND_BANK_MAIN, 0x20);
     }
 }
 #endif
@@ -1562,7 +1562,7 @@ void cBXAudio::PlayPanelOpen()
         if (!over) {
             BANKMONITOR_StopHandle(PanelSoundHandle, 0.0f, MONITOR_BANK);
         }
-        PanelSoundHandle = SFX_Play2D(0, 0x21);
+        PanelSoundHandle = SFX_Play2D(SOUND_BANK_MAIN, 0x21);
         PanelOpenWanted = 0;
     }
 }
@@ -1579,13 +1579,13 @@ void cBXAudio::PlayVolumeSample(int value)
         PlayVolumeSample(1);
         break;
     case 2:
-        SFX_Begin(0, 0x40);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(2));
+        SFX_Begin(SOUND_BANK_MAIN, 0x40);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_PA));
         SFX_End();
         break;
     case 3:
-        SFX_Begin(0, 0x40);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(3));
+        SFX_Begin(SOUND_BANK_MAIN, 0x40);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character));
         SFX_End();
         break;
     case 4:
@@ -1603,27 +1603,27 @@ void cBXAudio::PlayVolumeTick(int which)
     switch (which) {
     case -1:
     case 0:
-        SFX_Begin(0, 0x70);
+        SFX_Begin(SOUND_BANK_MAIN, 0x70);
         SFX_End();
         break;
     case 2:
-        SFX_Begin(0, 0x70);
-        OPTS_VolControl(GetCurrSetVolumePtr(2));
+        SFX_Begin(SOUND_BANK_MAIN, 0x70);
+        OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_PA));
         SFX_End();
         break;
     case 3:
-        SFX_Begin(0, 0x70);
-        OPTS_VolControl(GetCurrSetVolumePtr(3));
+        SFX_Begin(SOUND_BANK_MAIN, 0x70);
+        OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_Character));
         SFX_End();
         break;
     case 4:
-        SFX_Begin(0, 0x70);
-        OPTS_VolControl(GetCurrSetVolumePtr(4));
+        SFX_Begin(SOUND_BANK_MAIN, 0x70);
+        OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_SFX));
         SFX_End();
         break;
     case 1:
-        SFX_Begin(0, 0x70);
-        OPTS_VolControl(GetCurrSetVolumePtr(1));
+        SFX_Begin(SOUND_BANK_MAIN, 0x70);
+        OPTS_VolControl(GetCurrSetVolumePtr(keVolumeControl_Music));
         SFX_End();
         break;
     }
@@ -1634,8 +1634,8 @@ INCLUDE_ASM("sound/bxaudio", PlayMenuSelect__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayMenuSelect()
 {
-    SFX_Begin(0, 0x70);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x70);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Bend(0x5C);
     MenuSoundHandle = SFX_End();
 }
@@ -1645,8 +1645,8 @@ INCLUDE_ASM("sound/bxaudio", PlayPointMove__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayPointMove()
 {
-    SFX_Begin(0, 0x7C);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x7C);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     MenuSoundHandle = SFX_End();
 }
 #endif
@@ -1655,8 +1655,8 @@ INCLUDE_ASM("sound/bxaudio", PlayMenuMove__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayMenuMove()
 {
-    SFX_Begin(0, 0x70);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x70);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     MenuSoundHandle = SFX_End();
 }
 #endif
@@ -1665,8 +1665,8 @@ INCLUDE_ASM("sound/bxaudio", PlayMenuBack__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayMenuBack()
 {
-    SFX_Begin(0, 0x70);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x70);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Bend(0x18);
     MenuSoundHandle = SFX_End();
 }
@@ -1682,8 +1682,8 @@ void cBXAudio::PlayPointRefused()
     if (!over) {
         BANKMONITOR_StopHandle(MenuSoundHandle, 0.0f, MONITOR_BANK);
     }
-    SFX_Begin(0, 0x71);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x71);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     MenuSoundHandle = SFX_End();
 }
 #endif
@@ -1692,8 +1692,8 @@ INCLUDE_ASM("sound/bxaudio", PlayReplayPanelMove__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayReplayPanelMove()
 {
-    SFX_Begin(0, 0x7D);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x7D);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     MenuSoundHandle = SFX_End();
 }
 #endif
@@ -1702,8 +1702,8 @@ INCLUDE_ASM("sound/bxaudio", PlayReplayCameraChange__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayReplayCameraChange()
 {
-    SFX_Begin(0, 0x7F);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x7F);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     MenuSoundHandle = SFX_End();
 }
 #endif
@@ -1712,8 +1712,8 @@ INCLUDE_ASM("sound/bxaudio", LoadLoadingScreenBank__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::LoadLoadingScreenBank()
 {
-    BANK_AllocMem(13, 0x28000, 0, 16);
-    BANK_AsyncLoad(13, "|data\\audio\\loadingscreen.bnk", 16);
+    BANK_AllocMem(SOUND_BANK_LOADING, 0x28000, 0, 16);
+    BANK_AsyncLoad(SOUND_BANK_LOADING, "|data\\audio\\loadingscreen.bnk", 16);
 }
 #endif
 
@@ -1721,11 +1721,11 @@ INCLUDE_ASM("sound/bxaudio", IsLoadingScreenBankLoaded__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::IsLoadingScreenBankLoaded()
 {
-    if (cBankManager::mBank[13].mBankStatus == LOADING) {
+    if (cBankManager::mBank[SOUND_BANK_LOADING].mBankStatus == LOADING) {
         return 0;
     }
-    if (cBankManager::mBank[13].mBankStatus == EMPTY) {
-        BANK_DeallocMem(13);
+    if (cBankManager::mBank[SOUND_BANK_LOADING].mBankStatus == EMPTY) {
+        BANK_DeallocMem(SOUND_BANK_LOADING);
     }
     return 1;
 }
@@ -1736,12 +1736,12 @@ INCLUDE_ASM("sound/bxaudio", StartLoadingSound__8cBXAudioi);
 void cBXAudio::StartLoadingSound(int flag)
 {
     if (flag) {
-        SFX_Begin(13, 0);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(1));
+        SFX_Begin(SOUND_BANK_LOADING, 0);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music));
         LoadingSoundHandle = SFX_End();
     } else {
-        SFX_Begin(13, 1);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(1));
+        SFX_Begin(SOUND_BANK_LOADING, 1);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music));
         LoadingSoundHandle = SFX_End();
     }
 }
@@ -1766,10 +1766,10 @@ INCLUDE_ASM("sound/bxaudio", UnloadLoadingScreenBank__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::UnloadLoadingScreenBank()
 {
-    if (cBankManager::mBank[13].mBankStatus != EMPTY) {
-        ASYNCSYS_Cancel(13);
-        BANK_UnLoad(13);
-        BANK_DeallocMem(13);
+    if (cBankManager::mBank[SOUND_BANK_LOADING].mBankStatus != EMPTY) {
+        ASYNCSYS_Cancel(SOUND_BANK_LOADING);
+        BANK_UnLoad(SOUND_BANK_LOADING);
+        BANK_DeallocMem(SOUND_BANK_LOADING);
     }
 }
 #endif
@@ -1778,7 +1778,7 @@ INCLUDE_ASM("sound/bxaudio", PlayTextTyping__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayTextTyping()
 {
-    SFX_Play2D(13, 16);
+    SFX_Play2D(SOUND_BANK_LOADING, 16);
 }
 #endif
 
@@ -1795,8 +1795,8 @@ INCLUDE_ASM("sound/bxaudio", EndPreraceAmbience__8cBXAudio);
 void cBXAudio::EndPreraceAmbience()
 {
     if (AmbiencePlaying) {
-        STREAM_Purge(2);
-        STREAM_Queue(2, 1000, 16, 0);
+        STREAM_Purge(SOUND_STREAM_AMBIENCE);
+        STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, 16, 0);
         AmbiencePlaying = 0;
     }
     SetAudioUpdateState(PRECOUNT_UPDATE);
@@ -1848,19 +1848,19 @@ void cBXAudio::StartAmbience(int flag)
     if (!found) {
         return;
     }
-    STREAM_Create(2, GetCurrAppliedVolumePtr(1), 0x10, 0x37000);
-    STREAM_SetBigFile(2, path);
+    STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Music), 0x10, 0x37000);
+    STREAM_SetBigFile(SOUND_STREAM_AMBIENCE, path);
     NextAmbiencePiece = 0;
     if (gGameData.Roster.Course != 7 && gGameData.Roster.Course != 3 && gGameData.Roster.Course != 8 &&
         gGameData.Roster.Course != 0xB) {
         if (!flag) {
-            STREAM_Queue(2, 1000, 0, 0);
-            STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, 0, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
             for (i = 0; i < 2; i++) {
-                STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 4 / 0x7FFF + 4, 0);
+                STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, (SndRand() & 0x7FFF) * 4 / 0x7FFF + 4, 0);
             }
         } else {
-            STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 4 / 0x7FFF + 4, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, (SndRand() & 0x7FFF) * 4 / 0x7FFF + 4, 0);
         }
     }
     AmbiencePlaying = 1;
@@ -1871,7 +1871,7 @@ INCLUDE_ASM("sound/bxaudio", StopAmbience__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::StopAmbience()
 {
-    STREAM_Destroy(2);
+    STREAM_Destroy(SOUND_STREAM_AMBIENCE);
     func_00228B88(0, 0);
     if (Unknown38D8) {
         REAL__MEM_free(Unknown38D8);
@@ -1885,8 +1885,8 @@ INCLUDE_ASM("sound/bxaudio", PlayReplayMusic__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayReplayMusic()
 {
-    int count = getCurrentSongIndex() + 8;
-    MUSIC_Play(0, count, GetCurrAppliedVolumePtr(1));
+    int bank = getCurrentSongIndex() + SOUND_BANK_MUSIC;
+    MUSIC_Play(0, bank, GetCurrAppliedVolumePtr(keVolumeControl_Music));
     sendUrgentEvent(0);
     SetControl(0x50);
 }
@@ -1897,7 +1897,7 @@ INCLUDE_ASM("sound/bxaudio", StartEvent__8cBXAudio);
 void cBXAudio::StartEvent()
 {
     mAudioPaused = 0;
-    DuckToStream(4, 1.0f);
+    DuckToStream(SOUND_STREAM_NONE, 1.0f);
     SetAudioUpdateState(INGAME_UPDATE);
     StopAllRiderSounds();
     StopAmbience();
@@ -1947,7 +1947,7 @@ INCLUDE_ASM("sound/bxaudio", PlayPauseSound__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayPauseSound()
 {
-    SFX_Play2D(0, 0x7E);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x7E);
 }
 #endif
 
@@ -2062,9 +2062,9 @@ void cBXAudio::RiderCollision(cBoarder* rider, cBoarder* other)
         !PlayHistoryExists(reinterpret_cast<int>(rider))) {
         t4Vector speed = static_cast<t4Vector&>(rider->Velocity) + static_cast<t4Vector&>(other->Velocity);
         int vol = interpolateSoundCurve(3, static_cast<int>(~speed));
-        SFX_Begin(0, 0x32);
+        SFX_Begin(SOUND_BANK_MAIN, 0x32);
         OPTS_Vol(vol);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Radius(40.0f, -1.0f);
         OPTS_Viewport(GetClosestCamera(&rider->Position));
         OPTS_Position(&rider->Position);
@@ -2079,8 +2079,8 @@ INCLUDE_ASM("sound/bxaudio", WallCollision__8cBXAudioP8cBoarder);
 void cBXAudio::WallCollision(cBoarder* rider)
 {
     if (!PlayHistoryExists(reinterpret_cast<int>(rider))) {
-        SFX_Begin(0, 0x31);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        SFX_Begin(SOUND_BANK_MAIN, 0x31);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Radius(40.0f, -1.0f);
         OPTS_Viewport(GetClosestCamera(&rider->Position));
         OPTS_Position(&rider->Position);
@@ -2098,12 +2098,12 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
         return;
     }
     if (gGameData.Roster.Course == 4 && sound == 0x7A) {
-        int handle = SFX_Play2D(2, 0x7A);
+        int handle = SFX_Play2D(SOUND_BANK_TRACK, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
         t4Vector pos = inst->m_fmTransform.getOffset();
-        SFX_Begin(2, sound);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        SFX_Begin(SOUND_BANK_TRACK, sound);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&pos);
         OPTS_StaticPos();
         OPTS_Radius(30.0f, -1.0f);
@@ -2129,7 +2129,7 @@ INCLUDE_ASM("sound/bxaudio", CountdownBeep__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::CountdownBeep()
 {
-    SFX_Play2D(0, 0x4E);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x4E);
 }
 #endif
 
@@ -2141,8 +2141,8 @@ void cBXAudio::Punch(cBoarder* puncher, cBoarder* victim)
         int now = cAppMan::TheAppMan->TimerTick;
         if (now - gLastPunchSoundTick > 30) {
             int patch = (SndRand() & 0x7FFF) * 2 / 0x7FFF + 0x5A;
-            SFX_Begin(0, patch);
-            OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+            SFX_Begin(SOUND_BANK_MAIN, patch);
+            OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
             OPTS_Position(&puncher->Position);
             OPTS_Viewport(GetClosestCamera(puncher));
             SFX_End();
@@ -2189,9 +2189,9 @@ void cBXAudio::func_00216D58(cBoarder* rider)
         return;
     }
     int vol = BXAUDIO_CLAMP(BXAUDIO_SCALE(GetSlipSpeed(rider), 1000), 64, 127);
-    SFX_Begin(1, Surface(rider) * 8 + 2);
+    SFX_Begin(SOUND_BANK_BOARD, Surface(rider) * 8 + 2);
     OPTS_Vol(vol);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&rider->Position);
     OPTS_Viewport(GetClosestCamera(rider));
     SFX_End();
@@ -2224,9 +2224,9 @@ void cBXAudio::Lift(cBoarder* rider, int a2)
         MUSIC_StartBeatMonitor(0);
     }
     int vol = BXAUDIO_CLAMP(BXAUDIO_SCALE(GetSlipSpeed(rider), 1000), 64, 127);
-    SFX_Begin(1, Surface(rider) * 8 + 2);
+    SFX_Begin(SOUND_BANK_BOARD, Surface(rider) * 8 + 2);
     OPTS_Vol(vol);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&rider->Position);
     OPTS_Viewport(GetClosestCamera(rider));
     SFX_End();
@@ -2274,9 +2274,9 @@ void cBXAudio::Land(cBoarder* rider, float speed)
     } else {
         patch = Surface(rider) * 8 + 5;
     }
-    SFX_Begin(1, patch);
+    SFX_Begin(SOUND_BANK_BOARD, patch);
     OPTS_Vol(vol);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&rider->Position);
     OPTS_Viewport(GetClosestCamera(rider));
     SFX_End();
@@ -2337,9 +2337,9 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
     } else {
         patch = (SndRand() & 0x7FFF) * 3 / 0x7FFF + 0x30;
     }
-    SFX_Begin(0, patch);
+    SFX_Begin(SOUND_BANK_MAIN, patch);
     OPTS_Vol(vol);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&rider->Position);
     OPTS_Viewport(GetClosestCamera(rider));
     SFX_End();
@@ -2365,9 +2365,9 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
         vol = 0;
     }
     wipeout->Unknown5AEC = vol;
-    SFX_Begin(0, 0x33);
+    SFX_Begin(SOUND_BANK_MAIN, 0x33);
     OPTS_Vol(vol);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     OPTS_Position(&wipeout->Position);
     OPTS_Viewport(GetClosestCamera(wipeout));
     OPTS_Ptr(wipeout);
@@ -2417,8 +2417,8 @@ INCLUDE_ASM("sound/bxaudio", Tweak__8cBXAudioP8cBoarder);
 void cBXAudio::Tweak(cBoarder* rider)
 {
     if (GetArcadeSFX() && rider->Unknown41C == 1) {
-        SFX_Begin(0, 0x77);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        SFX_Begin(SOUND_BANK_MAIN, 0x77);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Viewport(GetClosestCamera(rider));
         SFX_End();
@@ -2450,10 +2450,10 @@ INCLUDE_ASM("sound/bxaudio", PlayFinishLine__8cBXAudioP8cBoarder);
 void cBXAudio::PlayFinishLine(cBoarder* rider)
 {
     SayFinishLine(rider);
-    SFX_Begin(0, 0x7B);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x7B);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     SFX_End();
-    STREAM_Purge(3);
+    STREAM_Purge(SOUND_STREAM_CHARACTER);
     EndMusicEvent();
     StopTunnelAmbience();
 }
@@ -2463,11 +2463,11 @@ INCLUDE_ASM("sound/bxaudio", PlayTrickGoalSound__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayTrickGoalSound()
 {
-    MONITOR_Create(250, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(4), 0, 0x5F,
+    MONITOR_Create(250, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F,
                    0x7F, 0);
-    MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(4), 0, 0x5F,
+    MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F,
                    0x7F, 0);
-    MONITOR_Create(750, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(4), 0, 0x5F,
+    MONITOR_Create(750, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F,
                    0x7F, 0);
 }
 #endif
@@ -2517,13 +2517,13 @@ void cBXAudio::TurboOn(cBoarder* rider, int flag)
             patch = 0x79;
         }
         if (mTurboRef == 0) {
-            SFX_Begin(0, patch);
-            OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+            SFX_Begin(SOUND_BANK_MAIN, patch);
+            OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
             mTurboHandle = SFX_End();
         }
         if (flag) {
-            SFX_Begin(0, patch - 0x30);
-            OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+            SFX_Begin(SOUND_BANK_MAIN, patch - 0x30);
+            OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
             SFX_End();
         }
         mTurboRef++;
@@ -2552,8 +2552,8 @@ void cBXAudio::TurboDeny(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
         MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
-        SFX_Begin(0, 0x6C);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        SFX_Begin(SOUND_BANK_MAIN, 0x6C);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         SFX_End();
         SayTurboDeny(rider);
     }
@@ -2568,8 +2568,8 @@ void cBXAudio::ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* ride
         return;
     }
     if (to == 0 && !PlayHistoryExists(0)) {
-        SFX_Begin(0, 0x6D);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        SFX_Begin(SOUND_BANK_MAIN, 0x6D);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         int handle = SFX_End();
         PlayHistoryAdd(0, handle, mCounter + 200, 0);
     }
@@ -2592,8 +2592,8 @@ void cBXAudio::PlayMultiplierSound(float value)
     if (value >= 5.0f) {
         patch = 0x76;
     }
-    SFX_Begin(0, patch);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, patch);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     SFX_End();
 }
 #endif
@@ -2609,8 +2609,8 @@ void cBXAudio::PlayTimeBonusSound(float value)
     if (value >= 10.0f) {
         patch = 0x73;
     }
-    SFX_Begin(0, patch);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, patch);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     SFX_End();
 }
 #endif
@@ -2625,8 +2625,8 @@ void cBXAudio::PlayPointsCount()
     if (!over) {
         BANKMONITOR_StopHandle(PointsCountHandle, 0.0f, MONITOR_BANK);
     }
-    SFX_Begin(0, 0x4D);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+    SFX_Begin(SOUND_BANK_MAIN, 0x4D);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     PointsCountHandle = SFX_End();
 }
 #endif
@@ -2659,7 +2659,7 @@ INCLUDE_ASM("sound/bxaudio", LoadAmbienceBank__8cBXAudioi);
 #ifdef SKIP_ASM
 int cBXAudio::LoadAmbienceBank(int index)
 {
-    int bank = 6;
+    int bank = SOUND_BANK_SWAP;
     if (BankLoaded[index] == 0) {
         switch (BANK_Status(bank)) {
         case EMPTY:
@@ -3120,7 +3120,7 @@ void cBXAudio::UpdateJumpFade()
     if (BeatTracking == 0) {
         BeatVolume = 0.0f;
     } else {
-        BeatVolume = *GetCurrAppliedVolumePtr(6);
+        BeatVolume = *GetCurrAppliedVolumePtr(keVolumeControl_Uber);
     }
     gWindFadedMusic = gWindFadesMusic;
     gWindFadesMusic = 0;
@@ -3141,7 +3141,7 @@ void cBXAudio::UpdateJumpFade()
             float fade = 127.0f - (127 - lowest) * part;
             signed char vol = static_cast<signed char>(BXAUDIO_CLAMP(fade, lowest, 127.0f));
             if (BeatTracking == 0) {
-                BeatVolume = (127 - (vol - lowest)) / 127.0f * *GetCurrAppliedVolumePtr(1);
+                BeatVolume = (127 - (vol - lowest)) / 127.0f * *GetCurrAppliedVolumePtr(keVolumeControl_Music);
             }
             fade = 127.0f - (127.0f - level) * part;
             vol = static_cast<signed char>(BXAUDIO_CLAMP(fade, level, 127.0f));
@@ -3151,10 +3151,10 @@ void cBXAudio::UpdateJumpFade()
             mWindVolume = (127.0f - level) / 127.0f;
             MUSIC_SetVolume(static_cast<signed char>(level));
             if (BeatTracking == 0) {
-                BeatVolume = *GetCurrAppliedVolumePtr(1);
+                BeatVolume = *GetCurrAppliedVolumePtr(keVolumeControl_Music);
             }
         }
-        mWindVolume *= *GetCurrAppliedVolumePtr(4);
+        mWindVolume *= *GetCurrAppliedVolumePtr(keVolumeControl_SFX);
         if (gWindFadedMusic == 0) {
             BeginWind();
         }
@@ -3204,50 +3204,50 @@ void cBXAudio::SetPreset(int Preset)
     mPreset = Preset;
     switch (Preset) {
     case 0:
-        SetCurrVolume(1, kLevel);
-        SetCurrVolume(4, kLevel);
-        SetCurrVolume(2, kLevel);
-        SetCurrVolume(3, kLevel);
+        SetCurrVolume(keVolumeControl_Music, kLevel);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_PA, kLevel);
+        SetCurrVolume(keVolumeControl_Character, kLevel);
         SetArcadeSFX(1);
         SetSpeechAmount(kLevel);
         break;
     case 1:
-        SetCurrVolume(1, kLevel);
-        SetCurrVolume(4, kLevel);
-        SetCurrVolume(2, 0.0f);
-        SetCurrVolume(3, 0.0f);
+        SetCurrVolume(keVolumeControl_Music, kLevel);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
     case 2:
-        SetCurrVolume(1, 0.0f);
-        SetCurrVolume(4, kLevel);
-        SetCurrVolume(2, kLevel);
-        SetCurrVolume(3, kLevel);
+        SetCurrVolume(keVolumeControl_Music, 0.0f);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_PA, kLevel);
+        SetCurrVolume(keVolumeControl_Character, kLevel);
         SetSpeechAmount(kLevel);
         SetArcadeSFX(1);
         break;
     case 3:
-        SetCurrVolume(1, 0.0f);
-        SetCurrVolume(4, kLevel);
-        SetCurrVolume(2, 0.0f);
-        SetCurrVolume(3, 0.0f);
+        SetCurrVolume(keVolumeControl_Music, 0.0f);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
     case 4:
-        SetCurrVolume(1, kLevel);
-        SetCurrVolume(4, 0.0f);
-        SetCurrVolume(2, 0.0f);
-        SetCurrVolume(3, 0.0f);
+        SetCurrVolume(keVolumeControl_Music, kLevel);
+        SetCurrVolume(keVolumeControl_SFX, 0.0f);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
         SetSpeechAmount(0.0f);
         SetArcadeSFX(1);
         break;
     case 5:
-        SetCurrVolume(1, 0.0f);
-        SetCurrVolume(4, 0.0f);
-        SetCurrVolume(2, 0.0f);
-        SetCurrVolume(3, 0.0f);
+        SetCurrVolume(keVolumeControl_Music, 0.0f);
+        SetCurrVolume(keVolumeControl_SFX, 0.0f);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
         SetSpeechAmount(0.0f);
         SetArcadeSFX(0);
         break;
@@ -3560,8 +3560,8 @@ INCLUDE_ASM("sound/bxaudio", PlayTitleTransition__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayTitleTransition()
 {
-    SFX_Play2D(0, 0x20);
-    TransitionSoundHandle = SFX_Play2D(0, 0);
+    SFX_Play2D(SOUND_BANK_MAIN, 0x20);
+    TransitionSoundHandle = SFX_Play2D(SOUND_BANK_MAIN, 0);
 }
 #endif
 
@@ -3569,7 +3569,7 @@ INCLUDE_ASM("sound/bxaudio", PlayCharacterTransition__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayCharacterTransition()
 {
-    TransitionSoundHandle = SFX_Play2D(0, 1);
+    TransitionSoundHandle = SFX_Play2D(SOUND_BANK_MAIN, 1);
 }
 #endif
 
@@ -3577,7 +3577,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021C8A8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C8A8()
 {
-    TransitionSoundHandle = SFX_Play2D(0, 2);
+    TransitionSoundHandle = SFX_Play2D(SOUND_BANK_MAIN, 2);
 }
 #endif
 
@@ -3585,7 +3585,7 @@ INCLUDE_ASM("sound/bxaudio", PlayDVDContentTransition__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayDVDContentTransition()
 {
-    TransitionSoundHandle = SFX_Play2D(0, 0x32);
+    TransitionSoundHandle = SFX_Play2D(SOUND_BANK_MAIN, 0x32);
 }
 #endif
 
@@ -3597,7 +3597,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021C930__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C930()
 {
-    SFX_Play2D(0, 1);
+    SFX_Play2D(SOUND_BANK_MAIN, 1);
 }
 #endif
 
@@ -3694,13 +3694,13 @@ void cBXAudio::ReadVolumeScaling(FileParser* parser, const char* section, const 
     if (introDuck >= 0 && introDuck <= 100) {
         gIntroDuckLevel = introDuck / 100.0f;
     }
-    SetCurrVolume(0, GetCurrSetVolume(0));
-    SetCurrVolume(1, GetCurrSetVolume(1));
-    SetCurrVolume(2, GetCurrSetVolume(2));
-    SetCurrVolume(3, GetCurrSetVolume(3));
-    SetCurrVolume(4, GetCurrSetVolume(4));
-    SetCurrVolume(5, GetCurrSetVolume(5));
-    SetCurrVolume(6, GetCurrSetVolume(6));
+    SetCurrVolume(keVolumeControl_Master, GetCurrSetVolume(keVolumeControl_Master));
+    SetCurrVolume(keVolumeControl_Music, GetCurrSetVolume(keVolumeControl_Music));
+    SetCurrVolume(keVolumeControl_PA, GetCurrSetVolume(keVolumeControl_PA));
+    SetCurrVolume(keVolumeControl_Character, GetCurrSetVolume(keVolumeControl_Character));
+    SetCurrVolume(keVolumeControl_SFX, GetCurrSetVolume(keVolumeControl_SFX));
+    SetCurrVolume(keVolumeControl_Jukebox, GetCurrSetVolume(keVolumeControl_Jukebox));
+    SetCurrVolume(keVolumeControl_Uber, GetCurrSetVolume(keVolumeControl_Uber));
 }
 #endif
 
@@ -3724,8 +3724,8 @@ INCLUDE_ASM("sound/bxaudio", StartJukebox__8cBXAudio);
 void cBXAudio::StartJukebox()
 {
     MUSIC_FadeVolume(0, 0.5f);
-    STREAM_Create(2, GetCurrAppliedVolumePtr(5), 16, 0x37000);
-    STREAM_SetBigFile(2, "data/audio/jukebox.big");
+    STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Jukebox), 16, 0x37000);
+    STREAM_SetBigFile(SOUND_STREAM_AMBIENCE, "data/audio/jukebox.big");
 }
 #endif
 
@@ -3736,7 +3736,7 @@ void cBXAudio::PlayJukeboxSong(int index)
     if (index < NumJukeboxSongs) {
         char* name = JukeboxSongs[index];
         if (libc__strcmp(name, "") != 0) {
-            STREAM_Queue(2, 2000, name, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 2000, name, 0);
         }
     }
 }
@@ -3746,7 +3746,7 @@ INCLUDE_ASM("sound/bxaudio", StopJukeboxSong__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::StopJukeboxSong()
 {
-    STREAM_Purge(2);
+    STREAM_Purge(SOUND_STREAM_AMBIENCE);
 }
 #endif
 
@@ -3755,8 +3755,8 @@ INCLUDE_ASM("sound/bxaudio", IsJukeboxSongDone__8cBXAudio);
 int cBXAudio::IsJukeboxSongDone()
 {
     int result = 0;
-    if (STREAM_Requests(2) == 0) {
-        result = STREAM_Playing(2) == 0;
+    if (STREAM_Requests(SOUND_STREAM_AMBIENCE) == 0) {
+        result = STREAM_Playing(SOUND_STREAM_AMBIENCE) == 0;
     }
     return result;
 }
@@ -3766,7 +3766,7 @@ INCLUDE_ASM("sound/bxaudio", EndJukebox__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::EndJukebox()
 {
-    STREAM_Destroy(2);
+    STREAM_Destroy(SOUND_STREAM_AMBIENCE);
     MUSIC_FadeVolume(0x7F, 0.5f);
 }
 #endif
@@ -3794,8 +3794,8 @@ void cBXAudio::StartTunnelAmbience()
     } else if (TunnelSoundKind == 1) {
         bank = FindBank("|data\\audio\\RiverSmall.bnk");
     } else if (TunnelSoundKind == 2) {
-        SFX_Begin(2, 9);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        SFX_Begin(SOUND_BANK_TRACK, 9);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         TunnelSoundHandle = SFX_End();
         TunnelSoundRequested = 0;
         return;
@@ -3803,9 +3803,9 @@ void cBXAudio::StartTunnelAmbience()
         bank = FindBank("|data\\audio\\Tunnel1.bnk");
     }
     if (LoadAmbienceBank(bank) == 1) {
-        SFX_Begin(6, 0);
+        SFX_Begin(SOUND_BANK_SWAP, 0);
         OPTS_Vol(0x23);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         TunnelSoundHandle = SFX_End();
         TunnelSoundRequested = 0;
     }
@@ -3844,9 +3844,9 @@ INCLUDE_ASM("sound/bxaudio", BindingsOff__8cBXAudioP8cBoarder);
 void cBXAudio::BindingsOff(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
-        SFX_Begin(1, 0x51);
+        SFX_Begin(SOUND_BANK_BOARD, 0x51);
         OPTS_Vol(127);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Viewport(GetClosestCamera(rider));
         SFX_End();
@@ -3859,9 +3859,9 @@ INCLUDE_ASM("sound/bxaudio", BindingsOn__8cBXAudioP8cBoarder);
 void cBXAudio::BindingsOn(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
-        SFX_Begin(1, 0x50);
+        SFX_Begin(SOUND_BANK_BOARD, 0x50);
         OPTS_Vol(127);
-        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         OPTS_Position(&rider->Position);
         OPTS_Viewport(GetClosestCamera(rider));
         SFX_End();
@@ -3881,7 +3881,7 @@ void cBXAudio::MaxPowerEvent(cBoarder* rider)
                 MaxPowerRider = focus;
                 NumUberTricks = focus->RiderMetrix.Totals.NumUberTricks;
                 MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
-                               GetCurrAppliedVolumePtr(4), 0, 0x6B, 0x7F, 0);
+                               GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x6B, 0x7F, 0);
                 if (mArcadeSFX != 0) {
                     if (NumUberTricks < 6) {
                         UberExpirePending = 1;
@@ -3899,8 +3899,8 @@ INCLUDE_ASM("sound/bxaudio", PlayUberEnding__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayUberEnding()
 {
-    SFX_Begin(5, 1);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(6));
+    SFX_Begin(SOUND_BANK_TRICKY, 1);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Uber));
     UberEndingHandle = SFX_End();
 }
 #endif
@@ -3915,8 +3915,8 @@ void cBXAudio::PlayUberExpired()
     if (!over) {
         BANKMONITOR_StopHandle(UberEndingHandle, 0.0f, MONITOR_BANK);
     }
-    SFX_Begin(5, 2);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(6));
+    SFX_Begin(SOUND_BANK_TRICKY, 2);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Uber));
     SFX_End();
 }
 #endif
@@ -3931,8 +3931,8 @@ void cBXAudio::PlayUberLanded()
     if (!over) {
         BANKMONITOR_StopHandle(UberEndingHandle, 0.0f, MONITOR_BANK);
     }
-    SFX_Begin(5, 0);
-    OPTS_VolControl(GetCurrAppliedVolumePtr(6));
+    SFX_Begin(SOUND_BANK_TRICKY, 0);
+    OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Uber));
     SFX_End();
 }
 #endif
@@ -3958,7 +3958,7 @@ INCLUDE_ASM("sound/bxaudio", PauseMusicAndSounds__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PauseMusicAndSounds()
 {
-    ClearAndPurge(0);
+    ClearAndPurge(SPEECH_NARRATOR);
     PauseAudio();
 }
 #endif

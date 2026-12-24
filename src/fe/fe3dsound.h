@@ -72,8 +72,8 @@ public:
     virtual void startMenuMusic() {} // slot 34
     // Descriptive name: stops the music and the speech.
     virtual void stopMusicAndSpeech() {} // slot 35
-    // Descriptive name: whether the music stream has no more requests.
-    virtual int isMusicDone() { return 1; } // slot 36
+    // Descriptive name: whether the narrator has nothing left to say.
+    virtual int isNarratorDone() { return 1; } // slot 36
     // Descriptive name: returns the audio mode, as GetAudioMode does.
     virtual int getAudioMode() { return 0; } // slot 37
     // Descriptive name: sets the audio mode, and restarts the sound system if the mode needs it.
@@ -181,8 +181,8 @@ public:
     virtual void startMenuMusic(); // slot 34
     // Descriptive name: stops the music and the speech.
     virtual void stopMusicAndSpeech(); // slot 35
-    // Descriptive name: whether the music stream has no more requests.
-    virtual int isMusicDone(); // slot 36
+    // Descriptive name: whether the narrator has nothing left to say.
+    virtual int isNarratorDone(); // slot 36
     // Descriptive name: returns the audio mode, as GetAudioMode does.
     virtual int getAudioMode(); // slot 37
     // Descriptive name: sets the audio mode, and restarts the sound system if the mode needs it.

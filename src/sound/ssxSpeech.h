@@ -14,8 +14,8 @@
 // by a zero. Size 0x7C.
 // Descriptive name: A line that is spoken as several sentences.
 struct tSpokenSequence {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04[30];
+    /* 0x00 */ int Id;
+    /* 0x04 */ int Sentences[30];
 };
 
 // SSX 3's inlines of cCircBuffer (src/sound/asyncsys.h there; PSP names).

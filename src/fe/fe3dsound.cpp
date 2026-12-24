@@ -478,12 +478,12 @@ void cFE3DSound::startMenuMusic()
 {
     if (gGameData.getOptions()->Settings.Unknown169C != 0) {
         gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(gGameData.getOptions()->Settings.SoundMode));
-        gpBXAudio->SetCurrVolume(0, gGameData.getOptions()->Settings.MasterVolume);
-        gpBXAudio->SetCurrVolume(1, gGameData.getOptions()->Settings.MusicVolume);
-        gpBXAudio->SetCurrVolume(2, gGameData.getOptions()->Settings.PAVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_Master, gGameData.getOptions()->Settings.MasterVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_Music, gGameData.getOptions()->Settings.MusicVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_PA, gGameData.getOptions()->Settings.PAVolume);
         gpBXAudio->SetSpeechAmount(gGameData.getOptions()->Settings.SpeechAmount);
-        gpBXAudio->SetCurrVolume(3, gGameData.getOptions()->Settings.CharVolume);
-        gpBXAudio->SetCurrVolume(4, gGameData.getOptions()->Settings.SFXVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_Character, gGameData.getOptions()->Settings.CharVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_SFX, gGameData.getOptions()->Settings.SFXVolume);
         gpBXAudio->SetArcadeSFX(gGameData.getOptions()->Settings.UseArcadeSFX);
     }
     gpBXAudio->StartMenuMusic();
@@ -498,11 +498,11 @@ void cFE3DSound::stopMusicAndSpeech()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", isMusicDone__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", isNarratorDone__10cFE3DSound);
 #ifdef SKIP_ASM
-int cFE3DSound::isMusicDone()
+int cFE3DSound::isNarratorDone()
 {
-    return gpBXAudio->isMusicDone();
+    return gpBXAudio->isNarratorDone();
 }
 #endif
 
@@ -521,11 +521,11 @@ void cFE3DSound::setAudioMode(int mode)
     if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) != keSOUNDMANAGER_SETMODE_RESTART) {
         return;
     }
-    float volume0 = gpBXAudio->GetCurrSetVolume(0);
-    float volume1 = gpBXAudio->GetCurrSetVolume(1);
-    float volume2 = gpBXAudio->GetCurrSetVolume(2);
-    float volume3 = gpBXAudio->GetCurrSetVolume(3);
-    float volume4 = gpBXAudio->GetCurrSetVolume(4);
+    float volume0 = gpBXAudio->GetCurrSetVolume(keVolumeControl_Master);
+    float volume1 = gpBXAudio->GetCurrSetVolume(keVolumeControl_Music);
+    float volume2 = gpBXAudio->GetCurrSetVolume(keVolumeControl_PA);
+    float volume3 = gpBXAudio->GetCurrSetVolume(keVolumeControl_Character);
+    float volume4 = gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX);
     gpBXAudio->StopMusicAndSpeech();
     updateScene();
     gpBXAudio->FrontEndPurge();
@@ -534,11 +534,11 @@ void cFE3DSound::setAudioMode(int mode)
     updateScene();
     SSXAUDIO_Init(mode);
     updateScene();
-    gpBXAudio->SetCurrVolume(0, volume0);
-    gpBXAudio->SetCurrVolume(1, volume1);
-    gpBXAudio->SetCurrVolume(2, volume2);
-    gpBXAudio->SetCurrVolume(3, volume3);
-    gpBXAudio->SetCurrVolume(4, volume4);
+    gpBXAudio->SetCurrVolume(keVolumeControl_Master, volume0);
+    gpBXAudio->SetCurrVolume(keVolumeControl_Music, volume1);
+    gpBXAudio->SetCurrVolume(keVolumeControl_PA, volume2);
+    gpBXAudio->SetCurrVolume(keVolumeControl_Character, volume3);
+    gpBXAudio->SetCurrVolume(keVolumeControl_SFX, volume4);
     gpBXAudio->FrontEndLoad(Unknown04);
     updateScene();
     gpBXAudio->StartMenuMusic();
@@ -567,7 +567,7 @@ INCLUDE_ASM("fe/fe3dsound", getMasterVolume__10cFE3DSound);
 #ifdef SKIP_ASM
 float cFE3DSound::getMasterVolume()
 {
-    return gpBXAudio->GetCurrSetVolume(0);
+    return gpBXAudio->GetCurrSetVolume(keVolumeControl_Master);
 }
 #endif
 
@@ -575,7 +575,7 @@ INCLUDE_ASM("fe/fe3dsound", setMasterVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
 void cFE3DSound::setMasterVolume(float value)
 {
-    gpBXAudio->SetCurrVolume(0, value);
+    gpBXAudio->SetCurrVolume(keVolumeControl_Master, value);
 }
 #endif
 
@@ -583,7 +583,7 @@ INCLUDE_ASM("fe/fe3dsound", getMusicVolume__10cFE3DSound);
 #ifdef SKIP_ASM
 float cFE3DSound::getMusicVolume()
 {
-    return gpBXAudio->GetCurrSetVolume(1);
+    return gpBXAudio->GetCurrSetVolume(keVolumeControl_Music);
 }
 #endif
 
@@ -591,7 +591,7 @@ INCLUDE_ASM("fe/fe3dsound", setMusicVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
 void cFE3DSound::setMusicVolume(float value)
 {
-    gpBXAudio->SetCurrVolume(1, value);
+    gpBXAudio->SetCurrVolume(keVolumeControl_Music, value);
 }
 #endif
 
@@ -599,7 +599,7 @@ INCLUDE_ASM("fe/fe3dsound", getAnnouncerVolume__10cFE3DSound);
 #ifdef SKIP_ASM
 float cFE3DSound::getAnnouncerVolume()
 {
-    return gpBXAudio->GetCurrSetVolume(2);
+    return gpBXAudio->GetCurrSetVolume(keVolumeControl_PA);
 }
 #endif
 
@@ -607,7 +607,7 @@ INCLUDE_ASM("fe/fe3dsound", setAnnouncerVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
 void cFE3DSound::setAnnouncerVolume(float value)
 {
-    gpBXAudio->SetCurrVolume(2, value);
+    gpBXAudio->SetCurrVolume(keVolumeControl_PA, value);
 }
 #endif
 
@@ -631,7 +631,7 @@ INCLUDE_ASM("fe/fe3dsound", getCharSpeechVolume__10cFE3DSound);
 #ifdef SKIP_ASM
 float cFE3DSound::getCharSpeechVolume()
 {
-    return gpBXAudio->GetCurrSetVolume(3);
+    return gpBXAudio->GetCurrSetVolume(keVolumeControl_Character);
 }
 #endif
 
@@ -639,7 +639,7 @@ INCLUDE_ASM("fe/fe3dsound", setCharSpeechVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
 void cFE3DSound::setCharSpeechVolume(float value)
 {
-    gpBXAudio->SetCurrVolume(3, value);
+    gpBXAudio->SetCurrVolume(keVolumeControl_Character, value);
 }
 #endif
 
@@ -647,7 +647,7 @@ INCLUDE_ASM("fe/fe3dsound", getSFXVolume__10cFE3DSound);
 #ifdef SKIP_ASM
 float cFE3DSound::getSFXVolume()
 {
-    return gpBXAudio->GetCurrSetVolume(4);
+    return gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX);
 }
 #endif
 
@@ -655,7 +655,7 @@ INCLUDE_ASM("fe/fe3dsound", setSFXVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
 void cFE3DSound::setSFXVolume(float value)
 {
-    gpBXAudio->SetCurrVolume(4, value);
+    gpBXAudio->SetCurrVolume(keVolumeControl_SFX, value);
 }
 #endif
 
@@ -723,7 +723,7 @@ INCLUDE_ASM("fe/fe3dsound", setAudioMode__14cFE3DSoundBasei);
 
 INCLUDE_ASM("fe/fe3dsound", getAudioMode__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", isMusicDone__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", isNarratorDone__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", stopMusicAndSpeech__14cFE3DSoundBase);
 
