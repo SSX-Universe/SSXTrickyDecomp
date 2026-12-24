@@ -374,6 +374,7 @@ segments:
       - [0x1bc060, cpp, lib/spch/spchbank]
       - [0x1bc610, cpp, lib/spch/spchevnt]
       - [0x1bd7a0, cpp, lib/spch/spchpick]
+      - [0x1bf218, cpp, lib/spch/spchdata] # data only
       - [0x1bf218, cpp, lib/spch/spchrule]
       - [0x1bf678, cpp, lib/spch/spchrand]
       - [0x1bfa20, cpp, lib/spch/spchsamp]
@@ -666,8 +667,7 @@ segments:
       - [0x249904, data]
       - [0x249910, .data, lib/spch/spchpick]
       - [0x249dc0, data]
-      - [0x249dd0, .data, lib/spch/spchinit]
-      - [0x249df8, data]
+      - [0x249dc8, .data, lib/spch/spchdata] # data only (FIFA 2005's spchdata.o)
       - [0x24a528, .data, lib/spch/spchrand]
       - [0x24a5c8, .data, _Unknown/tu_002BECA0]
       - [0x24ad40, data]

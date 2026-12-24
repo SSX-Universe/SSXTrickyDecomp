@@ -126,11 +126,3 @@ void SPCH_Deinit(void)
     }
 }
 #endif
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "spch_internal.h"
-
-int gNumBanks = 0;
-void (*gSPCH_AddEvent)(int first, int count, ...) = 0;
-int gClearCycle = 1;
-SpchCallbacks gCallbacks = { 0 };
