@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "util/menu.h"
 #include "math/eamath.h"
 #include "input/padcache.h"
@@ -2143,33 +2146,8 @@ INCLUDE_ASM("util/menu", setID__9cMenuItemi);
 INCLUDE_ASM("util/menu", __tf9cMenuItem);
 
 INCLUDE_ASM("util/menu", func_0018E7D8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_0018E7D8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("util/menu", func_0018E818__14cUnknown337FE8ffff);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_0018E818(float a, float r, float g, float b)
-{
-    Colour.A = a;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 INCLUDE_ASM("util/menu", func_0018E830__14cUnknown337FE8fff);
 #ifdef SKIP_ASM

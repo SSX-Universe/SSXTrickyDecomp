@@ -8210,6 +8210,7 @@ __tf16cVideoLoadModule = 0x001819F8; // type:func
 setColour__14cUnknown337FE8RC4tRGB = 0x00181A48; //type:func descriptive
 _vt$16cVideoLoadModule = 0x00386900;
 _vt$5cGame = 0x00386980;
+_vt$11cLoadModule = 0x00386F40;
 _vt$12cVideoModule = 0x00388570;
 __tf12cVideoPlayer = 0x002BAB80; // type:func
 func_002BABC0__FPv = 0x002BABC0; //type:func

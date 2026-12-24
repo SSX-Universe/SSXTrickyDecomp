@@ -1,9 +1,13 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include <stdio.h>
 #include <string.h>
 // In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations:
 // the application, the memory card, the overlays, the riders, the camera, the sound, the lessons and the front end.
+#include "_Unknown/tu_00196128.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
 #include "main/memcard.h"
@@ -6205,12 +6209,6 @@ void cHelpRaceOverlay::renderFront()
 INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$D_003381E8);
 
 INCLUDE_ASM("ui/overlayman", func_001BDA18__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001BDA18(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", func_001BDA30__23cSelectNextEventOverlayb);
 
@@ -6532,54 +6530,12 @@ INCLUDE_ASM("ui/overlayman", func_001C0258__11cOverlayMan);
 INCLUDE_ASM("ui/overlayman", __tf11cOverlayMan);
 
 INCLUDE_ASM("ui/overlayman", func_001C02B0__FPvffiff);
-#ifdef SKIP_ASM
-// The same code as func_00155040.
-void func_001C02B0(void* record, float a, float b, int arg, float c, float d)
-{
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", func_001C02C8__FPvi);
-#ifdef SKIP_ASM
-// The deleting destructor of an object that has nothing else to destroy.
-void func_001C02C8(void* object, int flags)
-{
-    if (flags & 1) {
-        operator delete(object);
-    }
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", func_001C02E8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_001C02E8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0328__14cUnknown337FE8ffff);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001C0328(float a, float r, float g, float b)
-{
-    Colour.A = a;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 // The x of the marker of each place.
 extern const float D_00390810[6] = {

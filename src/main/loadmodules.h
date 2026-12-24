@@ -6,10 +6,10 @@
 
 #include "common.h"
 #include "bx/asyncbigfile.h"
+#include "_Unknown/tu_00196128.h"
 #include "bx/appman.h"
 #include "shape.h"
 #include "_Unknown/tu_0017CC48.h"
-#include "_Unknown/tu_00196128.h"
 #include "_Unknown/tu_001F8C98.h"
 
 class cPS2GraphicsMan;
@@ -168,7 +168,6 @@ inline int getPrizes(const tAIUnknown335400*& prizes)
     return gNumPrizes;
 }
 
-void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
 float fCos(float angle); // a sine or cosine, as fSin is
 extern int D_0032CA50;
 
@@ -261,26 +260,6 @@ public:
     /* 0x40C */ int Unknown40C;
 };
 
-// The loading screen of the one-player front end (RTTI c1PFELoad, vtable 0x3A51B8).
-class c1PFELoad : public cFlakeSpinnerLoad {
-public:
-    c1PFELoad();
-    virtual ~c1PFELoad();
-    virtual void func_00182060();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
-
-    void func_0024A188(); // writes the texts and sets their timings
-
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Texts[23][0x1E];
-    /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0xF14 */ bool UnknownF14; // whether the textures of the pictures are there
-};
-
 // The loading screen before a one-player track (RTTI c1PTrackLoad, vtable 0x3A5278).
 class c1PTrackLoad : public cFlakeSpinnerLoad {
 public:
@@ -301,28 +280,6 @@ public:
     /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xE24 */ bool UnknownE24; // whether the textures of the pictures are there
     /* 0xE28 */ tLoadPicture Pictures[3];
-};
-
-// The loading screen of the two-player front end (RTTI c2PFELoad, vtable 0x3A5158).
-class c2PFELoad : public cFlakeSpinnerLoad {
-public:
-    c2PFELoad();
-    virtual ~c2PFELoad();
-    virtual int unknownSlot3();
-    virtual void func_00182060();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
-
-    void func_0024BBD0(); // writes the texts and sets their timings
-
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Texts[33][0x1E];
-    /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0x116C */ bool Unknown116C; // whether the textures of the pictures are there
-    /* 0x1170 */ tLoadPicture Pictures[2];
 };
 
 // The loading screen before a two-player track (RTTI c2PTrackLoad, vtable 0x3A5218).
@@ -346,6 +303,48 @@ public:
     /* 0x6A4 */ unsigned short Texts[14][0x1E];
     /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xCFC */ tLoadPicture Pictures[2];
+};
+
+// The loading screen of the one-player front end (RTTI c1PFELoad, vtable 0x3A51B8).
+class c1PFELoad : public cFlakeSpinnerLoad {
+public:
+    c1PFELoad();
+    virtual ~c1PFELoad();
+    virtual void func_00182060();
+    virtual void unknownSlot5();
+    virtual void unknownSlot7();
+    virtual void unknownSlot8();
+    virtual void unknownSlot9();
+    virtual int unknownSlot10();
+
+    void func_0024A188(); // writes the texts and sets their timings
+
+    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Texts[23][0x1E];
+    /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0xF14 */ bool UnknownF14; // whether the textures of the pictures are there
+};
+
+// The loading screen of the two-player front end (RTTI c2PFELoad, vtable 0x3A5158).
+class c2PFELoad : public cFlakeSpinnerLoad {
+public:
+    c2PFELoad();
+    virtual ~c2PFELoad();
+    virtual int unknownSlot3();
+    virtual void func_00182060();
+    virtual void unknownSlot5();
+    virtual void unknownSlot7();
+    virtual void unknownSlot8();
+    virtual void unknownSlot9();
+    virtual int unknownSlot10();
+
+    void func_0024BBD0(); // writes the texts and sets their timings
+
+    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Texts[33][0x1E];
+    /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0x116C */ bool Unknown116C; // whether the textures of the pictures are there
+    /* 0x1170 */ tLoadPicture Pictures[2];
 };
 
 // The loading screen of the front end after quitting a race (RTTI cFELoadFromQuit, vtable 0x3A50F8).

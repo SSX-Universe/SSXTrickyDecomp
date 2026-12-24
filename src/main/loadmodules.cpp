@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "main/loadmodules.h"
 #include "fe/fe3dwidgets.h"
 #include "sound/bxaudio.h"
@@ -2486,12 +2489,6 @@ void cRiderRankingLoad::unknownSlot8()
 INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$func_00243B88__FiPUs);
 
 INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_00250000(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_RODATA("main/loadmodules", _vt$17cRiderRankingLoad);
 
@@ -2530,13 +2527,6 @@ INCLUDE_ASM("main/loadmodules", __tf10cFirstLoad);
 INCLUDE_ASM("main/loadmodules", __tf17cFlakeSpinnerLoad);
 
 INCLUDE_ASM("main/loadmodules", func_002502E8__FPvffiff);
-#ifdef SKIP_ASM
-void func_002502E8(void* record, float a, float b, int arg, float c, float d)
-{
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
-}
-#endif
 
 // A second copy of cLoadModule's destructor (0x00181E48).
 INCLUDE_ASM("main/loadmodules", func_00250300);
@@ -2554,59 +2544,11 @@ INCLUDE_ASM("main/loadmodules", func_00250328);
 #endif
 
 INCLUDE_ASM("main/loadmodules", func_00250368__FPvi);
-#ifdef SKIP_ASM
-// The destructor of a class without members to destroy, which isn't known: only the in-charge flag's delete is left.
-void func_00250368(void* object, int inCharge)
-{
-    if (inCharge & 1) {
-        operator delete(object);
-    }
-}
-#endif
 
 INCLUDE_ASM("main/loadmodules", func_00250388__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_00250388(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("main/loadmodules", func_002503C8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_002503C8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("main/loadmodules", func_00250408__FP6t4vectffff);
-#ifdef SKIP_ASM
-void func_00250408(t4vect* vector, float x, float y, float z, float w)
-{
-    vector->Vector.X = x;
-    vector->Vector.Y = y;
-    vector->Vector.Z = z;
-    vector->Vector.W = w;
-}
-#endif
+
+INCLUDE_ASM("main/loadmodules", func_00250420__Fv);

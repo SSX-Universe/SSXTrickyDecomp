@@ -1406,23 +1406,8 @@ const unsigned short* cLessonMan::getText(int id)
 INCLUDE_ASM("main/lessonman", _GLOBAL_$I$__10cLessonManP13cAsyncBdrLoadi);
 
 INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
-#ifdef SKIP_ASM
-#include "ui/overlayrecord.h"
-
-void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
-{
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", setColour__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::setColour(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", func_0014EF00__10cLessonMan);
 
