@@ -194,7 +194,7 @@ void cPS2LensFXObjNode::setView(tViewInfo* viewInfo)
     Packet[PacketSize + 3] = VIF_CODES(0, VIF_DIRECT(2));
     Packet[PacketSize + 4] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
     Packet[PacketSize + 5] = GIF_ADDRESS_DATA;
-    Packet[PacketSize + 6] = 
+    Packet[PacketSize + 6] =
         SCE_GS_SET_SCISSOR(viewInfo->mViewRect.X, viewInfo->mViewRect.X + (viewInfo->mViewRect.W - 1), viewInfo->mViewRect.Y,
                            viewInfo->mViewRect.Y + (viewInfo->mViewRect.H - 1));
     Packet[PacketSize + 7] = SCE_GS_SCISSOR_1;
@@ -209,6 +209,30 @@ void cPS2LensFXObjNode::endView()
 }
 #endif
 
+// Descriptive name: the corners of a sprite on the screen and in its texture, in the GS's sixteenths.
+#define SET_SPRITE_CORNERS(quad, offsetX, offsetY, x0, y0, x1, y1, u0, v0, u1, v1) \
+    x0 = (offsetX + quad.X) << 4; \
+    y0 = (offsetY + quad.Y) << 4; \
+    x1 = (offsetX + (quad.X + quad.W)) << 4; \
+    y1 = (offsetY + (quad.Y + quad.H)) << 4; \
+    u0 = quad.U << 4; \
+    v0 = quad.V << 4; \
+    u1 = ((quad.U + quad.UW) << 4) - 16; \
+    v1 = ((quad.V + quad.VH) << 4) - 16
+
+// Descriptive name: draws a sprite; at: where in the packet its GIF tag goes.
+#define ADD_SPRITE(at, red, green, blue, alpha, x0, y0, x1, y1, z, u0, v0, u1, v1) \
+    { \
+        Packet[PacketSize + (at)] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_REGLIST, 6); \
+        Packet[PacketSize + (at) + 1] = SPRITE_REGISTERS; \
+        Packet[PacketSize + (at) + 2] = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0); \
+        Packet[PacketSize + (at) + 3] = packRGBAQ(red, green, blue, alpha, 1.0f); \
+        Packet[PacketSize + (at) + 4] = packUV(u0, v0); \
+        Packet[PacketSize + (at) + 5] = packXYZ(x0, y0, z); \
+        Packet[PacketSize + (at) + 6] = packUV(u1, v1); \
+        Packet[PacketSize + (at) + 7] = packXYZ(x1, y1, z); \
+    }
+
 INCLUDE_ASM("visualfx/ps2lensfx", drawHalo__17cPS2LensFXObjNodeP9tLensHalo);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md.
@@ -216,6 +240,7 @@ void cPS2LensFXObjNode::drawHalo(tLensHalo* halo)
 {
     if (halo->Active) {
         cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+        // The GS's window is around the point (2048, 2048).
         int offsetX = 2048 - graphics->FrameWidth / 2;
         int offsetY = 2048 - graphics->FrameHeight / 2;
         float level = halo->Fade * halo->Visibility;
@@ -224,43 +249,15 @@ void cPS2LensFXObjNode::drawHalo(tLensHalo* halo)
         int blue = static_cast<int>(halo->Blue * 128.0f);
         int z = static_cast<int>(halo->Depth);
         int alpha = static_cast<int>(level * HaloAlphas[0] * 128.0f);
-        int x0 = (offsetX + halo->Quads[0].X) << 4;
-        int y0 = (offsetY + halo->Quads[0].Y) << 4;
-        int x1 = (offsetX + (halo->Quads[0].X + halo->Quads[0].W)) << 4;
-        int y1 = (offsetY + (halo->Quads[0].Y + halo->Quads[0].H)) << 4;
-        int u0 = halo->Quads[0].U << 4;
-        int v0 = halo->Quads[0].V << 4;
-        int u1 = ((halo->Quads[0].U + halo->Quads[0].UW) << 4) - 16;
-        int v1 = ((halo->Quads[0].V + halo->Quads[0].VH) << 4) - 16;
+        SET_SPRITE_CORNERS(halo->Quads[0], offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
         Packet[PacketSize] = DMA_CNT(15);
         Packet[PacketSize + 1] = 0;
         Packet[PacketSize + 2] = 0;
         Packet[PacketSize + 3] = VIF_CODES(0, VIF_DIRECT(14));
-        Packet[PacketSize + 4] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_REGLIST, 6);
-        Packet[PacketSize + 5] = SPRITE_REGISTERS;
-        Packet[PacketSize + 6] = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0);
-        Packet[PacketSize + 7] = packRGBAQ(red, green, blue, alpha, 1.0f);
-        Packet[PacketSize + 8] = packUV(u0, v0);
-        Packet[PacketSize + 9] = packXYZ(x0, y0, z);
-        Packet[PacketSize + 10] = packUV(u1, v1);
-        Packet[PacketSize + 11] = packXYZ(x1, y1, z);
+        ADD_SPRITE(4, red, green, blue, alpha, x0, y0, x1, y1, z, u0, v0, u1, v1);
         alpha = static_cast<int>(level * HaloAlphas[1] * 128.0f);
-        x0 = (offsetX + halo->Quads[1].X) << 4;
-        y0 = (offsetY + halo->Quads[1].Y) << 4;
-        x1 = (offsetX + (halo->Quads[1].X + halo->Quads[1].W)) << 4;
-        y1 = (offsetY + (halo->Quads[1].Y + halo->Quads[1].H)) << 4;
-        u0 = halo->Quads[1].U << 4;
-        v0 = halo->Quads[1].V << 4;
-        u1 = ((halo->Quads[1].U + halo->Quads[1].UW) << 4) - 16;
-        v1 = ((halo->Quads[1].V + halo->Quads[1].VH) << 4) - 16;
-        Packet[PacketSize + 12] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_REGLIST, 6);
-        Packet[PacketSize + 13] = SPRITE_REGISTERS;
-        Packet[PacketSize + 14] = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0);
-        Packet[PacketSize + 15] = packRGBAQ(red, green, blue, alpha, 1.0f);
-        Packet[PacketSize + 16] = packUV(u0, v0);
-        Packet[PacketSize + 17] = packXYZ(x0, y0, z);
-        Packet[PacketSize + 18] = packUV(u1, v1);
-        Packet[PacketSize + 19] = packXYZ(x1, y1, z);
+        SET_SPRITE_CORNERS(halo->Quads[1], offsetX, offsetY, x0, y0, x1, y1, u0, v0, u1, v1);
+        ADD_SPRITE(12, red, green, blue, alpha, x0, y0, x1, y1, z, u0, v0, u1, v1);
         alpha = static_cast<int>(level * HaloAlphas[2] * 128.0f);
         x0 = (offsetX + static_cast<int>(halo->Corners[0].Vector.X)) << 4;
         y0 = (offsetY + static_cast<int>(halo->Corners[0].Vector.Y)) << 4;
@@ -298,6 +295,7 @@ void cPS2LensFXObjNode::drawSun(tLensSun* sun)
 {
     if (sun->Active) {
         cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+        // The GS's window is around the point (2048, 2048).
         int offsetX = 2048 - graphics->FrameWidth / 2;
         int offsetY = 2048 - graphics->FrameHeight / 2;
         int red = static_cast<int>(sun->Red * 128.0f);
@@ -305,26 +303,12 @@ void cPS2LensFXObjNode::drawSun(tLensSun* sun)
         int blue = static_cast<int>(sun->Blue * 128.0f);
         int alpha = static_cast<int>(sun->Visibility * SunAlpha * 128.0f);
         int z = static_cast<int>(sun->Depth);
-        int x0 = (offsetX + sun->Quad.X) << 4;
-        int y0 = (offsetY + sun->Quad.Y) << 4;
-        int x1 = (offsetX + (sun->Quad.X + sun->Quad.W)) << 4;
-        int y1 = (offsetY + (sun->Quad.Y + sun->Quad.H)) << 4;
-        int u0 = sun->Quad.U << 4;
-        int v0 = sun->Quad.V << 4;
-        int u1 = ((sun->Quad.U + sun->Quad.UW) << 4) - 16;
-        int v1 = ((sun->Quad.V + sun->Quad.VH) << 4) - 16;
+        SET_SPRITE_CORNERS(sun->Quad, offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
         Packet[PacketSize] = DMA_CNT(5);
         Packet[PacketSize + 1] = 0;
         Packet[PacketSize + 2] = 0;
         Packet[PacketSize + 3] = VIF_CODES(0, VIF_DIRECT(4));
-        Packet[PacketSize + 4] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_REGLIST, 6);
-        Packet[PacketSize + 5] = SPRITE_REGISTERS;
-        Packet[PacketSize + 6] = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0);
-        Packet[PacketSize + 7] = packRGBAQ(red, green, blue, alpha, 1.0f);
-        Packet[PacketSize + 8] = packUV(u0, v0);
-        Packet[PacketSize + 9] = packXYZ(x0, y0, z);
-        Packet[PacketSize + 10] = packUV(u1, v1);
-        Packet[PacketSize + 11] = packXYZ(x1, y1, z);
+        ADD_SPRITE(4, red, green, blue, alpha, x0, y0, x1, y1, z, u0, v0, u1, v1);
         PacketSize += 12;
         int numRays = sun->NumPoints - 1;
         Packet[PacketSize] = DMA_CNT(numRays * 3 + 4);

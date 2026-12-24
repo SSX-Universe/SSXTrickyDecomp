@@ -382,10 +382,9 @@ public:
                                int index) = 0;
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
     virtual void SetMorphWeights(cBoarderModelPart* part, float* weights) {} // descriptive name
-    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
-        const unsigned long* vector,
-                               const unsigned long* vector2) = 0;
-    virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour) = 0;
+    virtual void SetShadowCharMatrices(int numBones, int bones, const unsigned long* projection,
+                                       const unsigned long* scale, const unsigned long* translation) = 0;
+    virtual void DrawCharShadowModel(int withBoard, int unused, const cBoarderModel* model, const tARGB& colour) = 0;
     virtual void func_001EA2E0() {}
     virtual void* getCurrentFrameCount() { return 0; }
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,

@@ -17,6 +17,7 @@ struct tTextureFile {
 #include "realstream.h"
 #include "render/graphicsman.h"
 #include "ui/overlaypictures.h"
+#include "fe/fe3dwidgets.h"
 #endif
 
 // Descriptive name: A picture and the name of its shape.
@@ -34,6 +35,14 @@ void loadDVDPictures(void* pictures, int file, int async);
 
 #include "render/pictureman_data.inc"
 
+// Descriptive names: the textures of the front end's file, the overlays' and the loading screens' (cPictureMan::TextureIds),
+// after the names of their shapes.
+enum tFrontEndTexture {
+    FE_TEXTURE_GENE, FE_TEXTURE_TRIK, FE_TEXTURE_CONS, FE_TEXTURE_FE1, FE_TEXTURE_FE2, FE_TEXTURE_PS2C, FE_TEXTURE_DVD1
+};
+enum tOverlayTexture { HUD_TEXTURE_MAP1, HUD_TEXTURE_MAP4, HUD_TEXTURE_HUD1 };
+enum tLoadingTexture { LOADING_TEXTURE_LOA1, LOADING_TEXTURE_LOA2, LOADING_TEXTURE_LCON };
+
 // Descriptive name: takes a texture from the shapes, if it is there. The functions below repeat it 10 times.
 #define LOAD_TEXTURE(index, name) \
     shape = SHAPE_locatez(shapes, name); \
@@ -43,318 +52,321 @@ void loadDVDPictures(void* pictures, int file, int async);
 
 INCLUDE_ASM("render/pictureman", setFrontEndPictures__11cPictureManPv);
 #ifdef SKIP_ASM
+// Each picture is a part of one of the textures (placeFrontEndPictures says which part). No code names those that are numbers.
 void cPictureMan::setFrontEndPictures(void* shapes)
 {
     SHAPE* shape = SHAPE_locatez(shapes, "gene");
     if (shape) {
-        TextureIds[0] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "gene", GM_TEXTYPE_DYNAMIC);
+        TextureIds[FE_TEXTURE_GENE] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "gene", GM_TEXTYPE_DYNAMIC);
     }
-    LOAD_TEXTURE(1, "trik")
-    LOAD_TEXTURE(2, "cons")
-    LOAD_TEXTURE(3, "fe_1")
-    LOAD_TEXTURE(4, "fe_2")
-    LOAD_TEXTURE(5, "ps2c")
-    LOAD_TEXTURE(6, "dvd1")
+    LOAD_TEXTURE(FE_TEXTURE_TRIK, "trik")
+    LOAD_TEXTURE(FE_TEXTURE_CONS, "cons")
+    LOAD_TEXTURE(FE_TEXTURE_FE1, "fe_1")
+    LOAD_TEXTURE(FE_TEXTURE_FE2, "fe_2")
+    LOAD_TEXTURE(FE_TEXTURE_PS2C, "ps2c")
+    LOAD_TEXTURE(FE_TEXTURE_DVD1, "dvd1")
 
-    Pictures[0].TextureId = TextureIds[0];
-    Pictures[1].TextureId = TextureIds[1];
-    Pictures[2].TextureId = TextureIds[2];
-    Pictures[3].TextureId = TextureIds[3];
-    Pictures[4].TextureId = TextureIds[3];
-    Pictures[5].TextureId = TextureIds[3];
-    Pictures[6].TextureId = TextureIds[3];
-    Pictures[7].TextureId = TextureIds[3];
-    Pictures[8].TextureId = TextureIds[3];
-    Pictures[9].TextureId = TextureIds[3];
-    Pictures[10].TextureId = TextureIds[3];
-    Pictures[11].TextureId = TextureIds[3];
-    Pictures[12].TextureId = TextureIds[3];
-    Pictures[13].TextureId = TextureIds[3];
-    Pictures[14].TextureId = TextureIds[3];
-    Pictures[15].TextureId = TextureIds[3];
-    Pictures[16].TextureId = TextureIds[3];
-    Pictures[17].TextureId = TextureIds[3];
-    Pictures[18].TextureId = TextureIds[3];
-    Pictures[19].TextureId = TextureIds[3];
-    Pictures[20].TextureId = TextureIds[3];
-    Pictures[21].TextureId = TextureIds[3];
-    Pictures[22].TextureId = TextureIds[3];
-    Pictures[23].TextureId = TextureIds[3];
-    Pictures[24].TextureId = TextureIds[3];
-    Pictures[25].TextureId = TextureIds[3];
-    Pictures[26].TextureId = TextureIds[3];
-    Pictures[27].TextureId = TextureIds[3];
-    Pictures[28].TextureId = TextureIds[3];
-    Pictures[29].TextureId = TextureIds[3];
-    Pictures[30].TextureId = TextureIds[3];
-    Pictures[31].TextureId = TextureIds[3];
-    Pictures[32].TextureId = TextureIds[3];
-    Pictures[33].TextureId = TextureIds[3];
-    Pictures[34].TextureId = TextureIds[3];
-    Pictures[35].TextureId = TextureIds[3];
-    Pictures[36].TextureId = TextureIds[3];
-    Pictures[37].TextureId = TextureIds[3];
-    Pictures[38].TextureId = TextureIds[4];
-    Pictures[39].TextureId = TextureIds[4];
-    Pictures[40].TextureId = TextureIds[3];
-    Pictures[41].TextureId = TextureIds[3];
-    Pictures[42].TextureId = TextureIds[3];
-    Pictures[43].TextureId = TextureIds[4];
-    Pictures[44].TextureId = TextureIds[3];
-    Pictures[45].TextureId = TextureIds[4];
-    Pictures[46].TextureId = TextureIds[4];
-    Pictures[47].TextureId = TextureIds[6];
-    Pictures[48].TextureId = TextureIds[4];
-    Pictures[49].TextureId = TextureIds[4];
-    Pictures[50].TextureId = TextureIds[4];
-    Pictures[51].TextureId = TextureIds[4];
-    Pictures[52].TextureId = TextureIds[4];
-    Pictures[53].TextureId = TextureIds[4];
-    Pictures[54].TextureId = TextureIds[4];
-    Pictures[55].TextureId = TextureIds[4];
-    Pictures[56].TextureId = TextureIds[4];
-    Pictures[57].TextureId = TextureIds[4];
-    Pictures[58].TextureId = TextureIds[4];
-    Pictures[59].TextureId = TextureIds[4];
-    Pictures[60].TextureId = TextureIds[4];
-    Pictures[61].TextureId = TextureIds[5];
-    Pictures[62].TextureId = TextureIds[3];
-    Pictures[63].TextureId = TextureIds[3];
-    Pictures[64].TextureId = TextureIds[3];
-    Pictures[65].TextureId = TextureIds[3];
-    Pictures[66].TextureId = TextureIds[3];
-    Pictures[67].TextureId = TextureIds[3];
-    Pictures[68].TextureId = TextureIds[3];
-    Pictures[69].TextureId = TextureIds[3];
-    Pictures[70].TextureId = TextureIds[3];
-    Pictures[71].TextureId = TextureIds[3];
-    Pictures[72].TextureId = TextureIds[3];
-    Pictures[73].TextureId = TextureIds[3];
-    Pictures[74].TextureId = TextureIds[3];
-    Pictures[75].TextureId = TextureIds[3];
-    Pictures[76].TextureId = TextureIds[3];
-    Pictures[77].TextureId = TextureIds[3];
-    Pictures[78].TextureId = TextureIds[3];
-    Pictures[79].TextureId = TextureIds[5];
-    Pictures[80].TextureId = TextureIds[5];
-    Pictures[81].TextureId = TextureIds[5];
-    Pictures[82].TextureId = TextureIds[5];
-    Pictures[83].TextureId = TextureIds[3];
-    Pictures[84].TextureId = TextureIds[3];
-    Pictures[85].TextureId = TextureIds[3];
-    Pictures[86].TextureId = TextureIds[3];
-    Pictures[87].TextureId = TextureIds[3];
-    Pictures[88].TextureId = TextureIds[3];
-    Pictures[89].TextureId = TextureIds[3];
-    Pictures[90].TextureId = TextureIds[3];
-    Pictures[91].TextureId = TextureIds[3];
-    Pictures[92].TextureId = TextureIds[3];
-    Pictures[93].TextureId = TextureIds[3];
-    Pictures[94].TextureId = TextureIds[3];
-    Pictures[95].TextureId = TextureIds[3];
-    Pictures[96].TextureId = TextureIds[3];
-    Pictures[97].TextureId = TextureIds[3];
-    Pictures[98].TextureId = TextureIds[3];
-    Pictures[99].TextureId = TextureIds[3];
-    Pictures[100].TextureId = TextureIds[3];
-    Pictures[101].TextureId = TextureIds[3];
-    Pictures[102].TextureId = TextureIds[3];
-    Pictures[103].TextureId = TextureIds[3];
+    Pictures[0].TextureId = TextureIds[FE_TEXTURE_GENE];
+    Pictures[1].TextureId = TextureIds[FE_TEXTURE_TRIK];
+    Pictures[2].TextureId = TextureIds[FE_TEXTURE_CONS];
+    Pictures[3].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[4].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TopPanelEdgeLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TopPanelEdgeRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BottomPanelEdgeLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BottomPanelEdgeRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[9].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[10].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BottomPanelLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BottomPanelRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TopPanelLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TopPanelRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[15].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[16].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TopDialogBottomLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TopDialogBottomRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[19].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[20].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_DialogBottomLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_DialogBottomRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_DialogTopLeft].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_DialogTopRight].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_OptionBarEmpty].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_OptionBarFilled].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_RankReached].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_Rank].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BarFilled].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BarEnd].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_BarEmpty].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TitleEnd].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TitleBar].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[34].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[35].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[36].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[37].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[38].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[39].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_ProfileEdge].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TrickBookFrame].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_LetterCursor].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_TrickNameBack].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_NameEdge].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[45].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_TrickCursor].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_DVDBackground].TextureId = TextureIds[FE_TEXTURE_DVD1];
+    Pictures[kFEPicture_DVDLogo].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[49].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[50].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[51].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[52].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_DVDArrow].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[54].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_DVDPlaying].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_MedalBronze].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_MedalSilver].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_MedalGold].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_DeleteKey].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_TrickBookTile].TextureId = TextureIds[FE_TEXTURE_FE2];
+    Pictures[kFEPicture_Controller].TextureId = TextureIds[FE_TEXTURE_PS2C];
+    Pictures[62].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[63].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[64].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[65].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[66].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[67].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[68].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[69].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[70].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[71].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[72].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[73].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[74].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[75].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[76].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[77].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[78].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[kFEPicture_Circle].TextureId = TextureIds[FE_TEXTURE_PS2C];
+    Pictures[kFEPicture_Triangle].TextureId = TextureIds[FE_TEXTURE_PS2C];
+    Pictures[kFEPicture_Cross].TextureId = TextureIds[FE_TEXTURE_PS2C];
+    Pictures[kFEPicture_Square].TextureId = TextureIds[FE_TEXTURE_PS2C];
+    Pictures[83].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[84].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[85].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[86].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[87].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[88].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[89].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[90].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[91].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[92].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[93].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[94].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[95].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[96].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[97].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[98].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[99].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[100].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[101].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[102].TextureId = TextureIds[FE_TEXTURE_FE1];
+    Pictures[103].TextureId = TextureIds[FE_TEXTURE_FE1];
 }
 #endif
 
 INCLUDE_ASM("render/pictureman", setOverlayPictures__11cPictureManPv);
 #ifdef SKIP_ASM
+// The same for the overlays.
 void cPictureMan::setOverlayPictures(void* shapes)
 {
     SHAPE* shape = SHAPE_locatez(shapes, "map1");
     if (shape) {
-        TextureIds[0] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "map1", GM_TEXTYPE_DYNAMIC);
+        TextureIds[HUD_TEXTURE_MAP1] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "map1", GM_TEXTYPE_DYNAMIC);
     }
-    LOAD_TEXTURE(1, "map4")
-    LOAD_TEXTURE(2, "hud1")
+    LOAD_TEXTURE(HUD_TEXTURE_MAP4, "map4")
+    LOAD_TEXTURE(HUD_TEXTURE_HUD1, "hud1")
 
-    Pictures[0].TextureId = TextureIds[0];
-    Pictures[PICTURE_PLAYER_RIGHT].TextureId = TextureIds[1];
-    Pictures[PICTURE_PROGRESS_BAR_LEFT].TextureId = TextureIds[1];
-    Pictures[PICTURE_PROGRESS_BAR].TextureId = TextureIds[1];
-    Pictures[PICTURE_PLAYER_LEFT].TextureId = TextureIds[1];
-    Pictures[PICTURE_RIDER_RIGHT].TextureId = TextureIds[1];
-    Pictures[PICTURE_RIDER_LEFT].TextureId = TextureIds[1];
-    Pictures[PICTURE_FINISH].TextureId = TextureIds[1];
-    Pictures[PICTURE_CHECKPOINT].TextureId = TextureIds[1];
-    Pictures[PICTURE_PROGRESS_END].TextureId = TextureIds[1];
-    Pictures[PICTURE_PROGRESS_MIDDLE].TextureId = TextureIds[1];
-    Pictures[11].TextureId = TextureIds[1];
-    Pictures[12].TextureId = TextureIds[1];
-    Pictures[PICTURE_SPARK_0].TextureId = TextureIds[1];
-    Pictures[PICTURE_SPARK_1].TextureId = TextureIds[1];
-    Pictures[PICTURE_SPARK_2].TextureId = TextureIds[1];
-    Pictures[PICTURE_SPARK_3].TextureId = TextureIds[1];
-    Pictures[PICTURE_SPARK_4].TextureId = TextureIds[1];
-    Pictures[PICTURE_METER_RED].TextureId = TextureIds[1];
-    Pictures[PICTURE_METER_ORANGE].TextureId = TextureIds[1];
-    Pictures[PICTURE_METER_YELLOW].TextureId = TextureIds[1];
-    Pictures[PICTURE_METER_EMPTY].TextureId = TextureIds[1];
-    Pictures[22].TextureId = TextureIds[1];
-    Pictures[PICTURE_METER_FRAME].TextureId = TextureIds[1];
-    Pictures[PICTURE_FAKIE].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_T_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_R_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_I_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_C_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_K_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_Y_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_T].TextureId = TextureIds[0];
-    Pictures[PICTURE_LETTER_R].TextureId = TextureIds[0];
-    Pictures[PICTURE_LETTER_I].TextureId = TextureIds[0];
-    Pictures[PICTURE_LETTER_C].TextureId = TextureIds[0];
-    Pictures[PICTURE_LETTER_K].TextureId = TextureIds[0];
-    Pictures[PICTURE_LETTER_Y].TextureId = TextureIds[0];
-    Pictures[PICTURE_UBER_ICON].TextureId = TextureIds[0];
-    Pictures[PICTURE_UBER_ICON_OFF].TextureId = TextureIds[1];
-    Pictures[PICTURE_MEDAL_BRONZE].TextureId = TextureIds[1];
-    Pictures[PICTURE_MEDAL_SILVER].TextureId = TextureIds[1];
-    Pictures[PICTURE_MEDAL_GOLD].TextureId = TextureIds[1];
-    Pictures[PICTURE_BOX_FILLING].TextureId = TextureIds[1];
-    Pictures[PICTURE_ARROW_LEFT].TextureId = TextureIds[1];
-    Pictures[PICTURE_ARROW_RIGHT].TextureId = TextureIds[1];
-    Pictures[45].TextureId = TextureIds[1];
-    Pictures[PICTURE_MULTIPLIER].TextureId = TextureIds[0];
-    Pictures[PICTURE_ARROWS].TextureId = TextureIds[1];
-    Pictures[48].TextureId = TextureIds[1];
-    Pictures[49].TextureId = TextureIds[1];
-    Pictures[PICTURE_NAME_CURSOR].TextureId = TextureIds[1];
-    Pictures[51].TextureId = TextureIds[1];
-    Pictures[52].TextureId = TextureIds[1];
-    Pictures[PICTURE_TRICK_GOAL].TextureId = TextureIds[1];
-    Pictures[PICTURE_LETTER_CURSOR].TextureId = TextureIds[1];
-    Pictures[PICTURE_PANEL_CORNER].TextureId = TextureIds[1];
-    Pictures[PICTURE_NUMBER_BOX_LEFT].TextureId = TextureIds[0];
-    Pictures[PICTURE_NUMBER_BOX_RIGHT].TextureId = TextureIds[0];
-    Pictures[PICTURE_NUMBER_BOX_MIDDLE].TextureId = TextureIds[0];
-    Pictures[59].TextureId = TextureIds[0];
-    Pictures[60].TextureId = TextureIds[0];
-    Pictures[61].TextureId = TextureIds[0];
-    Pictures[PICTURE_TITLE_LEFT].TextureId = TextureIds[1];
-    Pictures[PICTURE_TITLE_MIDDLE].TextureId = TextureIds[1];
-    Pictures[PICTURE_TITLE_RIGHT].TextureId = TextureIds[1];
-    Pictures[65].TextureId = TextureIds[1];
-    Pictures[66].TextureId = TextureIds[1];
-    Pictures[67].TextureId = TextureIds[1];
-    Pictures[68].TextureId = TextureIds[1];
-    Pictures[PICTURE_GARIBALDI].TextureId = TextureIds[0];
-    Pictures[PICTURE_SNOWDREAM].TextureId = TextureIds[0];
-    Pictures[PICTURE_ELYSIUM_ALPS].TextureId = TextureIds[0];
-    Pictures[PICTURE_MESABLANCA].TextureId = TextureIds[0];
-    Pictures[PICTURE_MERQURY_CITY].TextureId = TextureIds[0];
-    Pictures[PICTURE_ALOHA_ICE_JAM].TextureId = TextureIds[0];
-    Pictures[PICTURE_PIPEDREAM].TextureId = TextureIds[0];
-    Pictures[PICTURE_UNTRACKED].TextureId = TextureIds[0];
-    Pictures[PICTURE_TOKYO_MEGAPLEX].TextureId = TextureIds[0];
-    Pictures[PICTURE_BIG_AIR_DOME].TextureId = TextureIds[0];
-    Pictures[PICTURE_TRICK_TUTORIAL].TextureId = TextureIds[0];
-    Pictures[PICTURE_ALASKA].TextureId = TextureIds[0];
-    Pictures[81].TextureId = TextureIds[0];
-    Pictures[82].TextureId = TextureIds[1];
-    Pictures[83].TextureId = TextureIds[1];
-    Pictures[84].TextureId = TextureIds[1];
-    Pictures[85].TextureId = TextureIds[1];
-    Pictures[PICTURE_BAR_EMPTY].TextureId = TextureIds[0];
-    Pictures[PICTURE_BAR_FILLED].TextureId = TextureIds[0];
-    Pictures[PICTURE_SHOWOFF_COURSE].TextureId = TextureIds[2];
-    Pictures[PICTURE_SSX_COURSE].TextureId = TextureIds[2];
-    Pictures[PICTURE_CHARACTER].TextureId = TextureIds[2];
-    Pictures[PICTURE_BOARD].TextureId = TextureIds[2];
-    Pictures[PICTURE_OUTFIT].TextureId = TextureIds[2];
-    Pictures[PICTURE_STATUS_LEVEL].TextureId = TextureIds[2];
-    Pictures[PICTURE_TRICK_BOOK].TextureId = TextureIds[2];
-    Pictures[PICTURE_TRICK_BOOK_COMPLETED].TextureId = TextureIds[2];
-    Pictures[96].TextureId = TextureIds[2];
-    Pictures[PICTURE_DPAD].TextureId = TextureIds[2];
-    Pictures[PICTURE_DPAD_LEFT].TextureId = TextureIds[2];
-    Pictures[PICTURE_DPAD_RIGHT].TextureId = TextureIds[2];
-    Pictures[PICTURE_DPAD_UP].TextureId = TextureIds[2];
-    Pictures[PICTURE_DPAD_DOWN].TextureId = TextureIds[2];
-    Pictures[102].TextureId = TextureIds[2];
-    Pictures[103].TextureId = TextureIds[2];
-    Pictures[104].TextureId = TextureIds[2];
-    Pictures[105].TextureId = TextureIds[2];
-    Pictures[PICTURE_SELECT].TextureId = TextureIds[2];
-    Pictures[PICTURE_START].TextureId = TextureIds[2];
-    Pictures[PICTURE_STICK].TextureId = TextureIds[2];
-    Pictures[109].TextureId = TextureIds[2];
-    Pictures[PICTURE_LSHIFT].TextureId = TextureIds[2];
-    Pictures[PICTURE_LSHIFT2].TextureId = TextureIds[2];
-    Pictures[PICTURE_RSHIFT].TextureId = TextureIds[2];
-    Pictures[PICTURE_RSHIFT2].TextureId = TextureIds[2];
-    Pictures[PICTURE_CIRCLE].TextureId = TextureIds[2];
-    Pictures[PICTURE_TRIANGLE].TextureId = TextureIds[2];
-    Pictures[PICTURE_X].TextureId = TextureIds[2];
-    Pictures[PICTURE_SQUARE].TextureId = TextureIds[2];
-    Pictures[118].TextureId = TextureIds[2];
-    Pictures[119].TextureId = TextureIds[2];
-    Pictures[120].TextureId = TextureIds[2];
-    Pictures[121].TextureId = TextureIds[2];
-    Pictures[122].TextureId = TextureIds[2];
-    Pictures[123].TextureId = TextureIds[2];
-    Pictures[124].TextureId = TextureIds[2];
-    Pictures[125].TextureId = TextureIds[2];
-    Pictures[126].TextureId = TextureIds[2];
-    Pictures[127].TextureId = TextureIds[2];
-    Pictures[128].TextureId = TextureIds[2];
-    Pictures[129].TextureId = TextureIds[2];
-    Pictures[130].TextureId = TextureIds[2];
-    Pictures[131].TextureId = TextureIds[2];
-    Pictures[132].TextureId = TextureIds[2];
-    Pictures[133].TextureId = TextureIds[2];
-    Pictures[134].TextureId = TextureIds[2];
-    Pictures[135].TextureId = TextureIds[2];
-    Pictures[136].TextureId = TextureIds[2];
-    Pictures[137].TextureId = TextureIds[2];
-    Pictures[138].TextureId = TextureIds[2];
+    Pictures[0].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_PLAYER_RIGHT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_PROGRESS_BAR_LEFT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_PROGRESS_BAR].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_PLAYER_LEFT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_RIDER_RIGHT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_RIDER_LEFT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_FINISH].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_CHECKPOINT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_PROGRESS_END].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_PROGRESS_MIDDLE].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[11].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[12].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_SPARK_0].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_SPARK_1].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_SPARK_2].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_SPARK_3].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_SPARK_4].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_METER_RED].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_METER_ORANGE].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_METER_YELLOW].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_METER_EMPTY].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[22].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_METER_FRAME].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_FAKIE].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_T_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_R_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_I_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_C_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_K_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_Y_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_T].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_LETTER_R].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_LETTER_I].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_LETTER_C].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_LETTER_K].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_LETTER_Y].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_UBER_ICON].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_UBER_ICON_OFF].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_MEDAL_BRONZE].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_MEDAL_SILVER].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_MEDAL_GOLD].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_BOX_FILLING].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_ARROW_LEFT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_ARROW_RIGHT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[45].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_MULTIPLIER].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_ARROWS].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[48].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[49].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_NAME_CURSOR].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[51].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[52].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_TRICK_GOAL].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_LETTER_CURSOR].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_PANEL_CORNER].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_NUMBER_BOX_LEFT].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_NUMBER_BOX_RIGHT].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_NUMBER_BOX_MIDDLE].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[59].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[60].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[61].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_TITLE_LEFT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_TITLE_MIDDLE].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_TITLE_RIGHT].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[65].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[66].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[67].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[68].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_GARIBALDI].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_SNOWDREAM].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_ELYSIUM_ALPS].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_MESABLANCA].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_MERQURY_CITY].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_ALOHA_ICE_JAM].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_PIPEDREAM].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_UNTRACKED].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_TOKYO_MEGAPLEX].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_BIG_AIR_DOME].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_TRICK_TUTORIAL].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_ALASKA].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[81].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[82].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[83].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[84].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[85].TextureId = TextureIds[HUD_TEXTURE_MAP4];
+    Pictures[PICTURE_BAR_EMPTY].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_BAR_FILLED].TextureId = TextureIds[HUD_TEXTURE_MAP1];
+    Pictures[PICTURE_SHOWOFF_COURSE].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_SSX_COURSE].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_CHARACTER].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_BOARD].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_OUTFIT].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_STATUS_LEVEL].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_TRICK_BOOK].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_TRICK_BOOK_COMPLETED].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[96].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_DPAD].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_DPAD_LEFT].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_DPAD_RIGHT].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_DPAD_UP].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_DPAD_DOWN].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[102].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[103].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[104].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[105].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_SELECT].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_START].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_STICK].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[109].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_LSHIFT].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_LSHIFT2].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_RSHIFT].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_RSHIFT2].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_CIRCLE].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_TRIANGLE].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_X].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[PICTURE_SQUARE].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[118].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[119].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[120].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[121].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[122].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[123].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[124].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[125].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[126].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[127].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[128].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[129].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[130].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[131].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[132].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[133].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[134].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[135].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[136].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[137].TextureId = TextureIds[HUD_TEXTURE_HUD1];
+    Pictures[138].TextureId = TextureIds[HUD_TEXTURE_HUD1];
 }
 #endif
 
 INCLUDE_ASM("render/pictureman", setLoadingPictures__11cPictureManPv);
 #ifdef SKIP_ASM
+// The same for the loading screens, which know their pictures by number only.
 void cPictureMan::setLoadingPictures(void* shapes)
 {
     SHAPE* shape = SHAPE_locatez(shapes, "loa1");
     if (shape) {
-        TextureIds[0] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "loa1", GM_TEXTYPE_DYNAMIC);
+        TextureIds[LOADING_TEXTURE_LOA1] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "loa1", GM_TEXTYPE_DYNAMIC);
     }
-    LOAD_TEXTURE(1, "loa2")
-    LOAD_TEXTURE(2, "lcon")
+    LOAD_TEXTURE(LOADING_TEXTURE_LOA2, "loa2")
+    LOAD_TEXTURE(LOADING_TEXTURE_LCON, "lcon")
 
-    Pictures[0].TextureId = TextureIds[0];
-    Pictures[1].TextureId = TextureIds[0];
-    Pictures[2].TextureId = TextureIds[0];
-    Pictures[3].TextureId = TextureIds[0];
-    Pictures[4].TextureId = TextureIds[0];
-    Pictures[5].TextureId = TextureIds[0];
-    Pictures[6].TextureId = TextureIds[1];
-    Pictures[7].TextureId = TextureIds[1];
-    Pictures[8].TextureId = TextureIds[1];
-    Pictures[9].TextureId = TextureIds[1];
-    Pictures[10].TextureId = TextureIds[1];
-    Pictures[11].TextureId = TextureIds[1];
-    Pictures[12].TextureId = TextureIds[1];
-    Pictures[13].TextureId = TextureIds[1];
-    Pictures[14].TextureId = TextureIds[1];
-    Pictures[15].TextureId = TextureIds[1];
-    Pictures[16].TextureId = TextureIds[1];
-    Pictures[17].TextureId = TextureIds[0];
-    Pictures[18].TextureId = TextureIds[0];
-    Pictures[19].TextureId = TextureIds[0];
-    Pictures[20].TextureId = TextureIds[2];
-    Pictures[21].TextureId = TextureIds[0];
-    Pictures[22].TextureId = TextureIds[0];
-    Pictures[23].TextureId = TextureIds[0];
-    Pictures[24].TextureId = TextureIds[0];
-    Pictures[25].TextureId = TextureIds[0];
-    Pictures[26].TextureId = TextureIds[0];
-    Pictures[27].TextureId = TextureIds[0];
+    Pictures[0].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[1].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[2].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[3].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[4].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[5].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[6].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[7].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[8].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[9].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[10].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[11].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[12].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[13].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[14].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[15].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[16].TextureId = TextureIds[LOADING_TEXTURE_LOA2];
+    Pictures[17].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[18].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[19].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[20].TextureId = TextureIds[LOADING_TEXTURE_LCON];
+    Pictures[21].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[22].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[23].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[24].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[25].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[26].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
+    Pictures[27].TextureId = TextureIds[LOADING_TEXTURE_LOA1];
 }
 #endif
 

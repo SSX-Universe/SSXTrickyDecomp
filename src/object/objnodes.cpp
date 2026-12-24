@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers is the one that retail's .rodata shows.
+// The match needs the headers in this order.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #endif
@@ -218,8 +218,7 @@ void cSkyBoxObjNode::render()
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs the data behind the functions.
 int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets (tBucket) that are drawn, in order
 
 INCLUDE_ASM("object/objnodes", _GLOBAL_$I$renderBuckets__FP5cGame);

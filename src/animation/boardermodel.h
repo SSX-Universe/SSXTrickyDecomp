@@ -78,14 +78,15 @@ struct tVertexRuns {
     /* 0x24 */ char Unknown24[0xC];
     /* 0x30 */ tVertexRun Runs[1]; // NumRuns of them
 };
-// These scale the vertices of a packet, each for another kind, and return the tag behind it.
-tDmaTag* func_00204638(tDmaTag* packet, float scale);
-tDmaTag* func_00204810(tDmaTag* tag, float scale);
+// Descriptive names: these scale the vertices of a packet, each for another kind, and return the tag behind it. No caller
+// was found, except for scaleTrackVertices.
+tDmaTag* scaleVerticesAfter4And6(tDmaTag* packet, float scale);
+tDmaTag* scaleVerticesAfter8And6(tDmaTag* tag, float scale);
 // Descriptive name: scales the vertices of a track's packet.
 tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count);
-tDmaTag* func_00204B80(tDmaTag* packet, float scale);
-tDmaTag* func_00204CB8(tDmaTag* packet, float scale);
-tDmaTag* func_00204E00(tDmaTag* packet, float scale);
+tDmaTag* scaleVerticesOfRuns(tDmaTag* packet, float scale);
+tDmaTag* scaleOnlyVertices(tDmaTag* packet, float scale);
+tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale);
 
 // Where one piece of a track's mesh data is.
 struct tMdfKey {

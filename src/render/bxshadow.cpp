@@ -32,6 +32,26 @@ static inline float dot(const t3Vector& a, const t3Vector& b)
 
 INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3VectorT1T1PC8t4MatrixPC8t4Vector);
 #ifdef SKIP_ASM
+// Descriptive name: a vector, or a row of a matrix.
+#define SET_VECTOR(vector, X, Y, Z, W) \
+    { \
+        vector.x() = X; \
+        vector.y() = Y; \
+        vector.z() = Z; \
+        vector.w() = W; \
+    }
+
+// Descriptive name: widens a range so that it holds the value.
+#define EXTEND_BOUNDS(min, max, value) \
+    { \
+        if (value < min) { \
+            min = value; \
+        } \
+        if (max < value) { \
+            max = value; \
+        } \
+    }
+
 // Projects the shadow along lightDir onto a plane through pos: builds the light's view (mProjMat), fits it to the bones
 // and the board with a margin of 20 units, and builds the clip, UV and texel projections from it.
 void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vector& up, const t3Vector& lightDir,
@@ -49,22 +69,10 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
         mProjUp = !(mProjNorm % mProjRight);
     }
 
-    mProjMat.Rows[0].x() = mProjRight.Vector.X;
-    mProjMat.Rows[0].y() = mProjRight.Vector.Y;
-    mProjMat.Rows[0].z() = mProjRight.Vector.Z;
-    mProjMat.Rows[0].w() = 0.0f;
-    mProjMat.Rows[1].x() = mProjUp.Vector.X;
-    mProjMat.Rows[1].y() = mProjUp.Vector.Y;
-    mProjMat.Rows[1].z() = mProjUp.Vector.Z;
-    mProjMat.Rows[1].w() = 0.0f;
-    mProjMat.Rows[2].x() = mProjNorm.Vector.X;
-    mProjMat.Rows[2].y() = mProjNorm.Vector.Y;
-    mProjMat.Rows[2].z() = mProjNorm.Vector.Z;
-    mProjMat.Rows[2].w() = 0.0f;
-    mProjMat.Rows[3].x() = 0.0f;
-    mProjMat.Rows[3].y() = 0.0f;
-    mProjMat.Rows[3].z() = 0.0f;
-    mProjMat.Rows[3].w() = 1.0f;
+    SET_VECTOR(mProjMat.Rows[0], mProjRight.Vector.X, mProjRight.Vector.Y, mProjRight.Vector.Z, 0.0f);
+    SET_VECTOR(mProjMat.Rows[1], mProjUp.Vector.X, mProjUp.Vector.Y, mProjUp.Vector.Z, 0.0f);
+    SET_VECTOR(mProjMat.Rows[2], mProjNorm.Vector.X, mProjNorm.Vector.Y, mProjNorm.Vector.Z, 0.0f);
+    SET_VECTOR(mProjMat.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
     t4Vector trans;
     trans = transform(mProjMat, t4Vector(mProjPos, 1.0f));
     mProjMat.Rows[0].w() = -trans.x();
@@ -81,114 +89,43 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     int i;
     for (i = 0; i < 6; i++) {
         p = transform(mProjMat, skelMatrices[kShadowBones[i]].getOffset());
-        if (p.x() < minX) {
-            minX = p.x();
-        }
-        if (maxX < p.x()) {
-            maxX = p.x();
-        }
-        if (p.y() < minY) {
-            minY = p.y();
-        }
-        if (maxY < p.y()) {
-            maxY = p.y();
-        }
-        if (p.z() < minZ) {
-            minZ = p.z();
-        }
-        if (maxZ < p.z()) {
-            maxZ = p.z();
-        }
+        EXTEND_BOUNDS(minX, maxX, p.x());
+        EXTEND_BOUNDS(minY, maxY, p.y());
+        EXTEND_BOUNDS(minZ, maxZ, p.z());
     }
     for (i = 0; i < 4; i++) {
         p = transform(mProjMat, boardCorners[kShadowBoardCorners[i]]);
-        if (p.x() < minX) {
-            minX = p.x();
-        }
-        if (maxX < p.x()) {
-            maxX = p.x();
-        }
-        if (p.y() < minY) {
-            minY = p.y();
-        }
-        if (maxY < p.y()) {
-            maxY = p.y();
-        }
-        if (p.z() < minZ) {
-            minZ = p.z();
-        }
-        if (maxZ < p.z()) {
-            maxZ = p.z();
-        }
+        EXTEND_BOUNDS(minX, maxX, p.x());
+        EXTEND_BOUNDS(minY, maxY, p.y());
+        EXTEND_BOUNDS(minZ, maxZ, p.z());
     }
     mDXL = minX - 20.0f;
     mDXR = maxX + 20.0f;
     mDYD = minY - 20.0f;
     mDYU = maxY + 20.0f;
 
+    // The depths go from -100 to 3000.
     t4Matrix m;
-    m.Rows[0].x() = 2.0f / (mDXR - mDXL);
-    m.Rows[0].y() = 0.0f;
-    m.Rows[0].z() = 0.0f;
-    m.Rows[0].w() = -(mDXR + mDXL) / (mDXR - mDXL);
-    m.Rows[1].x() = 0.0f;
-    m.Rows[1].y() = 2.0f / (mDYU - mDYD);
-    m.Rows[1].z() = 0.0f;
-    m.Rows[1].w() = -(mDYU + mDYD) / (mDYU - mDYD);
-    m.Rows[2].x() = 0.0f;
-    m.Rows[2].y() = 0.0f;
-    m.Rows[2].z() = 2.0f / 3100.0f;
-    m.Rows[2].w() = -2900.0f / 3100.0f;
-    m.Rows[3].x() = 0.0f;
-    m.Rows[3].y() = 0.0f;
-    m.Rows[3].z() = 0.0f;
-    m.Rows[3].w() = 1.0f;
+    SET_VECTOR(m.Rows[0], 2.0f / (mDXR - mDXL), 0.0f, 0.0f, -(mDXR + mDXL) / (mDXR - mDXL));
+    SET_VECTOR(m.Rows[1], 0.0f, 2.0f / (mDYU - mDYD), 0.0f, -(mDYU + mDYD) / (mDYU - mDYD));
+    SET_VECTOR(m.Rows[2], 0.0f, 0.0f, 2.0f / 3100.0f, -2900.0f / 3100.0f);
+    SET_VECTOR(m.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
     mCProjMat = m * mProjMat;
 
-    m.Rows[0].x() = 1.0f / (mDXR - mDXL);
-    m.Rows[0].y() = 0.0f;
-    m.Rows[0].z() = 0.0f;
-    m.Rows[0].w() = -mDXL / (mDXR - mDXL);
-    m.Rows[1].x() = 0.0f;
-    m.Rows[1].y() = -1.0f / (mDYU - mDYD);
-    m.Rows[1].z() = 0.0f;
-    m.Rows[1].w() = mDYD / (mDYU - mDYD) + 1.0f;
-    m.Rows[2].x() = 0.0f;
-    m.Rows[2].y() = 0.0f;
-    m.Rows[2].z() = 0.0f;
-    m.Rows[2].w() = 1.0f;
-    m.Rows[3].x() = 0.0f;
-    m.Rows[3].y() = 0.0f;
-    m.Rows[3].z() = 0.0f;
-    m.Rows[3].w() = 1.0f;
+    SET_VECTOR(m.Rows[0], 1.0f / (mDXR - mDXL), 0.0f, 0.0f, -mDXL / (mDXR - mDXL));
+    SET_VECTOR(m.Rows[1], 0.0f, -1.0f / (mDYU - mDYD), 0.0f, mDYD / (mDYU - mDYD) + 1.0f);
+    SET_VECTOR(m.Rows[2], 0.0f, 0.0f, 0.0f, 1.0f);
+    SET_VECTOR(m.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
     mUVProjMat = m * mProjMat;
 
-    m.Rows[0].x() = 2.0f / (mDXR - mDXL);
-    m.Rows[0].y() = 0.0f;
-    m.Rows[0].z() = 0.0f;
-    m.Rows[0].w() = -(mDXR + mDXL) / (mDXR - mDXL);
-    m.Rows[1].x() = 0.0f;
-    m.Rows[1].y() = -2.0f / (mDYU - mDYD);
-    m.Rows[1].z() = 0.0f;
-    m.Rows[1].w() = (mDYU + mDYD) / (mDYU - mDYD);
-    m.Rows[2].x() = 0.0f;
-    m.Rows[2].y() = 0.0f;
-    m.Rows[2].z() = 0.0f;
-    m.Rows[2].w() = 1.0f;
-    m.Rows[3].x() = 0.0f;
-    m.Rows[3].y() = 0.0f;
-    m.Rows[3].z() = 0.0f;
-    m.Rows[3].w() = 1.0f;
+    SET_VECTOR(m.Rows[0], 2.0f / (mDXR - mDXL), 0.0f, 0.0f, -(mDXR + mDXL) / (mDXR - mDXL));
+    SET_VECTOR(m.Rows[1], 0.0f, -2.0f / (mDYU - mDYD), 0.0f, (mDYU + mDYD) / (mDYU - mDYD));
+    SET_VECTOR(m.Rows[2], 0.0f, 0.0f, 0.0f, 1.0f);
+    SET_VECTOR(m.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
     mTUVProjMat = m * mProjMat;
 
-    mTUVScale.x() = mShadowTexWidth * 0.5f;
-    mTUVScale.y() = mShadowTexHeight * 0.5f;
-    mTUVScale.z() = 0.0f;
-    mTUVScale.w() = 0.0f;
-    mTUVTrans.x() = 2048.0f;
-    mTUVTrans.y() = 2048.0f;
-    mTUVTrans.z() = 0.0f;
-    mTUVTrans.w() = 0.0f;
+    SET_VECTOR(mTUVScale, mShadowTexWidth * 0.5f, mShadowTexHeight * 0.5f, 0.0f, 0.0f);
+    SET_VECTOR(mTUVTrans, 2048.0f, 2048.0f, 0.0f, 0.0f);
 
     mCProjMat.transpose();
     mUVProjMat.transpose();

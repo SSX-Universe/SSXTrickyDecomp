@@ -222,6 +222,47 @@ int cBoarderTextures::findTextureId(const char* name)
 #endif
 
 #ifdef SKIP_ASM
+// The packets of a model's pieces consist of DMA tags, each with its data behind it. A piece starts with its runs of vertices.
+// Its other data differs, which is why there are six functions that scale the vertices.
+
+// Descriptive name: adds up the vertices of a piece's runs and goes on to the next tag.
+#define COUNT_VERTICES(tag, value, size, runs, numRuns, total) \
+    { \
+        value = tag->Tag; \
+        size = static_cast<int>(value) & 0xFFFF; \
+        tag++; \
+        total = 0; \
+        runs = reinterpret_cast<tVertexRuns*>(tag); \
+        numRuns = runs->NumRuns; \
+        for (int i = 0; i < numRuns; i++) { \
+            total += (runs->Runs + i)->NumVertices; \
+        } \
+        tag += size; \
+    }
+
+// Descriptive name: scales the vertices, which start 0x30 behind data.
+#define SCALE_VERTICES(vertex, data, total, scale) \
+    { \
+        vertex = reinterpret_cast<t3vect*>((data) + 0x30); \
+        for (int i = 0; i < total; i++) { \
+            *vertex *= scale; \
+            vertex++; \
+        } \
+    }
+
+// Descriptive name: ends the walk behind a ret tag, which is the packet's last.
+#define STOP_AT_RET(tag, value, kind, size, done) \
+    { \
+        value = tag->Tag; \
+        kind = static_cast<int>(value >> 28) & 7; \
+        size = static_cast<int>(value) & 0xFFFF; \
+        if (kind == DMA_ID_RET) { \
+            tag++; \
+            tag += size; \
+            done = 1; \
+        } \
+    }
+
 // Descriptive names. Step over count elements of 4, 8 or 6 bytes, padded to whole quadwords, and the 0x30 bytes before
 // the next ones.
 static inline char* skipPadded4(char* data, int count)
@@ -243,10 +284,11 @@ static inline char* skipPadded6(char* data, int count)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00204638__FP7tDmaTagf);
+INCLUDE_ASM("animation/boardermodel", scaleVerticesAfter4And6__FP7tDmaTagf);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md.
-tDmaTag* func_00204638(tDmaTag* packet, float scale)
+// Descriptive name: scales the vertices behind blocks of 4 and 6 bytes for each vertex, and makes the refs absolute.
+tDmaTag* scaleVerticesAfter4And6(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
     unsigned long value;
@@ -260,16 +302,7 @@ tDmaTag* func_00204638(tDmaTag* packet, float scale)
     int done = 0;
 
     do {
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
-        tag++;
-        total = 0;
-        runs = reinterpret_cast<tVertexRuns*>(tag);
-        numRuns = runs->NumRuns;
-        for (int i = 0; i < numRuns; i++) {
-            total += (runs->Runs + i)->NumVertices;
-        }
-        tag += size;
+        COUNT_VERTICES(tag, value, size, runs, numRuns, total);
 
         value = tag->Tag;
         size = static_cast<int>(value) & 0xFFFF;
@@ -279,11 +312,7 @@ tDmaTag* func_00204638(tDmaTag* packet, float scale)
         }
         data = skipPadded4(reinterpret_cast<char*>(tag), total);
         data = skipPadded6(data, total);
-        vertex = reinterpret_cast<t3vect*>(data + 0x30);
-        for (int i = 0; i < total; i++) {
-            *vertex *= scale;
-            vertex++;
-        }
+        SCALE_VERTICES(vertex, data, total, scale);
         tag += size;
 
         value = tag->Tag;
@@ -291,22 +320,16 @@ tDmaTag* func_00204638(tDmaTag* packet, float scale)
             | static_cast<unsigned int>(value);
         tag++;
 
-        value = tag->Tag;
-        kind = static_cast<int>(value >> 28) & 7;
-        size = static_cast<int>(value) & 0xFFFF;
-        if (kind == DMA_ID_RET) {
-            tag++;
-            tag += size;
-            done = 1;
-        }
+        STOP_AT_RET(tag, value, kind, size, done);
     } while (!done);
     return tag;
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00204810__FP7tDmaTagf);
+INCLUDE_ASM("animation/boardermodel", scaleVerticesAfter8And6__FP7tDmaTagf);
 #ifdef SKIP_ASM
-tDmaTag* func_00204810(tDmaTag* tag, float scale)
+// Descriptive name: the same behind blocks of 8 and 6 bytes for each vertex, with no refs.
+tDmaTag* scaleVerticesAfter8And6(tDmaTag* tag, float scale)
 {
     unsigned long value;
     int size;
@@ -319,27 +342,14 @@ tDmaTag* func_00204810(tDmaTag* tag, float scale)
     int done = 0;
 
     do {
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
-        tag++;
-        total = 0;
-        runs = reinterpret_cast<tVertexRuns*>(tag);
-        numRuns = runs->NumRuns;
-        for (int i = 0; i < numRuns; i++) {
-            total += (runs->Runs + i)->NumVertices;
-        }
-        tag += size;
+        COUNT_VERTICES(tag, value, size, runs, numRuns, total);
 
         value = tag->Tag;
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
         data = skipPadded8(reinterpret_cast<char*>(tag), total);
         data = skipPadded6(data, total);
-        vertex = reinterpret_cast<t3vect*>(data + 0x30);
-        for (int i = 0; i < total; i++) {
-            *vertex *= scale;
-            vertex++;
-        }
+        SCALE_VERTICES(vertex, data, total, scale);
         tag += size;
 
         value = tag->Tag;
@@ -347,14 +357,7 @@ tDmaTag* func_00204810(tDmaTag* tag, float scale)
         tag++;
         tag += size;
 
-        value = tag->Tag;
-        kind = static_cast<int>(value >> 28) & 7;
-        size = static_cast<int>(value) & 0xFFFF;
-        if (kind == DMA_ID_RET) {
-            tag++;
-            tag += size;
-            done = 1;
-        }
+        STOP_AT_RET(tag, value, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -372,27 +375,14 @@ tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count)
     int total;
     char* data;
 
-    value = tag->Tag;
-    size = static_cast<int>(value) & 0xFFFF;
-    tag++;
-    total = 0;
-    runs = reinterpret_cast<tVertexRuns*>(tag);
-    numRuns = runs->NumRuns;
-    for (int i = 0; i < numRuns; i++) {
-        total += (runs->Runs + i)->NumVertices;
-    }
-    tag += size;
+    COUNT_VERTICES(tag, value, size, runs, numRuns, total);
 
     value = tag->Tag;
     size = static_cast<int>(value) & 0xFFFF;
     tag++;
     data = skipPadded8(reinterpret_cast<char*>(tag), total);
     data = skipPadded6(data, total);
-    vertex = reinterpret_cast<t3vect*>(data + 0x30);
-    for (int i = 0; i < total; i++) {
-        *vertex *= scale;
-        vertex++;
-    }
+    SCALE_VERTICES(vertex, data, total, scale);
     tag += size;
 
     value = tag->Tag;
@@ -412,9 +402,10 @@ tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00204B80__FP7tDmaTagf);
+INCLUDE_ASM("animation/boardermodel", scaleVerticesOfRuns__FP7tDmaTagf);
 #ifdef SKIP_ASM
-tDmaTag* func_00204B80(tDmaTag* packet, float scale)
+// Descriptive name: the same where the vertices follow the runs, and only a part of each run is scaled.
+tDmaTag* scaleVerticesOfRuns(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
     unsigned long value;
@@ -450,22 +441,16 @@ tDmaTag* func_00204B80(tDmaTag* packet, float scale)
             | (value & 0xFFFFFFFF);
         tag++;
 
-        value = tag->Tag;
-        kind = static_cast<int>(value >> 28) & 7;
-        size = static_cast<int>(value) & 0xFFFF;
-        if (kind == DMA_ID_RET) {
-            tag++;
-            tag += size;
-            done = 1;
-        }
+        STOP_AT_RET(tag, value, kind, size, done);
     } while (!done);
     return tag;
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00204CB8__FP7tDmaTagf);
+INCLUDE_ASM("animation/boardermodel", scaleOnlyVertices__FP7tDmaTagf);
 #ifdef SKIP_ASM
-tDmaTag* func_00204CB8(tDmaTag* packet, float scale)
+// Descriptive name: the same where the vertices are the only data of a piece.
+tDmaTag* scaleOnlyVertices(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
     unsigned long value;
@@ -478,25 +463,12 @@ tDmaTag* func_00204CB8(tDmaTag* packet, float scale)
     int done = 0;
 
     do {
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
-        tag++;
-        total = 0;
-        runs = reinterpret_cast<tVertexRuns*>(tag);
-        numRuns = runs->NumRuns;
-        for (int i = 0; i < numRuns; i++) {
-            total += (runs->Runs + i)->NumVertices;
-        }
-        tag += size;
+        COUNT_VERTICES(tag, value, size, runs, numRuns, total);
 
         value = tag->Tag;
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
-        vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(tag) + 0x30);
-        for (int i = 0; i < total; i++) {
-            *vertex *= scale;
-            vertex++;
-        }
+        SCALE_VERTICES(vertex, reinterpret_cast<char*>(tag), total, scale);
         tag += size;
 
         value = tag->Tag;
@@ -504,22 +476,16 @@ tDmaTag* func_00204CB8(tDmaTag* packet, float scale)
             | (value & 0xFFFFFFFF);
         tag++;
 
-        value = tag->Tag;
-        kind = static_cast<int>(value >> 28) & 7;
-        size = static_cast<int>(value) & 0xFFFF;
-        if (kind == DMA_ID_RET) {
-            tag++;
-            tag += size;
-            done = 1;
-        }
+        STOP_AT_RET(tag, value, kind, size, done);
     } while (!done);
     return tag;
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00204E00__FP7tDmaTagf);
+INCLUDE_ASM("animation/boardermodel", scaleVerticesOfWholeRuns__FP7tDmaTagf);
 #ifdef SKIP_ASM
-tDmaTag* func_00204E00(tDmaTag* packet, float scale)
+// Descriptive name: the same as scaleVerticesOfRuns, but no vertices are left out.
+tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
     unsigned long value;
@@ -554,14 +520,7 @@ tDmaTag* func_00204E00(tDmaTag* packet, float scale)
             | (value & 0xFFFFFFFF);
         tag++;
 
-        value = tag->Tag;
-        kind = static_cast<int>(value >> 28) & 7;
-        size = static_cast<int>(value) & 0xFFFF;
-        if (kind == DMA_ID_RET) {
-            tag++;
-            tag += size;
-            done = 1;
-        }
+        STOP_AT_RET(tag, value, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -883,7 +842,7 @@ static inline float getX(const t3Vector& v)
     return v.Vector.X;
 }
 
-// Descriptive name: the vector without its w. In place, solveTwoBoneIK doesn't match.
+// Descriptive name: the vector without its w. The match needs it.
 static inline const t3Vector& asT3(const t4Vector& v)
 {
     return reinterpret_cast<const t3Vector&>(v);
@@ -1143,7 +1102,7 @@ static inline void setPose(cBoarderModelPart* part, cBoarderSkeleton& skeleton, 
 
 // Gives each of the models' parts its skeleton and matrices, sets the matrices its joints start with, and turns the ones
 // in InverseStartMatrices round: all 50 the first time, later only the board's.
-void cBoarderModel::setupParts(t4Matrix* matrices, float value)
+void cBoarderModel::setupParts(t4Matrix* matrices, float modelScale)
 {
     BoneMatrices = matrices;
     for (int i = 0; i < kMaxParts; i++) {
@@ -1158,6 +1117,7 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
             int numTargets = part->Header->mNumMorphTargs;
             int id = part->Header->mPartId;
             if (numJoints || numTargets) {
+                // The skeleton of this part, or a new one behind the others.
                 int index = 0;
                 int offset = 0;
                 for (; index < NumSkeletons; index++) {
@@ -1206,13 +1166,13 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
             for (int j = 0; j < kMaxBones; j++) {
                 model->InverseStartMatrices[j].transposeInverse();
                 t4Matrix scale = t4Matrix::Identity;
-                scale = scale.scale(t4Vector(value, value, value, 1.0f));
+                scale = scale.scale(t4Vector(modelScale, modelScale, modelScale, 1.0f));
                 model->InverseStartMatrices[j] = model->InverseStartMatrices[j] * scale;
             }
         } else {
             model->InverseStartMatrices[kBoardMatrix].transposeInverse();
             t4Matrix scale = t4Matrix::Identity;
-            scale = scale.scale(t4Vector(value, value, value, 1.0f));
+            scale = scale.scale(t4Vector(modelScale, modelScale, modelScale, 1.0f));
             model->InverseStartMatrices[kBoardMatrix] = model->InverseStartMatrices[kBoardMatrix] * scale;
         }
     }
@@ -1288,11 +1248,11 @@ void cBoarderModel::renderShadow(cPlayerShadow* shadow, const tARGB& colour, con
                                               reinterpret_cast<const unsigned long*>(&projection),
                                               reinterpret_cast<const unsigned long*>(&scale),
                                               reinterpret_cast<const unsigned long*>(&translation));
-        int same = 0;
+        int withBoard = 0; // only if both colours have the same red
         if (colour.R == colour2.R) {
-            same = 1;
+            withBoard = 1;
         }
-        cAppMan::TheAppMan->GraphicsMan->DrawCharShadowModel(same, 0, this, colour2);
+        cAppMan::TheAppMan->GraphicsMan->DrawCharShadowModel(withBoard, 0, this, colour2);
     }
 }
 #endif

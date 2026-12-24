@@ -222,6 +222,27 @@ void tParticleEmitter::stepContinous(float time)
 
 INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
 #ifdef SKIP_ASM
+// Descriptive names: how far the drag has taken a particle after some time is time * (time * DRAG_SQUARE + DRAG_LINEAR), which
+// holds up to MAX_DRAG_TIME.
+#define DRAG_SQUARE 0.113f
+#define DRAG_LINEAR -0.73f
+#define MAX_DRAG_TIME 2.7f
+
+// Descriptive name: widens the box by where each corner is at the time turn, if that is still to come.
+#define ADD_TURNING_POINT(box, start, turn, offsetMin, offsetMax) \
+    { \
+        if (turn > 0.0f) { \
+            turn = turn < MAX_DRAG_TIME ? turn : MAX_DRAG_TIME; \
+            { \
+                float drag = turn * (turn * DRAG_SQUARE + DRAG_LINEAR); \
+                box.add(start.MinPoint + turn * Force + offsetMax * drag); \
+                box.add(start.MinPoint + turn * Force + offsetMin * drag); \
+                box.add(start.MaxPoint + turn * Force + offsetMax * drag); \
+                box.add(start.MaxPoint + turn * Force + offsetMin * drag); \
+            } \
+        } \
+    }
+
 // A box round every particle the emitter can make over its life: the spawn box (the random seeds are in [1, 2)),
 // moved along each corner's path to the end of the longest life (the drag time capped at 2.7) and to each axis's
 // turning point, where the drag curve stops the motion, when that comes first.
@@ -250,85 +271,30 @@ void tParticleEmitter::calcBoundBox(tBoundBox& box)
     velocity.add(V0 + Vr0 + 2.0f * Vr1 + 2.0f * Vr2);
     velocity.add(V0 + 2.0f * Vr0 + 2.0f * Vr1 + 2.0f * Vr2);
 
-    float time = life < 2.7f ? life : 2.7f;
+    float time = life < MAX_DRAG_TIME ? life : MAX_DRAG_TIME;
     t4Vector offsetMax = Force - velocity.MaxPoint;
     t4Vector offsetMin = Force - velocity.MinPoint;
-    // Where each corner is at the end of the longest life, then at each axis's turning point; the drag curve
-    // is t * (0.113 * t - 0.73).
+    // Where each corner is at the end of the longest life, then at each axis's turning point.
     {
-        float drag = time * (time * 0.113f + -0.73f);
+        float drag = time * (time * DRAG_SQUARE + DRAG_LINEAR);
         box.add(start.MinPoint + life * Force + offsetMax * drag);
         box.add(start.MinPoint + life * Force + offsetMin * drag);
         box.add(start.MaxPoint + life * Force + offsetMax * drag);
         box.add(start.MaxPoint + life * Force + offsetMin * drag);
     }
 
-    float turnX0 = (Force.x() / (velocity.MinPoint.x() - Force.x()) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnX1 = (Force.x() / (velocity.MaxPoint.x() - Force.x()) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnY0 = (Force.y() / (velocity.MinPoint.y() - Force.y()) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnY1 = (Force.y() / (velocity.MaxPoint.y() - Force.y()) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnZ0 = (Force.z() / (velocity.MinPoint.z() - Force.z()) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnZ1 = (Force.z() / (velocity.MaxPoint.z() - Force.z()) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    if (turnX0 > 0.0f) {
-        turnX0 = turnX0 < 2.7f ? turnX0 : 2.7f;
-        {
-            float drag = turnX0 * (turnX0 * 0.113f + -0.73f);
-            box.add(start.MinPoint + turnX0 * Force + offsetMax * drag);
-            box.add(start.MinPoint + turnX0 * Force + offsetMin * drag);
-            box.add(start.MaxPoint + turnX0 * Force + offsetMax * drag);
-            box.add(start.MaxPoint + turnX0 * Force + offsetMin * drag);
-        }
-    }
-    if (turnX1 > 0.0f) {
-        turnX1 = turnX1 < 2.7f ? turnX1 : 2.7f;
-        {
-            float drag = turnX1 * (turnX1 * 0.113f + -0.73f);
-            box.add(start.MinPoint + turnX1 * Force + offsetMax * drag);
-            box.add(start.MinPoint + turnX1 * Force + offsetMin * drag);
-            box.add(start.MaxPoint + turnX1 * Force + offsetMax * drag);
-            box.add(start.MaxPoint + turnX1 * Force + offsetMin * drag);
-        }
-    }
-    if (turnY0 > 0.0f) {
-        turnY0 = turnY0 < 2.7f ? turnY0 : 2.7f;
-        {
-            float drag = turnY0 * (turnY0 * 0.113f + -0.73f);
-            box.add(start.MinPoint + turnY0 * Force + offsetMax * drag);
-            box.add(start.MinPoint + turnY0 * Force + offsetMin * drag);
-            box.add(start.MaxPoint + turnY0 * Force + offsetMax * drag);
-            box.add(start.MaxPoint + turnY0 * Force + offsetMin * drag);
-        }
-    }
-    if (turnY1 > 0.0f) {
-        turnY1 = turnY1 < 2.7f ? turnY1 : 2.7f;
-        {
-            float drag = turnY1 * (turnY1 * 0.113f + -0.73f);
-            box.add(start.MinPoint + turnY1 * Force + offsetMax * drag);
-            box.add(start.MinPoint + turnY1 * Force + offsetMin * drag);
-            box.add(start.MaxPoint + turnY1 * Force + offsetMax * drag);
-            box.add(start.MaxPoint + turnY1 * Force + offsetMin * drag);
-        }
-    }
-    if (turnZ0 > 0.0f) {
-        turnZ0 = turnZ0 < 2.7f ? turnZ0 : 2.7f;
-        {
-            float drag = turnZ0 * (turnZ0 * 0.113f + -0.73f);
-            box.add(start.MinPoint + turnZ0 * Force + offsetMax * drag);
-            box.add(start.MinPoint + turnZ0 * Force + offsetMin * drag);
-            box.add(start.MaxPoint + turnZ0 * Force + offsetMax * drag);
-            box.add(start.MaxPoint + turnZ0 * Force + offsetMin * drag);
-        }
-    }
-    if (turnZ1 > 0.0f) {
-        turnZ1 = turnZ1 < 2.7f ? turnZ1 : 2.7f;
-        {
-            float drag = turnZ1 * (turnZ1 * 0.113f + -0.73f);
-            box.add(start.MinPoint + turnZ1 * Force + offsetMax * drag);
-            box.add(start.MinPoint + turnZ1 * Force + offsetMin * drag);
-            box.add(start.MaxPoint + turnZ1 * Force + offsetMax * drag);
-            box.add(start.MaxPoint + turnZ1 * Force + offsetMin * drag);
-        }
-    }
+    float turnX0 = (Force.x() / (velocity.MinPoint.x() - Force.x()) - DRAG_LINEAR) * (1.0f / (2.0f * DRAG_SQUARE));
+    float turnX1 = (Force.x() / (velocity.MaxPoint.x() - Force.x()) - DRAG_LINEAR) * (1.0f / (2.0f * DRAG_SQUARE));
+    float turnY0 = (Force.y() / (velocity.MinPoint.y() - Force.y()) - DRAG_LINEAR) * (1.0f / (2.0f * DRAG_SQUARE));
+    float turnY1 = (Force.y() / (velocity.MaxPoint.y() - Force.y()) - DRAG_LINEAR) * (1.0f / (2.0f * DRAG_SQUARE));
+    float turnZ0 = (Force.z() / (velocity.MinPoint.z() - Force.z()) - DRAG_LINEAR) * (1.0f / (2.0f * DRAG_SQUARE));
+    float turnZ1 = (Force.z() / (velocity.MaxPoint.z() - Force.z()) - DRAG_LINEAR) * (1.0f / (2.0f * DRAG_SQUARE));
+    ADD_TURNING_POINT(box, start, turnX0, offsetMin, offsetMax);
+    ADD_TURNING_POINT(box, start, turnX1, offsetMin, offsetMax);
+    ADD_TURNING_POINT(box, start, turnY0, offsetMin, offsetMax);
+    ADD_TURNING_POINT(box, start, turnY1, offsetMin, offsetMax);
+    ADD_TURNING_POINT(box, start, turnZ0, offsetMin, offsetMax);
+    ADD_TURNING_POINT(box, start, turnZ1, offsetMin, offsetMax);
 }
 #endif
 
@@ -429,7 +395,7 @@ void tNodeEffect::render()
     if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
-    // Written with a pointer: with an index it doesn't match.
+    // Written with a pointer: the match needs it.
     int blendMode = *(kParticleBlendModes + bracket(0, BlendMode, 10));
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);

@@ -20,7 +20,7 @@ void cSplineSegment::getPos(float distance, t4vect* position, t4vect* direction)
     const t4vect& cubic = mInv;
     float t = ((cubic.Vector.X * x + cubic.Vector.Y) * x + cubic.Vector.Z) * x + cubic.Vector.W;
     float t2 = t * t;
-    // The match needs the names of the two vectors (91.5% without).
+    // The match needs the names of the two vectors.
     t4Vector powers(t2 * t, t2, t, 1.0f);
     *position = mBasisMat * powers;
     t4Vector derivative(t2 * 3.0f, t + t, 1.0f, 0.0f);
@@ -92,7 +92,7 @@ INCLUDE_ASM("object/spline3d", isVisible__13cSplineCursor);
 int cSplineCursor::isVisible()
 {
     tSplineRecord* spline = gCourseData.Resolver.RefMan.getSpline(getIndex());
-    // Retail makes the smallest corner first, which needs the names (21.1% without).
+    // The match needs the names.
     t4Vector min(spline->mBoxMin, 1.0f);
     t4Vector max(spline->mBoxMax, 1.0f);
     return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE;
@@ -180,7 +180,7 @@ void cSplineCursor::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/spline3d", isVisible__C14cSplineSegment);
 #ifdef SKIP_ASM
-// Is any of the segment's box in view? Retail passes the smallest corner twice.
+// Is any of the segment's box in view? The original passes the smallest corner twice.
 int cSplineSegment::isVisible() const
 {
     return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMin, 1.0f)) !=
