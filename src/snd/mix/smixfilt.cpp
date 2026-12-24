@@ -11,7 +11,7 @@ INCLUDE_ASM("snd/mix/smixfilt", MIX_filteradd);
 void MIX_filteradd(int voice, int channel, SNDFILTERDEF* desc)
 {
     SNDMIXVOICE* psmv = &sndmix.smv[voice];
-    SFILTERNODE* node = (SFILTERNODE*)SNDMEMI_allocz(desc->statesize);
+    SFILTERNODE* node = static_cast<SFILTERNODE*>(SNDMEMI_allocz(desc->statesize));
 
     desc->filterinit(node, desc->id, channel);
     node->priority = desc->priority;

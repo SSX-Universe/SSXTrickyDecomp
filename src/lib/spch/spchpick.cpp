@@ -132,13 +132,13 @@ int iSPCH_GetPhraseBank(PhraseKey* key, unsigned int* table, UnkSlotRef* out)
         if (sel >= 20) {
             out->slot = none;
         } else {
-            out->slot = iSPCH_FindSubBank(id, *(unsigned short*)&table[sel]);
+            out->slot = iSPCH_FindSubBank(id, *reinterpret_cast<unsigned short*>(&table[sel]));
         }
         break;
     case 2:
         slot = iSPCH_FindBank(id);
         if (iSPCH_TestSubBankBounds(slot, table[sel])) {
-            out->sub = *(unsigned short*)&table[sel];
+            out->sub = *reinterpret_cast<unsigned short*>(&table[sel]);
         } else {
             slot = -1;
         }

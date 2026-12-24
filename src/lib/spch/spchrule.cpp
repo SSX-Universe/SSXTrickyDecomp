@@ -42,12 +42,12 @@ int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
 {
     int result = -1;
     RuleValues entry;
-    unsigned char* base = (unsigned char*)table + (((table->b6 * 2 + 3) & 0x3FC) + 0xC);
+    unsigned char* base = reinterpret_cast<unsigned char*>(table) + (((table->b6 * 2 + 3) & 0x3FC) + 0xC);
 
     if (index < 8) {
-        entry.a = ((RuleEntry*)base)[index].a;
-        entry.b = ((RuleEntry*)base)[index].b;
-        entry.c = ((RuleEntry*)base)[index].c;
+        entry.a = reinterpret_cast<RuleEntry*>(base)[index].a;
+        entry.b = reinterpret_cast<RuleEntry*>(base)[index].b;
+        entry.c = reinterpret_cast<RuleEntry*>(base)[index].c;
         result = entry.a;
     }
     return result;

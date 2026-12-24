@@ -73,20 +73,20 @@ void MIX_create(MIXCONFIG* pmc)
     SNDSYS_entercritical();
     for (i = 0; i < 2; i++) {
         sndmix.punalignedtempbuf[i] = SNDMEMI_allocz(0x107E);
-        sndmix.ptempbuf[i] = (short*)sndmix.punalignedtempbuf[i] + 2;
+        sndmix.ptempbuf[i] = static_cast<short*>(sndmix.punalignedtempbuf[i]) + 2;
         while (reinterpret_cast<unsigned int>(sndmix.ptempbuf[i]) & 0x3F) {
             sndmix.ptempbuf[i]++;
         }
     }
     for (i = 0; i < sndmix.mc.Unknown5; i++) {
         sndmix.punalignedmixbuf[i] = SNDMEMI_allocz(0x840);
-        sndmix.pmixbuf[i] = (int*)sndmix.punalignedmixbuf[i];
+        sndmix.pmixbuf[i] = static_cast<int*>(sndmix.punalignedmixbuf[i]);
         while (reinterpret_cast<unsigned int>(sndmix.pmixbuf[i]) & 0x3F) {
             sndmix.pmixbuf[i]++;
         }
     }
     if (sndmix.mc.Unknown4 != 0) {
-        sndmix.smv = (SNDMIXVOICE*)SNDMEMI_allocz(sndmix.mc.Unknown4 * sizeof(SNDMIXVOICE));
+        sndmix.smv = static_cast<SNDMIXVOICE*>(SNDMEMI_allocz(sndmix.mc.Unknown4 * sizeof(SNDMIXVOICE)));
         memset(sndmix.smv, 0, sndmix.mc.Unknown4 * sizeof(SNDMIXVOICE));
     }
     SNDSYS_leavecritical();
@@ -191,7 +191,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         upindex += 2;
     }
     if (sndmix.filterunpackinit[upindex] != 0) {
-        psmv->pups = (SFILTERNODE*)SNDMEMI_allocz(sndmix.filterunpacksize[upindex]);
+        psmv->pups = static_cast<SFILTERNODE*>(SNDMEMI_allocz(sndmix.filterunpacksize[upindex]));
         upip.psample = psample;
         upip.numchan = numchan;
         upip.totalframes = totalframes;

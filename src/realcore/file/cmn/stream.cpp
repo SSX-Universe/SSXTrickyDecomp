@@ -254,7 +254,7 @@ INCLUDE_ASM("realcore/file/cmn/stream", opencallback__FiiPv);
 #ifdef SKIP_ASM
 void opencallback(int op, int result, void* data)
 {
-    STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
+    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(data);
     stream->fhandle = FILESYS_completeop(stream->fop);
     if (stream->fhandle != 0) {
         restartstream(stream, stream->priorityhigh);
@@ -269,7 +269,7 @@ void opencallback(int op, int result, void* data);
 // The stream's file was closed: reopen it, and restart the stream once the open finishes.
 void closecallback(int op, int result, void* data)
 {
-    STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
+    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(data);
     FILESYS_completeop(stream->fop);
     stream->fop = FILESYS_open(stream->fname, 1, stream->priorityhigh, stream);
     if (stream->fop != 0) {
@@ -286,7 +286,7 @@ void startnextrequest(STREAMHEADERtag* stream, int priority);
 // A read finished: account for the bytes, parse the chunks, then either read more or move to the next request.
 void readcallback(int op, int result, void* data)
 {
-    STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
+    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(data);
     REQUESTSTRUCTtag* req = stream->curreq;
     int size;
     int done;
@@ -918,7 +918,7 @@ unsigned char* STREAM_get(int handle)
     if (tap->gettable == 0) {
         return 0;
     }
-    chunk = (STREAMCHUNKHDR*)tap->getptr;
+    chunk = reinterpret_cast<STREAMCHUNKHDR*>(tap->getptr);
     size = chunk->size & 0xFFFFFF;
     chunk->size = size;
     MUTEX_lock(&stream->mutex);
@@ -926,18 +926,18 @@ unsigned char* STREAM_get(int handle)
     tap->gettable = left;
     MUTEX_unlock(&stream->mutex);
     if (left > 0) {
-        next = (STREAMCHUNKHDR*)((char*)chunk + size);
+        next = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(chunk) + size);
         while ((next->size & 0xFF000000) != (tap->tapnum << 24)) {
             if (next->type == -1) {
-                next = (STREAMCHUNKHDR*)stream->bufferstart;
+                next = reinterpret_cast<STREAMCHUNKHDR*>(stream->bufferstart);
             } else {
                 size = next->size & 0xFFFFFF;
-                next = (STREAMCHUNKHDR*)((char*)next + size);
+                next = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(next) + size);
             }
         }
-        tap->getptr = (char*)next;
+        tap->getptr = reinterpret_cast<char*>(next);
     }
-    return (unsigned char*)chunk;
+    return reinterpret_cast<unsigned char*>(chunk);
 }
 #endif
 
@@ -949,12 +949,12 @@ void STREAM_release(int handle, void* chunk)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
-    STREAMCHUNKHDR* hdr = (STREAMCHUNKHDR*)chunk;
+    STREAMCHUNKHDR* hdr = static_cast<STREAMCHUNKHDR*>(chunk);
     int state;
     if (validatehandle(handle, &stream, &tap) != 0) {
         return;
     }
-    if ((char*)hdr < stream->bufferstart || stream->bufferend - 8 < (char*)hdr) {
+    if (reinterpret_cast<char*>(hdr) < stream->bufferstart || stream->bufferend - 8 < reinterpret_cast<char*>(hdr)) {
         return;
     }
     if (hdr->type == -2) {

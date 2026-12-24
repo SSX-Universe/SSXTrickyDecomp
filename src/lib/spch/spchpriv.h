@@ -187,7 +187,7 @@ extern int gNumBanks;
 
 inline unsigned char* slotData(VOXBANKHDR* slot)
 {
-    unsigned char* data = (unsigned char*)slot + (slot->width * ((slot->flags & 15) + 2) + 12);
+    unsigned char* data = reinterpret_cast<unsigned char*>(slot) + (slot->width * ((slot->flags & 15) + 2) + 12);
     return data + ((slot->flags & 0x70) >> 3);
 }
 

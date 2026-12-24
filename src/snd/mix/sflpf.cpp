@@ -24,7 +24,7 @@ INCLUDE_ASM("snd/mix/sflpf", SFILTER_lpfRC);
 // The low-pass filter's process function.
 int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
-    LPFRCSTATE* plps = (LPFRCSTATE*)pstate;
+    LPFRCSTATE* plps = static_cast<LPFRCSTATE*>(pstate);
     int result;
 
     if (plps->sfn.pfnnext != 0) {

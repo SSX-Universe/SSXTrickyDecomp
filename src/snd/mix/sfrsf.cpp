@@ -118,7 +118,7 @@ INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsf);
 // Returns frames, or what the source returned when it had nothing.
 int SFILTER_rsf(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
-    RSFSTATE* prss = (RSFSTATE*)pstate;
+    RSFSTATE* prss = static_cast<RSFSTATE*>(pstate);
     short* psample = psrc;
     short* pout = pdst;
     int result = 1;

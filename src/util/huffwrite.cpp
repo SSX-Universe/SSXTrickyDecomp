@@ -935,7 +935,7 @@ int HUFF_packfile(HuffEncodeContext* EC, HUFFMemStruct* infile, HUFFMemStruct* o
 
     /* read in a source file */
 
-    EC->buffer = (unsigned char *) (infile->ptr);
+    EC->buffer = reinterpret_cast<unsigned char*>(infile->ptr);
     EC->flen = infile->len;
 
     EC->ulen = EC->flen;
@@ -1002,23 +1002,23 @@ int HUFF_encode(const void* source, int sourcesize, void* compresseddata, int* o
         switch (opt) {
             default:
             case 0:
-            infile.ptr = (char*)source;
+            infile.ptr = const_cast<char*>(static_cast<const char*>(source));
             break;
             case 1:
             deltabuf = static_cast<unsigned char*>(func_002CC958(sourcesize));
-            HUFF_deltabytes((unsigned char*)source, deltabuf, sourcesize);
-            infile.ptr = (char*)deltabuf;
+            HUFF_deltabytes(const_cast<unsigned char*>(static_cast<const unsigned char*>(source)), deltabuf, sourcesize);
+            infile.ptr = reinterpret_cast<char*>(deltabuf);
             break;
             case 2:
             deltabuf = static_cast<unsigned char*>(func_002CC958(sourcesize));
-            HUFF_deltabytes((unsigned char*)source, deltabuf, sourcesize);
+            HUFF_deltabytes(const_cast<unsigned char*>(static_cast<const unsigned char*>(source)), deltabuf, sourcesize);
             HUFF_deltabytes(deltabuf, deltabuf, sourcesize);
-            infile.ptr = (char*)deltabuf;
+            infile.ptr = reinterpret_cast<char*>(deltabuf);
             break;
         }
 
         infile.len = sourcesize;
-        outfile.ptr = (char*)compresseddata;
+        outfile.ptr = static_cast<char*>(compresseddata);
         outfile.len = sourcesize;
 
         plen = HUFF_packfile(EC, &infile, &outfile, sourcesize, opt);
