@@ -130,7 +130,6 @@ INCLUDE_ASM("object/lensfx", placeHalos__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Places the current view's halos: the part of the z buffer their depth is tested in, two upright rectangles and one
 // that turns with the place on the screen. The last two grow towards the middle of the view.
-// 99.6%, see doc/problematic_functions.md
 void cLensFXObjNode::placeHalos()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -167,11 +166,12 @@ void cLensFXObjNode::placeHalos()
             break;
         }
 
-        // The depth is taken at a point a little nearer to the camera. Without a name for front it's 98.5%.
+        // The depth is taken at a point a little nearer to the camera.
         t3Vector toCamera(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
                           Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
         t4Vector front = position - t4Vector(toCamera * depth, 0.0f);
-        halo->Unknown20 = graphics->GetScreenCoord(front).z();
+        t4Vector screenFront = graphics->GetScreenCoord(front);
+        halo->Unknown20 = screenFront.z();
 
         t4Vector right = transformed(t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         t4Vector above = transformed(t4Vector(0.0f, -1.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
