@@ -137,7 +137,8 @@ extern int gNoCardsBackPressed;
 extern int gNoCardsRetryPressed;
 // Descriptive name: Set when the message that saving failed was left.
 extern int gSaveFailedPressed;
-extern int D_0033EFD8;
+// Descriptive name: Set when the message that the save is too big was left.
+extern int gSaveTooBigPressed;
 
 class cMCOverlayManager {
 public:

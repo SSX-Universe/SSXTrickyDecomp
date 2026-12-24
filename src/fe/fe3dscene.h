@@ -22,14 +22,15 @@ struct tFE3DSceneEntry {
         Unknown0 = 0;
         Unknown1 = 0;
     }
-    // Descriptive names: the two accessors are guesses, from how func_00261B38 reads and writes the byte.
+    // Descriptive names: the two accessors are guesses, from how showCharactersAround reads and writes the byte.
     char getUnknown1() { return Unknown1; }
     void setUnknown1(char value) { Unknown1 = value; }
 
     /* 0x0 */ char Unknown0;
     /* 0x1 */ char Unknown1;
 
-    void func_00263270();
+    // Descriptive name: goes back to the character that is chosen at first.
+    void resetCharacter();
 };
 
 // The two bytes the module keeps at 0x70 (Unknown00 starts at 3, Unknown01 at -1). Its functions are the screens'
@@ -47,24 +48,32 @@ struct tFE3DUnknown70 {
     void closeEntry();
     // Descriptive name: plays the scripts that close the last game mode's scene and open the new one's.
     void showMode(char value);
-    void func_00262A68();
-    void func_00262AD0();
+    // Descriptive name: moves the camera from the title to the choice of the mode.
+    void leaveTitle();
+    // Descriptive name: resets the chosen characters and moves the camera to them.
+    void openCharacterSelect();
     void func_00262B78();
     void func_00262BD0();
     void func_00262C20();
     void func_00262C60();
-    void func_00262CD8();
-    void func_00262D48();
+    // Descriptive name: ends the title's scene and starts the music for the choice of the mode.
+    void stopTitle();
+    // Descriptive name: starts the title's music.
+    void playTitleMusic();
     // Descriptive name: shows the medals that the player has on each venue, or hides them.
     void showMedals(int flag);
-    void func_00262F48();
+    // Descriptive name: starts the music of the events and venues.
+    void playEventMusic();
     // Descriptive name: plays the movie of a venue and stops the others.
     void showVenueMovie(char value, int flag);
     // Descriptive name: Fires the opening event of an entry and remembers it.
     void openEntry(char value);
-    void func_002631B0();
-    void func_002631F0();
-    void func_00263230();
+    // Descriptive name: says the line of the lowest difficulty.
+    void sayEasyLine();
+    // Descriptive name: says the line of the middle difficulty.
+    void sayMediumLine();
+    // Descriptive name: says the line of the highest difficulty.
+    void sayHardLine();
 
     /* 0x0 */ char Unknown00;
     /* 0x1 */ char Unknown01;
@@ -122,10 +131,12 @@ public:
     virtual void unknownSlot5();
     virtual int unknownSlot6();
 
-    char func_00265758();
+    // Descriptive name: which of four animations the chosen character plays next.
+    char getNextAnimVariant();
     // Descriptive name: Sets the number of players in the front end.
     void setNumPlayers(char value);
-    void func_002657A8();
+    // Descriptive name: sets the roster up for the chosen mode and ends the front end.
+    void startRace();
     // Descriptive name: Returns how many of the two pads are connected.
     int getNumPads();
     int func_00265AF8();
@@ -149,7 +160,8 @@ public:
     // Descriptive name: Whether two pads are connected.
     bool hasTwoPads() { return getNumPads() >= 2; }
     void func_00265C20() {}
-    void func_00265C10(int index, char value)
+    // Descriptive name: keeps the character that a player chose.
+    void setChosenCharacter(int index, char value)
     {
         tFE3DSceneEntry& entry = Unknown7C[index];
         entry.Unknown0 = value;

@@ -122,7 +122,7 @@ void func_002BEF08(int tracks)
             if (track->Levels[0].Flags & 0x40) {
                 pathxSND_fade(track->Sound, volume, 500);
             } else {
-                func_00223B70(track->Sound, volume);
+                pathxSND_setvolume(track->Sound, volume);
             }
         }
     }
@@ -397,7 +397,7 @@ void func_002BFA78(short event)
         PATHTRACK* track = pfstate->Tracks[i];
         if (track && track->NextNode && event >= 0 && track->Event == event) {
             int volume = track->Levels[1].Level & 0x7F;
-            func_00223B70(track->Sound, volume * track->Volume / 100);
+            pathxSND_setvolume(track->Sound, volume * track->Volume / 100);
             track->Levels[0].Level = volume;
             if (track->Levels[1].Flags & 2) {
                 track->Request = -1;
@@ -553,7 +553,7 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
     if (target->Bars) {
         targetBeat /= target->Bars * target->Beats;
     }
-    func_00223780(track->Sound, &position, &left);
+    pathxSND_getposition(track->Sound, &position, &left);
     if (position < 0 || left < 0) {
         return 0;
     }
@@ -681,7 +681,7 @@ void PATHI_servicetask(void)
                     }
                     continue;
                 }
-                if (!func_002234E0(track->Sound)) {
+                if (!pathxSND_canqueue(track->Sound)) {
                     continue;
                 }
                 left = GetPathTimeRemaining(track->Sound);
@@ -937,7 +937,7 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
                 pathxSND_create((int (*)())PATHI_servicetask, PATHI_servicetimer,
                               (void (*)())PATH_shutdown);
             }
-            self->Sound = func_002231D8(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
+            self->Sound = PATHI_createplayer(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
             if (self->Sound < 0) {
                 pfstate->Tracks[track] = 0;
                 result = self->Sound;
@@ -958,7 +958,7 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_streammemsize);
 // The memory PATH_createstream needs for a stream with count requests: rounded to 16 bytes, with 16 to spare.
 int PATH_streammemsize(int count, int priority)
 {
-    int size = func_002231A8(count, priority) + sizeof(PATHTRACK);
+    int size = PATHI_memsize(count, priority) + sizeof(PATHTRACK);
     size += count * sizeof(PATHREQUEST);
     return size / 16 * 16 + 16;
 }
@@ -1023,7 +1023,7 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
     if (track) {
         int played;
         int left;
-        result = func_00223780(track->Sound, &played, &left);
+        result = pathxSND_getposition(track->Sound, &played, &left);
         if (result >= 0) {
             int i;
             psps->timeleftinnode = left;
@@ -1387,7 +1387,7 @@ void PATH_volume(int tracks, signed char scale)
                 PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
                     track->Volume = scale;
-                    func_00223B70(track->Sound, track->Levels[0].Level * scale / 100);
+                    pathxSND_setvolume(track->Sound, track->Levels[0].Level * scale / 100);
                 }
             }
         }

@@ -1602,8 +1602,10 @@ bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 
 INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss);
 #ifdef SKIP_ASM
-extern unsigned int D_003BBA6C; // the display's width and height
-extern unsigned int D_003BBA70;
+// Descriptive name: the width of the display mode's frame.
+extern unsigned int gFrameWidth;
+// Descriptive name: the height of the display mode's frame.
+extern unsigned int gFrameHeight;
 
 bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat,
                                        unsigned int zFormat, short resetMode, short interlace, short fieldMode)
@@ -1616,8 +1618,8 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int frameWidth, unsigned int fra
     Unknown6C4 = 0;
     FrameWidth = frameWidth;
     FrameHeight = frameHeight;
-    D_003BBA6C = frameWidth;
-    D_003BBA70 = frameHeight;
+    gFrameWidth = frameWidth;
+    gFrameHeight = frameHeight;
     Interlace = interlace;
     FieldMode = fieldMode;
     OutputMode = 2;

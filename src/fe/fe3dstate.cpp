@@ -464,7 +464,7 @@ void cFE3DState::startOpening()
     }
     Phase = 0;
     if (BottomPanel || TitlePanel) {
-        cAppMan::TheAppMan->FE3D->Sound->func_002713F0();
+        cAppMan::TheAppMan->FE3D->Sound->playPanelOpenSound();
     }
 }
 #endif
@@ -501,7 +501,7 @@ void cFE3DState::startClosingBack()
         BottomPanel->setActive(1);
     }
     Phase = 1;
-    cAppMan::TheAppMan->FE3D->Sound->func_002713F8();
+    cAppMan::TheAppMan->FE3D->Sound->playPanelCloseSound();
 }
 #endif
 
@@ -536,7 +536,7 @@ void cFE3DState::startClosingForward()
         BottomPanel->setActive(1);
     }
     Phase = 3;
-    cAppMan::TheAppMan->FE3D->Sound->func_002713F8();
+    cAppMan::TheAppMan->FE3D->Sound->playPanelCloseSound();
 }
 #endif
 
@@ -978,8 +978,10 @@ tMenuCommand kCommandIcons[17] = {
 
 // Nothing refers to these: a number after the table, then a table of names.
 int D_00347FEC = 3;
-const char* D_00347FF0[12] = {
-    0, 0, "PRACTICE_KNOCKDOWN", "PRACTICE_FREERIDE", "PRACTICE_RACE", "PRACTICE_SHOWOFF", "CIRCUIT_RACE",
+int D_00347FF0[2] = { 0 };
+// Descriptive name: The game's modes by number, as tGameMode counts them.
+const char* kGameModeNames[10] = {
+    "PRACTICE_KNOCKDOWN", "PRACTICE_FREERIDE", "PRACTICE_RACE", "PRACTICE_SHOWOFF", "CIRCUIT_RACE",
     "CIRCUIT_SHOWOFF", "LESSON", "PRACTICE_TIMEDRACE", "DEMO", "TEST",
 };
 

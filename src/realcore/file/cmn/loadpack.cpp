@@ -3,8 +3,8 @@
 #include "string.h"
 
 #ifdef SKIP_ASM
-extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern int (*D_003BB95C)(void* block);                              // and its free
+extern void* (*gFileAlloc)(const char* name, int size, int flags); // the file library's allocator
+extern int (*gFileFree)(void* block);                              // and its free
 
 // Writes back and invalidates the whole data cache: 64 sets of two 0x40-byte lines (cache operation 0x14).
 // Descriptive name: both loaders below have this loop, which is hand-written in retail; see
@@ -46,19 +46,19 @@ void* FILE_loadpackz(const char* name, int memFlags)
     if (size == 0 || unpackedSize == 0) {
         return file;
     }
-    packed = D_003BB958(name, size, memFlags ^ 0x10);
+    packed = gFileAlloc(name, size, memFlags ^ 0x10);
     if (packed == 0) {
-        D_003BB95C(file);
+        gFileFree(file);
         return 0;
     }
     MEM_copy(packed, file, size);
-    D_003BB95C(file);
-    result = D_003BB958(name, unpackedSize, memFlags);
+    gFileFree(file);
+    result = gFileAlloc(name, unpackedSize, memFlags);
     if (result != 0 && REAL__unpack(packed, result) == 0) {
-        D_003BB95C(result);
+        gFileFree(result);
         result = 0;
     }
-    D_003BB95C(packed);
+    gFileFree(packed);
     flushDataCache();
     return result;
 }
@@ -87,12 +87,12 @@ int FILE_loadpackatz(const char* name, void* buffer, int size)
     }
     unpackedSize = REAL__unpacksize(file);
     if (fileSize > 0 && unpackedSize > 0) {
-        unpacked = D_003BB958(name, unpackedSize, 0x10);
+        unpacked = gFileAlloc(name, unpackedSize, 0x10);
         if (unpacked != 0 && REAL__unpack(file, unpacked) == 0) {
-            D_003BB95C(unpacked);
+            gFileFree(unpacked);
             unpacked = 0;
         }
-        D_003BB95C(file);
+        gFileFree(file);
         if (unpacked == 0) {
             return 0;
         }
@@ -103,7 +103,7 @@ int FILE_loadpackatz(const char* name, void* buffer, int size)
         fileSize = size;
     }
     MEM_copy(buffer, file, fileSize);
-    D_003BB95C(file);
+    gFileFree(file);
     flushDataCache();
     return fileSize;
 }
