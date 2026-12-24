@@ -64,7 +64,7 @@ INCLUDE_ASM("main/application", openCourseArchive__12cApplicationi);
 #ifdef SKIP_ASM
 void cApplication::openCourseArchive(int index)
 {
-    char* path = Unknown64.getPath(index);
+    char* path = ModelNames.getPath(index);
     if (libc__strlen(path)) {
         CourseArchive.open(path, 0x10);
     }
@@ -222,7 +222,7 @@ void cApplication::InitOnce()
     }
     Game = 0;
     mb_default = memClass;
-    Unknown64.fill();
+    ModelNames.fill();
     sprintf(BuildDate, "ALPHA CDROM %s %s", "Oct  8 2001", "16:14:24");
 }
 #endif

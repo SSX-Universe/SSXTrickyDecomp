@@ -134,7 +134,7 @@ void cGame::Init()
     SnowCache = new ("SnowCache", 0x80000000) cSurfPropCache;
     SnowCache->init();
     OverlapMan = new ("OverlapMan", 0x80000000) cOverlapMan;
-    CourseIndex = cAppMan::TheAppMan->Unknown64.findId(roster->Course);
+    CourseIndex = cAppMan::TheAppMan->ModelNames.findId(roster->Course);
     cAppMan::TheAppMan->LoadStep = 3;
     WorldConf = new ("WorldConf", 0x80000000) cWorldConf;
     WorldConf->initConfigs();
@@ -177,7 +177,7 @@ void cGame::Init()
     checkAllClasses();
     cAppMan::TheAppMan->LoadStep = 7;
     char name[64];
-    libc__strcpy_newlib_(name, getModelEntryName(&cAppMan::TheAppMan->Unknown64, CourseIndex));
+    libc__strcpy_newlib_(name, getModelEntryName(&cAppMan::TheAppMan->ModelNames, CourseIndex));
     for (int i = 0; name[i]; i++) {
         name[i] = upperCase(name[i]);
     }
@@ -186,7 +186,7 @@ void cGame::Init()
     cAppMan::TheAppMan->LoadStep = 8;
     OverlayMan = new ("OverlayNode", 0) cOverlayMan(kBucket_Overlays);
     if (roster->Mode == kGameModeLesson) {
-        LessonMan = new ("LessonMan", 0) cLessonMan(&AI->Unknown124, kBucket_Lesson);
+        LessonMan = new ("LessonMan", 0) cLessonMan(&AI->BoarderLoad, kBucket_Lesson);
     } else {
         LessonMan = 0;
     }
@@ -643,7 +643,7 @@ INCLUDE_ASM("main/game", finishInit__5cGame);
 void cGame::finishInit()
 {
     DebugMenu->func_00187AD0();
-    AI->func_00111108(1, 0);
+    AI->resetRace(1, 0);
     resetWorld(AIWorld);
     if (Replay) {
         gGameData.loadReplay();

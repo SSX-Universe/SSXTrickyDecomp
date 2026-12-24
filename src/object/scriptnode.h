@@ -32,6 +32,7 @@ enum tScriptCommandType {
     kScript_BoostPowerUp = 15,
     kScript_TimeBonus = 16,
     kScript_SpeedBoost = 17,
+    kScript_TrickBoost = 18,
     kScript_RunScript = 21,
     kScript_ShakeCamera = 23,
     kScript_MoveRider = 24,

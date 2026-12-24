@@ -229,7 +229,7 @@ struct tResolveFile {
         int HashOffset; // resolved to a pointer
         tCourseHashTable* Hash;
     };
-    /* 0x84 */ int Unknown84; // added to the offsets of a mesh context
+    /* 0x84 */ int VifData; // descriptive name: the packets of all meshes; an offset until resolved
 };
 
 // Descriptive name: looks up the objects of a loaded course by their indices and hashes.

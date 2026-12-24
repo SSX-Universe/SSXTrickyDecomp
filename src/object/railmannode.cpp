@@ -735,7 +735,7 @@ void cBoostNode::update()
             if (owner->ObjNodeType == ATYPE_BOARDER) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
                 tIntersectInfo hit;
-                cWorldBoarder shape(&rider->Unknown470, true);
+                cWorldBoarder shape(&rider->SphereTree, true);
                 if (intersectInstance(&shape, &hit) > 0.0f) {
                     alive = true;
                     applyBoost(rider);
@@ -875,7 +875,7 @@ void cLapBoostNode::update()
             rider->Velocity.Vector.X *= 0.95f;
             rider->Velocity.Vector.Y *= 0.95f;
             // The rider's body while he wipes out.
-            rider->Unknown5AE0->cWipeOutMotion::Body.setV(static_cast<t4Vector&>(rider->Velocity));
+            rider->Handler->cWipeOutMotion::Body.setV(static_cast<t4Vector&>(rider->Velocity));
         }
         t4Vector offset((Instance->m_fvMax + Instance->m_fvMin) * 0.5f, 1.0f);
         offset -= static_cast<t4Vector&>(rider->Position);
@@ -1165,7 +1165,7 @@ void cZBoostNode::update()
         if (owner->ObjNodeType == ATYPE_BOARDER) {
             cBoarder* rider = static_cast<cBoarderHandler*>(owner);
             tIntersectInfo hit;
-            cWorldBoarder shape(&rider->Unknown470, true);
+            cWorldBoarder shape(&rider->SphereTree, true);
             if (intersectInstance(&shape, &hit) > 0.0f) {
                 IsLifted[rider->AIIndex] = 1;
             }
