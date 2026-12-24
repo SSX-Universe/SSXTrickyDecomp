@@ -63,7 +63,6 @@ extern int kOptionsPage1HelpTexts[];
 extern int kOptionsPage2HelpTexts[];
 // Descriptive name: The help text of each row of the options' page 3.
 extern int kOptionsPage3HelpTexts[];
-extern const char D_003B42C8[]; // the empty string
 
 // Descriptive name: the float the front end's message record keeps at 0x160.
 inline float getMessageFloat(const int* message)

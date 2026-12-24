@@ -32,7 +32,6 @@ extern void (*gMusicShutdownCallback)(); // called at shutdown
 extern float gMusicScaling; // the music volume scale
 extern cMusicSys* gMusicSys;
 
-
 INCLUDE_ASM("sound/musicsys", func_00222F88__FPce);
 #ifdef SKIP_ASM
 // A print that is compiled out.
@@ -466,9 +465,15 @@ int pathxSND_stop(int index)
 }
 #endif
 
-INCLUDE_RODATA("sound/musicsys", D_0039FF00);
-
-INCLUDE_RODATA("sound/musicsys", D_0039FF18);
+void (*D_00343130)() = 0;
+void (*D_00343134)() = 0;
+// Nothing refers to this.
+int D_00343138 = 0;
+int (*D_0034313C)() = 0;
+void (*gMusic100HzCallback)() = 0;
+void (*gMusicShutdownCallback)() = 0;
+const char* kpMusicConfigFilename = "data/config/music.inf";
+const char* kpMusicMapFilename = "data/config/musicmap.inf";
 
 INCLUDE_ASM("sound/musicsys", NewSongInstance__FPCcT0P8cMonitorScPfi);
 #ifdef SKIP_ASM
@@ -1427,17 +1432,5 @@ INCLUDE_ASM("sound/musicsys", func_00225F60__FPv);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sound/musicsys.h"
 
-extern const char D_0039FF00[];
-extern const char D_0039FF18[];
-
-void (*D_00343130)() = 0;
-void (*D_00343134)() = 0;
-// Nothing refers to this.
-int D_00343138 = 0;
-int (*D_0034313C)() = 0;
-void (*gMusic100HzCallback)() = 0;
-void (*gMusicShutdownCallback)() = 0;
-const char* kpMusicConfigFilename = D_0039FF00;
-const char* kpMusicMapFilename = D_0039FF18;
 cMusicSys* gMusicSys = 0;
 tPathSlot gPathSlots[24] = { { 0 } };

@@ -14,10 +14,10 @@
 #include "string.h"
 #include "sound/controller.h"
 
-
 INCLUDE_RODATA("sound/speechsys", D_003A0388);
 
-INCLUDE_RODATA("sound/speechsys", D_003A0398);
+cSoundSys* SoundSys = 0;
+const char* kpSpeechConfigFilename = "data/config/speech.inf";
 
 INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM
@@ -564,7 +564,7 @@ int cSpeechSys::SPEECH_GetStreamHandle(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$LoadSpeechBank__FPCcPv);
+INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$SoundSys);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
@@ -612,10 +612,6 @@ void func_00228F48(void* block)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sound/speechsys.h"
 
-extern const char D_003A0398[];
-
-cSoundSys* SoundSys = 0;
-const char* kpSpeechConfigFilename = D_003A0398;
 cSpeechSys* gpSpeechSys = 0;
 int gNumSpeechBanksLoaded = 0;
 int gPlayingOutSpeech = 0;

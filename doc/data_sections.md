@@ -102,6 +102,11 @@ Things the second round (2026-12-24) added to the steps:
 - **Alignment.** Some pieces need `__attribute__((aligned(N)))` (`snd/ps2/snddrv`'s state and buffers). It raises
   the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
+- **Strings of a table.** Retail has a table's strings where the table stands in the source. Define the table there, with literals, in place
+  of the strings' `INCLUDE_RODATA` lines: both builds then write them at the right address (`input/input`, `sound/bxaudio`,
+  `fe/fe3dstates_title`). If the table stands before the first function, the static initialiser is named after its first variable.
+  It fails where a function written before the table uses one of its strings, as in `fe/fe3danim`: its `.data` is an undotted row
+  until the unit is linked.
 - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
   unit's piece that only that unit uses are its own (`ai/trickinfo`'s trick keys, `ai/boardersequence`'s name table).
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s

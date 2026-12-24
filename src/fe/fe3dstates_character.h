@@ -28,7 +28,6 @@ void func_00261F60(tFE3DUnknown70* manager);
 void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
-extern const char D_003AF5C8[];
 #include "main/gamelists.h"
 // Descriptive name: marks the tutorial's trick file as not loaded.
 void unloadTrickDefs();

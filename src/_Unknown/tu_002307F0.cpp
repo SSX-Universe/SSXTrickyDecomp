@@ -40,7 +40,8 @@ INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A25C0);
 
 INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A25D0);
 
-INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A25F0);
+float gRiderHearingRadius = 30.0f;
+const char* kpNarratorScriptFilename = "data/config/nascript.inf";
 
 INCLUDE_ASM("_Unknown/tu_002307F0", GetSpeakerBit__Fi);
 #ifdef SKIP_ASM
@@ -3193,7 +3194,7 @@ int ShouldSay(cBXAudio* audio, int kind)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", _GLOBAL_$I$GetSpeakerBit__Fi);
+INCLUDE_ASM("_Unknown/tu_002307F0", _GLOBAL_$I$gRiderHearingRadius);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235E70__FP11cCircBufferi);
 
@@ -3235,7 +3236,4 @@ extern const int kTrickRemarkPoints[3] = {
 };
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-extern const char D_003A25F0[];
 
-float gRiderHearingRadius = 30.0f;
-const char* kpNarratorScriptFilename = D_003A25F0;

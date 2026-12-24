@@ -236,47 +236,20 @@ cFE3DState* cFE3DStateDVDContent::createNextState()
 }
 #endif
 
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2238);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2248);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2258);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2278);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2290);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B22A0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B22B0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B22C0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B22D0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B22E0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B22F8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2308);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2318);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2330);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2340);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2350);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2360);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2370);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2380);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2390);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B23A0);
+// The line spacing of the lists.
+float kFrontEndListSpacing = 10.0f;
+const char* kDVDActorCreditNames[12] = {
+    "DAVID ARQUETTE", 0, "OLIVER PLATT", "DJ PRECISE (aka RYAN WALL)", "NICK MALAPERIMAN", "BIF NAKED", 0, "LUCY LIU",
+    "JIM ROSE", "MACY GRAY", "BILLY ZANE", "PATRICIA VALESQUEZ",
+};
+const char* kDVDActorNames[12] = {
+    "DAVID ARQUETTE", 0, "OLIVER PLATT", "RYAN WALL", "NICK MALAPERIMAN", "BIF NAKED", 0, "LUCY LIU", "JIM ROSE",
+    "MACY GRAY", "BILLY ZANE", "PATRICIA VALESQUEZ",
+};
+const char* kDVDRiderNames[12] = {
+    "EDDIE WACHOWSKI", 0, "LUTHER-DWAYNE GRADY", "MAC FRASER", "MOBY JONES", "ZOE PAYNE", 0, "ELISE RIGGS",
+    "PSYMON STARK", "SEEIAH OWENS", "BRODI FORD", "MARISOL DIEZ DELGADO",
+};
 
 INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
@@ -692,117 +665,29 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
 }
 #endif
 
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2560);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2570);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2580);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2588);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2598);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25A0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25A8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25B8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25C0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25D0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25E0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B25E8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2608);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2610);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2618);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2638);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2640);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2648);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2658);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2668);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2670);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2680);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2690);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2698);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B26B0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B26C8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B26D0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B26E0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B26F8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2700);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2718);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2728);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2730);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2748);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2758);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2760);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2770);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2778);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2780);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2790);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2798);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27A8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27B0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27C0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27D0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27E0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27F0);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B27F8);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2810);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2818);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2820);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2830);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2838);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2840);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2848);
-
-INCLUDE_RODATA("fe/fe3dstates_title", D_003B2858);
+tFE3DStateDVDText kDVDSongs[21] = {
+    { "Bass Invaders", "John Morgan", "6:35" },
+    { "It's Tricky", "Run DMC", "4:32" },
+    { "Adam's Revenge", "John Morgan", "6:21" },
+    { "Board Burner", "Mixmaster Mike", "4:52" },
+    { "Smartbomb (Plump DJ's Remix)", "BT", "4:16" },
+    { "Shake What Yo' Mama Gave Ya", "Skank", "1:48" },
+    { "Song For Dot", "Space Raiders", "4:13" },
+    { "King of Beats", "Aphrodite", "7:05" },
+    { "Hip Hop Phenomenon", "BT / Tsunami One", "6:48" },
+    { "Slayboarder", "Mixmaster Mike / Rahzel", "3:48" },
+    { "Move It With Your Mind", "Plump DJ's", "6:32" },
+    { "Reality Detached", "The Forth", "6:01" },
+    { "Peaktime", "Rasmus", "5:31" },
+    { "Gin & Sin", "John Morgan", "5:30" },
+    { "Top Bomb", "John Morgan", "5:41" },
+    { "Superwoman", "Rasmus", "5:31" },
+    { "System Overload", "Huda Hudia", "6:35" },
+    { "Downtime Remix", "John Morgan", "6:14" },
+    { "Finished Symphony", "Hybrid", "8:31" },
+    { "Bonecracker", "Shocore", "2:53" },
+    { "Leader", "Bif Naked", "3:31" },
+};
 
 INCLUDE_ASM("fe/fe3dstates_title", createJukebox__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
@@ -2700,121 +2585,7 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029E890);
 INCLUDE_ASM("fe/fe3dstates_title", func_0029E8E0);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-extern const char D_003B2238[];
-extern const char D_003B2248[];
-extern const char D_003B2258[];
-extern const char D_003B2278[];
-extern const char D_003B2290[];
-extern const char D_003B22A0[];
-extern const char D_003B22B0[];
-extern const char D_003B22C0[];
-extern const char D_003B22D0[];
-extern const char D_003B22E0[];
-extern const char D_003B22F8[];
-extern const char D_003B2308[];
-extern const char D_003B2318[];
-extern const char D_003B2330[];
-extern const char D_003B2340[];
-extern const char D_003B2350[];
-extern const char D_003B2360[];
-extern const char D_003B2370[];
-extern const char D_003B2380[];
-extern const char D_003B2390[];
-extern const char D_003B23A0[];
-extern const char D_003B2560[];
-extern const char D_003B2570[];
-extern const char D_003B2580[];
-extern const char D_003B2588[];
-extern const char D_003B2598[];
-extern const char D_003B25A0[];
-extern const char D_003B25A8[];
-extern const char D_003B25B8[];
-extern const char D_003B25C0[];
-extern const char D_003B25D0[];
-extern const char D_003B25E0[];
-extern const char D_003B25E8[];
-extern const char D_003B2608[];
-extern const char D_003B2610[];
-extern const char D_003B2618[];
-extern const char D_003B2638[];
-extern const char D_003B2640[];
-extern const char D_003B2648[];
-extern const char D_003B2658[];
-extern const char D_003B2668[];
-extern const char D_003B2670[];
-extern const char D_003B2680[];
-extern const char D_003B2690[];
-extern const char D_003B2698[];
-extern const char D_003B26B0[];
-extern const char D_003B26C8[];
-extern const char D_003B26D0[];
-extern const char D_003B26E0[];
-extern const char D_003B26F8[];
-extern const char D_003B2700[];
-extern const char D_003B2718[];
-extern const char D_003B2728[];
-extern const char D_003B2730[];
-extern const char D_003B2748[];
-extern const char D_003B2758[];
-extern const char D_003B2760[];
-extern const char D_003B2770[];
-extern const char D_003B2778[];
-extern const char D_003B2780[];
-extern const char D_003B2790[];
-extern const char D_003B2798[];
-extern const char D_003B27A8[];
-extern const char D_003B27B0[];
-extern const char D_003B27C0[];
-extern const char D_003B27D0[];
-extern const char D_003B27E0[];
-extern const char D_003B27F0[];
-extern const char D_003B27F8[];
-extern const char D_003B2810[];
-extern const char D_003B2818[];
-extern const char D_003B2820[];
-extern const char D_003B2830[];
-extern const char D_003B2838[];
-extern const char D_003B2840[];
-extern const char D_003B2848[];
-extern const char D_003B2858[];
 
-// The line spacing of the lists.
-float kFrontEndListSpacing = 10.0f;
-const char* kDVDActorCreditNames[12] = {
-    D_003B2238, 0, D_003B2248, D_003B2258, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
-    D_003B22E0,
-};
-const char* kDVDActorNames[12] = {
-    D_003B2238, 0, D_003B2248, D_003B22F8, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
-    D_003B22E0,
-};
-const char* kDVDRiderNames[12] = {
-    D_003B2308, 0, D_003B2318, D_003B2330, D_003B2340, D_003B2350, 0, D_003B2360, D_003B2370, D_003B2380, D_003B2390,
-    D_003B23A0,
-};
-tFE3DStateDVDText kDVDSongs[21] = {
-    { D_003B2560, D_003B2570, D_003B2580 },
-    { D_003B2588, D_003B2598, D_003B25A0 },
-    { D_003B25A8, D_003B2570, D_003B25B8 },
-    { D_003B25C0, D_003B25D0, D_003B25E0 },
-    { D_003B25E8, D_003B2608, D_003B2610 },
-    { D_003B2618, D_003B2638, D_003B2640 },
-    { D_003B2648, D_003B2658, D_003B2668 },
-    { D_003B2670, D_003B2680, D_003B2690 },
-    { D_003B2698, D_003B26B0, D_003B26C8 },
-    { D_003B26D0, D_003B26E0, D_003B26F8 },
-    { D_003B2700, D_003B2718, D_003B2728 },
-    { D_003B2730, D_003B2748, D_003B2758 },
-    { D_003B2760, D_003B2770, D_003B2778 },
-    { D_003B2780, D_003B2570, D_003B2790 },
-    { D_003B2798, D_003B2570, D_003B27A8 },
-    { D_003B27B0, D_003B2770, D_003B2778 },
-    { D_003B27C0, D_003B27D0, D_003B2580 },
-    { D_003B27E0, D_003B2570, D_003B27F0 },
-    { D_003B27F8, D_003B2810, D_003B2818 },
-    { D_003B2820, D_003B2830, D_003B2838 },
-    { D_003B2840, D_003B2848, D_003B2858 },
-};
 float kDVDSongTextScale = 0.8f;
 float kDVDRiderTextScale = 0.9f;
 float kDVDDemoTextScale = 0.9f;

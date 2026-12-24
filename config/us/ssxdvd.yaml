@@ -620,7 +620,7 @@ segments:
       - [0x247480, data, intersect/worldline]
       - [0x247488, .data, _Unknown/tu_0025EC60]
       - [0x248080, .data, fe/fe3dscene]
-      - [0x248208, .data, fe/fe3danim]
+      - [0x248208, data, fe/fe3danim]
       - [0x248e10, .data, _Unknown/tu_0026CF60]
       - [0x248f20, .data, fe/fe3dstate]
       - [0x249020, .data, fe/fe3dstates_character]
