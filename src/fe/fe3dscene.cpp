@@ -952,16 +952,16 @@ void cFE3D::Init()
     Scene.addToEnd(Camera);
     markLoadStep("FE Cameras");
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
-    characters->Unknown74 = bxStringHash("char grp");
+    characters->HashName = bxStringHash("char grp");
     characters->setActive(1);
     Scene.addToEnd(characters);
     cFE3DAnimRotate* rotation = new ("f3anrot", 0) cFE3DAnimRotate;
-    rotation->Unknown74 = bxStringHash("char");
+    rotation->HashName = bxStringHash("char");
     rotation->setRange(t3Vector(0.0f, 0.0f, 0.0f), t3Vector(0.0f, 0.0f, 0.0f));
     characters->addToEnd(rotation);
     for (int i = 0; i < RIDER_COUNT; i++) {
         cFE3DGroup* group = new ("f3grp", 0) cFE3DGroup;
-        group->Unknown74 = bxStringHash("char");
+        group->HashName = bxStringHash("char");
         group->setActive(1);
         characters->addToEnd(group);
         t4Vector position;
@@ -983,7 +983,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->LoadStep = 8;
     for (char i = 0; i < RIDER_COUNT; i++) {
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
-        geometry->Unknown74 = bxStringHash(kCharacterModelNames[i]);
+        geometry->HashName = bxStringHash(kCharacterModelNames[i]);
         geometry->setInstanceByName(kCharacterModelNames[i]);
         geometry->setVisible(0);
         signalInstance(geometry, 2, 0.0f);
@@ -997,7 +997,7 @@ void cFE3D::Init()
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
-        geometry->Unknown74 = bxStringHash(kPlatformModelNames[i]);
+        geometry->HashName = bxStringHash(kPlatformModelNames[i]);
         geometry->setInstanceByName(kPlatformModelNames[i]);
         geometry->setVisible(0);
         signalInstance(geometry, 2, 0.0f);
@@ -1010,7 +1010,7 @@ void cFE3D::Init()
     }
     for (int i = 0; i < 10; i++) {
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
-        geometry->Unknown74 = bxStringHash(kMedalModelNames[i]);
+        geometry->HashName = bxStringHash(kMedalModelNames[i]);
         geometry->setInstanceByName(kMedalModelNames[i]);
         geometry->setVisible(0);
         signalInstance(geometry, 4, 0.0f);

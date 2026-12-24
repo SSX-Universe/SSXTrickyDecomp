@@ -186,7 +186,7 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Buttons, cAppMan::TheAppMan->MenuFont);
                 entry->setRightIcon(kCommandIcons[i].Unknown4, kCommandIcons[i].Unknown8);
                 entry->ID = kCommandIcons[i].ID;
-                entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                 static_cast<cFE3DWSingleLineText*>(entry->Entry)->Shadow = 1;
                 Buttons->addEntry(entry);
                 commands &= ~kCommandIcons[i].ID;
@@ -195,7 +195,7 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
         Buttons->Spacing = 2.0f;
         Buttons->format();
         t4Vector size;
-        Buttons->unknownSlot37(&size);
+        Buttons->getSize(&size);
         Buttons->setPosition(595.0f, 37.0f, 0.0f, 1.0f);
     }
 }
@@ -214,29 +214,29 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     cFE3DIcon* icon;
     {
         cFE3DWSingleLineText* title = new ("f3wtxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        title->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title->TextScale = 1.0f;
         title->setUnicodeStringByID(titleId);
         title->setPosition(20.0f, 20.0f, 0.0f, 1.0f);
         title->DrawLayer = 5;
         group->addToEnd(title);
         t4Vector size;
-        title->unknownSlot37(&size);
+        title->getSize(&size);
         float bottom = size.Vector.Y + 20.0f + 7.0f;
         icon = new ("f3icntitle1", 0) cFE3DIcon(this, group);
         icon->Texture = 0x21;
-        icon->Unknown114 = 4;
+        icon->PictureFlags = 4;
         icon->setPosition(0.0f, bottom, 0.0f, 1.0f);
         icon->setSize(size.Vector.X + 20.0f, bottom - 0.0f, 0.0f, 0.0f);
-        icon->unknownSlot9(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
+        icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
         icon->DrawLayer = 2;
         group->addToEnd(icon);
         icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
         icon->Texture = 0x20;
-        icon->Unknown114 = 4;
+        icon->PictureFlags = 4;
         icon->setPosition(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f);
         icon->setSize(getOverlay(0x20)->ScaleX, bottom - 0.0f, 0.0f, 0.0f);
-        icon->unknownSlot9(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
+        icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
         icon->DrawLayer = 2;
         group->addToEnd(icon);
     }
@@ -244,25 +244,25 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     icon->Texture = 0xD;
     icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
-    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
     icon->Texture = 0xE;
     icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
-    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, group);
     icon->Texture = 5;
     icon->setPosition(0.0f, sideHeight, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, group);
     icon->Texture = 6;
     icon->setPosition(320.0f, sideHeight, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     TitlePanel = group;
     cFE3DWGroup* panel = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
@@ -271,25 +271,25 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     icon->Texture = 0xB;
     icon->setSize(320.0f, panelHeight, 0.0f, 0.0f);
     icon->setPosition(0.0f, cornerHeight, 0.0f, 1.0f);
-    icon->unknownSlot9(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
+    icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
     icon->Texture = 0xC;
     icon->setSize(320.0f, panelHeight, 0.0f, 0.0f);
     icon->setPosition(320.0f, cornerHeight, 0.0f, 1.0f);
-    icon->unknownSlot9(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
+    icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, panel);
     icon->Texture = 7;
     icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->unknownSlot9(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
+    icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, panel);
     icon->Texture = 8;
     icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->unknownSlot9(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
+    icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     if (commands) {
         createButtons(commands, panel);
@@ -298,13 +298,13 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     }
     BottomPanel = panel;
     HelpText = new ("f3hlptxt", 0) cFE3DWText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
-    HelpText->unknownSlot9(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    HelpText->setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     static_cast<cFE3DWText*>(HelpText)->setShadow(1);
     HelpText->setPosition(20.0f, 37.0f, 0.0f, 1.0f);
     HelpText->DrawLayer = 3;
     HelpText->setSize(480.0f, 40.0f, 0.0f, 0.0f);
     setText(HelpText, "");
-    static_cast<cFE3DWText*>(HelpText)->func_002B4CC8(0.8f);
+    static_cast<cFE3DWText*>(HelpText)->setTextScale(0.8f);
     static_cast<cFE3DWText*>(HelpText)->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight);
     static_cast<cFE3DWGroup*>(BottomPanel)->addToEnd(HelpText);
     TitlePanel->DrawLayer = 6;
@@ -336,8 +336,8 @@ void cFE3DState::createList(cFE3DWidget* parent)
 {
     cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Menu = list;
-    list->unknownSlot44();
-    Menu->Unknown144 = 1;
+    list->showSingleEntry();
+    Menu->ArrowsFixed = 1;
     Menu->Wrap = 0;
     Menu->setPosition(320.0f, 63.0f, 0.0f, 1.0f);
     Menu->DrawLayer = 1;
@@ -351,7 +351,7 @@ void cFE3DState::createMenuList(cFE3DWidget* parent)
     cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Menu = list;
     list->Orientation = 1;
-    list->ListKind = 1;
+    list->Style = 1;
     list->Wrap = 1;
     list->Spacing = 4.0f;
     list->FlipInput = 0;
@@ -391,12 +391,12 @@ void cFE3DState::finishList()
 {
     if (Menu) {
         Menu->format();
-        Menu->unknownSlot13(Menu->Unknown170 * -0.5f);
-        if (Menu->Unknown144 && Menu->PreviousArrow) {
+        Menu->moveBy(Menu->CellSize * -0.5f);
+        if (Menu->ArrowsFixed && Menu->PreviousArrow) {
             t4Vector size;
-            static_cast<cFE3DWidget*>(Menu->PreviousArrow)->unknownSlot37(&size);
+            static_cast<cFE3DWidget*>(Menu->PreviousArrow)->getSize(&size);
             float y = Menu->Position.Vector.Y
-                      + (Menu->Unknown170.Vector.Y - size.Vector.Y) * 0.5f + 2.0f;
+                      + (Menu->CellSize.Vector.Y - size.Vector.Y) * 0.5f + 2.0f;
             t4Vector left(138.0f, y, 0.0f, 0.0f);
             t4Vector right(485.0f, y, 0.0f, 0.0f);
             Menu->PreviousArrow->setPosition(left);
@@ -421,7 +421,7 @@ void cFE3DState::finishList()
     }
     if (MenuPanel) {
         t4Vector size;
-        MenuPanel->unknownSlot37(&size);
+        MenuPanel->getSize(&size);
         getMenuPanel()->setPosition(0.0f, -size.Vector.Y, 0.0f, 1.0f);
     }
     if (TitlePanel) {
@@ -665,17 +665,17 @@ void cFE3DState::formatWidgets()
         node = node->Next;
     }
     if (Menu) {
-        t4Vector size = Menu->Unknown170;
+        t4Vector size = Menu->CellSize;
         t4Vector position = Menu->Position;
         t4Vector offset;
         offset[0] = (640.0f - size.Vector.X) * 0.5f - position.Vector.X;
         offset[1] = 0.0f;
         offset[2] = 0.0f;
-        Menu->unknownSlot13(offset);
-        if (Menu->Unknown144) {
+        Menu->moveBy(offset);
+        if (Menu->ArrowsFixed) {
             offset[0] = -offset[0];
-            Menu->PreviousArrow->unknownSlot13(offset);
-            Menu->NextArrow->unknownSlot13(offset);
+            Menu->PreviousArrow->moveBy(offset);
+            Menu->NextArrow->moveBy(offset);
         }
     }
     if (TitlePanel) {
@@ -684,8 +684,8 @@ void cFE3DState::formatWidgets()
         cFE3DWidget* third = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(2));
         t4Vector firstSize;
         t4Vector secondSize;
-        second->unknownSlot37(&secondSize);
-        first->unknownSlot37(&firstSize);
+        second->getSize(&secondSize);
+        first->getSize(&firstSize);
         second->setSize(firstSize.Vector.X + 20.0f, secondSize.Vector.Y, 0.0f, 0.0f);
         third->setPosition(firstSize.Vector.X + 20.0f, third->Position.Vector.Y, 0.0f, 1.0f);
     }
@@ -787,14 +787,14 @@ INCLUDE_ASM("fe/fe3dstate", resizePanel__10cFE3DStatef);
 void cFE3DState::resizePanel(float y)
 {
     t4Vector size;
-    static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(BottomPanel)->List.getByIndex(3))->unknownSlot37(&size);
+    static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(BottomPanel)->List.getByIndex(3))->getSize(&size);
     float top = getOverlay(5)->ScaleY;
     float tileHeight = getOverlay(15)->ScaleY;
     float height = y - top - 0.0f;
     if (height > 0.0f) {
         cFE3DTiledIcon* icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(BottomPanel)->List.getByIndex(0));
         t4Vector old;
-        icon->unknownSlot37(&old);
+        icon->getSize(&old);
         float scale = height / tileHeight;
         icon->setSize(320.0f, height, 0.0f, 0.0f);
         icon->setTileUV(1.0f, scale);
@@ -814,7 +814,7 @@ void cFE3DState::setTitle(int id)
         cFE3DWSingleLineText* text =
             static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(0));
         text->setUnicodeStringByID(id);
-        text->unknownSlot37(&size);
+        text->getSize(&size);
         cFE3DWidget* bar = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(1));
         float width = size.Vector.X + 20.0f;
         float height = getOverlay(0x21)->ScaleY;

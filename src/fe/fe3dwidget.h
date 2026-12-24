@@ -17,9 +17,7 @@ enum tFE3DAlign {
 
 class cFE3DState;
 
-// Base of the widgets. The slot numbers follow doc/evidence/vtables_ntsc.tsv: slots 0-27 are cFE3DThing's,
-// 28-39 are the widget's. Only the signatures the decompiled code shows are known; the rest are guesses.
-// Size is 0x110 or less (cFE3DWGroup's list sits at 0x110).
+// Base of the widgets: a thing with a size that belongs to a screen, can have the focus and takes input.
 class cFE3DWidget : public cFE3DThing {
 public:
     // Always inlined in retail. The widgets with a default constructor of their own pass no state.
@@ -50,13 +48,13 @@ public:
         gKeyMessage.InputAllowed = 1;
         onInput(&gKeyMessage);
     }
-    // Descriptive name: Returns the widget at 0xF0 that owns this one.
+    // Descriptive name: Returns the widget that owns this one.
     cFE3DWidget* getParent() { return Parent; }
-    // Descriptive name: Returns the flag 0xA0 that setFocus (slot 29) stores.
+    // Descriptive name: Whether the widget has the focus.
     int isFocused() { return Focused; }
-    // Descriptive name: Returns the flag 0xA4 that setStatic (slot 30) stores; menus skip static entries.
+    // Descriptive name: Whether menus skip the widget.
     int isStatic() { return Static; }
-    // Descriptive name: Returns the flag 0xA8 that setEnabled (slot 31) stores.
+    // Descriptive name: Whether the widget can be used.
     int isEnabled() { return Enabled; }
     // Descriptive name: Stores the focus flag and updates the colour.
     virtual void setFocus(int value)
@@ -76,23 +74,22 @@ public:
         Enabled = value;
         updateColour();
     }
-    // Sets the widget's colour from its active and selected flags (unless it is running its 5th transition).
     // Descriptive name: Sets the colour that fits the focus and enabled flags, unless a colour tween runs.
     void updateColour()
     {
-        if (Active && TweenKind == 5) {
+        if (Active && TweenKind == kTween_Colour) {
             return;
         }
         if (Focused) {
             if (Enabled) {
-                unknownSlot9(FocusedColour);
+                setColour(FocusedColour);
             } else {
-                unknownSlot9(DisabledFocusedColour);
+                setColour(DisabledFocusedColour);
             }
         } else if (Enabled) {
-            unknownSlot9(UnfocusedColour);
+            setColour(UnfocusedColour);
         } else {
-            unknownSlot9(DisabledColour);
+            setColour(DisabledColour);
         }
     }
     // Descriptive name: Sets the colour used while the widget is focused and enabled.
@@ -109,15 +106,15 @@ public:
         min->x() = getPositionPtr()->Vector.X;
         min->y() = getPositionPtr()->Vector.Y;
         min->z() = getPositionPtr()->Vector.Z;
-        unknownSlot37(&size);
+        getSize(&size);
         max->x() = getPositionPtr()->Vector.X + size.Vector.X;
         max->y() = getPositionPtr()->Vector.Y + size.Vector.Y;
         max->z() = getPositionPtr()->Vector.Z + size.Vector.Z;
     }
-    virtual void unknownSlot37(t4Vector* out) { *out = Size; }
-    virtual void unknownSlot38(const t4Vector& value) { Size = value; }
-    // Descriptive name: Builds a vector from four floats and passes it to the virtual setSize (slot 38).
-    void setSize(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
+    // Descriptive names: the width and height.
+    virtual void getSize(t4Vector* out) { *out = Size; }
+    virtual void setSize(const t4Vector& value) { Size = value; }
+    void setSize(float x, float y, float z, float w) { setSize(t4Vector(x, y, z, w)); }
     // Descriptive name: Returns the screen that the widget belongs to.
     cFE3DState* getState() { return State; }
     // Descriptive name: Whether this is a widget; 1 from cFE3DWidget down.
@@ -141,10 +138,10 @@ public:
     // Descriptive name: The screen the widget belongs to.
     /* 0xEC */ cFE3DState* State;
     // Descriptive name: The widget it belongs to.
-    /* 0xF0 */ cFE3DWidget* Parent; // the widget it belongs to
+    /* 0xF0 */ cFE3DWidget* Parent;
     /* 0xF4 */ char Unknown0F4[0xC];
     // Descriptive name: The width and height of the widget.
-    /* 0x100 */ t4Vector Size; // size of the widget (slot 37 returns it, slot 38 sets it)
+    /* 0x100 */ t4Vector Size;
 };
 
 // Descriptive name: the widget's size by reference. No member of the class: retail has a copy of every inline member in

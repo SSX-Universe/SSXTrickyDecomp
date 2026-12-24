@@ -67,7 +67,7 @@ public:
     int addText(const char* text); // widens the string first
     // Descriptive name: Sets the height of a line.
     void setLineHeight(float value);
-    // Descriptive name: returns the height of a line. Inlined in cFE3DWText::func_002B4CC8: retail reads the member through the
+    // Descriptive name: returns the height of a line. Inlined in cFE3DWText::setTextScale: retail reads the member through the
     // object's address.
     float getLineHeight() { return LineHeight; }
     // Descriptive name: Sets the scale of the text.

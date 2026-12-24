@@ -115,24 +115,24 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         entry->EntryAlignment = kAlignRight;
         entry->WidgetAlignment = kAlignLeft;
         entry->setText(UnknownB4[i]);
-        entry->Entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(1);
         entry->setDrawLayer(3);
         entry->Spacing = 8.0f;
-        bar->func_002B3818(0x1F);
-        bar->func_002B3810(0x1E);
-        bar->func_002B3808(0x1D);
-        bar->func_002B37E8(100.0f, 1.0f);
+        bar->setEmptyPicture(0x1F);
+        bar->setEndPicture(0x1E);
+        bar->setFilledPicture(0x1D);
+        bar->setFilledTileUV(100.0f, 1.0f);
         bar->setSize(250.0f, 10.0f, 0.0f, 0.0f);
         bar->setMaximum(100.0f);
         bar->setValue(0.0f);
-        bar->func_002B38A8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+        bar->setLimitColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
         entry->format();
         cFE3DWBufferedSingleLineText* value = new ("f3wsngltxt", 0)
             cFE3DWBufferedSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         value->setAsciiString("10/100");
         value->setTextScale(0.7f);
-        value->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        value->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         value->setDrawLayer(3);
         value->setShadow(1);
         value->setPosition(
@@ -150,10 +150,10 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     status->setShadow(1);
     status->setAsciiString("ZZZZZZZZ");
     status->setTextScale(0.8f);
-    status->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    status->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     {
         t4Vector size;
-        status->unknownSlot37(&size);
+        status->getSize(&size);
         status->setPosition(250.0f, 75.0f - height - size.Vector.Y - 5.0f, 0.0f, 1.0f);
     }
     status->setVisible(0);
@@ -163,7 +163,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     cFE3DWTextEntry* rank = new ("f3rdrranktxt", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
     UnknownE8 = rank;
     rank->setText(kFERiderRanking);
-    UnknownE8->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    UnknownE8->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(UnknownE8->Entry)->setTextScale(0.8f);
     static_cast<cFE3DWSingleLineText*>(UnknownE8->Entry)->setShadow(1);
     UnknownE8->setVisible(0);
@@ -174,11 +174,11 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     group->addToEnd(UnknownE8);
     for (int i = 0; i < 10; i++) {
         cFE3DIcon* icon = new ("f3charrankICN", 0) cFE3DIcon(this, group);
-        icon->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         icon->setPosition(i * (width + 6.0f) + 250.0f, 75.0f, 0.0f, 1.0f);
         icon->setSize(width, height, 0.0f, 0.0f);
         icon->setTexture(0x1C);
-        icon->func_002B43F0(0x60);
+        icon->setPictureFlags(0x60);
         icon->setVisible(0);
         icon->setDrawLayer(4);
         group->addToEnd(icon);
@@ -189,15 +189,15 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     Unknown118 = current;
     current->setPosition(250.0f, 73.0f, 0.0f, 1.0f);
     Unknown118->setSize(3.0f, getOverlay(0x1B)->ScaleY + 9.0f, 0.0f, 0.0f);
-    Unknown118->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    Unknown118->func_002B43F0(0x60);
+    Unknown118->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    Unknown118->setPictureFlags(0x60);
     Unknown118->setVisible(0);
     Unknown118->setDrawLayer(3);
     group->addToEnd(Unknown118);
     Unknown11C = new ("f3boadType", 0) cFE3DWSingleLineText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
     Unknown11C->setTextScale(kBoardTypeTextScale);
     Unknown11C->setDrawLayer(8);
-    Unknown11C->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown11C->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown11C->setShadow(1);
     Unknown11C->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
     Unknown11C->setAsciiString("");
@@ -280,7 +280,7 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
             StatBars[i]->setWidth(stats[i].Total * 5.0f);
             StatBars[i]->setMaximum(stats[i].Total);
             StatBars[i]->setValue(stats[i].Unknown04);
-            StatBars[i]->func_002B37E8(stats[i].Total, 1.0f);
+            StatBars[i]->setFilledTileUV(stats[i].Total, 1.0f);
             StatBars[i]->setUpperLimit(static_cast<float>(stats[i].Unknown04) + static_cast<float>(stats[i].BoardBonus));
             char text[16];
             sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
@@ -298,13 +298,13 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
         Unknown118->setPosition(x, Unknown118->Position.Vector.Y, 0.0f, 1.0f);
         t4Vector size;
         UnknownEC->setUnicodeStringByID(gGameData.getRankTextId(id));
-        UnknownEC->unknownSlot37(&size);
+        UnknownEC->getSize(&size);
         UnknownEC->setPosition(x - size.Vector.X * 0.5f, UnknownEC->Position.Vector.Y, 0.0f, 1.0f);
         int name = gGameData.getRankTextId(id);
         int count = 9 - gGameData.getRank(id);
         float right = UnknownF0[count]->Position.Vector.X;
         UnknownEC->setUnicodeStringByID(name);
-        UnknownEC->unknownSlot37(&size);
+        UnknownEC->getSize(&size);
         UnknownEC->setPosition(right - size.Vector.X * 0.5f, UnknownEC->Position.Vector.Y, 0.0f, 1.0f);
         tARGB from(1.0f, 0.953f, 0.729f, 0.106f);
         tARGB to(1.0f, 1.0f, 0.0f, 0.0f);
@@ -314,11 +314,11 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
                           from.R + (to.R - from.R) * fraction,
                           from.G + (to.G - from.G) * fraction,
                           from.B + (to.B - from.B) * fraction);
-            UnknownF0[i]->unknownSlot9(colour);
+            UnknownF0[i]->setColour(colour);
             UnknownF0[i]->Texture = 0x1B;
         }
         for (int i = count + 1; i < 10; i++) {
-            UnknownF0[i]->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            UnknownF0[i]->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             UnknownF0[i]->Texture = 0x1C;
         }
         Unknown118->setPosition(right, Unknown118->Position.Vector.Y, 0.0f, 1.0f);
@@ -569,7 +569,7 @@ void cFE3DStateCharacterModify::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
-        item->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = i;
         menu->addEntry(item);
     }
@@ -834,7 +834,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
         Unknown5C = file + first;
         Unknown58 = 5;
         UnknownFC->Texture = -5;
-        UnknownFC->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        UnknownFC->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         for (int i = 0; i < 5; i++) {
             cFE3DIcon* entry = static_cast<cFE3DIcon*>(Unknown104->getByIndex(i));
             entry->Texture = -5;
@@ -845,7 +845,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
         }
         tARGB colour;
         func_0019E840(index, &colour);
-        Unknown100->unknownSlot9(colour);
+        Unknown100->setColour(colour);
         showPageTotal(index);
     }
 }
@@ -863,7 +863,7 @@ void cFE3DStateTrickBook::showPageTotal(int count)
     formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_numtricks), total,
         Unknown58);
     Unknown108->setUnicodeString(text);
-    Unknown108->unknownSlot37(&size);
+    Unknown108->getSize(&size);
     Unknown108->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown108->Position.Vector.Y, 0.0f, 1.0f);
 }
 #endif
@@ -894,21 +894,21 @@ void cFE3DStateTrickBook::onCreateScreen()
     }
 
     cFE3DIcon* shade = new ("f3icnblackcirc", 0) cFE3DIcon(this, 0);
-    shade->unknownSlot9(tARGB(1.0f, 1.1137f, 0.8627f, 0.0f));
+    shade->setColour(tARGB(1.0f, 1.1137f, 0.8627f, 0.0f));
     shade->setSize(640.0f, 480.0f, 0.0f, 0.0f);
     shade->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     addWidgetToEnd(shade);
     cFE3DTiledIcon* tile = new ("f3tileiconTB", 0) cFE3DTiledIcon(this, 0);
     tile->DrawLayer = 1;
-    tile->unknownSlot9(tARGB(0.3921f, 1.0f, 1.0f, 1.0f));
+    tile->setColour(tARGB(0.3921f, 1.0f, 1.0f, 1.0f));
     tile->Texture = 0x3C;
     tile->setTileUV(6.0f, 1.0f);
     tile->setSize(640.0f, 80.0f, 0.0f, 0.0f);
     tile->setPosition(0.0f, 320.0f, 0.0f, 1.0f);
-    tile->Unknown114 = 4;
+    tile->PictureFlags = 4;
     addWidgetToEnd(tile);
     cFE3DIcon* portrait = new ("f3icnchar", 0) cFE3DIcon(this, 0);
-    portrait->unknownSlot9(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    portrait->setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     portrait->DrawLayer = 2;
     portrait->setSize(195.0f, 195.0f, 0.0f, 0.0f);
     portrait->setPosition(0.0f, 150.0f, 0.0f, 1.0f);
@@ -927,15 +927,15 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DWSingleLineText* name = new ("f3plrname", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
     name->TextScale = 1.0f;
     name->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    name->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    name->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     name->DrawLayer = 3;
     int rider = gGameData.getRiderId(character); // the rider's entry in the rider table
     name->setAsciiString(riderRecord(rider).Unknown04);
     {
         t4Vector iconSize;
         t4Vector nameSize;
-        Unknown110->unknownSlot37(&iconSize);
-        name->unknownSlot37(&nameSize);
+        Unknown110->getSize(&iconSize);
+        name->getSize(&nameSize);
         name->setPosition(
             Unknown110->Position.Vector.X + (iconSize.Vector.X - nameSize.Vector.X) * 0.5f, 105.0f, 0.0f, 1.0f);
     }
@@ -946,7 +946,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DIcon* grid = new ("f3icngrd", 0) cFE3DIcon(this, 0);
     grid->Texture = 0x2B;
     Unknown100 = grid;
-    Unknown100->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown100->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown100->DrawLayer = 2;
     Unknown100->setSize(gridWidth, gridHeight, 0.0f, 0.0f);
     Unknown100->setPosition(480.0f, 105.0f, 0.0f, 1.0f);
@@ -956,84 +956,84 @@ void cFE3DStateTrickBook::onCreateScreen()
     Unknown10C->setSize(150.0f, 175.0f, 0.0f, 0.0f);
     Unknown10C->setPosition(460.0f, 142.0f, 0.0f, 1.0f);
     Unknown10C->DrawLayer = 2;
-    Unknown10C->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    static_cast<cFE3DWText*>(Unknown10C)->func_002B4CC8(0.85f);
+    Unknown10C->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    static_cast<cFE3DWText*>(Unknown10C)->setTextScale(0.85f);
     static_cast<cFE3DWText*>(Unknown10C)->setShadow(false);
     static_cast<cFE3DWText*>(Unknown10C)->func_002B4DE0(true);
     addWidgetToEnd(Unknown10C);
     UnknownFC = new ("f3icnTRICK", 0) cFE3DIcon(this, 0);
-    UnknownFC->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    UnknownFC->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     UnknownFC->DrawLayer = 4;
     UnknownFC->setSize(257.0f, 158.0f, 0.0f, 0.0f);
     UnknownFC->setPosition(320.0f, 205.0f, 0.0f, 1.0f);
-    UnknownFC->Unknown114 = 0x60;
+    UnknownFC->PictureFlags = 0x60;
     addWidgetToEnd(UnknownFC);
 
     // the frame's pieces are half as high as picture 0x29
     float frameHeight = getOverlay(0x29)->ScaleY * 0.5f;
     cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 5;
+    icon->PictureFlags = 5;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(320.0f, 126.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 4;
+    icon->PictureFlags = 4;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(448.5f, 126.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 0x12;
+    icon->PictureFlags = 0x12;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(448.5f, 205.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 0x13;
+    icon->PictureFlags = 0x13;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(320.0f, 284.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 2;
+    icon->PictureFlags = 2;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 284.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 3;
+    icon->PictureFlags = 3;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 205.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 0x19;
+    icon->PictureFlags = 0x19;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
-    icon->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     icon->Texture = 0x29;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->Unknown114 = 0x18;
+    icon->PictureFlags = 0x18;
     addWidgetToEnd(icon);
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
@@ -1041,27 +1041,27 @@ void cFE3DStateTrickBook::onCreateScreen()
     float barHeight = getOverlay(0x29)->ScaleY;
     cFE3DIcon* back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Texture = 0x29;
-    back->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    back->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(320.0f, barHeight, 0.0f, 0.0f);
-    back->Unknown114 = 1;
+    back->PictureFlags = 1;
     back->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     group->addToEnd(back);
     back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Texture = 0x29;
-    back->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    back->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(320.0f, barHeight, 0.0f, 0.0f);
     back->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     group->addToEnd(back);
     back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Texture = -5;
-    back->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    back->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(640.0f, 165.0f, 0.0f, 0.0f);
     back->setPosition(0.0f, barHeight, 0.0f, 1.0f);
     group->addToEnd(back);
 
     cFE3DWList* list = new ("f3wlstTricks", 0) cFE3DWList(this, group, 2, 0, 0, 1);
     setTrickBookKeys(list);
-    list->unknownSlot44();
+    list->showSingleEntry();
     list->setStyle(3);
     list->Spacing = 9.0f;
     list->setPosition(68.0f, 10.0f, 0.0f, 1.0f);
@@ -1073,7 +1073,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     static_cast<cFE3DWidget*>(list->NextArrow)->setSize(30.000002f, 40.0f, 0.0f, 0.0f);
     list->PreviousArrow->setPosition(29.0f, 15.0f, 0.0f, 1.0f);
     list->NextArrow->setPosition(563.0f, 15.0f, 0.0f, 1.0f);
-    list->Unknown144 = 1;
+    list->ArrowsFixed = 1;
     for (int i = 0; i < 5; i++) {
         cFE3DIcon* entry = new ("f3icnTrick", 0) cFE3DIcon(this, list);
         entry->setSize(90.0f, 50.0f, 0.0f, 0.0f);
@@ -1097,7 +1097,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DIcon* slider = new ("f3tbslider", 0) cFE3DIcon(this, Unknown104);
     slider->setSize(100.0f, 60.0f, 0.0f, 0.0f);
     slider->DrawLayer = 2;
-    slider->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    slider->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     {
         slider->setTexture(0x2E);
         tARGB from(1.0f, 1.0f, 1.0f, 1.0f); // the tween's first value
@@ -1106,7 +1106,7 @@ void cFE3DStateTrickBook::onCreateScreen()
         slider->setTween(5, reinterpret_cast<const t4Vector&>(to), 30, 2);
     }
     slider->setActive(1);
-    static_cast<cFE3DWList*>(Unknown104)->Unknown194 = slider;
+    static_cast<cFE3DWList*>(Unknown104)->Cursor = slider;
 
     cFE3DWBufferedSingleLineText* count = new ("f3bufsngltxt", 0)
         cFE3DWBufferedSingleLineText(this, group, cAppMan::TheAppMan->TitleFont);
@@ -1114,11 +1114,11 @@ void cFE3DStateTrickBook::onCreateScreen()
     count->setAsciiString("3 / 10 Tricks Completed");
     Unknown108->TextScale = 0.7f;
     Unknown108->setUnfocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    Unknown108->unknownSlot9(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    Unknown108->setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     Unknown108->DrawLayer = 4;
     {
         t4Vector size;
-        Unknown108->unknownSlot37(&size);
+        Unknown108->getSize(&size);
         Unknown108->setPosition((640.0f - size.Vector.X) * 0.5f, 65.0f, 0.0f, 1.0f);
     }
     static_cast<cFE3DWGroup*>(BottomPanel)->addToEnd(Unknown108);
@@ -1133,7 +1133,7 @@ void cFE3DStateTrickBook::onCreateScreen()
         t4Vector position = static_cast<cFE3DWidget*>(Unknown104->getByIndex(0))->Position;
         position[0] -= 5.0f;
         position[1] -= 5.0f;
-        static_cast<cFE3DWList*>(Unknown104)->Unknown194->setPosition(position);
+        static_cast<cFE3DWList*>(Unknown104)->Cursor->setPosition(position);
     }
     setFocusedWidget(0);
 }
@@ -1154,7 +1154,7 @@ void cFE3DStateTrickBook::onUpdate()
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
             Unknown110->Texture = 0x86;
             Unknown110->setActive(0);
-            Unknown110->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            Unknown110->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             Unknown54 = 0;
             func_0027A288(0);
         }
@@ -1180,12 +1180,12 @@ void cFE3DStateTrickBook::onUpdate()
             Unknown104->setPosition(x, Unknown104->Position.Vector.Y, 0.0f, 1.0f);
             t4Vector size;
             cFE3DWidget* left = static_cast<cFE3DWidget*>(Unknown104->PreviousArrow);
-            left->unknownSlot37(&size);
+            left->getSize(&size);
             left->setPosition(x - size.Vector.X - gap, left->Position.Vector.Y, 0.0f, 1.0f);
             cFE3DThing* right = Unknown104->NextArrow;
             right->setPosition(x + Unknown58 * step, right->Position.Vector.Y, 0.0f, 1.0f);
             UnknownFC->Texture = static_cast<cFE3DIcon*>(Unknown104->Selected)->Texture;
-            UnknownFC->unknownSlot9(Unknown104->Selected->Colour);
+            UnknownFC->setColour(Unknown104->Selected->Colour);
             Unknown54 = 0;
             if (FocusedWidget == 0) {
                 setFocusedWidget(Menu);
@@ -1271,19 +1271,12 @@ void cFE3DStateTrickBook::onLoseFocus(cFE3DState* other)
 
 INCLUDE_ASM("fe/fe3dstates_character", onBack__19cFE3DStateTrickBookP11cFE3DWidget);
 #ifdef SKIP_ASM
-// Reads the ID through an inline, as retail does (getTrickID is the out-of-line copy).
-// Descriptive name: getID.
-inline int getID(const cListNode* node)
-{
-    return node->ID;
-}
-
 void cFE3DStateTrickBook::onBack(cFE3DWidget* widget)
 {
     if (Unknown54) {
         return;
     }
-    if (getID(widget) >= 7 && getID(widget) < 12) {
+    if (widget->getID() >= 7 && widget->getID() < 12) {
         setFocusedWidget(Menu);
         UnknownFC->Texture = static_cast<cFE3DIcon*>(Unknown104->Selected)->Texture;
         setText(Unknown10C, "");
@@ -1302,16 +1295,16 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
         return;
     }
     char character = *gGameData.getSlotIdPointer(UserNum);
-    if (getID(widget) < 6 && getID(widget) >= 0) {
-        if (Unknown60 != getID(widget)) {
-            func_0027A288(getID(widget));
+    if (widget->getID() < 6 && widget->getID() >= 0) {
+        if (Unknown60 != widget->getID()) {
+            func_0027A288(widget->getID());
             Unknown104->setSelectedByIndex(0);
         }
         setFocusedWidget(Unknown104);
         UnknownFC->Texture = static_cast<cFE3DIcon*>(Unknown104->Selected)->Texture;
-        UnknownFC->unknownSlot9(Unknown104->Selected->Colour);
-    } else if (getID(widget) >= 7 && getID(widget) < 12) {
-        int entry = getID(widget) - 7;
+        UnknownFC->setColour(Unknown104->Selected->Colour);
+    } else if (widget->getID() >= 7 && widget->getID() < 12) {
+        int entry = widget->getID() - 7;
         int trick = Unknown60 * 5 + entry;
         int rider = gGameData.getRiderId(character);
         char path[0x100];
@@ -1342,23 +1335,23 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
         Unknown64 = -1;
     }
     char character = *gGameData.getSlotIdPointer(UserNum);
-    if (getID(next) >= 0 && getID(next) < 6) {
+    if (next->getID() >= 0 && next->getID() < 6) {
         showPageTotal(next->ID);
         enableButtons(kCommand_Select | kCommand_Previous | kCommand_Tutorial);
         if (Unknown110->Texture != -5 && Unknown54 == 0) {
             func_0027A288(next->ID);
         }
         setTextByID(HelpText, kFEHelp_SelectChapter);
-    } else if (getID(next) >= 7 && getID(next) < 12) {
+    } else if (next->getID() >= 7 && next->getID() < 12) {
         int entry = next->ID - 7;
         UnknownFC->Texture = static_cast<cFE3DIcon*>(next)->Texture;
-        UnknownFC->unknownSlot9(next->Colour);
+        UnknownFC->setColour(next->Colour);
         int trick = Unknown60 * 5 + entry;
         char text[0x70];
         tARGB colour;
         gGenTrickName(text, &getTrickDef(gGameData.getRiderId(character), trick)->Name);
         func_0019E840(trick / 5, &colour);
-        Unknown100->unknownSlot9(colour);
+        Unknown100->setColour(colour);
         setText(Unknown10C, text);
         Unknown10C->format();
         enableButtons(kCommand_PlayVideo | kCommand_Previous | kCommand_Tutorial);
@@ -1398,7 +1391,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createPages__22cFE3DStateRiderProfile);
 void cFE3DStateRiderProfile::createPages()
 {
     cFE3DIcon* back = new ("f3drdrprflback", 0) cFE3DIcon(this, 0);
-    back->unknownSlot9(tARGB(1.0f, 0.6235f, 0.8392f, 0.8274f));
+    back->setColour(tARGB(1.0f, 0.6235f, 0.8392f, 0.8274f));
     back->setSize(460.0f, 480.0f, 0.0f, 0.0f);
     back->setPosition(180.0f, 0.0f, 0.0f, 1.0f);
     back->DrawLayer = 0;
@@ -1406,7 +1399,7 @@ void cFE3DStateRiderProfile::createPages()
     cFE3DIcon* portrait = new ("f3drdrPIC", 0) cFE3DIcon(this, 0);
     portrait->setSize(180.0f, 364.0f, 0.0f, 0.0f);
     portrait->setPosition(0.0f, 58.0f, 0.0f, 1.0f);
-    portrait->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     portrait->Texture = 0x7C;
     portrait->DrawLayer = 2;
     addWidgetToEnd(portrait);
@@ -1414,20 +1407,20 @@ void cFE3DStateRiderProfile::createPages()
     cFE3DTiledIcon* edge = new ("f3dtldIconEdge", 0) cFE3DTiledIcon(this, 0);
     edge->Texture = 0x28;
     edge->setSize(getOverlay(0x28)->ScaleX, 364.0f, 0.0f, 0.0f);
-    edge->unknownSlot9(tARGB(1.0f, 0.3912f, 0.5265f, 0.5191f));
+    edge->setColour(tARGB(1.0f, 0.3912f, 0.5265f, 0.5191f));
     edge->setPosition(180.0f - getOverlay(0x28)->ScaleX, 58.0f, 0.0f, 1.0f);
     edge->DrawLayer = 3;
     edge->setTileUV(1.0f, 480.0f / getOverlay(0x28)->ScaleY);
     addWidgetToEnd(edge);
     cFE3DIcon* bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
-    bar->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    bar->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     bar->Texture = -5;
     bar->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     bar->setSize(640.0f, 58.0f, 0.0f, 0.0f);
     bar->DrawLayer = 2;
     addWidgetToEnd(bar);
     bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
-    bar->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    bar->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     bar->Texture = -5;
     bar->setPosition(0.0f, 422.0f, 0.0f, 1.0f);
     bar->setSize(640.0f, 58.0f, 0.0f, 0.0f);
@@ -1493,8 +1486,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1510,8 +1503,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1527,8 +1520,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1544,8 +1537,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1561,8 +1554,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1578,8 +1571,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1595,8 +1588,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1612,8 +1605,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1629,8 +1622,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1646,8 +1639,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1663,8 +1656,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1680,8 +1673,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1697,8 +1690,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1714,8 +1707,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1731,8 +1724,8 @@ void cFE3DStateRiderProfile::func_0027F600()
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setWidget(text);
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         text->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -1818,7 +1811,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
             name->setEnabled(1);
         }
         static_cast<cFE3DWSingleLineText*>(time->Entry)->setTextScale(0.8f);
-        time->Entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        time->Entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         if (!(track == kVenuePipedream || track == kVenueUntracked)) {
             cFE3DTextIcon* score =
                 new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
@@ -1848,7 +1841,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
             }
             score->setText(BestScoreTexts[track]);
             static_cast<cFE3DWSingleLineText*>(score->Entry)->setTextScale(0.8f);
-            score->Entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            score->Entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             scores->addEntry(score);
         }
         times->addEntry(entry);
@@ -1866,42 +1859,42 @@ void cFE3DStateRiderProfile::createRecordsPage()
     cFE3DWSingleLineText* title =
         new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEStatusRace);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(320.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEStatusTIme);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(320.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEStatsuMedal);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(390.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEStatusShowoff);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(470.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEStatusPoints);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(470.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEStatsuMedal);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(540.0f, 125.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
@@ -1911,8 +1904,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
     list->setOrientation(1);
     list->setStyle(1);
     list->setAlignment(kAlignRight);
-    list->func_0026F6E0(0);
-    list->Unknown170 = offset;
+    list->setCellSizeMeasured(0);
+    list->CellSize = offset;
     list->setSpacing(7.0f);
     list->setStatic(1);
     tARGB colour(1.0f, 0.5f, 0.5f, 0.5f);
@@ -1921,7 +1914,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
             new ("f3snglntxtRANK", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->TitleFont);
         item->setFocusedColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         item->setUnfocusedColour(colour);
-        item->unknownSlot9(colour);
+        item->setColour(colour);
         int id;
         if (i == 0) {
             id = kCharStatus0;
@@ -1962,7 +1955,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
     }
     cFE3DIcon* bar = new ("f3diconSLDR", 0) cFE3DIcon(this, list);
     bar->Texture = -5;
-    bar->unknownSlot9(tARGB(0.7f, 1.5625f, 1.2499f, 0.2687f));
+    bar->setColour(tARGB(0.7f, 1.5625f, 1.2499f, 0.2687f));
     bar->setSize(180.0f, 30.0f, 0.0f, 0.0f);
     bar->DrawLayer = -2;
     group->addToEnd(bar);
@@ -1996,16 +1989,16 @@ void cFE3DStateRiderProfile::createBiographyPage()
     int last = ranges[index][1];
     text->setFirstString(first + 1);
     text->setLastString(last);
-    text->func_002B2728(0);
-    text->unknownSlot38(t4Vector(350.0f, 260.0f, 0.0f, 1.0f));
+    text->setAlign(0);
+    text->setSize(t4Vector(350.0f, 260.0f, 0.0f, 1.0f));
     text->setPosition(205.0f, 120.0f, 0.0f, 1.0f);
     text->setFocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     text->setUnfocusedColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    text->func_002B26B0(1);
+    text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    text->setHeadingShadow(1);
     text->setTextScale(0.8f);
     text->setLineSpacing(8.0f);
-    text->func_002B26B8(0);
+    text->setTextShadow(0);
     text->format();
     group->addToEnd(text);
     group->setActive(1);
@@ -2100,16 +2093,16 @@ void cFE3DStateRiderProfile::func_00284F60()
     first++;
     text->setFirstString(first);
     text->setLastString(last);
-    text->func_002B2728(0);
-    text->unknownSlot38(t4Vector(350.0f, 260.0f, 0.0f, 1.0f));
+    text->setAlign(0);
+    text->setSize(t4Vector(350.0f, 260.0f, 0.0f, 1.0f));
     text->setPosition(205.0f, 120.0f, 0.0f, 1.0f);
     text->setFocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     text->setUnfocusedColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    text->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    text->func_002B26B0(1);
+    text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    text->setHeadingShadow(1);
     text->setTextScale(0.8f);
     text->setLineSpacing(8.0f);
-    text->func_002B26B8(0);
+    text->setTextShadow(0);
     text->format();
     group->addToEnd(text);
     group->setActive(1);
@@ -2154,9 +2147,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest1);
             if (bests.Unknown00[0].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2189,9 +2182,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest2);
             if (bests.Unknown00[1].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2224,9 +2217,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest3);
             if (bests.Unknown00[2].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2259,9 +2252,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest9);
             if (bests.Unknown6C[0].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2294,9 +2287,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest10);
             if (bests.Unknown6C[1].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2329,9 +2322,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest11);
             if (bests.Unknown6C[2].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2364,9 +2357,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest12);
             if (bests.Unknown6C[3].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2399,9 +2392,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest13);
             if (bests.Unknown6C[4].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2434,9 +2427,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest14);
             if (bests.Unknown6C[5].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2469,9 +2462,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest4);
             if (bests.Unknown00[3].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2504,9 +2497,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest5);
             if (bests.Unknown20[0].Value <= 0.0f) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2539,9 +2532,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest6);
             if (bests.Unknown20[1].Value <= 0.0f) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2574,9 +2567,9 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->WidgetAlignment = kAlignTop | kAlignLeft;
             value->EntryBox = place;
             value->setWidget(venue);
-            entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest7);
             if (bests.Unknown20[2].Value <= 0.0f) {
                 widenText(gProfileLineTexts[line], "-");
@@ -2603,10 +2596,10 @@ void cFE3DStateRiderProfile::createBestsPage()
         entry->WidgetAlignment = kAlignTop | kAlignLeft;
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest8);
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        entry->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
         venue->setShadow(0);
-        venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         venue->setTextScale(0.8f);
         int favourite = 13;
         unsigned int most = 0;
@@ -2632,14 +2625,14 @@ void cFE3DStateRiderProfile::createBestsPage()
     cFE3DWSingleLineText* title =
         new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEBestResults);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(375.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
     group->addToEnd(title);
     title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     title->setUnicodeStringByID(kFEBestVenue);
-    title->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     title->setShadow(0);
     title->setPosition(500.0f, 110.0f, 0.0f, 1.0f);
     title->setTextScale(0.8f);
@@ -2768,9 +2761,9 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
     Unknown504->setSelectedByIndex(selected);
     Unknown504->Selected->setFocus(1);
     t4Vector position = Unknown504->Selected->Position;
-    t4Vector cell = Unknown504->Unknown170;
+    t4Vector cell = Unknown504->CellSize;
     t4Vector size;
-    Unknown504->Selected->unknownSlot37(&size);
+    Unknown504->Selected->getSize(&size);
     RowMarker->setPosition(0.0f, position.Vector.Y + (size.Vector.Y - cell.Vector.Y) * 0.5f - 2.0f, 0.0f, 1.0f);
     cFE3DState::onGainFocus(other);
 }
@@ -2820,35 +2813,35 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
     switch (next->ID) {
     case 0:
         setTextByID(HelpText, kFEHelp_RiderBio);
-        Unknown4EC->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7C;
         PageGroups[0]->setVisible(1);
         PageGroups[0]->setActive(1);
         break;
     case 2:
         setTextByID(HelpText, kFEHelp_RiderWCStatus);
-        Unknown4EC->unknownSlot9(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+        Unknown4EC->setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
         Unknown4EC->Texture = 0x7D;
         PageGroups[2]->setVisible(1);
         PageGroups[2]->setActive(1);
         break;
     case 4:
         setTextByID(HelpText, kFEHelp_RiderInterview);
-        Unknown4EC->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7F;
         PageGroups[4]->setVisible(1);
         PageGroups[4]->setActive(1);
         break;
     case 1:
         setTextByID(HelpText, kFEHelp_RiderBackstory);
-        Unknown4EC->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7D;
         PageGroups[1]->setVisible(1);
         PageGroups[1]->setActive(1);
         break;
     case 3:
         setTextByID(HelpText, kFEHelp_RiderBest);
-        Unknown4EC->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7E;
         PageGroups[3]->setVisible(1);
         PageGroups[3]->setActive(1);
@@ -2937,25 +2930,25 @@ void cFE3DStateCustomBoard::onCreateScreen()
         entry->setPosition(170.0f, y, 0.0f, 1.0f);
         entry->EntryAlignment = kAlignRight;
         entry->WidgetAlignment = kAlignLeft;
-        entry->Entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(1);
         entry->setText(Unknown58[i]);
         entry->DrawLayer = 4;
         entry->Spacing = 8.0f;
-        bar->func_002B3818(0x1F);
-        bar->func_002B3810(0x1E);
-        bar->func_002B3808(0x1D);
-        bar->func_002B37E8(100.0f, 1.0f);
+        bar->setEmptyPicture(0x1F);
+        bar->setEndPicture(0x1E);
+        bar->setFilledPicture(0x1D);
+        bar->setFilledTileUV(100.0f, 1.0f);
         bar->setSize(250.0f, 10.0f, 0.0f, 0.0f);
         bar->setMaximum(100.0f);
         bar->setValue(0.0f);
-        bar->func_002B38A8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+        bar->setLimitColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
         entry->format();
         cFE3DWBufferedSingleLineText* value = new ("f3wsngltxt", 0)
             cFE3DWBufferedSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
         value->setAsciiString("10/100");
         value->setTextScale(0.7f);
-        value->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        value->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         value->DrawLayer = 4;
         value->setShadow(1);
         value->setPosition(
@@ -2969,7 +2962,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
     Unknown88 = new ("f3boadType", 0) cFE3DWSingleLineText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
     Unknown88->setTextScale(kBoardTypeTextScale);
     Unknown88->DrawLayer = 8;
-    Unknown88->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown88->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown88->setShadow(1);
     Unknown88->setPosition(kBoardTypeLeft, 18.0f, 0.0f, 1.0f);
     static_cast<cFE3DWGroup*>(BottomPanel)->addToEnd(Unknown88);
@@ -3051,7 +3044,7 @@ void cFE3DStateCustomBoard::showBoard(cFE3DWidget* widget)
             Unknown68[i]->setWidth(stats[i].Total * 5.0f);
             Unknown68[i]->setMaximum(stats[i].Total);
             Unknown68[i]->setValue(stats[i].Unknown04);
-            Unknown68[i]->func_002B37E8(stats[i].Total, 1.0f);
+            Unknown68[i]->setFilledTileUV(stats[i].Total, 1.0f);
             Unknown68[i]->setUpperLimit(static_cast<float>(stats[i].Unknown04) + static_cast<float>(stats[i].BoardBonus));
             char text[16];
             sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);

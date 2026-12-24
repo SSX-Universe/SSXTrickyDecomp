@@ -19,7 +19,7 @@ public:
     virtual void destroyListNode();
     virtual void renderText();
     virtual int onInput(const cFE3DInput* message);
-    virtual void unknownSlot37(t4Vector* out);
+    virtual void getSize(t4Vector* out);
 
     // Descriptive name: Adds an entry to the list box and selects the first one.
     void addEntry(cListNode* node);
@@ -54,7 +54,7 @@ public:
     // Descriptive name: Stores the number of columns of characters.
     void setNumColumns(int value) { NumColumns = value; }
     virtual int onInput(const cFE3DInput* message);
-    virtual void unknownSlot37(t4Vector* out);
+    virtual void getSize(t4Vector* out);
 
     // Descriptive name: Returns the selected character.
     char getSelectedChar();
@@ -64,7 +64,8 @@ public:
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the characters.
     void setTextScale(float value) { TextScale = value; }
-    void func_002B2A08(cFE3DWidget* value) { Cursor = value; }
+    // Descriptive name: sets the widget that stands on the chosen letter.
+    void setCursor(cFE3DWidget* value) { Cursor = value; }
     virtual void update()
     {
         if (Active) {
@@ -78,8 +79,9 @@ public:
     }
     // Descriptive name: Whether this is the name entry; only cFE3DWNameEntry returns 1.
     virtual int isNameEntry() { return 1; }
-    char func_002B2980(int index) { return Sounds[index]; }
-    void func_002B2970(int index, char value) { Sounds[index] = value; }
+    // Descriptive names: the sounds of moving, choosing and going back.
+    char getSound(int index) { return Sounds[index]; }
+    void setSound(int index, char value) { Sounds[index] = value; }
 
     // Descriptive name: The cell of the letter table that is chosen.
     /* 0x110 */ int CurrentCell;
@@ -110,10 +112,11 @@ public:
     virtual int onInput(const cFE3DInput* message);
     // Descriptive name: Returns the text's font.
     cFont* getFont() { return Font; }
-    virtual void unknownSlot38(const t4Vector& value);
+    virtual void setSize(const t4Vector& value);
     virtual void format();
 
-    void func_002B1DA0(int value);
+    // Descriptive name: puts a string into the first empty line.
+    void addLine(int value);
     // Descriptive name: Moves every line up by one and empties the last.
     void scrollUp();
     // Descriptive name: Moves every line down by one and empties the first.
@@ -130,8 +133,9 @@ public:
     float getTextScale() { return TextScale; }
     // Descriptive name: Stores the scale of the text.
     void setTextScale(float value) { TextScale = value; }
-    int func_002B2730() { return Unknown190; }
-    void func_002B2728(int value) { Unknown190 = value; }
+    // Descriptive names: how the lines are placed, 0 left, 1 right, 2 in the middle.
+    int getAlign() { return Alignment; }
+    void setAlign(int value) { Alignment = value; }
     // Descriptive name: Returns the string ID to show next.
     int getNextString() { return NextString; }
     // Descriptive name: Returns the first string ID to show.
@@ -152,11 +156,12 @@ public:
     float getLineSpacing() { return LineSpacing; }
     // Descriptive name: Stores the space between the lines.
     void setLineSpacing(float value) { LineSpacing = value; }
-    virtual void unknownSlot37(t4Vector* out) { *out = Size; }
-    int func_002B26C0() { return TextShadow; }
-    void func_002B26B8(int value) { TextShadow = value; }
+    virtual void getSize(t4Vector* out) { *out = Size; }
+    // Descriptive names: whether the lines, or the headings, have a shadow.
+    int getTextShadow() { return TextShadow; }
+    void setTextShadow(int value) { TextShadow = value; }
 
-    void func_002B26B0(int value) { HeadingShadow = value; }
+    void setHeadingShadow(int value) { HeadingShadow = value; }
 
     // Descriptive name: The ID of the string in each line, -1 for none.
     /* 0x110 */ int Lines[30];
@@ -164,7 +169,7 @@ public:
     /* 0x188 */ cFont* Font;
     // Descriptive name: The scale of the text.
     /* 0x18C */ float TextScale;
-    /* 0x190 */ int Unknown190; // how the lines are placed: 0 left, 1 right, 2 in the middle
+    /* 0x190 */ int Alignment; // how the lines are placed: 0 left, 1 right, 2 in the middle
     // Descriptive name: The number of the string that comes in next.
     /* 0x194 */ int NextString;
     // Descriptive name: The number of the first string.

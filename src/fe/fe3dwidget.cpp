@@ -23,7 +23,7 @@ void cFE3DWidget::setActiveDefaultStartData()
     case kTween_Size:
     case kTween_Scale: {
         t4Vector size;
-        unknownSlot37(&size);
+        getSize(&size);
         setTweenStart(TweenKind, size);
         break;
     }
@@ -42,13 +42,13 @@ void cFE3DWidget::resetActivity()
     switch (TweenKind) {
     case kTween_Offset:
         TweenKind = kTween_Position;
-        Unknown50 += Unknown40;
+        TweenTarget += TweenStart;
         break;
     case kTween_Scale:
         TweenKind = kTween_Size;
-        Unknown50.Vector.X *= Unknown40.Vector.X;
-        Unknown50.Vector.Y *= Unknown40.Vector.Y;
-        Unknown50.Vector.Z *= Unknown40.Vector.Z;
+        TweenTarget.Vector.X *= TweenStart.Vector.X;
+        TweenTarget.Vector.Y *= TweenStart.Vector.Y;
+        TweenTarget.Vector.Z *= TweenStart.Vector.Z;
         break;
     case kTween_None:
     case kTween_Position:
@@ -58,7 +58,7 @@ void cFE3DWidget::resetActivity()
     default:
         return;
     }
-    Unknown18 = 1;
+    TweenStarted = 1;
     TweenTime = 0;
     TweenReversed = 0;
     updateActivity();
@@ -84,35 +84,35 @@ void cFE3DWidget::updateActivity()
     if (!Active || TweenKind == kTween_None) {
         return;
     }
-    if (!Unknown1C) {
+    if (!HasTweenStart) {
         setActiveDefaultStartData();
         resetActivity();
-    } else if (!Unknown18) {
+    } else if (!TweenStarted) {
         resetActivity();
     }
     float t = static_cast<float>(TweenTime) / static_cast<float>(TweenDuration);
     const t4Vector* from;
     const t4Vector* to;
     if (!TweenReversed) {
-        to = &Unknown50;
-        from = &Unknown40;
+        to = &TweenTarget;
+        from = &TweenStart;
     } else {
-        to = &Unknown40;
-        from = &Unknown50;
+        to = &TweenStart;
+        from = &TweenTarget;
     }
     switch (TweenKind) {
     case kTween_Position: {
         t4Vector position = (1.0f - t) * *from + t * *to;
         t4Vector offset = position - Position;
         offset.Vector.W = 1.0f;
-        unknownSlot13(offset);
+        moveBy(offset);
         break;
     }
     case kTween_Size: {
         t4Vector size;
-        unknownSlot37(&size);
+        getSize(&size);
         t4Vector next = (1.0f - t) * *from + t * *to;
-        unknownSlot38(next);
+        setSize(next);
         break;
     }
     case kTween_Colour: {
@@ -122,7 +122,7 @@ void cFE3DWidget::updateActivity()
         colour.G = from->Vector.Z + (to->Vector.Z - from->Vector.Z) * t;
         colour.B = from->Vector.W + (to->Vector.W - from->Vector.W) * t;
         clampColour(colour, 0.0f, 1.0f);
-        unknownSlot9(colour);
+        setColour(colour);
         break;
     }
     default:
@@ -131,9 +131,9 @@ void cFE3DWidget::updateActivity()
     TweenTime++;
     if (TweenTime > TweenDuration) {
         TweenTime = 0;
-        if (Unknown2C == kTweenRepeat_Once) {
+        if (TweenRepeat == kTweenRepeat_Once) {
             setActive(0);
-        } else if (Unknown2C == kTweenRepeat_BackAndForth) {
+        } else if (TweenRepeat == kTweenRepeat_BackAndForth) {
             TweenReversed = !TweenReversed;
         }
     }
@@ -150,9 +150,9 @@ INCLUDE_ASM("fe/fe3dwidget", getState__11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dwidget", setSize__11cFE3DWidgetffff);
 
-INCLUDE_ASM("fe/fe3dwidget", unknownSlot38__11cFE3DWidgetRC8t4Vector);
+INCLUDE_ASM("fe/fe3dwidget", setSize__11cFE3DWidgetRC8t4Vector);
 
-INCLUDE_ASM("fe/fe3dwidget", unknownSlot37__11cFE3DWidgetP8t4Vector);
+INCLUDE_ASM("fe/fe3dwidget", getSize__11cFE3DWidgetP8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwidget", getExtent__11cFE3DWidgetP8t4VectorT1);
 

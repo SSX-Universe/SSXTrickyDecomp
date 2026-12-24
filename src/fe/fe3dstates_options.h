@@ -270,9 +270,9 @@ inline void setItemKeys(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
-        bar->Unknown174 = 0x1A;
-        bar->Unknown16C = 0x19;
-        bar->Unknown130 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->FilledPicture = 0x1A;
+        bar->EmptyPicture = 0x19;
+        bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
@@ -287,9 +287,9 @@ inline void setSideItemKeys(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
-        bar->Unknown174 = 0x1A;
-        bar->Unknown16C = 0x19;
-        bar->Unknown130 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->FilledPicture = 0x1A;
+        bar->EmptyPicture = 0x19;
+        bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {

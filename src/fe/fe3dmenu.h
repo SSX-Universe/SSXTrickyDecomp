@@ -23,10 +23,7 @@ enum tMenuSound {
     kMenuSound_KeyCRefused = 6
 };
 
-// The menu widget: a widget that holds a list of entries and the selection among them.
-// The class has 44 slots (the widget's 40 and four new ones); its only retail derived class is cFE3DWList. There is no
-// counterpart in SSX 3, so member and virtual names are placeholders; the class name, base and slot count come from
-// the RTTI. Size 0x184 or more.
+// A widget that holds a list of entries, one of them selected (RTTI name).
 class cFE3DMenu : public cFE3DWidget {
 public:
     cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int orientation, int alignment, int wrap);
@@ -44,13 +41,13 @@ public:
     // Descriptive name: Returns the entry with the ID.
     cListNode* getEntryByID(int id) { return List.getByID(id); }
     virtual void getExtent(t4Vector* min, t4Vector* max);
-    virtual void unknownSlot37(t4Vector* out);
+    virtual void getSize(t4Vector* out);
     virtual void format();
-    // Descriptive name: Adds an entry to the end of the menu's list (cFE3DMenu and cFE3DWList only).
+    // Descriptive name: Adds an entry to the end of the menu's list.
     virtual void addEntry(cListNode* pNode);
-    // Descriptive name: Selects the next entry (cFE3DMenu and cFE3DWList only).
+    // Descriptive name: Selects the next entry.
     virtual void selectNext();
-    // Descriptive name: Selects the previous entry (cFE3DMenu and cFE3DWList only).
+    // Descriptive name: Selects the previous entry.
     virtual void selectPrevious();
     // Descriptive name: Returns the entry with the index from the menu's list.
     cListNode* getByIndex(int index) { return List.getByIndex(index); }
@@ -87,8 +84,9 @@ public:
             Selected = widget;
         }
     }
-    int func_0026F8D0() { return Unknown144; }
-    void func_0026F8C8(int value) { Unknown144 = value; }
+    // Descriptive names: whether the arrows stay in their place instead of standing beside the selected entry.
+    int areArrowsFixed() { return ArrowsFixed; }
+    void setArrowsFixed(int value) { ArrowsFixed = value; }
     // Descriptive name: Returns the arrow that shows there is a previous entry.
     cFE3DThing* getPreviousArrow() { return PreviousArrow; }
     // Descriptive name: Stores the arrow that shows there is a previous entry.
@@ -155,15 +153,18 @@ public:
     float getSpacing() { return Spacing; }
     // Descriptive name: Stores the space between the entries.
     void setSpacing(float value) { Spacing = value; }
-    int func_0026F6E8() { return Unknown160; }
-    void func_0026F6E0(int value) { Unknown160 = value; }
-    t4Vector* func_0026F6D8() { return &Unknown170; }
-    void func_0026F6C8(t4Vector* out) { *out = Unknown170; }
-    void func_0026F698(float x, float y) { func_0026F688(t4Vector(x, y, 0.0f, 0.0f)); }
-    void func_0026F688(const t4Vector& value) { Unknown170 = value; }
-    int func_0026F680() { return Unknown180; }
-    void func_0026F678(int value) { Unknown180 = value; }
-    virtual void unknownSlot13(const t4Vector& value)
+    // Descriptive names: whether format takes the size of a cell from the largest entry.
+    int isCellSizeMeasured() { return CellSizeMeasured; }
+    void setCellSizeMeasured(int value) { CellSizeMeasured = value; }
+    // Descriptive names: the space that each entry gets.
+    t4Vector* getCellSizePtr() { return &CellSize; }
+    void getCellSize(t4Vector* out) { *out = CellSize; }
+    void setCellSize(float x, float y) { setCellSize(t4Vector(x, y, 0.0f, 0.0f)); }
+    void setCellSize(const t4Vector& value) { CellSize = value; }
+    // Descriptive names: whether the entries stay where the screen has put them.
+    int isManualLayout() { return ManualLayout; }
+    void setManualLayout(int value) { ManualLayout = value; }
+    virtual void moveBy(const t4Vector& value)
     {
         cListFE3DOffsetOp op;
         op.Offset = value;
@@ -172,10 +173,10 @@ public:
         offset.Vector.W = 0.0f;
         Position += offset;
         if (PreviousArrow) {
-            PreviousArrow->unknownSlot13(value);
+            PreviousArrow->moveBy(value);
         }
         if (NextArrow) {
-            NextArrow->unknownSlot13(value);
+            NextArrow->moveBy(value);
         }
     }
     // Descriptive name: Stores the focus flag and updates the colour.
@@ -200,7 +201,8 @@ public:
     /* 0x13C */ int FlipInput;
     // Descriptive name: The widget of the menu that is chosen.
     /* 0x140 */ cFE3DWidget* Selected;
-    /* 0x144 */ int Unknown144;
+    // Descriptive name: Whether the arrows stay in their place.
+    /* 0x144 */ int ArrowsFixed;
     // Descriptive name: The arrow that shows there is a previous entry.
     /* 0x148 */ cFE3DThing* PreviousArrow;
     // Descriptive name: The arrow that shows there is a next entry.
@@ -213,10 +215,13 @@ public:
     /* 0x158 */ int Wrap;
     // Descriptive name: The space between the widgets.
     /* 0x15C */ float Spacing;
-    /* 0x160 */ int Unknown160;
+    // Descriptive name: Whether format takes the size of a cell from the largest entry.
+    /* 0x160 */ int CellSizeMeasured;
     /* 0x164 */ char Unknown164[0xC];
-    /* 0x170 */ t4Vector Unknown170;
-    /* 0x180 */ int Unknown180;
+    // Descriptive name: The space that each entry gets.
+    /* 0x170 */ t4Vector CellSize;
+    // Descriptive name: Whether the entries stay where the screen has put them.
+    /* 0x180 */ int ManualLayout;
 };
 
 #endif /* FE_FE3DMENU_H */
