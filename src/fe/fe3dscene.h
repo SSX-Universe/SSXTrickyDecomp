@@ -3,8 +3,6 @@
 
 #include "math/vector.h"
 #include "ui/uidef.h"
-#include "fe/fe3danim.h"
-#include "fe/fe3dcharacter.h"
 #include "bx/appman.h"
 #include "fe/fe3dsound.h"
 
@@ -14,6 +12,9 @@
 
 class cFE3DState;
 class tFE3DUnknown74;
+class cFE3DCharacter;
+class cFE3DCameraCombined;
+class cFE3DMovieGeometry;
 // The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.
 class cFE3DScene : public cList {
 public:
