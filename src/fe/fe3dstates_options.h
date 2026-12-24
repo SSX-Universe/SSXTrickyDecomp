@@ -5,8 +5,6 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dstate.h"
-#include "fe/fe3dstatemcoverlay.h"
-#include "main/memcard.h"
 #include "main/gamedata.h"
 
 // The options menu screen (RTTI cFE3DStateOptions, derived from cFE3DState; 27 slots). Its code is in

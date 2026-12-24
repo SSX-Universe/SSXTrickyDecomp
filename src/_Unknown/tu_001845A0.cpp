@@ -2,6 +2,7 @@
 
 #ifdef SKIP_ASM
 #pragma implementation "startscreensingle.h"
+#include "main/memcard.h"
 #include "main/startscreensingle.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
