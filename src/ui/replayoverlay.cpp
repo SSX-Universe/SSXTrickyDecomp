@@ -54,7 +54,7 @@ INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
 #ifdef SKIP_ASM
 cReplayControlOverlay::cReplayControlOverlay()
 {
-    copyText(Title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVReplayTitle));
+    copyText(Title, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVReplayTitle));
     MessageFont = cAppMan::TheAppMan->MenuFont;
     TitleFont = cAppMan::TheAppMan->TitleFont;
     tRect extent;
@@ -620,8 +620,8 @@ void cReplayControlOverlay::renderBack()
 {
     if (!cAppMan::TheAppMan->Game->LessonMan && !IsHidden) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetBlendMode(3);
-        graphics->SetTextureClamp(1, 0);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
+        graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
         graphics->SetDepthMask(0);
         tARGB shadow(0.43f, 1.0f, 1.0f, 1.0f);
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
@@ -702,7 +702,7 @@ void cReplayControlOverlay::drawStateText()
 {
     if (!cAppMan::TheAppMan->Game->LessonMan) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
         tARGB yellow(1.0f, 0.953f, 0.729f, 0.106f);
         tARGB red(1.0f, 1.0f, 0.0f, 0.0f);
@@ -818,8 +818,8 @@ void cReplayControlOverlay::drawTimelineMarks()
             marked = tARGB(0.5f, 0.4f, 0.0f, 0.0f);
         }
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetBlendMode(3);
-        graphics->SetTextureClamp(1, 0);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
+        graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
         if (ViewStart + ViewTicks < now) {
             ScrollOffset = 1 - ScrollTicks;
             ViewStart = now - (ViewTicks - ScrollTicks);
@@ -958,7 +958,7 @@ void cReplayControlOverlay::drawTimeline()
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         float left = PanelCentre * 0.8f - 204.8f;
         float y = PanelTop * (448.0f / 480.0f) + 26.046511f;
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         gShapeRenderer.setColour(white);
         drawBox(BOX_FILLING, left, y, 409.6f, 9.0f);
         graphics->SetTexture(-1, 0);
@@ -1051,7 +1051,7 @@ void cReplayControlOverlay::drawShortHelp()
     float pictureX2 = 593.0f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(0xE);
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(white);
     float shift = MessageFont->MaxCharHeight * 0.5f;
     if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
@@ -1127,7 +1127,7 @@ void cReplayControlOverlay::drawHelp()
     float scale = 0.9f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(0xD);
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(pictureColour);
     float top = PanelTop + 70.0f;
     if (cAppMan::TheAppMan->Language == kLanguageGerman) {
@@ -1142,7 +1142,7 @@ void cReplayControlOverlay::drawHelp()
             PICTURE_CENTRED, 1.0f, 1.0f);
     }
     graphics->SetDrawLayer(0xD);
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     for (i = 0; i < 18; i++) {
         float offset = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
         if (kReplayHelpTexts[i].Align == BUTTON_TEXT_CENTRED) {
@@ -1155,7 +1155,7 @@ void cReplayControlOverlay::drawHelp()
         float y = top + kReplayHelpTexts[i].Y;
         MessageFont->textShadowed(scale, x, y, appText(kReplayHelpTexts[i].Text));
     }
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(lineColour);
     for (i = 0; i < 18; i++) {
         if (kReplayHelpTexts[i].Length > 0.0f) {

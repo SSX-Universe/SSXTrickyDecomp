@@ -275,8 +275,7 @@ void cFE3DStateOptions::applyControllerOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
-    cFE3DMenu* menu;
-    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
     if (menu->Selected->ID == kControllerOption_VibrationOn) {
         options->Settings.Player1Vibration = 1;
     } else {
@@ -331,8 +330,7 @@ void cFE3DStateOptions::applyGameOptions()
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    cFE3DMenu* menu;
-    menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits));
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits));
     if (menu->Selected->ID == kGameOption_MilesPerHour) {
         options->Settings.UseMph = 1;
     } else {
@@ -416,7 +414,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -430,7 +428,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -444,7 +442,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -458,7 +456,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -472,7 +470,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -486,7 +484,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -500,7 +498,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -515,7 +513,7 @@ void cFE3DStateOptions::createSoundPage()
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWList* item = new ("f3wlstArcadeSFX", 0)
             cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-        setSideItemLook(item);
+        setLeftItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -636,14 +634,14 @@ void cFE3DStateOptions::createControllerPage()
     cFE3DWGroup* page = Pages[kOptionsPage_Controller].Group;
     cFE3DMenu* menu = Pages[kOptionsPage_Controller].Menu;
     if (!gControllerPagePlaced) {
-        gControllerPageLeft = (640.0f - getOverlay(kFEPicture_Controller)->ScaleX * 0.8f) * 0.5f;
+        gControllerPageLeft = (640.0f - getOverlayPicture(kFEPicture_Controller)->Width * 0.8f) * 0.5f;
         gControllerPagePlaced = 1;
     }
     for (int i = 0; i < 3; i++) {
         cFE3DIcon* icon = new ("f3CtrlIcon", 0) cFE3DIcon(this, 0);
         int picture = kControllerPagePictures[i].ID;
-        float width = getOverlay(picture)->ScaleX * 0.8f;
-        float height = getOverlay(picture)->ScaleY * 0.8f;
+        float width = getOverlayPicture(picture)->Width * 0.8f;
+        float height = getOverlayPicture(picture)->Height * 0.8f;
         icon->Texture = picture;
         icon->setSize(width, height, 0.0f, 0.0f);
         icon->setPosition(gControllerPageLeft + kControllerPagePictures[i].X,

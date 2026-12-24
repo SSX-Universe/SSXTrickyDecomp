@@ -125,7 +125,7 @@ void cFE3DMovieGeometry::render(int value)
         if (Stream >= 0) {
             int material =
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Stream);
-            graphics->SetBlendMode(3);
+            graphics->SetBlendMode(GM_BLEND_ALPHA);
             tLightMats lights;
             t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
             t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
@@ -153,7 +153,7 @@ INCLUDE_ASM("fe/fe3danim", update__9cFE3DAnim);
 #ifdef SKIP_ASM
 void cFE3DAnim::update()
 {
-    Progress = Progress + Step;
+    Progress += Step;
 }
 #endif
 

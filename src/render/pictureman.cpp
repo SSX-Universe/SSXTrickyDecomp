@@ -26,7 +26,7 @@ struct tPictureShape {
 
 #ifdef SKIP_ASM
 // Descriptive name: The picture a negative index gives.
-static tOverlayRecord gNoPicture;
+static tOverlayPicture gNoPicture;
 
 void loadDVDPictures(void* pictures, int file, int async);
 #endif
@@ -638,7 +638,7 @@ void* getPicture(void* base, int index)
 
 INCLUDE_ASM("render/pictureman", getSparePicture__11cPictureMani);
 #ifdef SKIP_ASM
-tOverlayRecord* cPictureMan::getSparePicture(int index)
+tOverlayPicture* cPictureMan::getSparePicture(int index)
 {
     return &Pictures[124 + index];
 }
@@ -652,9 +652,9 @@ void cPictureMan::copyPicture(int to, int from)
 }
 #endif
 
-INCLUDE_ASM("render/pictureman", setPicture__11cPictureManiRC14tOverlayRecord);
+INCLUDE_ASM("render/pictureman", setPicture__11cPictureManiRC15tOverlayPicture);
 #ifdef SKIP_ASM
-void cPictureMan::setPicture(int index, const tOverlayRecord& picture)
+void cPictureMan::setPicture(int index, const tOverlayPicture& picture)
 {
     Pictures[index] = picture;
 }

@@ -63,7 +63,7 @@ _Unknown/tu_001C08A8	render/bxps2intc	real	SSX 3 render/bxps2intc: saveRegisters
 _Unknown/tu_001C7E90	render/bxshadow	real	SSX 3 render/bxshadow; cPlayerShadow
 _Unknown/tu_001CAEF8	visualfx/fxloader	real	SSX 3 visualfx/fxloader, whose cFXLoader is this cEffectsLoader
 _Unknown/tu_001D50B0	render/particle	real	SSX 3 render/particle; tParticleEmitter
-_Unknown/tu_001D9BA8	render/recordempty	descriptive	a file without code: only the static initialiser of a header's tOverlayRecord is left
+_Unknown/tu_001D9BA8	render/recordempty	descriptive	a file without code: only the static initialiser of a header's tOverlayPicture is left
 _Unknown/tu_001EA408	visualfx/ps2lensfx	real	SSX 3 visualfx/ps2lensfx: sampleZBuffer; the class is cPS2LensFXObjNode here
 _Unknown/tu_001F08D0	render/valuetimeline	descriptive	cValueTimeline and the class built on it
 _Unknown/tu_001F1520	render/picturecoords	descriptive	sets the places of cPictureMan's pictures in their textures

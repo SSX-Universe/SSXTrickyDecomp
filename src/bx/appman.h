@@ -191,7 +191,7 @@ public:
     /* 0x044 */ int mAudioBigFile; // data/audio/audio.big
     /* 0x048 */ int mMusicBigFile; // data/audio/music.big
     /* 0x04C */ int mSpeechBigFile; // data/audio/speech.big
-    /* 0x050 */ void* TextTable; // the game's texts in the chosen language, as the locale file has them (cUnknownTextTable)
+    /* 0x050 */ void* TextTable; // the game's texts in the chosen language, as the locale file has them (LOCALE_HEADER)
     /* 0x054 */ int TextTableSize; // the size of the buffer, which only grows
     /* 0x058 */ tLanguage Language;
     /* 0x05C */ cFont* TitleFont; // data/fonts/title.sfn

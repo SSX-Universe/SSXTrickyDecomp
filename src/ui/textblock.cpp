@@ -291,7 +291,7 @@ void cTextBlock::setScale(float scale, float height)
 INCLUDE_ASM("ui/textblock", wrapText__10cTextBlocki);
 #ifdef SKIP_ASM
 // Splits the text into lines that fit the box and gives how many there are.
-int cTextBlock::wrapText(int value)
+int cTextBlock::wrapText(int remeasureWord)
 {
     FirstLine = 0;
     for (int j = 0; j < 0x80; j++) {
@@ -325,7 +325,7 @@ int cTextBlock::wrapText(int value)
                         space++;
                         *p = saved;
                         start = space;
-                        if (value) {
+                        if (remeasureWord) {
                             p = space;
                         }
                         if (end && i < 0x80) {

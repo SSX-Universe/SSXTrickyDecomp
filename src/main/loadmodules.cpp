@@ -32,9 +32,9 @@
 
 #ifdef SKIP_ASM
 // Descriptive name: the table that LOCALE_getstr takes a text from.
-inline cUnknownTextTable* getTexts()
+inline const void* getTexts()
 {
-    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
+    return cAppMan::TheAppMan->TextTable;
 }
 
 // Descriptive name: a rider's name.

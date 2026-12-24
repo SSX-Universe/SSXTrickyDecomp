@@ -34,7 +34,7 @@ public:
     void setTitleText(int value) { TitleText = value; }
     // Descriptive name: Tells whether the memory card manager is running for the overlay.
     bool isManagerActive() { return SaveState == SAVE_RUNNING; }
-    // The buttons pressed on the last pad that was read; clears its Unknown2C.
+    // The buttons pressed on the last pad that was read; clears its Key.
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput()
     {

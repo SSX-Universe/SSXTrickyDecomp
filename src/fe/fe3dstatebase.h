@@ -9,7 +9,7 @@
 
 class cFE3DWGroup;
 class cFE3DMenu;
-struct tOverlayRecord;
+struct tOverlayPicture;
 
 // Descriptive names, after the classes: the kinds of screen (cFE3DState::getStateType).
 enum tScreenType {
@@ -181,7 +181,7 @@ public:
     // Descriptive name: Sets the text of the title panel and fits the panel to it.
     void setTitle(int id);
     // Descriptive name: Returns the overlay picture with the index.
-    tOverlayRecord* getOverlay(int index);
+    tOverlayPicture* getOverlayPicture(int index);
     // Descriptive name: Returns the command button with the ID.
     cListNode* getButton(int id);
     // Descriptive name: Whether the state listens to a pad.

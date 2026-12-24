@@ -67,11 +67,11 @@ public:
     /* 0x20 */ // vtable pointer
 };
 
-// The matrix that a group draws its things with; its real name isn't known. It stands here because retail has the copy of its
+// Descriptive name: the matrix that a group draws its things with. It stands here because retail has the copy of its
 // destructor between those of cFE3DThing and cList.
-class cUnknown270218 : public t4Matrix {
+class cFE3DMatrix : public t4Matrix {
 public:
-    ~cUnknown270218() {}
+    ~cFE3DMatrix() {}
 };
 
 // Descriptive name: what a tween changes. An offset and a scale are relative to where the tween starts.
@@ -287,6 +287,6 @@ struct t4Matrix;
 void copyMatrix(t4Matrix* out, const t4Matrix* in);
 
 // Descriptive name: Returns the overlay picture with the index. The object isn't used.
-void* getOverlay(void* object, int index);
+void* getOverlayPicture(void* object, int index);
 
 #endif /* UI_UIDEF_H */

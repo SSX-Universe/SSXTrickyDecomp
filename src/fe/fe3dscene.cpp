@@ -130,8 +130,7 @@ void showCharactersAround(void* scene, int player, int current, int selected)
     module->Characters[(selected + 2) % RIDER_COUNT]->setVisible(true);
     module->Characters[(selected + RIDER_COUNT - 1) % RIDER_COUNT]->setVisible(true);
     module->Characters[(selected + RIDER_COUNT - 2) % RIDER_COUNT]->setVisible(true);
-    cFE3DThing* thing;
-    thing = static_cast<cFE3DThing*>(findByHashName(
+    cFE3DThing* thing = static_cast<cFE3DThing*>(findByHashName(
         &cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[module->PlayerChoices[index].getShown()])));
     if (thing) {
@@ -563,7 +562,7 @@ INCLUDE_ASM("fe/fe3dscene", returnToTitle__10tFE3DStage);
 #ifdef SKIP_ASM
 void tFE3DStage::returnToTitle()
 {
-    cAppMan::TheAppMan->FE3D->Sound->func_00271460(0);
+    cAppMan::TheAppMan->FE3D->Sound->playReturnToTitle(0);
     showMode(kStageMode_None);
 }
 #endif
@@ -692,7 +691,7 @@ void tFE3DStage::openVenue(char venue)
 {
     Venue = venue;
     restartScript(kVenueScriptNames[venue].Open);
-    cAppMan::TheAppMan->FE3D->Sound->func_002714A8(0);
+    cAppMan::TheAppMan->FE3D->Sound->playVenueChosen(0);
 }
 #endif
 

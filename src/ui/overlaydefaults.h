@@ -6,6 +6,6 @@
 
 // Descriptive name: a default overlay record that every file including this header gets its own copy of.
 // Include it only under #ifdef SKIP_ASM, and only where doc/decomp_workflow.md says.
-static tOverlayRecord DefaultOverlayRecord;
+static tOverlayPicture DefaultOverlayPicture;
 
 #endif /* UI_OVERLAYDEFAULTS_H */

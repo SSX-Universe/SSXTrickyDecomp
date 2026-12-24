@@ -65,8 +65,9 @@ public:
     float getLineHeight() { return LineHeight; }
     // Descriptive name: Sets the scale of the text.
     void setScale(float scale, float height);
-    // Descriptive name: Splits the text into lines that fit the rectangle.
-    int wrapText(int value);
+    // Descriptive name: Splits the text into lines that fit the rectangle. A word that goes to the next line can be measured
+    // again there, before the words behind it.
+    int wrapText(int remeasureWord);
     // Descriptive name: Returns the width of the widest line.
     int getWidth();
     // Descriptive name: Returns the height of all lines.

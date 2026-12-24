@@ -41,6 +41,8 @@ extern "C" {
 int LOCALE_getstate(const void* data, unsigned int state);
 // Sets the current language id, unless skip is set.
 void LOCALE_setstate(unsigned short* dest, int skip, unsigned int value);
+// The string of an id in the current language, 0 when it is out of range.
+const unsigned short* LOCALE_getstr(const void* data, int id);
 int compare(const unsigned short* key, const unsigned char* bytes);
 int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index);
 }

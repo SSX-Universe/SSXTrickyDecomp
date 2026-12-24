@@ -290,8 +290,8 @@ inline void setItemLook(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
-        bar->FilledPicture = 0x1A;
-        bar->EmptyPicture = 0x19;
+        bar->FilledPicture = kFEPicture_OptionBarFilled;
+        bar->EmptyPicture = kFEPicture_OptionBarEmpty;
         bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
@@ -302,13 +302,13 @@ inline void setItemLook(cFE3DWidget* item)
         menu->setSound(kMenuSound_Select, kFESound_None);
     }
 }
-// Descriptive name: the same, and lets a list move sideways only (the sound page).
-inline void setSideItemLook(cFE3DWidget* item)
+// Descriptive name: the same, and aligns a list to the left (the sound page).
+inline void setLeftItemLook(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
-        bar->FilledPicture = 0x1A;
-        bar->EmptyPicture = 0x19;
+        bar->FilledPicture = kFEPicture_OptionBarFilled;
+        bar->EmptyPicture = kFEPicture_OptionBarEmpty;
         bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);

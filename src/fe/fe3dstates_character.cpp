@@ -143,8 +143,8 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         group->addToEnd(value);
     }
     cFE3DWGroup* group = StatGroup;
-    float width = getOverlay(kFEPicture_Rank)->ScaleX;
-    float height = getOverlay(kFEPicture_Rank)->ScaleY;
+    float width = getOverlayPicture(kFEPicture_Rank)->Width;
+    float height = getOverlayPicture(kFEPicture_Rank)->Height;
     cFE3DWSingleLineText* status = new ("f3charstatus", 0)
         cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     status->setShadow(1);
@@ -188,7 +188,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     current->setTexture(kFEPicture_Plain);
     RankMarker = current;
     current->setPosition(250.0f, 73.0f, 0.0f, 1.0f);
-    RankMarker->setSize(3.0f, getOverlay(kFEPicture_RankReached)->ScaleY + 9.0f, 0.0f, 0.0f);
+    RankMarker->setSize(3.0f, getOverlayPicture(kFEPicture_RankReached)->Height + 9.0f, 0.0f, 0.0f);
     RankMarker->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     RankMarker->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
     RankMarker->setVisible(false);
@@ -860,7 +860,7 @@ void cFE3DStateTrickBook::showPageTotal(int count)
     int total = slot->countDoneOnPage(count);
     t4Vector size;
     unsigned short text[56];
-    formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_numtricks), total,
+    formatText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kTT_numtricks), total,
         NumTricks);
     TotalText->setUnicodeString(text);
     TotalText->getSize(&size);
@@ -941,8 +941,8 @@ void cFE3DStateTrickBook::onCreateScreen()
     }
     addWidgetToEnd(name);
     // the grid behind the trick's name
-    float gridWidth = getOverlay(kFEPicture_TrickNameBack)->ScaleX;
-    float gridHeight = getOverlay(kFEPicture_TrickNameBack)->ScaleY;
+    float gridWidth = getOverlayPicture(kFEPicture_TrickNameBack)->Width;
+    float gridHeight = getOverlayPicture(kFEPicture_TrickNameBack)->Height;
     cFE3DIcon* grid = new ("f3icngrd", 0) cFE3DIcon(this, 0);
     grid->Texture = kFEPicture_TrickNameBack;
     TrickNameBack = grid;
@@ -959,7 +959,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     TrickName->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     static_cast<cFE3DWText*>(TrickName)->setTextScale(0.85f);
     static_cast<cFE3DWText*>(TrickName)->setShadow(false);
-    static_cast<cFE3DWText*>(TrickName)->func_002B4DE0(true);
+    static_cast<cFE3DWText*>(TrickName)->setRemeasureWord(true);
     addWidgetToEnd(TrickName);
     TrickPicture = new ("f3icnTRICK", 0) cFE3DIcon(this, 0);
     TrickPicture->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -970,7 +970,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     addWidgetToEnd(TrickPicture);
 
     // the frame's pieces are half as high as their picture
-    float frameHeight = getOverlay(kFEPicture_TrickBookFrame)->ScaleY * 0.5f;
+    float frameHeight = getOverlayPicture(kFEPicture_TrickBookFrame)->Height * 0.5f;
     cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
     icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1038,7 +1038,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
     // the black bar behind the list is as high as its picture
-    float barHeight = getOverlay(kFEPicture_TrickBookFrame)->ScaleY;
+    float barHeight = getOverlayPicture(kFEPicture_TrickBookFrame)->Height;
     cFE3DIcon* back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Texture = kFEPicture_TrickBookFrame;
     back->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1152,7 +1152,7 @@ void cFE3DStateTrickBook::onUpdate()
     }
     if (Loading == kTrickBookLoad_Portrait) {
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-            Portrait->Texture = 0x86;
+            Portrait->Texture = kFEPicture_TrickBookPortrait;
             Portrait->setActive(0);
             Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             Loading = kTrickBookLoad_None;
@@ -1171,7 +1171,7 @@ void cFE3DStateTrickBook::onUpdate()
                 } else {
                     entry->setEnabled(0);
                 }
-                entry->Texture = i + 0x7C;
+                entry->Texture = kFEPicture_FirstTrick + i;
             }
             TrickList->setSelectedByIndex(0);
             float gap = TrickList->Spacing;
@@ -1312,11 +1312,11 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
         if (Stream < 0) {
             Stream =
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->OpenFile(path, 128, 128, 1, 15);
-            tOverlayRecord picture = *getOverlay(kFEPicture_TrickVideo);
+            tOverlayPicture picture = *getOverlayPicture(kFEPicture_TrickVideo);
             picture.TextureId =
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->GetGsMemoryHandle(Stream);
-            picture.ScaleX = 128.0f;
-            picture.ScaleY = 128.0f;
+            picture.Width = 128.0f;
+            picture.Height = 128.0f;
             static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->setPicture(kFEPicture_TrickVideo, picture);
             TrickPicture->Texture = kFEPicture_TrickVideo;
         }
@@ -1400,17 +1400,17 @@ void cFE3DStateRiderProfile::createPages()
     portrait->setSize(180.0f, 364.0f, 0.0f, 0.0f);
     portrait->setPosition(0.0f, 58.0f, 0.0f, 1.0f);
     portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    portrait->Texture = 0x7C;
+    portrait->Texture = kFEPicture_ProfileBiography;
     portrait->DrawLayer = 2;
     addWidgetToEnd(portrait);
     Portrait = portrait;
     cFE3DTiledIcon* edge = new ("f3dtldIconEdge", 0) cFE3DTiledIcon(this, 0);
     edge->Texture = kFEPicture_ProfileEdge;
-    edge->setSize(getOverlay(kFEPicture_ProfileEdge)->ScaleX, 364.0f, 0.0f, 0.0f);
+    edge->setSize(getOverlayPicture(kFEPicture_ProfileEdge)->Width, 364.0f, 0.0f, 0.0f);
     edge->setColour(tARGB(1.0f, 0.3912f, 0.5265f, 0.5191f));
-    edge->setPosition(180.0f - getOverlay(kFEPicture_ProfileEdge)->ScaleX, 58.0f, 0.0f, 1.0f);
+    edge->setPosition(180.0f - getOverlayPicture(kFEPicture_ProfileEdge)->Width, 58.0f, 0.0f, 1.0f);
     edge->DrawLayer = 3;
-    edge->setTileUV(1.0f, 480.0f / getOverlay(kFEPicture_ProfileEdge)->ScaleY);
+    edge->setTileUV(1.0f, 480.0f / getOverlayPicture(kFEPicture_ProfileEdge)->Height);
     addWidgetToEnd(edge);
     cFE3DIcon* bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
     bar->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1431,6 +1431,26 @@ void cFE3DStateRiderProfile::createPages()
 
 INCLUDE_ASM("fe/fe3dstates_character", createBiographyPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
+// Descriptive name: adds a line of the biography to the menu: a label, and beside it what is true of the rider.
+#define ADD_BIOGRAPHY_LINE(menu, group, scale, label, value)                                                             \
+    {                                                                                                                    \
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont); \
+        cFE3DWSingleLineText* text =                                                                                     \
+            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);                     \
+        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(label);                                   \
+        text->setUnicodeStringByID(value);                                                                               \
+        entry->EntryAlignment = kAlignTop | kAlignRight;                                                                 \
+        entry->setWidget(text);                                                                                          \
+        entry->WidgetAlignment = kAlignTop | kAlignLeft;                                                                 \
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                                                 \
+        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                                                  \
+        text->setTextScale(scale);                                                                                       \
+        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);                                           \
+        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);                                                  \
+        text->setShadow(0);                                                                                              \
+        menu->addEntry(entry);                                                                                           \
+    }
+
 void cFE3DStateRiderProfile::createBiographyPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Biography];
@@ -1476,261 +1496,21 @@ void cFE3DStateRiderProfile::createBiographyPage()
         first = kFEMarisolShortBio1;
         break;
     }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio1);
-        text->setUnicodeStringByID(first);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio2);
-        text->setUnicodeStringByID(first + 1);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio3);
-        text->setUnicodeStringByID(first + 2);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio4);
-        text->setUnicodeStringByID(first + 3);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio5);
-        text->setUnicodeStringByID(first + 4);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio6);
-        text->setUnicodeStringByID(first + 5);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio7);
-        text->setUnicodeStringByID(first + 6);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio8);
-        text->setUnicodeStringByID(first + 7);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio9);
-        text->setUnicodeStringByID(first + 8);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio10);
-        text->setUnicodeStringByID(first + 9);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio11);
-        text->setUnicodeStringByID(first + 10);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio12);
-        text->setUnicodeStringByID(first + 11);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio13);
-        text->setUnicodeStringByID(first + 12);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio14);
-        text->setUnicodeStringByID(first + 13);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
-    {
-        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, cAppMan::TheAppMan->MenuFont);
-        cFE3DWSingleLineText* text =
-            new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEShortBio15);
-        text->setUnicodeStringByID(first + 14);
-        entry->EntryAlignment = kAlignTop | kAlignRight;
-        entry->setWidget(text);
-        entry->WidgetAlignment = kAlignTop | kAlignLeft;
-        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        text->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(scale);
-        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-        text->setShadow(0);
-        menu->addEntry(entry);
-    }
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio1, first);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio2, first + 1);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio3, first + 2);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio4, first + 3);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio5, first + 4);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio6, first + 5);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio7, first + 6);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio8, first + 7);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio9, first + 8);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio10, first + 9);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio11, first + 10);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio12, first + 11);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio13, first + 12);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio14, first + 13);
+    ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio15, first + 14);
     menu->setOrientation(kMenu_Vertical);
     menu->setPosition(350.0f, 111.0f, 0.0f, 1.0f);
     menu->setAlignment(kAlignLeft);
@@ -1738,6 +1518,7 @@ void cFE3DStateRiderProfile::createBiographyPage()
     group->addToEnd(menu);
     group->setActive(1);
 }
+#undef ADD_BIOGRAPHY_LINE
 #endif
 
 INCLUDE_RODATA("fe/fe3dstates_character", D_003AF8D0);
@@ -2114,6 +1895,45 @@ inline const tVenueRecord& trackRecord(int track)
 
 INCLUDE_ASM("fe/fe3dstates_character", createBestsPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
+// Descriptive name: adds a line of the best results to the menu: a label, the value as text, and the venue it was reached at.
+// writeValue is the call that puts the value into the line's text. Then line goes on to the next one.
+#define ADD_BEST_LINE(menu, place, texts, line, label, best, writeValue)                               \
+    {                                                                                                  \
+        cFE3DWTextEntry* entry =                                                                       \
+            new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);     \
+        cFE3DWTextEntry* value =                                                                       \
+            new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);     \
+        cFE3DWSingleLineText* venue =                                                                  \
+            new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont); \
+        entry->EntryAlignment = kAlignTop | kAlignRight;                                               \
+        entry->setWidget(value);                                                                       \
+        entry->WidgetAlignment = kAlignTop | kAlignLeft;                                               \
+        entry->Spacing = 15.0f;                                                                        \
+        value->EntryAlignment = kAlignTop | kAlignLeft;                                                \
+        value->WidgetAlignment = kAlignTop | kAlignLeft;                                               \
+        value->EntryBox = place;                                                                       \
+        value->setWidget(venue);                                                                       \
+        entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                               \
+        value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                               \
+        venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                               \
+        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(label);                 \
+        if (best.Value <= 0) {                                                                         \
+            widenText(texts[line], "-");                                                               \
+            venue->setAsciiString("---");                                                              \
+        } else {                                                                                       \
+            writeValue;                                                                                \
+            venue->setAsciiString(trackRecord(best.Track).Name);                                       \
+        }                                                                                              \
+        value->setText(texts[line++]);                                                                 \
+        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);                                \
+        static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);                          \
+        static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);                                \
+        static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);                          \
+        venue->setShadow(0);                                                                           \
+        venue->setTextScale(0.8f);                                                                     \
+        menu->addEntry(entry);                                                                         \
+    }
+
 void cFE3DStateRiderProfile::createBestsPage()
 {
     // The text of the lines, one row each.
@@ -2128,461 +1948,32 @@ void cFE3DStateRiderProfile::createBestsPage()
         t4Vector place(80.0f, 0.0f, 0.0f, 0.0f);
         int line = 0;
         cFE3DMenu* menu = new ("f3rdrShortBioMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest1);
-            if (bests.MostFrags.Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostFrags.Value);
-                venue->setAsciiString(trackRecord(bests.MostFrags.Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest2);
-            if (bests.MostWipeouts.Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostWipeouts.Value);
-                venue->setAsciiString(trackRecord(bests.MostWipeouts.Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest3);
-            if (bests.MostTricks.Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricks.Value);
-                venue->setAsciiString(trackRecord(bests.MostTricks.Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest9);
-            if (bests.MostTricksAtLevel[0].Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[0].Value);
-                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[0].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest10);
-            if (bests.MostTricksAtLevel[1].Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[1].Value);
-                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[1].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest11);
-            if (bests.MostTricksAtLevel[2].Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[2].Value);
-                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[2].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest12);
-            if (bests.MostTricksAtLevel[3].Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[3].Value);
-                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[3].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest13);
-            if (bests.MostTricksAtLevel[4].Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[4].Value);
-                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[4].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest14);
-            if (bests.MostTricksAtLevel[5].Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[5].Value);
-                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[5].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest4);
-            if (bests.MostUberTricks.Value <= 0) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.MostUberTricks.Value);
-                venue->setAsciiString(trackRecord(bests.MostUberTricks.Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest5);
-            if (bests.LongestTimes[0].Value <= 0.0f) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[0].Value * 100.0f), gProfileLineTexts[line]);
-                venue->setAsciiString(trackRecord(bests.LongestTimes[0].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest6);
-            if (bests.LongestTimes[1].Value <= 0.0f) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[1].Value * 100.0f), gProfileLineTexts[line]);
-                venue->setAsciiString(trackRecord(bests.LongestTimes[1].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
-        {
-            cFE3DWTextEntry* entry =
-                new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-            cFE3DWTextEntry* value =
-                new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, cAppMan::TheAppMan->MenuFont);
-            cFE3DWSingleLineText* venue =
-                new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, cAppMan::TheAppMan->MenuFont);
-            entry->EntryAlignment = kAlignTop | kAlignRight;
-            entry->setWidget(value);
-            entry->WidgetAlignment = kAlignTop | kAlignLeft;
-            entry->Spacing = 15.0f;
-            value->EntryAlignment = kAlignTop | kAlignLeft;
-            value->WidgetAlignment = kAlignTop | kAlignLeft;
-            value->EntryBox = place;
-            value->setWidget(venue);
-            entry->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            value->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            venue->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest7);
-            if (bests.LongestTimes[2].Value <= 0.0f) {
-                widenText(gProfileLineTexts[line], "-");
-                venue->setAsciiString("---");
-            } else {
-                formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[2].Value * 100.0f), gProfileLineTexts[line]);
-                venue->setAsciiString(trackRecord(bests.LongestTimes[2].Track).Name);
-            }
-            value->setText(gProfileLineTexts[line++]);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(entry->Entry)->setTextScale(0.8f);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setShadow(0);
-            static_cast<cFE3DWSingleLineText*>(value->Entry)->setTextScale(0.8f);
-            venue->setShadow(0);
-            venue->setTextScale(0.8f);
-            menu->addEntry(entry);
-        }
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest1, bests.MostFrags,
+            usprintf(gProfileLineTexts[line], "%d", bests.MostFrags.Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest2, bests.MostWipeouts,
+            usprintf(gProfileLineTexts[line], "%d", bests.MostWipeouts.Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest3, bests.MostTricks,
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricks.Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest9, bests.MostTricksAtLevel[0],
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[0].Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest10, bests.MostTricksAtLevel[1],
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[1].Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest11, bests.MostTricksAtLevel[2],
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[2].Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest12, bests.MostTricksAtLevel[3],
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[3].Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest13, bests.MostTricksAtLevel[4],
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[4].Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest14, bests.MostTricksAtLevel[5],
+            usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[5].Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest4, bests.MostUberTricks,
+            usprintf(gProfileLineTexts[line], "%d", bests.MostUberTricks.Value));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest5, bests.LongestTimes[0],
+            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[0].Value * 100.0f), gProfileLineTexts[line]));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest6, bests.LongestTimes[1],
+            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[1].Value * 100.0f), gProfileLineTexts[line]));
+        ADD_BEST_LINE(menu, place, gProfileLineTexts, line, kFEBest7, bests.LongestTimes[2],
+            formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[2].Value * 100.0f), gProfileLineTexts[line]));
         cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DWSingleLineText* venue =
             new ("f3drdrBstfavvenue", 0) cFE3DWSingleLineText(this, entry, cAppMan::TheAppMan->MenuFont);
@@ -2635,6 +2026,7 @@ void cFE3DStateRiderProfile::createBestsPage()
     group->addToEnd(title);
     group->setActive(1);
 }
+#undef ADD_BEST_LINE
 #endif
 
 INCLUDE_RODATA("fe/fe3dstates_character", D_003AFAC0);
@@ -2810,35 +2202,35 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
     case kProfilePage_Biography:
         setTextByID(HelpText, kFEHelp_RiderBio);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7C;
+        Portrait->Texture = kFEPicture_ProfileBiography;
         PageGroups[kProfilePage_Biography]->setVisible(true);
         PageGroups[kProfilePage_Biography]->setActive(1);
         break;
     case kProfilePage_Status:
         setTextByID(HelpText, kFEHelp_RiderWCStatus);
         Portrait->setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
-        Portrait->Texture = 0x7D;
+        Portrait->Texture = kFEPicture_ProfileStatus;
         PageGroups[kProfilePage_Status]->setVisible(true);
         PageGroups[kProfilePage_Status]->setActive(1);
         break;
     case kProfilePage_Interview:
         setTextByID(HelpText, kFEHelp_RiderInterview);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7F;
+        Portrait->Texture = kFEPicture_ProfileInterview;
         PageGroups[kProfilePage_Interview]->setVisible(true);
         PageGroups[kProfilePage_Interview]->setActive(1);
         break;
     case kProfilePage_Backstory:
         setTextByID(HelpText, kFEHelp_RiderBackstory);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7D;
+        Portrait->Texture = kFEPicture_ProfileStatus;
         PageGroups[kProfilePage_Backstory]->setVisible(true);
         PageGroups[kProfilePage_Backstory]->setActive(1);
         break;
     case kProfilePage_Bests:
         setTextByID(HelpText, kFEHelp_RiderBest);
         Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = 0x7E;
+        Portrait->Texture = kFEPicture_ProfileBests;
         PageGroups[kProfilePage_Bests]->setVisible(true);
         PageGroups[kProfilePage_Bests]->setActive(1);
         break;

@@ -139,7 +139,7 @@ link-order position agree.
 | `tu_0014AAA0` | cLessonMan and its lesson state handlers | none in SSX 3 (no lesson code) | RTTI |
 | `tu_00241BB8` | EA Huffman encoder (0x241BB8-0x243A60, writes "HUFF"), then cLoadModule's cFlakeSpinnerLoad and the eight loading screens | none in SSX 3 (its `main/loadscreens` is a different design) | RTTI; Huffman code is EA library, so its names follow the EA naming rule |
 | `tu_002715C8` | cFE3DState, cFE3DWTextEntry, cFE3DTextIcon | none in SSX 3 (2D front end only) | RTTI; classes in `src/fe/fe3dstate.h` |
-| `tu_0023B520` (now `bx/asyncbigfile`) | cBigFile, was cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
+| `tu_0023B520` (now `bx/asyncbigfile`) | cBigFile (0x8C bytes; constructor 0x23BB70) | SSX 3 `cBigFile` | used by cLessonMan and the loading screens |
 | `tu_0020DA50` | cBXAudio (derives cController) | SSX 3 `cSSXAudio` (`sound/ssxaudio.h`, `ssxAudio.cpp`, `ssxSFX.cpp`) | same base and slot layout (SetMode, SndRand). Member names taken from SSX 3 where the Tricky code does the same job with the same members and constants: the volume controls (`GetCurrSetVolume`, `IncCurrVolume`, ...: 7 controls of 3 floats, not SSX 3's 11 of 4), `PauseAudio`/`ResumeAudio`, `EndWind`, `HandleWind`, `StopAllRiderSounds`, `BeginAllRiderSound`, `BeginRiderSound`, `Surface`, `ReplayMode`, `GetNumViews`, `CameraInRange`, `InCameraView`, `WipeoutSlideEnd`, `SSXAUDIO_Init`/`SSXAUDIO_DeInit`. The bank monitor callbacks are named by their position in `StopAllRiderSounds`. The stream calls it uses are SSX 3's `STREAM_Pause`/`Resume`/`Destroy`/`SetBigFile`/`Queue` |
 | `tu_002933D0` | FE3D title, mode, players, user name, venue, event, difficulty, DVD screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_title.h` |
 | `tu_00276C70` | FE3D character, board, body, hint book, rider profile, trick book screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_character.h` |
@@ -735,7 +735,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_001C7E90` | `src/render/bxshadow` | real | SSX 3 render/bxshadow; cPlayerShadow |
 | `tu_001CAEF8` | `src/visualfx/fxloader` | real | SSX 3 visualfx/fxloader, whose cFXLoader is this cEffectsLoader |
 | `tu_001D50B0` | `src/render/particle` | real | SSX 3 render/particle; tParticleEmitter |
-| `tu_001D9BA8` | `src/render/recordempty` | descriptive | a file without code: only the static initialiser of a header's tOverlayRecord is left |
+| `tu_001D9BA8` | `src/render/recordempty` | descriptive | a file without code: only the static initialiser of a header's tOverlayPicture is left |
 | `tu_001EA408` | `src/visualfx/ps2lensfx` | real | SSX 3 visualfx/ps2lensfx: sampleZBuffer; the class is cPS2LensFXObjNode here |
 | `tu_001F08D0` | `src/render/valuetimeline` | descriptive | cValueTimeline and the class built on it |
 | `tu_001F1520` | `src/render/picturecoords` | descriptive | sets the places of cPictureMan's pictures in their textures |

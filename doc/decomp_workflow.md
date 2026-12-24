@@ -285,7 +285,7 @@ More levers that matched partials here:
   the call's delay slot as retail does.
 - A symbol must start a function: naming a jump target inside another function (`setupPractice` in
   `setupSingle`) makes splat drop the label and the link fails.
-- `LOCALE_getstr` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
+- `LOCALE_getstr` (text lookup) is declared once, in `reallocale.h` (a C function, as in SSX 3), returning `const unsigned short*`
   (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
 - A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`gGameData + 8`) is an inline accessor returning the
   member's address: `gGameData.getOptions()` (`main/gamedata.h`, `return &Options;`). `&gGameData.Options` folds the 8

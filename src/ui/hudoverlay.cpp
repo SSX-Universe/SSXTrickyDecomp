@@ -949,8 +949,8 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         alpha = 1.0f;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetBlendMode(3);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDrawLayer(6);
     if (ShownParts & HUD_MEDAL) {
         int medal = rider->Medal;
@@ -1216,7 +1216,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 }
             }
         }
-        graphics->SetPixelTest(1, 0, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDrawLayer(layer);
         gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         const tHUDEntry& end = *getEntry(HUD_AT_PROGRESS_TOP);
@@ -1231,7 +1231,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             drawPicture(PICTURE_PROGRESS_END, barX + otherEnd.X, barY + otherEnd.Y, otherEnd.Flags, otherEnd.ScaleX,
                 otherEnd.ScaleY);
         }
-        graphics->SetPixelTest(1, 2, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
     }
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         return;
@@ -1382,7 +1382,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 graphics->SetDrawLayer(layer);
                 gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
-                float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
+                float endWidth = static_cast<tOverlayPicture*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->Width +
                     boxHeight * 0.37f;
                 y -= scale * 7.0f;
                 drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
@@ -1427,7 +1427,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth =
-                            static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
+                            static_cast<tOverlayPicture*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->Width +
                             boxHeight * 0.37f;
                         y -= scale * 7.0f;
                         drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,

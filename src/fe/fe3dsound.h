@@ -91,7 +91,8 @@ public:
     virtual void sayLine(int line) {}
     // Descriptive name: says the line of a character.
     virtual void sayCharacterName(signed char rider) {}
-    virtual void func_002714A8(int value) {}
+    // Descriptive name: ends the music when the player has chosen a venue. The argument isn't used.
+    virtual void playVenueChosen(int value) {}
     // Descriptive name: says the line of a venue.
     virtual void sayVenueName(signed char venue) {}
     // Descriptive name: fades the music out over a second.
@@ -107,13 +108,15 @@ public:
     virtual void enableScriptEvents(int on) {}
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech() {}
-    virtual void func_00271460(int value) {}
-    // Descriptive name: the sound of leaving the title screen.
-    virtual void playTitleTransition(int on) {}
-    // Descriptive name: the sound of moving to the character screens.
-    virtual void playCharacterTransition(int on) {}
-    // Descriptive name: the sound of moving to the choice of the venue.
-    virtual void playVenueTransition(int on) {}
+    // Descriptive names: the sounds of a move between the screens, forward or back. Those of the ways back are empty in retail.
+    // The one to the title screen, which has a way back only.
+    virtual void playReturnToTitle(int forward) {}
+    // From the title screen to the choice of the mode.
+    virtual void playTitleTransition(int forward) {}
+    // To the character screens.
+    virtual void playCharacterTransition(int forward) {}
+    // To the choice of the venue.
+    virtual void playVenueTransition(int forward) {}
     // Descriptive name: the sound of moving to the DVD content.
     virtual void playDVDContentTransition() {}
     // Descriptive name: fades out the sound of a move through the front end.
@@ -130,8 +133,8 @@ public:
     virtual void playOptionsMusic() {}
     // Descriptive name: goes to the part of the music for the DVD content.
     virtual void playDVDContentMusic() {}
-    // Fades the song out, with a sound.
-    virtual void func_00271400() {}
+    // Descriptive name: fades the song out, with a sound.
+    virtual void fadeOutWithSound() {}
     // Descriptive name: plays the sound of the panels that close.
     virtual void playPanelCloseSound() {}
     // Descriptive name: plays the sound of the panels that open.
@@ -201,7 +204,7 @@ public:
     virtual ~cFE3DSound();
     virtual void sayLine(int line);
     virtual void sayCharacterName(signed char rider);
-    virtual void func_002714A8(int value);
+    virtual void playVenueChosen(int value);
     virtual void sayVenueName(signed char venue);
     virtual void fadeOutMusic();
     virtual void nextSong();
@@ -210,10 +213,10 @@ public:
     virtual void playSound(int sound);
     virtual void enableScriptEvents(int on);
     virtual void stopSpeech();
-    virtual void func_00271460(int value);
-    virtual void playTitleTransition(int on);
-    virtual void playCharacterTransition(int on);
-    virtual void playVenueTransition(int on);
+    virtual void playReturnToTitle(int forward);
+    virtual void playTitleTransition(int forward);
+    virtual void playCharacterTransition(int forward);
+    virtual void playVenueTransition(int forward);
     virtual void playDVDContentTransition();
     virtual void stopTransitionSound();
     virtual void playTitleMusic();
@@ -222,7 +225,7 @@ public:
     virtual void playEventMusic();
     virtual void playOptionsMusic();
     virtual void playDVDContentMusic();
-    virtual void func_00271400();
+    virtual void fadeOutWithSound();
     virtual void playPanelCloseSound();
     virtual void playPanelOpenSound();
     virtual void startJukebox();
@@ -254,7 +257,7 @@ public:
     virtual int getArcadeSFX();
     virtual void setArcadeSFX(int on);
 
-    /* 0x04 */ int Unknown04; // given to FrontEndLoad
+    /* 0x04 */ int SoundSet; // which of the two sets of the characters' lines is loaded
 };
 
 #endif

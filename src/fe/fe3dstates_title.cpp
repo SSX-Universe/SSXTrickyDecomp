@@ -271,8 +271,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     }
     createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
     Buttons->DrawLayer = 2;
-    cFE3DWEntry* entry;
-    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
+    cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
     entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
     entry = static_cast<cFE3DWEntry*>(getButton(kCommand_PlayVideo));
@@ -327,8 +326,8 @@ void cFE3DStateDVDContent::onCreateScreen()
             icon->setTexture(pictures[i]);
             icon->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
             icon->DrawLayer = 2;
-            float width = getOverlay(pictures[i])->ScaleX;
-            float height = getOverlay(pictures[i])->ScaleY;
+            float width = getOverlayPicture(pictures[i])->Width;
+            float height = getOverlayPicture(pictures[i])->Height;
             t4Vector small(width * 0.5f, height * 0.5f, 0.0f, 0.0f);
             t4Vector big(width, height, 0.0f, 0.0f);
             if (i & 1) {
@@ -416,8 +415,8 @@ void cFE3DStateDVDContent::onCreateScreen()
     addWidgetToEnd(RiderPicture);
     Marker = new ("f3sldrGRPDVD", 0) cFE3DWGroup(this, 0);
     {
-        float width = getOverlay(kFEPicture_DVDArrow)->ScaleX;
-        float height = getOverlay(kFEPicture_DVDArrow)->ScaleY;
+        float width = getOverlayPicture(kFEPicture_DVDArrow)->Width;
+        float height = getOverlayPicture(kFEPicture_DVDArrow)->Height;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
         for (int i = 0; i < 5; i++) {
@@ -438,8 +437,8 @@ void cFE3DStateDVDContent::onCreateScreen()
     Marker->DrawLayer = 3;
     addWidgetToEnd(Marker);
     {
-        float width = getOverlay(kFEPicture_DVDArrow)->ScaleX;
-        float height = getOverlay(kFEPicture_DVDArrow)->ScaleY;
+        float width = getOverlayPicture(kFEPicture_DVDArrow)->Width;
+        float height = getOverlayPicture(kFEPicture_DVDArrow)->Height;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
         JukeboxArrow = new ("f3JukearrwDVD", 0) cFE3DIcon(this, 0);
@@ -454,8 +453,8 @@ void cFE3DStateDVDContent::onCreateScreen()
         addWidgetToEnd(JukeboxArrow);
     }
     {
-        float width = getOverlay(kFEPicture_DVDPlaying)->ScaleX;
-        float height = getOverlay(kFEPicture_DVDPlaying)->ScaleY;
+        float width = getOverlayPicture(kFEPicture_DVDPlaying)->Width;
+        float height = getOverlayPicture(kFEPicture_DVDPlaying)->Height;
         PlayingIcon = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
         PlayingIcon->setTexture(kFEPicture_DVDPlaying);
         PlayingIcon->setSize(width, height, 0.0f, 0.0f);
@@ -603,7 +602,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
     t4Vector position(90.0f, 130.0f, 0.0f, 0.0f);
     int afterHeading = -1; // -1 for the first line
     for (int i = first; i <= last; i++) {
-        const unsigned short* text = LOCALE_getstr(getTextTable(), i);
+        const unsigned short* text = LOCALE_getstr(cAppMan::TheAppMan->TextTable, i);
         cFE3DWSingleLineText* line;
         float scale;
         bool shadow;
@@ -2194,30 +2193,35 @@ void cFE3DStateVenueSel::showHelpText(cFE3DWidget* widget)
         if (gGameData.isCourseOpen(kGameModePracticeFreeride, kVenuePipedream)) {
             copyText(text, LOCALE_getstr(getTextTable(), kFEHelp_PipeDreamUnlocked));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenuePipedream)));
+            copyText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenuePipedream)));
         }
     } else if (track == kVenueUntracked) {
         if (gGameData.isCourseOpen(kGameModePracticeFreeride, kVenueUntracked)) {
             copyText(text, LOCALE_getstr(getTextTable(), kFEHelp_UntrackedUnlocked));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenueUntracked)));
+            copyText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenueUntracked)));
         }
     } else {
         switch (gGameData.Roster.Mode) {
         case kGameModePracticeFreeride:
         case kGameModePracticeTimedRace:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
-                          LOCALE_getstr(getTextTable(), kSTRRaceOrShowoff));
+            formatText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
+                LOCALE_getstr(getTextTable(), kSTRRaceOrShowoff));
             break;
         case kGameModePracticeRace:
         case kGameModeCircuitRace:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
-                          LOCALE_getstr(getTextTable(), kEventRace));
+            formatText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
+                LOCALE_getstr(getTextTable(), kEventRace));
             break;
         case kGameModePracticeShowoff:
         case kGameModeCircuitShowoff:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
-                          LOCALE_getstr(getTextTable(), kEventShowOff));
+            formatText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
+                LOCALE_getstr(getTextTable(), kEventShowOff));
             break;
         case kGameModePracticeKnockdown:
         case kGameModeLesson:
@@ -2284,8 +2288,8 @@ void cFE3DStateUserName::onCreateScreen()
     Letters->setSound(2, kFESound_LetterChosen);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Letters);
-        icon->setSize(getOverlay(kFEPicture_LetterCursor)->ScaleX * 1.1f,
-            getOverlay(kFEPicture_LetterCursor)->ScaleY * 1.1f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_LetterCursor)->Width * 1.1f,
+            getOverlayPicture(kFEPicture_LetterCursor)->Height * 1.1f, 0.0f, 0.0f);
         tARGB colour(0.88f, 0.1f, 0.1f, 0.1f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
         colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
@@ -2317,7 +2321,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon = new ("f3nameback2", 0) cFE3DIcon(this, group);
         icon->setTexture(kFEPicture_NameEdge);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->setSize(getOverlay(kFEPicture_NameEdge)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_NameEdge)->Width, 30.0f, 0.0f, 0.0f);
         icon->setPictureFlags(PICTURE_FROM_RIGHT);
         icon->setPosition(197.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
@@ -2325,7 +2329,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon = new ("f3nameback3", 0) cFE3DIcon(this, group);
         icon->setTexture(kFEPicture_NameEdge);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->setSize(getOverlay(kFEPicture_NameEdge)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_NameEdge)->Width, 30.0f, 0.0f, 0.0f);
         icon->setPictureFlags(PICTURE_MIRRORED);
         icon->setPosition(442.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;

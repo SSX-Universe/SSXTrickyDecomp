@@ -32,9 +32,9 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
     UnfocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
     DisabledColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
     DisabledFocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
-    Pictures[kDialogPicture_BottomLeft] = 0x11;
-    Pictures[kDialogPicture_BottomRight] = 0x12;
-    EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
+    Pictures[kDialogPicture_BottomLeft] = kFEPicture_TopDialogBottomLeft;
+    Pictures[kDialogPicture_BottomRight] = kFEPicture_TopDialogBottomRight;
+    EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     Colour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
 }
@@ -62,18 +62,18 @@ void cFE3DDialog::drawBox()
     if (hasBottomEdge()) {
         height -= EdgeHeight - overlap;
     }
-    drawPictureSized(getOverlay(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
+    drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
     if (EdgeHeight != 0.0f) {
         x = Position.Vector.X + inset;
         y = Position.Vector.Y + EdgeHeight - half;
         width = Size.Vector.X - (inset + inset);
         height = half - overlap;
         if (hasTopEdge()) {
-            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
         }
         if (hasBottomEdge()) {
             y = Position.Vector.Y + Size.Vector.Y - EdgeHeight + overlap;
-            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_Middle]), x, y, width, height, 0);
         }
         graphics->SetDrawLayer(saved + 1);
         gShapeRenderer.setColour(EdgeColour);
@@ -82,18 +82,21 @@ void cFE3DDialog::drawBox()
         if (hasTopEdge()) {
             x = Position.Vector.X;
             y = Position.Vector.Y;
-            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_TopLeft]), x, y, width, height, 0);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_TopLeft]), x, y, width, height, 0);
             x = Position.Vector.X + Size.Vector.X;
             y = Position.Vector.Y;
-            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_TopRight]), x, y, width, height, 8);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_TopRight]), x, y, width, height,
+                PICTURE_FROM_RIGHT);
         }
         if (hasBottomEdge()) {
             x = Position.Vector.X + Size.Vector.X;
             y = Position.Vector.Y + Size.Vector.Y;
-            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_BottomRight]), x, y, width, height, 0xC);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_BottomRight]), x, y, width, height,
+                PICTURE_FROM_BOTTOM | PICTURE_FROM_RIGHT);
             x = Position.Vector.X;
             y = Position.Vector.Y + Size.Vector.Y;
-            drawPictureSized(getOverlay(this, Pictures[kDialogPicture_BottomLeft]), x, y, width, height, 4);
+            drawPictureSized(getOverlayPicture(this, Pictures[kDialogPicture_BottomLeft]), x, y, width, height,
+                PICTURE_FROM_BOTTOM);
         }
         graphics->SetDrawLayer(saved);
     }
@@ -104,15 +107,15 @@ INCLUDE_ASM("fe/fe3ddialog", placeInMiddle__11cFE3DDialogf);
 #ifdef SKIP_ASM
 void cFE3DDialog::placeInMiddle(float height)
 {
-    Pictures[kDialogPicture_TopLeft] = 0x17;
-    Pictures[kDialogPicture_TopRight] = 0x18;
-    Pictures[kDialogPicture_BottomLeft] = 0x15;
-    Pictures[kDialogPicture_BottomRight] = 0x16;
+    Pictures[kDialogPicture_TopLeft] = kFEPicture_DialogTopLeft;
+    Pictures[kDialogPicture_TopRight] = kFEPicture_DialogTopRight;
+    Pictures[kDialogPicture_BottomLeft] = kFEPicture_DialogBottomLeft;
+    Pictures[kDialogPicture_BottomRight] = kFEPicture_DialogBottomRight;
     setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, (480.0f - height) * 0.5f, 0.0f, 1.0f);
-    EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, Pictures[kDialogPicture_BottomLeft]))->ScaleY;
+    EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, Pictures[kDialogPicture_BottomLeft]))->Height;
 }
 #endif
 
@@ -122,14 +125,14 @@ void cFE3DDialog::placeAtTop(float height)
 {
     Pictures[kDialogPicture_TopLeft] = -1;
     Pictures[kDialogPicture_TopRight] = -1;
-    Pictures[kDialogPicture_BottomLeft] = 0x11;
-    Pictures[kDialogPicture_BottomRight] = 0x12;
-    EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
+    Pictures[kDialogPicture_BottomLeft] = kFEPicture_TopDialogBottomLeft;
+    Pictures[kDialogPicture_BottomRight] = kFEPicture_TopDialogBottomRight;
+    EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
     setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
     EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-    EdgeHeight = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
+    EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
 }
 #endif
 

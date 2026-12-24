@@ -225,7 +225,7 @@ void cFE3DCharacter::render(int value)
             graphics->SetShinyBoarder(true);
         }
         graphics->PushDrawState();
-        graphics->SetPixelTest(1, 0, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDepthMask(0);
         t4Vector directions[3];
         t4Matrix view = graphics->GetView();
@@ -243,10 +243,10 @@ void cFE3DCharacter::render(int value)
                       reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
-        graphics->SetBlendMode(1);
+        graphics->SetBlendMode(GM_BLEND_KEEP);
         Boarder->Model.drawFullDetail(0);
         graphics->SetDepthMask(1);
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         Lights.Ambient.A = alpha;
         setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
@@ -256,7 +256,7 @@ void cFE3DCharacter::render(int value)
         graphics->SetDepthMask(0);
         Boarder->Model.drawFullDetail(0);
         graphics->SetDepthMask(1);
-        graphics->SetPixelTest(1, 2, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
         graphics->PopDrawState();
         clearLightMats(&full);
         graphics->SetLightMats(full);

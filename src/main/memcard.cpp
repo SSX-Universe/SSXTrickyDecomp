@@ -22,7 +22,7 @@
 // The locale text with this id.
 static inline const unsigned short* getText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
+    return LOCALE_getstr(cAppMan::TheAppMan->TextTable, id);
 }
 
 bool cMCOverlayManager::mSaveInProgress = false;

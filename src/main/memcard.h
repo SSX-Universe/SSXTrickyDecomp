@@ -88,7 +88,6 @@ public:
 // callbacks and the screen's own events, in retail vtable order, named after their default implementation
 // (func_XXXXXXXX); slots 54 and 55 are SSX 3's SetState and SetAction. Member names are the SSX 3 decomp's where the
 // Tricky function does the same job; Tricky's layout is older and smaller (it has no device table).
-class cUnknownTextTable;
 
 // A memory card device's status (the SSX 3 decomp's sdevice, in Tricky's older layout). Size 0x58.
 struct sdevice {

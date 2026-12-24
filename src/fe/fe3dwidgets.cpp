@@ -59,7 +59,7 @@ void cFE3DIcon::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(Colour);
-    drawPictureSized(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+    drawPictureSized(getOverlayPicture(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, PictureFlags);
     graphics->SetDrawLayer(saved);
 }
@@ -106,18 +106,18 @@ void cFE3DIcon::showNextArrow()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADF48__9cFE3DIcon);
+INCLUDE_ASM("fe/fe3dwidgets", showUpArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
-void cFE3DIcon::func_002ADF48()
+void cFE3DIcon::showUpArrow()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_MIRRORED | PICTURE_ON_SIDE;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADF88__9cFE3DIcon);
+INCLUDE_ASM("fe/fe3dwidgets", showDownArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
-void cFE3DIcon::func_002ADF88()
+void cFE3DIcon::showDownArrow()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_ON_SIDE;
@@ -135,7 +135,7 @@ void cFE3DTiledIcon::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(Colour);
-    drawPictureTiled(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+    drawPictureTiled(getOverlayPicture(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, PictureFlags, TileU, TileV);
     graphics->SetDrawLayer(saved);
 }
@@ -146,8 +146,8 @@ INCLUDE_ASM("fe/fe3dwidgets", setLeftIcon__11cFE3DWEntryii);
 void cFE3DWEntry::setLeftIcon(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Entry);
-    float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
-    float height = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleY;
+    float width = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Width;
+    float height = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Height;
     if (width > 17.0f) {
         width = 17.0f;
     }
@@ -176,8 +176,8 @@ INCLUDE_ASM("fe/fe3dwidgets", setRightIcon__11cFE3DWEntryii);
 void cFE3DWEntry::setRightIcon(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Widget);
-    float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
-    float height = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleY;
+    float width = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Width;
+    float height = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Height;
     if (width > 17.0f) {
         width = 17.0f;
     }
@@ -360,20 +360,20 @@ void cFE3DProgressBar::renderText()
         return;
     }
     gShapeRenderer.setColour(EmptyColour);
-    drawPictureTiled(getOverlay(this, EmptyPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+    drawPictureTiled(getOverlayPicture(this, EmptyPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, flags, EmptyTileU, EmptyTileV);
     if (EndPicture >= 0) {
         if (Direction == kBar_Right) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
                           6.0f, Size.Vector.Y, 0);
         } else if (Direction == kBar_Left) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X, Position.Vector.Y, 6.0f,
-                          Size.Vector.Y, 8);
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y, 6.0f,
+                          Size.Vector.Y, PICTURE_FROM_RIGHT);
         } else if (Direction == kBar_Up) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
-                          6.0f, 4);
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+                          6.0f, PICTURE_FROM_BOTTOM);
         } else if (Direction == kBar_Down) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X, Position.Vector.Y + Size.Vector.Y,
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y + Size.Vector.Y,
                           Size.Vector.X, 6.0f, 0);
         }
     }
@@ -383,29 +383,29 @@ void cFE3DProgressBar::renderText()
         gShapeRenderer.setColour(LimitColour);
         switch (Direction) {
         case kBar_Right:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, part * Size.Vector.X, height, 0,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, part * Size.Vector.X, height, 0,
                           part * FilledTileU, FilledTileV);
             break;
         case kBar_Left:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, -part * Size.Vector.X, height, 0,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, -part * Size.Vector.X, height, 0,
                           part * FilledTileU, FilledTileV);
             break;
         case kBar_Up:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, -part * Size.Vector.Y, 0, FilledTileU,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, -part * Size.Vector.Y, 0, FilledTileU,
                           part * FilledTileV);
             break;
         case kBar_Down:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, part * Size.Vector.Y, 0, FilledTileU,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, part * Size.Vector.Y, 0, FilledTileU,
                           part * FilledTileV);
             break;
         }
         graphics->SetDrawLayer(saved + DrawLayer + 2);
     }
     if (Direction == kBar_Right || Direction == kBar_Left) {
-        drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
+        drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
                       value / range * FilledTileU, FilledTileV);
     } else {
-        drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
+        drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
                       FilledTileU, value / range * FilledTileV);
     }
     if (Focused) {
@@ -964,12 +964,12 @@ void cFE3DWNameEntry::renderText()
             float scale = TextScale * kNameEntryLastCellScale;
             float textY = y + font->MaxCharHeight * (TextScale - kNameEntryLastCellScale) * 0.5f;
             font->textCentred(scale, x, textY,
-                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kHSButtonEnd));
+                          LOCALE_getstr(cAppMan::TheAppMan->TextTable, kHSButtonEnd));
         } else if (text[0] == 'd') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;
-            float iconY = y + height - static_cast<tOverlayRecord*>(getOverlay(this, 0x3B))->ScaleY;
-            drawPictureScaled(getOverlay(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
+            float iconY = y + height - static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_DeleteKey))->Height;
+            drawPictureScaled(getOverlayPicture(this, kFEPicture_DeleteKey), x, iconY, PICTURE_CENTRED_X, 1.0f, 1.0f);
         } else {
             cAppMan::TheAppMan->MenuFont->textCentred(TextScale, x, y, text);
         }
@@ -1014,7 +1014,7 @@ int cFE3DWNameEntry::onInput(const cFE3DInput* message)
                     CurrentCell = 0;
                 }
             } else if (CurrentCell == kNumNameEntryCharacters - 1) {
-                CurrentCell = CurrentCell - column;
+                CurrentCell -= column;
             } else {
                 CurrentCell++;
             }
@@ -1092,7 +1092,7 @@ cFE3DWText::cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     TextLayout.setFont(Font);
     cFE3DWText::setSize(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     setAlign(1);
-    Unknown11C = false;
+    RemeasureWord = false;
 }
 #endif
 
@@ -1176,7 +1176,7 @@ INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__10cFE3DWTexti);
 #ifdef SKIP_ASM
 void cFE3DWText::setUnicodeStringByID(int id)
 {
-    setUnicodeStringPrivate(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id));
+    setUnicodeStringPrivate(LOCALE_getstr(cAppMan::TheAppMan->TextTable, id));
     TextID = id;
     IsUnicode = 1;
 }
@@ -1296,7 +1296,7 @@ INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__20cFE3DWSingleLineTexti);
 #ifdef SKIP_ASM
 void cFE3DWSingleLineText::setUnicodeStringByID(int id)
 {
-    Text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
+    Text = LOCALE_getstr(cAppMan::TheAppMan->TextTable, id);
     TextID = id;
     IsWideText = 1;
 }
@@ -1567,12 +1567,8 @@ INCLUDE_ASM("fe/fe3dwidgets", clearLines__18cFE3DScrollingText);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::clearLines()
 {
-    int i = 0;
-    if (NumLines > 0) {
-        do {
-            Lines[i] = -1;
-            i++;
-        } while (i < NumLines);
+    for (int i = 0; i < NumLines; i++) {
+        Lines[i] = -1;
     }
 }
 #endif
@@ -1616,7 +1612,7 @@ void cFE3DScrollingText::renderText()
     graphics->SetDrawLayer(saved + DrawLayer);
     for (int i = 0; i < NumLines; i++) {
         if (Lines[i] != -1 &&
-            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+            *LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                 Lines[i]) != kBlankLineMark[0]) {
             float alpha = 1.0f;
             if (i == 0) {
@@ -1633,10 +1629,10 @@ void cFE3DScrollingText::renderText()
                 alpha = 1.0f - alpha;
             }
             int heading =
-                *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                *LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                     Lines[i]) == kHeadingMark[0];
             const unsigned short* text =
-                LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Lines[i]);
+                LOCALE_getstr(cAppMan::TheAppMan->TextTable, Lines[i]);
             if (heading) {
                 font = Font;
                 text++;
@@ -1679,9 +1675,9 @@ void cFE3DScrollingText::update()
 {
     if (Visible) {
         if (Direction == kScroll_Up) {
-            Offset = Offset + Speed;
+            Offset += Speed;
         } else {
-            Offset = Offset - Speed;
+            Offset -= Speed;
         }
         float step = Font->MaxCharHeight * TextScale + LineSpacing;
         if (step < EA::Math::fAbs(Offset)) {
@@ -1691,9 +1687,9 @@ void cFE3DScrollingText::update()
                 scrollDown();
             }
             if (Offset > 0.0f) {
-                Offset = Offset - step;
+                Offset -= step;
             } else {
-                Offset = Offset + step;
+                Offset += step;
             }
             addNextLine();
         }
@@ -2074,9 +2070,9 @@ INCLUDE_ASM("fe/fe3dwidgets", setSize__10cFE3DWTextRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwidgets", format__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTextb);
+INCLUDE_ASM("fe/fe3dwidgets", setRemeasureWord__10cFE3DWTextb);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
+INCLUDE_ASM("fe/fe3dwidgets", getRemeasureWord__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", setColour__10cFE3DWTextRC5tARGB);
 

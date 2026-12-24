@@ -68,7 +68,7 @@ void cFE3DGroup::render(int value)
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + DrawLayer);
-        cUnknown270218 matrix;
+        cFE3DMatrix matrix;
         static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
         copyMatrix(&matrix, reinterpret_cast<const t4Matrix*>(value));
         cListFE3DRenderOp op;
@@ -407,10 +407,10 @@ void cFE3DThing::resetActivity()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", getOverlay__FPvi);
+INCLUDE_ASM("ui/uidef", getOverlayPicture__FPvi);
 #ifdef SKIP_ASM
 // Descriptive name: Returns the overlay picture with the index. The first argument is not used.
-void* getOverlay(void* object, int index)
+void* getOverlayPicture(void* object, int index)
 {
     return getPicture(cAppMan::TheAppMan->Pictures, index);
 }

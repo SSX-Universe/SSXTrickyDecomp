@@ -11,11 +11,31 @@
 // Descriptive names, after what each is drawn for: the front end's pictures (cFE3DIcon::Texture). The others stay numbers.
 enum tFrontEndPicture {
     kFEPicture_Plain = -5, // an area of one colour
+    // The two panels of a screen are drawn in halves: an edge, and the area next to it.
+    kFEPicture_TopPanelEdgeLeft = 0x05,
+    kFEPicture_TopPanelEdgeRight = 0x06,
+    kFEPicture_BottomPanelEdgeLeft = 0x07,
+    kFEPicture_BottomPanelEdgeRight = 0x08,
+    kFEPicture_BottomPanelLeft = 0x0B,
+    kFEPicture_BottomPanelRight = 0x0C,
+    kFEPicture_TopPanelLeft = 0x0D,
+    kFEPicture_TopPanelRight = 0x0E,
+    // The edges of a dialog at the top of the screen, and of one in its middle.
+    kFEPicture_TopDialogBottomLeft = 0x11,
+    kFEPicture_TopDialogBottomRight = 0x12,
+    kFEPicture_DialogBottomLeft = 0x15,
+    kFEPicture_DialogBottomRight = 0x16,
+    kFEPicture_DialogTopLeft = 0x17,
+    kFEPicture_DialogTopRight = 0x18,
+    kFEPicture_OptionBarEmpty = 0x19,
+    kFEPicture_OptionBarFilled = 0x1A,
     kFEPicture_RankReached = 0x1B,
     kFEPicture_Rank = 0x1C, // one the rider still has to reach
     kFEPicture_BarFilled = 0x1D,
     kFEPicture_BarEnd = 0x1E,
     kFEPicture_BarEmpty = 0x1F,
+    kFEPicture_TitleEnd = 0x20, // the right end of the bar behind a screen's title
+    kFEPicture_TitleBar = 0x21,
     kFEPicture_ProfileEdge = 0x28,
     kFEPicture_TrickBookFrame = 0x29,
     kFEPicture_LetterCursor = 0x2A,
@@ -29,6 +49,7 @@ enum tFrontEndPicture {
     kFEPicture_MedalBronze = 0x38,
     kFEPicture_MedalSilver = 0x39,
     kFEPicture_MedalGold = 0x3A,
+    kFEPicture_DeleteKey = 0x3B, // of the name entry
     kFEPicture_TrickBookTile = 0x3C,
     kFEPicture_Controller = 0x3D,
     kFEPicture_Circle = 79,
@@ -56,6 +77,13 @@ enum tFrontEndPicture {
     kFEPicture_DVDBrodi = 0x79,
     kFEPicture_DVDMarisol = 0x7A,
     kFEPicture_TrickVideo = 0x7B, // the picture that the trick book's movies are drawn into
+    // These are loaded again for each rider: the pictures of the profile's pages, and those of the trick book in the same places.
+    kFEPicture_ProfileBiography = 0x7C,
+    kFEPicture_ProfileStatus = 0x7D, // the backstory's too
+    kFEPicture_ProfileBests = 0x7E,
+    kFEPicture_ProfileInterview = 0x7F,
+    kFEPicture_FirstTrick = 0x7C,
+    kFEPicture_TrickBookPortrait = 0x86,
 };
 
 // A widget that draws a text that is broken into lines. Size at least 0x159C.
@@ -107,18 +135,19 @@ public:
         Colour = value;
         TextLayout.TextColour = tARGB(Colour);
     }
-    int func_002B4DE8() { return Unknown11C; }
-    void func_002B4DE0(bool value) { Unknown11C = value; }
+    // Descriptive names: whether format measures a word again that goes to a new line (wrapText).
+    int getRemeasureWord() { return RemeasureWord; }
+    void setRemeasureWord(bool value) { RemeasureWord = value; }
     virtual void format()
     {
         TextLayout.setRect(Position.Vector.X, Position.Vector.Y, Size.Vector.X, Size.Vector.Y);
-        TextLayout.wrapText(Unknown11C);
+        TextLayout.wrapText(RemeasureWord);
     }
     virtual void setSize(const t4Vector& value)
     {
         Size = value;
         TextLayout.setRect(Position.Vector.X, Position.Vector.Y, Size.Vector.X, Size.Vector.Y);
-        TextLayout.wrapText(Unknown11C);
+        TextLayout.wrapText(RemeasureWord);
     }
     virtual void moveBy(const t4Vector& value)
     {
@@ -141,7 +170,7 @@ public:
     // Descriptive name: Whether the text has a shadow.
     /* 0x114 */ int Shadow;
     /* 0x118 */ int Alignment;
-    /* 0x11C */ bool Unknown11C;
+    /* 0x11C */ bool RemeasureWord;
     /* 0x120 */ int IsUnicode;
     /* 0x124 */ int TextID;
     /* 0x128 */ int Unknown128;
@@ -292,8 +321,9 @@ public:
     // Descriptive names: makes the icon an arrow that says there is an entry before or after this one.
     void showPreviousArrow();
     void showNextArrow();
-    void func_002ADF48();
-    void func_002ADF88();
+    // Descriptive names: the same for arrows up and down. It is the arrow to the left, turned.
+    void showUpArrow();
+    void showDownArrow();
     // Descriptive name: Stores the number of the picture that render draws.
     void setTexture(int value) { Texture = value; }
     // Descriptive name: sets the flags that the picture is drawn with.

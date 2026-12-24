@@ -879,19 +879,19 @@ INCLUDE_ASM("util/bxps2memcard", GetStatus__11cPS2MemCardiPUs);
 void cPS2MemCard::GetStatus(int device, unsigned short* text)
 {
     if (!Devices[device].Formatted) {
-        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVUnFormatted));
+        copyText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVUnFormatted));
         return;
     }
     switch (Devices[device].Result) {
     case sceMcResNoFormat:
-        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVUnFormatted));
+        copyText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVUnFormatted));
         break;
     case 0: {
         int space = GetFreeSpace(device);
         if (space < 0) {
             space = 0;
         }
-        formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMemFree), space);
+        formatText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kMemFree), space);
         break;
     }
     default:
@@ -1270,17 +1270,17 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
     if (State >= kMC_StartGetDir && State <= kMC_NextFile) {
         widenText(buffer, "");
     } else if (!IsAvailable()) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
+        copyText(buffer, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty));
     } else if (!IsFormatted()) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVUnAvailable));
+        copyText(buffer, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVUnAvailable));
     } else if (Files[slot].Broken) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVBrokenData));
+        copyText(buffer, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVBrokenData));
     } else if (Files[slot].Bad) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVBrokenData));
+        copyText(buffer, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVBrokenData));
     } else if (Files[slot].Disabled) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVNoFreeSpace));
+        copyText(buffer, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVNoFreeSpace));
     } else if (!HasFileName(slot)) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
+        copyText(buffer, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty));
     } else {
         widenText(buffer, Files[slot].Title);
     }
@@ -1343,7 +1343,7 @@ void cPS2MemCard::GetDeviceName(int device, unsigned short* name, int size)
 {
     if (device < 2) {
         if (device >= 0) {
-            copyText(name, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVMemDeviceTitle));
+            copyText(name, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVMemDeviceTitle));
         }
     }
 }
