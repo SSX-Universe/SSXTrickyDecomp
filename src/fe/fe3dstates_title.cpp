@@ -7,6 +7,7 @@
 #include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
 #include "fe/fe3dstates_title.h"
+#include "video/videoplayer.h"
 #endif
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dmenu.h"

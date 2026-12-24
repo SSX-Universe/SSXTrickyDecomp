@@ -251,7 +251,6 @@ snd/cmn/sstcrtap
 snd/mix/sfft16
 snd/mix/smixlowp
 intersect/spheretreebufcache
-sound/icepick/icepick_init
 intersect/rider_init
 snd/mix/sfrsf
 realcore/codec/cmn/huffdecode
@@ -346,3 +345,16 @@ snd/mix/supxaf
 snd/ps2/dtsencoder
 snd/ps2/smemcpy
 snd/mix/sflpf
+fe/fe3dscene
+sound/musicsys
+bx/asyncbigfile
+fe/fe3dstates_character
+fe/fe3dstates_title
+fe/fe3dstates_options
+main/courseresolve_common
+util/bxps2memcard
+fe/fe3danim
+fe/fe3dstatevideo
+intersect/intersect
+sound/ssxSpeech
+sound/streamsys

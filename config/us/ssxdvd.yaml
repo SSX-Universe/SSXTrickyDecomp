@@ -842,6 +842,7 @@ segments:
       - [0x2a1340, .rodata, sound/soundsys]
       - [0x2a1388, .rodata, sound/speechsys]
       - [0x2a1560, .rodata, sound/streamsys]
+      - [0x2a1668, .rodata, sound/icepick/icepick_init]
       - [0x2a1888, .rodata, sound/icepick/worldsound]
       - [0x2a1950, .rodata, sound/icepick/worldtrigger]
       - [0x2a1a00, .rodata, sound/icepick/worldtriggermanager]

@@ -436,51 +436,7 @@ struct tPS2CourseData {
     /* 0x6C */ tPS2ModelDMA* Models;
 };
 
-class cCourseResolve_Common {
-public:
-    cCourseResolve_Common();
-    virtual ~cCourseResolve_Common();
-    virtual void InitCopy_(); // slot 1
-    virtual void Init_(); // slot 2
-    virtual void InitCopy2_(); // slot 3
-    virtual int ResolveData_(tPS2TGroupData* data, tResolveFile* file); // slot 4
-    virtual int ResolveGrouplessData_(tResolveFile* file); // slot 5
-    virtual int ResolveTGroupHeader(tPS2TGroupData* data, tResolveFile* file); // slot 6
-    virtual int ResolveTGroups(tPS2TGroupData* data); // slot 7
-    virtual int ResolveTGroup(tPS2TGroup* group); // slot 8
-    virtual int ResolveINode(int base, tPS2INode* node); // slot 9
-    virtual int ResolveDataHeader(tResolveFile* file); // slot 10
-    virtual int ResolveInstances(int count, cAIUnknownRefItem* instances); // slot 11
-    virtual int ResolveModelPointers(int count, int* pointers, int offset); // slot 12
-    virtual int ResolveModels(int count, tPS2ModelDMA* models); // slot 13
-    virtual int ResolveModel(tPS2ModelDMA* model); // slot 14
-    virtual int ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies); // slot 15
-    virtual int ResolveMesh(tPS2Mesh* mesh); // slot 16
-    virtual int ResolveMeshContext(tPS2MeshContext* context); // slot 17
-    virtual int ResolveMaterialBlocks(int count, int* blocks); // slot 18
-    virtual int ResolveAnimation(tPS2Animation* animation); // slot 19
-    virtual int ResolveChannel(tPS2Channel* channel); // slot 20
-    virtual int ResolveParticleInstances(int count, tAIUnknownRef70* instances); // slot 21
-    virtual int ResolveParticleModelPointers(int count, int* pointers, int offset); // slot 22
-    virtual int ResolveParticleModels(int count, tPS2ParticleModel* models); // slot 23
-    virtual int ResolveParticleModel(tPS2ParticleModel* model); // slot 24
-    virtual int ResolveParticleModelHierarchies(int count, tPS2ParticleHierarchy* hierarchies); // slot 25
-    virtual int ResolveParticleMesh(tPS2ParticleMesh* mesh); // slot 26
-    virtual int ResolveSplines(int count, tAIUnknownRef28* splines, tAIUnknownRef80* segments); // slot 27
-    virtual int ResolveSplineSegments(int count, tAIUnknownRef28* splines, tAIUnknownRef80* segments); // slot 28
-    virtual int ResolveCameraPointers(int count, int* pointers, int offset); // slot 29
-    virtual int ResolveCameras(int count, tPS2Camera* cameras); // slot 30
-    virtual int ResolveCamera(tPS2Camera* camera); // slot 31
-    virtual int ResolveMaterials(int count, tPS2Material* materials); // slot 32
-    virtual int ResolveMaterial(tPS2Material* material); // slot 33
-    virtual int ResolveHashTable(tAIUnknownRefHashBlock* hash); // slot 34
-
-    // Descriptive name: Returns the model with the index, 0 if there is none.
-    void* getModel(int index);
-
-    /* 0x00 */ cAIUnknownRefMan RefMan; // the tables the data is resolved with
-    // vtable pointer at 0x10
-};
+#include "main/courseresolve_common.h"
 
 class cCourseResolve_PS2 : public cCourseResolve_Common {
 public:
@@ -507,5 +463,8 @@ int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int fl
 // The debug output of the resolver: compiled out in retail, the call keeps its arguments in the frame.
 void ResolveDebugPrint(const char* format, ...);
 void func_00256100(const char* format, ...);
+
+// Descriptive name: Returns the particle model with the index, 0 if there is none.
+tPS2ParticleModel* getParticleModel(cAIUnknownRefMan* man, int index);
 
 #endif /* MAIN_COURSERESOLVE_PS2_H */

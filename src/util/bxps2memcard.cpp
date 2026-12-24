@@ -1,11 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "bx/appman.h"
 #endif
 #include "util/bxps2memcard.h"
 #include "realmem.h"
 #include "libmc.h"
-#include "bx/appman.h"
 #include "main/loadmodules.h"
 #include "main/textids.h"
 #include "ui/overlayman_callees.h"
@@ -31,8 +31,8 @@ struct tMemCardIconSys {
 };
 // Descriptive name: SSX 3 (descriptive): gMemCardIconSys at 0x005376F8.
 extern tMemCardIconSys gMemCardIconSys;
-// Descriptive name: SSX 3 (descriptive): kMemCardIconFiles at 0x004459F0.
-extern char* kMemCardIconFiles[3]; // the icon file names: list, copy and delete
+// Descriptive name: SSX 3 (descriptive): kMemCardIconFiles at 0x004459F0. The icon file names: list, copy and delete.
+char* kMemCardIconFiles[3] = { "ssx1.ico", "ssx1.ico", "ssx1.ico" };
 // Descriptive name: SSX 3 (descriptive): kMemCardIconBgColour at 0x00445A00.
 extern int kMemCardIconBgColour[4][4]; // the icon's background colours
 // Descriptive name: SSX 3 (descriptive): kMemCardIconLightDir at 0x00445A40.
@@ -43,7 +43,12 @@ extern float kMemCardIconLightColour[3][4]; // light colours
 extern float kMemCardIconAmbient[4]; // ambient light
 
 // Descriptive name: SSX 3 (descriptive): kSaveFileSizes at 0x00487450.
-extern const int kSaveFileSizes[]; // the icon files' sizes
+// Static like the name below it: retail has both at the very end of the file's .rodata, where the compiler puts such constants.
+#ifdef SKIP_ASM
+static const int kSaveFileSizes[4] = { 0x1F788, 0, 0, 0 }; // the icon files' sizes
+// Descriptive name: the file with the save's title and icons.
+static const char kIconSysName[] = "icon.sys";
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", __11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -246,9 +251,6 @@ void cPS2MemCard::ClearCardChanged()
 }
 #endif
 
-// The icon file names: list, copy and delete.
-char* kMemCardIconFiles[3] = { "ssx1.ico", "ssx1.ico", "ssx1.ico" };
-
 INCLUDE_RODATA("util/bxps2memcard", D_003A42A0);
 
 INCLUDE_ASM("util/bxps2memcard", CreateFileSlot__11cPS2MemCardPCc);
@@ -422,7 +424,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 37: {
         char* path = IconPath;
-        sprintf(path, "%s/%s", FilePath, "icon.sys");
+        sprintf(path, "%s/%s", FilePath, kIconSysName);
         int result = func_002F1428(Device, 0, path, 0x203);
         gLastMcSyncResult = result;
         FileHandle = -1;
@@ -613,7 +615,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 58: {
         char* path = IconPath;
-        sprintf(path, "/%s/%s", FileName, "icon.sys");
+        sprintf(path, "/%s/%s", FileName, kIconSysName);
         int result = func_002F2180(Device, 0, path);
         gLastMcSyncResult = result;
         if (result < 0) {
@@ -632,7 +634,7 @@ void cPS2MemCard::SetState(int state)
     case 7:
         for (FileSlot = 0; FileSlot < MaxFiles; FileSlot++) {
             if (HasFileName(FileSlot)) {
-                sprintf(IconPath, "/%s/%s", Files[FileSlot].Name, "icon.sys");
+                sprintf(IconPath, "/%s/%s", Files[FileSlot].Name, kIconSysName);
                 SetState(8);
                 break;
             }
@@ -1142,7 +1144,7 @@ void cPS2MemCard::Update()
     case 16:
         while (++FileSlot < MaxFiles) {
             if (HasFileName(FileSlot)) {
-                sprintf(IconPath, "/%s/%s", Files[FileSlot].Name, "icon.sys");
+                sprintf(IconPath, "/%s/%s", Files[FileSlot].Name, kIconSysName);
                 SetState(8);
                 return;
             }
@@ -1541,10 +1543,12 @@ INCLUDE_ASM("util/bxps2memcard", __tf8cMemCard);
 
 INCLUDE_RODATA("util/bxps2memcard", _vt$8cMemCard);
 
-// The icon files' sizes.
+#ifndef SKIP_ASM
+// For the asm functions; the C++ has it at the top, static.
 extern const int kSaveFileSizes[4] = {
     0x1F788, 0, 0, 0,
 };
+#endif
 
 INCLUDE_RODATA("util/bxps2memcard", D_003A49F0);
 

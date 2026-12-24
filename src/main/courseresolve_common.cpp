@@ -1,13 +1,13 @@
 // Descriptive file name (the real one isn't known).
 #ifdef SKIP_ASM
-#pragma implementation "airefman.h"
+#pragma implementation "courseresolve_common.h"
 #endif
 
 #include "common.h"
 #include "ai/airefman.h"
 #include "main/courseresolve_ps2.h"
+#include "util/courseresolve.h"
 #include "math/matrix.h"
-#include "render/fogman.h"
 
 INCLUDE_ASM("main/courseresolve_common", __21cCourseResolve_Common);
 #ifdef SKIP_ASM
@@ -69,20 +69,20 @@ void* cCourseResolve_Common::getModel(int index)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getParticleModel__FP11cCourseDatai);
+INCLUDE_ASM("main/courseresolve_common", getParticleModel__FP16cAIUnknownRefMani);
 #ifdef SKIP_ASM
-tPS2ParticleModel* getParticleModel(cCourseData* data, int index)
+tPS2ParticleModel* getParticleModel(cAIUnknownRefMan* man, int index)
 {
     if (index >= 4000) {
         return 0;
     }
-    if (!data->Resolver.RefMan.Header) {
+    if (!man->Header) {
         return 0;
     }
-    if (!data->Resolver.RefMan.Header->Unknown70) {
+    if (!man->Header->Unknown70) {
         return 0;
     }
-    return static_cast<tPS2ParticleModel*>(data->Resolver.RefMan.Header->Unknown70[index]);
+    return static_cast<tPS2ParticleModel*>(man->Header->Unknown70[index]);
 }
 #endif
 
@@ -595,7 +595,7 @@ int cCourseResolve_Common::ResolveParticleInstances(int count, tAIUnknownRef70* 
     ResolveDebugPrint("### RESOLVING PARTICLE INSTANCES");
     for (int i = 0; i < count; i++) {
         instances->ParticleModel =
-            getParticleModel(reinterpret_cast<cCourseData*>(&RefMan), instances->ParticleModelIndex);
+            getParticleModel(&RefMan, instances->ParticleModelIndex);
         instances->Unknown64 = 0;
         instances++;
     }
@@ -1526,81 +1526,81 @@ void ResolveDebugPrint(const char*, ...)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", setHeader__16cAIUnknownRefManP19cAIUnknownRefHeader);
+INCLUDE_ASM("main/courseresolve_common", setHeader__21cCourseResolve_CommonP19cAIUnknownRefHeader);
 
-INCLUDE_ASM("main/courseresolve_common", setTable__16cAIUnknownRefManP16cPatchGroupTable);
+INCLUDE_ASM("main/courseresolve_common", setTable__21cCourseResolve_CommonP16cPatchGroupTable);
 
-INCLUDE_ASM("main/courseresolve_common", getTextureFlip__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getTextureFlip__21cCourseResolve_Commoni);
 
-INCLUDE_ASM("main/courseresolve_common", getTextureFlips__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getTextureFlips__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", setTextureFlips__16cAIUnknownRefManPPv);
+INCLUDE_ASM("main/courseresolve_common", setTextureFlips__21cCourseResolve_CommonPPv);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterialBlock__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getMaterialBlock__21cCourseResolve_Commoni);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterialBlocks__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getMaterialBlocks__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", setMaterialBlocks__16cAIUnknownRefManPPv);
+INCLUDE_ASM("main/courseresolve_common", setMaterialBlocks__21cCourseResolve_CommonPPv);
 
-INCLUDE_ASM("main/courseresolve_common", getNumCameras__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumCameras__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getCameraData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getCameraData__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumSplineSegments__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumSplineSegments__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getSplineSegments__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getSplineSegments__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumSplines__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumSplines__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getSplines__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getSplines__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumMaterialBlocks__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumMaterialBlocks__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getTextureFlipData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getTextureFlipData__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterialBlockData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getMaterialBlockData__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumMaterials__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumMaterials__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterials__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getMaterials__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", func_00255448__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255448__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", func_00255458__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255458__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getLights__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getLights__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumParticleInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumParticleInstances__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getParticleInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getParticleInstances__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumParticleModels__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumParticleModels__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getParticleModelData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getParticleModelData__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumInstances__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getInstances__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumModels__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumModels__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getModelData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getModelData__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumPatches__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumPatches__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getPatches__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getPatches__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getNumPlayerStarts__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumPlayerStarts__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getPlayerStarts__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getPlayerStarts__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getGroups__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getGroups__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getEntries__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getEntries__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getHeader__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getHeader__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", getTable__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getTable__21cCourseResolve_Common);
 
 INCLUDE_RODATA("main/courseresolve_common", _vt$21cCourseResolve_Common);
 
