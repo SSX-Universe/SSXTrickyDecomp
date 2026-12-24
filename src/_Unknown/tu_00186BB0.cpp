@@ -1,6 +1,7 @@
 #include "common.h"
 #include "math/eamath.h"
 #ifdef SKIP_ASM
+#include "bx/core/logprint.h"
 // The order of the headers is the one that retail's .rodata shows.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
@@ -31,7 +32,6 @@
 // Descriptive name: The caption of the debug menu's second line.
 extern char gDebugMenuCaption[]; // the caption of the debug menu's second line
 
-void bxLogPrint(char* format, ...);
 void divideScreen(cGame* game);
 
 extern const tCFMEnumTag DisplayFormatNames[];
@@ -513,6 +513,9 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", _$_15cResolutionMenu);
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf18cBezierOptionsMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", _$_18cBezierOptionsMenu);
+
+// The copy of the inline function in bx/core/logprint.h.
+INCLUDE_ASM("_Unknown/tu_00186BB0", bxLogPrint__FPce);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

@@ -27,7 +27,6 @@ _Unknown/tu_0022E4E0
 _Unknown/tu_002714C0
 _Unknown/unk_00106DC0
 _Unknown/unk_001790B0
-bx/core/logprint
 sound/ps2soundman
 realcore/file/cmn/stream
 snd/cmn/smidi

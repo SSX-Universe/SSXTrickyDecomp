@@ -196,7 +196,6 @@ segments:
       - [0x871f0, cpp, _Unknown/tu_00186268]
       - [0x874a0, cpp, _Unknown/tu_001864F8]
       - [0x87bb0, cpp, _Unknown/tu_00186BB0]
-      - [0x89990, cpp, bx/core/logprint]
       - [0x899b8, cpp, util/menu]
       - [0x8f850, cpp, replay/replay]
       - [0x967b0, cpp, _Unknown/tu_00196128]
