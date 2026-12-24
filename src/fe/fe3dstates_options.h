@@ -45,12 +45,17 @@ struct tFE3DStateOptionsEntry {
     /* 0x8 */ cFE3DWGroup* Group;
 };
 
-void func_00262608(tFE3DUnknown70* manager);
-void func_00262670(tFE3DUnknown70* manager);
-void func_002626B0(tFE3DUnknown70* manager);
-void func_002626F0(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the options and starts their music.
+void enterOptions(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the controller options.
+void sayControllerOptionsLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the credits.
+void sayCreditsLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the game options.
+void sayGameOptionsLine(tFE3DUnknown70* manager);
 void func_00262770(tFE3DUnknown70* manager);
-void func_002627B0(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the sound options.
+void saySoundOptionsLine(tFE3DUnknown70* manager);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
 // Descriptive name: The help text of each page of the options.

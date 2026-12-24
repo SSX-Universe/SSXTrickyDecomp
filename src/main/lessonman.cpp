@@ -42,9 +42,12 @@ static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
 #include "ai/ai.h"
 
-extern char D_0031DF38[];
-extern char D_0031DF58[];
-extern char D_0031DF70[];
+// Descriptive name: the path of a lesson's recorded input.
+extern char kLessonInputFormat[];
+// Descriptive name: the path of a rider's lesson archive.
+extern char kLessonArchiveFormat[];
+// Descriptive name: the path of a page of a rider's trick book.
+extern char kTrickBookTextureFormat[];
 // The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
 // Descriptive name: The scale of the chosen text of the trick menu, which goes up and down.
 extern float gLessonTextScale;
@@ -92,7 +95,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     int texture = 0;
     char path[0x100];
     for (int page = 0; page < 6; page++) {
-        sprintf(path, D_0031DF70, rider->Prefix, page, ".ssh");
+        sprintf(path, kTrickBookTextureFormat, rider->Prefix, page, ".ssh");
         void* file = REAL__loadfileadr_(path, 0x10);
         for (int i = 0; i < 5; i++) {
             char name[0x10];
@@ -102,7 +105,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
         }
         REAL__MEM_free(file);
     }
-    sprintf(path, D_0031DF58, rider->Prefix);
+    sprintf(path, kLessonArchiveFormat, rider->Prefix);
     UnknownA8 = 0;
     UnknownA8 = new ("inputbig", 0) cUnknown23BB70;
     UnknownA8->open(path, 0);
@@ -528,15 +531,15 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014C2A8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", markTrickDone__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014C2A8()
+void cLessonMan::markTrickDone()
 {
     Unknown64 = 1;
 }
 #endif
 
-void cLessonMan::func_0014C2B8()
+void cLessonMan::onWrongTrick()
 {
 }
 
@@ -848,9 +851,9 @@ void cLessonMan::func_0014D928(int)
 {
 }
 
-INCLUDE_ASM("main/lessonman", func_0014D930__10cLessonMan);
+INCLUDE_ASM("main/lessonman", onFinishLine__10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014D930()
+void cLessonMan::onFinishLine()
 {
     if (!Unknown54) {
         Unknown54 = 1;
@@ -969,7 +972,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__19cLessonStartHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonStartHandler::OnUpdate(cLessonMan& man)
 {
-    if (!cAppMan::TheAppMan->Game->getView(0)->Camera->func_00175E50()) {
+    if (!cAppMan::TheAppMan->Game->getView(0)->Camera->isScriptPlaying()) {
         man.setNextState(kLessonStateWait);
     }
 }
@@ -1062,7 +1065,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
         } else if (pressed & 0x800) {
             if (man.Selected == 0) {
                 char path[0x100];
-                sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
+                sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePreview);
             } else if (man.Selected == 1) {
@@ -1097,7 +1100,7 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(1);
     cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-    sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
+    sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
@@ -1181,7 +1184,7 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(2);
-    sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
+    sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(10, -1);
@@ -1426,7 +1429,7 @@ INCLUDE_ASM("main/lessonman", drawPictureScaled__FPvffiff);
 
 INCLUDE_ASM("main/lessonman", setColour__9c2DRenderRC5tARGB);
 
-INCLUDE_ASM("main/lessonman", func_0014EF00__10cLessonMan);
+INCLUDE_ASM("main/lessonman", isOnLastPage__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014EF10__10cLessonMan);
 
@@ -1436,9 +1439,9 @@ INCLUDE_ASM("main/lessonman", isPreviewing__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014EF38__10cLessonMan);
 
-INCLUDE_ASM("main/lessonman", func_0014EF60__10cLessonMan);
+INCLUDE_ASM("main/lessonman", getSelectedTrick__10cLessonMan);
 
-INCLUDE_ASM("main/lessonman", func_0014EF68__10cLessonMan);
+INCLUDE_ASM("main/lessonman", isTrickDone__10cLessonMan);
 
 INCLUDE_RODATA("main/lessonman", D_0036E560);
 
@@ -1523,9 +1526,9 @@ INCLUDE_ASM("main/lessonman", OnLoseState__18cLoadLessonHandlerR3cAI);
 INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-char D_0031DF38[] = "|data\\tutorial\\%s%02d.inp";
-char D_0031DF58[] = "data/tutorial/%s.big";
-char D_0031DF70[] = "data/textures/tb_%s%d%s";
+char kLessonInputFormat[] = "|data\\tutorial\\%s%02d.inp";
+char kLessonArchiveFormat[] = "data/tutorial/%s.big";
+char kTrickBookTextureFormat[] = "data/textures/tb_%s%d%s";
 tPadPicture kPadPictures[14] = {
     { 29.0f, 9.0f, 127, 512 },
     { 192.0f, 9.0f, 129, 1024 },
@@ -1555,4 +1558,4 @@ INCLUDE_ASM("main/lessonman", func_0014F570);
 
 INCLUDE_ASM("main/lessonman", __tf15cLessonManState);
 
-INCLUDE_ASM("main/lessonman", func_0014F5F0__9c2DRenderffff);
+INCLUDE_ASM("main/lessonman", setColour__9c2DRenderffff);

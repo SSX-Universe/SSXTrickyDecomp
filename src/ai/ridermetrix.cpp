@@ -1692,9 +1692,9 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
     if (cAppMan::TheAppMan->Game->LessonMan) {
         if (isSameTrick(trick,
                           &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Unknown4E8)->Name)) {
-            cAppMan::TheAppMan->Game->LessonMan->func_0014C2A8();
+            cAppMan::TheAppMan->Game->LessonMan->markTrickDone();
         } else {
-            cAppMan::TheAppMan->Game->LessonMan->func_0014C2B8();
+            cAppMan::TheAppMan->Game->LessonMan->onWrongTrick();
         }
         return;
     }

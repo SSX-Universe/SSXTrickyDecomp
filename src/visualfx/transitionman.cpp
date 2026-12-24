@@ -116,7 +116,7 @@ void cTransitionMan::renderFade()
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetBlendMode(Unknown78);
         graphics->SetTexture(-1, 0);
-        gShapeRenderer.func_0018DF60(Alpha, Colour);
+        gShapeRenderer.setColour(Alpha, Colour);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->PopDrawState();
         graphics->PopView();

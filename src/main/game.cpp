@@ -13,6 +13,7 @@
 #include "sound/bankmanager.h"
 #include "main/lessonman.h"
 #include "render/ps2graphicsman.h"
+#include "video/videomodule.h"
 #include "visualfx/transitionman.h"
 #include "main/loadmodules.h"
 #include "ai/player.h"
@@ -54,18 +55,6 @@ extern int kMergeBuckets[1];
 
 void loadTrickDefs();
 void unloadTrickDefs();
-
-class cVideoLoadModule : public cLoadModule {
-public:
-    virtual ~cVideoLoadModule() {}
-    virtual void unknownSlot1() {}
-    virtual int unknownSlot2() { return 1; }
-    virtual int unknownSlot3() { return 1; }
-    // Descriptive name: what the loading screen does as it is first shown.
-    virtual void onShow() {}
-    virtual void unknownSlot5() {}
-    virtual void unknownSlot6() {}
-};
 
 // The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
 class cParticleMan : public cBxObjNode {
@@ -471,7 +460,7 @@ void cGame::createViews()
         } else if (i == 1) {
             Views[1].Camera->setView(gGameData.Options.Settings.Cameras[1]);
         }
-        func_001782A8(CamControl, Views[i].Camera);
+        addPlayerCamera(CamControl, Views[i].Camera);
         if (i < AI->getNumPlayers()) {
             int lowest = 4;
             cBoarder* rider;

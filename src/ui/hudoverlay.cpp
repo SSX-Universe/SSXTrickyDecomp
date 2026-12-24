@@ -774,7 +774,7 @@ void cHUDOverlay::updateOverlay()
             }
             rider->Unknown07C = rateslide(rider->Unknown07C, boarder->BoostPowerBar, 0.3f * (1.0f / 60.0f));
             rider->Unknown080 = rateslide(rider->Unknown080, score.getCurTrickPower(), 0.3f * (1.0f / 60.0f));
-            if (gGameData.getRoster()->getMode() == 6 && cAppMan::TheAppMan->Game->LessonMan->func_0014EF00()) {
+            if (gGameData.getRoster()->getMode() == 6 && cAppMan::TheAppMan->Game->LessonMan->isOnLastPage()) {
                 rider->Unknown07C = boarder->BoostPowerBar;
                 if (boarder->UberStateSec >= 20.0f) {
                     for (int j = 0; j < 14; j++) {
@@ -1447,7 +1447,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         }
     }
     if (Unknown104 & 0x800000) {
-        if (!boarder->func_0011D998() && boarder->FinishTime < 0) {
+        if (!boarder->hasFinishedWaiting() && boarder->FinishTime < 0) {
             float time = cAppMan::TheAppMan->Game->AI->Unknown08;
             if (time < 11.0f && time > 1.0f) {
                 const tHUDEntry& entry = *getEntry(40);

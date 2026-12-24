@@ -44,10 +44,14 @@ bool cEventPath::isForkInPath(float l, float h)
 
 INCLUDE_ASM("path/eventpath", _GLOBAL_$I$populateDataWithDefaults__10cEventPath);
 #ifdef SKIP_ASM
-static const t3Vector D_003CDFA8 = t3Vector(1.0f, 0.0f, 1.0f);
-static const t3Vector D_003CDF98 = t3Vector(0.5f, 0.0f, 0.5f);
-static const t3Vector D_003CDF88 = t3Vector(0.0f, 0.0f, 1.0f);
-static const t3Vector D_003CDF78 = t3Vector(0.0f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector EventPathMagenta = t3Vector(1.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector EventPathPurple = t3Vector(0.5f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector EventPathBlue = t3Vector(0.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector EventPathDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/eventpath", getBaseDistanceLeft__C10cEventPath);

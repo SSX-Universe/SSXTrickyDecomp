@@ -13,10 +13,11 @@ public:
     // Retail has copies of the next five in the files that call them: GCC doesn't inline a function that ends in a call, so it
     // writes that one out, and the one it calls too.
     // Descriptive name: sets the colour things are drawn with.
-    void setColour(const tARGB& colour) { func_0014F5F0(colour.A, colour.R, colour.G, colour.B); }
+    void setColour(const tARGB& colour) { setColour(colour.A, colour.R, colour.G, colour.B); }
     // Descriptive name: sets the colour from red, green and blue.
     void setColour(const tRGB& colour) { setColour(colour.R, colour.G, colour.B); }
-    void func_0018DF60(float alpha, tRGB colour) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
+    // Descriptive name: sets the colour and its alpha.
+    void setColour(float alpha, tRGB colour) { setColour(alpha, colour.R, colour.G, colour.B); }
     // Descriptive name: sets the colour, with an alpha of 1.
     void setColour(float r, float g, float b)
     {
@@ -25,15 +26,10 @@ public:
         Colour.G = g;
         Colour.B = b;
     }
-    void func_0014F5F0(float a, float r, float g, float b)
-    {
-        Colour.A = a;
-        Colour.R = r;
-        Colour.G = g;
-        Colour.B = b;
-    }
+    // Descriptive name: sets the colour from its four parts.
     // Descriptive name: sets the colour from its channels. Retail stores a 0.0f channel from a float register
     // (drawSaving__12cSaveOverlay); a plain assignment of 0.0f stores $zero.
+    // Descriptive name: sets the colour from its four parts.
     void setColour(float a, float r, float g, float b)
     {
         Colour.A = a;
@@ -65,7 +61,7 @@ public:
     void drawRotRect(float x, float y, float w, float h, float top, float left, float right, float bottom);
     void drawRotRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
                      const tVec4F& bottomLeft, const tVec4F& bottomRight, float top, float left, float right, float bottom);
-    void func_0018DF38(const tRect& rect) { drawRect(rect.X, rect.Y, rect.W, rect.H); }
+    void drawRect(const tRect& rect) { drawRect(rect.X, rect.Y, rect.W, rect.H); }
 
     /* 0x00 */ tARGB Colour; // descriptive name
     /* 0x10 */ float Depth; // descriptive name: the z of everything it draws

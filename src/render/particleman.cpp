@@ -1,11 +1,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-#include "bx/appman.h"
-#include "fe/fe3dscene.h"
+#include "fe/fe3dscenelist.h"
 #include "ai/boarder.h"
 #include "render/particleman.h"
-#include "object/railmannode.h"
+#include "bx/appman.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
 #include "string.h"

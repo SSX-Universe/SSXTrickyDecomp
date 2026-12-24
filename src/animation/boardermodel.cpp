@@ -353,9 +353,9 @@ tDmaTag* func_00204810(tDmaTag* tag, float scale)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_002049B0__FP7tDmaTagfi);
+INCLUDE_ASM("animation/boardermodel", scaleTrackVertices__FP7tDmaTagfi);
 #ifdef SKIP_ASM
-tDmaTag* func_002049B0(tDmaTag* tag, float scale, int count)
+tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count)
 {
     unsigned long value;
     int size;
@@ -567,7 +567,7 @@ void tMdfMaterial::scaleTracks(int unused, int count, float scale)
     if (Flags & 0x100) {
         for (int i = 0; i < NumTracks; i++) {
             for (int j = 0; j < Tracks[i].NumKeys; j++) {
-                func_002049B0(reinterpret_cast<tDmaTag*>(Tracks[i].Keys[j].Packet), scale, count);
+                scaleTrackVertices(reinterpret_cast<tDmaTag*>(Tracks[i].Keys[j].Packet), scale, count);
             }
         }
     }
@@ -1115,9 +1115,9 @@ void resetBoards(cBoarderModel* model)
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00207198__13cBoarderModelP8t4Matrixf);
+INCLUDE_ASM("animation/boardermodel", setupParts__13cBoarderModelP8t4Matrixf);
 #ifdef SKIP_ASM
-// Descriptive names: what func_00207198 sets in a skeleton and in a part. They take the array's elements by reference;
+// Descriptive names: what setupParts sets in a skeleton and in a part. They take the array's elements by reference;
 // retail's order of the addresses shows it, and it differs from that of getSkeleton and &array[i].
 static inline void setChild(cBoarderSkeleton& skeleton, int id)
 {
@@ -1142,7 +1142,7 @@ static inline void setPose(cBoarderModelPart* part, cBoarderSkeleton& skeleton, 
 
 // Gives each of the models' parts its skeleton and matrices, sets the matrices its joints start with, and turns the ones
 // at Unknown4C70 round: all 50 the first time, later only the board's.
-void cBoarderModel::func_00207198(t4Matrix* matrices, float value)
+void cBoarderModel::setupParts(t4Matrix* matrices, float value)
 {
     BoneMatrices = matrices;
     for (int i = 0; i < 17; i++) {
@@ -1295,9 +1295,9 @@ void cBoarderModel::renderShadow(cPlayerShadow* shadow, const tARGB& colour, con
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", func_00208010__13cBoarderModeli);
+INCLUDE_ASM("animation/boardermodel", drawFullDetail__13cBoarderModeli);
 #ifdef SKIP_ASM
-void cBoarderModel::func_00208010(int index)
+void cBoarderModel::drawFullDetail(int index)
 {
     if (index == 0) {
         int partOffsets[32];

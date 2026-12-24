@@ -10,7 +10,7 @@
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 
-const char* D_003BB94C = "cd:"; // the disc prefix
+const char* hostroot = "cd:"; // the disc prefix
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
@@ -20,7 +20,7 @@ int FILESYS_init(int handles, int names, int ops)
 {
     if (gFileDevice.maxfileops == 0) {
         return FILESYS_initadr(handles, names, ops,
-                               D_003BB958("File Sys", FILESYS_overhead(handles, names, ops), 0x10));
+                               gFileAlloc("File Sys", FILESYS_overhead(handles, names, ops), 0x10));
     }
     return 0;
 }
@@ -411,13 +411,13 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
     big->fop->handle = big->handle = fop->handle;
     FILESYS_completeop(op);
     if (!BIG_typeofheader(big->header)) {
-        D_003BB95C(big->header);
+        gFileFree(big->header);
     }
     size = BIG_sizeofheader(big->header);
     if (size > big->headersize) {
-        D_003BB95C(big->header);
+        gFileFree(big->header);
         big->headersize = size;
-        big->header = D_003BB958("bigfile buf", size, mb_default);
+        big->header = gFileAlloc("bigfile buf", size, mb_default);
         op = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
         FILESYS_callbackop(op, iFILE_addbigreadcallback);
     } else {
@@ -467,10 +467,10 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
         }
         big = big->next;
     }
-    big = static_cast<FILEBIG_def*>(D_003BB958(name, sizeof(FILEBIG_def), memFlags));
+    big = static_cast<FILEBIG_def*>(gFileAlloc(name, sizeof(FILEBIG_def), memFlags));
     big->fop = fop;
     big->headersize = 0x800;
-    big->header = D_003BB958("bigfile buf", 0x800, mb_default);
+    big->header = gFileAlloc("bigfile buf", 0x800, mb_default);
     FILESYS_callbackop(FILESYS_open(name, 1, priority, big), iFILE_addbigopencallback);
     return fop->op.id;
 }
@@ -522,8 +522,8 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     } else {
         gFileDevice.bigfilelist = gFileDevice.bigfilelist->next;
     }
-    D_003BB95C(big->header);
-    D_003BB95C(big);
+    gFileFree(big->header);
+    gFileFree(big);
     FILESYS_callbackop(FILESYS_close(handle, priority, fop), iFILE_delbigclosecallback);
     return fop->op.id;
 }
@@ -563,7 +563,7 @@ void FILESYS_setcurrentpath(const char* path)
 {
     int length = func_002FD260(REAL_filedevice);
 
-    if (func_002FD478(path, D_003BB94C, 3) == 0) {
+    if (func_002FD478(path, hostroot, 3) == 0) {
         if ((availablefilesystems & 3) == 2) {
             return;
         }
@@ -919,8 +919,8 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBC78);
 // Sets the file library's allocator and its free.
 void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block))
 {
-    D_003BB958 = allocate;
-    D_003BB95C = release;
+    gFileAlloc = allocate;
+    gFileFree = release;
 }
 #endif
 
@@ -934,6 +934,6 @@ char currentdirectory[0x100] = { 0 };
 #include "realmemlib.h"
 
 int opcount = 1; // the next operation's count, 1 to 0xFFFFF
-void* (*D_003BB958)(const char* name, int size, int flags) = REAL__MEM_alloc; // the file library's allocator
-int (*D_003BB95C)(void* block) = REAL__MEM_free;                              // and its free
+void* (*gFileAlloc)(const char* name, int size, int flags) = REAL__MEM_alloc; // the file library's allocator
+int (*gFileFree)(void* block) = REAL__MEM_free;                              // and its free
 #endif

@@ -10,9 +10,6 @@
 #include "math/vector.h"
 #include "render/graphicsman.h"
 
-extern t3Vector D_003D0DA0;
-extern t3Vector D_003D0DB0;
-extern t3Vector D_003D0DC0;
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", __12cSnowFallMani);

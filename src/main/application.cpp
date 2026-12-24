@@ -9,7 +9,7 @@
 #include "main/memcard.h"
 #include "sound/bxaudio.h"
 #include "animation/bdrload.h"
-#include "camera/camera.h"
+#include "camera/camanimation.h"
 #include "render/lightmangeneric.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"

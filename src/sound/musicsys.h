@@ -40,7 +40,8 @@ public:
     void Resume();
     // Descriptive name: sends an event to the music path of the stream.
     void sendEvent(int value);
-    void func_00224470(int value);
+    // Descriptive name: sends an event with priority 1 to the stream's tracks.
+    void sendUrgentEvent(int value);
     void SetControl(int arg);
     void SetLatency(int latency);
     // Descriptive name: Works out the song's volume from its own, path and control levels and sets it on the stream
@@ -49,7 +50,8 @@ public:
     int IsLoopBankBusy(cBankManager* banks);
     // Descriptive name: the node of the music path that is playing.
     int getPlayingNode();
-    int func_002246A8(int a, int b);
+    // Descriptive name: picks where in the bank a phrase starts.
+    int pickPhraseOffset(int a, int b);
     void ApplyDelay(cMusicSys* sys); // copies the song's delay settings into the system's play options
 
     /* 0x000 */ int mHandle;
@@ -87,12 +89,18 @@ public:
     // Unnamed members that forward to the current song.
     // Descriptive name: Pauses the song that is playing.
     void MUSIC_Pause();
-    void func_00225A90();
-    void func_00225AC8();
-    void func_00225B10();
-    void func_00225B58();
-    void func_00225BA0();
-    void func_00225BE8();
+    // Descriptive name: goes to the title screen's part of the music.
+    void playTitleMusic();
+    // Descriptive name: goes to the part of the music for the choice of the mode.
+    void playModeSelectMusic();
+    // Descriptive name: goes to the part of the music for the character screens.
+    void playCharacterMusic();
+    // Descriptive name: goes to the part of the music for the event and venue screens.
+    void playEventMusic();
+    // Descriptive name: goes to the options' part of the music.
+    void playOptionsMusic();
+    // Descriptive name: goes to the part of the music for the DVD content.
+    void playDVDContentMusic();
     // Descriptive name: Fades the song out over four seconds.
     void fadeOutSong();
     // Descriptive name: Remembers the rider and starts the beat monitor, unless it's running already.
@@ -114,7 +122,8 @@ public:
     void MUSIC_FadeOut(float seconds);
     // Descriptive name: Sends an event to the song that is playing.
     void MUSIC_Event(int value);
-    void func_00225380(int value);
+    // Descriptive name: sends an event with priority 1 to the song.
+    void sendUrgentEvent(int value);
     // Descriptive name: Counts the songs set in PlayedSongMask.
     int getNumActiveSongs();
     // Descriptive name: Goes back to the active song before this one.

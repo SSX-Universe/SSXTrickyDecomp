@@ -10,6 +10,10 @@ link. Other compilers put these into the name, and the reader is told something 
     linkage   a function defined with C linkage and declared without it, or the other way round. A definition in a .cpp has C
               linkage where the file includes a header that declares the function so
     key       a class named with `struct`, or a struct with `class`
+    twice     a variable with two definitions in one .cpp, or in two files. GCC 2.95 takes `int x;` before `int x = 0;`, standard C++
+              doesn't. In a .c that is legal, and a const variable of a .cpp belongs to that file alone
+    builds    a variable with one definition for each build: two in different branches of an #if. One definition that serves both, with
+              an extern above it, is better
 Something nobody defines in C++ (its code is still assembly, or the definition is in a library) is compared with its other
 declarations; the one in a header counts as the right one.
 
@@ -28,12 +32,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KNOWN = "doc/evidence/declarations_known.tsv"
-KINDS = ("return", "type", "linkage", "key")
+KINDS = ("return", "type", "linkage", "key", "twice", "builds")
 
 NOISE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', re.M)
 DIRECTIVE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)
 IF0 = re.compile(r"^[ \t]*#[ \t]*if[ \t]+0\b.*?^[ \t]*#[ \t]*(?:endif|else)\b[^\n]*", re.S | re.M)
+CONDITION = re.compile(r"[ \t]*#[ \t]*(ifdef|ifndef|if|elif|else|endif)\b(.*)")
 TOKEN = re.compile(r"[A-Za-z_]\w*|\d[\w.]*|::|\.\.\.|\[\]|\S")
 WORD = re.compile(r"[A-Za-z_]\w*\Z")
 ATTRIBUTE = re.compile(r"\b(?:__attribute__|__asm__|asm)\s*\(")
@@ -58,6 +63,31 @@ def clean(text):
     text = re.sub(r'extern\s+"C"', "extern __C__", text)
     text = NOISE.sub(blank, text)
     return DIRECTIVE.sub(lambda m: "\n" * m.group().count("\n"), text)
+
+
+def conditions(text):
+    """For each line, the names of the #if's around it, each with whether it must be defined."""
+    text = NOISE.sub(blank, text)
+    out, stack = [], []
+    for row in text.split("\n"):
+        m = CONDITION.match(row)
+        if m:
+            word, rest = m.group(1), m.group(2).strip()
+            if word in ("ifdef", "ifndef", "if"):
+                n = re.fullmatch(r"(!?)\s*defined\s*\(?\s*(\w+)\s*\)?", rest)
+                name = rest if word != "if" else n.group(2) if n else rest
+                stack.append((name, word == "ifdef" or word == "if" and not (n and n.group(1))))
+            elif stack and word in ("else", "elif"):
+                stack.append((stack[-1][0], not stack.pop()[1]))
+            elif stack and word == "endif":
+                stack.pop()
+        out.append(dict(stack))
+    return out
+
+
+def together(a, b):
+    """Whether two places can be compiled in one build."""
+    return all(b.get(name, wanted) == wanted for name, wanted in a.items())
 
 
 def closing(text, at, pair="{}"):
@@ -99,7 +129,7 @@ def statements(text, start=0, end=None, c=False):
                 at = close
             elif words[:1] == ["namespace"]:
                 at = close  # its members have other names; nothing in them is declared twice
-            elif "=" in head or (words and any(w in KEYS for w in words) and "(" not in head):
+            elif "=" in head and not re.search(r"\boperator\b", head) or (words and any(w in KEYS for w in words) and "(" not in head):
                 # An initialiser, or a class with perhaps a variable behind it.
                 semi = text.find(";", close, end)
                 semi = end if semi < 0 else semi
@@ -202,6 +232,7 @@ class Entry:
     def __init__(self, name, file, line, defined, spelled, c, shown):
         self.name, self.file, self.line, self.defined = name, file, line, defined
         self.type, self.c, self.shown = spelled, c, shown
+        self.when, self.external = {}, True
 
     def place(self):
         return "%s:%d" % (self.file, self.line)
@@ -238,13 +269,14 @@ def declarator(head):
 
 def scan(root):
     """All free functions, variables and class keys of a tree."""
-    types, texts, includes = Types(), {}, {}
+    types, texts, includes, when = Types(), {}, {}, {}
     for top in ("include", "src"):
         for path in sorted((root / top).rglob("*")):
             if path.suffix in (".h", ".c", ".cpp", ".inc"):
                 name = path.relative_to(root).as_posix()
                 raw = path.read_text(encoding="utf-8", errors="replace")
                 texts[name] = clean(raw)
+                when[name] = conditions(raw)
                 includes[name] = [(m.group(1), path.parent.relative_to(root).as_posix()) for m in INCLUDE.finditer(raw)]
     found = {}
     for name, text in texts.items():
@@ -308,8 +340,14 @@ def scan(root):
                     dims = "".join(part[cut:]).replace("[]", "[?]")
                     dims = re.sub(r"\[[^\]]*[A-Za-z_][^\]]*\]", "[?]", dims)
                     spelled = types.spell(lead + part[:cut - 1])
-                    variables[part[cut - 1]].append(Entry(part[cut - 1], name, line(offset), defined, (spelled, dims), c_linkage,
-                                                          " ".join(t for t in lead + part[:cut - 1] if t not in STORAGE) + dims))
+                    entry = Entry(part[cut - 1], name, line(offset), defined, (spelled, dims), c_linkage,
+                                  " ".join(t for t in lead + part[:cut - 1] if t not in STORAGE) + dims)
+                    entry.when = when[name][entry.line - 1]
+                    # In C++ a const variable without extern belongs to its file alone.
+                    whole = lead + part[:cut - 1]
+                    stars = [i for i, t in enumerate(whole) if t in "*&"]
+                    entry.external = "extern" in tokens or name.endswith(".c") or "const" not in whole[stars[-1] if stars else 0:]
+                    variables[entry.name].append(entry)
         if not name.endswith(".c"):
             for m in CLASS_KEY.finditer(text):
                 uses[m.group(2)].append((m.group(1), name, line(m.start())))
@@ -381,6 +419,16 @@ def findings(root):
             if not same_type(e.type, right.type):
                 out.append(("type", name, e.file, e.line, "`%s`, %s `%s` in %s" %
                             (e.shown, "defined" if right.defined else "declared", right.shown, right.place()) + home(entries, right)))
+        real = [e for e in entries if e.defined and e.external]
+        for i, e in enumerate(real):
+            earlier = [o for o in real[:i] if o.file != e.file or not e.file.endswith(".c")]
+            both = [o for o in earlier if together(e.when, o.when)]
+            if both:
+                out.append(("twice", name, e.file, e.line, "defined already in %s: keep one definition, with extern at the other" %
+                            both[0].place()))
+            elif earlier:
+                out.append(("builds", name, e.file, e.line, "defined for the other build in %s: one definition can serve both" %
+                            earlier[0].place()))
     for name, kinds in sorted(keys.items()):
         if len(kinds) == 1:
             kind = next(iter(kinds))
@@ -438,11 +486,14 @@ GOOD = {
                    "char* narrow(char* out, const unsigned short* in, int n) { return out; }\nint gCount = 3;\n"
                    "float kTable[4][3] = { { 1 }, };\nvoid pick(int x) { }\nint pick(float x) { return 0; }\ncThing* gThing;\n"
                    "void each(void (*f)(int n, char* s), int m) { }\nstatic void local() { }\n"
-                   "tPair operator+(const tPair& a, const tPair& b) return r { }\nchar kText[] = \"int gCount;\";\n",
-    "src/lib.c": "int LIB_read(void* p, int n) { return n; }\n",
+                   "tPair operator+(const tPair& a, const tPair& b) return r { }\nchar kText[] = \"int gCount;\";\n"
+                 "tPair& operator+=(tPair& a, int b) { return a; }\nvoid behind()\n{\n    int inner;\n    inner = 0;\n}\n"
+                 "const int kSize = 3;\nconst char* gText = 0;\nvoid behind2()\n{\n    int inner;\n    float hash;\n}\n",
+    "src/lib.c": "int gState;\nint LIB_read(void* p, int n) { return n; }\nint gState = 1;\n",
     "include/clib.h": 'extern "C" {\nvoid LIB_write(int);\n}\nextern "C" int LIB_open(char*);\n',
     "src/clib.cpp": '#include "clib.h"\nvoid LIB_write(int n)\n{\n}\nint LIB_open(char* name)\n{\n    return 0;\n}\n',
-    "src/other.cpp": "static int local() { return 0; }\nextern char kText[];\ntPair operator+(const tPair&, const tPair&);\n",
+    "src/other.cpp": "static int local() { return 0; }\nstatic int gCount2;\nconst int kSize = 4;\nconst int* const kFirst = 0;\n"
+                     "extern int gLater;\nint gLater = 2;\nconst int* const kFirst2 = 0;\nextern char kText[];\ntPair operator+(const tPair&, const tPair&);\n",
 }
 WRONG = [
     ("return", "hash", "int hash(const char* t);"),
@@ -457,6 +508,14 @@ WRONG = [
     ("linkage", "LIB_read", "int LIB_read(void*, int);"),
     ("linkage", "hash", 'extern "C" u32 hash(const char* t);'),
     ("linkage", "LIB_write", "void LIB_write(int);"),
+    ("return", "behind", "int behind();"),
+    ("twice", "gNew", "int gNew;\nint gNew = 0;"),
+    ("twice", "gNew", "#ifdef SKIP_ASM\nint gNew;\n#endif\nint gNew = 0;"),
+    ("twice", "gNew", "#ifdef SKIP_ASM\nint gNew;\n#endif\n#if defined(SKIP_ASM)\nint gNew = 0;\n#endif"),
+    ("twice", "gCount", "int gCount;"),
+    ("twice", "gText", "const char* gText;"),
+    ("builds", "gNew", "#ifdef SKIP_ASM\nint gNew;\n#endif\n#ifndef SKIP_ASM\nint gNew = 0;\n#endif"),
+    ("builds", "gNew", "#ifndef SKIP_ASM\nint gNew[2];\n#else\nint gNew[2] = { 0 };\n#endif"),
     ("key", "cThing", "struct cThing;"),
     ("key", "tPair", "void use(class tPair* p);"),
 ]
@@ -478,7 +537,8 @@ def selftest():
         for kind, name, text in WRONG:
             extra.write_text(text + "\n")
             got = [f[:3] for f in findings(root)]
-            if got != [(kind, name, "src/extra.cpp")]:
+            # Of two definitions the later file's is reported.
+            if got not in ([(kind, name, "src/extra.cpp")], [(kind, name, "src/own.cpp")] if kind == "twice" else None):
                 failed += 1
                 print("SELFTEST: %r gives %s, not one finding of kind %s for %s" % (text, got, kind, name))
     print("self-test: %d wrong declarations planted, %d failure(s)" % (len(WRONG), failed))

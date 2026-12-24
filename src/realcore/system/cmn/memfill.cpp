@@ -86,7 +86,7 @@ INCLUDE_ASM("realcore/system/cmn/memfill", func_002CC958);
 #ifdef SKIP_ASM
 void* func_002CC958(int size)
 {
-    return REAL__MEM_alloc(D_003BB98C, size, mb_default);
+    return REAL__MEM_alloc(gDefaultBlockName, size, mb_default);
 }
 #endif
 

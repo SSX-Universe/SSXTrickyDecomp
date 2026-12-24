@@ -118,14 +118,15 @@ int BIG_locateentry(void* header, const char* name, int index, int* offset, int*
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateoffset);
 #ifdef SKIP_ASM
-int D_003BB960 = 0; // takes the sizes the calls below have no use for
+// Descriptive name: takes the sizes that the callers of BIG_locateentry have no use for.
+int gUnusedEntrySize = 0;
 
 int BIG_locateoffset(const void* data, const char* name)
 {
     int offset = 0;
 
     if (name != 0) {
-        BIG_locateentry(const_cast<void*>(data), name, 0, &offset, &D_003BB960);
+        BIG_locateentry(const_cast<void*>(data), name, 0, &offset, &gUnusedEntrySize);
     }
     return offset;
 }
@@ -138,7 +139,7 @@ void* BIG_pointer(const void* data, int index)
 {
     int offset;
 
-    if (BIG_locateentry(const_cast<void*>(data), 0, index, &offset, &D_003BB960) != 0) {
+    if (BIG_locateentry(const_cast<void*>(data), 0, index, &offset, &gUnusedEntrySize) != 0) {
         return static_cast<char*>(const_cast<void*>(data)) + offset;
     }
     return 0;
@@ -169,7 +170,7 @@ void* BIG_locatez(const void* data, const char* name)
     char* entry = 0;
 
     if (name != 0) {
-        BIG_locateentryz(data, name, 0, &offset, &D_003BB960);
+        BIG_locateentryz(data, name, 0, &offset, &gUnusedEntrySize);
         entry = static_cast<char*>(const_cast<void*>(data)) + offset;
         if (offset == 0) {
             entry = 0;

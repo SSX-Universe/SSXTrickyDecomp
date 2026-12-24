@@ -58,9 +58,9 @@ void* getFirstRecord(void** file, int kind); // the data of the kind's first rec
 // Descriptive name: the record after this one of the same kind in a camera file.
 void* getNextRecord(void** file, void* data, int kind); // the data after it
 
-// The camera data files cCamControl loads (the three globals D_00336688/90/98 each hold a loaded file).
-extern void* D_00336688;
-extern void* D_00336690;
-extern void* D_00336698;
+// The camera data files cCamControl loads (the three globals below each hold a loaded file).
+extern void* gpTrackCameraFile;
+extern void* gpCommonCameraFile;
+extern void* gpCameraScriptsFile;
 
 #endif /* CAMERA_CAMFILE_H */

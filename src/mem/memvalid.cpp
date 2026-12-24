@@ -138,7 +138,7 @@ int func_002CDF08(int classID)
     int valid;
 
     if (mem->mutex) {
-        func_002CF4D0(mem->mutex);
+        takeThreadLock(mem->mutex);
     }
     MEMBLOCK* block = mem->bottomblock;
     do {
@@ -154,7 +154,7 @@ int func_002CDF08(int classID)
         valid = func_002CDE70(&mem->freehead);
     }
     if (mem->mutex) {
-        func_002CF550(mem->mutex);
+        releaseThreadLock(mem->mutex);
     }
     return valid;
 }
