@@ -23,7 +23,7 @@ public:
     {
     }
     virtual ~CDeci2CopydataCommDriver();
-    virtual void unknownSlot1(int value);
+    virtual void unknownSlot1();
     virtual bool unknownSlot2(const void* data, int size);
     virtual void unknownSlot5(int value);
     virtual bool unknownSlot6();

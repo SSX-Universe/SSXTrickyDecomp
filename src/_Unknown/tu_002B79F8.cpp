@@ -38,12 +38,13 @@ int cUnknown2B7A08::isOpen()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", open__14cUnknown2B7A08i);
+INCLUDE_ASM("_Unknown/tu_002B79F8", open__14cUnknown2B7A08);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::open(int value)
+// 98.5%, see doc/problematic_functions.md
+int cUnknown2B7A08::open()
 {
     Driver.unknownSlot11(func_002B7BE0, this, func_002B7BE8, this, func_002B7BF0, this);
-    Driver.unknownSlot1(value);
+    Driver.unknownSlot1();
     Open = 1;
     return 1;
 }

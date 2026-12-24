@@ -54,10 +54,10 @@ template <class T> inline T* uncached(T* address)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot1__24CDeci2CopydataCommDriveri);
+INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot1__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 // Opens the link.
-void CDeci2CopydataCommDriver::unknownSlot1(int)
+void CDeci2CopydataCommDriver::unknownSlot1()
 {
     memset(&gDeci2State, 0, sizeof(gDeci2State));
     gDeci2State.Unknown0C = uncached(gDeci2SendBuffer);

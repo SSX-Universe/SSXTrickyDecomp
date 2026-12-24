@@ -51,8 +51,7 @@ public:
     {
     }
     virtual ~CCommDriver() {}
-    // Opens the link. No driver in the game uses the value.
-    virtual void unknownSlot1(int value);
+    virtual void unknownSlot1();
     virtual bool unknownSlot2(const void* data, int size) = 0;
     virtual int unknownSlot3(int* data, int size);
     virtual void unknownSlot4(int* value, int size);
