@@ -24,23 +24,17 @@ public:
     // Descriptive name: called when a write failed; the replay overlay frees its buffers.
     virtual void callbackWriteFailed();
     virtual void callbackReadStart();
-    // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType() { return 13; }
+    virtual int getStateType() { return kScreen_MemoryCard; }
     int func_00293220() { return Unknown480; }
     virtual int callbackReadUpdate(int remaining);
     virtual int callbackReadEnd();
     // Descriptive name: called when the player has chosen a memory card slot.
     virtual void onDeviceSelected();
     virtual void SetState(int state);
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
-    // Descriptive name: Called when the state is popped; deletes the widgets.
     virtual void onDestroyScreen();
-    // Descriptive name: Called every frame on the top state by the stack's update.
     virtual void onUpdate();
-    // Descriptive name: Called when the player goes back from a widget.
     virtual void onBack(cFE3DWidget* widget);
-    // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
     int func_00290FC8();
     // Descriptive name: hides the box that showDialog shows.
@@ -85,7 +79,6 @@ public:
     virtual void SetAction(int action);
     // Descriptive name: puts the text for an empty file in every line of the list.
     void clearFileList();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
     // Descriptive name: draws the warning not to remove the card while it is in use.
     virtual void drawCardWarning() {}

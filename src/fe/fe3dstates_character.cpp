@@ -51,7 +51,7 @@ cFE3DState* cFE3DStateCharacterSelect::createNextState()
     cFE3DState* next;
     if (cAppMan::TheAppMan->FE3D->Mode == kFEMode_WorldCircuit) {
         next = new ("f3stcharmod", 0) cFE3DStateUserName;
-        static_cast<cFE3DStateUserName*>(next)->Unknown6C = 1;
+        static_cast<cFE3DStateUserName*>(next)->AcceptFollows = 1;
     } else {
         next = new ("f3stcharaccpt", 0) cFE3DStateCharacterAccept;
     }
@@ -81,13 +81,13 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSele
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
     createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2, kCommand_Select | kCommand_Previous | kCommand_Options);
-    Menu->setSound(1, 0);
-    Menu->setSound(0, 3);
-    Menu->setSound(6, 3);
-    Menu->setSound(2, 1);
-    Menu->setSound(3, 2);
-    Menu->setSound(4, 1);
-    Menu->setSound(5, 1);
+    Menu->setSound(kMenuSound_Move, 0);
+    Menu->setSound(kMenuSound_Refused, 3);
+    Menu->setSound(kMenuSound_CircleRefused, 3);
+    Menu->setSound(kMenuSound_Select, 1);
+    Menu->setSound(kMenuSound_Back, 2);
+    Menu->setSound(kMenuSound_Circle, 1);
+    Menu->setSound(kMenuSound_Square, 1);
     cFE3DMenu* menu = Menu;
     menu->setWrap(1);
     for (int i = 0; i < 12; i++) {
@@ -156,7 +156,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         status->getSize(&size);
         status->setPosition(250.0f, 75.0f - height - size.Vector.Y - 5.0f, 0.0f, 1.0f);
     }
-    status->setVisible(0);
+    status->setVisible(false);
     status->setDrawLayer(3);
     group->addToEnd(status);
     UnknownEC = status;
@@ -166,7 +166,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     UnknownE8->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(UnknownE8->Entry)->setTextScale(0.8f);
     static_cast<cFE3DWSingleLineText*>(UnknownE8->Entry)->setShadow(1);
-    UnknownE8->setVisible(0);
+    UnknownE8->setVisible(false);
     UnknownE8->EntryAlignment = kAlignRight;
     UnknownE8->setPosition(250.0f - width - 6.0f, 75.0f, 0.0f, 1.0f);
     UnknownE8->setDrawLayer(3);
@@ -179,7 +179,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         icon->setSize(width, height, 0.0f, 0.0f);
         icon->setTexture(0x1C);
         icon->setPictureFlags(0x60);
-        icon->setVisible(0);
+        icon->setVisible(false);
         icon->setDrawLayer(4);
         group->addToEnd(icon);
         UnknownF0[i] = icon;
@@ -191,7 +191,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     Unknown118->setSize(3.0f, getOverlay(0x1B)->ScaleY + 9.0f, 0.0f, 0.0f);
     Unknown118->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     Unknown118->setPictureFlags(0x60);
-    Unknown118->setVisible(0);
+    Unknown118->setVisible(false);
     Unknown118->setDrawLayer(3);
     group->addToEnd(Unknown118);
     Unknown11C = new ("f3boadType", 0) cFE3DWSingleLineText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
@@ -230,7 +230,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     } else {
         camera->func_0026B760(entry->ID);
     }
-    if (other->getStateType() == 6 && other->UserNum < UserNum) {
+    if (other->getStateType() == kScreen_CharacterModify && other->UserNum < UserNum) {
         for (int i = 0; i < 12; i++) {
             scene->Characters[i]->takeLooks(UserNum);
         }
@@ -322,10 +322,10 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
             UnknownF0[i]->Texture = 0x1C;
         }
         Unknown118->setPosition(right, Unknown118->Position.Vector.Y, 0.0f, 1.0f);
-        Unknown120->setVisible(1);
+        Unknown120->setVisible(true);
         setText(HelpText, "");
     } else {
-        Unknown120->setVisible(0);
+        Unknown120->setVisible(false);
         int i;
         for (i = 0; i < 12; i++) {
             if (kFrontEndRiderOrder[i] == character) {
@@ -364,27 +364,27 @@ void cFE3DStateCharacterSelect::onUpdate()
     if (Unknown120->Visible) {
         if (SwapCountdown == 0) {
             if (UnknownEC->Visible) {
-                UnknownEC->setVisible(0);
-                UnknownE8->setVisible(0);
+                UnknownEC->setVisible(false);
+                UnknownE8->setVisible(false);
                 for (int i = 0; i < 10; i++) {
-                    UnknownF0[i]->setVisible(0);
-                    Unknown118->setVisible(0);
+                    UnknownF0[i]->setVisible(false);
+                    Unknown118->setVisible(false);
                 }
                 for (int i = 0; i < 4; i++) {
-                    StatBars[i]->Parent->setVisible(1);
-                    StatTexts[i]->setVisible(1);
+                    StatBars[i]->Parent->setVisible(true);
+                    StatTexts[i]->setVisible(true);
                 }
                 SwapCountdown = 270;
             } else {
-                UnknownEC->setVisible(1);
-                UnknownE8->setVisible(1);
+                UnknownEC->setVisible(true);
+                UnknownE8->setVisible(true);
                 for (int i = 0; i < 10; i++) {
-                    UnknownF0[i]->setVisible(1);
-                    Unknown118->setVisible(1);
+                    UnknownF0[i]->setVisible(true);
+                    Unknown118->setVisible(true);
                 }
                 for (int i = 0; i < 4; i++) {
-                    StatBars[i]->Parent->setVisible(0);
-                    StatTexts[i]->setVisible(0);
+                    StatBars[i]->Parent->setVisible(false);
+                    StatTexts[i]->setVisible(false);
                 }
                 SwapCountdown = 120;
             }
@@ -518,7 +518,7 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
             next->setAllCtrlBits(getCtrlBitMask());
             next->setCurrentCtrl(getCurrentCtrl());
             next->setUserNum(getUserNum());
-            static_cast<cFE3DStateUserName*>(next)->Unknown6C = 0;
+            static_cast<cFE3DStateUserName*>(next)->AcceptFollows = 0;
             break;
         case kModifyEntry_TrickBook:
             scene->Sound->sayLine(kFELine_TrickBook);
@@ -574,7 +574,7 @@ void cFE3DStateCharacterModify::onCreateScreen()
         menu->addEntry(item);
     }
     finishList();
-    BackFade = 0;
+    BackFade = kFade_None;
 }
 #endif
 
@@ -582,7 +582,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterModifyP
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
 {
-    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->Mode == kFEMode_TrickTutorial
+    if (other->getStateType() == kScreen_TrickBook && cAppMan::TheAppMan->FE3D->Mode == kFEMode_TrickTutorial
         && static_cast<cFE3DStateTrickBook*>(other)->UnknownF4 == 0) {
         cAppMan::TheAppMan->FE3D->startRace();
         return;
@@ -595,7 +595,7 @@ void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
     scene->Camera->func_0026B9F0(character);
     if (other) {
         if (other->UserNum != player) {
-            if (other->getStateType() == 4) {
+            if (other->getStateType() == kScreen_CharacterSelect) {
                 for (int i = 0; i < 12; i++) {
                     scene->Characters[i]->takeLooks(player);
                 }
@@ -711,7 +711,7 @@ void cFE3DStateCharacterAccept::onCreateScreen()
         menu->addEntry(item);
     }
     finishList();
-    BackFade = 1;
+    BackFade = kFade_InAndOut;
 }
 #endif
 
@@ -841,7 +841,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
             entry->resetActivity();
             entry->TweenReversed = 0;
             entry->TweenTime = 0;
-            entry->setVisible(0);
+            entry->setVisible(false);
         }
         tARGB colour;
         getScoreColourAt(index, &colour);
@@ -879,7 +879,7 @@ void cFE3DStateTrickBook::onCreateScreen()
         kFEChapter1, kFEChapter2, kFEChapter3, kFEChapter4, kFEChapter5, kFEChapter6,
     };
     createScreen(105.0f, kFETitleTrickBook, kCommand_Select | kCommand_PlayVideo | kCommand_Previous | kCommand_Tutorial);
-    setTrickBookKeys(Menu);
+    setTrickBookSounds(Menu);
     enableButtons(kCommand_Select | kCommand_Previous | kCommand_Tutorial);
     OptionsAllowed = 0;
     int character = *gGameData.getSlotIdPointer(UserNum); // the rider's character number
@@ -915,8 +915,8 @@ void cFE3DStateTrickBook::onCreateScreen()
     {
         t4Vector from(1.0f, 0.5f, 0.5f, 0.8f); // the tween's first value
         t4Vector to(1.0f, 1.0f, 1.0f, 1.0f); // and its last
-        portrait->setTweenStart(5, from);
-        portrait->setTween(5, to, kTrickBookTweenFrames, 2);
+        portrait->setTweenStart(kTween_Colour, from);
+        portrait->setTween(kTween_Colour, to, kTrickBookTweenFrames, kTweenRepeat_BackAndForth);
     }
     portrait->setEnabled(1);
     portrait->setActive(1);
@@ -1059,8 +1059,8 @@ void cFE3DStateTrickBook::onCreateScreen()
     back->setPosition(0.0f, barHeight, 0.0f, 1.0f);
     group->addToEnd(back);
 
-    cFE3DWList* list = new ("f3wlstTricks", 0) cFE3DWList(this, group, 2, 0, 0, 1);
-    setTrickBookKeys(list);
+    cFE3DWList* list = new ("f3wlstTricks", 0) cFE3DWList(this, group, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+    setTrickBookSounds(list);
     list->showSingleEntry();
     list->setStyle(3);
     list->Spacing = 9.0f;
@@ -1085,8 +1085,8 @@ void cFE3DStateTrickBook::onCreateScreen()
         {
             t4Vector from(1.0f, 0.0f, 0.0f, 0.0f); // the tween's first value
             t4Vector to(1.0f, 0.5f, 0.5f, 0.8f); // and its last
-            entry->setTweenStart(5, from);
-            entry->setTween(5, to, kTrickBookTweenFrames, 1);
+            entry->setTweenStart(kTween_Colour, from);
+            entry->setTween(kTween_Colour, to, kTrickBookTweenFrames, kTweenRepeat_Loop);
         }
         entry->setEnabled(1);
         list->addEntry(entry);
@@ -1102,8 +1102,8 @@ void cFE3DStateTrickBook::onCreateScreen()
         slider->setTexture(0x2E);
         tARGB from(1.0f, 1.0f, 1.0f, 1.0f); // the tween's first value
         tARGB to(1.0f, 0.953f, 0.729f, 0.106f); // and its last
-        slider->setTweenStart(5, reinterpret_cast<const t4Vector&>(from));
-        slider->setTween(5, reinterpret_cast<const t4Vector&>(to), 30, 2);
+        slider->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(from));
+        slider->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(to), 30, kTweenRepeat_BackAndForth);
     }
     slider->setActive(1);
     static_cast<cFE3DWList*>(Unknown104)->Cursor = slider;
@@ -1164,7 +1164,7 @@ void cFE3DStateTrickBook::onUpdate()
             int first = Menu->Selected->ID * 5;
             for (int i = 0; i < Unknown58; i++) {
                 cFE3DIcon* entry = static_cast<cFE3DIcon*>(Unknown104->getByIndex(i));
-                entry->setVisible(1);
+                entry->setVisible(true);
                 entry->setActive(0);
                 if (slot->isDone(first + i)) {
                     entry->setEnabled(1);
@@ -1243,9 +1243,9 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     int level = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(character))->countCompletePages();
     for (int i = 0; i < 6; i++) {
         if (i <= level) {
-            static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(1);
+            static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(true);
         } else {
-            static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(0);
+            static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(false);
         }
     }
     Menu->format();
@@ -1365,9 +1365,9 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", onKeyC__19cFE3DStateTrickBookP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_character", onCircle__19cFE3DStateTrickBookP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
+void cFE3DStateTrickBook::onCircle(cFE3DWidget* widget)
 {
     if (UserNum == 1) {
         char index = *gGameData.getSlotIdPointer(1);
@@ -1785,7 +1785,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
                 time->setText("---");
             }
             time->setIcon(0x38, 20.0f, 15.0f);
-            time->Widget->setVisible(0);
+            time->Widget->setVisible(false);
         } else {
             switch (gGameData.getMedal(kGameModeCircuitRace, track)) {
             case kMedalGold:
@@ -1799,7 +1799,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
                 break;
             default:
                 time->setIcon(0x38, 20.0f, 15.0f);
-                time->Widget->setVisible(0);
+                time->Widget->setVisible(false);
                 break;
             }
             if (gGameData.Options.RiderProgress[rider].UnknownFC[track] <= 0) {
@@ -1827,7 +1827,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
                 break;
             default:
                 score->setIcon(0x3A, 20.0f, 15.0f);
-                score->Widget->setVisible(0);
+                score->Widget->setVisible(false);
                 break;
             }
             score->EntryAlignment = kAlignTop | kAlignLeft;
@@ -1900,7 +1900,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
     title->setTextScale(0.8f);
     group->addToEnd(title);
     t4Vector offset(120.0f, 20.0f, 0.0f, 0.0f);
-    cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, 2, 0, 0, 1);
+    cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->setOrientation(1);
     list->setStyle(1);
     list->setAlignment(kAlignRight);
@@ -2671,9 +2671,9 @@ void cFE3DStateRiderProfile::onCreateScreen()
     createBiographyPage();
     for (int i = 0; i < 5; i++) {
         PageGroups[i]->format();
-        PageGroups[i]->setVisible(0);
+        PageGroups[i]->setVisible(false);
     }
-    PageGroups[0]->setVisible(1);
+    PageGroups[0]->setVisible(true);
     MenuPanel->DrawLayer = 4;
     TitlePanel->DrawLayer = 8;
     BottomPanel->DrawLayer = 8;
@@ -2797,7 +2797,7 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
 {
     cFE3DState::onSelectionChange(previous, next);
     for (int i = 0; i < 5; i++) {
-        PageGroups[i]->setVisible(0);
+        PageGroups[i]->setVisible(false);
         PageGroups[i]->setActive(0);
     }
     if (next->ID == 2) {
@@ -2815,35 +2815,35 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         setTextByID(HelpText, kFEHelp_RiderBio);
         Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7C;
-        PageGroups[0]->setVisible(1);
+        PageGroups[0]->setVisible(true);
         PageGroups[0]->setActive(1);
         break;
     case 2:
         setTextByID(HelpText, kFEHelp_RiderWCStatus);
         Unknown4EC->setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
         Unknown4EC->Texture = 0x7D;
-        PageGroups[2]->setVisible(1);
+        PageGroups[2]->setVisible(true);
         PageGroups[2]->setActive(1);
         break;
     case 4:
         setTextByID(HelpText, kFEHelp_RiderInterview);
         Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7F;
-        PageGroups[4]->setVisible(1);
+        PageGroups[4]->setVisible(true);
         PageGroups[4]->setActive(1);
         break;
     case 1:
         setTextByID(HelpText, kFEHelp_RiderBackstory);
         Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7D;
-        PageGroups[1]->setVisible(1);
+        PageGroups[1]->setVisible(true);
         PageGroups[1]->setActive(1);
         break;
     case 3:
         setTextByID(HelpText, kFEHelp_RiderBest);
         Unknown4EC->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         Unknown4EC->Texture = 0x7E;
-        PageGroups[3]->setVisible(1);
+        PageGroups[3]->setVisible(true);
         PageGroups[3]->setActive(1);
         break;
     }
@@ -3050,10 +3050,10 @@ void cFE3DStateCustomBoard::showBoard(cFE3DWidget* widget)
             sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
             Unknown78[i]->setAsciiString(text);
         }
-        Unknown8C->setVisible(1);
+        Unknown8C->setVisible(true);
         setText(HelpText, "");
     } else {
-        Unknown8C->setVisible(0);
+        Unknown8C->setVisible(false);
         int entry = board - 2;
         int names[] = {
             kFEHelp_LockedBoard1, kFEHelp_LockedBoard2, kFEHelp_LockedBoard3, kFEHelp_LockedBoard4,
@@ -3101,7 +3101,7 @@ void cFE3DStateCustomBody::onCreateScreen()
         item->setEnabled(character->canUseBody(player, i));
     }
     finishList();
-    BackFade = 0;
+    BackFade = kFade_None;
     char current = character->Body;
     Unknown54 = current;
     Menu->setSelectedByIndex(current);

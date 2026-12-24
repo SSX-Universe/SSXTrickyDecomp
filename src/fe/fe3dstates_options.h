@@ -150,10 +150,10 @@ extern int kOptionsPage2HelpTexts[];
 // Descriptive name: The help text of each row of the options' page 3.
 extern int kOptionsPage3HelpTexts[];
 
-// Descriptive name: the float the front end's message record keeps at 0x160.
-inline float getMessageFloat(const int* message)
+// Descriptive name: the value of the bar that onValueChange is given.
+inline float getBarValue(const int* bar)
 {
-    return reinterpret_cast<const float*>(message)[0x58];
+    return reinterpret_cast<const cFE3DProgressBar*>(bar)->Value;
 }
 
 // The settings the screen shows, read back from its widgets (the state keeps them at 0x54).
@@ -172,24 +172,15 @@ class cFE3DStateOptions : public cFE3DState {
 public:
     cFE3DStateOptions();
     ~cFE3DStateOptions() {}
-    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
-    // Descriptive name: Called when the state is popped; deletes the widgets.
     virtual void onDestroyScreen();
-    // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
-    // Descriptive name: Lays out all of the screen's widgets.
     virtual void formatWidgets();
-    // Descriptive name: Called when the player goes back from a widget.
     virtual void onBack(cFE3DWidget* widget);
-    // Descriptive name: Called with the old and the new entry when the selection changes.
     virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
-    // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
-    // Descriptive name: Called with the progress bar whose value the player changed.
-    virtual void onValueChange(const int* message);
+    virtual void onValueChange(const int* bar);
 
     // Descriptive name: keeps the settings of the sound page, to go back to them.
     void keepSoundSettings();
@@ -265,8 +256,8 @@ inline void setBarArrows(cFE3DProgressBar* bar, cFE3DWidget* left, cFE3DWidget* 
     bar->DecreaseArrow = left;
     bar->IncreaseArrow = right;
 }
-// Descriptive name: sets the keys and colours of the item an entry opens, a bar or a list.
-inline void setItemKeys(cFE3DWidget* item)
+// Descriptive name: sets the pictures and colours, or the sounds, of the item an entry opens, a bar or a list.
+inline void setItemLook(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
@@ -277,13 +268,13 @@ inline void setItemKeys(cFE3DWidget* item)
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
-        menu->setSound(4, -1);
-        menu->setSound(5, -1);
-        menu->setSound(2, -1);
+        menu->setSound(kMenuSound_Circle, -1);
+        menu->setSound(kMenuSound_Square, -1);
+        menu->setSound(kMenuSound_Select, -1);
     }
 }
 // Descriptive name: the same, and lets a list move sideways only (the sound page).
-inline void setSideItemKeys(cFE3DWidget* item)
+inline void setSideItemLook(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
@@ -295,9 +286,9 @@ inline void setSideItemKeys(cFE3DWidget* item)
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->Alignment = kAlignLeft;
-        menu->setSound(4, -1);
-        menu->setSound(5, -1);
-        menu->setSound(2, -1);
+        menu->setSound(kMenuSound_Circle, -1);
+        menu->setSound(kMenuSound_Square, -1);
+        menu->setSound(kMenuSound_Select, -1);
     }
 }
 // Descriptive name: the widget of the entry with this id.

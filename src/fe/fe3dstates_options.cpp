@@ -414,8 +414,8 @@ void cFE3DStateOptions::createSoundPage()
     cFE3DMenu* menu = Pages[kOptionsPage_Sound].Menu;
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setSideItemKeys(item);
+        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -428,8 +428,8 @@ void cFE3DStateOptions::createSoundPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setSideItemKeys(item);
+        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -443,7 +443,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -457,7 +457,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -471,7 +471,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -485,7 +485,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -499,7 +499,7 @@ void cFE3DStateOptions::createSoundPage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
-        setSideItemKeys(item);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -512,8 +512,8 @@ void cFE3DStateOptions::createSoundPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setSideItemKeys(item);
+        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -595,7 +595,7 @@ void cFE3DStateOptions::createSoundPage()
             bar->Maximum = 1.0f;
             bar->Step = 1.0f / 11.0f;
             bar->setStatic(0);
-            bar->setVisible(1);
+            bar->setVisible(true);
             bar->setSize(150.0f, 15.0f, 0.0f, 0.0f);
         }
     }
@@ -676,18 +676,18 @@ void cFE3DStateOptions::createControllerPage()
             text->setTextScale(0.8f);
             UnknownC0[group]->addToEnd(text);
         }
-        UnknownC0[group]->setVisible(0);
+        UnknownC0[group]->setVisible(false);
         UnknownC0[group]->setPosition(gControllerPageLeft, kControllerPageTop, 0.0f, 1.0f);
         page->addToEnd(UnknownC0[group]);
     }
-    UnknownC0[2]->setVisible(1);
+    UnknownC0[2]->setVisible(true);
     func_002A9488();
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, -1);
+        list->setSound(kMenuSound_Square, -1);
+        list->setSound(kMenuSound_Select, -1);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -701,10 +701,10 @@ void cFE3DStateOptions::createControllerPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, -1);
+        list->setSound(kMenuSound_Square, -1);
+        list->setSound(kMenuSound_Select, -1);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -718,10 +718,10 @@ void cFE3DStateOptions::createControllerPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, -1);
+        list->setSound(kMenuSound_Square, -1);
+        list->setSound(kMenuSound_Select, -1);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -735,10 +735,10 @@ void cFE3DStateOptions::createControllerPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        list->setSound(4, -1);
-        list->setSound(5, -1);
-        list->setSound(2, -1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        list->setSound(kMenuSound_Circle, -1);
+        list->setSound(kMenuSound_Square, -1);
+        list->setSound(kMenuSound_Select, -1);
         list->Alignment = kAlignLeft;
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -781,8 +781,8 @@ void cFE3DStateOptions::createGamePage()
     cFE3DMenu* menu = Pages[kOptionsPage_Game].Menu;
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -795,8 +795,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -809,8 +809,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -823,8 +823,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -837,8 +837,8 @@ void cFE3DStateOptions::createGamePage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
-        setItemKeys(item);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -852,7 +852,7 @@ void cFE3DStateOptions::createGamePage()
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
         cFE3DProgressBar* item = new ("f3pbar", 0) cFE3DProgressBar(this, menu);
-        setItemKeys(item);
+        setItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -1024,14 +1024,14 @@ void cFE3DStateOptions::func_002A8520()
     icon->showPreviousArrow();
     icon->setSize(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
     icon->DrawLayer = 1;
-    icon->setVisible(0);
+    icon->setVisible(false);
     LeftArrow = icon;
     addWidgetToEnd(icon);
     icon = new ("f3stopsmlar", 0) cFE3DIcon(this, 0);
     icon->showNextArrow();
     icon->setSize(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
     icon->DrawLayer = 1;
-    icon->setVisible(0);
+    icon->setVisible(false);
     RightArrow = icon;
     addWidgetToEnd(icon);
 }
@@ -1074,7 +1074,7 @@ void cFE3DStateOptions::onCreateScreen()
         group->DrawLayer = 1;
         group->ID = i;
         Pages[i].Group = group;
-        group->setVisible(0);
+        group->setVisible(false);
         Pages[i].Menu = new ("f3stopmnu", 0) cFE3DMenu(this, group, 1, kAlignLeft, 0);
         Pages[i].Menu->Sounds[4] = -1;
         Pages[i].Menu->Sounds[5] = -1;
@@ -1118,10 +1118,10 @@ void cFE3DStateOptions::onCreateScreen()
             Pages[i].Menu->moveBy(t4Vector(x, y, 0.0f, 0.0f));
             Pages[i].Menu->format();
         }
-        Pages[i].Group->setVisible(0);
+        Pages[i].Group->setVisible(false);
     }
     finishList();
-    BackFade = 0;
+    BackFade = kFade_None;
 }
 #endif
 
@@ -1144,10 +1144,10 @@ void cFE3DStateOptions::onGainFocus(cFE3DState* other)
     if (cAppMan::TheAppMan->FE3D->Leaving == 0) {
         cFE3DState::onGainFocus(other);
         if (Page != kOptionsPage_None) {
-            Pages[Page].Group->setVisible(1);
+            Pages[Page].Group->setVisible(true);
         }
         showOptions();
-        if (other->getStateType() == 0xD) {
+        if (other->getStateType() == kScreen_MemoryCard) {
             skipTransition();
         } else {
             enterOptions(&cAppMan::TheAppMan->FE3D->Stage);
@@ -1183,11 +1183,11 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
         break;
     }
     if (static_cast<cFE3DMenu*>(item->Widget)->Selected->ID == kControllerOption_Default) {
-        UnknownC0[0]->setVisible(1);
-        UnknownC0[1]->setVisible(0);
+        UnknownC0[0]->setVisible(true);
+        UnknownC0[1]->setVisible(false);
     } else {
-        UnknownC0[0]->setVisible(0);
-        UnknownC0[1]->setVisible(1);
+        UnknownC0[0]->setVisible(false);
+        UnknownC0[1]->setVisible(true);
     }
 }
 #endif
@@ -1299,12 +1299,12 @@ void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
         }
         break;
     case kControllerOption_Default:
-        UnknownC0[0]->setVisible(1);
-        UnknownC0[1]->setVisible(0);
+        UnknownC0[0]->setVisible(true);
+        UnknownC0[1]->setVisible(false);
         break;
     case kControllerOption_Pro:
-        UnknownC0[0]->setVisible(0);
-        UnknownC0[1]->setVisible(1);
+        UnknownC0[0]->setVisible(false);
+        UnknownC0[1]->setVisible(true);
         break;
     }
 }
@@ -1413,14 +1413,14 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
         if (static_cast<cFE3DWEntry*>(previous)->Widget->isList()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(previous)->Widget);
             setMenuArrows(menu, 0, 0);
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         } else if (static_cast<cFE3DWEntry*>(previous)->Widget->isProgressBar()) {
             cFE3DProgressBar* bar =
                 static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(previous)->Widget);
             setBarArrows(bar, 0, 0);
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         }
     }
     if (next && next->isEntry() && static_cast<cFE3DWEntry*>(next)->Widget) {
@@ -1474,37 +1474,37 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
 
 INCLUDE_ASM("fe/fe3dstates_options", onValueChange__17cFE3DStateOptionsPCi);
 #ifdef SKIP_ASM
-void cFE3DStateOptions::onValueChange(const int* message)
+void cFE3DStateOptions::onValueChange(const int* bar)
 {
     switch (Page) {
     case kOptionsPage_Sound: {
         cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
-        switch (message[0]) {
+        switch (bar[0]) {
         case kSoundOption_Master:
-            object->setMasterVolume(getMessageFloat(message));
+            object->setMasterVolume(getBarValue(bar));
             object->playSound(kFESound_MasterVolume);
             break;
         case kSoundOption_MCSpeech:
-            object->setAnnouncerVolume(getMessageFloat(message));
+            object->setAnnouncerVolume(getBarValue(bar));
             object->playSound(kFESound_MCSpeechVolume);
             break;
         case kSoundOption_CharacterSpeech:
-            object->setCharSpeechVolume(getMessageFloat(message));
+            object->setCharSpeechVolume(getBarValue(bar));
             object->playSound(kFESound_CharacterSpeechVolume);
             break;
         case kSoundOption_SFX:
-            object->setSFXVolume(getMessageFloat(message));
+            object->setSFXVolume(getBarValue(bar));
             object->playSound(kFESound_SFXVolume);
             break;
         case kSoundOption_Music:
-            object->setMusicVolume(getMessageFloat(message));
+            object->setMusicVolume(getBarValue(bar));
             break;
         }
         break;
     }
     case kOptionsPage_Game:
-        if (message[0] == kGameOption_Brightness) {
-            cAppMan::TheAppMan->setBrightness(getMessageFloat(message));
+        if (bar[0] == kGameOption_Brightness) {
+            cAppMan::TheAppMan->setBrightness(getBarValue(bar));
         }
         break;
     }
@@ -1547,8 +1547,8 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             stopLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         }
-        Menu->setVisible(0);
-        Pages[Page].Group->setVisible(1);
+        Menu->setVisible(false);
+        Pages[Page].Group->setVisible(true);
     } else if (Page == kOptionsPage_MemoryCard) {
         startClosingForward();
         skipTransition();
@@ -1571,19 +1571,19 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
                 cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Parent);
                 menu->PreviousArrow = 0;
                 menu->NextArrow = 0;
-                LeftArrow->setVisible(0);
-                RightArrow->setVisible(0);
+                LeftArrow->setVisible(false);
+                RightArrow->setVisible(false);
             } else if (widget->isEntry() && static_cast<cFE3DWEntry*>(widget)->Entry->isProgressBar()) {
                 cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(widget)->Entry);
                 bar->DecreaseArrow = 0;
                 bar->IncreaseArrow = 0;
-                LeftArrow->setVisible(0);
-                RightArrow->setVisible(0);
+                LeftArrow->setVisible(false);
+                RightArrow->setVisible(false);
             }
         }
         if (Page != kOptionsPage_None) {
-            getMenu()->setVisible(1);
-            Pages[Page].Group->setVisible(0);
+            getMenu()->setVisible(true);
+            Pages[Page].Group->setVisible(false);
         }
         Page = kOptionsPage_None;
         setFocusedWidget(getMenu());
@@ -1623,21 +1623,21 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Parent);
             menu->PreviousArrow = 0;
             menu->NextArrow = 0;
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         } else if (widget->isEntry() && static_cast<cFE3DWEntry*>(widget)->Widget &&
             static_cast<cFE3DWEntry*>(widget)->Widget->isProgressBar()) {
             cFE3DProgressBar* bar =
                 static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(widget)->Widget);
             bar->DecreaseArrow = 0;
             bar->IncreaseArrow = 0;
-            LeftArrow->setVisible(0);
-            RightArrow->setVisible(0);
+            LeftArrow->setVisible(false);
+            RightArrow->setVisible(false);
         }
     }
     if (Page != kOptionsPage_None) {
-        getMenu()->setVisible(1);
-        Pages[Page].Group->setVisible(0);
+        getMenu()->setVisible(true);
+        Pages[Page].Group->setVisible(false);
         cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Options);
     }
     Page = kOptionsPage_None;

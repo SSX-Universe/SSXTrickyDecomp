@@ -98,7 +98,7 @@ void cFEStateMCOverlay::onCreateScreen()
                 kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
                 kFrontEndTweenFrames);
         }
-        static_cast<cFE3DWidget*>(getButton(kCommand_Delete))->setVisible(0);
+        static_cast<cFE3DWidget*>(getButton(kCommand_Delete))->setVisible(false);
     }
     enableButtons(0);
 
@@ -122,7 +122,7 @@ void cFEStateMCOverlay::onCreateScreen()
     devices->Alignment = kAlignTop;
     devices->format();
     devices->DrawLayer = 1;
-    devices->setVisible(1);
+    devices->setVisible(true);
 
     cFE3DMenu* files = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, mWrapItems, 0);
     files->Wrap = mWrapItems;
@@ -156,7 +156,7 @@ void cFEStateMCOverlay::onCreateScreen()
     files->Alignment = kAlignTop | kAlignLeft;
     files->format();
     files->DrawLayer = 1;
-    files->setVisible(0);
+    files->setVisible(false);
 
     widget = new ("cFE3DWBufferedSingleLineText", 0x10)
         cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
@@ -183,7 +183,7 @@ void cFEStateMCOverlay::onCreateScreen()
     setText(widget, "  ");
     Unknown2C78->addToEnd(widget);
     Unknown2C78->DrawLayer = 6;
-    Unknown2C78->setVisible(0);
+    Unknown2C78->setVisible(false);
     static_cast<cFE3DDialog*>(Unknown2C78)->placeInMiddle(225.0f);
     position = Unknown2C78->Position;
 
@@ -206,7 +206,7 @@ void cFEStateMCOverlay::onCreateScreen()
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     setText(Unknown2C7C, "Status message");
     Unknown2C7C->ID = 17;
-    Unknown2C7C->setVisible(0);
+    Unknown2C7C->setVisible(false);
     Unknown2C7C->DrawLayer = 1;
     cFE3DWText* status = Unknown2C7C;
     if (mSave) {
@@ -219,7 +219,7 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C80 = new ("cFE3DWText", 0x10)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     Unknown2C80->ID = 18;
-    Unknown2C80->setVisible(0);
+    Unknown2C80->setVisible(false);
     Unknown2C80->DrawLayer = 1;
     cFE3DWText* prompt = Unknown2C80;
     prompt->setPosition(t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
@@ -330,11 +330,11 @@ void cFEStateMCOverlay::onUpdate()
     }
     if (mAction == kMCOVAction_LoadSave && mState < kMCOverlay_NoCardsError && mState >= kMCOverlay_CheckCardsWait) {
         if (!isOpen()) {
-            getWidget(this, 0xB)->setVisible(0);
-            Unknown2C78->setVisible(0);
+            getWidget(this, 0xB)->setVisible(false);
+            Unknown2C78->setVisible(false);
             gMemCardPromptShown = 0;
         } else if (gMemCardPromptShown == 0) {
-            getWidget(this, 0xB)->setVisible(1);
+            getWidget(this, 0xB)->setVisible(true);
             gMemCardPromptShown = 1;
             mFlash = 1.0f;
             mFlashStep = 0.01667f;
@@ -554,11 +554,11 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", onDeviceSelected__17cFEStateMCOverlay);
 void cFEStateMCOverlay::onDeviceSelected()
 {
     cFE3DWidget* widget = getWidget(this, 0);
-    widget->setVisible(0);
+    widget->setVisible(false);
     widget->setFocus(0);
     widget = getWidget(this, 0xB);
     widget->setEnabled(1);
-    widget->setVisible(1);
+    widget->setVisible(true);
     if (mSave) {
         enableButtons(kCommand_Cancel | kCommand_Save | kCommand_Delete);
     } else {
@@ -598,13 +598,13 @@ void cFEStateMCOverlay::SetState(int state)
     case kMCOverlay_CheckCards:
         showDeviceInfo();
         widget = getWidget(this, 0x16);
-        widget->setVisible(0);
+        widget->setVisible(false);
         GetMessage(text, 0x200);
         showMessage(text);
         break;
     case kMCOverlay_ReadingCard:
         widget = getWidget(this, 0x16);
-        widget->setVisible(0);
+        widget->setVisible(false);
         clearFileList();
         GetMessage(text, 0x200);
         showMessage(text);
@@ -753,53 +753,53 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
     boxPosition = Unknown2C78->Position;
     line->setPosition(0.0f, boxPosition.Vector.Y + boxSize.Vector.Y * 0.5f - lineSize.Vector.Y * 0.5f, 0.0f, 1.0f);
     line->format();
-    line->setVisible(1);
+    line->setVisible(true);
     Unknown2C78->setEnabled(1);
-    Unknown2C78->setVisible(1);
+    Unknown2C78->setVisible(true);
     cFE3DWEntry* first = static_cast<cFE3DWEntry*>(Unknown2C78->List.getByID(0x13));
-    first->setVisible(0);
+    first->setVisible(false);
     cFE3DWEntry* second = static_cast<cFE3DWEntry*>(Unknown2C78->List.getByID(0x14));
-    second->setVisible(0);
+    second->setVisible(false);
     if (flags & 0x10) {
         first->setLeftIcon(0x51, 0x155);
-        first->setVisible(1);
+        first->setVisible(true);
     }
     if (flags & 1) {
         first->setLeftIcon(0x51, 0x1BA);
-        first->setVisible(1);
+        first->setVisible(true);
     }
     if (flags & 4) {
         first->setLeftIcon(0x51, 0x155);
-        first->setVisible(1);
+        first->setVisible(true);
     }
     if (flags & 8) {
         first->setLeftIcon(0x51, 0x157);
-        first->setVisible(1);
+        first->setVisible(true);
     }
     if (flags & 0x20) {
         first->setLeftIcon(0x50, 0x162);
-        first->setVisible(1);
+        first->setVisible(true);
     }
     if (flags & 0x40) {
         first->setLeftIcon(0x51, 0x1D6);
-        first->setVisible(1);
+        first->setVisible(true);
     }
     if (flags & 2) {
         if (!first->Visible) {
             first->setLeftIcon(0x50, 0x154);
-            first->setVisible(1);
+            first->setVisible(true);
         } else {
             if (mState == kMCOverlay_FormatConfirm) {
                 second->setLeftIcon(0x51, 0x154);
             } else {
                 second->setLeftIcon(0x50, 0x154);
             }
-            second->setVisible(1);
+            second->setVisible(true);
         }
     }
     if (flags & 0x80) {
         second->setLeftIcon(0x50, 0x188);
-        second->setVisible(1);
+        second->setVisible(true);
     }
     first->getSize(&firstSize);
     if (second->Visible) {
@@ -822,7 +822,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", hideDialog__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::hideDialog()
 {
-    Unknown2C78->setVisible(0);
+    Unknown2C78->setVisible(false);
     Unknown2C78->setFocus(0);
     showFileWidgets(1);
     enableFileButtons(1);
@@ -895,7 +895,7 @@ void cFEStateMCOverlay::showWarning()
     t4Vector offset(position - prompt->Position);
     offset.Vector.W = 1.0f;
     prompt->moveBy(offset);
-    Unknown2C80->setVisible(1);
+    Unknown2C80->setVisible(true);
 }
 #endif
 
@@ -903,7 +903,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", hideWarning__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::hideWarning()
 {
-    Unknown2C80->setVisible(0);
+    Unknown2C80->setVisible(false);
 }
 #endif
 
@@ -923,7 +923,7 @@ void cFEStateMCOverlay::showMessage(const unsigned short* text)
     Unknown2C7C->setUnicodeString(text);
     Unknown2C7C->setAlign(0);
     Unknown2C7C->format();
-    Unknown2C7C->setVisible(1);
+    Unknown2C7C->setVisible(true);
     Unknown2C7C->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
     if (mAction == kMCOVAction_LoadSave) {
         enableFileButtons(0);
@@ -935,7 +935,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", hideMessage__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::hideMessage()
 {
-    Unknown2C7C->setVisible(0);
+    Unknown2C7C->setVisible(false);
     if (mAction == kMCOVAction_LoadSave) {
         enableFileButtons(1);
     }
@@ -1025,9 +1025,9 @@ void cFEStateMCOverlay::startDeviceSelect()
     hideMessage();
     hideDeviceInfo();
     cFE3DWidget* widget = getWidget(this, 0);
-    widget->setVisible(1);
+    widget->setVisible(true);
     setFocusedWidget(widget);
-    getWidget(this, 0xB)->setVisible(0);
+    getWidget(this, 0xB)->setVisible(false);
 }
 #endif
 
@@ -1086,7 +1086,7 @@ void cFEStateMCOverlay::showDeviceInfo()
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Position.y() + 60.0f;
     widget->setPosition(position);
-    widget->setVisible(1);
+    widget->setVisible(true);
     widget = getWidget(this, 0x16);
     mpMemCard->GetStatus(text);
     static_cast<cFE3DWText*>(widget)->setUnicodeString(text);
@@ -1094,7 +1094,7 @@ void cFEStateMCOverlay::showDeviceInfo()
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Position.y() + 60.0f + height + 7.0f;
     widget->setPosition(position);
-    widget->setVisible(1);
+    widget->setVisible(true);
 }
 #endif
 
@@ -1102,8 +1102,8 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", hideDeviceInfo__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::hideDeviceInfo()
 {
-    getWidget(this, 0x15)->setVisible(0);
-    getWidget(this, 0x16)->setVisible(0);
+    getWidget(this, 0x15)->setVisible(false);
+    getWidget(this, 0x16)->setVisible(false);
 }
 #endif
 

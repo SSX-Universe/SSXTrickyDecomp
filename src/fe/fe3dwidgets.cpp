@@ -222,9 +222,9 @@ void cFE3DProgressBar::placeArrows()
     float y = Position.Vector.Y + Size.Vector.Y * 0.5f;
     if (DecreaseArrow) {
         if (Value <= Minimum) {
-            DecreaseArrow->setVisible(0);
+            DecreaseArrow->setVisible(false);
         } else {
-            DecreaseArrow->setVisible(1);
+            DecreaseArrow->setVisible(true);
             t4Vector size;
             DecreaseArrow->getSize(&size);
             t4Vector place = Position;
@@ -246,9 +246,9 @@ void cFE3DProgressBar::placeArrows()
     }
     if (IncreaseArrow) {
         if (Value >= Maximum) {
-            IncreaseArrow->setVisible(0);
+            IncreaseArrow->setVisible(false);
         } else {
-            IncreaseArrow->setVisible(1);
+            IncreaseArrow->setVisible(true);
             t4Vector size;
             IncreaseArrow->getSize(&size);
             t4Vector place = Position;
