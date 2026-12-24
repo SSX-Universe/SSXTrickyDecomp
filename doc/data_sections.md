@@ -233,6 +233,12 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   0x18 bytes too late, so the literal looked like the end of the unit before. Moved on 2026-12-24. The compiled
   `.rodata` of sound/bankmanager, bankmonitor, streamsys and asyncsys, and of intersect/worldboarder and
   worldinttypes, is in retail as a whole at the new addresses.
+- **16 zero bytes before "CircFIFOBuff".** 34 of retail's 84 copies of that string have them in front (0x38E220 in
+  ui/overlayman, for one). All 34 are in files with the type names of the camera classes (CamScene, CamPath, CamCamera),
+  against 3 of the other 50, so they come with the camera headers (camera/camera.h, or one included with it). They are
+  probably two constants of 8 bytes: ui/overlayman, main/lessonman and sound/bxaudio use the first as their `""`,
+  ui/mockupeditor the second. The function they belong to isn't known. These files keep that part of `.rodata` in asm
+  until it is found: no inline is made up for it.
 - **Function order.** In about 75 units retail has functions after the static initialiser that our compile writes before it, in
   source order. GCC writes the inline functions of a header there, when it has to write them at all, so they were inline in
   retail: intersect/aifwddiff's two 8-byte cBxCache members, most small members
