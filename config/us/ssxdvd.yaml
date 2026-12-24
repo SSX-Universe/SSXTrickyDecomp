@@ -848,7 +848,7 @@ segments:
       - [0x2b4f70, .rodata, fe/fe3dstates_options]
       - [0x2b6000, .rodata, _Unknown/tu_002AB860]
       - [0x2b6890, .rodata, ui/uidef]
-      - [0x2b6e00, .rodata, _Unknown/tu_002AD250]
+      - [0x2b6db0, .rodata, _Unknown/tu_002AD250]
       - [0x2b77d0, .rodata, fe/fe3dwidgets]
       - [0x2b8fd8, .rodata, _Unknown/tu_002B51D8]
       - [0x2b99a0, .rodata, _Unknown/tu_002B6AE0]

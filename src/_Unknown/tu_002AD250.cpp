@@ -15,6 +15,8 @@
 #endif
 #include "fe/fe3dstate.h"
 
+INCLUDE_RODATA("_Unknown/tu_002AD250", D_003B5DB0);
+
 INCLUDE_ASM("_Unknown/tu_002AD250", setActiveDefaultStartData__11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DWidget::setActiveDefaultStartData()
