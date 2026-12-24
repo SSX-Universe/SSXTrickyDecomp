@@ -131,7 +131,7 @@ void cReplayControlOverlay::updateOverlay()
     if (cAppMan::TheAppMan->Game->Replay->isInstantPlayback()) {
         return;
     }
-    int command = kReplayCmd_None;
+    int command = 0;
     int pressed = gOverlayInputPad->Buttons & ~gOverlayInputPad->LastButtons;
     int held = gOverlayInputPad->Buttons;
     int repeat = RepeatFrames;
@@ -197,11 +197,11 @@ void cReplayControlOverlay::updateOverlay()
             if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                 if (cAppMan::TheAppMan->Game->Replay->PlaybackTick) {
                     playMoveSound();
-                    command = kReplayCmd_First;
+                    command = 1;
                 }
             } else {
                 playMoveSound();
-                command = kReplayCmd_Pause;
+                command = 7;
             }
         } else if (frameStep && (pressed & PAD_RSHIFT2)) {
             gpBXAudio->ClearAndPurge(0);
@@ -210,11 +210,11 @@ void cReplayControlOverlay::updateOverlay()
                 if (!cAppMan::TheAppMan->Game->Replay->isEndOfPlayback() &&
                     cAppMan::TheAppMan->Game->Replay->PlaybackTick != cAppMan::TheAppMan->Game->Replay->RecordTick) {
                     playMoveSound();
-                    command = kReplayCmd_Last;
+                    command = 2;
                 }
             } else {
                 playMoveSound();
-                command = kReplayCmd_Pause;
+                command = 7;
             }
         } else if (!frameStep || (held & PAD_RSHIFT2)) {
             if ((pressed & PAD_LSHIFT2) || (held & PAD_LSHIFT2)) {
@@ -231,12 +231,12 @@ void cReplayControlOverlay::updateOverlay()
                             if (pressed & PAD_LSHIFT2) {
                                 playMoveSound();
                             }
-                            command = kReplayCmd_PreviousFrame;
+                            command = 3;
                             RepeatFrames = 1;
                         }
                     } else {
                         playMoveSound();
-                        command = kReplayCmd_Pause;
+                        command = 7;
                         RepeatButton = 0;
                     }
                 }
@@ -255,12 +255,12 @@ void cReplayControlOverlay::updateOverlay()
                             if (pressed & PAD_RSHIFT2) {
                                 playMoveSound();
                             }
-                            command = kReplayCmd_NextFrame;
+                            command = 4;
                             RepeatFrames = 1;
                         }
                     } else {
                         playMoveSound();
-                        command = kReplayCmd_Pause;
+                        command = 7;
                         RepeatButton = 0;
                     }
                 }
@@ -270,7 +270,7 @@ void cReplayControlOverlay::updateOverlay()
                         if (pressed & PAD_RSHIFT) {
                             playMoveSound();
                         }
-                        command = kReplayCmd_StepTick;
+                        command = 5;
                     }
                     RepeatButton = PAD_RSHIFT;
                     RepeatFrames = ++repeat;
@@ -290,7 +290,7 @@ void cReplayControlOverlay::updateOverlay()
                         }
                     } else {
                         playMoveSound();
-                        command = kReplayCmd_Pause;
+                        command = 7;
                     }
                 }
             } else if (pressed & PAD_CIRCLE) {
@@ -301,7 +301,7 @@ void cReplayControlOverlay::updateOverlay()
                             int result = cAppMan::TheAppMan->Game->Replay->canAddHighlight();
                             if (result == 1) {
                                 playMoveSound();
-                                command = kReplayCmd_MarkHighlight;
+                                command = 8;
                                 Marking = result;
                                 MarkStartTick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
                             } else if (!cAppMan::TheAppMan->Game->Replay->canAddHighlight()) {
@@ -311,7 +311,7 @@ void cReplayControlOverlay::updateOverlay()
                         }
                     } else {
                         playMoveSound();
-                        command = kReplayCmd_Pause;
+                        command = 7;
                     }
                 }
             } else if (pressed & PAD_SQUARE) {
@@ -324,18 +324,18 @@ void cReplayControlOverlay::updateOverlay()
                         }
                     } else {
                         playMoveSound();
-                        command = kReplayCmd_Pause;
+                        command = 7;
                     }
                 }
             } else if (pressed & PAD_X) {
                 if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                     if (!cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
-                        command = kReplayCmd_TogglePause;
+                        command = 6;
                         playMoveSound();
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
                 } else {
-                    command = kReplayCmd_Pause;
+                    command = 7;
                     playMoveSound();
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                 }
@@ -374,7 +374,7 @@ void cReplayControlOverlay::updateOverlay()
                         if (Playlist.count() > 0) {
                             if (Playlist.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
-                                command = kReplayCmd_PreviousHighlight;
+                                command = 10;
                                 Playlist.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
                                 cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                             }
@@ -382,7 +382,7 @@ void cReplayControlOverlay::updateOverlay()
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                         }
                     } else {
-                        command = kReplayCmd_Pause;
+                        command = 7;
                         playMoveSound();
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
@@ -397,14 +397,14 @@ void cReplayControlOverlay::updateOverlay()
                         if (Playlist.count() > 0) {
                             if (Playlist.seekNext(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
-                                command = kReplayCmd_NextHighlight;
+                                command = 9;
                                 cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                             }
                         } else {
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                         }
                     } else {
-                        command = kReplayCmd_Pause;
+                        command = 7;
                         playMoveSound();
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
@@ -423,12 +423,12 @@ void cReplayControlOverlay::updateOverlay()
                         }
                         if (Playlist.count() > 0) {
                             playMoveSound();
-                            command = kReplayCmd_TogglePause;
+                            command = 6;
                             Playlist.setCurrent(0);
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                         }
                     } else {
-                        command = kReplayCmd_Pause;
+                        command = 7;
                         playMoveSound();
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
@@ -438,7 +438,7 @@ void cReplayControlOverlay::updateOverlay()
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (!cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         playMoveSound();
-                        command = kReplayCmd_Pause;
+                        command = 7;
                     }
                 }
             } else if (pressed & PAD_RJOY) {
@@ -455,7 +455,7 @@ void cReplayControlOverlay::updateOverlay()
                             showMessage(kOVCamerasFull);
                         }
                     } else {
-                        command = kReplayCmd_Pause;
+                        command = 7;
                     }
                 }
             }
@@ -465,11 +465,11 @@ void cReplayControlOverlay::updateOverlay()
         cAppMan::TheAppMan->Game->Replay->updateCameraCut(
             cAppMan::TheAppMan->Game->Replay->PlaybackTick);
     }
-    if (command == kReplayCmd_None) {
+    if (command == 0) {
         if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
             gpBXAudio->PauseAudio();
         }
-    } else if (command == kReplayCmd_TogglePause) {
+    } else if (command == 6) {
         gpBXAudio->ResumeAudio();
     } else {
         gpBXAudio->PauseAudio();
@@ -533,7 +533,7 @@ void cReplayControlOverlay::onShow(int arg)
     cAppMan::TheAppMan->Game->Replay->applyCamera();
     Player = cAppMan::TheAppMan->Game->Replay->Player;
     cAppMan::TheAppMan->Game->Replay->fillSaveInfo(&SaveInfo);
-    cAppMan::TheAppMan->Game->Replay->Cmd = kReplayCmd_First;
+    cAppMan::TheAppMan->Game->Replay->Cmd = 1;
     if (FullControls) {
         ControlsTop = 360.0f;
         FullTop = 105.0f;

@@ -232,18 +232,18 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
     Position = position;
     if (Index == 0) {
         switch (EaseMode) {
-        case kCamEase_None:
+        case 0:
             break;
-        case kCamEase_InOut:
+        case 2:
             if (Data->Count < 3) {
                 amount = hermite(0.0f, 1.0f, 0.0f, 0.0f, amount);
                 break;
             }
             // falls through
-        case kCamEase_In:
+        case 1:
             amount = hermite(0.0f, 1.0f, 0.0f, 1.0f, amount);
             break;
-        case kCamEase_Out:
+        case 3:
             if (Data->Count < 3) {
                 amount = hermite(0.0f, 1.0f, 1.0f, 0.0f, amount);
             }
@@ -251,10 +251,10 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
         }
     } else if (Index >= Data->Count - 2) {
         switch (EaseMode) {
-        case kCamEase_None:
+        case 0:
             break;
-        case kCamEase_InOut:
-        case kCamEase_Out:
+        case 2:
+        case 3:
             amount = hermite(0.0f, 1.0f, 1.0f, 0.0f, amount);
             break;
         }

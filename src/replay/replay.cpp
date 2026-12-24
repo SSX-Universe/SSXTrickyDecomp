@@ -117,7 +117,7 @@ void cReplay::reset()
     frameSync();
     State = kPreRace;
     RecordingStartTick = 0xFFFFFFFF;
-    Cmd = kReplayCmd_None;
+    Cmd = 0;
     AutoReplay = 0;
     Loaded = 0;
     ReplayError = false;
@@ -1047,7 +1047,7 @@ void cReplay::update()
         ShowError--;
     }
     NextFrame = 0;
-    if (Cmd == kReplayCmd_Pause) {
+    if (Cmd == 7) {
         State = kPlaybackInput;
     }
     switch (State) {
@@ -1223,13 +1223,13 @@ INCLUDE_ASM("replay/replay", processInput__7cReplay);
 void cReplay::processInput()
 {
     switch (Cmd) {
-    case kReplayCmd_NextHighlight:
-    case kReplayCmd_PreviousHighlight:
+    case 9:
+    case 10:
         rewind();
         stepFrame(1);
         State = kPlaybackUpdate;
         break;
-    case kReplayCmd_First:
+    case 1:
         Playlist = 0;
         rewind();
         stepFrame(1);
@@ -1240,7 +1240,7 @@ void cReplay::processInput()
         }
         startFade();
         break;
-    case kReplayCmd_Last:
+    case 2:
         Playlist = 0;
         lastFrame();
         stepFrame(1);
@@ -1251,7 +1251,7 @@ void cReplay::processInput()
         }
         startFade();
         break;
-    case kReplayCmd_PreviousFrame: {
+    case 3: {
         Playlist = 0;
         cReplayFrame* frame = findFrame(PlaybackTick);
         PlaybackFrame = frame;
@@ -1269,7 +1269,7 @@ void cReplay::processInput()
         startFade();
         break;
     }
-    case kReplayCmd_NextFrame:
+    case 4:
         Playlist = 0;
         if (PlaybackFrame->Next) {
             nextFrame();
@@ -1278,22 +1278,22 @@ void cReplay::processInput()
             startFade();
         }
         break;
-    case kReplayCmd_StepTick:
+    case 5:
         Playlist = 0;
         stepFrame(0);
         State = kPlaybackStep;
         break;
-    case kReplayCmd_Pause:
+    case 7:
         State = kPlaybackInput;
         break;
-    case kReplayCmd_TogglePause:
+    case 6:
         if (State == kPlaybackInput) {
             State = kGamePlayback;
         } else {
             State = kPlaybackInput;
         }
         break;
-    case kReplayCmd_MarkHighlight:
+    case 8:
         State = kInstantPlayback;
         break;
     default:
@@ -1303,7 +1303,7 @@ void cReplay::processInput()
         }
         break;
     }
-    Cmd = kReplayCmd_None;
+    Cmd = 0;
 }
 #endif
 
@@ -1363,7 +1363,7 @@ void cReplay::startReplay(cHighlightPlaylist* arg)
         SaveFrame = saveReplayFrame(RecordTick, 1);
     }
     Playlist = arg;
-    Cmd = kReplayCmd_None;
+    Cmd = 0;
     AutoReplay = 0;
     State = kPlaybackStart;
     rewind();
@@ -3061,7 +3061,7 @@ bool cReplay::load(char** data)
     }
     Playlist = 0;
     State = kPlaybackLoad;
-    Cmd = kReplayCmd_First;
+    Cmd = 1;
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
         cAppMan::TheAppMan->Game->getRider(i)->Unknown5AE0->updateLights();
     }
