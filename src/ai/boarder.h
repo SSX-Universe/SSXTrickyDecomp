@@ -416,8 +416,8 @@ public:
     void flagEventKnockdown(cBoarder* other);
     // Descriptive name: makes the rider go after another one, from a player who has bumped him too often.
     void startAnger(cBoarder* other);
-    // Descriptive name: lowers the anger at the rider he goes after, by what has happened.
-    void coolAnger(int which);
+    // Descriptive name: lowers the anger at the rider he goes after, by what has happened (a tAngerCooling).
+    void coolAnger(int reason);
     // Descriptive name: ends going after another rider when it has lasted six seconds without contact.
     void updateAnger();
     float getDistanceLeft();
