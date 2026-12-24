@@ -3,6 +3,10 @@
 
 #include "common.h"
 #include "math/vector.h"
+// Retail's copies of these headers' inline functions stand in the order box, body, pair (0x149EE8, 0x149EF0, 0x149EF8), the
+// last one defined first.
+#include "object/broadphasepair.h"
+#include "object/rigidbody.h"
 
 class cBxSortObjNode;
 
@@ -20,22 +24,6 @@ struct tBroadPhaseEdge {
     /* 0x08 */ int IsLower;           // 1 for a lower bound, 0 for an upper one
     /* 0x0C */ tBroadPhaseEdge* Next; // the next one along the axis
     /* 0x10 */ tBroadPhaseEdge* Previous;
-};
-
-// Two boxes that overlap. Each box has a list of the pairs it is in. Size 0x20.
-class cBroadPhasePair {
-public:
-    // Descriptive name: whether a box is the second one of the pair.
-    int isSecond(cBroadPhaseBox* box); // 1 if the box is the second one
-    int getIndex(cBroadPhaseBox* box) { return Boxes[1] == box; }
-    // The box that isn't this one.
-    cBroadPhaseBox* getOther(cBroadPhaseBox* box) { return Boxes[!getIndex(box)]; }
-
-    /* 0x00 */ cBroadPhaseBox* Boxes[2];
-    /* 0x08 */ cBroadPhasePair* Next[2]; // the next pair in each box's list
-    /* 0x10 */ cBroadPhasePair* Previous[2];
-    /* 0x18 */ cBroadPhasePair* NextActive; // in the broad phase's own list, or the next free one of the pool
-    /* 0x1C */ cBroadPhasePair* PreviousActive;
 };
 
 // A box a node keeps in the game's broad phase list; a rider has one too. Size 0x88.
