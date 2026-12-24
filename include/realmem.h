@@ -32,21 +32,28 @@ static inline int isInPool(const tMemPool* pool, const void* block)
     return offset > 0 && offset < pool->Size;
 }
 
-// Both forms allocate from the game's pool (bit 0x40000000 of flags) or from REAL (the low 26 bits are its flags), and fill
-// the block: with zeros if the sign bit of flags is set, otherwise with 0xDEADC0DE (new) or 0xDEADC0ED (new[]), so
+// The flags that operator new adds to the library's (MEMF_... in realmemlib.h). Descriptive names. 0x10000000 is also
+// passed once (MeshAnimFrames), but nothing reads it.
+#define MEMF_LIBRARY 0x3FFFFFF  // the bits that REAL__MEM_alloc gets
+#define MEMF_MAYFAIL 0x20000000 // the caller goes on without the block; read by CreateGridMesh only
+#define MEMF_POOL 0x40000000    // from the game's pool, not from the library
+#define MEMF_ZERO 0x80000000    // filled with zeros, not with 0xDEADC0DE
+
+// Both forms allocate from the game's pool (MEMF_POOL) or from REAL, and fill the block:
+// with zeros (MEMF_ZERO), otherwise with 0xDEADC0DE (new) or 0xDEADC0ED (new[]), so
 // uninitialised reads show up. Inline, as in retail. Each has the code itself, as the two forms of delete have
 // (gamedelete.h). Through a shared helper cFE3DState::createButtons falls from a match to 94.0%, the only function that
 // tells the two apart, and only for new: nothing shows it for new[], which follows delete[] here.
 inline void* operator new(unsigned int size, const char* name, int flags)
 {
     void* block;
-    if (flags & 0x40000000) {
+    if (flags & MEMF_POOL) {
         block = MemPool_Alloc(&gBlockMan, size, flags, name, 0, 0);
     } else {
-        block = REAL__MEM_alloc(name, size, flags & 0x3FFFFFF);
+        block = REAL__MEM_alloc(name, size, flags & MEMF_LIBRARY);
     }
     if (block) {
-        if (flags & 0x80000000) {
+        if (flags & MEMF_ZERO) {
             MEM_fill(block, 0, size);
         } else {
             MEM_fill(block, 0xDEADC0DE, size);
@@ -58,13 +65,13 @@ inline void* operator new(unsigned int size, const char* name, int flags)
 inline void* operator new[](unsigned int size, const char* name, int flags)
 {
     void* block;
-    if (flags & 0x40000000) {
+    if (flags & MEMF_POOL) {
         block = MemPool_Alloc(&gBlockMan, size, flags, name, 0, 0);
     } else {
-        block = REAL__MEM_alloc(name, size, flags & 0x3FFFFFF);
+        block = REAL__MEM_alloc(name, size, flags & MEMF_LIBRARY);
     }
     if (block) {
-        if (flags & 0x80000000) {
+        if (flags & MEMF_ZERO) {
             MEM_fill(block, 0, size);
         } else {
             MEM_fill(block, 0xDEADC0ED, size);

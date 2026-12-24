@@ -141,21 +141,21 @@ void cAI::InitPlayers()
     for (int i = 0; i < roster->Count; i++) {
         tRosterEntry* entry = &roster->Entries[i];
         if (entry->SlotId < 0) {
-            Computers[NumberOfComputersAllocated] = new ("Computer", 0x80000000) cComputer(kBucket_Riders);
+            Computers[NumberOfComputersAllocated] = new ("Computer", MEMF_ZERO) cComputer(kBucket_Riders);
             Computers[NumberOfComputersAllocated]->createModelBanks(0);
             Computers[NumberOfComputersAllocated]->setEntry(NumberOfRidersAllocated, entry);
             Boarders[NumberOfRidersAllocated++] = Computers[NumberOfComputersAllocated++];
         } else {
             Inputs[NumberOfPlayersAllocated]->setDefaults(cAppMan::TheAppMan->Pads->GetPad(entry->SlotId));
-            Players[NumberOfPlayersAllocated] = new ("Player", 0x80000000) cPlayer(kBucket_Riders);
+            Players[NumberOfPlayersAllocated] = new ("Player", MEMF_ZERO) cPlayer(kBucket_Riders);
             Players[NumberOfPlayersAllocated]->createModelBanks(0);
             Players[NumberOfPlayersAllocated]->setEntry(NumberOfRidersAllocated, entry);
             Players[NumberOfPlayersAllocated]->setInput(Inputs[NumberOfPlayersAllocated]);
             Boarders[NumberOfRidersAllocated++] = Players[NumberOfPlayersAllocated++];
         }
     }
-    TextureArchive.open("data/char/texps2.big", 0x10);
-    ModelArchive.open("data/char/mdlps2.big", 0x10);
+    TextureArchive.open("data/char/texps2.big", MEMF_FROMTOP);
+    ModelArchive.open("data/char/mdlps2.big", MEMF_FROMTOP);
     BoarderLoad.setArchives(&ModelArchive, 0, &TextureArchive);
 }
 #endif

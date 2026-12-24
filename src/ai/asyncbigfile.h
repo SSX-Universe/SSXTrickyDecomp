@@ -1,6 +1,8 @@
 #ifndef AI_ASYNCBIGFILE_H
 #define AI_ASYNCBIGFILE_H
 
+#include "realmemlib.h"
+
 struct tBigFileRequest;
 
 // Loads files from an archive (.big) in the background. Its functions' names are descriptive, but for func_0023BEA8. Size 0x14.

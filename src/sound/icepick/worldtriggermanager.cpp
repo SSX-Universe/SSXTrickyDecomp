@@ -826,7 +826,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadChantBanks__20cWorldTrigger
 // the file gives as MAC1, MAC2, ..., MOBY1, ...
 void cWorldTriggerManager::LoadChantBanks(const char* path)
 {
-    FileParser parser(path, 0x10);
+    FileParser parser(path, MEMF_FROMTOP);
     NumCharChantBanks = -1;
     NumGenChantBanks = -1;
     if (parser.FindSection("COUNT")) {

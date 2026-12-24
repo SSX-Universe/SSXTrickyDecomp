@@ -543,7 +543,7 @@ void cCrowdSys::CROWD_Init(const char* configName, const char* level, int numIns
     for (i = 0; i < numInstances; i++) {
         mpCrowdInstances[i].mBank = bank;
     }
-    FileParser file(configName, 0x10);
+    FileParser file(configName, MEMF_FROMTOP);
     file.rewind();
     if (file.FindSection("GLOBAL")) {
         CROWD_ReadSection(file);

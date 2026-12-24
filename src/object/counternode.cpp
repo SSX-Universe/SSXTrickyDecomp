@@ -129,7 +129,7 @@ void cControllerNode::runCollideScript(cBoarder* rider, const tCollideInfo* star
 {
     int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
     if (script != -1) {
-        new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
+        new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
     }
 }
 #endif
@@ -140,7 +140,7 @@ void cControllerNode::makeThisDead()
 {
     tInstanceRecord* inst = Instance;
     delete this;
-    new ("DeadNode", 0x40000000) cDeadNode(inst, 0);
+    new ("DeadNode", MEMF_POOL) cDeadNode(inst, 0);
 }
 #endif
 
@@ -171,7 +171,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
             }
             delete inst->m_pActiveNode;
         }
-        new ("DeadNode", 0x40000000) cDeadNode(inst, 0);
+        new ("DeadNode", MEMF_POOL) cDeadNode(inst, 0);
         break;
     case kMakeDead_DeadAndStopped:
         if (inst->m_pActiveNode != 0) {
@@ -180,7 +180,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
             }
             delete inst->m_pActiveNode;
         }
-        new ("DeadNode", 0x40000000) cDeadNode(inst, 1);
+        new ("DeadNode", MEMF_POOL) cDeadNode(inst, 1);
         break;
     case kMakeDead_Restore:
         if (inst->m_pActiveNode != 0) {
@@ -189,7 +189,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
             }
             delete inst->m_pActiveNode;
         }
-        new ("RestoreNode", 0x40000000) cRestoreNode(inst);
+        new ("RestoreNode", MEMF_POOL) cRestoreNode(inst);
         break;
     }
 }
