@@ -6,7 +6,8 @@ class cCourseData;
 
 // The functions of world/coursedata; the class cCourseData is in object/objunknown346488.h.
 
-extern const char kPolyModelExtension[]; // ".pbd", the extension of the model files
+// Descriptive name: the extension of the course's polygon model files.
+extern const char kPolyModelExtension[];
 
 // Loads a course, or with -1 the front end's scene.
 // Descriptive name: Loads a course's files.

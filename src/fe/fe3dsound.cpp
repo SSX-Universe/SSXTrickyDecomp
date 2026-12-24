@@ -403,7 +403,7 @@ INCLUDE_ASM("fe/fe3dsound", playPanelCloseSound__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::playPanelCloseSound()
 {
-    gpBXAudio->func_002128D8();
+    gpBXAudio->PlayPanelClose();
 }
 #endif
 
@@ -411,7 +411,7 @@ INCLUDE_ASM("fe/fe3dsound", playPanelOpenSound__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::playPanelOpenSound()
 {
-    gpBXAudio->func_00212960();
+    gpBXAudio->PlayPanelOpen();
 }
 #endif
 

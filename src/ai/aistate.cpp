@@ -32,20 +32,20 @@ void cRaceHandler::func_00115100(cAI& ai)
         const tRiderStats& score = ai.Boarders[i]->RiderMetrix.Totals;
         order[i] = i;
         switch (mode) {
-        case 0:
+        case kGameModePracticeKnockdown:
             keys[i] = score.NumFrags - score.NumDeaths;
             break;
-        case 3:
-        case 5:
+        case kGameModePracticeShowoff:
+        case kGameModeCircuitShowoff:
             keys[i] = score.TotalPoints;
             break;
-        case 6:
+        case kGameModeLesson:
             keys[i] = i;
             break;
-        case 1:
-        case 2:
-        case 4:
-        case 7:
+        case kGameModePracticeFreeride:
+        case kGameModePracticeRace:
+        case kGameModeCircuitRace:
+        case kGameModePracticeTimedRace:
         default: {
             cBoarder* rider = ai.Boarders[i];
             if (rider->FinishTime >= 0) {
@@ -77,7 +77,7 @@ void cRaceHandler::func_00115100(cAI& ai)
     float table2[6] = {-1869.0436f, -2147.7544f, -2427.94f, -2937.5317f, -3560.3767f, -4086.2075f};
     float table3[6] = {5014.8394f, 4519.0815f, 4034.013f, 4097.2847f, 3029.9338f, 2022.4232f};
     switch (mode) {
-    case 0:
+    case kGameModePracticeKnockdown:
         for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
             ai.Boarders[i]->LoCheckOffset = -517.34393f;
             ai.Boarders[i]->HiCheckOffset = 517.34393f;
@@ -87,8 +87,8 @@ void cRaceHandler::func_00115100(cAI& ai)
             ai.Boarders[order[i]]->Unknown100 = order[i - 1];
         }
         break;
-    case 2:
-    case 4: {
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace: {
         int computers[6];
         int players[4];
         int numComputers = 0;
@@ -157,7 +157,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             float done = (length - rider->MinDistanceLeft) / length;
             rider->HiCheckOffset = length;
             rider->LoCheckOffset = -length;
-            if (mode == 4) {
+            if (mode == kGameModeCircuitRace) {
                 switch (static_cast<unsigned short>(gGameData.Roster.Unknown330)) {
                 case 0:
                     finishScale = 1.0f;
@@ -189,7 +189,7 @@ void cRaceHandler::func_00115100(cAI& ai)
                 }
             }
             if (target->RaceRanking > rider->RaceRanking) {
-                float limit = mode == 2 ? table1[computers[i]] : table3[computers[i]];
+                float limit = mode == kGameModePracticeRace ? table1[computers[i]] : table3[computers[i]];
                 if (limit < 0.0f) {
                     limit = length;
                 } else {
@@ -201,7 +201,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             } else if (target->MinDistanceLeft < finish) {
                 rider->LoCheckOffset = -length;
             } else {
-                float limit = mode == 2 ? table0[computers[i]] : table2[computers[i]];
+                float limit = mode == kGameModePracticeRace ? table0[computers[i]] : table2[computers[i]];
                 if (limit > 0.0f) {
                     limit = -length;
                 } else {

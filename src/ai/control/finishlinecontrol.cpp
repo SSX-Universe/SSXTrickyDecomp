@@ -71,19 +71,19 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
             cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
-            if (roster.Mode == 5 || roster.Mode == 3) {
+            if (roster.Mode == kGameModeCircuitShowoff || roster.Mode == kGameModePracticeShowoff) {
                 if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == 3) {
                     scheduleBadReaction(1);
                 } else {
                     scheduleGoodReaction(1, 0.0f);
                 }
-            } else if (roster.Mode == 7) {
+            } else if (roster.Mode == kGameModePracticeTimedRace) {
                 if (RaceRanking == 0 && static_cast<float>(FinishTime) < static_cast<float>(roster.TimeToBeat)) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
                 }
-            } else if (roster.Mode == 6) {
+            } else if (roster.Mode == kGameModeLesson) {
                 if (cAppMan::TheAppMan->Game->LessonMan->Unknown64) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
