@@ -254,3 +254,5 @@ _Unknown/unk_0010AFE0
 ai/motion/wipeoutmotion
 ai/motion/groundmotion
 ai/motion/railslidemotion
+ai/control/gatecontrol
+ai/control/lessonwaitcontrol

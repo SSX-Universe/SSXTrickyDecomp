@@ -1,7 +1,7 @@
 # The map of tools/rename_unit.py: old unit, new unit, real or descriptive, source of the name.
 _Unknown/tu_001000B8	ai/control/spincontrol	real	SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl
 _Unknown/tu_00102FB0	ai/control/cruisecontrol	real	SSX 3 ai/control/cruisecontrol, after the first of its eight control classes
-_Unknown/tu_00105BC0	ai/control/sitcontrol	descriptive	cSitAndWaitControl and cGetupFromSitControl; SSX 3 has both in its gatecontrol
+_Unknown/tu_00105BC0	ai/control/gatecontrol	real	joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol
 _Unknown/tu_00105DC0	ai/control/gatecontrol	real	SSX 3 ai/control/gatecontrol, whose one class rocks and launches at the gate; cGate2BaseControl, cGateAnticipateControl, cGateLaunchControl
 _Unknown/tu_00106500	ai/control/lessonwaitcontrol	descriptive	cLessonWaitControl
 _Unknown/tu_00108110	ai/control/wipeoutcontrol	real	SSX 3 ai/control/wipeoutcontrol; cWipeOutControl and cWipeOutRecoverControl

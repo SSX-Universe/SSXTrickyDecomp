@@ -105,8 +105,7 @@ segments:
       - { type: asm, start: 0x001000, vram: 0x100000, name: lib/sdk/sce/crt0 }
       - [0x10b8, cpp, ai/control/spincontrol]
       - [0x3fb0, cpp, ai/control/cruisecontrol]
-      - [0x6bc0, cpp, ai/control/sitcontrol]  # descriptive
-      - [0x6dc0, cpp, ai/control/gatecontrol]
+      - [0x6bc0, cpp, ai/control/gatecontrol]
       - [0x7500, cpp, ai/control/lessonwaitcontrol]  # descriptive
       - [0x75c8, cpp, ai/control/finishlinecontrol]
       - [0x7dc0, cpp, ai/control/railslidecontrol]
@@ -683,7 +682,9 @@ segments:
       # --- .rodata
       - [0x260700, .rodata, ai/control/spincontrol]
       - [0x260ec0, .rodata, ai/control/cruisecontrol]
-      - [0x261610, .rodata, ai/control/sitcontrol]
+      - [0x261610, .rodata, ai/control/gatecontrol]
+      - [0x261ce8, .rodata, ai/control/lessonwaitcontrol]
+      - [0x262340, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x262350, .rodata, ai/control/finishlinecontrol]
       - [0x262a10, .rodata, ai/control/railslidecontrol]
       - [0x262fd0, .rodata, ai/control/wipeoutcontrol]
