@@ -49,7 +49,8 @@ public:
 
 // What a rider's score events show on the HUD. The type's name and the prefix are SSX 3's, as are LosePoints, EarnPoints,
 // EarnRepeatPoints, Frag, Death, TrickName, CheckpointTime, TrickMultiplier, EarnComboPoints and EarnAirTimePoints (the same
-// events there, with other numbers). The rest are descriptive names. Nothing raises 14, which the HUD can draw.
+// events there, with other numbers). The rest are descriptive names. The HUD has a text
+// for Combo, but nothing raises it.
 enum eHUDFXID {
     kHFX_None = 0,
     kHFX_LosePoints = 1,
@@ -65,6 +66,7 @@ enum eHUDFXID {
     kHFX_CheckpointTime = 11,
     kHFX_TrickMultiplier = 12,
     kHFX_LapsLeft = 13,
+    kHFX_Combo = 14,
     kHFX_EarnComboPoints = 15,
     kHFX_EarnAirTimePoints = 16,
     kHFX_TrickGoal = 17,

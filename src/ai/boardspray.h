@@ -143,13 +143,13 @@ public:
 struct tBoardTrailRecord {
     tBoardTrailRecord() {}
 
-    /* 0x00 */ t4Vector Left;
-    /* 0x10 */ t4Vector Right;
-    /* 0x20 */ float LeftLight; // the left edge's share of the light
-    /* 0x24 */ float RightLight; // the right edge's
+    /* 0x00 */ t4Vector Right;
+    /* 0x10 */ t4Vector Left;
+    /* 0x20 */ float RightLight; // the right edge's share of the light
+    /* 0x24 */ float LeftLight; // the left edge's
     /* 0x28 */ float Fade; // fades the record in and out
-    /* 0x2C */ float LeftAlpha;
-    /* 0x30 */ float RightAlpha;
+    /* 0x2C */ float RightAlpha;
+    /* 0x30 */ float LeftAlpha;
     /* 0x34 */ eSurfaceType SurfaceType; // of the snow under the rider
     /* 0x38 */ bool IsEnd; // the strip stops here
     /* 0x3C */ float Width; // of the texture
@@ -171,8 +171,8 @@ public:
                 if (Records[index].Fade < 0.0f) {
                     Records[index].Fade = 0.0f;
                 }
-                Records[index].LeftAlpha = Records[index].LeftLight * Records[index].Fade;
                 Records[index].RightAlpha = Records[index].RightLight * Records[index].Fade;
+                Records[index].LeftAlpha = Records[index].LeftLight * Records[index].Fade;
             }
         }
     }
@@ -195,7 +195,7 @@ public:
     /* 0x1940 */ int NextRecord;
     /* 0x1944 */ int NumRecords;
     /* 0x1948 */ float TrailFade; // goes up to 1 while the trail is made
-    /* 0x194C */ float LightSide; // the side the light is on, from -1 to 1
+    /* 0x194C */ float LightSide; // the side the light is on, from -1 (right) to 1 (left)
     /* 0x1950 */ bool RecordDrawn; // whether the current record is drawn
     /* 0x1954 */ char Unknown1954[0xC];
     /* 0x1960 */ t4Vector LastPosition; // where the last record was made

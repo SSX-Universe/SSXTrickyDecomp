@@ -288,9 +288,13 @@ void cPS2FogVolume::unknownSlot2()
 {
 }
 
+// Descriptive names: how far away the spheres start, and over what depth from there on they fade in.
+#define FOG_NEAREST 500.0f
+#define FOG_FADE_DEPTH 2101.9497f
+
 INCLUDE_ASM("render/fogman", render__13cPS2FogVolumeRC8t4Matrixif);
 #ifdef SKIP_ASM
-// Draws the spheres as sprites, nearest first. Those within 500 are left out and fade in up to about 2,600. With clip
+// Draws the spheres as sprites, nearest first. Those too near are left out, and the next ones fade in. With clip
 // set, a sprite with both corners outside the same clip edge is dropped. The sprites aren't counted against the table's
 // 100.
 void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
@@ -308,7 +312,7 @@ void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
     libc__qsort(gFogSortKeys, NumSpheres, sizeof(tFogSortKey), compareFogDepth);
     int count = 0;
     for (i = 0; i < NumSpheres; i++) {
-        if (static_cast<float>(gFogSortKeys[i].miZ) > 500.0f) {
+        if (static_cast<float>(gFogSortKeys[i].miZ) > FOG_NEAREST) {
             int index = gFogSortKeys[i].mIdx;
             float inverseW = 1.0f / ScreenPositions[index].w();
             ScreenPositions[index].w() = inverseW;
@@ -327,8 +331,8 @@ void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
             gFogParticles[count].Colour.R = Colours[index].R;
             gFogParticles[count].Colour.G = Colours[index].G;
             gFogParticles[count].Colour.B = Colours[index].B;
-            if (static_cast<float>(gFogSortKeys[i].miZ) < 2601.9497f) {
-                float fade = (static_cast<float>(gFogSortKeys[i].miZ) - 500.0f) / 2101.9497f;
+            if (static_cast<float>(gFogSortKeys[i].miZ) < FOG_NEAREST + FOG_FADE_DEPTH) {
+                float fade = (static_cast<float>(gFogSortKeys[i].miZ) - FOG_NEAREST) / FOG_FADE_DEPTH;
                 gFogParticles[count].Colour.A = Colours[index].A * (fade * fade) * alpha;
             } else {
                 gFogParticles[count].Colour.A = Colours[index].A * alpha;

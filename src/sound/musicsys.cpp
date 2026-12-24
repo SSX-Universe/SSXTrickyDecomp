@@ -67,7 +67,7 @@ int loadSlotBank(int index, const char* file)
     if (!buffer) {
         return -39;
     }
-    if (SNDbankadd(&handle, buffer) == 7) {
+    if (SNDbankadd(&handle, buffer) == SNDBANKADD_KEEPHEADER) {
         int size = SNDbankheadersize(handle);
         void* block = _MEM_allocz("PATHXbkh", size, 0);
         if (block) {
@@ -114,11 +114,11 @@ int PATH_milliseconds()
 
 INCLUDE_ASM("sound/musicsys", PATHI_memsize);
 #ifdef SKIP_ASM
-int PATHI_memsize(int requests, int priority)
+int PATHI_memsize(int requests, int packets)
 {
     int size = 0;
-    if (priority > 0) {
-        size = SNDSTRM_overhead(requests, priority) + 0x20000;
+    if (packets > 0) {
+        size = SNDSTRM_overhead(requests, packets) + 0x20000;
     }
     return size;
 }
@@ -126,8 +126,8 @@ int PATHI_memsize(int requests, int priority)
 
 INCLUDE_ASM("sound/musicsys", PATHI_createplayer);
 #ifdef SKIP_ASM
-// Opens a player slot on a stream, or (with no priority) on a bank file; returns the slot, or an error.
-int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size)
+// Opens a player slot on a stream, or (with no packets) on a bank file; returns the slot, or an error.
+int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size)
 {
     int index = FindFreePathSlot();
     if (index < 0) {
@@ -148,8 +148,8 @@ int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int pr
         base--;
     }
     sprintf(gPathSlots[index].Name, "%-8s", base + 1);
-    if (priority > 0) {
-        gPathSlots[index].Handle = SNDSTRM_create(&gPathSlots[index].Opts, requests, priority, buffer, size);
+    if (packets > 0) {
+        gPathSlots[index].Handle = SNDSTRM_create(&gPathSlots[index].Opts, requests, packets, buffer, size);
     } else {
         gPathSlots[index].IsBank = 1;
         gPathSlots[index].Handle = loadSlotBank(index, name);
@@ -406,15 +406,15 @@ void pathxSND_releasehold(int index, int hold)
 
 INCLUDE_ASM("sound/musicsys", pathxSND_fade);
 #ifdef SKIP_ASM
-int pathxSND_fade(int index, int value, int time)
+int pathxSND_fade(int index, int volume, int time)
 {
     SNDSYS_entercritical();
-    gPathSlots[index].Pending = value;
+    gPathSlots[index].Pending = volume;
     int result;
     if (gPathSlots[index].IsBank) {
-        result = SNDautovol(gPathSlots[index].Stream, time / 10, value);
+        result = SNDautovol(gPathSlots[index].Stream, time / 10, volume);
     } else {
-        result = SNDSTRM_autovol(gPathSlots[index].Handle, time, value);
+        result = SNDSTRM_autovol(gPathSlots[index].Handle, time, volume);
     }
     SNDSYS_leavecritical();
     return result;
@@ -423,7 +423,7 @@ int pathxSND_fade(int index, int value, int time)
 
 INCLUDE_ASM("sound/musicsys", pathxSND_setvolume);
 #ifdef SKIP_ASM
-int pathxSND_setvolume(int index, int value)
+int pathxSND_setvolume(int index, int volume)
 {
     return 0;
 }
@@ -571,32 +571,32 @@ INCLUDE_ASM("sound/musicsys", Resume__12cMusicStream);
 void cMusicStream::Resume()
 {
     SNDSYS_entercritical();
-    SNDSTRM_pitchmult(GetHandle(), 0x1000); // 1.0
+    SNDSTRM_pitchmult(GetHandle(), SOUND_PITCH_NORMAL);
     SNDSYS_leavecritical();
 }
 #endif
 
 INCLUDE_ASM("sound/musicsys", sendEvent__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::sendEvent(int value)
+void cMusicStream::sendEvent(int event)
 {
-    PATH_event(mHandle, value, 0);
+    PATH_event(mHandle, event, 0);
 }
 #endif
 
 INCLUDE_ASM("sound/musicsys", sendUrgentEvent__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::sendUrgentEvent(int value)
+void cMusicStream::sendUrgentEvent(int event)
 {
-    PATH_event(mHandle, value, 1);
+    PATH_event(mHandle, event, 1);
 }
 #endif
 
 INCLUDE_ASM("sound/musicsys", SetControl__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::SetControl(int arg)
+void cMusicStream::SetControl(int level)
 {
-    PATH_control(mHandle, arg);
+    PATH_control(mHandle, level);
 }
 #endif
 
@@ -830,7 +830,7 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     mParser.rewind();
     mNumSongs = 0;
     char* section;
-    while (mNumSongs < 32 && (section = mParser.FindNextSection()) != 0) {
+    while (mNumSongs < MAX_SONGS && (section = mParser.FindNextSection()) != 0) {
         if (stricmp_(section, "GLOBAL") == 0) {
             continue;
         }
@@ -872,7 +872,7 @@ void cMusicSys::SetSectionSongs(const char* section)
     NumActiveSongs = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
-        while (!file.IsEOF() && getNumActiveSongs() < 4) {
+        while (!file.IsEOF() && getNumActiveSongs() < MAX_ACTIVE_SONGS) {
             if (stricmp_("SONG", file.GetName()) == 0) {
                 char song[64];
                 file.AssignString("SONG", song);
@@ -968,15 +968,15 @@ void cMusicSys::MUSIC_Stop()
 
 INCLUDE_ASM("sound/musicsys", MUSIC_Event__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::MUSIC_Event(int value)
+void cMusicSys::MUSIC_Event(int event)
 {
-    if (value == RACE_MUSIC_FINISH && mSongPlaying == 0) {
+    if (event == RACE_MUSIC_FINISH && mSongPlaying == 0) {
         return;
     }
     if (mSongInstance) {
-        mSongInstance->sendEvent(value);
+        mSongInstance->sendEvent(event);
     }
-    if (value == RACE_MUSIC_FINISH) {
+    if (event == RACE_MUSIC_FINISH) {
         mSongPlaying = 0;
     }
 }
@@ -984,15 +984,15 @@ void cMusicSys::MUSIC_Event(int value)
 
 INCLUDE_ASM("sound/musicsys", sendUrgentEvent__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::sendUrgentEvent(int value)
+void cMusicSys::sendUrgentEvent(int event)
 {
-    if (value == RACE_MUSIC_FINISH && mSongPlaying == 0) {
+    if (event == RACE_MUSIC_FINISH && mSongPlaying == 0) {
         return;
     }
     if (mSongInstance) {
-        mSongInstance->sendUrgentEvent(value);
+        mSongInstance->sendUrgentEvent(event);
     }
-    if (value == RACE_MUSIC_FINISH) {
+    if (event == RACE_MUSIC_FINISH) {
         mSongPlaying = 0;
     }
 }
@@ -1000,10 +1000,10 @@ void cMusicSys::sendUrgentEvent(int value)
 
 INCLUDE_ASM("sound/musicsys", SetControl__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::SetControl(int arg)
+void cMusicSys::SetControl(int level)
 {
     if (mSongInstance) {
-        mSongInstance->SetControl(arg);
+        mSongInstance->SetControl(level);
     }
 }
 #endif
@@ -1041,13 +1041,14 @@ void cMusicSys::MUSIC_FadeOut(float seconds)
 
 INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolume__9cMusicSysScf);
 #ifdef SKIP_ASM
-void cMusicSys::MUSIC_FadeVolume(signed char value, float seconds)
+void cMusicSys::MUSIC_FadeVolume(signed char volume, float seconds)
 {
-    if (mSongInstance && value != mSongInstance->mVolume) {
+    if (mSongInstance && volume != mSongInstance->mVolume) {
         int current = mSongInstance->mVolume;
-        mFadeStep = (value - current) / 25 / seconds;
+        mFadeStep = (volume - current) / 25 / seconds;
         mFadeVolume = current;
-        mFadeTarget = value;
+        mFadeTarget = volume;
+        // 25 steps a second
         MONITOR_Create(40, static_cast<tMonitorCallback>(&cMusicSys::MUSIC_FadeVolumeCallback), 0, 0, 0, 0, 0);
     }
 }
@@ -1084,11 +1085,11 @@ int cMusicSys::getNumActiveSongs()
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SelectSong__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::MUSIC_SelectSong(int count)
+void cMusicSys::MUSIC_SelectSong(int index)
 {
     CurrentSong = -1;
     MUSIC_NextSong();
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < index; i++) {
         MUSIC_NextSong();
     }
 }
@@ -1432,4 +1433,4 @@ INCLUDE_ASM("sound/musicsys", func_00225F60__FPv);
 #include "sound/musicsys.h"
 
 cMusicSys* gMusicSys = 0;
-tPathSlot gPathSlots[24] = { { 0 } };
+tPathSlot gPathSlots[NUM_PATH_SLOTS] = { { 0 } };

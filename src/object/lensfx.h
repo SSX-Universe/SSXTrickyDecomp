@@ -43,7 +43,6 @@ struct tLensQuad {
 // A light's halo on the screen: two upright rectangles and a turned one (descriptive name). Size 0xD0.
 struct tLensHalo {
     /* 0x00 */ int Active; // nothing is drawn while this is 0
-    /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ t4Vector Centre; // on the screen
     /* 0x20 */ float Depth; // of a point a little nearer to the camera
     /* 0x24 */ tLensRect TestBox; // where the depth is tested
@@ -73,7 +72,6 @@ struct tLensRayAlpha {
 // to Visibility. Size 0x360.
 struct tLensSun {
     /* 0x000 */ int Active; // nothing is drawn while this is 0
-    /* 0x004 */ char Unknown004[0xC];
     /* 0x010 */ t4Vector Centre; // on the screen
     /* 0x020 */ float Depth;
     /* 0x024 */ tLensRect TestBox; // where the depth is tested
@@ -91,7 +89,6 @@ struct tLensSun {
     /* 0x088 */ int NumPoints;
     /* 0x08C */ t2Vector Points[45];
     /* 0x1F4 */ tLensRayAlpha Alphas[45];
-    /* 0x35C */ char Unknown35C[4];
 };
 
 // An entry of the rays' table at kSunRays (descriptive name).
@@ -146,7 +143,6 @@ public:
     /* 0x0018 */ int TextureWidth;
     /* 0x001C */ int TextureHeight;
     /* 0x0020 */ int NumViews[NUM_LENS_BUFFERS];
-    /* 0x0028 */ char Unknown0028[8];
     /* 0x0030 */ tViewInfo Views[NUM_LENS_BUFFERS][MAX_LENS_VIEWS];
     /* 0x01B0 */ int NumHalos[NUM_LENS_BUFFERS][MAX_LENS_VIEWS];
     /* 0x01C0 */ tLensHalo Halos[NUM_LENS_BUFFERS][MAX_LENS_VIEWS][MAX_LENS_HALOS];

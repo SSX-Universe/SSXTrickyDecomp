@@ -7,25 +7,13 @@
 #include "bx/bxobjnode.h"
 #include "object/instancerecord.h"
 #include "object/materialrecord.h"
+#include "object/nodesignals.h"
 #include "replay/recordheader.h"
 
 // Descriptive name: whether a node is of a type.
 inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjNodeType == type; }
 
 class cControllerNode;
-
-// Descriptive names: what a script can tell every node (cControllerNode::signal).
-enum tNodeSignal {
-    kNodeSignal_Start = 7, // the instance's emitters and spline path go on
-    kNodeSignal_Stop = 8,
-};
-
-// Descriptive names: how a counter node counts.
-enum tCounterSignal {
-    kCounterSignal_CountOnce = 1, // each number once
-    kCounterSignal_CountInOrder = 2, // and only after the number before it
-    kCounterSignal_Count = 3,
-};
 
 // Descriptive names: what a script does to an instance and its node.
 enum tMakeDeadType {
@@ -40,9 +28,16 @@ class cWorldIntersectType;
 struct tCollideInfo;
 struct tIntersectInfo;
 
+// What every command that makes something starts with (cScriptNode gives the command itself).
+struct tMakeNodeData {
+    // Descriptive names.
+    /* 0x00 */ int CommandType; // a tScriptCommandType
+    /* 0x04 */ int CommandSize;
+    /* 0x08 */ int Kind; // what to make: an ATYPE_ type, or a tScriptEffect
+};
+
 // What a script asks for to take an instance out of the world or put it back.
-struct tMakeDeadData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeDeadData : tMakeNodeData {
     /* 0x0C */ int Type; // a tMakeDeadType
 };
 
@@ -92,7 +87,7 @@ public:
 // Keeps an instance that is out of use.
 class cDeadNode : public cControllerNode {
 public:
-    cDeadNode(tInstanceRecord* inst, int flag);
+    cDeadNode(tInstanceRecord* inst, int stopped);
     virtual ~cDeadNode();
     virtual void expire(const bool runscript) {}
     virtual void loseFocus() {}
@@ -120,8 +115,7 @@ public:
     /* 0x0C */ int Timeout; // ticks until it expires
 };
 
-struct tMakeCounterData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeCounterData : tMakeNodeData {
     /* 0x0C */ int StartCount;
     /* 0x10 */ float Timeout;
 };

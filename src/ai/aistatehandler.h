@@ -10,7 +10,7 @@ class cAI;
 // handlers; they live inside the cAI.
 class cAIStateHandler {
 public:
-    // Retail has a body for OnLoseState only, among the copies of inline functions in ai/ai.
+    // A state need not do anything when it ends.
     virtual void OnGainState(cAI& ai) = 0;
     virtual void OnLoseState(cAI& ai) {}
     virtual void OnUpdate(cAI& ai) = 0;
@@ -109,8 +109,7 @@ public:
     virtual void OnUpdate(cAI& ai);
 };
 
-// The step the end of a race is at (descriptive names; cEndRaceHandler::OnUpdate goes through them). An enum and not an
-// int, because retail reads the riders' count past the stores to it.
+// The step the end of a race is at (descriptive names; cEndRaceHandler::OnUpdate goes through them).
 enum tEndRaceStep {
     kEndRace_RivalScene = 0, // the scene with the rival who went for the player most, if one did
     kEndRace_RivalSceneLoading = 1,

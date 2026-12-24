@@ -14,17 +14,22 @@ enum tCamCueType {
     kCue_ChaseNear = 0x5,
     kCue_ChaseFar = 0x6,
     kCue_Hold = 0x7,
+    kCue_KeepCamera = 0x8, // a kCue_UseCamera does nothing from here on
+    kCue_ReleaseCamera = 0x9,
     kCue_RandomScript = 0xA,
     kCue_CallScript = 0xB,
+    kCue_UseCamera = 0xC, // the camera in use, once more
     kCue_Restart = 0xD,
     kCue_StartScene = 0xE,
     kCue_StopScene = 0xF,
     kCue_EndPreraceAmbience = 0x11,
     kCue_StartPreraceAmbience = 0x12,
+    kCue_UnusedValue = 0x16, // sets a value that nothing reads
     kCue_Fade = 0x17,
     kCue_LeanFully = 0x18,
     kCue_LeanNormally = 0x19,
     kCue_StopAfterFinish = 0x1B,
+    kCue_Blend2 = 0x1C, // the same as kCue_Blend
     kCue_IgnoreRegions = 0x1E,
     kCue_WaitForAnimation = 0x1F,
     kCue_Stop = 0x20,
@@ -63,7 +68,7 @@ struct tCamDirectorCue {
     /* 0x10 */ int Type;
     /* 0x14 */ int EaseMode; // a tCamEase
     /* 0x18 */ float Speed;  // along the path of a kCue_Path
-    /* 0x1C */ float Chance; // of a kCue_RandomScript, in percent
+    /* 0x1C */ float Chance; // of a kCue_RandomScript, in percent; also the value of a kCue_UnusedValue
     /* 0x20 */ float Start; // in seconds from the start of the script
     /* 0x24 */ float End;
     /* 0x28 */ int Number;  // of the lines to say or of the script

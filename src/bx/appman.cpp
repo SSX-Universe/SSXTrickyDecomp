@@ -69,21 +69,20 @@ INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 extern int gRenderAfterUpdates;
 
 // Descriptive name: runs one module: starts it, steps it while it runs, then deletes it and makes the next one.
-// Written in place it doesn't match.
 inline void cAppMan::runOneModule()
 {
     int steps = 0;
-    int done = 0;
+    int isEnding = 0;
     ActiveModule->Init();
     endLoadModule();
     ActiveModule->gainFocus();
     Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
-        if (Quit || (!done && Module && Module->continueLoad())) {
-            done = 1;
+        if (Quit || (!isEnding && Module && Module->continueLoad())) {
+            isEnding = 1;
         }
-        if (done && ActiveModule->loseFocus()) {
+        if (isEnding && ActiveModule->loseFocus()) {
             delete ActiveModule;
             ActiveModule = 0;
             if (!Quit) {
@@ -201,7 +200,7 @@ INCLUDE_ASM("bx/appman", func_0017CBC8);
 
 INCLUDE_ASM("bx/appman", func_0017CC08);
 
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// These stay after the functions: the static initialiser is named after the first global of the file.
 class cApplication;
 cApplication* cAppMan::TheAppMan = 0;
 int gRenderAfterUpdates = 1;

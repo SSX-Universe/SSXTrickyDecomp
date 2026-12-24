@@ -102,7 +102,7 @@ inline float fATan2(float y, float x)
 } // namespace Math
 } // namespace EA
 
-// Wraps an angle in radians into [-pi, pi).
+// Wraps an angle in radians into [-pi, pi). The factor is 1 / (2 * pi).
 inline float minradian(float angle)
 {
     return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * (2.0f * EA::Math::kPi);

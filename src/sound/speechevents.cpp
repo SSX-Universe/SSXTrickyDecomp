@@ -190,10 +190,10 @@ int addBigJumpEvent(const int& choice)
 
 INCLUDE_ASM("sound/speechevents", addComboEvent__FRCi);
 #ifdef SKIP_ASM
-int addComboEvent(const int& choice)
+int addComboEvent(const int& size)
 {
     BEGIN_SPEECH_EVENT(0x1002031);
-    event[1] = choice;
+    event[1] = size;
     return iSPCH_AddEvent(event);
 }
 #endif
@@ -330,10 +330,10 @@ int addUberTrickEvent()
 
 INCLUDE_ASM("sound/speechevents", addScoreLineEvent__FRCi);
 #ifdef SKIP_ASM
-int addScoreLineEvent(const int& choice)
+int addScoreLineEvent(const int& score)
 {
     BEGIN_SPEECH_EVENT(0x100204E);
-    event[1] = choice;
+    event[1] = score;
     return iSPCH_AddEvent(event);
 }
 #endif
@@ -359,10 +359,10 @@ int addKnockdownEvent(const int& relation)
 
 INCLUDE_ASM("sound/speechevents", addShortcutStartEvent__FRCi);
 #ifdef SKIP_ASM
-int addShortcutStartEvent(const int& choice)
+int addShortcutStartEvent(const int& shortcut)
 {
     BEGIN_SPEECH_EVENT(0x1002051);
-    event[1] = choice;
+    event[1] = shortcut;
     return iSPCH_AddEvent(event);
 }
 #endif
@@ -815,12 +815,12 @@ int addRelationsEvent(const int& track, const int& others, const int& speaker, c
 
 INCLUDE_ASM("sound/speechevents", addRaceResultEvent__FRCiT0T0T0T0);
 #ifdef SKIP_ASM
-int addRaceResultEvent(const int& position, const int& choice2, const int& language, const int& record,
+int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& record,
     const int& choice5)
 {
     BEGIN_SPEECH_EVENT(0x4008007);
     event[1] = position;
-    event[2] = choice2;
+    event[2] = beatenRecord;
     event[3] = language;
     event[4] = record;
     event[5] = choice5;
@@ -867,10 +867,10 @@ int addTopAttackerEvent(const int& rider, const int& language)
 
 INCLUDE_ASM("sound/speechevents", addNewRecordEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int addNewRecordEvent(const int& eventKind, const int& list, const int& language)
+int addNewRecordEvent(const int& recordKind, const int& list, const int& language)
 {
     BEGIN_SPEECH_EVENT(0x400800B);
-    event[1] = eventKind;
+    event[1] = recordKind;
     event[2] = list;
     event[3] = language;
     return iSPCH_AddEvent(event);
@@ -879,13 +879,13 @@ int addNewRecordEvent(const int& eventKind, const int& list, const int& language
 
 INCLUDE_ASM("sound/speechevents", addNextLevelEvent__FRCiT0T0T0);
 #ifdef SKIP_ASM
-int addNextLevelEvent(const int& choice1, const int& choice2, const int& language, const int& choice4)
+int addNextLevelEvent(const int& choice1, const int& next, const int& language, const int& kind)
 {
     BEGIN_SPEECH_EVENT(0x400800C);
     event[1] = choice1;
-    event[2] = choice2;
+    event[2] = next;
     event[3] = language;
-    event[4] = choice4;
+    event[4] = kind;
     return iSPCH_AddEvent(event);
 }
 #endif
@@ -914,10 +914,10 @@ int addChampionshipWinEvent(const int& choice1, const int& choice2)
 
 INCLUDE_ASM("sound/speechevents", addLessonLineEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int addLessonLineEvent(const int& eventKind, const int& language, const int& choice3)
+int addLessonLineEvent(const int& line, const int& language, const int& choice3)
 {
     BEGIN_SPEECH_EVENT(0x400800F);
-    event[1] = eventKind;
+    event[1] = line;
     event[2] = language;
     event[3] = choice3;
     return iSPCH_AddEvent(event);
@@ -984,10 +984,10 @@ int addRaceFollowupEvent(const int& choice1, const int& choice2)
 
 INCLUDE_ASM("sound/speechevents", addSilenceEvent__FRCi);
 #ifdef SKIP_ASM
-int addSilenceEvent(const int& choice)
+int addSilenceEvent(const int& silence)
 {
     BEGIN_SPEECH_EVENT(0x4008015);
-    event[1] = choice;
+    event[1] = silence;
     return iSPCH_AddEvent(event);
 }
 #endif
@@ -1016,9 +1016,9 @@ int addOpponentMoodEvent(const int& mood, const int& language)
 
 INCLUDE_ASM("sound/speechevents", func_00230720__Fi);
 #ifdef SKIP_ASM
-int func_00230720(int value)
+int func_00230720(int choice)
 {
-    switch (value) {
+    switch (choice) {
     case 0:
         return 1;
     case 1:
@@ -1035,9 +1035,9 @@ int func_00230720(int value)
 
 INCLUDE_ASM("sound/speechevents", getChoiceBit__Fi);
 #ifdef SKIP_ASM
-int getChoiceBit(int value)
+int getChoiceBit(int choice)
 {
-    switch (value) {
+    switch (choice) {
     case 0:
         return 1;
     case 1:

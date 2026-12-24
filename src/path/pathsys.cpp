@@ -11,6 +11,9 @@
 #include "realmem.h"
 #endif
 
+// Descriptive names: how many paths can be compared.
+enum { MAX_AI_PATHS = 200, MAX_TRACK_PATHS = 50 };
+
 // Descriptive name: the distance of a path that can't be chosen any more.
 static const float kTaken = 1e37f;
 
@@ -31,16 +34,16 @@ void cPathSys::loadPaths(const char* fileName)
     Data = data;
     int value;
     pathREAD_tInt32(&value, data);
-    data += 4;
+    data += sizeof(int);
     pathREAD_tInt32(&value, data);
-    data += 4;
+    data += sizeof(int);
     int numBlocks = value;
     for (int i = 0; i < numBlocks; i++) {
         pathREAD_tInt32(&value, data);
-        data += 4;
+        data += sizeof(int);
         int type = value;
         pathREAD_tInt32(&value, data);
-        data += 4;
+        data += sizeof(int);
         int size = value;
         if (type == kPathFileBlock_AIPaths) {
             loadAIPaths(data);
@@ -100,7 +103,7 @@ int cPathSys::getNearAIPaths(const t4vect& position, cAIPath** paths, int maxPat
     if (NumAIPaths < maxPaths) {
         maxPaths = NumAIPaths;
     }
-    float distances[200];
+    float distances[MAX_AI_PATHS];
     int count = 0;
     int i;
     for (i = 0; i < NumAIPaths; i++) {
@@ -142,7 +145,7 @@ int cPathSys::getNearTrackPaths(const t4vect& position, cEventPath** paths, int 
     if (NumTrackPaths < maxPaths) {
         wanted = NumTrackPaths;
     }
-    float distances[50];
+    float distances[MAX_TRACK_PATHS];
     int count = 0;
     int i;
     for (i = 0; i < NumTrackPaths; i++) {
@@ -199,14 +202,14 @@ INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
 int cPathSys::loadTrackPaths(char* data)
 {
     char* start = data;
-    int count;
-    pathREAD_tInt32(&count, data);
-    data += 4;
-    NumTrackPaths = count;
-    TrackPaths = new ("EventPaths", 0) cEventPath[count];
-    pathREAD_tInt32(&count, data);
-    data += 4;
-    MainPath = &TrackPaths[count];
+    int value;
+    pathREAD_tInt32(&value, data);
+    data += sizeof(int);
+    NumTrackPaths = value;
+    TrackPaths = new ("EventPaths", 0) cEventPath[value];
+    pathREAD_tInt32(&value, data);
+    data += sizeof(int);
+    MainPath = &TrackPaths[value];
     for (int i = 0; i < NumTrackPaths; i++) {
         data += TrackPaths[i].initPath(data);
     }
@@ -220,18 +223,18 @@ INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 int cPathSys::loadAIPaths(char* data)
 {
     char* start = data;
-    int count;
-    pathREAD_tInt32(&count, data);
-    data += 4;
-    NumAIPaths = count;
-    pathREAD_tInt32(&count, data);
-    data += 4;
-    int starts = count;
+    int value;
+    pathREAD_tInt32(&value, data);
+    data += sizeof(int);
+    NumAIPaths = value;
+    pathREAD_tInt32(&value, data);
+    data += sizeof(int);
+    int starts = value;
     AIPaths = new ("AIPaths", 0) cAIPath[NumAIPaths];
     for (int i = 0; i < starts; i++) {
-        pathREAD_tInt32(&count, data);
-        data += 4;
-        StartPaths[i] = &AIPaths[count];
+        pathREAD_tInt32(&value, data);
+        data += sizeof(int);
+        StartPaths[i] = &AIPaths[value];
     }
     for (int i = 0; i < NumAIPaths; i++) {
         data += AIPaths[i].initPath(data);

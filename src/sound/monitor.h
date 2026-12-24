@@ -39,7 +39,9 @@ public:
     /* 0x28 */ int mData4;
 };
 
-// Tracks the sounds started through it. Only the members used by decompiled code are declared.
+enum { NUM_MONITORS = 48 }; // descriptive name
+
+// Calls functions of the sound system after a time or again and again, from the sound library's 100 Hz callback.
 class cMonitor : public cSndPlayOpts {
 public:
     cMonitor(eSOUNDDEF_MODE audioMode);
@@ -60,7 +62,8 @@ public:
     }
     int MONITOR_GetFreeInstance(int nth); // the index of the nth free callback slot, or -1
     // Starts a callback that runs after time (ms) and each time it asks for; returns its slot, or -1.
-    int MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int a, int b, int c, int d);
+    int MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int data1, int data2, int data3,
+                       int data4);
     void MONITOR_Destroy(int slot); // resets one slot
     void MONITOR_DestroyAll(); // resets every slot
     void MONITOR_DestroyAll(tMonitorCallback callback); // frees every slot that would call callback
@@ -71,7 +74,7 @@ public:
     /* 0x84 */ volatile int mLastCounter;
     /* 0x88 */ volatile int mReEntryCheck;
     /* 0x8C */ int mPaused;
-    /* 0x90 */ cMonitorInstance mMonitorInstance[48];
+    /* 0x90 */ cMonitorInstance mMonitorInstance[NUM_MONITORS];
 };
 
 // The monitor the 100 Hz callback drives; set by the constructor, cleared by the destructor.

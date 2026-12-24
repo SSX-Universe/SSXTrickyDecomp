@@ -53,7 +53,7 @@ float cGroundMotion::getSnowForce(const tSurfData* surface, float depth, float d
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the smaller of the two. Needed for the match of getBoostForce, by reference too.
+// Descriptive name: the smaller of the two.
 static inline float least(const float& a, const float& b)
 {
     return !(a < b) ? b : a;
@@ -188,6 +188,7 @@ void cGroundMotion::resolve()
     float cosine;
     LeanAngle = surface->MaxLeanAngle * (EA::Math::kPi / 180.0f) * Lean.X;
     fSinCos(LeanAngle, &sine, &cosine);
+    // The snow carries the rider along the way they lean, up to twice their weight.
     float leanForce;
     if (surface->Gravity * 2.0f < snowForce) {
         leanForce = surface->Gravity * 2.0f / cosine;
@@ -282,7 +283,7 @@ void cGroundMotion::resolve()
         rate = bracket(deg2rad(-6.0f), angle * rate, deg2rad(6.0f));
         rotateOrientation(GroundNormal, rate);
     }
-    SphereTree.sphMask = kGroundSphereMask;
+    SphereTree.sphMask = kGroundSphereMask; // the body and the head
     int hit = checkTerrainCollision();
     SphereTree.sphMask = 0xFFFFFFFF;
     int onGround = updateGround();

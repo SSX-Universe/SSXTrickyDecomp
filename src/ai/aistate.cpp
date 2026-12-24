@@ -26,6 +26,7 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
     if (ai.NumberOfRidersAllocated < 2 || !ai.NumberOfPlayersAllocated) {
         return;
     }
+    // What the mode ranks the riders by.
     int mode = gGameData.Roster.Mode;
     int i;
     for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
@@ -72,13 +73,14 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
         }
         ai.Boarders[order[i]]->RaceRanking = i;
     }
-    // By rider: how far ahead or behind they may be, in a single race and in a circuit.
+    // By rider: how far the player may be ahead of them (below 0) or behind them, in a single race and in a circuit.
     float raceAhead[6] = {-800.1697f, -1101.8032f, -1415.9347f, -1809.3298f, -3506.754f, -3911.98f};
     float raceBehind[6] = {6030.3633f, 5509.6865f, 5008.2197f, 5000.6826f, 4017.698f, 1508.1605f};
     float circuitAhead[6] = {-1869.0436f, -2147.7544f, -2427.94f, -2937.5317f, -3560.3767f, -4086.2075f};
     float circuitBehind[6] = {5014.8394f, 4519.0815f, 4034.013f, 4097.2847f, 3029.9338f, 2022.4232f};
     switch (mode) {
     case kGameModePracticeKnockdown:
+        // Each one keeps near the rider before them, the first one near the second.
         for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
             ai.Boarders[i]->LoCheckOffset = -517.34393f;
             ai.Boarders[i]->HiCheckOffset = 517.34393f;
@@ -90,6 +92,7 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace: {
+        // The computer riders are shared out among the players, those in front to the player in front.
         int computers[6];
         int players[4];
         int numComputers = 0;
@@ -108,6 +111,8 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
         if (length <= 0.0f) {
             length = 1.0f;
         }
+        // So close to the end a computer behind its player has no limit any more, and one ahead gets a wider one unless the race
+        // is easy. The gap moves both limits.
         float finish = 0.0f;
         float gap = 0.0f;
         float finishScale = 1.0f;

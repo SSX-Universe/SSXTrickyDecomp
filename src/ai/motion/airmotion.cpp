@@ -66,21 +66,23 @@ void cAirMotion::resolve()
         GroundNormal = info.Inorm;
         closing = GroundNormal * Velocity;
         if (closing < 0.0f) {
+            // Near the ground: how high above it would the board be without the spin and the flip, which turn the rider about
+            // the middle of the body? Close enough, they land.
             tquat turned = Rotation;
             t4Vector position = Position;
             float sine;
             float cosine;
             fSinCos(SpinAngle * -0.5f, &sine, &cosine);
-            tquat lean(cosine, 0.0f, 0.0f, sine);
+            tquat untwist(cosine, 0.0f, 0.0f, sine);
             fSinCos(FlipAngle * -0.5f, &sine, &cosine);
-            lean *= tquat(cosine, sine, 0.0f, 0.0f);
-            turned *= lean;
+            untwist *= tquat(cosine, sine, 0.0f, 0.0f);
+            turned *= untwist;
             t4Vector foot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getMiddle().Vector.Z, 0.0f);
-            t4Vector offset = turned.xform(lean.invxform(foot) - foot);
+            t4Vector offset = turned.xform(untwist.invxform(foot) - foot);
             Position += offset;
-            bool free = updateGround();
+            bool found = updateGround();
             Position = position;
-            if (free) {
+            if (found) {
                 closing = GroundNormal * Velocity;
                 if (SnowOffset < cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType].AirHeight * 0.5f) {
                     inAir = 0;
@@ -95,7 +97,7 @@ void cAirMotion::resolve()
     if (inAir) {
         checkRailBoardCollisions();
         checkObjectCollisions();
-        SphereTree.setSphMask(0xCF);
+        SphereTree.setSphMask(0xCF); // the body, the head, the elbows and the hands
         cWorldBoarder test(&SphereTree, false);
         float hit = terrainIntersect(&gCourseData, &test, &info, 0);
         if (hit > 0.0f) {
@@ -104,6 +106,7 @@ void cAirMotion::resolve()
             Position += push;
             closing = info.Inorm * Velocity;
             if (closing < 0.0f) {
+                // They only knock against it when they are upright enough, and the faster, the more so. Otherwise they fall.
                 float limit = closing * (-1.0f / kph2cps(80.0f));
                 limit = (limit > 1.0f ? 1.0f : limit) * 0.3f + 0.6f;
                 if (info.Inorm * up > limit) {
@@ -156,7 +159,6 @@ void cAirMotion::resolve()
             if (lean > deg2rad(15.0f)) {
                 Velocity *= lean * -0.245418459f + 1.06425035f;
             }
-            // deg2rad(25.0f) here doesn't match.
             turn = bracket(25.0f * (EA::Math::kPi / 180.0f), EA::Math::fAbs(turn), deg2rad(80.0f));
             if (turn > deg2rad(25.0f)) {
                 Velocity *= turn * -0.260324538f + 1.11358798f;
@@ -164,6 +166,7 @@ void cAirMotion::resolve()
             int tricks = RiderMetrix.Totals.NumUberTricks;
             float points = RiderMetrix.evLand(0, fakie, GroundNormal.Vector.Z < 0.7f);
             flagEventBoostPowerUp(points);
+            // The points that make the rider glad, by the player's rank.
             float levels[10] = { 0.75f, 0.68f, 0.6f, 0.55f, 0.5f, 0.45f, 0.4f, 0.35f, 0.3f, 0.25f };
             if (RiderMetrix.Totals.NumUberTricks > tricks) {
                 setTrickScore(2.0f);
@@ -194,7 +197,7 @@ void cAirMotion::resolve()
 #endif
 
 #ifdef SKIP_ASM
-// As in ai/boarderrender.cpp. Needed for the match of playLandAnim.
+// t4vect::operator-() const in the PSP build.
 static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 #endif
 

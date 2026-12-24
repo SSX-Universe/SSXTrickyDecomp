@@ -10,13 +10,12 @@ struct tLightMats; // render/ps2graphicsman.h
 struct t4Matrix;
 class cLightInst;
 
-// The light manager's interface (SSX 3 name). The vtable pointer is its only member. The number of virtual functions
-// and which of them are pure come from retail's vtable (0x00391E20). Their names, arguments and return types are SSX 3's
-// (its src/render/lightman.h): here every body is empty, so nothing in retail proves them.
+// The interface of the light manager. Here every function is empty; their names and arguments are those of SSX 3, and nothing
+// in this game proves them.
 class cLightMan {
 public:
-    static cLightMan* construct(); // makes the platform's light manager (SSX 3's name)
-    static cLightMan* getTheLightMan() { return TheLightMan; } // before slot 8: retail writes it behind the inline slots
+    static cLightMan* construct(); // makes the platform's light manager
+    static cLightMan* getTheLightMan() { return TheLightMan; }
     cLightMan();
     virtual ~cLightMan();
     virtual cLightInst* GetLightObj(int index) = 0;                                           // slot 1

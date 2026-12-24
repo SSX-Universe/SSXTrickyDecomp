@@ -1270,9 +1270,9 @@ void cFE3DWSingleLineText::getSize(t4Vector* out)
         return;
     }
     if (IsWideText) {
-        out->x() = Font->textExtent(static_cast<const unsigned short*>(func_002B4A30()), 0, TextScale);
+        out->x() = Font->textExtent(static_cast<const unsigned short*>(getText()), 0, TextScale);
     } else {
-        out->x() = Font->textExtent(static_cast<const char*>(func_002B4A30()), 0, TextScale);
+        out->x() = Font->textExtent(static_cast<const char*>(getText()), 0, TextScale);
     }
     out->y() = Font->MaxCharHeight * TextScale;
     if (Shadow) {
@@ -2018,7 +2018,7 @@ INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DWColouredText);
 
 INCLUDE_ASM("fe/fe3dwidgets", __tf18cFE3DWColouredText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4940__28cFE3DWBufferedSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", isBufferedText__28cFE3DWBufferedSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_28cFE3DWBufferedSingleLineText);
 
@@ -2028,11 +2028,11 @@ INCLUDE_ASM("fe/fe3dwidgets", __28cFE3DWBufferedSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", __tf28cFE3DWBufferedSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A28__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", isSingleLineText__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A30__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", getText__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A38__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", getRawText__20cFE3DWSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", getStringID__20cFE3DWSingleLineText);
 

@@ -143,7 +143,7 @@ public:
     /* 0x020 */ float WipeoutAmount; // how much the camera hangs back during a wipeout, 0 to 1
     /* 0x024 */ char Name[16];
     /* 0x034 */ int IsScripted;
-    /* 0x038 */ bool Unknown038;
+    /* 0x038 */ bool KeepsCamera; // whether a kCue_UseCamera leaves the camera alone
     /* 0x03C */ int IsWaiting;
     /* 0x040 */ int IsHolding; // and does so until it is stopped
     /* 0x044 */ bool WaitsForNarrator;
@@ -155,8 +155,8 @@ public:
     /* 0x210 */ int HasScene;
     /* 0x214 */ CamScene Scene;
     /* 0x220 */ CamAnimation ActorAnimations[MAX_CAMERA_ACTORS]; // of the scene's riders
-    /* 0x420 */ bool Unknown420;
-    /* 0x424 */ float Unknown424;
+    /* 0x420 */ bool HasUnusedValue; // set by a kCue_UnusedValue; nothing reads the two
+    /* 0x424 */ float UnusedValue;
     /* 0x428 */ int Mode;
     /* 0x42C */ tCamShot Shot; // the shot the camera shows, moved a little to the wanted one each frame
     /* 0x484 */ tCamShot WantedShot; // the shot the camera moves to

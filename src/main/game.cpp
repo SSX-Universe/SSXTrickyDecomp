@@ -138,7 +138,7 @@ void cGame::Init()
     cAppMan::TheAppMan->LoadStep = 3;
     WorldConf = new ("WorldConf", MEMF_ZERO) cWorldConf;
     WorldConf->initConfigs();
-    CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
+    CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, kNumCourses - 1)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
                        CourseConf->ScreenColour[2] / 255.0f);
     initWorld(AIWorld);
@@ -429,7 +429,8 @@ void cGame::updateViews()
         t4Matrix& matrix = view; // doesn't match without the reference
         matrix.transpose();
         Views[i].View.Matrix = matrix;
-        Views[i].View.HalfFieldOfView = bracket(0.054831136f, shot->FieldOfView * 0.5f, 1.3962634f);
+        // From 3.14 to 80 degrees.
+        Views[i].View.HalfFieldOfView = bracket(0.054831136f, shot->FieldOfView * 0.5f, deg2rad(80.0f));
         Views[i].View.Position = t4Vector(shot->Position, 1.0f);
         Views[i].View.NearPlane = shot->NearPlane < 1.0f ? 1.0f : shot->NearPlane;
         Views[i].View.LastPicture = shot->LastPicture;

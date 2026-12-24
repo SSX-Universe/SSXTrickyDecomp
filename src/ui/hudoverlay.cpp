@@ -32,7 +32,7 @@
 #include "render/2drender.h"
 
 // Descriptive name: the 14 parts of the boost meter, from the bottom.
-extern tHUDMeterPart gHUDMeterParts[14];
+extern tHUDMeterPart gHUDMeterParts[NUM_HUD_METER_PARTS];
 // Descriptive name: The HUD's six letters: their entry of the layout and their two pictures.
 extern tHUDLetter kHUDLetters[6];
 
@@ -45,8 +45,7 @@ inline cFont* getFont()
 
 INCLUDE_ASM("ui/hudoverlay", getScoreColour__FiP5tARGB);
 #ifdef SKIP_ASM
-// The colour for a score and its index: the last one whose points it reaches.
-// Descriptive name: the colour for a score.
+// Descriptive name: the colour for a score, and its index: the last one whose points it reaches.
 int getScoreColour(int points, tARGB* colour)
 {
     int index = 0;
@@ -288,6 +287,14 @@ INCLUDE_RODATA("ui/hudoverlay", D_0038D9A8);
 
 INCLUDE_RODATA("ui/hudoverlay", D_0038D9C0);
 
+// Descriptive name: the points for the gold, silver and bronze medal, if it is this course.
+#define SET_MEDAL_POINTS(points, course, venue, gold, silver, bronze) \
+    if (course == venue) { \
+        points[0] = gold; \
+        points[1] = silver; \
+        points[2] = bronze; \
+    }
+
 INCLUDE_ASM("ui/hudoverlay", __11cHUDOverlay);
 #ifdef SKIP_ASM
 cHUDOverlay::cHUDOverlay()
@@ -295,18 +302,18 @@ cHUDOverlay::cHUDOverlay()
     gHUDMeterParts[0].Picture = PICTURE_METER_YELLOW;
     gHUDMeterParts[0].Y = 288.0f;
     float position = 1.0f / 14.0f;
-    for (int i = 1; i < 14; i++) {
+    for (int i = 1; i < NUM_HUD_METER_PARTS; i++) {
         float next = position + 1.0f / 14.0f;
-        if (next >= 0.66599226f) {
+        if (next >= kBoostLevelHigh) {
             gHUDMeterParts[i].Picture = PICTURE_METER_RED;
-            if (position >= 0.66599226f) {
+            if (position >= kBoostLevelHigh) {
                 gHUDMeterParts[i].Y = gHUDMeterParts[i - 1].Y - 18.0f;
             } else {
                 gHUDMeterParts[i].Y = gHUDMeterParts[i - 1].Y - 28.0f;
             }
-        } else if (next >= 0.33362994f) {
+        } else if (next >= kBoostLevelMedium) {
             gHUDMeterParts[i].Picture = PICTURE_METER_ORANGE;
-            if (position >= 0.33362994f) {
+            if (position >= kBoostLevelMedium) {
                 gHUDMeterParts[i].Y = gHUDMeterParts[i - 1].Y - 18.0f;
             } else {
                 gHUDMeterParts[i].Y = gHUDMeterParts[i - 1].Y - 28.0f;
@@ -319,136 +326,138 @@ cHUDOverlay::cHUDOverlay()
     }
     findTrackMarkers();
     LastTime = cAppMan::TheAppMan->Game->AI->EventTimer;
-    gHUDLayouts[0].Entries[0] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_PLACE] = (tHUDEntry){66.0f, 27.0f, 0x8, 1.9f, 2.0f};
-    gHUDLayouts[0].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){71.0f, 30.0f, 0x0, 0.7f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_NUM_RIDERS] = (tHUDEntry){66.0f, 49.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_POINTS] = (tHUDEntry){620.0f, 24.0f, 0x8, 1.1f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_RACE_TIME] = (tHUDEntry){26.0f, 460.0f, 0x0, 0.9f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_SPEED] = (tHUDEntry){90.0f, 430.0f, 0x0, 0.9f, 0.7f};
-    gHUDLayouts[0].Entries[HUD_AT_PROGRESS] = (tHUDEntry){55.0f, 90.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_PROGRESS_BAR] = (tHUDEntry){0.0f, 150.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_PROGRESS_TOP] = (tHUDEntry){0.0f, 0.0f, 0x20, 0.75f, 0.75f};
-    gHUDLayouts[0].Entries[HUD_AT_PROGRESS_MIDDLE] = (tHUDEntry){0.0f, 18.0f, 0x20, 1.0f, 264.0f};
-    gHUDLayouts[0].Entries[HUD_AT_PROGRESS_BOTTOM] = (tHUDEntry){0.0f, 282.0f, 0x23, 0.75f, 0.75f};
-    gHUDLayouts[0].Entries[HUD_AT_FAKIE] = (tHUDEntry){570.0f, 450.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_CHECKPOINT] = (tHUDEntry){320.0f, 45.0f, 0xE0, 0.9f, 0.9f};
-    gHUDLayouts[0].Entries[HUD_AT_METER] = (tHUDEntry){570.0f, 140.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_METER_FRAME] = (tHUDEntry){0.0f, 34.0f, 0x20, 1.0f, 254.0f};
-    gHUDLayouts[0].Entries[HUD_AT_METER_SPARKS] = (tHUDEntry){-45.0f, 0.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_SPARK_0] = (tHUDEntry){0.0f, 0.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_SPARK_1] = (tHUDEntry){21.0f, -8.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_SPARK_2] = (tHUDEntry){38.0f, -10.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_SPARK_3] = (tHUDEntry){50.0f, -6.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_SPARK_4] = (tHUDEntry){61.0f, 4.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_UBER_ICON] = (tHUDEntry){0.0f, 10.0f, 0x60, 1.25f, 1.25f};
-    gHUDLayouts[0].Entries[HUD_AT_UBER_LETTERS] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LETTER_T] = (tHUDEntry){-42.0f, -25.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LETTER_R] = (tHUDEntry){-27.0f, -35.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LETTER_I] = (tHUDEntry){-13.0f, -43.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LETTER_C] = (tHUDEntry){2.0f, -42.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LETTER_K] = (tHUDEntry){20.0f, -41.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LETTER_Y] = (tHUDEntry){35.0f, -24.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_TRICK_POINTS] = (tHUDEntry){320.0f, 80.0f, 0xA0, 0.75f, 1.4f};
-    gHUDLayouts[0].Entries[HUD_AT_MULTIPLIER] = (tHUDEntry){320.0f, 110.0f, 0x60, 1.9f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_TRICK_NAME] = (tHUDEntry){320.0f, 38.0f, 0x3, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[33] = (tHUDEntry){320.0f, 38.0f, 0xE0, 1.0f, 1.3f};
-    gHUDLayouts[0].Entries[34] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[HUD_AT_LAPS_LEFT] = (tHUDEntry){320.0f, 160.0f, 0x60, 2.0f, 1.3f};
-    gHUDLayouts[0].Entries[HUD_AT_MEDAL] = (tHUDEntry){40.0f, 46.0f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[0].Entries[HUD_AT_MEDAL_NAME] = (tHUDEntry){70.0f, 50.0f, 0x60, 0.9f, 0.6f};
-    gHUDLayouts[0].Entries[HUD_AT_FIRST_GOAL] = (tHUDEntry){30.0f, 46.0f, 0x0, 0.6f, 0.8f};
-    gHUDLayouts[0].Entries[HUD_AT_NEXT_GOAL] = (tHUDEntry){70.0f, 46.0f, 0x0, 0.6f, 0.8f};
-    gHUDLayouts[0].Entries[HUD_AT_LAST_SECONDS] = (tHUDEntry){320.0f, 240.0f, 0xE0, 2.0f, 1.8f};
-    gHUDLayouts[0].Entries[HUD_AT_COMBO] = (tHUDEntry){320.0f, 240.0f, 0xE0, 1.0f, 1.0f};
-    gHUDLayouts[0].Entries[42] = (tHUDEntry){210.0f, 440.0f, 0x0, 0.7f, 1.0f};
-    gHUDLayouts[0].Entries[43] = (tHUDEntry){0.0f, 0.0f, 0x40, 1.7f, 0.4f};
-    gHUDLayouts[0].Entries[44] = (tHUDEntry){65.0f, 0.0f, 0x40, 2.2f, 0.4f};
-    gHUDLayouts[0].Entries[45] = (tHUDEntry){171.0f, 0.0f, 0x40, 1.7f, 0.4f};
-    gHUDLayouts[0].Entries[46] = (tHUDEntry){180.0f, 140.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[0].Entries[47] = (tHUDEntry){320.0f, 140.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[0].Entries[48] = (tHUDEntry){460.0f, 140.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[0].Entries[49] = (tHUDEntry){250.0f, 140.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[0].Entries[50] = (tHUDEntry){390.0f, 140.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[0].Entries[HUD_AT_TIME_TO_BEAT] = (tHUDEntry){247.0f, 120.0f, 0x0, 1.2f, 1.2f};
-    gHUDLayouts[0].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){110.0f, 365.0f, 0x0, 0.6f, 0.6f};
+    // For each part: x, y, how it is drawn (ePictureFlags), and the scale across and down. Nothing draws at the places
+    // that are given by number.
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[0] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PLACE] = (tHUDEntry){66.0f, 27.0f, 0x8, 1.9f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){71.0f, 30.0f, 0x0, 0.7f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_NUM_RIDERS] = (tHUDEntry){66.0f, 49.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_POINTS] = (tHUDEntry){620.0f, 24.0f, 0x8, 1.1f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_RACE_TIME] = (tHUDEntry){26.0f, 460.0f, 0x0, 0.9f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_SPEED] = (tHUDEntry){90.0f, 430.0f, 0x0, 0.9f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PROGRESS] = (tHUDEntry){55.0f, 90.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PROGRESS_BAR] = (tHUDEntry){0.0f, 150.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PROGRESS_TOP] = (tHUDEntry){0.0f, 0.0f, 0x20, 0.75f, 0.75f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PROGRESS_MIDDLE] = (tHUDEntry){0.0f, 18.0f, 0x20, 1.0f, 264.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_PROGRESS_BOTTOM] = (tHUDEntry){0.0f, 282.0f, 0x23, 0.75f, 0.75f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_FAKIE] = (tHUDEntry){570.0f, 450.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_CHECKPOINT] = (tHUDEntry){320.0f, 45.0f, 0xE0, 0.9f, 0.9f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_METER] = (tHUDEntry){570.0f, 140.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_METER_FRAME] = (tHUDEntry){0.0f, 34.0f, 0x20, 1.0f, 254.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_METER_SPARKS] = (tHUDEntry){-45.0f, 0.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_SPARK_0] = (tHUDEntry){0.0f, 0.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_SPARK_1] = (tHUDEntry){21.0f, -8.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_SPARK_2] = (tHUDEntry){38.0f, -10.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_SPARK_3] = (tHUDEntry){50.0f, -6.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_SPARK_4] = (tHUDEntry){61.0f, 4.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_UBER_ICON] = (tHUDEntry){0.0f, 10.0f, 0x60, 1.25f, 1.25f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_UBER_LETTERS] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LETTER_T] = (tHUDEntry){-42.0f, -25.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LETTER_R] = (tHUDEntry){-27.0f, -35.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LETTER_I] = (tHUDEntry){-13.0f, -43.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LETTER_C] = (tHUDEntry){2.0f, -42.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LETTER_K] = (tHUDEntry){20.0f, -41.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LETTER_Y] = (tHUDEntry){35.0f, -24.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_TRICK_POINTS] = (tHUDEntry){320.0f, 80.0f, 0xA0, 0.75f, 1.4f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_MULTIPLIER] = (tHUDEntry){320.0f, 110.0f, 0x60, 1.9f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_TRICK_NAME] = (tHUDEntry){320.0f, 38.0f, 0x3, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[33] = (tHUDEntry){320.0f, 38.0f, 0xE0, 1.0f, 1.3f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[34] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LAPS_LEFT] = (tHUDEntry){320.0f, 160.0f, 0x60, 2.0f, 1.3f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_MEDAL] = (tHUDEntry){40.0f, 46.0f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_MEDAL_NAME] = (tHUDEntry){70.0f, 50.0f, 0x60, 0.9f, 0.6f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_FIRST_GOAL] = (tHUDEntry){30.0f, 46.0f, 0x0, 0.6f, 0.8f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_NEXT_GOAL] = (tHUDEntry){70.0f, 46.0f, 0x0, 0.6f, 0.8f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_LAST_SECONDS] = (tHUDEntry){320.0f, 240.0f, 0xE0, 2.0f, 1.8f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_COMBO] = (tHUDEntry){320.0f, 240.0f, 0xE0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[42] = (tHUDEntry){210.0f, 440.0f, 0x0, 0.7f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[43] = (tHUDEntry){0.0f, 0.0f, 0x40, 1.7f, 0.4f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[44] = (tHUDEntry){65.0f, 0.0f, 0x40, 2.2f, 0.4f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[45] = (tHUDEntry){171.0f, 0.0f, 0x40, 1.7f, 0.4f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[46] = (tHUDEntry){180.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[47] = (tHUDEntry){320.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[48] = (tHUDEntry){460.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[49] = (tHUDEntry){250.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[50] = (tHUDEntry){390.0f, 140.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_TIME_TO_BEAT] = (tHUDEntry){247.0f, 120.0f, 0x0, 1.2f, 1.2f};
+    gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){110.0f, 365.0f, 0x0, 0.6f, 0.6f};
     for (int i = 0; i < 53; i++) {
-        gHUDLayouts[1].Entries[i] = gHUDLayouts[0].Entries[i];
-        gHUDLayouts[2].Entries[i] = gHUDLayouts[0].Entries[i];
+        gHUDLayouts[HUD_LAYOUT_LEFT].Entries[i] = gHUDLayouts[HUD_LAYOUT_FULL].Entries[i];
+        gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[i] = gHUDLayouts[HUD_LAYOUT_FULL].Entries[i];
     }
-    gHUDLayouts[1].Entries[HUD_AT_PLACE] = (tHUDEntry){274.0f, 24.0f, 0x8, 1.8f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){274.0f, 24.0f, 0x0, 0.5f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_NUM_RIDERS] = (tHUDEntry){274.0f, 42.0f, 0x0, 1.1f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_POINTS] = (tHUDEntry){24.0f, 20.0f, 0x0, 0.9f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_RACE_TIME] = (tHUDEntry){241.0f, 440.0f, 0x0, 1.1f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_SPEED] = (tHUDEntry){100.0f, 460.0f, 0x8, 0.9f, 0.6f};
-    gHUDLayouts[1].Entries[HUD_AT_PROGRESS] = (tHUDEntry){320.0f, 100.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_FAKIE] = (tHUDEntry){60.0f, 426.0f, 0x60, 0.8f, 0.8f};
-    gHUDLayouts[1].Entries[HUD_AT_CHECKPOINT] = (tHUDEntry){140.0f, 55.0f, 0xE0, 0.6f, 0.6f};
-    gHUDLayouts[1].Entries[HUD_AT_METER] = (tHUDEntry){60.0f, 120.0f, 0x0, 0.75f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_UBER_ICON] = (tHUDEntry){0.0f, 13.0f, 0x60, 0.9f, 0.9f};
-    gHUDLayouts[1].Entries[HUD_AT_UBER_LETTERS] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_LETTER_T] = (tHUDEntry){-29.4f, -17.5f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[1].Entries[HUD_AT_LETTER_R] = (tHUDEntry){-18.9f, -24.5f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[1].Entries[HUD_AT_LETTER_I] = (tHUDEntry){-9.1f, -30.1f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[1].Entries[HUD_AT_LETTER_C] = (tHUDEntry){1.4f, -29.4f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[1].Entries[HUD_AT_LETTER_K] = (tHUDEntry){14.0f, -28.7f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[1].Entries[HUD_AT_LETTER_Y] = (tHUDEntry){24.5f, -16.8f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[1].Entries[HUD_AT_TRICK_POINTS] = (tHUDEntry){160.0f, 80.0f, 0xE0, 0.75f, 1.5f};
-    gHUDLayouts[1].Entries[HUD_AT_MULTIPLIER] = (tHUDEntry){160.0f, 110.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[1].Entries[HUD_AT_TRICK_NAME] = (tHUDEntry){160.0f, 70.0f, 0x3, 0.8f, 1.0f};
-    gHUDLayouts[1].Entries[33] = (tHUDEntry){160.0f, 38.0f, 0xE0, 1.0f, 1.3f};
-    gHUDLayouts[1].Entries[34] = (tHUDEntry){160.0f, 240.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_LAPS_LEFT] = (tHUDEntry){160.0f, 160.0f, 0x60, 0.6f, 0.3f};
-    gHUDLayouts[1].Entries[HUD_AT_MEDAL] = (tHUDEntry){294.0f, 65.0f, 0x60, 0.5f, 0.5f};
-    gHUDLayouts[1].Entries[HUD_AT_MEDAL_NAME] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[1].Entries[HUD_AT_FIRST_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[1].Entries[HUD_AT_NEXT_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[1].Entries[HUD_AT_LAST_SECONDS] = (tHUDEntry){160.0f, 240.0f, 0xE0, 2.0f, 1.8f};
-    gHUDLayouts[1].Entries[HUD_AT_COMBO] = (tHUDEntry){160.0f, 240.0f, 0xE0, 0.75f, 0.75f};
-    gHUDLayouts[1].Entries[46] = (tHUDEntry){90.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[47] = (tHUDEntry){160.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[48] = (tHUDEntry){230.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[49] = (tHUDEntry){125.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[50] = (tHUDEntry){195.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[1].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){287.0f, 372.0f, 0x0, 0.47f, 0.47f};
-    gHUDLayouts[2].Entries[HUD_AT_PLACE] = (tHUDEntry){49.0f, 24.0f, 0x8, 1.8f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){49.0f, 24.0f, 0x0, 0.5f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_NUM_RIDERS] = (tHUDEntry){49.0f, 42.0f, 0x0, 1.1f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_POINTS] = (tHUDEntry){296.0f, 20.0f, 0x8, 0.9f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_RACE_TIME] = (tHUDEntry){0.0f, 0.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[2].Entries[HUD_AT_SPEED] = (tHUDEntry){215.0f, 460.0f, 0x8, 0.9f, 0.6f};
-    gHUDLayouts[2].Entries[HUD_AT_PROGRESS] = (tHUDEntry){0.0f, 100.0f, 0x0, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_PROGRESS_TOP] = (tHUDEntry){0.0f, 0.0f, 0x20, 0.0f, 0.0f};
-    gHUDLayouts[2].Entries[HUD_AT_FAKIE] = (tHUDEntry){260.0f, 426.0f, 0x60, 0.8f, 0.8f};
-    gHUDLayouts[2].Entries[HUD_AT_CHECKPOINT] = (tHUDEntry){170.0f, 55.0f, 0xE0, 0.6f, 0.6f};
-    gHUDLayouts[2].Entries[HUD_AT_METER] = (tHUDEntry){260.0f, 120.0f, 0x0, 0.75f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_UBER_ICON] = (tHUDEntry){0.0f, 13.0f, 0x60, 0.9f, 0.9f};
-    gHUDLayouts[2].Entries[HUD_AT_UBER_LETTERS] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_LETTER_T] = (tHUDEntry){-29.4f, -17.5f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[2].Entries[HUD_AT_LETTER_R] = (tHUDEntry){-18.9f, -24.5f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[2].Entries[HUD_AT_LETTER_I] = (tHUDEntry){-9.1f, -30.1f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[2].Entries[HUD_AT_LETTER_C] = (tHUDEntry){1.4f, -29.4f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[2].Entries[HUD_AT_LETTER_K] = (tHUDEntry){14.0f, -28.7f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[2].Entries[HUD_AT_LETTER_Y] = (tHUDEntry){24.5f, -16.8f, 0x60, 0.7f, 0.7f};
-    gHUDLayouts[2].Entries[HUD_AT_TRICK_POINTS] = (tHUDEntry){160.0f, 80.0f, 0xE0, 0.75f, 1.5f};
-    gHUDLayouts[2].Entries[HUD_AT_MULTIPLIER] = (tHUDEntry){160.0f, 110.0f, 0x60, 2.0f, 2.0f};
-    gHUDLayouts[2].Entries[HUD_AT_TRICK_NAME] = (tHUDEntry){160.0f, 70.0f, 0x3, 0.8f, 1.0f};
-    gHUDLayouts[2].Entries[33] = (tHUDEntry){160.0f, 38.0f, 0xE0, 1.0f, 1.3f};
-    gHUDLayouts[2].Entries[34] = (tHUDEntry){160.0f, 240.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_LAPS_LEFT] = (tHUDEntry){160.0f, 160.0f, 0x60, 0.6f, 0.3f};
-    gHUDLayouts[2].Entries[HUD_AT_MEDAL] = (tHUDEntry){68.0f, 65.0f, 0x60, 0.5f, 0.5f};
-    gHUDLayouts[2].Entries[HUD_AT_MEDAL_NAME] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[2].Entries[HUD_AT_FIRST_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[2].Entries[HUD_AT_NEXT_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
-    gHUDLayouts[2].Entries[HUD_AT_LAST_SECONDS] = (tHUDEntry){160.0f, 240.0f, 0xE0, 2.0f, 1.8f};
-    gHUDLayouts[2].Entries[HUD_AT_COMBO] = (tHUDEntry){160.0f, 240.0f, 0xE0, 0.75f, 0.75f};
-    gHUDLayouts[2].Entries[46] = (tHUDEntry){410.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[47] = (tHUDEntry){480.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[48] = (tHUDEntry){550.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[49] = (tHUDEntry){445.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[50] = (tHUDEntry){515.0f, 140.0f, 0x60, 1.0f, 1.0f};
-    gHUDLayouts[2].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){351.0f, 372.0f, 0x0, 0.47f, 0.47f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_PLACE] = (tHUDEntry){274.0f, 24.0f, 0x8, 1.8f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){274.0f, 24.0f, 0x0, 0.5f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_NUM_RIDERS] = (tHUDEntry){274.0f, 42.0f, 0x0, 1.1f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_POINTS] = (tHUDEntry){24.0f, 20.0f, 0x0, 0.9f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_RACE_TIME] = (tHUDEntry){241.0f, 440.0f, 0x0, 1.1f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_SPEED] = (tHUDEntry){100.0f, 460.0f, 0x8, 0.9f, 0.6f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_PROGRESS] = (tHUDEntry){320.0f, 100.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_FAKIE] = (tHUDEntry){60.0f, 426.0f, 0x60, 0.8f, 0.8f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_CHECKPOINT] = (tHUDEntry){140.0f, 55.0f, 0xE0, 0.6f, 0.6f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_METER] = (tHUDEntry){60.0f, 120.0f, 0x0, 0.75f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_UBER_ICON] = (tHUDEntry){0.0f, 13.0f, 0x60, 0.9f, 0.9f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_UBER_LETTERS] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LETTER_T] = (tHUDEntry){-29.4f, -17.5f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LETTER_R] = (tHUDEntry){-18.9f, -24.5f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LETTER_I] = (tHUDEntry){-9.1f, -30.1f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LETTER_C] = (tHUDEntry){1.4f, -29.4f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LETTER_K] = (tHUDEntry){14.0f, -28.7f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LETTER_Y] = (tHUDEntry){24.5f, -16.8f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_TRICK_POINTS] = (tHUDEntry){160.0f, 80.0f, 0xE0, 0.75f, 1.5f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_MULTIPLIER] = (tHUDEntry){160.0f, 110.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_TRICK_NAME] = (tHUDEntry){160.0f, 70.0f, 0x3, 0.8f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[33] = (tHUDEntry){160.0f, 38.0f, 0xE0, 1.0f, 1.3f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[34] = (tHUDEntry){160.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LAPS_LEFT] = (tHUDEntry){160.0f, 160.0f, 0x60, 0.6f, 0.3f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_MEDAL] = (tHUDEntry){294.0f, 65.0f, 0x60, 0.5f, 0.5f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_MEDAL_NAME] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_FIRST_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_NEXT_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_LAST_SECONDS] = (tHUDEntry){160.0f, 240.0f, 0xE0, 2.0f, 1.8f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_COMBO] = (tHUDEntry){160.0f, 240.0f, 0xE0, 0.75f, 0.75f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[46] = (tHUDEntry){90.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[47] = (tHUDEntry){160.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[48] = (tHUDEntry){230.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[49] = (tHUDEntry){125.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[50] = (tHUDEntry){195.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_LEFT].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){287.0f, 372.0f, 0x0, 0.47f, 0.47f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_PLACE] = (tHUDEntry){49.0f, 24.0f, 0x8, 1.8f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){49.0f, 24.0f, 0x0, 0.5f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_NUM_RIDERS] = (tHUDEntry){49.0f, 42.0f, 0x0, 1.1f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_POINTS] = (tHUDEntry){296.0f, 20.0f, 0x8, 0.9f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_RACE_TIME] = (tHUDEntry){0.0f, 0.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_SPEED] = (tHUDEntry){215.0f, 460.0f, 0x8, 0.9f, 0.6f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_PROGRESS] = (tHUDEntry){0.0f, 100.0f, 0x0, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_PROGRESS_TOP] = (tHUDEntry){0.0f, 0.0f, 0x20, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_FAKIE] = (tHUDEntry){260.0f, 426.0f, 0x60, 0.8f, 0.8f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_CHECKPOINT] = (tHUDEntry){170.0f, 55.0f, 0xE0, 0.6f, 0.6f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_METER] = (tHUDEntry){260.0f, 120.0f, 0x0, 0.75f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_UBER_ICON] = (tHUDEntry){0.0f, 13.0f, 0x60, 0.9f, 0.9f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_UBER_LETTERS] = (tHUDEntry){0.0f, 5.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LETTER_T] = (tHUDEntry){-29.4f, -17.5f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LETTER_R] = (tHUDEntry){-18.9f, -24.5f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LETTER_I] = (tHUDEntry){-9.1f, -30.1f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LETTER_C] = (tHUDEntry){1.4f, -29.4f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LETTER_K] = (tHUDEntry){14.0f, -28.7f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LETTER_Y] = (tHUDEntry){24.5f, -16.8f, 0x60, 0.7f, 0.7f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_TRICK_POINTS] = (tHUDEntry){160.0f, 80.0f, 0xE0, 0.75f, 1.5f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_MULTIPLIER] = (tHUDEntry){160.0f, 110.0f, 0x60, 2.0f, 2.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_TRICK_NAME] = (tHUDEntry){160.0f, 70.0f, 0x3, 0.8f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[33] = (tHUDEntry){160.0f, 38.0f, 0xE0, 1.0f, 1.3f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[34] = (tHUDEntry){160.0f, 240.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LAPS_LEFT] = (tHUDEntry){160.0f, 160.0f, 0x60, 0.6f, 0.3f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_MEDAL] = (tHUDEntry){68.0f, 65.0f, 0x60, 0.5f, 0.5f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_MEDAL_NAME] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_FIRST_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_NEXT_GOAL] = (tHUDEntry){-1.0f, -1.0f, 0x0, 0.0f, 0.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_LAST_SECONDS] = (tHUDEntry){160.0f, 240.0f, 0xE0, 2.0f, 1.8f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_COMBO] = (tHUDEntry){160.0f, 240.0f, 0xE0, 0.75f, 0.75f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[46] = (tHUDEntry){410.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[47] = (tHUDEntry){480.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[48] = (tHUDEntry){550.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[49] = (tHUDEntry){445.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[50] = (tHUDEntry){515.0f, 140.0f, 0x60, 1.0f, 1.0f};
+    gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){351.0f, 372.0f, 0x0, 0.47f, 0.47f};
     int course = gGameData.getRoster()->getCourse();
     int mode = gGameData.getRoster()->getMode();
     if (mode == kGameModePracticeShowoff && course == kVenuePipedream) {
@@ -456,46 +465,14 @@ cHUDOverlay::cHUDOverlay()
         MedalPoints[1] = 500000;
         MedalPoints[2] = 250000;
     } else {
-        if (course == kVenueGaribaldi) {
-            MedalPoints[0] = 55000;
-            MedalPoints[1] = 40000;
-            MedalPoints[2] = 25000;
-        }
-        if (course == kVenueSnowdream) {
-            MedalPoints[0] = 95000;
-            MedalPoints[1] = 65000;
-            MedalPoints[2] = 35000;
-        }
-        if (course == kVenueElysiumAlps) {
-            MedalPoints[0] = 225000;
-            MedalPoints[1] = 150000;
-            MedalPoints[2] = 75000;
-        }
-        if (course == kVenueMesablanca) {
-            MedalPoints[0] = 225000;
-            MedalPoints[1] = 150000;
-            MedalPoints[2] = 75000;
-        }
-        if (course == kVenueMerquryCity) {
-            MedalPoints[0] = 275000;
-            MedalPoints[1] = 175000;
-            MedalPoints[2] = 125000;
-        }
-        if (course == kVenueTokyoMegaplex) {
-            MedalPoints[0] = 350000;
-            MedalPoints[1] = 225000;
-            MedalPoints[2] = 100000;
-        }
-        if (course == kVenueAlohaIceJam) {
-            MedalPoints[0] = 175000;
-            MedalPoints[1] = 115000;
-            MedalPoints[2] = 75000;
-        }
-        if (course == kVenueAlaska) {
-            MedalPoints[0] = 500000;
-            MedalPoints[1] = 300000;
-            MedalPoints[2] = 150000;
-        }
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueGaribaldi, 55000, 40000, 25000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueSnowdream, 95000, 65000, 35000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueElysiumAlps, 225000, 150000, 75000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueMesablanca, 225000, 150000, 75000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueMerquryCity, 275000, 175000, 125000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueTokyoMegaplex, 350000, 225000, 100000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueAlohaIceJam, 175000, 115000, 75000)
+        SET_MEDAL_POINTS(MedalPoints, course, kVenueAlaska, 500000, 300000, 150000)
     }
     int raceCourse = gGameData.getRoster()->getCourse();
     MediumParts = HUD_METER | HUD_UBER_ICON | HUD_UBER_LETTERS;
@@ -584,7 +561,7 @@ INCLUDE_ASM("ui/hudoverlay", findTrackMarkers__11cHUDOverlay);
 void cHUDOverlay::findTrackMarkers()
 {
     NumMarkers = 0;
-    for (int i = 0; i < 25; i++) {
+    for (int i = 0; i < MAX_HUD_MARKERS; i++) {
         MarkerPositions[i] = 0.0f;
         MarkerTypes[i] = MARKER_NONE;
     }
@@ -647,12 +624,12 @@ void cHUDOverlay::findTrackMarkers()
         if (boarder) {
             rider->Boost = 0.0f;
             rider->TrickPower = 0.0f;
-            for (int j = 0; j < 14; j++) {
+            for (int j = 0; j < NUM_HUD_METER_PARTS; j++) {
                 rider->MeterParts[j].IsLit = 0;
                 rider->MeterParts[j].Scale = gHUDMeterParts[j].EmptyScale;
             }
             rider->WipeoutFrames = 0;
-            rider->Medal = 0;
+            rider->Medal = kHUDMedal_None;
             rider->WipeoutBlink = 0;
             rider->LeadTime = 1.0f;
             rider->PointsScale = 1.0f;
@@ -671,7 +648,7 @@ void cHUDOverlay::findTrackMarkers()
             for (int j = 0; j < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; j++) {
                 rider->RiderDistances[j] = 0.0f;
             }
-            for (int j = 0; j < 25; j++) {
+            for (int j = 0; j < MAX_HUD_MARKERS; j++) {
                 rider->MarkerDistances[j] = MarkerPositions[j] - boarder->getTotalPathDistance();
             }
         }
@@ -683,7 +660,7 @@ INCLUDE_ASM("ui/hudoverlay", hasMarkerNear__11cHUDOverlayfi);
 #ifdef SKIP_ASM
 bool cHUDOverlay::hasMarkerNear(float position, int type)
 {
-    for (int i = 0; i < 25; i++) {
+    for (int i = 0; i < MAX_HUD_MARKERS; i++) {
         if (MarkerTypes[i] == type) {
             float distance = position - MarkerPositions[i];
             if (EA::Math::fAbs(distance) < 500.0f) {
@@ -699,9 +676,9 @@ INCLUDE_ASM("ui/hudoverlay", chooseShownParts__11cHUDOverlay);
 #ifdef SKIP_ASM
 void cHUDOverlay::chooseShownParts()
 {
-    if (getHUDDetail(cAppMan::TheAppMan->Game) == 0) {
+    if (getHUDDetail(cAppMan::TheAppMan->Game) == HUD_DETAIL_HIGH) {
         ShownParts = HighParts;
-    } else if (getHUDDetail(cAppMan::TheAppMan->Game) == 1) {
+    } else if (getHUDDetail(cAppMan::TheAppMan->Game) == HUD_DETAIL_MEDIUM) {
         ShownParts = MediumParts;
     } else {
         ShownParts = LowParts;
@@ -730,7 +707,7 @@ void cHUDOverlay::updateOverlay()
         int last = EA::Math::floatToInt(LastTime);
         int time = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->EventTimer);
         if (time >= 1 && time <= 10 && time == last - 1) {
-            int i = 0; // a for loop here doesn't match
+            int i = 0;
             do {
                 cBoarder* boarder = (&cAppMan::TheAppMan->Game->Views[i])->Boarder;
                 if (boarder && boarder->FinishTime < 0) {
@@ -755,8 +732,8 @@ void cHUDOverlay::updateOverlay()
             rider->WipeoutFrames = (rider->WipeoutFrames + 1) % 54;
             rider->WipeoutBlink = 0;
             rider->IsFakie = false;
-            if (state == CS_Wipeout || boarder->SurfaceType == 0) {
-                if (rider->WipeoutFrames >= 0x13) {
+            if (state == CS_Wipeout || boarder->SurfaceType == eST_Reset) {
+                if (rider->WipeoutFrames >= 19) {
                     rider->WipeoutBlink = 1;
                 }
             } else {
@@ -783,31 +760,32 @@ void cHUDOverlay::updateOverlay()
                 cAppMan::TheAppMan->Game->LessonMan->isOnLastPage()) {
                 rider->Boost = boarder->BoostPowerBar;
                 if (boarder->UberStateSec >= 20.0f) {
-                    for (int j = 0; j < 14; j++) {
+                    for (int j = 0; j < NUM_HUD_METER_PARTS; j++) {
                         rider->MeterParts[j].IsLit = 1;
                         rider->MeterParts[j].Scale = gHUDMeterParts[j].FullScale;
                     }
                 }
             }
-            float first = rider->Boost;
-            float second = rider->TrickPower;
-            for (int j = 0; j < 14; j++) {
+            // The lit parts show the boost; those above them grow by what the trick will add.
+            float boostLeft = rider->Boost;
+            float trickPower = rider->TrickPower;
+            for (int j = 0; j < NUM_HUD_METER_PARTS; j++) {
                 float part;
-                if (first > 0.0f) {
+                if (boostLeft > 0.0f) {
                     rider->MeterParts[j].IsLit = 1;
-                    part = first / (1.0f / 14.0f);
+                    part = boostLeft / (1.0f / 14.0f);
                 } else {
                     rider->MeterParts[j].IsLit = 0;
-                    part = (second + first) / (1.0f / 14.0f);
+                    part = (trickPower + boostLeft) / (1.0f / 14.0f);
                 }
                 part = bracket(0.0f, part, 1.0f);
                 rider->MeterParts[j].Scale = part * gHUDMeterParts[j].FullScale +
                     (1.0f - part) * gHUDMeterParts[j].EmptyScale;
-                first -= 1.0f / 14.0f;
+                boostLeft -= 1.0f / 14.0f;
             }
             rider->PointsScale = 1.0f;
             rider->LandingTime = 0.0f;
-            for (int j = 0; j < 12; j++) {
+            for (int j = 0; j < cRiderMetrix::kNumHUDfx; j++) {
                 const tRiderScoreEvent& event = score.Events[j];
                 if (event.getType() == kHFX_EarnPoints || event.getType() == kHFX_EarnRepeatPoints) {
                     rider->PointsScale = getBounceOffset(event.Time / event.Duration, 1.4f) + 1.0f;
@@ -820,7 +798,7 @@ void cHUDOverlay::updateOverlay()
                     rider->SpeedBounceTime = 0.0f;
                 }
             }
-            if (~static_cast<const t4Vector&>(boarder->Velocity) >= 3319.4443f) {
+            if (~static_cast<const t4Vector&>(boarder->Velocity) >= kph2cps(119.5f)) {
                 if (!rider->IsFast) {
                     rider->SpeedBounceTime = 1.0f / 120.0f;
                     rider->IsFast = true;
@@ -861,14 +839,14 @@ void cHUDOverlay::updateOverlay()
                         rider->MedalBounceTime = 0.0f;
                     }
                 } else {
-                    if (totals.TotalPoints >= MedalPoints[0] && rider->Medal == 2) {
-                        rider->Medal = 3;
+                    if (totals.TotalPoints >= MedalPoints[0] && rider->Medal == kHUDMedal_Silver) {
+                        rider->Medal = kHUDMedal_Gold;
                         rider->MedalBounceTime += 1.0f / 120.0f;
-                    } else if (totals.TotalPoints >= MedalPoints[1] && rider->Medal == 1) {
-                        rider->Medal = 2;
+                    } else if (totals.TotalPoints >= MedalPoints[1] && rider->Medal == kHUDMedal_Bronze) {
+                        rider->Medal = kHUDMedal_Silver;
                         rider->MedalBounceTime += 1.0f / 120.0f;
-                    } else if (totals.TotalPoints >= MedalPoints[2] && rider->Medal == 0) {
-                        rider->Medal = 1;
+                    } else if (totals.TotalPoints >= MedalPoints[2] && rider->Medal == kHUDMedal_None) {
+                        rider->Medal = kHUDMedal_Bronze;
                         rider->MedalBounceTime += 1.0f / 120.0f;
                     }
                 }
@@ -933,10 +911,18 @@ void cHUDOverlay::renderFront()
 }
 #endif
 
+// Descriptive name: draws one of the five sparks of the boost meter at its place.
+#define DRAW_SPARK(picture, place, x, y) \
+    { \
+        const tHUDEntry& part = *getEntry(place); \
+        drawPicture(picture, x + part.X, y + part.Y, part.Flags, part.ScaleX, part.ScaleY); \
+    }
+
 INCLUDE_ASM("ui/hudoverlay", drawPictures__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md
-// Draws one view's shapes and the texts of the score events. The panel positions are the layout's, moved by the view's.
+// Draws one view's pictures and the texts of the score events, part by part: the medal, the boost meter, the progress
+// and the points. The places are the layout's, moved by the view's.
 void cHUDOverlay::drawPictures(int index, float top, float left, float width, float height)
 {
     int layout = gHUDLayout;
@@ -951,11 +937,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
-    graphics->SetDrawLayer(6);
+    graphics->SetDrawLayer(HUD_LAYER_PICTURES);
     if (ShownParts & HUD_MEDAL) {
         int medal = rider->Medal;
-        if (medal) {
-            int shape = medal + PICTURE_MEDAL_BRONZE - 1;
+        if (medal != kHUDMedal_None) {
+            int shape = medal + PICTURE_MEDAL_BRONZE - kHUDMedal_Bronze;
             const tHUDEntry& entry = *getEntry(HUD_AT_MEDAL);
             gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
             float scale = entry.ScaleX + getBounceOffset(rider->MedalBounceTime, 0.7f);
@@ -971,15 +957,15 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         const tHUDEntry& meter = *getEntry(HUD_AT_METER);
         float x = meter.X + left;
         float y = meter.Y + top;
-        graphics->SetDrawLayer(8);
-        int last = -1;
-        for (int i = 0; i < 14; i++) {
+        graphics->SetDrawLayer(HUD_LAYER_METER);
+        int topLitPart = -1;
+        for (int i = 0; i < NUM_HUD_METER_PARTS; i++) {
             float size = rider->MeterParts[i].Scale;
             float scale = meter.ScaleX;
             int shape = PICTURE_METER_EMPTY;
             gShapeRenderer.setColour(meterAlpha, 1.0f, 1.0f, 1.0f);
             if (rider->MeterParts[i].IsLit) {
-                last = i;
+                topLitPart = i;
                 shape = gHUDMeterParts[i].Picture;
                 scale *= rider->PointsScale;
             }
@@ -1034,11 +1020,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             }
         }
         if (ShownParts & HUD_UBER_LETTERS) {
-            const tHUDEntry& first = *getEntry(HUD_AT_UBER_LETTERS);
-            const tHUDEntry& second = *getEntry(HUD_AT_UBER_ICON);
+            const tHUDEntry& letters = *getEntry(HUD_AT_UBER_LETTERS);
+            const tHUDEntry& icon = *getEntry(HUD_AT_UBER_ICON);
             rider->ShowsUberLetters = true;
-            float entryX = x + first.X + second.X;
-            float entryY = y + first.Y + second.Y - rider->UberIconHeight;
+            float entryX = x + letters.X + icon.X;
+            float entryY = y + letters.Y + icon.Y - rider->UberIconHeight;
             gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             gShapeRenderer.Colour.A *= alpha;
             int count = boarder->RiderMetrix.Totals.NumUberTricks;
@@ -1062,46 +1048,27 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float entryX = x + entry.X;
                 float entryY = y + entry.Y;
                 int layer = graphics->GetDrawLayer();
-                graphics->SetDrawLayer(8);
-                if (gHUDMeterParts[last].Picture == PICTURE_METER_RED) {
+                graphics->SetDrawLayer(HUD_LAYER_METER);
+                if (gHUDMeterParts[topLitPart].Picture == PICTURE_METER_RED) {
                     gShapeRenderer.setColour(1.0f, 246.0f / 255.0f, 56.0f / 255.0f, 36.0f / 255.0f);
-                } else if (gHUDMeterParts[last].Picture == PICTURE_METER_ORANGE) {
+                } else if (gHUDMeterParts[topLitPart].Picture == PICTURE_METER_ORANGE) {
                     gShapeRenderer.setColour(1.0f, 243.0f / 255.0f, 168.0f / 255.0f, 16.0f / 255.0f);
                 } else {
                     gShapeRenderer.setColour(1.0f, 251.0f / 255.0f, 251.0f / 255.0f, 86.0f / 255.0f);
                 }
+                // One spark more with each frame: every case goes on into the next.
                 switch (frame) {
                 case 5:
                 case 6:
-                    {
-                        const tHUDEntry& part = *getEntry(HUD_AT_SPARK_4);
-                        drawPicture(PICTURE_SPARK_4, entryX + part.X, entryY + part.Y, part.Flags, part.ScaleX,
-                            part.ScaleY);
-                    }
+                    DRAW_SPARK(PICTURE_SPARK_4, HUD_AT_SPARK_4, entryX, entryY)
                 case 4:
-                    {
-                        const tHUDEntry& part = *getEntry(HUD_AT_SPARK_3);
-                        drawPicture(PICTURE_SPARK_3, entryX + part.X, entryY + part.Y, part.Flags, part.ScaleX,
-                            part.ScaleY);
-                    }
+                    DRAW_SPARK(PICTURE_SPARK_3, HUD_AT_SPARK_3, entryX, entryY)
                 case 3:
-                    {
-                        const tHUDEntry& part = *getEntry(HUD_AT_SPARK_2);
-                        drawPicture(PICTURE_SPARK_2, entryX + part.X, entryY + part.Y, part.Flags, part.ScaleX,
-                            part.ScaleY);
-                    }
+                    DRAW_SPARK(PICTURE_SPARK_2, HUD_AT_SPARK_2, entryX, entryY)
                 case 2:
-                    {
-                        const tHUDEntry& part = *getEntry(HUD_AT_SPARK_1);
-                        drawPicture(PICTURE_SPARK_1, entryX + part.X, entryY + part.Y, part.Flags, part.ScaleX,
-                            part.ScaleY);
-                    }
+                    DRAW_SPARK(PICTURE_SPARK_1, HUD_AT_SPARK_1, entryX, entryY)
                 case 1:
-                    {
-                        const tHUDEntry& part = *getEntry(HUD_AT_SPARK_0);
-                        drawPicture(PICTURE_SPARK_0, entryX + part.X, entryY + part.Y, part.Flags, part.ScaleX,
-                            part.ScaleY);
-                    }
+                    DRAW_SPARK(PICTURE_SPARK_0, HUD_AT_SPARK_0, entryX, entryY)
                 case 0:
                     break;
                 }
@@ -1121,11 +1088,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         float length = gPaths.getMainPath()->BaseDistanceLeft;
         const tHUDEntry& bar = *getEntry(HUD_AT_PROGRESS);
         const tHUDEntry& track = *getEntry(HUD_AT_PROGRESS_BAR);
-        graphics->SetDrawLayer(10);
+        graphics->SetDrawLayer(HUD_LAYER_PROGRESS_BAR);
         gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         float x = left + bar.X + track.X;
         float y = top + bar.Y + track.Y;
-        if (layout == 0 || layout == 1) {
+        if (layout == HUD_LAYOUT_FULL || layout == HUD_LAYOUT_LEFT) {
             drawPicture(PICTURE_PROGRESS_BAR, x, y, PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y, track.ScaleX, bar.ScaleY);
         } else {
             drawPicture(PICTURE_PROGRESS_BAR_LEFT, x, y, PICTURE_CENTRED_Y, bar.ScaleX, bar.ScaleY);
@@ -1147,16 +1114,16 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     }
                     gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
                     if (other->Entry->SlotId >= 0) {
-                        graphics->SetDrawLayer(9);
-                        if (layout == 2) {
+                        graphics->SetDrawLayer(HUD_LAYER_PLAYERS);
+                        if (layout == HUD_LAYOUT_RIGHT) {
                             drawPicture(PICTURE_PLAYER_RIGHT, x, y + offset, PICTURE_CENTRED_Y, bar.ScaleX, bar.ScaleY);
-                        } else if (layout == 1) {
+                        } else if (layout == HUD_LAYOUT_LEFT) {
                             drawPicture(PICTURE_PLAYER_LEFT, x, y + offset, PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y,
                                         bar.ScaleX, bar.ScaleY);
                         }
                     } else {
-                        graphics->SetDrawLayer(8);
-                        if (layout == 0 || layout == 2) {
+                        graphics->SetDrawLayer(HUD_LAYER_RIDERS);
+                        if (layout == HUD_LAYOUT_FULL || layout == HUD_LAYOUT_RIGHT) {
                             drawPicture(PICTURE_RIDER_RIGHT, x, y + offset, PICTURE_CENTRED_Y, bar.ScaleX, bar.ScaleY);
                         } else {
                             drawPicture(PICTURE_RIDER_LEFT, x, y + offset, PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y,
@@ -1166,7 +1133,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 }
             }
         }
-        graphics->SetDrawLayer(7);
+        graphics->SetDrawLayer(HUD_LAYER_MARKERS);
         for (int i = 0; i < NumMarkers; i++) {
             float distance = rider->MarkerDistances[i] / 20000.0f;
             if (distance > -1.0f && distance < 1.0f) {
@@ -1203,14 +1170,14 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float markerX = left + bar.X + track.X;
                 float markerY = top + bar.Y + track.Y + offset;
                 switch (layout) {
-                case 0:
+                case HUD_LAYOUT_FULL:
                     drawPicture(shape, markerX, markerY, PICTURE_FROM_RIGHT, bar.ScaleX, bar.ScaleY);
                     drawPicture(shape, markerX, markerY, PICTURE_MIRRORED, bar.ScaleX, bar.ScaleY);
                     break;
-                case 1:
+                case HUD_LAYOUT_LEFT:
                     drawPicture(shape, markerX, markerY, PICTURE_FROM_RIGHT, bar.ScaleX, bar.ScaleY);
                     break;
-                case 2:
+                case HUD_LAYOUT_RIGHT:
                     drawPicture(shape, markerX, markerY, PICTURE_MIRRORED, bar.ScaleX, bar.ScaleY);
                     break;
                 }
@@ -1219,36 +1186,38 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDrawLayer(layer);
         gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
-        const tHUDEntry& end = *getEntry(HUD_AT_PROGRESS_TOP);
-        if (end.ScaleX > 0.0f) {
-            const tHUDEntry& otherEnd = *getEntry(HUD_AT_PROGRESS_BOTTOM);
+        const tHUDEntry& topEnd = *getEntry(HUD_AT_PROGRESS_TOP);
+        if (topEnd.ScaleX > 0.0f) {
+            const tHUDEntry& bottomEnd = *getEntry(HUD_AT_PROGRESS_BOTTOM);
             const tHUDEntry& middle = *getEntry(HUD_AT_PROGRESS_MIDDLE);
             float barX = left + bar.X;
             float barY = top + bar.Y;
-            drawPicture(PICTURE_PROGRESS_END, barX + end.X, barY + end.Y, end.Flags, end.ScaleX, end.ScaleY);
+            drawPicture(PICTURE_PROGRESS_END, barX + topEnd.X, barY + topEnd.Y, topEnd.Flags, topEnd.ScaleX,
+                        topEnd.ScaleY);
             drawPicture(PICTURE_PROGRESS_MIDDLE, barX + middle.X, barY + middle.Y, middle.Flags, middle.ScaleX,
                 middle.ScaleY);
-            drawPicture(PICTURE_PROGRESS_END, barX + otherEnd.X, barY + otherEnd.Y, otherEnd.Flags, otherEnd.ScaleX,
-                otherEnd.ScaleY);
+            drawPicture(PICTURE_PROGRESS_END, barX + bottomEnd.X, barY + bottomEnd.Y, bottomEnd.Flags, bottomEnd.ScaleX,
+                bottomEnd.ScaleY);
         }
         graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_GREATER, 0.08f);
     }
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         return;
     }
-    bool shown = false;
+    bool showsCombo = false;
+    // The bonuses and the knockdown: large texts in the middle that fade. A combo is on top, the next one below it.
     if (ShownParts & HUD_COMBO_BONUS) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
             if (event.Type == kHFX_EarnComboPoints) {
                 char name[32];
                 char points[32];
                 float textX = width * 0.5f;
-                shown = true;
+                showsCombo = true;
                 float nameY = 175.0f;
                 float pointsY = 225.0f;
                 float scale = 0.94f;
-                if (layout != 0) {
+                if (layout != HUD_LAYOUT_FULL) {
                     scale = 0.6f;
                 }
                 float size = scale;
@@ -1272,23 +1241,23 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             }
         }
     }
-    bool shownSecond = false;
+    bool showsAirBonus = false;
     if (ShownParts & HUD_AIR_BONUS) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
             if (event.Type == kHFX_EarnAirTimePoints) {
                 char name[32];
                 char points[32];
                 float textX = width * 0.5f;
-                shownSecond = true;
+                showsAirBonus = true;
                 float nameY = 175.0f;
                 float pointsY = 225.0f;
-                if (shown) {
+                if (showsCombo) {
                     nameY = 275.0f;
                     pointsY = 325.0f;
                 }
                 float scale = 0.94f;
-                if (layout != 0) {
+                if (layout != HUD_LAYOUT_FULL) {
                     scale = 0.6f;
                 }
                 float size = scale;
@@ -1304,17 +1273,17 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         }
     }
     if (ShownParts & HUD_KNOCKDOWN) {
-        if (!shown || !shownSecond) {
-            for (int i = 0; i < 12; i++) {
+        if (!showsCombo || !showsAirBonus) {
+            for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
                 const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
                 if (event.Type == kHFX_Frag) {
                     float textX = width * 0.5f;
                     float textY = 210.0f;
-                    if (shown || shownSecond) {
+                    if (showsCombo || showsAirBonus) {
                         textY = 300.0f;
                     }
                     float scale = 1.0f;
-                    if (layout != 0) {
+                    if (layout != HUD_LAYOUT_FULL) {
                         scale = 0.7f;
                     }
                     float x = left + textX;
@@ -1327,13 +1296,13 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     }
     if (ShownParts & HUD_TRICK_GOAL) {
         const tHUDEntry& entry = *getEntry(HUD_AT_TRICK_GOAL);
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             if (boarder->RiderMetrix.getEvent(i).Type == kHFX_TrickGoal) {
                 float x = entry.X;
                 float y = entry.Y;
                 float scale = entry.ScaleX;
                 int layer = graphics->GetDrawLayer();
-                graphics->SetDrawLayer(7);
+                graphics->SetDrawLayer(HUD_LAYER_TRICK_GOAL);
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                 gShapeRenderer.Colour.A = alpha;
                 drawPicture(PICTURE_TRICK_GOAL, x, y, PICTURE_CENTRED, scale, scale);
@@ -1355,6 +1324,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 }
                 tARGB colour;
                 int level = getScoreColour(rider->TrickPoints, &colour);
+                // With each new colour the number grows and shrinks again.
                 if (level != rider->PointsColour) {
                     if (rider->PointsGrowth != 0.0f) {
                         rider->PointsGrowthStart = cAppMan::TheAppMan->TimerTick - rider->PointsGrowth / 0.8f * 18.0f;
@@ -1378,6 +1348,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 scale += rider->PointsGrowth;
                 gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 graphics->SetDrawLayer(layer + 2);
+                // The number, then the coloured box behind it: a middle as wide as the number and two ends.
                 float textWidth = drawNumber(this, rider->TrickPoints, entry.Flags, x, y, scale, 0.0f);
                 graphics->SetDrawLayer(layer);
                 gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
@@ -1399,16 +1370,17 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             rider->PointsColour = -1;
         }
         if (boarder->FinishTime < 0) {
-            for (int i = 0; i < 12; i++) {
+            for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
                 const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
                 if (event.getType() == kHFX_EarnPoints || event.getType() == kHFX_EarnRepeatPoints) {
                     float time = event.Time / event.Duration;
+                    // The landed points fly to the total, shrink and fade.
                     const tHUDEntry& target = *getEntry(HUD_AT_POINTS);
-                    float path = time * time + time;
-                    float x = left + entry.X + (target.X - entry.X) * path;
+                    float way = time * time + time;
+                    float x = left + entry.X + (target.X - entry.X) * way;
                     float scale = 1.0f - time * 0.5f;
                     scale *= rider->PointsScale * entry.ScaleY * entry.ScaleX;
-                    float y = top + entry.Y + (target.Y - entry.Y) * path;
+                    float y = top + entry.Y + (target.Y - entry.Y) * way;
                     float fade = (1.0f - time) * alpha;
                     if (event.getType() == kHFX_EarnRepeatPoints) {
                         gShapeRenderer.setColour(fade, 1.0f, 0.5f, 0.5f);
@@ -1441,7 +1413,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     float time = event.Time / event.Duration;
                     gShapeRenderer.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
                     drawNumber(this, event.getValue(), entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX, time);
-                } else if (event.getType() == 14) {
+                } else if (event.getType() == kHFX_Combo) {
                     float time = event.Time / event.Duration;
                     const tHUDEntry& target = *getEntry(HUD_AT_COMBO);
                     float scale = target.ScaleX + time * 0.75f;
@@ -1454,7 +1426,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         }
     }
     if (ShownParts & HUD_CHECKPOINT) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
             const tHUDEntry& entry = *getEntry(HUD_AT_CHECKPOINT);
             if (event.Type == kHFX_CheckpointTime) {
@@ -1510,7 +1482,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     } else {
         alpha = 1.0f;
     }
-    graphics->SetDrawLayer(7);
+    graphics->SetDrawLayer(HUD_LAYER_TEXT);
     if (ShownParts & HUD_PLACE) {
         const tHUDEntry& entry = *getEntry(HUD_AT_PLACE);
         const tHUDEntry& suffix = *getEntry(HUD_AT_PLACE_SUFFIX);
@@ -1536,7 +1508,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             if (entry.ScaleX > 0.0f) {
                 float fade = alpha;
                 int time = boarder->getRaceTime();
-                if (boarder->FinishTime >= 0 && layout == 1) {
+                if (boarder->FinishTime >= 0 && layout == HUD_LAYOUT_LEFT) {
                     cBoarder* other = cAppMan::TheAppMan->Game->Views[1].Boarder;
                     if (other->FinishTime < 0 && !cAppMan::TheAppMan->Game->OverlayMan->isInputBlocked()) {
                         fade = 1.0f;
@@ -1549,14 +1521,14 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 unsigned short text[24];
                 formatRaceTime(time, text);
                 gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
-                if (entry.Flags & 0x60) {
+                if (entry.Flags & PICTURE_CENTRED) {
                     font->textExtent(text, &extent, entry.ScaleX);
                     float x = left + entry.X;
                     float y = top + entry.Y;
-                    if (entry.Flags & 0x20) {
+                    if (entry.Flags & PICTURE_CENTRED_X) {
                         x -= extent.W * 0.5f;
                     }
-                    if (entry.Flags & 0x40) {
+                    if (entry.Flags & PICTURE_CENTRED_Y) {
                         y -= extent.H * 0.5f;
                     }
                     font->textShadowed(entry.ScaleX, x, y, text);
@@ -1568,7 +1540,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     }
     if (ShownParts & HUD_TIME_TO_BEAT) {
         const tHUDEntry& entry = *getEntry(HUD_AT_TIME_TO_BEAT);
-        if (entry.ScaleX > 0.0f && (layout == 0 || layout == 1)) {
+        if (entry.ScaleX > 0.0f && (layout == HUD_LAYOUT_FULL || layout == HUD_LAYOUT_LEFT)) {
             int target = gGameData.Roster.TimeToBeat;
             cBoarder* first = cAppMan::TheAppMan->Game->Views[0].Boarder;
             cBoarder* second = cAppMan::TheAppMan->Game->Views[1].Boarder;
@@ -1582,7 +1554,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             if (first->FinishTime >= 0 && (!second || second->FinishTime >= 0)) {
                 fade = alpha;
             }
-            if (layout != 0 || boarder->FinishTime < 0) {
+            if (layout != HUD_LAYOUT_FULL || boarder->FinishTime < 0) {
                 float seconds = target / 100.0f;
                 if (seconds > 0.0f && seconds < 10.0f) {
                     float part = seconds - static_cast<int>(seconds);
@@ -1600,14 +1572,14 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 } else {
                     gShapeRenderer.setColour(fade, 0.9f, 0.1f, 0.1f);
                 }
-                if (entry.Flags & 0x60) {
+                if (entry.Flags & PICTURE_CENTRED) {
                     font->textExtent(text, &extent, scale);
                     float x = left + entry.X;
                     float y = top + entry.Y;
-                    if (entry.Flags & 0x20) {
+                    if (entry.Flags & PICTURE_CENTRED_X) {
                         x -= extent.W * 0.5f;
                     }
-                    if (entry.Flags & 0x40) {
+                    if (entry.Flags & PICTURE_CENTRED_Y) {
                         y -= extent.H * 0.5f;
                     }
                     font->textShadowed(scale, x, y, text);
@@ -1651,7 +1623,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         font->textShadowed(entry.ScaleX, left + entry.X, top + entry.Y, text);
     }
     if (ShownParts & HUD_LAPS_LEFT) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             if (event.Type == kHFX_LapsLeft) {
@@ -1678,7 +1650,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         sprintf(text, "%d", boarder->RiderMetrix.Totals.TotalPoints);
         float x = left + entry.X;
         float scale = entry.ScaleX * rider->PointsScale;
-        if (entry.Flags & 8) {
+        if (entry.Flags & PICTURE_FROM_RIGHT) {
             x -= font->textExtent(text, 0, scale);
         }
         if (rider->PointsScale != 1.0f) {
@@ -1689,7 +1661,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         font->textShadowed(scale, x, top + entry.Y, text);
     }
     if (ShownParts & HUD_MULTIPLIER) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             if (event.Type == kHFX_TrickMultiplier) {
@@ -1751,7 +1723,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         }
     }
     if (ShownParts & HUD_CHECKPOINT) {
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             unsigned short text[32];
@@ -1835,9 +1807,9 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     if (offset > 0.0f && MarkerTypes[i] == MARKER_FINISH) {
                         offset = 0.0f;
                     }
-                    if (layout == 0) {
+                    if (layout == HUD_LAYOUT_FULL) {
                         x -= 20.0f;
-                    } else if (layout == 1) {
+                    } else if (layout == HUD_LAYOUT_LEFT) {
                         x -= textWidth + 3.0f;
                     } else {
                         x += 3.0f;
@@ -1845,7 +1817,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     font->textShadowed(scale, x, y + offset, appText(id));
                     break;
                 }
-                case -1:
+                case MARKER_NONE:
                     break;
                 }
             }
@@ -1860,20 +1832,20 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             unsigned short title[32];
             formatText(title, appText(kHUD_medal));
             switch (rider->Medal) {
-            case 3:
+            case kHUDMedal_Gold:
                 formatText(name, appText(kMEDAL_gold_caps_tf));
                 break;
-            case 2:
+            case kHUDMedal_Silver:
                 formatText(name, appText(kMEDAL_silver_caps_tf));
                 formatText(goal, appText(kHUD_forgold));
                 usprintf(points, "%d", MedalPoints[0]);
                 break;
-            case 1:
+            case kHUDMedal_Bronze:
                 formatText(name, appText(kMEDAL_bronze_caps_tf));
                 formatText(goal, appText(kHUD_forsilver));
                 usprintf(points, "%d", MedalPoints[1]);
                 break;
-            case 0:
+            case kHUDMedal_None:
                 formatText(goal, appText(kMEDAL_bronze_caps_tf));
                 usprintf(points, "%d", MedalPoints[2]);
                 break;
@@ -1885,8 +1857,9 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 float titleScale = entry.ScaleY + bounce;
                 font->textShadowed(nameScale, left + entry.X, top + entry.Y - lineHeight * nameScale, name);
                 font->textShadowed(titleScale, left + entry.X, top + entry.Y, title);
-            } else if (rider->Medal < 3) {
-                const tHUDEntry& next = rider->Medal == 0 ? *getEntry(HUD_AT_FIRST_GOAL) : *getEntry(HUD_AT_NEXT_GOAL);
+            } else if (rider->Medal < kHUDMedal_Gold) {
+                const tHUDEntry& next = rider->Medal == kHUDMedal_None ? *getEntry(HUD_AT_FIRST_GOAL)
+                                                                         : *getEntry(HUD_AT_NEXT_GOAL);
                 font->textShadowed(next.ScaleX, left + next.X, top + next.Y - lineHeight * next.ScaleX, goal);
                 font->textShadowed(next.ScaleY, left + next.X, top + next.Y, points);
             }
@@ -1913,14 +1886,14 @@ void cHUDOverlay::selectLayout(int index)
 {
     switch (cAppMan::TheAppMan->Game->NumViews) {
     case 1:
-        gHUDLayout = 0;
+        gHUDLayout = HUD_LAYOUT_FULL;
         break;
     case 2:
         if (!cAppMan::TheAppMan->Game->getSplitMode()) {
             if (index == 0) {
-                gHUDLayout = 1;
+                gHUDLayout = HUD_LAYOUT_LEFT;
             } else if (index == 1) {
-                gHUDLayout = 2;
+                gHUDLayout = HUD_LAYOUT_RIGHT;
             }
         }
         break;
@@ -1977,7 +1950,7 @@ INCLUDE_ASM("ui/hudoverlay", func_001A6B88);
 // The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
 
 // Descriptive name: the 14 parts of the boost meter, from the bottom. The constructor sets the picture and the y again.
-tHUDMeterPart gHUDMeterParts[14] = {
+tHUDMeterPart gHUDMeterParts[NUM_HUD_METER_PARTS] = {
     { 0.2f, 1.0f, PICTURE_METER_YELLOW, 0.0f, 288.0f },
     { 0.2f, 1.0f, PICTURE_METER_YELLOW, 0.0f, 270.0f },
     { 0.2f, 1.0f, PICTURE_METER_YELLOW, 0.0f, 252.0f },

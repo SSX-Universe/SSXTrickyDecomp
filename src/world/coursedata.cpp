@@ -438,20 +438,20 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         tInstanceScripts* scripts = &obj->Scripts->InstanceScripts[*index++];
         inst->Scripts = scripts;
         inst->m_iFlags = scripts->Flags;
-        if ((inst->m_iFlags >> 16) & 0x2000) {
-            inst->m_Model->Flags |= 0x10;
+        if ((inst->m_iFlags >> INST_START_SHIFT) & INST_SPLIT_CHAIN) {
+            inst->m_Model->Flags |= MODEL_SPLIT_CHAIN;
         }
-        if ((inst->m_iFlags >> 16) & 0x2000) {
-            inst->m_Model->Flags |= 0x10;
+        if ((inst->m_iFlags >> INST_START_SHIFT) & INST_SPLIT_CHAIN) {
+            inst->m_Model->Flags |= MODEL_SPLIT_CHAIN;
         }
     }
 
     int numRails = obj->Scripts->NumRails;
     for (i = 0; i < numRails; i++) {
-        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.RefMan.getSpline(i));
+        tSplineRecord* rail = obj->Resolver.RefMan.getSpline(i);
         tRailScript script = obj->Scripts->Rails[i];
-        rail->Unknown24 = script.Unknown4;
-        rail->Flags = (script.Flags & 0xFFFF0000) | (script.Flags >> 16);
+        rail->m_eSurfaceType = script.SurfaceType;
+        rail->m_iFlags = (script.Flags & RAIL_START_FLAGS) | (script.Flags >> RAIL_START_SHIFT);
     }
 
     int numLists = obj->Scripts->NumSphereTreeLists;
@@ -835,9 +835,9 @@ int func_002609A8()
 
 INCLUDE_ASM("world/coursedata", getRail__FP13cCourseRefMani);
 #ifdef SKIP_ASM
-tRailResource* getRail(cCourseRefMan* man, int id)
+tSplineRecord* getRail(cCourseRefMan* man, int id)
 {
-    return reinterpret_cast<tRailResource*>(man->getSpline(id));
+    return man->getSpline(id);
 }
 #endif
 

@@ -918,7 +918,7 @@ void cFEStateMCOverlay::showMessage(int id)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", showMessage__17cFEStateMCOverlayPCUs);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFEStateMCOverlay::showMessage(const unsigned short* text)
 {
     Message->setUnicodeString(text);

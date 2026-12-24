@@ -2,13 +2,16 @@
 #ifndef AI_BOARDERCMD_H
 #define AI_BOARDERCMD_H
 
+// Descriptive name: a stick pushed all the way, in a tControlCmd.
+enum { kFullStick = 31 };
+
 // Descriptive name: the value of a direction that is -1, 0 or 1.
 #define commandDirection(value) ((value) == -1 ? -1.0f : (value) == 1 ? 1.0f : 0.0f)
 
 // What the player's pad or the computer tells a rider to do in one frame. getControlCmd fills in the struct of the control the
 // rider is in, and that control reads it; cReplayCache records it. The names are those of SSX 3's commands where it has them, or
-// of the controls the player has for them (eInputStates, eInputAxes). Turns and the like go from -31 to 31 and the getters return
-// them as -1 to 1; directions are -1, 0 or 1.
+// of the controls the player has for them (eInputStates, eInputAxes). Turns and the like go from -kFullStick to kFullStick and
+// the getters return them as -1 to 1; directions are -1, 0 or 1.
 union tControlCmd {
     // Also for the bump, the jump, the landings, riding fakie and coming out of the gate.
     struct {
@@ -23,9 +26,9 @@ union tControlCmd {
         int ShoveSide : 2;
         int ShoveFwd : 2;
 
-        float getCruiseTurn() const { return CruiseTurn / 31.0f; }
-        float getCruiseCrouch() const { return CruiseCrouch / 31.0f; }
-        float getCruiseBrake() const { return CruiseBrake / 31.0f; }
+        float getCruiseTurn() const { return CruiseTurn / static_cast<float>(kFullStick); }
+        float getCruiseCrouch() const { return CruiseCrouch / static_cast<float>(kFullStick); }
+        float getCruiseBrake() const { return CruiseBrake / static_cast<float>(kFullStick); }
         float getShoveSide() const { return commandDirection(ShoveSide); }
         float getShoveFwd() const { return commandDirection(ShoveFwd); }
     } CruiseCmd;
@@ -39,9 +42,9 @@ union tControlCmd {
         int CruiseCrouch : 6;
         int RailSpin : 6;
 
-        float getRailBalance() const { return RailBalance / 31.0f; }
-        float getCruiseCrouch() const { return CruiseCrouch / 31.0f; }
-        float getRailSpin() const { return RailSpin / 31.0f; }
+        float getRailBalance() const { return RailBalance / static_cast<float>(kFullStick); }
+        float getCruiseCrouch() const { return CruiseCrouch / static_cast<float>(kFullStick); }
+        float getRailSpin() const { return RailSpin / static_cast<float>(kFullStick); }
     } RailslideCmd;
     struct {
         unsigned int Reset : 1;
@@ -53,9 +56,9 @@ union tControlCmd {
         int PrewindFlip : 6;
         int PrewindTurn : 6;
 
-        float getPrewindSpin() const { return PrewindSpin / 31.0f; }
-        float getPrewindFlip() const { return PrewindFlip / 31.0f; }
-        float getPrewindTurn() const { return PrewindTurn / 31.0f; }
+        float getPrewindSpin() const { return PrewindSpin / static_cast<float>(kFullStick); }
+        float getPrewindFlip() const { return PrewindFlip / static_cast<float>(kFullStick); }
+        float getPrewindTurn() const { return PrewindTurn / static_cast<float>(kFullStick); }
     } PrewindCmd;
     struct {
         unsigned int GrabPressed : 1; // any grab
@@ -67,10 +70,10 @@ union tControlCmd {
         int ShoveSide : 2;
         int ShoveFwd : 2;
 
-        float getCruiseCrouch() const { return CruiseCrouch / 31.0f; }
-        float getCruiseTurn() const { return CruiseTurn / 31.0f; }
-        float getPrewindSpin() const { return PrewindSpin / 31.0f; }
-        float getPrewindFlip() const { return PrewindFlip / 31.0f; }
+        float getCruiseCrouch() const { return CruiseCrouch / static_cast<float>(kFullStick); }
+        float getCruiseTurn() const { return CruiseTurn / static_cast<float>(kFullStick); }
+        float getPrewindSpin() const { return PrewindSpin / static_cast<float>(kFullStick); }
+        float getPrewindFlip() const { return PrewindFlip / static_cast<float>(kFullStick); }
         float getShoveSide() const { return commandDirection(ShoveSide); }
         float getShoveFwd() const { return commandDirection(ShoveFwd); }
     } NaturalAirCmd;
@@ -106,7 +109,7 @@ union tControlCmd {
     struct {
         int Anticipate : 6;
 
-        float getAnticipate() const { return Anticipate / 31.0f; }
+        float getAnticipate() const { return Anticipate / static_cast<float>(kFullStick); }
     } GateCmd;
     struct {
         unsigned int Continue : 1;

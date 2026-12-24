@@ -363,6 +363,47 @@ int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
 
 INCLUDE_ASM("render/ps2screentint", drawPictureSized__FPvffffi);
 #ifdef SKIP_ASM
+// Descriptive name: swaps the edges in the texture of a picture that is drawn mirrored or upside down.
+#define FLIP_PICTURE(flags, left, top, right, bottom, oldLeft, oldTop) \
+    { \
+        if (flags & PICTURE_MIRRORED) { \
+            left = right; \
+            right = oldLeft; \
+        } \
+        if (flags & PICTURE_UPSIDE_DOWN) { \
+            top = bottom; \
+            bottom = oldTop; \
+        } \
+    }
+
+// Descriptive name: moves a picture's left upper corner, if the place given is another corner's or the middle's.
+#define ALIGN_PICTURE(flags, drawX, drawY, width, height) \
+    { \
+        if (flags & PICTURE_FROM_BOTTOM) { \
+            drawY -= (flags & PICTURE_ON_SIDE) ? width : height; \
+        } \
+        if (flags & PICTURE_FROM_RIGHT) { \
+            drawX -= (flags & PICTURE_ON_SIDE) ? height : width; \
+        } \
+        if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) { \
+            if (flags & PICTURE_ON_SIDE) { \
+                if (flags & PICTURE_CENTRED_X) { \
+                    drawX -= height * 0.5f; \
+                } \
+                if (flags & PICTURE_CENTRED_Y) { \
+                    drawY -= width * 0.5f; \
+                } \
+            } else { \
+                if (flags & PICTURE_CENTRED_X) { \
+                    drawX -= width * 0.5f; \
+                } \
+                if (flags & PICTURE_CENTRED_Y) { \
+                    drawY -= height * 0.5f; \
+                } \
+            } \
+        } \
+    }
+
 // Draws a picture; flags are ePictureFlags.
 void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
@@ -377,37 +418,8 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
     float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    if (flags & PICTURE_MIRRORED) {
-        left = right;
-        right = oldLeft;
-    }
-    if (flags & PICTURE_UPSIDE_DOWN) {
-        top = bottom;
-        bottom = oldTop;
-    }
-    if (flags & PICTURE_FROM_BOTTOM) {
-        drawY -= (flags & PICTURE_ON_SIDE) ? width : height;
-    }
-    if (flags & PICTURE_FROM_RIGHT) {
-        drawX -= (flags & PICTURE_ON_SIDE) ? height : width;
-    }
-    if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
-        if (flags & PICTURE_ON_SIDE) {
-            if (flags & PICTURE_CENTRED_X) {
-                drawX -= height * 0.5f;
-            }
-            if (flags & PICTURE_CENTRED_Y) {
-                drawY -= width * 0.5f;
-            }
-        } else {
-            if (flags & PICTURE_CENTRED_X) {
-                drawX -= width * 0.5f;
-            }
-            if (flags & PICTURE_CENTRED_Y) {
-                drawY -= height * 0.5f;
-            }
-        }
-    }
+    FLIP_PICTURE(flags, left, top, right, bottom, oldLeft, oldTop);
+    ALIGN_PICTURE(flags, drawX, drawY, width, height);
     if (flags & PICTURE_ON_SIDE) {
         gShapeRenderer.drawRotRect(drawX, drawY, height, width, top, left, right, bottom);
     } else {
@@ -418,8 +430,7 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
 
 INCLUDE_ASM("render/ps2screentint", drawPicture__FPvffiffRC5tARGBT6T6T6);
 #ifdef SKIP_ASM
-// The same with a colour for each corner.
-// Descriptive name: Draws an overlay picture with a colour for each corner.
+// Descriptive name: the same with a colour for each corner.
 void drawPicture(void* object, float x, float y, int flags, float width, float height, const tARGB& colour0,
                    const tARGB& colour1, const tARGB& colour2, const tARGB& colour3)
 {
@@ -458,29 +469,7 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
         topRight = bottomRight;
         bottomRight = colour;
     }
-    if (flags & PICTURE_FROM_BOTTOM) {
-        drawY -= (flags & PICTURE_ON_SIDE) ? width : height;
-    }
-    if (flags & PICTURE_FROM_RIGHT) {
-        drawX -= (flags & PICTURE_ON_SIDE) ? height : width;
-    }
-    if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
-        if (flags & PICTURE_ON_SIDE) {
-            if (flags & PICTURE_CENTRED_X) {
-                drawX -= height * 0.5f;
-            }
-            if (flags & PICTURE_CENTRED_Y) {
-                drawY -= width * 0.5f;
-            }
-        } else {
-            if (flags & PICTURE_CENTRED_X) {
-                drawX -= width * 0.5f;
-            }
-            if (flags & PICTURE_CENTRED_Y) {
-                drawY -= height * 0.5f;
-            }
-        }
-    }
+    ALIGN_PICTURE(flags, drawX, drawY, width, height);
     if (flags & PICTURE_ON_SIDE) {
         gShapeRenderer.drawRotRect(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left,
             right, bottom);
@@ -513,14 +502,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     }
     float tileWidth = width / tilesX;
     float tileHeight = height / tilesY;
-    if (flags & PICTURE_MIRRORED) {
-        left = right;
-        right = oldLeft;
-    }
-    if (flags & PICTURE_UPSIDE_DOWN) {
-        top = bottom;
-        bottom = oldTop;
-    }
+    FLIP_PICTURE(flags, left, top, right, bottom, oldLeft, oldTop);
     if (flags & PICTURE_FROM_BOTTOM) {
         drawY -= height;
     }
@@ -549,7 +531,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 }
                 if (columns != tilesX) {
                     gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
-                                             top + (bottom - top) * (tilesX - columns));
+                        top + (bottom - top) * (tilesX - columns));
                 }
             } else {
                 for (j = 0; j < columns; j++) {
@@ -558,7 +540,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 }
                 if (columns != tilesX) {
                     gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
-                                             left + (right - left) * (tilesX - columns), bottom);
+                        left + (right - left) * (tilesX - columns), bottom);
                 }
             }
             tileY += tileHeight;
@@ -575,7 +557,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             }
             if (columns != tilesX) {
                 gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
-                                         top + (bottom - top) * (tilesX - columns));
+                    top + (bottom - top) * (tilesX - columns));
             }
         } else {
             float lastBottom = top + (bottom - top) * (tilesY - rows);
@@ -586,7 +568,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             }
             if (columns != tilesX) {
                 gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
-                                         left + (right - left) * (tilesX - columns), lastBottom);
+                    left + (right - left) * (tilesX - columns), lastBottom);
             }
         }
     }
@@ -595,8 +577,20 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
 
 INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiRC5tARGBT6T6T6ff);
 #ifdef SKIP_ASM
-// The same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
-// Descriptive name: Draws an overlay picture as tiles with a colour for each corner.
+// Descriptive name: the colours at the right edge of tile j, between the colours at the ends of its row.
+#define SET_TILE_COLOURS(rightTop, rightBottom, j, columns, tilesX, topLeft, topRight, bottomLeft, bottomRight) \
+    { \
+        if (j + 1 == columns) { \
+            rightTop = topRight; \
+            rightBottom = bottomRight; \
+        } else { \
+            float part = (j + 1) / tilesX; \
+            rightTop = topRight * part + topLeft * (1.0f - part); \
+            rightBottom = bottomRight * part + bottomLeft * (1.0f - part); \
+        } \
+    }
+
+// Descriptive name: the same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
 void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tARGB& colour0,
                    const tARGB& colour1, const tARGB& colour2, const tARGB& colour3, float tilesX, float tilesY)
 {
@@ -686,14 +680,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 leftTop = rowLeft;
                 leftBottom = nextLeft;
                 for (int j = 0; j < columns; j++) {
-                    if (j + 1 == columns) {
-                        rightTop = rowRight;
-                        rightBottom = nextRight;
-                    } else {
-                        float part = (j + 1) / tilesX;
-                        rightTop = rowRight * part + rowLeft * (1.0f - part);
-                        rightBottom = nextRight * part + nextLeft * (1.0f - part);
-                    }
+                    SET_TILE_COLOURS(rightTop, rightBottom, j, columns, tilesX, rowLeft, rowRight, nextLeft, nextRight);
                     gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom,
                         rightTop, top, left, right, bottom);
                     tileX += tileWidth;
@@ -705,20 +692,13 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightBottom = nextRight;
                     gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop,
                         rightBottom, rightTop, top, left, right,
-                                             top + (bottom - top) * (tilesX - columns));
+                        top + (bottom - top) * (tilesX - columns));
                 }
             } else {
                 leftTop = rowLeft;
                 leftBottom = nextLeft;
                 for (int j = 0; j < columns; j++) {
-                    if (j + 1 == columns) {
-                        rightTop = rowRight;
-                        rightBottom = nextRight;
-                    } else {
-                        float part = (j + 1) / tilesX;
-                        rightTop = rowRight * part + rowLeft * (1.0f - part);
-                        rightBottom = nextRight * part + nextLeft * (1.0f - part);
-                    }
+                    SET_TILE_COLOURS(rightTop, rightBottom, j, columns, tilesX, rowLeft, rowRight, nextLeft, nextRight);
                     gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom,
                         rightBottom, top, left, right, bottom);
                     tileX += tileWidth;
@@ -730,7 +710,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightBottom = nextRight;
                     gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop,
                         leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
-                                             bottom);
+                        bottom);
                 }
             }
             tileY += tileHeight;
@@ -750,14 +730,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             float lastLeft = left + (right - left) * (1.0f - (tilesY - rows));
             float lastHeight = drawY + height - tileY;
             for (int j = 0; j < columns; j++) {
-                if (j + 1 == columns) {
-                    rightTop = topRight;
-                    rightBottom = bottomRight;
-                } else {
-                    float part = (j + 1) / tilesX;
-                    rightTop = topRight * part + topLeft * (1.0f - part);
-                    rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
-                }
+                SET_TILE_COLOURS(rightTop, rightBottom, j, columns, tilesX, topLeft, topRight, bottomLeft, bottomRight);
                 gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom,
                     rightTop, top, lastLeft, right, bottom);
                 tileX += tileWidth;
@@ -769,20 +742,13 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 rightBottom = bottomRight;
                 gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop,
                     rightBottom, rightTop, top, lastLeft, right,
-                                         top + (bottom - top) * (tilesX - columns));
+                    top + (bottom - top) * (tilesX - columns));
             }
         } else {
             float lastBottom = top + (bottom - top) * (tilesY - rows);
             float lastHeight = drawY + height - tileY;
             for (int j = 0; j < columns; j++) {
-                if (j + 1 == columns) {
-                    rightTop = topRight;
-                    rightBottom = bottomRight;
-                } else {
-                    float part = (j + 1) / tilesX;
-                    rightTop = topRight * part + topLeft * (1.0f - part);
-                    rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
-                }
+                SET_TILE_COLOURS(rightTop, rightBottom, j, columns, tilesX, topLeft, topRight, bottomLeft, bottomRight);
                 gShapeRenderer.drawTexturedRect(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom,
                     rightBottom, top, left, right, lastBottom);
                 tileX += tileWidth;
@@ -794,7 +760,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 rightBottom = bottomRight;
                 gShapeRenderer.drawTexturedRect(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop,
                     leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
-                                         lastBottom);
+                    lastBottom);
             }
         }
     }
@@ -803,8 +769,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
 
 INCLUDE_ASM("render/ps2screentint", drawPictureRotated__FPvfffiff);
 #ifdef SKIP_ASM
-// drawPictureSized turned by an angle.
-// Descriptive name: Draws an overlay picture turned by an angle.
+// Descriptive name: drawPictureSized turned by an angle.
 void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {
     tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
@@ -818,37 +783,8 @@ void drawPictureRotated(void* object, float angle, float x, float y, int flags, 
     float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    if (flags & PICTURE_MIRRORED) {
-        left = right;
-        right = oldLeft;
-    }
-    if (flags & PICTURE_UPSIDE_DOWN) {
-        top = bottom;
-        bottom = oldTop;
-    }
-    if (flags & PICTURE_FROM_BOTTOM) {
-        drawY -= (flags & PICTURE_ON_SIDE) ? width : height;
-    }
-    if (flags & PICTURE_FROM_RIGHT) {
-        drawX -= (flags & PICTURE_ON_SIDE) ? height : width;
-    }
-    if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
-        if (flags & PICTURE_ON_SIDE) {
-            if (flags & PICTURE_CENTRED_X) {
-                drawX -= height * 0.5f;
-            }
-            if (flags & PICTURE_CENTRED_Y) {
-                drawY -= width * 0.5f;
-            }
-        } else {
-            if (flags & PICTURE_CENTRED_X) {
-                drawX -= width * 0.5f;
-            }
-            if (flags & PICTURE_CENTRED_Y) {
-                drawY -= height * 0.5f;
-            }
-        }
-    }
+    FLIP_PICTURE(flags, left, top, right, bottom, oldLeft, oldTop);
+    ALIGN_PICTURE(flags, drawX, drawY, width, height);
     gShapeRenderer.drawRotatedTexturedRect(angle, drawX, drawY, width, height, top, left, right, bottom);
 }
 #endif

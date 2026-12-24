@@ -28,6 +28,12 @@ struct tSoundBlock {
     /* 0x14 */ int mNext; // the next block in the free or used list, or -1
 };
 
+// Descriptive names: what the console puts out.
+enum tSoundOutput {
+    SOUND_OUTPUT_STEREO = 1, // two channels, also with surround sound mixed in
+    SOUND_OUTPUT_DTS = 2,
+};
+
 // The PS2's sound memory manager. Blocks are taken downwards from the top of the sound library's memory; a block
 // freed above the lowest one waits in a list sorted by address. Size 0x320. The vtable pointer is at 0x0.
 class cPS2SoundManager : public cSoundManager {
@@ -46,7 +52,7 @@ public:
     void FreeBlock(tSoundBlock* block); // gives back the lowest block
 
     /* 0x004 */ char* mSoundHeap;
-    /* 0x008 */ int mMode; // 1 for two channels, 2 for DTS, 0 before the first SetMode; only a restart changes it
+    /* 0x008 */ int mMode; // tSoundOutput; 0 before the first SetMode, and only a restart changes it
     /* 0x00C */ tSoundBlock mBlocks[NUM_SOUND_BLOCKS];
     /* 0x30C */ int mMainMemHighAddr; // the lowest address handed out
     /* 0x310 */ int mUnusedHead; // unused blocks, or -1

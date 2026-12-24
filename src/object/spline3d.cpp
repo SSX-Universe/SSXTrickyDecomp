@@ -20,7 +20,7 @@ void cSplineSegment::getPos(float distance, t4vect* position, t4vect* direction)
     const t4vect& cubic = mInv;
     float t = ((cubic.Vector.X * x + cubic.Vector.Y) * x + cubic.Vector.Z) * x + cubic.Vector.W;
     float t2 = t * t;
-    // The match needs the names of the two vectors (91.5% without).
+    // The match needs the names of the two vectors.
     t4Vector powers(t2 * t, t2, t, 1.0f);
     *position = mBasisMat * powers;
     t4Vector derivative(t2 * 3.0f, t + t, 1.0f, 0.0f);
@@ -92,7 +92,7 @@ INCLUDE_ASM("object/spline3d", isVisible__13cSplineCursor);
 int cSplineCursor::isVisible()
 {
     tSplineRecord* spline = gCourseData.Resolver.RefMan.getSpline(getIndex());
-    // Retail makes the smallest corner first, which needs the names (21.1% without).
+    // The match needs the names.
     t4Vector min(spline->mBoxMin, 1.0f);
     t4Vector max(spline->mBoxMax, 1.0f);
     return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE;
@@ -101,7 +101,10 @@ int cSplineCursor::isVisible()
 
 INCLUDE_ASM("object/spline3d", draw__13cSplineCursorPC5tARGB);
 #ifdef SKIP_ASM
-// Draws each segment in view as a strip of ten points.
+// Descriptive name: the points of the strip that a segment is drawn as.
+enum { NUM_DRAWN_POINTS = 10 };
+
+// Draws each segment in view as a strip of lines.
 void cSplineCursor::draw(const tARGB* colour)
 {
     int numSegments = Segment->mpSpline->mNumSegments;
@@ -113,8 +116,8 @@ void cSplineCursor::draw(const tARGB* colour)
         if (segment->isVisible()) {
             t4Vector point;
             float t = 0.0f;
-            tBxVertex vertices[10];
-            for (int j = 0; j < 10; j++) {
+            tBxVertex vertices[NUM_DRAWN_POINTS];
+            for (int j = 0; j < NUM_DRAWN_POINTS; j++) {
                 point.Vector.W = 1.0f;
                 point.Vector.Z = t;
                 point.Vector.Y = t * t;
@@ -128,9 +131,9 @@ void cSplineCursor::draw(const tARGB* colour)
                 vertices[j].B = static_cast<int>(colour->B * 128.0f);
                 vertices[j].A = static_cast<int>(colour->A * 128.0f);
                 vertices[j].Position = point;
-                t += 1.0f / 9.0f;
+                t += 1.0f / (NUM_DRAWN_POINTS - 1);
             }
-            graphics->RenderLineStrip(10, vertices, 0);
+            graphics->RenderLineStrip(NUM_DRAWN_POINTS, vertices, 0);
         }
         segment = segment->mpNext;
     }
@@ -158,8 +161,8 @@ INCLUDE_ASM("object/spline3d", writeToReplayFrame__13cSplineCursorP14cBxReplayFr
 void cSplineCursor::writeToReplayFrame(cBxReplayFrame* data)
 {
     StateMarker = kStateMarker_SplineCursor;
-    StateSize = 0xC;
-    data->write(reinterpret_cast<const char*>(this), 0xC);
+    StateSize = SPLINE_CURSOR_REPLAY_SIZE;
+    data->write(reinterpret_cast<const char*>(this), SPLINE_CURSOR_REPLAY_SIZE);
     // The segment is saved as its offset from the splines.
     int offset = reinterpret_cast<int>(Segment) - reinterpret_cast<int>(gCourseData.Resolver.getSplines());
     data->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
@@ -171,7 +174,7 @@ INCLUDE_ASM("object/spline3d", readFromReplayFrame__13cSplineCursorP14cBxReplayF
 void cSplineCursor::readFromReplayFrame(cBxReplayFrame* data)
 {
     int offset;
-    data->read(reinterpret_cast<char*>(this), 0xC);
+    data->read(reinterpret_cast<char*>(this), SPLINE_CURSOR_REPLAY_SIZE);
     data->read(reinterpret_cast<char*>(&offset), sizeof(offset));
     Segment = reinterpret_cast<cSplineSegment*>(reinterpret_cast<int>(gCourseData.Resolver.getSplines()) + offset);
     Length = calcLength();
@@ -180,7 +183,7 @@ void cSplineCursor::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/spline3d", isVisible__C14cSplineSegment);
 #ifdef SKIP_ASM
-// Is any of the segment's box in view? Retail passes the smallest corner twice.
+// Is any of the segment's box in view? The original passes the smallest corner twice.
 int cSplineSegment::isVisible() const
 {
     return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMin, 1.0f)) !=

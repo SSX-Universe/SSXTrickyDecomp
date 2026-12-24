@@ -51,18 +51,18 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
     t3Vector position = shot->Position;
     target += t3Vector(Values->Offset.Vector.X, Values->Offset.Vector.Y, Values->Offset.Vector.Z);
     if (Values->LooksAtTarget) {
-        if (Values->Bone != -2) {
+        if (Values->Bone != kCamLook_AboveBoard) {
             target += targets[Values->Target].Position;
         } else {
             target += asVector3(targets[Values->Target].Boarder->SurfacePos);
         }
         if (Values->LooksAtBone && targets[Values->Target].Boarder) {
-            if (Values->Bone != -1 && Values->Bone != -2) {
+            if (Values->Bone != kCamLook_Root && Values->Bone != kCamLook_AboveBoard) {
                 t4Matrix* bones = getMatrices(targets[Values->Target].Boarder->Model.Parts[0]);
                 target += asVector3(bones[Values->Bone].getOffset());
                 target -= targets[Values->Target].Position;
-            } else if (Values->Bone == -1) {
-                // With asVector3 it doesn't match.
+            } else if (Values->Bone == kCamLook_Root) {
+                // Written out: the match needs it.
                 t4Matrix* root = getMatrices(targets[Values->Target].Boarder->Model.Parts[1]);
                 target += reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(root[0].getOffset())) -
                           targets[Values->Target].Position;
@@ -89,13 +89,13 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
 
         if (targets[Values->Target].Boarder) {
             int motion = targets[Values->Target].Boarder->MotionState;
-            if (motion == MS_Air && targets[Values->Target].Boarder->AirPredictor.AirTimeLeft < 0.033333335f) {
+            if (motion == MS_Air && targets[Values->Target].Boarder->AirPredictor.AirTimeLeft < 2.0f / 60.0f) {
                 t3Vector velocity = asVector3(targets[Values->Target].Boarder->AirPredictor.GuessLandVelocity);
                 t3Vector normal = asVector3(!targets[Values->Target].Boarder->AirPredictor.GuessLandNormal);
                 if (dot(-velocity, normal) > 1000.0f) {
                     *sinceLanding = 0.0f;
                 }
-            } else if (dipsOnLanding == 1 && motion == MS_Ground && *sinceLanding < 0.083333336f) {
+            } else if (dipsOnLanding == 1 && motion == MS_Ground && *sinceLanding < 5.0f / 60.0f) {
                 t3Vector velocity = asVector3(targets[Values->Target].Boarder->AirPredictor.GuessLandVelocity);
                 t3Vector normal = asVector3(!targets[Values->Target].Boarder->AirPredictor.GuessLandNormal);
                 float amount = dot(-velocity, normal);

@@ -897,7 +897,8 @@ static const tRaceOpeningRule kPlayerVsRivalOpeningRules[1] = {
 };
 
 // Descriptive name: The animation of each race sequence.
-static const tSequenceAssets kRaceSequenceAssets[500] = {
+enum { kNumRaceSequenceAssets = 500 }; // descriptive name
+static const tSequenceAssets kRaceSequenceAssets[kNumRaceSequenceAssets] = {
     { 0x79, 0xC, { -1 } }, { 0x7A, 0xC, { -1 } }, { 0x7B, 0xC, { -1 } }, { 0x7C, 0xC, { -1 } },
     { 0x7D, 0xC, { -1 } }, { 0x7E, 0xC, { -1 } }, { 0x7F, 0xD, { -1 } }, { 0x80, 0xD, { -1 } },
     { 0x81, 0xD, { -1 } }, { 0x82, 0xD, { -1 } }, { 0x83, 0xD, { -1 } }, { 0x84, 0xD, { -1 } },

@@ -120,6 +120,23 @@ void cLensFXObjNode::addHalo(tLightRecord* light, float distance)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive names: the box around a halo's centre that the depth is tested in, in pixels.
+enum { HALO_TEST_WIDTH = 16, HALO_TEST_HEIGHT = 8 };
+
+// Descriptive name: lays a rectangle around a centre on the screen, by the points where its right and upper edges are, and
+// gives it the quarter of the node's texture that starts at u and v.
+#define SET_LENS_QUAD(quad, centre, right, above, u, v)              \
+    quad.W = static_cast<int>((right.x() - centre.x()) * 2.0f);      \
+    quad.H = static_cast<int>((above.y() - centre.y()) * 2.0f);      \
+    quad.X = static_cast<int>(centre.x() - quad.W * 0.5f);           \
+    quad.Y = static_cast<int>(centre.y() - quad.H * 0.5f);           \
+    quad.U = static_cast<int>(TextureWidth * u);                     \
+    quad.V = static_cast<int>(TextureHeight * v);                    \
+    quad.UW = static_cast<int>(TextureWidth * 0.5f);                 \
+    quad.VH = static_cast<int>(TextureHeight * 0.5f)
+#endif
+
 INCLUDE_ASM("object/lensfx", placeHalos__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Places the current view's halos: the part of the z buffer their depth is tested in, two upright rectangles and one
@@ -133,18 +150,19 @@ void cLensFXObjNode::placeHalos()
         tLensHalo* halo = &Halos[Buffer][View][i];
         t4Vector position(halo->Light->m_fvWorldPos, 1.0f);
         halo->Centre = graphics->GetScreenCoord(position);
-        halo->TestBox.W = 16;
-        halo->TestBox.H = 8;
-        halo->TestBox.X = static_cast<int>(halo->Centre.x() - 8.0f);
-        halo->TestBox.Y = static_cast<int>(halo->Centre.y() - 4.0f);
+        halo->TestBox.W = HALO_TEST_WIDTH;
+        halo->TestBox.H = HALO_TEST_HEIGHT;
+        halo->TestBox.X = static_cast<int>(halo->Centre.x() - HALO_TEST_WIDTH / 2.0f);
+        halo->TestBox.Y = static_cast<int>(halo->Centre.y() - HALO_TEST_HEIGHT / 2.0f);
         halo->SampleRect = halo->TestBox;
         halo->SampleRect.X = bracket(0, halo->SampleRect.X,
-                                         Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
+                                     Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - HALO_TEST_WIDTH);
         // The limit of y is taken from the rectangle's X. It should be Y: a mistake of the game.
         halo->SampleRect.Y = bracket(0, halo->SampleRect.Y,
-                                         Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 8);
+                                     Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - HALO_TEST_HEIGHT);
 
-        // All three kinds have one of these flags (addHalos adds no others).
+        // How large the light is, and how far in front of it the depth is taken. Every halo has one of these flags: addHalos
+        // adds no others.
         float radius;
         float depth;
         switch (halo->Light->m_iFlags & LIGHT_ANY_HALO) {
@@ -177,14 +195,7 @@ void cLensFXObjNode::placeHalos()
         aboveEdge.w() = 1.0f;
         t4Vector screenRight = graphics->GetScreenCoord(rightEdge);
         t4Vector screenAbove = graphics->GetScreenCoord(aboveEdge);
-        halo->Quads[0].W = static_cast<int>((screenRight.x() - halo->Centre.x()) * 2.0f);
-        halo->Quads[0].H = static_cast<int>((screenAbove.y() - halo->Centre.y()) * 2.0f);
-        halo->Quads[0].X = static_cast<int>(halo->Centre.x() - halo->Quads[0].W * 0.5f);
-        halo->Quads[0].Y = static_cast<int>(halo->Centre.y() - halo->Quads[0].H * 0.5f);
-        halo->Quads[0].U = static_cast<int>(TextureWidth * 0.0f);
-        halo->Quads[0].V = static_cast<int>(TextureHeight * 0.0f);
-        halo->Quads[0].UW = static_cast<int>(TextureWidth * 0.5f);
-        halo->Quads[0].VH = static_cast<int>(TextureHeight * 0.5f);
+        SET_LENS_QUAD(halo->Quads[0], halo->Centre, screenRight, screenAbove, 0.0f, 0.0f);
 
         // The place in the view, from -1 to 1, and how near it is to the middle.
         float x = halo->Centre.x() - Views[Buffer][View].mViewRect.X;
@@ -201,14 +212,7 @@ void cLensFXObjNode::placeHalos()
         aboveEdge.w() = 1.0f;
         screenRight = graphics->GetScreenCoord(rightEdge);
         screenAbove = graphics->GetScreenCoord(aboveEdge);
-        halo->Quads[1].W = static_cast<int>((screenRight.x() - halo->Centre.x()) * 2.0f);
-        halo->Quads[1].H = static_cast<int>((screenAbove.y() - halo->Centre.y()) * 2.0f);
-        halo->Quads[1].X = static_cast<int>(halo->Centre.x() - halo->Quads[1].W * 0.5f);
-        halo->Quads[1].Y = static_cast<int>(halo->Centre.y() - halo->Quads[1].H * 0.5f);
-        halo->Quads[1].U = static_cast<int>(TextureWidth * 0.5f);
-        halo->Quads[1].V = static_cast<int>(TextureHeight * 0.0f);
-        halo->Quads[1].UW = static_cast<int>(TextureWidth * 0.5f);
-        halo->Quads[1].VH = static_cast<int>(TextureHeight * 0.5f);
+        SET_LENS_QUAD(halo->Quads[1], halo->Centre, screenRight, screenAbove, 0.5f, 0.0f);
 
         // The third rectangle turns by up to a quarter to each side.
         float angle = -(x * EA::Math::kPi * 0.5f);
@@ -231,7 +235,7 @@ void cLensFXObjNode::placeHalos()
         halo->UW = static_cast<int>(TextureWidth * 0.5f);
         halo->VH = static_cast<int>(TextureHeight * 0.5f);
 
-        t3Vector colour = !(halo->Light->Colour * halo->Light->Unknown08);
+        t3Vector colour = !(halo->Light->Colour * halo->Light->ColourScale);
         halo->Red = colour.Vector.X;
         halo->Green = colour.Vector.Y;
         halo->Blue = colour.Vector.Z;
@@ -330,14 +334,7 @@ void cLensFXObjNode::placeSun()
     above.w() = 1.0f;
     t4Vector screenRight = graphics->GetScreenCoord(right);
     t4Vector screenAbove = graphics->GetScreenCoord(above);
-    sun->Quad.W = static_cast<int>((screenRight.x() - sun->Centre.x()) * 2.0f);
-    sun->Quad.H = static_cast<int>((screenAbove.y() - sun->Centre.y()) * 2.0f);
-    sun->Quad.X = static_cast<int>(sun->Centre.x() - sun->Quad.W * 0.5f);
-    sun->Quad.Y = static_cast<int>(sun->Centre.y() - sun->Quad.H * 0.5f);
-    sun->Quad.U = static_cast<int>(TextureWidth * 0.5f);
-    sun->Quad.V = static_cast<int>(TextureHeight * 0.0f);
-    sun->Quad.UW = static_cast<int>(TextureWidth * 0.5f);
-    sun->Quad.VH = static_cast<int>(TextureHeight * 0.5f);
+    SET_LENS_QUAD(sun->Quad, sun->Centre, screenRight, screenAbove, 0.5f, 0.0f);
     sun->Alpha = 1.0f;
     sun->Red = course->SunRed / 255.0f;
     sun->Green = course->SunGreen / 255.0f;

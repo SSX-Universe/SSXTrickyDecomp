@@ -52,13 +52,13 @@ void renderModels(cCourseData* courseData)
                 for (int k = 0; k < count; k++) {
                     tInstanceRecord* inst = instances[k];
                     tModelRecord* model = inst->m_Model;
-                    if ((inst->m_iFlags & 3) == 3) {
+                    if ((inst->m_iFlags & (INST_VISIBLE | INST_DRAWN_BY_COURSE)) == (INST_VISIBLE | INST_DRAWN_BY_COURSE)) {
                         if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f),
-                                                            t4Vector(inst->m_fvMax, 1.0f)) == 1) {
+                                                            t4Vector(inst->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
                             continue;
                         }
                         graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform,
-                                              &inst->Unknown40, 0, 0);
+                                              inst->LightMats, 0, 0);
                     }
                 }
             }
@@ -76,7 +76,7 @@ void renderInstance(cCourseData* courseData, tInstanceRecord* inst, const t4Matr
 {
     tModelRecord* model = inst->m_Model;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    bool hidden = !(inst->m_iFlags & 1);
+    bool hidden = !(inst->m_iFlags & INST_VISIBLE);
     if (!hidden) {
         graphics->RenderModel(model, model->m_MaterialBlock, *transform, &lights->Matrix0, 0, 0);
     }
@@ -202,14 +202,14 @@ void renderPatches(cCourseData* courseData)
                 bool clipped;
                 if (partial) {
                     int clip = graphics->ClipBoxToView(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
-                    if (clip == 1) {
+                    if (clip == GM_CLIPCODE_OUTSIDE) {
                         continue;
                     }
-                    if (clip == 2) {
+                    if (clip == GM_CLIPCODE_CROSSING) {
                         clip = graphics->ClipBoxToGuardBand(t4Vector(patch->m_fvMin, 1.0f),
                                                             t4Vector(patch->m_fvMax, 1.0f));
                     }
-                    clipped = clip != 0;
+                    clipped = clip != GM_CLIPCODE_INSIDE;
                 } else {
                     clipped = false;
                 }
@@ -230,23 +230,24 @@ void renderPatches(cCourseData* courseData)
                 z = camera.Vector.Z - patch->Corners[3][2];
                 float distance3 = x * x + y * y + z * z;
 
-                float level0 = base + scale * (distance0 + distance1);
-                float level1 = base + scale * (distance2 + distance3);
-                float level2 = base + scale * (distance0 + distance2);
-                float level3 = base + scale * (distance1 + distance3);
-                level0 = clampLevel(level0, farLevel, nearLevel);
-                level1 = clampLevel(level1, farLevel, nearLevel);
-                level2 = clampLevel(level2, farLevel, nearLevel);
-                level3 = clampLevel(level3, farLevel, nearLevel);
-                int index0 = EA::Math::floatToInt(level0);
-                int index1 = EA::Math::floatToInt(level1);
-                int index2 = EA::Math::floatToInt(level2);
-                int index3 = EA::Math::floatToInt(level3);
+                // The four edges, named after the corners they join.
+                float level01 = base + scale * (distance0 + distance1);
+                float level23 = base + scale * (distance2 + distance3);
+                float level02 = base + scale * (distance0 + distance2);
+                float level13 = base + scale * (distance1 + distance3);
+                level01 = clampLevel(level01, farLevel, nearLevel);
+                level23 = clampLevel(level23, farLevel, nearLevel);
+                level02 = clampLevel(level02, farLevel, nearLevel);
+                level13 = clampLevel(level13, farLevel, nearLevel);
+                int index01 = EA::Math::floatToInt(level01);
+                int index23 = EA::Math::floatToInt(level23);
+                int index02 = EA::Math::floatToInt(level02);
+                int index13 = EA::Math::floatToInt(level13);
                 unsigned char lod[4];
-                lod[0] = levels[index0];
-                lod[1] = levels[index1];
-                lod[2] = levels[index2];
-                lod[3] = levels[index3];
+                lod[0] = levels[index01];
+                lod[1] = levels[index23];
+                lod[2] = levels[index02];
+                lod[3] = levels[index13];
                 tPatchCacheRef cache;
                 cache.Texture = patch->m_sTextures[0];
                 cache.LightMap = patch->m_sTextures[1];
