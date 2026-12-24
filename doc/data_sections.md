@@ -105,8 +105,9 @@ Things the second round (2026-12-24) added to the steps:
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
   piece is whole. `gTextCursorVisible` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
   can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
-- **A label inside an object** (`D_00348E00`, the third element of `gExtVecs` that `lib/spch/spchsamp` calls) has an address in
-  the linker script. When the link reports one as undefined, the object needs its `size:` in `symbol_addrs.txt`.
+- **A label inside an object** must not be a variable in another unit's C++ (`tools/check_callees.py` finds it): name the element.
+  `lib/spch/spchsamp` calls `gExtVecs[2]`, which was `D_00348E00`. When the link reports such a label as undefined, the object
+  needs its `size:` in `symbol_addrs.txt`.
 - **Files that hold only data** (`lib/spch/spchdata`, `snd/cmn/sdata`) have a code row of size 0; their evidence is in
   `doc/evidence/data_only_units.md`.
 - **A gap can show a border.** This compiler aligns a structure's variable to 4, so an unexplained step to 8 or more between two
