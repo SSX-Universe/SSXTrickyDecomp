@@ -1,34 +1,34 @@
 #include "common.h"
-#include "bx/core/hashname.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-#endif
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#include "ai/aimanager.h"
 #include "object/railmannode.h"
+#include "ai/boardercache.h"
+#include "ai/boarderhandler.h"
+#include "object/scriptnode.h"
+#include "sound/bxaudio.h"
 #include "string.h"
-#include <stdio.h>
+#include "stdio.h"
 #include "filesys_internal.h"
 #include "ai/aiworld.h"
-
-#include "bx/appman.h"
 #include "realmem.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
-#ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/airefman.h"
-#include "object/objunknown346488.h"
 #include "math/matrix.h"
 #include "math/vector.h"
 #include "render/lightman.h"
 #include "render/graphicsman.h"
-#include "object/scriptnode.h"
 #include "object/animobject.h"
 #include "intersect/intersect.h"
 #include "intersect/worldsphtree.h"
-#include "sound/bxaudio.h"
 #include "main/loadmodules.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
+#include "bx/core/hashname.h"
 #include "main/gamerender.h"
 
 // Descriptive name: How many collision emitters each rider has.

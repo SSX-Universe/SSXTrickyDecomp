@@ -348,3 +348,4 @@ main/riderstats
 object/counternode
 ai/aiworld
 ai/boarderrender
+object/railmannode

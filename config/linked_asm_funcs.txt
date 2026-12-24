@@ -83,3 +83,4 @@ ai/boarderrender render__18cAIUnknown3E0Part0
 ai/boarderrender render__21cAIUnknown3E0PartB600
 ai/boarderrender render__21cAIUnknown3E0Part4B60
 ai/boarderrender update__21cAIUnknown3E0Part4B60P8cBoarder
+object/railmannode render__13cMeshAnimNode
