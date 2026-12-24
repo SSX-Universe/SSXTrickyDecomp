@@ -4477,14 +4477,19 @@ void cUnlockedOverlay::updateOverlay()
 }
 #endif
 
+// The characters of the name entry.
+// Descriptive name: NAME_ENTRY_CHARACTERS.
+#define NAME_ENTRY_CHARACTERS "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de"
+
 INCLUDE_ASM("ui/overlayman", __21cHiScoreRecordOverlayi);
 #ifdef SKIP_ASM
-// 93.5%, see doc/problematic_functions.md
+// Retail fills the local array from the string and never reads it: strncpy gets the string itself. The array gives the
+// number of characters without the string's end.
 cHiScoreRecordOverlay::cHiScoreRecordOverlay()
 {
-    const char characters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
-    MEM_fill(gNameEntryCharacters, 0, sizeof(gNameEntryCharacters));
-    strncpy(gNameEntryCharacters[0], characters, sizeof(gNameEntryCharacters));
+    const char characters[] = NAME_ENTRY_CHARACTERS;
+    MEM_fill(gNameEntryCharacters, 0, sizeof(characters) - 1);
+    strncpy(gNameEntryCharacters[0], NAME_ENTRY_CHARACTERS, sizeof(characters) - 1);
     cResultsOverlay::Unknown44 = 1;
 }
 #endif
