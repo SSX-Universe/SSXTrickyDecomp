@@ -1452,19 +1452,20 @@ void cRiderMetrix::addGrab(int type)
 
 INCLUDE_ASM("_Unknown/tu_001551C0", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 #ifdef SKIP_ASM
-// 82.8%, see doc/problematic_functions.md
 // How many of the last tricks were this one. The trick takes the place of the oldest.
 int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
 {
+    // A name is two words of bit fields, compared a word at a time: the grabs and spins, then the moves on the board.
+    const unsigned int* words = reinterpret_cast<const unsigned int*>(trick);
+    unsigned int grabs = words[0];
+    unsigned int moves = words[1];
     int count = 0;
     for (int i = 0; i < 5; i++) {
-        const tTrickNameDef* last = &RecentTricks[i];
-        if (last->special == trick->special && last->grab == trick->grab && last->lateGrab == trick->lateGrab &&
-            last->spin == trick->spin && last->postSpin == trick->postSpin && last->monster == trick->monster &&
-            last->railSpin == trick->railSpin && last->flip == trick->flip && last->rail == trick->rail &&
-            last->takeoff == trick->takeoff && last->land == trick->land && last->reps == trick->reps &&
-            last->orient == trick->orient && last->toLate == trick->toLate &&
-            trick->lateGrab != 0x65 && trick->special != 0x2C) {
+        // Both words are read before the first is compared; with last[1] read in the test it is 95.8%.
+        const unsigned int* last = reinterpret_cast<const unsigned int*>(&RecentTricks[i]);
+        unsigned int lastGrabs = last[0];
+        unsigned int lastMoves = last[1];
+        if (lastGrabs == grabs && lastMoves == moves && trick->lateGrab != 0x65 && trick->special != 0x2C) {
             count++;
         }
     }
