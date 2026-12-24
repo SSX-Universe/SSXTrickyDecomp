@@ -23,9 +23,9 @@ struct tRiderOption {
 };
 
 // Descriptive name: Each rider's seven option records.
-extern tRiderOption gRiderOptions[12][7];
+static tRiderOption gRiderOptions[12][7];
 // Descriptive name: The board numbers of each rider.
-extern tBoardNumber gRiderBoardNumbers[12][12];
+static tBoardNumber gRiderBoardNumbers[12][12];
 extern bool D_003352A4;
 extern bool D_003352A8;
 extern int gCheatMallora;

@@ -107,7 +107,7 @@ extern tPrize gPrizes[];
 // Descriptive name: getPrizes. Two functions show it in retail: setupTexts (main/loadmodules) and onShow of
 // cUnlockedOverlay (ui/overlayman) both read the two symbols and end in a plain call, where the reads written in place
 // give a tail call (93.7% and 98.4%). There is no stack slot for the pointer. The other two functions with both reads
-// before a loop (updateOverlay in ui/overlayman, SayUnlocked in _Unknown/tu_002307F0) match either way.
+// before a loop (updateOverlay in ui/overlayman, SayUnlocked in sound/ssxSpeech) match either way.
 inline int getPrizes(const tPrize*& prizes)
 {
     prizes = gPrizes;

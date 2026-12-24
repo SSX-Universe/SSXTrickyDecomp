@@ -2,6 +2,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 // The order of the headers is the one that retail's .rodata shows.
+#include "gamevecdelete.h"
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
@@ -11,7 +12,6 @@
 #include "ai/aistatehandler.h"
 #include "object/scriptnode.h"
 #include "object/splinepathnode.h"
-#include "gamevecdelete.h"
 #include "ai/ai.h"
 #include "ai/player.h"
 #include "math/matrix.h"

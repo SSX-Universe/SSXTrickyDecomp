@@ -98,7 +98,7 @@ INCLUDE_ASM("main/application", func_0017B970__12cApplication);
 
 float cApplication::func_0017B970()
 {
-    return gGameData.Options.Brightness;
+    return gGameData.Options.Settings.Brightness;
 }
 #endif
 
@@ -121,8 +121,8 @@ void cApplication::setBrightness(float value)
     graphics->SetRGBScale(tRGB(scale));
     cGameData* table = &gGameData;
     tGameOptions* options = &table->Options;
-    if (value != options->Brightness) {
-        options->Brightness = value;
+    if (value != options->Settings.Brightness) {
+        options->Settings.Brightness = value;
         table->HasUnsavedChanges = 1;
     }
 }
@@ -147,7 +147,7 @@ void cApplication::Init(int, char**)
     Unknown738 = 0;
     AlsoInitLocale_(0);
     gGameData.init();
-    SSXAUDIO_Init(gGameData.Options.SoundMode);
+    SSXAUDIO_Init(gGameData.Options.Settings.SoundMode);
     WORLDTRIGGERMANAGER_Init();
     gGameData.takeSoundOptions();
     gGameData.applyOptions();
@@ -200,7 +200,6 @@ void cApplication::func_0017BDF0()
 
 INCLUDE_ASM("main/application", InitOnce__12cApplication);
 #ifdef SKIP_ASM
-extern int mb_default; // REAL's default memory class
 
 // Opens the big files that are on the disc and fills the list of models.
 void cApplication::InitOnce()
@@ -309,7 +308,7 @@ void cApplication::AlsoInitLocale_(int language)
         break;
     }
     func_0017C1D0(TextTable);
-    gGameData.Options.Language = language;
+    gGameData.Options.Settings.Language = language;
 }
 #endif
 

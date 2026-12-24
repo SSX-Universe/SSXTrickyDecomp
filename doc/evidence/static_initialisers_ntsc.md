@@ -11,6 +11,11 @@ not always the end of the file.
 A second list at 0x3488C8 holds a count (11) and the `_GLOBAL_$D$...` destructor functions: 0015A980, 00167170, 00169D28,
 00177C50, 00178DC8, 00185F80, 0018DE50, 00257790, 00260E98, 0026D250 and 002BAC40.
 
+The last entry of each list, 002BAC00 and 002BAC40, isn't from a source file and marks no file's end: it is the toolchain's
+own code (`libgcc/ctors`). It builds no object. It passes the C++ runtime a table of 7 exception-frame tables (0x348678,
+directly before these lists), and unlike the 136 others it is compiled without optimisation, with $30 as frame pointer. So 136
+of the original files have a static initialiser, and 10 a destructor function.
+
 Made from the executable, `config/us/ssxdvd.yaml` and the split asm on 2026-12-23. The unit names and the Place column
 describe the split of that date.
 
@@ -163,4 +168,4 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 002AD728 | 002AD7CC | `func_002AD728` | `_Unknown/tu_002AD250` | open (21) | yes |
 | 002B25C0 | 002B26AC | `func_002B25C0` | `fe/fe3dwidgets` | open (168) | yes |
 | 002B64B8 | 002B655C | `func_002B64B8` | `_Unknown/tu_002B51D8` | open (12) | yes |
-| 002BAC00 | 002BAC40 | `func_002BAC00` | `_Unknown/tu_002BAB58` | open (1) | no |
+| 002BAC00 | 002BAC40 | `func_002BAC00` | `libgcc/ctors` | not a static initialiser, see above | no |

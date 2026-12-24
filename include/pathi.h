@@ -1,7 +1,7 @@
 #ifndef PATHI_H
 #define PATHI_H
 
-// EA PathFinder's internals (lib/path/pathdebug and _Unknown/tu_002BECA0), an older version of the library in SSX 3's
+// EA PathFinder's internals (lib/path/pathdebug and lib/path/pathfinder), an older version of the library in SSX 3's
 // src/lib/path. Struct and member names are SSX 3's where the use agrees; the PATHI_ names too.
 
 #include "path.h"
@@ -125,6 +125,10 @@ typedef struct PATHPROJECT {
     /* 0x174 */ PATHTRACK* Tracks[24];
 } PATHPROJECT;
 
+// Defined in a .c file.
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern PATHPROJECT* pfstate;             // the selected project (SSX 3's pfstate)
 extern void (*songprogress)(int project, int node); // told each control node a track passes (songprogress)
 extern signed char inited;              // set once the library is up (inited)
@@ -134,6 +138,9 @@ extern signed char pflock;              // the selected project's number, -1 whe
 extern PATHPROJECT pfstates[4];           // pfstates
 // Descriptive name: SSX 3 (descriptive): points to "PATHAUTH: ...".
 extern char* pathlibauthor;                    // the author string, "PATHAUTH: ... v11S" (SSX 3's pathlibauthor)
+#ifdef __cplusplus
+}
+#endif
 
 #ifdef __cplusplus
 extern "C" {

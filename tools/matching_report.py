@@ -222,7 +222,7 @@ def write_markdown(rows, apart, kept, date, desc, output, unbuilt):
           "asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` "
           "the evidence. The data, name and file figures leave the same code out. The data figure also leaves out "
           f"{sum(hi - lo for lo, hi in not_counted.LINKER)} bytes that the linker writes: its lists of the functions that "
-          "run at startup and at exit.", ""]
+          "run at startup and at exit, and the table of exception-frame tables in front of them.", ""]
     n_ph = sum(1 for u in by_unit if u.startswith(PLACEHOLDER_DIR))
     n_desc = sum(1 for u in by_unit if u in desc)
     ph_rows = [r for r in rows if r[0].startswith(PLACEHOLDER_DIR)]

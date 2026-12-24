@@ -310,8 +310,7 @@ rest of `realcore/system/*`, then EA SND (`snd/cmn/*`, `snd/mix/*`, `snd/ps2/*`,
 SDK (libgraph, libdma, libdev, libpad, libcdvd, libmpeg, libipu, libmc, libm) and the GCC runtime (`libgcc/*`). The
 libraries are older than SSX 3's: fewer files, smaller functions, some files in a different order.
 
-Kept in `_Unknown` (no single file supported): `tu_002BAB58` (now 0x2BAB58-0x2BAC78: the `cVideoPlayer` deleting
-destructor, `__tf12cVideoPlayer` and a static-init pair, really the tail of the video player before it), the
+Kept in `_Unknown` (no single file supported; `tu_002BAB58` is gone, see "Files from 0x220000 up"): the
 PATH unit `tu_002BECA0` (0x2BECA0-0x2C2040, see below), `tu_002C2088` (the Tricky-only
 `UnpackStreamingShape`), `tu_002C34D8` (a Tricky-only codec with a 0x47FB header), `tu_002C3730` (an older,
 second copy of `HUFF_decompress`: the full Huffman pair is `util/huffread`/`util/huffwrite` at 0x240EF8),
@@ -536,6 +535,53 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   0x5910) that `ai/` doesn't declare; `runCollideScript` is called without its arguments; the particle and emitter nodes'
   0x10-byte sub-object (`func_001D8488`/`001D8490`/`001D8B00`/`001D8D80`) is another unnamed class.
 
+### Files from 0x220000 up (2026-12-24)
+
+Borders proved by at least two signs in retail's own bytes. The names are in the table "Units with a file name since 2026-12-24".
+
+| Old unit or range | File | Evidence |
+|---|---|---|
+| 0x2BAB58-0x2BAC00 of `_Unknown/tu_002BAB58` | `video/ps2videoplayer` (its end) | one run of type names without a repeat (0x3B8D38-0x3B8E20) that the old border cut before `cVideoPlayer`; the file's one copy of `operator delete` (0x2BABC0) stands behind the base class's inline destructor and type info |
+| 0x2BAC00-0x2BAC78 of `_Unknown/tu_002BAB58` | `libgcc/ctors` (descriptive) | not EA's: the last entries of the linker's startup and exit lists. They register the exception-frame tables listed at 0x348678, directly before those lists, and are compiled without optimisation, with a frame pointer. It was taken for a static initialiser pair |
+| `_Unknown/tu_00227B00` (0x227B00-0x227B38) | `sound/speechsys` (its start) | `findSpeechBank` reads `gpSpeechSys` 0x343700 and `gPlayingOutSpeech` 0x343708, which stand in one run with speechsys's other variables and are used by nothing else; `sound/soundsys` before it ends with its copy of `operator delete` |
+| `_Unknown/tu_00228F88` (0x228F88-0x228FB0) | `sound/speechsys` (its end) | the file's copy of the inline `bxLogPrint`: each of the three files that call it has one behind its copies of `operator delete` (0x188990, 0x20C538, 0x228F88) |
+| `_Unknown/tu_0025D7F0` (0x25D7F0-0x25D948) | `intersect/worldline` (its start) | the constructor's vtable 0x3A7AA8 stands directly before the file's type names 0x3A7B00; `intersect/worldinttypes` before it ends with its type info 0x25D7B0, and nothing ends a file in between |
+| `_Unknown/tu_00261120` (0x261120-0x2611B0) | `intersect/worldsphere` (its start) | the constructor's vtable 0x3A8550 stands directly before the file's type names 0x3A85A8, and its functions are in worldsphere; the file before ends with its copy of `operator delete` 0x2610E0 |
+| 0x2B7118-0x2B7180 of `_Unknown/tu_002B7118` | `gamesock/commdriver` (its end) | copies of `cBoolStack`'s inline `pop`, destructor and `clear`. `resize` and `pop` stand a second time at 0x2B79A0 and 0x2B79F8, so they close two files. Compiled from inline functions, our object writes the four copies at retail's distances from the file's start (0x5E0, 0x638, 0x648, 0x698) |
+| 0x2B79F8-0x2B7A08 of `_Unknown/tu_002B79F8` | `gamesock/deci2copydatacommdriver` (its end) | its copy of `pop`, behind its type info 0x2B7950 and its copy of `resize` 0x2B79A0 |
+| 0x2B7180-0x2B71D0 of `_Unknown/tu_002B7118` | `gamesock/checksum` | ordinary code directly behind commdriver's last copy, so a file starts here; only it reads its table 0x348470. Its end is the older border: it may be the start of `deci2copydatacommdriver` |
+| 0x2F43B8-0x2F44C0 of `sce/libm/libm` | `libgcc/_main` (its start) | 0x2F43B8 walks the linker's exit list and 0x2F4410 the startup list 0x348698; `__main` (0x2F44C0) ends by jumping to 0x2F4410; nothing in the maths library calls them |
+| `_Unknown/tu_002F44E0` | `libgcc/_eh`, `libgcc/_exit` (from 0x2F5450) | the exception-frame table 0x35D3B4 lists exactly 0x2F44E0-0x2F544C. The last function is missing in it, and calls the exit-list function 0x2F43B8 |
+| `_Unknown/tu_002F67B0`, asm 0x2F6EB0-0x2F81E0, `_Unknown/tu_002F81E0`, asm 0x2F8BC8-0x2F8D68 | `libgcc/exception` (0x2F67B0), `fp-bit` (0x2F6F08), `frame` (0x2F7AE8), `new` (0x2F8B18), `opnew` (0x2F8BC8), `opvnew` (0x2F8CF0) | one frame table for each C++ file: 0x35D9A8, 0x35DD40, 0x35DDE0, 0x35DE34. `fp-bit` has the functions of `dp-bit` in the same order; `frame` is one .bss object (0x406BD0) used across the old border. The border between those two rests on `fp-bit` ending like `dp-bit` |
+| `_Unknown/tu_002F8D68` | `libgcc/tinfo` | frame table 0x35DE7C |
+| asm 0x2F9438-0x2F9AF0, `_Unknown/tu_002F9AF0` | `libgcc/tinfo2` | frame table 0x35E288 lists 0x2F9438-0x2FA1B4, across the old border |
+| `_Unknown/tu_0026CDC8` + `_Unknown/tu_0026CF60` | `fe/fe3dinput` | the first part reads `TheAppMan`, so alone it writes a list of type names with every order of its headers (at least `7cAppMan` to `13cExecutionMan`, 64 bytes). Retail has none for it: 0x3AA900-0x3AC528 holds one list without a repeat, `fe/fe3danim`'s own, and 0x3AC528 is the second part's first string. Joined, the .rodata is retail's 0x3AC528-0x3ACD04, and `readPad` in the second part is the only caller of `CheatMatchHelper` in the first |
+| `_Unknown/tu_002D0A80` | `snd/cmn/smemlmt`, `snd/cmn/smemlargest` (0x2D0AA0) | border based on SSX 3's file layout: the same two functions in the same order, one file each. Both hand their arguments to one other function here too; SSX 3 only adds the library's lock around the call. Nothing in retail speaks for or against the border |
+| `_Unknown/tu_002D2DB0` | `snd/cmn/sstqreqi`, `snd/cmn/sstcrtap` (0x2D2DD8) | border based on SSX 3's file layout: the same two functions with the same instructions but for how `$ra` is saved, one file each (SSX 3 has `sstqueuemem` between them, which Tricky lacks). Nothing in retail speaks for or against the border |
+| `_Unknown/tu_002E13F8` | `snd/mix/smixfilt` (its end, to 0x2E1480), `snd/mix/sfilter` | border based on SSX 3's file layout: `MIX_filteradd` and `MIX_filterremove` in one file, `SFILTER_add` and `SFILTER_remove` first in the next. The code is the same but for the places of three members and a link back that SSX 3 adds. In retail too `MIX_filterremove` is called only by the driver, as `MIX_filteradd`, and the SFILTER ones by several files |
+| 0x2E0C10-0x2E1030 of `snd/mix/smixer` | `snd/mix/smixfx` (descriptive) | the effect's state and buffers (0x358EC0-0x35A6C0) need an alignment of 64, which the mixer's own block `sndmix` (0x358CB8), 520 bytes before them, doesn't have, and no function of the mixer uses them. SSX 3's `snd/mix/smixer` ends at the same function, as does the PSP build's `smixer.c`. SSX 3 has `MIX_setfxdest` in `snd/mix/sfxrevc`, but it can't be that file here: `MIX_initreverb` and `MIX_restorereverb` stand at 0x2E4CA0, and a file has one place in .text |
+
+Second sign for the start of `gamesock/checksum` (0x2B7180), beside the copies that close `gamesock/commdriver`: nothing in commdriver
+calls `computeChecksum` or reads its table; its only callers are in `gamesock/deci2packetlink`, a file further on.
+
+Each joined part was also compiled alone, with its file's headers in the same order, and retail was searched for the .rodata it
+writes (a list found at the part's own place would make it a file of its own):
+
+- `findSpeechBank` with `sound/speechsys.h` alone writes one type name, `13cSoundManager`; with all of speechsys's headers, five.
+  Retail has no list at that place: `sound/soundsys`'s object fills its .rodata to the end (0x48 bytes, 0x3A0340-0x3A0388), and
+  speechsys's first string follows at 0x3A0388.
+- `cWorldLine`'s constructor writes nothing with `worldline.h` alone, and with worldline's headers a list of three names. The
+  equal list at 0x3A7A68 is `intersect/worldinttypes`'s own (its object writes 0xAD bytes from 0x3A79F8, which ends at 0x3A7AA5);
+  the next one, 0x3A7B10, follows `10cWorldLine` in worldline's list.
+- `cWorldSphere`'s constructor writes the same three names. `_Unknown/tu_0025EC60`'s object fills its .rodata to the end (0x9FD bytes,
+  up to 0x3A854D), so nothing of the kind stands before the vtable 0x3A8550.
+- `cVideoPlayer`'s name and vtable stand last in retail (0x3B8DD8, 0x3B8DE0), behind the video player's list, as a file of
+  their own would have them. But the class has no function of its own that would make the compiler write the vtable there, and
+  nothing at 0x2BAB58-0x2BAC00 makes or destroys an object. The destructor 0x2BAB58 is called only from 0x2BA21C and the type info
+  0x2BAB80 only from 0x2BAB24, both in the video player. With `video/videoplayer.h` as its first header, the joined object writes
+  retail's whole .rodata (0x3B8C80-0x3B8E20) in retail's order.
+- The copies at the ends of `sound/speechsys` and the gamesock files write no .rodata.
+
 ## Units with a file name since 2026-12-24
 
 Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file
@@ -548,7 +594,6 @@ with the same class and functions), "descriptive" is ours.
 |---|---|---|---|
 | `tu_001000B8` | `src/ai/control/spincontrol` | real | SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl |
 | `tu_00102FB0` | `src/ai/control/cruisecontrol` | real | SSX 3 ai/control/cruisecontrol, after the first of its eight control classes |
-| `tu_00105BC0` | `src/ai/control/sitcontrol` | descriptive | cSitAndWaitControl and cGetupFromSitControl; SSX 3 has both in its gatecontrol |
 | `tu_00105DC0` | `src/ai/control/gatecontrol` | real | SSX 3 ai/control/gatecontrol, whose one class rocks and launches at the gate; cGate2BaseControl, cGateAnticipateControl, cGateLaunchControl |
 | `tu_00106500` | `src/ai/control/lessonwaitcontrol` | descriptive | cLessonWaitControl |
 | `tu_00108110` | `src/ai/control/wipeoutcontrol` | real | SSX 3 ai/control/wipeoutcontrol; cWipeOutControl and cWipeOutRecoverControl |
@@ -574,11 +619,79 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
+| `tu_002B9FD8` | `src/video/ps2videoplayer` | descriptive | cPS2VideoPlayer, with its base class cVideoPlayer at the end |
+| `tu_002B6AE0` | `src/gamesock/commdriver` | descriptive | CCommDriver, the driver of the debug link; folder of string_, which it uses |
+| `tu_002B71D0` | `src/gamesock/deci2copydatacommdriver` | descriptive | CDeci2CopydataCommDriver |
+| `tu_002B79F8` | `src/gamesock/deci2packetlink` | descriptive | cDeci2PacketLink |
+| `tu_002B7118` | `src/gamesock/checksum` | descriptive | computeChecksum and its table, for cDeci2PacketLink |
 | `tu_0014F608` | `src/intersect/overlapman` | descriptive | cOverlapMan and its pools; SSX 3 has intersect/overlaplist; joined |
 | `tu_0014FA00` | `src/intersect/overlapman` | descriptive | cOverlapMan and its pools; SSX 3 has intersect/overlaplist; joined |
 | `tu_00150670` | `src/object/broadphasebox` | descriptive | cBroadPhaseBox; the second half (cPadRumble) is in `src/ai/player` |
 | `tu_0015ADA8` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
 | `tu_0015F060` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
+| `tu_002401A0` | `src/bx/random` | descriptive | cRandom; SSX 3 has it in bx/bxutil, which is another unit here |
+| `tu_00238AF0` | `src/intersect/spheretreebufcache` | descriptive | SphereTreeBufCache |
+| `tu_0022A3C8` | `src/sound/icepick/icepick_init` | descriptive | stopgap: only a static initialiser |
+| `tu_00235F48` | `src/intersect/rider_init` | descriptive | stopgap: only a static initialiser; its names are the rider classes |
+| `tu_0022E6A8` | `src/sound/speechevents` | descriptive | about 90 generated speech event functions of the race |
+| `tu_002307F0` | `src/sound/ssxSpeech` | real | SSX 3 (GetSpeakerBit, GetRiderSpeakerBit, PositionChangeSpeech, PlayBumpSpeech, PurgeSpeechIfPlaying are in it) |
+| `tu_00250428` | `src/bx/math3d` | real | SSX 3 (same functions, same order) |
+| `tu_00251390` | `src/object/spline3d` | real | SSX 3 (exactly the same order) |
+| `tu_0025EC60` | `src/world/coursedata` | descriptive | cCourseData, cPatchGroupList, tSphereTreeList; SSX 3 world/world |
+| `tu_00268940` | `src/fe/fe3ddialog` | descriptive | cFE3DDialog |
+| `tu_0026FE50` | `src/fe/fe3dscenelist` | descriptive | list operators over cFE3DScene |
+| `tu_00270328` | `src/fe/fe3dsound` | descriptive | cFE3DSound; fe/fe3dsound.h exists |
+| `tu_002AB860` | `src/fe/fe3dstatevideo` | descriptive | cFE3DStateVideo |
+| `tu_002AD250` | `src/fe/fe3dwidget` | descriptive | base widget |
+| `tu_002B51D8` | `src/fe/fe3dwlist` | descriptive | list widget |
+| `tu_002CD798` | `src/mem/meminit` | real | SSX 3 (MEM_initadr) |
+| `tu_002D65F0` | `src/snd/cmn/satospkr` | real | SSX 3 (same order: helper, SNDI_precalcaztospkrvol, SNDI_aztospkrvol) |
+| `tu_0022E550` | `src/sound/fespeech` | descriptive | cBXAudio::SayFrontEndLine |
+| `tu_002BECA0` | `src/lib/path/pathfinder` | descriptive | EA PathFinder |
+| `tu_002C2088` | `src/shape/cmn/unpackstream` | descriptive | UnpackStreamingShape, Tricky only |
+| `tu_002C34D8` | `src/realcore/codec/cmn/btreedecode` | descriptive | recursive pair decoder for the 0x47FB format |
+| `tu_002C3730` | `src/realcore/codec/cmn/huffdecode` | descriptive | HUFF_decompress; util/huffread already exists |
+| `tu_002DECAC` | `src/snd/ps2/smemcpy` | descriptive | SNDI_memcpy, hand-written |
+| `tu_002E12A0` | `src/snd/mix/smixlowp` | real | SSX 3 (MIX_setlowpass) |
+| `tu_002E3FE0` | `src/snd/mix/sfhpffir8` | real | SSX 3 (SFILTER_hpfFIR8, SFILTER_modifyHPFFIR8) |
+| `tu_002E4CA0` | `src/snd/mix/sfxrevc` | real | SSX 3 (MIX_initreverb, MIX_restorereverb) |
+| `tu_002E5650` | `src/sce/libgraph/graph012` | descriptive | the path is a guess from SSX 3 |
+| `tu_002E62B0` | `src/sce/libdev/devvu` | descriptive | both vector units |
+| `tu_002E82F0` | `src/sce/libcdvd/cdvd001` | descriptive | library core |
+| `tu_002E9B98` | `src/sce/libcdvd/sceCdStop` | descriptive | sends drive command 7 |
+| `tu_002E9C48` | `src/sce/libcdvd/sceCdGetDiskType` | real | SSX 3 path |
+| `tu_002E9E70` | `src/sce/libmpeg/mpeg` | descriptive | sceMpegCreate and the public functions |
+| `tu_002EA570` | `src/sce/libmpeg/picture` | descriptive | runs the picture decoder |
+| `tu_002EB630` | `src/sce/libmpeg/decode` | descriptive | macroblock decoding and colour conversion |
+| `unk_002FB528` | `src/libc/mlock` | descriptive | two empty functions, probably the allocator's lock and unlock |
+| `tu_0022E4E0` | `src/sound/speechevents_fe` | descriptive | one generated speech event function |
+| `tu_00256188` | `src/render/vu0patch` | descriptive | cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open |
+| `tu_00257DC0` | `src/intersect/intersect` | descriptive | the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open |
+| `tu_002714C0` | `src/fe/flagindex` | descriptive | getFlagIndex, its only function; may belong to fe/fe3dstate |
+| `tu_002F44E0` | `src/libgcc/_eh` | descriptive | the core of the exception runtime; its last function is libgcc/_exit |
+| `tu_002F67B0` | `src/libgcc/exception` | descriptive | C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame |
+| `tu_002F81E0` | `src/libgcc/frame` | descriptive | the lookup of exception-frame tables, from 0x2F7AE8; the end is libgcc/new |
+| `tu_002F8D68` | `src/libgcc/tinfo` | descriptive | type info of classes |
+| `tu_002F9AF0` | `src/libgcc/tinfo2` | descriptive | type info of the built-in and pointer types, from 0x2F9438 |
+| `tu_0026CDC8` | `src/fe/fe3dinput` | descriptive | the front end's keys and pads; SSX 3 has fe/feinput; joined |
+| `tu_0026CF60` | `src/fe/fe3dinput` | descriptive | the front end's keys and pads; SSX 3 has fe/feinput; joined |
+| `tu_002E39D0` | `src/snd/mix/sfft16` | real | SSX 3 (SFILTER_ft16, SFILTER_ft16init) |
+| `tu_002E1D80` | `src/snd/mix/supxaf` | descriptive | SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders |
+| `tu_002E3A5C` | `src/snd/mix/sflpf` | descriptive | SSX 3's name for a part; holds two hand-written functions and what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders |
+| `tu_002E4510` | `src/snd/mix/sfrsf` | descriptive | SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show |
+| `tu_00161720` | `src/main/gamedatactor` | descriptive | the constructor and destructor of cGameData, and a comparison; not proven to be in main/gamedata |
+| `tu_00166840` | `src/main/gamedatarecords` | descriptive | cGameData: the record tables, the replay roster and gGameData itself; not proven to be in main/gamedata |
+| `tu_0016B9A0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
+| `tu_0016BCB0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
+| `unk_00106DC0` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00106DC8` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00107628` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00107730` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_001065C8` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00106668` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00106A00` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00108310` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
+| `tu_00108378` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
 | `tu_00170470` | `src/camera/campath` | descriptive | CamPath |
 | `tu_001714C0` | `src/camera/camregion` | descriptive | CamRegion |
 | `tu_001720C0` | `src/camera/camscene` | descriptive | CamScene |
@@ -625,3 +738,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
 | `tu_002008F8` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame |
 | `tu_00179238` | `src/input/inputmap` | descriptive | cInput's table of controls: setDefaults, the tests and the setters; perhaps part of input/input |
+| `tu_00105BC0` | `src/ai/control/gatecontrol` | real | joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol |
+| `tu_00200390` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, there a method of cGame; joined |
+| `tu_002086D8` | `src/sound/asyncsys` | real | SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined |
+| `tu_001C7290` | `src/object/objnodes` | descriptive | the draw function of the game, with the nodes for terrain, models and sky; joined |

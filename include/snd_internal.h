@@ -409,7 +409,14 @@ void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int ls
 void SNDI_midiprocesstick(int seqindex);
 void SNDI_midiserver(void);
 
+// Also read from a .c file.
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern SNDGLOBALSTATE sndgs;
+#ifdef __cplusplus
+}
+#endif
 
 // Descriptive name: the library's globals. SNDSYS_setopts (87.7%) and SNDPLATFORM_outputset (96.8%) don't match without an
 // inline function like this one: retail works the address out again for each statement.

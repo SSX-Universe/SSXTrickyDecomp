@@ -1,5 +1,5 @@
 // Descriptive file name. The sequences that move a rider, apart from ai/ai.h because ai/boarder.h needs them: retail has files
-// that see the rider but not the AI manager (_Unknown/tu_00166840, by the type names in its .rodata).
+// that see the rider but not the AI manager (main/gamedatarecords, by the type names in its .rodata).
 #ifndef AI_BOARDERANIM_H
 #define AI_BOARDERANIM_H
 
@@ -127,16 +127,6 @@ struct tRiderSequenceVariants {
     /* 0x2 */ short Count;
 };
 
-// Descriptive name: The animation of each sequence, for each kind of board.
-extern int gBoardSequenceAnims[767][3];                  // kind 0: the animation for each value of cBoarder's 0x420
-// Descriptive name: The animation of each rider, by sequence.
-extern int gRiderSequenceAnims[767][12];                 // kind 1: the animation for each rider
-// Descriptive name: The animation of each sequence that has only one.
-extern int gSequenceAnims[767];                     // kind 2: the animation
-// Descriptive name: The variants of each sequence that has several.
-extern tRiderSequenceVariants gSequenceVariants[767];  // kind 3: its variants in gVariantAnims
-// Descriptive name: The animation of each variant, for each kind of board.
-extern int gVariantAnims[49][3];                   // like gBoardSequenceAnims, for each variant
 
 int mapAIDToGAD(int id, cBoarder* rider); // the animation of a sequence for a rider
 // Descriptive name: fills the tables that say which animation plays for each animation id.
