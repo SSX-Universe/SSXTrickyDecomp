@@ -87,7 +87,7 @@ extern float D_003481C4;
 extern float D_003481C8;
 extern float D_003481CC;
 extern const char* D_00348038[]; // their real names, or 0
-extern const unsigned short D_00337E48[]; // a tilde: what a question starts with
+extern unsigned short D_00337E48[]; // a tilde: what a question starts with
 extern const char* D_00348068[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.

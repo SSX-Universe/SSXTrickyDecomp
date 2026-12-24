@@ -581,7 +581,7 @@ segments:
       - [0x238ce8, .data, util/courseresolve]
       - [0x238de8, .data, _Unknown/tu_00186BB0]
       - [0x238e08, data]
-      - [0x238e58, .data, _Unknown/tu_00196128]
+      - [0x238e48, .data, _Unknown/tu_00196128]
       - [0x238e70, .data, path/basepath]
       - [0x238fb8, .data, path/pathsys]
       - [0x238fe8, data]
