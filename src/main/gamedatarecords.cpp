@@ -10,7 +10,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", freeReplayFile__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", freeReplayFile__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::freeReplayFile()
 {
@@ -19,7 +19,7 @@ void cGameData::freeReplayFile()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", useReplayRoster__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", useReplayRoster__9cGameData);
 #ifdef SKIP_ASM
 // Descriptive name: memcpy on top of MEM_copy. Retail calls MEM_copy and returns; without the copy's own result our compiler
 // ends the function with a jump to it.
@@ -36,7 +36,7 @@ void cGameData::useReplayRoster()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", loadReplay__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", loadReplay__9cGameData);
 #ifdef SKIP_ASM
 // Loads the replay that was read after the roster at 0x36FC, and frees both.
 void cGameData::loadReplay()
@@ -49,7 +49,7 @@ void cGameData::loadReplay()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", init__12tRecordTableibi);
+INCLUDE_ASM("main/gamedatarecords", init__12tRecordTableibi);
 #ifdef SKIP_ASM
 void tRecordTable::init(int a, bool b, int count)
 {
@@ -65,7 +65,7 @@ void tRecordTable::init(int a, bool b, int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", insertRecord__FP12tRecordTableiPC12tRecordEntry);
+INCLUDE_ASM("main/gamedatarecords", insertRecord__FP12tRecordTableiPC12tRecordEntry);
 #ifdef SKIP_ASM
 // Puts an entry in its place by its value; returns where, or 0 if it isn't good enough.
 // Descriptive name: puts an entry in its place in a table of bests.
@@ -86,7 +86,7 @@ tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* en
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", setupStatPoints__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", setupStatPoints__9cGameData);
 #ifdef SKIP_ASM
 // The points of the pads' riders, their stats and what these can be raised to.
 void cGameData::setupStatPoints()
@@ -121,7 +121,7 @@ void cGameData::setupStatPoints()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166C70__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", func_00166C70__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::func_00166C70()
 {
@@ -133,7 +133,7 @@ void cGameData::func_00166C70()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", updateRiderRecords__9cGameDataiG12tRiderResulti);
+INCLUDE_ASM("main/gamedatarecords", updateRiderRecords__9cGameDataiG12tRiderResulti);
 #ifdef SKIP_ASM
 // Keeps a rider's bests, and the course each was made on.
 void cGameData::updateRiderRecords(int rider, tRiderResult results, int course)
@@ -175,7 +175,7 @@ void cGameData::updateRiderRecords(int rider, tRiderResult results, int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166FA0__9cGameDataiii);
+INCLUDE_ASM("main/gamedatarecords", func_00166FA0__9cGameDataiii);
 #ifdef SKIP_ASM
 void cGameData::func_00166FA0(int id, int course, int value)
 {
@@ -185,7 +185,7 @@ void cGameData::func_00166FA0(int id, int course, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166FE0__9cGameDataiii);
+INCLUDE_ASM("main/gamedatarecords", func_00166FE0__9cGameDataiii);
 #ifdef SKIP_ASM
 void cGameData::func_00166FE0(int id, int course, int value)
 {
@@ -195,7 +195,7 @@ void cGameData::func_00166FE0(int id, int course, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00167010__9cGameDataii);
+INCLUDE_ASM("main/gamedatarecords", func_00167010__9cGameDataii);
 #ifdef SKIP_ASM
 void cGameData::func_00167010(int id, int index)
 {
@@ -203,7 +203,7 @@ void cGameData::func_00167010(int id, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00167038__9cGameDatai);
+INCLUDE_ASM("main/gamedatarecords", func_00167038__9cGameDatai);
 #ifdef SKIP_ASM
 bool cGameData::func_00167038(int id)
 {
@@ -211,7 +211,7 @@ bool cGameData::func_00167038(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", setSinglePad__9cGameDatai);
+INCLUDE_ASM("main/gamedatarecords", setSinglePad__9cGameDatai);
 #ifdef SKIP_ASM
 void cGameData::setSinglePad(int pad)
 {
@@ -242,9 +242,9 @@ void cGameData::setSinglePad(int pad)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$freeReplayFile__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", _GLOBAL_$D$freeReplayFile__9cGameData);
 
-INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$freeReplayFile__9cGameData);
+INCLUDE_ASM("main/gamedatarecords", _GLOBAL_$I$freeReplayFile__9cGameData);
 #ifdef SKIP_ASM
 cGameData gGameData; // its constructor and the colours make the initialiser
 tAIUnknown32ECA0 gBeatenRecords[5] = { { 0 } };

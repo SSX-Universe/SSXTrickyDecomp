@@ -17,7 +17,7 @@ camera/camcontrol
 _Unknown/tu_002401A0
 _Unknown/tu_00250428
 _Unknown/tu_001F1520
-_Unknown/tu_00161720
+main/gamedatactor
 _Unknown/unk_002FB528
 bx/core/hashname
 _Unknown/tu_00203E88
@@ -190,7 +190,7 @@ _Unknown/tu_00203E98
 bx/blockman
 intersect/treedef
 _Unknown/tu_0022E550
-_Unknown/tu_00166840
+main/gamedatarecords
 main/raceopening
 ai/boardersequence
 ai/boarderground

@@ -3,7 +3,7 @@
 #include "main/gamedata.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00161720", func_00161720__FPC14cUnknown161720T0);
+INCLUDE_ASM("main/gamedatactor", func_00161720__FPC14cUnknown161720T0);
 #ifdef SKIP_ASM
 // What func_00161720 compares: only the member at 0x8 is known.
 struct cUnknown161720 {
@@ -18,14 +18,14 @@ int func_00161720(const cUnknown161720* first, const cUnknown161720* second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00161720", __9cGameData);
+INCLUDE_ASM("main/gamedatactor", __9cGameData);
 #ifdef SKIP_ASM
 cGameData::cGameData()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00161720", _$_9cGameData);
+INCLUDE_ASM("main/gamedatactor", _$_9cGameData);
 #ifdef SKIP_ASM
 cGameData::~cGameData()
 {

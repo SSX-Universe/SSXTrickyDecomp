@@ -576,3 +576,5 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00150670` | `src/object/broadphasebox` | descriptive | cBroadPhaseBox; the second half (cPadRumble) is in `src/ai/player` |
 | `tu_0015ADA8` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
 | `tu_0015F060` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
+| `tu_00161720` | `src/main/gamedatactor` | descriptive | the constructor and destructor of cGameData, and a comparison; not proven to be in main/gamedata |
+| `tu_00166840` | `src/main/gamedatarecords` | descriptive | cGameData: the record tables, the replay roster and gGameData itself; not proven to be in main/gamedata |
