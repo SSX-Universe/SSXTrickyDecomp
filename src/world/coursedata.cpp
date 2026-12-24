@@ -734,25 +734,25 @@ void clipGroups(cCourseData* obj, const cRenderView* view, float value)
         group->NodesInView = 0;
         group->NodesWhollyInView = 0;
         switch (clip) {
-        case 0:
+        case GM_CLIPCODE_INSIDE:
             group->NodesWhollyInView = group->NodesInView = -1;
             break;
-        case 1:
+        case GM_CLIPCODE_OUTSIDE:
             break;
-        case 2:
+        case GM_CLIPCODE_CROSSING:
             for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
                 tPS2INode* inode = &group->Nodes[j];
                 if (!inode->isEmpty()) {
                     t4Vector nodeMin(*reinterpret_cast<const t3Vector*>(inode->BBoxMin), 1.0f);
                     t4Vector nodeMax(*reinterpret_cast<const t3Vector*>(inode->BBoxMax), 1.0f);
                     switch (graphics->ClipBoxToView(nodeMin, nodeMax)) {
-                    case 0:
+                    case GM_CLIPCODE_INSIDE:
                         group->NodesInView |= 1 << j;
                         group->NodesWhollyInView |= 1 << j;
                         break;
-                    case 1:
+                    case GM_CLIPCODE_OUTSIDE:
                         break;
-                    case 2:
+                    case GM_CLIPCODE_CROSSING:
                         group->NodesInView |= 1 << j;
                         break;
                     }
