@@ -6,6 +6,7 @@
 #include "input/padcache.h"
 #include "bx/asyncbigfile.h"
 #include "util/modelnamelist.h"
+#include "render/graphicstypes.h"
 
 class cGraphicsMan;
 class cTransitionMan;
@@ -96,15 +97,6 @@ public:
     /* 0x20 */ bool Quit; // set to leave Run (descriptive name)
     /* 0x24 */ cPadCache* Pads;
     /* 0x28 */ cExecutionMan* ExecutionMan;
-};
-
-// cEffectsLoader::Textures, after their names in data/textures/particle.ssh.
-enum tEffectTexture {
-    FXTEX_PART, FXTEX_SNFL, FXTEX_CLOD, FXTEX_SPRY, FXTEX_HALO, FXTEX_BRK1, FXTEX_BRK2, FXTEX_BRK3, FXTEX_NDL1,
-    FXTEX_NDL2, FXTEX_SWD1, FXTEX_SWD2, FXTEX_SWP1, FXTEX_SWP2, FXTEX_CNF1, FXTEX_CNF2, FXTEX_BLB1, FXTEX_BLB2,
-    FXTEX_STR1, FXTEX_STR2, FXTEX_STR3, FXTEX_NOIS, FXTEX_STRK, FXTEX_TRAL, FXTEX_EX06, FXTEX_EX07, FXTEX_EX08,
-    FXTEX_EX09, FXTEX_LENS, FXTEX_BLNK, FXTEX_MIP1_8H, FXTEX_MIP1, FXTEX_MIP2, FXTEX_BEAM, FXTEX_FOG0, FXTEX_SPEC,
-    FXTEX_ENVR, FXTEX_EXLM, FXTEX_COUNT,
 };
 
 // The textures of the particles and the other effects (retail allocates it as "EffectsLoader"). Size 0x98.

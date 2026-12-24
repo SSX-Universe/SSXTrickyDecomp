@@ -3,8 +3,7 @@
 // Retail's file has the menus' header: the one type name in its .rodata is cErrorMenu's.
 #include "util/menu.h"
 #include "util/surfprop.h"
-#include "bx/appman.h"
-#include "render/graphicsman.h"
+#include "render/graphicstypes.h"
 #endif
 
 INCLUDE_ASM("util/surfprop", init__14cSurfPropCache);
