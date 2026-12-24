@@ -75,8 +75,24 @@ public:
     ~cUnknown270218() {}
 };
 
-// Base of the front end's 3D things. Size 0xA0. The slot numbers follow doc/evidence/vtables_ntsc.tsv (slots 1 and
-// 2 are cListNode's).
+// Descriptive name: what a tween changes. An offset and a scale are relative to where the tween starts.
+enum tTweenKind {
+    kTween_None = 0,
+    kTween_Position = 1,
+    kTween_Offset = 2,
+    kTween_Size = 3,
+    kTween_Scale = 4,
+    kTween_Colour = 5
+};
+
+// Descriptive name: what a tween does at its end.
+enum tTweenRepeat {
+    kTweenRepeat_Once = 0,
+    kTweenRepeat_Loop = 1,
+    kTweenRepeat_BackAndForth = 2
+};
+
+// Base of the front end's 3D things. Size 0xA0.
 class cFE3DThing : public cListNode {
 public:
     cFE3DThing()
@@ -84,10 +100,10 @@ public:
           Visible(true),
           Unknown18(false),
           Unknown1C(false),
-          TweenKind(0),
+          TweenKind(kTween_None),
           TweenTime(0),
           TweenDuration(1),
-          Unknown2C(0),
+          Unknown2C(kTweenRepeat_Once),
           TweenReversed(0),
           Unknown40(0.0f, 0.0f, 0.0f, 0.0f),
           Unknown50(0.0f, 0.0f, 0.0f, 0.0f),
@@ -114,9 +130,9 @@ public:
     int isTweenReversed() { return TweenReversed; }
     // Descriptive name: Stores whether the tween runs from its target to its start.
     void setTweenReversed(int value) { TweenReversed = value; }
-    // Descriptive name: Returns the kind of tween: position, size or colour.
+    // Descriptive name: Returns the kind of tween, a tTweenKind.
     int getTweenKind() { return TweenKind; }
-    // Descriptive name: Stores the kind of tween: position, size or colour.
+    // Descriptive name: Stores the kind of tween, a tTweenKind.
     void setTweenKind(int value) { TweenKind = value; }
     // Descriptive name: Returns the tween's current frame.
     int getTweenTime() { return TweenTime; }
@@ -194,12 +210,9 @@ public:
     // Descriptive name: Whether this is a text box; only cFE3DWText returns 1.
     virtual int isText() { return 0; }
     // Descriptive name: Stores the value that a kind of tween starts from.
-    void setTweenStart(int index, const t4Vector& value);
-    // Sets up a tween of the given kind to a target: TweenKind = kind, TweenDuration = duration, Unknown2C = loop flag,
-    // and resets Unknown18/24/30 (the update slot counts TweenTime up to TweenDuration). Callers pass a 0 or 1 loop
-    // flag.
-    // Descriptive name: Sets up a tween: its kind, target, duration and repeat.
-    void setTween(int kind, const t4Vector& target, int duration, int loop);
+    void setTweenStart(int kind, const t4Vector& value);
+    // Descriptive name: Sets up a tween to a target, which starts with the next update while the thing is active.
+    void setTween(int kind, const t4Vector& target, int duration, int repeat);
     // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.
     virtual int isColouredText() { return 0; }
     // Descriptive name: Whether this is the name entry; only cFE3DWNameEntry returns 1.
@@ -212,12 +225,13 @@ public:
     /* 0x14 */ bool Visible;
     /* 0x18 */ bool Unknown18;
     /* 0x1C */ bool Unknown1C;
-    // Descriptive name: Which way the thing moves between its two states.
+    // Descriptive name: What the tween changes, a tTweenKind.
     /* 0x20 */ int TweenKind;
     // Descriptive name: The frames the move has run.
     /* 0x24 */ int TweenTime;
     // Descriptive name: The frames the move takes.
     /* 0x28 */ int TweenDuration;
+    // What the tween does at its end, a tTweenRepeat.
     /* 0x2C */ int Unknown2C;
     // Descriptive name: Whether the move runs backwards.
     /* 0x30 */ int TweenReversed;
