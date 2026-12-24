@@ -221,10 +221,12 @@ public:
     int isUnicode() { return IsWideText; }
     // Descriptive name: Returns the ID of the string, -1 if the text was given directly.
     int getStringID() { return TextID; }
-    const void* func_002B4A38() { return Text; }
-
-    const void* func_002B4A30() { return Text; }
-    virtual int func_002B4A28() { return 1; }
+    // Descriptive name, like getText: the same function twice, and nothing calls this one.
+    const void* getRawText() { return Text; }
+    // Descriptive name: the text, of either kind of characters (isUnicode).
+    const void* getText() { return Text; }
+    // Descriptive name: whether this is a line of text.
+    virtual int isSingleLineText() { return 1; }
 
     // Descriptive name: The font of the text.
     /* 0x110 */ cFont* Font;
@@ -259,7 +261,8 @@ public:
     virtual void setUnicodeStringByID(int id);
     // Descriptive name: Stores the text, marks it as not Unicode and clears the string ID.
     virtual void setAsciiString(const char* text);
-    virtual int func_002B4940() { return 1; }
+    // Descriptive name: whether this is a line that keeps its text.
+    virtual int isBufferedText() { return 1; }
 
     // Descriptive name: The copy of the text.
     /* 0x130 */ unsigned short Buffer[256];

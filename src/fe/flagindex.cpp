@@ -2,57 +2,34 @@
 
 INCLUDE_ASM("fe/flagindex", getFlagIndex__Fi);
 #ifdef SKIP_ASM
+// Descriptive name: returns the number of a flag, counted from 1, if the value is that flag.
+#define RETURN_IF_FLAG(value, number) \
+    if (value == 1 << (number - 1)) { \
+        return number;                \
+    }
+
 // Descriptive name: Turns a value with one flag set into the flag's number, counted from 1. No flag gives 0.
 int getFlagIndex(int flag)
 {
     if (flag == 0) {
         return 0;
     }
-    if (flag == 0x1) {
-        return 1;
-    }
-    if (flag == 0x2) {
-        return 2;
-    }
-    if (flag == 0x4) {
-        return 3;
-    }
-    if (flag == 0x8) {
-        return 4;
-    }
-    if (flag == 0x10) {
-        return 5;
-    }
-    if (flag == 0x20) {
-        return 6;
-    }
-    if (flag == 0x40) {
-        return 7;
-    }
-    if (flag == 0x80) {
-        return 8;
-    }
-    if (flag == 0x100) {
-        return 9;
-    }
-    if (flag == 0x200) {
-        return 10;
-    }
-    if (flag == 0x400) {
-        return 11;
-    }
-    if (flag == 0x800) {
-        return 12;
-    }
-    if (flag == 0x1000) {
-        return 13;
-    }
-    if (flag == 0x2000) {
-        return 14;
-    }
-    if (flag == 0x4000) {
-        return 15;
-    }
+    RETURN_IF_FLAG(flag, 1);
+    RETURN_IF_FLAG(flag, 2);
+    RETURN_IF_FLAG(flag, 3);
+    RETURN_IF_FLAG(flag, 4);
+    RETURN_IF_FLAG(flag, 5);
+    RETURN_IF_FLAG(flag, 6);
+    RETURN_IF_FLAG(flag, 7);
+    RETURN_IF_FLAG(flag, 8);
+    RETURN_IF_FLAG(flag, 9);
+    RETURN_IF_FLAG(flag, 10);
+    RETURN_IF_FLAG(flag, 11);
+    RETURN_IF_FLAG(flag, 12);
+    RETURN_IF_FLAG(flag, 13);
+    RETURN_IF_FLAG(flag, 14);
+    RETURN_IF_FLAG(flag, 15);
     return flag == 0x8000 ? 16 : 0;
 }
+#undef RETURN_IF_FLAG
 #endif

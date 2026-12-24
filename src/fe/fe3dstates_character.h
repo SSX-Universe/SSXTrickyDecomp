@@ -160,7 +160,7 @@ class cFE3DStateTrickBook : public cFE3DState {
 public:
     virtual int getStateType() { return kScreen_TrickBook; }
     cFE3DStateTrickBook()
-        : Loading(0), NumTricks(0), Unknown5C(0), Page(-1), Stream(-1)
+        : Loading(0), NumTricks(0), FirstTrickFile(0), Page(-1), Stream(-1)
     {
         Left = 0;
         TrickPanel = 0;
@@ -185,11 +185,12 @@ public:
     // Descriptive name: loads the pictures of a page and shows its tricks.
     void showPage(int index);
     // Descriptive name: shows how many tricks of a page are done.
-    void showPageTotal(int count);
+    void showPageTotal(int page);
 
     /* 0x54 */ int Loading; // a tTrickBookLoad
     /* 0x58 */ int NumTricks; // on the page
-    /* 0x5C */ int Unknown5C;
+    // Descriptive name: the picture file (tPictureFile) of the page's first trick. Nothing reads it.
+    /* 0x5C */ int FirstTrickFile;
     /* 0x60 */ int Page; // -1 for none yet
     /* 0x64 */ int Stream; // the movie of the trick that plays, -1 for none
     /* 0x68 */ cBigFile Movies;

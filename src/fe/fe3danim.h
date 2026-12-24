@@ -9,10 +9,9 @@ class cRenderView;
 class cCameraNode;
 struct tInstanceRecord;
 
-// The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
-// the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
-// Every virtual an override replaces keeps the base slot's name (cFE3DThing's `unknownSlotN`). Inline functions have
-// out-of-line copies in the unit; GCC writes the classes and their inline functions in the reverse of the order here.
+// The front end's animation, camera and geometry things. The names of the classes are from the RTTI. SSX 3 has no 3D front
+// end, so most of the members' names are descriptive. Keep the order of the classes and of their inline functions
+// (doc/decomp_workflow.md).
 
 // An animation that drives another thing. Size 0xB0. The time (0xA0) steps by the rate (0xA8) in slot 12; the
 // A thing that draws a model. Size 0xB0.
@@ -138,6 +137,22 @@ enum tCharacterPlace {
     kCharacterPlace_JP,
     kCharacterPlace_Zoe,
     kCharacterPlace_Moby,
+    kNumCharacterPlaces,
+};
+
+// The places of the venue select screen, in the order of kFrontEndVenueOrder (fe/fe3dscene).
+enum tVenuePlace {
+    kVenuePlace_Garibaldi,
+    kVenuePlace_Snowdream,
+    kVenuePlace_ElysiumAlps,
+    kVenuePlace_Mesablanca,
+    kVenuePlace_MerquryCity,
+    kVenuePlace_TokyoMegaplex,
+    kVenuePlace_AlohaIceJam,
+    kVenuePlace_Alaska,
+    kVenuePlace_Untracked,
+    kVenuePlace_Pipedream,
+    kNumVenuePlaces,
 };
 
 // The numbers of kFrontEndCameraScripts, after the names of their shapes. A script for each character or venue has the number of
@@ -265,9 +280,9 @@ public:
     // Descriptive name: moves the camera to the rider for their menu.
     void showCharacterToModify(char index);
     // Descriptive name: moves the camera for the choice of a board, or back.
-    void moveForBoard(int flag);
+    void moveForBoard(int back);
     // Descriptive name: moves the camera for the choice of an outfit, or back.
-    void moveForBody(int flag);
+    void moveForBody(int back);
     // Descriptive name: moves the camera to one of the front end's places.
     int goToPlace(int value); // tFE3DCameraPlace
     // Descriptive name: moves the camera left to the venue.
@@ -289,7 +304,7 @@ public:
     /* 0xC0 */ cFE3DCameraScripted Scripted;
     /* 0x180 */ int Place; // a tFE3DCameraPlace
     /* 0x184 */ char CharacterPlace; // a tCharacterPlace
-    /* 0x185 */ char VenuePlace;
+    /* 0x185 */ char VenuePlace; // a tVenuePlace
 };
 
 #endif /* FE_FE3DANIM_H */

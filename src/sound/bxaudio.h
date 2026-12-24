@@ -370,7 +370,8 @@ public:
     // Descriptive name: fades the music out over a second.
     void fadeOutMusic();
     void func_002191B8();
-    void func_0021C928();
+    // Descriptive name: called instead of the Play...Transition functions on the way back. Empty in the original.
+    void PlayTransitionBack();
     // Descriptive name: Stops the current speech and plays a character's front end line.
     void SayFrontEndLine(int value);
     void func_00212378();

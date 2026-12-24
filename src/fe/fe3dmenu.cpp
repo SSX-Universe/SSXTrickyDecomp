@@ -296,6 +296,14 @@ void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
 
 INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC10cFE3DInput);
 #ifdef SKIP_ASM
+// Descriptive name: plays one of the menu's sounds, or the other when the entry can't be used.
+#define PLAY_ENTRY_SOUND(scene, entry, sound, refusedSound) \
+    if (entry->Enabled && !entry->Static) {                 \
+        scene->Sound->playSound(Sounds[sound]);             \
+    } else {                                                \
+        scene->Sound->playSound(Sounds[refusedSound]);      \
+    }
+
 int cFE3DMenu::onInput(const cFE3DInput* message)
 {
     if (!message->Key) {
@@ -324,11 +332,7 @@ int cFE3DMenu::onInput(const cFE3DInput* message)
     if (isSelectKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Selected->Enabled && !Selected->Static) {
-                scene->Sound->playSound(Sounds[kMenuSound_Select]);
-            } else {
-                scene->Sound->playSound(Sounds[kMenuSound_Refused]);
-            }
+            PLAY_ENTRY_SOUND(scene, Selected, kMenuSound_Select, kMenuSound_Refused);
         }
         if (State && Selected->Enabled && !Selected->Static) {
             State->onSelect(Selected);
@@ -353,11 +357,7 @@ int cFE3DMenu::onInput(const cFE3DInput* message)
     if (isCircleKey(&message->Key)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Selected->Enabled && !Selected->Static) {
-                scene->Sound->playSound(Sounds[kMenuSound_Circle]);
-            } else {
-                scene->Sound->playSound(Sounds[kMenuSound_CircleRefused]);
-            }
+            PLAY_ENTRY_SOUND(scene, Selected, kMenuSound_Circle, kMenuSound_CircleRefused);
         }
         if (State && !Selected->Static) {
             State->onCircle(Selected);
@@ -365,11 +365,7 @@ int cFE3DMenu::onInput(const cFE3DInput* message)
     } else if (isSquareKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Selected->Enabled && !Selected->Static) {
-                scene->Sound->playSound(Sounds[kMenuSound_Square]);
-            } else {
-                scene->Sound->playSound(Sounds[kMenuSound_Refused]);
-            }
+            PLAY_ENTRY_SOUND(scene, Selected, kMenuSound_Square, kMenuSound_Refused);
         }
         if (State && !Selected->Static) {
             State->onSquare(Selected);
@@ -377,6 +373,7 @@ int cFE3DMenu::onInput(const cFE3DInput* message)
     }
     return 0;
 }
+#undef PLAY_ENTRY_SOUND
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", getNext__9cFE3DMenuP9cListNode);

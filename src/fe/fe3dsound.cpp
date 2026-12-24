@@ -277,7 +277,7 @@ void cFE3DSound::playReturnToTitle(int forward)
 {
     sayLine(kFELine_None);
     if (!forward) {
-        gpBXAudio->func_0021C928();
+        gpBXAudio->PlayTransitionBack();
     }
 }
 #endif
@@ -291,7 +291,7 @@ void cFE3DSound::playTitleTransition(int forward)
         gpBXAudio->PlayTitleTransition();
     } else {
         stopSpeech();
-        gpBXAudio->func_0021C928();
+        gpBXAudio->PlayTransitionBack();
     }
 }
 #endif
@@ -304,7 +304,7 @@ void cFE3DSound::playCharacterTransition(int forward)
     if (forward) {
         gpBXAudio->PlayCharacterTransition();
     } else {
-        gpBXAudio->func_0021C928();
+        gpBXAudio->PlayTransitionBack();
     }
 }
 #endif
@@ -318,7 +318,7 @@ void cFE3DSound::playVenueTransition(int forward)
         gpBXAudio->PlayVenueTransition();
         stopSpeech();
     } else {
-        gpBXAudio->func_0021C928();
+        gpBXAudio->PlayTransitionBack();
     }
 }
 #endif

@@ -16,6 +16,7 @@
 #include "fe/fe3dstatevideo.h"
 #include "fe/fe3dwlist.h"
 #include "main/gamedata.h"
+#include "render/picturefiles.h"
 #include "main/textids.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
@@ -46,9 +47,9 @@ cFE3DState* cFE3DStateTitle::createNextState()
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int selection = getMenu()->Selected->ID;
     cFE3DState* state = 0;
-    if (selection == 0) {
+    if (selection == kTitleEntry_StartGame) {
         state = new ("f3stmodesel", 0) cFE3DStateModeSelect;
-    } else if (selection == 1) {
+    } else if (selection == kTitleEntry_DVDContent) {
         state = new ("f3stdvd", 0) cFE3DStateDVDContent;
         scene->Sound->playDVDContentMusic();
         scene->Sound->playDVDContentTransition();
@@ -154,7 +155,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__15cFE3DStateTitle);
 void cFE3DStateTitle::onClosedForward()
 {
     RootGroup->setVisible(false);
-    if (getMenu()->Selected->ID == 0) {
+    if (getMenu()->Selected->ID == kTitleEntry_StartGame) {
         cAppMan::TheAppMan->FE3D->Stage.leaveTitle();
     }
 }
@@ -166,7 +167,7 @@ void cFE3DStateTitle::onSelect(cFE3DWidget* widget)
 {
     int fade = kFade_None;
     if (widget) {
-        fade = widget->ID == 1 ? kFade_Out : kFade_None;
+        fade = widget->ID == kTitleEntry_DVDContent ? kFade_Out : kFade_None;
     }
     ForwardFade = fade;
     cFE3DState::onSelect(widget);
@@ -251,9 +252,20 @@ const char* kDVDRiderNames[12] = {
 
 INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
+// Descriptive name: gives a line its colours and its way in from the side, and adds it to a list.
+#define ADD_SLIDING_LINE(list, item, focused, unfocused, disabledFocused, disabled, duration)       \
+    item->setFocusedColour(focused);                                                                \
+    item->setUnfocusedColour(unfocused);                                                            \
+    item->setDisabledFocusedColour(disabledFocused);                                                \
+    item->setDisabledColour(disabled);                                                              \
+    item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), duration, kTweenRepeat_Once); \
+    item->setActive(0);                                                                             \
+    item->setEnabled(1);                                                                            \
+    list->addEntry(item)
+
 // Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
 // two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
-// 99.5%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateDVDContent::onCreateScreen()
 {
     OptionsAllowed = 0;
@@ -364,14 +376,7 @@ void cFE3DStateDVDContent::onCreateScreen()
             item->setUnicodeStringByID(ids[i]);
             item->setTextScale(0.9f);
             item->setShadow(0);
-            item->setFocusedColour(colour0);
-            item->setUnfocusedColour(colour1);
-            item->setDisabledFocusedColour(colour2);
-            item->setDisabledColour(colour3);
-            item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 40, kTweenRepeat_Once);
-            item->setActive(0);
-            item->setEnabled(1);
-            list->addEntry(item);
+            ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 40);
         }
         list->DrawLayer = 2;
         list->Style = kListStyle_Plain;
@@ -534,6 +539,13 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B24F0);
 
 INCLUDE_ASM("fe/fe3dstates_title", createRiderExtras__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
+// Descriptive name: a case of the switch over the riders: the first and last text of what the DVD tells about them.
+#define PICK_TEXTS_FOR_RIDER(first, last, rider, firstText, lastText) \
+    case rider:                                                       \
+        first = firstText;                                            \
+        last = lastText;                                              \
+        break
+
 // Fills the list with what the DVD tells about one rider: the lines that start with a tilde are the questions.
 void cFE3DStateDVDContent::createRiderExtras(int id)
 {
@@ -557,46 +569,16 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
     int first = 0;
     int last = 0;
     switch (id) {
-    case RIDER_EDDIE:
-        first = kDVDCharVoiceEddieFirst;
-        last = kDVDCharVoiceEddieLast;
-        break;
-    case RIDER_LUTHER:
-        first = kDVDCharVoiceLutherFirst;
-        last = kDVDCharVoiceLutherLast;
-        break;
-    case RIDER_MAC:
-        first = kDVDCharVoiceMacFirst;
-        last = kDVDCharVoiceMacLast;
-        break;
-    case RIDER_MOBY:
-        first = kDVDCharVoiceMobyFirst;
-        last = kDVDCharVoiceMobyLast;
-        break;
-    case RIDER_ZOE:
-        first = kDVDCharVoiceZoeFirst;
-        last = kDVDCharVoiceZoeLast;
-        break;
-    case RIDER_ELISE:
-        first = kDVDCharVoiceEliseFirst;
-        last = kDVDCharVoiceEliseLast;
-        break;
-    case RIDER_PSYMON:
-        first = kDVDCharVoicePsymonFirst;
-        last = kDVDCharVoicePsymonLast;
-        break;
-    case RIDER_SEEIAH:
-        first = kDVDCharVoiceSeeiahFirst;
-        last = kDVDCharVoiceSeeiahLast;
-        break;
-    case RIDER_BRODI:
-        first = kDVDCharVoiceBrodiFirst;
-        last = kDVDCharVoiceBrodiLast;
-        break;
-    case RIDER_MARISOL:
-        first = kDVDCharVoiceMarisolFirst;
-        last = kDVDCharVoiceMarisolLast;
-        break;
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_EDDIE, kDVDCharVoiceEddieFirst, kDVDCharVoiceEddieLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_LUTHER, kDVDCharVoiceLutherFirst, kDVDCharVoiceLutherLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_MAC, kDVDCharVoiceMacFirst, kDVDCharVoiceMacLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_MOBY, kDVDCharVoiceMobyFirst, kDVDCharVoiceMobyLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_ZOE, kDVDCharVoiceZoeFirst, kDVDCharVoiceZoeLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_ELISE, kDVDCharVoiceEliseFirst, kDVDCharVoiceEliseLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_PSYMON, kDVDCharVoicePsymonFirst, kDVDCharVoicePsymonLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_SEEIAH, kDVDCharVoiceSeeiahFirst, kDVDCharVoiceSeeiahLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_BRODI, kDVDCharVoiceBrodiFirst, kDVDCharVoiceBrodiLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_MARISOL, kDVDCharVoiceMarisolFirst, kDVDCharVoiceMarisolLast);
     }
     tARGB colour(1.0f, 0.0f, 0.0f, 0.0f);
     t4Vector position(90.0f, 130.0f, 0.0f, 0.0f);
@@ -663,9 +645,11 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
         widget = static_cast<cFE3DWidget*>(widget->Next);
     }
 }
+#undef PICK_TEXTS_FOR_RIDER
 #endif
 
-tFE3DStateDVDText kDVDSongs[21] = {
+#define NUM_DVD_SONGS 21
+tFE3DStateDVDText kDVDSongs[NUM_DVD_SONGS] = {
     { "Bass Invaders", "John Morgan", "6:35" },
     { "It's Tricky", "Run DMC", "4:32" },
     { "Adam's Revenge", "John Morgan", "6:21" },
@@ -692,7 +676,6 @@ tFE3DStateDVDText kDVDSongs[21] = {
 INCLUDE_ASM("fe/fe3dstates_title", createJukebox__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 // Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
-// That y, x and scale are declared first and set afterwards rests on the match alone: no plain order matches (99.6-99.9%).
 void cFE3DStateDVDContent::createJukebox()
 {
     tARGB colour0(1.0f, 0.0f, 0.0f, 0.0f);
@@ -707,9 +690,9 @@ void cFE3DStateDVDContent::createJukebox()
     right->Spacing = spacing;
     columns->addEntry(left);
     columns->addEntry(right);
-    for (int i = 0; i < 21; i++) {
+    for (int i = 0; i < NUM_DVD_SONGS; i++) {
         cFE3DWSingleLineText* item;
-        if (i < 11) {
+        if (i < NUM_DVD_SONGS / 2 + 1) { // the left column has one more
             item = new ("f3dtxtTRACK", 0)
                 cFE3DWSingleLineText(this, left, cAppMan::TheAppMan->MenuFont);
             item->setTween(kTween_Offset, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 30, kTweenRepeat_Once);
@@ -763,6 +746,7 @@ void cFE3DStateDVDContent::createJukebox()
     columns->format();
     Jukebox = columns;
     addWidgetToEnd(columns);
+    // Declared before they are set: no other order matches.
     float y;
     float x;
     float scale;
@@ -831,14 +815,7 @@ void cFE3DStateDVDContent::createRiderList()
             item->setAsciiString(kDVDRiderNames[ids[i]]);
             item->setShadow(0);
             item->setTextScale(kDVDRiderTextScale);
-            item->setFocusedColour(colour0);
-            item->setUnfocusedColour(colour1);
-            item->setDisabledFocusedColour(colour2);
-            item->setDisabledColour(colour3);
-            item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, kTweenRepeat_Once);
-            item->setActive(0);
-            item->setEnabled(1);
-            list->addEntry(item);
+            ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 30);
         }
     }
     list->Orientation = kMenu_Vertical;
@@ -884,14 +861,7 @@ void cFE3DStateDVDContent::createDemoList()
         item->setUnicodeStringByID(texts[i]);
         item->setShadow(0);
         item->setTextScale(kDVDDemoTextScale);
-        item->setFocusedColour(colour0);
-        item->setUnfocusedColour(colour1);
-        item->setDisabledFocusedColour(colour2);
-        item->setDisabledColour(colour3);
-        item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, kTweenRepeat_Once);
-        item->setActive(0);
-        item->setEnabled(1);
-        list->addEntry(item);
+        ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 30);
     }
     list->Orientation = kMenu_Vertical;
     list->Style = kListStyle_Plain;
@@ -905,6 +875,7 @@ void cFE3DStateDVDContent::createDemoList()
     DemoList = list;
     addWidgetToEnd(list);
 }
+#undef ADD_SLIDING_LINE
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", onUpdate__20cFE3DStateDVDContent);
@@ -931,7 +902,7 @@ void cFE3DStateDVDContent::onUpdate()
                     if (Menu->Selected->ID == kDVDEntry_Voices) {
                         Step = kDVDStep_ShowRiders;
                         MovingEntry = static_cast<cFE3DWidget*>(RiderList->List.getByIndex(0));
-                        loadDVDPictures(cAppMan::TheAppMan->Pictures, 3, 1);
+                        loadDVDPictures(cAppMan::TheAppMan->Pictures, kPictureFile_DVDRiders, 1);
                         sayDVDVoicesLine(&cAppMan::TheAppMan->FE3D->Stage);
                     } else if (Menu->Selected->ID == kDVDEntry_Jukebox) {
                         Step = kDVDStep_ShowJukebox;
@@ -1045,7 +1016,7 @@ void cFE3DStateDVDContent::onUpdate()
         }
     } else if (FocusedWidget == Jukebox) {
         if (cAppMan::TheAppMan->FE3D->Sound->isJukeboxSongDone()) {
-            int id = (PlayingSong + 1) % 21;
+            int id = (PlayingSong + 1) % NUM_DVD_SONGS;
             cFE3DMenu* left = static_cast<cFE3DMenu*>(Jukebox->List.getByIndex(0));
             cFE3DMenu* right = static_cast<cFE3DMenu*>(Jukebox->List.getByIndex(1));
             cFE3DWidget* entry = static_cast<cFE3DWidget*>(left->List.getByID(id));
@@ -1127,7 +1098,7 @@ void cFE3DStateDVDContent::onGainFocus(cFE3DState* other)
 {
     if (other->getStateType() != kScreen_Video) {
         enterDVDContent(&cAppMan::TheAppMan->FE3D->Stage);
-        loadDVDPictures(cAppMan::TheAppMan->Pictures, 2, 1);
+        loadDVDPictures(cAppMan::TheAppMan->Pictures, kPictureFile_DVDMain, 1);
     }
     cFE3DState::onGainFocus(other);
 }
@@ -1208,52 +1179,29 @@ void cFE3DStateDVDContent::hideTitle()
 
 INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
+// Descriptive name: a case of a switch over a list's entries: says the entry's line and chooses the picture to show next.
+#define PRESENT_ENTRY(entry, line, nextPicture, picture) \
+    case entry:                                          \
+        cAppMan::TheAppMan->FE3D->Sound->sayLine(line);  \
+        nextPicture = picture;                           \
+        break
+
 void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::onSelectionChange(previous, next);
     if (FocusedWidget == RiderList) {
         NextRiderPicture = -5;
         switch (next->ID) {
-        case RIDER_EDDIE:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceEddie);
-            NextRiderPicture = kFEPicture_DVDEddie;
-            break;
-        case RIDER_LUTHER:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceLuther);
-            NextRiderPicture = kFEPicture_DVDLuther;
-            break;
-        case RIDER_MAC:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMac);
-            NextRiderPicture = kFEPicture_DVDMac;
-            break;
-        case RIDER_MOBY:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMoby);
-            NextRiderPicture = kFEPicture_DVDMoby;
-            break;
-        case RIDER_ZOE:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceZoe);
-            NextRiderPicture = kFEPicture_DVDZoe;
-            break;
-        case RIDER_ELISE:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceElise);
-            NextRiderPicture = kFEPicture_DVDElise;
-            break;
-        case RIDER_PSYMON:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoicePsymon);
-            NextRiderPicture = kFEPicture_DVDPsymon;
-            break;
-        case RIDER_SEEIAH:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceSeeiah);
-            NextRiderPicture = kFEPicture_DVDSeeiah;
-            break;
-        case RIDER_BRODI:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceBrodi);
-            NextRiderPicture = kFEPicture_DVDBrodi;
-            break;
-        case RIDER_MARISOL:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMarisol);
-            NextRiderPicture = kFEPicture_DVDMarisol;
-            break;
+        PRESENT_ENTRY(RIDER_EDDIE, kFELine_VoiceEddie, NextRiderPicture, kFEPicture_DVDEddie);
+        PRESENT_ENTRY(RIDER_LUTHER, kFELine_VoiceLuther, NextRiderPicture, kFEPicture_DVDLuther);
+        PRESENT_ENTRY(RIDER_MAC, kFELine_VoiceMac, NextRiderPicture, kFEPicture_DVDMac);
+        PRESENT_ENTRY(RIDER_MOBY, kFELine_VoiceMoby, NextRiderPicture, kFEPicture_DVDMoby);
+        PRESENT_ENTRY(RIDER_ZOE, kFELine_VoiceZoe, NextRiderPicture, kFEPicture_DVDZoe);
+        PRESENT_ENTRY(RIDER_ELISE, kFELine_VoiceElise, NextRiderPicture, kFEPicture_DVDElise);
+        PRESENT_ENTRY(RIDER_PSYMON, kFELine_VoicePsymon, NextRiderPicture, kFEPicture_DVDPsymon);
+        PRESENT_ENTRY(RIDER_SEEIAH, kFELine_VoiceSeeiah, NextRiderPicture, kFEPicture_DVDSeeiah);
+        PRESENT_ENTRY(RIDER_BRODI, kFELine_VoiceBrodi, NextRiderPicture, kFEPicture_DVDBrodi);
+        PRESENT_ENTRY(RIDER_MARISOL, kFELine_VoiceMarisol, NextRiderPicture, kFEPicture_DVDMarisol);
         }
         reverseTween(RiderPicture);
         RiderPicture->setActive(1);
@@ -1271,42 +1219,15 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     }
     if (FocusedWidget == Menu) {
         switch (next->ID) {
-        case kDVDEntry_Characters:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDCharacters);
-            NextMenuPicture = kFEPicture_DVDCharacters;
-            break;
-        case kDVDEntry_Jukebox:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDJukebox);
-            NextMenuPicture = kFEPicture_DVDJukebox;
-            break;
-        case kDVDEntry_SSX:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDSSX);
-            NextMenuPicture = kFEPicture_DVDSSX;
-            break;
-        case kDVDEntry_Audio:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDAudio);
-            NextMenuPicture = kFEPicture_DVDAudio;
-            break;
-        case kDVDEntry_Music:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDMusic);
-            NextMenuPicture = kFEPicture_DVDMusic;
-            break;
-        case kDVDEntry_Tricks:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDTricks);
-            NextMenuPicture = kFEPicture_DVDTricks;
-            break;
-        case kDVDEntry_Voices:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDVoices);
-            NextMenuPicture = kFEPicture_DVDVoices;
-            break;
-        case kDVDEntry_Tracks:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDTracks);
-            NextMenuPicture = kFEPicture_DVDTracks;
-            break;
-        case kDVDEntry_Demos:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDDemos);
-            NextMenuPicture = kFEPicture_DVDDemos;
-            break;
+        PRESENT_ENTRY(kDVDEntry_Characters, kFELine_DVDCharacters, NextMenuPicture, kFEPicture_DVDCharacters);
+        PRESENT_ENTRY(kDVDEntry_Jukebox, kFELine_DVDJukebox, NextMenuPicture, kFEPicture_DVDJukebox);
+        PRESENT_ENTRY(kDVDEntry_SSX, kFELine_DVDSSX, NextMenuPicture, kFEPicture_DVDSSX);
+        PRESENT_ENTRY(kDVDEntry_Audio, kFELine_DVDAudio, NextMenuPicture, kFEPicture_DVDAudio);
+        PRESENT_ENTRY(kDVDEntry_Music, kFELine_DVDMusic, NextMenuPicture, kFEPicture_DVDMusic);
+        PRESENT_ENTRY(kDVDEntry_Tricks, kFELine_DVDTricks, NextMenuPicture, kFEPicture_DVDTricks);
+        PRESENT_ENTRY(kDVDEntry_Voices, kFELine_DVDVoices, NextMenuPicture, kFEPicture_DVDVoices);
+        PRESENT_ENTRY(kDVDEntry_Tracks, kFELine_DVDTracks, NextMenuPicture, kFEPicture_DVDTracks);
+        PRESENT_ENTRY(kDVDEntry_Demos, kFELine_DVDDemos, NextMenuPicture, kFEPicture_DVDDemos);
         }
         MenuPicture->setActive(1);
         reverseTween(MenuPicture);
@@ -1330,6 +1251,7 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         Credit->format();
     }
 }
+#undef PRESENT_ENTRY
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateDVDContentP11cFE3DWidget);
@@ -1399,7 +1321,7 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
         MovingEntry->setActive(1);
         RiderPicture->TweenReversed = 1;
         RiderPicture->setActive(1);
-        loadDVDPictures(cAppMan::TheAppMan->Pictures, 2, 1);
+        loadDVDPictures(cAppMan::TheAppMan->Pictures, kPictureFile_DVDMain, 1);
     } else if (FocusedWidget == RiderExtras) {
         Step = kDVDStep_LeaveVideos;
         MovingEntry = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(FocusedWidget)->List.getByIndex(0));
@@ -2063,7 +1985,7 @@ void cFE3DStateVenueSel::enableUnlockedVenues()
     for (int i = 0; i < 10; i++) {
         int unlocked = gGameData.isCourseOpen(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i]);
         VenueEntries[i]->setEnabled(unlocked);
-        // The venue's; read before the test, as in retail. The match needs it so (97.0% without).
+        // The venue's; read before the test, as in retail.
         cFE3DMovieGeometry* movie = cAppMan::TheAppMan->FE3D->VenueMovies[i];
         signalInstance(movie, 2, unlocked ? 1.0f : 0.0f);
     }
@@ -2343,7 +2265,7 @@ void cFE3DStateUserName::onCreateScreen()
 
 INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateUserNameP10cFE3DState);
 #ifdef SKIP_ASM
-// 92.5%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateUserName::onGainFocus(cFE3DState* other)
 {
     sprintf(Name,

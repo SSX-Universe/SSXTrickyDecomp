@@ -3644,7 +3644,7 @@ void cBXAudio::PlayDVDContentTransition()
 }
 #endif
 
-void cBXAudio::func_0021C928()
+void cBXAudio::PlayTransitionBack()
 {
 }
 
