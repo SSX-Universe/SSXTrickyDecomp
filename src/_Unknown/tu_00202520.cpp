@@ -11,7 +11,6 @@
 #endif
 
 #ifdef SKIP_ASM
-t3Vector scaled(const t3Vector& vector, float scale);
 t3Vector func_00202520(const t3Vector& from, const t3Vector& to);
 void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
 void fSinCos(float angle, float* sine, float* cosine);
@@ -46,7 +45,7 @@ void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, floa
 {
     // The match needs the name (74.8% without).
     t3Vector turn = func_00202520(from, to);
-    out = from + scaled(turn, amount);
+    out = from + amount * turn;
 }
 #endif
 
@@ -210,7 +209,7 @@ static inline float getZ(const t3Vector& v)
 // Descriptive name.
 static inline t3Vector scale(const t3Vector& v, float factor)
 {
-    return scaled(v, factor);
+    return factor * v;
 }
 
 // Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the

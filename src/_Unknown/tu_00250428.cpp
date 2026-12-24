@@ -2,8 +2,9 @@
 
 #ifdef SKIP_ASM
 #include "math/eamath.h"
+#include "math/matrix.h"
 #include "math/matrix3.h"
-#include "object/railmannode.h"
+#include "math/quat.h"
 
 float fSin(float x);
 
@@ -386,15 +387,5 @@ float EA::Math::fATan(float x)
 
 INCLUDE_ASM("_Unknown/tu_00250428", _GLOBAL_$I$_8t3Matrix$Identity);
 
+// Retail's copy of multiplyQuats (math/quat.h).
 INCLUDE_ASM("_Unknown/tu_00250428", func_002512C0__FRC5tquatT0);
-#ifdef SKIP_ASM
-// The product a * b, the same code as multiplyQuats.
-tquat func_002512C0(const tquat& a, const tquat& b)
-{
-    tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
-                 a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
-                 a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
-                 a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
-    return result;
-}
-#endif

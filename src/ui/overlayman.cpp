@@ -1,29 +1,34 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#include "math/eamath.h"
 #include <stdio.h>
 #include <string.h>
-#include "ai/ai.h"
-#include "ai/player.h"
-#include "camera/camera.h"
-#include "main/lessonman.h"
-#include "main/loadmodules.h"
-#include "render/font.h"
+// In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations:
+// the application, the memory card, the overlays, the riders, the camera, the sound, the lessons and the front end.
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#include "main/memcard.h"
 #include "ui/overlayman.h"
 #include "ui/backdropoverlay.h"
 #include "ui/saveoverlay.h"
-#include "fe/fe3dwidgets.h"
 #include "ui/resultsoverlay.h"
 #include "ui/pausemenuoverlay.h"
-#include "ui/popoverlays.h"
-#include "ui/replayoverlay.h"
 #include "ui/hudoverlay.h"
+#include "ui/popoverlays.h"
+#include "ai/ai.h"
+#include "ai/player.h"
+#include "camera/camera.h"
+#include "sound/bxaudio.h"
+#include "main/lessonman.h"
+#include "main/loadmodules.h"
+#include "ui/replayoverlay.h"
+#include "fe/fe3dwidgets.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dtextentry.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "ui/overlayman_callees.h"
+#include "math/eamath.h"
 #include "render/font.h"
 #include "util/menu.h"
-#include "sound/bxaudio.h"
-#include "fe/fe3dtextentry.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
@@ -40,10 +45,16 @@ static tRGB OverlayPurple(0.5f, 0.0f, 0.5f);
 static tRGB OverlayBlue(0.0f, 0.0f, 1.0f);
 static tRGB OverlayDarkBlue(0.0f, 0.0f, 0.5f);
 
-extern float D_00338220;
-
 tARGB D_003381E8(1.0f, 0.0f, 0.0f, 1.0f);
 tARGB D_003381F8(1.0f, 1.0f, 0.0f, 0.0f);
+float gSelectedTextScale = 1.0f;
+float gSelectedTextScaleStep = 0.004f;
+float D_00338210 = 0.0f; // nothing reads it
+float D_00338214 = 0.0f;
+float kNameEntryCellWidth = 23.0f;
+float kNameEntryCellHeight = 22.0f;
+float D_00338220 = 35.0f;
+float kNameEntryTop = 316.0f;
 // Descriptive name: The x of the name entry's first column.
 static float gNameEntryLeft = D_00338220 + 131.0f; // the x of the first column
 #endif
@@ -2581,6 +2592,8 @@ INCLUDE_ASM("ui/overlayman", renderFront__17cPopFinishOverlay);
 #ifdef SKIP_ASM
 void cPopFinishOverlay::renderFront()
 {
+    // Descriptive name: the race time of each view.
+    static int times[2];
     int view = cAppMan::TheAppMan->Unknown730->CurrentView;
     if (Entries[view].Unknown04 > 0) {
         return;
@@ -2593,14 +2606,14 @@ void cPopFinishOverlay::renderFront()
             cAppMan::TheAppMan->Unknown724->SetDrawLayer(7);
         }
         Unknown08->textCentred(2.1f, 320.0f, 158.0f, appText(0xE43));
-        D_003CE368[view] = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(view)->Unknown14)->getRaceTime();
+        times[view] = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(view)->Unknown14)->getRaceTime();
         unsigned short score[24];
-        func_001A6C90(D_003CE368[view], score);
+        func_001A6C90(times[view], score);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.scaleAlpha(Entries[view].Unknown38);
         Unknown08->textRight(1.05f, 305.0f, 220.0f, score);
         D_0032B390.getRecords(2, roster->Unknown31C);
-        int difference = D_003CE368[view] - roster->Unknown32C;
+        int difference = times[view] - roster->Unknown32C;
         unsigned short text[24];
         func_001A6C90(difference, text);
         if (difference >= 0) {
@@ -5620,9 +5633,11 @@ void cPointDistributionOverlay::callbackWriteStart()
 
 INCLUDE_ASM("ui/overlayman", onShow__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
+// 91.4%, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::onShow(int arg)
 {
+    // Descriptive name: the texts of the venue lines.
+    static unsigned short texts[13][0x28];
     cBackdropOverlay::onShow(arg);
     SelectedLine = 0;
     int kind = D_0032B390.Unknown3818;
@@ -5691,7 +5706,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
         }
     }
     for (int i = 0; i < NumLines; i++) {
-        LineTexts[i] = D_003CE378[i];
+        LineTexts[i] = texts[i];
     }
     for (int i = 0; i < NumVenues; i++) {
         VenueEnabled[i] = D_0032B390.isCourseOpen(kind, Venues[i]);
@@ -6597,3 +6612,26 @@ extern const int D_00390848[3] = {
 
 INCLUDE_RODATA("ui/overlayman", D_00390858);
 
+// The file's variables without values. GCC writes these behind everything else, in the order of their first declarations
+// (ui/saveoverlay.h, ui/resultsoverlay.h, ui/hudoverlay.h, ui/popoverlays.h): retail has them behind the guard of a
+// static of renderFront__25cPointDistributionOverlay (0x00338228). Only ui/hudoverlay.cpp uses gHUDLayouts, but it lies
+// between two of this file's variables, so it's defined here.
+const unsigned short* D_00338230[4];
+const unsigned short* D_00338240[10];
+const unsigned short* D_00338268[10];
+const unsigned short* D_00338290[3];
+char gNameEntryCharacters[3][14];
+tResultsRider gResultsRiders[4];
+const unsigned short* D_003384B0[3];
+const unsigned short* D_003384C0[3];
+tResultsAlign gResultsColumnAlign[8];
+tResultsColour gResultsColumnColours[8];
+tResultsColour gResultsRowColours[16];
+float gResultsRowPositions[17];
+float gResultsColumnPositions[9];
+float D_003385BC;
+unsigned short gResultsText[8][16][64];
+unsigned short gResultsHeadings[8][64];
+unsigned short D_0033C9C0[64];
+tHUDTable gHUDLayouts[3];
+int D_0033D6B0[4];
