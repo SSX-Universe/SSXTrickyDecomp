@@ -1230,7 +1230,7 @@ INCLUDE_ASM("fe/fe3dscene", createCharacterSelect__5cFE3DP10cFE3DState);
 cFE3DState* cFE3D::createCharacterSelect(cFE3DState* caller)
 {
     cFE3DStateCharacterSelect* state = new ("f3stcharsel", 0) cFE3DStateCharacterSelect;
-    if (isBackFromRace()) {
+    if (goesToRiderSetup()) {
         state->CtrlBits = 0;
         for (int i = 0; i < 2; i++) {
             if (Inputs[i]->Player == 0) {
@@ -1259,9 +1259,9 @@ cFE3DState* cFE3D::createNumPlayers(cFE3DState* caller)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", isBackFromRace__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", goesToRiderSetup__5cFE3D);
 #ifdef SKIP_ASM
-int cFE3D::isBackFromRace()
+int cFE3D::goesToRiderSetup()
 {
     return (gGameData.NextScreen & (NEXT_INTRO | NEXT_FRONT_END)) == 0;
 }

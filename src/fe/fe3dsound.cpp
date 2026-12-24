@@ -45,7 +45,7 @@ INCLUDE_ASM("fe/fe3dsound", sayLine__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::sayLine(int line)
 {
-    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         gpBXAudio->SayFrontEndLine(line);
     }
 }

@@ -122,7 +122,7 @@ void cFE3DStateTitle::onGainFocus(cFE3DState* other)
     HelpLine->setVisible(true);
     Copyright->setVisible(true);
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         Menu->setSelectedByIndex(0);
         finishClosing();
     }
@@ -1498,7 +1498,7 @@ void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
 {
     enterModeSelect(&cAppMan::TheAppMan->FE3D->Stage);
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         switch (gGameData.Roster.Mode) {
         case kGameModePracticeFreeride:
         case kGameModeLesson:
@@ -1663,7 +1663,7 @@ void cFE3DStateNumPlayers::onGainFocus(cFE3DState* other)
     cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     cFE3DState::onGainFocus(other);
     ForwardFade = kFade_InAndOut;
-    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         if (gGameData.countPlayers() == 1) {
             Menu->setSelectedByIndex(0);
         } else {
@@ -2349,7 +2349,7 @@ void cFE3DStateUserName::onGainFocus(cFE3DState* other)
     NameText->setPosition((640.0f - size.Vector.X) * 0.5f, NameText->Position.Vector.Y, 0.0f, 1.0f);
     ReplaceName = 1;
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         finishClosing();
     }
 }

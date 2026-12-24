@@ -150,8 +150,8 @@ public:
     void startRace();
     // Descriptive name: Returns how many of the two pads are connected.
     int getNumPads();
-    // Descriptive name: whether the front end was opened again after a race. It then goes back to the screens of that race.
-    int isBackFromRace();
+    // Descriptive name: whether the front end opens at the rider setup, for the next event, instead of at the title.
+    int goesToRiderSetup();
     // Descriptive name: Returns the character at a place in the selection screen.
     int getCharacterAt(char place);
     // Descriptive name: Returns the place of a character in the selection screen.

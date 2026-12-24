@@ -215,7 +215,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int selected;
-    if (scene->isBackFromRace()) {
+    if (scene->goesToRiderSetup()) {
         selected = scene->findCharacterPlace(gGameData.getRiderId(*gGameData.getSlotIdPointer(player)));
     } else {
         selected = (scene->PlayerChoices + player)->Shown;
@@ -225,7 +225,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     showStats(Menu->Selected);
     cFE3DCameraCombined* camera = scene->Camera;
     cListNode* entry = Menu->Selected;
-    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         camera->showChosenCharacter(entry->ID);
     } else {
         camera->showCharacter(entry->ID);
@@ -237,18 +237,18 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
         getChosenCharacter(scene, player);
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
-        if (cAppMan::TheAppMan->FE3D->isBackFromRace() && i == selected) {
+        if (cAppMan::TheAppMan->FE3D->goesToRiderSetup() && i == selected) {
             scene->Characters[i]->setAnim(kCharacterAnim_Transition);
         } else {
             scene->Characters[i]->setAnim(kCharacterAnim_Init);
         }
     }
     scene->Sound->enableScriptEvents(1);
-    if (!cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (!cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         enterCharacterSelect(&scene->Stage);
     }
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         finishClosing();
     }
 }
