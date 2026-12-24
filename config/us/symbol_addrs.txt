@@ -5225,6 +5225,7 @@ raiseStat__15tAIUnknownTableii = 0x00164398; //type:func descriptive
 lowerStat__15tAIUnknownTableii = 0x001644E8; //type:func descriptive
 _vt$16cBoarderSequence = 0x00379020;
 _vt$12CamAnimation = 0x0037EE70; //type:func
+_vt$14cOfflineObject = 0x0037F350;
 __tf13cBoarderState = 0x00123278; // type:func
 __tf13cBoolMenuItem = 0x0018E6C8; // type:func
 _$_13cBoolMenuItem = 0x0018E718; //type:func
