@@ -664,6 +664,8 @@ segments:
       - [0x249698, data] # the linker's startup and exit lists
       - [0x2498fc, .data, lib/spch/spchevnt]
       - [0x249904, data]
+      - [0x249910, .data, lib/spch/spchpick]
+      - [0x249dc0, data]
       - [0x249dd0, .data, lib/spch/spchinit]
       - [0x249df8, data]
       - [0x24a528, .data, lib/spch/spchrand]
