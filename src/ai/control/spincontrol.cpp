@@ -143,9 +143,9 @@ void cSpinControl::gainFocus(int previous)
     AirAdjTargetFB = 0.0f;
     AirAdjTargetLR = 0.0f;
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_SpinChange) {
-        cSpinControlState::Unknown08 = 0;
+        SpinStep = kSpinStep_Start;
     } else {
-        cSpinControlState::Unknown08 = 2;
+        SpinStep = kSpinStep_Settle;
     }
     getAirTurn(cSpinControlState::Unknown40, cSpinControlState::Unknown34);
     if (!RailslideMode || Up.Vector.Z > 0.0f) {
@@ -213,10 +213,10 @@ void cSpinControl::update(const tControlCmd& cmd)
         spin = cmd.SpinCmd.getUnknown16();
         flip = cmd.SpinCmd.getUnknown18();
     }
-    if ((spin == 0.0f && flip == 0.0f) || cSpinControlState::Unknown08 == 2) {
-        if (cSpinControlState::Unknown08 != 2) {
+    if ((spin == 0.0f && flip == 0.0f) || SpinStep == kSpinStep_Settle) {
+        if (SpinStep != kSpinStep_Settle) {
             func_00102800();
-            cSpinControlState::Unknown08 = 2;
+            SpinStep = kSpinStep_Settle;
             Unknown5C = 0;
             Unknown1F0.clear();
             if (Unknown14 < 0.0f) {
@@ -314,16 +314,16 @@ void cSpinControl::update(const tControlCmd& cmd)
     cSpinControlState::Unknown770 = bracket(cSpinControlState::Unknown24, cSpinControlState::Unknown770,
                                             cSpinControlState::Unknown20);
 
-    switch (cSpinControlState::Unknown08) {
-    case 0:
+    switch (SpinStep) {
+    case kSpinStep_Start:
         if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0) ||
             RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_SpinCycle) {
-            cSpinControlState::Unknown08 = 1;
+            SpinStep = kSpinStep_Cycle;
         } else {
             func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
         }
         break;
-    case 2: {
+    case kSpinStep_Settle: {
         if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0)) {
             Unknown5C = 0;
             Unknown1F0.RateSlide(0.0f, 3.3333333f);
@@ -427,7 +427,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         }
         break;
     }
-    case 1:
+    case kSpinStep_Cycle:
         if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0)) {
             Unknown1F0.RateSlide(0.0f, 3.3333333f);
             AirAdjTargetLR = 0.0f;

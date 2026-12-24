@@ -1798,24 +1798,24 @@ void cPS2GraphicsMan::PurgeTextures()
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockType);
 #ifdef SKIP_ASM
-// Makes a texture from a shape: 4 bit shapes take their palette from the image that follows them.
+// Makes a texture from a shape: 8 bit shapes take their palette from the image that follows them.
 int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType)
 {
-    int texelFormat = 0;
-    int clutFormat = 0;
+    int texelFormat = GM_TEXEL_ARGB8888;
+    int clutFormat = GM_CLUT_NONE;
     const char* clut = 0;
     switch (shape->type) {
-    case 2: {
-        texelFormat = 4;
+    case SHAPETYPE_8BIT: {
+        texelFormat = GM_TEXEL_INDEX8;
         clut = reinterpret_cast<const char*>(nextShape(shape) + 1);
-        clutFormat = 1;
+        clutFormat = GM_CLUT_ARGB8888;
         break;
     }
-    case 3:
-        texelFormat = 2;
+    case SHAPETYPE_16BIT:
+        texelFormat = GM_TEXEL_ARGB1555;
         break;
-    case 5:
-        texelFormat = 0;
+    case SHAPETYPE_32BIT:
+        texelFormat = GM_TEXEL_ARGB8888;
         break;
     }
     return AddTexture(reinterpret_cast<const char*>(shape + 1), name, shape->width, shape->height,

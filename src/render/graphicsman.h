@@ -47,6 +47,19 @@ enum GMDisplayFormat {
     GM_ANIMORPHIC = 2,
 };
 
+// The format of a texture's pixels (SSX 3's names). SSX 3 has more of them, and there INDEX8 is 9.
+enum eGMTexelFormat {
+    GM_TEXEL_ARGB8888 = 0,
+    GM_TEXEL_ARGB1555 = 2,
+    GM_TEXEL_INDEX8 = 4, // 8 bit with a palette
+};
+
+// The format of a palette's colours (SSX 3's names).
+enum eGMClutFormat {
+    GM_CLUT_NONE = 0,
+    GM_CLUT_ARGB8888 = 1,
+};
+
 // How a texture added to the graphics manager is held.
 enum eGMTexLockType {
     GM_TEXTYPE_DYNAMIC = 0,

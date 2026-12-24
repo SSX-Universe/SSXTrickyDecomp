@@ -121,11 +121,11 @@ void cWipeOutMotion::resolve()
     }
     bool grounded = findGround();
     HitType = info.HitType;
-    if (info.HitType != tUnknown2E0_3) {
+    if (info.HitType != kHITTYPE_NONE) {
         if (!grounded || info.Inorm.Vector.Z > GroundNormal.Vector.Z) {
             GroundNormal = info.Inorm;
         }
-        if (info.HitType == tUnknown2E0_0 || info.HitType == tUnknown2E0_2) {
+        if (info.HitType == kHITTYPE_TERRAIN || info.HitType == kHITTYPE_ANIMATED) {
             SurfaceType = info.Stype;
         } else {
             SurfaceType = 10;
@@ -174,7 +174,7 @@ void cWipeOutMotion::resolve()
         } else if (!grounded) {
             Unknown10 = 0.0f;
         } else {
-            HitType = tUnknown2E0_0;
+            HitType = kHITTYPE_TERRAIN;
             Unknown10 += time;
         }
         Unknown08 += time;
@@ -316,7 +316,7 @@ extern int kLyingSphereMask; // the spheres to test while he lies
 void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
 {
     Unknown470.setSphMask(kLyingSphereMask);
-    result->HitType = tUnknown2E0_3;
+    result->HitType = kHITTYPE_NONE;
     tIntersectInfo info;
     cWorldBoarder world(&Unknown470, false);
     float depth = terrainIntersect(&gCourseData, &world, &info, 0);
@@ -645,7 +645,7 @@ bool cWipeOutMotion::findGround()
         GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
         SlipDir = !(Up - Up * GroundNormal * GroundNormal);
         Unknown2B0 = Up;
-        HitType = tUnknown2E0_3;
+        HitType = kHITTYPE_NONE;
         return false;
     } else {
         SurfaceType = info.Stype;

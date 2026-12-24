@@ -14,10 +14,13 @@ struct tBoarderRenderVector;
 struct tInstanceRecord;
 struct tIntHint;
 
-// Kinds of what was hit: of the terrain or an instance with a surface type (0), an instance without one (1),
-// an animated mesh (2), nothing (3).
-// Descriptive name: What a line hit.
-enum eHitType { tUnknown2E0_0, tUnknown2E0_1, tUnknown2E0_2, tUnknown2E0_3 };
+// What a line hit. The names are SSX 3's, but for ANIMATED, which is descriptive (SSX 3 has no such value).
+enum eHitType {
+    kHITTYPE_TERRAIN = 0, // the terrain, or an instance with a surface type
+    kHITTYPE_MODEL = 1, // an instance without a surface type
+    kHITTYPE_ANIMATED = 2, // an animated mesh with a surface type
+    kHITTYPE_NONE = 3
+};
 
 // What an intersection hit (SSX 3 name; Tricky's is smaller). Size 0x40.
 struct tIntersectInfo {
