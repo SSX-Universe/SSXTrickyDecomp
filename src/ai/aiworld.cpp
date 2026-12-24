@@ -92,16 +92,17 @@ void cAIWorld::update()
 {
     gCourseData.FwdDiffCache.ageHits();
     int i;
-    for (i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
-        cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->updateGridCell();
+    for (i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
+        cAppMan::TheAppMan->Game->AI->Boarders[i]->updateGridCell();
     }
-    int count = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88;
+    int count = cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated;
     int useCamera = 0;
     for (i = 0; i < count; i++) {
-        if (cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown42C != cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown16C) {
+        if (cAppMan::TheAppMan->Game->AI->Boarders[i]->PrevGridCell !=
+            cAppMan::TheAppMan->Game->AI->Boarders[i]->GridCell) {
             break;
         }
-        if (cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState < 2) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState < 2) {
             useCamera = 1;
             break;
         }
@@ -109,10 +110,10 @@ void cAIWorld::update()
     if (i < count) {
         ageEntries();
         for (i = 0; i < count; i++) {
-            requestCellsAround(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Position);
+            requestCellsAround(cAppMan::TheAppMan->Game->AI->Boarders[i]->Position);
         }
         if (useCamera) {
-            requestCellsAround(t4Vector(cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getSharedShot()->Unknown00,
+            requestCellsAround(t4Vector(cAppMan::TheAppMan->Game->Views[0].Camera->getSharedShot()->Position,
                 1.0f));
         }
         func_001162F8();
@@ -125,11 +126,11 @@ INCLUDE_ASM("ai/aiworld", resetObjects__FP8cAIWorld);
 void resetObjects(cAIWorld* world)
 {
     int i = 0;
-    if (i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88) {
+    if (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
         do {
-            cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown42C = -1;
+            cAppMan::TheAppMan->Game->AI->Boarders[i]->PrevGridCell = -1;
             i++;
-        } while (i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88);
+        } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
     }
     int count = gCourseData.Resolver.RefMan.Header->Count;
     for (int j = 0; j < count; j++) {

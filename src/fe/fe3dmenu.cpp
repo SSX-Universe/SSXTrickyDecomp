@@ -26,7 +26,7 @@ public:
     virtual void* onListNode(cListNode* pNode)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
-        if (widget->Unknown14) {
+        if (widget->Visible) {
             t4Vector position = Unknown10;
             t4Vector size;
             widget->unknownSlot37(&size);
@@ -70,29 +70,29 @@ INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
 #ifdef SKIP_ASM
 cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)
     : cFE3DWidget(state, parent),
-      Unknown13C(0),
-      Unknown140(0),
+      FlipInput(0),
+      Selected(0),
       Unknown144(0),
-      Unknown148(0),
-      Unknown14C(0),
-      Unknown150(unknown150),
-      Unknown154(unknown154),
-      Unknown158(unknown158),
-      Unknown15C(0.0f),
+      PreviousArrow(0),
+      NextArrow(0),
+      Orientation(unknown150),
+      Alignment(unknown154),
+      Wrap(unknown158),
+      Spacing(0.0f),
       Unknown160(1),
       Unknown170(0.0f, 0.0f, 0.0f, 1.0f),
       Unknown180(0)
 {
     for (int i = 0; i < 7; i++) {
-        Unknown110[i] = -1;
+        Sounds[i] = -1;
     }
-    Unknown110[0] = 7;
-    Unknown110[1] = 4;
-    Unknown110[2] = 5;
-    Unknown110[3] = 6;
-    Unknown110[4] = 5;
-    Unknown110[5] = 5;
-    Unknown110[6] = 7;
+    Sounds[0] = 7;
+    Sounds[1] = 4;
+    Sounds[2] = 5;
+    Sounds[3] = 6;
+    Sounds[4] = 5;
+    Sounds[5] = 5;
+    Sounds[6] = 7;
 }
 #endif
 
@@ -108,15 +108,15 @@ INCLUDE_ASM("fe/fe3dmenu", format__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::format()
 {
-    if (Unknown140 == 0 || Unknown140->Unknown0A4 || Unknown140->Unknown14 == 0) {
+    if (Selected == 0 || Selected->Static || Selected->Visible == 0) {
         cFE3DWidget* first = static_cast<cFE3DWidget*>(List.first());
-        if (first->Unknown0A4 || first->Unknown14 == 0) {
+        if (first->Static || first->Visible == 0) {
             first = static_cast<cFE3DWidget*>(getNext(first));
         }
-        Unknown140 = first;
+        Selected = first;
     }
-    if (Unknown0A0) {
-        Unknown140->setFocus(1);
+    if (Focused) {
+        Selected->setFocus(1);
     }
     if (Unknown180) {
         cListFE3DFormatOp op;
@@ -141,7 +141,7 @@ void cFE3DMenu::format()
         cListFE3DFormatOp op;
         List.traverseFlat(&op);
     }
-    cListFE3DWMenuFormatOp op(Unknown80, Unknown150, Unknown154, Unknown15C, Unknown170);
+    cListFE3DWMenuFormatOp op(Position, Orientation, Alignment, Spacing, Unknown170);
     List.traverseFlat(&op);
     placeArrows();
 }
@@ -151,73 +151,73 @@ INCLUDE_ASM("fe/fe3dmenu", placeArrows__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::placeArrows()
 {
-    if (Unknown148 == 0 && Unknown14C == 0) {
+    if (PreviousArrow == 0 && NextArrow == 0) {
         return;
     }
     t4Vector min;
     t4Vector max;
-    Unknown140->getExtent(&min, &max);
+    Selected->getExtent(&min, &max);
     float middle = (min.Vector.Y + max.Vector.Y) * 0.5f;
     float left = min.Vector.X;
-    if (Unknown150 == 0) {
-        if (Unknown148) {
-            if (Unknown158 == 0 && getSelected() == getPrev(getSelected())) {
-                Unknown148->setVisible(0);
+    if (Orientation == 0) {
+        if (PreviousArrow) {
+            if (Wrap == 0 && getSelected() == getPrev(getSelected())) {
+                PreviousArrow->setVisible(0);
             } else {
-                Unknown148->setVisible(1);
+                PreviousArrow->setVisible(1);
                 if (Unknown144 == 0) {
                     t4Vector size;
-                    static_cast<cFE3DWidget*>(Unknown148)->unknownSlot37(&size);
-                    t4Vector position = Unknown80;
+                    static_cast<cFE3DWidget*>(PreviousArrow)->unknownSlot37(&size);
+                    t4Vector position = Position;
                     position.Vector.X = min.Vector.X - size.Vector.X - 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                    Unknown148->setPosition(position);
+                    PreviousArrow->setPosition(position);
                 }
             }
         }
-        if (Unknown14C) {
-            if (Unknown158 == 0 && getSelected() == getNext(getSelected())) {
-                Unknown14C->setVisible(0);
+        if (NextArrow) {
+            if (Wrap == 0 && getSelected() == getNext(getSelected())) {
+                NextArrow->setVisible(0);
             } else {
-                Unknown14C->setVisible(1);
+                NextArrow->setVisible(1);
                 if (Unknown144 == 0) {
                     t4Vector size;
-                    static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot37(&size);
-                    t4Vector position = Unknown80;
+                    static_cast<cFE3DWidget*>(NextArrow)->unknownSlot37(&size);
+                    t4Vector position = Position;
                     position.Vector.X = max.Vector.X + 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                    Unknown14C->setPosition(position);
+                    NextArrow->setPosition(position);
                 }
             }
         }
     } else {
         float x = left;
-        if (Unknown148) {
-            if (Unknown158 == 0 && getSelected() == getPrev(getSelected())) {
-                Unknown148->setVisible(0);
+        if (PreviousArrow) {
+            if (Wrap == 0 && getSelected() == getPrev(getSelected())) {
+                PreviousArrow->setVisible(0);
             } else {
-                Unknown148->setVisible(1);
+                PreviousArrow->setVisible(1);
                 t4Vector size;
-                static_cast<cFE3DWidget*>(Unknown148)->unknownSlot37(&size);
+                static_cast<cFE3DWidget*>(PreviousArrow)->unknownSlot37(&size);
                 x = left - size.Vector.X;
-                t4Vector position = Unknown80;
+                t4Vector position = Position;
                 position.Vector.X = x - 5.0f;
                 position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                Unknown148->setPosition(position);
+                PreviousArrow->setPosition(position);
             }
         }
-        if (Unknown14C) {
-            if (Unknown158 == 0 && getSelected() == getNext(getSelected())) {
-                Unknown14C->setVisible(0);
+        if (NextArrow) {
+            if (Wrap == 0 && getSelected() == getNext(getSelected())) {
+                NextArrow->setVisible(0);
             } else {
-                Unknown14C->setVisible(1);
+                NextArrow->setVisible(1);
                 t4Vector size;
-                static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot37(&size);
+                static_cast<cFE3DWidget*>(NextArrow)->unknownSlot37(&size);
                 x -= size.Vector.X;
-                t4Vector position = Unknown80;
+                t4Vector position = Position;
                 position.Vector.X = x - 5.0f;
                 position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                Unknown14C->setPosition(position);
+                NextArrow->setPosition(position);
             }
         }
     }
@@ -228,16 +228,16 @@ INCLUDE_ASM("fe/fe3dmenu", placeBefore__9cFE3DMenuP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
 void cFE3DMenu::placeBefore(cFE3DWidget* entry, cFE3DWidget* other)
 {
-    t4Vector position = entry->Unknown80;
+    t4Vector position = entry->Position;
     t4Vector otherSize;
     other->unknownSlot37(&otherSize);
     t4Vector size;
     entry->unknownSlot37(&size);
-    if (Unknown150 == 0) {
+    if (Orientation == 0) {
         if (Unknown170.Vector.X != 0.0f) {
-            position.Vector.X -= Unknown170.Vector.X + (otherSize.Vector.X - size.Vector.X) * 0.5f + Unknown15C;
+            position.Vector.X -= Unknown170.Vector.X + (otherSize.Vector.X - size.Vector.X) * 0.5f + Spacing;
         } else {
-            position.Vector.X -= size.Vector.X + Unknown15C;
+            position.Vector.X -= size.Vector.X + Spacing;
         }
         if (Unknown170.Vector.Y != 0.0f) {
             position.Vector.Y += (size.Vector.Y - otherSize.Vector.Y) * 0.5f;
@@ -247,9 +247,9 @@ void cFE3DMenu::placeBefore(cFE3DWidget* entry, cFE3DWidget* other)
             position.Vector.X += (size.Vector.X - otherSize.Vector.X) * 0.5f;
         }
         if (Unknown170.Vector.Y != 0.0f) {
-            position.Vector.Y -= Unknown170.Vector.Y + (otherSize.Vector.Y - size.Vector.Y) * 0.5f + Unknown15C;
+            position.Vector.Y -= Unknown170.Vector.Y + (otherSize.Vector.Y - size.Vector.Y) * 0.5f + Spacing;
         } else {
-            position.Vector.Y -= size.Vector.Y + Unknown15C;
+            position.Vector.Y -= size.Vector.Y + Spacing;
         }
     }
     other->setPosition(position);
@@ -260,16 +260,16 @@ INCLUDE_ASM("fe/fe3dmenu", placeAfter__9cFE3DMenuP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
 void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
 {
-    t4Vector position = entry->Unknown80;
+    t4Vector position = entry->Position;
     t4Vector otherSize;
     other->unknownSlot37(&otherSize);
     t4Vector size;
     entry->unknownSlot37(&size);
-    if (Unknown150 == 0) {
+    if (Orientation == 0) {
         if (Unknown170.Vector.X != 0.0f) {
-            position.Vector.X += Unknown170.Vector.X + (size.Vector.X - otherSize.Vector.X) * 0.5f + Unknown15C;
+            position.Vector.X += Unknown170.Vector.X + (size.Vector.X - otherSize.Vector.X) * 0.5f + Spacing;
         } else {
-            position.Vector.X += size.Vector.X + Unknown15C;
+            position.Vector.X += size.Vector.X + Spacing;
         }
         if (Unknown170.Vector.Y != 0.0f) {
             position.Vector.Y += (size.Vector.Y - otherSize.Vector.Y) * 0.5f;
@@ -279,9 +279,9 @@ void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
             position.Vector.X += (size.Vector.X - otherSize.Vector.X) * 0.5f;
         }
         if (Unknown170.Vector.Y != 0.0f) {
-            position.Vector.Y += Unknown170.Vector.Y + (size.Vector.Y - otherSize.Vector.Y) * 0.5f + Unknown15C;
+            position.Vector.Y += Unknown170.Vector.Y + (size.Vector.Y - otherSize.Vector.Y) * 0.5f + Spacing;
         } else {
-            position.Vector.Y += size.Vector.Y + Unknown15C;
+            position.Vector.Y += size.Vector.Y + Spacing;
         }
     }
     other->setPosition(position);
@@ -295,16 +295,16 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (message->Unknown00 == 0) {
         return 0;
     }
-    if (Unknown10 && Unknown0EC) {
-        Unknown0EC->skipTransition();
-        if (!Unknown0EC->isOpen()) {
+    if (Active && State) {
+        State->skipTransition();
+        if (!State->isOpen()) {
             return 0;
         }
     }
-    if (Unknown0A4) {
+    if (Static) {
         return 0;
     }
-    if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0 && Unknown140->onInput(message)) {
+    if (Selected->Enabled && Selected->Static == 0 && Selected->onInput(message)) {
         return 1;
     }
     if ((isLeftKey(&message->Unknown00) && isHorizontal()) || (isUpKey(&message->Unknown00) && isVertical())) {
@@ -316,57 +316,57 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         return 1;
     }
     if (isSelectKey(message)) {
-        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
+        cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->playSound(Unknown110[2]);
+            if (Selected->Enabled && Selected->Static == 0) {
+                scene->Sound->playSound(Sounds[2]);
             } else {
-                scene->UnknownA4->playSound(Unknown110[0]);
+                scene->Sound->playSound(Sounds[0]);
             }
         }
-        if (Unknown0EC && Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-            Unknown0EC->onSelect(Unknown140);
+        if (State && Selected->Enabled && Selected->Static == 0) {
+            State->onSelect(Selected);
         }
         return 1;
     }
     if (isBackKey(message)) {
-        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
+        cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Unknown0EC == 0) {
+            if (State == 0) {
                 return 1;
             }
-            if (Unknown0EC->Unknown1C) {
-                scene->UnknownA4->playSound(Unknown110[3]);
+            if (State->BackAllowed) {
+                scene->Sound->playSound(Sounds[3]);
             }
         }
-        if (Unknown0EC) {
-            Unknown0EC->onBack(Unknown140);
+        if (State) {
+            State->onBack(Selected);
         }
         return 1;
     }
     if (isKeyC(&message->Unknown00)) {
-        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
+        cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->playSound(Unknown110[4]);
+            if (Selected->Enabled && Selected->Static == 0) {
+                scene->Sound->playSound(Sounds[4]);
             } else {
-                scene->UnknownA4->playSound(Unknown110[6]);
+                scene->Sound->playSound(Sounds[6]);
             }
         }
-        if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
-            Unknown0EC->onKeyC(Unknown140);
+        if (State && Selected->Static == 0) {
+            State->onKeyC(Selected);
         }
     } else if (isKeyA(message)) {
-        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
+        cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
-            if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->playSound(Unknown110[5]);
+            if (Selected->Enabled && Selected->Static == 0) {
+                scene->Sound->playSound(Sounds[5]);
             } else {
-                scene->UnknownA4->playSound(Unknown110[0]);
+                scene->Sound->playSound(Sounds[0]);
             }
         }
-        if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
-            Unknown0EC->onKeyA(Unknown140);
+        if (State && Selected->Static == 0) {
+            State->onKeyA(Selected);
         }
     }
     return 0;
@@ -378,10 +378,10 @@ INCLUDE_ASM("fe/fe3dmenu", getNext__9cFE3DMenuP9cListNode);
 cListNode* cFE3DMenu::getNext(cListNode* pNode)
 {
     cListNode* node = pNode->Next;
-    while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Unknown14 == 0 ||
-           static_cast<cFE3DWidget*>(node)->Unknown0A4 != 0) {
+    while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Visible == 0 ||
+           static_cast<cFE3DWidget*>(node)->Static != 0) {
         if (node->isSentinel()) {
-            if (Unknown158 == 0) {
+            if (Wrap == 0) {
                 return pNode;
             }
             node = List.first();
@@ -398,10 +398,10 @@ INCLUDE_ASM("fe/fe3dmenu", getPrev__9cFE3DMenuP9cListNode);
 cListNode* cFE3DMenu::getPrev(cListNode* pNode)
 {
     cListNode* node = pNode->Prev;
-    while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Unknown14 == 0 ||
-           static_cast<cFE3DWidget*>(node)->Unknown0A4 != 0) {
+    while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Visible == 0 ||
+           static_cast<cFE3DWidget*>(node)->Static != 0) {
         if (node->isSentinel()) {
-            if (Unknown158 == 0) {
+            if (Wrap == 0) {
                 return pNode;
             }
             node = List.last();
@@ -418,32 +418,32 @@ INCLUDE_ASM("fe/fe3dmenu", selectNext__9cFE3DMenu);
 void cFE3DMenu::selectNext()
 {
     cListNode* node;
-    if (Unknown13C) {
-        node = getPrev(Unknown140);
+    if (FlipInput) {
+        node = getPrev(Selected);
     } else {
-        node = getNext(Unknown140);
+        node = getNext(Selected);
     }
-    if (node == Unknown140) {
-        if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[0]);
+    if (node == Selected) {
+        if (cAppMan::TheAppMan->FE3D) {
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
         }
         return;
     }
-    if (cAppMan::TheAppMan->Unknown734) {
-        cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[1]);
+    if (cAppMan::TheAppMan->FE3D) {
+        cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
     }
-    Unknown140->setFocus(0);
-    if (Unknown0EC) {
-        Unknown0EC->onSelectionChange(Unknown140, static_cast<cFE3DWidget*>(node));
+    Selected->setFocus(0);
+    if (State) {
+        State->onSelectionChange(Selected, static_cast<cFE3DWidget*>(node));
     }
-    cFE3DThing* thing = Unknown14C;
-    Unknown140 = static_cast<cFE3DWidget*>(node);
+    cFE3DThing* thing = NextArrow;
+    Selected = static_cast<cFE3DWidget*>(node);
     if (thing) {
         thing->resetActivity();
         thing->setActive(1);
     }
     placeArrows();
-    Unknown140->setFocus(1);
+    Selected->setFocus(1);
 }
 #endif
 
@@ -452,32 +452,32 @@ INCLUDE_ASM("fe/fe3dmenu", selectPrevious__9cFE3DMenu);
 void cFE3DMenu::selectPrevious()
 {
     cListNode* node;
-    if (Unknown13C) {
-        node = getNext(Unknown140);
+    if (FlipInput) {
+        node = getNext(Selected);
     } else {
-        node = getPrev(Unknown140);
+        node = getPrev(Selected);
     }
-    if (node == Unknown140) {
-        if (cAppMan::TheAppMan->Unknown734) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[0]);
+    if (node == Selected) {
+        if (cAppMan::TheAppMan->FE3D) {
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
         }
         return;
     }
-    if (cAppMan::TheAppMan->Unknown734) {
-        cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(Unknown110[1]);
+    if (cAppMan::TheAppMan->FE3D) {
+        cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
     }
-    Unknown140->setFocus(0);
-    if (Unknown0EC) {
-        Unknown0EC->onSelectionChange(Unknown140, static_cast<cFE3DWidget*>(node));
+    Selected->setFocus(0);
+    if (State) {
+        State->onSelectionChange(Selected, static_cast<cFE3DWidget*>(node));
     }
-    cFE3DThing* thing = Unknown148;
-    Unknown140 = static_cast<cFE3DWidget*>(node);
+    cFE3DThing* thing = PreviousArrow;
+    Selected = static_cast<cFE3DWidget*>(node);
     if (thing) {
         thing->resetActivity();
         thing->setActive(1);
     }
     placeArrows();
-    Unknown140->setFocus(1);
+    Selected->setFocus(1);
 }
 #endif
 
@@ -488,11 +488,11 @@ void cFE3DMenu::setActiveDefaultStartData()
     cListFE3DSetActiveDefaultStartDataOp op;
     List.traverseFlat(&op);
     cFE3DWidget::setActiveDefaultStartData();
-    if (Unknown148) {
-        Unknown148->setActiveDefaultStartData();
+    if (PreviousArrow) {
+        PreviousArrow->setActiveDefaultStartData();
     }
-    if (Unknown14C) {
-        Unknown14C->setActiveDefaultStartData();
+    if (NextArrow) {
+        NextArrow->setActiveDefaultStartData();
     }
 }
 #endif
@@ -513,17 +513,17 @@ void cFE3DMenu::destroyListNode()
 {
     List.destroyList();
     cListNode::destroyListNode();
-    Unknown140 = 0;
-    if (Unknown148) {
-        delete Unknown148;
+    Selected = 0;
+    if (PreviousArrow) {
+        delete PreviousArrow;
     }
-    if (Unknown14C) {
-        delete Unknown14C;
+    if (NextArrow) {
+        delete NextArrow;
     }
-    Unknown148 = 0;
-    Unknown14C = 0;
-    Unknown158 = 0;
-    Unknown15C = 0.0f;
+    PreviousArrow = 0;
+    NextArrow = 0;
+    Wrap = 0;
+    Spacing = 0.0f;
     Unknown170 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
 }
 #endif
@@ -532,18 +532,18 @@ INCLUDE_ASM("fe/fe3dmenu", renderText__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::renderText()
 {
-    if (Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (Visible) {
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int layer = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(layer + Unknown70);
+        graphics->SetDrawLayer(layer + DrawLayer);
         cListFE3DRenderTextOp op;
         List.traverseFlat(&op);
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->renderText();
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->renderText();
             }
-            if (Unknown14C) {
-                Unknown14C->renderText();
+            if (NextArrow) {
+                NextArrow->renderText();
             }
         }
         graphics->SetDrawLayer(layer);
@@ -557,14 +557,14 @@ void cFE3DMenu::update()
 {
     cListFE3DUpdateOp op;
     List.traverseFlat(&op);
-    if (Unknown10) {
+    if (Active) {
         updateActivity();
     }
-    if (Unknown148) {
-        Unknown148->update();
+    if (PreviousArrow) {
+        PreviousArrow->update();
     }
-    if (Unknown14C) {
-        Unknown14C->update();
+    if (NextArrow) {
+        NextArrow->update();
     }
 }
 #endif
@@ -579,7 +579,7 @@ void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
     *max = t4Vector(-99999.0f, -99999.0f, -99999.0f, -99999.0f);
     while (!node->isSentinel()) {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
-        if (widget->Unknown14) {
+        if (widget->Visible) {
             t4Vector low;
             t4Vector high;
             widget->getExtent(&low, &high);
@@ -594,10 +594,10 @@ void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
         }
         node = node->Next;
     }
-    if (Unknown148) {
+    if (PreviousArrow) {
         t4Vector low;
         t4Vector high;
-        static_cast<cFE3DWidget*>(Unknown148)->getExtent(&low, &high);
+        static_cast<cFE3DWidget*>(PreviousArrow)->getExtent(&low, &high);
         min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
         min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
         min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
@@ -605,10 +605,10 @@ void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
         max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
         max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
     }
-    if (Unknown14C) {
+    if (NextArrow) {
         t4Vector low;
         t4Vector high;
-        static_cast<cFE3DWidget*>(Unknown14C)->getExtent(&low, &high);
+        static_cast<cFE3DWidget*>(NextArrow)->getExtent(&low, &high);
         min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
         min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
         min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
@@ -634,23 +634,23 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
     *out = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     while (!node->isSentinel()) {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
-        if (widget->Unknown14) {
+        if (widget->Visible) {
             t4Vector size;
             widget->unknownSlot37(&size);
-            if (Unknown150 == 0) {
+            if (Orientation == 0) {
                 if (Unknown170.Vector.X != 0.0f) {
-                    out->Vector.X += Unknown170.Vector.X + Unknown15C;
+                    out->Vector.X += Unknown170.Vector.X + Spacing;
                 } else {
-                    out->Vector.X += size.Vector.X + Unknown15C;
+                    out->Vector.X += size.Vector.X + Spacing;
                 }
                 if (out->Vector.Y < size.Vector.Y) {
                     out->Vector.Y = size.Vector.Y;
                 }
             } else {
                 if (Unknown170.Vector.Y != 0.0f) {
-                    out->Vector.Y += Unknown170.Vector.Y + Unknown15C;
+                    out->Vector.Y += Unknown170.Vector.Y + Spacing;
                 } else {
-                    out->Vector.Y += size.Vector.Y + Unknown15C;
+                    out->Vector.Y += size.Vector.Y + Spacing;
                 }
                 if (out->Vector.X < size.Vector.X) {
                     out->Vector.X = size.Vector.X;
@@ -659,16 +659,16 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
         }
         node = node->Next;
     }
-    if (Unknown150 == 0) {
+    if (Orientation == 0) {
         if (out->Vector.X > 0.0f) {
-            out->Vector.X -= Unknown15C;
+            out->Vector.X -= Spacing;
         }
         if (Unknown170.Vector.Y != 0.0f) {
             out->Vector.Y = Unknown170.Vector.Y;
         }
     } else {
         if (out->Vector.Y > 0.0f) {
-            out->Vector.Y -= Unknown15C;
+            out->Vector.Y -= Spacing;
         }
         if (Unknown170.Vector.X != 0.0f) {
             out->Vector.X = Unknown170.Vector.X;

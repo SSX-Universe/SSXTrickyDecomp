@@ -20,7 +20,7 @@
 // The locale text with this id.
 static inline const unsigned short* getText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id);
+    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
 }
 
 bool cMCOverlayManager::mSaveInProgress = false;
@@ -175,7 +175,7 @@ void cMCOverlayManager::setTitleString(int file)
     unsigned short title[0x80];
     char name[8];
     if (mFileType == 0) {
-        tAIUnknownRecord* record = &gVenueRecords[D_0032B390.Roster.Unknown31C];
+        tAIUnknownRecord* record = &gVenueRecords[D_0032B390.Roster.Course];
         strncpy(name, record->Unknown10, 4);
         name[4] = 0;
         copyText(title, getText(0x1CC));
@@ -1553,9 +1553,9 @@ void cMCOverlayManager::SettingsWriteStart()
     char prefix[16];
     mSaveInProgress = true;
     D_0032B390.takeSoundOptions();
-    D_0032B390.getOptions()->Unknown27CC = 0;
+    D_0032B390.getOptions()->Checksum = 0;
     D_0032B390.getOptions()->Unknown27D0 = 0x12300003;
-    D_0032B390.getOptions()->Unknown27CC = func_002CE04C(D_0032B390.getOptions(), 0x27D4);
+    D_0032B390.getOptions()->Checksum = func_002CE04C(D_0032B390.getOptions(), 0x27D4);
     copySettingsFileName(settingsName, 0x41);
     getProductCode(prefix, 16);
     sprintf(fileName, "%s-%s%04d", prefix, settingsName, 1);

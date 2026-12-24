@@ -8,7 +8,7 @@
 // texture files hold several shapes each, looked up by four-letter names. Only the members used are declared.
 class cUnknown1F8C98 {
 public:
-    cUnknown1F8C98() : Unknown0004(0)
+    cUnknown1F8C98() : LoadHandle(0)
     {
         Unknown1610 = 0;
     }
@@ -60,9 +60,12 @@ public:
     void createSpareTextures(); // makes the textures that are replaced later
 
     /* 0x0000 */ int Unknown0000; // which of the functions above gets the file being loaded
-    /* 0x0004 */ int Unknown0004; // the handle of the file being loaded, 0 for none
-    /* 0x0008 */ tOverlayRecord Unknown0008[200];
-    /* 0x15E8 */ int Unknown15E8[10]; // texture ids of the current file
+    // Descriptive name: The handle of the texture file being loaded, 0 for none.
+    /* 0x0004 */ int LoadHandle; // the handle of the file being loaded, 0 for none
+    // Descriptive name: The pictures, each with its texture, size and texture coordinates.
+    /* 0x0008 */ tOverlayRecord Pictures[200];
+    // Descriptive name: The texture ids of the shapes in the file loaded last.
+    /* 0x15E8 */ int TextureIds[10]; // texture ids of the current file
     /* 0x1610 */ tOverlayRecord* Unknown1610;
 };
 

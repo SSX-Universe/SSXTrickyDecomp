@@ -15,7 +15,7 @@ INCLUDE_ASM("_Unknown/tu_0022E550", GetSpeechLanguageMask__Fv);
 // Descriptive name: Returns the speech bit of the game's language.
 int GetSpeechLanguageMask()
 {
-    switch (cAppMan::TheAppMan->Unknown58) {
+    switch (cAppMan::TheAppMan->Language) {
     case kLanguageGerman:
         return 2;
     case kLanguageAmerican:

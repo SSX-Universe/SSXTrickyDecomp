@@ -365,14 +365,14 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureSized__FPvffffi);
 void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (flags & 1) {
@@ -422,14 +422,14 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     tVec4F topLeft = colour0;
@@ -494,14 +494,14 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiff);
 void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (tilesX <= 0.0f || tilesY <= 0.0f) {
@@ -597,14 +597,14 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     tVec4F topLeft = colour0;
@@ -796,14 +796,14 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureRotated__FPvfffiff);
 void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->SetTexture(record->Unknown00, 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->Unknown0C;
-    float left = record->Unknown10;
-    float bottom = record->Unknown18;
-    float right = record->Unknown14;
+    float top = record->TexTop;
+    float left = record->TexLeft;
+    float bottom = record->TexBottom;
+    float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (flags & 1) {

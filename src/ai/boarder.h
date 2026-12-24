@@ -33,7 +33,7 @@ public:
     // written in place, they drop to 83.9% and 97.6%.
     t4Vector getAhead(float distance) const { return Position + distance * !Velocity; }
     // Descriptive name. Inline in resetToPath: in place it falls from 100% to 46.9%.
-    int getPlace() const { return Unknown110; }
+    int getPlace() const { return RaceRanking; }
     // SSX 3's name (cRider::getVelocity). Inline in resetToPath, with the same numbers.
     const t4Vector& getVelocity() const { return Velocity; }
 
@@ -41,21 +41,21 @@ public:
     virtual ~cBoarder();
     virtual void update();
     virtual void initAlways();
-    void func_00122EA8() { Unknown418 = 0; }
-    bool isPastFinishLine() { return Unknown418 >= 0; }
+    void func_00122EA8() { FinishTime = 0; }
+    bool isPastFinishLine() { return FinishTime >= 0; }
     // Descriptive name: his finish time in hundredths of a second, below 0 until he finishes.
-    int getFinishTime() { return Unknown418; }
+    int getFinishTime() { return FinishTime; }
     // Descriptive name: whether he is in another grid cell than on the tick before.
-    bool hasChangedGridCell() { return Unknown42C != Unknown16C; }
+    bool hasChangedGridCell() { return PrevGridCell != GridCell; }
     // Descriptive name: keeps the grid cell he is in as the one of the tick before.
-    void savePrevGridCell() { Unknown42C = Unknown16C; }
+    void savePrevGridCell() { PrevGridCell = GridCell; }
     // Descriptive name: forgets the grid cell he was in on the tick before.
-    void clearPrevGridCell() { Unknown42C = -1; }
+    void clearPrevGridCell() { PrevGridCell = -1; }
     virtual void getControlCmd(tComputerInput*) {}
     int func_00122E48() { return Unknown41C; }
-    int func_00122E40() { return Unknown420; }
-    int getMotionState() { return Unknown424; }
-    eControlState getControlState() { return Unknown428; }
+    int func_00122E40() { return BoardKind; }
+    int getMotionState() { return MotionState; }
+    eControlState getControlState() { return ControlState; }
     virtual void flagEventPathEvent(tPathEventNode* event);
     // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
@@ -63,8 +63,8 @@ public:
     virtual void rumble(float value);
     // Descriptive name: how skilled the rider is, 1 being the most.
     virtual float getSkill() { return 1.0f; }
-    void setViewIndex(int value) { Unknown38 = value; }
-    int getViewIndex() { return Unknown38; }
+    void setViewIndex(int value) { ViewIndex = value; }
+    int getViewIndex() { return ViewIndex; }
     // The direction of a vector with half as much again of its height. Nothing calls it.
     t4Vector func_00122D98(const t4Vector& vector)
     {
@@ -78,8 +78,8 @@ public:
     virtual void func_00122D68() {}
     virtual void func_00122D60() {}
     int func_00122D58() { return Unknown5AE4; }
-    void func_00122D50(int value) { Unknown5AE8 = value; }
-    int func_00122D48() { return Unknown5AE8; }
+    void func_00122D50(int value) { mWipeoutSlideHandle = value; }
+    int func_00122D48() { return mWipeoutSlideHandle; }
     void func_00122D40(int value) { Unknown5AEC = value; }
     int func_00122D38() { return Unknown5AEC; }
     // Descriptive name: the value between two others, by an amount out of 255.
@@ -263,27 +263,33 @@ public:
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;
     /* 0x6E0 */ t4vect Unknown6E0[2]; // the corners the box at 0x700 is set to
-    /* 0x700 */ cBroadPhaseBox Unknown700; // its edges follow Unknown6E0
-    /* 0x788 */ int Unknown788; // the motion type the sound last started with (cBXAudio::BeginRiderSound, Unknown424's value)
+    // Descriptive name: The rider's box in the broad phase of the collisions.
+    /* 0x700 */ cBroadPhaseBox BroadPhaseBox; // its edges follow Unknown6E0
+    // the motion type the sound last started with (cBXAudio::BeginRiderSound, MotionState's value)
+    /* 0x788 */ int Unknown788;
     /* 0x78C */ int Unknown78C; // the same
     /* 0x790 */ int Unknown790; // the surface type the sound last started with
     /* 0x794 */ int Unknown794; // the same
-    /* 0x798 */ float Unknown798; // the landing and wipeout sounds take their volume from it
-    /* 0x79C */ cAIUnknown79C Unknown79C;
-    /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
+    /* 0x798 */ float LastLandSpeed; // the landing and wipeout sounds take their volume from it
+    // Descriptive name: The rider's model: its skeletons, its parts and their meshes.
+    /* 0x79C */ cAIUnknown79C Model;
+    /* 0x46C0 */ cAIUnknown46C0 RiderAnim;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
-    /* 0x4A60 */ t4Matrix Unknown4A60;
-    /* 0x4AA0 */ t4Matrix Unknown4AA0;
-    /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
+    // Descriptive name: The matrix that places the board in the world.
+    /* 0x4A60 */ t4Matrix BoardMatrix;
+    // Descriptive name: The matrix that places the rider in the world.
+    /* 0x4AA0 */ t4Matrix RiderMatrix;
+    // Descriptive name: The bone matrices the sphere tree uses until the model has its own, all set to the identity.
+    /* 0x4AE0 */ t4Matrix DefaultBones[50];
     /* 0x5760 */ tAIUnknown5760 Unknown5760;
     /* 0x57A0 */ cEventPath* TrackPath;
     /* 0x57A4 */ cAIPath* AIPath;
     /* 0x57A8 */ char Unknown57A8[8];
     /* 0x57B0 */ cAirPredictor AirPredictor;
-    /* 0x5820 */ cAIUnknown5820 Unknown5820;
+    /* 0x5820 */ cAIUnknown5820 RiderMetrix;
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;
-    /* 0x5AE8 */ int Unknown5AE8;
+    /* 0x5AE8 */ int mWipeoutSlideHandle;
     /* 0x5AEC */ int Unknown5AEC;
     /* 0x5AF0 */ int Unknown5AF0;
     /* 0x5AF4 */ char Unknown5AF4[0xC];

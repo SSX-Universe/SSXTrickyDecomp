@@ -43,7 +43,7 @@ void cAIUnknown72C::update()
             Format.mfXAspectAdjust += part * XAspect.Delta;
             Format.mfYAspectAdjust += part * YAspect.Delta;
         }
-        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(Format);
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
         break;
     case 1:
         Format = OldFormat;
@@ -63,7 +63,7 @@ void cAIUnknown72C::update()
             Format.mfXAspectAdjust -= part * XAspect.Delta;
             Format.mfYAspectAdjust -= part * YAspect.Delta;
         }
-        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(Format);
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
         break;
     case 2:
         switch (Phase) {
@@ -105,7 +105,7 @@ INCLUDE_ASM("_Unknown/tu_001FECC8", renderFade__13cAIUnknown72C);
 void cAIUnknown72C::renderFade()
 {
     if (Active && Type == 2) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->PushView();
         graphics->PushDrawState();
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
@@ -145,7 +145,7 @@ void startSqueeze(cAIUnknown72C* obj, float value)
     obj->Squeezed = 1;
     obj->Time = 0.0f;
     if (!restoring) {
-        obj->OldFormat = cAppMan::TheAppMan->Unknown724->GetTVDisplayFormat();
+        obj->OldFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat();
         obj->Format = obj->OldFormat;
     }
     switch (obj->OldFormat.mDisplayFormat) {
@@ -221,7 +221,7 @@ void cAIUnknown72C::setFullHeight()
         tTVDisplayFormat format = OldFormat;
         format.mfTVYOffset = 0.0f;
         format.mfTVYScale = 1.0f;
-        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(format);
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(format);
     }
 }
 #endif
@@ -232,7 +232,7 @@ INCLUDE_ASM("_Unknown/tu_001FECC8", applyDisplayFormat__13cAIUnknown72C);
 void cAIUnknown72C::applyDisplayFormat()
 {
     if (Squeezed) {
-        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(Format);
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
     }
 }
 #endif

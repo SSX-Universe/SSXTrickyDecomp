@@ -49,7 +49,7 @@ public:
     cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DTextIcon() {}
     // Descriptive name: sets the icon and its size.
-    void setIcon(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->setIcon(x, y, icon); }
+    void setIcon(int icon, float x, float y) { static_cast<cFE3DIcon*>(Widget)->setIcon(x, y, icon); }
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
     virtual int isIcon() { return 1; }
     virtual int func_00275DC0() { return 1; }
@@ -70,19 +70,19 @@ inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, 
 // call written in place, the sum for the text's address has its operands the other way round.
 inline void cFE3DWTextEntry::setText(const unsigned short* text)
 {
-    static_cast<cFE3DWSingleLineText*>(Unknown110)->setUnicodeString(text);
+    static_cast<cFE3DWSingleLineText*>(Entry)->setUnicodeString(text);
 }
 
 inline void cFE3DWTextEntry::setText(const char* text)
 {
-    static_cast<cFE3DWSingleLineText*>(Unknown110)->setAsciiString(text);
+    static_cast<cFE3DWSingleLineText*>(Entry)->setAsciiString(text);
 }
 
 // Descriptive name, like the two above: the text of a string id. Retail reads an id out of an array before it sets up the call
 // (the stat loops of onCreateScreen of cFE3DStateCustomBoard and cFE3DStateCharacterSelect), as an argument of an inline is.
 inline void cFE3DWTextEntry::setText(int id)
 {
-    static_cast<cFE3DWSingleLineText*>(Unknown110)->setUnicodeStringByID(id);
+    static_cast<cFE3DWSingleLineText*>(Entry)->setUnicodeStringByID(id);
 }
 
 inline cFE3DIconEntry::cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent)
@@ -95,7 +95,7 @@ inline cFE3DIconText::cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, cFon
     : cFE3DIconEntry(state, parent)
 {
     setWidget(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, parent, font));
-    Unknown110->setSize(15.0f, 15.0f, 0.0f, 0.0f);
+    Entry->setSize(15.0f, 15.0f, 0.0f, 0.0f);
     setSize(18.0f, 15.0f, 0.0f, 0.0f);
 }
 

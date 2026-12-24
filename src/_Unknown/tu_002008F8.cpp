@@ -42,7 +42,7 @@ INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP17cObjUnknown346488);
 void renderPatches(cObjUnknown346488* obj)
 {
     unsigned char levels[4] = {4, 4, 6, 8};
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool skip = false;
     float nearLevel = 3.0f;
     float farLevel = 1.0f;
@@ -67,8 +67,8 @@ void renderPatches(cObjUnknown346488* obj)
     camera.Vector.W = farLevel;
 
     graphics->clearPatches();
-    if (D_0032B390.Roster.Unknown320 != 3) {
-        skip = D_0032B390.Roster.Unknown320 != 5;
+    if (D_0032B390.Roster.Mode != 3) {
+        skip = D_0032B390.Roster.Mode != 5;
     }
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {

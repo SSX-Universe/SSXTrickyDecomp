@@ -76,26 +76,31 @@ public:
     // Descriptive name: Changes the character's body and asks for a reload.
     void setBody(char value);
     // Descriptive name: Returns which rider the character is.
-    int getRider() { return Unknown0B0; }
+    int getRider() { return Rider; }
     void func_00267E40(int value) { Unknown0B8 = value; }
     // Descriptive name: Returns the character's board.
-    char getBoard() { return Unknown158; }
+    char getBoard() { return Board; }
     // Descriptive name: Returns the character's body.
-    char getBody() { return Unknown159; }
+    char getBody() { return Body; }
 
     /* 0xA0 */ char Unknown0A0;
     /* 0xA1 */ char Unknown0A1;
     /* 0xA4 */ int Unknown0A4;
-    /* 0xA8 */ tAIUnknownEntry* Unknown0A8; // what the boarder is loaded with
-    /* 0xAC */ cBoarder* Unknown0AC;
-    /* 0xB0 */ tFE3DCharacterRider Unknown0B0; // the rider
+    // Descriptive name: The roster entry the rider's model is loaded with.
+    /* 0xA8 */ tAIUnknownEntry* Entry; // what the boarder is loaded with
+    // Descriptive name: The rider object that is drawn.
+    /* 0xAC */ cBoarder* Boarder;
+    // Descriptive name: Which rider it is.
+    /* 0xB0 */ tFE3DCharacterRider Rider; // the rider
     /* 0xB4 */ int Unknown0B4; // a handle, -1 when none
     /* 0xB8 */ int Unknown0B8;
     /* 0xC0 */ tFE3DCharacterLights Lights;
     /* 0x150 */ float Unknown150;
     /* 0x154 */ int Unknown154;
-    /* 0x158 */ char Unknown158;
-    /* 0x159 */ char Unknown159;
+    // Descriptive name: The board shown.
+    /* 0x158 */ char Board;
+    // Descriptive name: The outfit shown.
+    /* 0x159 */ char Body;
     /* 0x15C */ int Unknown15C;
     /* 0x160 */ int Unknown160;
 };

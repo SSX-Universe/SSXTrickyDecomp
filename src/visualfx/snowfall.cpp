@@ -142,7 +142,7 @@ void cSnowFallMan::drawBox(const t4Vector& corner, tSnowBoxData* cell)
     if (cell->Count) {
         t4Vector origin = corner - t4Vector(CellSize, CellSize, CellSize, 0.0f);
         cell->Origin = origin;
-        cAppMan::TheAppMan->Unknown724->RenderSnowBoxFlakes(*cell);
+        cAppMan::TheAppMan->GraphicsMan->RenderSnowBoxFlakes(*cell);
     }
 }
 #endif
@@ -164,7 +164,7 @@ void cSnowFallMan::drawBoxes(const t4Vector& centre, int x, int y, int z, int de
         float half = CellSize * 0.5f;
         t4Vector corner = centre - t4Vector(half, half, half, 0.0f);
         tSnowBoxData* cell = &Cells[wrapIndex(x, 2)][wrapIndex(y, 2)][wrapIndex(z, 2)];
-        cGame* game = cAppMan::TheAppMan->Unknown730;
+        cGame* game = cAppMan::TheAppMan->Game;
         tGameView* view = &game->Views[game->CurrentView];
         float distance = ~(corner - view->View.Position);
         float limit = CellSize * 7.0f;
@@ -191,7 +191,7 @@ void cSnowFallMan::drawBoxes(const t4Vector& centre, int x, int y, int z, int de
             if (!seen) {
                 t4Vector min = part - extent;
                 t4Vector max = part + extent;
-                int clip = cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max);
+                int clip = cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max);
                 seen = 1;
                 if (clip == 1) {
                     continue;
@@ -212,15 +212,15 @@ INCLUDE_ASM("visualfx/snowfall", render__12cSnowFallMan);
 // Draws the snow around the current view.
 void cSnowFallMan::render()
 {
-    if (!cAppMan::TheAppMan->Unknown730->Unknown74) {
+    if (!cAppMan::TheAppMan->Game->IsSnowing) {
         return;
     }
-    tGameView* view = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView];
-    float density = view->Unknown14->Unknown18;
+    tGameView* view = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
+    float density = view->Boarder->SnowDensity;
     if (density != Density) {
         setDensity(density);
     }
-    cAIUnknownView* eye = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView].View;
+    cAIUnknownView* eye = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView].View;
     t4Vector position = eye->Position - Offset;
     // The cell the view is in, rounded to the nearest. Not fFloor: retail keeps one register for each of the two floats.
     float cell = position.Vector.X / CellSize + 0.5f;
@@ -241,11 +241,11 @@ void cSnowFallMan::render()
         whole -= 1.0f;
     }
     int z = static_cast<int>(whole);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetBlendMode(5);
-    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[19], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[19], 0);
     t4Vector centre = Offset + CellSize * t4Vector(x, y, z, 0.0f);
     drawBoxes(centre, x, y, z, 0, 0);
     graphics->SetBlendMode(3);

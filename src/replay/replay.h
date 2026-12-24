@@ -304,12 +304,14 @@ public:
     // The race starts: leaves the pre-race state.
     void startRace();
 
-    /* 0x00 */ cReplayFrame* Unknown00;
-    /* 0x04 */ cReplayFrame* Unknown04; // the free frames
-    /* 0x08 */ int Unknown08; // how many of Unknown3E68 are in use
+    // Descriptive name: The first of the recorded frames.
+    /* 0x00 */ cReplayFrame* FirstFrame;
+    // Descriptive name: The list of the frames that are free.
+    /* 0x04 */ cReplayFrame* FreeFrames; // the free frames
+    /* 0x08 */ int MaxFrames; // how many of Unknown3E68 are in use
     /* 0x0C */ int FrameBlockSize; // the size of a frame's block
     /* 0x10 */ cReplayFrame* Unknown10;
-    /* 0x14 */ cReplayFrame* Unknown14;
+    /* 0x14 */ cReplayFrame* PlaybackFrame;
     /* 0x18 */ cReplayFrame* Unknown18; // where the search for a frame to free goes on
     /* 0x1C */ cReplayFrame* SaveFrame;
     /* 0x20 */ tReplayState State;
@@ -333,8 +335,9 @@ public:
         bool start = State == kPlaybackStart;
         return start;
     }
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ int Unknown28;
+    // Descriptive name: The player the replay follows.
+    /* 0x24 */ int Player;
+    /* 0x28 */ int Cmd;
     /* 0x2C */ unsigned int RecordTick;
     /* 0x30 */ unsigned int EndRecordTick;
     /* 0x34 */ unsigned int PlaybackTick;
@@ -342,15 +345,18 @@ public:
     /* 0x3C */ int ShowError; // frames left to show the error
     /* 0x40 */ bool ReplayError;
     /* 0x44 */ int Unknown44;
-    /* 0x48 */ int Unknown48;
+    /* 0x48 */ int NextFrame;
     /* 0x4C */ int Loaded;
     /* 0x50 */ int EndReplay;
     /* 0x54 */ int AutoReplay;
     /* 0x58 */ int Unknown58;
-    /* 0x5C */ cUnknown194D18 Unknown5C[4];
+    // Descriptive name: The camera changes chosen for each player during the recording.
+    /* 0x5C */ cUnknown194D18 CameraTracks[4];
     /* 0x38EC */ cUnknown195440 Unknown38EC;
-    /* 0x391C */ cUnknown195440* Unknown391C;
-    /* 0x3920 */ cUnknown193118* Unknown3920[4];
+    // Descriptive name: The highlights being played one after the other, 0 for none.
+    /* 0x391C */ cUnknown195440* Playlist;
+    // Descriptive name: What marks the highlights of each player.
+    /* 0x3920 */ cUnknown193118* HighlightRecorders[4];
     /* 0x3930 */ cReplayCache* Caches[4];
     /* 0x3940 */ int Unknown3940[3]; // how many slots of each type (1, 2) a player may hold
     // Descriptive name: How many slots each player holds.

@@ -16,7 +16,7 @@
 
 inline cFE3DMenu* getUnknown3C(cFE3DState* state)
 {
-    return state->Unknown3C;
+    return state->Menu;
 }
 
 // Functions of other units that the screens call.
@@ -52,29 +52,32 @@ class cUnknownTextTable;
 class cFE3DWList;
 inline cUnknownTextTable* getTextTable()
 {
-    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50);
+    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
 }
 // Descriptive name: sets one entry of a menu's key table.
 inline void setMenuKey(cFE3DMenu* menu, int index, char value)
 {
-    menu->Unknown110[index] = value;
+    menu->Sounds[index] = value;
 }
 // Descriptive name: moves a thing's running tween to its last frame.
 inline void skipTween(cFE3DThing* thing)
 {
-    if (thing->Unknown14) {
-        thing->Unknown30 = 1;
-        if (thing->Unknown24 >= thing->Unknown28 - 1) {
-            thing->Unknown24 = thing->Unknown28 - 2;
+    if (thing->Visible) {
+        thing->TweenReversed = 1;
+        if (thing->TweenTime >= thing->TweenDuration - 1) {
+            thing->TweenTime = thing->TweenDuration - 2;
         }
     }
 }
 
 // The texts of the DVD content screen's entries (12 bytes each).
 struct tFE3DStateDVDText {
-    /* 0x0 */ const char* Unknown0;
-    /* 0x4 */ const char* Unknown4;
-    /* 0x8 */ const char* Unknown8;
+    // Descriptive name: The title of the song.
+    /* 0x0 */ const char* Title;
+    // Descriptive name: The artist of the song.
+    /* 0x4 */ const char* Artist;
+    // Descriptive name: The length of the song, as text.
+    /* 0x8 */ const char* Length;
 };
 // Descriptive name: The title, artist and length of each song on the DVD content screen.
 extern tFE3DStateDVDText kDVDSongs[];

@@ -61,7 +61,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", Init__12cVideoStream);
 #ifdef SKIP_ASM
 void cVideoStream::Init()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     FrameShape = AllocStreamShape(Width, Height, 1);
     FrameSize = Width * Height * 2;
     MEM_fill(FrameShape + 1, 0, FrameSize);
@@ -168,7 +168,7 @@ void cVideoStream::UploadShape()
 {
     if (FrameReady && FileOpen) {
         FrameReady = 0;
-        cAppMan::TheAppMan->Unknown724->SetNewTextureData(TextureID, FrameShape);
+        cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(TextureID, FrameShape);
     }
 }
 #endif

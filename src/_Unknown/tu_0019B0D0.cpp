@@ -61,7 +61,7 @@ void cUnknown337FE8::drawRect(float x, float y, float w, float h)
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -122,7 +122,7 @@ void cUnknown337FE8::drawRect(float x, float y, float w, float h, const tARGB& t
     verts[3].B = static_cast<int>(b3 * 128.0f);
     verts[3].A = static_cast<int>(a3 * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -183,7 +183,7 @@ void cUnknown337FE8::drawTexturedRect(float x, float y, float w, float h, const 
     verts[3].B = static_cast<int>(b3 * 128.0f);
     verts[3].A = static_cast<int>(a3 * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -231,7 +231,7 @@ void cUnknown337FE8::drawTexturedRect(float x, float y, float w, float h, float 
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -300,7 +300,7 @@ void cUnknown337FE8::drawRotatedRect(float angle, float x, float y, float w, flo
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(drawX, drawY, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -370,7 +370,7 @@ void cUnknown337FE8::drawRotatedTexturedRect(float angle, float x, float y, floa
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(drawX, drawY, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -418,7 +418,7 @@ void cUnknown337FE8::func_0019BDF8(float x, float y, float w, float h, float top
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -479,7 +479,7 @@ void cUnknown337FE8::func_0019BF90(float x, float y, float w, float h, const tVe
     verts[3].B = static_cast<int>(b2 * 128.0f);
     verts[3].A = static_cast<int>(a2 * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -509,7 +509,7 @@ void cUnknown337FE8::drawLine(float x1, float y1, float x2, float y2)
     verts[1].B = static_cast<int>(b * 128.0f);
     verts[1].A = static_cast<int>(a * 128.0f);
     verts[1].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->RenderLineStrip(2, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->RenderLineStrip(2, verts, 0);
 }
 #endif
 
@@ -543,7 +543,7 @@ void cUnknown337FE8::drawLine(float x1, float y1, float x2, float y2, const tARG
     verts[1].B = static_cast<int>(b1 * 128.0f);
     verts[1].A = static_cast<int>(a1 * 128.0f);
     verts[1].Position = t4Vector(x2, y2, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->RenderLineStrip(2, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->RenderLineStrip(2, verts, 0);
 }
 #endif
 
@@ -599,7 +599,7 @@ void cUnknown337FE8::drawRectOutline(float x, float y, float w, float h)
     verts[4].B = static_cast<int>(b * 128.0f);
     verts[4].A = static_cast<int>(a * 128.0f);
     verts[4].Position = t4Vector(x, y, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->RenderLineStrip(5, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->RenderLineStrip(5, verts, 0);
 }
 #endif
 
@@ -637,7 +637,7 @@ void cUnknown337FE8::drawTriangle(float x1, float y1, float x2, float y2, float 
     verts[2].B = static_cast<int>(b * 128.0f);
     verts[2].A = static_cast<int>(a * 128.0f);
     verts[2].Position = t4Vector(x3, y3, z, 1.0f);
-    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(3, verts, 0);
+    cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(3, verts, 0);
 }
 #endif
 

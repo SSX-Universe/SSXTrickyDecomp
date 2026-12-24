@@ -13,10 +13,10 @@ INCLUDE_ASM("_Unknown/tu_002AB860", onUpdate__15cFE3DStateVideo);
 void cFE3DStateVideo::onUpdate()
 {
     if (!Unknown154) {
-        cFE3D* fe = cAppMan::TheAppMan->Unknown734;
+        cFE3D* fe = cAppMan::TheAppMan->FE3D;
         Unknown154 = createVideoPlayer();
         Unknown154->unknownSlot1(Unknown54, Unknown158);
-        fe->UnknownF8 = this;
+        fe->Video = this;
     } else {
         Unknown154->unknownSlot2();
         if (Unknown154->unknownSlot4()) {
@@ -37,17 +37,17 @@ INCLUDE_ASM("_Unknown/tu_002AB860", onDestroyScreen__15cFE3DStateVideo);
 #ifdef SKIP_ASM
 void cFE3DStateVideo::onDestroyScreen()
 {
-    cFE3D* fe = cAppMan::TheAppMan->Unknown734;
+    cFE3D* fe = cAppMan::TheAppMan->FE3D;
     bool ended = Unknown154->unknownSlot5() != 0;
-    fe->UnknownF8 = 0;
+    fe->Video = 0;
     delete Unknown154;
     Unknown154 = 0;
     if (ended) {
-        fe->UnknownA4->playSound(6);
+        fe->Sound->playSound(6);
     }
-    fe->UnknownA8.removeTop();
+    fe->StateStack.removeTop();
     if (Unknown15C) {
-        fe->UnknownA8.push(reinterpret_cast<cFE3DState*>(Unknown15C));
+        fe->StateStack.push(reinterpret_cast<cFE3DState*>(Unknown15C));
     }
     delete this;
 }
@@ -57,7 +57,7 @@ INCLUDE_ASM("_Unknown/tu_002AB860", onGainFocus__15cFE3DStateVideoP10cFE3DState)
 #ifdef SKIP_ASM
 void cFE3DStateVideo::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->Unknown734->UnknownA4->pauseSound();
+    cAppMan::TheAppMan->FE3D->Sound->pauseSound();
 }
 #endif
 
@@ -65,8 +65,8 @@ INCLUDE_ASM("_Unknown/tu_002AB860", onLoseFocus__15cFE3DStateVideoP10cFE3DState)
 #ifdef SKIP_ASM
 void cFE3DStateVideo::onLoseFocus(cFE3DState* other)
 {
-    cFE3D* fe = cAppMan::TheAppMan->Unknown734;
-    cFE3DSoundBase* scene = fe->UnknownA4;
+    cFE3D* fe = cAppMan::TheAppMan->FE3D;
+    cFE3DSoundBase* scene = fe->Sound;
     fe->UnknownF4 = 0;
     scene->resumeSound();
 }

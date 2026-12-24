@@ -32,9 +32,9 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
     tBoarderRenderVector colour = Unknown1C8;
     tBxVertex vertices[16];
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    if (cAppMan::TheAppMan->Unknown30) {
-        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[29], 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    if (cAppMan::TheAppMan->EffectsLoader) {
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[29], 0);
     } else {
         graphics->SetTexture(-1, 0);
     }

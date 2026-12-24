@@ -21,7 +21,7 @@ public:
         List.traverseFlat(&op);
         t4Vector offset = value;
         offset.Vector.W = 0.0f;
-        Unknown80 += offset;
+        Position += offset;
     }
     virtual void render(int value);
     virtual void renderText();

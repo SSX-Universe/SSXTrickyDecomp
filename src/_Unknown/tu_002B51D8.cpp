@@ -18,17 +18,17 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
 void cFE3DWList::unknownSlot44()
 {
     ListKind = 2;
-    Unknown13C = 0;
-    Unknown15C = 15.0f;
-    cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
+    FlipInput = 0;
+    Spacing = 15.0f;
+    cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(State, this);
     icon->func_002ADF18();
-    icon->Unknown70 = 1;
-    Unknown148 = icon;
-    icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
+    icon->DrawLayer = 1;
+    PreviousArrow = icon;
+    icon = new ("f3icon", 0) cFE3DIcon(State, this);
     icon->func_002ADF30();
-    icon->Unknown70 = 1;
-    Unknown14C = icon;
-    Unknown154 = 0;
+    icon->DrawLayer = 1;
+    NextArrow = icon;
+    Alignment = 0;
 }
 #endif
 
@@ -36,21 +36,21 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", moveToSelection__10cFE3DWListP11cFE3DWidgetT
 #ifdef SKIP_ASM
 // Descriptive name: whether Unknown150 is 1. In line: retail's code has the form of cFE3DMenu's method at 0x0026F790 (the
 // same test of its own member at 0x150) where that one is in line in func_0026E150.
-static inline bool isColumn(const cFE3DWList& list) { return list.Unknown150 == 1; }
+static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == 1; }
 
 // Moves the list to a new selection.
 void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
     switch (ListKind) {
     case 2: {
-        t4Vector position = Unknown80;
+        t4Vector position = Position;
         t4Vector size;
         current->unknownSlot37(&size);
         if (Unknown170.Vector.X != 0) {
-            if (Unknown150 == 0) {
-                if (Unknown154 & 1) {
+            if (Orientation == 0) {
+                if (Alignment & 1) {
                     position.Vector.X += Unknown170.Vector.X - size.Vector.X;
-                } else if (!(Unknown154 & 3)) {
+                } else if (!(Alignment & 3)) {
                     position.Vector.X += (Unknown170.Vector.X - size.Vector.X) * 0.5f;
                 }
             } else {
@@ -59,16 +59,16 @@ void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, in
         }
         if (Unknown170.Vector.Y != 0) {
             if (isColumn(*this)) {
-                if ((Unknown154 >> 3) & 1) {
+                if ((Alignment >> 3) & 1) {
                     position.Vector.Y += Unknown170.Vector.Y - size.Vector.Y;
-                } else if (!(Unknown154 & 0xC)) {
+                } else if (!(Alignment & 0xC)) {
                     position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
                 }
             } else {
                 position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
             }
         }
-        t4Vector offset = position - current->Unknown80;
+        t4Vector offset = position - current->Position;
         offset.Vector.W = 1.0f;
         current->unknownSlot13(offset);
         break;
@@ -83,7 +83,7 @@ void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, in
     case 4: {
         cListNode* first;
         cListNode* last;
-        if ((direction == 1 && !Unknown13C) || (direction == -1 && Unknown13C)) {
+        if ((direction == 1 && !FlipInput) || (direction == -1 && FlipInput)) {
             first = getNext(FirstShown);
             last = getNext(LastShown);
             if (last != LastShown) {
@@ -116,14 +116,14 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", getCursorOffset__10cFE3DWList);
 // How far the widget at Unknown194 is from being centred on the selected entry.
 t4Vector cFE3DWList::getCursorOffset()
 {
-    cFE3DWidget* widget = Unknown140;
+    cFE3DWidget* widget = Selected;
     t4Vector size;
     t4Vector other;
     Unknown194->unknownSlot37(&size);
     widget->unknownSlot37(&other);
     size -= other;
     size *= 0.5f;
-    t4Vector result = widget->Unknown80 - Unknown194->Unknown80 - size;
+    t4Vector result = widget->Position - Unknown194->Position - size;
     return result;
 }
 #endif
@@ -143,25 +143,25 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", render__10cFE3DWListi);
 #ifdef SKIP_ASM
 void cFE3DWList::render(int value)
 {
-    if (Unknown14) {
+    if (Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
-    graphics->SetDrawLayer(saved + Unknown70);
+    graphics->SetDrawLayer(saved + DrawLayer);
     switch (ListKind) {
     case 1:
         break;
     case 2:
-        if (Unknown140) {
-            Unknown140->render(value);
+        if (Selected) {
+            Selected->render(value);
         }
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->render(value);
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->render(value);
             }
-            if (Unknown14C) {
-                Unknown14C->render(value);
+            if (NextArrow) {
+                NextArrow->render(value);
             }
         }
         break;
@@ -171,22 +171,22 @@ void cFE3DWList::render(int value)
             static_cast<cFE3DThing*>(node)->render(value);
             node = getNext(node);
         }
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->render(value);
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->render(value);
             }
-            if (Unknown14C) {
-                Unknown14C->render(value);
+            if (NextArrow) {
+                NextArrow->render(value);
             }
         }
         break;
     }
     default:
         graphics->SetDrawLayer(saved);
-        graphics->SetDrawLayer(saved + Unknown70);
+        graphics->SetDrawLayer(saved + DrawLayer);
         break;
     }
-    if (Unknown0A0) {
+    if (Focused) {
         if (Unknown194) {
             Unknown194->render(value);
         }
@@ -199,22 +199,22 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", renderText__10cFE3DWList);
 #ifdef SKIP_ASM
 void cFE3DWList::renderText()
 {
-    if (!Unknown14) {
+    if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
-    graphics->SetDrawLayer(saved + Unknown70);
+    graphics->SetDrawLayer(saved + DrawLayer);
     if (ListKind == 2) {
-        if (Unknown140) {
-            Unknown140->renderText();
+        if (Selected) {
+            Selected->renderText();
         }
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->renderText();
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->renderText();
             }
-            if (Unknown14C) {
-                Unknown14C->renderText();
+            if (NextArrow) {
+                NextArrow->renderText();
             }
         }
     } else if (ListKind == 4) {
@@ -223,19 +223,19 @@ void cFE3DWList::renderText()
             static_cast<cFE3DThing*>(node)->renderText();
             node = getNext(node);
         }
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->renderText();
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->renderText();
             }
-            if (Unknown14C) {
-                Unknown14C->renderText();
+            if (NextArrow) {
+                NextArrow->renderText();
             }
         }
     } else {
         graphics->SetDrawLayer(saved);
         cFE3DMenu::renderText();
     }
-    if (Unknown0A0) {
+    if (Focused) {
         if (Unknown194) {
             Unknown194->renderText();
         }
@@ -248,10 +248,10 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", selectNext__10cFE3DWList);
 #ifdef SKIP_ASM
 void cFE3DWList::selectNext()
 {
-    cFE3DWidget* previous = Unknown140;
+    cFE3DWidget* previous = Selected;
     cFE3DMenu::selectNext();
-    if (previous != Unknown140) {
-        moveToSelection(previous, Unknown140, 1);
+    if (previous != Selected) {
+        moveToSelection(previous, Selected, 1);
     }
 }
 #endif
@@ -260,10 +260,10 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", selectPrevious__10cFE3DWList);
 #ifdef SKIP_ASM
 void cFE3DWList::selectPrevious()
 {
-    cFE3DWidget* previous = Unknown140;
+    cFE3DWidget* previous = Selected;
     cFE3DMenu::selectPrevious();
-    if (previous != Unknown140) {
-        moveToSelection(previous, Unknown140, -1);
+    if (previous != Selected) {
+        moveToSelection(previous, Selected, -1);
     }
 }
 #endif
@@ -283,7 +283,7 @@ void cFE3DWList::format()
         }
         int half = NumShown / 2;
         int last = half - 1;
-        Unknown140 = static_cast<cFE3DWidget*>(List.first());
+        Selected = static_cast<cFE3DWidget*>(List.first());
         for (int i = 0; i <= last; i++) {
             cListNode* node = List.last();
             node->removeFromList();
@@ -301,7 +301,7 @@ void cFE3DWList::format()
         break;
     }
     case 2: {
-        cFE3DWidget* widget = Unknown140;
+        cFE3DWidget* widget = Selected;
         cFE3DMenu::format();
         if (widget) {
             setSelectedByIndex(widget->getIndex());
@@ -312,7 +312,7 @@ void cFE3DWList::format()
         cFE3DMenu::format();
         break;
     }
-    if (Unknown194 && Unknown140) {
+    if (Unknown194 && Selected) {
         Unknown194->unknownSlot13(getCursorOffset());
     }
 }
@@ -346,7 +346,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
     out->z() = 0;
     switch (ListKind) {
     case 2: {
-        cFE3DWidget* widget = Unknown140;
+        cFE3DWidget* widget = Selected;
         t4Vector size(0, 0, 0, 0);
         if (!widget) {
             widget = static_cast<cFE3DWidget*>(List.first());
@@ -371,7 +371,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
         cFE3DMenu::unknownSlot37(out);
         break;
     case 4: {
-        if (Unknown150 == 0) {
+        if (Orientation == 0) {
             out->y() = Unknown170.Vector.Y;
         } else {
             out->x() = Unknown170.Vector.X;
@@ -379,14 +379,14 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
             cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
-            if (widget->Unknown14) {
+            if (widget->Visible) {
                 t4Vector size;
                 widget->unknownSlot37(&size);
-                if (Unknown150 == 0) {
+                if (Orientation == 0) {
                     if (Unknown170.Vector.X != 0) {
-                        out->x() += Unknown170.Vector.X + Unknown15C;
+                        out->x() += Unknown170.Vector.X + Spacing;
                     } else {
-                        out->x() += size.Vector.X + Unknown15C;
+                        out->x() += size.Vector.X + Spacing;
                     }
                     if (size.Vector.Y > out->y()) {
                         out->y() = size.Vector.Y;
@@ -397,9 +397,9 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
                     }
                     const t4Vector& limit = Unknown170;
                     if (limit.Vector.Y != 0) {
-                        out->y() += limit.Vector.Y + Unknown15C;
+                        out->y() += limit.Vector.Y + Spacing;
                     } else {
-                        out->y() += size.Vector.Y + Unknown15C;
+                        out->y() += size.Vector.Y + Spacing;
                     }
                 }
             } else {
@@ -410,10 +410,10 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
                 break;
             }
         }
-        if (Unknown150 == 0) {
-            out->x() -= Unknown15C;
+        if (Orientation == 0) {
+            out->x() -= Spacing;
         } else {
-            out->y() -= Unknown15C;
+            out->y() -= Spacing;
         }
         break;
     }

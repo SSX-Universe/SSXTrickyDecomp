@@ -146,7 +146,8 @@ void cFont::downloadTexture(const SHAPE* shape)
         palette[i * 4 + 3] = (i << 7) / 15;
     }
 
-    TextureID = cAppMan::TheAppMan->Unknown724->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
+    TextureID =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
@@ -158,7 +159,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCcf);
 // Draws str at (x, y).
 void cFont::text(float x, float y, const char* str, float scale)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
     graphics->SetBlendMode(3);
@@ -175,7 +176,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCUsf);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, const unsigned short* str, float scale)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
     graphics->SetBlendMode(3);
@@ -236,7 +237,7 @@ void cFont::textShadowed(float scale, float x, float y, const char* format, ...)
     va_start(args, format);
     vsprintf(buffer, format, args);
 
-    int layer = cAppMan::TheAppMan->Unknown724->GetDrawLayer() - 1;
+    int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1;
     tARGB colour = D_00337FE8.Colour;
     D_00337FE8.Colour.R = 0.0f;
     D_00337FE8.Colour.G = 0.0f;
@@ -244,12 +245,12 @@ void cFont::textShadowed(float scale, float x, float y, const char* format, ...)
     if (layer < 0) {
         layer = 0;
     }
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
     D_00337FE8.Colour.R = colour.R;
     D_00337FE8.Colour.G = colour.G;
     D_00337FE8.Colour.B = colour.B;
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer + 1);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
 #endif
@@ -263,7 +264,7 @@ void cFont::textShadowed(float scale, float x, float y, const unsigned short* fo
     va_start(args, format);
     USTR_vsprintf(buffer, format, args);
 
-    int layer = cAppMan::TheAppMan->Unknown724->GetDrawLayer() - 1;
+    int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1;
     tARGB colour = D_00337FE8.Colour;
     D_00337FE8.Colour.R = 0.0f;
     D_00337FE8.Colour.G = 0.0f;
@@ -271,12 +272,12 @@ void cFont::textShadowed(float scale, float x, float y, const unsigned short* fo
     if (layer < 0) {
         layer = 0;
     }
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
     D_00337FE8.Colour.R = colour.R;
     D_00337FE8.Colour.G = colour.G;
     D_00337FE8.Colour.B = colour.B;
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer + 1);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
 #endif
@@ -625,7 +626,7 @@ void cUnknown19E388::drawTypedWithCursor(int align, float scale, float x, float 
         width += scale * 6.0f;
     }
     float height = Unknown00->MaxCharHeight * scale;
-    cAppMan::TheAppMan->Unknown724->SetTexture(-1, 0);
+    cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     if (gTextCursorVisible && cursor) {
         D_00337FE8.drawRect(x + width + 3.0f, y, 10.0f, height);
     }

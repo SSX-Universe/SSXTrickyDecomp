@@ -36,10 +36,10 @@ void cAIUnknown28::initConfigs()
         Configs[i].Unknown3C = 0.151f;
         Configs[i].Unknown40 = 0.296f;
         Configs[i].Unknown44 = 0.525f;
-        Configs[i].Unknown48[0] = 0;
-        Configs[i].Unknown48[1] = 0;
-        Configs[i].Unknown48[2] = 0;
-        Configs[i].Unknown54 = 0.0f;
+        Configs[i].ScreenColour[0] = 0;
+        Configs[i].ScreenColour[1] = 0;
+        Configs[i].ScreenColour[2] = 0;
+        Configs[i].SnowChance = 0.0f;
         Configs[i].Unknown58 = 10.0f;
         Configs[i].Unknown5C = 10000.0f;
         Configs[i].Unknown60 = 30000.0f;
@@ -76,10 +76,10 @@ void cAIUnknown28::initConfigs()
     Configs[1].Unknown3C = 0.04598931f;
     Configs[1].Unknown40 = 0.25927883f;
     Configs[1].Unknown44 = 0.818806f;
-    Configs[1].Unknown48[0] = 7;
-    Configs[1].Unknown48[1] = 0;
-    Configs[1].Unknown48[2] = 38;
-    Configs[1].Unknown54 = 1.0f;
+    Configs[1].ScreenColour[0] = 7;
+    Configs[1].ScreenColour[1] = 0;
+    Configs[1].ScreenColour[2] = 38;
+    Configs[1].SnowChance = 1.0f;
     Configs[1].Unknown58 = 10.012498f;
     Configs[1].Unknown5C = 20000.0f;
     Configs[1].Unknown60 = 29001.135f;
@@ -115,10 +115,10 @@ void cAIUnknown28::initConfigs()
     Configs[3].Unknown3C = 0.151f;
     Configs[3].Unknown40 = 0.296f;
     Configs[3].Unknown44 = 0.525f;
-    Configs[3].Unknown48[0] = 47;
-    Configs[3].Unknown48[1] = 39;
-    Configs[3].Unknown48[2] = 126;
-    Configs[3].Unknown54 = 0.0f;
+    Configs[3].ScreenColour[0] = 47;
+    Configs[3].ScreenColour[1] = 39;
+    Configs[3].ScreenColour[2] = 126;
+    Configs[3].SnowChance = 0.0f;
     Configs[3].Unknown58 = 10.0f;
     Configs[3].Unknown5C = 10000.0f;
     Configs[3].Unknown60 = 26030.574f;
@@ -154,10 +154,10 @@ void cAIUnknown28::initConfigs()
     Configs[6].Unknown3C = 0.151f;
     Configs[6].Unknown40 = 0.296f;
     Configs[6].Unknown44 = 0.525f;
-    Configs[6].Unknown48[0] = 0;
-    Configs[6].Unknown48[1] = 0;
-    Configs[6].Unknown48[2] = 0;
-    Configs[6].Unknown54 = 0.0f;
+    Configs[6].ScreenColour[0] = 0;
+    Configs[6].ScreenColour[1] = 0;
+    Configs[6].ScreenColour[2] = 0;
+    Configs[6].SnowChance = 0.0f;
     Configs[6].Unknown58 = 10.0f;
     Configs[6].Unknown5C = 10000.0f;
     Configs[6].Unknown60 = 49548.52f;
@@ -193,10 +193,10 @@ void cAIUnknown28::initConfigs()
     Configs[8].Unknown3C = 0.151f;
     Configs[8].Unknown40 = 0.296f;
     Configs[8].Unknown44 = 0.525f;
-    Configs[8].Unknown48[0] = 6;
-    Configs[8].Unknown48[1] = 22;
-    Configs[8].Unknown48[2] = 98;
-    Configs[8].Unknown54 = 0.0f;
+    Configs[8].ScreenColour[0] = 6;
+    Configs[8].ScreenColour[1] = 22;
+    Configs[8].ScreenColour[2] = 98;
+    Configs[8].SnowChance = 0.0f;
     Configs[8].Unknown58 = 10.0f;
     Configs[8].Unknown5C = 10000.0f;
     Configs[8].Unknown60 = 30000.0f;
@@ -232,10 +232,10 @@ void cAIUnknown28::initConfigs()
     Configs[2].Unknown3C = 0.151f;
     Configs[2].Unknown40 = 0.296f;
     Configs[2].Unknown44 = 0.525f;
-    Configs[2].Unknown48[0] = 48;
-    Configs[2].Unknown48[1] = 38;
-    Configs[2].Unknown48[2] = 130;
-    Configs[2].Unknown54 = 0.0f;
+    Configs[2].ScreenColour[0] = 48;
+    Configs[2].ScreenColour[1] = 38;
+    Configs[2].ScreenColour[2] = 130;
+    Configs[2].SnowChance = 0.0f;
     Configs[2].Unknown58 = 10.0f;
     Configs[2].Unknown5C = 10000.0f;
     Configs[2].Unknown60 = 30000.0f;
@@ -271,10 +271,10 @@ void cAIUnknown28::initConfigs()
     Configs[5].Unknown3C = 0.18520367f;
     Configs[5].Unknown40 = 0.13057883f;
     Configs[5].Unknown44 = 0.4271878f;
-    Configs[5].Unknown48[0] = 3;
-    Configs[5].Unknown48[1] = 8;
-    Configs[5].Unknown48[2] = 188;
-    Configs[5].Unknown54 = 0.0f;
+    Configs[5].ScreenColour[0] = 3;
+    Configs[5].ScreenColour[1] = 8;
+    Configs[5].ScreenColour[2] = 188;
+    Configs[5].SnowChance = 0.0f;
     Configs[5].Unknown58 = 10.0f;
     Configs[5].Unknown5C = 10000.0f;
     Configs[5].Unknown60 = 17437.762f;
@@ -310,10 +310,10 @@ void cAIUnknown28::initConfigs()
     Configs[10].Unknown3C = 0.151f;
     Configs[10].Unknown40 = 0.296f;
     Configs[10].Unknown44 = 0.525f;
-    Configs[10].Unknown48[0] = 0;
-    Configs[10].Unknown48[1] = 0;
-    Configs[10].Unknown48[2] = 16;
-    Configs[10].Unknown54 = 0.0f;
+    Configs[10].ScreenColour[0] = 0;
+    Configs[10].ScreenColour[1] = 0;
+    Configs[10].ScreenColour[2] = 16;
+    Configs[10].SnowChance = 0.0f;
     Configs[10].Unknown58 = 10.0f;
     Configs[10].Unknown5C = 10000.0f;
     Configs[10].Unknown60 = 40000.0f;
@@ -349,10 +349,10 @@ void cAIUnknown28::initConfigs()
     Configs[7].Unknown3C = 0.151f;
     Configs[7].Unknown40 = 0.296f;
     Configs[7].Unknown44 = 0.525f;
-    Configs[7].Unknown48[0] = 54;
-    Configs[7].Unknown48[1] = 119;
-    Configs[7].Unknown48[2] = 196;
-    Configs[7].Unknown54 = 0.0f;
+    Configs[7].ScreenColour[0] = 54;
+    Configs[7].ScreenColour[1] = 119;
+    Configs[7].ScreenColour[2] = 196;
+    Configs[7].SnowChance = 0.0f;
     Configs[7].Unknown58 = 10.0f;
     Configs[7].Unknown5C = 10000.0f;
     Configs[7].Unknown60 = 40000.0f;
@@ -388,10 +388,10 @@ void cAIUnknown28::initConfigs()
     Configs[0].Unknown3C = 0.151f;
     Configs[0].Unknown40 = 0.296f;
     Configs[0].Unknown44 = 0.525f;
-    Configs[0].Unknown48[0] = 52;
-    Configs[0].Unknown48[1] = 115;
-    Configs[0].Unknown48[2] = 195;
-    Configs[0].Unknown54 = 0.0f;
+    Configs[0].ScreenColour[0] = 52;
+    Configs[0].ScreenColour[1] = 115;
+    Configs[0].ScreenColour[2] = 195;
+    Configs[0].SnowChance = 0.0f;
     Configs[0].Unknown58 = 10.0f;
     Configs[0].Unknown5C = 10000.0f;
     Configs[0].Unknown60 = 30000.0f;
@@ -427,10 +427,10 @@ void cAIUnknown28::initConfigs()
     Configs[11].Unknown3C = 0.151f;
     Configs[11].Unknown40 = 0.296f;
     Configs[11].Unknown44 = 0.525f;
-    Configs[11].Unknown48[0] = 165;
-    Configs[11].Unknown48[1] = 201;
-    Configs[11].Unknown48[2] = 236;
-    Configs[11].Unknown54 = 0.0f;
+    Configs[11].ScreenColour[0] = 165;
+    Configs[11].ScreenColour[1] = 201;
+    Configs[11].ScreenColour[2] = 236;
+    Configs[11].SnowChance = 0.0f;
     Configs[11].Unknown58 = 10.0f;
     Configs[11].Unknown5C = 10000.0f;
     Configs[11].Unknown60 = 30000.0f;
@@ -466,10 +466,10 @@ void cAIUnknown28::initConfigs()
     Configs[4].Unknown3C = 0.01296179f;
     Configs[4].Unknown40 = 0.21340518f;
     Configs[4].Unknown44 = 0.3202489f;
-    Configs[4].Unknown48[0] = 49;
-    Configs[4].Unknown48[1] = 56;
-    Configs[4].Unknown48[2] = 106;
-    Configs[4].Unknown54 = 0.2500495f;
+    Configs[4].ScreenColour[0] = 49;
+    Configs[4].ScreenColour[1] = 56;
+    Configs[4].ScreenColour[2] = 106;
+    Configs[4].SnowChance = 0.2500495f;
     Configs[4].Unknown58 = 10.0f;
     Configs[4].Unknown5C = 10000.0f;
     Configs[4].Unknown60 = 28506.406f;
@@ -997,7 +997,7 @@ float terrainIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tInt
 {
     float best = 1.0e20f;
     float ideal = test->GetIdealParam();
-    bool noGems = D_0032B390.Roster.Unknown320 != 3 && D_0032B390.Roster.Unknown320 != 5;
+    bool noGems = D_0032B390.Roster.Mode != 3 && D_0032B390.Roster.Mode != 5;
     const t4Vector& center = test->boxCenter;
     tIntersectInfo hit;
     int minX;
@@ -1091,7 +1091,7 @@ float staticObjectIntersect(cObjUnknown346488* table, cWorldIntersectType* test,
                     tPS2INode* node = &group->Unknown38INodes[i];
                     if (!node->isEmpty() && test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
                         const tAIUnknownRoster* roster = D_0032B390.getRoster();
-                        int numModels = roster->Unknown320 == 3 || roster->Unknown320 == 5 ?
+                        int numModels = roster->Mode == 3 || roster->Mode == 5 ?
                                             node->NumModelsAndGemsInside :
                                             node->NumModelsInside;
                         for (int j = 0; j < numModels; j++) {

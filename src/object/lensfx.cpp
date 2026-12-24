@@ -52,9 +52,9 @@ cLensFXObjNode::cLensFXObjNode(const int bucket) : cBxObjNode(bucket)
     for (int buffer = 0; buffer < 2; buffer++) {
         NumViews[buffer] = 0;
     }
-    cAppMan::TheAppMan->Unknown724->SetLensFXCallBack(_drawFrameCallBack, this);
+    cAppMan::TheAppMan->GraphicsMan->SetLensFXCallBack(_drawFrameCallBack, this);
     Intensity = 1.0f;
-    Texture = cAppMan::TheAppMan->Unknown30->Textures[28];
+    Texture = cAppMan::TheAppMan->EffectsLoader->Textures[28];
 }
 #endif
 
@@ -62,7 +62,7 @@ INCLUDE_ASM("object/lensfx", _$_14cLensFXObjNode);
 #ifdef SKIP_ASM
 cLensFXObjNode::~cLensFXObjNode()
 {
-    cAppMan::TheAppMan->Unknown724->SetLensFXCallBack(0, 0);
+    cAppMan::TheAppMan->GraphicsMan->SetLensFXCallBack(0, 0);
 }
 #endif
 
@@ -71,17 +71,17 @@ INCLUDE_ASM("object/lensfx", render__14cLensFXObjNode);
 // Fills the current view's camera and starts its halos; the buffer is ready when its last view is filled.
 void cLensFXObjNode::render()
 {
-    View = cAppMan::TheAppMan->Unknown730->CurrentView;
+    View = cAppMan::TheAppMan->Game->CurrentView;
     if (View == 0) {
         Buffer = (Buffer + 1) & 1;
     }
-    NumViews[Buffer] = cAppMan::TheAppMan->Unknown730->Unknown298;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    NumViews[Buffer] = cAppMan::TheAppMan->Game->NumViews;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     Views[Buffer][View].mViewRect = graphics->GetViewportWindow();
     Views[Buffer][View].mViewMat = graphics->GetView();
     graphics->GetViewportPerspective(Views[Buffer][View].mFOV, Views[Buffer][View].mZNear, Views[Buffer][View].mZFar);
     NumHalos[Buffer][View] = 0;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
     Unknown2FC4[0] = Intensity * settings->Unknown3C;
     Unknown2FC4[1] = Intensity * settings->Unknown40;
     Unknown2FC4[2] = Intensity * settings->Unknown44;
@@ -133,8 +133,8 @@ INCLUDE_ASM("object/lensfx", placeHalos__14cLensFXObjNode);
 // 99.6%, see doc/problematic_functions.md
 void cLensFXObjNode::placeHalos()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
     int numHalos = NumHalos[Buffer][View]; // read once, before the calls in the loop
     for (int i = 0; i < numHalos; i++) {
         tLensHalo* halo = &Halos[Buffer][View][i];
@@ -268,13 +268,13 @@ INCLUDE_ASM("object/lensfx", placeSun__14cLensFXObjNode);
 void cLensFXObjNode::placeSun()
 {
     tLensSun* sun = &Suns[Buffer][View];
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
     if (!settings->SunEnabled) {
         sun->Active = 0;
         return;
     }
 
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     // A sun beyond the far plane is brought in front of it and made smaller.
     float distance;
     float size;

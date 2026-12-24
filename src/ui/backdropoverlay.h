@@ -26,7 +26,7 @@ public:
     // Descriptive name: Sets the overlay up when it's shown for a player.
     virtual void onShow(int arg);
     // Descriptive name: Tells whether a message is up.
-    bool hasMessage() const { return Unknown328[0] != 0; }
+    bool hasMessage() const { return MessageLines[0] != 0; }
 
     void func_001A8FA0(float x, float y, float time, float unknown);
     // Descriptive name: draws a percentage bar for a change from one value to another, with the new value and a word
@@ -59,8 +59,10 @@ public:
     void func_001A8E10();
     void func_001A8F28();
 
-    /* 0x2C */ float Unknown2C;
-    /* 0x30 */ float Unknown30;
+    // Descriptive name: The height the panel is drawn with, growing while it opens.
+    /* 0x2C */ float PanelHeight;
+    // Descriptive name: How much the panel's height grows each frame.
+    /* 0x30 */ float PanelHeightStep;
     /* 0x34 */ float Unknown34;
     /* 0x38 */ float Unknown38;
     /* 0x3C */ float Unknown3C;
@@ -69,29 +71,46 @@ public:
     /* 0x48 */ float Unknown48;
     /* 0x4C */ float Unknown4C;
     /* 0x50 */ float Unknown50;
-    /* 0x54 */ float Unknown54;
-    /* 0x58 */ float Unknown58;
+    // Descriptive name: How much the panel's alpha grows each frame.
+    /* 0x54 */ float PanelAlphaStep;
+    // Descriptive name: The alpha the panel fades in to.
+    /* 0x58 */ float PanelFullAlpha;
     /* 0x5C */ float Unknown5C;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ float Unknown64;
-    /* 0x68 */ float Unknown68;
+    // Descriptive name: Which ways the panel comes in: bits for fading, sliding and growing.
+    /* 0x60 */ int PanelFlags;
+    // Descriptive name: How far the text is from its place sideways while it slides in.
+    /* 0x64 */ float TextX;
+    // Descriptive name: How far the text slides sideways each frame.
+    /* 0x68 */ float TextStepX;
     /* 0x6C */ float Unknown6C;
-    /* 0x70 */ float Unknown70;
-    /* 0x74 */ float Unknown74;
-    /* 0x78 */ float Unknown78;
-    /* 0x7C */ int Unknown7C;
-    /* 0x80 */ float Unknown80;
-    /* 0x84 */ float Unknown84;
-    /* 0x88 */ float Unknown88;
-    /* 0x8C */ float Unknown8C;
-    /* 0x90 */ int Unknown90;
+    // Descriptive name: The alpha that scales the text's colours while it fades in.
+    /* 0x70 */ float TextAlpha;
+    // Descriptive name: How much the text's alpha grows each frame.
+    /* 0x74 */ float TextAlphaStep;
+    // Descriptive name: The frames to wait before the text comes in.
+    /* 0x78 */ float TextDelay;
+    // Descriptive name: Which ways the text comes in: bits for fading and sliding.
+    /* 0x7C */ int TextFlags;
+    // Descriptive name: How far the title is from its place sideways while it slides in.
+    /* 0x80 */ float TitleX;
+    // Descriptive name: How far the title slides sideways each frame.
+    /* 0x84 */ float TitleStepX;
+    // Descriptive name: How far the title is from its place up or down while it slides in.
+    /* 0x88 */ float TitleY;
+    // Descriptive name: How far the title slides up or down each frame.
+    /* 0x8C */ float TitleStepY;
+    // Descriptive name: Which ways the title comes in: bits for sliding sideways and down.
+    /* 0x90 */ int TitleFlags;
     /* 0x94 */ cUnknown1F10C0 Unknown94;
-    /* 0x328 */ const unsigned short* Unknown328[2];
+    // Descriptive name: The two lines of the message that is shown, 0 for none.
+    /* 0x328 */ const unsigned short* MessageLines[2];
     /* 0x330 */ const unsigned short* Unknown330;
     /* 0x334 */ const unsigned short* Unknown334;
     /* 0x338 */ const unsigned short* Unknown338;
-    /* 0x33C */ float Unknown33C; // the width of the widest line
-    /* 0x340 */ float Unknown340; // the height
+    // Descriptive name: The width of the message's widest line.
+    /* 0x33C */ float MessageWidth; // the width of the widest line
+    // Descriptive name: The height of the message's box.
+    /* 0x340 */ float MessageHeight; // the height
     /* 0x344 */ float Unknown344;
 };
 

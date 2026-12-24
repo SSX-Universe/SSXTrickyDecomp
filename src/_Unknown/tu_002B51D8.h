@@ -27,7 +27,7 @@ public:
     void setStyle(int value)
     {
         ListKind = value;
-        Unknown13C = value == 4;
+        FlipInput = value == 4;
     }
     virtual void render(int value);
     virtual void renderText();
@@ -61,12 +61,12 @@ public:
             List.traverseFlat(&op);
             t4Vector offset = value;
             offset.Vector.W = 0;
-            Unknown80 += offset;
-            if (Unknown148) {
-                Unknown148->unknownSlot13(value);
+            Position += offset;
+            if (PreviousArrow) {
+                PreviousArrow->unknownSlot13(value);
             }
-            if (Unknown14C) {
-                Unknown14C->unknownSlot13(value);
+            if (NextArrow) {
+                NextArrow->unknownSlot13(value);
             }
         }
         if (Unknown194) {
@@ -95,21 +95,21 @@ public:
     virtual void setSelectedByIndex(int index)
     {
         cList& entries = List;
-        cFE3DWidget* previous = Unknown140;
+        cFE3DWidget* previous = Selected;
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(entries.getByIndex(index));
         if (widget) {
-            if (Unknown140) {
-                Unknown140->setFocus(0);
+            if (Selected) {
+                Selected->setFocus(0);
             }
-            if (Unknown0A0) {
+            if (Focused) {
                 widget->setFocus(1);
             }
-            Unknown140 = widget;
+            Selected = widget;
         }
         if (ListKind == 2) {
-            moveToSelection(static_cast<cFE3DWidget*>(entries.first()), Unknown140, 1);
-        } else if (ListKind != 1 && Unknown140 != previous) {
-            moveToSelection(previous, Unknown140, 1);
+            moveToSelection(static_cast<cFE3DWidget*>(entries.first()), Selected, 1);
+        } else if (ListKind != 1 && Selected != previous) {
+            moveToSelection(previous, Selected, 1);
         }
     }
     // Descriptive name: Whether this is a list; only cFE3DWList returns 1.

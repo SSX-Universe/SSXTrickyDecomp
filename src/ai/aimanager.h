@@ -76,13 +76,13 @@ public:
     const char* getAIStateName() { return AIStateName; }
     int getAITick() { return Tick; }
     float func_00114BE0() { return Unknown08; }
-    int func_00114BC8() { return Unknown88 - (Unknown80 + Unknown84); }
-    int func_00114BB8() { return Unknown88 - Unknown84; }
-    int func_00114BA8() { return Unknown7C + Unknown84; }
+    int func_00114BC8() { return NumberOfRidersAllocated - (NumberOfComputersAllocated + Unknown84); }
+    int func_00114BB8() { return NumberOfRidersAllocated - Unknown84; }
+    int func_00114BA8() { return NumberOfPlayersAllocated + Unknown84; }
 
     // How many riders there are (SSX 3's inline; its NumberOfRidersAllocated).
-    int getNumRiders() const { return Unknown88; }
-    int getNumPlayers() { return Unknown7C; } // PSP map; SSX 3's inline too
+    int getNumRiders() const { return NumberOfRidersAllocated; }
+    int getNumPlayers() { return NumberOfPlayersAllocated; } // PSP map; SSX 3's inline too
 
     /* 0x24 */ cPreRaceHandler PreRaceHandler;
     /* 0x2C */ cStartRaceHandler StartRaceHandler;
@@ -98,15 +98,17 @@ public:
     /* 0x60 */ cAIStateHandler* PreviousAIStateHandler;
     /* 0x64 */ cAIStateHandler* CurrentAIStateHandler;
     /* 0x68 */ const char* AIStateName;
-    /* 0x6C */ cInput* Unknown6C[4];
-    /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
-    /* 0x80 */ int Unknown80; // the number of computer riders (func_00115100)
-    /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (startReplayCamera)
-    /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
-    /* 0x8C */ cPlayer* Unknown8C[4];
-    /* 0x9C */ cComputer* Unknown9C[6];
+    // Descriptive name: The players' inputs, one for each player.
+    /* 0x6C */ cInput* Inputs[4];
+    /* 0x7C */ int NumberOfPlayersAllocated; // a count (of Players)
+    /* 0x80 */ int NumberOfComputersAllocated; // the number of computer riders (func_00115100)
+    /* 0x84 */ int Unknown84; // a count too: Players holds NumberOfPlayersAllocated + Unknown84 (startReplayCamera)
+    // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
+    /* 0x88 */ int NumberOfRidersAllocated;
+    /* 0x8C */ cPlayer* Players[4];
+    /* 0x9C */ cComputer* Computers[6];
     /* 0xB4 */ void* UnknownB4[4]; // only cleared in what is decompiled
-    /* 0xC4 */ cBoarder* Boarders[6]; // the riders, Unknown88 of them
+    /* 0xC4 */ cBoarder* Boarders[6]; // the riders, NumberOfRidersAllocated of them
     /* 0xDC */ bool UnknownDC;
     /* 0xE0 */ bool UnknownE0;
     /* 0xE4 */ bool UnknownE4[6];

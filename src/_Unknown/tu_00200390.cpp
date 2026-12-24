@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00200390", renderModels__FP17cObjUnknown346488);
 // Draws the instances of the groups in view.
 void renderModels(cObjUnknown346488* obj)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 2, 0.01f);
     graphics->SetBlendMode(3);
     for (int i = 0; i < 128; i++) {
@@ -33,7 +33,7 @@ void renderModels(cObjUnknown346488* obj)
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Unknown38INodes[j];
             int count;
-            if (D_0032B390.getRoster()->Unknown320 == 3 || D_0032B390.getRoster()->Unknown320 == 5) {
+            if (D_0032B390.getRoster()->Mode == 3 || D_0032B390.getRoster()->Mode == 5) {
                 count = inode->NumModelsAndGemsInside;
             } else {
                 count = inode->NumModelsInside;
@@ -65,7 +65,7 @@ INCLUDE_ASM("_Unknown/tu_00200390", renderInstance__FP17cObjUnknown346488P15tIns
 void renderInstance(cObjUnknown346488* obj, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
 {
     tModelRecord* model = inst->m_Model;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool hidden = !(inst->m_iFlags & 1);
     if (!hidden) {
         graphics->RenderModel(model, model->UnknownC, *transform, &lights->Matrix0, 0, 0);
@@ -79,8 +79,8 @@ INCLUDE_ASM("_Unknown/tu_00200390", addHalos__FP17cObjUnknown346488P14cLensFXObj
 // Descriptive name: Adds the halos of the lights.
 void addHalos(cObjUnknown346488* obj, cLensFXObjNode* node)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
     for (int i = 0; i < 0xA2; i++) {
         tPS2TGroup* group = obj->Unknown3C.getGroup(i);
         if (!group) {

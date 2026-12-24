@@ -15,14 +15,14 @@ INCLUDE_ASM("object/objnodes", render__15cTerrainObjNode);
 #ifdef SKIP_ASM
 void cTerrainObjNode::render()
 {
-    cGame* game = cAppMan::TheAppMan->Unknown730;
+    cGame* game = cAppMan::TheAppMan->Game;
     const cAIUnknownView* view = &game->getCurrentView()->View;
     float value = 30000.0f;
-    if (game != 0 || game->Unknown2C != 0) {
-        if (game->Unknown298 >= 2) {
-            value = game->Unknown2C->Unknown64;
+    if (game != 0 || game->CourseConf != 0) {
+        if (game->NumViews >= 2) {
+            value = game->CourseConf->Unknown64;
         } else {
-            value = game->Unknown2C->Unknown60;
+            value = game->CourseConf->Unknown60;
         }
     }
     listGroupsNear(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
@@ -48,7 +48,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
     int index;
     int i = 0;
 
-    sprintf(name, "%s_sky", getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
+    sprintf(name, "%s_sky", getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
     char* key = name;
     for (;;) {
         if (stricmp_(key, kCourseFileNames[i]) == 0) {
@@ -80,9 +80,9 @@ void cSkyBoxObjNode::render()
     if (Data == 0) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Matrix transform = t4Matrix::Identity;
-    transform.Rows[3].Quad = cAppMan::TheAppMan->Unknown730->getCurrentView()->View.Position.Quad;
+    transform.Rows[3].Quad = cAppMan::TheAppMan->Game->getCurrentView()->View.Position.Quad;
     tLightMats lights;
     t4Vector direction0(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector direction1(0.0f, 0.0f, 0.0f, 0.0f);

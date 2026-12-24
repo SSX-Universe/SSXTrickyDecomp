@@ -1,6 +1,6 @@
 #include "common.h"
 
-// Two files of a board.
+// The texture files of a rider's head and helmet.
 struct tUnknown341CE8 {
     const char* Unknown0;
     const char* Unknown4;
@@ -54,20 +54,20 @@ void cBdrLoad::func_00201118(const char* name, tCharModel* model, cMdfArchive* f
 INCLUDE_ASM("_Unknown/tu_002010C8", buildBoarder__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
 // Descriptive name: sets the model the shadow is drawn with (cAIUnknown79C, beside setLoaded).
-// Retail keeps the address of rider->Unknown79C for it, not the rider's: with the member set in place buildBoarder falls
+// Retail keeps the address of rider->Model for it, not the rider's: with the member set in place buildBoarder falls
 // to 99.96%.
 static inline void setShadowModel(cAIUnknown79C& models, tCharModel* model)
 {
-    models.Unknown3F20 = model;
+    models.ShadowModel = model;
 }
 
 // Gives what was loaded for a rider to it: the parts of its models, its head and its board's textures.
 void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
 {
-    while (Unknown00 && !cAppMan::TheAppMan->Unknown724->IsRenderIdle()) {
+    while (Unknown00 && !cAppMan::TheAppMan->GraphicsMan->IsRenderIdle()) {
     }
     cBoarder* rider = slot->Boarder;
-    tAIUnknownEntry* entry = rider->Unknown464;
+    tAIUnknownEntry* entry = rider->Entry;
     cAIUnknown4838* textures = &rider->Unknown4838;
     if (slot->Flags.has8()) {
         rider->initAnimation();
@@ -84,10 +84,10 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
                 lods[count++] = i;
             }
         }
-        rider->Unknown79C.allocModels(count);
+        rider->Model.allocModels(count);
         for (int i = 0; i < count; i++) {
             int lod = lods[i];
-            const char* headName = kRiderHeadParts[lod == 3][entry->Unknown40][entry->Unknown44];
+            const char* headName = kRiderHeadParts[lod == 3][entry->IsGoofy][entry->BoardKind];
             int numParts = 0;
             if (headName) {
                 numParts++;
@@ -102,10 +102,10 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
                     numParts++;
                 }
             }
-            tCharModel* model = &rider->Unknown79C.getModels()[i];
+            tCharModel* model = &rider->Model.getModels()[i];
             model->allocParts(numParts);
             if (lod == 3) {
-                setShadowModel(rider->Unknown79C, model);
+                setShadowModel(rider->Model, model);
             }
             func_00201118(kRiderModelParts[entry->Unknown50][lod][0], model, &character);
             func_00201118(headName, model, &head);
@@ -128,13 +128,13 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
             }
         }
         for (int i = 0; i < count; i++) {
-            func_00201118(kRiderHeadParts[lods[i] == 3][entry->Unknown40][entry->Unknown44], &rider->Unknown79C.getModels()[i],
+            func_00201118(kRiderHeadParts[lods[i] == 3][entry->IsGoofy][entry->BoardKind], &rider->Model.getModels()[i],
                           &head);
         }
     } else {
     }
     if (slot->Flags.has11() || slot->Flags.has8() || slot->Flags.has9()) {
-        rider->Unknown79C.addTextureNames(textures);
+        rider->Model.addTextureNames(textures);
         if (!slot->Unknown08) {
             for (int i = 0; i < 5; i++) {
                 if (slot->BoardData[i]) {
@@ -152,16 +152,16 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
             }
         }
         if (slot->Flags.has8() || slot->Flags.has9()) {
-            rider->Unknown79C.resolveTextures(textures);
+            rider->Model.resolveTextures(textures);
         }
     }
     if (slot->Flags.has8() || slot->Flags.has9()) {
-        rider->Unknown79C.func_00207198(rider->Unknown4AE0, entry->Unknown60);
+        rider->Model.func_00207198(rider->DefaultBones, entry->Scale);
     }
     if (slot->Flags.has8() || slot->Flags.has9()) {
-        rider->Unknown79C.setScale(entry->Unknown60);
+        rider->Model.setScale(entry->Scale);
     }
-    rider->Unknown79C.setLoaded(1);
+    rider->Model.setLoaded(1);
 }
 #endif
 
@@ -177,7 +177,7 @@ INCLUDE_ASM("_Unknown/tu_002010C8", loadBoarder__8cBdrLoadP8cBoarderiG14tUnknown
 #ifdef SKIP_ASM
 void cBdrLoad::loadBoarder(cBoarder* rider, int arg, tUnknown201A98 flags)
 {
-    tAIUnknownEntry* entry = rider->Unknown464;
+    tAIUnknownEntry* entry = rider->Entry;
     tBdrLoadSlot data;
     tBdrLoadSlot* slot = &data;
     MEM_copy(&slot->Flags, &flags, sizeof(flags));
@@ -418,7 +418,7 @@ INCLUDE_ASM("_Unknown/tu_002010C8", startLoad__13cAsyncBdrLoadP8cBoarderiG14tUnk
 #ifdef SKIP_ASM
 int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tUnknown201A98 flags)
 {
-    tAIUnknownEntry* entry = rider->Unknown464;
+    tAIUnknownEntry* entry = rider->Entry;
     for (int i = 0; i < 12; i++) {
         tBdrLoadSlot* slot = &Slots[i];
         if (slot->State == 0) {
@@ -490,11 +490,11 @@ void cAsyncBdrLoad::finishLoad(int index)
             slot->BoardData[i] = 0;
         }
     }
-    if (rider->Unknown79C.isLoaded()) {
+    if (rider->Model.isLoaded()) {
         if (slot->Flags.has8()) {
             rider->func_00116A18(!slot->Flags.Unknown13);
         } else if (slot->Flags.has9()) {
-            resetBoards(&rider->Unknown79C);
+            resetBoards(&rider->Model);
         }
     }
     buildBoarder(slot);

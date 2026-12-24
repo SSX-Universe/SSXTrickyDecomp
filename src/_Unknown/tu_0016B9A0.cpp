@@ -138,12 +138,12 @@ INCLUDE_ASM("_Unknown/tu_0016B9A0", isLastCourse__14tAIUnknown320C);
 bool tAIUnknown320C::isLastCourse()
 {
     int index;
-    if (Roster->Unknown320 == 4) {
-        findRaceOrder(Roster->Unknown31C, &index);
+    if (Roster->Mode == 4) {
+        findRaceOrder(Roster->Course, &index);
         return index == 7;
     }
-    if (Roster->Unknown320 == 5) {
-        findShowoffOrder(Roster->Unknown31C, &index);
+    if (Roster->Mode == 5) {
+        findShowoffOrder(Roster->Course, &index);
         return index == 7;
     }
     return false;
@@ -174,7 +174,7 @@ void tAIUnknown320C::setup()
         Values[i] = -1;
     }
     Unknown18 = 0.0f;
-    if (Roster->Unknown320 == 4) {
+    if (Roster->Mode == 4) {
         setupRace();
     } else {
         setupShowoff();

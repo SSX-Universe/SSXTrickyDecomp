@@ -126,10 +126,13 @@ public:
     /* 0x420 */ bool Unknown420;
     /* 0x424 */ float Unknown424;
     /* 0x428 */ int Mode;
-    /* 0x42C */ tCamShot Unknown42C;
-    /* 0x484 */ tCamShot Unknown484;
+    // Descriptive name: The shot the camera shows, moved a little to the wanted one each frame.
+    /* 0x42C */ tCamShot Shot;
+    // Descriptive name: The shot the camera moves to.
+    /* 0x484 */ tCamShot WantedShot;
     /* 0x4DC */ t3Vector Unknown4DC;
-    /* 0x4E8 */ tCamTarget Unknown4E8[26];
+    // Descriptive name: What the camera can follow: the riders first.
+    /* 0x4E8 */ tCamTarget Targets[26];
     /* 0x828 */ tCamTarget Unknown828[26];
     /* 0xB68 */ tCamTarget UnknownB68[26];
     /* 0xEA8 */ int UnknownEA8;

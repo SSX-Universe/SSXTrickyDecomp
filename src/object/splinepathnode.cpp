@@ -183,10 +183,10 @@ INCLUDE_ASM("object/splinepathnode", updateSpeed__15cSplinePathNodeP8t4Vector);
 #ifdef SKIP_ASM
 void cSplinePathNode::updateSpeed(t4Vector* direction)
 {
-    cPlayer* last = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
-    for (int i = 1; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumPlayers(); i++) {
-        cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i];
-        if (player->Unknown110 < last->Unknown110) {
+    cPlayer* last = cAppMan::TheAppMan->Game->AI->Players[0];
+    for (int i = 1; i < cAppMan::TheAppMan->Game->AI->getNumPlayers(); i++) {
+        cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[i];
+        if (player->RaceRanking < last->RaceRanking) {
             last = player;
         }
     }
@@ -239,7 +239,7 @@ void cSplinePathNode::render()
     if (Unknown3C) {
         Path.draw(&Unknown54);
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tModelRecord* model = Instance->m_Model;
     for (int i = 0; i < NumPoses; i++) {
         t4Vector min = Unknown80 + Poses[i].Position;

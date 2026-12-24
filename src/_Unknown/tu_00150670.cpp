@@ -137,7 +137,7 @@ INCLUDE_ASM("_Unknown/tu_00150670", addHit__14cUnknown150A70RC8t4VectorT1);
 void cUnknown150A70::addHit(const t4Vector& velocity, const t4Vector& normal)
 {
     float level = bracket(0.0f, velocity * normal * -1.3888888f, 2.0f);
-    if (level > 0.3f && !(cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback())) {
+    if (level > 0.3f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, level * 1.6666666f, 0.1f) * 60.0f));
     }
     if (Unknown4 < level) {
@@ -150,7 +150,7 @@ INCLUDE_ASM("_Unknown/tu_00150670", addAmount__14cUnknown150A70f);
 #ifdef SKIP_ASM
 void cUnknown150A70::addAmount(float amount)
 {
-    if (amount > 0.5f && !(cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback())) {
+    if (amount > 0.5f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
     }
     Unknown4 = bracket(Unknown4, amount + 0.8f, 2.0f);
@@ -161,7 +161,7 @@ INCLUDE_ASM("_Unknown/tu_00150670", update__14cUnknown150A70);
 #ifdef SKIP_ASM
 void cUnknown150A70::update()
 {
-    if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback())) {
+    if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setLargeMotor(2, Unknown4 > 1.0f ? 1.0f : Unknown4);
         Unknown4 = Unknown4 * 0.98333335f - 0.025f;
         if (Unknown4 <= 0.0f) {

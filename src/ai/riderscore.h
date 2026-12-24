@@ -21,17 +21,17 @@ public:
     ~cAirPredictor() {}
     // Descriptive name. In line in the rider's constructor (__8cBoarder), which stores through a pointer to this
     // object kept in a register: a direct store to the rider's member doesn't give that.
-    void setRider(cBoarder* rider) { Unknown60 = rider; }
+    void setRider(cBoarder* rider) { Rider = rider; }
     // Descriptive name: a copy, as cBxCamera::updateTargets has in line.
-    t3Vector getUnknown10() const { return asVector3(Unknown10); }
+    t3Vector getUnknown10() const { return asVector3(GuessLandPosition); }
     // In line in resolve__14cWipeOutMotion, which reaches the two through a pointer to this object, and the members
     // after them directly.
-    float getUnknown08() const { return Unknown08; }
-    int getUnknown40() const { return Unknown40; }
+    float getUnknown08() const { return AirTimeLeft; }
+    int getUnknown40() const { return GuessLandSurface; }
     // Descriptive name. Every read of it from outside the class uses this: the audio's three (UpdateCrowdAnticipation,
     // Lift and UpdateJumpFade, which needs it), SayJumpRemark and the rider's update. SSX 3's class has such
     // getters for its air times (getCurrentAirTime, a PSP name).
-    float getUnknown44() const { return Unknown44; }
+    float getUnknown44() const { return TotalAirTime; }
     void reset();
     void func_00123B10();
     // Descriptive name: moves the prediction's times on by a frame.
@@ -40,17 +40,20 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
 
-    /* 0x08 */ float Unknown08; // the time until he lands; read by the audio (cBXAudio::GetCrowdTrickLevel)
-    /* 0x10 */ t4Vector Unknown10; // where he lands
-    /* 0x20 */ t4Vector Unknown20; // his velocity then; compared with where he faces
-    /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (getAirTurn)
-    /* 0x40 */ int Unknown40;      // a type
-    /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (Lift)
-    /* 0x48 */ float Unknown48;
-    /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (UpdateJumpFade)
-    /* 0x50 */ float Unknown50;
+    // Descriptive name: The seconds until he lands: the time of the whole flight less the time flown.
+    /* 0x08 */ float AirTimeLeft; // the time until he lands; read by the audio (cBXAudio::GetCrowdTrickLevel)
+    /* 0x10 */ t4Vector GuessLandPosition; // where he lands
+    /* 0x20 */ t4Vector GuessLandVelocity; // his velocity then; compared with where he faces
+    /* 0x30 */ t4Vector GuessLandNormal; // a direction: the rider's normal is this, tipped up (getAirTurn)
+    /* 0x40 */ int GuessLandSurface;      // a type
+    /* 0x44 */ float TotalAirTime; // the audio reads it at the rider's 0x57F4 (Lift)
+    /* 0x48 */ float ApexTime;
+    /* 0x4C */ float CurAirTime; // the audio fades the music over it and Unknown50 (UpdateJumpFade)
+    // Descriptive name: The seconds until the highest point of the flight, negative after it.
+    /* 0x50 */ float ApexTimeLeft;
     /* 0x54 */ char Unknown54[0xC];
-    /* 0x60 */ cBoarder* Unknown60; // the rider
+    // Descriptive name: The rider whose flight is predicted.
+    /* 0x60 */ cBoarder* Rider; // the rider
     /* 0x64 */ char Unknown64[0xC];
 };
 // descriptive name
@@ -78,14 +81,14 @@ struct tRiderScoreEvent {
 
 // The counts of a rider's run (unnamed): the part at 0x74 of cAIUnknown5820, cleared in one go.
 struct tAIUnknown5894 {
-    /* 0x00 */ int Unknown00; // the total of Angle30
-    /* 0x04 */ int Unknown04; // the total of Angle34
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
+    /* 0x00 */ int SpinDegs; // the total of Angle30
+    /* 0x04 */ int FlipDegs; // the total of Angle34
+    /* 0x08 */ int NumGrabs;
+    /* 0x0C */ int NumRails;
+    /* 0x10 */ int NumTricksLanded;
+    /* 0x14 */ int NumUberTricks;
+    /* 0x18 */ int NumResets;
+    /* 0x1C */ int NumWipeouts;
     /* 0x20 */ int AwardPoints;
     /* 0x24 */ int Awards500;
     /* 0x28 */ int Awards2000;
@@ -96,21 +99,24 @@ struct tAIUnknown5894 {
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ int Unknown40;
     /* 0x44 */ int Unknown44;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ float Unknown50; // seconds
-    /* 0x54 */ float Unknown54;
-    /* 0x58 */ float Unknown58;
-    /* 0x5C */ float Unknown5C; // the longest of the times added to Unknown50
-    /* 0x60 */ float Unknown60;
-    /* 0x64 */ float Unknown64;
-    /* 0x68 */ float Unknown68;
-    /* 0x6C */ float Unknown6C;
-    /* 0x70 */ int Unknown70;
-    /* 0x74 */ tTrickNameDef Unknown74; // the trick Unknown70 was scored by
-    /* 0x7C */ int Unknown7C;
+    /* 0x48 */ int NumFrags;
+    /* 0x4C */ int NumDeaths;
+    /* 0x50 */ float AirTime; // seconds
+    /* 0x54 */ float GrabTime;
+    // Descriptive name: The seconds spent on rails.
+    /* 0x58 */ float RailTime;
+    /* 0x5C */ float BiggestAirTime; // the longest of the times added to AirTime
+    /* 0x60 */ float BiggestGrabTime;
+    // Descriptive name: The longest time on one rail, in seconds.
+    /* 0x64 */ float BiggestRailTime;
+    // Descriptive name: The sum of the speeds of all frames in km/h, divided by SumTick for the average.
+    /* 0x68 */ float SumSpeedKmh;
+    /* 0x6C */ float SumTick;
+    /* 0x70 */ int BestTrickPoints;
+    /* 0x74 */ tTrickNameDef BestTrick; // the trick BestTrickPoints was scored by
+    /* 0x7C */ int TotalPoints;
     /* 0x80 */ int Unknown80;
-    /* 0x84 */ int Unknown84[6]; // tricks by the level of their points (func_0019E7A0)
+    /* 0x84 */ int TricksAtLevel[6]; // tricks by the level of their points (func_0019E7A0)
     /* 0x9C */ char Unknown9C[0x20];
 };
 
@@ -183,30 +189,33 @@ public:
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int Unknown08;
     /* 0x00C */ bool Unknown0C;
-    /* 0x010 */ int Unknown10;
+    /* 0x010 */ int InitTrickIsFakie;
     /* 0x014 */ int Unknown14;
     /* 0x018 */ int Unknown18;
     /* 0x01C */ int Unknown1C;
-    /* 0x020 */ int Unknown20;
+    /* 0x020 */ int InitTrickRailslideMode;
     /* 0x024 */ float Score;
     /* 0x028 */ float Multiplier;
-    /* 0x02C */ float Unknown2C;
+    /* 0x02C */ float CurGrabPowerPerTick;
     /* 0x030 */ int Angle30;
     /* 0x034 */ int Angle34;
-    /* 0x038 */ int Unknown38;
-    /* 0x03C */ int Unknown3C;
+    // Descriptive name: The frames the current grab has been held, -1 for none.
+    /* 0x038 */ int CurGrabHoldTicks;
+    // Descriptive name: The frames spent on the current rail, -1 off a rail.
+    /* 0x03C */ int CurTrickRailTicks;
     /* 0x040 */ int Unknown40;
-    /* 0x044 */ int Unknown44;
+    // Descriptive name: The frames spent in the air in the current trick, -1 on the ground.
+    /* 0x044 */ int CurTrickAirTicks;
     /* 0x048 */ int Best48;
     /* 0x04C */ int Best4C;
-    /* 0x050 */ float Unknown50;
-    /* 0x054 */ float Unknown54;
-    /* 0x058 */ int Unknown58;
-    /* 0x05C */ int Unknown5C;
-    /* 0x060 */ int Unknown60[3];
+    /* 0x050 */ float CurTrickTotalGrabHoldSec;
+    /* 0x054 */ float CurTrickMaxGrabHoldSec;
+    /* 0x058 */ int CurTrickNumGrabs;
+    /* 0x05C */ int CurTrickNumUbers;
+    /* 0x060 */ int CurTrickGrabList[3];
     // Descriptive name: The last trick named.
     /* 0x06C */ tTrickNameDef LastTrick; // the last trick named
-    /* 0x074 */ tAIUnknown5894 Unknown74;
+    /* 0x074 */ tAIUnknown5894 Totals;
     // Descriptive name: The last five tricks.
     /* 0x130 */ tTrickNameDef RecentTricks[5]; // the last tricks
     // Descriptive name: Which of the recent tricks is replaced next.

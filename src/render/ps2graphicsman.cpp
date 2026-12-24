@@ -366,10 +366,10 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
 {
     tViewportEntry* viewport = &ViewportStack[mViewportStackIdx];
     viewport->Projection = PROJECTION_PERSPECTIVE;
-    cGame* game = cAppMan::TheAppMan->Unknown730;
-    if (game && game->Unknown1C->CurrentAIState == AIS_PreRace) {
+    cGame* game = cAppMan::TheAppMan->Game;
+    if (game && game->AI->CurrentAIState == AIS_PreRace) {
         nearZ = nearZ < 100.0f ? 100.0f : nearZ;
-    } else if (cAppMan::TheAppMan->Unknown734) {
+    } else if (cAppMan::TheAppMan->FE3D) {
         nearZ = 10.0f;
     } else {
         nearZ = nearZ < 10.0f ? 10.0f : nearZ;
@@ -1295,7 +1295,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                     SetTextureClamp(1, 1);
                 }
             } else {
-                texture = cAppMan::TheAppMan->Unknown30->Textures[36];
+                texture = cAppMan::TheAppMan->EffectsLoader->Textures[36];
                 SetTextureClamp(0, 1);
                 func_001E91E8(4, 1);
                 tDrawState* state = mCurrentDrawState;
@@ -1328,7 +1328,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                 AddDMAToWorld(start, end, false);
             }
             if (material->Flags & 0x100) {
-                const float* weights = part->Unknown00->Unknown210;
+                const float* weights = part->Skeleton->MorphWeights;
                 start = VifPtr;
                 for (int j = 0; j < material->NumTracks; j++) {
                     morphBlock = part->MatrixBlocks[firstBlock + j];
@@ -1337,7 +1337,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                         blendMatrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
                     }
                     sendMatrices(morphBlock.Count, blendMatrices);
-                    if (part->Unknown00->Unknown288) {
+                    if (part->Skeleton->Unknown288) {
                         int numKeys = material->Tracks[j].NumKeys;
                         bool even = !(numKeys & 1);
                         if (!even) {
@@ -1454,8 +1454,8 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cAIUnknow
     int numBones = 0;
     int partOffsets[32];
     memset(partOffsets, 0, sizeof(partOffsets));
-    const tCharModel* charModel = model->Unknown3F18;
-    const t4Matrix* bones = model->Unknown3D80;
+    const tCharModel* charModel = model->Models;
+    const t4Matrix* bones = model->BoneMatrices;
     for (int i = 0; i < charModel->NumParts; i++) {
         const cUnknown205018* part = &charModel->Parts[i];
         partOffsets[part->Header->mPartId] = numBones;
@@ -1464,7 +1464,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cAIUnknow
         }
         numBones += part->Header->mNumBones;
     }
-    const tCharModel* shadow = model->Unknown3F20;
+    const tCharModel* shadow = model->ShadowModel;
     GenerateBlendedMatrices(gBoneMatrices, partOffsets, shadow->BlendedMatrices, shadow->NumBlendedMatrices, 0);
     int numParts = shadow->NumParts;
     for (int i = 0; i < numParts; i++) {
@@ -2394,7 +2394,7 @@ inline cLineBuilder::~cLineBuilder()
         header[1] = 0;
         header[2] = 0;
         header[3] = static_cast<unsigned long>(static_cast<unsigned int>(qwc - 2) | 0x50000000) << 32;
-        cAppMan::TheAppMan->Unknown724->AddDMAToWorld(DMATag, end, false);
+        cAppMan::TheAppMan->GraphicsMan->AddDMAToWorld(DMATag, end, false);
     }
 }
 

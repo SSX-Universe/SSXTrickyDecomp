@@ -34,7 +34,8 @@ public:
     const unsigned short* getText(int id); // the text of an id without its quotation marks
     void func_001843A0();
 
-    /* 0x0004 */ cMemCard* Unknown04;
+    // Descriptive name: The memory card.
+    /* 0x0004 */ cMemCard* MemCard;
     /* 0x0008 */ cFont Picture; // the font
     /* 0x0044 */ int Unknown44;
     /* 0x0048 */ cUnknown195FF0 Text;

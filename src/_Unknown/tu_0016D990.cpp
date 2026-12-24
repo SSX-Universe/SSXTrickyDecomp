@@ -33,7 +33,7 @@ void CamAnimation::start(int rider, bool flag, const t4Vector& position, float v
     Unknown30 = value;
     Rider = rider;
     Index = 0;
-    cBoarder* boarder = cAppMan::TheAppMan->Unknown730->getRider(rider);
+    cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(rider);
     int animation;
     if (Animations && (animation = Animations->Ids[Index]) >= 0) {
         Unknown10 = 1;
@@ -48,12 +48,12 @@ INCLUDE_ASM("_Unknown/tu_0016D990", update__12CamAnimation);
 #ifdef SKIP_ASM
 void CamAnimation::update()
 {
-    cBoarder* boarder = cAppMan::TheAppMan->Unknown730->getRider(Rider);
+    cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(Rider);
     if (Unknown14) {
         t4Vector zero(0.0f, 0.0f, 0.0f, 0.0f);
         boarder->putAt(Position, zero, 1, Unknown30, 0.0f);
     }
-    if (boarder->Unknown46C0.getCurrentAnimFramePercent(0) >= 1.0f) {
+    if (boarder->RiderAnim.getCurrentAnimFramePercent(0) >= 1.0f) {
         Index++;
         if (Animations->Ids[Index] < 0) {
             Index = 0;
@@ -67,8 +67,8 @@ INCLUDE_ASM("_Unknown/tu_0016D990", isDone__12CamAnimation);
 #ifdef SKIP_ASM
 bool CamAnimation::isDone()
 {
-    cBoarder* boarder = cAppMan::TheAppMan->Unknown730->getRider(Rider);
-    if (boarder && boarder->Unknown46C0.getCurrentAnimFramePercent(0) < 1.0f) {
+    cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(Rider);
+    if (boarder && boarder->RiderAnim.getCurrentAnimFramePercent(0) < 1.0f) {
         return false;
     }
     return true;

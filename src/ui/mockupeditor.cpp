@@ -159,7 +159,7 @@ INCLUDE_ASM("ui/mockupeditor", render__14cUnknown1D3BB0i);
 #ifdef SKIP_ASM
 void cUnknown1D3BB0::render(int selected)
 {
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x13);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
     D_00337FE8.setColour(Colour);
     float alpha = 1.0f;
     if (++gMockupBlinkTimer > 40) {
@@ -171,15 +171,15 @@ void cUnknown1D3BB0::render(int selected)
     D_00337FE8.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
-            drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, 1.0f, 1.0f);
         } else {
-            drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, ScaleX, ScaleY);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, ScaleX, ScaleY);
         }
     } else {
         char text[0x80];
         strcpy(text, "");
         if (Type == MOCKUPITEM_STRINGID) {
-            narrowText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), TextId));
+            narrowText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), TextId));
         } else if (Type == MOCKUPITEM_TEXT) {
             libc__strcpy_newlib_(text, Text);
         }
@@ -395,7 +395,7 @@ void cUnknown1D42F0::render()
 {
     if (Count > 0 && Visible) {
         D_00337FE8.Colour.A = 1.0f;
-        cAppMan::TheAppMan->Unknown60
+        cAppMan::TheAppMan->MenuFont
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
@@ -638,10 +638,12 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
 void cUnknown1D42F0::func_001D4DE8(int page)
 {
     if (page == 0) {
-        addText("test text", "tuvwxyz", cAppMan::TheAppMan->Unknown60, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
-        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->Unknown5C, 70.0f, 150.0f, 1.3f,
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->MenuFont, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f),
+            0);
+        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->TitleFont, 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
-        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->Unknown60, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->MenuFont, 70.0f, 200.0f, 1.0f,
+            tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
         addTexture("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
 }

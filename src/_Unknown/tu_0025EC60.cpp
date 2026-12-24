@@ -176,7 +176,7 @@ void loadCourse(cObjUnknown346488* obj, int course)
     if (course == -1) {
         numSlots = 1;
     } else {
-        switch (D_0032B390.Roster.Unknown31C) {
+        switch (D_0032B390.Roster.Course) {
         case 1:
         case 6:
         case 7:
@@ -194,9 +194,9 @@ void loadCourse(cObjUnknown346488* obj, int course)
     }
 
     markLoadStep("InitMap1");
-    cPS2GraphicsMan* graphicsMan = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphicsMan = cAppMan::TheAppMan->GraphicsMan;
     int map;
-    switch (course == -1 ? 12 : D_0032B390.Roster.Unknown31C) {
+    switch (course == -1 ? 12 : D_0032B390.Roster.Course) {
     case 0:
         map = 0;
         break;
@@ -240,14 +240,14 @@ void loadCourse(cObjUnknown346488* obj, int course)
     int specular;
     SHAPE* shape = SHAPE_locatez(maps, D_00346F60[map * 2].Name);
     if (!shape) {
-        specular = cAppMan::TheAppMan->Unknown30->Textures[35];
+        specular = cAppMan::TheAppMan->EffectsLoader->Textures[35];
     } else {
         specular = graphicsMan->AddTexture(shape, D_00346F60[map * 2].Name, D_00346F60[map * 2].LockType);
     }
     int environment;
     shape = SHAPE_locatez(maps, D_00346F60[map * 2 + 1].Name);
     if (!shape) {
-        environment = cAppMan::TheAppMan->Unknown30->Textures[36];
+        environment = cAppMan::TheAppMan->EffectsLoader->Textures[36];
     } else {
         environment = graphicsMan->AddTexture(shape, D_00346F60[map * 2 + 1].Name, D_00346F60[map * 2 + 1].LockType);
     }
@@ -260,7 +260,7 @@ void loadCourse(cObjUnknown346488* obj, int course)
         name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
     }
     markLoadStep("InitMap2");
-    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
+    if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
         sprintf(pathFile, "|data/models/%s%s", name, kShowoffPathExtension);
     } else {
         sprintf(pathFile, "|data/models/%s%s", name, kPathExtension);
@@ -301,7 +301,7 @@ void loadCourse(cObjUnknown346488* obj, int course)
     markLoadStep("InitMap11");
     gCourseResolver.init();
     if (course != -1) {
-        gCourseResolver.loadCourse(D_0032B390.Roster.Unknown31C);
+        gCourseResolver.loadCourse(D_0032B390.Roster.Course);
     }
     markLoadStep("InitMap12");
     cLightMan::TheLightMan->Init(file->NumLights);
@@ -628,7 +628,7 @@ void markGroupActive(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** inst = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
+            if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++) {
@@ -720,7 +720,7 @@ INCLUDE_ASM("_Unknown/tu_0025EC60", clipGroups__FP17cObjUnknown346488PC14cAIUnkn
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view.
 void clipGroups(cObjUnknown346488* obj, const cAIUnknownView* view, float value)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
         t4Vector min;
@@ -859,7 +859,7 @@ int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures)
         SHAPE_name(file, i, shapeName);
         SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(file, i));
         if (shape) {
-            ids[i] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
+            ids[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
         }
     }
     REAL__MEM_free(file);

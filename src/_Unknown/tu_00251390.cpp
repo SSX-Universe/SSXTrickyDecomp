@@ -95,7 +95,7 @@ int cUnknown2514C0::isVisible()
     // Retail makes the smallest corner first, which needs the names (21.1% without).
     t4Vector min(spline->BoundMin, 1.0f);
     t4Vector max(spline->BoundMax, 1.0f);
-    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
 }
 #endif
 
@@ -105,7 +105,7 @@ INCLUDE_ASM("_Unknown/tu_00251390", draw__14cUnknown2514C0PC14tUnknown1FA108);
 void cUnknown2514C0::draw(const tUnknown1FA108* colour)
 {
     int numSegments = Segment->Spline->NumSegments;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tAIUnknownRef80* segment = Segment->Spline->Segment;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
@@ -183,7 +183,7 @@ INCLUDE_ASM("_Unknown/tu_00251390", isVisible__C15tAIUnknownRef80);
 // Is any of the segment's box in view? Retail passes the smallest corner twice.
 int tAIUnknownRef80::isVisible() const
 {
-    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(t4Vector(BoundMin, 1.0f), t4Vector(BoundMin, 1.0f)) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(BoundMin, 1.0f), t4Vector(BoundMin, 1.0f)) != 1;
 }
 #endif
 

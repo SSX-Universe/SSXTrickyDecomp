@@ -20,9 +20,9 @@ public:
     virtual void renderText();
     virtual void update();
     // Descriptive name: Returns the sound number of an event.
-    char getSound(int index) { return Unknown110[index]; }
+    char getSound(int index) { return Sounds[index]; }
     // Descriptive name: Stores a sound number in the table of sounds by event.
-    void setSound(int index, char value) { Unknown110[index] = value; }
+    void setSound(int index, char value) { Sounds[index] = value; }
     virtual int onInput(const tFE3DUnknown74* message);
     // Descriptive name: Returns the entry with the ID.
     cListNode* getEntryByID(int id) { return List.getByID(id); }
@@ -51,93 +51,93 @@ public:
     // start without wrapping.
     cListNode* getPrev(cListNode* pNode);
     // Descriptive name: Returns the flag that swaps next and previous.
-    int isFlipInput() { return Unknown13C; }
+    int isFlipInput() { return FlipInput; }
     // Descriptive name: Stores the flag that swaps next and previous.
-    void setFlipInput(int value) { Unknown13C = value; }
+    void setFlipInput(int value) { FlipInput = value; }
     // Descriptive name: Returns the selected widget.
-    cFE3DWidget* getSelected() { return Unknown140; }
+    cFE3DWidget* getSelected() { return Selected; }
     // Descriptive name: Takes the focus from the selected entry and selects the one with the index.
     virtual void setSelectedByIndex(int index)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(List.getByIndex(index));
         if (widget) {
-            if (Unknown140) {
-                Unknown140->setFocus(0);
+            if (Selected) {
+                Selected->setFocus(0);
             }
-            if (Unknown0A0) {
+            if (Focused) {
                 widget->setFocus(1);
             }
-            Unknown140 = widget;
+            Selected = widget;
         }
     }
     int func_0026F8D0() { return Unknown144; }
     void func_0026F8C8(int value) { Unknown144 = value; }
     // Descriptive name: Returns the arrow that shows there is a previous entry.
-    cFE3DThing* getPreviousArrow() { return Unknown148; }
+    cFE3DThing* getPreviousArrow() { return PreviousArrow; }
     // Descriptive name: Stores the arrow that shows there is a previous entry.
-    void setPreviousArrow(cFE3DThing* value) { Unknown148 = value; }
+    void setPreviousArrow(cFE3DThing* value) { PreviousArrow = value; }
     // Descriptive name: Returns the arrow that shows there is a next entry.
-    cFE3DThing* getNextArrow() { return Unknown14C; }
+    cFE3DThing* getNextArrow() { return NextArrow; }
     // Descriptive name: Stores the arrow that shows there is a next entry.
-    void setNextArrow(cFE3DThing* value) { Unknown14C = value; }
+    void setNextArrow(cFE3DThing* value) { NextArrow = value; }
     // Descriptive name: Draws the arrows while the menu has the focus.
     void renderArrows(int value)
     {
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->render(value);
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->render(value);
             }
-            if (Unknown14C) {
-                Unknown14C->render(value);
+            if (NextArrow) {
+                NextArrow->render(value);
             }
         }
     }
     // Descriptive name: Calls the arrows' text drawing while the menu has the focus.
     void renderArrowText()
     {
-        if (Unknown0A0) {
-            if (Unknown148) {
-                Unknown148->renderText();
+        if (Focused) {
+            if (PreviousArrow) {
+                PreviousArrow->renderText();
             }
-            if (Unknown14C) {
-                Unknown14C->renderText();
+            if (NextArrow) {
+                NextArrow->renderText();
             }
         }
     }
     // Descriptive name: Returns the menu's orientation, 0 horizontal and 1 vertical.
-    int getOrientation() { return Unknown150; }
+    int getOrientation() { return Orientation; }
     // Descriptive name: Stores the orientation that isVertical and isHorizontal test.
-    void setOrientation(int value) { Unknown150 = value; }
+    void setOrientation(int value) { Orientation = value; }
     // Descriptive name: Tests the orientation, 0 for horizontal; the menu picks left and right with it.
-    int isHorizontal() { return Unknown150 == 0; }
+    int isHorizontal() { return Orientation == 0; }
     // Descriptive name: Tests the orientation, 1 for vertical; the menu picks up and down with it.
-    int isVertical() { return Unknown150 == 1; }
+    int isVertical() { return Orientation == 1; }
     // Descriptive name: Returns the alignment flags of the entries.
-    int getAlignment() { return Unknown154; }
+    int getAlignment() { return Alignment; }
     // Descriptive name: Stores the alignment flags of the entries.
-    void setAlignment(int value) { Unknown154 = value; }
+    void setAlignment(int value) { Alignment = value; }
     // Descriptive name: Whether the entries are aligned at the right.
-    int isAlignedRight() { return Unknown154 & 1; }
+    int isAlignedRight() { return Alignment & 1; }
     // Descriptive name: Whether the entries are aligned at the left.
-    int isAlignedLeft() { return (Unknown154 >> 1) & 1; }
+    int isAlignedLeft() { return (Alignment >> 1) & 1; }
     // Descriptive name: Whether the entries are centred between left and right.
-    int isCentredHorizontally() { return (Unknown154 & 3) == 0; }
+    int isCentredHorizontally() { return (Alignment & 3) == 0; }
     // Descriptive name: Whether the entries are centred in both directions.
-    int isCentred() { return Unknown154 == 0; }
+    int isCentred() { return Alignment == 0; }
     // Descriptive name: Whether the entries are aligned at the top.
-    int isAlignedTop() { return (Unknown154 >> 2) & 1; }
+    int isAlignedTop() { return (Alignment >> 2) & 1; }
     // Descriptive name: Whether the entries are aligned at the bottom.
-    int isAlignedBottom() { return (Unknown154 >> 3) & 1; }
+    int isAlignedBottom() { return (Alignment >> 3) & 1; }
     // Descriptive name: Whether the entries are centred between top and bottom.
-    int isCentredVertically() { return (Unknown154 & 0xC) == 0; }
+    int isCentredVertically() { return (Alignment & 0xC) == 0; }
     // Descriptive name: Returns the wrap flag.
-    int isWrap() { return Unknown158; }
+    int isWrap() { return Wrap; }
     // Descriptive name: Stores the flag that lets getNext and getPrev go past the ends.
-    void setWrap(int value) { Unknown158 = value; }
+    void setWrap(int value) { Wrap = value; }
     // Descriptive name: Returns the space between the entries.
-    float getSpacing() { return Unknown15C; }
+    float getSpacing() { return Spacing; }
     // Descriptive name: Stores the space between the entries.
-    void setSpacing(float value) { Unknown15C = value; }
+    void setSpacing(float value) { Spacing = value; }
     int func_0026F6E8() { return Unknown160; }
     void func_0026F6E0(int value) { Unknown160 = value; }
     t4Vector* func_0026F6D8() { return &Unknown170; }
@@ -153,22 +153,22 @@ public:
         List.traverseFlat(&op);
         t4Vector offset = value;
         offset.Vector.W = 0.0f;
-        Unknown80 += offset;
-        if (Unknown148) {
-            Unknown148->unknownSlot13(value);
+        Position += offset;
+        if (PreviousArrow) {
+            PreviousArrow->unknownSlot13(value);
         }
-        if (Unknown14C) {
-            Unknown14C->unknownSlot13(value);
+        if (NextArrow) {
+            NextArrow->unknownSlot13(value);
         }
     }
     // Descriptive name: Stores the focus flag and updates the colour.
     virtual void setFocus(int value)
     {
         cFE3DWidget::setFocus(value);
-        if (Unknown140) {
-            Unknown140->setFocus(value);
+        if (Selected) {
+            Selected->setFocus(value);
             if (value) {
-                Unknown0EC->onSelectionChange(0, Unknown140);
+                State->onSelectionChange(0, Selected);
             }
         }
         updateColour();
@@ -176,17 +176,26 @@ public:
     // Descriptive name: Whether this is a menu; 1 from cFE3DMenu down.
     virtual int isMenu() { return 1; }
 
-    /* 0x110 */ char Unknown110[8];
+    // Descriptive name: The sounds of the menu's actions.
+    /* 0x110 */ char Sounds[8];
     /* 0x118 */ cList List;
-    /* 0x13C */ int Unknown13C;
-    /* 0x140 */ cFE3DWidget* Unknown140;
+    // Descriptive name: Whether the directions of the pad are swapped.
+    /* 0x13C */ int FlipInput;
+    // Descriptive name: The widget of the menu that is chosen.
+    /* 0x140 */ cFE3DWidget* Selected;
     /* 0x144 */ int Unknown144;
-    /* 0x148 */ cFE3DThing* Unknown148;
-    /* 0x14C */ cFE3DThing* Unknown14C;
-    /* 0x150 */ int Unknown150;
-    /* 0x154 */ int Unknown154;
-    /* 0x158 */ int Unknown158;
-    /* 0x15C */ float Unknown15C;
+    // Descriptive name: The arrow drawn at the front end of the menu.
+    /* 0x148 */ cFE3DThing* PreviousArrow;
+    // Descriptive name: The arrow drawn at the far end of the menu.
+    /* 0x14C */ cFE3DThing* NextArrow;
+    // Descriptive name: Whether the menu runs across (0) or down (1).
+    /* 0x150 */ int Orientation;
+    // Descriptive name: How the widgets are placed across the menu, one bit for each side.
+    /* 0x154 */ int Alignment;
+    // Descriptive name: Whether the choice goes round from the last widget to the first.
+    /* 0x158 */ int Wrap;
+    // Descriptive name: The space between the widgets.
+    /* 0x15C */ float Spacing;
     /* 0x160 */ int Unknown160;
     /* 0x164 */ char Unknown164[0xC];
     /* 0x170 */ t4Vector Unknown170;

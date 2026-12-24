@@ -313,7 +313,7 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
         if (Others.Riders[i] != 12) {
             present = false;
             for (int j = 0; j < roster->Count && !present; j++) {
-                present = roster->Entries[j].Unknown38 == Others.Riders[i];
+                present = roster->Entries[j].Rider == Others.Riders[i];
             }
         }
     }
@@ -329,15 +329,15 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
         if (roster->Entries[i].Unknown80 != 2 && special < 0) {
             special = i;
         }
-        if (roster->Entries[i].Unknown38 == Rider && entry < 0) {
+        if (roster->Entries[i].Rider == Rider && entry < 0) {
             entry = i;
         } else {
-            others[otherCount++] = roster->Entries[i].Unknown38;
+            others[otherCount++] = roster->Entries[i].Rider;
         }
-        if (roster->Entries[i].Unknown65 >= 0) {
+        if (roster->Entries[i].SlotId >= 0) {
             players++;
         }
-        if (roster->Entries[i].Unknown38 == Rider) {
+        if (roster->Entries[i].Rider == Rider) {
             same++;
         }
     }
@@ -347,56 +347,56 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
     int arg = roster->Unknown330 & 0xFFFF;
     if (special < 0 && same < 2) {
         if (!present) {
-            chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
-            chooseRecordWithRivals(1, 133, kOpeningRules1, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(1, 133, kOpeningRules1, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
-            chooseRecordWithRivals(2, 159, kOpeningRules2, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(2, 159, kOpeningRules2, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
         }
         if (players < 2) {
-            chooseRecordWithRivals(3, 63, kOpeningRules3, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(3, 63, kOpeningRules3, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
-            chooseRecordWithRivals(4, 52, kOpeningRules4, Rider, roster->Unknown31C, roster->Unknown320, arg, others,
+            chooseRecordWithRivals(4, 52, kOpeningRules4, Rider, roster->Course, roster->Mode, arg, others,
                           roster->Count - 1);
         }
         if (roster->Count >= 6) {
-            chooseRecordWithRivals(9, 1, kOpeningRules5To9, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(9, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
                 &others[4],
                           1);
-            chooseRecordWithRivals(14, 133, kOpeningRules10To14, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(14, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
                 &others[4],
                           1);
         }
         if (roster->Count >= 5) {
-            chooseRecordWithRivals(8, 1, kOpeningRules5To9, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(8, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
                 &others[3],
                           1);
-            chooseRecordWithRivals(13, 133, kOpeningRules10To14, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(13, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
                 &others[3],
                           1);
         }
         if (roster->Count >= 4) {
-            chooseRecordWithRivals(7, 1, kOpeningRules5To9, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(7, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
                 &others[2],
                           1);
-            chooseRecordWithRivals(12, 133, kOpeningRules10To14, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(12, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
                 &others[2],
                           1);
         }
         if (roster->Count >= 3) {
-            chooseRecordWithRivals(6, 1, kOpeningRules5To9, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(6, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
                 &others[1],
                           1);
-            chooseRecordWithRivals(11, 133, kOpeningRules10To14, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(11, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
                 &others[1],
                           1);
         }
         if (roster->Count >= 2) {
-            chooseRecordWithRivals(5, 1, kOpeningRules5To9, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(5, 1, kOpeningRules5To9, Rider, roster->Course, roster->Mode, arg,
                 &others[0],
                           1);
-            chooseRecordWithRivals(10, 133, kOpeningRules10To14, Rider, roster->Unknown31C, roster->Unknown320, arg,
+            chooseRecordWithRivals(10, 133, kOpeningRules10To14, Rider, roster->Course, roster->Mode, arg,
                 &others[0],
                           1);
         }
@@ -405,11 +405,11 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
             Records[i] = RACERECORD_NONE;
             Views[i] = RACEVIEW_NONE;
         }
-        chooseRecordWithRivals(0, 9, kOpeningRules0, 12, roster->Unknown31C, roster->Unknown320, arg, others,
+        chooseRecordWithRivals(0, 9, kOpeningRules0, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
-        chooseRecordWithRivals(1, 133, kOpeningRules1, 12, roster->Unknown31C, roster->Unknown320, arg, others,
+        chooseRecordWithRivals(1, 133, kOpeningRules1, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
-        chooseRecordWithRivals(2, 159, kOpeningRules2, 12, roster->Unknown31C, roster->Unknown320, arg, others,
+        chooseRecordWithRivals(2, 159, kOpeningRules2, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
     }
     roster->Unknown918 = entry;
@@ -587,9 +587,9 @@ void tRaceLoadList::setMode(int mode)
     Mode = static_cast<tRaceModeId>(mode);
     for (int i = 0; i < 6; i++) {
         if (Choices[mode][i].Unknown8 >= 0) {
-            cBoarder* rider = cAppMan::TheAppMan->Unknown730->getRider(0);
+            cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);
             animations[count] = Choices[mode][i].Unknown8;
-            lengths[count] = rider->Unknown46C0.getAnimMark(Choices[mode][i].Unknown4);
+            lengths[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Unknown4);
             if (lengths[count] >= 0) {
                 count++;
             }
@@ -643,8 +643,8 @@ INCLUDE_ASM("_Unknown/tu_00168360", playSequence__13tRaceLoadListP8cBoarderi);
 static inline void resetSequences(cAIUnknown46C0* sequences)
 {
     sequences->Unknown014 = 0;
-    sequences->Unknown020 = minradian(0.0f);
-    sequences->Unknown018 = 1.0f;
+    sequences->HeadingOffset = minradian(0.0f);
+    sequences->FrameRateFactor = 1.0f;
 }
 
 // Starts the sequence of the mode's part with this animation on the rider.
@@ -653,10 +653,10 @@ void tRaceLoadList::playSequence(cBoarder* rider, int animation)
     for (int i = 0; i < 6; i++) {
         if (Choices[Mode][i].Unknown0 == animation) {
             if (Choices[Mode][i].Unknown8 >= 0) {
-                rider->Unknown46C0.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
+                rider->RiderAnim.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
             }
-            resetSequences(&rider->Unknown46C0);
-            rider->Unknown46C0.play(Choices[Mode][i].Unknown4, 0, 5);
+            resetSequences(&rider->RiderAnim);
+            rider->RiderAnim.play(Choices[Mode][i].Unknown4, 0, 5);
             break;
         }
     }

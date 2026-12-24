@@ -24,34 +24,47 @@ class tAIUnknownEntry {
 public:
     // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
     // twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with this.
-    tRiderId getRider() const { return Unknown38; }
+    tRiderId getRider() const { return Rider; }
 
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
-    /* 0x0E */ unsigned char Unknown0E[0x10]; // the rider's sixteen values (percent of 255)
-    /* 0x1E */ unsigned char Unknown1E;
+    // Descriptive name: The rider's sixteen abilities, 0 to 255.
+    /* 0x0E */ unsigned char Stats[0x10]; // the rider's sixteen values (percent of 255)
+    // Descriptive name: The rider's weight, from which getMass works out his mass.
+    /* 0x1E */ unsigned char Weight;
     /* 0x1F */ char Unknown1F;
-    /* 0x20 */ tAIUnknownEntry20 Unknown20[6]; // one per rider
-    /* 0x38 */ tRiderId Unknown38;
+    // Descriptive name: What the rider thinks of each of the riders at the start.
+    /* 0x20 */ tAIUnknownEntry20 Opinions[6]; // one per rider
+    // Descriptive name: Which rider it is.
+    /* 0x38 */ tRiderId Rider;
     /* 0x3C */ tRiderId Unknown3C;
-    /* 0x40 */ bool Unknown40; // the rider's Unknown1B4 at the start
-    /* 0x44 */ tBoardKind Unknown44; // the rider's Unknown420
+    // Descriptive name: Whether the rider stands goofy.
+    /* 0x40 */ bool IsGoofy; // the rider's Unknown1B4 at the start
+    // Descriptive name: The kind of board he rides.
+    /* 0x44 */ tBoardKind BoardKind; // the rider's Unknown420
     /* 0x48 */ tEntryValue Unknown48; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue Unknown4C;
     /* 0x50 */ tEntryValue Unknown50; // the character's
     /* 0x54 */ tEntryValue Unknown54; // the board's
     /* 0x58 */ tEntryValue Unknown58; // the character's
-    /* 0x5C */ tEntryValue Unknown5C; // an index into kTrickInputs (0x2D0 bytes each)
-    /* 0x60 */ float Unknown60;
-    /* 0x64 */ unsigned char Unknown64;
-    /* 0x65 */ signed char Unknown65;
+    // Descriptive name: Which of the sets of trick inputs in kTrickInputs he uses.
+    /* 0x5C */ tEntryValue TrickSet; // an index into kTrickInputs (0x2D0 bytes each)
+    // Descriptive name: The scale the rider's model and spheres are drawn and tested with.
+    /* 0x60 */ float Scale;
+    // Descriptive name: The number of the rider's voice for the speech.
+    /* 0x64 */ unsigned char Speaker;
+    // Descriptive name: The id of the player's slot, negative for a computer rider.
+    /* 0x65 */ signed char SlotId;
     /* 0x66 */ signed char Unknown66;
     /* 0x67 */ signed char Unknown67;
     /* 0x68 */ signed char Slot; // descriptive name: the number of the player's slot, -1 for none
     /* 0x69 */ char Unknown69[3];
-    /* 0x6C */ int Unknown6C; // the number of the button map file the player's pad is set up from
-    /* 0x70 */ float Unknown70;
-    /* 0x74 */ int Unknown74; // 0-9; getTrickGrade picks its thresholds by it
+    // Descriptive name: The number of the button map file the player's pad is set up from.
+    /* 0x6C */ int PadConfig; // the number of the button map file the player's pad is set up from
+    // Descriptive name: What the boost power bar holds at the start of the race.
+    /* 0x70 */ float StartBoost;
+    // Descriptive name: The player's rank, 0 to 9.
+    /* 0x74 */ int Rank; // 0-9; getTrickGrade picks its thresholds by it
     /* 0x78 */ bool Unknown78;
     /* 0x7C */ bool Unknown7C;
     /* 0x80 */ tEntryValue Unknown80;
@@ -90,9 +103,12 @@ public:
 // An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
 class tAIUnknownCourseEntry {
 public:
-    /* 0x00 */ char Unknown00[0xC]; // a name
-    /* 0x0C */ int Unknown0C; // an index into gRiderRecords
-    /* 0x10 */ int Unknown10;
+    // Descriptive name: The name of the player who holds the record.
+    /* 0x00 */ char Name[0xC]; // a name
+    // Descriptive name: The rider the record was made with.
+    /* 0x0C */ int Rider; // an index into gRiderRecords
+    // Descriptive name: The record itself: a time or a number of points.
+    /* 0x10 */ int Value;
 };
 // A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
 class tAIUnknownCoursePart {
@@ -169,7 +185,8 @@ public:
     /* 0x24 */ tAIUnknownExtraEntry Unknown24[13];
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
-    /* 0x60 */ tRiderBests Unknown60;
+    // Descriptive name: The rider's best results.
+    /* 0x60 */ tRiderBests Bests;
     /* 0xFC */ int UnknownFC[13]; // by track
     /* 0x130 */ int Unknown130[13]; // by track
     /* 0x164 */ tSlotValue Values[12];
@@ -180,36 +197,56 @@ public:
 // reads them through widgets.
 class tAIUnknownOptions {
 public:
-    /* 0x0000 */ int Unknown0000;
-    /* 0x0004 */ int Unknown0004;
+    // Descriptive name: The courses that are open, one bit each.
+    /* 0x0000 */ int OpenCourses;
+    // Descriptive name: The riders that are open, one bit each.
+    /* 0x0004 */ int OpenRiders;
     /* 0x0008 */ tAIUnknownRecord14 Records[12]; // at 0x10 of the table
-    /* 0x00F8 */ tAIUnknownSlotExtra Unknown00F8[12];
+    // Descriptive name: What has been won and unlocked with each rider.
+    /* 0x00F8 */ tAIUnknownSlotExtra RiderProgress[12];
     /* 0x1628 */ char PlayerNames[4][10];
-    /* 0x1650 */ float Unknown1650;
-    /* 0x1654 */ float Unknown1654;
-    /* 0x1658 */ float Unknown1658;
+    // Descriptive name: The volume of all sound.
+    /* 0x1650 */ float MasterVolume;
+    // Descriptive name: The volume of the music.
+    /* 0x1654 */ float MusicVolume;
+    // Descriptive name: The volume of the announcer.
+    /* 0x1658 */ float PAVolume;
     /* 0x165C */ float Unknown165C;
-    /* 0x1660 */ float Unknown1660;
-    /* 0x1664 */ float Unknown1664;
-    /* 0x1668 */ int Unknown1668; // 0: sounds aren't placed around the listener
+    // Descriptive name: The volume of the characters' speech.
+    /* 0x1660 */ float SpeechVolume;
+    // Descriptive name: The volume of the sound effects.
+    /* 0x1664 */ float SFXVolume;
+    // Descriptive name: The sound mode the audio is set to.
+    /* 0x1668 */ int SoundMode; // 0: sounds aren't placed around the listener
     /* 0x166C */ int Unknown166C;
-    /* 0x1670 */ int Unknown1670;
-    /* 0x1674 */ int Unknown1674;
-    /* 0x1678 */ int Unknown1678;
-    /* 0x167C */ int Unknown167C;
+    // Descriptive name: Whether the first player's pad vibrates.
+    /* 0x1670 */ int Player1Vibration;
+    // Descriptive name: Whether the second player's pad vibrates.
+    /* 0x1674 */ int Player2Vibration;
+    // Descriptive name: Whether speeds are shown in miles an hour.
+    /* 0x1678 */ int UseMph;
+    // Descriptive name: The television format the picture is shown in.
+    /* 0x167C */ int DisplayFormat;
     /* 0x1680 */ int Unknown1680;
-    /* 0x1684 */ int Unknown1684[4]; // one per player (copied to the player's slot)
+    // Descriptive name: The number of the button map file of each player.
+    /* 0x1684 */ int PadConfigs[4]; // one per player (copied to the player's slot)
     /* 0x1694 */ int Unknown1694;
     /* 0x1698 */ int Unknown1698;
     /* 0x169C */ int Unknown169C;
-    /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (getViewNumber)
+    // Descriptive name: The number of the camera each view uses.
+    /* 0x16A0 */ int Cameras[2]; // per view: the camera (getViewNumber)
     /* 0x16A8 */ int Unknown16A8;
-    /* 0x16AC */ float Unknown16AC; // the filter brightness less 0.5
+    // Descriptive name: The brightness the player set, less a half.
+    /* 0x16AC */ float Brightness; // the filter brightness less 0.5
     /* 0x16B0 */ int Unknown16B0;
-    /* 0x16B4 */ int Unknown16B4;
-    /* 0x16B8 */ int Unknown16B8; // the language
-    /* 0x16BC */ tAIUnknownRecord150 Unknown16BC[13]; // table + 0x16C4
-    /* 0x27CC */ int Unknown27CC; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
+    // Descriptive name: Whether the replay offers all its controls, such as marking highlights.
+    /* 0x16B4 */ int FullReplayControls;
+    // Descriptive name: The language the player chose.
+    /* 0x16B8 */ int Language; // the language
+    // Descriptive name: The records of each course, three tables for each.
+    /* 0x16BC */ tAIUnknownRecord150 CourseRecords[13]; // table + 0x16C4
+    // Descriptive name: The checksum of the saved options, taken with this word zero.
+    /* 0x27CC */ int Checksum; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
     /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
 };
 
@@ -325,21 +362,28 @@ enum tGameMode {
 class tAIUnknownRoster {
 public:
     // Descriptive names; inline in the HUD's constructor.
-    int getCourse() const { return Unknown31C; }
-    int getMode() const { return Unknown320; }
+    int getCourse() const { return Course; }
+    int getMode() const { return Mode; }
     // Descriptive name. Inline in cBoarder::resetToPath: in place it falls from 100% to 46.9%.
     int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
     /* 0x004 */ tAIUnknownEntry Entries[6];
-    /* 0x31C */ tVenue Unknown31C; // an index into gVenueRecords
-    /* 0x320 */ tGameMode Unknown320; // a mode (3 and 5 read gVenueRecords)
-    /* 0x324 */ int Unknown324; // a random seed (BXrand)
+    // Descriptive name: The course the event is on, an index into gVenueRecords.
+    /* 0x31C */ tVenue Course; // an index into gVenueRecords
+    // Descriptive name: The game mode.
+    /* 0x320 */ tGameMode Mode; // a mode (3 and 5 read gVenueRecords)
+    // Descriptive name: A seed for the random numbers, chosen when the race is set up.
+    /* 0x324 */ int RandomSeed; // a random seed (BXrand)
     /* 0x328 */ int Unknown328; // another
-    /* 0x32C */ int Unknown32C;
+    // Descriptive name: The first time in the course's records when the race is loaded, which the race's times are
+    // compared with.
+    /* 0x32C */ int TimeToBeat;
     /* 0x330 */ int Unknown330; // two unsigned 16-bit halves in one word; the low one is tested first
-    /* 0x334 */ int Unknown334; // the checksum of the 0x920 bytes, taken with this word zero
-    /* 0x338 */ int Unknown338;
+    // Descriptive name: The checksum of the roster, taken with this word zero.
+    /* 0x334 */ int Checksum; // the checksum of the 0x920 bytes, taken with this word zero
+    // Descriptive name: The difficulty chosen for a race, 0 to 2.
+    /* 0x338 */ int Difficulty;
     /* 0x33C */ tRaceLoadMode Modes[15];
     /* 0x918 */ int Unknown918; // an index into Entries, -1 for none
     /* 0x91C */ int Unknown91C;
@@ -361,11 +405,14 @@ public:
     // Descriptive name: the first of the book's 30 entries that isn't done, -1 if all are.
     int getFirstNotDone();
 
-    /* 0x00 */ tRiderId Unknown00; // an index into the array at 0x10 of the table and into gBoardInfo
+    // Descriptive name: Which rider it is.
+    /* 0x00 */ tRiderId Rider; // an index into the array at 0x10 of the table and into gBoardInfo
     /* 0x04 */ bool Unknown04;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
+    // Descriptive name: The outfit the rider wears.
+    /* 0x0C */ int Outfit;
+    // Descriptive name: The board the rider has, an index into his row of gBoardInfo.
+    /* 0x10 */ int Board;
 };
 
 // One of the four slots at 0x30FC (0x44 bytes each).
@@ -373,12 +420,15 @@ class tAIUnknownTableSlot {
 public:
     /* 0x00 */ char Id; // -1: the slot is free
     /* 0x01 */ char Unknown01[3];
-    /* 0x04 */ int Unknown04;
+    // Descriptive name: The number of the button map file of the player's pad.
+    /* 0x04 */ int PadConfig;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ char* Name; // descriptive name
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ tAIUnknownSlotInfo* Unknown14;
-    /* 0x18 */ tAIUnknownSlotExtra* Unknown18;
+    // Descriptive name: The chosen rider's outfit, board and tricks.
+    /* 0x14 */ tAIUnknownSlotInfo* Info;
+    // Descriptive name: What has been won and unlocked with the chosen rider.
+    /* 0x18 */ tAIUnknownSlotExtra* Progress;
     /* 0x1C */ tAIUnknownRecord14 Unknown1C;
     /* 0x30 */ tAIUnknownRecord14 Unknown30;
 };
@@ -473,11 +523,13 @@ struct tAIUnknown3294 {
 // The results of a race at 0x3264 of the table (unnamed). Size 0x498.
 struct tAIUnknown3264 {
     // Descriptive name: a rider's record.
-    tAIUnknown3294* getRecord(int index) { return &Unknown30[index]; }
+    tAIUnknown3294* getRecord(int index) { return &Records[index]; }
 
-    /* 0x00 */ int Unknown00[6]; // the riders' numbers by place
+    // Descriptive name: The riders' numbers by place.
+    /* 0x00 */ int Order[6]; // the riders' numbers by place
     /* 0x18 */ int Unknown18[6]; // another order of the riders
-    /* 0x30 */ tAIUnknown3294 Unknown30[6];
+    // Descriptive name: What each rider did in the race.
+    /* 0x30 */ tAIUnknown3294 Records[6];
 };
 
 // Descriptive name: keeps how each rider feels about the player at the end of a race.
@@ -668,7 +720,7 @@ public:
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
     // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage
     // of cFE3DStateRiderProfile), as a method that returns them by value does.
-    tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
+    tRiderBests getRiderBests(int id) const { return Options.RiderProgress[id].Bests; }
 
     // Descriptive name: keeps how each rider feels about the player at the end of a race.
     void keepRiderRelations() { keepRelations(&Unknown320C, Roster.Count, Roster.Entries); }
@@ -678,8 +730,10 @@ public:
     /* 0x27DC */ tAIUnknownRoster Roster;
     /* 0x30FC */ tAIUnknownTableSlot Slots[4];
     /* 0x320C */ tAIUnknown320C Unknown320C;
-    /* 0x3258 */ int Unknown3258;
-    /* 0x325C */ int Unknown325C;
+    // Descriptive name: Whether anything that is saved has changed since.
+    /* 0x3258 */ int HasUnsavedChanges;
+    // Descriptive name: The pad that controls a replay loaded from the memory card.
+    /* 0x325C */ int ReplayPad;
     /* 0x3260 */ int Unknown3260;
     /* 0x3264 */ tAIUnknown3264 Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
@@ -690,7 +744,7 @@ public:
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ char Unknown3714[0x100];
     /* 0x3814 */ tVenue Unknown3814; // a track
-    /* 0x3818 */ tGameMode Unknown3818; // a mode, as Unknown320 of the roster
+    /* 0x3818 */ tGameMode Unknown3818; // a mode, as Mode of the roster
     /* 0x381C */ int Unknown381C;
     /* 0x3820 */ int PointScale[4];
     /* 0x3830 */ int AvailablePoints[4];

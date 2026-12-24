@@ -22,15 +22,16 @@
 INCLUDE_ASM("fe/fe3dcharacter", __14cFE3DCharacteri);
 #ifdef SKIP_ASM
 cFE3DCharacter::cFE3DCharacter(int value)
-    : Unknown0A0(3), Unknown0A1(3), Unknown0A4(1), Unknown0B0(static_cast<tFE3DCharacterRider>(value)), Unknown0B4(-1), Unknown0B8(-1)
+    : Unknown0A0(3), Unknown0A1(3), Unknown0A4(1), Rider(static_cast<tFE3DCharacterRider>(value)), Unknown0B4(-1),
+        Unknown0B8(-1)
 {
     Unknown15C = 0;
     Unknown160 = 0;
-    Unknown0AC = new ("cBoarder", 0) cBoarder;
-    Unknown0AC->func_00116A88(1);
-    Unknown0A8 = new ("gamechar", 0) tAIUnknownEntry;
+    Boarder = new ("cBoarder", 0) cBoarder;
+    Boarder->func_00116A88(1);
+    Entry = new ("gamechar", 0) tAIUnknownEntry;
     cBdrLoad loader;
-    loader.createTextures(Unknown0AC, 0);
+    loader.createTextures(Boarder, 0);
     Unknown154 = 0;
     Unknown150 = 1.0f;
     updateLights();
@@ -41,13 +42,13 @@ INCLUDE_ASM("fe/fe3dcharacter", _$_14cFE3DCharacter);
 #ifdef SKIP_ASM
 cFE3DCharacter::~cFE3DCharacter()
 {
-    if (Unknown0AC) {
-        delete Unknown0AC;
-        Unknown0AC = 0;
+    if (Boarder) {
+        delete Boarder;
+        Boarder = 0;
     }
-    if (Unknown0A8) {
-        delete Unknown0A8;
-        Unknown0A8 = 0;
+    if (Entry) {
+        delete Entry;
+        Entry = 0;
     }
 }
 #endif
@@ -56,8 +57,8 @@ INCLUDE_ASM("fe/fe3dcharacter", applyLooks__14cFE3DCharacteri);
 #ifdef SKIP_ASM
 void cFE3DCharacter::applyLooks(int value)
 {
-    D_0032B390.setBoard(value, Unknown158);
-    D_0032B390.setBody(value, Unknown159);
+    D_0032B390.setBoard(value, Board);
+    D_0032B390.setBody(value, Body);
 }
 #endif
 
@@ -74,7 +75,7 @@ INCLUDE_ASM("fe/fe3dcharacter", func_002661F0__14cFE3DCharacter);
 void cFE3DCharacter::func_002661F0()
 {
     Unknown0A1 = 3;
-    Unknown0AC->Unknown46C0.reset();
+    Boarder->RiderAnim.reset();
 }
 #endif
 
@@ -83,19 +84,19 @@ INCLUDE_ASM("fe/fe3dcharacter", fillEntry__14cFE3DCharacter);
 // Fills in what the boarder is loaded with from the rider and the looks.
 void cFE3DCharacter::fillEntry()
 {
-    const tBoardInfo* board = &gBoardInfo[Unknown0B0][Unknown158];
-    Unknown0A8->Unknown40 = static_cast<tEntryValue>(0);
-    Unknown0A8->Unknown44 = board->Unknown08;
-    Unknown0A8->Unknown48 = D_0032B390.func_0016B1D0(Unknown0B0, Unknown158);
-    Unknown0A8->Unknown50 = D_0032B390.func_0016B220(Unknown0B0, 0);
-    Unknown0A8->Unknown4C = D_0032B390.func_0016B1F8(Unknown0B0, Unknown159);
-    Unknown0A8->Unknown58 = D_0032B390.func_0016B270(Unknown0B0, 0);
-    Unknown0A8->Unknown54 = D_0032B390.func_0016B248(Unknown0B0, 0);
-    const tAIUnknown331EA8* rider = &gRiderRecords[Unknown0B0];
-    Unknown0A8->Unknown38 = rider->Unknown00;
-    Unknown0A8->Unknown60 = rider->Unknown24;
-    Unknown0A8->Unknown3C = rider->Unknown00;
-    Unknown0A8->Unknown64 = rider->Unknown34;
+    const tBoardInfo* board = &gBoardInfo[Rider][Board];
+    Entry->IsGoofy = static_cast<tEntryValue>(0);
+    Entry->BoardKind = board->Unknown08;
+    Entry->Unknown48 = D_0032B390.func_0016B1D0(Rider, Board);
+    Entry->Unknown50 = D_0032B390.func_0016B220(Rider, 0);
+    Entry->Unknown4C = D_0032B390.func_0016B1F8(Rider, Body);
+    Entry->Unknown58 = D_0032B390.func_0016B270(Rider, 0);
+    Entry->Unknown54 = D_0032B390.func_0016B248(Rider, 0);
+    const tAIUnknown331EA8* rider = &gRiderRecords[Rider];
+    Entry->Rider = rider->Unknown00;
+    Entry->Scale = rider->Unknown24;
+    Entry->Unknown3C = rider->Unknown00;
+    Entry->Speaker = rider->Unknown34;
 }
 #endif
 
@@ -106,8 +107,8 @@ void cFE3DCharacter::startLoad()
     fillEntry();
     tUnknown201A98 flags;
     flags.func_00201A38();
-    Unknown0AC->setEntry(Unknown0B0, Unknown0A8);
-    Unknown0B4 = cAppMan::TheAppMan->Unknown734->Unknown18->startLoad(Unknown0AC, 1, flags);
+    Boarder->setEntry(Rider, Entry);
+    Unknown0B4 = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
     Unknown0A0 = 3;
     Unknown160 = 0;
     Unknown15C = 0;
@@ -118,9 +119,9 @@ INCLUDE_ASM("fe/fe3dcharacter", cancelLoad__14cFE3DCharacter);
 #ifdef SKIP_ASM
 void cFE3DCharacter::cancelLoad()
 {
-    Unknown0AC->func_00116A18(1);
+    Boarder->func_00116A18(1);
     if (Unknown0B4 >= 0) {
-        cAppMan::TheAppMan->Unknown734->Unknown18->cancel(Unknown0B4);
+        cAppMan::TheAppMan->FE3D->Unknown18->cancel(Unknown0B4);
         Unknown0B4 = -1;
     }
 }
@@ -130,7 +131,7 @@ INCLUDE_ASM("fe/fe3dcharacter", func_002663E8__14cFE3DCharacter);
 #ifdef SKIP_ASM
 int cFE3DCharacter::func_002663E8()
 {
-    return Unknown0AC->Unknown79C.Unknown3F14;
+    return Boarder->Model.Loaded;
 }
 #endif
 
@@ -181,9 +182,9 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
 // lit by the three lights, which are turned into view space.
 void cFE3DCharacter::render(int value)
 {
-    if (Unknown14 && func_002663E8()) {
-        cFE3D* fe = cAppMan::TheAppMan->Unknown734; // read before the calls
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (Visible && func_002663E8()) {
+        cFE3D* fe = cAppMan::TheAppMan->FE3D; // read before the calls
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         t4Matrix matrix = *reinterpret_cast<t4Matrix*>(value);
         if (Unknown0B8 >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
@@ -192,16 +193,16 @@ void cFE3DCharacter::render(int value)
             matrix.translate(axis);
         }
         t4Matrix copy = matrix;
-        Unknown0AC->Unknown79C.poseBody(&copy);
+        Boarder->Model.poseBody(&copy);
         t4Matrix shadow = copy;
         if (Unknown0A4 == 0) {
             shadow.translate(t4Vector(0.0f, 1000.0f, 0.0f, 1.0f));
             rotate(shadow, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
             rotate(shadow, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), 1.5707964f);
-            Unknown0AC->Unknown79C.getSkeleton(Unknown0AC->Unknown79C.Unknown3D3C[1])->clearJointAngles();
+            Boarder->Model.getSkeleton(Boarder->Model.PartSkeletons[1])->clearJointAngles();
         }
-        Unknown0AC->Unknown79C.poseBoard(&shadow);
-        Unknown0AC->Unknown79C.copyBones();
+        Boarder->Model.poseBoard(&shadow);
+        Boarder->Model.copyBones();
         {
             t4Vector position = copy.Rows[3];
             t4Vector min = position;
@@ -218,7 +219,7 @@ void cFE3DCharacter::render(int value)
                 return;
             }
         }
-        if (Unknown159 == 6) {
+        if (Body == 6) {
             graphics->SetShinyBoarder(true);
         }
         graphics->PushDrawState();
@@ -241,7 +242,7 @@ void cFE3DCharacter::render(int value)
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
         graphics->SetBlendMode(1);
-        Unknown0AC->Unknown79C.func_00208010(0);
+        Boarder->Model.func_00208010(0);
         graphics->SetDepthMask(1);
         graphics->SetBlendMode(3);
         Lights.Ambient.X = red;
@@ -251,7 +252,7 @@ void cFE3DCharacter::render(int value)
                       reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
-        Unknown0AC->Unknown79C.func_00208010(0);
+        Boarder->Model.func_00208010(0);
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(1, 2, 0.08f);
         graphics->PopDrawState();
@@ -268,7 +269,7 @@ void cFE3DCharacter::update()
 {
     if (Unknown160 || Unknown15C) {
         if (Unknown0B4 >= 0) {
-            cAppMan::TheAppMan->Unknown734->Unknown18->cancel(Unknown0B4);
+            cAppMan::TheAppMan->FE3D->Unknown18->cancel(Unknown0B4);
             Unknown0B4 = -1;
         } else {
             tUnknown201A98 flags;
@@ -276,53 +277,53 @@ void cFE3DCharacter::update()
             flags.Unknown10 = Unknown15C;
             flags.Unknown11 = Unknown160;
             fillEntry();
-            Unknown0AC->setEntry(Unknown0B0, Unknown0A8);
-            Unknown0B4 = cAppMan::TheAppMan->Unknown734->Unknown18->startLoad(Unknown0AC, 1, flags);
+            Boarder->setEntry(Rider, Entry);
+            Unknown0B4 = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
             Unknown15C = 0;
             Unknown160 = 0;
         }
     }
     if (Unknown0B4 >= 0) {
-        cAsyncBdrLoad* loader = cAppMan::TheAppMan->Unknown734->Unknown18;
+        cAsyncBdrLoad* loader = cAppMan::TheAppMan->FE3D->Unknown18;
         if (loader->isLoaded(Unknown0B4)) {
             loader->finishLoad(Unknown0B4);
             loader->cancel(Unknown0B4);
             Unknown0B4 = -1;
         }
     }
-    if (Unknown0AC->Unknown79C.Unknown3F14) {
-        if (Unknown0AC->Unknown46C0.isCurrentAnimEndFlag(0) && Unknown0A0 == 1) {
+    if (Boarder->Model.Loaded) {
+        if (Boarder->RiderAnim.isCurrentAnimEndFlag(0) && Unknown0A0 == 1) {
             Unknown0A1 = 2;
         }
         if (Unknown0A1 != Unknown0A0) {
             switch (Unknown0A1) {
             case 0:
-                Unknown0AC->Unknown46C0.play(0x2F9, 0, 5);
+                Boarder->RiderAnim.play(0x2F9, 0, 5);
                 break;
             case 1:
-                switch (cAppMan::TheAppMan->Unknown734->func_00265758()) {
+                switch (cAppMan::TheAppMan->FE3D->func_00265758()) {
                 case 0:
-                    Unknown0AC->Unknown46C0.play(0x2FA, 0, 5);
+                    Boarder->RiderAnim.play(0x2FA, 0, 5);
                     break;
                 case 1:
-                    Unknown0AC->Unknown46C0.play(0x2FB, 0, 5);
+                    Boarder->RiderAnim.play(0x2FB, 0, 5);
                     break;
                 case 2:
-                    Unknown0AC->Unknown46C0.play(0x2FC, 0, 5);
+                    Boarder->RiderAnim.play(0x2FC, 0, 5);
                     break;
                 default:
-                    Unknown0AC->Unknown46C0.play(0x2FD, 0, 5);
+                    Boarder->RiderAnim.play(0x2FD, 0, 5);
                     break;
                 }
                 break;
             case 2:
-                Unknown0AC->Unknown46C0.play(0x2FE, 0, 5);
+                Boarder->RiderAnim.play(0x2FE, 0, 5);
                 break;
             }
             Unknown0A0 = Unknown0A1;
         }
-        Unknown0AC->Unknown46C0.updateAnimation(1.0f);
-        Unknown0AC->Unknown46C0.expireAnimation();
+        Boarder->RiderAnim.updateAnimation(1.0f);
+        Boarder->RiderAnim.expireAnimation();
     }
     updateLights();
 }
@@ -333,7 +334,7 @@ INCLUDE_ASM("fe/fe3dcharacter", createTextures__14cFE3DCharacter);
 void cFE3DCharacter::createTextures()
 {
     cBdrLoad loader;
-    loader.createTextures(Unknown0AC, 0);
+    loader.createTextures(Boarder, 0);
 }
 #endif
 
@@ -460,7 +461,7 @@ INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 int cFE3DCharacter::isBodyBlocked(char first, char id, char bit)
 {
     int result = 0;
-    if ((bit == D_0032B390.getBody(id) && Unknown0B0 == D_0032B390.getRiderId(id)) || !D_0032B390.hasBody(first, bit)) {
+    if ((bit == D_0032B390.getBody(id) && Rider == D_0032B390.getRiderId(id)) || !D_0032B390.hasBody(first, bit)) {
         result = 1;
     }
     return result;
@@ -473,7 +474,7 @@ int cFE3DCharacter::isSameBody(char first, char id, char bit)
 {
     int result = 0;
     if (bit == D_0032B390.getBody(id)) {
-        result = Unknown0B0 == D_0032B390.getRiderId(id);
+        result = Rider == D_0032B390.getRiderId(id);
     }
     return result;
 }
@@ -488,7 +489,7 @@ char cFE3DCharacter::findFreeBody(char player, char bit, char step)
     if (player > 0) {
         int taken = 0;
         for (char i = 0; i < player; i++) {
-            if (Unknown0B0 == D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(i))) {
+            if (Rider == D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(i))) {
                 taken = 1;
             }
         }
@@ -515,7 +516,7 @@ void cFE3DCharacter::takeLooks(char value)
     char id = *D_0032B390.getSlotIdPointer(value);
     char first = 0;
     char second = 0;
-    if (Unknown0B0 == D_0032B390.getRiderId(id)) {
+    if (Rider == D_0032B390.getRiderId(id)) {
         first = D_0032B390.getBoard(id);
         second = D_0032B390.getBody(id);
     }
@@ -532,8 +533,8 @@ INCLUDE_ASM("fe/fe3dcharacter", setBoard__14cFE3DCharacterc);
 #ifdef SKIP_ASM
 void cFE3DCharacter::setBoard(char value)
 {
-    if (Unknown158 != value) {
-        Unknown158 = value;
+    if (Board != value) {
+        Board = value;
         Unknown15C = 1;
     }
 }
@@ -543,8 +544,8 @@ INCLUDE_ASM("fe/fe3dcharacter", setBody__14cFE3DCharacterc);
 #ifdef SKIP_ASM
 void cFE3DCharacter::setBody(char value)
 {
-    if (Unknown159 != value) {
-        Unknown159 = value;
+    if (Body != value) {
+        Body = value;
         Unknown160 = 1;
     }
 }

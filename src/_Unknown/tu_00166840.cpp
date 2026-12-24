@@ -43,7 +43,7 @@ void tAIUnknownTable::loadReplay()
 {
     if (Unknown36FC) {
         char* data = static_cast<char*>(Unknown36FC) + sizeof(Roster);
-        cAppMan::TheAppMan->Unknown730->Unknown40->load(&data);
+        cAppMan::TheAppMan->Game->Replay->load(&data);
         freeReplayFile();
     }
 }
@@ -58,9 +58,9 @@ void tAIUnknownCoursePart::init(int a, bool b, int count)
     Count = count;
     for (int i = 0; i < 5; i++) {
         tAIUnknownCourseEntry* entry = &Entries[i];
-        entry->Unknown00[0] = 0;
-        entry->Unknown10 = 0;
-        entry->Unknown0C = BXrand() % 12;
+        entry->Name[0] = 0;
+        entry->Value = 0;
+        entry->Rider = BXrand() % 12;
     }
 }
 #endif
@@ -73,12 +73,12 @@ tAIUnknownCourseEntry* insertRecord(tAIUnknownCoursePart* part, int value, const
 {
     for (int i = 0; i < part->Count; i++) {
         tAIUnknownCourseEntry* place = &part->Entries[i];
-        if (part->Unknown68 ? place->Unknown10 < value : value < place->Unknown10) {
+        if (part->Unknown68 ? place->Value < value : value < place->Value) {
             for (int j = part->Count - 2; j >= i; j--) {
                 part->Entries[j + 1] = part->Entries[j];
             }
             *place = *entry;
-            place->Unknown10 = value;
+            place->Value = value;
             return place;
         }
     }
@@ -93,7 +93,7 @@ void tAIUnknownTable::setupStatPoints()
 {
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            tAIUnknownSlotExtra* extra = Slots[i].Unknown18;
+            tAIUnknownSlotExtra* extra = Slots[i].Progress;
             PointScale[i] = extra->ScaledPoints;
             AvailablePoints[i] = static_cast<int>(PointScale[i] * 0.4f + 0.5f);
             Unknown3840[i] = AvailablePoints[i];
@@ -105,7 +105,7 @@ void tAIUnknownTable::setupStatPoints()
             for (int j = 0; j < 4; j++) {
                 MinStats[i][j] = extra->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
-                MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
+                MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Info->Rider].StatScale[j] * 0.4f + 0.5f);
                 if (gCheatMaxAttrib) {
                     CurrentStats[i][j] = MaxStats[i][j];
                     MinStats[i][j] = MaxStats[i][j];
@@ -126,9 +126,9 @@ INCLUDE_ASM("_Unknown/tu_00166840", func_00166C70__15tAIUnknownTable);
 void tAIUnknownTable::func_00166C70()
 {
     for (int i = 0; i < 13; i++) {
-        Options.Unknown00F8[i].Unknown14 = i;
-        Options.Unknown00F8[i].Unknown18 = 0;
-        Options.Unknown00F8[i].Unknown1C = 0;
+        Options.RiderProgress[i].Unknown14 = i;
+        Options.RiderProgress[i].Unknown18 = 0;
+        Options.RiderProgress[i].Unknown1C = 0;
     }
 }
 #endif
@@ -138,38 +138,38 @@ INCLUDE_ASM("_Unknown/tu_00166840", updateRiderRecords__15tAIUnknownTableiG14tAI
 // Keeps a rider's bests, and the course each was made on.
 void tAIUnknownTable::updateRiderRecords(int rider, tAIUnknown3294 results, int course)
 {
-    if (Options.Unknown00F8[rider].Unknown60.Unknown00[0].Value < results.Unknown48) {
-        Options.Unknown00F8[rider].Unknown60.Unknown00[0].Value = results.Unknown48;
-        Options.Unknown00F8[rider].Unknown60.Unknown00[0].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown00[0].Value < results.Unknown48) {
+        Options.RiderProgress[rider].Bests.Unknown00[0].Value = results.Unknown48;
+        Options.RiderProgress[rider].Bests.Unknown00[0].Track = static_cast<tCourseId>(course);
     }
-    if (Options.Unknown00F8[rider].Unknown60.Unknown00[1].Value < results.Unknown1C) {
-        Options.Unknown00F8[rider].Unknown60.Unknown00[1].Value = results.Unknown1C;
-        Options.Unknown00F8[rider].Unknown60.Unknown00[1].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown00[1].Value < results.Unknown1C) {
+        Options.RiderProgress[rider].Bests.Unknown00[1].Value = results.Unknown1C;
+        Options.RiderProgress[rider].Bests.Unknown00[1].Track = static_cast<tCourseId>(course);
     }
-    if (Options.Unknown00F8[rider].Unknown60.Unknown00[2].Value < results.Unknown10) {
-        Options.Unknown00F8[rider].Unknown60.Unknown00[2].Value = results.Unknown10;
-        Options.Unknown00F8[rider].Unknown60.Unknown00[2].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown00[2].Value < results.Unknown10) {
+        Options.RiderProgress[rider].Bests.Unknown00[2].Value = results.Unknown10;
+        Options.RiderProgress[rider].Bests.Unknown00[2].Track = static_cast<tCourseId>(course);
     }
-    if (Options.Unknown00F8[rider].Unknown60.Unknown00[3].Value < results.Unknown14) {
-        Options.Unknown00F8[rider].Unknown60.Unknown00[3].Value = results.Unknown14;
-        Options.Unknown00F8[rider].Unknown60.Unknown00[3].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown00[3].Value < results.Unknown14) {
+        Options.RiderProgress[rider].Bests.Unknown00[3].Value = results.Unknown14;
+        Options.RiderProgress[rider].Bests.Unknown00[3].Track = static_cast<tCourseId>(course);
     }
-    if (Options.Unknown00F8[rider].Unknown60.Unknown20[0].Value < results.Unknown5C) {
-        Options.Unknown00F8[rider].Unknown60.Unknown20[0].Value = results.Unknown5C;
-        Options.Unknown00F8[rider].Unknown60.Unknown20[0].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown20[0].Value < results.Unknown5C) {
+        Options.RiderProgress[rider].Bests.Unknown20[0].Value = results.Unknown5C;
+        Options.RiderProgress[rider].Bests.Unknown20[0].Track = static_cast<tCourseId>(course);
     }
-    if (Options.Unknown00F8[rider].Unknown60.Unknown20[1].Value < results.Unknown60) {
-        Options.Unknown00F8[rider].Unknown60.Unknown20[1].Value = results.Unknown60;
-        Options.Unknown00F8[rider].Unknown60.Unknown20[1].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown20[1].Value < results.Unknown60) {
+        Options.RiderProgress[rider].Bests.Unknown20[1].Value = results.Unknown60;
+        Options.RiderProgress[rider].Bests.Unknown20[1].Track = static_cast<tCourseId>(course);
     }
-    if (Options.Unknown00F8[rider].Unknown60.Unknown20[2].Value < results.Unknown64) {
-        Options.Unknown00F8[rider].Unknown60.Unknown20[2].Value = results.Unknown64;
-        Options.Unknown00F8[rider].Unknown60.Unknown20[2].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.Unknown20[2].Value < results.Unknown64) {
+        Options.RiderProgress[rider].Bests.Unknown20[2].Value = results.Unknown64;
+        Options.RiderProgress[rider].Bests.Unknown20[2].Track = static_cast<tCourseId>(course);
     }
     for (int i = 0; i < 6; i++) {
-        if (results.Unknown84[i] > Options.Unknown00F8[rider].Unknown60.Unknown6C[i].Value) {
-            Options.Unknown00F8[rider].Unknown60.Unknown6C[i].Value = results.Unknown84[i];
-            Options.Unknown00F8[rider].Unknown60.Unknown6C[i].Track = static_cast<tCourseId>(course);
+        if (results.Unknown84[i] > Options.RiderProgress[rider].Bests.Unknown6C[i].Value) {
+            Options.RiderProgress[rider].Bests.Unknown6C[i].Value = results.Unknown84[i];
+            Options.RiderProgress[rider].Bests.Unknown6C[i].Track = static_cast<tCourseId>(course);
         }
     }
 }
@@ -179,8 +179,8 @@ INCLUDE_ASM("_Unknown/tu_00166840", func_00166FA0__15tAIUnknownTableiii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00166FA0(int id, int course, int value)
 {
-    if (value < Options.Unknown00F8[id].UnknownFC[course] || Options.Unknown00F8[id].UnknownFC[course] == -1) {
-        Options.Unknown00F8[id].UnknownFC[course] = value;
+    if (value < Options.RiderProgress[id].UnknownFC[course] || Options.RiderProgress[id].UnknownFC[course] == -1) {
+        Options.RiderProgress[id].UnknownFC[course] = value;
     }
 }
 #endif
@@ -189,8 +189,8 @@ INCLUDE_ASM("_Unknown/tu_00166840", func_00166FE0__15tAIUnknownTableiii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00166FE0(int id, int course, int value)
 {
-    if (Options.Unknown00F8[id].Unknown130[course] < value) {
-        Options.Unknown00F8[id].Unknown130[course] = value;
+    if (Options.RiderProgress[id].Unknown130[course] < value) {
+        Options.RiderProgress[id].Unknown130[course] = value;
     }
 }
 #endif
@@ -199,7 +199,7 @@ INCLUDE_ASM("_Unknown/tu_00166840", func_00167010__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00167010(int id, int index)
 {
-    Options.Unknown00F8[id].Unknown60.Unknown38[index]++;
+    Options.RiderProgress[id].Bests.Unknown38[index]++;
 }
 #endif
 
@@ -221,7 +221,7 @@ void tAIUnknownTable::setSinglePad(int pad)
     }
     D_0032B390.setupSlot(0, pad, 0);
     for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
-        if (D_0032B390.getRoster()->Entries[i].Unknown65 == pad) {
+        if (D_0032B390.getRoster()->Entries[i].SlotId == pad) {
             break;
         }
     }
@@ -234,8 +234,8 @@ void tAIUnknownTable::setSinglePad(int pad)
         }
         int next = 0;
         for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
-            if (D_0032B390.getRoster()->Entries[i].Unknown65 != -1) {
-                D_0032B390.getRoster()->Entries[i].Unknown65 = pads[next++];
+            if (D_0032B390.getRoster()->Entries[i].SlotId != -1) {
+                D_0032B390.getRoster()->Entries[i].SlotId = pads[next++];
             }
         }
     }

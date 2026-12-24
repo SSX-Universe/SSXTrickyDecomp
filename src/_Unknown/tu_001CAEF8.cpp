@@ -29,7 +29,7 @@ cUnknown1CAEF8::cUnknown1CAEF8()
             Textures[i] = 0;
         } else {
             Textures[i] =
-                cAppMan::TheAppMan->Unknown724->AddTexture(shape, kParticleTextures[i].Name,
+                cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, kParticleTextures[i].Name,
                     kParticleTextures[i].LockType);
         }
     }

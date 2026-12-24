@@ -130,7 +130,7 @@ public:
     virtual void Init();
     virtual int unknownSlot2();
     // Descriptive name: Returns the number of players in the front end.
-    char getNumPlayers() { return Unknown04; }
+    char getNumPlayers() { return NumPlayers; }
     virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
@@ -151,9 +151,9 @@ public:
     // Descriptive name: makes the screen for the number of players, or with one pad the character select.
     cFE3DState* createNumPlayers(cFE3DState* caller);
     // Descriptive name: Returns the pad that gave the last input, counted from 1.
-    char getActivePad() { return Unknown05; }
+    char getActivePad() { return ActivePad; }
     // Descriptive name: Stores the pad that gave the last input, counted from 1.
-    void setActivePad(char value) { Unknown05 = value; }
+    void setActivePad(char value) { ActivePad = value; }
     void func_00265C78() { Unknown06 = 1; }
     char func_00265C70() { return Unknown06; }
     virtual int unknownSlot3() { return Unknown08; }
@@ -172,8 +172,10 @@ public:
     int func_00265BF0() { return UnknownF0; }
     void func_00265BE8() { UnknownF4 = 0; }
 
-    /* 0x04 */ char Unknown04;
-    /* 0x05 */ char Unknown05;
+    // Descriptive name: The number of players.
+    /* 0x04 */ char NumPlayers;
+    // Descriptive name: The pad that controls the front end.
+    /* 0x05 */ char ActivePad;
     /* 0x06 */ char Unknown06;
     /* 0x08 */ int Unknown08; // the module's state, slot 3 returns it
     /* 0x0C */ cAsyncBigFile* Unknown0C; // the characters' files (a cMemoryBigFile)
@@ -181,21 +183,29 @@ public:
     /* 0x14 */ cAsyncBigFile* Unknown14; // the boards'
     /* 0x18 */ cAsyncBdrLoad* Unknown18;
     /* 0x1C */ cUnknown23BB70* Unknown1C;
-    /* 0x20 */ cFE3DCharacter* Unknown20[12];
-    /* 0x50 */ cFE3DCameraCombined* Unknown50;
+    // Descriptive name: The twelve riders shown in the front end.
+    /* 0x20 */ cFE3DCharacter* Characters[12];
+    // Descriptive name: The front end's camera.
+    /* 0x50 */ cFE3DCameraCombined* Camera;
     /* 0x54 */ char Unknown54[0xC];
     /* 0x60 */ t4Vector Unknown60;
     /* 0x70 */ tFE3DUnknown70 Unknown70;
-    /* 0x74 */ tFE3DUnknown74* Unknown74[2];
+    // Descriptive name: What each player's pad does in the front end.
+    /* 0x74 */ tFE3DUnknown74* Inputs[2];
     /* 0x7C */ tFE3DSceneEntry Unknown7C[2];
     /* 0x80 */ cFE3DScene Scene;
-    /* 0xA4 */ cFE3DSoundBase* UnknownA4;
-    /* 0xA8 */ cFE3DUnknown2759F0 UnknownA8; // the open screens
+    // Descriptive name: The sounds of the front end.
+    /* 0xA4 */ cFE3DSoundBase* Sound;
+    // Descriptive name: The stack of the open screens.
+    /* 0xA8 */ cFE3DUnknown2759F0 StateStack; // the open screens
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
-    /* 0xF8 */ cFE3DState* UnknownF8; // the movie, drawn instead of the scene
-    /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
-    /* 0x124 */ cVideoStreamMan* Unknown124;
+    // Descriptive name: The screen that plays a movie instead of the scene, 0 for none.
+    /* 0xF8 */ cFE3DState* Video; // the movie, drawn instead of the scene
+    // Descriptive name: The surfaces the venues' movies are played on.
+    /* 0xFC */ cFE3DMovieGeometry* VenueMovies[10];
+    // Descriptive name: The manager of the movies' streams.
+    /* 0x124 */ cVideoStreamMan* VideoStreams;
 };
 
 // Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
@@ -203,7 +213,7 @@ public:
 // member: fe/fe3dscene has a copy of every inline member of cFE3D and none of this.
 inline cFE3DCharacter* getChosenCharacter(cFE3D* scene, int player)
 {
-    return scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12];
+    return scene->Characters[(scene->Unknown7C + player)->Unknown1 % 12];
 }
 
 #endif /* FE_FE3DSCENE_H */

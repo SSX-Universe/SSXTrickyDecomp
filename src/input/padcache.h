@@ -71,10 +71,14 @@ public:
     /* 0x10 */ int Unknown10;
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ float Unknown24;
-    /* 0x28 */ float Unknown28;
+    // Descriptive name: The left stick sideways, -1 to 1.
+    /* 0x1C */ float LeftStickX;
+    // Descriptive name: The left stick up and down, -1 to 1.
+    /* 0x20 */ float LeftStickY;
+    // Descriptive name: The right stick sideways, -1 to 1.
+    /* 0x24 */ float RightStickX;
+    // Descriptive name: The right stick up and down, -1 to 1.
+    /* 0x28 */ float RightStickY;
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ int Unknown30; // -1 after construction
     /* 0x34 */ int Unknown34;

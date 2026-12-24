@@ -55,9 +55,9 @@ cResolutionMenu::cResolutionMenu()
 {
     addItem(&Title, -1);
     addItem(&Space, -1);
-    for (int i = 0; i < cAppMan::TheAppMan->Unknown724->GetNumDisplayModes(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->GraphicsMan->GetNumDisplayModes(); i++) {
         cCommandMenuItem* item = &Modes[i];
-        const char* name = cAppMan::TheAppMan->Unknown724->GetDisplayModeName(i);
+        const char* name = cAppMan::TheAppMan->GraphicsMan->GetDisplayModeName(i);
         item->ID = i;
         item->setCaption(name);
         addItem(item, -1);
@@ -70,7 +70,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__15cResolutionMenuP8cMenuSys);
 void cResolutionMenu::onGainFocus(cMenuSys* menuSys)
 {
     cMenu::onGainFocus(menuSys);
-    int mode = cAppMan::TheAppMan->Unknown724->GetDisplayMode();
+    int mode = cAppMan::TheAppMan->GraphicsMan->GetDisplayMode();
     for (int i = 0; i < NumItems; i++) {
         if (Items[i]->canHaveFocus() && Items[i]->ID == mode) {
             setFocus(i);
@@ -83,8 +83,8 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__15cResolutionMenuP9cMenuItemi);
 #ifdef SKIP_ASM
 tMIR cResolutionMenu::onCommand(cMenuItem* item, int command)
 {
-    cAppMan::TheAppMan->Unknown724->SetDisplayMode(item->ID);
-    divideScreen(cAppMan::TheAppMan->Unknown730);
+    cAppMan::TheAppMan->GraphicsMan->SetDisplayMode(item->ID);
+    divideScreen(cAppMan::TheAppMan->Game);
     cAppMan::TheAppMan->Pads->flush();
     return MIR_PopMenu;
 }
@@ -112,16 +112,16 @@ cRenderOptionsMenu::cRenderOptionsMenu()
       DisplayFormatItem(3, &DisplayFormat, "Display Mode", 3, DisplayFormatNames),
       ResolutionItem(&ResolutionMenu, "Resolution")
 {
-    SnowFall = cAppMan::TheAppMan->Unknown730->Unknown74;
+    SnowFall = cAppMan::TheAppMan->Game->IsSnowing;
     SplitScreen = true;
-    Brightness = cAppMan::TheAppMan->Unknown724->FilterBrightness;
-    DisplayFormat = cAppMan::TheAppMan->Unknown724->GetTVDisplayFormat().mDisplayFormat;
+    Brightness = cAppMan::TheAppMan->GraphicsMan->FilterBrightness;
+    DisplayFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat().mDisplayFormat;
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&ResolutionItem, -1);
     addItem(&BezierItem, -1);
     addItem(&SnowFallItem, -1);
-    if (cAppMan::TheAppMan->Unknown730->Unknown298 == 2) {
+    if (cAppMan::TheAppMan->Game->NumViews == 2) {
         addItem(&SplitScreenItem, -1);
     }
     addItem(&BrightnessItem, -1);
@@ -135,17 +135,17 @@ void cRenderOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 0:
-        cAppMan::TheAppMan->Unknown730->Unknown74 = SnowFall;
+        cAppMan::TheAppMan->Game->IsSnowing = SnowFall;
         break;
     case 1:
-        cAppMan::TheAppMan->Unknown730->Unknown29C = SplitScreen;
-        divideScreen(cAppMan::TheAppMan->Unknown730);
+        cAppMan::TheAppMan->Game->Unknown29C = SplitScreen;
+        divideScreen(cAppMan::TheAppMan->Game);
         break;
     case 2:
         cAppMan::TheAppMan->setBrightness(Brightness);
         break;
     case 3:
-        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(DisplayFormat));
+        cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(static_cast<GMDisplayFormat>(DisplayFormat));
         break;
     }
 }
@@ -174,11 +174,11 @@ cBezierOptionsMenu::cBezierOptionsMenu()
       LightMapsItem(1, &LightMaps, "Light Maps", "On", "Off"), ShadowsItem(2, &Shadows, "Shadows", "On", "Off"),
       NearLODItem(3, &NearLOD, 1000.0f, 3000.0f, "Near LOD"), FarLODItem(4, &FarLOD, 5000.0f, 15000.0f, "Far LOD")
 {
-    WireMode = cAppMan::TheAppMan->Unknown724->GetBezierMan()->IsWireModeEnabled();
-    LightMaps = cAppMan::TheAppMan->Unknown724->GetBezierMan()->IsLightMapsEnabled();
-    Shadows = cAppMan::TheAppMan->Unknown724->GetBezierMan()->IsShadowsEnabled();
-    NearLOD = cAppMan::TheAppMan->Unknown724->GetBezierMan()->GetNearLOD();
-    FarLOD = cAppMan::TheAppMan->Unknown724->GetBezierMan()->GetFarLOD();
+    WireMode = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->IsWireModeEnabled();
+    LightMaps = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->IsLightMapsEnabled();
+    Shadows = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->IsShadowsEnabled();
+    NearLOD = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->GetNearLOD();
+    FarLOD = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->GetFarLOD();
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&WireModeItem, -1);
@@ -195,19 +195,19 @@ void cBezierOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 0:
-        cAppMan::TheAppMan->Unknown724->GetBezierMan()->EnableWireMode(WireMode);
+        cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->EnableWireMode(WireMode);
         break;
     case 1:
-        cAppMan::TheAppMan->Unknown724->GetBezierMan()->EnableLightMaps(LightMaps);
+        cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->EnableLightMaps(LightMaps);
         break;
     case 2:
-        cAppMan::TheAppMan->Unknown724->GetBezierMan()->EnableShadows(Shadows);
+        cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->EnableShadows(Shadows);
         break;
     case 3:
-        cAppMan::TheAppMan->Unknown724->GetBezierMan()->SetNearLOD(NearLOD);
+        cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->SetNearLOD(NearLOD);
         break;
     case 4:
-        cAppMan::TheAppMan->Unknown724->GetBezierMan()->SetFarLOD(FarLOD);
+        cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->SetFarLOD(FarLOD);
         break;
     }
 }
@@ -221,9 +221,9 @@ cGameOptionsMenu::cGameOptionsMenu()
     : Title("Game Options"), Space(10), AIPausedItem(0, &AIPaused, "AI Paused:", "On", "Off"),
       EndRankItem(1, &EndRank, 1, 6, "End Race: User Rank"), EndGameItem(2, "Force End Game", 0)
 {
-    AIPaused = cAppMan::TheAppMan->Unknown730->isPaused();
+    AIPaused = cAppMan::TheAppMan->Game->isPaused();
     EndRank = 1;
-    EndRankItem.setMinMax(1, cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88);
+    EndRankItem.setMinMax(1, cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&AIPausedItem, -1);
@@ -237,10 +237,10 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__16cGameOptionsMenuP9cMenuItemi);
 tMIR cGameOptionsMenu::onCommand(cMenuItem* item, int command)
 {
     if (item->ID == 2) {
-        for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
-            cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->doFinishEvent();
+        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
+            cAppMan::TheAppMan->Game->AI->Boarders[i]->doFinishEvent();
         }
-        cAppMan::TheAppMan->Unknown730->Unknown1C->finishRace(EndRank - 1);
+        cAppMan::TheAppMan->Game->AI->finishRace(EndRank - 1);
         return MIR_ExitMenu;
     }
     return MIR_Null;
@@ -252,7 +252,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onChange__16cGameOptionsMenuP9cMenuItem);
 void cGameOptionsMenu::onChange(cMenuItem* item)
 {
     if (item->ID == 0) {
-        cAppMan::TheAppMan->Unknown730->Unknown48 = AIPaused;
+        cAppMan::TheAppMan->Game->Unknown48 = AIPaused;
     }
 }
 #endif
@@ -270,7 +270,7 @@ cDebugMenu::cDebugMenu()
     addItem(&NameItem, -1);
     addItem(&Space, -1);
     addItem(&ReturnItem, -1);
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 && D_0032B390.Roster.Unknown320 != 6) {
+    if (cAppMan::TheAppMan->Game->Replay && D_0032B390.Roster.Mode != 6) {
         addItem(&ReplayItem, -1);
     }
     addItem(&RestartItem, -1);
@@ -295,16 +295,16 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
         D_0032B390.Unknown3704 = 1;
         D_0032B390.applyOptions();
         D_0032B390.Unknown3260 = 2;
-        cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
+        cAppMan::TheAppMan->Game->Unknown54 = 1;
         D_0032B390.clearAllNew();
         return MIR_PopMenu;
     case 1:
-        cAppMan::TheAppMan->Unknown730->restart();
+        cAppMan::TheAppMan->Game->restart();
         return MIR_PopMenu;
     case 2:
         gMenuSystem.activate(0);
-        cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(9, -1);
-        cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->setState(1);
+        cAppMan::TheAppMan->Game->OverlayMan->showOverlay(9, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->setState(1);
         return MIR_Null;
     }
     return MIR_Null;
@@ -325,12 +325,12 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onLoseFocus__10cDebugMenu);
 #ifdef SKIP_ASM
 void cDebugMenu::onLoseFocus()
 {
-    if (!MenuSys->MenuDepth && !cAppMan::TheAppMan->Unknown730->Unknown54) {
+    if (!MenuSys->MenuDepth && !cAppMan::TheAppMan->Game->Unknown54) {
         bxLogPrint("Resume\n");
         gpBXAudio->ResumeAudio();
     }
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
-        cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(9, -1);
+    if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
+        cAppMan::TheAppMan->Game->OverlayMan->showOverlay(9, -1);
     }
 }
 #endif

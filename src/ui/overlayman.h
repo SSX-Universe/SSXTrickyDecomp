@@ -118,9 +118,9 @@ public:
     // Descriptive name: Returns the overlay itself if it's the race help overlay, else 0.
     virtual cHelpRaceOverlay* getHelpRaceOverlay() { return 0; }
     // Descriptive name: Remembers the overlay's flags.
-    virtual void saveFlags() { Unknown24 = Flags; }
+    virtual void saveFlags() { SavedFlags = Flags; }
     // Descriptive name: Sets the overlay's flags back to the remembered ones.
-    virtual void restoreFlags() { Flags = Unknown24; }
+    virtual void restoreFlags() { Flags = SavedFlags; }
     // Descriptive name: updates the overlay if it is shown.
     void updateIfShown() // calls the update of an overlay with Flags set
     {
@@ -162,7 +162,7 @@ public:
     // Descriptive name: whether the overlay is shown and hidden for each view by itself.
     virtual bool isPerView() { return false; }
     // Descriptive name: Returns the overlay picture with this index.
-    void* getOverlayPicture(int index) { return getPicture(Unknown00, index); }
+    void* getOverlayPicture(int index) { return getPicture(Pictures, index); }
     int func_001C0018() const { return Unknown18; }
 
     // Descriptive name: Plays the menu's select sound.
@@ -188,7 +188,8 @@ public:
     // Descriptive name: draws the front of the overlay if it is shown in the current view.
     void renderFrontForView(); // the same for slot 13
 
-    /* 0x00 */ void* Unknown00; // the application's 0x728
+    // Descriptive name: The application's pictures.
+    /* 0x00 */ void* Pictures; // the application's 0x728
     /* 0x04 */ cFont* Unknown04; // the application's menu font
     /* 0x08 */ cFont* Unknown08; // the application's title font
     /* 0x0C */ int Flags;
@@ -197,7 +198,8 @@ public:
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24; // Flags saved by saveFlags
+    // Descriptive name: The flags saveFlags kept for restoreFlags.
+    /* 0x24 */ int SavedFlags; // Flags saved by saveFlags
     /* 0x28 */ // vtable pointer
 };
 

@@ -137,8 +137,8 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 // from 12,500.
 void cFogObjMan::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    int texture = cAppMan::TheAppMan->Unknown30->Textures[34]; // read before the calls below
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    int texture = cAppMan::TheAppMan->EffectsLoader->Textures[34]; // read before the calls below
     graphics->PushDrawState();
     graphics->SetDrawLayer(4);
     graphics->SetTexture(texture, 0);
@@ -296,7 +296,7 @@ INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolumeRC8t4Matrixif);
 // 100.
 void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alpha)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->ComputeNetMatrix();
     graphics->SetAlphaSort(2, calcSortZ(graphics, transform.getOffset()));
     t4Matrix net = transform * graphics->ScreenNetMatrix;

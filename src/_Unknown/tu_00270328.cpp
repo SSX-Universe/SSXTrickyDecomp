@@ -14,11 +14,11 @@
 
 static inline void updateScene()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    cAppMan::TheAppMan->Unknown734->Scene.update();
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cAppMan::TheAppMan->FE3D->Scene.update();
     while (!graphics->IsRenderReady()) {
     }
-    cAppMan::TheAppMan->Unknown734->unknownSlot6();
+    cAppMan::TheAppMan->FE3D->unknownSlot6();
 }
 #endif
 
@@ -43,7 +43,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", sayLine__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::sayLine(int value)
 {
-    if (!cAppMan::TheAppMan->Unknown734 || !cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
+    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->func_00265AF8()) {
         gpBXAudio->SayFrontEndLine(value);
     }
 }
@@ -475,13 +475,13 @@ INCLUDE_ASM("_Unknown/tu_00270328", startMenuMusic__10cFE3DSound);
 void cFE3DSound::startMenuMusic()
 {
     if (D_0032B390.getOptions()->Unknown169C != 0) {
-        gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(D_0032B390.getOptions()->Unknown1668));
-        gpBXAudio->SetCurrVolume(0, D_0032B390.getOptions()->Unknown1650);
-        gpBXAudio->SetCurrVolume(1, D_0032B390.getOptions()->Unknown1654);
-        gpBXAudio->SetCurrVolume(2, D_0032B390.getOptions()->Unknown1658);
+        gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(D_0032B390.getOptions()->SoundMode));
+        gpBXAudio->SetCurrVolume(0, D_0032B390.getOptions()->MasterVolume);
+        gpBXAudio->SetCurrVolume(1, D_0032B390.getOptions()->MusicVolume);
+        gpBXAudio->SetCurrVolume(2, D_0032B390.getOptions()->PAVolume);
         gpBXAudio->SetSpeechAmount(D_0032B390.getOptions()->Unknown165C);
-        gpBXAudio->SetCurrVolume(3, D_0032B390.getOptions()->Unknown1660);
-        gpBXAudio->SetCurrVolume(4, D_0032B390.getOptions()->Unknown1664);
+        gpBXAudio->SetCurrVolume(3, D_0032B390.getOptions()->SpeechVolume);
+        gpBXAudio->SetCurrVolume(4, D_0032B390.getOptions()->SFXVolume);
         gpBXAudio->func_00212270(D_0032B390.getOptions()->Unknown166C);
     }
     gpBXAudio->StartMenuMusic();

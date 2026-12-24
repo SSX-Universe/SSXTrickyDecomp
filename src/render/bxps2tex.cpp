@@ -51,18 +51,18 @@ INCLUDE_ASM("render/bxps2tex", UpdateLodSettings__10cPS2TexMan);
 // by L (the second), with four fraction bits. The bias has its name because the match needs it (99.8% without).
 void cPS2TexMan::UpdateLodSettings()
 {
-    cGame* game = cAppMan::TheAppMan->Unknown730;
-    if (game && game->Unknown2C && game->Unknown2C->Unknown68) {
+    cGame* game = cAppMan::TheAppMan->Game;
+    if (game && game->CourseConf && game->CourseConf->Unknown68) {
         float bias;
-        if (game->Unknown298 == 1) {
+        if (game->NumViews == 1) {
             Unknown00 = 0;
-            Unknown04 = game->Unknown2C->Unknown70;
-            bias = -(logf(game->Unknown2C->Unknown6C) / 0.6931472f * (1 << Unknown04));
+            Unknown04 = game->CourseConf->Unknown70;
+            bias = -(logf(game->CourseConf->Unknown6C) / 0.6931472f * (1 << Unknown04));
             Unknown08 = EA::Math::floatToInt(bias * 16.0f);
         } else {
             Unknown00 = 0;
-            Unknown04 = game->Unknown2C->Unknown78;
-            bias = -(logf(game->Unknown2C->Unknown74) / 0.6931472f * (1 << Unknown04));
+            Unknown04 = game->CourseConf->Unknown78;
+            bias = -(logf(game->CourseConf->Unknown74) / 0.6931472f * (1 << Unknown04));
             Unknown08 = EA::Math::floatToInt(bias * 16.0f);
         }
     } else {
@@ -434,7 +434,7 @@ void cPS2TexMan::layOutMemory(int a, int b, int c, int d)
     if (NumTextures == 0) {
         return;
     }
-    if (cAppMan::TheAppMan->Unknown730 == 0) {
+    if (cAppMan::TheAppMan->Game == 0) {
         Unknown44 = -1;
         Unknown48 = -1;
         Unknown4C = -1;
@@ -732,7 +732,7 @@ void cPS2TexMan::layOutMemory(int a, int b, int c, int d)
         }
     }
 
-    while (!cAppMan::TheAppMan->Unknown724->IsRenderIdle()) {
+    while (!cAppMan::TheAppMan->GraphicsMan->IsRenderIdle()) {
     }
 
     // Uploads the locked textures, and as many of the others as fit into the high 8 bits.
@@ -830,7 +830,7 @@ void cPS2TexMan::layOutMemory(int a, int b, int c, int d)
             break;
         }
     }
-    if (cAppMan::TheAppMan->Unknown730) {
+    if (cAppMan::TheAppMan->Game) {
         if (Unknown44 >= 0) {
             tPS2TexEntry* texture = &Textures[Unknown44];
             tPS2TexBlock* block = &Blocks[texture->Block];
@@ -909,9 +909,9 @@ void cPS2TexMan::UpdateTextures()
         Textures[i].Unknown58 = Textures[i].Unknown58 * 0.8f;
     }
     bool changed = false;
-    cGame* game = cAppMan::TheAppMan->Unknown730;
-    if (game && game->Unknown2C) {
-        int mode = game->Unknown298;
+    cGame* game = cAppMan::TheAppMan->Game;
+    if (game && game->CourseConf) {
+        int mode = game->NumViews;
         if (Unknown78 != mode) {
             Unknown78 = mode;
             changed = true;
@@ -1683,7 +1683,7 @@ INCLUDE_ASM("render/bxps2tex", BuildChain__16cPS2DrawStateManRPUl);
 unsigned long* cPS2DrawStateMan::BuildChain(unsigned long*& chain)
 {
     tTexStateNode* texState = 0;
-    cPS2TexMan* texMan = cAppMan::TheAppMan->Unknown724->mTexMan;
+    cPS2TexMan* texMan = cAppMan::TheAppMan->GraphicsMan->mTexMan;
     unsigned long* start = chain;
     CurrentUnknown1C = -1;
     CurrentUnknown20 = -1;
@@ -1708,9 +1708,9 @@ unsigned long* cPS2DrawStateMan::BuildChain(unsigned long*& chain)
             *chain++ = 0;
         }
     }
-    cGame* game = cAppMan::TheAppMan->Unknown730;
+    cGame* game = cAppMan::TheAppMan->Game;
     if (game && game->unknownSlot3()) {
-        texMan->EnsureResident(cAppMan::TheAppMan->Unknown30->Textures[28], 1, chain);
+        texMan->EnsureResident(cAppMan::TheAppMan->EffectsLoader->Textures[28], 1, chain);
     }
     *chain++ = 0x70000000;
     *chain++ = 0;
@@ -2182,7 +2182,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[25] = 0x312EC00000008000;
             p[26] = 0x412;
             packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->Unknown724->GetBezierMan());
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
             unsigned long* q = packet;
             *q++ = (static_cast<unsigned long>(bezier->Unknown534[0]) << 32) | 0x30000022;
             q[0] = 0;
@@ -2250,7 +2250,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[25] = 0x312EC00000008000;
             p[26] = 0x412;
             packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->Unknown724->GetBezierMan());
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
             unsigned long* q = packet;
             *q++ = (static_cast<unsigned long>(bezier->Unknown534[1]) << 32) | 0x30000036;
             q[0] = 0;
@@ -2318,7 +2318,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[25] = 0x312EC00000008000;
             p[26] = 0x412;
             packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->Unknown724->GetBezierMan());
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
             unsigned long* q = packet;
             *q++ = (static_cast<unsigned long>(bezier->Unknown534[2]) << 32) | 0x30000052;
             q[0] = 0;
@@ -2386,7 +2386,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[25] = 0x312EC00000008000;
             p[26] = 0x412;
             packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->Unknown724->GetBezierMan());
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
             unsigned long* q = packet;
             *q++ = (static_cast<unsigned long>(bezier->Unknown534[3]) << 32) | 0x30000036;
             q[0] = 0;

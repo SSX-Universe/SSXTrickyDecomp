@@ -74,7 +74,7 @@ void cVideoModule::unknownSlot5()
         return;
     }
     if (D_0032B390.Unknown3260 & 0x3B) {
-        if (D_0032B390.Unknown3704 == 1 || D_0032B390.Roster.Unknown320 == 6 || D_0032B390.Roster.Unknown320 == 1) {
+        if (D_0032B390.Unknown3704 == 1 || D_0032B390.Roster.Mode == 6 || D_0032B390.Roster.Mode == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (D_0032B390.Unknown370C == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
@@ -86,7 +86,7 @@ void cVideoModule::unknownSlot5()
     } else if (D_0032B390.Unknown3710 == 1) {
         cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
     } else if (D_0032B390.countPlayers() == 1) {
-        if (D_0032B390.Roster.Unknown31C == 10) {
+        if (D_0032B390.Roster.Course == 10) {
             cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
         } else {
             cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);
@@ -102,11 +102,11 @@ INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot6__12cVideoModule);
 #ifdef SKIP_ASM
 int cVideoModule::unknownSlot6()
 {
-    if (!cAppMan::TheAppMan->Unknown724->IsRenderReady()) {
+    if (!cAppMan::TheAppMan->GraphicsMan->IsRenderReady()) {
         return 0;
     }
     Player->unknownSlot3(-1);
-    cAppMan::TheAppMan->Unknown724->DrawFrame();
+    cAppMan::TheAppMan->GraphicsMan->DrawFrame();
     return 1;
 }
 #endif

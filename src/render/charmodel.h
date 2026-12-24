@@ -31,7 +31,7 @@ public:
     /* 0x8 */ const char* Data;
 };
 
-// Size 0x5900: the code at 0x00207238 steps through cAIUnknown79C::Unknown3F18 with it. Only what decompiled code uses is
+// Size 0x5900: the code at 0x00207238 steps through cAIUnknown79C::Models with it. Only what decompiled code uses is
 // declared.
 struct tCharModel {
     tCharModel() : NumParts(0), Parts(0), Unknown4C(0), NumBlendedMatrices(0), Unknown4C60(1) {}

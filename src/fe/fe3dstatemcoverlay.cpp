@@ -90,13 +90,13 @@ void cFEStateMCOverlay::onCreateScreen()
     enableButtons(0);
 
     cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, 2, 0);
-    devices->Unknown158 = mWrapItems;
+    devices->Wrap = mWrapItems;
     devices->ID = 0;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(devices);
     int id = 1;
     for (i = 0; i < mpMemCard->GetMaxDevices(); i++) {
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
-            cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
+            cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = id++;
         widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
@@ -106,28 +106,28 @@ void cFEStateMCOverlay::onCreateScreen()
     devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     devices->Unknown160 = 0;
     devices->setPosition(0.0f, 140.0f, 0.0f, 1.0f);
-    devices->Unknown154 = 4;
+    devices->Alignment = 4;
     devices->format();
-    devices->Unknown70 = 1;
+    devices->DrawLayer = 1;
     devices->setVisible(1);
 
     cFE3DMenu* files = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, mWrapItems, 0);
-    files->Unknown158 = mWrapItems;
+    files->Wrap = mWrapItems;
     files->ID = 11;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(files);
     for (i = 0; i < 4; i++) {
         cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, 6, 6);
-        entry->Unknown11C = 4;
-        entry->Unknown130 = 6;
-        entry->Unknown120 = t4Vector(30.0f, 0.0f, 0.0f, 0.0f);
+        entry->EntryAlignment = 4;
+        entry->WidgetAlignment = 6;
+        entry->EntryBox = t4Vector(30.0f, 0.0f, 0.0f, 0.0f);
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
-            cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
+            cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         sprintf(text, "%d", i + 1);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
         widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setEntry(widget);
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
-            cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
+            cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = i + 12;
         widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
@@ -140,19 +140,19 @@ void cFEStateMCOverlay::onCreateScreen()
     files->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     files->Unknown160 = 0;
     files->setPosition(185.0f, 190.0f, 0.0f, 1.0f);
-    files->Unknown154 = 6;
+    files->Alignment = 6;
     files->format();
-    files->Unknown70 = 1;
+    files->DrawLayer = 1;
     files->setVisible(0);
 
     widget = new ("cFE3DWBufferedSingleLineText", 0x10)
-        cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown5C);
+        cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
     strcpy(text, "  ");
     static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
     widget->ID = 21;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(widget);
     widget = new ("cFE3DWText", 0x10)
-        cFE3DWText(this, 0, cAppMan::TheAppMan->Unknown60);
+        cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     strcpy(text, "  ");
     setText(widget, text);
     widget->ID = 22;
@@ -162,39 +162,39 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C78 = dialog;
     addWidgetToEnd(Unknown2C78);
     widget = new ("cFE3DWText", 0x10)
-        cFE3DWText(this, Unknown2C78, cAppMan::TheAppMan->Unknown60);
+        cFE3DWText(this, Unknown2C78, cAppMan::TheAppMan->MenuFont);
     widget->ID = 16;
-    widget->Unknown70 = 1;
+    widget->DrawLayer = 1;
     widget->setPosition(t4Vector(0.0f, 50.0f, 0.0f, 0.0f));
     widget->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     setText(widget, "  ");
     Unknown2C78->addToEnd(widget);
-    Unknown2C78->Unknown70 = 6;
+    Unknown2C78->DrawLayer = 6;
     Unknown2C78->setVisible(0);
     static_cast<cFE3DDialog*>(Unknown2C78)->func_002686C0(225.0f);
-    position = Unknown2C78->Unknown80;
+    position = Unknown2C78->Position;
 
-    cFE3DIconText* icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->Unknown60);
+    cFE3DIconText* icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(270.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
-    static_cast<cFE3DWSingleLineText*>(icon->Unknown114)->setAsciiString("ic1");
+    static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic1");
     icon->ID = 19;
-    icon->Unknown70 = 1;
+    icon->DrawLayer = 1;
     icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown2C78->addToEnd(icon);
-    icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->Unknown60);
+    icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(370.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
-    static_cast<cFE3DWSingleLineText*>(icon->Unknown114)->setAsciiString("ic2");
+    static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic2");
     icon->ID = 20;
-    icon->Unknown70 = 1;
+    icon->DrawLayer = 1;
     icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown2C78->addToEnd(icon);
 
     Unknown2C7C = new ("cFE3DWText", 0x10)
-        cFE3DWText(this, 0, cAppMan::TheAppMan->Unknown60);
+        cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     setText(Unknown2C7C, "Status message");
     Unknown2C7C->ID = 17;
     Unknown2C7C->setVisible(0);
-    Unknown2C7C->Unknown70 = 1;
+    Unknown2C7C->DrawLayer = 1;
     cFE3DWText* status = Unknown2C7C;
     if (mSave) {
         status->setPosition(t4Vector(20.0f, 255.0f, 0.0f, 0.0f));
@@ -204,10 +204,10 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C7C->unknownSlot38(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C7C);
     Unknown2C80 = new ("cFE3DWText", 0x10)
-        cFE3DWText(this, 0, cAppMan::TheAppMan->Unknown60);
+        cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     Unknown2C80->ID = 18;
     Unknown2C80->setVisible(0);
-    Unknown2C80->Unknown70 = 1;
+    Unknown2C80->DrawLayer = 1;
     cFE3DWText* prompt = Unknown2C80;
     prompt->setPosition(t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
     Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
@@ -218,14 +218,14 @@ void cFEStateMCOverlay::onCreateScreen()
     }
     Unknown494 = 0;
     getMenuPanel()->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-    getMenuPanel()->Unknown20 = 0;
+    getMenuPanel()->TweenKind = 0;
     getTitlePanel()->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-    getTitlePanel()->Unknown20 = 0;
+    getTitlePanel()->TweenKind = 0;
     t4Vector low;
     t4Vector high;
     getBottomPanel()->getExtent(&low, &high);
     getBottomPanel()->setPosition(0.0f, 480.0f - (high.Vector.Y - low.Vector.Y), 0.0f, 1.0f);
-    getBottomPanel()->Unknown20 = 0;
+    getBottomPanel()->TweenKind = 0;
 }
 #endif
 
@@ -240,8 +240,8 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", getInput__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 int cFEStateMCOverlay::getInput()
 {
-    tFE3DUnknown74* first = cAppMan::TheAppMan->Unknown734->Unknown74[0];
-    tFE3DUnknown74* second = cAppMan::TheAppMan->Unknown734->Unknown74[1];
+    tFE3DUnknown74* first = cAppMan::TheAppMan->FE3D->Inputs[0];
+    tFE3DUnknown74* second = cAppMan::TheAppMan->FE3D->Inputs[1];
     if (mAction == 0) {
         switch (mState) {
         case 9:
@@ -310,8 +310,8 @@ void cFEStateMCOverlay::onUpdate()
 {
     cFE3DState::onUpdate();
     cMCOverlayManager::update();
-    if (Unknown2C80->Unknown14) {
-        tVec4F colour = Unknown2C80->Unknown60;
+    if (Unknown2C80->Visible) {
+        tVec4F colour = Unknown2C80->Colour;
         colour.X = mFlash;
         Unknown2C80->unknownSlot9(colour);
     }
@@ -375,8 +375,8 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
     if (Unknown488) {
         tAIUnknownRoster* roster = reinterpret_cast<tAIUnknownRoster*>(Unknown4A0);
         Unknown488 = false;
-        int checksum = roster->Unknown334;
-        roster->Unknown334 = 0;
+        int checksum = roster->Checksum;
+        roster->Checksum = 0;
         int sum = func_002CE04C(roster, sizeof(tAIUnknownRoster));
         Unknown4A0 += sizeof(tAIUnknownRoster);
         if (sum != checksum) {
@@ -400,15 +400,15 @@ int cFEStateMCOverlay::callbackReadEnd()
 {
     switch (mFileType) {
     case 1: {
-        int checksum = Unknown4A4.Unknown27CC;
-        Unknown4A4.Unknown27CC = 0;
+        int checksum = Unknown4A4.Checksum;
+        Unknown4A4.Checksum = 0;
         if (func_002CE04C(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
             return 0;
         }
         tAIUnknownTable* table = &D_0032B390;
         tAIUnknownOptions* options = &table->Options;
         MEM_copy(options, &Unknown4A4, sizeof(Unknown4A4));
-        cAppMan::TheAppMan->Unknown734->UnknownA4->setAudioMode(options->Unknown1668);
+        cAppMan::TheAppMan->FE3D->Sound->setAudioMode(options->SoundMode);
         table->applyOptions();
         Unknown49C = 1;
         break;
@@ -428,7 +428,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         if (sum != checkSum->CheckSum) {
             return 0;
         }
-        D_0032B390.Unknown325C = cAppMan::TheAppMan->Unknown734->Unknown05 - 1;
+        D_0032B390.ReplayPad = cAppMan::TheAppMan->FE3D->ActivePad - 1;
         D_0032B390.useReplayRoster();
         Unknown498 = 1;
         break;
@@ -662,10 +662,11 @@ void cFEStateMCOverlay::SetState(int state)
     case 28: {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, 0xB));
         for (int i = 0; i < 4; i++) {
-            cFE3DWidget* line = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i))->Unknown114;
+            cFE3DWidget* line = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i))->Widget;
             if (mState == 28) {
                 if (mpMemCard->IsFileSlotDisabled(i)) {
-                    copyText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F));
+                    copyText(title,
+                        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F));
                 } else {
                     mpMemCard->GetTitleString(i, title);
                 }
@@ -688,12 +689,12 @@ void cFEStateMCOverlay::SetState(int state)
         startClosingBack();
         finishClosing();
         if (Unknown498) {
-            D_0032B390.setSinglePad(cAppMan::TheAppMan->Unknown734->Unknown05 - 1);
-            cAppMan::TheAppMan->Unknown734->Unknown06 = 1;
+            D_0032B390.setSinglePad(cAppMan::TheAppMan->FE3D->ActivePad - 1);
+            cAppMan::TheAppMan->FE3D->Unknown06 = 1;
         } else if (Unknown49C) {
-            cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+            cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
             tRGB scale = graphics->GetRGBScale();
-            float brightness = D_0032B390.Options.Unknown16AC + 0.5f;
+            float brightness = D_0032B390.Options.Brightness + 0.5f;
             // cPS2GraphicsMan::SetFilterBrightness, inlined in retail
             float low = 0.0f;
             float high = 2.0f;
@@ -704,8 +705,9 @@ void cFEStateMCOverlay::SetState(int state)
             }
             graphics->FilterBrightness = brightness;
             graphics->SetRGBScale(tRGB(scale.R, scale.G, scale.B));
-            cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(D_0032B390.Options.Unknown167C));
-            cAppMan::TheAppMan->Unknown734->UnknownA8.formatStates();
+            cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
+                static_cast<GMDisplayFormat>(D_0032B390.Options.DisplayFormat));
+            cAppMan::TheAppMan->FE3D->StateStack.formatStates();
         }
         break;
     }
@@ -716,7 +718,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", showDialog__17cFEStateMCOverlayibi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::showDialog(int id, bool visible, int flags)
 {
-    showDialog(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id), visible, flags);
+    showDialog(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id), visible, flags);
 }
 #endif
 
@@ -732,10 +734,10 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
     cFE3DWText* line = static_cast<cFE3DWText*>(Unknown2C78->List.getByIndex(0));
     line->setUnicodeString(text);
     line->setAlign(0);
-    line->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
+    line->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
     line->unknownSlot37(&lineSize);
     Unknown2C78->unknownSlot37(&boxSize);
-    boxPosition = Unknown2C78->Unknown80;
+    boxPosition = Unknown2C78->Position;
     line->setPosition(0.0f, boxPosition.Vector.Y + boxSize.Vector.Y * 0.5f - lineSize.Vector.Y * 0.5f, 0.0f, 1.0f);
     line->format();
     line->setVisible(1);
@@ -770,7 +772,7 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
         first->setVisible(1);
     }
     if (flags & 2) {
-        if (!first->Unknown14) {
+        if (!first->Visible) {
             first->setLeftIcon(0x50, 0x154);
             first->setVisible(1);
         } else {
@@ -787,7 +789,7 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
         second->setVisible(1);
     }
     first->unknownSlot37(&firstSize);
-    if (second->Unknown14) {
+    if (second->Visible) {
         first->setPosition(320.0f - (firstSize.Vector.X + 50.0f), boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
         first->setColour(1.0f, 1.0f, 1.0f, 1.0f);
         second->setColour(1.0f, 1.0f, 1.0f, 1.0f);
@@ -869,15 +871,15 @@ void cFEStateMCOverlay::showWarning()
     t4Vector textSize;
     Unknown2C7C->unknownSlot37(&textSize);
     float height = textSize.Vector.Y;
-    t4Vector textPosition(Unknown2C7C->Unknown80);
-    t4Vector position(Unknown2C80->Unknown80);
+    t4Vector textPosition(Unknown2C7C->Position);
+    t4Vector position(Unknown2C80->Position);
     t4Vector size;
     Unknown2C80->unknownSlot37(&size);
-    Unknown2C80->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
+    Unknown2C80->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
     position.Vector.X = 320.0f - size.Vector.X * 0.5f;
     position.Vector.Y = textPosition.Vector.Y + height + 5.0f;
     cFE3DWText* prompt = Unknown2C80;
-    t4Vector offset(position - prompt->Unknown80);
+    t4Vector offset(position - prompt->Position);
     offset.Vector.W = 1.0f;
     prompt->unknownSlot13(offset);
     Unknown2C80->setVisible(1);
@@ -896,7 +898,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", showMessage__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::showMessage(int id)
 {
-    showMessage(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id));
+    showMessage(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id));
 }
 #endif
 
@@ -909,7 +911,7 @@ void cFEStateMCOverlay::showMessage(const unsigned short* text)
     Unknown2C7C->setAlign(0);
     Unknown2C7C->format();
     Unknown2C7C->setVisible(1);
-    Unknown2C7C->setLineHeight(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
+    Unknown2C7C->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight + 4.0f);
     if (mAction == 0) {
         enableFileButtons(0);
     }
@@ -973,8 +975,9 @@ void cFEStateMCOverlay::updateFileButtons()
             return;
         }
     }
-    if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F),
-               textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F)) * 2) == 0
+    if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F),
+               textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F)) * 2) ==
+               0
         || !mpMemCard->HasFileName(mFileCursor)) {
         if (mSave) {
             first->setEnabled(1);
@@ -984,8 +987,9 @@ void cFEStateMCOverlay::updateFileButtons()
         if (second) {
             second->setEnabled(0);
         }
-    } else if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148),
-                      textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148)) * 2) == 0) {
+    } else if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x148),
+                      textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                      0x148)) * 2) == 0) {
         first->setEnabled(0);
         if (second) {
             second->setEnabled(1);
@@ -1043,8 +1047,8 @@ void cFEStateMCOverlay::clearFileList()
     int i = 0;
     do {
         cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i));
-        static_cast<cFE3DWSingleLineText*>(entry->Unknown114)
-            ->setUnicodeString(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F));
+        static_cast<cFE3DWSingleLineText*>(entry->Widget)
+            ->setUnicodeString(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F));
         if (mFileType == 1) {
             break;
         }
@@ -1067,7 +1071,7 @@ void cFEStateMCOverlay::showDeviceInfo()
     widget->unknownSlot37(&size);
     float height = size.y();
     position.x() = 320.0f - size.x() * 0.5f;
-    position.y() = getMenuPanel()->Unknown80.y() + 60.0f;
+    position.y() = getMenuPanel()->Position.y() + 60.0f;
     widget->setPosition(position);
     widget->setVisible(1);
     widget = getWidget(this, 0x16);
@@ -1075,7 +1079,7 @@ void cFEStateMCOverlay::showDeviceInfo()
     static_cast<cFE3DWText*>(widget)->setUnicodeString(text);
     widget->unknownSlot37(&size);
     position.x() = 320.0f - size.x() * 0.5f;
-    position.y() = getMenuPanel()->Unknown80.y() + 60.0f + height + 7.0f;
+    position.y() = getMenuPanel()->Position.y() + 60.0f + height + 7.0f;
     widget->setPosition(position);
     widget->setVisible(1);
 }

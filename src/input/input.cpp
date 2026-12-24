@@ -74,10 +74,10 @@ float cInput::readAxis(int index)
         value = -((flags & 0x71C7) ? Pad->Unknown14 : Pad->Unknown18);
     }
     if (value == 0.0f && (flags & 0x3F)) {
-        value = -((flags & 0x71C7) ? Pad->Unknown1C : Pad->Unknown20);
+        value = -((flags & 0x71C7) ? Pad->LeftStickX : Pad->LeftStickY);
     }
     if (value == 0.0f && (flags & 0xFC0)) {
-        value = -((flags & 0x71C7) ? Pad->Unknown24 : Pad->Unknown28);
+        value = -((flags & 0x71C7) ? Pad->RightStickX : Pad->RightStickY);
     }
     if (((flags & 0x12492) && value < 0.0f) || ((flags & 0x24924) && value > 0.0f)
         || 0.38046828f > EA::Math::fAbs(value)) {

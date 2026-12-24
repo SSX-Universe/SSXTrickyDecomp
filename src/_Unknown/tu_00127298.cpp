@@ -14,15 +14,15 @@ INCLUDE_ASM("_Unknown/tu_00127298", playJumpAnim__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playJumpAnim()
 {
-    switch (Unknown1DC) {
+    switch (RailslideMode) {
     case 4:
-        Unknown46C0.play(0x26F, 0, 5);
+        RiderAnim.play(0x26F, 0, 5);
         break;
     case 3:
-        Unknown46C0.play(0x26E, 0, 5);
+        RiderAnim.play(0x26E, 0, 5);
         break;
     default:
-        Unknown46C0.play(0x223, 0, 5);
+        RiderAnim.play(0x223, 0, 5);
         break;
     }
 }
@@ -40,17 +40,17 @@ bool cBoarder::updateTweak(bool start, int tweak)
         Unknown1E8 = 0;
     }
     if (Unknown1E4 != 0x1A) {
-        if (Unknown46C0.isCurrentAnimEventSet(2, 0)) {
+        if (RiderAnim.isCurrentAnimEventSet(2, 0)) {
             if (Unknown1EC == 0) {
-                Unknown5820.evGrabHold(Unknown46C0.getCurrentAnimID(0));
+                RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(0));
             }
             Unknown1EC++;
             gpBXAudio->func_00218E20(this);
         }
-        if (Unknown1E8 == 4 && Unknown46C0.getCurrentAnimCategory(0) == 0x10 && !Unknown46C0.isCurrentAnimEventSet(3, 0)) {
-            if (Unknown46C0.isCurrentAnimEventJustSet(1, 0)) {
-                float time = Unknown46C0.getCurrentAnimDuration(0);
-                Unknown5820.evReleaseGrab(Unknown46C0.getCurrentAnimID(0), time);
+        if (Unknown1E8 == 4 && RiderAnim.getCurrentAnimCategory(0) == 0x10 && !RiderAnim.isCurrentAnimEventSet(3, 0)) {
+            if (RiderAnim.isCurrentAnimEventJustSet(1, 0)) {
+                float time = RiderAnim.getCurrentAnimDuration(0);
+                RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(0), time);
             }
             return true;
         }
@@ -59,81 +59,81 @@ bool cBoarder::updateTweak(bool start, int tweak)
         }
         if (Unknown1E4 != tweak || Unknown1E8 != 0) {
             gpBXAudio->func_00218E28(this);
-            if (Unknown46C0.getCurrentAnimCategory(0) == 0xF) {
-                Unknown46C0.stopKind(0xF);
-            } else if (Unknown46C0.getCurrentAnimCategory(0) == 0xE) {
-                if (!Unknown46C0.isCurrentAnimEventSet(2, 0)) {
-                    if (!Unknown46C0.isCurrentAnimEventSet(1, 0)) {
-                        Unknown46C0.play(0x223, 0, 5);
+            if (RiderAnim.getCurrentAnimCategory(0) == 0xF) {
+                RiderAnim.stopKind(0xF);
+            } else if (RiderAnim.getCurrentAnimCategory(0) == 0xE) {
+                if (!RiderAnim.isCurrentAnimEventSet(2, 0)) {
+                    if (!RiderAnim.isCurrentAnimEventSet(1, 0)) {
+                        RiderAnim.play(0x223, 0, 5);
                     } else {
-                        Unknown5820.evGrabHold(Unknown46C0.getCurrentAnimID(0));
+                        RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(0));
                     }
                 }
-                Unknown46C0.stopKind(0xE);
+                RiderAnim.stopKind(0xE);
             }
             Unknown1E8 = 0;
             Unknown1EC = 0;
             Unknown1E4 = 0x1A;
-            Unknown46C0.func_0015F050();
-        } else if (Unknown46C0.getCurrentAnimCategory(0) == 0xE && Unknown46C0.isCurrentAnimEventSet(2, 0)) {
-            Unknown46C0.setFrameRateFactor(Unknown464->Unknown0E[6] * 0.805783391f * 0.003921569f + 0.782120347f);
-            int(*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
+            RiderAnim.func_0015F050();
+        } else if (RiderAnim.getCurrentAnimCategory(0) == 0xE && RiderAnim.isCurrentAnimEventSet(2, 0)) {
+            RiderAnim.setFrameRateFactor(Entry->Stats[6] * 0.805783391f * 0.003921569f + 0.782120347f);
+            int(*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < 15; i++) {
-                if (row[i][1] == Unknown46C0.getCurrentAnimID(0)) {
-                    if (Unknown24 > 0.0f && row[i][3] != 0x300) {
-                        Unknown46C0.setFrameRateFactor(1.0f);
-                        Unknown46C0.play(row[i][3], 0, 5);
-                        Unknown5820.setGrabPower(row[i][3]);
+                if (row[i][1] == RiderAnim.getCurrentAnimID(0)) {
+                    if (UberStateSec > 0.0f && row[i][3] != 0x300) {
+                        RiderAnim.setFrameRateFactor(1.0f);
+                        RiderAnim.play(row[i][3], 0, 5);
+                        RiderMetrix.setGrabPower(row[i][3]);
                         Unknown1E8 = 4;
                     } else {
-                        Unknown46C0.play(row[i][2], 0, 5);
-                        Unknown5820.setGrabPower(row[i][2]);
+                        RiderAnim.play(row[i][2], 0, 5);
+                        RiderMetrix.setGrabPower(row[i][2]);
                         Unknown1E8 = 1;
                         gpBXAudio->Tweak(this);
                     }
                     break;
                 }
             }
-            Unknown46C0.setFrameRateFactor(1.0f);
+            RiderAnim.setFrameRateFactor(1.0f);
         }
     } else if (tweak != 0x1A) {
         int ready = 1;
-        if (Unknown46C0.getCurrentAnimCategory(0) == 0xE || Unknown46C0.getCurrentAnimCategory(0) == 0xF) {
+        if (RiderAnim.getCurrentAnimCategory(0) == 0xE || RiderAnim.getCurrentAnimCategory(0) == 0xF) {
             ready = 0;
-            if (Unknown46C0.isCurrentAnimEventSet(3, 0) || !Unknown46C0.isCurrentAnimEventSet(1, 0)) {
+            if (RiderAnim.isCurrentAnimEventSet(3, 0) || !RiderAnim.isCurrentAnimEventSet(1, 0)) {
                 ready = 1;
             }
-        } else if (Unknown46C0.getCurrentAnimCategory(0) == 0x10) {
-            ready = Unknown46C0.isCurrentAnimEventSet(3, 0);
+        } else if (RiderAnim.getCurrentAnimCategory(0) == 0x10) {
+            ready = RiderAnim.isCurrentAnimEventSet(3, 0);
         }
         if (ready) {
-            Unknown46C0.setFrameRateFactor(Unknown464->Unknown0E[6] * 0.805783391f * 0.003921569f + 0.782120347f);
-            Unknown46C0.func_0015F050();
-            int(*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
+            RiderAnim.setFrameRateFactor(Entry->Stats[6] * 0.805783391f * 0.003921569f + 0.782120347f);
+            RiderAnim.func_0015F050();
+            int(*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < 15; i++) {
                 if ((*row)[0] == tweak) {
-                    Unknown46C0.play((*row)[1], 0, 5);
+                    RiderAnim.play((*row)[1], 0, 5);
                     break;
                 }
                 row++;
             }
-            Unknown46C0.setFrameRateFactor(1.0f);
+            RiderAnim.setFrameRateFactor(1.0f);
             Unknown1E4 = tweak;
             Unknown1E8 = 0;
             Unknown1EC = 0;
             return true;
         }
     }
-    if (Unknown46C0.getCurrentAnimCategory(0) == 0xE || Unknown46C0.getCurrentAnimCategory(0) == 0xF) {
-        if (Unknown46C0.isCurrentAnimEventJustSet(2, 0)) {
-            Unknown5820.evReleaseGrab(Unknown46C0.getCurrentAnimID(0), 0.0f);
+    if (RiderAnim.getCurrentAnimCategory(0) == 0xE || RiderAnim.getCurrentAnimCategory(0) == 0xF) {
+        if (RiderAnim.isCurrentAnimEventJustSet(2, 0)) {
+            RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(0), 0.0f);
         }
         return true;
     }
-    if (Unknown46C0.getCurrentAnimCategory(0) == 0x10) {
-        if (Unknown46C0.isCurrentAnimEventJustSet(1, 0)) {
-            float time = Unknown46C0.getCurrentAnimDuration(0);
-            Unknown5820.evReleaseGrab(Unknown46C0.getCurrentAnimID(0), time);
+    if (RiderAnim.getCurrentAnimCategory(0) == 0x10) {
+        if (RiderAnim.isCurrentAnimEventJustSet(1, 0)) {
+            float time = RiderAnim.getCurrentAnimDuration(0);
+            RiderMetrix.evReleaseGrab(RiderAnim.getCurrentAnimID(0), time);
         }
         return true;
     }
@@ -149,27 +149,27 @@ void cBoarder::func_00127918(float x, float y)
     if (x == 0.0f && y == 0.0f) {
         return;
     }
-    if (Unknown46C0.getCurrentAnimCategory(1) == 0x15) {
+    if (RiderAnim.getCurrentAnimCategory(1) == 0x15) {
         return;
     }
-    int index = Unknown79C.Unknown3D3C[0];
-    Unknown46C0.setGraftingMask(Unknown79C.getMask(index, 3) | Unknown79C.getMask(index, 4) | Unknown79C.getMask(index, 9) |
-                                Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
-                                Unknown79C.getMask(index, 5) | Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) |
-                                Unknown79C.getMask(index, 8) | Unknown79C.getMask(index, 1) | Unknown79C.getMask(index, 2));
+    int index = Model.PartSkeletons[0];
+    RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
+                                Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
+                                Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
+                                Model.getMask(index, 8) | Model.getMask(index, 1) | Model.getMask(index, 2));
     float angle = EA::Math::fATan2(x, y);
     Unknown1E0 = angle;
     float size = EA::Math::fAbs(angle);
     if (size < 0.52359879f) {
-        Unknown46C0.play(0x207, 0, 5);
+        RiderAnim.play(0x207, 0, 5);
     } else if (size > 2.6179938f) {
-        Unknown46C0.play(0x208, 0, 5);
+        RiderAnim.play(0x208, 0, 5);
     } else if (angle > 0.0f) {
-        Unknown46C0.play(Unknown1B4 != 0 ? 0x205 : 0x206, 0, 5);
+        RiderAnim.play(IsRidingFakie != 0 ? 0x205 : 0x206, 0, 5);
     } else {
-        Unknown46C0.play(Unknown1B4 != 0 ? 0x206 : 0x205, 0, 5);
+        RiderAnim.play(IsRidingFakie != 0 ? 0x206 : 0x205, 0, 5);
     }
-    Unknown46C0.clearGraftingMask();
+    RiderAnim.clearGraftingMask();
 }
 #endif
 
@@ -177,13 +177,13 @@ INCLUDE_ASM("_Unknown/tu_00127298", func_00127D08__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00127D08()
 {
-    int index = Unknown79C.Unknown3D3C[0];
-    unsigned int mask = Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
-                        Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) | Unknown79C.getMask(index, 8);
-    if (Unknown46C0.getCurrentAnimCategory(1) == 8) {
-        Unknown46C0.setGraftingMask(mask);
-        Unknown46C0.play(0x216, 0, 5);
-        Unknown46C0.clearGraftingMask();
+    int index = Model.PartSkeletons[0];
+    unsigned int mask = Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
+                        Model.getMask(index, 6) | Model.getMask(index, 7) | Model.getMask(index, 8);
+    if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+        RiderAnim.setGraftingMask(mask);
+        RiderAnim.play(0x216, 0, 5);
+        RiderAnim.clearGraftingMask();
     }
 }
 #endif
@@ -192,22 +192,22 @@ INCLUDE_ASM("_Unknown/tu_00127298", playBadReaction__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playBadReaction()
 {
-    if (Unknown30 >= 0) {
-        if (Unknown46C0.getCurrentAnimCategory(1) == 8 &&
-            (Unknown46C0.getCurrentAnimID(0) == 0x1FF || Unknown46C0.getCurrentAnimID(0) == 0x2EF)) {
-            if (cAppMan::TheAppMan->Unknown730->Unknown1C->Tick - Unknown30 < 360) {
-                int index = Unknown79C.Unknown3D3C[0];
-                Unknown46C0.setGraftingMask(Unknown79C.getMask(index, 3) | Unknown79C.getMask(index, 4) | Unknown79C.getMask(index, 9) |
-                                        Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
-                                        Unknown79C.getMask(index, 5) | Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) |
-                                        Unknown79C.getMask(index, 8) | Unknown79C.getMask(index, 2));
-                Unknown46C0.play(0x215, 0, 5);
-                Unknown46C0.clearGraftingMask();
+    if (BadReactionTick >= 0) {
+        if (RiderAnim.getCurrentAnimCategory(1) == 8 &&
+            (RiderAnim.getCurrentAnimID(0) == 0x1FF || RiderAnim.getCurrentAnimID(0) == 0x2EF)) {
+            if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 360) {
+                int index = Model.PartSkeletons[0];
+                RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
+                                        Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
+                                        Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
+                                        Model.getMask(index, 8) | Model.getMask(index, 2));
+                RiderAnim.play(0x215, 0, 5);
+                RiderAnim.clearGraftingMask();
             }
-            if (Unknown428 != CS_FinishLine) {
+            if (ControlState != CS_FinishLine) {
                 SayBadReaction(gpBXAudio, this);
             }
-            Unknown30 = -1;
+            BadReactionTick = -1;
         }
     }
 }
@@ -217,19 +217,19 @@ INCLUDE_ASM("_Unknown/tu_00127298", playGoodReaction__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playGoodReaction()
 {
-    if (Unknown2C >= 0) {
-        if (Unknown46C0.getCurrentAnimCategory(1) == 8) {
-            if (cAppMan::TheAppMan->Unknown730->Unknown1C->Tick - Unknown2C < 360) {
-                int index = Unknown79C.Unknown3D3C[0];
-                Unknown46C0.setGraftingMask(Unknown79C.getMask(index, 3) | Unknown79C.getMask(index, 4) | Unknown79C.getMask(index, 9) |
-                                        Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
-                                        Unknown79C.getMask(index, 5) | Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) |
-                                        Unknown79C.getMask(index, 8) | Unknown79C.getMask(index, 2));
-                Unknown46C0.play(0x214, 0, 5);
-                Unknown46C0.clearGraftingMask();
+    if (GoodReactionTick >= 0) {
+        if (RiderAnim.getCurrentAnimCategory(1) == 8) {
+            if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 360) {
+                int index = Model.PartSkeletons[0];
+                RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
+                                        Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
+                                        Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
+                                        Model.getMask(index, 8) | Model.getMask(index, 2));
+                RiderAnim.play(0x214, 0, 5);
+                RiderAnim.clearGraftingMask();
                 SayGoodReaction(gpBXAudio, this, Unknown34);
             }
-            Unknown2C = -1;
+            GoodReactionTick = -1;
         }
     }
 }

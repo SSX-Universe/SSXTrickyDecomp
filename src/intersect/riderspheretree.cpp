@@ -544,7 +544,7 @@ INCLUDE_ASM("intersect/riderspheretree", Draw__C18cBoarderSphereTree);
 // Draws the bounding sphere (blue) and the active spheres (red).
 void cBoarderSphereTree::Draw() const
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->DrawSphere(boundCen, boundRad, tARGB(1.0f, 0.0f, 0.0f, 1.0f), -1);
     for (int i = 0; i < Count; i++) {
         if (sphMask & (1 << i)) {

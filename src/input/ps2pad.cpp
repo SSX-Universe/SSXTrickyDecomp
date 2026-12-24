@@ -181,10 +181,10 @@ cPadDevice::cPadDevice()
     Unknown18 = 0.0f;
     Unknown2C = 0;
     Unknown34 = 0;
-    Unknown1C = 0.0f;
-    Unknown20 = 0.0f;
-    Unknown24 = 0.0f;
-    Unknown28 = 0.0f;
+    LeftStickX = 0.0f;
+    LeftStickY = 0.0f;
+    RightStickX = 0.0f;
+    RightStickY = 0.0f;
 }
 #endif
 
@@ -284,7 +284,7 @@ INCLUDE_ASM("input/ps2pad", getRightStickY__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getRightStickY()
 {
-    return Unknown28;
+    return RightStickY;
 }
 #endif
 
@@ -292,7 +292,7 @@ INCLUDE_ASM("input/ps2pad", getRightStickX__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getRightStickX()
 {
-    return Unknown24;
+    return RightStickX;
 }
 #endif
 
@@ -300,7 +300,7 @@ INCLUDE_ASM("input/ps2pad", getLeftStickY__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getLeftStickY()
 {
-    return Unknown20;
+    return LeftStickY;
 }
 #endif
 
@@ -308,7 +308,7 @@ INCLUDE_ASM("input/ps2pad", getLeftStickX__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getLeftStickX()
 {
-    return Unknown1C;
+    return LeftStickX;
 }
 #endif
 

@@ -45,7 +45,7 @@ inline bool cAnimObjectNode::isInView()
 {
     t4Vector min(Instance->m_fvMin, 1.0f);
     t4Vector max(Instance->m_fvMax, 1.0f);
-    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
 }
 #endif
 
@@ -120,7 +120,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", _$_15cAnimObjectNode);
 cAnimObjectNode::~cAnimObjectNode()
 {
     if (Bounds) {
-        cAppMan::TheAppMan->Unknown730->Unknown30->removeBox(&Bounds->Box);
+        cAppMan::TheAppMan->Game->OverlapMan->removeBox(&Bounds->Box);
         delete Bounds;
     }
     if (Frames) {
@@ -151,7 +151,7 @@ void cAnimObjectNode::updateBounds()
 {
     Bounds->Min = Bounds->Center - Bounds->Extent;
     Bounds->Max = Bounds->Center + Bounds->Extent;
-    cAppMan::TheAppMan->Unknown730->Unknown30->updateBox(&Bounds->Box);
+    cAppMan::TheAppMan->Game->OverlapMan->updateBox(&Bounds->Box);
 }
 #endif
 
@@ -278,7 +278,7 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
             }
         }
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (func_0013B7B0() || (model->Unknown10 & 2)) {
         graphics->SetPixelTest(0, 2, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
@@ -389,7 +389,7 @@ void cAnimObjectNode::func_0013B760()
     Bounds->Max = Instance->getPosition() + t4Vector(extent, extent, extent, 0.0f);
     Bounds->Box.setOwner(this);
     Bounds->Box.setBounds(&Bounds->Min, &Bounds->Max);
-    cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Bounds->Box);
+    cAppMan::TheAppMan->Game->OverlapMan->addBox(&Bounds->Box);
     Instance->m_iFlags &= ~0x60u;
 }
 #endif

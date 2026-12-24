@@ -187,7 +187,8 @@ public:
 #endif
 
     /* 0xE0 */ tScriptData* Script; // from the script table
-    /* 0xE4 */ tInstanceRecord* Unknown0E4; // the instance the script runs on, 0 for none
+    // Descriptive name: The instance the script runs on, 0 for none.
+    /* 0xE4 */ tInstanceRecord* Instance; // the instance the script runs on, 0 for none
     /* 0xE8 */ tScriptRider* Rider;
     /* 0xEC */ int Unknown0EC;
 };

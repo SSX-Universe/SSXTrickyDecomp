@@ -12,15 +12,15 @@ INCLUDE_ASM("_Unknown/tu_001166F0", updateWorldSounds__8cBoarder);
 // Starts the sounds of the world near each view, once for all riders.
 void cBoarder::updateWorldSounds()
 {
-    if (Unknown460 != 0) {
+    if (AIIndex != 0) {
         return;
     }
     cWorldSound* sound = gCourseData.WorldSound;
-    int count = cAppMan::TheAppMan->Unknown730->Unknown298;
+    int count = cAppMan::TheAppMan->Game->NumViews;
     for (int i = 0; i < count; i++) {
         t4Vector position;
         reinterpret_cast<t3Vector&>(position) =
-            reinterpret_cast<const t3Vector&>(cAppMan::TheAppMan->Unknown730->getView(i)->View.Position);
+            reinterpret_cast<const t3Vector&>(cAppMan::TheAppMan->Game->getView(i)->View.Position);
         sound->TriggerWorldAudio(position, i);
     }
 }

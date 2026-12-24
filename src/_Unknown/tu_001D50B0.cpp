@@ -418,7 +418,7 @@ INCLUDE_ASM("_Unknown/tu_001D50B0", render__11tNodeEffect);
 // Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
 void tNodeEffect::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
@@ -428,7 +428,7 @@ void tNodeEffect::render()
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetBlendMode(blendMode);
-    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[TextureId], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[TextureId], 0);
     graphics->RenderParticleEmitter(Emitter);
     graphics->SetPixelTest(0, 2, 0.08f);
     graphics->SetDepthMask(0);

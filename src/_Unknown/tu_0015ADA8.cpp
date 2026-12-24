@@ -14,16 +14,16 @@ int mapAIDToGAD(int id, cBoarder* rider)
 {
     tRiderSequenceKind source = gRiderSequenceInfo[id].Kind;
     if (source == KIND_BOARD) {
-        return gBoardSequenceAnims[id][rider->Unknown420];
+        return gBoardSequenceAnims[id][rider->BoardKind];
     } else if (source == KIND_RIDER) {
-        if (rider->Unknown464->Unknown3C < 12) {
-            return gRiderSequenceAnims[id][rider->Unknown464->Unknown3C];
+        if (rider->Entry->Unknown3C < 12) {
+            return gRiderSequenceAnims[id][rider->Entry->Unknown3C];
         }
         return 0x585;
     } else if (source == KIND_RANDOM) {
         tRiderSequenceVariants range = gSequenceVariants[id];
         int variant = range.First + _AIrand() % range.Count; // the match needs the name: 97.9% without
-        return gVariantAnims[variant][rider->Unknown420];
+        return gVariantAnims[variant][rider->BoardKind];
     }
     return gSequenceAnims[id];
 }
@@ -2135,9 +2135,9 @@ void cAIUnknown46C0::reset()
         Layers[i].clear();
         SequenceIds[i] = 0x300;
     }
-    Unknown020 = 0.0f;
-    Unknown01C = 0xFFFFFFFF;
-    Unknown018 = 1.0f;
+    HeadingOffset = 0.0f;
+    GraftingMask = 0xFFFFFFFF;
+    FrameRateFactor = 1.0f;
     Unknown014 = 0;
 }
 #endif

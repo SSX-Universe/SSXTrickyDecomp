@@ -617,7 +617,7 @@ void cAIUnknown3211A8::func_00159140(int immediate)
 INCLUDE_ASM("_Unknown/tu_00157DA0", loadRace__16cAIUnknown3211A8i);
 #ifdef SKIP_ASM
 // Loads the animation banks a race needs: eleven that are always needed, then one for each different pair of a rider
-// and a board type (Unknown44) among the players.
+// and a board type (BoardKind) among the players.
 void cAIUnknown3211A8::loadRace(int immediate)
 {
     loadBank(0, immediate);
@@ -632,13 +632,14 @@ void cAIUnknown3211A8::loadRace(int immediate)
     loadBank(2, immediate);
     loadBank(3, immediate);
     for (int i = 0; i < D_0032B390.getRoster()->Count; i++) {
-        if (D_0032B390.getRoster()->Entries[i].Unknown65 >= 0) {
-            int rider = D_0032B390.getRoster()->Entries[i].Unknown38;
-            int style = D_0032B390.getRoster()->Entries[i].Unknown44;
+        if (D_0032B390.getRoster()->Entries[i].SlotId >= 0) {
+            int rider = D_0032B390.getRoster()->Entries[i].Rider;
+            int style = D_0032B390.getRoster()->Entries[i].BoardKind;
             bool seen = false;
             for (int j = 0; j < i && !seen; j++) {
-                if (D_0032B390.getRoster()->Entries[j].Unknown65 >= 0) {
-                    seen = D_0032B390.getRoster()->Entries[j].Unknown38 == rider && D_0032B390.getRoster()->Entries[j].Unknown44 == style;
+                if (D_0032B390.getRoster()->Entries[j].SlotId >= 0) {
+                    seen = D_0032B390.getRoster()->Entries[j].Rider == rider &&
+                        D_0032B390.getRoster()->Entries[j].BoardKind == style;
                 }
             }
             if (!seen) {

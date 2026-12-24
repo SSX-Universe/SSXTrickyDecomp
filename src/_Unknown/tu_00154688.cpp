@@ -82,9 +82,9 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
     int length = 0;
     MEM_fill(text, 0, 0x30);
     int flips = trick->Flips;
-    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C; i++) {
-        if (cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i]->Unknown870 == input) {
-            if (cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i]->Unknown464->Unknown40) {
+    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated; i++) {
+        if (cAppMan::TheAppMan->Game->AI->Players[i]->Input == input) {
+            if (cAppMan::TheAppMan->Game->AI->Players[i]->Entry->IsGoofy) {
                 flips = -flips;
             }
             break;
@@ -242,7 +242,7 @@ void cGameTrickInfo::drawIcon(float* x, int index, float y)
 {
     float dx = kTrickTextPictures[index].OffsetX;
     y += kTrickTextPictures[index].OffsetY;
-    drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, kTrickTextPictures[index].RecordIndex),
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, kTrickTextPictures[index].RecordIndex),
                   *x + dx, y, 0, 1.0f, 1.0f);
     *x += kTrickTextPictures[index].Advance;
 }

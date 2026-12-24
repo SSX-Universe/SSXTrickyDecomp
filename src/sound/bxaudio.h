@@ -32,15 +32,20 @@ enum eAudioUnknown3844 {
 // An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by RunBoardProgram, which sets
 // a rider's sound volume and pitch from it.
 struct tAudioUnknown50 {
-    tAudioUnknown50() : Unknown00(0), Unknown44(0), Unknown48(0) {}
-    ~tAudioUnknown50() { delete Unknown00; }
-    void Free() { delete Unknown00; Unknown00 = 0; }
+    tAudioUnknown50() : Code(0), CodePos(0), StackDepth(0) {}
+    ~tAudioUnknown50() { delete Code; }
+    void Free() { delete Code; Code = 0; }
 
-    /* 0x00 */ unsigned char* Unknown00; // the program's bytes ("BoardProg" is the allocation tag)
-    /* 0x04 */ int Unknown04[16]; // the stack of RunBoardProgram, which runs it
-    /* 0x44 */ int Unknown44; // the place in the program: its length once compiled
-    /* 0x48 */ int Unknown48; // the stack's depth
-    /* 0x4C */ int Unknown4C; // the value being worked on
+    // Descriptive name: The bytes of the compiled program.
+    /* 0x00 */ unsigned char* Code; // the program's bytes ("BoardProg" is the allocation tag)
+    // Descriptive name: The stack of the program while it runs.
+    /* 0x04 */ int Stack[16]; // the stack of RunBoardProgram, which runs it
+    // Descriptive name: The place in the program, its length once it is compiled.
+    /* 0x44 */ int CodePos; // the place in the program: its length once compiled
+    // Descriptive name: The number of values on the stack.
+    /* 0x48 */ int StackDepth; // the stack's depth
+    // Descriptive name: The value being worked on.
+    /* 0x4C */ int Value; // the value being worked on
 };
 
 // The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred from
@@ -447,9 +452,9 @@ public:
     /* 0x7430 */ int Unknown7430;
     /* 0x7434 */ int Unknown7434;
     /* 0x7438 */ int Unknown7438; // a bank handle
-    /* 0x743C */ int Unknown743C;
-    /* 0x7440 */ float Unknown7440;
-    /* 0x7444 */ int Unknown7444;
+    /* 0x743C */ int mDuckStream;
+    /* 0x7440 */ float mDuckScale;
+    /* 0x7444 */ int mStreamIsDucked;
     /* 0x7448 */ int Unknown7448;
     /* 0x744C */ int Unknown744C;
     /* 0x7450 */ int Unknown7450;

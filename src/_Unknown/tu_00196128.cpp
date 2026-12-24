@@ -29,18 +29,18 @@ cUnknown195FF0::cUnknown195FF0()
 
 INCLUDE_ASM("_Unknown/tu_00196128", draw__14cUnknown195FF0ii);
 #ifdef SKIP_ASM
-// Draws the lines from Unknown1C on, up to count characters in all (-1: every one), with a blinking cursor after
+// Draws the lines from FirstLine on, up to count characters in all (-1: every one), with a blinking cursor after
 // each line if asked.
 void cUnknown195FF0::draw(int count, int cursor)
 {
     int drawn = 0;
-    float y = Unknown08;
-    for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
-        float x = Unknown04;
-        if (Unknown20) {
-            x += Unknown0C * 0.5f - LineWidths[i] * 0.5f;
-        } else if (Unknown24) {
-            x += Unknown0C - LineWidths[i];
+    float y = Y;
+    for (int i = FirstLine; i < 0x80 && Lines[i]; i++) {
+        float x = X;
+        if (Centred) {
+            x += Width * 0.5f - LineWidths[i] * 0.5f;
+        } else if (RightAligned) {
+            x += Width - LineWidths[i];
         } else if (i) {
             x += LineIndent;
         }
@@ -64,35 +64,35 @@ void cUnknown195FF0::draw(int count, int cursor)
             D_00337FE8.scaleAlpha(AlphaScale);
             if (cursor) {
                 cUnknown19E388 text;
-                text.setFont(Unknown00);
-                text.drawTypedWithCursor(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
+                text.setFont(Font);
+                text.drawTypedWithCursor(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
             } else {
                 cUnknown19DEC0 text;
-                text.setFont(Unknown00);
-                text.drawTyped(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
+                text.setFont(Font);
+                text.drawTyped(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
             }
-            if (i == Unknown1C) {
+            if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
                 Unknown30 = EA::Math::floatToInt(y);
             }
         }
-        y += Unknown14;
+        y += LineHeight;
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00196128", draw__14cUnknown195FF0);
 #ifdef SKIP_ASM
-// Draws the lines from Unknown1C on through the font itself; one that starts with a tilde is drawn in red.
+// Draws the lines from FirstLine on through the font itself; one that starts with a tilde is drawn in red.
 void cUnknown195FF0::draw()
 {
-    float y = Unknown08;
-    for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
-        float x = Unknown04;
-        if (Unknown20) {
-            x += Unknown0C * 0.5f - LineWidths[i] * 0.5f;
-        } else if (Unknown24) {
-            x += Unknown0C - LineWidths[i];
+    float y = Y;
+    for (int i = FirstLine; i < 0x80 && Lines[i]; i++) {
+        float x = X;
+        if (Centred) {
+            x += Width * 0.5f - LineWidths[i] * 0.5f;
+        } else if (RightAligned) {
+            x += Width - LineWidths[i];
         } else if (i) {
             x += LineIndent;
         }
@@ -102,7 +102,7 @@ void cUnknown195FF0::draw()
             const unsigned short* text = marked ? line + 1 : line;
             if (HasShadow) {
                 D_00337FE8.setColour(ShadowColour);
-                Unknown00->text(x + 2.0f, y + 2.0f, text, Unknown18);
+                Font->text(x + 2.0f, y + 2.0f, text, TextScale);
             }
             if (marked) {
                 HeadingColour = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
@@ -110,13 +110,13 @@ void cUnknown195FF0::draw()
             } else {
                 D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
             }
-            Unknown00->text(x, y, text, Unknown18);
-            if (i == Unknown1C) {
+            Font->text(x, y, text, TextScale);
+            if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
                 Unknown30 = EA::Math::floatToInt(y);
             }
         }
-        y += Unknown14;
+        y += LineHeight;
     }
 }
 #endif
@@ -127,19 +127,19 @@ INCLUDE_ASM("_Unknown/tu_00196128", drawCentred__14cUnknown195FF0ii);
 void cUnknown195FF0::drawCentred(int count, int cursor)
 {
     if (getNumLines()) {
-        float y = Unknown08;
-        float x = Unknown04;
-        float height = Unknown14 * (getNumLines() - 1) + Unknown00->MaxCharHeight;
-        if (height < Unknown10) {
-            Unknown08 += (Unknown10 - height) * 0.5f;
+        float y = Y;
+        float x = X;
+        float height = LineHeight * (getNumLines() - 1) + Font->MaxCharHeight;
+        if (height < Height) {
+            Y += (Height - height) * 0.5f;
         }
         float width = getWidth();
-        if (!Unknown20 && !Unknown24 && width < Unknown0C) {
-            Unknown04 += (Unknown0C - width) * 0.5f;
+        if (!Centred && !RightAligned && width < Width) {
+            X += (Width - width) * 0.5f;
         }
         draw(count, cursor);
-        Unknown08 = y;
-        Unknown04 = x;
+        Y = y;
+        X = x;
     } else {
         draw(count, cursor);
     }
@@ -152,21 +152,21 @@ INCLUDE_ASM("_Unknown/tu_00196128", drawVCentred__14cUnknown195FF0ii);
 void cUnknown195FF0::drawVCentred(int count, int cursor)
 {
     if (getNumLines()) {
-        float y = Unknown08;
-        float x = Unknown04;
-        float height = Unknown14 * (getNumLines() - 1) + Unknown00->MaxCharHeight;
-        if (height < Unknown10) {
-            Unknown08 += (Unknown10 - height) * 0.5f;
+        float y = Y;
+        float x = X;
+        float height = LineHeight * (getNumLines() - 1) + Font->MaxCharHeight;
+        if (height < Height) {
+            Y += (Height - height) * 0.5f;
         }
-        Unknown04 += Unknown34;
+        X += Unknown34;
         draw(count, cursor);
-        Unknown08 = y;
-        Unknown04 = x;
+        Y = y;
+        X = x;
     } else {
-        float x = Unknown04;
-        Unknown04 += Unknown34;
+        float x = X;
+        X += Unknown34;
         draw(count, cursor);
-        Unknown04 = x;
+        X = x;
     }
 }
 #endif
@@ -177,18 +177,18 @@ void cUnknown195FF0::init()
 {
     SplitText[0] = 0;
     Text[0] = 0;
-    Unknown20 = 0;
-    Unknown24 = 0;
+    Centred = 0;
+    RightAligned = 0;
     TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     ShadowColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     HasShadow = 1;
-    Unknown04 = 0.0f;
-    Unknown08 = 0.0f;
-    Unknown0C = 100.0f;
-    Unknown10 = 100.0f;
+    X = 0.0f;
+    Y = 0.0f;
+    Width = 100.0f;
+    Height = 100.0f;
     setLineHeight(9.0f);
-    Unknown1C = 0;
-    Unknown18 = 1.0f;
+    FirstLine = 0;
+    TextScale = 1.0f;
     AlphaScale = 1.0f;
     LineIndent = 0.0f;
     Unknown34 = 0.0f;
@@ -216,7 +216,7 @@ INCLUDE_ASM("_Unknown/tu_00196128", setFont__14cUnknown195FF0P5cFont);
 // Sets the font, with lines three units higher than its characters.
 void cUnknown195FF0::setFont(cFont* font)
 {
-    Unknown00 = font;
+    Font = font;
     setLineHeight(font->MaxCharHeight + 3.0f);
     wrapText(0);
 }
@@ -226,10 +226,10 @@ INCLUDE_ASM("_Unknown/tu_00196128", setRect__14cUnknown195FF0ffff);
 #ifdef SKIP_ASM
 void cUnknown195FF0::setRect(float x, float y, float width, float height)
 {
-    Unknown04 = x;
-    Unknown08 = y;
-    Unknown0C = width;
-    Unknown10 = height;
+    X = x;
+    Y = y;
+    Width = width;
+    Height = height;
 }
 #endif
 
@@ -246,7 +246,7 @@ int cUnknown195FF0::addText(const unsigned short* text)
     } else {
         copyText(Text, text);
     }
-    Unknown1C = 0;
+    FirstLine = 0;
     return wrapText(0);
 }
 #endif
@@ -273,7 +273,7 @@ INCLUDE_ASM("_Unknown/tu_00196128", setLineHeight__14cUnknown195FF0f);
 // Sets the height of a line.
 void cUnknown195FF0::setLineHeight(float value)
 {
-    Unknown14 = value;
+    LineHeight = value;
 }
 #endif
 
@@ -282,8 +282,8 @@ INCLUDE_ASM("_Unknown/tu_00196128", setScale__14cUnknown195FF0ff);
 // Sets the text's scale, and the height of a line as a part of the font's.
 void cUnknown195FF0::setScale(float scale, float height)
 {
-    Unknown18 = scale;
-    setLineHeight((Unknown00->MaxCharHeight + 3.0f) * height);
+    TextScale = scale;
+    setLineHeight((Font->MaxCharHeight + 3.0f) * height);
 }
 #endif
 
@@ -292,7 +292,7 @@ INCLUDE_ASM("_Unknown/tu_00196128", wrapText__14cUnknown195FF0i);
 // Splits the text into lines that fit the box and gives how many there are.
 int cUnknown195FF0::wrapText(int value)
 {
-    Unknown1C = 0;
+    FirstLine = 0;
     for (int j = 0; j < 0x80; j++) {
         Lines[j] = 0;
     }
@@ -302,7 +302,7 @@ int cUnknown195FF0::wrapText(int value)
         unsigned short* start = p;
         unsigned short* space = p;
         bool end = false;
-        int width = Unknown0C;
+        int width = Width;
         for (int i = 0; !end && i < 0x80; p++) {
             end = *p == 0;
             bool newLine = *p == '\\';
@@ -310,7 +310,7 @@ int cUnknown195FF0::wrapText(int value)
             if (blank || end || newLine) {
                 unsigned short saved = *p;
                 *p = 0;
-                LineWidths[i] = Unknown00->textExtent(start, 0, Unknown18);
+                LineWidths[i] = Font->textExtent(start, 0, TextScale);
                 float indent = 0.0f;
                 if (i) {
                     indent = LineIndent;
@@ -318,7 +318,7 @@ int cUnknown195FF0::wrapText(int value)
                 if (width < LineWidths[i] + indent || newLine) {
                     if (*space == ' ' && !newLine) {
                         *space = 0;
-                        LineWidths[i] = Unknown00->textExtent(start, 0, Unknown18);
+                        LineWidths[i] = Font->textExtent(start, 0, TextScale);
                         Lines[i] = start;
                         i++;
                         space++;
@@ -328,7 +328,7 @@ int cUnknown195FF0::wrapText(int value)
                             p = space;
                         }
                         if (end && i < 0x80) {
-                            LineWidths[i] = Unknown00->textExtent(space, 0, Unknown18);
+                            LineWidths[i] = Font->textExtent(space, 0, TextScale);
                             Lines[i] = space;
                             i++;
                         }
@@ -385,8 +385,8 @@ int cUnknown195FF0::getHeight()
 {
     int lines = getNumLines();
     if (lines) {
-        int height = Unknown14 * (lines - 1);
-        return height + Unknown00->MaxCharHeight * Unknown18;
+        int height = LineHeight * (lines - 1);
+        return height + Font->MaxCharHeight * TextScale;
     }
     return 0;
 }

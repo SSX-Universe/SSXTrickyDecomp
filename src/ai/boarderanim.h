@@ -16,12 +16,12 @@ class cBxReplayFrame;
 class cAIUnknown46C0 {
 public:
     cAIUnknown46C0();
-    void setGraftingMask(unsigned int mask) { Unknown01C = mask; } // descriptive name
-    void setFrameRateFactor(float factor) { Unknown018 = factor; } // SSX 3's name
-    void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
+    void setGraftingMask(unsigned int mask) { GraftingMask = mask; } // descriptive name
+    void setFrameRateFactor(float factor) { FrameRateFactor = factor; } // SSX 3's name
+    void setHeadingOffset(float angle) { HeadingOffset = minradian(angle); } // SSX 3's name
     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
     void setUnknown014(bool value) { Unknown014 = value; }
-    void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
+    void clearGraftingMask() { GraftingMask = 0xFFFFFFFF; } // SSX 3's name
     void setupAnimation();
     void reset();
     void expireAnimation();
@@ -90,10 +90,10 @@ public:
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int SequenceIds[3];
     /* 0x014 */ bool Unknown014;
-    /* 0x018 */ float Unknown018;
-    /* 0x01C */ unsigned int Unknown01C; // SSX 3's GraftingMask
-    /* 0x020 */ float Unknown020;
-    /* 0x024 */ cBoarder* Unknown24; // the rider
+    /* 0x018 */ float FrameRateFactor;
+    /* 0x01C */ unsigned int GraftingMask; // SSX 3's GraftingMask
+    /* 0x020 */ float HeadingOffset;
+    /* 0x024 */ cBoarder* Rider; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];
 };
 

@@ -73,7 +73,8 @@ public:
     void undim() { Unknown49C = false; }
     void func_001F07D8() { Unknown498 = false; }
 
-    /* 0x348 */ cFont* Unknown348;
+    // Descriptive name: The font of the overlay's texts, the application's menu font.
+    /* 0x348 */ cFont* MessageFont;
     /* 0x34C */ cFont* Unknown34C;
     // Descriptive name: The top of the sliding panel.
     /* 0x350 */ float PanelTop; // the top of the panel, which slides to one of the next two
@@ -87,7 +88,8 @@ public:
     /* 0x36C */ float Unknown36C;
     /* 0x370 */ int Unknown370; // the width of the title
     /* 0x374 */ int Unknown374; // the height of the title's font
-    /* 0x378 */ cUnknown1956B0 Unknown378; // what the replay holds
+    // Descriptive name: What the replay holds, filled by fillSaveInfo.
+    /* 0x378 */ cUnknown1956B0 SaveInfo; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
     /* 0x430 */ cUnknown195440 Unknown430; // the slots the replay is told to follow
     // Descriptive name: How many ticks the view covers.

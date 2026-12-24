@@ -85,7 +85,7 @@ void readPad(tFE3DUnknown74* record)
             }
         }
         if (found) {
-            cAppMan::TheAppMan->Unknown734->UnknownA4->playSound(3);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(3);
         }
     }
     record->Unknown34 = 0;

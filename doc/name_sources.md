@@ -502,7 +502,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   and `src/math`; `setTexIndex`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `setupFlag`
   and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
 - `writeReplayInstance` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
-  (what replay.cpp defines); `cScriptNode::Unknown0E4` has that type, and `scriptnode.h`/`railmannode.h` both include it.
+  (what replay.cpp defines); `cScriptNode::Instance` has that type, and `scriptnode.h`/`railmannode.h` both include it.
 
 ### `object/railmannode` pass 3 (2026-12-19): shared blockers
 

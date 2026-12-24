@@ -277,41 +277,41 @@ void cPS2Device::ConvertToBxFormat(void* buffer)
         }
         MEM_copy(Buttons, input->Pressures, sizeof(Buttons));
         if (input->HasSticks) {
-            Unknown1C = (input->LeftX - 127.5f) / 127.5f;
-            Unknown20 = (input->LeftY - 127.5f) / 127.5f;
-            Unknown24 = (input->RightX - 127.5f) / 127.5f;
-            Unknown28 = (input->RightY - 127.5f) / 127.5f;
+            LeftStickX = (input->LeftX - 127.5f) / 127.5f;
+            LeftStickY = (input->LeftY - 127.5f) / 127.5f;
+            RightStickX = (input->RightX - 127.5f) / 127.5f;
+            RightStickY = (input->RightY - 127.5f) / 127.5f;
             Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
             Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
-            if (Unknown1C < -0.5f) {
+            if (LeftStickX < -0.5f) {
                 Unknown10 |= 0x100000;
             }
-            if (Unknown1C > 0.5f) {
+            if (LeftStickX > 0.5f) {
                 Unknown10 |= 0x80000;
             }
-            if (Unknown20 < -0.5f) {
+            if (LeftStickY < -0.5f) {
                 Unknown10 |= 0x20000;
             }
-            if (Unknown20 > 0.5f) {
+            if (LeftStickY > 0.5f) {
                 Unknown10 |= 0x40000;
             }
-            if (Unknown24 < -0.5f) {
+            if (RightStickX < -0.5f) {
                 Unknown10 |= 0x1000000;
             }
-            if (Unknown24 > 0.5f) {
+            if (RightStickX > 0.5f) {
                 Unknown10 |= 0x800000;
             }
-            if (Unknown28 < -0.5f) {
+            if (RightStickY < -0.5f) {
                 Unknown10 |= 0x200000;
             }
-            if (Unknown28 > 0.5f) {
+            if (RightStickY > 0.5f) {
                 Unknown10 |= 0x400000;
             }
         } else {
-            Unknown1C = 0.0f;
-            Unknown20 = 0.0f;
-            Unknown24 = 0.0f;
-            Unknown28 = 0.0f;
+            LeftStickX = 0.0f;
+            LeftStickY = 0.0f;
+            RightStickX = 0.0f;
+            RightStickY = 0.0f;
             Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
             Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
         }
@@ -385,10 +385,10 @@ void cPS2Device::getState(tPadDeviceState* out)
     out->Unknown04 = Unknown10;
     out->Unknown08 = Unknown14;
     out->Unknown0C = Unknown18;
-    out->Unknown10 = Unknown1C;
-    out->Unknown14 = Unknown20;
-    out->Unknown18 = Unknown24;
-    out->Unknown1C = Unknown28;
+    out->Unknown10 = LeftStickX;
+    out->Unknown14 = LeftStickY;
+    out->Unknown18 = RightStickX;
+    out->Unknown1C = RightStickY;
 }
 #endif
 
@@ -400,10 +400,10 @@ void cPS2Device::setState(tPadDeviceState* in)
     Unknown10 = in->Unknown04;
     Unknown14 = in->Unknown08;
     Unknown18 = in->Unknown0C;
-    Unknown1C = in->Unknown10;
-    Unknown20 = in->Unknown14;
-    Unknown24 = in->Unknown18;
-    Unknown28 = in->Unknown1C;
+    LeftStickX = in->Unknown10;
+    LeftStickY = in->Unknown14;
+    RightStickX = in->Unknown18;
+    RightStickY = in->Unknown1C;
 }
 #endif
 

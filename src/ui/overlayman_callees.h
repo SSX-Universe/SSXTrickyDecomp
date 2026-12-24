@@ -35,7 +35,7 @@ unsigned short* copyText(unsigned short* dest, const unsigned short* src); // co
 // Descriptive name: appText. The text of a string id from the application's table.
 inline const unsigned short* appText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id);
+    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
 }
 // These two return nothing: only then does cHUDOverlay::drawText match, and nobody uses a result.
 // Descriptive name: fills a 16-bit text in from a 16-bit format.

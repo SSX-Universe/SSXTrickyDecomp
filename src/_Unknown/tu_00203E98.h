@@ -157,7 +157,7 @@ struct tMdfModelHeader {
 class cUnknown205018 {
 public:
     cUnknown205018(cAIUnknown79CTimer* first, cAIUnknown79CTimer* second)
-        : Unknown00(0), Unknown04(0), Header(0), IsScaled(0), Unknown40(first), Unknown44(second)
+        : Skeleton(0), Matrices(0), Header(0), IsScaled(0), Unknown40(first), Unknown44(second)
     {
     }
     ~cUnknown205018();
@@ -183,13 +183,16 @@ public:
     // Descriptive name: Takes the bone matrices of the parts that this part hangs on.
     void copyBones(cUnknown205018** parts);
 
-    /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with
-    /* 0x04 */ t4Matrix* Unknown04;      // the joints' matrices
+    // Descriptive name: The skeleton the part is posed with.
+    /* 0x00 */ cAIUnknown7C0* Skeleton; // the skeleton it is posed with
+    // Descriptive name: The matrices of the part's joints.
+    /* 0x04 */ t4Matrix* Matrices;      // the joints' matrices
     /* 0x08 */ t4Matrix* Unknown08;
     /* 0x0C */ tMdfModelHeader* Header;
     /* 0x10 */ char* Data;
     /* 0x14 */ tUnknown205080Names* Names; // at the start of Data
-    /* 0x18 */ tAnimJoint* Unknown18;
+    // Descriptive name: The part's joints.
+    /* 0x18 */ tAnimJoint* Joints;
     /* 0x1C */ tUnknown205080Unknown1C* Unknown1C;
     /* 0x20 */ tUnknown205080Unknown20* Unknown20;
     /* 0x24 */ char Unknown24[8];

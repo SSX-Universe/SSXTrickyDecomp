@@ -566,40 +566,40 @@ INCLUDE_ASM("_Unknown/tu_00169E38", setupPlayer__14cUnknown169E38P19tAIUnknownTa
 // Fills a roster entry for a player.
 void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry)
 {
-    tAIUnknownSlotInfo* info = slot->Unknown14;
-    const tAIUnknown331EA8* record = &riderRecord(info->Unknown00);
-    const tBoardInfo* board = &riderBoard(info->Unknown00, info->Unknown10);
-    tAIUnknownSlotExtra* extra = slot->Unknown18;
+    tAIUnknownSlotInfo* info = slot->Info;
+    const tAIUnknown331EA8* record = &riderRecord(info->Rider);
+    const tBoardInfo* board = &riderBoard(info->Rider, info->Board);
+    tAIUnknownSlotExtra* extra = slot->Progress;
     bool raised = false;
 
     libc__strcpy_newlib_(entry->Name, slot->Name);
-    entry->Unknown38 = record->Unknown00;
+    entry->Rider = record->Unknown00;
     entry->Unknown3C = record->Unknown00;
-    entry->Unknown1E = record->Unknown20;
-    entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
-    entry->Unknown60 = record->Unknown24;
-    entry->Unknown64 = record->Unknown34;
-    entry->Unknown40 = info->Unknown04;
-    entry->Unknown65 = slot->Id;
-    entry->Unknown6C = slot->Unknown04;
+    entry->Weight = record->Unknown20;
+    entry->TrickSet = static_cast<tEntryValue>(record->Unknown2C);
+    entry->Scale = record->Unknown24;
+    entry->Speaker = record->Unknown34;
+    entry->IsGoofy = info->Unknown04;
+    entry->SlotId = slot->Id;
+    entry->PadConfig = slot->PadConfig;
     entry->Slot = D_0032B390.findSlot(slot->Id);
-    entry->Unknown44 = board->Unknown08;
+    entry->BoardKind = board->Unknown08;
     entry->Unknown67 = entry->Unknown66 = -1;
-    if (D_0032B390.Roster.Unknown320 == 6) {
+    if (D_0032B390.Roster.Mode == 6) {
         entry->Unknown78 = false;
         entry->Unknown7C = false;
     } else {
         entry->Unknown78 = D_003352A4;
         entry->Unknown7C = D_003352A8;
     }
-    entry->Unknown70 = 0.0f;
+    entry->StartBoost = 0.0f;
     entry->Unknown80 = static_cast<tEntryValue>(2);
-    entry->Unknown74 = D_0032B390.getRank(slot->Id);
-    entry->Unknown4C = func_0016B1F8(record->Unknown00, info->Unknown0C);
-    entry->Unknown50 = func_0016B220(record->Unknown00, info->Unknown0C);
-    entry->Unknown54 = func_0016B248(record->Unknown00, info->Unknown0C);
-    entry->Unknown58 = func_0016B270(record->Unknown00, info->Unknown0C);
-    entry->Unknown48 = func_0016B1D0(record->Unknown00, info->Unknown10);
+    entry->Rank = D_0032B390.getRank(slot->Id);
+    entry->Unknown4C = func_0016B1F8(record->Unknown00, info->Outfit);
+    entry->Unknown50 = func_0016B220(record->Unknown00, info->Outfit);
+    entry->Unknown54 = func_0016B248(record->Unknown00, info->Outfit);
+    entry->Unknown58 = func_0016B270(record->Unknown00, info->Outfit);
+    entry->Unknown48 = func_0016B1D0(record->Unknown00, info->Board);
     if (gCheatCharacters[0]) {
         entry->Unknown80 = static_cast<tEntryValue>(0);
         entry->Unknown50 = static_cast<tEntryValue>(12);
@@ -607,16 +607,16 @@ void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* ent
         entry->Unknown4C = static_cast<tEntryValue>(0x54);
         entry->Unknown58 = static_cast<tEntryValue>(12);
         entry->Unknown48 = static_cast<tEntryValue>(0x91);
-        if (D_0032B390.Roster.Unknown320 != 6) {
+        if (D_0032B390.Roster.Mode != 6) {
             entry->Unknown3C = static_cast<tRiderId>(1);
-            entry->Unknown60 = 0.8f;
+            entry->Scale = 0.8f;
         }
     }
     if (entry->Unknown80 != 2) {
         raised = true;
-        entry->Unknown64 = 12;
+        entry->Speaker = 12;
     }
-    if (gCheatMallora && entry->Unknown38 == 7) {
+    if (gCheatMallora && entry->Rider == 7) {
         entry->Unknown4C = static_cast<tEntryValue>(0x55);
         entry->Unknown48 = static_cast<tEntryValue>(0x90);
         raised = true;
@@ -624,7 +624,7 @@ void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* ent
 
     // The sixteen values: the rider's own, raised by the player's stats and the board.
     unsigned char stats[4];
-    MEM_copy(entry->Unknown0E, record->Unknown0C, 16);
+    MEM_copy(entry->Stats, record->Unknown0C, 16);
     averageStats(stats, record->Unknown0C);
     for (int i = 0; i < 4; i++) {
         float bonus = board->Bonuses[i] * 0.2f;
@@ -637,15 +637,15 @@ void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* ent
         for (int j = 0; j < kStatAttributes[i].Count; j++) {
             int index = kStatAttributes[i].Indices[j];
             float value = record->Unknown0C[index];
-            if ((gCheatMaxAttrib || raised) && D_0032B390.getRoster()->Unknown320 != 6) {
-                entry->Unknown0E[index] = record->StatScale[i];
+            if ((gCheatMaxAttrib || raised) && D_0032B390.getRoster()->Mode != 6) {
+                entry->Stats[index] = record->StatScale[i];
             } else {
-                entry->Unknown0E[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);
+                entry->Stats[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);
             }
         }
     }
     for (int k = 0; k < 16; k++) {
-        entry->Unknown0E[k] = EA::Math::floatToInt(entry->Unknown0E[k]) * 255 / 100;
+        entry->Stats[k] = EA::Math::floatToInt(entry->Stats[k]) * 255 / 100;
     }
 }
 #endif
@@ -658,22 +658,22 @@ void cUnknown169E38::setupComputer(tAIUnknown331EA8* record, tSlotValue* value, 
     libc__strcpy_newlib_(entry->Name, record->Unknown04);
     int outfit = BXrand() % 5;
     int board = BXrand() % 12;
-    entry->Unknown38 = record->Unknown00;
+    entry->Rider = record->Unknown00;
     entry->Unknown3C = record->Unknown00;
-    entry->Unknown1E = record->Unknown20;
-    entry->Unknown60 = record->Unknown24;
-    entry->Unknown40 = record->Unknown28;
-    entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
-    entry->Unknown44 = riderBoard(entry->Unknown38, board).Unknown08;
-    entry->Unknown64 = record->Unknown34;
-    entry->Unknown65 = -1;
+    entry->Weight = record->Unknown20;
+    entry->Scale = record->Unknown24;
+    entry->IsGoofy = record->Unknown28;
+    entry->TrickSet = static_cast<tEntryValue>(record->Unknown2C);
+    entry->BoardKind = riderBoard(entry->Rider, board).Unknown08;
+    entry->Speaker = record->Unknown34;
+    entry->SlotId = -1;
     entry->Unknown66 = -1;
     entry->Unknown67 = -1;
-    entry->Unknown70 = 0.0f;
-    entry->Unknown74 = 0;
+    entry->StartBoost = 0.0f;
+    entry->Rank = 0;
     entry->Unknown78 = false;
     entry->Unknown7C = false;
-    entry->Unknown6C = -1;
+    entry->PadConfig = -1;
     entry->Slot = -1;
     entry->Unknown80 = static_cast<tEntryValue>(2);
     entry->Unknown4C = func_0016B1F8(record->Unknown00, outfit);
@@ -681,7 +681,7 @@ void cUnknown169E38::setupComputer(tAIUnknown331EA8* record, tSlotValue* value, 
     entry->Unknown54 = func_0016B248(record->Unknown00, outfit);
     entry->Unknown58 = func_0016B270(record->Unknown00, outfit);
     entry->Unknown48 = func_0016B1D0(record->Unknown00, board);
-    MEM_copy(entry->Unknown0E, record->Unknown0C, 16);
+    MEM_copy(entry->Stats, record->Unknown0C, 16);
     if (value) {
         unsigned char stats[4];
         averageStats(stats, record->Unknown0C);
@@ -700,15 +700,15 @@ void cUnknown169E38::setupComputer(tAIUnknown331EA8* record, tSlotValue* value, 
                 int index = kStatAttributes[i].Indices[j];
                 float start = record->Unknown0C[index];
                 if (gCheatMaxAttrib) {
-                    entry->Unknown0E[index] = record->StatScale[i];
+                    entry->Stats[index] = record->StatScale[i];
                 } else {
-                    entry->Unknown0E[index] = EA::Math::floatToInt(bonus + start + amount * (100.0f - start));
+                    entry->Stats[index] = EA::Math::floatToInt(bonus + start + amount * (100.0f - start));
                 }
             }
         }
     }
     for (int k = 0; k < 16; k++) {
-        entry->Unknown0E[k] = EA::Math::floatToInt(entry->Unknown0E[k]) * 255 / 100;
+        entry->Stats[k] = EA::Math::floatToInt(entry->Stats[k]) * 255 / 100;
     }
 }
 #endif
@@ -775,29 +775,29 @@ const unsigned short* tAIUnknownTable::func_0016B330(int course)
 {
     switch (course) {
     case 0:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xEF);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEF);
     case 1:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x20C);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x20C);
     case 2:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2B);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2B);
     case 3:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x141);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x141);
     case 4:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13B);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13B);
     case 5:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xD);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xD);
     case 6:
     case 9:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F1);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F1);
     case 8:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x224);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x224);
     case 7:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x241);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x241);
     case 11:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC96);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC96);
     case 10:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x117);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x117);
     }
 }
 #endif
@@ -808,29 +808,29 @@ const unsigned short* tAIUnknownTable::func_0016B3F8(int course)
 {
     switch (course) {
     case 0:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF2);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF2);
     case 1:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x20F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x20F);
     case 2:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2E);
     case 3:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x144);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x144);
     case 4:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13E);
     case 5:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x10);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x10);
     case 6:
     case 9:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F4);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F4);
     case 8:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x227);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x227);
     case 7:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x244);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x244);
     case 11:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC98);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC98);
     case 10:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x119);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x119);
     }
 }
 #endif
@@ -841,29 +841,29 @@ const unsigned short* tAIUnknownTable::func_0016B4C0(int course)
 {
     switch (course) {
     case 0:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF3);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF3);
     case 1:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x210);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x210);
     case 2:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2F);
     case 3:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x145);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x145);
     case 4:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13F);
     case 5:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x11);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x11);
     case 6:
     case 9:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F5);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F5);
     case 8:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x228);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x228);
     case 7:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x245);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x245);
     case 11:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC97);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC97);
     case 10:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x11A);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x11A);
     }
 }
 #endif
@@ -874,29 +874,29 @@ const unsigned short* tAIUnknownTable::func_0016B588(int course)
 {
     switch (course) {
     case 0:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF1);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF1);
     case 1:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x20E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x20E);
     case 2:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2D);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x2D);
     case 3:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x143);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x143);
     case 4:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13D);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x13D);
     case 5:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xF);
     case 6:
     case 9:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F3);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1F3);
     case 8:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x226);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x226);
     case 7:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x243);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x243);
     case 11:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC94);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC94);
     case 10:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x118);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x118);
     }
 }
 #endif

@@ -15,16 +15,16 @@ class cFE3DWidget : public cFE3DThing {
 public:
     // Always inlined in retail. The widgets with a default constructor of their own pass no state.
     cFE3DWidget(cFE3DState* state = 0, cFE3DWidget* parent = 0)
-        : Unknown0A0(0),
-          Unknown0A4(0),
-          Unknown0A8(1),
-          Unknown0AC(1.0f, 0.953f, 0.729f, 0.106f),
-          Unknown0BC(1.0f, 1.0f, 1.0f, 1.0f),
-          Unknown0CC(1.0f, 0.5f, 0.5f, 0.5f),
-          Unknown0DC(1.0f, 0.5f, 0.5f, 0.5f),
-          Unknown0EC(state),
-          Unknown0F0(parent),
-          Unknown100(0.0f, 0.0f, 0.0f, 1.0f)
+        : Focused(0),
+          Static(0),
+          Enabled(1),
+          FocusedColour(1.0f, 0.953f, 0.729f, 0.106f),
+          UnfocusedColour(1.0f, 1.0f, 1.0f, 1.0f),
+          DisabledColour(1.0f, 0.5f, 0.5f, 0.5f),
+          DisabledFocusedColour(1.0f, 0.5f, 0.5f, 0.5f),
+          State(state),
+          Parent(parent),
+          Size(0.0f, 0.0f, 0.0f, 1.0f)
     {
         updateColour();
     }
@@ -42,58 +42,58 @@ public:
         onInput(&gKeyMessage);
     }
     // Descriptive name: Returns the widget at 0xF0 that owns this one.
-    cFE3DWidget* getParent() { return Unknown0F0; }
+    cFE3DWidget* getParent() { return Parent; }
     // Descriptive name: Returns the flag 0xA0 that setFocus (slot 29) stores.
-    int isFocused() { return Unknown0A0; }
+    int isFocused() { return Focused; }
     // Descriptive name: Returns the flag 0xA4 that setStatic (slot 30) stores; menus skip static entries.
-    int isStatic() { return Unknown0A4; }
+    int isStatic() { return Static; }
     // Descriptive name: Returns the flag 0xA8 that setEnabled (slot 31) stores.
-    int isEnabled() { return Unknown0A8; }
+    int isEnabled() { return Enabled; }
     // Descriptive name: Stores the focus flag and updates the colour.
     virtual void setFocus(int value)
     {
-        Unknown0A0 = value;
+        Focused = value;
         updateColour();
     }
     // Descriptive name: Stores the static flag; menus skip static entries.
     virtual void setStatic(int value)
     {
-        Unknown0A4 = value;
+        Static = value;
         updateColour();
     }
     // Descriptive name: Stores the enabled flag and updates the colour.
     virtual void setEnabled(int value)
     {
-        Unknown0A8 = value;
+        Enabled = value;
         updateColour();
     }
     // Sets the widget's colour from its active and selected flags (unless it is running its 5th transition).
     // Descriptive name: Sets the colour that fits the focus and enabled flags, unless a colour tween runs.
     void updateColour()
     {
-        if (Unknown10 && Unknown20 == 5) {
+        if (Active && TweenKind == 5) {
             return;
         }
-        if (Unknown0A0) {
-            if (Unknown0A8) {
-                unknownSlot9(Unknown0AC);
+        if (Focused) {
+            if (Enabled) {
+                unknownSlot9(FocusedColour);
             } else {
-                unknownSlot9(Unknown0DC);
+                unknownSlot9(DisabledFocusedColour);
             }
-        } else if (Unknown0A8) {
-            unknownSlot9(Unknown0BC);
+        } else if (Enabled) {
+            unknownSlot9(UnfocusedColour);
         } else {
-            unknownSlot9(Unknown0CC);
+            unknownSlot9(DisabledColour);
         }
     }
     // Descriptive name: Sets the colour used while the widget is focused and enabled.
-    virtual void setFocusedColour(const tVec4F& value) { Unknown0AC = value; }
+    virtual void setFocusedColour(const tVec4F& value) { FocusedColour = value; }
     // Descriptive name: Sets the colour used while the widget is enabled without the focus.
-    virtual void setUnfocusedColour(const tVec4F& value) { Unknown0BC = value; }
+    virtual void setUnfocusedColour(const tVec4F& value) { UnfocusedColour = value; }
     // Descriptive name: Sets the colour used while the widget is disabled without the focus.
-    virtual void setDisabledColour(const tVec4F& value) { Unknown0CC = value; }
+    virtual void setDisabledColour(const tVec4F& value) { DisabledColour = value; }
     // Descriptive name: Sets the colour used while the widget is disabled and focused.
-    virtual void setDisabledFocusedColour(const tVec4F& value) { Unknown0DC = value; }
+    virtual void setDisabledFocusedColour(const tVec4F& value) { DisabledFocusedColour = value; }
     virtual void getExtent(t4Vector* min, t4Vector* max)
     {
         t4Vector size;
@@ -105,33 +105,43 @@ public:
         max->y() = getPositionPtr()->Vector.Y + size.Vector.Y;
         max->z() = getPositionPtr()->Vector.Z + size.Vector.Z;
     }
-    virtual void unknownSlot37(t4Vector* out) { *out = Unknown100; }
-    virtual void unknownSlot38(const t4Vector& value) { Unknown100 = value; }
+    virtual void unknownSlot37(t4Vector* out) { *out = Size; }
+    virtual void unknownSlot38(const t4Vector& value) { Size = value; }
     // Descriptive name: Builds a vector from four floats and passes it to the virtual setSize (slot 38).
     void setSize(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
     // Descriptive name: Returns the screen that the widget belongs to.
-    cFE3DState* getState() { return Unknown0EC; }
+    cFE3DState* getState() { return State; }
     // Descriptive name: Whether this is a widget; 1 from cFE3DWidget down.
     virtual int isWidget() { return 1; }
     virtual void format() {}
 
-    /* 0xA0 */ int Unknown0A0;
-    /* 0xA4 */ int Unknown0A4;
-    /* 0xA8 */ int Unknown0A8;
-    /* 0xAC */ tVec4F Unknown0AC;
-    /* 0xBC */ tVec4F Unknown0BC;
-    /* 0xCC */ tVec4F Unknown0CC;
-    /* 0xDC */ tVec4F Unknown0DC;
-    /* 0xEC */ cFE3DState* Unknown0EC;
-    /* 0xF0 */ cFE3DWidget* Unknown0F0; // the widget it belongs to
+    // Descriptive name: Whether the widget has the focus.
+    /* 0xA0 */ int Focused;
+    // Descriptive name: Whether the widget can't be chosen.
+    /* 0xA4 */ int Static;
+    // Descriptive name: Whether the widget can be used.
+    /* 0xA8 */ int Enabled;
+    // Descriptive name: The colour of the widget while it has the focus.
+    /* 0xAC */ tVec4F FocusedColour;
+    // Descriptive name: The colour of the widget without the focus.
+    /* 0xBC */ tVec4F UnfocusedColour;
+    // Descriptive name: The colour of the widget while it is disabled.
+    /* 0xCC */ tVec4F DisabledColour;
+    // Descriptive name: The colour of the widget while it is disabled and has the focus.
+    /* 0xDC */ tVec4F DisabledFocusedColour;
+    // Descriptive name: The screen the widget belongs to.
+    /* 0xEC */ cFE3DState* State;
+    // Descriptive name: The widget it belongs to.
+    /* 0xF0 */ cFE3DWidget* Parent; // the widget it belongs to
     /* 0xF4 */ char Unknown0F4[0xC];
-    /* 0x100 */ t4Vector Unknown100; // size of the widget (slot 37 returns it, slot 38 sets it)
+    // Descriptive name: The width and height of the widget.
+    /* 0x100 */ t4Vector Size; // size of the widget (slot 37 returns it, slot 38 sets it)
 };
 
 // Descriptive name: the widget's size by reference. No member of the class: retail has a copy of every inline member in
 // _Unknown/tu_002AD250 and none of this one. c2PTrackLoad's slot 7 reads the bar's height through the address of the size, which
 // retail keeps on the stack from the constructor on: with this getter the function matches, with the member or getHeight it is
 // at 95.9%.
-inline const t4Vector& getWidgetSize(const cFE3DWidget& widget) { return widget.Unknown100; }
+inline const t4Vector& getWidgetSize(const cFE3DWidget& widget) { return widget.Size; }
 
 #endif /* FE_FE3DWIDGET_H */
