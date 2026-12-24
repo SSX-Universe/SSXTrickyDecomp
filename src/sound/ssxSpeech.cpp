@@ -264,7 +264,7 @@ void cBXAudio::LoadNarratorBreakpoints(const char* name)
                 sscanf(id, "%d", &line->Id);
                 char value[0x400];
                 parser.AssignString(id, value);
-                int length = func_002FD260(value) + 1;
+                int length = libc__strlen(value) + 1;
                 char token[0x40];
                 int used = 0;
                 for (int i = 0; i < length; i++) {
@@ -520,7 +520,6 @@ void cBXAudio::SayPlayerRank(int rank)
 }
 #endif
 
-// Which entry each index takes.
 extern const int kPlayerRankBits[10] = {
     1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200,
 };
@@ -2658,15 +2657,15 @@ void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", PlayBoostIcon__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", PlayTrickBoost__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void PlayBoostIcon(cBXAudio* audio, cBoarder* rider)
+void PlayTrickBoost(cBXAudio* audio, cBoarder* rider)
 {
     if (!audio->ReplayMode() && rider->Driver == kDriver_Player) {
         audio->SFX_Begin(SOUND_BANK_MAIN, 0x72);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         audio->SFX_End();
-        addBoostIconEvent(1);
+        addTrickBoostEvent(1);
     }
 }
 #endif
@@ -2804,13 +2803,13 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                 riderTalks = 1;
             } else if (gpAggressionManager->getRelation(rider->Entry->Rider,
                 opponent->Entry->Rider) == RELATION_FRIEND ||
-                (rider->Slots[opponent->AIIndex].Unknown10 > 60.0f && rider->Slots[opponent->AIIndex].Unknown1C > 0)) {
+                (rider->Slots[opponent->AIIndex].Anger > 60.0f && rider->Slots[opponent->AIIndex].AttackPoints > 0)) {
                 riderTalks = 1;
             }
             if (opponent->Driver == kDriver_Player || opponent == focus) {
                 opponentTalks = 1;
             } else if (gpAggressionManager->getRelation(opponent->Entry->Rider,
-                rider->Entry->Rider) == RELATION_FRIEND || opponent->Slots[rider->AIIndex].Unknown10 > 60.0f) {
+                rider->Entry->Rider) == RELATION_FRIEND || opponent->Slots[rider->AIIndex].Anger > 60.0f) {
                 opponentTalks = 1;
             }
             if (opponentTalks || riderTalks) {
@@ -2883,7 +2882,7 @@ int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
     case RELATION_NEUTRAL:
     case RELATION_FRIEND:
         if ((rider->PissedOff && rider->PissedAIIndex == opponent->AIIndex) ||
-            rider->Slots[opponent->AIIndex].Unknown10 > 60.0f) {
+            rider->Slots[opponent->AIIndex].Anger > 60.0f) {
             result = 1;
         }
         break;

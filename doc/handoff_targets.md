@@ -743,7 +743,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_0023B520` | `cAsyncBigFile::requestFile(char const *, int, int, int)` | 99.9% |
 | `render/ps2bezierman` | `cPS2BezierMan::drawQueued(cPS2GraphicsMan *)` | 99.9% |
 | `_Unknown/tu_0010C198` | `cWipeOutMotion::resolveBody(float, tIntersectInfo *)` | 99.8% |
-| `ai/player` | `cPlayer::getControlCmd(tComputerInput *)` | 99.8% |
+| `ai/player` | `cPlayer::getControlCmd(tControlCmd *)` | 99.8% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `util/bxps2memcard` | `cPS2MemCard::Update` | 99.8% |
 | `render/lightman` | `cLensFXObjNode::placeSun` | 99.8% |

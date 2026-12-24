@@ -192,7 +192,7 @@ public:
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int Page; // -1 for none yet
     /* 0x64 */ int Stream; // the movie of the trick that plays, -1 for none
-    /* 0x68 */ cUnknown23BB70 Movies;
+    /* 0x68 */ cBigFile Movies;
     /* 0xF4 */ int Left; // the player has gone back
     /* 0xF8 */ cFE3DWGroup* TrickPanel; // the list of tricks and its panel
     /* 0xFC */ cFE3DIcon* TrickPicture;

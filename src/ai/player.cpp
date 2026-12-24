@@ -108,68 +108,13 @@ cPlayer::~cPlayer()
 }
 #endif
 
-INCLUDE_ASM("ai/player", getControlCmd__7cPlayerP14tComputerInput);
+INCLUDE_ASM("ai/player", getControlCmd__7cPlayerP11tControlCmd);
 #ifdef SKIP_ASM
-// The input word of a frame, as each of the rider's control states packs it. ai/computer.cpp has the
-// computer riders' view of the same word.
-union tComputerInput {
-    struct {
-        unsigned int Unknown0 : 1;
-        int Unknown1 : 6;
-        int Unknown7 : 6;
-        unsigned int Unknown13 : 19;
-    } Ground;
-    struct {
-        unsigned int Unknown0 : 1;
-        unsigned int Unknown1 : 1;
-        unsigned int Unknown2 : 1;
-        unsigned int Unknown3 : 1;
-        unsigned int Unknown4 : 1;
-        int Unknown5 : 6;
-        int Unknown11 : 6;
-        int Unknown17 : 6;
-        int Unknown23 : 2;
-        int Unknown25 : 2;
-        unsigned int Unknown27 : 5;
-    } Air;
-    struct {
-        int Unknown0 : 6;
-        unsigned int Unknown6 : 26;
-    } Rail;
-    struct {
-        unsigned int Unknown0 : 1;
-        unsigned int Unknown1 : 1;
-        int Unknown2 : 6;
-        int Unknown8 : 6;
-        int Unknown14 : 6;
-        int Unknown20 : 6;
-        int Unknown26 : 2;
-        int Unknown28 : 2;
-        unsigned int Unknown30 : 2;
-    } Prewind;
-    struct {
-        unsigned int Unknown0 : 8;
-        unsigned int Unknown8 : 1;
-        unsigned int Unknown9 : 1;
-        unsigned int Unknown10 : 1;
-        unsigned int Unknown11 : 1;
-        int Unknown12 : 2;
-        int Unknown14 : 2;
-        int Unknown16 : 2;
-        int Unknown18 : 2;
-        int Unknown20 : 2;
-        int Unknown22 : 2;
-        int Unknown24 : 2;
-        int Unknown26 : 2;
-        unsigned int Unknown28 : 4;
-    } Spin;
-};
-
 // Descriptive name: the control state and input of one frame, for whoever asks the rider for them. Size 0xC.
 struct tBoarderInputRecord {
-    /* 0x0 */ eControlState Unknown0; // the rider's ControlState
-    /* 0x4 */ eMotionState Unknown4; // the rider's MotionState
-    /* 0x8 */ tComputerInput Unknown8;
+    /* 0x0 */ eControlState ControlState;
+    /* 0x4 */ eMotionState MotionState;
+    /* 0x8 */ tControlCmd Cmd;
 };
 
 // Descriptive name: the direction of an axis that is over half way out: -1, 0 or 1.
@@ -178,19 +123,23 @@ static inline int axisDirection(float value)
     return value < -0.5f ? -1 : (0.5f < value ? 1 : 0);
 }
 
-// Reads the pad into the frame's input word, for the control state the rider is in (SSX 3's getControlCmd).
-void cPlayer::getControlCmd(tComputerInput* input)
+// Descriptive names: take a grab over into the command if its buttons are held.
+#define readGrab(grab) if (Input->isExact(grab)) { cmd->SpinCmd.GrabID = grab; }
+#define readGrabPressed(grab) if (Input->isExact(grab)) { cmd->NaturalAirCmd.GrabPressed = true; }
+
+// Reads the pad into the frame's command, for the control the rider is in.
+void cPlayer::getControlCmd(tControlCmd* cmd)
 {
-    MEM_fill(input, 0, sizeof(tComputerInput));
+    MEM_fill(cmd, 0, sizeof(tControlCmd));
     tBoarderInputRecord* record = reinterpret_cast<tBoarderInputRecord*>(func_00122FC8());
     if (record) {
         MEM_fill(record, 0, sizeof(tBoarderInputRecord));
-        record->Unknown0 = ControlState;
-        record->Unknown4 = MotionState;
+        record->ControlState = ControlState;
+        record->MotionState = MotionState;
     } else if (cAppMan::TheAppMan->Game->OverlayMan->isInputBlocked() &&
                (!cAppMan::TheAppMan->Game->Replay || !cAppMan::TheAppMan->Game->Replay->AutoReplay)) {
         if (ControlState == CS_Spin) {
-            input->Spin.Unknown0 = 0x1A;
+            cmd->SpinCmd.GrabID = kIS_NoGrab;
         }
         return;
     }
@@ -210,296 +159,192 @@ void cPlayer::getControlCmd(tComputerInput* input)
     case CS_GetupFromSit: {
         float scale = 31.0f;
         updateSpeedScale();
-        input->Air.Unknown5 = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
-        input->Air.Unknown1 = Input->isExactPressed(kIS_Antic);
-        input->Air.Unknown2 = Input->isExact(kIS_Antic);
-        input->Air.Unknown0 = Input->isExactPressed(kIS_Reset);
-        input->Air.Unknown3 = Input->isAny(kIS_Boost);
-        input->Air.Unknown4 = Input->isAnyPressed(kIS_Boost);
-        input->Air.Unknown17 = static_cast<int>(Input->getAxis(kISAxis_Brake) * scale);
-        input->Air.Unknown11 = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
+        cmd->CruiseCmd.CruiseTurn = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
+        cmd->CruiseCmd.JumpPressed = Input->isExactPressed(kIS_Antic);
+        cmd->CruiseCmd.JumpHeld = Input->isExact(kIS_Antic);
+        cmd->CruiseCmd.Reset = Input->isExactPressed(kIS_Reset);
+        cmd->CruiseCmd.BoostHeld = Input->isAny(kIS_Boost);
+        cmd->CruiseCmd.BoostPressed = Input->isAnyPressed(kIS_Boost);
+        cmd->CruiseCmd.CruiseBrake = static_cast<int>(Input->getAxis(kISAxis_Brake) * scale);
+        cmd->CruiseCmd.CruiseCrouch = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
         if (Input->isExact(kIS_ShoveLeft)) {
-            input->Air.Unknown23 = axisDirection(-1.0f);
+            cmd->CruiseCmd.ShoveSide = axisDirection(-1.0f);
         } else if (Input->isExact(kIS_ShoveRight)) {
-            input->Air.Unknown23 = axisDirection(1.0f);
+            cmd->CruiseCmd.ShoveSide = axisDirection(1.0f);
         } else {
-            input->Air.Unknown23 = axisDirection(Input->getAxis(kISAxis_ShoveSide));
+            cmd->CruiseCmd.ShoveSide = axisDirection(Input->getAxis(kISAxis_ShoveSide));
         }
-        input->Air.Unknown25 = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
-        cPlayerState::Unknown08 = 0x1A;
+        cmd->CruiseCmd.ShoveFwd = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
+        cPlayerState::Unknown08 = kIS_NoGrab;
         break;
     }
     case CS_Railslide: {
         float scale = 31.0f;
         updateSpeedScale();
-        input->Air.Unknown5 = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
-        input->Air.Unknown11 = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
-        input->Air.Unknown17 = static_cast<int>(Input->getAxis(kISAxis_RailSpin) * scale);
-        input->Air.Unknown1 = Input->isExactPressed(kIS_Antic);
-        input->Air.Unknown2 = Input->isExact(kIS_Antic);
-        input->Air.Unknown0 = Input->isExactPressed(kIS_Reset);
-        input->Air.Unknown3 = Input->isAny(kIS_RailSpinMode);
-        input->Air.Unknown4 = Input->isAny(kIS_Boost);
+        cmd->RailslideCmd.RailBalance = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
+        cmd->RailslideCmd.CruiseCrouch = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
+        cmd->RailslideCmd.RailSpin = static_cast<int>(Input->getAxis(kISAxis_RailSpin) * scale);
+        cmd->RailslideCmd.JumpPressed = Input->isExactPressed(kIS_Antic);
+        cmd->RailslideCmd.JumpHeld = Input->isExact(kIS_Antic);
+        cmd->RailslideCmd.Reset = Input->isExactPressed(kIS_Reset);
+        cmd->RailslideCmd.SpinMode = Input->isAny(kIS_RailSpinMode);
+        cmd->RailslideCmd.BoostHeld = Input->isAny(kIS_Boost);
         break;
     }
     case CS_Prewind: {
         float scale = 31.0f;
-        input->Air.Unknown17 = static_cast<int>(Input->getAxis(kISAxis_PrewindTurn) * scale);
-        input->Air.Unknown5 = static_cast<int>(Input->getAxis(kISAxis_PrewindSpin) * scale);
-        input->Air.Unknown11 = static_cast<int>(Input->getAxis(kISAxis_PrewindFlip) * scale);
-        input->Air.Unknown0 = Input->isExactPressed(kIS_Reset);
-        input->Air.Unknown1 = Input->isExact(kIS_Antic);
-        input->Air.Unknown2 = Input->isExact(kIS_AnticAbort);
-        input->Air.Unknown3 = Input->isAny(kIS_Boost);
-        input->Air.Unknown4 = Input->isAny(kIS_PrewindTurnMode);
+        cmd->PrewindCmd.PrewindTurn = static_cast<int>(Input->getAxis(kISAxis_PrewindTurn) * scale);
+        cmd->PrewindCmd.PrewindSpin = static_cast<int>(Input->getAxis(kISAxis_PrewindSpin) * scale);
+        cmd->PrewindCmd.PrewindFlip = static_cast<int>(Input->getAxis(kISAxis_PrewindFlip) * scale);
+        cmd->PrewindCmd.Reset = Input->isExactPressed(kIS_Reset);
+        cmd->PrewindCmd.JumpHeld = Input->isExact(kIS_Antic);
+        cmd->PrewindCmd.JumpAbort = Input->isExact(kIS_AnticAbort);
+        cmd->PrewindCmd.BoostHeld = Input->isAny(kIS_Boost);
+        cmd->PrewindCmd.TurnMode = Input->isAny(kIS_PrewindTurnMode);
         break;
     }
     case CS_Jump:
-        input->Air.Unknown1 = Input->isExact(kIS_Antic);
-        input->Air.Unknown0 = Input->isExactPressed(kIS_Reset);
+        cmd->PrewindCmd.JumpHeld = Input->isExact(kIS_Antic);
+        cmd->PrewindCmd.Reset = Input->isExactPressed(kIS_Reset);
         break;
     case CS_Spin:
-        input->Spin.Unknown8 = Input->isExactPressed(kIS_Reset);
-        input->Spin.Unknown9 = Input->isAny(kIS_Tweak);
-        input->Spin.Unknown10 = Input->isAny(kIS_LateSpinMode);
-        input->Spin.Unknown12 = axisDirection(Input->getAxis(kISAxis_Spin));
-        input->Spin.Unknown14 = axisDirection(Input->getAxis(kISAxis_Flip));
-        input->Spin.Unknown16 = axisDirection(Input->getAxis(kISAxis_LateSpin));
-        input->Spin.Unknown18 = axisDirection(Input->getAxis(kISAxis_LateFlip));
-        input->Spin.Unknown20 = axisDirection(Input->getAxis(kISAxis_AirTurn));
-        input->Spin.Unknown22 = axisDirection(Input->getAxis(kISAxis_AirTilt));
-        input->Spin.Unknown0 = 0x1A;
-        input->Spin.Unknown11 = Input->isExact(kIS_RandomGrab);
+        cmd->SpinCmd.Reset = Input->isExactPressed(kIS_Reset);
+        cmd->SpinCmd.Tweak = Input->isAny(kIS_Tweak);
+        cmd->SpinCmd.LateSpinMode = Input->isAny(kIS_LateSpinMode);
+        cmd->SpinCmd.Spin = axisDirection(Input->getAxis(kISAxis_Spin));
+        cmd->SpinCmd.Flip = axisDirection(Input->getAxis(kISAxis_Flip));
+        cmd->SpinCmd.LateSpin = axisDirection(Input->getAxis(kISAxis_LateSpin));
+        cmd->SpinCmd.LateFlip = axisDirection(Input->getAxis(kISAxis_LateFlip));
+        cmd->SpinCmd.AirTurn = axisDirection(Input->getAxis(kISAxis_AirTurn));
+        cmd->SpinCmd.AirTilt = axisDirection(Input->getAxis(kISAxis_AirTilt));
+        cmd->SpinCmd.GrabID = kIS_NoGrab;
+        cmd->SpinCmd.RandomGrab = Input->isExact(kIS_RandomGrab);
         if (Input->isExact(kIS_ShoveLeft)) {
-            input->Spin.Unknown24 = axisDirection(-1.0f);
+            cmd->SpinCmd.ShoveSide = axisDirection(-1.0f);
         } else if (Input->isExact(kIS_ShoveRight)) {
-            input->Spin.Unknown24 = axisDirection(1.0f);
+            cmd->SpinCmd.ShoveSide = axisDirection(1.0f);
         } else {
-            input->Spin.Unknown24 = axisDirection(Input->getAxis(kISAxis_ShoveSide));
+            cmd->SpinCmd.ShoveSide = axisDirection(Input->getAxis(kISAxis_ShoveSide));
         }
-        input->Spin.Unknown26 = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
-        if (!input->Spin.Unknown11) {
-            if (Input->isExact(kIS_CanadianBacon)) {
-                input->Spin.Unknown0 = 0;
-            }
-            if (Input->isExact(kIS_ChickenSalad)) {
-                input->Spin.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Crail)) {
-                input->Spin.Unknown0 = 2;
-            }
-            if (Input->isExact(kIS_Cross)) {
-                input->Spin.Unknown0 = 3;
-            }
-            if (Input->isExact(kIS_Experimental)) {
-                input->Spin.Unknown0 = 4;
-            }
-            if (Input->isExact(kIS_FlyingSquirrel)) {
-                input->Spin.Unknown0 = 5;
-            }
-            if (Input->isExact(kIS_Indy)) {
-                input->Spin.Unknown0 = 6;
-            }
-            if (Input->isExact(kIS_Iguana)) {
-                input->Spin.Unknown0 = 7;
-            }
-            if (Input->isExact(kIS_Japan)) {
-                input->Spin.Unknown0 = 8;
-            }
-            if (Input->isExact(kIS_Lein)) {
-                input->Spin.Unknown0 = 9;
-            }
-            if (Input->isExact(kIS_Melancholy)) {
-                input->Spin.Unknown0 = 10;
-            }
-            if (Input->isExact(kIS_Method)) {
-                input->Spin.Unknown0 = 11;
-            }
-            if (Input->isExact(kIS_Mute)) {
-                input->Spin.Unknown0 = 12;
-            }
-            if (Input->isExact(kIS_Nosegrab)) {
-                input->Spin.Unknown0 = 13;
-            }
-            if (Input->isExact(kIS_Nuclear)) {
-                input->Spin.Unknown0 = 14;
-            }
-            if (Input->isExact(kIS_RoastBeef)) {
-                input->Spin.Unknown0 = 15;
-            }
-            if (Input->isExact(kIS_Rocket)) {
-                input->Spin.Unknown0 = 16;
-            }
-            if (Input->isExact(kIS_Seatbelt)) {
-                input->Spin.Unknown0 = 17;
-            }
-            if (Input->isExact(kIS_Skunk)) {
-                input->Spin.Unknown0 = 18;
-            }
-            if (Input->isExact(kIS_Slob)) {
-                input->Spin.Unknown0 = 19;
-            }
-            if (Input->isExact(kIS_Spaghetti)) {
-                input->Spin.Unknown0 = 20;
-            }
-            if (Input->isExact(kIS_Stiffy)) {
-                input->Spin.Unknown0 = 21;
-            }
-            if (Input->isExact(kIS_Stalefish)) {
-                input->Spin.Unknown0 = 22;
-            }
-            if (Input->isExact(kIS_Stalemaskey)) {
-                input->Spin.Unknown0 = 23;
-            }
-            if (Input->isExact(kIS_SwissCheese)) {
-                input->Spin.Unknown0 = 24;
-            }
-            if (Input->isExact(kIS_Tailgrab)) {
-                input->Spin.Unknown0 = 25;
-            }
+        cmd->SpinCmd.ShoveFwd = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
+        if (!cmd->SpinCmd.RandomGrab) {
+            readGrab(kIS_CanadianBacon);
+            readGrab(kIS_ChickenSalad);
+            readGrab(kIS_Crail);
+            readGrab(kIS_Cross);
+            readGrab(kIS_Experimental);
+            readGrab(kIS_FlyingSquirrel);
+            readGrab(kIS_Indy);
+            readGrab(kIS_Iguana);
+            readGrab(kIS_Japan);
+            readGrab(kIS_Lein);
+            readGrab(kIS_Melancholy);
+            readGrab(kIS_Method);
+            readGrab(kIS_Mute);
+            readGrab(kIS_Nosegrab);
+            readGrab(kIS_Nuclear);
+            readGrab(kIS_RoastBeef);
+            readGrab(kIS_Rocket);
+            readGrab(kIS_Seatbelt);
+            readGrab(kIS_Skunk);
+            readGrab(kIS_Slob);
+            readGrab(kIS_Spaghetti);
+            readGrab(kIS_Stiffy);
+            readGrab(kIS_Stalefish);
+            readGrab(kIS_Stalemaskey);
+            readGrab(kIS_SwissCheese);
+            readGrab(kIS_Tailgrab);
         }
         break;
     case CS_NaturalAir: {
         float scale = 31.0f;
-        input->Prewind.Unknown1 = Input->isExactPressed(kIS_Reset);
-        input->Prewind.Unknown8 = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
-        input->Prewind.Unknown14 = static_cast<int>(Input->getAxis(kISAxis_PrewindSpin) * scale);
-        input->Prewind.Unknown20 = static_cast<int>(Input->getAxis(kISAxis_PrewindFlip) * scale);
-        input->Prewind.Unknown2 = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
+        cmd->NaturalAirCmd.Reset = Input->isExactPressed(kIS_Reset);
+        cmd->NaturalAirCmd.CruiseTurn = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
+        cmd->NaturalAirCmd.PrewindSpin = static_cast<int>(Input->getAxis(kISAxis_PrewindSpin) * scale);
+        cmd->NaturalAirCmd.PrewindFlip = static_cast<int>(Input->getAxis(kISAxis_PrewindFlip) * scale);
+        cmd->NaturalAirCmd.CruiseCrouch = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
         if (Input->isExact(kIS_ShoveLeft)) {
-            input->Prewind.Unknown26 = axisDirection(-1.0f);
+            cmd->NaturalAirCmd.ShoveSide = axisDirection(-1.0f);
         } else if (Input->isExact(kIS_ShoveRight)) {
-            input->Prewind.Unknown26 = axisDirection(1.0f);
+            cmd->NaturalAirCmd.ShoveSide = axisDirection(1.0f);
         } else {
-            input->Prewind.Unknown26 = axisDirection(Input->getAxis(kISAxis_ShoveSide));
+            cmd->NaturalAirCmd.ShoveSide = axisDirection(Input->getAxis(kISAxis_ShoveSide));
         }
-        input->Prewind.Unknown28 = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
-        cPlayerState::Unknown08 = 0x1A;
+        cmd->NaturalAirCmd.ShoveFwd = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
+        cPlayerState::Unknown08 = kIS_NoGrab;
         if (Input->isExact(kIS_RandomGrab)) {
-            input->Prewind.Unknown0 = 1;
+            cmd->NaturalAirCmd.GrabPressed = true;
         } else {
-            if (Input->isExact(kIS_CanadianBacon)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_ChickenSalad)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Crail)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Cross)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Experimental)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_FlyingSquirrel)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Indy)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Iguana)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Japan)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Lein)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Melancholy)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Method)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Mute)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Nosegrab)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Nuclear)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_RoastBeef)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Rocket)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Seatbelt)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Skunk)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Slob)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Spaghetti)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Stiffy)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Stalefish)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Stalemaskey)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_SwissCheese)) {
-                input->Prewind.Unknown0 = 1;
-            }
-            if (Input->isExact(kIS_Tailgrab)) {
-                input->Prewind.Unknown0 = 1;
-            }
+            readGrabPressed(kIS_CanadianBacon);
+            readGrabPressed(kIS_ChickenSalad);
+            readGrabPressed(kIS_Crail);
+            readGrabPressed(kIS_Cross);
+            readGrabPressed(kIS_Experimental);
+            readGrabPressed(kIS_FlyingSquirrel);
+            readGrabPressed(kIS_Indy);
+            readGrabPressed(kIS_Iguana);
+            readGrabPressed(kIS_Japan);
+            readGrabPressed(kIS_Lein);
+            readGrabPressed(kIS_Melancholy);
+            readGrabPressed(kIS_Method);
+            readGrabPressed(kIS_Mute);
+            readGrabPressed(kIS_Nosegrab);
+            readGrabPressed(kIS_Nuclear);
+            readGrabPressed(kIS_RoastBeef);
+            readGrabPressed(kIS_Rocket);
+            readGrabPressed(kIS_Seatbelt);
+            readGrabPressed(kIS_Skunk);
+            readGrabPressed(kIS_Slob);
+            readGrabPressed(kIS_Spaghetti);
+            readGrabPressed(kIS_Stiffy);
+            readGrabPressed(kIS_Stalefish);
+            readGrabPressed(kIS_Stalemaskey);
+            readGrabPressed(kIS_SwissCheese);
+            readGrabPressed(kIS_Tailgrab);
         }
         break;
     }
     case CS_Wipeout: {
         float scale = 31.0f;
-        input->Ground.Unknown1 = static_cast<int>(Input->getAxis(kISAxis_AirTurn) * scale);
-        input->Ground.Unknown7 = static_cast<int>(Input->getAxis(kISAxis_AirTilt) * scale);
-        input->Ground.Unknown0 = Input->isExactPressed(kIS_Reset);
+        cmd->WipeoutCmd.AirTurn = static_cast<int>(Input->getAxis(kISAxis_AirTurn) * scale);
+        cmd->WipeoutCmd.AirTilt = static_cast<int>(Input->getAxis(kISAxis_AirTilt) * scale);
+        cmd->WipeoutCmd.Reset = Input->isExactPressed(kIS_Reset);
         break;
     }
     case CS_WipeoutRecover:
-        input->Ground.Unknown0 = Input->isExactPressed(kIS_Reset);
+        cmd->WipeoutCmd.Reset = Input->isExactPressed(kIS_Reset);
         break;
     case CS_GateAnticipate:
     case CS_GateLaunch:
     case CS_SitAndWait:
-        input->Rail.Unknown0 = static_cast<int>(Input->getAxis(kISAxis_GateRock) * 31.0f);
+        cmd->GateCmd.Anticipate = static_cast<int>(Input->getAxis(kISAxis_GateRock) * 31.0f);
         break;
     case CS_LessonWait:
-        input->Ground.Unknown0 = Input->isAnyPressed(kIS_LessonWait);
+        cmd->LessonWaitCmd.Continue = Input->isAnyPressed(kIS_LessonWait);
         break;
     case CS_ResetWait:
         break;
     }
     if (cAppMan::TheAppMan->Game->LessonMan) {
-        cAppMan::TheAppMan->Game->LessonMan->stepTrickInput(input);
+        cAppMan::TheAppMan->Game->LessonMan->stepTrickInput(cmd);
         cAppMan::TheAppMan->Game->LessonMan->restorePad();
     }
-    if (ReplayCache && !ReplayCache->updateControlCmd(*reinterpret_cast<tControlCmd*>(input))) {
+    if (ReplayCache && !ReplayCache->updateControlCmd(*cmd)) {
         return;
     }
     if (record) {
-        record->Unknown8 = *input;
+        record->Cmd = *cmd;
     }
     if (ControlState == CS_Spin) {
-        if (input->Spin.Unknown11) {
-            if (cPlayerState::Unknown08 == 0x1A) {
-                cPlayerState::Unknown08 = func_0011D3D8();
+        if (cmd->SpinCmd.RandomGrab) {
+            if (cPlayerState::Unknown08 == kIS_NoGrab) {
+                cPlayerState::Unknown08 = chooseBasicGrab();
             }
-            input->Spin.Unknown0 = cPlayerState::Unknown08;
+            cmd->SpinCmd.GrabID = cPlayerState::Unknown08;
         } else {
-            cPlayerState::Unknown08 = 0x1A;
+            cPlayerState::Unknown08 = kIS_NoGrab;
         }
-        input->Spin.Unknown11 = 0;
+        cmd->SpinCmd.RandomGrab = 0;
     }
 }
 #endif
@@ -600,8 +445,8 @@ static inline float clamp(float value, float low, float high)
 void cPlayer::updateSpeedScale()
 {
     float scale = 1.0f;
-    if (Unknown100 >= 0) {
-        tOpponentInfo& slot = Slots[Unknown100];
+    if (CheckID >= 0) {
+        tOpponentInfo& slot = Slots[CheckID];
         float amount = slot.XYDist * fCos(slot.Theta - PathHeading + EA::Math::kPi);
         if (amount < LoCheckOffset) {
             scale += (amount - LoCheckOffset) / LoCheckOffset;

@@ -1288,7 +1288,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                     SetTextureClamp(GM_CLAMP_EDGE, 1);
                 }
             } else {
-                texture = cAppMan::TheAppMan->EffectsLoader->Textures[36];
+                texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_ENVR];
                 SetTextureClamp(GM_CLAMP_REPEAT, 1);
                 SetSecondTextureMode(GM_SECOND_ALPHA_FIXED, 1);
                 tDrawState* state = mCurrentDrawState;
@@ -2029,7 +2029,7 @@ static inline int clipBox(const t4Vector& min, const t4Vector& max, const t4Matr
 {
     int vi1;
     int vi2;
-    vu0Micro320(min, max, matrix, vi1, vi2);
+    vu0ClipBox(min, max, matrix, vi1, vi2);
     int result = GM_CLIPCODE_OUTSIDE;
     if (vi2 == 0) {
         result = vi1 != 0 ? GM_CLIPCODE_CROSSING : GM_CLIPCODE_INSIDE;

@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order is retail's: its .rodata has the type names of these headers' classes, the last declared first.
+// The order of the headers sets the order of their type names in .rodata.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "util/menu.h"
@@ -25,16 +25,16 @@
 #include "math/eamath.h"
 #endif
 
-INCLUDE_ASM("ai/boarderground", func_00128470__8cBoarder);
+INCLUDE_ASM("ai/boarderground", leaveGround__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_00128470()
+void cBoarder::leaveGround()
 {
     setMotionState(MS_Air);
     if (ControlState == CS_Jump) {
         applyJumpPop(0.0f);
         leavePrewind();
     } else {
-        Unknown1C8 = Crouch.X;
+        LaunchAmount = Crouch.X;
         applyJumpPop(0.0f);
         setControlState(CS_NaturalAir);
     }
@@ -47,7 +47,7 @@ INCLUDE_ASM("ai/boarderground", applyJumpPop__8cBoarderf);
 void cBoarder::applyJumpPop(float minimum)
 {
     float strength = Entry->Stats[9] * 0.78700274f * 0.003921569f + 0.09851468f;
-    float held = Unknown1C8 - Crouch.X;
+    float held = LaunchAmount - Crouch.X;
     float pop = held < 0.0f ? 0.0f : held;
     float speed = ~Velocity;
     pop *= pop * strength;
@@ -86,16 +86,16 @@ void cBoarder::applyJumpPop(float minimum)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderground", func_00128A18__FRC8t4VectorT0);
+INCLUDE_ASM("ai/boarderground", getDownHill__FRC8t4VectorT0);
 #ifdef SKIP_ASM
-// The way up of a surface along direction; other when direction is vertical.
-t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other)
+// Descriptive name: the way down a slope with this normal; other where the ground is level.
+t4Vector getDownHill(const t4Vector& normal, const t4Vector& other)
 {
-    t4Vector side = direction % t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+    t4Vector side = normal % t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
     float length = ~side;
     if (length > 0.0001f) {
         side /= length;
-        return direction % side;
+        return normal % side;
     }
     return other;
 }
@@ -107,30 +107,30 @@ INCLUDE_ASM("ai/boarderground", updateGround__8cBoarder);
 bool cBoarder::updateGround()
 {
     tIntersectInfo info;
-    t4Vector start = Position + (Entry->Scale * Unknown244.X) * DigDir;
+    t4Vector start = Position + (Entry->Scale * LeanOffset.X) * DigDir;
     t4Vector above = start + -100.0f * GroundNormal;
     t4Vector below = start + 200.0f * GroundNormal;
     cWorldLine line(above, below, 0.5f, kIntPrecision_High);
-    if (terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) < 0.0f) {
+    if (terrainIntersect(&gCourseData, &line, &info, &GroundHint) < 0.0f) {
         GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
         SlipDir = !(Forward - (Forward * GroundNormal) * GroundNormal);
         DigDir = GroundNormal % SlipDir;
-        Unknown2B0 = Forward;
+        DownHill = Forward;
         HitType = kHITTYPE_NONE;
         return false;
     }
     if (SurfaceType != info.Stype) {
         SurfaceType = info.Stype;
-        Unknown29C = 0x80000001;
-    } else if (Unknown29C >= 0) {
-        Unknown29C = 0;
+        SurfaceChanged = 0x80000001;
+    } else if (SurfaceChanged >= 0) {
+        SurfaceChanged = 0;
     }
     GroundNormal = info.Inorm;
     SurfacePos = info.Ipos;
     SlipDir = !(Forward - (Forward * GroundNormal) * GroundNormal);
     DigDir = GroundNormal % SlipDir;
     SnowOffset = (start - info.Ipos) * GroundNormal;
-    Unknown2B0 = func_00128A18(GroundNormal, Forward);
+    DownHill = getDownHill(GroundNormal, Forward);
     HitType = static_cast<eHitType>(info.HitType);
     return true;
 }
@@ -175,26 +175,26 @@ void cBoarder::updateOrientationImplicit()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderground", func_00129500__8cBoarder);
+INCLUDE_ASM("ai/boarderground", updateLeanOffset__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_00129500()
+void cBoarder::updateLeanOffset()
 {
     float lean = Lean.X;
     if (MotionState == MS_Railslide) {
-        Unknown244.RateSlide(0.0f, 66.666664f);
+        LeanOffset.RateSlide(0.0f, 66.666664f);
     } else {
         float speed = ~Velocity * 0.69444442f;
         float target = lean * -60.0f;
         if (speed < 1.0f) {
             target *= speed;
         }
-        Unknown244.RateSlide(target, 66.666664f);
+        LeanOffset.RateSlide(target, 66.666664f);
     }
     DampGroundNormal = !(DampGroundNormal + GroundNormal * 0.5f);
 }
 #endif
 
-INCLUDE_ASM("ai/boarderground", func_00129628__8cBoarder);
+INCLUDE_ASM("ai/boarderground", updateSkeleton__8cBoarder);
 #ifdef SKIP_ASM
 // SSX 3's t4Matrix::setRotation.
 static inline void setRotation(t4Matrix& matrix, const t4Vector& axis, float angle)
@@ -300,9 +300,9 @@ static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
     matrix.Rows[2].Vector.Z = rotation.Matrix.M[2][2];
 }
 
-// Makes the rider's matrix from his rotation and place, places the board and the feet with it, and finds the four
-// corners of the board.
-void cBoarder::func_00129628()
+// Makes the rider's matrix from their rotation and place, poses the body and the board with it, and finds the four
+// corners of the board (SSX 3's cRider::updateSkeleton).
+void cBoarder::updateSkeleton()
 {
     setRotation(RiderMatrix, reinterpret_cast<const tquat&>(Rotation));
     if (Lean.X != 0.0f && MotionState != MS_Railslide) {
@@ -314,7 +314,7 @@ void cBoarder::func_00129628()
             rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
         }
     }
-    RiderMatrix.setOffset(Position + Unknown308 * DampGroundNormal + Entry->Scale * Unknown244.X * DigDir);
+    RiderMatrix.setOffset(Position + RideHeight * DampGroundNormal + Entry->Scale * LeanOffset.X * DigDir);
     if (SpinAngle != 0.0f || FlipAngle != 0.0f) {
         float height = Model.getSkeleton(Model.PartSkeletons[0])->getMiddle().Vector.Z;
         RiderMatrix.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
@@ -323,10 +323,10 @@ void cBoarder::func_00129628()
         RiderMatrix.translate(t4Vector(0.0f, 0.0f, -height, 1.0f));
     }
     t4Vector center(Model.getSkeleton(Model.PartSkeletons[0])->getMiddle(), 1.0f);
-    func_0012AE18(Unknown30C);
+    poseBoard(GroundAmount);
     if (Entry->WalksWithoutBoard) {
         t4Vector before = RiderMatrix * center;
-        rotate(RiderMatrix, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -Unknown168);
+        rotate(RiderMatrix, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -WalkTurn);
         t4Vector after = RiderMatrix * center;
         RiderMatrix.setOffset(RiderMatrix.getOffset() + before - after);
     }
@@ -343,7 +343,7 @@ void cBoarder::func_00129628()
             if (MotionState == MS_Ground || MotionState == MS_Railslide) {
                 float sine;
                 float cosine;
-                fSinCos(Unknown164 * (-0.00785398204f / Entry->Scale), &sine, &cosine);
+                fSinCos(ForwardDistance * (-0.00785398204f / Entry->Scale), &sine, &cosine);
                 t4Vector base = Position - RiderMatrix.getOffset();
                 base = RiderMatrix.getOffset() + base * Up * Up;
                 float width = Entry->Scale * 15.0f;
@@ -360,7 +360,7 @@ void cBoarder::func_00129628()
                 Model.poseBody(&RiderMatrix);
             }
             t4Matrix* bones = getMatrices(Model.Parts[0]);
-            rotate(bones[4], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown168);
+            rotate(bones[kRiderJoint_Head], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), WalkTurn);
             t4Matrix* board = getMatrices(Model.Parts[1]);
             board->setOffset(board->getOffset() - 15.0f * board->getYAxis() + 30.0f * board->getXAxis());
         } else {
@@ -370,8 +370,8 @@ void cBoarder::func_00129628()
             Model.poseBodyWithIK(&RiderMatrix, &first, &second);
             t4Matrix* bones = getMatrices(Model.Parts[0]);
             t4Matrix* board = getMatrices(Model.Parts[1]);
-            set3Matrix(bones[15], as3Matrix(*board) * Unknown3D0);
-            set3Matrix(bones[18], as3Matrix(*board) * Unknown3F4);
+            set3Matrix(bones[kRiderJoint_Foot0], as3Matrix(*board) * FootRotation0);
+            set3Matrix(bones[kRiderJoint_Foot1], as3Matrix(*board) * FootRotation1);
         }
     } else {
         Model.poseBody(&RiderMatrix);
@@ -403,18 +403,18 @@ void cBoarder::func_00129628()
     t4Vector tip = middle + front * Entry->Scale * BoardMatrix.getXAxis();
     t4Vector tail = middle - back * Entry->Scale * BoardMatrix.getXAxis();
     t4Vector side = half * Entry->Scale * board.getZAxis();
-    Unknown5760.Rows[0] = tip + side;
-    Unknown5760.Rows[1] = tip - side;
-    Unknown5760.Rows[2] = tail + side;
-    Unknown5760.Rows[3] = tail - side;
+    BoardCorners.Rows[0] = tip + side;
+    BoardCorners.Rows[1] = tip - side;
+    BoardCorners.Rows[2] = tail + side;
+    BoardCorners.Rows[3] = tail - side;
 }
 #endif
 
-INCLUDE_ASM("ai/boarderground", func_0012AE18__8cBoarderf);
+INCLUDE_ASM("ai/boarderground", poseBoard__8cBoarderf);
 #ifdef SKIP_ASM
-// Places the rider's bones, and turns the board to the snow (part of SSX 3's cRider::updateSkeleton).
+// Places the board under the rider and turns it to the ground (part of SSX 3's cRider::updateSkeleton).
 // 97.2%, see doc/problematic_functions.md
-void cBoarder::func_0012AE18(float)
+void cBoarder::poseBoard(float)
 {
     Model.poseBoard(&RiderMatrix);
     t4Matrix* board = getMatrices(Model.Parts[1]);
@@ -444,8 +444,8 @@ void cBoarder::func_0012AE18(float)
 
 INCLUDE_ASM("ai/boarderground", predictFlight__8cBoarderfR8t4VectorT2i);
 #ifdef SKIP_ASM
-// Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
-// step, as retail does.
+// Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as
+// its step, but the time still goes down by 0.2 s.
 void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine)
 {
     TerminalVelocity = 3347.22217f;
@@ -481,13 +481,13 @@ void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity,
 
 INCLUDE_ASM("ai/boarderground", checkLanding__8cBoarderRC8t4VectorRfT2);
 #ifdef SKIP_ASM
-// Descriptive name: whether a rail or a wall isn't what the rider touched.
+// Descriptive name: whether a rider can land on a surface.
 static inline bool isLandable(int surface)
 {
     return surface != 6 && surface != 10;
 }
 
-// Whether the rider lands on his feet; gives how far the board is off the snow's direction and off its way up.
+// Whether the rider lands on their feet; gives how far the board is off the snow's direction and off its way up.
 bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
 {
     cBoarderAnim* sequences = &RiderAnim;
@@ -523,9 +523,9 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderground", func_0012BEE0__8cBoarder);
+INCLUDE_ASM("ai/boarderground", endRailslide__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_0012BEE0()
+void cBoarder::endRailslide()
 {
     if (ControlState == CS_Railslide) {
         setControlState(CS_Void);
@@ -541,7 +541,7 @@ void cBoarder::func_0012BEE0()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderground", _GLOBAL_$I$func_00128470__8cBoarder);
+INCLUDE_ASM("ai/boarderground", _GLOBAL_$I$leaveGround__8cBoarder);
 
 // The compiler writes the last three: t4Vector's constructor, its scaling and t3Vector's.
 INCLUDE_ASM("ai/boarderground", func_0012C070__FP8t4Vectorffff);

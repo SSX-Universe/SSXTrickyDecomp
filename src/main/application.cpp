@@ -64,8 +64,8 @@ INCLUDE_ASM("main/application", openCourseArchive__12cApplicationi);
 #ifdef SKIP_ASM
 void cApplication::openCourseArchive(int index)
 {
-    char* path = Unknown64.getPath(index);
-    if (func_002FD260(path)) {
+    char* path = ModelNames.getPath(index);
+    if (libc__strlen(path)) {
         CourseArchive.open(path, 0x10);
     }
 }
@@ -78,9 +78,9 @@ void cApplication::loadEffects()
     EffectsLoader = new ("EffectsLoader", 0) cEffectsLoader;
     cPS2TexMan* texMan = static_cast<cPS2GraphicsMan*>(GraphicsMan)->mTexMan;
     cEffectsLoader* effects = cAppMan::TheAppMan->EffectsLoader;
-    texMan->MipTextureHigh8 = effects->Textures[30];
-    texMan->MipTexture8Bit = effects->Textures[31];
-    texMan->MipTexture32Bit = effects->Textures[32];
+    texMan->MipTextureHigh8 = effects->Textures[FXTEX_MIP1_8H];
+    texMan->MipTexture8Bit = effects->Textures[FXTEX_MIP1];
+    texMan->MipTexture32Bit = effects->Textures[FXTEX_MIP2];
 }
 #endif
 
@@ -222,7 +222,7 @@ void cApplication::InitOnce()
     }
     Game = 0;
     mb_default = memClass;
-    Unknown64.fill();
+    ModelNames.fill();
     sprintf(BuildDate, "ALPHA CDROM %s %s", "Oct  8 2001", "16:14:24");
 }
 #endif

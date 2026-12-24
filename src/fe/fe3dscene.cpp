@@ -903,7 +903,7 @@ void cFE3D::Init()
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleY = 1.4f;
     markLoadStep("FE Fonts");
     cAppMan::TheAppMan->LoadStep = 4;
-    WorldFile = new ("f3trkbig", 0x10) cUnknown23BB70;
+    WorldFile = new ("f3trkbig", 0x10) cBigFile;
     WorldFile->open("data/models/ssxfe.big", 0x10);
     loadCourse(&gCourseData, -1);
     WorldFile->close();

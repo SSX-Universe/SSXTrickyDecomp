@@ -1925,7 +1925,7 @@ void cPauseMenuOverlay::drawMainPage()
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         char name[0x100];
         gGenTrickName(name, &getTrickDef(rider, TrickBookPage)->Name);
-        if (static_cast<unsigned int>(func_002FD260(name)) < 50) {
+        if (static_cast<unsigned int>(libc__strlen(name)) < 50) {
             MenuFont->textCentred(0.8f, 320.0f, 273.0f, name);
         } else {
             MenuFont->textCentred(0.8f * 0.87f, 320.0f, 275.0f, name);
@@ -2353,7 +2353,7 @@ INCLUDE_ASM("ui/overlayman", onShow__17cCountdownOverlayi);
 void cCountdownOverlay::onShow(int arg)
 {
     GoFrames = 90;
-    float time = cAppMan::TheAppMan->Game->AI->Unknown08 * (1.0f / 60.0f);
+    float time = cAppMan::TheAppMan->Game->AI->EventTimer * (1.0f / 60.0f);
     int count = -static_cast<int>(time);
     Number = count + 1;
     Progress = 1.0f - time - count;
@@ -2369,7 +2369,7 @@ void cCountdownOverlay::updateOverlay()
     }
     cAI* ai = cAppMan::TheAppMan->Game->AI;
     if (ai->CurrentAIState == AIS_Countdown) {
-        float time = ai->Unknown08 * (1.0f / 60.0f);
+        float time = ai->EventTimer * (1.0f / 60.0f);
         int count = -static_cast<int>(time);
         Number = count + 1;
         Progress = 1.0f - time - count;
@@ -3573,7 +3573,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__19cRaceResultsOverlay);
 void cRaceResultsOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading) {
         NumEntries = 0;
     } else {
         NumEntries = NumUsableEntries;
@@ -3662,10 +3662,10 @@ void cRaceResultsOverlay::updateOverlay()
                 }
                 break;
             case RESULTS_REPLAY:
-                cAppMan::TheAppMan->Game->AI->func_00113BE0();
+                cAppMan::TheAppMan->Game->AI->endWatchReplay();
                 break;
             case RESULTS_RESTART:
-                cAppMan::TheAppMan->Game->AI->func_00113BC0();
+                cAppMan::TheAppMan->Game->AI->endRestartSameRace();
                 break;
             case RESULTS_RESTART_NOW:
                 cAppMan::TheAppMan->Game->AI->endRestart();
@@ -4170,7 +4170,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cNextRaceOverlay);
 void cNextRaceOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         NumEntries = 1;
     }
 }
@@ -4459,7 +4459,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cUnlockedOverlay);
 void cUnlockedOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         NumEntries = 1;
     }
     int buttons = getPressed(-1);
@@ -4584,7 +4584,7 @@ void cHiScoreRecordOverlay::renderBack()
         gShapeRenderer.scaleAlpha(0.3f);
         gShapeRenderer.drawRect(213.0f, 287.0f, 200.0f, 25.0f);
     } else {
-        int length = func_002FD260(Name);
+        int length = libc__strlen(Name);
         Name[length] = '.';
         Name[length + 1] = 0;
         MenuFont->textExtent(Name, 0, 0.85f);
@@ -4681,7 +4681,7 @@ void cHiScoreRecordOverlay::renderFront()
         gShapeRenderer.scaleAlpha(TextAlpha);
         MenuFont->textShadowed(0.85f, gResultsColumnPositions[1], NameY, Name);
     }
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         gShapeRenderer.scaleAlpha(TextAlpha);
         const unsigned short* prompt = appText(kHSButtonSelect);
@@ -4856,7 +4856,7 @@ bool cHiScoreRecordOverlay::showNextRecord()
     }
     CursorRow = NAME_ENTRY_ROWS - 1;
     CursorColumn = NAME_ENTRY_COLUMNS - 1;
-    NameLength = func_002FD260(Name);
+    NameLength = libc__strlen(Name);
     NextRecord++;
     return true;
 }
@@ -5702,7 +5702,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
     for (int i = 0; i < NumVenues; i++) {
         const tVenueRecord* record = &gVenueRecords[Venues[i]];
         widenText(LineTexts[i], record->Name);
-        float length = static_cast<unsigned int>(func_002FD260(record->Name));
+        float length = static_cast<unsigned int>(libc__strlen(record->Name));
         if (width < length) {
             width = length;
         }
@@ -6148,7 +6148,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cHelpRaceOverlay);
 void cHelpRaceOverlay::updateOverlay()
 {
     cResultsOverlay::updateOverlay();
-    if (cAppMan::TheAppMan->Game->AI->Unknown4F8 == 0) {
+    if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
         NumEntries = 1;
     }
 }

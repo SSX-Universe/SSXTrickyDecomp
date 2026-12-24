@@ -33,10 +33,6 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "world/coursedata.h"
 #endif
 
-union tComputerInput {
-    unsigned int Word;
-};
-
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM
 cBoarder::cBoarder()
@@ -46,9 +42,9 @@ cBoarder::cBoarder()
     Position = position;
     Velocity = velocity;
     AirPredictor.setRider(this);
-    Unknown1C8 = 0.0f;
-    Unknown470.setBones(DefaultBones);
-    Unknown448 = 1.0f;
+    LaunchAmount = 0.0f;
+    SphereTree.setBones(DefaultBones);
+    Opacity = 1.0f;
     ViewIndex = -1;
     mWipeoutSlideHandle = -1;
     Unknown3C = 0;
@@ -62,13 +58,13 @@ INCLUDE_ASM("ai/boarder", _$_8cBoarder);
 #ifdef SKIP_ASM
 cBoarder::~cBoarder()
 {
-    func_00116A18(1);
+    dropModel(1);
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00116A18__8cBoarderi);
+INCLUDE_ASM("ai/boarder", dropModel__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::func_00116A18(int flag)
+void cBoarder::dropModel(int flag)
 {
     Model.reset();
     if (flag) {
@@ -88,14 +84,14 @@ void cBoarder::setEntry(int count, tRosterEntry* entry)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00116A88__8cBoarderi);
+INCLUDE_ASM("ai/boarder", createModelBanks__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::func_00116A88(int flag)
+void cBoarder::createModelBanks(int flag)
 {
     if (flag) {
-        Model.createBanks(0x50910, 0x1388);
+        Model.createBanks(330000, 5000);
     } else {
-        Model.createBanks(0x927C0, 0x4E20);
+        Model.createBanks(600000, 20000);
     }
 }
 #endif
@@ -103,30 +99,30 @@ void cBoarder::func_00116A88(int flag)
 INCLUDE_ASM("ai/boarder", initAlways__8cBoarder);
 #ifdef SKIP_ASM
 // 96.5%, see doc/problematic_functions.md
-// Puts the rider at the start of his path and resets him.
+// Puts the rider at the start of their path and resets them.
 void cBoarder::initAlways()
 {
     LastImpactNormal = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-    Unknown448 = 1.0f;
+    Opacity = 1.0f;
     LoCheckOffset = 0.0f;
     HiCheckOffset = 0.0f;
     NormalDivergence = 0.0f;
     AirBounceyFactor = 0.0f;
-    Unknown304 = 0;
+    IsResetFree = 0;
     LeanAngle = 0;
-    Unknown29C = 0;
+    SurfaceChanged = 0;
     PrevEventMask = 0;
     EventMask = 0;
-    Unknown284.set(1.0f);
+    RailBoardTolScale.set(1.0f);
     scheduleGoodReaction(0, 0.0f);
     scheduleBadReaction(0);
     RiderAnim.reset();
     for (int i = 0; i < 50; i++) {
         DefaultBones[i] = t4Matrix::Identity;
     }
-    Unknown470.setBones(Model.Parts[0] ? Model.Parts[0]->Matrices : 0);
-    Unknown470.init(Entry->Scale);
-    Unknown430.clear();
+    SphereTree.setBones(Model.Parts[0] ? Model.Parts[0]->Matrices : 0);
+    SphereTree.init(Entry->Scale);
+    GroundHint.Clear();
     MotionState = MS_None;
     ControlState = CS_None;
 
@@ -135,28 +131,28 @@ void cBoarder::initAlways()
     t4Vector position = t4Vector(AIPath->Start, 1.0f) + getStartGateHorizOffset() * direction;
     putAt(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
     if (Model.isLoaded()) {
-        func_00129628();
+        updateSkeleton();
     }
     setMotionState(MS_Static);
     setControlState(CS_Void);
-    Unknown1E4 = 0x1A;
-    Unknown1E8 = 0;
-    Unknown1EC = 0;
+    CurGrab = kIS_NoGrab;
+    TweakState = kTweak_None;
+    GrabHoldTicks = 0;
     SnowDensity = cAppMan::TheAppMan->Game->SnowDensity;
     for (int i = 0; i < 6; i++) {
         Slots[i].CollideTick = 0;
         Slots[i].PunchTick = 0;
         Slots[i].XYDist = 1e10f;
         Slots[i].Theta = 0.0f;
-        Slots[i].Unknown14 = Slots[i].Unknown10 = Entry->Opinions[i].Anger;
-        Slots[i].Unknown11 = Entry->Opinions[i].MaxAnger;
+        Slots[i].StartAnger = Slots[i].Anger = Entry->Opinions[i].Anger;
+        Slots[i].MaxAnger = Entry->Opinions[i].MaxAnger;
         Slots[i].AngerLimit = Entry->Opinions[i].AngerLimit;
         Slots[i].Relation = Entry->Opinions[i].Relation;
         Slots[i].Annoyance = 0;
         Slots[i].NumBumps = 0;
         Slots[i].NumHardBumps = 0;
         Slots[i].NumKnockdowns = 0;
-        Slots[i].Unknown1C = 0;
+        Slots[i].AttackPoints = 0;
     }
 
     const tSurfData* part = &cAppMan::TheAppMan->Game->SnowCache->SurfData[1];
@@ -174,18 +170,18 @@ void cBoarder::initAlways()
     RaceRanking = 0;
     TimeWarp = 1.0f;
     BoostWarp = 0.0f;
-    Unknown100 = -1;
-    Unknown450 = t3Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z);
+    CheckID = -1;
+    StartPos = t3Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z);
     SpeedBoostSec = 0.0f;
-    Unknown138 = 0.0f;
-    Unknown13C = 0;
-    Unknown308 = 0.0f;
-    Unknown30C = 0.0f;
-    Unknown164 = 0.0f;
-    Unknown168 = 0.0f;
+    TrickBoostSec = 0.0f;
+    HasTrickBoost = 0;
+    RideHeight = 0.0f;
+    GroundAmount = 0.0f;
+    ForwardDistance = 0.0f;
+    WalkTurn = 0.0f;
     DistanceLeft = MinDistanceLeft = TrackPath->BaseDistanceLeft;
     PathPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Unknown37C = 0.0f;
+    LapDistanceLeft = 0.0f;
     IntersectPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     FinishTime = -1;
     if (roster->Course == kVenueTokyoMegaplex) {
@@ -193,7 +189,7 @@ void cBoarder::initAlways()
             cEventPath* path = &gPaths.TrackPaths[i];
             tPathEventNode* event = path->findEvent(PE_Lap);
             if (event) {
-                Unknown37C = path->BaseDistanceLeft - event->ParamStart;
+                LapDistanceLeft = path->BaseDistanceLeft - event->ParamStart;
                 break;
             }
         }
@@ -206,10 +202,10 @@ void cBoarder::initAlways()
     if (roster->Course == kVenueTokyoMegaplex) {
         TotalPathDistance += gPaths.getMainPath()->BaseDistanceLeft * 3.0f;
     }
-    Unknown20 = 0;
+    NumCheckpoints = 0;
     BoostPowerBar = Entry->StartBoost;
     UberStateSec = 0.0f;
-    Unknown28 = BXrand() & 3;
+    NextUberTrick = BXrand() & 3;
     AirPredictor.reset();
     RiderMetrix.evReset();
     RiderMetrix.reset();
@@ -229,7 +225,7 @@ float cBoarder::getDistanceLeft()
     if (step <= 0.0f) {
         step = 1.0f;
     }
-    if (DistanceLeft < Unknown37C) {
+    if (DistanceLeft < LapDistanceLeft) {
         return LapsLeft * step + DistanceLeft;
     }
     return (LapsLeft - 1) * step + DistanceLeft;
@@ -279,18 +275,18 @@ void cBoarder::update()
         return;
     }
     if (!cAppMan::TheAppMan->Game->isPaused()) {
-        Unknown164 += Velocity * Forward * (TimeWarp / 60.0f);
-        Unknown1F0.update();
+        ForwardDistance += Velocity * Forward * (TimeWarp / 60.0f);
+        AirCycle.update();
         Brake.update();
         Crouch.update();
         Lean.update();
         AnimLean.update();
         PrewindSpin.update();
         PrewindFlip.update();
-        Unknown244.update();
-        Unknown250.update();
-        Unknown25C.update();
-        Unknown284.update();
+        LeanOffset.update();
+        BoostPulse.update();
+        BoostPulseHold.update();
+        RailBoardTolScale.update();
         AirAdjRotFB = rateslide(AirAdjRotFB, AirAdjTargetFB, 1.0f / 12.0f);
         AirAdjRotLR = rateslide(AirAdjRotLR, AirAdjTargetLR, 1.0f / 12.0f);
 
@@ -299,29 +295,29 @@ void cBoarder::update()
         if (MotionState == MS_Ground) {
             target = surface->RideHeight;
         }
-        Unknown308 = rateslide(Unknown308, target, 100.0f / 60.0f);
+        RideHeight = rateslide(RideHeight, target, 100.0f / 60.0f);
         float angle = 0.0f;
         if (BoardKind != kBoard_Alpine && MotionState != MS_Static) {
             angle = EA::Math::fATan2(getZAxis(BoardMatrix) * Side, getZAxis(BoardMatrix) * Forward);
         }
-        Unknown168 = rateslide(Unknown168, angle, 0.05235988f);
+        WalkTurn = rateslide(WalkTurn, angle, 0.05235988f);
         PowderDepth1G = rateslide(PowderDepth1G, surface->PowderDepth1G, 100.0f / 60.0f);
         PowderDepth3G = rateslide(PowderDepth3G, surface->PowderDepth3G, 100.0f / 60.0f);
         target = 0.0f;
         if (MotionState == MS_Ground) {
             target = 1.0f;
         }
-        Unknown30C = rateslide(Unknown30C, target, 0.1f / 60.0f);
+        GroundAmount = rateslide(GroundAmount, target, 0.1f / 60.0f);
 
         SpeedBoostSec -= 1.0f / 60.0f;
         if (SpeedBoostSec <= 0.0f) {
             SpeedBoostSec = 0.0f;
         }
-        Unknown138 -= 1.0f / 60.0f;
-        if (Unknown138 <= 0.0f) {
-            Unknown138 = 0.0f;
+        TrickBoostSec -= 1.0f / 60.0f;
+        if (TrickBoostSec <= 0.0f) {
+            TrickBoostSec = 0.0f;
         }
-        Unknown5AE0->resolveMotion();
+        Handler->resolveMotion();
 
         float speed = ~Velocity;
         float allowed = speed;
@@ -357,30 +353,30 @@ void cBoarder::update()
             updateTrackPath();
             updateAIPath();
         }
-        float time = cAppMan::TheAppMan->Game->SnowDensity;
+        float density = cAppMan::TheAppMan->Game->SnowDensity;
         if (EventMask & (1 << PE_Tunnel)) {
-            time = 0.0f;
+            density = 0.0f;
         }
-        SnowDensity = rateslide(SnowDensity, time, 1.0f / 120.0f);
+        SnowDensity = rateslide(SnowDensity, density, 1.0f / 120.0f);
 
-        tComputerInput input;
-        getControlCmd(&input);
-        Unknown5AE0->updateControl(reinterpret_cast<const tControlCmd&>(input));
+        tControlCmd cmd;
+        getControlCmd(&cmd);
+        Handler->updateControl(cmd);
         LastImpactNormal *= 0.98f;
         NormalDivergence *= 0.95603746f;
         if (NormalDivergence > 4.492007f) {
-            Unknown304 = 1;
+            IsResetFree = 1;
             resetToPath(101.46069f);
             NormalDivergence = 0.0f;
         }
         AirBounceyFactor *= 0.9782825f;
         if (AirBounceyFactor > 12.002146f) {
-            Unknown304 = 1;
+            IsResetFree = 1;
             resetToPath(101.46069f);
             AirBounceyFactor = 0.0f;
         }
         if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->BBoxMin[2] - 10000.0f) {
-            Unknown304 = 1;
+            IsResetFree = 1;
             resetToPath(101.46069f);
         }
         RiderMetrix.update();
@@ -392,9 +388,9 @@ void cBoarder::update()
             checkOpponentCollisions();
         }
         updateAnger();
-        func_00129500();
+        updateLeanOffset();
     }
-    Unknown5AE0->cBoarderRender::update();
+    Handler->cBoarderRender::update();
 }
 #endif
 
@@ -403,9 +399,9 @@ INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame
 void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *this;
-    state.StateSize = 0x450;
+    state.StateSize = kStateSize;
     state.StateMarker = 0xDEADBEF8;
-    data->write(reinterpret_cast<const char*>(&state), 0x450);
+    data->write(reinterpret_cast<const char*>(&state), kStateSize);
     int version[2];
     version[0] = 1;
     data->write(reinterpret_cast<const char*>(version), 8);
@@ -439,14 +435,14 @@ INCLUDE_ASM("ai/boarder", readFromReplayFrame__15cBoarderHandlerP14cBxReplayFram
 void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *this;
-    data->read(reinterpret_cast<char*>(&state), 0x450);
+    data->read(reinterpret_cast<char*>(&state), kStateSize);
     int version[2];
     data->read(reinterpret_cast<char*>(version), 8);
     RiderAnim.readFromReplayFrame(data);
     AirPredictor.readFromReplayFrame(data);
     RiderMetrix.readFromReplayFrame(data);
-    tGridCell& cell = Unknown430;
-    cell.Unknown00 = getGroupPatch(&gCourseData.Resolver.RefMan, cell.Unknown10, cell.Unknown12, cell.Unknown14);
+    tIntHint& hint = GroundHint;
+    hint.mPatch = getGroupPatch(&gCourseData.Resolver.RefMan, hint.GroupIndex, hint.INodeIndex, hint.PatchIndex);
     cAirMotion::readFromReplayFrame(data);
     cGroundMotion::readFromReplayFrame(data);
     cRailSlideMotion::readFromReplayFrame(data);
@@ -564,7 +560,7 @@ void cBoarder::updateTrackPath()
 
 INCLUDE_ASM("ai/boarder", checkTrackPathSwitch__8cBoarderi);
 #ifdef SKIP_ASM
-// Picks the event path that fits where the rider is and where he is heading. With leave set, he must change paths.
+// Picks the event path that fits where the rider is and heads for. With leave set, they must change paths.
 void cBoarder::checkTrackPathSwitch(int leave)
 {
     t4Vector position = getAhead(800.0f);
@@ -596,8 +592,8 @@ void cBoarder::checkTrackPathSwitch(int leave)
 
 INCLUDE_ASM("ai/boarder", checkAIPathSwitch__8cBoarderi);
 #ifdef SKIP_ASM
-// Picks the AI path that fits where the rider is and where he is heading. With leave set, he must change paths. A computer
-// rider also looks at the paths' attributes: he wants 0, 50 or 100, by the race and how he is doing.
+// Picks the AI path that fits where the rider is and heads for. With leave set, they must change paths. A computer rider also
+// looks at the paths' attributes and wants 0, 50 or 100, by the race and how it goes.
 void cBoarder::checkAIPathSwitch(int leave)
 {
     t4Vector position = getAhead(800.0f);
@@ -670,10 +666,10 @@ void cBoarder::checkAIPathSwitch(int leave)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00118C08__8cBoarderf);
+INCLUDE_ASM("ai/boarder", chooseResetPath__8cBoarderf);
 #ifdef SKIP_ASM
 // Follows the AI path to a distance ahead of the rider, changing to another one when that fits better.
-void cBoarder::func_00118C08(float ahead)
+void cBoarder::chooseResetPath(float ahead)
 {
     cAIPath* paths[6];
     t4Vector nearest;
@@ -719,8 +715,8 @@ void cBoarder::func_00118C08(float ahead)
 INCLUDE_ASM("ai/boarder", resetToPath__8cBoarderf);
 #ifdef SKIP_ASM
 // 99.28%, see doc/problematic_functions.md
-// Puts the rider back on his path, near the others when he is far behind.
-void cBoarder::resetToPath(float time)
+// Puts the rider back on their path, near the others when far behind.
+void cBoarder::resetToPath(float height)
 {
     if (FinishTime >= 0 || !isResetPermitted(AIPath, PathParam)) {
         return;
@@ -735,7 +731,7 @@ void cBoarder::resetToPath(float time)
             for (int i = 0; i < roster->Count; i++) {
                 sum += cAppMan::TheAppMan->Game->getRider(i)->DistanceLeft;
             }
-            startReset(sum / (roster->Count - 1), time);
+            startReset(sum / (roster->Count - 1), height);
             return;
         }
     } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != kVenueTokyoMegaplex &&
@@ -744,8 +740,7 @@ void cBoarder::resetToPath(float time)
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
         for (int i = 0; i < roster->getCount(); i++) {
-            // Retail looks the rider up twice: it keeps the first result for the speed and tests the place of the second.
-            // With other in the condition this gives 45.6%, with other inside the if 91.3%.
+            // The rider is looked up twice; the match needs it.
             cBoarder* other = cAppMan::TheAppMan->getGame()->getRider(i);
             if (cAppMan::TheAppMan->getGame()->getRider(i)->getPlace() == place) {
                 speed = ~other->getVelocity();
@@ -755,16 +750,16 @@ void cBoarder::resetToPath(float time)
         if (Entry->SlotId < 0) {
             speed = 0.0f;
         }
-        Unknown5AE0->cResetWaitControlState::Unknown0C = time;
-        Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = speed * 0.8003195f;
+        Handler->ResetHeight = height;
+        Handler->cResetWaitControlState::Unknown14 = -1;
+        Handler->ResetAhead = speed * 0.8003195f;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
         return;
     }
-    Unknown5AE0->cResetWaitControlState::Unknown0C = time;
-    Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
-    Unknown5AE0->cResetWaitControlState::Unknown10 = 0.0f;
+    Handler->ResetHeight = height;
+    Handler->cResetWaitControlState::Unknown14 = -1;
+    Handler->ResetAhead = 0.0f;
     setMotionState(MS_Static);
     setControlState(CS_ResetWait);
 }
@@ -781,17 +776,17 @@ void* func_00119218(void* object)
 
 INCLUDE_ASM("ai/boarder", putAtPath__8cBoarderfi);
 #ifdef SKIP_ASM
-// Descriptive name: another rider near the place this one is put at, and the plane along his way. Size 0x30.
+// Descriptive name: another rider near the place this one is put at, and the plane along that rider's way.
 struct tNearRider {
     /* 0x00 */ cBoarder* Rider;
-    /* 0x10 */ t4Vector Side; // to the side of his way, in the ground plane
+    /* 0x10 */ t4Vector Side; // to the side of the way, in the ground plane
     /* 0x20 */ float Distance;
-    /* 0x24 */ int IsPassed; // whether the place was moved away from him already
-    /* 0x28 */ float Gap; // how far the place is from his way, to one side or the other
+    /* 0x24 */ int IsPassed; // whether the place was moved away from that rider already
+    /* 0x28 */ float Gap; // how far the place is from the way, to one side or the other
     /* 0x2C */ int Direction; // to which side the place was moved
 };
 
-// Puts the rider at his place on the AI path, height above the ground and in the path's direction. With avoid, beside the
+// Puts the rider in place on the AI path, height above the ground and in the path's direction. With avoid, beside the
 // riders within 1,000 units: 200 to the side of each one's way.
 void cBoarder::putAtPath(float height, int avoid)
 {
@@ -801,7 +796,6 @@ void cBoarder::putAtPath(float height, int avoid)
     if (avoid) {
         tNearRider riders[6];
         int count = 0;
-        // Set before the loop: retail keeps the roster's address in a register of its own.
         tRaceRoster* roster = gGameData.getRoster();
         for (int i = 0; i < roster->Count; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
@@ -911,7 +905,7 @@ void cBoarder::putAtPath(float height, int avoid)
     direction.Vector.X *= 833.33331f;
     direction.Vector.Y *= 833.33331f;
     direction.Vector.Z = 0.0f;
-    if (!func_0011F430()) {
+    if (!hasAllUberTricks()) {
         UberStateSec = 0.0f;
     }
     putAt(PathPos, direction, 0, heading, height);
@@ -923,15 +917,15 @@ void cBoarder::putAtPath(float height, int avoid)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderff);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float first, float second)
+void cBoarder::startReset(float ahead, float height)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
-        if (first < 0.0f) {
-            first = 0.0f;
+        if (ahead < 0.0f) {
+            ahead = 0.0f;
         }
-        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
-        Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
+        Handler->ResetHeight = height;
+        Handler->ResetAhead = ahead;
+        Handler->cResetWaitControlState::Unknown14 = -1;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
     }
@@ -940,12 +934,12 @@ void cBoarder::startReset(float first, float second)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderffi);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float first, float second, int third)
+void cBoarder::startReset(float ahead, float height, int third)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
-        Unknown5AE0->cResetWaitControlState::Unknown14 = third;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
-        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
+        Handler->cResetWaitControlState::Unknown14 = third;
+        Handler->ResetAhead = ahead;
+        Handler->ResetHeight = height;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
     }
@@ -1006,7 +1000,7 @@ void cBoarder::putNearRider(float first, float second, int index)
 
 INCLUDE_ASM("ai/boarder", putAtStart__8cBoarderRC8t4Matrix);
 #ifdef SKIP_ASM
-// Puts the rider at his place by a start position: 300 units to the side of it, ahead of it or both.
+// Puts the rider in place by a start position: 300 units to the side of it, ahead of it or both.
 void cBoarder::putAtStart(const t4Matrix& start)
 {
     t4Vector position;
@@ -1148,7 +1142,7 @@ INCLUDE_ASM("ai/boarder", rumbleOnHit__8cBoarderRC8t4VectorT1T1);
 #ifdef SKIP_ASM
 void cBoarder::rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
-    Unknown5AE0->addTrail(position, a, b);
+    Handler->addTrail(position, a, b);
 }
 #endif
 
@@ -1163,7 +1157,7 @@ INCLUDE_ASM("ai/boarder", resetEffects__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::resetEffects()
 {
-    resetHandlerEffects(Unknown5AE0);
+    resetHandlerEffects(Handler);
 }
 #endif
 
@@ -1192,8 +1186,7 @@ void cBoarder::waitAtGate(int flag)
 
 INCLUDE_ASM("ai/boarder", putAtGate__8cBoarderi);
 #ifdef SKIP_ASM
-// Descriptive name: turns the rider's sequences to an angle. Inlined in retail: written in place, putAtGate drops to
-// 99.8%, because the two stores no longer go through the saved address of the sequences.
+// Descriptive name: turns the rider's sequences to an angle. A function because the match needs it.
 static inline void setDirection(cBoarderAnim* sequences, bool fakie, float angle)
 {
     sequences->HeadingOffset = minradian(angle);
@@ -1219,8 +1212,8 @@ void cBoarder::putAtGate(int countdown)
     t4Matrix* base = getMatrices(Model.Parts[1]);
     t3Matrix rotation = as3Matrix(base[0]);
     rotation.transpose();
-    Unknown3D0 = rotation * as3Matrix(bones[15]);
-    Unknown3F4 = rotation * as3Matrix(bones[18]);
+    FootRotation0 = rotation * as3Matrix(bones[kRiderJoint_Foot0]);
+    FootRotation1 = rotation * as3Matrix(bones[kRiderJoint_Foot1]);
     RiderAnim.reset();
     IsRidingFakie = Entry->IsGoofy;
     setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? EA::Math::kPi : 0.0f);
@@ -1274,7 +1267,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
         float previous = UberStateSec;
         UberStateSec = 20.0f;
         if (previous <= 0.0f) {
-            Unknown28 = (Unknown28 + 1) % 4;
+            NextUberTrick = (NextUberTrick + 1) % 4;
         }
         gpBXAudio->MaxPowerEvent(this);
         if (previous <= 0.0f) {
@@ -1296,7 +1289,7 @@ void cBoarder::updateBoost()
             UberStateSec = 0.0f;
         }
     }
-    if (func_0011F430()) {
+    if (hasAllUberTricks()) {
         BoostPowerBar = 1.0f;
         UberStateSec = 1.0f;
     } else if (FinishTime < 0 && BoostPowerBar != 0.0f) {
@@ -1312,9 +1305,9 @@ INCLUDE_ASM("ai/boarder", __15cBoarderHandleris);
 #ifdef SKIP_ASM
 cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, ATYPE_BOARDER)
 {
-    Unknown5AE0 = this;
+    Handler = this;
     BroadPhaseBox.setOwner(this);
-    BroadPhaseBox.setBox(Unknown6E0);
+    BroadPhaseBox.setBox(BoxCorners);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&BroadPhaseBox);
 }
 #endif
@@ -1660,11 +1653,11 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Lean.clear();
     PrewindSpin.clear();
     PrewindFlip.clear();
-    Unknown244.clear();
-    Unknown1F0.clear();
+    LeanOffset.clear();
+    AirCycle.clear();
     GateRock.clear();
-    Unknown250.clear();
-    Unknown25C.clear();
+    BoostPulse.clear();
+    BoostPulseHold.clear();
     RailslideMode = kRSM_None;
     AnimLean.clear();
     GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
@@ -1683,7 +1676,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         below.Vector.Z -= height + 200.0f;
         tIntersectInfo info;
         cWorldLine line(below, above, 0.0f, kIntPrecision_High);
-        if (terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) > 0.0f) {
+        if (terrainIntersect(&gCourseData, &line, &info, &GroundHint) > 0.0f) {
             Position = info.Ipos;
             GroundNormal = info.Inorm;
             t4Vector axis = GroundNormal % Up;
@@ -1693,7 +1686,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
                 if (sine > 0.99999f) {
                     sine = 0.99999f;
                 }
-                // How far the ground leans. Written in place, the call falls to 99.3%.
+                // How far the ground leans; named, as the match needs it.
                 float angle = -EA::Math::fASin(sine);
                 rotateOrientation(axis, angle);
             }
@@ -1717,25 +1710,25 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         setControlState(CS_NaturalAir);
         RiderAnim.play(kAID_J_AIRT2S, 0, PLAY_FROM_START);
         AirPredictor.startLaunchIntoAir();
-        Unknown1E8 = 3;
+        TweakState = kTweak_Dropped;
     } else {
         updateGround();
         setMotionState(MS_Ground);
         setControlState(CS_Cruise);
     }
     updateCollideInfo();
-    if (Unknown304) {
+    if (IsResetFree) {
         RiderMetrix.evReset();
-        Unknown304 = 0;
+        IsResetFree = 0;
     } else {
         flagEventBoostPowerUp(RiderMetrix.evReset());
     }
-    Unknown5AE0->cBoarderRender::Unknown020.clear();
-    Unknown5AE0->cPrewindControl::setUnknown08(0);
-    Unknown5AE0->cBoarderRender::Unknown200.clear();
+    Handler->cBoarderRender::HandStreamer.clear();
+    Handler->setAborted(false);
+    Handler->cBoarderRender::BoardStreamer.clear();
     endHighlight();
     if (flag && Model.Loaded) {
-        func_00129628();
+        updateSkeleton();
     }
 }
 #endif
@@ -1768,8 +1761,8 @@ void cBoarder::setupBoostWarp(bool first, bool second)
             if (second) {
                 limit = BoostPowerBar > 0.66599226f ? 0.7499248f
                     : (BoostPowerBar > 0.33362994f ? 0.55031186f : 0.6500709f);
-                Unknown250.RateSlide(limit, 2.1442268f);
-                Unknown25C.set(1.0f);
+                BoostPulse.RateSlide(limit, 2.1442268f);
+                BoostPulseHold.set(1.0f);
             }
         }
         if (BoostPowerBar > 0.66599226f) {
@@ -1782,14 +1775,14 @@ void cBoarder::setupBoostWarp(bool first, bool second)
             BoostWarp = 0.2500284f;
             limit = 0.6500709f;
         }
-        if (!func_0011F430()) {
+        if (!hasAllUberTricks()) {
             BoostPowerBar -= 0.0007501507f;
         }
-        if (limit <= Unknown250.X) {
-            if (Unknown25C.X == 1.0f) {
-                Unknown25C.TimeSlide(0.0f, 0.06430332f);
-            } else if (Unknown25C.X <= 0.0f) {
-                Unknown250.RateSlide(0.0f, 1.5258708f);
+        if (limit <= BoostPulse.X) {
+            if (BoostPulseHold.X == 1.0f) {
+                BoostPulseHold.TimeSlide(0.0f, 0.06430332f);
+            } else if (BoostPulseHold.X <= 0.0f) {
+                BoostPulse.RateSlide(0.0f, 1.5258708f);
             }
         }
     } else {
@@ -1803,7 +1796,7 @@ void cBoarder::setupBoostWarp(bool first, bool second)
             }
         }
         BoostWarp = 0.0f;
-        Unknown250.RateSlide(0.0f, 1.5258708f);
+        BoostPulse.RateSlide(0.0f, 1.5258708f);
     }
 }
 #endif
@@ -1817,9 +1810,9 @@ int cBoarder::chooseRandomGrab()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D3D8__8cBoarder);
+INCLUDE_ASM("ai/boarder", chooseBasicGrab__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011D3D8()
+int cBoarder::chooseBasicGrab()
 {
     int (*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
     return row[_AIrand() & 3][0];
@@ -1919,12 +1912,12 @@ void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
 {
     cRiderMetrix* tricks = &RiderMetrix;
     float value = tricks->getCurTrickPower();
-    if (value > 0.0f && UberStateSec > 0.0f && !func_0011F430()) {
+    if (value > 0.0f && UberStateSec > 0.0f && !hasAllUberTricks()) {
         BoostPowerBar = BoostPowerBar < 0.66599226f ? BoostPowerBar : 0.66599226f;
         UberStateSec = 0.0f;
     }
     gpBXAudio->Wipeout(this, value);
-    Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
+    Handler->Hit = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
     beginHighlight(kHighlight_Wipeout);
@@ -1939,19 +1932,19 @@ int cBoarder::hasFinishedWaiting()
 {
     int result = 0;
     if (FinishTime >= 0 && ControlState == CS_FinishLine) {
-        result = Unknown5AE0->isFinishWaitOver() != 0;
+        result = Handler->isFinishWaitOver() != 0;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D9E0__8cBoarder);
+INCLUDE_ASM("ai/boarder", hasReacted__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011D9E0()
+int cBoarder::hasReacted()
 {
     int result = 0;
     if (FinishTime >= 0) {
-        if (ControlState == CS_Void || (ControlState == CS_FinishLine && Unknown5AE0->isReactionDone())) {
+        if (ControlState == CS_Void || (ControlState == CS_FinishLine && Handler->isReactionDone())) {
             result = 1;
         }
     }
@@ -1964,7 +1957,7 @@ INCLUDE_ASM("ai/boarder", doFinishEvent__8cBoarder);
 void cBoarder::doFinishEvent()
 {
     if (FinishTime < 0) {
-        FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
+        FinishTime = cAppMan::TheAppMan->Game->AI->EventTimer * 100.0f;
         if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
             FinishTime == 0) {
             RiderMetrix.ScoreIsZero = 1;
@@ -1982,15 +1975,14 @@ void cBoarder::doFinishEvent()
 }
 #endif
 
-// Descriptive name: the part of v along n. Written in place the function drops to 99.3% (an address kept in a register);
-// update has the same helper.
+// Descriptive name: the part of v along n.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
 
 // Descriptive name: the product in line, where multiplyQuats is the real function.
 
 INCLUDE_ASM("ai/boarder", getAirTurn__8cBoarderR8t4VectorRf);
 #ifdef SKIP_ASM
-// The turn that takes the rider's rotation to the one that stands on Unknown57B0's normal and looks along the
+// The turn that takes the rider's rotation to the one that stands on the landing AirPredictor expects and looks along the
 // velocity, forwards or backwards, whichever is the smaller turn.
 void cBoarder::getAirTurn(t4Vector& axis, float& angle)
 {
@@ -2083,16 +2075,16 @@ void cBoarder::flagEventPathCheckpoint(int amount)
             debug_printf("Check Point past finish\n");
             return;
         }
-        Unknown20++;
+        NumCheckpoints++;
         for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
-            if (other != this && other->Unknown20 >= Unknown20) {
+            if (other != this && other->NumCheckpoints >= NumCheckpoints) {
                 return;
             }
         }
         float value = amount;
         RiderMetrix.evCheckpoint(1, value);
-        cAppMan::TheAppMan->Game->AI->Unknown08 += value;
+        cAppMan::TheAppMan->Game->AI->EventTimer += value;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
         RiderMetrix.evCheckpoint(0, points);
@@ -2107,32 +2099,32 @@ void cBoarder::flagEventTimeBonus(float value)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         RiderMetrix.addTimeBonus(value);
-        cAppMan::TheAppMan->Game->AI->Unknown08 += value;
+        cAppMan::TheAppMan->Game->AI->EventTimer += value;
     }
     gpBXAudio->PlayTimeBonusSound(value);
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", limitSpeedBoost__8cBoarderf);
+INCLUDE_ASM("ai/boarder", extendSpeedBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::limitSpeedBoost(float value)
+void cBoarder::extendSpeedBoost(float value)
 {
     SpeedBoostSec = value < SpeedBoostSec ? SpeedBoostSec : value;
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011E930__8cBoarderf);
+INCLUDE_ASM("ai/boarder", extendTrickBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::func_0011E930(float value)
+void cBoarder::extendTrickBoost(float value)
 {
-    Unknown138 = value < Unknown138 ? Unknown138 : value;
-    Unknown13C = 1;
+    TrickBoostSec = value < TrickBoostSec ? TrickBoostSec : value;
+    HasTrickBoost = 1;
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011E958__8cBoarderf);
+INCLUDE_ASM("ai/boarder", addShowoffBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::func_0011E958(float value)
+void cBoarder::addShowoffBoost(float value)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         flagEventBoostPowerUp(value);
@@ -2187,7 +2179,7 @@ int cBoarder::getRaceTime()
 {
     int value = FinishTime;
     if (value < 0) {
-        value = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
+        value = cAppMan::TheAppMan->Game->AI->EventTimer * 100.0f;
     }
     if (value < 0) {
         return 0;
@@ -2236,7 +2228,7 @@ void cBoarder::flagEventHardBump(cBoarder* other)
         if (other->PissedOff && other->PissedAIIndex == AIIndex) {
             other->coolAnger(kAngerCooling_HardBump);
         }
-        other->Slots[AIIndex].Unknown1C += 1;
+        other->Slots[AIIndex].AttackPoints += 1;
     }
 }
 #endif
@@ -2262,7 +2254,7 @@ void cBoarder::flagEventKnockdown(cBoarder* other)
         if (other->PissedOff && other->PissedAIIndex == AIIndex) {
             other->coolAnger(kAngerCooling_Knockdown);
         }
-        other->Slots[AIIndex].Unknown1C += 2;
+        other->Slots[AIIndex].AttackPoints += 2;
     }
 }
 #endif
@@ -2273,36 +2265,36 @@ void cBoarder::startAnger(cBoarder* other)
 {
     if (!PissedOff) {
         PissedOff = true;
-        Unknown128 = false;
+        HasGivenUpAnger = false;
         AngerStartTick = cAppMan::TheAppMan->Game->AI->Tick;
         PissedAIIndex = other->AIIndex;
     } else if (PissedAIIndex == other->AIIndex) {
         AngerStartTick = cAppMan::TheAppMan->Game->AI->Tick;
-        Unknown128 = false;
+        HasGivenUpAnger = false;
     } else {
         coolAnger(kAngerCooling_GaveUp);
         PissedOff = true;
-        Unknown128 = false;
+        HasGivenUpAnger = false;
         AngerStartTick = cAppMan::TheAppMan->Game->AI->Tick;
         PissedAIIndex = other->AIIndex;
     }
-    if (Slots[PissedAIIndex].Unknown10 >= 80.98926f) {
+    if (Slots[PissedAIIndex].Anger >= 80.98926f) {
         PissedOffType = kAnger_High;
         gpBXAudio->SayRiderAngry(this, other);
-        Slots[PissedAIIndex].Unknown1C += 3;
-    } else if (Slots[PissedAIIndex].Unknown10 >= 60.0f) {
+        Slots[PissedAIIndex].AttackPoints += 3;
+    } else if (Slots[PissedAIIndex].Anger >= 60.0f) {
         PissedOffType = kAnger_Medium;
-        Slots[PissedAIIndex].Unknown1C += 2;
+        Slots[PissedAIIndex].AttackPoints += 2;
     } else {
         PissedOffType = kAnger_Low;
-        Slots[PissedAIIndex].Unknown1C += 1;
+        Slots[PissedAIIndex].AttackPoints += 1;
     }
     if (Slots[PissedAIIndex].Relation == RELATION_FRIEND) {
         PissedOffType = kAnger_Low;
     }
-    Slots[PissedAIIndex].Unknown10 += 15;
-    if (Slots[PissedAIIndex].Unknown10 > Slots[PissedAIIndex].Unknown11) {
-        Slots[PissedAIIndex].Unknown10 = Slots[PissedAIIndex].Unknown11;
+    Slots[PissedAIIndex].Anger += 15;
+    if (Slots[PissedAIIndex].Anger > Slots[PissedAIIndex].MaxAnger) {
+        Slots[PissedAIIndex].Anger = Slots[PissedAIIndex].MaxAnger;
     }
     Slots[PissedAIIndex].Annoyance = 0;
 }
@@ -2315,7 +2307,7 @@ void cBoarder::coolAnger(int reason)
     if (PissedOff) {
         switch (reason) {
         case kAngerCooling_GaveUp:
-            Unknown128 = true;
+            HasGivenUpAnger = true;
             Slots[PissedAIIndex].Annoyance -= 15;
             break;
         case kAngerCooling_HardBump:
@@ -2343,7 +2335,7 @@ INCLUDE_ASM("ai/boarder", updateAnger__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::updateAnger()
 {
-    if (PissedOff && PissedOffType == kAnger_Medium && !Unknown128
+    if (PissedOff && PissedOffType == kAnger_Medium && !HasGivenUpAnger
         && AngerStartTick + 360.44952f < cAppMan::TheAppMan->Game->AI->Tick) {
         coolAnger(kAngerCooling_GaveUp);
     }
@@ -2358,13 +2350,13 @@ void cBoarder::updateRelation(cBoarder* other)
     float first = Slots[index].NumBumps;
     float second = Slots[index].NumHardBumps;
     float third = Slots[index].NumKnockdowns;
-    float low = Slots[index].Unknown14;
-    float high = Slots[index].Unknown10;
+    float low = Slots[index].StartAnger;
+    float high = Slots[index].Anger;
     float total = first + second + third;
     if (total != 0.0f) {
-        Slots[index].Unknown10 = low + (first + (second + second) + third * 3.0f) / (total * 3.0f) * (high - low);
+        Slots[index].Anger = low + (first + (second + second) + third * 3.0f) / (total * 3.0f) * (high - low);
     } else {
-        Slots[index].Unknown10 = low;
+        Slots[index].Anger = low;
     }
 }
 #endif
@@ -2428,7 +2420,7 @@ void cBoarder::scheduleGoodReaction(int flag, float value)
 {
     if (flag) {
         GoodReactionTick = cAppMan::TheAppMan->Game->AI->Tick;
-        Unknown34 = value;
+        GoodReactionAmount = value;
         BadReactionTick = -1;
     } else {
         GoodReactionTick = -1;
@@ -2449,9 +2441,9 @@ void cBoarder::scheduleBadReaction(int flag)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F430__8cBoarder);
+INCLUDE_ASM("ai/boarder", hasAllUberTricks__8cBoarder);
 #ifdef SKIP_ASM
-bool cBoarder::func_0011F430()
+bool cBoarder::hasAllUberTricks()
 {
     return RiderMetrix.Totals.NumUberTricks >= 6;
 }
@@ -2481,14 +2473,14 @@ int cBoarder::takeBoardSoundStep()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F488__8cBoarder);
+INCLUDE_ASM("ai/boarder", isHoldingTrick__8cBoarder);
 #ifdef SKIP_ASM
-bool cBoarder::func_0011F488()
+bool cBoarder::isHoldingTrick()
 {
-    if (Unknown1EC > 0) {
+    if (GrabHoldTicks > 0) {
         return true;
     }
-    if (Unknown1E8 != 4) {
+    if (TweakState != kTweak_Uber) {
         return false;
     }
     return RiderAnim.getCurrentAnimFramePercent(kSEQR_Body) >= 0.5f;
@@ -2721,7 +2713,7 @@ INCLUDE_ASM("ai/boarder", _$_10cAirMotion);
 
 INCLUDE_ASM("ai/boarder", getFlightChange__8cBoarderRC7tFlightR7tFlight);
 
-INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
+INCLUDE_ASM("ai/boarder", isLandableSurface__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", mixByte__8cBoarderffUc);
 
@@ -2749,7 +2741,7 @@ INCLUDE_ASM("ai/boarder", setTrickScore__8cBoarderf);
 
 INCLUDE_ASM("ai/boarder", beginHighlight__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00122D98__8cBoarderRC8t4Vector);
+INCLUDE_ASM("ai/boarder", getRaisedDirection__8cBoarderRC8t4Vector);
 
 INCLUDE_ASM("ai/boarder", getViewIndex__8cBoarder);
 
@@ -2763,9 +2755,9 @@ INCLUDE_ASM("ai/boarder", getMotionState__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122E40__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122E48__8cBoarder);
+INCLUDE_ASM("ai/boarder", getDriver__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP14tComputerInput);
+INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP11tControlCmd);
 
 INCLUDE_ASM("ai/boarder", clearPrevGridCell__8cBoarder);
 

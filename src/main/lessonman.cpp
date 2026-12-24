@@ -111,7 +111,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     }
     sprintf(path, kLessonArchiveFormat, rider->Prefix);
     InputFile = 0;
-    InputFile = new ("inputbig", 0) cUnknown23BB70;
+    InputFile = new ("inputbig", 0) cBigFile;
     InputFile->open(path, 0);
     cInput* input = player->Input;
     input->getMap(Controls.Buttons, Controls.Masks, Controls.Axes);
@@ -279,9 +279,9 @@ void cLessonMan::showPose()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP14tComputerInput);
+INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP11tControlCmd);
 #ifdef SKIP_ASM
-void cLessonMan::stepTrickInput(tComputerInput* input)
+void cLessonMan::stepTrickInput(tControlCmd* cmd)
 {
     if (isPreviewing()) {
         if (Recording->Current < Recording->Total) {
@@ -669,7 +669,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     char name[0x100];
     gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
+    if (static_cast<unsigned int>(libc__strlen(name)) < 53) {
         overlay->MenuFont->textCentred(0.9f, 314.0f, 187.0f, name);
     } else {
         overlay->MenuFont->textCentred(0.765f, 314.0f, 189.0f, name);
@@ -838,7 +838,7 @@ void cLessonMan::clearWorld()
     gBucketMan.purgeBucket(4);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, 0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->reset();
-    resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Unknown5AE0);
+    resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Handler);
     resetWorld(cAppMan::TheAppMan->Game->AIWorld);
     cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
     cAppMan::TheAppMan->Game->getView(0)->Camera->restartView();
@@ -1254,7 +1254,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.setNextState(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.getTrickName())) {
+    if (libc__strlen(cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.getTrickName())) {
         man.TrickDone = 1;
     }
 }
@@ -1380,7 +1380,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__18cLoadLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cLoadLessonHandler::OnGainState(cAI& ai)
 {
-    ai.Unknown4F8 = 1;
+    ai.IsLoading = 1;
 }
 #endif
 
@@ -1389,7 +1389,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLoadLessonHandlerR3cAI);
 void cLoadLessonHandler::OnUpdate(cAI& ai)
 {
     ai.updateModelLoad();
-    if (!ai.Unknown4F8) {
+    if (!ai.IsLoading) {
         cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
         cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateIntro);
         ai.forceAIState(AIS_PreLesson);
@@ -1423,7 +1423,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndLessonHandler::OnUpdate(cAI& ai)
 {
-    ai.Unknown08 += 1.0f / 60.0f;
+    ai.EventTimer += 1.0f / 60.0f;
 }
 #endif
 

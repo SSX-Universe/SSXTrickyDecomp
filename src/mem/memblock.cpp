@@ -38,7 +38,7 @@ int MEM_initblock(MEMBLOCK* block, const char* name, int size, int infosize, int
     end += infosize;
     if (name && (type & MEMF_NAME)) {
         libc__strcpy_newlib_(end, name);
-        end += func_002FD260(end) + 1;
+        end += libc__strlen(end) + 1;
     }
     return end - reinterpret_cast<char*>(block);
 }

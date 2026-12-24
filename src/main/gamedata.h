@@ -885,7 +885,7 @@ public:
     /* 0x00 */ int Venue; // the id cModelNameList finds the model by
     /* 0x04 */ const char* Name; // the name the venue screen shows
     /* 0x08 */ const char* CapitalName;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ int ShowoffTime; // descriptive name: the time a showoff starts with, in hundredths of a second
     /* 0x10 */ const char* ShortName; // a string read by setTitleString
     /* 0x14 */ const char* ModelFile; // the model's file name
     /* 0x18 */ int Unknown18;

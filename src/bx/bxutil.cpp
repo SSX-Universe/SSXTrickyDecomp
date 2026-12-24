@@ -1,10 +1,6 @@
 #include "common.h"
 #include "bx/bxutil.h"
 
-#ifdef SKIP_ASM
-void debug_printf(const char* format, ...);
-#endif
-
 INCLUDE_ASM("bx/bxutil", BXsrand__FUi);
 #ifdef SKIP_ASM
 void BXsrand(unsigned int seed)
@@ -65,7 +61,7 @@ INCLUDE_ASM("bx/bxutil", saveAIRandom__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void saveAIRandom(cBxReplayFrame* data)
 {
-    AIrandom.func_002401B0(data);
+    AIrandom.writeToReplayFrame(data);
 }
 #endif
 
@@ -73,7 +69,7 @@ INCLUDE_ASM("bx/bxutil", restoreAIRandom__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void restoreAIRandom(cBxReplayFrame* data)
 {
-    AIrandom.func_002401C8(data);
+    AIrandom.readFromReplayFrame(data);
 }
 #endif
 

@@ -146,8 +146,6 @@ static const char kAudioExtension[] = ".adl";
 INCLUDE_ASM("world/coursedata", loadCourse__FP11cCourseDatai);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md
-// Loads a course, or with -1 the front end's scene.
-// Descriptive name: Loads a course's files.
 void loadCourse(cCourseData* obj, int course)
 {
     char groupFile[0x80];
@@ -253,7 +251,7 @@ void loadCourse(cCourseData* obj, int course)
 
     const char* name = "ssxfe";
     if (course != -1) {
-        name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
+        name = getModelEntryName(&cAppMan::TheAppMan->ModelNames, course);
     }
     markLoadStep("InitMap2");
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
@@ -268,7 +266,7 @@ void loadCourse(cCourseData* obj, int course)
     sprintf(audioFile, "|data/models/%s%s", name, kAudioExtension);
     markLoadStep("InitMap3");
     // The light maps' name has at most eight characters.
-    if (func_002FD260(name) < 7) {
+    if (libc__strlen(name) < 7) {
         sprintf(lightmapName, "%s_L", name);
     } else {
         sprintf(lightmapName, "%s", name);
@@ -308,7 +306,7 @@ void loadCourse(cCourseData* obj, int course)
         obj->WorldSound = new ("cWorldSound", 0) cWorldSound(false);
         obj->WorldSound->InitWorldAudioFile(audioFile);
     } else {
-        // Every instance of the front end's scene starts with the flags 0x102.
+        // Every instance of the front end's scene is drawn with its group, which is active.
         for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumTGroups; i++) {
             tPS2TGroup* group;
             if (i == 0xFFFF) {
@@ -324,13 +322,13 @@ void loadCourse(cCourseData* obj, int course)
                         tInstanceRecord** refs = inode->Models;
                         for (int k = 0; k < inode->NumModelsAndGemsInside; k++, refs++) {
                             tInstanceRecord* inst = *refs;
-                            inst->m_iFlags &= 0xFFFF0000;
+                            inst->m_iFlags &= INST_START_FLAGS;
                             inst->m_iFlags |= inst->m_iFlags >> 16;
-                            inst->m_iFlags |= 0x102;
+                            inst->m_iFlags |= INST_GROUP_ACTIVE | INST_DRAWN_BY_COURSE;
                             inst->m_iFlags <<= 16;
-                            inst->m_iFlags &= 0xFFFF0000;
+                            inst->m_iFlags &= INST_START_FLAGS;
                             inst->m_iFlags |= inst->m_iFlags >> 16;
-                            inst->m_iFlags |= 2;
+                            inst->m_iFlags |= INST_DRAWN_BY_COURSE;
                         }
                     }
                 }
@@ -345,8 +343,6 @@ void loadCourse(cCourseData* obj, int course)
 
 INCLUDE_ASM("world/coursedata", freeCourse__FP11cCourseDatai);
 #ifdef SKIP_ASM
-// Frees the course; keepPaths is set for the front end's scene, which has neither paths nor sounds.
-// Descriptive name: Frees what loadCourse loaded, on request without the paths.
 void freeCourse(cCourseData* obj, int keepPaths)
 {
     cLightMan::TheLightMan->Purge();
@@ -394,9 +390,9 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     gDefaultInstanceScripts.Elasticity = 0.5f;
     gDefaultInstanceScripts.Index = -1;
     gDefaultInstanceScripts.ModelIndex = -1;
-    gDefaultInstanceScripts.Flags |= 1;
-    gDefaultInstanceScripts.Flags &= 0xFFFFFFFB;
-    gDefaultInstanceScripts.Flags |= 2;
+    gDefaultInstanceScripts.Flags |= INST_VISIBLE;
+    gDefaultInstanceScripts.Flags &= ~INST_DRAWN_BY_NODE;
+    gDefaultInstanceScripts.Flags |= INST_DRAWN_BY_COURSE;
     gDefaultInstanceScripts.Flags <<= 16;
     gDefaultInstanceScripts.SurfaceType = eST_Undefined;
 
@@ -511,7 +507,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
                 int padding = head->Padding; // needed for the match, 98.6% when read below
                 data += sizeof(tPackedMesh);
                 mesh->NumFaces = numFaces;
-                mesh->Unknown04 = numVertices;
+                mesh->NumVertices = numVertices;
                 mesh->Face = reinterpret_cast<int(*)[3]>(data);
                 // The cursor passes the faces and the padding separately: one step for both falls to 96.2%.
                 data += numFaces * sizeof(int[3]);
@@ -598,7 +594,7 @@ void activateGroup(cCourseRefMan* man, void* object)
             }
             for (int j = 0; j < count; j++, refs++) {
                 tInstanceRecord* inst = *refs;
-                inst->m_iFlags |= 0x100;
+                inst->m_iFlags |= INST_GROUP_ACTIVE;
                 if (inst->m_pActiveNode) {
                     if (inst->m_pActiveNode->isIdle() && inst->m_pActiveNode->canWakeUp()) {
                         inst->m_pActiveNode->wakeUp();
@@ -632,7 +628,7 @@ void markGroupActive(cCourseRefMan* man, void* object)
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++) {
-                (*inst)->m_iFlags |= 0x100;
+                (*inst)->m_iFlags |= INST_GROUP_ACTIVE;
                 inst++;
             }
         }
@@ -655,7 +651,7 @@ void deactivateGroup(cCourseRefMan* man, void* object)
             }
             for (int j = 0; j < count; j++, refs++) {
                 tInstanceRecord* inst = *refs;
-                inst->m_iFlags &= 0xFFFFFEFF;
+                inst->m_iFlags &= ~INST_GROUP_ACTIVE;
                 if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                     continue;
                 }
@@ -848,7 +844,6 @@ tRailResource* getRail(cCourseRefMan* man, int id)
 
 INCLUDE_ASM("world/coursedata", loadShapeTextures__FP13cCourseRefManPCcPPi);
 #ifdef SKIP_ASM
-// Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
 int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures)
 {
     if (!FILE_exists(name)) {
@@ -918,8 +913,7 @@ tSphereTreeList* cCourseData::getSphereTreeInfo(const tInstanceRecord* inst)
 INCLUDE_ASM("world/coursedata", getGroupPatch__FP13cCourseRefManiii);
 #ifdef SKIP_ASM
 // 83.1%, see doc/problematic_functions.md
-// Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
-void* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
+tPatchRecord* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
 {
     if (group == 0xFFFF) {
         return 0;

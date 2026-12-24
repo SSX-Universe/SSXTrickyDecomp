@@ -417,10 +417,10 @@ float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opt
         opts->azimuth = 0;
         opts->elevation = 0;
     } else {
-        opts->azimuth = EA::Math::floatToInt(EA::Math::fATan2(pos.Vector.X, pos.Vector.Z) * (32768.0f / 3.1415927f));
+        opts->azimuth = EA::Math::floatToInt(EA::Math::fATan2(pos.Vector.X, pos.Vector.Z) * (32768.0f / EA::Math::kPi));
         opts->elevation = static_cast<int>(
             EA::Math::fATan2(pos.Vector.Y, EA::Math::fSqrt(pos.Vector.X * pos.Vector.X + pos.Vector.Z * pos.Vector.Z)) *
-            (32768.0f / 3.1415927f));
+            (32768.0f / EA::Math::kPi));
     }
     return pos.Vector.X * pos.Vector.X + pos.Vector.Y * pos.Vector.Y + pos.Vector.Z * pos.Vector.Z;
 }
@@ -1036,7 +1036,7 @@ void cBXAudio::InGameLoad()
     }
     char track[0x40];
     libc__strcpy_newlib_(track,
-        getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
+        getModelEntryName(&cAppMan::TheAppMan->ModelNames, cAppMan::TheAppMan->Game->CourseIndex));
     int i;
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
@@ -1098,7 +1098,7 @@ void cBXAudio::InGameLoad()
     banks.rewind();
     char* section;
     while ((section = banks.FindNextSection()) != 0) {
-        if (func_002FD7F0(section, track)) {
+        if (libc__strstr(section, track)) {
             char base[0x80];
             char name[0x60];
             char file[0x40];
@@ -1903,7 +1903,7 @@ void cBXAudio::StartAmbience(int flag)
     int i;
     char trackName[0x40];
     libc__strcpy_newlib_(trackName,
-        getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
+        getModelEntryName(&cAppMan::TheAppMan->ModelNames, cAppMan::TheAppMan->Game->CourseIndex));
     for (i = 0; trackName[i]; i++) {
         trackName[i] = toLower(trackName[i]);
     }
@@ -1916,7 +1916,7 @@ void cBXAudio::StartAmbience(int flag)
         for (i = 0; section[i]; i++) {
             section[i] = toLower(section[i]);
         }
-        if (func_002FD7F0(trackName, section) && !file.IsEOF()) {
+        if (libc__strstr(trackName, section) && !file.IsEOF()) {
             if (stricmp_(file.GetName(), "SONG") == 0) {
                 found = 1;
                 file.AssignString("SONG", value);
@@ -2413,7 +2413,7 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
         vol = 0;
     }
     int patch;
-    if (rider->Unknown310 == 3 || rider->Unknown310 == 4) {
+    if (rider->WipeoutSurfaceType == 3 || rider->WipeoutSurfaceType == 4) {
         patch = 0x40;
     } else {
         patch = (SndRand() & 0x7FFF) * 3 / 0x7FFF + kRaceSound_Hit;
@@ -2466,7 +2466,7 @@ void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
     cWipeOutMotion* wipeout = static_cast<cWipeOutMotion*>(Inst->mPtr);
     if (wipeout->mWipeoutSlideHandle < 0) {
         Inst->Reset();
-    } else if (wipeout->Unknown08 > 0.1f) {
+    } else if (wipeout->InAirSec > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
         Inst->mBaseVol = wipeout->WipeoutSlideVol;

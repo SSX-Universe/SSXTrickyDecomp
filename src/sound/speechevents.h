@@ -167,8 +167,8 @@ int addTimeUpEvent();
 int addTurboUseEvent(const int& choice);
 // Descriptive name: queues the line for a speed boost. Lines: Boost_Icon.
 int addSpeedBoostEvent(const int& choice);
-// Descriptive name: queues the line for the boost of script command 18. Named after its lines: Boost_Icon.
-int addBoostIconEvent(const int& choice);
+// Descriptive name: queues the line for a trick boost. Lines: Boost_Icon.
+int addTrickBoostEvent(const int& choice);
 // Descriptive name: queues a change of the ranking. Lines: PlayerID, Position.
 int addRankingEvent(const int& player, const int& ranking, const int& size);
 // Descriptive name: queues the introduction of an event. Lines: VenueIntro.

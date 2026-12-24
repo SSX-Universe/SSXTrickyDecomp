@@ -266,9 +266,9 @@ int addSpeedBoostEvent(const int& choice)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", addBoostIconEvent__FRCi);
+INCLUDE_ASM("sound/speechevents", addTrickBoostEvent__FRCi);
 #ifdef SKIP_ASM
-int addBoostIconEvent(const int& choice)
+int addTrickBoostEvent(const int& choice)
 {
     BEGIN_SPEECH_EVENT(0x1002048);
     event[1] = choice;

@@ -3025,7 +3025,7 @@ bool cReplay::load(char** data)
     State = kPlaybackLoad;
     Cmd = kReplayCmd_FirstFrame;
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
-        cAppMan::TheAppMan->Game->getRider(i)->Unknown5AE0->updateLights();
+        cAppMan::TheAppMan->Game->getRider(i)->Handler->updateLights();
     }
     return true;
 }

@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E6F48);
 
-INCLUDE_ASM("sce/libpad/libpad", func_002E7078);
+INCLUDE_ASM("sce/libpad/libpad", scePadInit);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E71B8);
 

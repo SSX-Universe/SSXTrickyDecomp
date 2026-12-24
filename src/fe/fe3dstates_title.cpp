@@ -2374,7 +2374,7 @@ void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
 {
     int key = Letters->getSelectedChar();
     if (key == 'd') {
-        int length = func_002FD260(Name);
+        int length = libc__strlen(Name);
         if (length > 0) {
             Name[length - 1] = 0;
         }
@@ -2390,7 +2390,7 @@ void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
             startClosingBack();
         }
     } else {
-        int length = func_002FD260(Name);
+        int length = libc__strlen(Name);
         if (ReplaceName) {
             length = 0;
         }

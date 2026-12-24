@@ -19,7 +19,7 @@ struct tLessonControls {
     /* 0x148 */ cInput::tAxis Axes[kISAxis_Num];
 };
 
-union tComputerInput;
+union tControlCmd;
 
 // Descriptive name: one frame of a recorded trick.
 struct tLessonFrame {
@@ -219,7 +219,7 @@ public:
     // Descriptive name: gives the pad the pose of the current trick and keeps the player's own state.
     void showPose();
     // Descriptive name: goes to the next step of the trick's input while the game shows or performs it.
-    void stepTrickInput(tComputerInput* input);
+    void stepTrickInput(tControlCmd* cmd);
     // Descriptive name: gives the pad the player's own state back.
     void restorePad();
     // Descriptive name: asks for a state at the next update.
@@ -290,7 +290,7 @@ public:
     /* 0x084 */ bool ChoiceAllowed[7]; // a choice that isn't is grey
     /* 0x0A0 */ float ControllerX; // where the controller is drawn
     /* 0x0A4 */ float ControllerY;
-    /* 0x0A8 */ cUnknown23BB70* InputFile; // the archive with the recordings
+    /* 0x0A8 */ cBigFile* InputFile; // the archive with the recordings
     /* 0x0AC */ int NoTrickText; // the text for a practice without a trick
     /* 0x0B0 */ int MenuLevel; // kLessonMenu_Page to kLessonMenu_Action
     /* 0x0B4 */ int ChosenPicture; // 0 to 4, among those shown

@@ -81,7 +81,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
                 return const_cast<char*>(entry + 6);
             }
             i++;
-            entry = entry + func_002FD260(entry + 6) + 7;
+            entry = entry + libc__strlen(entry + 6) + 7;
         }
         break;
     case BIGTYPE_BIGF:
@@ -97,7 +97,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
                 return const_cast<char*>(entry + 8);
             }
             i++;
-            entry = entry + func_002FD260(entry + 8) + 9;
+            entry = entry + libc__strlen(entry + 8) + 9;
         }
         break;
     }

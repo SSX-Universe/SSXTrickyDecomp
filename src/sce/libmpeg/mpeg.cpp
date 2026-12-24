@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("sce/libmpeg/mpeg", func_002E9E70);
+INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegInit);
 
 INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegCreate);
 
-INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA150);
+INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegDelete);
 
-INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA158);
+INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegAddBs);
 
 INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegGetPicture);
 
@@ -18,7 +18,7 @@ INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA270);
 
 INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA288);
 
-INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA2A8);
+INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegIsEnd);
 
 INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA2B8);
 
@@ -26,7 +26,7 @@ INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA2C8);
 
 INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA308);
 
-INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA370);
+INCLUDE_ASM("sce/libmpeg/mpeg", sceMpegAddCallback);
 
 INCLUDE_ASM("sce/libmpeg/mpeg", func_002EA398);
 

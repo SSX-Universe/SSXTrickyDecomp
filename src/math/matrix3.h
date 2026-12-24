@@ -3,8 +3,7 @@
 
 #include "math/matrix.h"
 
-// A 3x3 matrix (PSP name; the SSX 3 decomp has the same class). Size 0x24. Only what decompiled code uses is
-// declared.
+// A 3x3 matrix (PSP name). Size 0x24. Only what decompiled code uses is declared.
 struct t3Matrix {
     static const t3Matrix Identity; // PSP name
 
@@ -179,7 +178,7 @@ struct t3Matrix {
     };
 };
 
-// The rotation part of a 4x4 matrix (t4Matrix::as3Matrix in the SSX 3 decomp).
+// The rotation part of a 4x4 matrix (a member of t4Matrix in SSX 3).
 static inline t3Matrix as3Matrix(const t4Matrix& m)
 {
     t3Matrix r;
