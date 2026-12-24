@@ -2,6 +2,7 @@
 #define INTERSECT_WORLDINTTYPES_H
 
 #include "common.h"
+#include "intersect/inthint.h"
 #include "math/matrix.h"
 #include "math/vector.h"
 
@@ -10,36 +11,6 @@
 struct bxSphereTree;
 struct tAIFwdDiff;
 struct tPatchRecord;
-
-enum tIntPrecision {
-    kIntPrecision_Low = 0,
-    kIntPrecision_Med = 1,
-    kIntPrecision_High = 2,
-};
-
-// A remembered patch for the next intersection test (SSX 3 name; Tricky's has three more members). Size 0x18.
-struct tIntHint {
-    void Clear()
-    {
-        mPatch = 0;
-        mU = 0;
-        mV = 0;
-        Unknown10 = 0xFFFF;
-        Unknown12 = 0xFFFF;
-        Unknown14 = 0xFFFF;
-        mFirstTri = false;
-        mPrecision = kIntPrecision_Low;
-    }
-
-    /* 0x00 */ const tPatchRecord* mPatch;
-    /* 0x04 */ unsigned short mU;
-    /* 0x06 */ unsigned short mV;
-    /* 0x08 */ bool mFirstTri;
-    /* 0x0C */ tIntPrecision mPrecision;
-    /* 0x10 */ unsigned short Unknown10;
-    /* 0x12 */ unsigned short Unknown12;
-    /* 0x14 */ unsigned short Unknown14;
-};
 
 // A polygon collision mesh (SSX 3 name; Tricky's layout: int face indices, no bound boxes). Size 0x14.
 struct tPolyModelMesh {
@@ -59,7 +30,7 @@ public:
     virtual void UnTransform() = 0;
     // The hit parameter this test prefers when several hits are found; negative for any hit.
     virtual float GetIdealParam() const = 0;
-    virtual bool func_0025D7A8(const t4Vector& normal, float t);
+    virtual bool func_0025D7A8(const t4Vector& normal, float t) { return false; }
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                           t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
     virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
@@ -75,22 +46,24 @@ public:
                             tIntHint* hint);
     // Refines a hit on a patch from its (u, v) (SSX 3 name; Tricky's takes u and v by value).
     virtual void IntersectSubPatch(const tPatchRecord* patch, float u, float v, t4Vector& point, t4Vector& normal,
-                                   float& t) const;
-
-    // True when the shape's box overlaps the box bMin-bMax.
-    bool IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
+                                   float& t) const
     {
-        bool inside = false;
+    }
+
+    // The same test as IsInBox, instruction for instruction (nothing in the split asm refers to it).
+    bool func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const
+    {
         const t4Vector& max = boxMax;
         if (max.Vector.X > bMin.Vector.X) {
             const t4Vector& min = boxMin;
             if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
                 max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
-                inside = true;
+                return true;
             }
         }
-        return inside;
+        return false;
     }
+    // True when the shape's box overlaps the box bMin-bMax.
     bool IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
     {
         bool inside = false;
@@ -104,10 +77,21 @@ public:
         }
         return inside;
     }
-    // The same test as IsInBox, instruction for instruction (nothing in the split asm refers to it).
-    bool func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const;
+    bool IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
+    {
+        bool inside = false;
+        const t4Vector& max = boxMax;
+        if (max.Vector.X > bMin.Vector.X) {
+            const t4Vector& min = boxMin;
+            if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
+                max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
+                inside = true;
+            }
+        }
+        return inside;
+    }
     // Descriptive name: Returns the centre of the test's bounding box.
-    const t4Vector* getBoxCenter() const;
+    const t4Vector* getBoxCenter() const { return &boxCenter; }
     // Tests the faces of a mesh (SSX 3 name) and keeps the hit closest to the ideal parameter.
     bool IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t4Vector* point, t4Vector* hitNormal, float* param);
 

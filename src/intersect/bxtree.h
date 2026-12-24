@@ -9,7 +9,6 @@
 // A sphere tree with its own copy of the tree's information. Size 0x150.
 class bxSphereTree : public SphereTree {
 public:
-    bxSphereTree() {}
     virtual ~bxSphereTree();
     bxSphereTree& operator=(const bxSphereTree& other);
     // Reads the tree from data; returns the number of bytes read (0 if data is null).

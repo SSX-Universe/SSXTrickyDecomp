@@ -787,7 +787,7 @@ segments:
       - [0x294ea0, .rodata, visualfx/ps2lensfx]
       - [0x294fd0, .rodata, ui/replayoverlay]
       - [0x295b88, .rodata, render/pictureman]
-      - [0x29b6f8, .rodata, object/splinepathnode]
+      - [0x29b6f0, .rodata, object/splinepathnode]
       - [0x29bed8, .rodata, video/videostreamman]
       - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
       - [0x29c0e0, .rodata, animation/bdrload]

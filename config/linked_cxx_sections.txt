@@ -450,6 +450,9 @@ input/padcache =__ti10cPS2Device 0x0040B468
 input/padcache =__ti10cPadDevice 0x003BBBC8
 intersect/aifwddiff =__ti15cAIFwdDiffCache 0x0040BD08
 intersect/aifwddiff =__ti8cBxCache 0x003BBC58
+intersect/bxtree =__ti11cGameModule 0x003BBB58
+intersect/bxtree =__ti11cLoadModule 0x003BBB60
+intersect/bxtree =__ti12bxSphereTree 0x0040BC38
 intersect/overlapman =__ti11cGameModule 0x003BBB58
 intersect/overlapman =__ti11cLoadModule 0x003BBB60
 intersect/overlapman =__ti13cExecutionMan 0x003BBB88
@@ -472,7 +475,10 @@ intersect/rider_init =__ti26cWipeOutRecoverMotionState 0x0040AC08
 intersect/rider_init =__ti27cGateAnticipateControlState 0x0040AB68
 intersect/riderspheretree =__ti11cGameModule 0x003BBB58
 intersect/riderspheretree =__ti11cLoadModule 0x003BBB60
+intersect/tree =__ti10SphereTree 0x0040BC48
+intersect/tree =__ti18SphereTreeBufCache 0x003BBB48
 intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
+intersect/worldinttypes =__ti19cWorldIntersectType 0x003BBC68
 intersect/worldline .bss 0x003D2D10
 intersect/worldline =__ti10cWorldLine 0x0040BD38
 intersect/worldsphere =__ti12cWorldSphere 0x0040BD48
@@ -601,6 +607,9 @@ render/font =__ti23cNaturalAirControlState 0x0040AC48
 render/font =__ti26cWipeOutRecoverMotionState 0x0040AC08
 render/font =__ti27cGateAnticipateControlState 0x0040AB68
 render/lightman =__ti9cLightMan 0x003BBC28
+render/pictureman .bss 0x003D2060
+render/pictureman =__ti11cGameModule 0x003BBB58
+render/pictureman =__ti11cLoadModule 0x003BBB60
 render/ps2bezierman .bss 0x003D0F10
 render/ps2bezierman =__ti10cBezierMan 0x003BBBE0
 render/ps2bezierman =__ti10cErrorMenu 0x0040AC88
@@ -646,6 +655,9 @@ sound/icepick/icepick_init .bss 0x003D2AF8
 sound/icepick/worldsound .bss 0x003D2B48
 sound/icepick/worldsound =__ti11cGameModule 0x003BBB58
 sound/icepick/worldsound =__ti11cLoadModule 0x003BBB60
+sound/icepick/worldtrigger .bss 0x003D2B78
+sound/icepick/worldtrigger =__ti11cGameModule 0x003BBB58
+sound/icepick/worldtrigger =__ti11cLoadModule 0x003BBB60
 sound/icepick/worldtriggermanager .bss 0x003D2BA8
 sound/icepick/worldtriggermanager =__ti11cGameModule 0x003BBB58
 sound/icepick/worldtriggermanager =__ti11cLoadModule 0x003BBB60

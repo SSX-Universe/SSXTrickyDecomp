@@ -198,7 +198,9 @@ INCLUDE_ASM("intersect/tree", IsSphereCollision__10SphereTreeRC8t4VectorfR8t4Vec
 bool SphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm)
 {
     func_002391C8(treeInfo != 0);
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     func_002391C8(treeInfo->bitTree != 0);
     return isSphereCollision(center, radius, transCenter, 0, 0, hitPos, hitNorm);
 }
@@ -209,7 +211,9 @@ INCLUDE_ASM("intersect/tree", IsBoxCollision__10SphereTreeRC8t3VectorT1R8t4Vecto
 bool SphereTree::IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm)
 {
     func_002391C8(treeInfo != 0);
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     func_002391C8(treeInfo->bitTree != 0);
     return isBoxCollision(boxMin, boxMax, transCenter, 0, 0, hitPos, hitNorm);
 }
@@ -220,7 +224,9 @@ INCLUDE_ASM("intersect/tree", IsPlaneCollision__10SphereTreeRC8t4VectorR8t4Vecto
 bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm)
 {
     func_002391C8(treeInfo != 0);
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     func_002391C8(treeInfo->bitTree != 0);
     populateSortAxis(plane);
     worstCase = 0.0f;
@@ -235,7 +241,9 @@ bool SphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Ve
                                 t4Vector& hitPos, t4Vector& hitNorm)
 {
     func_002391C8(treeInfo != 0);
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     func_002391C8(treeInfo->bitTree != 0);
     populateSortAxis(normal);
     worstCase = 0.0f;
@@ -250,7 +258,9 @@ bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& 
 {
     func_002391C8(treeInfo != 0);
     func_002391C8(other.treeInfo != 0);
-    decompressTree();
+    if (treeInfo->isCompressed) {
+        treeInfo->bitTree = AllocBuf(treeInfo);
+    }
     if (other.treeInfo->isCompressed) {
         other.treeInfo->bitTree = AllocBuf(other.treeInfo);
     }

@@ -24,6 +24,8 @@ void clearLightMats(tLightMats* mats);
 cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the node a controller is part of
 #endif
 
+INCLUDE_RODATA("object/splinepathnode", D_0039A6F0);
+
 INCLUDE_ASM("object/splinepathnode", __15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);
 #ifdef SKIP_ASM
 cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplinePathData* data)
