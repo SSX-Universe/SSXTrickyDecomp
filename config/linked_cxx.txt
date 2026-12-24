@@ -198,3 +198,4 @@ util/menu
 _Unknown/tu_002C2088
 realcore/file/cmn/hlafile
 realcore/codec/cmn/unpack
+realcore/file/cmn/hlsfile
