@@ -1054,8 +1054,8 @@ void cBoarderModel::reset()
     NumSkeletons = 0;
     ShadowModel = 0;
     Loaded = 0;
-    First.reset();
-    Second.reset();
+    ModelBank.reset();
+    BoardBank.reset();
 }
 #endif
 
@@ -1072,7 +1072,7 @@ void resetBoards(cBoarderModel* model)
     }
     model->NumSkeletons = 0;
     model->Loaded = 0;
-    model->Second.reset();
+    model->BoardBank.reset();
 }
 #endif
 
@@ -1183,11 +1183,11 @@ INCLUDE_ASM("animation/boardermodel", allocModels__13cBoarderModeli);
 #ifdef SKIP_ASM
 void cBoarderModel::allocModels(int count)
 {
-    Models = reinterpret_cast<tCharModel*>(First.alloc(count * sizeof(tCharModel)));
+    Models = reinterpret_cast<tCharModel*>(ModelBank.alloc(count * sizeof(tCharModel)));
     for (int i = 0; i < count; i++) {
         tCharModel* model = new (&Models[i]) tCharModel;
-        model->Bank = &First;
-        model->BoardBank = &Second;
+        model->Bank = &ModelBank;
+        model->BoardBank = &BoardBank;
     }
     NumModels = count;
 }
@@ -1284,14 +1284,14 @@ void cBoarderModel::drawFullDetail(int index)
 
 INCLUDE_ASM("animation/boardermodel", setScale__13cBoarderModelf);
 #ifdef SKIP_ASM
-void cBoarderModel::setScale(float value)
+void cBoarderModel::setScale(float scale)
 {
     cBoarderSkeleton* skeleton = Skeletons;
     for (int i = 0; i < kMaxParts; i++, skeleton++) {
-        skeleton->Scale = value;
+        skeleton->Scale = scale;
     }
     for (int i = 0; i < NumModels; i++) {
-        Models[i].setScale(value);
+        Models[i].setScale(scale);
     }
 }
 #endif
@@ -1342,9 +1342,9 @@ void cBoarderModel::poseBody(t4Matrix* matrix)
 
 INCLUDE_ASM("animation/boardermodel", poseBodyWithIK__13cBoarderModelP8t4MatrixPC8t4VectorT2);
 #ifdef SKIP_ASM
-void cBoarderModel::poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
+void cBoarderModel::poseBodyWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0)
 {
-    Parts[kModelPart_Body]->poseWithIK(matrix, first, second);
+    Parts[kModelPart_Body]->poseWithIK(matrix, foot1, foot0);
 }
 #endif
 

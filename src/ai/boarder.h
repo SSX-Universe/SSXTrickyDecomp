@@ -160,20 +160,17 @@ public:
     // Descriptive name: The hit type the line under the board returned last.
     /* 0x2D0 */ eHitType HitType;
     /* 0x2D4 */ float NormalDivergence;
-    /* 0x2D8 */ char Unknown2E8[8];
     /* 0x2E0 */ t4Vector LastImpactNormal;
     /* 0x2F0 */ float AirBounceyFactor;
     /* 0x2F4 */ int IsResetFree; // descriptive name: the next reset costs no boost
     /* 0x2F8 */ float RideHeight; // how high the rider is over the surface now
     /* 0x2FC */ float GroundAmount; // descriptive name: slowly goes to 1 on the ground and to 0 off it
     /* 0x300 */ int WipeoutSurfaceType; // descriptive name: the surface the wipeout began on
-    /* 0x304 */ char Unknown314[0xC];
     /* 0x310 */ t4Vector SlipDir; // the way ahead along the ground
     /* 0x320 */ t4Vector DigDir;
     /* 0x330 */ float PrevPathParam;
     /* 0x334 */ float PathParam;
     /* 0x338 */ float PathDistXY; // how far the rider is from the AI path
-    /* 0x33C */ char Unknown34C[4];
     /* 0x340 */ t4Vector PathPos; // the nearest point on the AI path
     /* 0x350 */ t4Vector IntersectPos;
     /* 0x360 */ float PathHeading; // the direction from PathPos to IntersectPos
@@ -185,7 +182,6 @@ public:
     /* 0x374 */ int PrevEventMask; // a mask of the event types the rider is in
     // Descriptive name: The path event types the rider is in, one bit each, filled by getEventsInRange.
     /* 0x378 */ int EventMask; // the mask cPath::getEventsInRange fills
-    /* 0x37C */ char Unknown38C[4];
     /* 0x380 */ tPathIntersectInfo AIPathIntersect; // on the AI path
     /* 0x3A0 */ tPathIntersectInfo TrackPathIntersect; // on the event path
     /* 0x3C0 */ t3Matrix FootRotation0; // descriptive names: how the feet stand on the board
@@ -210,7 +206,6 @@ public:
     /* 0x450 */ int AIIndex;
     // Descriptive name: The rider's entry in the race's roster.
     /* 0x454 */ tRosterEntry* Entry;
-    /* 0x458 */ char Unknown468[8];
 };
 
 // A rider on the course, a player's or the computer's (SSX 3's cRider).
@@ -245,10 +240,10 @@ public:
     // Descriptive name: shakes the player's pad when the rider hits a surface, by the speed into it.
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& velocity, const t4Vector& normal);
     // Descriptive name: shakes the player's pad by an amount.
-    virtual void rumble(float value);
+    virtual void rumble(float amount);
     // Descriptive name: how skilled the rider is, 1 being the most.
     virtual float getSkill() { return 1.0f; }
-    void setViewIndex(int value) { ViewIndex = value; }
+    void setViewIndex(int index) { ViewIndex = index; }
     int getViewIndex() { return ViewIndex; }
     // Descriptive name: the direction of a vector with half as much again of its height. Nothing calls it.
     t4Vector getRaisedDirection(const t4Vector& vector)
@@ -266,11 +261,11 @@ public:
     // Descriptive name: whether the board's sounds are silent.
     int getBoardSoundsMuted() { return BoardSoundsMuted; }
     // Descriptive name: sets the handle of the sound of sliding.
-    void setWipeoutSlideHandle(int value) { mWipeoutSlideHandle = value; }
+    void setWipeoutSlideHandle(int handle) { mWipeoutSlideHandle = handle; }
     // Descriptive name: the handle of the sound of sliding.
     int getWipeoutSlideHandle() { return mWipeoutSlideHandle; }
     // Descriptive name: sets the volume of the sound of sliding.
-    void setWipeoutSlideVol(int value) { WipeoutSlideVol = value; }
+    void setWipeoutSlideVol(int volume) { WipeoutSlideVol = volume; }
     // Descriptive name: the volume of the sound of sliding.
     int getWipeoutSlideVol() { return WipeoutSlideVol; }
     // Descriptive name: the value between two others, by an amount out of 255.
@@ -318,16 +313,16 @@ public:
     void moveFromCollision(const t4Vector& offset);
     // Descriptive name: finds the surface under the board, with its type and normal.
     bool updateGround(); // whether there is ground under the board
-    void setupLean(float value);
+    void setupLean(float lean);
     // Descriptive name: updates how far the grab is tweaked.
     bool updateTweak(bool isTweaking, int grab);
-    void setupRailBalance(float value);
+    void setupRailBalance(float lean);
     void setupCrouchBrake(float crouch, float brake);
     // Descriptive name: moves the crouch towards a value, unless the rider brakes.
-    void moveCrouch(float value);
+    void moveCrouch(float crouch);
     // Descriptive name: moves the brake towards a value, unless the rider crouches; mirrors it when the lean changes
     // side.
-    void moveBrake(float value);
+    void moveBrake(float brake);
     // Descriptive name: starts the spin that was wound up, as the rider jumps.
     void leavePrewind();
     // Descriptive name: plays the animation for the flip or spin that's being wound up.
@@ -344,13 +339,13 @@ public:
     void playGoodReaction();
     // Descriptive name: puts the rider in the air: with the spin of a jump, or in a natural air.
     void leaveGround();
-    void applyJumpPop(float value);
+    void applyJumpPop(float minimum);
     // Descriptive name: turns the rider to the direction of the start.
     void resetOrientation();
     void rotateOrientation(const t4Vector& axis, float angle);
     void updateOrientationImplicit();
     // Descriptive name: places the board and turns it to the ground; the amount isn't used.
-    void poseBoard(float value);
+    void poseBoard(float amount);
     // Descriptive name: whether the rider lands on their feet; gives the board's angles off the direction and the
     // surface.
     bool checkLanding(const t4Vector& normal, float& angle, float& turn);
@@ -359,28 +354,27 @@ public:
     // Descriptive name: lets a rider who waits at the gate start.
     void launchFromGate();
     // Descriptive name: puts the rider in the state that waits for the start.
-    void waitAtGate(int flag);
+    void waitAtGate(int countdown);
     void setControlState(eControlState state);
     // Descriptive name: gives the rider a number and a roster entry.
-    void setEntry(int count, tRosterEntry* entry);
+    void setEntry(int index, tRosterEntry* entry);
     float getTotalPathDistance();
     // Descriptive name: whether the rider has done six uber tricks, after which the boost never ends.
     bool hasAllUberTricks();
     // Descriptive name: turns the board's sounds off for a wipeout, or on again.
-    void setBoardSoundsMuted(int value);
-    // Descriptive name: counts down the ticks in which the board's sounds come back, and gives what was left.
+    void setBoardSoundsMuted(int isMuted);
     // Descriptive name: the steps left until the board's sounds are at their full volume; takes one off.
     int takeBoardSoundStep();
     // Descriptive name: gives the rider a speed boost for a time, unless it lasts longer already.
-    void extendSpeedBoost(float value);
+    void extendSpeedBoost(float seconds);
     // Descriptive name: gives the rider faster spins for a time, unless they last longer already.
-    void extendTrickBoost(float value);
+    void extendTrickBoost(float seconds);
     // Descriptive name: sets the event path and the AI path the rider follows and forgets the place on them.
-    void setPaths(cEventPath* first, cAIPath* second);
+    void setPaths(cEventPath* trackPath, cAIPath* aiPath);
     // Descriptive name: asks for the good reaction animation, or calls it off.
-    void scheduleGoodReaction(int flag, float value);
+    void scheduleGoodReaction(int isWanted, float amount);
     void doFinishEvent();
-    void flagEventPathCheckpoint(int amount);
+    void flagEventPathCheckpoint(int bonusSeconds);
     // Descriptive name: works out which cell of the course's grid the rider is in.
     void updateGridCell();
     void setupBoostWarp(bool isHeld, bool isPressed);
@@ -389,12 +383,12 @@ public:
     // Descriptive name: whether the rider's time is good enough for the course's table of bests.
     bool isRecord();
     // Descriptive name: asks for the bad reaction animation, or calls it off.
-    void scheduleBadReaction(int flag);
+    void scheduleBadReaction(int isWanted);
     // Descriptive name: forgets the rider's sprays, trails and streamers.
     void resetEffects();
-    void setMotionState(int arg);
+    void setMotionState(int state);
     // Descriptive name: makes the banks the model is loaded into, smaller ones if asked.
-    void createModelBanks(int flag);
+    void createModelBanks(int isSmall);
     // Descriptive name: counts a wipeout for the rider's score.
     void recordWipeout();
     // Descriptive name: counts a rider this one knocked down and fills the boost bar.
@@ -404,7 +398,7 @@ public:
     // Descriptive name: puts the rider back at the gate to wait for the lesson.
     void putAtLessonGate();
     // Descriptive name: fills the boost bar by an amount, in a showoff only.
-    void addShowoffBoost(float value);
+    void addShowoffBoost(float power);
     void flagEventAddPoints(int points);
     // Descriptive name: the camera of the rider's view, or none without a view.
     cBxCamera* getViewCamera();
@@ -415,13 +409,13 @@ public:
     int hasReacted();
     // Descriptive name: whether a grab is held, or an uber trick is half done.
     bool isHoldingTrick();
-    void updateTimeWarp(float value);
-    void flagEventBoostPowerUp(float value);
+    void updateTimeWarp(float warp);
+    void flagEventBoostPowerUp(float power);
     // Descriptive name: puts the rider in place at the start gate.
-    void putAtGate(int arg);
-    void flagEventTrickMultiplier(float value);
+    void putAtGate(int countdown);
+    void flagEventTrickMultiplier(float multiplier);
     // Descriptive name: gives the rider more time in a showoff, with its sound.
-    void flagEventTimeBonus(float value);
+    void flagEventTimeBonus(float seconds);
     bool func_0011CAC0();
     // Descriptive name: picks one of the rider's first four grabs at random.
     int chooseBasicGrab();
@@ -454,12 +448,12 @@ public:
     // estimateFinishTick of SSX 3).
     int estimateFinishTime();
     // Descriptive name: drops the model, and the animations if asked.
-    void dropModel(int flag);
+    void dropModel(int dropAnimations);
     // Descriptive name: starts to put the rider back at a distance of the course.
     void startReset(float ahead, float height);
     // Descriptive name: sends the rider into the reset control and the static motion, with the three values the reset
     // uses.
-    void startReset(float ahead, float height, int third);
+    void startReset(float ahead, float height, int unknown14);
     void updateAIPath();
     void updateTrackPath();
     void checkTrackPathSwitch(int leave);
@@ -467,14 +461,14 @@ public:
     void chooseResetPath(float ahead);
     // Descriptive name: puts the rider in place by a start position.
     void putAtStart(const t4Matrix& start);
-    void checkAIPathSwitch(int arg);
+    void checkAIPathSwitch(int leave);
     // Descriptive name: puts the rider in place on the AI path, at a height above the ground and in the path's
     // direction.
-    void putAtPath(float value, int arg);
-    // Descriptive name: puts the rider on the path at a distance of the course.
-    void putAtDistance(float first, float second, int third);
-    // Descriptive name: puts the rider on the path at a distance from another rider.
-    void putNearRider(float first, float second, int index);
+    void putAtPath(float height, int avoid);
+    // Descriptive name: puts the rider on the path where this distance is left to go.
+    void putAtDistance(float distanceLeft, float height, int avoid);
+    // Descriptive name: puts the rider on the path this far behind another rider.
+    void putNearRider(float behind, float height, int index);
     void updateBoost();
     // Descriptive name: empties the rider's animations.
     void initAnimation();
@@ -503,7 +497,6 @@ public:
     /* 0x5760 */ tBoardCorners BoardCorners; // descriptive name
     /* 0x57A0 */ cEventPath* TrackPath;
     /* 0x57A4 */ cAIPath* AIPath;
-    /* 0x57A8 */ char Unknown57A8[8];
     /* 0x57B0 */ cAirPredictor AirPredictor;
     /* 0x5820 */ cRiderMetrix RiderMetrix;
     /* 0x5AE0 */ cBoarderHandler* Handler; // descriptive name: this rider as the whole object
@@ -511,7 +504,6 @@ public:
     /* 0x5AE8 */ int mWipeoutSlideHandle;
     /* 0x5AEC */ int WipeoutSlideVol; // of the sound with mWipeoutSlideHandle, 0 to 127
     /* 0x5AF0 */ int BoardSoundSteps; // while the board sounds come back
-    /* 0x5AF4 */ char Unknown5AF4[0xC];
 };
 
 // Descriptive name: a value by one of the rider's abilities (0 to 255): least at 0, and range more at 255.

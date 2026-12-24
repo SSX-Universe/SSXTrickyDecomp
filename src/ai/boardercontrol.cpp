@@ -12,11 +12,11 @@
 
 INCLUDE_ASM("ai/boardercontrol", setupLean__8cBoarderf);
 #ifdef SKIP_ASM
-// SSX 3's cRider::setupLean: leans towards value, less below full speed and slower in deep snow.
-void cBoarder::setupLean(float value)
+// SSX 3's cRider::setupLean: goes towards the lean asked for, less below full speed and slower in deep snow.
+void cBoarder::setupLean(float lean)
 {
     if (BoostWarp == 0.0f) {
-        value = bracket(-0.90518558f, value, 0.90518558f);
+        lean = bracket(-0.90518558f, lean, 0.90518558f);
     }
     float fullSpeed = 1138.2727f;
     if (BoardKind != kBoard_Alpine) {
@@ -27,22 +27,22 @@ void cBoarder::setupLean(float value)
     }
     float speedScale = ~Velocity / fullSpeed;
     if (speedScale < 1.0f) {
-        value *= speedScale;
+        lean *= speedScale;
     }
-    float rate = bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f);
+    float rate = bracket(0.1f, EA::Math::fAbs(lean - Lean.X) * 7.0173593f, 8.0183487f);
     if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder) {
         rate *= 0.59997261f;
     }
-    Lean.RateSlide(value, rate);
+    Lean.RateSlide(lean, rate);
 }
 #endif
 
 INCLUDE_ASM("ai/boardercontrol", setupRailBalance__8cBoarderf);
 #ifdef SKIP_ASM
 // Like SSX 3's cRider::setupRailBalance.
-void cBoarder::setupRailBalance(float value)
+void cBoarder::setupRailBalance(float lean)
 {
-    Lean.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f));
+    Lean.RateSlide(lean, bracket(0.1f, EA::Math::fAbs(lean - Lean.X) * 7.0173593f, 8.0183487f));
 }
 #endif
 
@@ -64,32 +64,32 @@ void cBoarder::setupCrouchBrake(float crouch, float brake)
 
 INCLUDE_ASM("ai/boardercontrol", moveCrouch__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::moveCrouch(float value)
+void cBoarder::moveCrouch(float crouch)
 {
-    if (value > 0.0f && Brake.X != 0.0f) {
-        value = 0.0f;
+    if (crouch > 0.0f && Brake.X != 0.0f) {
+        crouch = 0.0f;
     }
-    float distance = EA::Math::fAbs(value - Crouch.X);
+    float distance = EA::Math::fAbs(crouch - Crouch.X);
     float rate = distance < 0.1f ? 0.1f : distance;
-    Crouch.RateSlide(value, rate * 5.0024881f);
+    Crouch.RateSlide(crouch, rate * 5.0024881f);
 }
 #endif
 
 INCLUDE_ASM("ai/boardercontrol", moveBrake__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::moveBrake(float value)
+void cBoarder::moveBrake(float brake)
 {
     if (BoostWarp == 0.0f && ControlState != CS_FinishLine) {
-        value = bracket(-1.0f, value, 1.0f);
+        brake = bracket(-1.0f, brake, 1.0f);
     }
-    float target = value;
+    float target = brake;
     float lean = Lean.X;
     float leanTarget = Lean.Z;
     if (target != 0.0f && Crouch.X > 0.0f) {
         target = 0.0f;
     }
     if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
-        target = -value;
+        target = -brake;
         if ((lean > 0.0f && leanTarget < 0.0f) || (lean < 0.0f && leanTarget > 0.0f)) {
             leanTarget = EA::Math::fAbs(Lean.Y * Brake.X / lean);
             Brake.RateSlide(target, leanTarget);
