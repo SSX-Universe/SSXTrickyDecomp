@@ -902,7 +902,7 @@ segments:
       - [0x2bc958, sdata]
       - [0x2bc960, sdata, realcore/file/cmn/locatbig]
       - [0x2bc968, sdata, realcore/file/ps2/filedev]
-      - [0x2bc978, sdata, realcore/system/cmn/memfill]
+      - [0x2bc978, sdata]
       - [0x2bc990, sdata, mem/memalloc]
       - [0x2bc998, sdata, mem/memclass]
       - [0x2bc9a8, sdata, _Unknown/tu_002CD798]

@@ -208,3 +208,4 @@ mem/memvalid
 realcore/system/cmn/abortmsg
 realcore/system/cmn/printstr
 realcore/system/ps2/inittmr
+realcore/system/cmn/memfill
