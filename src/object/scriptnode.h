@@ -195,8 +195,8 @@ void stopScript(const char* name);
 // What a script node writes to the replay. Size 0xB0.
 class cScriptNodeState : public cReplayRecordHeader {
 public:
-    void write(cBxReplayFrame* data);
-    void read(cBxReplayFrame* data);
+    void write(cBxReplayFrame* frame);
+    void read(cBxReplayFrame* frame);
 
     /* 0x08 */ int CommandIndex; // the command that is next
     /* 0x0C */ int CommandOffset; // where it is in the script's commands
@@ -216,12 +216,12 @@ public:
                 const tIntersectInfo* end);
     cScriptNode(const int bucket, const int script, cBoarder* rider, const tCollideInfo* start,
                 const tIntersectInfo* end);
-    cScriptNode(const int bucket, cBxReplayFrame* data);
+    cScriptNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cScriptNode();
     virtual void update();
     // Descriptive name: keeps the rider and copies of the hit that started the script.
     void setRider(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: counts the delay down, then runs commands until one has to wait or the script ends.
     void runCommands();
     // Descriptive name: runs the current command; 1 to go on, 0 to wait, -1 to end the script.

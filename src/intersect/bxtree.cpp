@@ -86,19 +86,19 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
 
 INCLUDE_ASM("intersect/bxtree", IsRiderTreeCollision__12bxSphereTreePC18cBoarderSphereTreeR8t4VectorT2);
 #ifdef SKIP_ASM
-bool bxSphereTree::IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm)
+bool bxSphereTree::IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vector& overlap, t4Vector& ipos)
 {
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
-    if (!isSphereCollision(rider->boundCen, rider->boundRad, transCenter, 0, 0, hitPos, hitNorm)) {
+    if (!isSphereCollision(rider->boundCen, rider->boundRad, transCenter, 0, 0, overlap, ipos)) {
         return false;
     }
     if (rider->Count == 0) {
         return true;
     }
     for (int i = 0; i < rider->Count; i++) {
-        if (isSphereCollision(rider->Spheres[i].Center, rider->Spheres[i].Radius, transCenter, 0, 0, hitPos, hitNorm)) {
+        if (isSphereCollision(rider->Spheres[i].Center, rider->Spheres[i].Radius, transCenter, 0, 0, overlap, ipos)) {
             return true;
         }
     }
@@ -110,16 +110,16 @@ INCLUDE_ASM("intersect/bxtree", Is2SidedTriCollision__12bxSphereTreeRC8t4VectorT
 #ifdef SKIP_ASM
 // IsTriCollision against the side of the triangle the tree's centre is on.
 bool bxSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c,
-                                        const t4Vector& normal, t4Vector& hitPos, t4Vector& hitNorm)
+                                        const t4Vector& normal, t4Vector& overlap, t4Vector& ipos)
 {
     float dist = normal * (transCenter - a);
     if (EA::Math::fAbs(dist) > GetRadius()) {
         return false;
     }
     if (dist < 0.0f) {
-        return IsTriCollision(a, b, c, -1.0f * normal, hitPos, hitNorm);
+        return IsTriCollision(a, b, c, -1.0f * normal, overlap, ipos);
     }
-    return IsTriCollision(a, b, c, normal, hitPos, hitNorm);
+    return IsTriCollision(a, b, c, normal, overlap, ipos);
 }
 #endif
 

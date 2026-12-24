@@ -21,14 +21,14 @@ void cAIPath::populateDataWithDefaults()
 
 INCLUDE_ASM("path/aipath", populateData__7cAIPathPcii);
 #ifdef SKIP_ASM
-void cAIPath::populateData(char* p, int id, int size)
+void cAIPath::populateData(char* data, int type, int size)
 {
-    if (id == kAIPathBlock_Attributes) {
-        pathREAD_tInt32(&PathAttributes, p);
+    if (type == kAIPathBlock_Attributes) {
+        pathREAD_tInt32(&PathAttributes, data);
         return;
     }
-    if (id == kAIPathBlock_IsResetPath) {
-        pathREAD_tInt32(&IsResetPath, p);
+    if (type == kAIPathBlock_IsResetPath) {
+        pathREAD_tInt32(&IsResetPath, data);
     }
 }
 #endif

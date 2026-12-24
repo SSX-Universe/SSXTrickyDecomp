@@ -29,8 +29,8 @@ void cBroadPhaseBox::addPair(cBroadPhasePair* pair)
     pair->Previous[second] = LastPair;
     pair->Next[second] = 0;
     if (LastPair) {
-        int last = LastPair->Boxes[1] == this;
-        LastPair->Next[last] = pair;
+        int secondInLast = LastPair->Boxes[1] == this;
+        LastPair->Next[secondInLast] = pair;
     } else {
         Pairs = pair;
     }

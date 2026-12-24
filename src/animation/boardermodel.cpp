@@ -22,6 +22,7 @@
 #include "realstream.h"
 #include "string.h"
 #include "bx/math3d.h"
+#include "ui/overlaycolours.h"
 
 int libc__strncmp(const char* a, const char* b, int length);
 
@@ -225,11 +226,14 @@ int cBoarderTextures::findTextureId(const char* name)
 // The packets of a model's pieces consist of DMA tags, each with its data behind it. A piece starts with its runs of vertices.
 // Its other data differs, which is why there are six functions that scale the vertices.
 
+// Descriptive name: the bytes before the elements of each block of data.
+enum { kBlockHeaderSize = 0x30 };
+
 // Descriptive name: adds up the vertices of a piece's runs and goes on to the next tag.
-#define COUNT_VERTICES(tag, value, size, runs, numRuns, total) \
+#define COUNT_VERTICES(tag, tagBits, size, runs, numRuns, total) \
     { \
-        value = tag->Tag; \
-        size = static_cast<int>(value) & 0xFFFF; \
+        tagBits = tag->Tag; \
+        size = static_cast<int>(tagBits) & 0xFFFF; \
         tag++; \
         total = 0; \
         runs = reinterpret_cast<tVertexRuns*>(tag); \
@@ -240,10 +244,10 @@ int cBoarderTextures::findTextureId(const char* name)
         tag += size; \
     }
 
-// Descriptive name: scales the vertices, which start 0x30 behind data.
-#define SCALE_VERTICES(vertex, data, total, scale) \
+// Descriptive name: scales the vertices of a block.
+#define SCALE_VERTICES(vertex, block, total, scale) \
     { \
-        vertex = reinterpret_cast<t3vect*>((data) + 0x30); \
+        vertex = reinterpret_cast<t3vect*>((block) + kBlockHeaderSize); \
         for (int i = 0; i < total; i++) { \
             *vertex *= scale; \
             vertex++; \
@@ -251,11 +255,11 @@ int cBoarderTextures::findTextureId(const char* name)
     }
 
 // Descriptive name: ends the walk behind a ret tag, which is the packet's last.
-#define STOP_AT_RET(tag, value, kind, size, done) \
+#define STOP_AT_RET(tag, tagBits, kind, size, done) \
     { \
-        value = tag->Tag; \
-        kind = static_cast<int>(value >> 28) & 7; \
-        size = static_cast<int>(value) & 0xFFFF; \
+        tagBits = tag->Tag; \
+        kind = static_cast<int>(tagBits >> 28) & 7; \
+        size = static_cast<int>(tagBits) & 0xFFFF; \
         if (kind == DMA_ID_RET) { \
             tag++; \
             tag += size; \
@@ -263,24 +267,24 @@ int cBoarderTextures::findTextureId(const char* name)
         } \
     }
 
-// Descriptive names. Step over count elements of 4, 8 or 6 bytes, padded to whole quadwords, and the 0x30 bytes before
-// the next ones.
-static inline char* skipPadded4(char* data, int count)
+// Descriptive names. Step over count elements of 4, 8 or 6 bytes, padded to whole quadwords, and the header of the
+// next block.
+static inline char* skipPadded4(char* block, int count)
 {
     int quads = count * 4 / 16;
-    return (count * 4 & 15) ? data + (quads * 16 + 0x40) : data + (quads * 16 + 0x30);
+    return (count * 4 & 15) ? block + (quads * 16 + 16 + kBlockHeaderSize) : block + (quads * 16 + kBlockHeaderSize);
 }
 
-static inline char* skipPadded8(char* data, int count)
+static inline char* skipPadded8(char* block, int count)
 {
     int quads = count * 8 / 16;
-    return (count * 8 & 15) ? data + (quads * 16 + 0x40) : data + (quads * 16 + 0x30);
+    return (count * 8 & 15) ? block + (quads * 16 + 16 + kBlockHeaderSize) : block + (quads * 16 + kBlockHeaderSize);
 }
 
-static inline char* skipPadded6(char* data, int count)
+static inline char* skipPadded6(char* block, int count)
 {
     int quads = count * 6 / 16;
-    return (count * 6 & 15) ? data + (quads * 16 + 0x40) : data + (quads * 16 + 0x30);
+    return (count * 6 & 15) ? block + (quads * 16 + 16 + kBlockHeaderSize) : block + (quads * 16 + kBlockHeaderSize);
 }
 #endif
 
@@ -291,36 +295,36 @@ INCLUDE_ASM("animation/boardermodel", scaleVerticesAfter4And6__FP7tDmaTagf);
 tDmaTag* scaleVerticesAfter4And6(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
-    unsigned long value;
+    unsigned long tagBits;
     int size;
     int kind;
     t3vect* vertex;
     tVertexRuns* runs;
     int numRuns;
     int total;
-    char* data;
+    char* block;
     int done = 0;
 
     do {
-        COUNT_VERTICES(tag, value, size, runs, numRuns, total);
+        COUNT_VERTICES(tag, tagBits, size, runs, numRuns, total);
 
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
         for (int i = 0; i < total; i++) {
             // empty in the original too
         }
-        data = skipPadded4(reinterpret_cast<char*>(tag), total);
-        data = skipPadded6(data, total);
-        SCALE_VERTICES(vertex, data, total, scale);
+        block = skipPadded4(reinterpret_cast<char*>(tag), total);
+        block = skipPadded6(block, total);
+        SCALE_VERTICES(vertex, block, total, scale);
         tag += size;
 
-        value = tag->Tag;
-        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(value >> 32)) << 32
-            | static_cast<unsigned int>(value);
+        tagBits = tag->Tag;
+        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(tagBits >> 32)) << 32
+            | static_cast<unsigned int>(tagBits);
         tag++;
 
-        STOP_AT_RET(tag, value, kind, size, done);
+        STOP_AT_RET(tag, tagBits, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -331,33 +335,33 @@ INCLUDE_ASM("animation/boardermodel", scaleVerticesAfter8And6__FP7tDmaTagf);
 // Descriptive name: the same behind blocks of 8 and 6 bytes for each vertex, with no refs.
 tDmaTag* scaleVerticesAfter8And6(tDmaTag* tag, float scale)
 {
-    unsigned long value;
+    unsigned long tagBits;
     int size;
     int kind;
     t3vect* vertex;
     tVertexRuns* runs;
     int numRuns;
     int total;
-    char* data;
+    char* block;
     int done = 0;
 
     do {
-        COUNT_VERTICES(tag, value, size, runs, numRuns, total);
+        COUNT_VERTICES(tag, tagBits, size, runs, numRuns, total);
 
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
-        data = skipPadded8(reinterpret_cast<char*>(tag), total);
-        data = skipPadded6(data, total);
-        SCALE_VERTICES(vertex, data, total, scale);
+        block = skipPadded8(reinterpret_cast<char*>(tag), total);
+        block = skipPadded6(block, total);
+        SCALE_VERTICES(vertex, block, total, scale);
         tag += size;
 
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
         tag += size;
 
-        STOP_AT_RET(tag, value, kind, size, done);
+        STOP_AT_RET(tag, tagBits, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -365,33 +369,33 @@ tDmaTag* scaleVerticesAfter8And6(tDmaTag* tag, float scale)
 
 INCLUDE_ASM("animation/boardermodel", scaleTrackVertices__FP7tDmaTagfi);
 #ifdef SKIP_ASM
-tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count)
+tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int numTagsToSkip)
 {
-    unsigned long value;
+    unsigned long tagBits;
     int size;
     t3vect* vertex;
     tVertexRuns* runs;
     int numRuns;
     int total;
-    char* data;
+    char* block;
 
-    COUNT_VERTICES(tag, value, size, runs, numRuns, total);
+    COUNT_VERTICES(tag, tagBits, size, runs, numRuns, total);
 
-    value = tag->Tag;
-    size = static_cast<int>(value) & 0xFFFF;
+    tagBits = tag->Tag;
+    size = static_cast<int>(tagBits) & 0xFFFF;
     tag++;
-    data = skipPadded8(reinterpret_cast<char*>(tag), total);
-    data = skipPadded6(data, total);
-    SCALE_VERTICES(vertex, data, total, scale);
+    block = skipPadded8(reinterpret_cast<char*>(tag), total);
+    block = skipPadded6(block, total);
+    SCALE_VERTICES(vertex, block, total, scale);
     tag += size;
 
-    value = tag->Tag;
-    size = static_cast<int>(value) & 0xFFFF;
+    tagBits = tag->Tag;
+    size = static_cast<int>(tagBits) & 0xFFFF;
     tag++;
     tag += size;
-    for (int i = 0; i < count; i++) {
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+    for (int i = 0; i < numTagsToSkip; i++) {
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
         for (int j = 0; j < total; j++) {
             // empty in the original too
@@ -408,7 +412,7 @@ INCLUDE_ASM("animation/boardermodel", scaleVerticesOfRuns__FP7tDmaTagf);
 tDmaTag* scaleVerticesOfRuns(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
-    unsigned long value;
+    unsigned long tagBits;
     int size;
     int kind;
     t3vect* vertex;
@@ -418,13 +422,13 @@ tDmaTag* scaleVerticesOfRuns(tDmaTag* packet, float scale)
     int done = 0;
 
     do {
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
         runs = reinterpret_cast<tVertexRuns*>(tag);
         numRuns = runs->NumRuns;
         run = runs->Runs;
-        vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * 16 + 0x30));
+        vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * sizeof(tVertexRun) + kBlockHeaderSize));
         for (int i = 0; i < numRuns; i++) {
             int count = run->NumToScale;
             for (int j = 0; j < count; j++) {
@@ -436,12 +440,12 @@ tDmaTag* scaleVerticesOfRuns(tDmaTag* packet, float scale)
         }
         tag += size;
 
-        value = tag->Tag;
-        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(value >> 32)) << 32
-            | (value & 0xFFFFFFFF);
+        tagBits = tag->Tag;
+        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(tagBits >> 32)) << 32
+            | (tagBits & 0xFFFFFFFF);
         tag++;
 
-        STOP_AT_RET(tag, value, kind, size, done);
+        STOP_AT_RET(tag, tagBits, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -453,7 +457,7 @@ INCLUDE_ASM("animation/boardermodel", scaleOnlyVertices__FP7tDmaTagf);
 tDmaTag* scaleOnlyVertices(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
-    unsigned long value;
+    unsigned long tagBits;
     int size;
     int kind;
     t3vect* vertex;
@@ -463,20 +467,20 @@ tDmaTag* scaleOnlyVertices(tDmaTag* packet, float scale)
     int done = 0;
 
     do {
-        COUNT_VERTICES(tag, value, size, runs, numRuns, total);
+        COUNT_VERTICES(tag, tagBits, size, runs, numRuns, total);
 
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
         SCALE_VERTICES(vertex, reinterpret_cast<char*>(tag), total, scale);
         tag += size;
 
-        value = tag->Tag;
-        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(value >> 32)) << 32
-            | (value & 0xFFFFFFFF);
+        tagBits = tag->Tag;
+        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(tagBits >> 32)) << 32
+            | (tagBits & 0xFFFFFFFF);
         tag++;
 
-        STOP_AT_RET(tag, value, kind, size, done);
+        STOP_AT_RET(tag, tagBits, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -488,7 +492,7 @@ INCLUDE_ASM("animation/boardermodel", scaleVerticesOfWholeRuns__FP7tDmaTagf);
 tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale)
 {
     tDmaTag* tag = packet;
-    unsigned long value;
+    unsigned long tagBits;
     int size;
     int kind;
     t3vect* vertex;
@@ -498,13 +502,13 @@ tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale)
     int done = 0;
 
     do {
-        value = tag->Tag;
-        size = static_cast<int>(value) & 0xFFFF;
+        tagBits = tag->Tag;
+        size = static_cast<int>(tagBits) & 0xFFFF;
         tag++;
         runs = reinterpret_cast<tVertexRuns*>(tag);
         numRuns = runs->NumRuns;
         run = runs->Runs;
-        vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * 16 + 0x30));
+        vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * sizeof(tVertexRun) + kBlockHeaderSize));
         for (int i = 0; i < numRuns; i++) {
             int count = run->NumToScale;
             for (int j = 0; j < count; j++) {
@@ -515,12 +519,12 @@ tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale)
         }
         tag += size;
 
-        value = tag->Tag;
-        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(value >> 32)) << 32
-            | (value & 0xFFFFFFFF);
+        tagBits = tag->Tag;
+        tag->Tag = static_cast<unsigned long>(reinterpret_cast<int>(packet) + static_cast<int>(tagBits >> 32)) << 32
+            | (tagBits & 0xFFFFFFFF);
         tag++;
 
-        STOP_AT_RET(tag, value, kind, size, done);
+        STOP_AT_RET(tag, tagBits, kind, size, done);
     } while (!done);
     return tag;
 }
@@ -528,12 +532,12 @@ tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale)
 
 INCLUDE_ASM("animation/boardermodel", scaleTracks__12tMdfMaterialiif);
 #ifdef SKIP_ASM
-void tMdfMaterial::scaleTracks(int unused, int count, float scale)
+void tMdfMaterial::scaleTracks(int unused, int numTagsToSkip, float scale)
 {
     if (Flags & MDF_MATERIAL_MORPH) {
         for (int i = 0; i < NumTracks; i++) {
             for (int j = 0; j < Tracks[i].NumKeys; j++) {
-                scaleTrackVertices(reinterpret_cast<tDmaTag*>(Tracks[i].Keys[j].Packet), scale, count);
+                scaleTrackVertices(reinterpret_cast<tDmaTag*>(Tracks[i].Keys[j].Packet), scale, numTagsToSkip);
             }
         }
     }
@@ -654,15 +658,15 @@ void cBoarderModelPart::resolveTextures(cBoarderTextures* textures)
                 materials[i].Flags |= MDF_MATERIAL_BLENDED;
             }
             const tMaterialTextures* names = &Names[materials[i].TextureId];
-            float value;
+            float strength;
             if (names->Names[3][0]) {
-                value = names->EnvMapStrength;
+                strength = names->EnvMapStrength;
             } else if (names->Names[4][0]) {
-                value = -names->EnvMapStrength;
+                strength = -names->EnvMapStrength;
             } else {
-                value = 0.0f;
+                strength = 0.0f;
             }
-            materials[i].EnvMap = static_cast<int>(value * 127.0f);
+            materials[i].EnvMap = static_cast<int>(strength * 127.0f);
             materials[i].TextureId = textures->findTextureId(names->Names[0]);
         }
     }
@@ -724,9 +728,6 @@ static inline void poseJoint(t4Matrix& joint, const t4Matrix& parent, const t3Ve
     joint *= local;
 }
 
-static t3Vector D_003D2978 = t3Vector(1.0f, 0.0758f, 0.002f);
-static t3Vector D_003D2968 = t3Vector(1.0f, 0.4746f, 0.0f);
-static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
 t4Matrix gBoneMatrices[kMaxBones];
 #endif
 
@@ -753,14 +754,14 @@ t4Vector cBoarderModelPart::transformHotSpot(int index, t4Matrix* matrices)
 
 INCLUDE_ASM("animation/boardermodel", poseWithIK__17cBoarderModelPartP8t4MatrixPC8t4VectorT2);
 #ifdef SKIP_ASM
-void cBoarderModelPart::poseWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
+void cBoarderModelPart::poseWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0)
 {
     poseJoint(Matrices[0], *matrix, Skeleton->JointPositions[0], Skeleton->JointAngles[0]);
     for (int i = 1; i < 13; i++) {
         poseJoint(Matrices[i], Matrices[Joints[i].ParentJoint], Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
     }
-    solveTwoBoneIK(16, 17, 18, first, Matrices);
-    solveTwoBoneIK(13, 14, 15, second, Matrices);
+    solveTwoBoneIK(16, 17, 18, foot1, Matrices);
+    solveTwoBoneIK(13, 14, 15, foot0, Matrices);
 }
 #endif
 
@@ -848,37 +849,38 @@ static inline const t3Vector& asT3(const t4Vector& v)
     return reinterpret_cast<const t3Vector&>(v);
 }
 
-// Bends a limb of two bones so that its end, joint3, reaches the target: the second bone turns about z, then the first one
+// Bends a limb of two bones so that its end, last, reaches the target: the second bone turns about z, then the first one
 // so that the end lies in the target's direction.
-void cBoarderModelPart::solveTwoBoneIK(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices)
+void cBoarderModelPart::solveTwoBoneIK(int first, int middle, int last, const t4Vector* target, t4Matrix* matrices)
 {
-    poseJoint(matrices[joint], matrices[Joints[joint].ParentJoint], Joints[joint].StartPosition,
-              Skeleton->JointAngles[joint]);
-    t4Vector origin = getRow(matrices[joint], 3);
+    poseJoint(matrices[first], matrices[Joints[first].ParentJoint], Joints[first].StartPosition,
+              Skeleton->JointAngles[first]);
+    t4Vector origin = getRow(matrices[first], 3);
     t4Vector direction = *target - origin;
     float inverse = 1.0f / ~direction;
     direction *= inverse;
-    float bend = getBend(getX(Joints[joint2].StartPosition) * inverse, getX(Joints[joint3].StartPosition) * inverse);
+    float bend = getBend(getX(Joints[middle].StartPosition) * inverse, getX(Joints[last].StartPosition) * inverse);
     if (bend < 0.2f) {
         bend = 0.2f;
     }
     float sine;
     float cosine;
     fSinCos(bend, &sine, &cosine);
-    // Where the end is with the second bone turned, first from this joint and then in the model. Doesn't match without the names.
-    t4Vector reach(getX(Joints[joint2].StartPosition) + cosine * getX(Joints[joint3].StartPosition),
-                   sine * getX(Joints[joint3].StartPosition), 0.0f, 1.0f);
-    t4Vector end = matrices[joint] * reach;
+    // Where the end is with the second bone turned, relative to the first joint, then in the model. The match needs
+    // both names.
+    t4Vector reach(getX(Joints[middle].StartPosition) + cosine * getX(Joints[last].StartPosition),
+                   sine * getX(Joints[last].StartPosition), 0.0f, 1.0f);
+    t4Vector end = matrices[first] * reach;
     t4Vector current = !(end - origin);
     t4Vector axis = direction % current;
     float length = ~axis;
     if (length > 0.001f) {
         axis /= length;
         float angle = EA::Math::fASin(length < 0.99999f ? length : 0.99999f);
-        preRotate(matrices[joint], t4Vector(asT3(axis), 0.0f), angle);
+        preRotate(matrices[first], t4Vector(asT3(axis), 0.0f), angle);
     }
-    poseJoint(matrices[joint2], matrices[joint], Joints[joint2].StartPosition, t3Vector(0.0f, 0.0f, -bend));
-    matrices[joint3].Rows[3] = matrices[joint2] * t4Vector(Joints[joint3].StartPosition, 1.0f);
+    poseJoint(matrices[middle], matrices[first], Joints[middle].StartPosition, t3Vector(0.0f, 0.0f, -bend));
+    matrices[last].Rows[3] = matrices[middle] * t4Vector(Joints[last].StartPosition, 1.0f);
 }
 #endif
 
@@ -1061,7 +1063,7 @@ void cBoarderModel::reset()
 
 INCLUDE_ASM("animation/boardermodel", resetBoards__FP13cBoarderModel);
 #ifdef SKIP_ASM
-// Descriptive name: Drops the board parts of every model and empties the second pool.
+// Descriptive name: Drops the board parts of every model and empties their memory bank.
 void resetBoards(cBoarderModel* model)
 {
     for (int i = 0; i < model->NumModels; i++) {
@@ -1244,7 +1246,7 @@ void cBoarderModel::renderShadow(cPlayerShadow* shadow, const tARGB& colour, con
         t4Matrix projection = shadow->mTUVProjMat;
         t4Vector scale = shadow->mTUVScale;
         t4Vector translation = shadow->mTUVTrans;
-        cAppMan::TheAppMan->GraphicsMan->SetShadowCharMatrices(0x19, reinterpret_cast<int>(BoneMatrices),
+        cAppMan::TheAppMan->GraphicsMan->SetShadowCharMatrices(25, reinterpret_cast<int>(BoneMatrices),
                                               reinterpret_cast<const unsigned long*>(&projection),
                                               reinterpret_cast<const unsigned long*>(&scale),
                                               reinterpret_cast<const unsigned long*>(&translation));

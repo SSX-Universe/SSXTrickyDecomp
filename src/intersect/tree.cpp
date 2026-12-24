@@ -29,9 +29,9 @@ int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
     while (in < end) {
         unsigned char* cursor = in;
         int run = 0;
-        int lit = 0;
+        int numLiterals = 0;
         unsigned char* runEnd;
-        while (run == 0 && lit < 0x7F && cursor < end) {
+        while (run == 0 && numLiterals < 0x7F && cursor < end) {
             run = 1;
             runEnd = cursor + 1;
             if (*cursor == cursor[1] && runEnd < end) {
@@ -45,18 +45,18 @@ int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
                 runEnd = end - 1;
             }
             if (run < min) {
-                lit += run;
+                numLiterals += run;
                 run = 0;
                 cursor = runEnd;
             }
         }
-        if (lit > 0x7F) {
-            lit = 0x7F;
+        if (numLiterals > 0x7F) {
+            numLiterals = 0x7F;
         }
-        if (lit != 0) {
-            MEM_fill(out, -lit, 1);
+        if (numLiterals != 0) {
+            MEM_fill(out, -numLiterals, 1);
             out++;
-            while (lit-- != 0) {
+            while (numLiterals-- != 0) {
                 *out++ = *in++;
             }
         }
@@ -86,16 +86,16 @@ int sphTreeUnRLE(unsigned char* dest, unsigned char* src)
     do {
         count = *reinterpret_cast<signed char*>(src++);
         if (count < 0) {
-            int n = -count;
+            int left = -count;
             do {
                 *out++ = *src++;
-            } while (--n);
+            } while (--left);
         } else if (count != 0) {
-            int n = count + 1;
+            int left = count + 1;
             do {
                 *out++ = *src++;
                 src--;
-            } while (--n);
+            } while (--left);
             src++;
         }
     } while (count != 0);
@@ -188,33 +188,33 @@ void SphereTree::TransformRel(const t4Matrix& matrix)
 
 INCLUDE_ASM("intersect/tree", IsSphereCollision__10SphereTreeRC8t4VectorfR8t4VectorT3);
 #ifdef SKIP_ASM
-bool SphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm)
+bool SphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& ipos)
 {
     assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
     assertTrue(treeInfo->bitTree != 0);
-    return isSphereCollision(center, radius, transCenter, 0, 0, hitPos, hitNorm);
+    return isSphereCollision(center, radius, transCenter, 0, 0, overlap, ipos);
 }
 #endif
 
 INCLUDE_ASM("intersect/tree", IsBoxCollision__10SphereTreeRC8t3VectorT1R8t4VectorT3);
 #ifdef SKIP_ASM
-bool SphereTree::IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm)
+bool SphereTree::IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& overlap, t4Vector& ipos)
 {
     assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = AllocBuf(treeInfo);
     }
     assertTrue(treeInfo->bitTree != 0);
-    return isBoxCollision(boxMin, boxMax, transCenter, 0, 0, hitPos, hitNorm);
+    return isBoxCollision(boxMin, boxMax, transCenter, 0, 0, overlap, ipos);
 }
 #endif
 
 INCLUDE_ASM("intersect/tree", IsPlaneCollision__10SphereTreeRC8t4VectorR8t4VectorT2);
 #ifdef SKIP_ASM
-bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm)
+bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& overlap, t4Vector& ipos)
 {
     assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
@@ -223,7 +223,7 @@ bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vec
     assertTrue(treeInfo->bitTree != 0);
     populateSortAxis(plane);
     worstCase = 0.0f;
-    checkPlaneCollision(plane, transCenter, 0, 0, hitPos, hitNorm);
+    checkPlaneCollision(plane, transCenter, 0, 0, overlap, ipos);
     return worstCase < 0.0f;
 }
 #endif
@@ -231,7 +231,7 @@ bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vec
 INCLUDE_ASM("intersect/tree", IsTriCollision__10SphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
 #ifdef SKIP_ASM
 bool SphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                                t4Vector& hitPos, t4Vector& hitNorm)
+                                t4Vector& overlap, t4Vector& ipos)
 {
     assertTrue(treeInfo != 0);
     if (treeInfo->isCompressed) {
@@ -240,14 +240,14 @@ bool SphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Ve
     assertTrue(treeInfo->bitTree != 0);
     populateSortAxis(normal);
     worstCase = 0.0f;
-    checkTriCollision(a, b, c, normal, transCenter, 0, 0, hitPos, hitNorm);
+    checkTriCollision(a, b, c, normal, transCenter, 0, 0, overlap, ipos);
     return worstCase < 0.0f;
 }
 #endif
 
 INCLUDE_ASM("intersect/tree", IsTreeCollision__10SphereTreeR10SphereTreeR8t4VectorT2);
 #ifdef SKIP_ASM
-bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& hitNorm)
+bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& overlap, t4Vector& ipos)
 {
     assertTrue(treeInfo != 0);
     assertTrue(other.treeInfo != 0);
@@ -259,7 +259,7 @@ bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& 
     }
     assertTrue(treeInfo->bitTree != 0);
     assertTrue(other.treeInfo->bitTree != 0);
-    return isTreeCollision(other, transCenter, 0, 0, hitPos, hitNorm);
+    return isTreeCollision(other, transCenter, 0, 0, overlap, ipos);
 }
 #endif
 
@@ -267,7 +267,7 @@ INCLUDE_ASM("intersect/tree", isTreeCollision__C10SphereTreeRC10SphereTreeRC8t4V
 #ifdef SKIP_ASM
 // Walks this tree's nodes, testing each child sphere against the other tree.
 bool SphereTree::isTreeCollision(const SphereTree& other, const t4Vector& nodeCenter, int level, int node,
-                                 t4Vector& hitPos, t4Vector& hitNorm) const
+                                 t4Vector& overlap, t4Vector& ipos) const
 {
     unsigned char bits = treeInfo->bitTree[node];
     if (level < treeInfo->depth && level < 4 && bits) {
@@ -277,9 +277,9 @@ bool SphereTree::isTreeCollision(const SphereTree& other, const t4Vector& nodeCe
                 t4Vector childCenter;
                 childCenter = nodeCenter + axis[i] * offset;
                 if (other.isSphereCollision(childCenter, treeInfo->levels[level].radius, other.transCenter, 0, 0,
-                                            hitPos, hitNorm)) {
+                                            overlap, ipos)) {
                     if (isTreeCollision(other, childCenter, level + 1,
-                                        node + (i + 1) * treeInfo->levels[level].indexOffset, hitPos, hitNorm)) {
+                                        node + (i + 1) * treeInfo->levels[level].indexOffset, overlap, ipos)) {
                         return true;
                     }
                 }
@@ -293,10 +293,10 @@ bool SphereTree::isTreeCollision(const SphereTree& other, const t4Vector& nodeCe
 
 INCLUDE_ASM("intersect/tree", isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6);
 #ifdef SKIP_ASM
-// Tests the sphere against this node. A leaf in contact sets hitPos to the overlap vector and hitNorm to the
-// contact point (PSP names overlap and loc).
+// Tests the sphere against this node. A leaf in contact fills in overlap, the way out of it, and ipos, the
+// contact point.
 bool SphereTree::isSphereCollision(const t4Vector& center, float radius, const t4Vector& nodeCenter, int level,
-                                   int node, t4Vector& hitPos, t4Vector& hitNorm) const
+                                   int node, t4Vector& overlap, t4Vector& ipos) const
 {
     float sum = radius + treeInfo->levels[level].radius;
     t4Vector delta = center - nodeCenter;
@@ -310,7 +310,7 @@ bool SphereTree::isSphereCollision(const t4Vector& center, float radius, const t
                 if ((bits >> i) & 1) {
                     t4Vector childCenter = nodeCenter + axis[i] * distance;
                     if (isSphereCollision(center, radius, childCenter, level + 1,
-                                          (i + 1) * treeInfo->levels[level].indexOffset + node, hitPos, hitNorm)) {
+                                          (i + 1) * treeInfo->levels[level].indexOffset + node, overlap, ipos)) {
                         return true;
                     }
                 }
@@ -319,8 +319,8 @@ bool SphereTree::isSphereCollision(const t4Vector& center, float radius, const t
         }
         t4Vector dir = !delta;
         distance = sum - EA::Math::fSqrt(distSq);
-        hitPos = dir * distance;
-        hitNorm = center - dir * (radius - distance);
+        overlap = dir * distance;
+        ipos = center - dir * (radius - distance);
         return true;
     }
     return false;
@@ -330,12 +330,12 @@ bool SphereTree::isSphereCollision(const t4Vector& center, float radius, const t
 INCLUDE_ASM("intersect/tree", isBoxCollision__C10SphereTreeRC8t3VectorT1RC8t4VectoriiR8t4VectorT6);
 #ifdef SKIP_ASM
 bool SphereTree::isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& nodeCenter, int level,
-                                int node, t4Vector& hitPos, t4Vector& hitNorm) const
+                                int node, t4Vector& overlap, t4Vector& ipos) const
 {
+    t4Vector point;
     t4Vector normal;
-    t4Vector dir;
-    float distance;
-    if (!gIsBoxSphereInt(boxMin, boxMax, nodeCenter, treeInfo->levels[level].radius, normal, dir, distance)) {
+    float depth;
+    if (!gIsBoxSphereInt(boxMin, boxMax, nodeCenter, treeInfo->levels[level].radius, point, normal, depth)) {
         return false;
     }
     unsigned char bits = treeInfo->bitTree[node];
@@ -345,15 +345,15 @@ bool SphereTree::isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, 
             if ((bits >> i) & 1) {
                 t4Vector childCenter = nodeCenter + axis[i] * offset;
                 if (isBoxCollision(boxMin, boxMax, childCenter, level + 1,
-                                   (i + 1) * treeInfo->levels[level].indexOffset + node, hitPos, hitNorm)) {
+                                   (i + 1) * treeInfo->levels[level].indexOffset + node, overlap, ipos)) {
                     return true;
                 }
             }
         }
         return false;
     }
-    hitNorm = normal;
-    hitPos = distance * dir;
+    ipos = point;
+    overlap = depth * normal;
     return true;
 }
 #endif
@@ -361,7 +361,7 @@ bool SphereTree::isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, 
 INCLUDE_ASM("intersect/tree", checkPlaneCollision__10SphereTreeRC8t4VectorT1iiR8t4VectorT5);
 #ifdef SKIP_ASM
 void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& nodeCenter, int level, int node,
-                                     t4Vector& hitPos, t4Vector& hitNorm)
+                                     t4Vector& overlap, t4Vector& ipos)
 {
     t4Vector normal = plane;
     float planeDist = normal * nodeCenter - (&plane)[1].Vector.X;
@@ -378,15 +378,15 @@ void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& node
             if ((bits >> k) & 1) {
                 t4Vector childCenter = nodeCenter + axis[k] * distance;
                 checkPlaneCollision(plane, childCenter, level + 1, (k + 1) * treeInfo->levels[level].indexOffset + node,
-                                    hitPos, hitNorm);
+                                    overlap, ipos);
             }
         }
         return;
     }
     distance = planeDist - nodeRadius;
     if (distance < worstCase) {
-        hitPos = normal * distance;
-        hitNorm = nodeCenter - normal * planeDist;
+        overlap = normal * distance;
+        ipos = nodeCenter - normal * planeDist;
         worstCase = distance;
     }
 }
@@ -394,27 +394,28 @@ void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& node
 
 INCLUDE_ASM("intersect/tree", checkTriCollision__10SphereTreeRC8t4VectorT1T1T1T1iiR8t4VectorT8);
 #ifdef SKIP_ASM
-// Does the ray from the sphere's offset v (squared length vv) along dir pass within sqrt(rr) of the sphere's centre,
-// inside the segment's length?
-static inline bool tree_raySphereIntersect(const t4Vector& v, float vv, const t4Vector& dir, float rr)
+// Whether a sphere touches the segment that starts at a corner and runs along dir. offset is the sphere's centre from that
+// corner, centerDistSq its squared length.
+static inline bool tree_raySphereIntersect(const t4Vector& offset, float centerDistSq, const t4Vector& dir,
+                                           float radiusSq)
 {
     float length = ~dir;
-    float proj = (v * dir) / length;
-    if (proj < 0.0f) {
+    float along = (offset * dir) / length;
+    if (along < 0.0f) {
         return false;
     }
-    float distSq = vv - proj * proj;
-    if (rr < distSq) {
+    float distSq = centerDistSq - along * along;
+    if (radiusSq < distSq) {
         return false;
     }
-    if (length < proj - EA::Math::fSqrt(rr - distSq)) {
+    if (length < along - EA::Math::fSqrt(radiusSq - distSq)) {
         return false;
     }
     return true;
 }
 
 void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                                   const t4Vector& nodeCenter, int level, int node, t4Vector& hitPos, t4Vector& hitNorm)
+                                   const t4Vector& nodeCenter, int level, int node, t4Vector& overlap, t4Vector& ipos)
 {
     float planeDist = normal * (nodeCenter - a);
     float radius = treeInfo->levels[level].radius;
@@ -467,15 +468,15 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
             if ((bits >> k) & 1) {
                 t4Vector childCenter = nodeCenter + axis[k] * offset;
                 checkTriCollision(a, b, c, normal, childCenter, level + 1,
-                                  (k + 1) * treeInfo->levels[level].indexOffset + node, hitPos, hitNorm);
+                                  (k + 1) * treeInfo->levels[level].indexOffset + node, overlap, ipos);
             }
         }
         return;
     }
     float distance = planeDist - radius;
     if (distance < worstCase) {
-        hitPos = normal * -distance;
-        hitNorm = planePoint;
+        overlap = normal * -distance;
+        ipos = planePoint;
         worstCase = distance;
     }
 }

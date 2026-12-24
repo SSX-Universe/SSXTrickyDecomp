@@ -5,13 +5,13 @@
 
 INCLUDE_ASM("gamesock/commdriver", handleStatus__11CCommDriverPii);
 #ifdef SKIP_ASM
-void CCommDriver::handleStatus(int* value, int size)
+void CCommDriver::handleStatus(int* status, int size)
 {
     if (Answered.Count) {
         Answered.pop();
         Answered.push(true);
         Answers.pop();
-        Answers.push(*value != 0);
+        Answers.push(*status != 0);
     }
 }
 #endif
@@ -77,9 +77,9 @@ CString* CCommDriver::getValue(const CString& name)
 
 INCLUDE_ASM("gamesock/commdriver", run__11CCommDriveri);
 #ifdef SKIP_ASM
-int CCommDriver::run(int value)
+int CCommDriver::run(int startValue)
 {
-    if (!Start(this, value, StartContext)) {
+    if (!Start(this, startValue, StartContext)) {
         return 0;
     }
     int result = 1;

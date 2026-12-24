@@ -25,7 +25,7 @@ public:
     virtual ~CDeci2CopydataCommDriver();
     virtual void open();
     virtual bool send(const void* data, int size);
-    virtual void sendStatus(int value);
+    virtual void sendStatus(int status);
     virtual bool waitForStatus();
     virtual int getTime();
     virtual int getTimeout();

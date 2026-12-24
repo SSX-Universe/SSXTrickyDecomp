@@ -130,7 +130,7 @@ struct __attribute__((aligned(16))) t4Matrix {
     // Every element times scale (t4mat::operator*= in the PSP build).
     void operator*=(float scale)
     {
-        int temp;
+        int scaleBits;
         asm volatile("mfc1 %0, %2\n"
                      "lqc2 $vf4, 0x0(%1)\n"
                      "qmtc2.ni %0, $vf3\n"
@@ -145,7 +145,7 @@ struct __attribute__((aligned(16))) t4Matrix {
                      "sqc2 $vf9, 0x10(%1)\n"
                      "sqc2 $vf10, 0x20(%1)\n"
                      "sqc2 $vf11, 0x30(%1)"
-                     : "=&r"(temp)
+                     : "=&r"(scaleBits)
                      : "r"(this), "f"(scale)
                      : "memory");
     }

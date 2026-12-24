@@ -80,10 +80,10 @@ void cVideoStream::Init()
 
 INCLUDE_ASM("video/videostreamman", DecompressStreamChunk__12cVideoStreamPUc);
 #ifdef SKIP_ASM
-void cVideoStream::DecompressStreamChunk(unsigned char* data)
+void cVideoStream::DecompressStreamChunk(unsigned char* streamedShape)
 {
-    data[0] = SHAPETYPE_DXT1; // the shape's type
-    SHAPE* shape = static_cast<SHAPE*>(UnpackStreamingShape(data));
+    streamedShape[0] = SHAPETYPE_DXT1; // the shape's type
+    SHAPE* shape = static_cast<SHAPE*>(UnpackStreamingShape(streamedShape));
     MEM_copy(FrameShape + 1, shape + 1, FrameSize);
     REAL__MEM_free(shape);
     FrameReady = 1;
@@ -209,16 +209,16 @@ SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
         break;
     }
 
-    char* data = new ("VidStreamShape", 0) char[size];
-    SHAPE* shape = reinterpret_cast<SHAPE*>(data);
-    SHAPE* clut = reinterpret_cast<SHAPE*>(data + (pixelSize + sizeof(SHAPE)));
+    char* block = new ("VidStreamShape", 0) char[size];
+    SHAPE* shape = reinterpret_cast<SHAPE*>(block);
+    SHAPE* clut = reinterpret_cast<SHAPE*>(block + (pixelSize + sizeof(SHAPE)));
     MEM_fill(shape, 0, sizeof(SHAPE));
     shape->type = type;
     shape->width = width;
     shape->height = height;
     if (format == STREAMSHAPE_8BIT) {
         int clutType = SHAPE_cluttype(32);
-        shape->next = reinterpret_cast<char*>(clut) - data;
+        shape->next = reinterpret_cast<char*>(clut) - block;
         MEM_fill(clut, 0, sizeof(SHAPE));
         clut->type = clutType;
         clut->width = 256;
