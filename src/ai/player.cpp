@@ -1,13 +1,17 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
 #include "input/input.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "main/memcard.h"
 #include "ai/player.h"
-#include "ai/ai.h"
-#include "main/gamedata.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
 #include "main/lessonman.h"
+#include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "_Unknown/tu_00169E38.h"
 #include "replay/replay.h"
