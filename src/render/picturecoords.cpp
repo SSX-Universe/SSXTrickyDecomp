@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "render/pictureman.h"
 #include "ui/overlaypictures.h"
-#include "fe/fe3dwidgets.h"
+#include "fe/fe3dpictures.h"
 
 // The places of the pictures in their textures: size, then the coordinates of two corners in texels of a 256 x 256 texture. A
 // swapped pair mirrors the picture. The texture ids stay -1 until setFrontEndPictures and its neighbours load the

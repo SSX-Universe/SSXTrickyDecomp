@@ -17,7 +17,7 @@ struct tTextureFile {
 #include "realstream.h"
 #include "render/graphicsman.h"
 #include "ui/overlaypictures.h"
-#include "fe/fe3dwidgets.h"
+#include "fe/fe3dpictures.h"
 #endif
 
 // Descriptive name: A picture and the name of its shape.
