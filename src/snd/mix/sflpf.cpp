@@ -5,10 +5,10 @@
 #include "snd_internal.h"
 #endif
 
-INCLUDE_ASM("snd/mix/sflpf", func_002E3BB0);
+INCLUDE_ASM("snd/mix/sflpf", SNDI_lpfRC);
 #ifdef SKIP_ASM
 // Runs a one-pole low-pass filter over a buffer.
-void func_002E3BB0(LPFRC* plpf, int frames, short* pdata)
+void SNDI_lpfRC(LPFRC* plpf, int frames, short* pdata)
 {
     int i;
 
@@ -33,7 +33,7 @@ int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int reques
             return result;
         }
     }
-    SNDI_memcpy(pdst, psrc, frames * 2);
+    SNDI_memcpy(pdst, psrc, frames * sizeof(short));
     plps->lpf.filter(&plps->lpf, frames, pdst);
     return frames;
 }
@@ -41,11 +41,11 @@ int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int reques
 
 INCLUDE_ASM("snd/mix/sflpf", SFILTER_modifyLPFRC);
 #ifdef SKIP_ASM
-// Sets the low-pass filter's ratio.
+// Sets the low-pass filter's ratio: the share of each new sample, up to 1.0 for no filtering.
 void SFILTER_modifyLPFRC(LPFRCSTATE* plps, float ratio)
 {
     int inverse = (int)(ratio * 32768.0f);
-    int leakage = 0x8000 - inverse;
+    int leakage = 32768 - inverse;
 
     plps->lpf.inverse = inverse;
     plps->lpf.leakage = leakage;
@@ -58,7 +58,7 @@ INCLUDE_ASM("snd/mix/sflpf", SFILTER_createLPFRC);
 void SFILTER_createLPFRC(LPFRCSTATE* plps)
 {
     plps->sfn.filterfn = SFILTER_lpfRC;
-    plps->lpf.filter = func_002E3BB0;
+    plps->lpf.filter = SNDI_lpfRC;
     plps->lpf.accumulator = 0;
     plps->sfn.restorefn = 0;
 }
@@ -78,10 +78,10 @@ void SNDI_fir8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
                                      pfir->coef[2] * (pfir->history[1] + pfir->history[5]) +
                                      pfir->coef[3] * (pfir->history[2] + pfir->history[4]) +
                                      pfir->coef[4] * pfir->history[3]));
-        if (sample > 0x7FFF) {
-            pdst[i] = 0x7FFF;
-        } else if (sample < -0x8000) {
-            pdst[i] = -0x8000;
+        if (sample > 32767) {
+            pdst[i] = 32767;
+        } else if (sample < -32768) {
+            pdst[i] = -32768;
         } else {
             pdst[i] = sample;
         }

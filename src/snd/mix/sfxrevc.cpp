@@ -22,23 +22,23 @@ void MIX_initreverb(int rate, SNDFXCONFIG* config)
     for (stage = 0; stage < 3; stage++) {
         sndfxnumdelays[stage] = config->numdelays[stage];
         for (i = 0; i < sndfxnumdelays[stage]; i++) {
-            sndfxdelaylines[line].Unknown1C = pconfig[line].Unknown3 * 128 / 127;
-            sndfxdelaylines[line].Unknown20 = 128 - sndfxdelaylines[line].Unknown1C;
-            sndfxdelaylines[line].Unknown1C = sndfxdelaylines[line].Unknown1C * (config->Unknown7 + 100) / 350;
-            sndfxdelaylines[line].Unknown20 = sndfxdelaylines[line].Unknown20 * (config->Unknown7 + 100) / 350;
-            sndfxdelaylines[line].Unknown10 = pconfig[line].Unknown2 * 128 / 127;
-            sndfxdelaylines[line].Unknown14 = -sndfxdelaylines[line].Unknown10;
+            sndfxdelaylines[line].leakage = pconfig[line].leakage * 128 / 127;
+            sndfxdelaylines[line].inverse = 128 - sndfxdelaylines[line].leakage;
+            sndfxdelaylines[line].leakage = sndfxdelaylines[line].leakage * (config->gain + 100) / 350;
+            sndfxdelaylines[line].inverse = sndfxdelaylines[line].inverse * (config->gain + 100) / 350;
+            sndfxdelaylines[line].feedback = pconfig[line].feedback * 128 / 127;
+            sndfxdelaylines[line].negfeedback = -sndfxdelaylines[line].feedback;
             size = SNDI_findprime(rate, SNDI_getb(pconfig[line].time, 2));
-            sndfxdelaylines[line].pbuf = static_cast<int*>(SNDMEMI_allocz(size * 4));
-            memset(sndfxdelaylines[line].pbuf, 0, size * 4);
+            sndfxdelaylines[line].pbuf = static_cast<int*>(SNDMEMI_allocz(size * sizeof(int)));
+            memset(sndfxdelaylines[line].pbuf, 0, size * sizeof(int));
             sndfxdelaylines[line].size = size;
-            sndfxdelaylines[line].Unknown04 = size;
-            sndfxdelaylines[line].Unknown00 = 0;
-            sndfxdelaylines[line].Unknown18 = 0;
+            sndfxdelaylines[line].readpos = size;
+            sndfxdelaylines[line].writepos = 0;
+            sndfxdelaylines[line].accumulator = 0;
             line++;
         }
     }
-    func_002E0C10();
+    MIXI_clearfx();
 }
 #endif
 
@@ -49,7 +49,7 @@ void MIX_restorereverb(void)
 {
     int i;
 
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < FX_MAXDELAYS; i++) {
         if (sndfxdelaylines[i].pbuf != 0) {
             SNDMEMI_free(sndfxdelaylines[i].pbuf);
             sndfxdelaylines[i].pbuf = 0;
@@ -59,10 +59,10 @@ void MIX_restorereverb(void)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("snd/mix/sfxrevc", func_002E4F18);
+INCLUDE_ASM("snd/mix/sfxrevc", MIXI_addbuffer);
 #ifdef SKIP_ASM
 // Adds psrc to pdst, 16 frames a pass, without overflow (paddsw).
-void func_002E4F18(int frames, int* psrc, int* pdst)
+void MIXI_addbuffer(int frames, int* psrc, int* pdst)
 {
     // $4 is in the clobbers although the asm never writes it: retail copies the argument out of it first.
     __asm__ volatile(".set push\n"
@@ -100,15 +100,15 @@ void func_002E4F18(int frames, int* psrc, int* pdst)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("snd/mix/sfxrevc", func_002E4F98);
+INCLUDE_ASM("snd/mix/sfxrevc", MIXI_rundelay);
 #ifdef SKIP_ASM
 // Runs one delay line of the reverb over a buffer: a comb filter with a low pass in its feedback. The odd frames are
 // done one at a time and the rest four a pass, in asm. Both pointers into the delay line go backward.
-void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
+void MIXI_rundelay(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
 {
     int odd = frames & 3;
-    int* pwrite = pdelay->pbuf + pdelay->Unknown00;
-    int* pread = pdelay->pbuf + pdelay->Unknown04;
+    int* pwrite = pdelay->pbuf + pdelay->writepos;
+    int* pread = pdelay->pbuf + pdelay->readpos;
     int input;
     int output;
     int i;
@@ -118,11 +118,11 @@ void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
 
         for (i = 0; i < odd; i++) {
             input = psrc[i];
-            output = (input >> 7) * pdelay->Unknown14 + *--pread;
-            *--pwrite = (output >> 7) * pdelay->Unknown10 + input;
+            output = (input >> 7) * pdelay->negfeedback + *--pread;
+            *--pwrite = (output >> 7) * pdelay->feedback + input;
             pdst[i] = output;
-            pdelay->Unknown18 = pdelay->Unknown20 * (*pwrite >> 7) + (pdelay->Unknown18 >> 7) * pdelay->Unknown1C;
-            *pwrite = pdelay->Unknown18;
+            pdelay->accumulator = pdelay->inverse * (*pwrite >> 7) + (pdelay->accumulator >> 7) * pdelay->leakage;
+            *pwrite = pdelay->accumulator;
         }
         frames = rest;
         psrc += odd;
@@ -237,5 +237,5 @@ void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sndmix.h"
 
-SNDFXDELAY sndfxdelaylines[11] = { { 0 } };
+SNDFXDELAY sndfxdelaylines[FX_MAXDELAYS] = { { 0 } };
 int sndfxnumdelays[3] = { 0 };

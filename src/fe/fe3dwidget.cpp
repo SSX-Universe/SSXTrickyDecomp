@@ -7,8 +7,6 @@
 #include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
 #include "fe/fe3dtextentry.h"
-#endif
-#ifdef SKIP_ASM
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -22,8 +20,8 @@ INCLUDE_ASM("fe/fe3dwidget", setActiveDefaultStartData__11cFE3DWidget);
 void cFE3DWidget::setActiveDefaultStartData()
 {
     switch (TweenKind) {
-    case 3:
-    case 4: {
+    case kTween_Size:
+    case kTween_Scale: {
         t4Vector size;
         unknownSlot37(&size);
         setTweenStart(TweenKind, size);
@@ -38,24 +36,24 @@ void cFE3DWidget::setActiveDefaultStartData()
 
 INCLUDE_ASM("fe/fe3dwidget", resetActivity__11cFE3DWidget);
 #ifdef SKIP_ASM
-// Starts a tween: a relative one (kinds 2 and 4) becomes the absolute one, its target worked out from the start.
+// Starts the tween. A relative one becomes an absolute one, with the target worked out from the start.
 void cFE3DWidget::resetActivity()
 {
     switch (TweenKind) {
-    case 2:
-        TweenKind = 1;
+    case kTween_Offset:
+        TweenKind = kTween_Position;
         Unknown50 += Unknown40;
         break;
-    case 4:
-        TweenKind = 3;
+    case kTween_Scale:
+        TweenKind = kTween_Size;
         Unknown50.Vector.X *= Unknown40.Vector.X;
         Unknown50.Vector.Y *= Unknown40.Vector.Y;
         Unknown50.Vector.Z *= Unknown40.Vector.Z;
         break;
-    case 0:
-    case 1:
-    case 3:
-    case 5:
+    case kTween_None:
+    case kTween_Position:
+    case kTween_Size:
+    case kTween_Colour:
         break;
     default:
         return;
@@ -80,10 +78,10 @@ static inline void clampColour(tARGB& colour, float low, float high)
     colour.A = clamp(colour.A, low, high);
 }
 
-// Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
+// Moves the tween on by a frame: sets the position, size or colour between its start and its target.
 void cFE3DWidget::updateActivity()
 {
-    if (!Active || !TweenKind) {
+    if (!Active || TweenKind == kTween_None) {
         return;
     }
     if (!Unknown1C) {
@@ -95,7 +93,7 @@ void cFE3DWidget::updateActivity()
     float t = static_cast<float>(TweenTime) / static_cast<float>(TweenDuration);
     const t4Vector* from;
     const t4Vector* to;
-    if (TweenReversed == 0) {
+    if (!TweenReversed) {
         to = &Unknown50;
         from = &Unknown40;
     } else {
@@ -103,21 +101,21 @@ void cFE3DWidget::updateActivity()
         from = &Unknown50;
     }
     switch (TweenKind) {
-    case 1: {
+    case kTween_Position: {
         t4Vector position = (1.0f - t) * *from + t * *to;
         t4Vector offset = position - Position;
         offset.Vector.W = 1.0f;
         unknownSlot13(offset);
         break;
     }
-    case 3: {
+    case kTween_Size: {
         t4Vector size;
         unknownSlot37(&size);
         t4Vector next = (1.0f - t) * *from + t * *to;
         unknownSlot38(next);
         break;
     }
-    case 5: {
+    case kTween_Colour: {
         tARGB colour;
         colour.A = from->Vector.X + (to->Vector.X - from->Vector.X) * t;
         colour.R = from->Vector.Y + (to->Vector.Y - from->Vector.Y) * t;
@@ -133,9 +131,9 @@ void cFE3DWidget::updateActivity()
     TweenTime++;
     if (TweenTime > TweenDuration) {
         TweenTime = 0;
-        if (Unknown2C == 0) {
+        if (Unknown2C == kTweenRepeat_Once) {
             setActive(0);
-        } else if (Unknown2C == 2) {
+        } else if (Unknown2C == kTweenRepeat_BackAndForth) {
             TweenReversed = !TweenReversed;
         }
     }

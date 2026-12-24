@@ -6,9 +6,10 @@
 
 INCLUDE_ASM("snd/cmn/sclcptch", iSNDdetunetolinear__Fi);
 #ifdef SKIP_ASM
+// Turns a detune in cents, 1200 to the octave, into a pitch in 4.12 fixed point.
 int iSNDdetunetolinear(int detune)
 {
-    int pitch = 0x1000;
+    int pitch = 0x1000; // 1.0
     int step;
 
     while (detune >= 1200) {
@@ -19,14 +20,14 @@ int iSNDdetunetolinear(int detune)
         detune += 1200;
         pitch >>= 1;
     }
-    step = (detune * 0x369D) >> 16;
-    if (step <= -0x100) {
-        step = -0xFF;
+    step = (detune * 0x369D) >> 16; // 256 steps to 1200 cents
+    if (step <= -256) {
+        step = -255;
     }
     if (step < 0) {
-        pitch = (pitch * (sndcents[step + 0x100] + 0x100)) >> 9;
+        pitch = (pitch * (sndcents[step + 256] + 256)) >> 9;
     } else {
-        pitch = (pitch * (sndcents[step] + 0x100)) >> 8;
+        pitch = (pitch * (sndcents[step] + 256)) >> 8;
     }
     return pitch;
 }
@@ -51,10 +52,10 @@ void iSNDcalcpitch(int key)
             } else {
                 bend = chan->pitchbend;
             }
-            detune += ((bend - 0x40) * chan->bendrange) >> 6;
+            detune += ((bend - 64) * chan->bendrange) >> 6;
         }
         if (chan->ppitchlfo != 0) {
-            detune += ((chan->ppitchlfo[chan->curpitchlfoentry] - 0x40) * chan->pitchlfodepth) >> 6;
+            detune += ((chan->ppitchlfo[chan->curpitchlfoentry] - 64) * chan->pitchlfodepth) >> 6;
         }
         chan->detunepitch = iSNDdetunetolinear(detune);
     }

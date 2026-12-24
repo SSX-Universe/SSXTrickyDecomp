@@ -238,9 +238,9 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     }
     for (int i = 0; i < 12; i++) {
         if (cAppMan::TheAppMan->FE3D->func_00265AF8() && i == selected) {
-            scene->Characters[i]->func_002661E8(1);
+            scene->Characters[i]->setAnim(kCharacterAnim_Transition);
         } else {
-            scene->Characters[i]->func_002661E8(0);
+            scene->Characters[i]->setAnim(kCharacterAnim_Init);
         }
     }
     scene->Sound->enableScriptEvents(1);
@@ -448,7 +448,7 @@ void cFE3DStateCharacterSelect::onSelect(cFE3DWidget* widget)
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int player = UserNum;
     scene->setChosenCharacter(player, widget->ID);
-    getChosenCharacter(scene, player)->func_002661E8(1);
+    getChosenCharacter(scene, player)->setAnim(kCharacterAnim_Transition);
     scene->Camera->func_0026B8A8(widget->ID);
     startClosingForward();
 }
@@ -600,7 +600,7 @@ void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
                     scene->Characters[i]->takeLooks(player);
                 }
             }
-            scene->Characters[character]->func_002661E8(2);
+            scene->Characters[character]->setAnim(kCharacterAnim_Cycle);
         }
     }
     cFE3DState::onGainFocus(other);

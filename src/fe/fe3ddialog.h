@@ -3,8 +3,17 @@
 
 #include "fe/fe3dstate.h"
 
-// A dialog box (RTTI name; the type information at 0x268DE8 gives the widget group as its base). Size 0x170.
-// Its inline functions stand in the reverse of retail's order (0x00268CF8 on), which is how GCC writes them.
+// Descriptive name: the pictures a dialog is drawn from: its middle, and each edge in two halves.
+enum tDialogPicture {
+    kDialogPicture_Middle = 0,
+    kDialogPicture_TopLeft = 1,
+    kDialogPicture_TopRight = 2,
+    kDialogPicture_BottomRight = 3,
+    kDialogPicture_BottomLeft = 4,
+    kDialogPicture_Count = 5
+};
+
+// A dialog box (RTTI name). Size 0x170.
 class cFE3DDialog : public cFE3DWGroup {
 public:
     cFE3DDialog(cFE3DState* state, cFE3DWidget* parent);
@@ -14,27 +23,39 @@ public:
     virtual void update();
     // Descriptive name: Draws the dialog's box from its overlay pieces.
     void drawBox();
-    void func_002686C0(float y);
-    void func_00268808(float y);
-    bool func_00268DB0() { return EdgeRecords[1] >= 0 && EdgeRecords[2] >= 0; }
-    bool func_00268D90() { return EdgeRecords[4] >= 0 && EdgeRecords[3] >= 0; }
-    int func_00268D88() { return EdgeRecords[0]; }
-    void func_00268D80(int value) { EdgeRecords[0] = value; }
-    int func_00268D70(int index) { return EdgeRecords[index]; }
-    void func_00268D60(int index, int value) { EdgeRecords[index] = value; }
-    tARGB func_00268D38() { return EdgeColour; }
-    void func_00268D10(const tARGB& value) { EdgeColour = value; }
-    float func_00268D08() { return EdgeHeight; }
-    void func_00268D00(float value) { EdgeHeight = value; }
+    // Descriptive name: makes it a box across the middle of the screen, with edges above and below.
+    void placeInMiddle(float height);
+    // Descriptive name: makes it a box across the top of the screen, with an edge below only.
+    void placeAtTop(float height);
+    // Descriptive name: Whether the dialog has pictures for its upper edge.
+    bool hasTopEdge() { return Pictures[kDialogPicture_TopLeft] >= 0 && Pictures[kDialogPicture_TopRight] >= 0; }
+    // Descriptive name: Whether the dialog has pictures for its lower edge.
+    bool hasBottomEdge() { return Pictures[kDialogPicture_BottomLeft] >= 0 && Pictures[kDialogPicture_BottomRight] >= 0; }
+    // Descriptive name: Returns the picture of the middle.
+    int getMiddlePicture() { return Pictures[kDialogPicture_Middle]; }
+    // Descriptive name: Stores the picture of the middle.
+    void setMiddlePicture(int picture) { Pictures[kDialogPicture_Middle] = picture; }
+    // Descriptive name: Returns one of the pictures, by its tDialogPicture.
+    int getPicture(int part) { return Pictures[part]; }
+    // Descriptive name: Stores one of the pictures, by its tDialogPicture.
+    void setPicture(int part, int picture) { Pictures[part] = picture; }
+    // Descriptive name: Returns the colour of the edges.
+    tARGB getEdgeColour() { return EdgeColour; }
+    // Descriptive name: Stores the colour of the edges.
+    void setEdgeColour(const tARGB& colour) { EdgeColour = colour; }
+    // Descriptive name: Returns the height of an edge.
+    float getEdgeHeight() { return EdgeHeight; }
+    // Descriptive name: Stores the height of an edge.
+    void setEdgeHeight(float height) { EdgeHeight = height; }
     // Descriptive name: Whether this is a dialog; only cFE3DDialog returns 1.
     virtual int isDialog() { return 1; }
 
-    // Descriptive name: The overlay records of the middle and of the halves of the edges.
-    /* 0x140 */ int EdgeRecords[5];  // overlay records: the middle, the two halves of the top and of the bottom; -1 is none
+    // Descriptive name: The overlay picture of each part, -1 for none.
+    /* 0x140 */ int Pictures[kDialogPicture_Count];
     // Descriptive name: The height of an edge.
-    /* 0x154 */ float EdgeHeight;   // the height of an edge
+    /* 0x154 */ float EdgeHeight;
     // Descriptive name: The colour of the edges.
-    /* 0x158 */ tARGB EdgeColour;  // the colour of the edges
+    /* 0x158 */ tARGB EdgeColour;
 };
 
 #endif // FE_FE3DDIALOG_H

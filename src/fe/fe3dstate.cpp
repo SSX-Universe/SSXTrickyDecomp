@@ -321,7 +321,7 @@ INCLUDE_ASM("fe/fe3dstate", createDialog__10cFE3DStatefi);
 void cFE3DState::createDialog(float y, int duration)
 {
     cFE3DDialog* dialog = new ("f3dlg", 0) cFE3DDialog(this, 0);
-    dialog->func_00268808(y);
+    dialog->placeAtTop(y);
     dialog->setTween(1, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), duration, 0);
     dialog->setActive(0);
     MenuPanel = dialog;
