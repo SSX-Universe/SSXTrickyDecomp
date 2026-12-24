@@ -486,7 +486,7 @@ int addTransitionStartgateEvent(int line, const int& language);
 // Descriptive name: queues how the opponents feel about the player. Lines: Pre_Race_Overlay_01.
 int addOpponentMoodEvent(const int& mood, const int& language);
 
-// Turn a number into the bit mask that the events above take.
+// Gives 1, 2, 4 and 0x20 for 0 to 3, 0 for others. No caller found, so what the bits are for is unknown.
 int func_00230720(int value);
 // Descriptive name: the bit of a choice from 0 to 3, 0 for others. No caller found.
 int getChoiceBit(int value);
