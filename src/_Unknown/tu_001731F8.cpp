@@ -43,7 +43,7 @@ t3Vector scaled(const t3Vector& v, float scale);
 static inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 
 // Descriptive name. An inline function, as update reads the member again for its second comparison.
-static inline int riderUnknown428(const cBoarder* boarder) { return boarder->Unknown428; }
+static inline eControlState riderUnknown428(const cBoarder* boarder) { return boarder->Unknown428; }
 
 // Descriptive name: the point that is amount of the way from a to b. An inline function: with the sum written in place
 // in moveView, GCC keeps its result in registers, where retail reads it back.
@@ -75,14 +75,14 @@ void tCamTarget::update(int restart)
         if ((Direction.x() == 0.0f && Direction.y() == 0.0f) || ~Direction < 0.5f) {
             restart = 1;
         }
-        if (riderUnknown428(Boarder) != 18 && Boarder->getUnknown424() == 5) {
+        if (riderUnknown428(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == 5) {
             if (!restart) {
                 Direction = (0.99f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
                             asVector3(0.01f * Boarder->Velocity);
             } else {
                 Direction = Boarder->Velocity;
             }
-        } else if (riderUnknown428(Boarder) != 18 && Boarder->getUnknown424() == 6) {
+        } else if (riderUnknown428(Boarder) != CS_GetupFromSit && Boarder->getUnknown424() == 6) {
             if (!restart) {
                 Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
                             asVector3(0.05f * Boarder->Velocity);

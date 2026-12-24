@@ -28,6 +28,7 @@ void drawPictureTiled(void* record, float x, float y, float width, float height,
 unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
+#include "render/unknown337fe8.h"
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"

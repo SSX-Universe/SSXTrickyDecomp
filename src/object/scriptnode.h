@@ -200,7 +200,7 @@ public:
     // Descriptive name: makes a camera node from a command.
     void makeCamera(struct tMakeCameraData* data);
     // Descriptive name: the rider the script follows.
-    tScriptRider* getRider();
+    tScriptRider* getRider() { return Rider; }
 
     /* 0xE0 */ tScriptData* Script; // from the script table
     /* 0xE4 */ tInstanceRecord* Unknown0E4; // the instance the script runs on, 0 for none

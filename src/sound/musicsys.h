@@ -134,29 +134,35 @@ public:
     void MUSIC_StartBeatMonitor(int force);
     void MUSIC_StopBeatMonitor(int force);
     void MUSIC_Stop();
+    // The names with MUSIC_ are SSX 3's.
+    cMusicStream* MUSIC_Current() { return mSongInstance; }
+    int MUSIC_GetStreamHandle() // -1 without a song
+    {
+        if (mSongInstance) {
+            return mSongInstance->GetHandle();
+        }
+        return -1;
+    }
+    int MUSIC_GetNumSongs() { return mNumSongs; }
+    int func_00225E88() { return Unknown36E4; }
+    char* MUSIC_SongName() { return SongNames[CurrentSong]; }
+    // Descriptive name: Returns the loop path of the current song.
+    char* getCurrentLoopPath() { return mLoopPaths[CurrentSong]; }
+    int MUSIC_GetCurrentSongNum() { return CurrentSong; }
     // Descriptive name: Calls ApplyDelay on the playing song.
-    void applySongDelay(); // unnamed
-    // SSX 3's names.
-    int MUSIC_GetNumSongs();
-    int MUSIC_GetCurrentSongNum();
-    char* MUSIC_SongName();
-    int MUSIC_GetStreamHandle(); // -1 without a song
-    cMusicStream* MUSIC_Current();
+    void applySongDelay() { mSongInstance->ApplyDelay(this); }
+    // Descriptive name: Returns the flag that says the beat monitor was started for a rider.
+    int isBeatTracking() { return Unknown3708; }
+    // Descriptive name: Returns the rider the beat monitor was started for.
+    cBoarder* getBeatRider() { return Unknown370C; }
+    int func_00225E28() { return Unknown3710; }
+    void func_00225E20() { Unknown3710 = 0; }
+    int func_00225E18() { return Unknown3704; }
+    void func_00225E10(int value) { Unknown3704 = value; }
+    int func_00225E08() { return Unknown3700; }
+    int func_00225E00() { return Unknown3714; }
     // Unnamed.
     char* func_00225D20(int index); // a played song's loop bank file
-    // Descriptive name: Returns the loop path of the current song.
-    char* getCurrentLoopPath(); // the current song's
-    int func_00225E00();
-    int func_00225E08();
-    void func_00225E10(int value);
-    int func_00225E18();
-    void func_00225E20();
-    int func_00225E28();
-    // Descriptive name: Returns the rider the beat monitor was started for.
-    cBoarder* getBeatRider();
-    // Descriptive name: Returns the flag that says the beat monitor was started for a rider.
-    int isBeatTracking();
-    int func_00225E88();
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
     void func_00224CF8(const char* section); // marks the songs the section of music.inf lists as played

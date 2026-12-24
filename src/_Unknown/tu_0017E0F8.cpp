@@ -58,13 +58,13 @@ void freeCourse(cObjUnknown346488* obj, int arg);
 
 class cVideoLoadModule : public cLoadModule {
 public:
-    virtual ~cVideoLoadModule();
-    virtual void unknownSlot1();
-    virtual int unknownSlot2();
-    virtual int unknownSlot3();
-    virtual void func_00182060();
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
+    virtual ~cVideoLoadModule() {}
+    virtual void unknownSlot1() {}
+    virtual int unknownSlot2() { return 1; }
+    virtual int unknownSlot3() { return 1; }
+    virtual void func_00182060() {}
+    virtual void unknownSlot5() {}
+    virtual void unknownSlot6() {}
 };
 
 // The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
@@ -770,7 +770,7 @@ int cGame::unknownSlot6()
         D_00337FE8.Unknown10 = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
+        D_00337FE8.setColour(tRGB(0.0f, 0.0f, 0.0f));
         D_00337FE8.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
         gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
@@ -911,55 +911,18 @@ void func_001818C0()
 INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$__5cGame);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__16cVideoLoadModule);
-#ifdef SKIP_ASM
-void cVideoLoadModule::unknownSlot6()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot5__16cVideoLoadModule);
-#ifdef SKIP_ASM
-void cVideoLoadModule::unknownSlot5()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182060__16cVideoLoadModule);
-#ifdef SKIP_ASM
-void cVideoLoadModule::func_00182060()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot3__16cVideoLoadModule);
-#ifdef SKIP_ASM
-int cVideoLoadModule::unknownSlot3()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot2__16cVideoLoadModule);
-#ifdef SKIP_ASM
-int cVideoLoadModule::unknownSlot2()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot1__16cVideoLoadModule);
-#ifdef SKIP_ASM
-void cVideoLoadModule::unknownSlot1()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_16cVideoLoadModule);
-#ifdef SKIP_ASM
-cVideoLoadModule::~cVideoLoadModule()
-{
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$16cVideoLoadModule);
 
@@ -967,7 +930,7 @@ INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$5cGame);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A48__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", setColour__14cUnknown337FE8RC4tRGB);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A58__Fv);
 #ifdef SKIP_ASM

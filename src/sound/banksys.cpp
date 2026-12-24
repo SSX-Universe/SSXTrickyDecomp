@@ -1,7 +1,4 @@
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "banksys.h"
-#endif
 #include "math/vector.h"
 #include "realmem.h"
 #include "sound/banksys.h"
@@ -100,25 +97,8 @@ INCLUDE_ASM("sound/banksys", _GLOBAL_$I$__8cBankSysi14eSOUNDDEF_MODE);
 #endif
 
 INCLUDE_ASM("sound/banksys", SFX_Play2DVol__8cBankSysiii);
-#ifdef SKIP_ASM
-int cBankSys::SFX_Play2DVol(int Bank, int Patch, int Vol)
-{
-    SFX_Begin(Bank, Patch);
-    OPTS_Vol(Vol);
-    return SFX_End();
-}
-#endif
 
 INCLUDE_ASM("sound/banksys", SFX_Play2D__8cBankSysii);
-#ifdef SKIP_ASM
-int cBankSys::SFX_Play2D(int Bank, int Patch)
-{
-    OPTS_Open();
-    mBank[mInst] = Bank;
-    mPatch[mInst] = Patch;
-    return SFX_End();
-}
-#endif
 
 // The copies of the header's inline functions.
 INCLUDE_ASM("sound/banksys", SFX_Begin__8cBankSysii);

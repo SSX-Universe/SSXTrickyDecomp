@@ -95,7 +95,10 @@ struct SNDPLATFORMSTATE {
     /* 0x160 */ int lasttransferid;
     /* 0x164 */ volatile unsigned char numtransfers;
     /* 0x165 */ volatile unsigned char nexttransfer; // the transfer SNDDRV_startnexttransfer picked
-    /* 0x166 */ unsigned char transferactive;
+    // Volatile as the SIF interrupt and the game thread use it. Interrupt: SNDDRV_transferdone clears it
+    // (SNDDRV_sifcmdhandler). Game: SNDDRV_kicktransfers reads it, SNDDRV_startnexttransfer sets it (SNDbankadd,
+    // SNDPLATFORM_download, SNDDRV_queuedownload, SNDDRV_queuetransfer).
+    /* 0x166 */ volatile unsigned char transferactive; // a transfer is on its way
     /* 0x167 */ char Unknown167;
     /* 0x168 */ SNDDRVTRANSFER transfers[28];
     /* 0x328 */ struct {

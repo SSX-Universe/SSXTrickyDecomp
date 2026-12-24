@@ -4,6 +4,8 @@
 #include "math/eamath.h"
 #include "object/scriptnode.h"
 #include "string.h"
+#include "ui/basiccolours.h"
+#include "ui/overlaycolours.h"
 
 // Descriptive name: a value kept inside a range, as in tu_0025EDF0.
 inline int clampCell(int value, int low, int high)
@@ -119,9 +121,9 @@ tScriptData* getNamedScript(cObjUnknown346488* table, int script)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260E98);
+INCLUDE_ASM("_Unknown/tu_00260B18", _GLOBAL_$D$getINodeAt__17cObjUnknown346488RC8t4VectorPiT2);
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260EA8);
+INCLUDE_ASM("_Unknown/tu_00260B18", _GLOBAL_$I$getINodeAt__17cObjUnknown346488RC8t4VectorPiT2);
 
 INCLUDE_ASM("_Unknown/tu_00260B18", clearGroups__17cObjUnknown346488);
 #ifdef SKIP_ASM
@@ -137,6 +139,10 @@ void cObjUnknown346488::addGroup(tPS2TGroup* group)
 {
     Unknown3C.addGroup(group);
 }
+#endif
+
+#ifdef SKIP_ASM
+cObjUnknown346488 gCourseData;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00260B18", _$_15tSphereTreeList);

@@ -599,9 +599,9 @@ int cUnknown346480::GetVi1()
 cUnknown346480 D_00346480;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$UploadProgramChainA__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$func_00256188__12cAIUnknown24);
 
-INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$UploadProgramChainA__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$func_00256188__12cAIUnknown24);
 
 INCLUDE_ASM("_Unknown/tu_00256188", _$_14cUnknown346480);
 #ifdef SKIP_ASM

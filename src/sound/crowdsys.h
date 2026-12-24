@@ -101,9 +101,10 @@ class cCrowdSys : public cSpeechSys {
 public:
     cCrowdSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode);
     ~cCrowdSys();
+    tCrowdLevelData* CROWD_GetData(int intensity) { return &CrowdData[intensity]; } // SSX 3's name (inline there)
     // Overrides of slots 5 and 6 of cBankMonitor's vtable.
     virtual void BANKMONITOR_DestroyAll();
-    virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback);
+    virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback) { cBankMonitor::BANKMONITOR_DestroyAll(Callback); }
     void CROWD_Update();
     void CROWD_Init(const char* configName, const char* level, int numInstances, int bank); // (SSX 3's name)
     void CROWD_ReadSection(FileParser& file); // (SSX 3's name)
@@ -131,7 +132,6 @@ public:
     void UpdateSwellCallback(cBankMonitorInstance* monitor, float delta);
     // Descriptive name: Returns the level of a crowd.
     int GetInstanceIntensity(int instance);
-    tCrowdLevelData* CROWD_GetData(int intensity); // SSX 3's name (inline there)
 
     /* 0x3728 */ int mNumInstances;
     /* 0x372C */ tCrowdInstance* mpCrowdInstances;

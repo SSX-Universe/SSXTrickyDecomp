@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "math/vector.h"
+#include "snd_internal.h"
 #include "sound/monitor.h"
 
 class cController;
@@ -42,7 +43,12 @@ public:
     void PitchUpdate(int Pitch);
     void Fade(float Duration, int Level, bool ResetMonitor);
     // Descriptive name: Sets the pitch bend of the sound.
-    void SetPitchBend(int bend); // pitch-bends the sound in mHandle inside a critical section (unnamed)
+    void SetPitchBend(int bend) // pitch-bends the sound in mHandle inside a critical section (unnamed)
+    {
+        SNDSYS_entercritical();
+        SNDpitchbend(mHandle, bend);
+        SNDSYS_leavecritical();
+    }
     // Whether callback is the one this instance calls.
     // Runs the instance's callback, then repositions the sound (the controller is the bank monitor).
     void Update(cController* Monitor, float Time);

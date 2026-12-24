@@ -21,7 +21,8 @@ follows the SSX 3 decomp's process and style.
 
 The toolchain is in place and the build matches. Per-function status (matching, partial, not started, with
 code bytes and a breakdown per file) is in [MATCHING.md](MATCHING.md), and the graphic above shows the same
-totals. The `.text` split follows source-file bounds recovered from the RTTI markers; the bounded files that no
+totals. They leave out the code EA didn't write (Sony's SDK, the compiler's runtime and the C library), which stays
+assembly. The `.text` split follows source-file bounds recovered from the RTTI markers; the bounded files that no
 evidence has named yet are placeholders in `src/_Unknown/`, and the code between bounded files is still
 unsplit assembly. The game's own RTTI has given 343 class names, their vtables and the base classes of 213 of
 them (`doc/name_sources.md`).
@@ -115,6 +116,7 @@ you are deliberately mid-change, and `-c` to re-split from scratch after changin
 | `tools/rtti_extract.py`, `tools/rtti_verify.py`, `tools/rtti_symbols.py` | recover classes, vtables and file markers from the game's RTTI, check them, and write the names into the symbol list |
 | `tools/check_func.py`, `tools/rename_symbol.py`, `tools/worker_setup.sh` | diff a decompiled function against retail with objdiff, give a function its mangled name, prepare a worktree (`doc/decomp_workflow.md`) |
 | `tools/matching_report.py`, `tools/progress.py` | write `MATCHING.md` and `doc/progress.svg` / print the headline numbers (see Progress report) |
+| `tools/not_counted.py` | which code the progress figures leave out: Sony's SDK, the compiler's runtime and the C library, all kept as assembly |
 | `tools/tu_bounds.py` | find source-file bounds in `.text` from the RTTI markers and name them; writes `doc/evidence/tu_bounds_ntsc.tsv` |
 
 ## Progress report
