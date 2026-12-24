@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TU_0016B9A0_H
-#define UNKNOWN_TU_0016B9A0_H
+#ifndef MAIN_RACEPROGRESS_H
+#define MAIN_RACEPROGRESS_H
 
 #include "common.h"
 #include "main/gamedata.h"
@@ -36,4 +36,4 @@ extern bool gPrize6Given;
 // Descriptive name: Set when prize 7 was given.
 extern bool gPrize7Given;
 
-#endif /* UNKNOWN_TU_0016B9A0_H */
+#endif /* MAIN_RACEPROGRESS_H */

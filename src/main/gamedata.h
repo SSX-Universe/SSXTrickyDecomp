@@ -199,6 +199,50 @@ public:
     /* 0x164 */ tSlotValue Values[12];
 };
 
+// Descriptive name: what the player sets in the options menus: sound, pads, display and language. SSX 3 keeps the same
+// settings in a struct of their own too (tBEOptionDB). cGame::Init makes its address and reads the vibration from it.
+// Size 0x6C.
+struct tGameSettings {
+    // Descriptive name: The volume of all sound.
+    /* 0x00 */ float MasterVolume;
+    // Descriptive name: The volume of the music.
+    /* 0x04 */ float MusicVolume;
+    // Descriptive name: The volume of the announcer.
+    /* 0x08 */ float PAVolume;
+    /* 0x0C */ float Unknown165C;
+    // SSX 3 name (iCharVolume): The volume of the characters' speech.
+    /* 0x10 */ float CharVolume;
+    // SSX 3 name (iSFXVolume): The volume of the sound effects.
+    /* 0x14 */ float SFXVolume;
+    // SSX 3 name (iSoundMode): The sound mode the audio is set to.
+    /* 0x18 */ int SoundMode; // 0: sounds aren't placed around the listener
+    /* 0x1C */ int Unknown166C;
+    // Descriptive name: Whether the first player's pad vibrates.
+    /* 0x20 */ int Player1Vibration;
+    // Descriptive name: Whether the second player's pad vibrates.
+    /* 0x24 */ int Player2Vibration;
+    // Descriptive name: Whether speeds are shown in miles an hour.
+    /* 0x28 */ int UseMph;
+    // Descriptive name: The television format the picture is shown in.
+    /* 0x2C */ int DisplayFormat;
+    /* 0x30 */ int Unknown1680;
+    // Descriptive name: The number of the button map file of each player.
+    /* 0x34 */ int PadConfigs[4]; // one per player (copied to the player's slot)
+    /* 0x44 */ int Unknown1694;
+    /* 0x48 */ int Unknown1698;
+    /* 0x4C */ int Unknown169C;
+    // Descriptive name: The number of the camera each view uses.
+    /* 0x50 */ int Cameras[2]; // per view: the camera (getViewNumber)
+    /* 0x58 */ int Unknown16A8;
+    // SSX 3 name (iBrightness): The brightness the player set, less a half.
+    /* 0x5C */ float Brightness; // the filter brightness less 0.5
+    /* 0x60 */ int Unknown16B0;
+    // Descriptive name: Whether the replay offers all its controls, such as marking highlights.
+    /* 0x64 */ int FullReplayControls;
+    // SSX 3 name (iLanguage): The language the player chose.
+    /* 0x68 */ int Language; // the language
+};
+
 // The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
 // roster); the offsets are those the retail code uses from the base gGameData + 8. The options screen
 // reads them through widgets.
@@ -213,44 +257,8 @@ public:
     // Descriptive name: What has been won and unlocked with each rider.
     /* 0x00F8 */ tRiderProgress RiderProgress[12];
     /* 0x1628 */ char PlayerNames[4][10];
-    // Descriptive name: The volume of all sound.
-    /* 0x1650 */ float MasterVolume;
-    // Descriptive name: The volume of the music.
-    /* 0x1654 */ float MusicVolume;
-    // Descriptive name: The volume of the announcer.
-    /* 0x1658 */ float PAVolume;
-    /* 0x165C */ float Unknown165C;
-    // Descriptive name: The volume of the characters' speech.
-    /* 0x1660 */ float SpeechVolume;
-    // Descriptive name: The volume of the sound effects.
-    /* 0x1664 */ float SFXVolume;
-    // Descriptive name: The sound mode the audio is set to.
-    /* 0x1668 */ int SoundMode; // 0: sounds aren't placed around the listener
-    /* 0x166C */ int Unknown166C;
-    // Descriptive name: Whether the first player's pad vibrates.
-    /* 0x1670 */ int Player1Vibration;
-    // Descriptive name: Whether the second player's pad vibrates.
-    /* 0x1674 */ int Player2Vibration;
-    // Descriptive name: Whether speeds are shown in miles an hour.
-    /* 0x1678 */ int UseMph;
-    // Descriptive name: The television format the picture is shown in.
-    /* 0x167C */ int DisplayFormat;
-    /* 0x1680 */ int Unknown1680;
-    // Descriptive name: The number of the button map file of each player.
-    /* 0x1684 */ int PadConfigs[4]; // one per player (copied to the player's slot)
-    /* 0x1694 */ int Unknown1694;
-    /* 0x1698 */ int Unknown1698;
-    /* 0x169C */ int Unknown169C;
-    // Descriptive name: The number of the camera each view uses.
-    /* 0x16A0 */ int Cameras[2]; // per view: the camera (getViewNumber)
-    /* 0x16A8 */ int Unknown16A8;
-    // Descriptive name: The brightness the player set, less a half.
-    /* 0x16AC */ float Brightness; // the filter brightness less 0.5
-    /* 0x16B0 */ int Unknown16B0;
-    // Descriptive name: Whether the replay offers all its controls, such as marking highlights.
-    /* 0x16B4 */ int FullReplayControls;
-    // Descriptive name: The language the player chose.
-    /* 0x16B8 */ int Language; // the language
+    // Descriptive name: The settings of the options menus.
+    /* 0x1650 */ tGameSettings Settings;
     // Descriptive name: The records of each course, three tables for each.
     /* 0x16BC */ tCourseRecords CourseRecords[13]; // table + 0x16C4
     // Descriptive name: The checksum of the saved options, taken with this word zero.
@@ -744,6 +752,7 @@ public:
     void setupStatPoints();
     // Used by other classes; cGameData's own methods read Options directly.
     tGameOptions* getOptions() { return &Options; } // descriptive name
+    tGameSettings* getSettings() { return &Options.Settings; } // descriptive name
     // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage
     // of cFE3DStateRiderProfile), as a method that returns them by value does.
     tRiderBests getRiderBests(int id) const { return Options.RiderProgress[id].Bests; }

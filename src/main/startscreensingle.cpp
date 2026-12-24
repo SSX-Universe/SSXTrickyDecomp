@@ -152,7 +152,7 @@ void cStartScreenSingle::unknownSlot5()
     case 6:
         if (MemCard->IsReadWaiting() == 1) {
             MemCard->SetReadClose();
-            if (Options.Unknown169C) {
+            if (Options.Settings.Unknown169C) {
                 int checksum = Options.Checksum;
                 Options.Checksum = 0;
                 if (func_002CE04C(&Options, sizeof(Options)) != checksum) {
@@ -161,7 +161,7 @@ void cStartScreenSingle::unknownSlot5()
                 }
                 cGameData* table = &gGameData;
                 MEM_copy(&table->Options, &Options, sizeof(Options));
-                int mode = Options.SoundMode;
+                int mode = Options.Settings.SoundMode;
                 if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
                     SSXAUDIO_DeInit();
                     SSXAUDIO_Init(mode);
@@ -171,7 +171,7 @@ void cStartScreenSingle::unknownSlot5()
                 cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
                 tRGB scale = graphics->GetRGBScale();
                 float low = 0.0f;
-                float brightness = Options.Brightness + 0.5f;
+                float brightness = Options.Settings.Brightness + 0.5f;
                 float high = 2.0f;
                 if (brightness < low) {
                     brightness = low;
@@ -181,9 +181,9 @@ void cStartScreenSingle::unknownSlot5()
                 graphics->FilterBrightness = brightness;
                 graphics->SetRGBScale(tRGB(scale));
                 cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
-                    static_cast<GMDisplayFormat>(Options.DisplayFormat));
+                    static_cast<GMDisplayFormat>(Options.Settings.DisplayFormat));
             } else {
-                gGameData.Options.Unknown169C = 0;
+                gGameData.Options.Settings.Unknown169C = 0;
             }
             setState(7);
         }

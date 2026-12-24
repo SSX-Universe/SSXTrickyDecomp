@@ -3,7 +3,7 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
-#include "fe/fe3dscene.h"
+#include "fe/fe3dscenelist.h"
 // This one adds the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/uilistops.h"

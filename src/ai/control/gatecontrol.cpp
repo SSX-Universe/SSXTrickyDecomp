@@ -1,8 +1,58 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "bx/appman.h"
 #include "ai/boarderhandler.h"
 #include "ai/ai.h"
-#ifdef SKIP_ASM
+#include "camera/bxcamera.h"
 #include "ui/overlaycolours.h"
+#endif
+
+INCLUDE_ASM("ai/control/gatecontrol", update__18cSitAndWaitControlRC11tControlCmd);
+#ifdef SKIP_ASM
+void cSitAndWaitControl::update(const tControlCmd& cmd)
+{
+    cGame* game = cAppMan::TheAppMan->Game;
+    if (game->AI->CurrentAIState == 4) {
+        if (ViewIndex >= 0) {
+            (game->Views + ViewIndex)->Camera->startScript("RaceStarted2", 0);
+        }
+        RiderAnim.play(0x1FE, 0, 5);
+        setMotionState(6);
+        setControlState(CS_GetupFromSit);
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/control/gatecontrol", update__20cGetupFromSitControlRC11tControlCmd);
+#ifdef SKIP_ASM
+void cGetupFromSitControl::update(const tControlCmd& cmd)
+{
+    int id = RiderAnim.getCurrentAnimID(0);
+    if (id == 0x1FF || id == 0x221 || RiderAnim.isCurrentAnimEndFlag(0)) {
+        if (id != 0x221) {
+            RiderAnim.play(0x221, 0, 5);
+        }
+        setControlState(CS_Cruise);
+        setMotionState(2);
+        cBoarder* rider = this;
+        rider->Velocity += rider->Forward * 416.66666f;
+    } else {
+        Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    cBoarder* rider = this;
+    rider->Crouch.clear();
+    rider->Brake.clear();
+}
+#endif
+
+INCLUDE_ASM("ai/control/gatecontrol", gainFocus__17cGate2BaseControli);
+#ifdef SKIP_ASM
+void cGate2BaseControl::gainFocus(int previous)
+{
+    if (ViewIndex >= 0) {
+        (cAppMan::TheAppMan->Game->Views + ViewIndex)->Camera->startScript("RaceStarted", 0);
+    }
+}
 #endif
 
 INCLUDE_ASM("ai/control/gatecontrol", update__17cGate2BaseControlRC11tControlCmd);
@@ -133,4 +183,4 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("ai/control/gatecontrol", _GLOBAL_$I$update__17cGate2BaseControlRC11tControlCmd);
+INCLUDE_ASM("ai/control/gatecontrol", _GLOBAL_$I$update__18cSitAndWaitControlRC11tControlCmd);

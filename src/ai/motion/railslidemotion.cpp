@@ -1,8 +1,10 @@
 #include "common.h"
-#include "ai/boarderhandler.h"
-#include "ai/ai.h"
 #ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "ai/boarderhandler.h"
+#include "sound/bxaudio.h"
 #include "ai/aiworld.h"
+#include "main/game.h"
 #include "math/eamath.h"
 #include "math/quat.h"
 #include "object/objunknown346488.h"
