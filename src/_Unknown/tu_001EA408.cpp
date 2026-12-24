@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "tu_001EA408.h"
 #include "_Unknown/tu_001EA408.h"
 #include "bx/appman.h"
 #include "render/dmautil.h"
