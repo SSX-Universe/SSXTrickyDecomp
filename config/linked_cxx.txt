@@ -5,7 +5,7 @@ _Unknown/tu_0022E6A8
 _Unknown/tu_0016B9A0
 util/huffwrite
 _Unknown/tu_0017CC48
-_Unknown/tu_0016DF80
+camera/camfile
 bx/bxutil
 _Unknown/tu_00179238
 _Unknown/tu_001C08A8
@@ -165,7 +165,7 @@ _Unknown/tu_00196E58
 _Unknown/tu_001D9BA8
 _Unknown/tu_0022A3C8
 _Unknown/tu_00235F48
-_Unknown/tu_00167208
+ai/aggressionmanager
 path/aipath
 lib/spch/spchpick
 lib/spch/spchevnt
@@ -191,9 +191,9 @@ bx/blockman
 intersect/treedef
 _Unknown/tu_0022E550
 _Unknown/tu_00166840
-_Unknown/tu_00168360
-_Unknown/tu_00157DA0
-_Unknown/tu_00128470
+main/raceopening
+ai/boardersequence
+ai/boarderground
 bx/bxobjnode
 util/menu
 _Unknown/tu_002C2088
@@ -220,8 +220,8 @@ intersect/aifwddiff
 object/objnodes
 _Unknown/tu_00186BB0
 _Unknown/tu_0014FA00
-_Unknown/tu_0016DD68
-_Unknown/tu_0016E4C0
+camera/camcamera
+camera/camfileload
 _Unknown/tu_00170470
 _Unknown/tu_001714C0
 _Unknown/tu_001845A0
@@ -235,9 +235,9 @@ main/memcard
 bx/ps2main
 render/font
 sound/banksys
-_Unknown/tu_0016E6B0
+camera/camdirector
 _Unknown/tu_001720C0
-_Unknown/tu_001551C0
+ai/ridermetrix
 _Unknown/tu_0017AD10
 _Unknown/tu_0015F060
 _Unknown/tu_001EA408

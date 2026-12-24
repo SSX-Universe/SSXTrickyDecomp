@@ -1,7 +1,7 @@
 #ifndef AI_BOARDERSEQUENCE_H
 #define AI_BOARDERSEQUENCE_H
 
-// The inline functions have out-of-line copies in _Unknown/tu_00157DA0 (#pragma implementation in the .cpp), in the
+// The inline functions have out-of-line copies in ai/boardersequence (#pragma implementation in the .cpp), in the
 // reverse of the declaration order.
 #pragma interface
 

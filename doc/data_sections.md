@@ -86,7 +86,7 @@ come first in its `.rodata`, in the tables' order, before the functions' constan
 defined above the functions with string literals (`{ "Eddie", "Eddi", ... }`), so such a table owns its strings too and
 needs no `INCLUDE_RODATA`. The static initialiser keeps its name if the table is `static`; asm functions of the same
 unit still reach it by its `D_` label. A table that another unit reads must stay global, so it can only go in a unit
-without a static initialiser. Examples: `tu_001F8C98`, `tu_001551C0` (static), `tu_00169E38`, `tu_002010C8` (global).
+without a static initialiser. Examples: `tu_001F8C98`, `ai/ridermetrix` (static), `main/riderstats`, `tu_002010C8` (global).
 
 `tools/undefined_data.py --data` (SSX 3's) lists the variables the C++ uses but nothing defines yet. SSX 3's
 `data_reloc_check.py` isn't ported: `tools/check_bytes.py` and `tools/check_addresses.py` already resolve every
@@ -103,7 +103,7 @@ Things the second round (2026-12-24) added to the steps:
   the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
 - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
-  unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
+  unit's piece that only that unit uses are its own (`ai/trickinfo`'s trick keys, `ai/boardersequence`'s name table).
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
   piece is whole. `gTextCursorVisible` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
   can't start an object's `.data` and belongs to the piece of `gShapeRenderer`, which has a constructor.
@@ -119,7 +119,7 @@ Not moved yet, and why:
 
 - `.sdata`: the matching build compiles with `-G0`, so a definition lands in `.data`.
 - **Built at startup.** `render/fogman` (the 100 sprites), `camera/camcontrol`, `bx/bxutil` (linked in stage B), `intersect/worldline`
-  hold objects with constructors, and `_Unknown/tu_00109858` a float computed from another. Retail's bytes are
+  hold objects with constructors, and `ai/motion/groundmotion` a float computed from another. Retail's bytes are
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
@@ -150,12 +150,12 @@ functions that read it where possible so that GCC doesn't fold its values into t
 - **The symbol often holds more than the table**: strings nothing labels follow it. Add a label at the table's end
   (rounded to 8) in `config/us/rodata_labels.txt` and `INCLUDE_RODATA` the rest.
 - **A table used by one function** is moved by splat into that function's asm file. To define it in C++, give it
-  `force_not_migration:True` in `symbol_addrs.txt` (tu_00168360's eight tables).
+  `force_not_migration:True` in `symbol_addrs.txt` (main/raceopening's eight tables).
 - `INCLUDE_ASM` and `INCLUDE_RODATA` now use `.pushsection`/`.popsection`. GCC writes no section directive between
   two variables, so a definition after an asm block that left `.text` current landed in `.text`.
 
-`_Unknown/tu_00168360` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
-`tu_00168360_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
+`main/raceopening` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
+`main/raceopening_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
 
 ## Stage B: units linked from their compiled C++ (2026-12-24)
 
@@ -224,7 +224,7 @@ library units can both use it.
 - 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C),
   `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
-- one of them keeps functions as asm: `_Unknown/tu_00167208` (2);
+- one of them keeps functions as asm: `ai/aggressionmanager` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x33D810), `util/courseresolve` (0x337CE8),
@@ -235,7 +235,7 @@ The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x
 - An object that comes from C++ must be named by its members elsewhere: `tools/check_callees.py` finds the `D_` names that are left.
 - Many files start with 16 zero bytes in front of "CircFIFOBuff" (camera/camcontrol's are 0x3837F0), from a header that isn't known.
   They are plain `rodata` rows.
-- 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `_Unknown/tu_0016E8F0` reads it, whose own `.data` is at
+- 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `camera/camdata` reads it, whose own `.data` is at
   0x335718, and five units can own it by its place (camera/camcontrol to `_Unknown/tu_001791B8`).
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
 tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.

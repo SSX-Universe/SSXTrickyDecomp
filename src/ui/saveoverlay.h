@@ -16,7 +16,7 @@
 #include "ui/overlayman_callees.h"
 #include "_Unknown/tu_00196128.h"
 #include "render/bxps2tex.h"
-#include "_Unknown/tu_00154688.h"
+#include "ai/trickinfo.h"
 
 // Size 0x438 without the backdrop. Overrides of cMCOverlayManager slots 2, 13, 15, 16, 17, 23, 26 and 47-53.
 class cSaveOverlay : public cMCOverlayManager, public virtual cBackdropOverlay {
