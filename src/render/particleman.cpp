@@ -251,7 +251,7 @@ int cParticleMan::renderSlot(int index)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[28], 0);
     graphics->DrawSprite(slot->Settings.Position, t2Vector(18.871937f, 18.871937f), t2Vector(0.0f, 0.0f), t2Vector(0.5f, 0.5f),
-                         tARGB(slot->Settings.Brightness * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
+                         tARGB(slot->Settings.Alpha * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
     graphics->SetTexture(slot->Settings.TextureId, 0);
     while (particle) {
         graphics->DrawSprite(particle->Position, t2Vector(particle->Size, particle->Size), t2Vector(0.0f, 0.0f),

@@ -278,7 +278,7 @@ public:
 };
 
 // Unnamed functions of the game's own code the lesson system calls.
-// Descriptive name: keeps the view dark for ten frames.
-void startBlack();
+// Descriptive name: keeps the last picture on the screen for ten frames.
+void holdPicture();
 
 #endif /* MAIN_LESSONMAN_H */

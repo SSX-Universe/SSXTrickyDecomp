@@ -2331,7 +2331,7 @@ void cBoarderRender::update()
         updateStreamers();
         if (Unknown3EC) {
             for (int i = 0; i < 2; i++) {
-                cAppMan::TheAppMan->Game->ParticleMan->getSettings(Unknown3F0[i])->Brightness = Unknown00C.X;
+                cAppMan::TheAppMan->Game->ParticleMan->getSettings(Unknown3F0[i])->Alpha = Unknown00C.X;
             }
             t4Vector back0;
             t4Vector front0;

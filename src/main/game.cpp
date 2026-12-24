@@ -429,10 +429,10 @@ void cGame::updateViews()
         t4Matrix& matrix = view; // retail reads three of the rows back through this address, not from the stack
         matrix.transpose();
         Views[i].View.Matrix = matrix;
-        Views[i].View.Unknown50 = bracket(0.054831136f, shot->Unknown18 * 0.5f, 1.3962634f);
+        Views[i].View.Unknown50 = bracket(0.054831136f, shot->FieldOfView * 0.5f, 1.3962634f);
         Views[i].View.Position = t4Vector(shot->Position, 1.0f);
         Views[i].View.Unknown54 = shot->NearPlane < 1.0f ? 1.0f : shot->NearPlane;
-        Views[i].View.Unknown58 = shot->Brightness;
+        Views[i].View.Unknown58 = shot->LastPicture;
     }
 }
 #endif
@@ -595,7 +595,7 @@ void cGame::restart()
         getView(i)->Camera->reset();
     }
     getView(0)->Camera->stopScript(1);
-    startBlack();
+    holdPicture();
     if (Replay) {
         Replay->reset();
     }
@@ -622,7 +622,7 @@ void restartRace(cGame* game)
         game->getView(i)->Camera->reset();
     }
     game->getView(0)->Camera->stopScript(1);
-    startBlack();
+    holdPicture();
     if (game->Replay) {
         game->Replay->reset();
     }

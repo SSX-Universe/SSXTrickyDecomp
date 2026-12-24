@@ -241,7 +241,7 @@ void cPS2GraphicsMan::Init()
     FilterEnabled = true;
     FilterBrightness = 1.0f;
     SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
-    SetScreenBrightness(0.0f);
+    SetLastPictureWeight(0.0f);
     SetTVDisplayFormat(GM_FULLSCREEN);
     ModelSort = MODELSORT_DEPTH;
     SetDisplayMode(512, 448, 24, 24);
@@ -1746,27 +1746,27 @@ tRGB cPS2GraphicsMan::GetRGBScale()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", SetScreenBrightness__15cPS2GraphicsManf);
+INCLUDE_ASM("render/ps2graphicsman", SetLastPictureWeight__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::SetScreenBrightness(float brightness)
+void cPS2GraphicsMan::SetLastPictureWeight(float weight)
 {
     float low = 0.0f;
     float high = 1.0f;
     float level;
-    if (brightness < low) {
+    if (weight < low) {
         level = low;
-    } else if (high < brightness) {
+    } else if (high < weight) {
         level = high;
     } else {
-        level = brightness;
+        level = weight;
     }
     ScreenFade = static_cast<unsigned int>((1.0f - level) * 128.0f);
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", GetScreenBrightness__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", GetLastPictureWeight__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-float cPS2GraphicsMan::GetScreenBrightness()
+float cPS2GraphicsMan::GetLastPictureWeight()
 {
     return 1.0f - static_cast<float>(ScreenFade) * (1.0f / 128.0f);
 }

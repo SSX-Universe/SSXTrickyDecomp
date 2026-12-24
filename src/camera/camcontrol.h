@@ -12,15 +12,13 @@ extern int gReplayCameraOn;
 // Descriptive name: the replay camera.
 extern cBxCamera gReplayCamera;
 
-// The camera control node (RTTI name). Only what decompiled code uses is declared.
+// The camera control node.
 class cCamControl : public cBxObjNode {
 public:
     cCamControl(int bucket);
     virtual ~cCamControl();
     virtual void update();
     virtual void render();
-    // The next three have a copy only behind this unit's static initialiser, so they were inline here; in other files retail
-    // reads the variables themselves.
     // Descriptive name: whether the replay camera is on.
     static int isReplayCameraOn() { return gReplayCameraOn; }
     // Descriptive name: the camera of the replay.
@@ -29,19 +27,18 @@ public:
     static int getReplayCameraRider() { return gReplayCameraRider; }
 };
 
-// The four values and the rider of the replay camera (unnamed): read them, set them, and step one of them.
 // Descriptive name: goes on to the next mode of the replay camera.
-void nextReplayCamera(int); // the argument is not read; both calls (in func_001EB6D0) pass 1
+void nextReplayCamera(int); // the argument is not read
 // Descriptive name: turns the replay camera on for a rider, or off.
-void startReplayCamera(int a, int b);
+void startReplayCamera(int on, int player);
 // Descriptive name: starts the view's fade from dark.
 void startFade();
 // Descriptive name: the mode of the replay camera.
-int getReplayCameraMode(); // the kind of view the camera shows
+int getReplayCameraMode();
 // Descriptive name: the angles, the distance, the zoom and the rider of the replay camera.
-void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
+void getReplayCamera(float* yaw, float* pitch, float* distance, float* fieldOfView, int* rider);
 // Descriptive name: sets the angles, the distance, the zoom and the rider of the replay camera within their limits.
-void setReplayCamera(float a, float b, float c, float d, int rider, int update);
+void setReplayCamera(float yaw, float pitch, float distance, float fieldOfView, int rider, int restart);
 // The commands of moveReplayCamera (descriptive names).
 enum tReplayCameraCommand {
     kReplayCamera_TurnLeft,
