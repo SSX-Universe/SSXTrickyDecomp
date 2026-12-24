@@ -70,6 +70,8 @@ public:
 };
 #endif
 
+INCLUDE_RODATA("fe/fe3dmenu", D_003ACD08);
+
 INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
 #ifdef SKIP_ASM
 cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)

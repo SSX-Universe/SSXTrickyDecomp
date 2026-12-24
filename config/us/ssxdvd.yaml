@@ -838,8 +838,7 @@ segments:
       - [0x2aad00, .rodata, _Unknown/tu_00268940]
       - [0x2ab900, .rodata, fe/fe3danim]
       - [0x2ad528, .rodata, _Unknown/tu_0026CF60]
-      - [0x2add08, rodata]  # "CircFIFOBuff", the first string of fe/fe3dmenu
-      - [0x2add18, .rodata, fe/fe3dmenu]
+      - [0x2add08, .rodata, fe/fe3dmenu]
       - [0x2ae778, .rodata, _Unknown/tu_0026FE50]
       - [0x2ae910, .rodata, _Unknown/tu_00270328]
       - [0x2af4e0, .rodata, fe/fe3dstate]
