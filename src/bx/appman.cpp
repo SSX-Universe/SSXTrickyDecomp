@@ -155,7 +155,7 @@ void cAppMan::OnVBlankEnd()
     int before = static_cast<int>(FracTick);
     FracTick += GameRate;
     int frames = static_cast<int>(FracTick) - before;
-    FracTick = FracTick - static_cast<float>(frames);
+    FracTick -= static_cast<float>(frames);
     if (Pads) {
         while (frames--) {
             Pads->ReadPads();
