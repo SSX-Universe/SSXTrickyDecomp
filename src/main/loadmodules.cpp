@@ -1427,9 +1427,9 @@ void c2PTrackLoad::unknownSlot7()
         drawBackdrop(Slots);
         drawBorder(Slots);
         cFE3DProgressBar bar(0, 0);
-        bar.setStartColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        bar.setEndColour(tVec4F(1.0f, 1.0f, 0.471f, 0.039f));
-        bar.func_002B38A8(tVec4F(1.0f, 1.0f, 0.0f, 0.0f));
+        bar.setStartColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        bar.setEndColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
+        bar.func_002B38A8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
         tRiderStat stats[2][4];
         gGameData.getStats(gGameData.getSlotId(0), stats[0]);
         gGameData.getStats(gGameData.getSlotId(1), stats[1]);
@@ -2152,7 +2152,7 @@ void cFELoadFromQuit::unknownSlot8()
         cTextBlock& message = Unknown6DC;
         message.setFont(&Font0);
         message.init();
-        message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+        message.TextColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
         message.HasShadow = 0;
         message.setScale(1.07f, 1.07f);
         message.setRect(320.0f, 205.0f, 280.0f, 320.0f);
@@ -2471,7 +2471,7 @@ void cRiderRankingLoad::unknownSlot8()
         cTextBlock message;
         message.setFont(&Font0);
         message.init();
-        message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+        message.TextColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
         message.HasShadow = 0;
         message.RightAligned = 0;
         message.Centred = 0;

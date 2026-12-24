@@ -165,7 +165,7 @@ void cStartScreen::func_00183660()
     box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
     cAppMan::TheAppMan->GraphicsMan->SetBlendMode(3);
-    box->TextColour = tVec4F(Unknown3CA8, 1.0f, 1.0f, 1.0f);
+    box->TextColour = tARGB(Unknown3CA8, 1.0f, 1.0f, 1.0f);
     box->draw(-1, 0);
 }
 #endif

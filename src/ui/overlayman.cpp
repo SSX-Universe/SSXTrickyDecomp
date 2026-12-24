@@ -3572,7 +3572,7 @@ void cRaceResultsOverlay::renderFront()
         message.setFont(cScreenOverlay::Unknown04);
         message.init();
         message.setScale(0.8f, 0.8f);
-        message.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+        message.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
         message.AlphaScale = cBackdropOverlay::TextAlpha;
         message.setRect(115.0f, 300.0f, 340.0f, 60.0f);
         if (differences[0] < 0 || (gGameData.countPlayers() == 2 && differences[1] < 0)) {
@@ -3589,7 +3589,7 @@ void cRaceResultsOverlay::renderFront()
         cTextBlock message;
         message.setFont(cScreenOverlay::Unknown04);
         message.init();
-        message.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+        message.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
         message.AlphaScale = cBackdropOverlay::TextAlpha;
         message.setScale(0.8f, 0.8f);
         if (UnknownC4 || UnknownC8) {
@@ -4165,7 +4165,7 @@ void cNextRaceOverlay::renderFront()
     text.setFont(cScreenOverlay::Unknown04);
     text.init();
     text.setScale(0.88f, 0.88f);
-    text.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+    text.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
     text.AlphaScale = TextAlpha;
     if (mode == 5 || mode == 3) {
         text.setRect(116.0f, 346.0f, 380.0f, 100.0f);
@@ -4479,7 +4479,7 @@ void cUnlockedOverlay::renderFront()
         cTextBlock text;
         text.setFont(cScreenOverlay::Unknown04);
         text.init();
-        text.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        text.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         text.setScale(0.85f, 0.85f);
         text.setRect(65.0f, 330.0f, 450.0f, 100.0f);
         if (Unknown1A8) {
@@ -4687,7 +4687,7 @@ void cHiScoreRecordOverlay::renderFront()
         cTextBlock title;
         title.setFont(cScreenOverlay::Unknown08);
         title.init();
-        title.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+        title.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
         title.setUnknown6C(1);
         title.setAlign(1);
         title.AlphaScale = TextAlpha;
@@ -5029,7 +5029,7 @@ void cSaveOverlay::drawCardWarning()
     text.setAlign(1);
     text.setRect(128.0f, 312.0f, 384.0f, 96.0f);
     text.addText(message);
-    text.TextColour = tVec4F(mFlash, 1.0f, 1.0f, 1.0f);
+    text.TextColour = tARGB(mFlash, 1.0f, 1.0f, 1.0f);
     text.draw(-1, 0);
 }
 #endif
@@ -5574,9 +5574,9 @@ void cPointDistributionOverlay::renderFront()
     bar.func_002B3818(0x44);
     bar.func_002B3808(0x42);
     bar.func_002B3810(0x43);
-    bar.setStartColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    bar.setEndColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    bar.func_002B38A8(tVec4F(1.0f, 1.0f, 0.0f, 0.0f));
+    bar.setStartColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    bar.setEndColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    bar.func_002B38A8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
     float height = 10.0f;
     int points = gGameData.getPoints(gGameData.getSlotId(0));
     static int firstPoints = points;
@@ -5625,7 +5625,7 @@ void cPointDistributionOverlay::renderFront()
     cTextBlock help;
     help.setFont(cScreenOverlay::Unknown04);
     help.init();
-    help.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    help.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     help.setUnknown6C(1);
     help.AlphaScale = TextAlpha;
     help.setScale(0.9f, 0.9f);
@@ -5642,7 +5642,7 @@ void cPointDistributionOverlay::renderFront()
         cTextBlock left;
         left.setFont(cScreenOverlay::Unknown04);
         left.init();
-        left.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        left.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         left.AlphaScale = TextAlpha;
         left.setScale(0.8f, 0.8f);
         left.setRect(115.0f, 370.0f, 400.0f, 50.0f);
@@ -5867,7 +5867,7 @@ void cSelectNextVenueOverlay::renderFront()
     cTextBlock text;
     text.setFont(Unknown08);
     text.init();
-    text.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+    text.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
     text.AlphaScale = TextAlpha;
     text.setScale(0.62f, 0.62f);
     text.setRect(134.0f, top + 40.0f, 390.0f, 150.0f);
@@ -6123,7 +6123,7 @@ void cSelectNextEventOverlay::renderFront()
     cTextBlock text;
     text.setFont(Unknown08);
     text.init();
-    text.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+    text.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
     text.AlphaScale = TextAlpha;
     text.setScale(0.62f, 0.62f);
     text.setRect(134.0f, top + 32.0f, 390.0f, 150.0f);

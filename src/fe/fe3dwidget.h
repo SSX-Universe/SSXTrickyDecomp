@@ -87,13 +87,13 @@ public:
         }
     }
     // Descriptive name: Sets the colour used while the widget is focused and enabled.
-    virtual void setFocusedColour(const tVec4F& value) { FocusedColour = value; }
+    virtual void setFocusedColour(const tARGB& value) { FocusedColour = value; }
     // Descriptive name: Sets the colour used while the widget is enabled without the focus.
-    virtual void setUnfocusedColour(const tVec4F& value) { UnfocusedColour = value; }
+    virtual void setUnfocusedColour(const tARGB& value) { UnfocusedColour = value; }
     // Descriptive name: Sets the colour used while the widget is disabled without the focus.
-    virtual void setDisabledColour(const tVec4F& value) { DisabledColour = value; }
+    virtual void setDisabledColour(const tARGB& value) { DisabledColour = value; }
     // Descriptive name: Sets the colour used while the widget is disabled and focused.
-    virtual void setDisabledFocusedColour(const tVec4F& value) { DisabledFocusedColour = value; }
+    virtual void setDisabledFocusedColour(const tARGB& value) { DisabledFocusedColour = value; }
     virtual void getExtent(t4Vector* min, t4Vector* max)
     {
         t4Vector size;
@@ -122,13 +122,13 @@ public:
     // Descriptive name: Whether the widget can be used.
     /* 0xA8 */ int Enabled;
     // Descriptive name: The colour of the widget while it has the focus.
-    /* 0xAC */ tVec4F FocusedColour;
+    /* 0xAC */ tARGB FocusedColour;
     // Descriptive name: The colour of the widget without the focus.
-    /* 0xBC */ tVec4F UnfocusedColour;
+    /* 0xBC */ tARGB UnfocusedColour;
     // Descriptive name: The colour of the widget while it is disabled.
-    /* 0xCC */ tVec4F DisabledColour;
+    /* 0xCC */ tARGB DisabledColour;
     // Descriptive name: The colour of the widget while it is disabled and has the focus.
-    /* 0xDC */ tVec4F DisabledFocusedColour;
+    /* 0xDC */ tARGB DisabledFocusedColour;
     // Descriptive name: The screen the widget belongs to.
     /* 0xEC */ cFE3DState* State;
     // Descriptive name: The widget it belongs to.
