@@ -1,27 +1,14 @@
 #ifndef REALMEM_H
 #define REALMEM_H
 
-// Memory functions of EA's REAL library (plain C).
+// The game's side of memory: its pool, and operator new. EA's own functions are in realmemlib.h.
+#include "realmemlib.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_002CE2C0(const void* data, int size, int flags);
-int func_002CD790(void);
-int MEM_tailsize(int type);
-int func_002CD9B0(void* data);
-int func_002CDA10(void* data);
-
-// Allocates size bytes from the pool; name is the debug name for the memory tracker.
-void* REAL__MEM_alloc(const char* name, int size, int flags);
-int REAL__MEM_free(void* block);
-
-// The pool the game's own allocator hands blocks out of (gBlockMan, 0x1C0 bytes of its header unknown). Only the
-// start and size of the pool's range are known.
-struct tMemPool {
-    /* 0x0 */ int Start;
-    /* 0x4 */ int Size;
-};
-extern struct tMemPool gBlockMan;
+// The pool the game's own allocator hands blocks out of (gBlockMan, a cBlockMan: bx/blockman.h).
+struct tMemPool;
 
 // Allocates from the pool (unnamed in the pool's header; 0x0023D3B0).
 void* MemPool_Alloc(struct tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6);
@@ -34,6 +21,7 @@ void func_0023D420(struct tMemPool* pool, void* block);
 #endif
 
 #ifdef __cplusplus
+#include "bx/blockman.h"
 #include "string.h"
 
 // Whether the block lies in the pool.

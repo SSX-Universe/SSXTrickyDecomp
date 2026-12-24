@@ -682,6 +682,7 @@ __9cBlockMan = 0x0023D148; //type:func
 init__9cBlockManiPC14tBlockPoolDesc = 0x0023D160; //type:func
 purge__9cBlockMan = 0x0023D368; //type:func descriptive
 MemPool_Alloc = 0x0023D3B0; //type:func
+_GLOBAL_$I$__9cBlockMan = 0x0023D448; //type:func
 BXsrand__FUi = 0x0023D498; //type:func
 BXrand__Fv = 0x0023D4A8; //type:func
 func_0023D4C8__FUi = 0x0023D4C8; //type:func
