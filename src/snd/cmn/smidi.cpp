@@ -4,21 +4,39 @@
 #include "snd_internal.h"
 #endif
 
+#ifdef SKIP_ASM
+// The MIDI events: the high half of the status byte.
+#define MIDI_NOTEOFF 0x80
+#define MIDI_NOTEON 0x90
+#define MIDI_CONTROL 0xB0
+#define MIDI_PROGRAM 0xC0
+#define MIDI_PITCHBEND 0xE0
+#define MIDI_META 0xF0
+#define MIDIMETA_ENDOFTRACK 0x2F
+
+// The controls that the player knows. The two for repeating are EA's own.
+#define MIDICONTROL_VOLUME 7
+#define MIDICONTROL_PAN 10
+#define MIDICONTROL_REPEATSTART 20
+#define MIDICONTROL_REPEATEND 30
+#endif
+
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midigetseqindex__Fi);
 #ifdef SKIP_ASM
+// The slot of the sequence with this handle, the low 5 bits.
 int SNDI_midigetseqindex(int handle)
 {
     int index;
 
     if (handle < 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
-    index = handle & 0x1F;
+    index = handle & 31;
     if (index >= 16) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     if (sndms.ssi[index].seqhandle != handle) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     return index;
 }
@@ -26,6 +44,7 @@ int SNDI_midigetseqindex(int handle)
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midiupdatefade__Fi);
 #ifdef SKIP_ASM
+// Steps a sequence's fade and applies the volume to its notes. Returns 1 if that stopped the sequence.
 int SNDI_midiupdatefade(int seqindex)
 {
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
@@ -44,7 +63,7 @@ int SNDI_midiupdatefade(int seqindex)
         SNDseqstop(seq->seqhandle);
         return 1;
     }
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
         SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->shandle >= 0) {
             SNDvol(partial->shandle, static_cast<int>(seq->smc[partial->channel].vol) * (seq->progvol >> 16) >> 7);
@@ -56,11 +75,12 @@ int SNDI_midiupdatefade(int seqindex)
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midiseqover__Fi);
 #ifdef SKIP_ASM
+// 1 once none of a sequence's notes sounds any more.
 int SNDI_midiseqover(int seqindex)
 {
     int over = 1;
 
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
         SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->shandle >= 0 && SNDVOICEI_get(partial->shandle) >= 0) {
             over = 0;
@@ -80,14 +100,14 @@ void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     SNDMIDIPARTIAL* partial = 0;
     SNDPLAYOPTS opts;
-    int end = lastpartial + 25;
+    int end = lastpartial + MIDI_NUMPARTIALS + 1;
     int found = 0;
     int i;
     int bank;
     int patch;
 
     for (i = ++lastpartial; i < end; i++) {
-        lastpartial = i % 24;
+        lastpartial = i % MIDI_NUMPARTIALS;
         partial = &sndms.smp[lastpartial];
         if (SNDVOICEI_get(partial->shandle) < 0) {
             found = 1;
@@ -128,6 +148,7 @@ void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsenoteoff__Fiii);
 #ifdef SKIP_ASM
+// Releases a note.
 void SNDI_midiparsenoteoff(int seqindex, int channel, int key)
 {
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
@@ -144,20 +165,21 @@ void SNDI_midiparsenoteoff(int seqindex, int channel, int key)
             return;
         }
         i++;
-    } while (i < 24);
+    } while (i < MIDI_NUMPARTIALS);
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsecontrol__FiP11SNDMIDICHANii);
 #ifdef SKIP_ASM
+// Handles a control event: volume and pan, for the notes that are sounding too, and the start and end of a part to repeat.
 void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int control)
 {
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     int i;
 
-    if (control == 20) {
+    if (control == MIDICONTROL_REPEATSTART) {
         seq->prepeatpos = ++seq->psongpos;
-    } else if (control == 30) {
+    } else if (control == MIDICONTROL_REPEATEND) {
         if (seq->numrepeats >= 127) {
             seq->numrepeats = *seq->psongpos;
         }
@@ -167,17 +189,17 @@ void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int cont
         } else {
             seq->psongpos++;
         }
-    } else if (control == 7) {
+    } else if (control == MIDICONTROL_VOLUME) {
         smc->vol = *seq->psongpos++;
-        for (i = 0; i < 24; i++) {
+        for (i = 0; i < MIDI_NUMPARTIALS; i++) {
             SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == seqindex && partial->channel == channel) {
                 SNDvol(partial->shandle, static_cast<int>(smc->vol) * (seq->progvol >> 16) >> 7);
             }
         }
-    } else if (control == 10) {
+    } else if (control == MIDICONTROL_PAN) {
         smc->azimuth10 = SNDI_pantoazimuth(*seq->psongpos++) >> 6;
-        for (i = 0; i < 24; i++) {
+        for (i = 0; i < MIDI_NUMPARTIALS; i++) {
             SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == seqindex && partial->channel == channel) {
                 SND3dpos(partial->shandle, ((smc->azimuth10 << 6) + seq->azimuth) & 0xFFFF, 0);
@@ -191,13 +213,14 @@ void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int cont
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsepitchbend__FiP11SNDMIDICHANii);
 #ifdef SKIP_ASM
+// Bends a channel's notes. The value is 14 bits, the low half first; the library uses the high 7.
 void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int lsb)
 {
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     int msb = *seq->psongpos++;
 
     smc->bend = ((msb << 7) + lsb) / 128;
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
         SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->channel == channel) {
             SNDpitchbend(partial->shandle, smc->bend);
@@ -228,7 +251,7 @@ void SNDI_midiprocesstick(int seqindex)
     seq->psongpos = readpos + 1;
     data = readpos[1];
     seq->psongpos = readpos - 1;
-    if (hi == 0xF0 && data == 0x2F) {
+    if (hi == MIDI_META && data == MIDIMETA_ENDOFTRACK) {
         if (SNDI_midiseqover(seqindex)) {
             SNDseqstop(seq->seqhandle);
         }
@@ -246,23 +269,23 @@ void SNDI_midiprocesstick(int seqindex)
         channel = status & 0xF;
         smc = &seq->smc[channel];
         switch (hi) {
-        case 0x90:
+        case MIDI_NOTEON:
             SNDI_midiparsenoteon(seqindex, smc, channel, data);
             break;
-        case 0x80:
+        case MIDI_NOTEOFF:
             SNDI_midiparsenoteoff(seqindex, channel, data);
             break;
-        case 0xB0:
+        case MIDI_CONTROL:
             SNDI_midiparsecontrol(seqindex, smc, channel, data);
             break;
-        case 0xE0:
+        case MIDI_PITCHBEND:
             SNDI_midiparsepitchbend(seqindex, smc, channel, data);
             break;
-        case 0xC0:
+        case MIDI_PROGRAM:
             smc->patch = data;
             break;
-        case 0xF0:
-            if (data == 0x2F) {
+        case MIDI_META:
+            if (data == MIDIMETA_ENDOFTRACK) {
                 if (SNDI_midiseqover(seqindex)) {
                     SNDseqstop(seq->seqhandle);
                 } else {
@@ -276,7 +299,7 @@ void SNDI_midiprocesstick(int seqindex)
         if (delta != 0) {
             break;
         }
-        if (seq->status != 3) {
+        if (seq->status != SEQSTATUS_PLAYING) {
             break;
         }
     }
@@ -286,17 +309,18 @@ void SNDI_midiprocesstick(int seqindex)
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midiserver__Fv);
 #ifdef SKIP_ASM
+// The 100 Hz client: steps every playing sequence as far as its tempo says.
 void SNDI_midiserver(void)
 {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < MIDI_NUMSEQS; i++) {
         SNDSEQINSTANCE* seq = &sndms.ssi[i];
-        if (seq->status == 3) {
+        if (seq->status == SEQSTATUS_PLAYING) {
             if (seq->fadepertick != 0 && SNDI_midiupdatefade(i)) {
                 continue;
             }
             unsigned int tick = seq->servertick * seq->tempo / 100;
             seq->servertick++;
-            while (tick >= seq->miditick && seq->status == 3) {
+            while (tick >= seq->miditick && seq->status == SEQSTATUS_PLAYING) {
                 SNDI_midiprocesstick(i);
                 seq->miditick++;
             }
@@ -310,17 +334,17 @@ INCLUDE_ASM("snd/cmn/smidi", SNDmidiinit);
 int SNDmidiinit(void)
 {
     SNDSYS_entercritical();
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
         SNDMIDIPARTIAL* partial = &sndms.smp[i];
         partial->channel = -1;
         partial->key = 0;
         partial->velocity = 0;
         partial->shandle = -1;
     }
-    for (int j = 0; j < 16; j++) {
+    for (int j = 0; j < MIDI_NUMSEQS; j++) {
         SNDSEQINSTANCE* seq = &sndms.ssi[j];
         seq->seqhandle = -1;
-        seq->status = 0;
+        seq->status = SEQSTATUS_FREE;
     }
     SNDSYS_add100hzclient(SNDI_midiserver);
     sndgs.midirestore = SNDmidirestore;
@@ -344,10 +368,11 @@ int SNDmidirestore(void)
 
 INCLUDE_ASM("snd/cmn/smidi", SNDmidistopall);
 #ifdef SKIP_ASM
+// Stops every sequence.
 int SNDmidistopall(void)
 {
     SNDSYS_entercritical();
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < MIDI_NUMSEQS; i++) {
         SNDseqstop(sndms.ssi[i].seqhandle);
     }
     SNDSYS_leavecritical();
@@ -366,8 +391,8 @@ int SNDseqstop(int handle)
         return index;
     }
     seq = &sndms.ssi[index];
-    if (seq->status != 0) {
-        for (int i = 0; i < 24; i++) {
+    if (seq->status != SEQSTATUS_FREE) {
+        for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
             SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == index) {
                 if (partial->shandle >= 0) {
@@ -380,7 +405,7 @@ int SNDseqstop(int handle)
             }
         }
         seq->seqhandle = -1;
-        seq->status = 2;
+        seq->status = SEQSTATUS_STOPPED;
         return 0;
     }
     return -1;

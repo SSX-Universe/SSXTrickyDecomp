@@ -34,9 +34,9 @@
 #include "ui/textblock.h"
 #include "render/font.h"
 #include "render/2drender.h"
-// The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "ui/overlaypictures.h"
 
 // Descriptive name: The pictures of the replay's help and where they go.
 extern tButtonListPicture kReplayHelpPictures[13];
@@ -44,30 +44,36 @@ extern tButtonListPicture kReplayHelpPictures[13];
 extern tButtonListText kReplayHelpTexts[18];
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive names: the stick that moves the camera, and what else is read while a button repeats.
+enum { REPLAY_CAMERA_STICK = PAD_RJOY_UP | PAD_RJOY_DOWN | PAD_RJOY_RIGHT | PAD_RJOY_LEFT };
+enum { REPLAY_ALWAYS_READ = REPLAY_CAMERA_STICK | PAD_LSHIFT };
+#endif
+
 INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
 #ifdef SKIP_ASM
 cReplayControlOverlay::cReplayControlOverlay()
 {
-    copyText(Unknown3F0, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVReplayTitle));
+    copyText(Title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVReplayTitle));
     MessageFont = cAppMan::TheAppMan->MenuFont;
-    Unknown34C = cAppMan::TheAppMan->TitleFont;
+    TitleFont = cAppMan::TheAppMan->TitleFont;
     tRect extent;
-    MessageFont->textExtent(Unknown3F0, &extent, 1.0f);
-    Unknown370 = extent.W;
-    Unknown374 = MessageFont->MaxCharHeight;
+    MessageFont->textExtent(Title, &extent, 1.0f);
+    TitleWidth = extent.W;
+    TitleHeight = MessageFont->MaxCharHeight;
     ViewStart = 0;
     Player = -1;
-    Unknown488 = 1;
-    Unknown48C = 1;
+    PanelSize = 1;
+    MaxPanelSize = 1;
     RepeatFrames = 0;
     RepeatButton = 0;
     MarkStartTick = 0;
-    Unknown470 = 0;
+    FrameCount = 0;
     PanelMoving = false;
     MessageAlpha = 0.0f;
-    Unknown47C = 0;
+    MessageFrames = 0;
     MessageText = 0;
-    Unknown4A8 = false;
+    FullControls = false;
 }
 #endif
 
@@ -87,8 +93,8 @@ void cReplayControlOverlay::updateOverlay()
     }
     slidePanel();
     if (MessageAlpha > 0.0f) {
-        if (Unknown47C > 0) {
-            Unknown47C--;
+        if (MessageFrames > 0) {
+            MessageFrames--;
         } else {
             MessageAlpha -= 0.016f;
             if (MessageAlpha < 0.0f) {
@@ -96,25 +102,25 @@ void cReplayControlOverlay::updateOverlay()
             }
         }
     }
-    if (Unknown474) {
-        if (Unknown474 < 0) {
-            Unknown474 += 5;
-            if (Unknown474 > 0) {
-                Unknown474 = 0;
+    if (ScrollOffset) {
+        if (ScrollOffset < 0) {
+            ScrollOffset += 5;
+            if (ScrollOffset > 0) {
+                ScrollOffset = 0;
             }
         } else {
-            Unknown474 -= 5;
-            if (Unknown474 < 0) {
-                Unknown474 = 0;
+            ScrollOffset -= 5;
+            if (ScrollOffset < 0) {
+                ScrollOffset = 0;
             }
         }
     }
-    if (Unknown49C) {
+    if (IsDimmed) {
         return;
     }
-    Unknown470++;
-    if (Unknown470 > 60) {
-        Unknown470 = 0;
+    FrameCount++;
+    if (FrameCount > 60) {
+        FrameCount = 0;
     }
     if (cAppMan::TheAppMan->Game->Replay->isPlaybackStart()) {
         return;
@@ -131,61 +137,61 @@ void cReplayControlOverlay::updateOverlay()
     int repeat = RepeatFrames;
     RepeatFrames = 0;
     if (RepeatButton) {
-        pressed &= RepeatButton | 0x1E00200;
-        held &= RepeatButton | 0x1E00200;
+        pressed &= RepeatButton | REPLAY_ALWAYS_READ;
+        held &= RepeatButton | REPLAY_ALWAYS_READ;
     }
     if (!(held & RepeatButton)) {
         repeat = 0;
     }
     RepeatButton = 0;
-    if (pressed & 1) {
-        if (Unknown488 < Unknown48C) {
+    if (pressed & PAD_DPAD_UP) {
+        if (PanelSize < MaxPanelSize) {
             gpBXAudio->PlayReplayPanelMove();
             PanelMoving = true;
-            Unknown488++;
+            PanelSize++;
         }
-    } else if (pressed & 2) {
-        if (Unknown488 > 0) {
+    } else if (pressed & PAD_DPAD_DOWN) {
+        if (PanelSize > 0) {
             gpBXAudio->PlayReplayPanelMove();
             PanelMoving = true;
-            Unknown488--;
+            PanelSize--;
         }
     }
-    if (held & 0x200000) {
-        if (getReplayCameraMode() == 8) {
-            if (held & 0x200) {
-                moveReplayCamera(6, 1.0f);
+    if (held & PAD_RJOY_UP) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
+            if (held & PAD_LSHIFT) {
+                moveReplayCamera(kReplayCamera_ZoomIn, 1.0f);
             } else {
-                moveReplayCamera(2, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnUp, 1.0f);
             }
         }
-    } else if (held & 0x400000) {
-        if (getReplayCameraMode() == 8) {
-            if (held & 0x200) {
-                moveReplayCamera(7, 1.0f);
+    } else if (held & PAD_RJOY_DOWN) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
+            if (held & PAD_LSHIFT) {
+                moveReplayCamera(kReplayCamera_ZoomOut, 1.0f);
             } else {
-                moveReplayCamera(3, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnDown, 1.0f);
             }
         }
-    } else if (held & 0x1000000) {
-        if (getReplayCameraMode() == 8) {
-            if (held & 0x200) {
-                moveReplayCamera(8, 1.0f);
+    } else if (held & PAD_RJOY_LEFT) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
+            if (held & PAD_LSHIFT) {
+                moveReplayCamera(kReplayCamera_Closer, 1.0f);
             } else {
-                moveReplayCamera(0, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnLeft, 1.0f);
             }
         }
-    } else if (held & 0x800000) {
-        if (getReplayCameraMode() == 8) {
-            if (held & 0x200) {
-                moveReplayCamera(9, 1.0f);
+    } else if (held & PAD_RJOY_RIGHT) {
+        if (getReplayCameraMode() == kCameraMode_Manual) {
+            if (held & PAD_LSHIFT) {
+                moveReplayCamera(kReplayCamera_Farther, 1.0f);
             } else {
-                moveReplayCamera(1, 1.0f);
+                moveReplayCamera(kReplayCamera_TurnRight, 1.0f);
             }
         }
     } else {
-        int frameStep = held & 0x200;
-        if (frameStep && (pressed & 0x1000)) {
+        int frameStep = held & PAD_LSHIFT;
+        if (frameStep && (pressed & PAD_LSHIFT2)) {
             gpBXAudio->ClearAndPurge(0);
             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
             if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -197,7 +203,7 @@ void cReplayControlOverlay::updateOverlay()
                 playMoveSound();
                 command = 7;
             }
-        } else if (frameStep && (pressed & 0x2000)) {
+        } else if (frameStep && (pressed & PAD_RSHIFT2)) {
             gpBXAudio->ClearAndPurge(0);
             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
             if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -210,9 +216,9 @@ void cReplayControlOverlay::updateOverlay()
                 playMoveSound();
                 command = 7;
             }
-        } else if (!frameStep || (held & 0x2000)) {
-            if ((pressed & 0x1000) || (held & 0x1000)) {
-                RepeatButton = 0x1000;
+        } else if (!frameStep || (held & PAD_RSHIFT2)) {
+            if ((pressed & PAD_LSHIFT2) || (held & PAD_LSHIFT2)) {
+                RepeatButton = PAD_LSHIFT2;
                 if (repeat && repeat < 15) {
                     RepeatFrames = ++repeat;
                 } else {
@@ -222,7 +228,7 @@ void cReplayControlOverlay::updateOverlay()
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Game->Replay->PlaybackTick) {
                             gpBXAudio->ClearAndPurge(0);
-                            if (pressed & 0x1000) {
+                            if (pressed & PAD_LSHIFT2) {
                                 playMoveSound();
                             }
                             command = 3;
@@ -234,8 +240,8 @@ void cReplayControlOverlay::updateOverlay()
                         RepeatButton = 0;
                     }
                 }
-            } else if ((pressed & 0x2000) || (held & 0x2000)) {
-                RepeatButton = 0x2000;
+            } else if ((pressed & PAD_RSHIFT2) || (held & PAD_RSHIFT2)) {
+                RepeatButton = PAD_RSHIFT2;
                 if (repeat && repeat < 15) {
                     RepeatFrames = ++repeat;
                 } else {
@@ -246,7 +252,7 @@ void cReplayControlOverlay::updateOverlay()
                         if (cAppMan::TheAppMan->Game->Replay->PlaybackTick !=
                             cAppMan::TheAppMan->Game->Replay->RecordTick) {
                             gpBXAudio->ClearAndPurge(0);
-                            if (pressed & 0x2000) {
+                            if (pressed & PAD_RSHIFT2) {
                                 playMoveSound();
                             }
                             command = 4;
@@ -258,19 +264,19 @@ void cReplayControlOverlay::updateOverlay()
                         RepeatButton = 0;
                     }
                 }
-            } else if ((pressed & 0x400) || (held & 0x400)) {
-                if (Unknown4A8 && !cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
+            } else if ((pressed & PAD_RSHIFT) || (held & PAD_RSHIFT)) {
+                if (FullControls && !cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
                     if (!repeat || repeat >= 15) {
-                        if (pressed & 0x400) {
+                        if (pressed & PAD_RSHIFT) {
                             playMoveSound();
                         }
                         command = 5;
                     }
-                    RepeatButton = 0x400;
+                    RepeatButton = PAD_RSHIFT;
                     RepeatFrames = ++repeat;
                 }
-            } else if (pressed & 0x20) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_TRIANGLE) {
+                if (FullControls) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (!cAppMan::TheAppMan->Game->Replay->PlaybackTick) {
@@ -287,8 +293,8 @@ void cReplayControlOverlay::updateOverlay()
                         command = 7;
                     }
                 }
-            } else if (pressed & 0x40) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_CIRCLE) {
+                if (FullControls) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (!cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
@@ -308,8 +314,8 @@ void cReplayControlOverlay::updateOverlay()
                         command = 7;
                     }
                 }
-            } else if (pressed & 0x10) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_SQUARE) {
+                if (FullControls) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Game->Replay->removeHighlight()) {
@@ -321,7 +327,7 @@ void cReplayControlOverlay::updateOverlay()
                         command = 7;
                     }
                 }
-            } else if (pressed & 0x800) {
+            } else if (pressed & PAD_X) {
                 if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                     if (!cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
                         command = 6;
@@ -333,44 +339,44 @@ void cReplayControlOverlay::updateOverlay()
                     playMoveSound();
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                 }
-            } else if (pressed & 0x80) {
+            } else if (pressed & PAD_START) {
                 // nothing
-            } else if (pressed & 0x100) {
+            } else if (pressed & PAD_SELECT) {
                 playMoveSound();
                 gpBXAudio->PlayReplayCameraChange();
                 nextReplayCamera(1);
-                if (!Unknown4A8 && getReplayCameraMode() == 8) {
+                if (!FullControls && getReplayCameraMode() == kCameraMode_Manual) {
                     nextReplayCamera(1);
                 }
                 cAppMan::TheAppMan->Game->Replay->updateCameraCut(
                     cAppMan::TheAppMan->Game->Replay->PlaybackTick);
-            } else if (pressed & 0xC) {
+            } else if (pressed & (PAD_DPAD_RIGHT | PAD_DPAD_LEFT)) {
                 if (cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated >= 2) {
                     playMoveSound();
                     cAppMan::TheAppMan->Game->Replay->applyCamera();
-                    if (pressed & 4) {
-                        moveReplayCamera(4, 1.0f);
+                    if (pressed & PAD_DPAD_RIGHT) {
+                        moveReplayCamera(kReplayCamera_NextRider, 1.0f);
                     } else {
-                        moveReplayCamera(5, 1.0f);
+                        moveReplayCamera(kReplayCamera_PreviousRider, 1.0f);
                     }
                     gWorldTriggerManager->Update();
                     gpBXAudio->UpdateCrowdAnticipation(cAppMan::TheAppMan->Game->CurrentView);
                     cAppMan::TheAppMan->Game->Replay->updateCameraCut(
                         cAppMan::TheAppMan->Game->Replay->PlaybackTick);
                 }
-            } else if (pressed & 0x100000) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_LJOY_LEFT) {
+                if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
-                        Unknown430.clear();
+                        Playlist.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
-                            Unknown430.add(SaveInfo.Slots[i]);
+                            Playlist.add(SaveInfo.Slots[i]);
                         }
-                        if (Unknown430.count() > 0) {
-                            if (Unknown430.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
+                        if (Playlist.count() > 0) {
+                            if (Playlist.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
                                 command = 10;
-                                Unknown430.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
-                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Unknown430);
+                                Playlist.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
+                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                             }
                         } else {
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
@@ -381,18 +387,18 @@ void cReplayControlOverlay::updateOverlay()
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
                 }
-            } else if (pressed & 0x80000) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_LJOY_RIGHT) {
+                if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
-                        Unknown430.clear();
+                        Playlist.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
-                            Unknown430.add(SaveInfo.Slots[i]);
+                            Playlist.add(SaveInfo.Slots[i]);
                         }
-                        if (Unknown430.count() > 0) {
-                            if (Unknown430.seekNext(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
+                        if (Playlist.count() > 0) {
+                            if (Playlist.seekNext(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
                                 command = 9;
-                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Unknown430);
+                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                             }
                         } else {
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
@@ -403,23 +409,23 @@ void cReplayControlOverlay::updateOverlay()
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
                 }
-            } else if (pressed & 0x20000) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_LJOY_UP) {
+                if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
-                        Unknown430.clear();
+                        Playlist.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
                             cHighlight* slot = SaveInfo.Slots[i];
                             int end = slot->Frame->FrameStartTick + slot->Unknown04;
                             int tick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
                             if (end >= tick) {
-                                Unknown430.add(slot);
+                                Playlist.add(slot);
                             }
                         }
-                        if (Unknown430.count() > 0) {
+                        if (Playlist.count() > 0) {
                             playMoveSound();
                             command = 6;
-                            Unknown430.setCurrent(0);
-                            cAppMan::TheAppMan->Game->Replay->setPlaylist(&Unknown430);
+                            Playlist.setCurrent(0);
+                            cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                         }
                     } else {
                         command = 7;
@@ -427,16 +433,16 @@ void cReplayControlOverlay::updateOverlay()
                         cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     }
                 }
-            } else if (pressed & 0x40000) {
-                if (Unknown4A8 && Unknown430.count() > 0) {
+            } else if (pressed & PAD_LJOY_DOWN) {
+                if (FullControls && Playlist.count() > 0) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (!cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         playMoveSound();
                         command = 7;
                     }
                 }
-            } else if (pressed & 0x8000) {
-                if (Unknown4A8) {
+            } else if (pressed & PAD_RJOY) {
+                if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Game->Replay->hasCameraRoom()) {
                             if (cAppMan::TheAppMan->Game->Replay->addCameraCut(
@@ -455,7 +461,7 @@ void cReplayControlOverlay::updateOverlay()
             }
         }
     }
-    if ((held & 0x1E00000) && Unknown4A8 && getReplayCameraMode() == 8) {
+    if ((held & REPLAY_CAMERA_STICK) && FullControls && getReplayCameraMode() == kCameraMode_Manual) {
         cAppMan::TheAppMan->Game->Replay->updateCameraCut(
             cAppMan::TheAppMan->Game->Replay->PlaybackTick);
     }
@@ -474,18 +480,17 @@ void cReplayControlOverlay::updateOverlay()
     cAppMan::TheAppMan->Game->Replay->fillSaveInfo(&SaveInfo);
     if (SaveInfo.Unknown04 > 0 && SaveInfo.Unknown04 < 1800) {
         ViewTicks = SaveInfo.Unknown04;
-        Unknown468 = 1;
+        ScrollTicks = 1;
     } else {
         ViewTicks = 1800;
-        Unknown468 = ViewTicks / 10;
+        ScrollTicks = ViewTicks / 10;
     }
 }
 #endif
 
 #ifdef SKIP_ASM
 // Descriptive names: numPlayers is the number of players, and findPadPlayer sets the overlay's player to the one whose
-// pad the menus read, or leaves it alone when there is none. Written in place, the two onShow are at 94.5% and
-// 93.1%; with these they match.
+// pad the menus read, or leaves it alone when there is none.
 inline int numPlayers()
 {
     return cAppMan::TheAppMan->getGame()->AI->NumberOfPlayersAllocated;
@@ -519,7 +524,7 @@ INCLUDE_ASM("ui/replayoverlay", onShow__21cReplayControlOverlayi);
 void cReplayControlOverlay::onShow(int arg)
 {
     Player = 0;
-    Unknown4A8 = gGameData.Options.Settings.FullReplayControls == 1;
+    FullControls = gGameData.Options.Settings.FullReplayControls == 1;
     findPadPlayer(this);
     int player = Player;
     if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
@@ -529,24 +534,24 @@ void cReplayControlOverlay::onShow(int arg)
     Player = cAppMan::TheAppMan->Game->Replay->Player;
     cAppMan::TheAppMan->Game->Replay->fillSaveInfo(&SaveInfo);
     cAppMan::TheAppMan->Game->Replay->Cmd = 1;
-    if (Unknown4A8) {
-        Unknown354 = 360.0f;
-        Unknown358 = 105.0f;
-        Unknown48C = 2;
-        Unknown488 = 1;
+    if (FullControls) {
+        ControlsTop = 360.0f;
+        FullTop = 105.0f;
+        MaxPanelSize = 2;
+        PanelSize = 1;
     } else {
-        Unknown358 = Unknown354 = 360.0f;
-        Unknown48C = 1;
-        Unknown488 = 0;
+        FullTop = ControlsTop = 360.0f;
+        MaxPanelSize = 1;
+        PanelSize = 0;
     }
-    Unknown360 = 640.0f;
+    PanelRight = 640.0f;
     PanelLeft = 0.0f;
-    Unknown364 = 640.0f;
-    Unknown36C = 320.0f;
-    Unknown49C = false;
-    Unknown498 = false;
+    PanelWidth = 640.0f;
+    PanelCentre = 320.0f;
+    IsDimmed = false;
+    IsHidden = false;
     MarkStartTick = 0;
-    Unknown474 = 0;
+    ScrollOffset = 0;
     snapPanel();
 }
 #endif
@@ -555,10 +560,10 @@ INCLUDE_ASM("ui/replayoverlay", snapPanel__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::snapPanel()
 {
-    if (Unknown488 == 2) {
-        PanelTop = Unknown358;
-    } else if (Unknown488 == 1) {
-        PanelTop = Unknown354;
+    if (PanelSize == 2) {
+        PanelTop = FullTop;
+    } else if (PanelSize == 1) {
+        PanelTop = ControlsTop;
     } else {
         PanelTop = 480.0f;
     }
@@ -572,10 +577,10 @@ void cReplayControlOverlay::slidePanel()
     float target = PanelTop;
     PanelMoving = false;
     float rest;
-    if (Unknown488 == 2) {
-        rest = Unknown358;
-    } else if (Unknown488 == 1) {
-        rest = Unknown354;
+    if (PanelSize == 2) {
+        rest = FullTop;
+    } else if (PanelSize == 1) {
+        rest = ControlsTop;
     } else {
         rest = 480.0f;
     }
@@ -613,7 +618,7 @@ INCLUDE_ASM("ui/replayoverlay", renderBack__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::renderBack()
 {
-    if (!cAppMan::TheAppMan->Game->LessonMan && !Unknown498) {
+    if (!cAppMan::TheAppMan->Game->LessonMan && !IsHidden) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetBlendMode(3);
         graphics->SetTextureClamp(1, 0);
@@ -622,15 +627,15 @@ void cReplayControlOverlay::renderBack()
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
         tARGB red(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB yellow(1.0f, 1.0f, 0.8784314f, 0.13725491f);
-        if (Unknown49C) {
+        if (IsDimmed) {
             shadow = tARGB(0.25f, 0.4f, 0.4f, 0.4f);
             white = tARGB(0.5f, 0.4f, 0.4f, 0.4f);
             red = tARGB(1.0f, 0.4f, 0.0f, 0.0f);
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
         }
-        if (PanelMoving || Unknown488) {
-            float width = getOverlayPicture(0x37)->Width;
-            float height = getOverlayPicture(0x37)->Height;
+        if (PanelMoving || PanelSize) {
+            float width = getOverlayPicture(PICTURE_PANEL_CORNER)->Width;
+            float height = getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
             float scale = 340.0f / width;
             float top = PanelTop - 26.0f;
             float bottomEdge = height * 0.21f;
@@ -638,42 +643,43 @@ void cReplayControlOverlay::renderBack()
             float half = scale * width;
             float sideEdge = half * 0.455f;
             graphics->SetDrawLayer(0xA);
-            if (Unknown49C) {
+            if (IsDimmed) {
                 gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
-                drawPicture(-5, 0.0f, 0.0f, 0, 640.0f, 480.0f);
+                drawPicture(PICTURE_PLAIN, 0.0f, 0.0f, 0, 640.0f, 480.0f);
                 gShapeRenderer.setColour(0.5f, 0.5f, 0.5f, 0.5f);
             } else {
                 gShapeRenderer.setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
-                drawPicture(-5, PanelLeft, PanelTop, 0, Unknown364, 480.0f - PanelTop);
-                drawPicture(-5, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f, height - bottomEdge - topEdge);
+                drawPicture(PICTURE_PLAIN, PanelLeft, PanelTop, 0, PanelWidth, 480.0f - PanelTop);
+                drawPicture(PICTURE_PLAIN, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f,
+                    height - bottomEdge - topEdge);
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             }
             graphics->SetDrawLayer(0xC);
-            drawPicture(0x37, -20.0f, top, 2, scale, 1.0f);
-            drawPicture(0x37, 320.0f, top, 3, scale, 1.0f);
+            drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, 2, scale, 1.0f);
+            drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, 3, scale, 1.0f);
         }
         graphics->SetDrawLayer(0xD);
         if (!PanelMoving) {
             float width;
-            if (Unknown488 == Unknown48C) {
+            if (PanelSize == MaxPanelSize) {
                 width = MessageFont->textExtent(appText(kOVHelpOff), 0, 1.0f);
             } else {
                 width = MessageFont->textExtent(appText(kOVHelpOn), 0, 1.0f);
             }
             graphics->SetDrawLayer(0xE);
             gShapeRenderer.setColour(shadow);
-            drawPicture(0x61, Unknown360 - width - 42.0f, PanelTop - 43.0f, 0x60, 1.0f, 1.0f);
+            drawPicture(PICTURE_DPAD, PanelRight - width - 42.0f, PanelTop - 43.0f, 0x60, 1.0f, 1.0f);
             graphics->SetDrawLayer(0xF);
-            if (Unknown488 == Unknown48C) {
+            if (PanelSize == MaxPanelSize) {
                 gShapeRenderer.setColour(white);
-                drawPicture(0x65, Unknown360 - width - 42.0f, PanelTop - 33.0f, 0x60, 1.0f, 1.0f);
+                drawPicture(PICTURE_DPAD_DOWN, PanelRight - width - 42.0f, PanelTop - 33.0f, 0x60, 1.0f, 1.0f);
             } else {
                 gShapeRenderer.setColour(white);
-                drawPicture(0x64, Unknown360 - width - 41.0f, PanelTop - 52.0f, 0x60, 1.0f, 1.0f);
+                drawPicture(PICTURE_DPAD_UP, PanelRight - width - 41.0f, PanelTop - 52.0f, 0x60, 1.0f, 1.0f);
             }
         }
         graphics->SetDrawLayer(0xD);
-        if (Unknown4A8) {
+        if (FullControls) {
             drawTimeline();
             drawTimelineMarks();
             drawStateText();
@@ -699,7 +705,7 @@ void cReplayControlOverlay::drawStateText()
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
         tARGB yellow(1.0f, 0.953f, 0.729f, 0.106f);
         tARGB red(1.0f, 1.0f, 0.0f, 0.0f);
-        if (Unknown49C) {
+        if (IsDimmed) {
             white = tARGB(0.5f, 0.4f, 0.4f, 0.4f);
             yellow = tARGB(0.5f, 0.4f, 0.4f, 0.0f);
             red = tARGB(0.5f, 0.4f, 0.0f, 0.0f);
@@ -707,33 +713,33 @@ void cReplayControlOverlay::drawStateText()
         if (cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
             drawTitle(appText(kOVEOPTitle), 6, 18.0f);
         } else {
-            drawTitle(Unknown3F0, 6, 18.0f);
+            drawTitle(Title, 6, 18.0f);
         }
-        if (PanelMoving || Unknown488) {
+        if (PanelMoving || PanelSize) {
             int text;
             switch (getReplayCameraMode()) {
-            case 1:
+            case kCameraMode_Reverse:
                 text = kOVCameraReverse;
                 break;
-            case 2:
+            case kCameraMode_Board:
                 text = kOVCameraBoard;
                 break;
-            case 8:
+            case kCameraMode_Manual:
                 text = kOVCameraManual;
                 break;
-            case 5:
+            case kCameraMode_ChaseFar:
                 text = kOVCameraChaseFar;
                 break;
-            case 6:
+            case kCameraMode_ChaseOverHead:
                 text = kOVCameraChaseOverHead;
                 break;
-            case 3:
+            case kCameraMode_ChaseEyes:
                 text = kOVCameraChaseEyes;
                 break;
-            case 7:
+            case kCameraMode_Demo:
                 text = kOVCameraDemo;
                 break;
-            case 10:
+            case kCameraMode_ManualTarget:
                 text = -1;
                 break;
             default:
@@ -746,9 +752,9 @@ void cReplayControlOverlay::drawStateText()
             gShapeRenderer.setColour(yellow);
             graphics->SetDrawLayer(0x11);
             if (text == -1) {
-                Unknown34C->textShadowed(scale, 20.0f, top, "Artist");
+                TitleFont->textShadowed(scale, 20.0f, top, "Artist");
             } else {
-                Unknown34C->textShadowed(scale, 20.0f, top, appText(text));
+                TitleFont->textShadowed(scale, 20.0f, top, appText(text));
             }
             float a;
             float b;
@@ -757,12 +763,12 @@ void cReplayControlOverlay::drawStateText()
             int rider = 0;
             getReplayCamera(&a, &b, &c, &d, &rider);
             const char* name = gGameData.getRoster()->Entries[rider].Name;
-            Unknown34C->textExtent(name, 0, scale);
-            Unknown34C->textCentred(scale, 320.0f, top, name);
+            TitleFont->textExtent(name, 0, scale);
+            TitleFont->textCentred(scale, 320.0f, top, name);
         }
         if (Marking) {
             gShapeRenderer.setColour(red);
-            float x = PanelLeft + Unknown364 - 71.0f;
+            float x = PanelLeft + PanelWidth - 71.0f;
             float y = PanelTop - 28.0f;
             cFont* font = cAppMan::TheAppMan->MenuFont;
             font->textShadowed(0.9f, x, y, appText(kReplayRecord));
@@ -770,18 +776,18 @@ void cReplayControlOverlay::drawStateText()
         if (MessageAlpha > 0.0f) {
             gShapeRenderer.setColour(MessageAlpha, 1.0f, 1.0f, 1.0f);
             float width = MessageFont->textExtent(appText(MessageText), 0, 1.0f);
-            float x = PanelLeft + (Unknown360 - PanelLeft) * 0.5f - width * 0.5f;
+            float x = PanelLeft + (PanelRight - PanelLeft) * 0.5f - width * 0.5f;
             float y = PanelTop + -2.0f;
             MessageFont->textShadowed(1.0f, x, y, appText(MessageText));
         }
         if (!PanelMoving) {
             gShapeRenderer.setColour(yellow);
-            if (Unknown488 == Unknown48C) {
-                float x = Unknown360 - 20.0f;
+            if (PanelSize == MaxPanelSize) {
+                float x = PanelRight - 20.0f;
                 float y = PanelTop - 49.0f;
                 MessageFont->textRight(1.0f, x, y, appText(kOVHelpOff));
             } else {
-                float x = Unknown360 - 20.0f;
+                float x = PanelRight - 20.0f;
                 float y = PanelTop - 49.0f;
                 MessageFont->textRight(1.0f, x, y, appText(kOVHelpOn));
             }
@@ -794,7 +800,7 @@ INCLUDE_ASM("ui/replayoverlay", drawTimelineMarks__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::drawTimelineMarks()
 {
-    if (PanelMoving || Unknown488) {
+    if (PanelMoving || PanelSize) {
         beginTimelineView();
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
         int now = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
@@ -803,7 +809,7 @@ void cReplayControlOverlay::drawTimelineMarks()
         tARGB yellow(1.0f, 1.0f, 0.8784314f, 0.13725491f);
         tARGB grey(1.0f, 0.2f, 0.2f, 0.2f);
         tARGB marked(0.5f, 1.0f, 0.0f, 0.0f);
-        if (Unknown49C) {
+        if (IsDimmed) {
             white = tARGB(1.0f, 0.4f, 0.4f, 0.4f);
             red = tARGB(0.7f, 0.4f, 0.0f, 0.0f);
             cyan = tARGB(0.7f, 0.4f, 0.4f, 0.0f);
@@ -814,30 +820,30 @@ void cReplayControlOverlay::drawTimelineMarks()
         graphics->SetBlendMode(3);
         graphics->SetTextureClamp(1, 0);
         if (ViewStart + ViewTicks < now) {
-            Unknown474 = 1 - Unknown468;
-            ViewStart = now - (ViewTicks - Unknown468);
+            ScrollOffset = 1 - ScrollTicks;
+            ViewStart = now - (ViewTicks - ScrollTicks);
         } else if (now < ViewStart) {
-            ViewStart = now - Unknown468;
-            Unknown474 = Unknown468 - 1;
+            ViewStart = now - ScrollTicks;
+            ScrollOffset = ScrollTicks - 1;
         }
         int last = SaveInfo.Unknown04 - ViewTicks;
         if (last < ViewStart) {
             ViewStart = last;
-            Unknown474 = 0;
+            ScrollOffset = 0;
         }
         if (ViewStart < 0) {
             ViewStart = 0;
-            Unknown474 = 0;
+            ScrollOffset = 0;
         }
-        int first = ViewStart + Unknown474;
+        int first = ViewStart + ScrollOffset;
         int i;
         bool atSlot = false;
-        float height = getOverlayPicture(0x2A)->Height * 0.85f;
+        float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.85f;
         float y = PanelTop * (448.0f / 480.0f) + 68.92308f;
         float half = height * 0.5f - 1.0f;
-        float left = Unknown36C * 0.8f + 15.0f - 179.2f;
+        float left = PanelCentre * 0.8f + 15.0f - 179.2f;
         gShapeRenderer.setColour(white);
-        drawBox(1, Unknown36C * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
+        drawBox(BOX_FILLING, PanelCentre * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(yellow);
         for (i = 0; i < SaveInfo.SlotCount; i++) {
@@ -849,14 +855,14 @@ void cReplayControlOverlay::drawTimelineMarks()
                 if (end < to) {
                     to = end;
                 }
-                drawBox(1, left + static_cast<float>(from - first) / ViewTicks * 328.4f, y - height * 0.5f,
+                drawBox(BOX_FILLING, left + static_cast<float>(from - first) / ViewTicks * 328.4f, y - height * 0.5f,
                     static_cast<float>(to - from) / ViewTicks * 328.4f, height);
             }
             if (SaveInfo.Slots[i]->Frame->FrameStartTick == now) {
                 atSlot = true;
             }
         }
-        if (Unknown4A8 && Marking) {
+        if (FullControls && Marking) {
             gShapeRenderer.setColour(marked);
             int from = first < MarkStartTick ? MarkStartTick : first;
             int tick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
@@ -864,10 +870,10 @@ void cReplayControlOverlay::drawTimelineMarks()
             if (tick < to) {
                 to = tick;
             }
-            drawBox(1, left + static_cast<float>(from - first) / ViewTicks * 328.4f, y - height * 0.5f,
+            drawBox(BOX_FILLING, left + static_cast<float>(from - first) / ViewTicks * 328.4f, y - height * 0.5f,
                 static_cast<float>(to - from) / ViewTicks * 328.4f, height);
         }
-        if (Unknown4A8) {
+        if (FullControls) {
             graphics->SetTexture(-1, 0);
             for (i = 0; i < SaveInfo.Unknown74->count(); i++) {
                 int tick = SaveInfo.Unknown74->getTick(i);
@@ -901,7 +907,7 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
         }
         gShapeRenderer.setColour(white);
-        drawBox(2, Unknown36C * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
+        drawBox(BOX_FRAME, PanelCentre * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
         if (now >= first && now <= first + ViewTicks) {
             float x = left + (static_cast<float>(now) - static_cast<float>(first)) / ViewTicks * 328.4f;
             if (atSlot) {
@@ -911,8 +917,8 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
             x -= 2.0f;
             y -= half + 2.0f;
-            float scale = 7.0f / getOverlayPicture(0x2A)->Width;
-            drawPicture(0x2A, x - 1.0f, y - 4.0f, 0, scale, 1.2f);
+            float scale = 7.0f / getOverlayPicture(PICTURE_BOX_FILLING)->Width;
+            drawPicture(PICTURE_BOX_FILLING, x - 1.0f, y - 4.0f, 0, scale, 1.2f);
         }
         endTimelineView();
     }
@@ -925,7 +931,7 @@ void cReplayControlOverlay::showMessage(int value)
 {
     MessageText = value;
     MessageAlpha = 1.0f;
-    Unknown47C = 60;
+    MessageFrames = 60;
 }
 #endif
 
@@ -933,14 +939,14 @@ INCLUDE_ASM("ui/replayoverlay", drawTimeline__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::drawTimeline()
 {
-    if (PanelMoving || Unknown488) {
+    if (PanelMoving || PanelSize) {
         beginTimelineView();
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
         tARGB cyan(0.7f, 1.0f, 1.0f, 0.0f);
         tARGB red(0.8f, 1.0f, 0.0f, 0.0f);
         tARGB marked(0.5f, 1.0f, 0.0f, 0.0f);
         tARGB yellow(1.0f, 1.0f, 0.8784314f, 0.13725491f);
-        if (Unknown49C) {
+        if (IsDimmed) {
             white = tARGB(1.0f, 0.4f, 0.4f, 0.4f);
             red = tARGB(1.0f, 0.4f, 0.0f, 0.0f);
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
@@ -949,13 +955,13 @@ void cReplayControlOverlay::drawTimeline()
         float now = static_cast<int>(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
         float total = SaveInfo.Unknown04;
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        float left = Unknown36C * 0.8f - 204.8f;
+        float left = PanelCentre * 0.8f - 204.8f;
         float y = PanelTop * (448.0f / 480.0f) + 26.046511f;
         graphics->SetBlendMode(3);
         gShapeRenderer.setColour(white);
-        drawBox(1, left, y, 409.6f, 9.0f);
+        drawBox(BOX_FILLING, left, y, 409.6f, 9.0f);
         graphics->SetTexture(-1, 0);
-        if (Unknown4A8) {
+        if (FullControls) {
             for (int i = 1; i < SaveInfo.Unknown74->count(); i++) {
                 int tick = SaveInfo.Unknown74->getTick(i);
                 if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput() &&
@@ -980,26 +986,26 @@ void cReplayControlOverlay::drawTimeline()
             if (start + length > SaveInfo.Unknown04) {
                 length = SaveInfo.Unknown04 - start;
             }
-            drawBox(1, left + offset, y, length / total * 409.6f, 9.0f);
+            drawBox(BOX_FILLING, left + offset, y, length / total * 409.6f, 9.0f);
             if (static_cast<int>(SaveInfo.Slots[i]->Frame->FrameStartTick) == now) {
                 atSlot = true;
             }
         }
-        if (Unknown4A8 && Marking) {
+        if (FullControls && Marking) {
             gShapeRenderer.setColour(marked);
             int length = cAppMan::TheAppMan->Game->Replay->PlaybackTick - MarkStartTick;
-            drawBox(1, left + MarkStartTick / total * 409.6f, y, length / total * 409.6f, 9.0f);
+            drawBox(BOX_FILLING, left + MarkStartTick / total * 409.6f, y, length / total * 409.6f, 9.0f);
         }
         gShapeRenderer.setColour(white);
-        drawBox(2, left, y, 409.6f, 9.0f);
+        drawBox(BOX_FRAME, left, y, 409.6f, 9.0f);
         if (atSlot) {
             gShapeRenderer.setColour(cyan);
         } else {
             gShapeRenderer.setColour(red);
         }
         float offset = progress * 409.6f;
-        float scale = 5.0f / getOverlayPicture(0x2A)->Width;
-        drawPicture(0x2A, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
+        float scale = 5.0f / getOverlayPicture(PICTURE_BOX_FILLING)->Width;
+        drawPicture(PICTURE_BOX_FILLING, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
         endTimelineView();
     }
 }
@@ -1031,7 +1037,7 @@ void cReplayControlOverlay::drawShortHelp()
     tARGB shadow(0.35f, 1.0f, 1.0f, 1.0f);
     tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB textColour(1.0f, 1.0f, 1.0f, 1.0f);
-    if (Unknown49C) {
+    if (IsDimmed) {
         shadow = tARGB(0.2f, 0.8f, 0.8f, 0.8f);
         white = tARGB(0.2f, 0.8f, 0.8f, 0.8f);
         textColour = tARGB(0.2f, 0.8f, 0.8f, 0.8f);
@@ -1057,15 +1063,15 @@ void cReplayControlOverlay::drawShortHelp()
     }
     float y0 = PanelTop + 35.0f;
     float y1 = PanelTop + 83.0f;
-    drawPicture(0x74, pictureX0, y0, 0x60, 1.0f, 1.0f);
-    drawPicture(0x6B, pictureX0, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(0x6A, pictureX1, y0 - 1.0f, 0x60, 1.0f, 1.0f);
-    drawPicture(0x62, pictureX1 - 10.0f, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(0x63, pictureX1 + 10.0f, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(0x71, pictureX2, y0 + 1.0f, 0x60, 1.0f, 1.0f);
-    drawPicture(0x6F, pictureX2, y1 + 1.0f, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_X, pictureX0, y0, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_START, pictureX0, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_SELECT, pictureX1, y0 - 1.0f, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD_LEFT, pictureX1 - 10.0f, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD_RIGHT, pictureX1 + 10.0f, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_RSHIFT2, pictureX2, y0 + 1.0f, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_LSHIFT2, pictureX2, y1 + 1.0f, 0x60, 1.0f, 1.0f);
     gShapeRenderer.setColour(shadow);
-    drawPicture(0x61, pictureX1, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD, pictureX1, y1, 0x60, 1.0f, 1.0f);
     gShapeRenderer.setColour(white);
     y0 -= shift;
     y1 -= shift;
@@ -1105,13 +1111,13 @@ INCLUDE_ASM("ui/replayoverlay", drawHelp__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::drawHelp()
 {
-    if (PanelTop >= Unknown354) {
+    if (PanelTop >= ControlsTop) {
         return;
     }
     tARGB lineColour(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB textColour(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB pictureColour(1.0f, 1.0f, 1.0f, 1.0f);
-    if (Unknown49C) {
+    if (IsDimmed) {
         lineColour = tARGB(0.2f, 0.8f, 0.8f, 0.8f);
         textColour = tARGB(0.2f, 0.8f, 0.8f, 0.8f);
         pictureColour = tARGB(0.2f, 0.8f, 0.8f, 0.8f);
@@ -1138,9 +1144,9 @@ void cReplayControlOverlay::drawHelp()
     graphics->SetBlendMode(3);
     for (i = 0; i < 18; i++) {
         float offset = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
-        if (kReplayHelpTexts[i].Align == 0) {
+        if (kReplayHelpTexts[i].Align == BUTTON_TEXT_CENTRED) {
             offset *= 0.5f;
-        } else if (kReplayHelpTexts[i].Align == 1) {
+        } else if (kReplayHelpTexts[i].Align == BUTTON_TEXT_FROM_X) {
             offset = 0.0f;
         }
         gShapeRenderer.setColour(textColour);
@@ -1155,23 +1161,23 @@ void cReplayControlOverlay::drawHelp()
             float x;
             float y;
             float end;
-            if (kReplayHelpTexts[i].Align == 0) {
+            if (kReplayHelpTexts[i].Align == BUTTON_TEXT_CENTRED) {
                 x = centre + kReplayHelpTexts[i].X;
                 y = top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * scale + 5.0f;
                 end = x + kReplayHelpTexts[i].Length;
-                drawPicture(-5, x, y, 0, 3.0f, kReplayHelpTexts[i].Length);
-            } else if (kReplayHelpTexts[i].Align == 1) {
+                drawPicture(PICTURE_PLAIN, x, y, 0, 3.0f, kReplayHelpTexts[i].Length);
+            } else if (kReplayHelpTexts[i].Align == BUTTON_TEXT_FROM_X) {
                 x = centre + kReplayHelpTexts[i].X - 2.0f;
                 y = top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * scale * 0.4f;
                 end = x - kReplayHelpTexts[i].Length;
-                drawPicture(-5, x, y, 8, kReplayHelpTexts[i].Length, 3.0f);
+                drawPicture(PICTURE_PLAIN, x, y, 8, kReplayHelpTexts[i].Length, 3.0f);
                 if (kReplayHelpTexts[i].Picture != -1) {
                     float width = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
                     tOverlayPicture* picture =
                         static_cast<tOverlayPicture*>(getOverlayPicture(kReplayHelpTexts[i].Picture));
                     float pictureX;
                     float pictureY;
-                    if (kReplayHelpTexts[i].Unknown1C == 0) {
+                    if (kReplayHelpTexts[i].DrawFlags == 0) {
                         pictureX = centre + kReplayHelpTexts[i].X + (width + 7.0f);
                         pictureY = top + kReplayHelpTexts[i].Y + 2.0f;
                     } else {
@@ -1179,21 +1185,21 @@ void cReplayControlOverlay::drawHelp()
                         pictureY =
                             top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Height * 0.5f;
                     }
-                    drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
+                    drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].DrawFlags, 0.65f,
                         0.65f);
                 }
             } else {
                 x = centre + kReplayHelpTexts[i].X + 4.0f;
                 y = top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * scale * 0.4f;
                 end = x + kReplayHelpTexts[i].Length;
-                drawPicture(-5, x, y, 0, kReplayHelpTexts[i].Length, 3.0f);
+                drawPicture(PICTURE_PLAIN, x, y, 0, kReplayHelpTexts[i].Length, 3.0f);
                 if (kReplayHelpTexts[i].Picture != -1) {
                     float width = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
                     tOverlayPicture* picture =
                         static_cast<tOverlayPicture*>(getOverlayPicture(kReplayHelpTexts[i].Picture));
                     float pictureX;
                     float pictureY;
-                    if (kReplayHelpTexts[i].Unknown1C == 0) {
+                    if (kReplayHelpTexts[i].DrawFlags == 0) {
                         pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Width * 0.4f + 10.0f);
                         pictureY = top + kReplayHelpTexts[i].Y + 4.0f;
                     } else {
@@ -1201,7 +1207,7 @@ void cReplayControlOverlay::drawHelp()
                         pictureY =
                             top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Height * 0.5f;
                     }
-                    drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
+                    drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].DrawFlags, 0.65f,
                         0.65f);
                 }
             }
@@ -1209,13 +1215,13 @@ void cReplayControlOverlay::drawHelp()
                 float drop = EA::Math::fAbs(kReplayHelpTexts[i].Drop);
                 if (kReplayHelpTexts[i].Drop < 0.0f) {
                     y += kReplayHelpTexts[i].Drop;
-                    if (kReplayHelpTexts[i].Align == 2) {
-                        drawPicture(-5, end - 3.0f, y, 0x11, drop, 3.0f);
+                    if (kReplayHelpTexts[i].Align == BUTTON_TEXT_UP_TO_X) {
+                        drawPicture(PICTURE_PLAIN, end - 3.0f, y, 0x11, drop, 3.0f);
                     } else {
-                        drawPicture(-5, end, y, 0x10, drop, 3.0f);
+                        drawPicture(PICTURE_PLAIN, end, y, 0x10, drop, 3.0f);
                     }
                 } else {
-                    drawPicture(-5, end, y, 0x10, drop, 3.0f);
+                    drawPicture(PICTURE_PLAIN, end, y, 0x10, drop, 3.0f);
                 }
             }
         }
@@ -1227,7 +1233,7 @@ INCLUDE_ASM("ui/replayoverlay", __14cReplayOverlayi);
 #ifdef SKIP_ASM
 cReplayOverlay::cReplayOverlay()
 {
-    OverlayState = 5;
+    OverlayState = REPLAY_OVERLAY_LEAVING;
     NextOverlay = -1;
     Player = -1;
     PreviousRider = 0;
@@ -1239,21 +1245,21 @@ INCLUDE_ASM("ui/replayoverlay", updateOverlay__14cReplayOverlay);
 void cReplayOverlay::updateOverlay()
 {
     switch (OverlayState) {
-        case 0:
+        case REPLAY_OVERLAY_SAVING:
             update();
             if (isManagerDone()) {
-                setState(2);
+                setState(REPLAY_OVERLAY_MENU);
             }
             break;
-        case 2:
+        case REPLAY_OVERLAY_MENU:
             updateMenu();
             break;
-        case 4:
+        case REPLAY_OVERLAY_ASKING_TO_LEAVE:
             updateQuitMessage();
             break;
-        case 1:
-        case 3:
-        case 5:
+        case REPLAY_OVERLAY_PLAYING:
+        case REPLAY_OVERLAY_RESUMING:
+        case REPLAY_OVERLAY_LEAVING:
             break;
     }
 }
@@ -1299,19 +1305,19 @@ INCLUDE_ASM("ui/replayoverlay", setState__14cReplayOverlayi);
 void cReplayOverlay::setState(int state)
 {
     switch (state) {
-        case 3:
-            setBlocking(0, 0);
+        case REPLAY_OVERLAY_RESUMING:
+            setBlocking(false, false);
             static_cast<cReplayControlOverlay*>(
                 cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->undim();
             static_cast<cReplayControlOverlay*>(
-                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->func_001F07D8();
+                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->unhide();
             gpBXAudio->ResumeAudio();
             startFade();
-            state = 1;
+            state = REPLAY_OVERLAY_PLAYING;
             break;
-        case 1: {
+        case REPLAY_OVERLAY_PLAYING: {
             mSave = true;
-            setBlocking(0, 0);
+            setBlocking(false, false);
             startReplayCamera(1, Player);
             cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             if (cAppMan::TheAppMan->Game->Replay->Loaded) {
@@ -1325,13 +1331,12 @@ void cReplayOverlay::setState(int state)
             }
             int view = gGameData.findSlot(
                 cAppMan::TheAppMan->Game->AI->Players[Player]->Entry->SlotId);
-            // The rider the view's camera follows, named for the match (98.1% without it).
             cBoarder* rider = (cAppMan::TheAppMan->Game->Views + view)->Camera->getRider();
             cAppMan::TheAppMan->Game->Views[0].Camera->setRider(rider);
             if (!cAppMan::TheAppMan->Game->Replay->EndReplay) {
                 cAppMan::TheAppMan->Game->useOneView();
             }
-            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(5, -1);
+            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayReplayControl, -1);
             gpBXAudio->STREAM_Purge(2);
             gpBXAudio->STREAM_Purge(0);
             gpBXAudio->BANKMONITOR_DestroyAll();
@@ -1340,30 +1345,30 @@ void cReplayOverlay::setState(int state)
             startFade();
             break;
         }
-        case 0:
-            setBlocking(0, 1);
+        case REPLAY_OVERLAY_SAVING:
+            setBlocking(false, true);
             static_cast<cReplayControlOverlay*>(
-                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->func_001F07E8();
+                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->hide();
             ManagerStart();
             startFade();
             break;
-        case 2:
-            setBlocking(0, 1);
+        case REPLAY_OVERLAY_MENU:
+            setBlocking(false, true);
             static_cast<cReplayControlOverlay*>(
-                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->func_001F07D8();
+                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->unhide();
             static_cast<cReplayControlOverlay*>(
                 cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->dim();
-            SelectedLine = 1;
+            SelectedLine = REPLAY_MENU_EXIT;
             gpBXAudio->PauseAudio();
             startFade();
             break;
-        case 5:
-            setBlocking(0, 1);
+        case REPLAY_OVERLAY_LEAVING:
+            setBlocking(false, true);
             if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
                 cAppMan::TheAppMan->Game->Replay->stopReplay();
             }
-            cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(9, -1);
-            cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(5, -1);
+            cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayReplay, -1);
+            cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayReplayControl, -1);
             if (NextOverlay != -1) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(NextOverlay, -1);
                 gpBXAudio->STREAM_Purge(2);
@@ -1376,7 +1381,7 @@ void cReplayOverlay::setState(int state)
             }
             startFade();
             break;
-        case 4: {
+        case REPLAY_OVERLAY_ASKING_TO_LEAVE: {
             const unsigned short* line0 = appText(kOVExitReplay);
             const unsigned short* line1 = appText(kOVAreYouSure);
             const unsigned short* prompt0 = appText(kOVYes);
@@ -1388,13 +1393,14 @@ void cReplayOverlay::setState(int state)
 }
 #endif
 
-INCLUDE_ASM("ui/replayoverlay", func_001EFDB0__14cReplayOverlayi);
+INCLUDE_ASM("ui/replayoverlay", openMenu__14cReplayOverlayi);
 #ifdef SKIP_ASM
-void cReplayOverlay::func_001EFDB0(int pad)
+void cReplayOverlay::openMenu(int pad)
 {
-    if (OverlayState == 1 && (!gOverlayInputPad->Connected || cAppMan::TheAppMan->Pads->GetPad(pad) == gOverlayInputPad)) {
+    if (OverlayState == REPLAY_OVERLAY_PLAYING &&
+        (!gOverlayInputPad->Connected || cAppMan::TheAppMan->Pads->GetPad(pad) == gOverlayInputPad)) {
         playConfirmSound();
-        setState(2);
+        setState(REPLAY_OVERLAY_MENU);
     }
 }
 #endif
@@ -1404,19 +1410,19 @@ INCLUDE_ASM("ui/replayoverlay", renderBack__14cReplayOverlay);
 void cReplayOverlay::renderBack()
 {
     switch (OverlayState) {
-        case 2:
+        case REPLAY_OVERLAY_MENU:
             drawReplayMenu();
             break;
-        case 0:
+        case REPLAY_OVERLAY_SAVING:
             drawManager();
             break;
-        case 4:
+        case REPLAY_OVERLAY_ASKING_TO_LEAVE:
             drawBackdrop(220.0f, cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1);
             drawPromptMessage();
             break;
-        case 1:
-        case 3:
-        case 5:
+        case REPLAY_OVERLAY_PLAYING:
+        case REPLAY_OVERLAY_RESUMING:
+        case REPLAY_OVERLAY_LEAVING:
             break;
     }
 }
@@ -1427,44 +1433,44 @@ INCLUDE_ASM("ui/replayoverlay", updateMenu__14cReplayOverlay);
 void cReplayOverlay::updateMenu()
 {
     int pressed = getInput();
-    if (pressed & 0x80) {
+    if (pressed & PAD_START) {
         playBackSound();
-        setState(3);
-    } else if (pressed & 0x20) {
+        setState(REPLAY_OVERLAY_RESUMING);
+    } else if (pressed & PAD_TRIANGLE) {
         playBackSound();
-        setState(3);
-    } else if (pressed & 0x800) {
-        if (SelectedLine == 0) {
+        setState(REPLAY_OVERLAY_RESUMING);
+    } else if (pressed & PAD_X) {
+        if (SelectedLine == REPLAY_MENU_SAVE) {
             playConfirmSound();
-            setState(0);
+            setState(REPLAY_OVERLAY_SAVING);
             static_cast<cReplayControlOverlay*>(
-                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->func_001F07E8();
-        } else if (SelectedLine == 1) {
+                cAppMan::TheAppMan->Game->OverlayMan->getReplayControlOverlay())->hide();
+        } else if (SelectedLine == REPLAY_MENU_EXIT) {
             playConfirmSound();
             if (cAppMan::TheAppMan->Game->Replay->Loaded) {
-                setState(4);
+                setState(REPLAY_OVERLAY_ASKING_TO_LEAVE);
             } else {
-                setState(5);
+                setState(REPLAY_OVERLAY_LEAVING);
             }
         } else {
             playBackSound();
-            setState(3);
+            setState(REPLAY_OVERLAY_RESUMING);
         }
-    } else if (pressed & 0x20001) {
-        if (SelectedLine == 2) {
+    } else if (pressed & PAD_UP) {
+        if (SelectedLine == REPLAY_MENU_CONTINUE) {
             playMoveSound();
-            SelectedLine = 1;
-        } else if (SelectedLine == 1) {
+            SelectedLine = REPLAY_MENU_EXIT;
+        } else if (SelectedLine == REPLAY_MENU_EXIT) {
             playMoveSound();
-            SelectedLine = 0;
+            SelectedLine = REPLAY_MENU_SAVE;
         }
-    } else if (pressed & 0x40002) {
-        if (SelectedLine == 0) {
+    } else if (pressed & PAD_DOWN) {
+        if (SelectedLine == REPLAY_MENU_SAVE) {
             playMoveSound();
-            SelectedLine = 1;
-        } else if (SelectedLine == 1) {
+            SelectedLine = REPLAY_MENU_EXIT;
+        } else if (SelectedLine == REPLAY_MENU_EXIT) {
             playMoveSound();
-            SelectedLine = 2;
+            SelectedLine = REPLAY_MENU_CONTINUE;
         }
     }
 }
@@ -1472,7 +1478,7 @@ void cReplayOverlay::updateMenu()
 
 INCLUDE_ASM("ui/replayoverlay", updateQuitMessage__14cReplayOverlay);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cReplayOverlay::updateQuitMessage()
 {
     int pad = 0;
@@ -1484,10 +1490,10 @@ void cReplayOverlay::updateQuitMessage()
         }
     }
     int answer = getMessageAnswer(pad);
-    if (answer == 1) {
-        setState(5);
-    } else if (answer == 2) {
-        setState(2);
+    if (answer == ANSWER_ACCEPT) {
+        setState(REPLAY_OVERLAY_LEAVING);
+    } else if (answer == ANSWER_CANCEL) {
+        setState(REPLAY_OVERLAY_MENU);
     }
 }
 #endif
@@ -1498,11 +1504,11 @@ void cReplayOverlay::drawReplayMenu()
 {
     const unsigned short* texts[3];
     bool flags[] = {true, true, true};
-    texts[0] = appText(kOVMenuSaveReplay);
-    texts[1] = appText(kOVExitReplay);
-    texts[2] = appText(kPauseMainContinue);
+    texts[REPLAY_MENU_SAVE] = appText(kOVMenuSaveReplay);
+    texts[REPLAY_MENU_EXIT] = appText(kOVExitReplay);
+    texts[REPLAY_MENU_CONTINUE] = appText(kPauseMainContinue);
     drawBackdrop(165.0f, 0xF);
-    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, 0x74, 1, 1, flags);
+    drawMenu(320.0f, 240.0f, 0xC, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
     drawTitle(appText(kOVReplayMenu), 0x11, 155.0f);
 }
 #endif
@@ -1573,11 +1579,11 @@ INCLUDE_ASM("ui/replayoverlay", _GLOBAL_$I$__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F0560__9c2DRenderRC5tARGB);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0578__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", playMove__14cReplayOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0580__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", playBack__14cReplayOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0588__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", playConfirm__14cReplayOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", setNextOverlay__14cReplayOverlayi);
 
@@ -1593,11 +1599,11 @@ INCLUDE_RODATA("ui/replayoverlay", _vt$21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", __tf14cReplayOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F07D8__21cReplayControlOverlay);
+INCLUDE_ASM("ui/replayoverlay", unhide__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", undim__21cReplayControlOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F07E8__21cReplayControlOverlay);
+INCLUDE_ASM("ui/replayoverlay", hide__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", dim__21cReplayControlOverlay);
 
@@ -1615,39 +1621,39 @@ INCLUDE_ASM("ui/replayoverlay", func_001F08B8);
 #include "ui/replayoverlay.h"
 
 tButtonListPicture kReplayHelpPictures[13] = {
-    { 18.0f, 155.0f, 107 },
-    { -18.0f, 155.0f, 106 },
-    { 28.0f, 185.0f, 108 },
-    { -28.0f, 185.0f, 108 },
-    { -68.0f, 155.0f, 97 },
-    { 56.0f, 155.0f, 117 },
-    { 94.0f, 155.0f, 114 },
-    { 75.0f, 136.0f, 115 },
-    { 75.0f, 175.0f, 116 },
-    { -64.0f, 42.0f, 111 },
-    { -64.0f, 72.0f, 110 },
-    { 75.0f, 42.0f, 113 },
-    { 75.0f, 72.0f, 112 },
+    { 18.0f, 155.0f, PICTURE_START },
+    { -18.0f, 155.0f, PICTURE_SELECT },
+    { 28.0f, 185.0f, PICTURE_STICK },
+    { -28.0f, 185.0f, PICTURE_STICK },
+    { -68.0f, 155.0f, PICTURE_DPAD },
+    { 56.0f, 155.0f, PICTURE_SQUARE },
+    { 94.0f, 155.0f, PICTURE_CIRCLE },
+    { 75.0f, 136.0f, PICTURE_TRIANGLE },
+    { 75.0f, 175.0f, PICTURE_X },
+    { -64.0f, 42.0f, PICTURE_LSHIFT2 },
+    { -64.0f, 72.0f, PICTURE_LSHIFT },
+    { 75.0f, 42.0f, PICTURE_RSHIFT2 },
+    { 75.0f, 72.0f, PICTURE_RSHIFT },
 };
 tButtonListText kReplayHelpTexts[18] = {
-    { -108.0f, 64.0f, kOVReplayButton1, 2, 20.0f, 0.0f, -1, 0 },
-    { 118.0f, 64.0f, kOVReplayButton2, 1, 21.0f, 0.0f, -1, 0 },
-    { -108.0f, 36.0f, kOVReplayButton3, 2, 20.0f, 0.0f, -1, 0 },
-    { 118.0f, 36.0f, kOVReplayButton4, 1, 21.0f, 0.0f, -1, 0 },
-    { -108.0f, 92.0f, kOVReplayButton5, 2, 85.0f, 48.0f, -1, 0 },
-    { 16.0f, 101.0f, kOVReplayButton6, 0, 26.0f, 0.0f, -1, 0 },
-    { -108.0f, 120.0f, kOVReplayButton7, 2, 35.0f, 7.0f, -1, 0 },
-    { -108.0f, 176.0f, kOVReplayButton8, 2, 38.0f, -7.0f, -1, 0 },
-    { -108.0f, 148.0f, kOVReplayButton9, 2, 13.0f, 0.0f, -1, 0 },
-    { -108.0f, 232.0f, kOVReplayButton10, 2, 77.0f, -34.0f, 47, 16 },
-    { 118.0f, 187.0f, kOVReplayButton11, 1, 62.0f, -29.0f, -1, 0 },
-    { 118.0f, 114.0f, kOVReplayButton14, 1, 42.0f, 4.0f, -1, 0 },
-    { 118.0f, 139.0f, kOVReplayButton12, 1, 11.0f, 0.0f, -1, 0 },
-    { 118.0f, 163.0f, kOVReplayButton13, 1, 29.0f, 0.0f, -1, 0 },
-    { 55.0f, 211.0f, kOVReplayButton15, 1, 28.0f, -16.0f, -1, 0 },
-    { -108.0f, 204.0f, kOVReplayButton16, 2, 20.0f, 28.0f, 47, 0 },
-    { 55.0f, 235.0f, kOVReplayButton17, 1, 28.0f, -22.0f, 47, 16 },
-    { 55.0f, 259.0f, kOVReplayButton18, 1, 28.0f, -21.0f, 47, 0 },
+    { -108.0f, 64.0f, kOVReplayButton1, BUTTON_TEXT_UP_TO_X, 20.0f, 0.0f, -1, 0 },
+    { 118.0f, 64.0f, kOVReplayButton2, BUTTON_TEXT_FROM_X, 21.0f, 0.0f, -1, 0 },
+    { -108.0f, 36.0f, kOVReplayButton3, BUTTON_TEXT_UP_TO_X, 20.0f, 0.0f, -1, 0 },
+    { 118.0f, 36.0f, kOVReplayButton4, BUTTON_TEXT_FROM_X, 21.0f, 0.0f, -1, 0 },
+    { -108.0f, 92.0f, kOVReplayButton5, BUTTON_TEXT_UP_TO_X, 85.0f, 48.0f, -1, 0 },
+    { 16.0f, 101.0f, kOVReplayButton6, BUTTON_TEXT_CENTRED, 26.0f, 0.0f, -1, 0 },
+    { -108.0f, 120.0f, kOVReplayButton7, BUTTON_TEXT_UP_TO_X, 35.0f, 7.0f, -1, 0 },
+    { -108.0f, 176.0f, kOVReplayButton8, BUTTON_TEXT_UP_TO_X, 38.0f, -7.0f, -1, 0 },
+    { -108.0f, 148.0f, kOVReplayButton9, BUTTON_TEXT_UP_TO_X, 13.0f, 0.0f, -1, 0 },
+    { -108.0f, 232.0f, kOVReplayButton10, BUTTON_TEXT_UP_TO_X, 77.0f, -34.0f, PICTURE_ARROWS, 0x10 },
+    { 118.0f, 187.0f, kOVReplayButton11, BUTTON_TEXT_FROM_X, 62.0f, -29.0f, -1, 0 },
+    { 118.0f, 114.0f, kOVReplayButton14, BUTTON_TEXT_FROM_X, 42.0f, 4.0f, -1, 0 },
+    { 118.0f, 139.0f, kOVReplayButton12, BUTTON_TEXT_FROM_X, 11.0f, 0.0f, -1, 0 },
+    { 118.0f, 163.0f, kOVReplayButton13, BUTTON_TEXT_FROM_X, 29.0f, 0.0f, -1, 0 },
+    { 55.0f, 211.0f, kOVReplayButton15, BUTTON_TEXT_FROM_X, 28.0f, -16.0f, -1, 0 },
+    { -108.0f, 204.0f, kOVReplayButton16, BUTTON_TEXT_UP_TO_X, 20.0f, 28.0f, PICTURE_ARROWS, 0 },
+    { 55.0f, 235.0f, kOVReplayButton17, BUTTON_TEXT_FROM_X, 28.0f, -22.0f, PICTURE_ARROWS, 0x10 },
+    { 55.0f, 259.0f, kOVReplayButton18, BUTTON_TEXT_FROM_X, 28.0f, -21.0f, PICTURE_ARROWS, 0 },
 };
-// Nothing refers to these.
+// Nothing refers to it.
 int D_0033F390[2] = { 0 };

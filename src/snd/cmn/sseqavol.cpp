@@ -17,7 +17,7 @@ int SNDseqautovol(int handle, int fadeTime, int volume)
         return index;
     }
     seq = &sndms.ssi[index];
-    if (seq->status == 3) {
+    if (seq->status == SEQSTATUS_PLAYING) {
         if (fadeTime <= 0) {
             fadeTime = 1;
         }

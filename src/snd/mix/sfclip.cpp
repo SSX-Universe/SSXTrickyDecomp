@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("snd/mix/sfclip", SFILTER_clip);
 #ifdef SKIP_ASM
-// Clips samples and scales them: pulls the input from the node feeding it, if any, passing on a result of 0 or less;
+// The clip filter's process function: clips samples and scales them. It pulls the input from the node feeding it, if any, passing on a result of 0 or less;
 // each sample is clamped to the node's range and multiplied by the gain >> 7, four at a time.
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
@@ -14,12 +14,12 @@ int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int request
     int i;
     short* sp;
     short* dp;
-    int framesIn;
+    int result;
 
     if (clipper->sfn.pfnnext != 0) {
-        framesIn = clipper->sfn.pfnnext->filterfn(clipper->sfn.pfnnext, frames, pdst, psrc, clipper->sfn.requester);
-        if (framesIn <= 0) {
-            return framesIn;
+        result = clipper->sfn.pfnnext->filterfn(clipper->sfn.pfnnext, frames, pdst, psrc, clipper->sfn.requester);
+        if (result <= 0) {
+            return result;
         }
     }
     sp = psrc;
@@ -27,6 +27,7 @@ int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int request
     for (i = 0; i < frames; i += 4) {
         int sample0, sample1, sample2, sample3;
         short clipped0, clipped1, clipped2, clipped3;
+
         sample0 = sp[0];
         if (sample0 > clipper->Max[0]) {
             clipped0 = clipper->Max[0];
@@ -72,14 +73,17 @@ int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int request
 
 INCLUDE_ASM("snd/mix/sfclip", SFILTER_clipsetlevel);
 #ifdef SKIP_ASM
+// Sets how much of the range is cut off, 1.15 fixed point, and the gain that brings what is left back to full range: 32700
+// is what the loudest sample becomes. The range and the gain are stored eight times, for a SIMD register.
 void SFILTER_clipsetlevel(CLIPSTATE* state, int value)
 {
-    int scaled = value * 32000 >> 15;
-    int rest = 0x7FFF - scaled;
+    int cut = value * 32000 >> 15;
+    int max = 32767 - cut;
     int i;
-    state->Min[0] = scaled - 0x8000;
-    state->Max[0] = rest;
-    state->Gain[0] = 0x3FDE00 / (short)rest;
+
+    state->Min[0] = cut - 32768;
+    state->Max[0] = max;
+    state->Gain[0] = (32700 << 7) / (short)max;
     for (i = 1; i < 8; i++) {
         state->Min[i] = state->Min[0];
         state->Max[i] = state->Max[0];

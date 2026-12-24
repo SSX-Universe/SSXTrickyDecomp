@@ -10,7 +10,7 @@
 INCLUDE_ASM("snd/cmn/sbremove", SNDbankremove);
 #ifdef SKIP_ASM
 // Unloads a bank (or every bank, for -1): stops its sounds, tells the user-data clients about each of its timbres
-// and frees its memory. Returns 0, or -8 for a bank that isn't loaded.
+// and frees its memory. Returns 0, or SNDERR_BADPARAM for a bank that isn't loaded.
 int SNDbankremove(int bank)
 {
     BANKVER5* header;
@@ -26,7 +26,7 @@ int SNDbankremove(int bank)
         return 0;
     }
     if (SNDBANKI_valid(bank) != 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     SNDSYS_entercritical();
     header = sndgs.banklist[bank].phdr;
@@ -39,18 +39,18 @@ int SNDbankremove(int bank)
     for (i = 0; i < header->numpatches; i++) {
         cursor = SNDBANKI_getppatch(header, i);
         if (cursor != 0) {
-            cursor = static_cast<char*>(cursor) + 4;
+            cursor = static_cast<char*>(cursor) + sizeof(TAGGEDPATCH);
             do {
                 more = SNDI_parsetimbre(&cursor, &patch);
-                SNDBANKI_userdatacallback(&patch, 2);
+                SNDBANKI_userdatacallback(&patch, USERDATA_BANKREMOVED);
             } while (more);
         }
     }
-    if (sndgs.banklist[bank].Unknown04 != 0) {
-        SNDPLATFORM_memfree(0x100, sndgs.banklist[bank].Unknown04);
+    if (sndgs.banklist[bank].piopcpumem != 0) {
+        SNDPLATFORM_memfree(RENDERMODE_IOPCPU, sndgs.banklist[bank].piopcpumem);
     }
-    if (sndgs.banklist[bank].Unknown08 != 0) {
-        SNDPLATFORM_memfree(0x8, sndgs.banklist[bank].Unknown08);
+    if (sndgs.banklist[bank].pspumem != 0) {
+        SNDPLATFORM_memfree(RENDERMODE_SPU, sndgs.banklist[bank].pspumem);
     }
     sndgs.banklist[bank].phdr = 0;
     sndgs.banklist[bank].locked = 0;

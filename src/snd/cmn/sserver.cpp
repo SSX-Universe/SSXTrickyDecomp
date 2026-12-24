@@ -8,27 +8,27 @@
 
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_timerservice__Fi);
 #ifdef SKIP_ASM
-// 91.3%, see doc/problematic_functions.md
-// Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz.
+// Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz. Does nothing while the library is
+// in its critical section; the next call catches up.
 void SNDSYSI_timerservice(int hz)
 {
-    if (sndgs.installed && !sndgs.Unknown1DA) {
+    if (sndgs.installed && !sndgs.inserver) {
         if (hz != sndgs.currenttimerhz) {
             sndgs.currenttimerhz = hz;
             sndgs.audiotick = 0;
             sndgs.servertick = 0;
         }
         if (sndgs.incritical) {
-            sndgs.Unknown2B2++;
+            sndgs.numskipped++;
             return;
         }
-        sndgs.Unknown1DA = 1;
+        sndgs.inserver = 1;
         sndgs.servertick++;
         unsigned int target = sndgs.servertick * 100 / hz;
         while (target >= sndgs.audiotick) {
-            sndgs.Unknown1E8();
+            sndgs.server100hz();
         }
-        sndgs.Unknown1DA = 0;
+        sndgs.inserver = 0;
     }
 }
 #endif
@@ -45,7 +45,7 @@ void SNDSYSI_100hzserver()
     }
     for (int i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* chan = &sndgs.chan[i];
-        if (chan->status == 1 && chan->handle >= 0) {
+        if (chan->status == CHANSTATUS_PLAYING && chan->handle >= 0) {
             if (chan->ppitchlfo) {
                 if (++chan->curpitchlfoentry >= chan->pitchlfolength) {
                     chan->curpitchlfoentry = 0;
@@ -93,7 +93,7 @@ void SNDSYSI_100hzserver()
                 ENVELOPE* envelope = &chan->paenvelope[chan->curenvelope];
                 chan->envduration = envelope->duration;
                 if (chan->envduration < 0) {
-                    chan->envduration = 0x7FFFFFFF;
+                    chan->envduration = 0x7FFFFFFF; // for ever
                 }
                 chan->envpertick = ((envelope->targetvol << 16) - chan->envvol) / chan->envduration;
             }
@@ -110,6 +110,7 @@ void SNDSYSI_100hzserver()
 
 INCLUDE_ASM("snd/cmn/sserver", SNDSYS_entercritical);
 #ifdef SKIP_ASM
+// Keeps the sound thread out of the library's state until as many calls of SNDSYS_leavecritical.
 void SNDSYS_entercritical()
 {
     SNDI_mutexlock();

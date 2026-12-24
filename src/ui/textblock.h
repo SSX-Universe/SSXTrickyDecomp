@@ -5,29 +5,24 @@
 #include "render/bxps2tex.h"
 #include "render/font.h"
 
-// A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
-// its first function; no name for it is known. Its functions are out of line in the asm of bx/.
 // Descriptive name: A text broken into lines for its box.
 class cTextBlock {
 public:
     cTextBlock();
-    // Descriptive name: no symbol is known for it. cFE3DWText::setAlign has it inlined three times: retail stores
-    // both members through this+0x12C, the embedded object's address, instead of offsets from the widget.
+    // Descriptive name: sets both flags of the lines' place, where setAlign takes one number.
     void setLineFlags(int first, int second)
     {
         Centred = first;
         RightAligned = second;
     }
     ~cTextBlock() {}
-    // Descriptive name: sets the two flags setAlign sets. Every caller passes true. Written in place, or through
-    // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores RightAligned first.
+    // Descriptive name: centres the lines, or aligns them right. Every caller passes true.
     void setCentred(bool centred)
     {
         RightAligned = !centred;
         Centred = centred;
     }
-    // Descriptive name. draw centres each line if Centred is set and aligns it right if RightAligned is.
-    // Retail stores 0 and then 1 to Centred (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
+    // Descriptive name: sets where the lines are: 1 centred, 2 at the right edge, else at the left edge.
     void setAlign(int align)
     {
         Centred = 0;
@@ -38,15 +33,14 @@ public:
             RightAligned = 1;
         }
     }
-    // Descriptive name. Inlined where the overlays set it (renderFront of cHiScoreRecordOverlay and of
-    // cPointDistributionOverlay): retail stores through the address of the object.
-    void setUnknown6C(bool value) { HasShadow = value; }
+    // Descriptive name: sets whether the text has a shadow.
+    void setShadow(bool value) { HasShadow = value; }
     // Descriptive name: Resets the text, the scale and the line height.
-    void init(); // sets every member to its default
+    void init();
     // Descriptive name: Returns the number of lines of the text.
-    int getNumLines(); // how many lines the text has
+    int getNumLines();
     // Descriptive name: Draws the given number of characters, with a cursor if asked.
-    void draw(int count, int cursor); // draws up to count characters (-1: all of them)
+    void draw(int count, int cursor);
     // Descriptive name: Draws the text in its rectangle.
     void draw();
     // Descriptive name: Draws the text in the middle of its rectangle.
@@ -64,11 +58,10 @@ public:
     // Descriptive name: Adds the text to the box and wraps it.
     int addText(const unsigned short* text);
     // Descriptive name: Adds the text to the box and wraps it.
-    int addText(const char* text); // widens the string first
+    int addText(const char* text);
     // Descriptive name: Sets the height of a line.
     void setLineHeight(float value);
-    // Descriptive name: returns the height of a line. Inlined in cFE3DWText::setTextScale: retail reads the member through the
-    // object's address.
+    // Descriptive name: returns the height of a line.
     float getLineHeight() { return LineHeight; }
     // Descriptive name: Sets the scale of the text.
     void setScale(float scale, float height);
@@ -100,30 +93,29 @@ public:
     // Descriptive name: Whether the lines end at the right edge.
     /* 0x24 */ bool RightAligned;
     // Descriptive name: How far every line but the first starts to the right.
-    /* 0x28 */ float LineIndent; // how far every line but the first starts to the right
+    /* 0x28 */ float LineIndent;
     // Descriptive name: Where the first line was drawn.
-    /* 0x2C */ int FirstLineX; // where the first line was drawn
-    /* 0x30 */ int Unknown30;
-    /* 0x34 */ float Unknown34; // how far to the right drawVCentred draws the text
+    /* 0x2C */ int FirstLineX;
+    /* 0x30 */ int FirstLineY;
+    // Descriptive name: How far to the right drawVCentred draws the text.
+    /* 0x34 */ float ShiftX;
     // Descriptive name: Multiplies the alpha.
-    /* 0x38 */ float AlphaScale; // multiplies the alpha
+    /* 0x38 */ float AlphaScale;
     // Descriptive name: The text's colour.
-    /* 0x3C */ tARGB TextColour; // the colour (cFE3DWText slot 9 sets it)
+    /* 0x3C */ tARGB TextColour;
     // Descriptive name: The colour of a line that starts with a tilde.
-    /* 0x4C */ tARGB HeadingColour; // the colour of a line that starts with a tilde
+    /* 0x4C */ tARGB HeadingColour;
     // Descriptive name: The shadow's colour.
-    /* 0x5C */ tARGB ShadowColour; // the shadow's colour
+    /* 0x5C */ tARGB ShadowColour;
     // Descriptive name: Whether the text has a shadow.
-    /* 0x6C */ bool HasShadow; // whether the text has a shadow
-    /* 0x70 */ unsigned short* Lines[0x80]; // descriptive name: the start of each line in Unknown270
+    /* 0x6C */ bool HasShadow;
+    /* 0x70 */ unsigned short* Lines[0x80]; // descriptive name: the start of each line in SplitText
     // Descriptive name: The text, split into lines.
-    /* 0x270 */ unsigned short SplitText[0x400]; // the string, split into lines
+    /* 0x270 */ unsigned short SplitText[0x400];
     // Descriptive name: The text as it was given.
-    /* 0xA70 */ unsigned short Text[0x400]; // the string
-    // Size 0x1470: draw reads a word per line here, and in drawCardWarning__12cSaveOverlay the next local
-    // after an object at sp+0 is at sp+0x1470.
+    /* 0xA70 */ unsigned short Text[0x400];
     // Descriptive name: The width of each line.
-    /* 0x1270 */ int LineWidths[0x80]; // the width of each line
+    /* 0x1270 */ int LineWidths[0x80];
 };
 
 // Descriptive name: The character that starts a heading in the scrolling text ('~').

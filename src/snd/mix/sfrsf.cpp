@@ -5,10 +5,10 @@
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("snd/mix/sfrsf", func_002E4510);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfnearest);
 #ifdef SKIP_ASM
 // Resamples by taking the nearest earlier sample, four frames a pass.
-void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst)
+void SFILTER_rsfnearest(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
@@ -54,11 +54,10 @@ void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfrsf", func_002E45A0);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsflinear);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Resamples with linear interpolation, four frames a pass.
-void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst)
+void SFILTER_rsflinear(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 {
     int i;
     unsigned int pos0;
@@ -207,11 +206,11 @@ void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
     if (method == 1) {
         prss->numhistory = 2;
         prss->centersample = 0;
-        prss->resample = func_002E45A0;
+        prss->resample = SFILTER_rsflinear;
     } else {
         prss->numhistory = 1;
         prss->centersample = 0;
-        prss->resample = func_002E4510;
+        prss->resample = SFILTER_rsfnearest;
     }
     for (i = 0; i < prss->numhistory; i++) {
         prss->history[i] = 0;

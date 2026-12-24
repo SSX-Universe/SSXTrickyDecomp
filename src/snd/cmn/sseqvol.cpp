@@ -20,9 +20,9 @@ int SNDseqvol(int handle, int volume)
     seq = &sndms.ssi[index];
     seq->fadepertick = 0;
     if (seq->progvol != volume << 16) {
-        if (seq->status == 3) {
+        if (seq->status == SEQSTATUS_PLAYING) {
             seq->progvol = volume << 16;
-            for (int i = 0; i < 24; i++) {
+            for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
                 SNDMIDIPARTIAL* partial = &sndms.smp[i];
                 if (partial->seqindex == index && partial->shandle >= 0) {
                     SNDvol(partial->shandle, static_cast<int>(seq->smc[partial->channel].vol) * volume >> 7);

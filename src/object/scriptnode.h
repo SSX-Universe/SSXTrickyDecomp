@@ -13,6 +13,46 @@ struct tScriptCommand {
     /* 0x00 */ int Type;
     /* 0x04 */ int Size;
 };
+// Descriptive names: what a script's command does (runCommand). 9 signals too, 18 has no known meaning.
+enum tScriptCommandType {
+    kScript_MakeNode = 0,
+    kScript_MakeCamera = 1,
+    kScript_MakeEffect = 2,
+    kScript_Signal = 3,
+    kScript_Wait = 4,
+    kScript_Check = 5,
+    kScript_AddPoints = 6,
+    kScript_RunScriptOnOther = 7,
+    kScript_PlaySound = 8,
+    kScript_Expire = 10,
+    kScript_LoseFocus = 11,
+    kScript_ResetRider = 13,
+    kScript_TrickMultiplier = 14,
+    kScript_BoostPowerUp = 15,
+    kScript_TimeBonus = 16,
+    kScript_SpeedBoost = 17,
+    kScript_RunScript = 21,
+    kScript_ShakeCamera = 23,
+    kScript_MoveRider = 24,
+    kScript_AddRail = 25,
+    kScript_RunScriptAlone = 26,
+};
+
+// Descriptive names: what kScript_Check asks; the script ends if it isn't so.
+enum tScriptCheck {
+    kScriptCheck_Speed = 0,
+    kScriptCheck_Random = 1,
+    kScriptCheck_IsPlayer = 2,
+    kScriptCheck_IsIdle = 3,
+};
+
+// The effects of kScript_MakeEffect, after the names retail gives their memory.
+enum tScriptEffect {
+    kScriptEffect_Emitter = 0,
+    kScriptEffect_SplinePath = 1,
+    kScriptEffect_CollideEmitter = 2,
+};
+
 // Descriptive name: a command with numbers after its header. Which of them it reads, and as what, depends on its type.
 struct tScriptArgCommand : tScriptCommand {
     union tArg {

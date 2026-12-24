@@ -20,6 +20,9 @@ tCourseOrder* findRaceOrder(int course, int* index);
 // Descriptive name: the showoff order's entry for a venue, and its place.
 tCourseOrder* findShowoffOrder(int course, int* index);
 
+// The medals of an event (after EA's texts kMEDAL_gold_camelcaps and on). The HUD counts them the other way round.
+enum tMedal { kMedalGold = 0, kMedalSilver = 1, kMedalBronze = 2, kMedalNone = 3 };
+
 // Descriptive name: the medal for a finishing place: 0 gold, 1 silver, 2 bronze, 3 none.
 int getRaceMedal(int value); // at most 3
 // Descriptive name: the medal for a score on a course: 0 gold, 1 silver, 2 bronze, 3 none.

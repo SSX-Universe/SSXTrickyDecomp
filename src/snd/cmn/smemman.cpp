@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_constrain__FPUiPi);
 #ifdef SKIP_ASM
+// Cuts a block off at the end of the heap.
 void SNDMEMI_constrain(unsigned int* addr, int* size)
 {
     if (sndgs.mm->endaddr < *addr + *size) {
@@ -16,6 +17,7 @@ void SNDMEMI_constrain(unsigned int* addr, int* size)
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_init__FPvi);
 #ifdef SKIP_ASM
+// Sets the library's heap up. It starts with its state; the records of the allocations grow down from its end.
 void SNDMEMI_init(void* heap, int size)
 {
     sndgs.mm = static_cast<SNDMEMSTATE*>(heap);
@@ -32,6 +34,7 @@ void SNDMEMI_init(void* heap, int size)
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_percentused);
 #ifdef SKIP_ASM
+// The most of the heap that has been in use, in percent.
 int SNDMEMI_percentused(void)
 {
     return (sndgs.mm->heapsize - sndgs.mm->lowmark) * 100 / sndgs.mm->heapsize;
@@ -40,7 +43,6 @@ int SNDMEMI_percentused(void)
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_allocz__Fi);
 #ifdef SKIP_ASM
-// 89.8%, see doc/problematic_functions.md
 // Takes the lowest gap that is big enough, below the first allocation or between two, else the space above the last one.
 // 0 when there is none.
 void* SNDMEMI_allocz(int size)
@@ -110,6 +112,7 @@ void* SNDMEMI_allocz(int size)
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_free__FPv);
 #ifdef SKIP_ASM
+// Frees a block and closes the gap in the records, which are in address order with negative indices.
 void SNDMEMI_free(void* handle)
 {
     unsigned int addr = static_cast<char*>(handle) - sndgs.mm->pheap;

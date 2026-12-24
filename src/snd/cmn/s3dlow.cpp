@@ -12,10 +12,10 @@ int SND3dpos(int handle, int azimuth, int elevation)
     int voice;
     int key;
 
-    if (elevation > 0x3FFF) {
-        elevation = 0x3FFF;
-    } else if (elevation < -0x4000) {
-        elevation = -0x4000;
+    if (elevation > AZIMUTH(90) - 1) {
+        elevation = AZIMUTH(90) - 1;
+    } else if (elevation < AZIMUTH(-90)) {
+        elevation = AZIMUTH(-90);
     }
     voice = SNDVOICEI_get(handle);
     if (voice >= 0) {

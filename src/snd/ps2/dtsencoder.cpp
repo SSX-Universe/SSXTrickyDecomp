@@ -1750,7 +1750,6 @@ static inline void vu0AddSubRows1to4Loop(void)
         "vsub.xyzw  $vf12, $vf1, $vf3\n");
 }
 
-// 94.4%, see doc/problematic_functions.md
 // Sums and differences of rows, scaled by two rows of the table, over four blocks of eight.
 void DTSENC_transform7(char* src, void* table, char* dst)
 {
