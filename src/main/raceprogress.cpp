@@ -806,7 +806,7 @@ void tAIUnknown320C::setupRace()
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", _GLOBAL_$I$getRaceVenue__Fi);
+INCLUDE_ASM("main/raceprogress", _GLOBAL_$I$kNumRaceVenues);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "main/raceprogress.h"
