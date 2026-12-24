@@ -10,6 +10,8 @@
 #include "filesys.h"
 #include "stdio.h"
 
+INCLUDE_RODATA("_Unknown/tu_0016E4C0", D_0037FB98);
+
 INCLUDE_ASM("_Unknown/tu_0016E4C0", loadCameraFile__FPPvPCc);
 #ifdef SKIP_ASM
 // Loads a camera file (.cml) if there is one.
