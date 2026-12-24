@@ -545,6 +545,7 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | 0x2BAC00-0x2BAC78 of `_Unknown/tu_002BAB58` | `libgcc/ctors` (descriptive) | not EA's: the last entries of the linker's startup and exit lists. They register the exception-frame tables listed at 0x348678, directly before those lists, and are compiled without optimisation, with a frame pointer. It was taken for a static initialiser pair |
 | `_Unknown/tu_00227B00` (0x227B00-0x227B38) | `sound/speechsys` (its start) | `findSpeechBank` reads `gpSpeechSys` 0x343700 and `gPlayingOutSpeech` 0x343708, which stand in one run with speechsys's other variables and are used by nothing else; `sound/soundsys` before it ends with its copy of `operator delete` |
 | `_Unknown/tu_00228F88` (0x228F88-0x228FB0) | `sound/speechsys` (its end) | the file's copy of the inline `bxLogPrint`: each of the three files that call it has one behind its copies of `operator delete` (0x188990, 0x20C538, 0x228F88) |
+| `_Unknown/tu_0025D7F0` (0x25D7F0-0x25D948) | `intersect/worldline` (its start) | the constructor's vtable 0x3A7AA8 stands directly before the file's type names 0x3A7B00; `intersect/worldinttypes` before it ends with its type info 0x25D7B0, and nothing ends a file in between |
 
 ## Units with a file name since 2026-12-24
 
