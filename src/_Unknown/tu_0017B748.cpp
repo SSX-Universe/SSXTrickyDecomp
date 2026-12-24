@@ -16,6 +16,7 @@
 #include "ai/animbank.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
+#include "main/memcard.h"
 #include "main/startscreensingle.h"
 #include "render/lightman.h"
 #include "video/videomodule.h"
@@ -205,7 +206,7 @@ void cApplication::InitOnce()
     }
     FILESYS_addbigsync("data/char/mdlps2.big", 0, 100, &Unknown38);
     FILESYS_addbigsync("data/char/brdps2.big", 0, 100, &Unknown3C);
-    FILESYS_addbigsync("data/char/anm.big", 0, 100, &Unknown34);
+    FILESYS_addbigsync(D_00321190, 0, 100, &Unknown34);
     FILESYS_addbigsync("data/char/texps2.big", 0, 100, &Unknown40);
     if (FILE_exists("data/audio/music.big")) {
         FILESYS_addbigsync("data/audio/music.big", 0, 100, &Unknown48);

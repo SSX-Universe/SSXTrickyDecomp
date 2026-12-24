@@ -2,6 +2,7 @@
 
 #ifdef SKIP_ASM
 #pragma implementation "startscreensingle.h"
+#include "main/memcard.h"
 #include "main/startscreensingle.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
@@ -14,11 +15,11 @@
 #include "string.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001845A0", func_00182068__18cStartScreenSingle);
+INCLUDE_ASM("_Unknown/tu_001845A0", gainFocus__18cStartScreenSingle);
 #ifdef SKIP_ASM
-void cStartScreenSingle::func_00182068()
+void cStartScreenSingle::gainFocus()
 {
-    cStartScreen::func_00182068();
+    cStartScreen::gainFocus();
     Unknown3CC4 = 0;
     Unknown14C4 = 0;
     Unknown3CB4 = 0;
@@ -520,7 +521,7 @@ void cStartScreenSingle::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001845A0", _GLOBAL_$I$func_00182068__18cStartScreenSingle);
+INCLUDE_ASM("_Unknown/tu_001845A0", _GLOBAL_$I$gainFocus__18cStartScreenSingle);
 
 INCLUDE_RODATA("_Unknown/tu_001845A0", D_00387950);
 

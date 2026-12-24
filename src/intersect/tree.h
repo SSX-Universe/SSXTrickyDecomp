@@ -48,6 +48,18 @@ public:
     virtual ~SphereTreeBufCache() {}
     // The tree's unpacked bits, from the cache or unpacked into it.
     unsigned char* AllocBuf(tSphTreeInfo* info);
+
+protected:
+    // SSX 3's names, which has them in SphereTree.
+    static unsigned char** buffers;    // the small buffers
+    static int* bufID;                 // the tree that each holds
+    static int bufNum;                 // how many there are
+    static int bufPtr;                 // the next one to use
+    static unsigned char** bigBuffers; // the same for the trees of bigBufDepth levels and more
+    static int* bigBufID;
+    static int bigBufNum;
+    static int bigBufPtr;
+    static int bigBufDepth;
 };
 
 // A tree of bounding spheres. Unlike SSX 3's it has no scale. Size 0xD0.

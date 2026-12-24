@@ -5,7 +5,6 @@
 #include "bx/appman.h"
 #include "bx/bxutil.h"
 #include "main/gamedata.h"
-#include "main/lessonman.h"
 #include "memfill.h"
 #include "main/loadmodules.h"
 #include "realmem.h"

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_00106500", gainFocus__18cLessonWaitControli);
 #ifdef SKIP_ASM
