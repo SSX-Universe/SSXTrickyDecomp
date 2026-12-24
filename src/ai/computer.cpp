@@ -307,7 +307,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
     }
     if (mGrabID == kIS_NoGrab) {
         if (mIsNaturalAir) {
-            float limit = 0.8f / (Entry->Stats[kAbility_GrabSpeed] * 0.8057834f * (1.0f / 255.0f) + 0.78212035f);
+            float limit = 0.8f / scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.8057834f, 0.78212035f);
             if (AirPredictor.CurAirTime > limit && time > limit) {
                 mGrabID = chooseRandomGrab();
                 mIsNaturalAir = 0;
@@ -318,7 +318,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
             mGrabID = kIS_NoGrab;
         }
     } else {
-        if (time < 0.8f / (Entry->Stats[kAbility_GrabSpeed] * 0.8057834f * (1.0f / 255.0f) + 0.78212035f)) {
+        if (time < 0.8f / scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.8057834f, 0.78212035f)) {
             mGrabID = kIS_NoGrab;
         }
     }
