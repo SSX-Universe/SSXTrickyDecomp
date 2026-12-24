@@ -19,7 +19,7 @@ void cWipeOutControl::update(const tControlCmd& cmd)
 {
     if (cmd.WipeoutCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.WipeoutCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif
@@ -45,7 +45,7 @@ void cWipeOutRecoverControl::update(const tControlCmd& cmd)
     }
     if (cmd.WipeoutCmd.Reset || !SurfaceType) {
         IsResetFree = !cmd.WipeoutCmd.Reset;
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif

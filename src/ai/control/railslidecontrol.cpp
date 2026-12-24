@@ -148,7 +148,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
         updateTurn();
     }
     if (cmd.RailslideCmd.Reset) {
-        resetToPath(101.46069f);
+        resetToPath(kResetHeight);
     }
 }
 #endif

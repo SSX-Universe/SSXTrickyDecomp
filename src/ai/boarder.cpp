@@ -366,18 +366,18 @@ void cBoarder::update()
         NormalDivergence *= 0.95603746f;
         if (NormalDivergence > 4.492007f) {
             IsResetFree = 1;
-            resetToPath(101.46069f);
+            resetToPath(kResetHeight);
             NormalDivergence = 0.0f;
         }
         AirBounceyFactor *= 0.9782825f;
         if (AirBounceyFactor > 12.002146f) {
             IsResetFree = 1;
-            resetToPath(101.46069f);
+            resetToPath(kResetHeight);
             AirBounceyFactor = 0.0f;
         }
         if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->BBoxMin[2] - 10000.0f) {
             IsResetFree = 1;
-            resetToPath(101.46069f);
+            resetToPath(kResetHeight);
         }
         RiderMetrix.update();
         if (ControlState != CS_ResetWait) {
