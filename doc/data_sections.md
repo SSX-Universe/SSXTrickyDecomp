@@ -107,8 +107,13 @@ Things the second round (2026-12-24) added to the steps:
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
   piece is whole. `gTextCursorVisible` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
   can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
-- **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
-  `gExtVecs`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
+- **A label inside an object** must not be a variable in another unit's C++ (`tools/check_callees.py` finds it): name the element.
+  `lib/spch/spchsamp` calls `gExtVecs[2]`, which was `D_00348E00`. When the link reports such a label as undefined, the object
+  needs its `size:` in `symbol_addrs.txt`.
+- **Files that hold only data** (`lib/spch/spchdata`, `snd/cmn/sdata`) have a code row of size 0; their evidence is in
+  `doc/evidence/data_only_units.md`.
+- **A gap can show a border.** This compiler aligns a structure's variable to 4, so an unexplained step to 8 or more between two
+  variables is the start of another object.
 
 Not moved yet, and why:
 
@@ -118,8 +123,12 @@ Not moved yet, and why:
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
-- `snd/cmn/smemman`: its piece is the middle of `sndgs`, the sound library's state.
-- `_Unknown/tu_002BAB58`, `_Unknown/tu_002E4CA0`: no decompiled code uses the piece, so its type isn't known.
+- `_Unknown/tu_002BAB58`: no decompiled code uses the piece, so its type isn't known.
+- `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
+  one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
+- The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
+  a gap before them, so they could be `spchpick`'s, `spchdata`'s or another file's.
+- Bytes that nothing reads: 0x348904 (12), 0x34F038 (192) and 0x3505F8 (144, not all zero).
 - The Sony SDK's and the C++ runtime's units, whose code stays asm.
 - The unnamed pieces that more than one unit could own.
 
