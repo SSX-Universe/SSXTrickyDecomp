@@ -1636,9 +1636,9 @@ cPauseMenuOverlay::cPauseMenuOverlay()
     setUpOptionsPage();
     PageDepth = -1;
     TrickInfo.Font = reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont);
-    gGameData.Unknown3704 = false;
-    gGameData.Unknown3708 = 0;
-    gGameData.Unknown370C = 0;
+    gGameData.HasQuit = false;
+    gGameData.HasNextEvent = 0;
+    gGameData.HasNewRank = 0;
 }
 #endif
 
@@ -1654,8 +1654,8 @@ void cPauseMenuOverlay::onShow(int arg)
     startTitleMove(TITLE_MOVE_FROM_LEFT, 0.0f);
     IsQuitting = 1;
     TrickBookPage =
-        reinterpret_cast<tRiderSetup*>(
-            gGameData.func_00163F18(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->getFirstNotDone();
+        reinterpret_cast<tTrickBook*>(
+            gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->getFirstNotDone();
     if (TrickBookPage == -1 || TrickBookPage >= 30) {
         TrickBookPage = getFirstOfPage(5);
     }
@@ -1767,10 +1767,10 @@ void cPauseMenuOverlay::updateOverlay()
         update();
         if (isManagerDone()) {
             if (isManagerSaved()) {
-                gGameData.Unknown3704 = true;
+                gGameData.HasQuit = true;
                 gGameData.applyOptions();
                 gGameData.clearAllNew();
-                gGameData.Unknown3260 = tUnknown3260_2;
+                gGameData.NextScreen = NEXT_FRONT_END;
                 cAppMan::TheAppMan->Game->Unknown54 = 1;
             }
             SaveState = SAVE_NONE;
@@ -1802,10 +1802,10 @@ void cPauseMenuOverlay::updateOverlay()
             return;
         }
         if (IsQuitting != 0) {
-            gGameData.Unknown3704 = true;
+            gGameData.HasQuit = true;
             gGameData.applyOptions();
             gGameData.clearAllNew();
-            gGameData.Unknown3260 = tUnknown3260_2;
+            gGameData.NextScreen = NEXT_FRONT_END;
             cAppMan::TheAppMan->Game->Unknown54 = 1;
         } else {
             for (int i = 0; i < 4; i++) {
@@ -1905,7 +1905,7 @@ void cPauseMenuOverlay::drawMainPage()
     float top = (480.0f - PanelHeight) * 0.5f;
     if (TrickBookOpen) {
         int id = cAppMan::TheAppMan->Game->OverlayMan->ActivePad;
-        tRiderSetup* info = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(id));
+        tTrickBook* info = gGameData.getTrickBook(id);
         int level = info->countCompletePages();
         if (level == 6) {
             level = 5;
@@ -1914,7 +1914,7 @@ void cPauseMenuOverlay::drawMainPage()
         drawMenu(233.0f, top + 95.0f, 8, 0, 0.92f, texts, page->NumLines, page->SelectedLine, -1, 1, 0, enabled);
         drawTitle(page->Title, 0x10, top + -8.0f);
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Unknown04);
+        TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Name);
         unsigned short title[16];
         formatText(title, appText(kPauseTrickChapter), level + 1);
         TitleFont->textCentred(0.9f, 320.0f, 242.0f, title);
@@ -1972,8 +1972,8 @@ void cPauseMenuOverlay::updateMainPage()
     }
     if (TrickBookOpen) {
         int level =
-            reinterpret_cast<tRiderSetup*>(
-                gGameData.func_00163F18(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->countCompletePages();
+            reinterpret_cast<tTrickBook*>(
+                gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->countCompletePages();
         if (level == 6) {
             level = 5;
         }
@@ -2757,9 +2757,9 @@ void cRaceResultsOverlay::onShow(int arg)
     CircuitRacesDone = 0;
     CircuitShowoffsDone = 0;
     if (mode == kGameModeCircuitRace) {
-        CircuitRacesDone = gGameData.func_001618C0();
+        CircuitRacesDone = gGameData.hasOpenedUntracked();
     } else {
-        CircuitShowoffsDone = gGameData.func_001618E0();
+        CircuitShowoffsDone = gGameData.hasOpenedPipedream();
     }
     Medal = 3;
     IsShowoff = false;
@@ -2907,14 +2907,14 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
         setColumnText(0, i, text);
         if (roster->Entries[entry].SlotId == -1) {
             gResultsRowColours[i] = kResultsColourNone;
-            setColumnText(1, i, (gRiderRecords + roster->Entries[entry].Rider)->Unknown04);
+            setColumnText(1, i, (gRiderRecords + roster->Entries[entry].Rider)->Name);
             setColumnText(2, i, "");
-            formatRaceTime(results->Unknown18[entry], getColumnText(3, i));
+            formatRaceTime(results->FinishTimes[entry], getColumnText(3, i));
         } else {
             gResultsRowColours[i] = kResultsColourYellow;
             setColumnText(1, i, roster->Entries[entry].Name);
             setColumnText(2, i, "");
-            formatRaceTime(results->Unknown18[entry], getColumnText(3, i));
+            formatRaceTime(results->FinishTimes[entry], getColumnText(3, i));
         }
         if (ShowsMedalList && roster->Entries[entry].SlotId >= 0) {
             Medal = getRaceMedal(i);
@@ -3006,9 +3006,9 @@ void cRaceResultsOverlay::setupRaceResults()
         }
         setColumnText(1, i, roster->Entries[entry].Name);
         if (gGameData.countPlayers() == 1) {
-            formatRaceTime(results->Unknown18[entry], getColumnText(3, i));
+            formatRaceTime(results->FinishTimes[entry], getColumnText(3, i));
         } else {
-            formatRaceTime(results->Unknown18[entry], getColumnText(4, i));
+            formatRaceTime(results->FinishTimes[entry], getColumnText(4, i));
         }
         if (ShowsMedalList && roster->Entries[entry].SlotId >= 0) {
             Medal = getRaceMedal(i);
@@ -3049,12 +3049,12 @@ int cRaceResultsOverlay::setShowoffStats(tResultsRider* rider)
     setColumnText(group, 4, appText(kResultRails));
     setColumnText(group, 5, appText(kResultBiggestAir));
     group++;
-    setColumnText(group, 0, stats->Unknown7C);
-    setColumnText(group, 1, stats->Unknown00 / 180);
-    setColumnText(group, 2, stats->Unknown04 / 360);
-    setColumnText(group, 3, stats->Unknown08);
-    setColumnText(group, 4, stats->Unknown0C);
-    formatRaceTime(EA::Math::floatToInt(stats->Unknown5C * 100.0f), getColumnText(group, 5));
+    setColumnText(group, 0, stats->TotalPoints);
+    setColumnText(group, 1, stats->SpinDegs / 180);
+    setColumnText(group, 2, stats->FlipDegs / 360);
+    setColumnText(group, 3, stats->NumGrabs);
+    setColumnText(group, 4, stats->NumRails);
+    formatRaceTime(EA::Math::floatToInt(stats->BiggestAirTime * 100.0f), getColumnText(group, 5));
     return 6;
 }
 #endif
@@ -3097,13 +3097,13 @@ void cRaceResultsOverlay::setupShowoffResults()
         ADD_MENU_LINE(RESULTS_HI_SCORES, kOvOptionViewHiScores);
     }
     for (i = 0; i < roster->Count; i++) {
-        const tRiderResult& stats = *gGameData.Unknown3264.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
-        gGenTrickName(gResultsRiders[i].TrickName, &stats.Unknown74);
+        const tRiderResult& stats = *gGameData.Results.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
+        gGenTrickName(gResultsRiders[i].TrickName, &stats.BestTrick);
     }
     NumColumns = roster->Count * 3;
     setTitle(appText(kOvShowoffResults));
     if (roster->Count == 1) {
-        Medal = getShowoffMedal(gGameData.Unknown3264.getRecord(0)->Unknown7C, roster->Course);
+        Medal = getShowoffMedal(gGameData.Results.getRecord(0)->TotalPoints, roster->Course);
         if (roster->Mode == kGameModeCircuitShowoff) {
             setMedalText();
         }
@@ -3115,12 +3115,12 @@ void cRaceResultsOverlay::setupShowoffResults()
         setColumnX(0, 20.0f);
         for (i = 0; i < roster->Count; i++) {
             const tRiderResult& stats =
-                *gGameData.Unknown3264.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
-            if (stats.Unknown7C > best) {
+                *gGameData.Results.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
+            if (stats.TotalPoints > best) {
                 Winners[0] = i;
                 NumWinners = 1;
-                best = stats.Unknown7C;
-            } else if (stats.Unknown7C == best) {
+                best = stats.TotalPoints;
+            } else if (stats.TotalPoints == best) {
                 Winners[NumWinners] = i;
                 NumWinners++;
             }
@@ -3185,7 +3185,7 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
     int group = rider->Column;
     int first = line;
     int entry = gGameData.findEntry(rider->Slot);
-    tRiderResult* stats = gGameData.Unknown3264.getRecord(gGameData.Roster.Entries[entry].Index);
+    tRiderResult* stats = gGameData.Results.getRecord(gGameData.Roster.Entries[entry].Index);
     setColumnText(group, line++, appText(kResultsStylePoints));
     setColumnText(group, line++, appText(kResultAvgSpeed));
     setColumnText(group, line++, appText(kResultTricksLanded));
@@ -3198,23 +3198,23 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
     setColumnText(group, line++, appText(kResultTotalTime));
     line = first;
     group++;
-    setColumnText(group, line++, stats->Unknown7C);
+    setColumnText(group, line++, stats->TotalPoints);
     char speed[16];
     strcpy(speed, "");
     if (gGameData.Options.Settings.UseMph) {
-        sprintf(speed, "%d%s", static_cast<int>(stats->Unknown68 / stats->Unknown6C * 0.621f), " mph");
+        sprintf(speed, "%d%s", static_cast<int>(stats->SumSpeedKmh / stats->SumTick * 0.621f), " mph");
     } else {
-        sprintf(speed, "%d%s", static_cast<int>(stats->Unknown68 / stats->Unknown6C), " km/h");
+        sprintf(speed, "%d%s", static_cast<int>(stats->SumSpeedKmh / stats->SumTick), " km/h");
     }
     setColumnText(group, line++, speed);
-    setColumnText(group, line++, stats->Unknown10);
-    setColumnText(group, line++, stats->Unknown1C);
-    formatRaceTime(EA::Math::floatToInt(stats->Unknown5C * 100.0f), getColumnText(group, line++));
-    formatRaceTime(EA::Math::floatToInt(stats->Unknown50 * 100.0f), getColumnText(group, line++));
-    formatRaceTime(EA::Math::floatToInt(stats->Unknown54 * 100.0f), getColumnText(group, line++));
-    formatRaceTime(EA::Math::floatToInt(stats->Unknown58 * 100.0f), getColumnText(group, line++));
+    setColumnText(group, line++, stats->NumTricksLanded);
+    setColumnText(group, line++, stats->NumWipeouts);
+    formatRaceTime(EA::Math::floatToInt(stats->BiggestAirTime * 100.0f), getColumnText(group, line++));
+    formatRaceTime(EA::Math::floatToInt(stats->AirTime * 100.0f), getColumnText(group, line++));
+    formatRaceTime(EA::Math::floatToInt(stats->GrabTime * 100.0f), getColumnText(group, line++));
+    formatRaceTime(EA::Math::floatToInt(stats->RailTime * 100.0f), getColumnText(group, line++));
     setColumnText(group, line++, "");
-    formatRaceTime(gGameData.Unknown3264.Unknown18[gGameData.Roster.Entries[entry].Index],
+    formatRaceTime(gGameData.Results.FinishTimes[gGameData.Roster.Entries[entry].Index],
         getColumnText(group, line++));
     return line;
 }
@@ -3485,10 +3485,10 @@ void cRaceResultsOverlay::renderFront()
             int entry = results->Order[i];
             if (roster->Entries[entry].SlotId == -1) {
                 drawChangeBar(gResultsColumnPositions[2], gResultsRowPositions[i] + 3.0f,
-                    results->Records[entry].UnknownA4[0], results->Records[entry].UnknownAC[0], time);
+                    results->Records[entry].AngerBefore[0], results->Records[entry].AngerAfter[0], time);
                 if (gGameData.countPlayers() == 2) {
                     drawChangeBar(gResultsColumnPositions[3], gResultsRowPositions[i] + 3.0f,
-                        results->Records[entry].UnknownA4[1], results->Records[entry].UnknownAC[1], time);
+                        results->Records[entry].AngerBefore[1], results->Records[entry].AngerAfter[1], time);
                 }
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
@@ -3511,11 +3511,11 @@ void cRaceResultsOverlay::renderFront()
             gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
             float y = i * 25.0f + 200.0f;
-            int entry = gGameData.Unknown3264.Order[i];
+            int entry = gGameData.Results.Order[i];
             MenuFont->textShadowed(0.92f, 40.0f, y, roster->Entries[entry].Name);
-            MenuFont->textShadowed(0.92f, 200.0f, y, (gRiderRecords + roster->Entries[entry].Rider)->Unknown04);
+            MenuFont->textShadowed(0.92f, 200.0f, y, (gRiderRecords + roster->Entries[entry].Rider)->Name);
             unsigned short text[24];
-            int time = gGameData.Unknown3264.Unknown18[entry];
+            int time = gGameData.Results.FinishTimes[entry];
             formatSignedTime(time, text);
             MenuFont->textShadowed(0.92f, 320.0f, y, text);
             differences[i] = time - gGameData.Roster.TimeToBeat;
@@ -3583,7 +3583,7 @@ void cRaceResultsOverlay::updateOverlay()
             if (isManagerSaved()) {
                 gGameData.applyOptions();
                 gGameData.clearAllNew();
-                gGameData.Unknown3260 = tUnknown3260_2;
+                gGameData.NextScreen = NEXT_FRONT_END;
                 cAppMan::TheAppMan->Game->Unknown54 = 1;
             } else {
                 SaveState = SAVE_NONE;
@@ -3613,7 +3613,7 @@ void cRaceResultsOverlay::updateOverlay()
         }
         gGameData.applyOptions();
         gGameData.clearAllNew();
-        gGameData.Unknown3260 = tUnknown3260_2;
+        gGameData.NextScreen = NEXT_FRONT_END;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
     } else {
         int buttons = getPressed(-1);
@@ -3626,8 +3626,8 @@ void cRaceResultsOverlay::updateOverlay()
             case RESULTS_CONTINUE:
                 cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayRaceResults, -1);
                 if (gGameData.Roster.Mode == kGameModePracticeFreeride) {
-                    gGameData.Unknown3818 = kGameModePracticeFreeride;
-                    gGameData.Unknown381C = gGameData.countPlayers();
+                    gGameData.NextMode = kGameModePracticeFreeride;
+                    gGameData.NextCount = gGameData.countPlayers();
                     cAppMan::TheAppMan->Game->OverlayMan->getSelectNextVenueOverlay()->setBackToResults(true);
                     cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlaySelectNextVenue, -1);
                 } else if (gGameData.Roster.Mode == kGameModeCircuitShowoff) {
@@ -3754,7 +3754,7 @@ void cViewHiScoresOverlay::onShow(int arg)
         break;
     }
     NumRows = part->Count;
-    if (part->Unknown6C) {
+    if (part->AreTimes) {
         setColumnHeader(3, appText(kOvTitleTime));
     } else {
         setColumnHeader(3, appText(kOvTitlePoints));
@@ -3767,8 +3767,8 @@ void cViewHiScoresOverlay::onShow(int arg)
         gResultsRowColours[i] = kResultsColourNone;
         setColumnText(0, i, i + 1);
         setColumnText(1, i, entry->Name);
-        setColumnText(2, i, (gRiderRecords + entry->Rider)->Unknown04);
-        if (part->Unknown6C) {
+        setColumnText(2, i, (gRiderRecords + entry->Rider)->Name);
+        if (part->AreTimes) {
             formatRaceTime(entry->Value, getColumnText(3, i));
         } else {
             setColumnText(3, i, entry->Value);
@@ -3997,7 +3997,7 @@ void cNextRaceOverlay::setupNextTimedRace()
     formatRaceTime(entry->Value, TimeToBeat);
     widenText(RecordPlayer, entry->Name);
     tRiderRecord* rider = &gRiderRecords[entry->Rider];
-    widenText(RecordRider, rider->Unknown04);
+    widenText(RecordRider, rider->Name);
     setTitle(appText(kOvNextRaceTimeChallenge));
     Goal = appText(kTCNextRaceDesc);
 }
@@ -4069,12 +4069,12 @@ void cNextRaceOverlay::renderFront()
         TitleFont->textShadowed(0.8f, 117.0f, top + 90.0f,
             reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(0))));
         TitleFont->textShadowed(0.85f, 117.0f, top + 120.0f,
-            (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(0)))->Unknown04);
+            (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(0)))->Name);
         if (gGameData.countPlayers() == 2) {
             TitleFont->textShadowed(0.8f, 330.0f, top + 90.0f,
                 reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(1))));
             TitleFont->textShadowed(0.85f, 330.0f, top + 120.0f,
-                (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(1)))->Unknown04);
+                (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(1)))->Name);
         }
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         gShapeRenderer.Colour.A = TextAlpha;
@@ -4231,7 +4231,7 @@ void cUnlockedOverlay::addUnlockLine(int kind, int slot)
     } else if (count > 0) {
         if (kind == PRIZE_KIND_CHARACTER) {
             formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind],
-                riderRecord(LastUnlocks[slot][kind]).Unknown04);
+                riderRecord(LastUnlocks[slot][kind]).Name);
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
         } else if (kind == PRIZE_KIND_COURSE) {
@@ -4252,7 +4252,7 @@ void cUnlockedOverlay::addUnlockLine(int kind, int slot)
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
         } else if (kind == PRIZE_KIND_OUTFIT) {
-            tRiderSetup* setup = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(gGameData.getSlotId(slot)));
+            tTrickBook* setup = gGameData.getTrickBook(gGameData.getSlotId(slot));
             int pages = setup->countCompletePages();
             formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind], pages);
             LinePictures[NumLines] = KindPictures[kind];
@@ -4286,9 +4286,9 @@ void cUnlockedOverlay::onShow(int arg)
     CircuitRacesDone = 0;
     CircuitShowoffsDone = 0;
     if (gGameData.Roster.Mode == kGameModeCircuitRace) {
-        CircuitRacesDone = gGameData.func_001618C0();
+        CircuitRacesDone = gGameData.hasOpenedUntracked();
     } else {
-        CircuitShowoffsDone = gGameData.func_001618E0();
+        CircuitShowoffsDone = gGameData.hasOpenedPipedream();
     }
     const tPrize* prizes;
     int numPrizes = getPrizes(prizes);
@@ -4305,16 +4305,16 @@ void cUnlockedOverlay::onShow(int arg)
         LinePictures[i] = -1;
     }
     for (int i = 0; i < numPrizes; i++) {
-        int slot = gGameData.findSlot(prizes[i].Unknown00);
+        int slot = gGameData.findSlot(prizes[i].Player);
         if (slot < 0) {
             slot = 0;
         }
-        if (prizes[i].Unknown04 == PRIZE_KIND_TRICK_BOOK) {
-            UnlockCounts[slot][prizes[i].Unknown04] = prizes[i].Unknown08;
+        if (prizes[i].Kind == PRIZE_KIND_TRICK_BOOK) {
+            UnlockCounts[slot][prizes[i].Kind] = prizes[i].Index;
         } else {
-            UnlockCounts[slot][prizes[i].Unknown04]++;
+            UnlockCounts[slot][prizes[i].Kind]++;
         }
-        LastUnlocks[slot][prizes[i].Unknown04] = prizes[i].Unknown08;
+        LastUnlocks[slot][prizes[i].Kind] = prizes[i].Index;
         HasUnlocks[slot] = true;
     }
     NumRows = 0;
@@ -4334,7 +4334,7 @@ void cUnlockedOverlay::onShow(int arg)
             addUnlockLine(PRIZE_KIND_STATUS_LEVEL, slot);
             PlayerNames[slot] = gGameData.getPlayerName(gGameData.getSlotId(slot));
             if (UnlockCounts[slot][PRIZE_KIND_OUTFIT] > 0 || UnlockCounts[slot][PRIZE_KIND_BOARD] > 0) {
-                RiderNames[slot] = riderRecord(gGameData.getRiderId(gGameData.getSlotId(slot))).Unknown04;
+                RiderNames[slot] = riderRecord(gGameData.getRiderId(gGameData.getSlotId(slot))).Name;
             }
             if (NumLines > NumRows) {
                 NumRows = NumLines;
@@ -4769,7 +4769,7 @@ void cHiScoreRecordOverlay::updateOverlay()
                 int count = gNumPrizes;
                 const tPrize* prizes = gPrizes;
                 for (int i = 0; i < count; i++) {
-                    if (prizes[i].Unknown04 != 7) {
+                    if (prizes[i].Kind != 7) {
                         unlocked++;
                     }
                 }
@@ -4832,8 +4832,8 @@ bool cHiScoreRecordOverlay::showNextRecord()
             gResultsRowColours[i] = kResultsColourNone;
             setColumnText(1, i, entry->Name);
         }
-        setColumnText(2, i, riderRecord(entry->Rider).Unknown04);
-        if (record->Part->Unknown6C) {
+        setColumnText(2, i, riderRecord(entry->Rider).Name);
+        if (record->Part->AreTimes) {
             formatRaceTime(entry->Value, gResultsText[3][i]);
         } else {
             setColumnText(3, i, entry->Value);
@@ -4845,7 +4845,7 @@ bool cHiScoreRecordOverlay::showNextRecord()
             setColumnText(3, i, "");
         }
     }
-    if (record->Part->Unknown6C) {
+    if (record->Part->AreTimes) {
         setColumnHeader(3, appText(kOvTitleTime));
     } else {
         setColumnHeader(3, appText(kOvTitlePoints));
@@ -5359,9 +5359,9 @@ void cPointDistributionOverlay::onShow(int arg)
     TimeLeft = 0.0f;
     PointsAtStart = points;
     Unknown43C = points;
-    gGameData.func_00163F10("");
-    gGameData.Unknown0004 = 0;
-    if (gGameData.Unknown370C == 1) {
+    gGameData.setVideoPath("");
+    gGameData.HasVideo = 0;
+    if (gGameData.HasNewRank == 1) {
         gpBXAudio->SayPointDistribution(gGameData.getRank(gGameData.getSlotId(0)));
     }
 }
@@ -5379,7 +5379,7 @@ INCLUDE_ASM("ui/overlayman", showNewRank__25cPointDistributionOverlay);
 #ifdef SKIP_ASM
 int cPointDistributionOverlay::showNewRank()
 {
-    if (gGameData.Unknown370C == 1) {
+    if (gGameData.HasNewRank == 1) {
         ShowsNewRank = 1;
         TimeLeft = 5.0f;
     }
@@ -5472,16 +5472,16 @@ void cPointDistributionOverlay::updateOverlay()
     }
     if (done) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPointDistribution, -1);
-        if (gGameData.Unknown370C == 1) {
+        if (gGameData.HasNewRank == 1) {
             gGameData.getRank(gGameData.getSlotId(0));
             tRiderRecord* rider = &gRiderRecords[gGameData.getRiderId(gGameData.getSlotId(0))];
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-            gGameData.Unknown3260 = static_cast<tUnknown3260>(tUnknown3260_10 | tUnknown3260_20);
+            gGameData.NextScreen = static_cast<tNextScreen>(NEXT_RIDER_SETUP | NEXT_VIDEO);
             cAppMan::TheAppMan->Game->Unknown54 = 1;
             char path[64];
             sprintf(path, "data/video/rr_%s.mpc", rider->Prefix);
-            gGameData.func_00163F10(path);
-            gGameData.Unknown0004 = 1;
+            gGameData.setVideoPath(path);
+            gGameData.HasVideo = 1;
         } else {
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlaySelectNextEvent, -1);
         }
@@ -5524,18 +5524,18 @@ void cPointDistributionOverlay::renderFront()
     TitleFont->textShadowed(0.77f, 115.0f, 48.0f, appText(kPDistTitle));
     graphics->SetDrawLayer(0xF);
     cFE3DProgressBar bar(0, 0);
-    bar.func_002B3818(0x44);
-    bar.func_002B3808(0x42);
-    bar.func_002B3810(0x43);
+    bar.setEmptyPicture(0x44);
+    bar.setFilledPicture(0x42);
+    bar.setEndPicture(0x43);
     bar.setStartColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     bar.setEndColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    bar.func_002B38A8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+    bar.setLimitColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
     float height = 10.0f;
     int points = gGameData.getPoints(gGameData.getSlotId(0));
     static int firstPoints = points;
     bar.setWidth(PointsAtStart * 6.0f);
     bar.setHeight(height);
-    bar.func_002B37E8(PointsAtStart, 1.0f);
+    bar.setFilledTileUV(PointsAtStart, 1.0f);
     bar.setMaximum(PointsAtStart);
     bar.setValue(points);
     bar.setPosition(335.0f, 244.0f, 0.0f, 1.0f);
@@ -5557,20 +5557,20 @@ void cPointDistributionOverlay::renderFront()
         MenuFont->textRight(0.88f, 177.0f, y - 5.0f, title);
         bar.setWidth(stats[i].Total * 5.0f);
         bar.setHeight(10.0f);
-        bar.func_002B37E8(stats[i].Total, 1.0f);
+        bar.setFilledTileUV(stats[i].Total, 1.0f);
         bar.setMaximum(stats[i].Total);
-        bar.setValue(stats[i].Unknown04);
-        bar.setUpperLimit(static_cast<float>(stats[i].Unknown04) + static_cast<float>(stats[i].BoardBonus));
+        bar.setValue(stats[i].Current);
+        bar.setUpperLimit(static_cast<float>(stats[i].Current) + static_cast<float>(stats[i].BoardBonus));
         bar.setPosition(200.0f, y, 0.0f, 1.0f);
         char text[16];
-        sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
+        sprintf(text, "%d/%d", stats[i].Current + stats[i].BoardBonus, stats[i].Total);
         MenuFont->textShadowed(0.88f, 470.0f, y - 5.0f, text);
         bar.renderText();
         y += 19.0f;
     }
     char name[32];
     tRiderRecord* rider = &gRiderRecords[gGameData.getRiderId(gGameData.getSlotId(0))];
-    libc__strcpy_newlib_(name, rider->Unknown04);
+    libc__strcpy_newlib_(name, rider->Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
     TitleFont->textCentred(1.3f, 320.0f, 113.0f, name);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -5624,14 +5624,14 @@ void cSelectNextVenueOverlay::onShow(int arg)
     static unsigned short texts[13][0x28];
     cBackdropOverlay::onShow(arg);
     SelectedLine = 0;
-    int kind = gGameData.Unknown3818;
-    if (kind == PRIZE_KIND_SSX_COURSE) {
+    int mode = gGameData.NextMode;
+    if (mode == kGameModePracticeFreeride) {
         NumVenues = kNumVenues;
         NumLines = kNumVenues + 2;
         for (int i = 0; i < kNumVenues; i++) {
             Venues[i] = getVenue(i);
         }
-    } else if (kind == PRIZE_KIND_BOARD || kind == PRIZE_KIND_COURSE || kind == PRIZE_KIND_MEDAL) {
+    } else if (mode == kGameModeCircuitRace || mode == kGameModePracticeRace || mode == kGameModePracticeTimedRace) {
         NumVenues = kNumRaceVenues;
         NumLines = kNumRaceVenues + 2;
         for (int i = 0; i < kNumRaceVenues; i++) {
@@ -5644,7 +5644,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
             Venues[i] = getShowoffVenue(i);
         }
     }
-    if (kind == PRIZE_KIND_CHARACTER) {
+    if (mode == kGameModePracticeShowoff) {
         NumLines++;
         NumVenues++;
         Venues[kNumShowoffVenues] = kVenuePipedream;
@@ -5693,15 +5693,15 @@ void cSelectNextVenueOverlay::onShow(int arg)
         LineTexts[i] = texts[i];
     }
     for (int i = 0; i < NumVenues; i++) {
-        VenueEnabled[i] = gGameData.isCourseOpen(kind, Venues[i]);
+        VenueEnabled[i] = gGameData.isCourseOpen(mode, Venues[i]);
     }
     ListLeft = 640.0f;
     ListTop = (480.0f - NumLines * (MenuFont->MaxCharHeight * 0.73f)) * 0.5f;
     float width = 0.0f;
     for (int i = 0; i < NumVenues; i++) {
         const tVenueRecord* record = &gVenueRecords[Venues[i]];
-        widenText(LineTexts[i], record->Unknown04);
-        float length = static_cast<unsigned int>(func_002FD260(record->Unknown04));
+        widenText(LineTexts[i], record->Name);
+        float length = static_cast<unsigned int>(func_002FD260(record->Name));
         if (width < length) {
             width = length;
         }
@@ -5774,12 +5774,12 @@ void cSelectNextVenueOverlay::updateOverlay()
                 setMessage(appText(kOVAreYouSure), 0, appText(kOVYes), 0, appText(kOVNo));
             }
         } else if ((buttons & PAD_X) && SelectedLine < NumLines - 2 && VenueEnabled[SelectedLine]) {
-            gGameData.Unknown3814 = Venues[SelectedLine];
-            gGameData.Unknown3260 = tUnknown3260_4;
+            gGameData.NextCourse = Venues[SelectedLine];
+            gGameData.NextScreen = NEXT_RACE;
             gGameData.resetRivalRace();
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlaySelectNextVenue, -1);
             cAppMan::TheAppMan->Game->Unknown54 = 1;
-            gGameData.Unknown3708 = 1;
+            gGameData.HasNextEvent = 1;
         } else if (buttons & PAD_TRIANGLE) {
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlaySelectNextVenue, -1);
             if (BackToResults) {
@@ -5793,7 +5793,7 @@ void cSelectNextVenueOverlay::updateOverlay()
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlaySelectNextVenue, -1);
         gGameData.applyOptions();
         cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-        gGameData.Unknown3260 = tUnknown3260_2;
+        gGameData.NextScreen = NEXT_FRONT_END;
     }
 }
 #endif
@@ -5824,7 +5824,7 @@ void cSelectNextVenueOverlay::renderFront()
     text.AlphaScale = TextAlpha;
     text.setScale(0.62f, 0.62f);
     text.setRect(134.0f, top + 40.0f, 390.0f, 150.0f);
-    int mode = gGameData.Unknown3818;
+    int mode = gGameData.NextMode;
     unsigned short message[200];
     if (mode == kGameModeCircuitRace) {
         usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuitRace),
@@ -5864,7 +5864,7 @@ void cSelectNextVenueOverlay::renderFront()
         MenuFont->textShadowed(0.9f, 450.0f, 148.0f, appText(kOvCurrentMedalCaps));
         for (int i = 0; i < NumVenues; i++) {
             unsigned short medal[16];
-            switch (gGameData.getMedal(gGameData.Unknown3818, Venues[i])) {
+            switch (gGameData.getMedal(gGameData.NextMode, Venues[i])) {
             case kMedalGold:
                 copyText(medal, appText(kMEDAL_gold_camelcaps));
                 break;
@@ -5933,8 +5933,8 @@ void cSelectNextEventOverlay::onShow(int arg)
         }
     }
     ListLeft -= width * 0.5f;
-    gGameData.func_00163F10("");
-    gGameData.Unknown0004 = 0;
+    gGameData.setVideoPath("");
+    gGameData.HasVideo = 0;
 }
 #endif
 
@@ -5993,11 +5993,11 @@ void cSelectNextEventOverlay::updateOverlay()
                     playConfirmSound();
                     if (gGameData.getRoster()->Mode == kGameModeCircuitRace ||
                         gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
-                        gGameData.Unknown3818 = kGameModeCircuitRace;
-                        gGameData.Unknown381C = gGameData.Options.Settings.Unknown16B0;
+                        gGameData.NextMode = kGameModeCircuitRace;
+                        gGameData.NextCount = gGameData.Options.Settings.MaxBoarders;
                     } else {
-                        gGameData.Unknown3818 = kGameModePracticeRace;
-                        gGameData.Unknown381C = gGameData.Options.Settings.Unknown16B0;
+                        gGameData.NextMode = kGameModePracticeRace;
+                        gGameData.NextCount = gGameData.Options.Settings.MaxBoarders;
                     }
                     leave = 1;
                     break;
@@ -6005,11 +6005,11 @@ void cSelectNextEventOverlay::updateOverlay()
                     playConfirmSound();
                     if (gGameData.getRoster()->Mode == kGameModeCircuitRace ||
                         gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
-                        gGameData.Unknown3818 = kGameModeCircuitShowoff;
-                        gGameData.Unknown381C = gGameData.countPlayers();
+                        gGameData.NextMode = kGameModeCircuitShowoff;
+                        gGameData.NextCount = gGameData.countPlayers();
                     } else {
-                        gGameData.Unknown3818 = kGameModePracticeShowoff;
-                        gGameData.Unknown381C = gGameData.countPlayers();
+                        gGameData.NextMode = kGameModePracticeShowoff;
+                        gGameData.NextCount = gGameData.countPlayers();
                     }
                     leave = 1;
                     break;
@@ -6017,8 +6017,8 @@ void cSelectNextEventOverlay::updateOverlay()
                     if (LineEnabled[NEXT_EVENT_TIME_CHALLENGE]) {
                         playConfirmSound();
                         leave = 1;
-                        gGameData.Unknown3818 = kGameModePracticeTimedRace;
-                        gGameData.Unknown381C = gGameData.countPlayers();
+                        gGameData.NextMode = kGameModePracticeTimedRace;
+                        gGameData.NextCount = gGameData.countPlayers();
                     }
                     break;
                 case NEXT_EVENT_SET_UP_CHARACTER:
@@ -6049,11 +6049,11 @@ void cSelectNextEventOverlay::updateOverlay()
         if (SelectedLine == 3) {
             gGameData.applyOptions();
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-            gGameData.Unknown3260 = tUnknown3260_10;
+            gGameData.NextScreen = NEXT_RIDER_SETUP;
         } else if (SelectedLine == 4) {
             gGameData.applyOptions();
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-            gGameData.Unknown3260 = tUnknown3260_2;
+            gGameData.NextScreen = NEXT_FRONT_END;
         } else {
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlaySelectNextVenue, -1);
         }

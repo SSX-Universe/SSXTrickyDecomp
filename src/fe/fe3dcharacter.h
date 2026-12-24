@@ -82,7 +82,7 @@ public:
     // Descriptive name: Changes the character's board and asks for a reload.
     void setBoard(char board);
     // Descriptive name: Changes the character's body and asks for a reload.
-    void setBody(char body);
+    void setOutfit(char body);
     // Descriptive name: Returns which rider the character is.
     int getRider() { return Rider; }
     // Descriptive name: Sets the character's place on the circle of the selection screen.
@@ -90,7 +90,7 @@ public:
     // Descriptive name: Returns the character's board.
     char getBoard() { return Board; }
     // Descriptive name: Returns the character's body.
-    char getBody() { return Body; }
+    char getOutfit() { return Body; }
 
     // Descriptive name: The animation that plays, a tFE3DCharacterAnim.
     /* 0xA0 */ char Anim;

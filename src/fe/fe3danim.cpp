@@ -1158,7 +1158,7 @@ int cFE3DCameraCombined::goToPlace(int value)
         if (previous == kFECamPlace_Title) {
             startScript(kFECam_ModeSelectIntro);
         } else {
-            switch (scene->UnknownF0) {
+            switch (scene->Mode) {
             case kFEMode_Practice:
             case kFEMode_TrickTutorial:
             case kFEMode_FreeRide:
@@ -1193,7 +1193,7 @@ int cFE3DCameraCombined::goToPlace(int value)
         startScript(kFECam_SingleEventToPractice);
         break;
     case kFECamPlace_CharacterSelect:
-        switch (scene->UnknownF0) {
+        switch (scene->Mode) {
         case kFEMode_Practice:
         case kFEMode_TrickTutorial:
         case kFEMode_FreeRide:

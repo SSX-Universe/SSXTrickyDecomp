@@ -28,7 +28,7 @@ extern int kMalloraCode[12];
 extern int kCharacterCodes[1][12];
 
 // The one cFE3DWidget::sendInput sends keys through.
-tFE3DUnknown74 gKeyMessage(0);
+cFE3DInput gKeyMessage(0);
 #endif
 
 INCLUDE_ASM("fe/fe3dinput", CheatMatchHelper__FPCiT0);
@@ -55,33 +55,33 @@ int isEscapeKey(const int* key)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", isSelectKey__FPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dinput", isSelectKey__FPC10cFE3DInput);
 #ifdef SKIP_ASM
-int isSelectKey(const tFE3DUnknown74* record)
+int isSelectKey(const cFE3DInput* record)
 {
-    return record->Unknown00 == 'd' || record->Unknown00 == KEY_ENTER;
+    return record->Key == 'd' || record->Key == KEY_ENTER;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", isBackKey__FPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dinput", isBackKey__FPC10cFE3DInput);
 #ifdef SKIP_ASM
-int isBackKey(const tFE3DUnknown74* record)
+int isBackKey(const cFE3DInput* record)
 {
-    return record->Unknown00 == 'b' || record->Unknown00 == KEY_ESCAPE;
+    return record->Key == 'b' || record->Key == KEY_ESCAPE;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", isKeyA__FPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dinput", isSquareKey__FPC10cFE3DInput);
 #ifdef SKIP_ASM
-int isKeyA(const tFE3DUnknown74* record)
+int isSquareKey(const cFE3DInput* record)
 {
-    return record->Unknown00 == 'a';
+    return record->Key == 'a';
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", isKeyC__FPCi);
+INCLUDE_ASM("fe/fe3dinput", isCircleKey__FPCi);
 #ifdef SKIP_ASM
-int isKeyC(const int* key)
+int isCircleKey(const int* key)
 {
     return *key == 'c';
 }
@@ -155,36 +155,36 @@ int isUpperLKey(const int* key)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", isPadConnected__FP14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dinput", isPadConnected__FP10cFE3DInput);
 #ifdef SKIP_ASM
-int isPadConnected(tFE3DUnknown74* record)
+int isPadConnected(cFE3DInput* record)
 {
     return cAppMan::TheAppMan->Pads->GetPad(record->Index)->Connected;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", func_0026CF28__FP14tFE3DUnknown74i);
+INCLUDE_ASM("fe/fe3dinput", setKeyRepeat__FP10cFE3DInputi);
 #ifdef SKIP_ASM
-void func_0026CF28(tFE3DUnknown74* record, int value)
+void setKeyRepeat(cFE3DInput* record, int on)
 {
-    cAppMan::TheAppMan->Pads->GetPad(record->Index)->KeyRepeats = value;
+    cAppMan::TheAppMan->Pads->GetPad(record->Index)->KeyRepeats = on;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", readPad__FP14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dinput", readPad__FP10cFE3DInput);
 #ifdef SKIP_ASM
 // Descriptive name: Reads the key that is pressed on a pad. While L1 and R1 are held the buttons are collected instead, and
 // tried as a cheat once twelve have been pressed and L1 and R1 are let go.
-void readPad(tFE3DUnknown74* record)
+void readPad(cFE3DInput* record)
 {
     if (!isPadConnected(record)) {
         return;
     }
-    record->Unknown00 = cAppMan::TheAppMan->Pads->GetPad(record->Index)->Key;
-    if (record->Unknown00) {
-        record->func_0026D1C8();
+    record->Key = cAppMan::TheAppMan->Pads->GetPad(record->Index)->Key;
+    if (record->Key) {
+        record->vibrate();
     }
-    if (!record->Unknown38) {
+    if (!record->CheatsAllowed) {
         return;
     }
     if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Buttons & (PAD_LSHIFT | PAD_RSHIFT))
@@ -194,31 +194,31 @@ void readPad(tFE3DUnknown74* record)
         buttons &= ~PAD_LSHIFT;
         buttons &= ~PAD_RSHIFT;
         if (buttons) {
-            if (record->Unknown34 == 12) {
-                record->Unknown34 = 0;
+            if (record->NumCheatButtons == 12) {
+                record->NumCheatButtons = 0;
             }
-            record->Unknown04[record->Unknown34++] = buttons;
+            record->CheatButtons[record->NumCheatButtons++] = buttons;
         }
-        record->Unknown00 = 0;
+        record->Key = 0;
         return;
     }
-    if (record->Unknown34 == 12) {
+    if (record->NumCheatButtons == 12) {
         int found = 0;
-        if (CheatMatchHelper(record->Unknown04, kUnlockAllCode)) {
+        if (CheatMatchHelper(record->CheatButtons, kUnlockAllCode)) {
             found = 1;
             debug_printf("Cheat:  Unlock everything\n");
             gCheatUnlockAll ^= 1;
-        } else if (CheatMatchHelper(record->Unknown04, kMaxAttribCode)) {
+        } else if (CheatMatchHelper(record->CheatButtons, kMaxAttribCode)) {
             found = 1;
             debug_printf("Cheat:  Max attrib\n");
             gCheatMaxAttrib ^= 1;
-        } else if (CheatMatchHelper(record->Unknown04, kMalloraCode)) {
+        } else if (CheatMatchHelper(record->CheatButtons, kMalloraCode)) {
             found = 1;
             debug_printf("Cheat:  Mallora\n");
             gCheatMallora ^= 1;
         } else {
             for (int i = 0; i < 1; i++) {
-                if (CheatMatchHelper(record->Unknown04, kCharacterCodes[i])) {
+                if (CheatMatchHelper(record->CheatButtons, kCharacterCodes[i])) {
                     debug_printf("Cheat:  character %d\n", i);
                     found = 1;
                     gGameData.toggleCharacterCheat(i);
@@ -230,25 +230,25 @@ void readPad(tFE3DUnknown74* record)
             cAppMan::TheAppMan->FE3D->Sound->playSound(3);
         }
     }
-    record->Unknown34 = 0;
+    record->NumCheatButtons = 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", func_0026D1C0__14tFE3DUnknown74i);
+INCLUDE_ASM("fe/fe3dinput", setVibration__10cFE3DInputi);
 #ifdef SKIP_ASM
-void tFE3DUnknown74::func_0026D1C0(int value)
+void cFE3DInput::setVibration(int on)
 {
-    Unknown48 = value;
+    VibrationOn = on;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dinput", func_0026D1C8__14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dinput", vibrate__10cFE3DInput);
 #ifdef SKIP_ASM
-void tFE3DUnknown74::func_0026D1C8()
+void cFE3DInput::vibrate()
 {
-    if (Unknown48) {
+    if (VibrationOn) {
         cAppMan::TheAppMan->Pads->GetPad(Index)->setMotorsOn(1);
-        cAppMan::TheAppMan->Pads->GetPad(Index)->setSmallMotor(1, Unknown4C);
+        cAppMan::TheAppMan->Pads->GetPad(Index)->setSmallMotor(1, VibrationFrames);
     }
 }
 #endif
@@ -257,8 +257,8 @@ INCLUDE_ASM("fe/fe3dinput", _GLOBAL_$D$gKeyMessage);
 
 INCLUDE_ASM("fe/fe3dinput", _GLOBAL_$I$gKeyMessage);
 
-// The compiler writes the last three: func_00265BB8, the destructor and operator delete.
-INCLUDE_ASM("fe/fe3dinput", func_0026D348__14tFE3DUnknown74);
+// The compiler writes the last three: clearPlayer, the destructor and operator delete.
+INCLUDE_ASM("fe/fe3dinput", func_0026D348__10cFE3DInput);
 
 INCLUDE_ASM("fe/fe3dinput", func_0026D358);
 

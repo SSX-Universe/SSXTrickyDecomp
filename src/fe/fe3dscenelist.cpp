@@ -32,7 +32,7 @@ void cFE3DScene::render()
     cUnknown270218 matrix;
     static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
     cListFE3DRenderOp op;
-    op.Unknown4 = reinterpret_cast<int>(&matrix);
+    op.Matrix = reinterpret_cast<int>(&matrix);
     traverseFlat(&op);
 }
 #endif

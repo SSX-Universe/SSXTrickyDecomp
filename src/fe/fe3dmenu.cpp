@@ -33,7 +33,7 @@ public:
         if (widget->Visible) {
             t4Vector position = Position;
             t4Vector size;
-            widget->unknownSlot37(&size);
+            widget->getSize(&size);
             if (Orientation == kMenu_Horizontal) {
                 if (CellSize.Vector.X == 0.0f) {
                     Position.Vector.X += size.Vector.X + Spacing;
@@ -78,16 +78,16 @@ cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int orientation, in
     : cFE3DWidget(state, parent),
       FlipInput(0),
       Selected(0),
-      Unknown144(0),
+      ArrowsFixed(0),
       PreviousArrow(0),
       NextArrow(0),
       Orientation(orientation),
       Alignment(alignment),
       Wrap(wrap),
       Spacing(0.0f),
-      Unknown160(1),
-      Unknown170(0.0f, 0.0f, 0.0f, 1.0f),
-      Unknown180(0)
+      CellSizeMeasured(1),
+      CellSize(0.0f, 0.0f, 0.0f, 1.0f),
+      ManualLayout(0)
 {
     for (int i = 0; i < 7; i++) {
         Sounds[i] = -1;
@@ -124,30 +124,30 @@ void cFE3DMenu::format()
     if (Focused) {
         Selected->setFocus(1);
     }
-    if (Unknown180) {
+    if (ManualLayout) {
         cListFE3DFormatOp op;
         List.traverseFlat(&op);
         placeArrows();
         return;
     }
-    if (Unknown160) {
+    if (CellSizeMeasured) {
         cListNode* node = List.first();
-        Unknown170 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+        CellSize = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
         while (node && !node->isSentinel()) {
             cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
             widget->format();
             t4Vector size;
-            widget->unknownSlot37(&size);
-            Unknown170.Vector.X = Unknown170.Vector.X < size.Vector.X ? size.Vector.X : Unknown170.Vector.X;
-            Unknown170.Vector.Y = Unknown170.Vector.Y < size.Vector.Y ? size.Vector.Y : Unknown170.Vector.Y;
-            Unknown170.Vector.Z = Unknown170.Vector.Z < size.Vector.Z ? size.Vector.Z : Unknown170.Vector.Z;
+            widget->getSize(&size);
+            CellSize.Vector.X = CellSize.Vector.X < size.Vector.X ? size.Vector.X : CellSize.Vector.X;
+            CellSize.Vector.Y = CellSize.Vector.Y < size.Vector.Y ? size.Vector.Y : CellSize.Vector.Y;
+            CellSize.Vector.Z = CellSize.Vector.Z < size.Vector.Z ? size.Vector.Z : CellSize.Vector.Z;
             node = node->Next;
         }
     } else {
         cListFE3DFormatOp op;
         List.traverseFlat(&op);
     }
-    cListFE3DWMenuFormatOp op(Position, Orientation, Alignment, Spacing, Unknown170);
+    cListFE3DWMenuFormatOp op(Position, Orientation, Alignment, Spacing, CellSize);
     List.traverseFlat(&op);
     placeArrows();
 }
@@ -171,9 +171,9 @@ void cFE3DMenu::placeArrows()
                 PreviousArrow->setVisible(0);
             } else {
                 PreviousArrow->setVisible(1);
-                if (Unknown144 == 0) {
+                if (ArrowsFixed == 0) {
                     t4Vector size;
-                    static_cast<cFE3DWidget*>(PreviousArrow)->unknownSlot37(&size);
+                    static_cast<cFE3DWidget*>(PreviousArrow)->getSize(&size);
                     t4Vector position = Position;
                     position.Vector.X = min.Vector.X - size.Vector.X - 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
@@ -186,9 +186,9 @@ void cFE3DMenu::placeArrows()
                 NextArrow->setVisible(0);
             } else {
                 NextArrow->setVisible(1);
-                if (Unknown144 == 0) {
+                if (ArrowsFixed == 0) {
                     t4Vector size;
-                    static_cast<cFE3DWidget*>(NextArrow)->unknownSlot37(&size);
+                    static_cast<cFE3DWidget*>(NextArrow)->getSize(&size);
                     t4Vector position = Position;
                     position.Vector.X = max.Vector.X + 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
@@ -204,7 +204,7 @@ void cFE3DMenu::placeArrows()
             } else {
                 PreviousArrow->setVisible(1);
                 t4Vector size;
-                static_cast<cFE3DWidget*>(PreviousArrow)->unknownSlot37(&size);
+                static_cast<cFE3DWidget*>(PreviousArrow)->getSize(&size);
                 x = left - size.Vector.X;
                 t4Vector position = Position;
                 position.Vector.X = x - 5.0f;
@@ -218,7 +218,7 @@ void cFE3DMenu::placeArrows()
             } else {
                 NextArrow->setVisible(1);
                 t4Vector size;
-                static_cast<cFE3DWidget*>(NextArrow)->unknownSlot37(&size);
+                static_cast<cFE3DWidget*>(NextArrow)->getSize(&size);
                 x -= size.Vector.X;
                 t4Vector position = Position;
                 position.Vector.X = x - 5.0f;
@@ -236,24 +236,24 @@ void cFE3DMenu::placeBefore(cFE3DWidget* entry, cFE3DWidget* other)
 {
     t4Vector position = entry->Position;
     t4Vector otherSize;
-    other->unknownSlot37(&otherSize);
+    other->getSize(&otherSize);
     t4Vector size;
-    entry->unknownSlot37(&size);
+    entry->getSize(&size);
     if (Orientation == kMenu_Horizontal) {
-        if (Unknown170.Vector.X != 0.0f) {
-            position.Vector.X -= Unknown170.Vector.X + (otherSize.Vector.X - size.Vector.X) * 0.5f + Spacing;
+        if (CellSize.Vector.X != 0.0f) {
+            position.Vector.X -= CellSize.Vector.X + (otherSize.Vector.X - size.Vector.X) * 0.5f + Spacing;
         } else {
             position.Vector.X -= size.Vector.X + Spacing;
         }
-        if (Unknown170.Vector.Y != 0.0f) {
+        if (CellSize.Vector.Y != 0.0f) {
             position.Vector.Y += (size.Vector.Y - otherSize.Vector.Y) * 0.5f;
         }
     } else {
-        if (Unknown170.Vector.X != 0.0f) {
+        if (CellSize.Vector.X != 0.0f) {
             position.Vector.X += (size.Vector.X - otherSize.Vector.X) * 0.5f;
         }
-        if (Unknown170.Vector.Y != 0.0f) {
-            position.Vector.Y -= Unknown170.Vector.Y + (otherSize.Vector.Y - size.Vector.Y) * 0.5f + Spacing;
+        if (CellSize.Vector.Y != 0.0f) {
+            position.Vector.Y -= CellSize.Vector.Y + (otherSize.Vector.Y - size.Vector.Y) * 0.5f + Spacing;
         } else {
             position.Vector.Y -= size.Vector.Y + Spacing;
         }
@@ -268,24 +268,24 @@ void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
 {
     t4Vector position = entry->Position;
     t4Vector otherSize;
-    other->unknownSlot37(&otherSize);
+    other->getSize(&otherSize);
     t4Vector size;
-    entry->unknownSlot37(&size);
+    entry->getSize(&size);
     if (Orientation == kMenu_Horizontal) {
-        if (Unknown170.Vector.X != 0.0f) {
-            position.Vector.X += Unknown170.Vector.X + (size.Vector.X - otherSize.Vector.X) * 0.5f + Spacing;
+        if (CellSize.Vector.X != 0.0f) {
+            position.Vector.X += CellSize.Vector.X + (size.Vector.X - otherSize.Vector.X) * 0.5f + Spacing;
         } else {
             position.Vector.X += size.Vector.X + Spacing;
         }
-        if (Unknown170.Vector.Y != 0.0f) {
+        if (CellSize.Vector.Y != 0.0f) {
             position.Vector.Y += (size.Vector.Y - otherSize.Vector.Y) * 0.5f;
         }
     } else {
-        if (Unknown170.Vector.X != 0.0f) {
+        if (CellSize.Vector.X != 0.0f) {
             position.Vector.X += (size.Vector.X - otherSize.Vector.X) * 0.5f;
         }
-        if (Unknown170.Vector.Y != 0.0f) {
-            position.Vector.Y += Unknown170.Vector.Y + (size.Vector.Y - otherSize.Vector.Y) * 0.5f + Spacing;
+        if (CellSize.Vector.Y != 0.0f) {
+            position.Vector.Y += CellSize.Vector.Y + (size.Vector.Y - otherSize.Vector.Y) * 0.5f + Spacing;
         } else {
             position.Vector.Y += size.Vector.Y + Spacing;
         }
@@ -294,11 +294,11 @@ void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC10cFE3DInput);
 #ifdef SKIP_ASM
-int cFE3DMenu::onInput(const tFE3DUnknown74* message)
+int cFE3DMenu::onInput(const cFE3DInput* message)
 {
-    if (!message->Unknown00) {
+    if (!message->Key) {
         return 0;
     }
     if (Active && State) {
@@ -313,11 +313,11 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (Selected->Enabled && !Selected->Static && Selected->onInput(message)) {
         return 1;
     }
-    if ((isLeftKey(&message->Unknown00) && isHorizontal()) || (isUpKey(&message->Unknown00) && isVertical())) {
+    if ((isLeftKey(&message->Key) && isHorizontal()) || (isUpKey(&message->Key) && isVertical())) {
         selectPrevious();
         return 1;
     }
-    if ((isRightKey(&message->Unknown00) && isHorizontal()) || (isDownKey(&message->Unknown00) && isVertical())) {
+    if ((isRightKey(&message->Key) && isHorizontal()) || (isDownKey(&message->Key) && isVertical())) {
         selectNext();
         return 1;
     }
@@ -350,7 +350,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if (isKeyC(&message->Unknown00)) {
+    if (isCircleKey(&message->Key)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
             if (Selected->Enabled && !Selected->Static) {
@@ -362,7 +362,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         if (State && !Selected->Static) {
             State->onKeyC(Selected);
         }
-    } else if (isKeyA(message)) {
+    } else if (isSquareKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
             if (Selected->Enabled && !Selected->Static) {
@@ -530,7 +530,7 @@ void cFE3DMenu::destroyListNode()
     NextArrow = 0;
     Wrap = 0;
     Spacing = 0.0f;
-    Unknown170 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    CellSize = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
 }
 #endif
 
@@ -621,11 +621,11 @@ void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot37__9cFE3DMenuP8t4Vector);
+INCLUDE_ASM("fe/fe3dmenu", getSize__9cFE3DMenuP8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot37(t4Vector* out)
+void cFE3DMenu::getSize(t4Vector* out)
 {
-    if (Unknown180) {
+    if (ManualLayout) {
         t4Vector min;
         t4Vector max;
         getExtent(&min, &max);
@@ -638,10 +638,10 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
         if (widget->Visible) {
             t4Vector size;
-            widget->unknownSlot37(&size);
+            widget->getSize(&size);
             if (Orientation == kMenu_Horizontal) {
-                if (Unknown170.Vector.X != 0.0f) {
-                    out->Vector.X += Unknown170.Vector.X + Spacing;
+                if (CellSize.Vector.X != 0.0f) {
+                    out->Vector.X += CellSize.Vector.X + Spacing;
                 } else {
                     out->Vector.X += size.Vector.X + Spacing;
                 }
@@ -649,8 +649,8 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
                     out->Vector.Y = size.Vector.Y;
                 }
             } else {
-                if (Unknown170.Vector.Y != 0.0f) {
-                    out->Vector.Y += Unknown170.Vector.Y + Spacing;
+                if (CellSize.Vector.Y != 0.0f) {
+                    out->Vector.Y += CellSize.Vector.Y + Spacing;
                 } else {
                     out->Vector.Y += size.Vector.Y + Spacing;
                 }
@@ -665,15 +665,15 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
         if (out->Vector.X > 0.0f) {
             out->Vector.X -= Spacing;
         }
-        if (Unknown170.Vector.Y != 0.0f) {
-            out->Vector.Y = Unknown170.Vector.Y;
+        if (CellSize.Vector.Y != 0.0f) {
+            out->Vector.Y = CellSize.Vector.Y;
         }
     } else {
         if (out->Vector.Y > 0.0f) {
             out->Vector.Y -= Spacing;
         }
-        if (Unknown170.Vector.X != 0.0f) {
-            out->Vector.X = Unknown170.Vector.X;
+        if (CellSize.Vector.X != 0.0f) {
+            out->Vector.X = CellSize.Vector.X;
         }
     }
 }
@@ -697,23 +697,23 @@ INCLUDE_ASM("fe/fe3dmenu", isMenu__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", setFocus__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot13__9cFE3DMenuRC8t4Vector);
+INCLUDE_ASM("fe/fe3dmenu", moveBy__9cFE3DMenuRC8t4Vector);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F678__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setManualLayout__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F680__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isManualLayout__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F688__9cFE3DMenuRC8t4Vector);
+INCLUDE_ASM("fe/fe3dmenu", setCellSize__9cFE3DMenuRC8t4Vector);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F698__9cFE3DMenuff);
+INCLUDE_ASM("fe/fe3dmenu", setCellSize__9cFE3DMenuff);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F6C8__9cFE3DMenuP8t4Vector);
+INCLUDE_ASM("fe/fe3dmenu", getCellSize__9cFE3DMenuP8t4Vector);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F6D8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getCellSizePtr__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F6E0__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setCellSizeMeasured__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F6E8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isCellSizeMeasured__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", setSpacing__9cFE3DMenuf);
 
@@ -761,9 +761,9 @@ INCLUDE_ASM("fe/fe3dmenu", setPreviousArrow__9cFE3DMenuP10cFE3DThing);
 
 INCLUDE_ASM("fe/fe3dmenu", getPreviousArrow__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F8C8__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setArrowsFixed__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F8D0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", areArrowsFixed__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", setSelectedByIndex__9cFE3DMenui);
 

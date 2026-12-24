@@ -41,7 +41,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 
-// Four more colours the file makes (unused in the code here; descriptive names).
+// Descriptive names. Nothing uses these four.
 static tRGB LessonMagenta = tRGB(1.0f, 0.0f, 1.0f);
 static tRGB LessonPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB LessonBlue = tRGB(0.0f, 0.0f, 1.0f);
@@ -50,21 +50,19 @@ static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
 #include "ai/ai.h"
 
-// Descriptive name: the path of a lesson's recorded input.
+// Descriptive names, from here to gLessonTextScaleStep: the path of a trick's recorded input,
 extern char kLessonInputFormat[];
-// Descriptive name: the path of a rider's lesson archive.
+// of the archive with a rider's recordings
 extern char kLessonArchiveFormat[];
-// Descriptive name: the path of a page of a rider's trick book.
+// and of a page of a rider's trick book.
 extern char kTrickBookTextureFormat[];
-// The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
-// Descriptive name: The scale of the chosen text of the trick menu, which goes up and down.
+// The size of what is chosen in the trick menu, which grows and shrinks, and how much it does each frame.
 extern float gLessonTextScale;
-// Descriptive name: How much the scale of the chosen text changes each frame.
 extern float gLessonTextScaleStep;
 
-// The parts of an overlay the lesson states draw.
-void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay);
-void func_0014C2C8(cLessonMan* man, cScreenOverlay* overlay);
+// Descriptive names: draw the overlay in the states of the same name; both are empty.
+void drawIntro(cLessonMan* man, cScreenOverlay* overlay);
+void drawStart(cLessonMan* man, cScreenOverlay* overlay);
 // Descriptive name: draws the trick menu: five pictures with the chosen one framed, and the trick's name and buttons.
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay);
 // Descriptive name: draws the end of the preview: the trick's number and name.
@@ -83,43 +81,58 @@ INCLUDE_ASM("main/lessonman", __10cLessonManP13cAsyncBdrLoadi);
 cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
 {
     reset();
-    UnknownA0 = 20.0f;
-    UnknownA4 = 20.0f;
+    ControllerX = 20.0f;
+    ControllerY = 20.0f;
     TrickInfo.Font = cAppMan::TheAppMan->MenuFont;
-    Unknown4E8 = 0;
-    Unknown50C = 0;
-    UnknownB0 = 0;
-    UnknownB4 = 0;
-    UnknownB8 = 0;
-    TrickList = new ("LessonBuffer", 0) cLessonTrickList;
-    TrickList->Current = 0;
-    TrickList->Total = 0;
+    Trick = 0;
+    Page = 0;
+    MenuLevel = kLessonMenu_Page;
+    ChosenPicture = 0;
+    FirstPicture = 0;
+    Recording = new ("LessonBuffer", 0) cLessonRecording;
+    Recording->Current = 0;
+    Recording->Total = 0;
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    Unknown510 = player->Entry->Rider;
-    const tRiderRecord* rider = &gRiderRecords[Unknown510];
+    Rider = player->Entry->Rider;
+    const tRiderRecord* rider = &gRiderRecords[Rider];
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int texture = 0;
     char path[0x100];
-    for (int page = 0; page < 6; page++) {
+    for (int page = 0; page < kNumLessonPages; page++) {
         sprintf(path, kTrickBookTextureFormat, rider->Prefix, page, ".ssh");
         void* file = REAL__loadfileadr_(path, 0x10);
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < kPicturesPerPage; i++) {
             char name[0x10];
             sprintf(name, "%02d", i + 1);
-            Unknown470[texture++] = graphics->AddTexture(
+            TrickTextures[texture++] = graphics->AddTexture(
                 reinterpret_cast<const SHAPE*>(SHAPE_pointer(file, i)), name, GM_TEXTYPE_DYNAMIC);
         }
         REAL__MEM_free(file);
     }
     sprintf(path, kLessonArchiveFormat, rider->Prefix);
-    UnknownA8 = 0;
-    UnknownA8 = new ("inputbig", 0) cUnknown23BB70;
-    UnknownA8->open(path, 0);
+    InputFile = 0;
+    InputFile = new ("inputbig", 0) cUnknown23BB70;
+    InputFile->open(path, 0);
     cInput* input = player->Input;
     input->getMap(Controls.Buttons, Controls.Masks, Controls.Axes);
+    // Every combination of the shoulder buttons, in the order of the button map's grabs.
     int buttons[16] = {
-        0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
-        0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0
+        PAD_LSHIFT2,
+        PAD_RSHIFT,
+        PAD_RSHIFT2,
+        PAD_LSHIFT,
+        PAD_RSHIFT | PAD_RSHIFT2,
+        PAD_LSHIFT | PAD_LSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT2,
+        PAD_LSHIFT2 | PAD_RSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT,
+        PAD_RSHIFT | PAD_LSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT | PAD_RSHIFT2,
+        PAD_RSHIFT | PAD_LSHIFT2 | PAD_RSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT | PAD_LSHIFT2,
+        PAD_LSHIFT | PAD_LSHIFT2 | PAD_RSHIFT2,
+        PAD_SHOULDERS,
+        0,
     };
     cPadConfigParser parser;
     if (parser.loadFile(0)) {
@@ -127,36 +140,36 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
         for (int i = 0; buttons[i] != 0; i++) {
             input->setButtons(row[i][0], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
         }
-        input->setButtons(kIS_Antic, parser.getBoolButtons(0), parser.getBoolOthers(0));
-        input->setButtons(kIS_AnticAbort, parser.getBoolButtons(1), parser.getBoolOthers(1));
-        input->setButtons(kIS_Boost, parser.getBoolButtons(2), parser.getBoolOthers(2));
-        input->setButtons(kIS_CameraToggle, parser.getBoolButtons(3), parser.getBoolOthers(3));
-        input->setButtons(kIS_CameraReverse, parser.getBoolButtons(4), parser.getBoolOthers(4));
-        input->setButtons(kIS_Tweak, parser.getBoolButtons(5), parser.getBoolOthers(5));
-        input->setButtons(kIS_LateSpinMode, parser.getBoolButtons(6), parser.getBoolOthers(6));
-        input->setButtons(kIS_RailSpinMode, parser.getBoolButtons(7), parser.getBoolOthers(7));
-        input->setButtons(kIS_PrewindTurnMode, parser.getBoolButtons(8), parser.getBoolOthers(8));
-        input->setButtons(kIS_RandomGrab, parser.getBoolButtons(9), parser.getBoolOthers(9));
-        input->setButtons(kIS_Reset, parser.getBoolButtons(10), parser.getBoolOthers(10));
-        input->setButtons(kIS_ShoveLeft, parser.getBoolButtons(11), parser.getBoolOthers(11));
-        input->setButtons(kIS_ShoveRight, parser.getBoolButtons(12), parser.getBoolOthers(12));
-        input->setButtons(kIS_LessonWait, parser.getBoolButtons(13), parser.getBoolOthers(13));
-        input->setAxis(kISAxis_Brake, parser.getAnalogInputs(0), parser.getAnalogInverted(0));
-        input->setAxis(kISAxis_Crouch, parser.getAnalogInputs(1), parser.getAnalogInverted(1));
-        input->setAxis(kISAxis_Spin, parser.getAnalogInputs(2), parser.getAnalogInverted(2));
-        input->setAxis(kISAxis_Flip, parser.getAnalogInputs(3), parser.getAnalogInverted(3));
-        input->setAxis(kISAxis_Turn, parser.getAnalogInputs(4), parser.getAnalogInverted(4));
-        input->setAxis(kISAxis_ShoveSide, parser.getAnalogInputs(5), parser.getAnalogInverted(5));
-        input->setAxis(kISAxis_ShoveFwd, parser.getAnalogInputs(6), parser.getAnalogInverted(6));
-        input->setAxis(kISAxis_RailSpin, parser.getAnalogInputs(7), parser.getAnalogInverted(7));
-        input->setAxis(kISAxis_LateSpin, parser.getAnalogInputs(8), parser.getAnalogInverted(8));
-        input->setAxis(kISAxis_LateFlip, parser.getAnalogInputs(9), parser.getAnalogInverted(9));
-        input->setAxis(kISAxis_AirTurn, parser.getAnalogInputs(10), parser.getAnalogInverted(10));
-        input->setAxis(kISAxis_AirTilt, parser.getAnalogInputs(11), parser.getAnalogInverted(11));
-        input->setAxis(kISAxis_PrewindTurn, parser.getAnalogInputs(12), parser.getAnalogInverted(12));
-        input->setAxis(kISAxis_PrewindSpin, parser.getAnalogInputs(13), parser.getAnalogInverted(13));
-        input->setAxis(kISAxis_PrewindFlip, parser.getAnalogInputs(14), parser.getAnalogInverted(14));
-        input->setAxis(kISAxis_GateRock, parser.getAnalogInputs(15), parser.getAnalogInverted(15));
+        setMappedButtons(input, parser, kIS_Antic);
+        setMappedButtons(input, parser, kIS_AnticAbort);
+        setMappedButtons(input, parser, kIS_Boost);
+        setMappedButtons(input, parser, kIS_CameraToggle);
+        setMappedButtons(input, parser, kIS_CameraReverse);
+        setMappedButtons(input, parser, kIS_Tweak);
+        setMappedButtons(input, parser, kIS_LateSpinMode);
+        setMappedButtons(input, parser, kIS_RailSpinMode);
+        setMappedButtons(input, parser, kIS_PrewindTurnMode);
+        setMappedButtons(input, parser, kIS_RandomGrab);
+        setMappedButtons(input, parser, kIS_Reset);
+        setMappedButtons(input, parser, kIS_ShoveLeft);
+        setMappedButtons(input, parser, kIS_ShoveRight);
+        setMappedButtons(input, parser, kIS_LessonWait);
+        setMappedAxis(input, parser, kISAxis_Brake);
+        setMappedAxis(input, parser, kISAxis_Crouch);
+        setMappedAxis(input, parser, kISAxis_Spin);
+        setMappedAxis(input, parser, kISAxis_Flip);
+        setMappedAxis(input, parser, kISAxis_Turn);
+        setMappedAxis(input, parser, kISAxis_ShoveSide);
+        setMappedAxis(input, parser, kISAxis_ShoveFwd);
+        setMappedAxis(input, parser, kISAxis_RailSpin);
+        setMappedAxis(input, parser, kISAxis_LateSpin);
+        setMappedAxis(input, parser, kISAxis_LateFlip);
+        setMappedAxis(input, parser, kISAxis_AirTurn);
+        setMappedAxis(input, parser, kISAxis_AirTilt);
+        setMappedAxis(input, parser, kISAxis_PrewindTurn);
+        setMappedAxis(input, parser, kISAxis_PrewindSpin);
+        setMappedAxis(input, parser, kISAxis_PrewindFlip);
+        setMappedAxis(input, parser, kISAxis_GateRock);
     }
     input->getMap(PreviewControls.Buttons, PreviewControls.Masks, PreviewControls.Axes);
     input->setMap(Controls.Buttons, Controls.Masks, Controls.Axes);
@@ -167,13 +180,13 @@ INCLUDE_ASM("main/lessonman", _$_10cLessonMan);
 #ifdef SKIP_ASM
 cLessonMan::~cLessonMan()
 {
-    if (TrickList) {
-        delete TrickList;
+    if (Recording) {
+        delete Recording;
     }
-    if (UnknownA8) {
-        UnknownA8->close();
-        delete UnknownA8;
-        UnknownA8 = 0;
+    if (InputFile) {
+        InputFile->close();
+        delete InputFile;
+        InputFile = 0;
     }
 }
 #endif
@@ -187,15 +200,15 @@ void cLessonMan::reset()
     State = kLessonStateNull;
     NextState = 0;
     CurrentHandler = 0;
-    Unknown54 = 0;
+    Finished = 0;
     Selected = 0;
     NumChoices = 0;
-    Unknown60 = 0;
-    Unknown64 = 0;
+    SavedChoice = 0;
+    TrickDone = 0;
     MEM_fill(Choices, 0, sizeof(Choices));
     int i = 6;
     do {
-        Unknown84[i] = 1;
+        ChoiceAllowed[i] = 1;
         i--;
     } while (i >= 0);
     setNextState(kLessonStateInit);
@@ -206,11 +219,10 @@ INCLUDE_RODATA("main/lessonman", D_0036E450);
 
 INCLUDE_ASM("main/lessonman", restart__10cLessonMan);
 #ifdef SKIP_ASM
-// Starts the current step again.
 void cLessonMan::restart()
 {
     clearWorld();
-    TrickList->Current = 0;
+    Recording->Current = 0;
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
@@ -240,11 +252,11 @@ INCLUDE_ASM("main/lessonman", resetRider__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::resetRider()
 {
-    Unknown54 = 0;
-    Unknown64 = 0;
-    UnknownAC = 0;
+    Finished = 0;
+    TrickDone = 0;
+    NoTrickText = 0;
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    if (Unknown50C == 5) {
+    if (Page == kNumLessonPages - 1) {
         player->cBoarderState::BoostPowerBar = 1.0f;
         player->cBoarderState::UberStateSec = 20.0f;
     } else {
@@ -261,7 +273,7 @@ void cLessonMan::showPose()
     if (isPreviewing()) {
         cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
         player->Input->Pad->getState(&Pose);
-        tPadDeviceState pose = TrickList->Tricks[TrickList->Current].Pose;
+        tPadDeviceState pose = Recording->Frames[Recording->Current].Pose;
         player->Input->Pad->setState(&pose);
     }
 }
@@ -272,14 +284,14 @@ INCLUDE_ASM("main/lessonman", stepTrickInput__10cLessonManP14tComputerInput);
 void cLessonMan::stepTrickInput(tComputerInput* input)
 {
     if (isPreviewing()) {
-        if (TrickList->Current < TrickList->Total) {
-            TrickList->Current++;
+        if (Recording->Current < Recording->Total) {
+            Recording->Current++;
         }
         cAppMan::TheAppMan->Game->AI->Players[0]->Input->Pad->setState(&Pose);
     }
     if (isPerforming()) {
-        if (TrickList->Current < TrickList->Total) {
-            TrickList->Current++;
+        if (Recording->Current < Recording->Total) {
+            Recording->Current++;
         }
     }
 }
@@ -327,7 +339,7 @@ INCLUDE_ASM("main/lessonman", setNextState__10cLessonMani);
 #ifdef SKIP_ASM
 void cLessonMan::setNextState(int state)
 {
-    if (state == kLessonStateBase) {
+    if (state == kLessonStateExit) {
         holdPicture();
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     }
@@ -385,8 +397,8 @@ void cLessonMan::changeState(int state)
         State = kLessonStateEnd;
         CurrentHandler = &EndHandler;
         break;
-    case kLessonStateBase:
-        State = kLessonStateBase;
+    case kLessonStateExit:
+        State = kLessonStateExit;
         CurrentHandler = &ExitHandler;
         break;
     default:
@@ -430,8 +442,8 @@ void cLessonMan::drawController()
     gShapeRenderer.Colour.R = 1.0f;
     gShapeRenderer.Colour.G = 1.0f;
     gShapeRenderer.Colour.B = 1.0f;
-    drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, 0x60), UnknownA0, UnknownA4, 0, 1.0f, 1.0f);
-    if (TrickList->Current <= 120) {
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, 0x60), ControllerX, ControllerY, 0, 1.0f, 1.0f);
+    if (Recording->Current <= 120) { // nothing is shown in the first two seconds
         return;
     }
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
@@ -440,23 +452,23 @@ void cLessonMan::drawController()
     gShapeRenderer.Colour.R = 1.0f;
     gShapeRenderer.Colour.G = 1.0f;
     gShapeRenderer.Colour.B = 1.0f;
-    tLessonTrick trick = TrickList->Tricks[TrickList->Current - 1];
+    tLessonFrame frame = Recording->Frames[Recording->Current - 1];
     int buttons = 0;
     int i;
-    for (i = 0; i < 14; i++) {
-        if ((trick.Unknown04 >> i) & 1) {
+    for (i = 0; i < kIS_Num - kIS_Antic; i++) {
+        if ((frame.Actions >> i) & 1) {
             buttons |= player->Input->Buttons[kIS_Antic + i];
         }
     }
-    for (i = 0; i < 26; i++) {
-        if ((trick.Unknown08 >> i) & 1) {
+    for (i = 0; i < kIS_NoGrab; i++) {
+        if ((frame.Grabs >> i) & 1) {
             int mask = player->Input->Buttons[i];
-            if (mask != -1) {
+            if (mask != PAD_NONE) {
                 buttons |= mask;
             }
         }
     }
-    buttons |= trick.Pose.Buttons & 0xF;
+    buttons |= frame.Pose.Buttons & 0xF;
     int directions = buttons & player->Input->Buttons[kIS_Tweak];
     int first = -1;
     int count = 0;
@@ -472,9 +484,9 @@ void cLessonMan::drawController()
         buttons &= ~directions;
         buttons |= 1 << first;
     }
-    for (int i = 0; i < 14; i++) {
-        float x = UnknownA0 + kPadPictures[i].X;
-        float y = UnknownA4 + kPadPictures[i].Y;
+    for (int i = 0; i < NUM_PAD_PICTURES; i++) {
+        float x = ControllerX + kPadPictures[i].X;
+        float y = ControllerY + kPadPictures[i].Y;
         if (buttons & kPadPictures[i].Buttons) {
             drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, kPadPictures[i].Picture), x, y, 0, 1.0f, 1.0f);
         }
@@ -484,7 +496,6 @@ void cLessonMan::drawController()
 
 INCLUDE_ASM("main/lessonman", drawOverlay__10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-// Draws the lesson's part of an overlay.
 void cLessonMan::drawOverlay(cScreenOverlay* overlay)
 {
     if (reinterpret_cast<cPauseMenuOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay())->Flags) {
@@ -495,10 +506,10 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
     }
     switch (State) {
     case kLessonStateIntro:
-        func_0014C2C0(this, overlay);
+        drawIntro(this, overlay);
         break;
     case kLessonStateStart:
-        func_0014C2C8(this, overlay);
+        drawStart(this, overlay);
         break;
     case kLessonStateWait:
         drawTrickMenu(this, overlay);
@@ -517,7 +528,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         drawPracticeEnd(this, overlay);
         break;
     case kLessonStatePractice:
-    case kLessonStateBase:
+    case kLessonStateExit:
         break;
     }
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->hasMessage()) {
@@ -541,7 +552,7 @@ INCLUDE_ASM("main/lessonman", markTrickDone__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::markTrickDone()
 {
-    Unknown64 = 1;
+    TrickDone = 1;
 }
 #endif
 
@@ -549,78 +560,77 @@ void cLessonMan::onWrongTrick()
 {
 }
 
-INCLUDE_ASM("main/lessonman", func_0014C2C0__FP10cLessonManP14cScreenOverlay);
+INCLUDE_ASM("main/lessonman", drawIntro__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay)
+void drawIntro(cLessonMan* man, cScreenOverlay* overlay)
 {
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014C2C8__FP10cLessonManP14cScreenOverlay);
+INCLUDE_ASM("main/lessonman", drawStart__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-void func_0014C2C8(cLessonMan* man, cScreenOverlay* overlay)
+void drawStart(cLessonMan* man, cScreenOverlay* overlay)
 {
 }
 #endif
 
 INCLUDE_ASM("main/lessonman", drawTrickMenu__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-// Draws the trick menu: the page's five pictures with the chosen one framed, and the trick's name and buttons.
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
     cGameData& data = gGameData; // retail takes its address here, before the first call
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(6);
     unsigned short title[0x38];
     formatText(title,
-        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_screentitle),
-        riderRecord(man->Unknown510).Unknown04);
+        appText(kTT_screentitle),
+        riderRecord(man->Rider).Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     overlay->TitleFont->textCentred(1.04f, 320.0f, 65.0f, title);
-    tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(data.func_00163F18(data.getSlotId(0)));
-    if (slot->countCompletePages() >= man->Unknown50C) {
+    tTrickBook* slot = reinterpret_cast<tTrickBook*>(data.getTrickBook(data.getSlotId(0)));
+    if (slot->countCompletePages() >= man->Page) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
     }
     unsigned short page[0x10];
     formatText(page,
-        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_chapternum), man->Unknown50C + 1);
+        appText(kTT_chapternum), man->Page + 1);
     float pageWidth = overlay->TitleFont->textExtent(page, 0, 1.12f);
     overlay->TitleFont->textShadowed(1.12f, 212.0f, 110.0f, page);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     unsigned short number[0x20];
     formatText(number,
-        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_whichtrick), man->Unknown4E8 + 1);
+        appText(kTT_whichtrick), man->Trick + 1);
     overlay->TitleFont->textCentred(0.61f, 318.0f, 155.0f, number);
     unsigned short progress[0x20]; // made but not drawn
     formatText(progress,
-        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_numtricks),
-        slot->countDoneOnPage(man->Unknown50C), getPageSize(man->Unknown50C));
+        appText(kTT_numtricks),
+        slot->countDoneOnPage(man->Page), getPageSize(man->Page));
     if (gLessonTextScale > 1.05f || gLessonTextScale < 0.95f) {
         gLessonTextScaleStep = -gLessonTextScaleStep;
     }
     gLessonTextScale += gLessonTextScaleStep;
-    float centres[5] = {0.166f, 0.333f, 0.5f, 0.666f, 0.833f};
-    float widths[5] = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
-    float heights[5] = {70.0f, 70.0f, 70.0f, 70.0f, 70.0f};
+    float centres[kPicturesPerPage] = {0.166f, 0.333f, 0.5f, 0.666f, 0.833f};
+    float widths[kPicturesPerPage] = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
+    float heights[kPicturesPerPage] = {70.0f, 70.0f, 70.0f, 70.0f, 70.0f};
     float y = 215.0f;
-    if (man->UnknownB0 == 1) {
+    if (man->MenuLevel == kLessonMenu_Trick) {
         float scale = gLessonTextScale * 0.97f;
-        widths[man->UnknownB4] *= scale;
-        heights[man->UnknownB4] *= scale;
+        widths[man->ChosenPicture] *= scale;
+        heights[man->ChosenPicture] *= scale;
         y += (1.0f - scale) * 45.0f;
     }
-    for (int i = 0; i < 5; i++) {
-        if (slot->isDone(man->UnknownB8 + i)) {
+    for (int i = 0; i < kPicturesPerPage; i++) {
+        if (slot->isDone(man->FirstPicture + i)) {
             gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         } else {
             gShapeRenderer.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
         }
         graphics->SetDrawLayer(6);
-        graphics->SetTexture(man->Unknown470[man->UnknownB8 + i], 0);
-        if (i == man->UnknownB4) {
+        graphics->SetTexture(man->TrickTextures[man->FirstPicture + i], 0);
+        if (i == man->ChosenPicture) {
             gShapeRenderer.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, y, widths[i], heights[i]);
         } else {
             gShapeRenderer.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, 215.0f, widths[i], heights[i]);
@@ -629,35 +639,35 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     graphics->SetTexture(-1, 0);
     float thickness = 4.0f;
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    float left = centres[man->UnknownB4] * 640.0f - widths[man->UnknownB4] * 0.5f;
-    float right = centres[man->UnknownB4] * 640.0f + widths[man->UnknownB4] * 0.5f;
-    float bottom = y + heights[man->UnknownB4];
+    float left = centres[man->ChosenPicture] * 640.0f - widths[man->ChosenPicture] * 0.5f;
+    float right = centres[man->ChosenPicture] * 640.0f + widths[man->ChosenPicture] * 0.5f;
+    float bottom = y + heights[man->ChosenPicture];
     float half = thickness * 0.5f;
-    if (man->UnknownB0) {
-        gShapeRenderer.drawRect(left - half, y - half, widths[man->UnknownB4] + thickness, thickness);
-        gShapeRenderer.drawRect(left - half, y - half, thickness, heights[man->UnknownB4] + thickness);
-        gShapeRenderer.drawRect(right - half, y - half, thickness, heights[man->UnknownB4] + thickness);
-        gShapeRenderer.drawRect(left - half, bottom - half, widths[man->UnknownB4] + thickness, thickness);
+    if (man->MenuLevel) {
+        gShapeRenderer.drawRect(left - half, y - half, widths[man->ChosenPicture] + thickness, thickness);
+        gShapeRenderer.drawRect(left - half, y - half, thickness, heights[man->ChosenPicture] + thickness);
+        gShapeRenderer.drawRect(right - half, y - half, thickness, heights[man->ChosenPicture] + thickness);
+        gShapeRenderer.drawRect(left - half, bottom - half, widths[man->ChosenPicture] + thickness, thickness);
     }
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     float scale = gLessonTextScale * 1.2f;
-    if (man->UnknownB0 == 0) {
-        if (man->Unknown50C > 0) {
+    if (man->MenuLevel == kLessonMenu_Page) {
+        if (man->Page > 0) {
             overlay->drawPicture(0x2B, 192.0f, 126.0f, 0x60, scale, scale);
         }
-        if (man->Unknown50C < 5) {
+        if (man->Page < kNumLessonPages - 1) {
             overlay->drawPicture(0x2C, pageWidth + 212.0f + 25.0f, 126.0f, 0x60, scale, scale);
         }
-    } else if (man->UnknownB0 == 1) {
-        if (man->UnknownB4 > 0) {
+    } else if (man->MenuLevel == kLessonMenu_Trick) {
+        if (man->ChosenPicture > 0) {
             overlay->drawPicture(0x2B, 31.0f, 249.0f, 0x60, scale, scale);
         }
-        if (man->UnknownB4 < 4) {
+        if (man->ChosenPicture < kPicturesPerPage - 1) {
             overlay->drawPicture(0x2C, 604.0f, 249.0f, 0x60, scale, scale);
         }
     }
     char name[0x100];
-    gGenTrickName(name, &getTrickDef(man->Unknown510, man->Unknown4E8)->Name);
+    gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
         overlay->MenuFont->textCentred(0.9f, 314.0f, 187.0f, name);
@@ -665,32 +675,32 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         overlay->MenuFont->textCentred(0.765f, 314.0f, 189.0f, name);
     }
     gShapeRenderer.setColour(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
-    if (slot->isDone(man->Unknown4E8)) {
+    if (slot->isDone(man->Trick)) {
         overlay->MenuFont->textCentred(0.8f, 320.0f, 345.0f,
-            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_completedtrick));
+            appText(kTT_completedtrick));
     }
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     man->drawTrick(320.0f, 307.19998f);
-    if (man->UnknownB0 == 2) {
+    if (man->MenuLevel == kLessonMenu_Action) {
         man->drawMenu(1);
     } else {
         man->drawMenu(0);
     }
-    if (man->UnknownB0) {
-        float y = (man->Unknown53C + 480.0f) * 0.5f - 40.0f - 23.0f;
+    if (man->MenuLevel) {
+        float y = (man->BackdropHeight + 480.0f) * 0.5f - 40.0f - 23.0f;
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         overlay->drawPicture(0x73, 40.0f, y, 0, 1.0f, 1.0f);
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         overlay->MenuFont->textShadowed(0.73f, 64.0f, y + 4.0f,
-            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPauseBack));
+            appText(kPauseBack));
     }
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    if (man->UnknownB0 == 0) {
+    if (man->MenuLevel == kLessonMenu_Page) {
         overlay->MenuFont->textCentred(0.73f, 320.0f, 399.0f,
-            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kFEHelp_SelectChapter));
-    } else if (man->UnknownB0 == 1) {
+            appText(kFEHelp_SelectChapter));
+    } else if (man->MenuLevel == kLessonMenu_Trick) {
         overlay->MenuFont->textCentred(0.73f, 320.0f, 399.0f,
-            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kFEHelp_SelectTrick));
+            appText(kFEHelp_SelectTrick));
     }
 }
 #endif
@@ -700,22 +710,21 @@ INCLUDE_ASM("main/lessonman", drawTrick__10cLessonManff);
 void cLessonMan::drawTrick(float arg0, float arg1)
 {
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    TrickInfo.setTrick(player->Input, Unknown510, Unknown4E8);
+    TrickInfo.setTrick(player->Input, Rider, Trick);
     TrickInfo.draw(player->Input, arg0, arg1);
 }
 #endif
 
 INCLUDE_ASM("main/lessonman", drawPreviewEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-// Draws the end of the preview: the trick's number and name.
 void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
     char name[0x100];
-    gGenTrickName(name, &getTrickDef(man->Unknown510, man->Unknown4E8)->Name);
+    gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
     unsigned short title[0x10];
-    formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_whichtrick),
-        man->Unknown4E8 + 1);
+    formatText(title, appText(kTT_whichtrick),
+        man->Trick + 1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->TitleFont->textCentred(1.0f, 320.0f, 155.0f, title);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -728,20 +737,19 @@ INCLUDE_ASM("main/lessonman", drawPracticeEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
     cRiderMetrix* score = &cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix;
     char name[0x100];
     libc__strcpy_newlib_(name, score->getTrickName());
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->TitleFont->textCentred(0.8f, 320.0f, 165.0f,
-                                      LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
-                                      kTT_yourtrick));
+                                      appText(kTT_yourtrick));
     if (libc__strcmp(name, "")) {
         drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         const unsigned short* text =
-            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), man->UnknownAC);
+            appText(man->NoTrickText);
         overlay->MenuFont->textCentred(0.9f, 320.0f, 215.0f, text);
     }
     man->drawMenu(1);
@@ -750,10 +758,9 @@ void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
 
 INCLUDE_ASM("main/lessonman", drawLessonEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-// Draws the end of a lesson: the trick and whether it was passed.
 void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
     cTextBlock text;
     text.setFont(overlay->MenuFont);
     text.init();
@@ -764,15 +771,15 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     text.setRect(130.0f, 235.0f, 360.0f, 150.0f);
     text.setLineHeight(text.LineHeight + 3.0f);
     char name[0x100];
-    gGenTrickName(name, &getTrickDef(man->Unknown510, man->Unknown4E8)->Name);
-    if (man->Unknown64) {
-        text.addText(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_perform_succeed));
+    gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
+    if (man->TrickDone) {
+        text.addText(appText(kTT_perform_succeed));
     } else {
-        text.addText(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_perform_fail));
+        text.addText(appText(kTT_perform_fail));
     }
     unsigned short title[0x10];
-    formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_whichtrick),
-        man->Unknown4E8 + 1);
+    formatText(title, appText(kTT_whichtrick),
+        man->Trick + 1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->TitleFont->textCentred(1.0f, 320.0f, 135.0f, title);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -785,16 +792,15 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
 
 INCLUDE_ASM("main/lessonman", drawMenu__10cLessonMani);
 #ifdef SKIP_ASM
-// Draws the menu under the overlay, unless the overlay asks a question of its own.
 void cLessonMan::drawMenu(int arg)
 {
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->MessageLines[0]) {
         return;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
-    float y = (Unknown53C + 480.0f) * 0.5f - 40.0f;
+    float y = (BackdropHeight + 480.0f) * 0.5f - 40.0f;
     static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->drawMenu(
-        600.0f, y, 3, 0, 0.73f, Choices, NumChoices, Selected, 0x74, 1, arg, Unknown84);
+        600.0f, y, 3, 0, 0.73f, Choices, NumChoices, Selected, 0x74, 1, arg, ChoiceAllowed);
 }
 #endif
 
@@ -802,11 +808,11 @@ INCLUDE_ASM("main/lessonman", updateMenu__10cLessonMan);
 #ifdef SKIP_ASM
 int cLessonMan::updateMenu()
 {
-    int state = UnknownB0;
+    int level = MenuLevel;
     cPadDevice* pad = cAppMan::TheAppMan->Game->AI->Players[0]->Input->Pad;
     int pressed = pad->Buttons & ~pad->LastButtons;
     pad->LastButtons |= pad->Buttons & pressed;
-    if (state == 2) {
+    if (level == kLessonMenu_Action) {
         if (pressed & PAD_UP) {
             if (Selected > 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
@@ -853,7 +859,7 @@ void cLessonMan::resetPlayer()
 }
 #endif
 
-void cLessonMan::func_0014D928(int)
+void cLessonMan::onEvent(int)
 {
 }
 
@@ -861,8 +867,8 @@ INCLUDE_ASM("main/lessonman", onFinishLine__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::onFinishLine()
 {
-    if (!Unknown54) {
-        Unknown54 = 1;
+    if (!Finished) {
+        Finished = 1;
     }
 }
 #endif
@@ -872,12 +878,12 @@ INCLUDE_ASM("main/lessonman", setupPreviewEndMenu__10cLessonMan);
 void cLessonMan::setupPreviewEndMenu()
 {
     Selected = 0;
-    NumChoices = 4;
+    NumChoices = kPreviewChoice_Num;
     MEM_fill(Choices, 0, sizeof(Choices));
-    Choices[0] = getText(kTT_optionnewtrick);
-    Choices[1] = getText(kOvPerformTrick);
-    Choices[2] = getText(kOvOptionRestart);
-    Choices[3] = getText(kOvOptionQuitToMain);
+    Choices[kPreviewChoice_NewTrick] = getText(kTT_optionnewtrick);
+    Choices[kPreviewChoice_Perform] = getText(kOvPerformTrick);
+    Choices[kPreviewChoice_Again] = getText(kOvOptionRestart);
+    Choices[kPreviewChoice_Quit] = getText(kOvOptionQuitToMain);
 }
 #endif
 
@@ -886,11 +892,11 @@ INCLUDE_ASM("main/lessonman", setupPracticeEndMenu__10cLessonMan);
 void cLessonMan::setupPracticeEndMenu()
 {
     Selected = 0;
-    NumChoices = 3;
+    NumChoices = kEndChoice_Num;
     MEM_fill(Choices, 0, sizeof(Choices));
-    Choices[0] = getText(kTT_optionnewtrick);
-    Choices[1] = getText(kOvOptionRestart);
-    Choices[2] = getText(kOvOptionQuitToMain);
+    Choices[kEndChoice_NewTrick] = getText(kTT_optionnewtrick);
+    Choices[kEndChoice_Again] = getText(kOvOptionRestart);
+    Choices[kEndChoice_Quit] = getText(kOvOptionQuitToMain);
 }
 #endif
 
@@ -899,11 +905,11 @@ INCLUDE_ASM("main/lessonman", setupLessonEndMenu__10cLessonMan);
 void cLessonMan::setupLessonEndMenu()
 {
     Selected = 0;
-    NumChoices = 3;
+    NumChoices = kEndChoice_Num;
     MEM_fill(Choices, 0, sizeof(Choices));
-    Choices[0] = getText(kTT_optionnewtrick);
-    Choices[1] = getText(kOvOptionRestart);
-    Choices[2] = getText(kOvOptionQuitToMain);
+    Choices[kEndChoice_NewTrick] = getText(kTT_optionnewtrick);
+    Choices[kEndChoice_Again] = getText(kOvOptionRestart);
+    Choices[kEndChoice_Quit] = getText(kOvOptionQuitToMain);
 }
 #endif
 
@@ -911,25 +917,25 @@ INCLUDE_ASM("main/lessonman", setupWaitMenu__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::setupWaitMenu()
 {
-    switch (UnknownB0) {
-    case 0:
+    switch (MenuLevel) {
+    case kLessonMenu_Page:
         Selected = 0;
         NumChoices = 1;
-        Choices[0] = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_optionselect);
+        Choices[0] = appText(kTT_optionselect);
         break;
-    case 1:
+    case kLessonMenu_Trick:
         Selected = 0;
         NumChoices = 1;
-        Choices[0] = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_optionselect);
+        Choices[0] = appText(kTT_optionselect);
         break;
-    case 2:
-        Selected = Unknown60;
-        NumChoices = 4;
+    case kLessonMenu_Action:
+        Selected = SavedChoice;
+        NumChoices = kWaitChoice_Num;
         MEM_fill(Choices, 0, sizeof(Choices));
-        Choices[0] = getText(kOvPreviewTrick);
-        Choices[1] = getText(kOvPerformTrick);
-        Choices[2] = getText(kOvPracticeTrick);
-        Choices[3] = getText(kOvOptionQuitToMain);
+        Choices[kWaitChoice_Preview] = getText(kOvPreviewTrick);
+        Choices[kWaitChoice_Perform] = getText(kOvPerformTrick);
+        Choices[kWaitChoice_Practice] = getText(kOvPracticeTrick);
+        Choices[kWaitChoice_Quit] = getText(kOvOptionQuitToMain);
         break;
     }
 }
@@ -989,7 +995,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__18cLessonWaitHandlerR10cLessonMan);
 void cLessonWaitHandler::OnGainState(cLessonMan& man)
 {
     man.setupWaitMenu();
-    man.Unknown53C = 435.0f;
+    man.BackdropHeight = 435.0f;
 }
 #endif
 
@@ -1001,94 +1007,94 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->MessageLines[0]) {
         if (static_cast<cBackdropOverlay*>(
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->getMessageAnswer(-1) == 1) {
-            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateBase);
+            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateExit);
         }
         return;
     }
     int pressed = man.updateMenu();
-    switch (man.UnknownB0) {
-    case 0:
+    switch (man.MenuLevel) {
+    case kLessonMenu_Page:
         if (pressed & PAD_LEFT) {
-            if (man.Unknown50C > 0) {
+            if (man.Page > 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
-                man.Unknown50C--;
-                int first = getFirstOfPage(man.Unknown50C);
-                man.UnknownB4 = 0;
-                man.Unknown4E8 = first;
-                man.UnknownB8 = first;
+                man.Page--;
+                int first = getFirstOfPage(man.Page);
+                man.ChosenPicture = 0;
+                man.Trick = first;
+                man.FirstPicture = first;
             }
         } else if (pressed & PAD_RIGHT) {
-            if (man.Unknown50C < 5) {
+            if (man.Page < kNumLessonPages - 1) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
-                man.Unknown50C++;
-                int first = getFirstOfPage(man.Unknown50C);
-                man.UnknownB4 = 0;
-                man.Unknown4E8 = first;
-                man.UnknownB8 = first;
+                man.Page++;
+                int first = getFirstOfPage(man.Page);
+                man.ChosenPicture = 0;
+                man.Trick = first;
+                man.FirstPicture = first;
             }
         } else if (pressed & PAD_X) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
-            man.UnknownB0 = 1;
+            man.MenuLevel = kLessonMenu_Trick;
             man.setupWaitMenu();
         }
         break;
-    case 1:
+    case kLessonMenu_Trick:
         if (pressed & PAD_LEFT) {
-            if (getFirstOfPage(man.Unknown50C) < man.Unknown4E8) {
+            if (getFirstOfPage(man.Page) < man.Trick) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
-                man.Unknown4E8--;
-                if (man.UnknownB4 > 0) {
-                    man.UnknownB4--;
+                man.Trick--;
+                if (man.ChosenPicture > 0) {
+                    man.ChosenPicture--;
                 } else {
-                    man.UnknownB8--;
+                    man.FirstPicture--;
                 }
             }
         } else if (pressed & PAD_RIGHT) {
-            if (man.Unknown4E8 < getFirstOfPage(man.Unknown50C + 1) - 1) {
+            if (man.Trick < getFirstOfPage(man.Page + 1) - 1) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
-                man.Unknown4E8++;
-                if (man.UnknownB4 < 4) {
-                    man.UnknownB4++;
+                man.Trick++;
+                if (man.ChosenPicture < kPicturesPerPage - 1) {
+                    man.ChosenPicture++;
                 } else {
-                    man.UnknownB8++;
+                    man.FirstPicture++;
                 }
             }
         } else if (pressed & PAD_X) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playMoveSound();
-            man.UnknownB0 = 2;
+            man.MenuLevel = kLessonMenu_Action;
             man.setupWaitMenu();
         } else if (pressed & PAD_TRIANGLE) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playBackSound();
-            man.UnknownB0 = 0;
+            man.MenuLevel = kLessonMenu_Page;
             man.setupWaitMenu();
         }
         break;
-    case 2:
+    case kLessonMenu_Action:
         if (pressed & PAD_TRIANGLE) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playBackSound();
-            man.UnknownB0 = 1;
+            man.MenuLevel = kLessonMenu_Trick;
             man.setupWaitMenu();
         } else if (pressed & PAD_X) {
-            if (man.Selected == 0) {
+            if (man.Selected == kWaitChoice_Preview) {
                 char path[0x100];
-                sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
+                sprintf(path, kLessonInputFormat, riderRecord(man.Rider).Prefix, man.Trick + 1);
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePreview);
-            } else if (man.Selected == 1) {
+            } else if (man.Selected == kWaitChoice_Perform) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePerform);
-            } else if (man.Selected == 2) {
+            } else if (man.Selected == kWaitChoice_Practice) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePractice);
-            } else if (man.Selected == 3) {
+            } else if (man.Selected == kWaitChoice_Quit) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
                 static_cast<cBackdropOverlay*>(
                     cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->setMessage(
-                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVAreYouSure), 0,
-                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVYes), 0,
-                    LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVNo));
+                    appText(kOVAreYouSure), 0,
+                    appText(kOVYes), 0,
+                    appText(kOVNo));
             }
-            man.Unknown60 = man.Selected;
+            man.SavedChoice = man.Selected;
         }
         break;
     }
@@ -1106,9 +1112,9 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(1);
     cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-    sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
-    FILE_loadpackat(path, man.TrickList, 0x4D598);
-    man.TrickList->Current = 0;
+    sprintf(path, kLessonInputFormat, riderRecord(man.Rider).Prefix, man.Trick + 1);
+    FILE_loadpackat(path, man.Recording, sizeof(cLessonRecording));
+    man.Recording->Current = 0;
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
@@ -1119,10 +1125,10 @@ INCLUDE_ASM("main/lessonman", OnUpdate__21cLessonPreviewHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPreviewHandler::OnUpdate(cLessonMan& man)
 {
-    if (man.TrickList->Current >= man.TrickList->Total) {
-        man.Unknown54 = 1;
+    if (man.Recording->Current >= man.Recording->Total) {
+        man.Finished = 1;
     }
-    if (man.Unknown54) {
+    if (man.Finished) {
         man.setNextState(kLessonStatePreviewEnd);
     }
 }
@@ -1148,7 +1154,7 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
     player->Input->Pad->Key = 0;
     player->doFinishEvent();
     man.setupPreviewEndMenu();
-    man.Unknown53C = 240.0f;
+    man.BackdropHeight = 240.0f;
 }
 #endif
 
@@ -1156,26 +1162,26 @@ INCLUDE_ASM("main/lessonman", OnUpdate__24cLessonPreviewEndHandlerR10cLessonMan)
 #ifdef SKIP_ASM
 void cLessonPreviewEndHandler::OnUpdate(cLessonMan& man)
 {
-    if (man.updateMenu() & 0x800) {
-        if (man.Selected == 0) {
+    if (man.updateMenu() & PAD_X) {
+        if (man.Selected == kPreviewChoice_NewTrick) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
-            man.UnknownB0 = 1;
+            man.MenuLevel = kLessonMenu_Trick;
             cAppMan::TheAppMan->Game->AI->setAIState(AIS_RestartLesson);
-        } else if (man.Selected == 1) {
+        } else if (man.Selected == kPreviewChoice_Perform) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
-            man.TrickList->Current = 0;
+            man.Recording->Current = 0;
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
             cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
             cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStatePerform);
-        } else if (man.Selected == 2) {
+        } else if (man.Selected == kPreviewChoice_Again) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.restart();
-        } else if (man.Selected == 3) {
+        } else if (man.Selected == kPreviewChoice_Quit) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateBase);
+            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateExit);
         }
     }
 }
@@ -1190,9 +1196,9 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
     gpBXAudio->ClearAndPurge(0);
     gpBXAudio->SayLessonLine(2);
-    sprintf(path, kLessonInputFormat, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
-    FILE_loadpackat(path, man.TrickList, 0x4D598);
-    man.TrickList->Current = 0;
+    sprintf(path, kLessonInputFormat, riderRecord(man.Rider).Prefix, man.Trick + 1);
+    FILE_loadpackat(path, man.Recording, sizeof(cLessonRecording));
+    man.Recording->Current = 0;
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayLessonController, -1);
     cAppMan::TheAppMan->Game->AI->setAIState(AIS_Countdown);
@@ -1207,7 +1213,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__21cLessonPerformHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPerformHandler::OnUpdate(cLessonMan& man)
 {
-    if (man.Unknown54) {
+    if (man.Finished) {
         man.setNextState(kLessonStateEnd);
     }
 }
@@ -1217,7 +1223,7 @@ INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPerformHandlerR10cLessonMan)
 #ifdef SKIP_ASM
 void cLessonPerformHandler::OnLoseState(cLessonMan& man)
 {
-    if (man.Unknown64) {
+    if (man.TrickDone) {
         gpBXAudio->SayLessonLine(4);
     } else {
         gpBXAudio->SayLessonLine(5);
@@ -1231,7 +1237,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
 {
     man.resetRider();
     int choices[] = {kUntracked_difficulty, kUntracked_length, kMEDAL_none_camelcaps};
-    man.UnknownAC = choices[BXrand() % 3];
+    man.NoTrickText = choices[BXrand() % 3];
     cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.LastTrickName[0] = 0;
     gpBXAudio->ClearAndPurge(0);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
@@ -1244,12 +1250,12 @@ INCLUDE_ASM("main/lessonman", OnUpdate__22cLessonPracticeHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
 {
-    if (man.Unknown54) {
+    if (man.Finished) {
         man.setNextState(kLessonStatePracticeEnd);
         return;
     }
     if (func_002FD260(cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.getTrickName())) {
-        man.Unknown64 = 1;
+        man.TrickDone = 1;
     }
 }
 #endif
@@ -1272,7 +1278,7 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
     player->Input->Pad->Key = 0;
     player->doFinishEvent();
     man.setupPracticeEndMenu();
-    man.Unknown53C = 240.0f;
+    man.BackdropHeight = 240.0f;
     cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     if (replay) {
         replay->reset();
@@ -1284,18 +1290,18 @@ INCLUDE_ASM("main/lessonman", OnUpdate__25cLessonPracticeEndHandlerR10cLessonMan
 #ifdef SKIP_ASM
 void cLessonPracticeEndHandler::OnUpdate(cLessonMan& man)
 {
-    if (man.updateMenu() & 0x800) {
-        if (man.Selected == 0) {
+    if (man.updateMenu() & PAD_X) {
+        if (man.Selected == kEndChoice_NewTrick) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
-            man.UnknownB0 = 1;
+            man.MenuLevel = kLessonMenu_Trick;
             cAppMan::TheAppMan->Game->AI->setAIState(AIS_RestartLesson);
-        } else if (man.Selected == 1) {
+        } else if (man.Selected == kEndChoice_Again) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.restart();
-        } else if (man.Selected == 2) {
+        } else if (man.Selected == kEndChoice_Quit) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateBase);
+            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateExit);
         }
     }
 }
@@ -1312,7 +1318,7 @@ void cLessonEndHandler::OnGainState(cLessonMan& man)
     player->Input->Pad->Key = 0;
     player->doFinishEvent();
     man.setupLessonEndMenu();
-    man.Unknown53C = 330.0f;
+    man.BackdropHeight = 330.0f;
 }
 #endif
 
@@ -1320,18 +1326,18 @@ INCLUDE_ASM("main/lessonman", OnUpdate__17cLessonEndHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonEndHandler::OnUpdate(cLessonMan& man)
 {
-    if (man.updateMenu() & 0x800) {
-        if (man.Selected == 0) {
+    if (man.updateMenu() & PAD_X) {
+        if (man.Selected == kEndChoice_NewTrick) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.clearWorld();
-            man.UnknownB0 = 1;
+            man.MenuLevel = kLessonMenu_Trick;
             cAppMan::TheAppMan->Game->AI->setAIState(AIS_RestartLesson);
-        } else if (man.Selected == 1) {
+        } else if (man.Selected == kEndChoice_Again) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
             man.restart();
-        } else if (man.Selected == 2) {
+        } else if (man.Selected == kEndChoice_Quit) {
             cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateBase);
+            cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateExit);
         }
     }
 }
@@ -1425,7 +1431,7 @@ INCLUDE_ASM("main/lessonman", getText__10cLessonMani);
 #ifdef SKIP_ASM
 const unsigned short* cLessonMan::getText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
+    return appText(id);
 }
 #endif
 
@@ -1443,7 +1449,7 @@ INCLUDE_ASM("main/lessonman", isPerforming__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", isPreviewing__10cLessonMan);
 
-INCLUDE_ASM("main/lessonman", func_0014EF38__10cLessonMan);
+INCLUDE_ASM("main/lessonman", isOffCourse__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", getSelectedTrick__10cLessonMan);
 
@@ -1531,25 +1537,24 @@ INCLUDE_ASM("main/lessonman", OnLoseState__18cLoadLessonHandlerR3cAI);
 
 INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);
 
-// The unit's .data, at the end of the file (doc/data_sections.md).
 char kLessonInputFormat[] = "|data\\tutorial\\%s%02d.inp";
 char kLessonArchiveFormat[] = "data/tutorial/%s.big";
 char kTrickBookTextureFormat[] = "data/textures/tb_%s%d%s";
-tPadPicture kPadPictures[14] = {
-    { 29.0f, 9.0f, 127, 512 },
-    { 192.0f, 9.0f, 129, 1024 },
-    { 34.0f, 0.0f, 128, 4096 },
-    { 185.0f, 0.0f, 130, 8192 },
-    { 22.0f, 66.0f, 119, 8 },
-    { 51.0f, 66.0f, 120, 4 },
-    { 38.0f, 76.0f, 122, 2 },
-    { 36.0f, 50.0f, 121, 1 },
-    { 177.0f, 65.0f, 134, 16 },
-    { 198.0f, 46.0f, 132, 32 },
-    { 216.0f, 64.0f, 131, 64 },
-    { 194.0f, 82.0f, 133, 2048 },
-    { 94.0f, 62.0f, 123, 256 },
-    { 142.0f, 62.0f, 124, 128 },
+tPadPicture kPadPictures[NUM_PAD_PICTURES] = {
+    { 29.0f, 9.0f, 127, PAD_LSHIFT },
+    { 192.0f, 9.0f, 129, PAD_RSHIFT },
+    { 34.0f, 0.0f, 128, PAD_LSHIFT2 },
+    { 185.0f, 0.0f, 130, PAD_RSHIFT2 },
+    { 22.0f, 66.0f, 119, PAD_DPAD_LEFT },
+    { 51.0f, 66.0f, 120, PAD_DPAD_RIGHT },
+    { 38.0f, 76.0f, 122, PAD_DPAD_DOWN },
+    { 36.0f, 50.0f, 121, PAD_DPAD_UP },
+    { 177.0f, 65.0f, 134, PAD_SQUARE },
+    { 198.0f, 46.0f, 132, PAD_TRIANGLE },
+    { 216.0f, 64.0f, 131, PAD_CIRCLE },
+    { 194.0f, 82.0f, 133, PAD_X },
+    { 94.0f, 62.0f, 123, PAD_SELECT },
+    { 142.0f, 62.0f, 124, PAD_START },
 };
 float gLessonTextScale = 1.0f;
 float gLessonTextScaleStep = 0.004f;
