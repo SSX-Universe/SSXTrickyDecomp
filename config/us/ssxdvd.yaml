@@ -724,16 +724,24 @@ segments:
       - [0x282b10, .rodata, camera/camregion]
       - [0x283160, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x283170, .rodata, camera/camscene]
-      - [0x2837b0, rodata]  # the literals and type names of a unit behind camera/camscene, nothing reads them; which unit isn't proved
+      - [0x2837b0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x2837c0, .rodata, camera/camlook]
+      - [0x283de0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x283df0, .rodata, camera/bxcamera]
       - [0x2847f0, rodata]
       - [0x284800, .rodata, camera/camcontrol]
-      - [0x2850a0, rodata]
+      - [0x2850a0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x2850b0, .rodata, camera/camempty1]
+      - [0x285710, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x285720, .rodata, camera/camempty2]
+      - [0x285d80, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x285d90, .rodata, camera/camempty3]
       - [0x2863f0, .rodata, input/input]
       - [0x286790, .rodata, input/padcache]
       - [0x2868e0, .rodata, input/ps2pad]
       - [0x286978, .rodata, main/application]
       - [0x287398, .rodata, bx/appman]
+      - [0x287410, rodata]  # bx/appman.h's four type names, probably util/bxustr's (only their place says so)
       - [0x287450, .rodata, bx/bxobjnode]
       - [0x287700, .rodata, main/game]
       - [0x2881a8, .rodata, main/main]
@@ -750,15 +758,26 @@ segments:
       - [0x28bad0, .rodata, ui/textblock]
       - [0x28bbd8, .rodata, path/aipath]
       - [0x28bc10, .rodata, path/eventpath]
+      - [0x28bc48, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x28bc58, .rodata, path/pathempty1]
+      - [0x28c2b8, rodata]  # bx/appman.h's four type names, probably path/pathempty2's (only its place says so); then 16 zero bytes as above
+      - [0x28c308, .rodata, path/pathempty3]
+      - [0x28c3c8, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x28c3d8, .rodata, path/pathempty4]
+      - [0x28ca90, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x28caa0, .rodata, path/pathempty5]
+      - [0x28d100, .rodata, path/pathempty6]
       - [0x28d1e8, .rodata, path/basepath]
       - [0x28d298, .rodata, path/pathsys]
       - [0x28d330, .rodata, object/animobject]
+      - [0x28d958, .rodata, render/2drender]
+      - [0x28d998, rodata]  # bx/appman.h's four type names, probably render/fontload's (only their place says so)
       - [0x28d9d8, .rodata, render/font]
       - [0x28e020, .rodata, ui/hudoverlay]
       - [0x28f200, .rodata, ui/overlayman]
       - [0x291860, .rodata, render/bxps2ds]
       - [0x291930, .rodata, render/bxps2tex]
-      - [0x291ba8, rodata]  # 16 zero bytes, nothing reads them; a unit's literals begin behind them, their header isn't known
+      - [0x291ba8, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x291bb8, .rodata, object/objnodes]
       - [0x292458, .rodata, render/bxshadow]
       - [0x2925b8, .rodata, visualfx/snowfall]
@@ -769,14 +788,19 @@ segments:
       - [0x292e20, .rodata, render/lightman]
       - [0x292ed0, .rodata, main/memcard]
       - [0x2934c0, .rodata, ui/mockupeditor]
-      - [0x293cf8, .rodata, render/particle]
+      - [0x293cb8, .rodata, render/particle]
       - [0x293d18, .rodata, render/particleman]
+      - [0x293f78, rodata]  # bx/appman.h's four type names, probably render/recordempty's (only their place says so)
       - [0x293fb8, .rodata, render/ps2bezierman]
       - [0x294170, .rodata, render/ps2graphicsman]
       - [0x294ea0, .rodata, visualfx/ps2lensfx]
       - [0x294fd0, .rodata, ui/replayoverlay]
+      - [0x295b08, .rodata, render/valuetimeline]
+      - [0x295b48, rodata]  # bx/appman.h's four type names, probably render/picturecoords' (only their place says so)
       - [0x295b88, .rodata, render/pictureman]
-      - [0x29b6f8, .rodata, object/splinepathnode]
+      - [0x29b6f0, .rodata, object/splinepathnode]
+      - [0x29be10, .rodata, render/ps2screentint]
+      - [0x29be98, .rodata, visualfx/transitionman]
       - [0x29bed8, .rodata, video/videostreamman]
       - [0x29bfb0, .rodata, main/gamerender]
       - [0x29c0e0, .rodata, animation/bdrload]

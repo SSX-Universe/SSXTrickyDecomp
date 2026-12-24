@@ -424,7 +424,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | 19E7A0-1A6BA0 | `ui/hudoverlay` | `_Unknown/tu_0019E7A0`, `ui/hudoverlay` | .data: the colours of the scores (0x338124-0x338194), which only the first unit's two functions read apart from their first word, stand between variables that only the second unit reads (0x338008-0x338040 and 0x338198-0x3381A4), so one object wrote all three. The table's first word (0x338120) is read in both units. The first unit has no static initialiser and nothing else that GCC writes at a file's end. Compiled alone, the first unit writes a list of type names (0x50 bytes: cListOperator, cAppMan, cLoadModule, cGameModule, cExecutionMan); retail has none between the end of render/font's (0x38D020) and the second unit's first strings, which start there. The second unit's .data (0x338008-0x3381E8, 0x1E0 bytes) equals retail's in one piece with the table in it. | the inline copy 0x1A6B88 ends the file |
 | 2086D8-209C18 | `sound/asyncsys` | `_Unknown/tu_002086D8`, `sound/asyncsys` | DoCancel (0x2086D8, first unit) is a member of cAsyncSys, whose header writes CircFIFOBuff and cSoundManager's type name into every file: compiled alone the first unit writes 0x20 bytes of .rodata. Retail has no room for them: the file before ends with its list at 0x39E610, and there the .rodata of the second unit starts. Compiled as one, all 0xA8 bytes of .rodata (0x39E610-0x39E6B8) are retail's in one run. All of cAsyncSys's functions lie in the range and nowhere else; SSX 3's sound/asyncsys starts with DoCancel too. | the copy of operator delete 0x209BD8 ends the file |
 | 200390-2010C8 | `main/gamerender` | `_Unknown/tu_00200390`, `_Unknown/tu_002008F8` | Both read cAppMan::TheAppMan, whose header writes type names into every file: compiled alone, the first unit writes at least the four of bx/appman.h, and with the headers of the second the whole list. Retail has one list, 0x39AFC0-0x39B0E0, between those of video/videostreamman (ends at 0x39AFB0) and animation/bdrload (from 0x39B0E0), behind the table that renderPatches (0x2008F8, second unit) reads. Compiled as one, all 0x130 bytes of .rodata (0x39AFB0-0x39B0E0: the string of object/scriptnode.h, the table, fifteen type names) are retail's in one run. The first unit has no static initialiser and no copies. SSX 3's main/gamerender has renderModels and renderPatches too. | the static initialiser 0x201018 and the copy 0x201098 end the file |
-| 1C7290-1C7E90 | `object/objnodes` | `_Unknown/tu_001C7290`, `object/objnodes` | func_001C72E8 (first unit) reads cAppMan::TheAppMan, the lessons and the PS2 graphics manager, whose headers write type names into every file: compiled alone, the first unit writes a list with its own headers (0x69C bytes of .rodata) and with the second unit's (0x75C bytes), and retail has neither. render/bxps2tex, the file before, writes the list 0x390B10-0x390BA8 itself (it is whole in its compiled .rodata), and the next .rodata, from 0x390BB8, is the second unit's. Compiled as one with cAI's and cReplay's headers added, all 0x89C bytes of .rodata (0x390BB8-0x391454) and all 0x34 bytes of .data (0x33D7D8) are retail's in one run. The first unit has no static initialiser and no copies. Not explained: 16 zero bytes at 0x390BA8, which nothing reads. | the static initialiser 0x1C7C58, inline functions and type info (0x1C7E40) end the file |
+| 1C7290-1C7E90 | `object/objnodes` | `_Unknown/tu_001C7290`, `object/objnodes` | func_001C72E8 (first unit) reads cAppMan::TheAppMan, the lessons and the PS2 graphics manager, whose headers write type names into every file: compiled alone, the first unit writes a list with its own headers (0x69C bytes of .rodata) and with the second unit's (0x75C bytes), and retail has neither. render/bxps2tex, the file before, writes the list 0x390B10-0x390BA8 itself (it is whole in its compiled .rodata), and the next .rodata, from 0x390BB8, is the second unit's. Compiled as one with cAI's and cReplay's headers added, all 0x89C bytes of .rodata (0x390BB8-0x391454) and all 0x34 bytes of .data (0x33D7D8) are retail's in one run. The first unit has no static initialiser and no copies. The 16 zero bytes at 0x390BA8, which nothing reads, stand in front of nearly every list with the camera's classes and are camera/camera.h's. | the static initialiser 0x1C7C58, inline functions and type info (0x1C7E40) end the file |
 
 ## Small units kept
 
@@ -433,3 +433,30 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
+
+## .rodata without a reader
+
+Type names and header strings that no code reads can only be given to a file by what its headers write and by its
+place. Two proofs each (2026-12-24, 0x170000-0x21FFFF):
+
+- *place*: between two files whose .rodata is known there are as many lists as files, and both stand in the same order;
+- *list needed*: the file reads `cAppMan::TheAppMan`, so bx/appman.h writes its four names into it;
+- *compiled*: the file compiled alone, with the headers in the order that the list shows, writes the whole block, and it
+  is a block of several hundred bytes, not only the four names of bx/appman.h, which retail has in over 130 places.
+
+| Unit | .rodata | Bytes compiled = retail | Proofs |
+|---|---|---|---|
+| `camera/camlook` | 3827C0-382DE0 | 0x61C | place (the only list between `camera/camscene` and `camera/bxcamera`); compiled: CamAnimation before CamCamera, in no other list of retail |
+| `camera/camempty1`, `2`, `3` | 3840B0, 384720, 384D90 | 0x65C each | place; compiled: three equal lists for three equal files. `camera/camstub` and `input/inputmap` beside them write nothing |
+| `path/pathempty1`, `4`, `5` | 38AC58, 38B3D8, 38BAA0 | 0x65C, 0x6B4, 0x65C | place (six lists for six files); compiled, each with another order of the headers |
+| `path/pathempty3`, `6` | 38B308, 38C100 | 0xC0, 0xE8 | the same |
+| `render/2drender` | 38C958-38C998 | 0x40 | list needed; place (two lists for this file and `render/fontload`) |
+| `render/particle` | 392CB8-392D18 | 0x60 | list needed; compiled: the four names and behind them the table of blend modes (static, 0x392CF8), together only here in retail |
+| `render/valuetimeline` | 394B08-394B48 | 0x40 | list needed; place (two lists for this file and `render/picturecoords`) |
+| `object/splinepathnode` (start) | 39A6F0-39AE10 | 0x71F | the string "Script" at 0x39A6F0 stands behind a list of type names, which ends a file; compiled: with object/scriptnode.h, whose string it is, the file writes the whole block |
+| `render/ps2screentint` | 39AE10-39AE98 | 0x87 | list needed; compiled: tPS2DrawState, cPS2LightMan, cLightMan_Generic and cBezierMan in front of the four names; until now these stood at the end of `object/splinepathnode` |
+| `visualfx/transitionman` | 39AE98-39AED8 | 0x40 | list needed; place (the only list between `render/ps2screentint` and `video/videostreamman`) |
+
+One proof (the place) only, so a plain `rodata` row with a comment: 0x386410 (`util/bxustr`), 0x38B2B8
+(`path/pathempty2`), 0x38C998 (`render/fontload`), 0x392F78 (`render/recordempty`), 0x394B48 (`render/picturecoords`).
+Their files read nothing that would need the names.

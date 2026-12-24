@@ -1,10 +1,13 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ui/overlaycolours.h"
-#include "ai/ai.h"
+// The order of the headers is the one that retail's .rodata shows.
+#include "ai/motionstates.h"
+#include "camera/camanimation.h"
 #include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "ui/overlaycolours.h"
 #include "math/eamath.h"
-
 // The component of v along the unit vector onto (after SSX 3's t4Vector::projectedOnto).
 static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 {
@@ -217,3 +220,5 @@ INCLUDE_ASM("camera/camlook", func_001731C8);
 float gLastTargetX = 0.0f;
 float gLastTargetY = 0.0f;
 #endif
+
+INCLUDE_RODATA("camera/camlook", D_003827C0);
