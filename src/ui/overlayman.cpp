@@ -1682,7 +1682,7 @@ void cPauseMenuOverlay::onShow(int arg)
             entry->Value = gpBXAudio->CurrentSong;
             break;
         case PAUSE_BRIGHTNESS:
-            entry->Value = static_cast<int>(cAppMan::TheAppMan->func_0017B970() * 50.0f);
+            entry->Value = static_cast<int>(cAppMan::TheAppMan->getBrightness() * 50.0f);
             break;
         case PAUSE_HUD_DETAIL:
             entry->Value = getHUDDetail(cAppMan::TheAppMan->Game);

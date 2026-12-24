@@ -38,8 +38,8 @@ enum tStartScreenState {
 class cStartScreenSingle : public cStartScreen {
 public:
     virtual void gainFocus();
-    virtual void unknownSlot5();
-    virtual int unknownSlot6();
+    virtual void update();
+    virtual int render();
     virtual void renderMessage();
     // Descriptive name: goes to a state of the start screen and sets the message it shows.
     void setState(int state);

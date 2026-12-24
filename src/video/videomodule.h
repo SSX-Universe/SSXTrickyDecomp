@@ -12,11 +12,11 @@ public:
     cVideoModule(const char* name, int value);
     virtual ~cVideoModule();
     virtual void Init();
-    virtual int unknownSlot2();
-    virtual int unknownSlot3() { return Unknown04; }
+    virtual int loseFocus();
+    virtual int isRunning() { return Unknown04; }
     virtual void gainFocus();
-    virtual void unknownSlot5();
-    virtual int unknownSlot6();
+    virtual void update();
+    virtual int render();
 
     /* 0x04 */ int Unknown04;
     /* 0x08 */ cVideoPlayer* Player;

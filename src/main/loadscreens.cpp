@@ -57,9 +57,9 @@ void cStartScreen::gainFocus()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", unknownSlot2__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", loseFocus__12cStartScreen);
 #ifdef SKIP_ASM
-int cStartScreen::unknownSlot2()
+int cStartScreen::loseFocus()
 {
     if (IsDone) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -96,9 +96,9 @@ int cStartScreen::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", render__12cStartScreen);
 #ifdef SKIP_ASM
-int cStartScreen::unknownSlot6()
+int cStartScreen::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (!graphics->IsRenderReady()) {
@@ -397,7 +397,7 @@ INCLUDE_ASM("main/loadscreens", _GLOBAL_$I$Init__12cStartScreen);
 
 INCLUDE_ASM("main/loadscreens", func_001843E0__FPvffiff);
 
-INCLUDE_ASM("main/loadscreens", unknownSlot3__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", isRunning__12cStartScreen);
 
 INCLUDE_RODATA("main/loadscreens", _vt$12cStartScreen);
 

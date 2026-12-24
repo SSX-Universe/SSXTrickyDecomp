@@ -113,12 +113,12 @@ void cGame::Init()
     HasStartedNextLoad = false;
     UpdatesSinceAudio = 0;
     static_cast<cBlockMan*>(&gBlockMan)->init(12, blockPools);
-    gBucketMan.init(BUCKET_COUNT);
-    gBucketMan.setsortflag(BUCKET_SCRIPTED);
+    gBucketMan.init(kNumBuckets);
+    gBucketMan.setsortflag(kBucket_Objects);
     gAnimBankMan.init(1500000);
-    AIWorld = new ("AIWorld", 0x80000000) cAIWorld(BUCKET_EFFECTS);
-    AI = new ("AI", 0x80000000) cAI(BUCKET_AI);
-    PreAI = new ("PREAI", 0x80000000) cPreAI(BUCKET_PRE_AI);
+    AIWorld = new ("AIWorld", 0x80000000) cAIWorld(kBucket_Effects);
+    AI = new ("AI", 0x80000000) cAI(kBucket_AI);
+    PreAI = new ("PREAI", 0x80000000) cPreAI(kBucket_PreAI);
     int humans = 0;
     int count = gameData->Roster.Count;
     for (int i = 0; i < count; i++) {
@@ -147,17 +147,17 @@ void cGame::Init()
     createViews();
     cAppMan::TheAppMan->LoadStep = 4;
     cAppMan::TheAppMan->loadEffects();
-    VideoStreamMan = new ("VideoStreamMan", 0) cVideoStreamMan(BUCKET_EFFECTS);
+    VideoStreamMan = new ("VideoStreamMan", 0) cVideoStreamMan(kBucket_Effects);
     VideoStreamMan->CreateVideoStream(128, 64);
-    PostAI = new ("PostAI", 0) cPostAI(BUCKET_POST_AI);
-    ParticleMan = new ("PowerFX Particles", 0) cParticleMan(BUCKET_EFFECTS);
+    PostAI = new ("PostAI", 0) cPostAI(kBucket_PostAI);
+    ParticleMan = new ("PowerFX Particles", 0) cParticleMan(kBucket_Effects);
     if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace || AI->NumberOfPlayersAllocated >= 2 ||
         AI->NumberOfRidersAllocated >= 3) {
         IsSnowing = false;
     } else {
         IsSnowing = frand(0.0f, 1.0f) < CourseConf->SnowChance;
     }
-    cSnowFallMan* snow = new ("SnowFallMan", 0) cSnowFallMan(BUCKET_EFFECTS);
+    cSnowFallMan* snow = new ("SnowFallMan", 0) cSnowFallMan(kBucket_Effects);
     SnowDensity = frand(0.0f, 1.0f) * 0.15f + 0.05f;
     snow->setDensity(SnowDensity);
     float slow = 5.0f + frand(0.0f, 1.0f);
@@ -184,21 +184,21 @@ void cGame::Init()
     gpBXAudio->SetSectionSongs(name);
     loadTrickDefs();
     cAppMan::TheAppMan->LoadStep = 8;
-    OverlayMan = new ("OverlayNode", 0) cOverlayMan(BUCKET_OVERLAYS);
+    OverlayMan = new ("OverlayNode", 0) cOverlayMan(kBucket_Overlays);
     if (roster->Mode == kGameModeLesson) {
-        LessonMan = new ("LessonMan", 0) cLessonMan(&AI->Unknown124, BUCKET_LESSON);
+        LessonMan = new ("LessonMan", 0) cLessonMan(&AI->Unknown124, kBucket_Lesson);
     } else {
         LessonMan = 0;
     }
-    new ("ModelsNode", 0) cModelsObjNode(BUCKET_MODELS);
-    new ("SkyNode", 0) cSkyBoxObjNode(BUCKET_BACKGROUND);
-    new ("TerrainNode", 0) cTerrainObjNode(BUCKET_BACKGROUND);
-    LensFX = createLensFX(BUCKET_MODELS, 0);
-    new ("FogMan", 0) cFogObjMan(BUCKET_MODELS);
+    new ("ModelsNode", 0) cModelsObjNode(kBucket_Models);
+    new ("SkyNode", 0) cSkyBoxObjNode(kBucket_Background);
+    new ("TerrainNode", 0) cTerrainObjNode(kBucket_Background);
+    LensFX = createLensFX(kBucket_Models, 0);
+    new ("FogMan", 0) cFogObjMan(kBucket_Models);
     loadCrowdTextures();
     setHUDDetail(getHUDDetail(this));
     cApplication* app = cAppMan::TheAppMan;
-    app->setBrightness(app->func_0017B970());
+    app->setBrightness(app->getBrightness());
     setSplitMode(getSplitMode());
     cAppMan::TheAppMan->LoadStep = 9;
     cAppMan::TheAppMan->closeCourseArchive();
@@ -449,7 +449,7 @@ void cGame::createViews()
         }
     }
     UsualNumViews = NumViews;
-    CamControl = new ("CamController", 0x80000000) cCamControl(BUCKET_CAMERAS);
+    CamControl = new ("CamController", 0x80000000) cCamControl(kBucket_Cameras);
     int last = -1;
     for (int i = 0; i < NumViews; i++) {
         Views[i].Camera = new ("Camera", 0x80000000) cBxCamera;
@@ -673,18 +673,18 @@ void cGame::gainFocus()
 }
 #endif
 
-INCLUDE_ASM("main/game", unknownSlot2__5cGame);
+INCLUDE_ASM("main/game", loseFocus__5cGame);
 #ifdef SKIP_ASM
-int cGame::unknownSlot2()
+int cGame::loseFocus()
 {
     HasFocus = false;
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/game", unknownSlot5__5cGame);
+INCLUDE_ASM("main/game", update__5cGame);
 #ifdef SKIP_ASM
-void cGame::unknownSlot5()
+void cGame::update()
 {
     if (IsLeaving) {
         if (HasStartedNextLoad) {
@@ -715,25 +715,25 @@ void cGame::unknownSlot5()
         }
         HasStartedNextLoad = true;
     } else {
-        cAppMan::TheAppMan->Unknown72C->update();
+        cAppMan::TheAppMan->TransitionMan->update();
         if (OnlyUpdateCameras) {
             updateCameras();
         } else {
-            update();
+            updateGame();
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/game", unknownSlot6__5cGame);
+INCLUDE_ASM("main/game", render__5cGame);
 #ifdef SKIP_ASM
-int cGame::unknownSlot6()
+int cGame::render()
 {
     if (!cAppMan::TheAppMan->GraphicsMan->IsRenderReady()) {
         return 0;
     }
     if (!IsLeaving) {
-        cAppMan::TheAppMan->Unknown72C->renderFade();
+        cAppMan::TheAppMan->TransitionMan->renderFade();
         func_001C72E8(this);
         gpBXAudio->UpdateAudio(1, UpdatesSinceAudio / 60.0f);
         gWorldTriggerManager->Update();
@@ -793,7 +793,7 @@ void cGame::updateBuckets()
         for (int i = 0; i < 1; i++) {
             gBucketMan.mergeBucket(kMergeBuckets[i]);
         }
-        gBucketMan.updateBucket(BUCKET_OVERLAYS);
+        gBucketMan.updateBucket(kBucket_Overlays);
     }
 }
 #endif
@@ -822,10 +822,10 @@ bool cGame::canPause()
 }
 #endif
 
-INCLUDE_ASM("main/game", update__5cGame);
+INCLUDE_ASM("main/game", updateGame__5cGame);
 #ifdef SKIP_ASM
 // 98.9%, see doc/problematic_functions.md
-void cGame::update()
+void cGame::updateGame()
 {
     if (Replay) {
         Replay->update();
@@ -861,7 +861,7 @@ void cGame::update()
             }
         }
     }
-    gBucketMan.updateBucket(BUCKET_CAMERAS);
+    gBucketMan.updateBucket(kBucket_Cameras);
     updateViews();
     UpdatesSinceAudio++;
 }
@@ -871,7 +871,7 @@ INCLUDE_ASM("main/game", updateCameras__5cGame);
 #ifdef SKIP_ASM
 void cGame::updateCameras()
 {
-    gBucketMan.updateBucket(BUCKET_CAMERAS);
+    gBucketMan.updateBucket(kBucket_Cameras);
     updateViews();
     UpdatesSinceAudio++;
 }
@@ -994,7 +994,7 @@ INCLUDE_ASM("main/game", setPaused__5cGameb);
 
 INCLUDE_ASM("main/game", getCourseIndex__5cGame);
 
-INCLUDE_ASM("main/game", unknownSlot3__5cGame);
+INCLUDE_ASM("main/game", isRunning__5cGame);
 
 INCLUDE_ASM("main/game", __tf5cGame);
 
@@ -1032,8 +1032,8 @@ INCLUDE_ASM("main/game", func_00182070);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// The buckets of each pass, in tGameBucket's numbers (bx/bxobjnode.h): first the scenery, the effects and the scripted
-// objects, then the lesson, the riders' control and the riders. 4 and 10 have no name yet.
+// The buckets of each pass, in tBucket's numbers (bx/bxobjnode.h): first the scenery, the effects and the scripted
+// objects, then the lesson, the riders' control and the riders. 4 and 10 stay empty in a race.
 int kUpdateBuckets[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
 int kPausedUpdateBuckets[3] = { 8, 10, 12 };
 int kMergeBuckets[1] = { 3 };

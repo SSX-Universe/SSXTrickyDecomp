@@ -164,22 +164,22 @@ public:
     /* 0x4 */ tBucketHeader* Buckets;
 };
 
-// Descriptive names, after the nodes that cGame::Init and the scripts put into them: the buckets of a race. They are
-// updated in the order of kUpdateBuckets (main/game). The front end numbers its buckets differently.
-enum tGameBucket {
-    BUCKET_BACKGROUND = 0, // the terrain and the sky
-    BUCKET_MODELS = 1,
-    BUCKET_EFFECTS = 2,  // the snow, the particles and the movies on screens
-    BUCKET_SCRIPTED = 3, // the objects that scripts move; sorted
-    BUCKET_PRE_AI = 5,
-    BUCKET_LESSON = 6,
-    BUCKET_AI = 7,
-    BUCKET_RIDERS = 8,
-    BUCKET_CAMERAS = 9,
-    BUCKET_POST_AI = 11,
-    BUCKET_OVERLAYS = 12,
-    BUCKET_DEAD = 13, // the objects that a script took away (cDeadNode)
-    BUCKET_COUNT = 14
+// Descriptive names: the buckets of gBucketMan, after the nodes cGame puts there. They are updated and drawn in turn. 4 and 10
+// stay empty in a race.
+enum tBucket {
+    kBucket_Background = 0, // the sky and the terrain
+    kBucket_Models = 1, // the course's models, the lens flares and the fog
+    kBucket_Effects = 2, // particles, falling snow and videos, but also cAIWorld
+    kBucket_Objects = 3, // the nodes that move the course's objects
+    kBucket_PreAI = 5,
+    kBucket_Lesson = 6,
+    kBucket_AI = 7,
+    kBucket_Riders = 8,
+    kBucket_Cameras = 9,
+    kBucket_PostAI = 11,
+    kBucket_Overlays = 12,
+    kBucket_Dead = 13, // the objects that are gone (cDeadNode)
+    kNumBuckets = 14
 };
 
 // The one bucket manager.

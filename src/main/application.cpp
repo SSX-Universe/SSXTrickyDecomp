@@ -93,10 +93,10 @@ void cApplication::freeEffects()
 }
 #endif
 
-INCLUDE_ASM("main/application", func_0017B970__12cApplication);
+INCLUDE_ASM("main/application", getBrightness__12cApplication);
 #ifdef SKIP_ASM
 
-float cApplication::func_0017B970()
+float cApplication::getBrightness()
 {
     return gGameData.Options.Settings.Brightness;
 }
@@ -137,7 +137,7 @@ void cApplication::Init(int, char**)
     gPatchTessellator.UploadProgramChainA();
     GraphicsMan = cGraphicsMan::construct();
     GraphicsMan->Init();
-    Unknown72C = new ("Transition Man", 0) cTransitionMan;
+    TransitionMan = new ("Transition Man", 0) cTransitionMan;
     cLightMan::construct();
     Pictures = new ("shpMngr", 0) cPictureMan;
     debug_printf("Renderer initialised\n");
@@ -250,7 +250,7 @@ void cApplication::Purge()
     gAnimBankMan.reset();
     gAnimBankMan.purge();
     delete Pictures;
-    delete Unknown72C;
+    delete TransitionMan;
     GraphicsMan->Purge();
     delete GraphicsMan;
     delete cLightMan::TheLightMan;

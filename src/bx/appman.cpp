@@ -84,7 +84,7 @@ inline void cAppMan::runOneModule()
         if (Quit || (!done && Module && Module->continueLoad())) {
             done = 1;
         }
-        if (done && ActiveModule->unknownSlot2()) {
+        if (done && ActiveModule->loseFocus()) {
             delete ActiveModule;
             ActiveModule = 0;
             if (!Quit) {
@@ -95,9 +95,9 @@ inline void cAppMan::runOneModule()
         }
         while (Pads->GetInputs()) {
             steps++;
-            ActiveModule->unknownSlot5();
+            ActiveModule->update();
             if (!gRenderAfterUpdates) {
-                ActiveModule->unknownSlot6();
+                ActiveModule->render();
             }
             if (steps >= MaxUpdateSteps) {
                 Pads->flush();
@@ -105,7 +105,7 @@ inline void cAppMan::runOneModule()
             }
         }
         if (gRenderAfterUpdates) {
-            if (!steps || !ActiveModule->unknownSlot6()) {
+            if (!steps || !ActiveModule->render()) {
                 ExecutionMan->wait();
             } else {
                 steps = 0;

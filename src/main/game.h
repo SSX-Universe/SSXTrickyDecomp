@@ -91,8 +91,8 @@ public:
     cGame();
     virtual ~cGame();
     virtual void Init();
-    virtual int unknownSlot2();
-    virtual int unknownSlot3() { return HasFocus; }
+    virtual int loseFocus();
+    virtual int isRunning() { return HasFocus; }
     int getCourseIndex() { return CourseIndex; }
     // Descriptive name: stops the game, as the debug menu's AIPaused does.
     void setPaused(bool value) { AIPaused = value; }
@@ -166,8 +166,8 @@ public:
     // Descriptive name: the camera control of the game.
     cCamControl* getCamControl() { return CamControl; }
     virtual void gainFocus();
-    virtual void unknownSlot5();
-    virtual int unknownSlot6();
+    virtual void update();
+    virtual int render();
     // Descriptive name: starts the race again.
     void restart();
     // Descriptive name: whether the rider with this id is the one to follow.
@@ -186,7 +186,7 @@ public:
     // play.
     void finishInit();
     // Descriptive name: updates the race for one step, or the pause menu when it is open.
-    void update();
+    void updateGame();
     // Descriptive name: whether the game stands still: paused, in the debug menu, in a replay that stops the riders or
     // by an overlay.
     bool isPaused();

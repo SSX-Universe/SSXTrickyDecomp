@@ -34,9 +34,9 @@ void cStartScreenSingle::gainFocus()
 
 INCLUDE_RODATA("main/startscreensingle", D_003877C0);
 
-INCLUDE_ASM("main/startscreensingle", unknownSlot5__18cStartScreenSingle);
+INCLUDE_ASM("main/startscreensingle", update__18cStartScreenSingle);
 #ifdef SKIP_ASM
-void cStartScreenSingle::unknownSlot5()
+void cStartScreenSingle::update()
 {
     WarningAlpha += WarningAlphaStep;
     if (WarningAlphaStep < 0.0f) {
@@ -416,11 +416,11 @@ void cStartScreenSingle::setState(int state)
 }
 #endif
 
-INCLUDE_ASM("main/startscreensingle", unknownSlot6__18cStartScreenSingle);
+INCLUDE_ASM("main/startscreensingle", render__18cStartScreenSingle);
 #ifdef SKIP_ASM
-int cStartScreenSingle::unknownSlot6()
+int cStartScreenSingle::render()
 {
-    cStartScreen::unknownSlot6();
+    cStartScreen::render();
     return 0;
 }
 #endif

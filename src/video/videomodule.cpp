@@ -41,9 +41,9 @@ void cVideoModule::Init()
 }
 #endif
 
-INCLUDE_ASM("video/videomodule", unknownSlot2__12cVideoModule);
+INCLUDE_ASM("video/videomodule", loseFocus__12cVideoModule);
 #ifdef SKIP_ASM
-int cVideoModule::unknownSlot2()
+int cVideoModule::loseFocus()
 {
     if (Player && !Player->unknownSlot4()) {
         return 0;
@@ -64,9 +64,9 @@ void cVideoModule::gainFocus()
 
 INCLUDE_RODATA("video/videomodule", D_00388548);
 
-INCLUDE_ASM("video/videomodule", unknownSlot5__12cVideoModule);
+INCLUDE_ASM("video/videomodule", update__12cVideoModule);
 #ifdef SKIP_ASM
-void cVideoModule::unknownSlot5()
+void cVideoModule::update()
 {
     gpBXAudio->UpdateAudio(0, 0.02f);
     if (!Player->unknownSlot4()) {
@@ -102,9 +102,9 @@ void cVideoModule::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("video/videomodule", unknownSlot6__12cVideoModule);
+INCLUDE_ASM("video/videomodule", render__12cVideoModule);
 #ifdef SKIP_ASM
-int cVideoModule::unknownSlot6()
+int cVideoModule::render()
 {
     if (!cAppMan::TheAppMan->GraphicsMan->IsRenderReady()) {
         return 0;
@@ -117,7 +117,7 @@ int cVideoModule::unknownSlot6()
 
 INCLUDE_ASM("video/videomodule", _GLOBAL_$I$__12cVideoModulePCci);
 
-INCLUDE_ASM("video/videomodule", unknownSlot3__12cVideoModule);
+INCLUDE_ASM("video/videomodule", isRunning__12cVideoModule);
 
 INCLUDE_RODATA("video/videomodule", _vt$12cVideoModule);
 

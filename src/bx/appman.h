@@ -31,11 +31,11 @@ class cGameModule {
 public:
     virtual ~cGameModule() {}
     virtual void Init() = 0;
-    virtual int unknownSlot2() = 0;
-    virtual int unknownSlot3() = 0;
+    virtual int loseFocus() = 0; // asked to end; whether it has
+    virtual int isRunning() = 0; // descriptive name
     virtual void gainFocus() {}
-    virtual void unknownSlot5() = 0;
-    virtual int unknownSlot6() = 0; // renders; whether it did
+    virtual void update() = 0;
+    virtual int render() = 0; // renders; whether it did
 };
 
 // The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
@@ -137,7 +137,8 @@ public:
     void freeEffects();
     // Descriptive name: frees the text table.
     void freeTextTable();
-    float func_0017B970();
+    // Descriptive name: the brightness of the screen, from 0 to 1.
+    float getBrightness();
     // Descriptive name: sets the brightness and marks the options as changed.
     void setBrightness(float value);
     void InitLocale();
@@ -164,7 +165,7 @@ public:
     cGraphicsMan* getGraphicsMan() { return GraphicsMan; }
     // Descriptive name: the pictures that drawing code takes by index.
     void* getPictures() { return Pictures; }
-    cTransitionMan* getTransitionMan() { return Unknown72C; }
+    cTransitionMan* getTransitionMan() { return TransitionMan; }
     // Descriptive name: whether the race game is running.
     bool hasGame() { return Game != 0; }
     // Descriptive name: whether the front end is running.
@@ -210,7 +211,7 @@ public:
     /* 0x724 */ cGraphicsMan* GraphicsMan;
     // Descriptive name: The pictures of the menus and the race display.
     /* 0x728 */ cPictureMan* Pictures;
-    /* 0x72C */ cTransitionMan* Unknown72C;
+    /* 0x72C */ cTransitionMan* TransitionMan;
     /* 0x730 */ cGame* Game; // the running game
     // Descriptive name: The front end's module while it runs, 0 otherwise.
     /* 0x734 */ cFE3D* FE3D; // the front end's 3D module

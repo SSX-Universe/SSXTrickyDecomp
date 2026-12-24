@@ -92,7 +92,7 @@ void cAI::startRaceView()
     const char* list = gRaceLoadList.getViewName();
     cAppMan::TheAppMan->Game->getView(0)->Camera->stopScript(1);
     cAppMan::TheAppMan->Game->getView(0)->Camera->startScript(list, 1);
-    startSqueeze(cAppMan::TheAppMan->Unknown72C, 1.0f);
+    startSqueeze(cAppMan::TheAppMan->TransitionMan, 1.0f);
 }
 #endif
 
@@ -964,7 +964,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         }
     }
     if (State == 0xE) {
-        cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
+        cAppMan::TheAppMan->TransitionMan->startRestore(1.0f);
         int countdown = ai.hasCountdown();
         for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
             ai.Boarders[i]->putAtGate(countdown);
@@ -1467,7 +1467,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         cReplayOverlay* overlay
             = reinterpret_cast<cReplayOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay());
         if (!overlay->cBackdropOverlay::Unknown18) {
-            cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
+            cAppMan::TheAppMan->TransitionMan->startRestore(1.0f);
             ai.stopScriptSpeech();
             if (gBeatenRecords[0].Rider >= 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayHiScoreRecord, -1);

@@ -24,10 +24,10 @@ enum tStartButton {
 class cStartScreen : public cGameModule {
 public:
     virtual void Init();
-    virtual int unknownSlot2();
-    virtual int unknownSlot3() { return HasFocus; }
+    virtual int loseFocus();
+    virtual int isRunning() { return HasFocus; }
     virtual void gainFocus();
-    virtual int unknownSlot6();
+    virtual int render();
     // Descriptive name: draws the message of the present state.
     virtual void renderMessage() = 0;
 
