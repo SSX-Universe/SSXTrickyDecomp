@@ -177,7 +177,7 @@ segments:
       - [0x7a0b8, cpp, camera/camempty1]  # descriptive
       - [0x7a138, cpp, camera/camempty2]  # descriptive
       - [0x7a1b8, cpp, camera/camempty3]  # descriptive
-      - [0x7a238, cpp, _Unknown/tu_00179238]
+      - [0x7a238, cpp, input/inputmap]  # descriptive
       - [0x7a860, cpp, input/input]
       - [0x7b420, cpp, input/padcache]
       - [0x7bc40, cpp, input/ps2pad]

@@ -74,3 +74,4 @@ _Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoard
 _Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
 _Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel
 _Unknown/tu_002008F8	main/gamerender	real	SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame
+_Unknown/tu_00179238	input/inputmap	descriptive	cInput's table of controls: setDefaults, the tests and the setters; perhaps part of input/input

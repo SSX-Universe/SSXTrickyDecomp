@@ -73,7 +73,7 @@ from splat's empty functions and are no evidence of a file.
 | 1790B0-179138 | `_Unknown/tu_001790B8` | static initialiser 0x178E40; type info 0x179028 (3); per-file copy of __builtin_delete 0x179070 end the file before it | - |
 | 179138-1791B8 | `_Unknown/tu_00179138` | static initialiser 0x1790B8 ends the file before it | - |
 | 1791B8-179238 | `_Unknown/tu_001791B8` | static initialiser 0x179138 ends the file before it | - |
-| 179238-179860 | `_Unknown/tu_00179238` | static initialiser 0x1791B8 ends the file before it | `input/input` |
+| 179238-179860 | `input/inputmap` | static initialiser 0x1791B8 ends the file before it | `input/input` |
 | 17CC48-17CF50 | `_Unknown/tu_0017CC48` | type info 0x17CBC8; per-file copy of __builtin_delete 0x17CC08 end the file before it | - |
 | 1859C0-1861F0 | `util/courseresolve` (joined 2026-12-24) | static initialiser 0x1858C0; type info 0x185968; an inline destructor 0x1859B8 end the file before it | - |
 | 18E850-18F020 | `replay/replay` (start; `_Unknown/tu_0018E850` until split pass 11) | static initialiser 0x18DE60; type info 0x18E798 (19); per-file copy of __builtin_delete 0x18E7D8 end the file before it | - |
