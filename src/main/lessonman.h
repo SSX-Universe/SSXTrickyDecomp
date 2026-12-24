@@ -73,14 +73,14 @@ enum tLessonState {
 class cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man) {}
     virtual void OnUpdate(cLessonMan& man);
 };
 
 class cLessonInitHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnUpdate(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man) {}
 };
 
 class cLessonIntroHandler : public cLessonStateHandler {

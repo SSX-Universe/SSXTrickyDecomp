@@ -15,7 +15,7 @@ public:
     cStartScreen() : Picture(0) {}
     virtual void Init();
     virtual int unknownSlot2();
-    virtual int unknownSlot3();
+    virtual int unknownSlot3() { return Unknown3CA4; }
     virtual void func_00182068();
     virtual int unknownSlot6();
     virtual void unknownSlot7() = 0;

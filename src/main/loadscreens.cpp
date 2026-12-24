@@ -389,12 +389,6 @@ void func_001843E0(void* record, float a, float b, int arg, float c, float d)
 #endif
 
 INCLUDE_ASM("main/loadscreens", unknownSlot3__12cStartScreen);
-#ifdef SKIP_ASM
-int cStartScreen::unknownSlot3()
-{
-    return Unknown3CA4;
-}
-#endif
 
 INCLUDE_RODATA("main/loadscreens", _vt$12cStartScreen);
 

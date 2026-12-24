@@ -19,6 +19,7 @@
 #include "ui/overlayrecord.h"
 #include "ui/replayoverlay.h"
 #include "ui/resultsoverlay.h"
+#include "ui/pausemenuoverlay.h"
 #include "ui/saveoverlay.h"
 #include "render/unknown337fe8.h"
 

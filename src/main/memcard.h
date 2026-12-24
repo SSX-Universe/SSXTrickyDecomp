@@ -124,25 +124,25 @@ public:
     virtual ~cMCOverlayManager();
     virtual void func_001D0EC8();
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
-    virtual int getInput();
+    virtual int getInput() { return 0; }
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
-    virtual void callbackWriteStart();
-    virtual int callbackWriteUpdate(int remaining);
-    virtual void callbackWriteEnd();
-    virtual void func_001D3AE0();
-    virtual void func_001D3AD8();
-    virtual void func_001D3AD0();
-    virtual int callbackReadUpdate(int remaining);
-    virtual int callbackReadEnd();
-    virtual void callbackReadFailed();
+    virtual void callbackWriteStart() {}
+    virtual int callbackWriteUpdate(int remaining) { return 0; }
+    virtual void callbackWriteEnd() {}
+    virtual void func_001D3AE0() {}
+    virtual void func_001D3AD8() {}
+    virtual void func_001D3AD0() {}
+    virtual int callbackReadUpdate(int remaining) { return 0; }
+    virtual int callbackReadEnd() { return 0; }
+    virtual void callbackReadFailed() {}
     virtual void UpdateLoadDone();
     // Descriptive name: Draws the text in a box with a yes and a no.
-    virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag);
+    virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag) {}
     virtual void func_001D2CF0();
     // Descriptive name: Draws the text in a box.
-    virtual void drawMessage(const unsigned short* text);
+    virtual void drawMessage(const unsigned short* text) {}
     // Descriptive name: Draws the save screen.
-    virtual void drawSaveScreen();
+    virtual void drawSaveScreen() {}
     // Descriptive name: Draws the message shown while a file is saved.
     virtual void drawSaving();
     // Descriptive name: Draws the message for a finished save.
@@ -152,16 +152,16 @@ public:
     // Descriptive name: Draws the message for a save that doesn't fit on the card.
     virtual void drawSaveTooBig();
     // Descriptive name: Draws the load screen.
-    virtual void drawLoadScreen();
+    virtual void drawLoadScreen() {}
     // Descriptive name: Draws the message shown while a file is loaded.
     virtual void drawLoading();
     // Descriptive name: Draws the screen that lists the memory card slots.
-    virtual void drawDeviceSelect();
+    virtual void drawDeviceSelect() {}
     // Descriptive name: Draws the message for a finished load.
     virtual void drawLoadDone();
     // Descriptive name: Draws the message for a failed load.
     virtual void drawLoadFailed();
-    virtual void func_001D3A88();
+    virtual void func_001D3A88() {}
     // Descriptive name: Draws the message for the state that checks the cards.
     virtual void drawCheckCards();
     // Descriptive name: Draws the message for the state that waits for the card check.
@@ -192,18 +192,18 @@ public:
     virtual void drawDeleteDone();
     // Descriptive name: Draws the message for a failed delete.
     virtual void drawDeleteFailed();
-    virtual void func_001D3A80();
-    virtual void func_001D3A78();
-    virtual void func_001D3A70(int device);
-    virtual void func_001D3A68();
-    virtual void func_001D3A60();
+    virtual void func_001D3A80() {}
+    virtual void func_001D3A78() {}
+    virtual void func_001D3A70(int device) {}
+    virtual void func_001D3A68() {}
+    virtual void func_001D3A60() {}
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
-    virtual void func_001D3A58();
+    virtual void func_001D3A58() {}
     virtual void OnHighlightNextFile();
     virtual void OnHighlightPrevFile();
-    virtual void func_001D3A50();
-    virtual void func_001D3A48();
+    virtual void func_001D3A50() {}
+    virtual void func_001D3A48() {}
     virtual void SetState(int state);
     virtual void SetAction(int action);
 

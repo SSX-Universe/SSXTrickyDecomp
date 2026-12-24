@@ -2065,117 +2065,53 @@ bool cMCOverlayManager::isSaveInProgress()
 
 INCLUDE_ASM("main/memcard", _GLOBAL_$I$_17cMCOverlayManager$mSaveInProgress);
 
-void cMCOverlayManager::func_001D3A48()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A48__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A50()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A50__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A58()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A58__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A60()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A60__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A68()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A68__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A70(int)
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A70__17cMCOverlayManageri);
 
-void cMCOverlayManager::func_001D3A78()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A78__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A80()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A80__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3A88()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3A88__17cMCOverlayManager);
 
-void cMCOverlayManager::drawDeviceSelect()
-{
-}
+INCLUDE_ASM("main/memcard", drawDeviceSelect__17cMCOverlayManager);
 
-void cMCOverlayManager::drawLoadScreen()
-{
-}
+INCLUDE_ASM("main/memcard", drawLoadScreen__17cMCOverlayManager);
 
-void cMCOverlayManager::drawSaveScreen()
-{
-}
+INCLUDE_ASM("main/memcard", drawSaveScreen__17cMCOverlayManager);
 
-void cMCOverlayManager::drawMessage(const unsigned short* text)
-{
-}
+INCLUDE_ASM("main/memcard", drawMessage__17cMCOverlayManagerPCUs);
 
-void cMCOverlayManager::drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag)
-{
-}
+INCLUDE_ASM("main/memcard", drawQuestion__17cMCOverlayManagerPCUsT1T1i);
 
-void cMCOverlayManager::callbackReadFailed()
-{
-}
+INCLUDE_ASM("main/memcard", callbackReadFailed__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", callbackReadEnd__17cMCOverlayManager);
-#ifdef SKIP_ASM
-int cMCOverlayManager::callbackReadEnd()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("main/memcard", callbackReadUpdate__17cMCOverlayManageri);
-#ifdef SKIP_ASM
-int cMCOverlayManager::callbackReadUpdate(int remaining)
-{
-    return 0;
-}
-#endif
 
-void cMCOverlayManager::func_001D3AD0()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3AD0__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3AD8()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3AD8__17cMCOverlayManager);
 
-void cMCOverlayManager::func_001D3AE0()
-{
-}
+INCLUDE_ASM("main/memcard", func_001D3AE0__17cMCOverlayManager);
 
-void cMCOverlayManager::callbackWriteEnd()
-{
-}
+INCLUDE_ASM("main/memcard", callbackWriteEnd__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", callbackWriteUpdate__17cMCOverlayManageri);
-#ifdef SKIP_ASM
-int cMCOverlayManager::callbackWriteUpdate(int remaining)
-{
-    return 0;
-}
-#endif
 
-void cMCOverlayManager::callbackWriteStart()
-{
-}
+INCLUDE_ASM("main/memcard", callbackWriteStart__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", getInput__17cMCOverlayManager);
-#ifdef SKIP_ASM
-int cMCOverlayManager::getInput()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_RODATA("main/memcard", _vt$17cMCOverlayManager);
 

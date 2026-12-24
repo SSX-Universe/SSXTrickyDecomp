@@ -8,6 +8,7 @@
 #include "render/font.h"
 #include "sound/bxaudio.h"
 #include "ui/overlayman.h"
+#include "ui/pausemenuoverlay.h"
 #include "ui/saveoverlay.h"
 #include "util/menu.h"
 #include "bx/bxutil.h"
@@ -1496,20 +1497,10 @@ INCLUDE_ASM("main/lessonman", __tf19cLessonStartHandler);
 INCLUDE_ASM("main/lessonman", __tf19cLessonIntroHandler);
 
 INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonInitHandlerR10cLessonMan);
-#ifdef SKIP_ASM
-void cLessonInitHandler::OnUpdate(cLessonMan& man)
-{
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", __tf18cLessonInitHandler);
 
 INCLUDE_ASM("main/lessonman", OnLoseState__19cLessonStateHandlerR10cLessonMan);
-#ifdef SKIP_ASM
-void cLessonStateHandler::OnLoseState(cLessonMan& man)
-{
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", __tf19cLessonStateHandler);
 
@@ -1518,29 +1509,14 @@ INCLUDE_ASM("main/lessonman", _$_14cUnknown195FF0);
 INCLUDE_ASM("main/lessonman", __tf17cEndLessonHandler);
 
 INCLUDE_ASM("main/lessonman", OnLoseState__21cRestartLessonHandlerR3cAI);
-#ifdef SKIP_ASM
-void cRestartLessonHandler::OnLoseState(cAI& ai)
-{
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", __tf21cRestartLessonHandler);
 
 INCLUDE_ASM("main/lessonman", OnLoseState__17cPreLessonHandlerR3cAI);
-#ifdef SKIP_ASM
-void cPreLessonHandler::OnLoseState(cAI& ai)
-{
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", __tf17cPreLessonHandler);
 
 INCLUDE_ASM("main/lessonman", OnLoseState__18cLoadLessonHandlerR3cAI);
-#ifdef SKIP_ASM
-void cLoadLessonHandler::OnLoseState(cAI& ai)
-{
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);
 
