@@ -133,14 +133,6 @@ public:
     void startLoad(cAsyncBigFile* file, int index);
     // Descriptive name: whether the bank's file is there.
     int updateLoad(cAsyncBigFile* file);
-    // Descriptive name: whether the bank's data is there. In line in retail (loadBank).
-    bool isLoaded()
-    {
-        if (!Header) {
-            return false;
-        }
-        return true;
-    }
     // Descriptive name: forgets the bank's data.
     void reset();
     // Descriptive name: enters the bank's animations in the table of keys, by the hash of their names.
