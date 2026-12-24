@@ -792,7 +792,7 @@ segments:
       - [0x29f6b8, .rodata, sound/bankmanager]
       - [0x29f780, .rodata, sound/bankmonitor]
       - [0x29f850, .rodata, sound/banksys]
-      - [0x29f970, .rodata, sound/bxaudio]
+      - [0x29f960, .rodata, sound/bxaudio]
       - [0x2a0ac0, .rodata, sound/controller]
       - [0x2a0bc8, .rodata, sound/crowdsys]
       - [0x2a0d38, .rodata, sound/fileparser]
