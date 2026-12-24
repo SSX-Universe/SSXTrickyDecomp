@@ -275,9 +275,9 @@ void cFE3DCharacter::update()
             LoadHandle = -1;
         } else {
             tBoarderLoadFlags flags;
-            flags.func_00201AD8();
-            flags.Unknown10 = BoardChanged;
-            flags.Unknown11 = BodyChanged;
+            flags.setForNewBoard();
+            flags.BoardTexture = BoardChanged;
+            flags.SuitTextures = BodyChanged;
             fillEntry();
             Boarder->setEntry(Rider, Entry);
             LoadHandle = cAppMan::TheAppMan->FE3D->BoarderLoader->startLoad(Boarder, 1, flags);
