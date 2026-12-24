@@ -54,7 +54,6 @@ extern int kMergeBuckets[1];
 
 void loadTrickDefs();
 void unloadTrickDefs();
-void func_001C72E8(cGame* game);
 
 class cVideoLoadModule : public cLoadModule {
 public:

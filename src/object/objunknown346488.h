@@ -153,8 +153,4 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
     }
 }
 
-// Draws an instance with a transform and lights of the caller's.
-// Descriptive name: Renders one instance.
-void renderInstance(cCourseData* data, tInstanceRecord* instance, const t4Matrix* transform, tLightMats* lights);
-
 #endif /* OBJECT_OBJUNKNOWN346488_H */
