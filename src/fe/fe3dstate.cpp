@@ -223,7 +223,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         float bottom = size.Vector.Y + 20.0f + 7.0f;
         icon = new ("f3icntitle1", 0) cFE3DIcon(this, group);
         icon->Texture = 0x21;
-        icon->PictureFlags = 4;
+        icon->PictureFlags = PICTURE_FROM_BOTTOM;
         icon->setPosition(0.0f, bottom, 0.0f, 1.0f);
         icon->setSize(size.Vector.X + 20.0f, bottom - 0.0f, 0.0f, 0.0f);
         icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
@@ -231,7 +231,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         group->addToEnd(icon);
         icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
         icon->Texture = 0x20;
-        icon->PictureFlags = 4;
+        icon->PictureFlags = PICTURE_FROM_BOTTOM;
         icon->setPosition(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f);
         icon->setSize(getOverlay(0x20)->ScaleX, bottom - 0.0f, 0.0f, 0.0f);
         icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));

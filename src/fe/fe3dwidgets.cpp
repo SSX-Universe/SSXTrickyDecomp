@@ -111,7 +111,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF48__9cFE3DIcon);
 void cFE3DIcon::func_002ADF48()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
-    PictureFlags = 0x11;
+    PictureFlags = PICTURE_MIRRORED | PICTURE_ON_SIDE;
 }
 #endif
 
@@ -120,7 +120,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF88__9cFE3DIcon);
 void cFE3DIcon::func_002ADF88()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
-    PictureFlags = 0x10;
+    PictureFlags = PICTURE_ON_SIDE;
 }
 #endif
 

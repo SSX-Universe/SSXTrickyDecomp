@@ -178,7 +178,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         icon->setPosition(i * (width + 6.0f) + 250.0f, 75.0f, 0.0f, 1.0f);
         icon->setSize(width, height, 0.0f, 0.0f);
         icon->setTexture(kFEPicture_Rank);
-        icon->setPictureFlags(0x60);
+        icon->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
         icon->setVisible(false);
         icon->setDrawLayer(4);
         group->addToEnd(icon);
@@ -190,7 +190,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     current->setPosition(250.0f, 73.0f, 0.0f, 1.0f);
     RankMarker->setSize(3.0f, getOverlay(kFEPicture_RankReached)->ScaleY + 9.0f, 0.0f, 0.0f);
     RankMarker->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    RankMarker->setPictureFlags(0x60);
+    RankMarker->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
     RankMarker->setVisible(false);
     RankMarker->setDrawLayer(3);
     group->addToEnd(RankMarker);
@@ -905,7 +905,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     tile->setTileUV(6.0f, 1.0f);
     tile->setSize(640.0f, 80.0f, 0.0f, 0.0f);
     tile->setPosition(0.0f, 320.0f, 0.0f, 1.0f);
-    tile->PictureFlags = 4;
+    tile->PictureFlags = PICTURE_FROM_BOTTOM;
     addWidgetToEnd(tile);
     cFE3DIcon* portrait = new ("f3icnchar", 0) cFE3DIcon(this, 0);
     portrait->setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
@@ -966,7 +966,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     TrickPicture->DrawLayer = 4;
     TrickPicture->setSize(257.0f, 158.0f, 0.0f, 0.0f);
     TrickPicture->setPosition(320.0f, 205.0f, 0.0f, 1.0f);
-    TrickPicture->PictureFlags = 0x60;
+    TrickPicture->PictureFlags = PICTURE_CENTRED_X | PICTURE_CENTRED_Y;
     addWidgetToEnd(TrickPicture);
 
     // the frame's pieces are half as high as their picture
@@ -977,7 +977,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 5;
+    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_FROM_BOTTOM;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -985,7 +985,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(320.0f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 4;
+    icon->PictureFlags = PICTURE_FROM_BOTTOM;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -993,7 +993,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(448.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 0x12;
+    icon->PictureFlags = PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -1001,7 +1001,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(448.5f, 205.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 0x13;
+    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -1009,7 +1009,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(320.0f, 284.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 2;
+    icon->PictureFlags = PICTURE_UPSIDE_DOWN;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -1017,7 +1017,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 284.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 3;
+    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -1025,7 +1025,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 205.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 0x19;
+    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_ON_SIDE;
     addWidgetToEnd(icon);
     icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
@@ -1033,7 +1033,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     icon->Texture = kFEPicture_TrickBookFrame;
     icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
     icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = 0x18;
+    icon->PictureFlags = PICTURE_FROM_RIGHT | PICTURE_ON_SIDE;
     addWidgetToEnd(icon);
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
@@ -1043,7 +1043,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     back->Texture = kFEPicture_TrickBookFrame;
     back->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     back->setSize(320.0f, barHeight, 0.0f, 0.0f);
-    back->PictureFlags = 1;
+    back->PictureFlags = PICTURE_MIRRORED;
     back->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     group->addToEnd(back);
     back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
@@ -1062,7 +1062,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DWList* list = new ("f3wlstTricks", 0) cFE3DWList(this, group, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     setTrickBookSounds(list);
     list->showSingleEntry();
-    list->setStyle(3);
+    list->setStyle(kListStyle_Cursor);
     list->Spacing = 9.0f;
     list->setPosition(68.0f, 10.0f, 0.0f, 1.0f);
     list->Wrap = 0;
@@ -1435,7 +1435,7 @@ void cFE3DStateRiderProfile::createBiographyPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Biography];
     char character = *gGameData.getSlotIdPointer(UserNum);
-    cFE3DMenu* menu = new ("f3rdrBioMnu", 0) cFE3DMenu(this, group, 1, kAlignLeft, 0);
+    cFE3DMenu* menu = new ("f3rdrBioMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
     float scale = 0.8f;
     int first = 0;
     switch (gGameData.getRiderId(character)) {
@@ -1731,7 +1731,7 @@ void cFE3DStateRiderProfile::createBiographyPage()
         text->setShadow(0);
         menu->addEntry(entry);
     }
-    menu->setOrientation(1);
+    menu->setOrientation(kMenu_Vertical);
     menu->setPosition(350.0f, 111.0f, 0.0f, 1.0f);
     menu->setAlignment(kAlignLeft);
     menu->setSpacing(4.0f);
@@ -1749,8 +1749,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
     cFE3DWGroup* group = PageGroups[kProfilePage_Status];
     char character = *gGameData.getSlotIdPointer(UserNum);
     int tracks[10] = { 0, 1, 2, 3, 4, 8, 5, 11, 7, 6 };
-    cFE3DMenu* times = new ("f3rdrraceMnu", 0) cFE3DMenu(this, group, 1, kAlignLeft, 0);
-    cFE3DMenu* scores = new ("f3rdrShowoffMnu", 0) cFE3DMenu(this, group, 1, kAlignLeft, 0);
+    cFE3DMenu* times = new ("f3rdrraceMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
+    cFE3DMenu* scores = new ("f3rdrShowoffMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
     int rider = gGameData.getRiderId(character);
     for (int i = 0; i < 10; i++) {
         int track = tracks[i];
@@ -1844,12 +1844,12 @@ void cFE3DStateRiderProfile::createRecordsPage()
         }
         times->addEntry(entry);
     }
-    times->setOrientation(1);
+    times->setOrientation(kMenu_Vertical);
     times->setPosition(320.0f, 150.0f, 0.0f, 1.0f);
     times->setAlignment(kAlignLeft);
     times->setSpacing(6.0f);
     group->addToEnd(times);
-    scores->setOrientation(1);
+    scores->setOrientation(kMenu_Vertical);
     scores->setPosition(470.0f, 150.0f, 0.0f, 1.0f);
     scores->setAlignment(kAlignLeft);
     scores->setSpacing(6.0f);
@@ -1899,8 +1899,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
     group->addToEnd(title);
     t4Vector offset(120.0f, 20.0f, 0.0f, 0.0f);
     cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
-    list->setOrientation(1);
-    list->setStyle(1);
+    list->setOrientation(kMenu_Vertical);
+    list->setStyle(kListStyle_Plain);
     list->setAlignment(kAlignRight);
     list->setCellSizeMeasured(0);
     list->CellSize = offset;
@@ -2127,7 +2127,7 @@ void cFE3DStateRiderProfile::createBestsPage()
     {
         t4Vector place(80.0f, 0.0f, 0.0f, 0.0f);
         int line = 0;
-        cFE3DMenu* menu = new ("f3rdrShortBioMnu", 0) cFE3DMenu(this, group, 1, kAlignLeft, 0);
+        cFE3DMenu* menu = new ("f3rdrShortBioMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
         {
             cFE3DWTextEntry* entry =
                 new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
@@ -2612,7 +2612,7 @@ void cFE3DStateRiderProfile::createBestsPage()
             venue->setAsciiString("---");
         }
         menu->addEntry(entry);
-        menu->setOrientation(1);
+        menu->setOrientation(kMenu_Vertical);
         menu->setPosition(390.0f, 135.0f, 0.0f, 1.0f);
         menu->setAlignment(kAlignLeft);
         menu->setSpacing(3.0f);

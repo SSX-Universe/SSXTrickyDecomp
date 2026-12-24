@@ -8,9 +8,7 @@
 #include "fe/fe3dstate.h"
 #include "main/gamedata.h"
 
-// The options menu screen (RTTI cFE3DStateOptions, derived from cFE3DState; 27 slots). Its code is in
-// fe/fe3dstates_options. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
-// members are named by offset; every virtual the screen overrides takes the base slot's name (cFE3DState's).
+// The options screen (RTTI name): a menu of five pages, each with a menu of its own.
 
 // Descriptive names, after the text of each page's title.
 enum tOptionsPage {
@@ -20,6 +18,7 @@ enum tOptionsPage {
     kOptionsPage_Game = 2,
     kOptionsPage_MemoryCard = 3,
     kOptionsPage_Credits = 4,
+    kNumOptionsPages = 5
 };
 
 // Descriptive names, after the text of each entry: the entries of the sound page, then the choices in their lists.
@@ -93,33 +92,31 @@ enum tMemoryOption {
 // Descriptive name: the ID of the entry that leaves a page.
 const unsigned int kOptionDone = 0xABCD1234;
 
-// A row of the tables that lay out the entries of the three groups (16 bytes): a position, a bit set of alignments
-// (8 and 0x20: shift left by the width or half of it; 4 and 0x40: shift up by the height or half of it).
+// Descriptive name: a text or picture of the controller page. The flags are ePictureFlags: which part of it stands at the position.
 struct tFE3DStateOptionsLayout {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;
     /* 0x8 */ int Flags;
-    /* 0xC */ int Unknown0C;
+    /* 0xC */ int ID; // the text or the picture
 };
 
-// Descriptive name: The labels of the controller page's group 0 and where they go.
-extern tFE3DStateOptionsLayout kControllerLabels0[];
-// Descriptive name: The labels of the controller page's group 1 and where they go.
-extern tFE3DStateOptionsLayout kControllerLabels1[];
-// Descriptive name: The labels of the controller page's group 2 and where they go.
-extern tFE3DStateOptionsLayout kControllerLabels2[];
+// Descriptive name: The labels of the controller page for the default controls, and where they go.
+extern tFE3DStateOptionsLayout kDefaultControllerLabels[];
+// Descriptive name: The labels of the controller page for the pro controls, and where they go.
+extern tFE3DStateOptionsLayout kProControllerLabels[];
+// Descriptive name: The labels of the controller page that both controls have, and where they go.
+extern tFE3DStateOptionsLayout kCommonControllerLabels[];
 // Descriptive name: The three pictures of the controller page and where they go.
-extern tFE3DStateOptionsLayout kControllerPagePictures[]; // the three pictures of the controller page
+extern tFE3DStateOptionsLayout kControllerPagePictures[];
 
-// Where the controller page's picture stands: x is worked out once from the picture's width (gControllerPagePlaced is set then).
 // Descriptive name: The y of the controller page's picture.
 extern float kControllerPageTop;
 // Descriptive name: Set once the controller page's x is worked out.
 extern int gControllerPagePlaced;
 
-// The screen's table of pages (12 bytes each): the text id of the title, the menu and the group that holds both.
+// Descriptive name: a page of the options.
 struct tFE3DStateOptionsEntry {
-    /* 0x0 */ int Unknown0;
+    /* 0x0 */ int TitleID;
     // Descriptive name: The menu of the page.
     /* 0x4 */ cFE3DMenu* Menu;
     // Descriptive name: The group the page's widgets are in.
@@ -138,17 +135,16 @@ void stopLine(tFE3DStage* stage);
 // Descriptive name: says the line of the sound options.
 void saySoundOptionsLine(tFE3DStage* stage);
 
-// Tables of text ids, one per page of the screen, indexed by the selected row.
 // Descriptive name: The help text of each page of the options.
 extern int kOptionsHelpTexts[];
-// Descriptive name: The help text of each row of the options' page 0.
-extern int kOptionsPage0HelpTexts[];
-// Descriptive name: The help text of each row of the options' page 1.
-extern int kOptionsPage1HelpTexts[];
-// Descriptive name: The help text of each row of the options' page 2.
-extern int kOptionsPage2HelpTexts[];
-// Descriptive name: The help text of each row of the options' page 3.
-extern int kOptionsPage3HelpTexts[];
+// Descriptive name: The help text of each entry and choice of the sound page.
+extern int kSoundHelpTexts[];
+// Descriptive name: The help text of each entry and choice of the controller page.
+extern int kControllerHelpTexts[];
+// Descriptive name: The help text of each entry and choice of the game page.
+extern int kGameHelpTexts[];
+// Descriptive name: The help text of each entry and choice of the memory card page.
+extern int kMemoryCardHelpTexts[];
 
 // Descriptive name: the value of the bar that onValueChange is given.
 inline float getBarValue(const int* bar)
@@ -156,15 +152,39 @@ inline float getBarValue(const int* bar)
     return reinterpret_cast<const cFE3DProgressBar*>(bar)->Value;
 }
 
-// The settings the screen shows, read back from its widgets (the state keeps them at 0x54).
+// Descriptive names: the settings of the page that is open, as they were before the player changed them.
+struct tKeptSoundSettings {
+    /* 0x00 */ float Master;
+    /* 0x04 */ float MCSpeech;
+    /* 0x08 */ float CharacterSpeech;
+    /* 0x0C */ float Music;
+    /* 0x10 */ float SFX;
+    /* 0x14 */ int ArcadeSFX;
+    /* 0x18 */ int Speaker;
+    /* 0x1C */ int Preset;
+};
+
+struct tKeptControllerSettings {
+    /* 0x00 */ int Vibration[2]; // by player
+    /* 0x08 */ int Controls[2];
+};
+
+struct tKeptGameSettings {
+    /* 0x00 */ float Brightness;
+    /* 0x04 */ int SpeedUnits;
+    /* 0x08 */ int WideScreen;
+    /* 0x0C */ int AutoLoad;
+    /* 0x10 */ int ReplayMode;
+    /* 0x14 */ int MaxBoarders;
+};
+
+// Descriptive name: they share their place. All but the volumes and the brightness are places in a list.
 struct tFE3DStateOptionsSettings {
     union {
-        float Levels[5];
-        int Values[5];
+        tKeptSoundSettings Sound;
+        tKeptControllerSettings Controller;
+        tKeptGameSettings Game;
     };
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
     /* 0x20 */ char Unknown20[4];
 };
 
@@ -190,9 +210,9 @@ public:
     void keepControllerSettings();
     // Descriptive name: goes back to the kept settings of the controller page.
     void restoreControllerSettings();
-    // Descriptive name: keeps the settings of the third page, to go back to them.
+    // Descriptive name: keeps the settings of the game page, to go back to them.
     void keepGameSettings();
-    // Descriptive name: goes back to the kept settings of the third page.
+    // Descriptive name: goes back to the kept settings of the game page.
     void restoreGameSettings();
     // Descriptive name: Shows the help text of the entry.
     void showHelpText(cListNode* widget);
@@ -206,37 +226,45 @@ public:
     void showControllerOptions();
     // Descriptive name: takes the controller page's items as the options.
     void applyControllerOptions();
-    // Descriptive name: sets the third page's items to the current options.
+    // Descriptive name: sets the game page's items to the current options.
     void showGameOptions();
-    // Descriptive name: takes the third page's items as the options.
+    // Descriptive name: takes the game page's items as the options.
     void applyGameOptions();
     // Descriptive name: makes the page with the sound options.
     void createSoundPage();
     // Descriptive name: makes the page with the controller options.
     void createControllerPage();
-    // Descriptive name: makes the third page of options.
+    // Descriptive name: makes the page with the game options.
     void createGamePage();
-    void func_002A7FD8();
+    // Descriptive name: makes the page with the memory card's entries.
+    void createMemoryCardPage();
     // Descriptive name: makes the page with the credits.
     void createCreditsPage();
-    void func_002A8520();
-    void func_002A9720(cFE3DWidget* previous, cFE3DWidget* next);
-    void func_002A9848(cFE3DWidget* previous, cFE3DWidget* next);
-    void func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next);
-    void func_002A9C50(cFE3DWidget* previous, cFE3DWidget* next);
-    void func_002A9350(cListNode* selection);
-    void func_002A9488();
+    // Descriptive name: makes the arrows that stand beside the chosen setting.
+    void createArrows();
+    // Descriptive name: puts a new choice of the sound page to use at once, to be heard.
+    void onSoundChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: shows the labels of the chosen controls, or lets the pad vibrate.
+    void onControllerChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: puts a new choice of the game page to use at once.
+    void onGameChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: the memory card page has nothing to change.
+    void onMemoryCardChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: shows the labels for the controls of the player whose entry is chosen.
+    void showControllerLabels(cListNode* selection);
+    // Descriptive name: places the labels beside the picture of the controller.
+    void placeControllerLabels();
 
-    /* 0x54 */ tFE3DStateOptionsSettings Unknown54;
+    /* 0x54 */ tFE3DStateOptionsSettings KeptSettings;
     // Descriptive name: The page that is open, -1 for none.
     /* 0x78 */ int Page;
     // Descriptive name: The five pages of the options.
-    /* 0x7C */ tFE3DStateOptionsEntry Pages[5];
+    /* 0x7C */ tFE3DStateOptionsEntry Pages[kNumOptionsPages];
     // Descriptive name: The left arrow of the menus.
-    /* 0xB8 */ cFE3DIcon* LeftArrow; // the left arrow
+    /* 0xB8 */ cFE3DIcon* LeftArrow;
     // Descriptive name: The right arrow of the menus.
-    /* 0xBC */ cFE3DIcon* RightArrow; // the right arrow
-    /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
+    /* 0xBC */ cFE3DIcon* RightArrow;
+    /* 0xC0 */ cFE3DWGroup* LabelGroups[3]; // for the default controls, the pro controls, and both
 };
 
 // Descriptive name: stores the TV display format in the options.

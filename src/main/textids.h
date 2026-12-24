@@ -170,6 +170,8 @@ enum tTextId {
     kOVLoadDone = 0x173,
     kOVLoadFailed = 0x174,
     kOVLoading = 0x175,
+    kOVLoadReplay = 0x176,
+    kOVLoadSettings = 0x177,
     kOVMCCheckingCard = 0x178,
     kOVMCError = 0x179,
     kOVMCFree = 0x17A,

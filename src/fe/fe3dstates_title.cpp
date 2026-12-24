@@ -329,7 +329,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         for (int i = 0; i < 4; i++) {
             cFE3DIcon* icon = new ("f3DVDpulsICN", 0) cFE3DIcon(this, 0);
             icon->setTexture(pictures[i]);
-            icon->setPictureFlags(0x60);
+            icon->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
             icon->DrawLayer = 2;
             float width = getOverlay(pictures[i])->ScaleX;
             float height = getOverlay(pictures[i])->ScaleY;
@@ -434,7 +434,7 @@ void cFE3DStateDVDContent::onCreateScreen()
             icon->resetActivity();
             icon->TweenTime = 60 - static_cast<int>(i / 5.0f * 60.0f);
             icon->setActive(1);
-            icon->setPictureFlags(0x40);
+            icon->setPictureFlags(PICTURE_CENTRED_Y);
             Marker->addToEnd(icon);
         }
     }
@@ -453,7 +453,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         JukeboxArrow->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(to), 35, kTweenRepeat_BackAndForth);
         JukeboxArrow->resetActivity();
         JukeboxArrow->setActive(1);
-        JukeboxArrow->setPictureFlags(0x48);
+        JukeboxArrow->setPictureFlags(PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y);
         JukeboxArrow->DrawLayer = 4;
         addWidgetToEnd(JukeboxArrow);
     }
@@ -465,7 +465,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         PlayingIcon->setSize(width, height, 0.0f, 0.0f);
         PlayingIcon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         PlayingIcon->setActive(1);
-        PlayingIcon->setPictureFlags(0x49);
+        PlayingIcon->setPictureFlags(PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y);
         PlayingIcon->DrawLayer = 3;
         addWidgetToEnd(PlayingIcon);
     }
@@ -2295,7 +2295,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(colour), 30, kTweenRepeat_BackAndForth);
         icon->setActive(1);
         icon->setTexture(0x2A);
-        icon->setPictureFlags(0x60);
+        icon->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
         icon->DrawLayer = -1;
         Letters->setCursor(icon);
     }
@@ -2313,7 +2313,7 @@ void cFE3DStateUserName::onCreateScreen()
         cFE3DIcon* icon = new ("f3nameback1", 0) cFE3DIcon(this, group);
         icon->setColour(tARGB(0.7f, 0.4781f, 0.4781f, 0.4781f));
         icon->setSize(245.0f, 30.0f, 0.0f, 0.0f);
-        icon->setPictureFlags(0x20);
+        icon->setPictureFlags(PICTURE_CENTRED_X);
         icon->setPosition(320.0f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
         group->addToEnd(icon);
@@ -2321,7 +2321,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon->setTexture(0x2C);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
         icon->setSize(getOverlay(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
-        icon->setPictureFlags(8);
+        icon->setPictureFlags(PICTURE_FROM_RIGHT);
         icon->setPosition(197.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
         group->addToEnd(icon);
@@ -2329,7 +2329,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon->setTexture(0x2C);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
         icon->setSize(getOverlay(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
-        icon->setPictureFlags(1);
+        icon->setPictureFlags(PICTURE_MIRRORED);
         icon->setPosition(442.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
         group->addToEnd(icon);
