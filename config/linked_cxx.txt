@@ -221,3 +221,4 @@ object/objnodes
 _Unknown/tu_00186BB0
 _Unknown/tu_0014FA00
 _Unknown/tu_0016DD68
+_Unknown/tu_0016E4C0
