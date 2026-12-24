@@ -157,8 +157,7 @@ segments:
       - [0x68208, cpp, ai/aggressionmanager]  # descriptive
       - [0x69360, cpp, main/raceopening]  # descriptive
       - [0x6ae38, cpp, main/riderstats]  # descriptive
-      - [0x6c9a0, cpp, _Unknown/tu_0016B9A0]
-      - [0x6ccb0, cpp, _Unknown/tu_0016BCB0]
+      - [0x6c9a0, cpp, main/raceprogress]  # descriptive
       - [0x6e990, cpp, camera/camanimation]  # descriptive
       - [0x6ed68, cpp, camera/camcamera]  # descriptive
       - [0x6ef80, cpp, camera/camfile]  # descriptive
@@ -555,8 +554,7 @@ segments:
       - [0x22fcf0, .data, main/raceopening]
       - [0x232ea8, .data, main/riderstats]
       - [0x2362c0, data]
-      - [0x2362f0, .data, _Unknown/tu_0016B9A0]
-      - [0x2363f0, .data, _Unknown/tu_0016BCB0]
+      - [0x2362f0, .data, main/raceprogress]
       - [0x236718, .data, camera/camdata]
       - [0x236724, .data, _Unknown/tu_001722E8]
       - [0x236730, .data, _Unknown/tu_001731F8]
@@ -718,8 +716,8 @@ segments:
       - [0x27b748, .rodata, main/gamedatarecords]
       - [0x27b7d8, .rodata, main/raceopening]
       - [0x27ed10, .rodata, main/riderstats]
-      - [0x27fe18, .rodata, _Unknown/tu_0016B9A0]
-      - [0x27fe40, .rodata, _Unknown/tu_0016BCB0]
+      - [0x27fd30, .rodata, main/raceprogress]
+      - [0x27fe50, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x27fe60, .rodata, camera/camanimation]
       - [0x280548, .rodata, camera/camcamera]
       - [0x280b88, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't

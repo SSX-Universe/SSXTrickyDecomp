@@ -1303,7 +1303,7 @@ void cEndRaceHandler::goOn(cAI& ai)
 #endif
 
 #include "ui/replayoverlay.h"
-#include "_Unknown/tu_0016B9A0.h"
+#include "main/raceprogress.h"
 
 INCLUDE_ASM("ai/ai", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM

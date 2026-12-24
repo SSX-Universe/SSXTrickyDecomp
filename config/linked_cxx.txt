@@ -2,7 +2,7 @@
 # what obj/current holds) instead of the INCLUDE_ASM object. One unit per line, the src path without the extension.
 # Add a unit only when the full link still ends with `out/SLUS_203.26: OK`.
 _Unknown/tu_0022E6A8
-_Unknown/tu_0016B9A0
+main/raceprogress
 util/huffwrite
 _Unknown/tu_0017CC48
 camera/camfile

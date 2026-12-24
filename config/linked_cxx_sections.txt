@@ -567,6 +567,15 @@ main/memcard =__ti18SphereTreeBufCache 0x003BBB48
 main/raceopening .bss 0x003CBFF8
 main/raceopening =__ti11cGameModule 0x003BBB58
 main/raceopening =__ti11cLoadModule 0x003BBB60
+main/raceprogress .bss 0x003CD860
+main/raceprogress =__ti10cErrorMenu 0x0040AC88
+main/raceprogress =__ti11cGameModule 0x003BBB58
+main/raceprogress =__ti11cLoadModule 0x003BBB60
+main/raceprogress =__ti13cExecutionMan 0x003BBB88
+main/raceprogress =__ti14cCourseResolve 0x0040ADA8
+main/raceprogress =__ti15cAIStateHandler 0x003BBB38
+main/raceprogress =__ti18SphereTreeBufCache 0x003BBB48
+main/raceprogress =__ti8cBdrLoad 0x003BBB68
 object/keyframeanim =__ti10cAnimFrame 0x0040BA68
 object/keyframeanim =__ti13cCamAnimFrame 0x0040BA38
 object/keyframeanim =__ti14cMeshAnimFrame 0x0040BA48

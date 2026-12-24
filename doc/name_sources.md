@@ -578,3 +578,5 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0015F060` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
 | `tu_00161720` | `src/main/gamedatactor` | descriptive | the constructor and destructor of cGameData, and a comparison; not proven to be in main/gamedata |
 | `tu_00166840` | `src/main/gamedatarecords` | descriptive | cGameData: the record tables, the replay roster and gGameData itself; not proven to be in main/gamedata |
+| `tu_0016B9A0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
+| `tu_0016BCB0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
