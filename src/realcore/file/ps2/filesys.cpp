@@ -926,3 +926,4 @@ void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int
 #include "filesys_state.h"
 
 FILE_FILEDEVICE gFileDevice = { 0 };
+char currentdirectory[0x100] = { 0 };
