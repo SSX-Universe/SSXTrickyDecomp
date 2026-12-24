@@ -340,3 +340,9 @@ object/lensfx
 input/input
 object/animobject
 animation/skelsequence
+lib/path/pathfinder
+snd/ps2/snddrv
+snd/mix/supxaf
+snd/ps2/dtsencoder
+snd/ps2/smemcpy
+snd/mix/sflpf

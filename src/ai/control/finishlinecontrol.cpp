@@ -61,7 +61,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
-            RiderAnim.play(0x2EE, 0, 5);
+            RiderAnim.play(kAID_R_CRUISE2FINISH, 0, 5);
             cFinishLineControlState::Unknown08 = 2;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
@@ -71,19 +71,19 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
             cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
-            if (roster.Mode == 5 || roster.Mode == 3) {
+            if (roster.Mode == kGameModeCircuitShowoff || roster.Mode == kGameModePracticeShowoff) {
                 if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == 3) {
                     scheduleBadReaction(1);
                 } else {
                     scheduleGoodReaction(1, 0.0f);
                 }
-            } else if (roster.Mode == 7) {
+            } else if (roster.Mode == kGameModePracticeTimedRace) {
                 if (RaceRanking == 0 && static_cast<float>(FinishTime) < static_cast<float>(roster.TimeToBeat)) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
                 }
-            } else if (roster.Mode == 6) {
+            } else if (roster.Mode == kGameModeLesson) {
                 if (cAppMan::TheAppMan->Game->LessonMan->Unknown64) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
@@ -96,7 +96,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             }
-            RiderAnim.play(0x2EF, 0, 5);
+            RiderAnim.play(kAID_FL_FINISHCYCLE, 0, 5);
             RiderAnim.FrameRateFactor = 0.5f;
             playGoodReaction();
             playBadReaction();

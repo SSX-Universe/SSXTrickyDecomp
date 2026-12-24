@@ -30,7 +30,7 @@
 #include "object/objnodes.h"
 #include "render/font.h"
 #include "render/fogman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "realmem.h"
 #include "replay/replay.h"
 #include "sound/bxaudio.h"
@@ -129,7 +129,7 @@ void cGame::Init()
             humans++;
         }
     }
-    if (roster->Mode != 6) {
+    if (roster->Mode != kGameModeLesson) {
         Replay = new ("ReplayMan", 0x80000000) cReplay(roster->Count, humans, 4);
     } else {
         Replay = 0;
@@ -154,7 +154,8 @@ void cGame::Init()
     VideoStreamMan->CreateVideoStream(0x80, 0x40);
     PostAI = new ("PostAI", 0) cPostAI(11);
     ParticleMan = new ("PowerFX Particles", 0) cParticleMan(2);
-    if (roster->Mode == 2 || roster->Mode == 4 || AI->getNumPlayers() >= 2 || AI->NumberOfRidersAllocated >= 3) {
+    if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace || AI->getNumPlayers() >= 2 ||
+        AI->NumberOfRidersAllocated >= 3) {
         IsSnowing = false;
     } else {
         IsSnowing = frand(0.0f, 1.0f) < CourseConf->SnowChance;
@@ -187,7 +188,7 @@ void cGame::Init()
     loadTrickDefs();
     cAppMan::TheAppMan->LoadStep = 8;
     OverlayMan = new ("OverlayNode", 0) cOverlayMan(12);
-    if (roster->Mode == 6) {
+    if (roster->Mode == kGameModeLesson) {
         LessonMan = new ("LessonMan", 0) cLessonMan(&AI->Unknown124, 6);
     } else {
         LessonMan = 0;
@@ -549,7 +550,7 @@ INCLUDE_ASM("main/game", getLeader__5cGame);
 int cGame::getLeader()
 {
     int leader = -1;
-    if (gGameData.Roster.Mode == 5 || gGameData.Roster.Mode == 3) {
+    if (gGameData.Roster.Mode == kGameModeCircuitShowoff || gGameData.Roster.Mode == kGameModePracticeShowoff) {
         float best = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float score = getView(i)->Boarder->RiderMetrix.Totals.TotalPoints;
@@ -609,7 +610,7 @@ void cGame::restart()
     cAppMan::TheAppMan->Pads->flush();
     cGameData* table = &gGameData;
     tRaceRoster* roster = &table->Roster;
-    if (roster->Mode == 7) {
+    if (roster->Mode == kGameModePracticeTimedRace) {
         table->Roster.TimeToBeat = table->getRecords(2, roster->Course)->Entries[0].Value;
     }
 }
@@ -698,7 +699,7 @@ void cGame::unknownSlot5()
             cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", 0x10) cVideoLoadModule);
         } else if (table->Unknown3710 == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(1));
-        } else if (table->Unknown3704 == 1 || table->Roster.Mode == 6) {
+        } else if (table->Unknown3704 == 1 || table->Roster.Mode == kGameModeLesson) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (table->Unknown370C == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
@@ -708,7 +709,7 @@ void cGame::unknownSlot5()
             } else {
                 cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PTrackLoad);
             }
-        } else if (table->Roster.Mode == 1) {
+        } else if (table->Roster.Mode == kGameModePracticeFreeride) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (table->countPlayers() == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
@@ -747,7 +748,7 @@ int cGame::unknownSlot6()
         graphics->IdentityView();
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetDrawLayer(6);
-        gShapeRenderer.Unknown10 = 0.01f;
+        gShapeRenderer.Depth = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
@@ -884,7 +885,7 @@ INCLUDE_ASM("main/game", func_001818C0__Fv);
 void func_001818C0()
 {
     cAppMan::TheAppMan->GraphicsMan->IdentityView();
-    gShapeRenderer.Unknown10 = 0.002f;
+    gShapeRenderer.Depth = 0.002f;
 }
 #endif
 
@@ -910,7 +911,7 @@ INCLUDE_RODATA("main/game", _vt$5cGame);
 
 INCLUDE_ASM("main/game", __tf16cVideoLoadModule);
 
-INCLUDE_ASM("main/game", setColour__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/game", setColour__9c2DRenderRC4tRGB);
 
 INCLUDE_ASM("main/game", func_00181A58__Fv);
 
@@ -1024,7 +1025,7 @@ INCLUDE_RODATA("main/game", _vt$11cGameModule);
 
 INCLUDE_ASM("main/game", __tf10cGameState);
 
-INCLUDE_ASM("main/game", setColour__14cUnknown337FE8fff);
+INCLUDE_ASM("main/game", setColour__9c2DRenderfff);
 
 INCLUDE_ASM("main/game", onShow__11cLoadModule);
 

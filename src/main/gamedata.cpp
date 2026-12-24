@@ -727,8 +727,8 @@ INCLUDE_ASM("main/gamedata", setupRoster__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupRoster()
 {
-    if (Roster.Course == 10) {
-        Roster.Mode = kGameMode6;
+    if (Roster.Course == kVenueTrickTutorial) {
+        Roster.Mode = kGameModeLesson;
     }
     setupEvent();
     int i;
@@ -760,11 +760,11 @@ INCLUDE_ASM("main/gamedata", func_00163AB0__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::func_00163AB0()
 {
-    if (Roster.Mode == 4 || Roster.Mode == 5) {
+    if (Roster.Mode == kGameModeCircuitRace || Roster.Mode == kGameModeCircuitShowoff) {
         Unknown3260 = Unknown320C.nextRace();
     } else {
-        if (Roster.Mode == 6) {
-            Roster.Mode = kGameMode4;
+        if (Roster.Mode == kGameModeLesson) {
+            Roster.Mode = kGameModeCircuitRace;
         }
         Unknown3260 = tUnknown3260_2;
     }
@@ -808,7 +808,7 @@ bool cGameData::isCourseOpen(int mode, int index)
         if (Slots[0].Id < 0) {
             return 0;
         }
-        if (mode == 4) {
+        if (mode == kGameModeCircuitRace) {
             return Slots[0].Progress->Unknown24[index].C;
         }
         return Slots[0].Progress->Unknown24[index].D;
@@ -864,7 +864,7 @@ INCLUDE_ASM("main/gamedata", isSingleEvent__9cGameData);
 int cGameData::isSingleEvent()
 {
     int mode = Roster.Mode;
-    return mode != 6 && mode != 4 && mode != 5;
+    return mode != kGameModeLesson && mode != kGameModeCircuitRace && mode != kGameModeCircuitShowoff;
 }
 #endif
 
@@ -875,10 +875,10 @@ int cGameData::getMedal(int mode, int index)
     if (Slots[0].Id < 0) {
         return 3;
     }
-    if (mode == 4) {
+    if (mode == kGameModeCircuitRace) {
         return Slots[0].Progress->Unknown24[index].B;
     }
-    if (mode != 5) {
+    if (mode != kGameModeCircuitShowoff) {
         return 3;
     }
     return Slots[0].Progress->Unknown24[index].A;
@@ -1466,7 +1466,7 @@ INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 void cGameData::endRace()
 {
     int i;
-    if (Roster.Mode == 3 || Roster.Mode == 5) {
+    if (Roster.Mode == kGameModePracticeShowoff || Roster.Mode == kGameModeCircuitShowoff) {
         for (i = 0; i < Roster.Count; i++) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(i);
             if (Roster.Entries[i].SlotId >= 0 && rider->FinishTime <= 0) {
@@ -1489,8 +1489,8 @@ void cGameData::endRace()
     tRecordEntry entry;
     tCourseRecords* record = &Options.CourseRecords[Roster.Course];
     switch (Roster.Mode) {
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         for (i = 0; i < Roster.Count; i++) {
             int index = Unknown3264.Order[i];
             tRosterEntry* rider = &Roster.Entries[index];
@@ -1510,8 +1510,8 @@ void cGameData::endRace()
             }
         }
         break;
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         for (i = 0; i < Roster.Count; i++) {
             int index = Unknown3264.Order[i];
             tRosterEntry* rider = &Roster.Entries[index];
@@ -1530,7 +1530,7 @@ void cGameData::endRace()
             }
         }
         break;
-    case 7: {
+    case kGameModePracticeTimedRace: {
         int index = Unknown3264.Order[0];
         tRosterEntry* rider = &Roster.Entries[index];
         int slot = findSlot(rider->SlotId);
@@ -1594,30 +1594,30 @@ void cGameData::setupEvent()
 {
     MEM_fill(&Unknown3264, 0, sizeof(Unknown3264));
     switch (Roster.Mode) {
-    case 4:
-    case 5:
+    case kGameModeCircuitRace:
+    case kGameModeCircuitShowoff:
         Unknown320C.setup();
         break;
-    case 2:
+    case kGameModePracticeRace:
         setupRace();
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         func_00166450();
         break;
-    case 6:
+    case kGameModeLesson:
         setupPractice();
         break;
-    case 8:
+    case kGameModeDemo:
         setupRandomRoster();
         break;
-    case 9:
+    case kGameModeTest:
         setupComputers();
         break;
-    case 0:
+    case kGameModePracticeKnockdown:
         Roster.Count = 6;
         setupRace();
         break;
-    case 3:
+    case kGameModePracticeShowoff:
         setupVersus();
         break;
     default:
@@ -1817,7 +1817,7 @@ void cGameData::setupRace()
         while (place < Roster.Count && riders[place] != first) {
             place++;
         }
-        if (Roster.Course == 11 && (place == 2 || place == 3)) {
+        if (Roster.Course == kVenueAlaska && (place == 2 || place == 3)) {
             {
                 slot = slots[1];
                 rider = riders[1];

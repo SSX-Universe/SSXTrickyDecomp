@@ -31,7 +31,6 @@ realcore/file/ps2/cdvd CDVD_readstep
 main/loadscreens drawButtons__12cStartScreenii
 animation/boardermodel loadTextures__16cBoarderTexturesPv
 animation/boardermodel func_00204638__FP7tDmaTagf
-camera/bxcamera getSharedShot__9cBxCamera
 camera/bxcamera startScene__9cBxCameraP15tCamDirectorCue
 visualfx/ps2lensfx drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 visualfx/ps2lensfx drawSun__17cPS2LensFXObjNodeP8tLensSun
@@ -62,3 +61,16 @@ render/bxps2tex SelectDrawState__16cPS2DrawStateMani
 render/bxps2tex WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl
 object/lensfx placeSun__14cLensFXObjNode
 object/lensfx placeHalos__14cLensFXObjNode
+lib/path/pathfinder PATH_destroy
+snd/ps2/snddrv SNDPLATFORM_init__Fv
+snd/ps2/snddrv SNDDRV_queuetransfer
+snd/ps2/snddrv SNDPLATFORM_memalloc
+snd/ps2/dtsencoder DTSENC_window8
+snd/ps2/dtsencoder DTSENC_window4
+snd/ps2/dtsencoder DTSENC_bandpeaks
+snd/ps2/dtsencoder DTSENC_transform7
+snd/ps2/dtsencoder DTSENC_quantize10bit
+snd/ps2/dtsencoder DTSENC_transform2
+snd/ps2/smemcpy SNDI_memcpy
+snd/mix/sfft16 func_002E3A5C
+snd/mix/sfft16 func_002E3B2C

@@ -46,7 +46,7 @@ rom:0xAFA1C reloc:MIPS_LO16 symbol:gGameData
 rom:0xAFA34 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 rom:0xAFA44 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 rom:0xAFA5C reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
-// func_001B16F0__19cRaceResultsOverlay (ui/overlayman)
+// setupFreerideResults__19cRaceResultsOverlay (ui/overlayman)
 rom:0xB27A4 reloc:MIPS_HI16 symbol:gResultsRiders
 rom:0xB27A8 reloc:MIPS_HI16 symbol:gResultsColumnAlign
 // updateOverlay__19cRaceResultsOverlay (ui/overlayman)

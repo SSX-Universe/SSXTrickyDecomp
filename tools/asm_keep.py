@@ -191,6 +191,11 @@ def cut(path, unit, funcs):
                 if n != 1:
                     sys.exit(f"asm_keep: {func}: case label {label} not in the retail asm")
             pieces.append(piece)
+            # the alignment GCC wrote for the function belongs to it, not to the part before: the asm has its own
+            head = len(out)
+            while head and re.match(r"\s*\.(globl|weak|align)\s", out[head - 1]):
+                head -= 1
+            out[head:] = [l for l in out[head:] if section != ".text" or not re.match(r"\s*\.align\s", l)]
             out += data + [text_line()]
             section = ".text"
             i = end + 1

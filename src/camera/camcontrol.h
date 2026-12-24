@@ -45,6 +45,7 @@ void setReplayCamera(float a, float b, float c, float d, int rider, int update);
 // Descriptive name: turns, moves or zooms the replay camera by a command.
 void moveReplayCamera(int command, float scale);
 
+// Descriptive name: adds a player's camera to the ones that are updated.
 void addPlayerCamera(void* control, void* camera);
 
 void setReplayCameraMode(int value);

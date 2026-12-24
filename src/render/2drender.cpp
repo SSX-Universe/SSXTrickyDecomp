@@ -1,252 +1,110 @@
 #include "common.h"
 #include "bx/appman.h"
 #include "render/graphicsman.h"
-#include "render/unknown337fe8.h"
-#include "ui/overlayman_callees.h"
+#include "render/2drender.h"
 
-INCLUDE_ASM("render/2drender", __14cUnknown337FE8);
+// The vertices of a rectangle go to the graphics manager in strip order: top left, top right, bottom left, bottom right.
+
+// Descriptive name: fills a vertex with its place in the texture, its colour (0 to 1, in the vertex 0 to 128) and its place on
+// the screen.
+#define SET_VERTEX_RGBA(vertex, u, v, r, g, b, a, x, y) \
+    (vertex).U = (u); \
+    (vertex).V = (v); \
+    (vertex).Q = 1.0f; \
+    (vertex).R = static_cast<int>((r) * 128.0f); \
+    (vertex).G = static_cast<int>((g) * 128.0f); \
+    (vertex).B = static_cast<int>((b) * 128.0f); \
+    (vertex).A = static_cast<int>((a) * 128.0f); \
+    (vertex).Position = t4Vector((x), (y), Depth, 1.0f)
+
+// Descriptive name: the same with a tARGB.
+#define SET_VERTEX(vertex, u, v, colour, x, y) \
+    SET_VERTEX_RGBA(vertex, u, v, (colour).R, (colour).G, (colour).B, (colour).A, x, y)
+
+INCLUDE_ASM("render/2drender", __9c2DRender);
 #ifdef SKIP_ASM
-cUnknown337FE8::cUnknown337FE8()
+c2DRender::c2DRender()
 {
     Colour.A = 1.0f;
     Colour.R = 1.0f;
     Colour.G = 1.0f;
     Colour.B = 1.0f;
-    Unknown10 = 0.01f;
+    Depth = 0.01f;
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRect__14cUnknown337FE8ffff);
+INCLUDE_ASM("render/2drender", drawRect__9c2DRenderffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawRect(float x, float y, float w, float h)
+void c2DRender::drawRect(float x, float y, float w, float h)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
     tBxVertex verts[4];
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = 1.0f;
-    verts[1].V = 0.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = 0.0f;
-    verts[2].V = 1.0f;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(x, y2, z, 1.0f);
-    verts[3].U = 1.0f;
-    verts[3].V = 1.0f;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r * 128.0f);
-    verts[3].G = static_cast<int>(g * 128.0f);
-    verts[3].B = static_cast<int>(b * 128.0f);
-    verts[3].A = static_cast<int>(a * 128.0f);
-    verts[3].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, Colour, x, y);
+    SET_VERTEX(verts[1], 1.0f, 0.0f, Colour, x2, y);
+    SET_VERTEX(verts[2], 0.0f, 1.0f, Colour, x, y2);
+    SET_VERTEX(verts[3], 1.0f, 1.0f, Colour, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRect__14cUnknown337FE8ffffRC5tARGBT5T5T5);
+INCLUDE_ASM("render/2drender", drawRect__9c2DRenderffffRC5tARGBT5T5T5);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
-                                   const tARGB& bottomLeft, const tARGB& bottomRight)
+void c2DRender::drawRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
+                         const tARGB& bottomLeft, const tARGB& bottomRight)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float z = Unknown10;
-    float r0 = topLeft.R;
-    float g0 = topLeft.G;
-    float b0 = topLeft.B;
-    float r1 = topRight.R;
-    float g1 = topRight.G;
-    float b1 = topRight.B;
-    float r2 = bottomLeft.R;
-    float g2 = bottomLeft.G;
-    float b2 = bottomLeft.B;
-    float r3 = bottomRight.R;
-    float g3 = bottomRight.G;
-    float b3 = bottomRight.B;
-    float a0 = topLeft.A;
-    float a1 = topRight.A;
-    float a2 = bottomLeft.A;
-    float a3 = bottomRight.A;
     tBxVertex verts[4];
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r0 * 128.0f);
-    verts[0].G = static_cast<int>(g0 * 128.0f);
-    verts[0].B = static_cast<int>(b0 * 128.0f);
-    verts[0].A = static_cast<int>(a0 * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = 1.0f;
-    verts[1].V = 0.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r1 * 128.0f);
-    verts[1].G = static_cast<int>(g1 * 128.0f);
-    verts[1].B = static_cast<int>(b1 * 128.0f);
-    verts[1].A = static_cast<int>(a1 * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = 0.0f;
-    verts[2].V = 1.0f;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r2 * 128.0f);
-    verts[2].G = static_cast<int>(g2 * 128.0f);
-    verts[2].B = static_cast<int>(b2 * 128.0f);
-    verts[2].A = static_cast<int>(a2 * 128.0f);
-    verts[2].Position = t4Vector(x, y2, z, 1.0f);
-    verts[3].U = 1.0f;
-    verts[3].V = 1.0f;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r3 * 128.0f);
-    verts[3].G = static_cast<int>(g3 * 128.0f);
-    verts[3].B = static_cast<int>(b3 * 128.0f);
-    verts[3].A = static_cast<int>(a3 * 128.0f);
-    verts[3].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, topLeft, x, y);
+    SET_VERTEX(verts[1], 1.0f, 0.0f, topRight, x2, y);
+    SET_VERTEX(verts[2], 0.0f, 1.0f, bottomLeft, x, y2);
+    SET_VERTEX(verts[3], 1.0f, 1.0f, bottomRight, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawTexturedRect__14cUnknown337FE8ffffRC6tVec4FT5T5T5ffff);
+INCLUDE_ASM("render/2drender", drawTexturedRect__9c2DRenderffffRC6tVec4FT5T5T5ffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawTexturedRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
-                                   const tVec4F& bottomLeft, const tVec4F& bottomRight, float top, float left, float right, float bottom)
+void c2DRender::drawTexturedRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
+                                 const tVec4F& bottomLeft, const tVec4F& bottomRight,
+                                 float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float z = Unknown10;
-    float r0 = topLeft.Y;
-    float g0 = topLeft.Z;
-    float b0 = topLeft.W;
-    float a0 = topLeft.X;
-    float r1 = topRight.Y;
-    float g1 = topRight.Z;
-    float b1 = topRight.W;
-    float a1 = topRight.X;
-    float r2 = bottomLeft.Y;
-    float g2 = bottomLeft.Z;
-    float b2 = bottomLeft.W;
-    float a2 = bottomLeft.X;
-    float r3 = bottomRight.Y;
-    float g3 = bottomRight.Z;
-    float b3 = bottomRight.W;
-    float a3 = bottomRight.X;
     tBxVertex verts[4];
-    verts[0].U = left;
-    verts[0].V = top;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r0 * 128.0f);
-    verts[0].G = static_cast<int>(g0 * 128.0f);
-    verts[0].B = static_cast<int>(b0 * 128.0f);
-    verts[0].A = static_cast<int>(a0 * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = right;
-    verts[1].V = top;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r1 * 128.0f);
-    verts[1].G = static_cast<int>(g1 * 128.0f);
-    verts[1].B = static_cast<int>(b1 * 128.0f);
-    verts[1].A = static_cast<int>(a1 * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = left;
-    verts[2].V = bottom;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r2 * 128.0f);
-    verts[2].G = static_cast<int>(g2 * 128.0f);
-    verts[2].B = static_cast<int>(b2 * 128.0f);
-    verts[2].A = static_cast<int>(a2 * 128.0f);
-    verts[2].Position = t4Vector(x, y2, z, 1.0f);
-    verts[3].U = right;
-    verts[3].V = bottom;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r3 * 128.0f);
-    verts[3].G = static_cast<int>(g3 * 128.0f);
-    verts[3].B = static_cast<int>(b3 * 128.0f);
-    verts[3].A = static_cast<int>(a3 * 128.0f);
-    verts[3].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX_RGBA(verts[0], left, top, topLeft.Y, topLeft.Z, topLeft.W, topLeft.X, x, y);
+    SET_VERTEX_RGBA(verts[1], right, top, topRight.Y, topRight.Z, topRight.W, topRight.X, x2, y);
+    SET_VERTEX_RGBA(verts[2], left, bottom, bottomLeft.Y, bottomLeft.Z, bottomLeft.W, bottomLeft.X, x, y2);
+    SET_VERTEX_RGBA(verts[3], right, bottom, bottomRight.Y, bottomRight.Z, bottomRight.W, bottomRight.X, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawTexturedRect__14cUnknown337FE8ffffffff);
+INCLUDE_ASM("render/2drender", drawTexturedRect__9c2DRenderffffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawTexturedRect(float x, float y, float w, float h, float top, float left, float right, float bottom)
+void c2DRender::drawTexturedRect(float x, float y, float w, float h, float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
     tBxVertex verts[4];
-    verts[0].U = left;
-    verts[0].V = top;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = right;
-    verts[1].V = top;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = left;
-    verts[2].V = bottom;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(x, y2, z, 1.0f);
-    verts[3].U = right;
-    verts[3].V = bottom;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r * 128.0f);
-    verts[3].G = static_cast<int>(g * 128.0f);
-    verts[3].B = static_cast<int>(b * 128.0f);
-    verts[3].A = static_cast<int>(a * 128.0f);
-    verts[3].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX(verts[0], left, top, Colour, x, y);
+    SET_VERTEX(verts[1], right, top, Colour, x2, y);
+    SET_VERTEX(verts[2], left, bottom, Colour, x, y2);
+    SET_VERTEX(verts[3], right, bottom, Colour, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRotatedRect__14cUnknown337FE8fffff);
+INCLUDE_ASM("render/2drender", drawRotatedRect__9c2DRenderfffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawRotatedRect(float angle, float x, float y, float w, float h)
+void c2DRender::drawRotatedRect(float angle, float x, float y, float w, float h)
 {
     tBxVertex verts[4];
-    float radians = angle * 0.017453292f;
+    float radians = angle * 0.017453292f; // pi / 180
     float sine = fSin(radians);
     float cosine = fCos(radians);
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
+    // Turn each corner about the middle.
     float midX = x + w * 0.5f;
     float midY = y + h * 0.5f;
     x -= midX;
@@ -255,68 +113,36 @@ void cUnknown337FE8::drawRotatedRect(float angle, float x, float y, float w, flo
     float leftSin = x * sine;
     float drawX = midX + leftCos - y * sine;
     float drawY = midY + leftSin + y * cosine;
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, Colour, drawX, drawY);
     float x2 = x + w;
     float rightCos = x2 * cosine;
     float rightSin = x2 * sine;
     drawX = midX + rightCos - y * sine;
     drawY = midY + rightSin + y * cosine;
-    verts[1].U = 1.0f;
-    verts[1].V = 0.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[1], 1.0f, 0.0f, Colour, drawX, drawY);
     float y2 = y + h;
     float bottomSin = y2 * sine;
     float bottomCos = y2 * cosine;
     drawX = midX + leftCos - bottomSin;
     drawY = midY + leftSin + bottomCos;
-    verts[2].U = 0.0f;
-    verts[2].V = 1.0f;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[2], 0.0f, 1.0f, Colour, drawX, drawY);
     drawX = midX + rightCos - bottomSin;
     drawY = midY + rightSin + bottomCos;
-    verts[3].U = 1.0f;
-    verts[3].V = 1.0f;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r * 128.0f);
-    verts[3].G = static_cast<int>(g * 128.0f);
-    verts[3].B = static_cast<int>(b * 128.0f);
-    verts[3].A = static_cast<int>(a * 128.0f);
-    verts[3].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[3], 1.0f, 1.0f, Colour, drawX, drawY);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRotatedTexturedRect__14cUnknown337FE8fffffffff);
+INCLUDE_ASM("render/2drender", drawRotatedTexturedRect__9c2DRenderfffffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawRotatedTexturedRect(float angle, float x, float y, float w, float h, float top, float left, float right,
-                                   float bottom)
+void c2DRender::drawRotatedTexturedRect(float angle, float x, float y, float w, float h, float top, float left, float right,
+                                        float bottom)
 {
     tBxVertex verts[4];
-    float radians = angle * 0.017453292f;
+    float radians = angle * 0.017453292f; // pi / 180
     float sine = fSin(radians);
     float cosine = fCos(radians);
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
+    // Turn each corner about the middle.
     float midX = x + w * 0.5f;
     float midY = y + h * 0.5f;
     x -= midX;
@@ -325,324 +151,111 @@ void cUnknown337FE8::drawRotatedTexturedRect(float angle, float x, float y, floa
     float leftSin = x * sine;
     float drawX = midX + leftCos - y * sine;
     float drawY = midY + leftSin + y * cosine;
-    verts[0].U = left;
-    verts[0].V = top;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[0], left, top, Colour, drawX, drawY);
     float x2 = x + w;
     float rightCos = x2 * cosine;
     float rightSin = x2 * sine;
     drawX = midX + rightCos - y * sine;
     drawY = midY + rightSin + y * cosine;
-    verts[1].U = right;
-    verts[1].V = top;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[1], right, top, Colour, drawX, drawY);
     float y2 = y + h;
     float bottomSin = y2 * sine;
     float bottomCos = y2 * cosine;
     drawX = midX + leftCos - bottomSin;
     drawY = midY + leftSin + bottomCos;
-    verts[2].U = left;
-    verts[2].V = bottom;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[2], left, bottom, Colour, drawX, drawY);
     drawX = midX + rightCos - bottomSin;
     drawY = midY + rightSin + bottomCos;
-    verts[3].U = right;
-    verts[3].V = bottom;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r * 128.0f);
-    verts[3].G = static_cast<int>(g * 128.0f);
-    verts[3].B = static_cast<int>(b * 128.0f);
-    verts[3].A = static_cast<int>(a * 128.0f);
-    verts[3].Position = t4Vector(drawX, drawY, z, 1.0f);
+    SET_VERTEX(verts[3], right, bottom, Colour, drawX, drawY);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", func_0019BDF8__14cUnknown337FE8ffffffff);
+INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderffffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019BDF8(float x, float y, float w, float h, float top, float left, float right, float bottom)
+void c2DRender::drawRotRect(float x, float y, float w, float h, float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
     tBxVertex verts[4];
-    verts[0].U = right;
-    verts[0].V = top;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = right;
-    verts[1].V = bottom;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = left;
-    verts[2].V = top;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(x, y2, z, 1.0f);
-    verts[3].U = left;
-    verts[3].V = bottom;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r * 128.0f);
-    verts[3].G = static_cast<int>(g * 128.0f);
-    verts[3].B = static_cast<int>(b * 128.0f);
-    verts[3].A = static_cast<int>(a * 128.0f);
-    verts[3].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX(verts[0], right, top, Colour, x, y);
+    SET_VERTEX(verts[1], right, bottom, Colour, x2, y);
+    SET_VERTEX(verts[2], left, top, Colour, x, y2);
+    SET_VERTEX(verts[3], left, bottom, Colour, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", func_0019BF90__14cUnknown337FE8ffffRC6tVec4FT5T5T5ffff);
+INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderffffRC6tVec4FT5T5T5ffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019BF90(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
-                                   const tVec4F& bottomLeft, const tVec4F& bottomRight, float top, float left, float right, float bottom)
+void c2DRender::drawRotRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
+                            const tVec4F& bottomLeft, const tVec4F& bottomRight,
+                            float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float z = Unknown10;
-    float r1 = topRight.Y;
-    float g1 = topRight.Z;
-    float b1 = topRight.W;
-    float a1 = topRight.X;
-    float r3 = bottomRight.Y;
-    float g3 = bottomRight.Z;
-    float b3 = bottomRight.W;
-    float a3 = bottomRight.X;
-    float r0 = topLeft.Y;
-    float g0 = topLeft.Z;
-    float b0 = topLeft.W;
-    float a0 = topLeft.X;
-    float r2 = bottomLeft.Y;
-    float g2 = bottomLeft.Z;
-    float b2 = bottomLeft.W;
-    float a2 = bottomLeft.X;
     tBxVertex verts[4];
-    verts[0].U = right;
-    verts[0].V = top;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r1 * 128.0f);
-    verts[0].G = static_cast<int>(g1 * 128.0f);
-    verts[0].B = static_cast<int>(b1 * 128.0f);
-    verts[0].A = static_cast<int>(a1 * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = right;
-    verts[1].V = bottom;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r3 * 128.0f);
-    verts[1].G = static_cast<int>(g3 * 128.0f);
-    verts[1].B = static_cast<int>(b3 * 128.0f);
-    verts[1].A = static_cast<int>(a3 * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = left;
-    verts[2].V = top;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r0 * 128.0f);
-    verts[2].G = static_cast<int>(g0 * 128.0f);
-    verts[2].B = static_cast<int>(b0 * 128.0f);
-    verts[2].A = static_cast<int>(a0 * 128.0f);
-    verts[2].Position = t4Vector(x, y2, z, 1.0f);
-    verts[3].U = left;
-    verts[3].V = bottom;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r2 * 128.0f);
-    verts[3].G = static_cast<int>(g2 * 128.0f);
-    verts[3].B = static_cast<int>(b2 * 128.0f);
-    verts[3].A = static_cast<int>(a2 * 128.0f);
-    verts[3].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX_RGBA(verts[0], right, top, topRight.Y, topRight.Z, topRight.W, topRight.X, x, y);
+    SET_VERTEX_RGBA(verts[1], right, bottom, bottomRight.Y, bottomRight.Z, bottomRight.W, bottomRight.X, x2, y);
+    SET_VERTEX_RGBA(verts[2], left, top, topLeft.Y, topLeft.Z, topLeft.W, topLeft.X, x, y2);
+    SET_VERTEX_RGBA(verts[3], left, bottom, bottomLeft.Y, bottomLeft.Z, bottomLeft.W, bottomLeft.X, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawLine__14cUnknown337FE8ffff);
+INCLUDE_ASM("render/2drender", drawLine__9c2DRenderffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawLine(float x1, float y1, float x2, float y2)
+void c2DRender::drawLine(float x1, float y1, float x2, float y2)
 {
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
     tBxVertex verts[2];
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(x1, y1, z, 1.0f);
-    verts[1].U = 1.0f;
-    verts[1].V = 1.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, Colour, x1, y1);
+    SET_VERTEX(verts[1], 1.0f, 1.0f, Colour, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->RenderLineStrip(2, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawLine__14cUnknown337FE8ffffRC5tARGBT5);
+INCLUDE_ASM("render/2drender", drawLine__9c2DRenderffffRC5tARGBT5);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end)
+void c2DRender::drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end)
 {
-    float z = Unknown10;
-    float r0 = start.R;
-    float g0 = start.G;
-    float b0 = start.B;
-    float a0 = start.A;
-    float r1 = end.R;
-    float g1 = end.G;
-    float b1 = end.B;
-    float a1 = end.A;
     tBxVertex verts[2];
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r0 * 128.0f);
-    verts[0].G = static_cast<int>(g0 * 128.0f);
-    verts[0].B = static_cast<int>(b0 * 128.0f);
-    verts[0].A = static_cast<int>(a0 * 128.0f);
-    verts[0].Position = t4Vector(x1, y1, z, 1.0f);
-    verts[1].U = 1.0f;
-    verts[1].V = 1.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r1 * 128.0f);
-    verts[1].G = static_cast<int>(g1 * 128.0f);
-    verts[1].B = static_cast<int>(b1 * 128.0f);
-    verts[1].A = static_cast<int>(a1 * 128.0f);
-    verts[1].Position = t4Vector(x2, y2, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, start, x1, y1);
+    SET_VERTEX(verts[1], 1.0f, 1.0f, end, x2, y2);
     cAppMan::TheAppMan->GraphicsMan->RenderLineStrip(2, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRectOutline__14cUnknown337FE8ffff);
+INCLUDE_ASM("render/2drender", drawRectOutline__9c2DRenderffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawRectOutline(float x, float y, float w, float h)
+void c2DRender::drawRectOutline(float x, float y, float w, float h)
 {
     float x2 = x + w;
     float y2 = y + h;
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
     tBxVertex verts[5];
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(x, y, z, 1.0f);
-    verts[1].U = 1.0f;
-    verts[1].V = 0.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(x2, y, z, 1.0f);
-    verts[2].U = 1.0f;
-    verts[2].V = 1.0f;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(x2, y2, z, 1.0f);
-    verts[3].U = 0.0f;
-    verts[3].V = 1.0f;
-    verts[3].Unknown08 = 1.0f;
-    verts[3].R = static_cast<int>(r * 128.0f);
-    verts[3].G = static_cast<int>(g * 128.0f);
-    verts[3].B = static_cast<int>(b * 128.0f);
-    verts[3].A = static_cast<int>(a * 128.0f);
-    verts[3].Position = t4Vector(x, y2, z, 1.0f);
-    verts[4].U = 0.0f;
-    verts[4].V = 0.0f;
-    verts[4].Unknown08 = 1.0f;
-    verts[4].R = static_cast<int>(r * 128.0f);
-    verts[4].G = static_cast<int>(g * 128.0f);
-    verts[4].B = static_cast<int>(b * 128.0f);
-    verts[4].A = static_cast<int>(a * 128.0f);
-    verts[4].Position = t4Vector(x, y, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, Colour, x, y);
+    SET_VERTEX(verts[1], 1.0f, 0.0f, Colour, x2, y);
+    SET_VERTEX(verts[2], 1.0f, 1.0f, Colour, x2, y2);
+    SET_VERTEX(verts[3], 0.0f, 1.0f, Colour, x, y2);
+    SET_VERTEX(verts[4], 0.0f, 0.0f, Colour, x, y);
     cAppMan::TheAppMan->GraphicsMan->RenderLineStrip(5, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawTriangle__14cUnknown337FE8ffffff);
+INCLUDE_ASM("render/2drender", drawTriangle__9c2DRenderffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3)
+void c2DRender::drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3)
 {
-    float r = Colour.R;
-    float g = Colour.G;
-    float b = Colour.B;
-    float a = Colour.A;
-    float z = Unknown10;
     tBxVertex verts[3];
-    verts[0].U = 0.0f;
-    verts[0].V = 0.0f;
-    verts[0].Unknown08 = 1.0f;
-    verts[0].R = static_cast<int>(r * 128.0f);
-    verts[0].G = static_cast<int>(g * 128.0f);
-    verts[0].B = static_cast<int>(b * 128.0f);
-    verts[0].A = static_cast<int>(a * 128.0f);
-    verts[0].Position = t4Vector(x1, y1, z, 1.0f);
-    verts[1].U = 1.0f;
-    verts[1].V = 0.0f;
-    verts[1].Unknown08 = 1.0f;
-    verts[1].R = static_cast<int>(r * 128.0f);
-    verts[1].G = static_cast<int>(g * 128.0f);
-    verts[1].B = static_cast<int>(b * 128.0f);
-    verts[1].A = static_cast<int>(a * 128.0f);
-    verts[1].Position = t4Vector(x2, y2, z, 1.0f);
-    verts[2].U = 1.0f;
-    verts[2].V = 1.0f;
-    verts[2].Unknown08 = 1.0f;
-    verts[2].R = static_cast<int>(r * 128.0f);
-    verts[2].G = static_cast<int>(g * 128.0f);
-    verts[2].B = static_cast<int>(b * 128.0f);
-    verts[2].A = static_cast<int>(a * 128.0f);
-    verts[2].Position = t4Vector(x3, y3, z, 1.0f);
+    SET_VERTEX(verts[0], 0.0f, 0.0f, Colour, x1, y1);
+    SET_VERTEX(verts[1], 1.0f, 0.0f, Colour, x2, y2);
+    SET_VERTEX(verts[2], 1.0f, 1.0f, Colour, x3, y3);
     cAppMan::TheAppMan->GraphicsMan->DrawMenuStrip(3, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", _GLOBAL_$I$__14cUnknown337FE8);
+INCLUDE_ASM("render/2drender", _GLOBAL_$I$__9c2DRender);
 #ifdef SKIP_ASM
-cUnknown337FE8 gShapeRenderer;
+c2DRender gShapeRenderer;
 int gTextCursorVisible;
 #endif
 

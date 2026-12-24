@@ -167,7 +167,7 @@ void cAirMotion::resolve()
                 func_00122D88(2.0f);
                 scheduleGoodReaction(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
-                    func_00233448(gpBXAudio, this);
+                    SayUberTrick(gpBXAudio, this);
                 }
                 Unknown28 = (Unknown28 + 1) % 4;
             } else if (points > levels[Entry->Rank]) {
@@ -211,7 +211,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
         rider->Brake.clear();
         rider->Lean.clear();
         rider->AnimLean.clear();
-        rider->RiderAnim.play(0x1FF, 0, 5);
+        rider->RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
         setControlState(CS_LandNormal);
     } else if (BoardKind == 2) {
         if (backwards) {
@@ -224,39 +224,39 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
             SlipDir = -SlipDir;
             DigDir = -DigDir;
             if (IsRidingFakie != Entry->IsGoofy) {
-                RiderAnim.play(0x240, 0, 5);
+                RiderAnim.play(kAID_L_FAKIE, 0, 5);
             } else {
-                RiderAnim.play(0x1FF, 0, 5);
+                RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
             }
             setControlState(CS_LandHard);
         } else if (IsRidingFakie != Entry->IsGoofy) {
-            RiderAnim.play(0x240, 0, 5);
+            RiderAnim.play(kAID_L_FAKIE, 0, 5);
             setControlState(CS_LandHard);
         } else if (hard) {
-            RiderAnim.play(0x23E, 0, 5);
+            RiderAnim.play(kAID_L_ATOMIC, 0, 5);
             setControlState(CS_LandHard);
         } else if (leaning) {
-            RiderAnim.play(0x242, 0, 5);
+            RiderAnim.play(kAID_L_TAIL, 0, 5);
             setControlState(CS_LandHard);
         } else {
-            RiderAnim.play(0x1FF, 0, 5);
+            RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
             setControlState(CS_LandNormal);
         }
     } else if (leaning || hard) {
         if (backwards) {
             if (leaning) {
-                RiderAnim.play(0x243, 0, 5);
+                RiderAnim.play(kAID_L_TAILBWD, 0, 5);
             } else {
-                RiderAnim.play(0x23F, 0, 5);
+                RiderAnim.play(kAID_L_ATOMICBWD, 0, 5);
             }
         } else if (leaning) {
-            RiderAnim.play(0x242, 0, 5);
+            RiderAnim.play(kAID_L_TAIL, 0, 5);
         } else {
-            RiderAnim.play(0x23E, 0, 5);
+            RiderAnim.play(kAID_L_ATOMIC, 0, 5);
         }
         setControlState(CS_LandHard);
     } else {
-        RiderAnim.play(0x1FF, 0, 5);
+        RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
         setControlState(CS_LandNormal);
     }
 }

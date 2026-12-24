@@ -1424,6 +1424,8 @@ render/valuetimeline =__ti11cLoadModule 0x003BBB60
 render/vu0patch =__ti10cErrorMenu 0x0040AC88
 render/vu0patch =__ti14cCourseResolve 0x0040ADA8
 render/vu0patch =__ti18SphereTreeBufCache 0x003BBB48
+snd/ps2/dtsencoder .bss 0x00403B00
+snd/ps2/snddrv .bss 0x00403B10
 sound/asyncsys =__ti13cSoundManager 0x003BBB50
 sound/asyncsys =__ti9cAsyncSys 0x0040BB58
 sound/bankmanager =__ti12cBankManager 0x0040BB68
