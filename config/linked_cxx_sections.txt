@@ -201,10 +201,6 @@ _Unknown/tu_002010C8 =__ti8cBdrLoad 0x003BBB68
 _Unknown/tu_00203E98 .bss 0x003D2958
 _Unknown/tu_00203E98 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_00203E98 =__ti11cLoadModule 0x003BBB60
-_Unknown/tu_0026CF60 .bss 0x003D2F38
-_Unknown/tu_0026CF60 =__ti11cGameModule 0x003BBB58
-_Unknown/tu_0026CF60 =__ti11cLoadModule 0x003BBB60
-_Unknown/tu_0026CF60 =__ti13cSoundManager 0x003BBB50
 ai/aggressionmanager .bss 0x003CBFC8
 ai/boarderanim .bss 0x003BF150
 ai/boarderanim =__ti10cErrorMenu 0x0040AC88
@@ -439,6 +435,10 @@ fe/fe3ddialog =__ti21cListFE3DRenderTextOp 0x0040B538
 fe/fe3ddialog =__ti23cListFE3DSkipActivityOp 0x0040B508
 fe/fe3ddialog =__ti24cListFE3DResetActivityOp 0x0040B478
 fe/fe3ddialog =__ti25cListFE3DUpdateActivityOp 0x0040B4D8
+fe/fe3dinput .bss 0x003D2F38
+fe/fe3dinput =__ti11cGameModule 0x003BBB58
+fe/fe3dinput =__ti11cLoadModule 0x003BBB60
+fe/fe3dinput =__ti13cSoundManager 0x003BBB50
 fe/fe3dsound .bss 0x003D2FF8
 fe/fe3dsound =__ti10cFE3DSound 0x0040BE38
 fe/fe3dsound =__ti11cGameModule 0x003BBB58

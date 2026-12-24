@@ -310,8 +310,7 @@ segments:
       - [0x166ed8, cpp, fe/fe3dcharacter]  # descriptive
       - [0x168f58, cpp, fe/fe3ddialog]  # descriptive
       - [0x16aa70, cpp, fe/fe3danim]  # descriptive
-      - [0x16ddc8, cpp, _Unknown/tu_0026CDC8]
-      - [0x16df60, cpp, _Unknown/tu_0026CF60]
+      - [0x16ddc8, cpp, fe/fe3dinput]  # descriptive
       - [0x16e3b8, cpp, fe/fe3dmenu]  # descriptive
       - [0x170e50, cpp, fe/fe3dscenelist]  # descriptive
       - [0x1712e0, cpp, fe/fe3dsound]  # descriptive
@@ -615,7 +614,7 @@ segments:
       - [0x247488, .data, world/coursedata]
       - [0x248080, .data, fe/fe3dscene]
       - [0x248208, .data, fe/fe3danim]
-      - [0x248e10, .data, _Unknown/tu_0026CF60]
+      - [0x248e10, .data, fe/fe3dinput]
       - [0x248f20, .data, fe/fe3dstate]
       - [0x249020, .data, fe/fe3dstates_character]
       - [0x249028, .data, fe/fe3dstatemcoverlay]
@@ -842,7 +841,7 @@ segments:
       - [0x2aa9d8, .rodata, fe/fe3dcharacter]
       - [0x2aad00, .rodata, fe/fe3ddialog]
       - [0x2ab900, .rodata, fe/fe3danim]
-      - [0x2ad528, .rodata, _Unknown/tu_0026CF60]
+      - [0x2ad528, .rodata, fe/fe3dinput]
       - [0x2add08, .rodata, fe/fe3dmenu]
       - [0x2ae778, .rodata, fe/fe3dscenelist]
       - [0x2ae900, .rodata, fe/fe3dsound]

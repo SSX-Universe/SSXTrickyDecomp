@@ -237,7 +237,7 @@ The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x
   They are plain `rodata` rows.
 - 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `camera/camdata` reads it, whose own `.data` is at
   0x335718, and five units can own it by its place (camera/camcontrol to `_Unknown/tu_001791B8`).
-Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8 (part of `fe/fe3dinput` since),
 tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It

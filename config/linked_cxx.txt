@@ -214,7 +214,7 @@ realcore/file/ps2/filesys
 mem/memclass
 realcore/system/ps2/threads
 _Unknown/tu_001731F8
-_Unknown/tu_0026CF60
+fe/fe3dinput
 object/keyframeanim
 intersect/aifwddiff
 object/objnodes

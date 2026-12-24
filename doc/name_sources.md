@@ -555,6 +555,7 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | `_Unknown/tu_002F67B0`, asm 0x2F6EB0-0x2F81E0, `_Unknown/tu_002F81E0`, asm 0x2F8BC8-0x2F8D68 | `libgcc/exception` (0x2F67B0), `fp-bit` (0x2F6F08), `frame` (0x2F7AE8), `new` (0x2F8B18), `opnew` (0x2F8BC8), `opvnew` (0x2F8CF0) | one frame table for each C++ file: 0x35D9A8, 0x35DD40, 0x35DDE0, 0x35DE34. `fp-bit` has the functions of `dp-bit` in the same order; `frame` is one .bss object (0x406BD0) used across the old border. The border between those two rests on `fp-bit` ending like `dp-bit` |
 | `_Unknown/tu_002F8D68` | `libgcc/tinfo` | frame table 0x35DE7C |
 | asm 0x2F9438-0x2F9AF0, `_Unknown/tu_002F9AF0` | `libgcc/tinfo2` | frame table 0x35E288 lists 0x2F9438-0x2FA1B4, across the old border |
+| `_Unknown/tu_0026CDC8` + `_Unknown/tu_0026CF60` | `fe/fe3dinput` | the first part reads `TheAppMan`, so alone it writes a list of type names with every order of its headers (at least `7cAppMan` to `13cExecutionMan`, 64 bytes). Retail has none for it: 0x3AA900-0x3AC528 holds one list without a repeat, `fe/fe3danim`'s own, and 0x3AC528 is the second part's first string. Joined, the .rodata is retail's 0x3AC528-0x3ACD04, and `readPad` in the second part is the only caller of `CheatMatchHelper` in the first |
 
 Second sign for the start of `gamesock/checksum` (0x2B7180), beside the copies that close `gamesock/commdriver`: nothing in commdriver
 calls `computeChecksum` or reads its table; its only callers are in `gamesock/deci2packetlink`, a file further on.
@@ -666,3 +667,5 @@ with the same class and functions), "descriptive" is ours.
 | `tu_002F81E0` | `src/libgcc/frame` | descriptive | the lookup of exception-frame tables, from 0x2F7AE8; the end is libgcc/new |
 | `tu_002F8D68` | `src/libgcc/tinfo` | descriptive | type info of classes |
 | `tu_002F9AF0` | `src/libgcc/tinfo2` | descriptive | type info of the built-in and pointer types, from 0x2F9438 |
+| `tu_0026CDC8` | `src/fe/fe3dinput` | descriptive | the front end's keys and pads; SSX 3 has fe/feinput; joined |
+| `tu_0026CF60` | `src/fe/fe3dinput` | descriptive | the front end's keys and pads; SSX 3 has fe/feinput; joined |

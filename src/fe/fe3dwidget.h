@@ -2,7 +2,7 @@
 #define FE_FE3DWIDGET_H
 
 #include "ui/uidef.h"
-#include "_Unknown/tu_0026D1C0.h"
+#include "fe/fe3dinput.h"
 
 // cFE3DWidget. Descriptive file name.
 

@@ -13,7 +13,7 @@
 #include "fe/fe3dlistwidgets.h"
 #endif
 #include "fe/fe3dstate.h"
-#include "_Unknown/tu_0026CDC8.h"
+#include "fe/fe3dinput.h"
 #include "bx/appman.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"

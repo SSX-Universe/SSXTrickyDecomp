@@ -6,7 +6,7 @@
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"
 #include "fe/fe3ddialog.h"
-#include "_Unknown/tu_0026CDC8.h"
+#include "fe/fe3dinput.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
 #include "replay/replay.h"

@@ -1,5 +1,5 @@
-#ifndef TU_0026D1C0_H
-#define TU_0026D1C0_H
+#ifndef FE_FE3DINPUT_H
+#define FE_FE3DINPUT_H
 
 // A record that cFE3D allocates two of (its 0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
 // (-1 when unset) and an int at 0x3C that the screens fill in.
@@ -40,4 +40,26 @@ extern tFE3DUnknown74 gKeyMessage;
 int isPadConnected(tFE3DUnknown74* record);
 int CheatMatchHelper(const int* buttons, const int* code);
 
-#endif /* TU_0026D1C0_H */
+// Tests of a message's type (word 0).
+// Descriptive name: Whether the key is Enter (0x0D).
+int isEnterKey(const int* message);
+// Descriptive name: Whether the key is Escape (0x1B).
+int isEscapeKey(const int* message);
+// Descriptive name: Whether the pad's key selects (0x64 or Enter).
+int isSelectKey(const tFE3DUnknown74* message);
+// Descriptive name: Whether the pad's key goes back (0x62 or Escape).
+int isBackKey(const tFE3DUnknown74* message);
+// Descriptive name: Whether the pad's key is 0x61, which opens the options.
+int isKeyA(const tFE3DUnknown74* message);
+// Descriptive name: Whether the key is 0x63.
+int isKeyC(const int* message);
+// Descriptive name: Whether the key is up (0x4800).
+int isUpKey(const int* message);
+// Descriptive name: Whether the key is down (0x5000).
+int isDownKey(const int* message);
+// Descriptive name: Whether the key is left (0x4B00).
+int isLeftKey(const int* message);
+// Descriptive name: Whether the key is right (0x4D00).
+int isRightKey(const int* message);
+
+#endif /* FE_FE3DINPUT_H */
