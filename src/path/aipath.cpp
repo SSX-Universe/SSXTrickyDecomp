@@ -4,12 +4,18 @@
 #include "common.h"
 #include "path/pathsys.h"
 
+// Descriptive names: the extra blocks that a rider's path has in the path data.
+enum tAIPathBlock {
+    kAIPathBlock_Attributes = 100,
+    kAIPathBlock_IsResetPath = 101,
+};
+
 INCLUDE_ASM("path/aipath", populateDataWithDefaults__7cAIPath);
 #ifdef SKIP_ASM
 void cAIPath::populateDataWithDefaults()
 {
     PathAttributes = 0x32;
-    IsResetPath = 1;
+    IsResetPath = true;
 }
 #endif
 
@@ -17,11 +23,11 @@ INCLUDE_ASM("path/aipath", populateData__7cAIPathPcii);
 #ifdef SKIP_ASM
 void cAIPath::populateData(char* p, int id, int size)
 {
-    if (id == 100) {
+    if (id == kAIPathBlock_Attributes) {
         pathREAD_tInt32(&PathAttributes, p);
         return;
     }
-    if (id == 101) {
+    if (id == kAIPathBlock_IsResetPath) {
         pathREAD_tInt32(&IsResetPath, p);
     }
 }
@@ -58,8 +64,6 @@ t4Vector cAIPath::getResetPos(float& dist) const
 
 INCLUDE_ASM("path/aipath", isResetPermitted__FP7cAIPathf);
 #ifdef SKIP_ASM
-// False when an event of type 0x1D covers the distance, so a rider can't be reset there (SSX 3's
-// cAIPath::isResetPermitted).
 bool isResetPermitted(cAIPath* path, float dist)
 {
     for (int i = 0; i < path->NumEvents; i++) {
@@ -76,13 +80,10 @@ bool isResetPermitted(cAIPath* path, float dist)
 
 INCLUDE_ASM("path/aipath", _GLOBAL_$I$populateDataWithDefaults__7cAIPath);
 #ifdef SKIP_ASM
-// Descriptive name: a colour the file makes, unused here.
+// Descriptive names: colours that the file makes and doesn't use.
 static const t3Vector AIPathMagenta = t3Vector(1.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector AIPathPurple = t3Vector(0.5f, 0.0f, 0.5f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector AIPathBlue = t3Vector(0.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector AIPathDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
