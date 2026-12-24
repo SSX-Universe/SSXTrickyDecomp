@@ -403,6 +403,13 @@ fe/fe3dsound =__ti11cGameModule 0x003BBB58
 fe/fe3dsound =__ti11cLoadModule 0x003BBB60
 fe/fe3dsound =__ti13cSoundManager 0x003BBB50
 fe/fe3dsound =__ti14cFE3DSoundBase 0x003BBC18
+fe/fe3dstate .bss 0x003D3048
+fe/fe3dstate =__ti10cFE3DState 0x0040BE48
+fe/fe3dstate =__ti11cGameModule 0x003BBB58
+fe/fe3dstate =__ti11cLoadModule 0x003BBB60
+fe/fe3dstate =__ti13cFE3DTextIcon 0x0040B868
+fe/fe3dstate =__ti13cSoundManager 0x003BBB50
+fe/fe3dstate =__ti15cFE3DWTextEntry 0x0040B8C8
 fe/fe3dstatemcoverlay .bss 0x003D3508
 fe/fe3dstatemcoverlay =__ti11cGameModule 0x003BBB58
 fe/fe3dstatemcoverlay =__ti11cLoadModule 0x003BBB60
@@ -435,6 +442,9 @@ fe/fe3dwlist =__ti10cFE3DWList 0x0040C068
 fe/fe3dwlist =__ti11cGameModule 0x003BBB58
 fe/fe3dwlist =__ti11cLoadModule 0x003BBB60
 fe/fe3dwlist =__ti13cSoundManager 0x003BBB50
+gamesock/commdriver =__ti11CCommDriver 0x003BBC80
+gamesock/deci2copydatacommdriver .bss 0x003D37C0
+gamesock/deci2copydatacommdriver =__ti24CDeci2CopydataCommDriver 0x0040C078
 gamesock/string_ =__ti11C8bitBuffer 0x003BBC88
 input/padcache =__ti10cPS2Device 0x0040B468
 input/padcache =__ti10cPadDevice 0x003BBBC8
@@ -463,6 +473,9 @@ intersect/rider_init =__ti27cGateAnticipateControlState 0x0040AB68
 intersect/riderspheretree =__ti11cGameModule 0x003BBB58
 intersect/riderspheretree =__ti11cLoadModule 0x003BBB60
 intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
+intersect/worldline .bss 0x003D2D10
+intersect/worldline =__ti10cWorldLine 0x0040BD38
+intersect/worldsphere =__ti12cWorldSphere 0x0040BD48
 intersect/worldsphtree =__ti13cWorldSphTree 0x0040BD58
 main/loadmodules .bss 0x003D2C88
 main/loadmodules =__ti10cFirstLoad 0x0040BCD8
@@ -698,6 +711,10 @@ util/menu =__ti17cRGBTitleMenuItem 0x0040B708
 util/menu =__ti19cExpandMenuItemMenu 0x0040B6B8
 util/menu =__ti5cMenu 0x003BBBF8
 util/menu =__ti9cMenuItem 0x003BBC00
+video/ps2videoplayer =__ti11cGameModule 0x003BBB58
+video/ps2videoplayer =__ti11cLoadModule 0x003BBB60
+video/ps2videoplayer =__ti12cVideoPlayer 0x003BBBF0
+video/ps2videoplayer =__ti15cPS2VideoPlayer 0x0040C088
 video/videostreamman =__ti11cGameModule 0x003BBB58
 video/videostreamman =__ti11cLoadModule 0x003BBB60
 video/videostreamman =__ti15cVideoStreamMan 0x0040BB18

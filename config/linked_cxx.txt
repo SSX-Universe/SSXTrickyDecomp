@@ -273,3 +273,11 @@ gamesock/string_
 snd/cmn/smemman
 util/huffread
 fe/fe3dstatemcoverlay
+fe/fe3dstate
+util/bxmemcard
+intersect/worldline
+intersect/worldsphere
+gamesock/commdriver
+gamesock/deci2copydatacommdriver
+gamesock/deci2packetlink
+video/ps2videoplayer
