@@ -5,7 +5,7 @@
 
 // EA Canada's Huffman codec, the decoder half (hufread.c, codex 1.03 by Frank Barchard). A later version is in the
 // C&C Generals source release (Compression/EAC/huffdecode.cpp, huffabout.cpp).
-// Repeated stores and assignments are EA's own: SSX 3's copy of the file has them too.
+// Repeated stores and assignments are EA's own.
 
 // The codex information block (the older, version 100 layout: 0x84 bytes).
 struct CODEXABOUT {
@@ -117,7 +117,6 @@ struct CODEXABOUT {
 
 INCLUDE_ASM("util/huffread", HUFF_decompress__FPUcT0);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 {
     unsigned int type;
@@ -495,7 +494,6 @@ unsigned int ggetm(const void* src, int bytes)
 
 INCLUDE_ASM("util/huffread", HUFF_is);
 #ifdef SKIP_ASM
-// 100 for a Huffman header (30fb..35fb), else 0.
 int HUFF_is(const void* compresseddata)
 {
     int ok = 0;
@@ -525,7 +523,6 @@ int HUFF_size(const void* compresseddata)
 
 INCLUDE_ASM("util/huffread", HUFF_decode);
 #ifdef SKIP_ASM
-// SSX 3's HUFF_decode: decompresses src into dst and returns the decompressed size.
 int HUFF_decode(const void* src, int unused, void* dst)
 {
     return HUFF_decompress(static_cast<unsigned char*>(const_cast<void*>(src)), static_cast<unsigned char*>(dst));
