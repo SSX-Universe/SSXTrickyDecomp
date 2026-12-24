@@ -48,7 +48,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__25cFE3DStateCharacterSel
 cFE3DState* cFE3DStateCharacterSelect::createNextState()
 {
     cFE3DState* next;
-    if (cAppMan::TheAppMan->FE3D->UnknownF0 == 2) {
+    if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit) {
         next = new ("f3stcharmod", 0) cFE3DStateUserName;
         static_cast<cFE3DStateUserName*>(next)->Unknown6C = 1;
     } else {
@@ -486,9 +486,9 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
     int id = Menu->Selected->ID;
     if (id == 0) {
         if (UserNum + 1 == scene->NumPlayers) {
-            if (scene->UnknownF0 == 4) {
+            if (scene->UnknownF0 == kFEMode_FreeRide) {
                 next = new ("f3stvenuesel", 0) cFE3DStateVenueSel;
-            } else if (scene->UnknownF0 == 3) {
+            } else if (scene->UnknownF0 == kFEMode_TrickTutorial) {
                 scene->Sound->stopSpeech();
                 cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
                 scene->startRace();
@@ -580,7 +580,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterModifyP
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
 {
-    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->UnknownF0 == 3
+    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_TrickTutorial
         && static_cast<cFE3DStateTrickBook*>(other)->UnknownF4 == 0) {
         cAppMan::TheAppMan->FE3D->startRace();
         return;
@@ -612,7 +612,7 @@ void cFE3DStateCharacterModify::onClosedForward()
     if (Menu->Selected->ID == 0) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (UserNum + 1 == scene->NumPlayers) {
-            if (scene->UnknownF0 != 3) {
+            if (scene->UnknownF0 != kFEMode_TrickTutorial) {
                 scene->Sound->enableScriptEvents(0);
                 cAppMan::TheAppMan->FE3D->Unknown70.func_00262B78();
             }
@@ -1385,7 +1385,7 @@ void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
     }
     gGameData.Roster.Mode = kGameModeLesson;
     cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
-    cAppMan::TheAppMan->FE3D->UnknownF0 = 3;
+    cAppMan::TheAppMan->FE3D->UnknownF0 = kFEMode_TrickTutorial;
     startClosingBack();
     skipTransition();
 }

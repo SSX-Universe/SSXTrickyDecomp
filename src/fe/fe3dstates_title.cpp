@@ -1502,16 +1502,16 @@ void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
         switch (gGameData.Roster.Mode) {
         case kGameModePracticeFreeride:
         case kGameModeLesson:
-            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(0);
+            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(kModeSelect_Practice);
             break;
         case kGameModePracticeRace:
         case kGameModePracticeShowoff:
         case kGameModePracticeTimedRace:
-            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(1);
+            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(kModeSelect_SingleEvent);
             break;
         case kGameModeCircuitRace:
         case kGameModeCircuitShowoff:
-            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(2);
+            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(kModeSelect_WorldCircuit);
             break;
         }
         finishClosing();
@@ -1557,25 +1557,25 @@ void cFE3DStateModeSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (previous) {
         cFE3DCameraCombined* camera = scene->Camera;
         switch (next->ID) {
-        case 2:
-            scene->UnknownF0 = 2;
-            camera->goToPlace(3);
+        case kModeSelect_WorldCircuit:
+            scene->UnknownF0 = kFEMode_WorldCircuit;
+            camera->goToPlace(kFECamPlace_WorldCircuit);
             showWorldCircuitMode(&scene->Unknown70);
             break;
-        case 1:
-            scene->UnknownF0 = 0;
-            camera->goToPlace(5);
+        case kModeSelect_SingleEvent:
+            scene->UnknownF0 = kFEMode_SingleEvent;
+            camera->goToPlace(kFECamPlace_SingleEvent);
             showSingleEventMode(&scene->Unknown70);
             break;
-        case 0:
-            scene->UnknownF0 = 1;
-            camera->goToPlace(4);
+        case kModeSelect_Practice:
+            scene->UnknownF0 = kFEMode_Practice;
+            camera->goToPlace(kFECamPlace_Practice);
             showPracticeMode(&scene->Unknown70);
             break;
         }
     } else {
         showSingleEventMode(&scene->Unknown70);
-        scene->UnknownF0 = 0;
+        scene->UnknownF0 = kFEMode_SingleEvent;
     }
     showHelpText(next);
     cFE3DState::onSelectionChange(previous, next);
@@ -1587,13 +1587,13 @@ INCLUDE_ASM("fe/fe3dstates_title", showHelpText__20cFE3DStateModeSelectP9cListNo
 void cFE3DStateModeSelect::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
-    case 2:
+    case kModeSelect_WorldCircuit:
         setTextByID(HelpText, kFEHelp_WorldCircuit);
         break;
-    case 1:
+    case kModeSelect_SingleEvent:
         setTextByID(HelpText, kFEHelp_SingleEvent);
         break;
-    case 0:
+    case kModeSelect_Practice:
         setTextByID(HelpText, kFEHelp_Practice);
         break;
     }
@@ -1605,14 +1605,14 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateModeSelectP11cFE3DWidge
 void cFE3DStateModeSelect::onSelect(cFE3DWidget* widget)
 {
     switch (widget->ID) {
-    case 2:
+    case kModeSelect_WorldCircuit:
         ForwardFade = 1;
         CameraSkippable = 1;
         break;
-    case 0:
+    case kModeSelect_Practice:
         ForwardFade = 0;
         break;
-    case 1:
+    case kModeSelect_SingleEvent:
         ForwardFade = !cAppMan::TheAppMan->FE3D->hasTwoPads() ? 1 : 0;
         CameraSkippable = !cAppMan::TheAppMan->FE3D->hasTwoPads() ? 1 : 0;
         break;
@@ -1659,7 +1659,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateNumPlayersP10cFE3DSt
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     cFE3DState::onGainFocus(other);
     ForwardFade = 1;
     if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
@@ -1740,48 +1740,48 @@ cFE3DState* cFE3DStateEventSel::createNextState()
     int mode = scene->UnknownF0;
     cFE3DState* state = 0;
     switch (getUnknown3C(this)->Selected->ID) {
-    case 1:
+    case kFEEvent_FreeRide:
         scene->Sound->sayLine(10);
         gGameData.Roster.Mode = kGameModePracticeFreeride;
-        scene->UnknownF0 = 4;
+        scene->UnknownF0 = kFEMode_FreeRide;
         state = scene->createNumPlayers(this);
         break;
-    case 0:
+    case kFEEvent_TimeChallenge:
         scene->Sound->sayLine(12);
         gGameData.Roster.Mode = kGameModePracticeTimedRace;
-        scene->UnknownF0 = 0;
+        scene->UnknownF0 = kFEMode_SingleEvent;
         break;
-    case 2:
+    case kFEEvent_Race:
         scene->Sound->sayLine(8);
         switch (mode) {
-        case 1:
+        case kFEMode_Practice:
             break;
-        case 0:
+        case kFEMode_SingleEvent:
             gGameData.Roster.Mode = kGameModePracticeRace;
             state = new ("f3stdiffsel", 0) cFE3DStateDifficultSel;
             break;
-        case 2:
+        case kFEMode_WorldCircuit:
             gGameData.Roster.Mode = kGameModeCircuitRace;
             break;
         }
         break;
-    case 3:
+    case kFEEvent_ShowOff:
         scene->Sound->sayLine(9);
         switch (mode) {
-        case 1:
+        case kFEMode_Practice:
             break;
-        case 0:
+        case kFEMode_SingleEvent:
             gGameData.Roster.Mode = kGameModePracticeShowoff;
             break;
-        case 2:
+        case kFEMode_WorldCircuit:
             gGameData.Roster.Mode = kGameModeCircuitShowoff;
             break;
         }
         break;
-    case 4:
+    case kFEEvent_TrickTutorial:
         scene->Sound->sayLine(11);
         gGameData.Roster.Mode = kGameModeLesson;
-        scene->UnknownF0 = 3;
+        scene->UnknownF0 = kFEMode_TrickTutorial;
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
         break;
@@ -1799,21 +1799,21 @@ void cFE3DStateEventSel::onCreateScreen()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int ids[] = { kFEEventTimeChallenge, kFEEventFreeRide, kFEEventRace, kFEEventShowOff, kFEEventTrickTutorial };
-    static const int events0[] = { 2, 3, 0 };
-    static const int events1[] = { 1, 4 };
-    static const int events2[] = { 2, 3 };
+    static const int events0[] = { kFEEvent_Race, kFEEvent_ShowOff, kFEEvent_TimeChallenge };
+    static const int events1[] = { kFEEvent_FreeRide, kFEEvent_TrickTutorial };
+    static const int events2[] = { kFEEvent_Race, kFEEvent_ShowOff };
     const int* events = 0;
     unsigned int count = 0;
     switch (scene->UnknownF0) {
-    case 0:
+    case kFEMode_SingleEvent:
         events = events0;
         count = 3;
         break;
-    case 1:
+    case kFEMode_Practice:
         events = events1;
         count = 2;
         break;
-    case 2:
+    case kFEMode_WorldCircuit:
         events = events2;
         count = 2;
         break;
@@ -1845,7 +1845,7 @@ void cFE3DStateEventSel::onGainFocus(cFE3DState* other)
 {
     int selection = getUnknown3C(this)->Selected->ID;
     if (selection == 4 || (selection == 1 && !cAppMan::TheAppMan->FE3D->hasTwoPads())) {
-        cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
+        cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     }
     if (other && other->getStateType() == 1) {
         BackFade = 0;
@@ -1893,19 +1893,19 @@ void cFE3DStateEventSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
     cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         switch (next->ID) {
-        case 1:
+        case kFEEvent_FreeRide:
             sayFreerideLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 2:
+        case kFEEvent_Race:
             sayRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 3:
+        case kFEEvent_ShowOff:
             sayShowoffLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 4:
+        case kFEEvent_TrickTutorial:
             sayLessonLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 0:
+        case kFEEvent_TimeChallenge:
             sayTimedRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         }
@@ -1921,10 +1921,10 @@ void cFE3DStateEventSel::onSelect(cFE3DWidget* widget)
     int id = widget->ID;
     ForwardFade = 0;
     switch (id) {
-    case 4:
+    case kFEEvent_TrickTutorial:
         ForwardFade = 1;
         break;
-    case 1:
+    case kFEEvent_FreeRide:
         if (!cAppMan::TheAppMan->FE3D->hasTwoPads()) {
             ForwardFade = 1;
         }
@@ -1939,19 +1939,19 @@ INCLUDE_ASM("fe/fe3dstates_title", showHelpText__18cFE3DStateEventSelP9cListNode
 void cFE3DStateEventSel::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
-    case 1:
+    case kFEEvent_FreeRide:
         setTextByID(HelpText, kFEHelp_Freeride);
         break;
-    case 2:
+    case kFEEvent_Race:
         setTextByID(HelpText, kFEHelp_Race);
         break;
-    case 3:
+    case kFEEvent_ShowOff:
         setTextByID(HelpText, kFEHelp_Showoff);
         break;
-    case 4:
+    case kFEEvent_TrickTutorial:
         setTextByID(HelpText, kFEHelp_TrickTutorial);
         break;
-    case 0:
+    case kFEEvent_TimeChallenge:
         setTextByID(HelpText, kFEHelp_TimeChallenge);
         break;
     }
@@ -2139,7 +2139,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::onStartClosingBack()
 {
-    if (cAppMan::TheAppMan->FE3D->UnknownF0 == 4) {
+    if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_FreeRide) {
         cAppMan::TheAppMan->FE3D->Unknown70.func_00262C60();
     }
 }

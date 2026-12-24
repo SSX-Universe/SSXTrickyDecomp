@@ -1439,7 +1439,8 @@ void cBxCamera::update()
     }
 
     int mode = Mode;
-    if (mode != 1 && !gReplayCameraOn && Targets[0].Boarder && Targets[0].Boarder->ControlState != CS_GetupFromSit) {
+    if (mode != 1 && !gReplayCameraOn && Targets[0].Boarder &&
+        Targets[0].Boarder->ControlState != CS_GetupFromSit) {
         if (!UnknownEB4 && (Targets[0].Boarder->getUnknown424() == 5 ||
                             Targets[0].Boarder->getUnknown424() == 6)) {
             Unknown020 += 0.029166667f;
