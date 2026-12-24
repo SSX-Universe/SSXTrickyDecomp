@@ -842,7 +842,7 @@ segments:
       - [0x2ab900, .rodata, fe/fe3danim]
       - [0x2ad528, .rodata, fe/fe3dinput]
       - [0x2add08, .rodata, fe/fe3dmenu]
-      - [0x2ae778, .rodata, fe/fe3dscenelist]
+      - [0x2ae730, .rodata, fe/fe3dscenelist]
       - [0x2ae900, .rodata, fe/fe3dsound]
       - [0x2af4d0, .rodata, fe/fe3dstate]
       - [0x2b04b0, .rodata, fe/fe3dstates_character]
