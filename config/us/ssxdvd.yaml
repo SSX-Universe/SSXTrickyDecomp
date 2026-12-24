@@ -142,8 +142,7 @@ segments:
       - [0x3c8c0, cpp, object/scriptnode]  # descriptive
       - [0x3e6c0, cpp, object/railmannode]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
-      - [0x50608, cpp, _Unknown/tu_0014F608]
-      - [0x50a00, cpp, _Unknown/tu_0014FA00]
+      - [0x50608, cpp, intersect/overlapman]  # descriptive
       - [0x51670, cpp, _Unknown/tu_00150670]
       - [0x51e38, cpp, ai/player]
       - [0x547d0, cpp, object/rollermodifier]
@@ -710,7 +709,7 @@ segments:
       - [0x26c600, .rodata, object/scriptnode]
       - [0x26d390, .rodata, object/railmannode]
       - [0x26f3e0, .rodata, main/lessonman]
-      - [0x270028, .rodata, _Unknown/tu_0014F608]
+      - [0x270028, .rodata, intersect/overlapman]
       - [0x2700a0, .rodata, ai/player]
       - [0x270a50, .rodata, ai/trickinfo]
       - [0x271180, .rodata, ai/ridermetrix]
