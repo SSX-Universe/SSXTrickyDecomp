@@ -246,8 +246,8 @@ void renderPatches(cCourseData* obj)
                 lod[2] = levels[index2];
                 lod[3] = levels[index3];
                 tPatchCacheRef cache;
-                cache.Index = patch->m_sTextures[0];
-                cache.Second = patch->m_sTextures[1];
+                cache.Texture = patch->m_sTextures[0];
+                cache.LightMap = patch->m_sTextures[1];
                 graphics->addPatch(patch, lod, &cache, clipped);
             }
         }

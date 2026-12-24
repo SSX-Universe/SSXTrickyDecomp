@@ -8,10 +8,10 @@ extern int inctable[14]; // SORT_shell's gaps, 1 to 797161, and 0x7FFFFFFF (SSX 
 
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/ssort", func_002CFC00);
+INCLUDE_ASM("realcore/system/cmn/ssort", SORT_radix);
 #ifdef SKIP_ASM
 // Sorts count values by their low 16 bits, highest first, in two passes of a byte each. temp has room for count values.
-void func_002CFC00(int count, int* values, int* temp)
+void SORT_radix(int count, int* values, int* temp)
 {
     int counts[512]; // of the low byte, then of the high byte
     int* next[256];

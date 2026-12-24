@@ -258,10 +258,14 @@ void cFE3DStateOptions::showControllerOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.Player1Vibration);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.Player2Vibration);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.PadConfigs[0]);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.PadConfigs[1]);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P))
+        ->setSelectedByIndex(options->Settings.Player1Vibration);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration2P))
+        ->setSelectedByIndex(options->Settings.Player2Vibration);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller1P))
+        ->setSelectedByIndex(options->Settings.PadConfigs[0]);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller2P))
+        ->setSelectedByIndex(options->Settings.PadConfigs[1]);
 }
 #endif
 
@@ -272,26 +276,26 @@ void cFE3DStateOptions::applyControllerOptions()
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
     cFE3DMenu* menu;
-    menu = static_cast<cFE3DMenu*>(getItem(items, 0));
-    if (menu->Selected->ID == 5) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
+    if (menu->Selected->ID == kControllerOption_VibrationOn) {
         options->Settings.Player1Vibration = 1;
     } else {
         options->Settings.Player1Vibration = 0;
     }
-    menu = static_cast<cFE3DMenu*>(getItem(items, 1));
-    if (menu->Selected->ID == 5) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration2P));
+    if (menu->Selected->ID == kControllerOption_VibrationOn) {
         options->Settings.Player2Vibration = 1;
     } else {
         options->Settings.Player2Vibration = 0;
     }
-    menu = static_cast<cFE3DMenu*>(getItem(items, 2));
-    if (menu->Selected->ID == 7) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller1P));
+    if (menu->Selected->ID == kControllerOption_Pro) {
         options->Settings.PadConfigs[0] = 1;
     } else {
         options->Settings.PadConfigs[0] = 0;
     }
-    menu = static_cast<cFE3DMenu*>(getItem(items, 3));
-    if (menu->Selected->ID == 7) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller2P));
+    if (menu->Selected->ID == kControllerOption_Pro) {
         options->Settings.PadConfigs[1] = 1;
     } else {
         options->Settings.PadConfigs[1] = 0;
@@ -306,12 +310,12 @@ void cFE3DStateOptions::showGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.UseMph);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.DisplayFormat);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.AutoLoad == 0);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.FullReplayControls);
-    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Settings.MaxBoarders - 2);
-    static_cast<cFE3DProgressBar*>(getItem(items, 5))->setValue(cAppMan::TheAppMan->func_0017B970());
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits))->setSelectedByIndex(options->Settings.UseMph);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_WideScreen))->setSelectedByIndex(options->Settings.DisplayFormat);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad))->setSelectedByIndex(options->Settings.AutoLoad == 0);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_ReplayMode))->setSelectedByIndex(options->Settings.FullReplayControls);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_MaxBoarders))->setSelectedByIndex(options->Settings.MaxBoarders - 2);
+    static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->setValue(cAppMan::TheAppMan->func_0017B970());
 }
 #endif
 
@@ -1251,7 +1255,7 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case kSoundOption_Surround:
     case kSoundOption_DTS:
         object->setAudioMode(next->getIndex());
-        object->playSound(0x10);
+        object->playSound(kFESound_SpeakerMode);
         break;
     case kSoundOption_TastyMix:
     case kSoundOption_NoSpeech:
@@ -1261,12 +1265,12 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case kSoundOption_NoSound:
         object->setPreset(next->getIndex());
         showSoundOptions();
-        object->playSound(0x11);
+        object->playSound(kFESound_SoundPreset);
         break;
     case kSoundOption_ArcadeSFXOn:
     case kSoundOption_ArcadeSFXOff:
         object->setArcadeSFX(next->ID == kSoundOption_ArcadeSFXOn);
-        object->playSound(0x17);
+        object->playSound(kFESound_ArcadeSFX);
         break;
     }
 }
@@ -1478,19 +1482,19 @@ void cFE3DStateOptions::onValueChange(const int* message)
         switch (message[0]) {
         case kSoundOption_Master:
             object->setMasterVolume(getMessageFloat(message));
-            object->playSound(0x12);
+            object->playSound(kFESound_MasterVolume);
             break;
         case kSoundOption_MCSpeech:
             object->setAnnouncerVolume(getMessageFloat(message));
-            object->playSound(0x13);
+            object->playSound(kFESound_MCSpeechVolume);
             break;
         case kSoundOption_CharacterSpeech:
             object->setCharSpeechVolume(getMessageFloat(message));
-            object->playSound(0x15);
+            object->playSound(kFESound_CharacterSpeechVolume);
             break;
         case kSoundOption_SFX:
             object->setSFXVolume(getMessageFloat(message));
-            object->playSound(0x16);
+            object->playSound(kFESound_SFXVolume);
             break;
         case kSoundOption_Music:
             object->setMusicVolume(getMessageFloat(message));
@@ -1498,7 +1502,7 @@ void cFE3DStateOptions::onValueChange(const int* message)
         }
         break;
     }
-    case 2:
+    case kOptionsPage_Game:
         if (message[0] == kGameOption_Brightness) {
             cAppMan::TheAppMan->setBrightness(getMessageFloat(message));
         }
@@ -1525,21 +1529,21 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             keepControllerSettings();
             cListNode* selection = menu->Selected;
             if (selection->ID == kOptionDone) {
-                selection = menu->List.getByID(2);
+                selection = menu->List.getByID(kControllerOption_Controller1P);
             }
             func_002A9350(selection);
             break;
         }
-        case 2:
+        case kOptionsPage_Game:
             sayGameOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             keepGameSettings();
             break;
-        case 4:
+        case kOptionsPage_Credits:
             Pages[kOptionsPage_Credits].Group->setActive(1);
             sayCreditsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             static_cast<cFE3DWidget*>(getButton(kCommand_Select))->setEnabled(0);
             break;
-        case 3:
+        case kOptionsPage_MemoryCard:
             func_00262770(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         }
@@ -1634,7 +1638,7 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
     if (Page != kOptionsPage_None) {
         getMenu()->setVisible(1);
         Pages[Page].Group->setVisible(0);
-        cAppMan::TheAppMan->FE3D->Sound->sayLine(0x24);
+        cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Options);
     }
     Page = kOptionsPage_None;
     setFocusedWidget(getMenu());

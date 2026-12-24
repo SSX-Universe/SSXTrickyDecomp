@@ -37,6 +37,79 @@ struct tMemCardDirEntry {
     /* 0x20 */ char Name[0x20];
 };
 
+// Descriptive names: what the card is doing, after the call each state makes. All three icons are the same file, so only the
+// first one is ever handled: nothing sets the states of the copy and the delete icon.
+enum tMemCardState {
+    kMC_Idle = 0,
+    kMC_Error = 1,
+    kMC_CloseAfterError = 2,
+    kMC_GetInfo = 3,
+    kMC_WaitForInfo = 4,
+    kMC_StartGetDir = 5,
+    kMC_WaitForDir = 6,
+    kMC_CheckFiles = 7,
+    kMC_OpenIconSys = 8,
+    kMC_CloseIconSys = 9,
+    kMC_ReadIconSys = 10,
+    kMC_FindSaveData = 11,
+    kMC_FindListIcon = 12,
+    kMC_FindCopyIcon = 13,
+    kMC_FindDeleteIcon = 14,
+    kMC_CloseBadFile = 15,
+    kMC_NextFile = 16,
+    kMC_StartFormat = 17,
+    kMC_WaitForFormat = 18,
+    kMC_StartDelete = 19,
+    kMC_StartCreate = 20,
+    kMC_StartWrite = 21,
+    kMC_OpenForWrite = 22,
+    kMC_Write = 23,
+    kMC_CloseWrite = 24,
+    kMC_WriteDone = 25,
+    kMC_StartRead = 27,
+    kMC_OpenForRead = 28,
+    kMC_Read = 29,
+    kMC_CloseRead = 30,
+    kMC_ReadDone = 31,
+    kMC_StartFindSlot = 34,
+    kMC_WaitForFindSlot = 35,
+    kMC_MakeDir = 36,
+    kMC_CreateIconSys = 37,
+    kMC_WriteIconSys = 38,
+    kMC_CloseNewIconSys = 39,
+    kMC_LoadListIcon = 40,
+    kMC_CreateListIcon = 41,
+    kMC_WriteListIcon = 42,
+    kMC_CloseListIcon = 43,
+    kMC_LoadCopyIcon = 44,
+    kMC_CreateCopyIcon = 45,
+    kMC_WriteCopyIcon = 46,
+    kMC_CloseCopyIcon = 47,
+    kMC_LoadDeleteIcon = 48,
+    kMC_CreateDeleteIcon = 49,
+    kMC_WriteDeleteIcon = 50,
+    kMC_CloseDeleteIcon = 51,
+    kMC_WaitForWrite = 52,
+    kMC_WaitForRead = 53,
+    kMC_DeleteSaveData = 54,
+    kMC_DeleteListIcon = 55,
+    kMC_DeleteCopyIcon = 56,
+    kMC_DeleteDeleteIcon = 57,
+    kMC_DeleteIconSys = 58,
+    kMC_DeleteDir = 59,
+};
+
+// Descriptive names, after what the code does with them: the results of a card's last call. The library's others stay numbers;
+// the last two are the game's own.
+enum tMemCardResult {
+    kMCResult_OK = 0,
+    kMCResult_CardChanged = -1,
+    kMCResult_Unformatted = -2,
+    kMCResult_SystemError = -10,
+    kMCResult_ReadIncomplete = -10001,
+    kMCResult_WrongCardType = -10002,
+};
+
 // The PS2 memory card device. Only the members used by decompiled code are declared.
 class cPS2MemCard : public cMemCard {
 public:
@@ -127,7 +200,7 @@ public:
     void GetStatus(int device, unsigned short* text);
     void GetFileSlotName(int slot, char* name);
 
-    /* 0x04 */ int State;
+    /* 0x04 */ int State; // a tMemCardState
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int TitleLineFeed;
     /* 0x10 */ int Device; // the current device

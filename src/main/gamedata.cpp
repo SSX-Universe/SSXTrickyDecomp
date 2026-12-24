@@ -561,7 +561,7 @@ void cGameData::resetOptions()
     }
     takeSoundOptions();
     applyOptions();
-    Roster.Difficulty = 0;
+    Roster.Difficulty = kDifficultyEasy;
     VideoPath[0] = 0;
     HasVideo = 0;
     resetTrickBooks();

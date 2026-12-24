@@ -230,15 +230,15 @@ void cStartScreenSingle::unknownSlot5()
         }
         break;
     }
-    case 11:
+    case kStart_RecheckCard:
         if (!MemCard->IsBusy() && Unknown14B8 <= 0) {
             setState(kStart_CardRechecked);
         }
         break;
-    case 12:
+    case kStart_CardRechecked:
         setState(kStart_CardChecked);
         break;
-    case 13:
+    case kStart_NotFormatted:
         if (buttons & (PAD_START | PAD_X)) {
             Unknown14B8 = 0;
         }
@@ -254,7 +254,7 @@ void cStartScreenSingle::unknownSlot5()
             setState(kStart_DamagedCard);
         }
         break;
-    case 14:
+    case kStart_Formatting:
         if (MemCard->IsBusy()) {
             break;
         }
@@ -268,19 +268,19 @@ void cStartScreenSingle::unknownSlot5()
             setState(kStart_FormatFailed);
         }
         break;
-    case 16:
+    case kStart_FormatFailed:
         if (buttons & (PAD_START | PAD_X)) {
             setState(kStart_Done);
         } else if (buttons & PAD_CIRCLE) {
             setState(kStart_CheckCard);
         }
         break;
-    case 15:
+    case kStart_FormatComplete:
         if (Unknown14B8 <= 0) {
             setState(kStart_Done);
         }
         break;
-    case 17:
+    case kStart_WrongEncoding:
         if (buttons & (PAD_START | PAD_X)) {
             setState(kStart_Done);
         } else if (buttons & PAD_CIRCLE) {
@@ -289,9 +289,9 @@ void cStartScreenSingle::unknownSlot5()
             setState(kStart_Formatting);
         }
         break;
-    case 23:
-    case 24:
-    case 25:
+    case kStart_NoCard:
+    case kStart_InvalidCard:
+    case kStart_DamagedCard:
         if (buttons & (PAD_START | PAD_X)) {
             Unknown14B8 = 0;
         }
@@ -301,35 +301,35 @@ void cStartScreenSingle::unknownSlot5()
             setState(kStart_RecheckCard);
         }
         break;
-    case 18:
-    case 19:
+    case kStart_SettingsCorrupt:
+    case kStart_NoSettingsSpace:
         if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
             setState(kStart_RecheckCard);
         } else if (buttons & (PAD_START | PAD_X)) {
             setState(kStart_FindReplays);
         }
         break;
-    case 20:
-    case 21:
+    case kStart_ReplayCorrupt:
+    case kStart_NoReplaySpace:
         if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
             setState(kStart_RecheckCard);
         } else if (buttons & (PAD_START | PAD_X)) {
             setState(kStart_CheckFreeEntries);
         }
         break;
-    case 26:
+    case kStart_CardError:
         if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
             setState(kStart_RecheckCard);
         } else if (buttons & (PAD_START | PAD_X)) {
             setState(kStart_CheckFreeEntries);
         }
         break;
-    case 22:
+    case kStart_CheckFreeEntries:
         if (Unknown3CB4 || Unknown3CB8 || MemCard->GetFreeDirEntries() != 1) {
             setState(kStart_Done);
         }
         break;
-    case 27:
+    case kStart_Done:
         break;
     }
 }

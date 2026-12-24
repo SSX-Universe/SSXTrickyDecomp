@@ -9,8 +9,6 @@
 #include "math/eamath.h"
 #include "math.h"
 #include "ui/overlaycolours.h"
-
-float angleDifference(float angle, float centre); // how far one angle is from another, less than half a turn
 #endif
 
 INCLUDE_ASM("camera/campath", __7CamPathPCc);

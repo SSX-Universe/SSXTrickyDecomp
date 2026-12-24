@@ -4070,18 +4070,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cInput::checkExact(int)` | Matching | 100.00% | 48 |
 | `cInput::clearKey` | Matching | 100.00% | 16 |
 | `cPadConfigParser::findEntry(char const *)` | Matching | 100.00% | 200 |
-| `cInput::func_0017A358(int)` | Matching | 100.00% | 16 |
 | `func_0017A3E0` | Matching (inline copy) | 100.00% | 64 |
-| `cPadConfigParser::getAnalogFirst(int)` | Matching | 100.00% | 16 |
-| `cPadConfigParser::getAnalogSecond(int)` | Matching | 100.00% | 16 |
-| `cPadConfigParser::getBoolFirst(int)` | Matching | 100.00% | 16 |
-| `cPadConfigParser::getBoolGrabFirst(int)` | Matching | 100.00% | 16 |
-| `cPadConfigParser::getBoolGrabSecond(int)` | Matching | 100.00% | 16 |
-| `cPadConfigParser::getBoolSecond(int)` | Matching | 100.00% | 16 |
+| `cPadConfigParser::getAnalogInputs(int)` | Matching | 100.00% | 16 |
+| `cPadConfigParser::getAnalogInverted(int)` | Matching | 100.00% | 16 |
+| `cPadConfigParser::getBoolButtons(int)` | Matching | 100.00% | 16 |
+| `cPadConfigParser::getBoolGrabButtons(int)` | Matching | 100.00% | 16 |
+| `cPadConfigParser::getBoolGrabOthers(int)` | Matching | 100.00% | 16 |
+| `cPadConfigParser::getBoolOthers(int)` | Matching | 100.00% | 16 |
 | `cInput::getButtons(int)` | Matching | 100.00% | 16 |
 | `cInput::getKey` | Matching | 100.00% | 16 |
 | `cInput::getMap(unsigned int *, int *, cInput::tAxis *)` | Matching | 100.00% | 104 |
 | `cInput::getPad` | Matching | 100.00% | 8 |
+| `cInput::getShownButtons(int)` | Matching | 100.00% | 16 |
 | `cPadConfigParser::isAtEnd` | Matching | 100.00% | 96 |
 | `cPadConfigParser::loadFile(int)` | Matching | 100.00% | 144 |
 | `cPadConfigParser::nextLine` | Matching | 100.00% | 136 |
@@ -4097,7 +4097,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cInput::func_00179850(int, int)` | Matching | 100.00% | 16 |
 | `cInput::getAxis(int)` | Matching | 100.00% | 32 |
 | `cInput::isAnyPressed(int)` | Matching | 100.00% | 40 |
 | `cInput::isAny(int)` | Matching | 100.00% | 40 |
@@ -4106,6 +4105,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cInput::setAxis(int, int, int)` | Matching | 100.00% | 24 |
 | `cInput::setButtons(int, unsigned int, int)` | Matching | 100.00% | 32 |
 | `cInput::setDefaults(cPadDevice *)` | Matching | 100.00% | 1312 |
+| `cInput::setShownButtons(int, int)` | Matching | 100.00% | 16 |
 
 ### `input/padcache`
 
@@ -6863,8 +6863,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `PRINT_debuggerfunc(PRINTCHANNEL, const char*)` | Matching | 100.00% | 32 |
+| `SORT_radix` | Matching | 100.00% | 400 |
 | `SORT_shell` | Matching | 100.00% | 256 |
-| `func_002CFC00` | Matching | 100.00% | 400 |
 
 ### `realcore/system/cmn/systask`
 
@@ -7309,12 +7309,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBezierMan type_info function` | Matching | 100.00% | 64 |
 | `cPS2BezierMan type_info function` | Matching | 100.00% | 80 |
 | `cPS2BezierMan::drawQueued(cPS2GraphicsMan *)` | Matching | 100.00% | 2952 |
-| `cPS2BezierMan::func_001DB898` | Matching | 100.00% | 8 |
-| `cPS2BezierMan::func_001DB8A0` | Matching | 100.00% | 8 |
-| `cPS2BezierMan::func_001DB8A8` | Matching | 100.00% | 8 |
-| `cPS2BezierMan::func_001DB8B0` | Matching | 100.00% | 8 |
 | `func_001DB970(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_001DB9B0(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `cPS2BezierMan::get4x4Table` | Matching | 100.00% | 8 |
+| `cPS2BezierMan::get6x6Table` | Matching | 100.00% | 8 |
+| `cPS2BezierMan::get8x8Table` | Matching | 100.00% | 8 |
+| `cPS2BezierMan::getMixedTable` | Matching | 100.00% | 8 |
 
 ### `render/ps2graphicsman`
 
@@ -7461,6 +7461,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::SetRGBScale(tRGB const &)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::SetScreenBrightness(float)` | Matching | 100.00% | 120 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
+| `cPS2GraphicsMan::SetSecondTextureMode(int, int)` | Matching | 100.00% | 336 |
 | `cPS2GraphicsMan::SetShadowCharMatrices(int, int, unsigned long const *, unsigned long const *, unsigned long const *)` | Matching | 100.00% | 344 |
 | `cGraphicsMan::SetShinyBoarder(bool)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::SetShinyBoarder(bool)` | Matching | 100.00% | 8 |
@@ -7505,12 +7506,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGraphicsMan::construct` | Matching | 100.00% | 88 |
 | `cLightMan::construct` | Matching | 100.00% | 104 |
 | `cPS2GraphicsMan::drawPatches` | Matching | 100.00% | 48 |
-| `cPS2GraphicsMan::func_001E40F0` | Matching | 100.00% | 48 |
-| `cPS2GraphicsMan::func_001E91E8(int, int)` | Matching | 100.00% | 336 |
-| `cPS2GraphicsMan::func_001E9F48(int)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::func_001E9F50(int)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::func_001E9F58(int)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::func_001E9FD0` | Matching | 100.00% | 8 |
 | `func_001EA138` | Matching (inline copy) | 100.00% | 96 |
 | `func_001EA198` | Matching | 100.00% | 64 |
 | `cGraphicsMan::func_001EA2E0` | Matching | 100.00% | 8 |
@@ -7522,9 +7517,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001EA3C8` | Matching (inline copy) | 100.00% | 64 |
 | `cGraphicsMan::getCurrentFrameCount` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::getCurrentFrameCount` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::getDisplayBufferPage` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::isRenderThreadIdle` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::projOutCode(t4Vector const &)` | Matching | 100.00% | 176 |
 | `cPS2GraphicsMan::sendLightsAndMatrices(int, unsigned long const *const *)` | Matching | 100.00% | 672 |
 | `cPS2GraphicsMan::sendMatrices(int, unsigned long const *const *)` | Matching | 100.00% | 416 |
+| `cPS2GraphicsMan::setEnvMapTexture2(int)` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::setEnvMapTexture(int)` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::setModelSort(int)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::DrawCharShadowModel(int, int, cBoarderModel const *, tARGB const &)` | Partial | 96.93% | 1328 |
 | `cPS2GraphicsMan::FlipDisplayBuffers(bool, bool)` | Partial | 90.03% | 2968 |
 

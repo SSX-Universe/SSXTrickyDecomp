@@ -40,11 +40,11 @@ struct tMeshQuadRecord;
 
 // One mesh of a model. Size 0x18.
 struct tModelMesh {
-    /* 0x00 */ int Unknown00; // the parent mesh, -1 for none
+    /* 0x00 */ int Parent; // the parent mesh, -1 for none
     /* 0x04 */ tMeshQuadRecord* Data; // 0 for none
     /* 0x08 */ char Unknown08[8];
-    /* 0x10 */ struct tAnimRecord* Unknown10; // its animation, 0 for none
-    /* 0x14 */ const t4Matrix* Unknown14; // its place when it has no animation, 0 for none
+    /* 0x10 */ struct tAnimRecord* Animation; // 0 for none
+    /* 0x14 */ const t4Matrix* Matrix; // its place when it has no animation, 0 for none
 };
 
 // A model, as far as the controller nodes use it (the SSX 3 decomp's tModelRecord has a resource ID, then the
@@ -59,7 +59,7 @@ struct tModelRecord {
     /* 0xC */ tMaterialBlockRecord* UnknownC; // the material block its instances are drawn with (renderModels)
     /* 0x10 */ int Unknown10; // flags; bit 0: a crowd
     /* 0x14 */ float Unknown14; // the length of its animation in 30ths of a second
-    /* 0x18 */ t3Vector Unknown18; // the scale of the packed vertices
+    /* 0x18 */ t3Vector Scale; // of the packed vertices
 };
 
 // A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is

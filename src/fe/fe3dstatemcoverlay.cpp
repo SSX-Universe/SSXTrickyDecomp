@@ -426,7 +426,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         Unknown49C = 1;
         break;
     }
-    case 0: {
+    case kMCFileType_Replay: {
         char* data = static_cast<char*>(gGameData.ReplayFile);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
@@ -698,7 +698,7 @@ void cFEStateMCOverlay::SetState(int state)
         showDeviceInfo();
         break;
     }
-    case 1:
+    case kMCOverlay_Done:
         startClosingBack();
         finishClosing();
         if (Unknown498) {
