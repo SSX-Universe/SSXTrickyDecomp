@@ -1063,13 +1063,13 @@ void c1PTrackLoad::setupTexts()
         usprintf(Texts[17], "%d", level + 1);
     }
     switch (gGameData.getMedal(mode, getLoadTrack())) {
-    case 0:
+    case kMedalGold:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_gold_camelcaps));
         break;
-    case 1:
+    case kMedalSilver:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_silver_camelcaps));
         break;
-    case 2:
+    case kMedalBronze:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_bronze_camelcaps));
         break;
     default:

@@ -2287,18 +2287,18 @@ void cBoarder::startAnger(cBoarder* other)
         PissedAIIndex = other->AIIndex;
     }
     if (Slots[PissedAIIndex].Unknown10 >= 80.98926f) {
-        PissedOffType = kContactHard;
+        PissedOffType = kAnger_High;
         gpBXAudio->SayRiderAngry(this, other);
         Slots[PissedAIIndex].Unknown1C += 3;
     } else if (Slots[PissedAIIndex].Unknown10 >= 60.0f) {
-        PissedOffType = kContactMedium;
+        PissedOffType = kAnger_Medium;
         Slots[PissedAIIndex].Unknown1C += 2;
     } else {
-        PissedOffType = kContactLight;
+        PissedOffType = kAnger_Low;
         Slots[PissedAIIndex].Unknown1C += 1;
     }
     if (Slots[PissedAIIndex].Relation == RELATION_FRIEND) {
-        PissedOffType = kContactLight;
+        PissedOffType = kAnger_Low;
     }
     Slots[PissedAIIndex].Unknown10 += 0xF;
     if (Slots[PissedAIIndex].Unknown10 > Slots[PissedAIIndex].Unknown11) {
@@ -2343,7 +2343,7 @@ INCLUDE_ASM("ai/boarder", updateAnger__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::updateAnger()
 {
-    if (PissedOff && PissedOffType == kContactMedium && !Unknown128
+    if (PissedOff && PissedOffType == kAnger_Medium && !Unknown128
         && AngerStartTick + 360.44952f < cAppMan::TheAppMan->Game->AI->Tick) {
         coolAnger(0);
     }

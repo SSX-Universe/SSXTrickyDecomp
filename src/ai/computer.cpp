@@ -409,12 +409,12 @@ bool cComputer::checkForPunching(int* value)
                 if (PissedOff && PissedAIIndex == i) {
                     // Retail has the empty case 0: without it the test for values below 1 is gone.
                     switch (PissedOffType) {
-                    case 0:
+                    case kAnger_Low:
                         break;
-                    case 1:
+                    case kAnger_Medium:
                         busy = true;
                         break;
-                    case 2:
+                    case kAnger_High:
                         busy = true;
                         break;
                     }
@@ -476,14 +476,14 @@ bool cComputer::checkForAttack(int index)
     bool ret = false;
     if (PissedOff && PissedAIIndex == index) {
         switch (PissedOffType) {
-        case 0:
+        case kAnger_Low:
             break;
-        case 1:
+        case kAnger_Medium:
             if (Unknown128 == 0) {
                 ret = true;
             }
             break;
-        case 2:
+        case kAnger_High:
             ret = true;
             break;
         }

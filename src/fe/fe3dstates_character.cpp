@@ -1795,13 +1795,13 @@ void cFE3DStateRiderProfile::createRecordsPage()
             time->Widget->setVisible(0);
         } else {
             switch (gGameData.getMedal(kGameModeCircuitRace, track)) {
-            case 0:
+            case kMedalGold:
                 time->setIcon(0x3A, 20.0f, 15.0f);
                 break;
-            case 1:
+            case kMedalSilver:
                 time->setIcon(0x39, 20.0f, 15.0f);
                 break;
-            case 2:
+            case kMedalBronze:
                 time->setIcon(0x38, 20.0f, 15.0f);
                 break;
             default:
@@ -1823,13 +1823,13 @@ void cFE3DStateRiderProfile::createRecordsPage()
             cFE3DTextIcon* score =
                 new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
             switch (gGameData.getMedal(kGameModeCircuitShowoff, track)) {
-            case 0:
+            case kMedalGold:
                 score->setIcon(0x3A, 20.0f, 15.0f);
                 break;
-            case 1:
+            case kMedalSilver:
                 score->setIcon(0x39, 20.0f, 15.0f);
                 break;
-            case 2:
+            case kMedalBronze:
                 score->setIcon(0x38, 20.0f, 15.0f);
                 break;
             default:

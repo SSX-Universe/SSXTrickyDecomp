@@ -89,7 +89,7 @@ public:
     // Descriptive name: The tick his anger at another rider last started or was renewed.
     /* 0x10C */ int AngerStartTick;
     /* 0x110 */ int PissedAIIndex; // the slot in use
-    /* 0x114 */ tContactStrength PissedOffType;
+    /* 0x114 */ tAngerLevel PissedOffType;
     /* 0x118 */ bool Unknown128;
     /* 0x11C */ float TimeWarp;
     /* 0x120 */ float BoostWarp;

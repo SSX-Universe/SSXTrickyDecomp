@@ -243,16 +243,16 @@ int cScriptNode::runCommand()
 {
     tScriptArgCommand* command = reinterpret_cast<tScriptArgCommand*>(Script->Commands + Unknown3C);
     switch (command->Type) {
-    case 0:
+    case kScript_MakeNode:
         makeNode(command);
         break;
-    case 1:
+    case kScript_MakeCamera:
         makeCamera(reinterpret_cast<tMakeCameraData*>(command));
         break;
-    case 2:
+    case kScript_MakeEffect:
         makeEffect(command);
         break;
-    case 3:
+    case kScript_Signal:
         if (Instance == 0) {
             break;
         }
@@ -264,7 +264,7 @@ int cScriptNode::runCommand()
         }
         break;
     }
-    case 10:
+    case kScript_Expire:
         if (Instance) {
             cControllerNode* node = Instance->m_pActiveNode;
             if (node) {
@@ -276,7 +276,7 @@ int cScriptNode::runCommand()
             }
         }
         return 1;
-    case 11:
+    case kScript_LoseFocus:
         if (Instance) {
             cControllerNode* node = Instance->m_pActiveNode;
             if (node && command->Args[0].Integer == 0) {
@@ -284,22 +284,22 @@ int cScriptNode::runCommand()
             }
         }
         break;
-    case 4:
+    case kScript_Wait:
         Unknown40 = command->Args[0].Real;
         return 0;
-    case 5:
+    case kScript_Check:
         switch (command->Args[0].Integer) {
-        case 2:
+        case kScriptCheck_IsPlayer:
             if (reinterpret_cast<cBoarder*>(Rider)->Driver == kDriver_Computer) {
                 return -1;
             }
             break;
-        case 3:
+        case kScriptCheck_IsIdle:
             if (Instance->m_pActiveNode) {
                 return -1;
             }
             break;
-        case 0:
+        case kScriptCheck_Speed:
             if (Rider) {
                 float speed = ~static_cast<t4Vector&>(reinterpret_cast<cBoarder*>(Rider)->Velocity);
                 if (command->Args[1].Integer == 0) {
@@ -313,7 +313,7 @@ int cScriptNode::runCommand()
                 }
             }
             break;
-        case 1:
+        case kScriptCheck_Random:
             if (command->Args[1].Integer == 0) {
                 if (AIfrand(0.0f, 1.0f) > command->Args[2].Real) {
                     return -1;
@@ -327,10 +327,10 @@ int cScriptNode::runCommand()
             break;
         }
         break;
-    case 6:
+    case kScript_AddPoints:
         reinterpret_cast<cBoarder*>(Rider)->flagEventAddPoints(command->Args[0].Integer);
         break;
-    case 7: {
+    case kScript_RunScriptOnOther: {
         cAIUnknownRefItem* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
             const tScriptPose* start = Flag0D0 ? &Start : 0;
@@ -339,23 +339,23 @@ int cScriptNode::runCommand()
         }
         break;
     }
-    case 8:
+    case kScript_PlaySound:
         gpBXAudio->WorldSound(Instance, command->Args[0].Integer);
         break;
-    case 13:
+    case kScript_ResetRider:
         reinterpret_cast<cBoarder*>(Rider)->Unknown304 = 1;
         reinterpret_cast<cBoarder*>(Rider)->resetToPath(101.460693f);
         break;
-    case 14:
+    case kScript_TrickMultiplier:
         reinterpret_cast<cBoarder*>(Rider)->flagEventTrickMultiplier(command->Args[0].Real);
         break;
-    case 15:
+    case kScript_BoostPowerUp:
         reinterpret_cast<cBoarder*>(Rider)->func_0011E958(command->Args[0].Real);
         break;
-    case 16:
+    case kScript_TimeBonus:
         reinterpret_cast<cBoarder*>(Rider)->flagEventTimeBonus(command->Args[0].Real);
         break;
-    case 17:
+    case kScript_SpeedBoost:
         reinterpret_cast<cBoarder*>(Rider)->limitSpeedBoost(command->Args[0].Real);
         PlaySpeedBoost(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
@@ -363,20 +363,20 @@ int cScriptNode::runCommand()
         reinterpret_cast<cBoarder*>(Rider)->func_0011E930(command->Args[0].Real);
         func_00234308(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
-    case 21:
+    case kScript_RunScript:
         if (command->Args[0].Integer >= 0) {
             const tScriptPose* start = Flag0D0 ? &Start : 0;
             const tScriptPose* end = Flag0D4 ? &End : 0;
             new ("Script", 0x40000000) cScriptNode(3, command->Args[0].Integer, Rider, start, end);
         }
         return 1;
-    case 23:
+    case kScript_ShakeCamera:
         if (reinterpret_cast<cBoarder*>(Rider)->getViewCamera()) {
             reinterpret_cast<cBoarder*>(Rider)->getViewCamera()->startShake(command->Args[1].Real,
                                                                              command->Args[0].Real);
         }
         break;
-    case 24: {
+    case kScript_MoveRider: {
         cAIUnknownRefItem* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
             reinterpret_cast<cBoarder*>(Rider)->putAtStart(
@@ -384,10 +384,10 @@ int cScriptNode::runCommand()
         }
         break;
     }
-    case 25:
+    case kScript_AddRail:
         cRailManNode::addRail(command->Args[0].Integer, command->Args[1].Integer);
         break;
-    case 26:
+    case kScript_RunScriptAlone:
         if (command->Args[0].Integer >= 0) {
             new ("Script", 0x40000000) cScriptNode(3, command->Args[0].Integer, 0, 0, 0);
         }
@@ -540,18 +540,18 @@ void cScriptNode::makeEffect(tScriptArgCommand* command)
         return;
     }
     switch (command->Args[0].Integer) {
-    case 0:
+    case kScriptEffect_Emitter:
         new (new ("Emitter", 0x60000000) char[sizeof(cEmitterNode)])
             cEmitterNode(4, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
-    case 2:
+    case kScriptEffect_CollideEmitter:
         if (canAddEmitter(reinterpret_cast<cBoarder*>(Rider))) {
             new (new ("CollideEmitter", 0x60000000) char[sizeof(cCollideEmitterNode)]) cCollideEmitterNode(
                 4, Instance, reinterpret_cast<cBoarder*>(Rider), &Start,
                 reinterpret_cast<tMakeParticleData*>(command));
         }
         break;
-    case 1:
+    case kScriptEffect_SplinePath:
         if (command->Args[1].Integer != -1) {
             new ("SplinePath", 0x40000000) cSplinePathNode(3, Instance, reinterpret_cast<tSplinePathData*>(command));
         }

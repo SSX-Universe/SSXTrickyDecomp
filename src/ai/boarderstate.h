@@ -80,11 +80,12 @@ public:
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
 // X goes towards Z by Y in a second.
-// How hard the rider's last contact with another was (descriptive names). An enum: retail reads ints past its stores.
-enum tContactStrength {
-    kContactLight = 0,
-    kContactMedium = 1,
-    kContactHard = 2
+// How angry he is (descriptive names; SSX 3 has five levels there): low never attacks, high always, medium until his anger
+// has cooled once. An enum: retail reads ints past its stores.
+enum tAngerLevel {
+    kAnger_Low = 0,
+    kAnger_Medium = 1,
+    kAnger_High = 2
 };
 
 struct tBoarderValue {
