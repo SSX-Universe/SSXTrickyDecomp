@@ -101,7 +101,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_operror);
 #ifdef SKIP_ASM
 int FILESYS_operror(int op)
 {
-    return gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].error;
+    return OPERATION(op).error;
 }
 #endif
 
@@ -109,7 +109,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opuserdata);
 #ifdef SKIP_ASM
 void* FILESYS_opuserdata(int op)
 {
-    return gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].userdata;
+    return OPERATION(op).userdata;
 }
 #endif
 
@@ -118,7 +118,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 // Sets the function called when an operation finishes; calls it at once if the operation has already finished.
 void FILESYS_callbackop(int op, void (*callback)(int, int, void*))
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
+    FILEOPERATION_def* fop = &OPERATION(op);
     fop->callback = callback;
     if (fop->status != FOPSTATUS_PENDING) {
         callback(op, fop->status, fop->userdata);
@@ -132,7 +132,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 // (kept in priority order, lowest value first).
 void FILESYS_priorityop(int op, int priority)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
+    FILEOPERATION_def* fop = &OPERATION(op);
     FILEOPERATION_def* prev;
     FILEOPERATION_def* cur;
     int old;
@@ -178,7 +178,7 @@ void FILESYS_cancelop(int op)
         case FOPTYPE_delbig:
             break;
         default:
-            gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].cancelled = 1;
+            OPERATION(op).cancelled = 1;
             break;
         }
     }
@@ -191,7 +191,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 // Returns its status, or FOPSTATUS_INVALID if op is not (or stops being) a live operation.
 int FILESYS_waitop(int op)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
+    FILEOPERATION_def* fop = &OPERATION(op);
     if (!OPVALID(op)) {
         return FOPSTATUS_INVALID;
     }
@@ -213,7 +213,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 // write, the value for a size or exist, else the status. A failed open or addbig frees its handle.
 int FILESYS_completeop(int op)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
+    FILEOPERATION_def* fop = &OPERATION(op);
     int result = 0;
     switch (fop->status) {
     case FOPSTATUS_PENDING:
@@ -407,7 +407,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 // file joins the list and the addbig operation runs.
 void iFILE_addbigreadcallback(int op, int result, void* userdata)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
+    FILEOPERATION_def* fop = &OPERATION(op);
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
     int priority = fop->priority;
     int size;
@@ -438,7 +438,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 void iFILE_addbigopencallback(int op, int result, void* userdata)
 {
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
-    int priority = gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].priority;
+    int priority = OPERATION(op).priority;
     int handle = FILESYS_completeop(op);
 
     if (result != FOPSTATUS_DONE) {

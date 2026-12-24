@@ -53,12 +53,8 @@ inline float fCeil(float x)
     return f;
 }
 
-// REVISIT (user-approved exception, 2026-12-23; doc/styleguide.md): the asm hard-codes $f4, which is close to a
-// register pin. Retail has this pair of instructions at 173 sites in 73 functions, and our compiler never picks $f4
-// for a cast; that the original was inline asm too is a reasoned guess. Use it only where retail has `cvt.w.s $f4`
-// with the mfc1 right after it, and a plain cast everywhere else. See "REVISIT: $f4 float-to-int helper" in
-// doc/problematic_functions.md.
-// Descriptive name: truncates towards zero to an int.
+// Descriptive name: truncates towards zero to an int. Only for places where retail has `cvt.w.s $f4` with the mfc1 right
+// after it; everywhere else a plain cast. REVISIT, an approved exception: doc/problematic_functions.md.
 inline int floatToInt(float x)
 {
     int r;
