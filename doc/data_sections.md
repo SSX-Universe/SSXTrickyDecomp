@@ -228,8 +228,7 @@ library units can both use it.
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
-tu_0019E7A0, tu_0019C788. tu_001FF6F0 (with `Update__12cVideoStream` as asm) has retail's code; its `.rodata` row is 8
-bytes longer than the compiled section with its padding.
+tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
 moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA lines included.
