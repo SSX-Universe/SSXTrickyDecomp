@@ -1757,10 +1757,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `cAsyncBigFile::~cAsyncBigFile(void)` | Matching | 100.00% | 152 |
 | `cMemoryBigFile::~cMemoryBigFile(void)` | Matching | 100.00% | 72 |
-| `cUnknown23BB70::~cUnknown23BB70(void)` | Matching | 100.00% | 80 |
+| `cBigFile::~cBigFile(void)` | Matching | 100.00% | 80 |
 | `cAsyncBigFile::cAsyncBigFile(void)` | Matching | 100.00% | 128 |
 | `cMemoryBigFile::cMemoryBigFile(void)` | Matching | 100.00% | 56 |
-| `cUnknown23BB70::cUnknown23BB70(void)` | Matching | 100.00% | 40 |
+| `cBigFile::cBigFile(void)` | Matching | 100.00% | 40 |
 | `cAsyncBigFile type_info function` | Matching | 100.00% | 64 |
 | `cMemoryBigFile type_info function` | Matching | 100.00% | 80 |
 | `cAsyncBigFile::cancelLoad(tBigFileRequest *)` | Matching | 100.00% | 56 |
@@ -1769,7 +1769,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAsyncBigFile::clearOneAtATime` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::close` | Matching | 100.00% | 8 |
 | `cMemoryBigFile::close` | Matching | 100.00% | 56 |
-| `cUnknown23BB70::close` | Matching | 100.00% | 80 |
+| `cBigFile::close` | Matching | 100.00% | 80 |
 | `finishBigFileRequest(int, void*, int)` | Matching | 100.00% | 248 |
 | `cAsyncBigFile::func_0023BEA8` | Matching | 100.00% | 8 |
 | `func_0023D0C8(void*)` | Matching (inline copy) | 100.00% | 64 |
@@ -1791,11 +1791,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAsyncBigFile::openAsync(char const *, int)` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::open(char const *, int)` | Matching | 100.00% | 8 |
 | `cMemoryBigFile::open(char const *, int)` | Matching | 100.00% | 48 |
-| `cUnknown23BB70::open(char const *, int)` | Matching | 100.00% | 152 |
+| `cBigFile::open(char const *, int)` | Matching | 100.00% | 152 |
 | `cAsyncBigFile::readFile(int, void *)` | Matching | 100.00% | 184 |
 | `cAsyncBigFile::releaseFile(int)` | Matching | 100.00% | 256 |
 | `cMemoryBigFile::releaseFile(int)` | Matching | 100.00% | 152 |
-| `cUnknown23BB70::reset` | Matching | 100.00% | 64 |
+| `cBigFile::reset` | Matching | 100.00% | 64 |
 | `cAsyncBigFile::setIsLoading` | Matching | 100.00% | 16 |
 | `cAsyncBigFile::setOneAtATime` | Matching | 100.00% | 16 |
 | `cAsyncBigFile::startLoad(char const *, int)` | Matching | 100.00% | 64 |
@@ -1812,9 +1812,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MemPool_Alloc` | Matching | 100.00% | 112 |
+| `MemPool_Free` | Matching | 100.00% | 40 |
 | `global constructors keyed to cBlockMan::cBlockMan(void)` | Matching | 100.00% | 16 |
 | `cBlockMan::cBlockMan(void)` | Matching | 100.00% | 24 |
-| `func_0023D420` | Matching | 100.00% | 40 |
 | `func_0023D458` | Matching (inline copy) | 100.00% | 64 |
 | `cBlockMan::init(int, tBlockPoolDesc const *)` | Matching | 100.00% | 520 |
 | `cBlockMan::purge` | Matching | 100.00% | 72 |
@@ -1970,12 +1970,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRandom::func_002401B0(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `cRandom::func_002401C8(cBxReplayFrame *)` | Matching | 100.00% | 24 |
 | `cRandom::init` | Matching | 100.00% | 16 |
 | `cRandom::random` | Matching | 100.00% | 224 |
+| `cRandom::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
 | `cRandom::seed(unsigned int)` | Matching | 100.00% | 176 |
 | `waitGifDma()` | Matching | 100.00% | 56 |
+| `cRandom::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
 
 ### `camera/bxcamera` (descriptive)
 
@@ -11082,14 +11082,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `createVideoPlayer()` | Matching | 100.00% | 192 |
 | `cPS2VideoPlayer::drainStream(int)` | Matching | 100.00% | 80 |
 | `func_002BABC0(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `cPS2VideoPlayer::isFinished` | Matching | 100.00% | 8 |
+| `cPS2VideoPlayer::play(char const *, int)` | Matching | 100.00% | 688 |
+| `cPS2VideoPlayer::readInput` | Matching | 100.00% | 256 |
+| `cPS2VideoPlayer::showNextPicture(int)` | Matching | 100.00% | 392 |
 | `cPS2VideoPlayer::shutDown` | Matching | 100.00% | 96 |
 | `supplyDataCallback(tMpeg *, void *, void *)` | Matching | 100.00% | 48 |
 | `cPS2VideoPlayer::supplyData(tMpeg *, void *)` | Matching | 100.00% | 296 |
-| `cPS2VideoPlayer::unknownSlot1(char const *, int)` | Matching | 100.00% | 688 |
-| `cPS2VideoPlayer::unknownSlot2` | Matching | 100.00% | 256 |
-| `cPS2VideoPlayer::unknownSlot3(int)` | Matching | 100.00% | 392 |
-| `cPS2VideoPlayer::unknownSlot4` | Matching | 100.00% | 8 |
-| `cPS2VideoPlayer::unknownSlot5` | Matching | 100.00% | 8 |
+| `cPS2VideoPlayer::wasSkipped` | Matching | 100.00% | 8 |
 | `cPS2VideoPlayer::drawPicture(tMpeg *, unsigned char *)` | Partial | 85.09% | 376 |
 
 ### `video/videomodule` (descriptive)
