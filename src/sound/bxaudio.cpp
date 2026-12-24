@@ -52,6 +52,24 @@ void SayEventStart(cBXAudio* audio); // unnamed
 void FreeNarratorBreakpoints(cBXAudio* audio); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
+// Two inline functions that are no members: the unit would have a copy of an inline member, and retail has none.
+// Descriptive name: frees the sound programs of the boards.
+static inline void freeBoardPrograms(cBXAudio* audio)
+{
+    for (int i = 0; i < 10; i++) {
+        audio->Unknown745C[i].Free();
+        audio->Unknown777C[i].Free();
+        audio->Unknown7A9C[i].Free();
+    }
+}
+
+// Sets one control's duck level and applies it (SSX 3's ApplyDuck, a member there).
+static inline void applyDuck(cBXAudio* audio, int control, float level)
+{
+    audio->mDuckLevel[control] = level;
+    audio->mSoundVolume[control].appliedVolume = audio->mSoundVolume[control].curVolume * level;
+}
+
 INCLUDE_RODATA("sound/bxaudio", D_0039E970);
 
 INCLUDE_RODATA("sound/bxaudio", D_0039E988);
@@ -148,7 +166,7 @@ INCLUDE_ASM("sound/bxaudio", _$_8cBXAudio);
 #ifdef SKIP_ASM
 cBXAudio::~cBXAudio()
 {
-    FreeBoardPrograms();
+    freeBoardPrograms(this);
     FreeNarratorBreakpoints(this);
     PurgeScriptSpeech();
 }
@@ -802,7 +820,7 @@ extern const char* kpBoardSoundFilename; // the board sound programs' .INF file
 void cBXAudio::LoadBoardPrograms()
 {
     FileParser file(kpBoardSoundFilename, 0x10);
-    FreeBoardPrograms();
+    freeBoardPrograms(this);
     func_0021A7C8(&Unknown745C[0], &file, "PACK", "GLIDE");
     func_0021A7C8(&Unknown745C[1], &file, "POWDER", "GLIDE");
     func_0021A7C8(&Unknown745C[2], &file, "LOOSE", "GLIDE");
@@ -1052,7 +1070,7 @@ void cBXAudio::func_00211960()
     SPEECH_Deinit();
     ResumeAudio();
     StopAllRiderSounds();
-    FreeBoardPrograms();
+    freeBoardPrograms(this);
     FreeNarratorBreakpoints(this);
     Unknown7DCC = 0;
     Unknown7DD0 = 0;
@@ -1252,32 +1270,32 @@ void cBXAudio::UpdateDuck()
             }
         }
         if (mCurDuck == 0) {
-            ApplyDuck(1, mDuckCurValue);
-            ApplyDuck(2, mDuckCurValue);
-            ApplyDuck(3, mDuckCurValue);
-            ApplyDuck(5, mDuckCurValue);
+            applyDuck(this, 1, mDuckCurValue);
+            applyDuck(this, 2, mDuckCurValue);
+            applyDuck(this, 3, mDuckCurValue);
+            applyDuck(this, 5, mDuckCurValue);
         } else if (mCurDuck == 1) {
-            ApplyDuck(2, mDuckCurValue);
-            ApplyDuck(3, mDuckCurValue);
-            ApplyDuck(4, mDuckCurValue);
-            ApplyDuck(5, mDuckCurValue);
+            applyDuck(this, 2, mDuckCurValue);
+            applyDuck(this, 3, mDuckCurValue);
+            applyDuck(this, 4, mDuckCurValue);
+            applyDuck(this, 5, mDuckCurValue);
         } else if (mCurDuck == 2) {
-            ApplyDuck(1, mDuckCurValue);
-            ApplyDuck(4, mDuckCurValue);
-            ApplyDuck(5, mDuckCurValue);
-            ApplyDuck(6, mDuckCurValue);
+            applyDuck(this, 1, mDuckCurValue);
+            applyDuck(this, 4, mDuckCurValue);
+            applyDuck(this, 5, mDuckCurValue);
+            applyDuck(this, 6, mDuckCurValue);
         } else if (mCurDuck == 3) {
-            ApplyDuck(1, mDuckCurValue);
-            ApplyDuck(3, mDuckCurValue);
-            ApplyDuck(4, mDuckCurValue);
-            ApplyDuck(5, mDuckCurValue);
-            ApplyDuck(6, mDuckCurValue);
+            applyDuck(this, 1, mDuckCurValue);
+            applyDuck(this, 3, mDuckCurValue);
+            applyDuck(this, 4, mDuckCurValue);
+            applyDuck(this, 5, mDuckCurValue);
+            applyDuck(this, 6, mDuckCurValue);
         } else if (mCurDuck == 4) {
-            ApplyDuck(1, mDuckCurValue);
-            ApplyDuck(2, mDuckCurValue);
-            ApplyDuck(4, mDuckCurValue);
-            ApplyDuck(5, mDuckCurValue);
-            ApplyDuck(6, mDuckCurValue);
+            applyDuck(this, 1, mDuckCurValue);
+            applyDuck(this, 2, mDuckCurValue);
+            applyDuck(this, 4, mDuckCurValue);
+            applyDuck(this, 5, mDuckCurValue);
+            applyDuck(this, 6, mDuckCurValue);
         }
     }
 }
@@ -2308,7 +2326,7 @@ INCLUDE_ASM("sound/bxaudio", Tweak__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::Tweak(cBoarder* rider)
 {
-    if (func_0021E688() && rider->Unknown41C == 1) {
+    if (func_0021E690() && rider->Unknown41C == 1) {
         SFX_Begin(0, 0x77);
         OPTS_VolControl(GetCurrAppliedVolumePtr(4));
         OPTS_Position(&rider->Position);
@@ -3876,110 +3894,30 @@ void cBXAudio::func_0021E528(cBoarder* rider)
 INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$SSXAUDIO_Init__Fi);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E640__8cBXAudio);
-#ifdef SKIP_ASM
-int cBXAudio::func_0021E640()
-{
-    return Unknown6E50;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E648__8cBXAudioi);
-#ifdef SKIP_ASM
-void cBXAudio::func_0021E648(int value)
-{
-    Unknown6E54 = value;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E650__8cBXAudioi);
-#ifdef SKIP_ASM
-void cBXAudio::func_0021E650(int value)
-{
-    Unknown6E50 = value;
-    Unknown3704 = value;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E660__8cBXAudio);
-#ifdef SKIP_ASM
-void cBXAudio::func_0021E660()
-{
-    Unknown6E00 = 0;
-    Unknown6E04 = 1;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", SetRailSurface__8cBXAudioi);
-#ifdef SKIP_ASM
-void cBXAudio::SetRailSurface(int value)
-{
-    Unknown6E40 = static_cast<tRailSurface>(value);
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", GetAudioUpdateState__8cBXAudio);
-#ifdef SKIP_ASM
-int cBXAudio::GetAudioUpdateState()
-{
-    return Unknown6E34;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", GetAudioMode__8cBXAudio);
-#ifdef SKIP_ASM
-int cBXAudio::GetAudioMode()
-{
-    return Unknown3838;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E688__8cBXAudio);
-#ifdef SKIP_ASM
-int cBXAudio::func_0021E688()
-{
-    return Unknown3844;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E690__8cBXAudio);
-#ifdef SKIP_ASM
-int cBXAudio::func_0021E690()
-{
-    return func_0021E688();
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E6B0__8cBXAudio);
-#ifdef SKIP_ASM
-float cBXAudio::func_0021E6B0()
-{
-    return Unknown383C;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", GetPreset__8cBXAudio);
-#ifdef SKIP_ASM
-int cBXAudio::GetPreset()
-{
-    return mPreset;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", SndRand__8cBXAudio);
-#ifdef SKIP_ASM
-unsigned int cBXAudio::SndRand()
-{
-    return BXrand();
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E6E0__8cBXAudioi);
-#ifdef SKIP_ASM
-void cBXAudio::func_0021E6E0(int value)
-{
-    Unknown7DD0 = value;
-}
-#endif
 
 INCLUDE_RODATA("sound/bxaudio", D_0039F1F8);
 
@@ -3988,24 +3926,10 @@ INCLUDE_RODATA("sound/bxaudio", _vt$8cBXAudio);
 INCLUDE_ASM("sound/bxaudio", __tf8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", _$_15tAudioUnknown50);
-#ifdef SKIP_ASM
-tAudioUnknown50::~tAudioUnknown50()
-{
-    delete Unknown00;
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E788);
 
 INCLUDE_ASM("sound/bxaudio", SetPitchBend__20cBankMonitorInstancei);
-#ifdef SKIP_ASM
-void cBankMonitorInstance::SetPitchBend(int bend)
-{
-    SNDSYS_entercritical();
-    SNDpitchbend(mHandle, bend);
-    SNDSYS_leavecritical();
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E820__FPv);
 #ifdef SKIP_ASM

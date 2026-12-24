@@ -660,7 +660,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_002712E8__10cFE3DSound);
 #ifdef SKIP_ASM
 int cFE3DSound::func_002712E8()
 {
-    return gpBXAudio->func_0021E688();
+    return gpBXAudio->func_0021E690();
 }
 #endif
 

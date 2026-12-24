@@ -13,6 +13,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include "ui/overlaycolours.h"
+#include "render/unknown337fe8.h"
 
 unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count); // copies count characters
 void narrowTextPart(char* out, const unsigned short* text, int count); // the same, narrowing them

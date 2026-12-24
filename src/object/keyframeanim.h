@@ -1,7 +1,5 @@
 #ifndef OBJECT_KEYFRAMEANIM_H
 #define OBJECT_KEYFRAMEANIM_H
-// Inline functions have out-of-line copies in object/keyframeanim (#pragma implementation in the .cpp).
-#pragma interface
 
 #include "common.h"
 #include "math/matrix.h"
@@ -76,7 +74,7 @@ public:
 
     cAnimFrame() { init(); }
     cAnimFrame(const tAnimRecord* record, float time);
-    virtual ~cAnimFrame();
+    virtual ~cAnimFrame() {}
     virtual void update(float time);
     void init();
     // SSX 3 name; Tricky's also updates the animation to time.
@@ -91,9 +89,9 @@ public:
     void transform(const t4Matrix& matrix); // PSP name
     void writeToReplayFrame(class cBxReplayFrame* data);
     void readFromReplayFrame(class cBxReplayFrame* data);
-    virtual ~cMeshAnimFrame();
+    virtual ~cMeshAnimFrame() {}
     virtual void update(float time);
-    void init();
+    void init() { FrameMatrix = t4Matrix::Identity; }
     const t4Matrix& getFrameMatrix() const { return FrameMatrix; } // PSP name
 
     /* 0x90 */ t4Matrix FrameMatrix;
@@ -104,13 +102,13 @@ class cCamAnimFrame : public cAnimFrame {
 public:
     cCamAnimFrame() {} // inlined in the camera nodes, as in SSX 3
     cCamAnimFrame(const tAnimRecord* record, float time);
-    virtual ~cCamAnimFrame();
+    virtual ~cCamAnimFrame() {}
     virtual void update(float time);
     // The time is ignored (the PSP build's linkonce version does the same).
-    void setAnimRecord(tAnimRecord* record, float time);
-    void getAngles(t3Vector& angles) const { angles = t3Vector(Vals[3], Vals[4], Vals[5]); } // channels 3-5
+    void setAnimRecord(tAnimRecord* record, float time) { AnimRecord = record; }
     void getPosition(t4Vector& position) const { position = t4Vector(Vals[0], Vals[1], Vals[2], 1.0f); } // channels 0-2
-    void getFocalLength(float& focalLength) const; // channel 11
+    void getAngles(t3Vector& angles) const { angles = t3Vector(Vals[3], Vals[4], Vals[5]); } // channels 3-5
+    void getFocalLength(float& focalLength) const { focalLength = Vals[11]; } // channel 11
 };
 
 #endif /* OBJECT_KEYFRAMEANIM_H */

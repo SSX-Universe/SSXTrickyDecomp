@@ -52,8 +52,6 @@ public:
     /* 0x36C */ int Slots[0x6C]; // the id of each entry's object (-1 for none)
 };
 
-// Descriptive name: empties the table of the scrolled models.
-void clearUVScrollModels(); // clears a 0x600-byte table
 void func_00115DB8(cAIWorld* world); // the same as clear
 // Called with a cAIWorld, which it doesn't use.
 // Descriptive name: puts the course's objects back as they were, and frees what was made for them.

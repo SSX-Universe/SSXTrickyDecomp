@@ -1,9 +1,8 @@
 #ifndef UI_REPLAYOVERLAY_H
 #define UI_REPLAYOVERLAY_H
 
-// The two overlays of a replay. The inline functions have out-of-line copies in the unit (#pragma implementation in
-// the .cpp).
-#pragma interface
+// The two overlays of a replay. GCC writes the inline functions of both classes in ui/replayoverlay, after its static
+// initialiser, the last one declared first.
 
 #include "replay/replay.h"
 #include "ui/saveoverlay.h"
@@ -129,7 +128,7 @@ public:
     void func_001F0580() { playBackSound(); }
     void func_001F0578() { playMoveSound(); }
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
-    virtual int getInput() { return getPressed(-1); }
+    virtual int getInput();
     virtual void callbackWriteEnd();
     virtual void func_001D3AE0();
     virtual int callbackWriteUpdate(int remaining);

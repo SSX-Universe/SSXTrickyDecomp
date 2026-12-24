@@ -5,7 +5,6 @@
 #endif
 
 #ifdef SKIP_ASM
-#pragma implementation "replayoverlay.h"
 #include "ui/replayoverlay.h"
 #include "camera/camcontrol.h"
 #include "input/padcache.h"
@@ -1524,8 +1523,14 @@ void cReplayOverlay::callbackWriteEnd()
 #endif
 
 INCLUDE_ASM("ui/replayoverlay", getInput__14cReplayOverlay);
+#ifdef SKIP_ASM
+int cReplayOverlay::getInput()
+{
+    return getPressed(-1);
+}
+#endif
 
-INCLUDE_ASM("ui/replayoverlay", _GLOBAL_$I$func_001F0588__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", _GLOBAL_$I$__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F0560__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM

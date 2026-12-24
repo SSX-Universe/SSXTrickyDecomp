@@ -8,7 +8,7 @@
 #include "ai/trickname.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
-#include "render/unknown337fe8.h"
+#include "render/bxps2tex.h"
 
 class cUnknownTextTable;
 

@@ -6,6 +6,7 @@
 #include "camera/camera.h"
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
+#include "object/railmannode.h"
 
 extern cBxCache D_003464B0;
 
@@ -141,7 +142,7 @@ void resetObjects(cAIWorld* world)
             item->UnknownE4 = 0;
         }
     }
-    clearUVScrollModels();
+    cUVScrollNode::clearUVScrollModels();
 }
 #endif
 
