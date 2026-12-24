@@ -28,7 +28,9 @@ public:
     // after them directly.
     float getUnknown08() const { return Unknown08; }
     int getUnknown40() const { return Unknown40; }
-    // In line in cBXAudio::func_0021B828, where one arm of a choice reads it through this.
+    // Descriptive name. Every read of it from outside the class uses this: the audio's three (func_00215370, func_002174F8
+    // and func_0021B828, which needs it), func_00235170 and the rider's update. SSX 3's class has such getters for its
+    // air times (getCurrentAirTime, a PSP name).
     float getUnknown44() const { return Unknown44; }
     void reset();
     void func_00123B10();
