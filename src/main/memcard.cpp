@@ -2127,7 +2127,6 @@ INCLUDE_ASM("main/memcard", func_001D3B48__FPv);
 #include "render/lightman.h"
 #include "main/memcard.h"
 
-cLightMan* cLightMan::TheLightMan = 0;
 #ifndef SKIP_ASM
 // The C++ build defines it above the functions: the static initialiser is named after it.
 bool cMCOverlayManager::mSaveInProgress = false;

@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "bx/ps2main.h"
 #include "eekernel.h"
 #include <string.h>
@@ -303,22 +306,6 @@ INCLUDE_ASM("bx/ps2main", _$_13cExecutionMan);
 INCLUDE_ASM("bx/ps2main", __tf13cExecutionMan);
 
 INCLUDE_ASM("bx/ps2main", func_00182CC8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_00182CC8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("bx/ps2main", _vt$13cExecutionMan);
 

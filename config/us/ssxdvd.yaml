@@ -586,7 +586,8 @@ segments:
       - [0x23e7d8, .data, _Unknown/tu_001C7290]
       - [0x23e810, .data, render/fogman]
       - [0x23fdf0, .data, _Unknown/tu_001CAEF8]
-      - [0x23ffb8, .data, main/memcard]
+      - [0x23ffb8, .data, render/lightman]
+      - [0x23ffbc, .data, main/memcard]
       - [0x240010, .data, ui/mockupeditor]
       - [0x240018, .data, render/ps2graphicsman]
       - [0x2400b0, .data, ui/replayoverlay]
@@ -727,11 +728,13 @@ segments:
       - [0x280b98, .rodata, _Unknown/tu_0016E4C0]
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, _Unknown/tu_0016E6B0]
+      - [0x281840, rodata]  # the literals and type names of units behind _Unknown/tu_0016E6B0, nothing reads them; which units isn't proved
       - [0x2824b0, .rodata, _Unknown/tu_00170470]
       - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x282b10, .rodata, _Unknown/tu_001714C0]
       - [0x283160, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x283170, .rodata, _Unknown/tu_001720C0]
+      - [0x2837b0, rodata]  # the literals and type names of a unit behind _Unknown/tu_001720C0, nothing reads them; which unit isn't proved
       - [0x283df0, .rodata, _Unknown/tu_001731F8]
       - [0x2847f0, rodata]
       - [0x284800, .rodata, camera/camcontrol]

@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
 #include "render/font.h"
 #include "_Unknown/tu_0017CC48.h"
 #include "bx/appman.h"
@@ -640,42 +641,9 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, fl
 
 INCLUDE_ASM("render/font", _GLOBAL_$I$linkFont__5cFontPCcii);
 
-
 INCLUDE_ASM("render/font", func_0019E720__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_0019E720(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("render/font", func_0019E760__FPv);
-#ifdef SKIP_ASM
-// And again.
-void func_0019E760(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("render/font", D_0038CA18);
 
