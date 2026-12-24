@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "object/railmannode.h"
+#include "bx/appman.h"
+#include "object/rigidbody.h"
 #include "object/nodereplay.h"
 #include "ui/overlaycolours.h"
 #endif
