@@ -371,10 +371,14 @@ bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 
 INCLUDE_ASM("path/basepath", _GLOBAL_$I$initPath__5cPathPc);
 #ifdef SKIP_ASM
-static const t3Vector D_003CE228 = t3Vector(1.0f, 0.0f, 1.0f);
-static const t3Vector D_003CE218 = t3Vector(0.5f, 0.0f, 0.5f);
-static const t3Vector D_003CE208 = t3Vector(0.0f, 0.0f, 1.0f);
-static const t3Vector D_003CE1F8 = t3Vector(0.0f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector BasePathMagenta = t3Vector(1.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector BasePathPurple = t3Vector(0.5f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector BasePathBlue = t3Vector(0.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector BasePathDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/basepath", populateData__5cPathPcii);

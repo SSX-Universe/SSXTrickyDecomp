@@ -8,4 +8,4 @@ void* gDefaultHeap = 0;
 int D_003BB980 = 0;
 int D_003BB984 = 0;
 int D_003BB988 = 0;
-const char* D_003BB98C = 0;
+const char* gDefaultBlockName = 0;

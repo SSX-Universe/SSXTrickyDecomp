@@ -157,7 +157,7 @@ void cAI::InitPlayers()
     }
     AsyncFile1.func_0023BE90("data/char/texps2.big", 0x10);
     AsyncFile0.func_0023BE90("data/char/mdlps2.big", 0x10);
-    Unknown124.func_00201C10(&AsyncFile0, 0, &AsyncFile1);
+    Unknown124.setArchives(&AsyncFile0, 0, &AsyncFile1);
 }
 #endif
 
@@ -242,7 +242,7 @@ void cAI::func_00111108(int load, int restart)
         } else {
             for (int i = 0; i < roster->Count; i++) {
                 tBoarderLoadFlags options;
-                options.func_00201A98();
+                options.setForRace();
                 if (UnknownE0 || UnknownDC) {
                     Unknown124.loadBoarder(Boarders[i], 1, options);
                 } else {
@@ -792,7 +792,7 @@ void cAI::updateModelLoad()
     if (Unknown4FC == -2) {
         Unknown4FC = 0;
         tBoarderLoadFlags flags;
-        flags.func_00201A98();
+        flags.setForRace();
         Unknown500 = Unknown124.startLoad(Boarders[Unknown4FC], 1, flags);
     }
     if (Unknown500 >= 0) {
@@ -806,7 +806,7 @@ void cAI::updateModelLoad()
             if (Unknown4FC < NumberOfRidersAllocated) {
                 idle = false;
                 tBoarderLoadFlags flags;
-                flags.func_00201A98();
+                flags.setForRace();
                 Unknown500 = Unknown124.startLoad(Boarders[Unknown4FC], 1, flags);
             } else {
                 Unknown4FC = -1;
@@ -907,7 +907,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 5;
     }
     if (State == 5) {
-        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->func_00175E50() || ai.checkSkip()) {
+        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->isScriptPlaying() || ai.checkSkip()) {
             State = 6;
         }
     }
@@ -932,7 +932,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 9;
     }
     if (State == 9) {
-        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->func_00175E50()) {
+        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->isScriptPlaying()) {
             State = 0xA;
         } else if (ai.checkSkip()) {
             State = 0xE;
@@ -961,7 +961,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 13;
     }
     if (State == 13) {
-        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->func_00175E50() || ai.checkSkip()) {
+        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->isScriptPlaying() || ai.checkSkip()) {
             State = 14;
         }
     }
@@ -1180,11 +1180,11 @@ void cRaceHandler::OnUpdate(cAI& ai)
         int finished = 1;
         if (ai.NumberOfPlayersAllocated > 0) {
             for (int i = 0; i < ai.NumberOfPlayersAllocated && finished; i++) {
-                finished = ai.Players[i]->func_0011D998();
+                finished = ai.Players[i]->hasFinishedWaiting();
             }
         } else {
             for (int i = 0; i < ai.NumberOfRidersAllocated && finished; i++) {
-                finished = ai.Boarders[i]->func_0011D998();
+                finished = ai.Boarders[i]->hasFinishedWaiting();
             }
         }
         if (finished) {
@@ -1209,10 +1209,10 @@ void cAI::func_00113A88()
     for (int i = 0; i < NumberOfPlayersAllocated; i++) {
         cPlayer* player = Players[i];
         if (UnknownE4[i] && player->Input->isExact(31)) {
-            player->getViewCamera()->func_001776F0(1);
+            player->getViewCamera()->setEyesView(1);
         } else {
             UnknownE4[i] = player->Input->isExactPressed(31);
-            player->getViewCamera()->func_001776F0(0);
+            player->getViewCamera()->setEyesView(0);
         }
     }
 }
@@ -1439,7 +1439,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         Unknown04 = kEndRaceStep3;
     }
     if (Unknown04 == kEndRaceStep3) {
-        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->func_00175E50()) {
+        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->isScriptPlaying()) {
             Unknown04 = kEndRaceStep4;
         } else if (ai.checkSkip()) {
             Unknown04 = kEndRaceStep8;
@@ -1465,7 +1465,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         Unknown04 = kEndRaceStep7;
     }
     if (Unknown04 == kEndRaceStep7) {
-        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->func_00175E50() || ai.checkSkip()) {
+        if (!cAppMan::TheAppMan->Game->getView(0)->Camera->isScriptPlaying() || ai.checkSkip()) {
             Unknown04 = kEndRaceStep8;
         }
     }

@@ -86,7 +86,8 @@ struct tVertexRuns {
 // These walk a packet's tags, scale its vertices and return the tag after it (unnamed).
 tDmaTag* func_00204638(tDmaTag* packet, float scale);
 tDmaTag* func_00204810(tDmaTag* tag, float scale);
-tDmaTag* func_002049B0(tDmaTag* tag, float scale, int count);
+// Descriptive name: scales the vertices of a track's packet.
+tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count);
 tDmaTag* func_00204B80(tDmaTag* packet, float scale);
 tDmaTag* func_00204CB8(tDmaTag* packet, float scale);
 tDmaTag* func_00204E00(tDmaTag* packet, float scale);

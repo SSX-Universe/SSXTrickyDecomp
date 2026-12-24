@@ -34,8 +34,8 @@ REQUESTSTRUCTtag* locaterequest(int id);
 void releaserequest(REQUESTSTRUCTtag* req);
 int ASYNCFILE_cancel(int handle);
 void loadfilesizecallback(int op, int result, void* data);
-extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern int (*D_003BB95C)(void* block);                              // and its free
+extern void* (*gFileAlloc)(const char* name, int size, int flags); // the file library's allocator
+extern int (*gFileFree)(void* block);                              // and its free
 REQUESTSTRUCTtag* request = 0;                                // the request array
 static int numrequests;                                              // the number of requests in it
 static REQUESTQUEUE freequeue;                                     // the free requests
@@ -114,7 +114,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", releaserequest__FP16REQUESTSTRUCTtag);
 void releaserequest(REQUESTSTRUCTtag* req)
 {
     if (req->cancelflag != 0 && (unsigned int)req->loadaddr >= 2) {
-        D_003BB95C(req->loadaddr);
+        gFileFree(req->loadaddr);
     }
     req->fop = 0;
     req->id &= 0xFF;
@@ -201,7 +201,7 @@ void loadfilesizecallback(int op, int result, void* data)
         int memtype = req->readsize;
         char* buffer;
         req->readsize = 0x7FFFFFFF;
-        buffer = (char*)D_003BB958("ASYNCFILEBUF", size, memtype);
+        buffer = (char*)gFileAlloc("ASYNCFILEBUF", size, memtype);
         req->loadaddr = buffer;
         req->destaddr = buffer;
         req->fop = FILESYS_read(req->fhandle, req->foffset, buffer, 0x8000, 99, req);
@@ -273,7 +273,7 @@ void ASYNCFILE_init(int requests, int memtype)
     int i;
     if (request == 0 && requests <= 0x100) {
         numrequests = requests;
-        request = (REQUESTSTRUCTtag*)D_003BB958("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
+        request = (REQUESTSTRUCTtag*)gFileAlloc("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
         freequeue.head = request;
         freequeue.tail = &request[requests - 1];
         MUTEX_create(&mutex);
@@ -314,7 +314,7 @@ void ASYNCFILE_restore(void)
             }
             THREAD_yield(0);
         }
-        D_003BB95C(request);
+        gFileFree(request);
         MUTEX_destroy(&mutex);
         request = 0;
     }

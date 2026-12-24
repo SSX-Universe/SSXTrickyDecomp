@@ -63,7 +63,7 @@ int MEMCLASS_create(int classID, const char* name, void* memory, int size, int m
     mem->mutex = 0;
     FREE_add(mem, block);
     if (lock) {
-        mem->mutex = func_002CF468();
+        mem->mutex = createThreadLock();
     }
     return block->size;
 }
@@ -80,7 +80,7 @@ int MEMCLASS_remove(int classID)
     mem = memclass[classID];
     if (mem) {
         if (mem->mutex) {
-            func_002CF4B0(mem->mutex);
+            deleteThreadLock(mem->mutex);
         }
         MEM_fill(mem, 0, sizeof(MEMCLASS));
         memclass[classID] = 0;

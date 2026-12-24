@@ -297,10 +297,14 @@ void pathREAD_float(float* dest, const char* src)
 
 INCLUDE_ASM("path/pathsys", _GLOBAL_$I$loadPaths__8cPathSysPCc);
 #ifdef SKIP_ASM
-static const t3Vector D_003CE268 = t3Vector(1.0f, 0.0f, 1.0f);
-static const t3Vector D_003CE258 = t3Vector(0.5f, 0.0f, 0.5f);
-static const t3Vector D_003CE248 = t3Vector(0.0f, 0.0f, 1.0f);
-static const t3Vector D_003CE238 = t3Vector(0.0f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector PathSysMagenta = t3Vector(1.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector PathSysPurple = t3Vector(0.5f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector PathSysBlue = t3Vector(0.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector PathSysDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/pathsys", func_001987D0__FPv);

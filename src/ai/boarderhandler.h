@@ -237,8 +237,10 @@ public:
     void update(const tControlCmd& cmd);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    int func_001065C8();
-    int func_001065F0();
+    // Descriptive name: whether the rider has stood behind the finish line for four seconds.
+    int isFinishWaitOver();
+    // Descriptive name: whether the rider's reaction to the result is over.
+    int isReactionDone();
 };
 
 // 0x810 (control state 22). Size 0x20.

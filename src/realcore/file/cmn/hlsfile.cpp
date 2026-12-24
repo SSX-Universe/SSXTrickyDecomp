@@ -21,8 +21,8 @@ struct FILELISTREQUEST {
     /* 0x10 */ int abortflag;
 };
 int sync_priority = 100; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
-extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern int (*D_003BB95C)(void* block);                              // and its free
+extern void* (*gFileAlloc)(const char* name, int size, int flags); // the file library's allocator
+extern int (*gFileFree)(void* block);                              // and its free
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 
@@ -97,7 +97,7 @@ int loadfileatom(int priority, void* data)
     }
     pri = priority - 1;
     size = FILESYS_sizesync(handle, pri);
-    buffer = D_003BB958(req->name, size, req->parm);
+    buffer = gFileAlloc(req->name, size, req->parm);
     if (buffer == 0) {
         FILESYS_closesync(handle, pri);
         return 0;
@@ -148,7 +148,7 @@ int loadfilesizeatom(int priority, void* data)
     }
     pri = priority - 1;
     size = FILESYS_sizesync(handle, pri);
-    buffer = D_003BB958(req->name, size, req->parm);
+    buffer = gFileAlloc(req->name, size, req->parm);
     if (buffer == 0) {
         FILESYS_closesync(handle, pri);
         return 0;
@@ -309,24 +309,24 @@ int loadbigheaderatom(int priority, void* data)
     char* full;
 
     if (FILESYS_opensync(req->name, 1, priority, &handle)) {
-        header = (char*)D_003BB958(req->name, 0xA90, req->parm);
+        header = (char*)gFileAlloc(req->name, 0xA90, req->parm);
         if (header != 0) {
             FILESYS_readsync(handle, 0, header, 0xA90, priority - 1);
             if (!BIG_typeofheader(header)) {
-                D_003BB95C(header);
+                gFileFree(header);
                 FILESYS_closesync(handle, priority - 1);
                 return 0;
             }
             size = BIG_sizeofheader(header);
             if (size > 0xA90) {
-                full = (char*)D_003BB958(req->name, size, req->parm);
+                full = (char*)gFileAlloc(req->name, size, req->parm);
                 if (full == 0) {
-                    D_003BB95C(header);
+                    gFileFree(header);
                     FILESYS_closesync(handle, priority - 1);
                     return 0;
                 }
                 MEM_copy(full, header, 0xA90);
-                D_003BB95C(header);
+                gFileFree(header);
                 header = full;
                 FILESYS_readsync(handle, 0xA90, header + 0xA90, size - 0xA90, priority - 1);
             }

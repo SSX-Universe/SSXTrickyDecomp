@@ -146,7 +146,7 @@ const char* kHeadModelFilenames[14] = {
 };
 // The files of the board and character models.
 // Descriptive name: The two files of each board model (86 entries).
-tHeadTextureFiles kBoardModelFiles[86] = {
+tHeadTextureFiles kSuitTextureFilenames[86] = {
     { "|data/char/eddie1_suit.ssh", "|data/char/eddie1_boot.ssh" },
     { "|data/char/eddie2_suit.ssh", "|data/char/eddie2_boot.ssh" },
     { "|data/char/eddie3_suit.ssh", "|data/char/eddie3_boot.ssh" },

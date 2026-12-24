@@ -32,13 +32,16 @@
 
 #include "ui/overlaycolours.h"
 
-extern int D_00337774;
+extern int gReplayCameraOn;
 // Descriptive name: For each rider, the suffix of its own animations' names, or none.
 extern const char* kRiderAnimSuffix[]; // for each rider number, the suffix of the names of its own animations, or none
 // The jolt updateFade adds to the view (descriptive names in the comments).
-extern int D_003365F4;   // the frames the short one has left
-extern bool D_003365F8;  // whether the long one runs
-extern float D_003365FC; // its time
+// Descriptive name: how many frames the view stays black.
+extern int gBlackFrames;
+// Descriptive name: whether the view's fade runs.
+extern bool gFadeRunning;
+// Descriptive name: how long the view's fade has run.
+extern float gFadeTime;
 extern float D_00336600;
 
 void PlayNarratorLines(cBXAudio* audio, int id);
@@ -51,7 +54,7 @@ float hermite(float from, float to, float fromSlope, float toSlope, float amount
 // Descriptive name: finds the riders in the first two places, and those before and after the first in the list.
 void findLeaders(int* first, int* second, int* before, int* after);
 
-extern cBxCamera D_003368B0;
+extern cBxCamera gReplayCamera;
 
 int pushOffGround(t3Vector* position, const t3Vector* target, float size);
 
@@ -76,7 +79,8 @@ static tRGB CameraMagenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names
 static tRGB CameraPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB CameraBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB CameraNavy = tRGB(0.0f, 0.0f, 0.5f);
-cBxCamera D_00335730;
+// Descriptive name: the camera whose place the "manual target" mode takes.
+cBxCamera gManualCamera;
 #endif
 
 INCLUDE_ASM("camera/bxcamera", updatePosition__10tCamTarget);
@@ -143,9 +147,9 @@ INCLUDE_ASM("camera/bxcamera", __9cBxCamera);
 #ifdef SKIP_ASM
 cBxCamera::cBxCamera()
 {
-    D_003365F4 = 0;
-    D_003365F8 = false;
-    D_003365FC = 0.0f;
+    gBlackFrames = 0;
+    gFadeRunning = false;
+    gFadeTime = 0.0f;
     D_00336600 = 0.0f;
     resetToDefault();
 }
@@ -160,12 +164,12 @@ void cBxCamera::setAtStart()
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", func_00173A60__9cBxCamera);
+INCLUDE_ASM("camera/bxcamera", restartActiveView__9cBxCamera);
 #ifdef SKIP_ASM
-void cBxCamera::func_00173A60()
+void cBxCamera::restartActiveView()
 {
-    if (D_00337774) {
-        D_003368B0.restartView();
+    if (gReplayCameraOn) {
+        gReplayCamera.restartView();
     } else {
         restartView();
     }
@@ -224,8 +228,8 @@ INCLUDE_ASM("camera/bxcamera", getSharedShot__9cBxCamera);
 // 71.7%, see doc/problematic_functions.md
 const tCamShot* cBxCamera::getSharedShot()
 {
-    if (D_00337774 && this != &D_003368B0) {
-        return D_003368B0.getSharedShot();
+    if (gReplayCameraOn && this != &gReplayCamera) {
+        return gReplayCamera.getSharedShot();
     }
     return &Shot;
 }
@@ -256,8 +260,8 @@ INCLUDE_ASM("camera/bxcamera", setRider__9cBxCameraP8cBoarder);
 // list of riders, and at 14 the place of each rider's character.
 void cBxCamera::setRider(cBoarder* rider)
 {
-    if (this != &D_003368B0) {
-        D_003368B0.setRider(rider);
+    if (this != &gReplayCamera) {
+        gReplayCamera.setRider(rider);
     }
     Targets[0].Boarder = rider;
     for (int j = 14; j < 26; j++) {
@@ -530,20 +534,20 @@ INCLUDE_ASM("camera/bxcamera", updateFade__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::updateFade()
 {
-    if (D_003365F8) {
-        Shot.Brightness = hermite(0.7f, 0.0f, 1.6f, 0.0f, D_003365FC / 0.6f);
+    if (gFadeRunning) {
+        Shot.Brightness = hermite(0.7f, 0.0f, 1.6f, 0.0f, gFadeTime / 0.6f);
         if (Shot.Brightness > 0.99f) {
             Shot.Brightness = 0.99f;
         }
-        D_003365FC += 1.0f / 60.0f;
-        if (D_003365FC >= 0.6f) {
-            D_003365F8 = false;
+        gFadeTime += 1.0f / 60.0f;
+        if (gFadeTime >= 0.6f) {
+            gFadeRunning = false;
         }
     } else {
         Shot.Brightness = 0.0f;
     }
-    if (D_003365F4 > 0) {
-        D_003365F4--;
+    if (gBlackFrames > 0) {
+        gBlackFrames--;
         Shot.Brightness = 1.0f;
     }
 }
@@ -553,19 +557,19 @@ INCLUDE_ASM("camera/bxcamera", startFade__Fv);
 #ifdef SKIP_ASM
 void startFade()
 {
-    D_003365FC = 0.0f;
-    D_003365F8 = true;
+    gFadeTime = 0.0f;
+    gFadeRunning = true;
 }
 #endif
 
 INCLUDE_ASM("camera/bxcamera", startBlack__Fv);
 #ifdef SKIP_ASM
-void startBlack() { D_003365F4 = 10; }
+void startBlack() { gBlackFrames = 10; }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", func_00174C58__9cBxCameraR9CamCamera);
+INCLUDE_ASM("camera/bxcamera", finishShot__9cBxCameraR9CamCamera);
 #ifdef SKIP_ASM
-void cBxCamera::func_00174C58(CamCamera& camera)
+void cBxCamera::finishShot(CamCamera& camera)
 {
     Shot.NearPlane = camera.Data->Unknown168;
     updateFade();
@@ -597,21 +601,22 @@ void cBxCamera::useCamera(const char* name)
         Unknown00C = 0;
     }
     updateCamera(name);
-    func_00174C58(camera);
+    finishShot(camera);
 }
 #endif
 
 // In retail's .data these come before the guards of blendCameras' statics.
 #include "camera/bxcamera.h"
 
-extern cBxCamera D_00335730;
-cBxCamera* D_003365F0 = &D_00335730;
-int D_003365F4 = 0;
-bool D_003365F8 = false;
-float D_003365FC = 0.0f;
+extern cBxCamera gManualCamera;
+// Descriptive name: points at gManualCamera.
+cBxCamera* gpManualCamera = &gManualCamera;
+int gBlackFrames = 0;
+bool gFadeRunning = false;
+float gFadeTime = 0.0f;
 float D_00336600 = 0.0f;
 extern const char D_00382DE0[]; // empty
-tCamModeName D_00336608[8] = {
+tCamModeName kCameraModeNames[8] = {
     { 1, "chase reverse" },
     { 2, "chase board" },
     { 3, "chase eyes" },
@@ -646,7 +651,7 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
         WantedShot = second;
         WantedShot.Unknown30 = CAMSHOTVALUE_0;
         moveView();
-        func_00174C58(secondCamera);
+        finishShot(secondCamera);
         Unknown018 = 1;
         return 1;
     }
@@ -657,7 +662,7 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
     WantedShot.Unknown18 = first.Unknown18 + (second.Unknown18 - first.Unknown18) * amount;
     WantedShot.Unknown30 = CAMSHOTVALUE_0;
     moveView();
-    func_00174C58(firstCamera);
+    finishShot(firstCamera);
     return 0;
 }
 #endif
@@ -703,7 +708,7 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
     WantedShot.Roll += angleDifference(shot.Roll, WantedShot.Roll) * amount;
     WantedShot.Unknown18 += (shot.Unknown18 - WantedShot.Unknown18) * amount;
     moveView();
-    func_00174C58(first);
+    finishShot(first);
     if (amount >= 1.0f) {
         Unknown018 = 1;
         return 1;
@@ -815,9 +820,9 @@ void cBxCamera::startScript(const char* name, int arg)
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", func_00175E50__9cBxCamera);
+INCLUDE_ASM("camera/bxcamera", isScriptPlaying__9cBxCamera);
 #ifdef SKIP_ASM
-int cBxCamera::func_00175E50()
+int cBxCamera::isScriptPlaying()
 {
     if (Unknown034 == 1 && Unknown03C == 1 && Unknown040 == 1) {
         return 0;
@@ -1023,8 +1028,8 @@ void cBxCamera::updateScript()
                 Unknown420 = true;
                 break;
             case 0x17:
-                D_003365F8 = true;
-                D_003365FC = 0.0f;
+                gFadeRunning = true;
+                gFadeTime = 0.0f;
                 D_00336600 = 0.5f;
                 break;
             case 0x21:
@@ -1365,15 +1370,15 @@ void cBxCamera::update()
     int i = 0;
     updateTargets();
     if (UnknownEA8 == 1 && !UnknownEB0) {
-        int single = D_00337774;
+        int single = gReplayCameraOn;
         while (i < 3) {
             void** file;
             if (i == 0) {
-                file = &D_00336688;
+                file = &gpTrackCameraFile;
             } else if (i == 1) {
-                file = &D_00336690;
+                file = &gpCommonCameraFile;
             } else {
-                file = &D_00336698;
+                file = &gpCameraScriptsFile;
             }
             i++;
             tCamRegionData* data = static_cast<tCamRegionData*>(getFirstRecord(file, 4));
@@ -1403,7 +1408,7 @@ void cBxCamera::update()
                             startScript(region.Data->Unknown12F, 1);
                             break;
                         }
-                        if (region.Data->Unknown160 && !func_00175E50() &&
+                        if (region.Data->Unknown160 && !isScriptPlaying() &&
                             region.check(Targets, Unknown828, 2)) {
                             if (!Unknown034 || libc__strcmp(region.Data->Unknown13E, Unknown04C.Name)) {
                                 startScript(region.Data->Unknown13E, 1);
@@ -1433,7 +1438,7 @@ void cBxCamera::update()
     }
 
     int mode = Mode;
-    if (mode != 1 && !D_00337774 && Targets[0].Boarder && Targets[0].Boarder->ControlState != CS_GetupFromSit) {
+    if (mode != 1 && !gReplayCameraOn && Targets[0].Boarder && Targets[0].Boarder->ControlState != CS_GetupFromSit) {
         if (!UnknownEB4 && (Targets[0].Boarder->getUnknown424() == 5 ||
                             Targets[0].Boarder->getUnknown424() == 6)) {
             Unknown020 += 0.029166667f;
@@ -1452,10 +1457,10 @@ void cBxCamera::update()
     }
 
     const char* name = "replay cam";
-    if (!D_00337774) {
-        for (int i = 0; D_00336608[i].Mode != 13; i++) {
-            if (D_00336608[i].Mode == mode) {
-                name = D_00336608[i].Name;
+    if (!gReplayCameraOn) {
+        for (int i = 0; kCameraModeNames[i].Mode != 13; i++) {
+            if (kCameraModeNames[i].Mode == mode) {
+                name = kCameraModeNames[i].Name;
             }
         }
     }
@@ -1470,7 +1475,7 @@ void cBxCamera::update()
         break;
     case 10: {
         {
-        const tCamShot* shot = D_003365F0->getSharedShot();
+        const tCamShot* shot = gpManualCamera->getSharedShot();
         CamCamera camera("manual target");
         tCamData* data = camera.getPosition();
         tCamLook* look = camera.getLook();
@@ -1531,11 +1536,11 @@ void cBxCamera::setMode(int mode)
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", func_001776F0__9cBxCamerai);
+INCLUDE_ASM("camera/bxcamera", setEyesView__9cBxCamerai);
 #ifdef SKIP_ASM
-void cBxCamera::func_001776F0(int value)
+void cBxCamera::setEyesView(int value)
 {
-    if (!Unknown034 && !D_00337774) {
+    if (!Unknown034 && !gReplayCameraOn) {
         if (value == 1 && Mode != 3) {
             PreviousMode = Mode;
             Unknown020 = 0.0f;
@@ -1547,12 +1552,12 @@ void cBxCamera::func_001776F0(int value)
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", func_00177758__9cBxCameraff);
+INCLUDE_ASM("camera/bxcamera", startShake__9cBxCameraff);
 #ifdef SKIP_ASM
-void cBxCamera::func_00177758(float first, float second)
+void cBxCamera::startShake(float first, float second)
 {
     CamCamera camera(Name);
-    camera.getPosition()->func_0016E8F0(first, second * camera.getPosition()->Values->Distance);
+    camera.getPosition()->setShake(first, second * camera.getPosition()->Values->Distance);
 }
 #endif
 
@@ -1614,9 +1619,9 @@ int worldToStageArea(int which, t4Vector* position, float* angle)
 }
 #endif
 
-INCLUDE_ASM("camera/bxcamera", _GLOBAL_$D$D_00335730);
+INCLUDE_ASM("camera/bxcamera", _GLOBAL_$D$gManualCamera);
 
-INCLUDE_ASM("camera/bxcamera", _GLOBAL_$I$D_00335730);
+INCLUDE_ASM("camera/bxcamera", _GLOBAL_$I$gManualCamera);
 
 INCLUDE_RODATA("camera/bxcamera", D_00383068);
 
@@ -1671,9 +1676,9 @@ INCLUDE_ASM("camera/bxcamera", func_00178150);
 INCLUDE_ASM("camera/bxcamera", func_00178180);
 
 // The rest of the unit's .data, at the end of the file.
-void* D_00336688 = 0;
+void* gpTrackCameraFile = 0;
 int D_0033668C = 0; // nothing refers to it, as 0x336694 and 0x33669C
-void* D_00336690 = 0;
+void* gpCommonCameraFile = 0;
 int D_00336694 = 0;
-void* D_00336698 = 0;
+void* gpCameraScriptsFile = 0;
 int D_0033669C = 0;

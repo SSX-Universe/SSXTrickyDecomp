@@ -10,9 +10,6 @@
 #include "math/vector.h"
 #include "render/bxshadow.h"
 
-extern t3Vector D_003D0D70;
-extern t3Vector D_003D0D80;
-extern t3Vector D_003D0D90;
 
 // The bones and the corners of the board that the shadow has to cover.
 // Descriptive name: The bones a player's shadow has to cover.

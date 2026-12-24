@@ -66,7 +66,8 @@ void cAppMan::startLoadModule(cLoadModule* module)
 
 INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 #ifdef SKIP_ASM
-extern int D_00337C5C;
+// Descriptive name: whether a frame is drawn once after its updates, and not after each of them.
+extern int gRenderAfterUpdates;
 
 // Descriptive name: runs one module: starts it, steps it while it runs, then deletes it and makes the next one.
 // Inlined in retail: written in place in RunModule, the function drops to 26%, because retail leaves the inner loop
@@ -96,7 +97,7 @@ inline void cAppMan::runOneModule()
         while (Pads->GetInputs()) {
             steps++;
             ActiveModule->unknownSlot5();
-            if (!D_00337C5C) {
+            if (!gRenderAfterUpdates) {
                 ActiveModule->unknownSlot6();
             }
             if (steps >= MaxUpdateSteps) {
@@ -104,7 +105,7 @@ inline void cAppMan::runOneModule()
                 break;
             }
         }
-        if (D_00337C5C) {
+        if (gRenderAfterUpdates) {
             if (!steps || !ActiveModule->unknownSlot6()) {
                 ExecutionMan->wait();
             } else {
@@ -206,4 +207,4 @@ INCLUDE_ASM("bx/appman", func_0017CC08);
 // that a file defines, and retail's is named after a function.
 class cApplication;
 cApplication* cAppMan::TheAppMan = 0;
-int D_00337C5C = 1;
+int gRenderAfterUpdates = 1;

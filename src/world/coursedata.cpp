@@ -56,7 +56,8 @@ struct tSpecularMap {
 };
 
 #ifdef SKIP_ASM
-extern tSpecularMap D_00346F60[24]; // two for each course: garis and garie, snows and snowe, ...
+// Descriptive name: two reflection textures for each course.
+extern tSpecularMap kSpecularMaps[24];
 
 // The head of a packed collision mesh; its faces, vertices and normals follow (descriptive name).
 struct tPackedMesh {
@@ -124,9 +125,9 @@ cCourseData::~cCourseData()
 
 INCLUDE_RODATA("world/coursedata", D_003A7B50);
 
-INCLUDE_RODATA("world/coursedata", D_003A7B58);
+INCLUDE_RODATA("world/coursedata", kPolyModelExtension);
 #ifdef SKIP_ASM
-extern const char D_003A7B58[] = ".pbd"; // the extension of the model files, util/courseresolve uses it too
+extern const char kPolyModelExtension[] = ".pbd"; // the extension of the model files, util/courseresolve uses it too
 // Descriptive names: the version of the model files, the first three bytes of a tResolveFile. No code reads the constants.
 extern const char kModelVersionMajor = 0x00;
 extern const char kModelVersionMinor = 0x15;
@@ -235,18 +236,19 @@ void loadCourse(cCourseData* obj, int course)
     }
     void* maps = REAL__loadfileadr_("data/textures/specmap.ssh", 0x10);
     int specular;
-    SHAPE* shape = SHAPE_locatez(maps, D_00346F60[map * 2].Name);
+    SHAPE* shape = SHAPE_locatez(maps, kSpecularMaps[map * 2].Name);
     if (!shape) {
         specular = cAppMan::TheAppMan->EffectsLoader->Textures[35];
     } else {
-        specular = graphicsMan->AddTexture(shape, D_00346F60[map * 2].Name, D_00346F60[map * 2].LockType);
+        specular = graphicsMan->AddTexture(shape, kSpecularMaps[map * 2].Name, kSpecularMaps[map * 2].LockType);
     }
     int environment;
-    shape = SHAPE_locatez(maps, D_00346F60[map * 2 + 1].Name);
+    shape = SHAPE_locatez(maps, kSpecularMaps[map * 2 + 1].Name);
     if (!shape) {
         environment = cAppMan::TheAppMan->EffectsLoader->Textures[36];
     } else {
-        environment = graphicsMan->AddTexture(shape, D_00346F60[map * 2 + 1].Name, D_00346F60[map * 2 + 1].LockType);
+        environment = graphicsMan->AddTexture(shape, kSpecularMaps[map * 2 + 1].Name,
+                                              kSpecularMaps[map * 2 + 1].LockType);
     }
     REAL__MEM_free(maps);
     graphicsMan->Unknown648 = environment;
@@ -263,7 +265,7 @@ void loadCourse(cCourseData* obj, int course)
         sprintf(pathFile, "|data/models/%s%s", name, kPathExtension);
     }
     sprintf(groupFile, "|data/models/%s%s", name, kGroupExtension);
-    sprintf(courseFile, "|data/models/%s%s", name, D_003A7B58);
+    sprintf(courseFile, "|data/models/%s%s", name, kPolyModelExtension);
     sprintf(textureFile, "|data/models/%s%s", name, ".ssh");
     sprintf(scriptFile, "|data/models/%s%s", name, kScriptExtension);
     sprintf(audioFile, "|data/models/%s%s", name, kAudioExtension);
@@ -1016,7 +1018,7 @@ INCLUDE_ASM("world/coursedata", func_002610E0__FPv);
 cCourseData gCourseData;
 #endif
 
-tSpecularMap D_00346F60[24] = {
+tSpecularMap kSpecularMaps[24] = {
     { "garis", GM_TEXTYPE_DYNAMIC },
     { "garie", GM_TEXTYPE_DYNAMIC },
     { "snows", GM_TEXTYPE_DYNAMIC },

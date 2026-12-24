@@ -5,9 +5,12 @@
 
 class cBxCamera;
 
-extern int D_00337770; // the rider the replay camera follows
-extern int D_00337774; // whether the replay camera is on
-extern cBxCamera D_003368B0; // the replay camera
+// Descriptive name: the rider that the replay camera follows.
+extern int gReplayCameraRider;
+// Descriptive name: whether the replay camera is on.
+extern int gReplayCameraOn;
+// Descriptive name: the replay camera.
+extern cBxCamera gReplayCamera;
 
 // The camera control node (RTTI name). Only what decompiled code uses is declared.
 class cCamControl : public cBxObjNode {
@@ -19,17 +22,20 @@ public:
     // The next three have a copy only behind this unit's static initialiser, so they were inline here; in other files retail
     // reads the variables themselves.
     // Descriptive name: whether the replay camera is on.
-    static int isReplayCameraOn() { return D_00337774; }
+    static int isReplayCameraOn() { return gReplayCameraOn; }
     // Descriptive name: the camera of the replay.
-    static cBxCamera* getReplayView() { return &D_003368B0; }
+    static cBxCamera* getReplayView() { return &gReplayCamera; }
     // Descriptive name: the rider the replay camera follows.
-    static int getReplayCameraRider() { return D_00337770; }
+    static int getReplayCameraRider() { return gReplayCameraRider; }
 };
 
-// The camera data files cCamControl loads (the three globals D_00336688/90/98 each hold a loaded file).
-extern void* D_00336688;
-extern void* D_00336690;
-extern void* D_00336698;
+// The camera data files cCamControl loads (the three globals gpTrackCameraFile/90/98 each hold a loaded file).
+// Descriptive name: the camera data of the current track.
+extern void* gpTrackCameraFile;
+// Descriptive name: the camera data that all tracks share.
+extern void* gpCommonCameraFile;
+// Descriptive name: the camera scripts.
+extern void* gpCameraScriptsFile;
 // The four values and the rider of the replay camera (unnamed): read them, set them, and step one of them.
 // Descriptive name: goes on to the next mode of the replay camera.
 void nextReplayCamera(int); // the argument is not read; both calls (in func_001EB6D0) pass 1

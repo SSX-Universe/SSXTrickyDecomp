@@ -11,7 +11,8 @@
 #include "stdio.h"
 #include "realmem.h"
 
-extern const char D_003A7B58[]; // ".pbd"
+// Descriptive name: the extension of the course's polygon model files.
+extern const char kPolyModelExtension[];
 int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
 
 // The sky models' file names, by file id.
@@ -114,7 +115,7 @@ int cCourseResolvers::load(const char* name)
 {
     char path[0x80];
     char shapes[0x80];
-    sprintf(path, "data/models/%s%s", name, D_003A7B58);
+    sprintf(path, "data/models/%s%s", name, kPolyModelExtension);
     sprintf(shapes, "data/models/%s%s", name, ".ssh");
     int index = getNumLoaded();
     if (index >= 10) {

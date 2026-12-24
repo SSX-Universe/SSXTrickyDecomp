@@ -35,7 +35,7 @@ struct MEMCLASS {
     /* 0x2C */ int align;
     /* 0x30 */ int infosize;
     /* 0x34 */ int flags;
-    /* 0x38 */ int mutex; // a semaphore of func_002CF468, or 0
+    /* 0x38 */ int mutex; // a semaphore of createThreadLock, or 0
     /* 0x3C */ int (*Unknown3C)(void); // the last argument of MEMCLASS_create (func_002CD790)
     /* 0x40 */ void* freeadr;          // freed when the class is removed at exit
 };

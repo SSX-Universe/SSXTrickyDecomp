@@ -13,7 +13,7 @@ int REAL__MEM_free(void* ptr)
     if (ptr) {
         MEMCLASS* mem = memclass[static_cast<MEMBLOCK*>(ptr)[-1].type & 0xF];
         if (mem->mutex) {
-            func_002CF4D0(mem->mutex);
+            takeThreadLock(mem->mutex);
         }
         MEMBLOCK* block = static_cast<MEMBLOCK*>(ptr) - 1;
         MEMBLOCK* prev = block->prev;
@@ -47,7 +47,7 @@ int REAL__MEM_free(void* ptr)
         }
         FREE_add(mem, block);
         if (mem->mutex) {
-            func_002CF550(mem->mutex);
+            releaseThreadLock(mem->mutex);
         }
     }
     return 1;

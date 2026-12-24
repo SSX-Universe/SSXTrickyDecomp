@@ -325,10 +325,10 @@ void cFEStateMCOverlay::onUpdate()
         if (!isOpen()) {
             getWidget(this, 0xB)->setVisible(0);
             Unknown2C78->setVisible(0);
-            D_00348028 = 0;
-        } else if (D_00348028 == 0) {
+            gMemCardPromptShown = 0;
+        } else if (gMemCardPromptShown == 0) {
             getWidget(this, 0xB)->setVisible(1);
-            D_00348028 = 1;
+            gMemCardPromptShown = 1;
             mFlash = 1.0f;
             mFlashStep = 0.01667f;
         }
@@ -1158,4 +1158,4 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf14cFE3DIconEntry);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293388);
 
-int D_00348028 = 0;
+int gMemCardPromptShown = 0;

@@ -422,5 +422,7 @@ unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question 
 // Descriptive name: The character that starts a line the scrolling text leaves empty.
 unsigned short kBlankLineMark[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
 unsigned short kWideSpace[] = { ' ', 0 };
-unsigned short D_00337E60[] = { '\\', 0 };
-unsigned short D_00337E68[] = { 0 };
+// Descriptive name: a backslash as a wide string; nothing refers to it.
+unsigned short kWideBackslash[] = { '\\', 0 };
+// Descriptive name: the empty wide string; nothing refers to it.
+unsigned short kWideEmptyString[] = { 0 };

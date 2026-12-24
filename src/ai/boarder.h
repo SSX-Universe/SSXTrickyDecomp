@@ -230,7 +230,8 @@ public:
     // Descriptive name: the camera of his view, or none without a view.
     cBxCamera* getViewCamera();
     void putAt(const t4Vector& position, const t4Vector& vector, int flag, float value, float arg);
-    int func_0011D998();
+    // Descriptive name: whether the rider has finished and stood behind the line for four seconds.
+    int hasFinishedWaiting();
     int func_0011D9E0();
     bool func_0011F488();
     void updateTimeWarp(float value);

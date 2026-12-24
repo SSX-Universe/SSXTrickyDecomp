@@ -933,13 +933,13 @@ INCLUDE_ASM("main/memcard", UpdateSaveTooBig__17cMCOverlayManager);
 void cMCOverlayManager::UpdateSaveTooBig()
 {
     if (!mpMemCard->IsBusy()) {
-        D_0033EFD8 = 0;
+        gSaveTooBigPressed = 0;
         mpMemCard->CleanUp();
         SetState(7);
     }
     if (getInput() & 0x880) {
         onAccept();
-        D_0033EFD8 = 1;
+        gSaveTooBigPressed = 1;
     }
 }
 #endif
@@ -2137,7 +2137,7 @@ int gCardInvalidBackPressed = 0;
 int gCardInvalidRetryPressed = 0;
 int gFormatConfirmed = 0;
 int gSaveFailedPressed = 0;
-int D_0033EFD8 = 0;
+int gSaveTooBigPressed = 0;
 int gNoBlocksBackPressed = 0;
 int gNoBlocksRetryPressed = 0;
 int gSavePressed = 0;

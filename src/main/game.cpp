@@ -50,7 +50,7 @@ extern int kPausedUpdateBuckets[3];
 // Descriptive name: The buckets the game merges.
 extern int kMergeBuckets[1];
 
-void func_001782A8(void* control, void* camera);
+void addPlayerCamera(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
 void loadCrowdTextures();
@@ -476,7 +476,7 @@ void cGame::createViews()
         } else if (i == 1) {
             Views[1].Camera->setView(gGameData.Options.Settings.Cameras[1]);
         }
-        func_001782A8(CamControl, Views[i].Camera);
+        addPlayerCamera(CamControl, Views[i].Camera);
         if (i < AI->getNumPlayers()) {
             int lowest = 4;
             cBoarder* rider;

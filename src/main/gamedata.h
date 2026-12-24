@@ -283,11 +283,16 @@ public:
     void setupComputer(tRiderRecord* record, tSlotValue* value, tRosterEntry* entry);
     // Descriptive name: makes the four shown stats, each the average of some of the rider's values.
     void averageStats(unsigned char* out, const unsigned char* values);
-    tEntryValue func_0016B1D0(int rider, int index);
-    tEntryValue func_0016B1F8(int rider, int index);
-    tEntryValue func_0016B220(int rider, int index);
-    tEntryValue func_0016B248(int rider, int index);
-    tEntryValue func_0016B270(int rider, int index);
+    // Descriptive name: the texture file of a rider's board.
+    tEntryValue getBoardTextureId(int rider, int index);
+    // Descriptive name: the suit and boot texture files of a rider's outfit.
+    tEntryValue getSuitTextureId(int rider, int index);
+    // Descriptive name: the body model file of a rider's outfit.
+    tEntryValue getBodyModelId(int rider, int index);
+    // Descriptive name: the head texture files of a rider's outfit.
+    tEntryValue getHeadTextureId(int rider, int index);
+    // Descriptive name: the head model file of a rider's outfit.
+    tEntryValue getHeadModelId(int rider, int index);
 };
 
 // Descriptive name: which of the three races against the rivals is next.
@@ -371,7 +376,7 @@ enum tVenue {
 };
 
 // Descriptive names: the game's modes (isCourseOpen has a mask of venues for each). An enum for the same reason; the
-// constants are only numbered, as nothing names the modes.
+// constants are only numbered, retail's names for the modes are in kGameModeNames (fe/fe3dstate.cpp).
 enum tGameMode {
     kGameMode0 = 0,
     kGameMode1 = 1,
@@ -683,16 +688,26 @@ public:
     void setBoard(int id, int value);
     void func_00164EF8(int id, int value);
     void func_00164F78(int id, bool value);
-    int func_00164AC8(int id);
-    int func_00164B60(int id);
-    int func_00164BF8(int id);
-    int func_00164C90(int id);
-    int func_00164D28(int id);
-    int func_00164B10(int id, int value);
-    int func_00164BA8(int id, int value);
-    int func_00164C40(int id, int value);
-    int func_00164CD8(int id, int value);
-    int func_00164D70(int id, int value);
+    // Descriptive name: the texture file of the board that a player chose.
+    int getSlotBoardTextureId(int id);
+    // Descriptive name: the suit texture files of the outfit that a player chose.
+    int getSlotSuitTextureId(int id);
+    // Descriptive name: the body model file of the outfit that a player chose.
+    int getSlotBodyModelId(int id);
+    // Descriptive name: the head texture files of the outfit that a player chose.
+    int getSlotHeadTextureId(int id);
+    // Descriptive name: the head model file of the outfit that a player chose.
+    int getSlotHeadModelId(int id);
+    // Descriptive name: the texture file of another board of a player's rider.
+    int getSlotBoardTextureId(int id, int value);
+    // Descriptive name: the suit texture files of another outfit of a player's rider.
+    int getSlotSuitTextureId(int id, int value);
+    // Descriptive name: the body model file of another outfit of a player's rider.
+    int getSlotBodyModelId(int id, int value);
+    // Descriptive name: the head texture files of another outfit of a player's rider.
+    int getSlotHeadTextureId(int id, int value);
+    // Descriptive name: the head model file of another outfit of a player's rider.
+    int getSlotHeadModelId(int id, int value);
     const unsigned short* func_0016B330(int course);
     const unsigned short* func_0016B3F8(int course);
     const unsigned short* func_0016B4C0(int course);
@@ -701,8 +716,10 @@ public:
     int getTrackNameId(int track); // the text id of a track
     float func_0016B6D8(int course);
     float func_0016B7B0(int course);
-    int func_0016B860(int course);
-    int func_0016B8E0(int course);
+    // Descriptive name: the help text of a venue that isn't open yet.
+    int getLockedVenueTextId(int course);
+    // Descriptive name: the help text of a venue that is open.
+    int getVenueHelpTextId(int course);
     // Descriptive name: flips one character cheat and clears the others.
     void toggleCharacterCheat(int index);
     // Descriptive name: which player is in a slot.

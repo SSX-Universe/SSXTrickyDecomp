@@ -103,7 +103,7 @@ INCLUDE_ASM("bx/asyncbigfile", __13cAsyncBigFile);
 cAsyncBigFile::cAsyncBigFile() : Unknown00(1), Unknown04(0), Unknown0C(false)
 {
     if (gBigFileUsers == 0) {
-        gBigFileMutex = func_002CF468();
+        gBigFileMutex = createThreadLock();
     }
     gBigFileUsers++;
     Unknown08 = 0;
@@ -119,7 +119,7 @@ cAsyncBigFile::~cAsyncBigFile()
         func_0023BEA0();
     }
     if (--gBigFileUsers == 0) {
-        func_002CF4B0(gBigFileMutex);
+        deleteThreadLock(gBigFileMutex);
         gBigFileMutex = 0;
     }
 }
@@ -173,12 +173,12 @@ INCLUDE_ASM("bx/asyncbigfile", func_0023BEB0__Fi);
 #ifdef SKIP_ASM
 void func_0023BEB0(int handle)
 {
-    func_002CF4D0(gBigFileMutex);
+    takeThreadLock(gBigFileMutex);
     void* data = 0;
     int size = 0;
     ASYNCFILE_release(handle, &data, &size);
     finishBigFileRequest(handle, data, size);
-    func_002CF550(gBigFileMutex);
+    releaseThreadLock(gBigFileMutex);
 }
 #endif
 
@@ -406,7 +406,7 @@ INCLUDE_ASM("bx/asyncbigfile", releaseFile__13cAsyncBigFilei);
 void cAsyncBigFile::releaseFile(int index)
 {
     if (--gBigFileRequests[index].RefCount <= 0) {
-        func_002CF4D0(gBigFileMutex);
+        takeThreadLock(gBigFileMutex);
         if (gBigFileRequests[index].Status == 2) {
             cancelLoad(&gBigFileRequests[index]);
         }
@@ -418,7 +418,7 @@ void cAsyncBigFile::releaseFile(int index)
         }
         MEM_fill(&gBigFileRequests[index], 0, sizeof(tBigFileRequest));
         Unknown08 = 0;
-        func_002CF550(gBigFileMutex);
+        releaseThreadLock(gBigFileMutex);
     }
 }
 #endif

@@ -11,17 +11,17 @@
 #include "ui/overlaydefaults.h"
 #endif
 
-INCLUDE_ASM("ai/control/finishlinecontrol", func_001065C8__18cFinishLineControl);
+INCLUDE_ASM("ai/control/finishlinecontrol", isFinishWaitOver__18cFinishLineControl);
 #ifdef SKIP_ASM
-int cFinishLineControl::func_001065C8()
+int cFinishLineControl::isFinishWaitOver()
 {
     return cFinishLineControlState::Unknown08 > 1 && Unknown0C > 0xF0;
 }
 #endif
 
-INCLUDE_ASM("ai/control/finishlinecontrol", func_001065F0__18cFinishLineControl);
+INCLUDE_ASM("ai/control/finishlinecontrol", isReactionDone__18cFinishLineControl);
 #ifdef SKIP_ASM
-int cFinishLineControl::func_001065F0()
+int cFinishLineControl::isReactionDone()
 {
     return cFinishLineControlState::Unknown08 == 4;
 }
@@ -116,8 +116,8 @@ void cFinishLineControl::update(const tControlCmd& cmd)
 #endif
 
 #ifdef SKIP_ASM
-extern int D_00337770;
-extern cBxCamera D_003368B0;
+extern int gReplayCameraRider;
+extern cBxCamera gReplayCamera;
 
 // Here and not on top: retail has this header's strings (0x361378) behind the jump table of update.
 #include "ui/resultsoverlay.h"
@@ -188,11 +188,11 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     }
     if (cResetWaitControlState::Unknown08 > 0.8f) {
         cReplay* replay = cAppMan::TheAppMan->Game->Replay;
-        if (replay && replay->isPlayback() && D_00337770 == AIIndex) {
-            if (D_003368B0.func_00175E50() || D_003368B0.Unknown03C) {
-                D_003368B0.stopScript(1);
+        if (replay && replay->isPlayback() && gReplayCameraRider == AIIndex) {
+            if (gReplayCamera.isScriptPlaying() || gReplayCamera.Unknown03C) {
+                gReplayCamera.stopScript(1);
             }
-            if (cAppMan::TheAppMan->Game->Views[0].Camera->func_00175E50() ||
+            if (cAppMan::TheAppMan->Game->Views[0].Camera->isScriptPlaying() ||
                 cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
@@ -226,4 +226,4 @@ void cResetWaitControl::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("ai/control/finishlinecontrol", _GLOBAL_$I$func_001065C8__18cFinishLineControl);
+INCLUDE_ASM("ai/control/finishlinecontrol", _GLOBAL_$I$isFinishWaitOver__18cFinishLineControl);
