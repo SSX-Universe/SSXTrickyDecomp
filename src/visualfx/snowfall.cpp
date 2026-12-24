@@ -243,7 +243,7 @@ void cSnowFallMan::render()
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
     graphics->SetBlendMode(GM_BLEND_ADD);
-    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[19], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_STR2], 0);
     t4Vector centre = Offset + CellSize * t4Vector(x, y, z, 0.0f);
     drawBoxes(centre, x, y, z, 0, 0);
     graphics->SetBlendMode(GM_BLEND_ALPHA);

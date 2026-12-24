@@ -211,7 +211,7 @@ public:
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64;
-    /* 0x68 */ cUnknown23BB70 Unknown68;
+    /* 0x68 */ cBigFile Unknown68;
     /* 0xF4 */ int UnknownF4;
     /* 0xF8 */ cFE3DWGroup* UnknownF8; // the list of tricks and its panel
     /* 0xFC */ cFE3DIcon* UnknownFC;

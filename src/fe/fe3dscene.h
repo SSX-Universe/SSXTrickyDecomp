@@ -95,7 +95,7 @@ extern tFE3DEventName kVenueScriptNames[];
 
 class cAsyncBdrLoad;
 class cAsyncBigFile;
-class cUnknown23BB70;
+class cBigFile;
 class cVideoStreamMan;
 class cFE3DStateVideo;
 
@@ -198,7 +198,7 @@ public:
     /* 0x10 */ cAsyncBigFile* BoardFiles; // the boards' models
     /* 0x14 */ cAsyncBigFile* TextureFiles; // the riders' and boards' textures
     /* 0x18 */ cAsyncBdrLoad* BoarderLoader;
-    /* 0x1C */ cUnknown23BB70* WorldFile; // the stage's models, while they are loaded
+    /* 0x1C */ cBigFile* WorldFile; // the stage's models, while they are loaded
     // Descriptive name: The twelve riders shown in the front end.
     /* 0x20 */ cFE3DCharacter* Characters[12];
     // Descriptive name: The front end's camera.

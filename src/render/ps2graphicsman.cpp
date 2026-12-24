@@ -1288,7 +1288,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                     SetTextureClamp(GM_CLAMP_EDGE, 1);
                 }
             } else {
-                texture = cAppMan::TheAppMan->EffectsLoader->Textures[36];
+                texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_ENVR];
                 SetTextureClamp(GM_CLAMP_REPEAT, 1);
                 SetSecondTextureMode(GM_SECOND_ALPHA_FIXED, 1);
                 tDrawState* state = mCurrentDrawState;

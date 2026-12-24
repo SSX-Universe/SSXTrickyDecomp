@@ -6,8 +6,8 @@
 #include "bx/asyncbigfile.h"
 #include "math/vector.h"
 #include "math/vu0micro.h"
-class cAsyncBigFile;
-// descriptive name
+
+// Descriptive name: a file that a cAsyncBigFile loads.
 struct tBigFileRequest {
     /* 0x00 */ cAsyncBigFile* Owner;
     /* 0x04 */ void (*Callback)(int, void*);
@@ -22,11 +22,11 @@ struct tBigFileRequest {
     /* 0x58 */ int RefCount;
 };
 
-// Descriptive name: The mutex around the asynchronous big file requests.
+// Descriptive name: the lock around the requests.
 extern int gBigFileMutex;
-// Descriptive name: How many asynchronous big file objects share the mutex.
+// Descriptive name: how many cAsyncBigFiles share the lock.
 extern int gBigFileUsers;
-// Descriptive name: The 100 asynchronous big file requests.
+// Descriptive name: the requests of all archives.
 extern tBigFileRequest gBigFileRequests[100];
 
 #ifdef SKIP_ASM
@@ -38,29 +38,29 @@ extern tBigFileRequest gBigFileRequests[100];
 #include "string.h"
 
 void onFileLoaded(int handle);
-// Descriptive name: Marks the request with this handle as loaded, stores its data and calls its callback.
+// Descriptive name: marks the request with this handle as loaded, stores its data and calls its callback.
 void finishBigFileRequest(int handle, void* data, int result);
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", __14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", __8cBigFile);
 #ifdef SKIP_ASM
-cUnknown23BB70::cUnknown23BB70()
+cBigFile::cBigFile()
 {
     reset();
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", _$_14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", _$_8cBigFile);
 #ifdef SKIP_ASM
-cUnknown23BB70::~cUnknown23BB70()
+cBigFile::~cBigFile()
 {
     close();
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", reset__14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", reset__8cBigFile);
 #ifdef SKIP_ASM
-void cUnknown23BB70::reset()
+void cBigFile::reset()
 {
     Handle = -1;
     MEM_fill(Name, 0, sizeof(Name));
@@ -68,10 +68,10 @@ void cUnknown23BB70::reset()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", open__14cUnknown23BB70PCci);
+INCLUDE_ASM("bx/asyncbigfile", open__8cBigFilePCci);
 #ifdef SKIP_ASM
 // Mounts the archive if it exists, with the file library's memory flags set for the call.
-bool cUnknown23BB70::open(const char* path, int flags)
+bool cBigFile::open(const char* path, int flags)
 {
     libc__strcpy_newlib_(Name, path);
     int oldFlags = mb_default;
@@ -85,9 +85,9 @@ bool cUnknown23BB70::open(const char* path, int flags)
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", close__14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", close__8cBigFile);
 #ifdef SKIP_ASM
-bool cUnknown23BB70::close()
+bool cBigFile::close()
 {
     bool closed = false;
     if (Mounted) {
@@ -127,7 +127,6 @@ cAsyncBigFile::~cAsyncBigFile()
 
 INCLUDE_ASM("bx/asyncbigfile", clearAsyncBigFileRequests__Fv);
 #ifdef SKIP_ASM
-// Descriptive name: Clears the table of 100 big-file requests.
 void clearAsyncBigFileRequests()
 {
     memset(gBigFileRequests, 0, sizeof(gBigFileRequests));
@@ -285,7 +284,6 @@ int cAsyncBigFile::getNumPending()
 INCLUDE_ASM("bx/asyncbigfile", requestFile__13cAsyncBigFilePCciii);
 #ifdef SKIP_ASM
 // Queues a file, or adds a reference to the request already holding it. Returns the request's index.
-// 99.9%, see doc/problematic_functions.md
 int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int callbackData)
 {
     char name[0x80];

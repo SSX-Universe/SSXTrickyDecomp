@@ -30,7 +30,7 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
     tBxVertex vertices[16];
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (cAppMan::TheAppMan->EffectsLoader) {
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[29], 0);
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_BLNK], 0);
     } else {
         graphics->SetTexture(-1, 0);
     }

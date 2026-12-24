@@ -249,7 +249,7 @@ int cParticleMan::renderSlot(int index)
     tParticleSlot* slot = &Slots[index];
     tDynamicParticle* particle = slot->Head;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[28], 0);
+    graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_LENS], 0);
     graphics->DrawSprite(slot->Settings.Position, t2Vector(18.871937f, 18.871937f), t2Vector(0.0f, 0.0f), t2Vector(0.5f, 0.5f),
                          tARGB(slot->Settings.Alpha * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
     graphics->SetTexture(slot->Settings.TextureId, 0);
