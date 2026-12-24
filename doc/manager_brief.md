@@ -21,7 +21,7 @@ carrying names backwards.
 | What | Where |
 |---|---|
 | Working clone | WSL (Ubuntu) `~/ssxtricky`, branch `main` |
-| GitHub | `origin` = [GlitcherOG/SSXTrickyDecomp](https://github.com/GlitcherOG/SSXTrickyDecomp) (private) |
+| GitHub | `origin` = [GlitcherOG/SSXTrickyDecomp](https://github.com/GlitcherOG/SSXTrickyDecomp) (private). `upstream` = [ssxdecomp/ssxtricky](https://github.com/ssxdecomp/ssxtricky), the public project this was started from |
 | Target executable | `disc/SLUS_203.26` (git-ignored) |
 | Other builds | `disc_pal/`, `disc_korea/`, `disc_demo_jampack2001/`, `disc_gc_us/`, `disc_gc_eu/`, `disc_xbox/` (all git-ignored); table in `doc/name_sources.md` |
 | Compilers and binutils | Matching build: `tools/cc/ee-991111-01` (ee-gcc 2.9-991111-01) and `tools/binutils`, fetched by `./download.sh`. Decompiled game code: `tools/cc/ee-991111b` (Wine) and `tools/cc/ee-991111`; EA libraries: SN's. Both set up as in `tools/cc/README.md` |
@@ -47,7 +47,7 @@ Build, from the repo root in WSL:
   function-shaped boundaries nothing refers to (the same method is within 1% on SSX 3). splat's split has 9,203
   function starts, so a few hundred of them are probably false splits; splat 0.34 counted 11,705 because it labelled
   jump-table targets as functions. `.text` is split into 174 files bounded by the RTTI markers (`doc/name_sources.md`).
-- **Names.** `config/us/symbol_addrs.txt` has 300 early hand-given names (C style such as
+- **Names.** `config/us/symbol_addrs.txt` has 300 upstream names (hand-given, C style such as
   `cPadCache__ReadPads`) plus 313 type-info functions and 232 vtables recovered from the game's own RTTI.
 - **Class evidence.** 343 class names, base classes for 213, 350 vtables, and the owning class of 1,637 of the
   1,744 virtual functions. About 140 translation-unit markers in `.rodata` show where source files begin and
@@ -61,19 +61,24 @@ These block the work or change how it runs. Each has a recommendation.
 
 Settled by the owner on 2026-12-07:
 
-- **AI agents.** The project is developed with AI agents under review, as the README says.
-- **Licence.** GPL-3.0 (`LICENSE`), as on the owner's other SSX projects. Before the repo is made public, get the agreement
-  of the other early contributors, or rewrite their lines in the build scripts and settings (`git blame`).
+- **LLM policy.** Upstream's `doc/llm_policy.md` (no purely LLM-generated code) is removed. The README now says
+  the project is developed with AI agents under review. Nothing from here is offered back to upstream, which
+  keeps that policy.
+- **Licence.** GPL-3.0 (`LICENSE`), as on the owner's other SSX projects. Upstream published its 21 commits
+  without a licence file, so the terms of those inherited files are still unstated; keep the repo private
+  until upstream has been asked.
 - **Style guide.** `doc/styleguide.md` is now the SSX 3 guide, adapted for Tricky (section 7).
 
 Still open:
 
-1. **Symbol names: mangled or C style.** The early names are written `cPadCache__ReadPads`. SSX 3 uses the compiler's own
+1. **Symbol names: mangled or C style.** Upstream writes `cPadCache__ReadPads`. SSX 3 uses the compiler's own
    GCC mangled names (`ReadPads__9cPadCache`), which is what makes member functions compile and compare as real
    C++. The RTTI names already added are mangled. *Recommended:* mangled names throughout, converting the 300
-   early ones as their classes are confirmed.
+   upstream ones as their classes are confirmed.
 2. **Pushing.** For Star Trek the rule is commit locally and push only when asked. *Recommended:* the same
    here, pushing after each reviewed batch.
+3. **Keeping up with upstream.** *Recommended:* fetch `upstream` now and then and cherry-pick toolchain fixes
+   only; the two projects will diverge quickly on names and layout.
 
 ## 5. Rules that don't bend
 
@@ -148,10 +153,10 @@ the byte-identical build, rolling back on failure.
 
 `doc/styleguide.md` is the rule book: the SSX 3 guide, adapted for Tricky. When a real name is known, use it,
 even if it breaks the pattern; the rules are for names that aren't known yet, so guesses look like the rest of
-the code. The table shows the main rules and where they differ from the earlier guide they replaced, since
-the 300 early names and the two existing C++ files were written to that older guide.
+the code. The table shows the main rules and where they differ from the upstream guide they replaced, since
+the 300 upstream names and the two existing C++ files were written to that older guide.
 
-| Topic | Rule | The replaced guide said |
+| Topic | Rule | The replaced upstream guide said |
 |---|---|---|
 | Files | One `.cpp` per original translation unit, original lower-case name and directory; header of the same name; include guard `DIR_FILE_H` | Not covered |
 | Types | `c` class, `t` struct, `e` or `t` enum, `cBX`/`cBx`/`cPS2` for engine and platform classes | Same prefixes |

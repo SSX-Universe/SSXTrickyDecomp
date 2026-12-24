@@ -1,9 +1,13 @@
 // Descriptive file name (the real one isn't known).
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#include "fe/fe3dmenu.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
+#include "fe/fe3dmenu.h"
+#endif
 #include "fe/fe3dstates_character.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.

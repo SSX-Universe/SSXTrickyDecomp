@@ -5,6 +5,7 @@
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
 #include "ai/boarder.h"
+#include "ui/resultsoverlay.h"
 #include "main/memcard.h"
 #endif
 #include "fe/fe3dstatebase.h"

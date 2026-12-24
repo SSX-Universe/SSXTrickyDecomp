@@ -6,7 +6,7 @@
 #include "math/matrix.h"
 
 // The course data resolver: it turns the offsets in a loaded course file into pointers. The hierarchy is the RTTI's
-// (cCourseResolve_Common <- cCourseResolve_PS2 <- cCourseResolve); the member names are early hand-given ones. Only
+// (cCourseResolve_Common <- cCourseResolve_PS2 <- cCourseResolve); the member names are the upstream decomp's. Only
 // what decompiled code uses is declared; the virtuals are in the order of the retail vtable (the slot is in the
 // comment, the type-info entry not counted).
 

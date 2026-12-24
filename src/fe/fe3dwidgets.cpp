@@ -9,6 +9,7 @@
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
 #include "fe/fe3dwidgets.h"
+#include "fe/fe3dtextentry.h"
 #endif
 #include "fe/fe3dstate.h"
 #include "_Unknown/tu_0026CDC8.h"
