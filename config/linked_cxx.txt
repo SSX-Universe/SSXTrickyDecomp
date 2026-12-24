@@ -10,6 +10,7 @@ bx/bxutil
 _Unknown/tu_00179238
 _Unknown/tu_001C08A8
 render/bxps2ds
+render/fogman
 _Unknown/tu_002401A0
 _Unknown/tu_001F1520
 _Unknown/tu_00161720
