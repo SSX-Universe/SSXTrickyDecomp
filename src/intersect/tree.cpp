@@ -435,6 +435,7 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
         if (leaf) {
             return;
         }
+        // Spheres under 20 are taken to miss it.
         if (radius < 20.0f) {
             return;
         }

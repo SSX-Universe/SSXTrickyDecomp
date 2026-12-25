@@ -68,7 +68,8 @@ public:
     int getNumEvents() const { return NumEvents; }
 
     // Collects the events between two distances along the path into the global list, from index; returns how many.
-    // Tricky's takes extra arguments (the list and a mask of the event types it found) and has one fork type.
+    // Tricky's takes extra arguments (the list, and a mask of the types of the events that begin in the range or go on
+    // after it) and has one fork type.
     virtual int getEventsInRange(float start, float end, tPathEventNode*** list, int* typeMask, int index);
     // Whether a fork event lies between two distances along the path.
     virtual bool isForkInPath(float start, float end);
