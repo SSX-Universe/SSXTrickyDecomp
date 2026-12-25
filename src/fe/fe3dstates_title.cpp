@@ -757,7 +757,6 @@ void cFE3DStateDVDContent::createJukebox()
     Jukebox = columns;
     addWidgetToEnd(columns);
     // The title and the artist of the song that plays.
-    // Declared before they are set: no other order matches.
     float y;
     float x;
     float scale;
@@ -811,7 +810,7 @@ void cFE3DStateDVDContent::createRiderList()
     tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
     tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
     tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
+    float spacing = kFrontEndListSpacing;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->Spacing = spacing;
     int ids[] = {
@@ -861,7 +860,7 @@ void cFE3DStateDVDContent::createDemoList()
     tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
     tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
     tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
+    float spacing = kFrontEndListSpacing;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->Spacing = spacing;
     int texts[] = { kDVDDemoSledStorm, kDVDDemoNBAStreet };

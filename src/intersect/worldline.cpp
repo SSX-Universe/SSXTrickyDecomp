@@ -95,7 +95,7 @@ INCLUDE_ASM("intersect/worldline", IsBoxInt__C10cWorldLineRC8t3VectorT1P8t4Vecto
 bool cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
                           float* param) const
 {
-    // Indexes in place of these pointers lose the match.
+    // These go from x to y to z with each round of the loop.
     const float* pMin = &bMin.Vector.X;
     const float* pMax = &bMax.Vector.X;
     const float* pdp = &dp.Vector.X;

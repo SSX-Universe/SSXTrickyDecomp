@@ -594,8 +594,7 @@ void cFE3DState::updateTransition()
 
 INCLUDE_ASM("fe/fe3dstate", onGainFocus__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// Descriptive name: one of the pad records. An accessor inferred from the code: retail works out the element's address
-// before the call of isCtrlBitSet and reads the pointer after it.
+// Descriptive name: the input of one of the pads.
 inline cFE3DInput*& getPad(cFE3DInput** pads, int index)
 {
     return pads[index];

@@ -121,13 +121,12 @@ void cFogObjMan::update()
 
 INCLUDE_ASM("render/fogman", render__10cFogObjMan);
 #ifdef SKIP_ASM
-// Descriptive name: a group of the course's list. The match needs it.
+// Descriptive name: a group of the course's list.
 static inline tPS2TGroup* groupInView(cCourseData& course, int i)
 {
     return course.GroupsInView.getGroup(i);
 }
-// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. The
-// match needs it.
+// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation.
 static inline t4Vector viewPosition(const t4Matrix& view)
 {
     return -1.0f * view.getOffset();

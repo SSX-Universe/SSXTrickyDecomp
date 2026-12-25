@@ -1935,7 +1935,7 @@ void cPauseMenuOverlay::drawMainPage()
         drawTitle(page->Title, 0x10, top + -8.0f);
         // The rider, the page and the number of the trick.
         gShapeRenderer.setColour(COLOUR_YELLOW);
-        TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Name);
+        TitleFont->textShadowed(0.9f, 40.0f, 242.0f, riderRecord(rider).Name);
         unsigned short title[16];
         formatText(title, appText(kPauseTrickChapter), level + 1);
         TitleFont->textCentred(0.9f, 320.0f, 242.0f, title);
@@ -4901,7 +4901,7 @@ void cSaveOverlay::drawSaving()
     graphics->SetDrawLayer(0x11);
     // the part that is done, and the frame around the bar
     if (mProgress > 0.0f) {
-        float filled = step * 14.0f * mProgress + step; // named: the match needs it
+        float filled = step * 14.0f * mProgress + step;
         gShapeRenderer.setColour(0.8f, 0.0f, 0.9f, 0.0f);
         drawBox(BOX_FILLING, left - 1.0f, top, filled, height);
     }

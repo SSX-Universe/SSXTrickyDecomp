@@ -224,7 +224,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     if (scene->goesToRiderSetup()) {
         selected = scene->findCharacterPlace(gGameData.getRiderId(*gGameData.getSlotIdPointer(player)));
     } else {
-        selected = (scene->PlayerChoices + player)->Shown;
+        selected = scene->PlayerChoices[player].getShown();
     }
     Menu->setSelectedByIndex(selected);
     showCharactersAround(scene, player, scene->NumPlayers, selected);
@@ -596,7 +596,7 @@ void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     enterCharacterModify(&scene->Stage);
     char player = UserNum;
-    char character = (scene->PlayerChoices + player)->Shown;
+    char character = scene->PlayerChoices[player].getShown();
     showCharactersAround(cAppMan::TheAppMan->FE3D, player, scene->NumPlayers, character);
     scene->Camera->showCharacterToModify(character);
     if (other) {
@@ -691,8 +691,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__25cFE3DStateCharacterAcc
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateCharacterAccept::createNextState()
 {
-    // Starts at 0 as in cFE3DStateCharacterModify's: retail goes on with a second copy of the new state, which needs it.
-    cFE3DState* next = 0;
+    cFE3DState* next = 0; // no effect: it is set at once
     next = new ("f3stusrname", 0) cFE3DStateCharacterModify;
     next->setAllCtrlBits(getCtrlBitMask());
     next->setCurrentCtrl(getCurrentCtrl());

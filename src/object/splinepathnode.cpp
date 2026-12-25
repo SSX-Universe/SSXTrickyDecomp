@@ -162,7 +162,7 @@ INCLUDE_ASM("object/splinepathnode", updatePose__15cSplinePathNodeiP8t4Vectorf);
 void cSplinePathNode::updatePose(int index, t4Vector* direction, float distance)
 {
     float pitch = 0.0f;
-    float roll = 0.0f; // stays 0; the match needs it in the pitch below
+    float roll = 0.0f; // always 0: a node on a path never leans
 
     Path.getPos(&Poses[index].Position, direction, distance);
     float heading = HeadingOffset + EA::Math::kPi / 2.0f;

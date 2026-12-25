@@ -19,7 +19,7 @@
 #include "main/gamerender.h"
 
 #ifdef SKIP_ASM
-// Descriptive name: transform with the vector first. The match of placeHalos needs that order.
+// Descriptive name: transform with the vector first.
 inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
 {
     return transform(m, v);

@@ -51,7 +51,7 @@ void cStartScreen::Init()
     cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(kPictureFile_FrontEnd, 0);
     // The original seems to mix these two up: cStartScreenSingle::setState sets them the other way round.
-    WarningAlpha = 0.01667f;
+    WarningAlpha = kFlashStep;
     WarningAlphaStep = 1.0f;
     HasLoadedSettings = 0;
 }

@@ -134,6 +134,9 @@ extern int gSaveFailedPressed;
 // Descriptive name: Set when the message that the save is too big was left.
 extern int gSaveTooBigPressed;
 
+// Descriptive name: how much a flashing text fades or comes back in an update, about 1/60.
+static const float kFlashStep = 0.01667f;
+
 // What the memory card screens save and load. SSX 3's names; its Profile has no counterpart here.
 enum tMCFileType {
     kMCFileType_Replay = 0,

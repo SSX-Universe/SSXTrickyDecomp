@@ -395,8 +395,8 @@ void tNodeEffect::render()
     if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
-    // Written with a pointer: the match needs it.
-    int blendMode = *(kParticleBlendModes + bracket(0, BlendMode, 10));
+    int index = bracket(0, BlendMode, 10);
+    int blendMode = kParticleBlendModes[index];
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
     graphics->SetBlendMode(blendMode);

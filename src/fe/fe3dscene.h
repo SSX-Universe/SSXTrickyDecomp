@@ -227,12 +227,10 @@ public:
     /* 0x124 */ cVideoStreamMan* VideoStreams;
 };
 
-// Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
-// "% 12" in two functions of the select and accept screens that don't use the character. Not a
-// member: fe/fe3dscene has a copy of every inline member of cFE3D and none of this.
+// Descriptive name: the character that this player has chosen.
 inline cFE3DCharacter* getChosenCharacter(cFE3D* scene, int player)
 {
-    return scene->Characters[(scene->PlayerChoices + player)->Shown % 12];
+    return scene->Characters[scene->PlayerChoices[player].getShown() % 12];
 }
 
 #endif /* FE_FE3DSCENE_H */

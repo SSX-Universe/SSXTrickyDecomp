@@ -1369,7 +1369,7 @@ void cReplayOverlay::setState(int state)
             }
             int view = gGameData.findSlot(
                 cAppMan::TheAppMan->Game->AI->Players[Player]->Entry->SlotId);
-            cBoarder* rider = (cAppMan::TheAppMan->Game->Views + view)->Camera->getRider();
+            cBoarder* rider = cAppMan::TheAppMan->Game->getViewCamera(view)->getRider();
             cAppMan::TheAppMan->Game->Views[0].Camera->setRider(rider);
             if (!cAppMan::TheAppMan->Game->Replay->EndReplay) {
                 cAppMan::TheAppMan->Game->useOneView();

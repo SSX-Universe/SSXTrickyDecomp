@@ -512,7 +512,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
                 tPackedMesh* head = reinterpret_cast<tPackedMesh*>(data);
                 int numFaces = head->NumFaces;
                 int numVertices = head->NumVertices;
-                int padding = head->Padding; // the match needs it read here
+                int padding = head->Padding;
                 data += sizeof(tPackedMesh);
                 mesh->NumFaces = numFaces;
                 mesh->NumVertices = numVertices;

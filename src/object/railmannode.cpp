@@ -1014,7 +1014,7 @@ void cRandomBoostNode::boostEnd()
     if (Time <= 0) {
         for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (IsTouching[i] == 0) {
-                (Directions + i)->Vector.X = NOT_PICKED;
+                Directions[i].x() = NOT_PICKED;
             }
         }
     }
@@ -1095,7 +1095,7 @@ void cTubeEndBoostNode::boostEnd()
     if (Time <= 0) {
         for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (IsTouching[i] == 0) {
-                (Directions + i)->Vector.X = NOT_PICKED;
+                Directions[i].x() = NOT_PICKED;
             }
         }
     }

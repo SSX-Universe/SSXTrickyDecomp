@@ -224,8 +224,7 @@ void cFE3DAnimRotate::render(int matrix)
 
 INCLUDE_ASM("fe/fe3danim", update__15cFE3DAnimRotate);
 #ifdef SKIP_ASM
-// Descriptive name: the part of the way from one vector to another. Inlined in retail; written in place, the function
-// below doesn't match.
+// Descriptive name: the part of the way from one vector to another.
 inline t3Vector getPartOfWay(const t3Vector& from, const t3Vector& to, float fraction)
 {
     return t3Vector((to.Vector.X - from.Vector.X) * fraction, (to.Vector.Y - from.Vector.Y) * fraction,

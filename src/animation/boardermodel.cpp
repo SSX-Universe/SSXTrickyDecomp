@@ -843,7 +843,7 @@ static inline float getX(const t3Vector& v)
     return v.Vector.X;
 }
 
-// Descriptive name: the vector without its w. The match needs it.
+// Descriptive name: the vector without its w.
 static inline const t3Vector& asT3(const t4Vector& v)
 {
     return reinterpret_cast<const t3Vector&>(v);
@@ -866,8 +866,7 @@ void cBoarderModelPart::solveTwoBoneIK(int first, int middle, int last, const t4
     float sine;
     float cosine;
     fSinCos(bend, &sine, &cosine);
-    // Where the end is with the second bone turned, relative to the first joint, then in the model. The match needs
-    // both names.
+    // Where the end is with the second bone turned, relative to the first joint, then in the model.
     t4Vector reach(getX(Joints[middle].StartPosition) + cosine * getX(Joints[last].StartPosition),
                    sine * getX(Joints[last].StartPosition), 0.0f, 1.0f);
     t4Vector end = matrices[first] * reach;

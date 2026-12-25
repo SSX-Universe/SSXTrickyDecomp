@@ -14,7 +14,7 @@ void cSitAndWaitControl::update(const tControlCmd& cmd)
     cGame* game = cAppMan::TheAppMan->Game;
     if (game->AI->CurrentAIState == AIS_Race) {
         if (ViewIndex >= 0) {
-            (game->Views + ViewIndex)->Camera->startScript("RaceStarted2", 0);
+            game->getViewCamera(ViewIndex)->startScript("RaceStarted2", 0);
         }
         RiderAnim.play(kAID_SG_FREERIDEGU, 0, PLAY_FROM_START);
         setMotionState(MS_WipeoutRecover);
@@ -50,7 +50,7 @@ INCLUDE_ASM("ai/control/gatecontrol", gainFocus__17cGate2BaseControli);
 void cGate2BaseControl::gainFocus(int previous)
 {
     if (ViewIndex >= 0) {
-        (cAppMan::TheAppMan->Game->Views + ViewIndex)->Camera->startScript("RaceStarted", 0);
+        cAppMan::TheAppMan->Game->getViewCamera(ViewIndex)->startScript("RaceStarted", 0);
     }
 }
 #endif

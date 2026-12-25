@@ -40,7 +40,7 @@ void cFE3DWList::showSingleEntry()
 
 INCLUDE_ASM("fe/fe3dwlist", moveToSelection__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM
-// Descriptive name: whether the list runs down. Only an inline matches where the list tests this.
+// Descriptive name: whether the list runs down.
 static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == kMenu_Vertical; }
 
 // Brings the new entry into view: a single one to its place in the cell, the cursor to the entry, or a scrolling list on by
