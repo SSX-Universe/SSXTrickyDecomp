@@ -845,7 +845,7 @@ public:
     void useReplayRoster();
     // Descriptive name: empties all slots and gives the first one this pad.
     void setSinglePad(int pad);
-    // Descriptive name: gives a rider's record its starting values.
+    // Descriptive name: sets up a rider as the record has it, with the first outfit and board.
     void resetRecord(tRiderRecord* record, tRiderSetup* setup);
     // Descriptive name: gives a player's rider the starting values and record again.
     void resetRider(int id);

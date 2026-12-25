@@ -2862,6 +2862,7 @@ INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVert
 bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int* codes)
 {
     int outside = codes[0] | codes[1];
+    // Near and far: the moved end can be outside on any side of the screen, so its code is made anew.
     if (outside & OUT_NEAR) {
         float w0 = points[0].w();
         float plane = ScreenMin.w();
@@ -2906,6 +2907,7 @@ bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int
         }
         outside = codes[0] | codes[1];
     }
+    // Above and below: it lies on that edge now, and can only be left or right of the screen still.
     if (outside & OUT_ABOVE) {
         float t = (points[0].y() - ScreenMin.y()) / (points[0].y() - points[1].y());
         int k = (codes[0] & OUT_ABOVE) == 0;
@@ -2934,6 +2936,7 @@ bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int
         }
         outside = codes[0] | codes[1];
     }
+    // Left and right come last, so nothing is left to test after them.
     if (outside & OUT_LEFT) {
         float plane = ScreenMin.x();
         float t = (points[0].x() - plane) / (points[0].x() - points[1].x());
