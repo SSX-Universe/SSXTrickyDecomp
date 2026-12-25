@@ -79,6 +79,7 @@ inline void cAppMan::runOneModule()
     Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
+        // The module ends when the game quits or the loading screen of the next one is ready.
         if (Quit || (!isEnding && Module && Module->continueLoad())) {
             isEnding = 1;
         }
@@ -91,6 +92,7 @@ inline void cAppMan::runOneModule()
             }
             return;
         }
+        // One update for each frame that passed, up to MaxUpdateSteps in a row.
         while (Pads->GetInputs()) {
             steps++;
             ActiveModule->update();

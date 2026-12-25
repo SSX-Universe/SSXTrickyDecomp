@@ -71,11 +71,8 @@ class cFE3DWTextEntry;
         last = lastText;                                              \
         break
 
-// Descriptive names: how many stats a rider has and how many ranks there are.
-enum {
-    kNumStats = 4,
-    kNumRanks = 10
-};
+// Descriptive name: how many ranks there are.
+enum { kNumRanks = 10 };
 
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:

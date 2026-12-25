@@ -13,10 +13,10 @@ INCLUDE_ASM("render/picturecoords", clearPictures__11cPictureMan);
 #ifdef SKIP_ASM
 void cPictureMan::clearPictures()
 {
-    for (int i = 0; i < 200; i++) {
+    for (int i = 0; i < NUM_PICTURES; i++) {
         Pictures[i].TextureId = -1;
     }
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < MAX_PICTURE_TEXTURES; i++) {
         TextureIds[i] = -1;
     }
     SparePictures = 0;
@@ -135,7 +135,7 @@ void cPictureMan::placeFrontEndPictures()
     PLACE_PICTURE(103, 255.0f, 255.0f, 256.0f, 0.5f, 0.5f, 255.5f, 255.5f);
     Pictures[kFEPicture_TrickVideo] = tOverlayPicture(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     SparePictures = &Pictures[kFEPicture_FirstTrick];
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < NUM_SPARE_PICTURES; i++) {
         SparePictures[i] = tOverlayPicture(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     }
     Pictures[kFEPicture_TrickBookPortrait] = tOverlayPicture(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);

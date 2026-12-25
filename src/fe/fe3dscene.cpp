@@ -41,6 +41,7 @@
 #include "object/objnodes.h"
 #include "synctask.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "sound/bxaudio.h"
 #include "video/videostreamman.h"
 #include "render/2drender.h"
@@ -890,7 +891,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->FE3D = this;
     static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
     markLoadStep("gBlockMan");
-    gBucketMan.init(14);
+    gBucketMan.init(kNumBuckets);
     markLoadStep("gBucketMan");
     for (int i = 0; i < 2; i++) {
         Inputs[i] = new ("fe3dinput", 0) cFE3DInput(i);
@@ -917,7 +918,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->LoadStep = 4;
     WorldFile = new ("f3trkbig", MEMF_FROMTOP) cBigFile;
     WorldFile->open("data/models/ssxfe.big", MEMF_FROMTOP);
-    loadCourse(&gCourseData, -1);
+    loadCourse(&gCourseData, COURSE_FRONT_END);
     WorldFile->close();
     delete WorldFile;
     WorldFile = 0;
@@ -1075,13 +1076,13 @@ int cFE3D::render()
             tLightMats mats;
             clearLightMats(&mats);
             graphics->SetLightMats(mats);
-            graphics->SetDrawLayer(2);
+            graphics->SetDrawLayer(DRAW_LAYER_SCENE);
             Scene.render();
             renderPatches(&gCourseData);
             graphics->drawPatches();
             renderModels(&gCourseData);
-            gBucketMan.renderBucket(3);
-            gBucketMan.renderBucket(4);
+            gBucketMan.renderBucket(kBucket_Objects);
+            gBucketMan.renderBucket(kBucket_Emitters);
         }
         // The texts and pictures, in the 640 x 480 of the screen.
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
@@ -1133,8 +1134,8 @@ void cFE3D::update()
         readPad(Inputs[i]);
     }
     Scene.update();
-    gBucketMan.updateBucket(3);
-    gBucketMan.updateBucket(4);
+    gBucketMan.updateBucket(kBucket_Objects);
+    gBucketMan.updateBucket(kBucket_Emitters);
     if (!Video) {
         int pressed = 0;
         for (int i = 0; i < 2; i++) {

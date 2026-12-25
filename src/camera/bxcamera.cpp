@@ -69,6 +69,10 @@ static tRGB CameraBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB CameraNavy = tRGB(0.0f, 0.0f, 0.5f);
 // Descriptive name: the camera whose place the "manual target" mode takes.
 cBxCamera gManualCamera;
+
+// Descriptive names: how long the last picture fades out, and how much of the view's movement a wipeout holds back at most.
+#define FADE_SECONDS 0.6f
+#define MAX_WIPEOUT_AMOUNT 0.98f
 #endif
 
 INCLUDE_ASM("camera/bxcamera", updatePosition__10tCamTarget);
@@ -166,7 +170,7 @@ INCLUDE_ASM("camera/bxcamera", resetToDefault__9cBxCamera);
 #ifdef SKIP_ASM
 void cBxCamera::resetToDefault()
 {
-    View = 1;
+    View = kCameraView_ChaseNear;
     reset();
 }
 #endif
@@ -242,7 +246,7 @@ static inline void setCharacterTarget(cBxCamera* camera, int index)
 INCLUDE_ASM("camera/bxcamera", setRider__9cBxCameraP8cBoarder);
 #ifdef SKIP_ASM
 // Sets the targets up for a rider: themselves first, the others after them, then the ones before and after them in the
-// list of riders, and at 14 the place of each rider's character.
+// list of riders, and from kCamActor_FirstCharacter on the place of each rider's character.
 void cBxCamera::setRider(cBoarder* rider)
 {
     if (this != &gReplayCamera) {
@@ -301,11 +305,11 @@ void cBxCamera::changeView(int back)
     if (back) {
         View--;
         if (View < 0) {
-            View = 3;
+            View = kNumCameraViews - 1;
         }
     } else {
         View++;
-        if (View >= 4) {
+        if (View >= kNumCameraViews) {
             View = 0;
         }
     }
@@ -462,7 +466,7 @@ void cBxCamera::moveView()
         if (WantedShot.HasTargetDirection && WipeoutAmount > 0.0f) {
             pushOffGround(&Shot.Position, &WantedShot.TargetDirection, 50.0f);
         }
-        SinceLanding = 500.0f;
+        SinceLanding = 500.0f; // long enough ago that the view doesn't dip
     }
     if (!RestartTwice) {
         Restart = 0;
@@ -515,12 +519,12 @@ INCLUDE_ASM("camera/bxcamera", updateFade__9cBxCamera);
 void cBxCamera::updateFade()
 {
     if (gFadeRunning) {
-        Shot.LastPicture = hermite(0.7f, 0.0f, 1.6f, 0.0f, gFadeTime / 0.6f);
+        Shot.LastPicture = hermite(0.7f, 0.0f, 1.6f, 0.0f, gFadeTime / FADE_SECONDS);
         if (Shot.LastPicture > 0.99f) {
             Shot.LastPicture = 0.99f;
         }
         gFadeTime += 1.0f / 60.0f;
-        if (gFadeTime >= 0.6f) {
+        if (gFadeTime >= FADE_SECONDS) {
             gFadeRunning = false;
         }
     } else {
@@ -1420,8 +1424,8 @@ void cBxCamera::update()
         if (!IsBlocked && (Targets[0].Boarder->getMotionState() == MS_Wipeout ||
                            Targets[0].Boarder->getMotionState() == MS_WipeoutRecover)) {
             WipeoutAmount += 1.75f / 60.0f;
-            if (WipeoutAmount > 0.98f) {
-                WipeoutAmount = 0.98f;
+            if (WipeoutAmount > MAX_WIPEOUT_AMOUNT) {
+                WipeoutAmount = MAX_WIPEOUT_AMOUNT;
             }
         } else if (WipeoutAmount > 0.0f) {
             WipeoutAmount -= 0.003f;

@@ -22,8 +22,8 @@ public:
     void resetAllEffects();
     cAI(int bucket) : cBxObjNode(bucket) {}
     virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
     virtual void setAIState(tAIState state);
     virtual void init();
     virtual void InitPlayers();
@@ -63,7 +63,7 @@ public:
     cPlayer* getPlayerByPad(int pad);
     // Descriptive name: stops the riders' speech and drops the speech lines of a scene.
     void stopScriptSpeech();
-    // Descriptive name: gives the sound system the sounds of the mode's parts.
+    // Descriptive name: gives the sound system the sounds of the mode's parts. It always returns 0.
     int loadRaceSounds();
     // Descriptive name: starts the camera script of the mode's view.
     void startRaceView();
@@ -76,12 +76,12 @@ public:
     // Descriptive name: whether the game mode is the lesson mode.
     bool isLessonMode();
 
-    // Descriptive name (getEventTimer).
     // The order of these declarations gives the order of their copies in ai/ai.
     tAIState getAIState() { return CurrentAIState; }
     // Descriptive name: returns the name of the current state.
     const char* getAIStateName() { return AIStateName; }
     int getAITick() { return Tick; }
+    // Descriptive name.
     float getEventTimer() { return EventTimer; }
     // Descriptive names, for the next three: the riders with a pad, those without the extra players, and all players.
     int getNumPadPlayers() { return NumberOfRidersAllocated - (NumberOfComputersAllocated + NumberOfExtraPlayers); }

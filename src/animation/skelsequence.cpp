@@ -56,7 +56,7 @@ void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float 
 
 INCLUDE_ASM("animation/skelsequence", blendArrays__FPP8t3VectorT0Pfi);
 #ifdef SKIP_ASM
-// Descriptive name: Blends two arrays of values.
+// Descriptive name: turns each set of angles its own part of the way to its target.
 void blendArrays(t3Vector** angles, t3Vector** targets, float* amounts, int count)
 {
     for (int i = 0; i < count; i++) {
@@ -225,6 +225,7 @@ void cBoarderSkeleton::mixJoints()
         partWeights[i] = 0.0f;
         wholeWeights[i] = 0.0f;
     }
+    // Where this pass adds up: first for a part of the joints, then for the whole skeleton.
     float* sums = partWeights;
     t3Vector* sumAngles = partAngles;
     t3Vector* sumPositions = partPositions;
@@ -257,7 +258,7 @@ void cBoarderSkeleton::mixJoints()
                     } else {
                         position[j] = Joints[joint].StartPosition;
                     }
-                    if (Joints[j].ParentPartId == -1) {
+                    if (Joints[j].ParentPartId == -1) { // the first joint turns with the heading
                         t4Matrix matrix = t4Matrix::Identity;
                         rotate(matrix, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), AnimHeadings[i]);
                         position[j] = as3Matrix(matrix) * position[j];
@@ -288,6 +289,7 @@ void cBoarderSkeleton::mixJoints()
                             getZ(Joints[j].MirrorAngleOffsets) + writeZ(angle[j]) * getZ(Joints[j].MirrorAngleFactors);
                     }
                 }
+                // The average so far moves towards this animation by its share of the weight.
                 if (sums[j] == 0.0f) {
                     sums[j] = AnimWeights[i];
                     if (Joints[j].Flags & kJoint_Position) {
@@ -539,7 +541,7 @@ void cSkelSequence::clear()
     HasExpired = 0;
     Unknown28 = 0;
     FadeSpeed = 0.0f;
-    HeadingOffset = 0;
+    HeadingOffset = 0.0f;
     Unknown1C = 0;
     Weight = 1.0f;
     Previous = 0;

@@ -40,7 +40,7 @@ struct tStatSources {
 };
 
 #ifdef SKIP_ASM
-extern tStatSources kStatAttributes[4];
+extern tStatSources kStatAttributes[kNumStats];
 #endif
 
 #include "main/riderstats_data.inc"
@@ -201,10 +201,10 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
     }
 
     // The sixteen abilities: the rider's own, raised by the player's stats and the board.
-    unsigned char stats[4];
+    unsigned char stats[kNumStats];
     MEM_copy(entry->Stats, record->Stats, kNumAbilities);
     averageStats(stats, record->Stats);
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumStats; i++) {
         float bonus = board->Bonuses[i] * 0.2f;
         float amount;
         if (stats[i] == 100) {
@@ -262,10 +262,10 @@ void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, t
     entry->BoardTexture = getBoardTextureId(record->Rider, board);
     MEM_copy(entry->Stats, record->Stats, kNumAbilities);
     if (rival) {
-        unsigned char stats[4];
+        unsigned char stats[kNumStats];
         averageStats(stats, record->Stats);
         float bonus = 0.0f;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < kNumStats; i++) {
             float amount;
             if (stats[i] == 100) {
                 amount = 0.0f;
@@ -337,7 +337,7 @@ INCLUDE_ASM("main/riderstats", averageStats__13cRosterFillerPUcPCUc);
 #ifdef SKIP_ASM
 void cRosterFiller::averageStats(unsigned char* out, const unsigned char* values)
 {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumStats; i++) {
         int count = kStatAttributes[i].Count;
         int sum = 0;
         for (int j = 0; j < count; j++) {

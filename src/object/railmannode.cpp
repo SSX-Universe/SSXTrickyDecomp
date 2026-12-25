@@ -188,8 +188,8 @@ void cRollerNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/railmannode", update__11cRollerNode);
 #ifdef SKIP_ASM
-// It tumbles under gravity and drag until its smoothed energy runs low or its last hit is ten seconds ago; then it
-// stops and expires.
+// It tumbles under gravity and drag until its smoothed energy runs low or it has rolled for ten seconds; then it stops and
+// expires. The drag grows with the time and with the hits.
 void cRollerNode::update()
 {
     if (isIdle()) {
@@ -244,7 +244,7 @@ static inline t4Vector pushOffset(float overlap, const t4Vector& normal)
 
 INCLUDE_ASM("object/railmannode", collide__11cRollerNode);
 #ifdef SKIP_ASM
-// Pushes the node out of the terrain and the instances it overlaps, damps it and bounces it off them.
+// Pushes the node out of the terrain and then out of the instances it overlaps, damps it and bounces it off them.
 void cRollerNode::collide()
 {
     tIntersectInfo hit;
@@ -264,6 +264,7 @@ void cRollerNode::collide()
             }
             rigidImpact(elastic, friction, hit.Ipos, hit.Inorm);
             HitFrequency += 1.0f / 60.0f;
+            // After five seconds the next hit on the ground ends it.
             if (Life > 5.0f) {
                 Life = 10.0f;
             }
@@ -409,7 +410,7 @@ INCLUDE_ASM("object/railmannode", __13cDebounceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cDebounceNode::cDebounceNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    frame->read(reinterpret_cast<char*>(&Life), 4);
+    frame->read(reinterpret_cast<char*>(&Life), sizeof(Life));
 }
 #endif
 
@@ -452,7 +453,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cDebounceNodeP14cBxRepla
 void cDebounceNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cControllerNode::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&Life), 4);
+    frame->write(reinterpret_cast<const char*>(&Life), sizeof(Life));
 }
 #endif
 
@@ -476,7 +477,8 @@ cTimerNode::cTimerNode(const int bucket, cBxReplayFrame* frame) : cControllerNod
 
 INCLUDE_ASM("object/railmannode", update__10cTimerNode);
 #ifdef SKIP_ASM
-// Starts the instance's timer script each time the timer runs out, and expires with its life.
+// Runs the instance's script when the time is up, and expires. A node with a life below zero can't expire: it runs the script
+// each tick from then on, until a signal sets the time again.
 void cTimerNode::update()
 {
     Time--;
@@ -709,7 +711,8 @@ cBoostNode::~cBoostNode()
 
 INCLUDE_ASM("object/railmannode", update__10cBoostNode);
 #ifdef SKIP_ASM
-// Boosts the riders who touch it, and expires when its time has run out and no rider is touching it.
+// Boosts the riders who touch it. Unless it stays, it expires when its time has run out and no rider is touching it. One
+// without a time of its own rests for BoostTime when it gets kBoostSignal_Restart.
 void cBoostNode::update()
 {
     bool alive;
@@ -828,8 +831,8 @@ cLapBoostNode::~cLapBoostNode()
 
 INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
 #ifdef SKIP_ASM
-// Carries the riders that touch it over the lap line: pulls each one to its middle once, slows them sideways and pushes
-// them along. Also notes on which side of the node they came in, for the boost at the end of the tube.
+// Carries the riders that touch it over the lap line: moves each one a little towards its middle once, slows them down on
+// the ground plane and pushes them along. Also notes where they came in, for the boost at the end of the tube.
 void cLapBoostNode::update()
 {
     int touched[6]; // by the riders' indices
@@ -850,6 +853,7 @@ void cLapBoostNode::update()
         if (LapsLeft[rider->AIIndex] < 0) {
             continue;
         }
+        // Which end of the tube is it? More than 10 m above the floor the side of the middle counts.
         if (IsBoosted[rider->AIIndex] == 0) {
             tInstanceRecord* inst = Instance;
             int end = kTubeEnd_Low;
@@ -877,6 +881,7 @@ void cLapBoostNode::update()
             // The rider's body while they are wiping out.
             rider->Handler->cWipeOutMotion::Body.setV(static_cast<t4Vector&>(rider->Velocity));
         }
+        // Within 10 m of the middle the rider is lifted off the ground, 10 cm up and 20 cm inwards, and then pushed.
         t4Vector offset((Instance->m_fvMax + Instance->m_fvMin) * 0.5f, 1.0f);
         offset -= static_cast<t4Vector&>(rider->Position);
         offset.Vector.Z = 0.0f;
@@ -1009,6 +1014,7 @@ void cRandomBoostNode::boostStart()
 
 INCLUDE_ASM("object/railmannode", boostEnd__16cRandomBoostNode);
 #ifdef SKIP_ASM
+// A rider who has left it gets another direction the next time.
 void cRandomBoostNode::boostEnd()
 {
     if (Time <= 0) {
@@ -1090,6 +1096,7 @@ void cTubeEndBoostNode::boostStart()
 
 INCLUDE_ASM("object/railmannode", boostEnd__17cTubeEndBoostNode);
 #ifdef SKIP_ASM
+// A rider who has left it gets a direction by how they entered the tube the next time.
 void cTubeEndBoostNode::boostEnd()
 {
     if (Time <= 0) {
@@ -1153,8 +1160,8 @@ cZBoostNode::~cZBoostNode()
 
 INCLUDE_ASM("object/railmannode", update__11cZBoostNode);
 #ifdef SKIP_ASM
-// Lifts the riders that touch it to its height, then pushes them along until they are above it. Expires when nobody
-// is being lifted.
+// Lifts the riders that touched it straight up until they are at its height; from Tolerance below on they are put there at
+// once. Expires when nobody is being lifted.
 void cZBoostNode::update()
 {
     bool alive = false;
@@ -1861,6 +1868,8 @@ void cFenceNode::neighbourCollide(bool bNext, float force)
 
 INCLUDE_ASM("object/railmannode", update__10cFenceNode);
 #ifdef SKIP_ASM
+// The fence swings to and fro: each time it is bent as far as ForceMax it turns round, with half of that. The wave goes on
+// to the fences beside it after their ticks.
 void cFenceNode::update()
 {
     if (NextPropTime > 0 && --NextPropTime == 0) {
@@ -1993,6 +2002,7 @@ void cFenceNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIn
 
 INCLUDE_ASM("object/railmannode", setForce__10cFenceNodef);
 #ifdef SKIP_ASM
+// Adds to how far the fence swings. A fence that is swinging already keeps its direction.
 void cFenceNode::setForce(float force)
 {
     ForceMax += EA::Math::fAbs(force);
@@ -2086,6 +2096,7 @@ void cFlagNode::setupFlag()
     if (WaveHeight == -1.0f) {
         WaveHeight = frand(5.0f, 50.0f) * (1.0f / 60.0f);
     }
+    // Tested after the division by 60, so a speed of -1 in the script isn't a random one.
     if (PhaseStep == -1.0f) {
         PhaseStep = frand(0.5f, 2.0f) * (1.0f / 60.0f);
     }
@@ -2433,7 +2444,8 @@ void cCrowdBoxNode::initMaterials()
 
 INCLUDE_ASM("object/railmannode", update__13cCrowdBoxNode);
 #ifdef SKIP_ASM
-// Every fifth tick, sets how lively the crowd is by the riders near it, and changes its pictures.
+// Every fifth tick, sets how excited the crowd is and changes its pictures. Before the race it is all excitement, then it
+// follows the crowd's sound level of a player within 200 m.
 void cCrowdBoxNode::update()
 {
     if (cAppMan::TheAppMan->Game->AI->Tick % 5 == 0) {
@@ -2813,7 +2825,8 @@ void cMeshAnimNode::loseFocus()
 INCLUDE_ASM("object/railmannode", render__13cMeshAnimNode);
 #ifdef SKIP_ASM
 // Does not match yet, see doc/problematic_functions.md.
-// Draws each mesh at its own place and rotation, lit by the course's lights unless the model has its own.
+// Draws each mesh at its own place and rotation, lit by the lights around the instance unless the model keeps the
+// instance's own light.
 void cMeshAnimNode::render()
 {
     if (!MeshActive) {
@@ -2908,7 +2921,8 @@ cTrickTriggerNode::~cTrickTriggerNode()
 
 INCLUDE_ASM("object/railmannode", update__17cTrickTriggerNode);
 #ifdef SKIP_ASM
-// Runs the instance's script once the rider has scored enough inside the box, and expires when the rider leaves it.
+// Waits while the rider is in the air inside the box. When they are down it runs the instance's script if they have scored
+// enough, and expires if they haven't or if they have left the box.
 void cTrickTriggerNode::update()
 {
     if (Rider) {
@@ -3108,6 +3122,7 @@ static inline tPS2Camera* findCamera(const int& index)
 cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, ATYPE_CAMERA)
 {
     Camera = findCamera(data->Animation);
+    // This looks the camera up once more, by its name, though the command has its index there: a slip of the original.
     startAnimation(data);
 }
 #endif
@@ -3122,6 +3137,7 @@ cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxT
 
 INCLUDE_ASM("object/railmannode", startAnimation__11cCameraNodePC15tCameraNodeData);
 #ifdef SKIP_ASM
+// The times of a camera's animation are frames, 30 a second; Speed is what one tick adds.
 void cCameraNode::startAnimation(const tCameraNodeData* params)
 {
     int hash = bxStringHash(params->Name);
@@ -3307,15 +3323,19 @@ cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* frame) : cControllerNod
 
 INCLUDE_ASM("object/railmannode", openMovie__10cMovieNode);
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range, as clamp in ai/computer.cpp does for floats.
-static inline int clampTrack(int track, int low, int high) { return track < low ? low : (track > high ? high : track); }
-// Opens the movie of the current track.
+// Descriptive name: a venue kept inside a range.
+static inline int clampVenue(int venue, int low, int high)
+{
+    return venue < low ? low : (venue > high ? high : venue);
+}
+
+// Opens the movie of the venue; those without one of their own share a movie.
 void cMovieNode::openMovie()
 {
     cVideoStreamMan* man = cAppMan::TheAppMan->Game->VideoStreamMan;
     char path[64];
-    int track = clampTrack(gGameData.Roster.Course, 0, kVenueFe);
-    switch (track) {
+    int venue = clampVenue(gGameData.Roster.Course, 0, kVenueFe);
+    switch (venue) {
     case kVenueGaribaldi:
         strcpy(path, "data/video/jgari");
         break;
@@ -3425,7 +3445,7 @@ INCLUDE_ASM("object/railmannode", applyRailState__12cRailManNodei);
 // Sets or clears the flag of the rail's resource that says whether the rail is on.
 void cRailManNode::applyRailState(int index)
 {
-    getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail);
+    getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail); // the original looks it up here too
     if (RailInfo[index].IsOn) {
         getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail)->m_iFlags |= RAIL_ON;
     } else {

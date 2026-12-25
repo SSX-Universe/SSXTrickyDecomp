@@ -13,8 +13,13 @@
 // Descriptive name.
 #define FLOAT_MAX 3.40282347e+38f
 
+// Descriptive name: how much larger than the bones and the board the shadow's area is, on each side.
+#define SHADOW_MARGIN 20.0f
+
 // Descriptive name: The bones a player's shadow has to cover.
-static const int kShadowBones[6] = { 4, 8, 12, 15, 18, 0 };
+static const int kShadowBones[6] = {
+    kRiderJoint_Head, kRiderJoint_Hand0, kRiderJoint_Hand1, kRiderJoint_Foot0, kRiderJoint_Foot1, 0, // the last is the hips
+};
 // Descriptive name: The corners of the board a player's shadow has to cover.
 static const int kShadowBoardCorners[4] = { 0, 1, 2, 3 };
 
@@ -53,7 +58,7 @@ INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3Ve
     }
 
 // Projects the shadow along lightDir onto a plane through pos: builds the light's view (mProjMat), fits it to the bones
-// and the board with a margin of 20 units, and builds the clip, UV and texel projections from it.
+// and the board with a margin, and builds the clip, UV and texel projections from it.
 void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vector& up, const t3Vector& lightDir,
                                               const t4Matrix* skelMatrices, const t4Vector* boardCorners)
 {
@@ -99,10 +104,10 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
         EXTEND_BOUNDS(minY, maxY, point.y());
         EXTEND_BOUNDS(minZ, maxZ, point.z());
     }
-    mDXL = minX - 20.0f;
-    mDXR = maxX + 20.0f;
-    mDYD = minY - 20.0f;
-    mDYU = maxY + 20.0f;
+    mDXL = minX - SHADOW_MARGIN;
+    mDXR = maxX + SHADOW_MARGIN;
+    mDYD = minY - SHADOW_MARGIN;
+    mDYU = maxY + SHADOW_MARGIN;
 
     // The depths go from -100 to 3000.
     t4Matrix projection;

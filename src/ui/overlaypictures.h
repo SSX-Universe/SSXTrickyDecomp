@@ -58,6 +58,9 @@ enum tOverlayPictureId {
     PICTURE_TITLE_LEFT = 0x3E,
     PICTURE_TITLE_MIDDLE = 0x3F,
     PICTURE_TITLE_RIGHT = 0x40,
+    PICTURE_STAT_BAR_FILLED = 0x42, // the bars of the screen that gives out points
+    PICTURE_STAT_BAR_END = 0x43,
+    PICTURE_STAT_BAR_EMPTY = 0x44,
     PICTURE_GARIBALDI = 0x45,
     PICTURE_SNOWDREAM = 0x46,
     PICTURE_ELYSIUM_ALPS = 0x47,

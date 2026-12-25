@@ -161,7 +161,7 @@ void cLensFXObjNode::placeHalos()
         halo->SampleRect.Y = bracket(0, halo->SampleRect.Y,
                                      Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - HALO_TEST_HEIGHT);
 
-        // How large the light is, and how far in front of it the depth is taken. Every halo has one of these flags: addHalos
+        // How large the halo is, and how far in front of it the depth is taken. Every halo has one of these flags: addHalos
         // adds no others.
         float radius;
         float depth;
@@ -181,9 +181,9 @@ void cLensFXObjNode::placeHalos()
         }
 
         // The depth is taken at a point a little nearer to the camera.
-        t3Vector toCamera(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
-                          Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
-        t4Vector front = position - t4Vector(toCamera * depth, 0.0f);
+        t3Vector forward(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
+                         Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
+        t4Vector front = position - t4Vector(forward * depth, 0.0f);
         t4Vector screenFront = graphics->GetScreenCoord(front);
         halo->Depth = screenFront.z();
 
@@ -240,6 +240,7 @@ void cLensFXObjNode::placeHalos()
         halo->Green = colour.Vector.Y;
         halo->Blue = colour.Vector.Z;
         halo->Fade = 1.0f;
+        // It fades over the farther half of the distance.
         float half = course->HaloDistance * 0.5f;
         if (half < halo->Distance) {
             halo->Fade = (half - (halo->Distance - half)) / half;

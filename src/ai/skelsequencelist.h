@@ -24,9 +24,9 @@ public:
     cBoarderSequence* newSequence();
     void clearExpireRules();
     // Writes every sequence of the list to the replay.
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     // Reads the sequences of the list from the replay.
-    void readFromReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     // Adds the sequence at the front of the list.
     void addHead(cSkelSequence* node);
     void remove(cSkelSequence* node);

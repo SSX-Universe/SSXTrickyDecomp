@@ -52,6 +52,7 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
     }
     BoxMin = t4Vector(Instance->m_fvMin, 1.0f) - Instance->m_fmTransform.getOffset();
     BoxMax = t4Vector(Instance->m_fvMax, 1.0f) - Instance->m_fmTransform.getOffset();
+    // The box becomes a cube, so that it holds the instance whichever way that is turned.
     float low = BoxMin.Vector.X;
     if (BoxMin.Vector.Y < low) {
         low = BoxMin.Vector.Y;
@@ -72,6 +73,7 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
     BoxMax.Vector.X = high;
     BoxMax.Vector.Y = high;
     BoxMax.Vector.Z = high;
+    // Copies can't be hit, only a single object can.
     if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & INST_SOLID)) {
         Instance->m_pActiveNode->makeBounds();
     }
@@ -133,7 +135,7 @@ void cSplinePathNode::update()
             Distance -= Path.getLength();
         }
     } else if ((Instance->m_iFlags & INST_SOLID) && EndMode == kSplinePathEnd_Stop) {
-        updateSpeed(&direction);
+        updateSpeed(&direction); // it keeps ahead of the leading player
     }
     if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & INST_SOLID)) {
         Instance->m_pActiveNode->setPosition(Poses[0].Position, Poses[0].Rotation);

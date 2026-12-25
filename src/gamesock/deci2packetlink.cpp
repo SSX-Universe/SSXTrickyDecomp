@@ -147,7 +147,7 @@ int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
     memcpy(data, gCommPacketBuffer + sizeof(tCommPacket), packet->Size);
     if (packet->NeedsAnswer) {
         if (computeChecksum(data, packet->Size) == packet->Checksum) {
-            Driver.sendStatus(0);
+            Driver.sendStatus(0); // the checksum is right
         } else {
             Driver.sendStatus(1);
         }

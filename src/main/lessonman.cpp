@@ -35,7 +35,9 @@
 #include "main/gamedata.h"
 #include "main/textids.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "ui/backdropoverlay.h"
+#include "ui/menudrawing.h"
 #include <stdio.h>
 
 #ifdef SKIP_ASM
@@ -60,9 +62,7 @@ extern char kTrickBookTextureFormat[];
 extern float gLessonTextScale;
 extern float gLessonTextScaleStep;
 
-// Descriptive names: the colours of the lesson's texts and pictures.
-#define LESSON_WHITE tARGB(1.0f, 1.0f, 1.0f, 1.0f)
-#define LESSON_YELLOW tARGB(1.0f, 0.953f, 0.729f, 0.106f)
+// Descriptive name: for what can't be chosen yet and tricks that aren't done.
 #define LESSON_GREY tARGB(1.0f, 0.5f, 0.5f, 0.5f)
 
 // Descriptive names: draw the overlay in the states of the same name; both are empty.
@@ -101,6 +101,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     Rider = player->Entry->Rider;
     const tRiderRecord* rider = &gRiderRecords[Rider];
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    // The pictures of the trick book, a file for each page.
     int texture = 0;
     char path[256];
     for (int page = 0; page < kNumLessonPages; page++) {
@@ -115,9 +116,10 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
         REAL__MEM_free(file);
     }
     sprintf(path, kLessonArchiveFormat, rider->Prefix);
-    InputFile = 0;
+    InputFile = 0; // has no effect, the next line sets it again
     InputFile = new ("inputbig", 0) cBigFile;
     InputFile->open(path, 0);
+    // The player's own buttons are kept. The preview has a second set, which the button map file gives.
     cInput* input = player->Input;
     input->getMap(Controls.Buttons, Controls.Masks, Controls.Axes);
     // Every combination of the shoulder buttons, in the order of the button map's grabs.
@@ -314,7 +316,7 @@ INCLUDE_ASM("main/lessonman", update__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::update()
 {
-    if (reinterpret_cast<cPauseMenuOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay())->Flags) {
+    if (cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay()->Flags) {
         return;
     }
     if (gMenuSystem.isActive()) {
@@ -325,6 +327,7 @@ void cLessonMan::update()
         changeState(NextState);
         NextState = 0;
     }
+    // A new state: the old handler ends, the new one begins.
     if (PreviousState != State) {
         if (PreviousHandler != 0) {
             PreviousHandler->OnLoseState(*this);
@@ -440,7 +443,7 @@ INCLUDE_ASM("main/lessonman", drawController__10cLessonMan);
 void cLessonMan::drawController()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(8);
+    graphics->SetDrawLayer(LESSON_LAYER_CONTROLLER);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, PICTURE_CONTROLLER), ControllerX, ControllerY, 0, 1.0f,
                       1.0f);
@@ -448,7 +451,7 @@ void cLessonMan::drawController()
         return;
     }
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    graphics->SetDrawLayer(9);
+    graphics->SetDrawLayer(LESSON_LAYER_BUTTONS);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     tLessonFrame frame = Recording->Frames[Recording->Current - 1];
     // The buttons that the frame's actions and grabs are mapped to.
@@ -498,7 +501,7 @@ INCLUDE_ASM("main/lessonman", drawOverlay__10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void cLessonMan::drawOverlay(cScreenOverlay* overlay)
 {
-    if (reinterpret_cast<cPauseMenuOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay())->Flags) {
+    if (cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay()->Flags) {
         return;
     }
     if (gMenuSystem.isActive()) {
@@ -533,7 +536,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
     }
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->hasMessage()) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetDrawLayer(8);
+        graphics->SetDrawLayer(LESSON_LAYER_DIMMING);
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
@@ -575,19 +578,20 @@ INCLUDE_ASM("main/lessonman", drawTrickMenu__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
-    cGameData& data = gGameData; // doesn't match without the reference
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    cGameData& data = gGameData;
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(6);
+    graphics->SetDrawLayer(LESSON_LAYER_TRICKS);
+    // The title, the page and the trick's number.
     unsigned short title[56];
     formatText(title,
         appText(kTT_screentitle),
         riderRecord(man->Rider).Name);
-    gShapeRenderer.setColour(LESSON_WHITE);
+    gShapeRenderer.setColour(COLOUR_WHITE);
     overlay->TitleFont->textCentred(1.04f, 320.0f, 65.0f, title);
-    tTrickBook* trickBook = reinterpret_cast<tTrickBook*>(data.getTrickBook(data.getSlotId(0)));
+    tTrickBook* trickBook = data.getTrickBook(data.getSlotId(0));
     if (trickBook->countCompletePages() >= man->Page) {
-        gShapeRenderer.setColour(LESSON_YELLOW);
+        gShapeRenderer.setColour(COLOUR_YELLOW);
     } else {
         gShapeRenderer.setColour(LESSON_GREY);
     }
@@ -596,7 +600,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         appText(kTT_chapternum), man->Page + 1);
     float pageWidth = overlay->TitleFont->textExtent(page, 0, 1.12f);
     overlay->TitleFont->textShadowed(1.12f, 212.0f, 110.0f, page);
-    gShapeRenderer.setColour(LESSON_YELLOW);
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     unsigned short number[32];
     formatText(number,
         appText(kTT_whichtrick), man->Trick + 1);
@@ -605,6 +609,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     formatText(progress,
         appText(kTT_numtricks),
         trickBook->countDoneOnPage(man->Page), getPageSize(man->Page));
+    // What is being chosen grows and shrinks.
     if (gLessonTextScale > 1.05f || gLessonTextScale < 0.95f) {
         gLessonTextScaleStep = -gLessonTextScaleStep;
     }
@@ -622,11 +627,11 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     }
     for (int i = 0; i < kPicturesPerPage; i++) {
         if (trickBook->isDone(man->FirstPicture + i)) {
-            gShapeRenderer.setColour(LESSON_WHITE);
+            gShapeRenderer.setColour(COLOUR_WHITE);
         } else {
             gShapeRenderer.setColour(LESSON_GREY);
         }
-        graphics->SetDrawLayer(6);
+        graphics->SetDrawLayer(LESSON_LAYER_TRICKS);
         graphics->SetTexture(man->TrickTextures[man->FirstPicture + i], 0);
         if (i == man->ChosenPicture) {
             gShapeRenderer.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, y, widths[i], heights[i]);
@@ -637,7 +642,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     graphics->SetTexture(-1, 0);
     // The frame around the chosen picture.
     float thickness = 4.0f;
-    gShapeRenderer.setColour(LESSON_YELLOW);
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     float left = centres[man->ChosenPicture] * 640.0f - widths[man->ChosenPicture] * 0.5f;
     float right = centres[man->ChosenPicture] * 640.0f + widths[man->ChosenPicture] * 0.5f;
     float bottom = y + heights[man->ChosenPicture];
@@ -648,7 +653,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         gShapeRenderer.drawRect(right - half, y - half, thickness, heights[man->ChosenPicture] + thickness);
         gShapeRenderer.drawRect(left - half, bottom - half, widths[man->ChosenPicture] + thickness, thickness);
     }
-    gShapeRenderer.setColour(LESSON_WHITE);
+    gShapeRenderer.setColour(COLOUR_WHITE);
     // The arrows beside what is being chosen: the page or the trick.
     float scale = gLessonTextScale * 1.2f;
     if (man->MenuLevel == kLessonMenu_Page) {
@@ -670,7 +675,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     // The trick's name, smaller if it is long, and below it how it is done.
     char name[256];
     gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
-    gShapeRenderer.setColour(LESSON_WHITE);
+    gShapeRenderer.setColour(COLOUR_WHITE);
     if (static_cast<unsigned int>(libc__strlen(name)) < 53) {
         overlay->MenuFont->textCentred(0.9f, 314.0f, 187.0f, name);
     } else {
@@ -681,8 +686,9 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         overlay->MenuFont->textCentred(0.8f, 320.0f, 345.0f,
             appText(kTT_completedtrick));
     }
-    gShapeRenderer.setColour(LESSON_WHITE);
+    gShapeRenderer.setColour(COLOUR_WHITE);
     man->drawTrick(320.0f, 307.19998f);
+    // The menu with what to do, and below it what the buttons do.
     if (man->MenuLevel == kLessonMenu_Action) {
         man->drawMenu(1);
     } else {
@@ -690,13 +696,13 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     }
     if (man->MenuLevel) {
         float y = (man->BackdropHeight + 480.0f) * 0.5f - 40.0f - 23.0f;
-        gShapeRenderer.setColour(LESSON_WHITE);
+        gShapeRenderer.setColour(COLOUR_WHITE);
         overlay->drawPicture(PICTURE_TRIANGLE, 40.0f, y, 0, 1.0f, 1.0f);
-        gShapeRenderer.setColour(LESSON_YELLOW);
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         overlay->MenuFont->textShadowed(0.73f, 64.0f, y + 4.0f,
             appText(kPauseBack));
     }
-    gShapeRenderer.setColour(LESSON_WHITE);
+    gShapeRenderer.setColour(COLOUR_WHITE);
     if (man->MenuLevel == kLessonMenu_Page) {
         overlay->MenuFont->textCentred(0.73f, 320.0f, 399.0f,
             appText(kFEHelp_SelectChapter));
@@ -721,16 +727,16 @@ INCLUDE_ASM("main/lessonman", drawPreviewEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     char name[256];
     gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
     unsigned short title[16];
     formatText(title, appText(kTT_whichtrick),
         man->Trick + 1);
-    gShapeRenderer.setColour(LESSON_YELLOW);
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     overlay->TitleFont->textCentred(1.0f, 320.0f, 155.0f, title);
-    gShapeRenderer.setColour(LESSON_WHITE);
-    drawWrappedText(name, 320.0f, 200.0f, 480.0f, 0.85f, LESSON_WHITE, 1);
+    gShapeRenderer.setColour(COLOUR_WHITE);
+    drawWrappedText(name, 320.0f, 200.0f, 480.0f, 0.85f, COLOUR_WHITE, WRAPPED_CENTRE_SHORT);
     man->drawMenu(1);
 }
 #endif
@@ -739,17 +745,17 @@ INCLUDE_ASM("main/lessonman", drawPracticeEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     cRiderMetrix* score = &cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix;
     char name[256];
     libc__strcpy_newlib_(name, score->getTrickName());
-    gShapeRenderer.setColour(LESSON_YELLOW);
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     overlay->TitleFont->textCentred(0.8f, 320.0f, 165.0f,
                                       appText(kTT_yourtrick));
     if (libc__strcmp(name, "")) {
-        drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, LESSON_WHITE, 1);
+        drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, COLOUR_WHITE, WRAPPED_CENTRE_SHORT);
     } else {
-        gShapeRenderer.setColour(LESSON_WHITE);
+        gShapeRenderer.setColour(COLOUR_WHITE);
         const unsigned short* text =
             appText(man->NoTrickText);
         overlay->MenuFont->textCentred(0.9f, 320.0f, 215.0f, text);
@@ -762,11 +768,11 @@ INCLUDE_ASM("main/lessonman", drawLessonEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     cTextBlock text;
     text.setFont(overlay->MenuFont);
     text.init();
-    text.TextColour = LESSON_WHITE;
+    text.TextColour = COLOUR_WHITE;
     text.setScale(0.82f, 0.82f);
     text.Centred = 1;
     text.RightAligned = 0;
@@ -782,10 +788,10 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short title[16];
     formatText(title, appText(kTT_whichtrick),
         man->Trick + 1);
-    gShapeRenderer.setColour(LESSON_YELLOW);
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     overlay->TitleFont->textCentred(1.0f, 320.0f, 135.0f, title);
-    gShapeRenderer.setColour(LESSON_WHITE);
-    drawWrappedText(name, 320.0f, 180.0f, 480.0f, 0.85f, LESSON_WHITE, 1);
+    gShapeRenderer.setColour(COLOUR_WHITE);
+    drawWrappedText(name, 320.0f, 180.0f, 480.0f, 0.85f, COLOUR_WHITE, WRAPPED_CENTRE_SHORT);
     text.wrapText(0);
     text.draw(-1, 0);
     man->drawMenu(1);
@@ -799,10 +805,11 @@ void cLessonMan::drawMenu(int animate)
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->MessageLines[0]) {
         return;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(16);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(LESSON_LAYER_MENU);
     float y = (BackdropHeight + 480.0f) * 0.5f - 40.0f;
     static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->drawMenu(
-        600.0f, y, 3, 0, 0.73f, Choices, NumChoices, Selected, PICTURE_X, 1, animate, ChoiceAllowed);
+        600.0f, y, MENU_UP_TO_X | MENU_UP_TO_Y, 0, 0.73f, Choices, NumChoices, Selected, PICTURE_X, 1, animate,
+        ChoiceAllowed);
 }
 #endif
 
@@ -837,7 +844,7 @@ void cLessonMan::clearWorld()
 {
     gBucketMan.purgeBucket(kBucket_Objects);
     gBucketMan.purgeBucket(kBucket_Dead);
-    gBucketMan.purgeBucket(4);
+    gBucketMan.purgeBucket(kBucket_Emitters);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, 0);
     cAppMan::TheAppMan->Game->getView(0)->Camera->reset();
     resetHandlerEffects(cAppMan::TheAppMan->Game->AI->Players[0]->Handler);
@@ -1006,9 +1013,10 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonWaitHandlerR10cLessonMan);
 // Moves through the lesson menu: the page, the trick on it, then what to do with the trick.
 void cLessonWaitHandler::OnUpdate(cLessonMan& man)
 {
+    // The question whether to quit.
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->MessageLines[0]) {
-        if (static_cast<cBackdropOverlay*>(
-            cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->getMessageAnswer(-1) == ANSWER_ACCEPT) {
+        if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())
+                ->getMessageAnswer(-1) == ANSWER_ACCEPT) {
             cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateExit);
         }
         return;
@@ -1079,6 +1087,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
         } else if (pressed & PAD_X) {
             if (man.Selected == kWaitChoice_Preview) {
                 char path[256];
+                // Not used: the preview makes the path again.
                 sprintf(path, kLessonInputFormat, riderRecord(man.Rider).Prefix, man.Trick + 1);
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
                 man.setNextState(kLessonStatePreview);
@@ -1090,11 +1099,8 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
                 man.setNextState(kLessonStatePractice);
             } else if (man.Selected == kWaitChoice_Quit) {
                 cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay()->playConfirmSound();
-                static_cast<cBackdropOverlay*>(
-                    cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->setMessage(
-                    appText(kOVAreYouSure), 0,
-                    appText(kOVYes), 0,
-                    appText(kOVNo));
+                static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->setMessage(
+                    appText(kOVAreYouSure), 0, appText(kOVYes), 0, appText(kOVNo));
             }
             man.SavedChoice = man.Selected;
         }
@@ -1238,6 +1244,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__22cLessonPracticeHandlerR10cLessonMan
 void cLessonPracticeHandler::OnGainState(cLessonMan& man)
 {
     man.resetRider();
+    // The words for no trick are borrowed: the course Untracked has the first two, the third means no medal.
     int choices[] = {kUntracked_difficulty, kUntracked_length, kMEDAL_none_camelcaps};
     man.NoTrickText = choices[BXrand() % 3];
     cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.LastTrickName[0] = 0;

@@ -23,7 +23,7 @@ enum {
     kMacroblockSize = 16 * 16 * 4, // 16 by 16 pixels of 4 bytes
     kMaxMacroblocks = 1280, // in the largest picture
     kMpegBufferSize = 0x168800,
-    kStreamBufferSize = 0x100000,
+    kStreamBufferSize = 1024 * 1024,
     kChunkBufferSize = 200 * 1024,
     kPreloadSize = 400 * 1024, // what is read before the film starts
     kSoundRequests = 1,
@@ -229,6 +229,7 @@ void cPS2VideoPlayer::play(const char* name, int canSkip)
                                                                 MEMF_CLASSALIGN));
     StreamBuffer = REAL__MEM_alloc("streambuff", kStreamBufferSize, 0);
     ChunkBuffer = REAL__MEM_alloc("chunkbuff", kChunkBufferSize, MEMF_CLASSALIGN);
+    // 0x30000000 is where the EE sees the same memory without its cache.
     ChunkBufferUncached =
         reinterpret_cast<char*>((reinterpret_cast<unsigned int>(ChunkBuffer) & 0x0FFFFFFF) | 0x30000000);
     Stream = STREAM_create(2, 2, 2, StreamBuffer, kStreamBufferSize);
@@ -276,7 +277,7 @@ void cPS2VideoPlayer::showNextPicture(int)
                 SNDSYS_leavecritical();
                 if (AudioStatus.state == REQUESTSTATE_FINISHED) {
                     Finished = 1;
-                } else if (AudioRequest < 0) {
+                } else if (AudioRequest < 0) { // never so here, but the original asks
                     drainStream(AudioTap);
                 }
             }

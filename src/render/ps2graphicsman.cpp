@@ -169,8 +169,9 @@ void cPS2GraphicsMan::Init()
 
     // Reset the way to the GS and give it some time.
     *D_STAT = 0xA006; // clears the interrupts of channels 1 and 2, of a stall and of a bus error
-    *D1_CHCR = 0x81;  // stopped, from memory, with an interrupt at tags that ask for one
-    *D2_CHCR = 0x81;
+    // Stopped; later they go from memory and interrupt at tags that ask for it.
+    *D1_CHCR = CHCR_TAG_INTERRUPT | CHCR_FROM_MEMORY;
+    *D2_CHCR = CHCR_TAG_INTERRUPT | CHCR_FROM_MEMORY;
     *GIF_CTRL = 1;   // reset
     *VIF1_FBRST = 9; // reset, and go on after a stall
     *VIF1_ERR = 0;
@@ -184,7 +185,7 @@ void cPS2GraphicsMan::Init()
     }
     *D1_MADR = SCRATCHPAD_DMA(scratchpad);
     *D1_QWC = 1;
-    *D1_CHCR = 0x101; // start: one block, from memory
+    *D1_CHCR = DMA_BUSY | CHCR_FROM_MEMORY;
     while (*D1_CHCR & DMA_BUSY) {
     }
     while (*D2_CHCR & DMA_BUSY) {
@@ -352,6 +353,9 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
 #ifdef SKIP_ASM
+// Descriptive name: SortZ sorts the depths up to this into 1,024 steps.
+#define SORT_DEPTH_RANGE 40000.0f
+
 // Descriptive name: a vector, or a row of a matrix.
 #define SET_VECTOR(vector, X, Y, Z, W) \
     { \
@@ -485,9 +489,8 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     Scissor.Y = bracket(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
     Scissor.W = bracket(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
     Scissor.H = bracket(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
-    // Depths up to 40,000 are sorted into 1,024 steps.
-    SortZRange = 40000.0f;
-    SET_VECTOR(SortZScale, 1023.0f, 0.0f, 0.0f, 1023.0f / 40000.0f);
+    SortZRange = SORT_DEPTH_RANGE;
+    SET_VECTOR(SortZScale, 1023.0f, 0.0f, 0.0f, 1023.0f / SORT_DEPTH_RANGE);
 }
 #endif
 
@@ -529,15 +532,15 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffff);
 #ifdef SKIP_ASM
-// The same for an orthographic projection of the box at (left, top), right wide and bottom high.
-void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ)
+// The same for an orthographic projection of the box at (left, top).
+void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float width, float height, float nearZ, float farZ)
 {
     tViewportEntry* viewport = &ViewportStack[mViewportStackIdx];
     viewport->Projection = PROJECTION_ORTHOGRAPHIC;
     viewport->Left = left;
     viewport->Top = top;
-    viewport->Right = right;
-    viewport->Bottom = bottom;
+    viewport->Width = width;
+    viewport->Height = height;
     viewport->NearZ = nearZ;
     viewport->FarZ = farZ;
     float x = ViewportStack[mViewportStackIdx].WindowX;
@@ -550,8 +553,8 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     ZBufferRange(mZPSM, zMax, zScale, zCentre);
     float offsetX = 32768.0f - static_cast<float>(GetScreenWidth() * 8);
     float offsetY = 32768.0f - static_cast<float>(GetScreenHeight() * 8);
-    float scaleX = w / right * 16.0f;
-    float scaleY = h / bottom * 16.0f;
+    float scaleX = w / width * 16.0f;
+    float scaleY = h / height * 16.0f;
     float screenZScale = -zMax / (farZ - nearZ);
     float zOffset = -farZ * screenZScale;
     ScreenMatrix.Rows[0].x() = scaleX;
@@ -574,12 +577,12 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     SET_VECTOR(ScreenMax, (x + w) * 16.0f + offsetX, (y + h) * 16.0f + offsetY, screenZScale * farZ + zOffset, 1.0f);
     NetMatrixValid = 0;
     ZBufferRange(mZPSM, zMax, zScale, zCentre);
-    float projX = 2.0f / right;
-    float projY = 2.0f / bottom;
-    float width = static_cast<float>(GetScreenWidth());
-    float centreX = -(width * 0.5f) + w * 0.5f + x;
-    float height = static_cast<float>(GetScreenHeight());
-    float centreY = -(height * 0.5f) + h * 0.5f + y;
+    float projX = 2.0f / width;
+    float projY = 2.0f / height;
+    float screenWidth = static_cast<float>(GetScreenWidth());
+    float centreX = -(screenWidth * 0.5f) + w * 0.5f + x;
+    float screenHeight = static_cast<float>(GetScreenHeight());
+    float centreY = -(screenHeight * 0.5f) + h * 0.5f + y;
     float projZ = 2.0f / (farZ - nearZ);
     float projZOffset = -(farZ + nearZ) / (farZ - nearZ);
     SET_VECTOR(ProjMatrix.Rows[0], projX, 0.0f, 0.0f, 0.0f);
@@ -603,8 +606,8 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     Scissor.Y = bracket(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
     Scissor.W = bracket(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
     Scissor.H = bracket(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
-    SortZRange = 40000.0f;
-    SET_VECTOR(SortZScale, 1023.0f, 0.0f, 0.0f, 1023.0f / 40000.0f);
+    SortZRange = SORT_DEPTH_RANGE;
+    SET_VECTOR(SortZScale, 1023.0f, 0.0f, 0.0f, 1023.0f / SORT_DEPTH_RANGE);
 }
 #endif
 
@@ -983,7 +986,7 @@ void cPS2GraphicsMan::InitNodeLists()
     ListCounts[0] = 0;
     ListCounts[1] = 0;
     ListCounts[2] = 0;
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < MAX_GRAPHICS_NODES; i++) {
         Nodes[i].ListIndex = GRAPHICSLIST_NONE;
         Nodes[i].Object = 0;
         Nodes[i].LastFrame = 0;
@@ -1117,10 +1120,10 @@ void cPS2GraphicsMan::sendLightsAndMatrices(int numMatrices, const unsigned long
     *VifPtr++ = 0;
     *VifPtr++ = VIF_CODES(0, VIF_FLUSH);
     *VifPtr++ = VIF_CODES(0, VIF_UNPACK(numMatrices * 4 + 7, 7));
-    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightMatrix0));
-    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightMatrix1));
-    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[6];
-    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[7];
+    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightDirections));
+    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightColours));
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightColours)[6];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightColours)[7];
     for (int i = 0; i < numMatrices; i++) {
         const unsigned long* matrix = matrices[i];
         *VifPtr++ = *matrix++;
@@ -1147,11 +1150,11 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
     *VifPtr++ = 0;
     *VifPtr++ = VIF_CODES(0, VIF_FLUSH);
     *VifPtr++ = VIF_CODES(0, VIF_UNPACK(7, 0x7));
-    LightMatrix0 *= 1.0f / scale;
-    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightMatrix0));
-    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightMatrix1));
-    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[6];
-    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[7];
+    LightDirections *= 1.0f / scale;
+    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightDirections));
+    ADD_THREE_ROWS(VifPtr, reinterpret_cast<const unsigned long*>(&LightColours));
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightColours)[6];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightColours)[7];
     setShader(mCurrentDrawState, mDrawStateDirty, SHADER_CHARACTER, start);
 }
 #endif
@@ -1828,7 +1831,7 @@ INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcT2)
 void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* image, const char* clut)
 {
     const SHAPE* shape = reinterpret_cast<const SHAPE*>(image);
-    // Packed texels start with the two bytes that all packed image has.
+    // Packed texels start with the two bytes that all packed data has.
     if (reinterpret_cast<const unsigned char*>(shape + 1)[0] == PACKTYPE_REF &&
         reinterpret_cast<const unsigned char*>(shape + 1)[1] == PACK_SECONDBYTE) {
         // The size the block unpacks to: three bytes, high byte first.
@@ -2027,9 +2030,9 @@ INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC12tModelRec
 #ifdef SKIP_ASM
 // A model that isn't animated gets its meshes' matrices from their parents', unless it's a single mesh with the
 // identity matrix.
-// The packet per context: the mesh matrix and the texture matrices for VU1, then a call to the context's own packet.
+// The packet per context: the mesh matrix and the light matrices for VU1, then a call to the context's own packet.
 void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
-                                  const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
+                                  const t4Matrix& transform, const t4Matrix* lightMats, const t4Matrix* animMats,
                                   const t2Vector* uvOffset)
 {
     int i;
@@ -2093,8 +2096,8 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
             }
             unsigned long* start = VifPtr;
             const unsigned long* longs = reinterpret_cast<const unsigned long*>(&matrix);
-            const unsigned long* texLongs = reinterpret_cast<const unsigned long*>(&texMats[0]);
-            const unsigned long* texLongs2 = reinterpret_cast<const unsigned long*>(&texMats[1]);
+            const unsigned long* directions = reinterpret_cast<const unsigned long*>(&lightMats[0]);
+            const unsigned long* colours = reinterpret_cast<const unsigned long*>(&lightMats[1]);
             start[0] = DMA_CNT(12);
             start[1] = 0;
             start[2] = 0;
@@ -2102,10 +2105,10 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
             SET_THREE_ROWS(start, 4, longs, 0);
             start[10] = longs[6];
             start[11] = longs[7];
-            SET_THREE_ROWS(start, 12, texLongs, 0);
-            SET_THREE_ROWS(start, 18, texLongs2, 0);
-            start[24] = texLongs2[6];
-            start[25] = texLongs2[7];
+            SET_THREE_ROWS(start, 12, directions, 0);
+            SET_THREE_ROWS(start, 18, colours, 0);
+            start[24] = colours[6];
+            start[25] = colours[7];
             start[26] = DMA_TAG(DMA_CALL(0), context->Data);
             start[27] = 0;
             AddDMAToWorld(start, start + 28, false);
@@ -2529,7 +2532,7 @@ int cPS2GraphicsMan::RunDmaKickThread()
             KickState = KICK_SENDING_FRAME;
             FlushCache(0);
             *D1_TADR = reinterpret_cast<int>(ReadyVifChain);
-            *D1_CHCR = 0x185; // start: a chain from memory, stopping at tags with an interrupt
+            *D1_CHCR = DMA_BUSY | CHCR_TAG_INTERRUPT | CHCR_CHAIN | CHCR_FROM_MEMORY;
         } else if (KickState == KICK_FRAME_SENT) {
             ActiveVifHead[0] = DMA_END(0);
             ActiveVifHead[1] = 0;
@@ -2539,7 +2542,7 @@ int cPS2GraphicsMan::RunDmaKickThread()
             KickState = KICK_SENDING_LENS_FX;
             FlushCache(0);
             *D1_TADR = reinterpret_cast<int>(ActiveVifHead);
-            *D1_CHCR = 0x185; // start: a chain from memory, stopping at tags with an interrupt
+            *D1_CHCR = DMA_BUSY | CHCR_TAG_INTERRUPT | CHCR_CHAIN | CHCR_FROM_MEMORY;
         }
         SignalSema(FrameSemaId);
     }
@@ -2677,9 +2680,9 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool showPicture, bool waitVsync)
     *p++ = SCE_GS_FRAME_1;
     *p++ = SCE_GS_SET_FRAME(FrameBufferPage, FrameBufferWidth, mFramePSM, 0);
     *p++ = SCE_GS_FRAME_2;
-    *p++ = SCE_GS_SET_ZBUF(static_cast<unsigned int>(ZBufferPage), static_cast<unsigned int>(mZPSM) - 0x30, 0);
+    *p++ = SCE_GS_SET_ZBUF(static_cast<unsigned int>(ZBufferPage), static_cast<unsigned int>(mZPSM) - SCE_GS_PSMZ32, 0);
     *p++ = SCE_GS_ZBUF_1;
-    *p++ = SCE_GS_SET_ZBUF(static_cast<unsigned int>(ZBufferPage), static_cast<unsigned int>(mZPSM) - 0x30, 0);
+    *p++ = SCE_GS_SET_ZBUF(static_cast<unsigned int>(ZBufferPage), static_cast<unsigned int>(mZPSM) - SCE_GS_PSMZ32, 0);
     *p++ = SCE_GS_ZBUF_2;
     *p++ = SCE_GS_SET_XYOFFSET((0x800 - (FrameWidth >> 1)) << 4, (0x800 - (FrameHeight >> 1)) << 4);
     *p++ = SCE_GS_XYOFFSET_1;
@@ -2859,6 +2862,7 @@ INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVert
 bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int* codes)
 {
     int outside = codes[0] | codes[1];
+    // Near and far: the moved end can be outside on any side of the screen, so its code is made anew.
     if (outside & OUT_NEAR) {
         float w0 = points[0].w();
         float plane = ScreenMin.w();
@@ -2903,6 +2907,7 @@ bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int
         }
         outside = codes[0] | codes[1];
     }
+    // Above and below: it lies on that edge now, and can only be left or right of the screen still.
     if (outside & OUT_ABOVE) {
         float t = (points[0].y() - ScreenMin.y()) / (points[0].y() - points[1].y());
         int k = (codes[0] & OUT_ABOVE) == 0;
@@ -2931,6 +2936,7 @@ bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int
         }
         outside = codes[0] | codes[1];
     }
+    // Left and right come last, so nothing is left to test after them.
     if (outside & OUT_LEFT) {
         float plane = ScreenMin.x();
         float t = (points[0].x() - plane) / (points[0].x() - points[1].x());
@@ -3144,17 +3150,17 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMaterialBlockRecordP8t4Matrix);
 #ifdef SKIP_ASM
 void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials,
-                          t4Matrix* textureMatrix)
+                          t4Matrix* lightMats)
 {
-    Render(instanceMatrix, materials->Materials[0].m_pMaterial->Textures[0], textureMatrix);
+    Render(instanceMatrix, materials->Materials[0].m_pMaterial->Textures[0], lightMats);
 }
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
 #ifdef SKIP_ASM
-// Shows the strip buffer that was updated last, then queues the grid: the instance's matrix, the texture's and a call
+// Shows the strip buffer that was updated last, then queues the grid: the instance's matrix, the light's and a call
 // to the current strip buffer.
-void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix)
+void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* lightMats)
 {
     int update = m_bUpdate;
     Node->LastFrame = m_pGfxMan->FrameCount;
@@ -3173,7 +3179,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     m_pGfxMan->SetTexture(texture, 0);
     unsigned long* start = m_pGfxMan->VifPtr;
     const unsigned long* matrix = reinterpret_cast<const unsigned long*>(instanceMatrix);
-    const unsigned long* uvMatrix = reinterpret_cast<const unsigned long*>(textureMatrix);
+    const unsigned long* lights = reinterpret_cast<const unsigned long*>(lightMats);
     start[0] = DMA_CNT(12);
     start[1] = 0;
     start[2] = 0;
@@ -3181,10 +3187,10 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     SET_THREE_ROWS(start, 4, matrix, 0);
     start[10] = matrix[6];
     start[11] = matrix[7];
-    SET_THREE_ROWS(start, 12, uvMatrix, 0);
-    SET_THREE_ROWS(start, 18, uvMatrix, 8);
-    start[24] = uvMatrix[14];
-    start[25] = uvMatrix[15];
+    SET_THREE_ROWS(start, 12, lights, 0);
+    SET_THREE_ROWS(start, 18, lights, 8);
+    start[24] = lights[14];
+    start[25] = lights[15];
     start[26] = DMA_TAG(DMA_CALL(0), Packets[m_ActiveHandle]);
     start[27] = 0;
     unsigned long* end = start + 28;
@@ -3409,12 +3415,12 @@ void cPS2GridMesh::PackUv(short* uvs, int index, const t2Vector& uv)
 
 INCLUDE_ASM("render/ps2graphicsman", PackColour__12cPS2GridMeshPsiRC8t3Vector);
 #ifdef SKIP_ASM
-void cPS2GridMesh::PackColour(short* verts, int index, const t3Vector& pos)
+void cPS2GridMesh::PackColour(short* colours, int index, const t3Vector& colour)
 {
     int i = index * 3;
-    verts[i] = static_cast<int>(pos.Vector.X * 32767.0f);
-    verts[i + 1] = static_cast<int>(pos.Vector.Y * 32767.0f);
-    verts[i + 2] = static_cast<int>(pos.Vector.Z * 32767.0f);
+    colours[i] = static_cast<int>(colour.Vector.X * 32767.0f);
+    colours[i + 1] = static_cast<int>(colour.Vector.Y * 32767.0f);
+    colours[i + 2] = static_cast<int>(colour.Vector.Z * 32767.0f);
 }
 #endif
 
@@ -3511,7 +3517,7 @@ tViewportWindow cPS2GraphicsMan::GetViewportWindow()
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportWindow__15cPS2GraphicsManffff);
 #ifdef SKIP_ASM
-// Sets the top viewport's window, kept inside the TV's safe area, and its scissor.
+// Sets the top viewport's window, kept between the bars above and below a widescreen picture, and its scissor.
 void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h)
 {
     switch (mTVDisplayFormat.mDisplayFormat) {
@@ -3549,7 +3555,7 @@ void cPS2GraphicsMan::PopViewport()
     tViewportEntry* entry = &ViewportStack[mViewportStackIdx];
     SetViewportWindow(entry->WindowX, entry->WindowY, entry->WindowW, entry->WindowH);
     if (entry->Projection != PROJECTION_PERSPECTIVE) {
-        SetViewportOrthographic(entry->Left, entry->Top, entry->Right, entry->Bottom, entry->NearZ, entry->FarZ);
+        SetViewportOrthographic(entry->Left, entry->Top, entry->Width, entry->Height, entry->NearZ, entry->FarZ);
     } else {
         SetViewportPerspective(entry->FOV, entry->NearZ, entry->FarZ);
     }
@@ -3702,8 +3708,8 @@ INCLUDE_ASM("render/ps2graphicsman", SetLightMats__15cPS2GraphicsManRC10tLightMa
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
 {
-    LightMatrix0 = mats.Matrix0;
-    LightMatrix1 = mats.Matrix1;
+    LightDirections = mats.Matrix0;
+    LightColours = mats.Matrix1;
 }
 #endif
 

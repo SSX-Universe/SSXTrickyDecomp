@@ -33,8 +33,8 @@ public:
     virtual void destroy();
     virtual void clear();
     virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: forgets the sequence's animations.
     void reset();
     // Descriptive name: puts an animation in a slot.
@@ -82,7 +82,6 @@ public:
     void setCount(int count) { Count = count; }
     // Descriptive name: moves an animation to a frame, not before the first.
     void setFrame(int index, float frame) { Frames[index] = frame < 0.0f ? 0.0f : frame; }
-    // Goes to a part of the animation from 0 to 1.
     // Descriptive name: moves an animation to a part of its length, from 0 to 1.
     void setProgress(int index, float progress) { Frames[index] = progress * (Animations[index]->Frames->Count - 1); }
     // Descriptive name: sets the weight of an animation.

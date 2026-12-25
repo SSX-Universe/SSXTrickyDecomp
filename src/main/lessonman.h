@@ -112,7 +112,7 @@ public:
     virtual void OnUpdate(cLessonMan& man) = 0;
 };
 
-// Behind the handler, for the match: this header brings bx/appman.h's classes, which come later.
+// Has to stay behind the handler: the order of the classes counts (doc/decomp_workflow.md).
 #include "ui/overlayman_callees.h"
 
 class cLessonInitHandler : public cLessonStateHandler {

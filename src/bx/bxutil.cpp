@@ -35,7 +35,7 @@ unsigned int _AIrand()
 
 INCLUDE_ASM("bx/bxutil", AIfrand__Fff);
 #ifdef SKIP_ASM
-// A float in [lo, hi): random mantissa bits with the exponent of 1.0 give a value in [1, 2).
+// A float in [lo, hi).
 float AIfrand(float lo, float hi)
 {
     union {
@@ -43,33 +43,33 @@ float AIfrand(float lo, float hi)
         float f;
     } value;
 
-    value.i = (_AIrand() & 0x7FFFFF) | 0x3F800000;
+    value.i = (_AIrand() & FLOAT_MANTISSA_MASK) | FLOAT_ONE_BITS;
     return lo + (hi - lo) * (value.f - 1.0f);
 }
 #endif
 
 INCLUDE_ASM("bx/bxutil", AIrangernd__Fff);
 #ifdef SKIP_ASM
-// A float in [c - r, c + r).
-float AIrangernd(float c, float r)
+// A float in [centre - range, centre + range).
+float AIrangernd(float centre, float range)
 {
-    return c + r * AIfrand(-1.0f, 1.0f);
+    return centre + range * AIfrand(-1.0f, 1.0f);
 }
 #endif
 
 INCLUDE_ASM("bx/bxutil", saveAIRandom__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void saveAIRandom(cBxReplayFrame* data)
+void saveAIRandom(cBxReplayFrame* frame)
 {
-    AIrandom.writeToReplayFrame(data);
+    AIrandom.writeToReplayFrame(frame);
 }
 #endif
 
 INCLUDE_ASM("bx/bxutil", restoreAIRandom__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void restoreAIRandom(cBxReplayFrame* data)
+void restoreAIRandom(cBxReplayFrame* frame)
 {
-    AIrandom.readFromReplayFrame(data);
+    AIrandom.readFromReplayFrame(frame);
 }
 #endif
 

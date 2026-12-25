@@ -1115,22 +1115,22 @@ int cBoarderAnim::startSequence(cBoarderSequence* sequence, tSkelSequenceList* l
     int frame = 0;
     switch (start) {
     case PLAY_FROM_MARK_1:
-        if (sequence->getMark(0) != 0xFFFF) {
+        if (sequence->getMark(0) != tSequenceFrames::kNone) {
             frame = sequence->getMark(0);
         }
         break;
     case PLAY_FROM_MARK_2:
-        if (sequence->getMark(1) != 0xFFFF) {
+        if (sequence->getMark(1) != tSequenceFrames::kNone) {
             frame = sequence->getMark(1);
         }
         break;
     case PLAY_FROM_MARK_3:
-        if (sequence->getMark(2) != 0xFFFF) {
+        if (sequence->getMark(2) != tSequenceFrames::kNone) {
             frame = sequence->getMark(2);
         }
         break;
     case PLAY_FROM_MARK_4:
-        if (sequence->getMark(3) != 0xFFFF) {
+        if (sequence->getMark(3) != tSequenceFrames::kNone) {
             frame = sequence->getMark(3);
         }
         break;
@@ -1347,8 +1347,8 @@ INCLUDE_ASM("ai/boarderanim", getCurrentAnimPosition__12cBoarderAnimi);
 #ifdef SKIP_ASM
 t4Vector cBoarderAnim::getCurrentAnimPosition(int layer)
 {
-    int sequence = mapAIDToGAD(CurrentAnimID[layer], Rider);
-    tAnimKey key = gAnimBankMan.getKey(sequence);
+    int animation = mapAIDToGAD(CurrentAnimID[layer], Rider);
+    tAnimKey key = gAnimBankMan.getKey(animation);
     t4Vector position;
     gAnimBankMan.getPosition(key, position);
     position *= Rider->Entry->Scale;
@@ -1360,8 +1360,8 @@ INCLUDE_ASM("ai/boarderanim", getAnimSoundFrame__12cBoarderAnimi);
 #ifdef SKIP_ASM
 int cBoarderAnim::getAnimSoundFrame(int id)
 {
-    int sequence = mapAIDToGAD(id, Rider);
-    tAnimKey key = gAnimBankMan.getKey(sequence);
+    int animation = mapAIDToGAD(id, Rider);
+    tAnimKey key = gAnimBankMan.getKey(animation);
     for (int i = 0; i < 4; i++) {
         int frame = gAnimBankMan.getSoundFrame(key, i);
         if (frame >= 0) {
@@ -1376,8 +1376,8 @@ INCLUDE_ASM("ai/boarderanim", setAnimSound__12cBoarderAnimii);
 #ifdef SKIP_ASM
 void cBoarderAnim::setAnimSound(int id, int sound)
 {
-    int sequence = mapAIDToGAD(id, Rider);
-    tAnimKey key = gAnimBankMan.getKey(sequence);
+    int animation = mapAIDToGAD(id, Rider);
+    tAnimKey key = gAnimBankMan.getKey(animation);
     for (int i = 0; i < 4; i++) {
         if (gAnimBankMan.getSoundFrame(key, i) >= 0) {
             gAnimBankMan.setSound(key, i, sound);
@@ -1416,8 +1416,8 @@ INCLUDE_ASM("ai/boarderanim", getCurrentAnimMarkTime__12cBoarderAnimii);
 #ifdef SKIP_ASM
 float cBoarderAnim::getCurrentAnimMarkTime(int mark, int layer)
 {
-    int sequence = mapAIDToGAD(CurrentAnimID[layer], Rider);
-    tAnimKey key = gAnimBankMan.getKey(sequence);
+    int animation = mapAIDToGAD(CurrentAnimID[layer], Rider);
+    tAnimKey key = gAnimBankMan.getKey(animation);
     return gAnimBankMan.getMarkTime(key, mark - 1);
 }
 #endif

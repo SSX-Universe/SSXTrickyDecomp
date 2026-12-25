@@ -40,6 +40,8 @@ void cGSPacket::texFlush()
 
 INCLUDE_ASM("render/bxps2ds", setAlpha__9cGSPacketiUci);
 #ifdef SKIP_ASM
+// The colour drawn is (A - B) * C + D. A, B and D are 0 for the new colour, 1 for the one on the screen and 2 for none; C is 0
+// for the new alpha, 1 for the screen's and 2 for fix.
 void cGSPacket::setAlpha(int mode, unsigned char fix, int context)
 {
     int reg;
@@ -138,7 +140,7 @@ void cGSPacket::setZBuffer(unsigned int page, unsigned int format, int mask, int
         reg = SCE_GS_ZBUF_2;
         break;
     }
-    unsigned long zbuf = SCE_GS_SET_ZBUF(page, format - 0x30, 0);
+    unsigned long zbuf = SCE_GS_SET_ZBUF(page, format - SCE_GS_PSMZ32, 0);
     *Next++ = mask == 1 ? zbuf | (1UL << 32) : zbuf;
     *Next++ = reg;
     NumEntries++;
@@ -219,7 +221,7 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
         Next = Start;
         ADD_LIST_TAGS(DMA_CNT(NumEntries + 2), VIF_DIRECT(NumEntries + 1));
         break;
-    case kGSList_Unpack:
+    case kGSList_Unpack: // into the last quadwords of VU1's memory
         chain = Next;
         Next = Start;
         ADD_LIST_TAGS(DMA_CNT(NumEntries + 2), VIF_UNPACK(NumEntries + 1, 0x3F2));

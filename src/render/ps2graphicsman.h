@@ -6,6 +6,9 @@
 #include "render/ps2lightman.h"
 #include "render/ps2drawstate.h"
 
+// Descriptive name: how many grid meshes and the like the manager can keep track of.
+#define MAX_GRAPHICS_NODES 64
+
 // Descriptive name: the size of one of the two buffers that a frame's packets are built in.
 #define VIF_BUFFER_SIZE 0x198F80
 
@@ -53,7 +56,7 @@ public:
     virtual void SetViewportWindow(float x, float y, float w, float h);
     virtual void SetViewportWindow(const tViewportWindow& window);
     virtual void SetViewportPerspective(float fov, float nearZ, float farZ);
-    virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ);
+    virtual void SetViewportOrthographic(float left, float top, float width, float height, float nearZ, float farZ);
     virtual void SetViewportZBias(float bias, const t4Vector& pos);
     virtual tViewportWindow GetViewportWindow();
     virtual float GetViewportFOV();
@@ -123,9 +126,9 @@ public:
     // Descriptive name: Tests a box against the guard band.
     virtual int ClipBoxToGuardBand(const t4Vector& min, const t4Vector& max);
     // draws the model's meshes.
-    // texMats are the two texture matrices, animMats the meshes' own if they're animated; uvOffset scrolls the UVs.
+    // lightMats are the two matrices of a tLightMats, animMats the meshes' own if they're animated; uvOffset scrolls the UVs.
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
-                             const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
+                             const t4Matrix& transform, const t4Matrix* lightMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset);
 
     virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
@@ -135,7 +138,6 @@ public:
     // Descriptive name: has the patch manager draw its patches.
     virtual void drawPatches();
     // Descriptive name: passes a patch on to the patch manager.
-
     virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool clipped);
     virtual void AddProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
                                       float unusedValue, int texture);
@@ -152,10 +154,8 @@ public:
                                          int count, t4Matrix* out);
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data);
     // Descriptive name: sends the light matrices and a block of matrices to VU1.
-
     virtual void sendLightsAndMatrices(int numMatrices, const unsigned long* const* matrices);
     // Descriptive name: sends a block of matrices to VU1.
-
     virtual void sendMatrices(int numMatrices, const unsigned long* const* matrices);
     virtual void InitCharMatrices(float scale);
     void ComputeNetMatrix();
@@ -312,9 +312,9 @@ public:
     /* 0x17C0 */ t4Vector ScreenMax;
     /* 0x17D0 */ int NetMatrixValid;
     /* 0x17D4 */ tTVDisplayFormat mTVDisplayFormat;
-    /* 0x17F0 */ t4Matrix LightMatrix0;
-    /* 0x1830 */ t4Matrix LightMatrix1;
-    /* 0x1870 */ tGraphicsNode Nodes[64];
+    /* 0x17F0 */ t4Matrix LightDirections; // the two of tLightMats
+    /* 0x1830 */ t4Matrix LightColours;
+    /* 0x1870 */ tGraphicsNode Nodes[MAX_GRAPHICS_NODES];
     /* 0x1D70 */ tGraphicsNode* ListHeads[3];
     /* 0x1D7C */ int ListCounts[3];
     /* 0x1D88 */ void (*m_lensFxCallback)(void* data);
@@ -351,8 +351,8 @@ public:
     virtual void Update(t2Vector* uvs);
     virtual void Update(t3Vector* verts, t3Vector* colours);
     virtual void Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs);
-    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix);
-    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* lightMats);
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* lightMats);
 
     int GetPacketSize(int numStrip, int stripLen); // splits the strips into chunks; returns one buffer's size
     void BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem); // points the strips into mem

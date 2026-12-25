@@ -581,8 +581,26 @@ void cCrowdSys::CROWD_Free()
 }
 #endif
 
+// Descriptive names: these take the file's line if its key is the given one with the number of intensity i. The first
+// reads a list of sounds, the second a number.
+#define READ_CROWD_SOUNDS(keyFormat, sounds) \
+    sprintf(name, keyFormat, i + 1); \
+    if (stricmp_(key, name) == 0) { \
+        file.AssignString(key, value); \
+        (sounds).Load(value, 0); \
+        break; \
+    }
+#define READ_CROWD_NUMBER(keyFormat, number) \
+    sprintf(name, keyFormat, i + 1); \
+    if (stricmp_(key, name) == 0) { \
+        file.AssignFloat(key, &(number)); \
+        break; \
+    }
+
 INCLUDE_ASM("sound/crowdsys", CROWD_ReadSection__9cCrowdSysR10FileParser);
 #ifdef SKIP_ASM
+// Reads a section of the crowd file: the sounds and numbers of each intensity, which the file gives as TRICK1, TRICK2,
+// ..., FALL1, ...
 void cCrowdSys::CROWD_ReadSection(FileParser& file)
 {
     char value[512];
@@ -590,39 +608,12 @@ void cCrowdSys::CROWD_ReadSection(FileParser& file)
         char* key = file.GetName();
         for (int i = 0; i < keCrowdIntensity_Num; i++) {
             char name[512];
-            sprintf(name, "TRICK%d", i + 1);
-            if (stricmp_(key, name) == 0) {
-                file.AssignString(key, value);
-                CrowdData[i].mTrick.Load(value, 0);
-                break;
-            }
-            sprintf(name, "FALL%d", i + 1);
-            if (stricmp_(key, name) == 0) {
-                file.AssignString(key, value);
-                CrowdData[i].mFall.Load(value, 0);
-                break;
-            }
-            sprintf(name, "ANTICIPATE%d", i + 1);
-            if (stricmp_(key, name) == 0) {
-                file.AssignString(key, value);
-                CrowdData[i].mAnticipate.Load(value, 0);
-                break;
-            }
-            sprintf(name, "ATTACK%d", i + 1);
-            if (stricmp_(key, name) == 0) {
-                file.AssignFloat(key, &CrowdData[i].mAttack);
-                break;
-            }
-            sprintf(name, "DECAY%d", i + 1);
-            if (stricmp_(key, name) == 0) {
-                file.AssignFloat(key, &CrowdData[i].mDecay);
-                break;
-            }
-            sprintf(name, "MAXBEND%d", i + 1);
-            if (stricmp_(key, name) == 0) {
-                file.AssignFloat(key, &CrowdData[i].mMaxBend);
-                break;
-            }
+            READ_CROWD_SOUNDS("TRICK%d", CrowdData[i].mTrick);
+            READ_CROWD_SOUNDS("FALL%d", CrowdData[i].mFall);
+            READ_CROWD_SOUNDS("ANTICIPATE%d", CrowdData[i].mAnticipate);
+            READ_CROWD_NUMBER("ATTACK%d", CrowdData[i].mAttack);
+            READ_CROWD_NUMBER("DECAY%d", CrowdData[i].mDecay);
+            READ_CROWD_NUMBER("MAXBEND%d", CrowdData[i].mMaxBend);
         }
     }
 }

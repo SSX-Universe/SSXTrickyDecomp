@@ -684,13 +684,13 @@ inline int clampCell(int value, int low, int high)
 }
 
 // Lists the groups that are at most distance groups away from the view's, along both axes.
-void listGroupsNear(cCourseData* obj, const cRenderView* view, int distance)
+void listGroupsNear(cCourseData* courseData, const cRenderView* view, int distance)
 {
     int minX = 0x7FFFFFFF;
     int minY = 0x7FFFFFFF;
     int maxX = 0;
     int maxY = 0;
-    obj->clearGroups();
+    courseData->clearGroups();
     tPS2TGroupData* table = gCourseData.Resolver.RefMan.Table;
     float viewX = view->Position.Vector.X;
     float viewY = view->Position.Vector.Y;
@@ -710,13 +710,13 @@ void listGroupsNear(cCourseData* obj, const cRenderView* view, int distance)
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
             tPS2TGroup* group =
-                obj->Resolver.RefMan.Table
-                    ->TGroups[clampCell(i, 0, obj->Resolver.RefMan.Table->TGroupWidth - 1) +
-                              clampCell(j, 0, obj->Resolver.RefMan.Table->TGroupHeigth - 1) *
-                                  obj->Resolver.RefMan.Table->TGroupWidth]
+                courseData->Resolver.RefMan.Table
+                    ->TGroups[clampCell(i, 0, courseData->Resolver.RefMan.Table->TGroupWidth - 1) +
+                              clampCell(j, 0, courseData->Resolver.RefMan.Table->TGroupHeigth - 1) *
+                                  courseData->Resolver.RefMan.Table->TGroupWidth]
                     .Group;
             if (group) {
-                obj->addGroup(group);
+                courseData->addGroup(group);
             }
         }
     }
@@ -726,11 +726,11 @@ void listGroupsNear(cCourseData* obj, const cRenderView* view, int distance)
 INCLUDE_ASM("world/coursedata", clipGroups__FP11cCourseDataPC11cRenderViewf);
 #ifdef SKIP_ASM
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view. farZ isn't used.
-void clipGroups(cCourseData* obj, const cRenderView* view, float farZ)
+void clipGroups(cCourseData* courseData, const cRenderView* view, float farZ)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tPS2TGroup* group;
-    for (int i = 0; i < MAX_GROUPS_IN_VIEW && (group = obj->GroupsInView.getGroup(i)) != 0; i++) {
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW && (group = courseData->GroupsInView.getGroup(i)) != 0; i++) {
         t4Vector min;
         t4Vector max;
         min = t4Vector(group->BBoxMin[0], group->BBoxMin[1], group->BBoxMin[2], 1.0f);

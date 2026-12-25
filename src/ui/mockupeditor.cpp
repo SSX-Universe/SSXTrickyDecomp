@@ -19,6 +19,7 @@
 #include "render/bxps2tex.h"
 #include "render/font.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "string.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
@@ -192,7 +193,7 @@ INCLUDE_ASM("ui/mockupeditor", render__11cMockupItemi);
 #ifdef SKIP_ASM
 void cMockupItem::render(int selected)
 {
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(19);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(DRAW_LAYER_TOP);
     gShapeRenderer.setColour(Colour);
     float alpha = 1.0f;
     if (++gMockupBlinkTimer > 40) {

@@ -58,21 +58,22 @@ INCLUDE_ASM("bx/math3d", __5tPoseRC8t4Matrix);
 tPose::tPose(const t4Matrix& m)
 {
     P = t4Vector(m.Rows[3].Vector.X, m.Rows[3].Vector.Y, m.Rows[3].Vector.Z, m.Rows[3].Vector.W);
-    float tr = m.Rows[0].Array.M[0] + m.Rows[1].Array.M[1] + m.Rows[2].Array.M[2];
-    if (0.0f < tr) {
-        float scale = EA::Math::fSqrt(tr + 1.0f);
+    float trace = m.Rows[0].Vector.X + m.Rows[1].Vector.Y + m.Rows[2].Vector.Z;
+    if (0.0f < trace) {
+        float scale = EA::Math::fSqrt(trace + 1.0f);
         Q.W = scale * 0.5f;
         scale = 0.5f / scale;
-        Q.X = (m.Rows[1].Array.M[2] - m.Rows[2].Array.M[1]) * scale;
-        Q.Y = (m.Rows[2].Array.M[0] - m.Rows[0].Array.M[2]) * scale;
-        Q.Z = (m.Rows[0].Array.M[1] - m.Rows[1].Array.M[0]) * scale;
+        Q.X = (m.Rows[1].Vector.Z - m.Rows[2].Vector.Y) * scale;
+        Q.Y = (m.Rows[2].Vector.X - m.Rows[0].Vector.Z) * scale;
+        Q.Z = (m.Rows[0].Vector.Y - m.Rows[1].Vector.X) * scale;
     } else {
+        // i is the axis with the largest term, j and k are the two after it.
         float quat[4];
         int i = 0;
-        if (m.Rows[0].Array.M[0] < m.Rows[1].Array.M[1]) {
+        if (m.Rows[0].Vector.X < m.Rows[1].Vector.Y) {
             i = 1;
         }
-        if (m.Rows[i].Array.M[i] < m.Rows[2].Array.M[2]) {
+        if (m.Rows[i].Array.M[i] < m.Rows[2].Vector.Z) {
             i = 2;
         }
         int j = (i + 1) % 3;
@@ -103,6 +104,7 @@ void tquat::rotateto(const t4Vector& from, const t4Vector& to)
     if (len != 0.0f) {
         float limit = 0.99999f;
         axis /= len;
+        // Rounding may have made it longer than 1, which has no arc sine.
         if (limit < len) {
             len = limit;
         }
@@ -127,6 +129,7 @@ void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
     if (len != 0.0f) {
         float limit = 0.99999f;
         axis /= len;
+        // Rounding may have made it longer than 1, which has no arc sine.
         if (limit < len) {
             len = limit;
         }
@@ -143,9 +146,9 @@ void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
 
 INCLUDE_ASM("bx/math3d", slerp__FRC5tquatT0f);
 #ifdef SKIP_ASM
-// Spherical interpolation from one quaternion (t = 0) to another (t = 1) along the shorter arc; nearly parallel ones
+// Spherical interpolation from one quaternion (amount = 0) to another (amount = 1) along the shorter arc; nearly parallel ones
 // fall back to a linear blend.
-tquat slerp(const tquat& from, const tquat& to, float t)
+tquat slerp(const tquat& from, const tquat& to, float amount)
 {
     float dot = from.X * to.X + from.Y * to.Y + from.Z * to.Z
         + from.W * to.W;
@@ -167,11 +170,11 @@ tquat slerp(const tquat& from, const tquat& to, float t)
     if (1.0f - dot > 0.001f) {
         float angle = EA::Math::kPi / 2.0f - EA::Math::fASin(dot);
         float sine = fSin(angle);
-        scaleFrom = fSin((1.0f - t) * angle) / sine;
-        scaleTo = fSin(t * angle) / sine;
+        scaleFrom = fSin((1.0f - amount) * angle) / sine;
+        scaleTo = fSin(amount * angle) / sine;
     } else {
-        scaleFrom = 1.0f - t;
-        scaleTo = t;
+        scaleFrom = 1.0f - amount;
+        scaleTo = amount;
     }
     tquat result;
     result.X = scaleFrom * from.X + scaleTo * target.X;
@@ -232,10 +235,10 @@ INCLUDE_ASM("bx/math3d", fSin__Ff);
 #ifdef SKIP_ASM
 // Reduces to the nearest quarter turn, then uses a Taylor polynomial: the cosine's
 // for odd quadrants, the sine's for even ones.
-float fSin(float x)
+float fSin(float angle)
 {
-    float turns = x * (2.0f / EA::Math::kPi);
-    if (x < 0.0f) {
+    float turns = angle * (2.0f / EA::Math::kPi);
+    if (angle < 0.0f) {
         turns -= 0.5f;
     } else {
         turns += 0.5f;
@@ -246,21 +249,21 @@ float fSin(float x)
         "mfc1 %1, %0\n\t"
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
-    x -= turns * (EA::Math::kPi / 2.0f);
-    float xSq = x * x;
+    angle -= turns * (EA::Math::kPi / 2.0f);
+    float angleSq = angle * angle;
     float result;
     if (quadrant & 1) {
-        result = xSq * (1.0f / 40320.0f);
-        result = (result + -1.0f / 720.0f) * xSq;
-        result = (result + 1.0f / 24.0f) * xSq;
-        result = (result + -0.5f) * xSq;
+        result = angleSq * (1.0f / 40320.0f);
+        result = (result + -1.0f / 720.0f) * angleSq;
+        result = (result + 1.0f / 24.0f) * angleSq;
+        result = (result + -0.5f) * angleSq;
         result += 1.0f;
     } else {
-        result = xSq * (1.0f / 362880.0f);
-        result = (result + -1.0f / 5040.0f) * xSq;
-        result = (result + 1.0f / 120.0f) * xSq;
-        result = (result + -1.0f / 6.0f) * xSq;
-        result = result * x + x;
+        result = angleSq * (1.0f / 362880.0f);
+        result = (result + -1.0f / 5040.0f) * angleSq;
+        result = (result + 1.0f / 120.0f) * angleSq;
+        result = (result + -1.0f / 6.0f) * angleSq;
+        result = result * angle + angle;
     }
     if (quadrant & 2) {
         result = -result;
@@ -272,10 +275,10 @@ float fSin(float x)
 INCLUDE_ASM("bx/math3d", fCos__Ff);
 #ifdef SKIP_ASM
 // fSin's reduction, one quadrant on.
-float fCos(float x)
+float fCos(float angle)
 {
-    float turns = x * (2.0f / EA::Math::kPi);
-    if (x < 0.0f) {
+    float turns = angle * (2.0f / EA::Math::kPi);
+    if (angle < 0.0f) {
         turns -= 0.5f;
     } else {
         turns += 0.5f;
@@ -285,20 +288,20 @@ float fCos(float x)
         "mfc1 %1, %0\n\t"
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
-    x -= turns * (EA::Math::kPi / 2.0f);
-    float xSq = x * x;
+    angle -= turns * (EA::Math::kPi / 2.0f);
+    float angleSq = angle * angle;
     float result;
     if (quadrant & 1) {
-        result = xSq * (1.0f / 362880.0f);
-        result = (result + -1.0f / 5040.0f) * xSq;
-        result = (result + 1.0f / 120.0f) * xSq;
-        result = (result + -1.0f / 6.0f) * xSq;
-        result = result * x + x;
+        result = angleSq * (1.0f / 362880.0f);
+        result = (result + -1.0f / 5040.0f) * angleSq;
+        result = (result + 1.0f / 120.0f) * angleSq;
+        result = (result + -1.0f / 6.0f) * angleSq;
+        result = result * angle + angle;
     } else {
-        result = xSq * (1.0f / 40320.0f);
-        result = (result + -1.0f / 720.0f) * xSq;
-        result = (result + 1.0f / 24.0f) * xSq;
-        result = (result + -0.5f) * xSq;
+        result = angleSq * (1.0f / 40320.0f);
+        result = (result + -1.0f / 720.0f) * angleSq;
+        result = (result + 1.0f / 24.0f) * angleSq;
+        result = (result + -0.5f) * angleSq;
         result += 1.0f;
     }
     if ((quadrant + 1) & 2) {
