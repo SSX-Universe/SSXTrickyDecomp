@@ -2325,7 +2325,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateUserNameP11cFE3DWidget)
 void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
 {
     int key = Letters->getSelectedChar();
-    if (key == 'd') {
+    if (key == 'd') { // deletes the last character
         int length = libc__strlen(Name);
         if (length > 0) {
             Name[length - 1] = 0;
@@ -2334,7 +2334,7 @@ void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
         NameText->getSize(&size);
         NameText->setPosition((640.0f - size.Vector.X) * 0.5f, NameText->Position.Vector.Y, 0.0f, 1.0f);
         ReplaceName = 0;
-    } else if (key == 'e') {
+    } else if (key == 'e') { // the name is finished
         gGameData.setPlayerName(*gGameData.getSlotIdPointer(UserNum), Name);
         if (AcceptFollows) {
             startClosingForward();

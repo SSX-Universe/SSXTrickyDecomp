@@ -1503,6 +1503,7 @@ void cFE3DScrollingText::format()
 
 INCLUDE_ASM("fe/fe3dwidgets", addLine__18cFE3DScrollingTexti);
 #ifdef SKIP_ASM
+// Puts the text into the last line. A bug of the game: if that is taken, this looks behind the end instead of before it.
 void cFE3DScrollingText::addLine(int textId)
 {
     for (int i = NumLines - 1; i >= 0; i++) {

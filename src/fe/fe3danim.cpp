@@ -270,7 +270,7 @@ INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC11cRenderView);
 #ifdef SKIP_ASM
 void cFE3DCamera::drawWorld(const cRenderView* view)
 {
-    listGroupsNear(&gCourseData, view, static_cast<int>(FarPlane - 1.0f) / 10000 + 1);
+    listGroupsNear(&gCourseData, view, static_cast<int>(FarPlane - 1.0f) / 10000 + 1); // counts groups as 100 m wide
     clipGroups(&gCourseData, view, FarPlane);
 }
 #endif

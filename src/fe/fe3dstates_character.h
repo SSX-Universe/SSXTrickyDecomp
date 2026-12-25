@@ -317,7 +317,7 @@ public:
 };
 
 // Descriptive name: starts the music of the character screens.
-void enterCustomBoard(void* object);
+void enterCustomBoard(void* stage);
 
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */
