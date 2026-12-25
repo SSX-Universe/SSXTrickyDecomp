@@ -13,7 +13,8 @@ compiled function that has a retail counterpart of the same name in its unit:
     (a string up to its NUL, a table word by word with its relocations resolved, otherwise the bytes loaded);
   * initialised data of ours where retail has .bss is a difference too (the variable is defined differently);
   * a name with no listed address is learned from retail's code, and must come out as one address everywhere;
-  * the length must equal retail's, with at most one trailing nop of 8-byte alignment padding.
+  * the length must equal retail's, with at most one trailing nop of 8-byte alignment padding, or with
+    as many as the compiled object itself has before its next function (an `.align` in the source).
 References into .bss/.sbss have no bytes to compare; they are counted.
 
     python3 tools/check_bytes.py [unit ...]    print each function that differs, and a summary
@@ -151,10 +152,19 @@ def retail_extent(unit, name):
     return (words[0], len(words)) if words else None
 
 
+def same_fillers(obj, sym, start, nwords_retail):
+    """whether the object fills the space behind a function as retail does: only nops, and the next function right behind"""
+    _, value, size, _, _, sec = sym
+    n = size // 4
+    if not n < nwords_retail < n + 4 or not any(s[5] == sec and s[3] == 2 and s[1] == value + nwords_retail * 4 for s in obj.syms):
+        return False
+    return all(obj.word(sec, value + i * 4) == 0 == retail_word(start + i * 4) for i in range(n, nwords_retail))
+
+
 def audit_function(obj, sym, start, nwords_retail):
     name, value, size, _, _, sec = sym
     n = size // 4
-    if not (n == nwords_retail or (n + 1 == nwords_retail and retail_word(start + n * 4) == 0 and (start + n * 4) % 8 == 4)):
+    if not (n == nwords_retail or same_fillers(obj, sym, start, nwords_retail) or (n + 1 == nwords_retail and retail_word(start + n * 4) == 0 and (start + n * 4) % 8 == 4)):
         return f"length {n} words, retail {nwords_retail}"
     rels = {off: (t, si) for off, t, si in obj.rel.get(sec, []) if value <= off < value + size}
     data_checks = 0

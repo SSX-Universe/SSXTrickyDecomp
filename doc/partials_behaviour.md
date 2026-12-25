@@ -128,11 +128,7 @@ places and percentages over.
 | snd/cmn/sst | `SNDSTRMI_create` | 0x002D24E0 | 83.44% | same | by hand | 0x002D2568 / +74, 0x002D2584 / +98: whether the search found a free entry is decided by comparing the index with the number of entries again; same outcome in both cases |
 | snd/cmn/seffect | `SNDI_fxrestore` | 0x002D3548 | 97.02% | same | script |  |
 | snd/cmn/stagpat | `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS` | 0x002D5E18 | 98.80% | same | by hand | 0x002D5F80 / +164: ours tests the result for a failure once more after the loop; without effect, the number of voices is 0 then |
-| snd/ps2/dtsencoder | `DTSENC_window4` | 0x002D95F0 | 96.43% | same | script |  |
-| snd/ps2/dtsencoder | `DTSENC_window8` | 0x002D97E0 | 97.62% | same | script |  |
-| snd/ps2/dtsencoder | `DTSENC_transform2` | 0x002D9A00 | 91.67% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_transform7` | 0x002D9E90 | 94.44% | same | script |  |
-| snd/ps2/dtsencoder | `DTSENC_bandpeaks` | 0x002DA510 | 95.59% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_quantize10bit` | 0x002DA694 | 93.55% | same | script |  |
 | snd/ps2/snddrv | `SNDPLATFORM_init__Fv` | 0x002DBC10 | 98.31% | same | by hand | 0x002DC1B8 / +5A8: a byte is loaded again instead of kept; nothing writes it in between |
 | snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 87.86% | same | script, by hand |  |
