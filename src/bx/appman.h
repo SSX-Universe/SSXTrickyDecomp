@@ -203,12 +203,12 @@ public:
     /* 0x72C */ cTransitionMan* TransitionMan;
     /* 0x730 */ cGame* Game; // the race game, 0 if it isn't running
     /* 0x734 */ cFE3D* FE3D; // the front end, 0 if it isn't running
-    /* 0x738 */ int Unknown738;
+    /* 0x738 */ int Unknown738; // set to 0; only func_0017C2A8 reads it, and nothing calls that
     /* 0x73C */ int NextModule; // a tNextModule: which module CreateModule makes next
     /* 0x740 */ char BuildDate[0x80]; // the build's date and time
-    /* 0x7C0 */ bool Unknown7C0;
+    /* 0x7C0 */ bool Unknown7C0; // this and the next start as true; the functions that read and switch them are never called
     /* 0x7C4 */ bool Unknown7C4;
-    /* 0x7C8 */ int Unknown7C8;
+    /* 0x7C8 */ int Unknown7C8; // only set to 0
 };
 
 inline cAppMan* cAppMan::getAppMan() { return cAppMan::TheAppMan; }

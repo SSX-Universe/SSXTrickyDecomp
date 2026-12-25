@@ -796,7 +796,7 @@ public:
 // What a trick trigger node writes to the replay.
 class cTrickTriggerNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int StateUnknown08;
+    /* 0x08 */ int StateUnknown08; // from the script's data; nothing reads it
     /* 0x0C */ int PointsNeeded;
     /* 0x10 */ int StartPoints; // what the rider had when the node was made
     /* 0x14 */ int RiderIndex;
@@ -806,7 +806,7 @@ public:
 
 // What a script asks for to make a trick trigger node.
 struct tMakeTrickTriggerData : tMakeNodeData {
-    /* 0x0C */ short Unknown0C;
+    /* 0x0C */ short Unknown0C; // only copied into the node
     /* 0x10 */ int PointsNeeded;
     /* 0x14 */ float Time; // seconds
 };

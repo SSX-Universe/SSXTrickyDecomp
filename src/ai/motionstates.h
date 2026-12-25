@@ -38,7 +38,7 @@ public:
 
 class cWipeOutRecoverMotionState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Unknown08; // set to 0 as the motion starts and ends; nothing reads it
 };
 
 class cBumpControlState : public cReplayRecordHeader {

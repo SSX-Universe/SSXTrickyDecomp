@@ -1344,7 +1344,7 @@ public:
     /* 0x010 */ t4Vector LowerPoint;
     /* 0x020 */ t4Vector MiddlePoint;
     /* 0x030 */ t4Vector TopPoint;
-    /* 0x040 */ t4Vector Unknown040[8];
+    /* 0x040 */ t4Vector Unknown040[8]; // init sets them to (0, 0, 0, 1); nothing reads them
     /* 0x0C0 */ tBxVertex Vertices[8];
     /* 0x240 */ float Height;
     /* 0x244 */ float HeadOffset;

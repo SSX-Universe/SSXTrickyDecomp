@@ -275,7 +275,7 @@ public:
     /* 0x0C */ int CircuitShowoffsDone;
     // Descriptive name: the number of lines the menu has once it can be used.
     /* 0x10 */ int NumUsableEntries;
-    /* 0x14 */ float Unknown14;
+    /* 0x14 */ float Unknown14; // set to 363 and the next to 320 for a showoff; nothing reads them
     /* 0x18 */ float Unknown18;
     // Descriptive name: the medal won, 0 for gold to 2 for bronze, 3 for none.
     /* 0x1C */ int Medal;

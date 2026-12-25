@@ -227,7 +227,7 @@ public:
     /* 0x48 */ cFE3DMenu* Buttons;
     // Descriptive name: The help text at the bottom.
     /* 0x4C */ cFE3DWidget* HelpText;
-    /* 0x50 */ int Unknown50;
+    /* 0x50 */ int Unknown50; // 0; only func_002763B8 changes it, and nothing calls that
 };
 
 #endif /* FE_FE3DSTATEBASE_H */

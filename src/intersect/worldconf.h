@@ -26,7 +26,7 @@ public:
     /* 0x3C */ float HaloAlphas[3];  // one per rectangle
     /* 0x48 */ int ScreenColour[3];  // the colour the screen is cleared to
     /* 0x54 */ float SnowChance;     // how likely it is to snow, 0 to 1
-    /* 0x58 */ float Unknown58;
+    /* 0x58 */ float Unknown58;     // 10 for all; nothing reads it
     /* 0x5C */ float HaloDistance; // lights further away have no halo; it fades out from half of this
     /* 0x60 */ float FarClip;      // how far the view reaches
     /* 0x64 */ float SplitFarClip; // the same on a split screen
@@ -35,7 +35,7 @@ public:
     /* 0x70 */ int MipShift;       // how quickly they get smaller beyond it
     /* 0x74 */ float SplitMipDistance;
     /* 0x78 */ int SplitMipShift;
-    /* 0x7C */ int Unknown7C;
+    /* 0x7C */ int Unknown7C; // 1 for Pipedream and Merqury City, 0 for the others; nothing reads it
     /* 0x80 */ float RiderTintAmount; // how much of the tint the riders' ambient light takes, 0 to 1
     /* 0x84 */ tRGB RiderTint;        // 0 to 1
     /* 0x90 */ float RiderBrightness; // scales the riders' light

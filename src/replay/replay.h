@@ -410,7 +410,7 @@ public:
     /* 0x38 */ unsigned int SaveFrameTicks; // the time between two frames that are always kept
     /* 0x3C */ int ShowError; // for how many more ticks the error is shown
     /* 0x40 */ bool ReplayError;
-    /* 0x44 */ int Unknown44;
+    /* 0x44 */ int Unknown44; // only set to 0
     /* 0x48 */ int NextFrame;
     /* 0x4C */ int Loaded;
     /* 0x50 */ int EndReplay;

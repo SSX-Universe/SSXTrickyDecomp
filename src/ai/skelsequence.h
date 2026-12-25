@@ -13,10 +13,10 @@ public:
     /* 0x10 */ float FrameRateFactor;
     /* 0x14 */ float HeadingOffset;
     /* 0x18 */ unsigned int GraftingMask;
-    /* 0x1C */ char Unknown1C;
+    /* 0x1C */ char Unknown1C; // only set to 0
     /* 0x20 */ int IsLooping;
     /* 0x24 */ int HasExpired;
-    /* 0x28 */ int Unknown28;
+    /* 0x28 */ int Unknown28; // 1 once startSequence has set the sequence up; nothing reads it
 };
 
 class cSkelSequence : public cSkelSequenceState {

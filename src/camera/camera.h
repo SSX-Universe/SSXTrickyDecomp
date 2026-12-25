@@ -44,7 +44,7 @@ struct tCamShot {
     /* 0x38 */ tCamShotValue HasPositionSmoothing; // whether the next one is set
     /* 0x3C */ tCamShotKind PositionSmoothing; // over 0, the position follows more slowly
     /* 0x40 */ tCamShotValue Unknown40; // whether 0x44 is set; nothing reads the two
-    /* 0x44 */ float Unknown44;
+    /* 0x44 */ float Unknown44; // the camera's 0x24
     /* 0x48 */ float TurnFrames; // how many frames a turn takes, at least 1
     /* 0x4C */ float PlaceYaw; // the turn of the camera's place about its target
     /* 0x50 */ float PlacePitch; // and how far it is tipped
@@ -124,7 +124,7 @@ struct tCamDataValues {
     /* 0x014 */ float SmoothFrames; // how many frames a turn takes then
     /* 0x018 */ int HasPositionSmoothing;
     /* 0x01C */ tCamShotKind PositionSmoothing; // the shot takes it, when it is set
-    /* 0x020 */ int Unknown020;
+    /* 0x020 */ int Unknown020; // whether the shot's 0x44 is set
     /* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
     /* 0x028 */ int FollowsBone;
     /* 0x02C */ int Bone; // the rider's bone it follows, or a tCamFollowPoint

@@ -25,11 +25,11 @@ public:
     void func_001550C0(int value) { Unknown04 = value; }
 
     /* 0x00 */ cFont* Font;
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Unknown04; // only func_001550C0 sets it, and nothing calls that
     /* 0x08 */ int Rider; // whose tricks, a tRiderId
     /* 0x0C */ int Trick; // which of their tricks
     /* 0x10 */ float Width;
-    /* 0x14 */ float Unknown14;
+    /* 0x14 */ float Unknown14; // cGameTrickInfo sets it to 240 and the next to 20; nothing reads them
     /* 0x18 */ float Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ float Scale;

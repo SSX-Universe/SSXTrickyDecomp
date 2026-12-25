@@ -166,7 +166,7 @@ void cStartScreen::drawText(const unsigned short* text, int buttons, int centred
     box->addText(text);
     box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
-    box->getNumLines();
+    box->getNumLines(); // the original counts them and doesn't use the number
     cAppMan::TheAppMan->GraphicsMan->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(tRGB(1.0f, 1.0f, 1.0f));
     box->draw(-1, 0);
