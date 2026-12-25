@@ -96,8 +96,8 @@ public:
     /* 0x18 */ float ContactElastic;
     /* 0x1C */ float ContactFriction;
     /* 0x20 */ float StopContactSpeed;
-    /* 0x24 */ float Life;
-    /* 0x28 */ float HitFrequency;
+    /* 0x24 */ float Life; // seconds since it started to roll; it stops at 10
+    /* 0x28 */ float HitFrequency; // goes up with each hit on the ground or on an instance, and dies away
     /* 0x30 */ t4Vector StateUnknown30; // always 0, and nothing reads it
     /* 0x40 */ t3Matrix InvBodyMOI;
     /* 0x70 */ t4Vector COMOffset; // the centre of mass, from the instance's origin
@@ -217,17 +217,17 @@ public:
     /* 0x10 */ t4Vector Boost; // the direction it pushes
     /* 0x20 */ float MaxSpeed; // no faster than this along the push
     /* 0x24 */ float Drag; // how fast it gets a rider there
-    /* 0x28 */ int BoostTime; // timer ticks
-    /* 0x2C */ int Time;
+    /* 0x28 */ int BoostTime; // ticks
+    /* 0x2C */ int Time; // the ticks left of it
     /* 0x30 */ int Type; // a tBoostType
 };
 
 // What a script asks for to make a boost node.
 struct tMakeBoostData : tMakeNodeData {
-    /* 0x0C */ short Type;
-    /* 0x10 */ float BoostTime;
+    /* 0x0C */ short Type; // a tBoostType
+    /* 0x10 */ float BoostTime; // seconds
     /* 0x14 */ float Drag;
-    /* 0x18 */ float MaxSpeed;
+    /* 0x18 */ float MaxSpeed; // in metres a second
     /* 0x1C */ float BoostX;
     /* 0x20 */ float BoostY;
     /* 0x24 */ float BoostZ;
@@ -249,6 +249,7 @@ public:
     /* 0x70 */ cBroadPhaseBox OverlapBox;
 };
 
+// What a lap boost node writes to the replay.
 class cLapBoostNodeState : public cReplayRecordHeader {
 public:
     /* 0x10 */ t4Vector Boost; // the direction it pushes
@@ -348,6 +349,7 @@ public:
     virtual void applyBoost(cBoarder* rider);
 };
 
+// What a Z boost node writes to the replay.
 class cZBoostNodeState : public cReplayRecordHeader {
 public:
     /* 0x10 */ t4Vector Boost; // the direction it pushes
@@ -362,7 +364,7 @@ public:
 // What a script asks for to make a Z boost node.
 struct tMakeZBoostData : tMakeNodeData {
     /* 0x0C */ float Drag;
-    /* 0x10 */ float MaxSpeed;
+    /* 0x10 */ float MaxSpeed; // in metres a second
     /* 0x14 */ float BoostX;
     /* 0x18 */ float BoostY;
     /* 0x1C */ float BoostZ;
@@ -429,7 +431,8 @@ public:
     virtual ~cUVScrollNode();
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     virtual void update();
-    // Descriptive name: takes the scroll speeds and times from the script data and counts the model's strips.
+    // Descriptive name: takes the scroll speeds and times from the script data and counts the contexts of the
+    // model's meshes.
     void readScrollData();
     // Descriptive name: finds or takes the model's slot in the table that keeps a model from being scrolled twice a
     // frame.
@@ -474,10 +477,11 @@ public:
     /* 0x000 */ tInstanceRecord* Instance;
     /* 0x004 */ int TexIndex;
     /* 0x008 */ int NumMaterials;
-    /* 0x00C */ int NumTexFlipMaterials;
+    /* 0x00C */ int NumTexFlipMaterials; // how many textures the flip has
     /* 0x010 */ tTexFlipMaterialBlockRecord MaterialBlock;
 };
 
+// What a texture flip node writes to the replay.
 class cTexFlipNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int Type; // a tTexFlipType
@@ -613,7 +617,7 @@ public:
 // What a script asks for to make a flag.
 struct tMakeFlagData : tMakeNodeData {
     /* 0x0C */ int Type;
-    /* 0x10 */ float WaveSpeed; // waves per second; -1 for a random value
+    /* 0x10 */ float WaveSpeed; // waves per second; -60 for a random value
     /* 0x14 */ float WaveHeight; // the wave's height; -1 for a random value
     /* 0x18 */ float Time; // in seconds
 };
@@ -709,11 +713,12 @@ struct tCrowdBoxMaterialBlock {
     /* 0x04 */ tMaterialRecord* Materials[MAX_CROWD_BLOCKS];
 };
 
+// What a crowd box node writes to the replay.
 class cCrowdBoxNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int NumRows;
     /* 0x0C */ int NumColumns;
-    /* 0x10 */ int Excitement; // 0 to 7: how the pictures change (kCrowdPauseChance)
+    /* 0x10 */ int Excitement; // 0 to 7: at 0 the pictures stand still, above it they pause by kCrowdPauseChance
 };
 
 // What a script asks for to make a crowd box node.
@@ -723,7 +728,7 @@ struct tMakeCrowdBoxData : tMakeNodeData {
     /* 0x14 */ int NumColumns;
 };
 
-// A block of spectators, whose pictures change with the riders near it.
+// A block of spectators, who get more excited when a player near them makes the crowd louder.
 class cCrowdBoxNode : public cControllerNode, private cCrowdBoxNodeState {
 public:
     virtual ~cCrowdBoxNode() {}
@@ -742,14 +747,16 @@ public:
     /* 0xC4 */ int Anims[MAX_CROWD_BLOCKS]; // the animation of each block
 };
 
+// What a mesh animation node writes to the replay.
 class cMeshAnimNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int StateLife; // ticks left
 };
+
 // What a script asks for to throw an instance's meshes about.
 struct tMakeMeshAnimData : tMakeNodeData {
     /* 0x0C */ int Type;
-    /* 0x10 */ float Drag;
+    /* 0x10 */ float Drag; // how much of gravity pulls the meshes down
     /* 0x14 */ float Life; // seconds
     /* 0x18 */ float VelX;
     /* 0x1C */ float VelY;
@@ -786,6 +793,7 @@ public:
     /* 0x6D0 */ int WasInView; // set once it has been in view; always drawn from then on
 };
 
+// What a trick trigger node writes to the replay.
 class cTrickTriggerNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int StateUnknown08;
@@ -803,7 +811,7 @@ struct tMakeTrickTriggerData : tMakeNodeData {
     /* 0x14 */ float Time; // seconds
 };
 
-// Runs the instance's script when a rider has made enough points inside it.
+// Runs the instance's script when a rider lands inside it with enough points.
 class cTrickTriggerNode : public cControllerNode, public cTrickTriggerNodeState {
 public:
     cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data, cBoarder* rider);
@@ -942,7 +950,7 @@ public:
     ~cMovieNode();
     virtual void update();
     void render();
-    // Descriptive name: opens the movie of the current track.
+    // Descriptive name: opens the movie of the current venue.
     void openMovie();
     void writeToReplayFrame(cBxReplayFrame* frame);
 

@@ -134,7 +134,8 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t4Vector& position, co
     matrix.Rows[3].Vector.W = 1.0f;
 }
 
-// Builds the frame matrix from the position and angle channels.
+// Builds the frame matrix from the position and angle channels. The angles of a channel are degrees; one that no channel
+// moves is in radians already (setAnimRecord), but the original converts it a second time here.
 void cMeshAnimFrame::update(float time)
 {
     cAnimFrame::update(time);

@@ -57,6 +57,7 @@ static inline float clamp(float value, float low, float high)
 void renderGame(cGame* game)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+    // The frame rate, smoothed.
     if (game->FrameRate < 0.0f) {
         game->FrameRate = 0.0f;
     }
@@ -67,6 +68,8 @@ void renderGame(cGame* game)
     if (ticks > 0) {
         game->FrameRate = game->FrameRate * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
     }
+    // How far it is drawn: as far as the course says, but at least 300 m in a playback and before the race. Two views have a
+    // limit of their own.
     float farZ = 30000.0f;
     if (cAppMan::TheAppMan->Game->Replay != 0 && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
         if (!(game->CourseConf->FarClip < farZ)) {
@@ -108,6 +111,7 @@ void renderGame(cGame* game)
             lastPicture = game->Views[game->CurrentView].View.LastPicture;
         }
     }
+    // The last picture shines through as much as the view that asks for the most of it, but not in a pause.
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         graphics->SetLastPictureWeight(0.0f);
     } else {
