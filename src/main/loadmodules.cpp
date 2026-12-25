@@ -206,7 +206,7 @@ int cFlakeSpinnerLoad::continueLoad()
 {
     switch (LoadStage) {
     case kFlakeLoad_Flake: {
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) {
+        if (ASYNCFILE_getstatus(LoadHandle) != kAsyncFile_Done) {
             return 0;
         }
         void* shapes;
@@ -218,7 +218,7 @@ int cFlakeSpinnerLoad::continueLoad()
         break;
     }
     case kFlakeLoad_TitleFont: {
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) {
+        if (ASYNCFILE_getstatus(LoadHandle) != kAsyncFile_Done) {
             return 0;
         }
         void* fontFile;
@@ -233,7 +233,7 @@ int cFlakeSpinnerLoad::continueLoad()
         break;
     }
     case kFlakeLoad_MenuFont: {
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) {
+        if (ASYNCFILE_getstatus(LoadHandle) != kAsyncFile_Done) {
             return 0;
         }
         void* fontFile;
@@ -251,7 +251,7 @@ int cFlakeSpinnerLoad::continueLoad()
         if (!ArePicturesLoaded) {
             if (PictureHandle) {
                 // A picture has been loading: makes a texture of it, unpacked first if it is packed.
-                if (ASYNCFILE_getstatus(PictureHandle) != 1) {
+                if (ASYNCFILE_getstatus(PictureHandle) != kAsyncFile_Done) {
                     return 0;
                 }
                 void* pictureFile = 0;
@@ -631,7 +631,7 @@ INCLUDE_ASM("main/loadmodules", finishLoad__10cFirstLoad);
 #ifdef SKIP_ASM
 int cFirstLoad::finishLoad()
 {
-    if (ASYNCFILE_getstatus(LoadHandle) == 1) {
+    if (ASYNCFILE_getstatus(LoadHandle) == kAsyncFile_Done) {
         void* shapes;
         ASYNCFILE_release(LoadHandle, &shapes, 0);
         SplashTexture =

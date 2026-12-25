@@ -585,7 +585,7 @@ int finishPictureLoad(void* pictures)
     cPictureMan* self = static_cast<cPictureMan*>(pictures);
     if (self->LoadHandle) {
         int status = ASYNCFILE_getstatus(self->LoadHandle);
-        if (status != 1) {
+        if (status != kAsyncFile_Done) {
             return 0;
         }
         void* shapes;
