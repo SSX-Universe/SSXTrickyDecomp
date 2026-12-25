@@ -136,9 +136,9 @@ void resetObjects(cAIWorld* world)
     int count = gCourseData.Resolver.RefMan.Header->NumInstances;
     for (int j = 0; j < count; j++) {
         tInstanceRecord* instance = gCourseData.Resolver.RefMan.getInstance(j);
-        int flags = instance->m_iFlags & 0xFFFF0000; // the upper half keeps the flags the lower half starts with
-        flags |= flags >> 16;
-        instance->m_iFlags = flags | 2;
+        int flags = instance->m_iFlags & INST_START_FLAGS; // the upper half keeps the flags the lower half starts with
+        flags |= flags >> INST_START_SHIFT;
+        instance->m_iFlags = flags | INST_DRAWN_BY_COURSE;
         if (instance->m_pActiveNode) {
             delete instance->m_pActiveNode;
             instance->m_pActiveNode = 0;
@@ -247,19 +247,19 @@ void cAIWorld::request(int id)
 
 INCLUDE_ASM("ai/aiworld", writeToReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
+void cAIWorld::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    data->write(reinterpret_cast<const char*>(GroupIds), sizeof(GroupIds));
+    frame->write(reinterpret_cast<const char*>(GroupIds), sizeof(GroupIds));
 }
 #endif
 
 INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
+void cAIWorld::readFromReplayFrame(cBxReplayFrame* frame)
 {
     dropAll();
     resetObjects(this);
-    data->read(reinterpret_cast<char*>(GroupIds), sizeof(GroupIds));
+    frame->read(reinterpret_cast<char*>(GroupIds), sizeof(GroupIds));
     int* groupId = GroupIds;
     tAIWorldEntry* entry = Entries;
     for (int i = 0; i < kMaxGroups; i++, entry++) {

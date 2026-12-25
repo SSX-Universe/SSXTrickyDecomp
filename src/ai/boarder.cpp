@@ -192,7 +192,7 @@ void cBoarder::initAlways()
                 break;
             }
         }
-        LapsLeft = 4;
+        LapsLeft = 4; // one goes off each time the rider crosses the line
     } else {
         LapsLeft = 0;
     }
@@ -235,9 +235,9 @@ INCLUDE_ASM("ai/boarder", initAnimation__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::initAnimation()
 {
-    cBoarderAnim* object = &RiderAnim;
-    object->Rider = this;
-    object->reset();
+    cBoarderAnim* animation = &RiderAnim;
+    animation->Rider = this;
+    animation->reset();
 }
 #endif
 
@@ -398,70 +398,70 @@ void cBoarder::update()
 
 INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
+void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cBoarderState& state = *this;
     state.StateSize = kStateSize;
     state.StateMarker = kStateMarker_Boarder;
-    data->write(reinterpret_cast<const char*>(&state), kStateSize);
+    frame->write(reinterpret_cast<const char*>(&state), kStateSize);
     int version[2];
     version[0] = 1;
-    data->write(reinterpret_cast<const char*>(version), sizeof(version));
-    RiderAnim.writeToReplayFrame(data);
-    AirPredictor.writeToReplayFrame(data);
-    RiderMetrix.writeToReplayFrame(data);
-    cAirMotion::writeToReplayFrame(data);
-    cGroundMotion::writeToReplayFrame(data);
-    cRailSlideMotion::writeToReplayFrame(data);
-    cWipeOutMotion::writeToReplayFrame(data);
-    cWipeOutRecoverMotion::writeToReplayFrame(data);
-    cBumpControl::writeToReplayFrame(data);
-    cCruiseControl::writeToReplayFrame(data);
-    cFinishLineControl::writeToReplayFrame(data);
-    cGateAnticipateControl::writeToReplayFrame(data);
-    cLandNormalControl::writeToReplayFrame(data);
-    cNaturalAirControl::writeToReplayFrame(data);
-    cPrewindControl::writeToReplayFrame(data);
-    cRailSlideControl::writeToReplayFrame(data);
-    cSpinControl::writeToReplayFrame(data);
-    cResetWaitControl::writeToReplayFrame(data);
+    frame->write(reinterpret_cast<const char*>(version), sizeof(version));
+    RiderAnim.writeToReplayFrame(frame);
+    AirPredictor.writeToReplayFrame(frame);
+    RiderMetrix.writeToReplayFrame(frame);
+    cAirMotion::writeToReplayFrame(frame);
+    cGroundMotion::writeToReplayFrame(frame);
+    cRailSlideMotion::writeToReplayFrame(frame);
+    cWipeOutMotion::writeToReplayFrame(frame);
+    cWipeOutRecoverMotion::writeToReplayFrame(frame);
+    cBumpControl::writeToReplayFrame(frame);
+    cCruiseControl::writeToReplayFrame(frame);
+    cFinishLineControl::writeToReplayFrame(frame);
+    cGateAnticipateControl::writeToReplayFrame(frame);
+    cLandNormalControl::writeToReplayFrame(frame);
+    cNaturalAirControl::writeToReplayFrame(frame);
+    cPrewindControl::writeToReplayFrame(frame);
+    cRailSlideControl::writeToReplayFrame(frame);
+    cSpinControl::writeToReplayFrame(frame);
+    cResetWaitControl::writeToReplayFrame(frame);
     short index[2];
     index[0] = gPaths.getTrackPathIndex(TrackPath);
     index[1] = gPaths.getAIPathIndex(AIPath);
-    data->write(reinterpret_cast<const char*>(index), sizeof(index));
+    frame->write(reinterpret_cast<const char*>(index), sizeof(index));
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", readFromReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
+void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* frame)
 {
     cBoarderState& state = *this;
-    data->read(reinterpret_cast<char*>(&state), kStateSize);
+    frame->read(reinterpret_cast<char*>(&state), kStateSize);
     int version[2];
-    data->read(reinterpret_cast<char*>(version), sizeof(version));
-    RiderAnim.readFromReplayFrame(data);
-    AirPredictor.readFromReplayFrame(data);
-    RiderMetrix.readFromReplayFrame(data);
+    frame->read(reinterpret_cast<char*>(version), sizeof(version));
+    RiderAnim.readFromReplayFrame(frame);
+    AirPredictor.readFromReplayFrame(frame);
+    RiderMetrix.readFromReplayFrame(frame);
     tIntHint& hint = GroundHint;
     hint.mPatch = getGroupPatch(&gCourseData.Resolver.RefMan, hint.GroupIndex, hint.INodeIndex, hint.PatchIndex);
-    cAirMotion::readFromReplayFrame(data);
-    cGroundMotion::readFromReplayFrame(data);
-    cRailSlideMotion::readFromReplayFrame(data);
-    cWipeOutMotion::readFromReplayFrame(data);
-    cWipeOutRecoverMotion::readFromReplayFrame(data);
-    cBumpControl::readFromReplayFrame(data);
-    cCruiseControl::readFromReplayFrame(data);
-    cFinishLineControl::readFromReplayFrame(data);
-    cGateAnticipateControl::readFromReplayFrame(data);
-    cLandNormalControl::readFromReplayFrame(data);
-    cNaturalAirControl::readFromReplayFrame(data);
-    cPrewindControl::readFromReplayFrame(data);
-    cRailSlideControl::readFromReplayFrame(data);
-    cSpinControl::readFromReplayFrame(data);
-    cResetWaitControl::readFromReplayFrame(data);
+    cAirMotion::readFromReplayFrame(frame);
+    cGroundMotion::readFromReplayFrame(frame);
+    cRailSlideMotion::readFromReplayFrame(frame);
+    cWipeOutMotion::readFromReplayFrame(frame);
+    cWipeOutRecoverMotion::readFromReplayFrame(frame);
+    cBumpControl::readFromReplayFrame(frame);
+    cCruiseControl::readFromReplayFrame(frame);
+    cFinishLineControl::readFromReplayFrame(frame);
+    cGateAnticipateControl::readFromReplayFrame(frame);
+    cLandNormalControl::readFromReplayFrame(frame);
+    cNaturalAirControl::readFromReplayFrame(frame);
+    cPrewindControl::readFromReplayFrame(frame);
+    cRailSlideControl::readFromReplayFrame(frame);
+    cSpinControl::readFromReplayFrame(frame);
+    cResetWaitControl::readFromReplayFrame(frame);
     short index[2];
-    data->read(reinterpret_cast<char*>(index), sizeof(index));
+    frame->read(reinterpret_cast<char*>(index), sizeof(index));
     TrackPath = &gPaths.TrackPaths[index[0]];
     AIPath = &gPaths.AIPaths[index[1]];
 }
@@ -488,9 +488,11 @@ static const float kPathLookAhead = 800.0f;
 
 void cBoarder::updateAIPath()
 {
+    // Where the rider is on the path, and the point ahead that they ride to.
     PrevPathParam = PathParam;
     PathParam = AIPath->intersectPath(Position, &PathPos, &PathDistXY, &AIPathIntersect);
     IntersectPos = AIPath->getPathPos(PathParam + kPathLookAhead, 0);
+    // Look for another path once a second when they are far from this one, and at a fork. Near its end they have to take one.
     if (FinishTime < 0) {
         if (PathDistXY > 500.0f && cAppMan::TheAppMan->Game->AI->Tick % 60 == 0) {
             checkAIPathSwitch(0);
@@ -804,6 +806,7 @@ void cBoarder::putAtPath(float height, int avoid)
     t4Vector direction = AIPath->getPathHeading(PathParam);
     float heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     if (avoid) {
+        // The riders near the place, each as the line they ride along.
         tNearRider riders[6];
         int count = 0;
         tRaceRoster* roster = gGameData.getRoster();
@@ -915,6 +918,7 @@ void cBoarder::putAtPath(float height, int avoid)
             }
         }
     }
+    // They start with 30 km/h along the path.
     direction.Vector.X *= kph2cps(30);
     direction.Vector.Y *= kph2cps(30);
     direction.Vector.Z = 0.0f;
@@ -1061,6 +1065,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
 {
     if (((EventMask & ~PrevEventMask) >> event->Type) & 1) {
         if (cAppMan::TheAppMan->Game->LessonMan) {
+            // A lesson hears only of its own events and of the finish line.
             if (event->Type == PE_LessonEvent) {
                 cAppMan::TheAppMan->Game->LessonMan->onEvent(event->Arg);
             }
@@ -1069,6 +1074,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             }
             return;
         }
+        // What changes the race: the finish, a lap, a checkpoint.
         if (event->Type == PE_FinishLine && LapsLeft == 0) {
             doFinishEvent();
         }
@@ -1086,6 +1092,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                 gpBXAudio->SayRankingChange(this, PrevRanking, RaceRanking);
                 PrevRanking = RaceRanking;
             }
+            // Music and the announcer only for the rider the view is on.
             if (cAppMan::TheAppMan->Game->isFocusRider(AIIndex)) {
                 switch (event->Type) {
                 case PE_MusicStart:
@@ -1127,6 +1134,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     if (isEventOver(PrevEventMask, EventMask, event->Type)) {
         gpBXAudio->RiderMusicEvent(this, reinterpret_cast<int*>(&event->Type), 0);
     }
+    // Sounds that last as long as the rider is in the event.
     if (event->Type == PE_Tunnel) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->RequestTunnelAmbience(kTunnelSound_Tunnel);
@@ -1992,8 +2000,6 @@ void cBoarder::doFinishEvent()
 // Descriptive name: the part of v along n.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
 
-// Descriptive name: the product in line, where multiplyQuats is the real function.
-
 INCLUDE_ASM("ai/boarder", getAirTurn__8cBoarderR8t4VectorRf);
 #ifdef SKIP_ASM
 // The turn that takes the rider's rotation to the one that stands on the landing AirPredictor expects and looks along the
@@ -2102,8 +2108,8 @@ void cBoarder::flagEventPathCheckpoint(int bonusSeconds)
         RiderMetrix.evCheckpoint(1, seconds);
         cAppMan::TheAppMan->Game->AI->EventTimer += seconds;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
-        int points = getLead();
-        RiderMetrix.evCheckpoint(0, points);
+        int lead = getLead();
+        RiderMetrix.evCheckpoint(0, lead);
     }
     gpBXAudio->SayCheckpoint(this);
 }
@@ -2369,6 +2375,7 @@ void cBoarder::updateRelation(cBoarder* other)
     float startAnger = Slots[index].StartAnger;
     float anger = Slots[index].Anger;
     float total = bumps + hardBumps + knockdowns;
+    // The harder the contacts were on average, the more of the change in the race is kept; without any, none.
     if (total != 0.0f) {
         Slots[index].Anger = startAnger + (bumps + hardBumps * 2.0f + knockdowns * 3.0f) / (total * 3.0f) * (anger - startAnger);
     } else {
@@ -2397,8 +2404,8 @@ int cBoarder::getLead()
             } else {
                 rate = getRaceTime() / remaining;
             }
-            int own = getRaceTime();
-            return static_cast<int>(rate * (otherRemaining - remaining)) + own - other->getRaceTime();
+            int ownTime = getRaceTime();
+            return static_cast<int>(rate * (otherRemaining - remaining)) + ownTime - other->getRaceTime();
         }
     }
     return 0;

@@ -61,7 +61,7 @@ public:
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int HasShadow; // whether this frame has drawn the shadow already
     /* 0x008 */ cPlayerShadow* Shadow;
-    /* 0x00C */ tBoarderValue HandGlow; // how brightly the hands glow while HasTrickBoost is set
+    /* 0x00C */ tBoarderValue HandGlow; // of the hands with the trick boost; it never leaves 0, see cBoardEmitters::update
     /* 0x020 */ tBoarderRenderRecord HandStreamer; // from the hands, with the boost
     /* 0x200 */ tBoarderRenderRecord BoardStreamer; // from the board, while it spins
     /* 0x3E0 */ cBoardSpray* Spray;
@@ -335,7 +335,7 @@ public:
     // Descriptive name: starts the animation for the direction of the prewind.
     void playPrewindAnim();
     // Descriptive name: moves one of the two prewind values towards its target, faster for a better rider.
-    void slidePrewind(float target, int flip, tBoarderValue* value, float rate);
+    void slidePrewind(float target, int isReversed, tBoarderValue* value, float rate);
 };
 
 // 0x720 (control state 15). Size 0x20.
@@ -437,8 +437,8 @@ public:
     {
         cBoarder::update();
     }
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
     void _setMotionState(int state);
     void _setControlState(eControlState state);
     void loseMotionState(int next);

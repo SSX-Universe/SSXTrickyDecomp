@@ -76,8 +76,8 @@ public:
     void updateSkill();
     // Descriptive name: sets the rider's two accuracies for the mode, the heat and the difficulty.
     void initSkill();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
     void setCruiseLogic(int index);
 
     static CruiseLogic mCruiseLogic[];

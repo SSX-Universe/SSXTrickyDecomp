@@ -13,7 +13,6 @@ class tSequenceAnim;
 struct tARGB;
 struct tCharModel;
 
-// One of the skeletons the rider's animations move. All the names of this class and the next are descriptive.
 // The joints of a rider's skeleton that the code asks for by number. Descriptive names, from what is done with each; which
 // side of the body 0 and 1 are isn't known.
 enum tRiderJoint {
@@ -29,10 +28,15 @@ enum tRiderJoint {
     kRiderJoint_Elbow1 = 10,
     kRiderJoint_Wrist1 = 11,
     kRiderJoint_Hand1 = 12,
+    kRiderJoint_Hip0 = 13,
+    kRiderJoint_Knee0 = 14,
     kRiderJoint_Foot0 = 15,
+    kRiderJoint_Hip1 = 16,
+    kRiderJoint_Knee1 = 17,
     kRiderJoint_Foot1 = 18
 };
 
+// One of the skeletons the rider's animations move. All the names of this class and the next are descriptive.
 class cBoarderSkeleton {
 public:
     cBoarderSkeleton() : Scale(1.0f), PartId(-1), FirstMaskBit(0) {}
@@ -92,8 +96,8 @@ public:
     void updateMorphWeights(int index); // descriptive name; the graphics manager does nothing with them
     // Blends the bones' matrices and draws the most detailed model.
     void drawFullDetail(int index);
-    // Gives the other parts the matrices of the bones they hang on.
-    void copyBones();
+    // Poses the parts that hang on the body and on each other, from the third on.
+    void poseOtherParts();
     int getNumSkeletons() const { return NumSkeletons; }
     cBoarderSkeleton* getSkeleton(int index) { return &Skeletons[index]; }
     // The bit of a skeleton's joint in the mask of an animation (cBoarderAnim's GraftingMask), 0 without a skeleton.

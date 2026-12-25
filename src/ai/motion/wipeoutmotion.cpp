@@ -51,9 +51,6 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolve__14cWipeOutMotion);
 // Descriptive name: The rider's collision spheres tested while getting up.
 extern unsigned int kGetUpSphereMask;
 
-// Descriptive name: cBoarder::isLandableSurface in line.
-static inline bool isSafeSurface(int type) { return type != 6 && type != eST_Rock_WipeOut; }
-
 // Lets the rider fall, or slide on their back or belly, until they can get up.
 void cWipeOutMotion::resolve()
 {
@@ -73,7 +70,7 @@ void cWipeOutMotion::resolve()
         Position -= offset * GroundNormal;
         SnowOffset -= offset;
         Velocity -= GroundNormal * (Velocity * GroundNormal);
-        if (!findGround() || GroundNormal.Vector.Z < 0.3f || !isSafeSurface(SurfaceType)) {
+        if (!findGround() || GroundNormal.Vector.Z < 0.3f || !isLandableSurface(SurfaceType)) {
             RiderAnim.play(kAID_F_FALLINGCYCLE, 0, PLAY_FROM_START);
             Hit.Pos = Position;
             Hit.Direct = GroundNormal;
@@ -148,7 +145,7 @@ void cWipeOutMotion::resolve()
             } else {
                 AirPredictor.updateTimes();
             }
-            if (AirPredictor.getAirTimeLeft() > 0.1f && isSafeSurface(AirPredictor.getLandSurface())) {
+            if (AirPredictor.getAirTimeLeft() > 0.1f && isLandableSurface(AirPredictor.getLandSurface())) {
                 const t4Vector& landing = AirPredictor.GuessLandVelocity;
                 const t4Vector& normal = AirPredictor.GuessLandNormal;
                 float facing = Up * normal;
@@ -185,7 +182,7 @@ void cWipeOutMotion::resolve()
         InAirSec += time;
     }
     // On the ground for a while: they lie down to slide, or turn until they can.
-    if (grounded && OnGroundSec > 0.25f && isSafeSurface(SurfaceType)) {
+    if (grounded && OnGroundSec > 0.25f && isLandableSurface(SurfaceType)) {
         float up = Forward * GroundNormal;
         gpBXAudio->WipeoutSlideStart(this);
         if (GroundNormal.Vector.Z > 0.34906584f) { // the bits of deg2rad(20.0f), but compared with a normal's z
@@ -201,11 +198,11 @@ void cWipeOutMotion::resolve()
         }
     }
     // Or they land on their feet and ride on.
-    if (WipeoutSec > 0.5f && OnGroundSec > 0.1f && isSafeSurface(SurfaceType) && ~Body.getW() < 7.0f
+    if (WipeoutSec > 0.5f && OnGroundSec > 0.1f && isLandableSurface(SurfaceType) && ~Body.getW() < 7.0f
         && GroundNormal.Vector.Z > 0.34906584f) {
         t4Vector toPath = !(IntersectPos - Position);
         if (EA::Math::fAbs(toPath * Forward) > 0.8f && Up * GroundNormal > 0.85f && updateGround()
-            && isSafeSurface(SurfaceType)) {
+            && isLandableSurface(SurfaceType)) {
             if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_WCrunched) {
                 RiderAnim.play(kAID_CT_CRUNCH2BASE, 0, PLAY_FROM_START);
             } else {
@@ -326,6 +323,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
 {
     SphereTree.setSphMask(kLyingSphereMask);
     result->HitType = kHITTYPE_NONE;
+    // The ground.
     tIntersectInfo info;
     cWorldBoarder world(&SphereTree, false);
     float depth = terrainIntersect(&gCourseData, &world, &info, 0);
@@ -376,6 +374,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             }
         }
     }
+    // The course's instances.
     world.setFrontOnly(true);
     depth = staticObjectIntersect(&gCourseData, &world, &info);
     if (depth > 0.0f) {
@@ -400,6 +399,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             gpBXAudio->CollisionSound(this, inst);
         }
     }
+    // The moving objects whose boxes touch the rider's.
     for (cBroadPhasePair* pair = BroadPhaseBox.Pairs; pair; pair = pair->getNext(&BroadPhaseBox)) {
         int other = pair->getOtherIndex(&BroadPhaseBox);
         cBxSortObjNode* node = pair->Boxes[other]->Owner;
@@ -452,10 +452,10 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", hitRoller__14cWipeOutMotionP11cRollerNode
 // The body against a roller: both bounce off, and the roller is set off.
 void cWipeOutMotion::hitRoller(cRollerNode* roller)
 {
-    t4Vector normal;
+    t4Vector overlap;
     t4Vector point;
-    if (roller->SphTree.IsRiderTreeCollision(&SphereTree, normal, point)) {
-        t4Vector direction = !normal;
+    if (roller->SphTree.IsRiderTreeCollision(&SphereTree, overlap, point)) {
+        t4Vector direction = !overlap;
         t4Vector ownVelocity = Body.pointVelocity(point);
         t4Vector otherVelocity = roller->pointVelocity(point);
         float speed = (ownVelocity - otherVelocity) * direction;
@@ -486,6 +486,7 @@ void cWipeOutMotion::playGetUpAnim()
     float upward = Up * ahead;
     float right = Side * ahead;
     if (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_CC_FACESLIDE) {
+        // From the belly.
         rotateOrientation(Side, EA::Math::kPi / 2.0f);
         if (upward > limit) {
             RiderAnim.play(kAID_GU_FROMFACEFWD, 0, PLAY_FROM_START);
@@ -517,6 +518,7 @@ void cWipeOutMotion::playGetUpAnim()
             RiderAnim.play(kAID_GU_FROMFACERIGHT, 0, PLAY_FROM_START);
         }
     } else {
+        // From the back.
         rotateOrientation(Side, -EA::Math::kPi / 2.0f);
         if (upward > limit) {
             rotateOrientation(Up, EA::Math::kPi);
@@ -548,6 +550,7 @@ void cWipeOutMotion::playGetUpAnim()
             RiderAnim.play(kAID_GU_FROMBUTTRIGHT, 0, PLAY_FROM_START);
         }
     }
+    // The animation begins somewhere else in the body: move the rider so that it is where it was.
     t4Vector moved = RiderAnim.getCurrentAnimPosition(kSEQR_Body);
     t4Vector after = Rotation.xform(moved);
     Position += before - after;

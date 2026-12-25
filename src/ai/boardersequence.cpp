@@ -552,7 +552,7 @@ tSequenceAnim* cAnimBankMan::createAnim(tAnimKey key)
 
 INCLUDE_ASM("ai/boardersequence", loadMode__12cAnimBankManiiPii);
 #ifdef SKIP_ASM
-void cAnimBankMan::loadMode(int mode, int immediate, int* list, int count)
+void cAnimBankMan::loadMode(int mode, int immediate, int* banks, int count)
 {
     if (Mode == mode) {
         return;
@@ -575,7 +575,7 @@ void cAnimBankMan::loadMode(int mode, int immediate, int* list, int count)
         break;
     }
     for (int i = 0; i < count; i++) {
-        loadBank(list[i], immediate);
+        loadBank(banks[i], immediate);
     }
     if (immediate) {
         mapNames();
@@ -883,6 +883,7 @@ INCLUDE_ASM("ai/boardersequence", setAnimID__16cBoarderSequenceii);
 void cBoarderSequence::setAnimID(int index, int animation)
 {
     tAnimKey key = gAnimationKeys[animation];
+    // An animation that isn't loaded: the first that is takes its place.
     if (key == kAnimIDInvalid) {
         for (int i = 0; i < kNumAnimations; i++) {
             if (gAnimationKeys[i] != kAnimIDInvalid) {
@@ -915,6 +916,7 @@ void cBoarderSequence::fadeOut(int frames)
             HoldFrame = Animations[0]->Frames->Count - 1;
         }
     }
+    // Below 0: in the frames that are left.
     if (frames < 0) {
         frames = Animations[0]->Frames->Count - 1 - static_cast<int>(Frames[0]);
         if (frames <= 0) {
@@ -1100,38 +1102,38 @@ void cBoarderSequence::update()
 
 INCLUDE_ASM("ai/boardersequence", writeToReplayFrame__16cBoarderSequenceP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBoarderSequence::writeToReplayFrame(cBxReplayFrame* data)
+void cBoarderSequence::writeToReplayFrame(cBxReplayFrame* frame)
 {
     int i = 0;
     int anim, bank;
-    cSkelSequence::writeToReplayFrame(data);
+    cSkelSequence::writeToReplayFrame(frame);
     cBoarderSequenceState* state = this;
     state->StateSize = sizeof(cBoarderSequenceState);
     state->StateMarker = kStateMarker_BoarderSequence;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cBoarderSequenceState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cBoarderSequenceState));
     for (; i < Count; i++) {
         anim = Animations[i]->AnimIndex;
         bank = Animations[i]->BankIndex;
-        data->write(reinterpret_cast<const char*>(&anim), sizeof(anim));
-        data->write(reinterpret_cast<const char*>(&bank), sizeof(bank));
+        frame->write(reinterpret_cast<const char*>(&anim), sizeof(anim));
+        frame->write(reinterpret_cast<const char*>(&bank), sizeof(bank));
     }
 }
 #endif
 
 INCLUDE_ASM("ai/boardersequence", readFromReplayFrame__16cBoarderSequenceP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBoarderSequence::readFromReplayFrame(cBxReplayFrame* data)
+void cBoarderSequence::readFromReplayFrame(cBxReplayFrame* frame)
 {
     for (int i = 0; i < Count; i++) {
         Animations[i]->destroy();
     }
-    cSkelSequence::readFromReplayFrame(data);
+    cSkelSequence::readFromReplayFrame(frame);
     cBoarderSequenceState* state = this;
-    data->read(reinterpret_cast<char*>(state), sizeof(cBoarderSequenceState));
+    frame->read(reinterpret_cast<char*>(state), sizeof(cBoarderSequenceState));
     for (int j = 0; j < Count; j++) {
         int anim, bank;
-        data->read(reinterpret_cast<char*>(&anim), sizeof(anim));
-        data->read(reinterpret_cast<char*>(&bank), sizeof(bank));
+        frame->read(reinterpret_cast<char*>(&anim), sizeof(anim));
+        frame->read(reinterpret_cast<char*>(&bank), sizeof(bank));
         tAnimKey key;
         key.Anim = anim;
         key.Bank = bank;
@@ -1209,25 +1211,25 @@ void tSkelSequenceList::clearExpireRules()
 
 INCLUDE_ASM("ai/boardersequence", writeToReplayFrame__17tSkelSequenceListP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void tSkelSequenceList::writeToReplayFrame(cBxReplayFrame* data)
+void tSkelSequenceList::writeToReplayFrame(cBxReplayFrame* frame)
 {
     int count = getCount();
-    data->write(reinterpret_cast<const char*>(&count), sizeof(count));
+    frame->write(reinterpret_cast<const char*>(&count), sizeof(count));
     for (cSkelSequence* node = Tail.Previous; node != &Head; node = node->Previous) {
-        node->writeToReplayFrame(data);
+        node->writeToReplayFrame(frame);
     }
 }
 #endif
 
 INCLUDE_ASM("ai/boardersequence", readFromReplayFrame__17tSkelSequenceListP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void tSkelSequenceList::readFromReplayFrame(cBxReplayFrame* data)
+void tSkelSequenceList::readFromReplayFrame(cBxReplayFrame* frame)
 {
     int count;
-    data->read(reinterpret_cast<char*>(&count), sizeof(count));
+    frame->read(reinterpret_cast<char*>(&count), sizeof(count));
     for (int i = 0; i < count; i++) {
         cBoarderSequence* node = newSequence();
-        node->readFromReplayFrame(data);
+        node->readFromReplayFrame(frame);
         node->Previous = &Head;
         node->Next = Head.Next;
         Head.Next->Previous = node;

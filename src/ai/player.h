@@ -98,8 +98,8 @@ public:
         }
         return 0;
     }
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: whether the AI path has an event of a type within a distance ahead of the rider.
     bool isEventAhead(int type, float distance);
     void setInput(cInput* input);

@@ -298,12 +298,12 @@ void cGroundMotion::resolve()
             Velocity *= oldSpeed / newSpeed;
         }
     }
+    // Off the ground, or on a surface that throws the rider.
     if (!hit && (!onGround || surface->AirHeight < SnowOffset)) {
         leaveGround();
         return;
     }
-    bool safe = SurfaceType != 6 && SurfaceType != eST_Rock_WipeOut;
-    if (!safe) {
+    if (!isLandableSurface(SurfaceType)) {
         tCollideInfo wipeOut;
         wipeOut.Pos = Position;
         wipeOut.Direct = !Velocity;

@@ -508,22 +508,22 @@ void cPlayer::update()
 
 INCLUDE_ASM("ai/player", writeToReplayFrame__7cPlayerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cPlayer::writeToReplayFrame(cBxReplayFrame* data)
+void cPlayer::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBoarderHandler::writeToReplayFrame(data);
+    cBoarderHandler::writeToReplayFrame(frame);
     cPlayerState* state = this;
     state->StateSize = sizeof(cPlayerState);
     state->StateMarker = kStateMarker_Player;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cPlayerState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cPlayerState));
 }
 #endif
 
 INCLUDE_ASM("ai/player", readFromReplayFrame__7cPlayerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
+void cPlayer::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    cBoarderHandler::readFromReplayFrame(data);
-    data->read(reinterpret_cast<char*>(static_cast<cPlayerState*>(this)), sizeof(cPlayerState));
+    cBoarderHandler::readFromReplayFrame(frame);
+    frame->read(reinterpret_cast<char*>(static_cast<cPlayerState*>(this)), sizeof(cPlayerState));
 }
 #endif
 

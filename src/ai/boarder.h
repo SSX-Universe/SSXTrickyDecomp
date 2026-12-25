@@ -106,7 +106,7 @@ public:
     // Descriptive name: The cell of the course's grid the rider is in.
     /* 0x15C */ int GridCell;
     // Descriptive name: The quaternion that turns the rider, from which the three axes are made.
-    /* 0x160 */ tquat Rotation; // the rotation
+    /* 0x160 */ tquat Rotation;
     // Descriptive name: The rider's forward axis, the rotation applied to the y axis.
     /* 0x170 */ t4Vector Forward;
     // Descriptive name: The rider's side axis, the rotation applied to the x axis.
@@ -114,7 +114,7 @@ public:
     // Descriptive name: The rider's up axis, the rotation applied to the z axis.
     /* 0x190 */ t4Vector Up;
     // Descriptive name: The angle of the rider's forward direction in the ground plane, in radians.
-    /* 0x1A0 */ float Heading; // the angle of Forward in the ground plane; passed to cBoarder::putAt
+    /* 0x1A0 */ float Heading;
     /* 0x1A4 */ bool IsRidingFakie;
     /* 0x1A8 */ bool IsGoofyStance;
     /* 0x1AC */ float SnowOffset;
@@ -123,11 +123,11 @@ public:
     /* 0x1B8 */ float LaunchAmount; // descriptive name: the crouch a jump starts from, or the speed out of the gate
     /* 0x1BC */ float ChatterMag; // how far the board chatters (SSX 3's ChatterMag)
     // Descriptive name: The spin's angle, in radians.
-    /* 0x1C0 */ float SpinAngle; // the spin's angle, in radians
+    /* 0x1C0 */ float SpinAngle;
     // Descriptive name: The flip's angle, in radians.
-    /* 0x1C4 */ float FlipAngle; // the flip's
+    /* 0x1C4 */ float FlipAngle;
     // Descriptive name: How far the rider leans, in radians.
-    /* 0x1C8 */ float LeanAngle; // how far the rider leans, in radians
+    /* 0x1C8 */ float LeanAngle;
     /* 0x1CC */ eRailslideMode RailslideMode;
     /* 0x1D0 */ float PunchAngle; // descriptive name
     /* 0x1D4 */ int CurGrab; // descriptive names: the grab, kIS_NoGrab for none
@@ -179,9 +179,9 @@ public:
     /* 0x36C */ float LapDistanceLeft; // descriptive name: the distance left at the lap's line
     /* 0x370 */ float TotalPathDistance;
     // Descriptive name: The path event types the rider was in on the frame before, one bit each.
-    /* 0x374 */ int PrevEventMask; // a mask of the event types the rider is in
+    /* 0x374 */ int PrevEventMask;
     // Descriptive name: The path event types the rider is in, one bit each, filled by getEventsInRange.
-    /* 0x378 */ int EventMask; // the mask cPath::getEventsInRange fills
+    /* 0x378 */ int EventMask;
     /* 0x380 */ tPathIntersectInfo AIPathIntersect; // on the AI path
     /* 0x3A0 */ tPathIntersectInfo TrackPathIntersect; // on the event path
     /* 0x3C0 */ t3Matrix FootRotation0; // descriptive names: how the feet stand on the board
@@ -200,7 +200,7 @@ public:
     /* 0x420 */ tIntHint GroundHint; // descriptive name: the patch the rider was on, for the next test
     /* 0x438 */ float Opacity; // descriptive name
     // Descriptive name: The alpha the black fade over the rider's view is drawn with.
-    /* 0x43C */ float FadeAlpha; // the alpha cBlackFadeOverlay draws with
+    /* 0x43C */ float FadeAlpha;
     /* 0x440 */ t3Vector StartPos; // descriptive name
     /* 0x44C */ char Unknown45C[4];
     /* 0x450 */ int AIIndex;
@@ -208,11 +208,11 @@ public:
     /* 0x454 */ tRosterEntry* Entry;
 };
 
-// A rider on the course, a player's or the computer's (SSX 3's cRider).
 // Descriptive names: what the boost bar must hold for its second and its third colour, which boost harder.
 static const float kBoostLevelMedium = 0.33362994f;
 static const float kBoostLevelHigh = 0.66599226f;
 
+// A rider on the course, a player's or the computer's (SSX 3's cRider).
 class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     cBoarder();

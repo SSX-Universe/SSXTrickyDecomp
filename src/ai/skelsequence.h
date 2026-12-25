@@ -25,8 +25,8 @@ public:
     virtual void destroy();
     virtual void clear();
     virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: Sets the next sequence.
     void setNext(cSkelSequence* node);
     // Descriptive name: Sets the previous sequence.

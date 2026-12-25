@@ -37,7 +37,7 @@ INCLUDE_ASM("ai/boardercollide", checkOpponentCollisions__8cBoarder);
 // others in front of the rider (SSX 3's cRider::checkOpponentCollisions).
 void cBoarder::checkOpponentCollisions()
 {
-    t4Vector direction;
+    t4Vector overlap;
     t4Vector position;
     t4Vector normal;
     cBoarder* other;
@@ -54,22 +54,22 @@ void cBoarder::checkOpponentCollisions()
             other = static_cast<cBoarderHandler*>(node);
             theirs = &other->Slots[AIIndex];
             mine = &Slots[other->AIIndex];
-            if (SphereTree.IsRiderCollision(other->SphereTree, direction, position)) {
+            if (SphereTree.IsRiderCollision(other->SphereTree, overlap, position)) {
                 // Push them apart. A rider who waits behind the finish line stays where they are.
                 if (hasFinishedWaiting()) {
                     if (!other->hasFinishedWaiting()) {
-                        other->moveFromCollision(direction);
-                        other->Position += direction;
+                        other->moveFromCollision(overlap);
+                        other->Position += overlap;
                     }
                 } else if (other->hasFinishedWaiting()) {
-                    moveFromCollision(-1.0f * direction);
-                    Position -= direction;
+                    moveFromCollision(-1.0f * overlap);
+                    Position -= overlap;
                 } else {
-                    direction *= 0.55f;
-                    moveFromCollision(-1.0f * direction);
-                    Position -= direction;
-                    other->moveFromCollision(direction);
-                    other->Position += direction;
+                    overlap *= 0.55f;
+                    moveFromCollision(-1.0f * overlap);
+                    Position -= overlap;
+                    other->moveFromCollision(overlap);
+                    other->Position += overlap;
                 }
                 // The same two riders hit each other again after three frames at the earliest.
                 if (mine->CollideTick <= getTick() - 3) {
@@ -83,7 +83,7 @@ void cBoarder::checkOpponentCollisions()
                     if (other->hasFinishedWaiting()) {
                         otherMass = 1e30f;
                     }
-                    normal = !direction;
+                    normal = !overlap;
                     impulse = (other->Velocity * normal - Velocity * normal) / (mass + otherMass);
                     bool fell = doOpponentCollision(other, mine, normal, otherMass * impulse);
                     bool otherFell = other->doOpponentCollision(this, theirs, normal, -mass * impulse);
@@ -280,6 +280,7 @@ INCLUDE_ASM("ai/boardercollide", checkObjectCollisions__8cBoarder);
 // hits (SSX 3's cRider::checkObjectCollisions).
 void cBoarder::checkObjectCollisions()
 {
+    // The course's instances.
     {
         tIntersectInfo info;
         cWorldBoarder test(&SphereTree, true);
@@ -304,6 +305,7 @@ void cBoarder::checkObjectCollisions()
         }
     }
 
+    // The moving objects whose boxes touch the rider's.
     cBroadPhasePair* pair = BroadPhaseBox.Pairs;
     while (pair) {
         int index = pair->getOtherIndex(&BroadPhaseBox);

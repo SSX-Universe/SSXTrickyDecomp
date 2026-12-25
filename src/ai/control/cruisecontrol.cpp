@@ -137,8 +137,8 @@ void cCruiseControl::tauntRider()
     }
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
         if (i != AIIndex) {
-            bool isRival = PissedOff && PissedAIIndex == i && PissedOffType <= kAnger_High && PissedOffType >= kAnger_Low;
-            if (isRival) {
+            bool isAngryAt = PissedOff && PissedAIIndex == i && PissedOffType <= kAnger_High && PissedOffType >= kAnger_Low;
+            if (isAngryAt) {
                 float angle = minradian(Slots[i].Theta - Heading);
                 if (Slots[i].XYDist < 1000.13214f && EA::Math::fAbs(angle) > deg2rad(60.0f)) {
                     RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
@@ -466,7 +466,7 @@ void cLandNormalControl::gainFocus(int previous)
         RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
         t4Vector direction = !Velocity;
         direction = !(direction - direction * Up * Up);
-        if (EA::Math::fAbs(Forward * direction) > 0.866f) {
+        if (EA::Math::fAbs(Forward * direction) > 0.866f) { // within 30 degrees
             RiderAnim.play(kAID_L_ARMS, 0, PLAY_FROM_START);
         } else {
             float side = Side * direction;
@@ -677,9 +677,9 @@ void cPrewindControl::playPrewindAnim()
 
 INCLUDE_ASM("ai/control/cruisecontrol", slidePrewind__15cPrewindControlfiP13tBoarderValuef);
 #ifdef SKIP_ASM
-void cPrewindControl::slidePrewind(float target, int flip, tBoarderValue* value, float rate)
+void cPrewindControl::slidePrewind(float target, int isReversed, tBoarderValue* value, float rate)
 {
-    if (flip) {
+    if (isReversed) {
         target = -target;
     }
     value->RateSlide(target, rate * EA::Math::fAbs(target - value->X) *
