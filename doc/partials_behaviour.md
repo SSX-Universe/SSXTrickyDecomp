@@ -66,7 +66,6 @@ places and percentages over.
 | ui/overlayman | `onShow__16cUnlockedOverlayi` | 0x001B5EF8 | 99.40% | same | by hand | 0x001B61C8 / +2D0: left-over registers at addUnlockLine, which passes them on as printf does, for texts without arguments; else only registers |
 | ui/overlayman | `showNextRecord__21cHiScoreRecordOverlay` | 0x001B81B8 | 96.50% | same | script |  |
 | ui/overlayman | `drawQuestion__12cSaveOverlayPCUsT1T1i` | 0x001B9530 | 98.89% | same | script |  |
-| ui/overlayman | `onShow__23cSelectNextVenueOverlayi` | 0x001BB678 | 91.43% | same | by hand | 0x001BB94C / +2D0: the loop that sets the name pointers has an index instead of two pointers and a counter; same entries, same values |
 | render/bxps2tex | `SelectDrawState__16cPS2DrawStateMani` | 0x001C4468 | 97.29% | same | script | the object's members and the state's entry in the list are taken for different places |
 | render/bxps2tex | `WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl` | 0x001C5C88 | 93.07% | same | by hand | 0x001C5FAC / +324 and three like it: left-over registers at a virtual call that only takes `this`; the packet has the same words at the same offsets, the packet pointer is moved on before the last words instead of after them |
 | object/lensfx | `placeSun__14cLensFXObjNode` | 0x001CD040 | 99.78% | same | by hand | 0x001CD90C / +8CC: retail has an unused local of 64 bytes; all 133 stack offsets compared, each differs by exactly 64 |
@@ -150,7 +149,6 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `setupCircuitRaceResults__19cRaceResultsOverlay`: 001AFDA8 argument r4
 - `setFreerideStats__19cRaceResultsOverlayP13tResultsRideri`: 001B1354 stores differ; 001B1370 stores differ; 001B1388 stores differ
 - `onShow__16cUnlockedOverlayi`: 001B61C8 argument r10, argument r11, argument r8, argument r9
-- `onShow__23cSelectNextVenueOverlayi`: 001BB94C condition
 - `WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl`: 001C5E38 r10?, r5?, r6?, r7?, r8?; 001C5FAC r10?, r5?, r6?, r7?, r8?; 001C6118 r10?, r5?, r6?, r7?, r8?; 001C628C r10?, r5?, r6?, r7?, r8?
 - `placeSun__14cLensFXObjNode`: 001CD90C condition
 - `DrawCharShadowModel__15cPS2GraphicsManiiPC13cBoarderModelRC5tARGB`: 001E010C condition; 001E0134 condition; 001E0170 r11?, stores differ; 001E0214 r7?
