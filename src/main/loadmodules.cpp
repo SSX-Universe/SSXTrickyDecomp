@@ -1315,13 +1315,13 @@ void c2PTrackLoad::renderPictures()
         bar.setStartColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         bar.setEndColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
         bar.setLimitColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
-        tRiderStat stats[2][4];
+        tRiderStat stats[2][kNumStats];
         gGameData.getStats(gGameData.getSlotId(0), stats[0]);
         gGameData.getStats(gGameData.getSlotId(1), stats[1]);
         bar.setHeight(10.0f);
         float y = 237.0f;
         // Each stat has a bar for the first player, which grows to the left, and one for the second.
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < kNumStats; i++) {
             bar.setEmptyPicture(kPicture_MirroredBarEmpty);
             bar.setFilledPicture(kPicture_MirroredBarFilled);
             bar.setEndPicture(kPicture_MirroredBarEnd);

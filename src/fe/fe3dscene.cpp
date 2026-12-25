@@ -917,7 +917,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->LoadStep = 4;
     WorldFile = new ("f3trkbig", MEMF_FROMTOP) cBigFile;
     WorldFile->open("data/models/ssxfe.big", MEMF_FROMTOP);
-    loadCourse(&gCourseData, -1);
+    loadCourse(&gCourseData, COURSE_FRONT_END);
     WorldFile->close();
     delete WorldFile;
     WorldFile = 0;

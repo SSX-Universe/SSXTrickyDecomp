@@ -1332,7 +1332,7 @@ void cGameData::fillStats(tPlayerSlot* slot, tBoardInfo* board, tRiderStat* stat
 {
     int index = findSlot(slot->Id);
     tRiderProgress* progress = slot->Progress;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumStats; i++) {
         int bonus = static_cast<int>(board->Bonuses[i] * 0.1f);
         stats[i].Min = MinStats[index][i];
         stats[i].Current = progress->Stats[i];
@@ -1763,7 +1763,7 @@ void cGameData::resetProgress(int rider)
     }
     progress->OpenOutfits = 1;
     averageStats(progress->ScaledStats, gRiderRecords[rider].Stats);
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumStats; i++) {
         progress->Stats[i] = static_cast<int>(progress->ScaledStats[i] * kShownShare + 0.5f);
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
