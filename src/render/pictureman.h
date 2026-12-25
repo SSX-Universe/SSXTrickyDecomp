@@ -15,6 +15,12 @@ enum ePictureSet {
     PICTURES_DVD = 6,
 };
 
+// Descriptive names: how many pictures there are, how many textures a file has at most, and how many pictures are kept for
+// textures that are replaced later.
+#define NUM_PICTURES 200
+#define MAX_PICTURE_TEXTURES 10
+#define NUM_SPARE_PICTURES 10
+
 // Descriptive name: the pictures of the menus and the race display. The texture files hold several shapes each, looked up by
 // names of four letters.
 class cPictureMan {
@@ -74,9 +80,9 @@ public:
 
     /* 0x0000 */ int LoadingSet; // which pictures the file being loaded is for
     /* 0x0004 */ int LoadHandle; // the handle of the file being loaded, 0 for none
-    /* 0x0008 */ tOverlayPicture Pictures[200];
-    /* 0x15E8 */ int TextureIds[10]; // texture ids of the current file
-    /* 0x1610 */ tOverlayPicture* SparePictures; // ten of Pictures, whose textures are replaced later
+    /* 0x0008 */ tOverlayPicture Pictures[NUM_PICTURES];
+    /* 0x15E8 */ int TextureIds[MAX_PICTURE_TEXTURES]; // texture ids of the current file
+    /* 0x1610 */ tOverlayPicture* SparePictures; // those of Pictures whose textures are replaced later
 };
 
 // Descriptive name: finishes a load in the background; 1 when nothing is left to load.

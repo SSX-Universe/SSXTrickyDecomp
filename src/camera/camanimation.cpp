@@ -17,7 +17,6 @@
 
 INCLUDE_ASM("camera/camanimation", __12CamAnimationPCc);
 #ifdef SKIP_ASM
-#include "ui/overlaycolours.h"
 CamAnimation::CamAnimation(const char* name)
 {
     Animations = static_cast<tCamAnimationList*>(find(name, kCamFile_AnimationScript));

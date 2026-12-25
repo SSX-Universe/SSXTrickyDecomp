@@ -32,6 +32,7 @@ enum tCameraView {
     kCameraView_ChaseNear = 1,
     kCameraView_ChaseFar = 2,
     kCameraView_ChaseOverHead = 3,
+    kNumCameraViews = 4,
 };
 
 // Descriptive names. The targets are the riders in order, the place player 1 lands at, and from 10 on those of tCamActorKind.
@@ -176,7 +177,7 @@ public:
     /* 0xEB8 */ // vtable pointer
 };
 
-// The name of a camera mode. The table ends with mode 13.
+// The name of a camera mode. The table ends with kCameraMode_End.
 struct tCamModeName {
     int Mode;
     const char* Name;

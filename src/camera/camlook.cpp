@@ -8,6 +8,11 @@
 #include "ui/overlaycolours.h"
 #include "math/eamath.h"
 #include "util/surfprop.h"
+
+// Descriptive names: the speed into the ground from which on a landing makes the view dip, and how much more dips it fully.
+#define DIP_LANDING_SPEED 1000.0f
+#define DIP_SPEED_RANGE 3000.0f
+
 // The component of v along the unit vector onto.
 static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 {
@@ -92,17 +97,18 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
             if (motion == MS_Air && targets[Values->Target].Boarder->AirPredictor.AirTimeLeft < 2.0f / 60.0f) {
                 t3Vector velocity = asVector3(targets[Values->Target].Boarder->AirPredictor.GuessLandVelocity);
                 t3Vector normal = asVector3(!targets[Values->Target].Boarder->AirPredictor.GuessLandNormal);
-                if (dot(-velocity, normal) > 1000.0f) {
+                if (dot(-velocity, normal) > DIP_LANDING_SPEED) {
                     *sinceLanding = 0.0f;
                 }
             } else if (dipsOnLanding == 1 && motion == MS_Ground && *sinceLanding < 5.0f / 60.0f) {
                 t3Vector velocity = asVector3(targets[Values->Target].Boarder->AirPredictor.GuessLandVelocity);
                 t3Vector normal = asVector3(!targets[Values->Target].Boarder->AirPredictor.GuessLandNormal);
                 float amount = dot(-velocity, normal);
-                amount = (amount - 1000.0f) / 3000.0f;
+                amount = (amount - DIP_LANDING_SPEED) / DIP_SPEED_RANGE;
                 if (amount > 1.0f) {
                     amount = 1.0f;
                 }
+                // How far the view dips: less far on soft snow, and further on a hard surface.
                 float height = 200.0f;
                 switch (targets[Values->Target].Boarder->SurfaceType) {
                 case eST_Snow_Powder:

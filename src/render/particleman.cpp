@@ -94,6 +94,7 @@ int cParticleMan::freeParticle(tDynamicParticle* particle)
 
 INCLUDE_ASM("render/particleman", addSlot__12cParticleManPC17tParticleSettings);
 #ifdef SKIP_ASM
+// Returns -1 if all slots are taken. The rider's hands (ai/boarderrender.cpp) don't check for that and use it as an index.
 int cParticleMan::addSlot(const tParticleSettings* settings)
 {
     if (ActiveSlots >= MAX_PARTICLE_SLOTS) {

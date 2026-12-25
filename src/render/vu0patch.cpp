@@ -25,7 +25,7 @@ void cPatchTessellator::UploadProgramChainA()
     }
     *D0_TADR = reinterpret_cast<unsigned int>(gVu0ProgramChainA);
     *D0_QWC = 0;
-    *D0_CHCR = DMACHCR_START | DMACHCR_CHAIN;
+    *D0_CHCR = DMA_BUSY | CHCR_CHAIN;
     while (*D0_CHCR & DMA_BUSY) {
     }
     FlushCache(0);
@@ -40,7 +40,7 @@ void cPatchTessellator::UploadProgramChainB()
     }
     *D0_TADR = reinterpret_cast<unsigned int>(gVu0ProgramChainB);
     *D0_QWC = 0;
-    *D0_CHCR = DMACHCR_START | DMACHCR_CHAIN;
+    *D0_CHCR = DMA_BUSY | CHCR_CHAIN;
     while (*D0_CHCR & DMA_BUSY) {
     }
     FlushCache(0);
@@ -85,6 +85,7 @@ INCLUDE_ASM("render/vu0patch", ReadResults__17cPatchTessellatorP8t4Vector);
 #ifdef SKIP_ASM
 void cPatchTessellator::ReadResults(t4Vector* dest)
 {
+    // The results start at quadword 32 of VU0's data memory.
     const t4Vector* src = reinterpret_cast<const t4Vector*>(0x11004200);
     for (int i = 9; i >= 0; i--) {
         dest[0] = src[0];

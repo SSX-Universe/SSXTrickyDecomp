@@ -17,11 +17,11 @@
 #include "main/courseresolve_ps2.h"
 
 #ifdef SKIP_ASM
-// Descriptive name: The fog's 100 particles.
-tFogParticle gFogParticles[100];
+// Descriptive name: the sprites of the volume that is drawn.
+tFogParticle gFogParticles[MAX_FOG_SPHERES];
 // Descriptive name: The depth and index of each sphere of a fog volume, for sorting.
 extern tFogSortKey gFogSortKeys[];
-// Descriptive name: orders two sort keys by depth, nearest first.
+// Descriptive name: orders two sort keys by depth, farthest first.
 int compareFogDepth(const void* a, const void* b);
 
 // The bits of a float, as the GS registers take them.
@@ -133,8 +133,12 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 {
     return -1.0f * view.getOffset();
 }
-// Draws the volumes of the groups and nodes in view. Those 20,000 or more from the camera are left out, and they fade out
-// from 12,500.
+// Descriptive names: from how far away on a volume isn't drawn, and where and over what length it fades out before that.
+#define FOG_FARTHEST 20000.182f
+#define FOG_FAR_FADE_START 12500.374f
+#define FOG_FAR_FADE_LENGTH 7499.8077f
+
+// Draws the volumes of the groups and nodes in view. They fade out with the distance from the camera.
 void cFogObjMan::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -174,7 +178,7 @@ void cFogObjMan::render()
                 int clip; // not set for a node that is wholly in view
                 if (partial) {
                     clip = graphics->ClipBoxToView(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f));
-                    if (clip == 1) {
+                    if (clip == GM_CLIPCODE_OUTSIDE) {
                         continue;
                     }
                 }
@@ -183,14 +187,14 @@ void cFogObjMan::render()
                 t4Vector offset = centre - camera;
                 offset.Vector.W = 0.0f;
                 float distance = ~offset;
-                if (distance >= 20000.182f) {
+                if (distance >= FOG_FARTHEST) {
                     continue;
                 }
                 float alpha;
-                if (distance < 12500.374f) {
+                if (distance < FOG_FAR_FADE_START) {
                     alpha = 1.0f;
                 } else {
-                    alpha = (20000.182f - distance) / 7499.8077f;
+                    alpha = (FOG_FARTHEST - distance) / FOG_FAR_FADE_LENGTH;
                 }
                 instance->ParticleModel->Volume->render(instance->m_fmTransform, clip, alpha);
             }
@@ -295,9 +299,9 @@ void cPS2FogVolume::unknownSlot2()
 
 INCLUDE_ASM("render/fogman", render__13cPS2FogVolumeRC8t4Matrixif);
 #ifdef SKIP_ASM
-// Draws the spheres as sprites, nearest first. Those too near are left out, and the next ones fade in. With clip
-// set, a sprite with both corners outside the same clip edge is dropped. The sprites aren't counted against the table's
-// 100.
+// Draws the spheres as sprites, farthest first. Those too near are left out, and the next ones fade in. With clip
+// set, a sprite with both corners outside the same clip edge is dropped. Nothing checks that there are at most
+// MAX_FOG_SPHERES.
 void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
@@ -349,6 +353,7 @@ void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
         topLeftST[1] = 0.0f;
         bottomRightST[0] = 1.0f;
         bottomRightST[1] = 1.0f;
+        // A sprite takes five registers, two to a quadword; an odd one at the end is filled up. The tags take three more.
         int odd;
         int qwc;
         if (count % 2 == 0) {
@@ -363,7 +368,7 @@ void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
         start[2] = 0;
         start[3] = VIF_CODES(0, VIF_DIRECT(qwc));
         start[4] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_REGLIST, 1);
-        start[5] = 0; // PRIM
+        start[5] = SCE_GS_PRIM;
         start[6] = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 0, 0, 0);
         start[7] = 0;
         start[8] = SCE_GIF_SET_TAG(count, 1, 0, 0, SCE_GIF_REGLIST, 5);
@@ -423,4 +428,4 @@ INCLUDE_ASM("render/fogman", func_001CAE78);
 INCLUDE_ASM("render/fogman", func_001CAEB8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-tFogSortKey gFogSortKeys[100] = { { 0 } };
+tFogSortKey gFogSortKeys[MAX_FOG_SPHERES] = { { 0 } };

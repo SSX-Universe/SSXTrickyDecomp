@@ -27,7 +27,7 @@ void sendGifDma(void* data, int qwc, int flags)
         *D2_MADR = madr;
     }
     *D2_QWC = qwc;
-    *D2_CHCR = DMACHCR_START | DMACHCR_FROM_MEMORY;
+    *D2_CHCR = DMA_BUSY | CHCR_FROM_MEMORY;
     if (flags & DMA_WAIT_END) {
         while (*D2_CHCR & DMA_BUSY) {
         }
@@ -49,7 +49,7 @@ void sendVif0Dma(unsigned int madr, int qwc, int flags)
         *D0_MADR = madr;
     }
     *D0_QWC = qwc;
-    *D0_CHCR = DMACHCR_START;
+    *D0_CHCR = DMA_BUSY;
     if (flags & DMA_WAIT_END) {
         while (*D0_CHCR & DMA_BUSY) {
         }
@@ -71,7 +71,7 @@ void dmaSendVif1Normal(unsigned int madr, int qwc, int flags)
         *D1_MADR = madr;
     }
     *D1_QWC = qwc;
-    *D1_CHCR = DMACHCR_START | DMACHCR_FROM_MEMORY;
+    *D1_CHCR = DMA_BUSY | CHCR_FROM_MEMORY;
     if (flags & DMA_WAIT_END) {
         while (*D1_CHCR & DMA_BUSY) {
         }
@@ -93,7 +93,7 @@ void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
         *D1_MADR = madr;
     }
     *D1_QWC = qwc;
-    *D1_CHCR = DMACHCR_START;
+    *D1_CHCR = DMA_BUSY;
     if (flags & DMA_WAIT_END) {
         while (*D1_CHCR & DMA_BUSY) {
         }
@@ -112,7 +112,7 @@ void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
     *D9_MADR = reinterpret_cast<unsigned int>(madr);
     *D9_SADR = reinterpret_cast<unsigned int>(sadr);
     *D9_QWC = qwc;
-    *D9_CHCR = DMACHCR_START;
+    *D9_CHCR = DMA_BUSY;
     if (flags & DMA_WAIT_END) {
         while (*D9_CHCR & DMA_BUSY) {
         }
@@ -131,7 +131,7 @@ void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags)
     *D8_MADR = reinterpret_cast<unsigned int>(madr);
     *D8_SADR = reinterpret_cast<unsigned int>(sadr);
     *D8_QWC = qwc;
-    *D8_CHCR = DMACHCR_START;
+    *D8_CHCR = DMA_BUSY;
     if (flags & DMA_WAIT_END) {
         while (*D8_CHCR & DMA_BUSY) {
         }
@@ -154,9 +154,9 @@ void sendVif1Chain(void* data, int flags)
     }
     *D1_QWC = 0;
     if (flags & DMA_SEND_TAGS) {
-        *D1_CHCR = DMACHCR_START | DMACHCR_CHAIN | DMACHCR_SEND_TAGS | DMACHCR_FROM_MEMORY;
+        *D1_CHCR = DMA_BUSY | CHCR_SEND_TAGS | CHCR_CHAIN | CHCR_FROM_MEMORY;
     } else {
-        *D1_CHCR = DMACHCR_START | DMACHCR_CHAIN | DMACHCR_FROM_MEMORY;
+        *D1_CHCR = DMA_BUSY | CHCR_CHAIN | CHCR_FROM_MEMORY;
     }
     if (flags & DMA_WAIT_END) {
         while (*D1_CHCR & DMA_BUSY) {
@@ -180,9 +180,9 @@ void sendGifChain(void* data, int flags)
         *D2_TADR = reinterpret_cast<unsigned int>(data);
     }
     if (flags & DMA_SEND_TAGS) {
-        *D2_CHCR = DMACHCR_START | DMACHCR_CHAIN | DMACHCR_SEND_TAGS;
+        *D2_CHCR = DMA_BUSY | CHCR_SEND_TAGS | CHCR_CHAIN;
     } else {
-        *D2_CHCR = DMACHCR_START | DMACHCR_CHAIN;
+        *D2_CHCR = DMA_BUSY | CHCR_CHAIN;
     }
     if (flags & DMA_WAIT_END) {
         while (*D2_CHCR & DMA_BUSY) {
@@ -261,8 +261,9 @@ INCLUDE_ASM("render/dmautil", FlattenChain__Fiiii);
     }
 
 // Flattens a DMA chain in place into one block: copies the cnt payloads after the first
-// quadword, turns the ref tags that point at addrA or addrB into calls of the two VU1 microprograms and the one at
-// addrC into a fixed quadword, copies the ret tag and its data last and writes the quadword count into the first tag.
+// quadword, turns the ref tags that point at firstProgramRef or secondProgramRef into calls of the two VU1 microprograms
+// and the one at uvOffsetRef into a fixed quadword, copies the ret tag and its data last and writes the quadword count into
+// the first tag.
 // Other tag ids do not advance the walk (such a chain never ends).
 void FlattenChain(int chain, int firstProgramRef, int secondProgramRef, int uvOffsetRef)
 {
@@ -330,8 +331,9 @@ void FlattenChain(int chain, int firstProgramRef, int secondProgramRef, int uvOf
 INCLUDE_ASM("render/dmautil", PackChainCntBlocks__Fiiii);
 #ifdef SKIP_ASM
 // Rewrites a DMA chain in place as cnt blocks: copies the cnt payloads, turns the ref
-// tags that point at addrA or addrB into calls of the two VU1 microprograms, and closes the block at the ref to addrC
-// (rebased onto the buffer) to open a new one; at the ret tag it closes the open block and copies the tag with its data.
+// tags that point at firstProgramRef or secondProgramRef into calls of the two VU1 microprograms, and closes the block at
+// the ref to uvOffsetRef (rebased onto the buffer) to open a new one; at the ret tag it closes the open block and copies the
+// tag with its data.
 void PackChainCntBlocks(int chain, int firstProgramRef, int secondProgramRef, int uvOffsetRef)
 {
     char* buf = reinterpret_cast<char*>(chain);
@@ -340,7 +342,7 @@ void PackChainCntBlocks(int chain, int firstProgramRef, int secondProgramRef, in
     char* src = buf;
     char* dst = buf;
     int count = 0;
-    // Opens the first block: its header, then the payload, as the ref to addrC does below for the next one.
+    // Opens the first block: its header, then the payload, as the ref to uvOffsetRef does below for the next one.
     unsigned long* hdr = reinterpret_cast<unsigned long*>(dst);
     dst += 16;
     int done = 0;
