@@ -195,6 +195,7 @@ void cAggressionManager::initRelations()
 
 INCLUDE_ASM("ai/aggressionmanager", func_00167D98__Fv);
 #ifdef SKIP_ASM
+// Does nothing, and nothing calls it.
 void func_00167D98()
 {
 }
@@ -344,6 +345,7 @@ void cAggressionManager::coolRosterFirstRace(int count, tRosterEntry* entries)
 
 INCLUDE_ASM("ai/aggressionmanager", func_001682D8__Fv);
 #ifdef SKIP_ASM
+// Does nothing, and nothing calls it.
 void func_001682D8()
 {
 }

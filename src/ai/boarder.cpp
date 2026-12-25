@@ -1645,6 +1645,7 @@ cBxCamera* cBoarder::getViewCamera()
 
 INCLUDE_ASM("ai/boarder", func_0011CAC0__8cBoarder);
 #ifdef SKIP_ASM
+// Nothing calls it.
 bool cBoarder::func_0011CAC0()
 {
     if (Entry != 0) {

@@ -136,6 +136,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
             text[length++] = ')';
         }
     }
+    // A second grab in the same air.
     if (trick->NextGrab != kIS_NoGrab) {
         length += sprintf(text + length, " TO ");
         int buttons = input->ShownButtons[trick->NextGrab];
@@ -147,6 +148,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
             }
         }
     }
+    // The same for the second grab's tweak.
     if (trick->NextTweak) {
         length += sprintf(text + length, "+");
         int count = 0;
