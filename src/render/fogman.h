@@ -22,8 +22,10 @@ class cPS2FogVolume;
 
 // Descriptive name.
 #define MAX_FOG_VOLUMES 64
+// Descriptive name: how many spheres a volume can have.
+#define MAX_FOG_SPHERES 100
 
-// The world node that owns the fog volumes 
+// The world node that owns the fog volumes.
 class cFogObjMan : public cBxObjNode {
 public:
     cFogObjMan(int bucket);

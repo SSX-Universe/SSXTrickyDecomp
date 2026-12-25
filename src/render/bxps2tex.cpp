@@ -66,7 +66,7 @@ void cPS2TexMan::Init()
 {
     NumTextures = 0;
     NumPalettes = 0;
-    Textures = new ("mTexNodes", 0) tPS2TexEntry[0x200];
+    Textures = new ("mTexNodes", 0) tPS2TexEntry[MAX_TEXTURES];
     BoundTexture1 = -1;
     BoundTexture2 = -1;
     LoadMemFlags = 0;
@@ -82,9 +82,9 @@ void cPS2TexMan::Init()
     MipTextureHigh8 = -1;
     MipTexture8Bit = -1;
     MipTexture32Bit = -1;
-    MipAddresses[0] = 0;
-    MipAddresses[1] = 0;
-    MipAddresses[2] = 0;
+    MipAddresses[MIP_8BIT_HIGH] = 0;
+    MipAddresses[MIP_8BIT] = 0;
+    MipAddresses[MIP_32BIT] = 0;
     NumViews = 1;
     UpdateLodSettings();
 }
@@ -132,9 +132,9 @@ void cPS2TexMan::Purge()
     MipTextureHigh8 = -1;
     MipTexture8Bit = -1;
     MipTexture32Bit = -1;
-    MipAddresses[0] = 0;
-    MipAddresses[1] = 0;
-    MipAddresses[2] = 0;
+    MipAddresses[MIP_8BIT_HIGH] = 0;
+    MipAddresses[MIP_8BIT] = 0;
+    MipAddresses[MIP_32BIT] = 0;
     if (Slots) {
         Slots = 0;
     }
@@ -477,9 +477,9 @@ void cPS2TexMan::layOutMemory(int start, int size, int high8Start, int high8Size
         MipTextureHigh8 = -1;
         MipTexture8Bit = -1;
         MipTexture32Bit = -1;
-        MipAddresses[0] = 0;
-        MipAddresses[1] = 0;
-        MipAddresses[2] = 0;
+        MipAddresses[MIP_8BIT_HIGH] = 0;
+        MipAddresses[MIP_8BIT] = 0;
+        MipAddresses[MIP_32BIT] = 0;
     }
     if (NumBlockSizes) {
         BlockMemory = 0;
@@ -843,9 +843,9 @@ void cPS2TexMan::layOutMemory(int start, int size, int high8Start, int high8Size
         }
     }
     if (cAppMan::TheAppMan->Game) {
-        SET_MIP_ADDRESS(MipTextureHigh8, 0);
-        SET_MIP_ADDRESS(MipTexture8Bit, 1);
-        SET_MIP_ADDRESS(MipTexture32Bit, 2);
+        SET_MIP_ADDRESS(MipTextureHigh8, MIP_8BIT_HIGH);
+        SET_MIP_ADDRESS(MipTexture8Bit, MIP_8BIT);
+        SET_MIP_ADDRESS(MipTexture32Bit, MIP_32BIT);
         for (int i = 0; i < NumTextures; i++) {
             switch (Textures[i].Kind) {
             case GM_TEXTYPE_DYNAMIC:
@@ -941,7 +941,7 @@ void cPS2TexMan::beginLoad(int memFlags)
     NumLoadTextures = 0;
     NumLoadPalettes = 0;
     NumLockedTextures = 0;
-    LoadTextures = new ("mLoadTexNodes", memFlags ^ MEMF_FROMTOP) tPS2TexEntry[0x200];
+    LoadTextures = new ("mLoadTexNodes", memFlags ^ MEMF_FROMTOP) tPS2TexEntry[MAX_TEXTURES];
     LoadMemFlags = memFlags;
 }
 #endif
@@ -1035,6 +1035,7 @@ int cPS2TexMan::EvictSlot(int skip)
 
 INCLUDE_ASM("render/bxps2tex", EnsureResident__10cPS2TexManiiRPUl);
 #ifdef SKIP_ASM
+// Returns 0 if the texture was set in this slot already, 1 if it only had to be set and 2 if it was uploaded, too.
 int cPS2TexMan::EnsureResident(int textureId, int slot, unsigned long*& packet)
 {
     tPS2TexEntry* texture = &Textures[textureId];
@@ -1305,9 +1306,9 @@ INCLUDE_ASM("render/bxps2tex", Init__16cPS2DrawStateMan);
 void cPS2DrawStateMan::Init()
 {
     NumTexStates = 0;
-    TexStates = new ("Texture State Pool", 0) tTexStateNode[0x800];
+    TexStates = new ("Texture State Pool", 0) tTexStateNode[MAX_TEX_STATES];
     NumDrawStates = 0;
-    DrawStates = new ("Draw State Pool", 0) tDrawStateNode[0x1000];
+    DrawStates = new ("Draw State Pool", 0) tDrawStateNode[MAX_DRAW_STATES];
     Clear();
 }
 #endif
@@ -1372,7 +1373,7 @@ INCLUDE_ASM("render/bxps2tex", ClearBuckets__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
 void cPS2DrawStateMan::ClearBuckets()
 {
-    for (int i = 511; i >= 0; i--) {
+    for (int i = NUM_TEX_BUCKETS - 1; i >= 0; i--) {
         Buckets[i] = 0;
     }
 }
@@ -1396,7 +1397,7 @@ INCLUDE_ASM("render/bxps2tex", SelectTexState__16cPS2DrawStateMan);
 void cPS2DrawStateMan::SelectTexState()
 {
     int key = CurrentTextureA > -1 ? CurrentTextureA : 0;
-    int bucket = key % 512;
+    int bucket = key % NUM_TEX_BUCKETS;
     tTexStateNode* first = Buckets[bucket];
     for (tTexStateNode* node = first; node != 0; node = node->Next) {
         if (hasTextures(node, CurrentTextureA, CurrentTextureB)) {
@@ -1872,7 +1873,7 @@ void cPS2DrawStateMan::WriteZBuffer(int mode, int context, unsigned long*& packe
     }
     unsigned long* p = packet;
     BEGIN_REGISTER_PACKET(p, 1, 0);
-    unsigned long zBuffer = ZBufferPage | (static_cast<unsigned long>(ZBufferFormat - 0x30) << 24);
+    unsigned long zBuffer = ZBufferPage | (static_cast<unsigned long>(ZBufferFormat - SCE_GS_PSMZ32) << 24);
     packet = p + 6;
     if (mode == 1) {
         zBuffer |= 1UL << 32; // no depth writes
@@ -1949,7 +1950,7 @@ void cPS2DrawStateMan::WriteTest(int depthTest, int alphaTest, int context, floa
 
 INCLUDE_ASM("render/bxps2tex", WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl);
 #ifdef SKIP_ASM
-// Descriptive names: the shaders' VU1 programs, as DMA chains. Shader 9 uses shader 8's.
+// Descriptive names: the shaders' VU1 programs, as DMA chains. SHADER_CHARACTER_SHADOW uses SHADER_CHARACTER's.
 extern char gVu1Shader1Program[];
 extern char gVu1Shader2Program[];
 extern char gVu1Shader3Program[];

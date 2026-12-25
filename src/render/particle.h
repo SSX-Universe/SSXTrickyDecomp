@@ -5,7 +5,7 @@
 
 class cBxReplayFrame;
 
-// A particle effect's parameters.
+// A particle effect's parameters. R, R0, R1 and R2 are the ranges in which a value varies, as in tParticleEmitter.
 struct tParticleData {
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
@@ -61,7 +61,8 @@ struct tParticleData {
 };
 
 // The parameters and seeds of one static particle emitter, as VU1 draws it: RenderParticleEmitter copies it
-// into the packet whole.
+// into the packet whole. X is the place, V the velocity and C the colour: 0 is the value a particle starts from, r0 to r2 are
+// ranges that are scaled by its seeds, Xi is the step from particle to particle and Ct the change over time.
 struct tParticleEmitter {
     void init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force, float damp);
     void randomize();

@@ -35,8 +35,8 @@ public:
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
 
     // The drawing functions. Places and sizes are in the units of the view that is set, angles in degrees; top, left, right and
-    // bottom are the edges of the part of the texture that is shown. The names
-    // but drawRect, drawRotRect and drawLine are descriptive.
+    // bottom are the edges of the part of the texture that is shown.
+    // The names but drawRect, drawRotRect and drawLine are descriptive.
     void drawLine(float x1, float y1, float x2, float y2);
     void drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end);
     void drawRectOutline(float x, float y, float w, float h);
