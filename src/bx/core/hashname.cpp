@@ -5,17 +5,17 @@ INCLUDE_ASM("bx/core/hashname", bxPjwHash__FPUiPc);
 #ifdef SKIP_ASM
 u32 bxPjwHash(u32* out, char* str)
 {
-    u32 h = 0;
-    u32 g;
+    u32 hash = 0;
+    u32 topBits;
 
     while (*str) {
-        h = (h << 4) + *str++;
-        if ((g = h & 0xF0000000) != 0) {
-            h = h ^ (g >> 23) ^ g;
+        hash = (hash << 4) + *str++;
+        if ((topBits = hash & 0xF0000000) != 0) {
+            hash = hash ^ (topBits >> 23) ^ topBits;
         }
     }
-    *out = h;
-    return h;
+    *out = hash;
+    return hash;
 }
 #endif
 

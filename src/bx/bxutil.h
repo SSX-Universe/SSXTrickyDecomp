@@ -13,8 +13,8 @@ public:
     void seed(unsigned int seed);
     unsigned int random();
     // Descriptive names: save the state to a replay frame and restore it.
-    void writeToReplayFrame(cBxReplayFrame* data);
-    void readFromReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 
     /* 0x00 */ unsigned int Seed[6];
 };
@@ -28,20 +28,24 @@ unsigned int BXrand();
 void seedAIRandom(unsigned int seed);
 unsigned int _AIrand();
 float AIfrand(float lo, float hi);
-float AIrangernd(float c, float r);
+float AIrangernd(float centre, float range);
 // Descriptive name: saves the state of the AI's random numbers to a replay frame.
-void saveAIRandom(cBxReplayFrame* data);
+void saveAIRandom(cBxReplayFrame* frame);
 // Descriptive name: takes the state of the AI's random numbers from a replay frame.
-void restoreAIRandom(cBxReplayFrame* data);
+void restoreAIRandom(cBxReplayFrame* frame);
 
-// A random float in [0, range), from the mantissa of a BXrand value (SSX 3's name).
+// The bits of a float: random mantissa bits with the exponent of 1.0 give a value in [1, 2). Descriptive names.
+#define FLOAT_MANTISSA_MASK 0x7FFFFF
+#define FLOAT_ONE_BITS 0x3F800000
+
+// A random float in [0, range) (SSX 3's name).
 inline float frand(float range)
 {
     union {
         unsigned int i;
         float f;
     } value;
-    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    value.i = (BXrand() & FLOAT_MANTISSA_MASK) | FLOAT_ONE_BITS;
     return (value.f - 1.0f) * range;
 }
 
@@ -52,7 +56,7 @@ inline float frand(float lo, float hi)
         unsigned int i;
         float f;
     } value;
-    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    value.i = (BXrand() & FLOAT_MANTISSA_MASK) | FLOAT_ONE_BITS;
     return lo + (hi - lo) * (value.f - 1.0f);
 }
 
