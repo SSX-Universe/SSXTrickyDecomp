@@ -73,7 +73,6 @@ struct SNDVOICETABLE {
     /* 0x00A */ unsigned char reverbfeedback;
     /* 0x00B */ unsigned char fxbuslevel;
     /* 0x00C */ unsigned char resamplequality; // of the IOP CPU's voices
-    /* 0x00D */ char Unknown00D[3];
     /* 0x010 */ struct {
         int addr;             // the sample's address and a tag that changes with each sound; 0 when silent
         unsigned short pitch; // 4.12 fixed point
@@ -118,11 +117,11 @@ struct SNDDRVSEGMENT {
 struct SNDPLATFORMSTATE {
     /* 0x000 */ int rpcbuf[5]; // the data SNDDRV_iopcall sends, and the reply
     /* 0x014 */ sceSifClientData sifclient;
-    /* 0x03C */ char Unknown03C[4];
+    /* 0x03C */ char Unknown03C[4]; // nothing uses it
     /* 0x040 */ char iopstatus[0x10]; // the start of what the IOP writes each frame, up to 0x150
     /* 0x050 */ int spuplayaddr[2 * SPU_COREVOICES]; // where each SPU voice is, 0 once it has ended
     /* 0x110 */ int iopcpuframe[16]; // the frame each IOP CPU voice has reached, -1 once it has ended
-    /* 0x150 */ char Unknown150[4];
+    /* 0x150 */ char Unknown150[4]; // nothing uses it
     /* 0x154 */ SNDVOICETABLE* pvoicetable;
     /* 0x158 */ unsigned int* ppackethdr; // the packet buffer's header; [0] gets servertick
     /* 0x15C */ unsigned int* ppackettail; // the PACKET_TAIL block, which gets it as well
@@ -134,12 +133,11 @@ struct SNDPLATFORMSTATE {
     // (SNDDRV_sifcmdhandler). Game: SNDDRV_kicktransfers reads it, SNDDRV_startnexttransfer sets it (SNDbankadd,
     // SNDPLATFORM_download, SNDDRV_queuedownload, SNDDRV_queuetransfer).
     /* 0x166 */ volatile unsigned char transferactive; // a transfer is on its way
-    /* 0x167 */ char Unknown167;
     /* 0x168 */ SNDDRVTRANSFER transfers[MAXTRANSFERS];
     /* 0x328 */ struct {
-        int Unknown0;
+        int Unknown0; // nothing uses it
         void* pbuf; // TRANSFERSIZE bytes of IOP heap that a transfer to the SPU goes through
-        int Unknown8;
+        int Unknown8; // nothing uses it
         int UnknownC; // set to 0 with the buffer
     } staging[1];
     /* 0x338 */ SNDDRVVOICE voice[96];
@@ -173,7 +171,7 @@ struct SNDPLATFORMSTATE {
 
 // A SIF command from the IOP. The members' names are descriptive.
 struct SNDDRVSIFCMD {
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ char Unknown00[0xC]; // nothing uses it
     /* 0x0C */ int value;
     /* 0x10 */ int type; // SIFCMD_...
 };
@@ -181,13 +179,12 @@ struct SNDDRVSIFCMD {
 // The transfer request sent to the IOP.
 struct SNDDRVREQUEST { // descriptive name
     /* 0x00 */ unsigned char size;
-    /* 0x01 */ char Unknown01[0xF];
+    /* 0x01 */ char Unknown01[0xF]; // nothing uses it
     /* 0x10 */ int type; // always 1
     /* 0x14 */ int id;
     /* 0x18 */ void* staging;
     /* 0x1C */ int dst;
     /* 0x20 */ unsigned short length;
-    /* 0x22 */ char Unknown22[2];
 };
 
 // The speaker direction and level of a sound's channel, for a way of laying them out.
