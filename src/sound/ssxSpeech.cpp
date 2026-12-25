@@ -468,29 +468,29 @@ void cBXAudio::SayLessonLine(int line)
         case kLessonLine_Intro:
             if (!(LinesSaid & LINE_SAID_LESSON_INTRO)) {
                 LinesSaid |= LINE_SAID_LESSON_INTRO;
-                event |= 1;
+                event |= kLessonSpeech_Intro;
             }
             break;
         case kLessonLine_Preview:
             if (!(LinesSaid & LINE_SAID_LESSON_PREVIEW)) {
                 LinesSaid |= LINE_SAID_LESSON_PREVIEW;
-                event |= 2;
+                event |= kLessonSpeech_BeforeTrick;
             }
             break;
         case kLessonLine_Perform:
             if (!(LinesSaid & LINE_SAID_LESSON_PERFORM)) {
                 LinesSaid |= LINE_SAID_LESSON_PERFORM;
-                event |= 2;
+                event |= kLessonSpeech_BeforeTrick;
             }
             break;
-        case 3:
+        case 3: // nothing asks for 3, 6 and 7
             event |= 4;
             break;
         case kLessonLine_TrickDone:
-            event |= 8;
+            event |= kLessonSpeech_TrickDone;
             break;
         case kLessonLine_TrickMissed:
-            event |= 0x10;
+            event |= kLessonSpeech_TrickMissed;
             break;
         case 6:
             event |= 0x20;

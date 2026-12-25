@@ -80,8 +80,8 @@ enum tTweenKind {
     kTween_Offset = 2,
     kTween_Size = 3,
     kTween_Scale = 4,
-    kTween_Colour = 5
-    // The functions also take 6, in the same way as a size, but nothing uses it.
+    kTween_Colour = 5,
+    kTween_Unused = 6 // the functions treat it like a size, but nothing uses it
 };
 
 // Descriptive name: what a tween does at its end.
@@ -104,6 +104,11 @@ enum tFrontEndSound {
     kFESound_Select = 5,
     kFESound_Back = 6,
     kFESound_Refused = 7,
+    // The same four once more. No menu uses them.
+    kFESound_UnusedMove = 8,
+    kFESound_UnusedSelect = 9,
+    kFESound_UnusedBack = 10,
+    kFESound_UnusedRefused = 11,
     // The table of letters.
     kFESound_LetterMove = 12,
     kFESound_LetterChosen = 13,

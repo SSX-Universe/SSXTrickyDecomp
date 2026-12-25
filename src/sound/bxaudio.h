@@ -122,6 +122,15 @@ enum tLessonLine {
     kLessonLine_TrickMissed = 5,
 };
 
+// Descriptive names: the recorded lines a lesson event can choose from, a bit each. The preview and the performance
+// share theirs. Nothing asks for 0x4, 0x20 and 0x40.
+enum tLessonSpeech {
+    kLessonSpeech_Intro = 0x1,
+    kLessonSpeech_BeforeTrick = 0x2,
+    kLessonSpeech_TrickDone = 0x8,
+    kLessonSpeech_TrickMissed = 0x10,
+};
+
 // Descriptive names, for DuckVolume: what the other sounds are turned down for. What each one leaves at its volume
 // shows what it is (cBXAudio::UpdateDuck).
 enum tDuckFor {

@@ -14,6 +14,7 @@
 // out have no known meaning.
 enum tPathEventType {
     PE_Null = 0,
+    PE_MusicStart = 1, // descriptive name: the course's music starts
     PE_MusicSection1 = 2,
     PE_MusicInnerSection1 = 3,
     PE_MusicSection2 = 4,
