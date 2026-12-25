@@ -164,7 +164,8 @@ tMIR cBoolMenuItem::input()
     (`vu0Micro570`) and the graphics manager's projections).
     EA hand-written VU0 code, user-approved on SSX 3's terms.
   - Also allowed: `include/eeasm.h`'s macros for single EE instructions the compiler never generates (`sync`, `cache`, `ei`,
-    `di`, `break`), where retail has them in the middle of compiled code.
+    `di`, `break`), where retail has them in the middle of compiled code. Its `ALIGN_TO_16` is an alignment, no instruction, and
+    only for the hand-written functions of `snd/ps2/dtsencoder`.
   - EA library functions that were hand-written in the original are C functions with inline asm. Each is listed in
     `doc/evidence/handwritten_asm.tsv` with the signs that it was hand-written.
 - Use C++ casts in new code: `static_cast` between related classes, `reinterpret_cast` for pointer/integer

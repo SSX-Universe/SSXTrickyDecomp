@@ -27,4 +27,8 @@
 #define EE_READ_STATUS(status) asm volatile("mfc0 %0, $12" : "=r"(status))
 #define EE_STATUS_EIE 0x10000 // interrupts are enabled
 
+// Descriptive name: starts the function that follows at a multiple of 16, as EA's assembler files do. No instruction, and only
+// for the hand-written functions of snd/ps2/dtsencoder, as allowed by the project owner.
+#define ALIGN_TO_16 __asm__(".align 4")
+
 #endif /* EEASM_H */
