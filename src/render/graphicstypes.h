@@ -68,6 +68,21 @@ struct tARGB {
           B(b)
     {
     }
+    tARGB(float alpha, const tRGB& colour)
+    {
+        A = alpha;
+        R = colour.R;
+        G = colour.G;
+        B = colour.B;
+    }
+    tARGB& operator+=(const tARGB& c)
+    {
+        A += c.A;
+        R += c.R;
+        G += c.G;
+        B += c.B;
+        return *this;
+    }
     /* 0x0 */ float A;
     /* 0x4 */ float R;
     /* 0x8 */ float G;

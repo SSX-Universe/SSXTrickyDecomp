@@ -11,12 +11,12 @@
 extern float kTrailFade[8];
 
 // Descriptive name: a vertex takes its position, and its colour in 0-128 steps from one with the alpha first.
-inline void setVertex(tBxVertex& vertex, const tBoarderRenderVector& colour, const t4Vector& position)
+inline void setVertex(tBxVertex& vertex, const tARGB& colour, const t4Vector& position)
 {
-    vertex.R = static_cast<int>(colour.Values[1] * 128.0f);
-    vertex.G = static_cast<int>(colour.Values[2] * 128.0f);
-    vertex.B = static_cast<int>(colour.Values[3] * 128.0f);
-    vertex.A = static_cast<int>(colour.Values[0] * 128.0f);
+    vertex.R = static_cast<int>(colour.R * 128.0f);
+    vertex.G = static_cast<int>(colour.G * 128.0f);
+    vertex.B = static_cast<int>(colour.B * 128.0f);
+    vertex.A = static_cast<int>(colour.A * 128.0f);
     vertex.Position = position;
 }
 #endif
@@ -26,7 +26,7 @@ INCLUDE_ASM("render/valuetimeline", draw__20tBoarderRenderRecordP20tBoarderRende
 // Draws the trail as two strips, each from the newest matrix back through the ring.
 void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
-    tBoarderRenderVector colour = Colour;
+    tARGB colour = Colour;
     tBxVertex vertices[16];
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (cAppMan::TheAppMan->EffectsLoader) {
@@ -41,12 +41,12 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 
     int count = 0;
     const float* fade = &kTrailFade[TRAIL_LENGTH - Count];
-    colour.Values[0] = fade[0];
+    colour.A = fade[0];
     setVertex(vertices[count++], colour, newest->Row0);
     setVertex(vertices[count++], Colour, newest->Row1);
     int slot = NextSlot - 1;
     for (int i = 0; i < Count; i++) {
-        colour.Values[0] = fade[i];
+        colour.A = fade[i];
         if (slot < 0) {
             slot = TRAIL_LENGTH - 1;
         }
@@ -58,12 +58,12 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 
     count = 0;
     fade = &kTrailFade[TRAIL_LENGTH - Count];
-    colour.Values[0] = fade[0];
+    colour.A = fade[0];
     setVertex(vertices[count++], colour, newest->Row2);
     setVertex(vertices[count++], Colour, newest->Row3);
     int secondSlot = NextSlot - 1;
     for (int i = 0; i < Count; i++) {
-        colour.Values[0] = fade[i];
+        colour.A = fade[i];
         if (secondSlot < 0) {
             secondSlot = TRAIL_LENGTH - 1;
         }

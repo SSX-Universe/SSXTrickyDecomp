@@ -50,13 +50,13 @@ public:
         BoardStreamer.clear();
     }
     // Descriptive name: the sum of the lights at the rider.
-    tBoarderRenderVector* getTotalLight() { return &TotalLight; }
+    tARGB* getTotalLight() { return &TotalLight; }
     // Descriptive name: the ambient colour at the rider.
-    tBoarderRenderVector* getAmbient() { return &Ambient; }
+    tARGB* getAmbient() { return &Ambient; }
     // Descriptive name: the colour of one of the rider's lights.
-    tBoarderRenderVector* getLightColour(int index) { return &LightColours[index]; }
+    tARGB* getLightColour(int index) { return &LightColours[index]; }
     // Descriptive name: the direction of one of the rider's lights.
-    tBoarderRenderVector* getLightDirection(int index) { return &LightDirections[index]; }
+    t4Vector* getLightDirection(int index) { return &LightDirections[index]; }
 
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int HasShadow; // whether this frame has drawn the shadow already
@@ -72,12 +72,12 @@ public:
     /* 0x3F8 */ int ModelLOD; // 0 is the finest
     /* 0x3FC */ int SecondLOD; // descriptive name: the same, but never beyond 1; nothing uses it
     // Descriptive name: The ambient light on the rider.
-    /* 0x400 */ tBoarderRenderVector Ambient;
+    /* 0x400 */ tARGB Ambient;
     // Descriptive name: The colours of the three lights on the rider.
-    /* 0x410 */ tBoarderRenderVector LightColours[3];
+    /* 0x410 */ tARGB LightColours[3];
     // Descriptive name: The directions of the three lights on the rider.
-    /* 0x440 */ tBoarderRenderVector LightDirections[3];
-    /* 0x470 */ tBoarderRenderVector TotalLight; // their sum
+    /* 0x440 */ t4Vector LightDirections[3];
+    /* 0x470 */ tARGB TotalLight; // their sum
 };
 
 // Descriptive name: a vector times scale.

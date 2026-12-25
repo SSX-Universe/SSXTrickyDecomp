@@ -4,36 +4,6 @@
 #include "math/vector.h"
 #include "render/graphicstypes.h"
 
-// A colour or another group of four floats (descriptive name).
-struct tBoarderRenderVector {
-    tBoarderRenderVector() {}
-    tBoarderRenderVector(float x, float y, float z, float w)
-    {
-        Values[0] = x;
-        Values[1] = y;
-        Values[2] = z;
-        Values[3] = w;
-    }
-    // A colour, alpha first.
-    tBoarderRenderVector(float alpha, const tRGB& colour)
-    {
-        Values[0] = alpha;
-        Values[1] = colour.R;
-        Values[2] = colour.G;
-        Values[3] = colour.B;
-    }
-    tBoarderRenderVector& operator+=(const tBoarderRenderVector& v)
-    {
-        Values[0] += v.Values[0];
-        Values[1] += v.Values[1];
-        Values[2] += v.Values[2];
-        Values[3] += v.Values[3];
-        return *this;
-    }
-
-    /* 0x00 */ float Values[4];
-};
-
 // Descriptive name: a matrix kept as four vectors.
 struct tBoarderRenderMatrix {
     /* 0x00 */ t4Vector Row0;
@@ -78,7 +48,7 @@ struct tBoarderRenderRecord {
     /* 0x000 */ tBoarderRenderMatrix Matrices[TRAIL_LENGTH];
     /* 0x1C0 */ int NextSlot; // the slot the next matrix goes to
     /* 0x1C4 */ int Count; // the number of matrices in use
-    /* 0x1C8 */ tBoarderRenderVector Colour; // alpha first
+    /* 0x1C8 */ tARGB Colour; // alpha first
     /* 0x1D8 */ char Unknown1D8[8];
 };
 

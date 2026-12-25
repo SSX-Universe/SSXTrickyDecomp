@@ -137,7 +137,8 @@ struct tDisplayMode {
     /* 0x90 */ int Interlace;
 };
 
-// The window of the current viewport in whole pixels.
+// The window of the current viewport in whole pixels. A tGameView keeps it as a tRect (render/rect.h), which has the same
+// members: with this type main/game doesn't match.
 struct tViewportWindow {
     tViewportWindow() {}
     tViewportWindow(int x, int y, int w, int h)

@@ -177,8 +177,8 @@ cFlakeSpinnerLoad::cFlakeSpinnerLoad()
     Flake.TexLeft = 359.0f / 512.0f;
     Flake.TexRight = 407.0f / 512.0f;
     Seconds = 0.0f;
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
 }
 #endif
 
@@ -497,8 +497,8 @@ void cFlakeSpinnerLoad::render()
         if (FadeAlpha > 0.0f) {
             graphics->SetDrawLayer(19);
             graphics->SetTexture(-1, 0);
-            const tFloat4& colour = FadingIn ? FadeInColour : FadeOutColour;
-            gShapeRenderer.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
+            const tARGB& colour = FadingIn ? FadeInColour : FadeOutColour;
+            gShapeRenderer.setColour(FadeAlpha, colour.R, colour.G, colour.B);
             gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         }
         graphics->PopView();
@@ -604,8 +604,8 @@ INCLUDE_ASM("main/loadmodules", __10cFirstLoad);
 #ifdef SKIP_ASM
 cFirstLoad::cFirstLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     SplashTexture = -1;
 }
 #endif
@@ -669,8 +669,8 @@ INCLUDE_ASM("main/loadmodules", __12c1PTrackLoad);
 #ifdef SKIP_ASM
 c1PTrackLoad::c1PTrackLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
     }
@@ -1149,8 +1149,8 @@ enum {
 
 c2PTrackLoad::c2PTrackLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
     }
@@ -1423,8 +1423,8 @@ INCLUDE_ASM("main/loadmodules", __9c1PFELoad);
 #ifdef SKIP_ASM
 c1PFELoad::c1PFELoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
     }
@@ -1615,8 +1615,8 @@ INCLUDE_ASM("main/loadmodules", __9c2PFELoad);
 #ifdef SKIP_ASM
 c2PFELoad::c2PFELoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
     }
@@ -1838,8 +1838,8 @@ INCLUDE_ASM("main/loadmodules", __15cFELoadFromQuiti);
 #ifdef SKIP_ASM
 cFELoadFromQuit::cFELoadFromQuit(int anyHint)
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     AnyHint = anyHint;
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
@@ -2000,8 +2000,8 @@ INCLUDE_ASM("main/loadmodules", __18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 cTrickTutorialLoad::cTrickTutorialLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
     }
@@ -2137,8 +2137,8 @@ INCLUDE_ASM("main/loadmodules", __17cRiderRankingLoad);
 #ifdef SKIP_ASM
 cRiderRankingLoad::cRiderRankingLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].TextureId = -1;
     }

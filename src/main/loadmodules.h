@@ -16,22 +16,6 @@
 
 class cGraphicsMan;
 
-// Four floats as a plain struct, aligned to 4 bytes, for the match.
-struct tFloat4 {
-    float X;
-    float Y;
-    float Z;
-    float W;
-    tFloat4() {}
-    tFloat4(float x, float y, float z, float w)
-    {
-        X = x;
-        Y = y;
-        Z = z;
-        W = w;
-    }
-};
-
 // A picture a loading screen takes from the picture archive.
 struct tLoadPicture {
     /* 0x00 */ int IsLoaded; // 1 once its texture is there
@@ -179,8 +163,8 @@ public:
     // the screen at its end.
     /* 0x08C */ volatile float FadeAlpha;
     /* 0x090 */ volatile int FadingIn;
-    /* 0x094 */ tFloat4 FadeOutColour; // alpha (not used), red, green, blue
-    /* 0x0A4 */ tFloat4 FadeInColour;
+    /* 0x094 */ tARGB FadeOutColour; // alpha (not used), red, green, blue
+    /* 0x0A4 */ tARGB FadeInColour;
     /* 0x0B4 */ int LoadStage; // a tFlakeLoadStage
     /* 0x0B8 */ tOverlayPicture Flake;
     /* 0x0D4 */ cBigFile PictureArchive; // data/textures/ps2load.big

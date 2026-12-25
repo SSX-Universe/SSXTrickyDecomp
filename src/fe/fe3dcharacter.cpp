@@ -238,10 +238,8 @@ void cFE3DCharacter::render(int parentMatrix)
         }
         float alpha = Lights.Ambient.A;
         Lights.Ambient.A = 0.0f;
-        setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
-                      reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
-                      reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
-                      reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
+        setLightMats(&lights, &Lights.Ambient, &directions[0], &Lights.Colors[0], &directions[1], &Lights.Colors[1],
+                     &directions[2], &Lights.Colors[2]);
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
         graphics->SetBlendMode(GM_BLEND_KEEP);
@@ -249,10 +247,8 @@ void cFE3DCharacter::render(int parentMatrix)
         graphics->SetDepthMask(1);
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         Lights.Ambient.A = alpha;
-        setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
-                      reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
-                      reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
-                      reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
+        setLightMats(&lights, &Lights.Ambient, &directions[0], &Lights.Colors[0], &directions[1], &Lights.Colors[1],
+                     &directions[2], &Lights.Colors[2]);
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
         Boarder->Model.drawFullDetail(0);

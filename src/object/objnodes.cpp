@@ -202,10 +202,10 @@ void cSkyBoxObjNode::render()
     t4Vector direction0(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector direction1(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector direction2(0.0f, 0.0f, 0.0f, 0.0f);
-    t4Vector colour0(0.0f, 0.0f, 0.0f, 0.0f);
-    t4Vector colour1(0.0f, 0.0f, 0.0f, 0.0f);
-    t4Vector colour2(0.0f, 0.0f, 0.0f, 0.0f);
-    t4Vector ambient(1.0f, 1.992f, 1.992f, 1.992f);
+    tARGB colour0(0.0f, 0.0f, 0.0f, 0.0f);
+    tARGB colour1(0.0f, 0.0f, 0.0f, 0.0f);
+    tARGB colour2(0.0f, 0.0f, 0.0f, 0.0f);
+    tARGB ambient(1.0f, 1.992f, 1.992f, 1.992f);
     setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0);

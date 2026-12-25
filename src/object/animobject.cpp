@@ -290,13 +290,11 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int clip)
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     } else {
         tLightMats lights;
-        t4Vector colours[3];
+        tARGB colours[3];
         t4Vector directions[3];
-        t4Vector ambient;
+        tARGB ambient;
         t4Vector position = getMatrixPosition(*transform);
-        getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
-                      reinterpret_cast<tBoarderRenderVector*>(colours),
-                      reinterpret_cast<tBoarderRenderVector*>(directions));
+        getLightsAt(&gCourseData, &position, &ambient, colours, directions);
         setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
         turnLightMats(&lights, transform);
