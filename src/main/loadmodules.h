@@ -32,28 +32,6 @@ struct tFloat4 {
     }
 };
 
-// Descriptive name: a picture of a loading screen: a part of a texture and the size it is drawn at.
-struct tSpinnerSlot {
-    /* 0x00 */ int Id; // the texture, or -1
-    /* 0x04 */ float Width; // the size it is drawn at, in pixels
-    /* 0x08 */ float Height;
-    // Descriptive names: the edges in the texture, from 0 to 1, as in tOverlayPicture.
-    /* 0x0C */ float TexTop;
-    /* 0x10 */ float TexLeft;
-    /* 0x14 */ float TexRight;
-    /* 0x18 */ float TexBottom;
-    tSpinnerSlot()
-    {
-        Id = -1;
-        Width = 1.0f;
-        Height = 1.0f;
-        TexTop = 0.0f;
-        TexLeft = 0.0f;
-        TexRight = 1.0f;
-        TexBottom = 1.0f;
-    }
-};
-
 // A picture a loading screen takes from the picture archive.
 struct tLoadPicture {
     /* 0x00 */ int IsLoaded; // 1 once its texture is there
@@ -125,7 +103,7 @@ enum tFlakeLoadStage {
     kFlakeLoad_Finish = 4,    // whatever the screen's own finishLoad waits for
 };
 
-// Descriptive names: the pictures of tSpinnerSlot arrays the screens draw. The others of the 28 aren't known.
+// Descriptive names: the pictures of tOverlayPicture arrays the screens draw. The others of the 28 aren't known.
 enum tSpinnerSlotId {
     kSlot_Circuit = 0,       // beside the title "World Circuit"
     kSlot_Map = 1,           // the mountain with the courses
@@ -179,16 +157,16 @@ public:
     // Descriptive name: Returns the track that is loaded.
     int getLoadTrack();
     // Descriptive name: Draws the icons that show the progress of the load.
-    void drawProgressIcons(tSpinnerSlot* slots, int progress);
+    void drawProgressIcons(tOverlayPicture* slots, int progress);
     // Descriptive name: Draws the border of the load screen.
-    void drawBorder(tSpinnerSlot* slots);
+    void drawBorder(tOverlayPicture* slots);
     // Descriptive name: Draws the spinning snowflake.
     void drawFlake(float x, float angle);
     // Descriptive name: draws a picture with a black shadow and a text on it, or none. Neither slots nor size is used.
-    void drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float alpha,
+    void drawPanel(tOverlayPicture* slots, int texture, float x, float y, const unsigned short* text, float alpha,
                    float size, int layer);
     // Descriptive name: Draws the backdrop of the load screen.
-    void drawBackdrop(tSpinnerSlot* slots);
+    void drawBackdrop(tOverlayPicture* slots);
 
     /* 0x004 */ cPictureMan* PictureMan;
     /* 0x008 */ int LoadHandle; // the file that is loading
@@ -204,7 +182,7 @@ public:
     /* 0x094 */ tFloat4 FadeOutColour; // alpha (not used), red, green, blue
     /* 0x0A4 */ tFloat4 FadeInColour;
     /* 0x0B4 */ int LoadStage; // a tFlakeLoadStage
-    /* 0x0B8 */ tSpinnerSlot Flake;
+    /* 0x0B8 */ tOverlayPicture Flake;
     /* 0x0D4 */ cBigFile PictureArchive; // data/textures/ps2load.big
     /* 0x160 */ int ArePicturesLoaded; // whether all of PictureList are
     /* 0x164 */ int PictureHandle; // the file of LoadingPicture, or 0
@@ -261,7 +239,7 @@ public:
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[kNumTexts][0x1E];
-    /* 0xB14 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xB14 */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xE24 */ bool HasTextures; // whether the textures of Slots are there
     /* 0xE28 */ tLoadPicture Pictures[3];
 };
@@ -294,7 +272,7 @@ public:
     /* 0x40C */ bool HasTextures; // whether the textures of Slots are there
     /* 0x410 */ cValueSequence Timeline; // when each text is written
     /* 0x6A4 */ unsigned short Texts[kNumTexts][0x1E];
-    /* 0x9EC */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x9EC */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xCFC */ tLoadPicture Pictures[2];
 };
 
@@ -330,7 +308,7 @@ public:
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[kNumTexts][0x1E];
-    /* 0xC04 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xC04 */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xF14 */ bool HasTextures; // whether the textures of Slots are there
 };
 
@@ -363,7 +341,7 @@ public:
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[kNumTexts][0x1E];
-    /* 0xE5C */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xE5C */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0x116C */ bool HasTextures; // whether the textures of Slots are there
     /* 0x1170 */ tLoadPicture Pictures[2];
 };
@@ -387,7 +365,7 @@ public:
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ cTextBlock HintBox;
     /* 0x1B4C */ unsigned int Hint; // which hint is shown, from 0 (kHint00_title)
-    /* 0x1B50 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x1B50 */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0x1E60 */ bool HasTextures; // whether the textures of Slots are there
     /* 0x1E64 */ int AnyHint; // 0: a rider of the two lowest ranks gets one of four hints
 };
@@ -409,7 +387,7 @@ public:
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
-    /* 0x6DC */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x6DC */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0x9EC */ bool HasTextures; // whether the textures of Slots are there
 };
 
@@ -442,7 +420,7 @@ public:
     /* 0x98E */ unsigned short BoardName[35];
     /* 0x9D4 */ unsigned short BoardKindLabel[35];
     /* 0xA1A */ unsigned short BoardKindName[35];
-    /* 0xA60 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xA60 */ tOverlayPicture Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xD70 */ bool HasTextures; // whether the textures of Slots are there
     /* 0xD74 */ tLoadPicture Pictures[1];
 };

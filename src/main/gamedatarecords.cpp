@@ -135,10 +135,10 @@ void cGameData::resetTrickBooks()
 }
 #endif
 
-INCLUDE_ASM("main/gamedatarecords", updateRiderRecords__9cGameDataiG12tRiderResulti);
+INCLUDE_ASM("main/gamedatarecords", updateRiderRecords__9cGameDataiG11tRiderStatsi);
 #ifdef SKIP_ASM
 // Keeps a rider's bests, and the course each was made on.
-void cGameData::updateRiderRecords(int rider, tRiderResult results, int course)
+void cGameData::updateRiderRecords(int rider, tRiderStats results, int course)
 {
     if (Options.RiderProgress[rider].Bests.MostFrags.Value < results.NumFrags) {
         Options.RiderProgress[rider].Bests.MostFrags.Value = results.NumFrags;

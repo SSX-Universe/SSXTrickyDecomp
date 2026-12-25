@@ -2,6 +2,7 @@
 #define MAIN_GAMEDATA_H
 
 #include "main/raceopening.h"
+#include "ai/riderstats.h"
 #include "ai/trickname.h"
 
 // The game-data table at gGameData (unnamed; the code that works on it is `main/gamedata`): the riders
@@ -585,54 +586,17 @@ int getPage(int trick);
 // Descriptive name: the first trick of a page of the book.
 int getFirstOfPage(int page);
 
-// Descriptive names: what a rider is to one of the players, as a rider's result keeps it; 3 is the player's own record. An
-// enum: cAI::rankRiders doesn't match with an int.
-enum tResultRelation { RESULT_RELATION_NEUTRAL, RESULT_RELATION_FRIEND, RESULT_RELATION_RIVAL, RESULT_RELATION_SELF };
-
-// One of the six records in the table's results. Size 0xBC.
-// Descriptive name: What one rider did in the race.
-struct tRiderResult {
-    /* 0x00 */ int SpinDegs; // shown divided by 180
-    /* 0x04 */ int FlipDegs; // shown divided by 360
-    /* 0x08 */ int NumGrabs;
-    /* 0x0C */ int NumRails;
-    /* 0x10 */ int NumTricksLanded;
-    /* 0x14 */ int NumUberTricks;
-    /* 0x18 */ int NumResets;
-    /* 0x1C */ int NumWipeouts;
-    /* 0x20 */ char Unknown20[0x28];
-    /* 0x48 */ int NumFrags;
-    /* 0x4C */ char Unknown4C[4];
-    /* 0x50 */ float AirTime; // times in seconds, up to BiggestRailTime
-    /* 0x54 */ float GrabTime;
-    /* 0x58 */ float RailTime;
-    /* 0x5C */ float BiggestAirTime;
-    /* 0x60 */ float BiggestGrabTime;
-    /* 0x64 */ float BiggestRailTime;
-    /* 0x68 */ float SumSpeedKmh; // divided by SumTick it is the average speed in km/h
-    /* 0x6C */ float SumTick;
-    /* 0x70 */ char Unknown70[4];
-    /* 0x74 */ tTrickNameDef BestTrick; // the trick the results show
-    /* 0x7C */ int TotalPoints; // the score
-    /* 0x80 */ char Unknown80[4];
-    /* 0x84 */ int TricksAtLevel[6];
-    /* 0x9C */ tResultRelation Relations[2]; // one per player
-    /* 0xA4 */ int AngerBefore[2]; // per player
-    /* 0xAC */ int AngerAfter[2];
-    /* 0xB4 */ int AttackPoints[2]; // one per player
-};
-
 // The results of a race at 0x3264 of the table. Size 0x498.
 // Descriptive name: The results of a race.
 struct tRaceResults {
     // Descriptive name: a rider's record.
-    tRiderResult* getRecord(int index) { return &Records[index]; }
+    tRiderStats* getRecord(int index) { return &Records[index]; }
 
     // Descriptive name: the roster entries of the riders by their place in the race, the winner's first.
     /* 0x00 */ int Order[kMaxRiders];
     /* 0x18 */ int FinishTimes[kMaxRiders]; // of each roster entry, in hundredths of a second
     // Descriptive name: What each rider did in the race.
-    /* 0x30 */ tRiderResult Records[kMaxRiders];
+    /* 0x30 */ tRiderStats Records[kMaxRiders];
 };
 
 // Descriptive name: keeps how each rider feels about the player at the end of a race.
@@ -837,7 +801,7 @@ public:
     // Descriptive name: empties the trick books of all riders.
     void resetTrickBooks();
     // Descriptive name: keeps a rider's bests, and the course each was made on.
-    void updateRiderRecords(int rider, tRiderResult results, int course);
+    void updateRiderRecords(int rider, tRiderStats results, int course);
     // Descriptive name: takes the roster of the replay file that was read.
     void useReplayRoster();
     // Descriptive name: empties all slots and gives the first one this pad.

@@ -2,6 +2,7 @@
 #ifndef AI_RIDERSCORE_H
 #define AI_RIDERSCORE_H
 
+#include "ai/riderstats.h"
 #include "ai/trickname.h"
 #include "replay/recordheader.h"
 
@@ -91,45 +92,6 @@ struct tRiderScoreEvent {
     /* 0x08 */ float Duration; // in seconds, below zero for no end
     /* 0x0C */ float Time; // how long it has been there
     /* 0x10 */ int BasePoints; // the points without the multiplier; they pick the colour of a landed score
-};
-
-// What a rider has done in the race. The names are SSX 3's, but for those marked.
-struct tRiderStats {
-    /* 0x00 */ int SpinDegs;
-    /* 0x04 */ int FlipDegs;
-    /* 0x08 */ int NumGrabs;
-    /* 0x0C */ int NumRails;
-    /* 0x10 */ int NumTricksLanded;
-    /* 0x14 */ int NumUberTricks;
-    /* 0x18 */ int NumResets;
-    /* 0x1C */ int NumWipeouts;
-    // Descriptive names, up to Multipliers5: the points of the icons on the course, and how many of each icon.
-    /* 0x20 */ int AwardPoints;
-    /* 0x24 */ int Awards500;
-    /* 0x28 */ int Awards2000;
-    /* 0x2C */ int Awards5000;
-    /* 0x30 */ int TimeBonuses1; // of one second
-    /* 0x34 */ int TimeBonuses5;
-    /* 0x38 */ int TimeBonuses10;
-    /* 0x3C */ int Multipliers2; // of twice the points
-    /* 0x40 */ int Multipliers3;
-    /* 0x44 */ int Multipliers5;
-    /* 0x48 */ int NumFrags;
-    /* 0x4C */ int NumDeaths;
-    /* 0x50 */ float AirTime; // seconds
-    /* 0x54 */ float GrabTime;
-    /* 0x58 */ float RailTime; // descriptive name
-    /* 0x5C */ float BiggestAirTime;
-    /* 0x60 */ float BiggestGrabTime;
-    /* 0x64 */ float BiggestRailTime; // descriptive name
-    /* 0x68 */ float SumSpeedKmh; // descriptive name; divided by SumTick it is the average speed
-    /* 0x6C */ float SumTick;
-    /* 0x70 */ int BestTrickPoints;
-    /* 0x74 */ tTrickNameDef BestTrick; // the trick that scored BestTrickPoints
-    /* 0x7C */ int TotalPoints;
-    /* 0x80 */ int NumCombos; // the tricks in a row, as long as each lands on a rail or starts from one
-    /* 0x84 */ int TricksAtLevel[6]; // by the level of their points (getScoreColour)
-    /* 0x9C */ char Unknown9C[0x20];
 };
 
 // Keeps a rider's score: the trick being made, the last tricks and the totals of the race. The names of the class, its
