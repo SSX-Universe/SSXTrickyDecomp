@@ -14,6 +14,7 @@
 
 INCLUDE_ASM("ai/control/finishlinecontrol", isFinishWaitOver__18cFinishLineControl);
 #ifdef SKIP_ASM
+// Whether the rider has stopped and four seconds have passed since the finish.
 int cFinishLineControl::isFinishWaitOver()
 {
     return FinishState > kFINISH_IntoStance && FinishFrames > 240;

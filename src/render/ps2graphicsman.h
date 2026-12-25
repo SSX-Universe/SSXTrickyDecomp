@@ -70,15 +70,15 @@ public:
     virtual void SetTVDisplayFormat(GMDisplayFormat format);
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format);
     virtual const tTVDisplayFormat& GetTVDisplayFormat();
-    virtual void InitTextures(int value);
+    virtual void InitTextures(int memFlags);
     virtual void UploadTextures();
     virtual void PurgeTextures();
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType);
-    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+    virtual int AddTexture(const char* texels, const char* name, unsigned int width, unsigned int height,
                            unsigned int mipLevels, int texelFormat, int clutFormat, const char* clut,
                            eGMTexLockType lockType);
     virtual void SetNewTextureData(int textureId, const SHAPE* shape);
-    virtual void SetNewTextureData(int textureId, const char* data, const char* clut);
+    virtual void SetNewTextureData(int textureId, const char* image, const char* clut);
     virtual int AddLockedFrameTexture(int width, int height, int texelFormat);
 
     virtual bool LockFrameToTexture(int textureId);
@@ -90,22 +90,22 @@ public:
     virtual void PopDrawState();
     virtual void SetDefaultDrawState();
     virtual void SetDrawState(const tDrawStateSettings& settings);
-    virtual void SetDepthMask(int value);
-    virtual void SetPixelTest(int value, int value2, float f);
-    virtual void SetDrawLayer(int value);
+    virtual void SetDepthMask(int mask);
+    virtual void SetPixelTest(int depthTest, int alphaTest, float alphaReference);
+    virtual void SetDrawLayer(int layer);
     virtual int GetDrawLayer();
-    virtual void SetBlendMode(int value);
-    virtual void SetAlphaSort(int value, int value2);
+    virtual void SetBlendMode(int mode);
+    virtual void SetAlphaSort(int sort, int key);
     virtual void SetTexture(int textureId, unsigned int context);
-    virtual void SetTextureClamp(int value, int selector);
-    virtual void SetSecondTextureMode(int mode, int selector);
+    virtual void SetTextureClamp(int clamp, int context);
+    virtual void SetSecondTextureMode(int mode, int context);
     virtual unsigned char GetBlendMode();
     virtual unsigned char GetAlphaSort();
     virtual void SetLightMats(const tLightMats& mats);
-    virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown);
-    virtual cGridMesh* CreateGridMesh(int width, int height, int flags);
+    virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unused);
+    virtual cGridMesh* CreateGridMesh(int width, int height, int memFlags);
     virtual int DeleteGridMesh(cGridMesh* mesh);
-    virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unknown);
+    virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unused);
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
     virtual void DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY, float scaleU,
@@ -136,9 +136,9 @@ public:
     virtual void drawPatches();
     // Descriptive name: passes a patch on to the patch manager.
 
-    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
-    virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
-                                      int index);
+    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool clipped);
+    virtual void AddProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
+                                      float unusedValue, int texture);
 
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices);
     // The number of the bones and their matrices aren't used.
@@ -160,7 +160,7 @@ public:
     virtual void InitCharMatrices(float scale);
     void ComputeNetMatrix();
     // Descriptive name: Sets the VU1 program and its packet in the current draw state.
-    void SetVu1Program(int value, int value2);
+    void SetVu1Program(int shader, int program);
     // Descriptive name: Passes the current draw state and textures to the draw state manager if they have changed.
     void ApplyDrawState(); // sends the draw state manager what changed in the current draw state
     // Descriptive names: how much of the last picture stays on the screen, 0 for none and 1 for a still picture.
@@ -171,7 +171,9 @@ public:
     bool ClipLineSegment(tBxVertex* vertices, t4Vector* points, int* codes);
     int GetBufferBlocks(int width, int height, int psm, int zpsm); // GS memory for the buffers, in blocks
     bool IsZFormatCompatible(int frameFormat, int zFormat);
-    void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag); // queues a packet with the current draw state
+    // Queues a packet with the current draw state. If that
+    // state is new, linked has it drawn right after the last one instead of being sorted on its own.
+    void AddDMAToWorld(unsigned long* start, unsigned long* end, bool linked);
     void EnumerateDisplayModes(); // names each display mode "WxHxBPP (size k)"
     void SetRGBScale(const tRGB& colour);
     tRGB GetRGBScale();
@@ -184,15 +186,15 @@ public:
     // Descriptive name: Deletes the queued objects that are two frames old, or all of them if forced.
     void DeleteQueuedObjects(int force);
     // Sets the display up from one mode's values.
-    bool ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat, unsigned int zFormat,
-                          short resetMode, short interlace, short fieldMode);
+    bool ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat,
+                          unsigned int zFormat, short resetMode, short interlace, short fieldMode);
     int CalcSortZ(const t4Vector& point); // the integer depth sort key of a point
     t4Vector ProjectToScreen(const t4Vector& v);
     t4Vector ProjectToClip(const t4Vector& v);
     int projOutCode(const t4Vector& point); // the clip outcode of a point already in clip space
-    void setModelSort(int value);
-    void setEnvMapTexture(int value);
-    void setEnvMapTexture2(int value);
+    void setModelSort(int sort);
+    void setEnvMapTexture(int textureId);
+    void setEnvMapTexture2(int textureId);
     int GetPSMFormat();
     int GetFrameBufferWidth();
     int getDisplayBufferPage();
@@ -202,11 +204,11 @@ public:
     void OnGSInterrupt();  // counts vertical blanks; after MinFlipWait of them it is time to flip
     void OnDMAInterrupt(); // what KickState says was being sent has been sent
     int RunDmaKickThread();
-    void FlipDisplayBuffers(bool enable1, bool waitVsync);
-    void PageFlip(bool flag);
-    // The render thread's entry; arg is the manager.
-    static int RenderThreadEntry(void* arg);
-    void SetFixAlpha(unsigned char value, int selector);
+    void FlipDisplayBuffers(bool showPicture, bool waitVsync);
+    void PageFlip(bool showPicture);
+    // The render thread's entry.
+    static int RenderThreadEntry(void* graphicsMan);
+    void SetFixAlpha(unsigned char alpha, int context);
 
     int GS_ID();
     int GS_Revision();
@@ -223,7 +225,6 @@ public:
 
     /* 0x14 */ tViewportEntry ViewportStack[4];
     /* 0xE4 */ int mViewportStackIdx;
-    /* 0xE8 */ char UnknownE8[0x8];
     /* 0xF0 */ t4Matrix ViewStack[12];
     /* 0x3F0 */ int mViewStackIdx;
     /* 0x3F4 */ t4Matrix* CurrentView;
@@ -231,12 +232,11 @@ public:
     /* 0x3FC */ tDrawState DrawStateStack[4];
     /* 0x46C */ int mDrawStateDepth;
     /* 0x470 */ tDrawState* mCurrentDrawState;
-    /* 0x474 */ bool mDrawStateDirty;
-    /* 0x478 */ int mDrawStateDirty2;
+    /* 0x474 */ bool mDrawStateDirty; // the current draw state has changed, but not its textures
+    /* 0x478 */ int mTexturesDirty; // Descriptive name: its textures have changed
     /* 0x47C */ cPS2TexMan* mTexMan;
     /* 0x480 */ cPS2DrawStateMan* mDrawStateMan;
     /* 0x484 */ cBezierMan* mBezierMan;
-    /* 0x488 */ char Unknown488[0x8];
     // The view state.
     /* 0x490 */ t4Matrix ViewMatrix;          // a copy of *CurrentView (ComputeNetMatrix)
     /* 0x4D0 */ t4Matrix GuardBandProjMatrix;
@@ -299,8 +299,7 @@ public:
     /* 0x700 */ int SemaId; // signalled from the interrupt handlers
     /* 0x704 */ int FrameSemaId; // a semaphore guarding the frame hand-over
     /* 0x708 */ int ThreadId; // the render thread
-    /* 0x70C */ char Unknown70C[0x4];
-    /* 0x710 */ char ThreadStack[0x1000]; // the render thread's stack
+    /* 0x710 */ char ThreadStack[0x1000] __attribute__((aligned(16))); // the render thread's stack
     /* 0x1710 */ int ZBufferPage; // the page the z buffer starts at
     /* 0x1714 */ int TextureMemory; // the GS memory behind the buffers, in units of 256 bytes
     /* 0x1718 */ int TextureMemorySize;
@@ -313,7 +312,6 @@ public:
     /* 0x17C0 */ t4Vector ScreenMax;
     /* 0x17D0 */ int NetMatrixValid;
     /* 0x17D4 */ tTVDisplayFormat mTVDisplayFormat;
-    /* 0x17E8 */ char Unknown17E8[0x8];
     /* 0x17F0 */ t4Matrix LightMatrix0;
     /* 0x1830 */ t4Matrix LightMatrix1;
     /* 0x1870 */ tGraphicsNode Nodes[64];
@@ -322,7 +320,6 @@ public:
     /* 0x1D88 */ void (*m_lensFxCallback)(void* data);
     /* 0x1D8C */ void* m_lensFxCallbackArg;
     /* 0x1D90 */ int mShinyBoarder;
-    /* 0x1D94 */ char Unknown1D94[0xC];
 };
 
 // Writes strips of lines into a packet.
@@ -339,14 +336,14 @@ public:
     /* 0xC */ int StripLen;               // the open strip's vertex count
 };
 
-// The vertical blank and VIF1 DMA interrupt handlers; arg is the graphics manager.
-int GSInterruptHandler(int cause, void* arg, void* addr);
-int DMAInterruptHandler(int channel, void* arg, void* addr);
+// The vertical blank and VIF1 DMA interrupt handlers.
+int GSInterruptHandler(int cause, void* graphicsMan, void* addr);
+int DMAInterruptHandler(int channel, void* graphicsMan, void* addr);
 
 // The PS2 grid mesh: a grid of quads whose points can be changed every frame.
 class cPS2GridMesh : public cGridMesh {
 public:
-    cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags);
+    cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int memFlags);
     virtual ~cPS2GridMesh();
 
     virtual bool IsOk();

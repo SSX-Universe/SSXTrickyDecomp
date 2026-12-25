@@ -96,14 +96,14 @@ public:
     // Descriptive name: Stores the arrow that shows there is a next entry.
     void setNextArrow(cFE3DThing* value) { NextArrow = value; }
     // Descriptive name: Draws the arrows while the menu has the focus.
-    void renderArrows(int value)
+    void renderArrows(int matrix)
     {
         if (Focused) {
             if (PreviousArrow) {
-                PreviousArrow->render(value);
+                PreviousArrow->render(matrix);
             }
             if (NextArrow) {
-                NextArrow->render(value);
+                NextArrow->render(matrix);
             }
         }
     }

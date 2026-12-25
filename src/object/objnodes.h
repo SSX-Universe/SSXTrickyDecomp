@@ -14,7 +14,7 @@ void renderModels(cCourseData* courseData);
 // Descriptive name: draws the terrain patches.
 void renderPatches(cCourseData* courseData);
 // Descriptive name: lists the groups around the view.
-void listGroupsNear(cCourseData* courseData, const cRenderView* view, int count);
+void listGroupsNear(cCourseData* courseData, const cRenderView* view, int distance);
 // Descriptive name: works out which of the listed groups and their nodes are in view. It doesn't read farZ.
 void clipGroups(cCourseData* courseData, const cRenderView* view, float farZ);
 

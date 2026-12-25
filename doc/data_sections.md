@@ -179,8 +179,8 @@ smaller, and listed here. With the list empty the build is the same as before.
   holds no bytes in the binary, only addresses) and assigns symbols outright (`<unit> =<symbol> <address>`, for
   COMMON symbols: the `__ti` type info objects). Only lines of listed units take effect;
 - `PROVIDE` for every name with a known address: the 3 symbol files, `rodata_labels.txt`,
-  `config/linked_cxx_symbols.txt` (C++ names only compiled code uses: `__pure_virtual`, `__ti` objects of classes
-  whose `__tf` is still asm), and the labels of the unit's asm files and the `D_`/`jtbl_` names in its source.
+  `config/linked_cxx_symbols.txt` (C++ names only compiled code uses, such as `__ti8cMonitor`: the `__ti`
+  objects of classes whose `__tf` is still asm), and the labels of the unit's asm files and the `D_`/`jtbl_` names in its source.
   Compiled code keeps literals, jump tables and static functions local, while asm still linked elsewhere uses those
   names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
 - `INPUT(...)` names the linked objects in the order of their code. Inline copies are weak symbols, and the linker keeps the first

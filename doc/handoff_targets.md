@@ -392,7 +392,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `intersect/worldline` | `func_0025EC30` | 0x2c |
 | `intersect/worldsphere` | `func_00261608` | 0x2c |
 | `libgcc/_main` | `__main` | 0x20 |
-| `libgcc/_pure` | `cxxabi____pure_virtual` | 0x8 |
+| `libgcc/_pure` | `__pure_virtual` | 0x8 |
 | `libgcc/dp-bit` | `__make_dp` | 0x2c |
 | `main/courseresolve_common` | `ResolveDebugPrint__FPCce` | 0x28 |
 | `main/courseresolve_common` | `setHeader__16cAIUnknownRefManP19cAIUnknownRefHeader` | 0x8 |

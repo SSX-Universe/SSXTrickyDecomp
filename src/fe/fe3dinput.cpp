@@ -35,7 +35,7 @@ INCLUDE_ASM("fe/fe3dinput", CheatMatchHelper__FPCiT0);
 #ifdef SKIP_ASM
 int CheatMatchHelper(const int* buttons, const int* code)
 {
-    return memcmp(buttons, code, 12 * sizeof(int)) == 0;
+    return memcmp(buttons, code, NUM_CHEAT_BUTTONS * sizeof(int)) == 0;
 }
 #endif
 
@@ -194,7 +194,7 @@ void readPad(cFE3DInput* record)
         buttons &= ~PAD_LSHIFT;
         buttons &= ~PAD_RSHIFT;
         if (buttons) {
-            if (record->NumCheatButtons == 12) {
+            if (record->NumCheatButtons == NUM_CHEAT_BUTTONS) {
                 record->NumCheatButtons = 0;
             }
             record->CheatButtons[record->NumCheatButtons++] = buttons;
@@ -202,7 +202,7 @@ void readPad(cFE3DInput* record)
         record->Key = 0;
         return;
     }
-    if (record->NumCheatButtons == 12) {
+    if (record->NumCheatButtons == NUM_CHEAT_BUTTONS) {
         int found = 0;
         if (CheatMatchHelper(record->CheatButtons, kUnlockAllCode)) {
             found = 1;

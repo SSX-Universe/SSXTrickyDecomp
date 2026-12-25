@@ -31,7 +31,7 @@ void reftolpc(float* ref, float* lpc);
 void filter(UTALKSTATE_CODA* state, int index, int count);
 void initmut(unsigned char* data, UTALKSTATE_CODA* state);
 void decodemut(UTALKSTATE_CODA* state);
-void lpcsynthesis(int count, const float* lpc, float* history, float* data);
+void lpcsynthesis(int count, const float* lpc, float* history, float* samples);
 } // namespace Snd
 
 #endif

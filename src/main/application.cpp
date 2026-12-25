@@ -104,24 +104,24 @@ float cApplication::getBrightness()
 
 INCLUDE_ASM("main/application", setBrightness__12cApplicationf);
 #ifdef SKIP_ASM
-void cApplication::setBrightness(float value)
+void cApplication::setBrightness(float brightness)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GraphicsMan);
     tRGB scale = graphics->GetRGBScale();
     float low = 0.0f;
-    float brightness = value + 0.5f; // the option goes from 0 to 1, the filter from 0 to 2
+    float filterBrightness = brightness + 0.5f; // the option goes from 0 to 1, so this from 0.5 to 1.5
     float high = 2.0f;
-    if (brightness < low) {
-        brightness = low;
-    } else if (high < brightness) {
-        brightness = high;
+    if (filterBrightness < low) {
+        filterBrightness = low;
+    } else if (high < filterBrightness) {
+        filterBrightness = high;
     }
-    graphics->FilterBrightness = brightness;
+    graphics->FilterBrightness = filterBrightness;
     graphics->SetRGBScale(tRGB(scale));
     cGameData* gameData = &gGameData;
     tGameOptions* options = &gameData->Options;
-    if (value != options->Settings.Brightness) {
-        options->Settings.Brightness = value;
+    if (brightness != options->Settings.Brightness) {
+        options->Settings.Brightness = brightness;
         gameData->HasUnsavedChanges = 1;
     }
 }
@@ -176,6 +176,7 @@ cGameModule* cApplication::CreateModule()
             NextModule = kModule_Game;
             return new ("FrontEnd", MEMF_ZERO) cFE3D(0);
         }
+        // No video and no front end: straight on to the next race.
         gGameData.Roster.Course = gGameData.NextCourse;
         gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.NextMode);
         gGameData.Roster.Count = gGameData.NextCount;

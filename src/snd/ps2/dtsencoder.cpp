@@ -180,8 +180,8 @@ void DTSENC_encodelfe(char* input, signed char* scaleindex, signed char* codes)
     float min;
     float scale;
     int i;
-    int n;
-    int idx;
+    int estimate;
+    int index;
 
     max = 0.0f;
     min = 0.0f;
@@ -198,16 +198,16 @@ void DTSENC_encodelfe(char* input, signed char* scaleindex, signed char* codes)
         max = min;
     }
     if (max < 4.0f) {
-        idx = snddtslfescale[(int)max];
+        index = snddtslfescale[(int)max];
     } else {
-        n = (int)((float)*reinterpret_cast<int*>(&max) * 6.524646209982166e-07f) - 696;
-        idx = n + 1;
-        if (max < (float)snddtsscalefactors[n]) {
-            idx = n;
+        estimate = (int)((float)*reinterpret_cast<int*>(&max) * 6.524646209982166e-07f) - 696;
+        index = estimate + 1;
+        if (max < (float)snddtsscalefactors[estimate]) {
+            index = estimate;
         }
     }
-    *scaleindex = idx;
-    scale = 1.0f / (float)snddtsscalefactors[idx] * 28.571428298950195f; // the format's step is 0.035
+    *scaleindex = index;
+    scale = 1.0f / (float)snddtsscalefactors[index] * 28.571428298950195f; // the format's step is 0.035
     for (i = 0; i < 8; i++) {
         codes[i] = (int)(buf[i] * scale);
     }
@@ -290,36 +290,36 @@ INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize40);
 // swapped, so out[1] comes before out[0].
 void DTSENC_quantize40(int ch)
 {
-    tChannel* blk;
-    unsigned char *sf;
+    tChannel* block;
+    unsigned char *scale;
     unsigned char *out;
     unsigned short *quantized;
     unsigned char *codeBytes;
     float x;
     int i;
-    int n;
-    int idx;
+    int estimate;
+    int index;
 
-    blk = snddtsbitpos->chan[ch];
+    block = snddtsbitpos->chan[ch];
     DTSENC_bandpeaks(snddtsstate, snddtsstate->pinput);
-    sf = blk->scaleindex;
+    scale = block->scaleindex;
     for (i = 0; i < 24; i++) {
         x = snddtsstate->pinput[i] * snddtsbitpos->peakscale[i];
         if (x < 4.0f) {
-            idx = snddtslfescale[(int)x];
+            index = snddtslfescale[(int)x];
         } else {
-            n = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
-            idx = n + 1;
-            if (x < (float)snddtsscalefactors[n]) {
-                idx = n;
+            estimate = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
+            index = estimate + 1;
+            if (x < (float)snddtsscalefactors[estimate]) {
+                index = estimate;
             }
         }
-        blk->scaleindex[i] = idx;
+        block->scaleindex[i] = index;
     }
     out = snddtsbitpos->frame + (ch * CHANBYTES_4_0 + 234);
     quantized = snddtsstate->codes;
     for (i = 0; i < 14; i++) {
-        DTSENC_quantize10bit(snddtsstate->samples[i], quantized, 1.0f / (float)snddtsscalefactors[sf[i]]);
+        DTSENC_quantize10bit(snddtsstate->samples[i], quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = quantized[0] >> 2;
         out[0] = (quantized[0] << 6) | (quantized[1] >> 4);
         out[3] = (quantized[1] << 4) | (quantized[2] >> 6);
@@ -344,7 +344,7 @@ void DTSENC_quantize40(int ch)
     }
     for (; i < 24; i++) {
         DTSENC_quantize8bit(snddtsstate->samples[i], reinterpret_cast<unsigned char*>(quantized),
-                            1.0f / (float)snddtsscalefactors[sf[i]]);
+                            1.0f / (float)snddtsscalefactors[scale[i]]);
         codeBytes = reinterpret_cast<unsigned char*>(quantized);
         out[1] = codeBytes[0];
         out[0] = codeBytes[1];
@@ -369,59 +369,60 @@ void DTSENC_quantize40(int ch)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales40);
 #ifdef SKIP_ASM
-// Packs every channel's 24 scale factor indices of 7 bits into the frame, two channels (42 bytes) at a time.
+// Packs every channel's 24 scale factor indices of 7 bits into the frame, two channels (42 bytes) at a time. The frame is
+// made of halfwords, so the two bytes of each pair change places.
 void DTSENC_packscales40(void)
 {
     unsigned char* out;
-    unsigned char* s;
+    unsigned char* sf;
     int i;
 
     out = snddtsbitpos->frame + 141;
     for (i = 0; i < snddtsbitpos->numchan; i += 2) {
-        s = snddtsbitpos->chan[i]->scaleindex;
-        out[-1] = (s[0] * 2) | (s[1] >> 6);
-        out[2] = (s[1] * 4) | (s[2] >> 5);
-        out[1] = (s[2] * 8) | (s[3] >> 4);
-        out[4] = (s[3] * 16) | (s[4] >> 3);
-        out[3] = (s[4] << 5) | (s[5] >> 2);
-        out[6] = (s[5] << 6) | (s[6] >> 1);
-        out[5] = s[7] | (s[6] << 7);
-        out[8] = (s[8] * 2) | (s[9] >> 6);
-        out[7] = (s[9] * 4) | (s[10] >> 5);
-        out[10] = (s[10] * 8) | (s[11] >> 4);
-        out[9] = (s[11] * 16) | (s[12] >> 3);
-        out[12] = (s[12] << 5) | (s[13] >> 2);
-        out[11] = (s[13] << 6) | (s[14] >> 1);
-        out[14] = s[15] | (s[14] << 7);
-        out[13] = (s[16] * 2) | (s[17] >> 6);
-        out[16] = (s[17] * 4) | (s[18] >> 5);
-        out[15] = (s[18] * 8) | (s[19] >> 4);
-        out[18] = (s[19] * 16) | (s[20] >> 3);
-        out[17] = (s[20] << 5) | (s[21] >> 2);
-        out[20] = (s[21] << 6) | (s[22] >> 1);
-        out[19] = s[23] | (s[22] << 7);
-        s = snddtsbitpos->chan[i + 1]->scaleindex;
-        out[22] = (s[0] * 2) | (s[1] >> 6);
-        out[21] = (s[1] * 4) | (s[2] >> 5);
-        out[24] = (s[2] * 8) | (s[3] >> 4);
-        out[23] = (s[3] * 16) | (s[4] >> 3);
-        out[26] = (s[4] << 5) | (s[5] >> 2);
-        out[25] = (s[5] << 6) | (s[6] >> 1);
-        out[28] = s[7] | (s[6] << 7);
-        out[27] = (s[8] * 2) | (s[9] >> 6);
-        out[30] = (s[9] * 4) | (s[10] >> 5);
-        out[29] = (s[10] * 8) | (s[11] >> 4);
-        out[32] = (s[11] * 16) | (s[12] >> 3);
-        out[31] = (s[12] << 5) | (s[13] >> 2);
-        out[34] = (s[13] << 6) | (s[14] >> 1);
-        out[33] = s[15] | (s[14] << 7);
-        out[36] = (s[16] * 2) | (s[17] >> 6);
-        out[35] = (s[17] * 4) | (s[18] >> 5);
-        out[38] = (s[18] * 8) | (s[19] >> 4);
-        out[37] = (s[19] * 16) | (s[20] >> 3);
-        out[40] = (s[20] << 5) | (s[21] >> 2);
-        out[39] = (s[21] << 6) | (s[22] >> 1);
-        out[42] = s[23] | (s[22] << 7);
+        sf = snddtsbitpos->chan[i]->scaleindex;
+        out[-1] = (sf[0] << 1) | (sf[1] >> 6);
+        out[2] = (sf[1] << 2) | (sf[2] >> 5);
+        out[1] = (sf[2] << 3) | (sf[3] >> 4);
+        out[4] = (sf[3] << 4) | (sf[4] >> 3);
+        out[3] = (sf[4] << 5) | (sf[5] >> 2);
+        out[6] = (sf[5] << 6) | (sf[6] >> 1);
+        out[5] = (sf[6] << 7) | sf[7];
+        out[8] = (sf[8] << 1) | (sf[9] >> 6);
+        out[7] = (sf[9] << 2) | (sf[10] >> 5);
+        out[10] = (sf[10] << 3) | (sf[11] >> 4);
+        out[9] = (sf[11] << 4) | (sf[12] >> 3);
+        out[12] = (sf[12] << 5) | (sf[13] >> 2);
+        out[11] = (sf[13] << 6) | (sf[14] >> 1);
+        out[14] = (sf[14] << 7) | sf[15];
+        out[13] = (sf[16] << 1) | (sf[17] >> 6);
+        out[16] = (sf[17] << 2) | (sf[18] >> 5);
+        out[15] = (sf[18] << 3) | (sf[19] >> 4);
+        out[18] = (sf[19] << 4) | (sf[20] >> 3);
+        out[17] = (sf[20] << 5) | (sf[21] >> 2);
+        out[20] = (sf[21] << 6) | (sf[22] >> 1);
+        out[19] = (sf[22] << 7) | sf[23];
+        sf = snddtsbitpos->chan[i + 1]->scaleindex;
+        out[22] = (sf[0] << 1) | (sf[1] >> 6);
+        out[21] = (sf[1] << 2) | (sf[2] >> 5);
+        out[24] = (sf[2] << 3) | (sf[3] >> 4);
+        out[23] = (sf[3] << 4) | (sf[4] >> 3);
+        out[26] = (sf[4] << 5) | (sf[5] >> 2);
+        out[25] = (sf[5] << 6) | (sf[6] >> 1);
+        out[28] = (sf[6] << 7) | sf[7];
+        out[27] = (sf[8] << 1) | (sf[9] >> 6);
+        out[30] = (sf[9] << 2) | (sf[10] >> 5);
+        out[29] = (sf[10] << 3) | (sf[11] >> 4);
+        out[32] = (sf[11] << 4) | (sf[12] >> 3);
+        out[31] = (sf[12] << 5) | (sf[13] >> 2);
+        out[34] = (sf[13] << 6) | (sf[14] >> 1);
+        out[33] = (sf[14] << 7) | sf[15];
+        out[36] = (sf[16] << 1) | (sf[17] >> 6);
+        out[35] = (sf[17] << 2) | (sf[18] >> 5);
+        out[38] = (sf[18] << 3) | (sf[19] >> 4);
+        out[37] = (sf[19] << 4) | (sf[20] >> 3);
+        out[40] = (sf[20] << 5) | (sf[21] >> 2);
+        out[39] = (sf[21] << 6) | (sf[22] >> 1);
+        out[42] = (sf[22] << 7) | sf[23];
         out += 42;
     }
 }
@@ -440,7 +441,7 @@ void DTSENC_quantize51(int ch)
     unsigned char* bytes;
     float x;
     int i;
-    int n;
+    int estimate;
     int index;
 
     block = snddtsbitpos->chan[ch];
@@ -452,10 +453,10 @@ void DTSENC_quantize51(int ch)
             index = snddtslfescale[(int)x];
         } else {
             // log2 from the float's bits, then a check against the table entry
-            n = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
-            index = n + 1;
-            if (x < (float)snddtsscalefactors[n]) {
-                index = n;
+            estimate = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
+            index = estimate + 1;
+            if (x < (float)snddtsscalefactors[estimate]) {
+                index = estimate;
             }
         }
         block->scaleindex[i] = index;
@@ -549,7 +550,7 @@ void DTSENC_quantize51(int ch)
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales51);
 #ifdef SKIP_ASM
 // Packs every channel's scale factor indices and then the subwoofer into the frame. A channel takes 21 bytes, so every
-// other one starts in the second byte of a word.
+// other one starts in the second byte of a halfword.
 void DTSENC_packscales51(char** inputs)
 {
     signed char values[8];
@@ -656,6 +657,7 @@ int DTSENC_getbuffersize(int mode, int quality, int* statesize, int* worksize)
     }
     // Each block may need up to 16 bytes more to be aligned.
     *statesize = (history * 4 + sizeof(tChannel) + 32) * numchan + sizeof(tDtsState) + 16;
+    // Floats for a channel's history and for its 512 samples behind theirs, then 0xC00 bytes for tDtsWork and the tables.
     *worksize = (history + (history + 512)) * 4 + 0xC00;
     return 0;
 }
@@ -800,13 +802,13 @@ int DTSENC_encodeframe(char** data, int output, char* buf)
         }
         DTSENC_filterblock(data[i], reinterpret_cast<char*>(snddtsstate),
                            reinterpret_cast<char*>(snddtsbitpos->chan[i]->history));
-        if (snddtsbitpos->mode == 1) {
+        if (snddtsbitpos->mode == DTS_4_0) {
             DTSENC_quantize40(i);
         } else {
             DTSENC_quantize51(i);
         }
     }
-    if (snddtsbitpos->mode == 1) {
+    if (snddtsbitpos->mode == DTS_4_0) {
         DTSENC_packscales40();
     } else {
         DTSENC_packscales51(data);
@@ -1670,7 +1672,7 @@ void DTSENC_transform6(char* src, void* table)
     vu0ButterflyHead();
     vu0ScaleY2Z1();
     vu0StoreHeadInPlace(src);
-    i = 3;
+    i = 3; // set and counted down between the vector steps, as in the original
     vu0StoreV2At10(src);
     src += 0x80;
     do {

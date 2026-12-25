@@ -342,12 +342,12 @@ void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
     }
     if (count) {
         unsigned long* start = graphics->VifPtr;
-        float st0[2];
-        float st1[2];
-        st0[0] = 0.0f;
-        st0[1] = 0.0f;
-        st1[0] = 1.0f;
-        st1[1] = 1.0f;
+        float topLeftST[2];
+        float bottomRightST[2];
+        topLeftST[0] = 0.0f;
+        topLeftST[1] = 0.0f;
+        bottomRightST[0] = 1.0f;
+        bottomRightST[1] = 1.0f;
         int odd;
         int qwc;
         if (count % 2 == 0) {
@@ -369,14 +369,14 @@ void cPS2FogVolume::render(const t4Matrix& transform, int clip, float alpha)
         start[9] = 0x52512; // ST, RGBAQ, XYZ2, ST, XYZ2
         unsigned long* packet = start + 10;
         for (int i = 0; i < count; i++) {
-            packet[0] = SCE_GS_SET_ST(floatBits(st0[0]), floatBits(st0[1]));
+            packet[0] = SCE_GS_SET_ST(floatBits(topLeftST[0]), floatBits(topLeftST[1]));
             packet[1] = SCE_GS_SET_RGBAQ(static_cast<int>(gFogParticles[i].Colour.R), static_cast<int>(gFogParticles[i].Colour.G),
                                          static_cast<int>(gFogParticles[i].Colour.B), static_cast<int>(gFogParticles[i].Colour.A),
                                          floatBits(1.0f));
             packet[2] = SCE_GS_SET_XYZ(static_cast<int>(gFogParticles[i].TopLeft.x()),
                                        static_cast<int>(gFogParticles[i].TopLeft.y()),
                                        static_cast<int>(gFogParticles[i].TopLeft.z() * gFogParticles[i].TopLeft.w()));
-            packet[3] = SCE_GS_SET_ST(floatBits(st1[0]), floatBits(st1[1]));
+            packet[3] = SCE_GS_SET_ST(floatBits(bottomRightST[0]), floatBits(bottomRightST[1]));
             packet[4] = SCE_GS_SET_XYZ(static_cast<int>(gFogParticles[i].BottomRight.x()),
                                        static_cast<int>(gFogParticles[i].BottomRight.y()),
                                        static_cast<int>(gFogParticles[i].BottomRight.z() * gFogParticles[i].BottomRight.w()));

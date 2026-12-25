@@ -27,9 +27,9 @@ int sync_priority = 100; // the priority the synchronous calls queue their opera
 #define BIGHEADERREAD 0xA90 // how much of a big file loadbigheaderatom reads first; descriptive name
 #define SAVEBLOCKSIZE 0x1000 // descriptive name
 
-int loadfileatom(int priority, void* data);
-int loadfilesizeatom(int priority, void* data);
-int loadfileatatom(int priority, void* data);
+int loadfileatom(int priority, void* request);
+int loadfilesizeatom(int priority, void* request);
+int loadfileatatom(int priority, void* request);
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
@@ -43,9 +43,9 @@ int FILE_exists(const char* name)
 INCLUDE_ASM("realcore/file/cmn/hlsfile", filesizeatom);
 #ifdef SKIP_ASM
 // FILE_size's atom: the size of the request's file, 0 when it doesn't open.
-int filesizeatom(int priority, void* data)
+int filesizeatom(int priority, void* request)
 {
-    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(request);
     int handle;
     int size;
     int pri;
@@ -85,9 +85,9 @@ int FILE_sizez(const char* name)
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatom__FiPv);
 #ifdef SKIP_ASM
 // Loads a whole file into a buffer from the allocator.
-int loadfileatom(int priority, void* data)
+int loadfileatom(int priority, void* request)
 {
-    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(request);
     int handle;
     int size;
     void* buffer;
@@ -136,9 +136,9 @@ void* FILE_loadz(const char* name, int memFlags)
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfilesizeatom__FiPv);
 #ifdef SKIP_ASM
 // loadfileatom, also storing the file's size in the request's parm.
-int loadfilesizeatom(int priority, void* data)
+int loadfilesizeatom(int priority, void* request)
 {
-    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(request);
     int handle;
     int size;
     void* buffer;
@@ -199,9 +199,9 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatatom__FiPv);
 #ifdef SKIP_ASM
 // Reads a file into the request's location, at most parm bytes (no limit when parm isn't positive); returns the
 // number of bytes read.
-int loadfileatatom(int priority, void* data)
+int loadfileatatom(int priority, void* request)
 {
-    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(request);
     int handle;
     int size = req->parm;
 
@@ -247,9 +247,9 @@ int FILE_loadatz(const char* name, void* address, int maxsize)
 INCLUDE_ASM("realcore/file/cmn/hlsfile", scatterloadatom);
 #ifdef SKIP_ASM
 // Loads each file of a list request; returns 0 when any of them fails.
-int scatterloadatom(int priority, void* data)
+int scatterloadatom(int priority, void* request)
 {
-    FILELISTREQUEST* req = static_cast<FILELISTREQUEST*>(data);
+    FILELISTREQUEST* req = static_cast<FILELISTREQUEST*>(request);
     int ok = 1;
 
     for (int i = 0; i < req->count; i++) {
@@ -300,9 +300,9 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", loadbigheaderatom);
 #ifdef SKIP_ASM
 // FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading
 // BIGHEADERREAD bytes first and the rest when the header is larger.
-int loadbigheaderatom(int priority, void* data)
+int loadbigheaderatom(int priority, void* request)
 {
-    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(request);
     int handle;
     char* header;
     unsigned int size;

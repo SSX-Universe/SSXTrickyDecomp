@@ -26,6 +26,18 @@ struct tMaterialRecord;
 // Descriptive names: tResolveFile::Format, after the texts that ResolveDataHeader prints for each.
 enum tResolveFormat { kResolveFormat_Generic = 0, kResolveFormat_PS2 = 1, kResolveFormat_XBox = 2, kResolveFormat_NGC = 3 };
 
+// Descriptive names: what the functions that resolve a whole file return.
+enum {
+    kResolve_Ok = 0,
+    kResolve_Failed = 1,
+    kResolve_NoGroups = 3,
+    kResolve_NoFile = 4,
+    kResolve_TooManyModels = 6
+};
+
+// Descriptive names: the most models a course may have, and the room for its material blocks and texture flips.
+enum { kMaxModels = 4000, kMaxMaterialBlocks = 4000, kMaxTextureFlips = 1000 };
+
 // Descriptive name: an offset from base as a pointer. The members of the course's file hold offsets until they are
 // resolved.
 template <class T>

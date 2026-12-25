@@ -140,7 +140,7 @@ public:
     // Descriptive name: the brightness of the screen, from 0 to 1.
     float getBrightness();
     // Descriptive name: sets the brightness and marks the options as changed.
-    void setBrightness(float value);
+    void setBrightness(float brightness);
     void InitLocale();
 
     // Descriptive name: the name of a model by its index.
@@ -148,13 +148,13 @@ public:
     // Descriptive name: how many models the list has.
     int getNumModels() { return ModelNames.NumEntries; }
     // Descriptive name: the index of the model with an id.
-    int findModel(int value) { return ModelNames.findId(value); }
+    int findModel(int id) { return ModelNames.findId(id); }
     // Descriptive name: the id of a model by its index.
     int getModelId(int index) { return ModelNames.getId(index); }
     // Descriptive name: sets the front end.
-    void setFE3D(cFE3D* value) { FE3D = value; }
+    void setFE3D(cFE3D* frontEnd) { FE3D = frontEnd; }
     // Descriptive name: sets the race game.
-    void setGame(cGame* value) { Game = value; }
+    void setGame(cGame* game) { Game = game; }
     // Descriptive name: the race game, 0 if it isn't running.
     cGame* getGame() { return Game; }
     // Descriptive name: the front end, 0 if it isn't running.

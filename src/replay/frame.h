@@ -21,6 +21,7 @@ enum tReplaySaveMark {
 };
 
 enum { kNoTick = 0xFFFFFFFF }; // descriptive name
+enum { kMaxHeldHighlights = 4 }; // descriptive name: how many highlights a recorder has room for
 
 // One recorded replay frame, a node of the replay's doubly linked list (SSX 3's cReplayFrame, which is a
 // cReplayFramePtr with its list links after the block; Tricky's cBxReplayFrame has no vtable, so they start
@@ -34,7 +35,7 @@ public:
     }
     ~cReplayFrame() {}
     // Reads a saved frame, its header, then its block, and moves the pointer past it (SSX 3's name).
-    bool loadFrame(char** d);
+    bool loadFrame(char** data);
     // Empties the frame's block and fields (SSX 3's name).
     void clearFrame();
     unsigned int getFrameStartTick() const { return FrameStartTick; } // SSX 3's name
@@ -60,7 +61,7 @@ struct tReplayFrameSave {
 struct tHighlightRecorderSave {
     /* 0x00 */ int Marker; // kSaveMark_Recorder
     /* 0x04 */ int Count;
-    /* 0x08 */ unsigned int Ticks[4]; // where each highlight starts
+    /* 0x08 */ unsigned int Ticks[kMaxHeldHighlights]; // where each highlight starts
 };
 
 // Descriptive name: what a highlight is saved as. Size 0x20.
@@ -150,7 +151,7 @@ public:
     // Descriptive names.
     /* 0x00 */ int Player; // whose highlights it marks
     /* 0x04 */ cHighlight* Current; // the highlight that has begun, 0 for none
-    /* 0x08 */ cHighlight* Highlights[4]; // the ones that are held, 0 for none
+    /* 0x08 */ cHighlight* Highlights[kMaxHeldHighlights]; // the ones that are held, 0 for none
     /* 0x18 */ cReplayFrame* HeldFrame; // the frame that Current starts at
 };
 

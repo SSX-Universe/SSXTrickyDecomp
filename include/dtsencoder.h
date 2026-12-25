@@ -78,8 +78,8 @@ void DTSENC_dmatospr(void* source, void* dest, int count, int flags);   // DMA t
 void DTSENC_dmafromspr(void* source, void* dest, int count, int flags); // DMA from the scratchpad
 void DTSENC_putbits(int value, int n);
 void DTSENC_writeheader(void);
-void DTSENC_encodelfe(char* lfeInput, signed char* out, signed char* out8);
-void DTSENC_filterblock(char* source, char* output, char* line);
+void DTSENC_encodelfe(char* input, signed char* scaleindex, signed char* codes);
+void DTSENC_filterblock(char* source, char* output, char* history);
 void DTSENC_quantize40(int ch);
 void DTSENC_packscales40(void);
 void DTSENC_quantize51(int ch);

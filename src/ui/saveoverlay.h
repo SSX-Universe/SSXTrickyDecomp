@@ -40,7 +40,7 @@ public:
     }
     // Descriptive name: draws a question in a box with its two answers.
     virtual void drawQuestion(const unsigned short* title, const unsigned short* yes, const unsigned short* no,
-                              int flag);
+                              int crossIsYes);
     // Descriptive name: Draws the text in a box.
     virtual void drawMessage(const unsigned short* text);
     // Descriptive name: Draws the save screen.

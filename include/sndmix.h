@@ -379,7 +379,7 @@ int SFILTER_takeframes(int have, short* pbuf, int want, short** ppdst); // descr
 void SNDI_decodexa(XADECODE* pxa); // descriptive name
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void SFILTER_clipinit(CLIPSTATE* state);
-void SFILTER_clipsetlevel(CLIPSTATE* state, int value);
+void SFILTER_clipsetlevel(CLIPSTATE* state, int level);
 void MIXI_convertfloatto16(int frames, float* psrc, short* pdst); // descriptive name: floats to 16-bit samples
 void MIXI_convertmixto16(int frames, int* psrc, short* pdst); // descriptive name: mix buffer to 16-bit samples
 void SNDI_lpfRC(LPFRC* plpf, int frames, short* pdata); // descriptive name

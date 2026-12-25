@@ -39,17 +39,17 @@ void renderModels(cCourseData* courseData)
         }
         for (int j = 0; j < courseData->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Nodes[j];
-            int count;
+            int numModels;
             if (gGameData.getRoster()->Mode == kGameModePracticeShowoff ||
                 gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
-                count = inode->NumModelsAndGemsInside;
+                numModels = inode->NumModelsAndGemsInside;
             } else {
-                count = inode->NumModelsInside;
+                numModels = inode->NumModelsInside;
             }
-            if (count && (group->NodesInView >> j & 1)) {
+            if (numModels && (group->NodesInView >> j & 1)) {
                 tInstanceRecord** instances = inode->Models;
                 int clip = !(group->NodesWhollyInView >> j & 1);
-                for (int k = 0; k < count; k++) {
+                for (int k = 0; k < numModels; k++) {
                     tInstanceRecord* inst = instances[k];
                     tModelRecord* model = inst->m_Model;
                     if ((inst->m_iFlags & (INST_VISIBLE | INST_DRAWN_BY_COURSE)) == (INST_VISIBLE | INST_DRAWN_BY_COURSE)) {
@@ -124,15 +124,15 @@ void addHalos(cCourseData* courseData, cLensFXObjNode* node)
 // Descriptive name: keeps a level of detail between two others.
 static inline float clampLevel(float level, float low, float high)
 {
-    float result;
+    float clamped;
     if (level < low) {
-        result = low;
+        clamped = low;
     } else if (level > high) {
-        result = high;
+        clamped = high;
     } else {
-        result = level;
+        clamped = level;
     }
-    return result;
+    return clamped;
 }
 
 // Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. Written in place it

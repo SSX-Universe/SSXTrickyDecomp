@@ -48,14 +48,14 @@ enum GMDisplayFormat {
     GM_ANIMORPHIC = 2,
 };
 
-// The format of a texture's pixels (SSX 3's names). SSX 3 has more of them, and there INDEX8 is 9.
+// The format of a texture's pixels.
 enum eGMTexelFormat {
     GM_TEXEL_ARGB8888 = 0,
     GM_TEXEL_ARGB1555 = 2,
     GM_TEXEL_INDEX8 = 4, // 8 bit with a palette
 };
 
-// The format of a palette's colours (SSX 3's names).
+// The format of a palette's colours.
 enum eGMClutFormat {
     GM_CLUT_NONE = 0,
     GM_CLUT_ARGB8888 = 1,
@@ -80,7 +80,7 @@ enum eGMSecondTexture {
     GM_SECOND_ADD_FIXED = 5,
 };
 
-// What ClipBoxToView and the like say of a box (SSX 3's names, which has them in visualfx/lensfx.h).
+// What ClipBoxToView and the like say of a box.
 enum GMClipCodes {
     GM_CLIPCODE_INSIDE = 0,
     GM_CLIPCODE_OUTSIDE = 1,
@@ -240,8 +240,8 @@ struct tWindowRect {
 
 // The two lighting matrices SetLightMats takes.
 struct tLightMats {
-    /* 0x00 */ t4Matrix Matrix0;
-    /* 0x40 */ t4Matrix Matrix1;
+    /* 0x00 */ t4Matrix Matrix0; // the directions of three lights, a column each
+    /* 0x40 */ t4Matrix Matrix1; // their colours and the ambient one, a row each
 };
 
 // A viewport's projection (our names).
@@ -261,10 +261,10 @@ struct tViewportEntry {
     /* 0x18 */ float FarZ;
     /* 0x1C */ float FOV;
     /* 0x20 */ float ZBias; // added to the depth, to draw something in front of what it lies on
-    /* 0x24 */ float Left; // the orthographic bounds
+    /* 0x24 */ float Left; // what an orthographic view shows
     /* 0x28 */ float Top;
-    /* 0x2C */ float Right;
-    /* 0x30 */ float Bottom;
+    /* 0x2C */ float Right; // really the width
+    /* 0x30 */ float Bottom; // and the height
 };
 
 // The state of a packet buffer (our names).
@@ -301,7 +301,7 @@ public:
     virtual void SetViewportWindow(float x, float y, float w, float h) = 0;
     virtual void SetViewportWindow(const tViewportWindow& window) = 0;
     virtual void SetViewportPerspective(float fov, float nearZ, float farZ) = 0;
-    virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ) = 0;
+    virtual void SetViewportOrthographic(float left, float top, float width, float height, float nearZ, float farZ) = 0;
     virtual void SetViewportZBias(float bias, const t4Vector& pos) = 0;
     virtual tViewportWindow GetViewportWindow() = 0;
     virtual float GetViewportFOV() = 0;
@@ -318,7 +318,7 @@ public:
     virtual void SetTVDisplayFormat(GMDisplayFormat format) = 0;
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format) = 0;
     virtual const tTVDisplayFormat& GetTVDisplayFormat() = 0;
-    virtual void InitTextures(int value) = 0;
+    virtual void InitTextures(int memFlags) = 0;
     virtual void UploadTextures() = 0;
     virtual void PurgeTextures() = 0;
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType) = 0;
@@ -337,22 +337,22 @@ public:
     virtual void PopDrawState() = 0;
     virtual void SetDefaultDrawState() = 0;
     virtual void SetDrawState(const tDrawStateSettings& settings) = 0;
-    virtual void SetDepthMask(int value) = 0;
-    virtual void SetPixelTest(int value, int value2, float f) = 0;
-    virtual void SetDrawLayer(int value) = 0;
+    virtual void SetDepthMask(int mask) = 0;
+    virtual void SetPixelTest(int depthTest, int alphaTest, float alphaReference) = 0;
+    virtual void SetDrawLayer(int layer) = 0;
     virtual int GetDrawLayer() = 0;
-    virtual void SetBlendMode(int value) = 0;
-    virtual void SetAlphaSort(int value, int value2) = 0;
+    virtual void SetBlendMode(int mode) = 0;
+    virtual void SetAlphaSort(int sort, int key) = 0;
     virtual void SetTexture(int textureId, unsigned int context) = 0;
-    virtual void SetTextureClamp(int value, int selector) = 0;
-    virtual void SetSecondTextureMode(int mode, int selector) = 0;
+    virtual void SetTextureClamp(int clamp, int context) = 0;
+    virtual void SetSecondTextureMode(int mode, int context) = 0;
     virtual unsigned char GetBlendMode() = 0;
     virtual unsigned char GetAlphaSort() = 0;
     virtual void SetLightMats(const tLightMats& mats) = 0;
-    virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown) = 0;
+    virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unused) = 0;
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0;
     virtual int DeleteGridMesh(cGridMesh* mesh) = 0;
-    virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unknown) = 0;
+    virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unused) = 0;
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                             const t2Vector& uv1, const tARGB& colour) = 0;
     virtual void DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY, float
@@ -376,10 +376,10 @@ public:
     virtual void SetShinyBoarder(bool) {}
     virtual void clearPatches() = 0;
     virtual void drawPatches() = 0;
-    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool
-                               flag) = 0;
-    virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
-                               int index) = 0;
+    virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache,
+                          bool clipped) = 0;
+    virtual void AddProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
+                                      float unusedValue, int texture) = 0;
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
     virtual void SetMorphWeights(cBoarderModelPart* part, float* weights) {} // descriptive name
     virtual void SetShadowCharMatrices(int numBones, int bones, const unsigned long* projection,

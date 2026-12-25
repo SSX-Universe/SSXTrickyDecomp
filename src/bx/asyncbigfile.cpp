@@ -24,7 +24,7 @@ struct tBigFileRequest {
     /* 0x04 */ void (*Callback)(int, void*);
     /* 0x08 */ int CallbackData;
     /* 0x0C */ int Status;
-    /* 0x10 */ int Flags;
+    /* 0x10 */ int MemFlags;
     /* 0x14 */ int Size;
     /* 0x18 */ int Handle;
     /* 0x1C */ char* Data;
@@ -81,15 +81,15 @@ void cBigFile::reset()
 
 INCLUDE_ASM("bx/asyncbigfile", open__8cBigFilePCci);
 #ifdef SKIP_ASM
-// Mounts the archive if it exists, with the file library's memory flags set for the call.
-bool cBigFile::open(const char* path, int flags)
+// Mounts the archive if it exists, with the file library's memory memFlags set for the call.
+bool cBigFile::open(const char* path, int memFlags)
 {
     libc__strcpy_newlib_(Name, path);
     int oldFlags = mb_default;
-    mb_default = flags;
+    mb_default = memFlags;
     Mounted = FILESYS_existssync(Name, 100) != 0;
     if (Mounted) {
-        Mounted = FILESYS_addbigsync(Name, flags, 100, &Handle) != 0;
+        Mounted = FILESYS_addbigsync(Name, memFlags, 100, &Handle) != 0;
     }
     mb_default = oldFlags;
     return Mounted;
@@ -163,11 +163,11 @@ void onArchiveClosed(int operation, int status, cAsyncBigFile* file)
 }
 #endif
 
-void cAsyncBigFile::open(const char* path, int flags)
+void cAsyncBigFile::open(const char* path, int memFlags)
 {
 }
 
-void cAsyncBigFile::openAsync(const char* path, int flags)
+void cAsyncBigFile::openAsync(const char* path, int memFlags)
 {
 }
 
@@ -220,9 +220,9 @@ void finishBigFileRequest(int handle, void* data, int size)
 
 INCLUDE_ASM("bx/asyncbigfile", startLoad__13cAsyncBigFilePCci);
 #ifdef SKIP_ASM
-int cAsyncBigFile::startLoad(const char* path, int flags)
+int cAsyncBigFile::startLoad(const char* path, int memFlags)
 {
-    int handle = ASYNCFILE_load(path, flags);
+    int handle = ASYNCFILE_load(path, memFlags);
     ASYNCFILE_setcallback(handle, onFileLoaded);
     return handle;
 }
@@ -251,7 +251,7 @@ void cAsyncBigFile::startPendingLoads()
         if (gBigFileRequests[i].Status == kBigFile_Waiting && gBigFileRequests[i].Owner == this) {
             gBigFileRequests[i].Handle = 0;
             gBigFileRequests[i].Status = kBigFile_Loading;
-            gBigFileRequests[i].Handle = startLoad(gBigFileRequests[i].Path, gBigFileRequests[i].Flags);
+            gBigFileRequests[i].Handle = startLoad(gBigFileRequests[i].Path, gBigFileRequests[i].MemFlags);
             if (gBigFileRequests[i].Status == kBigFile_Loaded) {
                 return;
             }
@@ -294,7 +294,7 @@ int cAsyncBigFile::getNumPending()
 INCLUDE_ASM("bx/asyncbigfile", requestFile__13cAsyncBigFilePCciii);
 #ifdef SKIP_ASM
 // Queues a file, or adds a reference to the request already holding it. Returns the request's index.
-int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int callbackData)
+int cAsyncBigFile::requestFile(const char* path, int memFlags, int callback, int callbackData)
 {
     char name[0x80];
     getArchivePath(name, path);
@@ -311,7 +311,7 @@ int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int ca
             gBigFileRequests[i].Callback = reinterpret_cast<void (*)(int, void*)>(callback);
             gBigFileRequests[i].Owner = this;
             gBigFileRequests[i].Size = 0;
-            gBigFileRequests[i].Flags = flags;
+            gBigFileRequests[i].MemFlags = memFlags;
             gBigFileRequests[i].CallbackData = callbackData;
             gBigFileRequests[i].Status = kBigFile_Waiting;
             gBigFileRequests[i].Handle = 0;
@@ -337,22 +337,22 @@ bool cAsyncBigFile::isLoaded(int index)
 INCLUDE_ASM("bx/asyncbigfile", getFile__13cAsyncBigFileii);
 #ifdef SKIP_ASM
 // The request's data, unpacked into a new buffer the first time.
-char* cAsyncBigFile::getFile(int index, int flags)
+char* cAsyncBigFile::getFile(int index, int memFlags)
 {
     if (!gBigFileRequests[index].Buffer) {
-        char* data;
+        char* buffer;
         int size = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
         if (size) {
-            data = new ("ABigFileUnpack", flags) char[size];
-            REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
+            buffer = new ("ABigFileUnpack", memFlags) char[size];
+            REAL__unpack_wrapper_(gBigFileRequests[index].Data, buffer);
         } else {
             size = MEM_size(gBigFileRequests[index].Data);
-            data = new ("ABigFileUnpack", flags) char[size];
-            MEM_copy(data, gBigFileRequests[index].Data, size);
+            buffer = new ("ABigFileUnpack", memFlags) char[size];
+            MEM_copy(buffer, gBigFileRequests[index].Data, size);
         }
         REAL__MEM_free(gBigFileRequests[index].Data);
         gBigFileRequests[index].Data = 0;
-        gBigFileRequests[index].Buffer = data;
+        gBigFileRequests[index].Buffer = buffer;
     }
     return gBigFileRequests[index].Buffer;
 }
@@ -361,22 +361,22 @@ char* cAsyncBigFile::getFile(int index, int flags)
 INCLUDE_ASM("bx/asyncbigfile", takeFile__13cAsyncBigFileiiPCc);
 #ifdef SKIP_ASM
 // The same, handing the buffer over to the caller.
-char* cAsyncBigFile::takeFile(int index, int flags, const char* name)
+char* cAsyncBigFile::takeFile(int index, int memFlags, const char* name)
 {
-    char* data;
+    char* buffer;
     int size = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
     if (size) {
-        data = new (name, flags) char[size];
-        REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
+        buffer = new (name, memFlags) char[size];
+        REAL__unpack_wrapper_(gBigFileRequests[index].Data, buffer);
     } else {
         size = MEM_size(gBigFileRequests[index].Data);
-        data = new (name, flags) char[size];
-        MEM_copy(data, gBigFileRequests[index].Data, size);
+        buffer = new (name, memFlags) char[size];
+        MEM_copy(buffer, gBigFileRequests[index].Data, size);
     }
     REAL__MEM_free(gBigFileRequests[index].Data);
     gBigFileRequests[index].Data = 0;
     gBigFileRequests[index].Buffer = 0;
-    return data;
+    return buffer;
 }
 #endif
 
@@ -462,9 +462,9 @@ void cMemoryBigFile::getArchivePath(char* dest, const char* path)
 
 INCLUDE_ASM("bx/asyncbigfile", open__14cMemoryBigFilePCci);
 #ifdef SKIP_ASM
-void cMemoryBigFile::open(const char* path, int flags)
+void cMemoryBigFile::open(const char* path, int memFlags)
 {
-    Data = REAL__loadfileadr_(path, flags);
+    Data = REAL__loadfileadr_(path, memFlags);
 }
 #endif
 
@@ -510,24 +510,24 @@ bool cMemoryBigFile::isLoaded(int index)
 
 INCLUDE_ASM("bx/asyncbigfile", getFile__14cMemoryBigFileii);
 #ifdef SKIP_ASM
-char* cMemoryBigFile::getFile(int index, int flags)
+char* cMemoryBigFile::getFile(int index, int memFlags)
 {
     if (!gBigFileRequests[index].Buffer) {
-        char* data;
+        char* buffer;
         int size = 0;
         int offset = 0;
         BIG_locateentry(Data, gBigFileRequests[index].Path, 0, &offset, &size);
         gBigFileRequests[index].Data = offset + static_cast<char*>(Data);
         int unpackedSize = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
         if (unpackedSize) {
-            data = new ("ABigFileUnpack", flags) char[unpackedSize];
-            REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
+            buffer = new ("ABigFileUnpack", memFlags) char[unpackedSize];
+            REAL__unpack_wrapper_(gBigFileRequests[index].Data, buffer);
         } else {
-            data = new ("ABigFileUnpack", flags) char[size];
-            MEM_copy(data, gBigFileRequests[index].Data, size);
+            buffer = new ("ABigFileUnpack", memFlags) char[size];
+            MEM_copy(buffer, gBigFileRequests[index].Data, size);
         }
         gBigFileRequests[index].Data = 0;
-        gBigFileRequests[index].Buffer = data;
+        gBigFileRequests[index].Buffer = buffer;
     }
     return gBigFileRequests[index].Buffer;
 }
@@ -535,9 +535,9 @@ char* cMemoryBigFile::getFile(int index, int flags)
 
 INCLUDE_ASM("bx/asyncbigfile", takeFile__14cMemoryBigFileiiPCc);
 #ifdef SKIP_ASM
-char* cMemoryBigFile::takeFile(int index, int flags, const char* name)
+char* cMemoryBigFile::takeFile(int index, int memFlags, const char* name)
 {
-    char* data = 0;
+    char* buffer = 0;
     if (!gBigFileRequests[index].Buffer) {
         int size = 0;
         int offset = 0;
@@ -545,16 +545,16 @@ char* cMemoryBigFile::takeFile(int index, int flags, const char* name)
         gBigFileRequests[index].Data = offset + static_cast<char*>(Data);
         int unpackedSize = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
         if (unpackedSize) {
-            data = new ("ABigFileUnpack", flags) char[unpackedSize];
-            REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
+            buffer = new ("ABigFileUnpack", memFlags) char[unpackedSize];
+            REAL__unpack_wrapper_(gBigFileRequests[index].Data, buffer);
         } else {
-            data = new ("ABigFileUnpack", flags) char[size];
-            MEM_copy(data, gBigFileRequests[index].Data, size);
+            buffer = new ("ABigFileUnpack", memFlags) char[size];
+            MEM_copy(buffer, gBigFileRequests[index].Data, size);
         }
         gBigFileRequests[index].Data = 0;
         gBigFileRequests[index].Buffer = 0;
     }
-    return data;
+    return buffer;
 }
 #endif
 

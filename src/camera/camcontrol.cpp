@@ -25,13 +25,13 @@
 
 
 #ifdef SKIP_ASM
-CamAnimation D_003366A0[8]; // of the riders a camera scene places
+CamAnimation D_003366A0[8]; // nothing uses them
 // Descriptive name: the mode of the replay camera.
 int gReplayCameraMode = kCameraMode_Demo;
 cBxCamera gReplayCamera;
 int gReplayCameraRider;
 int gReplayCameraOn;
-int D_00337778;
+int D_00337778; // nothing reads it
 // Descriptive name: whether the camera files must be loaded.
 int gCameraFilesPending;
 // Descriptive name: how many cameras gPlayerCameras has.
@@ -61,7 +61,7 @@ const char* getCommonName();
 // Descriptive name: the name of the camera scripts file.
 const char* getScriptsName();
 // Descriptive name: sets the mode of the replay camera and starts from that mode's place.
-void setReplayCameraMode(int value);
+void setReplayCameraMode(int mode);
 
 INCLUDE_ASM("camera/camcontrol", __11cCamControli);
 #ifdef SKIP_ASM
@@ -93,9 +93,9 @@ INCLUDE_ASM("camera/camcontrol", addPlayerCamera__FPvT0);
 // Descriptive name: adds a player's camera to the ones that are updated.
 void addPlayerCamera(void*, void* object)
 {
-    int n = gNumPlayerCameras;
-    gNumPlayerCameras = n + 1;
-    gPlayerCameras[n] = static_cast<cBxCamera*>(object);
+    int index = gNumPlayerCameras;
+    gNumPlayerCameras = index + 1;
+    gPlayerCameras[index] = static_cast<cBxCamera*>(object);
 }
 #endif
 

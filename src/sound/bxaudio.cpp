@@ -197,7 +197,7 @@ int StreamToDuckVolumeControl(int stream)
     case SOUND_STREAM_NARRATOR:
         duck = DUCK_FOR_PA;
         break;
-    case 1:
+    case 1: // no stream is made with this number
         duck = DUCK_FOR_PA;
         break;
     case SOUND_STREAM_AMBIENCE:
@@ -244,7 +244,7 @@ cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
       mWindPlaying(0),
       mDucking(0),
       mDuckCurValue(1.0f),
-      Unknown38D8(0),
+      AmbienceMem(0),
       mPlayHistory(80),
       mAudioUpdateState(0),
       mTurboRef(0),
@@ -490,28 +490,29 @@ void cBXAudio::UpdateAudio(int inGame, float seconds)
     case PREGAME_UPDATE:
     case PRERACE_UPDATE:
         if (STREAM_Requests(SOUND_STREAM_AMBIENCE) < 2) {
-            int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
+            int piece = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
             if (gGameData.Roster.Course == kVenueUntracked || gGameData.Roster.Course == kVenueMesablanca ||
                 gGameData.Roster.Course == kVenueTokyoMegaplex || gGameData.Roster.Course == kVenueAlaska) {
-                track = NextAmbiencePiece++;
+                piece = NextAmbiencePiece++;
                 if (NextAmbiencePiece >= 16) {
                     NextAmbiencePiece = 8;
                 }
             }
-            STREAM_Queue(SOUND_STREAM_AMBIENCE, 0, track, 0);
+            STREAM_Queue(SOUND_STREAM_AMBIENCE, 0, piece, 0);
         }
         break;
     case PRECOUNT_UPDATE:
         break;
     case INGAME_UPDATE: {
+        // The music follows the rider's place in the race, or the boost bar if they ride alone.
         int numRiders = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
         if (numRiders >= 2) {
             int level = 99 - (GetFocusRider(-1)->RaceRanking - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
             SetControl(level);
         } else if (gGameData.Roster.Course != kVenueTrickTutorial) {
-            float speed = GetFocusRider(-1)->BoostPowerBar * 1.5f;
-            float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
+            float boost = GetFocusRider(-1)->BoostPowerBar * 1.5f;
+            float level = SNDOPTS_FMAX(SNDOPTS_MIN(boost, 1.0f), 0.0f);
             SetControl(EA::Math::floatToInt(level * 99.0f));
         }
         PlayHistoryUpdate();
@@ -1113,6 +1114,7 @@ void cBXAudio::InGameInit()
     ScriptEventsOn = 1;
     DuckToStream(SOUND_STREAM_NONE, 1.0f);
     ResumeAudio();
+    // Outside of a replay it skips up to 21 songs, so that the music isn't the same every time.
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
         SetAudioUpdateState(INGAME_UPDATE);
     } else if (gGameData.Roster.Mode == kGameModeLesson) {
@@ -1223,9 +1225,9 @@ void cBXAudio::RestartEvent()
     gpBXAudio->STREAM_Purge(SOUND_STREAM_AMBIENCE);
     gpBXAudio->ClearAndPurge(SPEECH_NARRATOR);
     gpBXAudio->ClearAndPurge(SPEECH_CHARACTER);
-    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_AMBIENCE, 0x7F);
-    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_NARRATOR, 0x7F);
-    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_CHARACTER, 0x7F);
+    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_AMBIENCE, 127);
+    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_NARRATOR, 127);
+    gpBXAudio->STREAM_SetBaseVolume(SOUND_STREAM_CHARACTER, 127);
     EndMusicEvent();
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
@@ -1887,6 +1889,7 @@ void cBXAudio::StartAmbience(int restart)
     if (gGameData.Roster.Course != kVenueUntracked && gGameData.Roster.Course != kVenueMesablanca &&
         gGameData.Roster.Course != kVenueTokyoMegaplex &&
         gGameData.Roster.Course != kVenueAlaska) {
+        // The opening (0), one of the pieces 1 to 3 and two of 4 to 7. UpdateAudio goes on with 8 to 15 until the race.
         if (!restart) {
             STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, 0, 0);
             STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
@@ -1907,10 +1910,10 @@ void cBXAudio::StopAmbience()
 {
     STREAM_Destroy(SOUND_STREAM_AMBIENCE);
     SPEECH_SetSync(SPEECH_NARRATOR, 0);
-    if (Unknown38D8) {
-        REAL__MEM_free(Unknown38D8);
+    if (AmbienceMem) {
+        REAL__MEM_free(AmbienceMem);
     }
-    Unknown38D8 = 0;
+    AmbienceMem = 0;
     AmbiencePlaying = 0;
 }
 #endif
@@ -2131,6 +2134,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
         return;
     }
+    // One sound of Merqury City is heard equally loud from everywhere.
     if (gGameData.Roster.Course == kVenueMerquryCity && sound == 0x7A) {
         int handle = SFX_Play2D(SOUND_BANK_TRACK, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + SOUND_REPEAT_DELAY, 0);
@@ -3163,6 +3167,7 @@ void cBXAudio::UpdateJumpFade()
     gWindFadedMusic = gWindFadesMusic;
     gWindFadesMusic = 0;
     if (!ReplayMode() && airTime > 1.5f) {
+        // The longer the jump, the quieter the music gets. It gets there at the top.
         int lowest = 16;
         if (gGameData.Roster.Course == kVenueUntracked) {
             lowest = 50;
@@ -3915,6 +3920,7 @@ void cBXAudio::MaxPowerEvent(cBoarder* rider)
                                GetCurrAppliedVolumePtr(keVolumeControl_SFX), SOUND_BANK_MAIN, kRaceSound_MaxPower,
                                127, 0);
                 if (mArcadeSFX) {
+                    // Not once all six letters of TRICKY are lit.
                     if (NumUberTricks < 6) {
                         UberExpirePending = 1;
                         UberEndingPending = 1;

@@ -174,14 +174,14 @@ struct tCourseScripts {
     };
 };
 
-int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index);
-tScriptData* getWScriptScript(cCourseData* table, int script);
+int getWScriptHeaderId(cCourseData* course, tInstanceRecord* inst, int index);
+tScriptData* getWScriptScript(cCourseData* course, int script);
 
 // Descriptive name: a named script by its index, 0 without scripts or for a negative index.
-tScriptData* getNamedScript(cCourseData* table, int script);
+tScriptData* getNamedScript(cCourseData* course, int script);
 
 // Descriptive name: the index of the script with a name, -1 without one.
-int findNamedScript(cCourseData* table, const char* name);
+int findNamedScript(cCourseData* course, const char* name);
 // Descriptive name: ends the node that plays this script.
 void stopScript(int script);
 

@@ -63,7 +63,7 @@ INCLUDE_ASM("render/bxps2intc", resetCounters__8cPS2IntC);
 void cPS2IntC::resetCounters()
 {
     for (int i = 0; i < 3; i++) {
-        Counters[i].Unknown0 = 0;
+        Counters[i].NumInterrupts = 0;
         Counters[i].Unknown4 = 0;
     }
 }
@@ -183,7 +183,7 @@ int vif1IntcHandler(int cause)
     if (VIF1_STATUS & VIF1_STALLED) {
         *VIF1_FBRST = 8; // go on
     }
-    intc->Counters[0].Unknown0++;
+    intc->Counters[0].NumInterrupts++;
     restoreRegisters(fpRegisters);
     EE_SYNC();
     EE_EI();

@@ -8,7 +8,7 @@ INCLUDE_ASM("snd/cmn/seffect", SNDI_fxrestore);
 #ifdef SKIP_ASM
 // Sets an effect bus up: stores the effect's type and parameters, resets it in the driver, then sets the levels that the
 // flags select (all without any). FXTYPE_NONE turns the bus off.
-int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
+int SNDI_fxrestore(int flags, int level, int type, int param1, int param2)
 {
     SNDFXBUS* bus = &sndgs.fxbus[flags & ~FXFLAG_ALL];
     int result;
@@ -17,7 +17,7 @@ int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
         flags |= FXFLAG_ALL;
     }
     if (type == FXTYPE_NONE) {
-        value = 0;
+        level = 0;
     }
     bus->type = type;
     bus->param1 = param1;
@@ -26,7 +26,7 @@ int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
     if (sndgs.installed) {
         SNDSYS_entercritical();
     }
-    result = SNDI_fxbuslevel(flags, value);
+    result = SNDI_fxbuslevel(flags, level);
     if (sndgs.installed) {
         SNDSYS_leavecritical();
     }
@@ -37,7 +37,7 @@ int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
 INCLUDE_ASM("snd/cmn/seffect", SNDI_fxbuslevel);
 #ifdef SKIP_ASM
 // Sets the levels of an effect bus that the flags select (all of them without any), and applies them to every channel.
-int SNDI_fxbuslevel(int flags, int value)
+int SNDI_fxbuslevel(int flags, int level)
 {
     int bus = flags & ~FXFLAG_ALL;
     int result;
@@ -47,15 +47,15 @@ int SNDI_fxbuslevel(int flags, int value)
         flags |= FXFLAG_ALL;
     }
     if (flags & FXFLAG_MAINCPU) {
-        sndgs.fxbus[bus].maincpulevel = value;
+        sndgs.fxbus[bus].maincpulevel = level;
     }
     if (flags & FXFLAG_IOPCPU) {
-        sndgs.fxbus[bus].iopcpulevel = value;
+        sndgs.fxbus[bus].iopcpulevel = level;
     }
     if (flags & FXFLAG_SPU) {
-        sndgs.fxbus[bus].spulevel = value;
+        sndgs.fxbus[bus].spulevel = level;
     }
-    result = SNDDRV_setfxbuslevel(flags, value);
+    result = SNDDRV_setfxbuslevel(flags, level);
     if (result < 0) {
         return result;
     }
